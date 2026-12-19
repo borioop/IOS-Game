@@ -29,3 +29,7 @@ Euler półjawny aktualizuje najpierw prędkość. Krok dzieli się na równe cz
 ## Kalibracja
 
 Przy 18 m, mocy 0,85, umiejętności 0,85, bez zmęczenia i wiatru, proste uderzenie z uniesieniem 0,25 przecina linię na wysokości ok. 0,90 m. Uniesienie 0,35 daje 2,09 m, a 0,40 przenosi piłkę nad poprzeczką. Przy uniesieniu 0,25 i pełnej dodatniej rotacji odchylenie wynosi ok. 1,64 m w prawo. Pomiary uzyskano przy 60 aktualizacjach/s bez zawodników. Regresje uruchamia polecenie `node --test physics.test.mjs`.
+
+## Opadający strzał („spadający liść”)
+
+Kontakt daleko pod środkiem piłki nie wyrzuca jej już stromo w górę. Powyżej ustawienia podbicia 0,35 kąt wybicia rośnie wolniej (współczynnik 0,55), więc maksymalny kąt strzału spada z ok. 38° do ok. 27°. Mocny strzał (moc powyżej 0,4) z podbiciem powyżej 0,3 dostaje parametr `dip` od 0 do 1. Po 0,16 s lotu piłka traci unoszenie: dodatkowe przyspieszenie w dół narasta płynnie przez 0,42 s do `dip` × 19 m/s². Piłka najpierw się wznosi, a potem gwałtownie opada. Z 22 m przy pełnym podbiciu szczyt lotu wynosi ok. 5 m zamiast kilkunastu. Odbicie od murawy kończy efekt.

@@ -77,6 +77,7 @@ export function anticipate(g,b,dt){
   const high=near && arrival>1.85 && arrival<2.9 && Math.abs(b.x+b.vx*eta-g.x)<1.1
   g.scoop=clamp((g.scoop||0)+dt*(low?4.7:-3.8))
   g.leap=clamp((g.leap||0)+dt*(high?6:-2.6))
+  g.reading=true
 }
 
 function frame(g){
@@ -134,6 +135,13 @@ export function touches(g,b){
 }
 export function animateDive(g,dt){
   if(g.save?.type==='catch')return
+  // When the keeper stops reading the ball (after a save, a miss or at the
+  // whistle) he always comes back down to his feet.
+  if(g.reading)g.reading=false
+  else{
+    if(g.leap)g.leap=Math.max(0,g.leap-dt*2.6)
+    if(g.scoop)g.scoop=Math.max(0,g.scoop-dt*3.8)
+  }
   if(g.save){
     g.save.age+=dt
     if(g.save.age>=.43)delete g.save

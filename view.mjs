@@ -6,6 +6,9 @@ const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 let cached
 let effects=createFx(),effectsOwner=null,cam=null,camOwner=null,lastFrame=0
+// Where each player looks (radians on the pitch: 0 = towards the far goal,
+// away from the camera; PI = towards the camera). View-only, eased per frame.
+let faces=new WeakMap()
 function gradient(c, y, h, ...colors) {
   const g = c.createLinearGradient(0,y,0,y+h)
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
@@ -67,6 +70,10 @@ function stand(w,h,edge) {
 }
 
 // Pixels per metre on the duel screen, for turning finger motion into metres.
+// Vertical scale of the world. Player figures are drawn larger than life for
+// readability, so heights (ball, goal, keeper) share the same exaggeration:
+// a ball at head height is drawn at the figure's head, not at its chest.
+const HEIGHT=1.22
 export function duelScale(w,h){return {x:Math.min(w/11,h/16),y:h*.052}}
 
 // Eases camera values. A new highlight (new state object) snaps the camera.
@@ -124,7 +131,7 @@ export function render(c,w,h,state,overlay) {
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
     y-=offset
-    return [w/2+(x-pan)*zoom*perspective, top+span*y*perspective*(1/depth-tilt)-z*zoom*perspective*.94]
+    return [w/2+(x-pan)*zoom*perspective, top+span*y*perspective*(1/depth-tilt)-z*zoom*perspective*HEIGHT]
   }
   const scaleAt=y=>duel?duelZoom:zoom*magnify(y)
   function path(points,color,width=0){
@@ -194,6 +201,36 @@ export function render(c,w,h,state,overlay) {
     }
   }
 
+  // Players watch the ball. Running fast they look where they go, but a
+  // player backing off near the ball keeps his eyes on it.
+  function facing(p){
+    const bx=b.x-p.x,by=b.y-p.y,bd=Math.hypot(bx,by)
+    const vx=p.vx||0,vy=p.vy||0,speed=Math.hypot(vx,vy)
+    let dx=bd>.05?bx/bd:0,dy=bd>.05?by/bd:-1
+    if(p===hero&&state.phase==='aim'&&bd<1.2){
+      // Over the ball: shape the body towards the aim (or the goal).
+      const a=state.aiming?state.angle||0:Math.atan2(-p.x,p.y)
+      dx=Math.sin(a);dy=-Math.cos(a)
+    }else if(speed>1.1){
+      let w=clamp((speed-1.1)/4,0,1)
+      const away=vx*dx+vy*dy<0
+      if(away&&bd<26&&speed<5.2)w*=.3
+      if(p===hero&&state.phase==='run')w=1
+      dx=dx*(1-w)+vx/speed*w
+      dy=dy*(1-w)+vy/speed*w
+    }
+    const target=Math.atan2(dx,-dy)
+    let yaw=faces.get(p)
+    if(yaw===undefined)yaw=target
+    else{
+      let d=target-yaw
+      d=Math.atan2(Math.sin(d),Math.cos(d))
+      yaw+=d*(1-Math.exp(-dt*7))
+    }
+    faces.set(p,yaw)
+    return yaw
+  }
+
   function athlete(p){
     if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
     const home=p.team==='home', gk=!!p.gk
@@ -205,9 +242,9 @@ export function render(c,w,h,state,overlay) {
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
     const speed=Math.hypot(p.vx||0,p.vy||0)
-    const moving=(state.aiming&&state.pressing&&p!==hero)||(state.phase==='run'&&state.playing)||
-      (state.phase==='flight'&&!b.inNet)||(state.phase==='end'&&speed>.4)
-    const running=moving?clamp(speed/4,0,1):0
+    // Legs follow the real speed: small steps while waiting, full strides running.
+    const moving=speed>.25||(state.phase==='run'&&state.playing)
+    const running=moving?clamp(.12+speed/4.2,0,1):0
     const stride=Math.sin(time*16+(p.number||0))*running
     const kicking=p===state.last && ['flight','out'].includes(state.phase) && ['shot','pass','dribble','volley'].includes(state.kind)
     const swing=kicking ? Math.sin(Math.PI*clamp(state.elapsed/.26,0,1)) : 0
@@ -227,45 +264,72 @@ export function render(c,w,h,state,overlay) {
     c.rotate(slide*-1.15*side+(volley?-.42*swing:-.16*swing)+running*clamp((p.vx||0)*.021,-.17,.17))
     const segment=(a,b,color,width)=>path([a,b],color,width)
     const dark='#102036'
-    for(const leg of [-1,1]){
-      const knee=[leg*(.21+stride*.11),-.45]
+    // Facing: cosine 1 shows the back, -1 the front, the sine turns him side-on.
+    const yaw=facing(p)
+    const fc=Math.cos(yaw),fs=Math.sin(yaw),ac=Math.abs(fc),as=Math.abs(fs)
+    const W=.42+.58*ac
+    const near=fs>=0?1:-1
+    for(const leg of [-near,near]){
+      const st=stride*leg
+      const lat=leg*W
+      const knee=[.21*lat+st*.11*ac+fs*st*.17,-.45]
       const follow=leg===1?swing:0
-      let foot=[leg*(.25+stride*.14)+follow*.32,-.05+leg*stride*.14-follow*.62]
-      if(volley&&leg===1){knee[0]+=.28*swing;knee[1]-=.25*swing;foot=[.25+.55*swing,-.05-.72*swing]}
+      let foot=[.25*lat+st*.14*ac+fs*st*.32+follow*(.32*ac+.6*fs),
+        -.05+st*.14*ac-as*Math.max(0,-st)*.12-follow*(.62*ac+.32*as)]
+      if(volley&&leg===1){knee[0]+=swing*(.28*ac+.35*fs);knee[1]-=.25*swing;foot=[.25*W+swing*(.55*ac+.7*fs),-.05-.72*swing]}
       if(slide&&leg===side){knee[0]+=leg*.3*slide;foot=[leg*(.25+.62*slide),-.05-.12*slide]}
       segment(knee,foot,dark,.2)
       segment(knee,foot,gk?'#173b2c':shirt,.14)
-      segment(foot,[foot[0]+leg*.12,foot[1]],dark,.15)
-      segment([leg*.13,-.78],knee,skin,.2)
-      segment([leg*.13,-.78],[leg*.175,-.59],pants,.255)
+      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,.15)
+      segment([.13*lat,-.78],knee,skin,.2)
+      segment([.13*lat,-.78],[.175*lat,-.59],pants,.255)
     }
     const shoulder=-1.24+breath
-    for(const arm of [-1,1]){
-      let elbow=[arm*.415,shoulder+(gk?.07:.265)+arm*stride*.2-swing*.27]
-      let hand=[arm*(gk?.76:.5),elbow[1]+(gk?-.2:.19)]
-      if(volley){elbow=[arm*.5,shoulder+.05];hand=[arm*.8,shoulder-.12]}
-      if(cheer){elbow=[arm*.38,shoulder-.32];hand=[arm*.46+Math.sin(time*10)*.04,shoulder-.72]}
+    const arm=side=>{
+      const sw=side*stride
+      let elbow=[side*.415*W-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac-swing*.27]
+      let hand=[side*(gk?.76:.5)*W-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
+      if(volley){elbow=[side*.5*Math.max(W,.7),shoulder+.05];hand=[side*.8*Math.max(W,.7),shoulder-.12]}
+      if(cheer){elbow=[side*.38*W,shoulder-.32];hand=[side*.46*W+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
       if(gk) oval(...hand,.113,.126,'#e9fff1')
-      segment([arm*.19,shoulder],elbow,trim,.2)
-      segment([arm*.19,shoulder],[elbow[0]*.91,elbow[1]-.02],shirt,.165)
+      segment([side*.19*W,shoulder],elbow,trim,.2)
+      segment([side*.19*W,shoulder],[elbow[0]*.91,elbow[1]-.02],shirt,.165)
     }
-    path([[-.31,shoulder],[-.14,shoulder-.1],[.14,shoulder-.1],[.31,shoulder],[.24,-.72],[-.245,-.72]],trim)
-    path([[-.31,shoulder],[-.12,shoulder-.1],[.17,shoulder-.1],[.24,shoulder],[.17,-.8],[-.23,-.76]],shirt)
-    path([[-.25,shoulder-.025],[-.13,shoulder-.087],[.13,shoulder-.087],[.23,shoulder-.03]],home?'#21d4a0':'#fff',.043)
+    // Side-on, the far arm goes behind the shirt and the near arm in front.
+    const profile=as>.45
+    arm(-near)
+    if(!profile)arm(near)
+    path([[-.31*W,shoulder],[-.14*W,shoulder-.1],[.14*W,shoulder-.1],[.31*W,shoulder],[.24*W,-.72],[-.245*W,-.72]],trim)
+    path([[-.31*W,shoulder],[-.12*W,shoulder-.1],[.17*W,shoulder-.1],[.24*W,shoulder],[.17*W,-.8],[-.23*W,-.76]],shirt)
+    const accent=home?'#21d4a0':'#fff'
+    if(fc>.3)path([[-.25*W,shoulder-.025],[-.13*W,shoulder-.087],[.13*W,shoulder-.087],[.23*W,shoulder-.03]],accent,.043)
+    else if(fc<-.3)path([[-.12*W,shoulder-.09],[0,shoulder+.05],[.12*W,shoulder-.09]],accent,.04)
     c.fillStyle=home?dark:'#fff'
     c.textAlign='center'
-    c.font='900 30px sans-serif'
-    c.save()
-    c.scale(.01,.01)
-    c.fillText(String(p.number??''),0,-89+breath*100)
-    c.restore()
-    oval(0,shoulder-.25,.214,.241,skin)
+    if(fc>.3||fc<-.35){
+      // A big number on the back, a small one on the chest.
+      const back=fc>0
+      c.save()
+      c.scale(.01*W,.01)
+      c.font=back?'900 30px sans-serif':'900 15px sans-serif'
+      c.fillText(String(p.number??''),back?0:-9,(back?-89:-100)+breath*100)
+      c.restore()
+    }
+    if(profile)arm(near)
+    const turn=fs*.03
+    oval(turn,shoulder-.25,.214,.241,skin)
     const hair=p.number%5===0?'#87421d':'#1f1923'
-    oval(0,shoulder-(home?.29:.39),.225,home?.204:.132,hair)
-    oval(-.05,shoulder-.444,.15,.076,hair)
-    if(!home) for(const eye of [-1,1]) oval(eye*.086,shoulder-.207,.023,.023,dark)
-    if(active && !cheer) {
+    const tb=(fc+1)/2
+    oval(-fs*.06,shoulder-(.39-.1*tb),.225,.132+.072*tb,hair)
+    if(as>.3)oval(-fs*.1,shoulder-.28,.15*as,.19,hair)
+    oval(-.05-fs*.05,shoulder-.444,.15,.076,hair)
+    if(fc<.35){
+      if(as>.72)oval(fs*.13,shoulder-.207,.023,.023,dark)
+      else for(const eye of [-1,1])oval(eye*.086*(1-.55*as)+fs*.07,shoulder-.207,.023,.023,dark)
+    }
+    // The marker would cover a ball held above the head for a header.
+    if(active && !cheer && !(state.phase==='aim'&&b.z>1)) {
       const t=shoulder-.73+Math.sin(time*4)*.05
       path([[-.27,t-.18],[.27,t-.18],[0,t+.09]],dark)
       path([[-.205,t-.15],[.205,t-.15],[0,t+.044]],'#56ffbe')
@@ -419,7 +483,9 @@ export function render(c,w,h,state,overlay) {
   // own goal at y=105, so a player in front of a post is never covered by it.
   const holding=state.keeper.save?.type==='catch'&&!state.gone
   const items=visible.map(p=>({y:p.y,draw:()=>athlete(p)}))
-  if(!holding)items.push({y:b.y+(b.y>0&&b.y<.4?.4:0),draw:()=>{trail();football()}})
+  // A high ball is drawn over the players just behind it: seen from above,
+  // it is above their heads, never hidden inside a body.
+  if(!holding)items.push({y:b.y+(b.y>0&&b.y<.4?.4:0)+(b.z>1.1&&b.y>.5?1.6:0),draw:()=>{trail();football()}})
   items.push({y:0,draw:farFrame})
   if(offset>40)items.push({y:105,draw:ownGoal})
   items.sort((p,q)=>p.y-q.y)

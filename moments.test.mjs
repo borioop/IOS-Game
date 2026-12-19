@@ -63,7 +63,7 @@ test('Keeper contact follows both gloves and body through the dive',()=>{
   }
 })
 test('Shots can go in off the post and the bar in live play',()=>{
-  for(const [angle,lift,part] of [[.2246,.22,'post'],[.16,.3672,'bar']]){
+  for(const [angle,lift,part] of [[.2246,.22,'post'],[.16,.408,'bar']]){
     const s=shot(angle,lift)
     assert.equal(s.ball.frameHit,part)
     assert.equal(s.score[0],1)

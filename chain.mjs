@@ -86,8 +86,9 @@ export function advanceChain(s,dt){
       const point=intercept(p,b,1.9)
       chase(p,point.x,point.y,7.6,17,dt)
     }else{
-      const home=slot('home',p.number,b)||p
-      chase(p,home.x,home.y,3.6,8,dt)
+      // Support: move to where the shape will be once the ball arrives.
+      const home=slot('home',p.number,{x:b.x+b.vx*.5,y:b.y+b.vy*.5})||p
+      chase(p,home.x,home.y,clamp(.4+gap(home,p)*.75,0,4.6),7,dt)
     }
   }
   for(const p of s.defenders){
@@ -95,8 +96,8 @@ export function advanceChain(s,dt){
     if(flying&&gap(p,cut)<4.6)chase(p,cut.x,cut.y,6.4,13,dt)
     else if(gap(p,b)<9)chase(p,b.x,b.y,4.4,10,dt)
     else{
-      const home=slot('away',p.number,b)||p
-      chase(p,home.x,home.y,3.8,8,dt)
+      const home=slot('away',p.number,{x:b.x+b.vx*.5,y:b.y+b.vy*.5})||p
+      chase(p,home.x,home.y,clamp(.4+gap(home,p)*.75,0,5),7,dt)
     }
   }
   const event=stepBall(b,dt,s.wind)

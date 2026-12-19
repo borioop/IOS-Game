@@ -84,3 +84,9 @@ test('A prepared keeper scoops a roller while a last-second deflection can slip 
   assert.equal(g.scoop,0)
   assert.ok(touches(g,b))
 })
+test('A keeper who went up for a high ball always comes back down',()=>{
+  const g={x:0,y:1,dive:0,leap:1,scoop:.6}
+  for(let i=0;i<120;i++)animateDive(g,1/120)
+  assert.equal(g.leap,0)
+  assert.equal(g.scoop,0)
+})

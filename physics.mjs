@@ -16,7 +16,13 @@ export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind
   const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[kind] ?? strikes.pass
   const speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
   const heading = kind === 'header'
-  const pitch = (clamp(lift) - (heading ? .25 : 0)) * maxPitch
+  // High contact settings flatten out: a ball struck far under its centre is
+  // not launched at a steep angle but carries a dipping, falling-leaf flight.
+  const l = clamp(lift), soft = l<=.35 ? l : .35+(l-.35)*.55
+  const pitch = (soft - (heading ? .25 : 0)) * maxPitch
+  const struck = kind==='shot' || kind==='volley'
+  b.dip = struck && !corner ? clamp((l-.3)/.5)*clamp((power-.4)/.45) : 0
+  b.airTime = 0
   const planar = speed * Math.cos(pitch)
   b.z = heading && !(b.z > .8) ? 1.75 : Math.max(R,b.z ?? R)
   b.vx = planar*Math.sin(angle)
@@ -89,7 +95,14 @@ function advance(b,h,wind) {
   b.vy+=h*ay
   b.spin=(b.spin || 0)*Math.exp(-h*(airborne ? .55 : 3))
   if (airborne) {
-    b.vz-=h*(9.81+drag*b.vz)
+    // Falling leaf: after a short rise the ball loses its float and drops.
+    let dip=0
+    if (b.dip) {
+      b.airTime=(b.airTime||0)+h
+      const t=clamp((b.airTime-.16)/.42)
+      dip=b.dip*19*t*t*(3-2*t)
+    }
+    b.vz-=h*(9.81+dip+drag*b.vz)
     b.z+=h*b.vz
   } else {
     const speed=Math.hypot(b.vx,b.vy)
@@ -109,6 +122,7 @@ function advance(b,h,wind) {
     if (b.vz<0) {
       if (b.vz < -1.25) note(b,'ground',{power:Math.min(1,-b.vz/9)})
       b.vz=b.vz < -1.25 ? -b.vz*.53 : 0
+      b.dip=0
       b.vx*=.91
       b.vy*=.91
     }

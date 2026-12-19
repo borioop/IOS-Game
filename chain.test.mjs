@@ -4,11 +4,17 @@ import {act,update} from './game.mjs'
 import {generate,proceed,TYPES} from './match.mjs'
 
 const run=s=>{for(let i=0;i<3600&&['flight','catch','out'].includes(s.phase);i++)update(s,1/120)}
-// The finger aims at the nearest teammate ahead. Even a "shot" stays a pass.
+// The finger aims at the most open teammate ahead, as a player would: the one
+// whose passing lane stays furthest from any rival. Even a "shot" stays a pass.
 function passAhead(s){
-  const ahead=s.mates.filter(p=>p.y<s.ball.y-6)
-  const m=ahead.sort((a,b)=>Math.hypot(a.x-s.ball.x,a.y-s.ball.y)-Math.hypot(b.x-s.ball.x,b.y-s.ball.y))[0]
-  return act(s,{kind:'shot',angle:Math.atan2(m.x-s.ball.x,s.ball.y-m.y),power:.62})
+  const b=s.ball
+  const lane=m=>Math.min(...s.defenders.map(d=>{
+    const ax=m.x-b.x,ay=m.y-b.y,u=Math.max(0,Math.min(1,((d.x-b.x)*ax+(d.y-b.y)*ay)/(ax*ax+ay*ay)))
+    return Math.hypot(b.x+u*ax-d.x,b.y+u*ay-d.y)
+  }))
+  const ahead=s.mates.filter(p=>p.y<b.y-6&&Math.hypot(p.x-b.x,p.y-b.y)<32)
+  const m=ahead.sort((p,q)=>lane(q)-lane(p))[0]
+  return act(s,{kind:'shot',angle:Math.atan2(m.x-b.x,b.y-m.y),power:.3+Math.hypot(m.x-b.x,m.y-b.y)/60})
 }
 function chains(type,count){
   const out=[]

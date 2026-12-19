@@ -61,3 +61,33 @@ test('Match progression carries score, skill and effort',()=>{
   assert.ok(n.score[0]>=1 && n.minute>s.minute && n.fatigue>s.fatigue)
   assert.equal(n.skill,s.skill)
 })
+test('At a penalty the keeper guesses blind: the same dive whatever the aim',()=>{
+  const sides=new Set()
+  for(let seed=0;seed<30;seed++){
+    const guess=angle=>{
+      const s=create(8)
+      s.seed=seed
+      act(s,{kind:'shot',angle,power:.9,lift:.2})
+      return JSON.stringify(s.penaltyGuess)
+    }
+    assert.equal(guess(-.25),guess(.25))
+    sides.add(JSON.parse(guess(0)).side)
+  }
+  assert.ok(sides.has(-1)&&sides.has(1))
+})
+test('Before the kick players take small steps around their spot, set pieces stay still',()=>{
+  const s=create(0)
+  const start=new Map(s.players.map(p=>[p,{x:p.x,y:p.y}]))
+  for(let i=0;i<600;i++)update(s,1/120)
+  let moved=0
+  for(const p of s.players){
+    const d=Math.hypot(p.x-start.get(p).x,p.y-start.get(p).y)
+    assert.ok(d<2.2)
+    if(d>.2)moved++
+  }
+  assert.ok(moved>10)
+  assert.equal(s.hero.x,start.get(s.hero).x)
+  const free=create(4),wall=free.defenders.slice(0,3).map(p=>p.x)
+  for(let i=0;i<300;i++)update(free,1/120)
+  assert.deepEqual(free.defenders.slice(0,3).map(p=>p.x),wall)
+})

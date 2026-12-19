@@ -35,7 +35,7 @@ test('Spin bends flight symmetrically at different frame rates',()=>{
   assert.ok(r.x>1.5 && Math.abs(r.x+l.x)<.03)
 })
 test('Post and crossbar deflect shots even at low frame rates',()=>{
-  for(const b of [launch({power:1,lift:0},3.72),launch({lift:.385})]) {
+  for(const b of [launch({power:1,lift:0},3.72),launch({lift:.47})]) {
     assert.equal(run(b,.1),'post')
     assert.ok(b.vy>0)
   }
@@ -58,4 +58,19 @@ test('Header retains the incoming contact height',()=>{
   assert.equal(b.z,1.9)
   assert.ok(b.vz<0)
   assert.equal(run(b),'goal')
+})
+test('A strike far under the ball dips like a falling leaf instead of ballooning',()=>{
+  const flight=(lift,dip)=>{
+    const b=kick({x:0,y:22,z:.11},{power:.9,lift,kind:'shot'})
+    if(dip===false)b.dip=0
+    let apex=0,atLine=null
+    for(let i=0;i<400&&atLine===null;i++){stepBall(b,1/120);apex=Math.max(apex,b.z);if(b.y<=0)atLine=b.z}
+    return {apex,atLine,dip:b.dip}
+  }
+  const leaf=flight(.6),flat=flight(.6,false)
+  assert.ok(leaf.dip>.5)
+  assert.ok(leaf.apex<4.5)
+  assert.ok(leaf.atLine<flat.atLine-.4)
+  assert.ok(flight(1).apex<7)
+  assert.equal(kick({x:0,y:20,z:.11},{power:.9,lift:.2,kind:'shot'}).dip,0)
 })

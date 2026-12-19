@@ -39,7 +39,7 @@ Drybling to zawsze 1 na 1. Obrona to jedyna sytuacja z dwoma rywalami: 2 na 1. N
 
 Na wolnym, rożnym i karnym piłka stoi aż do dotyku. Przy karnym pole karne jest puste, a bramkarz rzuca się na wybraną stronę. Przy rożnym wyceluj w partnera po lewej stronie pola karnego i naciągnij prawie do końca. Dotknij około jednej czwartej promienia poniżej środka. W otwartej grze większa moc skraca czas na trafienie piłki.
 
-Testy w duel.test.mjs sprawdzają pojedynki, chain.test.mjs łańcuch rozegrania, a moments.test.mjs stałe fragmenty, komentarz po przegranej obronie, kontakt z rękawicami, bramki po odbiciu i odpowiedź siatki.
+Testy w duel.test.mjs sprawdzają pojedynki, chain.test.mjs łańcuch rozegrania, squad.test.mjs przenikanie się drużyn i szukanie luk, a moments.test.mjs stałe fragmenty, komentarz po przegranej obronie, kontakt z rękawicami, bramki po odbiciu i odpowiedź siatki.
 
 ## Pokrycie scenariuszy
 

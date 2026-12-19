@@ -3,7 +3,7 @@ import {setupDuel,updateDuel} from './duel.mjs'
 import {anticipate,touches,animateDive,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall} from './physics.mjs'
 import {profile,defaults} from './attributes.mjs'
-import {fillSquad,anchor} from './squad.mjs'
+import {fillSquad,anchor,slot} from './squad.mjs'
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
@@ -118,7 +118,7 @@ function launch(s,p,input,skill){
   s.kind=input.kind
   s.phase='flight'
   const corner=s.restart==='corner'
-  if(s.restart==='penalty')penaltyGuess(s,input)
+  if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
   s.cooldown=0
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
@@ -128,17 +128,19 @@ function launch(s,p,input,skill){
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
 }
 
-// The keeper commits before the ball is struck. He may read the run-up.
-function penaltyGuess(s,input){
-  let seed=(s.seed??7)^0x27d4eb2f
-  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-  const g=s.keeper
-  const read=random()<.18+.32*g.skill
-  const aim=Math.sin(input.angle)
-  let side=read?Math.sign(aim)||(random()<.5?-1:1):[-1,0,1][Math.floor(random()*3)]
-  if(!read && Math.abs(aim)<.05 && random()<.4)side=0
-  const height=read?clamp(.5+input.lift*2.4,.45,1.6):.5+random()*1.05
-  s.penaltyGuess={side,height}
+// At a penalty the keeper guesses blind: he picks a corner (rarely stays in
+// the middle) and a height before the kick, whatever the taker does.
+function penaltyGuess(s){
+  let seed=((s.seed??7)^Math.imul(s.minute||1,0x27d4eb2f)^Math.floor((s.time||0)*977))>>>0
+  const random=()=>{
+    seed=(seed+0x6d2b79f5)>>>0
+    let x=Math.imul(seed^(seed>>>16),0x85ebca6b)
+    x=Math.imul(x^(x>>>13),0xc2b2ae35)
+    return ((x^(x>>>16))>>>0)/4294967296
+  }
+  const roll=random()
+  const side=roll<.12?0:roll<.56?-1:1
+  s.penaltyGuess={side,height:side?.45+random()*1.15:.5}
 }
 
 export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
@@ -187,15 +189,46 @@ function predict(p,b,horizon){
   return {x:b.x+b.vx*t,y:b.y+b.vy*t}
 }
 
-// Players outside the highlight keep the team shape and only react to a ball
-// that arrives almost at their feet.
+// Off-the-ball play. A player who can reach the ball's path in time goes for
+// it, whichever way that is. Everyone else adjusts to where the ball is going
+// at a pace that grows with the distance to his place: a few steps in any
+// direction, not a team-wide sprint towards one goal.
 function shape(s,p,dt){
-  const b=s.ball
-  const point=predict(p,b,.6)
-  if(b.z<2 && Math.hypot(b.vx,b.vy)>2 && dist(point,p)<2.4)run(p,point.x,point.y,6.4,14,dt)
-  else{
-    const home=anchor(s,p)
-    run(p,home.x,home.y,3.4,8,dt)
+  const b=s.ball,speed=Math.hypot(b.vx,b.vy)
+  if(b.z<2.2 && speed>2){
+    const point=predict(p,b,1.4)
+    const reach=dist(point,p)
+    const ballTime=Math.hypot(point.x-b.x,point.y-b.y)/speed
+    if(reach<7 && reach/6.6+.18<ballTime+.3){run(p,point.x,point.y,6.6,14,dt);return}
+  }
+  const ahead={x:b.x+b.vx*.5,y:b.y+b.vy*.5}
+  const home=p.gk?anchor(s,p):slot(p.team,p.number,ahead)||anchor(s,p)
+  const gap=dist(home,p)
+  run(p,home.x,home.y,clamp(.4+gap*.75,0,p.team==='home'?4.8:5.2),7,dt)
+}
+
+// Before the kick nobody stands frozen: small steps around a spot, in every
+// direction. Set pieces stay still (walls, players outside the box).
+function idle(s,dt){
+  if(s.restart||s.phase!=='aim')return
+  for(const p of s.players){
+    if(p===s.hero||p.team==='keeper'||p.gk||p.pressing)continue
+    p.post??={x:p.x,y:p.y}
+    const n=p.number+(p.team==='home'?0:20)
+    const t=s.time
+    run(p,p.post.x+Math.sin(t*.55+n*1.9)*1.3,p.post.y+Math.cos(t*.42+n*2.7)*.9,1.15,3,dt)
+  }
+}
+
+// After the whistle players slow down instead of freezing mid-stride.
+function settle(s,dt){
+  const k=Math.exp(-dt*3.2)
+  for(const p of s.players){
+    if(p.team==='keeper')continue
+    p.vx*=k
+    p.vy*=k
+    p.x=clamp(p.x+p.vx*dt,-33.95,33.95)
+    p.y=clamp(p.y+p.vy*dt,.2,104.8)
   }
 }
 
@@ -209,12 +242,15 @@ function move(s,dt){
   else if(s.penalty&&s.last===h&&s.elapsed<.5)run(h,h.x,h.y-1,2,6,dt)
   else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*.06,-2.5,2.5),101.8,2,6,dt)
+  const attempt=['shot','header','volley','rebound'].includes(k)
   for(const p of s.mates){
     if(p.extra){shape(s,p,dt);continue}
     const target=predict(p,b,k==='pass'?2:1.25)
     if(dist(target,p)<(k==='pass'?8:5) && p!==s.last && k!=='dribble')
       run(p,target.x,target.y,7.6,15,dt)
-    else run(p,p.x*.86,Math.max(3,p.y-2),5,12,dt)
+    // After a strike the nearest attackers follow in for a rebound.
+    else if(attempt&&dist(p,b)<24)run(p,p.x*.9,Math.max(6,p.y-1.6),3.6,9,dt)
+    else shape(s,p,dt)
   }
   for(const [i,p] of s.defenders.entries()){
     if(p.extra){shape(s,p,dt);continue}
@@ -229,8 +265,9 @@ function move(s,dt){
     if(dist(target,p)<5 || k==='dribble' && i===0 || k==='rebound')
       run(p,target.x,target.y,6.6,14,dt)
     else {
+      // Goal-side of his man, a step towards the goal and the ball.
       const mark=i?s.mates[(i-1)%2]||h:h
-      run(p,mark.x*.8,mark.y-2,5.5,11,dt)
+      run(p,mark.x*.82+(b.x-mark.x)*.12,mark.y*.86-.6,4.8,10,dt)
     }
   }
   if(s.cooldown>0 || g.side)return stats
@@ -242,6 +279,8 @@ function move(s,dt){
     }
     return stats
   }
+  // A blind guess: no late reaction to the actual shot.
+  if(s.penalty && s.penaltyDone && t<1.1)return stats
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
   if(t>.34-.2*g.skill){
@@ -276,6 +315,7 @@ export function update(s,dt){
 function step(s,dt){
   if(s.phase==='catch'){
     s.time+=dt
+    settle(s,dt)
     if(updateCatch(s.keeper,s.ball,dt))end(s,'Bramkarz łapie')
     return
   }
@@ -283,6 +323,7 @@ function step(s,dt){
     const b=s.ball
     s.time+=dt
     s.outTime+=dt
+    settle(s,dt)
     animateDive(s.keeper,dt)
     b.vz-=9.81*dt
     b.x+=b.vx*dt
@@ -302,7 +343,7 @@ function step(s,dt){
     return
   }
   animateDive(s.keeper,dt)
-  if(s.phase==='end')return
+  if(s.phase==='end'){settle(s,dt);return}
   const attacking=s.phase==='flight' && (['shot','header','volley','rebound'].includes(s.kind)||s.ball.inNet)
   const target=attacking?clamp((11-s.ball.y)/9):0
   s.focus=(s.focus||0)+(target-(s.focus||0))*(1-Math.exp(-dt*10))
@@ -312,6 +353,7 @@ function step(s,dt){
     updateDuel(s,dt)
     return
   }
+  if(s.phase==='aim')idle(s,dt)
   if(s.phase!=='flight')return
   const {ball:b,hero:h,keeper:g}=s
   s.elapsed+=dt
@@ -478,15 +520,12 @@ export function press(s,dt){
   const nearest=[...s.defenders].sort((a,b)=>dist(a,s.hero)-dist(b,s.hero))
   for(const [i,p] of nearest.entries()){
     if(i>1)break
+    p.pressing=true
     run(p,s.ball.x,s.ball.y,i?slow:fast,6,dt)
     if(dist(p,s.ball)<.69){
       fx(s,'steal',s.ball,{power:.5})
       end(s,'Rywal odebrał piłkę')
       return
     }
-  }
-  for(const p of s.mates){
-    if(p.extra)continue
-    if(p.y>4 && p.y>s.ball.y-20)run(p,p.x*.95,p.y-2,2.4,6,dt)
   }
 }
