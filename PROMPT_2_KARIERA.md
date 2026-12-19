@@ -52,6 +52,7 @@ Liczby `[W]` to punkt startowy balansu. **Wszystkie stałe trzymaj w plikach dan
 - Nazwy klubów, lig i rozgrywek pozostają fikcyjne.
 - Jedyne reklamy: dobrowolne, nagradzane. Po każdym meczu wybór „odbierz" albo „podwój za reklamę".
 - Premiera na iOS.
+- **Własny silnik**: wszystko piszemy sami, bez gotowych silników gier i cudzych bibliotek (sekcja 34).
 
 ## 4a. Świadome odejścia od NSS — nie kopiujemy jego wad
 
@@ -653,13 +654,20 @@ Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętno�
 - Warstwy: dane → reguły (czyste funkcje) → stan → prezentacja. Reguły testowalne bez UI.
 - Cała treść (przedmioty, buty, zdarzenia, ligi, osiągnięcia, stałe balansu, teksty) w plikach danych.
 - Lokalizacja od pierwszego dnia: polski i angielski.
-- **Technologia iOS — decyzja podjęta, nie do ponownego rozstrzygania:**
-  - Silnik meczu i cała logika kariery zostają w **czystym JavaScripcie (moduły ES, bez zależności), rysowanie na Canvas 2D** — tak jak obecny prototyp. Zero przepisywania na inny silnik.
-  - Aplikacja iOS = **natywna powłoka z WKWebView (Capacitor)**, która ładuje spakowaną lokalnie grę. Natywne wtyczki tylko tam, gdzie przeglądarka nie wystarcza: reklamy nagradzane, haptyka, trwały zapis w systemie plików, zgody prywatności, powiadomienia, w przyszłości Game Center.
-  - Cały dostęp do funkcji natywnych przez **jedną warstwę `platform`** z dwiema implementacjami: przeglądarkową (zaślepki, do pracy i testów) i iOS. Reszta kodu nie wie, na czym działa.
-  - Reguły gry nie dotykają DOM ani Canvas — da się je uruchomić w Node (testy, symulator botów).
-  - **Budżet wydajności** (mierzony, nie deklarowany): 60 kl./s na iPhonie sprzed 5 lat, czas klatki p95 ≤ 16,7 ms w meczu, reakcja na dotyk ≤ 50 ms, start aplikacji ≤ 2 s, paczka ≤ 60 MB, brak alokacji w pętli meczu, pauza i zapis przy przejściu w tło.
-  - **Bramka techniczna** w Etapie 0 (sekcja 36): prototyp meczu w powłoce na fizycznym iPhonie. Jeżeli nie spełnia budżetu po optymalizacji Canvas (warstwy, sprite'y w pamięci podręcznej, OffscreenCanvas), **jedyną dozwoloną zmianą jest wymiana warstwy rysowania na WebGL** przy zachowaniu całej logiki. Migracja na Unity/Unreal/Godot jest wykluczona bez osobnej decyzji właściciela.
+- **Technologia — decyzja właściciela: WŁASNY SILNIK. Wszystko piszemy sami, na tyle, na ile to możliwe.**
+  - **Żadnych gotowych silników gier** (Unity, Unreal, Godot i podobne) i **żadnych cudzych bibliotek** do fizyki, renderowania, animacji, interfejsu, dźwięku, zapisu czy stanu. Fizyka piłki, bramkarz, sztuczna inteligencja, rysowanie, animacje, interfejs, system zdarzeń, zapis, lokalizacja, narzędzia do balansu — własny kod. Obecny prototyp już taki jest i jest punktem wyjścia.
+  - **Jedyne dopuszczalne elementy zewnętrzne** (bo nie da się ich napisać samemu): systemowe mechanizmy Apple (wyświetlanie, dźwięk, dotyk, haptyka, pliki, powiadomienia), narzędzia do budowania paczki oraz SDK dostawcy reklam nagradzanych. Każdy inny zewnętrzny element wymaga wpisu w dzienniku decyzji z uzasadnieniem, dlaczego własna wersja jest niemożliwa — „szybciej" nie jest uzasadnieniem.
+  - **Budowa silnika w warstwach:**
+    1. *Rdzeń* — reguły meczu i kariery jako czysty kod bez dostępu do ekranu, dźwięku i systemu; uruchamialny w testach i w symulatorze botów.
+    2. *Silnik prezentacji* — własne rysowanie boiska, zawodników, efektów i całego interfejsu, własne animacje, własny mikser dźwięku, własna obsługa gestów.
+    3. *Warstwa `platform`* — jedyne miejsce styku z urządzeniem: obraz, dźwięk, dotyk, haptyka, zapis, reklamy, zgody. Dwie implementacje: do pracy na komputerze i na iOS.
+    4. *Powłoka iOS* — **własna, cienka aplikacja w Swifcie** (bez gotowych powłok typu Capacitor czy Cordova), która uruchamia grę i udostępnia jej warstwę `platform`.
+  - **Dwa poziomy „dołu" silnika:**
+    - *Poziom 1 (start):* powłoka wyświetla grę przez systemowy widok WWW, rysowanie na Canvas 2D. Działa od razu z obecnym kodem.
+    - *Poziom 2 (jeśli pomiar wypadnie źle):* własna natywna warstwa w Swifcie — rysowanie, dźwięk i dotyk bezpośrednio przez mechanizmy Apple; rdzeń i silnik prezentacji zostają bez zmian. Dzięki warstwie `platform` to wymiana jednego modułu, nie gry.
+  - **Budżet wydajności** (mierzony, nie deklarowany): 60 kl./s na iPhonie sprzed 5 lat (120 kl./s tam, gdzie ekran pozwala), czas klatki p95 ≤ 16,7 ms w meczu, reakcja na dotyk ≤ 50 ms, opóźnienie dźwięku uderzenia ≤ 40 ms, start ≤ 2 s, paczka ≤ 60 MB, brak alokacji w pętli meczu, pauza i zapis przy przejściu w tło.
+  - **Bramka techniczna** w Etapie 0: mecz w powłoce na fizycznym iPhonie z pomiarami. Niespełniony budżet płynności → optymalizacja własnego rysowania; niespełniony budżet dotyku lub dźwięku → Poziom 2. Przejście na cudzy silnik jest wykluczone.
+  - **Własne narzędzia** jako część silnika: ekran suwaków, podgląd i edytor danych (zdarzenia, osiągnięcia, ligi, przedmioty), walidator katalogów, symulator botów, odtwarzacz powtórek z ziarna, profiler klatek.
   - Pion jako orientacja podstawowa, bezpieczne obszary, iPhone i iPad, pełna gra offline (tylko reklamy wymagają sieci).
   - Budowanie i podpisywanie paczki wymaga Maca z Xcode i konta deweloperskiego Apple — jeśli agent ich nie ma, przygotowuje kompletny projekt i instrukcję krok po kroku, a tę część zgłasza jako niewykonaną.
 - Zapis w chmurze i synchronizacja urządzeń jako opcja architektoniczna.
@@ -684,7 +692,7 @@ Pracujesz etapami. **Na końcu każdego etapu ZATRZYMUJESZ SIĘ**: oddajesz gryw
 
 **Etap 0 — Fundament techniczny** *(mały)*
 - Inwentaryzacja repo i silnika (lista z 7a: jest / częściowo / brak).
-- Warstwa `platform`, powłoka iOS z obecnym prototypem meczu, pomiar budżetu wydajności.
+- Warstwa `platform`, własna powłoka iOS w Swifcie z obecnym prototypem meczu, pomiar budżetu wydajności (obraz, dotyk, dźwięk) i decyzja Poziom 1 / Poziom 2.
 - Struktura projektu, dane w plikach, lokalizacja PL/EN, zapis wersjonowany.
 - **Bramka:** prototyp meczu działa w powłoce (albo kompletny projekt + instrukcja, jeśli brak Maca), raport pomiarów, lista zmian w silniku do zatwierdzenia.
 
@@ -750,6 +758,7 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 
 - Nie psuj i nie przepisuj działającego gameplayu; rozszerzaj go wyłącznie w zakresie 7a, z testami regresji.
 - Nie przekraczaj bramki etapu bez akceptacji. Nie zmieniaj technologii poza regułą z sekcji 34.
+- Własny silnik: żadnych gotowych silników gier ani cudzych bibliotek poza wyjątkami z sekcji 34.
 - Nie buduj ekranu, zanim zależność pod spodem działa i ma test.
 - Żadnych martwych statystyk i przedmiotów bez skutku.
 - Żadnych prawdziwych nazw. Żadnych zasobów NSS. Żadnego podobieństwa interfejsu.
