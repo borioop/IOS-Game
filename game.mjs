@@ -125,7 +125,7 @@ function launch(s,p,input,skill){
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
-  fx(s,'kick',s.ball,{power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley',strike:input.kind})
+  fx(s,'kick',s.ball,{power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
 }
 

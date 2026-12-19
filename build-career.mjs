@@ -9,7 +9,7 @@ try{
   execFileSync(process.execPath,[new URL('build.mjs',import.meta.url).pathname,join(dir,'match.html')])
   engine=readFileSync(join(dir,'match.html'),'utf8')
 }finally{rmSync(dir,{recursive:true})}
-const scripts=['league','stories','shop','career','sound','hub'].map(name=>{
+const scripts=['league','stories','shop','career','hub'].map(name=>{
   const names=[]
   const body=read(name+'.mjs')
     .replace(/^import (\{.*\}) from '\.\/(\w+)\.mjs'/gm,'const $1 = modules.$2;')
