@@ -1,119 +1,185 @@
 const {chromium}=require('playwright')
+const fs=require('node:fs')
 const assert=require('node:assert/strict')
+// Emulated touch through the whole training cycle (?fixtures) and the start of
+// a real match with its commentary feed. Screenshots go to /tmp.
 ;(async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
+ const exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
+ const browser=await chromium.launch(exe?{executablePath:exe}:{})
  try{
  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
  const errors=[]
  page.on('pageerror',e=>{errors.push(e);console.error(e)})
- page.setDefaultTimeout(7000)
+ page.setDefaultTimeout(8000)
  const url=process.argv[2]||'http://127.0.0.1:8080/'
- await page.goto(url+'?fixtures')
- await page.waitForSelector('output:not(:empty)')
  const session=await page.context().newCDPSession(page)
- const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
- await page.screenshot({path:'/tmp/pitch.png'})
- const pull=async()=>{
+ const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x!==undefined?[{x,y}]:[]})
+ const output=()=>page.innerText('output')
+ const caption=text=>page.waitForFunction(t=>document.querySelector('output').textContent.includes(t),text)
+ const state=()=>page.evaluate(()=>{const s=game.state;return {phase:s.phase,kind:s.kind,message:s.message,pass:!!s.passOnly}})
+ const ended=()=>page.waitForSelector('#next:visible')
+ const next=async()=>{await page.tap('#next');await page.waitForSelector('#next',{state:'hidden'})}
+ // Pull the arrow away from the goal (a shot) or toward a side (a pass).
+ const pull=async(dx=15,dy=138)=>{
   await touch('touchStart',180,490)
-  await touch('touchMove',195,628)
+  await touch('touchMove',180+dx,490+dy)
   await page.waitForFunction(()=>document.querySelector('output').textContent.includes('Moc'))
-  await page.screenshot({path:'/tmp/arrow.png'})
   await touch('touchEnd')
   await page.waitForSelector('body.contact canvas')
-  await page.waitForTimeout(310)
  }
+ const tapBeside=async()=>{await touch('touchStart',15,120);await touch('touchEnd')}
+ const tapBall=async()=>{
+  await page.waitForFunction(()=>{const b=game.contact?.ball;return b&&b.x>b.r&&b.x<innerWidth-b.r&&b.y>b.r})
+  const [x,y,r]=await page.evaluate(()=>{const b=game.contact.ball;return [b.x,b.y,b.r]})
+  await touch('touchStart',x,y+r*.12)
+  await touch('touchEnd')
+ }
+
+ await page.goto(url+'?fixtures&debug')
+ await page.waitForSelector('output:not(:empty)')
  assert.equal(await page.locator('input,select,[data-kind]').count(),0)
+ await page.screenshot({path:'/tmp/pitch.png'})
+
+ // 1. A tap beside the ball is not a miss: contact stays open, several taps
+ // are allowed, and only a ball that leaves the frame means no contact.
  await pull()
  await page.screenshot({path:'/tmp/contact.png'})
- await touch('touchStart',15,120)
- await touch('touchEnd')
- await page.waitForSelector('#next:visible')
- assert.match(await page.innerText('output'),/brak kontaktu/)
+ for(let i=0;i<3;i++){await tapBeside();await page.waitForTimeout(40)}
+ assert.ok(await page.evaluate(()=>document.body.classList.contains('contact')))
+ assert.doesNotMatch(await output(),/Pudło/)
+ await ended()
+ assert.match(await output(),/Brak kontaktu/)
+
+ // 2. Taps beside first, then the ball: the shot goes in.
  await page.tap('#reset')
  await pull()
- // Read the current rendered sphere from the canvas using its bright panels.
- await page.waitForFunction(()=>{
-   const c=document.querySelector('canvas'),ctx=c.getContext('2d')
-   const data=ctx.getImageData(0,375,390,310).data
-   let left=390,right=0,top=310,bottom=0
-   for(let j=0;j<data.length;j+=4){
-    if(data[j]<130)continue
-    const x=(j/4)%390,y=Math.floor(j/1560)
-    left=Math.min(x,left);right=Math.max(x,right)
-    top=Math.min(y,top);bottom=Math.max(y,bottom)
-   }
-   window.center=[(left+right)/2,375+(top+bottom)/2]
-   return window.center[0]>150 && window.center[0]<235 && right-left>95
- })
- const [x,y]=await page.evaluate(()=>window.center)
- await touch('touchStart',x,y+12)
- await touch('touchEnd')
- await page.waitForSelector('#next:visible')
- console.log(await page.innerText('body'))
- assert.match(await page.innerText('output'),/Gol/)
- await page.tap('#reset')
- await pull()
- await page.waitForSelector('#next:visible')
- assert.match(await page.innerText('output'),/Za późno/)
- await page.tap('#next')
- const expectCaption=async text=>page.waitForFunction(t=>document.querySelector('output').textContent.includes(t),text)
- await expectCaption('Naciągnij')
+ await tapBeside()
+ await tapBall()
+ await ended()
+ assert.match(await output(),/Gol/)
+
+ // 3. Build-up pass to a partner.
+ await next()
+ await caption('Naciągnij')
  await touch('touchStart',180,490)
  await touch('touchMove',278,597)
- await expectCaption('Podanie')
+ await caption('Podanie')
  await touch('touchEnd')
  await page.waitForSelector('body.contact canvas')
- await page.waitForTimeout(120)
- await touch('touchStart',15,120)
- await touch('touchEnd')
- // Leave the result untouched so that the match advances automatically.
- await expectCaption('Miń rywali')
- await page.waitForTimeout(1400)
+ await tapBall()
+ await ended()
+
+ // 4. Dribble: the finger steers freely; a feint left, cut right, then forward.
+ await next()
+ await caption('Prowadź palcem')
  await page.screenshot({path:'/tmp/dribbling.png'})
- assert.match(await page.innerText('output'),/Miń rywali/)
- await touch('touchStart',180,510)
- await touch('touchMove',240,510)
+ assert.equal((await state()).phase,'run')
+ let x=195,y=600
+ await touch('touchStart',x,y)
+ for(const [dx,dy,n] of [[-100,0,8],[0,0,5],[200,-30,7],[20,-90,9],[0,-120,10],[0,-80,8]]){
+  for(let k=0;k<n;k++){x+=dx/n;y+=dy/n;await touch('touchMove',x,y);await page.waitForTimeout(50)}
+  if((await state()).phase!=='run')break
+ }
  await touch('touchEnd')
- await expectCaption('Naciągnij')
- await pull()
- await touch('touchStart',15,120)
- await touch('touchEnd')
- await page.tap('#next')
- await expectCaption('Dośrodkowanie')
+ await page.waitForFunction(()=>game.state.phase!=='run')
+ const dribble=await state()
+ assert.ok(dribble.phase==='aim'&&dribble.message.includes('Mijasz')||dribble.message==='Odbiór rywala',dribble.message)
+ if(dribble.phase==='aim'){await pull();await tapBall()}
+ await ended()
+
+ // 5. Header from a cross.
+ await next()
+ await caption('Dośrodkowanie')
  await pull()
  await page.screenshot({path:'/tmp/header.png'})
- await expectCaption('Za późno')
- await page.tap('#next')
- await expectCaption('Rzut wolny')
- const miss=async()=>{
-  await touch('touchStart',15,120)
-  await touch('touchEnd')
-  await page.tap('#next')
- }
+ await ended()
+
+ // 6. Free kick: the ball is still, so the frame does not change until a tap.
+ await next()
+ await caption('Rzut wolny')
  await pull()
  const surface=()=>page.evaluate(()=>document.querySelector('canvas').toDataURL())
+ await page.waitForTimeout(120)
  const first=await surface()
  await page.waitForTimeout(450)
  assert.equal(await surface(),first)
- await miss()
- await expectCaption('Naciągnij')
- await pull()
- await miss()
- await expectCaption('Rzut rożny')
+ await tapBeside()
+ await page.waitForTimeout(300)
+ assert.ok(await page.evaluate(()=>document.body.classList.contains('contact')))
+ await tapBall()
+ await page.waitForFunction(()=>!document.body.classList.contains('contact'))
+
+ // 7. The interception and the corner resolve with any input.
+ const settle=async()=>{
+  for(let i=0;i<30;i++){
+   if(await page.isVisible('#next'))return
+   const s=await state()
+   if(await page.evaluate(()=>document.body.classList.contains('contact')))await tapBall()
+   else if(s.phase==='aim'){
+    if(s.kind==='incoming'){await touch('touchStart',180,490);await touch('touchMove',180,420);await touch('touchEnd')}
+    else await pull()
+   }
+   await page.waitForTimeout(250)
+  }
+  await ended()
+ }
+ await settle()
+ await next()
+ await settle()
+ await next()
+ await caption('Rzut rożny')
  await page.screenshot({path:'/tmp/corner-screen.png'})
- await pull()
- await miss()
- await expectCaption('Odbiór')
+ await settle()
+
+ // 8. Defending two against one: passive play lets the rivals through and the
+ // finish is only commentary, never a played rival shot.
+ await next()
+ await caption('Odbierz piłkę')
  await page.screenshot({path:'/tmp/defend.png'})
  await touch('touchStart',180,510)
  await touch('touchEnd')
- await page.waitForSelector('#next:visible')
- assert.match(await page.innerText('output'),/Gol rywali|Obrona|Bramkarz|Poza boiskiem/)
- await page.tap('#next')
+ await page.waitForFunction(()=>game.state.phase!=='run',null,{timeout:12000})
+ assert.equal((await state()).message,'Rywal mija Cię')
+ await ended()
+
+ // 9. Penalty and volley.
+ await next()
+ await caption('Rzut karny')
+ await page.screenshot({path:'/tmp/penalty.png'})
+ await pull()
+ await tapBall()
+ await ended()
+ await next()
+ await caption('uderz z woleja')
+ await page.screenshot({path:'/tmp/volley.png'})
+ await pull()
+ assert.match(await page.innerText('body'),/./)
+ await tapBall()
+ await page.waitForFunction(()=>!document.body.classList.contains('contact'))
+
+ // 10. A real match opens with live commentary. Build-up stages only pass,
+ // even when the arrow points at the goal.
+ await page.goto(url+'?seed=0&debug')
+ await page.waitForSelector('#feed:not([hidden]) li')
+ assert.match(await page.innerText('#feed'),/Komentarz na żywo/i)
+ await page.screenshot({path:'/tmp/feed.png'})
+ await page.waitForSelector('#go:visible')
+ await page.tap('#go')
+ await caption('tylko podanie')
+ assert.ok((await state()).pass)
+ await touch('touchStart',180,490)
+ await touch('touchMove',182,640)
+ await caption('Podanie')
+ await touch('touchEnd')
+ await page.waitForSelector('body.contact canvas')
+ await tapBall()
+ await page.waitForFunction(()=>game.state.phase==='end'||!!game.feed)
+
  await page.setViewportSize({width:844,height:390})
  await page.waitForTimeout(150)
  await page.screenshot({path:'/tmp/wide.png'})
  assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
  assert.deepEqual(errors,[])
+ console.log('smoke ok')
  }finally{await browser.close()}
 })()

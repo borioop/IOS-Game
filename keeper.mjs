@@ -4,62 +4,115 @@ const clamp=x=>Math.min(1,Math.max(0,x))
 const ease=t=>clamp(t)**2*(3-2*clamp(t))
 const mix=(a,b,t)=>a+(b-a)*t
 const point=(p,q,t)=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]
+const UPPER=.415
 
-// The glove closes around the actual impact. A parry instead swings through it.
-// Limit reach and solve a bent two-link arm in the plane of the save.
-function arm(save,side,chest,elbow,glove){
-  if(!save)return [elbow,glove]
-  const {age,caught,side:lead}=save
-  const forward=ease(age/.15)
-  const weight=caught?ease(age/.14):ease(age/.065)*(1-ease((age-.15)/.28))*(side===lead?1:.32)
-  const x=caught?save.x+side*.22:save.x+lead*.36*forward
-  const z=caught?save.z:save.z+.29*forward
-  const dx=x-chest[0],dz=z-chest[1]
+// Save types: catch, parry, tip (over the bar), fingertip (round the post),
+// punch (two fists) and foot (kick save).
+export const SAVE_TEXT={catch:'Chwyt',parry:'Parada!',tip:'Na róg nad poprzeczką!',
+  fingertip:'Koniuszkami palców!',punch:'Wypiąstkowana!',foot:'Obrona nogą!'}
+
+// Two-link arm from the shoulder. Elbows hang below the hands when the arm is
+// short (holding the ball) and point outwards when the arm reaches down.
+function solve(shoulder,target,side,fold){
+  const dx=target[0]-shoulder[0],dz=target[1]-shoulder[1]
   const length=Math.hypot(dx,dz)
-  const reach=Math.min(.83,length)
+  const reach=Math.min(2*UPPER,length)
   const ux=length?dx/length:0,uz=length?dz/length:-1
-  // Fold the elbow into depth as the projected wrist crosses the shoulder.
-  const bend=side*ease(length/.17)*Math.sqrt(Math.max(0,.415**2-(reach/2)**2))
-  const wrist=[chest[0]+ux*reach,Math.max(.11,chest[1]+uz*reach)]
-  const joint=[chest[0]+ux*reach/2-uz*bend,Math.max(.11,chest[1]+uz*reach/2+ux*bend)]
-  return [point(elbow,joint,weight),point(glove,wrist,weight)]
+  let px=-uz,pz=ux
+  if(Math.abs(pz)>.3){if(pz>0){px=-px;pz=-pz}}
+  else if(px*side<0){px=-px;pz=-pz}
+  // Part of the bend goes into depth, towards the camera.
+  const bend=fold*Math.sqrt(Math.max(0,UPPER**2-(reach/2)**2))
+  const wrist=[shoulder[0]+ux*reach,Math.max(.11,shoulder[1]+uz*reach)]
+  const elbow=[shoulder[0]+ux*reach/2+px*bend,Math.max(.11,shoulder[1]+uz*reach/2+pz*bend)]
+  return [elbow,wrist]
+}
+
+function arm(save,side,shoulder,elbow,glove){
+  if(!save)return [elbow,glove]
+  const {age,type,side:lead}=save
+  const forward=ease(age/.15)
+  let target,weight,fold=.62
+  if(type==='catch'){
+    // Hands behind the ball, thumbs together, elbows tucked under it.
+    weight=ease(age/.14)
+    target=[save.x+side*.14,save.z+.03]
+    fold=.55
+  }else if(type==='punch'){
+    weight=ease(age/.07)*(1-ease((age-.2)/.25))
+    target=[save.x+side*.07,save.z+.16*forward]
+    fold=.35
+  }else if(type==='tip'){
+    const leading=side===lead
+    weight=ease(age/.06)*(1-ease((age-.18)/.27))*(leading?1:.25)
+    target=leading?[save.x+lead*.04,save.z+.38*forward]:[save.x-lead*.3,save.z-.35]
+    fold=.3
+  }else if(type==='fingertip'){
+    const leading=side===lead
+    weight=ease(age/.05)*(1-ease((age-.16)/.3))*(leading?1:.4)
+    target=[save.x+lead*.32*forward+(leading?0:-lead*.35),save.z+.1*forward]
+    fold=.2
+  }else if(type==='foot'){
+    // Arms open wide for balance while a leg blocks.
+    weight=ease(age/.08)*(1-ease((age-.2)/.25))*.8
+    target=[shoulder[0]+side*.72,shoulder[1]+.18]
+    fold=.5
+  }else{
+    weight=ease(age/.065)*(1-ease((age-.15)/.28))*(side===lead?1:.32)
+    target=[save.x+lead*.36*forward,save.z+.29*forward]
+  }
+  const [e,w]=solve(shoulder,target,side,fold)
+  return [point(elbow,e,weight),point(glove,w,weight)]
 }
 
 // A keeper reading a low central shot sinks into a scoop. A late deflection
 // can still go between the feet before the hands get down.
 export function anticipate(g,b,dt){
-  if(g.save?.caught)return
+  if(g.save?.type==='catch')return
   const eta=b.vy<-.5?(b.y-g.y)/-b.vy:Infinity
   const near=eta>=0 && eta<.32 && !g.side && !g.save
-  const low=near && b.z+b.vz*eta-4.905*eta*eta<.46 &&
-    Math.abs(b.x+b.vx*eta-g.x)<.56
+  const arrival=b.z+b.vz*eta-4.905*eta*eta
+  const low=near && arrival<.46 && Math.abs(b.x+b.vx*eta-g.x)<.56
+  // A high ball at the keeper sends him up on his toes, arm raised.
+  const high=near && arrival>1.85 && arrival<2.9 && Math.abs(b.x+b.vx*eta-g.x)<1.1
   g.scoop=clamp((g.scoop||0)+dt*(low?4.7:-3.8))
+  g.leap=clamp((g.leap||0)+dt*(high?6:-2.6))
 }
 
 function frame(g){
   const d=g.dive||0, a=Math.abs(d)
   const angle=d*1.35, sin=Math.sin(angle),cos=Math.cos(angle)
-  const height=.84+a*((g.height??1)-.84)-.51*(g.landing||0)-.46*(g.scoop||0)
+  const height=.84+a*((g.height??1)-.84)-.51*(g.landing||0)-.46*(g.scoop||0)+.42*(g.leap||0)
   const joint=(x,z)=>[g.x+x*cos+z*sin,Math.max(.11,height+z*cos-x*sin)]
   return joint
 }
 
 export function pose(g){
   const joint=frame(g),a=Math.abs(g.dive||0)
-  const scoop=g.scoop||0
+  const scoop=g.scoop||0,leap=g.leap||0
+  const save=g.save
   const parts=[]
   const link=(from,to,r,color)=>parts.push({from,to,r,color})
   const hip=joint(0,0),chest=joint(0,.52)
   for(const side of [-1,1]){
-    const knee=joint(side*(.24+.15*scoop),-.37+.25*scoop)
-    const foot=joint(side*.32,-.77+.46*scoop)
+    let knee=joint(side*(.24+.15*scoop),-.37+.25*scoop+.12*leap)
+    let foot=joint(side*(.32-.06*leap),-.77+.46*scoop+.1*leap)
+    let toe=joint(side*.41,-.78+.46*scoop+.1*leap)
+    if(save?.type==='foot' && side===save.side){
+      const w=ease(save.age/.08)*(1-ease((save.age-.22)/.25))
+      const kick=[save.x,Math.max(.11,save.z)]
+      foot=point(foot,kick,w)
+      knee=point(knee,[mix(hip[0],kick[0],.5),Math.max(.25,mix(hip[1],kick[1],.5)+.12)],w)
+      toe=point(toe,[kick[0]+side*.1,kick[1]],w)
+    }
     link(hip,knee,.15,'#2d2540')
     link(knee,foot,.105,'#ffb620')
-    link(foot,joint(side*.41,-.78+.46*scoop),.1,'#111f31')
-    const [elbow,glove]=arm(g.save,side,chest,
-      joint(side*(.48-.24*a),.45+.35*a-.35*scoop),
-      joint(side*(.78-.6*a-.61*scoop),.56+.61*a-.77*scoop))
-    link(chest,elbow,.116,'#ffaf15')
+    link(foot,toe,.1,'#111f31')
+    const shoulder=joint(side*.17,.47)
+    const rest=[joint(side*(.48-.24*a),.45+.35*a-.35*scoop+.25*leap),
+      joint(side*(.78-.6*a-.61*scoop-.3*leap),.56+.61*a-.77*scoop+.6*leap)]
+    const [elbow,glove]=arm(save,side,shoulder,...rest)
+    link(shoulder,elbow,.116,'#ffaf15')
     link(elbow,glove,.09,'#443451')
     parts.push({from:glove,to:glove,r:.153,color:'#f9ffff',glove:true,side})
   }
@@ -68,7 +121,7 @@ export function pose(g){
   link(head,head,.205,'#f1a569')
   link(joint(-.1,.94),joint(.1,.94),.101,'#262132')
   // Paint gloves in front of the shirt when folding the arms over the ball.
-  if(g.save)return [...parts.filter(p=>!p.glove),...parts.filter(p=>p.glove)]
+  if(save)return [...parts.filter(p=>!p.glove),...parts.filter(p=>p.glove)]
   return parts
 }
 export function touches(g,b){
@@ -80,7 +133,7 @@ export function touches(g,b){
   })
 }
 export function animateDive(g,dt){
-  if(g.save?.caught)return
+  if(g.save?.type==='catch')return
   if(g.save){
     g.save.age+=dt
     if(g.save.age>=.43)delete g.save
@@ -94,14 +147,55 @@ export function animateDive(g,dt){
   if(recovery===1)g.side=0
 }
 
-export function startSave(g,b,caught){
+// Pick the save from the contact: where the ball meets the keeper and how hard.
+export function saveType(g,b,speed,{header=false,skill=g.skill??.76}={}){
+  if(speed<10+5*skill && b.z<2.05)return 'catch'
+  if(b.z>1.92)return 'tip'
+  if(Math.abs(b.x)>2.55 && Math.abs(g.dive||0)>.5)return 'fingertip'
+  if(header && b.z>1.25)return 'punch'
+  if(b.z<.42 && Math.abs(g.dive||0)<.45 && Math.abs(b.x-g.x)>.2)return 'foot'
+  return 'parry'
+}
+
+export function startSave(g,b,type){
+  if(type===true)type='catch'
+  else if(!type)type='parry'
   const {x,y,z}=b
   const side=Math.sign(x-g.x)||g.side||1
-  g.save={caught,age:0,side,x,z,impact:{x,y,z},scoop:g.scoop||0,landing:g.landing||0}
+  const caught=type==='catch'
+  g.save={type,caught,age:0,side,x,z,impact:{x,y,z},scoop:g.scoop||0,landing:g.landing||0}
   if(caught){
     b.vx=b.vy=b.vz=b.spin=0
     g.vx=g.vy=0
   }
+}
+
+// Where a deflection sends the ball. The keeper never redirects it into the net.
+export function deflect(g,b,type,speed){
+  const out=Math.sign(b.x-g.x)||1
+  if(type==='tip'){
+    b.vx*=.25
+    b.vy=-(2.6+speed*.07)
+    b.vz=4.3+speed*.06
+  }else if(type==='fingertip'){
+    b.vx=Math.sign(b.x||out)*(4.2+speed*.12)
+    b.vy=-(2.8+speed*.09)
+    b.vz=Math.max(.6,b.vz*.4)
+  }else if(type==='punch'){
+    b.vx=b.vx*.2+out*2.6
+    b.vy=12+speed*.2
+    b.vz=5.2
+  }else if(type==='foot'){
+    b.vx=out*(4.8+speed*.08)
+    b.vy=Math.min(15,8+speed*.25)
+    b.vz=1.3
+  }else{
+    b.y=g.y+.29
+    b.vx=b.vx*.19+(b.x<g.x?-1:1)*(1.6+Math.abs(g.dive)*2)
+    b.vy=Math.max(7,Math.min(17,speed*.53))
+    b.vz=Math.max(2,Math.min(5,speed*.14))
+  }
+  b.spin=(b.spin||0)*-.4
 }
 
 export function updateCatch(g,b,dt){
@@ -109,8 +203,9 @@ export function updateCatch(g,b,dt){
   s.age=Math.min(.65,s.age+dt)
   // Complete the landing without standing up or letting go at the end.
   g.scoop=s.scoop*(1-ease((s.age-.16)/.49))
+  g.leap=(g.leap||0)*(1-ease(s.age/.4))
   g.landing=mix(s.landing,Math.abs(g.dive||0),ease(s.age/.51))
-  const [x,z]=frame(g)(0,.32)
+  const [x,z]=frame(g)(0,.3)
   const tuck=ease(s.age/.39)
   s.x=b.x=mix(s.impact.x,x,tuck)
   s.z=b.z=mix(s.impact.z,Math.max(.29,z),tuck)

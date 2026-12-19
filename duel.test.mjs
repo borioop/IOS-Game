@@ -1,78 +1,99 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {create,update} from './game.mjs'
-import {setupDuel,updateDuel} from './duel.mjs'
+import {setupDuel,ARENA,LINE} from './duel.mjs'
 
-function play({seed=0,pair=false,defending=false,lane=0,passAt=-1}={}){
+// Runs a duel with a steering policy: the finger target for every frame.
+function duel(defending,policy=()=>null,seed=0){
   const s=create(defending?7:2)
-  Object.assign(s,{seed,duo:true,pair,defending,playing:true})
+  Object.assign(s,{seed,playing:true})
   setupDuel(s)
-  assert.equal(s.duelPlayers.length,pair?4:3)
-  for(let i=0;i<720&&s.phase==='run';i++){
-    s.lane=typeof lane==='function'?lane(s):lane
-    s.requestPass=i===passAt
-    if(updateDuel(s,1/120)==='shoot'){
-      assert.equal(s.carrier,s.defenders[0])
-      assert.ok(s.carrier.y>=19.35)
-      return {s,shot:true}
-    }
-    assert.ok(Number.isFinite(s.ball.x+s.ball.y))
+  for(let i=0;i<1200&&s.phase==='run';i++){
+    s.target=policy(s,i/120)||s.target
+    update(s,1/120)
+    for(const p of [...s.duelPlayers,s.ball])assert.ok(Number.isFinite(p.x+p.y))
   }
   assert.notEqual(s.phase,'run')
-  return {s,shot:false}
+  return s
+}
+const others=s=>{
+  const [a,b]=s.defenders
+  const c=s.carrier||s.duelPass?.to||a
+  return [c,c===a?b:a]
 }
 
-test('Two defenders close the middle, open lanes mirror by seed',()=>{
-  assert.equal(play().s.phase,'end')
-  assert.equal(play({lane:-3}).s.phase,'aim')
-  assert.equal(play({seed:1,lane:3}).s.phase,'aim')
+test('Dribbling is one against one, defending is two against one',()=>{
+  const attack=create(2),defence=create(7)
+  setupDuel(attack)
+  setupDuel(defence)
+  assert.equal(attack.duelPlayers.filter(p=>p.team==='away').length,1)
+  assert.equal(defence.duelPlayers.filter(p=>p.team==='away').length,2)
+  assert.equal(attack.line,LINE.attack)
+  assert.equal(defence.line,LINE.defend)
 })
 
-test('Giving and going creates a shot when a solo run is stopped',()=>{
-  const {s}=play({pair:true,passAt:22,lane:-1})
-  assert.equal(s.phase,'aim')
-  assert.equal(s.carrier,s.hero)
-  assert.deepEqual(s.events.filter(e=>e.kind==='pass').map(e=>e.number),[10,7])
-  assert.equal(play({pair:true,lane:-1}).s.phase,'end')
-})
-
-test('Rivals can finish after a switch or lose a return ball to the hero',()=>{
-  const {s,shot}=play({defending:true})
-  assert.ok(shot)
-  assert.equal(s.passes,1)
-  assert.equal(s.carrier.number,4)
-  const recovery=play({defending:true,seed:8,lane:-2})
-  assert.equal(recovery.shot,false)
-  assert.equal(recovery.s.passes,2)
-  assert.equal(recovery.s.events.at(-2).number,10)
-})
-
-test('The second home defender covers the weak side',()=>{
-  const {s,shot}=play({defending:true,pair:true,lane:-3})
-  assert.equal(shot,false)
-  assert.equal(s.events.at(-2).number,7)
-})
-
-test('Mixed pass times and lane changes always resolve',()=>{
-  for(let seed=0;seed<96;seed++){
-    for(const defending of [false,true]){
-      play({seed,pair:true,defending,lane:s=>4*Math.sin(s.elapsed*3+seed),passAt:seed*2})
-    }
+test('The finger moves the hero in every direction, backwards included',()=>{
+  for(const target of [{x:-3,y:19.6},{x:3,y:19.6},{x:0,y:21},{x:-2,y:16.5}]){
+    const s=create(2)
+    setupDuel(s)
+    Object.assign(s,{playing:true,target})
+    for(let i=0;i<60;i++)update(s,1/120)
+    const from={x:0,y:19.6}
+    const moved=(s.hero.x-from.x)*(target.x-from.x)+(s.hero.y-from.y)*(target.y-from.y)
+    assert.ok(moved>0,'hero moves toward '+JSON.stringify(target))
+    assert.ok(Math.abs(s.hero.x)<=ARENA.x+.01)
   }
 })
 
-test('A missed tackle in live play sends the receiver into the reverse camera',()=>{
-  const s=create(7)
-  Object.assign(s,{seed:0,duo:true,pair:false,defending:true,playing:false})
-  setupDuel(s)
-  update(s,1/120)
-  assert.equal(s.elapsed,0)
-  s.playing=true
-  for(let i=0;i<600 && s.phase==='run';i++)update(s,1/120)
-  assert.equal(s.phase,'flight')
-  assert.equal(s.last.number,4)
-  assert.equal(s.enemyShot,true)
-  assert.ok(s.ball.vy<0)
-  for(let i=0;i<1200 && s.phase!=='end';i++)update(s,1/120)
-  assert.equal(s.phase,'end')
+test('A feint beats the defender and the finish line opens a shot',()=>{
+  const feint=(s,t)=>t<.45?{x:-3.4,y:19.2}:t<1.1?{x:3.6,y:17.5}:{x:3.8,y:10}
+  for(let seed=0;seed<8;seed++){
+    const s=duel(false,feint,seed)
+    assert.equal(s.phase,'aim')
+    assert.equal(s.kind,'shot')
+    assert.ok(s.beat)
+    assert.ok(s.hero.y<=LINE.attack)
+  }
+})
+
+test('Running straight into the defender loses the ball to a tackle',()=>{
+  for(let seed=0;seed<8;seed++){
+    const s=duel(false,()=>({x:0,y:10}),seed)
+    assert.equal(s.message,'Odbiór rywala')
+    assert.ok(s.tackler)
+  }
+})
+
+test('In defence, a passive hero is beaten and the outcome is commentary',()=>{
+  for(let seed=0;seed<8;seed++){
+    const s=duel(true,()=>null,seed)
+    assert.equal(s.message,'Rywal mija Cię')
+    assert.ok(['goal','save','wide'].includes(s.enemyOutcome))
+    assert.ok(s.beatenBy)
+  }
+})
+
+test('Chasing the carrier draws a pass; cutting the lane and attacking the ball wins it',()=>{
+  const chase=s=>{const [c]=others(s);return {x:c.x,y:c.y-.6}}
+  const smart=s=>{
+    const [c,o]=others(s)
+    if(s.duelPass||s.passes>0)return {x:s.ball.x,y:s.ball.y+.2}
+    return {x:c.x*.7+o.x*.3,y:c.y+.5}
+  }
+  for(let seed=0;seed<12;seed++){
+    const chased=duel(true,chase,seed)
+    assert.ok(chased.passes>=1)
+    const won=duel(true,smart,seed)
+    assert.equal(won.message,'Udany odbiór!')
+    assert.ok(won.events.some(e=>e.kind==='tackle'))
+  }
+})
+
+test('Random steering always resolves inside nine seconds',()=>{
+  for(let seed=0;seed<48;seed++){
+    for(const defending of [false,true]){
+      const s=duel(defending,(s,t)=>({x:4*Math.sin(t*3+seed),y:(defending?14:15)+4*Math.cos(t*2+seed)}),seed)
+      assert.ok(s.elapsed<=9.05)
+    }
+  }
 })

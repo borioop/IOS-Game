@@ -17,35 +17,39 @@ node smoke.cjs http://127.0.0.1:8080/one-touch.html
 
 ## Mecze i powtórki
 
-Domyślnie losujemy mecz. Aby odtworzyć konkretny początek, dodaj do adresu parametr `?seed=0` dla rozegrania spod własnej bramki, `?seed=8` dla środka pola, `?seed=5` dla ataku 2 na 2, `?seed=55` dla obrony 2 na 2 lub `?seed=19` dla pressingu. W ataku 2 na 2 dotknij „Podaj i biegnij” i wyjdź na wolne pole. W obronie pilnuj faktycznego toru piłki po odegraniu.
+Mecz toczy się jak w NSS: między Twoimi akcjami leci komentarz na żywo z minutami i wynikiem. Dotknięcie listy pokazuje od razu wszystkie linie, a przycisk „Twoja akcja →” albo krótka pauza uruchamia następną sytuację. Akcje rywali, które nie wymagają Twojego udziału, kończą się tylko w komentarzu.
 
-W długiej akcji celuj w partnera po skosie, na przemian z lewej i prawej strony. Użyj około 82% mocy i traf w środek piłki. Zawodnik wychodzi do odegrania. Po dwóch wymianach ze środka lub czterech spod własnej bramki możesz znaleźć się w zasięgu strzału. Przechwyt i spalony mogą zakończyć akcję wcześniej.
+Domyślnie losujemy mecz. Aby odtworzyć konkretny początek, dodaj do adresu parametr `?seed=…`: `0` rozegranie spod własnej bramki (trzy akcje), `8` rozegranie od środka pola (dwie akcje), `6` drybling 1 na 1, `7` obrona 2 na 1, `5` rzut karny, `15` wolej, `9` główka, `30` strzał, `19` pressing, `1` rzut wolny, `2` przechwyt, `24` rzut rożny. Parametr `debug` udostępnia stan gry jako `window.game` dla testów automatycznych.
+
+Rozegranie składa się z kilku osobnych akcji w tej samej minucie. Na pełnym boisku widać wszystkich 22 zawodników. W etapach rozegrania możliwe jest tylko podanie: naciągasz strzałkę, dotykasz piłki na ekranie kontaktu, a gdy partner przyjmie piłkę, akcja się kończy. Spod własnej bramki przechodzisz do środka pola, a stamtąd pod pole karne rywala, gdzie możesz strzelać albo podać. Partner nigdy nie odgrywa piłki w tej samej akcji: pod bramką sam strzela, dalej od bramki akcja kończy się przyjęciem. Przechwyt lub spalony przerywa łańcuch.
 
 ## Pierwszy gol w powtarzalnym teście
 
-Parametr `?fixtures` uruchamia osiem ustalonych scenariuszy do testu interfejsu. Instrukcja poniżej odnosi się do pierwszego z nich.
+Parametr `?fixtures` uruchamia dziesięć ustalonych scenariuszy do testu interfejsu (strzał, podanie, drybling, główka, rzut wolny, przechwyt, rzut rożny, obrona, karny, wolej). Instrukcja poniżej odnosi się do pierwszego z nich.
 
-Naciągnij strzałkę w przeciwnym kierunku do celu. Na ekranie 390 × 844 zacznij w punkcie (180, 490), przeciągnij o 15 pikseli w prawo i 138 w dół, po czym puść. Na osobnym ekranie dotknij ruchomej piłki nieco poniżej środka. Pozycja palca względem piłki w ostatniej wyświetlonej klatce decyduje o torze. Trafienie od dołu podbija piłkę, górna część daje niski strzał, a przy główce kieruje piłkę w dół. Trafienie z lewej podkręca w prawo i odwrotnie. Moc jest zablokowana od chwili zwolnienia naciągu. Chybienie i przekroczenie czasu kończą sytuację.
+Naciągnij strzałkę w przeciwnym kierunku do celu. Na ekranie 390 × 844 zacznij w punkcie (180, 490), przeciągnij o 15 pikseli w prawo i 138 w dół, po czym puść. Na osobnym ekranie dotknij ruchomej piłki nieco poniżej środka. Pozycja palca względem piłki w ostatniej wyświetlonej klatce decyduje o torze. Trafienie od dołu podbija piłkę, górna część daje niski strzał, a przy główce kieruje piłkę w dół. Trafienie z lewej podkręca w prawo i odwrotnie. Moc jest zablokowana od chwili zwolnienia naciągu.
 
-Kierunek na partnera oznacza podanie, na bramkę strzał. Przy dośrodkowaniu główka jest obowiązkowa. Piłka przelatuje wysoko i szybciej. Podczas dryblingu zawodnik biegnie sam, a przesuwanie palca w bok zmienia tor biegu. Przy przechwycie wskaż kierunek biegu ruchem palca. Powtórz przywraca początek sytuacji i wynik. Po 2,6 s następuje kolejna sytuacja. Przycisk pozwala przyspieszyć przejście.
+Nie ma „pudła” przy stukaniu: dotknięcie obok piłki zostawia tylko ślad na ekranie i możesz próbować dalej, ile razy chcesz. Jeśli piłka opuści kadr bez trafienia, sytuacja kończy się jako „Brak kontaktu”. Niecelny strzał nazywa się „Obok bramki” albo „Nad poprzeczką”.
+
+Kierunek na partnera oznacza podanie, na bramkę strzał. Przy dośrodkowaniu główka jest obowiązkowa. Gdy piłka spada w powietrzu, strzał staje się wolejem. Powtórz przywraca początek sytuacji i wynik.
 
 ## Pojedynki i stałe fragmenty
 
-Podczas dryblingu mecz zatrzymuje się na osobnym ekranie. Dotknij murawy i przesuń palec o około 15% szerokości ekranu w lewo albo prawo. Możesz puścić palec lub dalej korygować kierunek. Po minięciu obrońcy znowu zobaczysz boisko. W obronie podążaj za piłką przy nodze nadbiegającego napastnika. Uwaga na jego pierwszy zwód. Przegrany pojedynek otwiera rywalowi drogę do strzału. Przycisk Powtórz odtwarza tę samą próbę.
+Drybling to zawsze 1 na 1. Obrona to jedyna sytuacja z dwoma rywalami: 2 na 1. Na ekranie pojedynku zawodnik idzie tam, gdzie przesuwasz palec, płynnie w każdą stronę, także do tyłu. Nic nie biegnie samo do przodu. Akcja przechodzi dalej dopiero, gdy zawodnik przekroczy świecącą linię mety albo straci lub odbierze piłkę. W ataku zwód w jedną stronę i ostre ścięcie w drugą mija obrońcę. Bieg prosto na niego kończy się wślizgiem. W obronie rywal z piłką podaje, gdy się zbliżysz, chyba że stoisz w linii podania. Zamknij linię, a po podaniu atakuj piłkę. Jeśli rywale przejdą za linię, ich wykończenie (gol, parada lub pudło) jest już tylko w komentarzu.
 
-Na wolnym i rożnym piłka stoi aż do dotyku. Przy rożnym wyceluj w partnera po lewej stronie pola karnego i naciągnij prawie do końca. Dotknij około jednej czwartej promienia poniżej środka. W otwartej grze większa moc skraca czas na trafienie piłki.
+Na wolnym, rożnym i karnym piłka stoi aż do dotyku. Przy karnym pole karne jest puste, a bramkarz rzuca się na wybraną stronę. Przy rożnym wyceluj w partnera po lewej stronie pola karnego i naciągnij prawie do końca. Dotknij około jednej czwartej promienia poniżej środka. W otwartej grze większa moc skraca czas na trafienie piłki.
 
-Testy w moments.test.mjs sprawdzają oba pojedynki, obronę, gola rywali, stałe fragmenty, kontakt z rękawicami, bramki po odbiciu i odpowiedź siatki.
+Testy w duel.test.mjs sprawdzają pojedynki, chain.test.mjs łańcuch rozegrania, a moments.test.mjs stałe fragmenty, komentarz po przegranej obronie, kontakt z rękawicami, bramki po odbiciu i odpowiedź siatki.
 
 ## Pokrycie scenariuszy
 
 | Numery z briefu | Kontrola |
 |---|---|
-| 1–4 | physics.test.mjs i game.test.mjs sprawdzają bramkę, pudło, prędkość i zmianę krzywizny |
-| 5–8 | game.test.mjs sprawdza odegranie, dalszego partnera, podanie na wybieg i odbiór. physics.test.mjs sprawdza lot długiego podania |
-| 9–12 | Parada, słupek i poprzeczka, główka oraz skuteczny i zatrzymany drybling |
+| 1–4 | physics.test.mjs i game.test.mjs sprawdzają bramkę, strzał obok, prędkość i zmianę krzywizny |
+| 5–8 | game.test.mjs sprawdza wykończenie partnera bez odegrania, dalszego partnera, podanie na wybieg, karnego i woleja. chain.test.mjs sprawdza trzy akcje rozegrania w jednej minucie. physics.test.mjs sprawdza lot długiego podania |
+| 9–12 | Parada, słupek i poprzeczka, główka, drybling 1 na 1 i obrona 2 na 1 sterowane palcem |
 | 13–16 | Blok muru, ruch partnera, attributes.test.mjs i porównanie prędkości przy zmęczeniu |
-| 17 | smoke.cjs emuluje dotyk w Chromium, sprawdza naciąg, chybienie, gol z dotknięcia ruchomej piłki, spóźnienie, przejście dalej i powtórkę. contact.test.mjs sprawdza też stałość prędkości początkowej przy zmianie kontaktu. Sprawdzamy także automatyczne przejście do dryblingu, minięcie obrońcy, główkę i obrót ekranu |
-| 18 | match.test.mjs wymusza 800 sytuacji i sprawdza zakończenia, współrzędne i zerowanie wyniku. Stabilność na fizycznym urządzeniu pozostaje do sprawdzenia |
+| 17 | smoke.cjs emuluje dotyk w Chromium: naciąg, kilka stuknięć obok piłki bez końca akcji, brak kontaktu po wyjściu piłki z kadru, gol, podanie, drybling palcem, główkę, stały fragment, obronę zakończoną komentarzem, karnego, woleja, komentarz na żywo, etap tylko z podaniem i obrót ekranu |
+| 18 | match.test.mjs rozgrywa 60 meczów przez wszystkie dwanaście typów akcji, sprawdza współrzędne, upływ minut, tę samą minutę w łańcuchu i koniec meczu w 90. minucie. Stabilność na fizycznym urządzeniu pozostaje do sprawdzenia |
 
 Na iPhonie sprawdzić w Safari orientacje, gesty przy krawędziach, przerwanie dotyku, powrót z tła i 20 minut powtórek. Zmierzyć opóźnienie wejścia, czas klatki i pamięć. Oddzielnie przeprowadzić próby z graczami pod kątem czytelności lotu i satysfakcji z decyzji. Tych pomiarów jeszcze nie wykonano.

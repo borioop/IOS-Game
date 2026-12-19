@@ -157,7 +157,114 @@ function pitch(w,h){
   return grass
 }
 
-export function closeup(c,w,h,ball,aim,remaining){
+// Screen-space effects on the contact screen: turf bursts at every bounce,
+// ripples where a tap missed, and a burst when the foot meets the ball.
+function effects(c,contact,ball,dt){
+  const fx=contact.fx??={parts:[],seen:0}
+  const path=contact.path
+  const progress=path.stationary?0:Math.min(1,contact.time/path.duration)
+  while(path.bounces&&fx.seen<path.bounces.length&&path.bounces[fx.seen].at<=progress){
+    const {power}=path.bounces[fx.seen++]
+    fx.parts.push({type:'ring',x:ball.x,y:ball.ground,r:ball.r*(.9+power),age:0,life:.45})
+    for(let i=0;i<8+10*power;i++){
+      const a=-Math.PI*(.1+.8*Math.random())
+      const v=ball.r*(2.5+5*power)*(.4+.6*Math.random())
+      fx.parts.push({type:'blade',x:ball.x+(Math.random()-.5)*ball.r,y:ball.ground,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+        rot:Math.random()*6,vrot:(Math.random()-.5)*20,len:ball.r*(.12+.1*Math.random()),age:0,life:.5+.3*Math.random(),
+        color:['#c3f58a','#82d968','#5bb85e','#e9ffc0'][i%4]})
+    }
+    fx.parts.push({type:'dust',x:ball.x,y:ball.ground-ball.r*.2,r:ball.r*(.8+power),age:0,life:.55})
+  }
+  for(const q of fx.parts){
+    q.age+=dt
+    if(q.type==='blade'){
+      q.vy+=ball.r*14*dt
+      q.x+=q.vx*dt
+      q.y+=q.vy*dt
+      q.rot+=q.vrot*dt
+    }
+  }
+  fx.parts=fx.parts.filter(q=>q.age<q.life)
+  for(const q of fx.parts){
+    const t=q.age/q.life
+    c.save()
+    if(q.type==='ring'){
+      c.globalAlpha=(1-t)*.7
+      c.strokeStyle='#efffd8'
+      c.lineWidth=Math.max(1.5,q.r*.06*(1-t))
+      c.beginPath()
+      c.ellipse(q.x,q.y,q.r*(.5+t),q.r*(.13+.25*t),0,0,tau)
+      c.stroke()
+    }else if(q.type==='blade'){
+      c.globalAlpha=1-t*t
+      c.strokeStyle=q.color
+      c.lineWidth=Math.max(1.5,q.len*.22)
+      c.translate(q.x,q.y)
+      c.rotate(q.rot)
+      c.beginPath()
+      c.moveTo(-q.len/2,0)
+      c.lineTo(q.len/2,0)
+      c.stroke()
+    }else if(q.type==='dust'){
+      const g=c.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*(1+t))
+      g.addColorStop(0,'#efffe4')
+      g.addColorStop(1,'#efffe400')
+      c.globalAlpha=.35*(1-t)
+      c.fillStyle=g
+      c.beginPath()
+      c.ellipse(q.x,q.y,q.r*(1+t),q.r*.55*(1+t),0,0,tau)
+      c.fill()
+    }
+    c.restore()
+  }
+  for(const tap of contact.taps||[]){
+    tap.age+=dt
+    if(tap.age>.45)continue
+    const t=tap.age/.45
+    c.save()
+    c.globalAlpha=1-t
+    c.strokeStyle='#ffffffcc'
+    c.lineWidth=2.5*(1-t)+.5
+    c.beginPath()
+    c.arc(tap.x,tap.y,10+t*34,0,tau)
+    c.stroke()
+    c.restore()
+  }
+}
+
+// The strike itself: a white core, a hot ring and speed streaks.
+export function strikeFlash(c,mark,ball){
+  const t=Math.min(1,mark.age/.16)
+  const r=(ball?.r||40)
+  c.save()
+  c.globalCompositeOperation='lighter'
+  const flare=c.createRadialGradient(mark.x,mark.y,0,mark.x,mark.y,r*1.3)
+  flare.addColorStop(0,'#ffffff')
+  flare.addColorStop(.3,'#fffa8a')
+  flare.addColorStop(1,'#ff990000')
+  c.globalAlpha=1-t*.6
+  c.fillStyle=flare
+  c.fillRect(mark.x-r*1.3,mark.y-r*1.3,r*2.6,r*2.6)
+  c.globalCompositeOperation='source-over'
+  c.strokeStyle='#64ffaa'
+  c.lineWidth=4*(1-t)+1
+  c.beginPath()
+  c.arc(mark.x,mark.y,r*(.3+1.2*t),0,tau)
+  c.stroke()
+  c.strokeStyle='#ffffffcc'
+  c.lineWidth=2
+  for(let i=0;i<10;i++){
+    const a=i*tau/10+.3
+    const r0=r*(.5+1.1*t),r1=r0+r*.35
+    c.beginPath()
+    c.moveTo(mark.x+Math.cos(a)*r0,mark.y+Math.sin(a)*r0)
+    c.lineTo(mark.x+Math.cos(a)*r1,mark.y+Math.sin(a)*r1)
+    c.stroke()
+  }
+  c.restore()
+}
+
+export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
   c.drawImage(pitch(w,h),0,0)
   const {x,y,r,ground}=ball
@@ -171,19 +278,33 @@ export function closeup(c,w,h,ball,aim,remaining){
   c.globalAlpha=1/(1+altitude*.58)
   disc(c,0,0,1,shade)
   c.restore()
+  if(contact)effects(c,contact,ball,dt)
   c.textAlign='center'
   c.font='800 '+Math.min(26,w*.056,h*.058)+'px system-ui'
   c.fillStyle='white'
   c.shadowBlur=7
   c.shadowColor='#002719'
-  c.fillText(aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':'Dotknij piłki',w/2,h*(aim.kind==='header'?.635:.19))
+  const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':
+    aim.kind==='pass'?'Dotknij piłki · podanie':'Dotknij piłki'
+  c.fillText(title,w/2,h*(aim.kind==='header'?.635:.19))
+  c.font='600 '+Math.min(14,w*.036)+'px system-ui'
+  c.fillStyle='#d9ffe9'
+  if(!contact?.path?.stationary)c.fillText('Brak kontaktu nie kończy akcji · stukaj, aż trafisz w piłkę',w/2,h*(aim.kind==='header'?.672:.225))
   const width=Math.min(w*.64,320)
   c.fillStyle='#ffffff33'
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width,4)
   c.fillStyle=remaining<.22?'#ffba61':'#95ffcd'
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width*remaining,4)
   c.font='bold 14px system-ui'
+  c.fillStyle='white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball)
+  // A ball in the air at hip height can be struck first time.
+  if(aim.kind!=='header'&&aim.kind!=='pass'&&(ball.air??0)>.55&&!contact?.path?.stationary){
+    c.font='900 '+Math.min(15,w*.04)+'px system-ui'
+    c.fillStyle='#ffe07a'
+    c.shadowBlur=6
+    c.fillText('WOLEJ',x,y-r*1.25)
+  }
   c.restore()
 }

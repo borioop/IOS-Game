@@ -1,8 +1,11 @@
 import {pose} from './keeper.mjs'
+import {ARENA} from './duel.mjs'
+import {createFx,spawn,stepFx,drawGround,drawAir,frameWobble} from './fx.mjs'
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 let cached
+let effects=createFx(),effectsOwner=null,cam=null,camOwner=null,lastFrame=0
 function gradient(c, y, h, ...colors) {
   const g = c.createLinearGradient(0,y,0,y+h)
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
@@ -63,30 +66,67 @@ function stand(w,h,edge) {
   return layer
 }
 
-export function render(c,w,h,state,underlay) {
+// Pixels per metre on the duel screen, for turning finger motion into metres.
+export function duelScale(w,h){return {x:Math.min(w/11,h/16),y:h*.052}}
+
+// Eases camera values. A new highlight (new state object) snaps the camera.
+function follow(target,dt){
+  if(!cam){cam={...target};return cam}
+  for(const key in target){
+    const up=key==='focus'&&target[key]>cam[key]
+    const rate={focus:up?5:1.9,zoom:3,offset:3.2,depth:3,look:3.6,wide:3}[key]||4
+    cam[key]+=(target[key]-cam[key])*(1-Math.exp(-dt*rate))
+  }
+  return cam
+}
+
+export function render(c,w,h,state,overlay) {
   const {hero,ball:b,players,time=0}=state
+  const now=performance.now()
+  const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000))
+  lastFrame=now
+  if(effectsOwner!==state){effects=createFx();effectsOwner=state}
+  if(state.fx?.length)for(const e of state.fx.splice(0))spawn(effects,e)
+  stepFx(effects,dt)
+  if(camOwner!==state){cam=null;camOwner=state}
   const edge=Math.round(clamp(h*.17,76,176))
   const top=edge+clamp(h*.072,30,78)+Math.min(50,w*.032)
-  // Slide the camera's reference plane towards our own goal. All projection
-  // calculations use the same local metres, including touch ray inversion.
-  const offset=clamp(b.y-25,0,80)
-  const deep=clamp((offset-55)/14,0,1)
-  const depth=clamp(Math.max(hero.y,b.y)-offset+2,22,32)+deep*11
-  const magnify=y=>1/(1-clamp(y-offset,-90,48)*.012)
   const span=Math.max(96,h-top-(h<520?85:132))
-  const wide=clamp((-b.x-8)/25,0,1)*clamp(1-offset/8,0,1)
-  const duel=state.phase==='run'||(state.phase==='end'&&['dribble','tackle'].includes(state.kind)&&state.playing)
+  const duel=state.phase==='run'||(state.phase==='end'&&!!state.duelPlayers&&!state.beat)
   const duelZoom=Math.min(w/11,h/16)
-  const zoom=duel?duelZoom:(1-wide)*clamp(Math.min(w/31,span/14),8,42)+wide*Math.min(w/49,span/14)
-  // Pan towards the ball, keeping the near touchline in view on portrait screens.
+
+  // Camera targets. Everything below projects through the eased values.
+  const shotKind=['shot','header','volley','rebound'].includes(state.kind)||b.inNet
+  let focusTarget=0
+  if(state.phase==='flight'&&shotKind)focusTarget=clamp((11-b.y)/9,0,1)
+  if((state.phase==='catch'||state.phase==='end'&&state.finish)&&cam)focusTarget=cam.focus
+  if(state.phase==='out'||state.gone)focusTarget=0
+  // Passing stages: a high, flatter broadcast view (weaker perspective) so most
+  // of the pitch and both teams fit, with the centre circle reading as a circle.
+  const pass=!!state.passOnly
+  const tiltTarget=pass?.006:.012
+  let offsetTarget=clamp(b.y-25,0,80),depthTarget=clamp(Math.max(hero.y,b.y)-offsetTarget+2,22,32)+clamp((offsetTarget-55)/14,0,1)*11
+  const zoomTarget=pass?clamp(w/42,6.5,30):clamp(Math.min(w/31,span/14),8,42)
+  if(pass){
+    const ratio=.8,ahead=span*.66/(ratio*zoomTarget)
+    offsetTarget=clamp(b.y-ahead,0,80)
+    const k=ratio*zoomTarget*(1-tiltTarget*(b.y-offsetTarget))/span
+    depthTarget=1/(k+tiltTarget)
+  }
+  const wideTarget=pass?0:clamp((-b.x-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
+  const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=follow({
+    offset:offsetTarget,depth:depthTarget,zoom:zoomTarget,look:clamp(b.x,-26,26),wide:wideTarget,focus:focusTarget,tilt:tiltTarget},dt)
+  const magnify=y=>1/(1-clamp(y-offset,-90,.576/tilt)*tilt)
+  const zoom=(1-wide)*baseZoom+wide*Math.min(w/49,span/14)
   const safe=(w*.5-18)/(magnify(b.y)*zoom)
-  const pan=-14*wide+(1-wide)*Math.sign(b.x)*Math.max(Math.min(Math.abs(b.x),12)*.15,Math.abs(b.x)-safe)
+  const pan=-14*wide+(1-wide)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
     y-=offset
-    return [w/2+(x-pan)*zoom*perspective, top+span*y*perspective*(1/depth-.012)-z*zoom*perspective*.94]
+    return [w/2+(x-pan)*zoom*perspective, top+span*y*perspective*(1/depth-tilt)-z*zoom*perspective*.94]
   }
+  const scaleAt=y=>duel?duelZoom:zoom*magnify(y)
   function path(points,color,width=0){
     c.beginPath()
     for(const [x,y] of points)c.lineTo(x,y)
@@ -95,178 +135,23 @@ export function render(c,w,h,state,underlay) {
   }
   const pitch=(pts,color,width)=>path(pts.map(p=>project(...p)),color,width)
   function oval(x,y,rx,ry,col,width=0){
-    c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau)
+    c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,tau)
     if(width){c.strokeStyle=col;c.lineWidth=width;c.stroke()}
     else{c.fillStyle=col;c.fill()}
   }
-  c.save()
-  c.lineCap=c.lineJoin='round'
-  if(duel){
-    c.fillStyle=gradient(c,0,h,'#092f39','#117352','#168768')
-    c.fillRect(0,0,w,h)
-    for(let i=0;i<10;i+=2){
-      c.fillStyle='#fffeee09'
-      c.fillRect(0,h*i/10,w,h/10)
-    }
-    for(const x of [-4.7,4.7])pitch([[x,0],[x,30]],'#c5ffe498',2)
-    const field=state.duelPlayers || [hero,state.defenders[0]]
-    const mode=state.pair?'2 na 2':field.length===3?'1 na 2':'1 na 1'
-    const textX=w>h*1.6?w*.18:w/2, textY=w>h*1.6?h*.46:state.defending&&state.duo?h*.14:h*.17
-    const [x,y]=project(hero.x,hero.y)
-    c.fillStyle='#f6ffff'
-    c.textAlign='center'
-    c.font='900 '+Math.min(24,w*.058,h*.05)+'px system-ui'
-    c.fillText((state.defending?'ODBIÓR   /   ':'DRYBLING   /   ')+mode,textX,textY)
-    if(!state.playing){
-      c.font='600 '+Math.min(15,w*.039,h*.035)+'px system-ui'
-      c.fillText('Dotknij i przesuń palec w bok',textX,textY+h*.055)
-      for(const side of [-1,1]){
-        const end=x+side*duelZoom*3
-        path([[x+side*duelZoom,y],[end,y]],'#a5ffce',3)
-        path([[end-side*10,y-8],[end,y],[end-side*10,y+8]],'#a5ffce',3)
-      }
-    }
-    if(state.duelPass){
-      const {from,to}=state.duelPass
-      c.setLineDash([5,7])
-      path([project(from.x,from.y),project(to.x,to.y)],'#f5ffe7a8',2)
-      c.setLineDash([])
-    }
-    for(const p of [...field].sort((a,b)=>a.y-b.y))athlete(p)
-    football()
-    c.restore()
-    return project
-  }
-  const miss=state.phase==='out'||state.gone
-  const focus=miss?Math.min(.33,state.focus||0):state.focus||0
-  if(miss){
-    const [,y]=project(b.x,b.y,b.z)
-    const lift=clamp(h*.22-y,0,h*.48)
-    c.fillStyle='#061425'
-    c.fillRect(0,0,w,h)
-    c.translate(0,lift)
-  }
-  if(focus){
-    const scale=1+focus*Math.min(1.6,w*.34/(zoom*4.5)-1)
-    c.translate(w/2,h*.47*focus+top*(1-focus))
-    c.scale(scale,scale)
-    c.translate(-w/2,-top)
-  }
-  const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge)
-  if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
-  else c.drawImage(stadium,0,0,w,h)
-  if(miss){
-    c.fillStyle=gradient(c,-h*.5,h*.5,'#010616','#061425','#050d23')
-    c.fillRect(-w,-h*.5,w*3,h*.5)
-  }
-  c.lineCap=c.lineJoin='round'
-  for(let i=0;i<110;i+=9){
-    if(i<offset-30||i>offset+44)continue
-    pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
-  }
-  c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
-  c.fillRect(0,edge-scroll,w,top-edge)
-  const chalk='#eeffefc9',lw=clamp(zoom*.095,1.3,3)
-  pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
-  if(offset>0){
-    pitch([[-34,52.5],[34,52.5]],chalk,lw)
-    pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
-    oval(...project(0,52.5),lw*1.6,lw,chalk)
-  }
-  if(offset>52){
-    const box=[[-3.66,105],[-3.66,105,2.44],[3.66,105,2.44],[3.66,105]]
-    for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-      pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
-    oval(...project(0,94),lw*1.6,lw,chalk)
-    const limit=Math.acos(5.5/9.15)
-    pitch(Array.from({length:45},(_,i)=>{
-      const a=limit*(i/22-1)
-      return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
-    }),chalk,lw)
-    for(let i=0;i<=30;i++){
-      const x=-3.66+.244*i
-      pitch([[x,105,2.44],[x,106.7,2.44],[x,106.7]],'#d5ffff80',.8)
-    }
-    for(let i=0;i<=10;i++)pitch([[-3.66,106.7,.244*i],[3.66,106.7,.244*i]],'#d5ffff80',.8)
-    pitch(box,'#153343',lw*2.7)
-    pitch(box,'white',lw*1.8)
-  }
-  for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-    pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
-  if(state.scenario===6){
-    pitch([[-34,0],[-34,0,1.9]],chalk,2)
-    pitch([[-34,0,1.9],[-32.65,0,1.57],[-34,0,1.25]],'#ff5148')
-    pitch(Array.from({length:17},(_,i)=>[-34+Math.cos(i*Math.PI/32),Math.sin(i*Math.PI/32)]),chalk,lw)
-  }
-  oval(...project(0,11),lw*1.6,lw,chalk)
-  const angle=Math.acos(5.5/9.15)
-  pitch(Array.from({length:45},(_,i)=>{
-    const a=angle*(i/22-1)
-    return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
-  }),chalk,lw)
-  // Recessed net flexes only near the ball, behind the line.
-  function net(x,z){
-    const n=b.netImpact
-    if(!n)return [x,-1.7,z]
-    const d=Math.hypot(n.x-x,n.z-z)
-    const t=n.age-d*.052
-    const wave=t<0?0:Math.sin(22*t)*Math.exp(-5*t-.84*d)
-    const push=(n.depth*Math.exp(-d*d)+n.force*wave)*Math.min(1,(3.66-Math.abs(x))*2)
-    return [x,-1.7-push,z]
-  }
-  pitch([[-3.66,0],[-3.66,-1.7],[3.66,-1.7],[3.66,0]],'#00223788')
-  for(let i=0;i<=30;i++){
-    const x=-3.66+i*.244
-    pitch([...Array.from({length:11},(_,n)=>net(x,n*.244)),[x,0,2.44]],'#dbffff91',.7)
-  }
-  for(let j=0;j<=10;j++){
-    const z=.244*j
-    pitch([[-3.66,0,z],...Array.from({length:31},(_,n)=>net(-3.66+n*.244,z)),[3.66,0,z]],'#dbffff91',.7)
-  }
-  for(let i=1;i<7;i++){
-    const y=-1.7*i/7
-    pitch([[-3.66,y,2.44],[3.66,y,2.44]],'#dbffff91',.7)
-    for(const side of [-3.66,3.66]) pitch([[side,y],[side,y,2.44]],'#dbffff91',.7)
-  }
-  const frame=[[-3.66,0],[-3.66,0,2.44],[3.66,0,2.44],[3.66,0]]
-  pitch(frame,'#174457',lw*2.7)
-  pitch(frame,'#fff',lw*1.8)
-  underlay?.(project)
-  function goalie(p){
-    const scale=zoom*magnify(p.y)
-    oval(...project(p.x,p.y),scale*(.78+Math.abs(p.dive)),scale*.18,'#00142972')
-    for(const {from,to,r,color} of pose(p)){
-      const a=project(from[0],p.y,from[1]),d=project(to[0],p.y,to[1])
-      const radius=r*scale
-      if(from===to)oval(...a,radius,radius*.94,color)
-      else path([a,d],color,radius*2)
-    }
-  }
-  function athlete(p){
-    if(p.team==='keeper')return goalie(p)
-    if(!duel && (p.y<offset-35||p.y>offset+48))return
-    const home=p.team==='home', keeper=p.team==='keeper', active=p===hero
-    const shirt=keeper?'#ffcd42':home?'#f7ffff':'#ff5749'
-    const trim=keeper?'#bd640b':home?'#a0c9d4':'#b42a32'
-    const pants=home?'#102743':keeper?'#3a2c39':'#7b2037'
-    const skin=['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
+
+  // Ground marks: shadows and the hero ring always sit under bodies and ball.
+  function groundMark(p){
     const [x,y]=project(p.x,p.y)
-    const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
-    const speed=Math.hypot(p.vx||0,p.vy||0)
-    const moving=(state.aiming&&state.pressing&&p!==hero)||(state.phase==='run'&&state.playing)||(state.phase==='flight'&&!b.inNet)
-    const running=moving?clamp(speed/4,0,1):0
-    const stride=Math.sin(time*16+(p.number||0))*running
-    const dive=p.dive||0
-    const kicking=p===state.last && state.phase==='flight' && ['shot','pass','dribble'].includes(state.kind)
-    const swing=kicking ? Math.sin(Math.PI*clamp(state.elapsed/.26,0,1)) : 0
-    // On steep camera angles, plant the support foot alongside the ball.
-    const lean=active && b.z<.6 ? clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86 : 0
-    const breath=Math.sin(time*3+(p.number||0))*.017
+    const s=p.team==='keeper'?scaleAt(p.y):duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
+    if(p.team==='keeper'){
+      oval(x,y,s*(.78+Math.abs(p.dive||0)),s*.18,'#00142972')
+      return
+    }
     c.save()
     c.translate(x,y)
     c.scale(s,s)
-    if(active) {
+    if(p===hero){
       oval(0,0,.81,.38,'#5fffd02e')
       oval(0,0,.8,.39,'#071f35cc',.18)
       oval(0,0,.8,.39,'#5affc4',.107)
@@ -278,33 +163,97 @@ export function render(c,w,h,state,underlay) {
     c.restore()
     oval(.25,.05,.69,.19,'#05203957')
     oval(.04,0,.42,.12,'#001d38a8')
-    c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075)
-    c.rotate(dive*1.03-.16*swing+running*clamp((p.vx||0)*.021,-.17,.17))
+    c.restore()
+  }
+  function ballShadow(){
+    if(state.gone||b.z>14)return
+    const [bx,by]=project(b.x,b.y)
+    const r=duel?duelZoom*.3:clamp(zoom*magnify(b.y)*.26,5,12)
+    const lift=clamp(b.z/3,0,1)
+    oval(bx,by,r*(1+lift*.5),r*.44*(1+lift*.5),'rgba(0,22,45,'+(.48*(1-lift*.6))+')')
+    if(b.z>.5&&b.y>0) oval(bx,by,r*1.4,r*.67,'#fff9',1)
+  }
+
+  function goalie(p,holding){
+    const scale=scaleAt(p.y)
+    const parts=pose(p)
+    const draw=({from,to,r,color})=>{
+      const a=project(from[0],p.y,from[1]),d=project(to[0],p.y,to[1])
+      const radius=r*scale
+      if(from===to)oval(...a,radius,radius*.94,color)
+      else path([a,d],color,radius*2)
+    }
+    for(const part of parts)if(!part.glove)draw(part)
+    // A caught ball sits between the chest and the gloves.
+    // Drawn a little smaller so the body and arms stay readable around it.
+    if(holding)football(.74)
+    for(const part of parts)if(part.glove){
+      const [x,y]=project(part.from[0],p.y,part.from[1])
+      oval(x,y,part.r*scale,part.r*scale,'#082742',.75)
+      draw(part)
+    }
+  }
+
+  function athlete(p){
+    if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
+    const home=p.team==='home', gk=!!p.gk
+    const active=p===hero
+    const shirt=gk?'#5be38c':home?'#f7ffff':'#ff5749'
+    const trim=gk?'#1d8a4f':home?'#a0c9d4':'#b42a32'
+    const pants=gk?'#173b2c':home?'#102743':'#7b2037'
+    const skin=['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
+    const [x,y]=project(p.x,p.y)
+    const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
+    const speed=Math.hypot(p.vx||0,p.vy||0)
+    const moving=(state.aiming&&state.pressing&&p!==hero)||(state.phase==='run'&&state.playing)||
+      (state.phase==='flight'&&!b.inNet)||(state.phase==='end'&&speed>.4)
+    const running=moving?clamp(speed/4,0,1):0
+    const stride=Math.sin(time*16+(p.number||0))*running
+    const kicking=p===state.last && ['flight','out'].includes(state.phase) && ['shot','pass','dribble','volley'].includes(state.kind)
+    const swing=kicking ? Math.sin(Math.PI*clamp(state.elapsed/.26,0,1)) : 0
+    const volley=kicking&&state.kind==='volley'
+    const slide=p.slide||0
+    const scorer=state.phase==='end'&&state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+    const cheer=scorer?1:0
+    const hop=cheer*Math.abs(Math.sin(time*8+(p.number||0)))*.16
+    // On steep camera angles, plant the support foot alongside the ball.
+    const lean=active && b.z<.6 && !duel ? clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86 : 0
+    const breath=Math.sin(time*3+(p.number||0))*.017
+    c.save()
+    c.translate(x,y)
+    c.scale(s,s)
+    c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075-hop+slide*.32)
+    const side=Math.sign(p.vx||1)
+    c.rotate(slide*-1.15*side+(volley?-.42*swing:-.16*swing)+running*clamp((p.vx||0)*.021,-.17,.17))
     const segment=(a,b,color,width)=>path([a,b],color,width)
     const dark='#102036'
-    for(const side of [-1,1]){
-      const knee=[side*(.21+stride*.11),-.45]
-      const follow=side===1?swing:0
-      const foot=[side*(.25+stride*.14)+follow*.32,-.05+side*stride*.14-follow*.62]
+    for(const leg of [-1,1]){
+      const knee=[leg*(.21+stride*.11),-.45]
+      const follow=leg===1?swing:0
+      let foot=[leg*(.25+stride*.14)+follow*.32,-.05+leg*stride*.14-follow*.62]
+      if(volley&&leg===1){knee[0]+=.28*swing;knee[1]-=.25*swing;foot=[.25+.55*swing,-.05-.72*swing]}
+      if(slide&&leg===side){knee[0]+=leg*.3*slide;foot=[leg*(.25+.62*slide),-.05-.12*slide]}
       segment(knee,foot,dark,.2)
-      segment(knee,foot,shirt,.14)
-      segment(foot,[foot[0]+side*.12,foot[1]],dark,.15)
-      segment([side*.13,-.78],knee,skin,.2)
-      segment([side*.13,-.78],[side*.175,-.59],pants,.255)
+      segment(knee,foot,gk?'#173b2c':shirt,.14)
+      segment(foot,[foot[0]+leg*.12,foot[1]],dark,.15)
+      segment([leg*.13,-.78],knee,skin,.2)
+      segment([leg*.13,-.78],[leg*.175,-.59],pants,.255)
     }
     const shoulder=-1.24+breath
-    for(const side of [-1,1]){
-      const elbow=[side*.415,shoulder+(keeper?.07:.265)+side*stride*.2-swing*.27]
-      const hand=[side*(keeper?.76:.5),elbow[1]+(keeper?-.2:.19)]
+    for(const arm of [-1,1]){
+      let elbow=[arm*.415,shoulder+(gk?.07:.265)+arm*stride*.2-swing*.27]
+      let hand=[arm*(gk?.76:.5),elbow[1]+(gk?-.2:.19)]
+      if(volley){elbow=[arm*.5,shoulder+.05];hand=[arm*.8,shoulder-.12]}
+      if(cheer){elbow=[arm*.38,shoulder-.32];hand=[arm*.46+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
-      if(keeper) oval(...hand,.113,.126,'white')
-      segment([side*.19,shoulder],elbow,trim,.2)
-      segment([side*.19,shoulder],[elbow[0]*.91,elbow[1]-.02],shirt,.165)
+      if(gk) oval(...hand,.113,.126,'#e9fff1')
+      segment([arm*.19,shoulder],elbow,trim,.2)
+      segment([arm*.19,shoulder],[elbow[0]*.91,elbow[1]-.02],shirt,.165)
     }
     path([[-.31,shoulder],[-.14,shoulder-.1],[.14,shoulder-.1],[.31,shoulder],[.24,-.72],[-.245,-.72]],trim)
     path([[-.31,shoulder],[-.12,shoulder-.1],[.17,shoulder-.1],[.24,shoulder],[.17,-.8],[-.23,-.76]],shirt)
     path([[-.25,shoulder-.025],[-.13,shoulder-.087],[.13,shoulder-.087],[.23,shoulder-.03]],home?'#21d4a0':'#fff',.043)
-    c.fillStyle=home||keeper?dark:'#fff'
+    c.fillStyle=home?dark:'#fff'
     c.textAlign='center'
     c.font='900 30px sans-serif'
     c.save()
@@ -315,8 +264,8 @@ export function render(c,w,h,state,underlay) {
     const hair=p.number%5===0?'#87421d':'#1f1923'
     oval(0,shoulder-(home?.29:.39),.225,home?.204:.132,hair)
     oval(-.05,shoulder-.444,.15,.076,hair)
-    if(!home) for(const side of [-1,1]) oval(side*.086,shoulder-.207,.023,.023,dark)
-    if(active) {
+    if(!home) for(const eye of [-1,1]) oval(eye*.086,shoulder-.207,.023,.023,dark)
+    if(active && !cheer) {
       const t=shoulder-.73+Math.sin(time*4)*.05
       path([[-.27,t-.18],[.27,t-.18],[0,t+.09]],dark)
       path([[-.205,t-.15],[.205,t-.15],[0,t+.044]],'#56ffbe')
@@ -324,9 +273,10 @@ export function render(c,w,h,state,underlay) {
     c.restore()
   }
 
-  function football(){
+  function football(size=1){
+    if(state.gone)return
     const [x,y]=project(b.x,b.y,b.z)
-    const radius=duel?duelZoom*.29:clamp(zoom*magnify(b.y)*.216,4.1,13)
+    const radius=(duel?duelZoom*.29:clamp(zoom*magnify(b.y)*.216,4.1,13))*size
     c.save()
     c.translate(x,y)
     c.rotate((b.x+b.y)*3)
@@ -345,14 +295,15 @@ export function render(c,w,h,state,underlay) {
   }
   // Taper a luminous wake along actual simulation samples. Width and
   // brightness follow launch power. No prediction is used in this layer.
-  if(!state.gone && state.trail?.length>1 && state.power>=.74 &&
-      ['shot','header'].includes(state.kind) && ['flight','out'].includes(state.phase) && !b.inNet){
+  function trail(){
+    if(state.gone || !(state.trail?.length>1) || state.power<.74 ||
+      !['shot','header','volley'].includes(state.kind) || !['flight','out'].includes(state.phase) || b.inNet)return
     const points=state.trail.map(q=>project(q.x,q.y,q.z))
     points.push(project(b.x,b.y,b.z))
     const width=clamp(zoom*magnify(b.y)*.45,7,18)*state.power
-    const edge=(q,i,side)=>{
+    const side=(q,i,k)=>{
       const [x,y]=q,[a,d]=points[i-1]||q,[e,f]=points[i+1]||q
-      const factor=side*width*i/(points.length-1)/(Math.hypot(e-a,f-d)||1)
+      const factor=k*width*i/(points.length-1)/(Math.hypot(e-a,f-d)||1)
       return [x+(f-d)*factor,y-(e-a)*factor]
     }
     const [tipX,tipY]=points.at(-1)
@@ -363,7 +314,7 @@ export function render(c,w,h,state,underlay) {
     glow.addColorStop(.64,'#ff701335')
     glow.addColorStop(1,'#ffcb55ba')
     for(const k of [.95,.45,.17]){
-      path([...points.map((q,i)=>edge(q,i,k)),...points.map((q,i)=>edge(q,i,-k)).reverse()],glow)
+      path([...points.map((q,i)=>side(q,i,k)),...points.map((q,i)=>side(q,i,-k)).reverse()],glow)
     }
     const halo=c.createRadialGradient(tipX,tipY,0,tipX,tipY,width*2.35)
     halo.addColorStop(0,'#ffd559ae')
@@ -371,37 +322,212 @@ export function render(c,w,h,state,underlay) {
     oval(tipX,tipY,width*2.35,width*2.35,halo)
     c.restore()
   }
-  const [bx,by]=project(b.x,b.y)
-  const r=clamp(zoom*.26,5,12)
-  if(!state.gone&&!miss)oval(bx,by,r,r*.44,'#00162d7a')
-  if(!state.gone&&!miss&&b.z>.5) oval(bx,by,r*1.4,r*.67,'#fff9',1)
-  const layers=(state.gone?[...players]:[...players,b]).sort((p,q)=>p.y-q.y)
-  // Keep the touch point visible while aiming, including aerial receptions.
-  if(state.phase==='aim' && !state.gone)layers.push(...layers.splice(layers.indexOf(b),1))
-  for(const p of layers)p===b?football():athlete(p)
-  if(state.keeper?.save?.caught && !state.gone){
-    const keeper=state.keeper
-    for(const part of pose(keeper)){
-      if(!part.glove)continue
-      const [x,y]=project(part.from[0],keeper.y,part.from[1])
-      const radius=part.r*zoom*magnify(keeper.y)
-      oval(x,y,radius,radius,'#082742',.75)
-      oval(x,y,radius*.92,radius*.92,'white')
-    }
+
+  c.save()
+  c.lineCap=c.lineJoin='round'
+  if(effects.shake>.05){
+    c.translate(Math.sin(now*.09)*effects.shake,Math.cos(now*.11)*effects.shake*.6)
   }
-  if(b.inNet){
-    // Roof mesh and the front frame occlude the ball after it has crossed.
+  if(duel){
+    drawDuel()
+    c.restore()
+    return project
+  }
+  if(focus>.001){
+    const scale=1+focus*Math.min(1.6,w*.34/(zoom*4.5)-1)
+    c.translate(w/2,h*.47*focus+top*(1-focus))
+    c.scale(scale,scale)
+    c.translate(-w/2,-top)
+  }
+  const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
+  const stadium=stand(w,h,edge)
+  if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
+  else c.drawImage(stadium,0,0,w,h)
+  c.fillStyle='#0b624e'
+  c.fillRect(-w,h,w*3,h)
+  c.lineCap=c.lineJoin='round'
+  for(let i=0;i<110;i+=9){
+    if(i<offset-40||i>offset+60)continue
+    pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
+  }
+  c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
+  c.fillRect(0,edge-scroll,w,top-edge)
+  const chalk='#eeffefc9',lw=clamp(zoom*.095,1.3,3)
+  pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
+  if(offset>0){
+    pitch([[-34,52.5],[34,52.5]],chalk,lw)
+    pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
+    oval(...project(0,52.5),lw*1.6,lw,chalk)
+  }
+  if(offset>40){
+    for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
+      pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
+    oval(...project(0,94),lw*1.6,lw,chalk)
+    const limit=Math.acos(5.5/9.15)
+    pitch(Array.from({length:45},(_,i)=>{
+      const a=limit*(i/22-1)
+      return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
+    }),chalk,lw)
+  }
+  for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
+    pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
+  oval(...project(0,11),lw*1.6,lw,chalk)
+  const angle=Math.acos(5.5/9.15)
+  pitch(Array.from({length:45},(_,i)=>{
+    const a=angle*(i/22-1)
+    return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
+  }),chalk,lw)
+  for(const side of [-1,1]){
+    pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
+  }
+  // Recessed net flexes only near the ball, behind the line.
+  function net(x,z){
+    const n=b.netImpact
+    if(!n)return [x,-1.7,z]
+    const d=Math.hypot(n.x-x,n.z-z)
+    const t=n.age-d*.052
+    const wave=t<0?0:Math.sin(22*t)*Math.exp(-5*t-.84*d)
+    const push=(n.depth*Math.exp(-d*d)+n.force*wave)*Math.min(1,(3.66-Math.abs(x))*2)
+    return [x,-1.7-push,z]
+  }
+  // Back of the far goal: floor, rear mesh and side nets are behind everything.
+  pitch([[-3.66,0],[-3.66,-1.7],[3.66,-1.7],[3.66,0]],'#00223788')
+  for(let i=0;i<=30;i++){
+    const x=-3.66+i*.244
+    pitch([...Array.from({length:11},(_,n)=>net(x,n*.244)),[x,-1.7,2.44]],'#dbffff91',.7)
+  }
+  for(let j=0;j<=10;j++){
+    const z=.244*j
+    pitch([[-3.66,0,z],[-3.66,-1.7,z],...Array.from({length:31},(_,n)=>net(-3.66+n*.244,z)),[3.66,-1.7,z],[3.66,0,z]],'#dbffff91',.7)
+  }
+  for(let i=1;i<7;i++){
+    const y=-1.7*i/7
+    for(const side of [-3.66,3.66]) pitch([[side,y],[side,y,2.44]],'#dbffff91',.7)
+  }
+  for(const flag of [-1,1]){
+    pitch([[flag*34,0],[flag*34,0,1.9]],chalk,2)
+    pitch([[flag*34,0,1.9],[flag*32.65,0,1.57],[flag*34,0,1.25]],'#ff5148')
+  }
+
+  // Ground layer.
+  const visible=players.filter(p=>p.y>offset-40&&p.y<offset+62)
+  for(const p of visible)groundMark(p)
+  ballShadow()
+  drawGround(effects,c,project)
+
+  // Depth-sorted layer: far (small y) first. The goal frame sits at y=0, the
+  // own goal at y=105, so a player in front of a post is never covered by it.
+  const holding=state.keeper.save?.type==='catch'&&!state.gone
+  const items=visible.map(p=>({y:p.y,draw:()=>athlete(p)}))
+  if(!holding)items.push({y:b.y+(b.y>0&&b.y<.4?.4:0),draw:()=>{trail();football()}})
+  items.push({y:0,draw:farFrame})
+  if(offset>40)items.push({y:105,draw:ownGoal})
+  items.sort((p,q)=>p.y-q.y)
+  for(const item of items)item.draw()
+  drawAir(effects,c,project)
+  overlay?.(project)
+  if(effects.flash>.02){
+    c.fillStyle='rgba(220,255,245,'+(effects.flash*.22)+')'
+    c.fillRect(-w,-h,w*3,h*3)
+  }
+  c.restore()
+
+  function farFrame(){
+    const wobble=frameWobble(effects)
+    // Roof mesh sits above a ball resting in the net.
     for(let i=0;i<=30;i++){
       const x=-3.66+i*.244
       pitch([[x,0,2.44],net(x,2.44)],'#e5fffe63',.55)
     }
     for(let i=1;i<=7;i++)pitch([[-3.66,-1.7*i/7,2.44],[3.66,-1.7*i/7,2.44]],'#efffff70',.55)
+    c.save()
+    c.translate(wobble,0)
+    const frame=[[-3.66,0],[-3.66,0,2.44],[3.66,0,2.44],[3.66,0]]
+    pitch(frame,'#174457',lw*2.7)
     pitch(frame,'#fff',lw*1.8)
+    c.restore()
   }
-  c.restore()
+  function ownGoal(){
+    const box=[[-3.66,105],[-3.66,105,2.44],[3.66,105,2.44],[3.66,105]]
+    pitch(box,'#153343',lw*2.7)
+    pitch(box,'white',lw*1.8)
+    for(let i=0;i<=30;i++){
+      const x=-3.66+.244*i
+      pitch([[x,105,2.44],[x,106.7,2.44],[x,106.7]],'#d5ffff80',.8)
+    }
+    for(let i=0;i<=10;i++)pitch([[-3.66,106.7,.244*i],[3.66,106.7,.244*i]],'#d5ffff80',.8)
+  }
+
+  function drawDuel(){
+    c.fillStyle=gradient(c,0,h,'#092f39','#117352','#168768')
+    c.fillRect(-20,-20,w+40,h+40)
+    for(let i=0;i<10;i+=2){
+      c.fillStyle='#fffeee09'
+      c.fillRect(0,h*i/10,w,h/10)
+    }
+    for(const x of [-ARENA.x-.1,ARENA.x+.1])pitch([[x,ARENA.top-2],[x,ARENA.bottom+3]],'#c5ffe498',2)
+    const field=state.duelPlayers || [hero,state.defenders[0]]
+    const defending=!!state.defending
+    // The line to cross (attack) or to protect (defence).
+    const lineY=state.line??(defending?20.6:12.2)
+    const [lx0,ly]=project(-ARENA.x,lineY),[lx1]=project(ARENA.x,lineY)
+    const pulse=.55+.45*Math.sin(time*5)
+    c.save()
+    c.shadowBlur=12
+    c.shadowColor=defending?'#ff7b65':'#6dffc8'
+    c.setLineDash([12,9])
+    c.lineDashOffset=-time*30
+    path([[lx0,ly],[lx1,ly]],defending?'#ffb4a3':'#a8ffda',4)
+    c.setLineDash([])
+    c.restore()
+    c.fillStyle=defending?'#ff8a7444':'#6dffc833'
+    c.fillRect(lx0,defending?ly:ly-h*.05,lx1-lx0,h*.05)
+    c.globalAlpha=pulse
+    c.fillStyle=defending?'#ffd2c7':'#d9fff0'
+    c.font='800 '+Math.min(13,w*.034)+'px system-ui'
+    c.textAlign='center'
+    c.fillText(defending?'NIE PRZEPUŚĆ ZA LINIĘ':'PRZEJDŹ ZA LINIĘ',w/2,defending?ly+h*.033:ly-h*.018)
+    c.globalAlpha=1
+    const mode=defending?'2 na 1':'1 na 1'
+    const textX=w>h*1.6?w*.18:w/2, textY=w>h*1.6?h*.46:h*.12
+    c.fillStyle='#f6ffff'
+    c.textAlign='center'
+    c.font='900 '+Math.min(24,w*.058,h*.05)+'px system-ui'
+    c.fillText((defending?'OBRONA   /   ':'DRYBLING   /   ')+mode,textX,textY)
+    if(!state.playing&&state.phase==='run'){
+      c.font='600 '+Math.min(15,w*.039,h*.035)+'px system-ui'
+      c.fillText('Prowadź palcem w dowolną stronę',textX,textY+h*.045)
+      const [x,y]=project(hero.x,hero.y)
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const len=duelZoom*1.7
+        const ex=x+dx*len,ey=y-duelZoom*.6+dy*len*.8
+        path([[x+dx*duelZoom*.75,y-duelZoom*.6+dy*duelZoom*.55],[ex,ey]],'#a5ffce',3)
+        path([[ex-dx*8-dy*7,ey-dy*8-dx*7],[ex,ey],[ex-dx*8+dy*7,ey-dy*8+dx*7]],'#a5ffce',3)
+      }
+    }
+    if(state.target&&state.playing&&state.phase==='run'){
+      const [tx,ty]=project(state.target.x,state.target.y)
+      oval(tx,ty,duelZoom*.32,duelZoom*.14,'#b6ffe066',2)
+    }
+    if(state.duelPass){
+      const {from,to}=state.duelPass
+      c.setLineDash([5,7])
+      path([project(from.x,from.y),project(to.x,to.y)],'#f5ffe7a8',2)
+      c.setLineDash([])
+    }
+    for(const p of field)groundMark(p)
+    ballShadow()
+    drawGround(effects,c,project)
+    const items=field.map(p=>({y:p.y,draw:()=>athlete(p)}))
+    items.push({y:b.y,draw:football})
+    items.sort((p,q)=>p.y-q.y)
+    for(const item of items)item.draw()
+    drawAir(effects,c,project)
+  }
+
   if(state.phase==='end' && state.finish){
     const good=!state.enemyShot
-    const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':'GOL!'
+    const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#69ffca':'#ff967c'
     const size=Math.min(w*.8,h*.74,490)
     c.save()

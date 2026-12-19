@@ -20,11 +20,12 @@ test('A wall blocks a low free kick',()=>{
   assert.ok(s.events.some(e=>e.kind==='block'))
   assert.equal(s.message,'Dobitka!')
 })
-test('A short pass returns to the hero for another action',()=>{
+test('A completed pass never comes back: the partner finishes near goal',()=>{
   const s=play(1,'pass',-1.12)
+  assert.equal(s.events[1].kind,'shot')
   assert.equal(s.events[1].number,7)
-  assert.equal(s.phase,'aim')
-  assert.ok(act(s,{kind:'shot',angle:0,power:1}))
+  assert.equal(s.phase,'end')
+  assert.ok(!s.events.slice(1).some(e=>e.kind==='pass'))
 })
 test('The far runner reaches a through ball but a defender cuts out a central pass',()=>{
   const s=play(1,'pass',.8)
@@ -35,11 +36,21 @@ test('The far runner reaches a through ball but a defender cuts out a central pa
 test('Header redirects a high ball',()=>{
   assert.equal(play(3,'header',.23,.82,.28).score[0],1)
 })
-test('Dribble around a marker or lose possession',()=>{
-  const s=play(2,'dribble',-1.2,.47)
-  assert.equal(s.phase,'aim')
-  assert.ok(s.hero.x<0)
-  assert.equal(play(2,'dribble',0,.47).phase,'end')
+test('A penalty starts on the spot with a clear box and the keeper on his line',()=>{
+  const s=create(8)
+  assert.equal(s.restart,'penalty')
+  assert.deepEqual([s.ball.x,s.ball.y],[0,11])
+  assert.equal(s.players.length,22)
+  const inside=s.players.filter(p=>p!==s.hero&&p!==s.keeper&&!p.gk&&(Math.abs(p.x)<20.16&&p.y<16.5||Math.hypot(p.x,p.y-11)<9.15))
+  assert.equal(inside.length,0)
+  assert.ok(s.keeper.y<.6)
+})
+test('A dropping ball turns a shot into a volley',()=>{
+  const s=create(9)
+  assert.ok(s.ball.z>.5)
+  assert.equal(s.kind,'volley')
+  assert.ok(act(s,{kind:'shot',angle:0,power:.9}))
+  assert.equal(s.kind,'volley')
 })
 test('Intercepting opens a decision window',()=>{
   assert.equal(play(5).message,'Przechwyt!')

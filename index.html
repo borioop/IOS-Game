@@ -5,25 +5,44 @@
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#091d24;color:white;font:600 14px system-ui;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-header,footer,section{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:98vw;white-space:nowrap}
+header,footer,footer section{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:98vw;white-space:nowrap}
 header{top:max(9px,env(safe-area-inset-top))}
 button,b,output{font:700 13px system-ui;color:inherit;background:#091923ed;border:1px solid #ffffff26;border-radius:20px;padding:10px 14px;touch-action:manipulation}
 button{cursor:pointer}
 b,output{color:#86ffcb;font-variant-numeric:tabular-nums}
 footer{bottom:max(18px,env(safe-area-inset-bottom));flex-direction:column}
-section{pointer-events:none;width:max-content;max-width:96vw;justify-content:center;bottom:calc(100% + 5px)}
+footer section{pointer-events:none;width:max-content;max-width:96vw;justify-content:center;bottom:calc(100% + 5px)}
 #next{background:#96ffd2;color:#041c21}
 output{padding:5px 11px;font-size:12px;max-width:97vw;text-align:center;white-space:normal}
 [hidden]{display:none}
-@media(max-height:520px){footer{left:auto;right:6px;transform:none;align-items:flex-end}header{left:6px;transform:none}section{left:auto;right:0;transform:none}button,b{padding:6px 9px}}
+@media(max-height:520px){footer{left:auto;right:6px;transform:none;align-items:flex-end}header{left:6px;transform:none}footer section{left:auto;right:0;transform:none}button,b{padding:6px 9px}}
 @media(max-width:365px){button,b{font-size:12px;padding:9px 10px}}
 body.contact b,body.contact footer{display:none}
 body.contact header{left:auto;right:12px;transform:none}
 body.contact #reset{font-size:12px}
+body.feeding header,body.feeding footer{display:none}
+#feed{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
+  background:linear-gradient(#030d18f2,#04141fe8 45%,#061c25f5);transform:none;left:0;max-width:none;white-space:normal}
+#feed[hidden]{display:none}
+#feed .clock{align-self:center;font:900 30px system-ui;color:#86ffcb;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+#feed .tag{align-self:center;font:800 11px system-ui;letter-spacing:2px;color:#9fc7c9;text-transform:uppercase}
+#feed ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:62vh;width:min(560px,100%);align-self:center}
+#feed li{display:flex;gap:10px;align-items:baseline;font:600 15px/1.35 system-ui;color:#e7f6f4;padding:9px 12px;border-radius:12px;
+  background:#0c2532c9;border:1px solid #ffffff14;animation:line .35s ease-out}
+#feed li span{font:800 13px system-ui;color:#86ffcb;min-width:30px;font-variant-numeric:tabular-nums}
+#feed li.goal{background:#0f4a39;border-color:#69ffca88;color:#fff;font-weight:800}
+#feed li.against{background:#4a1f1c;border-color:#ff967c88;color:#fff;font-weight:800}
+#feed li.against span{color:#ffb4a3}
+#feed li.half{background:#173048;color:#cfe9ff}
+#feed li.you{border-left:3px solid #86ffcb}
+#feed #go{align-self:center;background:#96ffd2;color:#041c21;font-size:15px;padding:13px 22px}
+@keyframes line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style></head>
 <body><canvas></canvas>
 <header><b></b><button id="reset">↻ Powtórz</button></header>
 <footer>
 <section><output></output></section>
-<button id="give" hidden>Podaj i biegnij</button><button id="next" hidden>Kolejna akcja →</button></footer>
+<button id="next" hidden>Dalej →</button></footer>
+<section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><ol></ol><button id="go" hidden>Twoja akcja →</button></section>
 <script type="module" src="main.mjs"></script></body></html>

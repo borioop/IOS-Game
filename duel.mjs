@@ -1,47 +1,71 @@
 import {profile} from './attributes.mjs'
 
+// Duel screen. Attack: one defender against you. Defence: two attackers against
+// you. You steer freely (forwards, back, sideways). The finger sets a target
+// point and the player runs to it with limited speed and acceleration.
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi))
 const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
-const place=(p,x,y)=>Object.assign(p,{x,y,vx:0,vy:0})
+const place=(p,x,y)=>Object.assign(p,{x,y,vx:0,vy:0,slide:0})
+export const ARENA={x:4.6,top:9.6,bottom:21.6}
+export const LINE={attack:12.2,defend:20.6}
 
 function run(p,x,y,speed,acc,dt){
-  const steer=(delta,v)=>v+clamp(clamp(delta*6,-speed,speed)-v,-acc*dt,acc*dt)
-  p.vx=steer(x-p.x,p.vx)
-  p.vy=steer(y-p.y,p.vy)
-  p.x+=dt*p.vx
-  p.y+=dt*p.vy
+  const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy)
+  // Ease into the target instead of overshooting it.
+  const want=Math.min(speed,d*4.2)
+  const tx=d?dx/d*want:0,ty=d?dy/d*want:0
+  const ax=tx-p.vx,ay=ty-p.vy,a=Math.hypot(ax,ay)
+  const k=a>acc*dt?acc*dt/a:1
+  p.vx+=ax*k
+  p.vy+=ay*k
+  p.x=clamp(p.x+p.vx*dt,-ARENA.x,ARENA.x)
+  p.y=clamp(p.y+p.vy*dt,ARENA.top,ARENA.bottom)
+}
+
+function random(seed){
+  return ()=>{
+    seed=(seed+0x6d2b79f5)|0
+    let x=Math.imul(seed^(seed>>>15),1|seed)
+    x^=x+Math.imul(x^(x>>>7),61|x)
+    return ((x^(x>>>14))>>>0)/4294967296
+  }
 }
 
 export function setupDuel(s){
-  const {hero:h,defenders:[a,b],mates:[m],defending,pair}=s
+  const {hero:h,defenders:[a,b],defending}=s
   const side=s.seed&1?1:-1
   const variation=((s.seed>>>1)%7)/6
-  Object.assign(s,{duelPlayers:pair?[h,a,b,m]:[h,a,b],elapsed:0,duelSide:side,
-    variation,carrier:defending?a:h,duelPass:null,requestPass:false,held:0,passes:0,
-    lane:0,kind:defending?'tackle':'dribble',phase:'run'})
-  place(h,0,19)
+  Object.assign(s,{duelPlayers:defending?[h,a,b]:[h,a],elapsed:0,duelSide:side,variation,
+    carrier:defending?a:h,duelPass:null,held:0,passes:0,lunge:null,
+    kind:defending?'tackle':'dribble',phase:'run',line:defending?LINE.defend:LINE.attack,
+    memory:[],touch:0})
+  place(h,0,defending?17.4:19.6)
+  s.target={x:h.x,y:h.y}
   if(defending){
-    place(a,side*1.95,11.8)
-    place(b,-side*2.7,11.1)
-    if(pair)place(m,-side*3.5,17.4)
+    place(a,side*(1.2+.5*variation),11.2)
+    place(b,-side*(2.5+.4*variation),10.6)
   }else{
-    place(a,side*(.35+variation),15.4)
-    place(b,-side*(1.4+variation),12.4)
-    if(pair)place(m,-side*3.55,18.3)
+    place(a,side*(.25+.5*variation),14.6)
   }
-  place(s.ball,s.carrier.x,s.carrier.y+(defending?.48:-.48))
+  place(s.ball,s.carrier.x,s.carrier.y+(defending?.5:-.5))
+  s.ball.z=.11
+  return s
 }
 
-// A pass travels at finite speed. A new lane choice after release can lose the return.
+// A pass travels at finite speed. The hero can step into its line.
+// Where a pass to a runner is aimed: ahead of him, into his stride.
+function lead(s,to){
+  const duration=clamp(distance(s.ball,to)/12.5,.16,.55)
+  return {duration,x:clamp(to.x+to.vx*duration*.7,-ARENA.x,ARENA.x),y:to.y+to.vy*duration+.5}
+}
 function pass(s,to){
   const from=s.carrier
-  const duration=clamp(distance(s.ball,to)/(s.defending?12:11+4*s.attrs.passing),.14,.6)
-  const x=clamp(to.x+to.vx*duration*.7,-4,4)
-  const y=to.y+to.vy*duration+(s.defending?.45:-.45)
+  const {duration,x,y}=lead(s,to)
   s.duelPass={from,to,elapsed:0,duration}
   s.ball.vx=(x-s.ball.x)/duration
   s.ball.vy=(y-s.ball.y)/duration
   s.passes++
+  s.carrier=null
   s.events.push({kind:'pass',minute:s.minute,team:from.team,number:from.number})
 }
 
@@ -53,17 +77,32 @@ function moveBall(s,dt){
     b.y+=b.vy*step
     p.elapsed+=step
     if(p.elapsed>=p.duration){
-      if(distance(p.to,b)>1.35)return false
+      if(distance(p.to,b)>1.4)return false
       s.carrier=p.to
       s.duelPass=null
       s.held=0
     }
-  }else{
-    s.held+=dt
-    b.x=c.x+.13*Math.sin(13*t)
-    b.y=c.y+(s.defending?1:-1)*(.46+.14*Math.abs(Math.sin(8*t)))
-    b.vx=c.vx
-    b.vy=c.vy
+    return true
+  }
+  s.held+=dt
+  // Close control: the ball sits ahead in the running direction and is
+  // pushed a little further with each touch.
+  const speed=Math.hypot(c.vx,c.vy)
+  const forward=s.defending?1:-1
+  const ux=speed>.5?c.vx/speed:0,uy=speed>.5?c.vy/speed:forward
+  const push=.42+.22*Math.abs(Math.sin(t*(4+speed)))*Math.min(1,speed/3)
+  const tx=c.x+ux*push+.12*Math.sin(t*9),ty=c.y+uy*push
+  const k=1-Math.exp(-dt*18)
+  b.x+=(tx-b.x)*k
+  b.y+=(ty-b.y)*k
+  b.vx=c.vx
+  b.vy=c.vy
+  if(speed>1.5){
+    s.touch+=dt*speed
+    if(s.touch>1.6){
+      s.touch=0
+      s.fx?.push({kind:'dribble',x:b.x,y:b.y,z:.11,power:Math.min(1,speed/6)})
+    }
   }
   return true
 }
@@ -74,66 +113,107 @@ function end(s,message){
   s.events.push({minute:s.minute,result:message})
 }
 
+// The defender reads the ball with a delay, so a sharp change of direction
+// beats him. Close enough, he commits to a tackle and needs time to recover.
 function attack(s,dt,stats){
-  const {hero:h,ball,defenders:[a,b],mates:[m],duelSide:side,variation:v}=s
-  const runY=s.elapsed<.15?19:12.25
-  run(h,clamp(s.lane,-4,4),runY,stats.speed*.38,stats.acceleration,dt)
-  if(s.pair){
-    run(m,-side*3.55,h.y-1.08,3.8,14,dt)
-    if(!s.duelPass){
-      if(s.carrier===m && (s.held>.71||h.y<13.25))pass(s,h)
-      else if(s.carrier===h && s.requestPass && h.y>13.3 && distance(h,m)>1.15)pass(s,m)
-    }
+  const {hero:h,ball,defenders:[d],variation:v}=s
+  run(h,s.target.x,s.target.y,stats.speed*.6,stats.acceleration*1.1,dt)
+  s.memory.push({x:ball.x,y:ball.y})
+  const lag=Math.round((.3-.12*v)*120)
+  while(s.memory.length>lag)s.memory.shift()
+  const seen=s.memory[0]
+  if(s.lunge){
+    s.lunge.age+=dt
+    d.slide=Math.min(1,s.lunge.age/.18)*(1-Math.max(0,(s.lunge.age-.5)/.35))
+    if(s.lunge.age<.3)run(d,s.lunge.x,s.lunge.y,6.6,40,dt)
+    else run(d,d.x,d.y,.5,8,dt)
+    if(s.lunge.age>.85){s.lunge=null;d.slide=0}
+  }else{
+    // Goal-side of the ball, then close down.
+    const gap=distance(d,seen)
+    const guard={x:seen.x*.85,y:Math.min(seen.y-1.05,14.9)}
+    if(gap<1.55&&s.elapsed>.5)s.lunge={age:0,x:seen.x+(seen.x-d.x)*.25,y:seen.y+.1}
+    else if(gap>3.2)run(d,guard.x,guard.y,3.4+1.2*v,12,dt)
+    else run(d,seen.x,seen.y-.6,3.1+1.1*v,11,dt)
   }
-  s.requestPass=false
-  for(const p of [a,b]){
-    if(p.y>h.y+1.4 || p.y<h.y-5)continue
-    const press=p===a?1.12+.6*v:1.55+.42*v
-    const target=p===b && s.carrier===m?h:ball
-    run(p,target.x,target.y,press,4.6,dt)
+  moveBall(s,dt)
+  const reach=(s.lunge&&s.lunge.age<.42?.72:.5)-.12*stats.skill
+  if(distance(d,ball)<reach){
+    s.fx?.push({kind:'tackle',x:ball.x,y:ball.y,z:.11,power:1})
+    s.tackler=d
+    return end(s,'Odbiór rywala')
   }
-  if(!moveBall(s,dt))return end(s,'Niecelne odegranie')
-  if([a,b].some(p=>distance(p,ball)<1.12-.38*stats.skill))
-    return end(s,s.duelPass?'Przechwyt podania':'Odbiór rywala')
-  if(h.y<=12.6 && !s.duelPass && s.carrier===h){
+  if(s.elapsed>9)return end(s,'Obrońca zamyka drogę')
+  if(h.y<=s.line){
     h.vx=h.vy=ball.vx=ball.vy=0
     s.fatigue=Math.min(1,s.fatigue+2*stats.effort)
-    Object.assign(s,{focus:0,phase:'aim',kind:'shot',message:'Wolne pole'})
+    s.fx?.push({kind:'burst',x:h.x,y:h.y,z:.11,power:1})
+    Object.assign(s,{focus:0,phase:'aim',kind:'shot',message:'Mijasz obrońcę · strzelaj!',beat:true})
   }
 }
 
 function defend(s,dt,stats){
-  const {hero:h,ball,defenders:[a,b],mates:[m],duelSide:side,variation:v,elapsed:t}=s
-  const pace=2.65+.48*v
-  run(h,clamp(s.lane,-4,4),19,stats.speed*.65,stats.acceleration,dt)
+  const {hero:h,ball,defenders:[a,b],duelSide:side,variation:v,elapsed:t}=s
+  run(h,s.target.x,s.target.y,stats.speed*.62,stats.acceleration*1.1,dt)
+  const pace=2.7+.5*v
   for(const r of [a,b]){
-    const cut=t<.58?1.25:2.1+v
-    run(r,(r===a?side:-side)*cut,r.y+4,pace,11,dt)
+    const lane=(r===a?side:-side)*(t<.6?1.1:2+v*.6)
+    // The carrier swerves away from the hero.
+    const away=r===s.carrier&&Math.abs(h.x-r.x)<1.8&&h.y>r.y?clamp(r.x-h.x,-1,1)*1.6:0
+    run(r,clamp(lane+away,-ARENA.x+.4,ARENA.x-.4),r.y+5,r===s.carrier?pace:pace*1.05,12,dt)
   }
-  if(s.pair){
-    const mark=h.x*side>.9?b:a
-    run(m,mark.x,18.25,1.8,7,dt)
-  }
-  if(!s.duelPass && s.carrier.y<17.45){
-    const pressure=Math.abs(h.x-s.carrier.x)<1.6
-    if(!s.passes && t>.57+.56*v && (pressure || (s.seed&4)===0))pass(s,b)
-    else if(s.passes===1 && s.held>.21 && (pressure || (s.seed&8)))pass(s,a)
+  if(!s.duelPass&&s.carrier){
+    const other=s.carrier===a?b:a
+    // How early the carrier releases varies per highlight.
+    const reach=2.1+.5*(s.seed>>>s.passes&1)+.3*v
+    const close=distance(h,s.carrier)<reach&&h.y>s.carrier.y-.4
+    // Pass only if the hero is not standing in the line to the lead point.
+    const aim=lead(s,other)
+    const ax=aim.x-s.carrier.x,ay=aim.y-s.carrier.y
+    const u=clamp(((h.x-s.carrier.x)*ax+(h.y-s.carrier.y)*ay)/(ax*ax+ay*ay||1),0,1)
+    const blocked=Math.hypot(s.carrier.x+u*ax-h.x,s.carrier.y+u*ay-h.y)<.9
+    if(close&&!blocked&&s.passes<2&&s.held>.3)pass(s,other)
   }
   if(!moveBall(s,dt))return end(s,'Niecelne podanie rywali')
-  const winner=distance(h,ball)<stats.reach?h:s.pair&&distance(m,ball)<.78?m:null
-  if(winner){
-    place(ball,winner.x,winner.y-.48)
-    s.events.push({kind:'tackle',minute:s.minute,number:winner.number})
-    return end(s,winner===h?'Udany odbiór!':'Partner odbiera!')
+  if(distance(h,ball)<.62+.18*stats.skill){
+    Object.assign(ball,{x:h.x,y:h.y-.5,vx:0,vy:0})
+    h.slide=1
+    s.duelPass=null
+    s.fx?.push({kind:'tackle',x:ball.x,y:ball.y,z:.11,power:1})
+    s.events.push({kind:'tackle',minute:s.minute,number:h.number})
+    return end(s,'Udany odbiór!')
   }
-  if(!s.duelPass && s.carrier.y>=19.35){
-    if(s.carrier===b)[s.defenders[0],s.defenders[1]]=[b,a]
-    return 'shoot'
+  const runner=s.carrier||s.duelPass?.to
+  if(runner&&!s.duelPass&&runner.y>=s.line){
+    if(runner===b)[s.defenders[0],s.defenders[1]]=[b,a]
+    return 'beaten'
   }
+  if(t>9)return end(s,'Rywale cofają piłkę')
 }
 
 export function updateDuel(s,dt){
   s.elapsed+=dt
   const stats=profile(s,'dribble')
-  return s.defending?defend(s,dt,stats):attack(s,dt,stats)
+  if(s.defending){
+    const r=defend(s,dt,stats)
+    if(r==='beaten')beaten(s)
+    return r
+  }
+  return attack(s,dt,stats)
 }
+
+// The match continues as commentary. The outcome uses the seed, the keeper and
+// how far the hero was from the runner when he crossed.
+function beaten(s){
+  const random=random_(s)
+  const runner=s.defenders[0]
+  const distance_=Math.abs(s.hero.x-runner.x)+Math.max(0,runner.y-s.hero.y)
+  const chance=clamp(.3+.35*(s.finishAccuracy??.6)+.05*distance_-.3*(s.keeper.skill-.6),.12,.8)
+  const roll=random()
+  s.enemyOutcome=roll<chance?'goal':roll<chance+(1-chance)*.6?'save':'wide'
+  s.beatenBy=runner.number
+  s.phase='end'
+  s.message='Rywal mija Cię'
+  s.events.push({minute:s.minute,result:'beaten',outcome:s.enemyOutcome})
+}
+function random_(s){return random((s.seed>>>0)^0x5bd1e995)}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {create,startRun,act,update} from './game.mjs'
 import {position,approach} from './contact.mjs'
 import {pose,touches} from './keeper.mjs'
+import {generate,proceed,fullTime,TYPES} from './match.mjs'
 const tick=(s,n)=>{for(let i=0;i<n;i++)update(s,1/120)}
 function shot(angle,lift){
   const s=create()
@@ -20,15 +21,24 @@ test('Both duels wait for first input, including after a long pause',()=>{
     assert.equal(s.phase,'run')
   }
 })
-test('Steering into the carrier wins possession, a miss leads to a real shot',()=>{
-  for(const [lane,accuracy,goals] of [[2,.8,0],[0,.8,1],[0,.1,0]]){
-    const s=create(7)
-    Object.assign(s,{lane,playing:true,finishAccuracy:accuracy})
-    tick(s,740)
+test('Rivals who beat the hero finish off screen, in the commentary',()=>{
+  const outcomes=new Set()
+  for(let seed=0;seed<40;seed++){
+    let s=generate(seed,0)
+    for(let i=1;i<12&&TYPES[s.type]!=='defend';i++)s=generate(seed,i)
+    if(TYPES[s.type]!=='defend')continue
+    s.playing=true
+    tick(s,1200)
+    assert.equal(s.message,'Rywal mija Cię')
+    // No live rival shot is played: the highlight ends right after the duel.
     assert.equal(s.phase,'end')
-    assert.deepEqual(s.score,[0,goals])
-    assert.equal(s.events[0].kind,lane?'tackle':'shot')
+    outcomes.add(s.enemyOutcome)
+    const n=proceed(s),after=n?{lines:n.feed,score:n.score}:fullTime(s)
+    const goal=s.enemyOutcome==='goal'
+    assert.equal(after.lines[1].text.includes('Gol dla rywali'),goal)
+    assert.ok(after.score[1]>=(goal?1:0))
   }
+  assert.ok(outcomes.has('goal')&&(outcomes.has('save')||outcomes.has('wide')))
 })
 test('Free kicks and corners stay still. More power accelerates moving contact',()=>{
   for(const i of [4,6]){

@@ -1,12 +1,13 @@
-import {generate,advanceMatch} from './match.mjs'
-import {create, press, act, update, next, intent, startRun} from './game.mjs'
-import {render} from './view.mjs'
+import {generate,proceed,fullTime} from './match.mjs'
+import {create, press, act, update, next, intent} from './game.mjs'
+import {render,duelScale} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
-import {arrow,closeup} from './strikeView.mjs'
+import {arrow,closeup,strikeFlash} from './strikeView.mjs'
+import {ARENA} from './duel.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
-let state,after,checkpoint,project,drag,contact
+let state,after,checkpoint,project,drag,contact,feed=null
 let last=performance.now(),elapsed=0
 function resize(){
   const ratio=Math.min(2,devicePixelRatio)
@@ -20,27 +21,88 @@ resize()
 addEventListener('resize',resize)
 function start(s){
   state=s
-  startRun(s)
   after=0
   checkpoint=structuredClone(s)
   drag=contact=null
   document.body.classList.remove('contact')
 }
-$('#reset').onclick=()=>start(structuredClone(checkpoint))
+$('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
 const training=params.has('fixtures')
-const newMatch=()=>generate(crypto.getRandomValues(new Uint32Array(1))[0])
-const lastAction=()=>training?state.scenario===7:state.final
+let seeded=params.has('seed')
+const newMatch=()=>generate(seeded&&!(seeded=false)?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0])
+
+// Commentary feed between highlights. Lines appear one by one; a tap shows
+// them all. The next highlight starts from the button or after a pause.
+const feedBox=$('#feed'),feedList=$('#feed ol'),feedClock=$('#feed .clock'),feedGo=$('#go')
+function showFeed(lines,then,{label='Twoja akcja →',auto=true,quick=false}={}){
+  feedList.textContent=''
+  feed={lines:lines||[],shown:0,timer:5,then,auto,quick,wait:0}
+  feedGo.textContent=label
+  feedGo.hidden=true
+  feedBox.hidden=false
+  document.body.classList.add('feeding')
+  if(!feed.lines.length)finishFeed()
+}
+function revealLine(){
+  const l=feed.lines[feed.shown++]
+  const li=document.createElement('li')
+  li.className=l.tone
+  const minute=document.createElement('span')
+  minute.textContent=(l.minute||1)+'′'
+  li.append(minute,document.createTextNode(l.text))
+  feedList.append(li)
+  feedClock.textContent=(l.minute||1)+'′   '+l.score.join(' – ')
+  li.scrollIntoView({block:'end'})
+}
+function stepFeed(dt){
+  if(!feed)return
+  feed.timer+=dt
+  const gap=feed.quick?.55:.8
+  while(feed.shown<feed.lines.length&&feed.timer>=gap){
+    feed.timer-=gap
+    revealLine()
+  }
+  if(feed.shown>=feed.lines.length){
+    feedGo.hidden=false
+    feed.wait+=dt
+    if(feed.auto&&feed.wait>(feed.quick?1.1:2.6))finishFeed()
+  }
+}
+function finishFeed(){
+  if(!feed)return
+  const then=feed.then
+  feed=null
+  feedBox.hidden=true
+  document.body.classList.remove('feeding')
+  then?.()
+}
+feedBox.onpointerdown=e=>{
+  if(!feed||e.target===feedGo)return
+  while(feed.shown<feed.lines.length)revealLine()
+}
+feedGo.onclick=()=>{
+  if(!feed)return
+  while(feed.shown<feed.lines.length)revealLine()
+  finishFeed()
+}
+function begin(s){
+  if(s.feed?.length)showFeed(s.feed,()=>start(s),{quick:s.minute===state?.minute})
+  else start(s)
+}
+
 function advance(){
-  start(training?next(state):state.final?newMatch():advanceMatch(state))
+  if(feed)return
+  if(training)return start(next(state))
+  const n=proceed(state)
+  if(n)return begin(n)
+  const {lines}=fullTime(state)
+  showFeed(lines,()=>begin(newMatch()),{label:'Nowy mecz →',auto:false})
 }
 $('#next').onclick=advance
-$('#give').onpointerdown=e=>{
-  e.preventDefault()
-  state.playing=true
-  state.requestPass=true
-}
-start(training?create(0):params.has('seed')?generate(Number(params.get('seed'))>>>0):newMatch())
+// Read-only hook for automated browser checks.
+if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed}}
+begin(training?create(0):newMatch())
 
 function readPull(e){
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
@@ -58,18 +120,31 @@ function finishContact(hit,reason){
     state.events.push({minute:state.minute,result:reason})
   }
 }
+// Finger motion maps one to one onto the duel screen: the player runs to the
+// point under the moved finger, in any direction.
+function steer(e){
+  const scale=duelScale(innerWidth,innerHeight)
+  const gain=1.15
+  state.target={
+    x:Math.max(-ARENA.x,Math.min(ARENA.x,drag.base.x+(e.clientX-drag.x)*gain/scale.x)),
+    y:Math.max(ARENA.top,Math.min(ARENA.bottom,drag.base.y+(e.clientY-drag.y)*gain/scale.y))
+  }
+}
 canvas.onpointerdown=e=>{
-  if(drag||!e.isPrimary||e.button!==0)return
+  if(feed||drag||!e.isPrimary||e.button!==0)return
   if(contact){
     if(!contact.ball||contact.mark)return
     const hit=impact(contact.aim,contact.ball,e.clientX,e.clientY)
-    contact.mark={hit,x:e.clientX,y:e.clientY,age:0}
+    // A tap beside the ball is only a missed touch. Keep trying.
+    if(hit)contact.mark={hit,x:e.clientX,y:e.clientY,age:0}
+    else (contact.taps??=[]).push({x:e.clientX,y:e.clientY,age:0})
     return
   }
   if(state.phase==='run'){
     canvas.setPointerCapture(e.pointerId)
     state.playing=true
-    drag={id:e.pointerId,x:e.clientX,base:state.hero.x}
+    const from=state.target||state.hero
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:{x:from.x,y:from.y}}
     return
   }
   if(!project || !(state.phase==='aim'||(state.phase==='flight'&&state.kind==='incoming')))return
@@ -78,14 +153,14 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
   if(e.pointerId!==drag?.id)return
-  if(state.phase==='run')state.lane=drag.base+(e.clientX-drag.x)*16/Math.min(innerWidth,600)
+  if(state.phase==='run')steer(e)
   else drag.event=e
 }
 canvas.onpointercancel=()=>{drag=null}
 canvas.onpointerup=e=>{
   if(e.pointerId!==drag?.id)return
-  if(state.phase==='run'){
-    canvas.onpointermove(e)
+  if(state.phase==='run'||drag.base){
+    if(state.phase==='run')steer(e)
     drag=null
     return
   }
@@ -95,29 +170,30 @@ canvas.onpointerup=e=>{
   if(state.kind==='incoming'){
     act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
-    contact={aim,path:approach(state,aim.kind,aim.power),time:0}
+    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[]}
     document.body.classList.add('contact')
   }
 }
+const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function drawField(){
   project=render(ctx,innerWidth,innerHeight,state,projectBall=>{
-    if(!drag||state.phase!=='aim')return
+    if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
     arrow(ctx,projectBall(b.x,b.y,b.z),dx,dy,readPull(drag.event).power)
   })
   const end=state.phase==='end',aim=state.phase==='aim'
   $('b').textContent=state.minute+'′  '+state.score.join(' – ')
-  $('#give').hidden=!(state.phase==='run'&&state.duo&&state.pair&&!state.defending)
-  $('#next').hidden=!end
-  $('#next').textContent=lastAction()?'Nowy mecz →':'Kolejna akcja →'
-  if(end && lastAction())$('b').textContent='90′  '+state.score.join(' – ')
+  $('#next').hidden=!end||!!feed
+  $('#next').textContent=training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.buildUp?state.message:state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
-    state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':'Naciągnij strzałkę w stronę bramki lub partnera'
-  if(state.phase==="run")caption=state.defending?"Odbiór · wejdź na tor piłki":"Miń rywali · przesuń palec w bok"
+  if(aim)caption=state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+    state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
+    state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
+    state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
+  if(state.phase==="run")caption=state.defending?"Odbierz piłkę · nie przepuść za linię":"Prowadź palcem i przejdź za linię"
   if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
-  if(drag&&aim){
+  if(drag&&aim&&!drag.base){
     const input=readPull(drag.event)
     const width=Math.min(210,innerWidth*.5)
     const y=innerHeight-(innerHeight<520?113:121)
@@ -125,67 +201,58 @@ function drawField(){
     ctx.fillRect((innerWidth-width)/2,y,width,7)
     ctx.fillStyle=input.power>.94?'#ffcd58':'#99ffbd'
     ctx.fillRect((innerWidth-width)/2,y,width*input.power,7)
-    const label={shot:'Strzał',pass:'Podanie',header:'Główka'}
-    caption=(state.pressing?'Pressing · ':'')+label[input.kind]+' · Moc '+Math.round(input.power*100)+'%'
+    caption=(state.pressing?'Pressing · ':'')+LABEL[input.kind]+' · Moc '+Math.round(input.power*100)+'%'
   }
   $('output').textContent=caption||'Piłka w grze'
 }
 function frame(now){
   const dt=Math.max(0,Math.min(.1,(now-last)/1000))
   last=now
-  if(contact){
-    if(contact.mark){
-      const mark=contact.mark
-      mark.age+=dt
-      if(mark.hit){
-        const flare=ctx.createRadialGradient(mark.x,mark.y,0,mark.x,mark.y,34)
-        flare.addColorStop(0,'#ffffff')
-        flare.addColorStop(.26,'#fffa8a')
-        flare.addColorStop(1,'#ff990000')
-        ctx.fillStyle=flare
-        ctx.fillRect(mark.x-34,mark.y-34,68,68)
-      }
-      ctx.beginPath()
-      ctx.arc(mark.x,mark.y,12+mark.age*115,0,Math.PI*2)
-      ctx.strokeStyle=mark.hit?'#64ffaa':'#ff7765'
-      ctx.lineWidth=3
-      ctx.stroke()
-      if(mark.age<.14){
-        requestAnimationFrame(frame)
-        return
-      }
-      finishContact(mark.hit,'Pudło · brak kontaktu')
+  stepFeed(dt)
+  if(!state){
+    ctx.fillStyle='#071822'
+    ctx.fillRect(0,0,innerWidth,innerHeight)
+    requestAnimationFrame(frame)
+    return
+  }
+  if(contact?.mark){
+    const mark=contact.mark
+    mark.age+=dt
+    closeup(ctx,innerWidth,innerHeight,contact.ball,contact.aim,0,contact,dt)
+    strikeFlash(ctx,mark,contact.ball)
+    if(mark.age<.16){
+      requestAnimationFrame(frame)
+      return
     }
+    finishContact(mark.hit)
   }
   if(contact){
     contact.time+=dt
     const {path,time,aim}=contact
-    if(contact.exited)finishContact(null,'Za późno · piłka minęła zawodnika')
+    if(contact.exited)finishContact(null,'Brak kontaktu')
     else{
       contact.ball=position(path,time,innerWidth,innerHeight)
       const {x,r}=contact.ball
       contact.exited=time>=path.duration && (x+r<0||x-r>innerWidth)
-      closeup(ctx,innerWidth,innerHeight,contact.ball,aim,path.stationary?Infinity:Math.max(0,1-time/path.duration))
+      closeup(ctx,innerWidth,innerHeight,contact.ball,aim,path.stationary?Infinity:Math.max(0,1-time/path.duration),contact,dt)
     }
   }
   if(!contact){
     const closeShot=state.phase==='flight' && (state.focus||0)>.48
     const impactWindow=state.ball.inNet ? state.elapsed<.27 : state.ball.y<5
-    elapsed+=dt*(closeShot && impactWindow ? .48 : 1)
+    if(!feed)elapsed+=dt*(closeShot && impactWindow ? .48 : 1)
     while(elapsed>=1/120){
       const phase=state.phase
-      state.aiming=!!drag&&state.phase==='aim'
+      state.aiming=!!drag&&state.phase==='aim'&&!drag.base
       if(state.aiming)press(state,1/120)
       update(state,1/120)
-      if(phase!==state.phase){
-        drag=null
-
-      }
+      if(phase!==state.phase)drag=null
       elapsed-=1/120
     }
-    if(state.phase==='end' && !lastAction()){
+    if(state.phase==='end'&&!feed){
       after+=dt
-      if(after>=2.6)advance()
+      const wait=state.finish?2.6:state.chainNext?1.1:1.7
+      if(after>=wait)advance()
     }
     drawField()
   }

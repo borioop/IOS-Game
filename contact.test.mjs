@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pull,approach,position,impact} from './contact.mjs'
-import {create,act} from './game.mjs'
+import {create,act,intent} from './game.mjs'
 const ball={x:200,y:300,r:100}
 const aim={kind:'shot',angle:0,power:.8}
 function strike(x,y,power=.8){
@@ -35,7 +35,6 @@ test('Contact follows current position and misses outside the disk',()=>{
   assert.ok(approach(create(3),'header').duration<path.duration)
 })
 
-import {intent,startRun,update} from './game.mjs'
 test('One possession allows aiming at the goal, either partner or open space',()=>{
   const s=create()
   const direction=p=>Math.atan2(p.x-s.ball.x,s.ball.y-p.y)
@@ -44,16 +43,17 @@ test('One possession allows aiming at the goal, either partner or open space',()
   assert.equal(intent(s,.73),'pass')
   assert.equal(intent(create(3),0),'header')
 })
-test('Forced dribble ends with a tackle or an open possession',()=>{
-  for(const lane of [0,-3,3]){
-    const s=create(2)
-    startRun(s)
-    s.playing=true
-    s.lane=lane
-    for(let i=0;i<400 && s.phase==='run';i++)update(s,1/120)
-    assert.equal(s.phase,lane?'aim':'end')
-    if(lane)assert.equal(intent(s,Math.atan2(-s.ball.x,s.ball.y)),'shot')
+test('A volley drops through the frame in the air and bounces only after',()=>{
+  const path=approach(create(9),'volley',1)
+  assert.ok(path.volley)
+  assert.ok(Number.isFinite(path.duration))
+  const start=position(path,0,390,844)
+  assert.ok(start.air>.5)
+  for(let i=0;i<=10;i++){
+    const p=position(path,path.duration*i/10,390,844)
+    assert.ok(Number.isFinite(p.x+p.y+p.r+p.air))
   }
+  for(const bounce of path.bounces)assert.ok(bounce.at>0&&bounce.power>=0&&bounce.power<=1)
 })
 test('Header crosses upper screen in less than half the time of a foot strike',()=>{
   const high=approach(create(3),'header'),low=approach(create(),'shot')

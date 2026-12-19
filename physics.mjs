@@ -2,7 +2,14 @@
 const R = .11, FRAME = R + .06
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi, x))
 const strikes = {
-  shot: [10,24,.66], pass: [4,20,.8], dribble: [3,5,0], header: [8,14,.60]
+  shot: [10,24,.66], pass: [4,20,.8], dribble: [3,5,0], header: [8,14,.60],
+  // A clean volley carries more pace, but contact under the centre balloons it.
+  volley: [12,26,.74]
+}
+// Every contact of the ball leaves a record for the effects layer. The list is
+// optional, so pure physics callers (tests, contact previews) pay nothing.
+function note(b,kind,extra) {
+  if (b.hits) b.hits.push({kind,x:b.x,y:b.y,z:b.z,...extra})
 }
 
 export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false}={}) {
@@ -34,6 +41,7 @@ function rebound(b, axisX, axisZ) {
   b.z += nz*(FRAME-d)
   if (approach>=0) return false
   b.frameHit=axisZ===2.50 && axisX===b.x ? 'bar' : 'post'
+  note(b,b.frameHit,{power:Math.min(1,-approach/22)})
   b.vx -= 1.72*approach*nx
   b.vy -= 1.72*approach*ny
   b.vz -= 1.72*approach*nz
@@ -45,6 +53,7 @@ function net(b,h) {
   if(b.y< -1.65 && !b.netImpact){
     b.netImpact={x:b.x,z:b.z,age:0,depth:0,force:Math.min(1,-b.vy/26)*(.32+.68*Math.min(1,b.z))}
     b.spin=0
+    note(b,'net',{power:b.netImpact.force})
   }
   if(b.netImpact){
     const n=b.netImpact
@@ -58,10 +67,12 @@ function net(b,h) {
     if(b.y>-.2 && b.vy>0)b.vy=0
   }
   if(Math.abs(b.x)>3.55) {
+    if (Math.abs(b.vx)>2) note(b,'sideNet',{power:Math.min(1,Math.abs(b.vx)/14)})
     b.x=Math.sign(b.x)*3.55
     b.vx=-Math.sign(b.x)*Math.abs(b.vx)*.2
   }
   if(b.z>2.33) {
+    if (b.vz>2) note(b,'roofNet',{power:Math.min(1,b.vz/10)})
     b.z=2.33
     b.vz=-Math.abs(b.vz)*.2
   }
@@ -96,6 +107,7 @@ function advance(b,h,wind) {
   if(b.z<=R) {
     b.z=R
     if (b.vz<0) {
+      if (b.vz < -1.25) note(b,'ground',{power:Math.min(1,-b.vz/9)})
       b.vz=b.vz < -1.25 ? -b.vz*.53 : 0
       b.vx*=.91
       b.vy*=.91

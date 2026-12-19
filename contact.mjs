@@ -25,13 +25,14 @@ export function approach(s,kind,power=.65){
   const pressure=Math.max(0,1-distance/5)
   const incoming=s.received
   const heading=kind==='header'
+  const volley=kind==='volley'||(!!s.volley&&!heading)
   const pace=incoming ? Math.hypot(incoming.vx,incoming.vy,incoming.vz) : 0
   const random=randomSource((s.seed??1)^Math.imul(s.scenario+1,33313)^(s.events?.length??0))
   const direction=Math.sign(incoming?.vx||0)||(random()<.5?-1:1)
   const rate=heading ? 2.4 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
   const duration=Math.max(.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
-  const path={stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,
-    pressure,skill:s.attrs.technique,rebound:!!s.rebound}
+  const path={stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
+    pressure,skill:s.attrs.technique,rebound:!!s.rebound,bounces:[]}
   if(path.stationary)return path
 
   // Simulate the incoming ball once at native physics speed. Playback speed
@@ -42,7 +43,12 @@ export function approach(s,kind,power=.65){
     spin:incoming?.spin??((random()<.5?-1:1)*(.38+.62*random()))}
   // Incoming ground pass, loose bouncing ball or a dropping cross.
   const variant=s.seed%5
-  if(!heading&&!s.rebound&&variant===0){
+  if(volley){
+    // A dropping clearance at hip height: it crosses without touching the grass.
+    b.z=.78+random()*.2
+    b.vz=2.3+random()*.5
+    b.vx=direction*9
+  }else if(!heading&&!s.rebound&&variant===0){
     b.z=.11
     b.vz=0
   }else if(!heading&&!s.rebound&&(variant===2||variant===3)){
@@ -50,12 +56,14 @@ export function approach(s,kind,power=.65){
     b.vz=-.4
   }
   const dt=1/120
-  const count=heading?46:96
+  const count=heading?46:volley?58:96
   path.frames=[{...b,turn:random()*Math.PI,roll:0}]
   for(let i=1;i<=count;i++){
     const prev=path.frames[i-1]
     stepBall(b,dt)
-    path.frames.push({...b,z:(prev.vz<0 && b.vz>0) ? .11 : b.z,turn:prev.turn+dt*b.spin*11,
+    const bounce=prev.vz<0 && b.vz>0
+    if(bounce)path.bounces.push({at:i/count,power:Math.min(1,-prev.vz/6)})
+    path.frames.push({...b,z:bounce ? .11 : b.z,turn:prev.turn+dt*b.spin*11,
       roll:prev.roll+(b.x-prev.x)*1.25/(b.z+.08)})
   }
   return path
@@ -64,7 +72,7 @@ export function approach(s,kind,power=.65){
 export function position(path,t,w,h){
   const f=Math.max(0,Math.min(1,t/path.duration))
   const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)
-  if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0}
+  if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0,air:.11}
   const frames=path.frames, last=frames.length-1
   const i=Math.min(last-1,Math.floor(f*last))
   const value=k=>frames[i][k]+(frames[i+1][k]-frames[i][k])*(f*last-i)
@@ -74,7 +82,7 @@ export function position(path,t,w,h){
   const ground=.765*h+depth
   const y=path.heading ? (.324-(value('z')-1.6)*.36)*h+depth
     : ground-r-(value('z')-.11)*Math.min(r*3.1,h*.34)
-  return {x,y,r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound}
+  return {x,y,r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
 }
 
 // All impact coordinates use the last visible ball, not the next simulation frame.
@@ -85,5 +93,5 @@ export function impact(aim,ball,x,y){
   const lift=Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
   const incomingSpin=ball.spin??0
   const spin=Math.max(-1,Math.min(1,-1.34*u+incomingSpin*(ball.rebound?.38:.22)))
-  return {...aim,lift,spin,timing:1,contact:{u,v,incomingSpin}}
+  return {...aim,lift,spin,timing:1,contact:{u,v,incomingSpin,air:ball.air??.11}}
 }
