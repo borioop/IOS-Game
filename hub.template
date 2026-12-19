@@ -1,0 +1,45 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>One Touch • Szatnia</title>
+<!-- /* FONT */ -->
+<style>
+@font-face{font-family:B;src:url(data:font/woff2;base64,ASSET(barlow-condensed-latin-800-italic.woff2))}
+@font-face{font-family:B;src:url(data:font/woff2;base64,ASSET(barlow-condensed-latin-ext-800-italic.woff2));unicode-range:U+0100-024F}
+*{box-sizing:border-box}body{margin:0;background:#030819;color:white;font:15px/1.4 system-ui;--lime:#dbff41;--ink:#071333;--orange:#ff6238;color-scheme:dark}
+main{width:min(100%,510px);margin:auto;background:linear-gradient(155deg,#112657,#05102e 70%);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main.home{width:min(100%,clamp(320px,calc(85dvh - 295px),510px));display:flex;flex-direction:column;container-type:inline-size;height:clamp(590px,100dvh,calc(min(125vw,637.5px) + 360px))}[hidden]{display:none!important}
+iframe{position:fixed;inset:0;border:none;width:100%;height:100%}
+button,input,select{font:inherit;color:inherit;background:#182d57;border:0;padding:13px;border-radius:6px;width:100%;margin:4px 0;cursor:pointer;font-weight:650;touch-action:manipulation}
+button:active{filter:brightness(.77)}button:disabled{opacity:.42}
+header,nav,.row,.versus,.energy div,header button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:56px;padding:0 18px;background:#060f2b;border-bottom:1px solid #294172}
+header button,nav button{background:none;margin:0;padding:0;width:auto;height:100%}
+header button:last-child{padding-left:15px}header button:nth-child(2){margin-left:auto;font:22px B}
+header svg,nav svg{width:24px;height:24px}
+.logo{font:27px B;letter-spacing:-.7px;gap:6px}
+.logo:before{content:'';width:15px;height:18px;background:linear-gradient(90deg,var(--orange) 35%,transparent 35% 48%,var(--orange) 48%);transform:skew(-22deg)}
+.locker{flex:1;min-height:106cqw;position:relative;background:#06102b;overflow:hidden;isolation:isolate}
+.locker:after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#040a20bd,transparent 35%),linear-gradient(transparent 77%,#071333);pointer-events:none}
+.locker svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:auto;aspect-ratio:4/5;font:900 20px Arial}
+.identity{position:absolute;z-index:1;left:5%;top:4%;text-shadow:0 2px 6px #000;font-weight:600;font-size:13px}
+h1,h2,h3,.primary,.versus,.energy{font:32px/1 B;text-transform:uppercase;margin:0 0 7px}
+h3{font-size:23px;margin-top:16px}.identity h1{margin:0;font-size:clamp(23px,7vw,34px)}
+.energy{padding:0 6%;font-size:19px;margin:-14px 0 12px;position:relative}.energy b,.hi{color:var(--lime)}
+meter{appearance:none;display:block;width:100%;height:10px;background:#243867;transform:skew(-22deg);margin:7px 0;border:none}
+meter::-webkit-meter-bar{background:#243867;border:none;border-radius:0;height:10px}
+meter::-webkit-meter-optimum-value{background:var(--lime)}
+.versus{margin:0 5% 10px;padding:10px 4%;background:linear-gradient(105deg,#193769,#0d2046);clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);font-size:20px;text-align:center}
+.versus div{flex:1}.versus svg{display:block;width:48px;height:48px;margin:0 auto 4px}.versus i{color:var(--orange);font:28px B}
+.primary{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--lime);color:var(--ink);height:60px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);border-radius:0;font-size:29px}
+.home>*:not(.locker){flex-shrink:0}.home>.primary{width:91%;margin:0 auto 12px}.primary:after{content:'➜';font:26px Arial}
+nav{height:72px;background:#060e27;border-top:1px solid #243b65;padding:0 12px}
+nav button{display:grid;place-content:center;justify-items:center;gap:4px;flex:1;font-size:13px}
+section{padding:18px}.box,details{padding:14px;background:#10254c;margin:12px 0;border-radius:9px}
+summary{cursor:pointer;font-weight:bold}p{color:#c6d7f0}small,label{color:#aec6e8}
+.row{padding:8px 0;border-bottom:1px solid #ffffff14}.row button{width:auto}
+form label{display:block;margin-bottom:8px}table{width:100%;font-size:14px}td{padding:5px}
+@media(max-height:730px){header{height:46px}.versus svg{height:35px}.versus{font-size:17px;padding:6px}nav{height:59px}.primary{height:48px;font-size:24px}}
+.row .primary{font-size:17px;min-width:94px;max-width:45%;height:auto;margin:0;padding:10px}.row .primary:after{display:none}
+</style>
+<main></main><iframe id="arena" title="Mecz" hidden></iframe>
+<script type="module">const engine=/* ENGINE */
+const modules={}
+/* APP */</script></html>

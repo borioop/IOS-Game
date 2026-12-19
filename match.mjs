@@ -20,12 +20,14 @@ function mirror(s){
   for(const p of [...s.players,s.ball]){p.x*=-1;p.vx*=-1}
 }
 // Every match draws its own twelve setups from the catalogue.
-export function generate(seed,index=0){
+export function generate(seed,index=0,limit=12,entry=0){
   const {setup}=plan(seed)[index]
   const random=generator(seed^Math.imul(index+1,0x51633e2d))
   const s=build(setup,Math.floor(random()*4294967296))
-  Object.assign(s,{matchSeed:seed,index,minute:2+Math.floor(index*7.4+random()*5),final:index===11})
+  Object.assign(s,{matchSeed:seed,index,limit,entry,minute:entry?Math.round(entry+index*(87-entry)/(limit-1)):limit===12?2+Math.floor(index*7.4+random()*5):Math.round(4+index*83/(limit-1)),final:index===limit-1})
   if(index===0)s.feed=introLines(s.minute,s.score,generator(seed^0x1b873593)).concat(setupLines(s,s.score))
+  if(entry&&index===0)s.feed.splice(s.feed.length-setupLines(s,s.score).length,0,
+    {minute:entry,text:'Trener daje znak. Wchodzisz z ławki!',tone:'info',score:s.score.slice()})
   return s
 }
 
@@ -47,7 +49,7 @@ function carry(s,n,minute){
   n.attrs={...s.attrs}
   n.skill=s.skill
   n.fatigue=Math.min(.85,Math.max(0,s.fatigue+.025-(s.minute<=45&&minute>45?.12:0)))
-  Object.assign(n,{matchSeed:s.matchSeed,index:s.index,type:s.type,final:s.final,minute,
+  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,entry:s.entry,index:s.index,type:s.type,final:s.final,minute,
     wind:s.wind,attackSide:s.attackSide,finishAccuracy:s.finishAccuracy})
   n.keeper.skill=s.keeper.skill
   return n
@@ -97,7 +99,7 @@ export function followUp(s){
 }
 
 export function advanceMatch(s){
-  const n=generate(s.matchSeed,s.index+1)
+  const n=generate(s.matchSeed,s.index+1,s.limit,s.entry)
   const random=generator(s.seed^0xa511e9b3)
   const score=s.score.slice()
   const lines=resultLines(s,score,random)
