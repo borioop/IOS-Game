@@ -66,6 +66,17 @@ Ten plik **nie jest częścią** `PROMPT_2_KARIERA.md`. Zawiera: moje propozycje
 
 **Zastrzeżenie:** pozycji z Twojej listy nie mogłem zweryfikować na źródłach (sieć nadal zablokowana). Część pokrywa się z tym, co znalazłem sam; pod-oceny, progi 100/250/500, premia co 10 goli i zależność przedmiot–dylemat przyjąłem na podstawie Twojej listy.
 
+## E. Zmiany po krytycznej recenzji planu
+
+- **Odejścia od wad NSS** zebrane w sekcji 4a promptu (energia, ceny napojów, buty, progi trenera, negocjacje, trening, zanik, związek, zdarzenia bez wyjścia, wywiady, bramkarz, poziom gwiazdy, puste przedmioty, ujścia pieniędzy) wraz z budżetem modyfikatorów.
+- **Klasyfikacje strzelców i asystentów** ligi, rozgrywek i świata — sekcja 21a.
+- **Globalny ranking odłożony** — sekcja 30 opisuje tylko lokalny Rekord Kariery.
+- **Załącznik A**: 250 zdarzeń, szablony kontekstowe i 14 łańcuchów fabularnych; cel na premierę: 400+.
+- **Załącznik B**: ok. 500 osiągnięć licząc progi.
+- Nazwy pozostają fikcyjne.
+
+Nadal otwarte z mojej krytyki (nie zmieniałem, bo nie prosiłeś): decyzja o technologii iOS, podział na etapy z bramkami akceptacji, model reklamy ×2 a balans, ukryty zakres zmian w silniku meczu.
+
 ## Źródła
 
 - https://new-star-soccer.fandom.com/wiki/Skills

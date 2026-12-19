@@ -1,5 +1,5 @@
 # PROMPT 2 — WSZYSTKO WOKÓŁ BOISKA
-## Kariera, zależności, ekonomia, życie zawodnika, świat rozgrywek, ranking
+## Kariera, zależności, ekonomia, życie zawodnika, świat rozgrywek
 
 > Wklej całość do agenta. Prompt 1 (gameplay) jest wykonany i zaakceptowany. Ten dokument jest kompletną specyfikacją reszty gry.
 
@@ -46,9 +46,40 @@ Liczby `[W]` to punkt startowy balansu. **Wszystkie stałe trzymaj w plikach dan
 
 - **Brak kasyna, hazardu, zakładów i wyścigów konnych** w jakiejkolwiek formie. Nie dodawaj ich ani zamienników ze stawkami. (NSS je ma — my świadomie nie.)
 - Start w wieku 16 lat, **bez klubu**, przez testy.
-- Globalny ranking kariery w dwóch osobnych wynikach.
+- **Globalny ranking kariery jest ODŁOŻONY** — nie buduj go teraz (sekcja 30). Buduj lokalny Rekord Kariery.
+- **Klasyfikacje strzelców i asystentów** w każdej lidze i na świecie — obowiązkowe (sekcja 21a). W NSS tego brakowało.
+- **Zdarzeń i osiągnięć ma być bardzo dużo** — pełne katalogi w Załącznikach A i B są częścią specyfikacji.
+- Nazwy klubów, lig i rozgrywek pozostają fikcyjne.
 - Jedyne reklamy: dobrowolne, nagradzane. Po każdym meczu wybór „odbierz" albo „podwój za reklamę".
 - Premiera na iOS.
+
+## 4a. Świadome odejścia od NSS — nie kopiujemy jego wad
+
+Zachowujemy **systemy i zależności**, ale nie liczby 1:1 i nie błędy projektowe. Tam, gdzie niżej w dokumencie pada wartość z NSS, traktuj ją jako tło, a obowiązuje ta tabela.
+
+| Wada NSS | Nasze rozwiązanie |
+|---|---|
+| Energia jako ściana: bez płatnych napojów nie da się grać co mecz | Energia odnawia się sama do poziomu pozwalającego grać każdy mecz; napoje to taktyczne wzmocnienie |
+| Ceny napojów rosną szybciej niż płaca | Własna krzywa cen związana z płacą: napój podstawowy zawsze ≈ 30–40% wypłaty za mecz |
+| Buty +40 zastępują trening, najlepsze za realne pieniądze | Buty dają najwyżej +12 i mają **specjalizacje z kompromisem**; wszystko za walutę gry |
+| Trener: 55–100% bez różnicy, potem nagła ławka | Płynna skala: każda strefa relacji coś daje lub zabiera |
+| Negocjacje to ślepe „wyżej–niżej" | Minigra oparta na argumentach z prawdziwych statystyk bohatera |
+| Porażka w negocjacjach może zabrać opaskę | Opaska zależy tylko od relacji, stażu i formy |
+| Trzy błędy w treningu = stracona cała energia | Zawsze częściowy postęp; perfekcja daje premię |
+| Zanik umiejętności karze za przerwę i kontuzję | Zanik ma podłogę (80% szczytu) i jest wstrzymany w czasie kontuzji |
+| Partnerka jako dren i pułapka | Związek w pełni opcjonalny, kosztuje czas, daje realne korzyści; nowoczesny, bez stereotypów |
+| Zdarzenia „gwarantowanej straty" | Każde zdarzenie ma co najmniej jedną opcję z sensownym zyskiem; kompromisy zamiast kar |
+| Celowe oblewanie wywiadu jako exploit | Wywiad to wybór postawy z przewidywalnymi skutkami, bez opcji „zero" |
+| Bramkarz „na szynach" | Bramkarz ustawia się na dwusiecznej kąta; liczy się piłkarska logika |
+| Poziom gwiazdy rośnie nieczytelnie | Jawny wzór, pasek postępu i lista brakujących warunków |
+| Styl życia to puste trofea | Każdy przedmiot ma mały, konkretny efekt i powiązane zdarzenia |
+| Kasyno i stajnia jako główny ujście pieniędzy | Nowe ujścia: zaplecze treningowe, fundacja, inwestycje w klub z młodości (sekcja 31) |
+| Statystyki bez kontekstu ligi | Tabele strzelców i asystentów ligi, rozgrywek i świata (sekcja 21a) |
+| Wymuszane reklamy, śledzenie | Tylko dobrowolne reklamy nagradzane |
+| Powtarzanie finału przez zamknięcie aplikacji | Atomowy zapis; przerwany moment wraca do stanu sprzed gestu (bez kary) |
+| Zbyt łatwa późna kariera (wyniki 6:0) | Docelowe średnie goli na mecz dla każdej klasy rozgrywkowej, skalowanie rywali |
+
+**Budżet modyfikatorów.** Na jedną efektywną umiejętność działają najwyżej trzy warstwy widoczne dla gracza: baza, buty, „stan dnia" (forma + morale + energia zebrane w jeden wskaźnik gotowości). Suma premii poza bazą nigdy nie przekracza ±20%. Pod-oceny i przedmioty działają wyłącznie na tolerancję błędu w swoim typie akcji, nie na moc.
 
 ---
 
@@ -85,11 +116,11 @@ Mecz jest czystą funkcją danych wejściowych i gestów gracza. Kariera nie zag
 
 Raport zapisywany **raz, atomowo, zanim gracz zobaczy podsumowanie**. Ubicie aplikacji w dowolnej chwili nie pozwala powtórzyć meczu ani zduplikować nagrody. Mecz przerwany wznawia się od ostatniego zakończonego momentu.
 
-**Blokada „save-scummingu"** `[R]`. W mobilnym NSS gracze wymuszali zamknięcie aplikacji przed końcem finału, żeby powtórzyć mecz. U nas to krytyczna luka, bo istnieje ranking. Wymagania:
+**Blokada „save-scummingu"** `[R]`. W mobilnym NSS gracze wymuszali zamknięcie aplikacji przed końcem finału, żeby powtórzyć mecz. U nas to krytyczna luka dla wiarygodności Rekordu Kariery i tabel strzelców. Wymagania:
 - ziarno meczu i `MatchSetup` zapisane trwale **przed** pierwszym gwizdkiem; mecz oznaczony jako „rozpoczęty";
 - każdy rozstrzygnięty moment dopisywany do dziennika natychmiast (przed animacją wyniku);
-- po ponownym uruchomieniu gra wraca dokładnie do stanu po ostatnim rozstrzygniętym momencie — tego samego meczu, z tym samym ziarnem; moment przerwany w trakcie gestu liczy się jako strata;
-- zmiana zegara urządzenia, przywrócenie kopii zapisu i reinstalacja nie cofają rozpoczętego meczu w rankingu (znacznik po stronie serwera, gdy jest sieć);
+- po ponownym uruchomieniu gra wraca dokładnie do stanu po ostatnim rozstrzygniętym momencie — tego samego meczu, z tym samym ziarnem; moment przerwany w trakcie gestu wraca do stanu sprzed gestu z tym samym ziarnem (bez kary dla gracza, bez możliwości zmiany wylosowanej sytuacji);
+- zmiana zegara urządzenia, przywrócenie kopii zapisu i reinstalacja nie cofają rozpoczętego meczu w Rekordzie Kariery;
 - to samo dotyczy negocjacji, zdarzeń losowych, minigier treningowych i ekranu wypłaty.
 
 ---
@@ -219,7 +250,7 @@ Dwa krótkoterminowe wskaźniki, które **realnie zmieniają grę na boisku** i 
 - Samolubny strzał przy lepiej ustawionym partnerze → −Drużyna; strata w prostej sytuacji → −Trener; seria porażek → −Kibice.
 
 ### 10.3. Relacje → mecz i kariera
-- **Trener** `[W]`: między 55% a 100% nie robi różnicy; **poniżej 50% — ławka**; **poniżej 10% — odsunięcie od składu**; decyduje o opasce, zgodzie na nowy kontrakt, liście transferowej.
+- **Trener** (własna, płynna skala zamiast progów NSS): 85–100% — pewny skład, pierwszeństwo do stałych fragmentów i opaski, zgoda na rozmowy o kontrakcie; 65–84% — skład; 45–64% — rotacja (część meczów z ławki); 25–44% — ławka; poniżej 25% — poza kadrą meczową i lista transferowa. Zmiany stref zapowiadane rozmową z trenerem, nigdy z zaskoczenia; decyduje o opasce, zgodzie na nowy kontrakt, liście transferowej.
 - **Drużyna**: liczba okazji (9.5).
 - **Kibice**: wartość rynkowa, sponsorzy, zainteresowanie większych klubów.
 - **Sponsorzy**: poniżej ok. 1/3 zrywają umowy `[W]`; trzymaj powyżej 60%, by ich nie tracić `[W]`.
@@ -245,12 +276,12 @@ Obok pięciu trenowanych umiejętności gra prowadzi **osiem pasków rosnących 
 | Drybling | udane minięcia obrońców |
 
 - Każdy pasek ma poziomy z progami; poziom daje **małą, trwałą premię dokładnie w tym typie akcji** (większy słodki punkt przy główce, stabilniejszy celownik z dystansu itd.) `[K]` oraz osiągnięcie.
-- Paski pokazują „jakim piłkarzem jesteś" na profilu i w rekordzie kariery; wchodzą do Wyniku Sportowego.
+- Paski pokazują „jakim piłkarzem jesteś" na profilu i w rekordzie kariery.
 - Błędne zagrania nie cofają paska (inaczej niż relacje) — to zapis doświadczenia.
 - Typ zagrania jest rozpoznawany z raportu meczu (długość, miejsce, kontekst), więc `MatchReport` musi nieść te dane dla każdej akcji.
 
 ### 10.6. Osobne liczniki rozgrywek `[W]`
-Gole, asysty, występy, tytuły Zawodnika Meczu i trofea liczone **osobno** dla: ligi, pucharów krajowych, rozgrywek kontynentalnych i kadry narodowej, w ujęciu meczu, sezonu i kariery. Na tych licznikach opierają się osiągnięcia, nagrody sezonu, statusy u kibiców i ranking.
+Gole, asysty, występy, tytuły Zawodnika Meczu i trofea liczone **osobno** dla: ligi, pucharów krajowych, rozgrywek kontynentalnych i kadry narodowej, w ujęciu meczu, sezonu i kariery. Na tych licznikach opierają się osiągnięcia, nagrody sezonu, statusy u kibiców i klasyfikacje.
 
 ---
 
@@ -318,10 +349,11 @@ Wynik, ocena, Zawodnik Meczu, statystyki, **zmiany pięciu relacji z uzasadnieni
   - **Rzuty wolne** — wolny nad murem w wyznaczoną strefę bramki `[K]`.
   - Na wyższych poziomach: wiatr, ruchome cele, mniejsze bramki, większe odległości, limit czasu.
   - **Wiatr działa także w treningu** `[W]`: od pewnego poziomu pojawia się w ćwiczeniach Siły, Techniki, Wizji i Rzutów wolnych, a limit czasu w Szybkości. Cały katalog zależności z boiska (wiatr, energia, buty, forma) obowiązuje w module treningowym tak samo jak w meczu.
-- Sesja = **3 próby**. Wynik 1–3 gwiazdki zależnie od liczby błędów; **3 błędy = brak przyrostu**. Przyrost zależy od tego, w której próbie się udało (np. dojście do progu 60 wymaga sukcesu w pierwszej próbie) `[R]`.
+- Sesja = **3 próby**, wynik 1–3 gwiazdki. W NSS trzy błędy oznaczały zero przyrostu i straconą energię `[W]` — **u nas zawsze jest postęp**: 0 udanych prób = mały przyrost i reset zegara o połowę; 3 udane = pełny przyrost + premia „perfekcyjna sesja". Przyrost zależy od tego, w której próbie się udało (np. dojście do progu 60 wymaga sukcesu w pierwszej próbie) `[R]`.
 - Koszt energii stały, niezależny od liczby wykorzystanych prób (ok. 40% paska na początku) `[R]`.
 - Trudność rośnie z poziomem: do połowy paska łatwo, potem minigry stają się naprawdę wymagające `[R]` — ale uczciwie: zawsze wykonalne dobrym gestem.
-- **Zegar zaniku**: udany trening resetuje zegar tej umiejętności; **nieudany nie resetuje**; napój z premią umiejętności resetuje `[W]`.
+- **Zegar zaniku**: każda umiejętność nietrenowana długo zaczyna słabnąć, ale **nigdy poniżej 80% swojego szczytu** i **nie podczas kontuzji**. Trening resetuje zegar. Dodatkowo pięć umiejętności ma w meczu drobny pasywny przyrost z faktycznego użycia (grasz długie piłki → Siła rośnie powoli sama).
+- **Tygodniowy plan treningowy**: gracz może ustawić fokus (jedna umiejętność rozwijana pasywnie w tle) zamiast klikać każdą sesję ręcznie.
 - Darmowe ćwiczenia bez przyrostu i kosztu (także do przetestowania butów przed zakupem `[W]`).
 
 ## 15. Energia i napoje `[W]`
@@ -330,16 +362,18 @@ Wynik, ocena, Zawodnik Meczu, statystyki, **zmiany pięciu relacji z uzasadnieni
 - **Uczciwość ponad NSS:** sam odpoczynek wystarcza do normalnej gry co mecz. Napoje przyspieszają i dają premie, nie odblokowują. (Energia w NSS to najczęstsza skarga graczy — „ustawiona ekonomia", „powinna odnawiać się z czasem" `[R]`.)
 - Napoje za walutę gry; cena rośnie z SR:
 
-| Napój | Efekt | Cena |
+| Napój | Efekt | Cena (własna krzywa) |
 |---|---|---|
-| Klasyczny | energia | 3×SR − 1 (SR1 = 2, SR2 = 5) |
-| Umiejętności | energia + premia umiejętności, reset zegara | 5×SR − 1 |
-| Urok | energia + premia relacji | 5×SR − 1 |
-| Złoty | energia + obie premie | 7×SR − 1 |
-| Błyskawica | energia + potrójna premia umiejętności i relacji | najdroższy; pakiet ×4 |
+| Izotonik | +energia | ≈ 0,35 × płaca za mecz |
+| Koncentracja | +energia, stabilniejszy celownik w najbliższym meczu, reset zegara jednej umiejętności | ≈ 0,7 × |
+| Charyzma | +energia, premia do zmian relacji w najbliższym meczu | ≈ 0,7 × |
+| Komplet | wszystkie trzy efekty | ≈ 1,2 × |
+| Regeneracja (koktajl) | przyspiesza powrót po kontuzji i odbudowę energii przez tydzień | ≈ 1,5 × |
+
+Tło z NSS `[W]`: ceny 3×SR−1 / 5×SR−1 / 7×SR−1 rosły szybciej niż płaca i były główną skargą graczy — **nie kopiuj tej krzywej**. Limit: najwyżej dwa napoje na mecz (przed i w przerwie), żeby nie dało się „przepić" słabej formy.
 
 - Zapas w ekwipunku; użycie przed meczem, **w przerwie**, przed treningiem.
-- Opłaca się kupować zapas tuż przed awansem na kolejną gwiazdkę `[R]` — zachowaj tę odkrywalną strategię.
+- Odkrywalna strategia zamiast arbitrażu cen z NSS: pakiety hurtowe ze zniżką i promocje sponsora napojów.
 - Darmowy napój za dobrowolną reklamę `[W]` (drugi i ostatni punkt reklamowy w grze).
 
 ## 16. Relacje `[O][W][R]`
@@ -348,20 +382,18 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 
 - **Minigra relacyjna** — w NSS „pary" (memory) `[R]`: dobry wynik podnosi wybraną relację, kosztuje sporo energii. Zaprojektuj własną, ładną minigrę o tej samej funkcji (pamięć/refleks, 30–45 sekund), z wyborem relacji, na którą idzie nagroda.
 - **Aktywności**: wyjście z drużyną (+Drużyna, −energia, ryzyko gniewu trenera przed meczem), dodatkowy trening u trenera (+Trener, −energia), spotkanie z kibicami (+Kibice), wydarzenie sponsora (+Sponsorzy, pieniądze, −energia).
-- **Partner/partnerka**: pojawia się, gdy poziom stylu życia przekroczy próg `[R]`. Randki: drinki, weekendowy wyjazd, kwiaty — co kilka tygodni `[R]`. Zaniedbany partner krytykuje w prasie trenera i kolegów; przy relacji bliskiej zera odchodzi. Daje premię do regeneracji i morale `[K]`. W pełni opcjonalny — brak związku nie karze sportowo. Wersja męska i żeńska. W NSS związek jest w praktyce **drenem energii i pieniędzy w dylematach** (społeczność wręcz radzi go unikać) `[W]` — u nas ma kosztować czas i pieniądze, ale dawać realną korzyść (regeneracja, morale), żeby był wyborem, a nie pułapką.
-- **Wywiady = krótka minigra/wybór** `[W]`: udany daje premię do relacji, nieudany karę, „zerowy" nic nie zmienia.
+- **Partner/partnerka**: pojawia się, gdy poziom stylu życia przekroczy próg `[R]`. Randki: drinki, weekendowy wyjazd, kwiaty — co kilka tygodni `[R]`. Zaniedbany partner krytykuje w prasie trenera i kolegów; przy relacji bliskiej zera odchodzi. Daje premię do regeneracji i morale `[K]`. W pełni opcjonalny — brak związku nie karze sportowo. Wersja męska i żeńska. W NSS związek był drenem, którego społeczność radziła unikać `[W]` — **u nas to pełnoprawna, nowoczesna linia fabularna**: poznanie, randki, wspólne zamieszkanie, zaręczyny, ślub, dzieci (opcjonalnie), kryzysy. Daje premię regeneracji, stabilniejsze morale po porażkach i własne zdarzenia; kosztuje czas. Obok związku: **rodzina i przyjaciele z dzieciństwa** jako osobne źródło zdarzeń i wsparcia.
+- **Wywiady = wybór postawy** (pokorna, pewna siebie, zespołowa, szczera, wymijająca) z przewidywalnym kierunkiem skutków i ryzykiem zależnym od kontekstu (po porażce pewność siebie drażni kibiców, po hat-tricku ich porywa). Bez exploita „obleję celowo".
+- **Osobowość publiczna**: powtarzane postawy budują etykietę (Skromny, Lider, Showman, Buntownik, Profesjonalista), która otwiera własne zdarzenia, typy sponsorów i reakcje szatni.
 - Każda zmiana ma uzasadnienie: „−6 Drużyna: strzał z ostrego kąta przy wolnym partnerze, 67'".
 
 ## 17. Kontrakty `[W]`
 
 - Kontrakt = **płaca za mecz – premia za gol – premia za asystę** (np. 2-1-0), plus premie za zwycięstwo, czyste konto (obrońca), trofea `[K]`, długość w sezonach.
 - Po awansie na wyższą gwiazdkę, przy dobrej relacji z trenerem, można poprosić o nową umowę. Jeśli trener nie jest gotów: relacja lekko spada, ale **mówi, czego oczekuje** `[R]`.
-- **Negocjacje = minigra ryzyka**. W NSS „wyżej–niżej", maks. 4 trafienia, można przerwać i zabrać dotychczasowy wynik:
-  - 2 trafienia: +1 płaca,
-  - 3 trafienia: +1 płaca, +1 premia za gol,
-  - 4 trafienia: +2 płaca, +1 gol, +1 asysta.
-  - Porażka: **−20% Trener**, możliwe zerwanie rozmów, **nawet utrata opaski kapitana**.
-  Zaprojektuj własną minigrę „pchnij szczęście" o tej samej strukturze ryzyka — nie kopię karcianą.
+- **Negocjacje — własna minigra „Argumenty"** (w NSS było to ślepe „wyżej–niżej" na 4 trafienia `[W]`; nie kopiuj). Bohater ma 3–5 kart argumentów generowanych z **prawdziwych danych kariery** (gole w sezonie, tytuły Zawodnika Meczu, zainteresowanie innych klubów, staż, opaska, forma). Klub ma kontrargumenty (wiek, kontuzje, słaba seria, budżet). Gracz wybiera, o co walczy (płaca, premia za gol, za asystę, za zwycięstwo, długość, klauzula odejścia, podpis) i którą kartą; pasek cierpliwości klubu spada przy przelicytowaniu. W każdej chwili można przyjąć bieżącą ofertę.
+  - Zerwanie rozmów: −Trener (umiarkowanie), blokada ponownych rozmów na kilka tygodni. **Opaski nie traci się przez negocjacje.**
+  - Agent dodaje karty i odkrywa limit budżetu klubu.
 - Agent podnosi wszystkie składniki procentowo (sekcja 23).
 - Start kariery to umowa typu 1-1-0 lub 2-1-0 (premia za asystę **zero**) `[W]` — dlatego pierwsza renegocjacja ma sens głównie po to, by zdobyć premię za asystę; później ryzyko rzadko się opłaca. Zachowaj ten dylemat.
 - **Mikro-premie od trenera za kamienie milowe** `[R]`: drobna wypłata co 10 goli w klubie (oraz za inne progi `[K]`: asysty, serie bez porażki).
@@ -373,7 +405,7 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 - **Pułapka zbyt wczesnego awansu**: trudność w wyższych ligach rośnie szybciej niż umiejętności `[R]` — pokaż graczowi prognozę trudności.
 - Wartość rynkowa rośnie z formą, SR, tytułami Zawodnika Meczu, trofeami i sponsorami `[R]`.
 - Klub może wystawić bohatera na listę, wypożyczyć, nie przedłużyć umowy; bohater może prosić o transfer (−Kibice, −Trener) `[K]`.
-- **Przywiązanie klubowe** `[W]`: progi **100 / 250 / 500 meczów** w jednym klubie awansują bohatera w hierarchii kibiców (ulubieniec → ikona → legenda klubu); każdy próg daje stałą premię Kibiców, odporność tej relacji na słabsze mecze, osiągnięcie i punkty rankingu. Transfer zeruje status w starym klubie (zostaje w rekordzie kariery).
+- **Przywiązanie klubowe** `[W]`: progi **100 / 250 / 500 meczów** w jednym klubie awansują bohatera w hierarchii kibiców (ulubieniec → ikona → legenda klubu); każdy próg daje stałą premię Kibiców, odporność tej relacji na słabsze mecze, i osiągnięcie. Transfer zeruje status w starym klubie (zostaje w rekordzie kariery).
 
 ## 19. Świat rozgrywek `[W]`
 
@@ -398,30 +430,50 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 
 ---
 
+## 21a. Klasyfikacje strzelców i asystentów `[WŁ]` — w NSS tego brakowało
+
+Bohater ma grać w żywym świecie, w którym widać, z kim się ściga.
+
+- **Każda liga i każde rozgrywki** (puchar krajowy, puchary kontynentalne, turnieje reprezentacyjne) mają na żywo tabele: **strzelcy, asystenci, punktacja kanadyjska (gole + asysty), średnia ocen, tytuły Zawodnika Meczu, czyste konta bramkarzy**.
+- **Klasyfikacje światowe** sezonu: najlepsi strzelcy i asystenci wszystkich najwyższych lig razem, z wagą poziomu ligi (odpowiednik „złotego buta"), oraz tabela wszech czasów danego świata gry.
+- **Klasyfikacje klubowe**: najlepsi strzelcy i asystenci w historii klubu, rekord goli w sezonie, rekord występów — bohater może je pobić.
+- **Klasyfikacje reprezentacyjne**: strzelcy i asystenci wszech czasów kadry, królowie strzelców turniejów.
+- Tabele zapełniają **generowani zawodnicy z imionami, wiekiem, klubem, pozycją i poziomem**, którzy strzelają w symulowanych meczach proporcjonalnie do siły swojej i drużyny, starzeją się, zmieniają kluby i kończą kariery. Najlepsi stają się rozpoznawalnymi rywalami bohatera (pojawiają się w zdarzeniach, prasie, plebiscytach i po drugiej stronie boiska).
+- **Symulacja musi być wiarygodna**: docelowe średnie dla króla strzelców każdej klasy rozgrywkowej (np. 0,6–0,9 gola na mecz w najwyższej lidze `[K]`), tak aby wyścig z bohaterem był realny na każdym poziomie — ani bez szans, ani bez konkurencji.
+- Po każdej kolejce: skrót „wyścig o koronę" (twoja pozycja, strata do lidera, kto strzelił w tej kolejce). Przed meczem z liderem klasyfikacji — specjalna zapowiedź i stawka w relacjach.
+- Nagrody na koniec sezonu: król strzelców, najlepszy asystent, najlepszy w kanadyjskiej — ligi, rozgrywek, świata; premie w kontrakcie za zajęte miejsce; osiągnięcia; wpis do historii ligi.
+- **Archiwum sezonów**: historia zwycięzców klasyfikacji i mistrzów w każdej lidze od początku kariery.
+- Ekrany: tabela ligi, strzelcy, asystenci, kanadyjska, świat, historia; filtr „mój klub / mój kraj / moja pozycja / mój rocznik".
+
+---
+
 # CZĘŚĆ V — SKLEP, STYL ŻYCIA, WYGLĄD
 
-## 22. Buty `[W]`
+## 22. Buty
 
-Premia do Szybkość / Siła / Technika, trwałość w meczach; po zużyciu premia znika. Własne nazwy, marki i projekty; buty widoczne na zawodniku.
+NSS: premia do Szybkości/Siły/Techniki na liczbę meczów, do +40, najlepsze za realne pieniądze `[W]`. **U nas inaczej:** małe premie, wyraźne specjalizacje, kompromisy, wszystko za walutę gry. Własne nazwy, marki i projekty; buty widać na zawodniku.
 
-| Poziom | Sz | Si | Te | Mecze | Cecha |
-|---|---|---|---|---|---|
-| 1 | +5 | +5 | +5 | 5 | — |
-| 2 | +10 | +5 | +10 | 7 | — |
-| 3 | +15 | +20 | +20 | 15 | — |
-| 4 | +20 | +20 | +15 | 15 | — |
-| 5 | +25 | +25 | +25 | 25 | — |
-| Super A | +20 | +20 | +20 | 30 | Kontrola |
-| Super B | +30 | +30 | +30 | 45 | Podkręcenie |
-| Super C | +40 | +40 | +40 | 100 | Kontrola |
-| Super D | +40 | +40 | +40 | 150 | Kontrola + Podkręcenie |
+| Linia | Premia | Kompromis | Trwałość | Dla kogo |
+|---|---|---|---|---|
+| Podstawowe (darmowe, niezniszczalne) | 0 | — | ∞ | start |
+| Sprinter | Szybkość +6…+12 | Technika −2 | 20–40 meczów | skrzydłowy, napastnik |
+| Młot | Siła +6…+12 | Szybkość −2 | 20–40 | strzały z dystansu |
+| Pędzel | Technika +6…+12 | Siła −2 | 20–40 | rozgrywający |
+| Uniwersalne | wszystkie +3…+6 | — | 25–45 | każdy |
+| Kontrola | Technika +4, **większy słodki punkt, pewniejsze przyjęcie** | — | 30–50 | gra pod presją |
+| Podkręcenie | Technika +4, **korekta lotu piłki po strzale** | mniejsza moc maksymalna | 30–50 | wolne, strzały techniczne |
+| Mistrzowskie | dwie cechy specjalne, wszystkie +6 | wysoka cena, odblokowane osiągnięciami | 60 | późna kariera |
 
-- Punkt odniesienia cenowego: najlepsze zwykłe buty ok. 70 jednostek `[R]`; ceny rosną z SR `[K]`.
-- Buty potrafią zastąpić sporą część treningu `[R]` — to celowe: gracz wybiera między inwestycją w trening a w sprzęt.
-- W NSS najlepsze buty były za prawdziwe pieniądze (częsta skarga `[R]`) — **u nas wszystko da się zdobyć grą**.
-- Dodatki `[K]`: ochraniacze (mniejsze ryzyko kontuzji), opaska/taśmy (kosmetyka).
+- Trzy poziomy jakości w każdej linii (dolna / środkowa / górna wartość premii), odblokowywane poziomem gwiazdy.
+- Buty **nigdy nie zastępują treningu** — limit łącznej premii z butów to +12 na umiejętność.
+- Zużycie widać; ostatnie 3 mecze premia słabnie. Naprawa u szewca przywraca część trwałości raz.
+- Dwie pary w torbie: wybór pary w odprawie pod rywala i pogodę (np. korki na deszcz `[K]`).
+- Sponsor obuwniczy daje własną linię za darmo w zamian za obowiązek gry w niej.
+- Dodatki: ochraniacze (mniejsze ryzyko kontuzji), rękawiczki/opaski (kosmetyka).
 
 ## 23. Sztab `[W]`
+
+Tło z NSS `[W]` — struktura do zachowania, wartości do własnej kalibracji; u nas dodatkowo fizjoterapeuta (krótsze kontuzje, niższe ryzyko) i psycholog (wolniejszy spadek morale, stabilniejszy celownik w meczach o stawkę).
 
 | Poziom | Długość | Agent | Trener personalny |
 |---|---|---|---|
@@ -447,7 +499,8 @@ Skutki:
 - wpływa na oferty sponsorów i nagłówki prasowe `[K]`,
 - lepszy dom = lekka premia regeneracji (bez kumulacji z liczbą domów) `[K]`,
 - osiągnięcia „kup wszystkie pojazdy / nieruchomości" `[W]`,
-- osobny Wynik Kolekcji w rankingu (sekcja 29).
+- **Każdy przedmiot ma mały, konkretny efekt** (w NSS były to puste trofea): telefon — więcej ofert sponsorów; konsola — tańsze wyjścia z drużyną; auto — mniejszy koszt energii dojazdów na mecze wyjazdowe; lepszy dom — regeneracja; domowa siłownia — wolniejszy zanik; gabinet — lepsze karty w negocjacjach; sztuka i meble — prestiż u sponsorów premium. Efekty są małe, nie kumulują się w nieskończoność i mieszczą w budżecie modyfikatorów.
+- wchodzi do lokalnego Rekordu Kariery jako osobna kolekcja.
 - **Naprawa zamiast zakupu** `[R]`: zużyty przedmiot można naprawić taniej niż kupić nowy.
 - **Pętla „posiadane przedmioty ↔ dylematy"** `[R]`: zdarzenia towarzyskie sprawdzają, co bohater ma. Zaproszenie od kolegów (wspólne granie, wyjazd autem, impreza w domu) da się przyjąć tylko, gdy odpowiedni przedmiot jest sprawny; jeśli jest zużyty — wybór: napraw, kup nowy albo odmów (−Drużyna). Każdy przedmiot stylu życia ma być powiązany z co najmniej jednym zdarzeniem.
 - **Ubrania i koszulki** `[W]` jako osobna kolekcja (stroje codzienne, koszulki klubów, w których grałeś, koszulki kadry) z progiem „komplet".
@@ -472,56 +525,37 @@ Kreator i późniejsze zmiany: karnacja, twarz, fryzura, kolor włosów, zarost,
 
 # CZĘŚĆ VI — ZDARZENIA I NARRACJA
 
-## 27. Silnik zdarzeń `[O][R]`
+## 27. Silnik zdarzeń
 
-Zdarzenia z wagami zależnymi od stanu kariery (wiek, SR, relacje, pieniądze, forma, okno transferowe). Każde ma 2–3 wybory, **zawsze coś zmienia** i nigdy nie powtarza się zbyt często. Na start minimum 100 zdarzeń w danych, w kategoriach:
+Zdarzeń ma być **bardzo dużo** — to one sprawiają, że żadne dwie kariery nie są takie same. Pełny katalog startowy jest w **Załączniku A** i jest częścią specyfikacji: zaimplementuj wszystkie pozycje jako dane, a potem dopisz własne do łącznej liczby co najmniej **400** na premierę.
 
-- **Wywiady pomeczowe i konferencje**: skromnie / arogancko / wymijająco; pytania o trenera, kolegów, transfer, kadrę.
-- **Prasa**: nagłówki o formie, plotki transferowe, zdjęcia z nocnego wyjścia, ranking talentów.
-- **Koledzy**: zaproszenie na miasto przed meczem, prośba o pożyczkę (oddadzą albo nie), konflikt w szatni, zakład o to, kto strzeli więcej (bez pieniędzy — o prestiż), urodziny, nowy zawodnik na twojej pozycji.
-- **Trener**: dodatkowy trening, prośba o grę na innej pozycji, kara za spóźnienie, rozmowa o roli, rotacja składu.
-- **Partner/partnerka**: prezenty, wyjazd, zazdrość, wypowiedź do prasy, wspólne zamieszkanie.
-- **Sponsorzy**: sesja zdjęciowa, gala, klauzula wizerunkowa po skandalu.
-- **Kibice**: autografy, akcja charytatywna, transparent, gwizdy po transferze do rywala.
-- **Łapówki i ustawianie meczów** `[O]`: duża jednorazowa kwota za słaby występ. Wybory: odmów / przyjmij / zgłoś. Przyjęcie = realne ryzyko wykrycia → zawieszenie, zerwane umowy, załamanie relacji, plama w rekordzie kariery.
-- **Zdrowie**: drobny uraz, przeziębienie, propozycja gry mimo bólu.
-- **Zdarzenia „gwarantowanej straty"**: trzeba wybrać, którą relację poświęcić `[R]`.
-- **Kamienie milowe**: 18. urodziny, setny mecz, pierwszy gol w kadrze, pożegnanie z klubem.
-
-Format danych: warunki wystąpienia, waga, tekst (PL/EN), wybory, skutki natychmiastowe, skutki odroczone, flagi.
+Zasady silnika:
+- Każde zdarzenie: warunki wystąpienia, waga, czas odnowienia, tekst PL/EN z wstawkami (imiona kolegów, nazwa klubu, rywal, wynik ostatniego meczu, miasto), 2–4 wybory, skutki natychmiastowe, skutki odroczone, flagi pamięci.
+- **Pamięć**: gra pamięta wybory. Kolega, któremu pożyczyłeś, oddaje po miesiącach albo nie; dziennikarz, którego zbyłeś, pisze ostrzej; trener pamięta, że zagrałeś z urazem.
+- **Łańcuchy**: wieloetapowe historie rozciągnięte na tygodnie lub sezony (Załącznik A, część 14).
+- **Kontekst**: zdarzenia wynikają ze stanu gry — po hat-tricku, po czerwonej kartce, w derbowym tygodniu, w oknie transferowym, po kontuzji, w urodziny, po awansie.
+- **Postacie stałe**: generowani koledzy z szatni (przyjaciel, rywal o miejsce, weteran-mentor, żartowniś, młodzik), trener, prezes, agent, dziennikarz, rodzina, partner — z imionami, cechami i własną relacją.
+- **Uczciwość**: żadnych zdarzeń „wybierz, co stracisz" bez opcji z zyskiem; ryzyko zawsze opisane słowem (pewne / ryzykowne / bardzo ryzykowne).
+- **Częstotliwość**: 1–3 na tydzień, nigdy to samo dwa razy w sezonie, rzadkie zdarzenia naprawdę rzadkie.
+- **Etyka**: łapówki i ustawianie meczów istnieją jako pokusa z opcją zgłoszenia; brak hazardu.
+- Wybory wpływają na relacje, morale, formę, energię, pieniądze, osobowość publiczną, kontuzje, powołania i przyszłe zdarzenia.
 
 ---
 
-# CZĘŚĆ VII — OSIĄGNIĘCIA, STARZENIE, EMERYTURA, RANKING
+# CZĘŚĆ VII — OSIĄGNIĘCIA, STARZENIE, EMERYTURA
 
-## 28. Osiągnięcia `[W]`
+## 28. Osiągnięcia
 
-NSS ma ok. 107. Zaimplementuj co najmniej tyle, z własnymi nazwami i ikonami:
+NSS ma ok. 107 `[W]`. **My mamy wielokrotnie więcej** — pełny katalog startowy jest w **Załączniku B** (ok. 500 pozycji licząc progi) i jest częścią specyfikacji. Zaimplementuj wszystkie jako dane.
 
-- **Początki**: pierwszy kontrakt, pierwszy gol, pierwsza asysta, pierwszy transfer.
-- **Mecz**: hat-trick, podwójny hat-trick, 10 podań w meczu, maksymalna ocena, maksymalna ocena 5 razy z rzędu.
-- **Zawodnik Meczu**: 1 / 10 / 25 / 50 tytułów, 20 w jednym sezonie.
-- **Sezon**: progi goli i asyst w sezonie klubowym.
-- **Kariera**: 50 / 100 / 250 / 500 goli, progi asyst i podań, 250 / 500 / 1000 występów (klub + kadra).
-- **Trofea**: mistrzostwo, puchar krajowy, puchar kontynentalny, **potrójna korona**, awans, mistrzostwo kontynentu i świata.
-- **Nagrody indywidualne**: młody zawodnik roku, zawodnik roku klubu / klasy / ligi / świata, zawodnik roku świata ×3.
-- **Lojalność**: lata i liczba meczów w jednym klubie.
-- **Kapitan**: opaska w klubie, w kadrze, mistrzostwo jako kapitan, mundial jako kapitan.
-- **Kadra**: powołanie, pierwszy gol, progi goli i zwycięstw.
-- **Relacje**: 100% z trenerem, drużyną, kibicami, partnerem, sponsorami.
-- **Umiejętności**: maksimum każdej z pięciu, maksimum wszystkich.
-- **Styl życia**: pierwszy zakup, komplet pojazdów, komplet nieruchomości, komplet sponsorów.
-- **Poziom gwiazdy**: każda gwiazdka 2–10.
-- **Epizody boiskowe** `[W]`: gol bezpośrednio z rzutu rożnego, zwycięski gol w ostatniej minucie, liczba obić słupka/poprzeczki w jednym meczu i w karierze, progi udanych dryblingów, progi podań i asyst w jednym meczu.
-- **Kapitan i wiek**: opaska w klubie lub kadrze w wieku ≤ 18 lat.
-- **Drużynowe**: sezon bez porażki, komplet zwycięstw w lidze, mistrzostwo z 3 różnymi klubami, cała kariera w jednym klubie (zero transferów).
-- **Osobno dla rozgrywek**: progi goli/asyst/występów w lidze, pucharach krajowych, rozgrywkach kontynentalnych i kadrze (sekcja 10.6).
-- **Pod-oceny**: każdy poziom każdego z ośmiu pasków stylu gry (sekcja 10.5).
-- **Przywiązanie**: 100 / 250 / 500 meczów w jednym klubie.
-- **Kolekcja**: komplet ubrań/koszulek, 100% stylu życia, progi gotówki.
-- Osiągnięć hazardowych z NSS (ruletka, blackjack, automaty, konie) **nie przenosimy**.
-
-Każde osiągnięcie daje punkty do rankingu (sportowe do Wyniku Sportowego, pozostałe do Kolekcji) i drobną nagrodę.
+Zasady:
+- Rodziny z progami (brąz / srebro / złoto / platyna / legenda) + unikatowe osiągnięcia fabularne + ukryte.
+- Każde ma nazwę, opis, ikonę, rzadkość i nagrodę (waluta, przedmiot kosmetyczny, tytuł pod nazwiskiem, linia butów, celebracja po golu).
+- Postęp widoczny na żywo; po meczu lista „najbliżej zdobycia".
+- Osobne zakładki: mecz, sezon, kariera, klub, kadra, umiejętności, relacje, styl życia, fabuła, ukryte.
+- **Gablota**: gracz wybiera 5 osiągnięć na wizytówkę zawodnika.
+- Brak osiągnięć hazardowych.
+- Osiągnięcia zasilają lokalny Rekord Kariery.
 
 ## 29. Starzenie i emerytura
 
@@ -529,28 +563,12 @@ Każde osiągnięcie daje punkty do rankingu (sportowe do Wyniku Sportowego, poz
 - Emerytura z własnej woli w dowolnym momencie po sezonie albo gdy żaden klub nie złoży oferty `[K]`. Nie narzucaj sztywnego wieku bez powodu — niech wymusza ją spadek możliwości.
 - **Pożegnanie**: mecz pożegnalny, podsumowanie kariery (kluby, statystyki, trofea, rekordy, najlepsze gole), zamrożony **Rekord Kariery** `[O]`.
 
-## 30. Ranking globalny `[WŁ]` — tego NSS nie ma
+## 30. Ranking globalny — ODŁOŻONY
 
-Dwa osobne wyniki:
+Decyzja właściciela: **nie buduj teraz globalnego rankingu**, tablic online, Game Center ani backendu. Zamiast tego:
 
-**Wynik Sportowy (Legacy)** — jedyny, który decyduje o głównej tablicy:
-- gole, asysty, występy, średnia ocen, tytuły Zawodnika Meczu,
-- trofea ważone rangą rozgrywek i poziomem ligi,
-- nagrody indywidualne, osiągnięcia sportowe, rekordy,
-- kadra: występy, gole, turnieje,
-- szczytowy poziom umiejętności i SR,
-- pod-oceny stylu gry, statusy przywiązania klubowego, liczniki osobno dla ligi, pucharów, rozgrywek kontynentalnych i kadry,
-- mnożnik trudności; kara za udowodnioną korupcję.
-
-**Wynik Kolekcji i Stylu** — osobna tablica:
-- buty, przedmioty, pojazdy, nieruchomości, sponsorzy, osiągnięcia pozasportowe, majątek.
-
-Zasady:
-- Zakupy nie mogą wynieść nikogo na szczyt głównej tablicy.
-- Wynik rośnie przez całą karierę i jest widoczny na żywo („jesteś 1 482. na świecie wśród napastników").
-- Po emeryturze rekord zostaje na stałe; gracz może mieć wiele karier w tablicy.
-- Tablice: świat, kraj, liga startowa, pozycja, sezon rankingowy, wszech czasów, znajomi, emeryci.
-- **Odporność na oszustwa**: wynik liczony z dziennika zdarzeń i raportów meczowych, deterministyczna weryfikacja wyrywkowa (ziarno + gesty), limity wiarygodności, podpisane zapisy, walidacja po stronie serwera. Na start Game Center; architektura gotowa na własny backend.
+- **Lokalny Rekord Kariery**: pełny, zamrożony po emeryturze zapis (kluby, sezony, liczniki, trofea, nagrody, osiągnięcia, pod-oceny, najlepsze gole, kolekcja), z ekranem „Galeria karier" porównującym własne kariery gracza.
+- Format rekordu i dziennik zdarzeń zaprojektuj tak, by w przyszłości dało się z nich policzyć wynik rankingowy bez zmiany zapisów (wersjonowanie, ziarna meczów, sumy kontrolne). To jedyne przygotowanie pod ranking na tym etapie.
 
 ---
 
@@ -560,7 +578,13 @@ Zasady:
 
 - Jedna waluta miękka. Źródła: płaca za mecz, premie za gol/asystę/zwycięstwo, sponsorzy, opaska, opłata za podpis, nagrody sezonu i osiągnięć.
 - Wydatki: napoje, buty, sztab, styl życia, wygląd, aktywności relacyjne, prezenty, kary.
-- Skala z NSS `[W]`: płaca zbliżona do numeru gwiazdki, ceny napojów rosną szybciej niż płaca → presja w środku kariery. Zachowaj napięcie, usuń ścianę.
+- Tło z NSS `[W]`: płaca zbliżona do numeru gwiazdki, ceny napojów rosnące szybciej niż płaca. Zachowaj napięcie wyborów, usuń ścianę.
+- **Ujścia pieniędzy w późnej karierze** (zamiast kasyna i stajni z NSS), każde z realnym skutkiem:
+  - *Zaplecze osobiste*: domowa siłownia, gabinet odnowy, prywatne boisko treningowe, analityk wideo — trwałe, małe premie do treningu, regeneracji i zaniku.
+  - *Fundacja i działalność charytatywna*: stałe wpłaty podnoszą Kibiców, otwierają zdarzenia i osiągnięcia.
+  - *Klub z dzieciństwa*: finansowanie akademii i stadionu fikcyjnego klubu z rodzinnego miasta — klub awansuje w piramidzie przez lata, a bohater może tam zakończyć karierę.
+  - *Biznesy*: restauracja, linia odzieżowa, szkółka piłkarska — stały, niski dochód po dużej inwestycji, własne zdarzenia. Bez losowości typu hazardowego: wynik zależy od decyzji, nie od rzutu.
+  - *Rodzina*: dom dla rodziców, wsparcie rodzeństwa — morale i zdarzenia.
 
 ## 32. Reklamy `[WŁ]`
 
@@ -588,14 +612,14 @@ Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętno�
 - Warstwy: dane → reguły (czyste funkcje) → stan → prezentacja. Reguły testowalne bez UI.
 - Cała treść (przedmioty, buty, zdarzenia, ligi, osiągnięcia, stałe balansu, teksty) w plikach danych.
 - Lokalizacja od pierwszego dnia: polski i angielski.
-- **iOS first**: iPhone i iPad, bezpieczne obszary, 60 kl./s, mała paczka, pełna gra offline (ranking i reklamy tylko online). Zdecyduj po audycie repo, czy pakujesz obecną technologię w natywną powłokę, czy migrujesz — uzasadnij pomiarem, nie modą.
+- **iOS first**: iPhone i iPad, bezpieczne obszary, 60 kl./s, mała paczka, pełna gra offline (tylko reklamy wymagają sieci). Zdecyduj po audycie repo, czy pakujesz obecną technologię w natywną powłokę, czy migrujesz — uzasadnij pomiarem, nie modą.
 - Zapis w chmurze i synchronizacja urządzeń jako opcja architektoniczna.
 
 ## 35. Interfejs
 
 - Własny język wizualny, zero podobieństwa do NSS.
 - **Ekran-centrum** kariery: wszystko o jedno dotknięcie.
-- Lista ekranów: kreator, testy, oferty, centrum, kalendarz, odprawa, mecz, podsumowanie, wypłata, trening (wybór + 5 minigier), relacje, sklep (buty, napoje, sztab, styl życia, wygląd), ekwipunek, profil zawodnika, kontrakt i negocjacje, transfery, tabele i terminarze, kadra, zdarzenie, osiągnięcia, ranking, podsumowanie sezonu, emerytura i rekord kariery, ustawienia.
+- Lista ekranów: kreator, testy, oferty, centrum, kalendarz, odprawa, mecz, podsumowanie, wypłata, trening (wybór + 5 minigier), relacje, sklep (buty, napoje, sztab, styl życia, wygląd), ekwipunek, profil zawodnika, kontrakt i negocjacje, transfery, tabele i terminarze, kadra, zdarzenie, osiągnięcia, klasyfikacje strzelców i asystentów (liga, rozgrywki, świat, historia), galeria karier, podsumowanie sezonu, emerytura i rekord kariery, ustawienia.
 - Każda liczba ma podpowiedź „co to zmienia". Każda zmiana animuje się z uzasadnieniem.
 - Samouczek wpleciony w testy — bez ścian tekstu.
 - Dostępność: kontrast, wielkość tekstu, tryb dla daltonistów, haptyka, obsługa jedną ręką.
@@ -617,7 +641,7 @@ Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętno�
 8. Zdarzenia, wywiady, prasa, łapówki.
 9. Sponsorzy.
 10. Reprezentacja, kapitan (ustawianie partnerów), nagrody sezonu, osiągnięcia.
-11. Starzenie, kontuzje, emerytura, rekord kariery, ranking.
+11. Klasyfikacje strzelców i asystentów (21a), starzenie, kontuzje, emerytura, lokalny Rekord Kariery.
 12. Ekran wypłaty z reklamą nagradzaną, symulator botów, balans.
 13. Szlif UI, dźwięk, lokalizacja, pakiet iOS.
 
@@ -642,7 +666,8 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 - **O. Zapis.** Ubicie aplikacji w dowolnym momencie nie duplikuje ani nie gubi nagrody.
 - **P. Kariera bota.** 20 sezonów od testów do emerytury bez awarii, z raportem.
 - **Q. Bez reklam.** Bot bez reklam dochodzi do najwyższej ligi.
-- **R. Ranking.** Maksymalne zakupy bez osiągnięć sportowych nie dają wysokiego Wyniku Sportowego.
+- **R. Klasyfikacje.** Po 10 symulowanych sezonach tabele strzelców i asystentów każdej ligi mają wiarygodne rozkłady, a bohater-bot o średnich umiejętnościach kończy w górnej połowie, nie na pierwszym miejscu z automatu.
+- **Y. Katalogi.** Wszystkie zdarzenia z Załącznika A i osiągnięcia z Załącznika B istnieją w danych, mają teksty PL/EN i przechodzą walidację (warunki osiągalne, skutki w budżecie).
 - **T. Forma i morale.** Skrajne wartości dają mierzalnie inny zasięg, rozrzut i stabilność celownika; passa i kryzys uruchamiają opisane skutki.
 - **U. Pod-oceny.** Krótkie rozegranie wolnego podnosi Krótkie podania, wrzutka z wolnego — Stałe fragmenty; podanie 10 m i 25 m trafiają do różnych pasków.
 - **V. Ostry kąt.** Z tej samej pozycji przy linii końcowej wycofanie do partnera daje istotnie wyższą szansę gola niż strzał.
@@ -666,3 +691,376 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 Przeczytaj repozytorium. Wypisz parametry, które mecz już przyjmuje. Zaimplementuj `MatchSetup`/`MatchReport`, mapowanie pięciu umiejętności na atrybuty silnika, ekran suwaków i testy A–F. Potem idź kolejnością z sekcji 36 bez zatrzymywania. Na koniec każdego etapu krótki raport: co działa, co nie, co dalej.
 
 **ZBUDUJ. PRZETESTUJ. ZAGRAJ. POPRAW. POWTÓRZ.**
+
+---
+
+# ZAŁĄCZNIK A — KATALOG ZDARZEŃ (część specyfikacji)
+
+**Legenda skutków:** T = Trener, D = Drużyna, K = Kibice, P = Partner, S = Sponsorzy, Sel = Selekcjoner, E = energia, M = morale, F = forma, $ = pieniądze (w wielokrotnościach płacy za mecz), „ryz." = wynik losowy z podaną szansą. Wartości to kierunek i rząd wielkości — skalibruj. Każde zdarzenie ma 2–4 wybory; poniżej zapis skrócony.
+
+## A1. Szatnia i koledzy (30)
+1. **Wkupne** (pierwszy tydzień w klubie) — szatnia czeka na pączki i piosenkę. Zaśpiewaj z pełnym zaangażowaniem → D++ M+. Kup tylko pączki → D+ $−. Odmów → D−−.
+2. **Pożyczka** — kolega prosi o 3× płacy „do pierwszego". Pożycz → D+, po 6–10 tyg. zwrot z podziękowaniem (70%) albo wymówki (30%). Odmów grzecznie → 0. Pożycz i ogłoś to w szatni → D−.
+3. **Rywal o miejsce** — nowy zawodnik na twojej pozycji. Pomóż mu się zaadaptować → D+ T+, ale rotacja. Trzymaj dystans → 0. Sabotuj plotką → ryz.: T−− D−−.
+4. **Żart w szatni** — ktoś schował ci buty przed treningiem. Śmiej się → D+. Odegraj się lepszym żartem → D++ (ryz. T−). Wścieknij się → D−.
+5. **Mentor** (wiek ≤ 20) — weteran proponuje wspólne zostawanie po treningu. Zgódź się → E− , trwała premia do jednej pod-oceny. Odmów → 0.
+6. **Młodzik** (wiek ≥ 27) — 17-latek prosi o rady. Poświęć czas → D+ K+, łańcuch „Uczeń". Zbądź → D−.
+7. **Kłótnia o karnego** — kolega chce strzelać zamiast ciebie. Oddaj → D++, jego gol liczy się jemu. Strzelaj sam → presja: gol = T+, pudło = D−− M−.
+8. **Urodziny kapitana** — wyjście dzień przed meczem. Idź na godzinę → D+ E−. Zostań do końca → D++ E−− ryz. T−. Wyślij prezent → D+ $−.
+9. **Grupa na komunikatorze** — przeciekł screen z żartem o trenerze. Przyznaj się, że to twoje → T− D++. Milcz → 0. Wskaż winnego → T+ D−−.
+10. **Zakład o gola** (bez pieniędzy) — przegrany myje buty zwycięzcy. Przyjmij → kto strzeli więcej w najbliższym meczu: D+ M+ / M−. Odmów → 0.
+11. **Podział premii** — drużyna głosuje, czy premię za awans dzielić po równo. Po równo → D++ $−. Według minut → 0. Według goli → $+ D−.
+12. **Nowy kolega z zagranicy** — nie zna języka. Zostań jego przewodnikiem → D+ , później twoje asysty do niego łatwiejsze. Zignoruj → 0.
+13. **Bójka na treningu** — dwóch kolegów skacze sobie do gardeł. Rozdziel → T+ D+ ryz. lekki uraz. Stań z boku → 0. Stań po stronie przyjaciela → D− T−.
+14. **Klika** — część szatni buntuje się przeciw trenerowi. Dołącz → D+ T−−. Lojalność wobec trenera → T++ D−. Mediuj → wymaga wysokiej D: T+ D+.
+15. **Gracz bez formy** — kolega prosi, byś częściej mu podawał. Obiecaj → cel na mecz: 3 podania do niego = D++. Odmów → D−.
+16. **Tajny Mikołaj** — wylosowałeś trenera. Prezent z klasą → T+ $−. Żartobliwy → ryz. T+/T−. Najtańszy → 0.
+17. **Wspólne mieszkanie** (pierwszy klub) — kolega proponuje dzielenie czynszu. Zgódź się → $+ co tydzień, D+, ale losowe zdarzenia imprezowe. Sam → 0.
+18. **Kontuzja kolegi** — odwiedziny w szpitalu w dzień wolny. Jedź → D++ E−. Wyślij wiadomość → D+. Nic → D−.
+19. **Kapitan prosi o głos** — przed derbami masz powiedzieć kilka słów. Motywująco → morale drużyny +. Taktycznie → jakość partnerów +. Odmów → D−.
+20. **Kradzież numeru** — nowa gwiazda chce twój numer. Oddaj → D+ K−. Odmów → K+ ryz. D−. Sprzedaj za prezent → $+ D+.
+21. **Wieczór gier** — turniej na konsoli (wymaga konsoli). Zorganizuj u siebie → D++ E−. Dołącz → D+. Odmów → 0.
+22. **Samochód w warsztacie** — kolega prosi o podwózki przez tydzień (wymaga auta). Tak → D+ E−. Nie → 0.
+23. **Dieta drużyny** — nowy dietetyk zakazuje słodyczy; koledzy przemycają pizzę. Jedz z nimi → D+ ryz. T−. Odmów → T+. Donieś → T+ D−−.
+24. **Rytuał przedmeczowy** — szatnia ma przesąd (lewa skarpeta pierwsza). Uszanuj → D+. Wyśmiej → D−, a po porażce D−−.
+25. **Egoista** — koledzy mówią ci wprost, że za mało podajesz (po meczu z 0 podań). Przeproś i obiecaj → cel: 5 podań. Broń się golami → T+ D−.
+26. **Pożegnanie weterana** — ostatni mecz legendy klubu. Oddaj mu opaskę/karnego → D++ K++. Graj swoje → 0.
+27. **Wspólny biznes** — kolega namawia na inwestycję w bar. Wejdź → $−−, łańcuch „Bar" (zysk albo kłopot zależnie od późniejszych decyzji). Odmów → 0.
+28. **Plotka o transferze kolegi** — wiesz, że odchodzi. Zachowaj dla siebie → D+. Powiedz dziennikarzowi → $+ D−− gdy wyjdzie.
+29. **Trening indywidualny w parze** — przyjaciel z szatni proponuje dodatkowe wrzutki. Tak → E−, pod-ocena Gra głową +. Nie → 0.
+30. **Obóz integracyjny** — paintball/góry. Rywalizuj na całego → D+ ryz. uraz. Baw się spokojnie → D+ M+. Udawaj chorobę → E+ D−.
+
+## A2. Trener i sztab (25)
+31. **Rozmowa o roli** — trener pyta, gdzie czujesz się najlepiej. Twoja pozycja → 0. Gdzie zespół potrzebuje → T++ , 3 mecze na innej pozycji. Zażądaj gry z przodu → ryz. T−.
+32. **Dodatkowy trening** — w dzień wolny. Przyjdź → T+ E−− , przyrost wybranej umiejętności. Odmów grzecznie → 0. Nie przyjdź bez słowa → T−−.
+33. **Spóźnienie** — korek na odprawę. Zadzwoń i przeproś → T−(mało) $− kara. Zmyśl wymówkę → ryz. 50%: 0 / T−−.
+34. **Analiza wideo** — trener pokazuje twoje błędy przy wszystkich. Przyjmij z pokorą → T+. Dyskutuj → ryz. T−/T+ (jeśli masz rację wg statystyk). Obraź się → T−− M−.
+35. **Zagraj z urazem** — przed ważnym meczem czujesz mięsień. Zgłoś → mecz na ławce, T0. Zagraj na środkach → pełny mecz, ryz. 35% dłuższej kontuzji, T++. 
+36. **Rotacja** — trener chce cię oszczędzić w pucharze. Zaakceptuj → E+ T+. Poproś o grę → zagrasz, T0 E−. 
+37. **Nowy trener** (zmiana w klubie) — zaczynasz od neutralnej relacji. Pierwsze wrażenie: pracowitość → T+; pewność siebie → ryz.; dystans → 0.
+38. **Asystent ma uwagi** — proponuje zmianę techniki strzału. Spróbuj → 3 mecze z mniejszą stabilnością, potem trwała premia. Odmów → 0.
+39. **Kara finansowa** — za żółtą kartkę za dyskusje. Zapłać → $−. Odwołaj się → ryz.: zwrot / T−.
+40. **Stały fragment** — trener szuka wykonawcy wolnych. Zgłoś się → test w minigrze: sukces = rola. Nie → 0.
+41. **Opaska na próbę** — kapitan kontuzjowany. Przyjmij → presja: wygrana = T++ D+; porażka = M−. Wskaż starszego kolegę → D++.
+42. **Taktyka defensywna** — trener każe ci wracać do obrony. Wykonaj → mniej okazji ofensywnych w meczu, T++. Graj swoje → okazje bez zmian, T−.
+43. **Pochwała publiczna** — trener chwali cię w mediach. Podziękuj drużynie → D+ . Przyjmij → M+. 
+44. **Krytyka publiczna** — trener mówi, że „musisz dać więcej". Odpowiedz na boisku (cel: ocena ≥ 7) → T++ M+. Odpowiedz w prasie → T−− K+.
+45. **Fizjoterapeuta radzi przerwę** — przeciążenie. Posłuchaj → tydzień wolnego, ryzyko kontuzji ↓. Zignoruj → ryz. kontuzji ↑ przez miesiąc.
+46. **Testy wydolnościowe** — początek sezonu. Daj z siebie wszystko → E−− T+ premia Szybkości. Oszczędzaj się → 0.
+47. **Prośba o wolne** — rodzinna uroczystość w dniu treningu. Poproś → przy T ≥ 60 zgoda, M+. Wyjedź bez zgody → T−−.
+48. **Trener zagrożony zwolnieniem** — prezes pyta szatnię o zdanie. Poprzyj → T++ ryz. gdy i tak odejdzie. Milcz → 0. Skrytykuj → nowy trener szybciej.
+49. **Zmiana systemu** — z dwóch napastników na jednego. Walcz o miejsce (cel na 3 mecze) / poproś o grę na skrzydle / poproś o transfer.
+50. **Indywidualny plan** — trener przygotowania oferuje program siły. Tak → Siła + przez sezon, E− przez miesiąc. Nie → 0.
+51. **Odprawa przed derbami** — trener wyznacza ci krycie gwiazdy rywala. Przyjmij → więcej akcji defensywnych. Odmów → T−.
+52. **Zakaz mediów** — klub zakazuje wywiadów po porażce; dziennikarz dzwoni. Odmów → T+. Porozmawiaj anonimowo → $+ ryz. T−−.
+53. **Psycholog** — po serii pudeł proponuje sesje. Skorzystaj → M+ stabilniejszy celownik 5 meczów. Odmów → 0.
+54. **Dodatkowe karne** — zostań po treningu ćwiczyć jedenastki. Tak → E− pod-ocena Stałe fragmenty +. Nie → 0.
+55. **Trener z dzieciństwa** — pierwszy szkoleniowiec prosi o wizytę na turnieju dzieci. Jedź → K+ M+ E−. Wyślij koszulki → K+ $−.
+
+## A3. Media i wywiady (25)
+56. **Flash po hat-tricku** — „Jesteś najlepszy w lidze?" Skromnie → D+ K+. Pewnie → K++ D−. Zespołowo → D++.
+57. **Flash po porażce** — „Kto zawinił?" Biorę to na siebie → D++ T+ K−. Sędzia → K+ ryz. kara. Wymijająco → 0.
+58. **Pytanie o transfer** — „Chcesz odejść?" Jestem tu szczęśliwy → K++. Zobaczymy → oferty ↑ K−. Marzę o większym klubie → oferty ↑↑ K−− T−.
+59. **Pytanie o trenera** — po posadzeniu na ławce. Szanuję decyzję → T+. Zasługuję na grę → K+ T−. Bez komentarza → 0.
+60. **Okładka magazynu** — sesja lifestyle'owa. Zgódź się → S+ K+ E−. Odmów → T+ („skupiony na piłce”).
+61. **Podcast kibiców** — godzinna rozmowa. Idź → K++ E−. Odmów → 0.
+62. **Zmyślony cytat** — gazeta przypisuje ci słowa o koledze. Sprostuj publicznie → D+. Zignoruj → D−. Pozwij → $− K+ ryz.
+63. **Ranking talentów** (wiek ≤ 21) — jesteś w „top 50 młodych". Udostępnij → K+ S+. Powiedz „to tylko lista” → T+.
+64. **Dziennikarz-przyjaciel** — proponuje stały kontakt. Zgoda → lepsze nagłówki, czasem prośby o przecieki. Odmowa → 0.
+65. **Zdjęcia z imprezy** — paparazzi przed meczem. Przeproś → T− K0. Wyjaśnij (urodziny mamy) → ryz. Zignoruj → T− S−.
+66. **Program telewizyjny** — zaproszenie do talent show jako gość. Idź → K++ S+ E−− T−. Odmów → 0.
+67. **Wywiad przed derbami** — „Co powiesz rywalom?" Szacunek → 0. Prowokacja → K++ , obrońcy rywala agresywniejsi w meczu. 
+68. **Dokument o klubie** — kamery w szatni przez miesiąc. Bądź sobą → osobowość publiczna ↑. Graj pod kamerę → K+ D−.
+69. **Media społecznościowe: wpadka** — post po porażce wygląda jak kpina. Usuń i przeproś → K−(mało). Broń → K−− . Zrzuć na agencję → S−.
+70. **Media społecznościowe: wyzwanie** — viralowy trik piłkarski. Nagraj (minigra) → sukces K++ S+ / porażka mem, K+ M−.
+71. **Felietonista cię skreśla** — „za słaby na tę ligę". Odpowiedz golem (cel) → K++ M+. Odpowiedz wpisem → K+ T−.
+72. **Wywiad o dzieciństwie** — szczera historia → K++ M+. Bez prywatności → 0.
+73. **Konferencja reprezentacji** — „Kto jest liderem kadry?" Kapitan → Sel+ D(kadra)+. Ja → ryz.
+74. **Plebiscyt** — głosowanie na piłkarza miesiąca; możesz poprosić kibiców o głosy. Poproś → K+ szansa ↑. Nie → T+.
+75. **Dziennikarz pyta o pieniądze** — po dużym kontrakcie. „Gram dla klubu" → K+. „Zasłużyłem" → K− D−. Przekaż część na cel → K++ $−.
+76. **Cytat z dzieciństwa** — wyciągają, że kibicowałeś rywalowi. Zaprzecz → ryz. Przyznaj z humorem → K+. 
+77. **Sędzia** — po spornym karnym. Krytykuj → kara $−− K+. Milcz → 0. Pochwal mimo wszystko → K− T+.
+78. **Wywiad zagraniczny** — pytają o grę w ich lidze. Otwórz drzwi → oferty z tego kraju ↑. Zamknij → K+.
+79. **Rozmowa na żywo z kibicami** — trudne pytanie o słabą formę. Szczerze → K+ M+. Żart → ryz. 
+80. **Książka** (wiek ≥ 28, wysoka sława) — propozycja autobiografii. Szczera → $++ ryz. D− T−. Grzeczna → $+. Odmów → 0.
+
+## A4. Kibice i społeczność (20)
+81. **Autografy** — tłum po treningu. Zostań godzinę → K++ E−. Kilka podpisów → K+. Uciekaj → K−.
+82. **Chory kibic** — prośba o odwiedziny w szpitalu. Jedź → K++ M+ E−. Wyślij koszulkę → K+.
+83. **Transparent** — kibice wywiesili twój portret. Podziękuj golem (cel) → K++. Podziękuj wpisem → K+.
+84. **Gwizdy** — po serii pudeł. Brawa dla trybun → K+. Gest uciszenia po golu → K−− M+. Nic → 0.
+85. **Spotkanie z fanklubem** — wieczór w pubie kibiców. Idź → K++ E−. Odmów → K−.
+86. **Akcja charytatywna** — licytacja koszulki. Oddaj z meczu, w którym strzeliłeś → K++. Zwykłą → K+.
+87. **Dziecko z eskorty** — prosi o gola dla niego. Obiecaj → gol = K++ M++ ; brak = M−. Uśmiechnij się tylko → 0.
+88. **Kibic na boisku** — wbiega po selfie. Zrób zdjęcie → K++ ryz. kara klubu. Odejdź → 0.
+89. **Protest kibiców** — bojkot przeciw zarządowi. Poprzyj → K++ prezes−. Neutralnie → 0. Poprzyj zarząd → K−−.
+90. **Lokalna szkoła** — lekcja WF z gwiazdą. Poprowadź → K+ M+ E−. Odmów → 0.
+91. **Mural** — miasto chce namalować twój portret (status „ikona"). Zgoda → K+ . Poproś o mural drużyny → D++ K+.
+92. **Były klub** — mecz przeciw dawnej drużynie. Nie ciesz się po golu → K(były)+ . Ciesz się → K(obecny)+ .
+93. **Wyjazd kibiców** — 600 km za drużyną w środku tygodnia. Podejdź po meczu, oddaj koszulkę → K++. Zejdź do szatni → K−.
+94. **Hejt w sieci** — fala po czerwonej kartce. Przerwa od mediów → M+. Odpowiedz → ryz. K−/K+. Zgłoś → 0.
+95. **Kibic-senior** — 80-latek chodzi na mecze od 60 lat. Zaproś na trening → K++ zdarzenie prasowe.
+96. **Zbiórka na stadion** (niższe ligi) — klub zbiera na murawę. Wpłać → K++ $−. Zorganizuj mecz pokazowy → K+ E−.
+97. **Przyśpiewka** — kibice ułożyli piosenkę o tobie. Zatańcz po golu → K++. Skromnie pomachaj → K+.
+98. **Konflikt z ultrasami** — żądają wyjaśnień po porażce w derbach. Wyjdź do nich → ryz. K++/K−. Zostaw to klubowi → 0.
+99. **Rocznica klubu** — mecz w historycznych koszulkach; proszą o przemówienie. Wygłoś → K+ . 
+100. **Kibic rywala** — obraża cię z trybun. Ignoruj → 0. Odpowiedz golem i gestem → K+ kara ryz. Zgłoś sędziemu → 0.
+
+## A5. Partner, rodzina, przyjaciele (25)
+101. **Poznanie** (styl życia ≥ próg lub zdarzenie losowe) — ktoś interesujący na imprezie klubowej/w kawiarni/na siłowni. Zagadaj → start relacji P. Odpuść → 0.
+102. **Pierwsza randka** — kino / kolacja / spacer. Każda inny koszt E i $, różne premie P.
+103. **Mecz czy rocznica** — rocznica wypada w dzień wyjazdu. Zaplanuj coś po powrocie → P+. Zapomnij → P−−. Prezent-niespodzianka → P++ $−.
+104. **Wspólne mieszkanie** — propozycja. Zgoda → trwała premia regeneracji, nowe zdarzenia domowe. Za wcześnie → P−(mało).
+105. **Zazdrość o czas** — „Widuję cię tylko w telewizji." Wolny wieczór razem → P++ E0 (odpoczynek liczy się normalnie). Obiecaj wakacje → P+ . Zbądź → P−−.
+106. **Transfer za granicę** — partner ma tu pracę. Zostań → P++ oferta przepada. Jedźcie razem → P+ , partner szuka pracy (łańcuch). Związek na odległość → P− co miesiąc.
+107. **Oświadczyny** (P ≥ 85, czas ≥ 2 sezony) — oświadcz się → ślub w przerwie między sezonami, trwałe M+. Poczekaj → 0.
+108. **Ślub** — skromny / duży / medialny (S+ K+ $−−).
+109. **Dziecko** (opcjonalnie, po ślubie) — narodziny: M++ na sezon, E− przez 2 miesiące (nieprzespane noce), celebracja „kołyska".
+110. **Kryzys** (P < 40) — rozmowa / terapia par ($− czas) / rozstanie.
+111. **Rozstanie** — M−− na miesiąc; wybór: rzuć się w trening (umiejętność +) / wyjdź z kolegami (D+) / odpocznij.
+112. **Mama dzwoni** — „Nie zapomniałeś o babci?" Jedź w dzień wolny → M+ E−. Zadzwoń → M+(mało).
+113. **Dom dla rodziców** (majątek ≥ próg) — kup → $−−− M++ trwałe, osiągnięcie. Później → 0.
+114. **Brat/siostra w tarapatach** — prosi o pieniądze na długi. Pomóż → $−− M+. Pomóż pod warunkiem → łańcuch. Odmów → M−.
+115. **Przyjaciel z podwórka** — chce bilety i wejście do szatni. Załatw → M+ ryz. T−. Bilety tak, szatnia nie → M+.
+116. **Kuzyn-„menedżer"** — chce zarządzać twoją karierą. Zgódź się → gorsze negocjacje, M+ rodziny. Odmów → M−(mało).
+117. **Stary trener juniorów choruje** — zbiórka. Wpłać i nagłośnij → K+ M+. Wpłać po cichu → M++.
+118. **Zjazd klasowy** — w tygodniu meczowym. Jedź → M+ E−. Odmów → 0.
+119. **Rodzina na trybunach** — pierwszy raz widzą cię na żywo. Mecz ze stawką morale: gol = M+++.
+120. **Tęsknota za domem** (transfer zagraniczny, pierwszy sezon) — M− tygodniowo, dopóki: nauczysz się języka (czas) / sprowadzisz bliskich ($) / znajdziesz przyjaciół (D ≥ 70).
+121. **Nauka języka** — kurs: E− przez 8 tygodni → D+ K+ trwałe w tym kraju.
+122. **Pies** — adopcja: M+ trwałe, drobny koszt, zdarzenia spacerowe (regeneracja +).
+123. **Wakacje** (przerwa między sezonami) — plaża (E pełna, M+) / obóz indywidualny (umiejętność +, E średnia) / podróż charytatywna (K+ M+).
+124. **Święta** — mecz w święta: zostań z drużyną (D+) / krótki wypad do domu (M+ E−).
+125. **Przyjaciel zazdrosny o sukces** — wyrzuca ci, że się zmieniłeś. Porozmawiaj szczerze → M+. Zerwij kontakt → M−.
+
+## A6. Pieniądze, sponsorzy, agent (25)
+126. **Pierwszy sponsor** — lokalna piekarnia oferuje grosze i darmowe bułki. Przyjmij → S+ . Czekaj na lepszego → ryz.
+127. **Sesja zdjęciowa** — dzień przed meczem. Zrób → $+ S+ E−. Przełóż → S−(mało).
+128. **Konflikt sponsorów** — producent butów zabrania grać w ulubionej parze. Graj w ich butach → S+ inna premia. Odmów → S−− utrata umowy.
+129. **Reklama telewizyjna** — żenujący scenariusz. Zagraj → $++ K− (memy). Poproś o zmianę → ryz. Odmów → S−.
+130. **Klauzula wizerunkowa** — po nocnym wyjściu sponsor grozi karą. Przeproś → S+. Negocjuj przez agenta → zależnie od poziomu agenta.
+131. **Własna linia** (wysoka sława) — odzież/perfumy z twoim nazwiskiem. Wejdź → inwestycja, stały dochód, zdarzenia. Odmów → 0.
+132. **Doradca inwestycyjny** — „pewny" interes z wysokim zwrotem. Sprawdź przez agenta → wychodzi oszustwo, 0. Wejdź bez sprawdzania → $−−. Odmów → 0.
+133. **Podatki** — zaległość wynikła z błędu księgowego. Zapłać z odsetkami → $−. Zatrudnij księgowego → stały koszt, koniec takich zdarzeń.
+134. **Agent chce podwyżki prowizji** — zgoda → lepsze oferty. Odmowa → ryz. odejście. Zmień agenta.
+135. **Podbieranie przez innego agenta** — obiecuje wielki klub. Zmień → ryz. 50%: realna oferta / puste obietnice i T−. Zostań → lojalność: zniżka.
+136. **Premia za awans** — klub ma kłopoty z wypłatą. Poczekaj → D+ K+ , wypłata później (80%). Żądaj teraz → $+ prezes−. Zrzeknij się → K+++.
+137. **Zaległa pensja** (niższe ligi) — trzy mecze bez wypłaty. Strajk z drużyną → D++ T−. Graj dalej → K+. Rozwiąż kontrakt → wolny transfer.
+138. **Samochód marzeń** — dealer daje zniżkę za zdjęcie. Kup → $− S+. Odmów → 0.
+139. **Kradzież** — włamanie do domu, znika jeden przedmiot stylu życia. Ubezpieczenie (jeśli wykupione) zwraca. Zdarzenie zachęca do alarmu.
+140. **Fundacja** — propozycja założenia własnej. Załóż → stały koszt, K+ trwałe, zdarzenia. Wspieraj istniejącą → jednorazowo.
+141. **Kolega prosi o poręczenie kredytu** — zgoda → ryz. 25% spłacasz ty. Odmowa → D−(mało).
+142. **Gra komputerowa** — wydawca chce twój wizerunek na okładce regionalnej. Zgoda → $+ K+.
+143. **Mecz gwiazd / pokazowy** — w przerwie reprezentacyjnej. Zagraj → $+ K+ E− ryz. uraz. Odmów → E+.
+144. **Stary kontrakt butów wygasa** — dwie oferty: więcej pieniędzy vs lepsze buty.
+145. **Licytacja pamiątki** — ktoś chce kupić twoją pierwszą koszulkę. Sprzedaj → $+. Oddaj do muzeum klubu → K++.
+146. **Dług u kolegi** (jeśli pożyczyłeś od niego wcześniej) — upomina się w złym momencie.
+147. **Nagroda miasta** — gala i czek na cel charytatywny do wskazania.
+148. **Biznes rodzinny** — rodzice chcą otworzyć sklep z twoim nazwiskiem. Zainwestuj → mały stały dochód, M+.
+149. **Oszust podszywa się** — fałszywy profil zbiera pieniądze. Zareaguj szybko → K+. Zignoruj → K−.
+150. **Premia lojalnościowa** — klub oferuje bonus za przedłużenie bez negocjacji. Weź → $+ T+. Negocjuj → minigra.
+
+## A7. Transfery i kariera (20)
+151. **Skaut na trybunach** — wiesz, że obserwuje cię większy klub. Mecz ze stawką: ocena ≥ 8 → oferta.
+152. **Oferta w ostatnim dniu okna** — decyzja w jednej turze, bez rozmowy z trenerem.
+153. **Klub blokuje transfer** — prezes odrzuca ofertę. Zaakceptuj → K+ T+. Poproś publicznie o zgodę → K−− oferta wraca. Strajk → kary.
+154. **Wypożyczenie** — klub chce cię ograć w niższej lidze. Idź → pewny skład, szybszy rozwój. Zostań i walcz → ławka.
+155. **Powrót do pierwszego klubu** (późna kariera) — niższa płaca, K+++ M++.
+156. **Rywal zza miedzy** — oferta od odwiecznego rywala. Przyjmij → $++ K−−− w starym klubie, zdarzenia derbowe. Odmów → K++.
+157. **Egzotyczna liga** — ogromne pieniądze, słaby poziom. Jedź → $+++ Sel− forma mniej widoczna. Odmów → 0.
+158. **Klauzula odstępnego** — agent proponuje wpisanie niskiej. Zgoda → łatwiejszy transfer, prezes−.
+159. **Testy medyczne** — wychodzi stary uraz. Ujawnij historię → ryz. niższa oferta. Zatajenie niemożliwe (uczciwość systemu).
+160. **Dwie oferty naraz** — wielki klub z ławką vs średni z pewnym składem; pokazana prognoza minut i trudności.
+161. **Prezes chce cię sprzedać** — klub potrzebuje pieniędzy. Zgódź się → podpis ×2. Zostań → K++ prezes−.
+162. **Nowy właściciel** — bogaty inwestor: lepsi koledzy, większa konkurencja.
+163. **Bankructwo klubu** (rzadkie, niższe ligi) — degradacja, wolny transfer dla wszystkich.
+164. **Trener zabiera cię ze sobą** — odchodzi do większego klubu i chce cię tam (T ≥ 85).
+165. **Zainteresowanie kadry innego kraju** (podwójne obywatelstwo, przed debiutem) — wybór reprezentacji na całą karierę.
+166. **Przedłużenie w trakcie kontuzji** — klub oferuje gorsze warunki. Przyjmij bezpieczeństwo / zaryzykuj powrót do formy.
+167. **Pożegnanie z klubem** — ostatni mecz przed transferem: runda honorowa, list do kibiców (K+ trwałe w rekordzie).
+168. **Zmiana pozycji na stałe** (wiek ≥ 30) — trener proponuje cofnięcie do pomocy: mniej zależne od Szybkości.
+169. **Propozycja grającego asystenta** (wiek ≥ 33) — mniej minut, T trwałe, przygotowanie do końca kariery.
+170. **Ostatni kontrakt** — rok po roku; każda zima pytanie: jeszcze sezon czy koniec?
+
+## A8. Zdrowie i ciało (15)
+171. **Przeziębienie** — graj (E−, forma −) / odpocznij (mecz z trybun).
+172. **Drobny uraz na treningu** — lód i gra / tydzień przerwy.
+173. **Zabieg** — operacja teraz (6 tyg. przerwy, pełne zdrowie) / leczenie zachowawcze (gra z ryzykiem nawrotu).
+174. **Rehabilitacja** — sumienna (minigry rehabilitacyjne, szybszy powrót) / minimalna.
+175. **Powrót po kontuzji** — pierwszy mecz: trener pyta, ile minut dasz radę.
+176. **Bezsenność przed finałem** — melisa i spokój (M+) / gra na konsoli do 3 rano (E−) / rozmowa z psychologiem.
+177. **Waga po wakacjach** — dodatkowe treningi (E−) / dieta (M−) / zignoruj (Szybkość − przez miesiąc).
+178. **Nowe wkładki do butów** — fizjo proponuje zmianę: 2 mecze adaptacji, potem mniej urazów.
+179. **Badania okresowe** — wykryty niedobór: suplementacja = E+ trwałe.
+180. **Wstrząs po zderzeniu** — protokół: zejdź z boiska (T+ zdrowie) / graj dalej (niedostępne — gra wymusza bezpieczeństwo, pokazuje dlaczego).
+181. **Zmęczenie sezonem** — po 50 meczach: poproś o wolne / zaciśnij zęby (ryzyko kontuzji ↑).
+182. **Joga/pilates** — nowe zajęcia: E− przez miesiąc, potem mniejsze ryzyko kontuzji.
+183. **Uraz w kadrze** — klub wściekły na federację; ty między młotem a kowadłem.
+184. **Zakazana substancja w suplemencie** — producent oferuje „cudowną" odżywkę. Sprawdź u lekarza klubu → odrzucona, T+. Weź bez sprawdzania → ryz. dyskwalifikacja.
+185. **Wiek** (≥ 32) — ciało wolniej się regeneruje: zmień plan (mniej treningów, więcej odnowy) / trenuj jak dawniej.
+
+## A9. Pokusy i dylematy moralne (15)
+186. **Propozycja ustawienia meczu** — nieznajomy oferuje ×20 płacy za porażkę. Odmów → 0. **Zgłoś** → T+ K++ osiągnięcie. Przyjmij → $+++ , ryz. wykrycia rośnie z każdym razem: dyskwalifikacja, zerwane umowy, plama w Rekordzie Kariery.
+187. **Kolega ustawia** — widzisz, że partner celowo psuje. Zgłoś → D− krótkoterminowo, K++ . Porozmawiaj z nim → łańcuch. Milcz → ryz.
+188. **Symulowanie** — w polu karnym lekki kontakt. Padnij → ryz. karny / żółta kartka i K−. Graj dalej → K+.
+189. **Ręka, której nie widział sędzia** — przyznaj się → gol anulowany, nagroda fair play K+++ . Milcz → gol, ryz. afera po meczu.
+190. **Prezent od agenta rywala** — zegarek „bez zobowiązań". Zwróć → 0. Przyjmij → zdarzenie zwrotne.
+191. **Nocne wyjście przed meczem** — wszyscy idą. Idź → D+ E−− ryz. T−−. Zostań → T+.
+192. **Podrobiona kontuzja** — nie chcesz jechać na mecz towarzyski kadry. Udaj → Sel−− gdy wyjdzie. Jedź → E−.
+193. **Przeciek składu** — dziennikarz płaci za skład przed meczem. Odmów → 0. Sprzedaj → $+ ryz. T−−−.
+194. **Zemsta na boisku** — rywal sfaulował cię brutalnie. Oddaj → czerwona ryz. Odpowiedz golem (cel) → M++.
+195. **Sędzia się pomylił na twoją korzyść** — karny z kapelusza. Strzelaj normalnie / celowo spudłuj (fair play K++ T−− D−).
+196. **Przyjaciel prosi o kłamstwo** — alibi przed trenerem. Kryj → D+ ryz. T−. Odmów → D−.
+197. **Niewłaściwy post** — kolega pisze coś obraźliwego; drużyna ma go poprzeć. Odetnij się → K+ D−. Milcz → 0.
+198. **Oferta „pod stołem"** — klub kontaktuje się z tobą nielegalnie przed końcem umowy. Zgłoś / słuchaj (ryz. kara).
+199. **Presja na grę przeciw przyjacielowi** — trener każe ostro go kryć po jego kontuzji. Graj twardo, fair → T+. Odpuść → T−.
+200. **Wygodne kłamstwo w wywiadzie** — przypisać sobie asystę kolegi? → D−− gdy wyjdzie.
+
+## A10. Boisko i dzień meczowy (20)
+201. **Debiut** — trener pyta: od pierwszej minuty czy z ławki? Wybór zmienia presję i liczbę okazji.
+202. **Derby** — tydzień podwyższonej stawki: wszystkie zmiany relacji ×2.
+203. **Ulewa** — wybór butów w odprawie ma znaczenie.
+204. **Bramkarz rywala w życiowej formie** — prasa: „nie puścił gola od 5 meczów". Cel: pokonaj go.
+205. **Były kolega w bramce rywala** — zna twoje karne (pierwszy karny trudniejszy, chyba że zmienisz róg).
+206. **Sto meczów** — jubileusz: opaska na ten mecz.
+207. **Minuta ciszy / żałoba w klubie** — mecz o podwyższonym morale drużyny.
+208. **Rekord w zasięgu** — brakuje gola do rekordu klubu: presja na celownik, wielka nagroda.
+209. **Kolega goni koronę strzelców** — prosi o podania w ostatniej kolejce. Pomóż → D+++ . Graj dla siebie → twoje statystyki.
+210. **Ty gonisz koronę** — ostatnia kolejka, rywal ma tyle samo goli; na żywo wiadomości z drugiego stadionu.
+211. **Mecz o wszystko** — awans/spadek w ostatniej kolejce; wybór przemowy w szatni.
+212. **Czerwona kartka kolegi w 10. minucie** — trener przesuwa cię do obrony (inne akcje).
+213. **Zmiana bramkarza** — rezerwowy w bramce twojej drużyny: więcej akcji defensywnych.
+214. **Sędzia kalosz** — pierwsza połowa pełna błędów; w przerwie wybór: skup się (M+) / protestuj (ryz. kartka).
+215. **Seria rzutów karnych** — trener pyta, który chcesz strzelać: pierwszy (mniej presji) czy piąty (decydujący, większa chwała).
+216. **Trybuny wyprzedane po raz pierwszy** (niższe ligi) — dzięki twojej sławie: K+ premia klubu.
+217. **Pusty stadion** (kara dla klubu) — brak wsparcia trybun.
+218. **Mecz na wysokości / w upale** — energia spada szybciej; wybór tempa.
+219. **Kontuzja rywala po twoim wejściu** — przeproś i odwiedź (K+) / ignoruj (K−).
+220. **Hat-trick w zasięgu przy karnym kolegi** — poprosić o piłkę?
+
+## A11. Reprezentacja (15)
+221. **Pierwsze powołanie** — telefon od selekcjonera; reakcja klubu, kibiców, rodziny.
+222. **Kadra młodzieżowa czy seniorska** (wiek ≤ 21) — pewny skład w młodzieżówce vs ławka u seniorów.
+223. **Hymn** — debiut: stawka morale.
+224. **Konflikt klub–kadra** — klub nie chce cię puścić na mecz towarzyski. Jedź → Sel+ T−. Zostań → T+ Sel−.
+225. **Pominięty w powołaniach** — milcz i pracuj (cel formy) / skomentuj (Sel−−).
+226. **Współlokator na zgrupowaniu** — gwiazda kadry: zaprzyjaźnij się (D kadry+) / rywalizuj.
+227. **Numer w kadrze** — legenda kończy karierę i proponuje ci swój numer.
+228. **Turniej: mecz otwarcia** — cały kraj patrzy; K kadry ×2.
+229. **Turniej: nuda w hotelu** — integracja (D+) / indywidualny trening / kontakt z bliskimi (M+).
+230. **Turniej: kontuzja przed finałem** — ryzyko czy rozsądek.
+231. **Powrót z medalem** — parada, przyjęcie u władz, S+++ .
+232. **Odpadnięcie po twoim pudle** — fala krytyki; łańcuch „Odkupienie".
+233. **Opaska kadry** — selekcjoner pyta, czy udźwigniesz.
+234. **Zakończenie kariery reprezentacyjnej** (wiek ≥ 31) — więcej energii dla klubu vs kolejne turnieje.
+235. **Mecz pożegnalny w kadrze** — jubileuszowy występ, K+++ w rekordzie.
+
+## A12. Kamienie milowe i życie (15)
+236. **18. urodziny** — pierwszy „dorosły" kontrakt, impreza z drużyną.
+237. **Prawo jazdy** — odblokowuje pojazdy.
+238. **Pierwsza wypłata** — na co? Prezent dla rodziców (M+) / buty / oszczędności.
+239. **Pierwsze mieszkanie** — wyprowadzka z domu: M−(krótko) samodzielność+.
+240. **Pierwszy gol zawodowy** — pamiątkowa piłka do gabloty.
+241. **21. urodziny** — „koniec talentu, początek piłkarza": zdarzenie prasowe.
+242. **Setny gol** — klub przygotowuje oprawę.
+243. **30. urodziny** — rozmowa z trenerem przygotowania o zmianie planu.
+244. **Matura / studia zaoczne** (wiek 18–22) — ucz się (E− przez okres, potem lepsze negocjacje i kariera po karierze) / odpuść.
+245. **Kurs trenerski** (wiek ≥ 30) — przygotowanie do życia po piłce.
+246. **Twoja ulica/boisko w rodzinnym mieście** — otwarcie obiektu twojego imienia.
+247. **Spotkanie idola** — legenda, na której się wzorowałeś, chwali cię (M++).
+248. **Uczeń cię przerasta** (łańcuch „Uczeń") — młodzik, któremu pomagałeś, zabiera ci miejsce albo dziękuje ci w wywiadzie.
+249. **Ostatni mecz** — wybór: ogłoś wcześniej (trasa pożegnalna, K+++) / zrób to po cichu.
+250. **Dzień po** — pierwsze śniadanie na emeryturze; podsumowanie kariery.
+
+## A13. Zdarzenia kontekstowe-szablony (generują setki wariantów)
+Każdy szablon podstawia rywala, kolegę, liczbę, miejsce w tabeli:
+- **Po meczu**: hat-trick, gol w debiucie, gol w doliczonym czasie, asysta piętą, pudło z metra, czerwona kartka, obroniony karny, samobój, ocena 10, ocena < 4, seria 5 meczów z golem, 5 bez gola.
+- **Tabela**: lider po 10 kolejkach, strefa spadkowa, awans matematyczny, mistrzostwo, baraże.
+- **Klasyfikacje**: wejście do top 10 / top 3 strzelców, objęcie prowadzenia, strata prowadzenia w ostatniej kolejce, rekord ligi w zasięgu.
+- **Rynek**: plotka o tobie, plotka o koledze, zwolnienie trenera rywala, wielki transfer w lidze.
+- **Kalendarz**: urodziny, rocznica debiutu, rocznica ślubu, święta, pierwszy dzień obozu, ostatni dzień okna.
+- **Przedmioty**: zużył się przedmiot powiązany z zaproszeniem (napraw / kup / odmów), nowy model butów sponsora, awaria auta.
+- **Relacje**: przekroczenie progu w górę i w dół dla każdej z relacji (10 zdarzeń × 5 relacji).
+
+## A14. Łańcuchy fabularne (wieloetapowe)
+1. **Uczeń** — pomagasz młodzikowi → rywalizacja o skład → on odchodzi do giganta → spotkanie w finale.
+2. **Odkupienie** — zmarnowany karny w wielkim meczu → fala krytyki → praca z psychologiem → ta sama sytuacja po latach.
+3. **Bar** — inwestycja z kolegą → kłopoty → wybór: dopłać / sprzedaj / przejmij.
+4. **Klub z dzieciństwa** — prośba o wsparcie → akademia → awanse → powrót na ostatni sezon.
+5. **Rywal życia** — rówieśnik z innej drużyny: wyścig w klasyfikacjach, wspólna kadra, przyjaźń albo wrogość zależna od twoich wypowiedzi.
+6. **Dziennikarz** — od pierwszego wywiadu do biografii; może cię zdradzić albo obronić.
+7. **Trener-ojciec** — szkoleniowiec, który dał ci szansę, prosi po latach o lojalność w gorszym klubie.
+8. **Kontuzja kariery** — długi uraz: rehabilitacja, zwątpienie, powrót, mecz powrotny.
+9. **Związek** — od poznania do rodziny (A5).
+10. **Korupcja** — pierwsza propozycja → presja → szantaż, jeśli raz uległeś → jedyne wyjście: zgłoszenie.
+11. **Fundacja** — pojedyncza akcja → własna fundacja → nagroda społeczna.
+12. **Kapitan** — z rezerwowego do lidera szatni: kryzys drużyny, bunt, pojednanie.
+13. **Emigracja** — obcy kraj, język, samotność, adaptacja, status ulubieńca.
+14. **Ostatni taniec** — ostatni sezon z ogłoszeniem z góry: każdy stadion żegna cię inaczej zależnie od historii.
+
+---
+
+# ZAŁĄCZNIK B — KATALOG OSIĄGNIĘĆ (część specyfikacji)
+
+Zapis „a / b / c" oznacza osobne osiągnięcia-progi w jednej rodzinie. Nazwy robocze — nadaj własne, charakterne.
+
+## B1. Pierwsze kroki (20)
+Ukończ testy · Otrzymaj 3 oferty po testach · Podpisz pierwszy kontrakt · Pierwszy mecz · Pierwszy mecz w pierwszym składzie · Pierwszy gol · Pierwsza asysta · Pierwsze udane podanie długie · Pierwszy przechwyt · Pierwszy drybling · Pierwsza główka celna · Pierwszy gol z wolnego · Pierwszy karny · Pierwszy tytuł Zawodnika Meczu · Pierwsze zwycięstwo · Pierwsza wypłata · Pierwszy zakup · Pierwszy trening na 3 gwiazdki · Pierwsza gwiazdka poziomu · Pierwszy sezon ukończony.
+
+## B2. Gole — kariera
+Gole łącznie: 10 / 25 / 50 / 100 / 200 / 300 / 400 / 500 / 750 / 1000.
+Gole w lidze: 10 / 50 / 100 / 200 / 300 / 500. Gole w pucharach krajowych: 5 / 15 / 30 / 50. Gole w pucharach kontynentalnych: 5 / 15 / 30 / 50 / 100. Gole w kadrze: 1 / 10 / 25 / 50 / 100.
+Gole lewą nogą: 10 / 50 / 100. Prawą: 10 / 50 / 100. Głową: 5 / 25 / 50 / 100. Z dystansu: 5 / 25 / 50 / 100. Z wolnych: 1 / 10 / 25 / 50. Z karnych: 5 / 25 / 50. Z woleja: 1 / 10 / 25. Lobem: 1 / 10 / 25. Z pierwszej piłki: 10 / 50 / 100. Po solowym dryblingu: 1 / 10 / 25. Z ostrego kąta: 1 / 10. Gole w doliczonym czasie: 1 / 5 / 15. Gole zwycięskie: 10 / 50 / 100. Gole otwierające wynik: 10 / 50 / 100.
+
+## B3. Gole — mecz i sezon
+Dublet · Hat-trick · Hat-trick klasyczny (lewa, prawa, głowa) · 4 gole w meczu · 5 goli · Podwójny hat-trick · Hat-trick w jednej połowie · Hat-trick w debiucie · Hat-trick z ławki · Hat-tricki w karierze: 5 / 10 / 25 · Gol w 1. minucie · Gol bezpośrednio z rożnego · Gol z połowy boiska · Gol po rykoszecie od słupka · Gol i asysta w jednym meczu (1 / 25 / 100 razy) · Gol w każdym meczu miesiąca · Seria meczów z golem: 3 / 5 / 8 / 10 / 15 · Gole w sezonie ligowym: 10 / 20 / 30 / 40 / 50 · Gole w sezonie we wszystkich rozgrywkach: 20 / 40 / 60 · Gol przeciwko każdej drużynie ligi w jednym sezonie · Gol w finale · Gol w obu meczach dwumeczu · Gol w derbach: 1 / 5 / 10 · Gol byłemu klubowi · Gol w 18. urodziny.
+
+## B4. Asysty i podania
+Asysty łącznie: 10 / 25 / 50 / 100 / 200 / 300 / 500. Asysty w sezonie: 10 / 15 / 20 / 30. Asysty w meczu: 2 / 3 / 4. Hat-trick asyst w jednej połowie. Seria meczów z asystą: 3 / 5 / 8.
+Podania celne łącznie: 100 / 500 / 1000 / 2500 / 5000 / 10 000. Podania w meczu: 5 / 10 / 15. Mecz ze 100% celności (min. 8 podań): 1 / 10 / 50. Długie podania celne: 50 / 250 / 1000. Prostopadłe otwierające: 10 / 50 / 200. Dośrodkowania celne: 25 / 100 / 500. Asysta głową · Asysta z rożnego: 1 / 10 / 25 · Asysta z wolnego: 1 / 10 · Asysta do tego samego kolegi 10 / 25 razy („duet") · Asysta bez patrzenia (podanie do partnera odkrytego dzięki Wizji) · Kluczowe podania: 50 / 250 / 1000.
+
+## B5. Drybling, obrona, gra głową, stałe fragmenty
+Udane dryblingi: 10 / 50 / 200 / 500 / 1000. Minięcie 3 rywali w jednej akcji. Dryblingi w meczu: 3 / 5.
+Przechwyty: 10 / 50 / 200 / 500 / 1000. Przechwyt i gol w tej samej akcji. Odbiory bez faulu: 25 / 100 / 500. Blok strzału na linii: 1 / 10.
+Główki celne: 10 / 50 / 200. Wygrane pojedynki w powietrzu: 25 / 100.
+Wolne w światło bramki: 10 / 50 / 100. Gol z wolnego ponad murem, pod murem, obok muru. Dwa gole z wolnych w meczu. Karne z rzędu bez pudła: 5 / 10 / 25. Karny „podcinką". Zwycięski karny w serii. Komplet: gol z wolnego, karnego i rożnego w jednym sezonie.
+Pod-oceny stylu gry: każdy z 8 pasków na poziomach 1 / 3 / 5 / 7 / 10 (40 osiągnięć) · Wszystkie paski na poziomie 5 · Wszystkie na 10.
+
+## B6. Ocena i Zawodnik Meczu
+Zawodnik Meczu: 1 / 10 / 25 / 50 / 100 / 200. W sezonie: 5 / 10 / 20. Z rzędu: 2 / 3 / 5. Ocena 10: 1 / 5 / 25. Maksymalna ocena 5 razy z rzędu. Średnia sezonu ≥ 7 / 8 / 9. Sezon bez oceny poniżej 6. Zawodnik Meczu w finale. Zawodnik Meczu w debiucie. Zawodnik Meczu przeciw byłemu klubowi. Zawodnik miesiąca: 1 / 5 / 15. Jedenastka kolejki: 1 / 10 / 50. Jedenastka sezonu: 1 / 3 / 5 / 10.
+
+## B7. Klasyfikacje strzelców i asystentów
+Wejdź do top 10 strzelców ligi · top 3 · lider po rundzie jesiennej · **Król strzelców ligi**: 1 / 3 / 5 razy · Król strzelców na każdym poziomie piramidy · Król strzelców w 3 różnych krajach · **Najlepszy asystent ligi**: 1 / 3 / 5 · Zwycięzca punktacji kanadyjskiej: 1 / 3 · Król strzelców i asyst w jednym sezonie · **Najlepszy strzelec świata** (klasyfikacja światowa): 1 / 3 / 5 · Najlepszy asystent świata: 1 / 3 · Król strzelców pucharu krajowego · pucharu kontynentalnego · turnieju reprezentacyjnego · mistrzostw świata · Wyprzedź lidera w ostatniej kolejce · Wygraj klasyfikację z przewagą 10+ goli · Najlepszy strzelec w historii klubu · Rekord goli klubu w sezonie · Najlepszy strzelec w historii kadry · Najlepszy strzelec w historii ligi · Rekord goli w sezonie ligi · Najmłodszy król strzelców w historii ligi · Najstarszy król strzelców.
+
+## B8. Trofea klubowe
+Awans: 1 / 3 / 5 · Awans z każdego poziomu piramidy · Od najniższej do najwyższej ligi w jednym klubie · Mistrzostwo najniższej ligi · Mistrzostwo kraju: 1 / 3 / 5 / 10 · Mistrzostwo w 2 / 3 / 5 krajach · Puchar krajowy: 1 / 3 / 5 · Puchar ligi · Superpuchar · Puchar kontynentalny trzeciego / drugiego / najwyższego poziomu · Najwyższy puchar kontynentalny: 1 / 3 / 5 · Dublet · **Potrójna korona** · Wszystkie trofea klubowe w jednym sezonie · Sezon bez porażki · Komplet zwycięstw u siebie · Komplet zwycięstw w lidze · Mistrzostwo z beniaminkiem · Mistrzostwo z 3 różnymi klubami · Utrzymanie w ostatniej kolejce · Obrona tytułu · 3 tytuły z rzędu · Mistrzostwo zapewnione twoim golem · Zwycięstwo w finale po serii karnych · Odrobienie 3 goli straty · Zwycięstwo w derbach: 1 / 10 / 25 · Zwycięstwo 5:0 i wyżej · Trofea łącznie: 5 / 10 / 20 / 30.
+
+## B9. Reprezentacja
+Powołanie · Debiut · Debiut przed 18. / 20. rokiem życia · Występy: 10 / 25 / 50 / 100 / 150 · Gol w debiucie · Hat-trick w kadrze · Awans na turniej kontynentalny · Awans na mistrzostwa świata · Gol na mistrzostwach świata · Gol w każdym meczu fazy grupowej · Wyjście z grupy · Ćwierćfinał / półfinał / finał · Medal · **Mistrzostwo kontynentu** · **Mistrzostwo świata** · Oba tytuły · Obrona tytułu · Najlepszy zawodnik turnieju · Najlepszy młody zawodnik turnieju · Kapitan kadry · Kapitan kadry w wieku ≤ 21 · Mistrzostwo jako kapitan · Zwycięstwa z kadrą: 10 / 25 / 50 · Gol w finale mistrzostw świata · Zwycięski karny w serii na turnieju · Mecz pożegnalny w kadrze.
+
+## B10. Nagrody indywidualne
+Młody zawodnik roku · Zawodnik roku klubu: 1 / 3 / 5 · Zawodnik roku klasy rozgrywkowej · Zawodnik roku ligi: 1 / 3 / 5 · Zawodnik roku kontynentu · **Zawodnik roku świata**: 1 / 3 / 5 · Podium plebiscytu światowego · Gol sezonu · Nagroda fair play · Nagroda kibiców · Odkrycie sezonu · Powrót roku (po kontuzji) · Nagroda za działalność społeczną · Miejsce w jedenastce świata: 1 / 5.
+
+## B11. Długowieczność i lojalność
+Występy łącznie: 50 / 100 / 250 / 500 / 750 / 1000 · Sezony zawodowe: 5 / 10 / 15 / 20 · Mecze w jednym klubie: 100 / 250 / 500 · Lata w jednym klubie: 5 / 10 / 15 · Ulubieniec / Ikona / Legenda klubu · **Cała kariera w jednym klubie** · Gra w 3 / 5 / 8 klubach · Gra w 2 / 3 / 5 krajach · Gra na każdym poziomie piramidy · Gol w 15 różnych sezonach · Gol po 35. roku życia · Mistrzostwo po 35. · Sezon bez opuszczonego meczu · 3 sezony bez kontuzji · Powrót do pierwszego klubu · Zakończenie kariery w klubie z dzieciństwa · Opaska w klubie · Opaska ≤ 18 lat · Opaska w 3 klubach · 100 meczów jako kapitan.
+
+## B12. Umiejętności i trening
+Każda z 5 umiejętności na 25 / 50 / 75 / 90 / 100 (25 osiągnięć) · Wszystkie na 50 / 75 / 90 / 100 · Sesje treningowe: 10 / 50 / 200 / 500 · Sesje perfekcyjne: 5 / 25 / 100 · 10 perfekcyjnych z rzędu · Każda minigra na najwyższym poziomie trudności · Trening przy silnym wietrze zaliczony perfekcyjnie · Sezon bez utraty punktu umiejętności · Odbudowa umiejętności po spadku · Forma +10 · Passa: 5 / 10 meczów · Wyjście z kryzysu wielkim meczem · Morale 100 · Sezon z morale ≥ 70 · Pełna energia przed finałem.
+
+## B13. Relacje i osobowość
+Każda z 5 relacji na 100% (5) · Wszystkie na 100% jednocześnie · Trener ≥ 85 przez cały sezon · Odbudowa relacji z < 25 do ≥ 85 · Drużyna 100% w pierwszym sezonie w nowym klubie · Kibice 100% w 3 klubach · Każda etykieta osobowości (5) · Poziom gwiazdy 2–10 (9) · Poziom 10 przed 23. rokiem życia · Poziom 10 utrzymany 3 sezony · Mistrz minigry relacyjnej: wynik perfekcyjny 1 / 10 / 50 · Wywiady: 25 / 100 · Rozwiązany konflikt w szatni · Mentor: doprowadź ucznia do pierwszego składu · Przyjaźń na całe życie (kolega z relacją maksymalną przez 5 sezonów).
+
+## B14. Kontrakty, pieniądze, sponsorzy
+Pierwsza podwyżka · Perfekcyjne negocjacje · 5 udanych negocjacji · Premia za asystę wynegocjowana po raz pierwszy · Płaca ×10 / ×50 / ×100 względem pierwszej · Pierwszy agent · Agent Ekspert · Trener personalny Ekspert · Pełny sztab · Pierwszy sponsor · Sponsor w każdej kategorii · Sponsor utrzymany 5 sezonów · Zarobki łącznie: progi · Gotówka w banku: 1 000 / 10 000 / 100 000 / 1 000 000 · Premia co 10 goli: 5 / 20 razy · Transfer: pierwszy · rekord klubu · rekord ligi · rekord świata · Powrót do klubu po latach · Podpis w ostatnim dniu okna · Odrzucenie oferty giganta z lojalności.
+
+## B15. Styl życia i kolekcje
+Pierwszy przedmiot / pojazd / nieruchomość · Przedmioty osobiste: 5 / 10 / komplet · Pojazdy: 3 / 7 / komplet · Nieruchomości: 3 / 7 / komplet · Najdroższy pojazd · Najdroższa nieruchomość · Komplet ubrań · Koszulki wszystkich swoich klubów · Koszulka kadry w gablocie · **100% stylu życia** · Buty: każda linia (8) · Komplet butów · Para mistrzowska · Zużyj 10 / 25 / 50 par · Wygraj finał w podstawowych butach · Każda fryzura · 3 / 5 tatuaży · Zaplecze osobiste: każdy element (4) i komplet · Własny biznes: pierwszy / 3 / wszystkie · Fundacja założona · Wpłaty charytatywne: progi · Dom dla rodziców · Klub z dzieciństwa: wsparcie / awans / najwyższa liga.
+
+## B16. Fabuła i wybory
+Zgłoś propozycję ustawienia meczu · Odmów 5 pokus · Nagroda fair play za przyznanie się do ręki · Ukończ każdy z 14 łańcuchów (14) · Wszystkie łańcuchy w jednej karierze · Związek: pierwsza randka / wspólne mieszkanie / zaręczyny / ślub / rodzina · Kariera singla z morale ≥ 70 · Nauka języka w 1 / 3 krajach · Studia ukończone · Kurs trenerski ukończony · Pies adoptowany · 100 / 250 / 500 zdarzeń przeżytych · 50 różnych zdarzeń w jednej karierze · Zobacz każde zdarzenie z kategorii A1–A12 (12) · Boisko twojego imienia · Mural · Biografia wydana · Trasa pożegnalna · Mecz pożegnalny przy pełnym stadionie.
+
+## B17. Ukryte i kuriozalne (odkrywane, bez podpowiedzi)
+Obij słupek 3 razy w jednym meczu · Słupki i poprzeczki w karierze: 10 / 50 / 100 · Słupek–poprzeczka–gol w jednej akcji · Pudło z jednego metra · Gol po odbiciu od sędziego · Gol plecami · Gol kolanem · Gol przy wietrze przeciwnym z ponad 30 m · Karny w poprzeczkę i dobitka · Dwie asysty tym samym rodzajem podania w 1 minucie · Wejście z ławki i gol w 10 sekund · Hat-trick przegranego meczu · Gol samobójczy i gol zwycięski w jednym meczu · Czerwona kartka w debiucie i hat-trick w następnym meczu · Mecz z 0 kontaktów zakończony zwycięstwem · Sezon z dokładnie 23 golami · Gol w urodziny · Gol w dniu ślubu · Gol z dedykacją dla dziecka z eskorty · Wygrana w derbach 3 razy z rzędu po twoim golu · Zmarnuj 5 czystych sytuacji i strzel zwycięskiego gola w doliczonym czasie · Zagraj mecz na każdej pozycji · Zagraj finał z minimalną energią i zdobądź tytuł Zawodnika Meczu · Pokonaj byłego kolegę-bramkarza z karnego · Wyprzedź swojego ucznia w klasyfikacji strzelców · Daj się wyprzedzić uczniowi i pogratuluj mu · Odrzuć transfer życia i zdobądź mistrzostwo z małym klubem · Awans i spadek z tym samym klubem · Trzy rzuty karne w jednym meczu · Zagraj w ulewie, śniegu i upale w jednym sezonie.
+
+## B18. Meta
+Zdobądź 50 / 100 / 250 / 500 osiągnięć · Komplet w każdej zakładce (osobno) · Ukończ karierę na poziomie trudnym · Ukończ 3 kariery · Kariera na każdej pozycji · Kariera rozpoczęta w 5 różnych krajach · Kariera bez ani jednego napoju · Kariera bez ani jednej reklamy · Kariera tylko w podstawowych butach · Galeria karier: 5 wpisów.
