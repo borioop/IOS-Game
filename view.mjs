@@ -229,7 +229,7 @@ export function render(c,w,h,state,overlay) {
     let dx=bd>.05?bx/bd:0,dy=bd>.05?by/bd:-1
     if(p===hero&&state.phase==='aim'&&bd<1.2){
       // Over the ball: shape the body towards the aim (or the goal).
-      const a=state.aiming?state.angle||0:Math.atan2(-p.x,p.y)
+      const a=state.aiming&&Number.isFinite(state.aimAngle)?state.aimAngle:Math.atan2(-p.x,p.y)
       dx=Math.sin(a);dy=-Math.cos(a)
     }else if(speed>1.1){
       let w=clamp((speed-1.1)/4,0,1)
@@ -265,9 +265,12 @@ export function render(c,w,h,state,overlay) {
     // Legs follow the real movement only: standing still means standing.
     const running=clamp((speed-.2)/4,0,1)
     const stride=Math.sin(time*16+(p.number||0))*running
-    const kicking=p===state.last && ['flight','out'].includes(state.phase) && ['shot','pass','dribble','volley'].includes(state.kind)
-    const swing=kicking ? Math.sin(Math.PI*clamp(state.elapsed/.26,0,1)) : 0
-    const volley=kicking&&state.kind==='volley'
+    // One swing per kick, timed from the kick itself: the flight clock
+    // restarts on a goal and would replay it.
+    const since=time-(state.kickTime??-9)
+    const kicking=p===state.kicker && since<.26 && state.phase!=='aim' && ['shot','pass','dribble','volley'].includes(state.kickKind)
+    const swing=kicking ? Math.sin(Math.PI*clamp(since/.26,0,1)) : 0
+    const volley=kicking&&state.kickKind==='volley'
     const slide=p.slide||0
     const scorer=state.phase==='end'&&state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
     const cheer=scorer?1:0
@@ -280,43 +283,77 @@ export function render(c,w,h,state,overlay) {
     c.scale(s,s)
     c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075-hop+slide*.32)
     const side=Math.sign(p.vx||1)
-    c.rotate(slide*-1.15*side+(volley?-.42*swing:-.16*swing)+running*clamp(m.vx*.021,-.17,.17))
-    const segment=(a,b,color,width)=>path([a,b],color,width)
-    const dark='#102036'
     // Facing: cosine 1 shows the back, -1 the front, the sine turns him side-on.
     const yaw=facing(p,m)
     const fc=Math.cos(yaw),fs=Math.sin(yaw),ac=Math.abs(fc),as=Math.abs(fs)
+    // He strikes with the leg on the side he faces, so the swing never
+    // crosses behind the standing leg, and leans back away from the strike.
+    const striker=fs<-.05?-1:1
+    c.rotate(slide*-1.15*side-striker*(volley?.42:.16)*swing+running*clamp(m.vx*.021,-.17,.17))
+    const segment=(a,b,color,width)=>path([a,b],color,width)
+    const dark='#102036'
     const W=.42+.58*ac
     const near=fs>=0?1:-1
+    // A leg that strikes or stretches: the foot goes to its target and the
+    // knee bends so thigh and shin keep their length (no rubber legs). Seen
+    // from behind or in front, a leg along the view only looks shorter.
+    const THIGH=.34,SHIN=.4
+    const reach=(hip,target,leg)=>{
+      let dx=target[0]-hip[0],dy=target[1]-hip[1],d=Math.hypot(dx,dy)||.001
+      const max=(THIGH+SHIN)*.995
+      if(d>max){dx*=max/d;dy*=max/d;d=max}
+      const k=1+(d/(THIGH+SHIN)-1)*ac
+      const a=THIGH*k,along=clamp((a*a-(SHIN*k)**2+d*d)/(2*d),0,a)
+      const off=Math.sqrt(Math.max(0,a*a-along*along))
+      const ux=dx/d,uy=dy/d
+      // The knee leads: forwards (the way he faces) and upwards.
+      let px=-uy,py=ux
+      if(px*(fs+leg*.2*ac)-py*.35<0){px=-px;py=-py}
+      return [[hip[0]+ux*along+px*off,hip[1]+uy*along+py*off],[hip[0]+dx,hip[1]+dy]]
+    }
     for(const leg of [-near,near]){
       const st=stride*leg
       const lat=leg*W
-      const knee=[.21*lat+st*.11*ac+fs*st*.17,-.45]
-      const follow=leg===1?swing:0
-      let foot=[.25*lat+st*.14*ac+fs*st*.32+follow*(.32*ac+.6*fs),
-        -.05+st*.14*ac-as*Math.max(0,-st)*.12-follow*(.62*ac+.32*as)]
-      if(volley&&leg===1){knee[0]+=swing*(.28*ac+.35*fs);knee[1]-=.25*swing;foot=[.25*W+swing*(.55*ac+.7*fs),-.05-.72*swing]}
-      if(slide&&leg===side){knee[0]+=leg*.3*slide;foot=[leg*(.25+.62*slide),-.05-.12*slide]}
+      const hip=[.13*lat,-.78]
+      // Fore and aft stride shows side-on; at an angle the legs barely cross.
+      let knee=[.21*lat+st*(.11*ac+.17*fs*as),-.45]
+      let foot=[.25*lat+st*(.14*ac+.32*fs*as),-.05+st*.14*ac-as*Math.max(0,-st)*.12]
+      let target=null
+      if(leg===striker&&swing)target=volley?[.25*lat+swing*(leg*.55*ac+.7*fs),-.05-.72*swing]
+        :[foot[0]+swing*(leg*.2*ac+.6*fs),foot[1]-swing*(.38+.17*fc)]
+      if(slide&&leg===side)target=[leg*(.25+.62*slide),-.05-.12*slide]
+      if(target)[knee,foot]=reach(hip,target,leg)
       segment(knee,foot,dark,.2)
       segment(knee,foot,gk?'#173b2c':shirt,.14)
       segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,.15)
-      segment([.13*lat,-.78],knee,skin,.2)
-      segment([.13*lat,-.78],[.175*lat,-.59],pants,.255)
+      segment(hip,knee,skin,.2)
+      // The shorts follow the thigh instead of staying behind it.
+      segment(hip,[hip[0]+(knee[0]-hip[0])*.58,hip[1]+(knee[1]-hip[1])*.58],pants,.255)
     }
     const shoulder=-1.24+breath
+    const blend=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
     const arm=side=>{
       const sw=side*stride
-      let elbow=[side*.415*W-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac-swing*.27]
-      let hand=[side*(gk?.76:.5)*W-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
-      if(volley){elbow=[side*.5*Math.max(W,.7),shoulder+.05];hand=[side*.8*Math.max(W,.7),shoulder-.12]}
+      // Arms hang out to the sides seen from the front or the back and
+      // straight down side-on, so a sleeve never lies across the chest.
+      const sx=side*.19*W
+      let elbow=[sx+side*.225*ac-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac]
+      let hand=[sx+side*(gk?.57:.31)*ac-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
+      if(swing){
+        // Balance while striking: arms open a little (wide for a volley).
+        const open=Math.max(W,.7),t=Math.min(1,swing*1.5)
+        elbow=blend(elbow,volley?[side*.5*open,shoulder+.05]:[elbow[0]+side*.08,elbow[1]-.07],t)
+        hand=blend(hand,volley?[side*.8*open,shoulder-.12]:[hand[0]+side*.19,hand[1]-.2],t)
+      }
       if(cheer){elbow=[side*.38*W,shoulder-.32];hand=[side*.46*W+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
       if(gk) oval(...hand,.113,.126,'#e9fff1')
-      segment([side*.19*W,shoulder],elbow,trim,.2)
-      segment([side*.19*W,shoulder],[elbow[0]*.91,elbow[1]-.02],shirt,.165)
+      segment([sx,shoulder],elbow,trim,.2)
+      segment([sx,shoulder],[sx+(elbow[0]-sx)*.91,elbow[1]-.02],shirt,.165)
     }
-    // Side-on, the far arm goes behind the shirt and the near arm in front.
-    const profile=as>.45
+    // Only truly side-on does the near arm hang in front of the shirt.
+    // Otherwise both arms sit behind it and show at its edges.
+    const profile=as>.85
     arm(-near)
     if(!profile)arm(near)
     path([[-.31*W,shoulder],[-.14*W,shoulder-.1],[.14*W,shoulder-.1],[.31*W,shoulder],[.24*W,-.72],[-.245*W,-.72]],trim)

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {KINDS,TOTAL,build,decode,setupOf,plan} from './scenarios.mjs'
-import {act,update,intent,offsideAtKick} from './game.mjs'
+import {act,update,intent,offsideAtKick,press} from './game.mjs'
 
 const far=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
 
@@ -81,4 +81,26 @@ test('Each match draws its own random mix of highlights',()=>{
   }
   assert.equal(mixes.size,300)
   assert.equal(first.size,KINDS.length)
+})
+
+test('Pressing never wins the ball before the arrow can be pulled',()=>{
+  let pressed=0
+  for(const [type,kind] of KINDS.entries()){
+    const n=Math.min(kind.count,160)
+    for(let i=0;i<n;i++){
+      const variant=Math.floor((i+.5)*kind.count/n)
+      const s=build(setupOf(type,variant),variant*7919+3)
+      if(!s.pressing||s.restart||s.duelPlayers)continue
+      pressed++
+      let t=0
+      while(s.phase==='aim'&&t<1.5){
+        s.aiming=true
+        press(s,1/120)
+        update(s,1/120)
+        t+=1/120
+      }
+      assert.equal(s.phase,'aim',kind.name+' '+JSON.stringify(s.options)+' lost the ball after '+t.toFixed(2)+' s')
+    }
+  }
+  assert.ok(pressed>200)
 })

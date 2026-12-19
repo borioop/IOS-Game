@@ -148,11 +148,16 @@ export function animateDive(g,dt){
   }
   if(!g.side)return
   g.age+=dt
+  // A dive with a push-off (penalties) carries the whole body sideways:
+  // full speed while he is in the air, then he slides to a stop.
+  if(g.spring){
+    g.x=Math.max(-3.2,Math.min(3.2,g.x+g.side*g.spring*clamp(1-(g.age-.36)/.2)*dt))
+  }
   const t=clamp(g.age/.235)
   const recovery=clamp((g.age-.61)/.36)
   g.dive=g.side*Math.sin(t*Math.PI/2)*(1-recovery)
   g.landing=clamp((g.age-.24)/.28)*Math.abs(g.dive)
-  if(recovery===1)g.side=0
+  if(recovery===1){g.side=0;g.spring=0}
 }
 
 // Pick the save from the contact: where the ball meets the keeper and how hard.

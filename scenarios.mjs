@@ -73,6 +73,16 @@ function onside(s){
   for(const p of s.mates)if(p.y<limit+.3)p.y=limit+.3+(p.number%3)*.4
 }
 
+// Pressing must leave time to pull the arrow: the closer the rivals start,
+// the slower they close in. The nearest needs at least 1.6 s to reach the ball.
+export function fairPress(s){
+  if(!s.pressing)return s
+  const [fast,slow]=s.pressSpeed||[3.85,2.45]
+  const d=s.defenders.map(p=>Math.hypot(p.x-s.ball.x,p.y-s.ball.y)).sort((a,b)=>a-b)
+  s.pressSpeed=[Math.min(fast,Math.max(.3,(d[0]-.69)/1.6)),Math.min(slow,Math.max(.25,(d[1]-.69)/2.3))]
+  return s
+}
+
 // Keep the players the highlight needs, place them, then fill both teams to
 // eleven around the new ball position.
 function restage(s,place,after){
@@ -378,6 +388,7 @@ export function build(id,seed=0){
     }
   }
   if(!s.restart&&!s.chain&&kind.base!==5)s.keeper.x+=random()*.5-.25
+  if(!s.duelPlayers)fairPress(s)
   Object.assign(s,{setup:id,type,options})
   return s
 }

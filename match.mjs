@@ -1,6 +1,6 @@
 import {create} from './game.mjs'
 import {setupStage} from './chain.mjs'
-import {KINDS,build,plan} from './scenarios.mjs'
+import {KINDS,build,plan,fairPress} from './scenarios.mjs'
 import {simulate,resultLines,chainLines,introLines,endLines,setupLines} from './commentary.mjs'
 
 // Highlight kinds (see scenarios.mjs). Chains start deep (three actions) or in
@@ -29,11 +29,16 @@ export function generate(seed,index=0){
   return s
 }
 
-// The first match seed that opens with a given kind (for ?kind= in the URL).
-export function seedFor(kind){
+// A match seed that opens with a given kind: the first one at or after
+// `from` (for ?kind= in the URL and for the action picker, which starts the
+// search at a random seed so every pick gives a different setup).
+export function seedFor(kind,from=0){
   const type=TYPES.indexOf(kind)
   if(type<0)return undefined
-  for(let seed=0;seed<20000;seed++)if(plan(seed)[0].type===type)return seed
+  for(let i=0;i<20000;i++){
+    const seed=(from+i)>>>0
+    if(plan(seed)[0].type===type)return seed
+  }
 }
 
 // Copies what lasts for the whole match into the next state.
@@ -69,6 +74,7 @@ export function nextInChain(s){
     }
     n.ball.x+=dx
     n.pressing=random()<.5
+    fairPress(n)
     n.chain={stage}
     n.message='Pod polem karnym · strzelaj lub podaj'
   }

@@ -101,3 +101,35 @@ test('After receiving, the hero stops: no running on the spot while aiming',()=>
   for(let i=0;i<120;i++)update(s,1/120)
   assert.ok(s.players.every(p=>p.team==='keeper'||Math.hypot(p.vx,p.vy)<.05))
 })
+
+test('At a penalty the keeper always throws himself to one side and flies there',()=>{
+  for(let seed=0;seed<40;seed++){
+    const s=create(8)
+    s.seed=seed
+    act(s,{kind:'shot',angle:0,power:.6,lift:.1})
+    let far=0
+    for(let i=0;i<110;i++){
+      update(s,1/120)
+      far=Math.max(far,s.keeper.x*s.penaltyGuess.side)
+    }
+    assert.notEqual(s.penaltyGuess.side,0)
+    // He leaves the middle of the goal: more than two metres towards the post.
+    assert.ok(far>2,'seed '+seed+': '+far)
+    assert.ok(Math.abs(s.keeper.x)<=3.2)
+  }
+})
+test('One swing per kick: a goal does not restart it and the clock runs on after the whistle',()=>{
+  const s=create(0)
+  act(s,{kind:'shot',angle:Math.atan2(3.1-s.ball.x,s.ball.y),power:.9,lift:.2,contact:{u:0,v:0,air:.11}})
+  const kicked=s.kickTime
+  assert.equal(s.kicker,s.hero)
+  assert.equal(s.kickKind,'shot')
+  for(let i=0;i<1200&&s.phase!=='end';i++)update(s,1/120)
+  assert.match(s.finish,/Gol/)
+  // The kick is timed from the kick itself, long over by the time of the goal.
+  assert.equal(s.kickTime,kicked)
+  assert.ok(s.time-s.kickTime>.3)
+  const whistle=s.time
+  update(s,1/120)
+  assert.ok(s.time>whistle)
+})

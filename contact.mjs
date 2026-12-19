@@ -29,8 +29,9 @@ export function approach(s,kind,power=.65){
   const pace=incoming ? Math.hypot(incoming.vx,incoming.vy,incoming.vz) : 0
   const random=randomSource((s.seed??1)^Math.imul(s.scenario+1,33313)^(s.events?.length??0))
   const direction=Math.sign(incoming?.vx||0)||(random()<.5?-1:1)
-  const rate=heading ? 2.4 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
-  const duration=Math.max(.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
+  const rate=heading ? 1.9 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
+  // A header crosses the frame fast, so even the hardest one keeps a fair window.
+  const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
   const path={stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
     pressure,skill:s.attrs.technique,rebound:!!s.rebound,bounces:[]}
   if(path.stationary)return path

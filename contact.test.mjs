@@ -115,3 +115,12 @@ test('Rolling deliveries stay on grass while a dropping ball descends onto it',(
   assert.ok(drop.frames[0].z>1)
   assert.ok(drop.frames.some(p=>p.z===.11 && p.vz>0))
 })
+
+test('Even the hardest header leaves a fair window to touch the ball',()=>{
+  const s=create(3)
+  const hard=approach(s,'header',1),soft=approach(s,'header',.4)
+  assert.ok(hard.duration>=.66,'hard header: '+hard.duration)
+  assert.ok(soft.duration>hard.duration)
+  // Still quicker than a foot strike at the same power.
+  assert.ok(hard.duration<approach(create(),'shot',1).duration)
+})

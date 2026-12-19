@@ -1,6 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ONE TOUCH • Boisko</title>
+<meta name="claude:search" content="ONE TOUCH to gra piłkarska na telefon. Naciągasz strzałkę, żeby wycelować, a potem dotykasz lecącej piłki: strzały, główki, woleje, rzuty wolne, karne, rożne, drybling i obrona. Mecz toczy się jako komentarz na żywo między akcjami. Zielone boisko widziane z góry, sterowanie jednym palcem.">
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#091d24;color:white;font:600 14px system-ui;overflow:hidden}
@@ -21,6 +22,19 @@ body.contact b,body.contact footer{display:none}
 body.contact header{left:auto;right:12px;transform:none}
 body.contact #reset{font-size:12px}
 body.feeding header,body.feeding footer{display:none}
+body.contact #menu{display:none}
+#picker{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:max(16px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));
+  background:#04121cf2;transform:none;left:0;max-width:none;white-space:normal;overflow:auto;z-index:5}
+#picker[hidden]{display:none}
+#picker h2{margin:0;font:900 20px system-ui;color:#86ffcb;text-align:center}
+#picker p{margin:0;font:600 13px/1.4 system-ui;color:#b9d6d6;text-align:center;max-width:420px}
+#picker div{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(440px,100%)}
+#picker div button{padding:13px 8px;font-size:14px;border-radius:14px;white-space:normal}
+#picker .wide{grid-column:1/-1;background:#96ffd2;color:#041c21}
+#picker .close{background:none;border-color:#ffffff40;color:#fff}
+#feed #pick{align-self:center;background:none;border-color:#ffffff40;font-size:12px;padding:8px 14px}
+@media(max-height:520px){#picker div{grid-template-columns:repeat(4,1fr);width:min(760px,100%)}#picker div button{padding:9px 6px;font-size:12px}#picker p{display:none}}
 #feed{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
   padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
   background:linear-gradient(#030d18f2,#04141fe8 45%,#061c25f5);transform:none;left:0;max-width:none;white-space:normal}
@@ -40,9 +54,18 @@ body.feeding header,body.feeding footer{display:none}
 @keyframes line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style></head>
 <body><canvas></canvas>
-<header><b></b><button id="reset">↻ Powtórz</button></header>
+<header><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button></header>
 <footer>
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
-<section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><ol></ol><button id="go" hidden>Twoja akcja →</button></section>
+<section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><ol></ol><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></section>
+<section id="picker" hidden><h2>Wybierz akcję</h2><p>Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.</p>
+<div><button data-scene="shot">Strzał</button><button data-scene="header">Główka</button>
+<button data-scene="volley">Wolej</button><button data-scene="free">Rzut wolny</button>
+<button data-scene="penalty">Rzut karny</button><button data-scene="corner">Rzut rożny</button>
+<button data-scene="breakaway">Sam na sam</button><button data-scene="pass">Przed polem karnym</button>
+<button data-scene="intercept">Przechwyt</button><button data-scene="dribble">Drybling 1 na 1</button>
+<button data-scene="defend">Obrona 2 na 1</button><button data-scene="chainMid">Rozegranie od środka</button>
+<button data-scene="chainDeep">Rozegranie od tyłu</button><button data-scene="">Losowy mecz</button>
+<button class="wide close" data-close>Wróć do gry</button></div></section>
 <script type="module" src="main.mjs"></script></body></html>

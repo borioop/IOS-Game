@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {act,update} from './game.mjs'
-import {generate,proceed,fullTime,TYPES} from './match.mjs'
+import {generate,proceed,fullTime,TYPES,seedFor} from './match.mjs'
 
 // Plays one highlight with a simple bot: steering in duels, mixed strikes.
 function resolve(s,i){
@@ -52,4 +52,21 @@ test('60 matches play every highlight type, keep time moving and reach full time
     }
   }
   assert.deepEqual([...seen].sort(),[...TYPES].sort())
+})
+
+test('The action picker finds a match that opens with any kind, a new one each time',()=>{
+  for(const [type,kind] of TYPES.entries()){
+    const seeds=new Set(),setups=new Set()
+    for(const from of [0,1000,123456,4000000000,4294967290]){
+      const seed=seedFor(kind,from)
+      const s=generate(seed)
+      assert.equal(s.type,type,kind)
+      assert.equal(s.index,0)
+      seeds.add(seed)
+      setups.add(s.setup)
+    }
+    assert.ok(seeds.size>=4,kind)
+    assert.ok(setups.size>=3,kind)
+  }
+  assert.equal(seedFor('nothing'),undefined)
 })

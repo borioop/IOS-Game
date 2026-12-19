@@ -3,7 +3,7 @@ import {setupDuel,updateDuel} from './duel.mjs'
 import {anticipate,touches,animateDive,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall} from './physics.mjs'
 import {profile,defaults} from './attributes.mjs'
-import {fillSquad,anchor,slot} from './squad.mjs'
+import {fillSquad} from './squad.mjs'
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
@@ -124,12 +124,13 @@ function launch(s,p,input,skill){
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.kicker=p
   s.kickTime=s.time
+  s.kickKind=input.kind
   fx(s,'kick',s.ball,{power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
 }
 
-// At a penalty the keeper guesses blind: he picks a corner (rarely stays in
-// the middle) and a height before the kick, whatever the taker does.
+// At a penalty the keeper guesses blind: he picks a side and a height before
+// the kick, whatever the taker does, and throws himself all the way there.
 function penaltyGuess(s){
   let seed=((s.seed??7)^Math.imul(s.minute||1,0x27d4eb2f)^Math.floor((s.time||0)*977))>>>0
   const random=()=>{
@@ -138,9 +139,8 @@ function penaltyGuess(s){
     x=Math.imul(x^(x>>>13),0xc2b2ae35)
     return ((x^(x>>>16))>>>0)/4294967296
   }
-  const roll=random()
-  const side=roll<.12?0:roll<.56?-1:1
-  s.penaltyGuess={side,height:side?.45+random()*1.15:.5}
+  const side=random()<.5?-1:1
+  s.penaltyGuess={side,height:.45+random()*1.15,at:s.time}
 }
 
 export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
@@ -271,13 +271,15 @@ function move(s,dt){
   if(s.penalty && s.penaltyGuess && !s.penaltyDone){
     if(t>.06){
       s.penaltyDone=true
+      // A full-stretch dive: he pushes off and flies towards the post.
       const {side,height}=s.penaltyGuess
-      if(side)Object.assign(g,{side,age:0,height})
+      Object.assign(g,{side,age:0,height,spring:5.4,vx:0,vy:0})
     }
     return stats
   }
-  // A blind guess: no late reaction to the actual shot.
-  if(s.penalty && s.penaltyDone && t<1.1)return stats
+  // A blind guess: no late reaction to the penalty itself. A rebound that
+  // follows is defended as usual.
+  if(s.penalty && s.penaltyDone && s.time-s.penaltyGuess.at<1.1)return stats
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
   if(t>.34-.2*g.skill){
@@ -340,7 +342,8 @@ function step(s,dt){
     return
   }
   animateDive(s.keeper,dt)
-  if(s.phase==='end'){settle(s,dt);return}
+  // The clock keeps running after the whistle, so celebrations stay alive.
+  if(s.phase==='end'){s.time+=dt;settle(s,dt);return}
   const attacking=s.phase==='flight' && (['shot','header','volley','rebound'].includes(s.kind)||s.ball.inNet)
   const target=attacking?clamp((11-s.ball.y)/9):0
   s.focus=(s.focus||0)+(target-(s.focus||0))*(1-Math.exp(-dt*10))

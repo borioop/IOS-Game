@@ -32,11 +32,12 @@ const training=params.has('fixtures')
 // ?seed=N replays a match; ?kind=header (shot, volley, free, penalty…) opens
 // the first match with that kind of highlight. Later matches are random.
 let seeded=params.has('seed'),wanted=params.get('kind')
+const randomSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]
 function newMatch(){
   const kind=wanted
   wanted=null
   const seed=kind?seedFor(kind):seeded&&!(seeded=false)?Number(params.get('seed'))>>>0:undefined
-  return generate(seed??crypto.getRandomValues(new Uint32Array(1))[0])
+  return generate(seed??randomSeed())
 }
 
 // Commentary feed between highlights. Lines appear one by one; a tap shows
@@ -96,6 +97,24 @@ feedGo.onclick=()=>{
 function begin(s){
   if(s.feed?.length)showFeed(s.feed,()=>start(s),{quick:s.minute===state?.minute})
   else start(s)
+}
+
+// Action picker: start a new match that opens with the chosen kind of
+// action (a different random setup of that kind on every pick). The game
+// waits while the picker is open.
+const picker=$('#picker')
+const picking=()=>!picker.hidden
+$('#menu').onclick=$('#pick').onclick=()=>{picker.hidden=false}
+picker.onclick=e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  picker.hidden=true
+  const scene=button.dataset.scene
+  if(scene===undefined)return
+  feed=null
+  feedBox.hidden=true
+  document.body.classList.remove('feeding')
+  begin(generate(scene?seedFor(scene,randomSeed()):randomSeed()))
 }
 
 function advance(){
@@ -213,7 +232,7 @@ function drawField(){
   $('output').textContent=caption||'Piłka w grze'
 }
 function frame(now){
-  const dt=Math.max(0,Math.min(.1,(now-last)/1000))
+  const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
   last=now
   stepFeed(dt)
   if(!state){
@@ -251,7 +270,12 @@ function frame(now){
     while(elapsed>=1/120){
       const phase=state.phase
       state.aiming=!!drag&&state.phase==='aim'&&!drag.base
-      if(state.aiming)press(state,1/120)
+      if(state.aiming){
+        // Live aim, so the player turns his body where the arrow points.
+        const live=readPull(drag.event)
+        state.aimAngle=live.length>=12?live.angle:null
+        press(state,1/120)
+      }else state.aimAngle=null
       update(state,1/120)
       if(phase!==state.phase)drag=null
       elapsed-=1/120
