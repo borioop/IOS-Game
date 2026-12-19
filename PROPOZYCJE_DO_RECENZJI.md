@@ -75,7 +75,13 @@ Ten plik **nie jest częścią** `PROMPT_2_KARIERA.md`. Zawiera: moje propozycje
 - **Załącznik B**: ok. 500 osiągnięć licząc progi.
 - Nazwy pozostają fikcyjne.
 
-Nadal otwarte z mojej krytyki (nie zmieniałem, bo nie prosiłeś): decyzja o technologii iOS, podział na etapy z bramkami akceptacji, model reklamy ×2 a balans, ukryty zakres zmian w silniku meczu.
+Cztery punkty z krytyki zamknięte w prompcie:
+- **Technologia iOS** (sekcja 34): zostaje obecny JavaScript + Canvas 2D w natywnej powłoce; jedyna dozwolona zmiana to warstwa rysowania, jeśli pomiar na telefonie wypadnie źle.
+- **Etapy z bramkami** (sekcja 36): sześć etapów, agent zatrzymuje się po każdym i czeka na akceptację.
+- **Reklama ×2 a balans** (sekcja 32): podwajane tylko zarobki meczowe, gra balansowana pod gracza bez reklam, twarde kryteria dla symulatora.
+- **Zmiany w silniku meczu** (sekcja 7a): jawna lista, osobny etap, testy regresji.
+
+Do Twojej decyzji: jednorazowy zakup „stałe podwojenie bez reklam" (w prompcie tylko przygotowana flaga).
 
 ## Źródła
 

@@ -11,8 +11,8 @@
 
 Jesteś dyrektorem gry, głównym projektantem systemów, inżynierem ekonomii, programistą, projektantem interfejsu i szefem QA w jednej osobie. Pracujesz autonomicznie: audyt → decyzja → implementacja → test → poprawka → następny system.
 
-- Nie kończysz na planie ani dokumencie.
-- Nie pytasz o zgodę przy decyzjach technicznych.
+- Nie kończysz na planie ani dokumencie: każdy etap kończy się grywalną wersją.
+- Nie pytasz o zgodę przy decyzjach technicznych wewnątrz etapu — ale **zatrzymujesz się na każdej bramce akceptacji** (sekcja 36).
 - Nie twierdzisz, że coś działa, dopóki tego nie uruchomiłeś i nie zobaczyłeś wyniku.
 - Gdy coś jest złe w odczuciu — poprawiasz, nie tłumaczysz.
 - Możesz dzielić pracę na równoległych agentów (systemy kariery, ekonomia, UI, treść, QA), pod warunkiem że nie edytują tych samych plików.
@@ -122,6 +122,35 @@ Raport zapisywany **raz, atomowo, zanim gracz zobaczy podsumowanie**. Ubicie apl
 - po ponownym uruchomieniu gra wraca dokładnie do stanu po ostatnim rozstrzygniętym momencie — tego samego meczu, z tym samym ziarnem; moment przerwany w trakcie gestu wraca do stanu sprzed gestu z tym samym ziarnem (bez kary dla gracza, bez możliwości zmiany wylosowanej sytuacji);
 - zmiana zegara urządzenia, przywrócenie kopii zapisu i reinstalacja nie cofają rozpoczętego meczu w Rekordzie Kariery;
 - to samo dotyczy negocjacji, zdarzeń losowych, minigier treningowych i ekranu wypłaty.
+
+## 7a. Jawny zakres zmian w silniku meczu
+
+„Nie przepisuj gameplayu" nie znaczy „nie dotykaj". Kariera wymaga konkretnych rozszerzeń silnika. To **osobny, wyceniony zakres** (Etap 1), a nie praca przy okazji. Najpierw zrób inwentaryzację: dla każdej pozycji oznacz „jest i działa / jest częściowo / brak" i pokaż właścicielowi przed implementacją.
+
+**A. Prawdopodobnie już istnieje w prototypie — zweryfikuj i tylko podłącz do `MatchSetup`:**
+strzał i podanie gestem, piłka w ruchu (wolej, główka), rzut karny, rzut rożny, rzut wolny, wiatr, deszcz, drybling/pojedynek, przechwyt, bramkarz reagujący na tor, relacja tekstowa.
+
+**B. Parametryzacja (silnik musi zacząć słuchać danych zamiast stałych):**
+- długość strzałki i pasek mocy zależne od Siły; rotacja od Techniki; liczba podświetlonych partnerów od Wizji; zasięg dobiegu od Szybkości; stabilność celownika od Rzutów wolnych;
+- osobne oceny obrony, pomocy i bramkarza rywala → prędkość i opóźnienie obrońców, reakcja i zasięg bramkarza;
+- jakość partnerów; energia w trakcie meczu; wskaźnik gotowości (forma + morale + energia);
+- generator okazji sterowany pozycją, zaangażowaniem, relacją z drużyną i siłą obu zespołów.
+
+**C. Nowe mechaniki boiskowe (realna nowa praca):**
+1. **Korekta lotu po strzale** (cecha butów „Podkręcenie").
+2. **Ustawianie partnerów przez kapitana** przed zagraniem.
+3. **Zestaw akcji obrońcy i defensywnego pomocnika** (odbiór, blok, krycie, wybicie) — pełnoprawne, nie symboliczne.
+4. **Trzy stopnie zaangażowania** zmieniane w trakcie meczu i napój w przerwie.
+5. **Ustawienie bramkarza na dwusiecznej kąta** i wyższa wartość wycofania z ostrego kąta.
+6. **Seria rzutów karnych**, dogrywka, wejście z ławki w drugiej połowie, zmiana i kontuzja w trakcie.
+7. **Pięć minigier treningowych** i minigra próbna na tej samej fizyce.
+8. **Pełny `MatchReport`** z klasyfikacją każdej akcji (długość podania, strefa strzału, typ) dla pod-ocen i punktów meczowych.
+9. **Zapis i wznowienie meczu** od ostatniego rozstrzygniętego momentu.
+
+**Zasady tego zakresu:**
+- każda zmiana ma test regresji: istniejące scenariusze dają te same wyniki co przed zmianą przy domyślnych danych;
+- nowa mechanika wchodzi za flagą i jest oceniana **w grze przez właściciela** (bramka Etapu 1), zanim cokolwiek z kariery na niej stanie;
+- jeśli mechanika z listy C okaże się niegrywalna, zgłoś to i zaproponuj uproszczenie zamiast wciskać ją na siłę.
 
 ---
 
@@ -588,11 +617,23 @@ Decyzja właściciela: **nie buduj teraz globalnego rankingu**, tablic online, G
 
 ## 32. Reklamy `[WŁ]`
 
-- **Po każdym meczu ekran wypłaty:** „Odbierz X" albo „Podwój do 2X — obejrzyj reklamę". Odmowa nigdy niczego nie zabiera, przyciski równej wielkości, bez odliczania i bez sztucznej presji.
-- Drugi punkt: darmowy napój za reklamę (z limitem dziennym).
-- **Żadnych innych reklam.** Zero banerów, przerywników, wyskakujących ofert. (Natarczywe reklamy to dziś główna skarga na NSS `[R]`.)
-- Dostawca reklam nagradzanych za interfejsem-adapterem; nagroda tylko po potwierdzeniu przez SDK; brak sieci = przycisk nieaktywny, gra działa dalej. Zgody prywatności i śledzenia zgodne z wymogami Apple.
-- Gra musi być w pełni przechodzalna bez jednej reklamy.
+- **Po każdym meczu ekran wypłaty:** „Odbierz X" albo „Podwój — obejrzyj reklamę". Odmowa nigdy niczego nie zabiera; przyciski równej wielkości, bez odliczania i bez presji.
+- Drugi punkt: darmowy napój za reklamę (limit dzienny).
+- **Żadnych innych reklam.** Zero banerów, przerywników, wyskakujących ofert.
+
+**Jak podwojenie ma nie rozwalić balansu** (to twarde reguły ekonomii, nie sugestie):
+1. **Podwajane są tylko zarobki meczowe**: płaca za mecz + premie za gole, asysty i zwycięstwo. Nie podwaja się: sponsorów, opaski, opłat za podpis, nagród sezonu, premii za osiągnięcia, dochodów z biznesów.
+2. Zarobki meczowe mają stanowić **ok. 40–50% całego dochodu** kariery. Gracz oglądający każdą reklamę ma więc łącznie ok. 1,4–1,5× tego co gracz bez reklam — nie 2×.
+3. **Gra jest balansowana pod gracza bez reklam.** Każdy cel sportowy i każdy przedmiot wpływający na boisko musi być osiągalny bez reklam w rozsądnym czasie.
+4. **Pieniądze nie kupują zwycięstw**: wszystko, co kupowalne i wpływa na mecz, mieści się w budżecie modyfikatorów (±20%, buty maks. +12). Przewaga gracza z reklamami to szybciej zdobyte udogodnienia i kolekcja, nie silniejszy zawodnik.
+5. **Nadwyżka ma gdzie iść**: późne ujścia pieniędzy (zaplecze, fundacja, klub z dzieciństwa, biznesy, kolekcje) są praktycznie bez dna i dają prestiż, nie moc.
+6. **Ceny rzeczy niezbędnych** (napój podstawowy, naprawa butów, agent amator) liczone od płacy bazowej, nie od stanu konta.
+7. **Kryteria dla symulatora botów** (sekcja 33): gracz z reklamami osiąga kamienie milowe sportowe najwyżej o ok. 15% szybciej niż bez; po 10 sezonach różnica majątku ≤ 1,5×; odsetek karier bez reklam dochodzących do najwyższej ligi nie niższy niż z reklamami o więcej niż 5 punktów procentowych.
+8. Wypłata pokazuje obie kwoty wprost i wyjaśnia, co jest podwajane.
+
+**Technika:** dostawca reklam nagradzanych za interfejsem `platform.ads`; nagroda tylko po potwierdzeniu obejrzenia przez SDK; brak sieci lub brak reklamy = przycisk nieaktywny z wyjaśnieniem, gra działa dalej; ochrona przed podwójnym przyznaniem (identyfikator wypłaty); zgody prywatności i śledzenia zgodne z wymogami Apple; ustawienia treści reklam odpowiednie do kategorii wiekowej.
+
+**Do decyzji właściciela, poza zakresem tego promptu:** jednorazowy zakup „stałe podwojenie bez reklam" jako drugie źródło przychodu. Architektura wypłaty ma to umożliwiać (flaga `permanentDouble`), ale sklepu z płatnościami nie buduj.
 
 ## 33. Balans na botach
 
@@ -612,7 +653,15 @@ Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętno�
 - Warstwy: dane → reguły (czyste funkcje) → stan → prezentacja. Reguły testowalne bez UI.
 - Cała treść (przedmioty, buty, zdarzenia, ligi, osiągnięcia, stałe balansu, teksty) w plikach danych.
 - Lokalizacja od pierwszego dnia: polski i angielski.
-- **iOS first**: iPhone i iPad, bezpieczne obszary, 60 kl./s, mała paczka, pełna gra offline (tylko reklamy wymagają sieci). Zdecyduj po audycie repo, czy pakujesz obecną technologię w natywną powłokę, czy migrujesz — uzasadnij pomiarem, nie modą.
+- **Technologia iOS — decyzja podjęta, nie do ponownego rozstrzygania:**
+  - Silnik meczu i cała logika kariery zostają w **czystym JavaScripcie (moduły ES, bez zależności), rysowanie na Canvas 2D** — tak jak obecny prototyp. Zero przepisywania na inny silnik.
+  - Aplikacja iOS = **natywna powłoka z WKWebView (Capacitor)**, która ładuje spakowaną lokalnie grę. Natywne wtyczki tylko tam, gdzie przeglądarka nie wystarcza: reklamy nagradzane, haptyka, trwały zapis w systemie plików, zgody prywatności, powiadomienia, w przyszłości Game Center.
+  - Cały dostęp do funkcji natywnych przez **jedną warstwę `platform`** z dwiema implementacjami: przeglądarkową (zaślepki, do pracy i testów) i iOS. Reszta kodu nie wie, na czym działa.
+  - Reguły gry nie dotykają DOM ani Canvas — da się je uruchomić w Node (testy, symulator botów).
+  - **Budżet wydajności** (mierzony, nie deklarowany): 60 kl./s na iPhonie sprzed 5 lat, czas klatki p95 ≤ 16,7 ms w meczu, reakcja na dotyk ≤ 50 ms, start aplikacji ≤ 2 s, paczka ≤ 60 MB, brak alokacji w pętli meczu, pauza i zapis przy przejściu w tło.
+  - **Bramka techniczna** w Etapie 0 (sekcja 36): prototyp meczu w powłoce na fizycznym iPhonie. Jeżeli nie spełnia budżetu po optymalizacji Canvas (warstwy, sprite'y w pamięci podręcznej, OffscreenCanvas), **jedyną dozwoloną zmianą jest wymiana warstwy rysowania na WebGL** przy zachowaniu całej logiki. Migracja na Unity/Unreal/Godot jest wykluczona bez osobnej decyzji właściciela.
+  - Pion jako orientacja podstawowa, bezpieczne obszary, iPhone i iPad, pełna gra offline (tylko reklamy wymagają sieci).
+  - Budowanie i podpisywanie paczki wymaga Maca z Xcode i konta deweloperskiego Apple — jeśli agent ich nie ma, przygotowuje kompletny projekt i instrukcję krok po kroku, a tę część zgłasza jako niewykonaną.
 - Zapis w chmurze i synchronizacja urządzeń jako opcja architektoniczna.
 
 ## 35. Interfejs
@@ -629,23 +678,45 @@ Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętno�
 
 # CZĘŚĆ X — WYKONANIE
 
-## 36. Kolejność prac
+## 36. Etapy z bramkami akceptacji
 
-1. Audyt repo, kontrakt `MatchSetup`/`MatchReport`, cała macierz zależności (sekcje 8–10) z testami i ekranem suwaków.
-2. Model danych kariery, zapis, kalendarz, generator świata, symulacja lig.
-3. Kreator, testy, oferty, pierwszy kontrakt, pętla tygodnia, podsumowanie meczu.
-4. Trening (5 minigier), energia, napoje, zegary zaniku.
-5. Relacje, minigra relacyjna, punkty meczowe, poziom gwiazdy.
-6. Sklep: buty (z „aftertouch"), sztab, styl życia, wygląd.
-7. Kontrakty, negocjacje, transfery, awanse/spadki, puchary.
-8. Zdarzenia, wywiady, prasa, łapówki.
-9. Sponsorzy.
-10. Reprezentacja, kapitan (ustawianie partnerów), nagrody sezonu, osiągnięcia.
-11. Klasyfikacje strzelców i asystentów (21a), starzenie, kontuzje, emerytura, lokalny Rekord Kariery.
-12. Ekran wypłaty z reklamą nagradzaną, symulator botów, balans.
-13. Szlif UI, dźwięk, lokalizacja, pakiet iOS.
+Pracujesz etapami. **Na końcu każdego etapu ZATRZYMUJESZ SIĘ**: oddajesz grywalną wersję, raport (co działa, co nie, wyniki testów, pomiary, otwarte ryzyka) i czekasz na akceptację właściciela. Nie zaczynasz następnego etapu bez niej. Wewnątrz etapu pracujesz autonomicznie, bez pytań o drobiazgi. Zakresu etapu nie poszerzasz „przy okazji".
 
-Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotowego punktu.
+**Etap 0 — Fundament techniczny** *(mały)*
+- Inwentaryzacja repo i silnika (lista z 7a: jest / częściowo / brak).
+- Warstwa `platform`, powłoka iOS z obecnym prototypem meczu, pomiar budżetu wydajności.
+- Struktura projektu, dane w plikach, lokalizacja PL/EN, zapis wersjonowany.
+- **Bramka:** prototyp meczu działa w powłoce (albo kompletny projekt + instrukcja, jeśli brak Maca), raport pomiarów, lista zmian w silniku do zatwierdzenia.
+
+**Etap 1 — Silnik gotowy na karierę**
+- `MatchSetup` / `MatchReport`, parametryzacja (7a-B), nowe mechaniki (7a-C), ekran suwaków, testy A–H, T, V.
+- **Bramka:** właściciel gra pojedyncze mecze z suwakami i czuje różnicę między słabym a mocnym zawodnikiem, słabym a mocnym rywalem. Każda nowa mechanika zaakceptowana albo uproszczona.
+
+**Etap 2 — Pionowy przekrój: jeden sezon, jedna liga**
+- Kreator, testy, oferty, pierwszy kontrakt, centrum kariery, pętla tygodnia, mecz, podsumowanie, wypłata (reklama zaślepiona).
+- Trening (5 minigier), energia, napoje, relacje, punkty meczowe, poziom gwiazdy, forma i morale.
+- Jedna liga z tabelą oraz klasyfikacją strzelców i asystentów.
+- 40 zdarzeń i 60 osiągnięć z załączników.
+- **Bramka:** właściciel rozgrywa pełny sezon od testów do ostatniej kolejki i chce zagrać następny. To najważniejsza bramka projektu — jeśli pętla nie wciąga, poprawiamy ją, zanim dojdzie cokolwiek nowego.
+
+**Etap 3 — Głębia kariery**
+- Sklep (buty, sztab, styl życia, wygląd), sponsorzy, kontrakty i negocjacje, transfery.
+- Cały świat rozgrywek: piramidy, awanse i spadki, puchary, klasyfikacje światowe, archiwum sezonów.
+- Reprezentacja, kapitan, nagrody sezonu, kontuzje i kartki.
+- Zdarzenia do 250 + łańcuchy, osiągnięcia komplet z Załącznika B.
+- **Bramka:** 5 sezonów ciągłej gry bez błędów blokujących; awans, transfer i powołanie przeżyte w praktyce.
+
+**Etap 4 — Pełna kariera i ekonomia**
+- Starzenie, emerytura, Rekord Kariery, galeria karier, późne ujścia pieniędzy.
+- Symulator botów, balans (w tym kryteria reklam z sekcji 32), poziom trudny.
+- Zdarzenia do 400+.
+- **Bramka:** raport z symulacji 20-sezonowych karier spełnia kryteria; właściciel akceptuje krzywe.
+
+**Etap 5 — Wydanie**
+- Prawdziwe reklamy nagradzane, zgody, szlif interfejsu, dźwięk, haptyka, dostępność, samouczek, ikona i materiały sklepu, paczka iOS do testów zewnętrznych.
+- **Bramka:** wersja testowa na urządzeniach, lista kontrolna wymogów sklepu.
+
+Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotowego punktu. Jeśli w trakcie etapu okaże się, że coś z wcześniejszego trzeba zmienić — zgłoś to w raporcie, nie przebudowuj po cichu.
 
 ## 37. Testy odbiorcze
 
@@ -677,7 +748,8 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 
 ## 38. Zasady niepodlegające dyskusji
 
-- Nie psuj i nie przepisuj działającego gameplayu.
+- Nie psuj i nie przepisuj działającego gameplayu; rozszerzaj go wyłącznie w zakresie 7a, z testami regresji.
+- Nie przekraczaj bramki etapu bez akceptacji. Nie zmieniaj technologii poza regułą z sekcji 34.
 - Nie buduj ekranu, zanim zależność pod spodem działa i ma test.
 - Żadnych martwych statystyk i przedmiotów bez skutku.
 - Żadnych prawdziwych nazw. Żadnych zasobów NSS. Żadnego podobieństwa interfejsu.
@@ -688,7 +760,7 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 
 ## 39. Pierwsze działanie
 
-Przeczytaj repozytorium. Wypisz parametry, które mecz już przyjmuje. Zaimplementuj `MatchSetup`/`MatchReport`, mapowanie pięciu umiejętności na atrybuty silnika, ekran suwaków i testy A–F. Potem idź kolejnością z sekcji 36 bez zatrzymywania. Na koniec każdego etapu krótki raport: co działa, co nie, co dalej.
+Przeczytaj repozytorium. Zrób inwentaryzację silnika według 7a i wypisz parametry, które mecz już przyjmuje. Zacznij od **Etapu 0** z sekcji 36 i **zatrzymaj się na jego bramce**. Nie przechodź do Etapu 1 bez akceptacji właściciela.
 
 **ZBUDUJ. PRZETESTUJ. ZAGRAJ. POPRAW. POWTÓRZ.**
 
