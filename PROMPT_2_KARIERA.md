@@ -85,6 +85,13 @@ Mecz jest czystą funkcją danych wejściowych i gestów gracza. Kariera nie zag
 
 Raport zapisywany **raz, atomowo, zanim gracz zobaczy podsumowanie**. Ubicie aplikacji w dowolnej chwili nie pozwala powtórzyć meczu ani zduplikować nagrody. Mecz przerwany wznawia się od ostatniego zakończonego momentu.
 
+**Blokada „save-scummingu"** `[R]`. W mobilnym NSS gracze wymuszali zamknięcie aplikacji przed końcem finału, żeby powtórzyć mecz. U nas to krytyczna luka, bo istnieje ranking. Wymagania:
+- ziarno meczu i `MatchSetup` zapisane trwale **przed** pierwszym gwizdkiem; mecz oznaczony jako „rozpoczęty";
+- każdy rozstrzygnięty moment dopisywany do dziennika natychmiast (przed animacją wyniku);
+- po ponownym uruchomieniu gra wraca dokładnie do stanu po ostatnim rozstrzygniętym momencie — tego samego meczu, z tym samym ziarnem; moment przerwany w trakcie gestu liczy się jako strata;
+- zmiana zegara urządzenia, przywrócenie kopii zapisu i reinstalacja nie cofają rozpoczętego meczu w rankingu (znacznik po stronie serwera, gdy jest sieć);
+- to samo dotyczy negocjacji, zdarzeń losowych, minigier treningowych i ekranu wypłaty.
+
 ---
 
 # CZĘŚĆ III — MACIERZ ZALEŻNOŚCI (serce tego promptu)
@@ -140,6 +147,8 @@ Każda drużyna ma osobne oceny obrony, pomocy i bramkarza (0–100). Im lepszy 
 
 Tabela startowa `[K]` (ocena formacji 10 → 95): czas reakcji bramkarza 0,42 s → 0,16 s; prędkość dobiegu obrońcy 5,2 → 8,6 m/s; opóźnienie startu obrońcy 0,55 s → 0,10 s; szansa wypuszczenia piłki 30% → 4%. Różnica między dnem najniższej ligi a finałem najważniejszego pucharu ma być **odczuwalna w pierwszej akcji meczu**.
 
+**Bramkarz a kąt strzału** `[R]`. W NSS bramkarz porusza się głównie w jednej osi („na szynach"), przez co wycofanie piłki w środek z głębi skrzydła bywa skuteczniejsze niż strzał z ostrego kąta. Zachowaj *skutek piłkarski*, nie wadę: nasz bramkarz ustawia się na dwusiecznej kąta i przy ostrym kącie zasłania niemal całe światło bramki, więc **podanie wzdłuż bramki / wycofanie do partnera ma realnie wyższą wartość niż strzał z ostrego kąta**. Słabsi bramkarze gorzej się przesuwają po dograniu w poprzek, lepsi wracają szybciej. Decyzja „strzał czy wycofanie" ma być czytelna z ustawienia bramkarza, a drużyna i trener oceniają ją w relacjach.
+
 ### 9.2. Siła własnej drużyny
 - Lepsi partnerzy lepiej wychodzą na pozycję, pewniej przyjmują, częściej wykańczają podanie (asysta) i celniej dogrywają do bohatera.
 - Lepsza drużyna = więcej okazji ofensywnych, mniej defensywnych. Słaba = odwrotnie, a wynik częściej zależy od bohatera.
@@ -152,6 +161,7 @@ Tabela startowa `[K]` (ocena formacji 10 → 95): czas reakcji bramkarza 0,42 s 
 
 ### 9.4. Zaangażowanie (work rate) `[R]`
 - Ustawiane przed meczem i zmieniane w trakcie, od niskiego do wysokiego.
+- Trzy stopnie (w NSS 1 / 2 / 3 serca) `[W]`; pokaż je własnym symbolem. Przy najwyższym stopniu i wysokiej relacji z drużyną liczba okazji dochodzi do ok. 10 na mecz `[R]`.
 - Wysokie: **najwięcej okazji**, zadowolony trener, najszybszy drenaż energii.
 - Niskie: mniej okazji, oszczędność energii; **nie psuje relacji, o ile bohater podaje, strzela i nie marnuje sytuacji**.
 - Start `[K]`: okazje na mecz 4 / 7 / 10, koszt energii 25% / 40% / 60%.
@@ -220,6 +230,28 @@ Dwa krótkoterminowe wskaźniki, które **realnie zmieniają grę na boisku** i 
 - Wyznacza: **oferty kontraktów** (zależą od SR, a **nie** od poprzedniej umowy `[W]`), zainteresowanie klubów, ceny napojów i sztabu (rosną z SR, płace gonią z opóźnieniem `[W]`), dostępność sponsorów, próg powołań.
 - Gracz widzi pasek postępu do następnej gwiazdki i listę „co cię dzieli".
 
+### 10.5. Pod-oceny stylu gry `[W]`
+Obok pięciu trenowanych umiejętności gra prowadzi **osiem pasków rosnących wyłącznie z faktycznych zagrań w meczach** (kumulatywnie, nie da się ich kupić ani wytrenować w minigrze):
+
+| Pasek | Co go podnosi |
+|---|---|
+| Krótkie podania | celne podania do ok. 15 m |
+| Długie podania | celne podania powyżej ok. 15 m, przerzuty, prostopadłe |
+| Wykończenie | gole i celne strzały z pola karnego |
+| Strzały z dystansu | gole i celne strzały spoza pola karnego |
+| Gra głową | celne główki, gole i zgrania głową |
+| Dośrodkowania | celne wrzutki z gry |
+| Stałe fragmenty | wolne, rożne, karne — **krótkie rozegranie stałego fragmentu podbija Krótkie podania, a długa wrzutka lub strzał podbija Stałe fragmenty** `[R]` |
+| Drybling | udane minięcia obrońców |
+
+- Każdy pasek ma poziomy z progami; poziom daje **małą, trwałą premię dokładnie w tym typie akcji** (większy słodki punkt przy główce, stabilniejszy celownik z dystansu itd.) `[K]` oraz osiągnięcie.
+- Paski pokazują „jakim piłkarzem jesteś" na profilu i w rekordzie kariery; wchodzą do Wyniku Sportowego.
+- Błędne zagrania nie cofają paska (inaczej niż relacje) — to zapis doświadczenia.
+- Typ zagrania jest rozpoznawany z raportu meczu (długość, miejsce, kontekst), więc `MatchReport` musi nieść te dane dla każdej akcji.
+
+### 10.6. Osobne liczniki rozgrywek `[W]`
+Gole, asysty, występy, tytuły Zawodnika Meczu i trofea liczone **osobno** dla: ligi, pucharów krajowych, rozgrywek kontynentalnych i kadry narodowej, w ujęciu meczu, sezonu i kariery. Na tych licznikach opierają się osiągnięcia, nagrody sezonu, statusy u kibiców i ranking.
+
 ---
 
 # CZĘŚĆ IV — KARIERA
@@ -285,6 +317,7 @@ Wynik, ocena, Zawodnik Meczu, statystyki, **zmiany pięciu relacji z uzasadnieni
   - **Wizja** — traf piłką w stojącą na boisku figurę/cel.
   - **Rzuty wolne** — wolny nad murem w wyznaczoną strefę bramki `[K]`.
   - Na wyższych poziomach: wiatr, ruchome cele, mniejsze bramki, większe odległości, limit czasu.
+  - **Wiatr działa także w treningu** `[W]`: od pewnego poziomu pojawia się w ćwiczeniach Siły, Techniki, Wizji i Rzutów wolnych, a limit czasu w Szybkości. Cały katalog zależności z boiska (wiatr, energia, buty, forma) obowiązuje w module treningowym tak samo jak w meczu.
 - Sesja = **3 próby**. Wynik 1–3 gwiazdki zależnie od liczby błędów; **3 błędy = brak przyrostu**. Przyrost zależy od tego, w której próbie się udało (np. dojście do progu 60 wymaga sukcesu w pierwszej próbie) `[R]`.
 - Koszt energii stały, niezależny od liczby wykorzystanych prób (ok. 40% paska na początku) `[R]`.
 - Trudność rośnie z poziomem: do połowy paska łatwo, potem minigry stają się naprawdę wymagające `[R]` — ale uczciwie: zawsze wykonalne dobrym gestem.
@@ -315,7 +348,7 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 
 - **Minigra relacyjna** — w NSS „pary" (memory) `[R]`: dobry wynik podnosi wybraną relację, kosztuje sporo energii. Zaprojektuj własną, ładną minigrę o tej samej funkcji (pamięć/refleks, 30–45 sekund), z wyborem relacji, na którą idzie nagroda.
 - **Aktywności**: wyjście z drużyną (+Drużyna, −energia, ryzyko gniewu trenera przed meczem), dodatkowy trening u trenera (+Trener, −energia), spotkanie z kibicami (+Kibice), wydarzenie sponsora (+Sponsorzy, pieniądze, −energia).
-- **Partner/partnerka**: pojawia się, gdy poziom stylu życia przekroczy próg `[R]`. Randki: drinki, weekendowy wyjazd, kwiaty — co kilka tygodni `[R]`. Zaniedbany partner krytykuje w prasie trenera i kolegów; przy relacji bliskiej zera odchodzi. Daje premię do regeneracji i morale `[K]`. W pełni opcjonalny — brak związku nie karze sportowo. Wersja męska i żeńska.
+- **Partner/partnerka**: pojawia się, gdy poziom stylu życia przekroczy próg `[R]`. Randki: drinki, weekendowy wyjazd, kwiaty — co kilka tygodni `[R]`. Zaniedbany partner krytykuje w prasie trenera i kolegów; przy relacji bliskiej zera odchodzi. Daje premię do regeneracji i morale `[K]`. W pełni opcjonalny — brak związku nie karze sportowo. Wersja męska i żeńska. W NSS związek jest w praktyce **drenem energii i pieniędzy w dylematach** (społeczność wręcz radzi go unikać) `[W]` — u nas ma kosztować czas i pieniądze, ale dawać realną korzyść (regeneracja, morale), żeby był wyborem, a nie pułapką.
 - **Wywiady = krótka minigra/wybór** `[W]`: udany daje premię do relacji, nieudany karę, „zerowy" nic nie zmienia.
 - Każda zmiana ma uzasadnienie: „−6 Drużyna: strzał z ostrego kąta przy wolnym partnerze, 67'".
 
@@ -330,6 +363,8 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
   - Porażka: **−20% Trener**, możliwe zerwanie rozmów, **nawet utrata opaski kapitana**.
   Zaprojektuj własną minigrę „pchnij szczęście" o tej samej strukturze ryzyka — nie kopię karcianą.
 - Agent podnosi wszystkie składniki procentowo (sekcja 23).
+- Start kariery to umowa typu 1-1-0 lub 2-1-0 (premia za asystę **zero**) `[W]` — dlatego pierwsza renegocjacja ma sens głównie po to, by zdobyć premię za asystę; później ryzyko rzadko się opłaca. Zachowaj ten dylemat.
+- **Mikro-premie od trenera za kamienie milowe** `[R]`: drobna wypłata co 10 goli w klubie (oraz za inne progi `[K]`: asysty, serie bez porażki).
 
 ## 18. Transfery i kluby
 
@@ -338,7 +373,7 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 - **Pułapka zbyt wczesnego awansu**: trudność w wyższych ligach rośnie szybciej niż umiejętności `[R]` — pokaż graczowi prognozę trudności.
 - Wartość rynkowa rośnie z formą, SR, tytułami Zawodnika Meczu, trofeami i sponsorami `[R]`.
 - Klub może wystawić bohatera na listę, wypożyczyć, nie przedłużyć umowy; bohater może prosić o transfer (−Kibice, −Trener) `[K]`.
-- Lojalność: lata i mecze w jednym klubie są osiągnięciami `[W]` i dają premię Kibiców.
+- **Przywiązanie klubowe** `[W]`: progi **100 / 250 / 500 meczów** w jednym klubie awansują bohatera w hierarchii kibiców (ulubieniec → ikona → legenda klubu); każdy próg daje stałą premię Kibiców, odporność tej relacji na słabsze mecze, osiągnięcie i punkty rankingu. Transfer zeruje status w starym klubie (zostaje w rekordzie kariery).
 
 ## 19. Świat rozgrywek `[W]`
 
@@ -413,6 +448,11 @@ Skutki:
 - lepszy dom = lekka premia regeneracji (bez kumulacji z liczbą domów) `[K]`,
 - osiągnięcia „kup wszystkie pojazdy / nieruchomości" `[W]`,
 - osobny Wynik Kolekcji w rankingu (sekcja 29).
+- **Naprawa zamiast zakupu** `[R]`: zużyty przedmiot można naprawić taniej niż kupić nowy.
+- **Pętla „posiadane przedmioty ↔ dylematy"** `[R]`: zdarzenia towarzyskie sprawdzają, co bohater ma. Zaproszenie od kolegów (wspólne granie, wyjazd autem, impreza w domu) da się przyjąć tylko, gdy odpowiedni przedmiot jest sprawny; jeśli jest zużyty — wybór: napraw, kup nowy albo odmów (−Drużyna). Każdy przedmiot stylu życia ma być powiązany z co najmniej jednym zdarzeniem.
+- **Ubrania i koszulki** `[W]` jako osobna kolekcja (stroje codzienne, koszulki klubów, w których grałeś, koszulki kadry) z progiem „komplet".
+- **Progi gotówki w banku** `[W]` jako osiągnięcia (np. 1 000 / 10 000 / 100 000).
+- Licznik **„100% stylu życia"**: komplet ubrań, przedmiotów, pojazdów i nieruchomości.
 Wskazówka balansu z NSS: większość stylu życia to cel na późną karierę `[R]`.
 
 ## 25. Wygląd zawodnika
@@ -472,6 +512,14 @@ NSS ma ok. 107. Zaimplementuj co najmniej tyle, z własnymi nazwami i ikonami:
 - **Umiejętności**: maksimum każdej z pięciu, maksimum wszystkich.
 - **Styl życia**: pierwszy zakup, komplet pojazdów, komplet nieruchomości, komplet sponsorów.
 - **Poziom gwiazdy**: każda gwiazdka 2–10.
+- **Epizody boiskowe** `[W]`: gol bezpośrednio z rzutu rożnego, zwycięski gol w ostatniej minucie, liczba obić słupka/poprzeczki w jednym meczu i w karierze, progi udanych dryblingów, progi podań i asyst w jednym meczu.
+- **Kapitan i wiek**: opaska w klubie lub kadrze w wieku ≤ 18 lat.
+- **Drużynowe**: sezon bez porażki, komplet zwycięstw w lidze, mistrzostwo z 3 różnymi klubami, cała kariera w jednym klubie (zero transferów).
+- **Osobno dla rozgrywek**: progi goli/asyst/występów w lidze, pucharach krajowych, rozgrywkach kontynentalnych i kadrze (sekcja 10.6).
+- **Pod-oceny**: każdy poziom każdego z ośmiu pasków stylu gry (sekcja 10.5).
+- **Przywiązanie**: 100 / 250 / 500 meczów w jednym klubie.
+- **Kolekcja**: komplet ubrań/koszulek, 100% stylu życia, progi gotówki.
+- Osiągnięć hazardowych z NSS (ruletka, blackjack, automaty, konie) **nie przenosimy**.
 
 Każde osiągnięcie daje punkty do rankingu (sportowe do Wyniku Sportowego, pozostałe do Kolekcji) i drobną nagrodę.
 
@@ -491,6 +539,7 @@ Dwa osobne wyniki:
 - nagrody indywidualne, osiągnięcia sportowe, rekordy,
 - kadra: występy, gole, turnieje,
 - szczytowy poziom umiejętności i SR,
+- pod-oceny stylu gry, statusy przywiązania klubowego, liczniki osobno dla ligi, pucharów, rozgrywek kontynentalnych i kadry,
 - mnożnik trudności; kara za udowodnioną korupcję.
 
 **Wynik Kolekcji i Stylu** — osobna tablica:
@@ -595,6 +644,10 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 - **Q. Bez reklam.** Bot bez reklam dochodzi do najwyższej ligi.
 - **R. Ranking.** Maksymalne zakupy bez osiągnięć sportowych nie dają wysokiego Wyniku Sportowego.
 - **T. Forma i morale.** Skrajne wartości dają mierzalnie inny zasięg, rozrzut i stabilność celownika; passa i kryzys uruchamiają opisane skutki.
+- **U. Pod-oceny.** Krótkie rozegranie wolnego podnosi Krótkie podania, wrzutka z wolnego — Stałe fragmenty; podanie 10 m i 25 m trafiają do różnych pasków.
+- **V. Ostry kąt.** Z tej samej pozycji przy linii końcowej wycofanie do partnera daje istotnie wyższą szansę gola niż strzał.
+- **W. Save-scumming.** Ubicie aplikacji w 89. minucie finału i ponowne uruchomienie wraca do tego samego meczu z tym samym stanem.
+- **X. Przedmiot i dylemat.** To samo zdarzenie daje inne wybory przy sprawnym, zużytym i brakującym przedmiocie.
 - **S. Brak hazardu.** W danych i kodzie nie istnieje żadna mechanika stawek.
 
 ## 38. Zasady niepodlegające dyskusji

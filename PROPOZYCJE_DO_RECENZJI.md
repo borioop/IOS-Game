@@ -42,6 +42,30 @@ Ten plik **nie jest częścią** `PROMPT_2_KARIERA.md`. Zawiera: moje propozycje
 - Wartości z wiki mogą pochodzić z różnych wersji gry (wiki podaje wersję 2.14, aktualna na Androidzie to 4.3x). Traktować jako punkt startowy balansu.
 - Dokumenty `NSS_*.md` w repo mają wszystko oznaczone jako „nierozstrzygnięte" — powstały, gdy wyszukiwanie też było zablokowane. Po akceptacji mogę je zaktualizować o powyższe ustalenia.
 
+## D. Recenzja Twojej listy „tego brakuje"
+
+**Już było w prompcie** (zostawione, miejscami doprecyzowane): zaokrąglanie premii agenta i jego poziomy, przypomnienia trenera personalnego, próg 3 błędów w treningu, drabinka negocjacji, progi relacji z trenerem i sponsorami, wzory cen napojów i gromadzenie zapasów, ukryte skutki sponsorów, nagrody indywidualne, kapitan.
+
+**Dodane teraz:**
+- osiem pod-ocen stylu gry rosnących z zagrań + reguła „krótkie vs długie rozegranie stałego fragmentu" (10.5),
+- osobne liczniki dla ligi, pucharów, rozgrywek kontynentalnych i kadry (10.6),
+- wiatr w ćwiczeniach treningowych (14),
+- trzy stopnie zaangażowania i ok. 10 okazji przy maksimum (9.4),
+- start umowy z zerową premią za asystę i mikro-premie trenera co 10 goli (17),
+- przywiązanie klubowe 100 / 250 / 500 meczów (18),
+- naprawa przedmiotów, pętla „przedmiot ↔ dylemat", kolekcja ubrań, progi gotówki, 100% stylu życia (24),
+- nowe osiągnięcia: epizody boiskowe, kapitan ≤ 18 lat, sezon bez porażki, tytuł z 3 klubami, kariera w jednym klubie (28),
+- twarda blokada save-scummingu z testem (7),
+- testy U–X.
+
+**Zmienione względem Twojej listy:**
+- *Bramkarz „na szynach"* — to wada silnika NSS, nie zaleta. Wpisałem jej piłkarski skutek (wycofanie z ostrego kąta jest lepsze niż strzał), ale z bramkarzem, który ustawia się poprawnie, bo obecny gameplay już ma lepszego bramkarza.
+- *Partnerka jako dren* — wpisane jako ostrzeżenie: u nas związek ma kosztować, ale coś dawać.
+
+**Pominięte celowo** (Twoja wcześniejsza decyzja o usunięciu kasyna i wyścigów): konsekwencje kasyna solo vs z drużyną, wpadka U18 w kasynie, osiągnięcia hazardowe, ekonomia stajni. Wzorzec „wyjście z drużyną kontra gniew trenera" jest zachowany w zwykłych wyjściach na miasto.
+
+**Zastrzeżenie:** pozycji z Twojej listy nie mogłem zweryfikować na źródłach (sieć nadal zablokowana). Część pokrywa się z tym, co znalazłem sam; pod-oceny, progi 100/250/500, premia co 10 goli i zależność przedmiot–dylemat przyjąłem na podstawie Twojej listy.
+
 ## Źródła
 
 - https://new-star-soccer.fandom.com/wiki/Skills
