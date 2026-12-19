@@ -48,7 +48,7 @@ Testy w duel.test.mjs sprawdzają pojedynki, chain.test.mjs łańcuch rozegrania
 | 1–4 | physics.test.mjs i game.test.mjs sprawdzają bramkę, strzał obok, prędkość i zmianę krzywizny |
 | 5–8 | game.test.mjs sprawdza wykończenie partnera bez odegrania, dalszego partnera, podanie na wybieg, karnego i woleja. chain.test.mjs sprawdza trzy akcje rozegrania w jednej minucie. physics.test.mjs sprawdza lot długiego podania |
 | 9–12 | Parada, słupek i poprzeczka, główka, drybling 1 na 1 i obrona 2 na 1 sterowane palcem |
-| 13–16 | Blok muru, ruch partnera, attributes.test.mjs i porównanie prędkości przy zmęczeniu |
+| 13–16 | Blok muru, ruch partnera, attributes.test.mjs i porównanie prędkości przy zmęczeniu. game.test.mjs sprawdza, że przed strzałem nikt się nie rusza, pressujący rywale biegną tylko przy naciąganiu strzałki, a bohater po przyjęciu piłki stoi |
 | 17 | smoke.cjs emuluje dotyk w Chromium: naciąg, kilka stuknięć obok piłki bez końca akcji, brak kontaktu po wyjściu piłki z kadru, gol, podanie, drybling palcem, główkę, stały fragment, obronę zakończoną komentarzem, karnego, woleja, komentarz na żywo, etap tylko z podaniem i obrót ekranu |
 | 18 | match.test.mjs rozgrywa 60 meczów przez wszystkie dwanaście typów akcji, sprawdza współrzędne, upływ minut, tę samą minutę w łańcuchu i koniec meczu w 90. minucie. Stabilność na fizycznym urządzeniu pozostaje do sprawdzenia |
 

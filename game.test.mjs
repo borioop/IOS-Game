@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {create, act, update, next} from './game.mjs'
+import {create, act, update, next, press} from './game.mjs'
 
 function play(n,kind,angle,power=.82,lift=0){
   const s=create(n)
@@ -75,19 +75,29 @@ test('At a penalty the keeper guesses blind: the same dive whatever the aim',()=
   }
   assert.ok(sides.has(-1)&&sides.has(1))
 })
-test('Before the kick players take small steps around their spot, set pieces stay still',()=>{
+test('Before the kick everyone stands still; only pressers run, while the arrow is pulled',()=>{
   const s=create(0)
-  const start=new Map(s.players.map(p=>[p,{x:p.x,y:p.y}]))
+  const spot=p=>p.x+','+p.y
+  const start=new Map(s.players.map(p=>[p,spot(p)]))
   for(let i=0;i<600;i++)update(s,1/120)
-  let moved=0
-  for(const p of s.players){
-    const d=Math.hypot(p.x-start.get(p).x,p.y-start.get(p).y)
-    assert.ok(d<2.2)
-    if(d>.2)moved++
-  }
-  assert.ok(moved>10)
-  assert.equal(s.hero.x,start.get(s.hero).x)
-  const free=create(4),wall=free.defenders.slice(0,3).map(p=>p.x)
-  for(let i=0;i<300;i++)update(free,1/120)
-  assert.deepEqual(free.defenders.slice(0,3).map(p=>p.x),wall)
+  for(const p of s.players)assert.equal(spot(p),start.get(p))
+  s.pressing=true
+  s.aiming=true
+  for(let i=0;i<60;i++){press(s,1/120);update(s,1/120)}
+  const moved=s.players.filter(p=>spot(p)!==start.get(p))
+  assert.ok(moved.length>=1&&moved.length<=2)
+  assert.ok(moved.every(p=>p.team==='away'&&p.pressing))
+  // Released without a kick: the pressers stop within a few steps.
+  s.aiming=false
+  for(let i=0;i<120;i++)update(s,1/120)
+  assert.ok(moved.every(p=>p.vx===0&&p.vy===0))
+})
+test('After receiving, the hero stops: no running on the spot while aiming',()=>{
+  const s=create(0)
+  act(s,{kind:'shot',angle:.1,power:1,lift:.22})
+  for(let i=0;i<500&&s.phase==='flight';i++)update(s,1/120)
+  assert.equal(s.phase,'aim')
+  assert.equal(Math.hypot(s.hero.vx,s.hero.vy),0)
+  for(let i=0;i<120;i++)update(s,1/120)
+  assert.ok(s.players.every(p=>p.team==='keeper'||Math.hypot(p.vx,p.vy)<.05))
 })

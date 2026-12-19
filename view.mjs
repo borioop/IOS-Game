@@ -9,6 +9,9 @@ let effects=createFx(),effectsOwner=null,cam=null,camOwner=null,lastFrame=0
 // Where each player looks (radians on the pitch: 0 = towards the far goal,
 // away from the camera; PI = towards the camera). View-only, eased per frame.
 let faces=new WeakMap()
+// How fast each player really moves, measured from his position between
+// frames: a body that does not move never shows a running stride.
+let motion=new WeakMap()
 function gradient(c, y, h, ...colors) {
   const g = c.createLinearGradient(0,y,0,y+h)
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
@@ -142,7 +145,7 @@ export function render(c,w,h,state,overlay) {
   }
   const pitch=(pts,color,width)=>path(pts.map(p=>project(...p)),color,width)
   function oval(x,y,rx,ry,col,width=0){
-    c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,tau)
+    c.beginPath();c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,tau)
     if(width){c.strokeStyle=col;c.lineWidth=width;c.stroke()}
     else{c.fillStyle=col;c.fill()}
   }
@@ -201,11 +204,25 @@ export function render(c,w,h,state,overlay) {
     }
   }
 
+  // Measured velocity, eased; a jump between highlights counts as standing.
+  function pace(p){
+    let m=motion.get(p)
+    if(!m){m={x:p.x,y:p.y,vx:0,vy:0};motion.set(p,m);return m}
+    if(dt>0){
+      const dx=p.x-m.x,dy=p.y-m.y,jump=Math.hypot(dx,dy)>2.5,k=1-Math.exp(-dt*14)
+      m.vx+=((jump?0:dx/dt)-m.vx)*k
+      m.vy+=((jump?0:dy/dt)-m.vy)*k
+      if(Math.hypot(m.vx,m.vy)<.05)m.vx=m.vy=0
+    }
+    m.x=p.x;m.y=p.y
+    return m
+  }
+
   // Players watch the ball. Running fast they look where they go, but a
   // player backing off near the ball keeps his eyes on it.
-  function facing(p){
+  function facing(p,m){
     const bx=b.x-p.x,by=b.y-p.y,bd=Math.hypot(bx,by)
-    const vx=p.vx||0,vy=p.vy||0,speed=Math.hypot(vx,vy)
+    const vx=m.vx,vy=m.vy,speed=Math.hypot(vx,vy)
     let dx=bd>.05?bx/bd:0,dy=bd>.05?by/bd:-1
     if(p===hero&&state.phase==='aim'&&bd<1.2){
       // Over the ball: shape the body towards the aim (or the goal).
@@ -241,10 +258,9 @@ export function render(c,w,h,state,overlay) {
     const skin=['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
-    const speed=Math.hypot(p.vx||0,p.vy||0)
-    // Legs follow the real speed: small steps while waiting, full strides running.
-    const moving=speed>.25||(state.phase==='run'&&state.playing)
-    const running=moving?clamp(.12+speed/4.2,0,1):0
+    const m=pace(p),speed=Math.hypot(m.vx,m.vy)
+    // Legs follow the real movement only: standing still means standing.
+    const running=clamp((speed-.2)/4,0,1)
     const stride=Math.sin(time*16+(p.number||0))*running
     const kicking=p===state.last && ['flight','out'].includes(state.phase) && ['shot','pass','dribble','volley'].includes(state.kind)
     const swing=kicking ? Math.sin(Math.PI*clamp(state.elapsed/.26,0,1)) : 0
@@ -261,11 +277,11 @@ export function render(c,w,h,state,overlay) {
     c.scale(s,s)
     c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075-hop+slide*.32)
     const side=Math.sign(p.vx||1)
-    c.rotate(slide*-1.15*side+(volley?-.42*swing:-.16*swing)+running*clamp((p.vx||0)*.021,-.17,.17))
+    c.rotate(slide*-1.15*side+(volley?-.42*swing:-.16*swing)+running*clamp(m.vx*.021,-.17,.17))
     const segment=(a,b,color,width)=>path([a,b],color,width)
     const dark='#102036'
     // Facing: cosine 1 shows the back, -1 the front, the sine turns him side-on.
-    const yaw=facing(p)
+    const yaw=facing(p,m)
     const fc=Math.cos(yaw),fs=Math.sin(yaw),ac=Math.abs(fc),as=Math.abs(fs)
     const W=.42+.58*ac
     const near=fs>=0?1:-1
@@ -317,16 +333,25 @@ export function render(c,w,h,state,overlay) {
       c.restore()
     }
     if(profile)arm(near)
-    const turn=fs*.03
-    oval(turn,shoulder-.25,.214,.241,skin)
+    // The head is a ball: hair covers the half turned away from the camera,
+    // the face shows on the half turned towards it.
+    const turn=fs*.03,hy=shoulder-.25
     const hair=p.number%5===0?'#87421d':'#1f1923'
-    const tb=(fc+1)/2
-    oval(-fs*.06,shoulder-(.39-.1*tb),.225,.132+.072*tb,hair)
-    if(as>.3)oval(-fs*.1,shoulder-.28,.15*as,.19,hair)
-    oval(-.05-fs*.05,shoulder-.444,.15,.076,hair)
-    if(fc<.35){
-      if(as>.72)oval(fs*.13,shoulder-.207,.023,.023,dark)
-      else for(const eye of [-1,1])oval(eye*.086*(1-.55*as)+fs*.07,shoulder-.207,.023,.023,dark)
+    oval(turn,hy,.214,.241,skin)
+    c.save()
+    c.beginPath();c.ellipse(turn,hy,.214,.241,0,0,tau);c.clip()
+    const back=clamp((fc+1)/2,0,1)
+    // Hug the back edge of the head, so a turned head never shows a strand
+    // of hair across the face.
+    const hr=.226*back
+    if(back>.2)oval(turn-fs*(.226-hr),shoulder-.3,hr,.205,hair)
+    oval(turn,shoulder-.405,.24,.115,hair)
+    c.restore()
+    oval(turn-.05-fs*.05,shoulder-.444,.15,.076,hair)
+    // Eyes sit either side of where he looks; only those facing the camera show.
+    for(const eye of [-.42,.42]){
+      const a=yaw+eye
+      if(Math.cos(a)<-.05)oval(turn+.2*Math.sin(a),shoulder-.207,.024,.026,dark)
     }
     // The marker would cover a ball held above the head for a header.
     if(active && !cheer && !(state.phase==='aim'&&b.z>1)) {

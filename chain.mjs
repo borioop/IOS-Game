@@ -19,6 +19,16 @@ function chase(p,x,y,speed,acceleration,dt){
   p.x=clamp(p.x+dt*p.vx,-33.95,33.95)
   p.y=clamp(p.y+dt*p.vy,.2,104.8)
 }
+// Stop within a few steps instead of freezing mid-stride.
+function brake(p,dt){
+  const k=Math.exp(-dt*6)
+  p.vx*=k
+  p.vy*=k
+  if(Math.abs(p.vx)<.02)p.vx=0
+  if(Math.abs(p.vy)<.02)p.vy=0
+  p.x=clamp(p.x+dt*p.vx,-33.95,33.95)
+  p.y=clamp(p.y+dt*p.vy,.2,104.8)
+}
 function intercept(p,b,horizon){
   const t=clamp(((p.x-b.x)*b.vx+(p.y-b.y)*b.vy)/(.01+b.vx*b.vx+b.vy*b.vy),0,horizon)
   return {x:b.x+b.vx*t,y:b.y+b.vy*t}
@@ -69,12 +79,13 @@ function stop(s,message){
   s.events.push({minute:s.minute,result:message})
 }
 
-// Simulates a pass-only stage. Players either attack the ball or keep shape.
+// Simulates a pass-only stage. Only players the ball concerns move: the
+// receiver, rivals who can cut the pass or are close to the ball. The rest
+// stop and watch.
 export function advanceChain(s,dt){
   const {hero:h,ball:b}=s
   const flying=Math.hypot(b.vx,b.vy)>.5
-  // The passer drifts forward to support.
-  chase(h,h.x*.9,h.y-4,4.2,10,dt)
+  brake(h,dt)
   let receiver=null,best=Infinity
   for(const p of s.mates){
     const point=intercept(p,b,1.9)
@@ -85,20 +96,13 @@ export function advanceChain(s,dt){
     if(p===receiver){
       const point=intercept(p,b,1.9)
       chase(p,point.x,point.y,7.6,17,dt)
-    }else{
-      // Support: move to where the shape will be once the ball arrives.
-      const home=slot('home',p.number,{x:b.x+b.vx*.5,y:b.y+b.vy*.5})||p
-      chase(p,home.x,home.y,clamp(.4+gap(home,p)*.75,0,4.6),7,dt)
-    }
+    }else brake(p,dt)
   }
   for(const p of s.defenders){
     const cut=intercept(p,b,.7)
-    if(flying&&gap(p,cut)<4.6)chase(p,cut.x,cut.y,6.4,13,dt)
-    else if(gap(p,b)<9)chase(p,b.x,b.y,4.4,10,dt)
-    else{
-      const home=slot('away',p.number,{x:b.x+b.vx*.5,y:b.y+b.vy*.5})||p
-      chase(p,home.x,home.y,clamp(.4+gap(home,p)*.75,0,5),7,dt)
-    }
+    if(flying&&gap(p,cut)<3.6)chase(p,cut.x,cut.y,6.4,13,dt)
+    else if(gap(p,b)<7)chase(p,b.x,b.y,4.4,10,dt)
+    else brake(p,dt)
   }
   const event=stepBall(b,dt,s.wind)
   if(event==='miss'){

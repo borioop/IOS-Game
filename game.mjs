@@ -189,10 +189,9 @@ function predict(p,b,horizon){
   return {x:b.x+b.vx*t,y:b.y+b.vy*t}
 }
 
-// Off-the-ball play. A player who can reach the ball's path in time goes for
-// it, whichever way that is. Everyone else adjusts to where the ball is going
-// at a pace that grows with the distance to his place: a few steps in any
-// direction, not a team-wide sprint towards one goal.
+// Off-the-ball play. Nobody runs on his own: a player moves only when the
+// ball comes his way and he can reach its path in time, or, for a rival close
+// to the ball, to close it down. Everyone else stops and watches.
 function shape(s,p,dt){
   const b=s.ball,speed=Math.hypot(b.vx,b.vy)
   if(b.z<2.2 && speed>2){
@@ -201,35 +200,36 @@ function shape(s,p,dt){
     const ballTime=Math.hypot(point.x-b.x,point.y-b.y)/speed
     if(reach<7 && reach/6.6+.18<ballTime+.3){run(p,point.x,point.y,6.6,14,dt);return}
   }
-  const ahead={x:b.x+b.vx*.5,y:b.y+b.vy*.5}
-  const home=p.gk?anchor(s,p):slot(p.team,p.number,ahead)||anchor(s,p)
-  const gap=dist(home,p)
-  run(p,home.x,home.y,clamp(.4+gap*.75,0,p.team==='home'?4.8:5.2),7,dt)
+  if(p.team==='away' && !p.gk && dist(p,b)<6 && b.z<1.5 && speed<14){
+    run(p,b.x,b.y,3.4,8,dt)
+    return
+  }
+  brake(p,dt)
 }
 
-// Before the kick nobody stands frozen: small steps around a spot, in every
-// direction. Set pieces stay still (walls, players outside the box).
-function idle(s,dt){
-  if(s.restart||s.phase!=='aim')return
+// Stop within a few steps instead of freezing mid-stride.
+function brake(p,dt,rate=6){
+  const k=Math.exp(-dt*rate)
+  p.vx*=k
+  p.vy*=k
+  if(Math.abs(p.vx)<.02)p.vx=0
+  if(Math.abs(p.vy)<.02)p.vy=0
+  p.x=clamp(p.x+p.vx*dt,-33.95,33.95)
+  p.y=clamp(p.y+p.vy*dt,.2,104.8)
+}
+
+// Before the kick everyone stands and watches. Only the pressing rivals run,
+// and only while the arrow is being pulled.
+function hold(s,dt){
   for(const p of s.players){
-    if(p===s.hero||p.team==='keeper'||p.gk||p.pressing)continue
-    p.post??={x:p.x,y:p.y}
-    const n=p.number+(p.team==='home'?0:20)
-    const t=s.time
-    run(p,p.post.x+Math.sin(t*.55+n*1.9)*1.3,p.post.y+Math.cos(t*.42+n*2.7)*.9,1.15,3,dt)
+    if(p.team==='keeper'||(s.aiming&&p.pressing))continue
+    if(p.vx||p.vy)brake(p,dt,9)
   }
 }
 
 // After the whistle players slow down instead of freezing mid-stride.
 function settle(s,dt){
-  const k=Math.exp(-dt*3.2)
-  for(const p of s.players){
-    if(p.team==='keeper')continue
-    p.vx*=k
-    p.vy*=k
-    p.x=clamp(p.x+p.vx*dt,-33.95,33.95)
-    p.y=clamp(p.y+p.vy*dt,.2,104.8)
-  }
+  for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,3.2)
 }
 
 function move(s,dt){
@@ -238,18 +238,16 @@ function move(s,dt){
   h.jump=Math.max(0,h.jump-dt)
   const aim=s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
   if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
-  else if(k==='pass'&&s.last===h)run(h,h.x*.8,Math.max(1,h.y-3),stats.speed,stats.acceleration,dt)
+  // No return pass is coming: after his own pass the hero stops and watches.
+  else if(k==='pass'&&s.last===h)brake(h,dt)
   else if(s.penalty&&s.last===h&&s.elapsed<.5)run(h,h.x,h.y-1,2,6,dt)
   else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*.06,-2.5,2.5),101.8,2,6,dt)
-  const attempt=['shot','header','volley','rebound'].includes(k)
   for(const p of s.mates){
     if(p.extra){shape(s,p,dt);continue}
     const target=predict(p,b,k==='pass'?2:1.25)
     if(dist(target,p)<(k==='pass'?8:5) && p!==s.last && k!=='dribble')
       run(p,target.x,target.y,7.6,15,dt)
-    // After a strike the nearest attackers follow in for a rebound.
-    else if(attempt&&dist(p,b)<24)run(p,p.x*.9,Math.max(6,p.y-1.6),3.6,9,dt)
     else shape(s,p,dt)
   }
   for(const [i,p] of s.defenders.entries()){
@@ -262,13 +260,12 @@ function move(s,dt){
     const target=predict(p,b,k==='dribble' ? .2 : .75)
     if(k==='incoming' && p===s.last)continue
     if(s.penalty&&t<.25)continue
-    if(dist(target,p)<5 || k==='dribble' && i===0 || k==='rebound')
+    // Don't run onto a ball the hero is about to take: stop short of it.
+    // A parry surprises them: they react a moment later than the hero.
+    const beaten=dist(p,b)<1.8 && dist(h,b)<dist(p,b)-.2
+    if(!beaten && (dist(target,p)<5 || k==='dribble' && i===0 || k==='rebound'&&dist(p,b)<11&&s.cooldown<.35))
       run(p,target.x,target.y,6.6,14,dt)
-    else {
-      // Goal-side of his man, a step towards the goal and the ball.
-      const mark=i?s.mates[(i-1)%2]||h:h
-      run(p,mark.x*.82+(b.x-mark.x)*.12,mark.y*.86-.6,4.8,10,dt)
-    }
+    else shape(s,p,dt)
   }
   if(s.cooldown>0 || g.side)return stats
   if(s.penalty && s.penaltyGuess && !s.penaltyDone){
@@ -353,7 +350,7 @@ function step(s,dt){
     updateDuel(s,dt)
     return
   }
-  if(s.phase==='aim')idle(s,dt)
+  if(s.phase==='aim')hold(s,dt)
   if(s.phase!=='flight')return
   const {ball:b,hero:h,keeper:g}=s
   s.elapsed+=dt
@@ -421,7 +418,7 @@ function step(s,dt){
     if(p===s.last && s.elapsed<.35)continue
     if(p===s.blocker && s.time-s.blockTime<.28)continue
     if(dist(p,b)<(speed>18?.44:.68) && b.z<1.84+p.jump){
-      if(speed>12 && s.kind!=='rebound' && (s.kind!=='pass'||speed>19)){
+      if(speed>12 && (s.kind!=='pass'||speed>19)){
         fx(s,'block',b,{power:Math.min(1,speed/26)})
         b.vx=.28*b.vx+(b.x<p.x?-1.4:1.4)
         b.vy=Math.abs(b.vy)*.42+1.5
@@ -447,6 +444,7 @@ function step(s,dt){
     b.z=h.jump?1.95:.11
     s.received={spin:b.spin,vx:b.vx,vy:b.vy,vz:b.vz}
     b.vx=b.vy=b.vz=0
+    h.vx=h.vy=0
     s.message=s.rebound?'Dobitka!':s.kind==='incoming'?'Przechwyt!':'Kolejna akcja'
     s.kind=h.jump?'header':'shot'
     s.focus=0
