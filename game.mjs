@@ -131,6 +131,7 @@ function launch(s,p,input,skill){
 
 // At a penalty the keeper guesses blind: he picks a side and a height before
 // the kick, whatever the taker does, and throws himself all the way there.
+// Now and then he gambles on the middle and stays on his feet.
 function penaltyGuess(s){
   let seed=((s.seed??7)^Math.imul(s.minute||1,0x27d4eb2f)^Math.floor((s.time||0)*977))>>>0
   const random=()=>{
@@ -139,7 +140,10 @@ function penaltyGuess(s){
     x=Math.imul(x^(x>>>13),0xc2b2ae35)
     return ((x^(x>>>16))>>>0)/4294967296
   }
-  const side=random()<.5?-1:1
+  // About one penalty in six he stays in the middle, so a shot straight
+  // down the centre is a gamble too.
+  const roll=random()
+  const side=roll<.16?0:roll<.58?-1:1
   s.penaltyGuess={side,height:.45+random()*1.15,at:s.time}
 }
 
@@ -273,7 +277,7 @@ function move(s,dt){
       s.penaltyDone=true
       // A full-stretch dive: he pushes off and flies towards the post.
       const {side,height}=s.penaltyGuess
-      Object.assign(g,{side,age:0,height,spring:5.4,vx:0,vy:0})
+      if(side)Object.assign(g,{side,age:0,height,spring:5.4,vx:0,vy:0})
     }
     return stats
   }

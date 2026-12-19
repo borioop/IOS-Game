@@ -19,7 +19,7 @@ Spalony jest oceniany przy zagraniu, a gwizdek następuje przy kontakcie odbiorc
 ## Poprawki z audytu
 
 - Pressing: w każdym ustawieniu z katalogu prędkość doskoku jest ograniczona odległością startową (`fairPress` w `scenarios.mjs`), więc najbliższy rywal potrzebuje co najmniej 1,6 s naciągania strzałki, żeby odebrać piłkę. Wcześniej przy ciasnym kryciu wystarczało 0,4 s.
-- Rzut karny: bramkarz zawsze wybiera w ciemno lewą albo prawą stronę i wysokość, odbija się i leci około 2,4 m w bok (pod słupek). Nie reaguje na sam strzał, ale dobitkę po paradzie broni już normalnie.
+- Rzut karny: bramkarz wybiera w ciemno lewą albo prawą stronę i wysokość, odbija się i leci około 2,4 m w bok (pod słupek). Mniej więcej raz na sześć karnych zostaje na środku. Nie reaguje na sam strzał, ale dobitkę po paradzie broni już normalnie.
 - Zamach przy strzale liczony jest od chwili kopnięcia (`kickTime`), więc gol go nie powtarza. Zegar akcji biegnie także po gwizdku, dzięki czemu radość po golu jest animowana.
 - Główka: ekran kontaktu jest wolniejszy (najmocniejsza główka trwa co najmniej 0,66 s zamiast 0,46 s).
 - Rysowanie zawodnika: noga przy strzale, woleju i wślizgu ma kolano liczone tak, by udo i podudzie zachowały długość; spodenki idą za udem; ręce z boku nie zachodzą na koszulkę, a przy strzale rozkładają się dla równowagi. Uderza noga po stronie, w którą zawodnik jest zwrócony.

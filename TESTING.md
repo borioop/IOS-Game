@@ -1,6 +1,6 @@
 # ONE TOUCH • uruchamianie i testy
 
-W katalogu IOS-Game użyj Node 24 i Pythona 3. Gra nie ma zależności wykonawczych poza przeglądarką. Polecenie budowania tworzy samodzielny plik one-touch.html. Serwer udostępnia też wersję modułową pod ścieżką główną.
+W katalogu IOS-Game użyj Node 24 i Pythona 3. Gra nie ma zależności wykonawczych poza przeglądarką. Polecenie budowania tworzy samodzielny plik one-touch.html (jest też w repozytorium, gotowy do otwarcia; po zmianach w kodzie zbuduj go ponownie przed commitem). Serwer udostępnia też wersję modułową pod ścieżką główną.
 
 ```sh
 node --test
@@ -41,7 +41,7 @@ Kierunek na partnera oznacza podanie, na bramkę strzał. Przy dośrodkowaniu g�
 
 Drybling to zawsze 1 na 1. Obrona to jedyna sytuacja z dwoma rywalami: 2 na 1. Na ekranie pojedynku zawodnik idzie tam, gdzie przesuwasz palec, płynnie w każdą stronę, także do tyłu. Nic nie biegnie samo do przodu. Akcja przechodzi dalej dopiero, gdy zawodnik przekroczy świecącą linię mety albo straci lub odbierze piłkę. W ataku zwód w jedną stronę i ostre ścięcie w drugą mija obrońcę. Bieg prosto na niego kończy się wślizgiem. W obronie rywal z piłką podaje, gdy się zbliżysz, chyba że stoisz w linii podania. Zamknij linię, a po podaniu atakuj piłkę. Jeśli rywale przejdą za linię, ich wykończenie (gol, parada lub pudło) jest już tylko w komentarzu.
 
-Na wolnym, rożnym i karnym piłka stoi aż do dotyku. Przy karnym pole karne jest puste, a bramkarz zawsze rzuca się w ciemno w lewo albo w prawo i leci aż pod słupek. Po jego paradzie możliwa jest dobitka. Przy rożnym wyceluj w partnera po lewej stronie pola karnego i naciągnij prawie do końca. Dotknij około jednej czwartej promienia poniżej środka. W otwartej grze większa moc skraca czas na trafienie piłki.
+Na wolnym, rożnym i karnym piłka stoi aż do dotyku. Przy karnym pole karne jest puste, a bramkarz rzuca się w ciemno w lewo albo w prawo i leci aż pod słupek, a mniej więcej raz na sześć karnych zostaje na środku. Po jego paradzie możliwa jest dobitka. Przy rożnym wyceluj w partnera po lewej stronie pola karnego i naciągnij prawie do końca. Dotknij około jednej czwartej promienia poniżej środka. W otwartej grze większa moc skraca czas na trafienie piłki.
 
 Testy w duel.test.mjs sprawdzają pojedynki, chain.test.mjs łańcuch rozegrania, squad.test.mjs przenikanie się drużyn i szukanie luk, a moments.test.mjs stałe fragmenty, komentarz po przegranej obronie, kontakt z rękawicami, bramki po odbiciu i odpowiedź siatki.
 

@@ -102,8 +102,9 @@ test('After receiving, the hero stops: no running on the spot while aiming',()=>
   assert.ok(s.players.every(p=>p.team==='keeper'||Math.hypot(p.vx,p.vy)<.05))
 })
 
-test('At a penalty the keeper always throws himself to one side and flies there',()=>{
-  for(let seed=0;seed<40;seed++){
+test('At a penalty the keeper flies to a side, or now and then stays in the middle',()=>{
+  let stays=0
+  for(let seed=0;seed<200;seed++){
     const s=create(8)
     s.seed=seed
     act(s,{kind:'shot',angle:0,power:.6,lift:.1})
@@ -112,11 +113,18 @@ test('At a penalty the keeper always throws himself to one side and flies there'
       update(s,1/120)
       far=Math.max(far,s.keeper.x*s.penaltyGuess.side)
     }
-    assert.notEqual(s.penaltyGuess.side,0)
+    if(!s.penaltyGuess.side){
+      // Staying put: he does not drift, and a shot at him does not go in.
+      stays++
+      assert.ok(Math.abs(s.keeper.x)<.3)
+      assert.equal(s.finish,undefined)
+      continue
+    }
     // He leaves the middle of the goal: more than two metres towards the post.
     assert.ok(far>2,'seed '+seed+': '+far)
     assert.ok(Math.abs(s.keeper.x)<=3.2)
   }
+  assert.ok(stays>=12&&stays<=60,'stays: '+stays)
 })
 test('One swing per kick: a goal does not restart it and the clock runs on after the whistle',()=>{
   const s=create(0)
