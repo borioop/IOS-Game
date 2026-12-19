@@ -65,8 +65,11 @@ test('The final stage allows a shot, an intercepted pass ends the chain',()=>{
   assert.ok(!last.passOnly)
   assert.ok(act(last,{kind:'shot',angle:0,power:1}))
   assert.notEqual(last.kind,'pass')
-  const [lost]=chains('chainDeep',1)
-  assert.ok(act(lost,{kind:'pass',angle:Math.PI*.5,power:.2}))
+  // A soft pass straight at a rival stepping out is cut out.
+  const [lost]=chains('chainDeep',1),b=lost.ball,rival=lost.defenders[0]
+  Object.assign(rival,{x:b.x+1.5,y:b.y-4.5,vx:0,vy:0})
+  assert.ok(act(lost,{kind:'pass',angle:Math.atan2(rival.x-b.x,b.y-rival.y),power:.3}))
   run(lost)
   assert.equal(lost.chainNext,undefined)
+  assert.equal(lost.message,'Przechwyt rywali')
 })

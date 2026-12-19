@@ -1,19 +1,20 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {generate,advanceMatch} from './match.mjs'
+import {generate,advanceMatch,TYPES} from './match.mjs'
 import {create,act,update,press,offsideAtKick,intent} from './game.mjs'
 
-test('1200 scheduled highlights are reproducible, finite and playable',()=>{
-  const setups=new Set(),modes=new Set()
+test('1200 scheduled highlights are random per match, reproducible, finite and playable',()=>{
+  const setups=new Set(),modes=new Set(),orders=new Set()
   for(let seed=0;seed<100;seed++){
     let s=generate(seed)
     const order=[]
     for(let index=0;index<12;index++){
       assert.equal(s.index,index)
-      assert.equal(s.type,generate(seed,index).type)
+      assert.equal(s.setup,generate(seed,index).setup)
+      if(order.length)assert.notEqual(s.type,order.at(-1),'never the same kind twice in a row')
       order.push(s.type)
       modes.add(s.type)
-      setups.add(JSON.stringify([s.players.map(p=>[p.x.toFixed(2),p.y.toFixed(2)])]))
+      setups.add(s.setup)
       s.playing=true
       s.lane=seed%2?2.45:-2.45
       s.requestPass=s.pair
@@ -31,10 +32,15 @@ test('1200 scheduled highlights are reproducible, finite and playable',()=>{
       assert.ok(s.players.every(p=>Number.isFinite(p.x+p.y)))
       if(!s.final)s=advanceMatch(s)
     }
-    assert.equal(new Set(order).size,12)
+    assert.ok(new Set(order).size>=6,'a match mixes kinds')
+    assert.equal(new Set(setups).size,setups.size)
+    assert.ok(order.filter(t=>TYPES[t]==='penalty').length<=1)
+    orders.add(order.join())
   }
-  assert.equal(modes.size,12)
-  assert.ok(setups.size>=1000)
+  assert.equal(modes.size,TYPES.length)
+  assert.ok(orders.size>=99,'matches differ')
+  // Small kinds (duels, chains, penalties) may come back in another match.
+  assert.ok(setups.size>=900,'setups rarely repeat: '+setups.size)
 })
 test('Offside is judged at release, with exceptions for corner and own half',()=>{
   const s=create(0),p=s.mates[0]

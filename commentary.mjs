@@ -91,6 +91,11 @@ export function chainLines(s,n){
   return [line(s.minute,text,n.score,'you')]
 }
 
+// What the next highlight is, said just before it starts.
+export function setupLines(s,score){
+  return s.intro?[line(s.minute,s.intro,score,'info')]:[]
+}
+
 export function introLines(minute,score,random){
   return [line(0,'Sędzia rozpoczyna mecz.',score),...simulate(random,0,minute,score)]
 }

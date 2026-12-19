@@ -33,19 +33,22 @@ function random(seed){
 
 export function setupDuel(s){
   const {hero:h,defenders:[a,b],defending}=s
-  const side=s.seed&1?1:-1
-  const variation=((s.seed>>>1)%7)/6
+  // A catalogue setup can fix the start; otherwise the seed picks it.
+  const preset=s.duelPreset
+  const side=preset?.side??(s.seed&1?1:-1)
+  const variation=preset?.variation??((s.seed>>>1)%7)/6
+  const shift=preset?.shift??0
   Object.assign(s,{duelPlayers:defending?[h,a,b]:[h,a],elapsed:0,duelSide:side,variation,
     carrier:defending?a:h,duelPass:null,held:0,passes:0,lunge:null,
     kind:defending?'tackle':'dribble',phase:'run',line:defending?LINE.defend:LINE.attack,
     memory:[],touch:0})
-  place(h,0,defending?17.4:19.6)
+  place(h,defending?0:shift,defending?17.4:19.6)
   s.target={x:h.x,y:h.y}
   if(defending){
-    place(a,side*(1.2+.5*variation),11.2)
-    place(b,-side*(2.5+.4*variation),10.6)
+    place(a,shift+side*(1.2+.5*variation),11.2)
+    place(b,shift-side*(2.5+.4*variation),10.6)
   }else{
-    place(a,side*(.25+.5*variation),14.6)
+    place(a,shift+side*(.25+.5*variation),14.6)
   }
   place(s.ball,s.carrier.x,s.carrier.y+(defending?.5:-.5))
   s.ball.z=.11

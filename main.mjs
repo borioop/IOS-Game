@@ -1,4 +1,4 @@
-import {generate,proceed,fullTime} from './match.mjs'
+import {generate,proceed,fullTime,seedFor} from './match.mjs'
 import {create, press, act, update, next, intent} from './game.mjs'
 import {render,duelScale} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
@@ -29,8 +29,15 @@ function start(s){
 $('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
 const training=params.has('fixtures')
-let seeded=params.has('seed')
-const newMatch=()=>generate(seeded&&!(seeded=false)?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0])
+// ?seed=N replays a match; ?kind=header (shot, volley, free, penalty…) opens
+// the first match with that kind of highlight. Later matches are random.
+let seeded=params.has('seed'),wanted=params.get('kind')
+function newMatch(){
+  const kind=wanted
+  wanted=null
+  const seed=kind?seedFor(kind):seeded&&!(seeded=false)?Number(params.get('seed'))>>>0:undefined
+  return generate(seed??crypto.getRandomValues(new Uint32Array(1))[0])
+}
 
 // Commentary feed between highlights. Lines appear one by one; a tap shows
 // them all. The next highlight starts from the button or after a pause.

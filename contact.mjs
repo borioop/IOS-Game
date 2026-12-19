@@ -42,7 +42,8 @@ export function approach(s,kind,power=.65){
     vz:heading?1.72+random()*.36:s.rebound?1.9+random()*.6:.65+random()*1.25,
     spin:incoming?.spin??((random()<.5?-1:1)*(.38+.62*random()))}
   // Incoming ground pass, loose bouncing ball or a dropping cross.
-  const variant=s.seed%5
+  // A setup can fix it: 0 ground pass, 1 bouncing ball, 2 dropping ball.
+  const variant=s.delivery===2?2+(s.seed&1):s.delivery??s.seed%5
   if(volley){
     // A dropping clearance at hip height: it crosses without touching the grass.
     b.z=.78+random()*.2

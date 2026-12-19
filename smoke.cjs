@@ -159,7 +159,7 @@ const assert=require('node:assert/strict')
 
  // 10. A real match opens with live commentary. Build-up stages only pass,
  // even when the arrow points at the goal.
- await page.goto(url+'?seed=0&debug')
+ await page.goto(url+'?kind=chainDeep&debug')
  await page.waitForSelector('#feed:not([hidden]) li')
  assert.match(await page.innerText('#feed'),/Komentarz na żywo/i)
  await page.screenshot({path:'/tmp/feed.png'})

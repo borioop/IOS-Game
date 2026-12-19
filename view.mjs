@@ -123,13 +123,16 @@ export function render(c,w,h,state,overlay) {
     const k=ratio*zoomTarget*(1-tiltTarget*(b.y-offsetTarget))/span
     depthTarget=1/(k+tiltTarget)
   }
-  const wideTarget=pass?0:clamp((-b.x-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
+  // Near a corner flag (either side) the camera widens towards the goal.
+  // Signed: negative on the left, positive on the right.
+  const wideTarget=pass?0:Math.sign(b.x)*clamp((Math.abs(b.x)-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
   const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=follow({
     offset:offsetTarget,depth:depthTarget,zoom:zoomTarget,look:clamp(b.x,-26,26),wide:wideTarget,focus:focusTarget,tilt:tiltTarget},dt)
   const magnify=y=>1/(1-clamp(y-offset,-90,.576/tilt)*tilt)
-  const zoom=(1-wide)*baseZoom+wide*Math.min(w/49,span/14)
+  const spread=Math.abs(wide)
+  const zoom=(1-spread)*baseZoom+spread*Math.min(w/49,span/14)
   const safe=(w*.5-18)/(magnify(b.y)*zoom)
-  const pan=-14*wide+(1-wide)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
+  const pan=14*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
