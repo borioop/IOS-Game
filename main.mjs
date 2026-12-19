@@ -4,19 +4,11 @@ import {render,duelScale} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
-import {shared} from './sound.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
 let state,after,checkpoint,project,drag,contact,feed=null
 let last=performance.now(),elapsed=0
-const sound=shared()
-let heardPhase,skipKick=false,crowdLevel=-1
-sound.scene('match')
-addEventListener('click',e=>{if(e.target.closest?.('button'))sound.play('click')})
-const mute=$('#mute')
-mute.textContent=sound.on?'🔊':'🔇'
-mute.onclick=()=>{mute.textContent=sound.toggle()?'🔊':'🔇'}
 function resize(){
   const ratio=Math.min(2,devicePixelRatio)
   canvas.width=innerWidth*ratio
@@ -33,109 +25,10 @@ function start(s){
   checkpoint=structuredClone(s)
   drag=contact=null
   document.body.classList.remove('contact')
-  heardPhase=s.phase
-  skipKick=false
-  if(s.restart&&s.phase==='aim')sound.play('whistle',.45)
 }
 $('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
-const career=window.otCareer
-const exercise=career?.exercise
-const practicing=Number.isInteger(exercise)
-let attempts=0,passed=0
-function practiceAction(){
-  const kind=['dribble','shot','volley','chainMid','free'][exercise]
-  const seed=seedFor(kind,(career.seed+Math.imul(attempts,2654435761))>>>0)
-  const s=generate(seed)
-  s.feed=[]
-  begin(s)
-}
-function practiceSuccess(s){
-  if(exercise===0)return s.beat
-  if(exercise===3)return s.chainNext
-  return s.finish&&s.last===s.hero&&!s.assist
-}
-const report=career&&{
-  seed:career.seed,goals:0,assists:0,success:0,attempts:0,passes:0,completedPasses:0,
-  shots:0,onTarget:0,duels:0,wonDuels:0,tackles:0,energyUsed:0,drinkUsed:false,
-  workRate:career.workRate||'medium',actions:[],points:0,timeline:[],minutes:90-(career.entry||0),lastMinute:career.entry||0
-}
-const storageKey=career&&'ot.match.'+career.seed
-// Preserve player identity in the state graph, including references in duel and chain data.
-function persist(s,stage){
-  if(!career||practicing)return
-  try{
-    const players=s.players
-    const snapshot=JSON.stringify({...s,players:undefined},(_,v)=>{
-      const index=typeof v==='object'?players.indexOf(v):-1
-      return index<0?v:{playerRef:index}
-    })
-    ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
-  }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
-}
-function restore(){
-  if(!career)return false
-  try{
-    const saved=JSON.parse((window.szatniaStorage||localStorage).getItem(storageKey))
-    if(!saved||saved.report.seed!==career.seed)return false
-    const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
-    s.players=saved.players
-    Object.assign(report,saved.report)
-    if(saved.stage==='half')halfTime(s)
-    else if(saved.stage==='final')result(s)
-    else start(s)
-    return true
-  }catch{return false}
-}
-function record(s){
-  const events=s.events
-  const won=s.beat||events.some(e=>e.kind==='tackle'&&e.number===s.hero.number)
-  const log=(kind,ok,points,details={})=>{
-    report.attempts++
-    if(ok)report.success++
-    report.points+=points
-    report.actions.push({id:report.attempts,minute:s.minute,kind,ok,points,message:s.message,...details})
-  }
-  if(s.initialDuel){
-    report.duels++
-    if(won)report.wonDuels++
-    if(won&&s.initialDuel==='tackle')report.tackles++
-    log(s.initialDuel,!!won,won?2:-1)
-  }
-  const kicks=events.filter(e=>e.contact&&e.number===s.hero.number)
-  for(const [index,e] of kicks.entries()){
-    const i=events.indexOf(e)
-    const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
-    const pass=e.kind==='pass'
-    const goal=s.finish&&s.last===s.hero&&e===kicks.at(-1)
-    const ok=pass?!!(s.receiver||s.chainNext||s.assist||following.some(v=>v.number!=null&&v.number!==s.hero.number)):
-      !!(goal||following.some(v=>['catch','save'].includes(v.kind)))
-    if(pass){
-      report.passes++
-      if(ok)report.completedPasses++
-    }else{
-      report.shots++
-      if(ok)report.onTarget++
-      if(goal)report.goals++
-    }
-    const start=e.origin||checkpoint.ball
-    const target=pass?(s.receiver||e.destination||s.ball):{x:0,y:0}
-    const distance=Math.round(Math.hypot(start.x-target.x,start.y-target.y))
-    log(e.kind,ok,goal?5:ok?1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact})
-  }
-  if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
-  if(s.assist){report.assists++;report.points+=3}
-  const rate={low:.65,medium:1,high:1.45}[report.workRate]||1
-  report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
-  report.lastMinute=s.minute
-}
-function fatigue(){
-  return Math.min(.95,Math.max(0,career.fatigue+report.energyUsed/100-(report.drinkUsed?.2:0)))
-}
-if(career){
-  for(const id of ['menu','pick','reset','mute'])$('#'+id).hidden=true
-}
-const training=!career&&params.has('fixtures')
+const training=params.has('fixtures')
 // ?seed=N replays a match; ?kind=header (shot, volley, free, penalty…) opens
 // the first match with that kind of highlight. Later matches are random.
 let seeded=params.has('seed'),wanted=params.get('kind')
@@ -159,9 +52,8 @@ function showFeed(lines,then,{label='Twoja akcja →',auto=true,quick=false}={})
   document.body.classList.add('feeding')
   if(!feed.lines.length)finishFeed()
 }
-function revealLine(timed){
+function revealLine(){
   const l=feed.lines[feed.shown++]
-  if(timed)sound.play(l.tone==='goal'?'feedGoal':l.tone==='against'?'feedAgainst':'line')
   const li=document.createElement('li')
   li.className=l.tone
   const minute=document.createElement('span')
@@ -177,7 +69,7 @@ function stepFeed(dt){
   const gap=feed.quick?.55:.8
   while(feed.shown<feed.lines.length&&feed.timer>=gap){
     feed.timer-=gap
-    revealLine(true)
+    revealLine()
   }
   if(feed.shown>=feed.lines.length){
     feedGo.hidden=false
@@ -202,68 +94,7 @@ feedGo.onclick=()=>{
   while(feed.shown<feed.lines.length)revealLine()
   finishFeed()
 }
-function halfTime(s){
-  persist(s,'half')
-  sound.play('whistleHalf')
-  const panel=document.createElement('section')
-  panel.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:6px'
-  const choices=[]
-  function refresh(){
-    for(const [button,key] of choices)button.style.background=report.workRate===key?'#17865d':'#091923'
-    feedClock.textContent='45′ · Energia '+Math.round(100*(1-fatigue()))+'%'
-  }
-  for(const [key,text] of [['low','Niskie'],['medium','Średnie'],['high','Wysokie']]){
-    const button=document.createElement('button')
-    button.textContent=text
-    button.onclick=()=>{report.workRate=key;refresh()}
-    choices.push([button,key])
-    panel.append(button)
-  }
-  if(career.inventory?.drinks>0){
-    const drink=document.createElement('button')
-    drink.textContent='Napój +20'
-    drink.onclick=()=>{report.drinkUsed=true;drink.disabled=true;drink.textContent='Wypito';refresh()}
-    panel.append(drink)
-  }
-  panel.onpointerdown=e=>e.stopPropagation()
-  feedGo.before(panel)
-  showFeed([{minute:45,score:state?.score||s.score,text:'Przerwa · wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
-    panel.remove()
-    report.half=true
-    begin(s)
-  },{label:'Druga połowa →',auto:false})
-  revealLine()
-  refresh()
-}
-function result(s){
-  showFeed(report.finalLines,()=>parent.postMessage({otReport:report},'*'),{label:'Podsumowanie →',auto:false})
-}
 function begin(s){
-  if(s.index===0&&!practicing&&s.feed?.length)sound.play('whistle',.6)
-  if(career){
-    if(s.minute>45&&!report.half)return halfTime(s)
-    s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
-    s.initialRestart=s.restart
-    s.leftFoot=career.leftFoot
-    Object.assign(s.attrs,career.attrs)
-    const boost=report.workRate==='high'?1.1:report.workRate==='low'?.92:1
-    s.attrs.speed=Math.min(1,s.attrs.speed*boost)
-    s.attrs.acceleration=Math.min(1,s.attrs.acceleration*boost)
-    if(career.conditions?.wind!=null)s.wind=career.conditions.wind
-    const defense=(career.opponent?.defense??50)/100
-    s.pressing ||= !s.restart && s.phase==='aim' && defense>.72
-    s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
-    if(s.restart==='free')s.attrs.technique=career.free
-    s.skill=career.skill
-    s.fatigue=fatigue()
-    s.keeper.skill=career.keeper
-    const former=s.hero.number
-    const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
-    if(twin)twin.number=former
-    s.hero.number=career.number
-    report.timeline.push(...(s.feed||[]))
-    persist(s,'ready')
-  }
   if(s.feed?.length)showFeed(s.feed,()=>start(s),{quick:s.minute===state?.minute})
   else start(s)
 }
@@ -287,58 +118,28 @@ picker.onclick=e=>{
 }
 
 function advance(){
-  if(feed||state.phase!=='end'||state.submitted)return
-  if(practicing){
-    state.submitted=true
-    if(practiceSuccess(state))passed++
-    if(++attempts<3)return practiceAction()
-    parent.postMessage({otReport:{seed:career.seed,score:passed}},'*')
-    return
-  }
+  if(feed)return
   if(training)return start(next(state))
-  if(career)record(state)
   const n=proceed(state)
   if(n)return begin(n)
-  const {lines,score}=fullTime(state)
-  sound.play('whistleFull')
-  if(career){
-    state.submitted=true
-    report.timeline.push(...lines)
-    report.score=score
-    report.finalLines=lines
-    report.energyUsed=Math.round(report.energyUsed)
-    report.energyEnd=Math.round(100*(1-fatigue()))
-    report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
-    report.manOfMatch=report.rating>=8.5&&score[0]>=score[1]
-    persist(state,'final')
-    result(state)
-    return
-  }
+  const {lines}=fullTime(state)
   showFeed(lines,()=>begin(newMatch()),{label:'Nowy mecz →',auto:false})
 }
 $('#next').onclick=advance
 // Read-only hook for automated browser checks.
 if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed}}
-if(practicing)practiceAction()
-else if(!restore())begin(career?generate(career.seed,0,career.limit,career.entry):training?create(0):newMatch())
+begin(training?create(0):newMatch())
 
 function readPull(e){
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
   const limit=Math.min(175,innerHeight*.23,innerWidth*.39)
   const input=pull(dx,dy,limit,state.ball,project)
-  if(career)input.power=Math.min(input.power,.35+.65*state.attrs.strength)
   return {...input,kind:intent(state,input.angle),dx,dy}
 }
 function finishContact(hit,reason){
   contact=null
   document.body.classList.remove('contact')
-  if(hit){
-    const origin={x:state.ball.x,y:state.ball.y}
-    if(career)hit.spin*=.3+.7*state.attrs.technique
-    const played=act(state,hit)
-    if(!played)skipKick=false
-    if(played&&career)state.events.at(-1).origin=origin
-  }
+  if(hit)act(state,hit)
   else{
     state.phase='end'
     state.message=reason
@@ -361,17 +162,8 @@ canvas.onpointerdown=e=>{
     if(!contact.ball||contact.mark)return
     const hit=impact(contact.aim,contact.ball,e.clientX,e.clientY)
     // A tap beside the ball is only a missed touch. Keep trying.
-    if(hit){
-      // The strike is heard the moment the finger lands, not when the ball leaves.
-      const air=state.ball.z>.4||hit.contact.air>.55
-      const strike=state.passOnly?'pass':hit.kind==='shot'&&air?'volley':hit.kind==='volley'&&!air?'shot':hit.kind
-      sound.fx({kind:'kick',power:hit.power,strike})
-      skipKick=true
-      contact.mark={hit,x:e.clientX,y:e.clientY,age:0}
-    }else{
-      sound.play('tick')
-      ;(contact.taps??=[]).push({x:e.clientX,y:e.clientY,age:0})
-    }
+    if(hit)contact.mark={hit,x:e.clientX,y:e.clientY,age:0}
+    else (contact.taps??=[]).push({x:e.clientX,y:e.clientY,age:0})
     return
   }
   if(state.phase==='run'){
@@ -401,7 +193,6 @@ canvas.onpointerup=e=>{
   const aim=readPull(e)
   drag=null
   if(aim.length<12)return
-  sound.play('release',aim.power)
   if(state.kind==='incoming'){
     act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
@@ -409,56 +200,18 @@ canvas.onpointerup=e=>{
     document.body.classList.add('contact')
   }
 }
-// Everything the ball touched since the last frame, before the view turns the
-// same events into particles, and the crowd's reaction to how the action ends.
-function listen(){
-  for(const e of state.fx){
-    if(e.kind==='kick'&&skipKick){skipKick=false;continue}
-    sound.fx(e,{enemy:!!state.enemyShot})
-  }
-  if(state.phase!==heardPhase){
-    const from=heardPhase,m=state.message||''
-    heardPhase=state.phase
-    if(state.phase==='out'&&state.missText!=='Poza boiskiem')sound.play('miss',state.tipped?.5:1)
-    if(state.phase==='end'&&from!=='catch'&&!state.finish){
-      if(m==='Spalony'){sound.play('whistle',.3);sound.play('groan',.4)}
-      else if(['Udany odbiór!','Mijasz obrońcę!','Niecelne podanie rywali','Rywale cofają piłkę'].includes(m))sound.play('cheer',.6)
-      else if(m==='Partner przejmuje piłkę'||state.chainNext)sound.play('applause',.45)
-      else if(/[Rr]ywal|Obrońca zamyka|Brak kontaktu/.test(m))sound.play('groan',.55)
-      if(state.enemyOutcome==='goal')sound.play('concede',.7)
-    }
-  }
-  const penalty=state.phase==='aim'&&state.restart==='penalty'&&!feed
-  sound.heartbeat(penalty)
-  const level=feed?.2:penalty?.05:.3+.55*(state.focus||0)+(state.aiming?.12:0)+(state.phase==='run'&&state.playing?.12:0)
-  if(Math.abs(level-crowdLevel)>.03)sound.crowd(crowdLevel=level)
-}
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function drawField(){
   project=render(ctx,innerWidth,innerHeight,state,projectBall=>{
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
-    const input=readPull(drag.event)
-    const scale=career?Math.min(1,Math.min(175,innerHeight*.23,innerWidth*.39)*input.power/Math.max(1,input.length)):1
-    arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
+    arrow(ctx,projectBall(b.x,b.y,b.z),dx,dy,readPull(drag.event).power)
   })
   const end=state.phase==='end',aim=state.phase==='aim'
-  if(career&&aim){
-    const dist=p=>Math.hypot(p.x-state.hero.x,p.y-state.hero.y)
-    const options=state.mates.slice().sort((a,b)=>dist(a)-dist(b))
-    ctx.save()
-    ctx.strokeStyle='#a5ffce'
-    ctx.lineWidth=2
-    for(const p of options.slice(0,1+Math.floor(state.attrs.vision**2*options.length))){
-      const [x,y]=project(p.x,p.y)
-      ctx.beginPath();ctx.ellipse(x,y,11,5,0,0,Math.PI*2);ctx.stroke()
-    }
-    ctx.restore()
-  }
-  $('b').textContent=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt':state.minute+'′  '+state.score.join(' – ')
+  $('b').textContent=state.minute+'′  '+state.score.join(' – ')
   $('#next').hidden=!end||!!feed
-  $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
+  $('#next').textContent=training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
   if(aim)caption=state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
@@ -474,11 +227,6 @@ function drawField(){
     ctx.fillRect((innerWidth-width)/2,y,width,7)
     ctx.fillStyle=input.power>.94?'#ffcd58':'#99ffbd'
     ctx.fillRect((innerWidth-width)/2,y,width*input.power,7)
-    const notch=Math.floor(input.power*10)
-    if(notch!==drag.notch){
-      if(drag.notch!=null)sound.play(input.power>.94?'max':'ratchet',input.power)
-      drag.notch=notch
-    }
     caption=(state.pressing?'Pressing · ':'')+LABEL[input.kind]+' · Moc '+Math.round(input.power*100)+'%'
   }
   $('output').textContent=caption||'Piłka w grze'
@@ -513,7 +261,6 @@ function frame(now){
       const {x,r}=contact.ball
       contact.exited=time>=path.duration && (x+r<0||x-r>innerWidth)
       closeup(ctx,innerWidth,innerHeight,contact.ball,aim,path.stationary?Infinity:Math.max(0,1-time/path.duration),contact,dt)
-      for(contact.heard??=0;contact.heard<(contact.fx?.seen||0);contact.heard++)sound.play('bounce',path.bounces[contact.heard].power)
     }
   }
   if(!contact){
@@ -529,17 +276,7 @@ function frame(now){
         state.aimAngle=live.length>=12?live.angle:null
         press(state,1/120)
       }else state.aimAngle=null
-      const before=state.last
       update(state,1/120)
-      if(exercise===0&&state.beat&&state.phase==='aim'){
-        state.phase='end'
-        state.message='Mijasz obrońcę!'
-      }
-      if(career&&before===state.hero&&before!==state.last&&state.last){
-        const pass=state.events.findLast(e=>e.origin)
-        if(pass)pass.destination={x:state.last.x,y:state.last.y}
-      }
-      if(career&&phase!=='end'&&state.phase==='end')persist(state,'ready')
       if(phase!==state.phase)drag=null
       elapsed-=1/120
     }
@@ -548,7 +285,6 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.1:1.7
       if(after>=wait)advance()
     }
-    listen()
     drawField()
   }
   requestAnimationFrame(frame)
