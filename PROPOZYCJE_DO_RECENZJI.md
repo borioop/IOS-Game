@@ -7,7 +7,7 @@ Ten plik **nie jest częścią** `PROMPT_2_KARIERA.md`. Zawiera: moje propozycje
 1. **Powtórki i „gol kariery".** Zapis najlepszych akcji (silnik jest deterministyczny, więc powtórka to tylko ziarno + gesty), eksport klipu do udostępnienia. Darmowy marketing.
 2. **Pozycje z prawdziwie inną grą.** Napastnik, skrzydłowy, rozgrywający, obrońca, a docelowo bramkarz — inne typy momentów, inne premie w kontrakcie, osobne rankingi.
 3. **Drzewko cech/perków** obok pięciu umiejętności (np. „specjalista od wolnych", „lis pola karnego", „lider szatni") — jedna cecha co kilka poziomów gwiazdy, wybór nieodwracalny w danej karierze.
-4. **Forma i morale** jako krótkoterminowa fala (seria meczów) nałożona na umiejętności — daje sens „passie" i „kryzysowi".
+4. ~~Forma i morale~~ — zaakceptowane, przeniesione do promptu (sekcja 9.11).
 5. **Cele sezonu od trenera i zarządu** z premią (np. 10 goli, awans) zamiast samej płacy za mecz.
 6. **Rywal fabularny** — generowany zawodnik w twoim wieku, który goni te same nagrody i pojawia się po drugiej stronie w kluczowych meczach.
 7. **Dziedziczenie kariery.** Po emeryturze nowa kariera startuje z małym bonusem (akademia imienia poprzedniego zawodnika, majątek częściowo przechodzi) — powód, żeby grać drugi raz.

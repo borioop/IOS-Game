@@ -61,7 +61,7 @@ Mecz jest czystą funkcją danych wejściowych i gestów gracza. Kariera nie zag
 ## 6. Wejście: `MatchSetup`
 
 - `seed` — ziarno losowości (powtarzalność, powtórki, anty-oszustwo).
-- `hero` — efektywne atrybuty po wszystkich modyfikatorach (sekcja 9.6), pozycja, lepsza noga, wygląd, numer, założone buty i ich cechy specjalne.
+- `hero` — forma i morale, efektywne atrybuty po wszystkich modyfikatorach (sekcja 9.6), pozycja, lepsza noga, wygląd, numer, założone buty i ich cechy specjalne.
 - `heroState` — energia startowa, forma, status: pierwszy skład / rezerwowy / kapitan / wykonawca wolnych / wykonawca karnych / wykonawca rożnych.
 - `workRate` — zaangażowanie (niskie / średnie / wysokie), zmienialne w trakcie.
 - `team` — siła formacji (atak, pomoc, obrona, bramkarz), jakość każdego partnera, stroje, taktyka.
@@ -183,6 +183,16 @@ Premia do Szybkości/Siły/Techniki na określoną liczbę meczów (sekcja 22). 
 ### 9.10. Wiek i zaniedbanie
 - Każda umiejętność ma **zegar zaniku**: nietrenowana przez ok. 7–8 tygodni traci punkt `[W][R]`.
 - Po 30. roku życia zegary przyspieszają, rośnie koszt energii meczu, spada regeneracja `[K]`.
+
+### 9.11. Forma i morale — fala nałożona na umiejętności `[WŁ]`
+Dwa krótkoterminowe wskaźniki, które **realnie zmieniają grę na boisku** i dają sens „passie" i „kryzysowi":
+
+- **Forma** (−10…+10) — średnia ważona ocen z ostatnich 5 meczów, nowsze liczą się mocniej. Wchodzi do wzoru z 9.6 jako mnożnik efektywnych umiejętności od ok. 0,92 do 1,08 `[K]`: w formie strzałka jest odrobinę dłuższa, słodki punkt większy, celownik stabilniejszy; w dołku odwrotnie.
+- **Morale** (0–100) — nastrój zawodnika. Rośnie po golach, zwycięstwach, tytułach Zawodnika Meczu, awansie gwiazdki, dobrej relacji z partnerem i drużyną, nowym kontrakcie, powołaniu. Spada po porażkach, zmarnowanych czystych okazjach, ławce, konfliktach, krytyce w prasie, kontuzji. Wpływa na **opanowanie pod presją** (drżenie celownika i tolerancję błędu w meczach o stawkę, przy karnych i w końcówkach), tempo regeneracji energii i skuteczność treningu `[K]`.
+- **Seria**: 3+ mecze z rzędu z golem lub oceną ≥ 8 = „passa" (dodatkowa premia Kibiców i zainteresowania klubów); 3+ słabe mecze = „kryzys" (trener częściej sadza na ławce, prasa pyta o formę). Wyjście z kryzysu jednym wielkim meczem daje skokową nagrodę morale.
+- Fala jest **ograniczona i sprawiedliwa**: nigdy nie odbiera kontroli, dobry gest zawsze działa; zmienia margines, nie wynik. Oba wskaźniki widać w centrum kariery, w odprawie i w podsumowaniu meczu, z uzasadnieniem zmian.
+- Morale drużyny (osobne, z wyników klubu) lekko zmienia jakość partnerów w akcjach `[K]`.
+- Test odbiorczy: ten sam gest przy formie −10 i +10 → mierzalna różnica zasięgu i rozrzutu; przy morale 10 i 90 → inna stabilność celownika przy karnym w finale.
 
 ## 10. Od boiska do kariery
 
@@ -584,6 +594,7 @@ Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotoweg
 - **P. Kariera bota.** 20 sezonów od testów do emerytury bez awarii, z raportem.
 - **Q. Bez reklam.** Bot bez reklam dochodzi do najwyższej ligi.
 - **R. Ranking.** Maksymalne zakupy bez osiągnięć sportowych nie dają wysokiego Wyniku Sportowego.
+- **T. Forma i morale.** Skrajne wartości dają mierzalnie inny zasięg, rozrzut i stabilność celownika; passa i kryzys uruchamiają opisane skutki.
 - **S. Brak hazardu.** W danych i kodzie nie istnieje żadna mechanika stawek.
 
 ## 38. Zasady niepodlegające dyskusji
