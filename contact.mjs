@@ -1,0 +1,89 @@
+import {stepBall} from './physics.mjs'
+// The pull points away from the target. Invert the perspective at the ball.
+export function pull(dx,dy,limit,ball,project){
+  const [x,y]=project(ball.x,ball.y)
+  const [right]=project(ball.x+1,ball.y)
+  const [ahead,up]=project(ball.x,ball.y-1)
+  const forward=dy/(y-up)
+  const lateral=(-dx-forward*(ahead-x))/(right-x)
+  const length=Math.hypot(dx,dy)
+  return {angle:Math.atan2(lateral,forward),power:Math.min(1,length/limit),length}
+}
+
+// A replay keeps the same incoming trajectory, even after a screen resize.
+function randomSource(seed){
+  return ()=>{
+    seed=(seed+0x6d2b79f5)|0
+    let x=Math.imul(seed^(seed>>>15),1|seed)
+    x^=x+Math.imul(x^(x>>>7),61|x)
+    return ((x^(x>>>14))>>>0)/4294967296
+  }
+}
+
+export function approach(s,kind,power=.65){
+  const distance=Math.min(...s.defenders.map(p=>Math.hypot(p.x-s.hero.x,p.y-s.hero.y)))
+  const pressure=Math.max(0,1-distance/5)
+  const incoming=s.received
+  const heading=kind==='header'
+  const pace=incoming ? Math.hypot(incoming.vx,incoming.vy,incoming.vz) : 0
+  const random=randomSource((s.seed??1)^Math.imul(s.scenario+1,33313)^(s.events?.length??0))
+  const direction=Math.sign(incoming?.vx||0)||(random()<.5?-1:1)
+  const rate=heading ? 2.4 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
+  const duration=Math.max(.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
+  const path={stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,
+    pressure,skill:s.attrs.technique,rebound:!!s.rebound}
+  if(path.stationary)return path
+
+  // Simulate the incoming ball once at native physics speed. Playback speed
+  // depends on the pull, so a change of power never changes the bounce arc.
+  const b={x:0,y:12,vx:direction*(heading?10:4.7),vy:(random()-.5)*1.5,
+    z:heading?1.6:.13+random()*(s.rebound?.31:.16),
+    vz:heading?1.72+random()*.36:s.rebound?1.9+random()*.6:.65+random()*1.25,
+    spin:incoming?.spin??((random()<.5?-1:1)*(.38+.62*random()))}
+  // Incoming ground pass, loose bouncing ball or a dropping cross.
+  const variant=s.seed%5
+  if(!heading&&!s.rebound&&variant===0){
+    b.z=.11
+    b.vz=0
+  }else if(!heading&&!s.rebound&&(variant===2||variant===3)){
+    b.z=variant===2?1.34:.81
+    b.vz=-.4
+  }
+  const dt=1/120
+  const count=heading?46:96
+  path.frames=[{...b,turn:random()*Math.PI,roll:0}]
+  for(let i=1;i<=count;i++){
+    const prev=path.frames[i-1]
+    stepBall(b,dt)
+    path.frames.push({...b,z:(prev.vz<0 && b.vz>0) ? .11 : b.z,turn:prev.turn+dt*b.spin*11,
+      roll:prev.roll+(b.x-prev.x)*1.25/(b.z+.08)})
+  }
+  return path
+}
+
+export function position(path,t,w,h){
+  const f=Math.max(0,Math.min(1,t/path.duration))
+  const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)
+  if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0}
+  const frames=path.frames, last=frames.length-1
+  const i=Math.min(last-1,Math.floor(f*last))
+  const value=k=>frames[i][k]+(frames[i+1][k]-frames[i][k])*(f*last-i)
+  const fraction=value('x')/frames[last].x
+  const x=w/2+path.direction*(fraction-.5)*(w+2*r+8)
+  const depth=(value('y')-12)*.038*h
+  const ground=.765*h+depth
+  const y=path.heading ? (.324-(value('z')-1.6)*.36)*h+depth
+    : ground-r-(value('z')-.11)*Math.min(r*3.1,h*.34)
+  return {x,y,r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound}
+}
+
+// All impact coordinates use the last visible ball, not the next simulation frame.
+export function impact(aim,ball,x,y){
+  const u=(x-ball.x)/ball.r, v=(y-ball.y)/ball.r
+  if(u*u+v*v>1)return null
+  const header=aim.kind==='header'
+  const lift=Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
+  const incomingSpin=ball.spin??0
+  const spin=Math.max(-1,Math.min(1,-1.34*u+incomingSpin*(ball.rebound?.38:.22)))
+  return {...aim,lift,spin,timing:1,contact:{u,v,incomingSpin}}
+}

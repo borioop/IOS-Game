@@ -1,0 +1,465 @@
+import {advanceBuild} from './buildup.mjs'
+import {updateDuel} from './duel.mjs'
+import {anticipate,touches,animateDive,startSave,updateCatch} from './keeper.mjs'
+import {kick,stepBall} from './physics.mjs'
+import {profile,defaults} from './attributes.mjs'
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+const player=(team,number,x,y)=>({team,number,x,y,vx:0,vy:0,jump:0,dive:0})
+const prompts=['Znajdź lukę','Zagraj na wolne pole','Miń obrońcę','Uderz głową','Rzut wolny','Przechwyć podanie','Rzut rożny','Odbiór']
+const starts=[[0,16],[-4,25],[0,19],[1,8],[-3,23],[0,21],[-33.5,1.05],[0,19]]
+const minutes=[8,22,39,55,65,73,81,89]
+
+export function create(scenario=0){
+  const [x,y]=starts[scenario]
+  const hero=player('home',10,x,y)
+  const keeper=player('keeper',1,x*.12+.35,1.15)
+  keeper.skill=.76
+  const mates=[player('home',7,-9,Math.max(6,y-5)),player('home',9,8,Math.max(5,y-7))]
+  const line=[
+    [[-3,11],[4,10],[11,7]],[[0,14],[-4,17],[11,13]],
+    [[0,15],[-5,10],[6,9]],[[-3,6],[4,7],[8,9]],
+    [[-2.6,14],[-1.85,14],[-1.1,14]],[[8,18],[-8,18],[2,11]], [[-2,4],[3,7],[-7,9]], [[0,12],[8,6],[-8,4]]
+  ][scenario]
+  const defenders=line.map(([dx,dy],i)=>player('away',i+3,dx,dy))
+  const ball={x,y:y-.55,z:scenario===3?1.95:.11,vx:0,vy:0,vz:0}
+  const s={scenario,ball,hero,keeper,mates,defenders,players:[hero,...mates,...defenders,keeper],
+    time:0,elapsed:0,phase:'aim',message:prompts[scenario],score:[0,0],minute:minutes[scenario],
+    wind:[.4,-1,0,.3,2,-.4,.2,0][scenario],fatigue:.08,skill:.82,attrs:{...defaults},angle:0,
+    pressure:0,timing:1,kind:scenario===3?'header':'shot',quality:'',cooldown:0,events:[]}
+  s.restart=scenario===4?'free':scenario===6?'corner':null
+  if(scenario===7){
+    Object.assign(s,{phase:'run',kind:'tackle',lane:0,defending:true})
+    placeAtRivalFeet(s)
+  }
+  if(scenario===6){
+    keeper.x=-.8
+    mates[0].x=-4
+    mates[1].x=1
+    mates[1].y=8
+    hero.x=-34
+  }
+  if(scenario===3) hero.jump=.25
+  if(scenario===5){
+    Object.assign(ball,{x:-7,y:18,vx:10,vy:0})
+    Object.assign(s,{phase:'flight',kind:'incoming',last:defenders[1]})
+  }
+  return s
+}
+
+// Low-resolution possession simulation outside interactive highlights.
+export function next(s){
+  const n=create((s.scenario+1)%starts.length)
+  if(n.scenario===0) return n
+  n.score=s.score.slice()
+  n.skill=s.skill
+  n.attrs={...s.attrs}
+  n.fatigue=clamp(s.fatigue+.05-(n.minute>45 && s.minute<45?.12:0))
+  let seed=s.minute*397+s.events.length*41+s.score[0]*59+s.score[1]*71
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  for(let m=s.minute+1;m<n.minute;m++){
+    const side=random()<.5?0:1
+    if(random()<.11){
+      const goal=random()<.17
+      n.events.push({minute:m,side,goal})
+      if(goal) n.score[side]++
+    }
+  }
+  if(n.scenario===7){
+    n.attackSide=random()<.5?-1:1
+    n.finishAccuracy=random()
+  }
+  return n
+}
+
+function launch(s,p,input,skill){
+  s.offside=offsideAtKick(s,p)
+  s.assistCandidate=s.mates.includes(p) && s.last===s.hero && s.kind==='pass' && input.kind!=='pass'
+  s.rebound=false
+  s.trail=[]
+  s.power=input.power
+  s.last=p
+  s.elapsed=0
+  s.kind=input.kind
+  s.phase='flight'
+  const corner=s.restart==='corner'
+  s.restart=null
+  s.cooldown=0
+  kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
+  s.events.push({minute:s.minute,number:p.number,kind:s.kind})
+}
+
+export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
+  if(![angle,power,lift,spin,timing].every(Number.isFinite)) return false
+  if(s.phase==='flight' && s.kind==='incoming'){
+    s.target={x:s.hero.x+4*Math.sin(angle),y:s.hero.y-4*Math.cos(angle)}
+    return true
+  }
+  if(s.phase!=='aim'||!['shot','pass','header','dribble'].includes(kind))return false
+  if(s.ball.z>1)kind='header'
+  else if(kind==='header') return false
+  s.pressure=clamp(1-Math.min(...s.defenders.map(p=>dist(p,s.hero)))/4)
+  s.timing=contact?1:clamp(timing)
+  s.angle=angle
+  const stats=profile(s,kind)
+  const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
+  s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
+  launch(s,s.hero,{kind,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
+  if(contact){
+    s.events.at(-1).contact={...contact,power,angle,lift,spin}
+    s.quality=''
+    s.received=null
+  }
+  s.fatigue=clamp(s.fatigue+stats.effort)
+  s.message=s.quality||"Piłka w grze"
+  return true
+}
+
+function run(p,x,y,speed,a,dt){
+  const dx=x-p.x,dy=y-p.y,k=Math.min(5,speed/Math.max(.001,Math.hypot(dx,dy)))
+  const ax=dx*k-p.vx,ay=dy*k-p.vy
+  const scale=Math.min(1,a*dt/Math.max(.001,Math.hypot(ax,ay)))
+  p.vx+=ax*scale
+  p.vy+=ay*scale
+  p.x=clamp(p.x+dt*p.vx,-33.95,33.95)
+  p.y=clamp(p.y+dt*p.vy,.2,104.8)
+}
+
+// Project player onto the near-future line of travel. Actual collisions use current positions.
+function predict(p,b,horizon){
+  const t=clamp(((p.x-b.x)*b.vx+(p.y-b.y)*b.vy)/(b.vx*b.vx+b.vy*b.vy+.01),0,horizon)
+  return {x:b.x+b.vx*t,y:b.y+b.vy*t}
+}
+
+function move(s,dt){
+  const {ball:b,hero:h,keeper:g,elapsed:t,kind:k}=s
+  const stats=profile(s,["incoming","rebound"].includes(k)?"dribble":k)
+  h.jump=Math.max(0,h.jump-dt)
+  const aim=s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
+  if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
+  else if(k==='pass'&&s.last===h)run(h,h.x*.8,Math.max(1,h.y-3),stats.speed,stats.acceleration,dt)
+  else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
+  for(const p of s.mates){
+    const target=predict(p,b,k==='pass'?2:1.25)
+    if(dist(target,p)<(k==='pass'?8:5) && p!==s.last && k!=='dribble')
+      run(p,target.x,target.y,7.6,15,dt)
+    else run(p,p.x*.86,Math.max(3,p.y-2),5,12,dt)
+  }
+  for(const [i,p] of s.defenders.entries()){
+    if(s.scenario===4 && t<.58){
+      p.jump=.45*Math.sin(t*Math.PI/.58)
+      continue
+    }
+    p.jump=0
+    const target=predict(p,b,k==='dribble' ? .2 : .75)
+    if(k==='incoming' && p===s.last)continue
+    if(dist(target,p)<5 || k==='dribble' && i===0 || k==='rebound')
+      run(p,target.x,target.y,6.6,14,dt)
+    else {
+      const mark=i?s.mates[(i-1)%s.mates.length]||h:h
+      run(p,mark.x*.8,mark.y-2,5.5,11,dt)
+    }
+  }
+  if(s.cooldown>0 || g.side)return stats
+  const danger=b.vy<-.5 && b.y>g.y
+  const eta=danger?(b.y-g.y)/-b.vy:Infinity
+  if(t>.34-.2*g.skill){
+    const target=eta<1.2?b.x+b.vx*eta:b.x*.35
+    const offset=clamp(target,-4.2,4.2)-g.x
+    if(eta>0 && eta<.26 && Math.abs(offset)>.64 && Math.abs(target)<5){
+      const z=b.z+b.vz*eta-4.905*eta*eta
+      Object.assign(g,{side:Math.sign(offset),age:0,height:clamp(z-.22,.39,1.66)})
+      g.vx=g.vy=0
+      return stats
+    }
+    run(g,g.x+offset,b.y<6?1.7:1.05,3+g.skill*3,11+g.skill*9,dt)
+  }
+  return stats
+}
+
+function end(s,text){
+  s.phase='end'
+  s.message=text
+  s.events.push({minute:s.minute,result:text})
+}
+
+export function update(s,dt){
+  if(s.phase==='catch'){
+    s.time+=dt
+    if(updateCatch(s.keeper,s.ball,dt))end(s,s.enemyShot?'Obrona!':'Bramkarz łapie')
+    return
+  }
+  if(s.phase==='out'){
+    const b=s.ball
+    s.time+=dt
+    s.outTime+=dt
+    b.vz-=9.81*dt
+    b.x+=b.vx*dt
+    b.y+=b.vy*dt
+    b.z+=b.vz*dt
+    if(b.z<.11){
+      b.z=.11
+      b.vz=Math.abs(b.vz)*.36
+      b.vx*=.8
+      b.vy*=.8
+    }
+    if(b.y< -11 || b.y>115 || Math.abs(b.x)>42 || s.outTime>1.45){
+      s.gone=true
+      end(s,'Poza boiskiem')
+    }
+    return
+  }
+  animateDive(s.keeper,dt)
+  if(s.phase==='end')return
+  const attacking=s.phase==='flight' && (s.kind==='shot'||s.kind==='header'||s.ball.inNet||s.kind==='rebound')
+  const target=attacking?clamp((11-s.ball.y)/9):0
+  s.focus=(s.focus||0)+(target-(s.focus||0))*(1-Math.exp(-dt*10))
+  s.time+=dt
+  if(s.phase==='run'){
+    if(!s.playing)return
+    if(s.duo){
+      if(updateDuel(s,dt)==='shoot')enemyShot(s)
+      return
+    }
+    return s.defending?challenge(s,dt):carry(s,dt)
+  }
+  if(s.phase!=='flight')return
+  const {ball:b,hero:h,keeper:g}=s
+  s.elapsed+=dt
+  if(s.trail){
+    if(!b.inNet && s.kind!=='rebound' && s.power>.65)s.trail.push({x:b.x,y:b.y,z:b.z})
+    if(s.trail.length>11||s.kind==='rebound'||b.inNet)s.trail.shift()
+  }
+  if(s.buildUp)return advanceBuild(s,dt,launch)
+  if(b.inNet){
+    stepBall(b,dt,s.wind)
+    if(s.elapsed>1.15)end(s,s.finish)
+    return
+  }
+  s.cooldown-=dt
+  const stats=move(s,dt)
+  const event=stepBall(b,dt,s.wind)
+  if(event==='goal'){
+    s.score[s.enemyShot?1:0]++
+    s.elapsed=0
+    const detail=b.frameHit==='bar'?' · od poprzeczki':b.frameHit==='post'?' · od słupka':b.z<.24?' · po ziemi':''
+    s.assist=!!s.assistCandidate
+    s.finish=(s.enemyShot?'Gol rywali!':s.assist?'Asysta!':'Gol!')+detail
+    s.message=s.finish
+    return
+  }
+  if(event==='miss'){
+    s.phase='out'
+    s.outTime=0
+    s.trail=[]
+    s.message='Piłka poza linią'
+    return
+  }
+  if(event==='post'){s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
+  const speed=Math.hypot(b.vx,b.vy,b.vz)
+  if(s.cooldown<=0)anticipate(g,b,dt)
+  if(s.cooldown<=0 && touches(g,b)){
+    const caught=speed<10+5*g.skill
+    startSave(g,b,caught)
+    s.trail=[]
+    if(caught){
+      s.phase='catch'
+      s.message='Chwyt'
+      s.events.push({kind:'catch'})
+      return
+    }
+    b.y=g.y+.29
+    b.vx=b.vx*.19+(b.x<g.x?-1:1)*(1.6+Math.abs(g.dive)*2)
+    b.vy=clamp(speed*.53,7,17)
+    b.vz=clamp(speed*.14,2,5)
+    b.spin*=-.4
+    s.rebound=true
+    s.assistCandidate=false
+    s.cooldown=.63
+    s.kind='rebound'
+    s.message='Parada!'
+    s.saveTime=s.time
+    s.events.push({kind:'save'})
+    return
+  }
+  if(s.enemyShot){
+    if(s.kind==='rebound'||event==='stopped'||s.elapsed>4)end(s,'Obrona!')
+    return
+  }
+  for(const p of s.defenders){
+    if(p===s.last && s.elapsed<.35)continue
+    if(p===s.blocker && s.time-s.blockTime<.28)continue
+    if(dist(p,b)<(speed>18?.44:.68) && b.z<1.84+p.jump){
+      if(speed>12 && s.kind!=='rebound' && (s.kind!=='pass'||speed>19)){
+        b.vx=.28*b.vx+(b.x<p.x?-1.4:1.4)
+        b.vy=Math.abs(b.vy)*.42+1.5
+        b.vz=1.6+speed*.06
+        s.blocker=p
+        s.blockTime=s.time
+        s.kind='rebound'
+        s.rebound=true
+        s.assistCandidate=false
+        s.message='Blok'
+        s.events.push({kind:'block'})
+        return
+      }
+      return end(s,'Przechwyt rywali')
+    }
+  }
+  if((s.last!==h||s.elapsed>.32) && dist(h,b)<stats.reach && b.z<2.1 &&
+      (s.kind!=='dribble'||s.elapsed>.59)){
+    if(s.offside?.includes(h))return end(s,'Spalony')
+    h.jump=b.z>1?.25:0
+    b.z=h.jump?1.95:.11
+    s.received={spin:b.spin,vx:b.vx,vy:b.vy,vz:b.vz}
+    b.vx=b.vy=b.vz=0
+    s.message=s.rebound?'Dobitka!':s.kind==='incoming'?'Przechwyt!':'Kolejna akcja'
+    s.kind=h.jump?'header':'shot'
+    s.focus=0
+    s.phase='aim'
+    return
+  }
+  for(const p of s.mates){
+    if((p===s.last && s.elapsed<.4)||dist(p,b)>.84||b.z>2.18||s.kind==='incoming')continue
+    if(s.offside?.includes(p))return end(s,'Spalony')
+    const back=b.y>12 && h.y<b.y+3 && dist(h,p)>3 && b.z<1
+    const goalX=g.x>0?-2.8:2.8
+    const angle=back?Math.atan2(h.x-b.x,b.y-h.y+1):Math.atan2(goalX-b.x,b.y)
+    p.jump=b.z>1?.32:0
+    launch(s,p,{kind:back?'pass':p.jump?'header':'shot',angle,
+      power:back?.63:.82,lift:back?0:.19,spin:0},.8)
+    s.message=back?'Odegranie':'Strzał partnera'
+    return
+  }
+  if(event==='stopped'||s.elapsed>6||s.events.length>48)return end(s,'Koniec akcji')
+}
+
+// Classify the ray without redirecting it or guaranteeing a reception.
+export function intent(s,angle){
+  if(s.ball.z>1)return 'header'
+  if(s.buildUp)return 'pass'
+  const {x,y}=s.ball
+  const dx=Math.sin(angle),forward=Math.cos(angle)
+  const goal=forward>0 && Math.abs(x+y*dx/forward)<=3.66
+  const kind=goal?'shot':'pass'
+  for(const p of s.mates){
+    const along=(p.x-x)*dx+(y-p.y)*forward
+    const offset=Math.abs((p.x-x)*forward-(y-p.y)*dx)
+    if(along<=0 || (goal && along>=y/forward))continue
+    if(offset<1.05){
+      return 'pass'
+    }
+  }
+  if(kind==='pass' && forward>0 && Math.abs(x+y*dx/forward)<5.5)return 'shot'
+  return kind
+}
+
+// A match event starts a continuous run. The player steers across the pitch.
+export function startRun(s){
+  if(s.scenario!==2 || s.phase!=='aim')return
+  Object.assign(s,{phase:'run',kind:'dribble',lane:s.hero.x,elapsed:0})
+  s.events.push({minute:s.minute,kind:'dribble'})
+}
+function carry(s,dt){
+  const {hero:h,ball:b,defenders}=s
+  const stats=profile(s,'dribble')
+  s.elapsed+=dt
+  const t=s.elapsed
+  if(t<.18)return
+  const pace=stats.speed*.34
+  const target=clamp(s.lane,-4,4)
+  const change=stats.acceleration*dt
+  h.vx+=clamp(clamp((target-h.x)*5,-pace,pace)-h.vx,-change,change)
+  h.vy=Math.max(-pace,h.vy-change)
+  h.x+=h.vx*dt
+  h.y+=h.vy*dt
+  b.x=h.x+.16*Math.sin(13*t)
+  b.y=h.y-.45-.23*Math.abs(Math.sin(7*t))
+  b.vx=h.vx
+  b.vy=h.vy
+  for(const [i,p] of defenders.entries()){
+    if(p.y<h.y-5 || p.y>h.y+1)continue
+    run(p,b.x,b.y,i===0?1.14:1.75,4,dt)
+    if(dist(p,b)<1.17-.38*stats.skill)return end(s,'Odbiór rywala')
+  }
+  for(const p of s.mates)run(p,p.x,Math.max(3,p.y-2),3.1,10,dt)
+  if(h.y<=12.6){
+    h.vx=h.vy=b.vx=b.vy=0
+    s.focus=0
+    s.phase='aim'
+    s.kind='shot'
+    s.fatigue=clamp(s.fatigue+stats.effort*2)
+    s.message='Wolne pole'
+  }
+}
+
+function placeAtRivalFeet(s){
+  const rival=s.defenders[0]
+  Object.assign(s.ball,{x:rival.x,y:rival.y+.48})
+}
+
+function challenge(s,dt){
+  const {hero:h,ball:b,defenders:[r]}=s
+  s.elapsed+=dt
+  const t=s.elapsed, stats=profile(s,'dribble')
+  const dir=s.attackSide||1
+  // The runner shows one foot before cutting to the other side.
+  const goalX=t<.65?-dir*.85:dir*2.35
+  run(r,goalX,r.y+4,2.85,11,dt)
+  run(h,clamp(s.lane,-4,4),19,stats.speed*.65,stats.acceleration,dt)
+  b.x=r.x+.13*Math.sin(t*12)
+  b.y=r.y+.48+.12*Math.sin(t*9)
+  if(dist(h,b)<stats.reach){
+    h.vx=h.vy=0
+    b.x=h.x
+    b.y=h.y-.48
+    s.events.push({kind:'tackle',minute:s.minute})
+    return end(s,'Udany odbiór!')
+  }
+  if(r.y<19.35)return
+  enemyShot(s)
+}
+
+function enemyShot(s){
+  const {hero:h,ball:b,defenders:[r]}=s
+  const dir=s.attackSide||1
+  s.duo=false
+  // Cut to the reverse camera for an actual shot at our goal.
+  s.enemyShot=true
+  s.defending=false
+  r.y=9
+  h.y=11
+  s.players=[s.keeper,h,r]
+  s.mates=[]
+  s.defenders=[]
+  Object.assign(b,{x:r.x,y:8.5,z:.11})
+  // Pressure and the attacker's finishing determine aim, then normal keeper physics apply.
+  const target=dir*((s.finishAccuracy??.8)<.23?.28:2.9-.18*Math.abs(h.x-r.x))
+  launch(s,r,{kind:'shot',angle:Math.atan2(target-r.x,b.y),power:.88,lift:.24,spin:0},.86)
+  s.message='Rywal minął Cię · strzela!'
+}
+
+// Snapshot at the kick. Penalise only a receiver who later plays the ball.
+export function offsideAtKick(s,kicker){
+  if(s.enemyShot || ['corner','goalKick','throw'].includes(s.restart))return []
+  const line=[s.keeper,...s.defenders].map(p=>p.y).sort((a,b)=>a-b)[1]
+  const limit=Math.min(52.5,line,s.ball.y)
+  return [s.hero,...s.mates].filter(p=>p!==kicker && p.y<limit-.01)
+}
+
+export function press(s,dt){
+  if(!s.pressing || s.phase!=='aim'||s.restart||s.ball.z>1)return
+  const nearest=[...s.defenders].sort((a,b)=>dist(a,s.hero)-dist(b,s.hero))
+  for(const [i,p] of nearest.entries()){
+    if(i>1)break
+    run(p,s.ball.x,s.ball.y,i?2.45:3.85,6,dt)
+    if(dist(p,s.ball)<.69){
+      end(s,'Rywal odebrał piłkę')
+      return
+    }
+  }
+  for(const p of s.mates){
+    if(p.y>4 && p.y>s.ball.y-20)run(p,p.x*.95,p.y-2,2.4,6,dt)
+  }
+}

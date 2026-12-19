@@ -1,0 +1,90 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {generate,advanceMatch} from './match.mjs'
+import {create,act,update,press,offsideAtKick,intent} from './game.mjs'
+
+test('1200 scheduled highlights are reproducible, finite and playable',()=>{
+  const setups=new Set(),modes=new Set()
+  for(let seed=0;seed<100;seed++){
+    let s=generate(seed)
+    const order=[]
+    for(let index=0;index<12;index++){
+      assert.equal(s.index,index)
+      assert.equal(s.type,generate(seed,index).type)
+      order.push(s.type)
+      modes.add(s.type)
+      setups.add(JSON.stringify([s.players.map(p=>[p.x.toFixed(2),p.y.toFixed(2)])]))
+      s.playing=true
+      s.lane=seed%2?2.45:-2.45
+      s.requestPass=s.pair
+      let kicks=0
+      for(let f=0;f<7200 && s.phase!=='end';f++){
+        if(s.phase==='aim'){
+          const target=s.mates[(seed+kicks)%2]
+          const angle=kicks++>6?Math.PI:s.buildUp?Math.atan2(target.x-s.ball.x,s.ball.y-target.y):Math.atan2(2.8-s.ball.x,s.ball.y)
+          assert.ok(act(s,{kind:intent(s,angle),angle,power:.88,lift:.22}))
+        }
+        update(s,1/120)
+        assert.ok(Number.isFinite(s.ball.x+s.ball.y+s.ball.z))
+      }
+      assert.equal(s.phase,'end','seed '+seed+' index '+index)
+      assert.ok(s.players.every(p=>Number.isFinite(p.x+p.y)))
+      if(!s.final)s=advanceMatch(s)
+    }
+    assert.equal(new Set(order).size,12)
+  }
+  assert.equal(modes.size,12)
+  assert.ok(setups.size>=1000)
+})
+test('Offside is judged at release, with exceptions for corner and own half',()=>{
+  const s=create(0),p=s.mates[0]
+  Object.assign(p,{x:0,y:5.5})
+  s.defenders.forEach((v,i)=>{v.x=-10+i})
+  assert.ok(offsideAtKick(s,s.hero).includes(p))
+  act(s,{kind:'pass',angle:0,power:.8})
+  for(let i=0;i<120&&s.phase==='flight';i++)update(s,1/120)
+  assert.equal(s.message,'Spalony')
+  s.restart='corner'
+  assert.deepEqual(offsideAtKick(s,s.hero),[])
+  s.restart=null
+  s.ball.y=85
+  p.y=53
+  s.defenders.forEach(v=>v.y=70)
+  assert.ok(!offsideAtKick(s,s.hero).includes(p))
+})
+test('Pressing can win possession during aim and is disabled on restarts',()=>{
+  for(const i of [0,4]){
+    const s=create(i)
+    s.pressing=true
+    for(let j=0;j<600;j++)press(s,1/120)
+    assert.equal(s.phase,i===4?'aim':'end')
+  }
+})
+test('Out of bounds ball continues moving and corner taker stays on pitch',()=>{
+  const s=create(6)
+  act(s,{kind:'pass',angle:.9,power:1,lift:.65})
+  while(s.phase==='flight'){
+    update(s,1/120)
+    assert.ok(s.hero.y>=0&&s.hero.x>=-34)
+  }
+  assert.equal(s.phase,'out')
+  const y=s.ball.y
+  update(s,1/120)
+  assert.ok(s.ball.y<y)
+})
+test('A controlled parry returns a more difficult second chance',()=>{
+  const s=create(0)
+  act(s,{kind:'shot',angle:.1,power:1,lift:.22})
+  for(let i=0;i<500&&s.phase==='flight';i++)update(s,1/120)
+  assert.ok(s.events.some(e=>e.kind==='save'))
+  assert.ok(s.rebound)
+  assert.equal(s.phase,'aim')
+  assert.equal(s.message,'Dobitka!')
+})
+test('Goal after a cross is credited as an assist',()=>{
+  const s=create(6)
+  act(s,{kind:'pass',angle:Math.atan2(29.5,-5.5),power:1,lift:.30})
+  for(let i=0;i<600;i++)update(s,1/120)
+  assert.equal(s.assist,true)
+  assert.match(s.finish,/Asysta/)
+})
