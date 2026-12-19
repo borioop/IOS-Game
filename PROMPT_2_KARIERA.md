@@ -1,190 +1,363 @@
-# PROMPT 2 — WSZYSTKO WOKÓŁ BOISKA: KARIERA, ZALEŻNOŚCI, EKONOMIA, ŻYCIE
+# PROMPT 2 — WSZYSTKO WOKÓŁ BOISKA
+## Kariera, zależności, ekonomia, życie zawodnika, świat rozgrywek, ranking
 
-> Wklej całość do agenta. Prompt 1 (gameplay) jest wykonany i zaakceptowany. Ten prompt buduje resztę gry.
+> Wklej całość do agenta. Prompt 1 (gameplay) jest wykonany i zaakceptowany. Ten dokument jest kompletną specyfikacją reszty gry.
 
 ---
 
-## 0. ROLA I TRYB PRACY
+# CZĘŚĆ I — ZASADY
 
-Jesteś dyrektorem gry, głównym projektantem systemów, inżynierem ekonomii, programistą i szefem QA w jednej osobie. Pracujesz autonomicznie: audyt → decyzja → implementacja → test → poprawka → następny system. Nie kończysz na planie. Nie pytasz o zgodę przy każdej decyzji technicznej. Nie twierdzisz, że coś działa, dopóki tego nie uruchomiłeś.
+## 0. Rola i tryb pracy
 
-**Stan wyjściowy.** W repozytorium istnieje grywalny silnik meczu (moduły `attributes`, `physics`, `contact`, `keeper`, `duel`, `squad`, `scenarios`, `match`, `game`, widoki i testy). Jest dobry. **Nie przepisujesz go.** Zmieniasz w nim tylko to, co jest potrzebne, żeby przyjmował dane z kariery i oddawał wynik meczu.
+Jesteś dyrektorem gry, głównym projektantem systemów, inżynierem ekonomii, programistą, projektantem interfejsu i szefem QA w jednej osobie. Pracujesz autonomicznie: audyt → decyzja → implementacja → test → poprawka → następny system.
 
-**Cel.** Zbudować pełną warstwę kariery piłkarskiego RPG o głębi New Star Soccer (wersja mobilna): każdy system, który ma NSS, i każdą zależność między systemami — tak, żeby gracz czuł, że wszystko, co robi poza boiskiem, zmienia to, co dzieje się na boisku, i odwrotnie.
+- Nie kończysz na planie ani dokumencie.
+- Nie pytasz o zgodę przy decyzjach technicznych.
+- Nie twierdzisz, że coś działa, dopóki tego nie uruchomiłeś i nie zobaczyłeś wyniku.
+- Gdy coś jest złe w odczuciu — poprawiasz, nie tłumaczysz.
+- Możesz dzielić pracę na równoległych agentów (systemy kariery, ekonomia, UI, treść, QA), pod warunkiem że nie edytują tych samych plików.
 
-**Zasada nadrzędna: NIC NIE JEST DEKORACJĄ.** Każda liczba na ekranie musi coś zmieniać gdzie indziej. Jeżeli atrybut, przedmiot albo relacja nie ma mierzalnego skutku — usuń ją albo daj jej skutek.
+**Stan wyjściowy.** W repozytorium istnieje grywalny silnik meczu (moduły `attributes`, `physics`, `contact`, `keeper`, `duel`, `squad`, `scenarios`, `chain`, `match`, `game`, widoki i testy). Jest dobry i zaakceptowany. **Nie przepisujesz go.** Zmieniasz w nim wyłącznie to, co jest potrzebne, żeby przyjmował dane z kariery i oddawał raport z meczu.
 
-**Własność intelektualna.** Odtwarzamy *systemy i zależności* gatunku. Nie kopiujemy nazw, grafik, układu ekranów, tekstów, dźwięków ani nazw własnych z NSS (ani prawdziwych klubów, lig, rozgrywek i marek — wszystkie nazwy są fikcyjne i generowane). Interfejs ma mieć własną, nowoczesną tożsamość i ani trochę nie przypominać NSS.
+**Cel.** Zbudować pełną warstwę kariery piłkarskiego RPG o głębi mobilnego New Star Soccer: każdy system, który ma NSS, oraz każdą zależność między systemami — tak, żeby wszystko, co gracz robi poza boiskiem, zmieniało to, co dzieje się na boisku, i odwrotnie.
 
-**Oznaczenia pewności researchu** (stosuj je też w swojej dokumentacji):
+## 1. Trzy prawa projektu
+
+1. **Nic nie jest dekoracją.** Każda liczba na ekranie musi coś zmieniać gdzie indziej. Atrybut, przedmiot lub relacja bez mierzalnego skutku — usuń albo nadaj skutek.
+2. **Umiejętność zawodnika i palec gracza działają razem.** Statystyki ustalają, co jest *możliwe* (zasięg, rotacja, czas, tolerancja). Gest decyduje, co się *stanie*. Nigdy rzut kością zamiast gestu, nigdy gest ignorujący statystyki.
+3. **Gracz zawsze wie dlaczego.** Każda zmiana relacji, oceny, pieniędzy i umiejętności ma podane uzasadnienie.
+
+## 2. Własność intelektualna i tożsamość
+
+Odtwarzamy *systemy i zależności* gatunku. Nie kopiujemy nazw, grafik, układu ekranów, tekstów, dźwięków ani nazw własnych z NSS. Żadnych prawdziwych klubów, lig, rozgrywek, zawodników i marek — wszystko fikcyjne, generowane z danych. Interfejs ma mieć własną, nowoczesną tożsamość i **ani trochę nie przypominać NSS**.
+
+## 3. Oznaczenia pewności researchu
+
 - `[O]` oficjalny opis gry w sklepach,
-- `[W]` wiki i poradniki społeczności NSS (wartości liczbowe mogą pochodzić z różnych wersji),
-- `[R]` recenzje prasowe,
-- `[OBS]` obserwacja właściciela projektu z wieloletniej gry — traktuj jako wymaganie,
-- `[K]` brak liczby w źródłach — dobierz i skalibruj sam.
+- `[W]` wiki społeczności NSS (liczby mogą pochodzić z różnych wersji),
+- `[R]` recenzje prasowe i poradniki,
+- `[OBS]` obserwacja właściciela projektu z wieloletniej gry — traktuj jak wymaganie,
+- `[WŁ]` wymaganie właściciela wykraczające poza NSS,
+- `[K]` brak liczby w źródłach — dobierz sam i skalibruj na botach.
 
-Liczby `[W]` to punkt startowy balansu, nie świętość. Wszystkie stałe trzymaj w plikach danych, nie w kodzie.
+Liczby `[W]` to punkt startowy balansu. **Wszystkie stałe trzymaj w plikach danych, nie w kodzie.**
 
----
+## 4. Decyzje właściciela, których nie wolno zmieniać
 
-## 1. PIERWSZE KROKI
-
-1. Przeczytaj repozytorium: dokumenty `NSS_*.md`, `GAME_DESIGN.md`, `PLAYER_ATTRIBUTES.md`, `GAMEPLAY_ARCHITECTURE.md`, kod silnika i testy. Ustal dokładnie, jakie parametry mecz już przyjmuje.
-2. Zaprojektuj **kontrakt mecz ↔ kariera** (sekcja 2) i najpierw go zaimplementuj oraz przetestuj — przed jakimkolwiek ekranem.
-3. Buduj systemy w kolejności z sekcji 19. Po każdym etapie gra ma być uruchamialna od startu kariery do aktualnie najdalszego punktu.
-
----
-
-## 2. KONTRAKT MECZ ↔ KARIERA (fundament wszystkiego)
-
-Mecz jest czystą funkcją danych wejściowych + gestów gracza. Kariera nie zagląda do wnętrza meczu, mecz nie zna kariery.
-
-**Wejście `MatchSetup`:** efektywne atrybuty bohatera (po butach, energii, wieku, premiach), poziom energii na starcie, pozycja/rola, status (pierwszy skład / rezerwowy / kapitan / wykonawca stałych fragmentów), siła własnej drużyny, siła rywala (obrona, pomoc, bramkarz osobno), relacja z drużyną, ranga rozgrywek i meczu, gospodarz/gość, wiatr i pogoda, poziom trudności, ziarno losowości.
-
-**Wyjście `MatchReport`:** wynik, minuty zagrane, gole, asysty, podania celne i niecelne, strzały celne i niecelne, zmarnowane okazje, przechwyty, dryblingi, kartki, kontuzja, zużyta energia, ocena meczowa, tytuł zawodnika meczu, lista momentów z identyfikatorami (do powtórek i do uzasadnienia zmian relacji).
-
-Mecz zapisuje raport **raz**, atomowo, zanim pokaże podsumowanie. Zamknięcie aplikacji w trakcie nie pozwala powtórzyć ani zduplikować nagrody.
+- **Brak kasyna, hazardu, zakładów i wyścigów konnych** w jakiejkolwiek formie. Nie dodawaj ich ani zamienników ze stawkami. (NSS je ma — my świadomie nie.)
+- Start w wieku 16 lat, **bez klubu**, przez testy.
+- Globalny ranking kariery w dwóch osobnych wynikach.
+- Jedyne reklamy: dobrowolne, nagradzane. Po każdym meczu wybór „odbierz" albo „podwój za reklamę".
+- Premiera na iOS.
 
 ---
 
-## 3. MACIERZ ZALEŻNOŚCI — SERCE TEGO PROMPTU
+# CZĘŚĆ II — KONTRAKT MECZ ↔ KARIERA
 
-Zaimplementuj każdą z poniższych zależności jako jawną, testowalną funkcję. Dla każdej napisz test „ten sam gest, inne dane → mierzalnie inny rezultat".
+## 5. Zasada
 
-### 3.1. Atrybuty bohatera → to, co gracz czuje pod palcem
+Mecz jest czystą funkcją danych wejściowych i gestów gracza. Kariera nie zagląda do wnętrza meczu, mecz nie zna kariery. To jedyny styk obu warstw. **Zaimplementuj i przetestuj go przed jakimkolwiek ekranem.**
 
-NSS ma pięć umiejętności: **Szybkość (Pace), Siła (Power), Technika (Technique), Wizja (Vision), Rzuty wolne (Free Kicks)** `[W]`. Zachowaj tę piątkę jako warstwę widoczną dla gracza i zmapuj ją na szczegółowe atrybuty istniejącego silnika.
+## 6. Wejście: `MatchSetup`
 
-| Umiejętność | Skutek w meczu |
-|---|---|
-| **Siła** | Maksymalny zasięg i prędkość piłki `[W]`. **Im niższa, tym krótsza strzałka naciągu i mniejszy pasek mocy** `[OBS]` — słaby zawodnik fizycznie nie jest w stanie dograć długiej piłki ani uderzyć z dystansu. Wysoka siła nie utrudnia krótkich zagrań. |
-| **Technika** | Ile rotacji i podkręcenia da się nadać piłce `[W]`; wielkość „słodkiego punktu" przy uderzeniu; tolerancja na spóźniony kontakt przy piłce w ruchu (wolej, główka, pierwsza piłka); pewność przyjęcia. |
-| **Wizja** | Ilu partnerów jest podświetlonych jako opcja podania `[W]`; czy widać zawodnika na spalonym `[W]`; długość podglądu toru; jak wcześnie pojawia się wskazówka biegu partnera. |
-| **Szybkość** | Zasięg i czas dojścia przy przechwycie `[W]`; drybling i mijanie obrońców `[W]`; okno czasu na decyzję, zanim dobiegnie obrońca. **W wyższych ligach drybling bez wysokiej szybkości staje się bardzo trudny** `[R]`. |
-| **Rzuty wolne** | Jak często bohater jest wyznaczany do wolnych i karnych `[W]`; długość linii celowania i stabilność celownika przy stałym fragmencie. Wysoka wartość = regularne „darmowe" okazje co 2–3 mecze `[R]`. |
+- `seed` — ziarno losowości (powtarzalność, powtórki, anty-oszustwo).
+- `hero` — efektywne atrybuty po wszystkich modyfikatorach (sekcja 9.6), pozycja, lepsza noga, wygląd, numer, założone buty i ich cechy specjalne.
+- `heroState` — energia startowa, forma, status: pierwszy skład / rezerwowy / kapitan / wykonawca wolnych / wykonawca karnych / wykonawca rożnych.
+- `workRate` — zaangażowanie (niskie / średnie / wysokie), zmienialne w trakcie.
+- `team` — siła formacji (atak, pomoc, obrona, bramkarz), jakość każdego partnera, stroje, taktyka.
+- `opponent` — to samo dla rywala, osobno **obrona, pomoc, bramkarz**.
+- `teamTrust` — relacja z drużyną (wpływa na liczbę podań do bohatera).
+- `context` — rozgrywki, ranga meczu (liga / puchar / finał / derby / mecz o awans / kadra), gospodarz czy gość, runda, dwumecz, dogrywka i karne.
+- `conditions` — wiatr (kierunek, siła), pogoda, stan murawy.
+- `difficulty` — poziom trudności kariery.
+- `inventory` — napoje dostępne do użycia w przerwie.
 
-### 3.2. Siła rywala → trudność każdej akcji `[OBS]`
+## 7. Wyjście: `MatchReport`
 
-Każda drużyna ma osobne oceny obrony, pomocy i bramkarza. Im lepszy rywal:
-- obrońcy **szybciej dobiegają** i wcześniej ruszają (krótsze okno decyzji),
-- ciaśniej zamykają linie podania i częściej przechwytują,
-- **bramkarz lepiej broni**: szybsza reakcja, większy zasięg, lepsze ustawienie, mniej błędów, rzadsze wypuszczenie piłki,
-- mur przy wolnym jest lepiej ustawiony, krycie przy rożnym ciaśniejsze,
-- bohater dostaje mniej czystych okazji, a więcej sytuacji pod presją,
-- symulacja reszty meczu częściej kończy się golem rywala.
+- wynik, strzelcy, przebieg minutowy (do relacji i powtórek),
+- minuty bohatera, czy wszedł z ławki, czy został zmieniony,
+- gole, asysty, podania celne/niecelne z długością każdego, strzały celne/niecelne, zmarnowane czyste okazje, przechwyty udane/nieudane, dryblingi, główki, stałe fragmenty,
+- kartki, faule, kontuzja (typ, liczba tygodni),
+- energia zużyta i końcowa,
+- **punkty meczowe** i **ocena 1–10**, tytuł Zawodnika Meczu,
+- lista momentów z identyfikatorami, opisem i wartością (do uzasadnień relacji),
+- skrót deterministyczny (hash) wejścia i gestów.
 
-Słaby rywal = odwrotnie. Różnica między dnem najniższej ligi a finałem najważniejszego pucharu ma być **odczuwalna w pierwszej akcji meczu**, a nie tylko w statystykach.
-
-### 3.3. Siła własnej drużyny i partnerów
-- Lepsi partnerzy lepiej wychodzą na pozycję, pewniej przyjmują, częściej wykańczają podanie bohatera (asysta).
-- Lepsza drużyna = więcej okazji ofensywnych, mniej defensywnych; słaba drużyna = odwrotnie, a wynik częściej zależy od bohatera.
-- Transfer do lepszego klubu to więcej okazji, ale silniejsza liga i większa konkurencja o skład.
-
-### 3.4. Energia → wszystko
-- Energia skaluje efektywne umiejętności: zmęczony zawodnik ma krótszą strzałkę, mniejszą rotację, wolniejszy dobieg.
-- Mecz, trening i aktywności towarzyskie zużywają energię; czas i odpoczynek ją odnawiają.
-- Zbyt niska energia przed meczem = miejsce na ławce (wejście w drugiej połowie, co irytuje trenera) albo brak występu `[W][R]`.
-- **Zaangażowanie (work rate)** ustawiane przed i w trakcie meczu, od niskiego do wysokiego: wysokie = więcej okazji i zadowolony trener, ale szybszy drenaż energii; niskie nie psuje relacji, o ile bohater podaje, strzela i nie marnuje sytuacji `[R]`.
-- Napój w przerwie meczu przywraca energię na drugą połowę `[R]`.
-
-### 3.5. Wynik akcji → relacje `[W]`
-- **Gole** → relacja z **trenerem** (i zainteresowanie selekcjonera).
-- **Podania i asysty** → relacja z **drużyną**.
-- **Okazje, widowiskowa gra, zwycięstwa** → relacja z **kibicami**.
-- Zmarnowana czysta sytuacja, strata, samolubny strzał przy lepiej ustawionym partnerze → spadki odpowiednich relacji.
-- Na początku kariery najważniejsza jest drużyna: **koledzy, którzy cię nie lubią, nie podają ci piłki** → mniej okazji `[R]`.
-
-### 3.6. Relacje → mecz i kariera
-- **Trener**: skład/ławka/trybuny, opaska kapitana, zgoda na renegocjację, wystawienie na listę transferową przy złej relacji.
-- **Drużyna**: liczba podań do bohatera (częstość okazji), jakość współpracy.
-- **Kibice**: wartość rynkowa, oferty sponsorów, zainteresowanie większych klubów.
-- **Poziom gwiazdy (Star Rating)** = pochodna relacji trener + drużyna + kibice `[W]`; skala 1–10. Wyznacza oferty kontraktów (oferty zależą od poziomu gwiazdy, **nie** od poprzedniego kontraktu `[W]`), zainteresowanie klubów i **ceny napojów** (rosną z każdym poziomem, płace rosną z opóźnieniem `[W]`).
-
-### 3.7. Sprzęt → umiejętności
-Buty dodają premie do Szybkości/Siły/Techniki **na określoną liczbę meczów**, potem się zużywają (sekcja 9). Premia działa w meczu natychmiast i jest widoczna w długości strzałki/rotacji.
-
-### 3.8. Warunki meczu
-Wiatr znosi piłkę (mocniej przy długim locie) `[R]`; gospodarz/gość; ranga meczu (finał, derby, mecz o awans) podbija stawkę relacji i nagród.
-
-### 3.9. Wiek i zaniedbanie
-- Każda umiejętność ma **zegar**: nietrenowana przez kilka tygodni traci punkt `[W]` (ok. 7–8 tygodni `[R]`).
-- Po trzydziestce rośnie tempo spadku fizycznych umiejętności i koszt energii `[K]`.
+Raport zapisywany **raz, atomowo, zanim gracz zobaczy podsumowanie**. Ubicie aplikacji w dowolnej chwili nie pozwala powtórzyć meczu ani zduplikować nagrody. Mecz przerwany wznawia się od ostatniego zakończonego momentu.
 
 ---
 
-## 4. START KARIERY
+# CZĘŚĆ III — MACIERZ ZALEŻNOŚCI (serce tego promptu)
 
-1. Kreator: imię, nazwisko, narodowość, wygląd (sekcja 10), pozycja, lepsza noga.
-2. Bohater ma **16 lat**, minimalne umiejętności, zero pieniędzy, **nie ma klubu**.
-3. Wybór kraju. Kariera zaczyna się w **najniższej klasie rozgrywkowej** tego kraju.
-4. **Testy/trialsy** `[wymaganie właściciela]`: seria sesji treningowych i sparing. Wynik (gwiazdki z minigier + występ w sparingu) decyduje, ile klubów najniższej ligi złoży ofertę i na jakich warunkach. Słaby wynik = jedna oferta od najsłabszego klubu, nigdy zero (kariera zawsze rusza).
-5. Pierwszy kontrakt: symboliczna płaca (rzędu 1 jednostki za mecz, premie 0) `[W]`.
-6. Poziomy trudności: normalny i **trudny** (m.in. inne wyceny transferowe) `[W]`.
+Każdą zależność zaimplementuj jako jawną, nazwaną funkcję z testem „ten sam gest, inne dane → mierzalnie inny rezultat". Zbuduj ekran deweloperski, na którym suwakami zmienia się każdą zmienną i od razu widać skutek na boisku.
+
+## 8. Pięć umiejętności bohatera
+
+NSS ma pięć umiejętności `[W]`: **Szybkość (Pace), Siła (Power), Technika (Technique), Wizja (Vision), Rzuty wolne (Free Kicks)**. Zachowaj tę piątkę jako warstwę widoczną dla gracza (skala 0–100) i zmapuj ją na 13 szczegółowych atrybutów istniejącego silnika (`PLAYER_ATTRIBUTES.md`), żeby nie ruszać fizyki.
+
+### 8.1. Siła
+- Maksymalny zasięg i prędkość piłki `[W]`.
+- **Im niższa Siła, tym krótsza strzałka naciągu i mniejszy pasek mocy** `[OBS]`. Zawodnik z Siłą 10 fizycznie nie dogra długiej piłki ani nie uderzy z 30 metrów — strzałka kończy się wcześniej, choćby gracz ciągnął palec przez cały ekran.
+- Wysoka Siła nie utrudnia krótkich zagrań (dolna część zakresu zawsze precyzyjna).
+- Wpływa na siłę główki i wyrzutu z autu `[K]`.
+- Przykład kalibracji startowej `[K]`: maks. zasięg podania = 18 m + 0,42 m × Siła; maks. prędkość strzału = 16 m/s + 0,18 m/s × Siła.
+
+### 8.2. Technika
+- Ile rotacji i podkręcenia da się nadać piłce `[W]` — przy niskiej punkt uderzenia z boku piłki daje ledwie widoczny łuk, przy wysokiej pełną „bananówkę".
+- Wielkość „słodkiego punktu" na piłce i tolerancja błędu kontaktu.
+- Okno czasowe przy piłce w ruchu: wolej, główka, uderzenie z pierwszej piłki.
+- Pewność przyjęcia mocnego podania.
+- Razem z Rzutami wolnymi decyduje o podcinkach i podkręceniu ze stojącej piłki `[W]`.
+
+### 8.3. Wizja
+- **Ilu partnerów jest widocznych/podświetlonych jako opcja podania** `[W]`. Niska Wizja: widzisz najbliższego. Wysoka: wszystkich, łącznie z wbiegającym za plecy obrońców.
+- Czy widać, że partner jest na spalonym `[W]`.
+- Długość podglądu toru piłki i przewidywanego miejsca spotkania z partnerem.
+- Jak wcześnie pojawia się wskazówka biegu partnera i luka w obronie.
+- Zasięg kadru kamery w momencie decyzji `[K]`.
+
+### 8.4. Szybkość
+- Zasięg i czas dojścia przy przechwycie `[W]`.
+- Drybling i mijanie obrońców `[W]`; **w wyższych ligach drybling bez wysokiej Szybkości staje się bardzo trudny** `[R]`.
+- Długość okna decyzji, zanim dobiegnie obrońca (szybszy bohater odrywa się dalej).
+- Szansa dojścia do prostopadłej piłki i dobitki.
+
+### 8.5. Rzuty wolne
+- Jak często bohater jest wyznaczany do wolnych i karnych `[W]`. Wysoka wartość = regularne „darmowe" okazje co 2–3 mecze `[R]`; niska = wykonuje je kto inny.
+- Długość linii celowania, stabilność celownika, wielkość strefy błędu przy stojącej piłce.
+- Poradniki NSS są tu sprzeczne (jedni radzą trenować, inni odpuścić, bo „wykonujesz wszystkie") `[R]` — zbalansuj tak, by była to realna decyzja buildu, nie pułapka.
+
+## 9. Co jeszcze zmienia akcję na boisku
+
+### 9.1. Siła rywala `[OBS]`
+Każda drużyna ma osobne oceny obrony, pomocy i bramkarza (0–100). Im lepszy rywal:
+- obrońcy **szybciej dobiegają**, wcześniej ruszają i lepiej przewidują kierunek → krótsze okno decyzji,
+- ciaśniej zamykają linie podania, częściej przechwytują i blokują strzały,
+- **bramkarz lepiej broni**: krótszy czas reakcji, większy zasięg, lepsze ustawienie, rzadziej wypuszcza piłkę, lepiej wychodzi do sam na sam i do dośrodkowań,
+- mur przy wolnym wyższy i lepiej ustawiony, krycie przy rożnym ciaśniejsze,
+- bohater dostaje mniej czystych sytuacji, więcej pod presją i z gorszych pozycji,
+- symulowane fragmenty meczu częściej kończą się golem rywala.
+
+Tabela startowa `[K]` (ocena formacji 10 → 95): czas reakcji bramkarza 0,42 s → 0,16 s; prędkość dobiegu obrońcy 5,2 → 8,6 m/s; opóźnienie startu obrońcy 0,55 s → 0,10 s; szansa wypuszczenia piłki 30% → 4%. Różnica między dnem najniższej ligi a finałem najważniejszego pucharu ma być **odczuwalna w pierwszej akcji meczu**.
+
+### 9.2. Siła własnej drużyny
+- Lepsi partnerzy lepiej wychodzą na pozycję, pewniej przyjmują, częściej wykańczają podanie (asysta) i celniej dogrywają do bohatera.
+- Lepsza drużyna = więcej okazji ofensywnych, mniej defensywnych. Słaba = odwrotnie, a wynik częściej zależy od bohatera.
+- Transfer do lepszego klubu: więcej i lepszych okazji, ale silniejsza liga i konkurencja o skład.
+
+### 9.3. Energia
+- Skaluje wszystkie efektywne umiejętności: zmęczony zawodnik ma krótszą strzałkę, mniejszą rotację, wolniejszy dobieg, węższy słodki punkt. Start `[K]`: pełna moc powyżej 60% energii, liniowy spadek do 70% wartości przy 0%.
+- Energia spada w trakcie meczu z każdą akcją i z upływem minut; tempo zależy od zaangażowania.
+- Bardzo niska energia w meczu = ryzyko skurczu/kontuzji i zmiany przez trenera `[K]`.
+
+### 9.4. Zaangażowanie (work rate) `[R]`
+- Ustawiane przed meczem i zmieniane w trakcie, od niskiego do wysokiego.
+- Wysokie: **najwięcej okazji**, zadowolony trener, najszybszy drenaż energii.
+- Niskie: mniej okazji, oszczędność energii; **nie psuje relacji, o ile bohater podaje, strzela i nie marnuje sytuacji**.
+- Start `[K]`: okazje na mecz 4 / 7 / 10, koszt energii 25% / 40% / 60%.
+
+### 9.5. Relacja z drużyną → liczba okazji
+- Koledzy, którzy cię nie lubią, **nie podają ci piłki** `[R]`. Relacja 0–100% skaluje liczbę okazji mnożnikiem od ok. 0,5 do 1,25 `[K]`.
+- Na początku kariery to najważniejsza relacja `[R]`.
+
+### 9.6. Kolejność liczenia efektywnej umiejętności
+`efektywna = clamp( (bazowa + buty + napój + cecha/perk) × forma × wiek × energia , 0 , limit )`
+Limit ponad 100 możliwy tylko dzięki butom (premia ma być widoczna gołym okiem).
+
+### 9.7. Buty
+Premia do Szybkości/Siły/Techniki na określoną liczbę meczów (sekcja 22). Cechy specjalne:
+- **Kontrola** — pewniejsze przyjęcie, większy słodki punkt.
+- **Podkręcenie** — możliwość **korygowania toru piłki już po strzale** (dodatkowy ruch palcem w locie zakrzywia lot) `[R]`. To osobna, bardzo satysfakcjonująca mechanika — zaimplementuj ją w silniku jako opcjonalny „aftertouch" skalowany cechą buta.
+
+### 9.8. Warunki
+- **Wiatr** znosi piłkę, mocniej przy długim locie i wysokiej piłce `[R]`; pokazany przed akcją.
+- Deszcz: szybsza, śliska piłka, trudniejsze przyjęcie `[K]`.
+- Gospodarz/gość: głośność i wsparcie trybun, lekka premia formy u siebie `[K]`.
+- Ranga meczu: większe wahania relacji i nagród, bardziej nerwowy celownik w finale przy niskim opanowaniu `[K]`.
+
+### 9.9. Rola i status
+- Pozycja zmienia miks momentów (sekcja 13.3).
+- Rezerwowy gra tylko drugą połowę → połowa okazji, zirytowany trener `[W][R]`.
+- **Kapitan** może przed zagraniem **ustawić partnerów na boisku** (wskazać im pozycję/bieg) — tworzy sobie asysty i wolne pole `[W]`.
+
+### 9.10. Wiek i zaniedbanie
+- Każda umiejętność ma **zegar zaniku**: nietrenowana przez ok. 7–8 tygodni traci punkt `[W][R]`.
+- Po 30. roku życia zegary przyspieszają, rośnie koszt energii meczu, spada regeneracja `[K]`.
+
+## 10. Od boiska do kariery
+
+### 10.1. Punkty meczowe i ocena
+- Każda akcja ma wartość punktową: gol, asysta, **podanie wyceniane długością — powyżej ok. 15 m liczy się jako „dobre"** `[R]`, kluczowe podanie, udany przechwyt, wygrany drybling, strzał celny, strzał obroniony, pudło, strata, zmarnowana czysta sytuacja (ujemne).
+- Suma → ocena 1–10 i wybór Zawodnika Meczu.
+- **Pierwszy mecz w klubie liczy się podwójnie** dla relacji (pierwsze wrażenie) `[R]`.
+
+### 10.2. Wynik akcji → relacje `[W]`
+- **Gole** → **Trener** (i uwaga selekcjonera).
+- **Podania i asysty** → **Drużyna**.
+- **Stworzone okazje, widowiskowość, zwycięstwa** → **Kibice**.
+- Trenera obchodzi twój występ niezależnie od wyniku meczu; kibiców uspokaja tylko wygrywanie `[R]`.
+- Samolubny strzał przy lepiej ustawionym partnerze → −Drużyna; strata w prostej sytuacji → −Trener; seria porażek → −Kibice.
+
+### 10.3. Relacje → mecz i kariera
+- **Trener** `[W]`: między 55% a 100% nie robi różnicy; **poniżej 50% — ławka**; **poniżej 10% — odsunięcie od składu**; decyduje o opasce, zgodzie na nowy kontrakt, liście transferowej.
+- **Drużyna**: liczba okazji (9.5).
+- **Kibice**: wartość rynkowa, sponsorzy, zainteresowanie większych klubów.
+- **Sponsorzy**: poniżej ok. 1/3 zrywają umowy `[W]`; trzymaj powyżej 60%, by ich nie tracić `[W]`.
+- **Partner/partnerka**: poniżej ok. 60% uderza publicznie w trenera i kolegów `[R]`.
+
+### 10.4. Poziom gwiazdy (Star Rating, SR 1–10)
+- Pochodna trzech relacji: **Trener + Drużyna + Kibice** `[W]`, podnoszona i obniżana po meczach.
+- Wyznacza: **oferty kontraktów** (zależą od SR, a **nie** od poprzedniej umowy `[W]`), zainteresowanie klubów, ceny napojów i sztabu (rosną z SR, płace gonią z opóźnieniem `[W]`), dostępność sponsorów, próg powołań.
+- Gracz widzi pasek postępu do następnej gwiazdki i listę „co cię dzieli".
 
 ---
 
-## 5. PĘTLA TYGODNIA
+# CZĘŚĆ IV — KARIERA
 
-Kalendarz sezonu: liga + puchary + (później) rozgrywki kontynentalne + terminy reprezentacji. Między meczami gracz ma ograniczony budżet **czasu i energii** i wybiera:
+## 11. Start
 
-- trening umiejętności,
-- aktywności relacyjne (drużyna, partner/partnerka, trener, sponsorzy),
-- sklep, styl życia, kasyno, stajnia,
-- odpoczynek.
+1. **Kreator**: imię, nazwisko, narodowość, płeć postaci, wygląd (sekcja 24), pozycja, lepsza noga, numer.
+2. Bohater ma **16 lat**, wszystkie umiejętności bardzo niskie, zero pieniędzy, **nie ma klubu** `[WŁ]`.
+3. Wybór kraju; kariera rusza w **najniższej klasie rozgrywkowej** tego kraju.
+4. **Testy** `[WŁ]`: 5 sesji (po jednej na umiejętność, w formie minigier treningowych — to jednocześnie samouczek sterowania) + **sparing próbny** (krótki mecz, 4–5 momentów). Wynik decyduje o liczbie i jakości ofert:
+   - świetny: 3 oferty, w tym klub z czołówki najniższej ligi, lepsza płaca i miejsce w składzie,
+   - średni: 2 oferty,
+   - słaby: 1 oferta od najsłabszego klubu, start na ławce. **Nigdy zero** — kariera zawsze rusza.
+   Każda oferta pokazuje: płacę, premie, rolę (skład/ławka), siłę drużyny, oczekiwania trenera.
+5. Pierwszy kontrakt symboliczny: płaca 1 za mecz, premia za gol 0–1, za asystę 0 `[W]`.
+6. Poziom trudności: **normalny** i **trudny** (silniejsi rywale, niższe wyceny, szybszy zanik) `[W]`.
+7. Kilka slotów kariery `[R]`.
 
-Zdarzenia losowe wchodzą między aktywnościami. Potem: odprawa (skład, rywal, rola), mecz, podsumowanie, nagrody, zmiany relacji. Cała pętla ma trwać 3–6 minut.
+## 12. Pętla tygodnia
+
+Ekran-centrum kariery pokazuje: najbliższy mecz, energię, pięć relacji, SR, pieniądze, zegary zaniku, powiadomienia. Między meczami gracz wydaje **energię** (nie ma osobnej waluty czasu) na:
+
+- trening wybranej umiejętności,
+- minigrę relacyjną i aktywności (drużyna, partner, sponsor),
+- zakupy, wizytę u fryzjera/tatuażysty,
+- odpoczynek (przejście do meczu).
+
+Zdarzenia losowe pojawiają się 0–2 razy na tydzień. Potem odprawa → mecz → podsumowanie → wypłata → zmiany relacji → tabela. Cała pętla: 3–6 minut. Gdy energia jest zbyt niska na pełny mecz, ekran-centrum pokazuje wyraźne ostrzeżenie „Rezerwowy" `[W]`.
+
+Kluczowa technika z NSS do zachowania `[W]`: przy energii 45–60% opłaca się najpierw zrobić trening (zużyć resztę), a dopiero potem wypić napój — ekonomia energii ma mieć takie małe, odkrywalne optymalizacje.
+
+## 13. Mecz w karierze
+
+### 13.1. Przebieg
+- Odprawa: rywal i jego trzy oceny, tabela, ranga, pogoda i wiatr, rola bohatera, wybór zaangażowania, założone buty.
+- Relacja tekstowa minuta po minucie; bohater wchodzi w kluczowych momentach `[O]`.
+- Przerwa: możliwość wypicia napoju `[R]`, zmiana zaangażowania.
+- Koniec: podsumowanie (sekcja 13.4).
+
+### 13.2. Typy momentów
+Podanie (do nogi, prostopadłe, dośrodkowanie), strzał (z miejsca, z biegu, sam na sam, z dystansu), piłka w ruchu (wolej, uderzenie z pierwszej piłki, główka), przechwyt, drybling, rzut wolny (strzał lub wrzutka), rzut karny, rzut rożny. Seria karnych po remisie w meczach pucharowych.
+
+### 13.3. Miks według pozycji `[K]`
+- Napastnik: 55% strzały/wykończenie, 25% podania, 10% główki, 10% reszta.
+- Skrzydłowy: 35% dośrodkowania, 25% drybling, 25% strzały, 15% reszta.
+- Pomocnik: 50% podania, 20% strzały z dystansu, 20% przechwyty, 10% stałe fragmenty.
+- Obrońca: 50% przechwyty i odbiory, 30% podania, 20% główki przy stałych fragmentach.
+Zmiana pozycji możliwa na prośbę trenera lub przy transferze.
+
+### 13.4. Podsumowanie meczu
+Wynik, ocena, Zawodnik Meczu, statystyki, **zmiany pięciu relacji z uzasadnieniem każdej**, postęp SR, energia, zużycie butów (−1 mecz), zegary zaniku, wypłata (płaca + premie + sponsorzy + opaska), a na końcu ekran wypłaty z wyborem „odbierz / podwój za reklamę" (sekcja 31).
+
+### 13.5. Dyscyplina i zdrowie `[K]`
+- Faule w odbiorze → żółte/czerwone kartki → zawieszenia (limit kartek w lidze).
+- Kontuzje: lekkie (1–2 tygodnie), średnie (3–6), poważne (do końca sezonu). Ryzyko rośnie przy niskiej energii i wysokim zaangażowaniu. Rehabilitacja zatrzymuje zegary zaniku tylko częściowo.
+
+## 14. Trening `[W]`
+
+- Pięć minigier, po jednej na umiejętność, **na tej samej fizyce i sterowaniu co mecz**:
+  - **Szybkość** — przeprowadź piłkę slalomem między pachołkami, nie dotykając ich; wyżej dochodzi limit czasu.
+  - **Siła** — strzel bramkarzowi; pudło lub obrona = błąd.
+  - **Technika** — zagraj piłkę między dwa słupki; słupek lub obok = błąd.
+  - **Wizja** — traf piłką w stojącą na boisku figurę/cel.
+  - **Rzuty wolne** — wolny nad murem w wyznaczoną strefę bramki `[K]`.
+  - Na wyższych poziomach: wiatr, ruchome cele, mniejsze bramki, większe odległości, limit czasu.
+- Sesja = **3 próby**. Wynik 1–3 gwiazdki zależnie od liczby błędów; **3 błędy = brak przyrostu**. Przyrost zależy od tego, w której próbie się udało (np. dojście do progu 60 wymaga sukcesu w pierwszej próbie) `[R]`.
+- Koszt energii stały, niezależny od liczby wykorzystanych prób (ok. 40% paska na początku) `[R]`.
+- Trudność rośnie z poziomem: do połowy paska łatwo, potem minigry stają się naprawdę wymagające `[R]` — ale uczciwie: zawsze wykonalne dobrym gestem.
+- **Zegar zaniku**: udany trening resetuje zegar tej umiejętności; **nieudany nie resetuje**; napój z premią umiejętności resetuje `[W]`.
+- Darmowe ćwiczenia bez przyrostu i kosztu (także do przetestowania butów przed zakupem `[W]`).
+
+## 15. Energia i napoje `[W]`
+
+- Pasek 0–100%. Regeneracja po meczu i między tygodniami; trener personalny ją przyspiesza.
+- **Uczciwość ponad NSS:** sam odpoczynek wystarcza do normalnej gry co mecz. Napoje przyspieszają i dają premie, nie odblokowują. (Energia w NSS to najczęstsza skarga graczy — „ustawiona ekonomia", „powinna odnawiać się z czasem" `[R]`.)
+- Napoje za walutę gry; cena rośnie z SR:
+
+| Napój | Efekt | Cena |
+|---|---|---|
+| Klasyczny | energia | 3×SR − 1 (SR1 = 2, SR2 = 5) |
+| Umiejętności | energia + premia umiejętności, reset zegara | 5×SR − 1 |
+| Urok | energia + premia relacji | 5×SR − 1 |
+| Złoty | energia + obie premie | 7×SR − 1 |
+| Błyskawica | energia + potrójna premia umiejętności i relacji | najdroższy; pakiet ×4 |
+
+- Zapas w ekwipunku; użycie przed meczem, **w przerwie**, przed treningiem.
+- Opłaca się kupować zapas tuż przed awansem na kolejną gwiazdkę `[R]` — zachowaj tę odkrywalną strategię.
+- Darmowy napój za dobrowolną reklamę `[W]` (drugi i ostatni punkt reklamowy w grze).
+
+## 16. Relacje `[O][W][R]`
+
+Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorzy**. Po powołaniu osobno: **Selekcjoner, Drużyna narodowa, Kibice kadry**.
+
+- **Minigra relacyjna** — w NSS „pary" (memory) `[R]`: dobry wynik podnosi wybraną relację, kosztuje sporo energii. Zaprojektuj własną, ładną minigrę o tej samej funkcji (pamięć/refleks, 30–45 sekund), z wyborem relacji, na którą idzie nagroda.
+- **Aktywności**: wyjście z drużyną (+Drużyna, −energia, ryzyko gniewu trenera przed meczem), dodatkowy trening u trenera (+Trener, −energia), spotkanie z kibicami (+Kibice), wydarzenie sponsora (+Sponsorzy, pieniądze, −energia).
+- **Partner/partnerka**: pojawia się, gdy poziom stylu życia przekroczy próg `[R]`. Randki: drinki, weekendowy wyjazd, kwiaty — co kilka tygodni `[R]`. Zaniedbany partner krytykuje w prasie trenera i kolegów; przy relacji bliskiej zera odchodzi. Daje premię do regeneracji i morale `[K]`. W pełni opcjonalny — brak związku nie karze sportowo. Wersja męska i żeńska.
+- **Wywiady = krótka minigra/wybór** `[W]`: udany daje premię do relacji, nieudany karę, „zerowy" nic nie zmienia.
+- Każda zmiana ma uzasadnienie: „−6 Drużyna: strzał z ostrego kąta przy wolnym partnerze, 67'".
+
+## 17. Kontrakty `[W]`
+
+- Kontrakt = **płaca za mecz – premia za gol – premia za asystę** (np. 2-1-0), plus premie za zwycięstwo, czyste konto (obrońca), trofea `[K]`, długość w sezonach.
+- Po awansie na wyższą gwiazdkę, przy dobrej relacji z trenerem, można poprosić o nową umowę. Jeśli trener nie jest gotów: relacja lekko spada, ale **mówi, czego oczekuje** `[R]`.
+- **Negocjacje = minigra ryzyka**. W NSS „wyżej–niżej", maks. 4 trafienia, można przerwać i zabrać dotychczasowy wynik:
+  - 2 trafienia: +1 płaca,
+  - 3 trafienia: +1 płaca, +1 premia za gol,
+  - 4 trafienia: +2 płaca, +1 gol, +1 asysta.
+  - Porażka: **−20% Trener**, możliwe zerwanie rozmów, **nawet utrata opaski kapitana**.
+  Zaprojektuj własną minigrę „pchnij szczęście" o tej samej strukturze ryzyka — nie kopię karcianą.
+- Agent podnosi wszystkie składniki procentowo (sekcja 23).
+
+## 18. Transfery i kluby
+
+- Okna transferowe: letnie i zimowe. Oferty przychodzą losowo, częściej przy dobrej formie, wysokich Kibicach, SR i aktywnych sponsorach `[W]`.
+- Każda oferta: klub, liga, siła drużyny, rola, kontrakt, opłata za podpis (przez agenta), reakcja kibiców obecnego klubu.
+- **Pułapka zbyt wczesnego awansu**: trudność w wyższych ligach rośnie szybciej niż umiejętności `[R]` — pokaż graczowi prognozę trudności.
+- Wartość rynkowa rośnie z formą, SR, tytułami Zawodnika Meczu, trofeami i sponsorami `[R]`.
+- Klub może wystawić bohatera na listę, wypożyczyć, nie przedłużyć umowy; bohater może prosić o transfer (−Kibice, −Trener) `[K]`.
+- Lojalność: lata i mecze w jednym klubie są osiągnięciami `[W]` i dają premię Kibiców.
+
+## 19. Świat rozgrywek `[W]`
+
+- Wiele krajów na wszystkich kontynentach; każdy z piramidą 1–4 klas. **Awanse, spadki, baraże** (np. 3 ostatnie spadają, 2 pierwsze awansują + zwycięzca baraży).
+- Puchary krajowe (główny + ligowy), **trzy poziomy pucharów kontynentalnych** (faza grupowa + pucharowa; kwalifikacja przez miejsce w lidze i krajowy współczynnik).
+- Reprezentacje: eliminacje, mistrzostwa kontynentów, **mistrzostwa świata** (32 drużyny, grupy + faza pucharowa). Są kraje grywalne tylko w kadrze (bez ligi).
+- Wszystkie ligi symulowane co kolejkę (tabela, strzelcy, forma klubów). Kluby mają siłę, budżet, reputację, barwy, stadion — i zmieniają się między sezonami.
+- Nazwy fikcyjne, generowane; struktura danych gotowa na coroczną aktualizację i edytor.
+
+## 20. Reprezentacja i kapitan
+
+- Powołanie: gole, forma, SR, sponsorzy podnoszą reputację u selekcjonera `[W]`.
+- Mecze kadry wpadają w kalendarz i zużywają energię (konflikt klub–kadra).
+- **Opaska kapitana** (klub i kadra osobno): stała wypłata co mecz + **ustawianie partnerów na boisku** `[W]`; można ją stracić po nieudanej negocjacji lub spadku relacji z trenerem.
+- Wykonawca stałych fragmentów: zależny od umiejętności Rzuty wolne i statusu.
+
+## 21. Sezon i nagrody
+
+- Koniec sezonu: mistrzostwo/awans/spadek, premie, przegląd statystyk, zmiany w klubach, okno transferowe, starzenie.
+- Nagrody `[W]`: młody zawodnik roku, zawodnik roku klubu, klasy rozgrywkowej, ligi, **świata**; król strzelców, najlepszy asystent, jedenastka sezonu `[K]`.
+- Cele sezonu od trenera (np. liczba goli, miejsce w tabeli) z premią `[K]`.
 
 ---
 
-## 6. TRENING I UMIEJĘTNOŚCI `[W]`
+# CZĘŚĆ V — SKLEP, STYL ŻYCIA, WYGLĄD
 
-- Każda z 5 umiejętności ma własną **minigrę treningową**:
-  - Szybkość — prowadzenie piłki slalomem między pachołkami bez dotknięcia; na wyższych poziomach limit czasu.
-  - Siła — strzał na bramkę z bramkarzem; pudło lub obrona = błąd.
-  - Technika — zagranie piłki między dwa słupki; trafienie w słupek lub obok = błąd.
-  - Wizja — trafienie piłką w ustawiony na boisku cel/manekin.
-  - Rzuty wolne — wolny nad murem `[K]`.
-  - Na wyższych poziomach dochodzą wiatr, ruchome cele, mniejsze tolerancje.
-- Sesja = **3 próby**. Wynik 1–3 gwiazdki zależnie od liczby błędów; 3 błędy = brak przyrostu. Koszt energii jest stały, niezależnie od wykorzystanych prób (ok. 40% paska na początku kariery `[R]`).
-- Trudność rośnie z poziomem umiejętności: do połowy paska idzie łatwo, potem minigry robią się naprawdę wymagające `[R]`.
-- Nieudany trening **nie resetuje** zegara zaniku; udany lub napój „skills" — resetuje.
-- Trenuj na tej samej fizyce i tym samym sterowaniu co mecz: trening ma uczyć grać.
-- Darmowy tryb ćwiczeń bez przyrostu i bez kosztu (także do przetestowania butów przed zakupem `[W]`).
+## 22. Buty `[W]`
 
----
-
-## 7. ENERGIA I NAPOJE `[W]`
-
-- Pasek energii 0–100%. Regeneracja po meczu i z upływem czasu; trener personalny ją przyspiesza.
-- Napoje (kupowane za walutę gry, cena rośnie z poziomem gwiazdy SR):
-  - **Klasyczny** — sama energia; cena ≈ 3×SR − 1,
-  - **Skills** — energia + premia do umiejętności; ≈ 5×SR − 1,
-  - **Charm** — energia + premia do relacji; ≈ 5×SR − 1,
-  - **Gold** — energia + obie premie; ≈ 7×SR − 1,
-  - **Bolt** — energia + potrójna premia umiejętności i relacji; pakiet ×4 (w NSS za prawdziwe pieniądze).
-- Zapas napojów w ekwipunku; można wypić przed meczem, w przerwie, przed treningiem.
-- Darmowy napój za dobrowolne obejrzenie reklamy `[W]`.
-- **Wymóg uczciwości:** sam odpoczynek musi wystarczać do normalnej gry. Napoje przyspieszają, nie odblokowują.
-
----
-
-## 8. RELACJE `[O][W][R]`
-
-Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorzy** (+ osobno selekcjoner po powołaniu).
-
-- Zmieniają się po każdym meczu (sekcja 3.5), po zdarzeniach, wywiadach i aktywnościach.
-- **Minigra relacyjna „pary"** (memory: odkrywanie kart) — dobry wynik podnosi wybrane relacje; kosztuje sporo energii. Zaprojektuj własną, ładniejszą wersję o tej samej funkcji.
-- **Wyjścia z drużyną** (wieczór, kasyno): +drużyna, −energia, ryzyko gniewu trenera.
-- **Partner/partnerka**: pojawia się, gdy poziom stylu życia jest wystarczająco wysoki. Randki (drinki, weekendowy wyjazd, kwiaty) co kilka tygodni utrzymują relację; poniżej ok. 60% zaczyna publicznie krytykować trenera i kolegów, co psuje tamte relacje; bliska zera — odchodzi. Wersja męska i żeńska, opcjonalność bez kary sportowej.
-- **Sponsorzy**: poniżej ok. 1/3 paska zrywają umowy.
-- **Trener**: nieudana negocjacja kontraktu = −20%; bardzo zła relacja = ławka, utrata opaski, lista transferowa.
-- Każda zmiana relacji ma podane **uzasadnienie** („−6 Drużyna: strzał z ostrego kąta przy wolnym partnerze, 67'").
-
----
-
-## 9. SKLEP: BUTY, STYL ŻYCIA, SZTAB
-
-### 9.1. Buty `[W]` — premia do Szybkość/Siła/Technika i trwałość w meczach
+Premia do Szybkość / Siła / Technika, trwałość w meczach; po zużyciu premia znika. Własne nazwy, marki i projekty; buty widoczne na zawodniku.
 
 | Poziom | Sz | Si | Te | Mecze | Cecha |
 |---|---|---|---|---|---|
@@ -193,180 +366,239 @@ Pięć pasków 0–100%: **Trener, Drużyna, Kibice, Partner/Partnerka, Sponsorz
 | 3 | +15 | +20 | +20 | 15 | — |
 | 4 | +20 | +20 | +15 | 15 | — |
 | 5 | +25 | +25 | +25 | 25 | — |
-| Super A | +20 | +20 | +20 | 30 | **Kontrola** piłki |
-| Super B | +30 | +30 | +30 | 45 | **Podkręcenie** |
+| Super A | +20 | +20 | +20 | 30 | Kontrola |
+| Super B | +30 | +30 | +30 | 45 | Podkręcenie |
 | Super C | +40 | +40 | +40 | 100 | Kontrola |
 | Super D | +40 | +40 | +40 | 150 | Kontrola + Podkręcenie |
 
-Własne nazwy, własne marki, własny wygląd. „Kontrola" = łatwiejsze przyjęcie i większy słodki punkt; „Podkręcenie" = dodatkowa rotacja ponad limit Techniki. Buty są widoczne na zawodniku w meczu. Najwyższe w NSS były za prawdziwe pieniądze — u nas wszystko da się zdobyć grą.
+- Punkt odniesienia cenowego: najlepsze zwykłe buty ok. 70 jednostek `[R]`; ceny rosną z SR `[K]`.
+- Buty potrafią zastąpić sporą część treningu `[R]` — to celowe: gracz wybiera między inwestycją w trening a w sprzęt.
+- W NSS najlepsze buty były za prawdziwe pieniądze (częsta skarga `[R]`) — **u nas wszystko da się zdobyć grą**.
+- Dodatki `[K]`: ochraniacze (mniejsze ryzyko kontuzji), opaska/taśmy (kosmetyka).
 
-### 9.2. Styl życia `[W]` — przedmioty podnoszą **poziom stylu życia**
-
-- **Gadżety i rzeczy osobiste** (ceny 5–150): tatuaż, telefon, konsola, odtwarzacz muzyki, garnitur od projektanta, laptop, szafa grająca, srebrny łańcuch, złoty sygnet, zegarek, antyczne meble, obraz… Przedmioty **się zużywają** i tracą wartość stylu (wyjątek: tatuaż).
-- **Pojazdy** (10–1000): rower → skuter → auta → auto sportowe (110) → limuzyna (140) → helikopter (150) → jacht (175) → prywatny odrzutowiec (200) → czołg (250) → bolid (500) → myśliwiec (1000).
-- **Nieruchomości** (25–5000): kawalerka (25) → bungalow (50) → dom (75) → … → **stajnia (700)** → rezydencja (800) → winnica (900) → zamek (1000) → hotel (1250) → prywatna wyspa (1500) → centrum handlowe (2500) → wieżowiec (5000).
-- Skutki stylu życia: przyciąga partnera/partnerkę, wpływa na zadowolenie partnera, oferty sponsorów, osiągnięcia („kup wszystkie pojazdy/nieruchomości"), a u nas — osobną klasyfikację kolekcji (sekcja 16).
-
-### 9.3. Sztab `[W]` — kontrakty na liczbę meczów
+## 23. Sztab `[W]`
 
 | Poziom | Długość | Agent | Trener personalny |
 |---|---|---|---|
-| Amator | 50 meczów | +10% płaca, premia za gol, premia za asystę, sponsoring; opłata za podpis przy transferze 1× płaca | +15% regeneracji po meczu, −15% kosztu energii treningu |
+| Amator | 50 meczów | +10% płaca, premia za gol, premia za asystę, sponsoring; opłata za podpis 1× płaca | +15% regeneracji po meczu, −15% kosztu energii treningu |
 | Pro | 100 | +20%, podpis 2× | 20% / 20% |
 | Ekspert | 150 | +30%, podpis 3× | 25% / 25% |
 
-Premia agenta zaokrąglana w górę (minimum +1). Trener personalny **przypomina o treningu, zanim umiejętność straci punkt**. Cena rośnie z poziomem gwiazdy.
+- Premia agenta **zaokrąglana w górę** (minimum +1) — opłaca się nawet przy groszowej płacy `[W]`.
+- Trener personalny **ostrzega, zanim umiejętność straci punkt** `[W]`.
+- Ceny rosną z SR (Amator ok. 30 na SR1 → 75 na SR10 `[W]`). W NSS wyższe poziomy były za realne pieniądze — u nas za walutę gry.
+
+## 24. Styl życia `[W]`
+
+Zakupy podnoszą **poziom stylu życia**. Trzy kategorie, ceny startowe z NSS, własne nazwy i grafiki:
+
+- **Rzeczy osobiste** (5–150): tatuaż (5; jedyny przedmiot, który się nie zużywa), telefon (10), konsola (15), odtwarzacz muzyki (20), garnitur od projektanta, laptop, szafa grająca, srebrny łańcuch (65), złoty sygnet (70), spinki/kolczyki (75), zegarek (80), antyczne meble (100), obraz (150) i inne.
+- **Pojazdy** (10–1000): rower (10) → skuter → motocykl → auta kolejnych klas → auto sportowe (110) → pojazd futurystyczny (120) → ciężarówka (130) → limuzyna (140) → helikopter (150) → jacht (175) → prywatny odrzutowiec (200) → czołg (250) → bolid (500) → myśliwiec (1000).
+- **Nieruchomości** (25–5000): kawalerka (25) → bungalow (50) → dom (75) → … → willa wakacyjna (300) → … → rezydencja (800) → winnica (900) → zamek (1000) → hotel (1250) → prywatna wyspa (1500) → centrum handlowe (2500) → wieżowiec (5000).
+
+Skutki:
+- przedmioty osobiste **zużywają się** i z czasem tracą wartość stylu (trzeba odnawiać),
+- wysoki styl przyciąga i utrzymuje partnera/partnerkę `[R]`,
+- wpływa na oferty sponsorów i nagłówki prasowe `[K]`,
+- lepszy dom = lekka premia regeneracji (bez kumulacji z liczbą domów) `[K]`,
+- osiągnięcia „kup wszystkie pojazdy / nieruchomości" `[W]`,
+- osobny Wynik Kolekcji w rankingu (sekcja 29).
+Wskazówka balansu z NSS: większość stylu życia to cel na późną karierę `[R]`.
+
+## 25. Wygląd zawodnika
+
+Kreator i późniejsze zmiany: karnacja, twarz, fryzura, kolor włosów, zarost, tatuaże (kilka miejsc), płeć postaci, numer, sposób noszenia stroju. Usługi: fryzjer, tatuażysta. Strój zmienia się po transferze; buty i dodatki widać w meczu, profilu i powtórkach. Wygląd nie daje przewagi sportowej.
+
+## 26. Sponsorzy `[W]`
+
+- Kategorie: buty, napój sportowy, odzież sportowa, odzież codzienna, żywność, kosmetyki, zegarki, elektronika, biżuteria, samochody — po jednym sponsorze na kategorię.
+- Oferty losowe; częstsze przy dobrej formie, wysokich Kibicach, publicznych występach.
+- Wypłata co mecz; agent ją podnosi.
+- **Łatwiej stracić niż zdobyć**: słabe wyniki i niska relacja kończą umowę.
+- Sponsoring podnosi wartość transferową i reputację u selekcjonera.
+- Obowiązki: sesje i wydarzenia (energia za pieniądze i relację).
 
 ---
 
-## 10. WYGLĄD ZAWODNIKA
+# CZĘŚĆ VI — ZDARZENIA I NARRACJA
 
-Kreator i późniejsze zmiany: karnacja, fryzura, kolor włosów, zarost, tatuaż, płeć postaci, numer na koszulce. Strój klubowy zmienia się po transferze; buty i dodatki widać w meczu, na ekranie profilu i w powtórkach. Fryzjer i tatuażysta jako usługi w sklepie.
+## 27. Silnik zdarzeń `[O][R]`
 
----
+Zdarzenia z wagami zależnymi od stanu kariery (wiek, SR, relacje, pieniądze, forma, okno transferowe). Każde ma 2–3 wybory, **zawsze coś zmienia** i nigdy nie powtarza się zbyt często. Na start minimum 100 zdarzeń w danych, w kategoriach:
 
-## 11. KONTRAKTY, TRANSFERY, KLUBY `[W]`
+- **Wywiady pomeczowe i konferencje**: skromnie / arogancko / wymijająco; pytania o trenera, kolegów, transfer, kadrę.
+- **Prasa**: nagłówki o formie, plotki transferowe, zdjęcia z nocnego wyjścia, ranking talentów.
+- **Koledzy**: zaproszenie na miasto przed meczem, prośba o pożyczkę (oddadzą albo nie), konflikt w szatni, zakład o to, kto strzeli więcej (bez pieniędzy — o prestiż), urodziny, nowy zawodnik na twojej pozycji.
+- **Trener**: dodatkowy trening, prośba o grę na innej pozycji, kara za spóźnienie, rozmowa o roli, rotacja składu.
+- **Partner/partnerka**: prezenty, wyjazd, zazdrość, wypowiedź do prasy, wspólne zamieszkanie.
+- **Sponsorzy**: sesja zdjęciowa, gala, klauzula wizerunkowa po skandalu.
+- **Kibice**: autografy, akcja charytatywna, transparent, gwizdy po transferze do rywala.
+- **Łapówki i ustawianie meczów** `[O]`: duża jednorazowa kwota za słaby występ. Wybory: odmów / przyjmij / zgłoś. Przyjęcie = realne ryzyko wykrycia → zawieszenie, zerwane umowy, załamanie relacji, plama w rekordzie kariery.
+- **Zdrowie**: drobny uraz, przeziębienie, propozycja gry mimo bólu.
+- **Zdarzenia „gwarantowanej straty"**: trzeba wybrać, którą relację poświęcić `[R]`.
+- **Kamienie milowe**: 18. urodziny, setny mecz, pierwszy gol w kadrze, pożegnanie z klubem.
 
-- Kontrakt = trzy liczby: **płaca za mecz – premia za gol – premia za asystę** (np. 2-1-0), + premie za zwycięstwo/trofea `[K]`.
-- Po awansie na wyższy poziom gwiazdy, przy dobrej relacji z trenerem, można poprosić o nowy kontrakt. Jeśli trener nie jest gotów, relacja lekko spada, ale mówi, czego oczekuje `[R]`.
-- **Negocjacje = minigra ryzyka** (w NSS „wyżej–niżej", maks. 4 trafienia, można przerwać i zabrać to, co już wynegocjowane): 2 trafienia = +1 płaca; 3 = +1 płaca, +1 premia za gol; 4 = +2 płaca, +1 gol, +1 asysta. Porażka = −20% trener, możliwe zerwanie rozmów, a nawet utrata opaski. Zaprojektuj własną minigrę o tej samej strukturze ryzyka.
-- **Oferty transferowe** pojawiają się losowo, częściej przy dobrej formie, wysokich kibicach i poziomie gwiazdy; okna transferowe; agent negocjuje opłatę za podpis. Zbyt wczesne przejście do wyższej ligi jest pułapką — trudność rośnie szybciej niż umiejętności `[R]`.
-- Wartość rynkowa bohatera rośnie z formą, gwiazdą i sponsorami.
-- Klub może bohatera wystawić na listę, wypożyczyć lub nie przedłużyć umowy `[K]`.
-
----
-
-## 12. LIGI, PUCHARY, REPREZENTACJA `[W]`
-
-- Świat: wiele krajów, każdy z piramidą 1–4 klas, **awanse, spadki, baraże**; tabele wszystkich lig symulowane co kolejkę.
-- Puchary krajowe, trzy poziomy pucharów kontynentalnych (faza grupowa + pucharowa).
-- **Reprezentacja**: powołanie zależy od goli i formy; eliminacje, mistrzostwa kontynentu, mistrzostwa świata (32 drużyny, grupy + faza pucharowa). Osobny selekcjoner, osobna relacja, osobna opaska kapitana.
-- **Kapitan**: wypłata w walucie + **możliwość kierowania kolegami na boisku** (wskazywanie biegu/ustawienia przy stałych fragmentach).
-- Nagrody sezonu: młody zawodnik roku, zawodnik roku klubu / klasy rozgrywkowej / ligi / świata, król strzelców, drużyna sezonu.
-- Wszystkie nazwy klubów, lig i rozgrywek fikcyjne, generowane z danych; struktura danych ma pozwalać na łatwą coroczną aktualizację.
+Format danych: warunki wystąpienia, waga, tekst (PL/EN), wybory, skutki natychmiastowe, skutki odroczone, flagi.
 
 ---
 
-## 13. MECZ W KARIERZE — OPRAWA
+# CZĘŚĆ VII — OSIĄGNIĘCIA, STARZENIE, EMERYTURA, RANKING
 
-- Relacja tekstowa minuta po minucie między akcjami; bohater wchodzi w kluczowych momentach `[O]`.
-- Typy momentów: podanie, strzał, przechwyt, drybling, główka, wolej, wolny, karny, rożny.
-- Ocena meczowa po każdym spotkaniu, **Zawodnik Meczu**, zmiany pięciu relacji z uzasadnieniem.
-- Kartki, zawieszenia, kontuzje (przerwa w grze, rehabilitacja) `[K]`.
-- Rezerwowy gra tylko drugą połowę.
+## 28. Osiągnięcia `[W]`
 
----
+NSS ma ok. 107. Zaimplementuj co najmniej tyle, z własnymi nazwami i ikonami:
 
-## 14. ZDARZENIA LOSOWE, MEDIA, POKUSY `[O][R]`
+- **Początki**: pierwszy kontrakt, pierwszy gol, pierwsza asysta, pierwszy transfer.
+- **Mecz**: hat-trick, podwójny hat-trick, 10 podań w meczu, maksymalna ocena, maksymalna ocena 5 razy z rzędu.
+- **Zawodnik Meczu**: 1 / 10 / 25 / 50 tytułów, 20 w jednym sezonie.
+- **Sezon**: progi goli i asyst w sezonie klubowym.
+- **Kariera**: 50 / 100 / 250 / 500 goli, progi asyst i podań, 250 / 500 / 1000 występów (klub + kadra).
+- **Trofea**: mistrzostwo, puchar krajowy, puchar kontynentalny, **potrójna korona**, awans, mistrzostwo kontynentu i świata.
+- **Nagrody indywidualne**: młody zawodnik roku, zawodnik roku klubu / klasy / ligi / świata, zawodnik roku świata ×3.
+- **Lojalność**: lata i liczba meczów w jednym klubie.
+- **Kapitan**: opaska w klubie, w kadrze, mistrzostwo jako kapitan, mundial jako kapitan.
+- **Kadra**: powołanie, pierwszy gol, progi goli i zwycięstw.
+- **Relacje**: 100% z trenerem, drużyną, kibicami, partnerem, sponsorami.
+- **Umiejętności**: maksimum każdej z pięciu, maksimum wszystkich.
+- **Styl życia**: pierwszy zakup, komplet pojazdów, komplet nieruchomości, komplet sponsorów.
+- **Poziom gwiazdy**: każda gwiazdka 2–10.
 
-Silnik zdarzeń z wagami zależnymi od stanu kariery. Co najmniej 80 zdarzeń na start. Każde ma 2–3 wybory z jawnym lub ukrytym kosztem i **zawsze** coś zmienia. Kategorie:
+Każde osiągnięcie daje punkty do rankingu (sportowe do Wyniku Sportowego, pozostałe do Kolekcji) i drobną nagrodę.
 
-- **Wywiady** po meczu: odpowiedź skromna / arogancka / wymijająca → kibice, trener, drużyna.
-- **Gazety**: nagłówki o formie, plotkach, hazardzie („nałogowy hazardzista" bije w trenera, kibiców i partnera).
-- **Koledzy**: zaproszenie na miasto/do kasyna, prośba o pożyczkę, konflikt w szatni.
-- **Trener**: dodatkowy trening, prośba o grę na innej pozycji, kara za spóźnienie.
-- **Partner/partnerka**: prezenty, wyjazdy, zazdrość, wypowiedź do prasy.
-- **Sponsorzy**: sesja zdjęciowa/wydarzenie (pieniądze i relacja kosztem energii).
-- **Łapówki i ustawianie meczów** `[O]`: duża jednorazowa kwota za słaby występ; ryzyko wykrycia → zawieszenie, zerwane umowy, załamanie relacji.
-- **Kibice**: autografy, akcje charytatywne.
-- Zdarzenia „gwarantowanej straty", w których trzeba wybrać, którą relację poświęcić `[R]`.
+## 29. Starzenie i emerytura
 
----
+- Kariera biegnie od 16 lat. Szczyt fizyczny ok. 24–29 `[K]`. Po 30.: szybszy zanik Szybkości i Siły, wolniejsza regeneracja, wyższy koszt energii; Wizja i Technika trzymają się dłużej.
+- Emerytura z własnej woli w dowolnym momencie po sezonie albo gdy żaden klub nie złoży oferty `[K]`. Nie narzucaj sztywnego wieku bez powodu — niech wymusza ją spadek możliwości.
+- **Pożegnanie**: mecz pożegnalny, podsumowanie kariery (kluby, statystyki, trofea, rekordy, najlepsze gole), zamrożony **Rekord Kariery** `[O]`.
 
-## 15. SPONSORZY, KASYNO, STAJNIA `[W]`
+## 30. Ranking globalny `[WŁ]` — tego NSS nie ma
 
-**Sponsorzy.** Kategorie: buty, napój sportowy, odzież sportowa, odzież codzienna, żywność, kosmetyki, zegarki, elektronika, biżuteria, samochody. Oferty przychodzą losowo, częściej przy dobrej formie i wysokich kibicach; wypłata co mecz; słabe wyniki lub zła relacja kończą umowę (łatwiej stracić niż zdobyć). Sponsoring podnosi wartość transferową i reputację u selekcjonera.
+Dwa osobne wyniki:
 
-**Kasyno.** Ruletka, automat, blackjack, wyścigi konne — wyłącznie za walutę gry. Poniżej 18 lat ochrona wyrzuca bohatera, a trener się wścieka. Wysokie stawki i długie sesje → nagłówki prasowe i spadki relacji. Wyjście z kolegami podnosi drużynę, ale grozi gniewem trenera.
+**Wynik Sportowy (Legacy)** — jedyny, który decyduje o głównej tablicy:
+- gole, asysty, występy, średnia ocen, tytuły Zawodnika Meczu,
+- trofea ważone rangą rozgrywek i poziomem ligi,
+- nagrody indywidualne, osiągnięcia sportowe, rekordy,
+- kadra: występy, gole, turnieje,
+- szczytowy poziom umiejętności i SR,
+- mnożnik trudności; kara za udowodnioną korupcję.
 
-**Stajnia.** Po kupnie nieruchomości „stajnia" można kupować konie (bez limitu), trenować je i wystawiać w wyścigach (6 koni, kursy wg siły; nagrody za 1.–3. miejsce). Pasywne, ryzykowne źródło dochodu.
+**Wynik Kolekcji i Stylu** — osobna tablica:
+- buty, przedmioty, pojazdy, nieruchomości, sponsorzy, osiągnięcia pozasportowe, majątek.
 
----
-
-## 16. OSIĄGNIĘCIA, EMERYTURA, RANKING
-
-**Osiągnięcia** `[W]` — ponad 100, m.in.: pierwszy kontrakt, pierwszy gol, hat-trick, podwójny hat-trick, 1/10/25/50 tytułów Zawodnika Meczu i 20 w sezonie, progi podań i asyst, mistrzostwo, puchar, potrójna korona, nagrody zawodnika roku (w tym świata ×3), 250/500/1000 występów, lata i mecze w jednym klubie, kapitan klubu i kadry, mistrzostwo i mundial jako kapitan, 100% w każdej relacji, maksimum każdej umiejętności, komplet pojazdów i nieruchomości, wygrana w ruletkę/automat/blackjacka.
-
-**Emerytura** `[O]`: gracz kończy karierę z własnej woli albo wymusza to wiek/spadek umiejętności; powstaje trwały rekord kariery.
-
-**Ranking globalny** `[wymaganie właściciela — tego w NSS nie ma]`:
-- **Wynik Sportowy (Legacy)**: gole, asysty, występy, oceny, tytuły zawodnika meczu, trofea ważone rangą, nagrody indywidualne, kadra, rekordy, szczytowy poziom umiejętności.
-- **Wynik Kolekcji i Stylu**: sprzęt, przedmioty, nieruchomości, pojazdy, konie, osiągnięcia pozasportowe.
-- Dwa wyniki liczone osobno; główna tablica opiera się na sportowym. Zakupy nie mogą wynieść nikogo na szczyt.
-- Tablice: świat, kraj, liga, pozycja, sezon, wszech czasów, znajomi, zawodnicy na emeryturze. Podgląd bieżącej pozycji w trakcie kariery.
-- Odporność na oszustwa: wynik wyliczany z dziennika zdarzeń, walidacja po stronie serwera, limity wiarygodności, podpisane zapisy. Na start: Game Center; architektura gotowa na własny backend.
-
----
-
-## 17. EKONOMIA I MONETYZACJA
-
-- Jedna waluta miękka zarabiana grą (płaca, premie, sponsorzy, kapitan, nagrody, kasyno, konie).
-- **Po każdym meczu ekran wypłaty:** „Odbierz" albo „Podwój, oglądając reklamę". Odmowa nigdy niczego nie zabiera. `[wymaganie właściciela]`
-- Drugi dobrowolny punkt reklamy: darmowy napój (jak w NSS).
-- **Żadnych innych reklam.** Żadnych banerów, pełnoekranowych przerywników, wymuszeń.
-- Dostawca reklam nagradzanych przez interfejs-adapter; nagroda przyznawana tylko po potwierdzeniu obejrzenia przez SDK; brak sieci = przycisk nieaktywny, gra działa dalej.
-- Ekonomia zbalansowana tak, by gracz bez jednej reklamy przeszedł całą karierę. Symuluj automatycznie 20-sezonowe kariery botów (słaby/średni/świetny gracz × z reklamami/bez) i raportuj krzywe majątku, energii i umiejętności.
+Zasady:
+- Zakupy nie mogą wynieść nikogo na szczyt głównej tablicy.
+- Wynik rośnie przez całą karierę i jest widoczny na żywo („jesteś 1 482. na świecie wśród napastników").
+- Po emeryturze rekord zostaje na stałe; gracz może mieć wiele karier w tablicy.
+- Tablice: świat, kraj, liga startowa, pozycja, sezon rankingowy, wszech czasów, znajomi, emeryci.
+- **Odporność na oszustwa**: wynik liczony z dziennika zdarzeń i raportów meczowych, deterministyczna weryfikacja wyrywkowa (ziarno + gesty), limity wiarygodności, podpisane zapisy, walidacja po stronie serwera. Na start Game Center; architektura gotowa na własny backend.
 
 ---
 
-## 18. TECHNIKA, INTERFEJS, ZAPIS
+# CZĘŚĆ VIII — EKONOMIA I MONETYZACJA
 
-- **iOS first**: iPhone i iPad, pion i poziom wg decyzji z audytu, bezpieczne obszary, 60 kl./s, pełna gra offline (ranking i reklamy tylko online).
-- Stan kariery jako jeden wersjonowany, serializowalny obiekt + dziennik zdarzeń; migracje; autozapis po każdej decyzji; odporność na ubicie aplikacji.
-- Deterministyczna symulacja z ziarnem (ligi, zdarzenia, oferty) — testowalna.
-- Cała treść (przedmioty, buty, zdarzenia, ligi, osiągnięcia, stałe balansu) w plikach danych.
+## 31. Pieniądze
+
+- Jedna waluta miękka. Źródła: płaca za mecz, premie za gol/asystę/zwycięstwo, sponsorzy, opaska, opłata za podpis, nagrody sezonu i osiągnięć.
+- Wydatki: napoje, buty, sztab, styl życia, wygląd, aktywności relacyjne, prezenty, kary.
+- Skala z NSS `[W]`: płaca zbliżona do numeru gwiazdki, ceny napojów rosną szybciej niż płaca → presja w środku kariery. Zachowaj napięcie, usuń ścianę.
+
+## 32. Reklamy `[WŁ]`
+
+- **Po każdym meczu ekran wypłaty:** „Odbierz X" albo „Podwój do 2X — obejrzyj reklamę". Odmowa nigdy niczego nie zabiera, przyciski równej wielkości, bez odliczania i bez sztucznej presji.
+- Drugi punkt: darmowy napój za reklamę (z limitem dziennym).
+- **Żadnych innych reklam.** Zero banerów, przerywników, wyskakujących ofert. (Natarczywe reklamy to dziś główna skarga na NSS `[R]`.)
+- Dostawca reklam nagradzanych za interfejsem-adapterem; nagroda tylko po potwierdzeniu przez SDK; brak sieci = przycisk nieaktywny, gra działa dalej. Zgody prywatności i śledzenia zgodne z wymogami Apple.
+- Gra musi być w pełni przechodzalna bez jednej reklamy.
+
+## 33. Balans na botach
+
+Zbuduj symulator karier bez renderowania: boty o trzech poziomach „umiejętności palca" × z reklamami/bez × normalny/trudny, po 20 sezonów, setki przebiegów. Raportuj: krzywe majątku, energii, umiejętności, SR, wieku wejścia do najwyższej ligi, liczby okazji na mecz, rozkład ocen, odsetek karier zakończonych w każdej klasie rozgrywkowej. Poprawiaj stałe, aż:
+- słaby gracz dochodzi do środka piramidy, dobry do szczytu, świetny do nagród światowych,
+- nikt nie utyka z powodu energii lub pieniędzy,
+- żadna strategia nie dominuje (same buty, sam trening, sam work rate).
+
+---
+
+# CZĘŚĆ IX — TECHNIKA I INTERFEJS
+
+## 34. Architektura
+
+- Stan kariery jako jeden wersjonowany, serializowalny obiekt + dziennik zdarzeń; migracje między wersjami; autozapis po każdej decyzji; odporność na ubicie aplikacji; kilka slotów.
+- Deterministyczna symulacja z ziarnem (ligi, zdarzenia, oferty).
+- Warstwy: dane → reguły (czyste funkcje) → stan → prezentacja. Reguły testowalne bez UI.
+- Cała treść (przedmioty, buty, zdarzenia, ligi, osiągnięcia, stałe balansu, teksty) w plikach danych.
 - Lokalizacja od pierwszego dnia: polski i angielski.
-- **UI**: własny język wizualny, zero podobieństwa do NSS. Jeden ekran-centrum kariery, z którego wszystko jest o jedno dotknięcie. Każda liczba ma podpowiedź „co to zmienia". Dostępność: kontrast, wielkość tekstu, tryb dla daltonistów, haptyka.
+- **iOS first**: iPhone i iPad, bezpieczne obszary, 60 kl./s, mała paczka, pełna gra offline (ranking i reklamy tylko online). Zdecyduj po audycie repo, czy pakujesz obecną technologię w natywną powłokę, czy migrujesz — uzasadnij pomiarem, nie modą.
+- Zapis w chmurze i synchronizacja urządzeń jako opcja architektoniczna.
+
+## 35. Interfejs
+
+- Własny język wizualny, zero podobieństwa do NSS.
+- **Ekran-centrum** kariery: wszystko o jedno dotknięcie.
+- Lista ekranów: kreator, testy, oferty, centrum, kalendarz, odprawa, mecz, podsumowanie, wypłata, trening (wybór + 5 minigier), relacje, sklep (buty, napoje, sztab, styl życia, wygląd), ekwipunek, profil zawodnika, kontrakt i negocjacje, transfery, tabele i terminarze, kadra, zdarzenie, osiągnięcia, ranking, podsumowanie sezonu, emerytura i rekord kariery, ustawienia.
+- Każda liczba ma podpowiedź „co to zmienia". Każda zmiana animuje się z uzasadnieniem.
+- Samouczek wpleciony w testy — bez ścian tekstu.
+- Dostępność: kontrast, wielkość tekstu, tryb dla daltonistów, haptyka, obsługa jedną ręką.
+- Dźwięk: reakcje trybun zależne od rangi meczu, sygnały relacji i awansów.
 
 ---
 
-## 19. KOLEJNOŚĆ PRAC
+# CZĘŚĆ X — WYKONANIE
 
-1. Kontrakt mecz ↔ kariera + cała macierz zależności z sekcji 3, z testami.
-2. Model danych kariery, zapis, kalendarz, symulacja lig.
-3. Kreator, testy/trialsy, pierwszy kontrakt, pętla tygodnia, podsumowanie meczu.
-4. Trening (5 minigier), energia, napoje, zanik umiejętności.
-5. Relacje, minigra relacyjna, poziom gwiazdy.
-6. Sklep: buty, styl życia, sztab, wygląd.
+## 36. Kolejność prac
+
+1. Audyt repo, kontrakt `MatchSetup`/`MatchReport`, cała macierz zależności (sekcje 8–10) z testami i ekranem suwaków.
+2. Model danych kariery, zapis, kalendarz, generator świata, symulacja lig.
+3. Kreator, testy, oferty, pierwszy kontrakt, pętla tygodnia, podsumowanie meczu.
+4. Trening (5 minigier), energia, napoje, zegary zaniku.
+5. Relacje, minigra relacyjna, punkty meczowe, poziom gwiazdy.
+6. Sklep: buty (z „aftertouch"), sztab, styl życia, wygląd.
 7. Kontrakty, negocjacje, transfery, awanse/spadki, puchary.
-8. Zdarzenia losowe, wywiady, media, łapówki.
-9. Sponsorzy, kasyno, stajnia.
-10. Reprezentacja, kapitan, nagrody sezonu, osiągnięcia.
-11. Starzenie, emerytura, rekord kariery, ranking.
-12. Ekran wypłaty z reklamą nagradzaną, balans ekonomii na botach.
+8. Zdarzenia, wywiady, prasa, łapówki.
+9. Sponsorzy.
+10. Reprezentacja, kapitan (ustawianie partnerów), nagrody sezonu, osiągnięcia.
+11. Starzenie, kontuzje, emerytura, rekord kariery, ranking.
+12. Ekran wypłaty z reklamą nagradzaną, symulator botów, balans.
 13. Szlif UI, dźwięk, lokalizacja, pakiet iOS.
 
----
+Po każdym etapie gra jest uruchamialna od startu kariery do najdalszego gotowego punktu.
 
-## 20. TESTY ODBIORCZE
+## 37. Testy odbiorcze
 
-- **A. Strzałka.** Ten sam gest, Siła 10 vs 90 → mierzalnie inna maksymalna długość strzałki i zasięg piłki.
+- **A. Strzałka.** Ten sam gest, Siła 10 vs 90 → mierzalnie inna maksymalna długość strzałki i zasięg.
 - **B. Rywal.** Ta sama sytuacja i gest przeciw najsłabszej i najsilniejszej drużynie → inny czas dojścia obrońcy i inna skuteczność bramkarza na 1000 powtórzeń.
 - **C. Energia.** 100% vs 20% → krótsza strzałka, mniejsza rotacja, wolniejszy dobieg.
-- **D. Buty.** Założenie butów zmienia efektywne umiejętności; po N meczach premia znika.
-- **E. Relacja z drużyną.** 10% vs 90% → istotnie inna liczba okazji na mecz.
-- **F. Gol/podanie/okazja** zmieniają właściwą relację, z uzasadnieniem w raporcie.
-- **G. Zanik.** Nietrenowana umiejętność traci punkt po upływie zegara; trening go resetuje, nieudany — nie.
-- **H. Negocjacje.** Każdy wynik minigry daje dokładnie opisane skutki, porażka −20% trener.
-- **I. Zapis.** Ubicie aplikacji w dowolnym momencie nie duplikuje ani nie gubi nagrody.
-- **J. Kariera bota.** 20 sezonów od trialsów do emerytury bez awarii, z raportem ekonomii.
-- **K. Bez reklam.** Bot, który nigdy nie ogląda reklamy, dochodzi do najwyższej ligi.
-- **L. Ranking.** Maksymalne zakupy bez osiągnięć sportowych nie dają wysokiego Wyniku Sportowego.
+- **D. Technika.** Ten sam punkt uderzenia → inna krzywizna lotu.
+- **E. Wizja.** 10 vs 90 → inna liczba podświetlonych partnerów w tej samej sytuacji.
+- **F. Rzuty wolne.** 10 vs 90 → inna liczba stałych fragmentów na sezon.
+- **G. Buty.** Założenie zmienia efektywne umiejętności; po N meczach premia znika; „Podkręcenie" pozwala zakrzywić lot po strzale.
+- **H. Relacja z drużyną.** 10% vs 90% → istotnie inna liczba okazji.
+- **I. Trener.** <50% = ławka, <10% = poza składem.
+- **J. Gol/podanie/okazja** zmieniają właściwą relację, z uzasadnieniem.
+- **K. Zanik.** Nietrenowana umiejętność traci punkt; trening resetuje zegar, nieudany — nie.
+- **L. Napoje.** Ceny zgodne ze wzorem dla każdego SR.
+- **M. Negocjacje.** Każdy wynik minigry daje opisane skutki; porażka −20% Trener.
+- **N. Kapitan.** Ustawienie partnera zmienia jego pozycję w akcji.
+- **O. Zapis.** Ubicie aplikacji w dowolnym momencie nie duplikuje ani nie gubi nagrody.
+- **P. Kariera bota.** 20 sezonów od testów do emerytury bez awarii, z raportem.
+- **Q. Bez reklam.** Bot bez reklam dochodzi do najwyższej ligi.
+- **R. Ranking.** Maksymalne zakupy bez osiągnięć sportowych nie dają wysokiego Wyniku Sportowego.
+- **S. Brak hazardu.** W danych i kodzie nie istnieje żadna mechanika stawek.
 
----
-
-## 21. ZASADY NIEPODLEGAJĄCE DYSKUSJI
+## 38. Zasady niepodlegające dyskusji
 
 - Nie psuj i nie przepisuj działającego gameplayu.
-- Nie buduj ekranów, zanim zależność pod spodem działa i ma test.
-- Żadnych martwych statystyk, żadnych przedmiotów bez skutku.
-- Żadnych prawdziwych nazw klubów, lig, zawodników, marek. Żadnych zasobów NSS.
+- Nie buduj ekranu, zanim zależność pod spodem działa i ma test.
+- Żadnych martwych statystyk i przedmiotów bez skutku.
+- Żadnych prawdziwych nazw. Żadnych zasobów NSS. Żadnego podobieństwa interfejsu.
+- Żadnego kasyna, hazardu, wyścigów.
 - Żadnych płatnych blokad postępu. Żadnych wymuszonych reklam.
 - Nie zgłaszaj sukcesu bez uruchomienia testów. Raportuj uczciwie, co nie działa.
-- Gdy źródła NSS się różnią lub milczą (`[K]`), podejmij decyzję, zapisz ją i skalibruj na botach.
+- Gdy źródła NSS się różnią lub milczą (`[K]`), podejmij decyzję, zapisz ją w dzienniku decyzji i skalibruj na botach.
 
-## 22. PIERWSZE DZIAŁANIE
+## 39. Pierwsze działanie
 
-Przeczytaj repozytorium, wypisz parametry, które mecz już przyjmuje, zaimplementuj `MatchSetup`/`MatchReport` i testy A–C z sekcji 20. Potem idź kolejnością z sekcji 19 bez zatrzymywania. Na koniec każdego etapu: co działa, co nie, co dalej.
+Przeczytaj repozytorium. Wypisz parametry, które mecz już przyjmuje. Zaimplementuj `MatchSetup`/`MatchReport`, mapowanie pięciu umiejętności na atrybuty silnika, ekran suwaków i testy A–F. Potem idź kolejnością z sekcji 36 bez zatrzymywania. Na koniec każdego etapu krótki raport: co działa, co nie, co dalej.
 
 **ZBUDUJ. PRZETESTUJ. ZAGRAJ. POPRAW. POWTÓRZ.**

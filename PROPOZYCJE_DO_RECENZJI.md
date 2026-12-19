@@ -25,15 +25,19 @@ Ten plik **nie jest częścią** `PROMPT_2_KARIERA.md`. Zawiera: moje propozycje
 
 ## B. Rzeczy z NSS, które wymagają Twojej decyzji
 
-- **Kasyno i wyścigi.** Są w prompcie, bo NSS je ma. Symulowany hazard podnosi kategorię wiekową w App Store (zwykle 17+) i w części krajów ogranicza dystrybucję. Wcześniejszy dokument w repo (`NSS_FEATURE_INVENTORY.md`) sugerował zastąpienie go grami towarzyskimi bez stawek. Do rozstrzygnięcia przed etapem 9.
+- **Kasyno i wyścigi.** Decyzja właściciela: usunięte z gry całkowicie.
 - **Łapówki i ustawianie meczów.** Są w NSS i w prompcie jako zdarzenie z konsekwencjami. Warto zostawić, ale z opcją zgłoszenia.
 - **Prawdziwe nazwy.** NSS używa prawdziwych nazw lig i klubów. W prompcie są fikcyjne — bez licencji to jedyna bezpieczna droga na premierę w App Store.
 - **Język promptu.** Napisałem po polsku, bo całe repo jest po polsku. Jeśli Astra lepiej pracuje po angielsku — przetłumaczę.
 
 ## C. Stan researchu (uczciwie)
 
-- Sieć tej sesji blokuje bezpośrednie pobieranie stron (wiki, sklepy, poradniki). Research oparłem na wynikach wyszukiwarki: fragmentach wiki społeczności NSS (Skills, Boots, NRG, Staff, Contracts, Sponsors, Life, Star Rating, Competitions, Awards, Tips), oficjalnym opisie w sklepach oraz recenzjach i poradnikach (FourFourTwo, Pocket Gamer, WhatsOniPhone, Trusted Reviews, The Average Gamer, TouchArcade).
-- **Potwierdzone źródłami:** pięć umiejętności i ich rola, minigry treningowe i system 3 prób/gwiazdek, zegary zaniku, typy i wzór cen napojów, pełna tabela butów, poziomy agenta i trenera, struktura kontraktu i negocjacji, kategorie sponsorów, kapitan, listy stylu życia z cenami, stajnia i konie, gry w kasynie, lista rozgrywek, ok. 100 osiągnięć, zależność gol→trener / podanie→drużyna / okazje→kibice, poziom gwiazdy, work rate, wiatr, emerytura z wynikiem kariery, łapówki.
+- **Dlaczego nie czytam całych stron:** ta sesja działa w chmurze, a jej sieć przepuszcza tylko wybrane adresy. Wiki NSS, fora, sklepy, Reddit i YouTube są odcinane; Reddit dodatkowo blokuje samą wyszukiwarkę. Twój komputer nie jest podłączony do sesji (lista folderów Remote Control jest pusta). Dwie próby odblokowania stron z poziomu sesji zostały odrzucone przez serwis.
+- **Jak to odblokować:** w ustawieniach środowiska chmurowego (menu środowiska w pasku sesji → Edytuj → Dostęp do sieci) dodaj domeny lub ustaw szerszy poziom; albo uruchom sesję na własnym komputerze (aplikacja Claude Desktop lub `claude remote-control` w folderze projektu). Wtedy przeczytam całe strony wiki, wątki forów i opisy/transkrypcje filmów.
+
+
+- Research oparłem na wynikach wyszukiwarki: fragmentach wiki społeczności NSS (Skills, Boots, NRG, Staff, Contracts, Sponsors, Life, Star Rating, Competitions, Awards, Tips), oficjalnym opisie w sklepach oraz recenzjach i poradnikach (FourFourTwo, Pocket Gamer, WhatsOniPhone, Trusted Reviews, The Average Gamer, TouchArcade).
+- **Potwierdzone źródłami:** pięć umiejętności i ich rola, minigry treningowe i system 3 prób/gwiazdek, zegary zaniku, typy i wzór cen napojów, pełna tabela butów, poziomy agenta i trenera, struktura kontraktu i negocjacji, kategorie sponsorów, kapitan, listy stylu życia z cenami, lista rozgrywek, ok. 100 osiągnięć, zależność gol→trener / podanie→drużyna / okazje→kibice, poziom gwiazdy, work rate, wiatr, emerytura z wynikiem kariery, łapówki.
 - **Niepotwierdzone liczbowo (w prompcie `[K]` lub `[OBS]`):** dokładny wpływ siły rywala na szybkość obrońców i bramkarza, zależność długości strzałki od Siły (to Twoje obserwacje — wpisane jako wymagania), wiek emerytury, tempo starzenia, zasady kontuzji i kartek, minigra rzutów wolnych, pełna lista zdarzeń losowych, mechanika wypożyczeń.
 - Wartości z wiki mogą pochodzić z różnych wersji gry (wiki podaje wersję 2.14, aktualna na Androidzie to 4.3x). Traktować jako punkt startowy balansu.
 - Dokumenty `NSS_*.md` w repo mają wszystko oznaczone jako „nierozstrzygnięte" — powstały, gdy wyszukiwanie też było zablokowane. Po akceptacji mogę je zaktualizować o powyższe ustalenia.
