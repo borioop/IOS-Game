@@ -22,7 +22,7 @@ body.contact b,body.contact footer{display:none}
 body.contact header{left:auto;right:12px;transform:none}
 body.contact #reset{font-size:12px}
 body.feeding header,body.feeding footer{display:none}
-body.contact #menu{display:none}
+body.contact #menu,body.contact #mute{display:none}
 #picker{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   padding:max(16px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));
   background:#04121cf2;transform:none;left:0;max-width:none;white-space:normal;overflow:auto;z-index:5}
@@ -54,7 +54,7 @@ body.contact #menu{display:none}
 @keyframes line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style></head>
 <body><canvas></canvas>
-<header><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button></header>
+<header><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button><button id="mute" aria-label="Dźwięk">🔊</button></header>
 <footer>
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>

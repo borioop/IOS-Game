@@ -2,6 +2,8 @@ import {rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resu
 import {shopPanel,shopAction} from './shop.mjs'
 import {storyPanel,chooseStory,trophiesPanel} from './stories.mjs'
 import {leaguePanel,transfer} from './league.mjs'
+import {shared} from './sound.mjs'
+const sound=shared()
 const exercises=['Drybling 1 na 1','Strzał na bramkę','Wolej','Podanie w środku pola','Rzut wolny']
 let practice=null
 
@@ -75,7 +77,7 @@ function content(){
   if(page==='settings')return '<h1>Kariery</h1><p>Zapisy na tym urządzeniu</p>'+[1,2,3].map(i=>{
     const p=read(key(i))
     return btn('slot'+i,i+' · '+(p?esc(p.name)+' · sezon '+p.season:'Nowa kariera'),i===slot&&!demo?'hi':'')
-  }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+'<h3>Galeria karier</h3>'+gallery()
+  }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+'<h3>Dźwięk</h3>'+btn('sound','Dźwięki meczu i kibice · '+(sound.on?'włączone':'wyłączone'))+'<h3>Galeria karier</h3>'+gallery()
   if(page==='new')return creator()
   if(c.stage==='trial'){
     const n=c.tests.length
@@ -144,12 +146,16 @@ addEventListener('message',e=>{
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   arena.hidden=true
   arena.removeAttribute('srcdoc')
+  sound.scene('lobby')
+  if(!training)sound.play(r.score[0]>r.score[1]?'win':r.score[0]<r.score[1]?'lose':'applause',.6)
   root.hidden=false
   page=training&&c.stage==='hub'?'train':'home';draw()
 })
 root.onclick=e=>{
   const id=e.target.closest('button')?.dataset.id
   if(!id)return
+  if(id==='sound'){sound.toggle();return draw()}
+  sound.play(id.startsWith('buy')?'coin':id.startsWith('sign')?'win':'click')
   if(id==='create')return createPlayer()
   const n=Number(id.match(/\d+$/)?.[0])
   if(id==='home'||id==='settings')page=id

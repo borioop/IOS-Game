@@ -7,6 +7,10 @@ Plik `career.html` zawiera całą grę, grafikę i font Barlow Condensed z licen
 - **Portfel** otwiera zakupy, sponsorów i sztab. **Klub** pokazuje skład, pensję, relacje i regenerację. **Trening** rozwija pięć cech. **Liga** zawiera tabelę i klasyfikacje. **Profil** zawiera odznaki i historię występów.
 - Po ostatniej kolejce przejrzyj oferty przed rozpoczęciem nowego sezonu. Możesz zostać w klubie lub zakończyć karierę i przenieść zapis do galerii w ustawieniach.
 
+## Dźwięk
+
+Wszystkie dźwięki powstają w `sound.mjs` z oscylatorów i szumu (Web Audio), bez plików i bibliotek. Kopnięcie brzmi inaczej zależnie od siły (muśnięcie, lekkie, mocne, bomba) i rodzaju (podanie, wolej, główka). Własny dźwięk mają też: odbicie od murawy, słupek, poprzeczka, siatka, boczna siatka i dach bramki, chwyt, parada, koniuszki palców, piąstkowanie i obrona nogą bramkarza, blok rywala, przechwyt, przyjęcie, drybling i wślizg. Trybuny szumią cały mecz, głośniej gdy piłka leci na bramkę, cichną przed karnym (słychać tętno), reagują na gole, pudła i odbiory, a co jakiś czas klaszczą, bębnią lub śpiewają. Sędzia gwiżdże przy stałych fragmentach, na przerwę i na koniec. W szatni nie ma muzyki. Dźwięk włącza się po pierwszym dotknięciu ekranu i można go wyłączyć w ustawieniach (w samym meczu przyciskiem 🔊). `node sound-smoke.cjs` sprawdza w Chromium, że każdy efekt gra.
+
 ## Budowanie
 
 Node.js 22 lub nowszy. Uruchom w katalogu repozytorium.
