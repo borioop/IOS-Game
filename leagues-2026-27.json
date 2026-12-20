@@ -17,7 +17,10 @@
      "c1": "czerwony",
      "c1_hex": "#EF0107",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ashburton Grove",
+     "stadium_current": "Emirates Stadium",
+     "capacity": 60704
     },
     {
      "real": "Aston Villa",
@@ -25,7 +28,10 @@
      "c1": "bordowy",
      "c1_hex": "#670E36",
      "c2": "błękitny",
-     "c2_hex": "#95BFE5"
+     "c2_hex": "#95BFE5",
+     "stadium": "Villa Park",
+     "capacity": 36887,
+     "stadium_unsure": true
     },
     {
      "real": "AFC Bournemouth",
@@ -33,7 +39,11 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Dean Court",
+     "stadium_current": "Vitality Stadium",
+     "capacity": 12357,
+     "stadium_unsure": true
     },
     {
      "real": "Brentford",
@@ -41,7 +51,10 @@
      "c1": "czerwony",
      "c1_hex": "#E30613",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Brentford Community Stadium",
+     "stadium_current": "Gtech Community Stadium",
+     "capacity": 17250
     },
     {
      "real": "Brighton & Hove Albion",
@@ -49,7 +62,10 @@
      "c1": "niebieski",
      "c1_hex": "#0057B8",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Falmer Stadium",
+     "stadium_current": "American Express Stadium",
+     "capacity": 31876
     },
     {
      "real": "Chelsea",
@@ -57,7 +73,9 @@
      "c1": "niebieski",
      "c1_hex": "#034694",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stamford Bridge",
+     "capacity": 40173
     },
     {
      "real": "Coventry City",
@@ -65,7 +83,9 @@
      "c1": "błękitny",
      "c1_hex": "#78BCFF",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Coventry Building Society Arena",
+     "capacity": 32609
     },
     {
      "real": "Crystal Palace",
@@ -73,7 +93,9 @@
      "c1": "czerwony",
      "c1_hex": "#C4122E",
      "c2": "niebieski",
-     "c2_hex": "#1B458F"
+     "c2_hex": "#1B458F",
+     "stadium": "Selhurst Park",
+     "capacity": 25194
     },
     {
      "real": "Everton",
@@ -81,7 +103,10 @@
      "c1": "niebieski",
      "c1_hex": "#003399",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Everton Stadium",
+     "stadium_current": "Hill Dickinson Stadium",
+     "capacity": 52769
     },
     {
      "real": "Fulham",
@@ -89,7 +114,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Craven Cottage",
+     "capacity": 29589,
+     "stadium_unsure": true
     },
     {
      "real": "Hull City",
@@ -97,7 +125,10 @@
      "c1": "bursztynowy",
      "c1_hex": "#F5A12D",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "MKM Stadium",
+     "capacity": 25586,
+     "stadium_unsure": true
     },
     {
      "real": "Ipswich Town",
@@ -105,7 +136,9 @@
      "c1": "niebieski",
      "c1_hex": "#0044A9",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Portman Road",
+     "capacity": 30056
     },
     {
      "real": "Leeds United",
@@ -113,7 +146,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "żółty",
-     "c2_hex": "#FFCD00"
+     "c2_hex": "#FFCD00",
+     "stadium": "Elland Road",
+     "capacity": 37645
     },
     {
      "real": "Liverpool",
@@ -121,7 +156,9 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Anfield",
+     "capacity": 61276
     },
     {
      "real": "Manchester City",
@@ -129,7 +166,11 @@
      "c1": "błękitny",
      "c1_hex": "#6CABDD",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "City of Manchester Stadium",
+     "stadium_current": "Etihad Stadium",
+     "capacity": 61038,
+     "stadium_unsure": true
     },
     {
      "real": "Manchester United",
@@ -137,7 +178,9 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Old Trafford",
+     "capacity": 74197
     },
     {
      "real": "Newcastle United",
@@ -145,7 +188,9 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "St James' Park",
+     "capacity": 52258
     },
     {
      "real": "Nottingham Forest",
@@ -153,7 +198,9 @@
      "c1": "czerwony",
      "c1_hex": "#DD0000",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "City Ground",
+     "capacity": 30404
     },
     {
      "real": "Sunderland",
@@ -161,7 +208,9 @@
      "c1": "czerwony",
      "c1_hex": "#EB172B",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadium of Light",
+     "capacity": 49000
     },
     {
      "real": "Tottenham Hotspur",
@@ -169,7 +218,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "granatowy",
-     "c2_hex": "#132257"
+     "c2_hex": "#132257",
+     "stadium": "Tottenham Hotspur Stadium",
+     "capacity": 62850
     }
    ]
   },
@@ -188,7 +239,9 @@
      "c1": "niebieski",
      "c1_hex": "#0000A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "St Andrew's",
+     "capacity": 29409
     },
     {
      "real": "Blackburn Rovers",
@@ -196,7 +249,9 @@
      "c1": "niebieski",
      "c1_hex": "#009EE0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ewood Park",
+     "capacity": 31367
     },
     {
      "real": "Bolton Wanderers",
@@ -204,7 +259,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "granatowy",
-     "c2_hex": "#1C2C5B"
+     "c2_hex": "#1C2C5B",
+     "stadium": "Toughsheet Community Stadium",
+     "capacity": 28723,
+     "stadium_unsure": true
     },
     {
      "real": "Bristol City",
@@ -212,7 +270,9 @@
      "c1": "czerwony",
      "c1_hex": "#E21A23",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ashton Gate",
+     "capacity": 27000
     },
     {
      "real": "Burnley",
@@ -220,7 +280,9 @@
      "c1": "bordowy",
      "c1_hex": "#6C1D45",
      "c2": "błękitny",
-     "c2_hex": "#99D6EA"
+     "c2_hex": "#99D6EA",
+     "stadium": "Turf Moor",
+     "capacity": 21944
     },
     {
      "real": "Cardiff City",
@@ -228,7 +290,9 @@
      "c1": "niebieski",
      "c1_hex": "#0070B5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Cardiff City Stadium",
+     "capacity": 33280
     },
     {
      "real": "Charlton Athletic",
@@ -236,7 +300,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "The Valley",
+     "capacity": 27111
     },
     {
      "real": "Derby County",
@@ -244,7 +310,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Pride Park Stadium",
+     "capacity": 32956,
+     "stadium_unsure": true
     },
     {
      "real": "Lincoln City",
@@ -252,7 +321,11 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Sincil Bank",
+     "stadium_current": "ProAmpac Stadium",
+     "capacity": 11400,
+     "stadium_unsure": true
     },
     {
      "real": "Middlesbrough",
@@ -260,7 +333,9 @@
      "c1": "czerwony",
      "c1_hex": "#E11B22",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Riverside Stadium",
+     "capacity": 34742
     },
     {
      "real": "Millwall",
@@ -268,7 +343,9 @@
      "c1": "granatowy",
      "c1_hex": "#001D5E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "The Den",
+     "capacity": 20146
     },
     {
      "real": "Norwich City",
@@ -276,7 +353,9 @@
      "c1": "żółty",
      "c1_hex": "#FFF200",
      "c2": "zielony",
-     "c2_hex": "#00A650"
+     "c2_hex": "#00A650",
+     "stadium": "Carrow Road",
+     "capacity": 27359
     },
     {
      "real": "Portsmouth",
@@ -284,7 +363,10 @@
      "c1": "niebieski",
      "c1_hex": "#001489",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Fratton Park",
+     "capacity": 20899,
+     "stadium_unsure": true
     },
     {
      "real": "Preston North End",
@@ -292,7 +374,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "granatowy",
-     "c2_hex": "#000055"
+     "c2_hex": "#000055",
+     "stadium": "Deepdale",
+     "capacity": 23404
     },
     {
      "real": "Queens Park Rangers",
@@ -300,7 +384,9 @@
      "c1": "niebieski",
      "c1_hex": "#1D5BA4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Loftus Road",
+     "capacity": 18439
     },
     {
      "real": "Sheffield United",
@@ -308,7 +394,9 @@
      "c1": "czerwony",
      "c1_hex": "#EE2737",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Bramall Lane",
+     "capacity": 32050
     },
     {
      "real": "Southampton",
@@ -316,7 +404,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "St Mary's Stadium",
+     "capacity": 32384
     },
     {
      "real": "Stoke City",
@@ -324,7 +414,9 @@
      "c1": "czerwony",
      "c1_hex": "#E03A3E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "bet365 Stadium",
+     "capacity": 30089
     },
     {
      "real": "Swansea City",
@@ -332,7 +424,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Swansea.com Stadium",
+     "capacity": 21088
     },
     {
      "real": "Watford",
@@ -340,7 +434,9 @@
      "c1": "żółty",
      "c1_hex": "#FBEE23",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Vicarage Road",
+     "capacity": 22200
     },
     {
      "real": "West Bromwich Albion",
@@ -348,7 +444,9 @@
      "c1": "granatowy",
      "c1_hex": "#122F67",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "The Hawthorns",
+     "capacity": 26850
     },
     {
      "real": "West Ham United",
@@ -356,7 +454,9 @@
      "c1": "bordowy",
      "c1_hex": "#7A263A",
      "c2": "błękitny",
-     "c2_hex": "#1BB1E7"
+     "c2_hex": "#1BB1E7",
+     "stadium": "London Stadium",
+     "capacity": 62500
     },
     {
      "real": "Wolverhampton Wanderers",
@@ -364,7 +464,9 @@
      "c1": "złoty",
      "c1_hex": "#FDB913",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Molineux Stadium",
+     "capacity": 31750
     },
     {
      "real": "Wrexham",
@@ -372,7 +474,11 @@
      "c1": "czerwony",
      "c1_hex": "#E4002B",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Racecourse Ground",
+     "stadium_current": "STōK Cae Ras",
+     "capacity": 10771,
+     "stadium_unsure": true
     }
    ]
   },
@@ -391,7 +497,10 @@
      "c1": "niebieski",
      "c1_hex": "#0D3CA0",
      "c2": "żółty",
-     "c2_hex": "#FFD100"
+     "c2_hex": "#FFD100",
+     "stadium": "Plough Lane",
+     "stadium_current": "Cherry Red Records Stadium",
+     "capacity": 9215
     },
     {
      "real": "Barnsley",
@@ -399,7 +508,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71921",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Oakwell",
+     "capacity": 23287
     },
     {
      "real": "Blackpool",
@@ -407,7 +518,9 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F68712",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Bloomfield Road",
+     "capacity": 16616
     },
     {
      "real": "Bradford City",
@@ -415,7 +528,10 @@
      "c1": "bordowy",
      "c1_hex": "#7A1E3A",
      "c2": "bursztynowy",
-     "c2_hex": "#FFB81C"
+     "c2_hex": "#FFB81C",
+     "stadium": "Valley Parade",
+     "stadium_current": "Mbanq Valley Parade",
+     "capacity": 24840
     },
     {
      "real": "Bromley",
@@ -423,7 +539,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Hayes Lane",
+     "capacity": 5150
     },
     {
      "real": "Burton Albion",
@@ -431,7 +549,9 @@
      "c1": "żółty",
      "c1_hex": "#FFF200",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Pirelli Stadium",
+     "capacity": 6912
     },
     {
      "real": "Cambridge United",
@@ -439,7 +559,10 @@
      "c1": "bursztynowy",
      "c1_hex": "#FBBA00",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Abbey Stadium",
+     "stadium_current": "Cledara Abbey Stadium",
+     "capacity": 7937
     },
     {
      "real": "Doncaster Rovers",
@@ -447,7 +570,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Eco-Power Stadium",
+     "capacity": 15231
     },
     {
      "real": "Huddersfield Town",
@@ -455,7 +580,10 @@
      "c1": "niebieski",
      "c1_hex": "#0E63AD",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Kirklees Stadium",
+     "stadium_current": "Accu Stadium",
+     "capacity": 24121
     },
     {
      "real": "Leicester City",
@@ -463,7 +591,10 @@
      "c1": "niebieski",
      "c1_hex": "#003090",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Filbert Way",
+     "stadium_current": "King Power Stadium",
+     "capacity": 32262
     },
     {
      "real": "Leyton Orient",
@@ -471,7 +602,10 @@
      "c1": "czerwony",
      "c1_hex": "#ED1C24",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Brisbane Road",
+     "stadium_current": "Gaughan Group Stadium",
+     "capacity": 9271
     },
     {
      "real": "Luton Town",
@@ -479,7 +613,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F78F1E",
      "c2": "granatowy",
-     "c2_hex": "#002D62"
+     "c2_hex": "#002D62",
+     "stadium": "Kenilworth Road",
+     "capacity": 12056,
+     "stadium_unsure": true
     },
     {
      "real": "Mansfield Town",
@@ -487,7 +624,11 @@
      "c1": "bursztynowy",
      "c1_hex": "#FFB000",
      "c2": "niebieski",
-     "c2_hex": "#00529F"
+     "c2_hex": "#00529F",
+     "stadium": "Field Mill",
+     "stadium_current": "One Call Stadium",
+     "capacity": 9186,
+     "stadium_unsure": true
     },
     {
      "real": "Milton Keynes Dons",
@@ -495,7 +636,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Stadium MK",
+     "capacity": 30500
     },
     {
      "real": "Notts County",
@@ -503,7 +646,9 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Meadow Lane",
+     "capacity": 19841
     },
     {
      "real": "Oxford United",
@@ -511,7 +656,9 @@
      "c1": "żółty",
      "c1_hex": "#FFF200",
      "c2": "granatowy",
-     "c2_hex": "#001958"
+     "c2_hex": "#001958",
+     "stadium": "Kassam Stadium",
+     "capacity": 12500
     },
     {
      "real": "Peterborough United",
@@ -519,7 +666,11 @@
      "c1": "niebieski",
      "c1_hex": "#0064B4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "London Road",
+     "stadium_current": "Weston Homes Stadium",
+     "capacity": 13511,
+     "stadium_unsure": true
     },
     {
      "real": "Plymouth Argyle",
@@ -527,7 +678,10 @@
      "c1": "zielony",
      "c1_hex": "#00553E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Home Park",
+     "capacity": 17900,
+     "stadium_unsure": true
     },
     {
      "real": "Reading",
@@ -535,7 +689,10 @@
      "c1": "niebieski",
      "c1_hex": "#004494",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Madejski Stadium",
+     "stadium_current": "Select Car Leasing Stadium",
+     "capacity": 24161
     },
     {
      "real": "Sheffield Wednesday",
@@ -543,7 +700,9 @@
      "c1": "niebieski",
      "c1_hex": "#0E4CA1",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Hillsborough",
+     "capacity": 34835
     },
     {
      "real": "Stevenage",
@@ -551,7 +710,11 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Broadhall Way",
+     "stadium_current": "SPORTA Arena",
+     "capacity": 7800,
+     "stadium_unsure": true
     },
     {
      "real": "Stockport County",
@@ -559,7 +722,9 @@
      "c1": "niebieski",
      "c1_hex": "#0B4EA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Edgeley Park",
+     "capacity": 10852
     },
     {
      "real": "Wigan Athletic",
@@ -567,7 +732,9 @@
      "c1": "niebieski",
      "c1_hex": "#1D59AF",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Brick Community Stadium",
+     "capacity": 25138
     },
     {
      "real": "Wycombe Wanderers",
@@ -575,7 +742,9 @@
      "c1": "granatowy",
      "c1_hex": "#0A2240",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Adams Park",
+     "capacity": 10137
     }
    ]
   },
@@ -594,7 +763,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Mendizorroza",
+     "capacity": 19840
     },
     {
      "real": "Athletic Club",
@@ -602,7 +773,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "San Mamés",
+     "capacity": 53331
     },
     {
      "real": "Atlético de Madrid",
@@ -610,7 +783,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Metropolitano",
+     "stadium_current": "Riyadh Air Metropolitano",
+     "capacity": 70692
     },
     {
      "real": "FC Barcelona",
@@ -618,7 +794,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Camp Nou",
+     "stadium_current": "Spotify Camp Nou",
+     "capacity": 62652
     },
     {
      "real": "Real Betis",
@@ -626,7 +805,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio La Cartuja",
+     "capacity": 68887,
+     "stadium_unsure": true
     },
     {
      "real": "RC Celta de Vigo",
@@ -634,7 +816,10 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Balaídos",
+     "stadium_current": "Abanca Balaídos",
+     "capacity": 24791
     },
     {
      "real": "Elche CF",
@@ -642,7 +827,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Estadio Martínez Valero",
+     "capacity": 31388
     },
     {
      "real": "RCD Espanyol",
@@ -650,7 +837,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadi Cornellà-El Prat",
+     "stadium_current": "RCDE Stadium",
+     "capacity": 40000
     },
     {
      "real": "Getafe CF",
@@ -658,7 +848,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Coliseum",
+     "capacity": 16500
     },
     {
      "real": "Levante UD",
@@ -666,7 +858,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Estadi Ciutat de València",
+     "capacity": 26354
     },
     {
      "real": "CA Osasuna",
@@ -674,7 +868,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "granatowy",
-     "c2_hex": "#0A2A5E"
+     "c2_hex": "#0A2A5E",
+     "stadium": "Estadio El Sadar",
+     "capacity": 23576
     },
     {
      "real": "Rayo Vallecano",
@@ -682,7 +878,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio de Vallecas",
+     "capacity": 14708
     },
     {
      "real": "Real Madrid",
@@ -690,7 +888,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "złoty",
-     "c2_hex": "#FEBE10"
+     "c2_hex": "#FEBE10",
+     "stadium": "Estadio Santiago Bernabéu",
+     "capacity": 83186
     },
     {
      "real": "Real Sociedad",
@@ -698,7 +898,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Anoeta",
+     "stadium_current": "Reale Arena",
+     "capacity": 39313
     },
     {
      "real": "Sevilla FC",
@@ -706,7 +909,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio Ramón Sánchez-Pizjuán",
+     "capacity": 43883
     },
     {
      "real": "Valencia CF",
@@ -714,7 +919,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio de Mestalla",
+     "capacity": 49430
     },
     {
      "real": "Villarreal CF",
@@ -722,7 +929,10 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "granatowy",
-     "c2_hex": "#0A2A5E"
+     "c2_hex": "#0A2A5E",
+     "stadium": "El Madrigal",
+     "stadium_current": "Estadio de la Cerámica",
+     "capacity": 23008
     },
     {
      "real": "Racing de Santander",
@@ -730,7 +940,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Campos de Sport de El Sardinero",
+     "capacity": 22222
     },
     {
      "real": "Deportivo de La Coruña",
@@ -738,7 +950,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Riazor",
+     "stadium_current": "Abanca-Riazor",
+     "capacity": 32490
     },
     {
      "real": "Málaga CF",
@@ -746,7 +961,9 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio La Rosaleda",
+     "capacity": 30044
     }
    ]
   },
@@ -765,7 +982,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio Carlos Belmonte",
+     "capacity": 17524
     },
     {
      "real": "UD Almería",
@@ -773,7 +992,11 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de los Juegos Mediterráneos",
+     "stadium_current": "UD Almería Stadium",
+     "capacity": 17400,
+     "stadium_unsure": true
     },
     {
      "real": "FC Andorra",
@@ -781,7 +1004,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "żółty",
-     "c2_hex": "#FFDD00"
+     "c2_hex": "#FFDD00",
+     "stadium": "Estadi de la FAF",
+     "capacity": 5600,
+     "stadium_unsure": true
     },
     {
      "real": "Burgos CF",
@@ -789,7 +1015,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio El Plantío",
+     "capacity": 12194
     },
     {
      "real": "Cádiz CF",
@@ -797,7 +1025,10 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadio Nuevo Mirandilla",
+     "stadium_current": "JP Financial Estadio",
+     "capacity": 20724
     },
     {
      "real": "CD Castellón",
@@ -805,7 +1036,11 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Castalia",
+     "stadium_current": "SkyFi Castalia",
+     "capacity": 15500,
+     "stadium_unsure": true
     },
     {
      "real": "AD Ceuta FC",
@@ -813,7 +1048,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio Alfonso Murube",
+     "capacity": 6500
     },
     {
      "real": "Córdoba CF",
@@ -821,7 +1058,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Estadio Nuevo Arcángel",
+     "stadium_current": "Estadio Bahrain Victorious Nuevo Arcángel",
+     "capacity": 21822
     },
     {
      "real": "SD Eibar",
@@ -829,7 +1069,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Estadio Municipal de Ipurua",
+     "capacity": 8164
     },
     {
      "real": "Granada CF",
@@ -837,7 +1079,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Nuevo Los Cármenes",
+     "capacity": 19336
     },
     {
      "real": "UD Las Palmas",
@@ -845,7 +1089,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadio Gran Canaria",
+     "capacity": 32400
     },
     {
      "real": "CD Leganés",
@@ -853,7 +1099,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Municipal de Butarque",
+     "stadium_current": "Ontime Butarque",
+     "capacity": 12454
     },
     {
      "real": "Real Sociedad B",
@@ -861,7 +1110,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Zubieta",
+     "stadium_current": "Estadio Zubieta (Izan)",
+     "capacity": 4000
     },
     {
      "real": "Sporting de Gijón",
@@ -869,7 +1121,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "El Molinón-Enrique Castro Quini",
+     "capacity": 29371
     },
     {
      "real": "Real Valladolid",
@@ -877,7 +1131,9 @@
      "c1": "fioletowy",
      "c1_hex": "#7A2A8C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio José Zorrilla",
+     "capacity": 27618
     },
     {
      "real": "Real Oviedo",
@@ -885,7 +1141,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Carlos Tartiere",
+     "capacity": 30500
     },
     {
      "real": "Girona FC",
@@ -893,7 +1151,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadi Montilivi",
+     "capacity": 14624
     },
     {
      "real": "RCD Mallorca",
@@ -901,7 +1161,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadi Mallorca Son Moix",
+     "capacity": 26020
     },
     {
      "real": "CD Tenerife",
@@ -909,7 +1171,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadio Heliodoro Rodríguez López",
+     "capacity": 22824
     },
     {
      "real": "CD Eldense",
@@ -917,7 +1181,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio Nuevo Pepico Amat",
+     "capacity": 5776,
+     "stadium_unsure": true
     },
     {
      "real": "CE Sabadell",
@@ -925,7 +1192,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadi de la Nova Creu Alta",
+     "capacity": 11908
     },
     {
      "real": "Celta Fortuna",
@@ -933,7 +1202,10 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Balaídos",
+     "stadium_current": "Abanca Balaídos",
+     "capacity": 24791
     }
    ]
   },
@@ -944,7 +1216,7 @@
    "tier": 3,
    "real": "Primera Federación",
    "game": "Liga Hiszpańska 3",
-   "note": "Składy grup wg streszczenia komunikatu RFEF z 24.06.2026 (strona nie została otwarta bezpośrednio); 'Logroñés' przyjęto jako UD Logroñés, 'Extremadura' jako CD Extremadura (1924). Barwy niepewne: CD Coria, Ourense CF, CD Teruel, Juventud de Torremolinos, Águilas FC, CD Extremadura.",
+   "note": "Składy grup wg streszczenia komunikatu RFEF z 24.06.2026 (strona nie została otwarta bezpośrednio); 'Logroñés' przyjęto jako UD Logroñés, 'Extremadura' jako CD Extremadura (1924). Barwy niepewne: CD Coria, Ourense CF, CD Teruel, Juventud de Torremolinos, Águilas FC, CD Extremadura. Możliwe, że w grupie 1 gra UD Ourense, a nie Ourense CF (oba kluby korzystają z tego samego stadionu).",
    "teams": [
     {
      "real": "AD Mérida",
@@ -953,7 +1225,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio Romano José Fouto",
+     "capacity": 14600
     },
     {
      "real": "Arenas Club de Getxo",
@@ -962,7 +1236,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Campo Municipal de Gobela",
+     "capacity": 2000,
+     "stadium_unsure": true
     },
     {
      "real": "Athletic Club B",
@@ -971,7 +1248,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Instalaciones de Lezama",
+     "capacity": 3250
     },
     {
      "real": "Barakaldo CF",
@@ -980,7 +1259,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio de Lasesarre",
+     "capacity": 7960
     },
     {
      "real": "CD Coria",
@@ -989,7 +1270,10 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio La Isla",
+     "capacity": 3000,
+     "stadium_unsure": true
     },
     {
      "real": "CD Extremadura",
@@ -998,7 +1282,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio Francisco de la Hera",
+     "capacity": 11580
     },
     {
      "real": "CD Lugo",
@@ -1007,7 +1293,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Anxo Carro",
+     "capacity": 7070
     },
     {
      "real": "CD Mirandés",
@@ -1016,7 +1304,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio Municipal de Anduva",
+     "capacity": 5759
     },
     {
      "real": "CP Cacereño",
@@ -1025,7 +1315,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Príncipe Felipe",
+     "capacity": 7000
     },
     {
      "real": "Cultural y Deportiva Leonesa",
@@ -1034,7 +1326,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Estadio Reino de León",
+     "capacity": 13346
     },
     {
      "real": "Pontevedra CF",
@@ -1043,7 +1337,9 @@
      "c1": "bordowy",
      "c1_hex": "#A50044",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadio Municipal de Pasarón",
+     "capacity": 10500
     },
     {
      "real": "Racing de Ferrol",
@@ -1052,7 +1348,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de A Malata",
+     "capacity": 12043
     },
     {
      "real": "Deportivo Fabril",
@@ -1061,7 +1359,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Cidade Deportiva de Abegondo",
+     "capacity": 2000,
+     "stadium_unsure": true
     },
     {
      "real": "Real Avilés Industrial",
@@ -1070,7 +1371,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Román Suárez Puerta",
+     "capacity": 5400
     },
     {
      "real": "Real Unión Club",
@@ -1079,7 +1382,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadium Gal",
+     "capacity": 5000
     },
     {
      "real": "SD Ponferradina",
@@ -1088,7 +1393,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio El Toralín",
+     "capacity": 8400
     },
     {
      "real": "UD Logroñés",
@@ -1097,7 +1404,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio Las Gaunas",
+     "capacity": 15947
     },
     {
      "real": "Ourense CF",
@@ -1106,7 +1415,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de O Couto",
+     "capacity": 5659
     },
     {
      "real": "Unionistas de Salamanca",
@@ -1115,7 +1426,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadio Reina Sofía",
+     "capacity": 5000
     },
     {
      "real": "Zamora CF",
@@ -1124,7 +1437,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Ruta de la Plata",
+     "capacity": 7813
     },
     {
      "real": "Real Zaragoza",
@@ -1133,7 +1448,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Ibercaja Estadio",
+     "capacity": 20071
     },
     {
      "real": "SD Huesca",
@@ -1142,7 +1459,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Estadio El Alcoraz",
+     "capacity": 9100
     },
     {
      "real": "CD Teruel",
@@ -1151,7 +1470,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadio Pinilla",
+     "capacity": 4500
     },
     {
      "real": "UE Sant Andreu",
@@ -1160,7 +1481,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadi Narcís Sala",
+     "capacity": 6563
     },
     {
      "real": "CE Europa",
@@ -1169,7 +1492,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0055A5"
+     "c2_hex": "#0055A5",
+     "stadium": "Estadi Can Dragó",
+     "capacity": 3000,
+     "stadium_unsure": true
     },
     {
      "real": "Gimnàstic de Tarragona",
@@ -1178,7 +1504,9 @@
      "c1": "bordowy",
      "c1_hex": "#A50044",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Nou Estadi Costa Daurada",
+     "capacity": 14591
     },
     {
      "real": "Real Madrid Castilla",
@@ -1187,7 +1515,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "złoty",
-     "c2_hex": "#FEBE10"
+     "c2_hex": "#FEBE10",
+     "stadium": "Estadio Alfredo Di Stéfano",
+     "capacity": 6000
     },
     {
      "real": "Atlético Madrileño",
@@ -1196,7 +1526,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Centro Deportivo Alcalá de Henares",
+     "capacity": 2700,
+     "stadium_unsure": true
     },
     {
      "real": "Rayo Majadahonda",
@@ -1205,7 +1538,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4001F"
+     "c2_hex": "#D4001F",
+     "stadium": "Estadio Cerro del Espino",
+     "capacity": 3800
     },
     {
      "real": "AD Alcorcón",
@@ -1214,7 +1549,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "granatowy",
-     "c2_hex": "#0A2A5E"
+     "c2_hex": "#0A2A5E",
+     "stadium": "Estadio Santo Domingo",
+     "capacity": 5100
     },
     {
      "real": "Villarreal CF B",
@@ -1223,7 +1560,10 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "granatowy",
-     "c2_hex": "#0A2A5E"
+     "c2_hex": "#0A2A5E",
+     "stadium": "Mini Estadi",
+     "stadium_current": "Mini Estadi (Ciudad Deportiva José Manuel Llaneza)",
+     "capacity": 5000
     },
     {
      "real": "Hércules CF",
@@ -1232,7 +1572,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio José Rico Pérez",
+     "capacity": 24704,
+     "stadium_unsure": true
     },
     {
      "real": "Real Murcia",
@@ -1241,7 +1584,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Enrique Roca",
+     "capacity": 31448
     },
     {
      "real": "Águilas FC",
@@ -1250,7 +1595,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio El Rubial",
+     "capacity": 4000,
+     "stadium_unsure": true
     },
     {
      "real": "FC Cartagena",
@@ -1259,7 +1607,9 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Cartagonova",
+     "capacity": 15105
     },
     {
      "real": "Real Jaén",
@@ -1268,7 +1618,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "fioletowy",
-     "c2_hex": "#7A2A8C"
+     "c2_hex": "#7A2A8C",
+     "stadium": "Nuevo Estadio de La Victoria",
+     "capacity": 12569
     },
     {
      "real": "Antequera CF",
@@ -1277,7 +1629,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio El Maulí",
+     "capacity": 6000
     },
     {
      "real": "Juventud de Torremolinos",
@@ -1286,7 +1640,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio El Pozuelo",
+     "capacity": 3000
     },
     {
      "real": "Algeciras CF",
@@ -1295,7 +1651,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Nuevo Mirador",
+     "capacity": 7200
     },
     {
      "real": "UD Ibiza",
@@ -1304,7 +1662,11 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadi Municipal de Can Misses",
+     "stadium_current": "Palladium Can Misses",
+     "capacity": 6000,
+     "stadium_unsure": true
     }
    ]
   },
@@ -1323,7 +1685,11 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Atleti Azzurri d'Italia",
+     "stadium_current": "New Balance Arena",
+     "capacity": 24950,
+     "stadium_unsure": true
     },
     {
      "real": "Bologna",
@@ -1331,7 +1697,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "Stadio Renato Dall'Ara",
+     "capacity": 36462
     },
     {
      "real": "Cagliari",
@@ -1339,7 +1707,10 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "Sardegna Arena",
+     "stadium_current": "Unipol Domus",
+     "capacity": 16416
     },
     {
      "real": "Como",
@@ -1347,7 +1718,10 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Giuseppe Sinigaglia",
+     "capacity": 12039,
+     "stadium_unsure": true
     },
     {
      "real": "Fiorentina",
@@ -1355,7 +1729,9 @@
      "c1": "fioletowy",
      "c1_hex": "#5B2B82",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Artemio Franchi",
+     "capacity": 43147
     },
     {
      "real": "Frosinone",
@@ -1363,7 +1739,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Benito Stirpe",
+     "capacity": 16227
     },
     {
      "real": "Genoa",
@@ -1371,7 +1749,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "Stadio Luigi Ferraris",
+     "capacity": 33205
     },
     {
      "real": "Inter",
@@ -1379,7 +1759,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Giuseppe Meazza",
+     "capacity": 75817
     },
     {
      "real": "Juventus",
@@ -1387,7 +1769,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Juventus Stadium",
+     "stadium_current": "Allianz Stadium",
+     "capacity": 41507
     },
     {
      "real": "Lazio",
@@ -1395,7 +1780,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Olimpico",
+     "capacity": 70634
     },
     {
      "real": "Lecce",
@@ -1403,7 +1790,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Via del Mare",
+     "capacity": 31533
     },
     {
      "real": "Milan",
@@ -1411,7 +1800,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Giuseppe Meazza",
+     "capacity": 75817
     },
     {
      "real": "Monza",
@@ -1419,7 +1810,11 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Brianteo",
+     "stadium_current": "U-Power Stadium",
+     "capacity": 17102,
+     "stadium_unsure": true
     },
     {
      "real": "Napoli",
@@ -1427,7 +1822,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Diego Armando Maradona",
+     "capacity": 54726
     },
     {
      "real": "Parma",
@@ -1435,7 +1832,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Ennio Tardini",
+     "capacity": 22352
     },
     {
      "real": "Roma",
@@ -1443,7 +1842,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "żółty",
-     "c2_hex": "#FFD100"
+     "c2_hex": "#FFD100",
+     "stadium": "Stadio Olimpico",
+     "capacity": 70634
     },
     {
      "real": "Sassuolo",
@@ -1451,7 +1852,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Città del Tricolore",
+     "stadium_current": "Mapei Stadium – Città del Tricolore",
+     "capacity": 21525
     },
     {
      "real": "Torino",
@@ -1459,7 +1863,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Olimpico Grande Torino",
+     "capacity": 28177
     },
     {
      "real": "Udinese",
@@ -1467,7 +1873,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Friuli",
+     "stadium_current": "Bluenergy Stadium",
+     "capacity": 25144
     },
     {
      "real": "Venezia",
@@ -1475,7 +1884,9 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "pomarańczowy",
-     "c2_hex": "#F47B20"
+     "c2_hex": "#F47B20",
+     "stadium": "Stadio Pier Luigi Penzo",
+     "capacity": 11150
     }
    ]
   },
@@ -1494,7 +1905,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Cino e Lillo Del Duca",
+     "capacity": 11326
     },
     {
      "real": "Arezzo",
@@ -1502,7 +1915,10 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Città di Arezzo",
+     "capacity": 13128,
+     "stadium_unsure": true
     },
     {
      "real": "Avellino",
@@ -1510,7 +1926,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Partenio-Adriano Lombardi",
+     "capacity": 10215,
+     "stadium_unsure": true
     },
     {
      "real": "Benevento",
@@ -1518,7 +1937,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Ciro Vigorito",
+     "capacity": 16867
     },
     {
      "real": "Carrarese",
@@ -1526,7 +1947,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio dei Marmi",
+     "capacity": 4975,
+     "stadium_unsure": true
     },
     {
      "real": "Catanzaro",
@@ -1534,7 +1958,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Nicola Ceravolo",
+     "capacity": 14650
     },
     {
      "real": "Cesena",
@@ -1542,7 +1968,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Dino Manuzzi",
+     "stadium_current": "Orogel Stadium – Dino Manuzzi",
+     "capacity": 20194
     },
     {
      "real": "Cremonese",
@@ -1550,7 +1979,9 @@
      "c1": "szary",
      "c1_hex": "#8A8D8F",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Giovanni Zini",
+     "capacity": 14834
     },
     {
      "real": "Empoli",
@@ -1558,7 +1989,10 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Carlo Castellani",
+     "stadium_current": "Stadio Carlo Castellani – Computer Gross Arena",
+     "capacity": 16284
     },
     {
      "real": "Hellas Verona",
@@ -1566,7 +2000,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "Stadio Marcantonio Bentegodi",
+     "capacity": 31045
     },
     {
      "real": "Juve Stabia",
@@ -1574,7 +2010,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Romeo Menti",
+     "capacity": 7642
     },
     {
      "real": "Mantova",
@@ -1582,7 +2020,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Danilo Martelli",
+     "capacity": 14844,
+     "stadium_unsure": true
     },
     {
      "real": "Modena",
@@ -1590,7 +2031,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "Stadio Alberto Braglia",
+     "capacity": 21151
     },
     {
      "real": "Padova",
@@ -1598,7 +2041,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Euganeo",
+     "capacity": 18060,
+     "stadium_unsure": true
     },
     {
      "real": "Palermo",
@@ -1606,7 +2052,9 @@
      "c1": "różowy",
      "c1_hex": "#F4A6C0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Renzo Barbera",
+     "capacity": 36365
     },
     {
      "real": "Pisa",
@@ -1614,7 +2062,10 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Arena Garibaldi – Stadio Romeo Anconetani",
+     "stadium_current": "Cetilar Arena",
+     "capacity": 12508
     },
     {
      "real": "Sampdoria",
@@ -1622,7 +2073,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Luigi Ferraris",
+     "capacity": 33205
     },
     {
      "real": "Südtirol",
@@ -1630,7 +2083,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Druso",
+     "capacity": 5539
     },
     {
      "real": "Vicenza",
@@ -1638,7 +2093,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Romeo Menti",
+     "capacity": 12000
     },
     {
      "real": "Virtus Entella",
@@ -1646,7 +2103,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Enrico Sannazzari",
+     "capacity": 5535
     }
    ]
   },
@@ -1666,7 +2125,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "granatowy",
-     "c2_hex": "#12284B"
+     "c2_hex": "#12284B",
+     "stadium": "AlbinoLeffe Stadium",
+     "capacity": 1791
     },
     {
      "real": "Alcione Milano",
@@ -1675,7 +2136,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Ferruccio (Seregno)",
+     "capacity": 3700,
+     "stadium_unsure": true
     },
     {
      "real": "Arzignano Valchiampo",
@@ -1684,7 +2148,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Tommaso Dal Molin",
+     "capacity": 2000,
+     "stadium_unsure": true
     },
     {
      "real": "Carpi",
@@ -1693,7 +2160,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Sandro Cabassi",
+     "capacity": 5510
     },
     {
      "real": "Cittadella",
@@ -1702,7 +2171,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Pier Cesare Tombolato",
+     "capacity": 7623
     },
     {
      "real": "Desenzano",
@@ -1711,7 +2182,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Gino Corioni (Ospitaletto)",
+     "capacity": 2900,
+     "stadium_unsure": true
     },
     {
      "real": "Dolomiti Bellunesi",
@@ -1720,7 +2194,9 @@
      "c1": "różowy",
      "c1_hex": "#F4A6C0",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadio Zugni Tauro (Feltre)",
+     "capacity": 1766
     },
     {
      "real": "Folgore Caratese",
@@ -1729,7 +2205,11 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio XXV Aprile",
+     "stadium_current": "Sportitalia Village",
+     "capacity": 3210,
+     "stadium_unsure": true
     },
     {
      "real": "Giana Erminio",
@@ -1738,7 +2218,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Città di Gorgonzola",
+     "capacity": 3766
     },
     {
      "real": "Juventus Next Gen",
@@ -1747,7 +2229,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Giuseppe Moccagatta (Alessandria)",
+     "capacity": 5926
     },
     {
      "real": "Lecco",
@@ -1756,7 +2240,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Rigamonti-Ceppi",
+     "capacity": 4997
     },
     {
      "real": "Lumezzane",
@@ -1765,7 +2251,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Tullio Saleri",
+     "capacity": 4150
     },
     {
      "real": "Novara",
@@ -1774,7 +2262,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Silvio Piola",
+     "capacity": 17875
     },
     {
      "real": "Ospitaletto Franciacorta",
@@ -1783,7 +2273,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Gino Corioni",
+     "capacity": 2900,
+     "stadium_unsure": true
     },
     {
      "real": "Pergolettese",
@@ -1792,7 +2285,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Giuseppe Voltini",
+     "capacity": 4095
     },
     {
      "real": "Pro Vercelli",
@@ -1801,7 +2296,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Silvio Piola (Vercelli)",
+     "capacity": 5500
     },
     {
      "real": "Renate",
@@ -1810,7 +2307,11 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio XXV Aprile",
+     "stadium_current": "Sportitalia Village (Carate Brianza)",
+     "capacity": 3210,
+     "stadium_unsure": true
     },
     {
      "real": "Trento",
@@ -1819,7 +2320,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Briamasco",
+     "capacity": 4200
     },
     {
      "real": "Treviso",
@@ -1828,7 +2331,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Omobono Tenni",
+     "capacity": 10000,
+     "stadium_unsure": true
     },
     {
      "real": "Union Brescia",
@@ -1837,7 +2343,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Mario Rigamonti",
+     "capacity": 16743
     },
     {
      "real": "Atalanta U23",
@@ -1846,7 +2354,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Comunale di Caravaggio",
+     "capacity": 2180
     },
     {
      "real": "Campobasso",
@@ -1855,7 +2365,11 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Nuovo Romagnoli",
+     "stadium_current": "Stadio Antonio Molinari",
+     "capacity": 21800,
+     "stadium_unsure": true
     },
     {
      "real": "Forlì",
@@ -1864,7 +2378,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Tullo Morgagni",
+     "capacity": 3466
     },
     {
      "real": "Grosseto",
@@ -1873,7 +2389,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Carlo Zecchini",
+     "capacity": 9779
     },
     {
      "real": "Gubbio",
@@ -1882,7 +2400,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Pietro Barbetti",
+     "capacity": 4939
     },
     {
      "real": "Guidonia Montecelio",
@@ -1891,7 +2411,10 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Comunale di Guidonia",
+     "capacity": 2900,
+     "stadium_unsure": true
     },
     {
      "real": "Latina",
@@ -1900,7 +2423,10 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Domenico Francioni",
+     "capacity": 9398,
+     "stadium_unsure": true
     },
     {
      "real": "Livorno",
@@ -1909,7 +2435,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Armando Picchi",
+     "capacity": 14267
     },
     {
      "real": "Ostiamare",
@@ -1918,7 +2446,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "fioletowy",
-     "c2_hex": "#5B2B82"
+     "c2_hex": "#5B2B82",
+     "stadium": "Stadio Pasquale Giannattasio",
+     "capacity": 4500,
+     "stadium_unsure": true
     },
     {
      "real": "Perugia",
@@ -1927,7 +2458,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Renato Curi",
+     "capacity": 23625
     },
     {
      "real": "Pescara",
@@ -1936,7 +2469,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Adriatico – Giovanni Cornacchia",
+     "capacity": 20515
     },
     {
      "real": "Pianese",
@@ -1945,7 +2480,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Comunale di Piancastagnaio",
+     "capacity": 1500
     },
     {
      "real": "Pineto",
@@ -1954,7 +2491,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Pavone-Mariani",
+     "capacity": 1500,
+     "stadium_unsure": true
     },
     {
      "real": "Ravenna",
@@ -1963,7 +2503,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Bruno Benelli",
+     "capacity": 12020
     },
     {
      "real": "Reggiana",
@@ -1972,7 +2514,10 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Città del Tricolore",
+     "stadium_current": "Mapei Stadium – Città del Tricolore",
+     "capacity": 21525
     },
     {
      "real": "Sambenedettese",
@@ -1981,7 +2526,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Riviera delle Palme",
+     "capacity": 13708
     },
     {
      "real": "Spezia",
@@ -1990,7 +2537,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Alberto Picco",
+     "capacity": 11968
     },
     {
      "real": "Torres",
@@ -1999,7 +2548,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Vanni Sanna",
+     "capacity": 7480
     },
     {
      "real": "Vado",
@@ -2008,7 +2559,10 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Giuseppe Sivori (Sestri Levante)",
+     "capacity": 1500,
+     "stadium_unsure": true
     },
     {
      "real": "Vis Pesaro",
@@ -2017,7 +2571,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Tonino Benelli",
+     "capacity": 4898
     },
     {
      "real": "Altamura",
@@ -2026,7 +2582,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Tonino D'Angelo",
+     "capacity": 2900,
+     "stadium_unsure": true
     },
     {
      "real": "Audace Cerignola",
@@ -2035,7 +2594,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Domenico Monterisi",
+     "capacity": 7000,
+     "stadium_unsure": true
     },
     {
      "real": "Bari",
@@ -2044,7 +2606,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio San Nicola",
+     "capacity": 58270
     },
     {
      "real": "Barletta",
@@ -2053,7 +2617,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D2122E"
+     "c2_hex": "#D2122E",
+     "stadium": "Stadio Cosimo Puttilli",
+     "capacity": 8449,
+     "stadium_unsure": true
     },
     {
      "real": "Casarano",
@@ -2062,7 +2629,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Giuseppe Capozza",
+     "capacity": 6500
     },
     {
      "real": "Casertana",
@@ -2071,7 +2640,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Alberto Pinto",
+     "capacity": 12000
     },
     {
      "real": "Catania",
@@ -2080,7 +2651,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "błękitny",
-     "c2_hex": "#6CACE4"
+     "c2_hex": "#6CACE4",
+     "stadium": "Stadio Angelo Massimino",
+     "capacity": 20016
     },
     {
      "real": "Cavese",
@@ -2089,7 +2662,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Simonetta Lamberti",
+     "capacity": 5200
     },
     {
      "real": "Cosenza",
@@ -2098,7 +2673,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio San Vito-Gigi Marulla",
+     "capacity": 20987
     },
     {
      "real": "Crotone",
@@ -2107,7 +2684,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Ezio Scida",
+     "capacity": 16547
     },
     {
      "real": "Foggia",
@@ -2116,7 +2695,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Pino Zaccheria",
+     "capacity": 25085
     },
     {
      "real": "Giugliano",
@@ -2125,7 +2706,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Alberto De Cristofaro",
+     "capacity": 6044,
+     "stadium_unsure": true
     },
     {
      "real": "Inter U23",
@@ -2134,7 +2718,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Ernesto Breda (Sesto San Giovanni)",
+     "capacity": 3523
     },
     {
      "real": "Monopoli",
@@ -2143,7 +2729,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadio Vito Simone Veneziani",
+     "capacity": 6880,
+     "stadium_unsure": true
     },
     {
      "real": "Picerno",
@@ -2152,7 +2741,10 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Donato Curcio",
+     "capacity": 1600,
+     "stadium_unsure": true
     },
     {
      "real": "Potenza",
@@ -2161,7 +2753,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Alfredo Viviani",
+     "capacity": 5500
     },
     {
      "real": "Salernitana",
@@ -2170,7 +2764,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Arechi",
+     "capacity": 37180
     },
     {
      "real": "Savoia",
@@ -2179,7 +2775,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Alfredo Giraud",
+     "capacity": 10750,
+     "stadium_unsure": true
     },
     {
      "real": "Scafatese",
@@ -2188,7 +2787,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#0053A0"
+     "c2_hex": "#0053A0",
+     "stadium": "Stadio Raffaele Guariglia (Agropoli)",
+     "capacity": null,
+     "stadium_unsure": true
     },
     {
      "real": "Sorrento",
@@ -2197,7 +2799,10 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Donato Curcio (Picerno)",
+     "capacity": 1600,
+     "stadium_unsure": true
     }
    ]
   },
@@ -2216,7 +2821,10 @@
      "c1": "czerwony",
      "c1_hex": "#DC052D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Arena München",
+     "stadium_current": "Allianz Arena",
+     "capacity": 75024
     },
     {
      "real": "Borussia Dortmund",
@@ -2224,7 +2832,10 @@
      "c1": "żółty",
      "c1_hex": "#FDE100",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Westfalenstadion",
+     "stadium_current": "Signal Iduna Park",
+     "capacity": 81365
     },
     {
      "real": "RB Leipzig",
@@ -2232,7 +2843,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#DD0741"
+     "c2_hex": "#DD0741",
+     "stadium": "Zentralstadion",
+     "stadium_current": "Red Bull Arena",
+     "capacity": 47800
     },
     {
      "real": "VfB Stuttgart",
@@ -2240,7 +2854,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#E32219"
+     "c2_hex": "#E32219",
+     "stadium": "Neckarstadion",
+     "stadium_current": "MHPArena",
+     "capacity": 60058
     },
     {
      "real": "Bayer 04 Leverkusen",
@@ -2248,7 +2865,10 @@
      "c1": "czerwony",
      "c1_hex": "#E32221",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Ulrich-Haberland-Stadion",
+     "stadium_current": "BayArena",
+     "capacity": 30210
     },
     {
      "real": "TSG Hoffenheim",
@@ -2256,7 +2876,10 @@
      "c1": "niebieski",
      "c1_hex": "#1961B5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Rhein-Neckar-Arena",
+     "stadium_current": "PreZero Arena",
+     "capacity": 30150
     },
     {
      "real": "Eintracht Frankfurt",
@@ -2264,7 +2887,10 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "czerwony",
-     "c2_hex": "#E1000F"
+     "c2_hex": "#E1000F",
+     "stadium": "Waldstadion",
+     "stadium_current": "Deutsche Bank Park",
+     "capacity": 60100
     },
     {
      "real": "SC Freiburg",
@@ -2272,7 +2898,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadion am Wolfswinkel",
+     "stadium_current": "Europa-Park Stadion",
+     "capacity": 34700
     },
     {
      "real": "FC Augsburg",
@@ -2280,7 +2909,10 @@
      "c1": "czerwony",
      "c1_hex": "#BA3733",
      "c2": "zielony",
-     "c2_hex": "#46714D"
+     "c2_hex": "#46714D",
+     "stadium": "Augsburg Arena",
+     "stadium_current": "WWK Arena",
+     "capacity": 30660
     },
     {
      "real": "1. FSV Mainz 05",
@@ -2288,7 +2920,10 @@
      "c1": "czerwony",
      "c1_hex": "#C3141E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion am Europakreisel",
+     "stadium_current": "Mewa Arena",
+     "capacity": 33305
     },
     {
      "real": "1. FC Union Berlin",
@@ -2296,7 +2931,9 @@
      "c1": "czerwony",
      "c1_hex": "#EB1923",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion An der Alten Försterei",
+     "capacity": 22012
     },
     {
      "real": "1. FC Köln",
@@ -2304,7 +2941,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#ED1C24"
+     "c2_hex": "#ED1C24",
+     "stadium": "Müngersdorfer Stadion",
+     "stadium_current": "RheinEnergieStadion",
+     "capacity": 50000
     },
     {
      "real": "Hamburger SV",
@@ -2312,7 +2952,9 @@
      "c1": "niebieski",
      "c1_hex": "#0A3F86",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Volksparkstadion",
+     "capacity": 57000
     },
     {
      "real": "Werder Bremen",
@@ -2320,7 +2962,9 @@
      "c1": "zielony",
      "c1_hex": "#1D9053",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Weserstadion",
+     "capacity": 42100
     },
     {
      "real": "Borussia Mönchengladbach",
@@ -2328,7 +2972,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#0E8A3A"
+     "c2_hex": "#0E8A3A",
+     "stadium": "Borussia-Park",
+     "stadium_current": "ista-Borussia-Park",
+     "capacity": 54042
     },
     {
      "real": "FC Schalke 04",
@@ -2336,7 +2983,10 @@
      "c1": "niebieski",
      "c1_hex": "#004D9D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Arena AufSchalke",
+     "stadium_current": "Veltins-Arena",
+     "capacity": 62271
     },
     {
      "real": "SV Elversberg",
@@ -2344,7 +2994,11 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Waldstadion an der Kaiserlinde",
+     "stadium_current": "Ursapharm-Arena an der Kaiserlinde",
+     "capacity": 15000,
+     "stadium_unsure": true
     },
     {
      "real": "SC Paderborn 07",
@@ -2352,7 +3006,10 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "niebieski",
-     "c2_hex": "#005CA9"
+     "c2_hex": "#005CA9",
+     "stadium": "Arena Paderborn",
+     "stadium_current": "Home Deluxe Arena",
+     "capacity": 15000
     }
    ]
   },
@@ -2371,7 +3028,10 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "niebieski",
-     "c2_hex": "#003D7C"
+     "c2_hex": "#003D7C",
+     "stadium": "Albstadion",
+     "stadium_current": "Voith-Arena",
+     "capacity": 15000
     },
     {
      "real": "FC St. Pauli",
@@ -2379,7 +3039,9 @@
      "c1": "brązowy",
      "c1_hex": "#624839",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Millerntor-Stadion",
+     "capacity": 29546
     },
     {
      "real": "VfL Wolfsburg",
@@ -2387,7 +3049,10 @@
      "c1": "zielony",
      "c1_hex": "#65B32E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "VfL-Stadion am Allerpark",
+     "stadium_current": "Volkswagen Arena",
+     "capacity": 28917
     },
     {
      "real": "VfL Osnabrück",
@@ -2395,7 +3060,9 @@
      "c1": "fioletowy",
      "c1_hex": "#5A2D82",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion an der Bremer Brücke",
+     "capacity": 16100
     },
     {
      "real": "Energie Cottbus",
@@ -2403,7 +3070,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion der Freundschaft",
+     "stadium_current": "LEAG Energie Stadion",
+     "capacity": 22528
     },
     {
      "real": "SpVgg Greuther Fürth",
@@ -2411,7 +3081,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#009932"
+     "c2_hex": "#009932",
+     "stadium": "Sportpark Ronhof",
+     "stadium_current": "Sportpark Ronhof Thomas Sommer",
+     "capacity": 16626
     },
     {
      "real": "Hannover 96",
@@ -2419,7 +3092,10 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Niedersachsenstadion",
+     "stadium_current": "Heinz von Heiden Arena",
+     "capacity": 49000
     },
     {
      "real": "SV Darmstadt 98",
@@ -2427,7 +3103,10 @@
      "c1": "niebieski",
      "c1_hex": "#004E9E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion am Böllenfalltor",
+     "stadium_current": "Merck-Stadion am Böllenfalltor",
+     "capacity": 17810
     },
     {
      "real": "1. FC Kaiserslautern",
@@ -2435,7 +3114,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Fritz-Walter-Stadion",
+     "capacity": 49327
     },
     {
      "real": "Hertha BSC",
@@ -2443,7 +3124,9 @@
      "c1": "niebieski",
      "c1_hex": "#005CA9",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Olympiastadion Berlin",
+     "capacity": 74649
     },
     {
      "real": "1. FC Nürnberg",
@@ -2451,7 +3134,9 @@
      "c1": "bordowy",
      "c1_hex": "#AD1732",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Max-Morlock-Stadion",
+     "capacity": 50000
     },
     {
      "real": "VfL Bochum",
@@ -2459,7 +3144,10 @@
      "c1": "niebieski",
      "c1_hex": "#005BA5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ruhrstadion",
+     "stadium_current": "Vonovia Ruhrstadion",
+     "capacity": 26000
     },
     {
      "real": "Karlsruher SC",
@@ -2467,7 +3155,10 @@
      "c1": "niebieski",
      "c1_hex": "#003E8A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Wildparkstadion",
+     "stadium_current": "BBBank Wildpark",
+     "capacity": 34302
     },
     {
      "real": "Dynamo Dresden",
@@ -2475,7 +3166,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Rudolf-Harbig-Stadion",
+     "capacity": 32249
     },
     {
      "real": "Holstein Kiel",
@@ -2483,7 +3176,10 @@
      "c1": "niebieski",
      "c1_hex": "#00559F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Holstein-Stadion",
+     "capacity": 11700,
+     "stadium_unsure": true
     },
     {
      "real": "Arminia Bielefeld",
@@ -2491,7 +3187,10 @@
      "c1": "niebieski",
      "c1_hex": "#004E95",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Bielefelder Alm",
+     "stadium_current": "SchücoArena",
+     "capacity": 27332
     },
     {
      "real": "1. FC Magdeburg",
@@ -2499,7 +3198,10 @@
      "c1": "niebieski",
      "c1_hex": "#0067B2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Heinz-Krügel-Stadion",
+     "stadium_current": "Avnet Arena",
+     "capacity": 30098
     },
     {
      "real": "Eintracht Braunschweig",
@@ -2507,7 +3209,9 @@
      "c1": "niebieski",
      "c1_hex": "#00529F",
      "c2": "żółty",
-     "c2_hex": "#FFD500"
+     "c2_hex": "#FFD500",
+     "stadium": "Eintracht-Stadion",
+     "capacity": 23325
     }
    ]
   },
@@ -2526,7 +3230,10 @@
      "c1": "czerwony",
      "c1_hex": "#DA251D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Düsseldorf Arena",
+     "stadium_current": "Merkur Spiel-Arena",
+     "capacity": 54600
     },
     {
      "real": "Preußen Münster",
@@ -2534,7 +3241,11 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Preußenstadion",
+     "stadium_current": "LVM-Preußenstadion",
+     "capacity": 14000,
+     "stadium_unsure": true
     },
     {
      "real": "Rot-Weiss Essen",
@@ -2542,7 +3253,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion an der Hafenstraße",
+     "capacity": 20650,
+     "stadium_unsure": true
     },
     {
      "real": "MSV Duisburg",
@@ -2550,7 +3264,10 @@
      "c1": "niebieski",
      "c1_hex": "#00468C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Wedaustadion",
+     "stadium_current": "Schauinsland-Reisen-Arena",
+     "capacity": 31514
     },
     {
      "real": "Hansa Rostock",
@@ -2558,7 +3275,9 @@
      "c1": "niebieski",
      "c1_hex": "#0080C8",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ostseestadion",
+     "capacity": 29000
     },
     {
      "real": "SC Verl",
@@ -2566,7 +3285,11 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion an der Poststraße",
+     "stadium_current": "Sportclub Arena",
+     "capacity": 5207,
+     "stadium_unsure": true
     },
     {
      "real": "Alemannia Aachen",
@@ -2574,7 +3297,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD400",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Tivoli",
+     "capacity": 32960
     },
     {
      "real": "SV Wehen Wiesbaden",
@@ -2582,7 +3307,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Arena Wiesbaden",
+     "stadium_current": "Brita-Arena",
+     "capacity": 15295
     },
     {
      "real": "SV Waldhof Mannheim",
@@ -2590,7 +3318,9 @@
      "c1": "niebieski",
      "c1_hex": "#00469B",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Carl-Benz-Stadion",
+     "capacity": 25667
     },
     {
      "real": "Viktoria Köln",
@@ -2598,7 +3328,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Sportpark Höhenberg",
+     "capacity": 8343,
+     "stadium_unsure": true
     },
     {
      "real": "FC Ingolstadt 04",
@@ -2606,7 +3339,10 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "czerwony",
-     "c2_hex": "#D4021D"
+     "c2_hex": "#D4021D",
+     "stadium": "Sportpark Ingolstadt",
+     "stadium_current": "Audi Sportpark",
+     "capacity": 15200
     },
     {
      "real": "SSV Jahn Regensburg",
@@ -2614,7 +3350,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D4021D"
+     "c2_hex": "#D4021D",
+     "stadium": "Jahnstadion Regensburg",
+     "capacity": 15210
     },
     {
      "real": "1. FC Saarbrücken",
@@ -2622,7 +3360,9 @@
      "c1": "niebieski",
      "c1_hex": "#00539F",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Ludwigsparkstadion",
+     "capacity": 16003
     },
     {
      "real": "VfB Stuttgart II",
@@ -2630,7 +3370,11 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#E32219"
+     "c2_hex": "#E32219",
+     "stadium": "Waldau-Stadion",
+     "stadium_current": "Gazi-Stadion auf der Waldau",
+     "capacity": 11468,
+     "stadium_unsure": true
     },
     {
      "real": "TSG Hoffenheim II",
@@ -2638,7 +3382,9 @@
      "c1": "niebieski",
      "c1_hex": "#1961B5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Dietmar-Hopp-Stadion",
+     "capacity": 6350
     },
     {
      "real": "TSV Havelse",
@@ -2646,7 +3392,9 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Eilenriedestadion",
+     "capacity": 5001
     },
     {
      "real": "SG Sonnenhof Großaspach",
@@ -2654,7 +3402,11 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadion im Fautenhau",
+     "stadium_current": "WIRmachenDRUCK Arena",
+     "capacity": 10001,
+     "stadium_unsure": true
     },
     {
      "real": "SV Meppen",
@@ -2662,7 +3414,11 @@
      "c1": "niebieski",
      "c1_hex": "#00529E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Emslandstadion",
+     "stadium_current": "Hänsch-Arena",
+     "capacity": 13696,
+     "stadium_unsure": true
     },
     {
      "real": "Fortuna Köln",
@@ -2670,7 +3426,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Südstadion",
+     "capacity": 11748,
+     "stadium_unsure": true
     },
     {
      "real": "Würzburger Kickers",
@@ -2678,7 +3437,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion am Dallenberg",
+     "stadium_current": "Akon Arena",
+     "capacity": 13090
     }
    ]
   },
@@ -2697,7 +3459,9 @@
      "c1": "granatowy",
      "c1_hex": "#004170",
      "c2": "czerwony",
-     "c2_hex": "#DA291C"
+     "c2_hex": "#DA291C",
+     "stadium": "Parc des Princes",
+     "capacity": 47929
     },
     {
      "real": "Olympique de Marseille",
@@ -2705,7 +3469,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#2FAEE0"
+     "c2_hex": "#2FAEE0",
+     "stadium": "Stade Vélodrome",
+     "stadium_current": "Orange Vélodrome",
+     "capacity": 67394
     },
     {
      "real": "AS Monaco",
@@ -2713,7 +3480,9 @@
      "c1": "czerwony",
      "c1_hex": "#E51B22",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Louis-II",
+     "capacity": 16360
     },
     {
      "real": "OGC Nice",
@@ -2721,7 +3490,10 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade de Nice",
+     "stadium_current": "Allianz Riviera",
+     "capacity": 36178
     },
     {
      "real": "Lille OSC",
@@ -2729,7 +3501,10 @@
      "c1": "czerwony",
      "c1_hex": "#E01E13",
      "c2": "granatowy",
-     "c2_hex": "#24216A"
+     "c2_hex": "#24216A",
+     "stadium": "Stade Pierre-Mauroy",
+     "stadium_current": "Decathlon Arena",
+     "capacity": 50186
     },
     {
      "real": "Olympique Lyonnais",
@@ -2737,7 +3512,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#14387F"
+     "c2_hex": "#14387F",
+     "stadium": "Parc Olympique Lyonnais",
+     "stadium_current": "Groupama Stadium",
+     "capacity": 59186
     },
     {
      "real": "RC Strasbourg Alsace",
@@ -2745,7 +3523,10 @@
      "c1": "niebieski",
      "c1_hex": "#009FE3",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade de la Meinau",
+     "capacity": 32000,
+     "stadium_unsure": true
     },
     {
      "real": "RC Lens",
@@ -2753,7 +3534,9 @@
      "c1": "czerwony",
      "c1_hex": "#EC1C24",
      "c2": "złoty",
-     "c2_hex": "#FFE100"
+     "c2_hex": "#FFE100",
+     "stadium": "Stade Bollaert-Delelis",
+     "capacity": 38223
     },
     {
      "real": "Stade Brestois 29",
@@ -2761,7 +3544,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Francis-Le Blé",
+     "capacity": 15931
     },
     {
      "real": "Toulouse FC",
@@ -2769,7 +3554,9 @@
      "c1": "fioletowy",
      "c1_hex": "#5D2E8E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadium de Toulouse",
+     "capacity": 33150
     },
     {
      "real": "AJ Auxerre",
@@ -2777,7 +3564,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#1A5BA6"
+     "c2_hex": "#1A5BA6",
+     "stadium": "Stade de l'Abbé-Deschamps",
+     "capacity": 18541
     },
     {
      "real": "Stade Rennais",
@@ -2785,7 +3574,9 @@
      "c1": "czerwony",
      "c1_hex": "#E13327",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Roazhon Park",
+     "capacity": 29778
     },
     {
      "real": "Angers SCO",
@@ -2793,7 +3584,9 @@
      "c1": "czarny",
      "c1_hex": "#000000",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Raymond-Kopa",
+     "capacity": 19800
     },
     {
      "real": "Le Havre AC",
@@ -2801,7 +3594,9 @@
      "c1": "błękitny",
      "c1_hex": "#7BB1DE",
      "c2": "granatowy",
-     "c2_hex": "#002B5C"
+     "c2_hex": "#002B5C",
+     "stadium": "Stade Océane",
+     "capacity": 25178
     },
     {
      "real": "FC Lorient",
@@ -2809,7 +3604,9 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F58113",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade du Moustoir",
+     "capacity": 18890
     },
     {
      "real": "Paris FC",
@@ -2817,7 +3614,9 @@
      "c1": "granatowy",
      "c1_hex": "#14284B",
      "c2": "błękitny",
-     "c2_hex": "#5CB8E6"
+     "c2_hex": "#5CB8E6",
+     "stadium": "Stade Jean-Bouin",
+     "capacity": 20000
     },
     {
      "real": "ES Troyes AC",
@@ -2825,7 +3624,9 @@
      "c1": "niebieski",
      "c1_hex": "#0B5AA5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade de l'Aube",
+     "capacity": 20400
     },
     {
      "real": "Le Mans FC",
@@ -2833,7 +3634,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stade Marie-Marvingt",
+     "capacity": 25064
     }
    ]
   },
@@ -2852,7 +3655,9 @@
      "c1": "zielony",
      "c1_hex": "#009E60",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Geoffroy-Guichard",
+     "capacity": 41965
     },
     {
      "real": "US Boulogne",
@@ -2860,7 +3665,10 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade de la Libération",
+     "capacity": 9534,
+     "stadium_unsure": true
     },
     {
      "real": "Clermont Foot 63",
@@ -2868,7 +3676,10 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "niebieski",
-     "c2_hex": "#1E3A8A"
+     "c2_hex": "#1E3A8A",
+     "stadium": "Stade Gabriel-Montpied",
+     "capacity": 11980,
+     "stadium_unsure": true
     },
     {
      "real": "Dijon FCO",
@@ -2876,7 +3687,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2232A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Gaston-Gérard",
+     "capacity": 15995
     },
     {
      "real": "USL Dunkerque",
@@ -2884,7 +3697,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Marcel-Tribut",
+     "capacity": 4933
     },
     {
      "real": "EA Guingamp",
@@ -2892,7 +3707,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade de Roudourou",
+     "capacity": 18378
     },
     {
      "real": "FC Annecy",
@@ -2900,7 +3717,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Parc des Sports",
+     "capacity": 15660
     },
     {
      "real": "FC Metz",
@@ -2908,7 +3727,9 @@
      "c1": "bordowy",
      "c1_hex": "#6E0F23",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Saint-Symphorien",
+     "capacity": 28786
     },
     {
      "real": "FC Nantes",
@@ -2916,7 +3737,9 @@
      "c1": "żółty",
      "c1_hex": "#FCD405",
      "c2": "zielony",
-     "c2_hex": "#00A651"
+     "c2_hex": "#00A651",
+     "stadium": "Stade de la Beaujoire",
+     "capacity": 35322
     },
     {
      "real": "Grenoble Foot 38",
@@ -2924,7 +3747,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade des Alpes",
+     "capacity": 20068
     },
     {
      "real": "Montpellier HSC",
@@ -2932,7 +3757,10 @@
      "c1": "granatowy",
      "c1_hex": "#0A1F44",
      "c2": "pomarańczowy",
-     "c2_hex": "#F26522"
+     "c2_hex": "#F26522",
+     "stadium": "Stade de la Mosson",
+     "capacity": 22000,
+     "stadium_unsure": true
     },
     {
      "real": "AS Nancy Lorraine",
@@ -2940,7 +3768,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Marcel-Picot",
+     "capacity": 20087
     },
     {
      "real": "Pau FC",
@@ -2948,7 +3778,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "niebieski",
-     "c2_hex": "#003DA5"
+     "c2_hex": "#003DA5",
+     "stadium": "Nouste Camp",
+     "capacity": 4144,
+     "stadium_unsure": true
     },
     {
      "real": "Red Star FC",
@@ -2956,7 +3789,10 @@
      "c1": "zielony",
      "c1_hex": "#00703C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Bauer",
+     "capacity": 5600,
+     "stadium_unsure": true
     },
     {
      "real": "Rodez AF",
@@ -2964,7 +3800,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stade Paul-Lignon",
+     "capacity": 5955
     },
     {
      "real": "FC Sochaux-Montbéliard",
@@ -2972,7 +3810,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "niebieski",
-     "c2_hex": "#003A8C"
+     "c2_hex": "#003A8C",
+     "stadium": "Stade Auguste-Bonal",
+     "capacity": 20005
     },
     {
      "real": "Stade de Reims",
@@ -2980,7 +3820,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Auguste-Delaune",
+     "capacity": 21029
     },
     {
      "real": "Stade Lavallois",
@@ -2988,7 +3830,9 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade Francis-Le Basser",
+     "capacity": 18607
     }
    ]
   },
@@ -3007,7 +3851,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade de la Licorne",
+     "stadium_current": "Stade Crédit Agricole la Licorne",
+     "capacity": 12097
     },
     {
      "real": "SC Bastia",
@@ -3015,7 +3862,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Armand-Cesari",
+     "capacity": 16078
     },
     {
      "real": "FC Rouen 1899",
@@ -3023,7 +3872,10 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Robert-Diochon",
+     "capacity": 12018,
+     "stadium_unsure": true
     },
     {
      "real": "FC Fleury 91",
@@ -3031,7 +3883,11 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stade Robert-Bobin",
+     "stadium_current": "Essonne Stadium",
+     "capacity": 18850,
+     "stadium_unsure": true
     },
     {
      "real": "FC Versailles 78",
@@ -3039,7 +3895,9 @@
      "c1": "niebieski",
      "c1_hex": "#1B3A8C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Georges-Lefèvre",
+     "capacity": 2164
     },
     {
      "real": "US Orléans",
@@ -3047,7 +3905,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#E2001A"
+     "c2_hex": "#E2001A",
+     "stadium": "Stade de la Source",
+     "capacity": 7533
     },
     {
      "real": "Le Puy Foot 43 Auvergne",
@@ -3055,7 +3915,10 @@
      "c1": "błękitny",
      "c1_hex": "#5CB8E6",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Charles-Massot",
+     "capacity": 4800,
+     "stadium_unsure": true
     },
     {
      "real": "SM Caen",
@@ -3063,7 +3926,9 @@
      "c1": "niebieski",
      "c1_hex": "#0A3D91",
      "c2": "czerwony",
-     "c2_hex": "#E2001A"
+     "c2_hex": "#E2001A",
+     "stadium": "Stade Michel-d'Ornano",
+     "capacity": 20300
     },
     {
      "real": "US Concarneau",
@@ -3071,7 +3936,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Guy-Piriou",
+     "capacity": 6500,
+     "stadium_unsure": true
     },
     {
      "real": "Valenciennes FC",
@@ -3079,7 +3947,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade du Hainaut",
+     "capacity": 25172
     },
     {
      "real": "SC Aubagne Air-Bel",
@@ -3087,7 +3957,10 @@
      "c1": "granatowy",
      "c1_hex": "#0A1F44",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stade de Lattre-de-Tassigny",
+     "capacity": 1000,
+     "stadium_unsure": true
     },
     {
      "real": "AS Cannes",
@@ -3095,7 +3968,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Pierre-de-Coubertin",
+     "capacity": 9819
     },
     {
      "real": "Vendée Foot Club La Roche-sur-Yon",
@@ -3103,7 +3978,9 @@
      "c1": "czerwony",
      "c1_hex": "#E2001A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Henri-Desgrange",
+     "capacity": 9653
     },
     {
      "real": "US Thionville Lusitanos",
@@ -3111,7 +3988,10 @@
      "c1": "błękitny",
      "c1_hex": "#5CB8E6",
      "c2": "szary",
-     "c2_hex": "#8A8D8F"
+     "c2_hex": "#8A8D8F",
+     "stadium": "Stade de Guentrange",
+     "capacity": 3025,
+     "stadium_unsure": true
     },
     {
      "real": "FC Villefranche Beaujolais",
@@ -3119,7 +3999,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Armand-Chouffet",
+     "capacity": 3200
     },
     {
      "real": "Football Bourg-en-Bresse Péronnas 01",
@@ -3127,7 +4009,9 @@
      "c1": "niebieski",
      "c1_hex": "#1D4F9C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Marcel-Verchère",
+     "capacity": 11400
     },
     {
      "real": "Paris 13 Atletico",
@@ -3135,7 +4019,10 @@
      "c1": "zielony",
      "c1_hex": "#00A651",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Charléty",
+     "capacity": 20000,
+     "stadium_unsure": true
     },
     {
      "real": "US Quevilly-Rouen Métropole",
@@ -3143,7 +4030,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#E2001A"
+     "c2_hex": "#E2001A",
+     "stadium": "Stade Robert-Diochon",
+     "capacity": 12018,
+     "stadium_unsure": true
     }
    ]
   },
@@ -3162,7 +4052,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Cracovii im. Józefa Piłsudskiego",
+     "capacity": 15016
     },
     {
      "real": "GKS Katowice",
@@ -3170,7 +4062,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadion Miejski w Katowicach",
+     "stadium_current": "Arena Katowice",
+     "capacity": 15048
     },
     {
      "real": "Górnik Zabrze",
@@ -3178,7 +4073,11 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion im. Ernesta Pohla",
+     "stadium_current": "Arena Zabrze",
+     "capacity": 28236,
+     "stadium_note": "w trakcie rozbudowy (4. trybuna), docelowo 31 871"
     },
     {
      "real": "Jagiellonia Białystok",
@@ -3186,7 +4085,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski w Białymstoku",
+     "stadium_current": "Chorten Arena",
+     "capacity": 22372
     },
     {
      "real": "Korona Kielce",
@@ -3194,7 +4096,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski w Kielcach",
+     "stadium_current": "Exbud Arena",
+     "capacity": 15700
     },
     {
      "real": "Lech Poznań",
@@ -3202,7 +4107,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Miejski w Poznaniu",
+     "stadium_current": "Enea Stadion",
+     "capacity": 42837
     },
     {
      "real": "Legia Warszawa",
@@ -3210,7 +4118,9 @@
      "c1": "zielony",
      "c1_hex": "#00703C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Wojska Polskiego",
+     "capacity": 31103
     },
     {
      "real": "Motor Lublin",
@@ -3218,7 +4128,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Arena Lublin",
+     "stadium_current": "Motor Lublin Arena",
+     "capacity": 15247
     },
     {
      "real": "Piast Gliwice",
@@ -3226,7 +4139,9 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski im. Piotra Wieczorka",
+     "capacity": 9913
     },
     {
      "real": "Pogoń Szczecin",
@@ -3234,7 +4149,9 @@
      "c1": "granatowy",
      "c1_hex": "#12284C",
      "c2": "bordowy",
-     "c2_hex": "#7A1E2C"
+     "c2_hex": "#7A1E2C",
+     "stadium": "Stadion Miejski im. Floriana Krygiera",
+     "capacity": 21163
     },
     {
      "real": "Radomiak Radom",
@@ -3242,7 +4159,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion im. Braci Czachorów",
+     "capacity": 14440
     },
     {
      "real": "Raków Częstochowa",
@@ -3250,7 +4169,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Miejski Stadion Piłkarski „Raków”",
+     "stadium_current": "zondacrypto Arena",
+     "capacity": 5500
     },
     {
      "real": "Śląsk Wrocław",
@@ -3258,7 +4180,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Miejski we Wrocławiu",
+     "stadium_current": "Tarczyński Arena",
+     "capacity": 42771
     },
     {
      "real": "Wieczysta Kraków",
@@ -3266,7 +4191,12 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion Miejski im. Henryka Reymana",
+     "stadium_current": "Synerise Arena Kraków",
+     "capacity": 33326,
+     "stadium_unsure": true,
+     "stadium_note": "gra gościnnie na stadionie Wisły; własny stadion przy ul. Chałupnika (ok. 1500) nie spełnia wymogów Ekstraklasy"
     },
     {
      "real": "Wisła Kraków",
@@ -3274,7 +4204,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski im. Henryka Reymana",
+     "stadium_current": "Synerise Arena Kraków",
+     "capacity": 33326
     },
     {
      "real": "Wisła Płock",
@@ -3282,7 +4215,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion im. Kazimierza Górskiego",
+     "stadium_current": "Orlen Stadion",
+     "capacity": 15004
     },
     {
      "real": "Widzew Łódź",
@@ -3290,7 +4226,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Miejski Widzewa Łódź",
+     "stadium_current": "Stadion Widzewa Łódź",
+     "capacity": 18018
     },
     {
      "real": "Zagłębie Lubin",
@@ -3298,7 +4237,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadion Zagłębia Lubin",
+     "stadium_current": "KGHM Zagłębie Arena",
+     "capacity": 16086
     }
    ]
   },
@@ -3317,7 +4259,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski w Gdyni",
+     "capacity": 15139
     },
     {
      "real": "Bruk-Bet Termalica Nieciecza",
@@ -3325,7 +4269,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Sportowy w Niecieczy",
+     "stadium_current": "Stadion Bruk-Bet Termalica",
+     "capacity": 4666
     },
     {
      "real": "Chrobry Głogów",
@@ -3333,7 +4280,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F47B20",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion Miejski w Głogowie",
+     "stadium_current": "Stadion GOS w Głogowie",
+     "capacity": 2817
     },
     {
      "real": "Lechia Gdańsk",
@@ -3341,7 +4291,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadion Miejski w Gdańsku",
+     "stadium_current": "Polsat Plus Arena Gdańsk",
+     "capacity": 41620
     },
     {
      "real": "ŁKS Łódź",
@@ -3349,7 +4302,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski im. Władysława Króla",
+     "capacity": 18029
     },
     {
      "real": "Miedź Legnica",
@@ -3357,7 +4312,11 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski im. Orła Białego",
+     "capacity": 6156,
+     "stadium_unsure": true,
+     "stadium_note": "źródła podają 6156–6864"
     },
     {
      "real": "Odra Opole",
@@ -3365,7 +4324,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Opolski",
+     "stadium_current": "Itaka Arena",
+     "capacity": 11600
     },
     {
      "real": "Podbeskidzie Bielsko-Biała",
@@ -3373,7 +4335,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski w Bielsku-Białej",
+     "capacity": 15316
     },
     {
      "real": "Pogoń Grodzisk Mazowiecki",
@@ -3381,7 +4345,11 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stadion MZOS Znicz w Pruszkowie",
+     "capacity": 1977,
+     "stadium_unsure": true,
+     "stadium_note": "gra gościnnie w Pruszkowie; własny Stadion Miejski w Grodzisku Mazowieckim ok. 1000"
     },
     {
      "real": "Pogoń Siedlce",
@@ -3389,7 +4357,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski w Siedlcach",
+     "stadium_current": "Stadion ROSRRiT w Siedlcach",
+     "capacity": 2901
     },
     {
      "real": "Polonia Bytom",
@@ -3397,7 +4368,9 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Polonii Bytom",
+     "capacity": 2220
     },
     {
      "real": "Polonia Warszawa",
@@ -3405,7 +4378,9 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Polonii im. gen. Kazimierza Sosnkowskiego",
+     "capacity": 7150
     },
     {
      "real": "Puszcza Niepołomice",
@@ -3413,7 +4388,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadion Miejski w Niepołomicach",
+     "capacity": 2118
     },
     {
      "real": "Ruch Chorzów",
@@ -3421,7 +4398,11 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Śląski",
+     "stadium_current": "Superauto.pl Stadion Śląski",
+     "capacity": 54378,
+     "stadium_note": "gra na Stadionie Śląskim w czasie budowy nowego stadionu przy ul. Cichej"
     },
     {
      "real": "Stal Mielec",
@@ -3429,7 +4410,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski w Mielcu",
+     "stadium_current": "Stadion im. Grzegorza Lato",
+     "capacity": 6864
     },
     {
      "real": "Stal Rzeszów",
@@ -3437,7 +4421,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski „Stal” w Rzeszowie",
+     "capacity": 11547
     },
     {
      "real": "Unia Skierniewice",
@@ -3445,7 +4431,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stadion Miejski w Skierniewicach",
+     "capacity": 3000,
+     "stadium_unsure": true
     },
     {
      "real": "Warta Poznań",
@@ -3453,7 +4442,11 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Warty Poznań „Ogródek”",
+     "stadium_current": "Ogródek by TedGifted.com",
+     "capacity": 1600,
+     "stadium_unsure": true
     }
    ]
   },
@@ -3472,7 +4465,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "niebieski",
-     "c2_hex": "#0A4DA2"
+     "c2_hex": "#0A4DA2",
+     "stadium": "Stadion Miejski im. Czesława Krygiera",
+     "capacity": 2886
     },
     {
      "real": "Chojniczanka Chojnice",
@@ -3480,7 +4475,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski Chojniczanka 1930",
+     "capacity": 2923
     },
     {
      "real": "GKS Tychy",
@@ -3488,7 +4485,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion Miejski w Tychach",
+     "capacity": 15150
     },
     {
      "real": "Górnik Łęczna",
@@ -3496,7 +4495,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion Górnika Łęczna",
+     "capacity": 7464
     },
     {
      "real": "Hutnik Kraków",
@@ -3504,7 +4505,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CB4EE",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Suche Stawy",
+     "capacity": 6000
     },
     {
      "real": "Lechia Zielona Góra",
@@ -3512,7 +4515,12 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Stadion MOSiR w Zielonej Górze",
+     "stadium_current": "Stadion MOSiR „Dołek”",
+     "capacity": 1000,
+     "stadium_unsure": true,
+     "stadium_note": "źródła: 1000 lub 1084"
     },
     {
      "real": "Legia II Warszawa",
@@ -3520,7 +4528,11 @@
      "c1": "zielony",
      "c1_hex": "#00703C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Legia Training Center (Książenice)",
+     "capacity": 1000,
+     "stadium_unsure": true,
+     "stadium_note": "rezerwy grają w ośrodku LTC w Książenicach"
     },
     {
      "real": "Olimpia Grudziądz",
@@ -3528,7 +4540,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Stadion im. Bronisława Malinowskiego",
+     "capacity": 5323,
+     "stadium_note": "XI–XII 2026 mecze w Iławie (Stadion Miejski, 1778) z powodu remontu"
     },
     {
      "real": "Podhale Nowy Targ",
@@ -3536,7 +4551,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Miejski im. Józefa Piłsudskiego",
+     "capacity": 900,
+     "stadium_unsure": true
     },
     {
      "real": "Rekord Bielsko-Biała",
@@ -3544,7 +4562,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Centrum Sportu Rekord",
+     "capacity": 593
     },
     {
      "real": "Resovia",
@@ -3552,7 +4572,11 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski „Stal” w Rzeszowie",
+     "capacity": 11547,
+     "stadium_unsure": true,
+     "stadium_note": "gościnnie na stadionie Stali w czasie przebudowy stadionu Resovii (Podkarpackie Centrum Lekkiej Atletyki, ok. 8000, otwarcie planowane na przełom 2026/27)"
     },
     {
      "real": "Sandecja Nowy Sącz",
@@ -3560,7 +4584,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion Sandecji im. Ojca Władysława Augustynka",
+     "capacity": 8111
     },
     {
      "real": "Sokół Kleczew",
@@ -3568,7 +4594,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion OSiR w Kleczewie",
+     "capacity": 800,
+     "stadium_unsure": true
     },
     {
      "real": "Stal Stalowa Wola",
@@ -3576,7 +4605,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Podkarpackie Centrum Piłki Nożnej",
+     "capacity": 3764
     },
     {
      "real": "Śląsk II Wrocław",
@@ -3584,7 +4615,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Oporowska",
+     "capacity": 8346,
+     "stadium_note": "rezerwy grają na stadionie przy ul. Oporowskiej"
     },
     {
      "real": "Świt Szczecin",
@@ -3592,7 +4626,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Obiekt Sportowy Skolwin",
+     "capacity": 974,
+     "stadium_unsure": true
     },
     {
      "real": "Zawisza Bydgoszcz",
@@ -3600,7 +4637,9 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stadion im. Zdzisława Krzyszkowiaka",
+     "capacity": 20187
     },
     {
      "real": "Znicz Pruszków",
@@ -3608,7 +4647,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion MZOS Znicz w Pruszkowie",
+     "capacity": 1977
     }
    ]
   },
@@ -3626,7 +4667,9 @@
      "c1": "granatowy",
      "c1_hex": "#004170",
      "c2": "czerwony",
-     "c2_hex": "#DA291C"
+     "c2_hex": "#DA291C",
+     "stadium": "Parc des Princes",
+     "capacity": 47929
     },
     {
      "real": "Bayern Munich",
@@ -3635,7 +4678,10 @@
      "c1": "czerwony",
      "c1_hex": "#DC052D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Arena München",
+     "stadium_current": "Allianz Arena",
+     "capacity": 75024
     },
     {
      "real": "Real Madrid",
@@ -3644,7 +4690,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "złoty",
-     "c2_hex": "#FEBE10"
+     "c2_hex": "#FEBE10",
+     "stadium": "Estadio Santiago Bernabéu",
+     "capacity": 83186
     },
     {
      "real": "Liverpool",
@@ -3653,7 +4701,9 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Anfield",
+     "capacity": 61276
     },
     {
      "real": "Inter Milan",
@@ -3662,7 +4712,9 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Giuseppe Meazza",
+     "capacity": 75817
     },
     {
      "real": "Manchester City",
@@ -3671,7 +4723,11 @@
      "c1": "błękitny",
      "c1_hex": "#6CABDD",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "City of Manchester Stadium",
+     "stadium_current": "Etihad Stadium",
+     "capacity": 61038,
+     "stadium_unsure": true
     },
     {
      "real": "Arsenal",
@@ -3680,7 +4736,10 @@
      "c1": "czerwony",
      "c1_hex": "#EF0107",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ashburton Grove",
+     "stadium_current": "Emirates Stadium",
+     "capacity": 60704
     },
     {
      "real": "Barcelona",
@@ -3689,7 +4748,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "bordowy",
-     "c2_hex": "#A50044"
+     "c2_hex": "#A50044",
+     "stadium": "Camp Nou",
+     "stadium_current": "Spotify Camp Nou",
+     "capacity": 62652
     },
     {
      "real": "Atlético Madrid",
@@ -3698,7 +4760,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4001F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio Metropolitano",
+     "stadium_current": "Riyadh Air Metropolitano",
+     "capacity": 70692
     },
     {
      "real": "Borussia Dortmund",
@@ -3707,7 +4772,10 @@
      "c1": "żółty",
      "c1_hex": "#FDE100",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Westfalenstadion",
+     "stadium_current": "Signal Iduna Park",
+     "capacity": 81365
     },
     {
      "real": "Roma",
@@ -3716,7 +4784,9 @@
      "c1": "bordowy",
      "c1_hex": "#7B1B38",
      "c2": "żółty",
-     "c2_hex": "#FFD100"
+     "c2_hex": "#FFD100",
+     "stadium": "Stadio Olimpico",
+     "capacity": 70634
     },
     {
      "real": "Sporting CP",
@@ -3725,7 +4795,9 @@
      "c1": "zielony",
      "c1_hex": "#008057",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estádio José Alvalade",
+     "capacity": 50095
     },
     {
      "real": "Aston Villa",
@@ -3734,7 +4806,10 @@
      "c1": "bordowy",
      "c1_hex": "#670E36",
      "c2": "błękitny",
-     "c2_hex": "#95BFE5"
+     "c2_hex": "#95BFE5",
+     "stadium": "Villa Park",
+     "capacity": 36887,
+     "stadium_unsure": true
     },
     {
      "real": "Porto",
@@ -3743,7 +4818,9 @@
      "c1": "niebieski",
      "c1_hex": "#00428C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estádio do Dragão",
+     "capacity": 50033
     },
     {
      "real": "Manchester United",
@@ -3752,7 +4829,9 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Old Trafford",
+     "capacity": 74197
     },
     {
      "real": "Club Brugge",
@@ -3761,7 +4840,9 @@
      "c1": "niebieski",
      "c1_hex": "#0067B1",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Jan Breydelstadion",
+     "capacity": 29062
     },
     {
      "real": "Real Betis",
@@ -3770,7 +4851,10 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio La Cartuja",
+     "capacity": 68887,
+     "stadium_unsure": true
     },
     {
      "real": "PSV Eindhoven",
@@ -3779,7 +4863,9 @@
      "c1": "czerwony",
      "c1_hex": "#ED1C24",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Philips Stadion",
+     "capacity": 35119
     },
     {
      "real": "Feyenoord",
@@ -3788,7 +4874,10 @@
      "c1": "czerwony",
      "c1_hex": "#E30613",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Feijenoord",
+     "stadium_current": "De Kuip",
+     "capacity": 47500
     },
     {
      "real": "Lille",
@@ -3797,7 +4886,10 @@
      "c1": "czerwony",
      "c1_hex": "#E01E13",
      "c2": "granatowy",
-     "c2_hex": "#24216A"
+     "c2_hex": "#24216A",
+     "stadium": "Stade Pierre-Mauroy",
+     "stadium_current": "Decathlon Arena",
+     "capacity": 50186
     },
     {
      "real": "Bodø/Glimt",
@@ -3806,7 +4898,9 @@
      "c1": "żółty",
      "c1_hex": "#FFE000",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Aspmyra Stadion",
+     "capacity": 8270
     },
     {
      "real": "Napoli",
@@ -3815,7 +4909,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CACE4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Diego Armando Maradona",
+     "capacity": 54726
     },
     {
      "real": "RB Leipzig",
@@ -3824,7 +4920,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#DD0741"
+     "c2_hex": "#DD0741",
+     "stadium": "Zentralstadion",
+     "stadium_current": "Red Bull Arena",
+     "capacity": 47800
     },
     {
      "real": "Villarreal",
@@ -3833,7 +4932,10 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "granatowy",
-     "c2_hex": "#0A2A5E"
+     "c2_hex": "#0A2A5E",
+     "stadium": "El Madrigal",
+     "stadium_current": "Estadio de la Cerámica",
+     "capacity": 23008
     },
     {
      "real": "Fenerbahçe",
@@ -3842,7 +4944,10 @@
      "c1": "żółty",
      "c1_hex": "#FFED00",
      "c2": "granatowy",
-     "c2_hex": "#00205B"
+     "c2_hex": "#00205B",
+     "stadium": "Şükrü Saracoğlu Stadyumu",
+     "stadium_current": "Chobani Stadyumu",
+     "capacity": 47430
     },
     {
      "real": "Shakhtar Donetsk",
@@ -3851,7 +4956,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F26522",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Stamford Bridge",
+     "capacity": 40173,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Galatasaray",
@@ -3860,7 +4968,10 @@
      "c1": "żółty",
      "c1_hex": "#FDB912",
      "c2": "czerwony",
-     "c2_hex": "#A90432"
+     "c2_hex": "#A90432",
+     "stadium": "Ali Sami Yen Spor Kompleksi",
+     "stadium_current": "Rams Park",
+     "capacity": 53978
     },
     {
      "real": "Slavia Prague",
@@ -3869,7 +4980,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Eden",
+     "stadium_current": "Fortuna Arena",
+     "capacity": 19370
     },
     {
      "real": "Slovan Bratislava",
@@ -3878,7 +4992,9 @@
      "c1": "błękitny",
      "c1_hex": "#5BA4E6",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Tehelné pole",
+     "capacity": 22500
     },
     {
      "real": "VfB Stuttgart",
@@ -3887,7 +5003,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#E32219"
+     "c2_hex": "#E32219",
+     "stadium": "Neckarstadion",
+     "stadium_current": "MHPArena",
+     "capacity": 60058
     },
     {
      "real": "AEK Athens",
@@ -3896,7 +5015,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD100",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Agia Sophia Stadium",
+     "stadium_current": "OPAP Arena",
+     "capacity": 32500
     },
     {
      "real": "LASK",
@@ -3905,7 +5027,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Linzer Stadion",
+     "stadium_current": "Raiffeisen Arena",
+     "capacity": 19080
     },
     {
      "real": "Como",
@@ -3914,7 +5039,10 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Giuseppe Sinigaglia",
+     "capacity": 12039,
+     "stadium_unsure": true
     },
     {
      "real": "Lens",
@@ -3923,7 +5051,9 @@
      "c1": "czerwony",
      "c1_hex": "#EC1C24",
      "c2": "złoty",
-     "c2_hex": "#FFE100"
+     "c2_hex": "#FFE100",
+     "stadium": "Stade Bollaert-Delelis",
+     "capacity": 38223
     },
     {
      "real": "Viking",
@@ -3932,7 +5062,10 @@
      "c1": "granatowy",
      "c1_hex": "#12264F",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Viking Stadion",
+     "stadium_current": "Lyse Arena",
+     "capacity": 15900
     },
     {
      "real": "Sabah",
@@ -3941,7 +5074,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "różowy",
-     "c2_hex": "#E84C8A"
+     "c2_hex": "#E84C8A",
+     "stadium": "Baku Olympic Stadium",
+     "capacity": 69870,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     }
    ]
   },
@@ -3959,7 +5095,10 @@
      "c1": "czerwony",
      "c1_hex": "#E32221",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Ulrich-Haberland-Stadion",
+     "stadium_current": "BayArena",
+     "capacity": 30210
     },
     {
      "real": "Benfica",
@@ -3968,7 +5107,9 @@
      "c1": "czerwony",
      "c1_hex": "#E30613",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estádio da Luz",
+     "capacity": 68100
     },
     {
      "real": "Juventus",
@@ -3977,7 +5118,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Juventus Stadium",
+     "stadium_current": "Allianz Stadium",
+     "capacity": 41507
     },
     {
      "real": "Milan",
@@ -3986,7 +5130,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Giuseppe Meazza",
+     "capacity": 75817
     },
     {
      "real": "Lyon",
@@ -3995,7 +5141,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#14387F"
+     "c2_hex": "#14387F",
+     "stadium": "Parc Olympique Lyonnais",
+     "stadium_current": "Groupama Stadium",
+     "capacity": 59186
     },
     {
      "real": "AZ Alkmaar",
@@ -4004,7 +5153,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "AZ Stadion",
+     "stadium_current": "AFAS Stadion",
+     "capacity": 19500
     },
     {
      "real": "Olympiacos",
@@ -4013,7 +5165,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Georgios Karaiskakis",
+     "capacity": 32115
     },
     {
      "real": "Real Sociedad",
@@ -4022,7 +5176,10 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Anoeta",
+     "stadium_current": "Reale Arena",
+     "capacity": 39313
     },
     {
      "real": "Marseille",
@@ -4031,7 +5188,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#2FAEE0"
+     "c2_hex": "#2FAEE0",
+     "stadium": "Stade Vélodrome",
+     "stadium_current": "Orange Vélodrome",
+     "capacity": 67394
     },
     {
      "real": "Ferencváros",
@@ -4040,7 +5200,10 @@
      "c1": "zielony",
      "c1_hex": "#1A8A3C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ferencváros Stadion",
+     "stadium_current": "Groupama Aréna",
+     "capacity": 22000
     },
     {
      "real": "Viktoria Plzeň",
@@ -4049,7 +5212,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "niebieski",
-     "c2_hex": "#0A4EA2"
+     "c2_hex": "#0A4EA2",
+     "stadium": "Stadion města Plzně (Štruncovy sady)",
+     "stadium_current": "Doosan Arena",
+     "capacity": 11700
     },
     {
      "real": "Union Saint-Gilloise",
@@ -4058,7 +5224,10 @@
      "c1": "żółty",
      "c1_hex": "#FFE500",
      "c2": "niebieski",
-     "c2_hex": "#1D4E9E"
+     "c2_hex": "#1D4E9E",
+     "stadium": "Den Dreef",
+     "capacity": 10020,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Dinamo Zagreb",
@@ -4067,7 +5236,9 @@
      "c1": "niebieski",
      "c1_hex": "#0047AB",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Maksimir",
+     "capacity": 24851
     },
     {
      "real": "Red Bull Salzburg",
@@ -4076,7 +5247,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#D11241"
+     "c2_hex": "#D11241",
+     "stadium": "Stadion Wals-Siezenheim",
+     "stadium_current": "Red Bull Arena",
+     "capacity": 30188
     },
     {
      "real": "Celtic",
@@ -4085,7 +5259,9 @@
      "c1": "zielony",
      "c1_hex": "#018749",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Celtic Park",
+     "capacity": 60411
     },
     {
      "real": "Sparta Prague",
@@ -4094,7 +5270,10 @@
      "c1": "bordowy",
      "c1_hex": "#A41034",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Letná",
+     "stadium_current": "epet ARENA",
+     "capacity": 18944
     },
     {
      "real": "Rennes",
@@ -4103,7 +5282,9 @@
      "c1": "czerwony",
      "c1_hex": "#E13327",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Roazhon Park",
+     "capacity": 29778
     },
     {
      "real": "Anderlecht",
@@ -4112,7 +5293,10 @@
      "c1": "fioletowy",
      "c1_hex": "#5B2D8E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Constant Vanden Stockstadion",
+     "stadium_current": "Lotto Park",
+     "capacity": 21500
     },
     {
      "real": "Sturm Graz",
@@ -4121,7 +5305,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Graz-Liebenau",
+     "stadium_current": "Merkur Arena",
+     "capacity": 16364
     },
     {
      "real": "Lech Poznań",
@@ -4130,7 +5317,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4DA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Miejski w Poznaniu",
+     "stadium_current": "Enea Stadion",
+     "capacity": 42837
     },
     {
      "real": "Crystal Palace",
@@ -4139,7 +5329,9 @@
      "c1": "czerwony",
      "c1_hex": "#C4122E",
      "c2": "niebieski",
-     "c2_hex": "#1B458F"
+     "c2_hex": "#1B458F",
+     "stadium": "Selhurst Park",
+     "capacity": 25194
     },
     {
      "real": "Bournemouth",
@@ -4148,7 +5340,11 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Dean Court",
+     "stadium_current": "Vitality Stadium",
+     "capacity": 12357,
+     "stadium_unsure": true
     },
     {
      "real": "Sunderland",
@@ -4157,7 +5353,9 @@
      "c1": "czerwony",
      "c1_hex": "#EB172B",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadium of Light",
+     "capacity": 49000
     },
     {
      "real": "Celje",
@@ -4166,7 +5364,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD500",
      "c2": "niebieski",
-     "c2_hex": "#1A3F94"
+     "c2_hex": "#1A3F94",
+     "stadium": "Stadion Celje",
+     "stadium_current": "Stadion Z'dežele",
+     "capacity": 13059
     },
     {
      "real": "Jagiellonia Białystok",
@@ -4175,7 +5376,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Stadion Miejski w Białymstoku",
+     "stadium_current": "Chorten Arena",
+     "capacity": 22372
     },
     {
      "real": "Omonia",
@@ -4184,7 +5388,9 @@
      "c1": "zielony",
      "c1_hex": "#007A33",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "GSP Stadium",
+     "capacity": 22859
     },
     {
      "real": "Celta Vigo",
@@ -4193,7 +5399,10 @@
      "c1": "błękitny",
      "c1_hex": "#7EC3EC",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estadio de Balaídos",
+     "stadium_current": "Abanca Balaídos",
+     "capacity": 24791
     },
     {
      "real": "Hoffenheim",
@@ -4202,7 +5411,10 @@
      "c1": "niebieski",
      "c1_hex": "#1961B5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Rhein-Neckar-Arena",
+     "stadium_current": "PreZero Arena",
+     "capacity": 30150
     },
     {
      "real": "Beşiktaş",
@@ -4211,7 +5423,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Beşiktaş Stadyumu (İnönü)",
+     "stadium_current": "Tüpraş Stadyumu",
+     "capacity": 42590
     },
     {
      "real": "Torreense",
@@ -4220,7 +5435,10 @@
      "c1": "bordowy",
      "c1_hex": "#7B1E3A",
      "c2": "niebieski",
-     "c2_hex": "#1F4E9E"
+     "c2_hex": "#1F4E9E",
+     "stadium": "Estádio Dr. Magalhães Pessoa",
+     "capacity": 23888,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Hapoel Be'er Sheva",
@@ -4229,7 +5447,11 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadionul Rapid-Giulești",
+     "capacity": 14047,
+     "stadium_unsure": true,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "NEC Nijmegen",
@@ -4238,7 +5460,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2232A",
      "c2": "zielony",
-     "c2_hex": "#00843D"
+     "c2_hex": "#00843D",
+     "stadium": "Goffertstadion",
+     "capacity": 12500
     },
     {
      "real": "OFI Crete",
@@ -4247,7 +5471,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Pankritio Stadio",
+     "capacity": 26240,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Lillestrøm",
@@ -4256,7 +5483,9 @@
      "c1": "żółty",
      "c1_hex": "#FFDD00",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Åråsen Stadion",
+     "capacity": 11500
     },
     {
      "real": "Levski Sofia",
@@ -4265,7 +5494,11 @@
      "c1": "niebieski",
      "c1_hex": "#0E4C9E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Georgi Asparuhov",
+     "stadium_current": "Vivacom Arena – Georgi Asparuhov",
+     "capacity": 18000,
+     "stadium_unsure": true
     },
     {
      "real": "Ararat-Armenia",
@@ -4274,7 +5507,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Vazgen Sargsyan Republican Stadium",
+     "capacity": 14403,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     }
    ]
   },
@@ -4292,7 +5528,11 @@
      "c1": "niebieski",
      "c1_hex": "#0053A0",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadio Atleti Azzurri d'Italia",
+     "stadium_current": "New Balance Arena",
+     "capacity": 24950,
+     "stadium_unsure": true
     },
     {
      "real": "Braga",
@@ -4301,7 +5541,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Estádio Municipal de Braga",
+     "capacity": 30286
     },
     {
      "real": "Ajax",
@@ -4310,7 +5552,9 @@
      "c1": "czerwony",
      "c1_hex": "#D2122E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Johan Cruijff ArenA",
+     "capacity": 55865
     },
     {
      "real": "Freiburg",
@@ -4319,7 +5563,10 @@
      "c1": "czerwony",
      "c1_hex": "#D4021D",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Stadion am Wolfswinkel",
+     "stadium_current": "Europa-Park Stadion",
+     "capacity": 34700
     },
     {
      "real": "Monaco",
@@ -4328,7 +5575,9 @@
      "c1": "czerwony",
      "c1_hex": "#E51B22",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade Louis-II",
+     "capacity": 16360
     },
     {
      "real": "Copenhagen",
@@ -4337,7 +5586,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#006AB5"
+     "c2_hex": "#006AB5",
+     "stadium": "Parken",
+     "capacity": 38065
     },
     {
      "real": "Midtjylland",
@@ -4346,7 +5597,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "czerwony",
-     "c2_hex": "#D71920"
+     "c2_hex": "#D71920",
+     "stadium": "Arena Herning",
+     "stadium_current": "MCH Arena",
+     "capacity": 11432
     },
     {
      "real": "Crvena zvezda",
@@ -4355,7 +5609,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Rajko Mitić",
+     "capacity": 51755
     },
     {
      "real": "Gent",
@@ -4364,7 +5620,10 @@
      "c1": "niebieski",
      "c1_hex": "#004794",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Arteveldestadion",
+     "stadium_current": "Planet Group Arena",
+     "capacity": 20000
     },
     {
      "real": "Panathinaikos",
@@ -4373,7 +5632,10 @@
      "c1": "zielony",
      "c1_hex": "#007A3D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Olympic Stadium (OAKA) Spyros Louis",
+     "capacity": 69618,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Pafos",
@@ -4382,7 +5644,12 @@
      "c1": "niebieski",
      "c1_hex": "#0A4EA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Limassol Arena",
+     "stadium_current": "Alphamega Stadium",
+     "capacity": 10700,
+     "stadium_unsure": true,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Brighton & Hove Albion",
@@ -4391,7 +5658,10 @@
      "c1": "niebieski",
      "c1_hex": "#0057B8",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Falmer Stadium",
+     "stadium_current": "American Express Stadium",
+     "capacity": 31876
     },
     {
      "real": "Lugano",
@@ -4400,7 +5670,10 @@
      "c1": "czarny",
      "c1_hex": "#111111",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Lugano Arena",
+     "stadium_current": "AIL Arena",
+     "capacity": 8793
     },
     {
      "real": "Getafe",
@@ -4409,7 +5682,9 @@
      "c1": "niebieski",
      "c1_hex": "#0055A5",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Coliseum",
+     "capacity": 16500
     },
     {
      "real": "KuPS",
@@ -4418,7 +5693,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Tammelan Stadion",
+     "capacity": 8000,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Twente",
@@ -4427,7 +5705,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "De Grolsch Veste",
+     "capacity": 30205
     },
     {
      "real": "Lincoln Red Imps",
@@ -4436,7 +5716,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Europa Point Stadium",
+     "capacity": 2100,
+     "stadium_unsure": true
     },
     {
      "real": "Borac Banja Luka",
@@ -4445,7 +5728,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "niebieski",
-     "c2_hex": "#0A4EA2"
+     "c2_hex": "#0A4EA2",
+     "stadium": "Gradski stadion Banja Luka",
+     "capacity": 10030
     },
     {
      "real": "Sint-Truiden",
@@ -4454,7 +5739,10 @@
      "c1": "żółty",
      "c1_hex": "#FFE100",
      "c2": "niebieski",
-     "c2_hex": "#1D4E9E"
+     "c2_hex": "#1D4E9E",
+     "stadium": "Stayen",
+     "stadium_current": "Daio Wasabi Stayen Stadium",
+     "capacity": 14600
     },
     {
      "real": "Brann",
@@ -4463,7 +5751,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Brann Stadion",
+     "capacity": 16750
     },
     {
      "real": "Hearts",
@@ -4472,7 +5762,9 @@
      "c1": "bordowy",
      "c1_hex": "#7A003C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Tynecastle Park",
+     "capacity": 19852
     },
     {
      "real": "Kairat Almaty",
@@ -4481,7 +5773,9 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Almaty Central Stadium",
+     "capacity": 23804
     },
     {
      "real": "Trabzonspor",
@@ -4490,7 +5784,10 @@
      "c1": "bordowy",
      "c1_hex": "#7B1E3A",
      "c2": "błękitny",
-     "c2_hex": "#5BB5E6"
+     "c2_hex": "#5BB5E6",
+     "stadium": "Şenol Güneş Spor Kompleksi",
+     "stadium_current": "Papara Park",
+     "capacity": 40782
     },
     {
      "real": "Universitatea Craiova",
@@ -4499,7 +5796,9 @@
      "c1": "niebieski",
      "c1_hex": "#0D5CAB",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadionul Ion Oblemenco",
+     "capacity": 30983
     },
     {
      "real": "Riga FC",
@@ -4508,7 +5807,9 @@
      "c1": "błękitny",
      "c1_hex": "#6CABDD",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Skonto Stadions",
+     "capacity": 8087
     },
     {
      "real": "Hajduk Split",
@@ -4517,7 +5818,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0A4EA2"
+     "c2_hex": "#0A4EA2",
+     "stadium": "Stadion Poljud",
+     "capacity": 33987
     },
     {
      "real": "Jablonec",
@@ -4526,7 +5829,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Střelnice",
+     "capacity": 6108
     },
     {
      "real": "Nordsjælland",
@@ -4535,7 +5840,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Farum Park",
+     "stadium_current": "Right to Dream Park",
+     "capacity": 10300
     },
     {
      "real": "Aarhus (AGF)",
@@ -4544,7 +5852,12 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "granatowy",
-     "c2_hex": "#132257"
+     "c2_hex": "#132257",
+     "stadium": "Vejlby Stadion",
+     "stadium_current": "Ceres Park Vejlby",
+     "capacity": 11500,
+     "stadium_unsure": true,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Inter Club d'Escaldes",
@@ -4553,7 +5866,10 @@
      "c1": "niebieski",
      "c1_hex": "#0A4EA2",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Estadi de la FAF",
+     "capacity": 5108,
+     "stadium_unsure": true
     },
     {
      "real": "Thun",
@@ -4562,7 +5878,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Arena Thun",
+     "stadium_current": "Stockhorn Arena",
+     "capacity": 10014
     },
     {
      "real": "CSKA Sofia",
@@ -4571,7 +5890,9 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Balgarska Armia",
+     "capacity": 18540
     },
     {
      "real": "Kauno Žalgiris",
@@ -4580,7 +5901,9 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Darius and Girėnas Stadium",
+     "capacity": 15315
     },
     {
      "real": "Mjällby",
@@ -4589,7 +5912,11 @@
      "c1": "żółty",
      "c1_hex": "#FFD200",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Olympia",
+     "capacity": 16000,
+     "stadium_unsure": true,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     },
     {
      "real": "Iberia 1999",
@@ -4598,7 +5925,10 @@
      "c1": "czerwony",
      "c1_hex": "#D71920",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Mikheil Meskhi Stadium",
+     "capacity": 27223,
+     "stadium_unsure": true
     },
     {
      "real": "Egnatia",
@@ -4607,7 +5937,11 @@
      "c1": "zielony",
      "c1_hex": "#00843D",
      "c2": "czarny",
-     "c2_hex": "#111111"
+     "c2_hex": "#111111",
+     "stadium": "Arena Kombëtare",
+     "stadium_current": "Air Albania Stadium",
+     "capacity": 22500,
+     "stadium_note": "mecze pucharowe poza własnym stadionem"
     }
    ]
   },
@@ -4625,7 +5959,9 @@
      "c1": "niebieski",
      "c1_hex": "#21304D",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stade de France",
+     "capacity": 81338
     },
     {
      "real": "Italy",
@@ -4634,7 +5970,10 @@
      "c1": "niebieski",
      "c1_hex": "#0066B3",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadio Olimpico",
+     "capacity": 70634,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Belgium",
@@ -4643,7 +5982,9 @@
      "c1": "czerwony",
      "c1_hex": "#E30613",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "King Baudouin Stadium",
+     "capacity": 50093
     },
     {
      "real": "Türkiye",
@@ -4652,7 +5993,11 @@
      "c1": "czerwony",
      "c1_hex": "#E30A17",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Atatürk Olympic Stadium",
+     "capacity": 77563,
+     "stadium_unsure": true,
+     "stadium_note": "rotacja stadionów (2026: Kocaeli, Bursa)"
     },
     {
      "real": "Germany",
@@ -4661,7 +6006,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Olympiastadion Berlin",
+     "capacity": 74475,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Netherlands",
@@ -4670,7 +6018,10 @@
      "c1": "pomarańczowy",
      "c1_hex": "#F36C21",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Amsterdam Arena",
+     "stadium_current": "Johan Cruijff ArenA",
+     "capacity": 55865
     },
     {
      "real": "Serbia",
@@ -4679,7 +6030,9 @@
      "c1": "czerwony",
      "c1_hex": "#C6363C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Rajko Mitić Stadium",
+     "capacity": 51755
     },
     {
      "real": "Greece",
@@ -4688,7 +6041,11 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0D5EAF"
+     "c2_hex": "#0D5EAF",
+     "stadium": "Karaiskakis Stadium",
+     "capacity": 33334,
+     "stadium_unsure": true,
+     "stadium_note": "rotacja stadionów (jesień 2026: Toumba, Saloniki, ok. 28 700)"
     },
     {
      "real": "Spain",
@@ -4697,7 +6054,10 @@
      "c1": "czerwony",
      "c1_hex": "#C60B1E",
      "c2": "żółty",
-     "c2_hex": "#FFC400"
+     "c2_hex": "#FFC400",
+     "stadium": "Estadio de La Cartuja",
+     "capacity": 71374,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Croatia",
@@ -4706,7 +6066,11 @@
      "c1": "czerwony",
      "c1_hex": "#ED1C24",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Maksimir",
+     "capacity": 24851,
+     "stadium_unsure": true,
+     "stadium_note": "rotacja stadionów; trybuna wschodnia zamknięta od 2020 (pełna pojemność ok. 35 000)"
     },
     {
      "real": "England",
@@ -4715,7 +6079,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "granatowy",
-     "c2_hex": "#1B2A5B"
+     "c2_hex": "#1B2A5B",
+     "stadium": "Wembley Stadium",
+     "capacity": 90000
     },
     {
      "real": "Czechia",
@@ -4724,7 +6090,11 @@
      "c1": "czerwony",
      "c1_hex": "#D7141A",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Stadion Eden",
+     "stadium_current": "Fortuna Arena",
+     "capacity": 19370,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Portugal",
@@ -4733,7 +6103,10 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "zielony",
-     "c2_hex": "#006600"
+     "c2_hex": "#006600",
+     "stadium": "Estádio da Luz",
+     "capacity": 68100,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Denmark",
@@ -4742,7 +6115,9 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Parken",
+     "capacity": 38065
     },
     {
      "real": "Norway",
@@ -4751,7 +6126,9 @@
      "c1": "czerwony",
      "c1_hex": "#BA0C2F",
      "c2": "granatowy",
-     "c2_hex": "#00205B"
+     "c2_hex": "#00205B",
+     "stadium": "Ullevaal Stadion",
+     "capacity": 27182
     },
     {
      "real": "Wales",
@@ -4760,7 +6137,9 @@
      "c1": "czerwony",
      "c1_hex": "#C8102E",
      "c2": "zielony",
-     "c2_hex": "#00AB39"
+     "c2_hex": "#00AB39",
+     "stadium": "Cardiff City Stadium",
+     "capacity": 33280
     }
    ]
   },
@@ -4778,7 +6157,9 @@
      "c1": "granatowy",
      "c1_hex": "#0A1E46",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Hampden Park",
+     "capacity": 51866
     },
     {
      "real": "Switzerland",
@@ -4787,7 +6168,10 @@
      "c1": "czerwony",
      "c1_hex": "#DA291C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "St. Jakob-Park",
+     "capacity": 38512,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Slovenia",
@@ -4796,7 +6180,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "błękitny",
-     "c2_hex": "#4FA9DC"
+     "c2_hex": "#4FA9DC",
+     "stadium": "Stadion Stožice",
+     "capacity": 16038
     },
     {
      "real": "North Macedonia",
@@ -4805,7 +6191,9 @@
      "c1": "czerwony",
      "c1_hex": "#D20000",
      "c2": "żółty",
-     "c2_hex": "#FFE600"
+     "c2_hex": "#FFE600",
+     "stadium": "Toše Proeski Arena",
+     "capacity": 33460
     },
     {
      "real": "Hungary",
@@ -4814,7 +6202,9 @@
      "c1": "czerwony",
      "c1_hex": "#CE2939",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Puskás Aréna",
+     "capacity": 67215
     },
     {
      "real": "Ukraine",
@@ -4823,7 +6213,10 @@
      "c1": "żółty",
      "c1_hex": "#FFD500",
      "c2": "niebieski",
-     "c2_hex": "#005BBB"
+     "c2_hex": "#005BBB",
+     "stadium": "Štadión Antona Malatinského",
+     "capacity": 19200,
+     "stadium_note": "mecze domowe na wygnaniu — jesień 2026 w Trnawie (Słowacja), wcześniej Polska; stadion narodowy: NSK Olimpijski, Kijów (70 050)"
     },
     {
      "real": "Georgia",
@@ -4832,7 +6225,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#E8112D"
+     "c2_hex": "#E8112D",
+     "stadium": "Boris Paichadze Dinamo Arena",
+     "capacity": 54202
     },
     {
      "real": "Northern Ireland",
@@ -4841,7 +6236,9 @@
      "c1": "zielony",
      "c1_hex": "#00703C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Windsor Park",
+     "capacity": 18500
     },
     {
      "real": "Israel",
@@ -4850,7 +6247,10 @@
      "c1": "niebieski",
      "c1_hex": "#0038B8",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Nagyerdei Stadion",
+     "capacity": 20340,
+     "stadium_note": "mecze domowe na wygnaniu — Debreczyn (Węgry); stadion w kraju: Teddy Stadium / Bloomfield"
     },
     {
      "real": "Austria",
@@ -4859,7 +6259,9 @@
      "c1": "czerwony",
      "c1_hex": "#ED2939",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Ernst-Happel-Stadion",
+     "capacity": 50865
     },
     {
      "real": "Republic of Ireland",
@@ -4868,7 +6270,10 @@
      "c1": "zielony",
      "c1_hex": "#169B62",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Lansdowne Road",
+     "stadium_current": "Aviva Stadium",
+     "capacity": 51700
     },
     {
      "real": "Kosovo",
@@ -4877,7 +6282,9 @@
      "c1": "niebieski",
      "c1_hex": "#244AA5",
      "c2": "żółty",
-     "c2_hex": "#D0A650"
+     "c2_hex": "#D0A650",
+     "stadium": "Fadil Vokrri Stadium",
+     "capacity": 13980
     },
     {
      "real": "Poland",
@@ -4886,7 +6293,10 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "czerwony",
-     "c2_hex": "#DC143C"
+     "c2_hex": "#DC143C",
+     "stadium": "Stadion Narodowy",
+     "stadium_current": "PGE Narodowy",
+     "capacity": 58580
     },
     {
      "real": "Bosnia and Herzegovina",
@@ -4895,7 +6305,9 @@
      "c1": "niebieski",
      "c1_hex": "#002F6C",
      "c2": "żółty",
-     "c2_hex": "#FECB00"
+     "c2_hex": "#FECB00",
+     "stadium": "Bilino Polje",
+     "capacity": 15292
     },
     {
      "real": "Romania",
@@ -4904,7 +6316,9 @@
      "c1": "żółty",
      "c1_hex": "#FCD116",
      "c2": "czerwony",
-     "c2_hex": "#CE1126"
+     "c2_hex": "#CE1126",
+     "stadium": "Arena Națională",
+     "capacity": 55634
     },
     {
      "real": "Sweden",
@@ -4913,7 +6327,10 @@
      "c1": "żółty",
      "c1_hex": "#FECC02",
      "c2": "niebieski",
-     "c2_hex": "#006AA7"
+     "c2_hex": "#006AA7",
+     "stadium": "Nationalarenan",
+     "stadium_current": "Strawberry Arena",
+     "capacity": 50653
     }
    ]
   },
@@ -4931,7 +6348,10 @@
      "c1": "czerwony",
      "c1_hex": "#E41E20",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Arena Kombëtare",
+     "stadium_current": "Air Albania Stadium",
+     "capacity": 22500
     },
     {
      "real": "Finland",
@@ -4940,7 +6360,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#003580"
+     "c2_hex": "#003580",
+     "stadium": "Helsinki Olympic Stadium",
+     "capacity": 36251
     },
     {
      "real": "Belarus",
@@ -4949,7 +6371,11 @@
      "c1": "czerwony",
      "c1_hex": "#CF101A",
      "c2": "zielony",
-     "c2_hex": "#007C30"
+     "c2_hex": "#007C30",
+     "stadium": "Illovszky Rudolf Stadion",
+     "capacity": 5054,
+     "stadium_unsure": true,
+     "stadium_note": "mecze domowe na wygnaniu, bez kibiców — Budapeszt (Węgry); stadion w kraju: Dinamo, Mińsk (22 246)"
     },
     {
      "real": "San Marino",
@@ -4958,7 +6384,9 @@
      "c1": "błękitny",
      "c1_hex": "#5EB6E4",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "San Marino Stadium",
+     "capacity": 6664
     },
     {
      "real": "Montenegro",
@@ -4967,7 +6395,9 @@
      "c1": "czerwony",
      "c1_hex": "#C40308",
      "c2": "złoty",
-     "c2_hex": "#D4AF37"
+     "c2_hex": "#D4AF37",
+     "stadium": "Podgorica City Stadium",
+     "capacity": 11080
     },
     {
      "real": "Armenia",
@@ -4976,7 +6406,9 @@
      "c1": "czerwony",
      "c1_hex": "#D90012",
      "c2": "niebieski",
-     "c2_hex": "#0033A0"
+     "c2_hex": "#0033A0",
+     "stadium": "Vazgen Sargsyan Republican Stadium",
+     "capacity": 14403
     },
     {
      "real": "Cyprus",
@@ -4985,7 +6417,10 @@
      "c1": "niebieski",
      "c1_hex": "#00529B",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "GSP Stadium",
+     "capacity": 22859,
+     "stadium_note": "rotacja stadionów (także AEK Arena, Alphamega)"
     },
     {
      "real": "Latvia",
@@ -4994,7 +6429,9 @@
      "c1": "bordowy",
      "c1_hex": "#9E3039",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Skonto Stadium",
+     "capacity": 8087
     },
     {
      "real": "Kazakhstan",
@@ -5003,7 +6440,9 @@
      "c1": "żółty",
      "c1_hex": "#FEC50C",
      "c2": "błękitny",
-     "c2_hex": "#00AFCA"
+     "c2_hex": "#00AFCA",
+     "stadium": "Astana Arena",
+     "capacity": 30244
     },
     {
      "real": "Slovakia",
@@ -5012,7 +6451,10 @@
      "c1": "niebieski",
      "c1_hex": "#0B4EA2",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Tehelné pole",
+     "capacity": 22500,
+     "stadium_note": "rotacja stadionów"
     },
     {
      "real": "Faroe Islands",
@@ -5021,7 +6463,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "niebieski",
-     "c2_hex": "#0065BD"
+     "c2_hex": "#0065BD",
+     "stadium": "Tórsvøllur",
+     "capacity": 6500
     },
     {
      "real": "Moldova",
@@ -5030,7 +6474,9 @@
      "c1": "niebieski",
      "c1_hex": "#0046AE",
      "c2": "żółty",
-     "c2_hex": "#FFD200"
+     "c2_hex": "#FFD200",
+     "stadium": "Zimbru Stadium",
+     "capacity": 10104
     },
     {
      "real": "Iceland",
@@ -5039,7 +6485,9 @@
      "c1": "niebieski",
      "c1_hex": "#02529C",
      "c2": "czerwony",
-     "c2_hex": "#DC1E35"
+     "c2_hex": "#DC1E35",
+     "stadium": "Laugardalsvöllur",
+     "capacity": 9500
     },
     {
      "real": "Bulgaria",
@@ -5048,7 +6496,9 @@
      "c1": "biały",
      "c1_hex": "#FFFFFF",
      "c2": "zielony",
-     "c2_hex": "#00966E"
+     "c2_hex": "#00966E",
+     "stadium": "Vasil Levski National Stadium",
+     "capacity": 43230
     },
     {
      "real": "Estonia",
@@ -5057,7 +6507,10 @@
      "c1": "niebieski",
      "c1_hex": "#0072CE",
      "c2": "czarny",
-     "c2_hex": "#000000"
+     "c2_hex": "#000000",
+     "stadium": "Lilleküla staadion",
+     "stadium_current": "A. Le Coq Arena",
+     "capacity": 14336
     },
     {
      "real": "Luxembourg",
@@ -5066,7 +6519,9 @@
      "c1": "czerwony",
      "c1_hex": "#ED2939",
      "c2": "błękitny",
-     "c2_hex": "#00A1DE"
+     "c2_hex": "#00A1DE",
+     "stadium": "Stade de Luxembourg",
+     "capacity": 9386
     }
    ]
   },
@@ -5084,7 +6539,11 @@
      "c1": "czerwony",
      "c1_hex": "#DA000C",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "Europa Point Stadium",
+     "capacity": 2100,
+     "stadium_unsure": true,
+     "stadium_note": "od 2024/25 mecze w Gibraltarze (wcześniej Estádio Algarve, Portugalia); pojemność po rozbudowie 2025 niepewna"
     },
     {
      "real": "Malta",
@@ -5093,7 +6552,9 @@
      "c1": "czerwony",
      "c1_hex": "#CF142B",
      "c2": "biały",
-     "c2_hex": "#FFFFFF"
+     "c2_hex": "#FFFFFF",
+     "stadium": "National Stadium, Ta' Qali",
+     "capacity": 16997
     },
     {
      "real": "Andorra",
@@ -5102,7 +6563,10 @@
      "c1": "czerwony",
      "c1_hex": "#D0103A",
      "c2": "żółty",
-     "c2_hex": "#FEDF00"
+     "c2_hex": "#FEDF00",
+     "stadium": "Estadi de la FAF",
+     "capacity": 5108,
+     "stadium_note": "nowy stadion w Encamp, od 2025 (wcześniej Estadi Nacional, 3 306)"
     },
     {
      "real": "Lithuania",
@@ -5111,7 +6575,9 @@
      "c1": "żółty",
      "c1_hex": "#FDB913",
      "c2": "zielony",
-     "c2_hex": "#006A44"
+     "c2_hex": "#006A44",
+     "stadium": "Darius and Girėnas Stadium",
+     "capacity": 15026
     },
     {
      "real": "Azerbaijan",
@@ -5120,7 +6586,9 @@
      "c1": "niebieski",
      "c1_hex": "#0092BC",
      "c2": "czerwony",
-     "c2_hex": "#E4002B"
+     "c2_hex": "#E4002B",
+     "stadium": "Tofiq Bahramov Republican Stadium",
+     "capacity": 31200
     },
     {
      "real": "Liechtenstein",
@@ -5129,7 +6597,9 @@
      "c1": "niebieski",
      "c1_hex": "#002B7F",
      "c2": "czerwony",
-     "c2_hex": "#CE1126"
+     "c2_hex": "#CE1126",
+     "stadium": "Rheinpark Stadion",
+     "capacity": 7584
     }
    ]
   }
