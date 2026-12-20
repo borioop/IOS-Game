@@ -1,3 +1,4 @@
+import {savePay} from './savings23.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry} from './character.mjs'
@@ -296,7 +297,8 @@ export function settle(c,r){
     benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national)
     r.unitOpponent=game.opponent
-    r.summary={before,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
+    const deposit=savePay(c,pay)
+    r.summary={before,deposit,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
       after:{cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world.trust},
       team:team(game.me),opponent:team(game.opponent),competition:game.t.name,national:game.national}
     c.stage='report'

@@ -479,6 +479,7 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .decision button:disabled{opacity:.62}
 .promise22{display:grid;gap:7px;margin:12px 0;padding:16px;border:1px solid #335478;border-left:4px solid #ff6938;background:linear-gradient(115deg,#183761,#0a1934);border-radius:8px;font-size:15px;line-height:1.45}
 .promise22 strong{font-size:21px}.promise22 small{letter-spacing:.07em;color:#dfff37}.promise22 progress{width:100%;accent-color:#dfff37}
+.budget23{margin:14px 0;padding:0 12px;border:1px solid #335478;border-radius:12px;background:#0b1c38}.budget23 summary{padding:16px 0;font-weight:bold}.rates23{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.budget23 button{min-height:44px;padding:8px;font-size:15px;border-radius:8px;background:#224579;color:white}.rates23 button[aria-pressed=true]{background:#dfff37;color:#071733}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */
