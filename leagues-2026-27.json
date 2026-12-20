@@ -1,0 +1,5137 @@
+{
+ "season": "2026/27",
+ "updated": "2026-12-20",
+ "sections": [
+  {
+   "id": "england-1",
+   "kind": "league",
+   "country": "Anglia",
+   "tier": 1,
+   "real": "Premier League",
+   "game": "Liga Angielska 1",
+   "note": "",
+   "teams": [
+    {
+     "real": "Arsenal",
+     "game": "North London Gunners",
+     "c1": "czerwony",
+     "c1_hex": "#EF0107",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Aston Villa",
+     "game": "Aston Villans",
+     "c1": "bordowy",
+     "c1_hex": "#670E36",
+     "c2": "błękitny",
+     "c2_hex": "#95BFE5"
+    },
+    {
+     "real": "AFC Bournemouth",
+     "game": "Bournemouth Cherries",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Brentford",
+     "game": "Brentford Bees",
+     "c1": "czerwony",
+     "c1_hex": "#E30613",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Brighton & Hove Albion",
+     "game": "Brighton Seagulls",
+     "c1": "niebieski",
+     "c1_hex": "#0057B8",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Chelsea",
+     "game": "Chelsey London",
+     "c1": "niebieski",
+     "c1_hex": "#034694",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Coventry City",
+     "game": "Coventry Sky Blues",
+     "c1": "błękitny",
+     "c1_hex": "#78BCFF",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Crystal Palace",
+     "game": "Crystal Eagles",
+     "c1": "czerwony",
+     "c1_hex": "#C4122E",
+     "c2": "niebieski",
+     "c2_hex": "#1B458F"
+    },
+    {
+     "real": "Everton",
+     "game": "Evertonia Liverpool",
+     "c1": "niebieski",
+     "c1_hex": "#003399",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Fulham",
+     "game": "Fullham Cottagers",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Hull City",
+     "game": "Hull Tigers",
+     "c1": "bursztynowy",
+     "c1_hex": "#F5A12D",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Ipswich Town",
+     "game": "Ipswich Tractors",
+     "c1": "niebieski",
+     "c1_hex": "#0044A9",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Leeds United",
+     "game": "Leeds Whites",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "żółty",
+     "c2_hex": "#FFCD00"
+    },
+    {
+     "real": "Liverpool",
+     "game": "Merseyside Reds",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Manchester City",
+     "game": "Manchester Sky Blues",
+     "c1": "błękitny",
+     "c1_hex": "#6CABDD",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Manchester United",
+     "game": "Manchester Reds",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Newcastle United",
+     "game": "Newcastle Magpies",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Nottingham Forest",
+     "game": "Nottingham Foresters",
+     "c1": "czerwony",
+     "c1_hex": "#DD0000",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sunderland",
+     "game": "Sunderland Wearside",
+     "c1": "czerwony",
+     "c1_hex": "#EB172B",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Tottenham Hotspur",
+     "game": "Tottenham Spurs",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "granatowy",
+     "c2_hex": "#132257"
+    }
+   ]
+  },
+  {
+   "id": "england-2",
+   "kind": "league",
+   "country": "Anglia",
+   "tier": 2,
+   "real": "EFL Championship",
+   "game": "Liga Angielska 2",
+   "note": "",
+   "teams": [
+    {
+     "real": "Birmingham City",
+     "game": "Birmingham Blues",
+     "c1": "niebieski",
+     "c1_hex": "#0000A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Blackburn Rovers",
+     "game": "Blackburn Rowers",
+     "c1": "niebieski",
+     "c1_hex": "#009EE0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Bolton Wanderers",
+     "game": "Bolton Wanderes",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "granatowy",
+     "c2_hex": "#1C2C5B"
+    },
+    {
+     "real": "Bristol City",
+     "game": "Bristol Robins",
+     "c1": "czerwony",
+     "c1_hex": "#E21A23",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Burnley",
+     "game": "Burnley Clarets",
+     "c1": "bordowy",
+     "c1_hex": "#6C1D45",
+     "c2": "błękitny",
+     "c2_hex": "#99D6EA"
+    },
+    {
+     "real": "Cardiff City",
+     "game": "Cardiff Bluebirds",
+     "c1": "niebieski",
+     "c1_hex": "#0070B5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Charlton Athletic",
+     "game": "Charlton Addicks",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Derby County",
+     "game": "Derby Rams",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Lincoln City",
+     "game": "Lincoln Imps",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Middlesbrough",
+     "game": "Middlesboro Teesside",
+     "c1": "czerwony",
+     "c1_hex": "#E11B22",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Millwall",
+     "game": "Millwall Lions",
+     "c1": "granatowy",
+     "c1_hex": "#001D5E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Norwich City",
+     "game": "Norwich Canaries",
+     "c1": "żółty",
+     "c1_hex": "#FFF200",
+     "c2": "zielony",
+     "c2_hex": "#00A650"
+    },
+    {
+     "real": "Portsmouth",
+     "game": "Portsmouth Pompey",
+     "c1": "niebieski",
+     "c1_hex": "#001489",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Preston North End",
+     "game": "Preston Northenders",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "granatowy",
+     "c2_hex": "#000055"
+    },
+    {
+     "real": "Queens Park Rangers",
+     "game": "West London Hoops",
+     "c1": "niebieski",
+     "c1_hex": "#1D5BA4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sheffield United",
+     "game": "Sheffield Blades",
+     "c1": "czerwony",
+     "c1_hex": "#EE2737",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Southampton",
+     "game": "Southampton Saints",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Stoke City",
+     "game": "Stoke Potters",
+     "c1": "czerwony",
+     "c1_hex": "#E03A3E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Swansea City",
+     "game": "Swansea Swans",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Watford",
+     "game": "Watford Hornets",
+     "c1": "żółty",
+     "c1_hex": "#FBEE23",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "West Bromwich Albion",
+     "game": "West Bromwich Baggies",
+     "c1": "granatowy",
+     "c1_hex": "#122F67",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "West Ham United",
+     "game": "East London Hammers",
+     "c1": "bordowy",
+     "c1_hex": "#7A263A",
+     "c2": "błękitny",
+     "c2_hex": "#1BB1E7"
+    },
+    {
+     "real": "Wolverhampton Wanderers",
+     "game": "Wolverhampton Wolves",
+     "c1": "złoty",
+     "c1_hex": "#FDB913",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Wrexham",
+     "game": "Wrexham Dragons",
+     "c1": "czerwony",
+     "c1_hex": "#E4002B",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "england-3",
+   "kind": "league",
+   "country": "Anglia",
+   "tier": 3,
+   "real": "EFL League One",
+   "game": "Liga Angielska 3",
+   "note": "Skład złożony z ruchów między ligami; spadki (Port Vale, Exeter, Rotherham, Northampton) potwierdzone w kilku źródłach.",
+   "teams": [
+    {
+     "real": "AFC Wimbledon",
+     "game": "Wimbledon Wombles",
+     "c1": "niebieski",
+     "c1_hex": "#0D3CA0",
+     "c2": "żółty",
+     "c2_hex": "#FFD100"
+    },
+    {
+     "real": "Barnsley",
+     "game": "Barnsley Tykes",
+     "c1": "czerwony",
+     "c1_hex": "#D71921",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Blackpool",
+     "game": "Blackpool Tangerines",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F68712",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Bradford City",
+     "game": "Bradford Bantams",
+     "c1": "bordowy",
+     "c1_hex": "#7A1E3A",
+     "c2": "bursztynowy",
+     "c2_hex": "#FFB81C"
+    },
+    {
+     "real": "Bromley",
+     "game": "Bromley Ravens",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Burton Albion",
+     "game": "Burton Brewers",
+     "c1": "żółty",
+     "c1_hex": "#FFF200",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Cambridge United",
+     "game": "Cambridge Ambers",
+     "c1": "bursztynowy",
+     "c1_hex": "#FBBA00",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Doncaster Rovers",
+     "game": "Doncaster Rowers",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Huddersfield Town",
+     "game": "Huddersfield Terriers",
+     "c1": "niebieski",
+     "c1_hex": "#0E63AD",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Leicester City",
+     "game": "Leicester Foxes",
+     "c1": "niebieski",
+     "c1_hex": "#003090",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Leyton Orient",
+     "game": "Leyton Orientals",
+     "c1": "czerwony",
+     "c1_hex": "#ED1C24",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Luton Town",
+     "game": "Luton Hatters",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F78F1E",
+     "c2": "granatowy",
+     "c2_hex": "#002D62"
+    },
+    {
+     "real": "Mansfield Town",
+     "game": "Mansfield Stags",
+     "c1": "bursztynowy",
+     "c1_hex": "#FFB000",
+     "c2": "niebieski",
+     "c2_hex": "#00529F"
+    },
+    {
+     "real": "Milton Keynes Dons",
+     "game": "Milton Keynes Dones",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "Notts County",
+     "game": "Nottingham County Magpies",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Oxford United",
+     "game": "Oxford Yellows",
+     "c1": "żółty",
+     "c1_hex": "#FFF200",
+     "c2": "granatowy",
+     "c2_hex": "#001958"
+    },
+    {
+     "real": "Peterborough United",
+     "game": "Peterborough Posh",
+     "c1": "niebieski",
+     "c1_hex": "#0064B4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Plymouth Argyle",
+     "game": "Plymouth Pilgrims",
+     "c1": "zielony",
+     "c1_hex": "#00553E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Reading",
+     "game": "Reading Royals",
+     "c1": "niebieski",
+     "c1_hex": "#004494",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sheffield Wednesday",
+     "game": "Sheffield Owls",
+     "c1": "niebieski",
+     "c1_hex": "#0E4CA1",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Stevenage",
+     "game": "Stevenage Boro",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Stockport County",
+     "game": "Stockport Hatmakers",
+     "c1": "niebieski",
+     "c1_hex": "#0B4EA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Wigan Athletic",
+     "game": "Wigan Latics",
+     "c1": "niebieski",
+     "c1_hex": "#1D59AF",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Wycombe Wanderers",
+     "game": "Wycombe Chairboys",
+     "c1": "granatowy",
+     "c1_hex": "#0A2240",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    }
+   ]
+  },
+  {
+   "id": "spain-1",
+   "kind": "league",
+   "country": "Hiszpania",
+   "tier": 1,
+   "real": "LaLiga",
+   "game": "Liga Hiszpańska 1",
+   "note": "",
+   "teams": [
+    {
+     "real": "Deportivo Alavés",
+     "game": "Vitoria Babazorros",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Athletic Club",
+     "game": "Bilbao Leones",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Atlético de Madrid",
+     "game": "Madrid Rojiblancos",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Barcelona",
+     "game": "Barcelona Blaugrana",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "Real Betis",
+     "game": "Betis Verdiblancos",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "RC Celta de Vigo",
+     "game": "Vigo Celtas",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Elche CF",
+     "game": "Elche Franjiverdes",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "RCD Espanyol",
+     "game": "Espanol Barcelona",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Getafe CF",
+     "game": "Getafe Azulones",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Levante UD",
+     "game": "Levante Granotas",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "CA Osasuna",
+     "game": "Pamplona Rojillos",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "granatowy",
+     "c2_hex": "#0A2A5E"
+    },
+    {
+     "real": "Rayo Vallecano",
+     "game": "Vallecas Rayos",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "Real Madrid",
+     "game": "Royal Madrid",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "złoty",
+     "c2_hex": "#FEBE10"
+    },
+    {
+     "real": "Real Sociedad",
+     "game": "Sociedad San Sebastian",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sevilla FC",
+     "game": "Sevilla Nervion",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "Valencia CF",
+     "game": "Valencia Che",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Villarreal CF",
+     "game": "Villarreal Submarino",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "granatowy",
+     "c2_hex": "#0A2A5E"
+    },
+    {
+     "real": "Racing de Santander",
+     "game": "Santander Racing",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Deportivo de La Coruña",
+     "game": "Coruna Blanquiazul",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Málaga CF",
+     "game": "Malaga Boquerones",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "spain-2",
+   "kind": "league",
+   "country": "Hiszpania",
+   "tier": 2,
+   "real": "Segunda División (LaLiga 2)",
+   "game": "Liga Hiszpańska 2",
+   "note": "Skład wyprowadzony z potwierdzonych spadków/awansów 2025/26 (brak dostępu do pełnej listy na jednej stronie); 4. beniaminek (CE Sabadell) i Celta Fortuna potwierdzeni tylko pośrednio przez terminarz laliga.com.",
+   "teams": [
+    {
+     "real": "Albacete Balompié",
+     "game": "Albacete Manchego",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "UD Almería",
+     "game": "Almeria Indalicos",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Andorra",
+     "game": "Andorra Tricolor",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "żółty",
+     "c2_hex": "#FFDD00"
+    },
+    {
+     "real": "Burgos CF",
+     "game": "Burgos Blanquinegros",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Cádiz CF",
+     "game": "Cadiz Amarillos",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "CD Castellón",
+     "game": "Castellon Albinegros",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "AD Ceuta FC",
+     "game": "Ceuta Caballas",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Córdoba CF",
+     "game": "Cordoba Califas",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "SD Eibar",
+     "game": "Eibar Armeros",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "Granada CF",
+     "game": "Granada Nazaries",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "UD Las Palmas",
+     "game": "Las Palmas Canarios",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "CD Leganés",
+     "game": "Leganes Pepineros",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Sociedad B",
+     "game": "Sociedad San Sebastian B",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sporting de Gijón",
+     "game": "Gijon Sporting",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Valladolid",
+     "game": "Valladolid Pucela",
+     "c1": "fioletowy",
+     "c1_hex": "#7A2A8C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Oviedo",
+     "game": "Oviedo Carbayones",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Girona FC",
+     "game": "Girona Blanc-i-Vermells",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "RCD Mallorca",
+     "game": "Mallorca Bermellones",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "CD Tenerife",
+     "game": "Tenerife Chicharreros",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "CD Eldense",
+     "game": "Elda Azulgrana",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "CE Sabadell",
+     "game": "Sabadell Arlequins",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Celta Fortuna",
+     "game": "Vigo Celtas B",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "spain-3",
+   "kind": "league",
+   "country": "Hiszpania",
+   "tier": 3,
+   "real": "Primera Federación",
+   "game": "Liga Hiszpańska 3",
+   "note": "Składy grup wg streszczenia komunikatu RFEF z 24.06.2026 (strona nie została otwarta bezpośrednio); 'Logroñés' przyjęto jako UD Logroñés, 'Extremadura' jako CD Extremadura (1924). Barwy niepewne: CD Coria, Ourense CF, CD Teruel, Juventud de Torremolinos, Águilas FC, CD Extremadura.",
+   "teams": [
+    {
+     "real": "AD Mérida",
+     "game": "Merida Romanos",
+     "group": "1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Arenas Club de Getxo",
+     "game": "Getxo Arenas",
+     "group": "1",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Athletic Club B",
+     "game": "Bilbao Leones B",
+     "group": "1",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Barakaldo CF",
+     "game": "Barakaldo Gualdinegros",
+     "group": "1",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "CD Coria",
+     "game": "Coria Celestes",
+     "group": "1",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "CD Extremadura",
+     "game": "Almendralejo Extremadura",
+     "group": "1",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "CD Lugo",
+     "game": "Lugo Albivermellos",
+     "group": "1",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "CD Mirandés",
+     "game": "Miranda Jabatos",
+     "group": "1",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "CP Cacereño",
+     "game": "Caceres Verdes",
+     "group": "1",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Cultural y Deportiva Leonesa",
+     "game": "Leon Cultural",
+     "group": "1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "Pontevedra CF",
+     "game": "Pontevedra Granates",
+     "group": "1",
+     "c1": "bordowy",
+     "c1_hex": "#A50044",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "Racing de Ferrol",
+     "game": "Ferrol Racing",
+     "group": "1",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Deportivo Fabril",
+     "game": "Coruna Blanquiazul B",
+     "group": "1",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Avilés Industrial",
+     "game": "Aviles Blanquiazules",
+     "group": "1",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Unión Club",
+     "game": "Irun Union",
+     "group": "1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "SD Ponferradina",
+     "game": "Ponferrada Bercianos",
+     "group": "1",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "UD Logroñés",
+     "game": "Logrono Riojanos",
+     "group": "1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "Ourense CF",
+     "game": "Ourense Termal",
+     "group": "1",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Unionistas de Salamanca",
+     "game": "Salamanca Unidos",
+     "group": "1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Zamora CF",
+     "game": "Zamora Rojiblancos",
+     "group": "1",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Zaragoza",
+     "game": "Zaragoza Leones Blanquillos",
+     "group": "2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "SD Huesca",
+     "game": "Huesca Oscenses",
+     "group": "2",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "CD Teruel",
+     "game": "Teruel Mudejar",
+     "group": "2",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "UE Sant Andreu",
+     "game": "Sant Andreu Quadribarrats",
+     "group": "2",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "CE Europa",
+     "game": "Gracia Europa",
+     "group": "2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0055A5"
+    },
+    {
+     "real": "Gimnàstic de Tarragona",
+     "game": "Tarragona Grana",
+     "group": "2",
+     "c1": "bordowy",
+     "c1_hex": "#A50044",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Madrid Castilla",
+     "game": "Royal Madrid B",
+     "group": "2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "złoty",
+     "c2_hex": "#FEBE10"
+    },
+    {
+     "real": "Atlético Madrileño",
+     "game": "Madrid Rojiblancos B",
+     "group": "2",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Rayo Majadahonda",
+     "game": "Majadahonda Rayos",
+     "group": "2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4001F"
+    },
+    {
+     "real": "AD Alcorcón",
+     "game": "Alcorcon Alfareros",
+     "group": "2",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "granatowy",
+     "c2_hex": "#0A2A5E"
+    },
+    {
+     "real": "Villarreal CF B",
+     "game": "Villarreal Submarino B",
+     "group": "2",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "granatowy",
+     "c2_hex": "#0A2A5E"
+    },
+    {
+     "real": "Hércules CF",
+     "game": "Alicante Hercules",
+     "group": "2",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Murcia",
+     "game": "Murcia Pimentoneros",
+     "group": "2",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Águilas FC",
+     "game": "Aguilas Costa Calida",
+     "group": "2",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Cartagena",
+     "game": "Cartagena Albinegros",
+     "group": "2",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Jaén",
+     "game": "Jaen Olivareros",
+     "group": "2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "fioletowy",
+     "c2_hex": "#7A2A8C"
+    },
+    {
+     "real": "Antequera CF",
+     "game": "Antequera Verdiblancos",
+     "group": "2",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Juventud de Torremolinos",
+     "game": "Torremolinos Juventud",
+     "group": "2",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Algeciras CF",
+     "game": "Algeciras Albirrojos",
+     "group": "2",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "UD Ibiza",
+     "game": "Ibiza Celestes",
+     "group": "2",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "italy-1",
+   "kind": "league",
+   "country": "Włochy",
+   "tier": 1,
+   "real": "Serie A",
+   "game": "Liga Włoska A",
+   "note": "",
+   "teams": [
+    {
+     "real": "Atalanta",
+     "game": "Bergamo Dea",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Bologna",
+     "game": "Bolonia Rossoblu",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Cagliari",
+     "game": "Cagliari Sardegna",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Como",
+     "game": "Como Lario",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Fiorentina",
+     "game": "Firenze Viola",
+     "c1": "fioletowy",
+     "c1_hex": "#5B2B82",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Frosinone",
+     "game": "Frosinone Ciociaria",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Genoa",
+     "game": "Genova Grifone",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Inter",
+     "game": "Milano Nerazzurri",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Juventus",
+     "game": "Torino Bianconeri",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Lazio",
+     "game": "Roma Biancocelesti",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lecce",
+     "game": "Lecce Salento",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Milan",
+     "game": "Milano Rossoneri",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Monza",
+     "game": "Monza Brianza",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Napoli",
+     "game": "Napoli Partenopei",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Parma",
+     "game": "Parma Crociati",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Roma",
+     "game": "Roma Giallorossi",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "żółty",
+     "c2_hex": "#FFD100"
+    },
+    {
+     "real": "Sassuolo",
+     "game": "Sassuolo Neroverdi",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Torino",
+     "game": "Torino Granata",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Udinese",
+     "game": "Udine Friuli",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Venezia",
+     "game": "Venezia Laguna",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "pomarańczowy",
+     "c2_hex": "#F47B20"
+    }
+   ]
+  },
+  {
+   "id": "italy-2",
+   "kind": "league",
+   "country": "Włochy",
+   "tier": 2,
+   "real": "Serie B",
+   "game": "Liga Włoska B",
+   "note": "",
+   "teams": [
+    {
+     "real": "Ascoli",
+     "game": "Ascoli Picchio",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Arezzo",
+     "game": "Arezzo Cavallino",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Avellino",
+     "game": "Avellino Irpinia",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Benevento",
+     "game": "Benevento Stregoni",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Carrarese",
+     "game": "Carrara Marmo",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Catanzaro",
+     "game": "Catanzaro Aquile",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Cesena",
+     "game": "Cesena Cavallucci",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Cremonese",
+     "game": "Cremona Grigiorossi",
+     "c1": "szary",
+     "c1_hex": "#8A8D8F",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Empoli",
+     "game": "Empoli Azzurri",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hellas Verona",
+     "game": "Verona Scaligeri",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Juve Stabia",
+     "game": "Stabia Vespe",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Mantova",
+     "game": "Mantova Virgiliani",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Modena",
+     "game": "Modena Canarini",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Padova",
+     "game": "Padova Biancoscudati",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Palermo",
+     "game": "Palermo Rosanero",
+     "c1": "różowy",
+     "c1_hex": "#F4A6C0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Pisa",
+     "game": "Pisa Torre",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Sampdoria",
+     "game": "Genova Blucerchiati",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Südtirol",
+     "game": "Bolzano Alto Adige",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Vicenza",
+     "game": "Vicenza Berici",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Virtus Entella",
+     "game": "Chiavari Entela",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    }
+   ]
+  },
+  {
+   "id": "italy-3",
+   "kind": "league",
+   "country": "Włochy",
+   "tier": 3,
+   "real": "Serie C",
+   "game": "Liga Włoska C",
+   "note": "Skład grup wg komunikatu Lega Pro z 29.07.2026 (większość źródeł); jedno źródło (TrevisoToday) podaje Vado w gr. A i Inter U23 w gr. B. Drugi kolor Ospitaletto (biały) i Desenzano niepotwierdzony oficjalnie.",
+   "teams": [
+    {
+     "real": "AlbinoLeffe",
+     "game": "Albino Seriana",
+     "group": "A",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "granatowy",
+     "c2_hex": "#12284B"
+    },
+    {
+     "real": "Alcione Milano",
+     "game": "Alcion Milano",
+     "group": "A",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Arzignano Valchiampo",
+     "game": "Arzignano Chiampo",
+     "group": "A",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Carpi",
+     "game": "Carpi Biancorossi",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Cittadella",
+     "game": "Cittadella Mura",
+     "group": "A",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Desenzano",
+     "game": "Desenzano Garda",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Dolomiti Bellunesi",
+     "game": "Belluno Dolomiti",
+     "group": "A",
+     "c1": "różowy",
+     "c1_hex": "#F4A6C0",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Folgore Caratese",
+     "game": "Carate Folgore",
+     "group": "A",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Giana Erminio",
+     "game": "Gorgonzola Giana",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Juventus Next Gen",
+     "game": "Torino Bianconeri U23",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Lecco",
+     "game": "Lecco Lago",
+     "group": "A",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Lumezzane",
+     "game": "Lumezzane Valgobbia",
+     "group": "A",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Novara",
+     "game": "Novara Piemonte",
+     "group": "A",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Ospitaletto Franciacorta",
+     "game": "Ospitaletto Orange",
+     "group": "A",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Pergolettese",
+     "game": "Crema Pergolese",
+     "group": "A",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Pro Vercelli",
+     "game": "Vercelli Bianchi",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Renate",
+     "game": "Renate Pantere",
+     "group": "A",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Trento",
+     "game": "Trento Tridentum",
+     "group": "A",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Treviso",
+     "game": "Treviso Marca",
+     "group": "A",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Union Brescia",
+     "game": "Brescia Leonessa",
+     "group": "A",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Atalanta U23",
+     "game": "Bergamo Dea U23",
+     "group": "B",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Campobasso",
+     "game": "Campobasso Molise",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Forlì",
+     "game": "Forli Galletti",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Grosseto",
+     "game": "Grosseto Maremma",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Gubbio",
+     "game": "Gubbio Eugubini",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Guidonia Montecelio",
+     "game": "Guidonia Monti",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Latina",
+     "game": "Latina Pontina",
+     "group": "B",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Livorno",
+     "game": "Livorno Amaranto",
+     "group": "B",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Ostiamare",
+     "game": "Ostia Lido",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "fioletowy",
+     "c2_hex": "#5B2B82"
+    },
+    {
+     "real": "Perugia",
+     "game": "Perugia Grifo",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Pescara",
+     "game": "Pescara Delfini",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Pianese",
+     "game": "Pianesa Amiata",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Pineto",
+     "game": "Pineto Adriatico",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Ravenna",
+     "game": "Ravenna Bizantini",
+     "group": "B",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Reggiana",
+     "game": "Reggio Emilia Granata",
+     "group": "B",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sambenedettese",
+     "game": "San Benedetto Riviera",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Spezia",
+     "game": "La Spezia Golfo",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Torres",
+     "game": "Sassari Torri",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Vado",
+     "game": "Vado Liguria",
+     "group": "B",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Vis Pesaro",
+     "game": "Pesaro Rossini",
+     "group": "B",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Altamura",
+     "game": "Altamura Murgia",
+     "group": "C",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Audace Cerignola",
+     "game": "Cerignola Audaci",
+     "group": "C",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Bari",
+     "game": "Bari Biancorossi",
+     "group": "C",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Barletta",
+     "game": "Barletta Disfida",
+     "group": "C",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D2122E"
+    },
+    {
+     "real": "Casarano",
+     "game": "Casarano Serpi",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Casertana",
+     "game": "Caserta Falchetti",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Catania",
+     "game": "Catania Etna",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "błękitny",
+     "c2_hex": "#6CACE4"
+    },
+    {
+     "real": "Cavese",
+     "game": "Cava Aquilotti",
+     "group": "C",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Cosenza",
+     "game": "Cosenza Sila",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Crotone",
+     "game": "Crotone Pitagorici",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Foggia",
+     "game": "Foggia Satanelli",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Giugliano",
+     "game": "Giugliano Tigri",
+     "group": "C",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Inter U23",
+     "game": "Milano Nerazzurri U23",
+     "group": "C",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Monopoli",
+     "game": "Monopoli Gabbiani",
+     "group": "C",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Picerno",
+     "game": "Picerno Melandro",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Potenza",
+     "game": "Potenza Lucania",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Salernitana",
+     "game": "Salerno Granata",
+     "group": "C",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Savoia",
+     "game": "Torre Annunziata Bianchi",
+     "group": "C",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Scafatese",
+     "game": "Scafati Gialloblu",
+     "group": "C",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#0053A0"
+    },
+    {
+     "real": "Sorrento",
+     "game": "Sorrento Costiera",
+     "group": "C",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "germany-1",
+   "kind": "league",
+   "country": "Niemcy",
+   "tier": 1,
+   "real": "Bundesliga",
+   "game": "Liga Niemiecka 1",
+   "note": "",
+   "teams": [
+    {
+     "real": "Bayern München",
+     "game": "Bavaria München",
+     "c1": "czerwony",
+     "c1_hex": "#DC052D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Borussia Dortmund",
+     "game": "Dortmund Schwarzgelb",
+     "c1": "żółty",
+     "c1_hex": "#FDE100",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "RB Leipzig",
+     "game": "Leipzig Bullen",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#DD0741"
+    },
+    {
+     "real": "VfB Stuttgart",
+     "game": "Stuttgart Schwaben",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#E32219"
+    },
+    {
+     "real": "Bayer 04 Leverkusen",
+     "game": "Werkself Leverkusen",
+     "c1": "czerwony",
+     "c1_hex": "#E32221",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "TSG Hoffenheim",
+     "game": "Kraichgau Hoffenheim",
+     "c1": "niebieski",
+     "c1_hex": "#1961B5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Eintracht Frankfurt",
+     "game": "Adler Frankfurt",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "czerwony",
+     "c2_hex": "#E1000F"
+    },
+    {
+     "real": "SC Freiburg",
+     "game": "Breisgau Freiburg",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "FC Augsburg",
+     "game": "Fuggerstadt Augsburg",
+     "c1": "czerwony",
+     "c1_hex": "#BA3733",
+     "c2": "zielony",
+     "c2_hex": "#46714D"
+    },
+    {
+     "real": "1. FSV Mainz 05",
+     "game": "Mainz Nullfünf",
+     "c1": "czerwony",
+     "c1_hex": "#C3141E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "1. FC Union Berlin",
+     "game": "Eisern Berlin",
+     "c1": "czerwony",
+     "c1_hex": "#EB1923",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "1. FC Köln",
+     "game": "Domstadt Köln",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#ED1C24"
+    },
+    {
+     "real": "Hamburger SV",
+     "game": "Hamburg Rothosen",
+     "c1": "niebieski",
+     "c1_hex": "#0A3F86",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Werder Bremen",
+     "game": "Weser Bremen",
+     "c1": "zielony",
+     "c1_hex": "#1D9053",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Borussia Mönchengladbach",
+     "game": "Fohlen Mönchengladbach",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#0E8A3A"
+    },
+    {
+     "real": "FC Schalke 04",
+     "game": "Königsblau Gelsenkirchen",
+     "c1": "niebieski",
+     "c1_hex": "#004D9D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SV Elversberg",
+     "game": "Kaiserlinde Elversberg",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SC Paderborn 07",
+     "game": "Ostwestfalen Paderborn",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "niebieski",
+     "c2_hex": "#005CA9"
+    }
+   ]
+  },
+  {
+   "id": "germany-2",
+   "kind": "league",
+   "country": "Niemcy",
+   "tier": 2,
+   "real": "2. Bundesliga",
+   "game": "Liga Niemiecka 2",
+   "note": "",
+   "teams": [
+    {
+     "real": "1. FC Heidenheim",
+     "game": "Brenz Heidenheim",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "niebieski",
+     "c2_hex": "#003D7C"
+    },
+    {
+     "real": "FC St. Pauli",
+     "game": "Sankt Pauli Kiez",
+     "c1": "brązowy",
+     "c1_hex": "#624839",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "VfL Wolfsburg",
+     "game": "Wolfsburg Wölfe",
+     "c1": "zielony",
+     "c1_hex": "#65B32E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "VfL Osnabrück",
+     "game": "Lila-Weiß Osnabrück",
+     "c1": "fioletowy",
+     "c1_hex": "#5A2D82",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Energie Cottbus",
+     "game": "Lausitz Cottbus",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SpVgg Greuther Fürth",
+     "game": "Kleeblatt Fürth",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#009932"
+    },
+    {
+     "real": "Hannover 96",
+     "game": "Hannover 1896",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "SV Darmstadt 98",
+     "game": "Lilien Darmstadt",
+     "c1": "niebieski",
+     "c1_hex": "#004E9E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "1. FC Kaiserslautern",
+     "game": "Kaiserslautern Rote Teufel",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hertha BSC",
+     "game": "Herta Berlin",
+     "c1": "niebieski",
+     "c1_hex": "#005CA9",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "1. FC Nürnberg",
+     "game": "Club Nürnberg",
+     "c1": "bordowy",
+     "c1_hex": "#AD1732",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "VfL Bochum",
+     "game": "Bochum 1848",
+     "c1": "niebieski",
+     "c1_hex": "#005BA5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Karlsruher SC",
+     "game": "Wildpark Karlsruhe",
+     "c1": "niebieski",
+     "c1_hex": "#003E8A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Dynamo Dresden",
+     "game": "Elbe Dresden",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Holstein Kiel",
+     "game": "Störche Kiel",
+     "c1": "niebieski",
+     "c1_hex": "#00559F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Arminia Bielefeld",
+     "game": "Teutoburg Bielefeld",
+     "c1": "niebieski",
+     "c1_hex": "#004E95",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "1. FC Magdeburg",
+     "game": "Börde Magdeburg",
+     "c1": "niebieski",
+     "c1_hex": "#0067B2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Eintracht Braunschweig",
+     "game": "Löwen Braunschweig",
+     "c1": "niebieski",
+     "c1_hex": "#00529F",
+     "c2": "żółty",
+     "c2_hex": "#FFD500"
+    }
+   ]
+  },
+  {
+   "id": "germany-3",
+   "kind": "league",
+   "country": "Niemcy",
+   "tier": 3,
+   "real": "3. Liga",
+   "game": "Liga Niemiecka 3",
+   "note": "Skład złożony z ruchów między ligami; 1860 München bez licencji, Havelse utrzymane.",
+   "teams": [
+    {
+     "real": "Fortuna Düsseldorf",
+     "game": "Düsseldorf 95",
+     "c1": "czerwony",
+     "c1_hex": "#DA251D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Preußen Münster",
+     "game": "Adlerträger Münster",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Rot-Weiss Essen",
+     "game": "Hafenstraße Essen",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "MSV Duisburg",
+     "game": "Zebras Duisburg",
+     "c1": "niebieski",
+     "c1_hex": "#00468C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hansa Rostock",
+     "game": "Kogge Rostock",
+     "c1": "niebieski",
+     "c1_hex": "#0080C8",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SC Verl",
+     "game": "SpVg Verl",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Alemannia Aachen",
+     "game": "Kaiserstadt Aachen",
+     "c1": "żółty",
+     "c1_hex": "#FFD400",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "SV Wehen Wiesbaden",
+     "game": "Taunus Wiesbaden",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "SV Waldhof Mannheim",
+     "game": "Kurpfalz Mannheim",
+     "c1": "niebieski",
+     "c1_hex": "#00469B",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Viktoria Köln",
+     "game": "Höhenberg Köln",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "FC Ingolstadt 04",
+     "game": "Schanzer Ingolstadt",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "czerwony",
+     "c2_hex": "#D4021D"
+    },
+    {
+     "real": "SSV Jahn Regensburg",
+     "game": "Donau Regensburg",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D4021D"
+    },
+    {
+     "real": "1. FC Saarbrücken",
+     "game": "Saarland Saarbrücken",
+     "c1": "niebieski",
+     "c1_hex": "#00539F",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "VfB Stuttgart II",
+     "game": "Stuttgart Schwaben II",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#E32219"
+    },
+    {
+     "real": "TSG Hoffenheim II",
+     "game": "Kraichgau Hoffenheim II",
+     "c1": "niebieski",
+     "c1_hex": "#1961B5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "TSV Havelse",
+     "game": "Garbsen-Havelse",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SG Sonnenhof Großaspach",
+     "game": "Dorfklub Großaspach",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "SV Meppen",
+     "game": "Emsland Meppen",
+     "c1": "niebieski",
+     "c1_hex": "#00529E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Fortuna Köln",
+     "game": "Südstadt Köln",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Würzburger Kickers",
+     "game": "Mainfranken Würzburg",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "france-1",
+   "kind": "league",
+   "country": "Francja",
+   "tier": 1,
+   "real": "Ligue 1",
+   "game": "Liga Francuska 1",
+   "note": "Skład wyprowadzony z ruchów po sezonie 25/26 (awans: Troyes, Le Mans; spadek: Metz, Nantes). Drugi kolor Paris FC niepewny.",
+   "teams": [
+    {
+     "real": "Paris Saint-Germain",
+     "game": "Paris Rouge-Bleu",
+     "c1": "granatowy",
+     "c1_hex": "#004170",
+     "c2": "czerwony",
+     "c2_hex": "#DA291C"
+    },
+    {
+     "real": "Olympique de Marseille",
+     "game": "Olympic Marseille",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#2FAEE0"
+    },
+    {
+     "real": "AS Monaco",
+     "game": "Monaco Principauté",
+     "c1": "czerwony",
+     "c1_hex": "#E51B22",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "OGC Nice",
+     "game": "Nice Côte d'Azur",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Lille OSC",
+     "game": "Lille Métropole",
+     "c1": "czerwony",
+     "c1_hex": "#E01E13",
+     "c2": "granatowy",
+     "c2_hex": "#24216A"
+    },
+    {
+     "real": "Olympique Lyonnais",
+     "game": "Olympic Lyon",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#14387F"
+    },
+    {
+     "real": "RC Strasbourg Alsace",
+     "game": "Racing Strasburg",
+     "c1": "niebieski",
+     "c1_hex": "#009FE3",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "RC Lens",
+     "game": "Racing Lens Artois",
+     "c1": "czerwony",
+     "c1_hex": "#EC1C24",
+     "c2": "złoty",
+     "c2_hex": "#FFE100"
+    },
+    {
+     "real": "Stade Brestois 29",
+     "game": "Brest Armorique",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Toulouse FC",
+     "game": "Toulouse Violets",
+     "c1": "fioletowy",
+     "c1_hex": "#5D2E8E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "AJ Auxerre",
+     "game": "Auxerre Jeunesse",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#1A5BA6"
+    },
+    {
+     "real": "Stade Rennais",
+     "game": "Rennes Bretagne",
+     "c1": "czerwony",
+     "c1_hex": "#E13327",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Angers SCO",
+     "game": "Angers Anjou",
+     "c1": "czarny",
+     "c1_hex": "#000000",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Le Havre AC",
+     "game": "Le Havre Océane",
+     "c1": "błękitny",
+     "c1_hex": "#7BB1DE",
+     "c2": "granatowy",
+     "c2_hex": "#002B5C"
+    },
+    {
+     "real": "FC Lorient",
+     "game": "Lorient Merlus",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F58113",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Paris FC",
+     "game": "Paris Football Cité",
+     "c1": "granatowy",
+     "c1_hex": "#14284B",
+     "c2": "błękitny",
+     "c2_hex": "#5CB8E6"
+    },
+    {
+     "real": "ES Troyes AC",
+     "game": "Troyes Champagne",
+     "c1": "niebieski",
+     "c1_hex": "#0B5AA5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Le Mans FC",
+     "game": "Le Mans Sarthe",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    }
+   ]
+  },
+  {
+   "id": "france-2",
+   "kind": "league",
+   "country": "Francja",
+   "tier": 2,
+   "real": "Ligue 2",
+   "game": "Liga Francuska 2",
+   "note": "",
+   "teams": [
+    {
+     "real": "AS Saint-Étienne",
+     "game": "Saint-Étienne Verts",
+     "c1": "zielony",
+     "c1_hex": "#009E60",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "US Boulogne",
+     "game": "Boulogne Côte d'Opale",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Clermont Foot 63",
+     "game": "Clermont Auvergne",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "niebieski",
+     "c2_hex": "#1E3A8A"
+    },
+    {
+     "real": "Dijon FCO",
+     "game": "Dijon Bourgogne",
+     "c1": "czerwony",
+     "c1_hex": "#D2232A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "USL Dunkerque",
+     "game": "Dunkerque Littoral",
+     "c1": "niebieski",
+     "c1_hex": "#0055A4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "EA Guingamp",
+     "game": "Guingamp Armor",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "FC Annecy",
+     "game": "Annecy Haute-Savoie",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Metz",
+     "game": "Metz Lorraine",
+     "c1": "bordowy",
+     "c1_hex": "#6E0F23",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Nantes",
+     "game": "Nantes Canaris",
+     "c1": "żółty",
+     "c1_hex": "#FCD405",
+     "c2": "zielony",
+     "c2_hex": "#00A651"
+    },
+    {
+     "real": "Grenoble Foot 38",
+     "game": "Grenoble Alpes",
+     "c1": "niebieski",
+     "c1_hex": "#0055A4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Montpellier HSC",
+     "game": "Montpellier Hérault",
+     "c1": "granatowy",
+     "c1_hex": "#0A1F44",
+     "c2": "pomarańczowy",
+     "c2_hex": "#F26522"
+    },
+    {
+     "real": "AS Nancy Lorraine",
+     "game": "Nancy Ducale",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Pau FC",
+     "game": "Pau Béarn",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "niebieski",
+     "c2_hex": "#003DA5"
+    },
+    {
+     "real": "Red Star FC",
+     "game": "Étoile Rouge Saint-Ouen",
+     "c1": "zielony",
+     "c1_hex": "#00703C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Rodez AF",
+     "game": "Rodez Aveyron",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "FC Sochaux-Montbéliard",
+     "game": "Sochaux Lionceaux",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "niebieski",
+     "c2_hex": "#003A8C"
+    },
+    {
+     "real": "Stade de Reims",
+     "game": "Reims Champagne",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Stade Lavallois",
+     "game": "Laval Mayenne",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "france-3",
+   "kind": "league",
+   "country": "Francja",
+   "tier": 3,
+   "real": "Ligue 3",
+   "game": "Liga Francuska 3",
+   "note": "Skład potwierdzony tylko ze streszczeń wyszukiwania (DAZN/FFF), bez otwarcia stron. Barwy niezweryfikowane/niepewne: Villefranche (niebieski/biały z pamięci), Paris 13 Atletico (zielony pewny, drugi kolor nie), Thionville Lusitanos (obecnie szary/błękitny, historycznie żółty/niebieski), Fleury 91 (dom 26/27 biały z czerwono-czarnym pasem), Bourg-en-Bresse, Concarneau, Versailles (z pamięci).",
+   "teams": [
+    {
+     "real": "Amiens SC",
+     "game": "Amiens Picardie",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "SC Bastia",
+     "game": "Bastia Corsica",
+     "c1": "niebieski",
+     "c1_hex": "#0055A4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Rouen 1899",
+     "game": "Rouen Diables",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "FC Fleury 91",
+     "game": "Fleury Essonne",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "FC Versailles 78",
+     "game": "Versailles Royal",
+     "c1": "niebieski",
+     "c1_hex": "#1B3A8C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "US Orléans",
+     "game": "Orléans Loiret",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#E2001A"
+    },
+    {
+     "real": "Le Puy Foot 43 Auvergne",
+     "game": "Le Puy Velay",
+     "c1": "błękitny",
+     "c1_hex": "#5CB8E6",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SM Caen",
+     "game": "Caen Normandie",
+     "c1": "niebieski",
+     "c1_hex": "#0A3D91",
+     "c2": "czerwony",
+     "c2_hex": "#E2001A"
+    },
+    {
+     "real": "US Concarneau",
+     "game": "Concarneau Thoniers",
+     "c1": "niebieski",
+     "c1_hex": "#0055A4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Valenciennes FC",
+     "game": "Valenciennes Hainaut",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "SC Aubagne Air-Bel",
+     "game": "Aubagne Provence",
+     "c1": "granatowy",
+     "c1_hex": "#0A1F44",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "AS Cannes",
+     "game": "Cannes Croisette",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Vendée Foot Club La Roche-sur-Yon",
+     "game": "La Roche Vendée",
+     "c1": "czerwony",
+     "c1_hex": "#E2001A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "US Thionville Lusitanos",
+     "game": "Thionville Moselle",
+     "c1": "błękitny",
+     "c1_hex": "#5CB8E6",
+     "c2": "szary",
+     "c2_hex": "#8A8D8F"
+    },
+    {
+     "real": "FC Villefranche Beaujolais",
+     "game": "Villefranche Calade",
+     "c1": "niebieski",
+     "c1_hex": "#0055A4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Football Bourg-en-Bresse Péronnas 01",
+     "game": "Bourg-en-Bresse Ain",
+     "c1": "niebieski",
+     "c1_hex": "#1D4F9C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Paris 13 Atletico",
+     "game": "Paris Treize",
+     "c1": "zielony",
+     "c1_hex": "#00A651",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "US Quevilly-Rouen Métropole",
+     "game": "Quevilly Seine",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#E2001A"
+    }
+   ]
+  },
+  {
+   "id": "poland-1",
+   "kind": "league",
+   "country": "Polska",
+   "tier": 1,
+   "real": "Ekstraklasa",
+   "game": "Ekstraliga Polska",
+   "note": "",
+   "teams": [
+    {
+     "real": "Cracovia",
+     "game": "Krakovia Kraków",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "GKS Katowice",
+     "game": "Gieksa Katowice",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Górnik Zabrze",
+     "game": "Górnicy Zabrze",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Jagiellonia Białystok",
+     "game": "Jagiellonka Białystok",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Korona Kielce",
+     "game": "Koroniarze Kielce",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Lech Poznań",
+     "game": "Lechici Poznań",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Legia Warszawa",
+     "game": "Legion Warszawa",
+     "c1": "zielony",
+     "c1_hex": "#00703C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Motor Lublin",
+     "game": "Motorowcy Lublin",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Piast Gliwice",
+     "game": "Piastowie Gliwice",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Pogoń Szczecin",
+     "game": "Portowcy Szczecin",
+     "c1": "granatowy",
+     "c1_hex": "#12284C",
+     "c2": "bordowy",
+     "c2_hex": "#7A1E2C"
+    },
+    {
+     "real": "Radomiak Radom",
+     "game": "Radomianie Radom",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Raków Częstochowa",
+     "game": "Rakovia Częstochowa",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Śląsk Wrocław",
+     "game": "Ślązacy Wrocław",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Wieczysta Kraków",
+     "game": "Wieczyści Kraków",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Wisła Kraków",
+     "game": "Wiślacy Kraków",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Wisła Płock",
+     "game": "Nafciarze Płock",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Widzew Łódź",
+     "game": "Widzewiacy Łódź",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Zagłębie Lubin",
+     "game": "Miedziowi Lubin",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    }
+   ]
+  },
+  {
+   "id": "poland-2",
+   "kind": "league",
+   "country": "Polska",
+   "tier": 2,
+   "real": "I liga",
+   "game": "Pierwsza Liga Polska",
+   "note": "Skład zweryfikowany przez WebSearch (en.wikipedia 2026-27 I liga; ŁKS Łódź potwierdzony osobno). Barwy niepewne: Pogoń Grodzisk Mazowiecki (niebiesko-żółte — brak potwierdzenia), Bruk-Bet Termalica (pomarańczowo-niebieskie — z pamięci), Puszcza (żółto-zielone — z pamięci), Unia Skierniewice (źródła: biało-niebiesko-żółte lub żółto-niebieskie).",
+   "teams": [
+    {
+     "real": "Arka Gdynia",
+     "game": "Arkadia Gdynia",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Bruk-Bet Termalica Nieciecza",
+     "game": "Słoniki Nieciecza",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Chrobry Głogów",
+     "game": "Chrobrzy Głogów",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F47B20",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Lechia Gdańsk",
+     "game": "Lechiści Gdańsk",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "ŁKS Łódź",
+     "game": "Ełkaesiacy Łódź",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Miedź Legnica",
+     "game": "Miedzianka Legnica",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Odra Opole",
+     "game": "Odrzanie Opole",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Podbeskidzie Bielsko-Biała",
+     "game": "Beskidy Bielsko-Biała",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Pogoń Grodzisk Mazowiecki",
+     "game": "Pogoniarze Grodzisk Mazowiecki",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "Pogoń Siedlce",
+     "game": "Pogonia Siedlce",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Polonia Bytom",
+     "game": "Polonika Bytom",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Polonia Warszawa",
+     "game": "Czarne Koszule Warszawa",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Puszcza Niepołomice",
+     "game": "Żubry Niepołomice",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Ruch Chorzów",
+     "game": "Niebiescy Chorzów",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Stal Mielec",
+     "game": "Stalowcy Mielec",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Stal Rzeszów",
+     "game": "Stalówka Rzeszów",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Unia Skierniewice",
+     "game": "Unici Skierniewice",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "Warta Poznań",
+     "game": "Warciarze Poznań",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "poland-3",
+   "kind": "league",
+   "country": "Polska",
+   "tier": 3,
+   "real": "II liga",
+   "game": "Druga Liga Polska",
+   "note": "Skład wg en.wikipedia 2026-27 II liga (przez WebSearch, bez bezpośredniego dostępu do strony). Barwy niepewne: Podhale Nowy Targ (sekcja piłkarska — nie znaleziono źródła; hokejowe Podhale to żółto-niebiesko-czerwone), Rekord Bielsko-Biała (zielono-białe wg przydomka sekcji futsalu).",
+   "teams": [
+    {
+     "real": "Avia Świdnik",
+     "game": "Aviator Świdnik",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "niebieski",
+     "c2_hex": "#0A4DA2"
+    },
+    {
+     "real": "Chojniczanka Chojnice",
+     "game": "Chojniczanie Chojnice",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "GKS Tychy",
+     "game": "Tyszanie Tychy",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Górnik Łęczna",
+     "game": "Górnicy Łęczna",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Hutnik Kraków",
+     "game": "Hutnicy Kraków",
+     "c1": "błękitny",
+     "c1_hex": "#6CB4EE",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lechia Zielona Góra",
+     "game": "Lechiści Zielona Góra",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "Legia II Warszawa",
+     "game": "Legion II Warszawa",
+     "c1": "zielony",
+     "c1_hex": "#00703C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Olimpia Grudziądz",
+     "game": "Olimpijczycy Grudziądz",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "Podhale Nowy Targ",
+     "game": "Podhalanie Nowy Targ",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Rekord Bielsko-Biała",
+     "game": "Rekordziści Bielsko-Biała",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Resovia",
+     "game": "Resoviacy Rzeszów",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Sandecja Nowy Sącz",
+     "game": "Sandecjusz Nowy Sącz",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Sokół Kleczew",
+     "game": "Sokoły Kleczew",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Stal Stalowa Wola",
+     "game": "Stalowcy Stalowa Wola",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Śląsk II Wrocław",
+     "game": "Ślązacy II Wrocław",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Świt Szczecin",
+     "game": "Świtowcy Szczecin",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Zawisza Bydgoszcz",
+     "game": "Zawiszacy Bydgoszcz",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Znicz Pruszków",
+     "game": "Zniczowcy Pruszków",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    }
+   ]
+  },
+  {
+   "id": "lm",
+   "kind": "cup",
+   "real": "UEFA Champions League",
+   "game": "Liga Mistrzów Europy",
+   "note": "36 drużyn fazy ligowej wg koszyków losowania z 27–28.08.2026. Barwy klubów spoza sześciu lig w większości z pamięci; najmniej pewne: Sabah, Torreense, Ararat-Armenia, Inter Escaldes, Kauno Žalgiris, Riga FC.",
+   "teams": [
+    {
+     "real": "Paris Saint-Germain",
+     "country": "Francja",
+     "game": "Paris Rouge-Bleu",
+     "c1": "granatowy",
+     "c1_hex": "#004170",
+     "c2": "czerwony",
+     "c2_hex": "#DA291C"
+    },
+    {
+     "real": "Bayern Munich",
+     "country": "Niemcy",
+     "game": "Bavaria München",
+     "c1": "czerwony",
+     "c1_hex": "#DC052D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Madrid",
+     "country": "Hiszpania",
+     "game": "Royal Madrid",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "złoty",
+     "c2_hex": "#FEBE10"
+    },
+    {
+     "real": "Liverpool",
+     "country": "Anglia",
+     "game": "Merseyside Reds",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Inter Milan",
+     "country": "Włochy",
+     "game": "Milano Nerazzurri",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Manchester City",
+     "country": "Anglia",
+     "game": "Manchester Sky Blues",
+     "c1": "błękitny",
+     "c1_hex": "#6CABDD",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Arsenal",
+     "country": "Anglia",
+     "game": "North London Gunners",
+     "c1": "czerwony",
+     "c1_hex": "#EF0107",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Barcelona",
+     "country": "Hiszpania",
+     "game": "Barcelona Blaugrana",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "bordowy",
+     "c2_hex": "#A50044"
+    },
+    {
+     "real": "Atlético Madrid",
+     "country": "Hiszpania",
+     "game": "Madrid Rojiblancos",
+     "c1": "czerwony",
+     "c1_hex": "#D4001F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Borussia Dortmund",
+     "country": "Niemcy",
+     "game": "Dortmund Schwarzgelb",
+     "c1": "żółty",
+     "c1_hex": "#FDE100",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Roma",
+     "country": "Włochy",
+     "game": "Roma Giallorossi",
+     "c1": "bordowy",
+     "c1_hex": "#7B1B38",
+     "c2": "żółty",
+     "c2_hex": "#FFD100"
+    },
+    {
+     "real": "Sporting CP",
+     "country": "Portugalia",
+     "game": "Sportivo Lisboa",
+     "c1": "zielony",
+     "c1_hex": "#008057",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Aston Villa",
+     "country": "Anglia",
+     "game": "Aston Villans",
+     "c1": "bordowy",
+     "c1_hex": "#670E36",
+     "c2": "błękitny",
+     "c2_hex": "#95BFE5"
+    },
+    {
+     "real": "Porto",
+     "country": "Portugalia",
+     "game": "Dragões Porto",
+     "c1": "niebieski",
+     "c1_hex": "#00428C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Manchester United",
+     "country": "Anglia",
+     "game": "Manchester Reds",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Club Brugge",
+     "country": "Belgia",
+     "game": "Brugge Blauw-Zwart",
+     "c1": "niebieski",
+     "c1_hex": "#0067B1",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Real Betis",
+     "country": "Hiszpania",
+     "game": "Betis Verdiblancos",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "PSV Eindhoven",
+     "country": "Holandia",
+     "game": "Eindhoven PSW",
+     "c1": "czerwony",
+     "c1_hex": "#ED1C24",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Feyenoord",
+     "country": "Holandia",
+     "game": "Feijenoord Rotterdam",
+     "c1": "czerwony",
+     "c1_hex": "#E30613",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lille",
+     "country": "Francja",
+     "game": "Lille Métropole",
+     "c1": "czerwony",
+     "c1_hex": "#E01E13",
+     "c2": "granatowy",
+     "c2_hex": "#24216A"
+    },
+    {
+     "real": "Bodø/Glimt",
+     "country": "Norwegia",
+     "game": "Glimt Bodo",
+     "c1": "żółty",
+     "c1_hex": "#FFE000",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Napoli",
+     "country": "Włochy",
+     "game": "Napoli Partenopei",
+     "c1": "błękitny",
+     "c1_hex": "#6CACE4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "RB Leipzig",
+     "country": "Niemcy",
+     "game": "Leipzig Bullen",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#DD0741"
+    },
+    {
+     "real": "Villarreal",
+     "country": "Hiszpania",
+     "game": "Villarreal Submarino",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "granatowy",
+     "c2_hex": "#0A2A5E"
+    },
+    {
+     "real": "Fenerbahçe",
+     "country": "Turcja",
+     "game": "Fener Kadıköy",
+     "c1": "żółty",
+     "c1_hex": "#FFED00",
+     "c2": "granatowy",
+     "c2_hex": "#00205B"
+    },
+    {
+     "real": "Shakhtar Donetsk",
+     "country": "Ukraina",
+     "game": "Szachtar Donbas",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F26522",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Galatasaray",
+     "country": "Turcja",
+     "game": "Galata Istanbul",
+     "c1": "żółty",
+     "c1_hex": "#FDB912",
+     "c2": "czerwony",
+     "c2_hex": "#A90432"
+    },
+    {
+     "real": "Slavia Prague",
+     "country": "Czechy",
+     "game": "Slavoj Praha",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Slovan Bratislava",
+     "country": "Słowacja",
+     "game": "Slovania Bratislava",
+     "c1": "błękitny",
+     "c1_hex": "#5BA4E6",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "VfB Stuttgart",
+     "country": "Niemcy",
+     "game": "Stuttgart Schwaben",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#E32219"
+    },
+    {
+     "real": "AEK Athens",
+     "country": "Grecja",
+     "game": "AEK Ateny Dikefalos",
+     "c1": "żółty",
+     "c1_hex": "#FFD100",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "LASK",
+     "country": "Austria",
+     "game": "Linzer ASK",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Como",
+     "country": "Włochy",
+     "game": "Como Lario",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lens",
+     "country": "Francja",
+     "game": "Racing Lens Artois",
+     "c1": "czerwony",
+     "c1_hex": "#EC1C24",
+     "c2": "złoty",
+     "c2_hex": "#FFE100"
+    },
+    {
+     "real": "Viking",
+     "country": "Norwegia",
+     "game": "Vikingene Stavanger",
+     "c1": "granatowy",
+     "c1_hex": "#12264F",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sabah",
+     "country": "Azerbejdżan",
+     "game": "Sabah Baku FK",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "różowy",
+     "c2_hex": "#E84C8A"
+    }
+   ]
+  },
+  {
+   "id": "le",
+   "kind": "cup",
+   "real": "UEFA Europa League",
+   "game": "Puchar Europy",
+   "note": "36 drużyn fazy ligowej wg koszyków losowania z 27–28.08.2026. Barwy klubów spoza sześciu lig w większości z pamięci; najmniej pewne: Sabah, Torreense, Ararat-Armenia, Inter Escaldes, Kauno Žalgiris, Riga FC.",
+   "teams": [
+    {
+     "real": "Bayer Leverkusen",
+     "country": "Niemcy",
+     "game": "Werkself Leverkusen",
+     "c1": "czerwony",
+     "c1_hex": "#E32221",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Benfica",
+     "country": "Portugalia",
+     "game": "Águias Lisboa",
+     "c1": "czerwony",
+     "c1_hex": "#E30613",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Juventus",
+     "country": "Włochy",
+     "game": "Torino Bianconeri",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Milan",
+     "country": "Włochy",
+     "game": "Milano Rossoneri",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Lyon",
+     "country": "Francja",
+     "game": "Olympic Lyon",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#14387F"
+    },
+    {
+     "real": "AZ Alkmaar",
+     "country": "Holandia",
+     "game": "Alkmaar Zaan",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Olympiacos",
+     "country": "Grecja",
+     "game": "Olimpos Pireus",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Real Sociedad",
+     "country": "Hiszpania",
+     "game": "Sociedad San Sebastian",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Marseille",
+     "country": "Francja",
+     "game": "Olympic Marseille",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#2FAEE0"
+    },
+    {
+     "real": "Ferencváros",
+     "country": "Węgry",
+     "game": "Ferenc Budapeszt",
+     "c1": "zielony",
+     "c1_hex": "#1A8A3C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Viktoria Plzeň",
+     "country": "Czechy",
+     "game": "Victoria Pilzno",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "niebieski",
+     "c2_hex": "#0A4EA2"
+    },
+    {
+     "real": "Union Saint-Gilloise",
+     "country": "Belgia",
+     "game": "Unie Saint-Gilles",
+     "c1": "żółty",
+     "c1_hex": "#FFE500",
+     "c2": "niebieski",
+     "c2_hex": "#1D4E9E"
+    },
+    {
+     "real": "Dinamo Zagreb",
+     "country": "Chorwacja",
+     "game": "Dynamo Zagrzeb",
+     "c1": "niebieski",
+     "c1_hex": "#0047AB",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Red Bull Salzburg",
+     "country": "Austria",
+     "game": "Salzburg Bullen",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#D11241"
+    },
+    {
+     "real": "Celtic",
+     "country": "Szkocja",
+     "game": "Glasgow Celts",
+     "c1": "zielony",
+     "c1_hex": "#018749",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sparta Prague",
+     "country": "Czechy",
+     "game": "Spartan Praha",
+     "c1": "bordowy",
+     "c1_hex": "#A41034",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Rennes",
+     "country": "Francja",
+     "game": "Rennes Bretagne",
+     "c1": "czerwony",
+     "c1_hex": "#E13327",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Anderlecht",
+     "country": "Belgia",
+     "game": "Anderlecht Mauves",
+     "c1": "fioletowy",
+     "c1_hex": "#5B2D8E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Sturm Graz",
+     "country": "Austria",
+     "game": "Sturmwind Graz",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lech Poznań",
+     "country": "Polska",
+     "game": "Lechici Poznań",
+     "c1": "niebieski",
+     "c1_hex": "#0A4DA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Crystal Palace",
+     "country": "Anglia",
+     "game": "Crystal Eagles",
+     "c1": "czerwony",
+     "c1_hex": "#C4122E",
+     "c2": "niebieski",
+     "c2_hex": "#1B458F"
+    },
+    {
+     "real": "Bournemouth",
+     "country": "Anglia",
+     "game": "Bournemouth Cherries",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Sunderland",
+     "country": "Anglia",
+     "game": "Sunderland Wearside",
+     "c1": "czerwony",
+     "c1_hex": "#EB172B",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Celje",
+     "country": "Słowenia",
+     "game": "Celjski Grofje",
+     "c1": "żółty",
+     "c1_hex": "#FFD500",
+     "c2": "niebieski",
+     "c2_hex": "#1A3F94"
+    },
+    {
+     "real": "Jagiellonia Białystok",
+     "country": "Polska",
+     "game": "Jagiellonka Białystok",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Omonia",
+     "country": "Cypr",
+     "game": "Omonoia Nikozja",
+     "c1": "zielony",
+     "c1_hex": "#007A33",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Celta Vigo",
+     "country": "Hiszpania",
+     "game": "Vigo Celtas",
+     "c1": "błękitny",
+     "c1_hex": "#7EC3EC",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hoffenheim",
+     "country": "Niemcy",
+     "game": "Kraichgau Hoffenheim",
+     "c1": "niebieski",
+     "c1_hex": "#1961B5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Beşiktaş",
+     "country": "Turcja",
+     "game": "Beşik Istanbul",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Torreense",
+     "country": "Portugalia",
+     "game": "Torres Vedras SC",
+     "c1": "bordowy",
+     "c1_hex": "#7B1E3A",
+     "c2": "niebieski",
+     "c2_hex": "#1F4E9E"
+    },
+    {
+     "real": "Hapoel Be'er Sheva",
+     "country": "Izrael",
+     "game": "Hapoel Beer Szewa Negev",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "NEC Nijmegen",
+     "country": "Holandia",
+     "game": "Nijmegen NEK",
+     "c1": "czerwony",
+     "c1_hex": "#D2232A",
+     "c2": "zielony",
+     "c2_hex": "#00843D"
+    },
+    {
+     "real": "OFI Crete",
+     "country": "Grecja",
+     "game": "OFH Heraklion",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lillestrøm",
+     "country": "Norwegia",
+     "game": "Lillestrom Kanari",
+     "c1": "żółty",
+     "c1_hex": "#FFDD00",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Levski Sofia",
+     "country": "Bułgaria",
+     "game": "Lewski Sofia Sini",
+     "c1": "niebieski",
+     "c1_hex": "#0E4C9E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Ararat-Armenia",
+     "country": "Armenia",
+     "game": "Ararat Erywań AA",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    }
+   ]
+  },
+  {
+   "id": "lk",
+   "kind": "cup",
+   "real": "UEFA Conference League",
+   "game": "Puchar Konferencji",
+   "note": "36 drużyn fazy ligowej wg koszyków losowania z 27–28.08.2026. Barwy klubów spoza sześciu lig w większości z pamięci; najmniej pewne: Sabah, Torreense, Ararat-Armenia, Inter Escaldes, Kauno Žalgiris, Riga FC.",
+   "teams": [
+    {
+     "real": "Atalanta",
+     "country": "Włochy",
+     "game": "Bergamo Dea",
+     "c1": "niebieski",
+     "c1_hex": "#0053A0",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Braga",
+     "country": "Portugalia",
+     "game": "Bracara Minho",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Ajax",
+     "country": "Holandia",
+     "game": "Ajaks Amsterdam",
+     "c1": "czerwony",
+     "c1_hex": "#D2122E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Freiburg",
+     "country": "Niemcy",
+     "game": "Breisgau Freiburg",
+     "c1": "czerwony",
+     "c1_hex": "#D4021D",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Monaco",
+     "country": "Francja",
+     "game": "Monaco Principauté",
+     "c1": "czerwony",
+     "c1_hex": "#E51B22",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Copenhagen",
+     "country": "Dania",
+     "game": "København Løverne",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#006AB5"
+    },
+    {
+     "real": "Midtjylland",
+     "country": "Dania",
+     "game": "Midtjylland Ulvene",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "czerwony",
+     "c2_hex": "#D71920"
+    },
+    {
+     "real": "Crvena zvezda",
+     "country": "Serbia",
+     "game": "Zvezda Beograd",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Gent",
+     "country": "Belgia",
+     "game": "Gent Buffalo's",
+     "c1": "niebieski",
+     "c1_hex": "#004794",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Panathinaikos",
+     "country": "Grecja",
+     "game": "Panathenaikos Ateny",
+     "c1": "zielony",
+     "c1_hex": "#007A3D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Pafos",
+     "country": "Cypr",
+     "game": "Paphos United",
+     "c1": "niebieski",
+     "c1_hex": "#0A4EA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Brighton & Hove Albion",
+     "country": "Anglia",
+     "game": "Brighton Seagulls",
+     "c1": "niebieski",
+     "c1_hex": "#0057B8",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lugano",
+     "country": "Szwajcaria",
+     "game": "Lugano Bianconeri",
+     "c1": "czarny",
+     "c1_hex": "#111111",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Getafe",
+     "country": "Hiszpania",
+     "game": "Getafe Azulones",
+     "c1": "niebieski",
+     "c1_hex": "#0055A5",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "KuPS",
+     "country": "Finlandia",
+     "game": "Kuopio PS",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Twente",
+     "country": "Holandia",
+     "game": "Twenthe Enschede",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Lincoln Red Imps",
+     "country": "Gibraltar",
+     "game": "Gibraltar Red Imps",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Borac Banja Luka",
+     "country": "Bośnia i Hercegowina",
+     "game": "Borci Banja Luka",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "niebieski",
+     "c2_hex": "#0A4EA2"
+    },
+    {
+     "real": "Sint-Truiden",
+     "country": "Belgia",
+     "game": "Sint-Truiden Kanaries",
+     "c1": "żółty",
+     "c1_hex": "#FFE100",
+     "c2": "niebieski",
+     "c2_hex": "#1D4E9E"
+    },
+    {
+     "real": "Brann",
+     "country": "Norwegia",
+     "game": "Bergen Brann",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hearts",
+     "country": "Szkocja",
+     "game": "Edinburgh Hearts",
+     "c1": "bordowy",
+     "c1_hex": "#7A003C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Kairat Almaty",
+     "country": "Kazachstan",
+     "game": "Kajrat Ałmaty",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Trabzonspor",
+     "country": "Turcja",
+     "game": "Trabzon Karadeniz",
+     "c1": "bordowy",
+     "c1_hex": "#7B1E3A",
+     "c2": "błękitny",
+     "c2_hex": "#5BB5E6"
+    },
+    {
+     "real": "Universitatea Craiova",
+     "country": "Rumunia",
+     "game": "Universitar Craiova",
+     "c1": "niebieski",
+     "c1_hex": "#0D5CAB",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Riga FC",
+     "country": "Łotwa",
+     "game": "Ryga City",
+     "c1": "błękitny",
+     "c1_hex": "#6CABDD",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Hajduk Split",
+     "country": "Chorwacja",
+     "game": "Hajduci Split",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0A4EA2"
+    },
+    {
+     "real": "Jablonec",
+     "country": "Czechy",
+     "game": "Jablonec Nisa",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Nordsjælland",
+     "country": "Dania",
+     "game": "Nordsjælland Farum",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "Aarhus (AGF)",
+     "country": "Dania",
+     "game": "Aarhus GF Hvide",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "granatowy",
+     "c2_hex": "#132257"
+    },
+    {
+     "real": "Inter Club d'Escaldes",
+     "country": "Andora",
+     "game": "Inter Escaldes Andorra",
+     "c1": "niebieski",
+     "c1_hex": "#0A4EA2",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Thun",
+     "country": "Szwajcaria",
+     "game": "Thun Oberland",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "CSKA Sofia",
+     "country": "Bułgaria",
+     "game": "CSK Sofia Armejci",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Kauno Žalgiris",
+     "country": "Litwa",
+     "game": "Żalgiris Kowno",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Mjällby",
+     "country": "Szwecja",
+     "game": "Mjällby Listerlandet",
+     "c1": "żółty",
+     "c1_hex": "#FFD200",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    },
+    {
+     "real": "Iberia 1999",
+     "country": "Gruzja",
+     "game": "Iberia Tbilisi",
+     "c1": "czerwony",
+     "c1_hex": "#D71920",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Egnatia",
+     "country": "Albania",
+     "game": "Egnatia Rrogozhina",
+     "c1": "zielony",
+     "c1_hex": "#00843D",
+     "c2": "czarny",
+     "c2_hex": "#111111"
+    }
+   ]
+  },
+  {
+   "id": "ln-a",
+   "kind": "nations",
+   "real": "UEFA Nations League – League A",
+   "game": "Liga Narodów – Dywizja A",
+   "note": "Grupy wg losowania z 12.02.2026. Reprezentacje zachowują prawdziwe nazwy krajów.",
+   "teams": [
+    {
+     "real": "France",
+     "game": "Francja",
+     "group": "A1",
+     "c1": "niebieski",
+     "c1_hex": "#21304D",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Italy",
+     "game": "Włochy",
+     "group": "A1",
+     "c1": "niebieski",
+     "c1_hex": "#0066B3",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Belgium",
+     "game": "Belgia",
+     "group": "A1",
+     "c1": "czerwony",
+     "c1_hex": "#E30613",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Türkiye",
+     "game": "Turcja",
+     "group": "A1",
+     "c1": "czerwony",
+     "c1_hex": "#E30A17",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Germany",
+     "game": "Niemcy",
+     "group": "A2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Netherlands",
+     "game": "Holandia",
+     "group": "A2",
+     "c1": "pomarańczowy",
+     "c1_hex": "#F36C21",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Serbia",
+     "game": "Serbia",
+     "group": "A2",
+     "c1": "czerwony",
+     "c1_hex": "#C6363C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Greece",
+     "game": "Grecja",
+     "group": "A2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0D5EAF"
+    },
+    {
+     "real": "Spain",
+     "game": "Hiszpania",
+     "group": "A3",
+     "c1": "czerwony",
+     "c1_hex": "#C60B1E",
+     "c2": "żółty",
+     "c2_hex": "#FFC400"
+    },
+    {
+     "real": "Croatia",
+     "game": "Chorwacja",
+     "group": "A3",
+     "c1": "czerwony",
+     "c1_hex": "#ED1C24",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "England",
+     "game": "Anglia",
+     "group": "A3",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "granatowy",
+     "c2_hex": "#1B2A5B"
+    },
+    {
+     "real": "Czechia",
+     "game": "Czechy",
+     "group": "A3",
+     "c1": "czerwony",
+     "c1_hex": "#D7141A",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Portugal",
+     "game": "Portugalia",
+     "group": "A4",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "zielony",
+     "c2_hex": "#006600"
+    },
+    {
+     "real": "Denmark",
+     "game": "Dania",
+     "group": "A4",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Norway",
+     "game": "Norwegia",
+     "group": "A4",
+     "c1": "czerwony",
+     "c1_hex": "#BA0C2F",
+     "c2": "granatowy",
+     "c2_hex": "#00205B"
+    },
+    {
+     "real": "Wales",
+     "game": "Walia",
+     "group": "A4",
+     "c1": "czerwony",
+     "c1_hex": "#C8102E",
+     "c2": "zielony",
+     "c2_hex": "#00AB39"
+    }
+   ]
+  },
+  {
+   "id": "ln-b",
+   "kind": "nations",
+   "real": "UEFA Nations League – League B",
+   "game": "Liga Narodów – Dywizja B",
+   "note": "Grupy wg losowania z 12.02.2026. Reprezentacje zachowują prawdziwe nazwy krajów.",
+   "teams": [
+    {
+     "real": "Scotland",
+     "game": "Szkocja",
+     "group": "B1",
+     "c1": "granatowy",
+     "c1_hex": "#0A1E46",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Switzerland",
+     "game": "Szwajcaria",
+     "group": "B1",
+     "c1": "czerwony",
+     "c1_hex": "#DA291C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Slovenia",
+     "game": "Słowenia",
+     "group": "B1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "błękitny",
+     "c2_hex": "#4FA9DC"
+    },
+    {
+     "real": "North Macedonia",
+     "game": "Macedonia Północna",
+     "group": "B1",
+     "c1": "czerwony",
+     "c1_hex": "#D20000",
+     "c2": "żółty",
+     "c2_hex": "#FFE600"
+    },
+    {
+     "real": "Hungary",
+     "game": "Węgry",
+     "group": "B2",
+     "c1": "czerwony",
+     "c1_hex": "#CE2939",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Ukraine",
+     "game": "Ukraina",
+     "group": "B2",
+     "c1": "żółty",
+     "c1_hex": "#FFD500",
+     "c2": "niebieski",
+     "c2_hex": "#005BBB"
+    },
+    {
+     "real": "Georgia",
+     "game": "Gruzja",
+     "group": "B2",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#E8112D"
+    },
+    {
+     "real": "Northern Ireland",
+     "game": "Irlandia Północna",
+     "group": "B2",
+     "c1": "zielony",
+     "c1_hex": "#00703C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Israel",
+     "game": "Izrael",
+     "group": "B3",
+     "c1": "niebieski",
+     "c1_hex": "#0038B8",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Austria",
+     "game": "Austria",
+     "group": "B3",
+     "c1": "czerwony",
+     "c1_hex": "#ED2939",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Republic of Ireland",
+     "game": "Irlandia",
+     "group": "B3",
+     "c1": "zielony",
+     "c1_hex": "#169B62",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Kosovo",
+     "game": "Kosowo",
+     "group": "B3",
+     "c1": "niebieski",
+     "c1_hex": "#244AA5",
+     "c2": "żółty",
+     "c2_hex": "#D0A650"
+    },
+    {
+     "real": "Poland",
+     "game": "Polska",
+     "group": "B4",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "czerwony",
+     "c2_hex": "#DC143C"
+    },
+    {
+     "real": "Bosnia and Herzegovina",
+     "game": "Bośnia i Hercegowina",
+     "group": "B4",
+     "c1": "niebieski",
+     "c1_hex": "#002F6C",
+     "c2": "żółty",
+     "c2_hex": "#FECB00"
+    },
+    {
+     "real": "Romania",
+     "game": "Rumunia",
+     "group": "B4",
+     "c1": "żółty",
+     "c1_hex": "#FCD116",
+     "c2": "czerwony",
+     "c2_hex": "#CE1126"
+    },
+    {
+     "real": "Sweden",
+     "game": "Szwecja",
+     "group": "B4",
+     "c1": "żółty",
+     "c1_hex": "#FECC02",
+     "c2": "niebieski",
+     "c2_hex": "#006AA7"
+    }
+   ]
+  },
+  {
+   "id": "ln-c",
+   "kind": "nations",
+   "real": "UEFA Nations League – League C",
+   "game": "Liga Narodów – Dywizja C",
+   "note": "Grupy wg losowania z 12.02.2026. Reprezentacje zachowują prawdziwe nazwy krajów.",
+   "teams": [
+    {
+     "real": "Albania",
+     "game": "Albania",
+     "group": "C1",
+     "c1": "czerwony",
+     "c1_hex": "#E41E20",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Finland",
+     "game": "Finlandia",
+     "group": "C1",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#003580"
+    },
+    {
+     "real": "Belarus",
+     "game": "Białoruś",
+     "group": "C1",
+     "c1": "czerwony",
+     "c1_hex": "#CF101A",
+     "c2": "zielony",
+     "c2_hex": "#007C30"
+    },
+    {
+     "real": "San Marino",
+     "game": "San Marino",
+     "group": "C1",
+     "c1": "błękitny",
+     "c1_hex": "#5EB6E4",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Montenegro",
+     "game": "Czarnogóra",
+     "group": "C2",
+     "c1": "czerwony",
+     "c1_hex": "#C40308",
+     "c2": "złoty",
+     "c2_hex": "#D4AF37"
+    },
+    {
+     "real": "Armenia",
+     "game": "Armenia",
+     "group": "C2",
+     "c1": "czerwony",
+     "c1_hex": "#D90012",
+     "c2": "niebieski",
+     "c2_hex": "#0033A0"
+    },
+    {
+     "real": "Cyprus",
+     "game": "Cypr",
+     "group": "C2",
+     "c1": "niebieski",
+     "c1_hex": "#00529B",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Latvia",
+     "game": "Łotwa",
+     "group": "C2",
+     "c1": "bordowy",
+     "c1_hex": "#9E3039",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Kazakhstan",
+     "game": "Kazachstan",
+     "group": "C3",
+     "c1": "żółty",
+     "c1_hex": "#FEC50C",
+     "c2": "błękitny",
+     "c2_hex": "#00AFCA"
+    },
+    {
+     "real": "Slovakia",
+     "game": "Słowacja",
+     "group": "C3",
+     "c1": "niebieski",
+     "c1_hex": "#0B4EA2",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Faroe Islands",
+     "game": "Wyspy Owcze",
+     "group": "C3",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "niebieski",
+     "c2_hex": "#0065BD"
+    },
+    {
+     "real": "Moldova",
+     "game": "Mołdawia",
+     "group": "C3",
+     "c1": "niebieski",
+     "c1_hex": "#0046AE",
+     "c2": "żółty",
+     "c2_hex": "#FFD200"
+    },
+    {
+     "real": "Iceland",
+     "game": "Islandia",
+     "group": "C4",
+     "c1": "niebieski",
+     "c1_hex": "#02529C",
+     "c2": "czerwony",
+     "c2_hex": "#DC1E35"
+    },
+    {
+     "real": "Bulgaria",
+     "game": "Bułgaria",
+     "group": "C4",
+     "c1": "biały",
+     "c1_hex": "#FFFFFF",
+     "c2": "zielony",
+     "c2_hex": "#00966E"
+    },
+    {
+     "real": "Estonia",
+     "game": "Estonia",
+     "group": "C4",
+     "c1": "niebieski",
+     "c1_hex": "#0072CE",
+     "c2": "czarny",
+     "c2_hex": "#000000"
+    },
+    {
+     "real": "Luxembourg",
+     "game": "Luksemburg",
+     "group": "C4",
+     "c1": "czerwony",
+     "c1_hex": "#ED2939",
+     "c2": "błękitny",
+     "c2_hex": "#00A1DE"
+    }
+   ]
+  },
+  {
+   "id": "ln-d",
+   "kind": "nations",
+   "real": "UEFA Nations League – League D",
+   "game": "Liga Narodów – Dywizja D",
+   "note": "Grupy wg losowania z 12.02.2026. Reprezentacje zachowują prawdziwe nazwy krajów.",
+   "teams": [
+    {
+     "real": "Gibraltar",
+     "game": "Gibraltar",
+     "group": "D1",
+     "c1": "czerwony",
+     "c1_hex": "#DA000C",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Malta",
+     "game": "Malta",
+     "group": "D1",
+     "c1": "czerwony",
+     "c1_hex": "#CF142B",
+     "c2": "biały",
+     "c2_hex": "#FFFFFF"
+    },
+    {
+     "real": "Andorra",
+     "game": "Andora",
+     "group": "D1",
+     "c1": "czerwony",
+     "c1_hex": "#D0103A",
+     "c2": "żółty",
+     "c2_hex": "#FEDF00"
+    },
+    {
+     "real": "Lithuania",
+     "game": "Litwa",
+     "group": "D2",
+     "c1": "żółty",
+     "c1_hex": "#FDB913",
+     "c2": "zielony",
+     "c2_hex": "#006A44"
+    },
+    {
+     "real": "Azerbaijan",
+     "game": "Azerbejdżan",
+     "group": "D2",
+     "c1": "niebieski",
+     "c1_hex": "#0092BC",
+     "c2": "czerwony",
+     "c2_hex": "#E4002B"
+    },
+    {
+     "real": "Liechtenstein",
+     "game": "Liechtenstein",
+     "group": "D2",
+     "c1": "niebieski",
+     "c1_hex": "#002B7F",
+     "c2": "czerwony",
+     "c2_hex": "#CE1126"
+    }
+   ]
+  }
+ ]
+}
