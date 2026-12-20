@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+echo ONE TOUCH - test 1 efektu rekawic. Zuzywa kredyty ElevenLabs.
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $s=Read-Host 'Wklej klucz API i nacisnij Enter (puste anuluje)' -AsSecureString; if(!$s.Length){exit}; try { $c=[System.Net.NetworkCredential]::new('api',$s); $body=(Get-Content -Raw -Encoding UTF8 prompts.json | ConvertFrom-Json).glove | ConvertTo-Json -Compress; $file='Rekawice-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.mp3'; Write-Host 'Generowanie...'; $r=Invoke-WebRequest -UseBasicParsing -Uri 'https://api.elevenlabs.io/v1/sound-generation' -Method Post -MaximumRedirection 0 -Headers @{'xi-api-key'=$c.Password;Accept='audio/mpeg'} -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes($body)) -OutFile ($file+'.part') -PassThru; if ($r.Headers['Content-Type'] -notlike 'audio/*'){throw 'Brak audio'}; Move-Item ($file+'.part') $file; Write-Host 'Gotowe:' $file } catch { Write-Host 'Blad:' $_.Exception.Response.StatusCode $_.Exception.GetType().Name } finally { $s.Dispose() }"
+pause

@@ -1,0 +1,168 @@
+// Fixed match fronts. A sub-action in the same minute always shares the surface.
+const surfaces={
+ clear:['Słońce',.53,.91,2.35],mist:['Mgła',.48,.93,2.15],
+ rain:['Deszcz',.41,.96,1.88],storm:['Ulewa',.29,.83,3.35],
+ snow:['Śnieg',.33,.79,4.35],wet:['Po deszczu',.45,.95,2.05]
+}
+const fronts=['clear clear mist','mist clear clear','clear rain wet','mist rain storm','rain storm rain','rain wet clear','snow snow snow','wet rain wet','clear clear clear']
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
+export function climate(seed,minute){
+ const mix=n=>{let v=(seed+Math.imul(n,0x9e3779b9))>>>0;v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return (v^(v>>>16))>>>0}
+ const period=minute<32?0:minute<64?1:2
+ const sky=fronts[mix(1)%fronts.length].split(' ')[period]
+ const [label,bounce,skid,friction]=surfaces[sky]
+ const hour=['Rano','Zachód','Noc'][mix(2)%3]
+ const base=(mix(3)%11)-5, gust=(mix(4+Math.floor(minute/10))%7)-3
+ const wind=clamp(base+gust+(sky==='storm'?Math.sign(base||1)*4:0),-11,11)
+ return {sky,hour,wind,bounce,skid,friction,label:sky==='clear'&&hour!=='Rano'?'Pogodnie':label}
+}
+export function skyCell(env,game){
+ const row=game.theme?3:game.venue==='village'?0:game.venue==='town'?1:2
+ const col=env.sky==='snow'?3:['storm','rain','wet'].includes(env.sky)?2:env.hour==='Zachód'?1:0
+ return (col*33+0.5)+'% '+(row*33+0.5)+'%'
+}
+export function windText(w){
+ return w.hour+' · '+w.label+'  '+(w.wind<0?'←':w.wind>0?'→':'—')+' '+Math.abs(w.wind)+' m/s'
+}
+export function sceneLight(c,w,h,env,close=false){
+ if(!env)return
+ const {sky,hour,wind}=env,time=performance.now()/1000
+ const snow=sky==='snow',rain=sky==='rain'||sky==='storm',wet=rain||sky==='wet'
+ const dark=hour==='Noc',sunset=hour==='Zachód',fog=sky==='mist'
+ c.save()
+ const wash=c.createLinearGradient(0,0,0,h)
+ const light=dark?'#041034':sunset?'#ff8b38':'#ffeba0'
+ wash.addColorStop(0,light+(dark?'ef':sunset?'a5':'55'))
+ wash.addColorStop(.36,light+(dark?'48':'22'))
+ wash.addColorStop(1,dark?'#03174056':sunset?'#77184042':'#216e5b03')
+ c.fillStyle=wash;c.fillRect(-w,-2*h,3*w,4*h)
+ if(!close){
+  c.globalCompositeOperation='screen'
+  for(const x of dark?[w*.09,w*.91]:[sunset?w*.81:w*.17]){
+   const y=h*(sunset?.105:.083),d=Math.min(w,h)*.47
+   const glow=c.createRadialGradient(x,y,1,x,y,d)
+   glow.addColorStop(0,dark?'#ffffffee':'#fff9c7');glow.addColorStop(.14,dark?'#a7d8ff88':'#ffbf6088');glow.addColorStop(1,'#ffffff00')
+   c.fillStyle=glow;c.fillRect(x-d,y-d,d*2,d*2)
+   if(dark){
+    c.fillStyle='#efffff'
+    for(let i=0;i<5;i++)for(let j=0;j<2;j++)c.fillRect(x-16+i*7,y+j*6,5,4)
+    const beam=c.createLinearGradient(0,y,0,h*.8)
+    beam.addColorStop(0,'#def4ff44');beam.addColorStop(1,'#90cbff00')
+    c.fillStyle=beam;c.beginPath();c.moveTo(x-15,y);c.lineTo(x+15,y);c.lineTo(w-x,h*.83);c.lineTo(w*.5,h*.85);c.fill()
+   }else if(!rain&&!snow){c.fillStyle='#fff5cd';c.beginPath();c.arc(x,y,10,0,Math.PI*2);c.fill()}
+  }
+  c.globalCompositeOperation='source-over'
+ }
+ if(fog||snow||wet){
+  const g=c.createLinearGradient(0,0,0,h)
+  g.addColorStop(0,fog?'#dceef68a':snow?'#bccfe931':'#0a1e4855')
+  g.addColorStop(.55,fog?'#c5dfec44':snow?'#dfedff33':'#061b401d')
+  g.addColorStop(1,snow?'#edf7ff51':'#38baff08')
+  c.fillStyle=g;c.fillRect(-w,-2*h,3*w,4*h)
+ }
+ // Moving banks of mist and reflected light fall behind athletes.
+ if(fog||sky==='storm'){
+   for(let j=0;j<4;j++){
+     const x=w*(.5+.62*Math.sin(time*(.07+Math.abs(wind)*.009)+j*2))
+     const y=h*(.12+j*.115),radius=w*.72
+     const bank=c.createRadialGradient(x,y,0,x,y,radius)
+     bank.addColorStop(0,fog?'#e4f6ff56':'#03244372')
+     bank.addColorStop(1,'#bcddee00')
+     c.fillStyle=bank;c.fillRect(-w,-2*h,3*w,4*h)
+   }
+ }
+ c.restore()
+ if(close)precipitation(c,w,h,env,true)
+}
+// Cache grain and irregular frost patches. Only ripples and falling particles
+// are animated, so the grass itself does not shimmer from frame to frame.
+let frost
+function snowCover(){
+ if(frost)return frost
+ frost=document.createElement('canvas')
+ frost.width=512;frost.height=768
+ const g=frost.getContext('2d')
+ let seed=1209
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ for(let i=0;i<620;i++){
+   const x=rand()*512,y=rand()*768,r=rand()*55+8
+   const mist=g.createRadialGradient(x,y,0,x,y,r)
+   mist.addColorStop(0,i%3?'#fffaff39':'#31586733')
+   mist.addColorStop(1,'#ffffff00')
+   g.fillStyle=mist;g.fillRect(x-r,y-r,r*2,r*2)
+ }
+ for(let i=0;i<44000;i++){
+   g.fillStyle=i%3?'#ffffff66':'#2746543a'
+   g.fillRect(rand()*512,rand()*768,rand()*3+.6,rand()*1.5)
+ }
+ return frost
+}
+export function turf(c,w,h,env,horizon,project,duel=false){
+ if(!env)return
+ const {sky,hour}=env,t=performance.now()/1000
+ const snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
+ c.save()
+ c.beginPath();c.rect(-w,horizon,3*w,2*h);c.clip()
+ const tint=c.createLinearGradient(0,horizon,0,h)
+ const colors=snow?['#dfeef2b8','#c4dfed90']:wet?['#00142d88','#00314c60']:hour==='Zachód'?['#ffa7365e','#35103365']:hour==='Noc'?['#021532a8','#0816385e']:['#fff07b39','#50740c22']
+ tint.addColorStop(0,colors[0]);tint.addColorStop(1,colors[1]);c.fillStyle=tint;c.fillRect(-w,horizon,3*w,2*h)
+ if(hour==='Noc'||wet){
+   for(const f of [.12,.88]){
+     const x=w*f
+     const pool=c.createRadialGradient(x,h*.48,1,x,h*.48,h*.51)
+     pool.addColorStop(0,hour==='Noc'?'#86ffdf46':'#abdafa23');pool.addColorStop(1,'#70ffff00')
+     c.fillStyle=pool;c.fillRect(0,horizon,w,h)
+   }
+ }
+ if(snow&&typeof document!=='undefined'){
+   c.drawImage(snowCover(),0,horizon,w,h-horizon)
+ }
+ if(wet){
+   for(let i=1;i<=(duel?44:430);i++){
+     const a=(i*.618034)%1,b=(i*i*.41721)%1
+     const [x,y]=project?project((a-.5)*(duel?12:68),duel?6+b*20:b*105):[w*a,horizon+(h-horizon)*b]
+     if(y<horizon||y>h||x<0||x>w)continue
+     const shimmer=hour==='Noc'&&Math.abs(Math.abs(a-.5)-.38)<.09
+     c.fillStyle=shimmer?'#c3eeff50':'#a3d8ef22'
+     for(let k=0;k<4;k++){
+       const r=(.2+b)*(3+4*Math.sin(i+k)+5)
+       c.fillRect(x-r+4*Math.cos(k+i),y+k*1.6,2*r,.9)
+     }
+     if(sky!=='wet'){
+       const age=(t*(sky==='storm'?2.4:1.55)+i*.473)%1
+       c.strokeStyle='rgba(195,236,255,'+(.45*(1-age))+')'
+       c.lineWidth=.85;c.beginPath();c.ellipse(x,y,age*(4+7*b),age*(1+3*b),0,0,Math.PI*2);c.stroke()
+     }
+   }
+ }
+ c.restore()
+}
+const drops=Array.from({length:326},(_,i)=>{
+ const frac=n=>n-Math.floor(n)
+ return [frac(Math.sin(i*129.1)*4357),frac(Math.sin(i*54.9)*9283),frac(Math.sin(i*77.2)*639)]
+})
+export function precipitation(c,w,h,env,close=false){
+ if(!env)return
+ c.save()
+ const {sky,wind}=env,time=performance.now()/1000
+ const snow=sky==='snow',rain=sky==='rain'||sky==='storm'
+ const count=snow?185:rain?(sky==='storm'?325:164):0
+ for(let i=1;i<=count;i++){
+   const [u,v,depth]=drops[i],z=.31+depth*1.21
+   const drift=wind*time*(snow?26:44)*z+Math.sin(time*1.6+i)*z*(snow?13:1)
+   const x=((u*(w+50)+drift)%(w+50)+w+50)%(w+50)-25
+   const y=(v*(h+70)+time*(snow?58:558)*z)%(h+70)-35
+   if(snow){
+     c.fillStyle=i%6?'#ffffffb5':'#eaf9ff61'
+     c.beginPath();c.arc(x,y,z*(i%6?1.35:2.9),0,Math.PI*2);c.fill()
+   }else{
+     c.strokeStyle=i%4?'#bef1ff47':'#e6faff77'
+     c.lineWidth=z*.84;c.beginPath();c.moveTo(x,y);c.lineTo(x+wind*z*1.45,y+18*z);c.stroke()
+   }
+ }
+ if(close){
+   c.font='700 14px system-ui';c.fillStyle='#08152dd9';c.fillRect(w/2-117,h*.07-18,234,28)
+   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(windText(env),w/2,h*.07+1)
+ }
+ c.restore()
+}

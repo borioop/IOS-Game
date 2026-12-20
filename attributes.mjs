@@ -12,14 +12,14 @@ export function profile(state, kind) {
   const fatigue = unit(state.fatigue ?? 0)
   const pressure = unit(state.pressure ?? 0)
   const timingError = 1 - unit(state.timing ?? 1)
-  const left = kind === 'header' ? 0 : unit(-(state.angle ?? 0) / .55)
+  const weakerSide = kind === 'header' ? 0 : unit((state.leftFoot?1:-1)*(state.angle ?? 0) / .55)
   const technique = rating('technique')
   const ability = .55 * unit(state.skill ?? .8)
     + .2 * rating(specialty[kind] ?? 'technique')
     + .15 * technique + .1 * rating('strength')
   const skill = ability * (1 - pressure * (.32 - .24 * rating('composure')))
     * (1 - timingError * (.55 - .3 * technique))
-    * (1 - .3 * left * (1 - rating('weakFoot')))
+    * (1 - .3 * weakerSide * (1 - rating('weakFoot')))
   return {
     speed: 5 + 4 * rating('speed') * (1 - .45 * fatigue),
     acceleration: 8 + 12 * rating('acceleration') * (1 - .5 * fatigue),

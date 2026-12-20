@@ -1,0 +1,67 @@
+# ONE TOUCH · Szatnia
+
+Plik `career.html` zawiera całą grę, grafikę i font Barlow Condensed z licencją w assets/LICENSE. Do gry użyj przeglądarki z obsługą Canvas i lokalnego zapisu. Na komputerze można podać katalog przez `python3 -m http.server 8084 --bind 127.0.0.1` i otworzyć http://127.0.0.1:8084/career.html. Zapis przeglądarki zależy od adresu i profilu. Przed usunięciem danych witryny pamiętaj, że nie ma synchronizacji z serwerem.
+
+- **Rozpocznij karierę** otwiera kreator. W dryblingu jeden na jednego prowadź zawodnika palcem, omiń obrońcę i przekrocz linię. Testy i trening używają tych samych akcji co mecz. W próbach kopnięcia naciągnij strzałkę w kierunku przeciwnym do celu, puść i dotknij piłki. Każde ćwiczenie ma trzy próby.
+- **Ustawienia** pod kołem zębatym zawierają trzy zapisy i tryb próbny z gotowym kontraktem. Wróć do ustawień i wybierz zapis, aby wyjść z trybu próbnego.
+- **Styl życia** otwiera zakupy, sponsorów i sztab. **Klub** pokazuje skład, pensję, relacje i regenerację. **Trening** rozwija pięć cech. **Klub → Rozgrywki** zawiera tabelę, terminarz i klasyfikacje. **Profil** zawiera odznaki i historię występów.
+- Po ostatniej kolejce przejrzyj oferty przed rozpoczęciem nowego sezonu. Możesz zostać w klubie lub zakończyć karierę i przenieść zapis do galerii w ustawieniach.
+
+## Budowanie
+
+Node.js 22 lub nowszy. Uruchom w katalogu repozytorium.
+
+```sh
+node build-career.mjs
+node --test
+node engine-smoke.cjs
+node career-smoke.cjs
+node start-smoke.cjs
+node ui-smoke.cjs
+node world-smoke.cjs
+```
+
+Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).
+
+## Zakres tej wersji
+
+Pierwsza polska liga regionalna ma sześć zespołów. Rozgrywasz dziesięć kolejek. Zmiana klubu jest dostępna na koniec sezonu. Rezerwowy wchodzi w 46. minucie. Poziom trudny wzmacnia bramkarza i pressing oraz przyspiesza utratę umiejętności. Rekordy są lokalne. Zapisy treningowe powstają po ukończeniu całego ćwiczenia.
+
+Dalszy zakres z PROMPT_2_KARIERA.md obejmuje m.in. kolejne kraje i poziomy ligowe, puchary, reprezentację, wygląd postaci, negocjacje, rozszerzenie zdarzeń i życia prywatnego, kontuzje, pożegnalny mecz, powtórki, pełne testy ekonomii na botach i dobrowolne reklamy. Wymaga też weryfikacji na urządzeniach iOS. Brak hazardu i rankingu sieciowego.
+
+## Wersja 4
+
+Trening korzysta z mechaniki meczowej. Próby odbywają się na osobnym boisku, a szóstą pozycją testów jest ręcznie uruchamiany sparing. Dolny pasek jest dostępny po podpisaniu kontraktu, poza boiskiem.
+
+Kwoty są prezentowane w złotych. Jedna dawna jednostka odpowiada 100 zł. Opaskę można uzyskać po 20 meczach i osiągnięciu 80 punktów relacji zarówno z trenerem, jak i z drużyną. W przeciwnym razie do wykonywania karnych lub wolnych trzeba dorównać poziomowi najlepszego kolegi w klubie odpowiednio techniką lub wolnymi. To uproszczone porównanie z ogólną oceną kolegów. Trening zawsze pozwala ćwiczyć wolne.
+
+W tej wersji jedna liga korzysta z trzech opraw. Na początku przeważają lokalne murawy, co trzeci mecz pierwszego sezonu trafia na obiekt miejski. Po pierwszym sezonie standardem jest obiekt miejski, a od trzeciego sezonu po zdobyciu mistrzostwa pojawia się duży stadion. Ilustracje są współdzielone przez zdarzenia o podobnym temacie.
+
+## Wersja 5
+
+Saldo w nagłówku jest informacyjne. Kup izotonik do torby w zakładce Styl życia → Napoje. Przy niepełnej energii użyj go w Szatni lub zachowaj na przerwę. Szatnia pokazuje też zaufanie trenera i drużyny. Klub → Drużyna zawiera szczegóły.
+
+Grafiki pochodzą z czterech arkuszy przedmiotów i sześciu arkuszy zdjęć. Dla każdej sytuacji fabularnej wybrano odrębny motyw. Klub → Rozgrywki → Galeria rozgrywek prezentuje również oprawy planowanych trybów. Aktywna liga zmienia zdjęcia w zależności od obiektu, sezonu i kolejki. Liczba wariantów jest skończona.
+
+## Wersja 7
+
+Środkowa zakładka Graj otwiera szatnię. Kolor koszulki zmienia się po transferze. Od drugiego sezonu zmienia się oświetlenie szafki, a po zdobyciu mistrzostwa pojawiają się złote akcenty i puchary. Posiłek z drużyną jest dostępny raz między meczami.
+
+## Wersja 8 · sezon 2026/27
+
+W kreatorze wybierz kraj akademii oraz reprezentację. Pierwszy wybór decyduje o ofertach po sparingu. Drugi określa kadrę, w której możesz zadebiutować. W starszych zapisach sezon rozpoczęty w Lidze Północnej kończy się na dawnych zasadach. Następny sezon wprowadza zawodnika do nowej piramidy w Polsce. Zapis działa tylko w tym samym profilu i pod tym samym adresem.
+
+**Klub → Rozgrywki** zawiera 21 tabel dla 18 lig. Przesuń tabelę w bok, by zobaczyć komplet statystyk. Pod tabelą otwórz koszulki albo terminarz i rozwiń numer kolejki. W szatni Dom lub Wyjazd oznacza gospodarza. W samym silniku wynik gracza jest zawsze pierwszy. OVR to średnia wszystkich pięciu cech, SR wynika z relacji.
+
+W pliku season26.mjs zapisano dane dostarczone dla 2026/27. Kolejność drużyn w teams określa ich stałe identyfikatory. Składy i kolory są propozycją użytkownika, w tym barwy wskazane jako niepewne. Nazwy źródłowe i oficjalne znaki klubów nie są wyświetlane. Zastosowano cztery autorskie wzory z dwoma kolorami. Przy podobnych kolorach zmienia się kolejność barw rywala.
+
+Terminarze są generowane. Każdy klub ligowy gra u siebie i na wyjeździe z każdym rywalem. W Europie 36 zespołów rozgrywa po 8 lub 6 spotkań, potem baraże i dwumecze do finału. W kolejnych sezonach o miejscach decydują tabele oraz współczynniki. Zespoły spoza sześciu krajów wracają w swoich europejskich rozgrywkach. Poza nimi w grze występują 54 reprezentacje z załącznika. Eliminacje i 32-zespołowy turniej światowy korzystają obecnie tylko z tej puli.
+
+Awanse, baraże, przydział miejsc europejskich, dwa puchary krajowe na kraj, kalendarz kadry i ekonomia wykorzystują wspólne reguły gry. Nie odwzorowują każdego regulaminu federacji. Remis po dwumeczu lub w meczu pucharowym rozstrzyga symulacja karnych. Nie ma jeszcze pełnego systemu negocjacji kartami ani osobnego edytora lig.
+
+## Do wydania na iOS
+
+1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.
+2. Przetestować wydajność, dotyk, zawieszanie i odzyskiwanie gry, przerwania i aktualizacje zapisu. Dodać migracje i kopię zapasową. Przetestować pełną karierę i balans ekonomii.
+3. Dokończyć zaplanowane ligi, puchary, reprezentację, negocjacje, urazy, rozwój życia prywatnego, personalizację oraz finał kariery. Dopracować audio, haptykę, dostępność i samouczek.
+4. Przeprowadzić beta-testy w TestFlight. Przygotować prywatność, klasyfikację wiekową, licencje i materiały App Store Connect. Zweryfikować zgodność ostatecznej aplikacji z zasadami App Store i przekazać do recenzji.

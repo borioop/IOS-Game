@@ -1,12 +1,41 @@
+import {climate,windText,skyCell} from './weather.mjs'
+import {incident} from './health.mjs'
+import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
 import {create, press, act, update, next, intent} from './game.mjs'
-import {render,duelScale} from './view.mjs'
+import {render,duelScale,weatherSound} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
+// Bounded, downscaled frames. Replaying pixels never runs physics or settlement twice.
+const clips=[]
+let replayAt=0,recordAt=0,writeAt=0,replayed=false
+function resetReplay(){clips.length=0;replayed=false;recordAt=writeAt=replayAt=0}
+function remember(now){
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<55)return
+ recordAt=now
+ const tile=clips[writeAt]??=document.createElement('canvas')
+ tile.width=Math.min(360,innerWidth)
+ tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
+ tile.getContext('2d').drawImage(canvas,0,0,tile.width,tile.height)
+ writeAt=(writeAt+1)%38
+}
+function replay(now){
+ if(!replayAt)return false
+ const i=Math.floor((now-replayAt)/74)
+ if(i>=clips.length){replayAt=0;after=2.1;return false}
+ ctx.drawImage(clips[((clips.length===38?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ $('output').textContent='Powtórka · dotknij, by pominąć'
+ $('#next').hidden=true
+ return true
+}
+window.addEventListener('pointerdown',e=>{
+ if(!replayAt)return
+ replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
+},true)
 let state,after,checkpoint,project,drag,contact,feed=null
 let last=performance.now(),elapsed=0
 function resize(){
@@ -20,6 +49,7 @@ function resize(){
 resize()
 addEventListener('resize',resize)
 function start(s){
+  resetReplay()
   state=s
   after=0
   checkpoint=structuredClone(s)
@@ -28,7 +58,116 @@ function start(s){
 }
 $('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
-const training=params.has('fixtures')
+const career=window.otCareer
+const exercise=career?.exercise
+const practicing=Number.isInteger(exercise)
+let attempts=0,passed=0
+function practiceAction(){
+  const kind=['dribble','shot','volley','chainMid','free','penalty'][exercise]
+  const seed=seedFor(kind,(career.seed+Math.imul(attempts,2654435761))>>>0)
+  const s=generate(seed)
+  preparePractice(s,exercise,attempts)
+  s.feed=[]
+  begin(s)
+}
+function practiceSuccess(s){
+  if(exercise===0)return s.beat
+  if(exercise===3)return s.chainNext
+  return s.finish&&s.last===s.hero&&!s.assist
+}
+const report=career&&{
+  seed:career.seed,goals:0,assists:0,success:0,attempts:0,passes:0,completedPasses:0,
+  shots:0,onTarget:0,duels:0,wonDuels:0,tackles:0,energyUsed:0,drinkUsed:false,
+  workRate:career.workRate||'medium',actions:[],points:0,timeline:[],minutes:90-(career.entry||0),lastMinute:career.entry||0
+}
+const storageKey=career&&'ot.match.'+career.seed
+// Preserve player identity in the state graph, including references in duel and chain data.
+function persist(s,stage){
+  if(!career||practicing)return
+  try{
+    const players=s.players
+    const snapshot=JSON.stringify({...s,players:undefined},(_,v)=>{
+      const index=typeof v==='object'?players.indexOf(v):-1
+      return index<0?v:{playerRef:index}
+    })
+    ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
+  }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
+}
+function restore(){
+  if(!career)return false
+  try{
+    const saved=JSON.parse((window.szatniaStorage||localStorage).getItem(storageKey))
+    if(!saved||saved.report.seed!==career.seed)return false
+    const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
+    s.players=saved.players
+    Object.assign(report,saved.report)
+    if(saved.stage==='half')halfTime(s)
+    else if(saved.stage==='final')result(s)
+    else start(s)
+    return true
+  }catch{return false}
+}
+function record(s){
+  const events=s.events
+  const won=s.beat||events.some(e=>e.kind==='tackle'&&e.number===s.hero.number)
+  const log=(kind,ok,points,details={})=>{
+    report.attempts++
+    if(ok)report.success++
+    report.points+=points
+    report.actions.push({id:report.attempts,minute:s.minute,kind,ok,points,message:s.message,...details})
+  }
+  if(s.initialDuel){
+    report.duels++
+    if(won)report.wonDuels++
+    if(won&&s.initialDuel==='tackle')report.tackles++
+    log(s.initialDuel,!!won,won?2:-1)
+  }
+  const kicks=events.filter(e=>e.contact&&e.number===s.hero.number)
+  for(const [index,e] of kicks.entries()){
+    const i=events.indexOf(e)
+    const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
+    const pass=e.kind==='pass'
+    const goal=s.finish&&s.last===s.hero&&e===kicks.at(-1)
+    const ok=pass?!!(s.receiver||s.chainNext||s.assist||following.some(v=>v.number!=null&&v.number!==s.hero.number)):
+      !!(goal||following.some(v=>['catch','save'].includes(v.kind)))
+    if(pass){
+      report.passes++
+      if(ok)report.completedPasses++
+    }else{
+      report.shots++
+      if(ok)report.onTarget++
+      if(goal)report.goals++
+    }
+    const start=e.origin||checkpoint.ball
+    const target=pass?(s.receiver||e.destination||s.ball):{x:0,y:0}
+    const distance=Math.round(Math.hypot(start.x-target.x,start.y-target.y))
+    log(e.kind,ok,goal?5:ok?1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact})
+  }
+  if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
+  if(s.assist){report.assists++;report.points+=3}
+  const rate={low:.65,medium:1,high:1.45}[report.workRate]||1
+  report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
+  report.lastMinute=s.minute
+  if(career.healthEnabled){
+    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows)
+    if(event.foul)report.fouls=(report.fouls||0)+1
+    if(event.yellow)report.yellows=(report.yellows||0)+1
+    if(event.red||event.injury){
+      report.red=event.red;report.injury=event.injury
+      report.minutes=Math.max(1,s.minute-(career.entry||0))
+    }
+    if(event.foul||event.injury){
+      report.incident={minute:s.minute,score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
+    }
+  }
+}
+function fatigue(){
+  return Math.min(.95,Math.max(0,career.fatigue+report.energyUsed/100-(report.drinkUsed?.2:0)))
+}
+if(career){
+  for(const id of ['menu','pick','reset'])$('#'+id).hidden=true
+}
+const training=!career&&params.has('fixtures')
 // ?seed=N replays a match; ?kind=header (shot, volley, free, penalty…) opens
 // the first match with that kind of highlight. Later matches are random.
 let seeded=params.has('seed'),wanted=params.get('kind')
@@ -43,9 +182,38 @@ function newMatch(){
 // Commentary feed between highlights. Lines appear one by one; a tap shows
 // them all. The next highlight starts from the button or after a pause.
 const feedBox=$('#feed'),feedList=$('#feed ol'),feedClock=$('#feed .clock'),feedGo=$('#go')
-function showFeed(lines,then,{label='Twoja akcja →',auto=true,quick=false}={}){
+function showSky(env){
+ if(feed)feed.liveWeather=env
+ feedBox.dataset.sky=env.sky;feedBox.dataset.hour=env.hour
+ feedBox.style.setProperty('--pos',skyCell(env,career))
+ $('#forecast').textContent=windText(env)
+ $('#conditions').hidden=false
+ $('#pace').hidden=!feed?.moment
+}
+function backdrop(half){
+  const venue=career?.venue||'stadium'
+  const theme=!practicing&&career?.theme?career.theme:venue==='training'?'academy':venue==='village'?'local':venue==='town'?'town':'pro'
+  const frame=half?(theme==='academy'?4:theme==='town'?5:4):theme==='academy'?3:theme==='town'?1:((career?.round||0)+(career?.season||1)-1)%4
+  feedBox.dataset.break=half?'yes':'no'
+  feedBox.dataset.theme=theme
+  feedBox.style.setProperty('--pos',(frame%2)*100+'% '+Math.floor(frame/2)*50+'%')
+  if(half&&career&&!practicing)showSky(climate(career.seed,45))
+  feedBox.querySelector('.tag').textContent=half?'Przerwa':career?.trial?'Sparing klubowy':'Komentarz na żywo'
+}
+function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quick=false}={}){
+  backdrop(false)
   feedList.textContent=''
   feed={lines:lines||[],shown:0,timer:5,then,auto,quick,wait:0}
+  const panel=$('#conditions')
+  panel.hidden=!moment||!career||practicing
+  if(!panel.hidden){
+    feed.moment=moment
+    $('#forecast').textContent=windText(moment.weather)
+    $('#pace').textContent='Intensywność · '+paceLabels[report.workRate]
+    feedBox.dataset.sky=moment.weather.sky
+    feedBox.dataset.hour=moment.weather.hour
+  }
+  if(career&&!practicing)showSky(moment?.weather||state?.weather||climate(career.seed,1))
   feedGo.textContent=label
   feedGo.hidden=true
   feedBox.hidden=false
@@ -54,13 +222,15 @@ function showFeed(lines,then,{label='Twoja akcja →',auto=true,quick=false}={})
 }
 function revealLine(){
   const l=feed.lines[feed.shown++]
+  if(career&&!practicing)showSky(climate(career.seed,l.minute||1))
   const li=document.createElement('li')
   li.className=l.tone
   const minute=document.createElement('span')
   minute.textContent=(l.minute||1)+'′'
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
-  feedClock.textContent=(l.minute||1)+'′   '+l.score.join(' – ')
+  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score)
+  feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+l.minute+'′'
   li.scrollIntoView({block:'end'})
 }
 function stepFeed(dt){
@@ -86,7 +256,7 @@ function finishFeed(){
   then?.()
 }
 feedBox.onpointerdown=e=>{
-  if(!feed||e.target===feedGo)return
+  if(!feed||e.target===feedGo||e.target.closest('#conditions'))return
   while(feed.shown<feed.lines.length)revealLine()
 }
 feedGo.onclick=()=>{
@@ -94,8 +264,98 @@ feedGo.onclick=()=>{
   while(feed.shown<feed.lines.length)revealLine()
   finishFeed()
 }
+function halfTime(s){
+  persist(s,'half')
+  const panel=document.createElement('section')
+  panel.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:6px'
+  const choices=[]
+  function refresh(){
+    for(const [button,key] of choices)button.style.background=report.workRate===key?'#17865d':'#091923'
+  feedClock.textContent='45′ · Energia '+Math.round(100*(1-fatigue()))+'%'
+  }
+  for(const [key,text] of [['low','Niskie'],['medium','Średnie'],['high','Wysokie']]){
+    const button=document.createElement('button')
+    button.textContent=text
+    button.onclick=()=>{report.workRate=key;refresh();persist(s,'half')}
+    choices.push([button,key])
+    panel.append(button)
+  }
+  if(career.inventory?.drinks>0){
+    const drink=document.createElement('button')
+    drink.textContent='Napój +20'
+    drink.onclick=()=>{report.drinkUsed=true;drink.disabled=true;drink.textContent='Wypito';refresh()}
+    panel.append(drink)
+  }
+  panel.onpointerdown=e=>e.stopPropagation()
+  feedGo.before(panel)
+  showFeed([{minute:45,score:state?.score||s.score,text:'Przerwa · wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
+    panel.remove()
+    report.half=true
+    begin(s)
+  },{label:'Druga połowa →',auto:false})
+  backdrop(true)
+  revealLine()
+  weatherSound(feed.liveWeather,null,'half')
+  refresh()
+}
+function result(s){
+  showFeed(report.finalLines,()=>parent.postMessage({otReport:report},'*'),{label:'Podsumowanie →',auto:false})
+}
+function applyPace(s){
+  const boost=report.workRate==='high'?1.14:report.workRate==='low'?.88:1
+  s.attrs.speed=Math.min(1,career.attrs.speed*boost)
+  s.attrs.acceleration=Math.min(1,career.attrs.acceleration*boost)
+}
+const paceLabels={low:'Niska',medium:'Średnia',high:'Wysoka'}
+$('#pace').onclick=()=>{
+  if(!feed?.moment)return
+  const keys=['low','medium','high']
+  report.workRate=keys[(keys.indexOf(report.workRate)+1)%3]
+  applyPace(feed.moment)
+  feed.auto=false
+  $('#pace').textContent='Intensywność · '+paceLabels[report.workRate]
+  persist(feed.moment,'ready')
+}
 function begin(s){
-  if(s.feed?.length)showFeed(s.feed,()=>start(s),{quick:s.minute===state?.minute})
+  if(career){
+    if(!practicing)s.kit=career.kit
+    s.academy=career.academy
+    s.venue=practicing?'training':career.venue
+    if(career.entry)report.half=true
+    if(!practicing&&s.minute>45&&!report.half)return halfTime(s)
+    s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
+    s.initialRestart=s.restart
+    s.leftFoot=career.leftFoot
+    Object.assign(s.attrs,career.attrs)
+    applyPace(s)
+    if(!practicing){
+      s.challenge=career.challenge||0
+      s.weather=climate(career.seed,s.minute)
+      if(career.conditions?.wind!=null)s.weather.wind=career.conditions.wind
+      s.wind=s.weather.wind
+      s.ball.surface=s.weather
+    }
+    const defense=(career.opponent?.defense??50)/100
+    s.pressing ||= !practicing && !s.restart && s.phase==='aim' && (defense>.72||s.challenge>.55)
+    s.supportRun=practicing?0:career.team?.support||0
+    s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
+    if(s.restart==='free')s.attrs.technique=career.free
+    s.skill=career.skill
+    s.fatigue=fatigue()
+    s.keeper.skill=career.keeper
+    const former=s.hero.number
+    const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
+    if(twin)twin.number=former
+    s.hero.number=career.number
+    s.appearance={skin:career.skin,hair:career.hair}
+    if(!practicing&&career.rivalStar&&!report.timeline.length){
+      const star=career.rivalStar
+      s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
+    }
+    report.timeline.push(...(s.feed||[]))
+    persist(s,'ready')
+  }
+  if(s.feed?.length)showFeed(s.feed,()=>start(s),{moment:s,quick:s.minute===state?.minute})
   else start(s)
 }
 
@@ -118,28 +378,69 @@ picker.onclick=e=>{
 }
 
 function advance(){
-  if(feed)return
+  if(feed||state.phase!=='end'||state.submitted)return
+  if(practicing){
+    state.submitted=true
+    if(practiceSuccess(state))passed++
+    if(++attempts<3)return practiceAction()
+    parent.postMessage({otReport:{seed:career.seed,score:passed}},'*')
+    return
+  }
   if(training)return start(next(state))
-  const n=proceed(state)
-  if(n)return begin(n)
-  const {lines}=fullTime(state)
+  if(career)record(state)
+  const notice=career&&report.incident
+  if(notice)delete report.incident
+  const n=career&&(report.red||report.injury)?null:proceed(state)
+  if(n){
+    if(notice)(n.feed??=[]).unshift(notice)
+    return begin(n)
+  }
+  const {lines,score}=fullTime(state)
+  if(notice)lines.unshift(notice)
+  if(career){
+    state.submitted=true
+    report.timeline.push(...lines)
+    report.score=score
+    report.finalLines=lines
+    report.energyUsed=Math.round(report.energyUsed)
+    report.energyEnd=Math.round(100*(1-fatigue()))
+    report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
+    report.manOfMatch=report.rating>=8.5&&score[0]>=score[1]
+    persist(state,'final')
+    result(state)
+    return
+  }
   showFeed(lines,()=>begin(newMatch()),{label:'Nowy mecz →',auto:false})
 }
 $('#next').onclick=advance
 // Read-only hook for automated browser checks.
 if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed}}
-begin(training?create(0):newMatch())
+if(practicing)practiceAction()
+else if(!restore())begin(career?generate(career.seed,0,career.limit,career.entry,career.rights):training?create(0):newMatch())
 
 function readPull(e){
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
   const limit=Math.min(175,innerHeight*.23,innerWidth*.39)
   const input=pull(dx,dy,limit,state.ball,project)
-  return {...input,kind:intent(state,input.angle),dx,dy}
+  const kind=intent(state,input.angle)
+  if(career){
+    const ceiling=kind==='pass'?.65+.35*(career.vision??state.attrs.vision):.35+.65*state.attrs.strength
+    input.power=Math.min(input.power,ceiling*(1-.12*state.fatigue))
+  }
+  return {...input,kind,dx,dy}
 }
 function finishContact(hit,reason){
   contact=null
   document.body.classList.remove('contact')
-  if(hit)act(state,hit)
+  if(hit){
+    const origin={x:state.ball.x,y:state.ball.y}
+    if(career)hit.spin*=hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
+    if(career&&hit.contact&&!practicing){
+      const error=hit.contact.u*.095*(state.challenge||0)
+      hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
+    }
+    if(act(state,hit)&&career)state.events.at(-1).origin=origin
+  }
   else{
     state.phase='end'
     state.message=reason
@@ -175,11 +476,28 @@ canvas.onpointerdown=e=>{
   }
   if(!project || !(state.phase==='aim'||(state.phase==='flight'&&state.kind==='incoming')))return
   canvas.setPointerCapture(e.pointerId)
+  if(!practicing&&career?.rights?.captain&&state.phase==='aim'){
+    const mate=state.players.find(p=>{
+      if(p===state.hero||p.team!=='home'||p===state.homeKeeper)return false
+      const [x,y]=project(p.x,p.y)
+      return Math.hypot(x-e.clientX,y-12-e.clientY)<20
+    })
+    if(mate){drag={id:e.pointerId,mate,base:{x:mate.x,y:mate.y},x:e.clientX,y:e.clientY};return}
+  }
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,event:e}
 }
 canvas.onpointermove=e=>{
   if(e.pointerId!==drag?.id)return
-  if(state.phase==='run')steer(e)
+  if(drag.mate&&project){
+    const {base,mate,x,y}=drag
+    const [u,v]=project(base.x,base.y)
+    const dx=(e.clientX-x)/(project(base.x+1,base.y)[0]-u)
+    const dy=(e.clientY-y)/(project(base.x,base.y+1)[1]-v)
+    const k=Math.min(1,6/Math.max(.01,Math.hypot(dx,dy)))
+    mate.extra=false
+    mate.x=Math.max(-33,Math.min(33,base.x+dx*k))
+    mate.y=Math.max(1,Math.min(104,base.y+dy*k))
+  }else if(state.phase==='run')steer(e)
   else drag.event=e
 }
 canvas.onpointercancel=()=>{drag=null}
@@ -206,18 +524,23 @@ function drawField(){
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
-    arrow(ctx,projectBall(b.x,b.y,b.z),dx,dy,readPull(drag.event).power)
+    const input=readPull(drag.event)
+    const scale=career?Math.min(1,Math.min(175,innerHeight*.23,innerWidth*.39)*input.power/Math.max(1,input.length)):1
+    arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
   })
+  $('#liveSky').textContent=state.weather&&!practicing?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'
-  $('b').textContent=state.minute+'′  '+state.score.join(' – ')
+  const [home,away]=career?.teams||['MY','RYW']
+  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+state.minute+'′'
+  if($('b').textContent!==label)$('b').textContent=label
   $('#next').hidden=!end||!!feed
-  $('#next').textContent=training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
+  $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
-  if(state.phase==="run")caption=state.defending?"Odbierz piłkę · nie przepuść za linię":"Prowadź palcem i przejdź za linię"
+  if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
   if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
   if(drag&&aim&&!drag.base){
     const input=readPull(drag.event)
@@ -234,7 +557,9 @@ function drawField(){
 function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
   last=now
+  if(replay(now)){requestAnimationFrame(frame);return}
   stepFeed(dt)
+  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score)
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)
@@ -276,16 +601,29 @@ function frame(now){
         state.aimAngle=live.length>=12?live.angle:null
         press(state,1/120)
       }else state.aimAngle=null
+      const before=state.last
       update(state,1/120)
+      if(exercise===0&&state.beat&&state.phase==='aim'){
+        state.phase='end'
+        state.message='Mijasz obrońcę!'
+      }
+      if(career&&before===state.hero&&before!==state.last&&state.last){
+        const pass=state.events.findLast(e=>e.origin)
+        if(pass)pass.destination={x:state.last.x,y:state.last.y}
+      }
+      if(career&&phase!=='end'&&state.phase==='end')persist(state,'ready')
       if(phase!==state.phase)drag=null
       elapsed-=1/120
     }
     if(state.phase==='end'&&!feed){
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.1:1.7
-      if(after>=wait)advance()
+      if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
+        replayed=true;replayAt=now
+      }else if(after>=wait)advance()
     }
     drawField()
+    remember(now)
   }
   requestAnimationFrame(frame)
 }

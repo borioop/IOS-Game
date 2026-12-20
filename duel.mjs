@@ -122,7 +122,7 @@ function attack(s,dt,stats){
   const {hero:h,ball,defenders:[d],variation:v}=s
   run(h,s.target.x,s.target.y,stats.speed*.6,stats.acceleration*1.1,dt)
   s.memory.push({x:ball.x,y:ball.y})
-  const lag=Math.round((.3-.12*v)*120)
+  const lag=Math.round((.3-.12*v-.09*(s.challenge||0))*120)
   while(s.memory.length>lag)s.memory.shift()
   const seen=s.memory[0]
   if(s.lunge){
@@ -136,11 +136,11 @@ function attack(s,dt,stats){
     const gap=distance(d,seen)
     const guard={x:seen.x*.85,y:Math.min(seen.y-1.05,14.9)}
     if(gap<1.55&&s.elapsed>.5)s.lunge={age:0,x:seen.x+(seen.x-d.x)*.25,y:seen.y+.1}
-    else if(gap>3.2)run(d,guard.x,guard.y,3.4+1.2*v,12,dt)
-    else run(d,seen.x,seen.y-.6,3.1+1.1*v,11,dt)
+    else if(gap>3.2)run(d,guard.x,guard.y,3.4+1.2*v+(s.challenge||0)*.95,12,dt)
+    else run(d,seen.x,seen.y-.6,3.1+1.1*v+(s.challenge||0)*.85,11,dt)
   }
   moveBall(s,dt)
-  const reach=(s.lunge&&s.lunge.age<.42?.72:.5)-.12*stats.skill
+  const reach=(s.lunge&&s.lunge.age<.42?.72:.5)-.12*stats.skill+.13*(s.challenge||0)
   if(distance(d,ball)<reach){
     s.fx?.push({kind:'tackle',x:ball.x,y:ball.y,z:.11,power:1})
     s.tackler=d
@@ -158,7 +158,7 @@ function attack(s,dt,stats){
 function defend(s,dt,stats){
   const {hero:h,ball,defenders:[a,b],duelSide:side,variation:v,elapsed:t}=s
   run(h,s.target.x,s.target.y,stats.speed*.62,stats.acceleration*1.1,dt)
-  const pace=2.7+.5*v
+  const pace=2.7+.5*v+.92*(s.challenge||0)
   for(const r of [a,b]){
     const lane=(r===a?side:-side)*(t<.6?1.1:2+v*.6)
     // The carrier swerves away from the hero.
@@ -178,7 +178,7 @@ function defend(s,dt,stats){
     if(close&&!blocked&&s.passes<2&&s.held>.3)pass(s,other)
   }
   if(!moveBall(s,dt))return end(s,'Niecelne podanie rywali')
-  if(distance(h,ball)<.62+.18*stats.skill){
+  if(distance(h,ball)<.62+.18*stats.skill-.12*(s.challenge||0)){
     Object.assign(ball,{x:h.x,y:h.y-.5,vx:0,vy:0})
     h.slide=1
     s.duelPass=null

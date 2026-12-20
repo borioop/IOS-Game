@@ -3,6 +3,8 @@
 <title>ONE TOUCH • Boisko</title>
 <meta name="claude:search" content="ONE TOUCH to gra piłkarska na telefon. Naciągasz strzałkę, żeby wycelować, a potem dotykasz lecącej piłki: strzały, główki, woleje, rzuty wolne, karne, rożne, drybling i obrona. Mecz toczy się jako komentarz na żywo między akcjami. Zielone boisko widziane z góry, sterowanie jednym palcem.">
 <style>
+@font-face{font-family:B;src:url(assets/barlow-condensed-latin-800-italic.woff2)}
+@font-face{font-family:B;src:url(assets/barlow-condensed-latin-ext-800-italic.woff2);unicode-range:U+0100-024F}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#091d24;color:white;font:600 14px system-ui;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -52,13 +54,67 @@ body.contact #menu{display:none}
 #feed li.you{border-left:3px solid #86ffcb}
 #feed #go{align-self:center;background:#96ffd2;color:#041c21;font-size:15px;padding:13px 22px}
 @keyframes line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body{background:#050e2b}
+header b,footer output,#next,#feed #go,#feed button{border:0;border-radius:0;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+header b{font:23px B,system-ui;background:#071337;color:white;padding:7px 25px;border-bottom:3px solid #dbff41;letter-spacing:.5px}
+footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;background:#061431f5;border-left:9px solid #ff643b}
+#next,#feed #go{font:23px B,system-ui;text-transform:uppercase;padding:10px 32px;background:#dbff41;color:#051333}
+#feed{background:linear-gradient(180deg,#07112c40,#051331ef 31%,#060c22),#06102c;gap:10px;padding:24px 16px max(26px,env(safe-area-inset-bottom))}
+#feed .clock{font:40px B,system-ui;color:white;text-shadow:0 2px 6px #000}
+#feed .tag{background:#fa6035;color:#06112e;padding:5px 13px;transform:skew(-6deg);font:18px B,system-ui}
+#feed li{background:linear-gradient(110deg,#193769,#0d2046);border:0;border-radius:3px;padding:12px 14px;animation:line .14s ease-out}
+#feed li span{color:#dbff41;font:20px B,system-ui}
+#feed li.you{border-left:4px solid #ff6339}
+#feed li.goal{background:#dbff41;color:#071337}
+#feed li.goal span{color:inherit}
+#feed li.against{background:#912e42}
+#feed li.half{background:#254b8e;color:white}
+@media(max-height:500px){#feed{padding:5px;gap:4px}#feed ol{max-height:42vh}#feed .clock{font-size:23px}#feed #go{padding:5px 18px}}
+
+#feed{isolation:isolate;background:#06102c}
+#feed:before{content:'';position:absolute;inset:0 0 auto;z-index:-1;background:linear-gradient(transparent 63%,#06102c 99%),var(--photo) var(--pos)/200% 300% no-repeat;width:100%;height:min(56vw,44vh);animation:none}
+#feed[data-theme=academy],#feed[data-theme=town]{--photo:url(assets/academy.webp)}
+#feed[data-theme=local]{--photo:url(assets/local.webp)}
+#feed[data-theme=cup]{--photo:url(assets/cup.webp)}
+#feed[data-theme=world]{--photo:url(assets/world.webp)}
+#feed[data-theme=nations]{--photo:url(assets/nations.webp)}
+#feed[data-theme=pro]{--photo:url(assets/pro.webp)}
+#feed .clock{text-shadow:0 2px 6px #000;background:#06102ccc;padding:0 16px}
+#feed ol{max-height:46vh}
+@media(max-height:500px){#feed:before{width:45%;height:100%;mask-image:linear-gradient(to right,#000,transparent)}#feed ol{max-height:34vh}}
+#feed{overflow:hidden}
+@media(min-height:501px){#feed:before{left:50%;transform:translateX(-50%);width:max(100%,81vh);height:45vh}#feed[data-break=yes]:before{width:max(100%,106vh);height:59vh}}
+#feed section button{border:1px solid #86a2cc;font-weight:700}
+
+#feed{gap:7px;padding:12px 12px max(16px,env(safe-area-inset-bottom))}
+#feed .clock{font-size:27px;letter-spacing:1px}
+#feed .tag{font-size:15px;padding:3px 12px}
+#feed ol{gap:2px;max-height:62dvh;background:#06122bdd;border-top:1px solid #356195}
+#feed li{font:500 13px/1.35 system-ui;gap:6px;border-radius:0;padding:6px 9px;background:#0f2141bf;border-bottom:1px solid #526f982e}
+#feed li span{font:16px B,system-ui;min-width:24px}
+#feed li.you{background:#17345e}
+#feed li.goal{background:#dbff41;color:#051329;font-weight:bold}
+#feed li.against{background:#902c41}
+#feed li.half{background:#254b8e}
+#feed #go{font-size:20px;padding:8px 26px}
+@media(max-height:500px){#feed{gap:4px;padding:5px}#feed ol{max-height:44dvh}#feed li{padding:4px 8px}}
+#conditions{display:flex;align-items:center;justify-content:space-between;align-self:center;gap:6px;background:#06152ef2;border-radius:8px;font-size:12px;padding:4px 5px 4px 10px;width:min(100%,480px)}
+#conditions[hidden]{display:none}
+#pace{color:#dfff43;background:#19395f;border:1px solid #477394;font:inherit;padding:10px;border-radius:6px;min-height:44px}
+#feed[data-hour="Noc"]:before{filter:brightness(.64) saturate(.85)}
+#feed[data-hour="Zachód"]:before{filter:sepia(.45) saturate(1.35)}
+#feed[data-sky="storm"]:before,#feed[data-sky="rain"]:before{filter:brightness(.68) hue-rotate(15deg)}
+#feed ol{flex-shrink:1;min-height:0}
+#feed[data-sky]:before{background:linear-gradient(transparent 46%,#06102c 99%),url(assets/weather18.webp) var(--pos)/404% 404% no-repeat;width:max(100%,72vh);height:max(56.25vw,40.5vh);left:50%;transform:translateX(-50%)}
+#feed[data-sky][data-hour=Noc]:before{filter:brightness(.46) saturate(.72)}
+#liveSky:not(:empty){position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#05132cda;padding:3px 9px;border-radius:0 0 7px 7px;font:600 11px system-ui;color:#fff}
 </style></head>
 <body><canvas></canvas>
-<header><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button></header>
+<header><span id="liveSky"></span><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button></header>
 <footer>
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
-<section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><ol></ol><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></section>
+<section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><div id="conditions" hidden><span id="forecast"></span><button id="pace"></button></div><ol></ol><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></section>
 <section id="picker" hidden><h2>Wybierz akcję</h2><p>Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.</p>
 <div><button data-scene="shot">Strzał</button><button data-scene="header">Główka</button>
 <button data-scene="volley">Wolej</button><button data-scene="free">Rzut wolny</button>

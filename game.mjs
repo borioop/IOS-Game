@@ -1,3 +1,4 @@
+import {sideContact} from './physics.mjs'
 import {advanceChain} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
 import {anticipate,touches,animateDive,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
@@ -118,6 +119,7 @@ function launch(s,p,input,skill){
   s.kind=input.kind
   s.phase='flight'
   const corner=s.restart==='corner'
+  s.fromCorner=corner
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
   s.cooldown=0
@@ -125,7 +127,10 @@ function launch(s,p,input,skill){
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
-  fx(s,'kick',s.ball,{power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
+  s.strike=input.kind!=='shot'?'standard':Math.abs(input.spin||0)>.38?'curl':
+    input.power>.73&&input.lift<.18?'drive':input.lift>.42?'loft':'standard'
+  s.strikeSpin=input.spin||0
+  fx(s,'kick',s.ball,{contactKind:input.kind,pass:input.kind==='pass',power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
 }
 
@@ -144,7 +149,7 @@ function penaltyGuess(s){
   // down the centre is a gamble too.
   const roll=random()
   const side=roll<.16?0:roll<.58?-1:1
-  s.penaltyGuess={side,height:.45+random()*1.15,at:s.time}
+  s.penaltyGuess={side,height:.28+random()**1.5*1.25,at:s.time}
 }
 
 export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
@@ -156,6 +161,7 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   if(s.phase!=='aim'||!['shot','pass','header','dribble','volley'].includes(kind))return false
   if(s.ball.z>1)kind='header'
   else if(kind==='header') return false
+  if(s.shotOnly&&kind==='pass')kind='shot'
   if(s.passOnly)kind='pass'
   const airborne=s.ball.z>.4 || contact?.air>.55
   if(kind==='shot'&&airborne)kind='volley'
@@ -250,8 +256,9 @@ function move(s,dt){
   for(const p of s.mates){
     if(p.extra){shape(s,p,dt);continue}
     const target=predict(p,b,k==='pass'?2:1.25)
-    if(dist(target,p)<(k==='pass'?8:5) && p!==s.last && k!=='dribble')
-      run(p,target.x,target.y,7.6,15,dt)
+    const help=k==='pass'?s.supportRun||0:0
+    if(dist(target,p)<(k==='pass'?8+help*1.25:5) && p!==s.last && k!=='dribble')
+      run(p,target.x,target.y,7.6+help*.5,15+help*2,dt)
     else shape(s,p,dt)
   }
   for(const [i,p] of s.defenders.entries()){
@@ -273,11 +280,11 @@ function move(s,dt){
   }
   if(s.cooldown>0 || g.side)return stats
   if(s.penalty && s.penaltyGuess && !s.penaltyDone){
-    if(t>.06){
+    if(t>.015){
       s.penaltyDone=true
       // A full-stretch dive: he pushes off and flies towards the post.
       const {side,height}=s.penaltyGuess
-      if(side)Object.assign(g,{side,age:0,height,spring:5.4,vx:0,vy:0})
+      if(side)Object.assign(g,{side,age:0,height,spring:7.7,vx:0,vy:0})
     }
     return stats
   }
@@ -332,6 +339,7 @@ function step(s,dt){
     b.x+=b.vx*dt
     b.y+=b.vy*dt
     b.z+=b.vz*dt
+    sideContact(b,dt,false)
     if(b.z<.11){
       if(b.vz<-1.25)fx(s,'ground',b,{power:Math.min(1,-b.vz/9)})
       b.z=.11
@@ -391,7 +399,8 @@ function step(s,dt){
     if(s.tipped)s.followUp='corner'
     // Name the miss by where the ball crossed the goal line.
     const shot=['shot','header','volley','rebound'].includes(s.kind)||s.penalty
-    s.missText=b.y<1&&shot?(b.z>2.44?'Nad poprzeczką':'Obok bramki'):'Poza boiskiem'
+    s.missText=b.y<1&&shot?(b.frameHit==='post'?'Po słupku obok bramki':b.frameHit==='bar'?'Po poprzeczce poza bramką':b.z>2.44?'Nad poprzeczką':'Obok bramki'):'Poza boiskiem'
+    if(!s.tipped&&shot&&b.y<1)fx(s,'miss',b,{power:.5})
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
@@ -399,8 +408,13 @@ function step(s,dt){
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(s.cooldown<=0)anticipate(g,b,dt)
   if(s.cooldown<=0 && touches(g,b)){
-    const type=saveType(g,b,speed,{header:s.kind==='header'})
+    let type=saveType(g,b,speed,{header:s.kind==='header'})
+    const distance=Math.max(0,b.y)
+    const timeToLine=distance/(type==='tip'?2.6+speed*.07:2.8+speed*.09)
+    if(type==='tip'&&b.z+(4.3+speed*.06)*timeToLine-5*timeToLine**2<2.68)type='parry'
+    if(type==='fingertip'&&Math.abs(b.x)+(4.2+speed*.12)*timeToLine<3.92)type='parry'
     startSave(g,b,type)
+    b.flutter=0
     s.trail=[]
     fx(s,type==='catch'?'catch':'glove',b,{power:Math.min(1,speed/28),save:type})
     if(type==='catch'){
@@ -415,7 +429,7 @@ function step(s,dt){
     s.assistCandidate=false
     s.cooldown=.63
     s.kind='rebound'
-    s.message=SAVE_TEXT[type]
+    s.message=s.tipped?'Końce palców!':SAVE_TEXT[type]
     s.saveType=type
     s.saveTime=s.time
     s.events.push({kind:'save',save:type})
@@ -485,6 +499,7 @@ function step(s,dt){
 // Classify the ray without redirecting it or guaranteeing a reception.
 export function intent(s,angle){
   if(s.ball.z>1)return 'header'
+  if(s.shotOnly)return s.ball.z>.4?'volley':'shot'
   if(s.passOnly)return 'pass'
   const {x,y}=s.ball
   const dx=Math.sin(angle),forward=Math.cos(angle)
@@ -513,7 +528,7 @@ export function startRun(s){
 
 // Snapshot at the kick. Penalise only a receiver who later plays the ball.
 export function offsideAtKick(s,kicker){
-  if(s.enemyShot || ['corner','goalKick','throw','penalty'].includes(s.restart))return []
+  if(s.practice===3||s.enemyShot || ['corner','goalKick','throw','penalty'].includes(s.restart))return []
   const line=[s.keeper,...s.defenders].map(p=>p.y).sort((a,b)=>a-b)[1]
   const limit=Math.min(52.5,line,s.ball.y)
   return [s.hero,...s.mates].filter(p=>p!==kicker && p.y<limit-.01)

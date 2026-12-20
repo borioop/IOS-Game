@@ -1,0 +1,334 @@
+import {promises22,offer22,terms22,promise22} from './promises22.mjs'
+import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
+import {rememberChoice} from './character.mjs'
+import {lifestyle} from './shop.mjs'
+import {panorama} from './panorama.mjs'
+import {episodes,chapters,nextChapter} from './episodes.mjs'
+// Stable ids follow appendix A. Changes are certain, with limits applied before display.
+export const stories=[
+ [101,'Po meczu z liderem klasyfikacji reporter pyta o rywalizację.','Doceń rywala',{M:4},'Zapowiedz rewanż',{K:5,T:-2},c=>!!c.pressRival],
+ [3,'Rywal o miejsce chce poznać twój sposób na pressing.','Pokaż na boisku',{D:6,E:-5},'Omów plan z trenerem',{T:3}],
+ [4,'Ktoś schował ci buty w lodówce.','Zrób zdjęcie na pamiątkę',{M:4},'Rozśmiesz szatnię',{D:3}],
+ [5,'Weteran zaprasza na analizę twoich zagrań.','Przynieś nagrania',{T:6,E:-4},'Porozmawiaj na spacerze',{M:3},c=>c.age<=20],
+ [7,'Dwóch kolegów chce wykonywać karne.','Poproś o listę wykonawców',{T:4},'Zaproponuj rotację',{D:4}],
+ [8,'Kapitan kończy dziś 28 lat.','Zmontuj film z życzeniami',{D:6,E:-5},'Zadzwoń do niego',{M:3}],
+ [9,'Klubowy czat budzi cię w nocy.','Wycisz telefon',{E:7},'Ustalcie godziny ciszy',{D:3}],
+ [12,'Nowy stoper słabo zna polski.','Przygotuj słownik komend',{D:7,E:-6},'Połącz go z tłumaczem klubu',{T:3}],
+ [13,'Ostry wślizg wywołał kłótnię na treningu.','Pogódź kolegów',{D:6,E:-3},'Zawołaj sztab',{T:4}],
+ [14,'Część drużyny chce bojkotować odprawę.','Poproś trenera o rozmowę',{T:5},'Zbierz uwagi zespołu',{D:6,E:-4}],
+ [15,'Skrzydłowy nie trafił do siatki od miesiąca.','Poćwiczcie razem',{D:6,E:-6},'Przypomnij mu najlepsze akcje',{M:4}],
+ [18,'Kontuzjowany kolega tęskni za boiskiem.','Odwiedź go po zajęciach',{D:6,E:-4},'Wyślij mu skrót meczu',{M:3}],
+ [19,'Kapitan oddaje ci głos na odprawie.','Wyróżnij rezerwowych',{D:4},'Przypomnij plan gry',{T:4}],
+ [21,'Wieczór planszówek przeciąga się do późna.','Rozegraj finał',{D:5,E:-5},'Wróć wcześniej do domu',{E:8}],
+ [23,'Dietetyk szuka ochotnika do pokazu.','Gotuj dla zespołu',{D:6,E:-4},'Ułóż własne menu',{E:5}],
+ [24,'Wszyscy zakładają najpierw lewą skarpetę.','Dołącz do rytuału',{D:3},'Wymyśl własny rytuał',{M:4}],
+ [25,'Napastnik uderza nawet z linii końcowej.','Umówcie znak do podania',{D:4},'Przygotuj analizę dla sztabu',{T:6,E:-4}],
+ [26,'Legenda klubu żegna się z boiskiem.','Poprowadź szpaler',{D:4},'Przeczytaj list od trybun',{K:5}],
+ [28,'Portal pisze o odejściu twojego kolegi.','Wesprzyj go prywatnie',{D:4},'Odeślij pytania do klubu',{T:3}],
+ [29,'Boczny obrońca chce poćwiczyć wrzutki.','Nabiegaj na piłkę',{D:6,E:-7},'Nagraj próby do analizy',{T:3}],
+ [30,'Na obozie zostało wolne popołudnie.','Poprowadź grę terenową',{D:7,E:-7},'Wybierz spokojny spacer',{E:6}],
+ [31,'Trener pyta o twoją rolę.','Poproś o większą odpowiedzialność',{T:5},'Zaoferuj pomoc młodszym',{D:4}],
+ [32,'Na boisku zostały pachołki po treningu.','Zrób dodatkową serię',{T:6,E:-6},'Pomóż zebrać sprzęt',{D:3}],
+ [33,'Awaria tramwaju opóźnia twój przyjazd.','Uprzedź trenera',{T:3},'Zorganizuj wspólny dojazd',{D:6,E:-4}],
+ [34,'Analityk przesłał nagrania rywali.','Zaznacz luki w obronie',{T:6,E:-5},'Podziel pracę z kolegami',{D:3}],
+ [38,'Asystent proponuje zmianę ustawienia stóp.','Przećwicz nowy ruch',{T:5,E:-4},'Obejrzyj demonstrację',{M:3}],
+ [40,'Sztab zbiera pomysły na rzut wolny.','Rozrysuj wariant',{T:4},'Uzgodnij sygnał z partnerami',{D:4}],
+ [42,'Na tablicy pojawił się niski blok.','Przejmij komunikację',{D:4},'Zapytaj o moment doskoku',{T:4}],
+ [45,'Fizjoterapeutka zaleca lżejszy dzień.','Zaplanuj drzemkę',{E:9},'Spędź czas z rodziną',{M:6}],
+ [49,'Trener testuje grę trójką z tyłu.','Pomóż ustawić wahadła',{D:5},'Przygotuj raport po sparingu',{T:6,E:-4}],
+ [53,'Psycholog pyta, co pomaga przed meczem.','Przećwicz wizualizację',{M:6},'Zaproś grupę na warsztat',{D:5}],
+ [54,'Bramkarz potrzebuje kogoś do karnych.','Oddaj serię strzałów',{D:6,E:-6},'Zaplanuj ćwiczenie z trenerem',{T:3}],
+ [55,'Pierwszy trener przysłał stare zdjęcia.','Zadzwoń z podziękowaniem',{M:5},'Odwiedź dawną szkółkę',{K:7,E:-5}],
+ [56,'Po hat-tricku reporter pyta o sekret.','Podziękuj kolegom',{D:6},'Zadedykuj gole kibicom',{K:6},(_,r)=>r.goals>=3],
+ [57,'Po porażce czeka na ciebie mikrofon.','Weź odpowiedzialność',{K:4},'Chroń kolegów przed krytyką',{D:5},(_,r)=>r.score[0]<r.score[1]],
+ [61,'Kibice nagrywają podcast o kulisach meczów.','Przyjdź do studia',{K:7,E:-6},'Nagrajcie wspólne pozdrowienia',{D:4}],
+ [62,'W sieci krąży fałszywy cytat z wywiadu.','Opublikuj sprostowanie',{K:4},'Poproś rzecznika o pomoc',{T:4}],
+ [68,'Kamery dokumentalistów trafiają do klubu.','Przedstaw pracowników zaplecza',{D:4},'Oprowadź widzów po stadionie',{K:6,E:-4}],
+ [72,'Radio pyta o początki twojej przygody z piłką.','Opowiedz o podwórku',{M:4},'Promuj lokalny turniej',{K:5}],
+ [81,'Grupa dzieci czeka na autografy.','Podpisz wszystkie koszulki',{K:7,E:-5},'Zaproś do zdjęcia drużynę',{D:4}],
+ [86,'Klub zbiera sprzęt dla lokalnej szkółki.','Pomóż w sortowaniu',{K:6,E:-4},'Zorganizuj zbiórkę w szatni',{D:4}],
+ [90,'Szkoła organizuje dzień sportu.','Poprowadź rozgrzewkę',{K:7,E:-6},'Nagraj lekcję o odpoczynku',{M:4}],
+ [97,'Trybuny wymyśliły dla ciebie przyśpiewkę.','Podziękuj pod sektorem',{K:5},'Zaśpiewaj w autokarze',{D:4}]
+]
+stories.push(...episodes,...chapters,...scenes21,...promises22)
+const paid=[
+ ['W szkółce brakuje piłek na sobotni turniej.','Kup komplet piłek','Poprowadź rozgrzewkę'],
+ ['Analityk przygotował nagranie twoich ostatnich podań.','Zamów analizę','Przejrzyj akcje z trenerem'],
+ ['Kibice organizują pierwszy wyjazd juniorów.','Opłać autokar','Pomóż w zbiórce'],
+ ['Bramkarz zbiera drużynę na wspólny wieczór.','Zarezerwuj kręgielnię','Przynieś planszówki'],
+ ['Dom rodzinny wymaga pilnej naprawy.','Opłać ekipę','Pomóż w dzień wolny'],
+ ['Klub szuka patrona turnieju dziewcząt.','Ufunduj nagrody','Zostań sędzią finału']
+]
+paid.forEach(([q,a,b],i)=>stories.push([800+i,q,a,{PLN:-1,...[{K:6},{M:5},{K:8},{D:7},{M:8},{K:7}][i]},b,{E:-4,T:2},c=>c.cash>=1]))
+const labels={P:'Partner',T:'Trener',D:'Drużyna',K:'Kibice',M:'Morale',E:'Energia'}
+function options(c,i,apply=false){
+  const story=stories.find(s=>s[0]===c.story)
+  if(!story||![0,1].includes(i))return
+  const effects=Object.entries(story[3+i*2]).map(([code,n])=>{
+    if(code==='PLN'){
+      if(apply)arcPayment(c,n)
+      return (n<0?'−':'+')+Math.round(Math.abs(n)*100)+' zł'
+    }
+    const j='TDKP'.indexOf(code)
+    const target=j<0?c:c.ties, key=j>=0?j:code==='M'?'morale':'energy'
+    const old=target[key]??0, next=Math.min(100,Math.max(0,old+n))
+    if(apply)target[key]=next
+    return next===old?'':labels[code]+' '+(next>old?'+':'')+(next-old)
+  })
+  const shown=effects.filter(Boolean)
+  if(!shown.some(v=>v.includes('+'))&&Object.values(story[3+i*2]).some(n=>n>0)){
+    // A capped benefit becomes a one-match buffer, spent after the next appearance.
+    const key=i===0?'fans':'morale'
+    shown.push(i===0?'Ochrona relacji z kibicami w następnym meczu':'Ochrona morale w następnym meczu')
+    if(apply)c.support=key
+  }
+  if(arcInfo(c.story))shown.push('Więź +'+trustChange(c,i))
+  return story[2+i*2]+' · '+(shown.join(', ')||'Bez dodatkowych kosztów')
+}
+export function storyPanel(c){
+  const story=stories.find(s=>s[0]===c.story)
+  if(!story)return ''
+  const headline=c.story===101&&c.pressRival?'„'+c.pressRival.replace(/[<>&]/g,'')+' czy ty? Kto zdobędzie koronę?” – pyta reporter.':story[1]
+  return '<div class="box">'+intro21(c,headline)+(terms22(c)?'<p class="promise22">'+terms22(c)+'</p>':'')+[0,1].map(i=>{
+    const locked=blocked(c,story,i)
+    return '<button data-id="choice'+i+'" '+(locked?'disabled':'')+'>'+options(c,i).replace(' · ','<small>')+(locked?' · Za mało środków':'')+'</small></button>'
+  }).join('')+'</div>'
+}
+function blocked(c,story,i){
+ const cost=story?.[3+i*2]?.PLN||0
+ return cost<0&&c.cash!=null&&c.cash< -cost
+}
+export function chooseStory(c,index){
+  const chosen=stories.find(s=>s[0]===c.story)
+  if(!chosen||![0,1].includes(index)||blocked(c,chosen,index))return false
+  if(c.world&&arcInfo(c.story)&&c.arcs21?.[arcInfo(c.story).i]?.next!==c.story)return false
+  const result=options(c,index,true)
+  if(!result)return false
+  rememberChoice(c,stories.find(s=>s[0]===c.story)[3+index*2])
+  if(c.story===13&&index===0)c.peace=true
+  c.log.unshift(result)
+  if(c.story>=4000)promise22(c,index)
+  else if(arcInfo(c.story))resolveArc(c,index)
+  else if(c.story>=2000){
+    const part=(c.story-2000)%3
+    if(!part){
+      ;(c.startedThreads??=[]).push((c.story-2000)/3)
+      c.pendingChapter={id:c.story+1+index,due:c.played+2}
+    }else{
+      if(c.story>=2048){
+       const m=c.character20??={}
+       m.finals=(m.finals||0)+1
+      }
+      delete c.pendingChapter
+      c.finishedThreads=(c.finishedThreads||0)+1
+    }
+  }
+  delete c.story
+  collect(c)
+  return true
+}
+
+// A badge is a permanent collectible title. No impact on match pay.
+export function badges(c){
+  const list=[]
+  function family(name,n,limits=[1]){
+    for(const [i,goal] of limits.entries()){
+      const id=name+'-'+goal
+      const value=Math.min(goal,Math.max(0,Number(n)||0))
+      const won=value===goal||c.badgeBook?.[id]===true
+      const title=name+(limits.length>1?' · '+goal:'')
+      list.push({id,title,won,value,goal,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
+    }
+  }
+  family('Weteran',(c.archive||[]).length,[15,20])
+  family('Ukończ testy',c.trial!=null)
+  family('Zdobądź trzy oferty',c.trial>=3)
+  family('Podpisz kontrakt',c.club!=null)
+  if(c.world){
+    family('Wierność klubowi',c.world.tenure,[100,250,500])
+    family('Reprezentacja',c.world.caps,[1,10,50,100])
+    family('Trofea',c.world.medals,[1,5,10])
+    family('Król strzelców',c.archive?.filter(a=>a.honors.some(h=>h.startsWith('Król strzelców'))).length)
+  }
+  family('Debiut w lidze',c.played)
+  family('Pierwsze zwycięstwo',c.firstWin)
+  family('Rozwiąż konflikt',c.peace)
+  family('Gole w karierze',c.goals,[1,10,25,50,100,200,300,400,500,750,1000])
+  family('Asysty w karierze',c.assists,[1,10,25,50,100,200,300,500])
+  family('Gole w meczu',c.bestGoals,[2,3,4,5,6])
+  family('Asysty w meczu',c.bestAssists,[2,3,4])
+  family('Mecze z golem i asystą',c.dualGames,[1,25,100])
+  family('Hat-tricki',c.triples,[5,10,25])
+  family('Seria z golem',c.goalRun,[3,5,8,10,15])
+  family('Seria z asystą',c.assistRun,[3,5,8])
+  family('Gole w sezonie',c.storyStats?.goals,[10,20,30,40,50])
+  family('Asysty w sezonie',c.storyStats?.assists,[10,15,20,30])
+  ;['Szybkość','Siła','Technika','Wizja','Wolne'].forEach((name,i)=>family(name,c.ability[i],[25,50,75,90,100]))
+  family('Wszechstronność',Math.min(...c.ability),[50,75,90,100])
+  ;['Trener','Drużyna','Kibice'].forEach((name,i)=>family(name,c.ties[i],[100]))
+  family('Morale',c.morale,[100])
+  family('Zakończone historie',c.finishedThreads,[1,3,6,10,16])
+  const training=c.sessions||{},shop=c.shop,life=shop?.life||{},career=c.totals||{}
+  family('Występy w karierze',c.played,[50,100,250,500,750,1000])
+  family('Sezony zawodowe',c.season-1,[5,10,15,20])
+  family('Poziom gwiazdy',c.highStar,[2,3,4,5,6,7,8,9,10])
+  family('Sesje treningowe',training.count,[10,50,200,500])
+  family('Perfekcyjne sesje',training.perfect,[5,25,100])
+  family('Perfekcyjne sesje z rzędu',training.streak,[10])
+  family('Celne podania',career.passes,[25,100,500,1000])
+  family('Wygrane pojedynki',career.duels,[10,50,100,250])
+  family('Odbiory',career.tackles,[10,50,100])
+  family('Najdalszy gol w metrach',Math.max(0,...(c.history||[]).map(h=>h.best?.distance||0)),[20,25,30,35])
+  family('Zawodnik meczu',c.world?.stars,[1,5,25,100])
+  family('Sponsorzy jednocześnie',Object.keys(shop?.deals||{}).length,[1,2,3,4])
+  family('Cele sponsorów',career.campaigns,[1,5,20,50])
+  family('Pełny sztab',Object.keys(shop?.staff||{}).length,[4])
+  family('Poziom stylu życia',lifestyle(c),[5,10,15,20])
+  family('Akademia juniorów',life.academy,[1,3,5])
+  family('Fundacja sportowa',life.foundation,[1,3,5])
+  family('Pierwsza randka',!!c.life?.since)
+  family('Wspólny dom',!!c.life?.home)
+  family('Zaręczyny',!!c.life?.engaged)
+  family('Ślub',!!c.life?.married)
+  family('Wszystkie relacje na 100%',c.ties.length===5&&c.ties.every(v=>v>=100))
+  family('Forma',c.form,[10])
+  family('Praca z fizjoterapeutą',c.rehabs22,[1,3,5])
+  family('Słowo honoru',c.kept22,[1,3,5,8,10])
+  family('Cele trenera',c.targets22,[1,3,5,10,15])
+  family('Powrót po urazie',c.well22?.returns,[1,3,5])
+  family('Rocznice razem',c.anniversaries22,[1,3,5,10])
+  family('Czas we dwoje',c.dates22,[5,25,50,100,200])
+  family('W dobrej kondycji',c.well22?.best,[5,10,20,30,40])
+  family('Po trzydziestce',c.well22?.senior,[10,50,100,200,300])
+  family('Wychowankowie i fundacja',Math.min(life.academy||0,life.foundation||0),[1,3,5,10])
+  family('Gole dla kadry',c.stats22?.international,[1,5,15,30,50])
+  family('Pucharowe zwycięstwa',c.stats22?.cups,[1,5,10,25,50])
+  family('Wielkie europejskie noce',c.stats22?.europe,[1,5,10,20,40])
+  family('Mecze z premią za wygraną',c.stats22?.wins,[1,10,25,50,100])
+  family('Nowy rozdział w klubie',c.moves22,[1,3,5])
+  const people=Object.values(c.arcs21||{})
+  family('Ludzie mojej kariery',people.length,[1,3,6,10,14])
+  family('Bliskie więzi',people.filter(x=>x.trust>=75).length,[1,3,5,10])
+  family('Długie historie',c.finals21,[1,3,5,10,14])
+  family('Po latach',Math.max(0,...people.map(x=>(x.path.at(-1)?.season||0)-x.season)),[1,3,5,10])
+  const m=c.character20||{}
+  for(const [key,title] of Object.entries({clean:'Bez niecelnego podania (min. 3)',creator:'Asysta i odbiór w meczu',aerial:'Gole głową',volley:'Gole z woleja',captain:'Z opaską na boisku',team:'Mecze z co najmniej 2 asystami'})){
+    family(title,m[key],[1,5,10,25,50])
+  }
+  family('Zgranie w klubie',m.bestClub,[65,75,85,95])
+  family('Zgranie reprezentacji',m.bestNation,[65,75,85,95])
+  family('Wątki osobowości',m.finals,[1,3,5,8])
+  return list
+}
+export function collect(c){
+  c.badgeBook??={}
+  const unlocked=badges(c).filter(b=>b.won&&!c.badgeBook[b.id])
+  if(c.stage==='report'&&c.report&&unlocked.length)c.report.earned=[...(c.report.earned||[]),...unlocked.map(b=>b.id)]
+  if(unlocked.length)c.badgeNotice=[...(c.badgeNotice||[]),...unlocked.map(b=>b.title)]
+  for(const b of unlocked)c.badgeBook[b.id]=true
+  if(unlocked.length)c.log.unshift('Odznaki · '+unlocked.map(b=>b.title).join(', '))
+}
+export function storyRound(c,r){
+  if(c.storyStats?.season!==c.season)c.storyStats={season:c.season,seen:[],goals:0,assists:0}
+  const s=c.storyStats
+  if(s.week===(c.world?c.played:c.week))return
+  s.week=c.world?c.played:c.week
+  s.goals+=r.goals
+  s.assists+=r.assists
+  c.bestGoals=Math.max(c.bestGoals||0,r.goals)
+  c.bestAssists=Math.max(c.bestAssists||0,r.assists)
+  c.goalRun=r.goals?(c.goalRun||0)+1:0
+  c.assistRun=r.assists?(c.assistRun||0)+1:0
+  if(r.goals&&r.assists)c.dualGames=(c.dualGames||0)+1
+  if(r.goals>=3)c.triples=(c.triples||0)+1
+  if(r.score[0]>r.score[1])c.firstWin=true
+  const totals=c.totals??={}
+  for(const [key,n] of Object.entries({passes:r.completedPasses,duels:r.wonDuels,tackles:r.tackles,campaigns:r.campaigns?.length})){
+    totals[key]=(totals[key]||0)+(n||0)
+  }
+  collect(c)
+  if(c.story!=null)return
+  if(r.injury)c.rehabStory=true
+  flagMoments(c,r)
+  if(!c.pendingChapter||c.played<c.pendingChapter.due){
+    const saga=pickArc(c,r)
+    if(saga){c.story=saga;return}
+  }
+  if(!c.pendingChapter||c.played<c.pendingChapter.due){
+    const pledge=offer22(c,r)
+    if(pledge){c.story=pledge;return}
+  }
+  const chapter=nextChapter(c,r)
+  if(chapter){c.story=chapter;return}
+  if(c.world&&c.played%3===0&&!r.injury)return
+  // Six pairings share a topic. Once shown, hold all of them until next season.
+  const seen=new Set(s.seen.map(id=>id>=1000?1000+Math.floor((id-1000)/6):id))
+  const pool=stories.filter(([id,,,,,,gate,topic])=>id<2000&&!seen.has(topic==null?id:1000+topic)&&(!gate||gate(c,r)))
+  if(!pool.length)return
+  const seed=Math.imul((r.seed|0)^Math.imul(c.week,127)^Math.imul(c.season,563),2654435761)>>>0
+  const special=pool.find(row=>row[0]===101)||pool.find(row=>row[0]===56)
+  const fresh=pool.filter(([id])=>!c.readStories?.includes(id))
+  const options=fresh.length?fresh:pool
+  const originals=options.filter(([id])=>id<1000)
+  const choices=originals.length&&seed%3===0?originals:options
+  const purchase=c.played%5===2&&pool.find(([id])=>id>=800&&id<806)
+  c.story=(special||purchase||choices[(seed>>>4)%choices.length])[0]
+  c.readStories=[...(c.readStories||[]),c.story].slice(-300)
+  s.seen.push(c.story)
+}
+const metals={Brąz:'#ec9960',Srebro:'#ccdef6',Złoto:'#ffd343',Platyna:'#64f2db',Legenda:'#d29bff'}
+function medal(level,title=''){
+ const shape=/Siła/.test(title)?'M12 30h5v12h-5zM19 26h4v20h-4zM23 34h6v4h-6zM29 26h4v20h-4zM35 30h5v12h-5z':
+ /Wolne/.test(title)?'M12 44V26h28v18h-3V29H15v15zM17 46q7-17 17-13l-2-3 5 5-7 2 3-3Q21 36 17 46':
+ /Szybkość/.test(title)?'M28 21 15 38h9l-3 13 16-20h-10z':
+ /Technika/.test(title)?'M26 22 39 32 34 47H18L13 32ZM26 29 20 34 22 41H30L32 34Z':
+ /Wizja|Asysty/.test(title)?'M10 36Q26 15 42 36Q26 57 10 36M20 36a6 6 0 1 0 12 0a6 6 0 1 0-12 0':
+ /Morale|Wierność|Kibice/.test(title)?'M26 48 14 35Q10 22 26 29Q42 22 38 35Z':
+ /Gole|Hat-trick/.test(title)?'M26 22a14 14 0 1 0 .1 0M26 26a10 10 0 1 0 .1 0M26 31a5 5 0 1 0 .1 0':
+ 'm26 21 4 10 11 1-8 7 2 10-9-6-9 6 2-10-8-7 11-1z'
+ return '<svg class="medal" viewBox="0 0 52 60" aria-hidden="true"><path fill="#336aad" d="M5 2h13l13 22H18z"/><path fill="#77baff" d="M34 2h13L34 24H21z"/><path fill="currentColor" d="M26 13 44 20 50 38 40 55 26 59 12 55 2 38 8 20Z"/><circle cx="26" cy="36" r="19" fill="#121d35" stroke="#fff9"/><path fill="currentColor" fill-rule="evenodd" d="'+shape+'" /><path fill="#fff5" d="M8 20 26 13 44 20 26 17Z"/></svg>'
+}
+export function achievement(b){
+ return '<div class="milestone '+(b.won?'earned':'')+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
+   '<div><small>'+b.level+'</small><strong>'+b.title.split(' · ')[0]+'</strong><meter min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
+   '<b>'+(b.won?'✓ '+b.goal:b.value+' / '+b.goal)+'</b></div>'
+}
+export function trophiesPanel(c){
+ const all=badges(c)
+ return '<div class="trophyCase"><div class="row">Zdobyte medale <b>'+all.filter(b=>b.won).length+' / '+all.length+'</b></div>'+
+ Object.entries(metals).map(([level,color],i)=>{
+   const items=all.filter(b=>b.level===level).sort((a,b)=>a.won-b.won||b.value/b.goal-a.value/a.goal)
+   const n=items.filter(b=>b.won).length
+   return '<details style="--metal:'+color+'" '+(i===0&&n===0?'open':'')+'><summary>'+medal(level)+'<strong>'+level+'</strong><b>'+n+' / '+items.length+'</b></summary>'+items.map(achievement).join('')+'</details>'
+ }).join('')+'</div>'
+}
+
+export function nearest(c){
+ const seen=new Set()
+ return badges(c).filter(b=>!b.won&&b.value>0)
+ .sort((a,b)=>b.value/b.goal-a.value/a.goal)
+ .filter(b=>{
+  const name=b.title.split(' · ')[0]
+  if(seen.has(name))return false
+  seen.add(name);return true
+ }).slice(0,3)
+}
+export function pinMedal(c,index){
+ const b=badges(c)[index]
+ if(!b?.won)return false
+ const ids=c.pinned20??=[]
+ if(ids.includes(b.id))ids.splice(ids.indexOf(b.id),1)
+ else if(ids.length<5)ids.push(b.id)
+ else return false
+ return true
+}
+export function showcase(c,open=false){
+ const list=badges(c),pinned=c.pinned20||[]
+ const medals=pinned.map(id=>list.find(b=>b.id===id&&b.won)).filter(Boolean)
+ return '<div class="traits20 display20"><small>GABLOTA　/　'+medals.length+' Z 5</small>'+
+ '<div class="rack20">'+Array.from({length:5},(_,i)=>medals[i]?'<span style="color:'+metals[medals[i].level]+'">'+medal(medals[i].level,medals[i].title)+'</span>':'<span>☆</span>').join('')+'</div>'+
+ medals.map(b=>'<div class="row"><span>'+b.title+'</span><b>'+b.level+'</b></div>').join('')+
+ '<details '+(open?'open':'')+'><summary>Wybierz medale</summary>'+
+ list.map((b,i)=>!b.won?'':'<button aria-pressed="'+pinned.includes(b.id)+'" data-id="pinMedal'+i+'" '+(!pinned.includes(b.id)&&medals.length>=5?'disabled':'')+'>'+b.title+' · '+b.level+'<b>'+(pinned.includes(b.id)?'−':'+')+'</b></button>').join('')+
+ '</details></div>'
+}

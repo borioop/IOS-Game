@@ -1,3 +1,8 @@
+import {sceneLight,turf,precipitation} from './weather.mjs'
+import {bank} from './sounds.mjs'
+import {approved} from './approved.mjs'
+import {stadiumMix,recordings,impacts,impactKey} from './stadiumAudio.mjs'
+import {POST,BAR,rearPoint,roofPoint} from './physics.mjs'
 import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {createFx,spawn,stepFx,drawGround,drawAir,frameWobble} from './fx.mjs'
@@ -17,10 +22,10 @@ function gradient(c, y, h, ...colors) {
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
   return g
 }
-function stand(w,h,edge) {
-  if(cached?.key === [w,h,edge].join()) return cached
+function stand(w,h,edge,venue,academy) {
+  if(cached?.key === [w,h,edge,venue,academy].join()) return cached
   const layer = document.createElement('canvas')
-  layer.key = [w,h,edge].join()
+  layer.key = [w,h,edge,venue,academy].join()
   layer.width = w*2
   layer.height = h*2
   const c = layer.getContext('2d')
@@ -68,6 +73,60 @@ function stand(w,h,edge) {
     c.fillStyle=i%2?'#ebffbb0e':'#041e2a13'
     c.fillRect(random()*w,edge+random()*(h-edge),1.6,.9)
   }
+  if(venue&&venue!=='stadium'){
+    const village=venue==='village',training=venue==='training'
+    const sky=training?['#44bde7','#ffe597']:village?['#87a8bd','#f2dbc3']:['#443076','#ff805c']
+    c.fillStyle=gradient(c,0,edge,...sky)
+    c.fillRect(0,0,w,edge)
+    for(let i=0;i<80;i++){
+      const x=random()*w,y=edge*(.38+random()*.24)
+      c.fillStyle=training?'#23535b':village?'#394d37':'#322951'
+      if(village||training){
+        c.beginPath();c.arc(x,y+15,7+random()*17,0,tau);c.fill()
+        c.fillRect(x-3,y+10,6,edge-y)
+      }else{
+        c.fillRect(x,y,24,edge-y)
+        c.fillStyle='#ffba6990'
+        for(let j=0;j<4;j++)c.fillRect(x+4,y+j*7+3,4,3)
+      }
+    }
+    const rail=edge*.72
+    c.fillStyle=training?'#175749':village?'#607135':'#1f2749'
+    c.fillRect(0,rail,w,edge-rail)
+    if(!training){
+      const rows=village?1:5
+      for(let j=0;j<rows;j++)for(let x=0;x<w;x+=5){
+        if(village&&random()<.63)continue
+        const y=rail+3-j*5+random()*3
+        c.fillStyle=['#282f49','#fe833d','#e3e5e5','#2a69a6'][Math.floor(random()*4)]
+        c.fillRect(x,y,4,9);c.fillStyle='#f6b785';c.fillRect(x+.6,y-3,3,3)
+      }
+    }
+    c.fillStyle='#0c2436'
+    for(let x=1;x<w;x+=30)c.fillRect(x,rail-12,2,edge-rail+10)
+    for(let j=0;j<4;j++)c.fillRect(0,rail-6+j*5,w,1)
+    c.fillStyle='#0b1837';c.fillRect(0,edge-16,w,16)
+    c.font='13px B, sans-serif'
+    for(let x=w/2-330;x<w+90;x+=110){
+      c.fillStyle=training?'#dcff40':'#ffb25d'
+      c.fillText(training?academy:village?'ONE TOUCH':'ONE TOUCH',x,edge-3)
+    }
+    if(village){
+      c.fillStyle=gradient(c,edge,h,'#638446','#4d7837','#366339')
+      c.fillRect(0,edge,w,h)
+      for(let k=0;k<w*h/2400;k++){
+        const x=random()*w,y=edge+random()*(h-edge),r=3+random()*20
+        for(let i=0;i<46;i++){
+          c.fillStyle=i%3?'#af865133':'#412c181f'
+          c.fillRect(x+(random()-.5)*r*1.6,y+(random()-.5)*r*.64,2+random()*4,1+random()*2)
+        }
+      }
+      for(let i=0;i<w*h/15;i++){
+        c.fillStyle=i%2?'#f5f2a620':'#16271028'
+        c.fillRect(random()*w,edge+random()*h,1.2,2)
+      }
+    }
+  }
   cached=layer
   return layer
 }
@@ -90,19 +149,37 @@ function follow(target,dt){
   return cam
 }
 
+// Frame a finish around both posts and the ball. Leave passing lanes open
+// when a forward runner is inside the original attacking view.
+export function shotFrame(state,w,span){
+  const b=state.ball
+  if(state.passOnly||state.restart==='corner'||state.phase==='run'||state.kind==='pass'||state.kind==='incoming')return {gain:1,depth:22}
+  const distance=Math.hypot(b.x,b.y)
+  const near=clamp((29-distance)/21,0,1)
+  const targets=state.shotOnly||state.penalty?[]:(state.mates||[]).filter(p=>
+    p!==state.hero&&!p.gk&&p.y<=b.y+3&&Math.abs(p.x-b.x)<15&&Math.abs(p.x)<14)
+  const solo=targets.length?0:1
+  const factor=clamp((33-distance)/10,0,1)*clamp((15-Math.abs(b.x))/8,0,1)
+  const gain=1+factor*(.12+.32*near+solo*(.38+.53*near))
+  const reach=Math.max(0,...targets.filter(p=>!p.extra).map(p=>Math.abs(p.x-b.x*.15)/(1-.012*clamp(p.y,0,30))))
+  const fit=Math.min(w/(10+Math.abs(b.x)),span/8,(w/2-18)/Math.max(1,reach))
+  const base=clamp(Math.min(w/31,span/14),8,42)
+  return {gain:Math.min(gain,Math.max(1,fit/base)),depth:22-factor*near*(4+solo*6)}
+}
+
 export function render(c,w,h,state,overlay) {
   const {hero,ball:b,players,time=0}=state
   const now=performance.now()
   const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000))
   lastFrame=now
   if(effectsOwner!==state){effects=createFx();effectsOwner=state}
-  if(state.fx?.length)for(const e of state.fx.splice(0))spawn(effects,e)
+  if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(effects,e);impactSound(e,state.weather)}
   stepFx(effects,dt)
   if(camOwner!==state){cam=null;camOwner=state}
   const edge=Math.round(clamp(h*.17,76,176))
   const top=edge+clamp(h*.072,30,78)+Math.min(50,w*.032)
   const span=Math.max(96,h-top-(h<520?85:132))
-  const duel=state.phase==='run'||(state.phase==='end'&&!!state.duelPlayers&&!state.beat)
+  const duel=state.practice===0||state.phase==='run'||(state.phase==='end'&&!!state.duelPlayers&&!state.beat)
   const duelZoom=Math.min(w/11,h/16)
 
   // Camera targets. Everything below projects through the eased values.
@@ -114,9 +191,14 @@ export function render(c,w,h,state,overlay) {
   // Passing stages: a high, flatter broadcast view (weaker perspective) so most
   // of the pitch and both teams fit, with the centre circle reading as a circle.
   const pass=!!state.passOnly
-  const tiltTarget=pass?.006:.012
-  let offsetTarget=clamp(b.y-25,0,80),depthTarget=clamp(Math.max(hero.y,b.y)-offsetTarget+2,22,32)+clamp((offsetTarget-55)/14,0,1)*11
-  const zoomTarget=pass?clamp(w/42,6.5,30):clamp(Math.min(w/31,span/14),8,42)
+  const frame=shotFrame(state,w,span)
+  // The flag and far post share a nearly orthographic camera. Match the
+  // pitch's two scales instead of projecting 22 m across a whole tall phone.
+  const corner=state.restart==='corner'||state.fromCorner
+  const wing=corner?clamp((Math.abs(b.x)-6)/23,0,1):0
+  const tiltTarget=pass?.006:.012-.009*wing
+  let offsetTarget=clamp(b.y-25,0,80),depthTarget=clamp(Math.max(hero.y,b.y)-offsetTarget+2,frame.depth,32)+clamp((offsetTarget-55)/14,0,1)*11
+  const zoomTarget=pass?clamp(w/42,6.5,30):clamp(Math.min(w/31,span/14),8,42)*frame.gain
   if(pass){
     const ratio=.8,ahead=span*.66/(ratio*zoomTarget)
     offsetTarget=clamp(b.y-ahead,0,80)
@@ -125,6 +207,10 @@ export function render(c,w,h,state,overlay) {
   }
   // Near a corner flag (either side) the camera widens towards the goal.
   // Signed: negative on the left, positive on the right.
+  if(wing){
+    const framed=span/(Math.min(w/49,span/14)*.92+span*tiltTarget)
+    depthTarget+=(framed-depthTarget)*wing
+  }
   const wideTarget=pass?0:Math.sign(b.x)*clamp((Math.abs(b.x)-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
   const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=follow({
     offset:offsetTarget,depth:depthTarget,zoom:zoomTarget,look:clamp(b.x,-26,26),wide:wideTarget,focus:focusTarget,tilt:tiltTarget},dt)
@@ -132,7 +218,7 @@ export function render(c,w,h,state,overlay) {
   const spread=Math.abs(wide)
   const zoom=(1-spread)*baseZoom+spread*Math.min(w/49,span/14)
   const safe=(w*.5-18)/(magnify(b.y)*zoom)
-  const pan=14*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
+  const pan=(14-wing)*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
@@ -164,13 +250,28 @@ export function render(c,w,h,state,overlay) {
     c.save()
     c.translate(x,y)
     c.scale(s,s)
+    if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)){
+      oval(0,0,.76,.35,'#081530bb',.19)
+      oval(0,0,.76,.35,'#cbff64',.10)
+    }
     if(p===hero){
       oval(0,0,.81,.38,'#5fffd02e')
       oval(0,0,.8,.39,'#071f35cc',.18)
       oval(0,0,.8,.39,'#5affc4',.107)
     }
     c.save()
-    c.transform(1,-.04,-.61,-.3,0,0)
+    if(['rain','storm','wet'].includes(state.weather?.sky)){
+      c.save();c.scale(1,-.66);c.globalAlpha=.18
+      oval(0,-1.7,.24,.25,'#cadeff')
+      oval(0,-.96,.32,.49,p.team==='home'?'#b3edff':'#fa5f5f')
+      c.restore()
+    }
+    const evening=state.weather?.hour==='Zachód'
+    if(state.weather?.hour==='Noc'){
+      oval(-.63,.32,.72,.15,'#03132c4d')
+      oval(.63,.32,.72,.15,'#03132c4d')
+    }
+    c.transform(1,-.04,evening?1.14:-.61,evening?-.55:-.3,0,0)
     oval(0,-.96,.29,.69,'#04233452')
     oval(0,-1.8,.21,.23,'#04233452')
     c.restore()
@@ -189,7 +290,10 @@ export function render(c,w,h,state,overlay) {
 
   function goalie(p,holding){
     const scale=scaleAt(p.y)
-    const parts=pose(p)
+    const age=state.elapsed||0
+    const reach=b.inNet&&!holding?Math.sin(Math.PI*clamp(age/.48,0,1)):0
+    const look=b.inNet?clamp(age/.32,0,1):0
+    const parts=pose(p,{reach,look,side:Math.sign(b.x-p.x),lift:clamp(b.z-1,-1,1)})
     const draw=({from,to,r,color})=>{
       const a=project(from[0],p.y,from[1]),d=project(to[0],p.y,to[1])
       const radius=r*scale
@@ -199,7 +303,7 @@ export function render(c,w,h,state,overlay) {
     for(const part of parts)if(!part.glove)draw(part)
     // A caught ball sits between the chest and the gloves.
     // Drawn a little smaller so the body and arms stay readable around it.
-    if(holding)football(.74)
+    if(holding)football()
     for(const part of parts)if(part.glove){
       const [x,y]=project(part.from[0],p.y,part.from[1])
       oval(x,y,part.r*scale,part.r*scale,'#082742',.75)
@@ -255,10 +359,10 @@ export function render(c,w,h,state,overlay) {
     if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
     const home=p.team==='home', gk=!!p.gk
     const active=p===hero
-    const shirt=gk?'#5be38c':home?'#f7ffff':'#ff5749'
-    const trim=gk?'#1d8a4f':home?'#a0c9d4':'#b42a32'
+    const shirt=gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749'
+    const trim=gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32'
     const pants=gk?'#173b2c':home?'#102743':'#7b2037'
-    const skin=['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
+    const skin=(active&&state.appearance?.skin)||['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
     const m=pace(p),speed=Math.hypot(m.vx,m.vy)
@@ -268,8 +372,14 @@ export function render(c,w,h,state,overlay) {
     // One swing per kick, timed from the kick itself: the flight clock
     // restarts on a goal and would replay it.
     const since=time-(state.kickTime??-9)
-    const kicking=p===state.kicker && since<.26 && state.phase!=='aim' && ['shot','pass','dribble','volley'].includes(state.kickKind)
-    const swing=kicking ? Math.sin(Math.PI*clamp(since/.26,0,1)) : 0
+    const duration=({drive:.31,curl:.36,loft:.29})[state.strike]||.26
+    const kicking=p===state.kicker && since<duration && state.phase!=='aim' && ['shot','pass','dribble','volley'].includes(state.kickKind)
+    const curl=kicking&&state.strike==='curl',drive=kicking&&state.strike==='drive',loft=kicking&&state.strike==='loft'
+    const progress=clamp(since/duration,0,1)
+    const swing=kicking?Math.sin(Math.PI*(1-(1-progress)**1.65)):0
+    const sweep=curl?Math.sin(Math.PI*progress)*Math.sign(state.strikeSpin):0
+    const outside=curl&&state.strikeSpin*(state.leftFoot?-1:1)>0
+    const weight=kicking?Math.sin(progress*Math.PI)**2:0
     const volley=kicking&&state.kickKind==='volley'
     const slide=p.slide||0
     const scorer=state.phase==='end'&&state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
@@ -284,12 +394,13 @@ export function render(c,w,h,state,overlay) {
     c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075-hop+slide*.32)
     const side=Math.sign(p.vx||1)
     // Facing: cosine 1 shows the back, -1 the front, the sine turns him side-on.
-    const yaw=facing(p,m)
+    const yaw=facing(p,m)+sweep*.52
     const fc=Math.cos(yaw),fs=Math.sin(yaw),ac=Math.abs(fc),as=Math.abs(fs)
     // He strikes with the leg on the side he faces, so the swing never
     // crosses behind the standing leg, and leans back away from the strike.
-    const striker=fs<-.05?-1:1
-    c.rotate(slide*-1.15*side-striker*(volley?.42:.16)*swing+running*clamp(m.vx*.021,-.17,.17))
+    const striker=kicking&&active&&ac>.75?(state.leftFoot?-1:1):fs<-.05?-1:1
+    c.translate(-striker*weight*(outside?.19:.115),weight*(.08-.15*progress))
+    c.rotate(slide*-1.15*side-striker*(volley?.42:loft?.29:drive?-.09:.16)*swing+.19*sweep+running*clamp(m.vx*.021,-.17,.17))
     const segment=(a,b,color,width)=>path([a,b],color,width)
     const dark='#102036'
     const W=.42+.58*ac
@@ -321,6 +432,9 @@ export function render(c,w,h,state,overlay) {
       let target=null
       if(leg===striker&&swing)target=volley?[.25*lat+swing*(leg*.55*ac+.7*fs),-.05-.72*swing]
         :[foot[0]+swing*(leg*.2*ac+.6*fs),foot[1]-swing*(.38+.17*fc)]
+      if(leg===striker&&curl)target=[.25*lat+.38*fs*swing+(outside?.46:-.45)*sweep,-.05-(outside?.35:.46)*swing]
+      if(leg===striker&&drive)target=[.25*lat+swing*(leg*.15+.75*fs),-.05-.64*swing]
+      if(leg===striker&&loft)target=[.25*lat+.36*fs*swing,-.05-.69*swing]
       if(slide&&leg===side)target=[leg*(.25+.62*slide),-.05-.12*slide]
       if(target)[knee,foot]=reach(hip,target,leg)
       segment(knee,foot,dark,.2)
@@ -343,7 +457,7 @@ export function render(c,w,h,state,overlay) {
         // Balance while striking: arms open a little (wide for a volley).
         const open=Math.max(W,.7),t=Math.min(1,swing*1.5)
         elbow=blend(elbow,volley?[side*.5*open,shoulder+.05]:[elbow[0]+side*.08,elbow[1]-.07],t)
-        hand=blend(hand,volley?[side*.8*open,shoulder-.12]:[hand[0]+side*.19,hand[1]-.2],t)
+        hand=blend(hand,volley?[side*.8*open,shoulder-.12]:[hand[0]+side*(curl?.43:drive?.32:.19),hand[1]-(curl?.38:.2)],t)
       }
       if(cheer){elbow=[side*.38*W,shoulder-.32];hand=[side*.46*W+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
@@ -358,10 +472,17 @@ export function render(c,w,h,state,overlay) {
     if(!profile)arm(near)
     path([[-.31*W,shoulder],[-.14*W,shoulder-.1],[.14*W,shoulder-.1],[.31*W,shoulder],[.24*W,-.72],[-.245*W,-.72]],trim)
     path([[-.31*W,shoulder],[-.12*W,shoulder-.1],[.17*W,shoulder-.1],[.24*W,shoulder],[.17*W,-.8],[-.23*W,-.76]],shirt)
-    const accent=home?'#21d4a0':'#fff'
+    if(state.kit&&!gk){
+      const style=state.kit.styles[home?0:1]
+      if(style===0)for(const x of [-.14,.11])path([[x*W,shoulder],[(x+.06)*W,shoulder],[(x+.06)*W,-.81],[x*W,-.81]],trim)
+      if(style===1)path([[-.24*W,shoulder+.15],[.21*W,shoulder+.15],[.19*W,shoulder+.28],[-.24*W,shoulder+.28]],trim)
+      if(style===2)path([[-.23*W,-.95],[.22*W,shoulder],[.22*W,shoulder+.14],[-.23*W,-.81]],trim)
+      if(style===3)path([[0,shoulder-.1],[.21*W,shoulder],[.17*W,-.8],[0,-.8]],trim)
+    }
+    const accent=state.kit?trim:home?'#21d4a0':'#fff'
     if(fc>.3)path([[-.25*W,shoulder-.025],[-.13*W,shoulder-.087],[.13*W,shoulder-.087],[.23*W,shoulder-.03]],accent,.043)
     else if(fc<-.3)path([[-.12*W,shoulder-.09],[0,shoulder+.05],[.12*W,shoulder-.09]],accent,.04)
-    c.fillStyle=home?dark:'#fff'
+    c.fillStyle=parseInt(shirt.slice(1,3),16)*.3+parseInt(shirt.slice(3,5),16)*.6+parseInt(shirt.slice(5),16)*.1>155?dark:'#fff'
     c.textAlign='center'
     if(fc>.3||fc<-.35){
       // A big number on the back, a small one on the chest.
@@ -376,7 +497,7 @@ export function render(c,w,h,state,overlay) {
     // The head is a ball: hair covers the half turned away from the camera,
     // the face shows on the half turned towards it.
     const turn=fs*.03,hy=shoulder-.25
-    const hair=p.number%5===0?'#87421d':'#1f1923'
+    const hair=(active&&state.appearance?.hair)||(p.number%5===0?'#87421d':'#1f1923')
     oval(turn,hy,.214,.241,skin)
     c.save()
     c.beginPath();c.ellipse(turn,hy,.214,.241,0,0,tau);c.clip()
@@ -402,17 +523,25 @@ export function render(c,w,h,state,overlay) {
     c.restore()
   }
 
-  function football(size=1){
+  function football(){
     if(state.gone)return
-    const [x,y]=project(b.x,b.y,b.z)
-    const radius=(duel?duelZoom*.29:clamp(zoom*magnify(b.y)*.216,4.1,13))*size
+    let [x,y]=project(b.x,b.y,b.z)
+    const scale=zoom*magnify(b.y)
+    const radius=duel?duelZoom*.29:clamp(scale*.216,4.1,13)
     c.save()
+    if(b.inNet){
+      // The visible ball is larger than its physical radius on small screens.
+      const side=Math.sign(b.x)||1
+      const [edge]=project(...sidePoint(side,b.y,b.z))
+      x=side*Math.min(side*x,side*edge-radius-1)
+    }
     c.translate(x,y)
-    c.rotate((b.x+b.y)*3)
+    c.rotate(b.turn??(b.x+b.y)*3)
     const light=c.createRadialGradient(-radius*.34,-radius*.38,radius*.14,0,0,radius)
-    light.addColorStop(0,'#fff')
-    light.addColorStop(.58,'#fcfff9')
-    light.addColorStop(1,'#99aec1')
+    const winter=state.weather?.sky==='snow'
+    light.addColorStop(0,winter?'#fff375':'#fff')
+    light.addColorStop(.58,winter?'#ff9023':'#fcfff9')
+    light.addColorStop(1,winter?'#d43410':'#99aec1')
     oval(0,0,radius,radius,'#091d30',2)
     oval(0,0,radius,radius,light)
     for(let i=0;i<5;i++){
@@ -454,22 +583,27 @@ export function render(c,w,h,state,overlay) {
 
   c.save()
   c.lineCap=c.lineJoin='round'
-  if(effects.shake>.05){
+  if(effects.shake>.05&&!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
     c.translate(Math.sin(now*.09)*effects.shake,Math.cos(now*.11)*effects.shake*.6)
   }
   if(duel){
     drawDuel()
     c.restore()
+    precipitation(c,w,h,state.weather)
     return project
   }
   if(focus>.001){
-    const scale=1+focus*Math.min(1.6,w*.34/(zoom*4.5)-1)
+    const scale=1+focus*clamp(w*.34/(zoom*4.5)-1,0,1.6)
     c.translate(w/2,h*.47*focus+top*(1-focus))
     c.scale(scale,scale)
     c.translate(-w/2,-top)
   }
   const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge)
+  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA')
+  // Continue the horizon beyond the transformed layer, including camera shake.
+  c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
+  c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
+  c.drawImage(stadium,w*2-1,0,1,h*2,w,0,w,h)
   if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
   else c.drawImage(stadium,0,0,w,h)
   c.fillStyle='#0b624e'
@@ -481,7 +615,16 @@ export function render(c,w,h,state,overlay) {
   }
   c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
   c.fillRect(0,edge-scroll,w,top-edge)
-  const chalk='#eeffefc9',lw=clamp(zoom*.095,1.3,3)
+  sceneLight(c,w,h,state.weather)
+  turf(c,w,h,state.weather,edge-scroll,project)
+  // Keep the luminous fascia legible even when the stand is in mist.
+  const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
+  if(edge-scroll>=fascia){
+    c.globalAlpha=.88
+    c.drawImage(stadium,0,(edge-fascia)*2,w*2,fascia*2,0,(edge-fascia-scroll)*h/(h-scroll),w,fascia*h/(h-scroll))
+    c.globalAlpha=1
+  }
+  const chalk=state.weather?.sky==='snow'?'#305870bf':'#eeffefc9',lw=clamp(zoom*.095,1.3,3)
   pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
   if(offset>0){
     pitch([[-34,52.5],[34,52.5]],chalk,lw)
@@ -510,37 +653,58 @@ export function render(c,w,h,state,overlay) {
     pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
   }
   // Recessed net flexes only near the ball, behind the line.
-  function net(x,z){
-    const n=b.netImpact
-    if(!n)return [x,-1.7,z]
-    const d=Math.hypot(n.x-x,n.z-z)
-    const t=n.age-d*.052
-    const wave=t<0?0:Math.sin(22*t)*Math.exp(-5*t-.84*d)
-    const push=(n.depth*Math.exp(-d*d)+n.force*wave)*Math.min(1,(3.66-Math.abs(x))*2)
-    return [x,-1.7-push,z]
-  }
+  const net=(x,z)=>rearPoint(b,x,z)
   // Back of the far goal: floor, rear mesh and side nets are behind everything.
   pitch([[-3.66,0],[-3.66,-1.7],[3.66,-1.7],[3.66,0]],'#00223788')
   for(let i=0;i<=30;i++){
     const x=-3.66+i*.244
-    pitch([...Array.from({length:11},(_,n)=>net(x,n*.244)),[x,-1.7,2.44]],'#dbffff91',.7)
+    pitch([...Array.from({length:11},(_,n)=>net(x,n*.244))],'#dbffff91',.7)
   }
   for(let j=0;j<=10;j++){
     const z=.244*j
-    pitch([[-3.66,0,z],[-3.66,-1.7,z],...Array.from({length:31},(_,n)=>net(-3.66+n*.244,z)),[3.66,-1.7,z],[3.66,0,z]],'#dbffff91',.7)
+    pitch(Array.from({length:31},(_,n)=>net(-3.66+n*.244,z)),'#dbffff91',.7)
   }
-  for(let i=1;i<7;i++){
-    const y=-1.7*i/7
-    for(const side of [-3.66,3.66]) pitch([[side,y],[side,y,2.44]],'#dbffff91',.7)
+  function sidePoint(side,y,z){
+    const n=b.sideImpact
+    if(!n||n.side!==side||n.age>.95)return [side*3.66,y,z]
+    const d=Math.hypot(n.y-y,n.z-z)
+    const t=Math.max(0,n.age-d*.045)
+    const anchor=clamp(-y*5,0,1)*clamp((1.7+y)*5,0,1)*clamp((2.44-z)*4,0,1)
+    const wave=Math.sin(t*23)*Math.exp(-5*t-1.6*d)
+    const push=(.3+.85*n.power)*anchor*wave*(n.inside?1:-1)
+    return [side*(3.66+push),y,z]
   }
+  function sideMesh(side){
+    const active=b.sideImpact?.side===side&&b.sideImpact.age<.45
+    const color=active?'#eaffffd0':'#dbffff81'
+    for(let i=0;i<=10;i++)pitch(Array.from({length:12},(_,j)=>sidePoint(side,-1.7*j/11,i*.244)),color,.72)
+    for(let i=1;i<11;i++)pitch(Array.from({length:11},(_,j)=>sidePoint(side,-1.7*i/11,j*.244)),color,.72)
+  }
+  for(const side of [-1,1])if(!b.inNet||side!==b.sideImpact?.side)sideMesh(side)
   for(const flag of [-1,1]){
     pitch([[flag*34,0],[flag*34,0,1.9]],chalk,2)
-    pitch([[flag*34,0,1.9],[flag*32.65,0,1.57],[flag*34,0,1.25]],'#ff5148')
+    const breeze=state.weather?.wind||0
+    const tip=breeze?Math.sign(breeze)*(.65+.065*Math.abs(breeze)):-flag*1.35
+    pitch([[flag*34,0,1.9],[flag*34+tip,0,1.57+Math.sin(now*.009* (1+Math.abs(breeze)*.1))*.13],[flag*34,0,1.25]],'#ff5148')
   }
 
   // Ground layer.
   const visible=players.filter(p=>p.y>offset-40&&p.y<offset+62)
   for(const p of visible)groundMark(p)
+  if(state.weather&&b.z<.35&&!state.gone){
+    const wet=['storm','wet','rain'].includes(state.weather.sky)
+    const snow=state.weather.sky==='snow'
+    if(wet||snow){
+      const speed=Math.hypot(b.vx,b.vy)
+      const [x,y]=project(b.x,b.y)
+      if(wet)oval(x,y+zoom*.27,zoom*.2,zoom*.07,'#e1faff75')
+      if(speed>3)for(let i=0;i<18;i++){
+        const f=(i*.613+now*.004)%1
+        const [px,py]=project(b.x-b.vx*f*.06+Math.sin(i)*f*.47,b.y-b.vy*f*.06,f*(1-f)*(i%4)*.36)
+        oval(px,py,1.6-f,1.7-f,snow?'#ffffffcc':'#bdeaff99')
+      }
+    }
+  }
   ballShadow()
   drawGround(effects,c,project)
 
@@ -562,20 +726,30 @@ export function render(c,w,h,state,overlay) {
     c.fillRect(-w,-h,w*3,h*3)
   }
   c.restore()
+  precipitation(c,w,h,state.weather)
 
   function farFrame(){
+    if(b.inNet&&b.sideImpact)sideMesh(b.sideImpact.side)
     const wobble=frameWobble(effects)
-    // Roof mesh sits above a ball resting in the net.
-    for(let i=0;i<=30;i++){
-      const x=-3.66+i*.244
-      pitch([[x,0,2.44],net(x,2.44)],'#e5fffe63',.55)
+    const pulse=b.roofImpact?.age<.34
+    const roofColor=pulse?'#efffffac':'#e5fffe63'
+    const moving=b.roofImpact?.age<1||b.netImpact?.age<1.1
+    const grid=moving&&Array.from({length:31},(_,i)=>Array.from({length:9},(_,j)=>roofPoint(b,-3.66+i*.244,j/8)))
+    if(moving){
+      for(const strand of grid)pitch(strand,roofColor,.62)
+      for(let i=1;i<8;i++)pitch(grid.map(strand=>strand[i]),roofColor,.62)
+    }else{
+      for(let i=0;i<=30;i++){
+        const x=-3.66+i*.244
+        pitch([[x,0,2.44],[x,-1.7,2.44]],roofColor,.62)
+      }
+      for(let i=1;i<8;i++)pitch([[-3.66,-1.7*i/8,2.44],[3.66,-1.7*i/8,2.44]],roofColor,.62)
     }
-    for(let i=1;i<=7;i++)pitch([[-3.66,-1.7*i/7,2.44],[3.66,-1.7*i/7,2.44]],'#efffff70',.55)
     c.save()
     c.translate(wobble,0)
-    const frame=[[-3.66,0],[-3.66,0,2.44],[3.66,0,2.44],[3.66,0]]
-    pitch(frame,'#174457',lw*2.7)
-    pitch(frame,'#fff',lw*1.8)
+    const frame=[[-POST,0],[-POST,0,BAR],[POST,0,BAR],[POST,0]]
+    pitch(frame,'#174457',zoom*.12+1)
+    pitch(frame,'#fff',zoom*.12)
     c.restore()
   }
   function ownGoal(){
@@ -597,6 +771,8 @@ export function render(c,w,h,state,overlay) {
       c.fillRect(0,h*i/10,w,h/10)
     }
     for(const x of [-ARENA.x-.1,ARENA.x+.1])pitch([[x,ARENA.top-2],[x,ARENA.bottom+3]],'#c5ffe498',2)
+    sceneLight(c,w,h,state.weather)
+    turf(c,w,h,state.weather,0,project,true)
     const field=state.duelPlayers || [hero,state.defenders[0]]
     const defending=!!state.defending
     // The line to cross (attack) or to protect (defence).
@@ -606,6 +782,7 @@ export function render(c,w,h,state,overlay) {
     c.save()
     c.shadowBlur=12
     c.shadowColor=defending?'#ff7b65':'#6dffc8'
+    if(state.weather?.sky==='snow')path([[lx0,ly],[lx1,ly]],'#173457',7)
     c.setLineDash([12,9])
     c.lineDashOffset=-time*30
     path([[lx0,ly],[lx1,ly]],defending?'#ffb4a3':'#a8ffda',4)
@@ -613,21 +790,13 @@ export function render(c,w,h,state,overlay) {
     c.restore()
     c.fillStyle=defending?'#ff8a7444':'#6dffc833'
     c.fillRect(lx0,defending?ly:ly-h*.05,lx1-lx0,h*.05)
-    c.globalAlpha=pulse
-    c.fillStyle=defending?'#ffd2c7':'#d9fff0'
+    c.globalAlpha=.85+.15*pulse
+    c.fillStyle=state.weather?.sky==='snow'?'#102b4d':defending?'#ffd2c7':'#d9fff0'
     c.font='800 '+Math.min(13,w*.034)+'px system-ui'
     c.textAlign='center'
     c.fillText(defending?'NIE PRZEPUŚĆ ZA LINIĘ':'PRZEJDŹ ZA LINIĘ',w/2,defending?ly+h*.033:ly-h*.018)
     c.globalAlpha=1
-    const mode=defending?'2 na 1':'1 na 1'
-    const textX=w>h*1.6?w*.18:w/2, textY=w>h*1.6?h*.46:h*.12
-    c.fillStyle='#f6ffff'
-    c.textAlign='center'
-    c.font='900 '+Math.min(24,w*.058,h*.05)+'px system-ui'
-    c.fillText((defending?'OBRONA   /   ':'DRYBLING   /   ')+mode,textX,textY)
     if(!state.playing&&state.phase==='run'){
-      c.font='600 '+Math.min(15,w*.039,h*.035)+'px system-ui'
-      c.fillText('Prowadź palcem w dowolną stronę',textX,textY+h*.045)
       const [x,y]=project(hero.x,hero.y)
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
         const len=duelZoom*1.7
@@ -646,6 +815,12 @@ export function render(c,w,h,state,overlay) {
       path([project(from.x,from.y),project(to.x,to.y)],'#f5ffe7a8',2)
       c.setLineDash([])
     }
+    if(state.venue==='training'){
+      for(const x of [lx0+9,lx1-9]){
+        path([[x-8,ly+4],[x,ly-19],[x+8,ly+4]],'#ff662d')
+        c.fillStyle='white';c.fillRect(x-4,ly-6,8,3)
+      }
+    }
     for(const p of field)groundMark(p)
     ballShadow()
     drawGround(effects,c,project)
@@ -659,7 +834,7 @@ export function render(c,w,h,state,overlay) {
   if(state.phase==='end' && state.finish){
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
-    const accent=good?'#69ffca':'#ff967c'
+    const accent=good?'#dcff40':'#ff6638'
     const size=Math.min(w*.8,h*.74,490)
     c.save()
     c.translate(w*.5,h*.49)
@@ -681,14 +856,101 @@ export function render(c,w,h,state,overlay) {
     c.textAlign='center'
     c.fillStyle=accent
     c.font='900 16px system-ui'
-    c.fillText(state.minute+'′    /    ONE TOUCH',0,-49)
+    c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+'′    /    ONE TOUCH',0,-49)
     c.fillStyle='#fff'
-    c.font='italic 1000 85px system-ui'
+    c.font='86px B, system-ui'
     c.fillText(title,-4,25,345)
     c.fillStyle=accent
     c.font='900 25px system-ui'
-    c.fillText(state.score.join('   –   '),0,58)
+    c.fillText(state.practice!=null?'TRENING':state.score.join('   –   '),0,58)
     c.restore()
   }
   return project
+}
+
+// Fixed offline bank. Allocate decoded PCM only for the current match.
+let audio,master
+const buffers=new Map(),sequence={},lastHit={}
+if(typeof window!=='undefined'){
+ document.addEventListener('visibilitychange',()=>{
+   if(!audio)return
+   if(document.hidden)audio.suspend().catch(()=>{})
+   else if(!window.otCareer?.muted)audio.resume().catch(()=>{})
+ })
+ window.addEventListener('pointerdown',()=>{
+  if(window.otCareer?.muted)return
+  try{
+    if(!audio){
+      audio=new (window.AudioContext||window.webkitAudioContext)()
+      master=audio.createDynamicsCompressor()
+      master.threshold.value=-12
+      master.ratio.value=4
+      master.connect(audio.destination)
+    }
+    if(audio.state!=='running')audio.resume().catch(()=>{})
+  }catch{}
+})
+}
+function impactSound(e,weather){
+  if(e.kind==='miss'){weatherSound(weather,null,'miss');return}
+  if(['post','bar','kick','glove','net'].includes(e.kind)&&!globalThis.otCareer?.noHaptics)
+    globalThis.webkit?.messageHandlers?.impact?.postMessage(e.kind)
+  const a=audio,p=clamp(e.power??.5,0,1)
+  const kind=impactKey(e)
+  const samples=impacts[kind]||recordings[kind]||approved[kind]||bank[kind]
+  if(!samples||a?.state!=='running'||a.currentTime-(lastHit[kind]??-1)<.085)return
+  if(kind==='ground'&&p<.1)return
+  lastHit[kind]=a.currentTime
+  const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length
+  const key=kind+i
+  if(!buffers.has(key)){
+    const raw=atob(samples[i]),buf=a.createBuffer(1,raw.length/2,24000),data=buf.getChannelData(0)
+    for(let j=0;j<data.length;j++)data[j]=((raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8))<<16)/2147483648
+    buffers.set(key,buf)
+  }
+  const src=a.createBufferSource(),gain=a.createGain()
+  src.buffer=buffers.get(key)
+  const turf=kind==='ground'||kind==='tackle'
+  const damp=turf?({rain:.84,storm:.7,snow:.58,wet:.9}[weather?.sky]||1):1
+  src.playbackRate.value=(.97+.052*p+(Math.random()-.5)*.045)*(.81+.19*damp)
+  gain.gain.value=({ground:.32,soft:.43,longPass:.56,trap:.31,dribble:.22,tackle:.48,net:.58,sideNet:.38,roofNet:.49,post:.52,bar:.55,header:.5,block:.56,catch:.53}[kind]||.68)*(.42+.58*p)*damp
+  if(kind==='post'||kind==='bar'||damp<1){
+    const tone=a.createBiquadFilter()
+    tone.type='lowpass';tone.frequency.value=turf?7000*damp*damp:3200;tone.Q.value=.55
+    src.connect(tone).connect(gain)
+    if(!turf)gain.gain.setTargetAtTime(0,a.currentTime+.073,.053)
+  }else src.connect(gain)
+  if(a.createStereoPanner){
+    const pan=a.createStereoPanner()
+    pan.pan.value=clamp((e.x||0)/30,-.45,.45)
+    gain.connect(pan).connect(master)
+  }else gain.connect(master)
+  src.start()
+}
+
+// A continuous filtered bed follows the current front across camera cuts.
+let ambience,lastFront
+export function weatherSound(env,score,cue){
+ if(!audio||audio.state!=='running'||!env||globalThis.otCareer?.muted)return
+ if(stadiumMix(audio,master,env,score,globalThis.otCareer,cue))return
+ const front=env.sky+':'+env.wind
+ if(front===lastFront)return
+ if(!ambience){
+   const src=audio.createBufferSource(),noise=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate)
+   const data=noise.getChannelData(0)
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+   src.buffer=noise;src.loop=true
+   ambience=[310,2700].map((freq,i)=>{
+     const filter=audio.createBiquadFilter(),gain=audio.createGain()
+     filter.type='bandpass';filter.frequency.value=freq;filter.Q.value=i?.65:1.3
+     gain.gain.value=0
+     src.connect(filter).connect(gain).connect(master)
+     return gain.gain
+   })
+   src.start()
+ }
+ lastFront=front
+ const intensity=Math.abs(env.wind)/11
+ ambience[0].setTargetAtTime(.018+.14*intensity,audio.currentTime,.48)
+ ambience[1].setTargetAtTime(({rain:.031,storm:.062,wet:.006})[env.sky]||0,audio.currentTime,.42)
 }

@@ -1,4 +1,6 @@
 // Metres, seconds, radians. The attack axis points towards -y.
+export const POST=3.72
+export const BAR=2.50
 const R = .11, FRAME = R + .06
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi, x))
 const strikes = {
@@ -22,6 +24,8 @@ export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind
   const pitch = (soft - (heading ? .25 : 0)) * maxPitch
   const struck = kind==='shot' || kind==='volley'
   b.dip = struck && !corner ? clamp((l-.3)/.5)*clamp((power-.4)/.45) : 0
+  b.flutter=struck&&!corner?clamp((l-.23)/.1)*clamp((power-.83)/.17)*clamp(1-Math.abs(spin)/.11):0
+  b.turn=0
   b.airTime = 0
   const planar = speed * Math.cos(pitch)
   b.z = heading && !(b.z > .8) ? 1.75 : Math.max(R,b.z ?? R)
@@ -30,71 +34,156 @@ export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind
   b.vz = speed*Math.sin(pitch)
   b.spin = kind === 'dribble' ? 0 : clamp(spin,-1,1)*(.6+.4*clamp(skill))
   b.inNet = false
+  b.roofImpact=null
+  b.bend=struck&&!corner?1.27:1
   b.netImpact=null
+  b.sideImpact=null
   b.frameHit=null
   return b
 }
 
-// Closest point on a finite cylinder axis (rounded caps).
-function rebound(b, axisX, axisZ) {
-  const dx=b.x-axisX, dz=b.z-axisZ
-  const d = Math.hypot(dx,b.y,dz)
-  if (d>=FRAME || d===0) return false
-  const nx=dx/d, ny=b.y/d, nz=dz/d
-  const approach = b.vx*nx + b.vy*ny + b.vz*nz
-  b.x += nx*(FRAME-d)
-  b.y += ny*(FRAME-d)
-  b.z += nz*(FRAME-d)
-  if (approach>=0) return false
-  b.frameHit=axisZ===2.50 && axisX===b.x ? 'bar' : 'post'
-  note(b,b.frameHit,{power:Math.min(1,-approach/22)})
-  b.vx -= 1.72*approach*nx
-  b.vy -= 1.72*approach*ny
-  b.vz -= 1.72*approach*nz
+// Sweep the centre against the inflated frame, including the two rounded joins.
+// Test the actual segment, not just its end. Resolve the earliest incoming hit.
+function sweep(b,x,y,z,h){
+  const dx=b.x-x,dy=b.y-y,dz=b.z-z
+  if(Math.min(y,b.y)>FRAME||Math.max(y,b.y)<-FRAME)return false
+  let best=Infinity,normal,kind
+  const side=x<0?-POST:POST
+  function test(rx,rz,u,v,type){
+    const a=u*u+dy*dy+v*v
+    const dot=rx*u+y*dy+rz*v
+    const gap=rx*rx+y*y+rz*rz-FRAME*FRAME
+    if(dot>=0||!a)return
+    const det=dot*dot-a*gap
+    if(det<=0)return
+    const t=Math.max(0,(-dot-Math.sqrt(det))/a)
+    if(t>1||t>=best)return
+    if(type==='post'&&z+t*dz>BAR)return
+    if(type==='bar'&&Math.abs(x+t*dx)>POST)return
+    const nx=rx+t*u,ny=y+t*dy,nz=rz+t*v
+    const d=Math.hypot(nx,ny,nz)
+    if(!d)return
+    best=t;normal=[nx/d,ny/d,nz/d,Math.max(0,FRAME-d)]
+    kind=type==='joint'?'bar':type
+  }
+  test(x-side,0,dx,0,'post')
+  test(0,z-BAR,0,dz,'bar')
+  test(x-side,z-BAR,dx,dz,'joint')
+  if(!normal)return false
+  const [nx,ny,nz,overlap]=normal
+  const approach=b.vx*nx+b.vy*ny+b.vz*nz
+  b.x=x+dx*best+nx*overlap
+  b.y=y+dy*best+ny*overlap
+  b.z=z+dz*best+nz*overlap
+  b.frameHit=kind
+  note(b,kind,{power:Math.min(1,-approach/22)})
+  b.vx-=1.72*approach*nx
+  b.vy-=1.72*approach*ny
+  b.vz-=1.72*approach*nz
+  const rest=h*(1-best)
+  b.x+=rest*b.vx;b.y+=rest*b.vy;b.z+=rest*b.vz
   return true
 }
 
-function net(b,h) {
-  // A damped spring at the point of impact, plus a travelling wave in the mesh.
-  if(b.y< -1.65 && !b.netImpact){
-    b.netImpact={x:b.x,z:b.z,age:0,depth:0,force:Math.min(1,-b.vy/26)*(.32+.68*Math.min(1,b.z))}
+// The outside of the side panel can also catch a shot that missed the post.
+export function sideContact(b,h,inside){
+  if(b.sideImpact)b.sideImpact.age+=h
+  const side=Math.sign(b.x)
+  const speed=side*b.vx*(inside?1:-1)
+  const limit=3.66+(inside?-R:R)
+  if(inside?Math.abs(b.x)<limit:
+    (b.y>0||b.y< -1.7||b.z>2.44||Math.abs(b.x)>limit||Math.abs(b.x-b.vx*h)<limit))return
+  b.x=side*limit
+  if(speed<=0)return
+  const power=Math.min(1,speed/14)
+  if(!b.sideImpact||speed>2){
+    b.sideImpact={side,y:b.y,z:b.z,age:0,power,inside}
+    note(b,'sideNet',{power})
+  }
+  b.vx*=-.23
+  b.vy*=.65
+  b.vz*=.76
+  b.spin=0
+}
+function net(b,h){
+  if(b.y< -1.65&&!b.netImpact){
+    const high=clamp((b.z-R)/1.9)
+    b.netImpact={x:b.x,z:b.z,age:0,depth:0,high,force:clamp(-b.vy/26)*(.48+.52*high)}
     b.spin=0
     note(b,'net',{power:b.netImpact.force})
   }
-  if(b.netImpact){
-    const n=b.netImpact
+  const n=b.netImpact
+  if(n){
     n.age+=h
     n.depth=Math.max(0,-1.65-b.y)
     if(n.depth>0){
-      b.vy+=(400*n.depth-27*b.vy)*h
+      // A low drive meets the tensioned ground cord; the upper panel gives more.
+      b.vy+=((690-290*n.high)*n.depth-(39-12*n.high)*b.vy)*h
       b.vx*=Math.exp(-12*h)
       b.vz*=Math.exp(-7*h)
     }
-    if(b.y>-.2 && b.vy>0)b.vy=0
+    if(b.y>-.2&&b.vy>0)b.vy=0
   }
-  if(Math.abs(b.x)>3.55) {
-    if (Math.abs(b.vx)>2) note(b,'sideNet',{power:Math.min(1,Math.abs(b.vx)/14)})
-    b.x=Math.sign(b.x)*3.55
-    b.vx=-Math.sign(b.x)*Math.abs(b.vx)*.2
+  sideContact(b,h,true)
+  if(b.z>2.33&&!b.roofImpact){
+    b.roofImpact={x:b.x,y:b.y,age:0,depth:0,force:clamp(b.vz/8)}
+    note(b,'roofNet',{power:b.roofImpact.force})
   }
-  if(b.z>2.33) {
-    if (b.vz>2) note(b,'roofNet',{power:Math.min(1,b.vz/10)})
-    b.z=2.33
-    b.vz=-Math.abs(b.vz)*.2
+  const r=b.roofImpact
+  if(r){
+    r.age+=h
+    r.depth=Math.max(0,b.z-2.33)
+    if(r.depth>0){
+      b.vz-=(680*r.depth+24*b.vz)*h
+      b.vy*=Math.exp(-4*h)
+    }
   }
 }
 
+// Mesh coordinates use the same impulse clocks as the ball. The top seam is
+// shared so the rear panel cannot detach when both panels move together.
+export function rearPoint(b,x,z){
+  const n=b.netImpact
+  if(!n||n.age>1.1)return [x,-1.7,z]
+  const high=n.high??clamp(n.z/2)
+  const dx=x-n.x,dz=z-n.z
+  const d=Math.hypot(dx/(.94-.22*high),dz/(.3+.53*high))
+  const t=n.age-d*.052
+  const wave=t<0?0:Math.sin(23*t)*Math.exp(-6*t-.72*d)
+  const pin=clamp((3.66-Math.abs(x))*2)*clamp(z/.14)
+  const push=pin*(n.depth*Math.exp(-d*d)+(.26+.33*high)*n.force*wave)
+  return [x,-1.7-push,z]
+}
+export function roofPoint(b,x,u){
+  const y=-1.7*u,r=b.roofImpact
+  const back=rearPoint(b,x,2.44)[1]
+  let rise=0
+  if(r&&r.age<1){
+    const d=Math.hypot(x-r.x,(y-r.y)*1.15)
+    const t=r.age-d*.085
+    const wave=t<=0?0:Math.sin(27*t)*Math.exp(-6*t-1.1*d)
+    const pin=clamp((3.66-Math.abs(x))*2)*clamp(u*6)*clamp((1-u)*6)
+    rise=pin*(r.depth*Math.exp(-d*d*3)+r.force*.37*wave)
+  }
+  return [x,y+(back+1.7)*u*u,2.44+rise]
+}
 function advance(b,h,wind) {
+  const {x,y,z}=b
   const airborne = b.z>R || b.vz>0
   const relX=b.vx-wind
   const drag=.012*Math.hypot(relX,b.vy,b.vz)
-  const lift=(b.spin || 0)*(airborne ? .32 : .055)
-  const ax=-drag*relX-lift*b.vy
+  const lift=(b.spin || 0)*(airborne ? .32*(b.bend||1) : .055*(b.bend||1))
+  const speed=Math.hypot(b.vx,b.vy)
+  b.turn=((b.turn||0)+h*(airborne?((b.spin||0)*22-speed*.23): -speed/R))%(2*Math.PI)
+  // Low-spin seam drift fades as the ball slows; deterministic for replays.
+  const wobble=airborne&&b.flutter&&!b.frameHit&&!b.inNet?b.flutter*clamp((speed-16)/12)*Math.cos(17*b.airTime)*5:0
+  const ax=-drag*relX-lift*b.vy+wobble
   const ay=-drag*b.vy+lift*relX
   b.vx+=h*ax
   b.vy+=h*ay
   b.spin=(b.spin || 0)*Math.exp(-h*(airborne ? .55 : 3))
   if (airborne) {
+    if(!b.dip&&b.flutter)b.airTime+=h
     // Falling leaf: after a short rise the ball loses its float and drops.
     let dip=0
     if (b.dip) {
@@ -106,30 +195,26 @@ function advance(b,h,wind) {
     b.z+=h*b.vz
   } else {
     const speed=Math.hypot(b.vx,b.vy)
-    const friction=Math.max(0,1-h*2.35/(speed||1))
+    const friction=Math.max(0,1-h*(b.surface?.friction??2.35)/(speed||1))
     b.vx*=friction
     b.vy*=friction
   }
   b.x+=h*b.vx
   b.y+=h*b.vy
-  let hit=false
-  if (Math.abs(b.y)<FRAME) {
-    hit=rebound(b,b.x<0 ? -3.72 : 3.72,clamp(b.z,0,2.50))
-    hit=rebound(b,clamp(b.x,-3.72,3.72),2.50) || hit
-  }
+  const hit=sweep(b,x,y,z,h)
   if(b.z<=R) {
     b.z=R
     if (b.vz<0) {
       if (b.vz < -1.25) note(b,'ground',{power:Math.min(1,-b.vz/9)})
-      b.vz=b.vz < -1.25 ? -b.vz*.53 : 0
+      b.vz=b.vz < -1.25 ? -b.vz*(b.surface?.bounce??.53) : 0
       b.dip=0
-      b.vx*=.91
-      b.vy*=.91
+      b.vx*=b.surface?.skid??.91
+      b.vy*=b.surface?.skid??.91
     }
   }
   if (b.inNet) net(b,h)
   else if (b.y < -R) {
-    if (Math.abs(b.x)>3.66-R || b.z>2.44-R) return 'miss'
+    if (Math.abs(b.x)>3.66 || b.z>2.44) return 'miss'
     b.inNet=true
     return 'goal'
   }

@@ -1,0 +1,649 @@
+import {venues} from './venues.mjs'
+import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
+export const nationalStart=teams.length-Object.values(nationGroups).flat().length
+export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
+const nationalIds=nations.map(name=>teams.findIndex((a,i)=>i>=nationalStart&&a[0]===name))
+// Guest sides occupy their own player range so older career IDs stay stable.
+const guests=[
+ ['Argentyna','84ccff','ffffff',92],['Brazylia','ffd22d','00a54d',91],
+ ['Urugwaj','63cefa','162231',85],['Kolumbia','ffce00','174fc6',83],
+ ['USA','ffffff','cb2744',81],['Meksyk','008953','cf1835',82],
+ ['Kanada','cd1235','ffffff',77],['Japonia','144fc9','ffffff',83],
+ ['Korea Południowa','e5344d','102045',80],['Australia','ffcd14','008056',78],
+ ['Maroko','bf1633','027552',86],['Senegal','ffffff','16a565',82],
+ ['Nigeria','4dc861','ffffff',81],['Egipt','e72c36','172030',79],
+ ['Chile','d81926','163872',76],['Ekwador','ffe241','143986',82],
+ ['Paragwaj','d91d30','ffffff',77],['Peru','ffffff','e52b36',76],
+ ['Kostaryka','da1837','184994',74],['Panama','ce1633','ffffff',74],
+ ['Jamajka','ffcd14','018236',73],['Iran','ffffff','bf1730',79],
+ ['Arabia Saudyjska','087442','ffffff',75],['Katar','831b45','ffffff',73],
+ ['Uzbekistan','ffffff','0071ba',74],['Algieria','ffffff','00974d',79],
+ ['Ghana','ffffff','1b262f',76],['Kamerun','08754e','eb2225',77],
+ ['Tunezja','ffffff','dc1629',76],['Wybrzeże Kości Słoniowej','ff8521','078f55',81]
+]
+export const teamData=teams.concat(guests.map(([name,a,b])=>[name,'#'+a,'#'+b,name]))
+const country=id=>countries.indexOf(teamData[id][3])
+const leagueIds=leagues.flatMap(l=>l[3])
+const generation=teams.length*11
+export function academy(c,i){
+  const groups=leagues.filter(([,n,t])=>n===(c.origin??0)&&t===3)
+  const group=groups[i%groups.length][3]
+  return group[(Math.floor(i/groups.length)+(c.report?.seed??0)%group.length)%group.length]
+}
+export function team(id){return teamData[id][0]}
+export function seasonLabel(n){return (2025+n)+'/'+String(2026+n).slice(-2)}
+const range=n=>Array.from({length:n},(_,i)=>i)
+const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x))
+const rand=w=>(w.seed=(Math.imul(w.seed,1664525)+1013904223)>>>0)/4294967296
+function shuffle(w,a){
+  a=a.slice()
+  for(let i=a.length-1;i;i--){const j=Math.floor(rand(w)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a
+}
+export function overall(c){return c.ability.reduce((a,b)=>a+b,0)/c.ability.length}
+const strength=(w,id)=>w.power[id]
+const sponsors=c=>Object.keys(c.shop?.deals||{}).length
+// Appearances, OVR, highest permitted division number, recent average
+const milestones=[[5,15,3,5],[18,21,3,5.5],[40,30,3,6],[65,40,2,6.1],[100,49,2,6.3],
+  [150,60,1,6.5],[210,70,1,6.8],[280,80,1,7.2],[360,89,1,7.5]]
+export function starProgress(c){
+  const tier=c.world?.divisions?leagues[division(c.world)]?.[2]??3:3
+  const recent=(c.history||[]).slice(-20).filter(m=>Number.isFinite(m.rating))
+  const avg=recent.length?recent.reduce((a,m)=>a+m.rating,0)/recent.length:0
+  const ovr=overall(c)
+  let level=c.highStar||1
+  while(level<10){
+    const [games,ability,divisionLimit,form]=milestones[level-1]
+    if(c.played<games||ovr<ability||tier>divisionLimit||avg<form)break
+    level++
+  }
+  return {level,tier,avg,ovr,next:milestones[level-1]}
+}
+export function starRating(c){return starProgress(c).level}
+export function selection(c){
+  if(c.season<2)return 'Od drugiego sezonu'
+  if(leagues[division(c.world)][2]>2)return 'Wymagany awans na 2. poziom'
+  if(reputation(c)<45)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
+  return ''
+}
+export function reputation(c){return clamp(Math.round(overall(c)*.58+starRating(c)*1.5+c.form*1.6+c.ties[2]*.14+Math.min(18,c.goals*.6)+sponsors(c)*3))}
+export function value(c){return Math.round(0.9*(1+reputation(c)+c.world.stars*2+c.world.medals*4)**2/5)}
+export function startWorld(c,nation=0){
+  if(c.world||c.club==null)return
+  const w=c.world={version:2,localNames:true,starVersion:2,signedSR:starRating(c),seed:(c.report?.seed||71357),me:academy(c,c.club),nation:nationalIds[nation],caps:0,trust:45,stars:0,medals:0,
+    divisions:leagues.map(l=>l[3].slice()),power:teams.map((_,i)=>67+i%22),
+    coeff:[7,19,17,16,15,12],records:{},history:[],loyalty:[],tenure:0,rosters:teams.map((_,i)=>range(11).map(j=>i*11+j+1))}
+  for(const [,,level,ids] of leagues)ids.forEach(id=>w.power[id]=31+20*(3-level)+(id*19)%14)
+  const elite={'North London Gunners':89,'Manchester Sky Blues':92,'Merseyside Reds':91,'Royal Madrid':94,'Barcelona Blaugrana':92,'Bavaria München':93,'Paris Rouge-Bleu':92,'Milano Nerazzurri':90,'Lechici Poznań':85,'Legion Warszawa':82,'Ipswich Tractors':68}
+  for(const id of leagueIds)if(elite[team(id)])w.power[id]=elite[team(id)]
+  season(c)
+}
+export function division(w){return w.divisions.findIndex(a=>a.includes(w.me))}
+export function title(d){return leagues[d][0]}
+export function info(w,i){
+  const level=w.power[i]
+  const [stadium,capacity,provisional=false]=venues[teamData[i][0]]||['Brak danych',null,true]
+  return {level,capacity,stadium:'Stadion · '+team(i),provisional,budget:level*level*8,reputation:clamp(Math.round((level+(w.coeff[country(i)]||10))/1.2)),color:teamData[i][1],accent:teamData[i][2]}
+}
+// Circle method. Mirror fixtures in the second half, including home advantage.
+export function pairs(ids,k){
+  const a=ids.slice()
+  if(a.length%2)a.push(-1)
+  const half=a.length-1
+  for(let i=0;i<k%half;i++)a.splice(1,0,a.pop())
+  return range(a.length/2).map(i=>{
+    const p=[a[i],a[half-i]]
+    return ((i?i:k%half)%2===1)!==(k>=half)?p.reverse():p
+  }).filter(p=>!p.includes(-1))
+}
+function order(t,ids=t.ids){
+  return ids.slice().sort((i,j)=>{
+    const a=t.table[i],b=t.table[j]
+    return b[0]-a[0]||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
+  })
+}
+function add(w,name,kind,ids,dates,group=false){
+  const t={name,kind,ids,alive:ids,table:{},stats:{},round:0,group,games:[]}
+  for(const id of ids)t.table[id]=[0,0,0,'']
+  const index=w.events.push(t)-1
+  for(const date of dates)w.calendar.push([date,index])
+  return t
+}
+export function target22(c){
+  const ratio=c.role==='Obrońca'?.6:c.role==='Pomocnik'?.75:1
+  const baseline=Math.ceil((8+Math.floor(overall(c)/6))*ratio)
+  const prior=c.archive?.at(-1)?.objective
+  if(!prior)return Math.ceil(baseline*(c.ties[0]<42?.6:c.age===16?.75:1))
+  // Blend last year's output with an OVR floor. A short or substitute season
+  // lowers the next target without rewarding deliberately skipping every game.
+  const exposure=clamp(prior.minutes/(90*25),.55,1)
+  return Math.max(3,Math.min(prior.progress+2,Math.round(.8*prior.progress+.2*baseline*exposure)))
+}
+function season(c){
+  if(c.world)c.world.streak=0
+  if(c.health)c.health={bans:c.health.bans,yellow:0}
+  const w=c.world
+  Object.assign(w,{events:[],calendar:[],end:false,market:null,target22:target22(c),goal:8+Math.floor(overall(c)/6),next:null})
+  const pools=countries.map(()=>range(11).map(()=>[]))
+  for(const id of leagueIds)w.rosters[id].forEach((pid,j)=>{
+    const p=athlete(c,pid)
+    pools[p.country][j].push({id:pid,level:p.level})
+  })
+  pools.forEach((pool,i)=>w.rosters[nationalIds[i]]=pool.map(group=>group.sort((a,b)=>b.level-a.level)[0].id))
+  // All first legs end on the same calendar day. No country plays during the transfer break.
+  w.divisions.forEach((ids,d)=>{
+    const half=ids.length-1
+    const dates=range(half*2).map(i=>10*Math.round(1+22*(i%half)/(half-1))+240*Math.floor(i/half))
+    add(w,title(d),'league',ids,dates)
+  })
+  for(let n=0;n<countries.length;n++){
+    const ids=w.divisions.flatMap((a,d)=>leagues[d][1]===n?a:[])
+    const rounds=Math.ceil(Math.log2(ids.length))
+    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>14+i*2+Math.floor(43*j/(rounds-1))*10))
+  }
+  europe.forEach(([name,original],i)=>{
+    const phase=i===2?6:8
+    const ids=w.entries?.[i]||original
+    const dates=[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482])
+    const t=add(w,name,'world',shuffle(w,ids),dates,true)
+    t.phase=phase;t.size=36
+  })
+  const groups=w.groups||nationGroups
+  for(const letter of 'ABCD'){
+    const ids=Object.entries(groups).filter(([g])=>g[0]===letter).flatMap(([,a])=>a)
+    const t=add(w,'Liga Narodów · '+letter,'national',ids,[38,48,98,108,158,168].concat(letter==='A'?[368,488,498]:[]),true)
+    t.phase=6;t.size=letter==='D'?3:4;t.letter=letter
+  }
+  if(c.season%2===0){
+    const cup=c.season%4===0?'Mistrzostwa świata':'Mistrzostwa Europy'
+    const q=add(w,'Eliminacje · '+cup,'qual',shuffle(w,nationalIds),[208,258,298,338,398],true)
+    q.phase=5;q.size=6
+    const final=add(w,cup,'national',[],[508,518,528,538,548,558,568],true)
+    if(cup==='Mistrzostwa świata'){final.expanded=true;w.calendar.push([578,w.events.indexOf(final)])}
+    final.size=4;final.phase=3
+  }
+  // One play-off per feeder group. Never draw the same upper-division team twice.
+  leagues.forEach(([,n,level],d)=>{
+    if(level===1)return
+    const upper=leagues.findIndex(l=>l[1]===n&&l[2]===level-1)
+    const feeders=range(leagues.length).filter(j=>leagues[j][1]===n&&leagues[j][2]===level)
+    const four=feeders.length===1&&['Polska','Anglia','Hiszpania','Włochy'].includes(countries[n])
+    const t=add(w,'Baraż · '+title(d),'playoff',[],four?[474,486]:[478])
+    Object.assign(t,{four,d,upper,offset:feeders.indexOf(d),count:feeders.length,direct:feeders.length>1?1:2})
+  })
+  w.calendar.sort((a,b)=>a[0]-b[0])
+  sync(c)
+  seek(c)
+}
+function sync(c){
+  const w=c.world,t=w.events[division(w)]
+  c.club=t.ids.indexOf(w.me)
+  c.table=t.ids.map(i=>{const [pts,gf,ga]=t.table[i];return {pts,gf,ga}})
+  c.week=t.round
+}
+// Two consecutive sets of pairings form cycles. Orient each cycle so that
+// every team hosts once and travels once in each two-match block.
+function europeanPairs(ids,k){
+  const first=k-k%2
+  const days=[pairs(ids,first),pairs(ids,first+1)]
+  const edges=days.flat()
+  const pending=new Set(edges)
+  for(const start of edges){
+    if(!pending.has(start))continue
+    let node=start[0]
+    while(true){
+      const edge=edges.find(pair=>pending.has(pair)&&pair.includes(node))
+      if(!edge)break
+      pending.delete(edge)
+      if(edge[0]!==node)edge.reverse()
+      node=edge[1]
+    }
+  }
+  return days[k%2]
+}
+function schedule(w,t){
+  if(t.kind==='world'&&t.round<t.phase)return europeanPairs(t.ids,t.round)
+  if(t.kind==='league')return pairs(t.ids,t.round)
+  if(t.kind==='playoff'){
+    if(t.four){
+      if(t.round)return [t.alive.slice()]
+      t.ids=order(w.events[t.d]).slice(t.direct,t.direct+4)
+      t.alive=t.ids.slice()
+      return [[t.ids[0],t.ids[3]],[t.ids[1],t.ids[2]]]
+    }
+    const high=order(w.events[t.upper])
+    t.ids=[order(w.events[t.d])[t.direct],high.at(-1-t.direct*t.count-t.offset)]
+    return [t.ids]
+  }
+  if(!t.ids.length){
+    const q=w.events.find(e=>e.kind==='qual')
+    let qualified=q.alive.concat(order(q,q.third).slice(0,5))
+    if(t.name==='Mistrzostwa świata'){
+      const visitors=guests.slice(0,t.expanded?30:14).map(([,,,level],i)=>{
+        const id=teams.length+i
+        w.power[id]=level
+        w.rosters[id]??=range(11).map(j=>1000001+11*i+j)
+        return id
+      })
+      qualified=q.alive.filter((_,i)=>i%3!==2).concat(visitors)
+    }
+    t.ids=t.alive=shuffle(w,qualified)
+    t.ids.forEach(id=>t.table[id]=[0,0,0,''])
+  }
+  if(t.round<t.phase)return range(t.ids.length/t.size).flatMap(i=>pairs(t.ids.slice(i*t.size,i*t.size+t.size),t.round))
+  if(t.kind==='world'&&(t.round-t.phase)%2===1)return t.first.map(([a,b])=>[b,a])
+  const count=t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
+  return range(count).map(i=>t.alive.slice(2*i,2*i+2))
+}
+export function upcoming(c){
+  const w=c.world
+  if(!w?.calendar.length)return
+  const [date,i]=w.calendar[0],t=w.events[i],national=['national','qual'].includes(t.kind)
+  const me=national?w.nation:w.me
+  const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
+  const stage=t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
+  const leg=t.kind==='world'&&t.round>=t.phase&&t.pairs?.length>1?(t.first?' · rewanż':' · pierwszy mecz'):''
+  return {t,date,me,opponent,national,stage:stage+leg,home:t.pairs?.some(p=>p[0]===me)}
+}
+function seek(c){
+  const w=c.world
+  while(w.calendar.length){
+    const t=w.events[w.calendar[0][1]]
+    t.pairs=schedule(w,t)
+    const f=upcoming(c)
+    if(f.opponent!=null&&(!f.national||!selection(c)))return
+    resolve(c)
+  }
+  finish(c)
+}
+// Player identities survive promotion and transfers. Replacement ids start a new generation.
+const first='Leon Jan Leo Enzo Kai Noa Luis Hugo Alex Sam Omar Thiago Max Adam Eric Marco Emil Ian Luca Kamil Noah Rui'.split(' ')
+const last='Vega Lima Silva Kłos Ramos Pinto Park Wilk Santos Ito Gil Nowak Kato Diallo Chen Rossi King Fox Cruz Melo Costa Sato Kim Neri Marin Solis Novak Ali Roy Berg Mori'.split(' ')
+const localNames=[
+ ['Jan Jakub Michał Kamil Piotr Oskar Alan Gabriel Krzysztof Marcel Szymon Mateusz Patryk Wojciech Filip Paweł','Wójcik Nowicki Sawicki Bielecki Malec Król Pawlik Gajda Borkowski Wilk Bąk Mazur Dudek Zając Kowal Górski Szczepaniak Duda Cieślak Mucha Sikora Krawczyk Maj Lis'],
+ ['Joe Theo Jordan Aaron Ethan Finn Kai James Cole Harvey Nathan Archie Lewis Harry Jack Alfie','Reed Moss Palmer Edwards Hartley Nolan Taylor Morgan Shaw Harrison Walker Scott Campbell Jameson Gray Brooks Harris Burns Hall White Hill Foster Porter Wright'],
+ ['José Mateo Pablo Hugo Diego Álvaro Rafa Iker Gavi Andrés Mario Daniel Sergio Iván Carlos Alejandro','García Ramos Pérez Soto Blanco Ríos Alonso Vega Navarro Torres Gil Muñoz Luna Santos López Suárez García-Ruiz Prieto Gómez Domínguez Costa Campos Díaz Romero'],
+ ['Luca Matteo Lorenzo Marco Diego Simone Pietro Gino Andrea Paolo Alessandro Enzo Davide Fabio Antonio Carlo','Conti Romano Bassi Gallo Ricci Ferrari Rossi Esposito Bruno Moretti Leone Costa De-Luca Ferri Villa Marchetti Martini Gatti Greco Bianchi Giordano Neri Fabbri Russo'],
+ ['Erik Jonas Leon Karl Tobias Paul Max Lukas Noah Felix Julian Elias Timo Niklas David Lars','Müller Schmidt Hoffmann Roth Richter Keller Bauer Lang Fischer Wagner Meyer Becker Vogt Braun Koch Kaiser Brandt Wolf Schulz Scholz König Stein Schäfer Weiss'],
+ ['Théo Jules Hugo Lucas Malik Amine Karim Léo Nathan Mathis Paul Enzo Tom Louis Alexandre Maxime','Martin Petit Robert Moreau Diallo Girard Garnier Leroy Roux Blanc Lefèvre Mercier Lambert Bernard Durand Laurent Dubois Morel Simon Chevalier Fontaine Perrin Dupont Henry']
+].map(pool=>pool.map(text=>text.split(' ')))
+function rosterName(c,id,base){
+  const pool=c.world.localNames&&localNames[country(base)]
+  if(!pool)return first[(id*17+Math.floor(id/31)*7)%first.length]+' '+last[id%last.length]
+  const [given,family]=pool
+  const n=id*37+base*61
+  return given[Math.floor(n/family.length)%given.length]+' '+family[n%family.length]
+}
+export function athlete(c,id){
+  if(!id)return {name:c.name,age:c.age,role:c.role,level:overall(c),country:nationalIds.indexOf(c.world.nation)}
+  if(id>1000000){
+    const n=id-1000001,base=teams.length+Math.floor(n/11),j=n%11
+    return {name:first[(n*13)%first.length]+' '+last[(n*7)%last.length],age:19+(n*7+c.season)%16,
+      role:j<3?'Napastnik':j<6?'Pomocnik':j<10?'Obrońca':'Bramkarz',level:clamp(c.world.power[base]+n%13-6),country:-1}
+  }
+  const index=(id-1)%generation,j=index%11,base=Math.floor(index/11)
+  const retired=Math.floor((index*13%20+c.season-1)/20)>Math.floor((id-1)/generation)
+  return {retired,name:rosterName(c,id,base),
+    age:retired?36:17+((index*13+c.season-1)%20),role:j<3?'Napastnik':j<6?'Pomocnik':j<10?'Obrońca':'Bramkarz',
+    level:clamp(c.world.power[base]+(index*7)%17-8),country:nations.indexOf(teams[base][3])}
+}
+function score(c,t,id,g,h,r){
+  const w=c.world
+  const replacement=['Napastnik','Pomocnik','Obrońca'].indexOf(c.role)*3+2
+  const roster=r?w.rosters[id].map((p,j)=>j===replacement?null:p):w.rosters[id]
+  const players=roster.map(i=>athlete(c,i))
+  const line=i=>t.stats[id+'.'+i]??=[0,0,0,0,0,0] // goals, assists, games, total rating x10, awards, shutouts
+  function pick(weights,except){
+    const values=weights.map((x,j)=>roster[j]==null||roster[j]===except?0:x*players[j].level)
+    let n=rand(w)*values.reduce((a,b)=>a+b,0)
+    return roster[values.findIndex(v=>(n-=v)<0)]
+  }
+  const pool=r?[...roster.filter(Boolean),0]:roster
+  const ratings=Object.fromEntries(pool.map(i=>[i,55+Math.floor(rand(w)*16)+(g>h?5:0)]))
+  for(let k=0;k<g;k++){
+    const striker=r&&k<r.goals?0:pick([38,21,14,9,7,5,2,2,1,1])
+    const assist=r&&k>=r.goals&&k<r.goals+r.assists?0:rand(w)<.76?pick([8,10,10,22,18,16,6,5,3,2],striker):null
+    line(striker)[0]++;ratings[striker]+=12
+    if(assist!=null){line(assist)[1]++;ratings[assist]+=8}
+    t.scorers.push(striker)
+  }
+  if(!h){line(roster[10])[5]++;if(r&&c.role==='Obrońca')line(0)[5]++}
+  if(r)ratings[0]=Math.round((r.rating||6)*10)
+  for(const i of pool){line(i)[2]++;line(i)[3]+=Math.min(100,ratings[i])}
+  const best=pool.reduce((a,b)=>ratings[b]>ratings[a]?b:a)
+  return {id:best,line:line(best),rating:ratings[best]}
+}
+function resolve(c,r){
+  const w=c.world,{t,me,national,stage}=upcoming(c)
+  const group=t.round<t.phase,league=t.kind==='league'
+  const firstLeg=t.kind==='world'&&!group&&!t.first&&t.pairs.length>1
+  const winners=[]
+  t.scorers=[]
+  for(const [a,b] of t.pairs){
+    const user=r&&(a===me||b===me)
+    function goals(i,j){
+      const p=clamp((i===a ? .265 : .215)+(strength(w,i)-strength(w,j))*.004,.07,.55)
+      return range(6).filter(()=>rand(w)<p).length
+    }
+    const [x,y]=user?(a===me?r.score:[...r.score].reverse()):[goals(a,b),goals(b,a)]
+    const best=[]
+    for(const [i,g,h] of [[a,x,y],[b,y,x]]){
+      const l=t.table[i]??=[0,0,0,'']
+      if(!t.group||group){l[0]+=g>h?3:g===h?1:0;l[1]+=g;l[2]+=h;l[3]=(l[3]+(g>h?'Z':g<h?'P':'R')).slice(-5);const col=g>h?4:g===h?5:6;l[col]=(l[col]||0)+1}
+      const from=t.scorers.length
+      best.push({...score(c,t,i,g,h,user&&i===me?r:null),club:i})
+      if(user){
+        r.scorers??=[]
+        r.scorers[i===me?0:1]={team:team(i),players:t.scorers.slice(from).map(id=>athlete(c,id).name)}
+      }
+    }
+    let star=best.sort((a,b)=>b.rating-a.rating)[0]
+    if(user&&r.manOfMatch)star={id:0,line:t.stats[me+'.0']}
+    if(user){
+      const club=star.id?star.club:me
+      const slot=w.rosters[club].indexOf(star.id)
+      let number=[9,11,7,10,8,6,2,3,4,5,1][slot]
+      if(club===me&&Number(c.number)===number)number=12
+      r.mvp={club,name:athlete(c,star.id).name,number:star.id?number:c.number}
+      r.sides=[me,me===a?b:a]
+    }
+    star.line[4]++
+    if(!star.id){w.stars++;c.log.push('Zawodnik meczu')}
+    const previous=t.first?.find(([i,j])=>i===b&&j===a)
+    const diff=x-y+(previous?previous[3]-previous[2]:0)
+    if(user&&previous)c.log.push('Dwumecz · '+(a===me?[x+previous[3],y+previous[2]]:[y+previous[2],x+previous[3]]).join(' : '))
+    const pens=diff===0&&!group&&!league&&!firstLeg
+    const winner=diff>0||pens&&rand(w)<.5?a:b
+    if(!group&&!league)winners.push(winner)
+    t.games.push([a,b,x,y,pens?winner:null])
+    if(user&&pens)c.log.push('Rzuty karne · wygrywa '+team(winner))
+  }
+  t.round++
+  if(group&&t.round===t.phase){
+    const groups=range(t.ids.length/t.size).map(i=>order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
+    if(t.kind==='world'){
+      const sorted=groups[0]
+      t.byes=sorted.slice(0,8)
+      t.alive=range(8).flatMap(i=>[sorted[23-i],sorted[8+i]])
+    }else if(t.kind==='qual'){
+      t.third=groups.map(g=>g[3])
+      t.alive=groups.flatMap(g=>g.slice(0,3))
+    }else{
+      const knockout=groups.flatMap(g=>g.slice(0,2))
+      if(t.expanded)knockout.push(...order(t,groups.map(g=>g[2])).slice(0,8))
+      t.alive=shuffle(w,knockout)
+      if(t.letter){
+        t.ranks=groups
+        if(t.letter!=='A')t.winner=order(t,groups.map(g=>g[0]))[0]
+      }
+    }
+  }else if(firstLeg){
+    t.first=t.games.slice(-t.pairs.length)
+  }else if(!group&&!league){
+    t.alive=winners.concat(t.alive.slice(t.pairs.length*2))
+    if(t.byes){t.alive=shuffle(w,t.alive.concat(t.byes));delete t.byes}
+    delete t.first
+    if(t.alive.length===1){
+      t.winner=t.alive[0]
+      if(t.kind==='world'&&country(t.winner)>=0)w.coeff[country(t.winner)]+=2
+      if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Zdobywasz '+t.name+' · +'+Math.round(prize*100)+' zł')}
+    }
+  }
+  if(league&&t.round===2*(t.ids.length-1))t.winner=order(t)[0]
+  if(r){
+    w.last=t.name+' · '+stage
+    if(national){w.caps++;w.trust=clamp(w.trust+(r.rating>=7?4:-2))}
+    else{
+      w.tenure++
+      const status=['Ulubieniec','Ikona','Legenda'][[100,250,500].indexOf(w.tenure)]
+      if(status){w.loyalty.push(team(w.me)+' · '+status);c.ties[2]=clamp(c.ties[2]+10);c.log.push(status+' klubu')}
+    }
+    const board=leaders(c,t),hero=board.find(p=>!p.id)
+    if(hero?.g>0)r.race={g:hero.g,place:1+board.filter(p=>p.g>hero.g).length,gap:board[0].g-hero.g}
+  }
+  delete t.pairs
+  w.calendar.shift()
+}
+export function leaders(c,t){
+  return Object.entries(t.stats).map(([key,[g,a,m,r,star,clean]])=>{
+    const [club,id]=key.split('.').map(Number)
+    const weight=t.weighted?1+c.world.coeff[country(club)]/50:1
+    return {...athlete(c,id),record:t.stats[key][6]??g,id,club,g:g*weight,a:a*weight,points:(g+a)*weight,m,r:r/m/10,star,clean}
+  }).sort((a,b)=>b.g-a.g||b.a-a.a)
+}
+export function combined(w,top=true){
+  return {weighted:top,stats:Object.assign({},...w.events.slice(0,leagues.length).filter((_,i)=>!top||leagues[i][2]===1).map(t=>t.stats))}
+}
+export function standings(t){return order(t)}
+function market(c,summer){
+  const w=c.world
+  if(w.loan||summer&&c.age>=40)return
+  const listed=c.ties[0]<30,forced=summer&&c.ties[0]<18&&(w.until??0)<=c.season+1
+  const interest=Math.min(100,reputation(c)+Math.min(6,c.targets22||0))
+  const count=1+Number(rand(w)<interest/80)+Number(w.request||listed||rand(w)<interest/130)
+  const last20=(c.history||[]).filter(g=>g.kind==='league').slice(-20)
+  const average=last20.reduce((sum,g)=>sum+(g.rating??6),0)/Math.max(1,last20.length)
+  const eligible=new Set()
+  ;(w.next||w.divisions).forEach((ids,d)=>{
+    const tier=leagues[d][2]
+    if(tier===1&&(c.played<60||overall(c)<55||interest<60||last20.length<12||average<6.35))return
+    if(tier===2&&(c.played<16||overall(c)<22))return
+    for(const id of ids)if(id!==w.me&&w.power[id]<=interest+39)eligible.add(id)
+  })
+  const pool=shuffle(w,[...eligible])
+  const local=pool.find(id=>country(id)===country(w.me))
+  const offers=pool.filter(id=>country(id)!==country(w.me)).slice(0,count)
+  if(local!=null&&count>1)offers[1]=local
+  if(!offers.length)offers.push(local??w.divisions[division(w)].find(id=>id!==w.me))
+  w.market={summer,listed,forced,offers:offers.map((id,i)=>({
+    id,years:1+Math.floor(rand(w)*3),reaction:country(id)===country(w.me)?-15:-5,salary:Math.max(2,Math.round((interest+w.power[id])/24*2**(Math.max(0,w.power[id]-45)/7))),bonus:Math.max(1+Math.floor(interest/40),Math.round((interest+w.power[id])/120*2**(Math.max(0,w.power[id]-45)/7))),
+    fee:c.shop?.staff.agent?Math.ceil(value(c)/80):0,loan:!summer&&i===0&&(listed||c.ties[0]<45),
+    bench:overall(c)<w.power[id]-14
+  }))}
+}
+export function requestMove(c){
+  const w=c.world
+  if(!w||w.request||w.loan||c.stage!=='hub'||c.seed!=null)return
+  w.request=true
+  if(w.terms?.release)return
+  for(const i of [0,2])c.ties[i]=clamp(c.ties[i]-10)
+}
+export function account(c){
+  const years=c.finances??=[]
+  if(years.at(-1)?.season!==c.season)years.push({season:c.season,appearances:0,wages:0,awards:0,expenses:0})
+  return years.at(-1)
+}
+export function recordFee(c,fee){
+  if(!fee)return
+  const y=account(c)
+  y.fees=(y.fees||0)+fee
+}
+export function variable22(o){
+ if(!o||o.loan||o.salary<3)return
+ const cut=Math.max(1,Math.round(o.salary*.2))
+ return {...o,salary:o.salary-cut,terms:{...o.terms,win:cut*2,assist:cut},variable:true}
+}
+export function accept(c,index,variable=false){
+  const w=c.world,m=w?.market,base=m?.offers[index],o=variable?variable22(base):base
+  if(c.stage!=='report'||!o||m.signed||c.story!=null)return false
+  if(c.age>=40&&w.end)return false
+  if(o.loan)w.loan={terms:w.terms,signedSR:w.signedSR,until:w.until??c.season+1,id:w.me,salary:c.salary,bonus:c.bonus,tenure:w.tenure,ties:c.ties.slice(0,3)}
+  m.signed=o
+  if(!o.loan)c.moves22=(c.moves22||0)+1
+  c.log.unshift('Reakcja kibiców · '+o.reaction)
+  c.ties[2]=clamp(c.ties[2]+o.reaction)
+  w.request=false
+  c.cash+=o.fee
+  recordFee(c,o.fee)
+  return true
+}
+// Six playable countries. Guest teams retain their original competition.
+export function places22(w){
+ const ranking=range(countries.length).sort((a,b)=>w.coeff[b]-w.coeff[a]||a-b)
+ const places=countries.map(()=>[0,0,0])
+ for(const [i,[,original]] of europe.entries()){
+   const slots=original.filter(id=>leagueIds.includes(id)).length
+   const weights=[[5,5,4,3,3,1],[3,3,2,2,2,2],[1,1,1,1,1,0]][i]
+   const queue=weights.flatMap((n,j)=>Array(n).fill(ranking[j]))
+   for(let j=0;j<slots;j++)places[queue[j]??ranking[j%ranking.length]][i]++
+ }
+ return places
+}
+export function europe22(w,top){
+ const places=places22(w),taken=new Set()
+ return europe.map(([,original],i)=>{
+   const ids=original.filter(id=>!leagueIds.includes(id))
+   for(const [n,pool] of top.entries()){
+     const winner=w.events.find(e=>e.kind==='cup'&&e.name==='Puchar kraju · '+countries[n])?.winner
+     const order=i===1&&winner!=null?[winner,...pool]:pool
+     for(let j=0;j<places[n][i];j++){
+       const id=order.find(k=>!taken.has(k))
+       taken.add(id);ids.push(id)
+     }
+   }
+   return ids
+ })
+}
+export function objective22(c){
+ const w=c.world
+ const [stat,label,ratio]=c.role==='Obrońca'?['clean','Czyste konta',.6]:c.role==='Pomocnik'?['a','Asysty',.75]:['g','Gole',1]
+ const progress=leaders(c,combined(w,false)).reduce((n,p)=>p.id?n:n+p[stat],0)
+ return {label,progress,target:w.target22??Math.ceil(w.goal*ratio),reward:Math.max(5,Math.round(c.salary*2.5))}
+}
+function finish(c){
+  const w=c.world,d=division(w),t=w.events[d],place=order(t).indexOf(w.me)+1
+  w.end=true
+  const next=w.events.slice(0,leagues.length).map(e=>order(e))
+  const top=countries.map((_,n)=>next[leagues.findIndex(l=>l[1]===n&&l[2]===1)].slice())
+  w.entries=europe22(w,top)
+  w.groups={}
+  const divisions=w.events.filter(e=>e.letter).map(e=>e.ranks.map(a=>a.slice()))
+  for(let i=0;i<3;i++){
+    const lower=divisions[i+1],higher=divisions[i]
+    const down=higher.map(g=>g.at(-1)).sort((a,b)=>w.power[a]-w.power[b])
+    lower.forEach((g,j)=>{
+      const h=higher.find(a=>a.at(-1)===down[j])
+      ;[g[0],h[h.length-1]]=[h.at(-1),g[0]]
+    })
+  }
+  divisions.forEach((groups,i)=>groups.forEach((g,j)=>w.groups['ABCD'[i]+(j+1)]=g))
+  for(const e of w.events.filter(e=>e.kind==='playoff')){
+    const low=next[e.d],high=next[e.upper]
+    for(let i=0;i<e.direct;i++){
+      const index=high.length-1-e.offset*e.direct-i
+      ;[low[i],high[index]]=[high[index],low[i]]
+    }
+    if(e.four){
+      const index=high.length-1-e.direct
+      const promoted=low.indexOf(e.winner)
+      ;[low[promoted],high[index]]=[high[index],low[promoted]]
+    }else if(e.winner===e.ids[0]){
+      const index=high.indexOf(e.ids[1])
+      ;[low[e.direct],high[index]]=[high[index],low[e.direct]]
+    }
+  }
+  w.next=next
+  const change=next.findIndex(ids=>ids.includes(w.me))-d
+  const honors=[]
+  if(change)honors.push(change>0?'Awans':'Spadek')
+  if(place===1)honors.push('Mistrzostwo · '+t.name)
+  const all=leaders(c,combined(w,false)),local=leaders(c,t)
+  const leagueGames=all.filter(p=>!p.id)
+  const score=p=>p.points+p.r+p.star*2+p.clean
+  const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
+  const winners={}
+  for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Gracz świata':all})){
+    const p=best(pool)
+    if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
+  }
+  const xi=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>local.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
+  if(xi.some(p=>!p.id))honors.push('Jedenastka sezonu')
+  const history=[...w.events,combined(w)].map(e=>{
+    const board=leaders(c,e)
+    if((e.winner===w.me&&e.kind!=='league'||e.winner===w.nation)&&board.some(p=>!p.id))honors.push(e.name)
+    const top=['g','a','points'].map((key,i)=>{
+      board.sort((a,b)=>b[key]-a[key])
+      if(board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key]))honors.push(['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
+      return board[0]?.[key]?[board[0].id,board[0][key]]:null
+    })
+    return [e.name||'Świat',e.winner,...top]
+  })
+  for(const e of w.events)for(const [key,line] of Object.entries(e.stats)){
+    const totals=w.records[key]??=[0,0,0,0,0,0,0]
+    line.forEach((v,i)=>totals[i]+=v)
+    if(e.kind==='league')totals[6]=Math.max(totals[6],line[0])
+  }
+  w.history.push({season:c.season,history})
+  const goal=objective22(c)
+  const met=goal.progress>=goal.target
+  if(met)c.targets22=(c.targets22||0)+1
+  const bonus=(met?goal.reward:0)+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
+  const minutes=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season).reduce((sum,g)=>sum+(g.minutes??90),0)
+  w.close22={...goal,met,bonus,minutes}
+  c.cash=Math.round((c.cash+bonus)*100)/100
+  if(place===1)w.medals++
+  c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
+  c.archive??=[]
+  c.archive.push({season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
+  market(c,true)
+}
+export function simulateAbsence(c){
+  const f=upcoming(c),t=f.t,first=t.games.length
+  complete(c)
+  const [a,b,x,y]=t.games.slice(first).find(([i,j])=>i===f.me||j===f.me)
+  return a===f.me?[x,y]:[y,x]
+}
+export function complete(c,r){
+  const w=c.world,f=upcoming(c)
+  resolve(c,r)
+  sync(c)
+  // Complete the same matchday everywhere before a transfer can change the active league.
+  if(f.t.kind==='league'){
+    while(w.calendar[0]?.[0]===f.date){
+      const other=w.events[w.calendar[0][1]]
+      other.pairs=schedule(w,other)
+      resolve(c)
+    }
+    if(f.date===230){market(c,false);if(w.market)return}
+  }
+  seek(c)
+}
+export function advance(c){
+  const w=c.world
+  if(w.end&&c.age>=40)return false
+  if(w.market?.forced&&!w.market.signed)return false
+  const o=w.market?.signed||(w.end&&w.loan)
+  if(o){
+    w.until=o.until??c.season+o.years+(w.end?1:0)
+    w.streak=0
+    w.me=o.id;w.tenure=o.tenure||0;c.salary=o.salary;c.bonus=o.bonus
+    c.ties.splice(0,3,...(o.ties||[o.bench?35:55,50,35]))
+    w.terms=o.terms||{}
+    w.signedSR=o.signedSR??starRating(c)
+    delete w.talk;delete w.notice;delete w.retry
+    c.log.unshift('Nowy klub · '+team(o.id))
+  }
+  const winter=w.market&&!w.market.summer
+  w.market=null
+  if(w.end){
+    if(!o&&(w.until??0)<=c.season+1)w.until=c.season+2
+    delete w.loan
+    w.divisions=w.next
+    for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=clamp(Math.round(.8*w.power[id]+.2*(40+22*(3-leagues[d][2]))+rand(w)*6-3),25,95)
+    for(const roster of w.rosters)roster.forEach((id,j)=>{if(athlete(c,id).age===36)roster[j]+=generation})
+    const ids=shuffle(w,leagueIds)
+    for(let i=0;i<80;i+=2){
+      const a=w.rosters[ids[i]],b=w.rosters[ids[i+1]],j=Math.floor(rand(w)*11)
+      ;[a[j],b[j]]=[b[j],a[j]]
+    }
+    c.age++;c.season++
+    if(c.age>30){
+      const care=Number(!!c.shop?.staff?.physio)+Number((c.well22?.healthy||0)>=25)
+      c.ability=c.ability.map((v,i)=>Math.max(1,v-Math.max(i<2?1:0,Math.ceil((c.age-30)/(i<2?2:5))-(i<2?care:Math.min(1,care)))))
+    }
+    if(c.well22)c.well22.healthy=0
+    season(c)
+  }else if(winter){sync(c);seek(c)}
+  return true
+}

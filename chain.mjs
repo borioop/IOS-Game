@@ -86,21 +86,22 @@ export function advanceChain(s,dt){
   const {hero:h,ball:b}=s
   const flying=Math.hypot(b.vx,b.vy)>.5
   brake(h,dt)
+  const teammates=s.homeKeeper?[...s.mates,s.homeKeeper]:s.mates
   let receiver=null,best=Infinity
-  for(const p of s.mates){
-    const point=intercept(p,b,1.9)
+  for(const p of teammates){
+    const point=intercept(p,b,1.9-.5*(s.challenge||0))
     const d=gap(p,point)
     if(d<best && d<9 && flying){best=d;receiver=p}
   }
-  for(const p of s.mates){
+  for(const p of teammates){
     if(p===receiver){
-      const point=intercept(p,b,1.9)
+      const point=intercept(p,b,1.9-.5*(s.challenge||0))
       chase(p,point.x,point.y,7.6,17,dt)
     }else brake(p,dt)
   }
   for(const p of s.defenders){
     const cut=intercept(p,b,.7)
-    if(flying&&gap(p,cut)<3.6)chase(p,cut.x,cut.y,6.4,13,dt)
+    if(flying&&gap(p,cut)<3.6+1.2*(s.challenge||0))chase(p,cut.x,cut.y,6.4+(s.challenge||0),13,dt)
     else if(gap(p,b)<7)chase(p,b.x,b.y,4.4,10,dt)
     else brake(p,dt)
   }
@@ -115,7 +116,7 @@ export function advanceChain(s,dt){
   for(const p of s.defenders){
     if(gap(p,b)<.68&&b.z<1.84)return stop(s,'Przechwyt rywali')
   }
-  for(const p of s.mates){
+  for(const p of teammates){
     if((p===s.last&&s.elapsed<.4)||gap(p,b)>.84||b.z>2.18)continue
     if(s.offside?.includes(p))return stop(s,'Spalony')
     s.fx?.push({kind:'trap',x:b.x,y:b.y,z:b.z,power:Math.min(1,Math.hypot(b.vx,b.vy)/20)})
@@ -124,7 +125,7 @@ export function advanceChain(s,dt){
     s.receiver={number:p.number,x:p.x,y:p.y}
     s.chainNext=true
     s.events.push({minute:s.minute,kind:'received',number:p.number})
-    return stop(s,'Celne podanie · nr '+p.number)
+    return stop(s,'Celne podanie')
   }
   if(event==='stopped'||s.elapsed>7)stop(s,'Strata piłki')
 }

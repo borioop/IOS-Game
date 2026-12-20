@@ -1,0 +1,176 @@
+{
+  "crowd0": {
+    "text": "forty local supporters against a wire fence on an open village pitch, continuous lively match ambience, scattered applause, chatter, distant calls, steady intensity. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 12,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant0_0": {
+    "text": "forty local supporters against a wire fence on an open village pitch, syncopated claps and a rising wordless terrace chant, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant0_1": {
+    "text": "forty local supporters against a wire fence on an open village pitch, alternating call and response, deep unison oh oh voices, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant0_2": {
+    "text": "forty local supporters against a wire fence on an open village pitch, foot stomps followed by jubilant la la singing, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "crowd1": {
+    "text": "three thousand lively supporters in a small roofed stand, continuous lively match ambience, scattered applause, chatter, distant calls, steady intensity. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 12,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant1_0": {
+    "text": "three thousand lively supporters in a small roofed stand, syncopated claps and a rising wordless terrace chant, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant1_1": {
+    "text": "three thousand lively supporters in a small roofed stand, alternating call and response, deep unison oh oh voices, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant1_2": {
+    "text": "three thousand lively supporters in a small roofed stand, foot stomps followed by jubilant la la singing, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "crowd2": {
+    "text": "fifty thousand football supporters in a vast enclosed arena, continuous lively match ambience, scattered applause, chatter, distant calls, steady intensity. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 12,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant2_0": {
+    "text": "fifty thousand football supporters in a vast enclosed arena, syncopated claps and a rising wordless terrace chant, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant2_1": {
+    "text": "fifty thousand football supporters in a vast enclosed arena, alternating call and response, deep unison oh oh voices, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "chant2_2": {
+    "text": "fifty thousand football supporters in a vast enclosed arena, foot stomps followed by jubilant la la singing, original melody, clean release. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 7,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "rain": {
+    "text": "steady rain on turf and vinyl seats, layered near droplets and roof patter. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 10,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "storm": {
+    "text": "heavy squall pounding corrugated stand roof, waves of rain on grass. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 10,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "wind": {
+    "text": "gusts through open terraces fluttering corner flags. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 10,
+    "loop": true,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "roar": {
+    "text": "home goal sudden enormous joyous crowd eruption with applause. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 5,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "away": {
+    "text": "home fans abruptly fall silent, distant away section celebrating. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 5,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "kick": {
+    "text": "Isolated single pitch-side football sound, powerful instep through leather football, short punchy air thump, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "soft": {
+    "text": "Isolated single pitch-side football sound, short crisp side-foot pass, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "block": {
+    "text": "Isolated single pitch-side football sound, football hitting thigh and jersey, muffled slap, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "glove": {
+    "text": "Isolated single pitch-side football sound, latex goalkeeper gloves firmly parrying an inflated football, supple low rubber slap, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "catch": {
+    "text": "Isolated single pitch-side football sound, two padded latex gloves squeeze leather ball against chest, cloth rustle, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "post": {
+    "text": "Isolated single pitch-side football sound, ball strikes hollow aluminium goalpost, blunt short clank and dull tube vibration, no bell, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "bar": {
+    "text": "Isolated single pitch-side football sound, power shot into aluminium crossbar, brief low horizontal frame rattle, no bell, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "ground": {
+    "text": "Isolated single pitch-side football sound, football bounce on grass, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "net": {
+    "text": "Isolated single pitch-side football sound, football hitting loose nylon goal net, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "roofNet": {
+    "text": "Isolated single pitch-side football sound, football striking tight roof net, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "sideNet": {
+    "text": "Isolated single pitch-side football sound, ball brushing side net, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "whistle": {
+    "text": "Isolated single pitch-side football sound, referee whistle at kick off, no background crowd. Natural location recording. No commentary, music or electronic tones.",
+    "duration_seconds": 1,
+    "loop": false,
+    "model_id": "eleven_text_to_sound_v2"
+  }
+}

@@ -1,0 +1,166 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		AC0000000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AC0000000000000000000002 = { CreatedOnToolsVersion = 16.0; };
+				};
+			};
+			buildConfigurationList = AC0000000000000000000003;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = pl;
+			hasScannedForEncodings = 0;
+			knownRegions = (pl, en, Base);
+			mainGroup = AC0000000000000000000004;
+			productRefGroup = AC0000000000000000000005;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AC0000000000000000000002,);
+		};
+		AC0000000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000006;
+			buildPhases = (
+				AC0000000000000000000007,
+				AC0000000000000000000008,
+				AC0000000000000000000009,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Szatnia;
+			productName = Szatnia;
+			productReference = AC000000000000000000000A;
+			productType = "com.apple.product-type.application";
+		};
+		AC0000000000000000000003 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AC0000000000000000000010, AC0000000000000000000011,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				AC000000000000000000000B,
+				AC000000000000000000000C,
+				AC000000000000000000000D, AC00000000000000000000AB,
+				AC0000000000000000000014,
+				AC0000000000000000000005,
+			);
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000005 = {
+			isa = PBXGroup;
+			children = (AC000000000000000000000A,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000006 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AC0000000000000000000012, AC0000000000000000000013,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000007 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AC000000000000000000000E,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC0000000000000000000008 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC0000000000000000000009 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AC000000000000000000000F, AC00000000000000000000AA, AC0000000000000000000015,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC000000000000000000000A = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Szatnia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC0000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AC0000000000000000000015 = {isa = PBXBuildFile; fileRef = AC0000000000000000000014; };
+		AC000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SzatniaApp.swift; sourceTree = "<group>"; };
+		AC000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AC000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = text.html; name = career.html; path = ../career.html; sourceTree = SOURCE_ROOT; };
+		AC000000000000000000000E = {isa = PBXBuildFile; fileRef = AC000000000000000000000B; };
+		AC00000000000000000000AA = {isa = PBXBuildFile; fileRef = AC00000000000000000000AB; };
+        AC00000000000000000000AB = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+        AC000000000000000000000F = {isa = PBXBuildFile; fileRef = AC000000000000000000000D; };
+		AC0000000000000000000010 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AC0000000000000000000011 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AC0000000000000000000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.8.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.borioop.Szatnia;
+				PRODUCT_NAME = Szatnia;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000013 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.8.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.borioop.Szatnia;
+				PRODUCT_NAME = Szatnia;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+	};
+	rootObject = AC0000000000000000000001;
+}

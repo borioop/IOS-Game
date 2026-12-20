@@ -1,0 +1,217 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
+import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
+import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete} from './world.mjs'
+import {shopPanel} from './shop.mjs'
+function player(nationality=0){
+  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{nationality,trial:4,stage:'offer'})
+  sign(c,0)
+  c.event=false
+  return c
+}
+function match(c,win=true){
+  c.seed=c.played+77
+  const report={seed:c.seed,rating:win?9:4,score:win?[3,0]:[0,2],success:win?4:0,goals:win?2:0,assists:win?1:0,energyUsed:39}
+  assert.equal(settle(c,report),true)
+  assert.equal(settle(c,report),false)
+  delete c.story
+}
+function season(c,win=true){
+  for(let i=0;i<110;i++){
+    match(c,win)
+    if(c.world.end)return
+    resume(c)
+  }
+  assert.fail('Season did not end')
+}
+test('overall uses all five permanent attributes and shop items have individual art',()=>{
+  const c=player()
+  assert.equal(overall(c),16.6)
+  activity(c,2,3)
+  assert.equal(overall(c),17.2)
+  c.energy=1;c.form=9;c.morale=100
+  assert.equal(overall(c),17.2)
+  const art=shopPanel(c).match(/offerPic (?:\w+ shot\d|goods" style="--slot:[^"]+)/g)
+  assert.equal(art.length,29)
+  assert.equal(new Set(art).size,art.length)
+})
+test('league day, extra cup tie, no accidental double settlement',()=>{
+  const c=player()
+  match(c)
+  assert.equal(c.week,1)
+  assert.ok(c.world.events.slice(0,leagues.length).every(e=>e.games.length===e.ids.length/2))
+  resume(c)
+  while(upcoming(c).t.kind==='league'){match(c);resume(c)}
+  const week=c.week
+  assert.equal(upcoming(c).t.kind,'cup')
+  const b=JSON.parse(JSON.stringify(c))
+  assert.deepEqual(setup(b),setup(c))
+  match(c);match(b)
+  assert.equal(b.week,week)
+  assert.equal(JSON.stringify(c),JSON.stringify(b))
+})
+test('winter transfer cannot replay the first half, even after reloading',()=>{
+  let c=player()
+  requestMove(c);requestMove(c)
+  assert.equal(c.ties[0],44)
+  while(!c.world.market){match(c);if(!c.world.market)resume(c)}
+  const w=c.world
+  assert.ok(w.events.slice(0,leagues.length).every(t=>t.round===t.ids.length-1))
+  assert.ok(teams[w.market.offers[0].id][3]!=='Polska')
+  assert.ok(accept(c,0));assert.equal(accept(c,1),false)
+  c=JSON.parse(JSON.stringify(c));resume(c)
+  assert.equal(c.world.me,w.market.signed.id)
+  const half=c.world.divisions[division(c.world)].length-1
+  assert.equal(c.week,half)
+  assert.ok(upcoming(c).date>230)
+  season(c)
+  assert.equal(c.history.filter(h=>h.kind==='league').length,17+half)
+})
+test('loan returns after summer and preserves parent club',()=>{
+  const c=player()
+  do{c.ties[0]=10;match(c);if(!c.world.market)resume(c)}while(!c.world.market)
+  assert.ok(c.world.market.offers[0].loan)
+  accept(c,0);resume(c);assert.notEqual(c.world.me,396)
+  season(c);resume(c)
+  assert.equal(c.world.me,396)
+  assert.equal(c.world.loan,undefined)
+})
+test('promotion, relegation, play-offs, tables, changes to squads and prizes',()=>{
+  const c=player(),w=c.world
+  const rosters=JSON.stringify(w.rosters)
+  season(c)
+  const playoffs=w.events.filter(t=>t.kind==='playoff')
+  assert.equal(playoffs.length,15)
+  assert.equal(playoffs.filter(t=>t.four).length,6)
+  for(const p of playoffs){
+    assert.equal(p.games.length,p.four?3:1)
+    if(p.four){
+      assert.deepEqual(p.ids,standings(w.events[p.d]).slice(2,6))
+      assert.ok(w.next[p.upper].includes(p.winner))
+      assert.ok(!w.next[p.d].includes(p.winner))
+    }
+  }
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7)
+  assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
+  for(const cup of w.events.filter(t=>t.kind==='world')){
+    const games=cup.games.slice(0,18*cup.phase)
+    for(const id of cup.ids){
+      assert.equal(games.filter(([a])=>a===id).length,cup.phase/2)
+      assert.equal(games.filter(([,b])=>b===id).length,cup.phase/2)
+    }
+  }
+  assert.equal(c.archive[0].xi.length,11)
+  assert.equal(standings(w.events[0])[0],396)
+  assert.equal(new Set(w.next.flat()).size,414)
+  for(const t of w.events.slice(0,leagues.length)){
+    for(const p of leaders(c,t)){
+      if(p.role==='Bramkarz')assert.equal(p.g,0)
+      else assert.equal(p.clean,0)
+    }
+    const goals=leaders(c,t).reduce((s,p)=>s+p.g,0)
+    assert.equal(goals,t.games.reduce((s,[,,x,y])=>s+x+y,0))
+  }
+  resume(c)
+  assert.equal(division(w),1)
+  assert.notEqual(JSON.stringify(w.rosters),rosters)
+  season(c,false)
+  assert.ok(w.next[0].includes(396))
+})
+test('nationality without a league, separate captain and 48-team World Cup',()=>{
+  const c=player(47)
+  c.ability.fill(100)
+  for(let i=1;i<=4;i++){
+    season(c)
+    if(i!==4)resume(c)
+  }
+  const w=c.world,t=w.events.find(e=>e.name==='Mistrzostwa świata')
+  assert.equal(t.ids.filter(id=>id>=teams.length).length,30)
+  assert.equal(t.ids.length,48)
+  assert.equal(t.games.length,103)
+  assert.equal(t.winner,w.nation)
+  assert.equal(team(t.winner),nations[47])
+  assert.ok(w.caps>=15)
+  assert.equal(w.history.length,4)
+  assert.equal(w.records[w.nation+'.0'][2],w.caps)
+  assert.equal(athlete(c,0).country,47)
+  resume(c)
+  w.tenure=0
+  assert.equal(duties(c).captain,false)
+  for(let n=0;n<150&&(!upcoming(c).national||w.caps<20);n++){match(c);resume(c)}
+  assert.ok(upcoming(c).national&&w.caps>=20)
+  assert.equal(duties(c).captain,true)
+})
+test('2026/27 source, two distinct colours and double round robin in all 21 tables',()=>{
+  assert.equal(countries.length,6)
+  assert.equal(teams.length,536)
+  assert.equal(leagues.length,21)
+  assert.equal(new Set(leagues.flatMap(l=>l[3])).size,414)
+  assert.equal(new Set(europe.flatMap(l=>l[1])).size,108)
+  assert.equal(new Set(Object.values(nationGroups).flat()).size,54)
+  for(const [name,a,b] of teams){
+    assert.ok(name)
+    assert.match(a+b,/^#[0-9A-F]{6}#[0-9A-F]{6}$/i)
+    assert.notEqual(a,b)
+  }
+  for(const [,n,t,ids] of leagues){
+    const games=new Set()
+    for(let i=0;i<2*(ids.length-1);i++){
+      const round=pairs(ids,i)
+      assert.equal(new Set(round.flat()).size,ids.length)
+      for(const [a,b] of round)games.add(a+'-'+b)
+    }
+    assert.equal(games.size,ids.length*(ids.length-1))
+  }
+})
+test('all academies, two-tone kits and all summer league group sizes',()=>{
+  for(let origin=0;origin<6;origin++){
+    const c=Object.assign(rookie('Jan Lis','Napastnik',9),{origin,nationality:0,trial:4,stage:'offer'})
+    sign(c,0)
+    const w=c.world
+    assert.equal(teams[w.me][3],countries[origin])
+    const {kit}=setup(c)
+    assert.deepEqual([kit.home,kit.homeTrim],teams[w.me].slice(1,3))
+    assert.ok(kit.awayTrim&&kit.away)
+  }
+  const c=player()
+  season(c)
+  const w=c.world
+  for(const [i,t] of w.events.slice(0,21).entries()){
+    const n=t.ids.length
+    assert.equal(w.next[i].length,n)
+    assert.equal(t.games.length,n*(n-1))
+    for(const id of t.ids){
+      const [pts,gf,ga,form,z=0,r=0,p=0]=t.table[id]
+      assert.equal(z*3+r,pts)
+      assert.equal(z+r+p,2*n-2)
+    }
+  }
+  assert.equal(new Set(w.entries.flat()).size,108)
+  assert.equal(new Set(Object.values(w.groups).flat()).size,54)
+})
+test('a Polish third-tier career actually gets a domestic cup fixture',()=>{
+ const c=player()
+ assert.equal(leagues[division(c.world)][2],3)
+ for(let i=0;i<34;i++){
+  const f=upcoming(c)
+  if(f.t.kind==='cup'){
+   assert.equal(f.t.name,'Puchar kraju · Polska')
+   return
+  }
+  match(c)
+  resume(c)
+ }
+ assert.fail('No Polish cup fixture')
+})
+test('an unsuccessful session consumes energy and the round, even across a reload',()=>{
+ const c=player()
+ const before=c.energy,skill=c.ability[0]
+ activity(c,0,0)
+ assert.equal(c.energy,before-18)
+ assert.equal(c.ability[0],skill)
+ const copy=JSON.parse(JSON.stringify(c))
+ activity(copy,0,3)
+ assert.equal(copy.ability[0],skill)
+ assert.equal(copy.energy,c.energy)
+})

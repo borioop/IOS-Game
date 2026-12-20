@@ -55,6 +55,7 @@ export function spawn(sys,e){
       sys.shake=Math.max(sys.shake,1+2*p)
       return
     case 'sideNet':case 'roofNet':
+      sys.shake=Math.max(sys.shake,.7+1.6*p)
       flash(sys,e,.4,.25,'#d8fbff')
       return
     case 'goal':

@@ -32,13 +32,13 @@ export function approach(s,kind,power=.65){
   const rate=heading ? 1.9 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
   // A header crosses the frame fast, so even the hardest one keeps a fair window.
   const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
-  const path={stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
+  const path={surface:s.weather,stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
     pressure,skill:s.attrs.technique,rebound:!!s.rebound,bounces:[]}
   if(path.stationary)return path
 
   // Simulate the incoming ball once at native physics speed. Playback speed
   // depends on the pull, so a change of power never changes the bounce arc.
-  const b={x:0,y:12,vx:direction*(heading?10:4.7),vy:(random()-.5)*1.5,
+  const b={surface:s.weather,x:0,y:12,vx:direction*(heading?10:4.7),vy:(random()-.5)*1.5,
     z:heading?1.6:.13+random()*(s.rebound?.31:.16),
     vz:heading?1.72+random()*.36:s.rebound?1.9+random()*.6:.65+random()*1.25,
     spin:incoming?.spin??((random()<.5?-1:1)*(.38+.62*random()))}
@@ -62,7 +62,7 @@ export function approach(s,kind,power=.65){
   path.frames=[{...b,turn:random()*Math.PI,roll:0}]
   for(let i=1;i<=count;i++){
     const prev=path.frames[i-1]
-    stepBall(b,dt)
+    stepBall(b,dt,s.weather?.wind||0)
     const bounce=prev.vz<0 && b.vz>0
     if(bounce)path.bounces.push({at:i/count,power:Math.min(1,-prev.vz/6)})
     path.frames.push({...b,z:bounce ? .11 : b.z,turn:prev.turn+dt*b.spin*11,
@@ -79,12 +79,12 @@ export function position(path,t,w,h){
   const i=Math.min(last-1,Math.floor(f*last))
   const value=k=>frames[i][k]+(frames[i+1][k]-frames[i][k])*(f*last-i)
   const fraction=value('x')/frames[last].x
-  const x=w/2+path.direction*(fraction-.5)*(w+2*r+8)
+  const x=w/2+path.direction*(fraction-.5)*(w+2*r+8)+(path.surface?.wind||0)*w*.004*Math.sin(Math.PI*f)
   const depth=(value('y')-12)*.038*h
   const ground=.765*h+depth
   const y=path.heading ? (.324-(value('z')-1.6)*.36)*h+depth
     : ground-r-(value('z')-.11)*Math.min(r*3.1,h*.34)
-  return {x,y,r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
+  return {x,y:Math.max(r+10,Math.min(h-r-10,y)),r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
 }
 
 // All impact coordinates use the last visible ball, not the next simulation frame.

@@ -46,14 +46,14 @@ const panels=vertices.map(v=>{
     (w[0]*Math.cos(a)+w[1]*Math.sin(a))*v[2]-w[2]*Math.hypot(v[0],v[1]))
   return adjacent.sort((p,q)=>order(p)-order(q)).map(w=>[unit(v.map((n,i)=>2*n+w[i])),unit(w.map((n,i)=>2*n+v[i]))])
 })
-function football(c,{x,y,r,turn,roll=0}){
+function football(c,{x,y,r,turn,roll=0},winter){
   c.save()
   c.translate(x,y)
   c.scale(r,r)
   c.shadowBlur=8
   c.shadowColor='#0009'
   c.shadowOffsetY=2
-  disc(c,0,0,1,'#fcfff9')
+  disc(c,0,0,1,winter?'#ff8c17':'#fcfff9')
   c.shadowBlur=c.shadowOffsetY=0
   c.clip()
   c.rotate(.31+roll)
@@ -171,7 +171,7 @@ function effects(c,contact,ball,dt){
       const v=ball.r*(2.5+5*power)*(.4+.6*Math.random())
       fx.parts.push({type:'blade',x:ball.x+(Math.random()-.5)*ball.r,y:ball.ground,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
         rot:Math.random()*6,vrot:(Math.random()-.5)*20,len:ball.r*(.12+.1*Math.random()),age:0,life:.5+.3*Math.random(),
-        color:['#c3f58a','#82d968','#5bb85e','#e9ffc0'][i%4]})
+        color:path.surface?.sky==='snow'?'#f9ffff':['wet','rain','storm'].includes(path.surface?.sky)?'#bdeaff':['#c3f58a','#82d968','#5bb85e','#e9ffc0'][i%4]})
     }
     fx.parts.push({type:'dust',x:ball.x,y:ball.ground-ball.r*.2,r:ball.r*(.8+power),age:0,life:.55})
   }
@@ -264,9 +264,14 @@ export function strikeFlash(c,mark,ball){
   c.restore()
 }
 
+import {sceneLight,turf,precipitation} from './weather.mjs'
 export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
   c.drawImage(pitch(w,h),0,0)
+  const surface=contact?.path?.surface
+  sceneLight(c,w,h,surface)
+  turf(c,w,h,surface,h*.402)
+  precipitation(c,w,h,surface,true)
   const {x,y,r,ground}=ball
   const altitude=Math.max(0,(ground-y-r)/r)
   c.save()
@@ -289,7 +294,7 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillText(title,w/2,h*(aim.kind==='header'?.635:.19))
   c.font='600 '+Math.min(14,w*.036)+'px system-ui'
   c.fillStyle='#d9ffe9'
-  if(!contact?.path?.stationary)c.fillText('Brak kontaktu nie kończy akcji · stukaj, aż trafisz w piłkę',w/2,h*(aim.kind==='header'?.672:.225))
+  if(!contact?.path?.stationary)c.fillText('Stukaj, aż trafisz w piłkę',w/2,h*(aim.kind==='header'?.672:.225))
   const width=Math.min(w*.64,320)
   c.fillStyle='#ffffff33'
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width,4)
@@ -297,8 +302,9 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width*remaining,4)
   c.font='bold 14px system-ui'
   c.fillStyle='white'
+  c.fillStyle=surface?.sky==='snow'?'#081830':'white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
-  football(c,ball)
+  football(c,ball,surface?.sky==='snow')
   // A ball in the air at hip height can be struck first time.
   if(aim.kind!=='header'&&aim.kind!=='pass'&&(ball.air??0)>.55&&!contact?.path?.stationary){
     c.font='900 '+Math.min(15,w*.04)+'px system-ui'

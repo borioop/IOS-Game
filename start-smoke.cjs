@@ -1,0 +1,57 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
+ try{
+ const p=await b.newPage({hasTouch:true,viewport:{width:390,height:844}})
+ p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))})
+ p.on('pageerror',console.error)
+ p.setDefaultTimeout(7500)
+ await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
+ await p.setContent('<style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe sandbox="allow-scripts" src="http://game.test/career.html"></iframe>')
+ const f=p.frames()[1]
+ const tap=id=>f.tap('[data-id="'+id+'"]')
+ await tap('new')
+ await tap('create')
+ await f.waitForSelector('[data-id="drill0"]')
+ await tap('drill0')
+ await f.frameLocator('#arena').locator('canvas').waitFor()
+ console.log('sandbox OK')
+ await p.goto('http://game.test/career.html')
+ for(const [width,height] of [[320,568],[390,844],[430,932],[844,390],[1024,768],[1366,1024]]){
+  await p.setViewportSize({width,height})
+  const box=await p.locator('.locker svg').boundingBox()
+  assert.ok(Math.abs(box.width/box.height-.8)<.001)
+  assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  console.log(width,height,box.width,box.height)
+  await p.screenshot({path:'/tmp/test'+width+'.png',fullPage:true})
+ }
+ await p.tap('[data-id="new"]')
+ await p.fill('[name="number"]','101')
+ await p.tap('[data-id="create"]')
+ assert.ok(await p.isVisible('form'))
+ await p.tap('dialog [aria-label=Zamknij]')
+ await p.fill('[name="number"]','7')
+ await p.tap('[data-id="create"]')
+ await p.reload()
+ await p.waitForSelector('[data-id="drill0"]')
+ await p.setViewportSize({width:390,height:844})
+ for(let i=0;i<6;i++){
+  await p.reload()
+  await p.tap('[data-id="settings"]')
+  await p.tap('[data-id="demo"]')
+  await p.tap('[data-id="train"]')
+  await p.tap('[data-id="drill'+i+'"]')
+  const frame=p.frameLocator('#arena')
+  await frame.locator('b').filter({hasText:'Próba 1/3'}).first().waitFor()
+  assert.equal(await p.locator("nav").count(),0)
+  console.log(i,await frame.locator('output').innerText())
+  await p.screenshot({path:'/tmp/match-training-'+i+'.png'})
+  if(i){
+   await p.mouse.move(190,450);await p.mouse.down()
+   await p.mouse.move(190,570,{steps:5});await p.mouse.up()
+   await frame.locator('body.contact canvas').waitFor()
+  }
+ }
+ }finally{await b.close()}
+})()

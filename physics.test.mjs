@@ -74,3 +74,24 @@ test('A strike far under the ball dips like a falling leaf instead of ballooning
   assert.ok(flight(1).apex<7)
   assert.equal(kick({x:0,y:20,z:.11},{power:.9,lift:.2,kind:'shot'}).dip,0)
 })
+test('both side nets absorb shots and record local impulse, not a second goal',()=>{
+ for(const side of [-1,1]){
+  const b={x:side*3.1,y:.14,z:.9,vx:side*8,vy:-19,vz:0,spin:0,hits:[]}
+  const events=[]
+  for(let i=0;i<60;i++)events.push(stepBall(b,1/120))
+  assert.equal(events.filter(e=>e==='goal').length,1)
+  assert.equal(b.sideImpact.side,side)
+  assert.ok(b.sideImpact.age>.25&&b.sideImpact.power>0)
+  assert.ok(Math.abs(b.x)<3.55)
+  assert.equal(b.hits.filter(e=>e.kind==='sideNet').length,1)
+ }
+})
+test('outside of mesh rebounds an off-target ball without scoring',async()=>{
+ const {sideContact}=await import('./physics.mjs')
+ for(const side of [-1,1]){
+  const b={x:3.74*side,y:-.7,z:.4,vx:-10*side,vy:-9,vz:0}
+  sideContact(b,.01,false)
+  assert.equal(b.sideImpact.inside,false)
+  assert.ok(b.vx*side>0&&!b.inNet)
+ }
+})

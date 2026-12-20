@@ -1,0 +1,1580 @@
+[
+  {
+    "skill": 0,
+    "age": 40,
+    "played": 866,
+    "kept": 2,
+    "targets": 4,
+    "first": null,
+    "missed": 76,
+    "injuries": 13,
+    "cards": 121,
+    "ratings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      751,
+      101,
+      13,
+      1,
+      0,
+      0
+    ],
+    "years": [
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 6,
+          "reward": 5,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2880
+        },
+        "season": 1,
+        "tier": 3,
+        "cash": 17.88,
+        "ad": 67,
+        "gross": 81,
+        "ovr": 20.2,
+        "sr": 2,
+        "energy": 61,
+        "opportunities": 4.76
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 0,
+          "target": 4,
+          "reward": 5,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2430
+        },
+        "season": 2,
+        "tier": 3,
+        "cash": 78.09,
+        "ad": 124,
+        "gross": 194,
+        "ovr": 22.4,
+        "sr": 2,
+        "energy": 62,
+        "opportunities": 4.87
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 0,
+          "target": 3,
+          "reward": 5,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2520
+        },
+        "season": 3,
+        "tier": 3,
+        "cash": 112.46,
+        "ad": 194,
+        "gross": 333,
+        "ovr": 24.6,
+        "sr": 3,
+        "energy": 61,
+        "opportunities": 5.06
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 1,
+          "target": 3,
+          "reward": 35,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3330
+        },
+        "season": 4,
+        "tier": 2,
+        "cash": 630.61,
+        "ad": 746,
+        "gross": 979,
+        "ovr": 29.4,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 4.89
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 3,
+          "reward": 35,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3330
+        },
+        "season": 5,
+        "tier": 3,
+        "cash": 1071.52,
+        "ad": 1284,
+        "gross": 1594,
+        "ovr": 32.4,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 5.15
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 4,
+          "reward": 5,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2790
+        },
+        "season": 6,
+        "tier": 3,
+        "cash": 1090.2,
+        "ad": 1356,
+        "gross": 1707,
+        "ovr": 36,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 5.31
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 1,
+          "target": 4,
+          "reward": 43,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2880
+        },
+        "season": 7,
+        "tier": 2,
+        "cash": 1414.94,
+        "ad": 1687,
+        "gross": 2146,
+        "ovr": 38.8,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.33
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 1,
+          "target": 3,
+          "reward": 43,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2700
+        },
+        "season": 8,
+        "tier": 2,
+        "cash": 1911.94,
+        "ad": 2257,
+        "gross": 2806,
+        "ovr": 41.8,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 5.3
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 3,
+          "reward": 75,
+          "met": true,
+          "bonus": 75,
+          "minutes": 2970
+        },
+        "season": 9,
+        "tier": 2,
+        "cash": 2661.68,
+        "ad": 3072,
+        "gross": 3830,
+        "ovr": 44.2,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.37
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 5,
+          "target": 5,
+          "reward": 75,
+          "met": true,
+          "bonus": 105,
+          "minutes": 2880
+        },
+        "season": 10,
+        "tier": 3,
+        "cash": 3776.28,
+        "ad": 4134,
+        "gross": 5119,
+        "ovr": 43.2,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.54
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 6,
+          "reward": 68,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3420
+        },
+        "season": 11,
+        "tier": 2,
+        "cash": 4734.83,
+        "ad": 5219,
+        "gross": 6368,
+        "ovr": 47.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.49
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 6,
+          "reward": 53,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3600
+        },
+        "season": 12,
+        "tier": 2,
+        "cash": 5753.2,
+        "ad": 6245,
+        "gross": 7569,
+        "ovr": 48,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.62
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 6,
+          "reward": 95,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3330
+        },
+        "season": 13,
+        "tier": 2,
+        "cash": 6967.64,
+        "ad": 7533,
+        "gross": 9154,
+        "ovr": 49.4,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.73
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 6,
+          "reward": 50,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2880
+        },
+        "season": 14,
+        "tier": 2,
+        "cash": 7852.36,
+        "ad": 8543,
+        "gross": 10307,
+        "ovr": 49.2,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.85
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 4,
+          "reward": 50,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2790
+        },
+        "season": 15,
+        "tier": 2,
+        "cash": 8462.59,
+        "ad": 9218,
+        "gross": 11119,
+        "ovr": 51.2,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.94
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 6,
+          "target": 4,
+          "reward": 50,
+          "met": true,
+          "bonus": 50,
+          "minutes": 2790
+        },
+        "season": 16,
+        "tier": 2,
+        "cash": 9124.8,
+        "ad": 9877,
+        "gross": 11950,
+        "ovr": 46.2,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.05
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 7,
+          "reward": 88,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2880
+        },
+        "season": 17,
+        "tier": 2,
+        "cash": 9992.54,
+        "ad": 10827,
+        "gross": 13122,
+        "ovr": 44.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.08
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 1,
+          "target": 5,
+          "reward": 88,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2700
+        },
+        "season": 18,
+        "tier": 2,
+        "cash": 11198.54,
+        "ad": 11968,
+        "gross": 14452,
+        "ovr": 43.8,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.08
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 0,
+          "target": 3,
+          "reward": 40,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3060
+        },
+        "season": 19,
+        "tier": 2,
+        "cash": 11607.84,
+        "ad": 12546,
+        "gross": 15123,
+        "ovr": 42.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.02
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 3,
+          "reward": 40,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2070
+        },
+        "season": 20,
+        "tier": 3,
+        "cash": 11886.95,
+        "ad": 12945,
+        "gross": 15574,
+        "ovr": 42.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.05
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 4,
+          "reward": 35,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3150
+        },
+        "season": 21,
+        "tier": 2,
+        "cash": 12410.47,
+        "ad": 13515,
+        "gross": 16273,
+        "ovr": 41.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.08
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 4,
+          "reward": 155,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2970
+        },
+        "season": 22,
+        "tier": 2,
+        "cash": 13761.33,
+        "ad": 14828,
+        "gross": 17930,
+        "ovr": 41.6,
+        "sr": 3,
+        "energy": 58,
+        "opportunities": 6.09
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 5,
+          "reward": 263,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3330
+        },
+        "season": 23,
+        "tier": 2,
+        "cash": 17326.74,
+        "ad": 18881,
+        "gross": 22427,
+        "ovr": 42.6,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.09
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 4,
+          "reward": 263,
+          "met": true,
+          "bonus": 263,
+          "minutes": 3240
+        },
+        "season": 24,
+        "tier": 3,
+        "cash": 21444.79,
+        "ad": 23060,
+        "gross": 27344,
+        "ovr": 41,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 6.2
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 9,
+          "reward": 433,
+          "met": false,
+          "bonus": 173,
+          "minutes": 2970
+        },
+        "season": 25,
+        "tier": 2,
+        "cash": 27310.89,
+        "ad": 28409,
+        "gross": 34218,
+        "ovr": 40,
+        "sr": 3,
+        "energy": 58,
+        "opportunities": 6.26
+      }
+    ]
+  },
+  {
+    "skill": 1,
+    "age": 40,
+    "played": 1098,
+    "kept": 2,
+    "targets": 12,
+    "first": 24,
+    "missed": 91,
+    "injuries": 21,
+    "cards": 174,
+    "ratings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      634,
+      343,
+      99,
+      19,
+      3,
+      0
+    ],
+    "years": [
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 6,
+          "target": 6,
+          "reward": 5,
+          "met": true,
+          "bonus": 5,
+          "minutes": 3060
+        },
+        "season": 1,
+        "tier": 3,
+        "cash": 23.6,
+        "ad": 81,
+        "gross": 128,
+        "ovr": 24.8,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 5
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 7,
+          "reward": 5,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3060
+        },
+        "season": 2,
+        "tier": 3,
+        "cash": 190.74,
+        "ad": 162,
+        "gross": 321,
+        "ovr": 34,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 5.39
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 4,
+          "reward": 35,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3150
+        },
+        "season": 3,
+        "tier": 2,
+        "cash": 731.91,
+        "ad": 711,
+        "gross": 1113,
+        "ovr": 43.4,
+        "sr": 3,
+        "energy": 60,
+        "opportunities": 5.45
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 7,
+          "target": 4,
+          "reward": 35,
+          "met": true,
+          "bonus": 63,
+          "minutes": 2970
+        },
+        "season": 4,
+        "tier": 2,
+        "cash": 1627.12,
+        "ad": 1265,
+        "gross": 2215,
+        "ovr": 48.4,
+        "sr": 5,
+        "energy": 59,
+        "opportunities": 6
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 8,
+          "reward": 35,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3240
+        },
+        "season": 5,
+        "tier": 2,
+        "cash": 2479.48,
+        "ad": 1877,
+        "gross": 3327,
+        "ovr": 52.8,
+        "sr": 5,
+        "energy": 59,
+        "opportunities": 6.35
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 13,
+          "target": 5,
+          "reward": 395,
+          "met": true,
+          "bonus": 395,
+          "minutes": 3150
+        },
+        "season": 6,
+        "tier": 2,
+        "cash": 6518.98,
+        "ad": 4872,
+        "gross": 8073,
+        "ovr": 58.2,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 6.71
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 11,
+          "target": 13,
+          "reward": 395,
+          "met": false,
+          "bonus": 158,
+          "minutes": 2970
+        },
+        "season": 7,
+        "tier": 2,
+        "cash": 14370.73,
+        "ad": 10707,
+        "gross": 17133,
+        "ovr": 61.8,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 6.97
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 12,
+          "reward": 395,
+          "met": false,
+          "bonus": 474,
+          "minutes": 2790
+        },
+        "season": 8,
+        "tier": 2,
+        "cash": 26117.34,
+        "ad": 16781,
+        "gross": 29556,
+        "ovr": 59.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.16
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 6,
+          "target": 10,
+          "reward": 395,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2970
+        },
+        "season": 9,
+        "tier": 1,
+        "cash": 34324.43,
+        "ad": 22806,
+        "gross": 38602,
+        "ovr": 60.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.19
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 7,
+          "target": 8,
+          "reward": 395,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3330
+        },
+        "season": 10,
+        "tier": 1,
+        "cash": 47081.72,
+        "ad": 29890,
+        "gross": 52332,
+        "ovr": 61.2,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.28
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 8,
+          "target": 8,
+          "reward": 395,
+          "met": true,
+          "bonus": 395,
+          "minutes": 3330
+        },
+        "season": 11,
+        "tier": 1,
+        "cash": 59226.07,
+        "ad": 36456,
+        "gross": 65115,
+        "ovr": 57.8,
+        "sr": 6,
+        "energy": 58,
+        "opportunities": 7.35
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 9,
+          "reward": 395,
+          "met": false,
+          "bonus": 158,
+          "minutes": 3330
+        },
+        "season": 12,
+        "tier": 2,
+        "cash": 71310.67,
+        "ad": 43449,
+        "gross": 78947,
+        "ovr": 61.4,
+        "sr": 6,
+        "energy": 58,
+        "opportunities": 7.52
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 7,
+          "target": 6,
+          "reward": 488,
+          "met": true,
+          "bonus": 488,
+          "minutes": 3060
+        },
+        "season": 13,
+        "tier": 1,
+        "cash": 82611.82,
+        "ad": 50727,
+        "gross": 91588,
+        "ovr": 61.6,
+        "sr": 6,
+        "energy": 58,
+        "opportunities": 7.58
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 8,
+          "target": 8,
+          "reward": 488,
+          "met": true,
+          "bonus": 1268,
+          "minutes": 2880
+        },
+        "season": 14,
+        "tier": 2,
+        "cash": 96445.39,
+        "ad": 59184,
+        "gross": 106896,
+        "ovr": 59.4,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.67
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 9,
+          "reward": 1535,
+          "met": false,
+          "bonus": 614,
+          "minutes": 2970
+        },
+        "season": 15,
+        "tier": 1,
+        "cash": 128878.99,
+        "ad": 86097,
+        "gross": 143181,
+        "ovr": 61.4,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.67
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 1,
+          "target": 6,
+          "reward": 1535,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2610
+        },
+        "season": 16,
+        "tier": 1,
+        "cash": 159805.19,
+        "ad": 106281,
+        "gross": 177315,
+        "ovr": 61.2,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.68
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 3,
+          "reward": 1535,
+          "met": true,
+          "bonus": 1535,
+          "minutes": 3150
+        },
+        "season": 17,
+        "tier": 1,
+        "cash": 201816.89,
+        "ad": 130002,
+        "gross": 223822,
+        "ovr": 59.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.73
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 10,
+          "reward": 1535,
+          "met": false,
+          "bonus": 0,
+          "minutes": 2700
+        },
+        "season": 18,
+        "tier": 1,
+        "cash": 240415.51,
+        "ad": 152502,
+        "gross": 266820,
+        "ovr": 59.4,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.77
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 10,
+          "reward": 1535,
+          "met": false,
+          "bonus": 614,
+          "minutes": 3240
+        },
+        "season": 19,
+        "tier": 1,
+        "cash": 281632.57,
+        "ad": 177074,
+        "gross": 312244,
+        "ovr": 56.4,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.79
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 8,
+          "target": 5,
+          "reward": 1535,
+          "met": true,
+          "bonus": 2763,
+          "minutes": 3600
+        },
+        "season": 20,
+        "tier": 2,
+        "cash": 332984.01,
+        "ad": 205352,
+        "gross": 369166,
+        "ovr": 51.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.84
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 15,
+          "target": 9,
+          "reward": 100,
+          "met": true,
+          "bonus": 100,
+          "minutes": 3420
+        },
+        "season": 21,
+        "tier": 2,
+        "cash": 353244.23,
+        "ad": 218260,
+        "gross": 391877,
+        "ovr": 50.8,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.86
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 2,
+          "target": 14,
+          "reward": 100,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3510
+        },
+        "season": 22,
+        "tier": 2,
+        "cash": 355902.57,
+        "ad": 220062,
+        "gross": 395097,
+        "ovr": 50.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.84
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 4,
+          "target": 4,
+          "reward": 153,
+          "met": true,
+          "bonus": 153,
+          "minutes": 3330
+        },
+        "season": 23,
+        "tier": 2,
+        "cash": 358706.88,
+        "ad": 222141,
+        "gross": 398324,
+        "ovr": 50.6,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.81
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 7,
+          "target": 6,
+          "reward": 153,
+          "met": true,
+          "bonus": 153,
+          "minutes": 3600
+        },
+        "season": 24,
+        "tier": 2,
+        "cash": 362443.14,
+        "ad": 224949,
+        "gross": 402728,
+        "ovr": 50,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.79
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 8,
+          "reward": 153,
+          "met": true,
+          "bonus": 153,
+          "minutes": 3600
+        },
+        "season": 25,
+        "tier": 2,
+        "cash": 367011.19,
+        "ad": 227643,
+        "gross": 407963,
+        "ovr": 50,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 7.79
+      }
+    ]
+  },
+  {
+    "skill": 2,
+    "age": 40,
+    "played": 1230,
+    "kept": 4,
+    "targets": 13,
+    "first": 19,
+    "missed": 79,
+    "injuries": 12,
+    "cards": 168,
+    "ratings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      308,
+      451,
+      350,
+      114,
+      7,
+      0
+    ],
+    "years": [
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 3,
+          "target": 6,
+          "reward": 28,
+          "met": false,
+          "bonus": 0,
+          "minutes": 3510
+        },
+        "season": 1,
+        "tier": 2,
+        "cash": 240.4,
+        "ad": 306,
+        "gross": 414,
+        "ovr": 32.8,
+        "sr": 3,
+        "energy": 59,
+        "opportunities": 4.92
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 14,
+          "target": 4,
+          "reward": 28,
+          "met": true,
+          "bonus": 28,
+          "minutes": 3690
+        },
+        "season": 2,
+        "tier": 2,
+        "cash": 1101.26,
+        "ad": 872,
+        "gross": 1507,
+        "ovr": 49.4,
+        "sr": 5,
+        "energy": 60,
+        "opportunities": 5.76
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 17,
+          "target": 14,
+          "reward": 28,
+          "met": true,
+          "bonus": 50,
+          "minutes": 4140
+        },
+        "season": 3,
+        "tier": 2,
+        "cash": 2088.62,
+        "ad": 1486,
+        "gross": 2731,
+        "ovr": 55,
+        "sr": 6,
+        "energy": 59,
+        "opportunities": 6.29
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 8,
+          "target": 16,
+          "reward": 1248,
+          "met": false,
+          "bonus": 499,
+          "minutes": 2880
+        },
+        "season": 4,
+        "tier": 1,
+        "cash": 36658.67,
+        "ad": 25070,
+        "gross": 39231,
+        "ovr": 56.8,
+        "sr": 6,
+        "energy": 58,
+        "opportunities": 6.66
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 16,
+          "target": 9,
+          "reward": 1248,
+          "met": true,
+          "bonus": 5240,
+          "minutes": 2970
+        },
+        "season": 5,
+        "tier": 1,
+        "cash": 75194.44,
+        "ad": 45547,
+        "gross": 81634,
+        "ovr": 62.8,
+        "sr": 7,
+        "energy": 58,
+        "opportunities": 7.01
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 15,
+          "target": 16,
+          "reward": 1248,
+          "met": false,
+          "bonus": 2495,
+          "minutes": 2880
+        },
+        "season": 6,
+        "tier": 1,
+        "cash": 115007.21,
+        "ad": 66044,
+        "gross": 124419,
+        "ovr": 63.4,
+        "sr": 7,
+        "energy": 58,
+        "opportunities": 7.26
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 5,
+          "target": 15,
+          "reward": 1248,
+          "met": false,
+          "bonus": 499,
+          "minutes": 2700
+        },
+        "season": 7,
+        "tier": 1,
+        "cash": 146450.71,
+        "ad": 83927,
+        "gross": 158331,
+        "ovr": 65.6,
+        "sr": 7,
+        "energy": 59,
+        "opportunities": 7.4
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 16,
+          "target": 7,
+          "reward": 820,
+          "met": true,
+          "bonus": 820,
+          "minutes": 2970
+        },
+        "season": 8,
+        "tier": 1,
+        "cash": 172533.86,
+        "ad": 98972,
+        "gross": 186564,
+        "ovr": 67,
+        "sr": 7,
+        "energy": 59,
+        "opportunities": 7.5
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 16,
+          "reward": 820,
+          "met": false,
+          "bonus": 984,
+          "minutes": 3150
+        },
+        "season": 9,
+        "tier": 1,
+        "cash": 196023.43,
+        "ad": 113106,
+        "gross": 212912,
+        "ovr": 73,
+        "sr": 8,
+        "energy": 59,
+        "opportunities": 7.64
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 11,
+          "target": 10,
+          "reward": 820,
+          "met": true,
+          "bonus": 1804,
+          "minutes": 3060
+        },
+        "season": 10,
+        "tier": 1,
+        "cash": 227790.72,
+        "ad": 130206,
+        "gross": 247135,
+        "ovr": 73.4,
+        "sr": 8,
+        "energy": 59,
+        "opportunities": 7.76
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 7,
+          "target": 12,
+          "reward": 820,
+          "met": false,
+          "bonus": 328,
+          "minutes": 3150
+        },
+        "season": 11,
+        "tier": 1,
+        "cash": 249902.8,
+        "ad": 143352,
+        "gross": 272012,
+        "ovr": 79.8,
+        "sr": 8,
+        "energy": 59,
+        "opportunities": 7.85
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 9,
+          "reward": 820,
+          "met": true,
+          "bonus": 2132,
+          "minutes": 3060
+        },
+        "season": 12,
+        "tier": 2,
+        "cash": 276028.85,
+        "ad": 156920,
+        "gross": 301094,
+        "ovr": 80.6,
+        "sr": 8,
+        "energy": 59,
+        "opportunities": 8
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 15,
+          "target": 10,
+          "reward": 740,
+          "met": true,
+          "bonus": 1332,
+          "minutes": 3330
+        },
+        "season": 13,
+        "tier": 1,
+        "cash": 301168.27,
+        "ad": 171887,
+        "gross": 328743,
+        "ovr": 80.8,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.11
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 18,
+          "target": 15,
+          "reward": 740,
+          "met": true,
+          "bonus": 2812,
+          "minutes": 3060
+        },
+        "season": 14,
+        "tier": 1,
+        "cash": 328158.73,
+        "ad": 185881,
+        "gross": 358524,
+        "ovr": 81.8,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.18
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 13,
+          "target": 18,
+          "reward": 740,
+          "met": false,
+          "bonus": 1184,
+          "minutes": 3150
+        },
+        "season": 15,
+        "tier": 1,
+        "cash": 350953,
+        "ad": 198859,
+        "gross": 383879,
+        "ovr": 84.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.25
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 14,
+          "target": 14,
+          "reward": 740,
+          "met": true,
+          "bonus": 1924,
+          "minutes": 3330
+        },
+        "season": 16,
+        "tier": 1,
+        "cash": 377671.14,
+        "ad": 213152,
+        "gross": 413077,
+        "ovr": 78.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.32
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 9,
+          "target": 14,
+          "reward": 740,
+          "met": false,
+          "bonus": 2368,
+          "minutes": 3420
+        },
+        "season": 17,
+        "tier": 1,
+        "cash": 414314.58,
+        "ad": 233820,
+        "gross": 452711,
+        "ovr": 69.6,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.38
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 30,
+          "target": 10,
+          "reward": 740,
+          "met": true,
+          "bonus": 1924,
+          "minutes": 4050
+        },
+        "season": 18,
+        "tier": 2,
+        "cash": 443184.12,
+        "ad": 249538,
+        "gross": 484963,
+        "ovr": 68.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.44
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 19,
+          "target": 27,
+          "reward": 740,
+          "met": false,
+          "bonus": 1776,
+          "minutes": 4050
+        },
+        "season": 19,
+        "tier": 2,
+        "cash": 472623.23,
+        "ad": 266418,
+        "gross": 517606,
+        "ovr": 68.8,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.49
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 19,
+          "target": 18,
+          "reward": 600,
+          "met": true,
+          "bonus": 840,
+          "minutes": 3240
+        },
+        "season": 20,
+        "tier": 1,
+        "cash": 494921.91,
+        "ad": 279621,
+        "gross": 542123,
+        "ovr": 68.8,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.49
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 11,
+          "target": 18,
+          "reward": 600,
+          "met": false,
+          "bonus": 720,
+          "minutes": 3240
+        },
+        "season": 21,
+        "tier": 1,
+        "cash": 519557.4,
+        "ad": 294039,
+        "gross": 569058,
+        "ovr": 68.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.48
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 6,
+          "target": 12,
+          "reward": 600,
+          "met": false,
+          "bonus": 240,
+          "minutes": 3060
+        },
+        "season": 22,
+        "tier": 1,
+        "cash": 537478.24,
+        "ad": 303966,
+        "gross": 589026,
+        "ovr": 69,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.47
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 11,
+          "target": 8,
+          "reward": 600,
+          "met": true,
+          "bonus": 1080,
+          "minutes": 3150
+        },
+        "season": 23,
+        "tier": 1,
+        "cash": 555854.57,
+        "ad": 314256,
+        "gross": 609282,
+        "ovr": 69.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.47
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 5,
+          "target": 12,
+          "reward": 600,
+          "met": false,
+          "bonus": 240,
+          "minutes": 3330
+        },
+        "season": 24,
+        "tier": 1,
+        "cash": 575250.11,
+        "ad": 325617,
+        "gross": 631313,
+        "ovr": 68.2,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.47
+      },
+      {
+        "objective": {
+          "label": "Asysty",
+          "progress": 18,
+          "target": 7,
+          "reward": 1013,
+          "met": true,
+          "bonus": 1013,
+          "minutes": 3330
+        },
+        "season": 25,
+        "tier": 1,
+        "cash": 595539.87,
+        "ad": 338754,
+        "gross": 654531,
+        "ovr": 68,
+        "sr": 9,
+        "energy": 59,
+        "opportunities": 8.47
+      }
+    ]
+  }
+]
