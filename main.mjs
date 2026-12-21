@@ -15,19 +15,37 @@ const clips=[]
 let replayAt=0,recordAt=0,writeAt=0,replayed=false
 function resetReplay(){clips.length=0;replayed=false;recordAt=writeAt=replayAt=0}
 function remember(now){
- if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<55)return
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<32)return
  recordAt=now
- const tile=clips[writeAt]??=document.createElement('canvas')
- tile.width=Math.min(360,innerWidth)
- tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
+ let tile=clips[writeAt]
+ if(!tile){
+   tile=clips[writeAt]=document.createElement('canvas')
+   tile.width=Math.min(360,innerWidth)
+   tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
+ }
  tile.getContext('2d').drawImage(canvas,0,0,tile.width,tile.height)
- writeAt=(writeAt+1)%38
+ writeAt=(writeAt+1)%68
 }
 function replay(now){
  if(!replayAt)return false
- const i=Math.floor((now-replayAt)/74)
+ const i=Math.floor((now-replayAt)/66)
  if(i>=clips.length){replayAt=0;after=2.1;return false}
- ctx.drawImage(clips[((clips.length===38?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ ctx.drawImage(clips[((clips.length===68?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ const shot=state.strike24
+ const width=Math.min(314,innerWidth-32),x=(innerWidth-width)/2,y=innerHeight-153
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.fillStyle='#061730f5';ctx.fillRect(0,0,width,66)
+ ctx.fillStyle='#ff572c';ctx.fillRect(0,0,96,26)
+ ctx.fillStyle='#dfff41';ctx.fillRect(0,63,width*i/clips.length,3)
+ ctx.fillStyle='white';ctx.textAlign='left';ctx.textBaseline='middle'
+ ctx.font='italic 900 14px Arial';ctx.fillText('REPLAY',31,14)
+ for(const a of [9,18]){ctx.beginPath();ctx.moveTo(a,7);ctx.lineTo(a+8,13);ctx.lineTo(a,19);ctx.fill()}
+ ctx.fillStyle='#add7ef';ctx.fillText('ONE TOUCH   /   ½×',108,14)
+ ctx.fillStyle='white';ctx.font='italic 900 21px Arial'
+ if(shot?.distance!=null)ctx.fillText(shot.distance.toFixed(1).replace('.',',')+' m     /     '+shot.speed+' km/h',13,45)
+ else ctx.fillText('POWTÓRKA',13,45)
+ ctx.restore()
  $('output').textContent='Powtórka · dotknij, by pominąć'
  $('#next').hidden=true
  return true
@@ -229,7 +247,7 @@ function revealLine(){
   minute.textContent=(l.minute||1)+'′'
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
-  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score)
+  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')?'commentary':'sync')
   feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+l.minute+'′'
   li.scrollIntoView({block:'end'})
 }
@@ -559,7 +577,7 @@ function frame(now){
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
   stepFeed(dt)
-  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score)
+  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score,'sync')
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)

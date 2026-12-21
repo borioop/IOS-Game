@@ -164,6 +164,7 @@ function register(c,f,r){
     else c.log.push('Żółta kartka'+(key==='league'?' · liga '+h.yellow+'/4':''))
   }
   if(r.injury){
+    delete h.rehab22
     h.injury=r.injury.name
     h.until=r.injury.weeks?f.date+10*r.injury.weeks+1:null
     c.log.push(h.injury+' · '+(r.injury.weeks?r.injury.weeks+' tyg.':'do końca sezonu'))
@@ -1461,6 +1462,7 @@ function launch(s,p,input,skill){
   s.restart=null
   s.cooldown=0
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
+  s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
@@ -1726,7 +1728,8 @@ function step(s,dt){
     s.assist=!!s.assistCandidate
     s.finish=(s.assist?'Asysta!':s.penalty&&s.last===h&&!s.saveTime?'Gol z karnego!':s.kind==='volley'?'Gol z woleja!':'Gol!')+detail
     s.message=s.finish
-    fx(s,'goal',b,{power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
+    if(s.strike24)s.strike24.distance=Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10
+    fx(s,'goal',b,{score:s.score.slice(),power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
     return
   }
   if(event==='miss'){
@@ -1737,7 +1740,7 @@ function step(s,dt){
     // Name the miss by where the ball crossed the goal line.
     const shot=['shot','header','volley','rebound'].includes(s.kind)||s.penalty
     s.missText=b.y<1&&shot?(b.frameHit==='post'?'Po słupku obok bramki':b.frameHit==='bar'?'Po poprzeczce poza bramką':b.z>2.44?'Nad poprzeczką':'Obok bramki'):'Poza boiskiem'
-    if(!s.tipped&&shot&&b.y<1)fx(s,'miss',b,{power:.5})
+    if(!(s.rebound&&s.saveTime!=null)&&!s.tipped&&shot&&b.y<1)fx(s,'miss',b,{power:.5})
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
@@ -2874,17 +2877,31 @@ function stadiumMix(a,out,env,score,game,cue){
    return amp.gain
  }
  const bed='crowd'+tier
- if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+3}
+ if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+1.3}
  const targets={[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
  for(const [k,v] of Object.entries(targets)){
    if(v&&!loops[k])loops[k]=play(k,0,true)
    const gain=loops[k]
    if(gain&&gain.target!==v){gain.target=v;gain.setTargetAtTime(v,t,.5)}
  }
+ // Only a goal event may trigger a roar. Score snapshots also occur on
+ // restore, replay and between highlights and may be older than the feed.
+ const event=cue==='crossed'||cue==='commentary'
  if(score){
    const side=score.findIndex((g,i)=>g>goals[i])
-   if(side>=0)cue=(side===0)===game.atHome?'roar':'away'
-   goals=score.slice()
+   goals=goals.map((n,i)=>Math.max(n,score[i]))
+   if((event||cue==null)&&side>=0)cue=(side===0)===!!game.atHome?'roar':'away'
+   else if(event)cue=null
+ }
+ if(cue==='sync'||event&&(!score||!cue))cue=null
+ if(cue==='saved'){
+   fade('chant');fade('reaction')
+   next=t+4
+   const gain=loops[bed]
+   gain.cancelScheduledValues(t)
+   gain.setTargetAtTime(level*.46,t,.055)
+   gain.setTargetAtTime(level,t+1.1,.55)
+   return true
  }
  if(cue){
    fade('chant')
@@ -2894,12 +2911,12 @@ function stadiumMix(a,out,env,score,game,cue){
    gain.setTargetAtTime(level*factor,t,.075)
    gain.setTargetAtTime(level,t+(cue==='away'?4:2),.65)
    play(cue,cue==='half'?.38:(.16+level)*(cue==='away'?.56:cue==='miss'?.79:1))
-   next=t+9
+   next=t+(cue==='half'?2:cue==='miss'?4:6)
  }
  if(t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
    last=last<0?Math.floor(Math.random()*4):(last+1+Math.floor(Math.random()*3))%4
-   play('chant'+last,level*.85,false,'chant')
-   next=t+24+Math.random()*12-tier*2
+   play('chant'+last,Math.max(.18,level*1.35),false,'chant')
+   next=t+14+Math.random()*7-tier
  }
  return true
 }
@@ -3023,17 +3040,6 @@ function stand(w,h,edge,venue,academy) {
     if(village){
       c.fillStyle=gradient(c,edge,h,'#638446','#4d7837','#366339')
       c.fillRect(0,edge,w,h)
-      for(let k=0;k<w*h/2400;k++){
-        const x=random()*w,y=edge+random()*(h-edge),r=3+random()*20
-        for(let i=0;i<46;i++){
-          c.fillStyle=i%3?'#af865133':'#412c181f'
-          c.fillRect(x+(random()-.5)*r*1.6,y+(random()-.5)*r*.64,2+random()*4,1+random()*2)
-        }
-      }
-      for(let i=0;i<w*h/15;i++){
-        c.fillStyle=i%2?'#f5f2a620':'#16271028'
-        c.fillRect(random()*w,edge+random()*h,1.2,2)
-      }
     }
   }
   cached=layer
@@ -3148,6 +3154,22 @@ function render(c,w,h,state,overlay) {
     else{c.fillStyle=col;c.fill()}
   }
 
+  function wornGrass(){
+    if(state.venue!=='village')return
+    c.save()
+    for(let i=1;i<= (duel?44:760);i++){
+      const ax=((i*.618034)%1-.5)*(duel?12:68),ay=duel?6+i*i*.413%20:i*i*.41721%105
+      const [x,y]=project(ax,ay)
+      if(y<-25||y>h+25||x<-25||x>w+25)continue
+      const r=Math.abs(project(ax+.25+i%7*.072,ay)[0]-x)
+      for(let k=0;k<14;k++){
+        const j=i*47+k*13
+        c.fillStyle=k%3?'#ac814044':'#29190840'
+        c.fillRect(x+Math.cos(j)*r*(j%11)/11,y+Math.sin(j)*r*.31,Math.max(1,r*.26),Math.max(1,r*.13))
+      }
+    }
+    c.restore()
+  }
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
     const [x,y]=project(p.x,p.y)
@@ -3169,12 +3191,7 @@ function render(c,w,h,state,overlay) {
       oval(0,0,.8,.39,'#5affc4',.107)
     }
     c.save()
-    if(['rain','storm','wet'].includes(state.weather?.sky)){
-      c.save();c.scale(1,-.66);c.globalAlpha=.18
-      oval(0,-1.7,.24,.25,'#cadeff')
-      oval(0,-.96,.32,.49,p.team==='home'?'#b3edff':'#fa5f5f')
-      c.restore()
-    }
+    // A soft contact shadow avoids displaced coloured silhouettes on wet grass.
     const evening=state.weather?.hour==='Zachód'
     if(state.weather?.hour==='Noc'){
       oval(-.63,.32,.72,.15,'#03132c4d')
@@ -3525,6 +3542,7 @@ function render(c,w,h,state,overlay) {
   c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
   c.fillRect(0,edge-scroll,w,top-edge)
   sceneLight(c,w,h,state.weather)
+  wornGrass()
   turf(c,w,h,state.weather,edge-scroll,project)
   // Keep the luminous fascia legible even when the stand is in mist.
   const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
@@ -3606,7 +3624,7 @@ function render(c,w,h,state,overlay) {
     if(wet||snow){
       const speed=Math.hypot(b.vx,b.vy)
       const [x,y]=project(b.x,b.y)
-      if(wet)oval(x,y+zoom*.27,zoom*.2,zoom*.07,'#e1faff75')
+
       if(speed>3)for(let i=0;i<18;i++){
         const f=(i*.613+now*.004)%1
         const [px,py]=project(b.x-b.vx*f*.06+Math.sin(i)*f*.47,b.y-b.vy*f*.06,f*(1-f)*(i%4)*.36)
@@ -3681,6 +3699,7 @@ function render(c,w,h,state,overlay) {
     }
     for(const x of [-ARENA.x-.1,ARENA.x+.1])pitch([[x,ARENA.top-2],[x,ARENA.bottom+3]],'#c5ffe498',2)
     sceneLight(c,w,h,state.weather)
+    wornGrass()
     turf(c,w,h,state.weather,0,project,true)
     const field=state.duelPlayers || [hero,state.defenders[0]]
     const defending=!!state.defending
@@ -3801,6 +3820,8 @@ if(typeof window!=='undefined'){
 })
 }
 function impactSound(e,weather){
+  if(e.kind==='goal'){weatherSound(weather,e.score,'crossed');return}
+  if(e.kind==='glove'||e.kind==='catch')weatherSound(weather,null,'saved')
   if(e.kind==='miss'){weatherSound(weather,null,'miss');return}
   if(['post','bar','kick','glove','net'].includes(e.kind)&&!globalThis.otCareer?.noHaptics)
     globalThis.webkit?.messageHandlers?.impact?.postMessage(e.kind)
@@ -4365,19 +4386,37 @@ const clips=[]
 let replayAt=0,recordAt=0,writeAt=0,replayed=false
 function resetReplay(){clips.length=0;replayed=false;recordAt=writeAt=replayAt=0}
 function remember(now){
- if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<55)return
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<32)return
  recordAt=now
- const tile=clips[writeAt]??=document.createElement('canvas')
- tile.width=Math.min(360,innerWidth)
- tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
+ let tile=clips[writeAt]
+ if(!tile){
+   tile=clips[writeAt]=document.createElement('canvas')
+   tile.width=Math.min(360,innerWidth)
+   tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
+ }
  tile.getContext('2d').drawImage(canvas,0,0,tile.width,tile.height)
- writeAt=(writeAt+1)%38
+ writeAt=(writeAt+1)%68
 }
 function replay(now){
  if(!replayAt)return false
- const i=Math.floor((now-replayAt)/74)
+ const i=Math.floor((now-replayAt)/66)
  if(i>=clips.length){replayAt=0;after=2.1;return false}
- ctx.drawImage(clips[((clips.length===38?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ ctx.drawImage(clips[((clips.length===68?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ const shot=state.strike24
+ const width=Math.min(314,innerWidth-32),x=(innerWidth-width)/2,y=innerHeight-153
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.fillStyle='#061730f5';ctx.fillRect(0,0,width,66)
+ ctx.fillStyle='#ff572c';ctx.fillRect(0,0,96,26)
+ ctx.fillStyle='#dfff41';ctx.fillRect(0,63,width*i/clips.length,3)
+ ctx.fillStyle='white';ctx.textAlign='left';ctx.textBaseline='middle'
+ ctx.font='italic 900 14px Arial';ctx.fillText('REPLAY',31,14)
+ for(const a of [9,18]){ctx.beginPath();ctx.moveTo(a,7);ctx.lineTo(a+8,13);ctx.lineTo(a,19);ctx.fill()}
+ ctx.fillStyle='#add7ef';ctx.fillText('ONE TOUCH   /   ½×',108,14)
+ ctx.fillStyle='white';ctx.font='italic 900 21px Arial'
+ if(shot?.distance!=null)ctx.fillText(shot.distance.toFixed(1).replace('.',',')+' m     /     '+shot.speed+' km/h',13,45)
+ else ctx.fillText('POWTÓRKA',13,45)
+ ctx.restore()
  $('output').textContent='Powtórka · dotknij, by pominąć'
  $('#next').hidden=true
  return true
@@ -4579,7 +4618,7 @@ function revealLine(){
   minute.textContent=(l.minute||1)+'′'
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
-  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score)
+  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')?'commentary':'sync')
   feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+l.minute+'′'
   li.scrollIntoView({block:'end'})
 }
@@ -4909,7 +4948,7 @@ function frame(now){
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
   stepFeed(dt)
-  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score)
+  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score,'sync')
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)

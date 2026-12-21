@@ -89,7 +89,7 @@ export function storyPanel(c){
   const story=stories.find(s=>s[0]===c.story)
   if(!story)return ''
   const headline=c.story===101&&c.pressRival?'„'+c.pressRival.replace(/[<>&]/g,'')+' czy ty? Kto zdobędzie koronę?” – pyta reporter.':story[1]
-  return '<div class="box">'+intro21(c,headline)+(terms22(c)?'<p class="promise22">'+terms22(c)+'</p>':'')+[0,1].map(i=>{
+  return '<div class="box">'+intro21(c,headline)+(terms22(c)?'<div class="promise22 pledgeIntro24"><small>CEL　 /　 NAGRODA</small>'+terms22(c).replace('Obietnica · ','').replace(' występów. ',' występów.<br>')+'</div>':'')+[0,1].map(i=>{
     const locked=blocked(c,story,i)
     return '<button data-id="choice'+i+'" '+(locked?'disabled':'')+'>'+options(c,i).replace(' · ','<small>')+(locked?' · Za mało środków':'')+'</small></button>'
   }).join('')+'</div>'

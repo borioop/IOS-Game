@@ -436,7 +436,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -544,7 +544,7 @@ function outcome(){
   const action=c.story!=null||market||end?btn('resultOK',c.story!=null?'OK · Przejdź do decyzji':end?'Podsumowanie sezonu':'Zobacz oferty','primary'):next
   return score+
     '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mvp+
-    (r.promiseResult?'<div class="promise22">'+r.promiseResult+'</div>':status22(c))+
+    (r.promiseResult?panorama(r.promiseArt??10,r.promiseResult.split(' · ').slice(1).join(' · '),r.promiseResult.split(' · ')[0],'cast24'):status22(c))+
     statement(r)+
     (r.injury?reportEvent(r.injury.name,r.minutes+' min gry',true,false):'')+
     (r.red||r.yellows?panorama(20,r.red?'Czerwona kartka':'Żółta kartka',r.minutes+' min gry','minor'):'')+

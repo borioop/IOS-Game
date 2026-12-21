@@ -114,17 +114,6 @@ function stand(w,h,edge,venue,academy) {
     if(village){
       c.fillStyle=gradient(c,edge,h,'#638446','#4d7837','#366339')
       c.fillRect(0,edge,w,h)
-      for(let k=0;k<w*h/2400;k++){
-        const x=random()*w,y=edge+random()*(h-edge),r=3+random()*20
-        for(let i=0;i<46;i++){
-          c.fillStyle=i%3?'#af865133':'#412c181f'
-          c.fillRect(x+(random()-.5)*r*1.6,y+(random()-.5)*r*.64,2+random()*4,1+random()*2)
-        }
-      }
-      for(let i=0;i<w*h/15;i++){
-        c.fillStyle=i%2?'#f5f2a620':'#16271028'
-        c.fillRect(random()*w,edge+random()*h,1.2,2)
-      }
     }
   }
   cached=layer
@@ -239,6 +228,22 @@ export function render(c,w,h,state,overlay) {
     else{c.fillStyle=col;c.fill()}
   }
 
+  function wornGrass(){
+    if(state.venue!=='village')return
+    c.save()
+    for(let i=1;i<= (duel?44:760);i++){
+      const ax=((i*.618034)%1-.5)*(duel?12:68),ay=duel?6+i*i*.413%20:i*i*.41721%105
+      const [x,y]=project(ax,ay)
+      if(y<-25||y>h+25||x<-25||x>w+25)continue
+      const r=Math.abs(project(ax+.25+i%7*.072,ay)[0]-x)
+      for(let k=0;k<14;k++){
+        const j=i*47+k*13
+        c.fillStyle=k%3?'#ac814044':'#29190840'
+        c.fillRect(x+Math.cos(j)*r*(j%11)/11,y+Math.sin(j)*r*.31,Math.max(1,r*.26),Math.max(1,r*.13))
+      }
+    }
+    c.restore()
+  }
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
     const [x,y]=project(p.x,p.y)
@@ -260,12 +265,7 @@ export function render(c,w,h,state,overlay) {
       oval(0,0,.8,.39,'#5affc4',.107)
     }
     c.save()
-    if(['rain','storm','wet'].includes(state.weather?.sky)){
-      c.save();c.scale(1,-.66);c.globalAlpha=.18
-      oval(0,-1.7,.24,.25,'#cadeff')
-      oval(0,-.96,.32,.49,p.team==='home'?'#b3edff':'#fa5f5f')
-      c.restore()
-    }
+    // A soft contact shadow avoids displaced coloured silhouettes on wet grass.
     const evening=state.weather?.hour==='Zachód'
     if(state.weather?.hour==='Noc'){
       oval(-.63,.32,.72,.15,'#03132c4d')
@@ -616,6 +616,7 @@ export function render(c,w,h,state,overlay) {
   c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
   c.fillRect(0,edge-scroll,w,top-edge)
   sceneLight(c,w,h,state.weather)
+  wornGrass()
   turf(c,w,h,state.weather,edge-scroll,project)
   // Keep the luminous fascia legible even when the stand is in mist.
   const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
@@ -697,7 +698,7 @@ export function render(c,w,h,state,overlay) {
     if(wet||snow){
       const speed=Math.hypot(b.vx,b.vy)
       const [x,y]=project(b.x,b.y)
-      if(wet)oval(x,y+zoom*.27,zoom*.2,zoom*.07,'#e1faff75')
+
       if(speed>3)for(let i=0;i<18;i++){
         const f=(i*.613+now*.004)%1
         const [px,py]=project(b.x-b.vx*f*.06+Math.sin(i)*f*.47,b.y-b.vy*f*.06,f*(1-f)*(i%4)*.36)
@@ -772,6 +773,7 @@ export function render(c,w,h,state,overlay) {
     }
     for(const x of [-ARENA.x-.1,ARENA.x+.1])pitch([[x,ARENA.top-2],[x,ARENA.bottom+3]],'#c5ffe498',2)
     sceneLight(c,w,h,state.weather)
+    wornGrass()
     turf(c,w,h,state.weather,0,project,true)
     const field=state.duelPlayers || [hero,state.defenders[0]]
     const defending=!!state.defending
@@ -892,6 +894,8 @@ if(typeof window!=='undefined'){
 })
 }
 function impactSound(e,weather){
+  if(e.kind==='goal'){weatherSound(weather,e.score,'crossed');return}
+  if(e.kind==='glove'||e.kind==='catch')weatherSound(weather,null,'saved')
   if(e.kind==='miss'){weatherSound(weather,null,'miss');return}
   if(['post','bar','kick','glove','net'].includes(e.kind)&&!globalThis.otCareer?.noHaptics)
     globalThis.webkit?.messageHandlers?.impact?.postMessage(e.kind)

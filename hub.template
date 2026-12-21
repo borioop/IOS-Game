@@ -364,7 +364,7 @@ main nav button:active svg{transform:scale(.88)}
 @keyframes trophy15{0%{opacity:0;transform:translate(-50%,-110%)}12%,84%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-100%)}}
 .versus small,.support{display:block;color:#ceebff;font-size:15px}.support{text-align:center}
 @media(prefers-reduced-motion:reduce){.rewardToast{animation:none}}
-main:not(.home)>nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:var(--stage)}
+main>nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:var(--stage)}
 main:not(.home):has(>nav){padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 main>section{min-width:0;width:100%}
 .starGoal,.shelf{margin:12px 0 24px;border:1px solid #264365;border-radius:10px;background:#0b1c39;overflow:hidden}
@@ -431,7 +431,11 @@ main .friendly:is(.station,.transfer,.dateArt,.trip):before{left:auto;aspect-rat
 .wallet{margin:0;background:linear-gradient(120deg,#0d3848,#0b2038)}.wallet strong{font-size:33px;color:var(--lime)}.wallet small{color:#fff}.wallet .pic{width:54px;height:72px}
 .analysisTitle{font-size:24px;color:white}
 @media(orientation:landscape){body{--stage:min(100%,510px,max(320px,70dvh))}}
-main.home{min-height:100dvh;height:100dvh}
+main.home{min-height:100dvh;height:100dvh;container-type:normal}
+main.home:has(>nav){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-height:520px){main.home:has(>nav){padding-bottom:calc(57px + env(safe-area-inset-bottom))}}
+.home .locker{background:radial-gradient(ellipse at center,#153a58,#06122b 85%)}
+
 .home .locker{min-height:175px}
 .home .locker svg{width:100%;height:100%;object-fit:contain}
 .home .identity small{display:block;color:var(--lime);font:18px B;text-transform:uppercase}
@@ -480,6 +484,31 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .promise22{display:grid;gap:7px;margin:12px 0;padding:16px;border:1px solid #335478;border-left:4px solid #ff6938;background:linear-gradient(115deg,#183761,#0a1934);border-radius:8px;font-size:15px;line-height:1.45}
 .promise22 strong{font-size:21px}.promise22 small{letter-spacing:.07em;color:#dfff37}.promise22 progress{width:100%;accent-color:#dfff37}
 .budget23{margin:14px 0;padding:0 12px;border:1px solid #335478;border-radius:12px;background:#0b1c38}.budget23 summary{padding:16px 0;font-weight:bold}.rates23{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.budget23 button{min-height:44px;padding:8px;font-size:15px;border-radius:8px;background:#224579;color:white}.rates23 button[aria-pressed=true]{background:#dfff37;color:#071733}
+
+.people21 details,.people21 summary{display:block;width:100%;border:0;background:none;padding:0;list-style:none}
+.people21 details{margin:12px 0}
+.people21 summary::-webkit-details-marker{display:none}
+.people21 summary:after{display:none}
+.people21 .cast24,.pledge24 .cast24{margin:0;min-height:clamp(110px,32vw,150px);border-bottom:3px solid #ff6634}
+.people21 .cast24 strong{max-width:calc(100% - 65px);font-size:clamp(23px,6.6vw,32px)}
+.people21 details[open]>summary .cast24,.pledge24 .cast24{border-radius:12px 12px 0 0}
+.people21 .cast24:after{content:'+';position:absolute;top:7px;right:9px;font:700 19px Arial;color:var(--lime);background:#05142ad9;width:25px;height:25px;border-radius:50%;text-align:center}
+.people21 details[open]>summary .cast24:after{content:'−'}
+.dial24{position:absolute;right:14px;bottom:13px;width:57px;height:57px;background:radial-gradient(closest-side,#0b1933 82%,transparent 84%),conic-gradient(var(--lime) var(--pct),#435578 0);border-radius:50%;display:grid;place-content:center;text-align:center;font:10px B;color:var(--lime)}
+.dial24 b{font:23px/1 B;color:white}
+.track24{display:flex;gap:4px;width:55%;margin-top:11px;transform:skew(-15deg)}
+.track24 i{height:5px;flex:1;background:#506281}.track24 .lit{background:var(--lime)}
+.people21 .person21{margin:0;border-left:1px solid #355078;border-radius:0 0 12px 12px}
+.path24{padding-left:14px;list-style:none;border-left:1px solid #587296;margin:15px 5px}
+.path24 li{position:relative;margin:14px 0;font:600 15px system-ui}
+.path24 li:before{content:'';position:absolute;left:-19px;top:5px;width:9px;height:9px;background:var(--orange);border-radius:50%}
+.path24 small{font-size:14px;color:#a8dbff}
+.pledge24{margin:14px 0}.pledge24 .promise22{margin:0;border-radius:0 0 12px 12px;border-left:1px solid #355078;grid-template-columns:1fr auto;align-items:center}
+.pledge24 .promise22 strong{font:700 16px system-ui}.pledge24 .promise22 b{font:25px B;color:var(--lime)}
+.pledge24 progress,.pledge24 .promise22 small{grid-column:1/-1}
+.pledge24 progress{height:12px}.pledge24 .promise22 small{font:18px B;text-transform:uppercase}
+.pledgeIntro24{background:linear-gradient(110deg,#123b64,#101d39);border-left-color:var(--lime)}
+.pledgeIntro24 small{font:17px B}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */

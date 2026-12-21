@@ -124,6 +124,7 @@ function launch(s,p,input,skill){
   s.restart=null
   s.cooldown=0
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
+  s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
@@ -389,7 +390,8 @@ function step(s,dt){
     s.assist=!!s.assistCandidate
     s.finish=(s.assist?'Asysta!':s.penalty&&s.last===h&&!s.saveTime?'Gol z karnego!':s.kind==='volley'?'Gol z woleja!':'Gol!')+detail
     s.message=s.finish
-    fx(s,'goal',b,{power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
+    if(s.strike24)s.strike24.distance=Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10
+    fx(s,'goal',b,{score:s.score.slice(),power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
     return
   }
   if(event==='miss'){
@@ -400,7 +402,7 @@ function step(s,dt){
     // Name the miss by where the ball crossed the goal line.
     const shot=['shot','header','volley','rebound'].includes(s.kind)||s.penalty
     s.missText=b.y<1&&shot?(b.frameHit==='post'?'Po słupku obok bramki':b.frameHit==='bar'?'Po poprzeczce poza bramką':b.z>2.44?'Nad poprzeczką':'Obok bramki'):'Poza boiskiem'
-    if(!s.tipped&&shot&&b.y<1)fx(s,'miss',b,{power:.5})
+    if(!(s.rebound&&s.saveTime!=null)&&!s.tipped&&shot&&b.y<1)fx(s,'miss',b,{power:.5})
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }

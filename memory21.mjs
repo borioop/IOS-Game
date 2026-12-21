@@ -1,3 +1,4 @@
+import {panorama} from './panorama.mjs'
 import {scripts21} from './arcs21.mjs'
 import {team,athlete,teamData,account} from './world.mjs'
 import {countries} from './season26.mjs'
@@ -132,10 +133,12 @@ export function intro21(c,text){
 export function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))
  if(!items.length)return ''
- return '<section class="people21"><details><summary>Ludzie mojej kariery · '+items.length+'</summary>'+items.map(([i,x])=>{
+ return '<section class="people21"><details><summary>'+panorama(10,'Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
   const arc=sagas[i],done=x.path.length===4
-  return '<details><summary>'+safe(x.name)+' · '+arc.title+'</summary><div class="person21"><small>'+arc.role+' · '+profiles[i]+'</small><strong>Więź '+x.trust+' / 100</strong><meter value="'+x.trust+'" max="100"></meter><p>'+safe(x.club)+' · od sezonu '+x.season+'</p>'+
-   x.path.map(p=>'<p>S'+p.season+' · '+arc.lines[p.j][1+p.index]+'</p>').join('')+
+  const track=Array.from({length:4},(_,j)=>'<i class="'+(j<x.path.length?'lit':'')+'"></i>').join('')
+  const dial='<span class="dial24" style="--pct:'+x.trust+'%"><b>'+x.trust+'</b>WIĘŹ</span>'
+  return '<details><summary>'+panorama(72+Number(i),safe(x.name),arc.role,'cast24',dial+'<span class="track24">'+track+'</span>')+'</summary><div class="person21"><small>'+arc.title+' · '+profiles[i]+'</small><p>'+safe(x.club)+' · od sezonu '+x.season+'</p>'+
+   '<ol class="path24">'+x.path.map(p=>'<li><small>SEZON '+p.season+' · MECZ '+p.played+'</small>'+arc.lines[p.j][1+p.index]+'</li>').join('')+'</ol>'+
    (+i===6?'<p>Od 60 pkt więzi mentor poleci cię trenerowi przy debiucie w nowym klubie (+3).</p>':'')+
    (x.ended&&!done?'<small>Po rozstaniu</small>':done?'<strong>'+(x.trust>=75?'Bliska relacja':'Wspólna historia')+'</strong>':'<small>Rozdziały '+x.path.length+' / 4</small>')+'</div></details>'
  }).join('')+'</details></section>'

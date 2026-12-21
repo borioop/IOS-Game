@@ -1,3 +1,4 @@
+import {panorama} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {cashLabel} from './shop.mjs'
 
@@ -41,7 +42,9 @@ export function status22(c){
  const p=c.pledge22
  if(!p)return ''
  const [title,,,,,,label,target]=list[p.i]
- return '<div class="promise22"><small>OBIETNICA · POZOSTAŁE WYSTĘPY '+p.remaining+'</small><strong>'+title+'</strong>'+label+' · '+p.count+' / '+target+'<progress max="'+target+'" value="'+p.count+'"></progress></div>'
+ const reward=p.i===0?'Relacja +10':'+'+cashLabel(p.reward)+' · '+(p.i===8?'Selekcjoner':'Trener')+' +5'
+ return '<article class="pledge24">'+panorama(list[p.i][1],title,'Obietnica · pozostałe mecze '+p.remaining,'cast24')+
+ '<div class="promise22"><strong>'+label+'</strong><b>'+Math.min(target,p.count)+' / '+target+'</b><progress max="'+target+'" value="'+p.count+'"></progress><small>'+reward+'</small></div></article>'
 }
 export function check22(c,r){
  const p=c.pledge22
@@ -58,6 +61,7 @@ export function check22(c,r){
  const old=obj[key]
  if(!ended)obj[key]=Math.max(0,Math.min(100,old+gain))
  const delta=obj[key]-old
+ r.promiseArt=list[p.i][1]
  r.promiseResult=title+' · '+(ended?'Koniec związku':won?'Dotrzymujesz słowa':'Nie udało się')+(delta?' · '+(p.i===8?'Selekcjoner':p.i===0?'Relacja':'Trener')+' '+(delta>0?'+':'')+delta:'')
  if(won)c.kept22=(c.kept22||0)+1
  delete c.pledge22

@@ -51,17 +51,31 @@ export function stadiumMix(a,out,env,score,game,cue){
    return amp.gain
  }
  const bed='crowd'+tier
- if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+3}
+ if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+1.3}
  const targets={[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
  for(const [k,v] of Object.entries(targets)){
    if(v&&!loops[k])loops[k]=play(k,0,true)
    const gain=loops[k]
    if(gain&&gain.target!==v){gain.target=v;gain.setTargetAtTime(v,t,.5)}
  }
+ // Only a goal event may trigger a roar. Score snapshots also occur on
+ // restore, replay and between highlights and may be older than the feed.
+ const event=cue==='crossed'||cue==='commentary'
  if(score){
    const side=score.findIndex((g,i)=>g>goals[i])
-   if(side>=0)cue=(side===0)===game.atHome?'roar':'away'
-   goals=score.slice()
+   goals=goals.map((n,i)=>Math.max(n,score[i]))
+   if((event||cue==null)&&side>=0)cue=(side===0)===!!game.atHome?'roar':'away'
+   else if(event)cue=null
+ }
+ if(cue==='sync'||event&&(!score||!cue))cue=null
+ if(cue==='saved'){
+   fade('chant');fade('reaction')
+   next=t+4
+   const gain=loops[bed]
+   gain.cancelScheduledValues(t)
+   gain.setTargetAtTime(level*.46,t,.055)
+   gain.setTargetAtTime(level,t+1.1,.55)
+   return true
  }
  if(cue){
    fade('chant')
@@ -71,12 +85,12 @@ export function stadiumMix(a,out,env,score,game,cue){
    gain.setTargetAtTime(level*factor,t,.075)
    gain.setTargetAtTime(level,t+(cue==='away'?4:2),.65)
    play(cue,cue==='half'?.38:(.16+level)*(cue==='away'?.56:cue==='miss'?.79:1))
-   next=t+9
+   next=t+(cue==='half'?2:cue==='miss'?4:6)
  }
  if(t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
    last=last<0?Math.floor(Math.random()*4):(last+1+Math.floor(Math.random()*3))%4
-   play('chant'+last,level*.85,false,'chant')
-   next=t+24+Math.random()*12-tier*2
+   play('chant'+last,Math.max(.18,level*1.35),false,'chant')
+   next=t+14+Math.random()*7-tier
  }
  return true
 }
