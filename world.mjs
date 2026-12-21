@@ -463,12 +463,26 @@ export function variable22(o){
  const cut=Math.max(1,Math.round(o.salary*.2))
  return {...o,salary:o.salary-cut,terms:{...o.terms,win:cut*2,assist:cut},variable:true}
 }
+export function loyalty26(c,o){
+ if(!o||o.loan||o.salary<2)return
+ const cut=Math.max(1,Math.round(o.salary*.15))
+ const agent=c.shop?.staff?.agent?2:0
+ const mentor=c.arcs21?.[6]?.trust>=60?2:0
+ const word=Math.min(3,c.kept22||0)
+ const award=cut*(15+agent+mentor+word)
+ return {...o,salary:o.salary-cut,terms:{...o.terms,loyalty26:award},boost26:{agent:agent*cut,mentor:mentor*cut,word:word*cut}}
+}
+export function forecast26(o,n){
+ // Same hypothetical sporting results across all offers.
+ return n*o.salary+n/6*(o.bonus+3*(o.terms?.win||0)+(o.terms?.assist||0))+(o.fee||0)+(n>=12?o.terms?.loyalty26||0:0)
+}
 export function accept(c,index,variable=false){
-  const w=c.world,m=w?.market,base=m?.offers[index],o=variable?variable22(base):base
+  const w=c.world,m=w?.market,base=m?.offers[index],o=variable==="loyalty"?loyalty26(c,base):variable?variable22(base):base
   if(c.stage!=='report'||!o||m.signed||c.story!=null)return false
   if(c.age>=40&&w.end)return false
   if(o.loan)w.loan={terms:w.terms,signedSR:w.signedSR,until:w.until??c.season+1,id:w.me,salary:c.salary,bonus:c.bonus,tenure:w.tenure,ties:c.ties.slice(0,3)}
   m.signed=o
+  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja'})
   if(!o.loan)c.moves22=(c.moves22||0)+1
   c.log.unshift('Reakcja kibiców · '+o.reaction)
   c.ties[2]=clamp(c.ties[2]+o.reaction)

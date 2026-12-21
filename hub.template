@@ -509,6 +509,46 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .pledge24 progress{height:12px}.pledge24 .promise22 small{font:18px B;text-transform:uppercase}
 .pledgeIntro24{background:linear-gradient(110deg,#123b64,#101d39);border-left-color:var(--lime)}
 .pledgeIntro24 small{font:17px B}
+.card26,.box.offer.card26{border:1px solid #33547a;border-radius:15px;overflow:hidden;padding:0;margin:16px 0;background:linear-gradient(145deg,#193965,#091a36 78%);box-shadow:0 10px 24px #02071a55}
+.card26>.pano{margin:0;border-radius:0;border-bottom:3px solid var(--orange)}
+.body26{padding:13px}
+.card26 p,.dest26 span{font:500 13px/1.45 system-ui;color:#b9d1ea;margin:9px 0}
+.route26,.offer.card26>.route26:first-child{position:relative;display:grid;grid-template-columns:31px 18px 49px minmax(0,1fr);gap:7px;align-items:center;background:linear-gradient(115deg,#051228 16%,#102744ee 65%,#08193499),repeating-linear-gradient(110deg,var(--club) 0 16px,var(--trim) 16px 22px);padding:17px 12px;border-bottom:3px solid var(--club);font:16px B;text-transform:none;margin:0}
+.route26 svg,.offer .route26 svg,.rank26 svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px #0007)}
+.route26 i{color:var(--lime);font:10px Arial;letter-spacing:-2px}
+.dest26 strong,.dest26 small,.dest26 span{display:block;margin:0;overflow-wrap:anywhere}
+.dest26 strong{font:24px/1.1 B;text-transform:uppercase;margin:4px 0}
+.dest26 small,.stats26 small,.rank26 small{display:block;color:var(--lime);font:15px B;text-transform:uppercase}
+.tabs26,.stats26,.ticks26{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tabs26 button,.rank26,.card26 button{margin:0;min-height:44px}
+.tabs26 button{padding:4px;font:18px B;text-align:center;justify-content:center;color:#c1def6;background:#07152b}
+.tabs26 button[aria-pressed=true]{background:var(--lime);color:#06122b}
+button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:center;gap:10px;padding:13px 0;position:relative;text-align:left;background:none;border:0;border-radius:0;min-height:68px;font:700 14px/1.2 system-ui;text-transform:none;overflow-wrap:anywhere}
+.rank26 i{position:absolute;height:3px;bottom:0;left:0;background:#60c4ff}
+.tabs26+.rank26 i,.ticks26 i.hit{background:var(--lime)}
+.rank26 b,.sum26 b{color:var(--lime);font:19px B}
+.stats26>div{background:#04122add;padding:9px 3px;text-align:center;border-radius:8px;overflow-wrap:anywhere}
+.stats26 small,.rank26 small{color:#aaceec}
+.stats26 b{font:clamp(16px,4.7vw,22px) B}
+.sum26,.power26{display:flex;align-items:center;justify-content:space-between;font:700 13px system-ui;gap:7px;margin:12px 0}
+.power26{margin-top:0}
+.power26 meter{flex:1;min-width:20px;width:0}
+.card26 details{padding:0 10px;margin:10px 0;background:#06142a80}
+.card26 details[open]{padding-bottom:10px}
+.card26 summary{min-height:48px;font:18px B;text-transform:uppercase}
+.ticks26{grid-template-columns:repeat(12,1fr);transform:skew(-10deg);margin:0 0 9px}
+.ticks26 i{height:13px;background:#375378}
+.card26{scroll-margin-top:70px}
+.card26 .primary{height:auto;min-height:56px;padding-block:9px}
+.rank26 span{min-width:0}
+.rank26 b{max-width:38vw;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .rank26 i{transform-origin:left;animation:stretch26 .32s ease-out}
+ .card26 details[open]>.pano{animation:appear26 .24s ease-out}
+ @keyframes stretch26{from{transform:scaleX(.15)}}
+ @keyframes appear26{from{opacity:.3;transform:translateY(-5px)}}
+}
+@media(max-width:360px){.route26,.offer.card26>.route26:first-child{grid-template-columns:22px 15px 34px minmax(0,1fr);gap:4px}.body26{padding:9px}.dest26 strong{font-size:21px}}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */

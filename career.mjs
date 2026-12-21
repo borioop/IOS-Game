@@ -193,7 +193,9 @@ export function settle(c,r){
   const extra=game&&!game.national?premiums(c,r):0
   c.rewardBase=(game?.national?3:c.salary)+r.goals*c.bonus+(game&&!game.national?((c.world.terms?.assist||0)*r.assists+(a>b?c.world.terms?.win||0:0)):0)
   const terms=game&&!game.national?c.world.terms||{}:{}
+  const loyalty=terms.loyalty26&&c.world.tenure===11?terms.loyalty26:0
   const benefits=[
+    ['Lojalność · 12. występ',loyalty],
     [game?.national?'Występ w kadrze':'Pensja za występ',game?.national?3:c.salary],
     ['Gole · '+r.goals+' × '+cashLabel(c.bonus),r.goals*c.bonus],
     ['Asysty · '+r.assists+' × '+cashLabel(terms.assist||0),r.assists*(terms.assist||0)],
@@ -202,7 +204,7 @@ export function settle(c,r){
     ['Seria trzech zwycięstw',a>b&&game&&c.world.streak%3===2?terms.streak||0:0],
     ['Opaska kapitana',captainBonus]]
   if(game&&!game.national)c.world.streak=a>b?(c.world.streak||0)+1:0
-  const pay=(game?.national?3:c.salary)+r.goals*c.bonus+captainBonus+extra
+  const pay=(game?.national?3:c.salary)+r.goals*c.bonus+captainBonus+extra+loyalty
   if(c.world)delete c.world.talk
   c.cash=Math.round((c.cash+pay)*100)/100
   c.goals+=r.goals
