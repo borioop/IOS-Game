@@ -107,9 +107,10 @@ export function activity(c,n,gain=2,reserved=false){
     c.lastTraining??={}
     c.lastTraining[n]=c.played
     const points=Math.min(100-c.ability[n],Math.floor(Math.max(0,gain)*(c.ability[n]>=85?.5:c.ability[n]>=60?.75:1)))
-    c.sessionResult={n,score:gain,points}
-    gain=points
-    c.ability[n]+=points
+    const coach=Number(!!c.shop?.staff?.coach&&gain>=2&&c.ability[n]+points<100)
+    c.sessionResult={n,score:gain,points:points+coach,exercise:c.sessionResult.exercise??n,coach}
+    gain=points+coach
+    c.ability[n]+=gain
     c.log.unshift(skills[n]+' +'+gain+' · trening')
     collect(c)
   }
@@ -152,6 +153,7 @@ export function setup(c){
     config.healthEnabled=true
     config.physio=!!c.shop?.staff.physio
     config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
+    config.clubs28=[me,opponent].map(id=>({name:team(id),colors:[info(c.world,id).color,info(c.world,id).accent]}))
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
     if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]

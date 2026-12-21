@@ -69,6 +69,7 @@ addEventListener('resize',resize)
 function start(s){
   resetReplay()
   state=s
+  if(!practicing&&s.minute)updateClock28()
   after=0
   checkpoint=structuredClone(s)
   drag=contact=null
@@ -221,7 +222,7 @@ function backdrop(half){
 function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quick=false}={}){
   backdrop(false)
   feedList.textContent=''
-  feed={lines:lines||[],shown:0,timer:5,then,auto,quick,wait:0}
+  feed={lines:lines||[],shown:0,timer:quick?.55:.8,then,auto,quick,wait:0}
   const panel=$('#conditions')
   panel.hidden=!moment||!career||practicing
   if(!panel.hidden){
@@ -234,6 +235,7 @@ function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quic
   if(career&&!practicing)showSky(moment?.weather||state?.weather||climate(career.seed,1))
   feedGo.textContent=label
   feedGo.hidden=true
+  feedClock.replaceChildren()
   feedBox.hidden=false
   document.body.classList.add('feeding')
   if(!feed.lines.length)finishFeed()
@@ -243,12 +245,38 @@ function revealLine(){
   if(career&&!practicing)showSky(climate(career.seed,l.minute||1))
   const li=document.createElement('li')
   li.className=l.tone
+  const side=l.side??(l.tone==='against'?1:['goal','you'].includes(l.tone)?0:null)
+  if(side!=null&&career?.clubs28){
+    const [base,trim]=career.clubs28[side].colors
+    li.style.setProperty('--base',base)
+    li.style.setProperty('--trim',trim)
+    li.classList.add('event28')
+  }
   const minute=document.createElement('span')
   minute.textContent=(l.minute||1)+'′'
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
   if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')?'commentary':'sync')
-  feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+l.minute+'′'
+  feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+(l.minute||1)+'′'
+  if(career?.clubs28){
+    const parts=career.clubs28.map(({name,colors},i)=>{
+      const el=document.createElement('div')
+      el.className='team28'
+      const mark=document.createElement('i')
+      mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
+      const monogram=document.createElement('em')
+      monogram.textContent=name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+      mark.append(monogram)
+      el.append(mark,document.createTextNode(name))
+      return el
+    })
+    const center=document.createElement('div')
+    center.className='result28'
+    const time=document.createElement('small')
+    time.textContent=(l.minute||1)+'′'
+    center.append(l.score.join(' – '),time)
+    feedClock.replaceChildren(parts[0],center,parts[1])
+  }
   li.scrollIntoView({block:'end'})
 }
 function stepFeed(dt){
@@ -306,7 +334,7 @@ function halfTime(s){
   }
   panel.onpointerdown=e=>e.stopPropagation()
   feedGo.before(panel)
-  showFeed([{minute:45,score:state?.score||s.score,text:'Przerwa · wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
+  showFeed([{minute:45,score:s.halfScore||state?.score||s.score,text:'Przerwa · wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
     panel.remove()
     report.half=true
     begin(s)
@@ -340,7 +368,16 @@ function begin(s){
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
     if(career.entry)report.half=true
-    if(!practicing&&s.minute>45&&!report.half)return halfTime(s)
+    if(!practicing&&s.minute>45&&!report.half){
+      const before=(s.feed||[]).filter(l=>l.minute<=45&&l.tone!=='half')
+      s.feed=(s.feed||[]).filter(l=>l.minute>45)
+      if(before.length){
+        s.halfScore=before.at(-1).score
+        report.timeline.push(...before)
+        return showFeed(before,()=>halfTime(s),{label:'Przerwa →'})
+      }
+      return halfTime(s)
+    }
     s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
     s.initialRestart=s.restart
     s.leftFoot=career.leftFoot
@@ -537,6 +574,11 @@ canvas.onpointerup=e=>{
   }
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
+function updateClock28(){
+  const [home,away]=career?.teams||['MY','RYW']
+  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+state.minute+'′'
+  if($('header b').textContent!==label)$('header b').textContent=label
+}
 function drawField(){
   project=render(ctx,innerWidth,innerHeight,state,projectBall=>{
     if(!drag||state.phase!=='aim'||drag.base)return
@@ -548,9 +590,7 @@ function drawField(){
   })
   $('#liveSky').textContent=state.weather&&!practicing?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'
-  const [home,away]=career?.teams||['MY','RYW']
-  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+state.minute+'′'
-  if($('b').textContent!==label)$('b').textContent=label
+  updateClock28()
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message

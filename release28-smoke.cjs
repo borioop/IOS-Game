@@ -1,0 +1,73 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
+ try{
+ const p=await b.newPage({viewport:{width:Number(process.argv[2]||390),height:844},hasTouch:true,isMobile:true})
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(String(e));console.log(String(e),e.stack)})
+ p.setDefaultTimeout(9000)
+ const {rookie,sign,activity}=await import('./career.mjs')
+ const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0})
+ sign(c,0);c.event=false
+ p.setDefaultTimeout(20000)
+ await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
+ await p.goto('http://game.test/')
+ const click=id=>p.click('[data-id="'+id+'"]')
+ c.world.tenure=30;c.ties[0]=c.ties[1]=90
+ activity(c,1,2)
+ c.archive=[{season:1,team:'Test',tier:3,honors:['Awans','Gracz świata','Król strzelców · Puchar kraju'],winners:{}}]
+ await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
+ await p.reload()
+ for(const width of [320,390]){
+  await p.setViewportSize({width,height:844})
+  for(const name of ['home','profile','club','shop','train']){
+   await click(name)
+   if(name==='profile'){
+    assert.match(await p.locator('.cups28').innerText(),/AWANS/i)
+    assert.doesNotMatch(await p.locator('.cups28').innerText(),/gracz świata/i)
+   }
+   if(name==='club')await p.getByText('Twoja rola w reprezentacji',{exact:true}).waitFor()
+   if(name==='train')assert.match(await p.locator('.station.skill1').first().innerText(),/ukończony/i)
+   if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),24)
+   if(name==='home')assert.equal(await p.locator('#band').count(),1)
+   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth),name)
+   if(width===390&&name==='profile')await p.locator('.cups28').screenshot({path:'/tmp/cups28.png'})
+   if(width===390&&name==='shop')for(const id of ['flat','art']){
+    const product=p.locator('.product:has([data-id="buyLife'+id+'"])')
+    await product.evaluate(el=>el.scrollIntoView({block:'center',inline:'start'}))
+    await product.screenshot({path:'/tmp/'+id+'28.png'})
+   }
+   if(width===390)await p.screenshot({path:'/tmp/'+name+'28.png'})
+  }
+ }
+ // Match clock across actions and the half-time break
+ const {setup}=await import('./career.mjs')
+ const config={...setup(c),seed:1234,entry:0,limit:5}
+ await p.addInitScript(game=>{window.otCareer=game},config)
+ await p.route('http://game.test/match*',r=>r.fulfill({path:'one-touch.html',contentType:'text/html'}))
+ await p.goto('http://game.test/match?debug')
+ await p.locator('.team28').first().waitFor()
+ await p.screenshot({path:'/tmp/live28.png'})
+ const minutes=await p.evaluate(()=>{
+  const timeline=[]
+  for(let i=0;i<20;i++){
+   if(game.feed){
+    timeline.push(...game.feed.lines.map(l=>l.minute))
+    document.querySelector('#go').click()
+   }else{
+    timeline.push(Number(document.querySelector('header b').textContent.match(/(\d+)′/)[1]))
+    if(game.state.final)break
+    game.state.phase='end'
+    document.querySelector('#next').click()
+   }
+  }
+  return timeline
+ })
+ assert.deepEqual(minutes,minutes.slice().sort((a,b)=>a-b))
+ assert.equal(minutes.at(-1),87)
+ console.log(minutes)
+ assert.deepEqual(errors,[])
+ console.log('v28 OK')
+ }finally{await b.close()}
+})()

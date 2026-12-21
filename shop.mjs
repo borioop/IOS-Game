@@ -22,15 +22,16 @@ const drinks=[
 const life=[
   ['phone','Telefon',5,'Oferty sponsorów jak przy +10 do relacji z kibicami'],
   ['bike','Rower',6,'Energia +2 po meczu'],
-  ['home','Mieszkanie',18,'Energia +6 po meczu'],
-  ['art','Galeria',12,'Sponsorzy +2 po meczu z aktywną umową']
+  ['home','Bursa klubowa',18,'Energia +6 po meczu'],
+  ['flat','Mieszkanie',3500,'Energia +8 po meczu zamiast bonusu bursy'],
+  ['art','Galeria',2500,'Sponsorzy +2 po meczu z aktywną umową']
 ]
 // Permanent unlocks retain their purchase history. The current item in a
 // collection supplies the effect. Only personal equipment needs servicing.
 const collections=[
   ['personal','Osobiste','panels shot5',[['Słuchawki',15],['Konsola',35],['Laptop',75],['Studio muzyczne',150],['Aparat',240],['Chronograf',420],['Studio gamingowe',850],['Sala kinowa',1600]]],
   ['road','Pojazdy','clubArt shot1',[['Skuter',35],['Motocykl',75],['Auto miejskie',110],['Auto sportowe',300],['Limuzyna',700],['Kolekcja aut',1000],['Jacht',16000],['Odrzutowiec',55000]]],
-  ['estate','Nieruchomości','clubArt shot0',[['Bungalow',50],['Dom z ogrodem',100],['Willa wakacyjna',300],['Rezydencja',800],['Hotel',1250],['Prywatna wyspa',5000],['Penthouse',9000],['Zamek',24000]]]
+  ['estate','Nieruchomości','clubArt shot0',[['Bungalow',4500],['Dom z ogrodem',7500],['Willa wakacyjna',12500],['Rezydencja',23000],['Hotel',35000],['Prywatna wyspa',50000],['Penthouse',65000],['Zamek',95000]]]
 ]
 export function lifestyle(c){
   const l=bag(c).life
@@ -38,7 +39,7 @@ export function lifestyle(c){
 }
 const staff=[
   ['agent','Agent','+10% wypłaty z pensji, goli i umów, min. '+cashLabel(1)],
-  ['coach','Trener osobisty','Energia +6 po meczu'],
+  ['coach','Trener osobisty','+1 do umiejętności za co najmniej 2/3 w treningu'],
   ['physio','Fizjoterapeuta','Energia +4 po meczu'],
   ['psy','Psycholog','Morale +3 po meczu']
 ]
@@ -136,24 +137,29 @@ function catalog(c){
       s.staff[key]?'Mecze: '+s.staff[key]:'',()=>{s.staff[key]=50})
   }
   for(const [key,title,pic,items] of collections){
-      group(key==='personal'?'Styl życia':title,'Podstawowe zakupy są niezależne. W serii działa najwyższy kupiony poziom. Kolejne odblokujesz w następnych sezonach.')
-      for(const [id,name,price,detail] of life){
-        if((id==='bike'?'road':id==='home'?'estate':'personal')!==key)continue
-        item('Life'+id,name,detail,price,'Kup',s.life[id]?'Posiadasz':'',()=>{s.life[id]=true})
+    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.')
+    for(const [id,name,price,detail] of life){
+      if((id==='bike'?'road':['home','flat'].includes(id)?'estate':'personal')!==key)continue
+      const season=id==='flat'?4:id==='art'?14:1
+      item('Life'+id,name,detail,price,'Kup',s.life[id]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[id]=true})
+    }
+    const lvl=s.life[key]||0
+    if(c.world)items.forEach(([name,price],j)=>{
+      const season=(key==='estate'?[5,6,8,10,12,14,16,18]:[1,1,2,3,5,7,10,14])[j]
+      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów':key==='road'?'Energia po meczu +'+(j+1):'Regeneracja po meczu +'+(j+1)
+      if(key==='personal'&&j===lvl-1&&!s.life.durability){
+        item('Maintain',name,'Posiadasz · odnów na 50 spotkań',money(price*.2),'Odnów','',()=>{s.life.durability=50})
+        return
       }
-      if(!c.world)continue
-      const lvl=s.life[key]||0
-      const next=items[lvl],worn=key==='personal'&&lvl&&!s.life.durability
-      const status=title+' · '+lvl+'/'+items.length+(lvl?' · '+items[lvl-1][0]:'')
-      const detail=key==='personal'?'Morale po meczu +'+(lvl+1)+' przez 50 występów':key==='road'?'Energia po meczu +'+(lvl+1):'Regeneracja po meczu +'+(lvl+1)
-      if(worn)item('Maintain',items[lvl-1][0],status+' · odnów na 50 spotkań',money(items[lvl-1][1]*.2),'Odnów','',()=>{s.life.durability=50})
-      const season=[1,1,2,3,5,7,10,14][lvl]
-      if(next)item('Tier'+key,next[0],status+' • '+detail,next[1],'Kup',c.season<season?'Od sezonu '+season:'',()=>{
-        s.life[key]=lvl+1
+      const lock=j<lvl?'Posiadasz':c.season<season?'Od sezonu '+season:j>lvl?'Najpierw kup · '+items[j-1][0]:''
+      item('Tier'+key+j,name,detail,price,'Kup',lock,()=>{
+        s.life[key]=j+1
         if(key==='personal')s.life.durability=50
       })
-      else item('Tier'+key,items[lvl-1][0],status,0,'','Komplet',()=>{})
-    }
+    })
+    const cost=r=>r.id==='buyMaintain'?items[lvl-1][1]:r.price
+    rows.sort((a,b)=>cost(a)-cost(b))
+  }
   if(c.world&&c.season>=3){
     group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
     for(const [key,name,cost] of [['academy','Akademia juniorów',80],['foundation','Fundacja sportowa',40]]){
@@ -196,6 +202,7 @@ function miniature27(name){
  'Studio muzyczne':'<path d="M7 64 96 53 115 68 23 84Z" fill="#466a90"/>'+[8,80].map(x=>'<rect x="'+x+'" y="17" width="31" height="46" rx="3" fill="#162137" stroke="#7195bf"/><circle cx="'+(x+15)+'" cy="46" r="11" fill="#081122" stroke="#ffa329" stroke-width="2"/><circle cx="'+(x+15)+'" cy="27" r="4" fill="#aac1de"/>').join('')+'<rect x="41" y="24" width="36" height="27" fill="#132643"/><path d="M43 40h6l2-8 3 14 4-18 4 17 2-9 4 4h6" fill="none" stroke="#51eaff"/><path d="M30 72 91 61" stroke="#eee" stroke-dasharray="4 1" stroke-width="10"/>',
  'Kolekcja aut':[0,1,2].map((i)=>'<g transform="translate('+[1,43,20][i]+' '+[4,20,40][i]+')"><path d="M3 21 18 17 30 6 55 6 68 16 77 19 77 31 3 31Z" fill="'+['#479cdf','#eb6b32','#ffce46'][i]+'"/><path d="M23 17 31 8H54L63 16Z" fill="#091833"/><path d="M4 23h10m54 0h8" stroke="#fff" stroke-width="3"/><circle cx="19" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/><circle cx="62" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/></g>').join(''),
  'Galeria':'<path fill="#405273" d="M0 0H120V70L0 90Z"/>'+[0,1,2].map(i=>'<g transform="translate('+(5+i*38)+' '+(10+i*4)+')"><rect width="32" height="46" fill="#0c1a31" stroke="#edb65f" stroke-width="2"/><circle cx="16" cy="'+(15+i*7)+'" r="11" fill="'+['#ef6940','#52d0ff','#ffe55c'][i]+'"/><path d="M1 43 12 23 18 33 31 19V45H1Z" fill="#236393"/></g>').join(''),
+ 'Bursa klubowa':'<path fill="#123359" d="M5 6H114V84H5Z"/><path stroke="#b28553" stroke-width="5" d="M12 9V85M103 9V85M11 33H103M11 69H103"/>'+[18,54].map(y=>'<g transform="translate(15 '+y+')"><rect width="85" height="12" rx="4" fill="#eceff7"/><path fill="#3981ca" d="M22 0H85V15H22Z"/><path fill="#cee541" d="M58 0H64V15H58Z"/></g>').join('')+'<path stroke="#deb887" stroke-width="3" d="M80 24V85M96 24V85M80 43H96M80 54H96M80 76H96"/>',
  'Mieszkanie':'<path d="M0 0H120V79H0Z" fill="#162744"/><path d="M13 8H109V59H13Z" fill="#3176af"/><path d="M13 53V35H28V23H39V44H74V37H86V15H100V53Z" fill="#102442"/><path d="M42 8V57M82 8V57" stroke="#06162d" stroke-width="4"/><rect x="26" y="47" width="73" height="25" rx="6" fill="#ab552d"/><rect x="19" y="60" width="85" height="15" rx="4" fill="#ee9650"/><path d="M12 75V41" stroke="#edd9ab" stroke-width="3"/><path d="M2 45 7 28H18L23 45Z" fill="#ffe89c"/>'
  }[name]
  return art?'<svg class="mini27" viewBox="0 0 120 90" aria-hidden="true">'+art+'</svg>':''
@@ -207,16 +214,17 @@ export function shopPanel(c){
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>{
       const slot=({'Telefon':0,'Rower':8,'Mieszkanie':22,'Galeria':7})[name]??[2,3,1,6,4,5,6,7,9,10,11,13,12,13,14,15,16,17,18,19,20,21,22,23][collections.flatMap(r=>r[3]).findIndex(r=>r[0]===name)]
-      const pic=slot==null?picture(id):'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
+      const pic=miniature27(name)?'illustration art'+name.split(' ')[0]:slot==null?picture(id):'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
       return '<div class="product"><div class="friendly offerPic '+pic+'">'+miniature27(name)+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>'}).join('')+'</div></div>').join('')
+      (lock&&lock!=='Posiadasz'&&price&&id.startsWith('buyLife')?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>'}).join('')+'</div></div>').join('')
 }
 
 export function shopAction(c,id){
   if(c.stage!=='hub'||c.seed!=null)return false
   const first=!c.shop
   if(first)c.shop=blank()
+  if(/^buyTier(personal|estate|road)$/.test(id))id+=c.shop.life[id.slice(7)]||0
   const row=catalog(c).flatMap(g=>g.rows).find(r=>r.id===id)
   if(!row||row.lock||!(row.price>=0&&row.price<=c.cash)){
     if(first)delete c.shop
@@ -266,8 +274,8 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     c.morale=cap(c.morale+s.life.personal)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
-  const recovery=(s.life.road||0)+(s.life.estate||0)+(s.drink===4?15:0)+(s.life.bike?2:0)+(s.life.home?6:0)+
-    (s.staff.coach?6:0)+(s.staff.physio?4:0)
+  const recovery=(s.life.road||0)+(s.life.estate||0)+(s.drink===4?15:0)+(s.life.bike?2:0)+(s.life.home&&!s.life.flat?6:0)+
+    (s.life.flat?8:0)+(s.staff.physio?4:0)
   delete s.drink
   if(recovery){
     log('Dodatkowa regeneracja +'+Math.min(100-c.energy,recovery))

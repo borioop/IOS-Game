@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete} from './world.mjs'
-import {shopPanel} from './shop.mjs'
+import {shopPanel,shopAction} from './shop.mjs'
 function player(nationality=0){
   const c=Object.assign(rookie('Jan Lis','Napastnik',9),{nationality,trial:4,stage:'offer'})
   sign(c,0)
@@ -32,8 +32,8 @@ test('overall uses all five permanent attributes and shop items have individual 
   assert.equal(overall(c),17.2)
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17.2)
-  const art=shopPanel(c).match(/offerPic (?:\w+ shot\d|goods" style="--slot:[^"]+)/g)
-  assert.equal(art.length,29)
+  const art=shopPanel(c).match(/offerPic (?:illustration art[^"]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
+  assert.equal(art.length,51)
   assert.equal(new Set(art).size,art.length)
 })
 test('league day, extra cup tie, no accidental double settlement',()=>{
@@ -81,6 +81,8 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   const c=player(),w=c.world
   const rosters=JSON.stringify(w.rosters)
   season(c)
+  assert.equal(c.archive.at(-1).tier,3)
+  assert.ok(!c.archive.at(-1).honors.some(h=>['Gracz świata','Złota Piłka','Złoty But'].includes(h)))
   const playoffs=w.events.filter(t=>t.kind==='playoff')
   assert.equal(playoffs.length,15)
   assert.equal(playoffs.filter(t=>t.four).length,6)
@@ -214,4 +216,25 @@ test('an unsuccessful session consumes energy and the round, even across a reloa
  activity(copy,0,3)
  assert.equal(copy.ability[0],skill)
  assert.equal(copy.energy,c.energy)
+})
+test('coach credit is applied, housing is gated and purchased cards stay in price order',()=>{
+ const c=player()
+ c.cash=10000
+ assert.ok(shopAction(c,'buyHirecoach'))
+ const initial=c.ability[1]
+ activity(c,1,2)
+ assert.equal(c.ability[1],initial+3)
+ assert.equal(c.sessionResult.points,3)
+ assert.equal(shopAction(c,'buyLifeflat'),false)
+ assert.ok(shopAction(c,'buyTierroad0'))
+ assert.ok(shopAction(c,'buyTierroad1'))
+ assert.equal(shopAction(c,'buyTierroad0'),false)
+ c.season=4
+ const cash=c.cash
+ assert.ok(shopAction(c,'buyLifeflat'))
+ assert.equal(cash-c.cash,3500)
+ const html=shopPanel(JSON.parse(JSON.stringify(c)))
+ for(const [a,b] of [['Skuter','Motocykl'],['Słuchawki','Galeria'],['Bursa klubowa','Mieszkanie'],['Mieszkanie','Bungalow']]){
+   assert.ok(html.includes(a)&&html.indexOf(a)<html.indexOf(b))
+ }
 })

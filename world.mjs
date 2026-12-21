@@ -66,7 +66,7 @@ export function form27(c){
  return {count:recent.length,mean,excellent:recent.length===5&&mean>=8}
 }
 export function selection(c){
-  if(leagues[division(c.world)][2]>2)return 'Wymagany awans na 2. poziom'
+  if(leagues[division(c.world)][2]>2)return 'Wymagany awans na drugi poziom rozgrywkowy'
   if(reputation(c)<45&&!form27(c).excellent)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
   return ''
 }
@@ -688,7 +688,7 @@ function finish(c){
     }
   }
   w.next=next
-  const change=next.findIndex(ids=>ids.includes(w.me))-d
+  const change=leagues[d][2]-leagues[next.findIndex(ids=>ids.includes(w.me))][2]
   const honors=[]
   if(change)honors.push(change>0?'Awans':'Spadek')
   if(place===1)honors.push('Mistrzostwo · '+t.name)
@@ -696,9 +696,10 @@ function finish(c){
   const leagueGames=all.filter(p=>!p.id)
   const score=p=>p.points+p.r+p.star*2+p.clean
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
+  const topFlight=all.filter(p=>w.divisions.some((ids,i)=>leagues[i][2]===1&&ids.includes(p.club))&&(p.id!==0||leagues[d][2]===1))
   const winners={}
   for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Gracz świata':all})){
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Złota Piłka':topFlight})){
     const p=best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
@@ -706,10 +707,15 @@ function finish(c){
   if(xi.some(p=>!p.id))honors.push('Jedenastka sezonu')
   const history=[...w.events,combined(w)].map(e=>{
     const board=leaders(c,e)
+    if(['world','cup','qual','national'].includes(e.kind)&&board.some(p=>!p.id)){
+      const star=best(board.slice())
+      if(star&&!star.id)honors.push('Zawodnik turnieju · '+e.name)
+    }
     if((e.winner===w.me&&e.kind!=='league'||e.winner===w.nation)&&board.some(p=>!p.id))honors.push(e.name)
     const top=['g','a','points'].map((key,i)=>{
       board.sort((a,b)=>b[key]-a[key])
-      if(board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key]))honors.push(['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
+      if(e.kind!=='playoff'&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
+        honors.push(!e.name&&i===0?'Złoty But':['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
       return board[0]?.[key]?[board[0].id,board[0][key]]:null
     })
     return [e.name||'Świat',e.winner,...top]
@@ -730,7 +736,7 @@ function finish(c){
   if(place===1)w.medals++
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
-  c.archive.push({season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
+  c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
   market(c,true)
 }
 export function simulateAbsence(c){

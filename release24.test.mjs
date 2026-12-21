@@ -10,7 +10,7 @@ function mixer(venue='town',seed=0,atHome=true){
  createBuffer:(n,size,rate)=>{
   const data=Array.from({length:n},()=>new Float32Array(size))
   return {duration:size/rate,getChannelData:i=>data[i]}
- },createBufferSource:()=>({connect(){},stop(){this.stopped=true},start(){log.push(this)}})}
+ },createBufferSource:()=>({connect(){},stop(){this.stopped=true},start(when,offset){this.offset=offset;log.push(this)}})}
  function play(time,score,cue,sky='sun',wind=0){
    audio.currentTime=time
    stadiumMix(audio,{}, {sky,wind},score,{venue,seed,atHome,theme:venue==='world'?'world':''},cue)
@@ -70,5 +70,16 @@ test('the 11 contact routes and six physical surface and frame effects have audi
  assert.deepEqual(keys.sort(),Object.keys(hits19).sort())
  for(const k of [...keys,'post','bar','sideNet','roofNet','ground','net']){
   for(const sample of hits19[k]||bank[k])assert.ok(Buffer.from(sample,'base64').some(n=>n>10))
+ }
+})
+test('live crowd reactions start on the attack, including the first shot',()=>{
+ const {play,log}=mixer()
+ for(const [score,cue,offset] of [[[1,0],'crossed',4.51],[[1,1],'crossed',3.18],[null,'miss',2.60]]){
+   play(1,score,cue)
+   const source=log.at(-1)
+   assert.equal(source.offset,offset)
+   const start=Math.round(offset*24000)
+   const samples=source.buffer.getChannelData(0).slice(start,start+1200)
+   assert.ok(Math.sqrt(samples.reduce((n,x)=>n+x*x,0)/samples.length)>.08)
  }
 })

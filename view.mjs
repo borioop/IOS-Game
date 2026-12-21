@@ -883,7 +883,7 @@ if(typeof window!=='undefined'){
   if(window.otCareer?.muted)return
   try{
     if(!audio){
-      audio=new (window.AudioContext||window.webkitAudioContext)()
+      audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"})
       master=audio.createDynamicsCompressor()
       master.threshold.value=-12
       master.ratio.value=4

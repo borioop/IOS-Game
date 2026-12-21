@@ -29,7 +29,7 @@ export function simulate(random,from,to,score,edge=0){
       const side=random()<.5+edge*.24?0:1,goal=random()<.17+(side?-1:1)*edge*.075
       if(goal)score[side]++
       const text=pick(random,goal?(side?AWAY_GOAL:HOME_GOAL):(side?AWAY_CHANCE:HOME_CHANCE))
-      lines.push(line(minute,text,score,goal?(side?'against':'goal'):'info'))
+      lines.push({...line(minute,text,score,goal?(side?'against':'goal'):'info'),side})
     }else if(random()<.05)lines.push(line(minute,pick(random,QUIET),score))
   }
   if(!lines.length && to-from>1)lines.push(line(Math.floor((from+to)/2),pick(random,QUIET),score))

@@ -23,7 +23,7 @@ const assert=require('node:assert/strict')
  for(const width of [320,390]){
   await p.setViewportSize({width,height:844})
   await click('profile')
-  for(const name of ['legacy27','seals27']){
+  for(const name of ['legacy27','cups28']){
    const card=p.locator('.'+name)
    await card.waitFor()
    if(width===390)await card.screenshot({path:'/tmp/'+name+'.png'})

@@ -15,6 +15,8 @@ export function mixProfile(game,env){
  const wet=['storm','rain'].includes(env.sky)
  return {tier,level:(.08+tier*.045+size*.14)*(wet?.74:env.sky==='snow'?.8:1),weather:wet?'rain':env.sky==='snow'?'winter':null}
 }
+// Attack offsets in the supplied 24 kHz mono takes. Background crowd precedes each reaction.
+const attacks={roar:4.51,away:3.18,miss:2.60}
 let current,loops={},next=0,last=-1,goals,voices={},cache=new Map()
 export function stadiumMix(a,out,env,score,game,cue){
  if(!game||game.venue==='training'||game.exercise!=null)return false
@@ -27,7 +29,7 @@ export function stadiumMix(a,out,env,score,game,cue){
   voice.src.stop(t+.45)
   delete voices[name]
  }
- function play(key,volume,loop=false,bus='reaction'){
+ function prepare(key){
    const data=beds19[key]||recordings[key]
    if(!data)return
    if(!cache.has(key)){
@@ -40,18 +42,28 @@ export function stadiumMix(a,out,env,score,game,cue){
     }
     cache.set(key,buf)
    }
-   const buf=cache.get(key),src=a.createBufferSource(),amp=a.createGain()
+   return cache.get(key)
+ }
+ function play(key,volume,loop=false,bus='reaction'){
+   const buf=prepare(key)
+   if(!buf)return
+   const src=a.createBufferSource(),amp=a.createGain()
    src.buffer=buf;src.loop=loop;amp.gain.value=volume
    if(!loop){
     fade(bus)
     voices[bus]={src,gain:amp.gain}
     src.onended=()=>{if(voices[bus]?.src===src)delete voices[bus]}
    }
-   src.connect(amp);amp.connect(out);src.start(0,loop?Math.random()*buf.duration:0)
+   src.connect(amp);amp.connect(out);const offset=attacks[key]||0
+   if(offset&&amp.gain.linearRampToValueAtTime){
+     amp.gain.setValueAtTime(0,t)
+     amp.gain.linearRampToValueAtTime(volume,t+.005)
+   }
+   src.start(0,loop?Math.random()*buf.duration:offset)
    return amp.gain
  }
  const bed='crowd'+tier
- if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+1.3}
+ if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+1.3;for(const key of Object.keys(attacks))prepare(key)}
  const targets={[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
  for(const [k,v] of Object.entries(targets)){
    if(v&&!loops[k])loops[k]=play(k,0,true)

@@ -108,6 +108,15 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 #feed[data-sky]:before{background:linear-gradient(transparent 46%,#06102c 99%),url(assets/weather18.webp) var(--pos)/404% 404% no-repeat;width:max(100%,72vh);height:max(56.25vw,40.5vh);left:50%;transform:translateX(-50%)}
 #feed[data-sky][data-hour=Noc]:before{filter:brightness(.46) saturate(.72)}
 #liveSky:not(:empty){position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#05132cda;padding:3px 9px;border-radius:0 0 7px 7px;font:600 11px system-ui;color:#fff}
+#feed .clock:has(.team28){display:grid;grid-template-columns:1fr 76px 1fr;width:min(100%,460px);align-items:center;padding:10px 6px;border:1px solid #5881ae77;background:linear-gradient(125deg,#142c53f5,#06122cf5);border-bottom:3px solid #ff6738;border-radius:12px 12px 0 0;letter-spacing:0;white-space:normal;text-align:center;box-sizing:border-box}
+.team28{font:700 12px/1.1 system-ui;overflow-wrap:anywhere;color:white;min-width:0}
+.team28 i{display:grid;place-items:center;clip-path:polygon(50% 0,100% 11%,95% 70%,50% 100%,5% 70%,0 11%);width:38px;height:42px;margin:0 auto 4px}
+.team28 em{font:14px B;display:block;width:100%;background:#06122c}
+.result28{font:33px B;color:white}
+.result28 small{display:block;color:#dbff41;font:19px B}
+#feed li.event28{align-items:center;background:linear-gradient(105deg,#0b1c3af5 55%,color-mix(in srgb,var(--base) 36%,#091832));border-left:5px solid var(--base);box-shadow:inset 3px 0 var(--trim);color:white;padding-left:13px}
+#feed li.event28 span{color:#dbff41}
+@media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 </style></head>
 <body><canvas></canvas>
 <header><span id="liveSky"></span><b></b><button id="reset">↻ Powtórz</button><button id="menu">☰ Akcje</button></header>
