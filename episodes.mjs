@@ -227,6 +227,24 @@ const effects=[
  [{K:6},{M:6}],[{T:4,E:-3},{E:6}],[{T:4,K:2},{K:6}],[{M:4,T:2},{D:5}]
 ]
 effects.push([{T:4,D:3},{D:6}],[{D:5},{M:5}],[{T:5},{M:4}],[{K:6,E:-3},{D:4}],[{K:4},{D:5}],[{T:4},{D:5,T:-2}],[{K:4},{K:8,E:-5}],[{E:5},{M:5,E:-3}])
+threads.push(
+ ['Dwa domy',80,
+ 'Po transferze dojazd do domu zajmuje pół dnia. Bliscy chcą wiedzieć, kiedy znów usiądziecie przy jednym stole.','Zaproś rodzinę na pierwszy weekend','Zarezerwuj stały wieczór na rozmowy',
+ 'Po weekendzie w nowym mieście mama zostawia ci stary album. Na ostatniej stronie jest miejsce na jedno zdjęcie.','Zabierz album do szatni','Zostaw miejsce na rodzinne zdjęcie',
+ 'Podczas rozmowy wideo brat zauważa puste ściany. Chce wysłać ci pamiątki z pierwszego klubu.','Poproś o zdjęcie drużyny','Wybierz szalik z pierwszego wyjazdu'],
+ ['Pierwszy start w Europie',23,
+ 'Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.','Pokaż pracę sztabu','Podejdź do sektora gości',
+ 'Nagranie z fizjoterapeutą ma więcej odsłon niż skrót meczu. Klub prosi o ciąg dalszy.','Nagraj przygotowanie do meczu','Oddaj kamerę pracownikom klubu',
+ 'Na filmie z trybun widać kibica z twoim pierwszym szalikiem. Odnalazł się w komentarzach.','Zaproś go na spotkanie z drużyną','Wyślij podpisaną piłkę'],
+ ['Głos szatni',83,
+ 'Zespół ufa ci na boisku. Dwóch młodych graczy prosi, żebyś pomógł im wejść do rotacji.','Poprowadź dodatkowe ćwiczenie','Zabierz ich na rozmowę z kapitanem',
+ 'Na dodatkowym treningu wychodzi, że młodzi inaczej rozumieją sygnał do pressingu.','Przećwiczcie doskok do piłki','Ustalcie prosty gest',
+ 'Kapitan chce oddać młodym głos na odprawie. Obaj patrzą na ciebie.','Zacznij i przekaż im głos','Usiądź obok i pozwól im mówić'],
+ ['Pierwsza koszulka kadry',78,
+ 'Po debiucie ktoś prosi o twoją pierwszą reprezentacyjną koszulkę na aukcję. Rodzina liczyła na pamiątkę.','Przekaż koszulkę','Zostaw ją w domu',
+ 'Dochód z aukcji wystarczy na obóz młodzików. Organizatorzy pytają, czy znajdziesz czas na wizytę.','Poprowadź zajęcia','Nagraj dla nich wiadomość',
+ 'Bliscy oprawili koszulkę. Pierwszy trener zaprasza cię na jubileusz szkółki.','Wypożycz koszulkę na wystawę','Przywieź zdjęcia z debiutu'])
+effects.push([{M:6},{M:3,D:2}],[{T:5},{K:5}],[{D:6,E:-3},{T:3,D:2}],[{K:6},{M:6}])
 export const chapters=[]
 for(const [i,[name,pic,...scenes]] of threads.entries()){
  for(let j=0;j<3;j++){
@@ -256,9 +274,13 @@ export function nextChapter(c,r){
   const qualified=style.values.map((v,i)=>({...v,i})).filter(v=>v.value>=40||(v.i===5&&v.value>=10)||v.title===style.lead).sort((a,b)=>b.value-a.value)
   available.unshift(...qualified.map(v=>16+v.i))
  }
+ if(c.moves26?.length&&c.world.tenure<=8)available.unshift(24)
+ if(c.history?.at(-1)?.kind==='world')available.unshift(25)
+ if(c.character20?.bestClub>=75&&style.lead==='Lider')available.unshift(26)
+ if(r.summary?.national&&c.world.caps===1)available.unshift(27)
  const unseen=available.filter(i=>!c.startedThreads?.includes(i))
  if(!unseen.length||c.played<3)return
  const i=unseen[0]
- if(c.played%5!==3&&![9,13,14,15].includes(i))return
+ if(i<24&&c.played%5!==3&&![9,13,14,15].includes(i))return
  return 2000+i*3
 }

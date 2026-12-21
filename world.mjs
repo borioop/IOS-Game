@@ -60,10 +60,14 @@ export function starProgress(c){
   return {level,tier,avg,ovr,next:milestones[level-1]}
 }
 export function starRating(c){return starProgress(c).level}
+export function form27(c){
+ const recent=(c.history||[]).filter(h=>h.kind==='league'&&Number.isFinite(h.rating)).slice(-5)
+ const mean=recent.reduce((n,h)=>n+h.rating,0)/(recent.length||1)
+ return {count:recent.length,mean,excellent:recent.length===5&&mean>=8}
+}
 export function selection(c){
-  if(c.season<2)return 'Od drugiego sezonu'
   if(leagues[division(c.world)][2]>2)return 'Wymagany awans na 2. poziom'
-  if(reputation(c)<45)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
+  if(reputation(c)<45&&!form27(c).excellent)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
   return ''
 }
 export function reputation(c){return clamp(Math.round(overall(c)*.58+starRating(c)*1.5+c.form*1.6+c.ties[2]*.14+Math.min(18,c.goals*.6)+sponsors(c)*3))}
@@ -96,10 +100,28 @@ export function pairs(ids,k){
     return ((i?i:k%half)%2===1)!==(k>=half)?p.reverse():p
   }).filter(p=>!p.includes(-1))
 }
+function tie27(t){
+ const metrics=new Map(t.ids.map(id=>[id,[0,t.table[id][4]||0,0,0,0,0]]))
+ for(const [a,b,x,y] of t.games.slice(0,t.phase*18)){
+   const away=metrics.get(b)
+   away[0]+=y
+   away[2]+=Number(y>x)
+   for(const [id,opp] of [[a,b],[b,a]]){
+     const m=metrics.get(id),[pts,gf,ga]=t.table[opp]
+     m[3]+=pts;m[4]+=gf-ga;m[5]+=gf
+   }
+ }
+ return metrics
+}
 function order(t,ids=t.ids){
+  const criteria=t.kind==='world'?tie27(t):null
   return ids.slice().sort((i,j)=>{
     const a=t.table[i],b=t.table[j]
-    return b[0]-a[0]||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
+    const base=b[0]-a[0]||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
+    if(base||!criteria)return base
+    const x=criteria.get(i),y=criteria.get(j)
+    for(let n=0;n<x.length;n++)if(y[n]!==x[n])return y[n]-x[n]
+    return 0
   })
 }
 function add(w,name,kind,ids,dates,group=false){
@@ -147,6 +169,10 @@ function season(c){
     const dates=[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482])
     const t=add(w,name,'world',shuffle(w,ids),dates,true)
     t.phase=phase;t.size=36
+    if(i===0){
+      const pots=w.entries?ids.slice().sort((a,b)=>w.power[b]-w.power[a]):ids.slice()
+      t.draw27=draw27(pots,w.seed,t)
+    }
   })
   const groups=w.groups||nationGroups
   for(const letter of 'ABCD'){
@@ -201,7 +227,82 @@ function europeanPairs(ids,k){
   }
   return days[k%2]
 }
+// Each pair of 9-team pots forms two cycles and two perfect cross-matchings.
+// Split one cross-matching and both cycles into three matchdays (odd prism).
+function fixtureSlots27(){
+ const days=range(8).map(()=>[])
+ for(const a of [0,18]){
+  const b=a+9
+  days[0].push([a,b])
+  for(const start of [a,b]){
+   for(let i=0;i<9;i++){
+    const day=i%2?0:i===8?2:1
+    days[day].push([start+i,start+(i+1)%9])
+   }
+  }
+  for(let i=0;i<9;i++){
+   if(i)days[i===8?1:2].push([a+i,b+i])
+   days[3].push([b+i,a+(i+1)%9])
+  }
+ }
+ for(const [a,b,k] of [[0,18,4],[9,27,4],[0,27,6],[9,18,6]]){
+  for(let i=0;i<9;i++){
+   days[k].push([a+i,b+(i+3)%9])
+   days[k+1].push([b+i,a+(i+2)%9])
+  }
+ }
+ return [4,5,0,1,6,7,2,3].map(i=>days[i])
+}
+const slots27=fixtureSlots27()
+export function draw27(ids,seed,t={}){
+ const rng={seed}
+ const near=range(36).map(()=>[])
+ for(const [a,b] of slots27.flat()){near[a].push(b);near[b].push(a)}
+ const group=ids.map(id=>teamData[id][3])
+ // Place large associations first. A third opponent from one country is forbidden.
+ const priority=shuffle(rng,range(36)).sort((a,b)=>group.filter(g=>g===group[b]).length-group.filter(g=>g===group[a]).length)
+ const used=Array(36).fill(-1)
+ const counts=near.map(()=>new Map())
+ let remaining=0,flex=false
+ function place(k){
+  if(k===36)return true
+  if(--remaining<0)return false
+  const idx=priority[k],g=group[idx]
+  const origin=Math.floor(idx/9)
+  const pots=flex?range(4).sort((a,b)=>Math.abs(a-origin)-Math.abs(b-origin)):[origin]
+  for(const pot of pots)for(const j of shuffle(rng,range(9))){
+   const pos=pot*9+j
+   if(used[pos]!==-1||counts[pos].get(g)||near[pos].some(p=>counts[p].get(g)>=2))continue
+   used[pos]=idx
+   for(const p of near[pos])counts[p].set(g,(counts[p].get(g)||0)+1)
+   if(place(k+1))return true
+   for(const p of near[pos])counts[p].set(g,counts[p].get(g)-1)
+   used[pos]=-1
+  }
+  return false
+ }
+ for(let retry=0;retry<80;retry++){
+   // When simulated power puts too many clubs from one association in a
+   // pot, re-seed toward adjacent pots before publishing the draw.
+   flex=retry>=60
+   remaining=500
+   if(place(0)){
+     t.pots27=range(4).map(n=>used.slice(n*9,n*9+9).map(i=>ids[i]))
+     return slots27.map(day=>day.map(pair=>pair.map(p=>ids[used[p]])))
+   }
+ }
+ throw new Error('Nie udało się rozlosować koszyków')
+}
+function bracket27(w,t,sorted){
+ // Pair 1/2 faces 15/16 or 17/18, 3/4 faces 13/14 or 19/20, etc.
+ const seeds=range(12).flatMap(i=>shuffle(w,sorted.slice(2*i,2*i+2)))
+ const path=[0,7,4,3,2,5,6,1]
+ t.byes=path.map(i=>seeds[i])
+ t.alive=path.flatMap(i=>[seeds[16+i],seeds[8+(i^6)]])
+ t.bracket27=true
+}
 function schedule(w,t){
+  if(t.draw27&&t.round<t.phase)return t.draw27[t.round]
   if(t.kind==='world'&&t.round<t.phase)return europeanPairs(t.ids,t.round)
   if(t.kind==='league')return pairs(t.ids,t.round)
   if(t.kind==='playoff'){
@@ -363,8 +464,7 @@ function resolve(c,r){
     const groups=range(t.ids.length/t.size).map(i=>order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
     if(t.kind==='world'){
       const sorted=groups[0]
-      t.byes=sorted.slice(0,8)
-      t.alive=range(8).flatMap(i=>[sorted[23-i],sorted[8+i]])
+      bracket27(w,t,sorted)
     }else if(t.kind==='qual'){
       t.third=groups.map(g=>g[3])
       t.alive=groups.flatMap(g=>g.slice(0,3))
@@ -381,7 +481,14 @@ function resolve(c,r){
     t.first=t.games.slice(-t.pairs.length)
   }else if(!group&&!league){
     t.alive=winners.concat(t.alive.slice(t.pairs.length*2))
-    if(t.byes){t.alive=shuffle(w,t.alive.concat(t.byes));delete t.byes}
+    if(t.byes){
+      t.alive=t.bracket27?winners.flatMap((id,i)=>[id,t.byes[i]]):shuffle(w,t.alive.concat(t.byes))
+      delete t.byes
+    }else if(t.bracket27&&winners.length>=4){
+      // Winners inherit their seeded path and higher slots host the return leg.
+      const slots=winners.length===8?[0,7,4,3,2,5,6,1]:[0,3,2,1]
+      t.alive=range(winners.length/2).flatMap(i=>slots[2*i]<slots[2*i+1]?[winners[2*i+1],winners[2*i]]:winners.slice(2*i,2*i+2))
+    }
     delete t.first
     if(t.alive.length===1){
       t.winner=t.alive[0]
@@ -505,7 +612,7 @@ export function places22(w){
 }
 export function europe22(w,top){
  const places=places22(w),taken=new Set()
- return europe.map(([,original],i)=>{
+ const pools=europe.map(([,original],i)=>{
    const ids=original.filter(id=>!leagueIds.includes(id))
    for(const [n,pool] of top.entries()){
      const winner=w.events.find(e=>e.kind==='cup'&&e.name==='Puchar kraju · '+countries[n])?.winner
@@ -517,6 +624,30 @@ export function europe22(w,top){
    }
    return ids
  })
+ // Champions League and Europa League holders enter the top competition.
+ // Exchange guest slots so the 108 entries stay unique even across relegation.
+ const holders=w.events.filter(t=>t.kind==='world').map(t=>t.winner)
+ for(const [club,target] of [[holders[0],0],[holders[1],0],[holders[2],1]]){
+   if(club==null||pools.slice(0,target+1).some(ids=>ids.includes(club)))continue
+   const dest=pools[target],slot=dest.findLastIndex(id=>!leagueIds.includes(id)&&!holders.includes(id))
+   const source=pools.find(ids=>ids.includes(club))
+   if(source)source[source.indexOf(club)]=dest[slot]
+   dest[slot]=club
+ }
+ return pools
+}
+export function europeStatus27(c,id){
+ const w=c.world,summer=!!w.market?.summer
+ const events=w.events.filter(t=>t.kind==='world')
+ const season=seasonLabel(c.season+Number(summer))
+ const index=(summer?w.entries||[]:events.map(t=>t.ids)).findIndex(ids=>ids.includes(id))
+ if(index<0)return {index,season,label:summer&&!w.entries?'Losowanie przed nami':'Poza pucharami Europy',stage:summer?'Nowy sezon':'Bieżący sezon'}
+ const t=events[index],label=europe[index][0]
+ if(summer)return {index,season,label,stage:'Zakwalifikowany',active:true}
+ const bye=t.byes?.includes(id)
+ const active=!!(bye||t.alive.includes(id))
+ const stage=t.winner===id?'Zdobywca trofeum':!active?'Odpadł':t.round<t.phase?'Faza ligowa · '+t.round+'/'+t.phase:bye?'Awans do 1/8 finału':['Baraż','1/8 finału','Ćwierćfinał','Półfinał','Finał'][Math.floor((t.round-t.phase)/2)]||'Finał'
+ return {index,season,label,stage,active}
 }
 export function objective22(c){
  const w=c.world

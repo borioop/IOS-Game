@@ -39,7 +39,7 @@ test('ten perfect appearances cannot lead to stardom',()=>{
  c.history=Array(20).fill({rating:4})
  assert.equal(starRating(c),1)
 })
-test('selection excludes first season and third tier',()=>{
+test('selection allows first season and excludes third tier',()=>{
  const c=player()
  c.ability.fill(100)
  c.season=2
@@ -47,7 +47,7 @@ test('selection excludes first season and third tier',()=>{
  c.world.me=leagues.find(l=>l[2]===2)[3][0]
  assert.equal(selection(c),'')
  c.season=1
- assert.ok(selection(c))
+ assert.equal(selection(c),'')
 })
 test('stronger opponents reduce opportunities and increase pressure',()=>{
  const c=player(),{opponent}=upcoming(c)

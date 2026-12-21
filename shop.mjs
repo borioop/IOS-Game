@@ -190,6 +190,16 @@ function picture(id){
     buyHirephysio:'staff shot1',buyHirepsy:'staff shot2',buyLifephone:'relations shot5',
     buyLifebike:'relations shot6',buyLifehome:'relations shot7',buyLifeart:'drinks shot6'})[id]||'staff shot7'
 }
+// Vector miniatures for items which used to share another product's photo.
+function miniature27(name){
+ const art={
+ 'Studio muzyczne':'<path d="M7 64 96 53 115 68 23 84Z" fill="#466a90"/>'+[8,80].map(x=>'<rect x="'+x+'" y="17" width="31" height="46" rx="3" fill="#162137" stroke="#7195bf"/><circle cx="'+(x+15)+'" cy="46" r="11" fill="#081122" stroke="#ffa329" stroke-width="2"/><circle cx="'+(x+15)+'" cy="27" r="4" fill="#aac1de"/>').join('')+'<rect x="41" y="24" width="36" height="27" fill="#132643"/><path d="M43 40h6l2-8 3 14 4-18 4 17 2-9 4 4h6" fill="none" stroke="#51eaff"/><path d="M30 72 91 61" stroke="#eee" stroke-dasharray="4 1" stroke-width="10"/>',
+ 'Kolekcja aut':[0,1,2].map((i)=>'<g transform="translate('+[1,43,20][i]+' '+[4,20,40][i]+')"><path d="M3 21 18 17 30 6 55 6 68 16 77 19 77 31 3 31Z" fill="'+['#479cdf','#eb6b32','#ffce46'][i]+'"/><path d="M23 17 31 8H54L63 16Z" fill="#091833"/><path d="M4 23h10m54 0h8" stroke="#fff" stroke-width="3"/><circle cx="19" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/><circle cx="62" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/></g>').join(''),
+ 'Galeria':'<path fill="#405273" d="M0 0H120V70L0 90Z"/>'+[0,1,2].map(i=>'<g transform="translate('+(5+i*38)+' '+(10+i*4)+')"><rect width="32" height="46" fill="#0c1a31" stroke="#edb65f" stroke-width="2"/><circle cx="16" cy="'+(15+i*7)+'" r="11" fill="'+['#ef6940','#52d0ff','#ffe55c'][i]+'"/><path d="M1 43 12 23 18 33 31 19V45H1Z" fill="#236393"/></g>').join(''),
+ 'Mieszkanie':'<path d="M0 0H120V79H0Z" fill="#162744"/><path d="M13 8H109V59H13Z" fill="#3176af"/><path d="M13 53V35H28V23H39V44H74V37H86V15H100V53Z" fill="#102442"/><path d="M42 8V57M82 8V57" stroke="#06162d" stroke-width="4"/><rect x="26" y="47" width="73" height="25" rx="6" fill="#ab552d"/><rect x="19" y="60" width="85" height="15" rx="4" fill="#ee9650"/><path d="M12 75V41" stroke="#edd9ab" stroke-width="3"/><path d="M2 45 7 28H18L23 45Z" fill="#ffe89c"/>'
+ }[name]
+ return art?'<svg class="mini27" viewBox="0 0 120 90" aria-hidden="true">'+art+'</svg>':''
+}
 export function shopPanel(c){
   return '<h2>Szatnia • '+cashLabel(c.cash)+'</h2>'+catalog(c).map(({title,help,rows},i)=>
     '<div class="shelf"><div class="friendly '+(i===1?'boots ':'')+'shot'+[2,3,4,5,6,0,1][i]+'"><strong>'+title+'</strong>'+
@@ -198,7 +208,7 @@ export function shopPanel(c){
     rows.map(({id,name,detail,price,action,lock})=>{
       const slot=({'Telefon':0,'Rower':8,'Mieszkanie':22,'Galeria':7})[name]??[2,3,1,6,4,5,6,7,9,10,11,13,12,13,14,15,16,17,18,19,20,21,22,23][collections.flatMap(r=>r[3]).findIndex(r=>r[0]===name)]
       const pic=slot==null?picture(id):'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
-      return '<div class="product"><div class="friendly offerPic '+pic+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
+      return '<div class="product"><div class="friendly offerPic '+pic+'">'+miniature27(name)+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
       (escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>'}).join('')+'</div></div>').join('')
 }

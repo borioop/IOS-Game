@@ -1,6 +1,7 @@
 import {due25,follow25,echoes25,promises22,offer22,terms22,promise22} from './promises22.mjs'
 import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
 import {rememberChoice} from './character.mjs'
+import {medals27} from './records27.mjs'
 import {lifestyle} from './shop.mjs'
 import {panorama} from './panorama.mjs'
 import {episodes,chapters,nextChapter} from './episodes.mjs'
@@ -116,7 +117,7 @@ export function chooseStory(c,index){
       ;(c.startedThreads??=[]).push((c.story-2000)/3)
       c.pendingChapter={id:c.story+1+index,due:c.played+2}
     }else{
-      if(c.story>=2048){
+      if(c.story>=2048&&c.story<2072){
        const m=c.character20??={}
        m.finals=(m.finals||0)+1
       }
@@ -220,6 +221,7 @@ export function badges(c){
   family('Zgranie w klubie',m.bestClub,[65,75,85,95])
   family('Zgranie reprezentacji',m.bestNation,[65,75,85,95])
   family('Wątki osobowości',m.finals,[1,3,5,8])
+  medals27(c,family)
   return list
 }
 export function collect(c){

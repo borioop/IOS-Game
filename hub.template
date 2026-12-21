@@ -549,6 +549,31 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
  @keyframes appear26{from{opacity:.3;transform:translateY(-5px)}}
 }
 @media(max-width:360px){.route26,.offer.card26>.route26:first-child{grid-template-columns:22px 15px 34px minmax(0,1fr);gap:4px}.body26{padding:9px}.dest26 strong{font-size:21px}}
+.legacy27 .stats26 b{display:block;color:var(--lime);font:32px B}
+.chart27{height:92px;margin-top:18px;background:repeating-linear-gradient(to top,#7099c344 0 1px,transparent 1px 23px);display:flex;align-items:end;justify-content:center;gap:3px}
+.chart27 div{height:100%;flex:1;max-width:45px;display:flex;flex-direction:column;justify-content:end}
+.chart27 i{background:linear-gradient(#87e8ff,#359ade)}
+.chart27 b{background:linear-gradient(var(--lime),#92ce20)}
+.legacy27 .sum26 span:nth-child(2){color:#87e8ff}
+.legacy27 em{color:var(--lime);font-style:normal}
+.seals27{display:flex;justify-content:space-between;gap:6px}
+.seals27 div{flex:1;text-align:center;filter:grayscale(1);opacity:.5;font:17px B}
+.seals27 svg{display:block;width:100%;margin-bottom:5px}
+.seals27 .lit{opacity:1;filter:drop-shadow(0 3px 7px #020d20)}
+.legacy27 .sum26{font-size:12px}
+@media(prefers-reduced-motion:no-preference){.chart27 div{animation:bars27 .45s ease-out;transform-origin:bottom}@keyframes bars27{from{transform:scaleY(0)}}}
+.card26 .cup27,.cup27{display:flex;align-items:center;padding:11px 14px;gap:12px;color:var(--cup);background:linear-gradient(112deg,#06112c,#092142 61%,transparent),repeating-linear-gradient(124deg,#ffffff0d 0 2px,#091730 2px 9px),#19315a;border-bottom:1px solid #335483}
+.cup27 small,.cup27 strong{display:block;font:15px/1.2 B;text-transform:uppercase;letter-spacing:.35px}
+.cup27 strong{font-size:21px;color:white}
+.cup27 svg,.offer .cup27 svg{width:37px;height:40px;flex-shrink:0;filter:drop-shadow(0 0 7px currentColor)}
+.tie27{display:grid;grid-template-columns:1fr 45px 1fr;align-items:center;text-align:center;padding:9px 0;border-bottom:1px solid #264167;font:600 12px system-ui;overflow-wrap:anywhere}
+.tie27 svg{display:block;width:28px;height:32px;margin:0 auto 4px}
+.tie27 b{font:20px B;color:var(--lime)}
+.mine27{background:#1b4162}
+.offerPic:has(.mini27):before{display:none}
+.offerPic:has(.mini27){background:radial-gradient(ellipse at 90% 40%,#235487,#06122a 72%)}
+.offerPic .mini27{position:absolute;right:2%;top:12%;width:35%;height:76%;filter:drop-shadow(0 6px 5px #000b)}
+.budget23 .ticks26{margin-top:10px}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */

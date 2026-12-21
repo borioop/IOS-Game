@@ -1,4 +1,4 @@
-import {savePay} from './savings23.mjs'
+import {savePay,mature27} from './savings23.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry} from './character.mjs'
@@ -272,6 +272,8 @@ export function settle(c,r){
     delete c.support
     const preSponsor=c.cash
     shopRound(c,r,pay)
+    const profit=mature27(c)
+    if(profit)benefits.push(['Program sponsorski',profit])
     const well=c.well22??={}
     if(r.injury)well.pending=true
     else if(well.pending){
@@ -291,12 +293,12 @@ export function settle(c,r){
     complete(c,r)
     const year=account(c)
     year.appearances++
-    year.other=(year.other||0)+balance-preSponsor
+    year.other=Math.round(((year.other||0)+balance-preSponsor)*100)/100
     year.wages+=pay
     year.awards+=c.cash-balance
     const sponsor=r.sponsorPay||0
     const campaigns=r.campaigns||[],campaignPay=campaigns.reduce((sum,[,n])=>sum+n,0)
-    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
+    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-profit)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national)
     r.unitOpponent=game.opponent
     const deposit=savePay(c,pay)
