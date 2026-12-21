@@ -21,7 +21,7 @@ const assert=require('node:assert/strict')
  for(const [width,height] of [[320,568],[390,844],[430,932],[844,390],[1024,768],[1366,1024]]){
   await p.setViewportSize({width,height})
   const box=await p.locator('.locker svg').boundingBox()
-  assert.ok(Math.abs(box.width/box.height-.8)<.001)
+  assert.equal(box.width,(await p.locator(".locker").boundingBox()).width)
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
   console.log(width,height,box.width,box.height)
   await p.screenshot({path:'/tmp/test'+width+'.png',fullPage:true})

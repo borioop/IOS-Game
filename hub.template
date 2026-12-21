@@ -437,7 +437,7 @@ main.home:has(>nav){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .home .locker{background:radial-gradient(ellipse at center,#153a58,#06122b 85%)}
 
 .home .locker{min-height:175px}
-.home .locker svg{width:100%;height:100%;object-fit:contain}
+.home .locker svg{width:100%;height:100%;overflow:visible;mask-image:none}
 .home .identity small{display:block;color:var(--lime);font:18px B;text-transform:uppercase}
 .home .readiness{margin:0 4% 5px}
 .home .energy{margin:4px 5%}

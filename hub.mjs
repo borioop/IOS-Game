@@ -435,10 +435,26 @@ function refreshBoards(){
 function badge(p){
   return '<span class="ovr" role="img" aria-label="Ocena ogólna '+rating(p)+' na 100"><b>'+rating(p)+'</b>OVR</span>'
 }
+// Keep the shirt proportional. Reveal adjacent locker doors on wide screens.
+function lockerScene(){
+ return `<svg viewBox="0 32 300 311" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <defs>
+ <linearGradient id="steel29"><stop stop-color="#020d20"/><stop offset=".09" stop-color="#134369"/><stop offset=".13" stop-color="#102c49"/><stop offset=".52" stop-color="#132747"/><stop offset=".95" stop-color="#081528"/><stop offset="1" stop-color="#040821"/></linearGradient>
+ <pattern id="door29" width="100" height="375" patternUnits="userSpaceOnUse">
+ <rect width="100" height="375" fill="url(#steel29)"/>
+ <path stroke="#030a17" stroke-width="5" d="M25 67H83M25 77H83M25 87H83M25 97H83M25 285H83M25 295H83M25 305H83"/>
+ <path stroke="#3b5572" d="M25 70H83M25 80H83M25 90H83M25 100H83M25 288H83M25 298H83M25 308H83"/>
+ <rect x="17" y="160" width="13" height="43" rx="5" fill="#060c1e" stroke="#264767"/><circle cx="23" cy="170" r="3" stroke="#8193a6"/>
+ </pattern></defs>
+ <rect x="-600" y="-400" width="1500" height="1200" fill="#07172c"/>
+ <rect x="-600" width="1500" height="375" fill="url(#door29)"/>
+ <path d="M-600 -3H900M-600 379H900" stroke="#235477" stroke-width="4"/>
+ <image id="fabricLight" href="data:image/webp;base64,ASSET(locker.webp)" width="300" height="375" preserveAspectRatio="none"/>`
+}
 function locker(p){
-  if(!p)return '<div class="locker debut"><svg viewBox="0 0 300 375" aria-hidden="true"><image href="data:image/webp;base64,ASSET(locker.webp)" width="300" height="375"/></svg></div>'+btn('new','Rozpocznij karierę','primary')
+  if(!p)return '<div class="locker debut">'+lockerScene()+'</svg></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
-  return '<div class="locker"><svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid meet"><image id="fabricLight" href="data:image/webp;base64,ASSET(locker.webp)" width="300" height="375"/>'+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+p.age+' lat'+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
+  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+p.age+' lat'+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?readiness(p):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }

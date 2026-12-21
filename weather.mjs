@@ -24,9 +24,9 @@ export function skyCell(env,game){
 export function windText(w){
  return w.hour+' · '+w.label+'  '+(w.wind<0?'←':w.wind>0?'→':'—')+' '+Math.abs(w.wind)+' m/s'
 }
-export function sceneLight(c,w,h,env,close=false){
+export function sceneLight(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
- const {sky,hour,wind}=env,time=performance.now()/1000
+ const {sky,hour,wind}=env,time=stamp/1000
  const snow=sky==='snow',rain=sky==='rain'||sky==='storm',wet=rain||sky==='wet'
  const dark=hour==='Noc',sunset=hour==='Zachód',fog=sky==='mist'
  c.save()
@@ -72,7 +72,7 @@ export function sceneLight(c,w,h,env,close=false){
    }
  }
  c.restore()
- if(close)precipitation(c,w,h,env,true)
+ if(close)precipitation(c,w,h,env,true,stamp)
 }
 // Cache grain and irregular frost patches. Only ripples and falling particles
 // are animated, so the grass itself does not shimmer from frame to frame.
@@ -97,9 +97,9 @@ function snowCover(){
  }
  return frost
 }
-export function turf(c,w,h,env,horizon,project,duel=false){
+export function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
  if(!env)return
- const {sky,hour}=env,t=performance.now()/1000
+ const {sky,hour}=env,t=stamp/1000
  const snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
  c.save()
  c.beginPath();c.rect(-w,horizon,3*w,2*h);c.clip()
@@ -141,10 +141,10 @@ const drops=Array.from({length:326},(_,i)=>{
  const frac=n=>n-Math.floor(n)
  return [frac(Math.sin(i*129.1)*4357),frac(Math.sin(i*54.9)*9283),frac(Math.sin(i*77.2)*639)]
 })
-export function precipitation(c,w,h,env,close=false){
+export function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()
- const {sky,wind}=env,time=performance.now()/1000
+ const {sky,wind}=env,time=stamp/1000
  const snow=sky==='snow',rain=sky==='rain'||sky==='storm'
  const count=snow?185:rain?(sky==='storm'?325:164):0
  for(let i=1;i<=count;i++){

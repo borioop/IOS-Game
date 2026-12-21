@@ -19,6 +19,14 @@ const assert=require('node:assert/strict')
  c.archive=[{season:1,team:'Test',tier:3,honors:['Awans','Gracz świata','Król strzelców · Puchar kraju'],winners:{}}]
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
  await p.reload()
+ for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[510,768]]){
+   await p.setViewportSize({width,height})
+   const locker=await p.locator('.locker').boundingBox()
+   const art=await p.locator('.locker svg').boundingBox()
+   assert.equal(art.width,locker.width)
+   assert.equal(art.height,locker.height)
+   await p.screenshot({path:'/tmp/locker29-'+width+'.png'})
+ }
  for(const width of [320,390]){
   await p.setViewportSize({width,height:844})
   for(const name of ['home','profile','club','shop','train']){

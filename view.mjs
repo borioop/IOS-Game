@@ -10,7 +10,7 @@ import {createFx,spawn,stepFx,drawGround,drawAir,frameWobble} from './fx.mjs'
 const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 let cached
-let effects=createFx(),effectsOwner=null,cam=null,camOwner=null,lastFrame=0
+let liveEffects=createFx(),effectsOwner=null,cam=null,camOwner=null,lastFrame=0
 // Where each player looks (radians on the pitch: 0 = towards the far goal,
 // away from the camera; PI = towards the camera). View-only, eased per frame.
 let faces=new WeakMap()
@@ -156,15 +156,29 @@ export function shotFrame(state,w,span){
   return {gain:Math.min(gain,Math.max(1,fit/base)),depth:22-factor*near*(4+solo*6)}
 }
 
-export function render(c,w,h,state,overlay) {
+// Save presentation state as well as coordinates, so replay uses the same camera and poses.
+export function captureFrame(state){
+ const poses=state.players.map(p=>[faces.get(p),motion.get(p)])
+ return structuredClone({state,poses,camera:cam,effects:liveEffects,now:lastFrame})
+}
+export function render(c,w,h,state,overlay,recorded=null) {
   const {hero,ball:b,players,time=0}=state
-  const now=performance.now()
-  const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000))
-  lastFrame=now
-  if(effectsOwner!==state){effects=createFx();effectsOwner=state}
-  if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(effects,e);impactSound(e,state.weather)}
-  stepFx(effects,dt)
-  if(camOwner!==state){cam=null;camOwner=state}
+  const now=recorded?.now??performance.now()
+  const dt=recorded?0:Math.min(.05,Math.max(0,(now-lastFrame)/1000))
+  if(recorded){
+    players.forEach((p,i)=>{
+      const [face,speed]=recorded.poses[i]
+      if(face!=null)faces.set(p,face)
+      if(speed)motion.set(p,speed)
+    })
+  }else{
+    lastFrame=now
+    if(effectsOwner!==state){liveEffects=createFx();effectsOwner=state}
+    if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state.weather)}
+    stepFx(liveEffects,dt)
+    if(camOwner!==state){cam=null;camOwner=state}
+  }
+  const effects=recorded?.effects??liveEffects
   const edge=Math.round(clamp(h*.17,76,176))
   const top=edge+clamp(h*.072,30,78)+Math.min(50,w*.032)
   const span=Math.max(96,h-top-(h<520?85:132))
@@ -201,7 +215,7 @@ export function render(c,w,h,state,overlay) {
     depthTarget+=(framed-depthTarget)*wing
   }
   const wideTarget=pass?0:Math.sign(b.x)*clamp((Math.abs(b.x)-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
-  const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=follow({
+  const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=recorded?.camera??follow({
     offset:offsetTarget,depth:depthTarget,zoom:zoomTarget,look:clamp(b.x,-26,26),wide:wideTarget,focus:focusTarget,tilt:tiltTarget},dt)
   const magnify=y=>1/(1-clamp(y-offset,-90,.576/tilt)*tilt)
   const spread=Math.abs(wide)
@@ -589,7 +603,7 @@ export function render(c,w,h,state,overlay) {
   if(duel){
     drawDuel()
     c.restore()
-    precipitation(c,w,h,state.weather)
+    precipitation(c,w,h,state.weather,false,now)
     return project
   }
   if(focus>.001){
@@ -615,9 +629,9 @@ export function render(c,w,h,state,overlay) {
   }
   c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
   c.fillRect(0,edge-scroll,w,top-edge)
-  sceneLight(c,w,h,state.weather)
+  sceneLight(c,w,h,state.weather,false,now)
   wornGrass()
-  turf(c,w,h,state.weather,edge-scroll,project)
+  turf(c,w,h,state.weather,edge-scroll,project,false,now)
   // Keep the luminous fascia legible even when the stand is in mist.
   const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
   if(edge-scroll>=fascia){
@@ -727,7 +741,7 @@ export function render(c,w,h,state,overlay) {
     c.fillRect(-w,-h,w*3,h*3)
   }
   c.restore()
-  precipitation(c,w,h,state.weather)
+  precipitation(c,w,h,state.weather,false,now)
 
   function farFrame(){
     if(b.inNet&&b.sideImpact)sideMesh(b.sideImpact.side)
@@ -772,9 +786,9 @@ export function render(c,w,h,state,overlay) {
       c.fillRect(0,h*i/10,w,h/10)
     }
     for(const x of [-ARENA.x-.1,ARENA.x+.1])pitch([[x,ARENA.top-2],[x,ARENA.bottom+3]],'#c5ffe498',2)
-    sceneLight(c,w,h,state.weather)
+    sceneLight(c,w,h,state.weather,false,now)
     wornGrass()
-    turf(c,w,h,state.weather,0,project,true)
+    turf(c,w,h,state.weather,0,project,true,now)
     const field=state.duelPlayers || [hero,state.defenders[0]]
     const defending=!!state.defending
     // The line to cross (attack) or to protect (defence).
@@ -844,7 +858,7 @@ export function render(c,w,h,state,overlay) {
     if(good){
       for(let i=0;i<60;i++){
         c.save()
-        const t=(performance.now()*.001)*(.7+i%8*.08)
+        const t=(now*.001)*(.7+i%8*.08)
         c.translate(Math.sin(i*53)*330+Math.cos(t+i)*34,(i*67+t*125)%600-300)
         c.rotate(i+t*2)
         c.fillStyle=['#7bffc7','#ffa746','#fff','#5ef3fd'][i%4]

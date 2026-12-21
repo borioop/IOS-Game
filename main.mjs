@@ -3,56 +3,51 @@ import {incident} from './health.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
 import {create, press, act, update, next, intent} from './game.mjs'
-import {render,duelScale,weatherSound} from './view.mjs'
+import {render,captureFrame,duelScale,weatherSound} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
-// Bounded, downscaled frames. Replaying pixels never runs physics or settlement twice.
+// A short rolling timeline, independent of pixel density and frame rate.
 const clips=[]
-let replayAt=0,recordAt=0,writeAt=0,replayed=false
-function resetReplay(){clips.length=0;replayed=false;recordAt=writeAt=replayAt=0}
+let replayAt=0,recordAt=0,replayed=false
+function resetReplay(){document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
 function remember(now){
- if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<32)return
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
  recordAt=now
- let tile=clips[writeAt]
- if(!tile){
-   tile=clips[writeAt]=document.createElement('canvas')
-   tile.width=Math.min(360,innerWidth)
-   tile.height=Math.min(740,Math.round(tile.width*innerHeight/innerWidth))
- }
- tile.getContext('2d').drawImage(canvas,0,0,tile.width,tile.height)
- writeAt=(writeAt+1)%68
+ clips.push(captureFrame(state))
+ while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
 function replay(now){
  if(!replayAt)return false
- const i=Math.floor((now-replayAt)/66)
- if(i>=clips.length){replayAt=0;after=2.1;return false}
- ctx.drawImage(clips[((clips.length===68?writeAt:0)+i)%clips.length],0,0,innerWidth,innerHeight)
+ const time=clips[0].now+(now-replayAt)*.65
+ if(time>clips.at(-1).now+32){document.body.classList.remove("replaying");replayAt=0;after=2.1;return false}
+ const frame=clips.findLast(f=>f.now<=time)||clips[0]
+ render(ctx,innerWidth,innerHeight,frame.state,null,frame)
+ const progress=Math.min(1,(time-clips[0].now)/Math.max(1,clips.at(-1).now-clips[0].now))
  const shot=state.strike24
- const width=Math.min(314,innerWidth-32),x=(innerWidth-width)/2,y=innerHeight-153
+ const width=Math.min(294,innerWidth-32)
  ctx.save()
- ctx.translate(x,y)
- ctx.fillStyle='#061730f5';ctx.fillRect(0,0,width,66)
- ctx.fillStyle='#ff572c';ctx.fillRect(0,0,96,26)
- ctx.fillStyle='#dfff41';ctx.fillRect(0,63,width*i/clips.length,3)
- ctx.fillStyle='white';ctx.textAlign='left';ctx.textBaseline='middle'
- ctx.font='italic 900 14px Arial';ctx.fillText('REPLAY',31,14)
- for(const a of [9,18]){ctx.beginPath();ctx.moveTo(a,7);ctx.lineTo(a+8,13);ctx.lineTo(a,19);ctx.fill()}
- ctx.fillStyle='#add7ef';ctx.fillText('ONE TOUCH   /   ½×',108,14)
- ctx.fillStyle='white';ctx.font='italic 900 21px Arial'
- if(shot?.distance!=null)ctx.fillText(shot.distance.toFixed(1).replace('.',',')+' m     /     '+shot.speed+' km/h',13,45)
- else ctx.fillText('POWTÓRKA',13,45)
+ ctx.translate((innerWidth-width)/2,innerHeight-151)
+ ctx.fillStyle='#061730ed';ctx.fillRect(0,0,width,52)
+ ctx.fillStyle='#ff6238';ctx.fillRect(0,0,4,52)
+ ctx.fillStyle='#dfff41';ctx.fillRect(0,49,width*progress,3)
+ ctx.textBaseline='middle';ctx.textAlign='left';ctx.font='20px B, sans-serif'
+ ctx.fillText('POWTÓRKA',14,25)
+ if(shot?.distance!=null){
+   ctx.textAlign='right';ctx.fillStyle='white';ctx.font='17px B, sans-serif'
+   ctx.fillText(shot.distance.toFixed(1).replace('.',',')+' m   ·   '+shot.speed+' km/h',width-14,25,width-132)
+ }
  ctx.restore()
- $('output').textContent='Powtórka · dotknij, by pominąć'
+ $('output').textContent='Dotknij, aby pominąć'
  $('#next').hidden=true
  return true
 }
 window.addEventListener('pointerdown',e=>{
  if(!replayAt)return
- replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
+ document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
 let last=performance.now(),elapsed=0
@@ -537,7 +532,9 @@ canvas.onpointerdown=e=>{
       const [x,y]=project(p.x,p.y)
       return Math.hypot(x-e.clientX,y-12-e.clientY)<20
     })
-    if(mate){drag={id:e.pointerId,mate,base:{x:mate.x,y:mate.y},x:e.clientX,y:e.clientY};return}
+    if(mate){
+      mate.captainOrigin??={x:mate.x,y:mate.y}
+      drag={id:e.pointerId,mate,base:{x:mate.x,y:mate.y},x:e.clientX,y:e.clientY};return}
   }
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,event:e}
 }
@@ -546,12 +543,13 @@ canvas.onpointermove=e=>{
   if(drag.mate&&project){
     const {base,mate,x,y}=drag
     const [u,v]=project(base.x,base.y)
-    const dx=(e.clientX-x)/(project(base.x+1,base.y)[0]-u)
-    const dy=(e.clientY-y)/(project(base.x,base.y+1)[1]-v)
+    const origin=mate.captainOrigin
+    const dx=base.x-origin.x+(e.clientX-x)/(project(base.x+1,base.y)[0]-u)
+    const dy=base.y-origin.y+(e.clientY-y)/(project(base.x,base.y+1)[1]-v)
     const k=Math.min(1,6/Math.max(.01,Math.hypot(dx,dy)))
     mate.extra=false
-    mate.x=Math.max(-33,Math.min(33,base.x+dx*k))
-    mate.y=Math.max(1,Math.min(104,base.y+dy*k))
+    mate.x=Math.max(-33,Math.min(33,origin.x+dx*k))
+    mate.y=Math.max(1,Math.min(104,origin.y+dy*k))
   }else if(state.phase==='run')steer(e)
   else drag.event=e
 }
@@ -581,6 +579,18 @@ function updateClock28(){
 }
 function drawField(){
   project=render(ctx,innerWidth,innerHeight,state,projectBall=>{
+    if(drag?.mate&&state.phase==='aim'){
+      const origin=drag.mate.captainOrigin
+      ctx.save()
+      ctx.beginPath()
+      for(let i=0;i<=64;i++){
+        const a=i*Math.PI/32
+        ctx.lineTo(...projectBall(origin.x+6*Math.cos(a),origin.y+6*Math.sin(a)))
+      }
+      ctx.fillStyle='#dcff411c';ctx.fill()
+      ctx.setLineDash([6,4]);ctx.strokeStyle='#dcff41';ctx.lineWidth=2;ctx.stroke()
+      ctx.restore()
+    }
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
@@ -600,6 +610,7 @@ function drawField(){
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
   if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
   if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
+  if(drag?.mate&&aim)caption='Ustaw partnera · do 6 m od pozycji wyjściowej'
   if(drag&&aim&&!drag.base){
     const input=readPull(drag.event)
     const width=Math.min(210,innerWidth*.5)
@@ -677,7 +688,7 @@ function frame(now){
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.1:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
-        replayed=true;replayAt=now
+        document.body.classList.add('replaying');replayed=true;replayAt=now
       }else if(after>=wait)advance()
     }
     drawField()
