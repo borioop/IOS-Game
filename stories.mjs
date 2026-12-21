@@ -1,4 +1,4 @@
-import {promises22,offer22,terms22,promise22} from './promises22.mjs'
+import {due25,follow25,echoes25,promises22,offer22,terms22,promise22} from './promises22.mjs'
 import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
 import {rememberChoice} from './character.mjs'
 import {lifestyle} from './shop.mjs'
@@ -50,7 +50,7 @@ export const stories=[
  [90,'Szkoła organizuje dzień sportu.','Poprowadź rozgrzewkę',{K:7,E:-6},'Nagraj lekcję o odpoczynku',{M:4}],
  [97,'Trybuny wymyśliły dla ciebie przyśpiewkę.','Podziękuj pod sektorem',{K:5},'Zaśpiewaj w autokarze',{D:4}]
 ]
-stories.push(...episodes,...chapters,...scenes21,...promises22)
+stories.push(...episodes,...chapters,...scenes21,...promises22,...echoes25)
 const paid=[
  ['W szkółce brakuje piłek na sobotni turniej.','Kup komplet piłek','Poprowadź rozgrzewkę'],
  ['Analityk przygotował nagranie twoich ostatnich podań.','Zamów analizę','Przejrzyj akcje z trenerem'],
@@ -102,6 +102,7 @@ export function chooseStory(c,index){
   const chosen=stories.find(s=>s[0]===c.story)
   if(!chosen||![0,1].includes(index)||blocked(c,chosen,index))return false
   if(c.world&&arcInfo(c.story)&&c.arcs21?.[arcInfo(c.story).i]?.next!==c.story)return false
+  if(c.story>=4100&&!follow25(c,index))return false
   const result=options(c,index,true)
   if(!result)return false
   rememberChoice(c,stories.find(s=>s[0]===c.story)[3+index*2])
@@ -193,6 +194,7 @@ export function badges(c){
   family('Wszystkie relacje na 100%',c.ties.length===5&&c.ties.every(v=>v>=100))
   family('Forma',c.form,[10])
   family('Praca z fizjoterapeutą',c.rehabs22,[1,3,5])
+  family('Odzyskane zaufanie',c.repaired25,[1,3,5])
   family('Słowo honoru',c.kept22,[1,3,5,8,10])
   family('Cele trenera',c.targets22,[1,3,5,10,15])
   family('Powrót po urazie',c.well22?.returns,[1,3,5])
@@ -247,9 +249,11 @@ export function storyRound(c,r){
     totals[key]=(totals[key]||0)+(n||0)
   }
   collect(c)
-  if(c.story!=null)return
+  if(c.story!=null||r.promiseResult)return
   if(r.injury)c.rehabStory=true
   flagMoments(c,r)
+  const echo=due25(c)
+  if(echo){c.story=echo;return}
   if(!c.pendingChapter||c.played<c.pendingChapter.due){
     const saga=pickArc(c,r)
     if(saga){c.story=saga;return}

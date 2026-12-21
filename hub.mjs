@@ -1,5 +1,5 @@
 import {budgetAction,budgetPanel} from './savings23.mjs'
-import {status22} from './promises22.mjs'
+import {status22,journal25} from './promises22.mjs'
 import {raise22} from './contracts.mjs'
 import {people21} from './memory21.mjs'
 import {character,chemistry} from './character.mjs'
@@ -436,7 +436,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -590,7 +590,7 @@ function content(){
   if(c.stage==='report')return outcome()
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major')+row(c.role+' · '+c.age+' lat',c.foot||'Prawa')+row('Ocena ogólna',badge(c))+starPanel()+traitsPanel()+people21(c)+(c.world?[...c.world.loyalty,...(c.archive||[]).flatMap(a=>a.honors.map(h=>'S'+a.season+' · '+h))].map(h=>row('★',esc(h))).join(''):'')+row('Mecze',c.played)+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama(23,'Osiągnięcia','Kolekcja','major collection')+showcase(c)+trophiesPanel(c)+panorama(18,'Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major')+row(c.role+' · '+c.age+' lat',c.foot||'Prawa')+row('Ocena ogólna',badge(c))+starPanel()+traitsPanel()+people21(c)+journal25(c)+(c.world?[...c.world.loyalty,...(c.archive||[]).flatMap(a=>a.honors.map(h=>'S'+a.season+' · '+h))].map(h=>row('★',esc(h))).join(''):'')+row('Mecze',c.played)+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama(23,'Osiągnięcia','Kolekcja','major collection')+showcase(c)+trophiesPanel(c)+panorama(18,'Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Poziom '+lifestyle(c)+' / 28 · '+cashLabel(c.cash),'major')+shopPanel(c).replace(/<h2>.*?<\/h2>/,'')
   if(page==='club')return panorama(10,c.world?team(c.world.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major')+clubTabs()+status22(c)+budgetPanel(c)+ledger()+worldClub()+'<p>Do pierwszego składu potrzebujesz 42 punktów zaufania trenera i 12% energii.</p>'+rolePanel()+(c.world?nationalPanel(c.world):'')+panorama(25,'Relacje','Poza boiskiem','minor')+['Trener','Drużyna','Kibice','Partner','Sponsorzy'].map((s,i)=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+mealCard()+privatePanel()
   return trainingRoom(false)

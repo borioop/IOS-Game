@@ -492,7 +492,7 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .people21 .cast24,.pledge24 .cast24{margin:0;min-height:clamp(110px,32vw,150px);border-bottom:3px solid #ff6634}
 .people21 .cast24 strong{max-width:calc(100% - 65px);font-size:clamp(23px,6.6vw,32px)}
 .people21 details[open]>summary .cast24,.pledge24 .cast24{border-radius:12px 12px 0 0}
-.people21 .cast24:after{content:'+';position:absolute;top:7px;right:9px;font:700 19px Arial;color:var(--lime);background:#05142ad9;width:25px;height:25px;border-radius:50%;text-align:center}
+.people21 summary .cast24:after{content:'+';position:absolute;top:7px;right:9px;font:700 19px Arial;color:var(--lime);background:#05142ad9;width:25px;height:25px;border-radius:50%;text-align:center}
 .people21 details[open]>summary .cast24:after{content:'−'}
 .dial24{position:absolute;right:14px;bottom:13px;width:57px;height:57px;background:radial-gradient(closest-side,#0b1933 82%,transparent 84%),conic-gradient(var(--lime) var(--pct),#435578 0);border-radius:50%;display:grid;place-content:center;text-align:center;font:10px B;color:var(--lime)}
 .dial24 b{font:23px/1 B;color:white}

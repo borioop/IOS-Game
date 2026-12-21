@@ -20,7 +20,7 @@ export const promises22=list.map(([name,pic,q,a,b,e],i)=>{
  return [4000+i,q,a,{M:1},b,e]
 })
 export function offer22(c,r){
- if(!r.summary||c.world?.end||c.pledge22||c.played<3||c.played-(c.asked22??-10)<6||c.age>=40)return
+ if(waiting25(c)||!r.summary||c.world?.end||c.pledge22||c.played<3||c.played-(c.asked22??-10)<6||c.age>=40)return
  const i=[2,8,0,9,3,7,6,1,4,5].find(i=>!c.offered22?.includes(i)&&list[i][9](c,r))
  if(i==null)return
  c.asked22=c.played
@@ -29,6 +29,8 @@ export function offer22(c,r){
 }
 function stake(c){return Math.max(2,Math.round((c.salary||1)*1.5))}
 export function terms22(c){
+ const e=waiting25(c)
+ if(e&&e.id===c.story&&!e.won)return 'Druga próba · '+list[e.i][6]+' × '+list[e.i][7]+' w ciągu kolejnych '+list[e.i][8]+' występów. Sukces przywraca utracone zaufanie. Bez premii i dodatkowej kary.'
  const row=list[c.story-4000]
  if(!row)return ''
  return 'Obietnica · '+row[6]+' × '+row[7]+' w ciągu kolejnych '+row[8]+' występów. '+(c.story===4000?'Relacja +10 lub −5.':'Za sukces +'+cashLabel(stake(c))+' i zaufanie +5. Za porażkę zaufanie −3.')+(c.story===4008?' Liczy się zaufanie selekcjonera.':'')
@@ -42,7 +44,7 @@ export function status22(c){
  const p=c.pledge22
  if(!p)return ''
  const [title,,,,,,label,target]=list[p.i]
- const reward=p.i===0?'Relacja +10':'+'+cashLabel(p.reward)+' · '+(p.i===8?'Selekcjoner':'Trener')+' +5'
+ const reward=p.retry?'Druga próba · odzyskaj zaufanie':p.i===0?'Relacja +10':'+'+cashLabel(p.reward)+' · '+(p.i===8?'Selekcjoner':'Trener')+' +5'
  return '<article class="pledge24">'+panorama(list[p.i][1],title,'Obietnica · pozostałe mecze '+p.remaining,'cast24')+
  '<div class="promise22"><strong>'+label+'</strong><b>'+Math.min(target,p.count)+' / '+target+'</b><progress max="'+target+'" value="'+p.count+'"></progress><small>'+reward+'</small></div></article>'
 }
@@ -56,7 +58,7 @@ export function check22(c,r){
  p.remaining--
  const won=p.count>=target&&!ended
  if(!won&&p.remaining>0&&!ended)return 0
- const gain=p.i===0?(won?10:-5):(won?5:-3)
+ const gain=p.retry?(won?p.recover:0):p.i===0?(won?10:-5):(won?5:-3)
  const obj=p.i===8?c.world:c.ties,key=p.i===8?'trust':p.i===0?3:0
  const old=obj[key]
  if(!ended)obj[key]=Math.max(0,Math.min(100,old+gain))
@@ -64,6 +66,57 @@ export function check22(c,r){
  r.promiseArt=list[p.i][1]
  r.promiseResult=title+' · '+(ended?'Koniec związku':won?'Dotrzymujesz słowa':'Nie udało się')+(delta?' · '+(p.i===8?'Selekcjoner':p.i===0?'Relacja':'Trener')+' '+(delta>0?'+':'')+delta:'')
  if(won)c.kept22=(c.kept22||0)+1
+ if(won&&p.retry)c.repaired25=(c.repaired25||0)+1
+ const entry={i:p.i,won,met:p.met,season:c.season,played:c.played,count:p.count,lost:Math.max(0,-delta),result:(p.retry?'Druga próba · ':'')+r.promiseResult.slice(title.length+3)+(won&&p.reward&&p.i!==0?' · +'+cashLabel(p.reward):'')}
+ if(!ended&&!p.retry){entry.due=c.played+2;entry.id=4100+p.i*2+Number(!won)}
+ ;(c.journal25??=[]).push(entry)
  delete c.pledge22
  return won&&p.i!==0?p.reward:0
+}
+
+// Episodes use distinct IDs so a saved decision keeps its original outcome.
+const returns25=[
+ ['Na lodówce wiszą dwa bilety z waszych wieczorów. Co wpiszecie do kalendarza na kolejną wolną niedzielę?','Zarezerwuj stolik nad rzeką',{PLN:-2,P:7},'Zaplanuj spacer bez telefonów',{P:3,M:2},'Na stole czeka zimna kolacja. „Chcę widzieć cię w domu, a nie kolejne przeprosiny na ekranie”.'],
+ ['Młody napastnik zaznaczył na nagraniu wszystkie twoje podania. Chce pokazać je juniorom.','Opłać montaż dla akademii',{PLN:-2,K:7},'Omów z nim ruch obrońców',{D:4},'Na odprawie kolega zatrzymuje obraz. Jest sam przed bramką. „Znowu mnie nie widziałeś?”'],
+ ['Fizjoterapeutka pokazuje ci wykres obciążeń. Po urazie znów masz siłę na końcówki.','Zamów indywidualne badania',{PLN:-3,E:8},'Udostępnij dziennik drużynie',{D:4},'W dzienniku znów widać przeciążenia. Fizjoterapeutka odkłada plan szybszego powrotu.'],
+ ['Na nowym boisku juniorzy malują pierwsze linie. Został jeden wolny weekend.','Ufunduj turniej otwarcia',{PLN:-4,K:9},'Poprowadź pierwszy trening',{D:4},'Na drzwiach szatni wciąż wisi kartka o zbiórce. Rodzice pytają, czy mogą na ciebie liczyć.'],
+ ['Rywal odsyła zdjęcie tabeli. Tym razem gratuluje wam dwóch wygranych.','Zaproś go na wspólny obóz juniorów',{PLN:-3,K:8},'Oddaj głos kapitanowi',{D:4},'Rywal przypomina twoją zapowiedź zwycięstw. Mikrofony czekają przy wyjściu z szatni.'],
+ ['Dzieci z rodzinnego sektora wybrały twój występ miesiąca. Jak odbierzesz nagrodę?','Kup dzieciom bilety na wyjazd',{PLN:-3,K:8},'Zabierz na scenę kolegów',{D:4},'Reporterka wraca z pustą kartą do głosowania. „Który występ mam pokazać dzieciom?”'],
+ ['Kapitan puszcza powtórki twoich odbiorów. Młodzi obrońcy proszą o lekcję.','Zamów analizę pojedynków dla zespołu',{PLN:-2,D:7},'Pokaż ustawienie na odprawie',{T:4},'Na tablicy kapitan rysuje lukę w kryciu. Po twojej stronie znów zabrakło odbioru.'],
+ ['Skrzydłowy po twojej asyście pierwszy przybiega ci podziękować. Chce zachować tę chwilę.','Podaruj mu oprawione zdjęcie',{PLN:-2,D:7},'Nagrajcie wspólny wywiad',{K:4},'Na treningu młodzi skrzydłowi tworzą pary bez ciebie. Weteran czeka na twoją reakcję.'],
+ ['Selekcjoner włącza nagrania twoich występów. Prosi o materiał dla debiutantów.','Sfinansuj warsztaty dla młodzieży',{PLN:-4,K:9},'Opowiedz o presji debiutu',{M:4},'Dzwoni selekcjoner. „Potrzebuję regularności. Jeden dobry mecz mi nie wystarczy”.'],
+ ['Kibice przynoszą do klubu transparent z twoim numerem. Chcą oddać go na aukcję.','Podbij stawkę na rzecz fundacji',{PLN:-4,K:9},'Dołóż podpis całej drużyny',{D:4},'Na trybunie zwinięto transparent. Kibice pamiętają, co zapowiedziałeś po pucharowym wieczorze.']
+]
+export const echoes25=returns25.flatMap(([win,a,x,b,y,loss],i)=>{
+ const id=4100+i*2
+ contextArt[id]=contextArt[id+1]=[list[i][0],list[i][1]]
+ return [[id,win,a,x,b,y],[id+1,loss,'Poproś o drugą próbę',{M:1},'Przyznaj się do błędu i zamknij temat',{M:3}]]
+})
+function waiting25(c){
+ return c.journal25?.find(e=>e.due!=null)
+}
+function separated25(c,e){
+ return e.i===0&&(!c.life?.since||e.met!==(c.life.month??c.life.since))
+}
+export function due25(c){
+ const e=waiting25(c)
+ if(!e)return
+ if(separated25(c,e)){delete e.due;e.choice='Koniec związku';return}
+ if(!c.pledge22&&c.played>=e.due&&!c.world?.end)return e.id
+}
+export function follow25(c,index){
+ const e=waiting25(c)
+ if(!e||due25(c)!==c.story)return false
+ e.choice=echoes25[e.id-4100][2+index*2]
+ delete e.due
+ if(!e.won&&!index){
+   c.pledge22={i:e.i,count:0,remaining:list[e.i][8],reward:0,retry:true,recover:e.lost,met:e.met}
+ }
+ return true
+}
+export function journal25(c){
+ const rows=c.journal25||[]
+ if(!rows.length)return ''
+ return '<section class="people21"><details><summary>'+panorama(85,'Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
+ rows.slice().reverse().map(e=>'<article class="pledge24">'+panorama(list[e.i][1],list[e.i][0],'Sezon '+e.season+' · Występ '+e.played,'cast24')+'<div class="person21"><strong>'+e.result+'</strong><p>'+list[e.i][6]+' · '+e.count+' / '+list[e.i][7]+'</p>'+(e.choice?'<small>'+e.choice+'</small>':e.due?'<small>Powrót do rozmowy · występ nr '+e.due+'</small>':'')+'</div></article>').join('')+'</details></section>'
 }

@@ -8,6 +8,7 @@ test('all story choices render, apply once and stay in bounds',()=>{
  assert.equal(new Set(stories.map(s=>s[0])).size,stories.length)
  for(const [story] of stories)for(const i of [0,1]){
    const c={...fresh(),story,energy:0,morale:99}
+   if(story>=4100)Object.assign(c,{played:10,cash:10,life:{since:1},journal25:[{id:story,i:Math.floor((story-4100)/2),met:1,due:10,won:story%2===0,lost:3}]})
    assert.ok(storyPanel(c).includes('choice'+i))
    assert.equal(chooseStory(c,i),true)
    assert.equal(chooseStory(c,i),false)
