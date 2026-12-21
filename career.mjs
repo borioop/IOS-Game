@@ -1,7 +1,7 @@
 import {savePay,mature27} from './savings23.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
-import {rememberGame,chemistry} from './character.mjs'
+import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
 import {privateRound} from './life.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
@@ -191,6 +191,7 @@ export function settle(c,r){
   const before={cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world?.trust}
   const [a,b]=r.score
   const game=upcoming(c)
+  const style=activeStyle30(c)
   const captainBonus=game&&duties(c).captain?1:0
   const extra=game&&!game.national?premiums(c,r):0
   c.rewardBase=(game?.national?3:c.salary)+r.goals*c.bonus+(game&&!game.national?((c.world.terms?.assist||0)*r.assists+(a>b?c.world.terms?.win||0:0)):0)
@@ -273,6 +274,7 @@ export function settle(c,r){
     if(c.support==='morale')c.morale=Math.max(before.morale,c.morale)
     delete c.support
     const preSponsor=c.cash
+    earnStyle30(c,r,style,game.national)
     shopRound(c,r,pay)
     const profit=mature27(c)
     if(profit)benefits.push(['Program sponsorski',profit])

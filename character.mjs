@@ -59,3 +59,31 @@ export function rememberGame(c,r,national,captain){
  ok?['Dobra wymiana. Kolejnym razem spróbujmy z pierwszej piłki.']:[]
  r.unit20={id,score,national,lead:character(c).lead,note:notes[c.played%notes.length]||''}
 }
+
+// Resolve the match using the style held at kick-off. The result can change the next one.
+export const styles30=[
+ {art:83,rule:'Asysta lub 3 celne podania',reward:'Drużyna +2',target:1,amount:2,hit:r=>r.assists>0||r.completedPasses>=3},
+ {art:4,rule:'Gol po co najmniej 2 strzałach',reward:'Morale +3',amount:3,hit:r=>r.goals>0&&r.shots>=2},
+ {art:79,rule:'Ocena co najmniej 7,5',reward:'Trener +2',target:0,amount:2,hit:r=>r.rating>=7.5,argument:2},
+ {art:23,rule:'2 wygrane dryblingi lub gol głową albo z woleja',reward:'Kibice +3',target:2,amount:3,hit:r=>r.wonDuels-(r.tackles||0)>=2||r.actions?.some(a=>a.goal&&['header','volley'].includes(a.kind)),appeal:4},
+ {art:10,rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
+ {art:76,rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
+ {art:77,rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
+ {art:16,rule:'Co najmniej 2 udane odbiory',reward:'Energia +3%',target:'energy',amount:3,hit:r=>r.tackles>=2}
+].map((s,i)=>({...s,name:traits[i][0]}))
+export function activeStyle30(c){
+ if(!c.world)return
+ const {lead}=character(c)
+ return styles30.find(s=>s.name===lead)
+}
+export function earnStyle30(c,r,style,national){
+ if(!style||r.style30||!style.hit(r,c,national))return
+ const {name,target,amount}=style
+ const key=target??'morale',obj=typeof key==='number'?c.ties:c
+ const delta=Math.min(amount,100-obj[key])
+ if(delta<=0)return
+ obj[key]+=delta
+ const record=c.style30??={}
+ record[name]=(record[name]||0)+1
+ r.style30={name,delta}
+}

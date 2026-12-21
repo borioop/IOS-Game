@@ -127,8 +127,8 @@ test('a veteran cannot sign for another year or restart after the final season',
  assert.equal(c.stage,'report')
  assert.equal(c.age,40)
 })
-test('new career has 528 unique achievement thresholds',async()=>{
+test('new career has 552 unique achievement thresholds',async()=>{
  const {badges}=await import('./stories.mjs')
  const all=badges(player())
- assert.equal(new Set(all.map(b=>b.id)).size,528)
+ assert.equal(new Set(all.map(b=>b.id)).size,552)
 })

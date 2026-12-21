@@ -1,3 +1,4 @@
+import {activeStyle30} from './character.mjs'
 export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -114,8 +115,9 @@ function catalog(c){
       })
     }
   })
-  group('Sponsorzy','Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Umowy na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.')
-  const appeal=Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+Math.floor(lifestyle(c)/2)
+  const style=activeStyle30(c)
+  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Umowy na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.')
+  const appeal=(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+Math.floor(lifestyle(c)/2)
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]

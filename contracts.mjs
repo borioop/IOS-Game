@@ -1,3 +1,4 @@
+import {activeStyle30} from './character.mjs'
 import {starRating,team,recordFee} from './world.mjs'
 
 export const terms={salary:'Pensja',bonus:'Gol',assist:'Asysta',win:'Wygrana',clean:'Czyste konto',years:'Dodatkowy sezon',fee:'Za podpis',streak:'Trzy wygrane z rzędu',release:'Swoboda transferu'}
@@ -30,6 +31,8 @@ export function negotiate(c,action,key,index){
     const cards=[['Gole w sezonie · '+goals,goals>=6?3:goals>=2?2:1],['Forma · '+c.form,c.form>=5?3:c.form>0?2:1],
       ['Staż w klubie · '+w.tenure,w.tenure>=25?3:w.tenure>=10?2:1],['Gracz meczu · '+w.stars,w.stars>=3?3:w.stars?2:1]]
     if(c.targets22)cards.push(['Zrealizowane cele trenera · '+c.targets22,Math.min(3,1+c.targets22)])
+    const style=activeStyle30(c)
+    if(style?.argument)cards.push([style.name+' · osobowość',style.argument])
     if(agent)cards.push(['Agent · analiza rynku',3])
     w.talk={cards,agent,patience:3,room:2+Math.floor(w.power[w.me]/35),changes:{},message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
     delete w.notice

@@ -3,7 +3,7 @@ import {budgetAction,budgetPanel} from './savings23.mjs'
 import {status22,journal25} from './promises22.mjs'
 import {raise22} from './contracts.mjs'
 import {people21} from './memory21.mjs'
-import {character,chemistry} from './character.mjs'
+import {character,chemistry,styles30} from './character.mjs'
 import {climate,windText,skyCell} from './weather.mjs'
 import {panorama,eventArt} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
@@ -647,7 +647,7 @@ function outcome(){
     (r.red||r.yellows?panorama(20,r.red?'Czerwona kartka':'Żółta kartka',r.minutes+' min gry','minor'):'')+
     panorama(61,'Statystyki','Twój występ','minor')+
     '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
-    scoring(r)+
+    scoring(r)+reportStyle30(r)+
     (r.summary?panorama(10,'Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
     (r.race?panorama(8,r.race.place+'. miejsce',r.race.g+' goli · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor'):'')+
     (earned.length?panorama(9,'Nowe osiągnięcia',earned.length+' zdobytych','minor')+earned.map(achievement).join(''):'')+
@@ -656,15 +656,31 @@ function outcome(){
     '<div class="postAction">'+action+'</div>'
 }
 
+function effect30(style){
+ const extra=style.argument?'Dodatkowy argument w negocjacjach · '+style.argument+' pkt':style.appeal?'Atrakcyjność dla sponsorów +'+style.appeal:''
+ return '<div class="effect30"><b>'+style.reward+'</b><span>'+style.rule+'</span>'+(extra?'<small>'+extra+'</small>':'')+'</div>'
+}
+function reportStyle30(r){
+ const s=styles30.find(x=>x.name===r.style30?.name)
+ return s?panorama(s.art,s.reward.replace(/\+\d+/, '+'+r.style30.delta),s.name+' · premia za styl','minor style30','<span>'+s.rule+'</span>'):''
+}
+function styleTrack30(style){
+ const count=c.style30?.[style.name]||0
+ const levels=[1,5,20]
+ return '<div class="track30">'+levels.map((n,i)=>'<div class="'+(count>=n?'won':'')+'"><i>★</i>'+['Brąz','Srebro','Złoto'][i]+'<b>'+Math.min(count,n)+' / '+n+'</b></div>').join('')+'</div>'
+}
 function traitsPanel(){
  if(!c.world)return ''
- const pics=[83,4,79,23,10,76,77,16],{lead,values}=character(c)
- return '<section class="traits20">'+panorama(pics[values.findIndex(v=>v.title===lead)]??16,lead,'Osobowość · ostatnie 10 występów')+
+ const {lead,values}=character(c),active=styles30.find(x=>x.name===lead)
+ const games=c.character20?.games?.length||0
+ return '<section class="traits20">'+panorama(active?.art??16,lead,'Osobowość · ostatnie 10 występów')+
+ (active?effect30(active)+styleTrack30(active):'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
+ '<p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
  '<p>Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.</p>'+
  row('Zgranie w klubie',chemistry(c,false).score+' / 100')+row('Zgranie w kadrze',chemistry(c,true).score+' / 100')+
  '<p>Celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole wpływają na ruch partnerów i celność ich strzałów.</p>'+
  '<details><summary>Jak kształtuje się mój styl?</summary><p>Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.</p>'+
- values.map((v,i)=>panorama(pics[i],v.title,v.value+' / 100')+meter(v.value)+'<p>'+v.hint+'</p>').join('')+'</details></section>'
+ values.map((v,i)=>panorama(styles30[i].art,v.title,(v.title===lead?'Aktywny · ':'')+v.value+' / 100')+meter(v.value)+'<p>'+v.hint+'</p>'+effect30(styles30[i])).join('')+'</details></section>'
 }
 function clubDetails28(){
  if(!c.world)return ''

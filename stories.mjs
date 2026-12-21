@@ -1,6 +1,6 @@
 import {due25,follow25,echoes25,promises22,offer22,terms22,promise22} from './promises22.mjs'
 import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
-import {rememberChoice} from './character.mjs'
+import {rememberChoice,styles30} from './character.mjs'
 import {medals27} from './records27.mjs'
 import {lifestyle} from './shop.mjs'
 import {panorama} from './panorama.mjs'
@@ -222,6 +222,7 @@ export function badges(c){
   family('Zgranie reprezentacji',m.bestNation,[65,75,85,95])
   family('Wątki osobowości',m.finals,[1,3,5,8])
   medals27(c,family)
+  if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   return list
 }
 export function collect(c){
