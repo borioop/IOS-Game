@@ -1,0 +1,43 @@
+# Builds the app with Xcode and plays a moment of it in the iPhone simulator.
+name: iPhone
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/iphone.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          du -sh build/Build/Products/Debug-iphonesimulator/Szatnia.app
+      - name: Release build for a device, unsigned
+        run: |
+          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Play
+        run: |
+          xcrun simctl boot 'iPhone 17' && xcrun simctl bootstatus 'iPhone 17'
+          xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Szatnia.app
+          export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check.js)"
+          for run in 1 2; do
+            xcrun simctl launch --console-pty booted pl.borioop.Szatnia > run$run.txt 2>&1 &
+            for i in $(seq 90); do grep -q GAME_CHECK run$run.txt && break; sleep 1; done
+            xcrun simctl io booted screenshot run$run.png
+            ps -axo rss,comm | grep -E 'WebContent|WebKit.GPU|Szatnia.app' | sort -rn | head -5
+            grep GAME_CHECK run$run.txt || { cat run$run.txt; exit 1; }
+            xcrun simctl terminate booted pl.borioop.Szatnia; sleep 2
+          done
+          ! grep 'GAME_CHECK failed' run*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: run*.*
