@@ -3,11 +3,11 @@ import {incident} from './health.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
-import {create, press, act, update, next, intent, offsideLine31} from './game.mjs'
+import {create, press, act, update, next, intent, offsideLine31, landing33} from './game.mjs'
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
-import {arrow,closeup,strikeFlash} from './strikeView.mjs'
+import {arrow,closeup,strikeFlash,runs33,target33} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 
 const $=selector=>document.querySelector(selector)
@@ -653,6 +653,8 @@ canvas.onpointerup=e=>{
     act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
     contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[]}
+    // A pass is played along the grass or over the rivals, by where it is hit.
+    if(aim.kind==='pass'&&state.restart!=='corner')contact.split33=state.play33?.high||state.defenders.some(p=>Math.hypot(p.x-state.ball.x,p.y-state.ball.y)<3.6)?'high':'both'
     document.body.classList.add('contact')
   }
 }
@@ -676,11 +678,13 @@ function drawField(){
       ctx.setLineDash([6,4]);ctx.strokeStyle='#dcff41';ctx.lineWidth=2;ctx.stroke()
       ctx.restore()
     }
+    if(state.phase==='aim')runs33(ctx,state,projectBall,state.time)
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
     const input=readPull(drag.event)
     const scale=career?Math.min(1,Math.min(175,innerHeight*.23,innerWidth*.39)*input.power/Math.max(1,input.length)):1
+    if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12)target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
     arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
   })
   $('#liveSky').textContent=state.weather&&!practicing?windText(state.weather):''
@@ -772,7 +776,7 @@ function frame(now){
     }
     if(state.phase==='end'&&!feed){
       after+=dt
-      const wait=state.finish?2.6:state.chainNext?1.1:1.7
+      const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
         document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
       }else if(after>=wait)advance()

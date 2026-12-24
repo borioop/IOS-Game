@@ -43,7 +43,8 @@ test('Post and crossbar deflect shots even at low frame rates',()=>{
 test('Lofted pass bounces, rolls and stops',()=>{
   const b=launch({kind:'pass',lift:.65,power:.3},0,30)
   let bounced=false
-  for(let i=0;i<120;i++) {
+  // A chip hangs in the air for about two seconds.
+  for(let i=0;i<300;i++) {
     const old=b.vz
     stepBall(b,1/120)
     if(old<0 && b.vz>0) bounced=true

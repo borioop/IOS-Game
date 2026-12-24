@@ -1,5 +1,5 @@
-import {sideContact} from './physics.mjs'
-import {advanceChain} from './chain.mjs'
+import {sideContact,roofLanding33,lands33,chip33,drop33,carry33} from './physics.mjs'
+import {advanceChain,reach33,linked33} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
 import {anticipate,touches,animateDive,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall} from './physics.mjs'
@@ -124,6 +124,11 @@ function launch(s,p,input,skill){
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
   s.cooldown=0
+  s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner)
+  s.pass33=null
+  s.path33=null
+  s.kick33=input.kind==='pass'&&p===s.hero?{x:s.ball.x,y:s.ball.y,line:s.kickLine31,
+    closest:Math.min(99,...s.defenders.map(q=>dist(q,s.ball))),rivals:s.defenders.map(q=>({x:q.x,y:q.y}))}:null
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
   s.kicker=p
@@ -152,6 +157,26 @@ function penaltyGuess(s){
   const roll=random()
   const side=roll<.16?0:roll<.58?-1:1
   s.penaltyGuess={side,height:.28+random()**1.5*1.25,at:s.time}
+}
+
+// Where a lofted pass comes down with the present pull, and the partner who
+// gets there: he stands near the spot or runs past it.
+export function landing33(s,angle,power){
+  const b=s.ball,metres=carry33(power,profile(s,'pass').skill,s.fatigue)
+  const x=b.x+Math.sin(angle)*metres,y=b.y-Math.cos(angle)*metres
+  let partner=null,best=4.6
+  for(const p of s.mates){
+    if(p.gk)continue
+    let d=Math.hypot(p.x-x,p.y-y)
+    if(p.run33){
+      const ax=p.run33.x-p.x,ay=p.run33.y-p.y,u=clamp(((x-p.x)*ax+(y-p.y)*ay)/(ax*ax+ay*ay||1))
+      d=Math.min(d,Math.hypot(p.x+ax*u-x,p.y+ay*u-y))
+    }
+    if(d<best){best=d;partner=p}
+  }
+  // A rival who gets there first makes it a contested ball.
+  const rival=Math.min(99,...s.defenders.map(p=>Math.hypot(p.x-x,p.y-y)))
+  return {x,y,metres,partner,contested:!!partner&&.34+Math.max(0,rival-.8)/5.8<best/7.6+.12}
 }
 
 export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
@@ -256,6 +281,13 @@ function move(s,dt){
   else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*.06,-2.5,2.5),101.8,2,6,dt)
   for(const p of s.mates){
+    // Under a lofted pass the partners nearest to the drop attack it.
+    if(s.loft33&&k==='pass'&&p!==s.last&&(b.vz>0||b.z>2.3)){
+      const spot=drop33(b,1.6)
+      if(dist(spot,p)<9)run(p,spot.x,spot.y,7.6,15,dt)
+      else brake(p,dt)
+      continue
+    }
     if(p.extra){shape(s,p,dt);continue}
     const target=predict(p,b,k==='pass'?2:1.25)
     const help=k==='pass'?s.supportRun||0:0
@@ -264,6 +296,13 @@ function move(s,dt){
     else shape(s,p,dt)
   }
   for(const [i,p] of s.defenders.entries()){
+    // Rivals read a lofted pass a moment later, then attack the drop as well.
+    if(s.loft33&&k==='pass'&&(b.vz>0||b.z>2.3)&&!p.wall){
+      const spot=drop33(b,1.9)
+      if(t>.55&&dist(spot,p)<4.2)run(p,spot.x,spot.y,5,11,dt)
+      else brake(p,dt)
+      continue
+    }
     if(p.extra){shape(s,p,dt);continue}
     if(s.scenario===4 && t<.58){
       p.jump=.45*Math.sin(t*Math.PI/.58)
@@ -324,6 +363,27 @@ export function update(s,dt){
   }
 }
 
+// A ball out of play keeps flying: off the side net, over the boards or, v33,
+// down on the roof of the net and off its back edge.
+function loose33(s,dt){
+  const b=s.ball,from=b.z
+  b.vz-=9.81*dt
+  b.x+=b.vx*dt
+  b.y+=b.vy*dt
+  b.z+=b.vz*dt
+  sideContact(b,dt,false)
+  if(roofLanding33(b,dt,from))return
+  if(b.z<.11){
+    const quiet=b.roofTop&&b.vz>-.9
+    if(b.vz<-1.25)fx(s,'ground',b,{power:Math.min(1,-b.vz/9)})
+    b.z=.11
+    b.vz=quiet?0:Math.abs(b.vz)*.36
+    const k=quiet?Math.exp(-2.4*dt):.8
+    b.vx*=k
+    b.vy*=k
+  }
+}
+
 function step(s,dt){
   if(s.phase==='catch'){
     s.time+=dt
@@ -337,27 +397,22 @@ function step(s,dt){
     s.outTime+=dt
     settle(s,dt)
     animateDive(s.keeper,dt)
-    b.vz-=9.81*dt
-    b.x+=b.vx*dt
-    b.y+=b.vy*dt
-    b.z+=b.vz*dt
-    sideContact(b,dt,false)
-    if(b.z<.11){
-      if(b.vz<-1.25)fx(s,'ground',b,{power:Math.min(1,-b.vz/9)})
-      b.z=.11
-      b.vz=Math.abs(b.vz)*.36
-      b.vx*=.8
-      b.vy*=.8
-    }
+    loose33(s,dt)
     if(b.y< -11 || b.y>115 || Math.abs(b.x)>42 || s.outTime>1.45){
-      s.gone=true
+      // On the net it stays in the picture and finishes its way down.
+      s.gone=!s.roof33
       end(s,s.followUp==='corner'?'Rzut rożny':s.missText||'Poza boiskiem')
     }
     return
   }
   animateDive(s.keeper,dt)
   // The clock keeps running after the whistle, so celebrations stay alive.
-  if(s.phase==='end'){s.time+=dt;settle(s,dt);return}
+  if(s.phase==='end'){
+    s.time+=dt
+    settle(s,dt)
+    if(s.roof33&&!s.gone)loose33(s,dt)
+    return
+  }
   const attacking=s.phase==='flight' && (['shot','header','volley','rebound'].includes(s.kind)||s.ball.inNet)
   const target=attacking?clamp((11-s.ball.y)/9):0
   s.focus=(s.focus||0)+(target-(s.focus||0))*(1-Math.exp(-dt*10))
@@ -371,6 +426,12 @@ function step(s,dt){
   if(s.phase!=='flight')return
   const {ball:b,hero:h,keeper:g}=s
   s.elapsed+=dt
+  // The way of a pass, for the ribbon behind the ball (view only).
+  if(s.kick33&&s.kind==='pass'){
+    const path=s.path33??=[]
+    if(!path.length||s.elapsed-path.at(-1).t>.035)path.push({x:b.x,y:b.y,z:b.z,t:s.elapsed})
+    if(path.length>120)path.shift()
+  }
   if(s.trail){
     if(!b.inNet && s.kind!=='rebound' && s.power>.65)s.trail.push({x:b.x,y:b.y,z:b.z})
     if(s.trail.length>11||s.kind==='rebound'||b.inNet)s.trail.shift()
@@ -399,6 +460,7 @@ function step(s,dt){
     s.phase='out'
     s.outTime=0
     s.trail=[]
+    s.roof33=lands33(b)
     if(s.tipped)s.followUp='corner'
     // Name the miss by where the ball crossed the goal line.
     const shot=['shot','header','volley','rebound'].includes(s.kind)||s.penalty
@@ -438,9 +500,19 @@ function step(s,dt){
     s.events.push({kind:'save',save:type})
     return
   }
+  if(s.loft33&&s.kind==='pass'&&b.vz<0&&b.z<2.35&&s.elapsed>.45){
+    // Whoever stands closer to a dropping ball wins the header.
+    const near=list=>list.reduce((n,p)=>Math.min(n,p===s.last?99:dist(p,b)),99)
+    const rival=near(s.defenders)
+    if(rival<.5&&rival<near(s.mates)-.22){
+      fx(s,'block',b,{power:.4})
+      return end(s,'Przechwyt rywali')
+    }
+  }
   for(const p of s.defenders){
     if(p===s.last && s.elapsed<.35)continue
     if(p===s.blocker && s.time-s.blockTime<.28)continue
+    if(s.loft33&&s.elapsed<.45&&!reach33(s,p))continue
     if(dist(p,b)<(speed>18?.44:.68) && b.z<1.84+p.jump){
       if(speed>12 && (s.kind!=='pass'||speed>19)){
         fx(s,'block',b,{power:Math.min(1,speed/26)})
@@ -479,6 +551,7 @@ function step(s,dt){
     if((p===s.last && s.elapsed<.4)||dist(p,b)>.84||b.z>2.18||s.kind==='incoming')continue
     if(s.offside?.includes(p))return end(s,'Spalony')
     fx(s,'trap',b,{power:Math.min(1,speed/20)})
+    linked33(s,p)
     // No return passes: near goal the partner shoots, elsewhere play moves on.
     if(Math.hypot(p.x,p.y)>27){
       Object.assign(b,{vx:0,vy:0,vz:0,z:.11})

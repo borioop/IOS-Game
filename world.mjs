@@ -557,6 +557,31 @@ export function leaders(c,t){
     return {...athlete(c,id),record:t.stats[key][6]??g,id,club,g:g*weight,a:a*weight,points:(g+a)*weight,m,r:r/m/10,star,clean}
   }).sort((a,b)=>b.g-a.g||b.a-a.a)
 }
+// The Golden Ball goes only to someone who won the Champions League, the World
+// Cup or the Euro this season and played in it for the winning side. Among
+// them the best season decides: the numbers of the three tournaments and the
+// league, where a goal counts for more in a stronger league.
+// A loaded save calls the first of them simply "Liga Mistrzów".
+export const major33=name=>/^(Liga Mistrzów|Mistrzostwa (świata|Europy))/i.test(name||'')
+export function ballon33(c){
+  const w=c.world,found=new Map()
+  for(const e of w.events.filter(e=>major33(e.name)&&e.winner!=null))
+    for(const p of leaders(c,e)){
+      if(p.club!==e.winner||!p.m)continue
+      const q=found.get(p.id)||{...p,titles33:[],score33:0}
+      q.titles33.push(e.name)
+      q.score33+=10+1.5*p.points+2*p.star+p.r+p.clean
+      found.set(p.id,q)
+    }
+  w.events.slice(0,leagues.length).forEach((t,d)=>{
+    const level=w.divisions[d].reduce((n,id)=>n+w.power[id],0)/w.divisions[d].length
+    for(const p of leaders(c,t)){
+      const q=found.get(p.id)
+      if(q)q.score33+=(p.points+2*p.star+p.clean)*clamp(level)/85+p.r
+    }
+  })
+  return [...found.values()].sort((a,b)=>b.score33-a.score33)
+}
 export function combined(w,top=true){
   return {weighted:top,stats:Object.assign({},...w.events.slice(0,leagues.length).filter((_,i)=>!top||leagues[i][2]===1).map(t=>t.stats))}
 }
@@ -806,11 +831,10 @@ function finish(c){
   const leagueGames=all.filter(p=>!p.id)
   const score=p=>p.points+p.r+p.star*2+p.clean
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
-  const topFlight=all.filter(p=>w.divisions.some((ids,i)=>leagues[i][2]===1&&ids.includes(p.club))&&(p.id!==0||leagues[d][2]===1))
   const winners={}
   for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Złota Piłka':topFlight})){
-    const p=best(pool)
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Złota Piłka':ballon33(c)})){
+    const p=label==='Złota Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
   const xi=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>local.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))

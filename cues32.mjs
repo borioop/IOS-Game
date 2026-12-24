@@ -28,7 +28,10 @@ export function watch32(s,memo){
    memo.phase=s.phase
    if(match&&s.phase==='end'){
      if(s.message==='Udany odbiór!')out.push({kind:'won'})
-     else if(s.chainNext)out.push({kind:'passed',streak:s.chain?.stage||0})
+     else if(s.chainNext){
+       const p=s.pass33
+       out.push({kind:'passed',streak:Math.max(s.chain?.stage||0,(p?.streak||1)-1),fine:!!p&&(p.metres>=28||p.beaten>=5||/PLECY|ULICZK/.test(p.title))})
+     }
    }
  }
  return out
@@ -72,7 +75,7 @@ export function chants32(tier,lead=0,hour){
 }
 // The answer of the crowd. host: did the event help or hurt the home side?
 // key: recording, gain: loudness, bed: level of the murmur underneath.
-export function crowd32(cue,{tier,host=true,lead=0,minute=0,save,streak=0}){
+export function crowd32(cue,{tier,host=true,lead=0,minute=0,save,streak=0,fine=false}){
  const size=(small,big,arena=big)=>tier?tier>2?arena:big:small
  const say=(key,gain,bed=1,more)=>({key,gain,bed,...more})
  switch(cue){
@@ -85,7 +88,7 @@ export function crowd32(cue,{tier,host=true,lead=0,minute=0,save,streak=0}){
      return save==='catch'?say('applause',.45,.6):say(size('saveSmall','save','saveArena'),.85,.7)
    case 'skill':return host?say('skill',tier?.7:.4):null
    case 'won':return host?say('applause',.5):null
-   case 'passed':return host?streak&&lead>0?say('oleShout',.75):say('applause',.28):null
+   case 'passed':return host?streak&&lead>0?say('oleShout',.75):fine?say('skill',tier?.5:.3):say('applause',.28):null
    case 'corner':return host&&tier?say('corner',.7,1.1,{bus:'build'}):null
    case 'tension':return host&&tier?say('tension',.55,1.1,{bus:'build'}):null
    case 'penalty':return host?say(size('saveSmall','penaltyWon'),.9):say('boo',.8)

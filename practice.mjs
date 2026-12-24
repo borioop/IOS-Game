@@ -17,7 +17,7 @@ export function preparePractice(s,exercise,attempt){
     keeper.x=Math.max(-1.3,Math.min(1.3,x*.12))
     s.range=Math.round(radius)
   }
-  const place=(p,x,y)=>Object.assign(p,{x,y,vx:0,vy:0,extra:false,wall:false})
+  const place=(p,x,y)=>Object.assign(p,{x,y,vx:0,vy:0,extra:false,wall:false,run33:null,calls33:false,open33:false})
   if(exercise===5){
     s.range=11
     s.mates=[]
@@ -32,6 +32,9 @@ export function preparePractice(s,exercise,attempt){
     s.duelPlayers=[hero,...s.defenders]
   }else if(exercise===3){
     s.mates=s.mates.slice(0,2)
+    s.look33=null
+    s.play33=null
+    s.message='Podaj do partnera'
     s.mates.forEach((p,i)=>place(p,ball.x+(i?1:-1)*8,ball.y-12-i*5))
     s.defenders=s.defenders.slice(0,attempt)
     s.defenders.forEach((p,i)=>place(p,ball.x+(i?4:-3),ball.y-9-i*3))

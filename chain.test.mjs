@@ -12,9 +12,15 @@ function passAhead(s){
     const ax=m.x-b.x,ay=m.y-b.y,u=Math.max(0,Math.min(1,((d.x-b.x)*ax+(d.y-b.y)*ay)/(ax*ax+ay*ay)))
     return Math.hypot(b.x+u*ax-d.x,b.y+u*ay-d.y)
   }))
+  const alone=m=>Math.min(...s.defenders.map(d=>Math.hypot(d.x-m.x,d.y-m.y)))
   const ahead=s.mates.filter(p=>p.y<b.y-6&&Math.hypot(p.x-b.x,p.y-b.y)<32)
-  const m=ahead.sort((p,q)=>lane(q)-lane(p))[0]
-  return act(s,{kind:'shot',angle:Math.atan2(m.x-b.x,b.y-m.y),power:.3+Math.hypot(m.x-b.x,m.y-b.y)/60})
+  const m=ahead.sort((p,q)=>lane(q)-lane(p))[0],d=Math.hypot(m.x-b.x,m.y-b.y),angle=Math.atan2(m.x-b.x,b.y-m.y)
+  // With no lane along the grass the way out is over the rivals (v33).
+  if(lane(m)<3.4){
+    const free=ahead.sort((p,q)=>alone(q)-alone(p))[0],far=Math.hypot(free.x-b.x,free.y-b.y)
+    return act(s,{kind:'pass',angle:Math.atan2(free.x-b.x,b.y-free.y),power:(far/.98-6)/39,lift:.55})
+  }
+  return act(s,{kind:'shot',angle,power:.3+d/60})
 }
 function chains(type,count){
   const out=[]

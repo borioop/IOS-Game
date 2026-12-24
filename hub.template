@@ -611,6 +611,48 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
 .track30>div:nth-child(2){--ore:#94aec9}.track30>div:nth-child(3){--ore:#ffba22}
 .track30 b{display:block;font:700 12px system-ui;margin-top:3px}
 .track30 .won{box-shadow:inset 0 -3px var(--lime);color:var(--lime)}
+.tone-cele{--tone:#dbff41}.tone-umowa{--tone:#5fd8ff}.tone-rola{--tone:#ff9152}.tone-kadra{--tone:#ffd257}.tone-relacje{--tone:#ff86a6}.tone-finanse{--tone:#66f0b8}
+main[data-page=club] .clubNav{margin-bottom:0}
+.jump33{container-type:inline-size;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;margin:0 -16px;padding:0 6px;background:#071430f7;border-bottom:1px solid #2a4a78;box-shadow:0 10px 18px #020a1c8c}
+.jump33 button{flex:1 1 auto;min-width:0;min-height:48px;margin:0;padding:13px 2px 10px;border-radius:0;background:none;color:#a9c1dd;font:clamp(13px,4.35cqw,18px)/1 B;text-transform:uppercase;letter-spacing:.1px;border-bottom:4px solid transparent}
+.jump33 .current{color:var(--tone);border-color:var(--tone)}
+.jump33 button:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
+.part33{container-type:inline-size;padding:30px 0 6px;scroll-margin-top:calc(48px + env(safe-area-inset-top,0px))}
+.part33+.part33{margin-top:22px;border-top:1px solid #2b4a75}
+.head33{display:flex;align-items:center;gap:15px;margin:0 0 18px}
+.head33>i{flex:none;display:grid;place-items:center;width:46px;height:46px;margin-left:5px;background:var(--tone);color:#071333;transform:skew(-10deg)}
+.head33 svg{width:27px;height:27px;transform:skew(10deg)}
+.head33>div{min-width:0}
+.head33 h2{margin:0;font:clamp(24px,8cqw,32px)/1 B;text-transform:uppercase;overflow-wrap:anywhere}
+.head33 p{margin:5px 0 0;font:500 14px/1.35 system-ui;color:#c3d8f0}
+.sub33{display:flex;align-items:center;gap:12px;margin:28px 0 12px;font:20px/1.1 B;color:var(--tone);text-transform:uppercase}
+.sub33:after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--tone),transparent);opacity:.45}
+.part33>*:not(.head33,.sub33){margin-top:0;margin-bottom:14px}
+.part33>:last-child{margin-bottom:18px}
+.part33 .friendly small,.part33 .pano small,.part33 .trackLine b,.part33 .pledge24 .promise22 small{color:var(--tone)}
+.part33 .track:not(.slim33)>.friendly{min-height:104px}
+.place33{padding:4px 15px 14px}
+.pair33{padding:4px 15px 2px;border-radius:9px;background:linear-gradient(115deg,#11294d,#091830);border:1px solid #29446a}
+.pair33 .slim33{margin:0;padding:4px 0 13px;border:0;border-radius:0;background:none;border-bottom:1px solid #28436a}
+.pair33 .guide{margin:0;padding:0;border:0;background:none}
+.part33 meter::-webkit-meter-optimum-value{background:var(--tone)}
+.part33 .ledger>summary small,.part33 .ledger>summary:after{color:var(--tone)}
+.part33 .bar14 i{--lime:var(--tone)}
+.slim33 .trackLine:first-child,.place33 .trackLine:first-child{align-items:center}
+.slim33 .trackLine strong,.place33 .trackLine strong{font:21px/1.1 B;text-transform:uppercase}
+.trackLine em{flex:none;padding:4px 10px;border-radius:4px;background:#1f3c68;color:#dcebff;font:16px/1.2 B;text-transform:uppercase}
+.trackLine em.on{background:var(--tone);color:#071333}
+.place33{border:1px solid #29446a;background:linear-gradient(115deg,#11294d,#091830)}
+.place33 p{margin:10px 0 0;font-size:14px}
+.ties33{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ties33 .friendly{margin:0;min-height:112px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px}
+.ties33 .friendly:first-child{grid-column:1/-1}
+.ties33 .friendly:not(:first-child):before{inset:0 0 0 auto;width:auto;height:100%;transform:none}
+.ties33 .friendly strong{font-size:23px;text-shadow:0 2px 6px #000}
+.ties33 .friendly b{color:var(--tone);font-size:15px;text-shadow:0 2px 6px #000}
+.ties33 .friendly meter{margin-bottom:0}
+.part33 .personal{margin-bottom:0}
+@media(max-width:340px){.jump33{padding:0 2px}.head33{gap:11px}.head33>i{width:40px;height:40px}}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */

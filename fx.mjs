@@ -100,6 +100,24 @@ export function spawn(sys,e){
     case 'dribble':
       blades(sys,e,2,1)
       return
+    case 'linked33':{
+      // v33: a completed pass. Its way lights up from the passer to the partner,
+      // rivals it left behind blink, and a badge says what was good about it.
+      const full=!!e.badge
+      if(e.path?.length>1)sys.parts.push({type:'ribbon33',path:e.path,x:e.x,y:e.y,life:full?1.15:.6,age:0})
+      ring(sys,e,1.7,.55,'#dcff41',.09)
+      sys.parts.push({type:'ring',x:e.x,y:e.y,r:full?2.7:2.1,life:.95,age:-.14,color:'#ffffff',width:.06})
+      flash(sys,{...e,z:.6},.9+.7*p,.4,'#dcff41')
+      blades(sys,e,Math.round(8+8*p),2.4)
+      sparks(sys,{...e,z:.4},full?14:7,5,'#e9ff8a')
+      if(!full)return
+      for(const q of e.passed||[]){
+        const share=Math.hypot(q.x-e.from.x,q.y-e.from.y)/60
+        sys.parts.push({type:'ring',x:q.x,y:q.y,r:1.05,life:.7,age:-share,color:'#ff7a4d',width:.11})
+      }
+      sys.parts.push({type:'badge33',...e.badge,x:e.x,y:e.y,z:0,life:1.7,age:0})
+      return
+    }
     case 'burst':
       ring(sys,e,1.1,.5,'#7dffcf',.08)
       blades(sys,e,8,2.2)
@@ -142,7 +160,8 @@ export function frameWobble(sys){
 // Ground marks sit under players. scale(y) gives pixels per metre at depth y.
 export function drawGround(sys,c,project){
   for(const q of sys.parts){
-    if(q.type!=='ring')continue
+    if(q.type==='ribbon33'){ribbon33(q,c,project,true);continue}
+    if(q.type!=='ring'||q.age<0)continue
     const t=q.age/q.life
     const r=q.r*(.35+.65*Math.sqrt(t))
     const [x,y]=project(q.x,q.y)
@@ -159,11 +178,88 @@ export function drawGround(sys,c,project){
   }
 }
 
+// The way of a completed pass: a band of light that runs along the flight and
+// fades from the passer's end. On the ground it leaves a softer print.
+function ribbon33(q,c,project,ground){
+  const t=q.age/q.life,head=Math.min(1,q.age/(q.life*.42)),tail=Math.max(0,(t-.35)/.65)
+  const n=q.path.length-1
+  if(ground&&q.path.every(p=>p.z<.6))return
+  c.save()
+  c.lineCap='butt'
+  c.globalCompositeOperation='lighter'
+  for(let i=0;i<n;i++){
+    const u=(i+.5)/n
+    if(u>head||u<tail*.9)continue
+    const a=q.path[i],b=q.path[i+1],z=ground?0:1
+    const from=project(a.x,a.y,a.z*z),to=project(b.x,b.y,b.z*z),[side]=project(b.x+1,b.y,b.z*z)
+    const metre=Math.max(4,Math.abs(side-to[0])),lead=Math.exp(-(((head-u)*7)**2))
+    c.globalAlpha=(ground?.16:.3+.5*lead)*(1-t*t)*(.35+.65*u)
+    c.strokeStyle='#dcff41'
+    c.lineWidth=Math.max(2,metre*(ground?.3:.2+.16*lead))
+    c.beginPath()
+    c.moveTo(...from)
+    c.lineTo(...to)
+    c.stroke()
+    if(ground)continue
+    c.globalAlpha*=.9
+    c.strokeStyle='#ffffff'
+    c.lineWidth=Math.max(1,metre*.06)
+    c.stroke()
+  }
+  c.restore()
+}
+
+// Skewed lime badge in the upper part of the screen: title, then the facts.
+const rivals33=n=>n===1?'1 rywal minięty':n%10>1&&n%10<5&&(n%100<10||n%100>20)?n+' rywali miniętych':n+' rywali miniętych'
+export function drawBadge33(sys,c,w,h,still=false){
+  const q=sys.parts.find(q=>q.type==='badge33')
+  if(!q)return
+  const ease=t=>1-(1-Math.min(1,Math.max(0,t)))**4
+  const on=still?1:ease((q.age-.06)/.28),facts=still?1:ease((q.age-.2)/.3),off=Math.min(1,Math.max(0,(q.age-q.life+.22)/.22))
+  const size=Math.max(24,Math.min(40,w*.094)),x=w/2,y=Math.max(104,h*.2)
+  const line=[q.metres+' m',q.beaten?rivals33(q.beaten):'',q.streak>1?'seria ×'+q.streak:''].filter(Boolean).join('   ·   ')
+  const slab=(cx,cy,wide,high,color)=>{
+    const k=high*.24
+    c.beginPath()
+    c.moveTo(cx-wide/2+k,cy-high/2)
+    c.lineTo(cx+wide/2+k,cy-high/2)
+    c.lineTo(cx+wide/2-k,cy+high/2)
+    c.lineTo(cx-wide/2-k,cy+high/2)
+    c.closePath()
+    c.fillStyle=color
+    c.fill()
+  }
+  c.save()
+  c.globalAlpha=1-off
+  c.textAlign='center'
+  c.textBaseline='middle'
+  c.font=size+'px B, system-ui'
+  const wide=Math.min(w-28,c.measureText(q.title).width+size*1.1),high=size*1.24
+  c.save()
+  c.beginPath()
+  c.rect(0,y-high,w,high*3)
+  c.clip()
+  const from=x-(1-on)*(w*.7)
+  slab(from+5,y+5,wide,high,'#04122a99')
+  slab(from,y,wide,high,'#dcff41')
+  c.fillStyle='#071a33'
+  c.fillText(q.title,from,y+size*.05,wide-size*.5)
+  c.font=Math.max(14,size*.46)+'px B, system-ui'
+  const small=Math.min(w-40,c.measureText(line).width+30),sy=y+high/2+size*.42
+  c.globalAlpha=(1-off)*facts
+  slab(x+(1-facts)*w*.25,sy,small,size*.78,'#071a33f0')
+  c.fillStyle='#ffffff'
+  c.fillText(line,x+(1-facts)*w*.25,sy+1,small-14)
+  c.restore()
+  c.restore()
+}
+
 export function drawAir(sys,c,project){
   c.save()
   for(const q of sys.parts){
     const t=q.age/q.life
-    if(q.type==='ring')continue
+    if(q.type==='ribbon33'){ribbon33(q,c,project,false);continue}
+    if(q.type==='ring'||q.type==='badge33')continue
     const [x,y]=project(q.x,q.y,q.z)
     const [u]=project(q.x+1,q.y,q.z)
     const metre=Math.max(4,Math.abs(u-x))

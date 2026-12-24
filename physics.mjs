@@ -14,19 +14,57 @@ function note(b,kind,extra) {
   if (b.hits) b.hits.push({kind,x:b.x,y:b.y,z:b.z,...extra})
 }
 
+// v33: a pass struck clearly under the ball is a chip. It leaves the grass at
+// 32 to 53 degrees, so it clears a rival who is closing in, and the power sets
+// where it comes down instead of how fast it flies.
+export const CHIP33=.28
+export const chip33=(kind,lift,corner)=>kind==='pass'&&!corner&&lift>=CHIP33
+export function carry33(power,skill=.85,fatigue=0){
+  return (6+39*clamp(power))*(.93+.07*clamp(skill))*(1-.1*clamp(fatigue))
+}
+function chipSpeed(range,pitch){
+  let speed=Math.sqrt(9.81*range/Math.sin(2*pitch))
+  // The air slows the ball down: correct the launch until it carries.
+  for(let k=0;k<4;k++){
+    let x=0,z=0,vx=speed*Math.cos(pitch),vz=speed*Math.sin(pitch)
+    for(let i=0;i<400;i++){
+      const drag=.012*Math.hypot(vx,vz)
+      vx-=drag*vx/60
+      vz-=(9.81+drag*vz)/60
+      x+=vx/60
+      z+=vz/60
+      if(z<=0)break
+    }
+    speed*=Math.sqrt(range/Math.max(1,x))
+  }
+  return speed
+}
+// Where a ball in the air comes down to height z.
+export function drop33(b,z=.11){
+  const t=Math.max(0,(b.vz+Math.sqrt(Math.max(0,b.vz*b.vz+19.62*(b.z-z))))/9.81)
+  const slow=1/(1+.006*Math.hypot(b.vx,b.vy)*t)
+  return {x:b.x+b.vx*t*slow,y:b.y+b.vy*t*slow,t}
+}
+
 export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false}={}) {
   const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[kind] ?? strikes.pass
-  const speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
+  let speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
   const heading = kind === 'header'
   // High contact settings flatten out: a ball struck far under its centre is
   // not launched at a steep angle but carries a dipping, falling-leaf flight.
   const l = clamp(lift), soft = l<=.35 ? l : .35+(l-.35)*.55
-  const pitch = (soft - (heading ? .25 : 0)) * maxPitch
+  let pitch = (soft - (heading ? .25 : 0)) * maxPitch
   const struck = kind==='shot' || kind==='volley'
   b.dip = struck && !corner ? clamp((l-.3)/.5)*clamp((power-.4)/.45) : 0
   b.flutter=struck&&!corner?clamp((l-.23)/.1)*clamp((power-.83)/.17)*clamp(1-Math.abs(spin)/.11):0
   b.turn=0
   b.airTime = 0
+  const chip=chip33(kind,l,corner)
+  if(chip){
+    pitch=.56+.37*clamp((l-CHIP33)/.58)
+    speed=chipSpeed(carry33(power,skill,fatigue),pitch)
+  }
+  b.chip=chip
   const planar = speed * Math.cos(pitch)
   b.z = heading && !(b.z > .8) ? 1.75 : Math.max(R,b.z ?? R)
   b.vx = planar*Math.sin(angle)
@@ -35,7 +73,8 @@ export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind
   b.spin = kind === 'dribble' ? 0 : clamp(spin,-1,1)*(.6+.4*clamp(skill))
   b.inNet = false
   b.roofImpact=null
-  b.bend=struck&&!corner?1.27:1
+  b.roofTop=null
+  b.bend=struck&&!corner?1.27:chip?.5:1
   b.netImpact=null
   b.sideImpact=null
   b.frameHit=null
@@ -165,7 +204,54 @@ export function roofPoint(b,x,u){
     const pin=clamp((3.66-Math.abs(x))*2)*clamp(u*6)*clamp((1-u)*6)
     rise=pin*(r.depth*Math.exp(-d*d*3)+r.force*.37*wave)
   }
+  const top=b.roofTop
+  if(top&&(top.on||top.age<1.3)){
+    const edge=clamp((3.66-Math.abs(x))*2.4)*clamp(u*5)*clamp((1-u)*5)
+    const near=Math.hypot(x-b.x,y-b.y),d=Math.hypot(x-top.x,(y-top.y)*1.15)
+    const t=top.age-d*.075
+    const wave=t<=0?0:Math.sin(24*t)*Math.exp(-4.6*t-.85*d)
+    rise-=edge*(top.depth*Math.exp(-near*near*2.1)+top.force*.46*wave)
+  }
   return [x,y+(back+1.7)*u*u,2.44+rise]
+}
+// v33: a ball that comes down on the goal from above lands on the roof of the
+// net. The mesh sags under it, throws it back a little, and the ball rolls over
+// the slope to the back edge and drops behind the goal. `from` is its height
+// one step earlier, so nothing that passes below the bar is ever caught.
+const ROOF=2.44
+export function overRoof33(b){return Math.abs(b.x)<3.66&&b.y<.06&&b.y> -1.7}
+export function roofLanding33(b,h,from){
+  let r=b.roofTop
+  if(r)r.age+=h
+  const sag=ROOF+R-b.z
+  if(!overRoof33(b)||sag<=0||!(r?.on||from>ROOF-.02)){
+    if(r){r.on=false;r.depth*=Math.exp(-14*h)}
+    return false
+  }
+  if(!r?.on&&(!r||b.vz<-1.1)){
+    const force=clamp(-b.vz/8)
+    r=b.roofTop={x:b.x,y:b.y,age:0,depth:0,force,hits:(r?.hits||0)+1}
+    note(b,'roofNet',{power:.2+.8*force,top:true})
+    b.spin=0
+  }
+  r.on=true
+  r.depth=sag
+  // The mesh is slack in the middle and tight next to the frame.
+  const slack=clamp((3.66-Math.abs(b.x))*1.4)*clamp(-b.y*2.2)*clamp((1.7+b.y)*2.2)
+  b.vz+=((900-640*slack)*sag-(b.vz<0?6:17)*b.vz)*h
+  const grip=Math.exp(-(sag>.04?24:1.2)*h)
+  b.vx*=grip
+  b.vy=b.vy*grip-2.9*h
+  if(b.y>-.18&&b.vy>0)b.vy*=-.2
+  b.turn=((b.turn||0)-h*Math.hypot(b.vx,b.vy)/R)%(2*Math.PI)
+  return true
+}
+// Will a ball that has just gone over come down on the roof of the net?
+export function lands33(b){
+  const drop=b.z-ROOF-R
+  if(drop<0)return overRoof33(b)
+  const t=(b.vz+Math.sqrt(b.vz*b.vz+2*9.81*drop))/9.81
+  return overRoof33({x:b.x+b.vx*t,y:b.y+b.vy*t})
 }
 function advance(b,h,wind) {
   const {x,y,z}=b
@@ -208,8 +294,11 @@ function advance(b,h,wind) {
       if (b.vz < -1.25) note(b,'ground',{power:Math.min(1,-b.vz/9)})
       b.vz=b.vz < -1.25 ? -b.vz*(b.surface?.bounce??.53) : 0
       b.dip=0
-      b.vx*=b.surface?.skid??.91
-      b.vy*=b.surface?.skid??.91
+      // Backspin: a chipped ball sits up instead of running on.
+      const skid=b.chip?.6:b.surface?.skid??.91
+      b.chip=false
+      b.vx*=skid
+      b.vy*=skid
     }
   }
   if (b.inNet) net(b,h)

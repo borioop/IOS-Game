@@ -6,6 +6,7 @@
 import {create} from './game.mjs'
 import {setupDuel} from './duel.mjs'
 import {setupStage} from './chain.mjs'
+import {DEEP33,MID33} from './plays33.mjs'
 import {fillSquad} from './squad.mjs'
 import {holdLine31,onScreen31} from './frame31.mjs'
 
@@ -372,18 +373,18 @@ export const KINDS=[
       s.intro='Kontra rywali! Dwóch na jednego, jesteś ostatni.'
     }},
   {name:'chainMid',base:1,weight:5,max:1,
-    dims:{x:grid(-14,14,2),press:2},
+    dims:{play:MID33.length,side:2,x:[-7,-3.5,0,3.5,7],press:2},
     build(s,o){
-      setupStage(s,1,o.x)
-      if(o.press)s.pressSpeed=[2.8,1.8]
-      s.intro='Przejmujemy piłkę w środku pola.'
+      setupStage(s,1,o.x,o)
+      if(o.press)s.pressSpeed=s.pressSpeed.map(v=>v*1.25)
+      fairPress(s)
     }},
   {name:'chainDeep',base:1,weight:5,max:1,
-    dims:{x:grid(-14,14,2),press:2},
+    dims:{play:DEEP33.length,side:2,x:[-7,-3.5,0,3.5,7],press:2},
     build(s,o){
-      setupStage(s,0,o.x)
-      if(o.press)s.pressSpeed=[2.8,1.8]
-      s.intro='Nasz bramkarz rozgrywa krótko. Wyprowadzamy piłkę od tyłu.'
+      setupStage(s,0,o.x,o)
+      if(o.press)s.pressSpeed=s.pressSpeed.map(v=>v*1.25)
+      fairPress(s)
     }},
   {name:'cross',base:1,weight:6,max:2,
     dims:{side:2,x:[16.5,19.5,22.5,25.5],y:[6,9.5,13,17,21],pair:PAIRS.length,def:3},

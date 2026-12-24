@@ -36,6 +36,17 @@ const QUIET=['Spokojne rozegranie w środku pola.','Żółta kartka dla rywala z
 const CHASE=['Gramy już prawie całym zespołem na połowie rywali!','Trener wpuszcza dodatkowego napastnika.','Trybuny niosą nas do przodu. Potrzebujemy gola!','Długa piłka w pole karne. Szukamy wyrównania!']
 const PROTECT=['Pilnujemy wyniku. Rywale podchodzą coraz wyżej.','Trener wpuszcza obrońcę i każe trzymać linię.','Szanujemy piłkę przy linii bocznej. Czas gra dla nas.','Rywale rzucają wszystkie siły do ataku!']
 const LEVEL=['Jeden gol rozstrzygnie ten mecz.','Obie drużyny ruszają po zwycięstwo!','Nerwowo na ławkach. Nikt nie chce się cofnąć.']
+// A completed pass, by what made it good (see linked33 in chain.mjs).
+const PASSED33={
+  'NAD PRESSINGIEM':['Lob nad rywalem prosto do partnera! Pressing rozbity.','Miękko, górą, nad doskakującym rywalem. Gramy dalej!'],
+  'ZA PLECY OBRONY':['Dorzucasz piłkę za plecy obrony. Partner jest szybszy!','Podcinka nad linią obrony i partner wychodzi na wolne pole!'],
+  'W ULICZKĘ':['Prostopadłe podanie rozcina obronę!','Piłka w uliczkę! Partner wbiega za stoperów.'],
+  'PRZERZUT':['Długi przerzut na drugą stronę. Całe skrzydło otwarte!','Zmieniasz stronę gry jednym zagraniem!'],
+  'PRZEZ DWIE LINIE':['Podanie przez dwie linie rywali! Pół drużyny minięte.','Mocne podanie między liniami i rywale muszą się wracać!'],
+  'PODANIE GÓRĄ':['Miękka piłka górą spada partnerowi pod nogi.','Dobre podanie górą. Partner opanowuje piłkę.'],
+  'KRÓTKO I CELNIE':['Krótko do partnera i wychodzimy spod pressingu.','Szybkie rozegranie na małej przestrzeni. Gramy dalej!'],
+  other:['Celne podanie! Gramy dalej.','Dokładnie do partnera. Akcja nabiera tempa!']
+}
 const plural=n=>n===1?'minutę':n<5?'minuty':'minut'
 
 // Simulates the minutes between two highlights. Mutates score. With a clock
@@ -86,12 +97,13 @@ export function resultLines(s,score,random){
     punch:'Bramkarz wypiąstkowuje piłkę!',foot:'Bramkarz broni nogą!'}[save.save]||'Świetna parada bramkarza rywali!','you')
   if(caught)add('Bramkarz rywali pewnie łapie piłkę.','you')
   else if(msg==='Rzut rożny')add('Będzie rzut rożny.','you')
-  else if(s.chainNext)add('Celne podanie! Gramy dalej.','you')
+  else if(s.chainNext)add(pick(random,PASSED33[s.pass33?.title]||PASSED33.other),'you')
   else if(msg==='Obok bramki')add(s.penalty?'Karny obok słupka! Zmarnowana szansa.':'Strzał obok bramki.','you')
   else if(msg==='Nad poprzeczką')add(s.penalty?'Karny nad poprzeczką! Zmarnowana szansa.':'Strzał nad poprzeczką.','you')
   else if(msg==='Poza boiskiem'||msg==='Piłka poza linią')
     add(['shot','header','volley','rebound'].includes(s.kind)||s.penalty?'Strzał mija bramkę.':'Piłka wychodzi poza boisko.','you')
-  else if(msg==='Przechwyt rywali')add('Rywale przecinają podanie.','you')
+  else if(msg==='Przechwyt rywali')add(s.loft33?'Rywal wygrywa głowę. Podanie przecięte.':'Rywale przecinają podanie.','you')
+  else if(msg==='Bramkarz rywali uprzedza')add('Podanie za mocne. Bramkarz rywali wybiega i jest pierwszy.','you')
   else if(msg==='Spalony')add('Chorągiewka w górze. Spalony.','you')
   else if(msg==='Odbiór rywala')add('Obrońca odbiera Ci piłkę wślizgiem.','you')
   else if(msg==='Obrońca zamyka drogę')add('Obrońca nie daje się minąć. Tracimy piłkę.','you')
@@ -113,8 +125,9 @@ export function resultLines(s,score,random){
 }
 
 export function chainLines(s,n){
-  const text=n.chain.stage===1?'Partner rusza z piłką środkiem boiska.'
-    :'Piłka wraca do Ciebie tuż przed polem karnym!'
+  // The next picture is said first when it has its own (v33).
+  const text=n.intro||(n.chain.stage===1?'Partner rusza z piłką środkiem boiska.'
+    :'Piłka wraca do Ciebie tuż przed polem karnym!')
   return [line(s.minute,text,n.score,'you',s.added)]
 }
 

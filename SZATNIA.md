@@ -4,7 +4,7 @@ Plik `career.html` zawiera całą grę, grafikę i font Barlow Condensed z licen
 
 - **Rozpocznij karierę** otwiera kreator. W dryblingu jeden na jednego prowadź zawodnika palcem, omiń obrońcę i przekrocz linię. Testy i trening używają tych samych akcji co mecz. W próbach kopnięcia naciągnij strzałkę w kierunku przeciwnym do celu, puść i dotknij piłki. Każde ćwiczenie ma trzy próby.
 - **Ustawienia** pod kołem zębatym zawierają trzy zapisy i tryb próbny z gotowym kontraktem. Wróć do ustawień i wybierz zapis, aby wyjść z trybu próbnego.
-- **Styl życia** otwiera zakupy, sponsorów i sztab. **Klub** pokazuje skład, pensję, relacje i regenerację. **Trening** rozwija pięć cech. **Klub → Rozgrywki** zawiera tabelę, terminarz i klasyfikacje. **Profil** zawiera odznaki i historię występów.
+- **Styl życia** otwiera zakupy, sponsorów i sztab. **Klub** ma sześć działów: Cele, Umowa, Rola, Kadra, Relacje i Finanse. Pasek na górze przewija do wybranego działu. **Trening** rozwija pięć cech. **Klub → Rozgrywki** zawiera tabelę, terminarz i klasyfikacje. **Profil** zawiera odznaki i historię występów.
 - Po ostatniej kolejce przejrzyj oferty przed rozpoczęciem nowego sezonu. Możesz zostać w klubie lub zakończyć karierę i przenieść zapis do galerii w ustawieniach.
 
 ## Budowanie

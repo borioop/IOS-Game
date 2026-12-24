@@ -32,6 +32,77 @@ export function arrow(c,origin,dx,dy,power){
   c.restore()
 }
 
+const lime33='#dcff41'
+function tag33(c,text,x,y,color,ink,size=14){
+  c.save()
+  c.font=size+'px B, system-ui'
+  c.textAlign='center'
+  c.textBaseline='middle'
+  const wide=c.measureText(text).width+size*1.1,high=size*1.35,k=high*.16
+  x=Math.max(wide/2+6,Math.min(innerWidth-wide/2-6,x))
+  c.beginPath()
+  c.moveTo(x-wide/2+k,y-high/2)
+  c.lineTo(x+wide/2+k,y-high/2)
+  c.lineTo(x+wide/2-k,y+high/2)
+  c.lineTo(x-wide/2-k,y+high/2)
+  c.closePath()
+  c.fillStyle=color
+  c.fill()
+  c.fillStyle=ink
+  c.fillText(text,x,y+size*.05)
+  c.restore()
+}
+// v33: where partners go once the ball is played to them.
+export function runs33(c,s,project,time=0){
+  for(const p of s.mates){
+    if(!p.run33)continue
+    const steps=9,at=k=>project(p.x+(p.run33.x-p.x)*k,p.y+(p.run33.y-p.y)*k)
+    c.save()
+    for(let i=2;i<steps;i++){
+      const [x,y]=at(i/steps),[u,v]=at((i+1)/steps),a=Math.atan2(v-y,u-x)
+      const wave=.5+.5*Math.sin(i*.9-time*6)
+      c.save()
+      c.translate(x,y)
+      c.rotate(a)
+      c.globalAlpha=(.4+.6*wave)*(p.calls33?1:.7)
+      c.lineWidth=5
+      c.strokeStyle='#04182ecc'
+      c.lineJoin='miter'
+      for(let k=0;k<2;k++){
+        c.beginPath()
+        c.moveTo(-4,-5)
+        c.lineTo(2,0)
+        c.lineTo(-4,5)
+        c.stroke()
+        c.lineWidth=2.6
+        c.strokeStyle=lime33
+      }
+      c.restore()
+    }
+    c.restore()
+  }
+}
+// The spot where the ball comes down when it is lofted with this pull. It turns
+// lime when a partner gets there first and amber when a rival is just as close.
+export function target33(c,s,{x,y,metres,partner,contested},project){
+  const [px,py]=project(x,y),[qx]=project(x+1.5,y),[,qy]=project(x,y-1.5)
+  const rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=contested?'#ffb545':partner?lime33:'#ffffff'
+  c.save()
+  c.beginPath()
+  c.ellipse(px,py,rx,ry,0,0,tau)
+  c.fillStyle=partner?color+'38':'#ffffff1f'
+  c.fill()
+  for(const [width,stroke] of [[5,'#04182eb0'],[2.4,color]]){
+    c.lineWidth=width
+    c.strokeStyle=stroke
+    c.beginPath()
+    c.ellipse(px,py,rx,ry,0,0,tau)
+    c.stroke()
+  }
+  c.restore()
+  tag33(c,'GÓRĄ '+Math.round(metres)+' m',px,py-ry-13,partner?color:'#071a33e6',partner?'#071a33':'#ffffff',13)
+}
+
 // Twelve pentagonal panels on a rotating sphere. Sample seams along great circles.
 const vertices=[[0,0,1],[0,0,-1]]
 for(let i=0;i<10;i++){
@@ -265,6 +336,9 @@ export function strikeFlash(c,mark,ball){
 }
 
 import {sceneLight,turf,precipitation} from './weather.mjs'
+import {CHIP33} from './physics.mjs'
+// Height on the ball, in radii below its middle, where a pass leaves the grass.
+const SPLIT33=(CHIP33-.095)/.91
 export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
   c.drawImage(pitch(w,h),0,0)
@@ -305,6 +379,30 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillStyle=surface?.sky==='snow'?'#081830':'white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
+  if(contact?.split33){
+    // The pass goes over the rivals when the ball is hit below this line.
+    const cut=y+r*SPLIT33,half=r*Math.sqrt(1-SPLIT33*SPLIT33),high=contact.split33==='high'
+    c.save()
+    c.shadowBlur=0
+    c.beginPath()
+    c.arc(x,y,r*.985,Math.asin(SPLIT33),Math.PI-Math.asin(SPLIT33))
+    c.closePath()
+    c.fillStyle='#dcff4138'
+    c.fill()
+    c.setLineDash([r*.11,r*.07])
+    for(const [width,color] of [[5,'#061b35b0'],[2.5,lime33]]){
+      c.lineWidth=width
+      c.strokeStyle=color
+      c.beginPath()
+      c.moveTo(x-half,cut)
+      c.lineTo(x+half,cut)
+      c.stroke()
+    }
+    c.restore()
+    const size=Math.max(13,Math.min(17,r*.2))
+    tag33(c,'PO ZIEMI',x,y-r-size*1.1,'#071a33e6','#ffffff',size)
+    tag33(c,'GÓRĄ',x,y+r+size*1.15,lime33,'#071a33',high?size*1.25:size)
+  }
   // A ball in the air at hip height can be struck first time.
   if(aim.kind!=='header'&&aim.kind!=='pass'&&(ball.air??0)>.55&&!contact?.path?.stationary){
     c.font='900 '+Math.min(15,w*.04)+'px system-ui'

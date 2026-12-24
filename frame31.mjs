@@ -37,7 +37,7 @@ export function camera31(state,w,h){
   const wing=corner?clamp((Math.abs(b.x)-6)/23,0,1):0
   const tilt=pass?.006:.012-.009*wing
   let offset=clamp(b.y-25,0,80),depth=clamp(Math.max(hero.y,b.y)-offset+2,frame.depth,32)+clamp((offset-55)/14,0,1)*11
-  const zoom=pass?clamp(w/42,6.5,30):clamp(Math.min(w/31,span/14),8,42)*frame.gain
+  const zoom=pass?clamp(Math.min(w/44.5,span/27),5.6,30):clamp(Math.min(w/31,span/14),8,42)*frame.gain
   if(pass){
     const ratio=.8,ahead=span*.66/(ratio*zoom)
     offset=clamp(b.y-ahead,0,80)
@@ -51,16 +51,19 @@ export function camera31(state,w,h){
     depth+=(framed-depth)*wing
   }
   const wide=pass?0:Math.sign(b.x)*clamp((Math.abs(b.x)-8)/25,0,1)*clamp(1-offset/8,0,1)
-  return {offset,depth,zoom,look:clamp(b.x,-26,26),wide,tilt,wing}
+  // v33: a passing stage is framed around the ball and the partners who offer
+  // themselves. Once the ball is on its way the picture travels with it.
+  const eye=pass&&state.look33!=null?(state.phase==='aim'?state.look33:b.x*.75+state.look33*.25):null
+  return {offset,depth,zoom,look:clamp(b.x,-26,26),wide,tilt,wing,...(eye==null?{}:{eye})}
 }
 // Ground projection of one camera position.
-export function lens31({offset,depth,zoom:baseZoom,look,wide,tilt},b,w,h,wing=0){
+export function lens31({offset,depth,zoom:baseZoom,look,wide,tilt,eye},b,w,h,wing=0){
   const {top,span}=layout31(w,h)
   const magnify=y=>1/(1-clamp(y-offset,-90,.576/tilt)*tilt)
   const spread=Math.abs(wide)
   const zoom=(1-spread)*baseZoom+spread*Math.min(w/49,span/14)
   const safe=(w*.5-18)/(magnify(b.y)*zoom)
-  const pan=(14-wing)*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
+  const pan=eye!=null?clamp(eye,b.x-safe,b.x+safe):(14-wing)*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
   const ground=(x,y)=>[w/2+(x-pan)*zoom*magnify(y),top+span*(y-offset)*magnify(y)*(1/depth-tilt)]
   return {magnify,zoom,pan,ground}
 }

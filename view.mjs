@@ -7,7 +7,7 @@ import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
-import {createFx,spawn,stepFx,drawGround,drawAir,frameWobble} from './fx.mjs'
+import {createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -140,6 +140,10 @@ function follow(target,dt){
   return cam
 }
 
+// Reduced motion: badges appear in place instead of sliding in.
+const quiet33=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)')
+const calm33=()=>!!quiet33?.matches
+
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 export function captureFrame(state){
  const poses=state.players.map(p=>[faces.get(p),motion.get(p)])
@@ -173,6 +177,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
   if(state.phase==='flight'&&shotKind)focusTarget=clamp((11-b.y)/9,0,1)
   if((state.phase==='catch'||state.phase==='end'&&state.finish)&&cam)focusTarget=cam.focus
   if(state.phase==='out'||state.gone)focusTarget=0
+  // A ball on the roof of the net is worth a look before the camera pulls out.
+  if(state.roof33&&!state.gone&&(state.phase==='out'||state.phase==='end'))focusTarget=.62
   const {wing,...aim31}=camera31(state,w,h)
   const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
@@ -531,6 +537,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     let [x,y]=project(b.x,b.y,b.z)
     const scale=zoom*magnify(b.y)
     const radius=duel?duelZoom*.29:clamp(scale*.216,4.1,13)
+    // Drawn larger than it is, the ball must still sit on top of the mesh.
+    if(!b.inNet&&b.roofTop?.on)y-=Math.max(0,radius-scale*.14)
     c.save()
     if(b.inNet){
       // The visible ball is larger than its physical radius on small screens.
@@ -656,6 +664,9 @@ export function render(c,w,h,state,overlay,recorded=null) {
   for(const side of [-1,1]){
     pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
   }
+  // A ball that has gone behind the goal is seen through the net.
+  const behind33=!b.inNet&&!state.gone&&b.y< -1.68&&b.z<2.5&&Math.abs(b.x)<4.4
+  if(behind33){ballShadow();football()}
   // Recessed net flexes only near the ball, behind the line.
   const net=(x,z)=>rearPoint(b,x,z)
   // Back of the far goal: floor, rear mesh and side nets are behind everything.
@@ -710,7 +721,10 @@ export function render(c,w,h,state,overlay,recorded=null) {
       }
     }
   }
-  ballShadow()
+  // v33: over the net roof the order is mesh, ball, crossbar, and the shadow
+  // lies on the mesh.
+  const above33=!b.inNet&&b.y<=.02&&b.y>=-1.7&&b.z>2.3&&Math.abs(b.x)<3.7
+  if(!behind33&&!above33)ballShadow()
   drawGround(effects,c,project)
 
   // Depth-sorted layer: far (small y) first. The goal frame sits at y=0, the
@@ -719,8 +733,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
   const items=visible.map(p=>({y:p.y,draw:()=>athlete(p)}))
   // A high ball is drawn over the players just behind it: seen from above,
   // it is above their heads, never hidden inside a body.
-  if(!holding)items.push({y:b.y+(b.y>0&&b.y<.4?.4:0)+(b.z>1.1&&b.y>.5?1.6:0),draw:()=>{trail();football()}})
-  items.push({y:0,draw:farFrame})
+  if(!holding&&!behind33)items.push({y:above33?-.001:b.y+(b.y>0&&b.y<.4?.4:0)+(b.z>1.1&&b.y>.5?1.6:0),draw:()=>{trail();football()}})
+  items.push({y:b.inNet||!above33?0:-1.75,draw:roof33},{y:0,draw:farFrame})
   if(offset>40)items.push({y:105,draw:ownGoal})
   items.sort((p,q)=>p.y-q.y)
   for(const item of items)item.draw()
@@ -732,13 +746,14 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }
   c.restore()
   precipitation(c,w,h,state.weather,false,now)
+  drawBadge33(effects,c,w,h,calm33())
 
-  function farFrame(){
+  function roof33(){
     if(b.inNet&&b.sideImpact)sideMesh(b.sideImpact.side)
-    const wobble=frameWobble(effects)
+    const top=b.roofTop,live=top&&(top.on||top.age<1.3)
     const pulse=b.roofImpact?.age<.34
-    const roofColor=pulse?'#efffffac':'#e5fffe63'
-    const moving=b.roofImpact?.age<1||b.netImpact?.age<1.1
+    const roofColor=pulse?'#efffffac':live?'#e9fffe8c':'#e5fffe63'
+    const moving=b.roofImpact?.age<1||b.netImpact?.age<1.1||live
     const grid=moving&&Array.from({length:31},(_,i)=>Array.from({length:9},(_,j)=>roofPoint(b,-3.66+i*.244,j/8)))
     if(moving){
       for(const strand of grid)pitch(strand,roofColor,.62)
@@ -750,6 +765,34 @@ export function render(c,w,h,state,overlay,recorded=null) {
       }
       for(let i=1;i<8;i++)pitch([[-3.66,-1.7*i/8,2.44],[3.66,-1.7*i/8,2.44]],roofColor,.62)
     }
+    if(live)glow33(top,grid)
+    if(!above33||state.gone||b.z>6)return
+    const r=clamp(zoom*magnify(b.y)*.26,5,12),lift=clamp((b.z-2.55)/2,0,1)
+    oval(...project(b.x,b.y,2.44-(top?.on?top.depth*.7:0)),r*(1.1+lift*.5),r*.46*(1+lift*.5),'rgba(0,22,45,'+(.46*(1-lift*.7))+')')
+  }
+  // The strands under the ball tighten and light up, and the wave of light
+  // runs outwards with the wave in the mesh.
+  function glow33(top,grid){
+    const fade=Math.exp(-2.3*top.age)*(.6+.6*top.force),press=top.on?clamp(top.depth*5,0,1):0
+    const lit=([x,y])=>{
+      const d=Math.hypot(x-top.x,(y-top.y)*1.15),n=Math.hypot(x-b.x,y-b.y)
+      return clamp(fade*Math.exp(-((d-top.age*5.5)**2)*5)+press*Math.exp(-n*n*4)*.8,0,1)
+    }
+    c.save()
+    c.globalCompositeOperation='lighter'
+    c.lineCap='butt'
+    const strand=(p,q)=>{
+      const a=(lit(p)+lit(q))/2
+      if(a<.05)return
+      c.globalAlpha=a
+      pitch([p,q],'#e4ff6b',Math.max(1.3,zoom*.09))
+    }
+    for(let i=0;i<grid.length;i++)for(let j=0;j<8;j++)strand(grid[i][j],grid[i][j+1])
+    for(let i=0;i<grid.length-1;i++)for(let j=1;j<8;j++)strand(grid[i][j],grid[i+1][j])
+    c.restore()
+  }
+  function farFrame(){
+    const wobble=frameWobble(effects)
     c.save()
     c.translate(wobble,0)
     const frame=[[-POST,0],[-POST,0,BAR],[POST,0,BAR],[POST,0]]

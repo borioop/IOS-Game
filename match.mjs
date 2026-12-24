@@ -1,6 +1,6 @@
 import {create} from './game.mjs'
 import {setupStage} from './chain.mjs'
-import {KINDS,build,plan,setupOf,fairPress,onside} from './scenarios.mjs'
+import {KINDS,build,decode,plan,setupOf,fairPress,onside} from './scenarios.mjs'
 import {HOME31,FORMATIONS31} from './squad.mjs'
 import {holdLine31} from './frame31.mjs'
 import {clock31,at31,tick31,end31,next31} from './clock31.mjs'
@@ -82,6 +82,9 @@ export function seedFor(kind,from=0){
   }
 }
 
+// Completed passes in a row. A shot or a duel in between does not end the run,
+// a lost pass does.
+const run33=s=>s.kick33&&!s.pass33?0:s.streak33||0
 // Copies what lasts for the whole match into the next state.
 function carry(s,n,minute){
   n.score=s.score.slice()
@@ -91,7 +94,23 @@ function carry(s,n,minute){
   Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,
     wind:s.wind,attackSide:s.attackSide,finishAccuracy:s.finishAccuracy})
   n.keeper.skill=s.keeper.skill
+  n.streak33=run33(s)
   return n
+}
+
+// Where a completed pass leads: behind the defence alone at the keeper, on the
+// wing to a cross or a cut-back, through the middle to the edge of the box.
+function finale33(s,random){
+  const p=s.receiver,wing=Math.abs(p?.x||0)>14
+  const name=/PLECY|ULICZK/.test(s.pass33?.title||'')&&!wing?random()<.6?'breakaway':null
+    :wing?random()<.55?'cross':random()<.5?'cutback':null:null
+  if(!name)return null
+  const type=TYPES.indexOf(name),want=(p.x>0)
+  for(let k=0;k<40;k++){
+    const id=setupOf(type,Math.floor(random()*KINDS[type].count)),{options}=decode(id)
+    if(options.side!=null?!!options.side===want:Math.abs(options.x-p.x*.4)<6)return build(id,Math.floor(random()*4294967296),s.shape)
+  }
+  return null
 }
 
 // Same minute: the attack moves on after a completed pass.
@@ -106,6 +125,13 @@ export function nextInChain(s){
     setupStage(n,1,side)
   }else{
     // Final third: shoot, or find a partner who finishes.
+    n=finale33(s,random)
+    if(n){
+      n.chain={stage}
+      carry(s,n,s.minute)
+      n.feed=resultLines(s,n.score,random).concat(chainLines(s,n))
+      return n
+    }
     n=create(random()<.5?0:1,s.shape)
     n.seed=Math.floor(random()*4294967296)
     const dx=side*.45
@@ -169,6 +195,7 @@ export function advanceMatch(s){
   n.score=score
   n.attrs={...s.attrs}
   n.skill=s.skill
+  n.streak33=run33(s)
   n.fatigue=Math.min(.85,Math.max(0,s.fatigue+.025-(s.minute<=45&&n.minute>45?.12:0)))
   n.feed=lines
   return n
