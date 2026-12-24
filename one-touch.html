@@ -20,7 +20,8 @@ output{padding:5px 11px;font-size:12px;max-width:97vw;text-align:center;white-sp
 [hidden]{display:none}
 @media(max-height:520px){footer{left:auto;right:6px;transform:none;align-items:flex-end}header{left:6px;transform:none}footer section{left:auto;right:0;transform:none}button,b{padding:6px 9px}}
 @media(max-width:365px){button,b{font-size:12px;padding:9px 10px}}
-body.contact b,body.contact footer{display:none}
+/* The close-up draws the weather itself. */
+body.contact b,body.contact footer,body.contact #liveSky{display:none}
 body.contact header{left:auto;right:12px;transform:none}
 body.contact #reset{font-size:12px}
 body.feeding header,body.feeding footer{display:none}
@@ -3938,6 +3939,45 @@ const loops32={"rainLight": [{"seconds": 13.5, "mp3": "SUQzBAAAAAAAI1RTU0UAAAAPA
 
 return {LOOP_PAD,hits32,clips32,loops32}
 })();
+modules.samples34=(()=>{
+// v34: where the bytes of a sound come from. The single-file build carries every
+// take as base64 text. In the app a take is a path and the file is read when needed.
+const files=new Map()
+const isFile=take=>take.startsWith('./')
+function request34(take){
+ if(!isFile(take)||files.has(take))return
+ files.set(take,null)
+ fetch(take).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status)))
+   .then(b=>files.set(take,new Uint8Array(b)),e=>console.warn('Brak dźwięku',take,e))
+}
+// Undefined while the file is on its way. The bytes are handed over once:
+// the caller keeps the decoded sound, nothing keeps the file.
+function bytes34(take){
+ if(!isFile(take)){
+   const raw=atob(take),out=new Uint8Array(raw.length)
+   for(let i=0;i<out.length;i++)out[i]=raw.charCodeAt(i)
+   return out
+ }
+ request34(take)
+ const bytes=files.get(take)
+ if(!bytes)return
+ files.delete(take)
+ return bytes
+}
+// 16-bit samples at 24 kHz, channels interleaved.
+function pcm34(audio,take,channels=1){
+ const bytes=bytes34(take)
+ if(!bytes)return
+ const from=new Int16Array(bytes.buffer),buf=audio.createBuffer(channels,from.length/channels,24000)
+ for(let ch=0;ch<channels;ch++){
+   const to=buf.getChannelData(ch)
+   for(let j=0,i=ch;j<to.length;j++,i+=channels)to[j]=from[i]/32768
+ }
+ return buf
+}
+
+return {request34,bytes34,pcm34}
+})();
 modules.cues32=(()=>{
 // Turns the running match into sound moments. Pure data: nothing here plays audio.
 const rainy=['rain','storm','wet']
@@ -4050,6 +4090,7 @@ modules.stadiumAudio=(()=>{
 const {hits19,beds19} = modules.match19;
 const {hits32,clips32,loops32,LOOP_PAD} = modules.match32;
 const {beds32,spots32,chants32,crowd32} = modules.cues32;
+const {bytes34,pcm34} = modules.samples34;
 // The same event sounds different on wet turf, on snow and by kind of save.
 function impactKey(e,weather){
  const sky=weather?.sky,snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
@@ -4078,12 +4119,14 @@ function mixProfile(game,env){
 const attacks={roar:4.51,away:3.18,miss:2.60}
 let current,loops={},next=0,last=-1,goals,voices={},cache=new Map()
 // v32: compressed recordings are decoded on demand and wait here until ready.
-let decoded=new Map(),waiting={},turns={},spot=0,scene={},struck=-9
+let decoded=new Map(),waiting={},turns={},spot=0,scene={},struck=-9,warm
+// Stands in for the gain of the crowd until its recording is read.
+const quiet={setTargetAtTime(){},cancelScheduledValues(){}}
 function stadiumMix(a,out,env,score,game,cue,info){
  if(!game||game.venue==='training'||game.exercise!=null)return false
  if(current!==a){
    current=a;loops={};next=0;last=-1;goals=score?.slice()||[0,0];voices={};cache.clear()
-   decoded=new Map();waiting={};turns={};spot=a.currentTime+9;scene={};struck=-9
+   decoded=new Map();waiting={};turns={};spot=a.currentTime+9;scene={};struck=-9;warm=null
  }
  // Without a decoder the v31 mix plays unchanged.
  const modern=!!a.decodeAudioData
@@ -4101,13 +4144,8 @@ function stadiumMix(a,out,env,score,game,cue,info){
    const data=beds19[key]||recordings[key]
    if(!data)return
    if(!cache.has(key)){
-    const raw=atob(data[key==='crowd0'?(game.seed>>>0)%data.length:0])
-    const channels=beds19[key]?2:1
-    const buf=a.createBuffer(channels,raw.length/(2*channels),24000)
-    for(let ch=0;ch<channels;ch++){
-     const v=buf.getChannelData(ch)
-     for(let j=0,i=ch*2;j<v.length;j++,i+=2*channels)v[j]=((raw.charCodeAt(i)|(raw.charCodeAt(i+1)<<8))<<16)/2147483648
-    }
+    const buf=pcm34(a,data[key==='crowd0'?(game.seed>>>0)%data.length:0],beds19[key]?2:1)
+    if(!buf)return
     cache.set(key,buf)
    }
    return cache.get(key)
@@ -4133,20 +4171,23 @@ function stadiumMix(a,out,env,score,game,cue,info){
  function decode(key,take){
    const id=key+take,store=decoded
    if(!store.has(id)){
+     const bytes=bytes34((clips32[key]||loops32[key].map(l=>l.mp3))[take])
+     if(!bytes)return
      store.set(id,null)
-     const raw=atob((clips32[key]||loops32[key].map(l=>l.mp3))[take]),bytes=new Uint8Array(raw.length)
-     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
      a.decodeAudioData(bytes.buffer,buf=>store.set(id,buf),()=>{})?.catch?.(()=>{})
    }
    return store.get(id)
  }
- // One take of a clip. If it is still being decoded, the next frames try again.
+ const turn=key=>(turns[key]||0)%clips32[key].length
+ // One take of a clip. If it is still being read or decoded, the next frames try again.
  function say(key,volume,bus='reaction',at=t){
    if(!clips32[key]){
-     if(recordings[key])play(key,volume,false,bus)
+     if(!recordings[key])return
+     if(prepare(key))play(key,volume,false,bus)
+     else{fade(bus);waiting[bus]={key,volume,at,until:Math.max(at,t)+.9}}
      return
    }
-   const take=(turns[key]||0)%clips32[key].length,buf=decode(key,take)
+   const take=turn(key),buf=decode(key,take)
    fade(bus)
    if(!buf){waiting[bus]={key,volume,at,until:Math.max(at,t)+.9};return}
    turns[key]=take+1
@@ -4172,13 +4213,16 @@ function stadiumMix(a,out,env,score,game,cue,info){
  const bed='crowd'+tier
  if(!loops[bed]){
    loops[bed]=play(bed,0,true);next=t+1.3
-   for(const key of Object.keys(attacks))prepare(key)
    // The reactions that must answer at once are ready before the first shot.
-   if(modern)for(const cue of ['roar','away','miss','woodwork','saved'])for(const host of [true,false]){
-     const key=crowd32(cue,{tier,host})?.key
-     if(clips32[key])decode(key,0)
+   if(!warm){
+     warm=Object.keys(attacks).map(key=>()=>prepare(key))
+     if(modern)for(const cue of ['roar','away','miss','woodwork','saved'])for(const host of [true,false]){
+       const key=crowd32(cue,{tier,host})?.key
+       if(clips32[key])warm.push(()=>decode(key,0))
+     }
    }
  }
+ warm=warm.filter(ready=>!ready())
  const hold=modern&&scene.penalty
  const targets=modern?{[bed]:level*(hold?.3:1),...beds32(env,tier),hush:hold&&tier?.09+level*.3:0,heartbeat:hold?.2:0}:{[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
  // Weather that has passed and a penalty that was taken fall silent.
@@ -4190,7 +4234,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
  }
  for(const [bus,w] of Object.entries(waiting)){
    if(t>w.until)delete waiting[bus]
-   else if(decoded.get(w.key+(turns[w.key]||0)%clips32[w.key].length))say(w.key,w.volume,bus,w.at)
+   else if(clips32[w.key]?decode(w.key,turn(w.key)):prepare(w.key))say(w.key,w.volume,bus,w.at)
  }
  // Only a goal event may trigger a roar. Score snapshots also occur on
  // restore, replay and between highlights and may be older than the feed.
@@ -4212,7 +4256,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
    const answer=crowd32(cue,{...scene,...info,tier,lead:trophy?1:lead,host:(!info?.enemy)===!!game.atHome})
    if(cue==='saved'){fade('chant');fade('reaction');next=Math.max(next,t+4)}
    if(!answer)return true
-   const base=.16+level,gain=loops[bed],bus=answer.bus||'reaction',at=t+(answer.delay||0)
+   const base=.16+level,gain=loops[bed]||quiet,bus=answer.bus||'reaction',at=t+(answer.delay||0)
    if(bus==='reaction'){fade('build');fade('chant')}
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*answer.bed,at,.075)
@@ -4228,7 +4272,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
  if(cue==='saved'){
    fade('chant');fade('reaction')
    next=t+4
-   const gain=loops[bed]
+   const gain=loops[bed]||quiet
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*.46,t,.055)
    gain.setTargetAtTime(level,t+1.1,.55)
@@ -4237,7 +4281,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
  if(cue){
    fade('chant')
    const factor=cue==='roar'?1.18:cue==='away'?.22:cue==='half'?.42:.7
-   const gain=loops[bed]
+   const gain=loops[bed]||quiet
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*factor,t,.075)
    gain.setTargetAtTime(level,t+(cue==='away'?4:2),.65)
@@ -4271,6 +4315,7 @@ const {sceneLight,turf,precipitation} = modules.weather;
 const {bank} = modules.sounds;
 const {approved} = modules.approved;
 const {stadiumMix,recordings,impacts,impactKey} = modules.stadiumAudio;
+const {pcm34,request34} = modules.samples34;
 const {POST,BAR,rearPoint,roofPoint} = modules.physics;
 const {pose} = modules.keeper;
 const {ARENA} = modules.duel;
@@ -5199,6 +5244,8 @@ if(typeof window!=='undefined'){
   if(window.otCareer?.muted)return
   try{
     if(!audio){
+      // The player's own music keeps playing and the silent switch is respected.
+      if(navigator.audioSession)navigator.audioSession.type='ambient'
       audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"})
       master=audio.createDynamicsCompressor()
       master.threshold.value=-12
@@ -5212,6 +5259,8 @@ if(typeof window!=='undefined'){
  window.addEventListener('pointerup',wake)
  // A career match opens from a tap in the hub, so the teams may walk out with sound.
  if(window.otCareer)wake()
+ // Contacts with the ball cannot wait for a file.
+ if(!window.otCareer?.muted)for(const take of [...Object.values(impacts),bank.post,bank.bar].flat())request34(take)
 }
 const levels={ground:.32,soft:.43,longPass:.56,trap:.31,dribble:.22,tackle:.48,slide:.46,net:.58,netLow:.52,netWet:.58,sideNet:.38,roofNet:.49,
  post:.66,bar:.7,header:.5,block:.56,catch:.53,tip:.42,punch:.62,footSave:.6,groundWet:.33,puddle:.42,groundSnow:.3,
@@ -5221,9 +5270,10 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
   const a=audio,samples=impacts[kind]||recordings[kind]||approved[kind]||bank[kind]
   if(!samples||a?.state!=='running'||a.currentTime-(lastHit[kind]??-1)<.085)return
   lastHit[kind]=a.currentTime
-  const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length
+  const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length,sound=pcm(kind+i,samples[i])
+  if(!sound)return
   const src=a.createBufferSource(),gain=a.createGain()
-  src.buffer=pcm(kind+i,samples[i])
+  src.buffer=sound
   src.playbackRate.value=steady?1:(.97+.052*p+(Math.random()-.5)*.045)*(.81+.19*damp)
   gain.gain.value=(levels[kind]||.68)*(steady?1:.42+.58*p)*damp
   if(damp<1){
@@ -5242,7 +5292,9 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
   // The soft chime of the first goal frame keeps ringing under the new aluminium.
   if((kind==='post'||kind==='bar')&&bank[kind]){
     const chime=a.createBufferSource(),tone=a.createBiquadFilter(),low=a.createGain(),n=i%bank[kind].length
-    chime.buffer=pcm('chime'+kind+n,bank[kind][n])
+    const ring=pcm('chime'+kind+n,bank[kind][n])
+    if(!ring)return
+    chime.buffer=ring
     tone.type='lowpass';tone.frequency.value=3200;tone.Q.value=.55
     low.gain.value=.3*(.42+.58*p)
     chime.connect(tone).connect(low).connect(out)
@@ -5251,8 +5303,8 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
 }
 function pcm(key,data){
   if(!buffers.has(key)){
-    const raw=atob(data),buf=audio.createBuffer(1,raw.length/2,24000),to=buf.getChannelData(0)
-    for(let j=0;j<to.length;j++)to[j]=((raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8))<<16)/2147483648
+    const buf=pcm34(audio,data)
+    if(!buf)return
     buffers.set(key,buf)
   }
   return buffers.get(key)

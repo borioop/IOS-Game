@@ -22,6 +22,7 @@ private struct GameView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.userContentController.add(context.coordinator, name: "impact")
+        config.setURLSchemeHandler(GameFiles(), forURLScheme: GameFiles.scheme)
         config.websiteDataStore = .default()
         config.mediaTypesRequiringUserActionForPlayback = []
         config.userContentController.addUserScript(WKUserScript(
@@ -48,13 +49,47 @@ private struct GameView: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
 
+// Serves the folder Web from the app bundle. Pages opened as plain files may
+// not read their neighbours, and the sounds are read one by one when needed.
+@MainActor
+private final class GameFiles: NSObject, WKURLSchemeHandler {
+    static let scheme = "onetouch"
+    static let home = URL(string: "onetouch://game/index.html")!
+
+    private let root = Bundle.main.bundleURL.appendingPathComponent("Web", isDirectory: true).standardizedFileURL
+    private let types = [
+        "html": "text/html; charset=utf-8", "webp": "image/webp", "woff2": "font/woff2",
+        "mp3": "audio/mpeg", "pcm": "application/octet-stream"
+    ]
+
+    func webView(_ webView: WKWebView, start task: any WKURLSchemeTask) {
+        guard let url = task.request.url,
+              case let file = root.appendingPathComponent(url.path).standardizedFileURL,
+              file.path.hasPrefix(root.path + "/"),
+              let type = types[file.pathExtension],
+              let data = try? Data(contentsOf: file, options: .mappedIfSafe),
+              let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
+                  "Content-Type": type, "Content-Length": String(data.count)
+              ]) else {
+            task.didFailWithError(URLError(.fileDoesNotExist))
+            return
+        }
+        task.didReceive(response)
+        task.didReceive(data)
+        task.didFinish()
+    }
+
+    // Every answer is complete before this method can be called.
+    func webView(_ webView: WKWebView, stop task: any WKURLSchemeTask) {}
+}
+
 @MainActor
 private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var lastImpact: TimeInterval = 0
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        guard message.name == "impact", isEntry(message.webView?.url),
+        guard message.name == "impact", isGame(message.webView?.url),
               let kind = message.body as? String,
               !UIAccessibility.isReduceMotionEnabled else { return }
         let now = ProcessInfo.processInfo.systemUptime
@@ -70,31 +105,38 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         UIImpactFeedbackGenerator(style: style).impactOccurred()
     }
 
-    let entry = Bundle.main.url(forResource: "career", withExtension: "html")
-
     func open(_ webView: WKWebView) {
-        guard let entry else {
-            webView.loadHTMLString("<h2>Brak career.html w pakiecie aplikacji.</h2>", baseURL: nil)
-            return
-        }
-        webView.loadFileURL(entry, allowingReadAccessTo: entry)
+        webView.load(URLRequest(url: GameFiles.home))
     }
+
+    #if DEBUG
+    // xcrun simctl launch --console … with SIMCTL_CHILD_GAME_CHECK="script" runs
+    // the script in the page and prints what it returns.
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        guard let check = ProcessInfo.processInfo.environment["GAME_CHECK"] else { return }
+        webView.callAsyncJavaScript(check, in: nil, in: .page) { result in
+            switch result {
+            case .success(let value): print("GAME_CHECK \(value)")
+            case .failure(let error): print("GAME_CHECK failed: \(error)")
+            }
+        }
+    }
+    #endif
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         open(webView)
     }
 
-    private func isEntry(_ url: URL?) -> Bool {
-        guard let entry, let url, url.isFileURL else { return false }
-        return url.resolvingSymlinksInPath().path == entry.resolvingSymlinksInPath().path
+    private func isGame(_ url: URL?) -> Bool {
+        url?.scheme == GameFiles.scheme && url?.host == GameFiles.home.host
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         let url = navigationAction.request.url
-        let child = navigationAction.targetFrame?.isMainFrame == false
-        let embedded = ["about:srcdoc", "about:blank"].contains(url?.absoluteString ?? "")
-        decisionHandler(isEntry(url) || (embedded && (child || entry == nil)) ? .allow : .cancel)
+        // Between matches the frame of the match is empty.
+        let empty = navigationAction.targetFrame?.isMainFrame == false && url?.absoluteString == "about:blank"
+        decisionHandler(isGame(url) || empty ? .allow : .cancel)
     }
 
     // Keep the checkpoint API synchronous. The embedded match reuses the
@@ -123,7 +165,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
                  defaultText: String?, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping (String?) -> Void) {
         guard prompt == "szatnia.storage.v1", frame.isMainFrame,
-              isEntry(webView.url),
+              isGame(webView.url),
               let payload = defaultText?.data(using: .utf8) else {
             completionHandler(nil)
             return
@@ -147,41 +189,33 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
     }
 
     private nonisolated static let storageLock = NSLock()
+    // One file per key: a checkpoint of the match does not rewrite three careers.
+    // The game keeps its own copy of every career under the key with ".bak".
     private nonisolated static func transfer(_ input: [String]) throws -> String? {
         storageLock.lock()
         defer { storageLock.unlock() }
+        let key = input[1]
+        guard key.range(of: "^[A-Za-z0-9][A-Za-z0-9._-]*$", options: .regularExpression) != nil else {
+            throw CocoaError(.fileWriteInvalidFileName)
+        }
         let directory = try FileManager.default.url(
             for: .applicationSupportDirectory, in: .userDomainMask,
             appropriateFor: nil, create: true
-        )
-        let file = directory.appendingPathComponent("szatnia-v1.json")
-        let backup = directory.appendingPathComponent("szatnia-backup.json")
-        var values: [String: String]
-        do {
-            values = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: file))
-        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
-            values = FileManager.default.fileExists(atPath: backup.path)
-                ? try JSONDecoder().decode([String: String].self, from: Data(contentsOf: backup)) : [:]
-        } catch is DecodingError {
-            values = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: backup))
-            try JSONEncoder().encode(values).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-        }
-        let key = input[1]
+        ).appendingPathComponent("saves", isDirectory: true)
+        let file = directory.appendingPathComponent(key)
         switch input[0] {
         case "read":
-            return values[key]
+            do { return try String(contentsOf: file, encoding: .utf8) }
+            catch let error as CocoaError where error.code == .fileReadNoSuchFile { return nil }
         case "write" where input.count == 3:
-            values[key] = input[2]
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try Data(input[2].utf8).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         case "remove":
-            values.removeValue(forKey: key)
+            do { try FileManager.default.removeItem(at: file) }
+            catch let error as CocoaError where error.code == .fileNoSuchFile {}
         default:
             throw CocoaError(.fileWriteInvalidFileName)
         }
-        let options: Data.WritingOptions = [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
-        if FileManager.default.fileExists(atPath: file.path) {
-            try Data(contentsOf: file).write(to: backup, options: options)
-        }
-        try JSONEncoder().encode(values).write(to: file, options: options)
         return nil
     }
 }

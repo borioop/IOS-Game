@@ -92,7 +92,7 @@
 		AC0000000000000000000015 = {isa = PBXBuildFile; fileRef = AC0000000000000000000014; };
 		AC000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SzatniaApp.swift; sourceTree = "<group>"; };
 		AC000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AC000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = text.html; name = career.html; path = ../career.html; sourceTree = SOURCE_ROOT; };
+		AC000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 		AC000000000000000000000E = {isa = PBXBuildFile; fileRef = AC000000000000000000000B; };
 		AC00000000000000000000AA = {isa = PBXBuildFile; fileRef = AC00000000000000000000AB; };
         AC00000000000000000000AB = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -139,7 +139,7 @@
 				PRODUCT_NAME = Szatnia;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -157,7 +157,7 @@
 				PRODUCT_NAME = Szatnia;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

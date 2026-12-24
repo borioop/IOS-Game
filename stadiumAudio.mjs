@@ -1,6 +1,7 @@
 import {hits19,beds19} from './match19.mjs'
 import {hits32,clips32,loops32,LOOP_PAD} from './match32.mjs'
 import {beds32,spots32,chants32,crowd32} from './cues32.mjs'
+import {bytes34,pcm34} from './samples34.mjs'
 // The same event sounds different on wet turf, on snow and by kind of save.
 export function impactKey(e,weather){
  const sky=weather?.sky,snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
@@ -29,12 +30,14 @@ export function mixProfile(game,env){
 const attacks={roar:4.51,away:3.18,miss:2.60}
 let current,loops={},next=0,last=-1,goals,voices={},cache=new Map()
 // v32: compressed recordings are decoded on demand and wait here until ready.
-let decoded=new Map(),waiting={},turns={},spot=0,scene={},struck=-9
+let decoded=new Map(),waiting={},turns={},spot=0,scene={},struck=-9,warm
+// Stands in for the gain of the crowd until its recording is read.
+const quiet={setTargetAtTime(){},cancelScheduledValues(){}}
 export function stadiumMix(a,out,env,score,game,cue,info){
  if(!game||game.venue==='training'||game.exercise!=null)return false
  if(current!==a){
    current=a;loops={};next=0;last=-1;goals=score?.slice()||[0,0];voices={};cache.clear()
-   decoded=new Map();waiting={};turns={};spot=a.currentTime+9;scene={};struck=-9
+   decoded=new Map();waiting={};turns={};spot=a.currentTime+9;scene={};struck=-9;warm=null
  }
  // Without a decoder the v31 mix plays unchanged.
  const modern=!!a.decodeAudioData
@@ -52,13 +55,8 @@ export function stadiumMix(a,out,env,score,game,cue,info){
    const data=beds19[key]||recordings[key]
    if(!data)return
    if(!cache.has(key)){
-    const raw=atob(data[key==='crowd0'?(game.seed>>>0)%data.length:0])
-    const channels=beds19[key]?2:1
-    const buf=a.createBuffer(channels,raw.length/(2*channels),24000)
-    for(let ch=0;ch<channels;ch++){
-     const v=buf.getChannelData(ch)
-     for(let j=0,i=ch*2;j<v.length;j++,i+=2*channels)v[j]=((raw.charCodeAt(i)|(raw.charCodeAt(i+1)<<8))<<16)/2147483648
-    }
+    const buf=pcm34(a,data[key==='crowd0'?(game.seed>>>0)%data.length:0],beds19[key]?2:1)
+    if(!buf)return
     cache.set(key,buf)
    }
    return cache.get(key)
@@ -84,20 +82,23 @@ export function stadiumMix(a,out,env,score,game,cue,info){
  function decode(key,take){
    const id=key+take,store=decoded
    if(!store.has(id)){
+     const bytes=bytes34((clips32[key]||loops32[key].map(l=>l.mp3))[take])
+     if(!bytes)return
      store.set(id,null)
-     const raw=atob((clips32[key]||loops32[key].map(l=>l.mp3))[take]),bytes=new Uint8Array(raw.length)
-     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
      a.decodeAudioData(bytes.buffer,buf=>store.set(id,buf),()=>{})?.catch?.(()=>{})
    }
    return store.get(id)
  }
- // One take of a clip. If it is still being decoded, the next frames try again.
+ const turn=key=>(turns[key]||0)%clips32[key].length
+ // One take of a clip. If it is still being read or decoded, the next frames try again.
  function say(key,volume,bus='reaction',at=t){
    if(!clips32[key]){
-     if(recordings[key])play(key,volume,false,bus)
+     if(!recordings[key])return
+     if(prepare(key))play(key,volume,false,bus)
+     else{fade(bus);waiting[bus]={key,volume,at,until:Math.max(at,t)+.9}}
      return
    }
-   const take=(turns[key]||0)%clips32[key].length,buf=decode(key,take)
+   const take=turn(key),buf=decode(key,take)
    fade(bus)
    if(!buf){waiting[bus]={key,volume,at,until:Math.max(at,t)+.9};return}
    turns[key]=take+1
@@ -123,13 +124,16 @@ export function stadiumMix(a,out,env,score,game,cue,info){
  const bed='crowd'+tier
  if(!loops[bed]){
    loops[bed]=play(bed,0,true);next=t+1.3
-   for(const key of Object.keys(attacks))prepare(key)
    // The reactions that must answer at once are ready before the first shot.
-   if(modern)for(const cue of ['roar','away','miss','woodwork','saved'])for(const host of [true,false]){
-     const key=crowd32(cue,{tier,host})?.key
-     if(clips32[key])decode(key,0)
+   if(!warm){
+     warm=Object.keys(attacks).map(key=>()=>prepare(key))
+     if(modern)for(const cue of ['roar','away','miss','woodwork','saved'])for(const host of [true,false]){
+       const key=crowd32(cue,{tier,host})?.key
+       if(clips32[key])warm.push(()=>decode(key,0))
+     }
    }
  }
+ warm=warm.filter(ready=>!ready())
  const hold=modern&&scene.penalty
  const targets=modern?{[bed]:level*(hold?.3:1),...beds32(env,tier),hush:hold&&tier?.09+level*.3:0,heartbeat:hold?.2:0}:{[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
  // Weather that has passed and a penalty that was taken fall silent.
@@ -141,7 +145,7 @@ export function stadiumMix(a,out,env,score,game,cue,info){
  }
  for(const [bus,w] of Object.entries(waiting)){
    if(t>w.until)delete waiting[bus]
-   else if(decoded.get(w.key+(turns[w.key]||0)%clips32[w.key].length))say(w.key,w.volume,bus,w.at)
+   else if(clips32[w.key]?decode(w.key,turn(w.key)):prepare(w.key))say(w.key,w.volume,bus,w.at)
  }
  // Only a goal event may trigger a roar. Score snapshots also occur on
  // restore, replay and between highlights and may be older than the feed.
@@ -163,7 +167,7 @@ export function stadiumMix(a,out,env,score,game,cue,info){
    const answer=crowd32(cue,{...scene,...info,tier,lead:trophy?1:lead,host:(!info?.enemy)===!!game.atHome})
    if(cue==='saved'){fade('chant');fade('reaction');next=Math.max(next,t+4)}
    if(!answer)return true
-   const base=.16+level,gain=loops[bed],bus=answer.bus||'reaction',at=t+(answer.delay||0)
+   const base=.16+level,gain=loops[bed]||quiet,bus=answer.bus||'reaction',at=t+(answer.delay||0)
    if(bus==='reaction'){fade('build');fade('chant')}
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*answer.bed,at,.075)
@@ -179,7 +183,7 @@ export function stadiumMix(a,out,env,score,game,cue,info){
  if(cue==='saved'){
    fade('chant');fade('reaction')
    next=t+4
-   const gain=loops[bed]
+   const gain=loops[bed]||quiet
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*.46,t,.055)
    gain.setTargetAtTime(level,t+1.1,.55)
@@ -188,7 +192,7 @@ export function stadiumMix(a,out,env,score,game,cue,info){
  if(cue){
    fade('chant')
    const factor=cue==='roar'?1.18:cue==='away'?.22:cue==='half'?.42:.7
-   const gain=loops[bed]
+   const gain=loops[bed]||quiet
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(level*factor,t,.075)
    gain.setTargetAtTime(level,t+(cue==='away'?4:2),.65)

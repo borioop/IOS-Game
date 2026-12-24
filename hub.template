@@ -283,9 +283,9 @@ body:has(.sheet[open]){overflow:hidden}.pause{padding:9px 14px;background:#57243
 .bar14{height:7px;transform:skew(-22deg);background:#304367;margin:0 0 4px}
 .bar14 i{display:block;background:var(--lime);height:100%}.bar14~.bar14 i{background:#ff7549}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.bank0{background-image:url(data:image/png;base64,ASSET(report.png))}
-.bank1{background-image:url(data:image/png;base64,ASSET(football.png))}
-.bank2{background-image:url(data:image/png;base64,ASSET(private.png))}
+.bank0{background-image:url(data:image/webp;base64,ASSET(report.webp))}
+.bank1{background-image:url(data:image/webp;base64,ASSET(football.webp))}
+.bank2{background-image:url(data:image/webp;base64,ASSET(private.webp))}
 .pano{background:#091729;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:94px;padding:14px 16px;margin:12px 0;border-radius:10px;box-shadow:inset 0 0 0 1px #aaccff30}
 .pano .strip{display:block;position:absolute;right:0;height:100%;top:0;z-index:-2;background-repeat:no-repeat;transform:translateX(5%);pointer-events:none}
 .pano:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#020b1cf7,#03122bb5 41%,transparent 93%),linear-gradient(0deg,#020d22a6,transparent 65%)}
@@ -378,12 +378,12 @@ main>section{min-width:0;width:100%}
 .rail .product{flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
 .rail .product:last-child{margin-right:14%}.rail .offerPic{flex:1}
 
-.bank4{background-image:url(data:image/png;base64,ASSET(threads16.png))}
+.bank4{background-image:url(data:image/webp;base64,ASSET(threads16.webp))}
 .pano.major .bank3{transform:translateX(4%)}
 .skill0{--cell:0.4% 40%}.skill1{--cell:0.4% 20%}.skill2{--cell:99.6% 40%}.skill3{--cell:0.4% 60%}.skill4{--cell:99.6% 20%}.skill5{--cell:99.6% 60%}
 .transfer{--cell:0.4% .45%}.dateArt{--cell:.4% 80%}.trip{--cell:99.6% 80%}
 main .friendly:is(.station,.transfer,.dateArt,.trip):before{inset:0;transform:none;width:auto;height:100%;aspect-ratio:auto;background-position:var(--cell);background-size:202% 614%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 2%,#0007 45%,black 97%)}
-.bank3,main .friendly:is(.station,.transfer,.dateArt,.trip):before{background-image:url(data:image/png;base64,ASSET(career16.png))}
+.bank3,main .friendly:is(.station,.transfer,.dateArt,.trip):before{background-image:url(data:image/webp;base64,ASSET(career16.webp))}
 .personal{padding:10px 12px 14px;border:1px solid #264466;border-radius:12px;background:#0d2142}
 .personal .stat{margin:5px 0;padding:16px 18% 16px 14px;min-height:120px}
 .personal .guide{margin:8px 0 0}

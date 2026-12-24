@@ -2,6 +2,7 @@ import {sceneLight,turf,precipitation} from './weather.mjs'
 import {bank} from './sounds.mjs'
 import {approved} from './approved.mjs'
 import {stadiumMix,recordings,impacts,impactKey} from './stadiumAudio.mjs'
+import {pcm34,request34} from './samples34.mjs'
 import {POST,BAR,rearPoint,roofPoint} from './physics.mjs'
 import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
@@ -930,6 +931,8 @@ if(typeof window!=='undefined'){
   if(window.otCareer?.muted)return
   try{
     if(!audio){
+      // The player's own music keeps playing and the silent switch is respected.
+      if(navigator.audioSession)navigator.audioSession.type='ambient'
       audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"})
       master=audio.createDynamicsCompressor()
       master.threshold.value=-12
@@ -943,6 +946,8 @@ if(typeof window!=='undefined'){
  window.addEventListener('pointerup',wake)
  // A career match opens from a tap in the hub, so the teams may walk out with sound.
  if(window.otCareer)wake()
+ // Contacts with the ball cannot wait for a file.
+ if(!window.otCareer?.muted)for(const take of [...Object.values(impacts),bank.post,bank.bar].flat())request34(take)
 }
 const levels={ground:.32,soft:.43,longPass:.56,trap:.31,dribble:.22,tackle:.48,slide:.46,net:.58,netLow:.52,netWet:.58,sideNet:.38,roofNet:.49,
  post:.66,bar:.7,header:.5,block:.56,catch:.53,tip:.42,punch:.62,footSave:.6,groundWet:.33,puddle:.42,groundSnow:.3,
@@ -952,9 +957,10 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
   const a=audio,samples=impacts[kind]||recordings[kind]||approved[kind]||bank[kind]
   if(!samples||a?.state!=='running'||a.currentTime-(lastHit[kind]??-1)<.085)return
   lastHit[kind]=a.currentTime
-  const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length
+  const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length,sound=pcm(kind+i,samples[i])
+  if(!sound)return
   const src=a.createBufferSource(),gain=a.createGain()
-  src.buffer=pcm(kind+i,samples[i])
+  src.buffer=sound
   src.playbackRate.value=steady?1:(.97+.052*p+(Math.random()-.5)*.045)*(.81+.19*damp)
   gain.gain.value=(levels[kind]||.68)*(steady?1:.42+.58*p)*damp
   if(damp<1){
@@ -973,7 +979,9 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
   // The soft chime of the first goal frame keeps ringing under the new aluminium.
   if((kind==='post'||kind==='bar')&&bank[kind]){
     const chime=a.createBufferSource(),tone=a.createBiquadFilter(),low=a.createGain(),n=i%bank[kind].length
-    chime.buffer=pcm('chime'+kind+n,bank[kind][n])
+    const ring=pcm('chime'+kind+n,bank[kind][n])
+    if(!ring)return
+    chime.buffer=ring
     tone.type='lowpass';tone.frequency.value=3200;tone.Q.value=.55
     low.gain.value=.3*(.42+.58*p)
     chime.connect(tone).connect(low).connect(out)
@@ -982,8 +990,8 @@ function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
 }
 function pcm(key,data){
   if(!buffers.has(key)){
-    const raw=atob(data),buf=audio.createBuffer(1,raw.length/2,24000),to=buf.getChannelData(0)
-    for(let j=0;j<to.length;j++)to[j]=((raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8))<<16)/2147483648
+    const buf=pcm34(audio,data)
+    if(!buf)return
     buffers.set(key,buf)
   }
   return buffers.get(key)

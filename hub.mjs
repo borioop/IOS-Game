@@ -943,8 +943,13 @@ function play(){
   launch(setup(c))
 }
 function launch(options){
-  const config=JSON.stringify({...options,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}).replaceAll('<','\\u003c')
-  arena.srcdoc=engine.replace('<body>',()=>'<body><script>window.otCareer='+config+'<\/script>')
+  const config={...options,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
+  // The app keeps the match in its own file, the single-file build carries it as text.
+  if(engine)arena.srcdoc=engine.replace('<body>',()=>'<body><script>window.otCareer='+JSON.stringify(config).replaceAll('<','\\u003c')+'<\/script>')
+  else{
+    window.otMatch34=JSON.parse(JSON.stringify(config))
+    arena.src='match.html'
+  }
   root.querySelector('nav')?.remove()
   root.hidden=true
   arena.hidden=false
@@ -973,6 +978,7 @@ addEventListener('message',e=>{
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   arena.hidden=true
   arena.removeAttribute('srcdoc')
+  if(!engine)arena.src='about:blank'
   root.hidden=false
   page=training&&c.stage==='hub'?'train':'home';draw()
 })

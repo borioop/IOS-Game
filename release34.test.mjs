@@ -1,0 +1,87 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,readFileSync,readdirSync,existsSync,rmSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {hits19,beds19} from './match19.mjs'
+import {newSounds} from './match20.mjs'
+import {hits32,clips32,loops32} from './match32.mjs'
+import {bank} from './sounds.mjs'
+import {approved} from './approved.mjs'
+import {bytes34,pcm34} from './samples34.mjs'
+import {stadiumMix} from './stadiumAudio.mjs'
+
+const dir=mkdtempSync(join(tmpdir(),'ot34-'))
+execFileSync(process.execPath,[new URL('build-app.mjs',import.meta.url).pathname,dir])
+test.after(()=>rmSync(dir,{recursive:true}))
+const text=f=>readFileSync(join(dir,f),'utf8')
+
+test('the app build ships every sound of the game, sample for sample',()=>{
+ const all=[['match19',{...hits19,...beds19}],['match20',newSounds],['match32',{...hits32,...clips32,...loops32}],['sounds',bank],['approved',approved]]
+ let n=0
+ for(const [name,sounds] of all)for(const [key,takes] of Object.entries(sounds))for(const [i,take] of takes.entries()){
+  const mp3=take.mp3||key in clips32&&name==='match32'
+  const file='sounds/'+name+'-'+key+'-'+i+(mp3?'.mp3':'.pcm')
+  assert.ok(readFileSync(join(dir,file)).equals(Buffer.from(take.mp3||take,'base64')),file)
+  assert.ok(text('match.html').includes('"./'+file+'"'),file)
+  n++
+ }
+ assert.equal(readdirSync(join(dir,'sounds')).length,n)
+})
+test('the pages of the app are light and every image they name is there',()=>{
+ for(const f of ['index.html','match.html']){
+  const html=text(f)
+  assert.ok(html.length<1.5e6,f+' '+html.length)
+  assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
+  for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
+ }
+ assert.ok(text('match.html').includes('window.otCareer=parent.otMatch34'))
+})
+test('the committed app folder matches the sources',()=>{
+ const web=new URL('ios/Web/',import.meta.url).pathname
+ for(const d of ['.','assets','sounds']){
+  assert.deepEqual(readdirSync(join(web,d)).sort(),readdirSync(join(dir,d)).sort())
+  for(const f of readdirSync(join(dir,d)))if(/\./.test(f))assert.ok(readFileSync(join(web,d,f)).equals(readFileSync(join(dir,d,f))),'node build-app.mjs · '+f)
+ }
+})
+
+// A browser that reads files a moment later, as the app does.
+function app(){
+ const log=[],waits=[],real=globalThis.fetch
+ globalThis.fetch=take=>new Promise(done=>waits.push(()=>done({ok:true,arrayBuffer:async()=>{const b=readFileSync(join(dir,take));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}})))
+ const audio={currentTime:0,createGain:()=>({gain:{setTargetAtTime(){},cancelScheduledValues(){}},connect(){}}),
+  createBuffer:(n,size,rate)=>{const data=Array.from({length:n},()=>new Float32Array(size));return {duration:size/rate,getChannelData:i=>data[i]}},
+  createBufferSource:()=>({connect(){},stop(){this.stopped=true},start(){log.push(this)}})}
+ return {audio,log,done(){globalThis.fetch=real},async load(){while(waits.length){waits.splice(0).forEach(f=>f());await new Promise(r=>setTimeout(r,20))}}}
+}
+test('a sound from a file: nothing until it is read, then the same samples, once',async()=>{
+ const a=app()
+ try{
+  const take='./sounds/match19-kick-0.pcm'
+  assert.equal(pcm34(a.audio,take),undefined)
+  await a.load()
+  const from=pcm34(a.audio,take).getChannelData(0),embedded=pcm34(a.audio,hits19.kick[0]).getChannelData(0)
+  assert.deepEqual(from,embedded)
+  assert.equal(bytes34(take),undefined) // read again only on demand
+  await a.load()
+ }finally{a.done()}
+})
+test('the stadium keeps quiet while its recording is read and then answers the goal',async()=>{
+ const a=app(),read=p=>'./sounds/'+p
+ // The app build of the same module, with paths in place of samples.
+ const swap=(o,name)=>{for(const k in o)o[k]=o[k].map((v,i)=>read(name+'-'+k+'-'+i+'.pcm'))}
+ const kept=[{...beds19},{...newSounds}]
+ swap(beds19,'match19');swap(newSounds,'match20')
+ const play=(t,score,cue)=>{a.audio.currentTime=t;stadiumMix(a.audio,{}, {sky:'sun',wind:0},score,{venue:'town',seed:0,atHome:true,theme:''},cue)}
+ try{
+  play(0,[0,0],'sync');play(.02,[0,0],'half')
+  assert.equal(a.log.length,0)
+  await a.load()
+  play(.05,[0,0],'sync')
+  assert.equal(a.log.length,1);assert.equal(a.log[0].buffer.getChannelData(0).length,1776*240)
+  play(3,[1,0],'crossed')
+  assert.equal(a.log.length,2)
+  assert.equal(a.log[1].buffer.getChannelData(0)[2000],Buffer.from(kept[1].roar[0],'base64').readInt16LE(4000)/32768)
+ }finally{Object.assign(beds19,kept[0]);Object.assign(newSounds,kept[1]);a.done()}
+})
