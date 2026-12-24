@@ -25,10 +25,32 @@ function gradient(c, y, h, ...colors) {
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
   return g
 }
-function stand(w,h,edge,venue,academy) {
-  if(cached?.key === [w,h,edge,venue,academy].join()) return cached
+// v39: cards in the colours of the hosts, then flares with coloured smoke.
+function drawTifo39(c,w,from,to,[base,trim],random){
+  for(let y=from;y<to;y+=5)for(let x=w*.16+random()*3;x<w*.84;x+=5){
+    if(random()<.07)continue
+    c.fillStyle=Math.floor((x+y*1.3)/38)%2?base:trim
+    c.globalAlpha=.8+random()*.2
+    c.fillRect(x,y,4.4,4.2)
+  }
+  c.globalAlpha=1
+  for(const at of [.07,.2,.8,.93]){
+    const x=w*(at+random()*.03),y=to-3,r=Math.max(26,(to-from)*.9)
+    for(let i=0;i<5;i++){
+      const sx=x+(random()-.4)*r*.8,sy=y-i*r*.24,size=r*(.34+i*.1)
+      const smoke=c.createRadialGradient(sx,sy,1,sx,sy,size)
+      smoke.addColorStop(0,(i%2?trim:base)+'70');smoke.addColorStop(1,base+'00')
+      c.fillStyle=smoke;c.fillRect(sx-size,sy-size,size*2,size*2)
+    }
+    const fire=c.createRadialGradient(x,y,0,x,y,r*.42)
+    fire.addColorStop(0,'#fff3d0');fire.addColorStop(.18,'#ff8a3cd0');fire.addColorStop(1,'#ff4a1c00')
+    c.fillStyle=fire;c.fillRect(x-r,y-r,r*2,r*2)
+  }
+}
+function stand(w,h,edge,venue,academy,tifo) {
+  if(cached?.key === [w,h,edge,venue,academy,tifo].join()) return cached
   const layer = document.createElement('canvas')
-  layer.key = [w,h,edge,venue,academy].join()
+  layer.key = [w,h,edge,venue,academy,tifo].join()
   layer.width = w*2
   layer.height = h*2
   const c = layer.getContext('2d')
@@ -58,6 +80,7 @@ function stand(w,h,edge,venue,academy) {
   }
   c.fillStyle=gradient(c,0,edge,'#040f20','#04152999','#031b2c33')
   c.fillRect(0,0,w,edge)
+  if(tifo&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
   c.fillStyle='#061828'
   c.fillRect(0,edge-board,w,board)
   c.textAlign='center'
@@ -104,6 +127,7 @@ function stand(w,h,edge,venue,academy) {
         c.fillStyle=['#282f49','#fe833d','#e3e5e5','#2a69a6'][Math.floor(random()*4)]
         c.fillRect(x,y,4,9);c.fillStyle='#f6b785';c.fillRect(x+.6,y-3,3,3)
       }
+      if(tifo)drawTifo39(c,w,village?rail-3:rail-22,rail+9,tifo,random)
     }
     c.fillStyle='#0c2436'
     for(let x=1;x<w;x+=30)c.fillRect(x,rail-12,2,edge-rail+10)
@@ -613,7 +637,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.translate(-w/2,-top)
   }
   const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA')
+  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
   // Continue the horizon beyond the transformed layer, including camera shake.
   c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
   c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)

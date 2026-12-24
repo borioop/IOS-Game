@@ -119,6 +119,14 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 #feed li.event28 span{color:#dbff41}
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
+/* 39: the picture of your celebration after the replay. */
+#joy{position:fixed;z-index:8;left:0;right:0;top:50%;height:clamp(180px,43vw,330px);margin-top:calc(clamp(180px,43vw,330px)/-2);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%),var(--art) 60% 22%/cover #071630;border-block:4px solid #dbff41;animation:joy .42s cubic-bezier(.2,.9,.25,1.12)}
+#joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
+#joy small{font:20px/1 B,system-ui;text-transform:uppercase;color:#dbff41}#joy.big small{color:#ffc24a}
+#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}
+#joy span{font:600 15px/1.2 system-ui;color:#dcebff}
+@keyframes joy{from{transform:translateX(-100%) skewX(8deg)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#joy{animation:none}}
 
 /* Match centre: scoreboard on top, commentary fills the space below it and
    the buttons keep their own place. Only the list scrolls. */
@@ -183,6 +191,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
 <section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><div id="line31"><span></span></div><div id="conditions" hidden><span id="forecast"></span><button id="pace"></button></div><ol></ol><div id="act31"><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></div></section>
+<div id="joy" role="status" hidden><small></small><strong></strong><span></span></div>
 <section id="picker" hidden><h2>Wybierz akcję</h2><p>Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.</p>
 <div><button data-scene="shot">Strzał</button><button data-scene="header">Główka</button>
 <button data-scene="volley">Wolej</button><button data-scene="free">Rzut wolny</button>

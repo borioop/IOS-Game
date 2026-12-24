@@ -4,6 +4,9 @@ import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
 import {privateRound} from './life.mjs'
 import {roundVoice38} from './voice38.mjs'
+import {stake38} from './stakes38.mjs'
+import {roundJoy39} from './joy39.mjs'
+import {roundStage39} from './stage39.mjs'
 import {roundRoom38} from './room38.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
@@ -170,6 +173,14 @@ export function setup(c){
     config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1
     const draw=((c.previewSeed??c.seed??0)%997)/997
     config.attendance=Math.round((config.capacity||0)*Math.min(1,.31+(home.level+away.level)*.003+draw*.18+(national?.13:0)))
+    // With something at stake the ground is full and the hosts bring their colours.
+    const stake=stake38(c,game)
+    if(stake){
+      const host=game.home?home:away
+      config.stake39={title:stake.title,text:stake.text}
+      config.tifo39=[host.color,host.accent]
+      config.attendance=Math.round((config.capacity||0)*(.95+draw*.05))
+    }
     config.healthEnabled=true
     config.physio=!!c.shop?.staff.physio
     config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
@@ -214,7 +225,7 @@ export function settle(c,r){
   const before={cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world?.trust}
   const [a,b]=r.score
   const game=upcoming(c)
-  const style=activeStyle30(c)
+  const style=activeStyle30(c),stake=game&&stake38(c,game)
   const captainBonus=game&&duties(c).captain?1:0
   const extra=game&&!game.national?premiums(c,r):0
   c.rewardBase=(game?.national?3:c.salary)+r.goals*c.bonus+(game&&!game.national?((c.world.terms?.assist||0)*r.assists+(a>b?c.world.terms?.win||0:0)):0)
@@ -293,6 +304,8 @@ export function settle(c,r){
     round37(c,r,before)
     roundRoom38(c,r)
     roundVoice38(c,r)
+    roundJoy39(c,r,game)
+    roundStage39(c,r,stake,before)
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])

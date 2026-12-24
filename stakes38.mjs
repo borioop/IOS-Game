@@ -21,13 +21,13 @@ const meet=(list,a,b)=>a!==b&&list.some(g=>g.includes(a)&&g.includes(b))
 export const derby38=(a,b)=>meet(derbies,a,b)||meet(classics,a,b)
 const kinds={
  final:['Finał','Jeden mecz i jeden puchar','final'],
- baraz:['Baraż','Ten mecz decyduje, w której lidze zagracie za rok','utrzymanie'],
+ baraz:['Baraż','Ten mecz decyduje, w której lidze zagracie za rok','moneta'],
  derby:['Derby','Od rana liczą się tylko dwa kolory','derby'],
  klasyk:['Klasyk','Na ten mecz czeka cały kraj','derby'],
  mistrz:['Mecz o mistrzostwo','Tytuł jest w zasięgu jednego dobrego wieczoru','mistrzostwo'],
  awans:['Mecz o awans','Wyższa liga jest o krok','oprawa'],
  utrzymanie:['Mecz o utrzymanie','Porażka może kosztować was ligę','utrzymanie'],
- polfinal:['Półfinał','Zwycięzca zagra o puchar','swiatla'],
+ polfinal:['Półfinał','Do finału został jeden rywal','swiatla'],
  szczyt:['Mecz na szczycie','Dwie najlepsze drużyny w tabeli','kapitanowie']
 }
 const pack=kind=>({kind,title:kinds[kind][0],text:kinds[kind][1],pic:kinds[kind][2]})

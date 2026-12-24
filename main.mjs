@@ -15,7 +15,10 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d')
 // A short rolling timeline, independent of pixel density and frame rate.
 const clips=[]
 let replayAt=0,recordAt=0,replayed=false
-function resetReplay(){document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
+// v39: after the replay of your goal the picture of your celebration.
+let joyShown=false
+const joyBox=$('#joy')
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
 function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
  recordAt=now
@@ -48,10 +51,23 @@ function replay(now){
  return true
 }
 window.addEventListener('pointerdown',e=>{
+ if(!joyBox.hidden){joyBox.hidden=true;after=9;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
  document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
+const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
+function showJoy39(){
+ const {name,art,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
+ joyShown=true;after=2.1
+ joyBox.style.setProperty('--art',art)
+ joyBox.querySelector('small').textContent=mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ joyBox.querySelector('strong').textContent=player
+ joyBox.querySelector('span').textContent=name
+ joyBox.classList.toggle('big',mine>=3||n%50===0)
+ joyBox.hidden=false
+ $('#next').hidden=true
+}
 let last=performance.now(),elapsed=0
 function resize(){
   const ratio=Math.min(2,devicePixelRatio)
@@ -489,6 +505,8 @@ function begin(s){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
     }
+    if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
+    if(!practicing)s.tifo39=career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }
@@ -782,7 +800,8 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
         document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
-      }else if(after>=wait)advance()
+      }else if(joyDue39()&&after>=(replayed?2.1:1.15))showJoy39()
+      else if(after>=wait+(joyShown?1.4:0))advance()
     }
     drawField()
     remember(now)

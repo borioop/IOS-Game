@@ -119,6 +119,14 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 #feed li.event28 span{color:#dbff41}
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
+/* 39: the picture of your celebration after the replay. */
+#joy{position:fixed;z-index:8;left:0;right:0;top:50%;height:clamp(180px,43vw,330px);margin-top:calc(clamp(180px,43vw,330px)/-2);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%),var(--art) 60% 22%/cover #071630;border-block:4px solid #dbff41;animation:joy .42s cubic-bezier(.2,.9,.25,1.12)}
+#joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
+#joy small{font:20px/1 B,system-ui;text-transform:uppercase;color:#dbff41}#joy.big small{color:#ffc24a}
+#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}
+#joy span{font:600 15px/1.2 system-ui;color:#dcebff}
+@keyframes joy{from{transform:translateX(-100%) skewX(8deg)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#joy{animation:none}}
 
 /* Match centre: scoreboard on top, commentary fills the space below it and
    the buttons keep their own place. Only the list scrolls. */
@@ -183,6 +191,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
 <section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><div id="line31"><span></span></div><div id="conditions" hidden><span id="forecast"></span><button id="pace"></button></div><ol></ol><div id="act31"><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></div></section>
+<div id="joy" role="status" hidden><small></small><strong></strong><span></span></div>
 <section id="picker" hidden><h2>Wybierz akcję</h2><p>Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.</p>
 <div><button data-scene="shot">Strzał</button><button data-scene="header">Główka</button>
 <button data-scene="volley">Wolej</button><button data-scene="free">Rzut wolny</button>
@@ -4361,10 +4370,32 @@ function gradient(c, y, h, ...colors) {
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
   return g
 }
-function stand(w,h,edge,venue,academy) {
-  if(cached?.key === [w,h,edge,venue,academy].join()) return cached
+// v39: cards in the colours of the hosts, then flares with coloured smoke.
+function drawTifo39(c,w,from,to,[base,trim],random){
+  for(let y=from;y<to;y+=5)for(let x=w*.16+random()*3;x<w*.84;x+=5){
+    if(random()<.07)continue
+    c.fillStyle=Math.floor((x+y*1.3)/38)%2?base:trim
+    c.globalAlpha=.8+random()*.2
+    c.fillRect(x,y,4.4,4.2)
+  }
+  c.globalAlpha=1
+  for(const at of [.07,.2,.8,.93]){
+    const x=w*(at+random()*.03),y=to-3,r=Math.max(26,(to-from)*.9)
+    for(let i=0;i<5;i++){
+      const sx=x+(random()-.4)*r*.8,sy=y-i*r*.24,size=r*(.34+i*.1)
+      const smoke=c.createRadialGradient(sx,sy,1,sx,sy,size)
+      smoke.addColorStop(0,(i%2?trim:base)+'70');smoke.addColorStop(1,base+'00')
+      c.fillStyle=smoke;c.fillRect(sx-size,sy-size,size*2,size*2)
+    }
+    const fire=c.createRadialGradient(x,y,0,x,y,r*.42)
+    fire.addColorStop(0,'#fff3d0');fire.addColorStop(.18,'#ff8a3cd0');fire.addColorStop(1,'#ff4a1c00')
+    c.fillStyle=fire;c.fillRect(x-r,y-r,r*2,r*2)
+  }
+}
+function stand(w,h,edge,venue,academy,tifo) {
+  if(cached?.key === [w,h,edge,venue,academy,tifo].join()) return cached
   const layer = document.createElement('canvas')
-  layer.key = [w,h,edge,venue,academy].join()
+  layer.key = [w,h,edge,venue,academy,tifo].join()
   layer.width = w*2
   layer.height = h*2
   const c = layer.getContext('2d')
@@ -4394,6 +4425,7 @@ function stand(w,h,edge,venue,academy) {
   }
   c.fillStyle=gradient(c,0,edge,'#040f20','#04152999','#031b2c33')
   c.fillRect(0,0,w,edge)
+  if(tifo&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
   c.fillStyle='#061828'
   c.fillRect(0,edge-board,w,board)
   c.textAlign='center'
@@ -4440,6 +4472,7 @@ function stand(w,h,edge,venue,academy) {
         c.fillStyle=['#282f49','#fe833d','#e3e5e5','#2a69a6'][Math.floor(random()*4)]
         c.fillRect(x,y,4,9);c.fillStyle='#f6b785';c.fillRect(x+.6,y-3,3,3)
       }
+      if(tifo)drawTifo39(c,w,village?rail-3:rail-22,rail+9,tifo,random)
     }
     c.fillStyle='#0c2436'
     for(let x=1;x<w;x+=30)c.fillRect(x,rail-12,2,edge-rail+10)
@@ -4949,7 +4982,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.translate(-w/2,-top)
   }
   const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA')
+  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
   // Continue the horizon beyond the transformed layer, including camera shake.
   c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
   c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
@@ -6023,7 +6056,10 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d')
 // A short rolling timeline, independent of pixel density and frame rate.
 const clips=[]
 let replayAt=0,recordAt=0,replayed=false
-function resetReplay(){document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
+// v39: after the replay of your goal the picture of your celebration.
+let joyShown=false
+const joyBox=$('#joy')
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
 function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
  recordAt=now
@@ -6056,10 +6092,23 @@ function replay(now){
  return true
 }
 window.addEventListener('pointerdown',e=>{
+ if(!joyBox.hidden){joyBox.hidden=true;after=9;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
  document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
+const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
+function showJoy39(){
+ const {name,art,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
+ joyShown=true;after=2.1
+ joyBox.style.setProperty('--art',art)
+ joyBox.querySelector('small').textContent=mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ joyBox.querySelector('strong').textContent=player
+ joyBox.querySelector('span').textContent=name
+ joyBox.classList.toggle('big',mine>=3||n%50===0)
+ joyBox.hidden=false
+ $('#next').hidden=true
+}
 let last=performance.now(),elapsed=0
 function resize(){
   const ratio=Math.min(2,devicePixelRatio)
@@ -6497,6 +6546,8 @@ function begin(s){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
     }
+    if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
+    if(!practicing)s.tifo39=career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }
@@ -6790,7 +6841,8 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
         document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
-      }else if(after>=wait)advance()
+      }else if(joyDue39()&&after>=(replayed?2.1:1.15))showJoy39()
+      else if(after>=wait+(joyShown?1.4:0))advance()
     }
     drawField()
     remember(now)
