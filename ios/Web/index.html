@@ -327,7 +327,7 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .appearance input:checked+span{outline:3px solid var(--lime);outline-offset:2px}
 .appearance input:focus-visible+span{border:3px solid white}
 .offerLeague{margin:6px 0 8px;padding-left:10px;border-left:3px solid var(--lime);font-weight:700;color:var(--lime)}.offerLeague small{display:block;font-weight:500;margin-top:3px}.offer svg{flex-shrink:0}
-.banner.photo.debut{aspect-ratio:2.35;margin-inline:-18px}
+.banner.photo.debut{aspect-ratio:2.35;margin-inline:-16px}
 .banner.photo.debut:before{inset:0;transform:none;aspect-ratio:auto;background:url(assets/academy.webp) 0% 99.8%/201% 302%}
 .banner.photo.debut:after{background:linear-gradient(90deg,#03112cc9,transparent 79%),linear-gradient(transparent 25%,#02102ba8)}
 .debut small{max-width:none;text-shadow:0 1px 5px #000}
@@ -13271,7 +13271,7 @@ function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',maximum-scale=1,user-scalable=no,viewport-fit=cover'
+  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1,maximum-scale=1')+',user-scalable=no,viewport-fit=cover'
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!read('ot.contrast'))
 }

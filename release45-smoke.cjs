@@ -30,7 +30,8 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
  }
  // Letters and buttons that reach into the cutout or the home bar.
  const under=(where,[top,bottom])=>where.evaluate(([top,bottom])=>{
-  const pinned=e=>{for(;e;e=e.parentElement)if(/sticky|fixed/.test(getComputedStyle(e).position))return true;return false},hub=!!document.querySelector('#arena')
+  const pinned=e=>{for(;e;e=e.parentElement)if(/sticky|fixed/.test(getComputedStyle(e).position))return true;return false}
+  const clipped=(e,q)=>{for(e=e.parentElement;e&&e!==document.body;e=e.parentElement)if(/auto|scroll|hidden/.test(getComputedStyle(e).overflowY)){const r=e.getBoundingClientRect();if(q.bottom<=r.top+3||q.y>=r.bottom-3)return true}return false},hub=!!document.querySelector('#arena')
   const bad=[],W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
   for(let n;n=W.nextNode();){
    const e=n.parentElement
@@ -38,6 +39,8 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
    const r=document.createRange();r.selectNodeContents(n)
    for(const q of r.getClientRects()){
     if(q.width<2||q.height<2)continue
+    // Lines that a list has scrolled out of its own window are not on the screen.
+    if(clipped(e,q))continue
     // A page scrolls under the bar with the menu, there only what is pinned counts.
     const seen=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,q.x+q.width/2)),Math.min(innerHeight-1,Math.max(0,q.y+q.height/2)))
     if(getComputedStyle(e).pointerEvents!=='none'&&(!seen||!(e.contains(seen)||seen.contains(e))||seen.closest('nav')&&!e.closest('nav')))continue
@@ -54,7 +57,7 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
    const [name,width,height,top,bottom]=phone,tag=name.replace(/\W/g,'')
    const p=await open(phone)
    assert.deepEqual(await under(p,[top,bottom]),[],name+' start');await shot(p,tag+'-start')
-   await tap(p,'new');assert.deepEqual(await under(p,[top,bottom]),[],name+' creator');await shot(p,tag+'-creator')
+   await tap(p,'new');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' creator scrolls sideways');assert.deepEqual(await under(p,[top,bottom]),[],name+' creator');await shot(p,tag+'-creator')
    assert.equal(await p.getAttribute('input[name=name]','autocorrect'),'off')
    await p.evaluate(c=>{localStorage['ot.szatnia.1.1']=JSON.stringify(c)},career());await p.reload();await p.waitForSelector('main nav')
    for(const id of ['home','play','club','train','shop','profile','settings']){
@@ -75,7 +78,9 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
    assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('header')).userSelect),'none')
    assert.match(await p.getAttribute('meta[name=viewport]','content'),/maximum-scale=1,user-scalable=no/)
    await tap(p,'settings');await tap(p,'big44');await p.waitForTimeout(150)
-   assert.match(await p.getAttribute('meta[name=viewport]','content'),/^width=3\d\d,maximum-scale=1,user-scalable=no,viewport-fit=cover$/)
+   // A limit of the scale would take the larger letters away again.
+   assert.match(await p.getAttribute('meta[name=viewport]','content'),/^width=3\d\d,user-scalable=no,viewport-fit=cover$/)
+   assert.equal(await p.evaluate(()=>innerWidth),Math.max(320,Math.round(width/1.2)),name+' larger text')
    await p.context().close()
   }),
   // 2. A whole match with the cutout.

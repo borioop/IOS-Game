@@ -7,6 +7,7 @@ To pierwsza część punktu v40 z pierwotnego planu: „Optymalizacja iOS, stabi
 - **Wycięcie i pasek Home.** Przewijana treść nie wchodzi pod wycięcie. Ramka z pogodą przy uderzeniu i przycisk w raporcie po meczu odsunęły się od krawędzi.
 - **Gesty.** Podczas meczu pociągnięcie strzałki do krawędzi nie zamyka gry, a ekran nie gaśnie w czasie relacji.
 - **Dotyk.** Przytrzymanie palca nie zaznacza tekstu, a dwa palce nie powiększają strony. Autokorekta nie zmienia nazwiska zawodnika.
+- **Mały ekran.** Zdjęcie w kreatorze zawodnika nie wystaje już o 2 px w bok.
 - **Start.** Zamiast pustego ekranu widać logo gry.
 - **Wibracje** są przygotowane przed meczem, więc odpowiadają szybciej.
 - **Język.** Telefon ustawiony na inny język niż polski dostaje angielski.

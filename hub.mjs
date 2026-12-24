@@ -1291,7 +1291,7 @@ function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',maximum-scale=1,user-scalable=no,viewport-fit=cover'
+  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1,maximum-scale=1')+',user-scalable=no,viewport-fit=cover'
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!read('ot.contrast'))
 }
