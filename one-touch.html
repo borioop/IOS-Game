@@ -3692,7 +3692,9 @@ function stadiumMix(a,out,env,score,game,cue,info){
    // The groan after the frame already covers the miss that follows it.
    if(cue==='miss'&&t-struck<3)return true
    if(cue==='woodwork')struck=t
-   const answer=crowd32(cue,{...scene,...info,tier,lead,host:(!info?.enemy)===!!game.atHome})
+   // A final is played on neutral ground: our supporters lift the trophy with us.
+   const trophy=cue==='end'&&game.final32&&goals[0]>goals[1]
+   const answer=crowd32(cue,{...scene,...info,tier,lead:trophy?1:lead,host:(!info?.enemy)===!!game.atHome})
    if(cue==='saved'){fade('chant');fade('reaction');next=Math.max(next,t+4)}
    if(!answer)return true
    const base=.16+level,gain=loops[bed],bus=answer.bus||'reaction',at=t+(answer.delay||0)
@@ -3702,7 +3704,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
    gain.setTargetAtTime(level,at+(cue==='away'?4:2),.65)
    gain.target=level
    if(answer.key)say(answer.key,base*answer.gain,bus,at)
-   if(cue==='end'&&lead&&game.final32&&(lead>0)===!!game.atHome){
+   if(trophy){
      say('confetti',.3,'spot',at+1);say('fireworks',.3,'show',at+2.2)
    }
    next=Math.max(next,at+(cue==='end'?10:bus==='build'?4:6))

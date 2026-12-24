@@ -23,7 +23,7 @@ Podstawą jest v31. Zmienia się tylko dźwięk: fizyka, akcje, kariera i zapisy
 - Gol na styku od 85. minuty ma własny wybuch radości. Po obramowaniu słychać jedną reakcję, nie dwie.
 - Karny: szmer cichnie i słychać bicie serca aż do strzału.
 - Przyśpiewki zależą od stadionu, wyniku i pory dnia. Ta sama nie gra dwa razy z rzędu.
-- Wygrany finał u siebie kończą konfetti i fajerwerki.
+- Wygrany finał kończą konfetti i fajerwerki, także gdy drużyna jest zapisana jako gość.
 
 ## 4. Pogoda i otoczenie
 

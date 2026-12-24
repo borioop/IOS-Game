@@ -147,8 +147,8 @@ test('a penalty hushes the ground and starts the heartbeat until the kick',()=>{
  }
 })
 test('a won final ends with victory, confetti and fireworks, a league win does not',()=>{
- for(const final32 of [true,false]){
-   const {log,play,name,finish}=modern('stadium',{final32})
+ for(const [final32,atHome] of [[true,true],[true,false],[false,true]]){
+   const {log,play,name,finish}=modern('stadium',{final32,atHome})
    play(0,[0,0],'sync');finish();play(1,[2,1],'sync');play(2,null,'end',{});finish();play(2.1,null,'sync')
    const heard=log.filter(s=>!s.loop&&s.buffer.bytes).flatMap(name)
    assert.deepEqual(heard.sort(),final32?['confetti','fireworks','victory']:['victory'])

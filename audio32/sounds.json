@@ -999,7 +999,7 @@
    "longest": 8,
    "keep": 1,
    "label": "Fajerwerki po trofeum",
-   "trigger": "wygrany finał u siebie",
+   "trigger": "wygrany finał",
    "prompt": "Continuous celebration fireworks show, many rockets whistling and bursting one after another, deep booms and crackling sparks for eight seconds, large cheering crowd below, no music, no commentary",
    "influence": 0.6
   },
@@ -1010,7 +1010,7 @@
    "longest": 1.8,
    "keep": 1,
    "label": "Wystrzał konfetti",
-   "trigger": "wygrany finał u siebie",
+   "trigger": "wygrany finał",
    "prompt": "Stadium confetti cannon firing once, sharp compressed air pop followed by a soft flutter of falling paper, open-air, no crowd, no music",
    "influence": 0.5
   },
