@@ -45,7 +45,7 @@ function person(c,i,r){
  const player=[0,4,11].includes(i)?roster.filter(Boolean).map(id=>athlete(c,id)).sort((a,b)=>i===11?b.age-a.age:a.age-b.age)[0]:null
  const origin=i===6?c.firstClub21??w.me:w.me
  const place=team(origin)
- return {name:player?.name||names[i],club:place,origin,...(i===8?{met:c.life.month??c.life.since}:{}),season:c.season,trust:40,path:[],next:opening(i)}
+ return {name:player?.name||(i===8&&c.kin37?.partner?.name)||names[i],club:place,origin,...(i===8?{met:c.life.month??c.life.since}:{}),season:c.season,trust:40,path:[],next:opening(i)}
 }
 export function flagMoments(c,r){
  if(!c.world)return

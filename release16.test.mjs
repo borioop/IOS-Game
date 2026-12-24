@@ -19,7 +19,7 @@ test('every story branch survives reload and resolves once across seasons',()=>{
   assert.ok(chooseStory(c,choice))
   const next=JSON.parse(JSON.stringify(c))
   next.played=24;storyRound(next,report)
-  assert.ok(next.story==null||next.story<2000);if(next.story!=null)chooseStory(next,0)
+  assert.ok(next.story==null||next.story<2000||next.story>=5000);if(next.story!=null)chooseStory(next,0)
   next.season++;next.played++
   storyRound(next,report)
   assert.equal(next.story,2001+i*3+choice)

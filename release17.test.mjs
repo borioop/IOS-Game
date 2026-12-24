@@ -18,7 +18,7 @@ test('seven paid models have distinct prices, after unlocking, and scale with ca
  for(const premium of [prices(70,2),prices(15,8)])assert.ok(premium.every((v,i)=>v>start[i]))
 })
 test('relationship starts in the month of the first date and spans season boundaries',()=>{
- const c=player();c.week=17
+ const c=player();c.week=17;c.age=18
  assert.ok(timeTogether(c,0))
  const month=c.life.month
  c.season++;c.week=0

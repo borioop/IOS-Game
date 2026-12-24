@@ -33,11 +33,11 @@ const fs=require('node:fs')
  await p.reload()
  await p.tap('[data-id=club]')
  const names=await p.locator('.head33 h2').allInnerTexts()
- assert.equal(names.length,6)
- assert.equal(new Set(names).size,6)
- assert.equal(await p.locator('.jump33 button').count(),6)
+ assert.equal(names.length,7)
+ assert.equal(new Set(names).size,7)
+ assert.equal(await p.locator('.jump33 button').count(),7)
  await snap('club')
- for(const id of ['umowa','rola','kadra','relacje','finanse','cele']){
+ for(const id of ['umowa','rola','kadra','relacje','zycie','finanse','cele']){
   await p.tap('[data-part='+id+']')
   await p.waitForFunction(id=>{
    const bar=document.querySelector('.jump33').getBoundingClientRect(),head=document.querySelector('#part-'+id+' .head33').getBoundingClientRect()

@@ -33,6 +33,7 @@ export function negotiate(c,action,key,index){
     if(c.targets22)cards.push(['Zrealizowane cele trenera · '+c.targets22,Math.min(3,1+c.targets22)])
     const style=activeStyle30(c)
     if(style?.argument)cards.push([style.name+' · osobowość',style.argument])
+    if(c.kin37?.done.studia)cards.push(['Dyplom uczelni',3])
     if(agent)cards.push(['Agent · analiza rynku',3])
     w.talk={cards,agent,patience:3,room:2+Math.floor(w.power[w.me]/35),changes:{},message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
     delete w.notice

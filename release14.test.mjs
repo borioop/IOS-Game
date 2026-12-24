@@ -16,9 +16,9 @@ test('academy follows origin, independent of nationality',()=>{
  assert.equal(setup({...rookie('Jan','Napastnik',7),origin,nationality:4}).academy,label)
 })
 test('one personal meeting per fixture, relationship milestones and expenses',()=>{
- const c=player()
+ const c=player();c.age=18
  assert.ok(timeTogether(c,0));assert.equal(timeTogether(c,0),false)
- c.played++;c.ties[3]=66;c.age=18
+ c.played++;c.ties[3]=66
  const before=recovery(c)
  assert.ok(timeTogether(c,0));assert.equal(recovery(c),before+3)
  assert.equal(c.finances[0].expenses,8)

@@ -3,6 +3,7 @@ import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
 import {privateRound} from './life.mjs'
+import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
 import {leagues} from './season26.mjs'
@@ -116,7 +117,7 @@ export function activity(c,n,gain=2,reserved=false){
   }
 }
 export function recovery(c){
-  return (c.life?.home?3:0)+Math.max(10,costs.rest-Math.max(0,c.age-30))
+  return (c.life?.home&&!c.kin37?.apart?3:0)+rest37(c)+Math.max(10,costs.rest-Math.max(0,c.age-30))
 }
 // A substitute has to earn more trust than a regular to start the next match.
 export function trustNeeded31(c){return c.world?.role31?.need??42}
@@ -287,6 +288,7 @@ export function settle(c,r){
       if(terms.win)stats.wins=(stats.wins||0)+1
     }
     privateRound(c)
+    round37(c,r,before)
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])

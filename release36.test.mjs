@@ -29,7 +29,7 @@ test('two different questions never share a photo',()=>{
   const pic=eventArt(id)
   if(typeof pic==='string')assert.ok(files.includes(pic),id+' '+pic)
   // Parts of one story and variants of one question belong together.
-  const story=id>=4100?'p'+Math.floor((id-4100)/2):id>=4000?'p'+(id-4000):id>=3000?'s'+saga(id):id>=2000?'t'+Math.floor((id-2000)/3):text
+  const story=id>=5000?'k'+Math.floor((id-5000)/10):id>=4100?'p'+Math.floor((id-4100)/2):id>=4000?'p'+(id-4000):id>=3000?'s'+saga(id):id>=2000?'t'+Math.floor((id-2000)/3):text
   assert.ok(!seen.has(pic)||seen.get(pic)===story,pic+': '+seen.get(pic)+' and '+story)
   seen.set(pic,story)
  }
@@ -43,7 +43,7 @@ test('each way to spend time together has its own photo',()=>{
  const lives=[{},{since:1,celebrate22:true},{since:1,engaged:true},{since:1},{since:1,home:true}]
  for(const life of lives)for(const points of [30,70,90])for(let played=0;played<4;played++)
   for(const [name,,,,,kind] of optionsFor({life,ties:[0,0,0,points],age:24,season:6,played,salary:10}))
-   assert.ok(kind==='family'||files.includes(privateArt36[name]),name)
+   assert.ok(kind==='meet'||files.includes(privateArt36[name]),name)
 })
 test('the shop shows photos only, for all three sponsors of a place as well',()=>{
  const seen=new Map()

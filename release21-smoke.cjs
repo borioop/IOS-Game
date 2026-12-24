@@ -20,7 +20,7 @@ const assert=require('node:assert/strict')
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth))
   await p.screenshot({path:'/tmp/'+name+'21.png'})
  }
- c.played=1;c.seed=42
+ c.played=1;c.seed=42;c.age=19 // past the scene with the first wage
  assert.ok(settle(c,{seed:42,passes:5,completedPasses:5,score:[1,0],rating:8,goals:0,assists:1,success:5,energyUsed:30}))
  assert.equal(c.story,3050)
  const load=async c=>{

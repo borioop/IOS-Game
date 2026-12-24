@@ -11,6 +11,7 @@ import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {cup361,lock361,next361,poster361,card361,save361,shield361} from './poster361.mjs'
 import {optionsFor,timeTogether,careerMonth,privateArt36} from './life.mjs'
+import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
 import {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel} from './stories.mjs'
@@ -219,7 +220,7 @@ function contract33(){
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
 function ties33(){
-  return '<div class="ties33">'+['Trener','Drużyna','Kibice','Partner','Sponsorzy'].map((s,i)=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
+  return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
 }
 const sub33=text=>'<h3 class="sub33">'+text+'</h3>'
 // v33: the club page is a set of chapters. Each has its own colour, a heading
@@ -231,7 +232,8 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje i życie prywatne','Kto w ciebie wierzy i z kim spędzasz czas',ties33()+sub33('Zbuduj zaufanie')+mealCard()+privatePanel()],
+    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+sub33('Zbuduj zaufanie')+mealCard()],
+    ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, oszczędności, firmy i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c)+sub33('Twoje firmy')+firmsPanel35(c):'')]
   ].filter(x=>x[4])
   return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+
@@ -244,6 +246,7 @@ const sign33=Object.fromEntries(Object.entries({
   rola:'M8 3Q12 9 16 3L22 7L19 12L17 11V21H7V11L5 12L2 7Z M12 12V17 M10 13L12 12',
   kadra:'M5 22V3 M5 4Q9 1 13 4T20 4V13Q16 16 12 13T5 13',
   relacje:'M12 21Q2 14 2 8A5 5 0 0 1 12 6A5 5 0 0 1 22 8Q22 14 12 21Z',
+  zycie:'M3 11L12 3L21 11 M5 9V21H19V9 M12 18Q7 14 9 12T12 13Q13 10 15 12T12 18Z',
   finanse:'M3 7H20V20H3Z M3 7L15 3V7 M20 11H15A2.5 2.5 0 0 0 15 16H20'
 }).map(([id,d])=>[id,'<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg></i>']))
 // The bar follows the page and a tap brings the chapter up.
@@ -623,7 +626,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -664,20 +667,45 @@ function setPieces(d){
     '<div class="trackLine"><span>'+skills[i]+' · twój wynik / próg</span><b>'+c.ability[i]+' / '+d.best+'</b></div>'+meter(Math.min(100,100*c.ability[i]/d.best))+'</section>').join('')+
     guide('Jak to działa?','Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.')+'</div>'
 }
+// v37: people first. Each person has a photo, a bond and two ways to spend the
+// one free evening before the next match.
+const effect37=(points,mood,energy=0)=>[points&&'+'+points,mood&&'Morale +'+mood,energy&&'Energia\u00a0'+(energy>0?'+':'−')+Math.abs(energy)].filter(Boolean).join(' · ')
+function person37(pic,role,name,bond,note,body){
+  return '<section class="person37"><div class="face37 '+art36(pic)+'"><small>'+role+'</small><strong>'+esc(name)+'</strong>'+(bond==null?'':'<b>'+bond+' / 100</b>'+meter(bond))+'<span>'+note+'</span></div>'+(body?'<div class="ways37">'+body+'</div>':'')+'</section>'
+}
+const way37=(id,pic,title,cost,text,locked)=>btn(id,'<strong>'+title+'</strong><span>'+text+'</span><small>'+(cost?cashLabel(cost):'Bez kosztów')+'</small>','way37 '+art36(pic),locked)
+const years37=n=>n+(n===1?' rok':n%10>1&&n%10<5&&(n<10||n>20)?' lata':' lat')
+const ago37=n=>n<=0?'Widzieliście się niedawno':'Ostatnio · '+n+(n===1?' mecz temu':n<5?' mecze temu':' meczów temu')
+function album37(k){
+  if(!k.album.length)return ''
+  return '<details class="album37"><summary>'+panorama('album','Album rodzinny','Wspomnienia · '+k.album.length,'cast24')+'</summary>'+k.album.slice(-40).reverse().map(a=>{
+    const s=a.id&&scene37(a.id)
+    const text=s?s.line[2+a.index*2]:a.text
+    return '<div class="memory37"><i aria-hidden="true" class="'+art36(s?s.line[0]:a.pic)+'"></i><div><small>'+a.age+' lat · sezon '+a.season+(s?' · '+s.title:'')+'</small><strong>'+esc(text)+'</strong></div></div>'
+  }).join('')+'</details>'
+}
 function privatePanel(){
-  const l=c.life||{},points=c.ties[3]||0
-  const start=l.month??((2025+l.since)*12+6)
-  const elapsed=Math.max(0,careerMonth(c)-start)
-  const since=new Date(Date.UTC(Math.floor(start/12),start%12,1)).toLocaleDateString('pl-PL',{month:'long',year:'numeric',timeZone:'UTC'})
-  const stage=l.married?'Małżeństwo':l.engaged?'Zaręczyny':l.home?'Wspólny dom':l.since?'W związku':'Poza klubem'
-  const used=l.turn===c.played+(c.missed||0)
-  return panorama(69,'Życie prywatne',stage,'minor')+'<div class="personal">'+
-    (l.since?row((l.month==null?'ok. ':'')+since,elapsed?elapsed+' mies.':'Pierwszy miesiąc')+row('Relacja',points+' / 100')+meter(points):'')+
-    (used?visual('Do następnego spotkania',l.last,'Nowa okazja po meczu',art36('nastepne-spotkanie')):
-    optionsFor(c).map(([name,label,cost,delta,mood,kind],i)=>btn('private'+i,
-      '<small>'+(cost?cashLabel(cost):'Bez kosztów')+'</small><strong>'+name+'</strong><span>'+label+'<br>'+(c.morale<100?'Morale +'+Math.min(100-c.morale,mood):'')+(delta&&points<100?' · Relacja +'+Math.min(100-points,delta):'')+(!l.since&&i&&c.morale===100?c.energy<100?'Energia +'+Math.min(3,100-c.energy):'Pełna energia':'')+'</span>',
-      'friendly stat '+(kind==='family'?'familyPic':art36(privateArt36[name])),c.cash<cost||c.seed!=null||(!l.since&&i===1&&c.morale===100&&c.energy===100))).join(''))+
-    guide('Jak dbać o relację?', 'Możesz spędzić czas z bliskimi raz między meczami. Po czterech spotkaniach bez wspólnego czasu tracisz 3 pkt co mecz. Przy zerze związek się kończy. Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się zaręczyć. Małżeństwo daje 2 pkt morale po występie, jeśli dbasz o relację.')+'</div>'
+  const k=kin37(c),l=c.life||{},n=turn37(c),stage=stage37(c),t=times37(c)
+  const used=used37(c),off=c.seed!=null||c.stage!=='hub'
+  const ways=who=>used?'':t[who].map(([title,pic,cost,points,mood,energy],i)=>way37('kin'+who+i,pic,title,cost,effect37(points,mood,energy),off||cost>c.cash||c.energy+energy<0)).join('')
+  const start=l.month??((2025+l.since)*12+6),elapsed=Math.max(0,careerMonth(c)-start)
+  const status=l.married?'Małżeństwo':l.engaged?'Zaręczyny':l.home?'Wspólny dom':'W związku'
+  const trait=traits37[k.partner?.trait]
+  const dates=used?'':optionsFor(c).map(([name,label,cost,points,mood,kind,who],i)=>way37('private'+i,who?who.pic:privateArt36[name],name,cost,(who||kind!=='date'?label+'<br>':'')+effect37(points,mood),off||cost>c.cash)).join('')
+  const love=l.since?person37(privateArt36[l.last]||'spacer',status+(elapsed>=24?' · '+years37(Math.floor(elapsed/12)):elapsed?' · '+elapsed+' mies.':''),k.partner?.name||'Partnerka',c.ties[3],k.apart?'Związek na odległość · relacja −1 po meczu':(trait?trait.name+' · '+k.partner.job+'. '+trait.rule:''),dates):
+    c.age<18?'':person37('kawiarnia','Miłość','Kogo dziś poznasz?',null,'Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.',
+      dates)
+  const kid=k.kid?person37('dziecko',k.kid.name==='Zosia'?'Córka':'Syn',k.kid.name,null,nights37(c)?'Nieprzespane noce · energia −3 jeszcze przez '+(8-c.played+k.kid.played)+' mecze':(c.season-k.kid.season<1?'Pierwszy rok':years37(c.season-k.kid.season))+' · morale +1 po każdym meczu',''):''
+  const study=t.study.length?'<h4 class="line37">Dla siebie</h4><div class="ways37 solo37">'+(used?'':t.study.map((x,i)=>way37('kinstudy'+i,x.pic,x.name,x.cost,(k.study[x.id]||0)+' / '+x.need+' · Energia −'+x.energy+'<br>'+x.gain,off||x.cost>c.cash||c.energy<x.energy)).join(''))+'</div>'+
+    (used?t.study.map(x=>row(x.name,(k.study[x.id]||0)+' / '+x.need)).join(''):''):''
+  const home=[k.own&&'Własny kąt',k.dog&&'Kapsel',k.house&&'Dom dla rodziców',k.done.prawko&&'Prawo jazdy',k.done.matura&&'Matura',k.done.studia&&'Dyplom',k.done.trener&&'Licencja trenerska',...(k.langs||[]).map(x=>'Język · '+x)].filter(Boolean)
+  return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],c.age+' lat · Wolny czas','minor')+
+    '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>'+esc(k.turn===n?k.last:l.last||'')+'</b> · kolejny wolny wieczór po meczu':'<b>Masz jeden wolny wieczór.</b> Komu go oddasz?')+'</p>'+
+    person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
+    person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
+    love+kid+study+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
+    (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+album37(k)+
+    guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór i oddajesz go jednej osobie. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
 }
 function healthPanel(){
   const h=c.health||{}
@@ -698,7 +726,7 @@ function statement(r){
 function changes(r){
   if(!r.summary)return ''
   const {before:b,after:a,national}=r.summary
-  const lines=['Trener','Drużyna','Kibice','Partner','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[4,10,29,'partner',31][i]])
+  const lines=['Trener','Drużyna','Kibice','Partnerka','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[4,10,29,'partner',31][i]])
   if(national)lines.push(['Selekcjoner',b.trust,a.trust,21])
   lines.push(['Energia',b.energy,a.energy,33],['Morale',b.morale,a.morale,28],['Forma',b.form,a.form,13])
   return '<div class="movement">'+lines.filter(([,x,y])=>Number.isFinite(x)&&x!==y).map(([name,x,y,pic])=>{
@@ -803,7 +831,7 @@ function trophyRoom28(){
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
 function content(){
 
-  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
+  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c)):'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='settings')return panorama('ustawienia','Kariery','Zapisy na tym urządzeniu','major')+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+[1,2,3].map(i=>{
     const p=read(key(i))
@@ -1123,6 +1151,7 @@ root.onclick=e=>{
     delete t.selected
   }
   else if(id==='sip')drinkFromBag(c)
+  else if(/^kin(family|friend|study)\d$/.test(id)){const y=scrollY;spend37(c,id.slice(3,-1),n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('private')){const y=scrollY;timeTogether(c,n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id==='social'){const y=scrollY;activity(c,5);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('buy')){

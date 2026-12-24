@@ -715,7 +715,7 @@ export function loyalty26(c,o){
 export function leverage31(c,o){
   const w=c.world,m=w.market
   const output=m.scout31?.output??40,reach=m.scout31?.reach??w.power[o.id]
-  return output*.55+(m.offers.length-1)*6+(c.shop?.staff?.agent?12:0)+(activeStyle30(c)?.argument||0)*3+Math.max(-10,Math.min(16,(reach-w.power[o.id])*1.6))
+  return output*.55+(m.offers.length-1)*6+(c.shop?.staff?.agent?12:0)+(activeStyle30(c)?.argument||0)*3+(c.kin37?.done.studia?9:0)+Math.max(-10,Math.min(16,(reach-w.power[o.id])*1.6))
 }
 export function talkChance31(c,index,key){
   const o=c.world.market.offers[index]

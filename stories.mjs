@@ -5,6 +5,7 @@ import {medals27} from './records27.mjs'
 import {lifestyle} from './shop.mjs'
 import {panorama} from './panorama.mjs'
 import {episodes,chapters,nextChapter} from './episodes.mjs'
+import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
 // Stable ids follow appendix A. Changes are certain, with limits applied before display.
 export const stories=[
  [101,'Po meczu z liderem klasyfikacji reporter pyta o rywalizację.','Doceń rywala',{M:4},'Zapowiedz rewanż',{K:5,T:-2},c=>!!c.pressRival],
@@ -61,17 +62,19 @@ const paid=[
  ['Klub szuka patrona turnieju dziewcząt.','Ufunduj nagrody','Zostań sędzią finału']
 ]
 paid.forEach(([q,a,b],i)=>stories.push([800+i,q,a,{PLN:-1,...[{K:6},{M:5},{K:8},{D:7},{M:8},{K:7}][i]},b,{E:-4,T:2},c=>c.cash>=1]))
-const labels={P:'Partner',T:'Trener',D:'Drużyna',K:'Kibice',M:'Morale',E:'Energia'}
+stories.push(...scenes37)
+const labels={P:'Partnerka',T:'Trener',D:'Drużyna',K:'Kibice',M:'Morale',E:'Energia',S:'Sponsorzy',R:'Rodzina',F:'Igor'}
 function options(c,i,apply=false){
   const story=stories.find(s=>s[0]===c.story)
   if(!story||![0,1].includes(i))return
   const effects=Object.entries(story[3+i*2]).map(([code,n])=>{
     if(code==='PLN'){
       if(apply)arcPayment(c,n)
-      return (n<0?'−':'+')+Math.round(Math.abs(n)*100)+' zł'
+      return (n<0?'−':'+')+Math.round(Math.abs(n)*100).toLocaleString('pl-PL')+' zł'
     }
-    const j='TDKP'.indexOf(code)
-    const target=j<0?c:c.ties, key=j>=0?j:code==='M'?'morale':'energy'
+    if(code==='P'&&!c.life?.since)return ''
+    const j='TDKPS'.indexOf(code),kin=code==='R'||code==='F'
+    const target=kin?kin37(c):j<0?c:c.ties, key=kin?code==='R'?'family':'friend':j>=0?j:code==='M'?'morale':'energy'
     const old=target[key]??0, next=Math.min(100,Math.max(0,old+n))
     if(apply)target[key]=next
     return next===old?'':labels[code]+' '+(next>old?'+':'')+(next-old)
@@ -84,13 +87,16 @@ function options(c,i,apply=false){
     if(apply)c.support=key
   }
   if(arcInfo(c.story))shown.push('Więź +'+trustChange(c,i))
+  const lasting=act37(c.story,i)?.[1]
+  if(lasting)shown.push(lasting)
   return story[2+i*2]+' · '+(shown.join(', ')||'Bez dodatkowych kosztów')
 }
 export function storyPanel(c){
   const story=stories.find(s=>s[0]===c.story)
   if(!story)return ''
-  const headline=c.story===101&&c.pressRival?'„'+c.pressRival.replace(/[<>&]/g,'')+' czy ty? Kto zdobędzie koronę?” – pyta reporter.':story[1]
-  return '<div class="box">'+intro21(c,headline)+(terms22(c)?'<div class="promise22 pledgeIntro24"><small>CEL　 /　 NAGRODA</small>'+terms22(c).replace('Obietnica · ','').replace(' występów. ',' występów.<br>')+'</div>':'')+[0,1].map(i=>{
+  const headline=c.story===101&&c.pressRival?'„'+c.pressRival.replace(/[<>&]/g,'')+' czy ty? Kto zdobędzie koronę?” – pyta reporter.':text37(c,story[1])
+  const recall=recall37(c)
+  return '<div class="box">'+(recall?'<div class="person21"><p>'+recall+'</p></div>':'')+intro21(c,headline)+(terms22(c)?'<div class="promise22 pledgeIntro24"><small>CEL　 /　 NAGRODA</small>'+terms22(c).replace('Obietnica · ','').replace(' występów. ',' występów.<br>')+'</div>':'')+[0,1].map(i=>{
     const locked=blocked(c,story,i)
     return '<button data-id="choice'+i+'" '+(locked?'disabled':'')+'>'+options(c,i).replace(' · ','<small>')+(locked?' · Za mało środków':'')+'</small></button>'
   }).join('')+'</div>'
@@ -103,13 +109,14 @@ export function chooseStory(c,index){
   const chosen=stories.find(s=>s[0]===c.story)
   if(!chosen||![0,1].includes(index)||blocked(c,chosen,index))return false
   if(c.world&&arcInfo(c.story)&&c.arcs21?.[arcInfo(c.story).i]?.next!==c.story)return false
-  if(c.story>=4100&&!follow25(c,index))return false
+  if(c.story>=4100&&c.story<5000&&!follow25(c,index))return false
   const result=options(c,index,true)
   if(!result)return false
   rememberChoice(c,stories.find(s=>s[0]===c.story)[3+index*2])
   if(c.story===13&&index===0)c.peace=true
   c.log.unshift(result)
-  if(c.story>=4000)promise22(c,index)
+  if(scene37(c.story))resolve37(c,index)
+  else if(c.story>=4000)promise22(c,index)
   else if(arcInfo(c.story))resolveArc(c,index)
   else if(c.story>=2000){
     const part=(c.story-2000)%3
@@ -226,6 +233,7 @@ export function badges(c){
   family('Zgranie reprezentacji',m.bestNation,[65,75,85,95])
   family('Wątki osobowości',m.finals,[1,3,5,8])
   medals27(c,family)
+  medals37(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   return list
 }
@@ -261,6 +269,8 @@ export function storyRound(c,r){
   flagMoments(c,r)
   const echo=due25(c)
   if(echo){c.story=echo;return}
+  const home=pick37(c,r)
+  if(home){c.story=home;return}
   if(!c.pendingChapter||c.played<c.pendingChapter.due){
     const saga=pickArc(c,r)
     if(saga){c.story=saga;return}

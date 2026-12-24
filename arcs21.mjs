@@ -65,7 +65,7 @@ Po powrocie na murawę dostajesz wykres obciążeń. Jeden odcinek jest zaznaczo
 Kibic po podobnej kontuzji pyta, jak poradzić sobie ze zwątpieniem.|Wyślij swój dziennik|Nagraj rozmowę ze sztabem
 Ośrodek rehabilitacji zaprasza cię na spotkanie z kontuzjowanymi juniorami.|Poprowadź warsztaty|Przekaż sprzęt dla pacjentów
 Dostajesz zdjęcie pierwszego kroku po urazie. Dokładnie w tym miejscu ćwiczy dziś nowy pacjent.|Odwiedź go|Napisz do niego list`,
-`Dwa kalendarze|Bliska osoba
+`Dwa kalendarze|Partnerka
 Po raz trzeci przekładacie wspólny wieczór. Na lodówce wiszą dwa kalendarze bez jednego wspólnego terminu.|Zarezerwuj poranek|Zaproponuj wspólny wyjazd
 Pierwszy wolny poranek. Telefon nie przestaje dzwonić, bo ruszyły plotki transferowe.|Wycisz powiadomienia|Przejrzyjcie wiadomości razem
 Wyjazd wypada w dzień spotkania z mediami. Macie już bilety.|Poproś o wywiad zdalny|Zmień rezerwację

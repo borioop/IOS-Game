@@ -27,6 +27,7 @@ const assert=require('node:assert/strict')
  assert.equal(await p.locator('.versus,.energy,.identity').count(),0)
  await click('settings');await click('sound')
  assert.ok((await p.locator('[data-id=sound]').innerText()).includes('wyłączone'))
+ c.age=18 // love starts at eighteen
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
  await p.reload()
  await click('shop');await click('club')

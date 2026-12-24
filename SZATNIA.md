@@ -64,6 +64,10 @@ Terminarze są generowane. Każdy klub ligowy gra u siebie i na wyjeździe z ka�
 
 Awanse, baraże, przydział miejsc europejskich, dwa puchary krajowe na kraj, kalendarz kadry i ekonomia wykorzystują wspólne reguły gry. Nie odwzorowują każdego regulaminu federacji. Remis po dwumeczu lub w meczu pucharowym rozstrzyga symulacja karnych. Nie ma jeszcze pełnego systemu negocjacji kartami ani osobnego edytora lig.
 
+## Wersja 37 · życie prywatne
+
+Klub → Życie: rodzina, Igor, partnerka, dziecko i nauka. Jeden wolny wieczór między meczami. Zasady i sceny są w `kin37.mjs`. Nowe historie dopisuj na końcu `chains37`, bo numer sceny zależy od kolejności. Przegląd w przeglądarce: `node release37-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.
