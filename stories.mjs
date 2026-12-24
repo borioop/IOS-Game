@@ -10,6 +10,7 @@ import {scenes38,talk38,tone38,claim38,pickVoice38,resolveVoice38,recallVoice38,
 import {medalsJoy39} from './joy39.mjs'
 import {medalsStage39} from './stage39.mjs'
 import {medalsWorld40} from './world40.mjs'
+import {medals43} from './dare43.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
 // Stable ids follow appendix A. Changes are certain, with limits applied before display.
 export const stories=[
@@ -149,6 +150,20 @@ export function chooseStory(c,index){
 }
 
 // A badge is a permanent collectible title. No impact on match pay.
+// Every medal lies in one drawer. The names decide which.
+const drawers43=[
+ ['Ukryte',/^$/],
+ ['Kadra',/kadry|Kadra|^Reprezentacja|reprezentacji|^Mistrzostwo (świata|Europy)/],
+ ['Fabuła',/historie|Obietnic|obietnic|honoru|Ludzie mojej|Bliskie więzi|Po latach|Wątki|Rozwiąż|mikrofonem|wywiadu|mediach|zaufanie/],
+ ['Relacje',/^(Trener|Drużyna|Kibice|Pierwsza randka|Wspólny dom|Zaręczyny|Ślub|Wszystkie relacje|Rocznice|Czas we dwoje|Bliscy|Album|Wieczory|We troje|Dom dla|Najlepszy przyjaciel|Swój człowiek|Przyjaciele|Rodzinne|Trenerzy)/],
+ ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],
+ ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|W dobrej kondycji|Poziom gwiazdy|Premie za styl)/],
+ ['Klub',/^(Wierność|Podpisz|Zdobądź trzy|Ukończ|Nowy rozdział|Zgranie w klubie|Z opaską|Kluby z|Cele trenera|Gole byłym|Zadania)/],
+ ['Sezon',/sezon|Sezon|^(Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
+ ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Odbiory|Najdalszy)/]
+]
+export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
+const tab43=(name,secret)=>secret?'Ukryte':drawers43.find(([,test])=>test.test(name))?.[0]||'Mecz'
 export function badges(c){
   const list=[]
   function family(name,n,limits=[1]){
@@ -157,7 +172,7 @@ export function badges(c){
       const value=Math.min(goal,Math.max(0,Number(n)||0))
       const won=value===goal||c.badgeBook?.[id]===true
       const title=name+(limits.length>1?' · '+goal:'')
-      list.push({id,title,won,value,goal,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
+      list.push({id,title,won,value,goal,tab:tab43(name,family.secret),secret:!!family.secret,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
     }
   }
   family('Weteran',(c.archive||[]).length,[15,20])
@@ -250,6 +265,7 @@ export function badges(c){
   medalsJoy39(c,family)
   medalsStage39(c,family)
   medalsWorld40(c,family)
+  medals43(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   return list
 }
@@ -328,13 +344,15 @@ function medal(level,title=''){
  return '<svg class="medal" viewBox="0 0 52 60" aria-hidden="true"><path fill="#336aad" d="M5 2h13l13 22H18z"/><path fill="#77baff" d="M34 2h13L34 24H21z"/><path fill="currentColor" d="M26 13 44 20 50 38 40 55 26 59 12 55 2 38 8 20Z"/><circle cx="26" cy="36" r="19" fill="#121d35" stroke="#fff9"/><path fill="currentColor" fill-rule="evenodd" d="'+shape+'" /><path fill="#fff5" d="M8 20 26 13 44 20 26 17Z"/></svg>'
 }
 export function achievement(b){
- return '<div class="milestone '+(b.won?'earned':'')+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
-   '<div><small>'+b.level+'</small><strong>'+b.title.split(' · ')[0]+'</strong><meter min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
-   '<b>'+(b.won?'✓ '+b.goal:b.value+' / '+b.goal)+'</b></div>'
+ const hidden=b.secret&&!b.won
+ return '<div class="milestone '+(b.won?'earned':'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
+   '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
+   '<b>'+(b.won?'✓ '+b.goal:hidden?'?':b.value+' / '+b.goal)+'</b></div>'
 }
 export function trophiesPanel(c){
  const all=badges(c)
  return '<div class="trophyCase"><div class="row">Zdobyte medale <b>'+all.filter(b=>b.won).length+' / '+all.length+'</b></div>'+
+ '<div class="tabs43" role="group" aria-label="Dział medali">'+['Wszystkie',...tabs43].map((name,i)=>'<button type="button" data-id="drawer43x'+i+'" aria-pressed="'+!i+'">'+name+'</button>').join('')+'</div>'+panorama('ukryte-medale','Znajdziesz je na boisku','Ukryte medale','cast24 secret43')+
  Object.entries(metals).map(([level,color],i)=>{
    const items=all.filter(b=>b.level===level).sort((a,b)=>a.won-b.won||b.value/b.goal-a.value/a.goal)
    const n=items.filter(b=>b.won).length
@@ -344,7 +362,7 @@ export function trophiesPanel(c){
 
 export function nearest(c){
  const seen=new Set()
- return badges(c).filter(b=>!b.won&&b.value>0)
+ return badges(c).filter(b=>!b.won&&!b.secret&&b.value>0)
  .sort((a,b)=>b.value/b.goal-a.value/a.goal)
  .filter(b=>{
   const name=b.title.split(' · ')[0]

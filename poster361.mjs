@@ -37,7 +37,7 @@ export function next361(f,date,stake){
 }
 
 // Two halves in club colours, the way television opens a match.
-export function poster361(c,f,cfg,weather,date,cell,stake,art){
+export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
   const a=f.home?f.me:f.opponent,b=f.home?f.opponent:f.me,power=c.world.power
   const league=f.t.kind==='league',order=league?standings(f.t):[]
   const form=id=>league?String(f.t.table[id]?.[3]||''):''
@@ -55,7 +55,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art){
     '<div class="clash361">'+side(a,left)+'<i aria-hidden="true">VS</i>'+side(b,right)+'</div>'+
     '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
-    '<div class="facts361">'+
+    brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
         tile(backIcon,'Obrona rywali',cfg.units41.defence,'<span>'+defenceWord41(cfg.units41.defence)+'</span>')+
       tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+

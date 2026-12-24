@@ -9,6 +9,7 @@ import {stake38} from './stakes38.mjs'
 import {roundJoy39} from './joy39.mjs'
 import {roundStage39} from './stage39.mjs'
 import {roundCoach40} from './world40.mjs'
+import {brief43,roundDare43,closeDare43} from './dare43.mjs'
 import {roundRoom38} from './room38.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
@@ -76,6 +77,7 @@ export function skip(c){
   c.log=[]
   const before=c.cash
   const score=simulateAbsence(c)
+  closeDare43(c)
   account(c).awards+=c.cash-before
   c.energy=Math.min(100,c.energy+recovery(c))
   c.world.last=f.t.name+' · bez występu'
@@ -156,7 +158,7 @@ export function setup(c){
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c)
   const config=shopSetup(c,{academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
-    venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
+    brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:.54+c.form*.012+c.morale*.002,
     keeper: .10+(trial?.62:.62+.045*(5-rival(c))),
@@ -231,7 +233,8 @@ export function settle(c,r){
   const before={cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world?.trust}
   const [a,b]=r.score
   const game=upcoming(c)
-  const style=activeStyle30(c),stake=game&&stake38(c,game)
+  const style=activeStyle30(c),stake=game&&stake38(c,game),brief=game&&c.brief43?.at===c.played?c.brief43:undefined
+  delete c.brief43
   const captainBonus=game&&duties(c).captain?1:0
   const extra=game&&!game.national?premiums(c,r):0
   c.rewardBase=(game?.national?3:c.salary)+r.goals*c.bonus+(game&&!game.national?((c.world.terms?.assist||0)*r.assists+(a>b?c.world.terms?.win||0:0)):0)
@@ -312,6 +315,7 @@ export function settle(c,r){
     roundVoice38(c,r)
     roundJoy39(c,r,game)
     roundStage39(c,r,stake,before)
+    roundDare43(c,r,game,brief,before)
     if(!game.national)roundCoach40(c,r,tools40,before)
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
@@ -340,6 +344,7 @@ export function settle(c,r){
     if(reward){c.cash+=reward;benefits.push(['Dotrzymana obietnica',reward])}
     const balance=c.cash
     complete(c,r)
+    closeDare43(c,r)
     const year=account(c)
     year.appearances++
     year.other=Math.round(((year.other||0)+balance-preSponsor)*100)/100

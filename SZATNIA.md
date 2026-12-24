@@ -93,6 +93,15 @@ Historie klubów, rynek, trenerzy i strona lata są w `world40.mjs`. Moduł nie 
 
 Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to stały numer klubu w zapisie. `names42.mjs` zmienia nazwy w starych zapisach i rozpoznaje je po skrócie. Przegląd: `node release42-smoke.cjs [folder]`.
 
+## Wersja 43 · zadania, wyzwania sezonu i 100 nowych medali
+
+- Przed każdym meczem trener daje jedno zadanie dobrane do roli, rywala i miejsca w składzie. Udane daje +2 zaufania, a każde trzecie z rzędu +3 u drużyny. Za nieudane nie ma kary.
+- W pierwszej części sezonu w Klubie czekają trzy wyzwania od trzech osób. Można przyjąć jedno. Pojedynki liczą się z prawdziwych goli i asyst rywala w tej samej lidze.
+- 100 nowych progów medalowych, w tym 12 ukrytych. Gablota ma dziesięć szuflad tematycznych.
+- 15 tytułów pod nazwiskiem do zdobycia i wyboru w profilu.
+- Przycisk „Rozpocznij mecz” jest zawsze widoczny nad dolnym menu.
+- Szczegóły: `AUDYT-v43.md`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

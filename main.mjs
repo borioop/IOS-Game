@@ -9,6 +9,7 @@ import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash,runs33,target33} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
+import {briefHalf43} from './brief43.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -418,7 +419,7 @@ function halfTime(s){
   panel.onpointerdown=e=>e.stopPropagation()
   feedGo.before(panel)
   const clock=s.clock||clock31(career.seed)
-  showFeed([{minute:45,added:clock.first,tone:'half',score:s.halfScore||state?.score||s.score,text:'Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
+  showFeed([{minute:45,added:clock.first,tone:'half',score:s.halfScore||state?.score||s.score,text:'Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'+(career.brief43?' '+briefHalf43(career.brief43,report):'')}],()=>{
     panel.remove()
     report.half=true
     whistle32='second'
