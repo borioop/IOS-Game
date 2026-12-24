@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>One Touch • Szatnia</title>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>One Touch • Szatnia</title>
 <!-- Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -177,7 +177,7 @@ details[open]>summary:after{content:'−'}
 .decision button small{display:block;margin-top:4px;color:#dcff94}
 .challenge svg{width:52px;flex:none}
 .challenge div{flex:1}
-aside{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--lime);color:#06122b;font-weight:750;padding:12px;width:min(90%,420px);text-align:center;z-index:9}
+aside{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:#06122b;font-weight:750;padding:12px;width:min(90%,420px);text-align:center;z-index:9}
 @keyframes arrive{from{transform:translateY(12px);opacity:.2}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
@@ -416,7 +416,7 @@ body:has(.sheet[open]){overflow:hidden}.pause{padding:9px 14px;background:#57243
 .scorers{padding-block:12px}
 .scorers>strong{font:20px B;color:var(--lime);display:block;text-transform:uppercase}
 .scorers small{display:block;margin-top:5px}
-.postAction{position:sticky;bottom:0;background:linear-gradient(transparent,#08142f 25%);padding:15px 0 5px;z-index:3}
+.postAction{position:sticky;bottom:0;background:linear-gradient(transparent,#08142f 25%);padding:15px 0 calc(5px + env(safe-area-inset-bottom));margin-bottom:calc(-1*env(safe-area-inset-bottom));z-index:3}
 .postAction button{width:100%;font-size:24px}
 .afterMatch .decision{background:none;margin:0;padding:0;overflow:visible}
 .afterMatch .decision .major{min-height:clamp(165px,27dvh,230px)}
@@ -1372,6 +1372,11 @@ html[lang=en] .jump33 button{flex:1 0 min-content;font-size:clamp(12px,4cqw,17px
 .contrast44 .pano:before{background:linear-gradient(90deg,#020b1cfa,#03122be6 55%,#03122ba6),linear-gradient(0deg,#020d22d9,transparent 75%)}
 .contrast44 main button:not(.primary,.logo,nav *,header *,.jump33 *,.rankTabs *,.pick44 *){box-shadow:inset 0 0 0 1px #8fb4e6}
 .colors44 .zones b{color:#6cb8ff}.colors44 .zones em{color:#ff9a3d}.colors44 .full tr.promote th{border-left:4px solid #6cb8ff}.colors44 .full tr.drop th{border-left:4px dashed #ff9a3d}.colors44 .full tr.playoff th{border-left:4px dotted #fff}
+/* v45: edge to edge on the iPhone. Nothing scrolls behind the cutout, and a long press or a pinch belongs to the game. */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
+body:before{content:'';position:fixed;z-index:22;top:0;left:50%;transform:translateX(-50%);width:var(--stage);height:env(safe-area-inset-top);background:#060f2b;pointer-events:none}
+body:has(#arena:not([hidden])):before{display:none}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=null
@@ -1589,6 +1594,9 @@ const drops=Array.from({length:326},(_,i)=>{
  const frac=n=>n-Math.floor(n)
  return [frac(Math.sin(i*129.1)*4357),frac(Math.sin(i*54.9)*9283),frac(Math.sin(i*77.2)*639)]
 })
+// v45: the height of the cutout of the phone, drawn letters keep below it.
+let top45=0
+function safe45(px){top45=px||0}
 function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()
@@ -1611,13 +1619,14 @@ function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(close){
    c.font='700 14px system-ui'
    const text=windText(env),half=Math.max(117,c.measureText(text).width/2+14)
-   c.fillStyle='#08152dd9';c.fillRect(w/2-half,h*.07-18,half*2,28)
-   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,h*.07+1)
+   const y=Math.max(h*.07,top45+26)
+   c.fillStyle='#08152dd9';c.fillRect(w/2-half,y-18,half*2,28)
+   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,y+1)
  }
  c.restore()
 }
 
-return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,precipitation}
+return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,safe45,precipitation}
 })();
 modules.health=(()=>{
 // Fixed rolls per highlight keep a restored game from rerolling the incident.
@@ -12566,7 +12575,7 @@ root.addEventListener('change',e=>{
 
 function creator(){
   const select=(title,name,items)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'
-  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak"></label><label>Numer<input name="number" type="number" required min="1" max="99" value="10"></label>'+
+  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
   select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Pomocnik','Obrońca'])+'<small>Napastnik lepiej wykańcza akcje, pomocnik celniej podaje, a obrońca ma większy zasięg odbioru.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują Ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
@@ -12949,7 +12958,7 @@ function pickers(){
     field.addEventListener('change',update)
     trigger.onclick=()=>{
       const list=Array.from(field.options)
-      const box=sheet(title,(list.length>10?'<input aria-label="Szukaj" placeholder="Szukaj…" autocomplete="off">':'')+
+      const box=sheet(title,(list.length>10?'<input aria-label="Szukaj" placeholder="Szukaj…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">':'')+
         '<div class="choices">'+list.map((o,i)=>'<button data-index="'+i+'" aria-pressed="'+o.selected+'">'+esc(o.text)+'</button>').join('')+'<p hidden>Brak wyników</p></div>',trigger)
       const choices=box.querySelector('.choices')
       const search=box.querySelector('input')
@@ -13077,6 +13086,7 @@ function launch(options){
   root.querySelector('nav')?.remove()
   root.hidden=true
   arena.hidden=false
+  stage45(true)
 }
 addEventListener('message',e=>{
   const r=e.data?.otReport
@@ -13101,6 +13111,7 @@ addEventListener('message',e=>{
   save()
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   arena.hidden=true
+  stage45(false)
   arena.removeAttribute('srcdoc')
   if(!engine)arena.src='about:blank'
   root.hidden=false
@@ -13252,13 +13263,15 @@ root.onclick=e=>{
 }
 // The screen follows the settings at once, the match page asks for the same.
 let page44={origin:n=>n.data}
+// v45: during a match the app keeps the screen on and holds back the gestures of the edges.
+function stage45(on){try{window.webkit?.messageHandlers?.match?.postMessage(on)}catch{}}
 const wide44=matchMedia('(orientation:landscape)')
 wide44.addEventListener('change',()=>{if(read('ot.big'))ease44()})
 function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',viewport-fit=cover'
+  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',maximum-scale=1,user-scalable=no,viewport-fit=cover'
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!read('ot.contrast'))
 }

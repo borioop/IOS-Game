@@ -595,7 +595,7 @@ root.addEventListener('change',e=>{
 
 function creator(){
   const select=(title,name,items)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'
-  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak"></label><label>Numer<input name="number" type="number" required min="1" max="99" value="10"></label>'+
+  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
   select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Pomocnik','Obrońca'])+'<small>Napastnik lepiej wykańcza akcje, pomocnik celniej podaje, a obrońca ma większy zasięg odbioru.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują Ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
@@ -978,7 +978,7 @@ function pickers(){
     field.addEventListener('change',update)
     trigger.onclick=()=>{
       const list=Array.from(field.options)
-      const box=sheet(title,(list.length>10?'<input aria-label="Szukaj" placeholder="Szukaj…" autocomplete="off">':'')+
+      const box=sheet(title,(list.length>10?'<input aria-label="Szukaj" placeholder="Szukaj…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">':'')+
         '<div class="choices">'+list.map((o,i)=>'<button data-index="'+i+'" aria-pressed="'+o.selected+'">'+esc(o.text)+'</button>').join('')+'<p hidden>Brak wyników</p></div>',trigger)
       const choices=box.querySelector('.choices')
       const search=box.querySelector('input')
@@ -1106,6 +1106,7 @@ function launch(options){
   root.querySelector('nav')?.remove()
   root.hidden=true
   arena.hidden=false
+  stage45(true)
 }
 addEventListener('message',e=>{
   const r=e.data?.otReport
@@ -1130,6 +1131,7 @@ addEventListener('message',e=>{
   save()
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   arena.hidden=true
+  stage45(false)
   arena.removeAttribute('srcdoc')
   if(!engine)arena.src='about:blank'
   root.hidden=false
@@ -1281,13 +1283,15 @@ root.onclick=e=>{
 }
 // The screen follows the settings at once, the match page asks for the same.
 let page44={origin:n=>n.data}
+// v45: during a match the app keeps the screen on and holds back the gestures of the edges.
+function stage45(on){try{window.webkit?.messageHandlers?.match?.postMessage(on)}catch{}}
 const wide44=matchMedia('(orientation:landscape)')
 wide44.addEventListener('change',()=>{if(read('ot.big'))ease44()})
 function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',viewport-fit=cover'
+  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',maximum-scale=1,user-scalable=no,viewport-fit=cover'
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!read('ot.contrast'))
 }

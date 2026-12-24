@@ -4,24 +4,46 @@ import UIKit
 
 @main
 struct SzatniaApp: App {
+    @StateObject private var stage = Stage()
+
     var body: some Scene {
         WindowGroup {
             ZStack {
-                Color(red: 0.035, green: 0.09, blue: 0.13).ignoresSafeArea()
-                GameView()
+                Color("Launch")
+                // The picture of the launch screen stays until the game draws over it.
+                Image(decorative: "Logo")
+                GameView(stage: stage)
             }
+            // Edge to edge: the pages keep clear of the cutout and the home bar
+            // themselves with env(safe-area-inset-…).
+            .ignoresSafeArea()
+            .statusBarHidden()
+            // An arrow pulled to the edge must not close the game. Hiding the home
+            // bar as well would switch this off.
+            .defersSystemGestures(on: stage.match ? .vertical : [])
             .preferredColorScheme(.dark)
         }
     }
 }
 
+// What the app has to know about the page: is a match being played?
+@MainActor
+private final class Stage: ObservableObject {
+    @Published var match = false {
+        didSet { UIApplication.shared.isIdleTimerDisabled = match }
+    }
+}
+
 @MainActor
 private struct GameView: UIViewRepresentable {
-    func makeCoordinator() -> Platform { Platform() }
+    let stage: Stage
+
+    func makeCoordinator() -> Platform { Platform(stage: stage) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.userContentController.add(context.coordinator, name: "impact")
+        config.userContentController.add(context.coordinator, name: "match")
         config.setURLSchemeHandler(GameFiles(), forURLScheme: GameFiles.scheme)
         config.websiteDataStore = .default()
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -85,24 +107,46 @@ private final class GameFiles: NSObject, WKURLSchemeHandler {
 
 @MainActor
 private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
-    private var lastImpact: TimeInterval = 0
+    private let stage: Stage
+    private var lastImpact = ContinuousClock.now
+    // Kept ready, so the phone answers together with the ball.
+    private let rigid = UIImpactFeedbackGenerator(style: .rigid)
+    private let light = UIImpactFeedbackGenerator(style: .light)
+    private let soft = UIImpactFeedbackGenerator(style: .soft)
+
+    init(stage: Stage) {
+        self.stage = stage
+        super.init()
+    }
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        guard message.name == "impact", isGame(message.webView?.url),
-              let kind = message.body as? String,
-              !UIAccessibility.isReduceMotionEnabled else { return }
-        let now = ProcessInfo.processInfo.systemUptime
-        guard now - lastImpact > 0.09 else { return }
-        let style: UIImpactFeedbackGenerator.FeedbackStyle
+        guard isGame(message.webView?.url) else { return }
+        switch message.name {
+        case "match":
+            stage.match = message.body as? Bool ?? false
+            if stage.match { [rigid, light, soft].forEach { $0.prepare() } }
+        case "impact":
+            if let kind = message.body as? String { impact(kind) }
+        default:
+            break
+        }
+    }
+
+    private func impact(_ kind: String) {
+        let now = ContinuousClock.now
+        guard !UIAccessibility.isReduceMotionEnabled,
+              lastImpact.duration(to: now) > .milliseconds(90) else { return }
+        let generator: UIImpactFeedbackGenerator
         switch kind {
-        case "post", "bar": style = .rigid
-        case "kick", "glove": style = .light
-        case "net": style = .soft
+        case "post", "bar": generator = rigid
+        case "kick", "glove": generator = light
+        case "net": generator = soft
         default: return
         }
         lastImpact = now
-        UIImpactFeedbackGenerator(style: style).impactOccurred()
+        generator.impactOccurred()
+        generator.prepare()
     }
 
     func open(_ webView: WKWebView) {
@@ -124,6 +168,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
     #endif
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        stage.match = false
         open(webView)
     }
 

@@ -112,6 +112,13 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 - Pomoc dla oczu jest w `ease44.mjs`: kontrast i stroje rywala dla daltonistów. Większe litery robi `ease44()` w `hub.mjs`.
 - Przegląd: `node release44-smoke.cjs [folder]`.
 
+## Wersja 45 · iPhone od krawędzi do krawędzi
+
+- Aplikacja zajmuje cały ekran. Każdy nowy element przyklejony do góry lub dołu musi liczyć `env(safe-area-inset-top)` albo `env(safe-area-inset-bottom)`. Napisy na kanwie biorą wysokość wycięcia z `safe45` w `weather.mjs`.
+- `stage45(true/false)` mówi aplikacji, że trwa mecz. Swift nie gasi wtedy ekranu i opóźnia gesty od krawędzi.
+- Numer wersji (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) jest w projekcie Xcode. Każde wysłanie do TestFlight potrzebuje wyższego numeru kompilacji.
+- Przegląd: `node release45-smoke.cjs [folder]` udaje iPhone'a 17, 13 mini i SE. Uruchomienie na Macu: `ios/README.md`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

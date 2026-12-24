@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ONE TOUCH • Boisko</title>
 <meta name="claude:search" content="ONE TOUCH to gra piłkarska na telefon. Naciągasz strzałkę, żeby wycelować, a potem dotykasz lecącej piłki: strzały, główki, woleje, rzuty wolne, karne, rożne, drybling i obrona. Mecz toczy się jako komentarz na żywo między akcjami. Zielone boisko widziane z góry, sterowanie jednym palcem.">
 <style>
 @font-face{font-family:B;src:url(assets/barlow-condensed-latin-800-italic.woff2)}
 @font-face{font-family:B;src:url(assets/barlow-condensed-latin-ext-800-italic.woff2);unicode-range:U+0100-024F}
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+:root{--top45:env(safe-area-inset-top)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#091d24;color:white;font:600 14px system-ui;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 header,footer,footer section{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:98vw;white-space:nowrap}
@@ -470,6 +471,9 @@ const drops=Array.from({length:326},(_,i)=>{
  const frac=n=>n-Math.floor(n)
  return [frac(Math.sin(i*129.1)*4357),frac(Math.sin(i*54.9)*9283),frac(Math.sin(i*77.2)*639)]
 })
+// v45: the height of the cutout of the phone, drawn letters keep below it.
+let top45=0
+function safe45(px){top45=px||0}
 function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()
@@ -492,13 +496,14 @@ function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(close){
    c.font='700 14px system-ui'
    const text=windText(env),half=Math.max(117,c.measureText(text).width/2+14)
-   c.fillStyle='#08152dd9';c.fillRect(w/2-half,h*.07-18,half*2,28)
-   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,h*.07+1)
+   const y=Math.max(h*.07,top45+26)
+   c.fillStyle='#08152dd9';c.fillRect(w/2-half,y-18,half*2,28)
+   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,y+1)
  }
  c.restore()
 }
 
-return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,precipitation}
+return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,safe45,precipitation}
 })();
 modules.physics=(()=>{
 // Metres, seconds, radians. The attack axis points towards -y.
@@ -6099,7 +6104,7 @@ function briefHalf43(b,r){
 return {briefs43,briefText43,briefDone43,briefHalf43}
 })();
 modules.main=(()=>{
-const {climate,windText,skyCell,skyIcon361} = modules.weather;
+const {climate,windText,skyCell,skyIcon361,safe45} = modules.weather;
 const {incident} = modules.health;
 const {preparePractice} = modules.practice;
 const {generate,proceed,fullTime,seedFor} = modules.match;
@@ -6176,6 +6181,7 @@ function resize(){
   canvas.width=innerWidth*ratio
   canvas.height=innerHeight*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
+  safe45(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top45')))
   drag=project=null
   if(contact)contact.ball=null
 }

@@ -1,4 +1,4 @@
-import {climate,windText,skyCell,skyIcon361} from './weather.mjs'
+import {climate,windText,skyCell,skyIcon361,safe45} from './weather.mjs'
 import {incident} from './health.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
@@ -75,6 +75,7 @@ function resize(){
   canvas.width=innerWidth*ratio
   canvas.height=innerHeight*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
+  safe45(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top45')))
   drag=project=null
   if(contact)contact.ball=null
 }

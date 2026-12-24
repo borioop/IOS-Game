@@ -210,6 +210,9 @@ const drops=Array.from({length:326},(_,i)=>{
  const frac=n=>n-Math.floor(n)
  return [frac(Math.sin(i*129.1)*4357),frac(Math.sin(i*54.9)*9283),frac(Math.sin(i*77.2)*639)]
 })
+// v45: the height of the cutout of the phone, drawn letters keep below it.
+let top45=0
+export function safe45(px){top45=px||0}
 export function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()
@@ -232,8 +235,9 @@ export function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(close){
    c.font='700 14px system-ui'
    const text=windText(env),half=Math.max(117,c.measureText(text).width/2+14)
-   c.fillStyle='#08152dd9';c.fillRect(w/2-half,h*.07-18,half*2,28)
-   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,h*.07+1)
+   const y=Math.max(h*.07,top45+26)
+   c.fillStyle='#08152dd9';c.fillRect(w/2-half,y-18,half*2,28)
+   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,y+1)
  }
  c.restore()
 }

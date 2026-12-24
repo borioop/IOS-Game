@@ -5,6 +5,10 @@ on:
     paths: ['ios/**', '.github/workflows/iphone.yml']
 permissions:
   contents: read
+# Only the newest version waits for a Mac.
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   simulator:
     runs-on: macos-26
