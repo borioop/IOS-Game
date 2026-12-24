@@ -496,6 +496,7 @@ function begin(s){
     s.skill=career.skill
     s.fatigue=fatigue()
     s.keeper.skill=career.keeper
+    if(!practicing&&career.units41){s.rival41=career.sharp41;s.keeper.level41=career.units41.keeper}
     const former=s.hero.number
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former

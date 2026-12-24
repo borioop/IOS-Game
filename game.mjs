@@ -1,7 +1,7 @@
 import {sideContact,roofLanding33,lands33,chip33,drop33,carry33} from './physics.mjs'
 import {advanceChain,reach33,linked33} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
-import {anticipate,touches,animateDive,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
+import {anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall} from './physics.mjs'
 import {profile,defaults} from './attributes.mjs'
 import {fillSquad} from './squad.mjs'
@@ -295,6 +295,8 @@ function move(s,dt){
       run(p,target.x,target.y,7.6+help*.5,15+help*2,dt)
     else shape(s,p,dt)
   }
+  // v41: a strong back line reads the ball sooner and gets there faster.
+  const sharp=s.rival41||0
   for(const [i,p] of s.defenders.entries()){
     // Rivals read a lofted pass a moment later, then attack the drop as well.
     if(s.loft33&&k==='pass'&&(b.vz>0||b.z>2.3)&&!p.wall){
@@ -305,7 +307,7 @@ function move(s,dt){
     }
     if(p.extra){shape(s,p,dt);continue}
     if(s.scenario===4 && t<.58){
-      p.jump=.45*Math.sin(t*Math.PI/.58)
+      p.jump=(.45+.12*(s.rival41||0))*Math.sin(t*Math.PI/.58)
       continue
     }
     p.jump=0
@@ -315,8 +317,9 @@ function move(s,dt){
     // Don't run onto a ball the hero is about to take: stop short of it.
     // A parry surprises them: they react a moment later than the hero.
     const beaten=dist(p,b)<1.8 && dist(h,b)<dist(p,b)-.2
-    if(!beaten && (dist(target,p)<5 || k==='dribble' && i===0 || k==='rebound'&&dist(p,b)<11&&s.cooldown<.35))
-      run(p,target.x,target.y,6.6,14,dt)
+    if(t<-.24*sharp&&k!=='dribble')brake(p,dt)
+    else if(!beaten && (dist(target,p)<5+sharp || k==='dribble' && i===0 || k==='rebound'&&dist(p,b)<11&&s.cooldown<.35))
+      run(p,target.x,target.y,6.6+1.1*sharp,14+4*sharp,dt)
     else shape(s,p,dt)
   }
   if(s.cooldown>0 || g.side)return stats
@@ -334,16 +337,17 @@ function move(s,dt){
   if(s.penalty && s.penaltyDone && s.time-s.penaltyGuess.at<1.1)return stats
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
-  if(t>.34-.2*g.skill){
+  const hands=hands41(g.skill)
+  if(t>hands.react){
     const target=eta<1.2?b.x+b.vx*eta:b.x*.35
     const offset=clamp(target,-4.2,4.2)-g.x
-    if(eta>0 && eta<.26 && Math.abs(offset)>.64 && Math.abs(target)<5){
+    if(eta>0 && eta<hands.dive && Math.abs(offset)>.64 && Math.abs(target)<5){
       const z=b.z+b.vz*eta-4.905*eta*eta
       Object.assign(g,{side:Math.sign(offset),age:0,height:clamp(z-.22,.39,1.66)})
       g.vx=g.vy=0
       return stats
     }
-    run(g,g.x+offset,b.y<6?1.7:1.05,3+g.skill*3,11+g.skill*9,dt)
+    run(g,g.x+offset,b.y<6?1.7:1.05,hands.speed,hands.pull,dt)
   }
   return stats
 }
@@ -478,6 +482,9 @@ function step(s,dt){
     const timeToLine=distance/(type==='tip'?2.6+speed*.07:2.8+speed*.09)
     if(type==='tip'&&b.z+(4.3+speed*.06)*timeToLine-5*timeToLine**2<2.68)type='parry'
     if(type==='fingertip'&&Math.abs(b.x)+(4.2+speed*.12)*timeToLine<3.92)type='parry'
+    // v41: in a career match a shaky keeper can spill a ball he should hold.
+    const spill=type==='catch'&&g.level41!=null&&spills41(g.level41,b,speed)
+    if(spill)type='parry'
     startSave(g,b,type)
     b.flutter=0
     s.trail=[]
@@ -489,12 +496,13 @@ function step(s,dt){
       return
     }
     deflect(g,b,type,speed)
+    if(spill)Object.assign(b,{vx:b.vx*.6,vy:4.6,vz:1.4})
     s.tipped=type==='tip'||type==='fingertip'
     s.rebound=true
     s.assistCandidate=false
     s.cooldown=.63
     s.kind='rebound'
-    s.message=s.tipped?'Końce palców!':SAVE_TEXT[type]
+    s.message=s.tipped?'Końce palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
     s.saveType=type
     s.saveTime=s.time
     s.events.push({kind:'save',save:type})

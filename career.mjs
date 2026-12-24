@@ -1,4 +1,5 @@
 import {savePay,mature27} from './savings23.mjs'
+import {units41,gloves41,sharp41} from './rival41.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
@@ -206,10 +207,14 @@ export function setup(c){
     config.team={attack:Math.max(1,Math.min(99,home.level+support*8)),support}
     config.limit=Math.max(2,Math.min(10,Math.round(1.6+c.ties[1]*.03+ovr*.049+edge*2+(c.age>=19?.6:0)-(config.entry?1.5:0))))
     config.skill=Math.max(.31,config.skill-challenge*.21)
-    config.keeper=Math.min(.99,.53+level*.004+.18*challenge)
+    // v41: the real keeper and back four of the other side.
+    const units=units41(c,opponent)
+    config.keeper=gloves41(units.keeper,challenge)
+    config.sharp41=sharp41(units.defence,challenge)
+    config.units41=units
     const rivalStar=leaders(c,t).find(p=>p.club===opponent&&p.g>0)
     if(rivalStar)config.rivalStar={name:rivalStar.name,goals:rivalStar.g}
-    config.opponent.defense=Math.min(100,level+15)
+    config.opponent.defense=Math.min(100,units.defence+15)
   }
   return config
 }

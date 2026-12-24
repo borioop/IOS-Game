@@ -28,6 +28,7 @@ node release37-smoke.cjs
 node release38-smoke.cjs
 node release39-smoke.cjs
 node release40-smoke.cjs
+node release41-smoke.cjs
 ```
 
 Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery, a `node build-app.mjs` pliki aplikacji w `ios/Web`. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).
@@ -83,6 +84,10 @@ Cieszynki są w `joy39.mjs`, derby ×2 i przemowy w `stage39.mjs`. Strona meczu 
 ## Wersja 40 · świat przez dwadzieścia sezonów
 
 Historie klubów, rynek, trenerzy i strona lata są w `world40.mjs`. Moduł nie importuje `world.mjs`, tylko dostaje od niego `tools40`, bo w paczce stoi przed nim. Siłę klubu zmienia `push40`, a stare rekordy skraca `trim40`. Przegląd: `node release40-smoke.cjs [folder]`.
+
+## Wersja 41 · rywal, który ma nazwisko
+
+`rival41.mjs` bierze bramkarza i czterech obrońców rywala z jego kadry i zamienia ich poziom na ruch: `hands41` i `spills41` w `keeper.mjs` oraz `rival41` w `game.mjs`. Testy przed kontraktem grają na starych wartościach. Przegląd: `node release41-smoke.cjs [folder]`.
 
 ## Do wydania na iOS
 

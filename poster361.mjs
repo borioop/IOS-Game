@@ -4,6 +4,7 @@ import {skyIcon361} from './weather.mjs'
 import {teamData,team,standings,info,overall} from './world.mjs'
 import {value35,potential35} from './growth35.mjs'
 import {skills} from './career.mjs'
+import {keeperWord41,defenceWord41} from './rival41.mjs'
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export const initials361=name=>name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
@@ -25,8 +26,8 @@ const line=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 export const lock361=line('M6 11H18V21H6Z M8 11V8A4 4 0 0 1 16 8V11 M12 15V17')
 export const cup361=line('M7 3H17V9A5 5 0 0 1 7 9Z M7 5H3V6A4 4 0 0 0 7 10 M17 5H21V6A4 4 0 0 1 17 10 M12 14V18 M8 21H16V18H8Z')
 const venueIcon=line('M3 9Q12 3 21 9V18Q12 23 3 18Z M3 9Q12 15 21 9 M8 11.6V20 M16 11.6V20')
-const crowdIcon=line('M9 11A3 3 0 1 0 9 5A3 3 0 0 0 9 11Z M3 20A6 6 0 0 1 15 20 M16 11A2.6 2.6 0 1 0 15 6 M17 14A5 5 0 0 1 21 19')
-const roleIcon=line('M8 3Q12 7 16 3L21 6L19 11L17 10V21H7V10L5 11L3 6Z')
+const gloveIcon=line('M7 12V5.5A1.5 1.5 0 0 1 10 5.5V10V4A1.5 1.5 0 0 1 13 4V10V5A1.5 1.5 0 0 1 16 5V11V8A1.5 1.5 0 0 1 19 8V15Q19 21 13 21Q8 21 6 16L4 12.5Q5 10.5 7 12Z')
+const backIcon=line('M12 3L20 6V12Q20 18 12 21Q4 18 4 12V6Z M9 12L11 14L15 10')
 
 const day=(date,short)=>date.toLocaleDateString('pl-PL',{day:'numeric',month:short?'short':'long',...(short?{}:{year:'numeric'}),timeZone:'UTC'})
 // The next opponent under the shirt: who, where and in which competition.
@@ -42,7 +43,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art){
   const form=id=>league?String(f.t.table[id]?.[3]||''):''
   const played=league&&[a,b].some(id=>form(id))
   const [left,right]=sides361(a,b)
-  const side=(id,color)=>'<div class="side361" style="--club:'+color+'">'+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>Twój zespół</em>':'')+'</div>'
+  const side=(id,color)=>'<div class="side361" style="--club:'+color+'">'+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
@@ -55,10 +56,10 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art){
     '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     '<div class="facts361">'+
-      tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')))+
-      tile(crowdIcon,'Frekwencja',cfg.capacity?cfg.attendance.toLocaleString('pl-PL'):'—',cfg.capacity?'<span>z '+cfg.capacity.toLocaleString('pl-PL')+' miejsc</span>':'')+
+      tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
+        tile(backIcon,'Obrona rywali',cfg.units41.defence,'<span>'+defenceWord41(cfg.units41.defence)+'</span>')+
+      tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+
       tile(skyIcon361(weather),weather.hour,weather.label+(weather.temp==null?'':' · '+String(weather.temp).replace('-','−')+'°C'),'<span>'+wind+'</span>')+
-      tile(roleIcon,'Twoja rola',cfg.entry?'Z ławki · '+cfg.entry+'′':'Pierwszy skład','<span>'+(f.home?'gospodarze':'goście')+'</span>')+
     '</div></div>'
 }
 

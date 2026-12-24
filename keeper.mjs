@@ -8,6 +8,17 @@ const UPPER=.415
 
 // Save types: catch, parry, tip (over the bar), fingertip (round the post),
 // punch (two fists) and foot (kick save).
+// v41: what separates a village keeper from a world-class one. .76 is the keeper of
+// the trials and keeps the old values; a weak one reacts, runs and dives later.
+export function hands41(skill=.76){
+  const d=skill-.76
+  return {react:.188-(d<0?1.15:.36)*d,speed:5.28+(d<0?8:5.4)*d,pull:17.84+(d<0?26:20)*d,dive:.26+(d<0?.85:.16)*d}
+}
+// A firm shot into the arms: the weakest drop three in ten, the best one in twenty-five.
+export function spills41(level,b,speed){
+  const n=Math.abs(b.x*91.7+b.vx*37.3+b.vy*11.9)
+  return speed>9&&n-Math.floor(n)<.3-.26*clamp((level-35)/57)
+}
 export const SAVE_TEXT={catch:'Chwyt',parry:'Parada!',tip:'Na róg nad poprzeczką!',
   fingertip:'Koniuszkami palców!',punch:'Wypiąstkowana!',foot:'Obrona nogą!'}
 

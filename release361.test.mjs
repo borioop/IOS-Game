@@ -25,7 +25,7 @@ test('the poster and the locker name the same opponent, ground and day',()=>{
  const rival=teamData[f.opponent][0]
  assert.ok(poster.includes(rival)&&strip.includes(rival))
  assert.ok(strip.includes(f.home?'U siebie':'Wyjazd'))
- assert.match(poster,/Twój zespół/);assert.match(poster,/Frekwencja/);assert.match(poster,/Twoja rola/)
+ assert.match(poster,/W składzie|Wchodzisz w/);assert.match(poster,/widzów/);assert.match(poster,/Bramkarz rywali/);assert.match(poster,/Obrona rywali/)
  // Before the first round there is no table to boast about.
  assert.doesNotMatch(poster,/Miejsce|Forma/)
  assert.equal(next361(undefined,date),'')

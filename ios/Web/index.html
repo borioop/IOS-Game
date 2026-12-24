@@ -5260,6 +5260,28 @@ function advance(c){
 
 return {nationalStart,nations,teamData,academy,team,seasonLabel,overall,starProgress,starRating,form27,selection,reputation,value,startWorld,strength31,division,title,info,pairs,target22,draw27,upcoming,athlete,leaders,major33,ballon33,combined,standings,scouting31,watchers31,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
 })();
+modules.rival41=(()=>{
+// v41: the rival on the pitch is the squad from the league table. Every keeper and
+// every back line plays as well as the men who stand there this season.
+const {athlete} = modules.world;
+
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const mean=list=>list.reduce((sum,x)=>sum+x,0)/list.length
+function units41(c,id){
+  const w=c.world,roster=w.rosters[id]
+  if(!roster?.length){const n=Math.round(w.power[id]);return {defence:n,keeper:n,name:''}}
+  const men=roster.map(p=>athlete(c,p)),back=men.slice(6,10),last=men[10]||back[0]
+  return {defence:Math.round(mean(back.map(p=>p.level))),keeper:Math.round(last.level),name:last.name}
+}
+// How sharp a back line is: -1 in a village, 0 in a good second league, 1 at the top.
+const sharp41=(level,challenge=0)=>Math.round(100*clamp((level-64)/28+.2*challenge,-1,1))/100
+const gloves41=(level,challenge=0)=>Math.min(.99,.53+level*.004+.1*challenge)
+const words=(level,list)=>list[level>=85?0:level>=70?1:level>=55?2:3]
+const keeperWord41=level=>words(level,['Refleks światowej klasy','Pewny chwyt','Nie zdąży do słupka','Wypuszcza piłkę'])
+const defenceWord41=level=>words(level,['Dobiega natychmiast','Czyta proste podania','Zostawia miejsce','Rusza za późno'])
+
+return {units41,sharp41,gloves41,keeperWord41,defenceWord41}
+})();
 modules.savings23=(()=>{
 const {panorama} = modules.panorama;
 const {account} = modules.world;
@@ -7463,6 +7485,7 @@ return {terms,eligibility,raise22,negotiate,premiums}
 })();
 modules.career=(()=>{
 const {savePay,mature27} = modules.savings23;
+const {units41,gloves41,sharp41} = modules.rival41;
 const {check22} = modules.promises22;
 const {mentorReferral} = modules.memory21;
 const {rememberGame,chemistry,activeStyle30,earnStyle30} = modules.character;
@@ -7670,10 +7693,14 @@ function setup(c){
     config.team={attack:Math.max(1,Math.min(99,home.level+support*8)),support}
     config.limit=Math.max(2,Math.min(10,Math.round(1.6+c.ties[1]*.03+ovr*.049+edge*2+(c.age>=19?.6:0)-(config.entry?1.5:0))))
     config.skill=Math.max(.31,config.skill-challenge*.21)
-    config.keeper=Math.min(.99,.53+level*.004+.18*challenge)
+    // v41: the real keeper and back four of the other side.
+    const units=units41(c,opponent)
+    config.keeper=gloves41(units.keeper,challenge)
+    config.sharp41=sharp41(units.defence,challenge)
+    config.units41=units
     const rivalStar=leaders(c,t).find(p=>p.club===opponent&&p.g>0)
     if(rivalStar)config.rivalStar={name:rivalStar.name,goals:rivalStar.g}
-    config.opponent.defense=Math.min(100,level+15)
+    config.opponent.defense=Math.min(100,units.defence+15)
   }
   return config
 }
@@ -7915,6 +7942,7 @@ const {skyIcon361} = modules.weather;
 const {teamData,team,standings,info,overall} = modules.world;
 const {value35,potential35} = modules.growth35;
 const {skills} = modules.career;
+const {keeperWord41,defenceWord41} = modules.rival41;
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const initials361=name=>name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
@@ -7936,8 +7964,8 @@ const line=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const lock361=line('M6 11H18V21H6Z M8 11V8A4 4 0 0 1 16 8V11 M12 15V17')
 const cup361=line('M7 3H17V9A5 5 0 0 1 7 9Z M7 5H3V6A4 4 0 0 0 7 10 M17 5H21V6A4 4 0 0 1 17 10 M12 14V18 M8 21H16V18H8Z')
 const venueIcon=line('M3 9Q12 3 21 9V18Q12 23 3 18Z M3 9Q12 15 21 9 M8 11.6V20 M16 11.6V20')
-const crowdIcon=line('M9 11A3 3 0 1 0 9 5A3 3 0 0 0 9 11Z M3 20A6 6 0 0 1 15 20 M16 11A2.6 2.6 0 1 0 15 6 M17 14A5 5 0 0 1 21 19')
-const roleIcon=line('M8 3Q12 7 16 3L21 6L19 11L17 10V21H7V10L5 11L3 6Z')
+const gloveIcon=line('M7 12V5.5A1.5 1.5 0 0 1 10 5.5V10V4A1.5 1.5 0 0 1 13 4V10V5A1.5 1.5 0 0 1 16 5V11V8A1.5 1.5 0 0 1 19 8V15Q19 21 13 21Q8 21 6 16L4 12.5Q5 10.5 7 12Z')
+const backIcon=line('M12 3L20 6V12Q20 18 12 21Q4 18 4 12V6Z M9 12L11 14L15 10')
 
 const day=(date,short)=>date.toLocaleDateString('pl-PL',{day:'numeric',month:short?'short':'long',...(short?{}:{year:'numeric'}),timeZone:'UTC'})
 // The next opponent under the shirt: who, where and in which competition.
@@ -7953,7 +7981,7 @@ function poster361(c,f,cfg,weather,date,cell,stake,art){
   const form=id=>league?String(f.t.table[id]?.[3]||''):''
   const played=league&&[a,b].some(id=>form(id))
   const [left,right]=sides361(a,b)
-  const side=(id,color)=>'<div class="side361" style="--club:'+color+'">'+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>Twój zespół</em>':'')+'</div>'
+  const side=(id,color)=>'<div class="side361" style="--club:'+color+'">'+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
@@ -7966,10 +7994,10 @@ function poster361(c,f,cfg,weather,date,cell,stake,art){
     '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     '<div class="facts361">'+
-      tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')))+
-      tile(crowdIcon,'Frekwencja',cfg.capacity?cfg.attendance.toLocaleString('pl-PL'):'—',cfg.capacity?'<span>z '+cfg.capacity.toLocaleString('pl-PL')+' miejsc</span>':'')+
+      tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
+        tile(backIcon,'Obrona rywali',cfg.units41.defence,'<span>'+defenceWord41(cfg.units41.defence)+'</span>')+
+      tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+
       tile(skyIcon361(weather),weather.hour,weather.label+(weather.temp==null?'':' · '+String(weather.temp).replace('-','−')+'°C'),'<span>'+wind+'</span>')+
-      tile(roleIcon,'Twoja rola',cfg.entry?'Z ławki · '+cfg.entry+'′':'Pierwszy skład','<span>'+(f.home?'gospodarze':'goście')+'</span>')+
     '</div></div>'
 }
 
