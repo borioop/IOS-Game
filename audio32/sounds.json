@@ -1,0 +1,586 @@
+{
+ "flow": "0lsrULWIxFPJCyRaBYmP",
+ "model": "eleven_text_to_sound_v3",
+ "sounds": {
+  "post": {
+   "node": "4r1pAuPR2yoPWD7iBD7N",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.9,
+   "keep": 3,
+   "label": "Słupek",
+   "trigger": "post"
+  },
+  "bar": {
+   "node": "FvZkw9kcHBfJKgjFllu6",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.9,
+   "keep": 3,
+   "label": "Poprzeczka",
+   "trigger": "bar"
+  },
+  "net": {
+   "node": "1XI8nMwIhHYeQintPU78",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 1.1,
+   "keep": 3,
+   "label": "Gol w tylną siatkę",
+   "trigger": "net"
+  },
+  "roofNet": {
+   "node": "7cLnonoWlbufOGxdI8f2",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 1.0,
+   "keep": 2,
+   "label": "Gol w górną siatkę",
+   "trigger": "roofNet"
+  },
+  "netLow": {
+   "node": "waiiHeqHYZ6sioFgFJUh",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 1.1,
+   "keep": 2,
+   "label": "Gol po ziemi",
+   "trigger": "net przy z<0.3"
+  },
+  "sideNet": {
+   "node": "XQRq3w8ehJY6Y2aIFaT1",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.8,
+   "keep": 2,
+   "label": "Boczna siatka",
+   "trigger": "sideNet"
+  },
+  "ground": {
+   "node": "IBQPl4cqSRzhe7VooKnf",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 3,
+   "label": "Odbicie · sucha murawa",
+   "trigger": "ground"
+  },
+  "groundWet": {
+   "node": "D56TmJ3jA8CRGiMxR2q5",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.6,
+   "keep": 3,
+   "label": "Odbicie · mokra murawa",
+   "trigger": "ground przy rain, wet"
+  },
+  "puddle": {
+   "node": "shFLEIFm7ecDEIKEqSNI",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.8,
+   "keep": 3,
+   "label": "Odbicie · kałuża",
+   "trigger": "mocne ground przy storm, rain"
+  },
+  "groundSnow": {
+   "node": "HNJRBsPaftrFjU88q3Dh",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.5,
+   "keep": 3,
+   "label": "Odbicie · śnieg",
+   "trigger": "ground przy snow"
+  },
+  "catch": {
+   "node": "kbz0h27C4mjw5moPxovH",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.55,
+   "keep": 2,
+   "label": "Złapanie piłki",
+   "trigger": "catch"
+  },
+  "kick": {
+   "node": "vLxr60lsOUG1F583DVr7",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 3,
+   "label": "Potężny strzał",
+   "trigger": "kick"
+  },
+  "soft": {
+   "node": "bdGi9opla7R0l16oX6XW",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.4,
+   "keep": 3,
+   "label": "Krótkie podanie",
+   "trigger": "kick pass"
+  },
+  "longPass": {
+   "node": "N8pSIUHkqMpgwFD2T0Gp",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 2,
+   "label": "Długie podanie",
+   "trigger": "kick pass power>=.62"
+  },
+  "volley": {
+   "node": "ICHyrUpKnnCc6njpGjMo",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 2,
+   "label": "Wolej",
+   "trigger": "kick volley"
+  },
+  "trap": {
+   "node": "JTANZkfeL7GvHXcV672g",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.4,
+   "keep": 2,
+   "label": "Przyjęcie piłki",
+   "trigger": "trap"
+  },
+  "dribble": {
+   "node": "QK1qAs2nqAidKWuWMPNq",
+   "seconds": 0.5,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.22,
+   "keep": 4,
+   "label": "Drybling",
+   "trigger": "dribble"
+  },
+  "block": {
+   "node": "yAEhmDCmD5h2Q26K7OJl",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 2,
+   "label": "Blok zawodnika",
+   "trigger": "block"
+  },
+  "header": {
+   "node": "4bbspaLdChDXBHqzPU9t",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.4,
+   "keep": 2,
+   "label": "Uderzenie głową",
+   "trigger": "kick header"
+  },
+  "tackle": {
+   "node": "iYvuMICaM1FayqFnE9R4",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.6,
+   "keep": 2,
+   "label": "Odbiór piłki",
+   "trigger": "steal"
+  },
+  "tip": {
+   "node": "6ZSQfQonLAN3g5uMgLqJ",
+   "seconds": 0.8,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.4,
+   "keep": 2,
+   "label": "Końce palców",
+   "trigger": "glove przy save tip, fingertip"
+  },
+  "dive": {
+   "node": "LnMwQGxNVgmZYoS6qsPP",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.7,
+   "keep": 2,
+   "label": "Upadek bramkarza",
+   "trigger": "lądowanie po rzucie"
+  },
+  "slide": {
+   "node": "MzWIaWDZp5TlzfTe0GWA",
+   "seconds": 1.2,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.9,
+   "keep": 2,
+   "label": "Wślizg",
+   "trigger": "tackle w pojedynku"
+  },
+  "kickWet": {
+   "node": "7DedH5VpFMrHXFOPmAF7",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.6,
+   "keep": 2,
+   "label": "Strzał na mokrym",
+   "trigger": "kick przy rain, storm, wet"
+  },
+  "whoosh": {
+   "node": "VKRRCimmF3vqeN3MRujO",
+   "seconds": 1.0,
+   "takes": 4,
+   "type": "hit",
+   "longest": 0.9,
+   "keep": 1,
+   "label": "Przejście powtórki",
+   "trigger": "start powtórki"
+  },
+  "whistleStart": {
+   "node": "b3hKpFmifX9knbiU2CwG",
+   "seconds": 1.5,
+   "takes": 4,
+   "type": "whistle",
+   "longest": 1.2,
+   "keep": 1,
+   "label": "Gwizdek · początek",
+   "trigger": "początek połowy, stały fragment"
+  },
+  "whistleEnd": {
+   "node": "6pL2QqCQf0sSwWfBTyGW",
+   "seconds": 3.0,
+   "takes": 4,
+   "type": "whistle",
+   "longest": 3.0,
+   "keep": 1,
+   "label": "Gwizdek · koniec",
+   "trigger": "koniec meczu"
+  },
+  "run": {
+   "node": "EP1uOMLCt7PFtLGwm9Jo",
+   "seconds": 4.0,
+   "takes": 2,
+   "type": "steps",
+   "longest": 0.26,
+   "keep": 8,
+   "label": "Bieg · sucha murawa",
+   "trigger": "krok zawodnika"
+  },
+  "runWet": {
+   "node": "rbOndiOJrKBPhWsYOY1L",
+   "seconds": 4.0,
+   "takes": 2,
+   "type": "steps",
+   "longest": 0.3,
+   "keep": 8,
+   "label": "Bieg · mokra murawa",
+   "trigger": "krok przy rain, storm, wet"
+  },
+  "chantOle": {
+   "node": "HFnssgXtD5sq0IeB2S24",
+   "seconds": 12.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 12.0,
+   "keep": 1,
+   "label": "Przyśpiewka · Ole",
+   "trigger": "losowo"
+  },
+  "chantDrum": {
+   "node": "kEC2zrxXi4rUkYDZdfRi",
+   "seconds": 15.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 15.0,
+   "keep": 1,
+   "label": "Przyśpiewka · bęben",
+   "trigger": "losowo, od średniego stadionu"
+  },
+  "chantCall": {
+   "node": "vsN9YuZNG6pMcfSUDr0D",
+   "seconds": 15.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 15.0,
+   "keep": 1,
+   "label": "Przyśpiewka · dwie trybuny",
+   "trigger": "losowo, duże stadiony"
+  },
+  "chantClap": {
+   "node": "mK4ri0hTwG0SAWNWkPcM",
+   "seconds": 10.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 10.0,
+   "keep": 1,
+   "label": "Rytmiczne klaskanie",
+   "trigger": "losowo"
+  },
+  "chantSmall": {
+   "node": "1pDSEyGnxoZzQePL2oeh",
+   "seconds": 10.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 10.0,
+   "keep": 1,
+   "label": "Kibice małego klubu",
+   "trigger": "losowo, małe boisko"
+  },
+  "chantHuh": {
+   "node": "sfekPHfKbhFmXlYL3U9l",
+   "seconds": 15.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 15.0,
+   "keep": 1,
+   "label": "Islandzkie klaskanie",
+   "trigger": "losowo, duże stadiony"
+  },
+  "roarSmall": {
+   "node": "vDZpCMBl0WLSL5sZSXpo",
+   "seconds": 7.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 6.5,
+   "keep": 1,
+   "label": "Gol · mały stadion",
+   "trigger": "gol gospodarzy, village"
+  },
+  "roarArena": {
+   "node": "KmeoMZRc76G4odbyIUCt",
+   "seconds": 10.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 9.0,
+   "keep": 1,
+   "label": "Gol · wielka arena",
+   "trigger": "gol gospodarzy, od 62 tys."
+  },
+  "woodwork": {
+   "node": "Oemt20iYGwqmLqiNDkks",
+   "seconds": 4.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 3.6,
+   "keep": 1,
+   "label": "Reakcja · obramowanie",
+   "trigger": "post, bar"
+  },
+  "save": {
+   "node": "oiDDDjwUzBVX1vE9DB9T",
+   "seconds": 5.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 4.4,
+   "keep": 1,
+   "label": "Reakcja · parada",
+   "trigger": "glove, catch przy mocnym strzale"
+  },
+  "skill": {
+   "node": "W7wPjcURPNUzyFrzobec",
+   "seconds": 3.0,
+   "takes": 4,
+   "type": "crowd",
+   "longest": 2.8,
+   "keep": 2,
+   "label": "Reakcja · drybling",
+   "trigger": "minięty obrońca"
+  },
+  "tension": {
+   "node": "JA8i8RqaCPxSLSrL8XAP",
+   "seconds": 5.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 5.0,
+   "keep": 1,
+   "label": "Narastające napięcie",
+   "trigger": "akcja pod bramką"
+  },
+  "boo": {
+   "node": "q77g46J6MRfcvAYrqKYG",
+   "seconds": 6.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 5.5,
+   "keep": 1,
+   "label": "Gwizdy kibiców",
+   "trigger": "karny na wyjeździe, kartka"
+  },
+  "missSmall": {
+   "node": "JJ32WPoe8MQcshq9B3qi",
+   "seconds": 3.0,
+   "takes": 4,
+   "type": "crowd",
+   "longest": 2.8,
+   "keep": 2,
+   "label": "Pudło · małe boisko",
+   "trigger": "miss, village"
+  },
+  "saveSmall": {
+   "node": "JZXqL7Jj5Q34Ps64RyoG",
+   "seconds": 4.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 3.6,
+   "keep": 1,
+   "label": "Parada · małe boisko",
+   "trigger": "glove, village"
+  },
+  "applause": {
+   "node": "jbUiZ2V638QBJtTWxyxV",
+   "seconds": 4.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 3.8,
+   "keep": 1,
+   "label": "Brawa",
+   "trigger": "celne podanie do przodu, odbiór"
+  },
+  "corner": {
+   "node": "DyvSZyjQWdyGl2A2eAHA",
+   "seconds": 6.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 6.0,
+   "keep": 1,
+   "label": "Doping przed rożnym",
+   "trigger": "rzut rożny"
+  },
+  "victory": {
+   "node": "Hw53MK5mkx7JLZLP1JyW",
+   "seconds": 10.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 9.5,
+   "keep": 1,
+   "label": "Koniec · wygrana",
+   "trigger": "koniec meczu"
+  },
+  "defeat": {
+   "node": "hDhGV2e5ULwZqiBD1WUR",
+   "seconds": 6.0,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 5.6,
+   "keep": 1,
+   "label": "Koniec · porażka",
+   "trigger": "koniec meczu"
+  },
+  "outrage": {
+   "node": "KACZBrS7TUZ9IbXq6cFt",
+   "seconds": 3.0,
+   "takes": 4,
+   "type": "crowd",
+   "longest": 2.8,
+   "keep": 1,
+   "label": "Oburzenie po faulu",
+   "trigger": "faul"
+  },
+  "thunder": {
+   "node": "7eJ0DXHL53v7tnhjr4F2",
+   "seconds": 6.0,
+   "takes": 2,
+   "type": "chant",
+   "longest": 6.0,
+   "keep": 2,
+   "label": "Grzmot w oddali",
+   "trigger": "storm, losowo"
+  },
+  "rainLight": {
+   "node": "ZyoBX3RY79ZkwgCUZpWs",
+   "seconds": 15.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Delikatny deszcz",
+   "trigger": "rain na małym boisku"
+  },
+  "rainHeavy": {
+   "node": "hj3qun4mte5gqbeu8abI",
+   "seconds": 20.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Intensywny deszcz",
+   "trigger": "rain"
+  },
+  "storm": {
+   "node": "l8ugalf7rINUOluhsJ4F",
+   "seconds": 20.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Silna ulewa",
+   "trigger": "storm"
+  },
+  "breeze": {
+   "node": "KCk0JYRePPVctt9Bt19S",
+   "seconds": 15.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Lekki wiatr",
+   "trigger": "wiatr 2–5 m/s"
+  },
+  "hush": {
+   "node": "nrL3QKsD2BK3Jok5bxOA",
+   "seconds": 8.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Cisza przed karnym",
+   "trigger": "rzut karny"
+  },
+  "crickets": {
+   "node": "eS91hyLCYBWJ5ZxoX9eX",
+   "seconds": 15.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Noc na wsi",
+   "trigger": "noc, village"
+  },
+  "birds": {
+   "node": "m6YvSx2bTddssxRAQOAx",
+   "seconds": 15.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Poranek na wsi",
+   "trigger": "rano, village"
+  },
+  "drip": {
+   "node": "a9dfACrmMcTSdr5rwAdP",
+   "seconds": 15.0,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0.0,
+   "keep": 1,
+   "label": "Po deszczu",
+   "trigger": "wet"
+  }
+ }
+}
