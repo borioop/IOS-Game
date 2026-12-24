@@ -25,20 +25,24 @@ const fs=require('node:fs')
   await go()
   await page.reload()
   assert.equal(await page.evaluate(()=>game.state.hero===game.state.players.find(p=>p===game.state.hero)&&game.state.hero.number),19)
-  for(let i=0;i<4;i++){
-    if(i===2){
+  // Actions come at random minutes, so half-time is met wherever it falls.
+  let halves=0
+  for(let i=0,guard=0;i<4&&guard<30;guard++){
+    if(await page.locator('.break31').count()){
+      halves++
       await page.waitForTimeout(380)
       await page.screenshot({path:'/tmp/half5.png'})
       await page.getByText('Wysokie',{exact:true}).click()
       await page.getByText('Napój +20',{exact:true}).click()
       await go()
+      continue
     }
-    if(i)await go()
+    if(await page.evaluate(()=>!!game.feed)){await go();continue}
     // Synthetic resolved moments exercise the bridge independently of touch accuracy.
     await page.evaluate(i=>{
       const s=game.state
       s.phase='end'
-      s.final=i===3
+      s.final=s.bonus=i===3
       s.followUp=s.chainNext=null
       s.last=s.hero
       s.events=[{kind:i%2?'pass':'shot',number:19,contact:{power:.7}}]
@@ -46,7 +50,9 @@ const fs=require('node:fs')
       else s.finish='Gol!'
       document.querySelector('#next').click()
     },i)
+    i++
   }
+  assert.equal(halves,1)
   await go()
   await page.waitForFunction(()=>window.report)
   const r=await page.evaluate(()=>window.report)

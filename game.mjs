@@ -15,7 +15,7 @@ const starts=[[0,16],[-4,25],[0,19],[1,8],[-3,23],[0,21],[-33.5,1.05],[0,19],[0,
 const minutes=[6,14,23,31,40,52,61,70,79,87]
 export const SCENARIOS=starts.length
 
-export function create(scenario=0){
+export function create(scenario=0,shape){
   const [x,y]=starts[scenario]
   const hero=player('home',10,x,y)
   const keeper=player('keeper',1,x*.12+.35,1.15)
@@ -32,7 +32,7 @@ export function create(scenario=0){
   const s={scenario,ball,hero,keeper,mates,defenders,players:[hero,...mates,...defenders,keeper],
     time:0,elapsed:0,phase:'aim',message:prompts[scenario],score:[0,0],minute:minutes[scenario],
     wind:[.4,-1,0,.3,2,-.4,.2,0,0,.3][scenario],fatigue:.08,skill:.82,attrs:{...defaults},angle:0,
-    pressure:0,timing:1,kind:scenario===3?'header':scenario===9?'volley':'shot',quality:'',cooldown:0,events:[],fx:[]}
+    pressure:0,timing:1,shape:shape||[0,0],kind:scenario===3?'header':scenario===9?'volley':'shot',quality:'',cooldown:0,events:[],fx:[]}
   s.restart=scenario===4?'free':scenario===6?'corner':scenario===8?'penalty':null
   if(scenario===6){
     keeper.x=-.8
@@ -110,6 +110,7 @@ function fx(s,kind,b,extra){
 
 function launch(s,p,input,skill){
   s.offside=offsideAtKick(s,p)
+  s.kickLine31=input.kind==='pass'?offsideLine31(s):null
   s.assistCandidate=s.mates.includes(p) && s.last===s.hero && s.kind==='pass' && input.kind!=='pass'
   s.rebound=false
   s.trail=[]
@@ -482,6 +483,8 @@ function step(s,dt){
     if(Math.hypot(p.x,p.y)>27){
       Object.assign(b,{vx:0,vy:0,vz:0,z:.11})
       s.receiver={number:p.number,x:p.x,y:p.y}
+      // A counter-attack goes on: the partner plays the ball back near goal.
+      if(s.counter31){s.chainNext=true;return end(s,'Celne podanie')}
       return end(s,'Partner przejmuje piłkę')
     }
     // The partner aims for the far corner with a seeded error that grows
@@ -528,11 +531,18 @@ export function startRun(s){
   setupDuel(s)
 }
 
+// Distance from the goal line where offside starts, or null when it cannot
+// be given (corner, penalty, a rival shot).
+export function offsideLine31(s){
+  if(s.practice===3||s.enemyShot || ['corner','goalKick','throw','penalty'].includes(s.restart))return null
+  const line=[s.keeper,...s.defenders].map(p=>p.y).sort((a,b)=>a-b)[1]
+  return Math.min(52.5,line,s.ball.y)
+}
+
 // Snapshot at the kick. Penalise only a receiver who later plays the ball.
 export function offsideAtKick(s,kicker){
-  if(s.practice===3||s.enemyShot || ['corner','goalKick','throw','penalty'].includes(s.restart))return []
-  const line=[s.keeper,...s.defenders].map(p=>p.y).sort((a,b)=>a-b)[1]
-  const limit=Math.min(52.5,line,s.ball.y)
+  const limit=offsideLine31(s)
+  if(limit==null)return []
   return [s.hero,...s.mates].filter(p=>p!==kicker && p.y<limit-.01)
 }
 

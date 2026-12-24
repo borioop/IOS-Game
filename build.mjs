@@ -1,7 +1,7 @@
 // Bundle local named imports into isolated module scopes for a single offline file.
 import {readFileSync,writeFileSync} from 'node:fs'
 const source=name=>readFileSync(new URL(name,import.meta.url),'utf8')
-const scripts=['health','weather','physics','attributes','keeper','squad','duel','chain','game','scenarios','commentary','match','fx','sounds','approved','match19','match20','stadiumAudio','view','contact','strikeView','practice','main'].map(name=>{
+const scripts=['health','weather','physics','attributes','keeper','squad','duel','chain','frame31','game','scenarios','clock31','commentary','match','fx','sounds','approved','match19','match20','stadiumAudio','view','contact','strikeView','practice','main'].map(name=>{
   const names=[]
   const body=source(name+'.mjs')
     .replace(/^import (\{.*\}) from '\.\/(\w+)\.mjs'/gm,'const $1 = modules.$2;')

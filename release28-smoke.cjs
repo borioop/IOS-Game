@@ -64,7 +64,7 @@ const assert=require('node:assert/strict')
     timeline.push(...game.feed.lines.map(l=>l.minute))
     document.querySelector('#go').click()
    }else{
-    timeline.push(Number(document.querySelector('header b').textContent.match(/(\d+)′/)[1]))
+    timeline.push(Number(document.querySelector('header b').textContent.match(/(\d+)(?:\+\d+)?′/)[1]))
     if(game.state.final)break
     game.state.phase='end'
     document.querySelector('#next').click()
@@ -73,7 +73,7 @@ const assert=require('node:assert/strict')
   return timeline
  })
  assert.deepEqual(minutes,minutes.slice().sort((a,b)=>a-b))
- assert.equal(minutes.at(-1),87)
+ assert.ok(minutes.at(-1)>=45&&minutes.at(-1)<=90)
  console.log(minutes)
  assert.deepEqual(errors,[])
  console.log('v28 OK')
