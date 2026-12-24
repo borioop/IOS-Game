@@ -6,15 +6,69 @@ const surfaces={
 }
 const fronts=['clear clear mist','mist clear clear','clear rain wet','mist rain storm','rain storm rain','rain wet clear','snow snow snow','wet rain wet','clear clear clear']
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
-export function climate(seed,minute){
+// Climate of the host country. Average afternoon temperature in °C from January
+// to December, chance of rain in the winter and summer half-year, chance of fog.
+const zones31={
+ polska:['0 2 7 13 18 22 24 24 19 13 6 2',.36,.34,.13],niemcy:['3 5 9 14 19 22 24 24 20 14 8 4',.4,.34,.11],
+ anglia:['7 8 11 13 16 19 22 21 19 15 11 8',.5,.38,.09],francja:['6 8 12 15 19 23 26 26 22 16 11 7',.41,.27,.09],
+ hiszpania:['12 14 17 19 23 28 32 31 27 21 16 12',.27,.1,.04],wlochy:['9 11 15 18 23 27 31 30 26 20 14 10',.34,.17,.1],
+ polnoc:['-3 -2 2 8 15 19 22 20 14 8 3 -1',.4,.36,.09],wyspy:['3 3 4 7 10 13 15 14 11 8 5 3',.55,.42,.12],
+ wschod:['-3 -2 4 13 20 23 26 25 19 12 4 -1',.35,.31,.12],balkany:['4 6 12 17 22 26 29 29 24 18 11 5',.33,.24,.1],
+ srodziemne:['13 14 16 20 25 29 32 32 28 24 19 15',.36,.05,.03],kaukaz:['4 6 11 17 22 27 31 31 26 19 11 6',.25,.22,.08],
+ tropiki:['30 30 31 31 30 30 29 29 29 30 30 30',.3,.48,.01],pustynia:['19 21 25 30 34 37 38 38 35 31 25 21',.08,.01,.03],
+ poludnie:['28 27 25 22 18 15 15 17 19 22 25 27',.24,.3,.06],amerykaN:['7 9 14 19 24 29 31 30 27 21 14 9',.31,.3,.06],
+ azja:['6 8 13 18 23 26 30 31 27 22 16 10',.2,.43,.04]
+}
+const homes31={
+ polska:'Polska Czechy Słowacja Węgry Austria Szwajcaria Liechtenstein',niemcy:'Niemcy Dania Luksemburg',
+ anglia:'Anglia Walia Szkocja Irlandia Irlandia_Północna Holandia Belgia',francja:'Francja Andora',hiszpania:'Hiszpania Portugalia Gibraltar',
+ wlochy:'Włochy San_Marino',polnoc:'Norwegia Szwecja Finlandia Estonia Łotwa Litwa',wyspy:'Islandia Wyspy_Owcze',
+ wschod:'Białoruś Ukraina Mołdawia Kazachstan',balkany:'Serbia Bułgaria Rumunia Bośnia_i_Hercegowina Kosowo Macedonia_Północna Słowenia Chorwacja',
+ srodziemne:'Grecja Cypr Malta Izrael Turcja Albania Czarnogóra Tunezja Maroko Algieria',kaukaz:'Gruzja Armenia Azerbejdżan Uzbekistan Iran',
+ tropiki:'Brazylia Kolumbia Ekwador Peru Kostaryka Panama Jamajka Nigeria Ghana Kamerun Senegal Wybrzeże_Kości_Słoniowej',
+ pustynia:'Katar Arabia_Saudyjska Egipt',poludnie:'Argentyna Urugwaj Chile Paragwaj Australia',amerykaN:'USA Meksyk Kanada',azja:'Japonia Korea_Południowa'
+}
+const zoneOf31=new Map(Object.entries(homes31).flatMap(([zone,names])=>names.split(' ').map(n=>[n.replaceAll('_',' '),zone])))
+// Season 1 starts on 1 July 2026. Calendar steps are about 15 hours apart.
+export function matchDay31(season,date){
+ return new Date(Date.UTC(2025+season,6,1+Math.floor(date*.63)))
+}
+export function placeOf31(country,day){
+ return {country,month:day.getUTCMonth(),day:day.getUTCDate()}
+}
+// Average for the exact day, blended between the middles of two months.
+export function average31({country,month,day=15}){
+ const zone=zones31[zoneOf31.get(country)||'polska'],values=zone[0].split(' ').map(Number)
+ const shift=(day-15)/30,next=(month+(shift<0?11:1))%12
+ return values[month]*(1-Math.abs(shift))+values[next]*Math.abs(shift)
+}
+function local31(mix,place,period){
+ const zone=zones31[zoneOf31.get(place.country)||'polska'],mean=average31(place)
+ const summer=place.month>3&&place.month<10
+ const south=zone===zones31.poludnie
+ const hour=['Rano','Zachód','Noc'][mean>27?1+mix(2)%2:mix(2)%3]
+ const temp=Math.round(mean+(mix(21)%1000)/1000*8-4-(hour==='Noc'?3:hour==='Zachód'?1:0))
+ const roll=(mix(1)%1000)/1000,wet=zone[summer!==south?2:1],variant=mix(22)
+ let sky='clear'
+ if(roll<wet){
+   // Snow needs a cold day in the cold part of the year.
+   if(mean<=5&&temp<=1)sky='snow'
+   else{
+     sky=['rain rain wet','clear rain wet','rain wet clear','wet rain rain','rain storm wet','mist rain wet'][variant%6].split(' ')[period]
+     if(sky==='storm'&&temp<9)sky='rain'
+     if(sky==='mist'&&mean>20)sky='clear'
+   }
+ }else if(roll<wet+zone[3]*(mean<14?1.6:.4))sky=period<2?'mist':'clear'
+ return {sky,hour,temp}
+}
+export function climate(seed,minute,place=null){
  const mix=n=>{let v=(seed+Math.imul(n,0x9e3779b9))>>>0;v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return (v^(v>>>16))>>>0}
  const period=minute<32?0:minute<64?1:2
- const sky=fronts[mix(1)%fronts.length].split(' ')[period]
+ const {sky,hour,temp}=place?local31(mix,place,period):{sky:fronts[mix(1)%fronts.length].split(' ')[period],hour:['Rano','Zachód','Noc'][mix(2)%3]}
  const [label,bounce,skid,friction]=surfaces[sky]
- const hour=['Rano','Zachód','Noc'][mix(2)%3]
  const base=(mix(3)%11)-5, gust=(mix(4+Math.floor(minute/10))%7)-3
  const wind=clamp(base+gust+(sky==='storm'?Math.sign(base||1)*4:0),-11,11)
- return {sky,hour,wind,bounce,skid,friction,label:sky==='clear'&&hour!=='Rano'?'Pogodnie':label}
+ return {...(temp==null?{}:{temp}),sky,hour,wind,bounce,skid,friction,label:sky==='clear'&&hour!=='Rano'?'Pogodnie':label}
 }
 export function skyCell(env,game){
  const row=game.theme?3:game.venue==='village'?0:game.venue==='town'?1:2
@@ -22,7 +76,7 @@ export function skyCell(env,game){
  return (col*33+0.5)+'% '+(row*33+0.5)+'%'
 }
 export function windText(w){
- return w.hour+' · '+w.label+'  '+(w.wind<0?'←':w.wind>0?'→':'—')+' '+Math.abs(w.wind)+' m/s'
+ return w.hour+' · '+w.label+(w.temp==null?'':' · '+String(w.temp).replace('-','−')+'°C')+(w.wind?'  '+(w.wind<0?'←':'→')+' '+Math.abs(w.wind)+' m/s':' · bez wiatru')
 }
 export function sceneLight(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
@@ -161,8 +215,10 @@ export function precipitation(c,w,h,env,close=false,stamp=performance.now()){
    }
  }
  if(close){
-   c.font='700 14px system-ui';c.fillStyle='#08152dd9';c.fillRect(w/2-117,h*.07-18,234,28)
-   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(windText(env),w/2,h*.07+1)
+   c.font='700 14px system-ui'
+   const text=windText(env),half=Math.max(117,c.measureText(text).width/2+14)
+   c.fillStyle='#08152dd9';c.fillRect(w/2-half,h*.07-18,half*2,28)
+   c.textAlign='center';c.fillStyle='#e5ff86';c.fillText(text,w/2,h*.07+1)
  }
  c.restore()
 }

@@ -6,10 +6,12 @@ import {privateRound} from './life.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
 import {leagues} from './season26.mjs'
+import {matchDay31,placeOf31} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
 import {cashLabel,shopRound,shopSetup} from './shop.mjs'
-import {starRating,account,info,team,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
+import {starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
+import {hash31} from './transfers31.mjs'
 import {premiums} from './contracts.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -118,8 +120,15 @@ export function activity(c,n,gain=2,reserved=false){
 export function recovery(c){
   return (c.life?.home?3:0)+Math.max(10,costs.rest-Math.max(0,c.age-30))
 }
+// A substitute has to earn more trust than a regular to start the next match.
+export function trustNeeded31(c){return c.world?.role31?.need??42}
 export function bench(c){
-  return c.ties[0]<42||c.energy<12
+  return c.ties[0]<trustNeeded31(c)||c.energy<12
+}
+// Substitutions come at a different minute in every match.
+export function entry31(c){
+  const [from,to]=c.world?.role31?.entry||(c.ties[0]<30?[55,72]:[46,62])
+  return from+Math.floor(hash31(c.previewSeed??c.seed??c.played,31)*(to-from+1))
 }
 export function duties(c,national=upcoming(c)?.national){
   const w=c.world
@@ -128,6 +137,13 @@ export function duties(c,national=upcoming(c)?.national){
   const best=w?w.power[national?w.nation:w.me]:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
   return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[2]>=best}
 }
+// Finals are played on neutral ground, everything else at the host's home.
+const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']
+export function place31(c,game){
+  const neutral=game.t.kind==='national'&&game.t.phase===3
+  const country=neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
+  return placeOf31(country,matchDay31(c.season,game.date))
+}
 export function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
@@ -135,7 +151,7 @@ export function setup(c){
   const game=upcoming(c)
   const config=shopSetup(c,{academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
-    entry:!trial&&bench(c)?46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
+    entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:.54+c.form*.012+c.morale*.002,
     keeper: .10+(trial?.62:.62+.045*(5-rival(c))),
     attrs:{speed:v,acceleration:v,strength:p,technique:t,vision:w,finishing:(t+p)/2+(c.role==='Napastnik'?.06:0),
@@ -147,6 +163,7 @@ export function setup(c){
     const distance=hex=>Math.hypot(...rgb(hex).map((v,i)=>v-rgb(home.color)[i]))
     const swap=distance(away.color)<96&&distance(away.accent)>distance(away.color)
     config.atHome=!!game.home
+    config.place=place31(c,game)
     config.capacity=(game.home?home:away).capacity
     const draw=((c.previewSeed??c.seed??0)%997)/997
     config.attendance=Math.round((config.capacity||0)*Math.min(1,.31+(home.level+away.level)*.003+draw*.18+(national?.13:0)))
@@ -234,9 +251,12 @@ export function settle(c,r){
       team.ga+=h
     }
   }
+  const promoted31=c.world?.role31&&!game?.national&&c.ties[0]>=c.world.role31.need
+  if(promoted31)delete c.world.role31
   c.energy=Math.max(0,Math.min(100,c.energy+recovery(c))-(r.energyUsed||0)+(r.drinkUsed?20:0))
   c.energy=Math.min(100,c.energy)
   c.log=['Wypłata +'+cashLabel(pay)+(extra?' · w tym premie dodatkowe '+cashLabel(extra):' · pensja i gole'),'Trener '+(change>=0?'+':'')+change+' · skuteczność akcji','Drużyna +'+(c.ties[1]-before.ties[1])+' · udane zagrania']
+  if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   const interval=5
   c.peaks=c.ability.map((v,i)=>Math.max(v,c.peaks?.[i]||0))
   if(!r.injury&&c.played%interval===0)c.ability.forEach((v,i)=>{

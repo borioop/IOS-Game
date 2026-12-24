@@ -48,9 +48,10 @@ const assert=require('node:assert/strict')
  c.reportStep='result'
  c.world.market={offers:[{id:0,salary:10,bonus:3,years:2,fee:2,reaction:-5}]}
  await load(c)
- await p.locator('summary').filter({hasText:'Niższa pensja'}).click()
+ await click('haggle0')
+ await click('split31variablex0')
  await snap('transfer','.box.offer')
- await click('variable0')
+ await click('deal0')
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']).world.market.signed.salary),8)
  assert.deepEqual(errors,[])
  console.log('OK')

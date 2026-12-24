@@ -53,14 +53,15 @@ test('bench appearances begin with a substitution and keep match time',()=>{
  const c=player();sign(c,1);welcome(c,false)
  const cfg=setup(c)
  let s=generate(72,0,cfg.limit,cfg.entry)
- assert.equal(s.minute,46)
+ assert.ok(s.minute>46&&s.minute<=90)
+ assert.ok(s.feed.every(l=>l.minute<=s.minute))
  assert.ok(s.feed.some(x=>x.text.includes('ławki')))
  while(!s.final){
-   const minute=s.minute
+   const tick=s.tick
    s=advanceMatch(s)
-   assert.ok(s.minute>minute)
+   assert.ok(s.tick>tick)
  }
- assert.equal(s.minute,87)
+ assert.ok(s.tick<=90+s.clock.first+s.clock.second)
 })
 test('twenty seasons of reports, choices and saves preserve season and career totals',async()=>{
  const {chooseStory}=await import('./stories.mjs')

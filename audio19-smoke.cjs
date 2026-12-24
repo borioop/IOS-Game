@@ -20,7 +20,11 @@ const assert=require('node:assert/strict')
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth))
   await p.screenshot({path:'/tmp/'+name+'16.png'})
  }
+ // The rain loop needs a match that starts in the rain at this ground.
+ const {setup}=await import('./career.mjs'),{climate}=await import('./weather.mjs')
+ const place=setup(c).place
  c.previewSeed=3
+ while(climate(c.previewSeed,1,place).sky!=='rain')c.previewSeed++
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
  await p.reload()
  await p.addInitScript(()=>{

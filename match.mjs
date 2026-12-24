@@ -1,6 +1,9 @@
 import {create} from './game.mjs'
 import {setupStage} from './chain.mjs'
-import {KINDS,build,plan,fairPress} from './scenarios.mjs'
+import {KINDS,build,plan,setupOf,fairPress,onside} from './scenarios.mjs'
+import {HOME31,FORMATIONS31} from './squad.mjs'
+import {holdLine31} from './frame31.mjs'
+import {clock31,at31,tick31,end31,next31} from './clock31.mjs'
 import {simulate,resultLines,chainLines,introLines,endLines,setupLines} from './commentary.mjs'
 
 // Highlight kinds (see scenarios.mjs). Chains start deep (three actions) or in
@@ -19,20 +22,51 @@ function generator(seed){
 function mirror(s){
   for(const p of [...s.players,s.ball]){p.x*=-1;p.vx*=-1}
 }
-// Every match draws its own twelve setups from the catalogue.
-export function generate(seed,index=0,limit=12,entry=0,rights=null){
-  let pick=plan(seed)[index]
-  if(rights&&rights[TYPES[pick.type]]===false){
+// Late in the game the score decides what kind of moment comes next.
+const ATTACK=['shot','header','volley','corner','breakaway','cross','cutback','rebound','cornerHeader','angle']
+const GUARD=['defend','intercept','breakaway','overload','lob']
+function fitScore(pick,random,minute,score,previous){
+  const lead=score[0]-score[1],name=TYPES[pick.type]
+  const want=minute>=68&&lead<0&&GUARD.slice(0,2).includes(name)&&random()<.75?ATTACK:minute>=68&&lead>0&&!GUARD.includes(name)&&random()<.42?GUARD:null
+  const pool=(want||(pick.type===previous?ATTACK:null))?.filter(n=>TYPES.includes(n)&&TYPES.indexOf(n)!==previous)
+  if(!pool?.length)return pick
+  const type=TYPES.indexOf(pool[Math.floor(random()*pool.length)])
+  return {type,setup:setupOf(type,Math.floor(random()*KINDS[type].count))}
+}
+// Kick-off to full time with a level score: used when a highlight is opened
+// on its own, without the match that led to it.
+function neutral(seed,index,limit,entry,clock){
+  const random=generator(seed^0x2f6b1d35)
+  let tick=entry?tick31(entry,0,clock):0
+  for(let i=0;i<=index;i++)tick=next31(random,tick,limit-i,[0,0],clock)
+  return tick
+}
+// Both formations stay the same for the whole match.
+export function shape31(seed){
+  const random=generator(seed^0x4b1d7e23)
+  return [Math.floor(random()*HOME31.length),Math.floor(random()*FORMATIONS31.length)]
+}
+// Every match draws its own setups from the catalogue and its own rhythm.
+export function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
+  const clock=clock31(seed)
+  const tick=live?live.tick:neutral(seed,index,limit,entry,clock),{minute,added}=at31(tick,clock)
+  let pick=plan(seed)[index%12]
+  const random=generator(seed^Math.imul(index+1,0x51633e2d))
+  if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type)
+  const right=TYPES[pick.type]==='freeCross'?'free':TYPES[pick.type]
+  if(rights&&rights[right]===false){
     const alternate=seedFor('shot',(seed+index+1)>>>0)
     pick=plan(alternate)[0]
   }
-  const {setup}=pick
-  const random=generator(seed^Math.imul(index+1,0x51633e2d))
-  const s=build(setup,Math.floor(random()*4294967296))
-  Object.assign(s,{matchSeed:seed,rights,index,limit,entry,minute:entry?Math.round(entry+index*(87-entry)/(limit-1)):limit===12?2+Math.floor(index*7.4+random()*5):Math.round(4+index*83/(limit-1)),final:index===limit-1})
-  if(index===0)s.feed=introLines(s.minute,s.score,generator(seed^0x1b873593),rights?.edge).concat(setupLines(s,s.score))
-  if(entry&&index===0)s.feed.splice(s.feed.length-setupLines(s,s.score).length,0,
-    {minute:entry,text:'Trener daje znak. Wchodzisz z ławki!',tone:'info',score:s.score.slice()})
+  const s=build(pick.setup,Math.floor(random()*4294967296),shape31(seed))
+  Object.assign(s,{matchSeed:seed,rights,index,limit,entry,minute,added,tick,clock,final:index===limit-1})
+  if(index===0){
+    const from=entry?tick31(entry,0,clock):0
+    const opening=introLines(entry?from+1:tick,s.score,generator(seed^0x1b873593),rights?.edge,clock)
+    if(entry)opening.push({minute:entry,text:'Trener daje znak. Wchodzisz z ławki!',tone:'info',score:s.score.slice()},
+      ...simulate(generator(seed^0x7a1c9e25),from,tick,s.score,rights?.edge,clock))
+    s.feed=opening.concat(setupLines(s,s.score))
+  }
   return s
 }
 
@@ -54,7 +88,7 @@ function carry(s,n,minute){
   n.attrs={...s.attrs}
   n.skill=s.skill
   n.fatigue=Math.min(.85,Math.max(0,s.fatigue+.025-(s.minute<=45&&minute>45?.12:0)))
-  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,minute,
+  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,
     wind:s.wind,attackSide:s.attackSide,finishAccuracy:s.finishAccuracy})
   n.keeper.skill=s.keeper.skill
   return n
@@ -67,12 +101,12 @@ export function nextInChain(s){
   const side=Math.max(-12,Math.min(12,(s.receiver?.x??0)*.55))
   let n
   if(stage===1){
-    n=create(1)
+    n=create(1,s.shape)
     n.seed=Math.floor(random()*4294967296)
     setupStage(n,1,side)
   }else{
     // Final third: shoot, or find a partner who finishes.
-    n=create(random()<.5?0:1)
+    n=create(random()<.5?0:1,s.shape)
     n.seed=Math.floor(random()*4294967296)
     const dx=side*.45
     for(const p of n.players){
@@ -80,6 +114,8 @@ export function nextInChain(s){
       p.x=Math.max(-32,Math.min(32,p.x+dx))
     }
     n.ball.x+=dx
+    holdLine31(n)
+    onside(n)
     n.pressing=random()<.5
     fairPress(n)
     n.chain={stage}
@@ -93,7 +129,7 @@ export function nextInChain(s){
 // A tip over the bar or round the post gives a corner in the same minute.
 export function followUp(s){
   const random=generator(s.seed^0x2545f491)
-  const n=create(6)
+  const n=create(6,s.shape)
   n.seed=Math.floor(random()*4294967296)
   carry(s,n,s.minute)
   if(s.ball.x>0)mirror(n)
@@ -103,12 +139,33 @@ export function followUp(s){
   return n
 }
 
+// Saves from before v31 know only the minute.
+function clockOf(s){
+  const clock=s.clock||clock31(s.matchSeed)
+  return {clock,tick:s.tick??tick31(s.minute,0,clock)}
+}
+// One goal down or level at the end: sometimes there is still one last chance.
+function lastChance(s){
+  const {clock,tick}=clockOf(s),lead=s.score[0]-s.score[1]
+  if(!s.final||s.bonus||s.limit>=11||lead>0||lead<-1||s.minute<62||tick>=end31(clock)-1)return false
+  return generator(s.matchSeed^0x19d3b7a1)()<(lead<0?.42:.26)
+}
 export function advanceMatch(s){
-  const n=generate(s.matchSeed,s.index+1,s.limit,s.entry,s.rights)
-  const random=generator(s.seed^0xa511e9b3)
+  const {clock,tick}=clockOf(s),bonus=s.final
+  const limit=bonus?s.limit+1:s.limit
   const score=s.score.slice()
+  const random=generator(s.seed^0xa511e9b3)
   const lines=resultLines(s,score,random)
-  lines.push(...simulate(random,s.minute,n.minute,score,s.rights?.edge),...setupLines(n,score))
+  const rhythm=generator(s.matchSeed^Math.imul(s.index+3,0x6c8e9cf5)^(score[0]*17+score[1]*101))
+  const from=bonus?Math.max(tick,tick31(90,0,clock)-1):tick
+  const next=next31(rhythm,from,limit-s.index-1,score,clock)
+  const n=generate(s.matchSeed,s.index+1,limit,s.entry,s.rights,{tick:next,score,type:s.type})
+  lines.push(...simulate(random,tick,next,score,s.rights?.edge,clock))
+  if(bonus){
+    n.bonus=true
+    n.intro='Ostatnia szansa! '+(n.intro||'')
+  }
+  lines.push(...setupLines(n,score))
   n.score=score
   n.attrs={...s.attrs}
   n.skill=s.skill
@@ -121,7 +178,7 @@ export function advanceMatch(s){
 export function proceed(s){
   if(s.chainNext&&s.chain&&s.chain.stage<2)return nextInChain(s)
   if(s.followUp==='corner')return followUp(s)
-  if(!s.final)return advanceMatch(s)
+  if(!s.final||lastChance(s))return advanceMatch(s)
   return null
 }
 
@@ -129,6 +186,7 @@ export function fullTime(s){
   const random=generator(s.seed^0x7feb352d)
   const score=s.score.slice()
   const lines=resultLines(s,score,random)
-  lines.push(...simulate(random,s.minute,91,score,s.rights?.edge),...endLines(score))
+  const {clock,tick}=clockOf(s)
+  lines.push(...simulate(random,tick,end31(clock)+1,score,s.rights?.edge,clock),...endLines(score,clock))
   return {lines,score}
 }

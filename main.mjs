@@ -2,7 +2,8 @@ import {climate,windText,skyCell} from './weather.mjs'
 import {incident} from './health.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
-import {create, press, act, update, next, intent} from './game.mjs'
+import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
+import {create, press, act, update, next, intent, offsideLine31} from './game.mjs'
 import {render,captureFrame,duelScale,weatherSound} from './view.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash} from './strikeView.mjs'
@@ -115,6 +116,8 @@ function restore(){
     const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
     s.players=saved.players
     Object.assign(report,saved.report)
+    marks31.push(...report.timeline.filter(scored31))
+    shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
     if(saved.stage==='half')halfTime(s)
     else if(saved.stage==='final')result(s)
     else start(s)
@@ -128,7 +131,7 @@ function record(s){
     report.attempts++
     if(ok)report.success++
     report.points+=points
-    report.actions.push({id:report.attempts,minute:s.minute,kind,ok,points,message:s.message,...details})
+    report.actions.push({id:report.attempts,minute:s.minute,...(s.added?{added:s.added}:{}),kind,ok,points,message:s.message,...details})
   }
   if(s.initialDuel){
     report.duels++
@@ -171,7 +174,7 @@ function record(s){
       report.minutes=Math.max(1,s.minute-(career.entry||0))
     }
     if(event.foul||event.injury){
-      report.incident={minute:s.minute,score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
+      report.incident={minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
     }
   }
 }
@@ -196,13 +199,69 @@ function newMatch(){
 // Commentary feed between highlights. Lines appear one by one; a tap shows
 // them all. The next highlight starts from the button or after a pause.
 const feedBox=$('#feed'),feedList=$('#feed ol'),feedClock=$('#feed .clock'),feedGo=$('#go')
+const sky31=minute=>climate(career.seed,minute,career.place||null)
+// The scoreboard is built once and then only its numbers change, so it never
+// moves while the commentary grows underneath.
+const clubs31=career?.clubs28||[{name:career?.teams?.[0]||'Moja drużyna',colors:['#dbff41','#0b1c3a']},{name:career?.teams?.[1]||'Rywale',colors:['#ff6238','#0b1c3a']}]
+const marks31=[]
+let shown31=null,board31=null
+const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
+function buildBoard31(){
+  const side=({name,colors})=>{
+    const el=document.createElement('div')
+    el.className='team28'
+    const mark=document.createElement('i')
+    mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
+    const monogram=document.createElement('em')
+    monogram.textContent=name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+    mark.append(monogram)
+    const label=document.createElement('span')
+    label.textContent=name
+    el.append(mark,label)
+    return el
+  }
+  const center=document.createElement('div'),score=document.createElement('b'),time=document.createElement('small')
+  center.className='result28'
+  center.append(score,time)
+  feedClock.replaceChildren(side(clubs31[0]),center,side(clubs31[1]))
+  board31={score,time,center}
+}
+function showScore31(score,flash){
+  if(!board31)buildBoard31()
+  const text=score.join(' – ')
+  if(board31.score.textContent!==text)board31.score.textContent=text
+  if(flash){
+    board31.center.classList.remove('ours','theirs')
+    void board31.center.offsetWidth
+    board31.center.classList.add(flash)
+  }
+}
+function showTime31(tick){
+  if(!board31)buildBoard31()
+  const clock=feed?.clock||noClock31,end=end31(clock)
+  const text=label31(at31(Math.max(1,Math.min(end,tick)),clock))
+  if(board31.time.textContent!==text)board31.time.textContent=text
+  const share=t=>Math.max(0,Math.min(100,100*t/end))+'%'
+  const line=$('#line31')
+  line.style.setProperty('--now',share(tick))
+  line.style.setProperty('--half',share(45+clock.first))
+  if(line.childElementCount-1!==marks31.length){
+    while(line.childElementCount>1)line.lastChild.remove()
+    for(const l of marks31){
+      const dot=document.createElement('i')
+      dot.className=l.tone
+      dot.style.left=share(tick31(l.minute,l.added,clock))
+      line.append(dot)
+    }
+  }
+}
 function showSky(env){
  if(feed)feed.liveWeather=env
  feedBox.dataset.sky=env.sky;feedBox.dataset.hour=env.hour
  feedBox.style.setProperty('--pos',skyCell(env,career))
  $('#forecast').textContent=windText(env)
  $('#conditions').hidden=false
- $('#pace').hidden=!feed?.moment
+ $('#pace').disabled=!feed?.moment
 }
 function backdrop(half){
   const venue=career?.venue||'stadium'
@@ -211,33 +270,35 @@ function backdrop(half){
   feedBox.dataset.break=half?'yes':'no'
   feedBox.dataset.theme=theme
   feedBox.style.setProperty('--pos',(frame%2)*100+'% '+Math.floor(frame/2)*50+'%')
-  if(half&&career&&!practicing)showSky(climate(career.seed,45))
-  feedBox.querySelector('.tag').textContent=half?'Przerwa':career?.trial?'Sparing klubowy':'Komentarz na żywo'
+  if(half&&career&&!practicing)showSky(sky31(45))
+  feedBox.querySelector('.tag').textContent=half?'Przerwa':career?.trial?'Sparing klubowy':'Na żywo'
 }
-function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quick=false}={}){
+function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quick=false,clock=null}={}){
   backdrop(false)
   feedList.textContent=''
-  feed={lines:lines||[],shown:0,timer:quick?.55:.8,then,auto,quick,wait:0}
-  const panel=$('#conditions')
-  panel.hidden=!moment||!career||practicing
-  if(!panel.hidden){
-    feed.moment=moment
-    $('#forecast').textContent=windText(moment.weather)
-    $('#pace').textContent='Intensywność · '+paceLabels[report.workRate]
-    feedBox.dataset.sky=moment.weather.sky
-    feedBox.dataset.hour=moment.weather.hour
-  }
-  if(career&&!practicing)showSky(moment?.weather||state?.weather||climate(career.seed,1))
+  clock=clock||moment?.clock||state?.clock||(career?clock31(career.seed):noClock31)
+  feed={lines:lines||[],shown:0,timer:quick?.3:.5,then,auto,quick,wait:0,clock}
+  if(moment&&career&&!practicing)feed.moment=moment
+  $('#pace').textContent='Intensywność · '+(report?paceLabels[report.workRate]:'')
+  if(career&&!practicing)showSky(moment?.weather||state?.weather||sky31(1))
   feedGo.textContent=label
   feedGo.hidden=true
-  feedClock.replaceChildren()
   feedBox.hidden=false
   document.body.classList.add('feeding')
+  // Start from what the player already knows: the last score on the board and
+  // the minute of the last action.
+  const first=feed.lines[0]
+  if(!shown31||moment?.index===0&&!moment.followed&&!moment.chain?.stage)shown31=[0,0]
+  if(first&&!report&&first.minute===0)marks31.length=0
+  feed.tick=first?Math.min(tickOf31(first),state?.tick??tickOf31(first)):0
+  showScore31(shown31)
+  showTime31(feed.tick)
   if(!feed.lines.length)finishFeed()
 }
+const tickOf31=l=>tick31(l.minute||1,l.added||0,feed?.clock||noClock31)
 function revealLine(){
   const l=feed.lines[feed.shown++]
-  if(career&&!practicing)showSky(climate(career.seed,l.minute||1))
+  if(career&&!practicing)showSky(sky31(l.minute||1))
   const li=document.createElement('li')
   li.className=l.tone
   const side=l.side??(l.tone==='against'?1:['goal','you'].includes(l.tone)?0:null)
@@ -248,39 +309,36 @@ function revealLine(){
     li.classList.add('event28')
   }
   const minute=document.createElement('span')
-  minute.textContent=(l.minute||1)+'′'
+  minute.textContent=label31(l)
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
-  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')?'commentary':'sync')
-  feedClock.textContent=(career?.teams?.[0]||'MY')+'  '+l.score.join(' – ')+'  '+(career?.teams?.[1]||'RYW')+'　'+(l.minute||1)+'′'
-  if(career?.clubs28){
-    const parts=career.clubs28.map(({name,colors},i)=>{
-      const el=document.createElement('div')
-      el.className='team28'
-      const mark=document.createElement('i')
-      mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
-      const monogram=document.createElement('em')
-      monogram.textContent=name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
-      mark.append(monogram)
-      el.append(mark,document.createTextNode(name))
-      return el
-    })
-    const center=document.createElement('div')
-    center.className='result28'
-    const time=document.createElement('small')
-    time.textContent=(l.minute||1)+'′'
-    center.append(l.score.join(' – '),time)
-    feedClock.replaceChildren(parts[0],center,parts[1])
-  }
-  li.scrollIntoView({block:'end'})
+  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,scored31(l)?'commentary':'sync')
+  const goal=scored31(l)
+  if(goal&&!marks31.some(m=>m.minute===l.minute&&(m.added||0)===(l.added||0)&&m.tone===l.tone&&m.score.join()===l.score.join()))marks31.push(l)
+  feed.tick=tickOf31(l)
+  showScore31(l.score,goal?(l.tone==='goal'?'ours':'theirs'):null)
+  shown31=l.score.slice()
+  showTime31(feed.tick)
+  // Only a full list scrolls, and only the list.
+  if(feedList.scrollHeight>feedList.clientHeight+2)feedList.scrollTo({top:feedList.scrollHeight,behavior:feed.skip?'auto':'smooth'})
+}
+// The next line takes longer after a goal, and the clock runs in between.
+// An hour watched from the bench still fits in about seven seconds.
+function pause31(){
+  const last=feed.lines[feed.shown-1]
+  return (feed.quick?.55:Math.max(.28,Math.min(.85,6/feed.lines.length)))+(last&&scored31(last)?.75:0)
 }
 function stepFeed(dt){
   if(!feed)return
   feed.timer+=dt
-  const gap=feed.quick?.55:.8
-  while(feed.shown<feed.lines.length&&feed.timer>=gap){
-    feed.timer-=gap
+  while(feed.shown<feed.lines.length&&feed.timer>=pause31()){
+    feed.timer-=pause31()
     revealLine()
+  }
+  const coming=feed.lines[feed.shown]
+  if(coming){
+    const share=Math.min(1,feed.timer/pause31()),to=tickOf31(coming)
+    showTime31(Math.floor(feed.tick+Math.max(0,to-feed.tick)*share))
   }
   if(feed.shown>=feed.lines.length){
     feedGo.hidden=false
@@ -298,6 +356,7 @@ function finishFeed(){
 }
 feedBox.onpointerdown=e=>{
   if(!feed||e.target===feedGo||e.target.closest('#conditions'))return
+  feed.skip=true
   while(feed.shown<feed.lines.length)revealLine()
 }
 feedGo.onclick=()=>{
@@ -308,11 +367,15 @@ feedGo.onclick=()=>{
 function halfTime(s){
   persist(s,'half')
   const panel=document.createElement('section')
-  panel.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:6px'
+  panel.className='break31'
+  const energy=document.createElement('p')
+  panel.append(energy)
   const choices=[]
   function refresh(){
-    for(const [button,key] of choices)button.style.background=report.workRate===key?'#17865d':'#091923'
-  feedClock.textContent='45′ · Energia '+Math.round(100*(1-fatigue()))+'%'
+    for(const [button,key] of choices)button.setAttribute('aria-pressed',report.workRate===key)
+    const left=Math.round(100*(1-fatigue()))
+    energy.textContent='Energia '+left+'%'
+    energy.style.setProperty('--left',left+'%')
   }
   for(const [key,text] of [['low','Niskie'],['medium','Średnie'],['high','Wysokie']]){
     const button=document.createElement('button')
@@ -329,11 +392,12 @@ function halfTime(s){
   }
   panel.onpointerdown=e=>e.stopPropagation()
   feedGo.before(panel)
-  showFeed([{minute:45,score:s.halfScore||state?.score||s.score,text:'Przerwa · wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
+  const clock=s.clock||clock31(career.seed)
+  showFeed([{minute:45,added:clock.first,tone:'half',score:s.halfScore||state?.score||s.score,text:'Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
     panel.remove()
     report.half=true
     begin(s)
-  },{label:'Druga połowa →',auto:false})
+  },{label:'Druga połowa →',auto:false,clock})
   backdrop(true)
   revealLine()
   weatherSound(feed.liveWeather,null,'half')
@@ -375,12 +439,13 @@ function begin(s){
     }
     s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
     s.initialRestart=s.restart
+    s.captain31=!practicing&&!!career.rights?.captain
     s.leftFoot=career.leftFoot
     Object.assign(s.attrs,career.attrs)
     applyPace(s)
     if(!practicing){
       s.challenge=career.challenge||0
-      s.weather=climate(career.seed,s.minute)
+      s.weather=sky31(s.minute)
       if(career.conditions?.wind!=null)s.weather.wind=career.conditions.wind
       s.wind=s.weather.wind
       s.ball.surface=s.weather
@@ -405,7 +470,7 @@ function begin(s){
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }
-  if(s.feed?.length)showFeed(s.feed,()=>start(s),{moment:s,quick:s.minute===state?.minute})
+  if(s.feed?.length)showFeed(s.feed,()=>start(s),{moment:s,quick:s.minute===state?.minute&&(s.added||0)===(state?.added||0)})
   else start(s)
 }
 
@@ -574,7 +639,7 @@ canvas.onpointerup=e=>{
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
   const [home,away]=career?.teams||['MY','RYW']
-  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+state.minute+'′'
+  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }
 function drawField(){
@@ -608,9 +673,10 @@ function drawField(){
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
+  if(aim&&state.hint31&&!state.events.length)caption=state.hint31
   if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
   if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
-  if(drag?.mate&&aim)caption='Ustaw partnera · do 6 m od pozycji wyjściowej'
+  if(drag?.mate&&aim)caption=drag.mate.y<(offsideLine31(state)??-9)-.01?'Partner na spalonym · cofnij go za linię':'Ustaw partnera · do 6 m od pozycji wyjściowej'
   if(drag&&aim&&!drag.base){
     const input=readPull(drag.event)
     const width=Math.min(210,innerWidth*.5)

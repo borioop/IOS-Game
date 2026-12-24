@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {isDeepStrictEqual} from 'node:util'
 import {generate,advanceMatch,TYPES} from './match.mjs'
 import {create,act,update,press,offsideAtKick,intent} from './game.mjs'
 
@@ -10,7 +11,8 @@ test('1200 scheduled highlights are random per match, reproducible, finite and p
     const order=[]
     for(let index=0;index<12;index++){
       assert.equal(s.index,index)
-      assert.equal(s.setup,generate(seed,index).setup)
+      // Until the closing stages the score does not change what comes next.
+      if(s.minute<68&&order.length<8&&s.type===generate(seed,index).type)assert.equal(s.setup,generate(seed,index).setup)
       if(order.length)assert.notEqual(s.type,order.at(-1),'never the same kind twice in a row')
       order.push(s.type)
       modes.add(s.type)
@@ -30,7 +32,11 @@ test('1200 scheduled highlights are random per match, reproducible, finite and p
       }
       assert.equal(s.phase,'end','seed '+seed+' index '+index)
       assert.ok(s.players.every(p=>Number.isFinite(p.x+p.y)))
-      if(!s.final)s=advanceMatch(s)
+      if(!s.final){
+        const again=advanceMatch(structuredClone(s))
+        s=advanceMatch(s)
+        assert.ok(isDeepStrictEqual([s.setup,s.tick,s.feed],[again.setup,again.tick,again.feed]),'the same match replays the same way')
+      }
     }
     assert.ok(new Set(order).size>=6,'a match mixes kinds')
     assert.equal(new Set(setups).size,setups.size)

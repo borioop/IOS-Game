@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {shotFrame} from './view.mjs'
+import {shotFrame} from './frame31.mjs'
 import {create} from './game.mjs'
 test('a closer shot has a tighter frame, with room for an available runner',()=>{
  const s=create(0)
