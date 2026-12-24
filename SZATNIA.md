@@ -13,15 +13,17 @@ Node.js 22 lub nowszy. Uruchom w katalogu repozytorium.
 
 ```sh
 node build-career.mjs
+node build-app.mjs
 node --test
 node engine-smoke.cjs
 node career-smoke.cjs
 node start-smoke.cjs
 node ui-smoke.cjs
 node world-smoke.cjs
+node release34-smoke.cjs
 ```
 
-Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).
+Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery, a `node build-app.mjs` pliki aplikacji w `ios/Web`. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).
 
 ## Zakres tej wersji
 

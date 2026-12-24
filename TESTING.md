@@ -1,10 +1,12 @@
 # ONE TOUCH • uruchamianie i testy
 
-W katalogu IOS-Game użyj Node 24 i Pythona 3. Gra nie ma zależności wykonawczych poza przeglądarką. Polecenie budowania tworzy samodzielny plik one-touch.html (jest też w repozytorium, gotowy do otwarcia; po zmianach w kodzie zbuduj go ponownie przed commitem). Serwer udostępnia też wersję modułową pod ścieżką główną.
+W katalogu IOS-Game użyj Node 24 i Pythona 3. Gra nie ma zależności wykonawczych poza przeglądarką. Polecenie budowania tworzy samodzielny plik one-touch.html (jest też w repozytorium, gotowy do otwarcia; po zmianach w kodzie zbuduj wszystkie wersje ponownie przed commitem, bo test porównuje `ios/Web` ze źródłami). Serwer udostępnia też wersję modułową pod ścieżką główną.
 
 ```sh
-node --test
 node build.mjs
+node build-career.mjs
+node build-app.mjs
+node --test
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
