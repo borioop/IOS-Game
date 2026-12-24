@@ -5,6 +5,7 @@ import {teamData,upcoming} from './world.mjs'
 import {countries} from './season26.mjs'
 import {matchDay31} from './weather.mjs'
 import {character} from './character.mjs'
+import {chains38,mates38,keys38,room38,names38,farewellRoom38} from './room38.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
 export const turn37=c=>c.played+(c.missed||0)
 export function kin37(c){
@@ -79,10 +80,18 @@ export function pay37(c,cost){
 }
 // The evening goes to one person only. `who` is family, friend or study.
 export function spend37(c,who,i){
- const x=times37(c)[who]?.[i]
+ const mate=who==='room'&&mates38[keys38[i]],person=mate&&room38(c)?.people[keys38[i]]
+ const x=who==='room'?person:times37(c)[who]?.[i]
  if(busy(c)||!x)return false
  const k=kin37(c)
- if(who==='study'){
+ if(mate){
+  const [title,bond,mood,energy,coach,squad]=mate.way
+  if(c.energy+energy<0)return false
+  person.tie=cap(person.tie+bond);person.seen=c.played
+  c.morale=cap(c.morale+mood);c.energy=cap(c.energy+energy);c.ties[0]=cap(c.ties[0]+coach);c.ties[1]=cap(c.ties[1]+squad)
+  k.last=title
+  c.log.unshift(title+' · '+person.name+' +'+bond)
+ }else if(who==='study'){
   const effort=style37(c)==='Pracoholik'?0:x.energy
   if(x.cost>c.cash||c.energy<effort)return false
   if(x.cost)pay37(c,x.cost)
@@ -290,7 +299,9 @@ export const chains37={
   ['wakacje-namiot','Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.','Jedź pod namiot',{F:9,M:8},'Zostań na obozie',{T:7,E:5}],
   ['wakacje-plaza','Plaża z bliskimi albo trzy tygodnie z trenerem od szybkości. Przerwa jest tylko jedna.','Leć na plażę z rodziną',{R:9,M:8,PLN:-40},'Trenuj przez całe lato',{T:8,D:3}],
   ['wakacje-jezioro','Ciało prosi o spokój, a agent o zdjęcia z egzotycznych wakacji.','Wynajmij dom nad jeziorem dla całej rodziny',{R:11,M:7,PLN:-90},'Pojedź na turniej charytatywny',{K:9,M:4}]],
-  start:c=>[0,0,1,2][stage37(c)]}
+  start:c=>[0,0,1,2][stage37(c)]},
+ // The dressing room and the public image use the same rules.
+ ...chains38
 }
 const keys=Object.keys(chains37)
 export const scenes37=[]
@@ -306,7 +317,7 @@ export function scene37(id){
 }
 export function text37(c,text){
  const k=c.kin37
- return text.replace('{partner}',k?.partner?.name||'Partnerka').replace('{dziecko}',k?.kid?.name||'Dziecko')
+ return names38(c,text).replace('{partner}',k?.partner?.name||'Partnerka').replace('{dziecko}',k?.kid?.name||'Dziecko')
 }
 export const act37=(id,i)=>scene37(id)?.acts?.[scene37(id).j+'.'+i]
 function open(c,key){
@@ -320,23 +331,34 @@ export function pick37(c,r){
  const ask=(key,j)=>{
   const m=chains37[key]
   if(j===0&&open(c,key))k.book[key]={path:[],mark:m.again?.(c),next:m.start?.(c)??0}
-  k.at37=c.played
+  k[m.room?'at38':'at37']=c.played
+  if(m.room)Object.assign(k.book[key],{club:c.world.me,id:m.who&&room38(c).people[m.who].id})
   return id37(key,k.book[key].next)
  }
  const urgent=keys.find(key=>chains37[key].now&&open(c,key)&&chains37[key].when(c,r))
  if(urgent)return ask(urgent,0)
- if(c.world.end||c.played-(k.at37??-9)<4)return
+ if(c.world.end||k.stake)return
+ // Home and the dressing room each keep their own distance between scenes.
+ const rested=key=>c.played-(k[chains37[key].room?'at38':'at37']??-9)>=(chains37[key].room?5:4)
+ const people=room38(c).people
+ for(const key of keys){
+  const {who,room}=chains37[key],x=k.book[key]
+  // He left, or you did: the story ends with him.
+  if(room&&x?.next!=null&&x.club!=null&&(x.club!==c.world.me||who&&x.id!==people[who].id)){delete x.next;delete x.due;delete x.year}
+ }
  const due=keys.filter(key=>{
   const x=k.book[key]
-  if(x?.next==null||x.due>c.played||x.year>c.season||k.stake)return false
+  if(!rested(key)||x?.next==null||x.due>c.played||x.year>c.season)return false
   // A story about a partner waits until there is one, or ends with the relationship.
   if(['dziecko','przeprowadzka'].includes(key)&&!love(c)&&!(key==='dziecko'&&k.kid)){delete x.next;return false}
   if(key==='przeprowadzka'&&!foreign37(c)){delete x.next;delete k.apart;return false}
   return key!=='mieszkanie'||c.cash>=8
  }).sort((a,b)=>(k.book[a].due||0)-(k.book[b].due||0))[0]
  if(due)return ask(due,1)
- const fresh=keys.find(key=>!chains37[key].now&&open(c,key)&&chains37[key].when(c,r))
- if(fresh)return ask(fresh,0)
+ const fresh=keys.filter(key=>!chains37[key].now&&rested(key)&&open(c,key)&&chains37[key].when(c,r))
+ // Take turns, so that neither side waits for the other to run out of stories.
+ const turn=fresh.find(key=>!!chains37[key].room===((k.at38??-9)<(k.at37??-9)))??fresh[0]
+ if(turn)return ask(turn,0)
 }
 export function resolve37(c,index){
  const s=scene37(c.story)
@@ -356,8 +378,13 @@ export function resolve37(c,index){
  else if(act==='near')delete k.apart
  else if(act==='lang')k.study.jezyk=Math.min(4,(k.study.jezyk||0)+2)
  else if(act==='visit')k.visit=turn37(c)
+ else if(act==='bet'&&c.world)room38(c).bet=true
  else if(act==='split')split37(c)
  else if(act)k.kid={name:act,season:c.season,played:c.played}
+ if(s.room){
+  if(c.world)for(const key of keys38)if(s.line[3+index*2][mates38[key].code]>0)room38(c).people[key].seen=c.played
+  return true
+ }
  k.album.push({id:c.story,index,season:c.season,age:c.age,...(/\{/.test(s.line[1])?{name:s.key==='dziecko'&&s.j>1?k.kid?.name:k.partner?.name}:{})})
  k.album=k.album.slice(-160)
  return true
@@ -368,6 +395,7 @@ export function farewell37(c){
  const rows=[['Rodzina',k.family>=70?'Mama, tata i Zuza stoją w pierwszym rzędzie. Tata trzyma szalik z twojego debiutu.':k.family>=40?'Rodzice przyszli na ostatni mecz. Mama płacze już przy hymnie.':'Miejsca dla rodziny są puste. Mama dzwoni wieczorem.']]
  rows.push(['Igor',k.friend>=70?'Igor przyprowadził całe podwórko. Śpiewają głośniej niż trybuna za bramką.':k.friend>=40?'Igor macha z góry trybuny. Umawiacie się na jutro na orliku.':'Igor przysyła krótką wiadomość: „Dobra robota”.'])
  if(c.life?.since)rows.push(['Dom',[k.partner?.name||'Partnerka',k.kid?.name].filter(Boolean).join(' i ')+(k.kid?' czekają':' czeka')+' przy tunelu. Pierwszy wolny weekend od lat.'])
+ if(c.world)rows.push(farewellRoom38(c))
  rows.push(['Od jutra',d.trener?'Masz licencję i telefon od klubu. W poniedziałek prowadzisz pierwszy trening juniorów.':d.studia?'Dyplom przestaje leżeć w szufladzie. Klub proponuje ci pracę w dziale sportowym.':k.langs?.length?'Znasz język i ludzi. Dawny klub szuka skauta na tamten rynek.':k.house||k.dog?'Kapcie, ogród i żadnej odprawy. Przez miesiąc to wystarczy.':'Pierwszy raz od dzieciństwa nikt nie układa ci planu dnia.'])
  return rows
 }

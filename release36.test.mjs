@@ -29,7 +29,7 @@ test('two different questions never share a photo',()=>{
   const pic=eventArt(id)
   if(typeof pic==='string')assert.ok(files.includes(pic),id+' '+pic)
   // Parts of one story and variants of one question belong together.
-  const story=id>=5000?'k'+Math.floor((id-5000)/10):id>=4100?'p'+Math.floor((id-4100)/2):id>=4000?'p'+(id-4000):id>=3000?'s'+saga(id):id>=2000?'t'+Math.floor((id-2000)/3):text
+  const story=id>=6000?'v'+Math.floor((id-6000)/10):id>=5000?'k'+Math.floor((id-5000)/10):id>=4100?'p'+Math.floor((id-4100)/2):id>=4000?'p'+(id-4000):id>=3000?'s'+saga(id):id>=2000?'t'+Math.floor((id-2000)/3):text
   assert.ok(!seen.has(pic)||seen.get(pic)===story,pic+': '+seen.get(pic)+' and '+story)
   seen.set(pic,story)
  }

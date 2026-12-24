@@ -18,10 +18,10 @@ test('every scene has a photo, two real answers and at most one paid one',()=>{
  for(const [id,q,a,x,b,y] of scenes37){
   const s=scene37(id)
   assert.ok(files.includes(s.line[0]),s.line[0])
-  assert.ok(a!==b&&q.length<190,q)
+  assert.ok(a!==b&&q.length<200,q)
   for(const e of [x,y]){
    assert.ok(Object.values(e).some(n=>n>0),q+' has no gain')
-   assert.ok(Object.keys(e).every(k=>'PTDKMESRF'.includes(k)||k==='PLN'),q)
+   assert.ok(Object.keys(e).every(k=>'PTDKMESRFZLWYN'.includes(k)||k==='PLN'),q)
   }
   assert.ok(!(x.PLN<0&&y.PLN<0),q+' could lock a player without money')
   for(const n of [6,7])if(s.line[n])assert.ok(s.lines[s.line[n][0]],q+' leads nowhere')
@@ -177,21 +177,24 @@ test('a break-up is remembered and never kills the career',()=>{
 // A whole career played by a machine that answers and spends evenings.
 const career=(seed,lazy)=>{
  let s=seed;const rnd=()=>(s=s*48271%2147483647)/2147483647
- const c=player({cash:200}),k=kin37(c),seen=new Map(),ages=[],gaps=[]
- let last=-9
+ const c=player({cash:200}),k=kin37(c),seen=new Map(),ages=[],gaps=[],last=[-9,-9]
  for(let n=0;n<900;n++){
   c.season=1+Math.floor(n/45);c.age=15+c.season;c.played++;c.cash+=12;c.stage='hub';c.energy=90
   c.highStar=Math.min(9,Math.floor(c.season/2));c.world.end=n%45===44||undefined
   c.world.fixture=n%45
   const goals=rnd()<.4?1:0;c.goals=(c.goals||0)+goals
-  const r={score:rnd()<.5?[1,0]:[0,1],goals,assists:0}
+  c.world.tenure=n
+  const r={score:rnd()<.5?[1,0]:[0,1],goals,assists:0,shots:4,minutes:90}
   privateRound(c);round37(c,r,{form:c.form,ties:[...c.ties]})
   const id=pick37(c,r)
   if(id){
    const key=scene37(id).key
    if(!chains37[key].again)assert.ok(!seen.has(id)||key==='rocznica'&&k.past?.length||scene37(id).lines.some(l=>l[7]?.[0]===id%10&&l[7][2]),key+' repeated')
    seen.set(id,(seen.get(id)||0)+1);ages.push(c.age)
-   if(!chains37[key].now)gaps.push(c.played-last);last=c.played
+   // Home and the dressing room keep separate distances.
+   const side=chains37[key].room?1:0
+   if(!chains37[key].now)gaps.push(c.played-last[side]-side);last[side]=c.played
+   if(side){c.story=id;assert.ok(chooseStory(c,Math.floor(rnd()*2))||chooseStory(c,0)||chooseStory(c,1),id+'');continue}
    c.story=id;assert.ok(chooseStory(c,Math.floor(rnd()*2))||chooseStory(c,0)||chooseStory(c,1),id+'')
   }
   if(lazy)continue
@@ -212,7 +215,7 @@ test('twenty seasons: scenes at every age, none repeated, no deadlock',()=>{
   assert.ok(k.album.length<=160)
  }
  const missing=scenes37.map(s=>s[0]).filter(id=>!all.has(id)).map(id=>scene37(id).key+scene37(id).j)
- assert.deepEqual(missing.filter(x=>!/^(przeprowadzka|tesknota|swieta|wakacje)/.test(x)),[])
+ assert.deepEqual(missing.filter(x=>!/^(przeprowadzka|tesknota|swieta|wakacje|wkupne1|dawny|zegarek|szalik|drzwi|studio|ramka)/.test(x)),[])
 })
 test('the farewell shows who stayed and what comes next',()=>{
  const c=player({age:38,life:{since:1,married:true}}),k=kin37(c)

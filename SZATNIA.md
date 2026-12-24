@@ -24,6 +24,8 @@ node release34-smoke.cjs
 node release35-smoke.cjs
 node release36-smoke.cjs
 node release361-smoke.cjs
+node release37-smoke.cjs
+node release38-smoke.cjs
 ```
 
 Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery, a `node build-app.mjs` pliki aplikacji w `ios/Web`. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).
@@ -68,9 +70,13 @@ Awanse, baraże, przydział miejsc europejskich, dwa puchary krajowe na kraj, ka
 
 Klub → Życie: rodzina, Igor, partnerka, dziecko i nauka. Jeden wolny wieczór między meczami. Zasady i sceny są w `kin37.mjs`. Nowe historie dopisuj na końcu `chains37`, bo numer sceny zależy od kolejności. Przegląd w przeglądarce: `node release37-smoke.cjs [folder]`.
 
+## Wersja 38 · szatnia, wywiady i wizerunek
+
+Klub → Relacje: pięciu kolegów z prawdziwego składu (`room38.mjs`). Wywiady i wizerunek są w `voice38.mjs`, a rozpoznawanie meczów o stawkę w `stakes38.mjs`. Historie szatni stoją na końcu `chains37`, dlatego każda nowa historia, także rodzinna, musi trafić za nie. Pytania dopisuj na końcu listy danej chwili, najwyżej dziesięć na chwilę. Przegląd w przeglądarce: `node release38-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.
 2. Przetestować wydajność, dotyk, zawieszanie i odzyskiwanie gry, przerwania i aktualizacje zapisu. Dodać migracje i kopię zapasową. Przetestować pełną karierę i balans ekonomii.
-3. Dokończyć zaplanowane ligi, puchary, reprezentację, negocjacje, urazy, rozwój życia prywatnego, personalizację oraz finał kariery. Dopracować audio, haptykę, dostępność i samouczek.
+3. Dokończyć zaplanowane ligi, puchary, reprezentację, negocjacje, urazy, rozwój życia prywatnego, personalizację oraz finał kariery. Dopracować audio, haptykę i dostępność.
 4. Przeprowadzić beta-testy w TestFlight. Przygotować prywatność, klasyfikację wiekową, licencje i materiały App Store Connect. Zweryfikować zgodność ostatecznej aplikacji z zasadami App Store i przekazać do recenzji.

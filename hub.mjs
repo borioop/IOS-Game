@@ -11,6 +11,8 @@ import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {cup361,lock361,next361,poster361,card361,save361,shield361} from './poster361.mjs'
 import {optionsFor,timeTogether,careerMonth,privateArt36} from './life.mjs'
+import {image38,tones38} from './voice38.mjs'
+import {room38,mates38,keys38} from './room38.mjs'
 import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
 import {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
@@ -232,7 +234,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+sub33('Zbuduj zaufanie')+mealCard()],
+    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+roomPanel38()+sub33('Zbuduj zaufanie')+mealCard()],
     ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, oszczędności, firmy i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c)+sub33('Twoje firmy')+firmsPanel35(c):'')]
   ].filter(x=>x[4])
@@ -626,7 +628,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=6000?'Wywiad　/　Wybierz postawę':scene37(c.story)?.room===1?'Szatnia　/　'+(c.world?esc(team(c.world.me)):''):scene37(c.story)?.room?'Wizerunek　/　Twój wybór':c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -706,6 +708,27 @@ function privatePanel(){
     love+kid+study+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
     (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+album37(k)+
     guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór i oddajesz go jednej osobie. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
+}
+// v38: five teammates from the real squad. A tap on a card gives him the free evening.
+function roomPanel38(){
+  if(!c.world)return ''
+  const m=room38(c),used=used37(c),off=c.seed!=null||c.stage!=='hub'
+  return sub33('Twoja szatnia')+'<div class="room38">'+panorama('szatnia',used?'Wolny wieczór już za tobą':'Komu oddasz wolny wieczór?',used?'Następny po meczu':'Jeden wieczór · bliscy albo szatnia','minor')+
+    keys38.map((key,i)=>{
+      const {role,pic,rule,way:[title,bond,mood,energy,coach,squad]}=mates38[key],p=m.people[key]
+      const gain=[effect37(bond,mood,energy),coach&&'Trener +'+coach,squad&&'Drużyna +'+squad].filter(Boolean).join(' · ')
+      return btn('kinroom'+i,'<small>'+role+'</small><strong>'+esc(p.name)+'</strong><b>'+p.tie+' / 100</b>'+meter(p.tie)+'<span class="'+(p.tie>=70?'on':'')+'">'+(p.tie>=70?'':'Od 70 pkt · ')+rule+'</span>'+(used?'':'<em>'+title+'<i>'+gain+'</i></em>'),'mate38 '+art36(pic),off||used||c.energy+energy<0)
+    }).join('')+
+    guide('Jak działa szatnia?','To prawdziwi zawodnicy twojego klubu. Po transferze poznajesz nową szatnię, a przyjaźnie od 70 pkt zostają z tobą na zawsze. Twój gol to dla rywala o miejsce kolejny mecz na ławce, dlatego jego sympatię trudno utrzymać. Więź stygnie po 14 meczach bez kontaktu.')+'</div>'
+}
+function imagePanel38(){
+  const v=c.voice38,now=image38(c)
+  if(!c.world)return ''
+  const total=Object.values(v?.tones||{}).reduce((a,b)=>a+b,0),last=v?.said.at(-1)
+  return '<section class="image38">'+panorama('wizerunek',now?.image||'Media dopiero cię poznają','Wizerunek · wywiady '+(v?.total||0),'','<span>'+(now?now.rule:'Trzy podobne odpowiedzi budują wizerunek')+'</span>')+
+    '<div class="tones38">'+Object.entries(tones38).map(([id,t])=>'<div class="t-'+id+(now?.id===id?' on':'')+'"><span>'+t.name+'</span><i style="--n:'+Math.round(100*(v?.tones[id]||0)/Math.max(total,30))+'%"></i><b>'+t.image+'</b></div>').join('')+'</div>'+
+    (last?'<blockquote>„'+esc(last.text)+'”<cite>Sezon '+last.season+'</cite></blockquote>':'')+
+    guide('Jak działa wizerunek?',Object.values(tones38).map(t=>'<b>'+t.image+'</b> · '+t.rule).join('<br>')+'<br><br>Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.')+'</section>'
 }
 function healthPanel(){
   const h=c.health||{}
@@ -846,7 +869,7 @@ function content(){
   if(c.stage==='report')return outcome()
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major','<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+traitsPanel()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major','<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Poziom '+lifestyle(c)+' / 29 · '+cashLabel(c.cash),'major')+shopPanel(c).replace(/<h2>.*?<\/h2>/,'')
   if(page==='club')return clubPage33()
   return trainingRoom(false)
@@ -1151,7 +1174,7 @@ root.onclick=e=>{
     delete t.selected
   }
   else if(id==='sip')drinkFromBag(c)
-  else if(/^kin(family|friend|study)\d$/.test(id)){const y=scrollY;spend37(c,id.slice(3,-1),n);collect(c);save();draw();scrollTo(0,y);return}
+  else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=scrollY;spend37(c,id.slice(3,-1),n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('private')){const y=scrollY;timeTogether(c,n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id==='social'){const y=scrollY;activity(c,5);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('buy')){

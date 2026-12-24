@@ -3,6 +3,8 @@ import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
 import {privateRound} from './life.mjs'
+import {roundVoice38} from './voice38.mjs'
+import {roundRoom38} from './room38.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
@@ -289,6 +291,8 @@ export function settle(c,r){
     }
     privateRound(c)
     round37(c,r,before)
+    roundRoom38(c,r)
+    roundVoice38(c,r)
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])

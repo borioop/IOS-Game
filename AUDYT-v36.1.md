@@ -35,5 +35,5 @@ Zasady gry, ekonomia i zapisy są bez zmian.
 - Tylko w przeglądarce. Prawdziwy iPhone wciąż przed nami.
 
 ## Na później
-- Cieszynki i oprawa ważnych meczów: v37.
-- Jeden promień zaokrągleń zamiast pięciu i animowane liczenie pieniędzy: v38.
+- Cieszynki i oprawa meczów o stawkę: v39.
+- Jeden promień zaokrągleń zamiast pięciu i animowane liczenie pieniędzy: v39.
