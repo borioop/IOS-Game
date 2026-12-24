@@ -27,7 +27,7 @@ const assert=require('node:assert/strict')
  c.kept22=2;c.arcs21={6:{trust:65,path:[],name:'Artur',club:'Test'}}
  c.world.market={offers:[0,1,2].map((id,i)=>({id,salary:10+i,bonus:3,years:2,fee:2,reaction:-5,loan:i===2}))}
  const {teams}=await import('./season26.mjs')
- const long=teams.findIndex(t=>t[0].includes('Pogoniarze Grodzisk'))
+ const long=teams.findIndex(t=>t[0].includes('Reggio Emilia Tricolore'))
  assert.ok(long>=0)
  await load({...c,world:{...c.world,market:{offers:[{...c.world.market.offers[0],id:long,salary:99000,fee:333333}]}}})
  await p.setViewportSize({width:320,height:568})
