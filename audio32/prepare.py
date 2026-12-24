@@ -62,13 +62,11 @@ def hits_in(x):
         elif e[at]>.45*e.max():last=at
         at+=24
     return len(out)
-def ringing(x):
-    """Share of energy in narrow peaks above 1.2 kHz after the impact: a bell, not a goalpost."""
-    y=x[int(.05*SR):int(.45*SR),0]
-    if len(y)<2048:return 0.
-    s=abs(np.fft.rfft(y*np.hanning(len(y))))**2
-    f=np.fft.rfftfreq(len(y),1/SR);top=np.sort(s[f>1200])[::-1][:12].sum()
-    return float(top/s.sum())
+def sustain(x):
+    """Level 0.12-0.3 s after the hit against its peak. Aluminium keeps ringing (v30 bank: about -15 dB);
+    a take that is dead by then sounds like a kick, however clean it is."""
+    e=envelope(x,20);k=e[int(.12*SR):int(.3*SR)]
+    return float(20*np.log10(max(k.mean() if len(k) else 0,1e-9)/max(e.max(),1e-9)))
 def blasts(x):
     e=envelope(x,25)>.25*envelope(x,25).max()
     edge=np.flatnonzero(np.diff(np.concatenate([[0],e.astype(int),[0]])))
@@ -118,6 +116,8 @@ BAD={'hit':['Ding','Bell','Glass','Shatter','Gunshot, gunfire','Speech','Music',
      'chant':['Musical instrument','Guitar','Synthesizer','White noise','Static'],
      'loop':['White noise','Static','Music','Speech'],'spot':['Music','White noise','Static'],'whistle':['Music','Bird'],'steps':['Speech','Music']}
 
+METAL=['Ding','Bell','Chink, clink']
+
 def process(key,s,x):
     """Returns the clean takes of one file, a penalty and what was measured."""
     kind=s['type'];note={};bad=0.
@@ -137,8 +137,8 @@ def process(key,s,x):
     if kind=='hit':
         note['uderzenia']=n=hits_in(y);bad+=2*(n-1)
         note['do szczytu ms']=p=round(int(np.argmax(envelope(y,2)))/SR*1000);bad+=max(0,p-60)/60
-        note['dzwonienie']=r=round(ringing(y),2)
-        if key in('post','bar'):bad+=4*r
+        if key in('post','bar'):
+            note['wybrzmiewanie dB']=r=round(sustain(y));bad+=max(0,-22-r)/6
         fade(y,.002,min(.08,len(y)/SR/3));y=level(y,.26)
     elif kind=='whistle':
         note['gwizdki']=b=[round(v,2) for v in blasts(y)]
@@ -175,7 +175,7 @@ if __name__=='__main__':
             out,bad,note=process(key,s,decode(f,2 if kind in('loop','chant','crowd') else 1))
             if ears and out:
                 heard=ears(np.concatenate(out));note['słychać']=heard
-                bad+=sum(3*v for k,v in heard.items() if k in BAD.get(kind,[]))
+                bad+=sum(3*v for k,v in heard.items() if k in BAD.get(kind,[]) and not(key in('post','bar') and k in METAL))
             takes.append((bad,int(f.stem.rsplit('_',1)[1]),out,note))
         if not takes:missing.append(key);continue
         takes.sort(key=lambda t:t[0])

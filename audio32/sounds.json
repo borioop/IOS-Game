@@ -26,24 +26,24 @@
  "sounds": {
   "post": {
    "seconds": 1.5,
-   "takes": 2,
+   "takes": 3,
    "type": "hit",
-   "longest": 0.9,
+   "longest": 1.3,
    "keep": 3,
    "label": "Słupek",
    "trigger": "post",
-   "prompt": "A powerful regulation soccer ball striking the vertical hollow aluminium goalpost at high speed. A strong blunt impact followed by a very brief low-pitched aluminium tube vibration. Authentic outdoor football goalpost sound. Heavy, physical, slightly hollow, rapidly dampened. No bell sound, no high-pitched ringing, no glass, no cartoon effects, no crowd.",
+   "prompt": "Soccer ball smashing into a hollow aluminium goalpost, loud hard metallic clang, bright resonant tube ring with a pleasant bell-like tone that fades naturally within one second. The metal is clearly the main sound, unmistakably a goalpost and not a kick, with a short ball thud underneath. Outdoor pitch, close microphone, single hit, no glass, no crowd, no voices",
    "influence": 0.5
   },
   "bar": {
    "seconds": 1.5,
-   "takes": 2,
+   "takes": 3,
    "type": "hit",
-   "longest": 0.9,
+   "longest": 1.3,
    "keep": 3,
    "label": "Poprzeczka",
    "trigger": "bar",
-   "prompt": "A powerful soccer shot smashing against a long horizontal aluminium football crossbar. A heavy sharp clunk followed by a short low metallic frame vibration, slightly rattling the connected goal structure. Authentic full-size football goal recorded outdoors. Deep and solid with very short resonance. Absolutely no musical bell tones, no prolonged ringing, no crowd.",
+   "prompt": "Soccer ball smashing into a long hollow aluminium crossbar, sharp metallic clank, then a ringing, slightly wobbling metal bar resonance with a delicate bell-like shimmer that fades within a second and a faint shake of the goal frame. The metal is clearly the main sound, unmistakably a crossbar and not a kick. Outdoor pitch, close microphone, single hit, no glass, no crowd, no voices",
    "influence": 0.5
   },
   "net": {
