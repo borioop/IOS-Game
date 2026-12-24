@@ -54,7 +54,7 @@ export function setupStage(s,stage,x){
   Object.assign(s.ball,{x,y:y-.55,z:.11,vx:0,vy:0,vz:0,spin:0})
   // Active players keep their numbers but take their slot in the shape.
   for(const p of [...s.mates,...s.defenders]){
-    const target=slot(p.team,p.number,s.ball)
+    const target=slot(p.team,p.number,s.ball,s.shape)
     place(p,target.x+(rnd()-.5)*3,target.y+(rnd()-.5)*3)
   }
   // The nearest striker steps out to press. Keep a few metres to aim.

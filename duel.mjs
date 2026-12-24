@@ -38,6 +38,7 @@ export function setupDuel(s){
   const side=preset?.side??(s.seed&1?1:-1)
   const variation=preset?.variation??((s.seed>>>1)%7)/6
   const shift=preset?.shift??0
+  const depth=preset?.depth??0
   Object.assign(s,{duelPlayers:defending?[h,a,b]:[h,a],elapsed:0,duelSide:side,variation,
     carrier:defending?a:h,duelPass:null,held:0,passes:0,lunge:null,
     kind:defending?'tackle':'dribble',phase:'run',line:defending?LINE.defend:LINE.attack,
@@ -45,10 +46,10 @@ export function setupDuel(s){
   place(h,defending?0:shift,defending?17.4:19.6)
   s.target={x:h.x,y:h.y}
   if(defending){
-    place(a,shift+side*(1.2+.5*variation),11.2)
-    place(b,shift-side*(2.5+.4*variation),10.6)
+    place(a,shift+side*(1.2+.5*variation),11.2+depth)
+    place(b,shift-side*(2.5+.4*variation),10.6-depth*.5)
   }else{
-    place(a,shift+side*(.25+.5*variation),14.6)
+    place(a,shift+side*(.25+.5*variation),14.6+depth)
   }
   place(s.ball,s.carrier.x,s.carrier.y+(defending?.5:-.5))
   s.ball.z=.11

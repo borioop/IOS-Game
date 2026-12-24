@@ -26,7 +26,9 @@ const assert=require('node:assert/strict')
  for(let i=0;i<3;i++){
   await p.mouse.move(195,600);await p.mouse.down()
   await p.mouse.move(195,140,{steps:10});await p.mouse.up()
-  await duel.locator('#next').click({timeout:15000})
+  // The game also moves on by itself, so do not chase the button.
+  const next=duel.locator('#next')
+  await next.waitFor({timeout:15000});await next.evaluate(b=>b.click())
  }
  await p.waitForSelector('[data-id="drill1"]')
  await p.evaluate(()=>{
@@ -59,7 +61,7 @@ const assert=require('node:assert/strict')
  assert.equal(await p.locator('nav').count(),0)
  assert.equal((await p.locator('#arena').boundingBox()).height,844)
  const match=p.frames()[1]
- await match.waitForSelector('#go')
+ await match.waitForSelector('#go',{timeout:15000})
  await match.evaluate(()=>parent.postMessage({otReport:{seed:window.otCareer.seed,score:[2,0],goals:2,assists:0,success:2,energyUsed:30}},'*'))
  await p.waitForSelector('main section')
  if(await p.isVisible('[data-id="resultOK"]'))await click('resultOK')

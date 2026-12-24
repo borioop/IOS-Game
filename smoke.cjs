@@ -134,7 +134,7 @@ const assert=require('node:assert/strict')
  // 8. Defending two against one: passive play lets the rivals through and the
  // finish is only commentary, never a played rival shot.
  await next()
- await caption('Odbierz piłkę')
+ await caption('odbierz piłkę')
  await page.screenshot({path:'/tmp/defend.png'})
  await touch('touchStart',180,510)
  await touch('touchEnd')
@@ -160,7 +160,7 @@ const assert=require('node:assert/strict')
  // even when the arrow points at the goal.
  await page.goto(url+'?kind=chainDeep&debug')
  await page.waitForSelector('#feed:not([hidden]) li')
- assert.match(await page.innerText('#feed'),/Komentarz na żywo/i)
+ assert.match(await page.innerText('#feed'),/Na żywo/i)
  await page.screenshot({path:'/tmp/feed.png'})
  await page.waitForSelector('#go:visible')
  await page.tap('#go')

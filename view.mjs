@@ -5,6 +5,8 @@ import {stadiumMix,recordings,impacts,impactKey} from './stadiumAudio.mjs'
 import {POST,BAR,rearPoint,roofPoint} from './physics.mjs'
 import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
+import {camera31,layout31,lens31} from './frame31.mjs'
+import {offsideLine31} from './game.mjs'
 import {createFx,spawn,stepFx,drawGround,drawAir,frameWobble} from './fx.mjs'
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
@@ -138,24 +140,6 @@ function follow(target,dt){
   return cam
 }
 
-// Frame a finish around both posts and the ball. Leave passing lanes open
-// when a forward runner is inside the original attacking view.
-export function shotFrame(state,w,span){
-  const b=state.ball
-  if(state.passOnly||state.restart==='corner'||state.phase==='run'||state.kind==='pass'||state.kind==='incoming')return {gain:1,depth:22}
-  const distance=Math.hypot(b.x,b.y)
-  const near=clamp((29-distance)/21,0,1)
-  const targets=state.shotOnly||state.penalty?[]:(state.mates||[]).filter(p=>
-    p!==state.hero&&!p.gk&&p.y<=b.y+3&&Math.abs(p.x-b.x)<15&&Math.abs(p.x)<14)
-  const solo=targets.length?0:1
-  const factor=clamp((33-distance)/10,0,1)*clamp((15-Math.abs(b.x))/8,0,1)
-  const gain=1+factor*(.12+.32*near+solo*(.38+.53*near))
-  const reach=Math.max(0,...targets.filter(p=>!p.extra).map(p=>Math.abs(p.x-b.x*.15)/(1-.012*clamp(p.y,0,30))))
-  const fit=Math.min(w/(10+Math.abs(b.x)),span/8,(w/2-18)/Math.max(1,reach))
-  const base=clamp(Math.min(w/31,span/14),8,42)
-  return {gain:Math.min(gain,Math.max(1,fit/base)),depth:22-factor*near*(4+solo*6)}
-}
-
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 export function captureFrame(state){
  const poses=state.players.map(p=>[faces.get(p),motion.get(p)])
@@ -179,9 +163,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(camOwner!==state){cam=null;camOwner=state}
   }
   const effects=recorded?.effects??liveEffects
-  const edge=Math.round(clamp(h*.17,76,176))
-  const top=edge+clamp(h*.072,30,78)+Math.min(50,w*.032)
-  const span=Math.max(96,h-top-(h<520?85:132))
+  const {edge,top,span}=layout31(w,h)
   const duel=state.practice===0||state.phase==='run'||(state.phase==='end'&&!!state.duelPlayers&&!state.beat)
   const duelZoom=Math.min(w/11,h/16)
 
@@ -191,37 +173,10 @@ export function render(c,w,h,state,overlay,recorded=null) {
   if(state.phase==='flight'&&shotKind)focusTarget=clamp((11-b.y)/9,0,1)
   if((state.phase==='catch'||state.phase==='end'&&state.finish)&&cam)focusTarget=cam.focus
   if(state.phase==='out'||state.gone)focusTarget=0
-  // Passing stages: a high, flatter broadcast view (weaker perspective) so most
-  // of the pitch and both teams fit, with the centre circle reading as a circle.
-  const pass=!!state.passOnly
-  const frame=shotFrame(state,w,span)
-  // The flag and far post share a nearly orthographic camera. Match the
-  // pitch's two scales instead of projecting 22 m across a whole tall phone.
-  const corner=state.restart==='corner'||state.fromCorner
-  const wing=corner?clamp((Math.abs(b.x)-6)/23,0,1):0
-  const tiltTarget=pass?.006:.012-.009*wing
-  let offsetTarget=clamp(b.y-25,0,80),depthTarget=clamp(Math.max(hero.y,b.y)-offsetTarget+2,frame.depth,32)+clamp((offsetTarget-55)/14,0,1)*11
-  const zoomTarget=pass?clamp(w/42,6.5,30):clamp(Math.min(w/31,span/14),8,42)*frame.gain
-  if(pass){
-    const ratio=.8,ahead=span*.66/(ratio*zoomTarget)
-    offsetTarget=clamp(b.y-ahead,0,80)
-    const k=ratio*zoomTarget*(1-tiltTarget*(b.y-offsetTarget))/span
-    depthTarget=1/(k+tiltTarget)
-  }
-  // Near a corner flag (either side) the camera widens towards the goal.
-  // Signed: negative on the left, positive on the right.
-  if(wing){
-    const framed=span/(Math.min(w/49,span/14)*.92+span*tiltTarget)
-    depthTarget+=(framed-depthTarget)*wing
-  }
-  const wideTarget=pass?0:Math.sign(b.x)*clamp((Math.abs(b.x)-8)/25,0,1)*clamp(1-offsetTarget/8,0,1)
-  const {offset,depth,zoom:baseZoom,look,wide,focus,tilt}=recorded?.camera??follow({
-    offset:offsetTarget,depth:depthTarget,zoom:zoomTarget,look:clamp(b.x,-26,26),wide:wideTarget,focus:focusTarget,tilt:tiltTarget},dt)
-  const magnify=y=>1/(1-clamp(y-offset,-90,.576/tilt)*tilt)
-  const spread=Math.abs(wide)
-  const zoom=(1-spread)*baseZoom+spread*Math.min(w/49,span/14)
-  const safe=(w*.5-18)/(magnify(b.y)*zoom)
-  const pan=(14-wing)*wide+(1-spread)*Math.sign(look)*Math.max(Math.min(Math.abs(look),12)*.15,Math.abs(look)-safe)
+  const {wing,...aim31}=camera31(state,w,h)
+  const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
+  const {offset,depth,focus,tilt}=camera
+  const {magnify,zoom,pan}=lens31(camera,b,w,h,wing)
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
@@ -256,6 +211,39 @@ export function render(c,w,h,state,overlay,recorded=null) {
         c.fillRect(x+Math.cos(j)*r*(j%11)/11,y+Math.sin(j)*r*.31,Math.max(1,r*.26),Math.max(1,r*.13))
       }
     }
+    c.restore()
+  }
+  // The captain reads the rival line: everything beyond it is offside.
+  function offside31(){
+    if(!state.captain31)return
+    const flying=state.phase==='flight'&&state.kickLine31!=null&&state.elapsed<.9
+    const line=state.phase==='aim'?offsideLine31(state):flying?state.kickLine31:null
+    if(line==null)return
+    c.save()
+    c.globalAlpha=flying?1-state.elapsed/.9:1
+    pitch([[-34,0],[34,0],[34,line],[-34,line]],'#ff623817')
+    const width=clamp(zoom*.13,2,4)
+    pitch([[-34,line],[34,line]],'#04122acc',width+2.4)
+    pitch([[-34,line],[34,line]],'#ffd84a',width)
+    const beyond=state.phase==='aim'?state.mates.filter(p=>p.y<line-.01):[]
+    for(const p of beyond){
+      const [x,y]=project(p.x,p.y),r=scaleAt(p.y)*1.15
+      oval(x,y,r,r*.47,'#ff4d3d',2.4)
+    }
+    // The label takes the edge of the screen with fewer players on it.
+    const y=project(0,line)[1]
+    const busy=[0,0]
+    for(const p of players){
+      const [px,py]=project(p.x,p.y)
+      if(py>y-26&&py<y+44){if(px<118)busy[0]++;if(px>w-118)busy[1]++}
+    }
+    const left=busy[0]!==busy[1]?busy[0]<busy[1]:project(b.x,b.y)[0]>w/2
+    const text='LINIA SPALONEGO'
+    c.font='13px B, system-ui'
+    const wide=c.measureText(text).width+14
+    const x=left?6:w-wide-6
+    c.fillStyle='#ffd84a';c.fillRect(x,y-17,wide,17)
+    c.fillStyle='#05132c';c.textAlign='left';c.textBaseline='middle';c.fillText(text,x+7,y-8)
     c.restore()
   }
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
@@ -705,6 +693,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
 
   // Ground layer.
   const visible=players.filter(p=>p.y>offset-40&&p.y<offset+62)
+  offside31()
   for(const p of visible)groundMark(p)
   if(state.weather&&b.z<.35&&!state.gone){
     const wet=['storm','wet','rain'].includes(state.weather.sky)
@@ -872,7 +861,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.textAlign='center'
     c.fillStyle=accent
     c.font='900 16px system-ui'
-    c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+'′    /    ONE TOUCH',0,-49)
+    c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
     c.fillStyle='#fff'
     c.font='86px B, system-ui'
     c.fillText(title,-4,25,345)

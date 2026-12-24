@@ -1,45 +1,75 @@
+import {at31,noClock31,end31} from './clock31.mjs'
 // Text commentary between highlights. Each line carries the score after it,
 // so the feed can reveal goals one at a time.
 const pick=(random,list)=>list[Math.floor(random()*list.length)%list.length]
-const line=(minute,text,score,tone='info')=>({minute,text,score:score.slice(),tone})
+const line=(minute,text,score,tone='info',added=0)=>({minute,...(added?{added}:{}),text,score:score.slice(),tone})
 
 const HOME_CHANCE=['Nasz napastnik uderza z dystansu. Tuż obok słupka!','Bramkarz rywali łapie dośrodkowanie z prawej strony.',
   'Po naszym rzucie rożnym obrońcy wybijają piłkę.','Strzał głową nad poprzeczką.','Szybka kontra, ale skrzydłowy był na spalonym.',
-  'Przewrotka! Piłka przelatuje wysoko nad bramką.','Mocny strzał z dystansu! Bramkarz wybija na róg.']
+  'Przewrotka! Piłka przelatuje wysoko nad bramką.','Mocny strzał z dystansu! Bramkarz wybija na róg.',
+  'Dwójkowa akcja na lewej stronie. Ostatnie podanie jest za mocne.','Nasz pomocnik szuka okienka. Piłka mija bramkę o centymetry!',
+  'Poprzeczka! Bramkarz rywali tylko odprowadził piłkę wzrokiem.','Zamieszanie pod bramką rywali. Obrońca wybija sprzed linii!',
+  'Prostopadłe podanie za obronę. Bramkarz jest szybszy.','Niskie dośrodkowanie przecina pole karne. Nikt nie zamyka akcji.',
+  'Rzut wolny z boku. Nasz stoper uderza głową prosto w bramkarza.','Skrzydłowy schodzi do środka i strzela. Zablokowany.',
+  'Wysoki odbiór i szybki strzał. Bramkarz broni na raty.','Domagamy się karnego. Sędzia każe grać dalej.']
 const AWAY_CHANCE=['Rywale atakują lewą stroną, nasz bramkarz broni.','Strzał rywali z dwudziestu metrów, wysoko nad bramką.',
   'Groźnie pod naszą bramką! Obrońca wybija na aut.','Rzut wolny dla rywali, piłka zatrzymuje się na murze.',
-  'Rywale trafiają w słupek! Mamy szczęście.','Nasz obrońca blokuje strzał rywala w ostatniej chwili.']
+  'Rywale trafiają w słupek! Mamy szczęście.','Nasz obrońca blokuje strzał rywala w ostatniej chwili.',
+  'Napastnik rywali ucieka na wolne pole. Nasz bramkarz wychodzi i zdąża.','Rożny dla rywali. Piłkę wybija nasz kapitan.',
+  'Mocne dośrodkowanie rywali. Główka przelatuje obok słupka.','Strzał po rykoszecie! Nasz bramkarz zmienia kierunek i łapie.',
+  'Rywale rozgrywają na małej przestrzeni. Ratuje nas wślizg.','Uderzenie z ostrego kąta. Boczna siatka.',
+  'Długa piłka za plecy naszej obrony. Chorągiewka w górze.','Trzy strzały rywali w jednej akcji. Wszystkie zablokowane!']
 const HOME_GOAL=['GOL! Napastnik zamyka akcję na dalszym słupku!','GOL! Z dystansu, tuż pod poprzeczkę!',
-  'GOL! Obrońca wygrywa pojedynek w powietrzu i trafia głową po rożnym!','GOL! Skrzydłowy mija bramkarza i trafia do pustej bramki!']
+  'GOL! Obrońca wygrywa pojedynek w powietrzu i trafia głową po rożnym!','GOL! Skrzydłowy mija bramkarza i trafia do pustej bramki!',
+  'GOL! Dobitka z pięciu metrów! Najszybciej zareagował nasz napastnik.','GOL! Płaski strzał przy słupku kończy piękną wymianę podań!',
+  'GOL! Rzut wolny nad murem i piłka w siatce!','GOL! Kontra trzech na dwóch rozegrana wzorowo!']
 const AWAY_GOAL=['Gol dla rywali. Napastnik wykorzystuje błąd obrony.','Rywale trafiają po szybkiej kontrze.',
-  'Gol dla rywali. Strzał przy samym słupku.','Gol dla rywali po stałym fragmencie gry.']
+  'Gol dla rywali. Strzał przy samym słupku.','Gol dla rywali po stałym fragmencie gry.',
+  'Gol dla rywali. Główka z bliska po dośrodkowaniu.','Gol dla rywali. Dobitka po obronionym strzale.',
+  'Gol dla rywali. Uderzenie z dystansu wpada pod poprzeczkę.']
 const QUIET=['Spokojne rozegranie w środku pola.','Żółta kartka dla rywala za faul taktyczny.','Rywale dłużej utrzymują się przy piłce.',
   'Trener każe drużynie podejść wyżej.','Wymiana podań na naszej połowie.','Sędzia przerywa grę, zawodnik rywali potrzebuje pomocy.',
-  'Kibice głośno dopingują drużynę.','Zmiana w zespole rywali.']
+  'Kibice głośno dopingują drużynę.','Zmiana w zespole rywali.','Długa piłka w pole karne. Bramkarz łapie bez kłopotów.',
+  'Walka o każdy metr w środku pola.','Aut na wysokości pola karnego rywali. Bez zagrożenia.','Trener rywali macha rękami przy linii.',
+  'Tempo siada. Obie drużyny łapią oddech.','Nasz boczny obrońca podłącza się do ataku.','Rywale ustawiają się niżej.',
+  'Faul w środku pola. Sędzia uspokaja obu kapitanów.']
+const CHASE=['Gramy już prawie całym zespołem na połowie rywali!','Trener wpuszcza dodatkowego napastnika.','Trybuny niosą nas do przodu. Potrzebujemy gola!','Długa piłka w pole karne. Szukamy wyrównania!']
+const PROTECT=['Pilnujemy wyniku. Rywale podchodzą coraz wyżej.','Trener wpuszcza obrońcę i każe trzymać linię.','Szanujemy piłkę przy linii bocznej. Czas gra dla nas.','Rywale rzucają wszystkie siły do ataku!']
+const LEVEL=['Jeden gol rozstrzygnie ten mecz.','Obie drużyny ruszają po zwycięstwo!','Nerwowo na ławkach. Nikt nie chce się cofnąć.']
+const plural=n=>n===1?'minutę':n<5?'minuty':'minut'
 
-// Simulates the minutes between two highlights. Mutates score.
-export function simulate(random,from,to,score,edge=0){
-  const lines=[]
-  for(let minute=from+1;minute<to;minute++){
-    if(minute===46){
-      lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half'))
+// Simulates the minutes between two highlights. Mutates score. With a clock
+// `from` and `to` are ticks, without one they are plain minutes.
+export function simulate(random,from,to,score,edge=0,clock=noClock31){
+  const lines=[],restart=46+clock.first,extra=90+clock.first+1
+  for(let tick=from+1;tick<to;tick++){
+    const {minute,added}=at31(tick,clock)
+    if(tick===46&&clock.first)lines.push(line(45,'Sędzia dolicza '+clock.first+' '+plural(clock.first)+' do pierwszej połowy.',score))
+    if(tick===extra&&clock.second)lines.push(line(90,'Sędzia dolicza '+clock.second+' '+plural(clock.second)+'.',score))
+    if(tick===restart){
+      lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half',clock.first))
       lines.push(line(46,'Rozpoczyna się druga połowa.',score))
     }
+    // The side that needs a goal late takes more risks.
+    const lead=score[0]-score[1],push=minute>=70?-Math.sign(lead)*.07:0
     if(random()<.11){
-      const side=random()<.5+edge*.24?0:1,goal=random()<.17+(side?-1:1)*edge*.075
+      const side=random()<.5+edge*.24+push?0:1,goal=random()<.17+(side?-1:1)*edge*.075
       if(goal)score[side]++
       const text=pick(random,goal?(side?AWAY_GOAL:HOME_GOAL):(side?AWAY_CHANCE:HOME_CHANCE))
-      lines.push({...line(minute,text,score,goal?(side?'against':'goal'):'info'),side})
-    }else if(random()<.05)lines.push(line(minute,pick(random,QUIET),score))
+      lines.push({...line(minute,text,score,goal?(side?'against':'goal'):'info',added),side})
+    }else if(random()<.05)lines.push(line(minute,pick(random,minute>=76&&random()<.7?(lead<0?CHASE:lead===1?PROTECT:lead?QUIET:LEVEL):QUIET),score,'info',added))
   }
-  if(!lines.length && to-from>1)lines.push(line(Math.floor((from+to)/2),pick(random,QUIET),score))
+  if(!lines.length && to-from>1){
+    const {minute,added}=at31(Math.floor((from+to)/2),clock)
+    lines.push(line(minute,pick(random,QUIET),score,'info',added))
+  }
   return lines
 }
 
 // What happened in the highlight, in the order it happened.
 export function resultLines(s,score,random){
   const m=s.minute,out=[]
-  const add=(text,tone)=>out.push(line(m,text,score,tone))
+  const add=(text,tone)=>out.push(line(m,text,score,tone,s.added))
   const msg=s.message||''
   const save=s.events.find(e=>e.kind==='save')
   const caught=s.events.some(e=>e.kind==='catch')
@@ -85,20 +115,20 @@ export function resultLines(s,score,random){
 export function chainLines(s,n){
   const text=n.chain.stage===1?'Partner rusza z piłką środkiem boiska.'
     :'Piłka wraca do Ciebie tuż przed polem karnym!'
-  return [line(s.minute,text,n.score,'you')]
+  return [line(s.minute,text,n.score,'you',s.added)]
 }
 
 // What the next highlight is, said just before it starts.
 export function setupLines(s,score){
-  return s.intro?[line(s.minute,s.intro,score,'info')]:[]
+  return s.intro?[line(s.minute,s.intro,score,'info',s.added)]:[]
 }
 
-export function introLines(minute,score,random,edge){
-  return [line(0,'Sędzia rozpoczyna mecz.',score),...simulate(random,0,minute,score,edge)]
+export function introLines(tick,score,random,edge,clock){
+  return [line(0,'Sędzia rozpoczyna mecz.',score),...simulate(random,0,tick,score,edge,clock)]
 }
 
-export function endLines(score){
+export function endLines(score,clock=noClock31){
   const [a,b]=score
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
-  return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half')]
+  return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }

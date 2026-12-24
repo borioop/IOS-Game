@@ -1,23 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rookie,sign,settle} from './career.mjs'
-import {loyalty26,forecast26,accept,advance,account} from './world.mjs'
+import {loyalty26,accept,advance,account} from './world.mjs'
 const offer={id:0,salary:10,bonus:3,years:2,fee:2,reaction:-5}
 function setup(){
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0})
  sign(c,0);c.event=false
  return c
 }
-test('forecast includes fee once, loyalty only after 12 club appearances and frozen relationship boosts',()=>{
+test('loyalty bonus counts relationships once and never applies to a loan',()=>{
  const c=setup()
  assert.equal(loyalty26(c,{...offer,loan:true}),undefined)
  assert.equal(loyalty26(c,offer).terms.loyalty26,30)
  c.kept22=8;c.arcs21={6:{trust:60}};c.shop={staff:{agent:2}}
  const l=loyalty26(c,offer)
  assert.equal(l.terms.loyalty26,44)
- assert.equal(forecast26(l,6),53)
- assert.equal(forecast26(l,12),148)
- assert.equal(forecast26(l,24),250)
+ assert.ok(l.salary<offer.salary)
  assert.equal(offer.salary,10)
 })
 test('signing records one move and one fee, carries terms to destination',()=>{

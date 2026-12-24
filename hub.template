@@ -524,13 +524,14 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .tabs26 button{padding:4px;font:18px B;text-align:center;justify-content:center;color:#c1def6;background:#07152b}
 .tabs26 button[aria-pressed=true]{background:var(--lime);color:#06122b}
 button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:center;gap:10px;padding:13px 0;position:relative;text-align:left;background:none;border:0;border-radius:0;min-height:68px;font:700 14px/1.2 system-ui;text-transform:none;overflow-wrap:anywhere}
-.rank26 i{position:absolute;height:3px;bottom:0;left:0;background:#60c4ff}
-.tabs26+.rank26 i,.ticks26 i.hit{background:var(--lime)}
-.rank26 b,.sum26 b{color:var(--lime);font:19px B}
+.ticks26 i.hit{background:var(--lime)}
+.rank26 b{color:var(--lime);font:19px B;text-align:right}
+.rank26 b small{font-size:13px;text-transform:none}
+#compare26:empty{display:none}
 .stats26>div{background:#04122add;padding:9px 3px;text-align:center;border-radius:8px;overflow-wrap:anywhere}
 .stats26 small,.rank26 small{color:#aaceec}
 .stats26 b{font:clamp(16px,4.7vw,22px) B}
-.sum26,.power26{display:flex;align-items:center;justify-content:space-between;font:700 13px system-ui;gap:7px;margin:12px 0}
+.power26{display:flex;align-items:center;justify-content:space-between;font:700 13px system-ui;gap:7px;margin:12px 0}
 .power26{margin-top:0}
 .power26 meter{flex:1;min-width:20px;width:0}
 .card26 details{padding:0 10px;margin:10px 0;background:#06142a80}
@@ -543,24 +544,40 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
 .rank26 span{min-width:0}
 .rank26 b{max-width:38vw;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
- .rank26 i{transform-origin:left;animation:stretch26 .32s ease-out}
  .card26 details[open]>.pano{animation:appear26 .24s ease-out}
- @keyframes stretch26{from{transform:scaleX(.15)}}
  @keyframes appear26{from{opacity:.3;transform:translateY(-5px)}}
 }
+/* Role, talks with a club and market interest */
+.card26 blockquote{margin:0 0 12px;padding:0 0 0 12px;border-left:3px solid var(--lime);font:500 15px/1.4 system-ui;color:#e6f2ff}
+.role31{--tone:#60e0a4;display:grid;gap:3px;margin:0 0 12px;padding:11px 12px;border-radius:9px;background:#04122add;border-left:4px solid var(--tone)}
+.role31.r1{--tone:var(--lime)}.role31.r2{--tone:#ffc65c}.role31.r3{--tone:#ff8a66}
+.role31 small{font:15px B;text-transform:uppercase;color:#aaceec}.role31 strong{font:23px/1.1 B;text-transform:uppercase;color:var(--tone)}.role31 span{font:500 13px/1.4 system-ui;color:#c4d9ef}
+.deal31{display:grid;gap:8px;margin-top:12px}
+.card26 .deal31 .haggle{min-height:50px;border:1px solid #6f9bd0;border-radius:9px;background:#0c2447;color:#fff;font:21px B;text-transform:uppercase}
+.talk31{margin:14px 0 4px;padding:12px;border-radius:12px;background:#06142a;border:1px solid #355a88}
+.talk31 header{all:unset;display:flex;align-items:center;justify-content:space-between}
+.talk31 header b{font:22px B;text-transform:uppercase}.talk31 header span{display:flex;gap:5px}
+.talk31 header i{width:18px;height:7px;border-radius:4px;background:#2b4468}.talk31 header i.on{background:var(--lime)}
+.card26 .reply31{margin:9px 0 11px;padding:10px 12px;border-radius:9px;background:#122c51;color:#fff;font-size:14px}
+.card26 .reply31.good{background:#0f4639}.card26 .reply31.bad{background:#5a2430}
+.card26 .ask31{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;margin:0 0 6px;padding:8px 12px;border-radius:9px;border:1px solid #274a77;background:#0d2546;text-align:left;text-transform:none;color:#fff}
+.ask31 span{display:grid;gap:2px;min-width:0}.ask31 b{font:700 15px/1.2 system-ui}.ask31 small{font:500 13px system-ui;color:#a9caeb}
+.ask31 i{flex:none;font:600 12px system-ui;padding:5px 8px;border-radius:20px;background:#5a2430;color:#ffd5cc}.ask31 i.fair{background:#58450f;color:#ffe7a4}.ask31 i.good{background:#0f4639;color:#b4ffdc}
+.split31{margin-top:12px}.split31>small{display:block;margin-bottom:6px;font:15px B;text-transform:uppercase;color:#aaceec}
+.watch31{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #28436a}
+.watch31 svg{display:block;width:100%;height:auto}.watch31 span{min-width:0;overflow-wrap:anywhere}.watch31 b{display:block;font:700 14px/1.25 system-ui}.watch31 small{font:500 12px system-ui;color:#a9caeb}
+.watch31 i{max-width:104px;text-align:right;font:600 12px/1.25 system-ui;color:var(--lime)}
 @media(max-width:360px){.route26,.offer.card26>.route26:first-child{grid-template-columns:22px 15px 34px minmax(0,1fr);gap:4px}.body26{padding:9px}.dest26 strong{font-size:21px}}
 .legacy27 .stats26 b{display:block;color:var(--lime);font:32px B}
 .chart27{height:92px;margin-top:18px;background:repeating-linear-gradient(to top,#7099c344 0 1px,transparent 1px 23px);display:flex;align-items:end;justify-content:center;gap:3px}
 .chart27 div{height:100%;flex:1;max-width:45px;display:flex;flex-direction:column;justify-content:end}
 .chart27 i{background:linear-gradient(#87e8ff,#359ade)}
 .chart27 b{background:linear-gradient(var(--lime),#92ce20)}
-.legacy27 .sum26 span:nth-child(2){color:#87e8ff}
 .legacy27 em{color:var(--lime);font-style:normal}
 .seals27{display:flex;justify-content:space-between;gap:6px}
 .seals27 div{flex:1;text-align:center;filter:grayscale(1);opacity:.5;font:17px B}
 .seals27 svg{display:block;width:100%;margin-bottom:5px}
 .seals27 .lit{opacity:1;filter:drop-shadow(0 3px 7px #020d20)}
-.legacy27 .sum26{font-size:12px}
 @media(prefers-reduced-motion:no-preference){.chart27 div{animation:bars27 .45s ease-out;transform-origin:bottom}@keyframes bars27{from{transform:scaleY(0)}}}
 .card26 .cup27,.cup27{display:flex;align-items:center;padding:11px 14px;gap:12px;color:var(--cup);background:linear-gradient(112deg,#06112c,#092142 61%,transparent),repeating-linear-gradient(124deg,#ffffff0d 0 2px,#091730 2px 9px),#19315a;border-bottom:1px solid #335483}
 .cup27 small,.cup27 strong{display:block;font:15px/1.2 B;text-transform:uppercase;letter-spacing:.35px}
