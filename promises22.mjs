@@ -4,16 +4,16 @@ import {cashLabel} from './shop.mjs'
 
 // A promise follows the player through transfers. Only appearances count.
 const list=[
- ['Wspólny czas',80,'Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.','Zarezerwuj dwa wieczory','Wyłącz telefon na dziś',{P:3},'Spotkania we dwoje',2,4,c=>c.life?.since],
- ['Ostatnie podanie',72,'Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.','Weź na siebie rozegranie','Przećwiczcie ruch bez piłki',{D:3},'Celne podania',6,3,(c,r)=>r.passes>0],
- ['Druga szansa',79,'Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.','Zachowaj zapas energii','Skup się na leczeniu',{M:3},'Występy zakończone z energią min. 40%',2,3,(c,r)=>r.injury],
- ['Własne boisko',75,'Wychowankowie chcą obejrzeć twój mecz. Przed wyjazdem planują zbiórkę na remont szatni.','Wesprzyj lokalny futbol','Przekaż koszulkę na aukcję',{K:3},'Inwestycje w akademię lub fundację',1,6,c=>c.season>=3&&c.cash>=40*((c.shop?.life?.foundation||0)+1)],
- ['Po drugiej stronie',76,'Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.','Poprowadź zespół do dwóch zwycięstw','Pogratuluj rywalowi',{T:3},'Wygrane',2,5,(c,r)=>r.score[0]<r.score[1]],
- ['Głos trybun',77,'Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje mały zakład.','Podejmij wyzwanie','Zaproś dzieci na trening',{K:3},'Oceny co najmniej 7,5',2,4,c=>c.played>9],
- ['Na posterunku',83,'Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć podanie.','Obiecaj więcej wygranych pojedynków','Zaproponuj zmianę krycia',{D:3},'Wygrane pojedynki',3,5,(c,r)=>r.duels>0],
- ['Nowy lider',85,'Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
- ['Pod flagą',78,'Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.','Zagraj równo w klubie i kadrze','Poproś o analizę występu',{T:2},'Oceny co najmniej 7,0',3,5,(c,r)=>r.summary?.national],
- ['Pucharowy wieczór',82,'Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.','Zapowiedz udział przy dwóch golach','Podziękuj za doping',{K:3},'Gole i asysty',2,5,(c,r)=>c.history?.at(-1)?.kind==='cup']
+ ['Wspólny czas','obietnica-0','Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.','Zarezerwuj dwa wieczory','Wyłącz telefon na dziś',{P:3},'Spotkania we dwoje',2,4,c=>c.life?.since],
+ ['Ostatnie podanie','obietnica-1','Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.','Weź na siebie rozegranie','Przećwiczcie ruch bez piłki',{D:3},'Celne podania',6,3,(c,r)=>r.passes>0],
+ ['Druga szansa','obietnica-2','Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.','Zachowaj zapas energii','Skup się na leczeniu',{M:3},'Występy zakończone z energią min. 40%',2,3,(c,r)=>r.injury],
+ ['Własne boisko','obietnica-3','Wychowankowie chcą obejrzeć twój mecz. Przed wyjazdem planują zbiórkę na remont szatni.','Wesprzyj lokalny futbol','Przekaż koszulkę na aukcję',{K:3},'Inwestycje w akademię lub fundację',1,6,c=>c.season>=3&&c.cash>=40*((c.shop?.life?.foundation||0)+1)],
+ ['Po drugiej stronie','obietnica-4','Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.','Poprowadź zespół do dwóch zwycięstw','Pogratuluj rywalowi',{T:3},'Wygrane',2,5,(c,r)=>r.score[0]<r.score[1]],
+ ['Głos trybun','obietnica-5','Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje mały zakład.','Podejmij wyzwanie','Zaproś dzieci na trening',{K:3},'Oceny co najmniej 7,5',2,4,c=>c.played>9],
+ ['Na posterunku','obietnica-6','Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć podanie.','Obiecaj więcej wygranych pojedynków','Zaproponuj zmianę krycia',{D:3},'Wygrane pojedynki',3,5,(c,r)=>r.duels>0],
+ ['Nowy lider','obietnica-7','Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
+ ['Pod flagą','obietnica-8','Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.','Zagraj równo w klubie i kadrze','Poproś o analizę występu',{T:2},'Oceny co najmniej 7,0',3,5,(c,r)=>r.summary?.national],
+ ['Pucharowy wieczór','obietnica-9','Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.','Zapowiedz udział przy dwóch golach','Podziękuj za doping',{K:3},'Gole i asysty',2,5,(c,r)=>c.history?.at(-1)?.kind==='cup']
 ]
 export const promises22=list.map(([name,pic,q,a,b,e],i)=>{
  contextArt[4000+i]=[name,pic]
@@ -117,6 +117,6 @@ export function follow25(c,index){
 export function journal25(c){
  const rows=c.journal25||[]
  if(!rows.length)return ''
- return '<section class="people21"><details><summary>'+panorama(85,'Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
+ return '<section class="people21"><details><summary>'+panorama('obietnice','Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
  rows.slice().reverse().map(e=>'<article class="pledge24">'+panorama(list[e.i][1],list[e.i][0],'Sezon '+e.season+' · Występ '+e.played,'cast24')+'<div class="person21"><strong>'+e.result+'</strong><p>'+list[e.i][6]+' · '+e.count+' / '+list[e.i][7]+'</p>'+(e.choice?'<small>'+e.choice+'</small>':e.due?'<small>Powrót do rozmowy · występ nr '+e.due+'</small>':'')+'</div></article>').join('')+'</details></section>'
 }

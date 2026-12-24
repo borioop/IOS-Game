@@ -1,6 +1,6 @@
 // Each prompt accepts one of six distinct choice pairs. No name swaps counted.
 const formats=[
- ['Analiza',37,[
+ ['Analiza',[
  'Sztab pyta, co zmienić przy wyjściu spod pressingu.',
  'Po przerwie rywale zamykali środek. Trener szuka odpowiedzi.',
  'Na odprawie brakuje pomysłu na kontrę po odbiorze.',
@@ -8,7 +8,7 @@ const formats=[
  'Sztab szuka sposobu na grę pod wiatr.',
  'Na filmie widać zbyt duże odstępy między formacjami.'
  ],[['Rozrysuj rozwiązanie na tablicy',{T:4}],['Zostań z kolegami na boisku',{D:6,E:-5}],['Przejrzyj nagrania z analitykiem',{T:6,E:-4}],['Zapytaj kapitana o jego doświadczenie',{D:3,M:2}]]],
- ['Z trybun',54,[
+ ['Z trybun',[
  'Szkółka z okolicy walczy o nowe boisko. Jak pomożesz?',
  'Rodzice młodych piłkarzy zapraszają na piknik charytatywny.',
  'Klub kibica świętuje rocznicę. Jesteś gościem honorowym.',
@@ -16,7 +16,7 @@ const formats=[
  'Szkoła obok stadionu zbiera fundusze na sprzęt sportowy.',
  'Na osiedlu rusza turniej ulicznej piłki. Proszą o wsparcie.'
  ],[['Podaruj podpisaną koszulkę',{K:4}],['Zaproś całą szatnię',{D:4,K:2,E:-3}],['Nagraj krótkie zaproszenie',{K:2,M:2}],['Spędź popołudnie na miejscu',{K:7,E:-6}]]],
- ['W szatni',22,[
+ ['W szatni',[
  'Młody rezerwowy ma dość siedzenia na ławce.',
  'Nowy obrońca wciąż gubi się przy zmianach krycia.',
  'Jeden z kolegów mówi, że nikt nie słucha jego podpowiedzi.',
@@ -24,7 +24,7 @@ const formats=[
  'Kolega czyta o sobie złośliwe komentarze w internecie.',
  'Zawodnik z akademii boi się odezwać na odprawie.'
  ],[['Zostań z nim po treningu',{D:6,E:-3}],['Poproś kapitana o wsparcie',{D:3}],['Zaproponuj rozmowę ze sztabem',{T:4}],['Opowiedz o własnych wątpliwościach',{M:3,D:2}]]],
- ['Na antenie',50,[
+ ['Na antenie',[
  'Reporter pyta, czego nie widać z wysokości trybun.',
  'W radiu pada pytanie o drogę do pierwszego składu.',
  'Prowadzący pyta, co daje ci spokój w końcówce meczu.',
@@ -32,7 +32,7 @@ const formats=[
  'W klubowym podcaście rozmawiacie o piłkarskiej odwadze.',
  'Masz minutę, by opowiedzieć o pracy poza boiskiem.'
  ],[['Opowiedz o radach trenera',{T:4}],['Wspomnij o dopingu',{K:4}],['Oddaj mikrofon koledze',{D:5}],['Opowiedz o pierwszym błędzie',{M:4,K:1}]]],
- ['Odpoczynek',43,[
+ ['Odpoczynek',[
  'Autokar wrócił późno w nocy. Rano masz wolne.',
  'Na obozie zwolniło się popołudnie.',
  'Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?',
@@ -40,7 +40,7 @@ const formats=[
  'W hotelu czeka cię kilka godzin bez zajęć.',
  'Dostajesz wolne po intensywnym mikrocyklu.'
  ],[['Wybierz drzemkę',{E:7}],['Idź na spacer z kolegami',{D:4,E:2}],['Zadzwoń do bliskich',{M:6}],['Wybierz sesję rozciągania',{T:2,E:4}]]],
- ['Przygotowania',40,[
+ ['Przygotowania',[
  'Na dodatkowych zajęciach ćwiczycie ostatnie podanie.',
  'Przed sparingiem sztab testuje nowy schemat rożnego.',
  'Na bocznym boisku trwa trening pojedynków.',
@@ -48,7 +48,7 @@ const formats=[
  'Zostaje kwadrans na pracę nad słabszą nogą.',
  'Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.'
  ],[['Zrób pełną serię',{T:6,E:-6}],['Pomóż najmłodszym',{D:5,E:-3}],['Zadbaj o regenerację',{E:4}],['Spróbuj wariantu z kapitanem',{D:3,T:2,E:-4}]]],
- ['Po zwycięstwie',55,[
+ ['Po zwycięstwie',[
  'Po wygranej kibice długo zostają na stadionie.',
  'Zwycięstwo świętuje też sektor rodzinny.',
  'Po końcowym gwizdku z trybun leci twoje nazwisko.',
@@ -56,7 +56,7 @@ const formats=[
  'Klub chce uwiecznić radość po trzech gwizdkach.',
  'Po zwycięstwie spiker wywołuje cię na środek boiska.'
  ],[['Zabierz całą drużynę do zdjęcia',{D:5}],['Oddaj koszulkę najmłodszym',{K:5}],['Podziękuj sztabowi',{T:4}],['Zrób rundę honorową',{K:6,M:2,E:-4}]],(_,r)=>r.score[0]>r.score[1]],
- ['Po stracie punktów',49,[
+ ['Po stracie punktów',[
  'Po meczu w szatni panuje niezręczna cisza.',
  'Kibice pytają, dlaczego nie udało się wygrać.',
  'Stacja telewizyjna szuka przyczyn słabego wyniku.',
@@ -64,7 +64,7 @@ const formats=[
  'W sieci pojawia się ostra krytyka gry zespołu.',
  'Klubowa kamera czeka na twój komentarz do wyniku.'
  ],[['Weź odpowiedzialność',{K:5,M:-2}],['Stań w obronie zespołu',{D:5}],['Poproś o wspólną analizę',{T:4}],['Daj emocjom opaść',{M:4}]],(_,r)=>r.score[0]<=r.score[1]],
- ['Po godzinach',45,[
+ ['Po godzinach',[
  'Dawny trener zaprasza na rocznicę szkółki.',
  'Przyjaciele organizują spotkanie po latach.',
  'Rodzina planuje weekend za miastem.',
@@ -72,7 +72,7 @@ const formats=[
  'Koledzy z podwórka chcą odtworzyć wasze pierwsze zdjęcie.',
  'Twoja szkoła zaprasza na otwarcie nowej sali.'
  ],[['Pojedź osobiście',{M:7,E:-5}],['Połącz się na żywo',{M:3}],['Weź ze sobą kolegę z drużyny',{D:4,M:3,E:-4}],['Prześlij pamiątki z klubu',{K:3,M:1}]]],
- ['Klubowe media',52,[
+ ['Klubowe media',[
  'Klub kręci film z dnia meczowego.',
  'Ekipa dokumentalna pyta, komu poświęcić kolejny odcinek.',
  'Fotograf planuje serię zdjęć zza kulis.',
@@ -83,13 +83,13 @@ const formats=[
 ]
 export const episodes=[]
 export const contextArt={}
-for(const [group,[name,image,prompts,choices,gate]] of formats.entries()){
+for(const [group,[name,prompts,choices,gate]] of formats.entries()){
  for(const [q,question] of prompts.entries()){
    const topic=group*6+q
    for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
      const id=1000+episodes.length
      episodes.push([id,question,...choices[a],...choices[b],gate,topic])
-     contextArt[id]=[name,image]
+     contextArt[id]=[name,'temat-'+topic]
    }
  }
 }
@@ -186,7 +186,7 @@ export const threads=[
  'Postaw go w szatni','Zanieś go trenerowi juniorów',
  'Kibice przynieśli zdjęcie drużyny sprzed pół wieku. Rozpoznajesz na nim klubowego lekarza.',
  'Zaproś go na spotkanie','Nagraj z nim wspomnienie'],
- ['W barwach kraju',56,'Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.',
+ ['W barwach kraju','w-barwach-kraju','Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.',
  'Przysiądź się','Wróć z kolegami z klubu',
  'W czasie lotu wymieniliście się uwagami o grze w kadrze. Rywal przesłał ci dwa klipy.',
  'Przeanalizuj oba','Podziękuj i zaproś go na trening',
@@ -194,28 +194,28 @@ export const threads=[
  'Poprowadź ją osobiście','Przekaż nagranie sztabowi']
 ]
 threads.push(
- ['Głos szatni',10,'Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.','Rozrysuj podział stref','Oddaj głos bramkarzowi',
+ ['Głos szatni','glos-szatni','Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.','Rozrysuj podział stref','Oddaj głos bramkarzowi',
  'Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.','Ustal krótkie hasło','Przećwicz zmianę po treningu',
  'Bramkarz pierwszy raz prowadzi odprawę. Nikt mu nie przerywa.','Zaproponuj mu stałą rolę','Zaproś do rozmowy rezerwowych'],
- ['Ostatnie słowo',37,'Napastnik pokazuje ci na nagraniu, że czekał na wycofanie. Widziałeś już tylko bramkę.','Ustal sygnał do podania','Pokaż, gdzie spodziewasz się dobitki',
+ ['Ostatnie słowo','ostatnie-slowo','Napastnik pokazuje ci na nagraniu, że czekał na wycofanie. Widziałeś już tylko bramkę.','Ustal sygnał do podania','Pokaż, gdzie spodziewasz się dobitki',
  'W sparingu słyszysz wasze hasło. Obrońca też je rozpoznał.','Zmień hasło na gest','Zróbcie z tego pułapkę',
  'Po treningu kolega przynosi mapę twoich strzałów. Wie, gdzie najczęściej spada piłka.','Ćwiczcie dobitki','Oddaj mu pierwszą próbę'],
- ['Minuta szczegółów',4,'Analityk nagrał każde twoje przyjęcie. W szatni zostało pięć minut.','Sprawdź ustawienie stóp','Przejrzyj ruch obrońcy',
+ ['Minuta szczegółów','minuta-szczegolow','Analityk nagrał każde twoje przyjęcie. W szatni zostało pięć minut.','Sprawdź ustawienie stóp','Przejrzyj ruch obrońcy',
  'Junior pyta, dlaczego przed przyjęciem stawiasz tak krótki krok.','Pokaż mu ćwiczenie','Nagrajcie zwolnione tempo',
  'Zauważyłeś, że stoper odwraca głowę przed podaniem.','Podziel się wskazówką','Ustal z trenerem wariant ataku'],
- ['Trybuny wstają',6,'Juniorzy próbują twojego zwodu. Trener prosi o pokaz na otwartym treningu.','Zaproś do pojedynku obrońcę','Rozłóż zwód na trzy ruchy',
+ ['Trybuny wstają','trybuny-wstaja','Juniorzy próbują twojego zwodu. Trener prosi o pokaz na otwartym treningu.','Zaproś do pojedynku obrońcę','Rozłóż zwód na trzy ruchy',
  'Obrońca odczytał każdy twój ruch. Dzieci chcą rewanżu.','Zamieńcie się rolami','Wymyślcie razem nowy zwód',
  'Jedna dziewczynka opanowała już wszystkie trzy ruchy.','Oddaj jej prowadzenie pokazu','Zaproponuj pokaz w duecie'],
- ['Klucz do szafki',25,'Klub odnawia szatnię. Co ma zostać ze starej?','Zachowaj tabliczkę z nazwiskami','Uratuj drewnianą ławkę',
+ ['Klucz do szafki','klucz-do-szafki','Klub odnawia szatnię. Co ma zostać ze starej?','Zachowaj tabliczkę z nazwiskami','Uratuj drewnianą ławkę',
  'Pod tabliczką jest zdjęcie pierwszej drużyny sprzed wielu lat.','Odszukaj dawnych graczy','Odtwórzcie zdjęcie',
  'Na ławce odkrywasz podpis byłego kapitana.','Zaproś go na otwarcie','Przekaż ławkę do muzeum'],
- ['Pod prąd',2,'Trener wycina z odprawy fragment, w którym bronisz własnej decyzji.','Poproś o rozmowę w cztery oczy','Powiedz drużynie, że się nie zgadzasz',
+ ['Pod prąd','pod-prad','Trener wycina z odprawy fragment, w którym bronisz własnej decyzji.','Poproś o rozmowę w cztery oczy','Powiedz drużynie, że się nie zgadzasz',
  'Trener daje ci dziesięć minut na pokazanie alternatywy.','Poprowadź ćwiczenie','Przynieś nagranie',
  'Koledzy chcą poprzeć cię na konferencji.','Weź odpowiedzialność na siebie','Poproś o wspólną odprawę'],
- ['Z pierwszego rzędu',58,'Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.','Nagraj powitanie','Zorganizuj spacer po stadionie',
+ ['Z pierwszego rzędu','z-pierwszego-rzedu','Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.','Nagraj powitanie','Zorganizuj spacer po stadionie',
  'Dzieci odpowiadają filmem z własnym dopingiem.','Pokaż film w szatni','Odeślij im podpisaną piłkę',
  'Podczas spaceru dzieci proszą o wejście do tunelu.','Ustawcie się jak przed meczem','Oddaj głos kapitanowi juniorów'],
- ['Ostatni gasi światło',46,'Po treningu zostajesz sam z workiem piłek. Fizjoterapeuta patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
+ ['Ostatni gasi światło','ostatni-gasi-swiatlo','Po treningu zostajesz sam z workiem piłek. Fizjoterapeuta patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
  'Po kilku dniach dołącza do ciebie połowa drużyny.','Zaproś fizjoterapeutę','Przygotuj plan w parach',
  'Trener widział dodatkowe próby. Chce znać twój plan odpoczynku.','Oddaj mu dziennik treningów','Zaplanuj wolny poranek'])
 import {character} from './character.mjs'
@@ -228,19 +228,19 @@ const effects=[
 ]
 effects.push([{T:4,D:3},{D:6}],[{D:5},{M:5}],[{T:5},{M:4}],[{K:6,E:-3},{D:4}],[{K:4},{D:5}],[{T:4},{D:5,T:-2}],[{K:4},{K:8,E:-5}],[{E:5},{M:5,E:-3}])
 threads.push(
- ['Dwa domy',80,
+ ['Dwa domy','dwa-domy',
  'Po transferze dojazd do domu zajmuje pół dnia. Bliscy chcą wiedzieć, kiedy znów usiądziecie przy jednym stole.','Zaproś rodzinę na pierwszy weekend','Zarezerwuj stały wieczór na rozmowy',
  'Po weekendzie w nowym mieście mama zostawia ci stary album. Na ostatniej stronie jest miejsce na jedno zdjęcie.','Zabierz album do szatni','Zostaw miejsce na rodzinne zdjęcie',
  'Podczas rozmowy wideo brat zauważa puste ściany. Chce wysłać ci pamiątki z pierwszego klubu.','Poproś o zdjęcie drużyny','Wybierz szalik z pierwszego wyjazdu'],
- ['Pierwszy start w Europie',23,
+ ['Pierwszy start w Europie','pierwszy-start',
  'Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.','Pokaż pracę sztabu','Podejdź do sektora gości',
  'Nagranie z fizjoterapeutą ma więcej odsłon niż skrót meczu. Klub prosi o ciąg dalszy.','Nagraj przygotowanie do meczu','Oddaj kamerę pracownikom klubu',
  'Na filmie z trybun widać kibica z twoim pierwszym szalikiem. Odnalazł się w komentarzach.','Zaproś go na spotkanie z drużyną','Wyślij podpisaną piłkę'],
- ['Głos szatni',83,
+ ['Głos szatni','glos-mlodych',
  'Zespół ufa ci na boisku. Dwóch młodych graczy prosi, żebyś pomógł im wejść do rotacji.','Poprowadź dodatkowe ćwiczenie','Zabierz ich na rozmowę z kapitanem',
  'Na dodatkowym treningu wychodzi, że młodzi inaczej rozumieją sygnał do pressingu.','Przećwiczcie doskok do piłki','Ustalcie prosty gest',
  'Kapitan chce oddać młodym głos na odprawie. Obaj patrzą na ciebie.','Zacznij i przekaż im głos','Usiądź obok i pozwól im mówić'],
- ['Pierwsza koszulka kadry',78,
+ ['Pierwsza koszulka kadry','pierwsza-koszulka',
  'Po debiucie ktoś prosi o twoją pierwszą reprezentacyjną koszulkę na aukcję. Rodzina liczyła na pamiątkę.','Przekaż koszulkę','Zostaw ją w domu',
  'Dochód z aukcji wystarczy na obóz młodzików. Organizatorzy pytają, czy znajdziesz czas na wizytę.','Poprowadź zajęcia','Nagraj dla nich wiadomość',
  'Bliscy oprawili koszulkę. Pierwszy trener zaprasza cię na jubileusz szkółki.','Wypożycz koszulkę na wystawę','Przywieź zdjęcia z debiutu'])

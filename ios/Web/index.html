@@ -474,9 +474,9 @@ main>section{min-width:0;width:100%}
 .bank4{background-image:url(assets/threads16.webp)}
 .pano.major .bank3{transform:translateX(4%)}
 .skill0{--cell:0.4% 40%}.skill1{--cell:0.4% 20%}.skill2{--cell:99.6% 40%}.skill3{--cell:0.4% 60%}.skill4{--cell:99.6% 20%}.skill5{--cell:99.6% 60%}
-.transfer{--cell:0.4% .45%}.dateArt{--cell:.4% 80%}.trip{--cell:99.6% 80%}
-main .friendly:is(.station,.transfer,.dateArt,.trip):before{inset:0;transform:none;width:auto;height:100%;aspect-ratio:auto;background-position:var(--cell);background-size:202% 614%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 2%,#0007 45%,black 97%)}
-.bank3,main .friendly:is(.station,.transfer,.dateArt,.trip):before{background-image:url(assets/career16.webp)}
+.transfer{--cell:0.4% .45%}
+main .friendly:is(.station,.transfer):before{inset:0;transform:none;width:auto;height:100%;aspect-ratio:auto;background-position:var(--cell);background-size:202% 614%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 2%,#0007 45%,black 97%)}
+.bank3,main .friendly:is(.station,.transfer):before{background-image:url(assets/career16.webp)}
 .personal{padding:10px 12px 14px;border:1px solid #264466;border-radius:12px;background:#0d2142}
 .personal .stat{margin:5px 0;padding:16px 18% 16px 14px;min-height:120px}
 .personal .guide{margin:8px 0 0}
@@ -499,7 +499,7 @@ main .pano.major.collection{margin:24px 0 12px;border-radius:10px;min-height:110
 .trophyCase{padding:0 2px 24px}
 .pano .strip,.pano.major .strip,.afterMatch .decision .major .strip,.delta .strip,main .pano.major .bank3{transform:none;width:auto;max-width:none;flex:none}
 main[data-page=shop] .pano.major{min-height:clamp(110px,29vw,140px)}
-main .friendly:is(.station,.transfer,.dateArt,.trip):before{left:auto;aspect-ratio:4.5;width:auto}
+main .friendly:is(.station,.transfer):before{left:auto;aspect-ratio:4.5;width:auto}
 .shelf .friendly:before{top:50%}
 .shelf>.friendly:before{width:min(100%,320px);left:auto}
 .rankTabs{overflow-x:auto;scrollbar-width:thin}
@@ -544,9 +544,8 @@ main.home:has(>nav){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .preview.versus div{min-width:0;flex:1;overflow-wrap:anywhere;font-size:18px}
 .preview.versus svg{display:block;height:56px;width:54px;margin:auto auto 8px}
 .preview.versus small{display:block;font:600 13px system-ui}
-.bank5,.coffeePic:before,.familyPic:before{background-image:url(assets/banners18.webp)}
-.friendly:is(.coffeePic,.familyPic):before{aspect-ratio:3;top:50%;background-size:204% 616%;background-position:1% 40%;mask-image:linear-gradient(90deg,transparent,#000)}
-.familyPic.friendly:before{background-position:99% 40%}
+.bank5,.familyPic:before{background-image:url(assets/banners18.webp)}
+.friendly.familyPic:before{aspect-ratio:3;top:50%;background-size:204% 616%;background-position:99% 40%;mask-image:linear-gradient(90deg,transparent,#000)}
 .pano.major .bank5{height:auto;min-width:100%;width:100%;top:50%;transform:translateY(-50%)}
 main .boots{--sheet:url(assets/boots18.webp)}
 main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(90deg,#030e1eff,#07152bd9 45%,transparent),url(assets/store18.webp) var(--slot)/410% 618%}
@@ -687,18 +686,12 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
 .tie27 svg{display:block;width:28px;height:32px;margin:0 auto 4px}
 .tie27 b{font:20px B;color:var(--lime)}
 .mine27{background:#1b4162}
-.offerPic:has(.mini27):before{display:none}
-.offerPic:has(.mini27){background:radial-gradient(ellipse at 90% 40%,#235487,#06122a 72%)}
-.offerPic .mini27{position:absolute;right:2%;top:12%;width:35%;height:76%;filter:drop-shadow(0 6px 5px #000b)}
 .meta28{margin-top:8px;font-size:14px;line-height:1.55;font-weight:700;color:#e3f3ff;text-shadow:0 1px 3px #000;background:#031331bd;padding:7px 10px;border-left:3px solid var(--lime);border-radius:3px}
 .starGoal>.pano:first-child{margin:-14px -14px 14px;border-radius:0}
 .cups28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .cups28 article{background:radial-gradient(ellipse at top,#84542f66,transparent 65%),linear-gradient(150deg,#1d3657,#060f21);box-shadow:inset 0 -3px #b67a38,inset 0 0 0 1px #ffcd7d4d;border-radius:10px;text-align:center;padding:12px 8px 17px;font:18px/1.18 B;text-transform:uppercase;overflow-wrap:anywhere}
 .cups28 svg{display:block;width:52px;margin:2px auto 10px;filter:drop-shadow(0 3px 6px #0009)}
 .cups28 small{display:block;font:700 12px/1.3 sans-serif;color:#ffd691;margin-bottom:6px}
-.friendly.offerPic.illustration{overflow:hidden;position:relative;background:radial-gradient(ellipse at 87% 45%,#376994,#05162d 70%)}
-.friendly.offerPic.illustration .mini27{display:block;position:absolute;inset:10% 2% auto auto;width:36%;height:80%;transform:none}
-.friendly.offerPic.illustration :is(strong,small){max-width:60%}
 .budget23 .ticks26{margin-top:10px}
 .effect30{padding:13px 15px;border-left:3px solid var(--lime);background:linear-gradient(115deg,#24476b,#091a34);border-radius:3px 12px 12px 3px;margin:9px 0 15px}
 .effect30 b{display:block;color:var(--lime);font:23px B;text-transform:uppercase}
@@ -753,6 +746,256 @@ main[data-page=club] .clubNav{margin-bottom:0}
 .ties33 .friendly meter{margin-bottom:0}
 .part33 .personal{margin-bottom:0}
 @media(max-width:340px){.jump33{padding:0 2px}.head33{gap:11px}.head33>i{width:40px;height:40px}}
+/* Photos of version 36: one file for one place in the game. */
+.a-aero{--art:url(assets/a36-aero.webp)}
+.a-agent{--art:url(assets/a36-agent.webp)}
+.a-akademia{--art:url(assets/a36-akademia.webp)}
+.a-analityk{--art:url(assets/a36-analityk.webp)}
+.a-analiza-z-trenerem{--art:url(assets/a36-analiza-z-trenerem.webp)}
+.a-archiwum{--art:url(assets/a36-archiwum.webp)}
+.a-argument{--art:url(assets/a36-argument.webp)}
+.a-asysta{--art:url(assets/a36-asysta.webp)}
+.a-autografy{--art:url(assets/a36-autografy.webp)}
+.a-biegun{--art:url(assets/a36-biegun.webp)}
+.a-boisko{--art:url(assets/a36-boisko.webp);--high:62%}
+.a-boisko-wiejskie{--art:url(assets/a36-boisko-wiejskie.webp)}
+.a-buntownik{--art:url(assets/a36-buntownik.webp)}
+.a-bursa{--art:url(assets/a36-bursa.webp)}
+.a-butik{--art:url(assets/a36-butik.webp)}
+.a-buty{--art:url(assets/a36-buty.webp);--high:62%}
+.a-cel-trenera{--art:url(assets/a36-cel-trenera.webp)}
+.a-czyste-konto{--art:url(assets/a36-czyste-konto.webp);--high:62%}
+.a-dwa-domy{--art:url(assets/a36-dwa-domy.webp)}
+.a-dziedzictwo{--art:url(assets/a36-dziedzictwo.webp);--high:62%}
+.a-dzien-1{--art:url(assets/a36-dzien-1.webp)}
+.a-dzien-10{--art:url(assets/a36-dzien-10.webp)}
+.a-dzien-11{--art:url(assets/a36-dzien-11.webp)}
+.a-dzien-12{--art:url(assets/a36-dzien-12.webp)}
+.a-dzien-2{--art:url(assets/a36-dzien-2.webp)}
+.a-dzien-3{--art:url(assets/a36-dzien-3.webp)}
+.a-dzien-4{--art:url(assets/a36-dzien-4.webp)}
+.a-dzien-5{--art:url(assets/a36-dzien-5.webp);--high:62%}
+.a-dzien-6{--art:url(assets/a36-dzien-6.webp)}
+.a-dzien-7{--art:url(assets/a36-dzien-7.webp)}
+.a-dzien-8{--art:url(assets/a36-dzien-8.webp)}
+.a-dzien-9{--art:url(assets/a36-dzien-9.webp)}
+.a-europa{--art:url(assets/a36-europa.webp)}
+.a-finanse{--art:url(assets/a36-finanse.webp);--high:62%}
+.a-forma{--art:url(assets/a36-forma.webp)}
+.a-fundacja{--art:url(assets/a36-fundacja.webp)}
+.a-galeria{--art:url(assets/a36-galeria.webp)}
+.a-glos-mlodych{--art:url(assets/a36-glos-mlodych.webp)}
+.a-glos-szatni{--art:url(assets/a36-glos-szatni.webp)}
+.a-gotowanie{--art:url(assets/a36-gotowanie.webp)}
+.a-gwiazda{--art:url(assets/a36-gwiazda.webp)}
+.a-historia{--art:url(assets/a36-historia.webp);--high:62%}
+.a-horyzont{--art:url(assets/a36-horyzont.webp)}
+.a-indywidualista{--art:url(assets/a36-indywidualista.webp)}
+.a-jeszcze-nie{--art:url(assets/a36-jeszcze-nie.webp)}
+.a-kanadyjska{--art:url(assets/a36-kanadyjska.webp);--high:62%}
+.a-kawiarnia{--art:url(assets/a36-kawiarnia.webp)}
+.a-kino{--art:url(assets/a36-kino.webp)}
+.a-klub{--art:url(assets/a36-klub.webp)}
+.a-klub-po-remoncie{--art:url(assets/a36-klub-po-remoncie.webp)}
+.a-klucz-do-szafki{--art:url(assets/a36-klucz-do-szafki.webp);--high:62%}
+.a-kolacja{--art:url(assets/a36-kolacja.webp)}
+.a-kolekcja-aut{--art:url(assets/a36-kolekcja-aut.webp)}
+.a-koncert{--art:url(assets/a36-koncert.webp)}
+.a-konkurs-wolejow{--art:url(assets/a36-konkurs-wolejow.webp)}
+.a-lider{--art:url(assets/a36-lider.webp)}
+.a-lojalnosc{--art:url(assets/a36-lojalnosc.webp);--high:62%}
+.a-lojalny{--art:url(assets/a36-lojalny.webp)}
+.a-ludzie{--art:url(assets/a36-ludzie.webp)}
+.a-maly-slub{--art:url(assets/a36-maly-slub.webp)}
+.a-medale{--art:url(assets/a36-medale.webp);--high:62%}
+.a-mieszkanie{--art:url(assets/a36-mieszkanie.webp)}
+.a-minuta-szczegolow{--art:url(assets/a36-minuta-szczegolow.webp);--high:62%}
+.a-moje-transfery{--art:url(assets/a36-moje-transfery.webp)}
+.a-mundial{--art:url(assets/a36-mundial.webp)}
+.a-mvp{--art:url(assets/a36-mvp.webp)}
+.a-naprawa{--art:url(assets/a36-naprawa.webp);--high:62%}
+.a-nastepne-spotkanie{--art:url(assets/a36-nastepne-spotkanie.webp);--high:62%}
+.a-negocjacje{--art:url(assets/a36-negocjacje.webp)}
+.a-nieruchomosci{--art:url(assets/a36-nieruchomosci.webp)}
+.a-obietnica-0{--art:url(assets/a36-obietnica-0.webp)}
+.a-obietnica-1{--art:url(assets/a36-obietnica-1.webp)}
+.a-obietnica-2{--art:url(assets/a36-obietnica-2.webp)}
+.a-obietnica-3{--art:url(assets/a36-obietnica-3.webp)}
+.a-obietnica-4{--art:url(assets/a36-obietnica-4.webp)}
+.a-obietnica-5{--art:url(assets/a36-obietnica-5.webp)}
+.a-obietnica-6{--art:url(assets/a36-obietnica-6.webp)}
+.a-obietnica-7{--art:url(assets/a36-obietnica-7.webp)}
+.a-obietnica-8{--art:url(assets/a36-obietnica-8.webp)}
+.a-obietnica-9{--art:url(assets/a36-obietnica-9.webp)}
+.a-obietnice{--art:url(assets/a36-obietnice.webp)}
+.a-obrazy{--art:url(assets/a36-obrazy.webp)}
+.a-ocena{--art:url(assets/a36-ocena.webp)}
+.a-odnowa{--art:url(assets/a36-odnowa.webp)}
+.a-oferta{--art:url(assets/a36-oferta.webp);--high:62%}
+.a-okno{--art:url(assets/a36-okno.webp)}
+.a-opaska-kadry{--art:url(assets/a36-opaska-kadry.webp);--high:62%}
+.a-osiagniecia{--art:url(assets/a36-osiagniecia.webp)}
+.a-osobowosc{--art:url(assets/a36-osobowosc.webp)}
+.a-ostatni-gasi-swiatlo{--art:url(assets/a36-ostatni-gasi-swiatlo.webp)}
+.a-ostatnie-slowo{--art:url(assets/a36-ostatnie-slowo.webp)}
+.a-partner{--art:url(assets/a36-partner.webp)}
+.a-pauza{--art:url(assets/a36-pauza.webp)}
+.a-pierwsza-koszulka{--art:url(assets/a36-pierwsza-koszulka.webp)}
+.a-pierwsza-umowa{--art:url(assets/a36-pierwsza-umowa.webp)}
+.a-pierwszy-start{--art:url(assets/a36-pierwszy-start.webp)}
+.a-piknik{--art:url(assets/a36-piknik.webp)}
+.a-piksel{--art:url(assets/a36-piksel.webp)}
+.a-planszowki{--art:url(assets/a36-planszowki.webp)}
+.a-pod-prad{--art:url(assets/a36-pod-prad.webp)}
+.a-podroz{--art:url(assets/a36-podroz.webp)}
+.a-pojedynek-na-karne{--art:url(assets/a36-pojedynek-na-karne.webp)}
+.a-powolanie{--art:url(assets/a36-powolanie.webp);--high:62%}
+.a-pozegnanie{--art:url(assets/a36-pozegnanie.webp)}
+.a-praca-z-trenerem{--art:url(assets/a36-praca-z-trenerem.webp)}
+.a-pracoholik{--art:url(assets/a36-pracoholik.webp)}
+.a-prad{--art:url(assets/a36-prad.webp);--high:62%}
+.a-profesjonalista{--art:url(assets/a36-profesjonalista.webp)}
+.a-puls{--art:url(assets/a36-puls.webp)}
+.a-rekordy{--art:url(assets/a36-rekordy.webp);--high:62%}
+.a-restauracja{--art:url(assets/a36-restauracja.webp)}
+.a-rezerwa{--art:url(assets/a36-rezerwa.webp)}
+.a-rocznica{--art:url(assets/a36-rocznica.webp)}
+.a-rozgrywki{--art:url(assets/a36-rozgrywki.webp)}
+.a-rozmowa-o-taktyce{--art:url(assets/a36-rozmowa-o-taktyce.webp)}
+.a-rynek{--art:url(assets/a36-rynek.webp)}
+.a-rytm{--art:url(assets/a36-rytm.webp)}
+.a-seria{--art:url(assets/a36-seria.webp)}
+.a-sezon{--art:url(assets/a36-sezon.webp);--high:62%}
+.a-showman{--art:url(assets/a36-showman.webp)}
+.a-silownia{--art:url(assets/a36-silownia.webp)}
+.a-spacer{--art:url(assets/a36-spacer.webp)}
+.a-spotkanie-z-fanami{--art:url(assets/a36-spotkanie-z-fanami.webp)}
+.a-studio{--art:url(assets/a36-studio.webp)}
+.a-styl-zycia{--art:url(assets/a36-styl-zycia.webp);--high:62%}
+.a-swoboda{--art:url(assets/a36-swoboda.webp)}
+.a-szkolka{--art:url(assets/a36-szkolka.webp)}
+.a-temat-0{--art:url(assets/a36-temat-0.webp)}
+.a-temat-1{--art:url(assets/a36-temat-1.webp)}
+.a-temat-10{--art:url(assets/a36-temat-10.webp)}
+.a-temat-11{--art:url(assets/a36-temat-11.webp)}
+.a-temat-12{--art:url(assets/a36-temat-12.webp)}
+.a-temat-13{--art:url(assets/a36-temat-13.webp)}
+.a-temat-14{--art:url(assets/a36-temat-14.webp)}
+.a-temat-15{--art:url(assets/a36-temat-15.webp)}
+.a-temat-16{--art:url(assets/a36-temat-16.webp)}
+.a-temat-17{--art:url(assets/a36-temat-17.webp)}
+.a-temat-18{--art:url(assets/a36-temat-18.webp)}
+.a-temat-19{--art:url(assets/a36-temat-19.webp)}
+.a-temat-2{--art:url(assets/a36-temat-2.webp)}
+.a-temat-20{--art:url(assets/a36-temat-20.webp)}
+.a-temat-21{--art:url(assets/a36-temat-21.webp)}
+.a-temat-22{--art:url(assets/a36-temat-22.webp)}
+.a-temat-23{--art:url(assets/a36-temat-23.webp)}
+.a-temat-24{--art:url(assets/a36-temat-24.webp)}
+.a-temat-25{--art:url(assets/a36-temat-25.webp)}
+.a-temat-26{--art:url(assets/a36-temat-26.webp)}
+.a-temat-27{--art:url(assets/a36-temat-27.webp)}
+.a-temat-28{--art:url(assets/a36-temat-28.webp)}
+.a-temat-29{--art:url(assets/a36-temat-29.webp)}
+.a-temat-3{--art:url(assets/a36-temat-3.webp)}
+.a-temat-30{--art:url(assets/a36-temat-30.webp)}
+.a-temat-31{--art:url(assets/a36-temat-31.webp)}
+.a-temat-32{--art:url(assets/a36-temat-32.webp)}
+.a-temat-33{--art:url(assets/a36-temat-33.webp)}
+.a-temat-34{--art:url(assets/a36-temat-34.webp);--high:62%}
+.a-temat-35{--art:url(assets/a36-temat-35.webp);--high:62%}
+.a-temat-36{--art:url(assets/a36-temat-36.webp)}
+.a-temat-37{--art:url(assets/a36-temat-37.webp)}
+.a-temat-38{--art:url(assets/a36-temat-38.webp)}
+.a-temat-39{--art:url(assets/a36-temat-39.webp)}
+.a-temat-4{--art:url(assets/a36-temat-4.webp)}
+.a-temat-40{--art:url(assets/a36-temat-40.webp)}
+.a-temat-41{--art:url(assets/a36-temat-41.webp)}
+.a-temat-42{--art:url(assets/a36-temat-42.webp)}
+.a-temat-43{--art:url(assets/a36-temat-43.webp)}
+.a-temat-44{--art:url(assets/a36-temat-44.webp)}
+.a-temat-45{--art:url(assets/a36-temat-45.webp)}
+.a-temat-46{--art:url(assets/a36-temat-46.webp)}
+.a-temat-47{--art:url(assets/a36-temat-47.webp)}
+.a-temat-48{--art:url(assets/a36-temat-48.webp)}
+.a-temat-49{--art:url(assets/a36-temat-49.webp)}
+.a-temat-5{--art:url(assets/a36-temat-5.webp)}
+.a-temat-50{--art:url(assets/a36-temat-50.webp)}
+.a-temat-51{--art:url(assets/a36-temat-51.webp)}
+.a-temat-52{--art:url(assets/a36-temat-52.webp)}
+.a-temat-53{--art:url(assets/a36-temat-53.webp)}
+.a-temat-54{--art:url(assets/a36-temat-54.webp)}
+.a-temat-55{--art:url(assets/a36-temat-55.webp);--high:62%}
+.a-temat-56{--art:url(assets/a36-temat-56.webp)}
+.a-temat-57{--art:url(assets/a36-temat-57.webp);--high:62%}
+.a-temat-58{--art:url(assets/a36-temat-58.webp)}
+.a-temat-59{--art:url(assets/a36-temat-59.webp)}
+.a-temat-6{--art:url(assets/a36-temat-6.webp)}
+.a-temat-7{--art:url(assets/a36-temat-7.webp)}
+.a-temat-8{--art:url(assets/a36-temat-8.webp)}
+.a-temat-9{--art:url(assets/a36-temat-9.webp)}
+.a-trening-otwarty{--art:url(assets/a36-trening-otwarty.webp)}
+.a-trybuny-wstaja{--art:url(assets/a36-trybuny-wstaja.webp)}
+.a-ulubieniec{--art:url(assets/a36-ulubieniec.webp)}
+.a-umowa{--art:url(assets/a36-umowa.webp);--high:62%}
+.a-uraz{--art:url(assets/a36-uraz.webp)}
+.a-ustawienia{--art:url(assets/a36-ustawienia.webp)}
+.a-w-barwach-kraju{--art:url(assets/a36-w-barwach-kraju.webp)}
+.a-warunek{--art:url(assets/a36-warunek.webp)}
+.a-wesele{--art:url(assets/a36-wesele.webp)}
+.a-wspolna-rozgrzewka{--art:url(assets/a36-wspolna-rozgrzewka.webp)}
+.a-wspolny-dom{--art:url(assets/a36-wspolny-dom.webp)}
+.a-wspolny-weekend{--art:url(assets/a36-wspolny-weekend.webp)}
+.a-wygrana{--art:url(assets/a36-wygrana.webp);--high:62%}
+.a-wyscig{--art:url(assets/a36-wyscig.webp)}
+.a-z-12{--art:url(assets/a36-z-12.webp)}
+.a-z-13{--art:url(assets/a36-z-13.webp)}
+.a-z-14{--art:url(assets/a36-z-14.webp)}
+.a-z-15{--art:url(assets/a36-z-15.webp)}
+.a-z-21{--art:url(assets/a36-z-21.webp)}
+.a-z-23{--art:url(assets/a36-z-23.webp)}
+.a-z-24{--art:url(assets/a36-z-24.webp)}
+.a-z-25{--art:url(assets/a36-z-25.webp)}
+.a-z-26{--art:url(assets/a36-z-26.webp)}
+.a-z-28{--art:url(assets/a36-z-28.webp)}
+.a-z-29{--art:url(assets/a36-z-29.webp)}
+.a-z-3{--art:url(assets/a36-z-3.webp)}
+.a-z-30{--art:url(assets/a36-z-30.webp)}
+.a-z-31{--art:url(assets/a36-z-31.webp)}
+.a-z-32{--art:url(assets/a36-z-32.webp)}
+.a-z-33{--art:url(assets/a36-z-33.webp)}
+.a-z-34{--art:url(assets/a36-z-34.webp)}
+.a-z-38{--art:url(assets/a36-z-38.webp)}
+.a-z-4{--art:url(assets/a36-z-4.webp)}
+.a-z-40{--art:url(assets/a36-z-40.webp)}
+.a-z-42{--art:url(assets/a36-z-42.webp)}
+.a-z-49{--art:url(assets/a36-z-49.webp)}
+.a-z-5{--art:url(assets/a36-z-5.webp)}
+.a-z-55{--art:url(assets/a36-z-55.webp)}
+.a-z-56{--art:url(assets/a36-z-56.webp)}
+.a-z-61{--art:url(assets/a36-z-61.webp)}
+.a-z-7{--art:url(assets/a36-z-7.webp)}
+.a-z-72{--art:url(assets/a36-z-72.webp)}
+.a-z-8{--art:url(assets/a36-z-8.webp)}
+.a-z-800{--art:url(assets/a36-z-800.webp);--high:62%}
+.a-z-801{--art:url(assets/a36-z-801.webp)}
+.a-z-802{--art:url(assets/a36-z-802.webp)}
+.a-z-803{--art:url(assets/a36-z-803.webp);--high:62%}
+.a-z-804{--art:url(assets/a36-z-804.webp)}
+.a-z-805{--art:url(assets/a36-z-805.webp)}
+.a-z-86{--art:url(assets/a36-z-86.webp)}
+.a-z-9{--art:url(assets/a36-z-9.webp)}
+.a-z-90{--art:url(assets/a36-z-90.webp)}
+.a-z-pierwszego-rzedu{--art:url(assets/a36-z-pierwszego-rzedu.webp)}
+.a-za-miasto{--art:url(assets/a36-za-miasto.webp)}
+.a-zaplecze{--art:url(assets/a36-zaplecze.webp)}
+.a-zareczyny{--art:url(assets/a36-zareczyny.webp);--high:62%}
+.a-zdrowie{--art:url(assets/a36-zdrowie.webp)}
+.a-zenit{--art:url(assets/a36-zenit.webp)}
+.a-zmiany{--art:url(assets/a36-zmiany.webp)}
+.pano .strip.art36{left:0;height:100%;aspect-ratio:auto;background:var(--art) 50% var(--high,14%)/cover}
+main .friendly.art36:before,main .ledger>summary.art36:before{inset:0;width:auto;height:100%;transform:none;aspect-ratio:auto;mask-image:none;background:linear-gradient(90deg,#030d1dfa,#06132bb8 44%,transparent 82%),var(--art) 50% var(--high,14%)/cover}
+main .shelf>.friendly.art36:before{background:linear-gradient(90deg,#030d1de8,#06132b70 42%,transparent 74%),var(--art) 50% var(--high,14%)/cover;filter:brightness(1.3)}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=null
@@ -1099,14 +1342,14 @@ function rememberGame(c,r,national,captain){
 
 // Resolve the match using the style held at kick-off. The result can change the next one.
 const styles30=[
- {art:83,rule:'Asysta lub 3 celne podania',reward:'Drużyna +2',target:1,amount:2,hit:r=>r.assists>0||r.completedPasses>=3},
- {art:4,rule:'Gol po co najmniej 2 strzałach',reward:'Morale +3',amount:3,hit:r=>r.goals>0&&r.shots>=2},
- {art:79,rule:'Ocena co najmniej 7,5',reward:'Trener +2',target:0,amount:2,hit:r=>r.rating>=7.5,argument:2},
- {art:23,rule:'2 wygrane dryblingi lub gol głową albo z woleja',reward:'Kibice +3',target:2,amount:3,hit:r=>r.wonDuels-(r.tackles||0)>=2||r.actions?.some(a=>a.goal&&['header','volley'].includes(a.kind)),appeal:4},
- {art:10,rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
- {art:76,rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
- {art:77,rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
- {art:16,rule:'Co najmniej 2 udane odbiory',reward:'Energia +3%',target:'energy',amount:3,hit:r=>r.tackles>=2}
+ {art:'lider',rule:'Asysta lub 3 celne podania',reward:'Drużyna +2',target:1,amount:2,hit:r=>r.assists>0||r.completedPasses>=3},
+ {art:'indywidualista',rule:'Gol po co najmniej 2 strzałach',reward:'Morale +3',amount:3,hit:r=>r.goals>0&&r.shots>=2},
+ {art:'profesjonalista',rule:'Ocena co najmniej 7,5',reward:'Trener +2',target:0,amount:2,hit:r=>r.rating>=7.5,argument:2},
+ {art:'showman',rule:'2 wygrane dryblingi lub gol głową albo z woleja',reward:'Kibice +3',target:2,amount:3,hit:r=>r.wonDuels-(r.tackles||0)>=2||r.actions?.some(a=>a.goal&&['header','volley'].includes(a.kind)),appeal:4},
+ {art:'lojalny',rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
+ {art:'buntownik',rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
+ {art:'ulubieniec',rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
+ {art:'pracoholik',rule:'Co najmniej 2 udane odbiory',reward:'Energia +3%',target:'energy',amount:3,hit:r=>r.tackles>=2}
 ].map((s,i)=>({...s,name:traits[i][0]}))
 function activeStyle30(c){
  if(!c.world)return
@@ -1127,8 +1370,327 @@ function earnStyle30(c,r,style,national){
 
 return {character,rememberChoice,chemistry,rememberGame,styles30,activeStyle30,earnStyle30}
 })();
+modules.episodes=(()=>{
+// Each prompt accepts one of six distinct choice pairs. No name swaps counted.
+const formats=[
+ ['Analiza',[
+ 'Sztab pyta, co zmienić przy wyjściu spod pressingu.',
+ 'Po przerwie rywale zamykali środek. Trener szuka odpowiedzi.',
+ 'Na odprawie brakuje pomysłu na kontrę po odbiorze.',
+ 'Trener chce skrócić czas od przyjęcia do podania.',
+ 'Sztab szuka sposobu na grę pod wiatr.',
+ 'Na filmie widać zbyt duże odstępy między formacjami.'
+ ],[['Rozrysuj rozwiązanie na tablicy',{T:4}],['Zostań z kolegami na boisku',{D:6,E:-5}],['Przejrzyj nagrania z analitykiem',{T:6,E:-4}],['Zapytaj kapitana o jego doświadczenie',{D:3,M:2}]]],
+ ['Z trybun',[
+ 'Szkółka z okolicy walczy o nowe boisko. Jak pomożesz?',
+ 'Rodzice młodych piłkarzy zapraszają na piknik charytatywny.',
+ 'Klub kibica świętuje rocznicę. Jesteś gościem honorowym.',
+ 'Kibice z małej miejscowości organizują dzień klubu.',
+ 'Szkoła obok stadionu zbiera fundusze na sprzęt sportowy.',
+ 'Na osiedlu rusza turniej ulicznej piłki. Proszą o wsparcie.'
+ ],[['Podaruj podpisaną koszulkę',{K:4}],['Zaproś całą szatnię',{D:4,K:2,E:-3}],['Nagraj krótkie zaproszenie',{K:2,M:2}],['Spędź popołudnie na miejscu',{K:7,E:-6}]]],
+ ['W szatni',[
+ 'Młody rezerwowy ma dość siedzenia na ławce.',
+ 'Nowy obrońca wciąż gubi się przy zmianach krycia.',
+ 'Jeden z kolegów mówi, że nikt nie słucha jego podpowiedzi.',
+ 'Bramkarz nie może przestać myśleć o straconych golach.',
+ 'Kolega czyta o sobie złośliwe komentarze w internecie.',
+ 'Zawodnik z akademii boi się odezwać na odprawie.'
+ ],[['Zostań z nim po treningu',{D:6,E:-3}],['Poproś kapitana o wsparcie',{D:3}],['Zaproponuj rozmowę ze sztabem',{T:4}],['Opowiedz o własnych wątpliwościach',{M:3,D:2}]]],
+ ['Na antenie',[
+ 'Reporter pyta, czego nie widać z wysokości trybun.',
+ 'W radiu pada pytanie o drogę do pierwszego składu.',
+ 'Prowadzący pyta, co daje ci spokój w końcówce meczu.',
+ 'Ktoś z widowni pyta, jak radzisz sobie z presją.',
+ 'W klubowym podcaście rozmawiacie o piłkarskiej odwadze.',
+ 'Masz minutę, by opowiedzieć o pracy poza boiskiem.'
+ ],[['Opowiedz o radach trenera',{T:4}],['Wspomnij o dopingu',{K:4}],['Oddaj mikrofon koledze',{D:5}],['Opowiedz o pierwszym błędzie',{M:4,K:1}]]],
+ ['Odpoczynek',[
+ 'Autokar wrócił późno w nocy. Rano masz wolne.',
+ 'Na obozie zwolniło się popołudnie.',
+ 'Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?',
+ 'Fizjoterapeuta zaleca spokojniejszy dzień.',
+ 'W hotelu czeka cię kilka godzin bez zajęć.',
+ 'Dostajesz wolne po intensywnym mikrocyklu.'
+ ],[['Wybierz drzemkę',{E:7}],['Idź na spacer z kolegami',{D:4,E:2}],['Zadzwoń do bliskich',{M:6}],['Wybierz sesję rozciągania',{T:2,E:4}]]],
+ ['Przygotowania',[
+ 'Na dodatkowych zajęciach ćwiczycie ostatnie podanie.',
+ 'Przed sparingiem sztab testuje nowy schemat rożnego.',
+ 'Na bocznym boisku trwa trening pojedynków.',
+ 'Trener organizuje krótki konkurs celności.',
+ 'Zostaje kwadrans na pracę nad słabszą nogą.',
+ 'Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.'
+ ],[['Zrób pełną serię',{T:6,E:-6}],['Pomóż najmłodszym',{D:5,E:-3}],['Zadbaj o regenerację',{E:4}],['Spróbuj wariantu z kapitanem',{D:3,T:2,E:-4}]]],
+ ['Po zwycięstwie',[
+ 'Po wygranej kibice długo zostają na stadionie.',
+ 'Zwycięstwo świętuje też sektor rodzinny.',
+ 'Po końcowym gwizdku z trybun leci twoje nazwisko.',
+ 'Dzieci z akademii proszą o pamiątkę po zwycięstwie.',
+ 'Klub chce uwiecznić radość po trzech gwizdkach.',
+ 'Po zwycięstwie spiker wywołuje cię na środek boiska.'
+ ],[['Zabierz całą drużynę do zdjęcia',{D:5}],['Oddaj koszulkę najmłodszym',{K:5}],['Podziękuj sztabowi',{T:4}],['Zrób rundę honorową',{K:6,M:2,E:-4}]],(_,r)=>r.score[0]>r.score[1]],
+ ['Po stracie punktów',[
+ 'Po meczu w szatni panuje niezręczna cisza.',
+ 'Kibice pytają, dlaczego nie udało się wygrać.',
+ 'Stacja telewizyjna szuka przyczyn słabego wyniku.',
+ 'W autobusie trwa spór o niewykorzystane okazje.',
+ 'W sieci pojawia się ostra krytyka gry zespołu.',
+ 'Klubowa kamera czeka na twój komentarz do wyniku.'
+ ],[['Weź odpowiedzialność',{K:5,M:-2}],['Stań w obronie zespołu',{D:5}],['Poproś o wspólną analizę',{T:4}],['Daj emocjom opaść',{M:4}]],(_,r)=>r.score[0]<=r.score[1]],
+ ['Po godzinach',[
+ 'Dawny trener zaprasza na rocznicę szkółki.',
+ 'Przyjaciele organizują spotkanie po latach.',
+ 'Rodzina planuje weekend za miastem.',
+ 'Sąsiedzi z rodzinnego miasta szykują małą uroczystość.',
+ 'Koledzy z podwórka chcą odtworzyć wasze pierwsze zdjęcie.',
+ 'Twoja szkoła zaprasza na otwarcie nowej sali.'
+ ],[['Pojedź osobiście',{M:7,E:-5}],['Połącz się na żywo',{M:3}],['Weź ze sobą kolegę z drużyny',{D:4,M:3,E:-4}],['Prześlij pamiątki z klubu',{K:3,M:1}]]],
+ ['Klubowe media',[
+ 'Klub kręci film z dnia meczowego.',
+ 'Ekipa dokumentalna pyta, komu poświęcić kolejny odcinek.',
+ 'Fotograf planuje serię zdjęć zza kulis.',
+ 'Na jubileusz klubu powstaje album o ludziach wokół drużyny.',
+ 'Lokalna gazeta szuka bohaterów szatni.',
+ 'Telewizja chce pokazać pracę osób, które rzadko trafiają na ekran.'
+ ],[['Przedstaw ludzi od sprzętu',{D:4}],['Pokaż pracę analityków',{T:4}],['Zaproś wolontariuszy z trybun',{K:5}],['Oprowadź ekipę po akademii',{K:4,T:2,E:-4}]]]
+]
+const episodes=[]
+const contextArt={}
+for(const [group,[name,prompts,choices,gate]] of formats.entries()){
+ for(const [q,question] of prompts.entries()){
+   const topic=group*6+q
+   for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
+     const id=1000+episodes.length
+     episodes.push([id,question,...choices[a],...choices[b],gate,topic])
+     contextArt[id]=[name,'temat-'+topic]
+   }
+ }
+}
+
+// A promise is resolved after later appearances, even across a season boundary.
+const threads=[
+ ['Po godzinach',46,'Najmłodszy gracz akademii nie trafił decydującego karnego. Wciąż stoi na jedenastym metrze.',
+ 'Zostań z nim na boisku','Zabierz go na analizę',
+ 'Po wspólnym treningu chłopak prosi, żebyś stanął na bramce. Na trybunach jest już jego tata.',
+ 'Daj mu pięć prób','Poproś tatę, żeby też zagrał',
+ 'Na nagraniu widzicie, że bramkarz rusza przed strzałem. Chłopak chce pokazać to kolegom.',
+ 'Przygotujcie odprawę','Nagrajcie pokaz dla szkółki'],
+ ['Domowy sektor',58,'Kibice z dawnego osiedla nie mogą dojechać na twój mecz. Ostatni autobus odjeżdża przed końcem.',
+ 'Załatw powrót z klubem','Zorganizuj wspólne oglądanie',
+ 'Pierwszy autokar wypełnił się w godzinę. Zostały dwa miejsca obok kierowcy.',
+ 'Zaproś wolontariuszy','Oddaj miejsca trenerom juniorów',
+ 'Na osiedlu obejrzało was sto osób. Dzieci chcą poznać drużynę.',
+ 'Wpadnij po treningu','Połączcie się z szatnią'],
+ ['Drugi głos',52,'Lokalne radio proponuje ci stały kwadrans po meczu. Kapitan nie chce wynosić spraw z szatni.',
+ 'Opowiadaj o taktyce','Oddaj mikrofon kibicom',
+ 'Analiza pressingu jest hitem. Trener obawia się, że zdradzisz plan na derby.',
+ 'Omów archiwalne derby','Zaproś trenera do studia',
+ 'Na antenie kibic ostro krytykuje waszego stopera. Prowadzący czeka na odpowiedź.',
+ 'Wyjaśnij rolę obrońcy','Stań w obronie kolegi'],
+ ['Stara klatka',50,'Na podwórku, gdzie zaczynałeś grać, zamykają boisko. Sąsiedzi skarżą się na hałas.',
+ 'Zaproponuj ciche godziny','Zbierz ekipę do remontu',
+ 'Ustaliliście godziny gry. Dwie grupy chcą ten sam termin tuż po szkole.',
+ 'Ułóż grafik z trenerem','Zagrajcie mieszany turniej',
+ 'Nowe siatki tłumią hałas. Brakuje kogoś do poprowadzenia pierwszych zajęć.',
+ 'Poprowadź rozgrzewkę','Zaproś młodą drużynę'],
+ ['Partner z ławki',49,'Twój zmiennik od tygodnia wraca sam z treningu. Dziś czeka na ciebie przy wyjściu.',
+ 'Pobiegajcie razem','Zapytaj, co się stało',
+ 'Po kilku wspólnych biegach zmiennik proponuje wyścig. Jutro macie ciężki trening.',
+ 'Ustal krótkie odcinki','Zamień sprint na spacer',
+ 'Kolega przyznał, że myśli o odejściu. Właśnie dostał propozycję wypożyczenia.',
+ 'Omów z nim szanse gry','Pomóż mu porozmawiać z szatnią'],
+ ['Przed kamerą',53,'Po twojej bramce dziennikarz pyta o gest w stronę ławki. Realizator nie pokazał, komu dziękujesz.',
+ 'Wskaż asystenta trenera','Opowiedz o rezerwowych',
+ 'Asystent prosi cię o pokazanie juniorom schematu, który dał wam bramkę.',
+ 'Rozrysuj ruch bez piłki','Pokaż akcję w pełnym tempie',
+ 'Rezerwowi przygotowali własną cieszynkę. Chcą ją przećwiczyć po zajęciach.',
+ 'Zostań na próbę','Zaproś całą jedenastkę'],
+ ['W drodze',57,'Autokar utknął w korku. Do hotelu są jeszcze trzy godziny, a chłopaki nie mogą zasnąć.',
+ 'Zaproponuj quiz o klubie','Poproś o ciszę i zgaś światło',
+ 'Quiz wygrywa nowy obrońca. Nikt nie wiedział, że jego dziadek tu grał.',
+ 'Poszukajcie zdjęć w archiwum','Nagrajcie rozmowę z dziadkiem',
+ 'Po spokojnym powrocie kapitan chce na stałe wydzielić cichą strefę.',
+ 'Ustal zasady z kierownikiem','Oddaj swoje miejsce z przodu'],
+ ['Własne tempo',55,'Trener przygotowania zauważa, że tracisz dynamikę w końcówkach. Możecie zmienić jeden element tygodnia.',
+ 'Dodaj sesję siłową','Zadbaj o sen',
+ 'Po sesjach siłowych łatwiej utrzymujesz piłkę. Sztab chce pokazać ćwiczenia juniorom.',
+ 'Poprowadź stację z obciążeniem','Przekaż plan szkoleniowcom',
+ 'Dziennik snu pokazuje słabe noce po wyjazdach. Lekarz prosi o konsultację.',
+ 'Omów plan podróży','Zaproś też kolegów z pokoju'],
+ ['Za linią',51,'Po wichurze bramka na boisku szkółki leży na ziemi. W sobotę grają tu dzieci.',
+ 'Pomóż ekipie technicznej','Znajdź zapasowe boisko',
+ 'Bramki już stoją. Gospodarz obiektu przychodzi podziękować i prosi o zdjęcie.',
+ 'Zaproś całą ekipę','Zróbcie zdjęcie przed meczem dzieci',
+ 'Sąsiedni klub udostępnił murawę. Juniorzy chcą się odwdzięczyć.',
+ 'Zaproponuj rewanż u siebie','Zorganizuj wspólną lekcję'],
+ ['Nowy adres',56,'Pierwszy wyjazd po zmianie klubu. Nie znasz jeszcze rytuałów drużyny.',
+ 'Usiądź obok kapitana','Pomóż przy bagażach',
+ 'Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.',
+ 'Zaplanuj krótką pętlę','Zaproponuj rozruch w hotelu',
+ 'Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.',
+ 'Wybierz numer z debiutu','Ustąp pierwszeństwa juniorowi'],
+ ['Z opaską',47,'Dwóch kolegów pokłóciło się o wykonanie wolnego. Jako kapitan musisz uspokoić sytuację.',
+ 'Zaproś obu na rozmowę','Ustal kolejność ze sztabem',
+ 'Po rozmowie obaj chcą spróbować rozegrania we dwóch. Brakuje tylko kogoś do muru.',
+ 'Stań w murze','Zorganizuj próbę z rezerwami',
+ 'Lista wykonawców jest gotowa. Jeden z pominiętych chce wiedzieć, jak na nią trafić.',
+ 'Ustal test celności','Pokaż mu nagranie treningu'],
+ ['Wspólny weekend',44,'Macie pierwszy wolny weekend od miesiąca. W domu czekają dwie propozycje.',
+ 'Wróćcie w rodzinne strony','Zostańcie w mieście',
+ 'W rodzinnej miejscowości spotykasz pierwszego trenera. Zaprasza was na finał juniorów.',
+ 'Obejrzyjcie mecz razem','Wpadnij na wręczenie nagród',
+ 'Podczas spaceru trafiliście na uliczny turniej. Dzieci rozpoznają cię w tłumie.',
+ 'Rozdaj kilka autografów','Zaproponuj wspólne zdjęcie'],
+ ['Druga skóra',48,'Pierwsze buty z debiutu zaczynają się rozpadać. Magazynier pyta, co z nimi zrobić.',
+ 'Oddaj je do klubowego muzeum','Zabierz je do domu',
+ 'Muzeum prosi o podpis pod gablotą. Masz miejsce na jedno zdanie.',
+ 'Podziękuj wychowawcom','Opisz pierwszy kontakt z piłką',
+ 'W pudełku znajdujesz kartkę z celami sprzed debiutu. Jeden punkt wciąż czeka.',
+ 'Dopisz nowy plan','Pokaż listę przyjacielowi'],
+ ['Powrót do biegu',54,'Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.',
+ 'Sprawdź zwroty','Wybierz spokojną regenerację',
+ 'Test pokazał niewielką różnicę między nogami. Sztab planuje kolejny tydzień.',
+ 'Dodaj ćwiczenia równowagi','Omów obciążenia z trenerem',
+ 'Po dniu odpoczynku czujesz się lepiej. Młodszy kolega przechodzi ten sam uraz.',
+ 'Towarzysz mu w rehabilitacji','Podziel się dziennikiem powrotu'],
+ ['Po finale',59,'Klub chce pokazać trofeum poza stadionem. Masz wybrać pierwsze miejsce na trasie.',
+ 'Zabierz puchar do akademii','Odwiedź najstarszych kibiców',
+ 'Dzieci z akademii zrobiły własny puchar z kartonu. Wręczają ci go po spotkaniu.',
+ 'Postaw go w szatni','Zanieś go trenerowi juniorów',
+ 'Kibice przynieśli zdjęcie drużyny sprzed pół wieku. Rozpoznajesz na nim klubowego lekarza.',
+ 'Zaproś go na spotkanie','Nagraj z nim wspomnienie'],
+ ['W barwach kraju','w-barwach-kraju','Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.',
+ 'Przysiądź się','Wróć z kolegami z klubu',
+ 'W czasie lotu wymieniliście się uwagami o grze w kadrze. Rywal przesłał ci dwa klipy.',
+ 'Przeanalizuj oba','Podziękuj i zaproś go na trening',
+ 'Koledzy z klubu proszą o pokazanie rozgrzewki reprezentacji.',
+ 'Poprowadź ją osobiście','Przekaż nagranie sztabowi']
+]
+threads.push(
+ ['Głos szatni','glos-szatni','Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.','Rozrysuj podział stref','Oddaj głos bramkarzowi',
+ 'Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.','Ustal krótkie hasło','Przećwicz zmianę po treningu',
+ 'Bramkarz pierwszy raz prowadzi odprawę. Nikt mu nie przerywa.','Zaproponuj mu stałą rolę','Zaproś do rozmowy rezerwowych'],
+ ['Ostatnie słowo','ostatnie-slowo','Napastnik pokazuje ci na nagraniu, że czekał na wycofanie. Widziałeś już tylko bramkę.','Ustal sygnał do podania','Pokaż, gdzie spodziewasz się dobitki',
+ 'W sparingu słyszysz wasze hasło. Obrońca też je rozpoznał.','Zmień hasło na gest','Zróbcie z tego pułapkę',
+ 'Po treningu kolega przynosi mapę twoich strzałów. Wie, gdzie najczęściej spada piłka.','Ćwiczcie dobitki','Oddaj mu pierwszą próbę'],
+ ['Minuta szczegółów','minuta-szczegolow','Analityk nagrał każde twoje przyjęcie. W szatni zostało pięć minut.','Sprawdź ustawienie stóp','Przejrzyj ruch obrońcy',
+ 'Junior pyta, dlaczego przed przyjęciem stawiasz tak krótki krok.','Pokaż mu ćwiczenie','Nagrajcie zwolnione tempo',
+ 'Zauważyłeś, że stoper odwraca głowę przed podaniem.','Podziel się wskazówką','Ustal z trenerem wariant ataku'],
+ ['Trybuny wstają','trybuny-wstaja','Juniorzy próbują twojego zwodu. Trener prosi o pokaz na otwartym treningu.','Zaproś do pojedynku obrońcę','Rozłóż zwód na trzy ruchy',
+ 'Obrońca odczytał każdy twój ruch. Dzieci chcą rewanżu.','Zamieńcie się rolami','Wymyślcie razem nowy zwód',
+ 'Jedna dziewczynka opanowała już wszystkie trzy ruchy.','Oddaj jej prowadzenie pokazu','Zaproponuj pokaz w duecie'],
+ ['Klucz do szafki','klucz-do-szafki','Klub odnawia szatnię. Co ma zostać ze starej?','Zachowaj tabliczkę z nazwiskami','Uratuj drewnianą ławkę',
+ 'Pod tabliczką jest zdjęcie pierwszej drużyny sprzed wielu lat.','Odszukaj dawnych graczy','Odtwórzcie zdjęcie',
+ 'Na ławce odkrywasz podpis byłego kapitana.','Zaproś go na otwarcie','Przekaż ławkę do muzeum'],
+ ['Pod prąd','pod-prad','Trener wycina z odprawy fragment, w którym bronisz własnej decyzji.','Poproś o rozmowę w cztery oczy','Powiedz drużynie, że się nie zgadzasz',
+ 'Trener daje ci dziesięć minut na pokazanie alternatywy.','Poprowadź ćwiczenie','Przynieś nagranie',
+ 'Koledzy chcą poprzeć cię na konferencji.','Weź odpowiedzialność na siebie','Poproś o wspólną odprawę'],
+ ['Z pierwszego rzędu','z-pierwszego-rzedu','Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.','Nagraj powitanie','Zorganizuj spacer po stadionie',
+ 'Dzieci odpowiadają filmem z własnym dopingiem.','Pokaż film w szatni','Odeślij im podpisaną piłkę',
+ 'Podczas spaceru dzieci proszą o wejście do tunelu.','Ustawcie się jak przed meczem','Oddaj głos kapitanowi juniorów'],
+ ['Ostatni gasi światło','ostatni-gasi-swiatlo','Po treningu zostajesz sam z workiem piłek. Fizjoterapeuta patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
+ 'Po kilku dniach dołącza do ciebie połowa drużyny.','Zaproś fizjoterapeutę','Przygotuj plan w parach',
+ 'Trener widział dodatkowe próby. Chce znać twój plan odpoczynku.','Oddaj mu dziennik treningów','Zaplanuj wolny poranek'])
+const {character} = modules.character;
+const effects=[
+ [{D:5,E:-4},{T:4,M:2}],[{K:6,E:-3},{D:4,M:2}],[{T:5},{K:5}],
+ [{K:4,M:2},{D:5,E:-3}],[{D:6,E:-4},{M:5}],[{T:5},{D:5}],
+ [{D:5},{E:6}],[{T:6,E:-5},{E:6}],[{D:5,E:-4},{K:5}],
+ [{D:4},{T:4,M:2}],[{D:6,E:-3},{T:5}],[{M:6},{E:5}],
+ [{K:6},{M:6}],[{T:4,E:-3},{E:6}],[{T:4,K:2},{K:6}],[{M:4,T:2},{D:5}]
+]
+effects.push([{T:4,D:3},{D:6}],[{D:5},{M:5}],[{T:5},{M:4}],[{K:6,E:-3},{D:4}],[{K:4},{D:5}],[{T:4},{D:5,T:-2}],[{K:4},{K:8,E:-5}],[{E:5},{M:5,E:-3}])
+threads.push(
+ ['Dwa domy','dwa-domy',
+ 'Po transferze dojazd do domu zajmuje pół dnia. Bliscy chcą wiedzieć, kiedy znów usiądziecie przy jednym stole.','Zaproś rodzinę na pierwszy weekend','Zarezerwuj stały wieczór na rozmowy',
+ 'Po weekendzie w nowym mieście mama zostawia ci stary album. Na ostatniej stronie jest miejsce na jedno zdjęcie.','Zabierz album do szatni','Zostaw miejsce na rodzinne zdjęcie',
+ 'Podczas rozmowy wideo brat zauważa puste ściany. Chce wysłać ci pamiątki z pierwszego klubu.','Poproś o zdjęcie drużyny','Wybierz szalik z pierwszego wyjazdu'],
+ ['Pierwszy start w Europie','pierwszy-start',
+ 'Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.','Pokaż pracę sztabu','Podejdź do sektora gości',
+ 'Nagranie z fizjoterapeutą ma więcej odsłon niż skrót meczu. Klub prosi o ciąg dalszy.','Nagraj przygotowanie do meczu','Oddaj kamerę pracownikom klubu',
+ 'Na filmie z trybun widać kibica z twoim pierwszym szalikiem. Odnalazł się w komentarzach.','Zaproś go na spotkanie z drużyną','Wyślij podpisaną piłkę'],
+ ['Głos szatni','glos-mlodych',
+ 'Zespół ufa ci na boisku. Dwóch młodych graczy prosi, żebyś pomógł im wejść do rotacji.','Poprowadź dodatkowe ćwiczenie','Zabierz ich na rozmowę z kapitanem',
+ 'Na dodatkowym treningu wychodzi, że młodzi inaczej rozumieją sygnał do pressingu.','Przećwiczcie doskok do piłki','Ustalcie prosty gest',
+ 'Kapitan chce oddać młodym głos na odprawie. Obaj patrzą na ciebie.','Zacznij i przekaż im głos','Usiądź obok i pozwól im mówić'],
+ ['Pierwsza koszulka kadry','pierwsza-koszulka',
+ 'Po debiucie ktoś prosi o twoją pierwszą reprezentacyjną koszulkę na aukcję. Rodzina liczyła na pamiątkę.','Przekaż koszulkę','Zostaw ją w domu',
+ 'Dochód z aukcji wystarczy na obóz młodzików. Organizatorzy pytają, czy znajdziesz czas na wizytę.','Poprowadź zajęcia','Nagraj dla nich wiadomość',
+ 'Bliscy oprawili koszulkę. Pierwszy trener zaprasza cię na jubileusz szkółki.','Wypożycz koszulkę na wystawę','Przywieź zdjęcia z debiutu'])
+effects.push([{M:6},{M:3,D:2}],[{T:5},{K:5}],[{D:6,E:-3},{T:3,D:2}],[{K:6},{M:6}])
+const chapters=[]
+for(const [i,[name,pic,...scenes]] of threads.entries()){
+ for(let j=0;j<3;j++){
+  const id=2000+i*3+j,[q,a,b]=scenes.slice(j*3,j*3+3)
+  const [left,right]=j?[[{T:5,E:-3},{D:4,M:2}],[{K:5,E:-3},{M:5,D:2}]][j-1]:effects[i]
+  chapters.push([id,q,a,left,b,right])
+  contextArt[id]=[name+' · '+(j?'Finał':'Część 1'),pic]
+ }
+}
+function nextChapter(c,r){
+ if(!c.world)return
+ if(c.pendingChapter){
+  if(c.played>=c.pendingChapter.due)return c.pendingChapter.id
+  return
+ }
+ const available=[0,1,2,3,4,6,7,8]
+ if(c.played>=10)available.push(12)
+ if(c.life?.since)available.unshift(11)
+ if(c.world.tenure>=20&&c.ties[0]>=80&&c.ties[1]>=80)available.unshift(10)
+ if(r.goals)available.unshift(5)
+ if(c.world.tenure<5&&c.played>5)available.unshift(9)
+ if(c.rehabStory&&!r.injury)available.unshift(13)
+ if(c.world.medals)available.unshift(14)
+ if(r.summary?.national)available.unshift(15)
+ const style=character(c)
+ if(c.character20?.games?.length>=3){
+  const qualified=style.values.map((v,i)=>({...v,i})).filter(v=>v.value>=40||(v.i===5&&v.value>=10)||v.title===style.lead).sort((a,b)=>b.value-a.value)
+  available.unshift(...qualified.map(v=>16+v.i))
+ }
+ if(c.moves26?.length&&c.world.tenure<=8)available.unshift(24)
+ if(c.history?.at(-1)?.kind==='world')available.unshift(25)
+ if(c.character20?.bestClub>=75&&style.lead==='Lider')available.unshift(26)
+ if(r.summary?.national&&c.world.caps===1)available.unshift(27)
+ const unseen=available.filter(i=>!c.startedThreads?.includes(i))
+ if(!unseen.length||c.played<3)return
+ const i=unseen[0]
+ if(i<24&&c.played%5!==3&&![9,13,14,15].includes(i))return
+ return 2000+i*3
+}
+
+return {episodes,contextArt,threads,chapters,nextChapter}
+})();
+modules.panorama=(()=>{
+// Source sheet boundaries in a 720 × 405 reference frame. Keep the opposite
+// cell and the neighbouring rows outside the clipping rectangle.
+const edges=[[0,71,140,208,274,340,405],[0,70,135,202,269,335,405],[0,70,142,210,281,347,405],[0,67,135,202,270,337,405],[0,70,138,204,270,339,405]]
+edges.push([0,67,135,202,270,337,405])
+// A photo of its own, named after its file: a36-NAME.webp.
+const art36=name=>'art36 a-'+name
+function panorama(n,title,tag='',kind='',extra=''){
+ if(typeof n==='string')
+  return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip '+art36(n)+'"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
+ if(n>=72&&n<=85){
+  const k=n-72
+  return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip bank6" style="aspect-ratio:3.55;background-position:'+(k%2?99.6:.4)+'% '+(.25+Math.floor(k/2)*99.5/6)+'%;background-size:202% 716%"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
+ }
+ const sheet=Math.floor(n/12),r=Math.floor(n%12/2)
+ const y=edges[sheet][r]+2,height=edges[sheet][r+1]-y-4
+ return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip bank'+sheet+'" style="aspect-ratio:'+(sheet===5?200.25:sheet>=3?300.375:356)+'/'+height+';background-position:'+(n%2?99.6:.4)+'% '+(100*y/(405-height)).toFixed(3)+'%;background-size:202.25% '+(40500/height).toFixed(3)+'%"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
+}
+const {contextArt} = modules.episodes;
+// Every question has its own photo. Variants of one question share it.
+const older={18:26,19:5,45:27,53:32,54:14,57:1,62:24,68:3,81:7,97:6,101:2}
+function eventArt(id){
+ if(id>=1000)return contextArt[id]?.[1]??10
+ return older[id]??'z-'+id
+}
+
+return {art36,panorama,eventArt}
+})();
 modules.shop=(()=>{
 const {activeStyle30} = modules.character;
+const {art36} = modules.panorama;
 function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -1160,9 +1722,9 @@ const life=[
 // Permanent unlocks retain their purchase history. The current item in a
 // collection supplies the effect. Only personal equipment needs servicing.
 const collections=[
-  ['personal','Osobiste','panels shot5',[['Słuchawki',15],['Konsola',35],['Laptop',75],['Studio muzyczne',150],['Aparat',240],['Chronograf',420],['Studio gamingowe',850],['Sala kinowa',1600]]],
-  ['road','Pojazdy','clubArt shot1',[['Skuter',35],['Motocykl',75],['Auto miejskie',110],['Auto sportowe',300],['Limuzyna',700],['Kolekcja aut',1000],['Jacht',16000],['Odrzutowiec',55000]]],
-  ['estate','Nieruchomości','clubArt shot0',[['Bungalow',4500],['Dom z ogrodem',7500],['Willa wakacyjna',12500],['Rezydencja',23000],['Hotel',35000],['Prywatna wyspa',50000],['Penthouse',65000],['Zamek',95000]]]
+  ['personal','Osobiste',[['Słuchawki',15],['Konsola',35],['Laptop',75],['Studio muzyczne',150],['Aparat',240],['Chronograf',420],['Studio gamingowe',850],['Sala kinowa',1600]]],
+  ['road','Pojazdy',[['Skuter',35],['Motocykl',75],['Auto miejskie',110],['Auto sportowe',300],['Limuzyna',700],['Kolekcja aut',1000],['Jacht',16000],['Odrzutowiec',55000]]],
+  ['estate','Nieruchomości',[['Bungalow',4500],['Dom z ogrodem',7500],['Willa wakacyjna',12500],['Rezydencja',23000],['Hotel',35000],['Prywatna wyspa',50000],['Penthouse',65000],['Zamek',95000]]]
 ]
 function lifestyle(c){
   const l=bag(c).life
@@ -1204,7 +1766,7 @@ const base35=[
 const keep35=price=>price<100?0:Math.round(price*.03)
 function upkeep35(c){
   const l=c.shop?.life||{}
-  const owned=collections.filter(([key])=>key!=='personal').flatMap(([key,,,items])=>items.slice(0,l[key]||0).map(i=>i[1]))
+  const owned=collections.filter(([key])=>key!=='personal').flatMap(([key,,items])=>items.slice(0,l[key]||0).map(i=>i[1]))
   if(l.flat)owned.push(3500)
   return owned.reduce((sum,price)=>sum+keep35(price),0)
 }
@@ -1283,7 +1845,7 @@ function catalog(c){
     item('Hire'+key,name,detail,Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4)),'Zatrudnij',
       s.staff[key]?'Mecze: '+s.staff[key]:'',()=>{s.staff[key]=50})
   }
-  for(const [key,title,pic,items] of collections){
+  for(const [key,title,items] of collections){
     const cost35=keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
     group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
@@ -1339,43 +1901,31 @@ function drinkFromBag(c){
   c.log.unshift('Izotonik z torby · energia +'+gain+'%')
   return true
 }
-function picture(id){
-  if(id==='buyMaintain')return 'relations shot5'
-  if(id.startsWith('buyTier'))return collections.find(([key])=>id==='buyTier'+key)[2]
-  const n=Number(id.at(-1))
+// Items outside the photo sheet of the shop have photos of their own.
+const photos36={'Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
+  Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
+  'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit'}
+const slots=['Telefon','Laptop','Słuchawki','Konsola','Aparat','Chronograf','Studio gamingowe','Sala kinowa','Rower','Skuter','Motocykl','Auto miejskie','Limuzyna','Auto sportowe','Jacht','Odrzutowiec',
+  ...collections[2][2].map(([name])=>name)]
+function picture(id,name){
+  if(photos36[name])return art36(photos36[name])
+  const slot=slots.indexOf(name),n=Number(id.at(-1))
+  if(slot>=0)return 'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
   if(id.startsWith('buyBoot'))return 'boots shot'+n
   if(id.startsWith('buyDrink'))return 'drinks shot'+n
   if(id.startsWith('buyDeal'))return 'staff shot'+(3+n)
-  return ({buyLegacyacademy:'relations shot1',buyLegacyfoundation:'relations shot2',buyStock:'drinks shot5',buyHireagent:'drinks shot7',buyHirecoach:'staff shot0',
-    buyHirephysio:'staff shot1',buyHirepsy:'staff shot2',buyLifephone:'relations shot5',
-    buyLifebike:'relations shot6',buyLifehome:'relations shot7',buyLifeart:'drinks shot6'})[id]||'staff shot7'
+  return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id]||'staff shot7'
 }
-// Vector miniatures for items which used to share another product's photo.
-function miniature27(name){
- const art={
- 'Studio muzyczne':'<path d="M7 64 96 53 115 68 23 84Z" fill="#466a90"/>'+[8,80].map(x=>'<rect x="'+x+'" y="17" width="31" height="46" rx="3" fill="#162137" stroke="#7195bf"/><circle cx="'+(x+15)+'" cy="46" r="11" fill="#081122" stroke="#ffa329" stroke-width="2"/><circle cx="'+(x+15)+'" cy="27" r="4" fill="#aac1de"/>').join('')+'<rect x="41" y="24" width="36" height="27" fill="#132643"/><path d="M43 40h6l2-8 3 14 4-18 4 17 2-9 4 4h6" fill="none" stroke="#51eaff"/><path d="M30 72 91 61" stroke="#eee" stroke-dasharray="4 1" stroke-width="10"/>',
- 'Kolekcja aut':[0,1,2].map((i)=>'<g transform="translate('+[1,43,20][i]+' '+[4,20,40][i]+')"><path d="M3 21 18 17 30 6 55 6 68 16 77 19 77 31 3 31Z" fill="'+['#479cdf','#eb6b32','#ffce46'][i]+'"/><path d="M23 17 31 8H54L63 16Z" fill="#091833"/><path d="M4 23h10m54 0h8" stroke="#fff" stroke-width="3"/><circle cx="19" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/><circle cx="62" cy="30" r="7" stroke="#abbcdc" fill="#05122c"/></g>').join(''),
- 'Galeria':'<path fill="#405273" d="M0 0H120V70L0 90Z"/>'+[0,1,2].map(i=>'<g transform="translate('+(5+i*38)+' '+(10+i*4)+')"><rect width="32" height="46" fill="#0c1a31" stroke="#edb65f" stroke-width="2"/><circle cx="16" cy="'+(15+i*7)+'" r="11" fill="'+['#ef6940','#52d0ff','#ffe55c'][i]+'"/><path d="M1 43 12 23 18 33 31 19V45H1Z" fill="#236393"/></g>').join(''),
- 'Siłownia domowa':'<path fill="#132c4e" d="M0 0H120V90H0Z"/><path fill="#0a1a33" d="M0 66H120V90H0Z"/><path stroke="#c8d6e8" stroke-width="4" d="M14 40H106"/>'+[20,30,84,94].map((x,i)=>'<rect x="'+x+'" y="'+(i%3?22:28)+'" width="7" height="'+(i%3?36:24)+'" rx="2" fill="'+(i%3?'#ff6938':'#dfff37')+'"/>').join('')+'<path stroke="#51749c" stroke-width="5" d="M44 42V72M76 42V72M36 73H52M68 73H84"/>',
- 'Gabinet odnowy':'<path fill="#103554" d="M0 0H120V90H0Z"/><path fill="#e9f2fb" d="M12 42H108V52Q104 76 84 76H36Q16 76 12 52Z"/><path fill="#4fb7e8" d="M18 42H102V50H18Z"/>'+[34,58,82].map(x=>'<path d="M'+x+' 34Q'+(x-7)+' 26 '+x+' 18T'+x+' 5" fill="none" stroke="#bfe6ff" stroke-width="3" stroke-linecap="round"/>').join('')+'<path stroke="#8aa5c4" stroke-width="5" d="M30 76V84M90 76V84"/>',
- 'Boisko treningowe':'<path fill="#123a5e" d="M0 0H120V40H0Z"/><path fill="#1f7d46" d="M0 40H120V90H0Z"/><path fill="#2a9455" d="M20 40H44L30 90H-4ZM68 40H92L110 90H76Z"/><path d="M34 48V20H86V48" fill="none" stroke="#fff" stroke-width="4"/><path d="M40 24V46M50 24V46M60 24V46M70 24V46M80 24V46M36 30H84M36 38H84" stroke="#c9d9e9" stroke-width=".8"/><circle cx="60" cy="72" r="7" fill="#fff"/><path d="M60 68l4 3-1.500 4.500h-5l-1.500-4.500z" fill="#14233d"/>',
- 'Analityk wideo':'<rect x="8" y="8" width="104" height="62" rx="5" fill="#0a1a33" stroke="#7195bf" stroke-width="3"/><path fill="#1f7d46" d="M14 14H106V64H14Z"/><path d="M60 14V64M14 28H28V50H14M106 28H92V50H106" fill="none" stroke="#ffffff99" stroke-width="1.500"/><circle cx="60" cy="39" r="9" fill="none" stroke="#ffffff99" stroke-width="1.500"/><path d="M34 54Q48 20 84 30" fill="none" stroke="#dfff37" stroke-width="3" stroke-dasharray="5 4"/><circle cx="34" cy="54" r="4" fill="#ff6938"/><path d="M88 31l-9 4 1-9z" fill="#dfff37"/><path stroke="#7195bf" stroke-width="5" d="M60 70V80M42 82H78"/>',
- 'Bursa klubowa':'<path fill="#123359" d="M5 6H114V84H5Z"/><path stroke="#b28553" stroke-width="5" d="M12 9V85M103 9V85M11 33H103M11 69H103"/>'+[18,54].map(y=>'<g transform="translate(15 '+y+')"><rect width="85" height="12" rx="4" fill="#eceff7"/><path fill="#3981ca" d="M22 0H85V15H22Z"/><path fill="#cee541" d="M58 0H64V15H58Z"/></g>').join('')+'<path stroke="#deb887" stroke-width="3" d="M80 24V85M96 24V85M80 43H96M80 54H96M80 76H96"/>',
- 'Mieszkanie':'<path d="M0 0H120V79H0Z" fill="#162744"/><path d="M13 8H109V59H13Z" fill="#3176af"/><path d="M13 53V35H28V23H39V44H74V37H86V15H100V53Z" fill="#102442"/><path d="M42 8V57M82 8V57" stroke="#06162d" stroke-width="4"/><rect x="26" y="47" width="73" height="25" rx="6" fill="#ab552d"/><rect x="19" y="60" width="85" height="15" rx="4" fill="#ee9650"/><path d="M12 75V41" stroke="#edd9ab" stroke-width="3"/><path d="M2 45 7 28H18L23 45Z" fill="#ffe89c"/>'
- }[name]
- return art?'<svg class="mini27" viewBox="0 0 120 90" aria-hidden="true">'+art+'</svg>':''
-}
+const shelves={Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
 function shopPanel(c){
   return '<h2>Szatnia • '+cashLabel(c.cash)+'</h2>'+catalog(c).map(({title,help,rows},i)=>
-    '<div class="shelf"><div class="friendly '+(i===1?'boots ':'')+({'Styl życia':'panels shot5',Pojazdy:'shot6',Nieruchomości:'clubArt shot0',Zaplecze:'session shot2'}[title]||'shot'+[2,3,4,5,6,0,1][i])+'"><strong>'+title+'</strong>'+
+    '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
-    rows.map(({id,name,detail,price,action,lock})=>{
-      const slot=({'Telefon':0,'Rower':8,'Mieszkanie':22,'Galeria':7})[name]??[2,3,1,6,4,5,6,7,9,10,11,13,12,13,14,15,16,17,18,19,20,21,22,23][collections.flatMap(r=>r[3]).findIndex(r=>r[0]===name)]
-      const pic=miniature27(name)?'illustration art'+name.split(' ')[0]:slot==null?picture(id):'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
-      return '<div class="product"><div class="friendly offerPic '+pic+'">'+miniature27(name)+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
+    rows.map(({id,name,detail,price,action,lock})=>
+      '<div class="product"><div class="friendly offerPic '+picture(id,name)+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&lock!=='Posiadasz'&&price&&id.startsWith('buyLife')?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>'}).join('')+'</div></div>').join('')
+      (lock&&lock!=='Posiadasz'&&price&&id.startsWith('buyLife')?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
 }
 
 function shopAction(c,id){
@@ -1478,7 +2028,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   for(const key of Object.keys(s.staff))if(--s.staff[key]===0)delete s.staff[key]
 }
 
-return {cashLabel,lifestyle,upkeep35,drinkFromBag,shopPanel,shopAction,shopSetup,shopRound}
+return {cashLabel,lifestyle,upkeep35,drinkFromBag,picture,shopPanel,shopAction,shopSetup,shopRound}
 })();
 modules.league=(()=>{
 const {cashLabel} = modules.shop;
@@ -1613,321 +2163,6 @@ function leaguePanel(c,clubs){
 }
 
 return {recordRound,seasonEnd,transfer,leaguePanel}
-})();
-modules.episodes=(()=>{
-// Each prompt accepts one of six distinct choice pairs. No name swaps counted.
-const formats=[
- ['Analiza',37,[
- 'Sztab pyta, co zmienić przy wyjściu spod pressingu.',
- 'Po przerwie rywale zamykali środek. Trener szuka odpowiedzi.',
- 'Na odprawie brakuje pomysłu na kontrę po odbiorze.',
- 'Trener chce skrócić czas od przyjęcia do podania.',
- 'Sztab szuka sposobu na grę pod wiatr.',
- 'Na filmie widać zbyt duże odstępy między formacjami.'
- ],[['Rozrysuj rozwiązanie na tablicy',{T:4}],['Zostań z kolegami na boisku',{D:6,E:-5}],['Przejrzyj nagrania z analitykiem',{T:6,E:-4}],['Zapytaj kapitana o jego doświadczenie',{D:3,M:2}]]],
- ['Z trybun',54,[
- 'Szkółka z okolicy walczy o nowe boisko. Jak pomożesz?',
- 'Rodzice młodych piłkarzy zapraszają na piknik charytatywny.',
- 'Klub kibica świętuje rocznicę. Jesteś gościem honorowym.',
- 'Kibice z małej miejscowości organizują dzień klubu.',
- 'Szkoła obok stadionu zbiera fundusze na sprzęt sportowy.',
- 'Na osiedlu rusza turniej ulicznej piłki. Proszą o wsparcie.'
- ],[['Podaruj podpisaną koszulkę',{K:4}],['Zaproś całą szatnię',{D:4,K:2,E:-3}],['Nagraj krótkie zaproszenie',{K:2,M:2}],['Spędź popołudnie na miejscu',{K:7,E:-6}]]],
- ['W szatni',22,[
- 'Młody rezerwowy ma dość siedzenia na ławce.',
- 'Nowy obrońca wciąż gubi się przy zmianach krycia.',
- 'Jeden z kolegów mówi, że nikt nie słucha jego podpowiedzi.',
- 'Bramkarz nie może przestać myśleć o straconych golach.',
- 'Kolega czyta o sobie złośliwe komentarze w internecie.',
- 'Zawodnik z akademii boi się odezwać na odprawie.'
- ],[['Zostań z nim po treningu',{D:6,E:-3}],['Poproś kapitana o wsparcie',{D:3}],['Zaproponuj rozmowę ze sztabem',{T:4}],['Opowiedz o własnych wątpliwościach',{M:3,D:2}]]],
- ['Na antenie',50,[
- 'Reporter pyta, czego nie widać z wysokości trybun.',
- 'W radiu pada pytanie o drogę do pierwszego składu.',
- 'Prowadzący pyta, co daje ci spokój w końcówce meczu.',
- 'Ktoś z widowni pyta, jak radzisz sobie z presją.',
- 'W klubowym podcaście rozmawiacie o piłkarskiej odwadze.',
- 'Masz minutę, by opowiedzieć o pracy poza boiskiem.'
- ],[['Opowiedz o radach trenera',{T:4}],['Wspomnij o dopingu',{K:4}],['Oddaj mikrofon koledze',{D:5}],['Opowiedz o pierwszym błędzie',{M:4,K:1}]]],
- ['Odpoczynek',43,[
- 'Autokar wrócił późno w nocy. Rano masz wolne.',
- 'Na obozie zwolniło się popołudnie.',
- 'Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?',
- 'Fizjoterapeuta zaleca spokojniejszy dzień.',
- 'W hotelu czeka cię kilka godzin bez zajęć.',
- 'Dostajesz wolne po intensywnym mikrocyklu.'
- ],[['Wybierz drzemkę',{E:7}],['Idź na spacer z kolegami',{D:4,E:2}],['Zadzwoń do bliskich',{M:6}],['Wybierz sesję rozciągania',{T:2,E:4}]]],
- ['Przygotowania',40,[
- 'Na dodatkowych zajęciach ćwiczycie ostatnie podanie.',
- 'Przed sparingiem sztab testuje nowy schemat rożnego.',
- 'Na bocznym boisku trwa trening pojedynków.',
- 'Trener organizuje krótki konkurs celności.',
- 'Zostaje kwadrans na pracę nad słabszą nogą.',
- 'Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.'
- ],[['Zrób pełną serię',{T:6,E:-6}],['Pomóż najmłodszym',{D:5,E:-3}],['Zadbaj o regenerację',{E:4}],['Spróbuj wariantu z kapitanem',{D:3,T:2,E:-4}]]],
- ['Po zwycięstwie',55,[
- 'Po wygranej kibice długo zostają na stadionie.',
- 'Zwycięstwo świętuje też sektor rodzinny.',
- 'Po końcowym gwizdku z trybun leci twoje nazwisko.',
- 'Dzieci z akademii proszą o pamiątkę po zwycięstwie.',
- 'Klub chce uwiecznić radość po trzech gwizdkach.',
- 'Po zwycięstwie spiker wywołuje cię na środek boiska.'
- ],[['Zabierz całą drużynę do zdjęcia',{D:5}],['Oddaj koszulkę najmłodszym',{K:5}],['Podziękuj sztabowi',{T:4}],['Zrób rundę honorową',{K:6,M:2,E:-4}]],(_,r)=>r.score[0]>r.score[1]],
- ['Po stracie punktów',49,[
- 'Po meczu w szatni panuje niezręczna cisza.',
- 'Kibice pytają, dlaczego nie udało się wygrać.',
- 'Stacja telewizyjna szuka przyczyn słabego wyniku.',
- 'W autobusie trwa spór o niewykorzystane okazje.',
- 'W sieci pojawia się ostra krytyka gry zespołu.',
- 'Klubowa kamera czeka na twój komentarz do wyniku.'
- ],[['Weź odpowiedzialność',{K:5,M:-2}],['Stań w obronie zespołu',{D:5}],['Poproś o wspólną analizę',{T:4}],['Daj emocjom opaść',{M:4}]],(_,r)=>r.score[0]<=r.score[1]],
- ['Po godzinach',45,[
- 'Dawny trener zaprasza na rocznicę szkółki.',
- 'Przyjaciele organizują spotkanie po latach.',
- 'Rodzina planuje weekend za miastem.',
- 'Sąsiedzi z rodzinnego miasta szykują małą uroczystość.',
- 'Koledzy z podwórka chcą odtworzyć wasze pierwsze zdjęcie.',
- 'Twoja szkoła zaprasza na otwarcie nowej sali.'
- ],[['Pojedź osobiście',{M:7,E:-5}],['Połącz się na żywo',{M:3}],['Weź ze sobą kolegę z drużyny',{D:4,M:3,E:-4}],['Prześlij pamiątki z klubu',{K:3,M:1}]]],
- ['Klubowe media',52,[
- 'Klub kręci film z dnia meczowego.',
- 'Ekipa dokumentalna pyta, komu poświęcić kolejny odcinek.',
- 'Fotograf planuje serię zdjęć zza kulis.',
- 'Na jubileusz klubu powstaje album o ludziach wokół drużyny.',
- 'Lokalna gazeta szuka bohaterów szatni.',
- 'Telewizja chce pokazać pracę osób, które rzadko trafiają na ekran.'
- ],[['Przedstaw ludzi od sprzętu',{D:4}],['Pokaż pracę analityków',{T:4}],['Zaproś wolontariuszy z trybun',{K:5}],['Oprowadź ekipę po akademii',{K:4,T:2,E:-4}]]]
-]
-const episodes=[]
-const contextArt={}
-for(const [group,[name,image,prompts,choices,gate]] of formats.entries()){
- for(const [q,question] of prompts.entries()){
-   const topic=group*6+q
-   for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
-     const id=1000+episodes.length
-     episodes.push([id,question,...choices[a],...choices[b],gate,topic])
-     contextArt[id]=[name,image]
-   }
- }
-}
-
-// A promise is resolved after later appearances, even across a season boundary.
-const threads=[
- ['Po godzinach',46,'Najmłodszy gracz akademii nie trafił decydującego karnego. Wciąż stoi na jedenastym metrze.',
- 'Zostań z nim na boisku','Zabierz go na analizę',
- 'Po wspólnym treningu chłopak prosi, żebyś stanął na bramce. Na trybunach jest już jego tata.',
- 'Daj mu pięć prób','Poproś tatę, żeby też zagrał',
- 'Na nagraniu widzicie, że bramkarz rusza przed strzałem. Chłopak chce pokazać to kolegom.',
- 'Przygotujcie odprawę','Nagrajcie pokaz dla szkółki'],
- ['Domowy sektor',58,'Kibice z dawnego osiedla nie mogą dojechać na twój mecz. Ostatni autobus odjeżdża przed końcem.',
- 'Załatw powrót z klubem','Zorganizuj wspólne oglądanie',
- 'Pierwszy autokar wypełnił się w godzinę. Zostały dwa miejsca obok kierowcy.',
- 'Zaproś wolontariuszy','Oddaj miejsca trenerom juniorów',
- 'Na osiedlu obejrzało was sto osób. Dzieci chcą poznać drużynę.',
- 'Wpadnij po treningu','Połączcie się z szatnią'],
- ['Drugi głos',52,'Lokalne radio proponuje ci stały kwadrans po meczu. Kapitan nie chce wynosić spraw z szatni.',
- 'Opowiadaj o taktyce','Oddaj mikrofon kibicom',
- 'Analiza pressingu jest hitem. Trener obawia się, że zdradzisz plan na derby.',
- 'Omów archiwalne derby','Zaproś trenera do studia',
- 'Na antenie kibic ostro krytykuje waszego stopera. Prowadzący czeka na odpowiedź.',
- 'Wyjaśnij rolę obrońcy','Stań w obronie kolegi'],
- ['Stara klatka',50,'Na podwórku, gdzie zaczynałeś grać, zamykają boisko. Sąsiedzi skarżą się na hałas.',
- 'Zaproponuj ciche godziny','Zbierz ekipę do remontu',
- 'Ustaliliście godziny gry. Dwie grupy chcą ten sam termin tuż po szkole.',
- 'Ułóż grafik z trenerem','Zagrajcie mieszany turniej',
- 'Nowe siatki tłumią hałas. Brakuje kogoś do poprowadzenia pierwszych zajęć.',
- 'Poprowadź rozgrzewkę','Zaproś młodą drużynę'],
- ['Partner z ławki',49,'Twój zmiennik od tygodnia wraca sam z treningu. Dziś czeka na ciebie przy wyjściu.',
- 'Pobiegajcie razem','Zapytaj, co się stało',
- 'Po kilku wspólnych biegach zmiennik proponuje wyścig. Jutro macie ciężki trening.',
- 'Ustal krótkie odcinki','Zamień sprint na spacer',
- 'Kolega przyznał, że myśli o odejściu. Właśnie dostał propozycję wypożyczenia.',
- 'Omów z nim szanse gry','Pomóż mu porozmawiać z szatnią'],
- ['Przed kamerą',53,'Po twojej bramce dziennikarz pyta o gest w stronę ławki. Realizator nie pokazał, komu dziękujesz.',
- 'Wskaż asystenta trenera','Opowiedz o rezerwowych',
- 'Asystent prosi cię o pokazanie juniorom schematu, który dał wam bramkę.',
- 'Rozrysuj ruch bez piłki','Pokaż akcję w pełnym tempie',
- 'Rezerwowi przygotowali własną cieszynkę. Chcą ją przećwiczyć po zajęciach.',
- 'Zostań na próbę','Zaproś całą jedenastkę'],
- ['W drodze',57,'Autokar utknął w korku. Do hotelu są jeszcze trzy godziny, a chłopaki nie mogą zasnąć.',
- 'Zaproponuj quiz o klubie','Poproś o ciszę i zgaś światło',
- 'Quiz wygrywa nowy obrońca. Nikt nie wiedział, że jego dziadek tu grał.',
- 'Poszukajcie zdjęć w archiwum','Nagrajcie rozmowę z dziadkiem',
- 'Po spokojnym powrocie kapitan chce na stałe wydzielić cichą strefę.',
- 'Ustal zasady z kierownikiem','Oddaj swoje miejsce z przodu'],
- ['Własne tempo',55,'Trener przygotowania zauważa, że tracisz dynamikę w końcówkach. Możecie zmienić jeden element tygodnia.',
- 'Dodaj sesję siłową','Zadbaj o sen',
- 'Po sesjach siłowych łatwiej utrzymujesz piłkę. Sztab chce pokazać ćwiczenia juniorom.',
- 'Poprowadź stację z obciążeniem','Przekaż plan szkoleniowcom',
- 'Dziennik snu pokazuje słabe noce po wyjazdach. Lekarz prosi o konsultację.',
- 'Omów plan podróży','Zaproś też kolegów z pokoju'],
- ['Za linią',51,'Po wichurze bramka na boisku szkółki leży na ziemi. W sobotę grają tu dzieci.',
- 'Pomóż ekipie technicznej','Znajdź zapasowe boisko',
- 'Bramki już stoją. Gospodarz obiektu przychodzi podziękować i prosi o zdjęcie.',
- 'Zaproś całą ekipę','Zróbcie zdjęcie przed meczem dzieci',
- 'Sąsiedni klub udostępnił murawę. Juniorzy chcą się odwdzięczyć.',
- 'Zaproponuj rewanż u siebie','Zorganizuj wspólną lekcję'],
- ['Nowy adres',56,'Pierwszy wyjazd po zmianie klubu. Nie znasz jeszcze rytuałów drużyny.',
- 'Usiądź obok kapitana','Pomóż przy bagażach',
- 'Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.',
- 'Zaplanuj krótką pętlę','Zaproponuj rozruch w hotelu',
- 'Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.',
- 'Wybierz numer z debiutu','Ustąp pierwszeństwa juniorowi'],
- ['Z opaską',47,'Dwóch kolegów pokłóciło się o wykonanie wolnego. Jako kapitan musisz uspokoić sytuację.',
- 'Zaproś obu na rozmowę','Ustal kolejność ze sztabem',
- 'Po rozmowie obaj chcą spróbować rozegrania we dwóch. Brakuje tylko kogoś do muru.',
- 'Stań w murze','Zorganizuj próbę z rezerwami',
- 'Lista wykonawców jest gotowa. Jeden z pominiętych chce wiedzieć, jak na nią trafić.',
- 'Ustal test celności','Pokaż mu nagranie treningu'],
- ['Wspólny weekend',44,'Macie pierwszy wolny weekend od miesiąca. W domu czekają dwie propozycje.',
- 'Wróćcie w rodzinne strony','Zostańcie w mieście',
- 'W rodzinnej miejscowości spotykasz pierwszego trenera. Zaprasza was na finał juniorów.',
- 'Obejrzyjcie mecz razem','Wpadnij na wręczenie nagród',
- 'Podczas spaceru trafiliście na uliczny turniej. Dzieci rozpoznają cię w tłumie.',
- 'Rozdaj kilka autografów','Zaproponuj wspólne zdjęcie'],
- ['Druga skóra',48,'Pierwsze buty z debiutu zaczynają się rozpadać. Magazynier pyta, co z nimi zrobić.',
- 'Oddaj je do klubowego muzeum','Zabierz je do domu',
- 'Muzeum prosi o podpis pod gablotą. Masz miejsce na jedno zdanie.',
- 'Podziękuj wychowawcom','Opisz pierwszy kontakt z piłką',
- 'W pudełku znajdujesz kartkę z celami sprzed debiutu. Jeden punkt wciąż czeka.',
- 'Dopisz nowy plan','Pokaż listę przyjacielowi'],
- ['Powrót do biegu',54,'Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.',
- 'Sprawdź zwroty','Wybierz spokojną regenerację',
- 'Test pokazał niewielką różnicę między nogami. Sztab planuje kolejny tydzień.',
- 'Dodaj ćwiczenia równowagi','Omów obciążenia z trenerem',
- 'Po dniu odpoczynku czujesz się lepiej. Młodszy kolega przechodzi ten sam uraz.',
- 'Towarzysz mu w rehabilitacji','Podziel się dziennikiem powrotu'],
- ['Po finale',59,'Klub chce pokazać trofeum poza stadionem. Masz wybrać pierwsze miejsce na trasie.',
- 'Zabierz puchar do akademii','Odwiedź najstarszych kibiców',
- 'Dzieci z akademii zrobiły własny puchar z kartonu. Wręczają ci go po spotkaniu.',
- 'Postaw go w szatni','Zanieś go trenerowi juniorów',
- 'Kibice przynieśli zdjęcie drużyny sprzed pół wieku. Rozpoznajesz na nim klubowego lekarza.',
- 'Zaproś go na spotkanie','Nagraj z nim wspomnienie'],
- ['W barwach kraju',56,'Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.',
- 'Przysiądź się','Wróć z kolegami z klubu',
- 'W czasie lotu wymieniliście się uwagami o grze w kadrze. Rywal przesłał ci dwa klipy.',
- 'Przeanalizuj oba','Podziękuj i zaproś go na trening',
- 'Koledzy z klubu proszą o pokazanie rozgrzewki reprezentacji.',
- 'Poprowadź ją osobiście','Przekaż nagranie sztabowi']
-]
-threads.push(
- ['Głos szatni',10,'Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.','Rozrysuj podział stref','Oddaj głos bramkarzowi',
- 'Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.','Ustal krótkie hasło','Przećwicz zmianę po treningu',
- 'Bramkarz pierwszy raz prowadzi odprawę. Nikt mu nie przerywa.','Zaproponuj mu stałą rolę','Zaproś do rozmowy rezerwowych'],
- ['Ostatnie słowo',37,'Napastnik pokazuje ci na nagraniu, że czekał na wycofanie. Widziałeś już tylko bramkę.','Ustal sygnał do podania','Pokaż, gdzie spodziewasz się dobitki',
- 'W sparingu słyszysz wasze hasło. Obrońca też je rozpoznał.','Zmień hasło na gest','Zróbcie z tego pułapkę',
- 'Po treningu kolega przynosi mapę twoich strzałów. Wie, gdzie najczęściej spada piłka.','Ćwiczcie dobitki','Oddaj mu pierwszą próbę'],
- ['Minuta szczegółów',4,'Analityk nagrał każde twoje przyjęcie. W szatni zostało pięć minut.','Sprawdź ustawienie stóp','Przejrzyj ruch obrońcy',
- 'Junior pyta, dlaczego przed przyjęciem stawiasz tak krótki krok.','Pokaż mu ćwiczenie','Nagrajcie zwolnione tempo',
- 'Zauważyłeś, że stoper odwraca głowę przed podaniem.','Podziel się wskazówką','Ustal z trenerem wariant ataku'],
- ['Trybuny wstają',6,'Juniorzy próbują twojego zwodu. Trener prosi o pokaz na otwartym treningu.','Zaproś do pojedynku obrońcę','Rozłóż zwód na trzy ruchy',
- 'Obrońca odczytał każdy twój ruch. Dzieci chcą rewanżu.','Zamieńcie się rolami','Wymyślcie razem nowy zwód',
- 'Jedna dziewczynka opanowała już wszystkie trzy ruchy.','Oddaj jej prowadzenie pokazu','Zaproponuj pokaz w duecie'],
- ['Klucz do szafki',25,'Klub odnawia szatnię. Co ma zostać ze starej?','Zachowaj tabliczkę z nazwiskami','Uratuj drewnianą ławkę',
- 'Pod tabliczką jest zdjęcie pierwszej drużyny sprzed wielu lat.','Odszukaj dawnych graczy','Odtwórzcie zdjęcie',
- 'Na ławce odkrywasz podpis byłego kapitana.','Zaproś go na otwarcie','Przekaż ławkę do muzeum'],
- ['Pod prąd',2,'Trener wycina z odprawy fragment, w którym bronisz własnej decyzji.','Poproś o rozmowę w cztery oczy','Powiedz drużynie, że się nie zgadzasz',
- 'Trener daje ci dziesięć minut na pokazanie alternatywy.','Poprowadź ćwiczenie','Przynieś nagranie',
- 'Koledzy chcą poprzeć cię na konferencji.','Weź odpowiedzialność na siebie','Poproś o wspólną odprawę'],
- ['Z pierwszego rzędu',58,'Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.','Nagraj powitanie','Zorganizuj spacer po stadionie',
- 'Dzieci odpowiadają filmem z własnym dopingiem.','Pokaż film w szatni','Odeślij im podpisaną piłkę',
- 'Podczas spaceru dzieci proszą o wejście do tunelu.','Ustawcie się jak przed meczem','Oddaj głos kapitanowi juniorów'],
- ['Ostatni gasi światło',46,'Po treningu zostajesz sam z workiem piłek. Fizjoterapeuta patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
- 'Po kilku dniach dołącza do ciebie połowa drużyny.','Zaproś fizjoterapeutę','Przygotuj plan w parach',
- 'Trener widział dodatkowe próby. Chce znać twój plan odpoczynku.','Oddaj mu dziennik treningów','Zaplanuj wolny poranek'])
-const {character} = modules.character;
-const effects=[
- [{D:5,E:-4},{T:4,M:2}],[{K:6,E:-3},{D:4,M:2}],[{T:5},{K:5}],
- [{K:4,M:2},{D:5,E:-3}],[{D:6,E:-4},{M:5}],[{T:5},{D:5}],
- [{D:5},{E:6}],[{T:6,E:-5},{E:6}],[{D:5,E:-4},{K:5}],
- [{D:4},{T:4,M:2}],[{D:6,E:-3},{T:5}],[{M:6},{E:5}],
- [{K:6},{M:6}],[{T:4,E:-3},{E:6}],[{T:4,K:2},{K:6}],[{M:4,T:2},{D:5}]
-]
-effects.push([{T:4,D:3},{D:6}],[{D:5},{M:5}],[{T:5},{M:4}],[{K:6,E:-3},{D:4}],[{K:4},{D:5}],[{T:4},{D:5,T:-2}],[{K:4},{K:8,E:-5}],[{E:5},{M:5,E:-3}])
-threads.push(
- ['Dwa domy',80,
- 'Po transferze dojazd do domu zajmuje pół dnia. Bliscy chcą wiedzieć, kiedy znów usiądziecie przy jednym stole.','Zaproś rodzinę na pierwszy weekend','Zarezerwuj stały wieczór na rozmowy',
- 'Po weekendzie w nowym mieście mama zostawia ci stary album. Na ostatniej stronie jest miejsce na jedno zdjęcie.','Zabierz album do szatni','Zostaw miejsce na rodzinne zdjęcie',
- 'Podczas rozmowy wideo brat zauważa puste ściany. Chce wysłać ci pamiątki z pierwszego klubu.','Poproś o zdjęcie drużyny','Wybierz szalik z pierwszego wyjazdu'],
- ['Pierwszy start w Europie',23,
- 'Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.','Pokaż pracę sztabu','Podejdź do sektora gości',
- 'Nagranie z fizjoterapeutą ma więcej odsłon niż skrót meczu. Klub prosi o ciąg dalszy.','Nagraj przygotowanie do meczu','Oddaj kamerę pracownikom klubu',
- 'Na filmie z trybun widać kibica z twoim pierwszym szalikiem. Odnalazł się w komentarzach.','Zaproś go na spotkanie z drużyną','Wyślij podpisaną piłkę'],
- ['Głos szatni',83,
- 'Zespół ufa ci na boisku. Dwóch młodych graczy prosi, żebyś pomógł im wejść do rotacji.','Poprowadź dodatkowe ćwiczenie','Zabierz ich na rozmowę z kapitanem',
- 'Na dodatkowym treningu wychodzi, że młodzi inaczej rozumieją sygnał do pressingu.','Przećwiczcie doskok do piłki','Ustalcie prosty gest',
- 'Kapitan chce oddać młodym głos na odprawie. Obaj patrzą na ciebie.','Zacznij i przekaż im głos','Usiądź obok i pozwól im mówić'],
- ['Pierwsza koszulka kadry',78,
- 'Po debiucie ktoś prosi o twoją pierwszą reprezentacyjną koszulkę na aukcję. Rodzina liczyła na pamiątkę.','Przekaż koszulkę','Zostaw ją w domu',
- 'Dochód z aukcji wystarczy na obóz młodzików. Organizatorzy pytają, czy znajdziesz czas na wizytę.','Poprowadź zajęcia','Nagraj dla nich wiadomość',
- 'Bliscy oprawili koszulkę. Pierwszy trener zaprasza cię na jubileusz szkółki.','Wypożycz koszulkę na wystawę','Przywieź zdjęcia z debiutu'])
-effects.push([{M:6},{M:3,D:2}],[{T:5},{K:5}],[{D:6,E:-3},{T:3,D:2}],[{K:6},{M:6}])
-const chapters=[]
-for(const [i,[name,pic,...scenes]] of threads.entries()){
- for(let j=0;j<3;j++){
-  const id=2000+i*3+j,[q,a,b]=scenes.slice(j*3,j*3+3)
-  const [left,right]=j?[[{T:5,E:-3},{D:4,M:2}],[{K:5,E:-3},{M:5,D:2}]][j-1]:effects[i]
-  chapters.push([id,q,a,left,b,right])
-  contextArt[id]=[name+' · '+(j?'Finał':'Część 1'),pic]
- }
-}
-function nextChapter(c,r){
- if(!c.world)return
- if(c.pendingChapter){
-  if(c.played>=c.pendingChapter.due)return c.pendingChapter.id
-  return
- }
- const available=[0,1,2,3,4,6,7,8]
- if(c.played>=10)available.push(12)
- if(c.life?.since)available.unshift(11)
- if(c.world.tenure>=20&&c.ties[0]>=80&&c.ties[1]>=80)available.unshift(10)
- if(r.goals)available.unshift(5)
- if(c.world.tenure<5&&c.played>5)available.unshift(9)
- if(c.rehabStory&&!r.injury)available.unshift(13)
- if(c.world.medals)available.unshift(14)
- if(r.summary?.national)available.unshift(15)
- const style=character(c)
- if(c.character20?.games?.length>=3){
-  const qualified=style.values.map((v,i)=>({...v,i})).filter(v=>v.value>=40||(v.i===5&&v.value>=10)||v.title===style.lead).sort((a,b)=>b.value-a.value)
-  available.unshift(...qualified.map(v=>16+v.i))
- }
- if(c.moves26?.length&&c.world.tenure<=8)available.unshift(24)
- if(c.history?.at(-1)?.kind==='world')available.unshift(25)
- if(c.character20?.bestClub>=75&&style.lead==='Lider')available.unshift(26)
- if(r.summary?.national&&c.world.caps===1)available.unshift(27)
- const unseen=available.filter(i=>!c.startedThreads?.includes(i))
- if(!unseen.length||c.played<3)return
- const i=unseen[0]
- if(i<24&&c.played%5!==3&&![9,13,14,15].includes(i))return
- return 2000+i*3
-}
-
-return {episodes,contextArt,threads,chapters,nextChapter}
-})();
-modules.panorama=(()=>{
-// Source sheet boundaries in a 720 × 405 reference frame. Keep the opposite
-// cell and the neighbouring rows outside the clipping rectangle.
-const edges=[[0,71,140,208,274,340,405],[0,70,135,202,269,335,405],[0,70,142,210,281,347,405],[0,67,135,202,270,337,405],[0,70,138,204,270,339,405]]
-edges.push([0,67,135,202,270,337,405])
-function panorama(n,title,tag='',kind='',extra=''){
- if(n>=72&&n<=85){
-  const k=n-72
-  return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip bank6" style="aspect-ratio:3.55;background-position:'+(k%2?99.6:.4)+'% '+(.25+Math.floor(k/2)*99.5/6)+'%;background-size:202% 716%"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
- }
- const sheet=Math.floor(n/12),r=Math.floor(n%12/2)
- const y=edges[sheet][r]+2,height=edges[sheet][r+1]-y-4
- return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip bank'+sheet+'" style="aspect-ratio:'+(sheet===5?200.25:sheet>=3?300.375:356)+'/'+height+';background-position:'+(n%2?99.6:.4)+'% '+(100*y/(405-height)).toFixed(3)+'%;background-size:202.25% '+(40500/height).toFixed(3)+'%"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
-}
-const {contextArt} = modules.episodes;
-function eventArt(id,season){
- if(id>=2000)return contextArt[id]?.[1]??10
- const groups=[[42,4,21],[58,6,29],[10,49,33],[52,53,24],[32,27,28],[40,55,13],[0,58,9],[1,53,24],[28,29,11],[52,2,31]]
- const basic={3:5,4:25,5:4,7:25,8:10,9:10,12:33,13:10,14:12,15:17,18:26,19:5,21:25,23:25,24:10,25:12,26:6,28:24,29:13,30:28,31:4,32:16,33:4,34:21,38:4,40:21,42:5,45:27,49:5,53:32,54:14,55:19,56:2,57:1,61:2,62:24,68:3,72:2,81:7,86:19,90:16,97:6,101:2}
- const group=groups[Math.floor((id-1000)/36)]
- return group?group[(id+season)%3]:basic[id]??10
-}
-
-return {panorama,eventArt}
 })();
 modules.season26=(()=>{
 // User-supplied 2026/27 game names and kit colours. Stable ids follow source order.
@@ -4454,7 +4689,7 @@ function mature27(c){
 function fund27(c,s){
  const p=s.plan27||offer27(c,s)
  const remaining=p.due-c.played
- return '<article class="card26">'+panorama(31,s.plan27?'Kapitał w grze':'Zainwestuj rezerwę','Program sponsorski · '+p.rate+'%','cast24')+
+ return '<article class="card26">'+panorama('rezerwa',s.plan27?'Kapitał w grze':'Zainwestuj rezerwę','Program sponsorski · '+p.rate+'%','cast24')+
  '<div class="body26"><div class="stats26"><div><small>Kapitał</small><b>'+cashLabel(p.base)+'</b></div><div><small>Zysk</small><b>'+cashLabel(p.gain)+'</b></div><div><small>Występy</small><b>'+(10-remaining)+'/10</b></div></div>'+
  '<div class="ticks26" style="grid-template-columns:repeat(10,1fr)">'+Array.from({length:10},(_,i)=>'<i class="'+(i<10-remaining?'hit':'')+'"></i>').join('')+'</div>'+
  '<p>Po 10 występach zysk trafia do portfela. Kapitał zostaje w rezerwie. Limit to 20 pensji. Stawka przy starcie to 4% oraz po 1 pkt proc. za aktywnego sponsora i fundację.</p>'+
@@ -4535,11 +4770,11 @@ const stat=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>'
 function homePanel35(c){
   if(!c.world)return ''
   const h=c.home35
-  if(!h)return '<article class="card26 home35">'+panorama(75,'Klub z dzieciństwa','Komu kibicujesz od zawsze?','cast24')+'<div class="body26"><p>Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.</p>'+
+  if(!h)return '<article class="card26 home35">'+panorama('boisko-wiejskie','Klub z dzieciństwa','Komu kibicujesz od zawsze?','cast24')+'<div class="body26"><p>Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.</p>'+
     homes35(c).map((id,i)=>button('w35-home-'+i,'<strong>'+team(id)+'</strong><small>'+(leagues.find(l=>l[3].includes(id))?.[0]||'')+'</small>','pick35')).join('')+'</div></article>'
   const now=home35(c),lock=homeLock(c),[name,price]=work35(h.level),short=!lock&&c.cash<price
   const next=homePower35({home35:{...h,level:h.level+1}},h.id,0),power=c.world.power[h.id]
-  return '<article class="card26 home35">'+panorama(h.level>=7?34:75,now.name,'Klub z dzieciństwa','cast24')+'<div class="body26"><div class="stats26">'+
+  return '<article class="card26 home35">'+panorama(h.level>=7?'klub-po-remoncie':'boisko-wiejskie',now.name,'Klub z dzieciństwa','cast24')+'<div class="body26"><div class="stats26">'+
     stat('Liga',now.league)+stat('Miejsce',now.place||'—')+stat('Siła',power)+'</div>'+
     '<div class="ticks26 works35">'+Array.from({length:Math.max(8,h.level)},(_,i)=>'<i class="'+(i<h.level?'hit':'')+'"></i>').join('')+'</div>'+
     (now.playing?'<p>Grasz tam, gdzie wszystko się zaczęło.</p>':'')+
@@ -4551,7 +4786,7 @@ function homePanel35(c){
 function firmsPanel35(c){
   if(!c.world)return ''
   return firms35.map((firm,i)=>{
-    const f=c.firms35?.[firm.id],pic=[74,66,46][i]
+    const f=c.firms35?.[firm.id],pic=['restauracja','butik','szkolka'][i]
     if(!f){
       const lock=c.season<firm.season?'Od sezonu '+firm.season:c.cash<firm.price?'Brakuje '+cashLabel(firm.price-c.cash):''
       return '<article class="card26 firm35">'+panorama(pic,firm.name,cashLabel(firm.price),'cast24')+'<div class="body26"><p>'+firm.text+'. Zysk na start '+cashLabel(profit35(firm,0))+' na sezon, po rozbudowie '+cashLabel(profit35(firm,top35))+'.</p>'+
@@ -4833,7 +5068,7 @@ function intro21(c,text){
 function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))
  if(!items.length)return ''
- return '<section class="people21"><details><summary>'+panorama(10,'Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
+ return '<section class="people21"><details><summary>'+panorama('ludzie','Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
   const arc=sagas[i],done=x.path.length===4
   const track=Array.from({length:4},(_,j)=>'<i class="'+(j<x.path.length?'lit':'')+'"></i>').join('')
   const dial='<span class="dial24" style="--pct:'+x.trust+'%"><b>'+x.trust+'</b>WIĘŹ</span>'
@@ -4864,16 +5099,16 @@ const {cashLabel} = modules.shop;
 
 // A promise follows the player through transfers. Only appearances count.
 const list=[
- ['Wspólny czas',80,'Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.','Zarezerwuj dwa wieczory','Wyłącz telefon na dziś',{P:3},'Spotkania we dwoje',2,4,c=>c.life?.since],
- ['Ostatnie podanie',72,'Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.','Weź na siebie rozegranie','Przećwiczcie ruch bez piłki',{D:3},'Celne podania',6,3,(c,r)=>r.passes>0],
- ['Druga szansa',79,'Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.','Zachowaj zapas energii','Skup się na leczeniu',{M:3},'Występy zakończone z energią min. 40%',2,3,(c,r)=>r.injury],
- ['Własne boisko',75,'Wychowankowie chcą obejrzeć twój mecz. Przed wyjazdem planują zbiórkę na remont szatni.','Wesprzyj lokalny futbol','Przekaż koszulkę na aukcję',{K:3},'Inwestycje w akademię lub fundację',1,6,c=>c.season>=3&&c.cash>=40*((c.shop?.life?.foundation||0)+1)],
- ['Po drugiej stronie',76,'Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.','Poprowadź zespół do dwóch zwycięstw','Pogratuluj rywalowi',{T:3},'Wygrane',2,5,(c,r)=>r.score[0]<r.score[1]],
- ['Głos trybun',77,'Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje mały zakład.','Podejmij wyzwanie','Zaproś dzieci na trening',{K:3},'Oceny co najmniej 7,5',2,4,c=>c.played>9],
- ['Na posterunku',83,'Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć podanie.','Obiecaj więcej wygranych pojedynków','Zaproponuj zmianę krycia',{D:3},'Wygrane pojedynki',3,5,(c,r)=>r.duels>0],
- ['Nowy lider',85,'Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
- ['Pod flagą',78,'Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.','Zagraj równo w klubie i kadrze','Poproś o analizę występu',{T:2},'Oceny co najmniej 7,0',3,5,(c,r)=>r.summary?.national],
- ['Pucharowy wieczór',82,'Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.','Zapowiedz udział przy dwóch golach','Podziękuj za doping',{K:3},'Gole i asysty',2,5,(c,r)=>c.history?.at(-1)?.kind==='cup']
+ ['Wspólny czas','obietnica-0','Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.','Zarezerwuj dwa wieczory','Wyłącz telefon na dziś',{P:3},'Spotkania we dwoje',2,4,c=>c.life?.since],
+ ['Ostatnie podanie','obietnica-1','Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.','Weź na siebie rozegranie','Przećwiczcie ruch bez piłki',{D:3},'Celne podania',6,3,(c,r)=>r.passes>0],
+ ['Druga szansa','obietnica-2','Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.','Zachowaj zapas energii','Skup się na leczeniu',{M:3},'Występy zakończone z energią min. 40%',2,3,(c,r)=>r.injury],
+ ['Własne boisko','obietnica-3','Wychowankowie chcą obejrzeć twój mecz. Przed wyjazdem planują zbiórkę na remont szatni.','Wesprzyj lokalny futbol','Przekaż koszulkę na aukcję',{K:3},'Inwestycje w akademię lub fundację',1,6,c=>c.season>=3&&c.cash>=40*((c.shop?.life?.foundation||0)+1)],
+ ['Po drugiej stronie','obietnica-4','Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.','Poprowadź zespół do dwóch zwycięstw','Pogratuluj rywalowi',{T:3},'Wygrane',2,5,(c,r)=>r.score[0]<r.score[1]],
+ ['Głos trybun','obietnica-5','Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje mały zakład.','Podejmij wyzwanie','Zaproś dzieci na trening',{K:3},'Oceny co najmniej 7,5',2,4,c=>c.played>9],
+ ['Na posterunku','obietnica-6','Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć podanie.','Obiecaj więcej wygranych pojedynków','Zaproponuj zmianę krycia',{D:3},'Wygrane pojedynki',3,5,(c,r)=>r.duels>0],
+ ['Nowy lider','obietnica-7','Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
+ ['Pod flagą','obietnica-8','Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.','Zagraj równo w klubie i kadrze','Poproś o analizę występu',{T:2},'Oceny co najmniej 7,0',3,5,(c,r)=>r.summary?.national],
+ ['Pucharowy wieczór','obietnica-9','Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.','Zapowiedz udział przy dwóch golach','Podziękuj za doping',{K:3},'Gole i asysty',2,5,(c,r)=>c.history?.at(-1)?.kind==='cup']
 ]
 const promises22=list.map(([name,pic,q,a,b,e],i)=>{
  contextArt[4000+i]=[name,pic]
@@ -4977,7 +5212,7 @@ function follow25(c,index){
 function journal25(c){
  const rows=c.journal25||[]
  if(!rows.length)return ''
- return '<section class="people21"><details><summary>'+panorama(85,'Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
+ return '<section class="people21"><details><summary>'+panorama('obietnice','Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
  rows.slice().reverse().map(e=>'<article class="pledge24">'+panorama(list[e.i][1],list[e.i][0],'Sezon '+e.season+' · Występ '+e.played,'cast24')+'<div class="person21"><strong>'+e.result+'</strong><p>'+list[e.i][6]+' · '+e.count+' / '+list[e.i][7]+'</p>'+(e.choice?'<small>'+e.choice+'</small>':e.due?'<small>Powrót do rozmowy · występ nr '+e.due+'</small>':'')+'</div></article>').join('')+'</details></section>'
 }
 
@@ -5073,7 +5308,7 @@ function legacy27(c){
  if(!years.length)return ''
  const max=Math.max(1,...years.map(y=>y.g+y.p))
  const card=(k,label)=>'<div><small>'+label+'</small><b>'+(best(k)?.[k]||0)+'</b><small>'+(best(k)?'Sezon '+best(k).season:'—')+'</small></div>'
- return '<article class="card26 legacy27">'+panorama(9,'Rekordy sezonowe','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
+ return '<article class="card26 legacy27">'+panorama('rekordy','Rekordy sezonowe','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
  '<div class="body26"><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　● Asysty</span><span>'+years.at(-1).season+'</span></div>'+
  '<details><summary>Bilans kariery</summary>'+years.slice().reverse().map(y=>'<div class="sum26"><span>Sezon '+y.season+' · '+y.n+' wyst.</span><b>'+y.g+' G　'+y.p+' A</b></div>').join('')+'<p>Pensje i premie · '+cashLabel(sum('wages')/100)+'<br>Za podpis · '+cashLabel(sum('fees')/100)+'</p></details></div></article>'
 }
@@ -5458,6 +5693,10 @@ function careerMonth(c){
  const size=c.world?.divisions?.[division(c.world)]?.length||18
  return (2025+c.season)*12+6+Math.min(11,Math.floor((c.week||0)*12/(2*size-2)))
 }
+// Every way to spend time together has its own photo.
+const privateArt36={'Spotkanie w kawiarni':'kawiarnia','Powrót do kawiarni':'rocznica','Wspólna podróż':'podroz','Kameralny ślub':'maly-slub',Wesele:'wesele',Zaręczyny:'zareczyny','Jeszcze nie teraz':'jeszcze-nie',
+  'Wspólne mieszkanie':'wspolny-dom','Wspólny weekend':'wspolny-weekend','Spacer nad rzeką':'spacer','Kolacja we dwoje':'kolacja','Wspólne gotowanie':'gotowanie','Wyjście do kina':'kino',
+  'Wieczór z planszówkami':'planszowki',Koncert:'koncert','Piknik w parku':'piknik','Wyjazd za miasto':'za-miasto'}
 function optionsFor(c){
  const l=c.life||{},points=c.ties[3]||0
  if(!l.since)return [
@@ -5521,7 +5760,7 @@ function privateRound(c){
  }else if(l.married)c.morale=Math.min(100,c.morale+2)
 }
 
-return {careerMonth,optionsFor,timeTogether,privateRound}
+return {careerMonth,privateArt36,optionsFor,timeTogether,privateRound}
 })();
 modules.contracts=(()=>{
 const {activeStyle30} = modules.character;
@@ -5623,6 +5862,7 @@ const {starRating,account,info,team,teamData,upcoming,advance,complete,startWorl
 const {hash31} = modules.transfers31;
 const {train35,full35,experience35,fade35} = modules.growth35;
 const {premiums} = modules.contracts;
+const {art36} = modules.panorama;
 const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
 const costs={train:18,social:12,rest:22}
@@ -6015,15 +6255,15 @@ function joinTeam(c,i){
 }
 const outings=[
  ['Posiłek z drużyną',1,6,4,'session shot6'],
- ['Analiza z trenerem',0,3,2,'relations shot0'],
- ['Spotkanie z fanami',2,5,3,'relations shot2'],
- ['Wspólna rozgrzewka',1,5,5,'session shot0'],
- ['Rozmowa o taktyce',0,4,1,'session shot3'],
- ['Autografy po treningu',2,4,5,'relations shot2'],
- ['Konkurs wolejów',1,7,2,'session shot2'],
- ['Praca z trenerem',0,3,3,'session shot4'],
- ['Trening otwarty',2,5,4,'session shot5'],
- ['Pojedynek na karne',1,5,4,'session shot1']
+ ['Analiza z trenerem',0,3,2,art36('analiza-z-trenerem')],
+ ['Spotkanie z fanami',2,5,3,art36('spotkanie-z-fanami')],
+ ['Wspólna rozgrzewka',1,5,5,art36('wspolna-rozgrzewka')],
+ ['Rozmowa o taktyce',0,4,1,art36('rozmowa-o-taktyce')],
+ ['Autografy po treningu',2,4,5,art36('autografy')],
+ ['Konkurs wolejów',1,7,2,art36('konkurs-wolejow')],
+ ['Praca z trenerem',0,3,3,art36('praca-z-trenerem')],
+ ['Trening otwarty',2,5,4,art36('trening-otwarty')],
+ ['Pojedynek na karne',1,5,4,art36('pojedynek-na-karne')]
 ]
 function outing(c){
  return outings[(c.played+(c.missed||0)+(c.arrival||0))%outings.length]
@@ -6041,9 +6281,9 @@ const {raise22} = modules.contracts;
 const {people21} = modules.memory21;
 const {character,chemistry,styles30} = modules.character;
 const {climate,windText,skyCell,matchDay31} = modules.weather;
-const {panorama,eventArt} = modules.panorama;
+const {panorama,eventArt,art36} = modules.panorama;
 const {contextArt} = modules.episodes;
-const {optionsFor,timeTogether,careerMonth} = modules.life;
+const {optionsFor,timeTogether,careerMonth,privateArt36} = modules.life;
 const {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} = modules.career;
 const {lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
 const {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel} = modules.stories;
@@ -6073,7 +6313,7 @@ function seats(data){
 }
 function starPanel(){
   const {level,next,avg,tier}=starProgress(c)
-  const html='<div class="starGoal">'+panorama(4,'★ '+level+' / 10','Poziom gwiazdy')
+  const html='<div class="starGoal">'+panorama('gwiazda','★ '+level+' / 10','Poziom gwiazdy')
   if(!next)return html+'</div>'
   const [games,ability,limit,form]=next
   return html+'<strong>Cel · '+(level+1)+' ★</strong>'+
@@ -6205,11 +6445,12 @@ function contractPage(){
   const w=c.world,t=w.talk
   const last=w.terms||{}
   const fields=Object.keys(terms).filter(k=>k!=='clean'||c.role==='Obrońca')
+  const proof=name=>name.startsWith('Gole')?'session shot2':name.startsWith('Forma')?art36('forma'):name.startsWith('Staż')?'session shot7':name.startsWith('Gracz')?'clubArt shot5':name.startsWith('Zreal')?'session shot3':name.startsWith('Agent')?art36('agent'):art36(styles30.find(x=>name.startsWith(x.name))?.art||'osobowosc')
   const current={salary:c.salary,bonus:c.bonus,...last}
   const salary=fields.filter(k=>!['years','fee'].includes(k)).map((k,i)=>{
     const amount=(current[k]||0)+(t?.changes[k]||0)
     const detail=k==='release'?(amount?'Bez utraty zaufania przy prośbie o transfer':'Brak klauzuli'):k==='streak'?'Seria w klubie · '+(w.streak||0):({salary:'Za występ',bonus:'Za każdą bramkę',assist:'Za każdą asystę',win:'Za zwycięstwo',clean:'Za mecz bez straty gola'})[k]
-    return visual(terms[k],k==='release'?(amount?'Aktywna':'Do negocjacji'):cashLabel(amount),t?.changes[k]?'Proponowany aneks':detail,['drinks shot7','session shot1','session shot3','clubArt shot5','session shot4','relations shot1','clubArt shot0'][i])
+    return visual(terms[k],k==='release'?(amount?'Aktywna':'Do negocjacji'):cashLabel(amount),t?.changes[k]?'Proponowany aneks':detail,{salary:'drinks shot7',bonus:'session shot1',assist:art36('asysta'),win:art36('wygrana'),clean:art36('czyste-konto'),streak:art36('seria'),release:art36('swoboda')}[k])
   }).join('')
   const header=panorama(30,'Kontrakt',team(w.me),'major')+row('Do końca sezonu',seasonLabel((w.until??c.season+1)-1+(t?.changes.years||0)))+salary
   if(!t)return header+(w.notice?'<p>'+w.notice+'</p>':'')+(eligibility(c)?'<p>'+eligibility(c)+'</p>':btn('talkOpen','Rozpocznij rozmowy','primary'))+btn('club','Wróć do klubu')
@@ -6222,13 +6463,13 @@ function contractPage(){
   const accepted=pending.map(k=>row(terms[k],gain(k))).join('')
   const status='<div class="paper">'+row('Budżet rozmów',t.room+' pkt')+row('Możliwe odmowy',t.patience+' / 3')+'</div>'
   const actions=t.room&&args.length&&choices.length?(selected?
-    panorama(5,terms[selected],'Krok 2 · wybierz argument','minor')+
+    panorama('argument',terms[selected],'Krok 2 · wybierz argument','minor')+
     '<p>'+gain(selected)+'. Potrzebujesz argumentu o sile co najmniej '+cost(selected)+'. Każdego użyjesz tylko raz.</p>'+
-    t.cards.map((a,i)=>a?btn('arg'+i,'<strong>'+a[0]+'</strong><small>Siła '+a[1]+' · '+(a[1]>=cost(selected)?'Klub przyjmie':'Klub odmówi')+'</small>','friendly stat '+['session shot1','session shot2','relations shot1','clubArt shot5','drinks shot7'][i]):'').join('')+btn('backTerms','Zmień warunek'):
-    panorama(31,'Co chcesz poprawić?','Krok 1 · wybierz warunek','minor')+
+    t.cards.map((a,i)=>a?btn('arg'+i,'<strong>'+a[0]+'</strong><small>Siła '+a[1]+' · '+(a[1]>=cost(selected)?'Klub przyjmie':'Klub odmówi')+'</small>','friendly stat '+proof(a[0])):'').join('')+btn('backTerms','Zmień warunek'):
+    panorama('warunek','Co chcesz poprawić?','Krok 1 · wybierz warunek','minor')+
     '<p>Wybierz zmianę, potem argument. Za zaakceptowaną zmianę wydasz punkty budżetu. Trzecia odmowa kończy rozmowy bez aneksu i kosztuje 5 pkt zaufania trenera.</p>'+
     choices.map(k=>btn('term'+fields.indexOf(k),'<strong>'+terms[k]+'</strong><span>'+gain(k)+'</span><small>'+cost(k)+' pkt · '+(cost(k)>t.room?'Brak budżetu':args.some(a=>a[1]>=cost(k))?'Masz argument':'Brak mocnego argumentu')+'</small>','askTerm',cost(k)>t.room)).join('')):'<p>Nie ma już dostępnych zmian. Zakończ rozmowy.</p>'
-  return panorama(30,'Negocjacje',team(w.me),'major')+status+
+  return panorama('negocjacje','Negocjacje',team(w.me),'major')+status+
     (pending.length?'<div class="paper"><h3>Uzgodnione zmiany</h3>'+accepted+'<p>Wejdą w życie po podpisaniu aneksu.</p></div>':'')+
     (t.cards.some(a=>!a)?'<p class="impact">'+t.message+'</p>':'')+
     actions+btn('talkAccept',pending.length?'Podpisz aneks':'Zakończ bez zmian','primary')
@@ -6240,7 +6481,7 @@ function visual(title,value,sub,pic){
 function ledger(){
   const data=(c.finances||[]).slice().reverse()
   const years=data.length?data:[{season:c.season,appearances:0,wages:0,expenses:0,awards:0}]
-  return '<details open class="ledger"><summary class="shot7 drinks">Finanse sezonu<small>Na koncie · '+cashLabel(c.cash)+'</small></summary>'+years.map((y,i)=>{
+  return '<details open class="ledger"><summary class="shot0 '+art36('finanse')+'">Finanse sezonu<small>Na koncie · '+cashLabel(c.cash)+'</small></summary>'+years.map((y,i)=>{
     const income=y.wages+y.awards+(y.fees||0)+(y.other||0)
     const total=Math.max(income,y.expenses,1)
     const bars=[['Wpływy',income],['Wydatki',y.expenses]].map(([label,v])=>row(label,cashLabel(v))+'<div class="bar14"><i style="width:'+Math.max(0,100*v/total)+'%"></i></div>').join('')
@@ -6250,12 +6491,12 @@ function ledger(){
 }
 function goal33(){
   const goal=objective22(c)
-  return visual('Cel trenera · +'+cashLabel(goal.reward),goal.progress+' / '+goal.target+' · '+goal.label+' w lidze',goal.progress>=goal.target?'Wypłata na koniec sezonu':'Do celu · '+(goal.target-goal.progress),'relations shot0')+
+  return visual('Cel trenera · +'+cashLabel(goal.reward),goal.progress+' / '+goal.target+' · '+goal.label+' w lidze',goal.progress>=goal.target?'Wypłata na koniec sezonu':'Do celu · '+(goal.target-goal.progress),art36('cel-trenera'))+
     guide('Jak trener ustala cel?', 'Napastnik zdobywa bramki, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.')
 }
 function contract33(){
   const w=c.world,locked=w.request||w.loan
-  return btn('contract','<small>Kontrakt · do końca '+seasonLabel((w.until??c.season+1)-1)+'</small><strong>'+cashLabel(c.salary)+' / mecz</strong><span>'+(bench(c)?'Ławka rezerwowych':'Pierwszy skład')+' · Gol +'+cashLabel(c.bonus)+'<br>Wartość rynkowa · '+cashLabel(value(c))+'</span><small>Negocjuj →</small>','friendly stat agreement drinks shot7')+
+  return btn('contract','<small>Kontrakt · do końca '+seasonLabel((w.until??c.season+1)-1)+'</small><strong>'+cashLabel(c.salary)+' / mecz</strong><span>'+(bench(c)?'Ławka rezerwowych':'Pierwszy skład')+' · Gol +'+cashLabel(c.bonus)+'<br>Wartość rynkowa · '+cashLabel(value(c))+'</span><small>Negocjuj →</small>','friendly stat agreement '+art36('umowa'))+
     scouts31()+
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
@@ -6275,7 +6516,7 @@ function clubPage33(){
     ['relacje','Relacje','Relacje i życie prywatne','Kto w ciebie wierzy i z kim spędzasz czas',ties33()+sub33('Zbuduj zaufanie')+mealCard()+privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, oszczędności, firmy i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c)+sub33('Twoje firmy')+firmsPanel35(c):'')]
   ].filter(x=>x[4])
-  return panorama(10,w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+
+  return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+
     '<div class="jump33" role="navigation" aria-label="Działy klubu">'+chapters.map(([id,label],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+'">'+label+'</button>').join('')+'</div>'+
     chapters.map(([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body+'</div>').join('')
 }
@@ -6326,13 +6567,13 @@ function route26(id,from,tag,detail){
 }
 function history26(){
  if(!c.moves26?.length)return ''
- return '<section class="people21"><details><summary>'+panorama(31,'Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
+ return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
 }
 function progress26(){
  const w=c.world,amount=w?.terms?.loyalty26
  if(!amount)return ''
  const n=Math.min(12,w.tenure)
- return '<article class="card26">'+panorama(31,cashLabel(amount),n===12?'Premia wypłacona':'Premia lojalnościowa','cast24')+'<div class="body26"><div class="ticks26">'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'hit':'')+'"></i>').join('')+'</div><b>'+n+' / 12 · Występy w klubie</b></div></article>'
+ return '<article class="card26">'+panorama('lojalnosc',cashLabel(amount),n===12?'Premia wypłacona':'Premia lojalnościowa','cast24')+'<div class="body26"><div class="ticks26">'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'hit':'')+'"></i>').join('')+'</div><b>'+n+' / 12 · Występy w klubie</b></div></article>'
 }
 function cup27(id,compact=false){
  const {index,season,label,stage,active}=europeStatus27(c,id)
@@ -6379,7 +6620,7 @@ function offer31(o,i){
  '<div class="deal31">'+btn('deal'+i,o.loan?'Podpisz wypożyczenie':'Podpisz kontrakt','primary')+btn('haggle'+i,talking===i?'Zamknij rozmowy':'Negocjuj','haggle')+'</div></div></article>'
 }
 function offers26(m){
- return '<article class="card26">'+panorama(31,m.offers.length>1?'Wybierz klub':'Masz ofertę','Oferty · '+m.offers.length+' / Reputacja '+reputation(c),'cast24')+'<div class="body26" id="compare26">'+compare26()+'</div></article>'+m.offers.map(offer31).join('')
+ return '<article class="card26">'+panorama('oferta',m.offers.length>1?'Wybierz klub':'Masz ofertę','Oferty · '+m.offers.length+' / Reputacja '+reputation(c),'cast24')+'<div class="body26" id="compare26">'+compare26()+'</div></article>'+m.offers.map(offer31).join('')
 }
 function refreshOffer31(i,focus){
  const m=c.world.market
@@ -6394,7 +6635,7 @@ function scouts31(){
  if(!scout)return ''
  const mood=scout.output>=80?'Gorące nazwisko':scout.output>=55?'Duże zainteresowanie':scout.output>=30?'Skauci na trybunach':'Cisza na rynku'
  const numbers=c.role==='Obrońca'?count31(scout.clean,'czyste konto','czyste konta','czystych kont'):count31(scout.goals,'gol','gole','goli')+', '+count31(scout.assists,'asysta','asysty','asyst')
- return '<article class="card26 scouts31">'+panorama(31,mood,'Rynek transferowy','cast24')+'<div class="body26"><div class="power26"><span>Zainteresowanie</span><meter min="0" max="100" value="'+scout.output+'"></meter><span>'+scout.output+'</span></div><p>'+(scout.games?numbers+' w lidze, '+count31(scout.games,'mecz','mecze','meczów')+'.':scout.previous==null?'Nikt cię jeszcze nie zna.':'Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.')+'</p>'+
+ return '<article class="card26 scouts31">'+panorama('rynek',mood,'Rynek transferowy','cast24')+'<div class="body26"><div class="power26"><span>Zainteresowanie</span><meter min="0" max="100" value="'+scout.output+'"></meter><span>'+scout.output+'</span></div><p>'+(scout.games?numbers+' w lidze, '+count31(scout.games,'mecz','mecze','meczów')+'.':scout.previous==null?'Nikt cię jeszcze nie zna.':'Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.')+'</p>'+
   (clubs.length?clubs.map(o=>'<div class="watch31">'+badge26(o.id)+'<span><b>'+esc(team(o.id))+'</b><small>'+leagues[(c.world.next||c.world.divisions).findIndex(ids=>ids.includes(o.id))][0]+' · siła '+o.power+'</small></span><i>'+roles31[o.role].name+'</i></div>').join(''):'<p>Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.</p>')+
   guide('Kto może po mnie sięgnąć?','O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.')+'</div></article>'
 }
@@ -6403,7 +6644,7 @@ function marketPanel(){
   let html=''
   if(w.end){
     const a=c.archive.at(-1)
-    html=panorama(9,'Sezon '+seasonLabel(c.season),a.team+' · '+a.place+'. miejsce','minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
+    html=panorama('sezon','Sezon '+seasonLabel(c.season),a.team+' · '+a.place+'. miejsce','minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
       '<p>'+esc(a.honors.join(' · ')||'Sezon bez wyróżnień')+'</p>'+Object.entries(a.winners).map(([k,v])=>row(k,esc(v))).join('')+ballon33()+
       '<details><summary>Jedenastka sezonu</summary>'+esc(a.xi.join(' · '))+'</details>'
   }
@@ -6413,7 +6654,7 @@ function marketPanel(){
   }
   if(!m||w.end&&c.age>=40)return html
   if(m.signed)return html+route26(m.signed.id,w.me,'Podpisano','Za podpis · '+cashLabel(m.signed.fee)+(m.signed.terms?.loyalty26?' · Premia za 12 występów · '+cashLabel(m.signed.terms.loyalty26):''))+cup27(m.signed.id)+row('Pensja za mecz',cashLabel(m.signed.salary))+(m.signed.variable?row('Wygrana / asysta',cashLabel(m.signed.terms.win)+' / '+cashLabel(m.signed.terms.assist)):'')
-  return html+panorama(9,m.summer?'Letnie okno':'Zimowe okno',m.forced?'Bez przedłużenia':m.listed?'Lista transferowa':'Oferty','minor')+
+  return html+panorama('okno',m.summer?'Letnie okno':'Zimowe okno',m.forced?'Bez przedłużenia':m.listed?'Lista transferowa':'Oferty','minor')+
     '<p>'+(m.forced?'Wybierz nowy klub.':'Możesz zostać w klubie, przechodząc dalej.')+' Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.</p>'+
     guide('Skąd te oferty?', 'Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.')+
     offers26(m)
@@ -6457,7 +6698,7 @@ function refreshBoards(){
   const help=root.querySelector('.leagueHelp27')
   if(help)help.hidden=e?.kind!=='league'
   const cover=root.querySelector('#competitionArt')
-  const theme=!e?8:e.kind==='league'||e.kind==='playoff'?(leagues[i]?.[2]===3?19:18):e.kind==='cup'?9:e.kind==='world'?23:6
+  const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?({2:71,3:19}[leagues[i]?.[2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+(2*e.ids.length-2):''),'major')
   let html=''
   if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
@@ -6467,7 +6708,7 @@ function refreshBoards(){
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.winner===mine?'Zwycięstwo':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
-      html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,'clubArt shot5')+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
+      html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?Array.from({length:e.ids.length/e.size},(_,j)=>order.filter(id=>e.ids.slice(j*e.size,(j+1)*e.size).includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
@@ -6543,7 +6784,7 @@ function refreshBoards(){
     ranked.forEach((p,j)=>{if(!j||ranked[j-1][key]!==p[key])place=j+1;p.place=place})
     const rows=ranked
     const label=el.querySelectorAll('.rankTabs button')[metric].textContent
-    el.querySelector('#rankingArt').innerHTML=panorama([8,63,23][metric]??22,'Klasyfikacje',label,'minor')
+    el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp'][metric],'Klasyfikacje',label,'minor')
     el.querySelectorAll('.rankTabs button').forEach((b,j)=>b.classList.toggle('selected',j===metric))
     const entry=p=>'<div class="runner '+(!p.id?'mine':'')+'"><b>'+p.place+'</b><div>'+esc(p.name)+'<small>'+team(p.club)+'</small></div><span>'+p.m+'</span><strong>'+(key==='r'?p.r.toFixed(1).replace('.',','):Number(p[key].toFixed(2)))+'</strong></div>'
     const hero=rows.find(p=>!p.id)
@@ -6551,7 +6792,7 @@ function refreshBoards(){
     el.querySelector('#rankings').innerHTML=(!extra?'<p>Najwyższe ligi · wyniki ważone współczynnikiem kraju.</p>':'')+
       (rows.length?head+rows.slice(0,10).map(entry).join('')+(hero&&rows.indexOf(hero)>=10?entry(hero):''):'<p>Brak wyników w tej klasyfikacji.</p>')
   }
-  html=panorama(9,'Archiwum sezonów','Historia','minor')+w.history.slice().reverse().map(s=>{
+  html=panorama('archiwum','Archiwum sezonów','Historia','minor')+w.history.slice().reverse().map(s=>{
     const a=s.history.find(x=>x[0]===(e?.name||'Świat'))
     return !a?'':'<details><summary>Sezon '+seasonLabel(s.season)+' · '+(a[1]!=null?team(a[1]):a[0])+'</summary>'+a.slice(2).map((v,j)=>row(['Gole','Asysty','G+A'][j],v?esc(athlete(c,v[0]).name)+' · '+Number(v[1].toFixed(2)):'—')).join('')+'</details>'
   }).join('')
@@ -6618,7 +6859,7 @@ function table(){
   return '<p>Po zakończeniu bieżącego sezonu ten zapis przejdzie do świata rozgrywek.</p>'+photo(3,'Liga Północna','Rozgrywki　/　Sezon '+c.season+' · '+c.week+'/10','clubArt')+'<div class="box standings">'+ranking(c).map((t,i)=>row('<span class="'+(c.club===t.i?'hi':'')+'">'+(i+1)+'. '+crest(t.i)+'</span>',t.gf+'–'+t.ga+'　'+t.pts+' pkt')).join('')+'</div>'+leaguePanel(c,clubs)
 }
 function reportEvent(title,subtitle,medical,red){
-  return '<div class="friendly offerPic '+(medical?'staff shot1':'relations shot0')+'"><small>'+subtitle+'</small><strong>'+(!medical?'<i style="display:inline-block;width:14px;height:20px;transform:rotate(-9deg);margin-right:6px;background:'+(red?'#ff4933':'#ffce23')+'"></i>':'')+title+'</strong></div>'
+  return '<div class="friendly offerPic '+art36(medical?'uraz':'pauza')+'"><small>'+subtitle+'</small><strong>'+(!medical?'<i style="display:inline-block;width:14px;height:20px;transform:rotate(-9deg);margin-right:6px;background:'+(red?'#ff4933':'#ffce23')+'"></i>':'')+title+'</strong></div>'
 }
 const logs=()=>c.log.map(s=>'<div class="log">'+art(/Regeneracja/.test(s)?58:/Wypłata|premia|Sponsor/.test(s)?65:/Trener/.test(s)?11:/Drużyna/.test(s)?12:8)+esc(s)+'</div>').join('')
 function history(p){
@@ -6631,7 +6872,6 @@ function gallery(){
 }
 const art=i=>'<span aria-hidden="true" class="pic atlas'+Math.floor(i/18)+'" style="background-position:'+((i%6)*19.84+.4)+'% '+(Math.floor(i%18/6)*49.3+.7)+'%"></span>'
 const photo=(i,title,tag,group='')=>'<div class="banner photo shot'+i+' '+group+'"><div><small>'+tag+'</small><h1>'+title+'</h1></div></div>'
-const banner=(i,title,tag)=>panorama(24,title,tag,'major')
 const point35=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1})
 const growthGuide35=()=>guide('Jak rośnie zawodnik?','Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętność, tym wolniej rośnie. Powyżej 88 liczą się głównie dobre mecze.<br><br>Potencjał to najwyższy poziom, na jaki teraz pozwala twój talent. Rośnie po sezonie z co najmniej 18 meczami ligowymi: średnia 6,6 daje +1, 7,1 daje +2, 7,6 daje +3. Trofeum albo nagroda dokłada +1. Działa do 30. roku życia.<br><br>Umiejętność bez treningu słabnie po 12 meczach. Do 21. roku życia nie słabnie wcale.')
 function trainingRoom(trial){
@@ -6658,7 +6898,7 @@ function decision(welcome){
   if(welcome){
     c.arrival??=0
     const [pic,q,...choices]=arrivals[c.arrival??0]
-    return '<article class="decision">'+panorama([25,10,16,3,19,2,30,24,32,12,10,7][c.arrival]??10,'Pierwszy dzień','Twój wybór','major')+'<h3>'+q+'</h3>'+choices.map((label,i)=>btn('join'+i,label+'<small>'+bonds[i]+' +'+[8,4,6][i]+' · Morale +4</small>')).join('')+'</article>'
+    return '<article class="decision">'+panorama('dzien-'+(c.arrival+1),'Pierwszy dzień','Twój wybór','major')+'<h3>'+q+'</h3>'+choices.map((label,i)=>btn('join'+i,label+'<small>'+bonds[i]+' +'+[8,4,6][i]+' · Morale +4</small>')).join('')+'</article>'
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
@@ -6683,8 +6923,8 @@ function progressCard(title,status,lines,pic,help){
 const perks=' Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.'
 function nationalPanel(w){
   const recent=form27(c),rep=reputation(c)
-  return progressCard('Powołanie',selection(c)||(recent.excellent?'W formie na kadrę':'Warunki spełnione'),[['Reputacja',rep,45],['Forma ligowa · '+recent.count+'/5',Number(recent.mean.toFixed(2)),8]],'relations shot2','Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.')+
-    progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],'relations shot0','Zaczynasz z 45 punktami zaufania na 100. Ocena co najmniej 7 w meczu kadry daje 4 punkty. Niższa kosztuje 2 punkty. Musisz spełnić oba warunki.'+perks)+
+  return progressCard('Powołanie',selection(c)||(recent.excellent?'W formie na kadrę':'Warunki spełnione'),[['Reputacja',rep,45],['Forma ligowa · '+recent.count+'/5',Number(recent.mean.toFixed(2)),8]],art36('powolanie'),'Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.')+
+    progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Ocena co najmniej 7 w meczu kadry daje 4 punkty. Niższa kosztuje 2 punkty. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))
 }
 function rolePanel(){
@@ -6692,7 +6932,7 @@ function rolePanel(){
   return '<div class="box place33"><div class="trackLine"><strong>Miejsce w składzie</strong><em class="'+(out?'':'on')+'">'+(out?'Ławka rezerwowych':'Pierwszy skład')+'</em></div>'+
     '<div class="trackLine"><span>Zaufanie trenera</span><b>'+c.ties[0]+' / '+need+'</b></div>'+meter(Math.min(100,100*c.ties[0]/need))+
     '<p>Do pierwszego składu potrzebujesz '+need+' punktów zaufania trenera i 12% energii.</p></div>'+
-    progressCard('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'Droga do opaski',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]],'relations shot1','Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks)+
+    progressCard('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'Droga do opaski',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]],'clubArt shot6','Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks)+
     sub33('Stałe fragmenty w klubie')+setPieces(d)
 }
 // Free kicks and penalties are two rows of one card: the photo belongs to the
@@ -6712,15 +6952,15 @@ function privatePanel(){
   const used=l.turn===c.played+(c.missed||0)
   return panorama(69,'Życie prywatne',stage,'minor')+'<div class="personal">'+
     (l.since?row((l.month==null?'ok. ':'')+since,elapsed?elapsed+' mies.':'Pierwszy miesiąc')+row('Relacja',points+' / 100')+meter(points):'')+
-    (used?visual('Do następnego spotkania',l.last,'Nowa okazja po meczu','relations shot3'):
-    optionsFor(c).map(([name,label,cost,delta,mood],i)=>btn('private'+i,
+    (used?visual('Do następnego spotkania',l.last,'Nowa okazja po meczu',art36('nastepne-spotkanie')):
+    optionsFor(c).map(([name,label,cost,delta,mood,kind],i)=>btn('private'+i,
       '<small>'+(cost?cashLabel(cost):'Bez kosztów')+'</small><strong>'+name+'</strong><span>'+label+'<br>'+(c.morale<100?'Morale +'+Math.min(100-c.morale,mood):'')+(delta&&points<100?' · Relacja +'+Math.min(100-points,delta):'')+(!l.since&&i&&c.morale===100?c.energy<100?'Energia +'+Math.min(3,100-c.energy):'Pełna energia':'')+'</span>',
-      'friendly stat '+(!l.since?(i?'familyPic':'coffeePic'):(i?'trip':'dateArt')),c.cash<cost||c.seed!=null||(!l.since&&i===1&&c.morale===100&&c.energy===100))).join(''))+
+      'friendly stat '+(kind==='family'?'familyPic':art36(privateArt36[name])),c.cash<cost||c.seed!=null||(!l.since&&i===1&&c.morale===100&&c.energy===100))).join(''))+
     guide('Jak dbać o relację?', 'Możesz spędzić czas z bliskimi raz między meczami. Po czterech spotkaniach bez wspólnego czasu tracisz 3 pkt co mecz. Przy zerze związek się kończy. Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się zaręczyć. Małżeństwo daje 2 pkt morale po występie, jeśli dbasz o relację.')+'</div>'
 }
 function healthPanel(){
   const h=c.health||{}
-  return '<section class="starGoal">'+panorama(5,absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' meczów')+row('Pauzy w karierze',c.missed||0)+
+  return '<section class="starGoal">'+panorama(absent(c)?'pauza':'zdrowie',absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' meczów')+row('Pauzy w karierze',c.missed||0)+
     Object.entries(h.bans||{}).filter(([,n])=>n>0).map(([scope,n])=>row(({league:'Liga',national:'Kadra'})[scope]||scope,'Pauza · '+n)).join('')+
     row('Mecze z zapasem energii',Math.min(25,c.well22?.healthy||0)+' / 25')+
     guide('Jak dłużej utrzymać szybkość?', 'Kończ mecze bez kontuzji z energią co najmniej 40%. Po 25 takich występach w sezonie wolniej tracisz umiejętności po trzydziestce. Aktywny fizjoterapeuta daje dodatkową ochronę. Przy powrocie po urazie relacja od 70 pkt daje 4 dodatkowe punkty morale.')+
@@ -6737,9 +6977,9 @@ function statement(r){
 function changes(r){
   if(!r.summary)return ''
   const {before:b,after:a,national}=r.summary
-  const lines=['Trener','Drużyna','Kibice','Partner','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[4,10,6,11,31][i]])
+  const lines=['Trener','Drużyna','Kibice','Partner','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[4,10,29,'partner',31][i]])
   if(national)lines.push(['Selekcjoner',b.trust,a.trust,21])
-  lines.push(['Energia',b.energy,a.energy,33],['Morale',b.morale,a.morale,28],['Forma',b.form,a.form,16])
+  lines.push(['Energia',b.energy,a.energy,33],['Morale',b.morale,a.morale,28],['Forma',b.form,a.form,13])
   return '<div class="movement">'+lines.filter(([,x,y])=>Number.isFinite(x)&&x!==y).map(([name,x,y,pic])=>{
     const d=y-x,unit=name==='Energia'?'%':''
     return panorama(pic,(d>0?'+':'')+d+unit,name,'delta '+(d<0?'negative':''),'<span>'+x+unit+' → '+y+unit+'</span>')
@@ -6782,9 +7022,9 @@ function outcome(){
     panorama(61,'Statystyki','Twój występ','minor')+
     '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
     scoring(r)+reportStyle30(r)+
-    (r.summary?panorama(10,'Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
-    (r.race?panorama(8,r.race.place+'. miejsce',r.race.g+' goli · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor'):'')+
-    (earned.length?panorama(9,'Nowe osiągnięcia',earned.length+' zdobytych','minor')+earned.map(achievement).join(''):'')+
+    (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
+    (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' goli · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor'):'')+
+    (earned.length?panorama('medale','Nowe osiągnięcia',earned.length+' zdobytych','minor')+earned.map(achievement).join(''):'')+
     (close.length?'<details><summary>Najbliższe medale</summary>'+close.map(achievement).join('')+'</details>':'')+
     (extras.length?'<details><summary>Pozostałe zdarzenia</summary>'+extras.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+
     '<div class="postAction">'+action+'</div>'
@@ -6807,7 +7047,7 @@ function traitsPanel(){
  if(!c.world)return ''
  const {lead,values}=character(c),active=styles30.find(x=>x.name===lead)
  const games=c.character20?.games?.length||0
- return '<section class="traits20">'+panorama(active?.art??16,lead,'Osobowość · ostatnie 10 występów')+
+ return '<section class="traits20">'+panorama(active?.art??'osobowosc',lead,'Osobowość · ostatnie 10 występów')+
  (active?effect30(active)+styleTrack30(active):'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
  '<p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
  '<p>Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.</p>'+
@@ -6840,21 +7080,21 @@ function trophyRoom28(){
 }
 function content(){
 
-  if(page==='retire')return panorama(85,'Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
+  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
-  if(page==='settings')return banner(60,'Kariery','Zapisy na tym urządzeniu')+(window.webkit?.messageHandlers?.impact?btn('haptic','Wibracje · '+(read('ot.noHaptics')?'wyłączone':'włączone')):'')+btn('sound','Dźwięki meczu · '+(read('ot.muted')?'wyłączone':'włączone'))+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Kariery','Zapisy na tym urządzeniu','major')+(window.webkit?.messageHandlers?.impact?btn('haptic','Wibracje · '+(read('ot.noHaptics')?'wyłączone':'włączone')):'')+btn('sound','Dźwięki meczu · '+(read('ot.muted')?'wyłączone':'włączone'))+[1,2,3].map(i=>{
     const p=read(key(i))
     return btn('slot'+i,i+' · '+(p?esc(p.name)+' · sezon '+p.season:'Nowa kariera'),i===slot&&!demo?'hi':'')
-  }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama(9,'Galeria karier','Archiwum','minor')+gallery()
+  }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama('galeria','Galeria karier','Archiwum','minor')+gallery()
   if(page==='new')return creator()
   if(page==='preview')return matchPreview()
   if(c.stage==='trial')return trainingRoom(true)
-  if(c.stage==='offer')return panorama(31,'Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
+  if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
   if(c.event)return decision(true)
   if(c.stage==='report')return outcome()
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major','<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa')+'</div>')+row('Ocena ogólna',badge(c))+row('Potencjał',potential35(c)+' / 100')+growthGuide35()+starPanel()+traitsPanel()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama(23,'Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama(18,'Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major','<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa')+'</div>')+row('Ocena ogólna',badge(c))+row('Potencjał',potential35(c)+' / 100')+growthGuide35()+starPanel()+traitsPanel()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Poziom '+lifestyle(c)+' / 29 · '+cashLabel(c.cash),'major')+shopPanel(c).replace(/<h2>.*?<\/h2>/,'')
   if(page==='club')return clubPage33()
   return trainingRoom(false)

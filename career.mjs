@@ -14,6 +14,7 @@ import {starRating,account,info,team,teamData,upcoming,advance,complete,startWor
 import {hash31} from './transfers31.mjs'
 import {train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
+import {art36} from './panorama.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
 export const costs={train:18,social:12,rest:22}
@@ -406,15 +407,15 @@ export function joinTeam(c,i){
 }
 const outings=[
  ['Posiłek z drużyną',1,6,4,'session shot6'],
- ['Analiza z trenerem',0,3,2,'relations shot0'],
- ['Spotkanie z fanami',2,5,3,'relations shot2'],
- ['Wspólna rozgrzewka',1,5,5,'session shot0'],
- ['Rozmowa o taktyce',0,4,1,'session shot3'],
- ['Autografy po treningu',2,4,5,'relations shot2'],
- ['Konkurs wolejów',1,7,2,'session shot2'],
- ['Praca z trenerem',0,3,3,'session shot4'],
- ['Trening otwarty',2,5,4,'session shot5'],
- ['Pojedynek na karne',1,5,4,'session shot1']
+ ['Analiza z trenerem',0,3,2,art36('analiza-z-trenerem')],
+ ['Spotkanie z fanami',2,5,3,art36('spotkanie-z-fanami')],
+ ['Wspólna rozgrzewka',1,5,5,art36('wspolna-rozgrzewka')],
+ ['Rozmowa o taktyce',0,4,1,art36('rozmowa-o-taktyce')],
+ ['Autografy po treningu',2,4,5,art36('autografy')],
+ ['Konkurs wolejów',1,7,2,art36('konkurs-wolejow')],
+ ['Praca z trenerem',0,3,3,art36('praca-z-trenerem')],
+ ['Trening otwarty',2,5,4,art36('trening-otwarty')],
+ ['Pojedynek na karne',1,5,4,art36('pojedynek-na-karne')]
 ]
 export function outing(c){
  return outings[(c.played+(c.missed||0)+(c.arrival||0))%outings.length]

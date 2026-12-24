@@ -68,11 +68,11 @@ const stat=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>'
 export function homePanel35(c){
   if(!c.world)return ''
   const h=c.home35
-  if(!h)return '<article class="card26 home35">'+panorama(75,'Klub z dzieciństwa','Komu kibicujesz od zawsze?','cast24')+'<div class="body26"><p>Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.</p>'+
+  if(!h)return '<article class="card26 home35">'+panorama('boisko-wiejskie','Klub z dzieciństwa','Komu kibicujesz od zawsze?','cast24')+'<div class="body26"><p>Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.</p>'+
     homes35(c).map((id,i)=>button('w35-home-'+i,'<strong>'+team(id)+'</strong><small>'+(leagues.find(l=>l[3].includes(id))?.[0]||'')+'</small>','pick35')).join('')+'</div></article>'
   const now=home35(c),lock=homeLock(c),[name,price]=work35(h.level),short=!lock&&c.cash<price
   const next=homePower35({home35:{...h,level:h.level+1}},h.id,0),power=c.world.power[h.id]
-  return '<article class="card26 home35">'+panorama(h.level>=7?34:75,now.name,'Klub z dzieciństwa','cast24')+'<div class="body26"><div class="stats26">'+
+  return '<article class="card26 home35">'+panorama(h.level>=7?'klub-po-remoncie':'boisko-wiejskie',now.name,'Klub z dzieciństwa','cast24')+'<div class="body26"><div class="stats26">'+
     stat('Liga',now.league)+stat('Miejsce',now.place||'—')+stat('Siła',power)+'</div>'+
     '<div class="ticks26 works35">'+Array.from({length:Math.max(8,h.level)},(_,i)=>'<i class="'+(i<h.level?'hit':'')+'"></i>').join('')+'</div>'+
     (now.playing?'<p>Grasz tam, gdzie wszystko się zaczęło.</p>':'')+
@@ -84,7 +84,7 @@ export function homePanel35(c){
 export function firmsPanel35(c){
   if(!c.world)return ''
   return firms35.map((firm,i)=>{
-    const f=c.firms35?.[firm.id],pic=[74,66,46][i]
+    const f=c.firms35?.[firm.id],pic=['restauracja','butik','szkolka'][i]
     if(!f){
       const lock=c.season<firm.season?'Od sezonu '+firm.season:c.cash<firm.price?'Brakuje '+cashLabel(firm.price-c.cash):''
       return '<article class="card26 firm35">'+panorama(pic,firm.name,cashLabel(firm.price),'cast24')+'<div class="body26"><p>'+firm.text+'. Zysk na start '+cashLabel(profit35(firm,0))+' na sezon, po rozbudowie '+cashLabel(profit35(firm,top35))+'.</p>'+

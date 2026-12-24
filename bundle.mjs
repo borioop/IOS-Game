@@ -1,5 +1,5 @@
 // Joins local modules with named imports into isolated scopes of one script.
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 export const read=name=>readFileSync(new URL(name,import.meta.url),'utf8')
 export const bundle=(names,change=(name,text)=>text)=>names.map(name=>{
   const keys=[]
@@ -14,7 +14,13 @@ export const bundle=(names,change=(name,text)=>text)=>names.map(name=>{
 // The page of the match and the page of the career, before images are resolved.
 export const matchPage=change=>read('index.html').replace('<script type="module" src="main.mjs"></script>',
   ()=>'<script type="module">const modules={};\n'+bundle(['health','weather','physics','attributes','keeper','squad','duel','plays33','chain','frame31','game','scenarios','clock31','commentary','match','fx','sounds','approved','match19','match20','match32','samples34','cues32','stadiumAudio','view','contact','strikeView','practice','main'],change)+'</script>')
+// One rule of style for every photo a36-NAME.webp.
+export const photoNames=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-([\w-]+)\.webp$/.exec(f)?.[1]??[]).sort()
+// A flat card cuts a photo at the top and bottom. Faces are high, these subjects are low.
+const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa','historia','czyste-konto','zareczyny','temat-34','temat-35','temat-55','temat-57','z-800','z-803','buty','sezon','opaska-kadry','powolanie','klucz-do-szafki','minuta-szczegolow','dziedzictwo','rekordy','styl-zycia','dzien-5','nastepne-spotkanie','prad','boisko','naprawa']
+const photos=()=>photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+'}').join('\n')
 export const careerPage=engine=>read('hub.template')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
+  .replace('/* ART36 */',photos)
   .replace('/* ENGINE */',()=>engine)
-  .replace('/* APP */',()=>bundle(['weather','health','character','shop','league','episodes','panorama','season26','ratings31','transfers31','growth35','money35','venues','world','savings23','legacy35','arcs21','memory21','promises22','records27','stories','life','contracts','career','hub']))
+  .replace('/* APP */',()=>bundle(['weather','health','character','episodes','panorama','shop','league','season26','ratings31','transfers31','growth35','money35','venues','world','savings23','legacy35','arcs21','memory21','promises22','records27','stories','life','contracts','career','hub']))

@@ -133,7 +133,7 @@ export function intro21(c,text){
 export function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))
  if(!items.length)return ''
- return '<section class="people21"><details><summary>'+panorama(10,'Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
+ return '<section class="people21"><details><summary>'+panorama('ludzie','Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
   const arc=sagas[i],done=x.path.length===4
   const track=Array.from({length:4},(_,j)=>'<i class="'+(j<x.path.length?'lit':'')+'"></i>').join('')
   const dial='<span class="dial24" style="--pct:'+x.trust+'%"><b>'+x.trust+'</b>WIĘŹ</span>'

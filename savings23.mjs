@@ -84,7 +84,7 @@ export function mature27(c){
 function fund27(c,s){
  const p=s.plan27||offer27(c,s)
  const remaining=p.due-c.played
- return '<article class="card26">'+panorama(31,s.plan27?'Kapitał w grze':'Zainwestuj rezerwę','Program sponsorski · '+p.rate+'%','cast24')+
+ return '<article class="card26">'+panorama('rezerwa',s.plan27?'Kapitał w grze':'Zainwestuj rezerwę','Program sponsorski · '+p.rate+'%','cast24')+
  '<div class="body26"><div class="stats26"><div><small>Kapitał</small><b>'+cashLabel(p.base)+'</b></div><div><small>Zysk</small><b>'+cashLabel(p.gain)+'</b></div><div><small>Występy</small><b>'+(10-remaining)+'/10</b></div></div>'+
  '<div class="ticks26" style="grid-template-columns:repeat(10,1fr)">'+Array.from({length:10},(_,i)=>'<i class="'+(i<10-remaining?'hit':'')+'"></i>').join('')+'</div>'+
  '<p>Po 10 występach zysk trafia do portfela. Kapitał zostaje w rezerwie. Limit to 20 pensji. Stawka przy starcie to 4% oraz po 1 pkt proc. za aktywnego sponsora i fundację.</p>'+

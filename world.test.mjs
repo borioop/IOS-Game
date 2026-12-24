@@ -32,7 +32,7 @@ test('overall uses all five permanent attributes and shop items have individual 
   assert.equal(c.ability[2],21);assert.equal(overall(c),17)
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17)
-  const art=shopPanel(c).match(/offerPic (?:illustration art[^"]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
+  const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
   assert.equal(art.length,55)
   assert.equal(new Set(art).size,art.length)
 })

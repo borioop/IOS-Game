@@ -87,7 +87,7 @@ export function legacy27(c){
  if(!years.length)return ''
  const max=Math.max(1,...years.map(y=>y.g+y.p))
  const card=(k,label)=>'<div><small>'+label+'</small><b>'+(best(k)?.[k]||0)+'</b><small>'+(best(k)?'Sezon '+best(k).season:'—')+'</small></div>'
- return '<article class="card26 legacy27">'+panorama(9,'Rekordy sezonowe','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
+ return '<article class="card26 legacy27">'+panorama('rekordy','Rekordy sezonowe','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
  '<div class="body26"><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　● Asysty</span><span>'+years.at(-1).season+'</span></div>'+
  '<details><summary>Bilans kariery</summary>'+years.slice().reverse().map(y=>'<div class="sum26"><span>Sezon '+y.season+' · '+y.n+' wyst.</span><b>'+y.g+' G　'+y.p+' A</b></div>').join('')+'<p>Pensje i premie · '+cashLabel(sum('wages')/100)+'<br>Za podpis · '+cashLabel(sum('fees')/100)+'</p></details></div></article>'
 }

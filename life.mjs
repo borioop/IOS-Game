@@ -3,6 +3,10 @@ export function careerMonth(c){
  const size=c.world?.divisions?.[division(c.world)]?.length||18
  return (2025+c.season)*12+6+Math.min(11,Math.floor((c.week||0)*12/(2*size-2)))
 }
+// Every way to spend time together has its own photo.
+export const privateArt36={'Spotkanie w kawiarni':'kawiarnia','Powrót do kawiarni':'rocznica','Wspólna podróż':'podroz','Kameralny ślub':'maly-slub',Wesele:'wesele',Zaręczyny:'zareczyny','Jeszcze nie teraz':'jeszcze-nie',
+  'Wspólne mieszkanie':'wspolny-dom','Wspólny weekend':'wspolny-weekend','Spacer nad rzeką':'spacer','Kolacja we dwoje':'kolacja','Wspólne gotowanie':'gotowanie','Wyjście do kina':'kino',
+  'Wieczór z planszówkami':'planszowki',Koncert:'koncert','Piknik w parku':'piknik','Wyjazd za miasto':'za-miasto'}
 export function optionsFor(c){
  const l=c.life||{},points=c.ties[3]||0
  if(!l.since)return [
