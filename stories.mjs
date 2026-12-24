@@ -9,6 +9,7 @@ import {mate38,medalsRoom38} from './room38.mjs'
 import {scenes38,talk38,tone38,claim38,pickVoice38,resolveVoice38,recallVoice38,medalsVoice38} from './voice38.mjs'
 import {medalsJoy39} from './joy39.mjs'
 import {medalsStage39} from './stage39.mjs'
+import {medalsWorld40} from './world40.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
 // Stable ids follow appendix A. Changes are certain, with limits applied before display.
 export const stories=[
@@ -248,6 +249,7 @@ export function badges(c){
   medalsVoice38(c,family)
   medalsJoy39(c,family)
   medalsStage39(c,family)
+  medalsWorld40(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   return list
 }

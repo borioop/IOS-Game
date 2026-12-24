@@ -7,6 +7,7 @@ import {roundVoice38} from './voice38.mjs'
 import {stake38} from './stakes38.mjs'
 import {roundJoy39} from './joy39.mjs'
 import {roundStage39} from './stage39.mjs'
+import {roundCoach40} from './world40.mjs'
 import {roundRoom38} from './room38.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
@@ -16,7 +17,7 @@ import {matchDay31,placeOf31} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
 import {cashLabel,shopRound,shopSetup} from './shop.mjs'
-import {starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
+import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
 import {hash31} from './transfers31.mjs'
 import {train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
@@ -306,6 +307,7 @@ export function settle(c,r){
     roundVoice38(c,r)
     roundJoy39(c,r,game)
     roundStage39(c,r,stake,before)
+    if(!game.national)roundCoach40(c,r,tools40,before)
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])

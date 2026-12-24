@@ -5,6 +5,7 @@ import {teamData,upcoming} from './world.mjs'
 import {countries} from './season26.mjs'
 import {matchDay31} from './weather.mjs'
 import {character} from './character.mjs'
+import {chains40,text40} from './world40.mjs'
 import {chains38,mates38,keys38,room38,names38,farewellRoom38} from './room38.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
 export const turn37=c=>c.played+(c.missed||0)
@@ -301,7 +302,9 @@ export const chains37={
   ['wakacje-jezioro','Ciało prosi o spokój, a agent o zdjęcia z egzotycznych wakacji.','Wynajmij dom nad jeziorem dla całej rodziny',{R:11,M:7,PLN:-90},'Pojedź na turniej charytatywny',{K:9,M:4}]],
   start:c=>[0,0,1,2][stage37(c)]},
  // The dressing room and the public image use the same rules.
- ...chains38
+ ...chains38,
+ // The player's own club inside the changing world.
+ ...chains40
 }
 const keys=Object.keys(chains37)
 export const scenes37=[]
@@ -317,7 +320,7 @@ export function scene37(id){
 }
 export function text37(c,text){
  const k=c.kin37
- return names38(c,text).replace('{partner}',k?.partner?.name||'Partnerka').replace('{dziecko}',k?.kid?.name||'Dziecko')
+ return text40(c,names38(c,text)).replace('{partner}',k?.partner?.name||'Partnerka').replace('{dziecko}',k?.kid?.name||'Dziecko')
 }
 export const act37=(id,i)=>scene37(id)?.acts?.[scene37(id).j+'.'+i]
 function open(c,key){

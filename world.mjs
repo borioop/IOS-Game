@@ -4,6 +4,7 @@ import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from 
 import {activeStyle30} from './character.mjs'
 import {review35} from './growth35.mjs'
 import {wage35,homePower35,yearEnd35} from './money35.mjs'
+import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
 import {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
 export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
@@ -428,7 +429,7 @@ export function athlete(c,id){
   const retired=Math.floor((index*13%20+c.season-1)/20)>Math.floor((id-1)/generation)
   return {retired,name:rosterName(c,id,base),
     age:retired?36:17+((index*13+c.season-1)%20),role:j<3?'Napastnik':j<6?'Pomocnik':j<10?'Obrońca':'Bramkarz',
-    level:clamp(c.world.power[base]+(index*7)%17-8),country:nations.indexOf(teams[base][3])}
+    level:clamp(c.world.power[base]+(index*7)%17-8+form40(id,retired?36:17+((index*13+c.season-1)%20)),5),country:nations.indexOf(teams[base][3])}
 }
 function score(c,t,id,g,h,r){
   const w=c.world
@@ -643,7 +644,7 @@ function renew35(c){
 function market(c,summer){
   const w=c.world
   if(w.loan||summer&&c.age>=40)return
-  const listed=c.ties[0]<30,forced=summer&&c.ties[0]<18&&(w.until??0)<=c.season+1
+  const listed=c.ties[0]<30,fold=summer&&w.fold40===w.me,forced=summer&&(fold||c.ties[0]<18&&(w.until??0)<=c.season+1)
   const scout=scouting31(c),{output,reach,ability}=scout
   const count=1+Number(rand(w)<.25+output/90)+Number(rand(w)<(output-25)/70)+Number(!!(w.request||listed||c.shop?.staff?.agent&&rand(w)<.5))
   const pool=bidders31(c,scout)
@@ -657,6 +658,14 @@ function market(c,summer){
     else if(picks.length>3)picks.pop()
     picks.push({id:home})
   }
+  // A coach who trusted the player and moved up asks for him.
+  const call=w.call40?.season===c.season&&w.call40.club!==w.me?w.call40:null
+  if(call){
+    const at=picks.findIndex(p=>p.id===call.club)
+    if(at>=0)picks.splice(at,1)
+    else if(picks.length>3)picks.pop()
+    picks.push({id:call.club})
+  }
   const wantsLoan=!summer&&(listed||c.ties[0]<45)
   if(wantsLoan){
     // A loan only makes sense where the player would actually play.
@@ -666,18 +675,18 @@ function market(c,summer){
   const offers=picks.map(({id},i)=>{
     const power=w.power[id],loan=wantsLoan&&i===0
     const interest=reputation(c)
-    const role=loan||id===home?0:role31(power,ability,output)
+    const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output)-Number(called))
     const deal={interest,power,star:starRating(c),age:c.age}
     const rate=wage35(deal)*roles31[role].pay
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
-    return {id,years:1+Math.floor(rand(w)*3),reaction:country(id)===country(w.me)?-15:-5,
+    return {id,years:1+Math.floor(rand(w)*3),reaction:fold?0:country(id)===country(w.me)?-15:-5,
       salary:Math.max(2,Math.round(Math.max(rate,raise))),
       bonus:Math.max(1,Math.round(wage35({...deal,share:1/120}))),
       fee:c.shop?.staff.agent?Math.ceil(value(c)/80):0,loan,role,bench:role>1,
-      why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':reason31(scout,{id},role)}
+      why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
   })
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
-  w.market={summer,listed,forced,scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
+  w.market={summer,listed,forced,...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
 export function requestMove(c){
   const w=c.world
@@ -905,8 +914,20 @@ function finish(c){
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
   c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
+  trim40(c,tools40)
+  // Rare, and never at the top: the player's own club goes under.
+  if(leagues[d][2]>1&&!w.loan&&!c.folded40&&c.season>=4&&c.age<38&&c.home35?.id!==w.me&&rand(w)<.03){
+    c.folded40=c.season;w.fold40=w.me
+    c.log.unshift('Upadłość klubu · '+team(w.me))
+  }
   market(c,true)
 }
+function person40(c,base){
+  const [given,family]=localNames[country(base)]||[first,last]
+  return given[Math.floor(rand(c.world)*given.length)]+' '+family[Math.floor(rand(c.world)*family.length)]
+}
+// What the module of world stories needs from this one.
+export const tools40={rand,athlete,country,team,person:person40,table:order,first:t=>order(t)[0],nations:nationalIds}
 export function simulateAbsence(c){
   const f=upcoming(c),t=f.t,first=t.games.length
   complete(c)
@@ -955,14 +976,21 @@ export function advance(c){
     if(!o&&(w.until??0)<=c.season+1){w.until=c.season+2;renew35(c)}
     delete w.loan
     w.divisions=w.next
-    for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=homePower35(c,id,season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w)))
-    for(let id=leagueIds.length;id<teams.length;id++)w.power[id]=nation31(id,w.power[id],rand(w))
-    for(const roster of w.rosters)roster.forEach((id,j)=>{if(athlete(c,id).age===36)roster[j]+=generation})
-    const ids=shuffle(w,leagueIds)
-    for(let i=0;i<80;i+=2){
-      const a=w.rosters[ids[i]],b=w.rosters[ids[i+1]],j=Math.floor(rand(w)*11)
-      ;[a[j],b[j]]=[b[j],a[j]]
-    }
+    const saga=sagas40(c,tools40)
+    if(!o)verdict40(c,tools40,false)
+    if(w.call40&&w.call40.season<=c.season)delete w.call40
+    for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=homePower35(c,id,season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w),push40(w,id)))
+    for(let id=leagueIds.length;id<teams.length;id++)w.power[id]=nation31(id,w.power[id],rand(w),push40(w,id))
+    const gone=new Map()
+    w.rosters.forEach((roster,club)=>{if(roster&&club<teams.length)roster.forEach((id,j)=>{
+      const p=athlete(c,id)
+      if(p.age!==36)return
+      if(club<leagueIds.length)gone.set(id,{name:p.name,club})
+      roster[j]+=generation
+    })})
+    legends40(c,gone)
+    window40(c,tools40)
+    saga.show=1
     c.age++;c.season++
     if(c.age>30){
       const care=Number(!!c.shop?.staff?.physio)+Number((c.well22?.healthy||0)>=25)
@@ -970,6 +998,10 @@ export function advance(c){
     }
     if(c.well22)c.well22.healthy=0
     season(c)
-  }else if(winter){sync(c);seek(c)}
+  }else if(winter){
+    if(!o)verdict40(c,tools40,true)
+    sync(c);seek(c)
+  }
+  coach40(c,tools40)
   return true
 }

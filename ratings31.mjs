@@ -62,12 +62,12 @@ export function settle31(id,country,tier,value){
   return Math.round(bound(value,low-4,high+2))
 }
 // One summer. Form moves a little, the anchor keeps giants big and minnows small.
-export function season31(id,power,country,tier,roll){
-  const next=power+.3*(anchor31(id,tier)-power)+(roll-.5)*5
+export function season31(id,power,country,tier,roll,push=0){
+  const next=power+.3*(anchor31(id,tier)+push-power)+(roll-.5)*5
   return bound(settle31(id,country,tier,Math.round(next)),20,97)
 }
-export function nation31(id,power,roll){
-  return bound(Math.round(power+.35*(base31[id]-power)+(roll-.5)*3),20,97)
+export function nation31(id,power,roll,push=0){
+  return bound(Math.round(power+.35*(base31[id]+push-power)+(roll-.5)*3),20,97)
 }
 // Expected goals of a side against an opponent. Venue: 1 home, 0 neutral, -1 away.
 export function goals31(own,rival,venue=0){

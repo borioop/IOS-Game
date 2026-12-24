@@ -215,7 +215,7 @@ test('twenty seasons: scenes at every age, none repeated, no deadlock',()=>{
   assert.ok(k.album.length<=160)
  }
  const missing=scenes37.map(s=>s[0]).filter(id=>!all.has(id)).map(id=>scene37(id).key+scene37(id).j)
- assert.deepEqual(missing.filter(x=>!/^(przeprowadzka|tesknota|swieta|wakacje|wkupne1|dawny|zegarek|szalik|drzwi|studio|ramka)/.test(x)),[])
+ assert.deepEqual(missing.filter(x=>!/^(przeprowadzka|tesknota|swieta|wakacje|wkupne1|dawny|zegarek|szalik|drzwi|studio|ramka|inwestor40|kryzys40|pokolenie40|trener40|telefon40)/.test(x)),[])
 })
 test('the farewell shows who stayed and what comes next',()=>{
  const c=player({age:38,life:{since:1,married:true}}),k=kin37(c)
