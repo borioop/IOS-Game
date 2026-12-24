@@ -119,6 +119,13 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 - Numer wersji (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) jest w projekcie Xcode. Każde wysłanie do TestFlight potrzebuje wyższego numeru kompilacji.
 - Przegląd: `node release45-smoke.cjs [folder]` udaje iPhone'a 17, 13 mini i SE. Uruchomienie na Macu: `ios/README.md`.
 
+## Wersja 46 · dobrowolna reklama
+
+- `ads46.mjs` to jedyne miejsce, które zna reklamy. `offer46(c)` mówi, ile można podwoić, `double46(c, ziarno)` płaci dokładnie raz. Nowe źródło dochodu z meczu dopisuj do `c.rewardBase` tylko wtedy, gdy ma się podwajać.
+- Strona rozmawia z aplikacją przez `webkit.messageHandlers.reward` i dostaje jedno słowo: `earned`, `closed` albo `none`. Bez tego mostu ofert nie widać.
+- `ios/Rewards.swift` kompiluje się także bez pakietu Google Mobile Ads, wtedy nie wystawia mostu. Numery reklam są testowe: `ADMOB_APP` i `ADMOB_REWARD` w projekcie.
+- Kariera z reklamami: `career35({...players35.good, watch:true}, 10)`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

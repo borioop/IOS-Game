@@ -3751,4 +3751,22 @@ weterynarka|vet
 nauczycielka|teacher
 fotografka|photographer
 pilotka|pilot
+Odbierz|Collect
+Podwój|Double it
+Bez reklamy|No advert
+Za reklamę|For an advert
+Reklama jest teraz niedostępna. Twoja wypłata jest już na koncie.|No advert is available right now. Your wages are already in your account.
+Podwajasz pensję i premie za gole, asysty i wygraną. Pozostałe wpływy się nie zmieniają.|You double your wages and the bonuses for goals, assists and the win. The rest of the income stays the same.
+Darmowy izotonik|Free isotonic drink
+Do torby • raz dziennie, za obejrzenie reklamy|For your bag • once a day, for watching an advert
+Wróć jutro|Back tomorrow
+Reklama niedostępna|No advert available
+Obejrzyj reklamę|Watch the advert
+Reklama|Advert
+Szukam reklamy…|Looking for an advert…
+Podwojona wypłata|Doubled wages
+Podwojone wypłaty|Doubled wages
+Izotonik do torby • za reklamę|Isotonic drink for the bag • for an advert
+Zgody reklamowe|Advert consent
+Anuluj|Cancel
 `

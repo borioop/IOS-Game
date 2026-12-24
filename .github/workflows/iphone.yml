@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # A cold simulator needs minutes to start, so it starts while Xcode builds.
+      - name: Start the simulator
+        run: xcrun simctl boot 'iPhone 17'
       - name: Build
         run: |
           xcodebuild -version
@@ -28,15 +31,22 @@ jobs:
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Play
         run: |
-          xcrun simctl boot 'iPhone 17' && xcrun simctl bootstatus 'iPhone 17'
+          xcrun simctl bootstatus 'iPhone 17' | tail -2
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Szatnia.app
           export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check.js)"
           for run in 1 2; do
             xcrun simctl launch --console-pty booted pl.borioop.Szatnia > run$run.txt 2>&1 &
-            for i in $(seq 90); do grep -q GAME_CHECK run$run.txt && break; sleep 1; done
+            for i in $(seq 240); do grep -q GAME_CHECK run$run.txt && break; sleep 1; done
             xcrun simctl io booted screenshot run$run.png
             ps -axo rss,comm | grep -E 'WebContent|WebKit.GPU|Szatnia.app' | sort -rn | head -5
-            grep GAME_CHECK run$run.txt || { cat run$run.txt; exit 1; }
+            grep GAME_CHECK run$run.txt || {
+              cat run$run.txt
+              xcrun simctl spawn booted log show --last 5m --style compact --predicate 'process == "Szatnia"' | tail -60 | cut -c1-300
+              # The screen as text: the log is easier to reach than the artifact.
+              sips -Z 420 -s format jpeg -s formatOptions 45 run$run.png --out small.jpg > /dev/null
+              echo SCREEN; base64 -i small.jpg; echo SCREEN END
+              exit 1
+            }
             xcrun simctl terminate booted pl.borioop.Szatnia; sleep 2
           done
           ! grep 'GAME_CHECK failed' run*.txt

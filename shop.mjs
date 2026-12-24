@@ -226,11 +226,16 @@ export function picture(id,name){
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id]||'staff shot7'
 }
 const shelves={Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
-export function shopPanel(c){
+export function giftDrink46(c){
+  c.shop??=blank()
+  c.shop.stock=(c.shop.stock||0)+1
+  c.log.unshift('Izotonik do torby • za reklamę')
+}
+export function shopPanel(c,gift=''){
   return '<h2>Szatnia • '+cashLabel(c.cash)+'</h2>'+catalog(c).map(({title,help,rows},i)=>
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
-    '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
+    '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+(title==='Napoje'?gift:'')+
     rows.map(({id,name,detail,price,action,lock})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+

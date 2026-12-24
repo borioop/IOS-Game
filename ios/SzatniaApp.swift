@@ -44,6 +44,9 @@ private struct GameView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.userContentController.add(context.coordinator, name: "impact")
         config.userContentController.add(context.coordinator, name: "match")
+        if Rewards.available {
+            config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "reward")
+        }
         config.setURLSchemeHandler(GameFiles(), forURLScheme: GameFiles.scheme)
         config.websiteDataStore = .default()
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -106,8 +109,10 @@ private final class GameFiles: NSObject, WKURLSchemeHandler {
 }
 
 @MainActor
-private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler,
+                              WKScriptMessageHandlerWithReply {
     private let stage: Stage
+    private let rewards = Rewards()
     private var lastImpact = ContinuousClock.now
     // Kept ready, so the phone answers together with the ball.
     private let rigid = UIImpactFeedbackGenerator(style: .rigid)
@@ -131,6 +136,14 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         default:
             break
         }
+    }
+
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        guard message.name == "reward", message.frameInfo.isMainFrame, isGame(message.webView?.url),
+              let order = message.body as? String else { return replyHandler(nil, "Nieznane polecenie") }
+        rewards.handle(order, from: message.webView?.window?.rootViewController) { replyHandler($0, nil) }
     }
 
     private func impact(_ kind: String) {

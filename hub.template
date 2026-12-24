@@ -869,6 +869,11 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
 body:before{content:'';position:fixed;z-index:22;top:0;left:50%;transform:translateX(-50%);width:var(--stage);height:env(safe-area-inset-top);background:#060f2b;pointer-events:none}
 body:has(#arena:not([hidden])):before{display:none}
+/* v46: the choice after the match. Both buttons have the same size and weight. */
+.pay46{margin:12px 0 4px;padding:0}.pay46{container-type:inline-size}.pay46>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay46 button{margin:0;min-height:104px;padding:12px 8px;display:grid;align-content:center;gap:2px;border-radius:14px;border:1px solid #37598a;background:#0f2a52;font-size:18px}
+.pay46 b{font:clamp(22px,6.8cqw,30px)/1.1 B;color:var(--lime);white-space:nowrap}.pay46 small{font-size:13px;color:#bcd6f5}
+.pay46 button:disabled{opacity:.55}.pay46 p{margin:8px 2px 0;font-size:14px;color:#bcd6f5}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=/* ENGINE */
