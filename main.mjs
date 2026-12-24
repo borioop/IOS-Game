@@ -4,7 +4,8 @@ import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
 import {create, press, act, update, next, intent, offsideLine31} from './game.mjs'
-import {render,captureFrame,duelScale,weatherSound} from './view.mjs'
+import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
+import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
 import {arrow,closeup,strikeFlash} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
@@ -174,7 +175,7 @@ function record(s){
       report.minutes=Math.max(1,s.minute-(career.entry||0))
     }
     if(event.foul||event.injury){
-      report.incident={minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
+      report.incident={cue:event.injury&&!event.foul?'injury':event.red||event.yellow?'card':'foul',minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
     }
   }
 }
@@ -312,7 +313,12 @@ function revealLine(){
   minute.textContent=label31(l)
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
-  if(!practicing)weatherSound(feed.liveWeather||feed.moment?.weather||state?.weather,l.score,scored31(l)?'commentary':'sync')
+  if(!practicing){
+    const env=feed.liveWeather||feed.moment?.weather||state?.weather
+    weatherSound(env,l.score,scored31(l)?'commentary':'sync',{minute:l.minute})
+    if(l.cue)matchSound(l.cue,env)
+    if(l.text.startsWith('Koniec meczu'))matchSound('end',env)
+  }
   const goal=scored31(l)
   if(goal&&!marks31.some(m=>m.minute===l.minute&&(m.added||0)===(l.added||0)&&m.tone===l.tone&&m.score.join()===l.score.join()))marks31.push(l)
   feed.tick=tickOf31(l)
@@ -396,6 +402,7 @@ function halfTime(s){
   showFeed([{minute:45,added:clock.first,tone:'half',score:s.halfScore||state?.score||s.score,text:'Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'}],()=>{
     panel.remove()
     report.half=true
+    whistle32='second'
     begin(s)
   },{label:'Druga połowa →',auto:false,clock})
   backdrop(true)
@@ -420,6 +427,18 @@ $('#pace').onclick=()=>{
   feed.auto=false
   $('#pace').textContent='Intensywność · '+paceLabels[report.workRate]
   persist(feed.moment,'ready')
+}
+// The first whistle waits for the sound to be unlocked, but not longer than
+// the commentary before the first action.
+let whistle32=null
+const ears32={}
+function listen32(){
+  const env=feed?.liveWeather||feed?.moment?.weather||state?.weather
+  if(whistle32&&(matchSound(whistle32,env)||!feed))whistle32=null
+  weatherSound(env,feed||practicing?null:state?.score,'sync',
+    {penalty:!feed&&!practicing&&state?.restart==='penalty'&&state.phase==='aim',...(!feed&&state?{minute:state.minute}:{})})
+  if(feed||!state)return
+  for(const {kind,...info} of watch32(state,ears32))matchSound(kind,env,info)
 }
 function begin(s){
   if(career){
@@ -470,6 +489,7 @@ function begin(s){
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }
+  if(career&&!practicing&&!career.entry&&s.index===0&&!report.half)whistle32='kickoff'
   if(s.feed?.length)showFeed(s.feed,()=>start(s),{moment:s,quick:s.minute===state?.minute&&(s.added||0)===(state?.added||0)})
   else start(s)
 }
@@ -694,7 +714,7 @@ function frame(now){
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
   stepFeed(dt)
-  weatherSound(feed?.liveWeather||feed?.moment?.weather||state?.weather,feed||practicing?null:state?.score,'sync')
+  listen32()
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)
@@ -754,7 +774,7 @@ function frame(now){
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.1:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
-        document.body.classList.add('replaying');replayed=true;replayAt=now
+        document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
       }else if(after>=wait)advance()
     }
     drawField()

@@ -1,12 +1,22 @@
 import {hits19,beds19} from './match19.mjs'
-export function impactKey(e){
+import {hits32,clips32,loops32,LOOP_PAD} from './match32.mjs'
+import {beds32,spots32,chants32,crowd32} from './cues32.mjs'
+// The same event sounds different on wet turf, on snow and by kind of save.
+export function impactKey(e,weather){
+ const sky=weather?.sky,snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
  if(e.kind==='steal')return 'tackle'
+ if(e.kind==='tackle')return 'slide'
+ if(e.kind==='glove')return {tip:'tip',fingertip:'tip',punch:'punch',foot:'footSave'}[e.save]||'glove'
+ if(e.kind==='net')return e.z<.35?'netLow':sky==='rain'||sky==='storm'?'netWet':'net'
+ if(e.kind==='ground')return snow?'groundSnow':!wet?'ground':sky!=='wet'&&e.power>.5?'puddle':'groundWet'
  if(e.kind!=='kick')return e.kind
  if(e.pass)return e.power>=.62?'longPass':'soft'
  if(e.volley)return 'volley'
- return ['header','dribble'].includes(e.contactKind)?e.contactKind:'kick'
+ return ['header','dribble'].includes(e.contactKind)?e.contactKind:snow?'kickSnow':wet?'kickWet':'kick'
 }
-export const impacts=hits19
+// The approved v19 contacts stay in the rotation, next to the new takes.
+export const impacts={...hits19}
+for(const key of Object.keys(hits32))impacts[key]=[...(hits19[key]||[]),...hits32[key]]
 import {newSounds} from './match20.mjs'
 export const recordings=newSounds
 export function mixProfile(game,env){
@@ -18,11 +28,20 @@ export function mixProfile(game,env){
 // Attack offsets in the supplied 24 kHz mono takes. Background crowd precedes each reaction.
 const attacks={roar:4.51,away:3.18,miss:2.60}
 let current,loops={},next=0,last=-1,goals,voices={},cache=new Map()
-export function stadiumMix(a,out,env,score,game,cue){
+// v32: compressed recordings are decoded on demand and wait here until ready.
+let decoded=new Map(),waiting={},turns={},spot=0,scene={},struck=-9
+export function stadiumMix(a,out,env,score,game,cue,info){
  if(!game||game.venue==='training'||game.exercise!=null)return false
- if(current!==a){current=a;loops={};next=0;last=-1;goals=score?.slice()||[0,0];voices={};cache.clear()}
+ if(current!==a){
+   current=a;loops={};next=0;last=-1;goals=score?.slice()||[0,0];voices={};cache.clear()
+   decoded=new Map();waiting={};turns={};spot=a.currentTime+9;scene={};struck=-9
+ }
+ // Without a decoder the v31 mix plays unchanged.
+ const modern=!!a.decodeAudioData
  const {tier,level,weather}=mixProfile(game,env),t=a.currentTime
+ if(info)Object.assign(scene,{minute:info.minute??scene.minute,penalty:info.penalty??scene.penalty})
  function fade(name){
+  delete waiting[name]
   const voice=voices[name]
   if(!voice)return
   voice.gain.setTargetAtTime(0,t,.08)
@@ -62,13 +81,67 @@ export function stadiumMix(a,out,env,score,game,cue){
    src.start(0,loop?Math.random()*buf.duration:offset)
    return amp.gain
  }
+ function decode(key,take){
+   const id=key+take,store=decoded
+   if(!store.has(id)){
+     store.set(id,null)
+     const raw=atob((clips32[key]||loops32[key].map(l=>l.mp3))[take]),bytes=new Uint8Array(raw.length)
+     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+     a.decodeAudioData(bytes.buffer,buf=>store.set(id,buf),()=>{})?.catch?.(()=>{})
+   }
+   return store.get(id)
+ }
+ // One take of a clip. If it is still being decoded, the next frames try again.
+ function say(key,volume,bus='reaction',at=t){
+   if(!clips32[key]){
+     if(recordings[key])play(key,volume,false,bus)
+     return
+   }
+   const take=(turns[key]||0)%clips32[key].length,buf=decode(key,take)
+   fade(bus)
+   if(!buf){waiting[bus]={key,volume,at,until:Math.max(at,t)+.9};return}
+   turns[key]=take+1
+   const src=a.createBufferSource(),amp=a.createGain(),voice={src,gain:amp.gain}
+   src.buffer=buf;amp.gain.value=volume
+   voices[bus]=voice
+   src.onended=()=>{
+     if(voices[bus]===voice)delete voices[bus]
+     // Long songs return only minutes later: do not keep them in memory.
+     if(buf.duration>7)decoded.delete(key+take)
+   }
+   src.connect(amp);amp.connect(out);src.start(Math.max(t,at))
+ }
+ function ambient(key){
+   const buf=decode(key,0)
+   if(!buf)return
+   const src=a.createBufferSource(),amp=a.createGain(),{seconds}=loops32[key][0]
+   src.buffer=buf;src.loop=true;src.loopStart=LOOP_PAD/2;src.loopEnd=LOOP_PAD/2+seconds
+   amp.gain.value=0
+   src.connect(amp);amp.connect(out);src.start(0,LOOP_PAD/2+Math.random()*seconds)
+   return amp.gain
+ }
  const bed='crowd'+tier
- if(!loops[bed]){loops[bed]=play(bed,0,true);next=t+1.3;for(const key of Object.keys(attacks))prepare(key)}
- const targets={[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
+ if(!loops[bed]){
+   loops[bed]=play(bed,0,true);next=t+1.3
+   for(const key of Object.keys(attacks))prepare(key)
+   // The reactions that must answer at once are ready before the first shot.
+   if(modern)for(const cue of ['roar','away','miss','woodwork','saved'])for(const host of [true,false]){
+     const key=crowd32(cue,{tier,host})?.key
+     if(clips32[key])decode(key,0)
+   }
+ }
+ const hold=modern&&scene.penalty
+ const targets=modern?{[bed]:level*(hold?.3:1),...beds32(env,tier),hush:hold&&tier?.09+level*.3:0,heartbeat:hold?.2:0}:{[bed]:level,wind:Math.max(0,Math.abs(env.wind)-2)*.021,rain:env.sky==='storm'?.28:weather==='rain'?.16:env.sky==='wet'?.033:0,winter:weather==='winter'?.15:0}
+ // Weather that has passed and a penalty that was taken fall silent.
+ for(const k in loops)targets[k]??=0
  for(const [k,v] of Object.entries(targets)){
-   if(v&&!loops[k])loops[k]=play(k,0,true)
+   if(v&&!loops[k])loops[k]=loops32[k]&&modern?ambient(k):play(k,0,true)
    const gain=loops[k]
    if(gain&&gain.target!==v){gain.target=v;gain.setTargetAtTime(v,t,.5)}
+ }
+ for(const [bus,w] of Object.entries(waiting)){
+   if(t>w.until)delete waiting[bus]
+   else if(decoded.get(w.key+(turns[w.key]||0)%clips32[w.key].length))say(w.key,w.volume,bus,w.at)
  }
  // Only a goal event may trigger a roar. Score snapshots also occur on
  // restore, replay and between highlights and may be older than the feed.
@@ -80,6 +153,27 @@ export function stadiumMix(a,out,env,score,game,cue){
    else if(event)cue=null
  }
  if(cue==='sync'||event&&(!score||!cue))cue=null
+ const lead=(goals[0]-goals[1])*(game.atHome?1:-1)
+ if(modern&&cue&&cue!=='half'){
+   // The groan after the frame already covers the miss that follows it.
+   if(cue==='miss'&&t-struck<3)return true
+   if(cue==='woodwork')struck=t
+   const answer=crowd32(cue,{...scene,...info,tier,lead,host:(!info?.enemy)===!!game.atHome})
+   if(cue==='saved'){fade('chant');fade('reaction');next=Math.max(next,t+4)}
+   if(!answer)return true
+   const base=.16+level,gain=loops[bed],bus=answer.bus||'reaction',at=t+(answer.delay||0)
+   if(bus==='reaction'){fade('build');fade('chant')}
+   gain.cancelScheduledValues(t)
+   gain.setTargetAtTime(level*answer.bed,at,.075)
+   gain.setTargetAtTime(level,at+(cue==='away'?4:2),.65)
+   gain.target=level
+   if(answer.key)say(answer.key,base*answer.gain,bus,at)
+   if(cue==='end'&&lead&&game.final32&&(lead>0)===!!game.atHome){
+     say('confetti',.3,'spot',at+1);say('fireworks',.3,'show',at+2.2)
+   }
+   next=Math.max(next,at+(cue==='end'?10:bus==='build'?4:6))
+   return true
+ }
  if(cue==='saved'){
    fade('chant');fade('reaction')
    next=t+4
@@ -100,9 +194,21 @@ export function stadiumMix(a,out,env,score,game,cue){
    next=t+(cue==='half'?2:cue==='miss'?4:6)
  }
  if(t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
+   if(modern){
+     const songs=chants32(tier,lead,env.hour).filter(k=>k!==last)
+     last=songs[Math.floor(Math.random()*songs.length)]
+     say(last,Math.max(.16,level*1.25),'chant')
+     next=t+(tier?15:21)+Math.random()*9-tier
+     return true
+   }
    last=last<0?Math.floor(Math.random()*4):(last+1+Math.floor(Math.random()*3))%4
    play('chant'+last,Math.max(.18,level*1.35),false,'chant')
    next=t+14+Math.random()*7-tier
+ }
+ if(modern&&t>=spot&&!voices.spot){
+   const near=spots32(env,tier),storm=env.sky==='storm'
+   spot=t+(storm?13:26)+Math.random()*(storm?18:34)
+   if(near.length)say(near[Math.floor(Math.random()*near.length)],storm?.42:.1,'spot')
  }
  return true
 }

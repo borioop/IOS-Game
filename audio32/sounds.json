@@ -1,28 +1,6 @@
 {
  "flow": "ei8tVWgh1hfaH3ZK4Tuz",
  "model": "eleven_text_to_sound_v3",
- "first": [
-  "post",
-  "bar",
-  "net",
-  "roofNet",
-  "sideNet",
-  "ground",
-  "groundWet",
-  "whistleStart",
-  "whistleEnd",
-  "woodwork",
-  "save",
-  "boo",
-  "tension",
-  "roarSmall",
-  "chantOle",
-  "chantDrum",
-  "chantClap",
-  "rainLight",
-  "storm",
-  "thunder"
- ],
  "sounds": {
   "post": {
    "seconds": 2,
@@ -31,7 +9,7 @@
    "longest": 1.6,
    "keep": 3,
    "label": "Słupek",
-   "trigger": "post",
+   "trigger": "piłka trafia w słupek",
    "prompt": "Large hollow aluminium pipe struck once, hard. Clear resonant metallic bong that keeps ringing for a full second, warm low-mid tone with light bell-like overtones, smooth natural decay, outdoors, single hit",
    "influence": 0.7
   },
@@ -42,7 +20,7 @@
    "longest": 1.6,
    "keep": 3,
    "label": "Poprzeczka",
-   "trigger": "bar",
+   "trigger": "piłka trafia w poprzeczkę",
    "prompt": "Long horizontal aluminium tube hit once, loud ringing metal clang with a slight wobble, sustained shimmering resonance decaying over one and a half seconds, metal frame rattles faintly, outdoors, single hit",
    "influence": 0.7
   },
@@ -53,7 +31,7 @@
    "longest": 1.1,
    "keep": 3,
    "label": "Gol w tylną siatkę",
-   "trigger": "net",
+   "trigger": "gol",
    "prompt": "A powerful soccer ball hitting the back of a large professional football goal net. Explosive soft nylon snap followed by a deep stretching swoosh and rapid fluttering of loose net cords as they recoil. Highly satisfying authentic football goal sound, close microphone behind the goal. No crowd, no voices, no metallic impact.",
    "influence": 0.5
   },
@@ -64,18 +42,18 @@
    "longest": 1.0,
    "keep": 2,
    "label": "Gol w górną siatkę",
-   "trigger": "roofNet",
+   "trigger": "gol pod poprzeczkę",
    "prompt": "A powerful rising soccer shot hitting the tightly suspended roof of a professional football goal net in the top corner. Sharp fast nylon tension snap followed by a short crisp whipping flutter as the net springs back. Dynamic and extremely satisfying, authentic close recording behind a football goal. No metal impact, no crowd.",
    "influence": 0.5
   },
   "netLow": {
    "seconds": 1.5,
-   "takes": 2,
+   "takes": 4,
    "type": "hit",
    "longest": 1.1,
    "keep": 2,
    "label": "Gol po ziemi",
-   "trigger": "net przy z<0.3",
+   "trigger": "gol po ziemi",
    "prompt": "A low driven soccer ball sliding across natural grass and entering the loose bottom section of a professional football goal net. Deep soft cushioned net impact, gentle nylon dragging and short rolling rustle as the ball settles. Realistic intimate pitch-side recording. No crowd, no voices.",
    "influence": 0.5
   },
@@ -86,7 +64,7 @@
    "longest": 0.8,
    "keep": 2,
    "label": "Boczna siatka",
-   "trigger": "sideNet",
+   "trigger": "piłka w bocznej siatce",
    "prompt": "A fast soccer ball brushing and striking the outside side netting of a football goal. A short diagonal nylon scratching swoosh followed by a soft flutter of the mesh. Authentic outdoor football recording, isolated and clean. No goalpost impact, no crowd, no voices.",
    "influence": 0.5
   },
@@ -97,31 +75,31 @@
    "longest": 0.45,
    "keep": 3,
    "label": "Odbicie · sucha murawa",
-   "trigger": "ground",
+   "trigger": "odbicie na suchej murawie",
    "prompt": "A single realistic bounce of an inflated professional soccer ball on a firm dry natural grass football pitch. Warm hollow low thump with a tiny organic grass texture. Short clean outdoor recording, no background ambience, no metallic resonance.",
    "influence": 0.5
   },
   "groundWet": {
-   "seconds": 1.0,
-   "takes": 2,
+   "seconds": 1,
+   "takes": 3,
    "type": "hit",
    "longest": 0.6,
    "keep": 3,
    "label": "Odbicie · mokra murawa",
-   "trigger": "ground przy rain, wet",
-   "prompt": "A professional soccer ball bouncing once on wet natural football grass after heavy rainfall. A muted low football thump combined with a short delicate spray of water droplets and wet grass splash. Realistic close microphone, isolated impact. No continuous rain, no crowd.",
-   "influence": 0.5
+   "trigger": "odbicie na mokrej murawie",
+   "prompt": "Short wet slap of a ball bouncing once on soaked grass, audible squelch and a light spray of water droplets, close microphone, outdoors, single hit, no rain, no voices",
+   "influence": 0.6
   },
   "puddle": {
-   "seconds": 1.0,
-   "takes": 2,
+   "seconds": 1.2,
+   "takes": 3,
    "type": "hit",
-   "longest": 0.8,
+   "longest": 0.9,
    "keep": 3,
    "label": "Odbicie · kałuża",
-   "trigger": "mocne ground przy storm, rain",
-   "prompt": "A fast soccer ball hitting a shallow puddle on a soaked football pitch. A heavy dampened ball impact with a short energetic outward splash and scattered water droplets. Realistic outdoor sports recording. Single isolated event, no background rain.",
-   "influence": 0.5
+   "trigger": "mocne odbicie w deszczu i ulewie",
+   "prompt": "Loud wet splash as a heavy ball smacks into a shallow puddle, water bursts outward and droplets patter down for half a second, close microphone, outdoors, single splash, no rain, no voices",
+   "influence": 0.6
   },
   "groundSnow": {
    "seconds": 1.0,
@@ -130,7 +108,7 @@
    "longest": 0.5,
    "keep": 3,
    "label": "Odbicie · śnieg",
-   "trigger": "ground przy snow",
+   "trigger": "odbicie na śniegu",
    "prompt": "A soccer ball bouncing once on a thin layer of fresh snow covering a natural football pitch. Soft heavily dampened impact with a subtle crunchy powdery snow texture. Cold outdoor acoustic character. Clean close recording, no wind, no crowd.",
    "influence": 0.5
   },
@@ -141,7 +119,7 @@
    "longest": 0.55,
    "keep": 2,
    "label": "Złapanie piłki",
-   "trigger": "catch",
+   "trigger": "bramkarz łapie piłkę",
    "prompt": "A professional soccer goalkeeper catching a fast incoming football firmly with both padded latex gloves against his chest. A soft deep muffled thump followed by a very subtle fabric rustle and glove compression. Authentic close-up sports recording, natural and dry, single isolated impact. No metallic sound, no echo, no crowd.",
    "influence": 0.5
   },
@@ -152,7 +130,7 @@
    "longest": 0.45,
    "keep": 3,
    "label": "Potężny strzał",
-   "trigger": "kick",
+   "trigger": "strzał",
    "prompt": "A professional football player striking a fully inflated soccer ball with the laces of his boot at maximum power. A sharp initial leather slap followed immediately by a deep powerful organic air compression thump. Authentic pitch-side microphone recording, explosive and satisfying, very short natural decay. No metallic ringing, no billiard ball sound, no exaggerated cinematic effects, no crowd.",
    "influence": 0.5
   },
@@ -163,7 +141,7 @@
    "longest": 0.4,
    "keep": 3,
    "label": "Krótkie podanie",
-   "trigger": "kick pass",
+   "trigger": "krótkie podanie",
    "prompt": "A single gentle inside-foot soccer pass on a natural grass pitch. Football boot making clean contact with a slightly soft professional soccer ball. A light, warm, rounded leather tap with subtle low-frequency air compression. Realistic close microphone recording. Short, controlled and soft. No metallic sound, no crowd, no music.",
    "influence": 0.5
   },
@@ -174,7 +152,7 @@
    "longest": 0.45,
    "keep": 2,
    "label": "Długie podanie",
-   "trigger": "kick pass power>=.62",
+   "trigger": "mocne podanie",
    "prompt": "A footballer delivering a long driven pass with the inside of his boot. Firm clean contact with an inflated soccer ball, medium-deep punchy leather thump with a crisp attack and short natural decay. Authentic professional football training ground recording. Isolated single kick, no crowd, no metallic resonance.",
    "influence": 0.5
   },
@@ -185,7 +163,7 @@
    "longest": 0.45,
    "keep": 2,
    "label": "Wolej",
-   "trigger": "kick volley",
+   "trigger": "wolej",
    "prompt": "A powerful first-time volley strike of an airborne soccer ball with a professional football boot. Very crisp explosive leather impact, sharp energetic attack and a deep compressed air punch underneath. Slightly sharper and faster than a normal football kick. Clean isolated sports sound effect, natural acoustic recording, no stadium ambience.",
    "influence": 0.5
   },
@@ -196,7 +174,7 @@
    "longest": 0.4,
    "keep": 2,
    "label": "Przyjęcie piłki",
-   "trigger": "trap",
+   "trigger": "przyjęcie piłki",
    "prompt": "A football player cushioning an incoming soccer ball with the inside of his boot to bring it under control. A very soft muted leather touch with gentle rubber compression and a tiny grass movement. Short, subtle, realistic close-up football recording. Single isolated sound, no crowd.",
    "influence": 0.5
   },
@@ -207,7 +185,7 @@
    "longest": 0.22,
    "keep": 4,
    "label": "Drybling",
-   "trigger": "dribble",
+   "trigger": "drybling",
    "prompt": "A single very light soccer dribbling touch with the outside of a football boot on natural grass. Small soft rounded leather tap, subtle air compression, extremely short and natural. Quiet close-mic sports sound effect suitable for repeated gameplay. No footsteps, no crowd, no metallic click.",
    "influence": 0.5
   },
@@ -218,7 +196,7 @@
    "longest": 0.45,
    "keep": 2,
    "label": "Blok zawodnika",
-   "trigger": "block",
+   "trigger": "obrońca blokuje strzał",
    "prompt": "A fast soccer ball hitting a defending football player's thigh through thin sports shorts. Heavy muted fleshy thud with a subtle fabric slap and compressed football bounce. Authentic physical impact recorded on a football pitch. Short, organic and satisfying. No exaggerated punching sound, no voices, no crowd.",
    "influence": 0.5
   },
@@ -229,18 +207,18 @@
    "longest": 0.4,
    "keep": 2,
    "label": "Uderzenie głową",
-   "trigger": "kick header",
+   "trigger": "główka",
    "prompt": "A professional soccer player heading a fast incoming football with his forehead. A short hollow padded impact with a firm low thump and subtle leather compression. Realistic football broadcast close microphone sound. Natural and controlled, no painful sounds, no voices, no crowd.",
    "influence": 0.5
   },
   "tackle": {
    "seconds": 1.0,
-   "takes": 2,
+   "takes": 4,
    "type": "hit",
    "longest": 0.6,
    "keep": 2,
    "label": "Odbiór piłki",
-   "trigger": "steal",
+   "trigger": "przechwyt podania",
    "prompt": "A clean professional football tackle, a football boot firmly poking the soccer ball away from another player, accompanied by a short scrape of studded boots through natural grass and a compact leather impact. Energetic, realistic, close pitch-side recording. No body collision, no crowd.",
    "influence": 0.5
   },
@@ -251,7 +229,7 @@
    "longest": 0.4,
    "keep": 2,
    "label": "Końce palców",
-   "trigger": "glove przy save tip, fingertip",
+   "trigger": "bramkarz wybija końcami palców",
    "prompt": "Fingertips of a latex goalkeeper glove just brushing a fast soccer ball, light quick rubbery flick with a faint leather skim, close-mic, dry, single isolated touch, no crowd",
    "influence": 0.5
   },
@@ -262,31 +240,31 @@
    "longest": 0.7,
    "keep": 2,
    "label": "Upadek bramkarza",
-   "trigger": "lądowanie po rzucie",
+   "trigger": "bramkarz ląduje po rzucie",
    "prompt": "Goalkeeper's body landing on natural grass after a full-stretch dive, heavy soft body thud, short slide of fabric across turf, close-mic outdoor recording, no voice, no crowd",
    "influence": 0.5
   },
   "slide": {
    "seconds": 1.2,
-   "takes": 2,
+   "takes": 4,
    "type": "hit",
    "longest": 0.9,
    "keep": 2,
    "label": "Wślizg",
-   "trigger": "tackle w pojedynku",
+   "trigger": "wślizg w pojedynku 1 na 1",
    "prompt": "Sliding football tackle on natural grass, fast swishing scrape of shorts and studs through turf ending with a compact leather ball knock, close pitch-side recording, no voice, no crowd",
    "influence": 0.5
   },
   "kickWet": {
-   "seconds": 1.0,
-   "takes": 2,
+   "seconds": 1,
+   "takes": 3,
    "type": "hit",
    "longest": 0.6,
    "keep": 2,
    "label": "Strzał na mokrym",
-   "trigger": "kick przy rain, storm, wet",
-   "prompt": "Powerful kick of a soaked soccer ball on a waterlogged grass pitch, deep leather thump with a short burst of water spray, close-mic, single isolated kick, no rain, no crowd",
-   "influence": 0.5
+   "trigger": "strzał po deszczu, w deszczu i ulewie",
+   "prompt": "Hard kick of a soaked leather ball, deep thump together with a loud burst of water spray and scattering droplets, close microphone, outdoors, single hit, no rain, no voices",
+   "influence": 0.6
   },
   "whoosh": {
    "seconds": 1.0,
@@ -295,7 +273,7 @@
    "longest": 0.9,
    "keep": 1,
    "label": "Przejście powtórki",
-   "trigger": "start powtórki",
+   "trigger": "początek powtórki gola",
    "prompt": "Short clean sports broadcast replay transition whoosh, airy fast swipe with a soft low tail, no music, no voice",
    "influence": 0.5
   },
@@ -306,9 +284,9 @@
    "longest": 1.2,
    "keep": 1,
    "label": "Gwizdek · początek",
-   "trigger": "początek połowy, stały fragment",
+   "trigger": "początek obu połów",
    "prompt": "A professional football referee blowing a single sharp pea-less sports whistle to start a soccer match. Firm bright controlled whistle blast lasting approximately half a second with a very short natural outdoor stadium reflection. Authentic pitch-side recording, isolated, no crowd.",
-   "influence": 0.5
+   "influence": 0.6
   },
   "whistleEnd": {
    "seconds": 3.0,
@@ -328,7 +306,7 @@
    "longest": 0.26,
    "keep": 8,
    "label": "Bieg · sucha murawa",
-   "trigger": "krok zawodnika",
+   "trigger": "bieg zawodnika",
    "prompt": "Rhythmic running footsteps of a professional soccer player wearing studded football boots on a well-maintained natural grass pitch. Alternating quick soft footfalls, subtle grass crunch and stud contact. Consistent athletic running cadence. Seamless loop, close microphone, no ball sounds, no crowd, no breathing.",
    "influence": 0.5,
    "loop": true
@@ -340,7 +318,7 @@
    "longest": 0.3,
    "keep": 8,
    "label": "Bieg · mokra murawa",
-   "trigger": "krok przy rain, storm, wet",
+   "trigger": "bieg na mokrym boisku",
    "prompt": "Fast rhythmic running footsteps of a soccer player wearing studded football boots across wet natural grass. Soft athletic footfalls with small realistic water splashes and wet turf compression. Consistent speed, seamless repeating loop. No continuous rain, no crowd, no voices.",
    "influence": 0.5,
    "loop": true
@@ -352,7 +330,7 @@
    "longest": 12.0,
    "keep": 1,
    "label": "Przyśpiewka · Ole",
-   "trigger": "losowo",
+   "trigger": "losowo, od miasteczka w górę",
    "prompt": "A passionate European football supporters section singing a simple original rhythmic \"Olé, olé, olé, olé\" terrace chant in powerful unison. Thousands of predominantly male voices with natural imperfections, rhythmic hand claps and authentic stadium echoes. Recorded from pitch level. Real human football supporters, energetic and joyful. No instruments, no commercial melody, no commentator.",
    "influence": 0.4
   },
@@ -363,7 +341,7 @@
    "longest": 15.0,
    "keep": 1,
    "label": "Przyśpiewka · bęben",
-   "trigger": "losowo, od średniego stadionu",
+   "trigger": "losowo, od miasteczka w górę",
    "prompt": "A large organized European football ultras section performing an original deep rhythmic wordless terrace chant. Powerful synchronized male voices singing long \"Oooooh, oh oh oh\" phrases accompanied by a single deep supporter bass drum and synchronized hand claps. Authentic stadium acoustics, passionate and raw. No studio music, no recognizable song, no commentator.",
    "influence": 0.4
   },
@@ -374,51 +352,51 @@
    "longest": 15.0,
    "keep": 1,
    "label": "Przyśpiewka · dwie trybuny",
-   "trigger": "losowo, duże stadiony",
+   "trigger": "losowo na stadionach",
    "prompt": "Two opposite football stadium supporter sections exchanging a powerful call-and-response chant. One distant stand sings a long deep wordless \"Ooooooh\", followed by the opposite stand answering with three short rhythmic vocal bursts. Natural stereo separation, realistic stadium delay and huge open-air reflections. Authentic football culture, original chant, no music.",
    "influence": 0.4
   },
   "chantClap": {
-   "seconds": 10.0,
-   "takes": 1,
+   "seconds": 10,
+   "takes": 2,
    "type": "chant",
    "longest": 10.0,
    "keep": 1,
    "label": "Rytmiczne klaskanie",
-   "trigger": "losowo",
-   "prompt": "Thousands of football fans performing synchronized rhythmic hand clapping inside a European football stadium. Starting slowly, gradually accelerating into enthusiastic collective applause and short excited shouts. Authentic human timing imperfections and natural stadium reverberation. No music, no commentary.",
-   "influence": 0.4
+   "trigger": "losowo, od miasteczka w górę",
+   "prompt": "Football crowd clapping together in a steady rhythm, clap clap, clap clap clap, thousands of crisp hands in unison, short excited shouts, stadium echo, no music, no speech",
+   "influence": 0.6
   },
   "chantSmall": {
    "seconds": 10.0,
-   "takes": 1,
+   "takes": 3,
    "type": "chant",
    "longest": 10.0,
-   "keep": 1,
+   "keep": 2,
    "label": "Kibice małego klubu",
-   "trigger": "losowo, małe boisko",
+   "trigger": "losowo na wsi",
    "prompt": "A small passionate group of thirty lower-league European football supporters standing close together behind the goal. Rough imperfect voices singing a simple original wordless football chant, occasional laughter, uneven hand claps and one supporter leading the group. Intimate outdoor recording, authentic grassroots football atmosphere. No music.",
    "influence": 0.4
   },
   "chantHuh": {
-   "seconds": 15.0,
-   "takes": 1,
+   "seconds": 15,
+   "takes": 2,
    "type": "chant",
    "longest": 15.0,
    "keep": 1,
    "label": "Islandzkie klaskanie",
-   "trigger": "losowo, duże stadiony",
-   "prompt": "A massive football crowd performing a coordinated thunderous slow clap with short deep collective \"HUH\" vocal bursts. Long dramatic pauses between each clap, gradually increasing in speed. Powerful authentic stadium reverberation, thousands of real human voices. No music, no commentary.",
-   "influence": 0.4
+   "trigger": "losowo na stadionach",
+   "prompt": "Huge football crowd doing the slow thunder clap: one massive simultaneous hand clap with a deep shouted \"HUH!\", a pause of silence, again clap and \"HUH!\", repeated and slowly getting faster, stadium echo, no music, no commentary",
+   "influence": 0.6
   },
   "roarSmall": {
    "seconds": 7.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 6.5,
-   "keep": 1,
+   "keep": 2,
    "label": "Gol · mały stadion",
-   "trigger": "gol gospodarzy, village",
+   "trigger": "gol gospodarzy na wsi",
    "prompt": "Approximately 300 local football supporters suddenly celebrating a home team goal at a small lower division football ground. Individual excited male and female shouts, genuine laughter, enthusiastic applause and a handful of supporters screaming with joy. Intimate and raw outdoor football atmosphere. No large stadium echo, no music.",
    "influence": 0.4
   },
@@ -429,40 +407,40 @@
    "longest": 9.0,
    "keep": 1,
    "label": "Gol · wielka arena",
-   "trigger": "gol gospodarzy, od 62 tys.",
+   "trigger": "gol gospodarzy w wielkiej arenie",
    "prompt": "Eighty thousand football supporters erupting at once as a decisive goal is scored in a giant arena, instant deafening human roar, screams of joy, stands shaking with jumping, long rolling reverberation, settling into sustained cheering, no commentator, no music",
    "influence": 0.4
   },
   "woodwork": {
    "seconds": 4.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 3.6,
-   "keep": 1,
+   "keep": 2,
    "label": "Reakcja · obramowanie",
-   "trigger": "post, bar",
+   "trigger": "piłka trafia w obramowanie",
    "prompt": "Thousands of football spectators reacting in disbelief as a powerful shot hits the goalpost. Sudden sharp collective gasp, loud shocked \"OOOOH\", followed by frustrated shouting and rapidly fading excitement. Authentic live stadium reaction. Crowd only, no metallic impact, no commentary.",
    "influence": 0.4
   },
   "save": {
    "seconds": 5.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 4.4,
-   "keep": 1,
+   "keep": 2,
    "label": "Reakcja · parada",
-   "trigger": "glove, catch przy mocnym strzale",
+   "trigger": "bramkarz gospodarzy broni strzał gości",
    "prompt": "A football stadium crowd gasping at an incredible goalkeeper save, followed by immediate appreciative applause, excited shouts and cheers from the home supporters. Spontaneous realistic professional football atmosphere. No commentary, no music, crowd reaction only.",
    "influence": 0.4
   },
   "skill": {
    "seconds": 3.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 2.8,
    "keep": 2,
    "label": "Reakcja · drybling",
-   "trigger": "minięty obrońca",
+   "trigger": "mijasz obrońcę u siebie",
    "prompt": "Football supporters reacting to a spectacular skill move by their favorite player. A short impressed collective \"OOOOH\" followed by amused excited shouts and enthusiastic scattered applause. Brief authentic stadium crowd reaction, no commentator.",
    "influence": 0.4
   },
@@ -473,53 +451,57 @@
    "longest": 5.0,
    "keep": 1,
    "label": "Narastające napięcie",
-   "trigger": "akcja pod bramką",
+   "trigger": "celujesz blisko bramki u siebie",
    "prompt": "A professional football stadium crowd rapidly building anticipation as a dangerous attacking move approaches the goal. Thousands of individual voices gradually rising into a tense collective roar of expectation. Strong emotional crescendo ending just before the shot. No celebration, no commentary, no music.",
    "influence": 0.4
   },
   "boo": {
-   "seconds": 6.0,
-   "takes": 1,
+   "seconds": 6,
+   "takes": 2,
    "type": "crowd",
    "longest": 5.5,
    "keep": 1,
    "label": "Gwizdy kibiców",
-   "trigger": "karny na wyjeździe, kartka",
-   "prompt": "Thousands of frustrated European football supporters booing and whistling in disapproval during a competitive match. Layered human whistles, deep collective booing and angry indistinct shouts. Authentic open-air stadium acoustics. No referee whistle, no commentary.",
-   "influence": 0.4
+   "trigger": "kartka lub karny dla Was na wyjeździe",
+   "prompt": "Thousands of football fans booing loudly, long low human \"boooo\" voices mixed with sharp finger whistles, angry crowd in an open-air stadium, clearly human voices, no engine noise, no music, no commentary",
+   "influence": 0.6
   },
   "missSmall": {
    "seconds": 3.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 2.8,
    "keep": 2,
    "label": "Pudło · małe boisko",
-   "trigger": "miss, village",
+   "trigger": "pudło na wsi",
    "prompt": "Around fifty local football spectators at a village pitch groaning \"ooooh\" together after a near miss, a few disappointed shouts and single claps, intimate open-air recording, no stadium echo, no music",
    "influence": 0.4
   },
   "saveSmall": {
    "seconds": 4.0,
-   "takes": 1,
+   "takes": 2,
    "type": "crowd",
    "longest": 3.6,
-   "keep": 1,
+   "keep": 2,
    "label": "Parada · małe boisko",
-   "trigger": "glove, village",
+   "trigger": "obrona na wsi, karny na wsi",
    "prompt": "Around fifty local football spectators at a village pitch gasping and then applauding warmly, uneven hand claps, a few appreciative shouts, intimate open-air recording, no stadium echo, no music",
    "influence": 0.4
   },
   "applause": {
-   "seconds": 4.0,
-   "takes": 1,
+   "seconds": 5,
+   "takes": 2,
    "type": "crowd",
    "longest": 3.8,
    "keep": 1,
    "label": "Brawa",
-   "trigger": "celne podanie do przodu, odbiór",
-   "prompt": "Football stadium crowd giving a short wave of appreciative applause for good play, thousands of hands clapping, light murmur of approval, quickly fading, open-air stadium, no music, no commentary",
-   "influence": 0.4
+   "trigger": "celne podanie, odbiór, remis, kontuzja",
+   "prompt": "Large audience applause, thousands of hands clapping, stadium",
+   "influence": 0.6,
+   "highpass": 250,
+   "use": [
+    1
+   ]
   },
   "corner": {
    "seconds": 6.0,
@@ -528,7 +510,7 @@
    "longest": 6.0,
    "keep": 1,
    "label": "Doping przed rożnym",
-   "trigger": "rzut rożny",
+   "trigger": "wasz rożny u siebie",
    "prompt": "Football stadium crowd urging their team on before a corner kick, fast rhythmic clapping speeding up, rising encouraging roar and stamping feet on terraces, open-air stadium, no music, no commentary",
    "influence": 0.4
   },
@@ -539,7 +521,7 @@
    "longest": 9.5,
    "keep": 1,
    "label": "Koniec · wygrana",
-   "trigger": "koniec meczu",
+   "trigger": "koniec meczu: gospodarze wygrali",
    "prompt": "Football stadium celebrating a home win at the final whistle, sudden joyful roar, long standing ovation, supporters singing wordlessly and cheering, natural open-air stadium reverberation, no music, no commentary, no whistle",
    "influence": 0.4
   },
@@ -550,7 +532,7 @@
    "longest": 5.6,
    "keep": 1,
    "label": "Koniec · porażka",
-   "trigger": "koniec meczu",
+   "trigger": "koniec meczu: gospodarze przegrali",
    "prompt": "Disappointed football stadium crowd after a home defeat, low deflated groan, sparse reluctant applause, scattered boos, muttering people leaving their seats, no music, no commentary, no whistle",
    "influence": 0.4
   },
@@ -561,7 +543,7 @@
    "longest": 2.8,
    "keep": 1,
    "label": "Oburzenie po faulu",
-   "trigger": "faul",
+   "trigger": "wasza kartka u siebie",
    "prompt": "Football stadium crowd reacting to a hard foul, sudden collective angry \"HEEEY\", thousands of indignant shouts and human whistles, quickly fading, no referee whistle, no music, no commentary",
    "influence": 0.4
   },
@@ -572,7 +554,7 @@
    "longest": 6.0,
    "keep": 2,
    "label": "Grzmot w oddali",
-   "trigger": "storm, losowo",
+   "trigger": "ulewa, losowo",
    "prompt": "A single distant thunder rumble heard from an outdoor football stadium during an approaching storm. Deep natural rolling thunder with a soft initial crack and long realistic atmospheric decay across the sky. Distant and believable, no cinematic explosion, no rain, no music.",
    "influence": 0.4
   },
@@ -583,7 +565,7 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Delikatny deszcz",
-   "trigger": "rain na małym boisku",
+   "trigger": "deszcz",
    "prompt": "Natural light rainfall on an open outdoor football pitch. Individual delicate raindrops landing on grass, occasional drops hitting nearby plastic stadium seats, subtle wet textures and soft spatial movement. Detailed organic field recording with irregular droplets and realistic depth. Seamless ambient loop, no synthetic white noise, no thunder, no people.",
    "influence": 0.4,
    "loop": true
@@ -595,7 +577,7 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Intensywny deszcz",
-   "trigger": "rain",
+   "trigger": "deszcz z wiatrem, od miasteczka w górę",
    "prompt": "Immersive heavy rainfall during an outdoor football match. Thousands of irregular raindrops striking soaked natural grass, water splattering on the pitch, distant rain drumming on a stadium roof and nearby droplets hitting metal railings. Rich layered stereo field recording with constantly changing natural textures. Seamless loop, no generic static noise, no thunder, no crowd.",
    "influence": 0.4,
    "loop": true
@@ -607,7 +589,7 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Silna ulewa",
-   "trigger": "storm",
+   "trigger": "ulewa",
    "prompt": "A powerful torrential downpour over an outdoor football stadium. Dense sheets of rain sweeping across the pitch, deep water splashes on saturated grass, heavy irregular rain pounding distant grandstand roofs, occasional gusts pushing the rainfall sideways. Immersive realistic outdoor storm recording. Seamless loop, no crowd, no thunder, no artificial white noise.",
    "influence": 0.4,
    "loop": true
@@ -619,34 +601,35 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Lekki wiatr",
-   "trigger": "wiatr 2–5 m/s",
+   "trigger": "wiatr 3–5 m/s",
    "prompt": "Gentle natural outdoor breeze moving across an open football field. Soft gusts passing through distant trees, subtle movement of grass and the faint flutter of a corner flag. Spacious and delicate ambient field recording. Seamless loop, no people, no microphone distortion.",
    "influence": 0.4,
    "loop": true
   },
   "hush": {
-   "seconds": 8.0,
-   "takes": 1,
+   "seconds": 10,
+   "takes": 2,
    "type": "loop",
    "longest": 0.0,
    "keep": 1,
    "label": "Cisza przed karnym",
-   "trigger": "rzut karny",
-   "prompt": "Huge football stadium holding its breath before a penalty kick, low nervous murmur of thousands of people, isolated distant whistles and single shouts, tense near-silence, seamless loop, no music, no commentary",
-   "influence": 0.4,
+   "trigger": "celowanie przy karnym",
+   "prompt": "Distant stadium crowd murmur, tense and quiet, huge open space, constant level ambience",
+   "influence": 0.5,
    "loop": true
   },
   "crickets": {
-   "seconds": 15.0,
-   "takes": 1,
+   "seconds": 15,
+   "takes": 2,
    "type": "loop",
    "longest": 0.0,
    "keep": 1,
    "label": "Noc na wsi",
-   "trigger": "noc, village",
-   "prompt": "Warm summer night beside a village football pitch, soft crickets in the grass, faint electric hum of floodlights, very quiet distant countryside, seamless ambient loop, no people, no music",
-   "influence": 0.4,
-   "loop": true
+   "trigger": "ciepła noc na wsi",
+   "prompt": "Night crickets chirping steadily in tall grass, several clear individual crickets near and far, quiet countryside, no wind, no water, no people, no music, seamless ambient loop",
+   "influence": 0.6,
+   "loop": true,
+   "highpass": 1800
   },
   "birds": {
    "seconds": 15.0,
@@ -655,10 +638,11 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Poranek na wsi",
-   "trigger": "rano, village",
+   "trigger": "pogodny poranek na wsi i w miasteczku",
    "prompt": "Calm sunny morning at an open village football pitch, sparse small birds singing in distant trees, light air, spacious quiet countryside, seamless ambient loop, no people, no music",
    "influence": 0.4,
-   "loop": true
+   "loop": true,
+   "highpass": 350
   },
   "drip": {
    "seconds": 15.0,
@@ -667,7 +651,7 @@
    "longest": 0.0,
    "keep": 1,
    "label": "Po deszczu",
-   "trigger": "wet",
+   "trigger": "po deszczu",
    "prompt": "Just after rainfall at a football ground, water dripping irregularly from a grandstand roof onto concrete and puddles, faint trickle in a gutter, wet quiet air, seamless ambient loop, no rain, no people, no music",
    "influence": 0.4,
    "loop": true
@@ -679,7 +663,7 @@
    "longest": 0.45,
    "keep": 2,
    "label": "Piąstkowanie bramkarza",
-   "trigger": "glove przy save punch",
+   "trigger": "bramkarz piąstkuje",
    "prompt": "Goalkeeper punching a soccer ball away with both padded latex gloves, firm blunt double-fist thud, short leather compression, close-mic, dry, single isolated impact, no voice, no crowd",
    "influence": 0.5
   },
@@ -690,7 +674,7 @@
    "longest": 0.45,
    "keep": 2,
    "label": "Obrona nogą",
-   "trigger": "glove przy save foot",
+   "trigger": "bramkarz broni nogą",
    "prompt": "Fast soccer ball deflecting off a goalkeeper's outstretched boot, sharp leather knock with a short dull ricochet, close-mic pitch recording, dry, single isolated impact, no crowd",
    "influence": 0.5
   },
@@ -701,7 +685,7 @@
    "longest": 0.6,
    "keep": 2,
    "label": "Strzał na śniegu",
-   "trigger": "kick przy snow",
+   "trigger": "strzał na śniegu",
    "prompt": "Powerful kick of a soccer ball on a snow-covered pitch, deep cold leather thump with a short crunchy burst of powdery snow, close-mic, single isolated kick, no wind, no crowd",
    "influence": 0.5
   },
@@ -712,7 +696,7 @@
    "longest": 1.1,
    "keep": 2,
    "label": "Gol w mokrą siatkę",
-   "trigger": "net przy rain, storm, wet",
+   "trigger": "gol w deszczu i ulewie",
    "prompt": "Powerful soccer shot hitting a rain-soaked football goal net, heavy wet nylon snap followed by a deep swoosh and a spray of water drops shaken off the cords, close-mic behind the goal, no metal, no rain, no crowd",
    "influence": 0.5
   },
@@ -723,7 +707,7 @@
    "longest": 0.7,
    "keep": 2,
    "label": "Piłka w bandę reklamową",
-   "trigger": "niecelny strzał za bramkę",
+   "trigger": "niecelny strzał, poza wsią",
    "prompt": "Fast soccer ball slamming into a pitch-side plastic advertising board, broad hollow panel bang with a brief rattle, outdoor football ground, single isolated impact, no crowd",
    "influence": 0.5
   },
@@ -734,7 +718,7 @@
    "longest": 1.1,
    "keep": 2,
    "label": "Piłka w siatkę ogrodzenia",
-   "trigger": "niecelny strzał, village",
+   "trigger": "niecelny strzał na wsi",
    "prompt": "Soccer ball hitting a chain-link fence behind the goal at a small village football pitch, loose wire mesh rattle, quickly settling, outdoor close recording, single isolated impact, no crowd",
    "influence": 0.5
   },
@@ -745,7 +729,7 @@
    "longest": 0.3,
    "keep": 8,
    "label": "Bieg po śniegu",
-   "trigger": "krok przy snow",
+   "trigger": "bieg po śniegu",
    "prompt": "Rhythmic running footsteps of a football player in studded boots on a thin layer of fresh snow over grass, soft crunchy powdery footfalls, steady athletic cadence, seamless loop, close-mic, no voice, no wind, no crowd",
    "influence": 0.5,
    "loop": true
@@ -757,7 +741,7 @@
    "longest": 0.9,
    "keep": 1,
    "label": "Gwizdek po faulu",
-   "trigger": "faul",
+   "trigger": "faul, kartka, rzut wolny, karny",
    "prompt": "Football referee blowing one short sharp whistle blast to stop play for a foul, quick firm single tweet, pitch-side outdoor recording, isolated, no crowd",
    "influence": 0.5
   },
@@ -768,7 +752,7 @@
    "longest": 1.6,
    "keep": 2,
    "label": "„Olé!” po podaniu",
-   "trigger": "seria celnych podań przy prowadzeniu",
+   "trigger": "kolejne celne podanie, gdy prowadzicie u siebie",
    "prompt": "Football stadium crowd shouting one single short joyful \"Olé!\" in unison after a pass, thousands of voices, one burst then natural open-air stadium echo, no music, no commentary",
    "influence": 0.4
   },
@@ -779,7 +763,7 @@
    "longest": 3.8,
    "keep": 1,
    "label": "Karny dla gospodarzy",
-   "trigger": "przyznany karny",
+   "trigger": "karny dla gospodarzy",
    "prompt": "Football stadium crowd reacting as a penalty is awarded to the home team, instant loud excited roar, fists-in-the-air shouts and quick applause, open-air stadium, no whistle, no music, no commentary",
    "influence": 0.4
   },
@@ -790,7 +774,7 @@
    "longest": 3.8,
    "keep": 1,
    "label": "Pudło w wielkiej arenie",
-   "trigger": "miss, od 62 tys.",
+   "trigger": "pudło w wielkiej arenie",
    "prompt": "Eighty thousand football fans in a giant arena groaning a huge collective \"OOOOH\" as a shot narrowly misses, massive rolling reverberation, hands-on-heads disbelief, fading into scattered applause, no music, no commentary",
    "influence": 0.4
   },
@@ -801,7 +785,7 @@
    "longest": 4.6,
    "keep": 1,
    "label": "Obrona w wielkiej arenie",
-   "trigger": "glove, od 62 tys.",
+   "trigger": "obrona w wielkiej arenie",
    "prompt": "Eighty thousand football fans in a giant arena gasping sharply at a stunning goalkeeper save, then a huge wave of admiring applause and cheers, massive reverberation, no music, no commentary",
    "influence": 0.4
   },
@@ -812,7 +796,7 @@
    "longest": 4.6,
    "keep": 1,
    "label": "Gol gości na wsi",
-   "trigger": "gol gości, village",
+   "trigger": "gol gości na wsi",
    "prompt": "Small village football pitch after the visiting team scores, local spectators sighing and muttering, a handful of away fans cheering and clapping on the far side, intimate open-air recording, no stadium echo, no music",
    "influence": 0.4
   },
@@ -823,7 +807,7 @@
    "longest": 9,
    "keep": 1,
    "label": "Gol w ostatnich minutach",
-   "trigger": "gol od 85. minuty na wagę wyniku",
+   "trigger": "gol gospodarzy od 85. minuty, gdy wynik jest na styku",
    "prompt": "Football stadium exploding with wild ecstatic joy at a last-minute winning goal, sudden deafening roar, uncontrolled screaming, people jumping on seats, long hysterical celebration, open-air stadium, no music, no commentary",
    "influence": 0.4
   },
@@ -834,7 +818,7 @@
    "longest": 5.6,
    "keep": 1,
    "label": "Ryk na rozpoczęcie",
-   "trigger": "pierwszy gwizdek",
+   "trigger": "pierwszy gwizdek w miasteczku, druga połowa",
    "prompt": "Football stadium crowd greeting the start of the match, big excited roar rising fast, clapping and shouts of encouragement, settling into eager murmur, open-air stadium, no whistle, no music, no commentary",
    "influence": 0.4
   },
@@ -845,7 +829,7 @@
    "longest": 8,
    "keep": 1,
    "label": "Wyjście drużyn na murawę",
-   "trigger": "ekran przed meczem",
+   "trigger": "początek meczu na stadionie",
    "prompt": "Football stadium crowd welcoming two teams walking out of the tunnel, warm swelling applause and cheering, growing anticipation, open-air stadium, no music, no commentary",
    "influence": 0.4
   },
@@ -856,7 +840,7 @@
    "longest": 4.8,
    "keep": 1,
    "label": "Gwizdy: „kończ mecz!”",
-   "trigger": "doliczony czas przy prowadzeniu",
+   "trigger": "końcówka, gospodarze prowadzą jednym golem",
    "prompt": "Football stadium home supporters whistling nervously for the referee to end the match, thousands of piercing human finger whistles and impatient shouts, open-air stadium, no referee whistle, no music, no commentary",
    "influence": 0.4
   },
@@ -867,7 +851,7 @@
    "longest": 15,
    "keep": 1,
    "label": "Wolna pieśń z szalikami",
-   "trigger": "losowo, wieczór, duże stadiony",
+   "trigger": "losowo wieczorem na stadionach",
    "prompt": "Huge football stadium singing a slow solemn original wordless anthem in unison, scarves raised, tens of thousands of voices holding long warm \"ooh\" and \"aah\" notes, deep open-air reverberation, no instruments, no recognizable song, no commentary",
    "influence": 0.4
   },
@@ -878,7 +862,7 @@
    "longest": 12,
    "keep": 1,
    "label": "Szybka przyśpiewka na skakanie",
-   "trigger": "losowo przy prowadzeniu",
+   "trigger": "losowo, gdy gospodarze prowadzą",
    "prompt": "European football ultras jumping and singing a fast bouncing original wordless \"la la la\" terrace chant, stamping feet, hand claps, joyful raw male voices, open-air stadium, no recognizable song, no commentary",
    "influence": 0.4
   },
@@ -889,18 +873,18 @@
    "longest": 12,
    "keep": 1,
    "label": "Sektor gości",
-   "trigger": "losowo przy prowadzeniu gości",
+   "trigger": "losowo, gdy goście prowadzą",
    "prompt": "Small distant away supporters section singing an original wordless football chant from the far corner of a stadium, heard across the pitch, echoing, over quiet home murmur, no recognizable song, no commentary",
    "influence": 0.4
   },
   "drumSmall": {
    "seconds": 8,
-   "takes": 1,
+   "takes": 2,
    "type": "chant",
    "longest": 8,
-   "keep": 1,
+   "keep": 2,
    "label": "Bęben na małym boisku",
-   "trigger": "losowo, village, town",
+   "trigger": "losowo na wsi i w miasteczku, początek meczu na wsi",
    "prompt": "One amateur football fan beating a single supporter drum at a small village ground, a dozen people clapping along and shouting encouragement, intimate open-air recording, no stadium echo, no music",
    "influence": 0.4
   },
@@ -911,7 +895,7 @@
    "longest": 6,
    "keep": 1,
    "label": "Bliski piorun",
-   "trigger": "storm, rzadko",
+   "trigger": "ulewa, rzadko",
    "prompt": "Close lightning strike near an outdoor football stadium, sharp tearing crack followed by a heavy rolling thunder boom and long natural decay, realistic storm recording, no cinematic effect, no rain, no people",
    "influence": 0.4
   },
@@ -922,7 +906,7 @@
    "longest": 0,
    "keep": 1,
    "label": "Deszcz na blaszanym daszku",
-   "trigger": "rain, storm, village",
+   "trigger": "deszcz i ulewa na wsi",
    "prompt": "Steady rain drumming on the thin metal roof of a small village football stand, individual drops pinging and dripping off the edge onto gravel, close sheltered perspective, seamless ambient loop, no thunder, no people, no music",
    "influence": 0.4,
    "loop": true
@@ -941,14 +925,14 @@
   },
   "fog": {
    "seconds": 15,
-   "takes": 1,
+   "takes": 2,
    "type": "loop",
    "longest": 0,
    "keep": 1,
    "label": "Mgła",
-   "trigger": "mist",
-   "prompt": "Quiet foggy football ground at dawn, dense still damp air, muffled distant surroundings, a rare far crow and a soft water drip, seamless ambient loop, no people, no music",
-   "influence": 0.4,
+   "trigger": "mgła",
+   "prompt": "Very quiet misty morning in open fields, soft still air, a distant crow now and then, an occasional slow water drip, no traffic, no waves, no people, no music, seamless ambient loop",
+   "influence": 0.6,
    "loop": true
   },
   "cityNight": {
@@ -958,7 +942,7 @@
    "longest": 0,
    "keep": 1,
    "label": "Miasto za stadionem nocą",
-   "trigger": "noc, town, stadium",
+   "trigger": "noc, od miasteczka w górę",
    "prompt": "Distant city at night heard from inside an open football stadium, low far traffic hum, faint electric buzz of floodlights, very soft air, seamless ambient loop, no horns, no people, no music",
    "influence": 0.4,
    "loop": true
@@ -970,7 +954,7 @@
    "longest": 0,
    "keep": 1,
    "label": "Bicie serca",
-   "trigger": "rzut karny, celowanie",
+   "trigger": "celowanie przy karnym",
    "prompt": "Calm deep human heartbeat, soft low double thump, steady slow tempo, warm and close, seamless loop, no music, no breathing, no other sounds",
    "influence": 0.5,
    "loop": true
@@ -982,7 +966,7 @@
    "longest": 2.8,
    "keep": 1,
    "label": "Pies w oddali",
-   "trigger": "losowo, village",
+   "trigger": "losowo na wsi",
    "prompt": "A dog barking a few times far away across a quiet countryside, natural outdoor distance and light echo, no people, no music",
    "influence": 0.4
   },
@@ -993,7 +977,7 @@
    "longest": 6,
    "keep": 1,
    "label": "Dzwon kościoła w oddali",
-   "trigger": "losowo, village, rano",
+   "trigger": "losowo rano na wsi",
    "prompt": "Distant village church bell ringing three slow strokes across open countryside, soft natural decay, heard from a football pitch, no people, no music",
    "influence": 0.4
   },
@@ -1004,20 +988,20 @@
    "longest": 2.8,
    "keep": 1,
    "label": "Wrona zimą",
-   "trigger": "losowo, winter, mist",
+   "trigger": "losowo na wsi: śnieg i mgła",
    "prompt": "A single crow cawing twice in the distance on a cold still day, wide open field, natural outdoor echo, no people, no music",
    "influence": 0.4
   },
   "fireworks": {
    "seconds": 8,
-   "takes": 1,
+   "takes": 2,
    "type": "spot",
    "longest": 8,
    "keep": 1,
    "label": "Fajerwerki po trofeum",
-   "trigger": "zdobyty puchar, mistrzostwo",
-   "prompt": "Celebration fireworks above an open football stadium at night, several rising whistles, deep booming bursts and crackling sparks, crowd cheering far below, no music, no commentary",
-   "influence": 0.4
+   "trigger": "wygrany finał u siebie",
+   "prompt": "Continuous celebration fireworks show, many rockets whistling and bursting one after another, deep booms and crackling sparks for eight seconds, large cheering crowd below, no music, no commentary",
+   "influence": 0.6
   },
   "confetti": {
    "seconds": 2,
@@ -1026,9 +1010,42 @@
    "longest": 1.8,
    "keep": 1,
    "label": "Wystrzał konfetti",
-   "trigger": "ceremonia trofeum",
+   "trigger": "wygrany finał u siebie",
    "prompt": "Stadium confetti cannon firing once, sharp compressed air pop followed by a soft flutter of falling paper, open-air, no crowd, no music",
    "influence": 0.5
+  },
+  "shoutSmall": {
+   "seconds": 2.5,
+   "takes": 2,
+   "type": "spot",
+   "longest": 2.6,
+   "keep": 2,
+   "label": "Okrzyk kibica",
+   "trigger": "losowo na wsi",
+   "prompt": "One excited middle-aged football fan shouting a wordless \"Heeey! Ohhh!\" from the side of a small village pitch, slightly distant, outdoors, a second fan laughs, no words, no crowd, no music",
+   "influence": 0.6
+  },
+  "horn": {
+   "seconds": 3,
+   "takes": 2,
+   "type": "spot",
+   "longest": 3,
+   "keep": 1,
+   "label": "Trąbka kibica",
+   "trigger": "losowo, od miasteczka w górę",
+   "prompt": "A football supporter blowing a hand-held plastic fan horn twice in the distance inside an open stadium, playful short toots with natural echo, no other instruments, no speech",
+   "influence": 0.6
+  },
+  "chantWave": {
+   "seconds": 9,
+   "takes": 2,
+   "type": "chant",
+   "longest": 9,
+   "keep": 1,
+   "label": "Meksykańska fala",
+   "trigger": "losowo na stadionach",
+   "prompt": "Mexican wave sweeping around a huge football stadium, a long rising and falling \"Ooooooh!\" of thousands of voices moving from left to right, ending in laughter and clapping, no music, no commentary",
+   "influence": 0.6
   }
  }
 }

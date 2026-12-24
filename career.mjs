@@ -165,6 +165,8 @@ export function setup(c){
     config.atHome=!!game.home
     config.place=place31(c,game)
     config.capacity=(game.home?home:away).capacity
+    // One tie left in the bracket: this match decides the trophy.
+    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1
     const draw=((c.previewSeed??c.seed??0)%997)/997
     config.attendance=Math.round((config.capacity||0)*Math.min(1,.31+(home.level+away.level)*.003+draw*.18+(national?.13:0)))
     config.healthEnabled=true

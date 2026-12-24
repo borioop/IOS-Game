@@ -50,8 +50,10 @@ const assert=require('node:assert/strict')
  const sources=await f.locator('body').evaluate(()=>window.sources)
  console.log(sources,errors)
  assert.ok(sources.some(([n,d,l])=>n===2&&d>17&&l))
- assert.ok(sources.some(([n,d,l])=>n===1&&d>8&&d<9&&l))
- assert.ok(sources.some(([n,d,l])=>n===1&&d>11&&!l))
+ // Since v32: stereo rain loops, the first whistle and the drum of a small ground.
+ assert.ok(sources.some(([n,d,l])=>n===2&&d>13&&d<15&&l))
+ assert.ok(sources.some(([n,d,l])=>n===1&&d<1.3&&!l))
+ assert.ok(sources.some(([n,d,l])=>n===2&&d>7&&!l))
  assert.deepEqual(errors,[])
  }finally{await b.close()}
 })()

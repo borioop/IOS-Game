@@ -7,6 +7,8 @@ RAW_DIR holds KEY_0.mp3, KEY_1.mp3 ... for the keys in sounds.json. Takes are
 ranked by measurements; "use": [1,3] in sounds.json overrides the ranking.
 """
 import argparse,base64,json,subprocess,sys,tempfile
+from multiprocessing import Pool
+from multiprocessing.pool import ThreadPool
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter,sosfilt,resample_poly
@@ -68,9 +70,15 @@ def sustain(x):
     e=envelope(x,20);k=e[int(.12*SR):int(.3*SR)]
     return float(20*np.log10(max(k.mean() if len(k) else 0,1e-9)/max(e.max(),1e-9)))
 def blasts(x):
+    """Start and end of every whistle tone."""
     e=envelope(x,25)>.25*envelope(x,25).max()
     edge=np.flatnonzero(np.diff(np.concatenate([[0],e.astype(int),[0]])))
-    return [float(b-a)/SR for a,b in zip(edge[::2],edge[1::2]) if b-a>.05*SR]
+    return [(int(a),int(b)) for a,b in zip(edge[::2],edge[1::2]) if b-a>.05*SR]
+def whole_beats(x):
+    """Shorten a pulse, so the loop crossfade meets it in step."""
+    k=int(SR*min(1.5,len(x)/SR/6));e=envelope(x,40)[::240];e=e-e.mean()
+    r=np.correlate(e,e,'full')[len(e)-1:];beat=(40+int(np.argmax(r[40:160])))*240
+    return x[:k+(len(x)-k)//beat*beat]
 def level(x,rms,peak=.84):
     """Impacts: loudest 30 ms sets the level, as in v19."""
     x=x*min(peak/max(abs(x).max(),1e-9),rms/max(envelope(x,30).max(),1e-9))
@@ -116,17 +124,18 @@ BAD={'hit':['Ding','Bell','Glass','Shatter','Gunshot, gunfire','Speech','Music',
      'chant':['Musical instrument','Guitar','Synthesizer','White noise','Static'],
      'loop':['White noise','Static','Music','Speech'],'spot':['Music','White noise','Static'],'whistle':['Music','Bird'],'steps':['Speech','Music']}
 
-METAL=['Ding','Bell','Chink, clink']
+METAL=['Ding','Bell','Chink, clink','Music'] # a struck pipe has a pitch
 
 def process(key,s,x):
     """Returns the clean takes of one file, a penalty and what was measured."""
     kind=s['type'];note={};bad=0.
     if kind=='loop':
-        y=glue(seamless(highpass(x,60)))
+        x=highpass(x,s.get('highpass',60))
+        y=glue(seamless(whole_beats(x) if key=='heartbeat' else x))
         seam=np.concatenate([y[-SR//2:],y[:SR//2]]);e=envelope(seam,20)
         note['szew dB']=round(float(db(e[SR//2-1200:SR//2+1200].mean())-db(envelope(y,20).mean())),1)
         return [y],abs(note['szew dB'])/6,note
-    x=highpass(x,38 if kind in('hit','steps') else 65)
+    x=highpass(x,s.get('highpass',38 if kind in('hit','steps') else 65))
     if kind=='steps':
         out=steps(x,s['longest'],s['keep']);note['kroki']=len(out)
         return out,max(0,4-len(out)),note
@@ -141,7 +150,10 @@ def process(key,s,x):
             note['wybrzmiewanie dB']=r=round(sustain(y));bad+=max(0,-22-r)/6
         fade(y,.002,min(.08,len(y)/SR/3));y=level(y,.26)
     elif kind=='whistle':
-        note['gwizdki']=b=[round(v,2) for v in blasts(y)]
+        if key!='whistleEnd' and blasts(y):
+            # One clean blast: drop the chirps around the longest tone.
+            lo,hi=max(blasts(y),key=lambda b:b[1]-b[0]);y=y[max(0,lo-int(.01*SR)):hi+int(.25*SR)].copy()
+        note['gwizdki']=b=[round((v-u)/SR,2) for u,v in blasts(y)]
         bad+=2*abs(len(b)-(3 if key=='whistleEnd' else 1))
         fade(y,.003,.06);y=level(y,.24)
     else:
@@ -151,6 +163,18 @@ def process(key,s,x):
         fade(y,.006,min(1.2,len(y)/SR/4));y=glue(y)
     if len(y)<.07*SR:bad+=5
     return [y],bad,note
+
+ears=None
+def listen(path):
+    global ears
+    ears=Ears(path) if path else None
+def measure(key,s,f):
+    kind=s['type']
+    out,bad,note=process(key,s,decode(f,2 if kind in('loop','chant','crowd') else 1))
+    if ears and out:
+        heard=ears(np.concatenate(out));note['słychać']=heard
+        bad+=sum(3*v for k,v in heard.items() if k in BAD.get(kind,[]) and not(key in('post','bar') and k in METAL))
+    return bad,int(f.stem.rsplit('_',1)[1]),out,note
 
 def pcm(x):return base64.b64encode((np.clip(x,-1,1)*32767).astype('<i2').tobytes()).decode()
 def mp3(x,rate):
@@ -164,29 +188,39 @@ def loop_mp3(x):
     assert len(back)>=len(x)+k,'loop shorter than its window'
     return data
 
+def encode(key,s,chosen,sheet):
+    """Bank data of one sound, and its takes for the listening page."""
+    kind=s['type'];final=[y for t in chosen for y in t[2]]
+    if kind in('hit','steps','whistle'):data=[pcm(y[:,0]) for y in final]
+    elif kind=='loop':data=[dict(seconds=len(y)/SR,mp3=loop_mp3(y)) for y in final]
+    else:data=[mp3(y,'80k')[0] for y in final]
+    listen=[(t[1],mp3(np.concatenate([np.pad(y,((0,SR//3),(0,0))) for y in t[2]]) if kind=='steps' else t[2][0],'112k')[0]) for t in chosen] if sheet else []
+    return data,listen
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('raw');ap.add_argument('--yamnet');ap.add_argument('--sheet');ap.add_argument('--bank')
-    o=ap.parse_args();ears=Ears(o.yamnet) if o.yamnet else None
+    ap=argparse.ArgumentParser();ap.add_argument('raw');ap.add_argument('--yamnet');ap.add_argument('--sheet');ap.add_argument('--bank');ap.add_argument('--only',help='comma separated keys')
+    o=ap.parse_args()
     sounds=json.loads((here/'sounds.json').read_text())['sounds']
+    if o.only:sounds={k:sounds[k] for k in o.only.split(',')}
     hits,clips,loops,rows,missing={},{},{},[],[]
+    # Every take is independent, so all cores measure at once.
+    jobs=[(key,s,f) for key,s in sounds.items() for f in sorted(Path(o.raw).glob(key+'_[0-9]*.mp3'))]
+    measured={}
+    with Pool(initializer=listen,initargs=(o.yamnet,)) as pool:
+        for (key,_,_),take in zip(jobs,pool.starmap(measure,jobs)):measured.setdefault(key,[]).append(take)
     for key,s in sounds.items():
-        kind=s['type'];takes=[]
-        for f in sorted(Path(o.raw).glob(key+'_[0-9]*.mp3')):
-            out,bad,note=process(key,s,decode(f,2 if kind in('loop','chant','crowd') else 1))
-            if ears and out:
-                heard=ears(np.concatenate(out));note['słychać']=heard
-                bad+=sum(3*v for k,v in heard.items() if k in BAD.get(kind,[]) and not(key in('post','bar') and k in METAL))
-            takes.append((bad,int(f.stem.rsplit('_',1)[1]),out,note))
+        kind=s['type'];takes=measured.get(key,[])
         if not takes:missing.append(key);continue
         takes.sort(key=lambda t:t[0])
         if 'use' in s:takes=sorted((t for t in takes if t[1] in s['use']),key=lambda t:s['use'].index(t[1]))
         chosen=[t for t in takes if t[2]][:1 if kind=='steps' else s['keep']]
         for bad,n,_,note in takes:print(f"{'✓' if any(n==t[1] for t in chosen) else ' '} {key}_{n} kara={bad:.2f} {note}")
-        final=[y for t in chosen for y in t[2]]
-        if kind in('hit','steps','whistle'):hits[key]=[pcm(y[:,0]) for y in final]
-        elif kind=='loop':loops[key]=[dict(seconds=len(y)/SR,mp3=loop_mp3(y)) for y in final]
-        else:clips[key]=[mp3(y,'80k')[0] for y in final]
-        rows.append((key,s,[(t[1],mp3(np.concatenate([np.pad(y,((0,SR//3),(0,0))) for y in t[2]]) if kind=='steps' else t[2][0],'112k')[0]) for t in chosen]))
+        rows.append((key,s,chosen))
+    if o.bank or o.sheet:
+        # Encoding is the slow part, so it shares the cores as well.
+        with ThreadPool() as pool:encoded=pool.starmap(encode,[(*r,bool(o.sheet)) for r in rows])
+        for (key,s,_),(data,_) in zip(rows,encoded):{'loop':loops,'chant':clips,'crowd':clips,'spot':clips}.get(s['type'],hits)[key]=data
+        rows=[(key,s,sheet) for (key,s,_),(_,sheet) in zip(rows,encoded)]
     if missing:print('BRAK:',', '.join(missing),file=sys.stderr)
     if o.bank:
         text=''.join('export const %s=%s\n'%(n,json.dumps(v)) for n,v in [('hits32',hits),('clips32',clips),('loops32',loops)])

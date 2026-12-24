@@ -46,7 +46,7 @@ const assert=require('node:assert/strict')
  for(let i=0;i<480&&!await p.isVisible('main');i++){
   if(await f.isVisible('#go'))await f.click('#go')
   else if(await f.isVisible('#feed'))await f.evaluate(()=>document.querySelector('#feed .tag')?.click())
-  else if(await f.isVisible('#next'))await f.click('#next')
+  else if(await f.isVisible('#next'))await f.evaluate(()=>document.querySelector('#next')?.click())
   else if(await f.isVisible('body.contact canvas'))await p.touchscreen.tap(194,500)
   else{
    await p.mouse.move(160,465);await p.mouse.down();await p.mouse.move(215,605);await p.mouse.up()

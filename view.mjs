@@ -158,7 +158,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }else{
     lastFrame=now
     if(effectsOwner!==state){liveEffects=createFx();effectsOwner=state}
-    if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state.weather)}
+    if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state)}
     stepFx(liveEffects,dt)
     if(camOwner!==state){cam=null;camOwner=state}
   }
@@ -370,6 +370,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const m=pace(p),speed=Math.hypot(m.vx,m.vy)
     // Legs follow the real movement only: standing still means standing.
     const running=clamp((speed-.2)/4,0,1)
+    if(active&&!recorded&&running>.3)footstep(Math.floor((time*16+(p.number||0))/Math.PI+.5),p.x,running,state.weather)
     const stride=Math.sin(time*16+(p.number||0))*running
     // One swing per kick, timed from the kick itself: the flight clock
     // restarts on a goal and would replay it.
@@ -882,7 +883,7 @@ if(typeof window!=='undefined'){
    if(document.hidden)audio.suspend().catch(()=>{})
    else if(!window.otCareer?.muted)audio.resume().catch(()=>{})
  })
- window.addEventListener('pointerdown',()=>{
+ const wake=()=>{
   if(window.otCareer?.muted)return
   try{
     if(!audio){
@@ -894,52 +895,94 @@ if(typeof window!=='undefined'){
     }
     if(audio.state!=='running')audio.resume().catch(()=>{})
   }catch{}
-})
+ }
+ window.addEventListener('pointerdown',wake)
+ window.addEventListener('pointerup',wake)
+ // A career match opens from a tap in the hub, so the teams may walk out with sound.
+ if(window.otCareer)wake()
 }
-function impactSound(e,weather){
-  if(e.kind==='goal'){weatherSound(weather,e.score,'crossed');return}
-  if(e.kind==='glove'||e.kind==='catch')weatherSound(weather,null,'saved')
-  if(e.kind==='miss'){weatherSound(weather,null,'miss');return}
-  if(['post','bar','kick','glove','net'].includes(e.kind)&&!globalThis.otCareer?.noHaptics)
-    globalThis.webkit?.messageHandlers?.impact?.postMessage(e.kind)
-  const a=audio,p=clamp(e.power??.5,0,1)
-  const kind=impactKey(e)
-  const samples=impacts[kind]||recordings[kind]||approved[kind]||bank[kind]
+const levels={ground:.32,soft:.43,longPass:.56,trap:.31,dribble:.22,tackle:.48,slide:.46,net:.58,netLow:.52,netWet:.58,sideNet:.38,roofNet:.49,
+ post:.66,bar:.7,header:.5,block:.56,catch:.53,tip:.42,punch:.62,footSave:.6,groundWet:.33,puddle:.42,groundSnow:.3,
+ run:.085,runWet:.1,runSnow:.1,dive:.42,boards:.5,fence:.42,whoosh:.24,whistleStart:.62,whistleFoul:.6,whistleEnd:.66}
+// One contact sound, placed on the pitch. The caller sets its strength.
+function strike(kind,p,{x=0,damp=1,delay=0,steady=false}={}){
+  const a=audio,samples=impacts[kind]||recordings[kind]||approved[kind]||bank[kind]
   if(!samples||a?.state!=='running'||a.currentTime-(lastHit[kind]??-1)<.085)return
-  if(kind==='ground'&&p<.1)return
   lastHit[kind]=a.currentTime
   const i=sequence[kind]=((sequence[kind]??-1)+1)%samples.length
-  const key=kind+i
+  const src=a.createBufferSource(),gain=a.createGain()
+  src.buffer=pcm(kind+i,samples[i])
+  src.playbackRate.value=steady?1:(.97+.052*p+(Math.random()-.5)*.045)*(.81+.19*damp)
+  gain.gain.value=(levels[kind]||.68)*(steady?1:.42+.58*p)*damp
+  if(damp<1){
+    const tone=a.createBiquadFilter()
+    tone.type='lowpass';tone.frequency.value=7000*damp*damp;tone.Q.value=.55
+    src.connect(tone).connect(gain)
+  }else src.connect(gain)
+  let out=gain
+  if(a.createStereoPanner){
+    out=a.createStereoPanner()
+    out.pan.value=clamp(x/30,-.45,.45)
+    gain.connect(out)
+  }
+  out.connect(master)
+  src.start(a.currentTime+delay)
+  // The soft chime of the first goal frame keeps ringing under the new aluminium.
+  if((kind==='post'||kind==='bar')&&bank[kind]){
+    const chime=a.createBufferSource(),tone=a.createBiquadFilter(),low=a.createGain(),n=i%bank[kind].length
+    chime.buffer=pcm('chime'+kind+n,bank[kind][n])
+    tone.type='lowpass';tone.frequency.value=3200;tone.Q.value=.55
+    low.gain.value=.3*(.42+.58*p)
+    chime.connect(tone).connect(low).connect(out)
+    chime.start()
+  }
+}
+function pcm(key,data){
   if(!buffers.has(key)){
-    const raw=atob(samples[i]),buf=a.createBuffer(1,raw.length/2,24000),data=buf.getChannelData(0)
-    for(let j=0;j<data.length;j++)data[j]=((raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8))<<16)/2147483648
+    const raw=atob(data),buf=audio.createBuffer(1,raw.length/2,24000),to=buf.getChannelData(0)
+    for(let j=0;j<to.length;j++)to[j]=((raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8))<<16)/2147483648
     buffers.set(key,buf)
   }
-  const src=a.createBufferSource(),gain=a.createGain()
-  src.buffer=buffers.get(key)
-  const turf=kind==='ground'||kind==='tackle'
-  const damp=turf?({rain:.84,storm:.7,snow:.58,wet:.9}[weather?.sky]||1):1
-  src.playbackRate.value=(.97+.052*p+(Math.random()-.5)*.045)*(.81+.19*damp)
-  gain.gain.value=({ground:.32,soft:.43,longPass:.56,trap:.31,dribble:.22,tackle:.48,net:.58,sideNet:.38,roofNet:.49,post:.52,bar:.55,header:.5,block:.56,catch:.53}[kind]||.68)*(.42+.58*p)*damp
-  if(kind==='post'||kind==='bar'||damp<1){
-    const tone=a.createBiquadFilter()
-    tone.type='lowpass';tone.frequency.value=turf?7000*damp*damp:3200;tone.Q.value=.55
-    src.connect(tone).connect(gain)
-    if(!turf)gain.gain.setTargetAtTime(0,a.currentTime+.073,.053)
-  }else src.connect(gain)
-  if(a.createStereoPanner){
-    const pan=a.createStereoPanner()
-    pan.pan.value=clamp((e.x||0)/30,-.45,.45)
-    gain.connect(pan).connect(master)
-  }else gain.connect(master)
-  src.start()
+  return buffers.get(key)
+}
+function impactSound(e,state){
+  const {weather}=state,info={enemy:!!state.enemyShot,save:e.save,minute:state.minute}
+  if(e.kind==='goal'){weatherSound(weather,e.score,'crossed',info);return}
+  if(e.kind==='glove'||e.kind==='catch')weatherSound(weather,null,'saved',info)
+  if(e.kind==='miss'){weatherSound(weather,null,'miss',info);return}
+  if(e.kind==='post'||e.kind==='bar')weatherSound(weather,null,'woodwork',info)
+  if(e.kind==='burst')weatherSound(weather,null,'skill',info)
+  if(['post','bar','kick','glove','net'].includes(e.kind)&&!globalThis.otCareer?.noHaptics)
+    globalThis.webkit?.messageHandlers?.impact?.postMessage(e.kind)
+  const p=clamp(e.power??.5,0,1),kind=impactKey(e,weather)
+  if(e.kind==='ground'&&p<.1)return
+  // Recordings of wet turf and snow are already soft: only dry takes are damped.
+  const damp=kind==='tackle'||kind==='slide'?({rain:.84,storm:.7,snow:.58,wet:.9}[weather?.sky]||1):1
+  strike(kind,p,{x:e.x,damp})
+}
+let lastStep
+function footstep(step,x,effort,weather){
+  if(step===lastStep)return
+  lastStep=step
+  const sky=weather?.sky
+  strike(sky==='snow'?'runSnow':['rain','storm','wet'].includes(sky)?'runWet':'run',effort,{x})
+}
+// Sounds of the referee, the ground and the replay, with the answer of the crowd.
+const pitch={kickoff:'whistleStart',second:'whistleStart',free:'whistleFoul',penalty:'whistleFoul',foul:'whistleFoul',card:'whistleFoul',end:'whistleEnd',dive:'dive',replay:'whoosh'}
+export function matchSound(cue,env,info={}){
+  if(audio?.state!=='running'||globalThis.otCareer?.muted)return false
+  const village=globalThis.otCareer?.venue==='village'
+  const kind=cue==='boards'?village?'fence':info.z<1.1?'boards':null:pitch[cue]
+  if(kind)strike(kind,info.power??.7,{x:info.x,steady:kind.startsWith('whistle')||kind==='whoosh',delay:cue==='kickoff'?.9:0})
+  if(!['dive','boards','replay'].includes(cue))weatherSound(env,info.score??null,cue,info)
+  return true
 }
 
 // A continuous filtered bed follows the current front across camera cuts.
 let ambience,lastFront
-export function weatherSound(env,score,cue){
+export function weatherSound(env,score,cue,info){
  if(!audio||audio.state!=='running'||!env||globalThis.otCareer?.muted)return
- if(stadiumMix(audio,master,env,score,globalThis.otCareer,cue))return
+ if(stadiumMix(audio,master,env,score,globalThis.otCareer,cue,info))return
  const front=env.sky+':'+env.wind
  if(front===lastFront)return
  if(!ambience){
