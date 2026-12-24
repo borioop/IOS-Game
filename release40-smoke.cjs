@@ -31,7 +31,7 @@ const fs=require('node:fs')
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{
  await Promise.all([[390,844],[320,568],[430,932]].map(async([width,height])=>{
-  const p=await b.newPage({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2}),errors=[]
+  const p=await b.newPage({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2}),errors=[]
   p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(20000)
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   const open=async save=>{

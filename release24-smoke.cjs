@@ -4,7 +4,7 @@ const fs=require('node:fs')
 ;(async()=>{
  const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
  try{
- const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
+ const p=await b.newPage({locale:'pl-PL',viewport:{width:390,height:844},hasTouch:true})
  const errors=[]
  p.on('pageerror',e=>{errors.push(String(e));console.log(String(e))})
  const html=fs.readFileSync('one-touch.html','utf8').replace('function frame(now){',`

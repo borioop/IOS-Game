@@ -92,6 +92,8 @@ function start(s){
 $('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
 const career=window.otCareer
+// The career page speaks the language of the player and lends it to the match.
+if(career)try{window.parent.ot44?.(window)}catch{}
 const exercise=career?.exercise
 const practicing=Number.isInteger(exercise)
 let attempts=0,passed=0
@@ -463,6 +465,7 @@ function listen32(){
 function begin(s){
   if(career){
     if(!practicing)s.kit=career.kit
+    s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
     if(career.entry)report.half=true

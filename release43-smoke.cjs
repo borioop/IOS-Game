@@ -9,7 +9,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  const make=number=>{const c=Object.assign(rookie('Jan Lis','Napastnik',number),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.ties[0]=60;c.previewSeed=77;return c}
  await Promise.all([[390,844],[320,568]].map(async([width,height])=>{
-  const x=await b.newContext({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1}),p=await x.newPage()
+  const x=await b.newContext({locale:'pl-PL',...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1}),p=await x.newPage()
   p.on('pageerror',e=>errors.push(e.message))
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   await p.goto('http://game.test/')

@@ -26,7 +26,7 @@ const fs=require('node:fs')
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{
  await Promise.all([[390,844],[320,568],[430,932]].map(async([width,height])=>{
-  const p=await (await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:1})).newPage(),errors=[]
+  const p=await (await b.newContext({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:1})).newPage(),errors=[]
   p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(20000)
   // The files of the app, so a page opens at once and photos come one by one.
   await p.route('http://game.test/**',r=>{

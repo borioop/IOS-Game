@@ -102,6 +102,16 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 - Przycisk „Rozpocznij mecz” jest zawsze widoczny nad dolnym menu.
 - Szczegóły: `AUDYT-v43.md`.
 
+## Wersja 44 · angielski, waluty i pomoc dla oczu
+
+- Gra myśli i zapisuje po polsku. `lang44.mjs` podmienia teksty na gotowej stronie, dlatego język można zmienić w każdej chwili, a zapisów nie trzeba przerabiać. Mecz pożycza tłumacza od strony kariery przez `window.ot44`.
+- Słownik to `words44.mjs`: jedna linia na kawałek, `Polski|English`. Zdania o innym szyku mają reguły w `rules44.mjs`.
+- Po dopisaniu nowego tekstu w grze `release44.test.mjs` pokaże, czego brakuje w słowniku. Kawałki wycina `extract44.mjs`.
+- Kod nie może czytać etykiet z ekranu, bo mogą być po angielsku. Polski oryginał daje `page44.origin(węzeł)`.
+- Kwoty pisz zawsze jako „N zł” albo „N mln zł”. Przelicznik zamieni je na €, $ lub £.
+- Pomoc dla oczu jest w `ease44.mjs`: kontrast i stroje rywala dla daltonistów. Większe litery robi `ease44()` w `hub.mjs`.
+- Przegląd: `node release44-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

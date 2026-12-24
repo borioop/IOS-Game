@@ -14,7 +14,7 @@ const fs=require('node:fs')
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{
  await Promise.all([[390,844],[320,568],[844,390]].map(async([width,height])=>{
-  const context=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
+  const context=await b.newContext({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
   const p=await context.newPage(),errors=[]
   p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(20000)
   await p.route('http://game.test/**',r=>r.fulfill({path:r.request().url().includes('match')?'one-touch.html':'career.html',contentType:'text/html'}))

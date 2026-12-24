@@ -9,7 +9,7 @@ const fs=require('node:fs')
  const exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{
- const context=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
+ const context=await b.newContext({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
  const p=await context.newPage(),errors=[]
  p.on('pageerror',e=>errors.push(String(e)))
  p.setDefaultTimeout(20000)

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 ;(async()=>{
  const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
  try{
- const p=await b.newPage()
+ const p=await b.newPage({locale:'pl-PL'})
  const {panorama}=await import('./panorama.mjs')
  const css=require('fs').readFileSync('career.html','utf8').split('<style>')[1].split('</style>')[0]
  await p.setContent('<style>'+css+'</style><main><section>'+Array.from({length:72},(_,i)=>panorama(i,'Test','A','major')).join('')+'</section></main>')

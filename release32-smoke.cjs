@@ -14,7 +14,7 @@ const fs=require('node:fs')
  },act:hit=>act(state,hit),half:()=>halfTime(state),say:(cue,info)=>matchSound(cue,state.weather,info),clear(){state.defenders=[];state.mates=[];state.players=[state.hero,state.keeper]}}
  function frame(now){`)
  async function open(options){
-   const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
+   const p=await b.newPage({locale:'pl-PL',viewport:{width:390,height:844},hasTouch:true})
    p.errors=[];p.on('pageerror',e=>p.errors.push(String(e)))
    await p.addInitScript(()=>{
      window.log32=[]
@@ -38,7 +38,7 @@ const fs=require('node:fs')
  const names=new Map(Object.entries({...clips32,...loops32}).flatMap(([k,v])=>v.map(x=>[id(x.mp3||x),k])))
  // 1. Every compressed recording decodes; loops are longer than their window.
  async function decodes(){
-   const p=await b.newPage()
+   const p=await b.newPage({locale:'pl-PL'})
    for(const [k,v] of Object.entries({...clips32,...loops32}))for(const x of v){
      const r=await p.evaluate(async mp3=>{
        const a=new OfflineAudioContext(2,48000,48000),buf=await a.decodeAudioData(Uint8Array.from(atob(mp3),c=>c.charCodeAt(0)).buffer)

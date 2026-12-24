@@ -4,7 +4,7 @@ const fs=require('node:fs')
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
  try{
-  const page=await browser.newPage({viewport:{width:390,height:844}})
+  const page=await browser.newPage({locale:'pl-PL',viewport:{width:390,height:844}})
   page.setDefaultTimeout(4000)
   const errors=[]
   page.on('pageerror',e=>{errors.push(e);console.error(e)})

@@ -9,7 +9,7 @@ const assert=require('node:assert/strict')
  c.season=2;c.energy=64;delete c.badgeNotice
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
  try{await Promise.all([[320,568],[375,667],[393,852],[430,932]].map(async([width,height])=>{
-  const p=await (await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true})).newPage()
+  const p=await (await b.newContext({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true})).newPage()
   p.setDefaultTimeout(9000)
   const errors=[],size=width+'×'+height;p.on('pageerror',e=>errors.push(e.message))
   await p.route('http://game.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):r.fulfill({path:'ios/Web/'+(f||'index.html')})})

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 ;(async()=>{
  const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
  try{
- const p=await b.newPage({hasTouch:true,viewport:{width:390,height:844}})
+ const p=await b.newPage({locale:'pl-PL',hasTouch:true,viewport:{width:390,height:844}})
  p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))})
  p.on('pageerror',console.error)
  p.setDefaultTimeout(7500)

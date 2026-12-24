@@ -294,6 +294,11 @@ export function render(c,w,h,state,overlay,recorded=null) {
       oval(0,0,.76,.35,'#081530bb',.19)
       oval(0,0,.76,.35,'#cbff64',.10)
     }
+    // Colour-blind mode: our players stand on a ring, the rivals on a square.
+    if(state.clear44&&p!==hero){
+      if(p.team==='home')oval(0,0,.62,.3,'#ffffffd0',.07)
+      else{c.beginPath();c.rect(-.56,-.24,1.12,.48);c.lineWidth=.2;c.strokeStyle='#101a2e';c.stroke();c.lineWidth=.1;c.strokeStyle='#ffb000';c.stroke()}
+    }
     if(p===hero){
       oval(0,0,.81,.38,'#5fffd02e')
       oval(0,0,.8,.39,'#071f35cc',.18)

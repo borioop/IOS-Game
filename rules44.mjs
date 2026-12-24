@@ -1,0 +1,26 @@
+// v44: phrases whose word order or grammar differs in English. They run before the
+// dictionary, on the whole text of a node.
+export const nth44=n=>n+(/1[123]$/.test(n)?'th':['th','st','nd','rd'][n%10]||'th')
+const letters={M:'P',Z:'W',R:'D',P:'L',CK:'CS'}
+const months={sty:'Jan',lut:'Feb',mar:'Mar',kwi:'Apr',maj:'May',cze:'Jun',lip:'Jul',sie:'Aug',wrz:'Sep',paź:'Oct',lis:'Nov',gru:'Dec'}
+const long='stycznia January lutego February marca March kwietnia April maja May czerwca June lipca July sierpnia August września September października October listopada November grudnia December'.split(' ')
+const rounds={2:'Semi-final',4:'Quarter-final',8:'Round of 16',16:'Round of 32',32:'Round of 64',64:'Round of 128'}
+export const rules44=[
+ // A cup round, but not the counter "league phase · 1/8".
+ [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>rounds[n]],
+ [/(\d) (sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|lis|gru)(?!\p{L})/gu,(_,d,m)=>d+' '+months[m]],
+ [new RegExp('(\\d) ('+long.filter((_,i)=>i%2===0).join('|')+')(?!\\p{L})','gu'),(_,d,m)=>d+' '+long[long.indexOf(m)+1]],
+ // Column heads and results: matches, won, drawn, lost, clean sheets.
+ [/^(M|Z|R|P|CK)$/,t=>letters[t]],
+ [/Na papierze jesteście na (\d+)\. miejscu z (\d+)\. (.+) papierowi nie wierzy/,(_,a,b,who)=>'On paper you are '+nth44(a)+' of '+b+'. '+who+' does not believe in paper'],
+ [/(\d+)\. (miejsc[eu]|poziom)(?!\p{L})/gu,(_,n,what)=>nth44(n)+(what==='poziom'?' level':' place')],
+ [/od (\d+) mecz\S* bez spotkania, więź słabnie/,'$1 matches without meeting, the bond is weakening'],
+ [/· cel (\d+)\.(?!\d)/g,(_,n)=>'· target '+nth44(n)],
+ [/(\d+) sez\./g,(_,n)=>n+(n==='1'?' season':' seasons')],
+ [/· do końca (?=\d)/g,'· until the end of '],
+ [/(\d+)[ \u00a0]lata\b/g,'$1 years'],
+ [/Noga (prawa|lewa)/g,(_,s)=>(s==='prawa'?'Right':'Left')+' foot'],
+ [/Ocena ogólna ([\d,]+) na 100/,'Overall rating $1 out of 100'],
+ [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
+ [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
+]

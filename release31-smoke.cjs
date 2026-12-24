@@ -4,7 +4,7 @@ const assert=require('node:assert/strict')
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
  try{
  const width=Number(process.argv[2]||390),height=Number(process.argv[3]||844)
- const p=await b.newPage({viewport:{width,height},hasTouch:true,isMobile:true})
+ const p=await b.newPage({locale:'pl-PL',viewport:{width,height},hasTouch:true,isMobile:true})
  const errors=[]
  p.on('pageerror',e=>errors.push(String(e)))
  p.setDefaultTimeout(15000)

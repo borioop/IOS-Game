@@ -27,6 +27,8 @@ import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept,athlete} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
+import {coins44,set44,keep44,watch44} from './lang44.mjs'
+import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
 const exercises=['Drybling 1 na 1','Strzał na bramkę','Wolej','Podanie w środku pola','Rzut wolny','Rzut karny']
@@ -54,7 +56,7 @@ function starPanel(){
   const [games,ability,limit,form]=next
   return html+'<strong>Cel · '+(level+1)+' ★</strong>'+
     row('Występy',c.played+' / '+games)+meter(Math.min(100,c.played/games*100))+
-    row('OVR',rating(c)+' / '+ability)+row('Średnia ocen · do 20 gier', (avg?avg.toLocaleString('pl-PL',{minimumFractionDigits:2}):'—')+' / '+form.toLocaleString('pl-PL'))+
+    row('OVR',rating(c)+' / '+ability)+row('Średnia ocen · do 20 gier', (avg?avg.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}):'—')+' / '+form.toLocaleString('pl-PL'))+
     (limit<3?row('Poziom ligi',tier<=limit?'Spełniony':limit===1?'1.':'1. lub 2.'):'')+'</div>'
 }
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
@@ -68,6 +70,9 @@ function nav(){
 const meter=v=>'<meter max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
+// v44: language, currency and help for the eyes. The first launch follows the phone.
+const lang=()=>read('ot.lang')||(/^pl/i.test(navigator.language||'')?'pl':'en')
+const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
 function read(key){
   try{
@@ -463,13 +468,14 @@ function refreshBoards(){
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       ids.map((id,j)=>{
-        const [pts,gf,ga,form,won=0,draw=0,lost=0]=e.table[id]
+        // A saved career gives null for a column nobody filled yet.
+        const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
         const up=w.events.find(t=>t.kind==='playoff'&&t.d===i),down=w.events.filter(t=>t.kind==='playoff'&&t.upper===i)
         const drop=down.reduce((n,t)=>n+t.direct+Number(!!t.four),0)
         const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
         return '<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
-          [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,form].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+          [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
@@ -528,7 +534,7 @@ function refreshBoards(){
     let place=0
     ranked.forEach((p,j)=>{if(!j||ranked[j-1][key]!==p[key])place=j+1;p.place=place})
     const rows=ranked
-    const label=el.querySelectorAll('.rankTabs button')[metric].textContent
+    const label=page44.origin(el.querySelectorAll('.rankTabs button')[metric].firstChild)
     el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp'][metric],'Klasyfikacje',label,'minor')
     el.querySelectorAll('.rankTabs button').forEach((b,j)=>b.classList.toggle('selected',j===metric))
     const entry=p=>'<div class="runner '+(!p.id?'mine':'')+'"><b>'+p.place+'</b><div>'+esc(p.name)+'<small>'+team(p.club)+'</small></div><span>'+p.m+'</span><strong>'+(key==='r'?p.r.toFixed(1).replace('.',','):Number(p[key].toFixed(2)))+'</strong></div>'
@@ -879,11 +885,12 @@ function trophyRoom28(){
  [...(c.archive||[])].reverse().map(a=>a.honors.filter(h=>h!=='Spadek').map(h=>card(h,seasonLabel(a.season)+' · '+a.team)).join('')).join('')+'</div>'+ballon33()
 }
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
+const pick44=(title,id,list,now)=>'<div class="pick44"><span>'+title+'</span><div class="segments361" role="group" aria-label="'+title+'">'+list.map(([k,name])=>'<button data-id="'+id+k+'" aria-pressed="'+(k===now)+'">'+name+'</button>').join('')+'</div></div>'
 function content(){
 
   if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c)):'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
-  if(page==='settings')return panorama('ustawienia','Kariery','Zapisy na tym urządzeniu','major')+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -996,6 +1003,7 @@ function pickers(){
 }
 
 function draw(){
+  keep44(c?.name)
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
   if(c?.world)c.highStar=starRating(c)
   const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())
@@ -1081,6 +1089,7 @@ function play(){
 }
 function launch(options){
   const config={...options,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
+  if(read('ot.colors')){config.clear44=true;if(config.kit)config.kit=kit44(config.kit)}
   // The match page has no photos of its own, so it gets the one it needs.
   if(c.world&&options.exercise==null&&!options.trial){
     const joy=chosen39(c),probe=root.appendChild(document.createElement('i'))
@@ -1133,6 +1142,12 @@ root.onclick=e=>{
   const n=Number(id.match(/\d+$/)?.[0])
   if(id.startsWith('drawer43x'))return drawer43(e.target.closest('.trophyCase'),n)
   if(id==='home'||id==='settings')page=id
+  else if(/^(lang|coin|big|contrast|colors)44/.test(id)){
+    const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)
+    try{store().setItem('ot.'+k,JSON.stringify(v||!read('ot.'+k)))}catch{unavailable=true}
+    const y=scrollY
+    ease44();speak44();draw();scrollTo(0,y);return
+  }
   else if(id==='haptic'){try{store().setItem('ot.noHaptics',JSON.stringify(!read('ot.noHaptics')))}catch{unavailable=true}}
   else if(id==='sound'){try{store().setItem('ot.muted',JSON.stringify(!read('ot.muted')))}catch{unavailable=true}}
   else if(id==='demo'){demo=true;c=example();page='home'}
@@ -1170,7 +1185,7 @@ root.onclick=e=>{
   else if(id.startsWith('join'))joinTeam(c,n)
   else if(id==='resultOK'&&c.stage==='report')c.reportStep=c.story!=null?'decision':'result'
   else if(id.startsWith('choice')&&c.stage==='report'&&c.reportStep==='decision'){
-    const pic=eventArt(c.story,c.season),label=e.target.closest('button').firstChild.textContent
+    const pic=eventArt(c.story,c.season),label=page44.origin(e.target.closest('button').firstChild)
     const old=c.log.length
     if(chooseStory(c,n)){
       c.report.choice={pic,label:esc(label),effects:esc(c.log[c.log.length-old-1].split(' · ').slice(1).join(' · '))}
@@ -1264,4 +1279,25 @@ root.onclick=e=>{
   }else page=id
   save();draw()
 }
+// The screen follows the settings at once, the match page asks for the same.
+let page44={origin:n=>n.data}
+const wide44=matchMedia('(orientation:landscape)')
+wide44.addEventListener('change',()=>{if(read('ot.big'))ease44()})
+function ease44(){
+  // A narrower page on the same glass makes every letter a fifth larger.
+  const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
+  const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
+  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1')+',viewport-fit=cover'
+  document.body.classList.toggle('colors44',!!read('ot.colors'))
+  contrast44(document,!!read('ot.contrast'))
+}
+function speak44(){
+  set44(lang(),coin(),window.miss44)
+  keep44(c?.name)
+  page44.all?.()
+}
+window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!read('ot.contrast'))}
+speak44()
+page44=watch44(window)
+ease44()
 draw()

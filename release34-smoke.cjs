@@ -16,7 +16,7 @@ const types={'.svg':'image/svg+xml','.html':'text/html','.webp':'image/webp','.w
  const exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{
-  const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),bad=[]
+  const p=await b.newPage({locale:'pl-PL',viewport:{width:390,height:844},hasTouch:true,isMobile:true}),bad=[]
   p.on('pageerror',e=>bad.push(String(e)))
   p.on('console',m=>['warning','error'].includes(m.type())&&!m.text().includes('404')&&bad.push(m.text()))
   p.on('response',r=>r.status()>399&&!r.url().endsWith('favicon.ico')&&bad.push(r.url()))

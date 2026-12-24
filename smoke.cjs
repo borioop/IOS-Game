@@ -7,7 +7,7 @@ const assert=require('node:assert/strict')
  const exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const browser=await chromium.launch(exe?{executablePath:exe}:{})
  try{
- const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ const page=await browser.newPage({locale:'pl-PL',viewport:{width:390,height:844},hasTouch:true,isMobile:true})
  const errors=[]
  page.on('pageerror',e=>{errors.push(e);console.error(e)})
  page.setDefaultTimeout(8000)
