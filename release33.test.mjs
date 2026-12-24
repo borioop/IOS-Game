@@ -188,8 +188,8 @@ test('the mesh sags under the ball and is flat again afterwards',()=>{
 
 // ---- the Golden Ball
 test('the Golden Ball needs the Champions League, the World Cup or the Euros',()=>{
- for(const name of ['Liga Mistrzów','Liga Mistrzów Europy','Mistrzostwa świata','Mistrzostwa świata 2030','Mistrzostwa Europy'])assert.ok(major33(name),name)
- for(const name of ['Mistrzostwo · Ekstraklasa','Puchar kraju','Liga Europy','Awans','Król strzelców',undefined])assert.ok(!major33(name),String(name))
+ for(const name of ['Liga Elity','Mistrzostwa świata','Mistrzostwa świata 2030','Mistrzostwa Europy'])assert.ok(major33(name),name)
+ for(const name of ['Mistrzostwo · Liga Polska 1','Puchar kraju','Puchar Kontynentu','Awans','Król strzelców',undefined])assert.ok(!major33(name),String(name))
 })
 test('winning only the domestic league never gives the Golden Ball',()=>{
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0})
@@ -206,9 +206,9 @@ test('winning only the domestic league never gives the Golden Ball',()=>{
   }
   const a=c.archive.at(-1),major=a.honors.some(major33)
   titles+=a.honors.some(h=>h.startsWith('Mistrzostwo'))
-  ours+=a.honors.includes('Złota Piłka')
-  assert.ok(a.winners['Złota Piłka'],'somebody wins it')
-  if(a.honors.includes('Złota Piłka'))assert.ok(major,a.honors.join())
+  ours+=a.honors.includes('Kryształowa Piłka')
+  assert.ok(a.winners['Kryształowa Piłka'],'somebody wins it')
+  if(a.honors.includes('Kryształowa Piłka'))assert.ok(major,a.honors.join())
   // Everybody on the shortlist won one of the three tournaments.
   for(const p of ballon33(c))assert.ok(p.titles33.length&&p.titles33.every(major33))
   // From the third season the club plays in the Champions League.

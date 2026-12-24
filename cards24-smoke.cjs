@@ -23,7 +23,7 @@ const assert=require('node:assert/strict')
  c.played=14
  c.arcs21={}
  for(const [i,name] of [[5,'Lena'],[6,'Artur'],[4,'Wojciech Krawczyk']]){
-   c.arcs21[i]={name,club:'Aviator Świdnik',season:1,trust:72,path:[{played:2,season:1,j:0,index:0},{played:7,season:1,j:1,index:1}]}
+   c.arcs21[i]={name,club:'Śmigło Świdnik',season:1,trust:72,path:[{played:2,season:1,j:0,index:0},{played:7,season:1,j:1,index:1}]}
  }
  c.pledge22={i:1,count:4,remaining:2,reward:3}
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)

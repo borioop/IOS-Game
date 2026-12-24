@@ -1,4 +1,4 @@
-import {venues} from './venues.mjs'
+import {seats42} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
@@ -99,7 +99,7 @@ export function division(w){return w.divisions.findIndex(a=>a.includes(w.me))}
 export function title(d){return leagues[d][0]}
 export function info(w,i){
   const level=w.power[i]
-  const [stadium,capacity,provisional=false]=venues[teamData[i][0]]||['Brak danych',null,true]
+  const seats=seats42[i],capacity=seats?Math.abs(seats):null,provisional=!(seats>0)
   return {level,capacity,stadium:'Stadion · '+team(i),provisional,budget:level*level*8,reputation:clamp(Math.round((level+(w.coeff[country(i)]||10))/1.2)),color:teamData[i][1],accent:teamData[i][2]}
 }
 // Circle method. Mirror fixtures in the second half, including home advantage.
@@ -190,7 +190,7 @@ function season(c){
   const groups=w.groups||nationGroups
   for(const letter of 'ABCD'){
     const ids=Object.entries(groups).filter(([g])=>g[0]===letter).flatMap(([,a])=>a)
-    const t=add(w,'Liga Narodów · '+letter,'national',ids,[38,48,98,108,158,168].concat(letter==='A'?[368,488,498]:[]),true)
+    const t=add(w,'Dywizja Narodów · '+letter,'national',ids,[38,48,98,108,158,168].concat(letter==='A'?[368,488,498]:[]),true)
     t.phase=6;t.size=letter==='D'?3:4;t.letter=letter
   }
   if(c.season%2===0){
@@ -401,15 +401,17 @@ function seek(c){
   finish(c)
 }
 // Player identities survive promotion and transfers. Replacement ids start a new generation.
-const first='Leon Jan Leo Enzo Kai Noa Luis Hugo Alex Sam Omar Thiago Max Adam Eric Marco Emil Ian Luca Kamil Noah Rui'.split(' ')
-const last='Vega Lima Silva Kłos Ramos Pinto Park Wilk Santos Ito Gil Nowak Kato Diallo Chen Rossi King Fox Cruz Melo Costa Sato Kim Neri Marin Solis Novak Ali Roy Berg Mori'.split(' ')
+const first='Leon Jan Leo Enzo Kai Noa Luis Hugo Alex Sam Omar Tiago Max Adam Eric Marco Emil Ian Luca Kamil Noah Rui'.split(' ')
+const last='Vega Lindahl Serrano Kłos Renner Pintor Arden Wilk Salgado Itoya Falk Nowacki Katori Dembari Cheng Rossetti Kingsley Foxton Cruzado Melis Castell Satori Kimura Nerini Marinov Solis Novotny Alami Royce Bergman Morita Okoro'.split(' ')
+// Every first name can meet every surname, so release42.test.mjs checks that no
+// pair is a known footballer.
 const localNames=[
- ['Jan Jakub Michał Kamil Piotr Oskar Alan Gabriel Krzysztof Marcel Szymon Mateusz Patryk Wojciech Filip Paweł','Wójcik Nowicki Sawicki Bielecki Malec Król Pawlik Gajda Borkowski Wilk Bąk Mazur Dudek Zając Kowal Górski Szczepaniak Duda Cieślak Mucha Sikora Krawczyk Maj Lis'],
- ['Joe Theo Jordan Aaron Ethan Finn Kai James Cole Harvey Nathan Archie Lewis Harry Jack Alfie','Reed Moss Palmer Edwards Hartley Nolan Taylor Morgan Shaw Harrison Walker Scott Campbell Jameson Gray Brooks Harris Burns Hall White Hill Foster Porter Wright'],
- ['José Mateo Pablo Hugo Diego Álvaro Rafa Iker Gavi Andrés Mario Daniel Sergio Iván Carlos Alejandro','García Ramos Pérez Soto Blanco Ríos Alonso Vega Navarro Torres Gil Muñoz Luna Santos López Suárez García-Ruiz Prieto Gómez Domínguez Costa Campos Díaz Romero'],
- ['Luca Matteo Lorenzo Marco Diego Simone Pietro Gino Andrea Paolo Alessandro Enzo Davide Fabio Antonio Carlo','Conti Romano Bassi Gallo Ricci Ferrari Rossi Esposito Bruno Moretti Leone Costa De-Luca Ferri Villa Marchetti Martini Gatti Greco Bianchi Giordano Neri Fabbri Russo'],
- ['Erik Jonas Leon Karl Tobias Paul Max Lukas Noah Felix Julian Elias Timo Niklas David Lars','Müller Schmidt Hoffmann Roth Richter Keller Bauer Lang Fischer Wagner Meyer Becker Vogt Braun Koch Kaiser Brandt Wolf Schulz Scholz König Stein Schäfer Weiss'],
- ['Théo Jules Hugo Lucas Malik Amine Karim Léo Nathan Mathis Paul Enzo Tom Louis Alexandre Maxime','Martin Petit Robert Moreau Diallo Girard Garnier Leroy Roux Blanc Lefèvre Mercier Lambert Bernard Durand Laurent Dubois Morel Simon Chevalier Fontaine Perrin Dupont Henry']
+ ['Jan Jakub Michał Kamil Piotr Oskar Alan Gabriel Krzysztof Marcel Szymon Mateusz Patryk Wojciech Filip Paweł','Wójcik Nowicki Sawicki Bielecki Malec Kruczek Pawlik Gajda Borkowski Wilk Sroka Mazur Rutka Zając Kowal Górski Szczepaniak Olcha Cieślak Modrzew Zięba Krawczyk Maj Lis'],
+ ['Joe Theo Jordan Aaron Ethan Finn Kai James Cole Harvey Nathan Archie Lewis Harry Jack Alfie','Reeve Moss Ashdown Eddowes Hartley Nolan Thackray Morley Selwyn Hargrave Wexford Scotney Calder Jamieson Garside Brookes Hadley Burnside Halloran Whitlock Hollis Fenner Portman Wainwright'],
+ ['José Mateo Pablo Hugo Diego Álvaro Rafa Iker Gael Andrés Mario Daniel Sergio Iván Carlos Alejandro','Soto Barrera Ríos Vega Moncada Luna Pradera Campos Arrieta Belmonte Cabañas Espinar Fajardo Galindo Herranz Ibarra Valcárcel Montalvo Naranjo Olmedo Pastrana Quiroga Robledo Salcedo'],
+ ['Luca Matteo Lorenzo Marco Diego Simone Pietro Gino Andrea Paolo Alessandro Enzo Davide Fabio Antonio Carlo','Albani Bellandi Caruso Damiani Fantini Galvani Lombardi Mancuso Nardi Orlandi Pagani Quaranta Ravelli Salvetti Tedesco Urbani Valenti Zambelli Cattani Fiorini Lanza Marinelli Olivieri Castelli'],
+ ['Erik Jonas Leon Karl Tobias Paul Max Lukas Noah Felix Julian Elias Timo Niklas David Lars','Aumann Brenner Dressler Eichhorn Falkner Grunwald Hollmann Imhof Kessler Lindner Mertens Nagel Ostermann Pfeiffer Reuter Sattler Thiele Ulrich Vollmer Wendt Zeller Bachmann Rosner Steinhoff'],
+ ['Théo Jules Hugo Lucas Malik Amine Karim Léo Nathan Mathis Paul Enzo Tom Louis Alexandre Maxime','Aubert Bellanger Carpentier Delmas Esnault Fournel Gaillard Hamelin Jourdan Kessous Lemaire Marchal Noël Ollier Pasquier Renaud Sauvage Tessier Vasseur Wallon Colin Briand Chauvin Moulin']
 ].map(pool=>pool.map(text=>text.split(' ')))
 function rosterName(c,id,base){
   const pool=c.world.localNames&&localNames[country(base)]
@@ -567,8 +569,8 @@ export function leaders(c,t){
 // Cup or the Euro this season and played in it for the winning side. Among
 // them the best season decides: the numbers of the three tournaments and the
 // league, where a goal counts for more in a stronger league.
-// A loaded save calls the first of them simply "Liga Mistrzów".
-export const major33=name=>/^(Liga Mistrzów|Mistrzostwa (świata|Europy))/i.test(name||'')
+// A loaded save calls the first of them simply "Liga Elity".
+export const major33=name=>/^(Liga Elity|Mistrzostwa (świata|Europy))/i.test(name||'')
 export function ballon33(c){
   const w=c.world,found=new Map()
   for(const e of w.events.filter(e=>major33(e.name)&&e.winner!=null))
@@ -603,7 +605,7 @@ export function scouting31(c){
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
   const honors=(closed?last:before)?.honors||[]
-  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Złota Piłka|Złoty But)/.test(h)?2:h==='Spadek'?-1:.7),0)
+  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
   const previous=earlier.length?output31({role:c.role,goals:total('goals'),assists:total('assists'),
@@ -865,8 +867,8 @@ function finish(c){
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
   const winners={}
   for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Złota Piłka':ballon33(c)})){
-    const p=label==='Złota Piłka'?pool[0]:best(pool)
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':ballon33(c)})){
+    const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
   const xi=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>local.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
@@ -881,7 +883,7 @@ function finish(c){
     const top=['g','a','points'].map((key,i)=>{
       board.sort((a,b)=>b[key]-a[key])
       if(e.kind!=='playoff'&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
-        honors.push(!e.name&&i===0?'Złoty But':['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
+        honors.push(!e.name&&i===0?'Kryształowy But':['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
       return board[0]?.[key]?[board[0].id,board[0][key]]:null
     })
     return [e.name||'Świat',e.winner,...top]

@@ -19,8 +19,8 @@ const fs=require('node:fs')
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0})
  sign(c,0);c.event=false
  c.world.tenure=7;c.ties=[72,64,58,40,35];c.cash=18400
- c.archive=[{season:1,team:'Test',tier:1,honors:['Mistrzostwo · Ekstraklasa','Złota Piłka'],winners:{'Złota Piłka':'Jan Lis'}},
-  {season:2,team:'Test',tier:1,honors:['Liga Mistrzów','Złota Piłka'],winners:{'Złota Piłka':'Jan Lis'}}]
+ c.archive=[{season:1,team:'Test',tier:1,honors:['Mistrzostwo · Liga Polska 1','Kryształowa Piłka'],winners:{'Kryształowa Piłka':'Jan Lis'}},
+  {season:2,team:'Test',tier:1,honors:['Liga Elity','Kryształowa Piłka'],winners:{'Kryształowa Piłka':'Jan Lis'}}]
  const match=html=>html.replace('function frame(now){',`
  window.live33={start(kind,change){feed=null;feedBox.hidden=true;document.body.classList.remove('feeding');const s=create(kind);change?.(s);start(s);return s}}
  function frame(now){`)
@@ -69,7 +69,7 @@ const fs=require('node:fs')
  await p.tap('nav [data-id=profile]')
  const cups=(await p.locator('.cups28').innerText()).match(/złota piłka/gi)
  assert.equal(cups?.length,1)
- assert.ok(await p.getByText('Kto zdobywa Złotą Piłkę?').count())
+ assert.ok(await p.getByText('Kto zdobywa Kryształową Piłkę?').count())
 
  // 3. A lob over the rival in front, played with a finger.
  let seed=0

@@ -22,6 +22,7 @@ import {lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel} from './stories.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
+import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept,athlete} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
@@ -81,7 +82,7 @@ function read(key){
       store().setItem(key,copy)
     }
     if(p?.world){
-      for(const event of p.world.events||[])if(event.name==='Liga Mistrzów Europy')event.name='Liga Mistrzów'
+      names42(p)
       for(const a of p.archive||[]){
         if(a.tier==null){
           const last=p.history?.findLast(g=>g.season===a.season&&g.kind==='league')
@@ -92,9 +93,9 @@ function read(key){
           if(a.winners?.['Gracz świata']===p.name)delete a.winners['Gracz świata']
         }
         // v33: no Golden Ball without the Champions League, a World Cup or a Euro.
-        if(a.honors.includes('Złota Piłka')&&!a.honors.some(major33)){
-          a.honors=a.honors.filter(h=>h!=='Złota Piłka')
-          if(a.winners?.['Złota Piłka']===p.name)delete a.winners['Złota Piłka']
+        if(a.honors.includes('Kryształowa Piłka')&&!a.honors.some(major33)){
+          a.honors=a.honors.filter(h=>h!=='Kryształowa Piłka')
+          if(a.winners?.['Kryształowa Piłka']===p.name)delete a.winners['Kryształowa Piłka']
         }
       }
     }
@@ -409,7 +410,7 @@ function boards(){
     '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · złoty but','Historia świata','Historia klubu','Historia kadry'],d)+
     '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+
     '<div id="rankings"></div><div id="archive"></div></div>'+
-    '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Mistrzów.</p>'
+    '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.</p>'
 }
 function rounds27(e,w){
  const names=['Baraż','1/8 finału','Ćwierćfinał','Półfinał','Finał']
@@ -474,12 +475,12 @@ function refreshBoards(){
     if(e.kind==='league'){
       if(leagues[i][2]===1){
         const [cl,el,co]=places22(w)[leagues[i][1]]
-        html+='<div class="paper">'+row('Liga Mistrzów','TOP '+cl)+row('Puchar Europy',el+' miejsca')+row('Puchar Konferencji',String(co))+'<p>Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Europy, jeśli nie gra w Lidze Mistrzów.</p></div>'
+        html+='<div class="paper">'+row('Liga Elity','TOP '+cl)+row('Puchar Kontynentu',el+' miejsca')+row('Puchar Odkrywców',String(co))+'<p>Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.</p></div>'
       }
       const four=w.events.some(t=>t.four&&t.d===i)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'
-      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(leagues[i][2]<3?'<em>Spadek</em>':'')+'</p>'+guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Mistrzów w kolejnym sezonie.')
+      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(leagues[i][2]<3?'<em>Spadek</em>':'')+'</p>'+guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.')
       html+='<details><summary>Terminarz · '+(2*e.ids.length-2)+' kolejki</summary>'+Array.from({length:2*(e.ids.length-1)},(_,k)=>{
         const size=e.ids.length/2
         const games=e.games.slice(size*k,size*(k+1))
@@ -864,13 +865,13 @@ function armband28(){
  <defs><linearGradient id="weave"><stop stop-color="#795511"/><stop offset=".14" stop-color="#e2aa17"/><stop offset=".43" stop-color="#fff68a"/><stop offset=".76" stop-color="#ffd32f"/><stop offset="1" stop-color="#946109"/></linearGradient><pattern id="rib" width="1.1" height="2" patternUnits="userSpaceOnUse"><path stroke="#503404" opacity=".22" stroke-width=".34" d="M0 0v2"/></pattern><path id="band" d="M0 4Q20 11 45 4L44 34Q22 42 1 34Z"/></defs>
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
-const ballon33=()=>guide('Kto zdobywa Złotą Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Mistrzów, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')
+const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''
  const card=(name,label)=>{
   const shape=name.includes('But')||name.includes('strzelców')?'M4 13H18L22 23L40 31V38H4Z':name.includes('Piłka')?'M24 3A16 16 0 1 1 23.99 3M24 11L16 17L19 26H29L32 17Z':/Gracz|Zawodnik|MVP|asystent/.test(name)?'M24 2L30 15L45 17L34 27L37 42L24 35L11 42L14 27L3 17L18 15Z':'M9 5H39Q38 28 27 30V36H34V40H14V36H21V30Q10 28 9 5M10 10H3Q3 23 15 24M38 10H45Q45 23 33 24'
-  return '<article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="url(#gold28)" fill-rule="evenodd" stroke="#ffe19c" d="'+shape+'"/><path stroke="#b48b52" stroke-width="3" d="M10 45H38"/></svg><small>'+esc(label)+'</small>'+esc(name.replace('Liga Mistrzów Europy','Liga Mistrzów'))+'</article>'
+  return '<article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="url(#gold28)" fill-rule="evenodd" stroke="#ffe19c" d="'+shape+'"/><path stroke="#b48b52" stroke-width="3" d="M10 45H38"/></svg><small>'+esc(label)+'</small>'+esc(name)+'</article>'
  }
  return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+'<svg width="0" height="0"><linearGradient id="gold28"><stop stop-color="#af6611"/><stop offset=".4" stop-color="#fff9ae"/><stop offset=".75" stop-color="#d49624"/><stop offset="1" stop-color="#fff1bc"/></linearGradient></svg><div class="cups28">'+
  card('Zawodnik meczu','Kariera × '+w.stars)+w.loyalty.map(x=>card(x,'Klub')).join('')+

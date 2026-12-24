@@ -3,7 +3,7 @@
 Punkt „inteligencja zawodników, bramkarze i balans” z pierwotnego planu oraz rozdział 9.1 opisu kariery: siła rywala ma być czuć w pierwszej akcji meczu.
 
 ## Co było nie tak
-Między najsłabszym a najlepszym bramkarzem było 4 pkt proc. różnicy w obronionych strzałach (11% i 15%), a obrońcy z trzeciej ligi biegali tak samo jak z Ligi Mistrzów.
+Między najsłabszym a najlepszym bramkarzem było 4 pkt proc. różnicy w obronionych strzałach (11% i 15%), a obrońcy z trzeciej ligi biegali tak samo jak z Ligi Elity.
 
 ## Co się zmieniło
 - **Bramkarz i obrona to prawdziwi piłkarze z kadry rywala.** Gdy klub sprzeda bramkarza, zagrasz przeciw komuś innemu.

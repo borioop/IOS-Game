@@ -89,6 +89,10 @@ Historie klubów, rynek, trenerzy i strona lata są w `world40.mjs`. Moduł nie 
 
 `rival41.mjs` bierze bramkarza i czterech obrońców rywala z jego kadry i zamienia ich poziom na ruch: `hands41` i `spills41` w `keeper.mjs` oraz `rival41` w `game.mjs`. Testy przed kontraktem grają na starych wartościach. Przegląd: `node release41-smoke.cjs [folder]`.
 
+## Wersja 42 · własny świat nazw
+
+Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to stały numer klubu w zapisie. `names42.mjs` zmienia nazwy w starych zapisach i rozpoznaje je po skrócie. Przegląd: `node release42-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

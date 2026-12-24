@@ -36,7 +36,7 @@ const assert=require('node:assert/strict')
  for(const group of 'ABC')assert.ok(labels.some(label=>label.includes('grupa '+group)))
  c.origin=0
  await load();await snap('offers')
- assert.equal(await p.locator('.offerLeague').filter({hasText:'Druga Liga Polska'}).count(),3)
+ assert.equal(await p.locator('.offerLeague').filter({hasText:'Liga Polska 3'}).count(),3)
  assert.equal(await p.locator('nav').count(),0);await click('sign0');await snap('event');assert.equal(await p.locator('nav button').nth(2).textContent(),'Graj')
  sign(c,0)
  Object.assign(c,{event:false,stage:'report',story:56,week:1,report:{score:[3,0],rating:10,goals:3,assists:0,passes:1,completedPasses:1,shots:4,onTarget:3,duels:1,wonDuels:1,energyUsed:18}})

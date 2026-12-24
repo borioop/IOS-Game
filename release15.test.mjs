@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {teams,leagues} from './season26.mjs'
-import {venues} from './venues.mjs'
+import {seats42} from './venues.mjs'
 import {info,selection,starRating,upcoming} from './world.mjs'
 import {sign,rookie,setup} from './career.mjs'
 import {climate} from './weather.mjs'
@@ -14,16 +14,16 @@ function player(){
 }
 test('venues cover the complete season list and survive changes in strength',()=>{
  const w=player().world
- assert.equal(Object.keys(venues).length,536)
+ assert.equal(seats42.length,536)
  teams.forEach(([name],i)=>{
   const data=info(w,i)
   assert.equal(data.stadium,'Stadion · '+name)
-  assert.ok(data.capacity>0||name==='Scafati Gialloblu'&&data.capacity===null)
+  assert.ok(data.capacity>0||name==='Scafati Sarno'&&data.capacity===null)
   w.power[i]=99
   assert.equal(info(w,i).capacity,data.capacity)
  })
- assert.equal(venues['Sandecjusz Nowy Sącz'][1],8111)
- assert.equal(venues.Polska[1],58580)
+ assert.equal(Math.abs(seats42[teams.findIndex(t=>t[0]==='Lach Nowy Sącz')]),8111)
+ assert.equal(Math.abs(seats42[teams.findIndex(t=>t[0]==='Polska')]),58580)
 })
 test('ten perfect appearances cannot lead to stardom',()=>{
  const c=player()
