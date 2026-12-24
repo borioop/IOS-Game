@@ -22,6 +22,7 @@ const gaps=await new Promise(done=>{const list=[];let last;const tick=now=>{if(l
 gaps.sort((a,b)=>a-b)
 out.frameMedian=+gaps[120].toFixed(1);out.frameP95=+gaps[228].toFixed(1)
 const sound=await w.fetch('./sounds/match19-kick-0.pcm');out.sound=sound.status+' '+(await sound.arrayBuffer()).byteLength
+const art=await w.fetch('./assets/tactics361.svg');out.svg=art.status+' '+art.headers.get('content-type')
 const ctx=new w.AudioContext(),mp3=await (await w.fetch('./sounds/match32-chantOle-0.mp3')).arrayBuffer()
 out.mp3seconds=+(await ctx.decodeAudioData(mp3)).duration.toFixed(1)
 out.audioSession=w.navigator.audioSession?.type||'brak'

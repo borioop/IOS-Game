@@ -24,7 +24,7 @@ const pages={
   'index.html':careerPage('null').replace(/(?:data:[\w/]+;base64,)ASSET\((.*?)\)/g,'assets/$1')
 }
 for(const [file,html] of Object.entries(pages)){
-  for(const [,name] of html.matchAll(/assets\/([\w.-]+\.(?:webp|png|woff2))/g))
+  for(const [,name] of html.matchAll(/assets\/([\w.-]+\.(?:webp|png|svg|woff2))/g))
     copyFileSync(new URL('assets/'+name,import.meta.url),join(out,'assets',name))
   writeFileSync(join(out,file),html)
 }

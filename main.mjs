@@ -1,4 +1,4 @@
-import {climate,windText,skyCell} from './weather.mjs'
+import {climate,windText,skyCell,skyIcon361} from './weather.mjs'
 import {incident} from './health.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,proceed,fullTime,seedFor} from './match.mjs'
@@ -260,7 +260,10 @@ function showSky(env){
  if(feed)feed.liveWeather=env
  feedBox.dataset.sky=env.sky;feedBox.dataset.hour=env.hour
  feedBox.style.setProperty('--pos',skyCell(env,career))
- $('#forecast').textContent=windText(env)
+ const sign=env.sky+env.hour,box=$('#forecast')
+ if(box.dataset.sign!==sign){box.dataset.sign=sign;box.innerHTML=skyIcon361(env)+'<span><strong></strong><small></small></span>'}
+ box.querySelector('strong').textContent=env.hour+' · '+env.label
+ box.querySelector('small').textContent=(env.temp==null?'':String(env.temp).replace('-','−')+'°C · ')+(env.wind?'wiatr '+Math.abs(env.wind)+' m/s '+(env.wind<0?'←':'→'):'bez wiatru')
  $('#conditions').hidden=false
  $('#pace').disabled=!feed?.moment
 }
@@ -280,7 +283,7 @@ function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quic
   clock=clock||moment?.clock||state?.clock||(career?clock31(career.seed):noClock31)
   feed={lines:lines||[],shown:0,timer:quick?.3:.5,then,auto,quick,wait:0,clock}
   if(moment&&career&&!practicing)feed.moment=moment
-  $('#pace').textContent='Intensywność · '+(report?paceLabels[report.workRate]:'')
+  $('#pace').textContent='Intensywność\n'+(report?paceLabels[report.workRate]:'')
   if(career&&!practicing)showSky(moment?.weather||state?.weather||sky31(1))
   feedGo.textContent=label
   feedGo.hidden=true
@@ -425,7 +428,7 @@ $('#pace').onclick=()=>{
   report.workRate=keys[(keys.indexOf(report.workRate)+1)%3]
   applyPace(feed.moment)
   feed.auto=false
-  $('#pace').textContent='Intensywność · '+paceLabels[report.workRate]
+  $('#pace').textContent='Intensywność\n'+paceLabels[report.workRate]
   persist(feed.moment,'ready')
 }
 // The first whistle waits for the sound to be unlocked, but not longer than
@@ -652,7 +655,7 @@ canvas.onpointerup=e=>{
   if(state.kind==='incoming'){
     act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
-    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[]}
+    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue}
     // A pass is played along the grass or over the rivals, by where it is hit.
     if(aim.kind==='pass'&&state.restart!=='corner')contact.split33=state.play33?.high||state.defenders.some(p=>Math.hypot(p.x-state.ball.x,p.y-state.ball.y)<3.6)?'high':'both'
     document.body.classList.add('contact')

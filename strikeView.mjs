@@ -160,10 +160,11 @@ function football(c,{x,y,r,turn,roll=0},winter){
 }
 
 let grass
-function pitch(w,h){
-  if(grass?.width===w&&grass.height===h)return grass
+function pitch(w,h,venue='stadium'){
+  if(grass?.width===w&&grass.height===h&&grass.venue===venue)return grass
   grass=document.createElement('canvas')
   grass.width=w
+  grass.venue=venue
   grass.height=h
   const c=grass.getContext('2d')
   const base=c.createLinearGradient(0,0,0,h)
@@ -200,12 +201,33 @@ function pitch(w,h){
   // The tiered stands give a fixed horizon while the ball rises and falls.
   const skyline=h*.395
   const sky=c.createLinearGradient(0,0,0,skyline)
-  sky.addColorStop(0,'#06162f')
-  sky.addColorStop(.55,'#1b5477')
-  sky.addColorStop(1,'#82cbd1')
+  const open=venue==='village'||venue==='training'
+  sky.addColorStop(0,open?'#2f6f9c':'#06162f')
+  sky.addColorStop(.55,open?'#6fa6c4':'#1b5477')
+  sky.addColorStop(1,open?'#dfe0c8':'#82cbd1')
   c.fillStyle=sky
   c.fillRect(0,0,w,skyline)
-  for(let tier=0;tier<2;tier++){
+  if(open){
+    // A village ground has trees, a fence and a few neighbours, not a stand.
+    for(const [colour,rise,size] of [['#4c6a63',.075,.036],['#2d4a41',.04,.03]]){
+      c.fillStyle=colour
+      c.fillRect(0,skyline-h*rise*.72,w,h*rise)
+      for(let x=-20;x<w+30;x+=w*.045){
+        c.beginPath()
+        c.arc(x+rand()*w*.03,skyline-h*rise*(.62+rand()*.5),h*size*(.55+rand()*.6),0,Math.PI*2)
+        c.fill()
+      }
+    }
+    for(let i=0;i<w/(venue==='village'?13:26);i++){
+      const x=rand()*w,y=skyline-h*.021,s=h*.0042
+      c.fillStyle=['#282f49','#fe833d','#e3e5e5','#2a69a6'][Math.floor(rand()*4)]
+      c.fillRect(x,y,s*1.9,s*4.4)
+      c.fillStyle='#f0b083';c.beginPath();c.arc(x+s*.95,y-s*1.1,s*1.15,0,Math.PI*2);c.fill()
+    }
+    c.fillStyle='#e8efe9'
+    for(let x=0;x<w;x+=w/9)c.fillRect(x,skyline-h*.026,2,h*.026)
+    c.fillRect(0,skyline-h*.018,w,1.6)
+  }else for(let tier=venue==='town'?1:0;tier<2;tier++){
     const y=skyline-h*(.125-.061*tier)
     c.fillStyle='#132742'
     c.fillRect(0,y,w,h*.065)
@@ -341,7 +363,7 @@ import {CHIP33} from './physics.mjs'
 const SPLIT33=(CHIP33-.095)/.91
 export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
-  c.drawImage(pitch(w,h),0,0)
+  c.drawImage(pitch(w,h,contact?.venue),0,0)
   const surface=contact?.path?.surface
   sceneLight(c,w,h,surface)
   turf(c,w,h,surface,h*.402)
@@ -359,13 +381,13 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.restore()
   if(contact)effects(c,contact,ball,dt)
   c.textAlign='center'
-  c.font='800 '+Math.min(26,w*.056,h*.058)+'px system-ui'
+  c.font=Math.round(Math.min(37,w*.083,h*.07))+'px B, system-ui'
   c.fillStyle='white'
   c.shadowBlur=7
   c.shadowColor='#002719'
   const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':
     aim.kind==='pass'?'Dotknij piłki · podanie':'Dotknij piłki'
-  c.fillText(title,w/2,h*(aim.kind==='header'?.635:.19))
+  c.fillText(title.toUpperCase(),w/2,h*(aim.kind==='header'?.635:.19))
   c.font='600 '+Math.min(14,w*.036)+'px system-ui'
   c.fillStyle='#d9ffe9'
   if(!contact?.path?.stationary)c.fillText('Stukaj, aż trafisz w piłkę',w/2,h*(aim.kind==='header'?.672:.225))
@@ -374,8 +396,7 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width,4)
   c.fillStyle=remaining<.22?'#ffba61':'#95ffcd'
   if(Number.isFinite(remaining))c.fillRect((w-width)/2,h*.846,width*remaining,4)
-  c.font='bold 14px system-ui'
-  c.fillStyle='white'
+  c.font='22px B, system-ui'
   c.fillStyle=surface?.sky==='snow'?'#081830':'white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
@@ -405,7 +426,7 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   }
   // A ball in the air at hip height can be struck first time.
   if(aim.kind!=='header'&&aim.kind!=='pass'&&(ball.air??0)>.55&&!contact?.path?.stationary){
-    c.font='900 '+Math.min(15,w*.04)+'px system-ui'
+    c.font=Math.round(Math.min(21,w*.055))+'px B, system-ui'
     c.fillStyle='#ffe07a'
     c.shadowBlur=6
     c.fillText('WOLEJ',x,y-r*1.25)

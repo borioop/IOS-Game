@@ -61,7 +61,7 @@ function stand(w,h,edge,venue,academy) {
   c.fillStyle='#061828'
   c.fillRect(0,edge-board,w,board)
   c.textAlign='center'
-  c.font='italic 900 '+Math.round(board*.59)+'px sans-serif'
+  c.font=Math.round(board*.76)+'px B, sans-serif'
   for(let i=-Math.ceil(w/board/12);i<=Math.ceil(w/board/12);i++){
     const x=w/2+i*board*6
     c.fillStyle=i%2?'#63ffc7':'#eefaff'
@@ -144,6 +144,8 @@ function follow(target,dt){
 // Reduced motion: badges appear in place instead of sliding in.
 const quiet33=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)')
 const calm33=()=>!!quiet33?.matches
+// When each goal board appeared, for its entrance.
+const goalSince361=new WeakMap()
 
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 export function captureFrame(state){
@@ -885,9 +887,15 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
-    const size=Math.min(w*.8,h*.74,490)
+    const size=Math.min(w*.86,h*.74,490)
+    // The board slams in from the side, the confetti wears the club colours.
+    if(!recorded&&!goalSince361.has(state))goalSince361.set(state,now)
+    const age=recorded||calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
+    const slam=1-(1-age)**3,over=Math.sin(Math.PI*age)*.09
+    const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
-    c.translate(w*.5,h*.49)
+    c.translate(w*.5-(1-slam)*w*1.1,h*.49)
+    c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){
       for(let i=0;i<60;i++){
@@ -895,8 +903,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
         const t=(now*.001)*(.7+i%8*.08)
         c.translate(Math.sin(i*53)*330+Math.cos(t+i)*34,(i*67+t*125)%600-300)
         c.rotate(i+t*2)
-        c.fillStyle=['#7bffc7','#ffa746','#fff','#5ef3fd'][i%4]
-        c.fillRect(-2,-5,4,10*Math.sin(i+t))
+        c.fillStyle=party[i%4]
+        c.fillRect(-3,-6,6,12*Math.sin(i+t))
         c.restore()
       }
     }
@@ -905,14 +913,14 @@ export function render(c,w,h,state,overlay,recorded=null) {
     path([[-191,-82],[-132,-82],[-154,72],[-224,72]],'#0c2838')
     c.textAlign='center'
     c.fillStyle=accent
-    c.font='900 16px system-ui'
+    c.font='22px B, system-ui'
     c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
     c.fillStyle='#fff'
-    c.font='86px B, system-ui'
-    c.fillText(title,-4,25,345)
+    c.font='98px B, system-ui'
+    c.fillText(title,-4,30,350)
     c.fillStyle=accent
-    c.font='900 25px system-ui'
-    c.fillText(state.practice!=null?'TRENING':state.score.join('   –   '),0,58)
+    c.font='34px B, system-ui'
+    c.fillText(state.practice!=null?'TRENING':state.score.join('  –  '),0,63)
     c.restore()
   }
   return project

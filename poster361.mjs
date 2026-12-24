@@ -1,0 +1,76 @@
+// Version 36.1: pieces that make the career look like a match broadcast
+// instead of a settings page. Everything here only draws; no rules live here.
+import {skyIcon361} from './weather.mjs'
+import {teamData,team,standings,info,overall} from './world.mjs'
+import {value35,potential35} from './growth35.mjs'
+import {skills} from './career.mjs'
+
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+export const initials361=name=>name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+export function shield361(id,cls=''){
+  const [,base,alt]=teamData[id]
+  return '<svg class="shield361 '+cls+'" viewBox="0 0 64 72" aria-hidden="true"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+esc(initials361(team(id)))+'</text></svg>'
+}
+// One strong colour per side: the darker of the two club colours reads best
+// under white text, and two similar clubs never share a colour.
+const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
+const light=hex=>{const [r,g,b]=rgb(hex);return (r*.3+g*.59+b*.11)/255}
+const apart=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]))
+export function sides361(a,b){
+  const pick=id=>{const own=teamData[id].slice(1,3),good=own.filter(x=>light(x)<.62&&light(x)>.09);return good.length?[...good,...own.filter(x=>!good.includes(x))]:own}
+  const [one,two]=[pick(a),pick(b)]
+  return [one[0],apart(one[0],two[0])>90?two[0]:apart(one[0],two[1])>90?two[1]:'#5b6f92']
+}
+const line=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+export const lock361=line('M6 11H18V21H6Z M8 11V8A4 4 0 0 1 16 8V11 M12 15V17')
+export const cup361=line('M7 3H17V9A5 5 0 0 1 7 9Z M7 5H3V6A4 4 0 0 0 7 10 M17 5H21V6A4 4 0 0 1 17 10 M12 14V18 M8 21H16V18H8Z')
+const venueIcon=line('M3 9Q12 3 21 9V18Q12 23 3 18Z M3 9Q12 15 21 9 M8 11.6V20 M16 11.6V20')
+const crowdIcon=line('M9 11A3 3 0 1 0 9 5A3 3 0 0 0 9 11Z M3 20A6 6 0 0 1 15 20 M16 11A2.6 2.6 0 1 0 15 6 M17 14A5 5 0 0 1 21 19')
+const roleIcon=line('M8 3Q12 7 16 3L21 6L19 11L17 10V21H7V10L5 11L3 6Z')
+
+const day=(date,short)=>date.toLocaleDateString('pl-PL',{day:'numeric',month:short?'short':'long',...(short?{}:{year:'numeric'}),timeZone:'UTC'})
+// The next opponent under the shirt: who, where and in which competition.
+export function next361(f,date){
+  if(!f||f.opponent==null)return ''
+  return '<div class="next361">'+shield361(f.opponent)+'<div><small>'+esc(f.t.name)+' · '+esc(f.stage)+'</small><strong>'+esc(team(f.opponent))+'</strong></div><span><b>'+(f.home?'U siebie':'Wyjazd')+'</b>'+day(date,true)+'</span></div>'
+}
+
+// Two halves in club colours, the way television opens a match.
+export function poster361(c,f,cfg,weather,date,cell){
+  const a=f.home?f.me:f.opponent,b=f.home?f.opponent:f.me,power=c.world.power
+  const league=f.t.kind==='league',order=league?standings(f.t):[]
+  const form=id=>league?String(f.t.table[id]?.[3]||''):''
+  const played=league&&[a,b].some(id=>form(id))
+  const [left,right]=sides361(a,b)
+  const side=(id,color)=>'<div class="side361" style="--club:'+color+'">'+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>Twój zespół</em>':'')+'</div>'
+  const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
+  const strong=100*power[a]/(power[a]+power[b])
+  const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
+  const venue=info(c.world,a)
+  const tile=(pic,title,text,more='')=>'<div>'+pic+'<p><small>'+title+'</small><strong>'+text+'</strong>'+more+'</p></div>'
+  const wind=weather.wind?Math.abs(weather.wind)+' m/s '+(weather.wind<0?'←':'→'):'bez wiatru'
+  return '<div class="poster361"><div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+'</span></div>'+
+    '<div class="clash361">'+side(a,left)+'<i aria-hidden="true">VS</i>'+side(b,right)+'</div>'+
+    '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
+      (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
+    '<div class="facts361">'+
+      tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')))+
+      tile(crowdIcon,'Frekwencja',cfg.capacity?cfg.attendance.toLocaleString('pl-PL'):'—',cfg.capacity?'<span>z '+cfg.capacity.toLocaleString('pl-PL')+' miejsc</span>':'')+
+      tile(skyIcon361(weather),weather.hour,weather.label+(weather.temp==null?'':' · '+String(weather.temp).replace('-','−')+'°C'),'<span>'+wind+'</span>')+
+      tile(roleIcon,'Twoja rola',cfg.entry?'Z ławki · '+cfg.entry+'′':'Pierwszy skład','<span>'+(f.home?'gospodarze':'goście')+'</span>')+
+    '</div></div>'
+}
+
+// Overall rating, how far it can still grow and, on the profile, every skill.
+export function card361(c,badge,full){
+  const now=overall(c),top=potential35(c)
+  return '<div class="card361'+(full?' full':'')+'"><div>'+badge+(full?'<strong>'+c.role+'</strong><em>★ '+full+' / 10</em>':'')+'</div><div><p><small>Potencjał</small><b>'+top+' / 100</b></p><div class="grow361" style="--now:'+now+'%;--top:'+top+'%"></div>'+
+    (full?skills.map((name,i)=>'<p class="skill361"><small>'+name+'</small><span style="--now:'+value35(c,i)+'%"></span><b>'+Math.floor(value35(c,i))+'</b></p>').join(''):'')+'</div></div>'
+}
+
+// A save on the shelf: the shirt of the club with the number of its owner.
+export function save361(i,p,active,color){
+  const shirt='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="'+(p?color:'none')+'" stroke="'+(p?'#ffffffb0':'#6f93c4')+'" stroke-width="1.6" '+(p?'':'stroke-dasharray="3 3"')+' d="M16 5Q24 11 32 5L44 12L39 22L35 20V44H13V20L9 22L4 12Z"/>'+(p?'<text x="24" y="33" text-anchor="middle" font-size="17" fill="#fff" stroke="#061124" stroke-width="3" paint-order="stroke">'+esc(p.number)+'</text>':'<path stroke="#dbff41" stroke-width="2.4" stroke-linecap="round" d="M24 21V33M18 27H30"/>')+'</svg>'
+  const club=p?.world?team(p.world.me):null
+  return shirt+'<span><small>Kariera '+i+(p?' · sezon '+p.season:'')+'</small><strong>'+(p?esc(p.name):'Nowa kariera')+'</strong><em>'+(p?(club?esc(club):p.age+' lat')+' · OVR '+overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1}):'Wolne miejsce na zapis')+'</em></span>'+(active?'<b>Grasz</b>':'')
+}

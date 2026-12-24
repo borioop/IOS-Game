@@ -23,6 +23,7 @@ node world-smoke.cjs
 node release34-smoke.cjs
 node release35-smoke.cjs
 node release36-smoke.cjs
+node release361-smoke.cjs
 ```
 
 Testy przeglądarkowe wymagają Playwright i Chromium. Osobna komenda `node build.mjs` generuje sam mecz bez kariery, a `node build-app.mjs` pliki aplikacji w `ios/Web`. Uruchomienie na urządzeniu opisuje [ios/README.md](ios/README.md).

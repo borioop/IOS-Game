@@ -78,6 +78,13 @@ export function skyCell(env,game){
 export function windText(w){
  return w.hour+' · '+w.label+(w.temp==null?'':' · '+String(w.temp).replace('-','−')+'°C')+(w.wind?'  '+(w.wind<0?'←':'→')+' '+Math.abs(w.wind)+' m/s':' · bez wiatru')
 }
+// One small sign for the sky, drawn in the style of the menu icons.
+export function skyIcon361({sky,hour}){
+ const moon='M19 14A8 8 0 1 1 10 4A6.5 6.5 0 0 0 19 14Z',sun='M12 8A4 4 0 1 0 12 16A4 4 0 0 0 12 8Z M12 2V4 M12 20V22 M2 12H4 M20 12H22 M5 5L6.4 6.4 M17.6 17.6L19 19 M5 19L6.4 17.6 M17.6 6.4L19 5'
+ const cloud='M7 15H17A3.6 3.6 0 0 0 17.4 7.8A5.5 5.5 0 0 0 6.8 8.6A3.3 3.3 0 0 0 7 15Z '
+ const d={clear:hour==='Noc'?moon:sun,mist:'M4 8H17 M7 12H20 M4 16H15 M9 20H18',rain:cloud+'M9 18L8 21 M13 18L12 21 M17 18L16 21',storm:cloud+'M13 16L10 20H14L11 23',snow:cloud+'M8 19V19.1 M12 21V21.1 M16 19V19.1',wet:cloud+'M5 20H19'}[sky]||sun
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+}
 export function sceneLight(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  const {sky,hour,wind}=env,time=stamp/1000
@@ -85,10 +92,11 @@ export function sceneLight(c,w,h,env,close=false,stamp=performance.now()){
  const dark=hour==='Noc',sunset=hour==='Zachód',fog=sky==='mist'
  c.save()
  const wash=c.createLinearGradient(0,0,0,h)
- const light=dark?'#041034':sunset?'#ff8b38':'#ffeba0'
- wash.addColorStop(0,light+(dark?'ef':sunset?'a5':'55'))
- wash.addColorStop(.36,light+(dark?'48':'22'))
- wash.addColorStop(1,dark?'#03174056':sunset?'#77184042':'#216e5b03')
+ const light=dark?'#041034':sunset?'#ff9d4a':'#ffeba0'
+ wash.addColorStop(0,light+(dark?'ef':sunset?'96':'55'))
+ if(sunset&&!close)wash.addColorStop(.17,light+'42')
+ wash.addColorStop(.36,light+(dark?'48':sunset?'1c':'22'))
+ wash.addColorStop(1,dark?'#03174056':sunset?'#2a1f5a26':'#216e5b03')
  c.fillStyle=wash;c.fillRect(-w,-2*h,3*w,4*h)
  if(!close){
   c.globalCompositeOperation='screen'
@@ -158,8 +166,15 @@ export function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now(
  c.save()
  c.beginPath();c.rect(-w,horizon,3*w,2*h);c.clip()
  const tint=c.createLinearGradient(0,horizon,0,h)
- const colors=snow?['#dfeef2b8','#c4dfed90']:wet?['#00142d88','#00314c60']:hour==='Zachód'?['#ffa7365e','#35103365']:hour==='Noc'?['#021532a8','#0816385e']:['#fff07b39','#50740c22']
+ const colors=snow?['#dfeef2b8','#c4dfed90']:wet?['#00142d88','#00314c60']:hour==='Zachód'?['#2f8a3c3d','#0c3a4a38']:hour==='Noc'?['#021532a8','#0816385e']:['#fff07b39','#50740c22']
  tint.addColorStop(0,colors[0]);tint.addColorStop(1,colors[1]);c.fillStyle=tint;c.fillRect(-w,horizon,3*w,2*h)
+ // The low sun rakes across the grass from the right. It gilds the pitch and
+ // leaves it green, so players, lines and the ball keep their contrast.
+ if(hour==='Zachód'&&!wet&&!snow){
+   const sun=c.createLinearGradient(w,horizon,w*.05,h*.86)
+   sun.addColorStop(0,'#ffd27052');sun.addColorStop(.42,'#ffb84a1c');sun.addColorStop(1,'#ffb84a00')
+   c.fillStyle=sun;c.fillRect(-w,horizon,3*w,2*h)
+ }
  if(hour==='Noc'||wet){
    for(const f of [.12,.88]){
      const x=w*f
