@@ -19,9 +19,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const text=p=>p.locator('body').innerText()
  const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
  const shot=async(p,name)=>{if(dir)await p.screenshot({path:dir+'/'+name+'.png'})}
- try{await Promise.all([
+ // Every page weighs 56 MB, so three jobs run at a time.
+ const jobs=[
   // 1. The first launch follows the phone.
-  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,500','en'],['en-US',/play the match/i,'$3,125','en'],['de-DE',/play the match/i,'€3,125','en']].map(async([locale,word,cash,lang])=>{
+  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,500','en'],['en-US',/play the match/i,'$3,125','en'],['de-DE',/play the match/i,'€3,125','en']].map(([locale,word,cash,lang])=>async()=>{
    const p=await open(locale)
    assert.match(await text(p),word);assert.equal((await p.locator('.cash').innerText()).replace(/\s/g,' '),cash)
    assert.equal(await p.evaluate(()=>document.documentElement.lang),lang)
@@ -29,7 +30,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await p.context().close()
   }),
   // 2. Every tab in English, at both widths, without leftovers and without a sideways scroll.
-  ...[[390,844],[320,568]].map(async([w,h])=>{
+  ...[[390,844],[320,568]].map(([w,h])=>async()=>{
    const p=await open('en-GB',w,h)
    for(const id of ['club','league','train','shop','profile','settings','home','play']){
     await tap(p,id);await p.waitForTimeout(60);assert.ok(await wide(p)<=0,id+' '+w);await shot(p,id+w)
@@ -41,7 +42,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await p.context().close()
   }),
   // 3. The switch works at once, both ways, and the save stays Polish.
-  (async()=>{
+  async()=>{
    const p=await open('en-GB'),saved=()=>p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1'))
    await tap(p,'settings');await shot(p,'settings')
    assert.equal(await p.locator('[data-id=langen]').count(),0)
@@ -54,9 +55,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    assert.doesNotMatch(await saved(),/League|Forward|Round/)
    assert.ok(JSON.parse(await saved()).role==='Napastnik')
    await p.context().close()
-  })(),
+  },
   // 4. Larger letters, stronger contrast, and back again.
-  ...[[390,844],[844,390]].map(async([w,h])=>{
+  ...[[390,844],[844,390]].map(([w,h])=>async()=>{
    const p=await open('pl-PL',w,h);await tap(p,'settings')
    const look=()=>p.evaluate(()=>({width:document.documentElement.clientWidth,pale:getComputedStyle(document.querySelector('.save361 em')).color}))
    const before=await look()
@@ -69,7 +70,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await p.context().close()
   }),
   // 5. The match speaks the same language, and the teams can be told apart without colour.
-  (async()=>{
+  async()=>{
    const p=await open('en-GB',390,844,{colors:true,contrast:true})
    await tap(p,'play');await tap(p,'kickoff')
    const f=await(await p.waitForSelector('#arena')).contentFrame()
@@ -79,8 +80,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    const kit=await f.evaluate(()=>[window.otCareer.clear44,window.otCareer.kit.home,window.otCareer.kit.away]);const {ratio44}=await import('./ease44.mjs')
    assert.equal(kit[0],true);assert.ok(ratio44(kit[1],kit[2])>=3);await shot(p,'match')
    await p.context().close()
-  })()
- ])
+  }
+ ]
+ try{
+ await Promise.all([0,1,2].map(async()=>{while(jobs.length)await jobs.shift()()}))
  assert.deepEqual(errors,[])
  console.log('v44 languages, currencies and help for the eyes: ok')
  }finally{await b.close()}
