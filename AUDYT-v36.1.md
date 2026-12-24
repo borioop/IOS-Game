@@ -36,5 +36,4 @@ Zasady gry, ekonomia i zapisy są bez zmian.
 
 ## Na później
 - Cieszynki i oprawa ważnych meczów: v37.
-- Koszulka z nazwiskiem i numerem na żywo w kreatorze: v38.
 - Jeden promień zaokrągleń zamiast pięciu i animowane liczenie pieniędzy: v38.
