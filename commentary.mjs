@@ -57,6 +57,8 @@ export function simulate(random,from,to,score,edge=0,clock=noClock31){
     const {minute,added}=at31(tick,clock)
     if(tick===46&&clock.first)lines.push(line(45,'Sędzia dolicza '+clock.first+' '+plural(clock.first)+' do pierwszej połowy.',score))
     if(tick===extra&&clock.second)lines.push(line(90,'Sędzia dolicza '+clock.second+' '+plural(clock.second)+'.',score))
+    if(clock.extra&&tick===91+clock.first+clock.second)lines.push(line(91,'Zaczyna się dogrywka.',score))
+    if(clock.extra&&tick===106+clock.first+clock.second)lines.push(line(106,'Druga część dogrywki.',score))
     if(tick===restart){
       lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half',clock.first))
       lines.push(line(46,'Rozpoczyna się druga połowa.',score))
@@ -140,8 +142,10 @@ export function introLines(tick,score,random,edge,clock){
   return [line(0,'Sędzia rozpoczyna mecz.',score),...simulate(random,0,tick,score,edge,clock)]
 }
 
-export function endLines(score,clock=noClock31){
+// `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
+export function endLines(score,clock=noClock31,tie){
   const [a,b]=score
+  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+a+' – '+b+(tie.pens?', karne '+tie.pens.join(' – '):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
   return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }

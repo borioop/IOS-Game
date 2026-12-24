@@ -9,16 +9,19 @@ export function clock31(seed){
   return {first:1+Math.floor(noise(seed,311)*4.4),second:2+Math.floor(noise(seed,312)**1.4*6.6)}
 }
 export const noClock31={first:0,second:0}
-export function at31(tick,{first,second}=noClock31){
+// `extra` is the length of extra time in a knockout tie (v47), 91..120.
+export function at31(tick,{first,second,extra=0}=noClock31){
   if(tick<=45)return {minute:tick,added:0}
   if(tick<=45+first)return {minute:45,added:tick-45}
   if(tick<=90+first)return {minute:tick-first,added:0}
+  if(extra&&tick>90+first+second)return {minute:Math.min(90+extra,tick-first-second),added:0}
   return {minute:90,added:Math.min(Math.max(1,second),tick-90-first)}
 }
-export function tick31(minute,added=0,{first}=noClock31){
+export function tick31(minute,added=0,{first,second,extra=0}=noClock31){
+  if(extra&&minute>90)return minute+first+second
   return minute>45?minute+first+added:minute+added
 }
-export function end31({first,second}=noClock31){return 90+first+second}
+export function end31({first,second,extra=0}=noClock31){return 90+first+second+extra}
 export function label31({minute,added}){return (minute||1)+(added?'+'+added:'')+'′'}
 // How likely a highlight is in a given minute. Football opens up late, a side
 // that trails throws everything forward, a side that is safe slows down.

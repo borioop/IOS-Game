@@ -18,7 +18,7 @@ export function brief43(c){
  if(!c.world||f?.opponent==null)return
  if(c.brief43?.at===c.played&&c.brief43.me===f.me)return c.brief43
  const units=units41(c,f.opponent),bench=c.ties[0]<(c.world.role31?.need??42),role=c.role
- const front=role==='Napastnik',mid=role==='Pomocnik',back=role==='Obrońca'
+ const front=['Napastnik','Skrzydłowy'].includes(role),mid=role==='Pomocnik',back=role==='Obrońca'
  const strong=c.world.power[f.opponent]-c.world.power[f.me],own=c.ability.reduce((a,b)=>a+b,0)/5
  const more=own>=70?1:0
  const weights={dystans:bench?0:units.keeper<60?4:1,cel:front?4:mid?1:0,gol:front?3:0,start:bench||back?0:strong>4?1:2,asysta:mid?4:front?2:1,
@@ -68,7 +68,7 @@ const points=(t,id)=>{const [g,a]=line(t,id);return g+a}
 const many={2:'dwa razy',3:'trzy razy',4:'cztery razy'}
 const spot=(c,t)=>standings(t).indexOf(c.world.me)+1
 function rivals(c){
- const w=c.world,t=league(c),seat=['Napastnik','Pomocnik','Obrońca'].indexOf(c.role)*3+2,role=c.role
+ const w=c.world,t=league(c),seat=Math.max(0,['Napastnik','Pomocnik','Obrońca'].indexOf(c.role))*3+2,role=c.role==='Skrzydłowy'?'Napastnik':c.role
  const mine=c.ability.reduce((a,b)=>a+b,0)/5
  const of=(club,skip)=>w.rosters[club].map((id,j)=>j===skip||!id?null:{id,club,...athlete(c,id)}).filter(p=>p&&!p.retired&&p.role===role)
  const mate=of(w.me,seat).sort((a,b)=>b.level-a.level||a.id-b.id)[0]

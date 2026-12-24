@@ -18,7 +18,8 @@ import {joys39,joy39,pickJoy39,chosen39,signature39} from './joy39.mjs'
 import {speeches39,decider39,speak39,spoken39} from './stage39.mjs'
 import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
 import {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
-import {lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
+import {styles47,steps47,level47} from './form47.mjs'
+import {boots,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
 import {offer46,double46,day46,adverts46} from './ads46.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
@@ -185,10 +186,18 @@ function joyPanel39(){
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
   '<div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'><strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></section>'
 }
+// v47: how hard to run and which boots to wear, chosen in the briefing.
+const efforts47=[['low','Niskie','Mniej okazji i wolniejszy bieg, energia −35%'],['medium','Średnie','Zwykła liczba okazji i zwykły wysiłek'],['high','Wysokie','Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%']]
+function effort47(){
+ const rate=c.rate||'medium',now=efforts47.find(x=>x[0]===rate)
+ const pairs=c.shop?boots.map((b,i)=>[b,i]).filter(([,i])=>!i||c.shop.pairs[i]?.left>0):[]
+ return '<section class="effort47"><h3>Zaangażowanie</h3><div class="seg47" role="group" aria-label="Zaangażowanie">'+efforts47.map(([id,name],i)=>'<button type="button" data-id="effort'+i+'" aria-pressed="'+(id===rate)+'">'+name+'</button>').join('')+'</div><p>'+now[2]+'</p>'+
+  (pairs.length>1?'<h3>Buty na ten mecz</h3><div class="boots47">'+pairs.map(([b,i])=>'<button type="button" data-id="pair'+i+'" aria-pressed="'+(c.shop.wear===i)+'"><strong>'+b[0]+'</strong><span>'+(i?'Zostało meczów: '+c.shop.pairs[i].left:'Bez limitu')+'</span></button>').join('')+'</div><p>'+boots[c.shop.wear][3]+(c.shop.wear===6?' · po strzale podkręcisz piłkę palcem':'')+'</p>':'')+'</section>'
+}
 function matchPreview(){
  const f=upcoming(c),cfg=setup(c),weather=climate(c.previewSeed,1,cfg.place)
  const stake=stake38(c,f)
- return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc))+speechPanel39(stake)+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
+ return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc))+speechPanel39(stake)+effort47()+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
 }
 function contractPage(){
   const w=c.world,t=w.talk
@@ -241,7 +250,7 @@ function ledger(){
 function goal33(){
   const goal=objective22(c)
   return visual('Cel trenera · +'+cashLabel(goal.reward),goal.progress+' / '+goal.target+' · '+goal.label+' w lidze',goal.progress>=goal.target?'Wypłata na koniec sezonu':'Do celu · '+(goal.target-goal.progress),art36('cel-trenera'))+
-    guide('Jak trener ustala cel?', 'Napastnik zdobywa bramki, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.')
+    guide('Jak trener ustala cel?', 'Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.')
 }
 function contract33(){
   const w=c.world,locked=w.request||w.loan
@@ -597,7 +606,7 @@ root.addEventListener('change',e=>{
 function creator(){
   const select=(title,name,items)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'
   return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
-  select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Pomocnik','Obrońca'])+'<small>Napastnik lepiej wykańcza akcje, pomocnik celniej podaje, a obrońca ma większy zasięg odbioru.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
+  select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują Ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
 function clubTabs(){
@@ -824,7 +833,17 @@ function changes(r){
   return '<div class="movement">'+lines.filter(([,x,y])=>Number.isFinite(x)&&x!==y).map(([name,x,y,pic])=>{
     const d=y-x,unit=name==='Energia'?'%':''
     return panorama(pic,(d>0?'+':'')+d+unit,name,'delta '+(d<0?'negative':''),'<span>'+x+unit+' → '+y+unit+'</span>')
-  }).join('')+'</div>'
+  }).join('')+'</div>'+why47Panel(r)
+}
+// v47: every change with its reason.
+function why47Panel(r){
+  if(!r.why47?.length)return ''
+  const sign=n=>(n>0?'+':'−')+String(Math.abs(n)).replace('.',',')
+  const rows=['Trener','Drużyna','Kibice','Partnerka','Sponsorzy','Energia','Morale'].map((name,i)=>{
+    const list=r.why47.filter(x=>x.i===i)
+    return list.length?'<div><b>'+name+'</b><ul>'+list.map(x=>'<li><span>'+esc(x.t)+'</span><i class="'+(x.d<0?'bad':'')+'">'+sign(x.d)+(i===5?'%':'')+'</i></li>').join('')+'</ul></div>':''
+  }).join('')
+  return '<details class="why47" open><summary>Skąd te zmiany?</summary>'+rows+'</details>'
 }
 const goals361=n=>'<span class="goals361" role="img" aria-label="Gole: '+n+'">'+(n>4?n+' × '+ballIcon:ballIcon.repeat(n))+'</span>'
 function scoring(r){
@@ -846,7 +865,7 @@ function outcome(){
     const code=esc(name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase())
     return '<div class="side"><svg viewBox="0 0 64 72"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+code+'</text></svg>'+esc(name)+'</div>'
   }
-  const score='<div class="finalScore"><small>'+esc(w?.last||'Kolejka '+c.week)+'</small><div>'+side(0)+'<div class="verdict"><b>'+ours+' : '+theirs+'</b>'+(ours>theirs?'Wygrana':ours<theirs?'Porażka':'Remis')+'</div>'+side(1)+'</div></div>'
+  const score='<div class="finalScore"><small>'+esc(w?.last||'Kolejka '+c.week)+'</small><div>'+side(0)+'<div class="verdict"><b>'+ours+' : '+theirs+'</b>'+(ours>theirs?'Wygrana':ours<theirs?'Porażka':'Remis')+(r.pens47?'<small class="pens47">Karne '+r.pens47.tally.join(' : ')+'</small>':r.extra47?'<small class="pens47">Po dogrywce</small>':'')+'</div>'+side(1)+'</div></div>'
   const best=r.mvp||((r.manOfMatch||c.log.includes('Zawodnik meczu'))&&w?{name:c.name,number:c.number,club:w.me}:null)
   const mvp=best&&w?'<div class="best"><svg viewBox="35 50 230 280"><defs><image id="fabricLight" href="data:image/webp;base64,ASSET(locker.webp)" width="300" height="375"/></defs>'+lockerArt({...c,archive:[],season:1,world:{...w,me:best.club}})+'<g fill="white" stroke="#061124" stroke-width="4" paint-order="stroke" text-anchor="middle"><text x="150" y="144" font-size="25" textLength="98" lengthAdjust="spacingAndGlyphs">'+esc(best.name.split(' ').at(-1).toUpperCase())+'</text><text x="150" y="238" font-size="96">'+best.number+'</text></g></svg><div><small>Zawodnik meczu</small><strong>'+esc(best.name)+'</strong>'+esc(team(best.club))+'</div></div>':''
   if(r.skipped)return score+reportEvent(r.reason,'Przerwa w grze',!r.reason.startsWith('Zawieszenie'),true)+'<p>Bez pensji za mecz. Buty zachowują trwałość.</p>'+logs()+marketPanel()+next
@@ -884,6 +903,14 @@ function styleTrack30(style){
  const count=c.style30?.[style.name]||0
  const levels=[1,5,20]
  return '<div class="track30">'+levels.map((n,i)=>'<div class="'+(count>=n?'won':'')+'"><i>★</i>'+['Brąz','Srebro','Złoto'][i]+'<b>'+Math.min(count,n)+' / '+n+'</b></div>').join('')+'</div>'
+}
+// v47: the bars that grow only from what the player does in matches.
+function bars47(){
+ const s=c.style47||{}
+ return '<section class="bars47"><h3>Styl gry</h3><p>Paski rosną tylko od udanych zagrań w meczach. Każdy poziom dodaje 1 punkt w tym rodzaju akcji.</p>'+styles47.map(x=>{
+  const n=s[x.id]||0,l=level47(n),next=steps47[l],from=steps47[l-1]||0
+  return '<div title="'+x.rule+'"><span><b>'+x.name+'</b><small>'+x.rule+'</small></span><em>'+l+' / 5</em>'+meter(next?100*(n-from)/(next-from):100)+'</div>'
+ }).join('')+'</section>'
 }
 function traitsPanel(){
  if(!c.world)return ''
@@ -940,7 +967,7 @@ function content(){
   if(news40())return summerPage40(c,{...tools40,esc})+btn('summer40','Zaczynamy sezon','primary')
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Poziom '+lifestyle(c)+' / 29 · '+cashLabel(c.cash),'major')+shopPanel(c,gift46()).replace(/<h2>.*?<\/h2>/,'')
   if(page==='club')return clubPage33()
   return trainingRoom(false)
@@ -1198,6 +1225,8 @@ root.onclick=e=>{
   }
   else if(id==='skip'){if(skip(c))delete c.previewSeed}
   else if(id==='play'||id==='kickoff')return play()
+  else if(id.startsWith('effort')){c.rate=efforts47[Number(id.slice(6))][0];const y=scrollY;save();draw();scrollTo(0,y);return}
+  else if(id.startsWith('pair')&&c.shop){const i=Number(id.slice(4));if(!i||c.shop.pairs[i]?.left>0)c.shop.wear=i;const y=scrollY;save();draw();scrollTo(0,y);return}
   else if(id.startsWith('drill')){
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]
     if(c.stage!=='trial'){

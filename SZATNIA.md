@@ -126,6 +126,10 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 - `ios/Rewards.swift` kompiluje się także bez pakietu Google Mobile Ads, wtedy nie wystawia mostu. Numery reklam są testowe: `ADMOB_APP` i `ADMOB_REWARD` w projekcie.
 - Kariera z reklamami: `career35({...players35.good, watch:true}, 10)`.
 
+## Wersja 47 · Mecz według specyfikacji
+
+Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), rodzaje sytuacji zależne od pozycji (`mix47` w `scenarios.mjs`), zaangażowanie i buty w odprawie, podkręcanie lotu i samolubne strzały (`choice47.mjs`), powody zmian, forma, passa i paski stylu gry (`form47.mjs`). Szczegóły: `AUDYT-v47.md`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

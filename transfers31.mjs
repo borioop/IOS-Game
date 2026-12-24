@@ -10,7 +10,7 @@ export function hash31(...values){
 // Season output, 0 to 100. About one goal contribution a game is world class.
 export function output31({role,goals=0,assists=0,clean=0,games=0,rating=6}){
   if(!games)return 0
-  const made=role==='Obrońca'?clean*1.1+(goals+assists)*1.4:role==='Pomocnik'?goals*.95+assists*1.15:goals+assists*.55
+  const made=role==='Obrońca'?clean*1.1+(goals+assists)*1.4:role==='Pomocnik'?goals*.95+assists*1.15:role==='Skrzydłowy'?goals*.95+assists*.9:goals+assists*.55
   const volume=clamp(made/games/1.05,0,1.35),marks=clamp((rating-5.8)/2.6,0,1.15)
   return Math.round(clamp(62*volume+38*marks)*Math.min(1,games/12))
 }

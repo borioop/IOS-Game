@@ -1,10 +1,11 @@
 import {create} from './game.mjs'
 import {setupStage} from './chain.mjs'
-import {KINDS,build,decode,plan,setupOf,fairPress,onside} from './scenarios.mjs'
+import {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47} from './scenarios.mjs'
 import {HOME31,FORMATIONS31} from './squad.mjs'
 import {holdLine31} from './frame31.mjs'
 import {clock31,at31,tick31,end31,next31} from './clock31.mjs'
 import {simulate,resultLines,chainLines,introLines,endLines,setupLines} from './commentary.mjs'
+import {draw47,told47,lines47} from './pens47.mjs'
 
 // Highlight kinds (see scenarios.mjs). Chains start deep (three actions) or in
 // midfield (two).
@@ -25,10 +26,10 @@ function mirror(s){
 // Late in the game the score decides what kind of moment comes next.
 const ATTACK=['shot','header','volley','corner','breakaway','cross','cutback','rebound','cornerHeader','angle']
 const GUARD=['defend','intercept','breakaway','overload','lob']
-function fitScore(pick,random,minute,score,previous){
+function fitScore(pick,random,minute,score,previous,role){
   const lead=score[0]-score[1],name=TYPES[pick.type]
   const want=minute>=68&&lead<0&&GUARD.slice(0,2).includes(name)&&random()<.75?ATTACK:minute>=68&&lead>0&&!GUARD.includes(name)&&random()<.42?GUARD:null
-  const pool=(want||(pick.type===previous?ATTACK:null))?.filter(n=>TYPES.includes(n)&&TYPES.indexOf(n)!==previous)
+  const pool=(want||(pick.type===previous?ATTACK:null))?.filter(n=>TYPES.includes(n)&&TYPES.indexOf(n)!==previous&&fits47(n,role))
   if(!pool?.length)return pick
   const type=TYPES.indexOf(pool[Math.floor(random()*pool.length)])
   return {type,setup:setupOf(type,Math.floor(random()*KINDS[type].count))}
@@ -48,14 +49,16 @@ export function shape31(seed){
 }
 // Every match draws its own setups from the catalogue and its own rhythm.
 export function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
-  const clock=clock31(seed)
+  const clock=live?.clock||clock31(seed)
   const tick=live?live.tick:neutral(seed,index,limit,entry,clock),{minute,added}=at31(tick,clock)
-  let pick=plan(seed)[index%12]
+  // v47: the position decides what a match is made of.
+  const role=rights?.role47
+  let pick=plan(seed,role)[index%12]
   const random=generator(seed^Math.imul(index+1,0x51633e2d))
-  if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type)
+  if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type,role)
   const right=TYPES[pick.type]==='freeCross'?'free':TYPES[pick.type]
   if(rights&&rights[right]===false){
-    const alternate=seedFor('shot',(seed+index+1)>>>0)
+    const alternate=seedFor({Skrzydłowy:'cross',Pomocnik:'chainMid',Obrońca:'chainDeep'}[role]||'shot',(seed+index+1)>>>0)
     pick=plan(alternate)[0]
   }
   const s=build(pick.setup,Math.floor(random()*4294967296),shape31(seed))
@@ -91,7 +94,7 @@ function carry(s,n,minute){
   n.attrs={...s.attrs}
   n.skill=s.skill
   n.fatigue=Math.min(.85,Math.max(0,s.fatigue+.025-(s.minute<=45&&minute>45?.12:0)))
-  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,
+  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,...(s.extra47?{extra47:1}:{}),
     wind:s.wind,attackSide:s.attackSide,finishAccuracy:s.finishAccuracy})
   n.keeper.skill=s.keeper.skill
   n.streak33=run33(s)
@@ -216,4 +219,39 @@ export function fullTime(s){
   const {clock,tick}=clockOf(s)
   lines.push(...simulate(random,tick,end31(clock)+1,score,s.rights?.edge,clock),...endLines(score,clock))
   return {lines,score}
+}
+
+// v47: a level knockout tie goes to extra time with one highlight in it, and
+// then to penalties. `done` is what fullTime told about the ninety minutes.
+export function extraTime47(s,done){
+  const random=generator(s.seed^0x4d1c93b7),{clock}=clockOf(s),long={...clock,extra:30}
+  const score=done.score.slice(),lines=done.lines.slice(0,-1),from=end31(clock)
+  lines.push({minute:90,...(clock.second?{added:clock.second}:{}),text:'Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!',score:score.slice(),tone:'half'})
+  const tick=from+4+Math.floor(random()*24)
+  const n=generate(s.matchSeed,s.index+1,s.index+2,s.entry,s.rights,{tick,score,type:s.type,clock:long})
+  lines.push(...simulate(random,from,tick,score,s.rights?.edge,long),...setupLines(n,score))
+  return Object.assign(n,{score,attrs:{...s.attrs},skill:s.skill,fatigue:s.fatigue,streak33:run33(s),bonus:true,final:true,extra47:1,feed:lines})
+}
+// After that highlight, or without it when the player has left the pitch.
+export function over47(s){
+  const random=generator(s.seed^0x7feb352d),score=s.score.slice(),{clock,tick}=clockOf(s)
+  const lines=resultLines(s,score,random)
+  lines.push(...simulate(random,tick,end31(clock)+1,score,s.rights?.edge,clock))
+  return {lines,score}
+}
+export function rest47(s,done){
+  const random=generator(s.seed^0x4d1c93b7),{clock}=clockOf(s),long={...clock,extra:30},score=done.score.slice()
+  const lines=[{minute:90,...(clock.second?{added:clock.second}:{}),text:'Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!',score:score.slice(),tone:'half'}]
+  lines.push(...simulate(random,end31(clock),end31(long)+1,score,s.rights?.edge,long))
+  return {lines,score}
+}
+// The kick of the player in the shoot-out. The others before him are told first.
+export function spot47(s,{lines,score},plan){
+  const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
+  const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
+  carry(s,n,120)
+  const told=told47(plan)
+  return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
+    feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
+      {minute:120,score:score.slice(),tone:'you',text:'Teraz Ty. Podchodzisz do piłki na jedenastym metrze…'})})
 }

@@ -1302,7 +1302,7 @@ w lidze|in the league
 Wypłata na koniec sezonu|Paid at the end of the season
 Do celu|Still to go
 Jak trener ustala cel?|How does the coach set the target?
-Napastnik zdobywa bramki, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.|A forward scores, a midfielder assists and a defender keeps clean sheets. Only the league counts. From the next season on, the coach also looks at last year's league numbers and minutes and at your OVR. The bonus is 2.5 match wages, at least 500 zł, rounded to hundreds.
+Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.|A striker scores goals, a winger collects goals and assists, a midfielder assists and a defender keeps clean sheets. Only the league counts. From the next season on, the coach also looks at last year's league numbers and minutes and at your OVR. The bonus is 2.5 match wages, at least 500 zł, rounded to hundreds.
 do końca|to the end
 Ławka rezerwowych|Substitutes' bench
 Pierwszy skład|Starting eleven
@@ -3769,4 +3769,85 @@ Podwojone wypłaty|Doubled wages
 Izotonik do torby • za reklamę|Isotonic drink for the bag • for an advert
 Zgody reklamowe|Advert consent
 Anuluj|Cancel
+Skrzydłowy|Winger
+Zaczyna się dogrywka.|Extra time begins.
+Druga część dogrywki.|The second half of extra time.
+Gramy dalej!|We go through!
+Pewnie, tuż przy słupku.|Confident, just inside the post.
+Bramkarz rzuca się w drugą stronę.|The keeper dives the wrong way.
+Mocno pod poprzeczkę!|Hard under the bar!
+Spokojnie po ziemi, w sam róg.|Calmly along the ground, right in the corner.
+Słupek!|The post!
+Za lekko, bramkarz łapie piłkę.|Too soft, the keeper holds it.
+Nasz zespół, seria|Our team, round
+Rywale, seria|Opponents, round
+Ty trafiasz!|You score!
+Ty nie trafiasz.|You miss.
+Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Nothing decided after 90 minutes. Extra time!
+Koniec dogrywki. O wszystkim zdecydują rzuty karne!|End of extra time. Penalties will decide it!
+Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|Your turn. You walk up to the spot…
+Koniec meczu po rzutach karnych|Full time after penalties
+Koniec meczu po dogrywce|Full time after extra time
+Karne|Penalties
+karne|penalties
+pudło|miss
+Przesuń palcem w bok|Slide your finger sideways
+podkręć piłkę w locie|bend the ball in flight
+Passa|Hot streak
+Kryzys|Slump
+mecz z rzędu|match in a row
+słaby mecz|poor match
+mecze z golem lub oceną|matches with a goal or a rating of
+słabe mecze|poor matches
+Koniec kryzysu wielkim meczem|A great match ends the slump
+Koniec kryzysu|End of the slump
+Krótkie podania|Short passes
+Długie podania|Long passes
+Celne podania do 15 m|Accurate passes up to 15 m
+Celne podania powyżej 15 m|Accurate passes over 15 m
+Wykończenie|Finishing
+Gole i celne strzały z pola karnego|Goals and shots on target from inside the box
+Strzały z dystansu|Long shots
+Gole i celne strzały spoza pola karnego|Goals and shots on target from outside the box
+Gra głową|Heading
+Celne główki i gole głową|Headers on target and headed goals
+Dośrodkowania|Crossing
+Celne wrzutki z bocznych stref|Accurate crosses from the wings
+Stałe fragmenty|Set pieces
+Celne strzały i wrzutki ze stojącej piłki|Accurate shots and crosses from a dead ball
+Minięci obrońcy|Defenders beaten
+Udane akcje|Successful actions
+Oczekiwania|Expectations
+Stawka meczu|What was at stake
+Charakter trenera|The coach's character
+Rozmowa przed meczem|Talk before the match
+Styl|Style
+Styl gry|Playing style
+Zakupy i sponsorzy|Shopping and sponsors
+Nagrody i tytuły|Awards and titles
+Powrót po urazie i obietnice|Return from injury and promises
+Wizerunek w mediach|Media image
+Mecz i odpoczynek|Match and rest
+Wysokie zaangażowanie|High work rate
+Mało zaangażowania|Low work rate
+Strzał przy lepiej ustawionym partnerze|Shot with a team-mate better placed
+Samolubny strzał|Selfish shot
+partner był sam|a team-mate was free
+Kluczowe podania|Key passes
+Karny w serii|Shoot-out penalty
+Seria rzutów karnych|Penalty shoot-out
+pierwszy mecz w klubie × 2|first match for the club × 2
+Pierwszy mecz w klubie|First match for the club
+Mniej okazji i wolniejszy bieg, energia −35%|Fewer chances and slower running, energy −35%
+Zwykła liczba okazji i zwykły wysiłek|The usual number of chances and effort
+Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%|Up to two more chances, faster running, coach +1, energy +45%
+Zaangażowanie|Work rate
+Buty na ten mecz|Boots for this match
+Zostało meczów|Matches left
+Bez limitu|No limit
+po strzale podkręcisz piłkę palcem|bend the ball with your finger after the shot
+Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.|Your position decides what you do on the pitch. A striker mostly shoots, a winger crosses and dribbles, a midfielder passes, and a defender wins the ball and heads it.
+Skąd te zmiany?|Why the changes?
+Po dogrywce|After extra time
+Paski rosną tylko od udanych zagrań w meczach. Każdy poziom dodaje 1 punkt w tym rodzaju akcji.|These bars grow only from good play in matches. Each level adds 1 point in that kind of action.
 `

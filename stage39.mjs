@@ -31,7 +31,7 @@ export function roundStage39(c,r,stake,before){
  const speech=c.speech39?.at===c.played-1?c.speech39.i:undefined
  delete c.speech39
  if(!stake)return
- const [a,b]=r.score,won=a>b
+ const [a,b]=r.pens47?.tally||r.score,won=a>b
  if(['derby','klasyk'].includes(stake.kind)){
   for(let i=0;i<3;i++)c.ties[i]=cap(before.ties[i]+2*(c.ties[i]-before.ties[i]))
   c.log.push(stake.title+' · zmiany relacji liczą się podwójnie')

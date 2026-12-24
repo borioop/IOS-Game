@@ -17,7 +17,7 @@ const byCode=Object.fromEntries(keys38.map(k=>[mates38[k].code,k]))
 const slots={Napastnik:2,Pomocnik:5,Obrońca:8}
 // Who is who. The rival is the player who sits out when you play.
 function cast(c){
- const ids=c.world.rosters[c.world.me],spare=ids[slots[c.role]]
+ const ids=c.world.rosters[c.world.me],spare=ids[slots[c.role]??2]
  const rest=ids.filter(id=>id&&id!==spare).map(id=>({id,...athlete(c,id)})).sort((a,b)=>a.age-b.age||a.id-b.id)
  const mid=rest.slice(1,-1),seed=c.world.me*7+(c.number||0)
  const joker=mid.splice(seed%mid.length,1)[0]

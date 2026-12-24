@@ -23,6 +23,7 @@ import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,
 import {hash31} from './transfers31.mjs'
 import {train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
+import {why47,wave47,run47,roundRun47,count47,bonus47} from './form47.mjs'
 import {art36} from './panorama.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -152,6 +153,13 @@ export function place31(c,game){
   const country=neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
   return placeOf31(country,matchDay31(c.season,game.date))
 }
+// A knockout tie that has to be decided today, with the first leg if there was one.
+export function tie47(c,game){
+  const {t,me,opponent}=game
+  if(t.kind==='league'||t.round<t.phase||t.kind==='world'&&!t.first&&t.pairs.length>1)return
+  const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before}
+}
 export function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
@@ -207,8 +215,14 @@ export function setup(c){
     config.vision=c.ability[3]/100
     const {support}=chemistry(c,national)
     config.team={attack:Math.max(1,Math.min(99,home.level+support*8)),support}
-    config.limit=Math.max(2,Math.min(10,Math.round(1.6+c.ties[1]*.03+ovr*.049+edge*2+(c.age>=19?.6:0)-(config.entry?1.5:0))))
+    // v47: the more a player runs, the more often he is where the ball is.
+    const rate={low:-2,high:2}[config.workRate]||0
+    config.limit=Math.max(2,Math.min(rate>0?12:10,Math.round(1.6+c.ties[1]*.03+ovr*.049+edge*2+(c.age>=19?.6:0)-(config.entry?1.5:0)+(config.entry?rate/2:rate))))
+    config.rights.role47=c.role
+    config.styles47=bonus47(c)
+    config.tie47=tie47(c,game)
     config.skill=Math.max(.31,config.skill-challenge*.21)
+    config.curl47=c.shop?.wear===6
     // v41: the real keeper and back four of the other side.
     const units=units41(c,opponent)
     config.keeper=gloves41(units.keeper,challenge)
@@ -240,6 +254,7 @@ export function settle(c,r){
   c.rewardBase=(game?.national?3:c.salary)+r.goals*c.bonus+(game&&!game.national?((c.world.terms?.assist||0)*r.assists+(a>b?c.world.terms?.win||0:0)):0)
   const terms=game&&!game.national?c.world.terms||{}:{}
   const loyalty=terms.loyalty26&&c.world.tenure===11?terms.loyalty26:0
+  const run=run47(c),note=why47(c,r)
   const benefits=[
     ['Lojalność · 12. występ',loyalty],
     [game?.national?'Występ w kadrze':'Pensja za występ',game?.national?3:c.salary],
@@ -264,10 +279,18 @@ export function settle(c,r){
   c.highStar=starRating(c)
   const fans=c.ties[2]
   const change=r.goals*2+r.assists*2+r.success-2
-  c.form=Math.max(-10,Math.min(10,c.form+Math.sign(change)))
+  c.form=game?wave47(c):Math.max(-10,Math.min(10,c.form+Math.sign(change)))
   c.morale=Math.max(0,Math.min(100,c.morale+(a>b?5:a<b?-3:0)))
+  note(a>b?'Wygrana':'Porażka')
   const links=Math.min(4,Math.floor((r.completedPasses||0)/2))+(r.completedPasses>=3&&r.completedPasses===r.passes?1:0)
-  for(let i=0;i<3;i++)c.ties[i]=Math.max(0,Math.min(100,c.ties[i]+[change,r.success+links,r.goals*3+r.assists+Math.floor(links/2)][i]))
+  // The first match for a new club is the first impression: it counts double.
+  const debut=game&&!game.national&&!c.world.tenure,twice=debut?2:1
+  const parts=(...list)=>list.filter(([,n])=>n).map(([t,n])=>t+' '+(n>0?'+':'−')+Math.abs(n)).join(' · ')+(debut?' · pierwszy mecz w klubie × 2':'')
+  const base=[[change,parts(['Gole',r.goals*2],['Asysty',r.assists*2],['Udane akcje',r.success],['Oczekiwania',-2])],
+    [r.success+links,parts(['Udane akcje',r.success],['Celne podania',links])],
+    [r.goals*3+r.assists+Math.floor(links/2),parts(['Gole',r.goals*3],['Asysty',r.assists],['Celne podania',Math.floor(links/2)])]]
+  base.forEach(([n,text],i)=>{c.ties[i]=Math.max(0,Math.min(100,c.ties[i]+n*twice));note(text)})
+  if(debut&&(change||r.success))c.log.push('Pierwszy mecz w klubie · zmiany relacji liczą się podwójnie')
   if(!game)for(const [i,j] of fixtures(c.week)){
     const [x,y]=i===c.club?[a,b]:j===c.club?[b,a]:[(i+c.week*3+j)%4,(j+c.season+i*2)%4]
     for(const [id,g,h] of [[i,x,y],[j,y,x]]){
@@ -281,7 +304,10 @@ export function settle(c,r){
   if(promoted31)delete c.world.role31
   c.energy=Math.max(0,Math.min(100,c.energy+recovery(c))-(r.energyUsed||0)+(r.drinkUsed?20:0))
   c.energy=Math.min(100,c.energy)
+  note('Mecz i odpoczynek')
+  const early=c.log.filter(x=>x.startsWith('Pierwszy mecz'))
   c.log=['Wypłata +'+cashLabel(pay)+(extra?' · w tym premie dodatkowe '+cashLabel(extra):' · pensja i gole'),'Trener '+(change>=0?'+':'')+change+' · skuteczność akcji','Drużyna +'+(c.ties[1]-before.ties[1])+' · udane zagrania']
+  if(debut)c.log.push(...early)
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   if(!r.injury){
     fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
@@ -296,12 +322,17 @@ export function settle(c,r){
       const gain=a>b?5:-2
       c.ties[2]=Math.max(0,Math.min(100,c.ties[2]+gain))
       c.log.push('Pojedynek z liderem · kibice '+gain)
+      note('Pojedynek z liderem')
     }
     if(!game.national&&a<b){
       const shield=[100,250,500].filter(n=>c.world.tenure>=n).length
       c.ties[2]=Math.max(0,c.ties[2]-3+shield)
       if(shield)c.ties[2]=Math.max(c.ties[2],fans-3+shield)
+      note('Porażka')
     }
+    duty47(c,r,note)
+    count47(c,r)
+    roundRun47(c,r,run,note)
     const stats=c.stats22??={}
     if(game.national)stats.international=(stats.international||0)+r.goals
     if(a>b){
@@ -309,22 +340,24 @@ export function settle(c,r){
       if(game.t.kind==='world')stats.europe=(stats.europe||0)+1
       if(terms.win)stats.wins=(stats.wins||0)+1
     }
-    privateRound(c)
-    round37(c,r,before)
-    roundRoom38(c,r)
-    roundVoice38(c,r)
-    roundJoy39(c,r,game)
-    roundStage39(c,r,stake,before)
-    roundDare43(c,r,game,brief,before)
+    privateRound(c);note('Życie prywatne')
+    round37(c,r,before);note('Bliscy')
+    roundRoom38(c,r);note('Szatnia')
+    roundVoice38(c,r);note('Wizerunek w mediach')
+    roundJoy39(c,r,game);note('Cieszynka')
+    roundStage39(c,r,stake,before);note(stake?.title||'Stawka meczu')
+    roundDare43(c,r,game,brief,before);note('Zadanie trenera')
     if(!game.national)roundCoach40(c,r,tools40,before)
+    note('Charakter trenera')
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])
     if(c.support==='morale')c.morale=Math.max(before.morale,c.morale)
+    note('Rozmowa przed meczem')
     delete c.support
     const preSponsor=c.cash
-    earnStyle30(c,r,style,game.national)
-    shopRound(c,r,pay)
+    earnStyle30(c,r,style,game.national);note('Styl · '+(style?.name||''))
+    shopRound(c,r,pay);note('Zakupy i sponsorzy')
     const profit=mature27(c)
     if(profit)benefits.push(['Program sponsorski',profit])
     const well=c.well22??={}
@@ -343,8 +376,9 @@ export function settle(c,r){
     const reward=check22(c,r)
     if(reward){c.cash+=reward;benefits.push(['Dotrzymana obietnica',reward])}
     const balance=c.cash
-    complete(c,r)
-    closeDare43(c,r)
+    note('Powrót po urazie i obietnice')
+    complete(c,r);note('Nagrody i tytuły')
+    closeDare43(c,r);note('Wyzwanie sezonu')
     const year=account(c)
     year.appearances++
     year.other=Math.round(((year.other||0)+balance-preSponsor)*100)/100
@@ -375,6 +409,23 @@ export function settle(c,r){
   if(c.week===10)seasonEnd(c,clubs)
   storyRound(c,r)
   return true
+}
+// What the coach and the room think of the effort and of the choices on the pitch.
+function duty47(c,r,note){
+  const cap=(i,n,text)=>{const old=c.ties[i];c.ties[i]=Math.max(0,Math.min(100,old+n));if(c.ties[i]!==old)note(text)}
+  if(r.workRate==='high')cap(0,1,'Wysokie zaangażowanie')
+  if(r.workRate==='low'&&(r.attempts||0)>1&&r.success<r.attempts/2)cap(0,-1,'Mało zaangażowania')
+  if(r.selfish47){
+    cap(1,-Math.min(2,r.selfish47),'Strzał przy lepiej ustawionym partnerze')
+    c.log.push('Samolubny strzał · partner był sam · drużyna −'+Math.min(2,r.selfish47))
+  }
+  if(r.key47)cap(2,Math.min(2,r.key47),'Kluczowe podania')
+  if(r.pens47?.kick!=null){
+    const ok=r.pens47.kick,old=c.morale
+    cap(2,ok?3:-3,'Karny w serii');cap(1,ok?2:0,'Karny w serii')
+    c.morale=Math.max(0,Math.min(100,old+(ok?4:-6)));note('Karny w serii')
+    c.log.push(ok?'Seria rzutów karnych · trafiasz · kibice +3, drużyna +2':'Seria rzutów karnych · pudło · kibice −3')
+  }
 }
 export function resume(c){
   if(c.stage!=='report')return

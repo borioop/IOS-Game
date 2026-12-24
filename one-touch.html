@@ -155,6 +155,14 @@ body.replaying #reset,body.replaying #menu{display:none}
 #line31 span{position:absolute;inset:0 auto 0 0;width:var(--now,0%);border-radius:4px;background:linear-gradient(90deg,#7fa61d,#dbff41);transition:width .3s linear}
 #line31 i{position:absolute;z-index:1;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #17865d}
 #line31 i.against{border-color:#ff5148}
+#line31[hidden]{display:none}
+#pens47{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:min(calc(100% - 28px),492px);margin:0 0 8px}
+#pens47 p{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+#pens47 p:first-child{justify-content:flex-end}
+#pens47 i{box-sizing:border-box;width:17px;height:17px;border-radius:50%;border:2px solid #ffffff70}
+#pens47 .in{background:#dbff41;border-color:#dbff41}
+#pens47 .out{border-color:#ff5148;background:linear-gradient(45deg,transparent 43%,#ff5148 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#ff5148 43% 57%,transparent 57%)}
+#feed li[data-pen='pudło'] span{color:#ff9d94}
 #conditions{width:min(calc(100% - 24px),496px);height:56px;margin:0 0 8px;border-radius:10px;align-self:auto}
 #pace{min-width:148px}#pace:disabled{opacity:.55}
 #feed:has(#conditions[hidden]){grid-template-rows:auto auto auto minmax(0,1fr) auto}
@@ -3183,30 +3191,47 @@ function build(id,seed=0,shape=[0,0]){
 // A match is twelve highlights drawn at random: common situations more often,
 // a penalty rarely, never the same kind twice in a row.
 const plans=new Map()
-function plan(seed){
+// v47: what a position does in a match, as shares of its moments.
+const mix47={
+  Napastnik:[[.55,'shot volley breakaway rebound lob angle penalty'],[.25,'pass cutback overload chainMid cross'],[.1,'header cornerHeader'],[.1,'dribble free defend intercept']],
+  Skrzydłowy:[[.35,'cross cutback freeCross corner'],[.25,'dribble overload'],[.25,'shot angle breakaway rebound volley'],[.15,'pass chainMid defend intercept header penalty free']],
+  Pomocnik:[[.48,'pass chainMid chainDeep overload cutback cross'],[.2,'shot volley'],[.2,'intercept defend'],[.12,'free corner freeCross penalty dribble']],
+  Obrońca:[[.48,'defend intercept'],[.28,'pass chainDeep chainMid'],[.19,'cornerHeader header'],[.05,'free penalty shot']]
+}
+const weights47=Object.fromEntries(Object.entries(mix47).map(([role,groups])=>[role,KINDS.map(k=>{
+  const [share,names]=groups.find(([,names])=>names.split(' ').includes(k.name))||[0,'']
+  return share?119*share*k.weight/names.split(' ').reduce((n,name)=>n+KINDS.find(x=>x.name===name).weight,0):0
+})]))
+const fits47=(name,role)=>!weights47[role]||weights47[role][KINDS.findIndex(k=>k.name===name)]>0
+function plan(seed,role){
   seed>>>=0
-  if(plans.has(seed))return plans.get(seed)
+  const own=weights47[role],key=own?role+seed:seed
+  if(plans.has(key))return plans.get(key)
+  const weight=t=>own?own[t]:KINDS[t].weight,most=t=>own&&own[t]>16?3:KINDS[t].max
   const random=generator(seed^0x5bd1e995)
-  const total=KINDS.reduce((n,k)=>n+k.weight,0)
+  const total=KINDS.reduce((n,_,t)=>n+weight(t),0)
   const used=new Map(),list=[]
   for(let i=0;i<12;i++){
     let type=0
     for(let tries=0;tries<60;tries++){
       let r=random()*total
       type=0
-      while(r>=KINDS[type].weight){r-=KINDS[type].weight;type++}
-      if(list.at(-1)?.type===type||(used.get(type)||0)>=KINDS[type].max)continue
+      while(type<KINDS.length-1&&r>=weight(type)){r-=weight(type);type++}
+      if(!weight(type)||list.at(-1)?.type===type||(used.get(type)||0)>=most(type))continue
       break
     }
     used.set(type,(used.get(type)||0)+1)
-    list.push({type,setup:setupOf(type,Math.floor(random()*KINDS[type].count))})
+    let setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    // A midfielder shoots from a distance.
+    if(role==='Pomocnik'&&KINDS[type].name==='shot')for(let k=0;k<30&&decode(setup).options.y<19;k++)setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    list.push({type,setup})
   }
   if(plans.size>256)plans.delete(plans.keys().next().value)
-  plans.set(seed,list)
+  plans.set(key,list)
   return list
 }
 
-return {onside,fairPress,KINDS,TOTAL,decode,setupOf,build,plan}
+return {onside,fairPress,KINDS,TOTAL,decode,setupOf,build,fits47,plan}
 })();
 modules.clock31=(()=>{
 // Match clock. One tick is one minute of play, stoppage time included:
@@ -3220,16 +3245,19 @@ function clock31(seed){
   return {first:1+Math.floor(noise(seed,311)*4.4),second:2+Math.floor(noise(seed,312)**1.4*6.6)}
 }
 const noClock31={first:0,second:0}
-function at31(tick,{first,second}=noClock31){
+// `extra` is the length of extra time in a knockout tie (v47), 91..120.
+function at31(tick,{first,second,extra=0}=noClock31){
   if(tick<=45)return {minute:tick,added:0}
   if(tick<=45+first)return {minute:45,added:tick-45}
   if(tick<=90+first)return {minute:tick-first,added:0}
+  if(extra&&tick>90+first+second)return {minute:Math.min(90+extra,tick-first-second),added:0}
   return {minute:90,added:Math.min(Math.max(1,second),tick-90-first)}
 }
-function tick31(minute,added=0,{first}=noClock31){
+function tick31(minute,added=0,{first,second,extra=0}=noClock31){
+  if(extra&&minute>90)return minute+first+second
   return minute>45?minute+first+added:minute+added
 }
-function end31({first,second}=noClock31){return 90+first+second}
+function end31({first,second,extra=0}=noClock31){return 90+first+second+extra}
 function label31({minute,added}){return (minute||1)+(added?'+'+added:'')+'′'}
 // How likely a highlight is in a given minute. Football opens up late, a side
 // that trails throws everything forward, a side that is safe slows down.
@@ -3316,6 +3344,8 @@ function simulate(random,from,to,score,edge=0,clock=noClock31){
     const {minute,added}=at31(tick,clock)
     if(tick===46&&clock.first)lines.push(line(45,'Sędzia dolicza '+clock.first+' '+plural(clock.first)+' do pierwszej połowy.',score))
     if(tick===extra&&clock.second)lines.push(line(90,'Sędzia dolicza '+clock.second+' '+plural(clock.second)+'.',score))
+    if(clock.extra&&tick===91+clock.first+clock.second)lines.push(line(91,'Zaczyna się dogrywka.',score))
+    if(clock.extra&&tick===106+clock.first+clock.second)lines.push(line(106,'Druga część dogrywki.',score))
     if(tick===restart){
       lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half',clock.first))
       lines.push(line(46,'Rozpoczyna się druga połowa.',score))
@@ -3399,22 +3429,82 @@ function introLines(tick,score,random,edge,clock){
   return [line(0,'Sędzia rozpoczyna mecz.',score),...simulate(random,0,tick,score,edge,clock)]
 }
 
-function endLines(score,clock=noClock31){
+// `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
+function endLines(score,clock=noClock31,tie){
   const [a,b]=score
+  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+a+' – '+b+(tie.pens?', karne '+tie.pens.join(' – '):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
   return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }
 
 return {simulate,resultLines,chainLines,setupLines,introLines,endLines}
 })();
+modules.pens47=(()=>{
+// v47: the shoot-out of a level knockout tie. Five kicks each, then kick for
+// kick. The player takes one of the first five himself, the rest is told.
+function generator(seed){
+  return ()=>{
+    seed=(seed+0x6d2b79f5)|0
+    let x=Math.imul(seed^(seed>>>15),1|seed)
+    x^=x+Math.imul(x^(x>>>7),61|x)
+    return ((x^(x>>>14))>>>0)/4294967296
+  }
+}
+// Is it over after `n` kicks of ours and `m` of theirs, with these goals?
+function settled47(a,b,n,m){
+  if(n<=5&&m<=5)return a>b+5-m||b>a+5-n
+  return n===m&&a!==b
+}
+// taker: the first choice for penalties kicks as late as he surely still can.
+function draw47(seed,edge=0,taker=false){
+  const random=generator(seed^0x31d5a9c7),first=random()<.5?0:1,rate=.75+Math.max(-1,Math.min(1,edge))*.05
+  const ours=Array.from({length:40},()=>random()<rate),theirs=Array.from({length:40},()=>random()<1.5-rate)
+  const plan={first,ours,theirs,slot:3}
+  if(taker)for(const slot of [4,5]){
+    const {tally,over}=told47({...plan,slot})
+    if(over)break
+    plan.slot=slot
+    plan.before=tally
+  }
+  return plan
+}
+// The kicks before the player's own, or after it once he has kicked.
+function told47(plan,kick){
+  const kicks=[],tally=[0,0],taken=[0,0]
+  let over=false,passed=false
+  for(let n=0;n<80&&!over;n++){
+    const side=n%2?1-plan.first:plan.first,i=taken[side]
+    const mine=side===0&&i===plan.slot-1
+    if(mine&&kick==null)break
+    const ok=mine?kick:(side?plan.theirs:plan.ours)[i]
+    taken[side]++
+    if(ok)tally[side]++
+    if(kick==null||passed||mine)kicks.push({side,ok,number:taken[side],tally:tally.slice(),...(mine?{mine}:{})})
+    if(mine)passed=true
+    over=settled47(tally[0],tally[1],taken[0],taken[1])
+  }
+  return {kicks,tally,over}
+}
+const GOOD=['Pewnie, tuż przy słupku.','Bramkarz rzuca się w drugą stronę.','Mocno pod poprzeczkę!','Spokojnie po ziemi, w sam róg.']
+const BAD=['Bramkarz broni!','Nad poprzeczką!','Słupek!','Za lekko, bramkarz łapie piłkę.']
+function lines47(plan,kicks,score){
+  return kicks.map(({side,ok,number,tally,mine})=>({minute:120,score:score.slice(),tone:'pen47',side,
+    pen47:{side,ok,tally},
+    text:(mine?ok?'Ty trafiasz! ':'Ty nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
+      (mine?'':(ok?GOOD:BAD)[(number*3+side+(plan.ours.length?plan.ours.filter(Boolean).length:0))%4])}))
+}
+
+return {settled47,draw47,told47,lines47}
+})();
 modules.match=(()=>{
 const {create} = modules.game;
 const {setupStage} = modules.chain;
-const {KINDS,build,decode,plan,setupOf,fairPress,onside} = modules.scenarios;
+const {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47} = modules.scenarios;
 const {HOME31,FORMATIONS31} = modules.squad;
 const {holdLine31} = modules.frame31;
 const {clock31,at31,tick31,end31,next31} = modules.clock31;
 const {simulate,resultLines,chainLines,introLines,endLines,setupLines} = modules.commentary;
+const {draw47,told47,lines47} = modules.pens47;
 
 // Highlight kinds (see scenarios.mjs). Chains start deep (three actions) or in
 // midfield (two).
@@ -3435,10 +3525,10 @@ function mirror(s){
 // Late in the game the score decides what kind of moment comes next.
 const ATTACK=['shot','header','volley','corner','breakaway','cross','cutback','rebound','cornerHeader','angle']
 const GUARD=['defend','intercept','breakaway','overload','lob']
-function fitScore(pick,random,minute,score,previous){
+function fitScore(pick,random,minute,score,previous,role){
   const lead=score[0]-score[1],name=TYPES[pick.type]
   const want=minute>=68&&lead<0&&GUARD.slice(0,2).includes(name)&&random()<.75?ATTACK:minute>=68&&lead>0&&!GUARD.includes(name)&&random()<.42?GUARD:null
-  const pool=(want||(pick.type===previous?ATTACK:null))?.filter(n=>TYPES.includes(n)&&TYPES.indexOf(n)!==previous)
+  const pool=(want||(pick.type===previous?ATTACK:null))?.filter(n=>TYPES.includes(n)&&TYPES.indexOf(n)!==previous&&fits47(n,role))
   if(!pool?.length)return pick
   const type=TYPES.indexOf(pool[Math.floor(random()*pool.length)])
   return {type,setup:setupOf(type,Math.floor(random()*KINDS[type].count))}
@@ -3458,14 +3548,16 @@ function shape31(seed){
 }
 // Every match draws its own setups from the catalogue and its own rhythm.
 function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
-  const clock=clock31(seed)
+  const clock=live?.clock||clock31(seed)
   const tick=live?live.tick:neutral(seed,index,limit,entry,clock),{minute,added}=at31(tick,clock)
-  let pick=plan(seed)[index%12]
+  // v47: the position decides what a match is made of.
+  const role=rights?.role47
+  let pick=plan(seed,role)[index%12]
   const random=generator(seed^Math.imul(index+1,0x51633e2d))
-  if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type)
+  if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type,role)
   const right=TYPES[pick.type]==='freeCross'?'free':TYPES[pick.type]
   if(rights&&rights[right]===false){
-    const alternate=seedFor('shot',(seed+index+1)>>>0)
+    const alternate=seedFor({Skrzydłowy:'cross',Pomocnik:'chainMid',Obrońca:'chainDeep'}[role]||'shot',(seed+index+1)>>>0)
     pick=plan(alternate)[0]
   }
   const s=build(pick.setup,Math.floor(random()*4294967296),shape31(seed))
@@ -3501,7 +3593,7 @@ function carry(s,n,minute){
   n.attrs={...s.attrs}
   n.skill=s.skill
   n.fatigue=Math.min(.85,Math.max(0,s.fatigue+.025-(s.minute<=45&&minute>45?.12:0)))
-  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,
+  Object.assign(n,{matchSeed:s.matchSeed,limit:s.limit,rights:s.rights,entry:s.entry,index:s.index,type:s.type,final:s.final,bonus:s.bonus,minute,added:s.added,tick:s.tick,clock:s.clock,...(s.extra47?{extra47:1}:{}),
     wind:s.wind,attackSide:s.attackSide,finishAccuracy:s.finishAccuracy})
   n.keeper.skill=s.keeper.skill
   n.streak33=run33(s)
@@ -3628,7 +3720,42 @@ function fullTime(s){
   return {lines,score}
 }
 
-return {TYPES,shape31,generate,seedFor,nextInChain,followUp,advanceMatch,proceed,fullTime}
+// v47: a level knockout tie goes to extra time with one highlight in it, and
+// then to penalties. `done` is what fullTime told about the ninety minutes.
+function extraTime47(s,done){
+  const random=generator(s.seed^0x4d1c93b7),{clock}=clockOf(s),long={...clock,extra:30}
+  const score=done.score.slice(),lines=done.lines.slice(0,-1),from=end31(clock)
+  lines.push({minute:90,...(clock.second?{added:clock.second}:{}),text:'Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!',score:score.slice(),tone:'half'})
+  const tick=from+4+Math.floor(random()*24)
+  const n=generate(s.matchSeed,s.index+1,s.index+2,s.entry,s.rights,{tick,score,type:s.type,clock:long})
+  lines.push(...simulate(random,from,tick,score,s.rights?.edge,long),...setupLines(n,score))
+  return Object.assign(n,{score,attrs:{...s.attrs},skill:s.skill,fatigue:s.fatigue,streak33:run33(s),bonus:true,final:true,extra47:1,feed:lines})
+}
+// After that highlight, or without it when the player has left the pitch.
+function over47(s){
+  const random=generator(s.seed^0x7feb352d),score=s.score.slice(),{clock,tick}=clockOf(s)
+  const lines=resultLines(s,score,random)
+  lines.push(...simulate(random,tick,end31(clock)+1,score,s.rights?.edge,clock))
+  return {lines,score}
+}
+function rest47(s,done){
+  const random=generator(s.seed^0x4d1c93b7),{clock}=clockOf(s),long={...clock,extra:30},score=done.score.slice()
+  const lines=[{minute:90,...(clock.second?{added:clock.second}:{}),text:'Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!',score:score.slice(),tone:'half'}]
+  lines.push(...simulate(random,end31(clock),end31(long)+1,score,s.rights?.edge,long))
+  return {lines,score}
+}
+// The kick of the player in the shoot-out. The others before him are told first.
+function spot47(s,{lines,score},plan){
+  const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
+  const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
+  carry(s,n,120)
+  const told=told47(plan)
+  return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
+    feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
+      {minute:120,score:score.slice(),tone:'you',text:'Teraz Ty. Podchodzisz do piłki na jedenastym metrze…'})})
+}
+
+return {TYPES,shape31,generate,seedFor,nextInChain,followUp,advanceMatch,proceed,fullTime,extraTime47,over47,rest47,spot47}
 })();
 modules.fx=(()=>{
 // Ball interaction effects in pitch metres. The game pushes events into
@@ -6103,11 +6230,49 @@ function briefHalf43(b,r){
 
 return {briefs43,briefText43,briefDone43,briefHalf43}
 })();
+modules.choice47=(()=>{
+// v47: what the player chose on the pitch. Pure functions over a match state.
+const goal=3.66
+// How much of the goal is open from a place, less with every metre.
+function sight47(x,y){
+  const angle=Math.abs(Math.atan2(goal-x,Math.max(.1,y))-Math.atan2(-goal-x,Math.max(.1,y)))
+  return angle/(1+Math.hypot(x,y)/25)
+}
+const near=(p,list,r)=>list.some(d=>Math.hypot(d.x-p.x,d.y-p.y)<r)
+// Distance of a point from the line of a pass.
+function inLane(d,a,b){
+  const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1
+  const t=Math.max(0,Math.min(1,((d.x-a.x)*dx+(d.y-a.y)*dy)/l))
+  return Math.hypot(d.x-a.x-t*dx,d.y-a.y-t*dy)<1.3
+}
+// A partner stands alone in a clearly better place and the way to him is free.
+function open47(s,line=-9){
+  if(s.restart||!s.ball)return false
+  const own=sight47(s.ball.x,s.ball.y)
+  return (s.mates||[]).some(p=>{
+    const value=sight47(p.x,p.y)
+    return p!==s.hero&&!p.gk&&p.y>=line&&value>.42&&value>own*1.5&&!near(p,s.defenders,2.4)&&!s.defenders.some(d=>inLane(d,s.ball,p))
+  })
+}
+// Boots with "Podkręcenie": a finger still bends the ball for a moment after the
+// shot. `used` is how much of the bend is gone, in metres a second.
+const bend47=3.4
+function curl47(s,dx,used){
+  const step=Math.max(-bend47-used,Math.min(bend47-used,dx*.032))
+  s.ball.vx+=step
+  return used+step
+}
+const bends47=s=>s.phase==='flight'&&s.last===s.hero&&['shot','volley'].includes(s.kind)&&!s.finish&&s.saveTime==null&&s.ball.y>2&&!s.ball.inNet
+
+return {sight47,open47,bend47,curl47,bends47}
+})();
 modules.main=(()=>{
 const {climate,windText,skyCell,skyIcon361,safe45} = modules.weather;
 const {incident} = modules.health;
 const {preparePractice} = modules.practice;
-const {generate,proceed,fullTime,seedFor} = modules.match;
+const {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} = modules.match;
+const {endLines} = modules.commentary;
+const {draw47,told47,lines47} = modules.pens47;
 const {clock31,noClock31,at31,tick31,end31,label31} = modules.clock31;
 const {create, press, act, update, next, intent, offsideLine31, landing33} = modules.game;
 const {render,captureFrame,duelScale,weatherSound,matchSound} = modules.view;
@@ -6116,6 +6281,7 @@ const {pull,approach,position,impact} = modules.contact;
 const {arrow,closeup,strikeFlash,runs33,target33} = modules.strikeView;
 const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
+const {open47,curl47,bends47} = modules.choice47;
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -6242,6 +6408,7 @@ function restore(){
     if(!saved||saved.report.seed!==career.seed)return false
     const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
     s.players=saved.players
+    if(s.pen47&&saved.stage==='final')state=s
     Object.assign(report,saved.report)
     marks31.push(...report.timeline.filter(scored31))
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
@@ -6285,7 +6452,12 @@ function record(s){
     const start=e.origin||checkpoint.ball
     const target=pass?(s.receiver||e.destination||s.ball):{x:0,y:0}
     const distance=Math.round(Math.hypot(start.x-target.x,start.y-target.y))
-    log(e.kind,ok,goal?5:ok?1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact})
+    // v47: a long pass is worth more, a pass that gives a partner a shot most.
+    const key=pass&&ok&&!s.assist&&following.some(v=>v.number!==s.hero.number&&['shot','header','volley'].includes(v.kind))
+    const wide=pass&&Math.abs(start.x)>15&&start.y<36&&Math.abs(target.x)<14&&target.y<19
+    if(key)report.key47=(report.key47||0)+1
+    if(e.free47&&!goal)report.selfish47=(report.selfish47||0)+1
+    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{})})
   }
   if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
@@ -6366,7 +6538,7 @@ function showScore31(score,flash){
 function showTime31(tick){
   if(!board31)buildBoard31()
   const clock=feed?.clock||noClock31,end=end31(clock)
-  const text=label31(at31(Math.max(1,Math.min(end,tick)),clock))
+  const text=feed?.pens47?'Karne '+feed.pens47.join(' – '):label31(at31(Math.max(1,Math.min(end,tick)),clock))
   if(board31.time.textContent!==text)board31.time.textContent=text
   const share=t=>Math.max(0,Math.min(100,100*t/end))+'%'
   const line=$('#line31')
@@ -6381,6 +6553,24 @@ function showTime31(tick){
       line.append(dot)
     }
   }
+}
+// Two rows of five spots instead of the time line while penalties are taken.
+function spots47({side,ok}){
+  let box=$('#pens47')
+  if(!box){
+    box=document.createElement('div')
+    box.id='pens47'
+    for(const i of [0,1]){
+      const row=document.createElement('p')
+      for(let k=0;k<5;k++)row.append(document.createElement('i'))
+      box.append(row)
+    }
+    $('#line31').after(box)
+    $('#line31').hidden=true
+  }
+  const row=box.children[side]
+  const spot=[...row.children].find(i=>!i.className)||row.appendChild(document.createElement('i'))
+  spot.className=ok?'in':'out'
 }
 function showSky(env){
  if(feed)feed.liveWeather=env
@@ -6406,9 +6596,16 @@ function backdrop(half){
 function showFeed(lines,then,{moment=null,label='Twoja akcja →',auto=true,quick=false,clock=null}={}){
   backdrop(false)
   feedList.textContent=''
+  $('#line31').hidden=false
+  $('#pens47')?.remove()
   clock=clock||moment?.clock||state?.clock||(career?clock31(career.seed):noClock31)
   feed={lines:lines||[],shown:0,timer:quick?.3:.5,then,auto,quick,wait:0,clock}
   if(moment&&career&&!practicing)feed.moment=moment
+  // The kicks before the player's own stay on the board.
+  if(state?.pen47&&!moment){
+    feed.pens47=state.pen47.tally
+    for(const kick of told47(state.pen47).kicks)spots47(kick)
+  }
   $('#pace').textContent='Intensywność\n'+(report?paceLabels[report.workRate]:'')
   if(career&&!practicing)showSky(moment?.weather||state?.weather||sky31(1))
   feedGo.textContent=label
@@ -6439,7 +6636,12 @@ function revealLine(){
     li.classList.add('event28')
   }
   const minute=document.createElement('span')
-  minute.textContent=label31(l)
+  minute.textContent=l.pen47?l.pen47.tally.join(':'):label31(l)
+  if(l.pen47){
+    feed.pens47=l.pen47.tally
+    li.dataset.pen=l.pen47.ok?'gol':'pudło'
+    spots47(l.pen47)
+  }
   li.append(minute,document.createTextNode(l.text))
   feedList.append(li)
   if(!practicing){
@@ -6512,6 +6714,8 @@ function halfTime(s){
     energy.textContent='Energia '+left+'%'
     energy.style.setProperty('--left',left+'%')
   }
+  // A change at half-time also changes how many moments are still to come.
+  const planned=report.workRate
   for(const [key,text] of [['low','Niskie'],['medium','Średnie'],['high','Wysokie']]){
     const button=document.createElement('button')
     button.textContent=text
@@ -6531,6 +6735,11 @@ function halfTime(s){
   showFeed([{minute:45,added:clock.first,tone:'half',score:s.halfScore||state?.score||s.score,text:'Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.'+(career.brief43?' '+briefHalf43(career.brief43,report):'')}],()=>{
     panel.remove()
     report.half=true
+    const shift={low:-1,medium:0,high:1},more=shift[report.workRate]-shift[planned]
+    if(more&&!s.final){
+      s.limit=Math.max(s.index+1,Math.min(12,s.limit+more))
+      s.final=s.index===s.limit-1
+    }
     whistle32='second'
     begin(s)
   },{label:'Druga połowa →',auto:false,clock})
@@ -6541,6 +6750,14 @@ function halfTime(s){
 }
 function result(s){
   showFeed(report.finalLines,()=>parent.postMessage({otReport:report},'*'),{label:'Podsumowanie →',auto:false})
+}
+// v47: what the player has done often he does a little better.
+function practised47(s,own){
+  const a=s.attrs,far=Math.hypot(s.ball.x,s.ball.y)>17
+  a.finishing+=s.restart?own.set:far?own.range:own.finish
+  a.heading+=own.head
+  a.dribbling+=own.dribble
+  a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
 }
 function applyPace(s){
   const boost=report.workRate==='high'?1.14:report.workRate==='low'?.88:1
@@ -6591,6 +6808,7 @@ function begin(s){
     s.captain31=!practicing&&!!career.rights?.captain
     s.leftFoot=career.leftFoot
     Object.assign(s.attrs,career.attrs)
+    if(career.styles47)practised47(s,career.styles47)
     applyPace(s)
     if(!practicing){
       s.challenge=career.challenge||0
@@ -6603,7 +6821,7 @@ function begin(s){
     s.pressing ||= !practicing && !s.restart && s.phase==='aim' && (defense>.72||s.challenge>.55)
     s.supportRun=practicing?0:career.team?.support||0
     s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
-    if(s.restart==='free')s.attrs.technique=career.free
+    if(s.restart==='free')s.attrs.technique=career.free+(career.styles47?.set||0)
     s.skill=career.skill
     s.fatigue=fatigue()
     s.keeper.skill=career.keeper
@@ -6655,6 +6873,7 @@ function advance(){
     return
   }
   if(training)return start(next(state))
+  if(state.pen47)return kicked47()
   if(career)record(state)
   const notice=career&&report.incident
   if(notice)delete report.incident
@@ -6663,9 +6882,30 @@ function advance(){
     if(notice)(n.feed??=[]).unshift(notice)
     return begin(n)
   }
-  const {lines,score}=fullTime(state)
+  let {lines,score}=state.extra47?over47(state):fullTime(state)
   if(notice)lines.unshift(notice)
   if(career){
+    // v47: a level knockout tie goes on. Without the player on the pitch the
+    // rest is told, with him he gets one more moment and a kick in the shoot-out.
+    if(career.tie47&&level47(score)){
+      const absent=report.red||report.injury
+      if(!state.extra47){
+        report.extra47=true
+        report.minutes+=absent?0:30
+        const n=extraTime47(state,{lines,score})
+        if(!absent)return begin(n)
+        ;({lines,score}=(more=>({lines:lines.slice(0,-1).concat(more.lines),score:more.score}))(rest47(state,{lines,score})))
+      }
+      if(level47(score)){
+        const plan=draw47(career.seed,career.rights?.edge||0,!!career.rights?.penalty)
+        if(!absent)return begin(spot47(state,{lines,score},plan))
+        const told=told47(plan,plan.ours[plan.slot-1])
+        lines=lines.concat(lines47(plan,told.kicks.map(k=>({...k,mine:false})),score))
+        report.pens47={tally:told.tally}
+      }
+      return finish47(lines,score)
+    }
+    if(state.extra47)return finish47(lines,score)
     state.submitted=true
     report.timeline.push(...lines)
     report.score=score
@@ -6679,6 +6919,32 @@ function advance(){
     return
   }
   showFeed(lines,()=>begin(newMatch()),{label:'Nowy mecz →',auto:false})
+}
+// ---- v47: extra time and penalties of a knockout tie ----
+const level47=score=>score[0]+career.tie47.first[0]===score[1]+career.tie47.first[1]
+// The kick of the player in the shoot-out is not a goal in the statistics.
+function kicked47(){
+  const s=state,ok=!!s.finish&&s.last===s.hero
+  const told=told47(s.pen47,ok),score=s.score.slice()
+  if(s.finish)score[0]--
+  s.score=score.slice()
+  report.pens47={tally:told.tally,kick:ok}
+  report.energyUsed+=1
+  finish47(lines47(s.pen47,told.kicks,score),score)
+}
+function finish47(lines,score){
+  const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
+  state.submitted=true
+  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens}))
+  report.timeline.push(...lines)
+  report.score=score
+  report.finalLines=lines
+  report.energyUsed=Math.round(report.energyUsed)
+  report.energyEnd=Math.round(100*(1-fatigue()))
+  report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
+  report.manOfMatch=report.rating>=8.5&&(a>b||score[0]>score[1])
+  persist(state,'final')
+  result(state)
 }
 $('#next').onclick=advance
 // Read-only hook for automated browser checks.
@@ -6697,17 +6963,23 @@ function readPull(e){
   }
   return {...input,kind,dx,dy}
 }
+let bend=0
 function finishContact(hit,reason){
   contact=null
   document.body.classList.remove('contact')
   if(hit){
     const origin={x:state.ball.x,y:state.ball.y}
+    const free=career&&!practicing&&hit.kind==='shot'&&open47(state,offsideLine31(state)??-9)
+    bend=0
     if(career)hit.spin*=hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
     if(career&&hit.contact&&!practicing){
       const error=hit.contact.u*.095*(state.challenge||0)
       hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
     }
-    if(act(state,hit)&&career)state.events.at(-1).origin=origin
+    if(act(state,hit)&&career){
+      state.events.at(-1).origin=origin
+      if(free&&state.kind==='shot')state.events.at(-1).free47=true
+    }
   }
   else{
     state.phase='end'
@@ -6742,6 +7014,11 @@ canvas.onpointerdown=e=>{
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:{x:from.x,y:from.y}}
     return
   }
+  if(career?.curl47&&bends47(state)){
+    canvas.setPointerCapture(e.pointerId)
+    drag={id:e.pointerId,curl:true,base:{},x:e.clientX}
+    return
+  }
   if(!project || !(state.phase==='aim'||(state.phase==='flight'&&state.kind==='incoming')))return
   canvas.setPointerCapture(e.pointerId)
   if(!practicing&&career?.rights?.captain&&state.phase==='aim'){
@@ -6758,7 +7035,9 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
   if(e.pointerId!==drag?.id)return
-  if(drag.mate&&project){
+  if(drag.curl){
+    if(bends47(state)){bend=curl47(state,e.clientX-drag.x,bend);drag.x=e.clientX}
+  }else if(drag.mate&&project){
     const {base,mate,x,y}=drag
     const [u,v]=project(base.x,base.y)
     const origin=mate.captainOrigin
@@ -6794,7 +7073,7 @@ canvas.onpointerup=e=>{
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
   const [home,away]=career?.teams||['MY','RYW']
-  const label=practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+label31(state)
+  const label=state.pen47?home+'　'+state.pen47.tally.join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }
 function drawField(){
@@ -6824,7 +7103,7 @@ function drawField(){
   const end=state.phase==='end',aim=state.phase==='aim'
   updateClock28()
   $('#next').hidden=!end||!!feed
-  $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
+  $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
   if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
@@ -6833,6 +7112,7 @@ function drawField(){
   if(aim&&state.hint31&&!state.events.length)caption=state.hint31
   if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
   if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
+  if(career?.curl47&&bends47(state)&&state.elapsed>.05)caption='Przesuń palcem w bok · podkręć piłkę w locie'
   if(drag?.mate&&aim)caption=drag.mate.y<(offsideLine31(state)??-9)-.01?'Partner na spalonym · cofnij go za linię':'Ustaw partnera · do 6 m od pozycji wyjściowej'
   if(drag&&aim&&!drag.base){
     const input=readPull(drag.event)
@@ -6902,6 +7182,11 @@ function frame(now){
       if(career&&before===state.hero&&before!==state.last&&state.last){
         const pass=state.events.findLast(e=>e.origin)
         if(pass)pass.destination={x:state.last.x,y:state.last.y}
+      }
+      // In the shoot-out a saved ball is dead: nobody runs in for the rebound.
+      if(state.pen47&&state.phase!=='end'&&state.saveTime!=null&&!state.finish&&state.time-state.saveTime>.7){
+        state.phase='end'
+        state.message='Bramkarz broni'
       }
       if(career&&phase!=='end'&&state.phase==='end')persist(state,'ready')
       if(phase!==state.phase)drag=null

@@ -613,25 +613,42 @@ export function build(id,seed=0,shape=[0,0]){
 // A match is twelve highlights drawn at random: common situations more often,
 // a penalty rarely, never the same kind twice in a row.
 const plans=new Map()
-export function plan(seed){
+// v47: what a position does in a match, as shares of its moments.
+const mix47={
+  Napastnik:[[.55,'shot volley breakaway rebound lob angle penalty'],[.25,'pass cutback overload chainMid cross'],[.1,'header cornerHeader'],[.1,'dribble free defend intercept']],
+  Skrzydłowy:[[.35,'cross cutback freeCross corner'],[.25,'dribble overload'],[.25,'shot angle breakaway rebound volley'],[.15,'pass chainMid defend intercept header penalty free']],
+  Pomocnik:[[.48,'pass chainMid chainDeep overload cutback cross'],[.2,'shot volley'],[.2,'intercept defend'],[.12,'free corner freeCross penalty dribble']],
+  Obrońca:[[.48,'defend intercept'],[.28,'pass chainDeep chainMid'],[.19,'cornerHeader header'],[.05,'free penalty shot']]
+}
+const weights47=Object.fromEntries(Object.entries(mix47).map(([role,groups])=>[role,KINDS.map(k=>{
+  const [share,names]=groups.find(([,names])=>names.split(' ').includes(k.name))||[0,'']
+  return share?119*share*k.weight/names.split(' ').reduce((n,name)=>n+KINDS.find(x=>x.name===name).weight,0):0
+})]))
+export const fits47=(name,role)=>!weights47[role]||weights47[role][KINDS.findIndex(k=>k.name===name)]>0
+export function plan(seed,role){
   seed>>>=0
-  if(plans.has(seed))return plans.get(seed)
+  const own=weights47[role],key=own?role+seed:seed
+  if(plans.has(key))return plans.get(key)
+  const weight=t=>own?own[t]:KINDS[t].weight,most=t=>own&&own[t]>16?3:KINDS[t].max
   const random=generator(seed^0x5bd1e995)
-  const total=KINDS.reduce((n,k)=>n+k.weight,0)
+  const total=KINDS.reduce((n,_,t)=>n+weight(t),0)
   const used=new Map(),list=[]
   for(let i=0;i<12;i++){
     let type=0
     for(let tries=0;tries<60;tries++){
       let r=random()*total
       type=0
-      while(r>=KINDS[type].weight){r-=KINDS[type].weight;type++}
-      if(list.at(-1)?.type===type||(used.get(type)||0)>=KINDS[type].max)continue
+      while(type<KINDS.length-1&&r>=weight(type)){r-=weight(type);type++}
+      if(!weight(type)||list.at(-1)?.type===type||(used.get(type)||0)>=most(type))continue
       break
     }
     used.set(type,(used.get(type)||0)+1)
-    list.push({type,setup:setupOf(type,Math.floor(random()*KINDS[type].count))})
+    let setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    // A midfielder shoots from a distance.
+    if(role==='Pomocnik'&&KINDS[type].name==='shot')for(let k=0;k<30&&decode(setup).options.y<19;k++)setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    list.push({type,setup})
   }
   if(plans.size>256)plans.delete(plans.keys().next().value)
-  plans.set(seed,list)
+  plans.set(key,list)
   return list
 }

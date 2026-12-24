@@ -4,7 +4,7 @@ export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
 // Prices in club credits, durations in appearances. Old saves have no shop.
-const boots=[
+export const boots=[
   ['Podstawowe',0,0,'Bez premii • niezniszczalne',{}],
   ['Sprinter',4,20,'Szybkość +8, technika −2',{speed:8,acceleration:8,technique:-2}],
   ['Młot',5,23,'Siła +8, szybkość −2',{strength:8,speed:-2,acceleration:-2}],

@@ -145,7 +145,7 @@ function add(w,name,kind,ids,dates,group=false){
   return t
 }
 export function target22(c){
-  const ratio=c.role==='Obrońca'?.6:c.role==='Pomocnik'?.75:1
+  const ratio=c.role==='Obrońca'?.6:c.role==='Pomocnik'?.75:c.role==='Skrzydłowy'?1.15:1
   const baseline=Math.ceil((8+Math.floor(overall(c)/6))*ratio)
   const prior=c.archive?.at(-1)?.objective
   if(!prior)return Math.ceil(baseline*(c.ties[0]<42?.6:c.age===16?.75:1))
@@ -421,7 +421,8 @@ function rosterName(c,id,base){
   return given[Math.floor(n/family.length)%given.length]+' '+family[n%family.length]
 }
 export function athlete(c,id){
-  if(!id)return {name:c.name,age:c.age,role:c.role,level:overall(c),country:nationalIds.indexOf(c.world.nation)}
+  // In the line-ups of the world a winger plays in the front three.
+  if(!id)return {name:c.name,age:c.age,role:c.role==='Skrzydłowy'?'Napastnik':c.role,level:overall(c),country:nationalIds.indexOf(c.world.nation)}
   if(id>1000000){
     const n=id-1000001,base=teams.length+Math.floor(n/11),j=n%11
     return {name:first[(n*13)%first.length]+' '+last[(n*7)%last.length],age:19+(n*7+c.season)%16,
@@ -435,7 +436,7 @@ export function athlete(c,id){
 }
 function score(c,t,id,g,h,r){
   const w=c.world
-  const replacement=['Napastnik','Pomocnik','Obrońca'].indexOf(c.role)*3+2
+  const replacement=Math.max(0,['Napastnik','Pomocnik','Obrońca'].indexOf(c.role))*3+2
   const roster=r?w.rosters[id].map((p,j)=>j===replacement?null:p):w.rosters[id]
   const players=roster.map(i=>athlete(c,i))
   const line=i=>t.stats[id+'.'+i]??=[0,0,0,0,0,0] // goals, assists, games, total rating x10, awards, shutouts
@@ -503,10 +504,13 @@ function resolve(c,r){
     const diff=x-y+(previous?previous[3]-previous[2]:0)
     if(user&&previous)c.log.push('Dwumecz · '+(a===me?[x+previous[3],y+previous[2]]:[y+previous[2],x+previous[3]]).join(' : '))
     const pens=diff===0&&!group&&!league&&!firstLeg
-    const winner=diff>0||pens&&rand(w)<penalties31(strength(w,a),strength(w,b))?a:b
+    // v47: the player's own shoot-out decides his tie.
+    const own=user&&pens&&r.pens47?.tally,lot=pens?rand(w):0
+    const winner=diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
     if(!group&&!league)winners.push(winner)
     t.games.push([a,b,x,y,pens?winner:null])
-    if(user&&pens)c.log.push('Rzuty karne · wygrywa '+team(winner))
+    if(user&&pens)c.log.push('Rzuty karne'+(own?' '+own.join(' : '):'')+' · wygrywa '+team(winner))
+    if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
   t.round++
   if(group&&t.round===t.phase){
@@ -820,8 +824,8 @@ export function europeStatus27(c,id){
 }
 export function objective22(c){
  const w=c.world
- const [stat,label,ratio]=c.role==='Obrońca'?['clean','Czyste konta',.6]:c.role==='Pomocnik'?['a','Asysty',.75]:['g','Gole',1]
- const progress=leaders(c,combined(w,false)).reduce((n,p)=>p.id?n:n+p[stat],0)
+ const [stat,label,ratio]=c.role==='Obrońca'?['clean','Czyste konta',.6]:c.role==='Pomocnik'?['a','Asysty',.75]:c.role==='Skrzydłowy'?['ga','Gole i asysty',1.15]:['g','Gole',1]
+ const progress=leaders(c,combined(w,false)).reduce((n,p)=>p.id?n:n+(stat==='ga'?p.g+p.a:p[stat]),0)
  return {label,progress,target:w.target22??Math.ceil(w.goal*ratio),reward:Math.max(5,Math.round(c.salary*2.5))}
 }
 function finish(c){

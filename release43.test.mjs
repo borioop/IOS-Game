@@ -91,7 +91,7 @@ test('an old save without any of this plays on',()=>{
  c.seed=8;const r=report(c);assert.ok(settle(c,r));assert.equal(r.brief43,undefined);assert.ok(badges(c).length)
 })
 test('five seasons with a challenge each keep the career whole',()=>{
- const {c}=career35({...players35.great,dare:1},5,4)
+ const {c}=career35({...players35.great,dare:1},5,5)
  const d=c.dares43;assert.ok(d.list.length>=3);assert.equal(d.won+d.lost+(d.drawn||0),d.list.length);assert.ok(c.briefs43.done>40)
  assert.ok(c.ties.every(t=>t>=0&&t<=100)&&c.morale>=0&&c.morale<=100);assert.doesNotMatch(JSON.stringify(d),/undefined|NaN/)
 })
