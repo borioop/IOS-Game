@@ -1,5 +1,5 @@
 {
- "flow": "0lsrULWIxFPJCyRaBYmP",
+ "flow": "ei8tVWgh1hfaH3ZK4Tuz",
  "model": "eleven_text_to_sound_v3",
  "first": [
   "post",
@@ -25,9 +25,8 @@
  ],
  "sounds": {
   "post": {
-   "node": "4r1pAuPR2yoPWD7iBD7N",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.9,
    "keep": 3,
@@ -37,9 +36,8 @@
    "influence": 0.5
   },
   "bar": {
-   "node": "FvZkw9kcHBfJKgjFllu6",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.9,
    "keep": 3,
@@ -49,9 +47,8 @@
    "influence": 0.5
   },
   "net": {
-   "node": "1XI8nMwIhHYeQintPU78",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 3,
    "type": "hit",
    "longest": 1.1,
    "keep": 3,
@@ -61,9 +58,8 @@
    "influence": 0.5
   },
   "roofNet": {
-   "node": "7cLnonoWlbufOGxdI8f2",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 1.0,
    "keep": 2,
@@ -73,9 +69,8 @@
    "influence": 0.5
   },
   "netLow": {
-   "node": "waiiHeqHYZ6sioFgFJUh",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 1.1,
    "keep": 2,
@@ -85,9 +80,8 @@
    "influence": 0.5
   },
   "sideNet": {
-   "node": "XQRq3w8ehJY6Y2aIFaT1",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.8,
    "keep": 2,
@@ -97,9 +91,8 @@
    "influence": 0.5
   },
   "ground": {
-   "node": "IBQPl4cqSRzhe7VooKnf",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 3,
    "type": "hit",
    "longest": 0.45,
    "keep": 3,
@@ -109,9 +102,8 @@
    "influence": 0.5
   },
   "groundWet": {
-   "node": "D56TmJ3jA8CRGiMxR2q5",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.6,
    "keep": 3,
@@ -121,9 +113,8 @@
    "influence": 0.5
   },
   "puddle": {
-   "node": "shFLEIFm7ecDEIKEqSNI",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.8,
    "keep": 3,
@@ -133,9 +124,8 @@
    "influence": 0.5
   },
   "groundSnow": {
-   "node": "HNJRBsPaftrFjU88q3Dh",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.5,
    "keep": 3,
@@ -145,9 +135,8 @@
    "influence": 0.5
   },
   "catch": {
-   "node": "kbz0h27C4mjw5moPxovH",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.55,
    "keep": 2,
@@ -157,9 +146,8 @@
    "influence": 0.5
   },
   "kick": {
-   "node": "vLxr60lsOUG1F583DVr7",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 3,
    "type": "hit",
    "longest": 0.45,
    "keep": 3,
@@ -169,9 +157,8 @@
    "influence": 0.5
   },
   "soft": {
-   "node": "bdGi9opla7R0l16oX6XW",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 3,
    "type": "hit",
    "longest": 0.4,
    "keep": 3,
@@ -181,9 +168,8 @@
    "influence": 0.5
   },
   "longPass": {
-   "node": "N8pSIUHkqMpgwFD2T0Gp",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.45,
    "keep": 2,
@@ -193,9 +179,8 @@
    "influence": 0.5
   },
   "volley": {
-   "node": "ICHyrUpKnnCc6njpGjMo",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.45,
    "keep": 2,
@@ -205,9 +190,8 @@
    "influence": 0.5
   },
   "trap": {
-   "node": "JTANZkfeL7GvHXcV672g",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.4,
    "keep": 2,
@@ -217,9 +201,8 @@
    "influence": 0.5
   },
   "dribble": {
-   "node": "QK1qAs2nqAidKWuWMPNq",
    "seconds": 0.5,
-   "takes": 4,
+   "takes": 3,
    "type": "hit",
    "longest": 0.22,
    "keep": 4,
@@ -229,9 +212,8 @@
    "influence": 0.5
   },
   "block": {
-   "node": "yAEhmDCmD5h2Q26K7OJl",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.45,
    "keep": 2,
@@ -241,9 +223,8 @@
    "influence": 0.5
   },
   "header": {
-   "node": "4bbspaLdChDXBHqzPU9t",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.4,
    "keep": 2,
@@ -253,9 +234,8 @@
    "influence": 0.5
   },
   "tackle": {
-   "node": "iYvuMICaM1FayqFnE9R4",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.6,
    "keep": 2,
@@ -265,9 +245,8 @@
    "influence": 0.5
   },
   "tip": {
-   "node": "6ZSQfQonLAN3g5uMgLqJ",
    "seconds": 0.8,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.4,
    "keep": 2,
@@ -277,9 +256,8 @@
    "influence": 0.5
   },
   "dive": {
-   "node": "LnMwQGxNVgmZYoS6qsPP",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.7,
    "keep": 2,
@@ -289,9 +267,8 @@
    "influence": 0.5
   },
   "slide": {
-   "node": "MzWIaWDZp5TlzfTe0GWA",
    "seconds": 1.2,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.9,
    "keep": 2,
@@ -301,9 +278,8 @@
    "influence": 0.5
   },
   "kickWet": {
-   "node": "7DedH5VpFMrHXFOPmAF7",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.6,
    "keep": 2,
@@ -313,9 +289,8 @@
    "influence": 0.5
   },
   "whoosh": {
-   "node": "VKRRCimmF3vqeN3MRujO",
    "seconds": 1.0,
-   "takes": 4,
+   "takes": 2,
    "type": "hit",
    "longest": 0.9,
    "keep": 1,
@@ -325,9 +300,8 @@
    "influence": 0.5
   },
   "whistleStart": {
-   "node": "b3hKpFmifX9knbiU2CwG",
    "seconds": 1.5,
-   "takes": 4,
+   "takes": 2,
    "type": "whistle",
    "longest": 1.2,
    "keep": 1,
@@ -337,9 +311,8 @@
    "influence": 0.5
   },
   "whistleEnd": {
-   "node": "6pL2QqCQf0sSwWfBTyGW",
    "seconds": 3.0,
-   "takes": 4,
+   "takes": 2,
    "type": "whistle",
    "longest": 3.0,
    "keep": 1,
@@ -349,7 +322,6 @@
    "influence": 0.5
   },
   "run": {
-   "node": "EP1uOMLCt7PFtLGwm9Jo",
    "seconds": 4.0,
    "takes": 2,
    "type": "steps",
@@ -362,7 +334,6 @@
    "loop": true
   },
   "runWet": {
-   "node": "rbOndiOJrKBPhWsYOY1L",
    "seconds": 4.0,
    "takes": 2,
    "type": "steps",
@@ -375,9 +346,8 @@
    "loop": true
   },
   "chantOle": {
-   "node": "HFnssgXtD5sq0IeB2S24",
    "seconds": 12.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 12.0,
    "keep": 1,
@@ -387,9 +357,8 @@
    "influence": 0.4
   },
   "chantDrum": {
-   "node": "kEC2zrxXi4rUkYDZdfRi",
    "seconds": 15.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 15.0,
    "keep": 1,
@@ -399,9 +368,8 @@
    "influence": 0.4
   },
   "chantCall": {
-   "node": "vsN9YuZNG6pMcfSUDr0D",
    "seconds": 15.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 15.0,
    "keep": 1,
@@ -411,9 +379,8 @@
    "influence": 0.4
   },
   "chantClap": {
-   "node": "mK4ri0hTwG0SAWNWkPcM",
    "seconds": 10.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 10.0,
    "keep": 1,
@@ -423,9 +390,8 @@
    "influence": 0.4
   },
   "chantSmall": {
-   "node": "1pDSEyGnxoZzQePL2oeh",
    "seconds": 10.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 10.0,
    "keep": 1,
@@ -435,9 +401,8 @@
    "influence": 0.4
   },
   "chantHuh": {
-   "node": "sfekPHfKbhFmXlYL3U9l",
    "seconds": 15.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 15.0,
    "keep": 1,
@@ -447,9 +412,8 @@
    "influence": 0.4
   },
   "roarSmall": {
-   "node": "vDZpCMBl0WLSL5sZSXpo",
    "seconds": 7.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 6.5,
    "keep": 1,
@@ -459,9 +423,8 @@
    "influence": 0.4
   },
   "roarArena": {
-   "node": "KmeoMZRc76G4odbyIUCt",
    "seconds": 10.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 9.0,
    "keep": 1,
@@ -471,9 +434,8 @@
    "influence": 0.4
   },
   "woodwork": {
-   "node": "Oemt20iYGwqmLqiNDkks",
    "seconds": 4.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 3.6,
    "keep": 1,
@@ -483,9 +445,8 @@
    "influence": 0.4
   },
   "save": {
-   "node": "oiDDDjwUzBVX1vE9DB9T",
    "seconds": 5.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 4.4,
    "keep": 1,
@@ -495,9 +456,8 @@
    "influence": 0.4
   },
   "skill": {
-   "node": "W7wPjcURPNUzyFrzobec",
    "seconds": 3.0,
-   "takes": 4,
+   "takes": 1,
    "type": "crowd",
    "longest": 2.8,
    "keep": 2,
@@ -507,9 +467,8 @@
    "influence": 0.4
   },
   "tension": {
-   "node": "JA8i8RqaCPxSLSrL8XAP",
    "seconds": 5.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 5.0,
    "keep": 1,
@@ -519,9 +478,8 @@
    "influence": 0.4
   },
   "boo": {
-   "node": "q77g46J6MRfcvAYrqKYG",
    "seconds": 6.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 5.5,
    "keep": 1,
@@ -531,9 +489,8 @@
    "influence": 0.4
   },
   "missSmall": {
-   "node": "JJ32WPoe8MQcshq9B3qi",
    "seconds": 3.0,
-   "takes": 4,
+   "takes": 1,
    "type": "crowd",
    "longest": 2.8,
    "keep": 2,
@@ -543,9 +500,8 @@
    "influence": 0.4
   },
   "saveSmall": {
-   "node": "JZXqL7Jj5Q34Ps64RyoG",
    "seconds": 4.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 3.6,
    "keep": 1,
@@ -555,9 +511,8 @@
    "influence": 0.4
   },
   "applause": {
-   "node": "jbUiZ2V638QBJtTWxyxV",
    "seconds": 4.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 3.8,
    "keep": 1,
@@ -567,9 +522,8 @@
    "influence": 0.4
   },
   "corner": {
-   "node": "DyvSZyjQWdyGl2A2eAHA",
    "seconds": 6.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 6.0,
    "keep": 1,
@@ -579,9 +533,8 @@
    "influence": 0.4
   },
   "victory": {
-   "node": "Hw53MK5mkx7JLZLP1JyW",
    "seconds": 10.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 9.5,
    "keep": 1,
@@ -591,9 +544,8 @@
    "influence": 0.4
   },
   "defeat": {
-   "node": "hDhGV2e5ULwZqiBD1WUR",
    "seconds": 6.0,
-   "takes": 2,
+   "takes": 1,
    "type": "crowd",
    "longest": 5.6,
    "keep": 1,
@@ -603,9 +555,8 @@
    "influence": 0.4
   },
   "outrage": {
-   "node": "KACZBrS7TUZ9IbXq6cFt",
    "seconds": 3.0,
-   "takes": 4,
+   "takes": 1,
    "type": "crowd",
    "longest": 2.8,
    "keep": 1,
@@ -615,9 +566,8 @@
    "influence": 0.4
   },
   "thunder": {
-   "node": "7eJ0DXHL53v7tnhjr4F2",
    "seconds": 6.0,
-   "takes": 2,
+   "takes": 1,
    "type": "chant",
    "longest": 6.0,
    "keep": 2,
@@ -627,7 +577,6 @@
    "influence": 0.4
   },
   "rainLight": {
-   "node": "ZyoBX3RY79ZkwgCUZpWs",
    "seconds": 15.0,
    "takes": 1,
    "type": "loop",
@@ -640,7 +589,6 @@
    "loop": true
   },
   "rainHeavy": {
-   "node": "hj3qun4mte5gqbeu8abI",
    "seconds": 20.0,
    "takes": 1,
    "type": "loop",
@@ -653,7 +601,6 @@
    "loop": true
   },
   "storm": {
-   "node": "l8ugalf7rINUOluhsJ4F",
    "seconds": 20.0,
    "takes": 1,
    "type": "loop",
@@ -666,7 +613,6 @@
    "loop": true
   },
   "breeze": {
-   "node": "KCk0JYRePPVctt9Bt19S",
    "seconds": 15.0,
    "takes": 1,
    "type": "loop",
@@ -679,7 +625,6 @@
    "loop": true
   },
   "hush": {
-   "node": "nrL3QKsD2BK3Jok5bxOA",
    "seconds": 8.0,
    "takes": 1,
    "type": "loop",
@@ -692,7 +637,6 @@
    "loop": true
   },
   "crickets": {
-   "node": "eS91hyLCYBWJ5ZxoX9eX",
    "seconds": 15.0,
    "takes": 1,
    "type": "loop",
@@ -705,7 +649,6 @@
    "loop": true
   },
   "birds": {
-   "node": "m6YvSx2bTddssxRAQOAx",
    "seconds": 15.0,
    "takes": 1,
    "type": "loop",
@@ -718,7 +661,6 @@
    "loop": true
   },
   "drip": {
-   "node": "a9dfACrmMcTSdr5rwAdP",
    "seconds": 15.0,
    "takes": 1,
    "type": "loop",
@@ -729,6 +671,364 @@
    "prompt": "Just after rainfall at a football ground, water dripping irregularly from a grandstand roof onto concrete and puddles, faint trickle in a gutter, wet quiet air, seamless ambient loop, no rain, no people, no music",
    "influence": 0.4,
    "loop": true
+  },
+  "punch": {
+   "seconds": 0.8,
+   "takes": 2,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 2,
+   "label": "Piąstkowanie bramkarza",
+   "trigger": "glove przy save punch",
+   "prompt": "Goalkeeper punching a soccer ball away with both padded latex gloves, firm blunt double-fist thud, short leather compression, close-mic, dry, single isolated impact, no voice, no crowd",
+   "influence": 0.5
+  },
+  "footSave": {
+   "seconds": 0.8,
+   "takes": 2,
+   "type": "hit",
+   "longest": 0.45,
+   "keep": 2,
+   "label": "Obrona nogą",
+   "trigger": "glove przy save foot",
+   "prompt": "Fast soccer ball deflecting off a goalkeeper's outstretched boot, sharp leather knock with a short dull ricochet, close-mic pitch recording, dry, single isolated impact, no crowd",
+   "influence": 0.5
+  },
+  "kickSnow": {
+   "seconds": 1,
+   "takes": 2,
+   "type": "hit",
+   "longest": 0.6,
+   "keep": 2,
+   "label": "Strzał na śniegu",
+   "trigger": "kick przy snow",
+   "prompt": "Powerful kick of a soccer ball on a snow-covered pitch, deep cold leather thump with a short crunchy burst of powdery snow, close-mic, single isolated kick, no wind, no crowd",
+   "influence": 0.5
+  },
+  "netWet": {
+   "seconds": 1.5,
+   "takes": 2,
+   "type": "hit",
+   "longest": 1.1,
+   "keep": 2,
+   "label": "Gol w mokrą siatkę",
+   "trigger": "net przy rain, storm, wet",
+   "prompt": "Powerful soccer shot hitting a rain-soaked football goal net, heavy wet nylon snap followed by a deep swoosh and a spray of water drops shaken off the cords, close-mic behind the goal, no metal, no rain, no crowd",
+   "influence": 0.5
+  },
+  "boards": {
+   "seconds": 1,
+   "takes": 2,
+   "type": "hit",
+   "longest": 0.7,
+   "keep": 2,
+   "label": "Piłka w bandę reklamową",
+   "trigger": "niecelny strzał za bramkę",
+   "prompt": "Fast soccer ball slamming into a pitch-side plastic advertising board, broad hollow panel bang with a brief rattle, outdoor football ground, single isolated impact, no crowd",
+   "influence": 0.5
+  },
+  "fence": {
+   "seconds": 1.5,
+   "takes": 2,
+   "type": "hit",
+   "longest": 1.1,
+   "keep": 2,
+   "label": "Piłka w siatkę ogrodzenia",
+   "trigger": "niecelny strzał, village",
+   "prompt": "Soccer ball hitting a chain-link fence behind the goal at a small village football pitch, loose wire mesh rattle, quickly settling, outdoor close recording, single isolated impact, no crowd",
+   "influence": 0.5
+  },
+  "runSnow": {
+   "seconds": 4,
+   "takes": 2,
+   "type": "steps",
+   "longest": 0.3,
+   "keep": 8,
+   "label": "Bieg po śniegu",
+   "trigger": "krok przy snow",
+   "prompt": "Rhythmic running footsteps of a football player in studded boots on a thin layer of fresh snow over grass, soft crunchy powdery footfalls, steady athletic cadence, seamless loop, close-mic, no voice, no wind, no crowd",
+   "influence": 0.5,
+   "loop": true
+  },
+  "whistleFoul": {
+   "seconds": 1,
+   "takes": 2,
+   "type": "whistle",
+   "longest": 0.9,
+   "keep": 1,
+   "label": "Gwizdek po faulu",
+   "trigger": "faul",
+   "prompt": "Football referee blowing one short sharp whistle blast to stop play for a foul, quick firm single tweet, pitch-side outdoor recording, isolated, no crowd",
+   "influence": 0.5
+  },
+  "oleShout": {
+   "seconds": 2,
+   "takes": 2,
+   "type": "crowd",
+   "longest": 1.6,
+   "keep": 2,
+   "label": "„Olé!” po podaniu",
+   "trigger": "seria celnych podań przy prowadzeniu",
+   "prompt": "Football stadium crowd shouting one single short joyful \"Olé!\" in unison after a pass, thousands of voices, one burst then natural open-air stadium echo, no music, no commentary",
+   "influence": 0.4
+  },
+  "penaltyWon": {
+   "seconds": 4,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 3.8,
+   "keep": 1,
+   "label": "Karny dla gospodarzy",
+   "trigger": "przyznany karny",
+   "prompt": "Football stadium crowd reacting as a penalty is awarded to the home team, instant loud excited roar, fists-in-the-air shouts and quick applause, open-air stadium, no whistle, no music, no commentary",
+   "influence": 0.4
+  },
+  "missArena": {
+   "seconds": 4,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 3.8,
+   "keep": 1,
+   "label": "Pudło w wielkiej arenie",
+   "trigger": "miss, od 62 tys.",
+   "prompt": "Eighty thousand football fans in a giant arena groaning a huge collective \"OOOOH\" as a shot narrowly misses, massive rolling reverberation, hands-on-heads disbelief, fading into scattered applause, no music, no commentary",
+   "influence": 0.4
+  },
+  "saveArena": {
+   "seconds": 5,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 4.6,
+   "keep": 1,
+   "label": "Obrona w wielkiej arenie",
+   "trigger": "glove, od 62 tys.",
+   "prompt": "Eighty thousand football fans in a giant arena gasping sharply at a stunning goalkeeper save, then a huge wave of admiring applause and cheers, massive reverberation, no music, no commentary",
+   "influence": 0.4
+  },
+  "awaySmall": {
+   "seconds": 5,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 4.6,
+   "keep": 1,
+   "label": "Gol gości na wsi",
+   "trigger": "gol gości, village",
+   "prompt": "Small village football pitch after the visiting team scores, local spectators sighing and muttering, a handful of away fans cheering and clapping on the far side, intimate open-air recording, no stadium echo, no music",
+   "influence": 0.4
+  },
+  "lateGoal": {
+   "seconds": 10,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 9,
+   "keep": 1,
+   "label": "Gol w ostatnich minutach",
+   "trigger": "gol od 85. minuty na wagę wyniku",
+   "prompt": "Football stadium exploding with wild ecstatic joy at a last-minute winning goal, sudden deafening roar, uncontrolled screaming, people jumping on seats, long hysterical celebration, open-air stadium, no music, no commentary",
+   "influence": 0.4
+  },
+  "kickoffRoar": {
+   "seconds": 6,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 5.6,
+   "keep": 1,
+   "label": "Ryk na rozpoczęcie",
+   "trigger": "pierwszy gwizdek",
+   "prompt": "Football stadium crowd greeting the start of the match, big excited roar rising fast, clapping and shouts of encouragement, settling into eager murmur, open-air stadium, no whistle, no music, no commentary",
+   "influence": 0.4
+  },
+  "walkout": {
+   "seconds": 8,
+   "takes": 1,
+   "type": "chant",
+   "longest": 8,
+   "keep": 1,
+   "label": "Wyjście drużyn na murawę",
+   "trigger": "ekran przed meczem",
+   "prompt": "Football stadium crowd welcoming two teams walking out of the tunnel, warm swelling applause and cheering, growing anticipation, open-air stadium, no music, no commentary",
+   "influence": 0.4
+  },
+  "impatient": {
+   "seconds": 5,
+   "takes": 1,
+   "type": "crowd",
+   "longest": 4.8,
+   "keep": 1,
+   "label": "Gwizdy: „kończ mecz!”",
+   "trigger": "doliczony czas przy prowadzeniu",
+   "prompt": "Football stadium home supporters whistling nervously for the referee to end the match, thousands of piercing human finger whistles and impatient shouts, open-air stadium, no referee whistle, no music, no commentary",
+   "influence": 0.4
+  },
+  "chantScarves": {
+   "seconds": 15,
+   "takes": 1,
+   "type": "chant",
+   "longest": 15,
+   "keep": 1,
+   "label": "Wolna pieśń z szalikami",
+   "trigger": "losowo, wieczór, duże stadiony",
+   "prompt": "Huge football stadium singing a slow solemn original wordless anthem in unison, scarves raised, tens of thousands of voices holding long warm \"ooh\" and \"aah\" notes, deep open-air reverberation, no instruments, no recognizable song, no commentary",
+   "influence": 0.4
+  },
+  "chantJump": {
+   "seconds": 12,
+   "takes": 1,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Szybka przyśpiewka na skakanie",
+   "trigger": "losowo przy prowadzeniu",
+   "prompt": "European football ultras jumping and singing a fast bouncing original wordless \"la la la\" terrace chant, stamping feet, hand claps, joyful raw male voices, open-air stadium, no recognizable song, no commentary",
+   "influence": 0.4
+  },
+  "chantAway": {
+   "seconds": 12,
+   "takes": 1,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Sektor gości",
+   "trigger": "losowo przy prowadzeniu gości",
+   "prompt": "Small distant away supporters section singing an original wordless football chant from the far corner of a stadium, heard across the pitch, echoing, over quiet home murmur, no recognizable song, no commentary",
+   "influence": 0.4
+  },
+  "drumSmall": {
+   "seconds": 8,
+   "takes": 1,
+   "type": "chant",
+   "longest": 8,
+   "keep": 1,
+   "label": "Bęben na małym boisku",
+   "trigger": "losowo, village, town",
+   "prompt": "One amateur football fan beating a single supporter drum at a small village ground, a dozen people clapping along and shouting encouragement, intimate open-air recording, no stadium echo, no music",
+   "influence": 0.4
+  },
+  "thunderClose": {
+   "seconds": 6,
+   "takes": 1,
+   "type": "chant",
+   "longest": 6,
+   "keep": 1,
+   "label": "Bliski piorun",
+   "trigger": "storm, rzadko",
+   "prompt": "Close lightning strike near an outdoor football stadium, sharp tearing crack followed by a heavy rolling thunder boom and long natural decay, realistic storm recording, no cinematic effect, no rain, no people",
+   "influence": 0.4
+  },
+  "rainRoof": {
+   "seconds": 15,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0,
+   "keep": 1,
+   "label": "Deszcz na blaszanym daszku",
+   "trigger": "rain, storm, village",
+   "prompt": "Steady rain drumming on the thin metal roof of a small village football stand, individual drops pinging and dripping off the edge onto gravel, close sheltered perspective, seamless ambient loop, no thunder, no people, no music",
+   "influence": 0.4,
+   "loop": true
+  },
+  "flags": {
+   "seconds": 10,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0,
+   "keep": 1,
+   "label": "Flagi na wietrze",
+   "trigger": "wiatr od 6 m/s",
+   "prompt": "Large fabric flags on stadium poles flapping and snapping in the wind, rope tapping softly on a pole, open-air football ground, seamless ambient loop, no rain, no people, no music",
+   "influence": 0.4,
+   "loop": true
+  },
+  "fog": {
+   "seconds": 15,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0,
+   "keep": 1,
+   "label": "Mgła",
+   "trigger": "mist",
+   "prompt": "Quiet foggy football ground at dawn, dense still damp air, muffled distant surroundings, a rare far crow and a soft water drip, seamless ambient loop, no people, no music",
+   "influence": 0.4,
+   "loop": true
+  },
+  "cityNight": {
+   "seconds": 15,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0,
+   "keep": 1,
+   "label": "Miasto za stadionem nocą",
+   "trigger": "noc, town, stadium",
+   "prompt": "Distant city at night heard from inside an open football stadium, low far traffic hum, faint electric buzz of floodlights, very soft air, seamless ambient loop, no horns, no people, no music",
+   "influence": 0.4,
+   "loop": true
+  },
+  "heartbeat": {
+   "seconds": 4,
+   "takes": 1,
+   "type": "loop",
+   "longest": 0,
+   "keep": 1,
+   "label": "Bicie serca",
+   "trigger": "rzut karny, celowanie",
+   "prompt": "Calm deep human heartbeat, soft low double thump, steady slow tempo, warm and close, seamless loop, no music, no breathing, no other sounds",
+   "influence": 0.5,
+   "loop": true
+  },
+  "dog": {
+   "seconds": 3,
+   "takes": 1,
+   "type": "spot",
+   "longest": 2.8,
+   "keep": 1,
+   "label": "Pies w oddali",
+   "trigger": "losowo, village",
+   "prompt": "A dog barking a few times far away across a quiet countryside, natural outdoor distance and light echo, no people, no music",
+   "influence": 0.4
+  },
+  "churchBell": {
+   "seconds": 6,
+   "takes": 1,
+   "type": "spot",
+   "longest": 6,
+   "keep": 1,
+   "label": "Dzwon kościoła w oddali",
+   "trigger": "losowo, village, rano",
+   "prompt": "Distant village church bell ringing three slow strokes across open countryside, soft natural decay, heard from a football pitch, no people, no music",
+   "influence": 0.4
+  },
+  "crow": {
+   "seconds": 3,
+   "takes": 1,
+   "type": "spot",
+   "longest": 2.8,
+   "keep": 1,
+   "label": "Wrona zimą",
+   "trigger": "losowo, winter, mist",
+   "prompt": "A single crow cawing twice in the distance on a cold still day, wide open field, natural outdoor echo, no people, no music",
+   "influence": 0.4
+  },
+  "fireworks": {
+   "seconds": 8,
+   "takes": 1,
+   "type": "spot",
+   "longest": 8,
+   "keep": 1,
+   "label": "Fajerwerki po trofeum",
+   "trigger": "zdobyty puchar, mistrzostwo",
+   "prompt": "Celebration fireworks above an open football stadium at night, several rising whistles, deep booming bursts and crackling sparks, crowd cheering far below, no music, no commentary",
+   "influence": 0.4
+  },
+  "confetti": {
+   "seconds": 2,
+   "takes": 1,
+   "type": "spot",
+   "longest": 1.8,
+   "keep": 1,
+   "label": "Wystrzał konfetti",
+   "trigger": "ceremonia trofeum",
+   "prompt": "Stadium confetti cannon firing once, sharp compressed air pop followed by a soft flutter of falling paper, open-air, no crowd, no music",
+   "influence": 0.5
   }
  }
 }
