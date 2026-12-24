@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {value35} from './growth35.mjs'
 import {rookie,offers,settle,sign,activity,setup,ranking,resume,welcome,fixtures} from './career.mjs'
 import {generate,advanceMatch} from './match.mjs'
 function player(goals=0){
@@ -19,7 +20,7 @@ test('training and dressing room change the match setup',()=>{
  assert.equal(c.ties[1],60)
  activity(c,1);activity(c,1)
  assert.ok(setup(c).attrs.strength>before.attrs.strength)
- assert.equal(c.energy,82);assert.equal(c.ability[1],17)
+ assert.equal(c.energy,82);assert.equal(c.ability[1],16);assert.equal(value35(c,1),16.45)
  assert.ok(setup(c).limit>before.limit)
 })
 test('a season of ten matches credits each wage just once across reloads',()=>{

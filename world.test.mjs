@@ -29,11 +29,11 @@ test('overall uses all five permanent attributes and shop items have individual 
   const c=player()
   assert.equal(overall(c),16.6)
   activity(c,2,3)
-  assert.equal(overall(c),17.2)
+  assert.equal(c.ability[2],21);assert.equal(overall(c),17)
   c.energy=1;c.form=9;c.morale=100
-  assert.equal(overall(c),17.2)
+  assert.equal(overall(c),17)
   const art=shopPanel(c).match(/offerPic (?:illustration art[^"]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
-  assert.equal(art.length,51)
+  assert.equal(art.length,55)
   assert.equal(new Set(art).size,art.length)
 })
 test('league day, extra cup tie, no accidental double settlement',()=>{
@@ -223,8 +223,9 @@ test('coach credit is applied, housing is gated and purchased cards stay in pric
  assert.ok(shopAction(c,'buyHirecoach'))
  const initial=c.ability[1]
  activity(c,1,2)
- assert.equal(c.ability[1],initial+3)
- assert.equal(c.sessionResult.points,3)
+ // 2 points × level .66 × age 1.1 × coach 1.25
+ assert.equal(c.ability[1],initial+1)
+ assert.equal(c.sessionResult.points,1.82)
  assert.equal(shopAction(c,'buyLifeflat'),false)
  assert.ok(shopAction(c,'buyTierroad0'))
  assert.ok(shopAction(c,'buyTierroad1'))

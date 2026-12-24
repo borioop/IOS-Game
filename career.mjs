@@ -12,6 +12,7 @@ import {storyRound,collect} from './stories.mjs'
 import {cashLabel,shopRound,shopSetup} from './shop.mjs'
 import {starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
 import {hash31} from './transfers31.mjs'
+import {train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -81,7 +82,7 @@ export function trainingKey(c){
  return c.season+'-'+c.week
 }
 export function reserveTraining(c,n){
- if(c.stage!=='hub'||c.event||c.seed!=null||absent(c)||c.energy<costs.train||c.ability[n]>=100||c.trainingKey===trainingKey(c))return false
+ if(c.stage!=='hub'||c.event||c.seed!=null||absent(c)||c.energy<costs.train||full35(c,n)||c.trainingKey===trainingKey(c))return false
  c.trainingKey=trainingKey(c)
  c.energy-=costs.train
  c.sessionResult={n,score:0,points:0,interrupted:true}
@@ -97,7 +98,7 @@ export function activity(c,n,gain=2,reserved=false){
   if(n!==5&&(!c.sessionResult?.interrupted||c.sessionResult.n!==n||c.trainingKey!==trainingKey(c)))return
   const cost=n===5?costs.social:0
   if(c.energy<cost)return
-  if(n===5&&c.ties[k]>=100&&c.morale>=100||n!==5&&c.ability[n]>=100)return
+  if(n===5&&c.ties[k]>=100&&c.morale>=100||n!==5&&full35(c,n))return
   c.energy-=cost
   if(n===5){
     c.mealAt=turn
@@ -108,12 +109,8 @@ export function activity(c,n,gain=2,reserved=false){
   }else{
     c.lastTraining??={}
     c.lastTraining[n]=c.played
-    const points=Math.min(100-c.ability[n],Math.floor(Math.max(0,gain)*(c.ability[n]>=85?.5:c.ability[n]>=60?.75:1)))
-    const coach=Number(!!c.shop?.staff?.coach&&gain>=2&&c.ability[n]+points<100)
-    c.sessionResult={n,score:gain,points:points+coach,exercise:c.sessionResult.exercise??n,coach}
-    gain=points+coach
-    c.ability[n]+=gain
-    c.log.unshift(skills[n]+' +'+gain+' · trening')
+    c.sessionResult={n,score:gain,...train35(c,n,gain),exercise:c.sessionResult.exercise??n}
+    c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
     collect(c)
   }
 }
@@ -182,7 +179,10 @@ export function setup(c){
     config.theme=national?'nations':t.kind==='cup'?'cup':t.kind==='world'?'world':null
     const ovr=c.ability.reduce((x,y)=>x+y,0)/c.ability.length
     const edge=Math.max(-1,Math.min(1,(home.level-level)/28))
-    const challenge=Math.max(0,Math.min(1,(level-ovr+12)/45))
+    // From ★8 every opponent prepares for the player, whatever the league table says.
+    const marked=Math.max(0,Math.min(3,(c.highStar||0)-7))*.1
+    const challenge=Math.max(marked,Math.min(1,(level-ovr+12)/45))
+    config.marked35=marked>0
     config.rights.edge=edge
     config.challenge=challenge
     config.vision=c.ability[3]/100
@@ -259,14 +259,10 @@ export function settle(c,r){
   c.energy=Math.min(100,c.energy)
   c.log=['Wypłata +'+cashLabel(pay)+(extra?' · w tym premie dodatkowe '+cashLabel(extra):' · pensja i gole'),'Trener '+(change>=0?'+':'')+change+' · skuteczność akcji','Drużyna +'+(c.ties[1]-before.ties[1])+' · udane zagrania']
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
-  const interval=5
-  c.peaks=c.ability.map((v,i)=>Math.max(v,c.peaks?.[i]||0))
-  if(!r.injury&&c.played%interval===0)c.ability.forEach((v,i)=>{
-    if(c.played-(c.lastTraining?.[i]??0)<interval)return
-    const loss=Math.min(Math.max(0,v-Math.ceil(c.peaks[i]*.8)),1+(i<2?Math.max(0,Math.floor((c.age-28)/3)):0))
-    c.ability[i]-=loss
-    if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')
-  })
+  if(!r.injury){
+    fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
+    for(const i of experience35(c,r))c.log.push(skills[i]+' '+c.ability[i]+' · doświadczenie z meczów')
+  }
   if(game){
     if(captainBonus)c.log.push('Opaska · w wypłacie +100 zł')
     delete c.pressRival

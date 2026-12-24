@@ -548,6 +548,13 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
  @keyframes appear26{from{opacity:.3;transform:translateY(-5px)}}
 }
 /* Role, talks with a club and market interest */
+.card26 .pick35{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;margin:8px 0 0;padding:11px 13px;min-height:56px;height:auto;text-align:left;border:1px solid #35567f;border-radius:10px;background:#0b2143;color:#fff}
+.card26 .pick35 strong{font:21px/1.1 B;text-transform:uppercase}.card26 .pick35 b{font:20px B;color:var(--lime);text-align:right}
+.card26 .pick35 small{grid-column:1/-1;font:500 13px/1.35 system-ui;color:#b9d1ea;text-transform:none}
+.card26 .pick35.on{border-color:var(--lime);box-shadow:inset 4px 0 var(--lime);background:#133158}
+.card26 .pick35:disabled{opacity:.55}
+.works35{grid-template-columns:repeat(auto-fit,minmax(14px,1fr));margin:12px 0}
+.home35 .stats26 b{font-size:clamp(14px,4vw,19px);line-height:1.1}
 .card26 blockquote{margin:0 0 12px;padding:0 0 0 12px;border-left:3px solid var(--lime);font:500 15px/1.4 system-ui;color:#e6f2ff}
 .role31{--tone:#60e0a4;display:grid;gap:3px;margin:0 0 12px;padding:11px 12px;border-radius:9px;background:#04122add;border-left:4px solid var(--tone)}
 .role31.r1{--tone:var(--lime)}.role31.r2{--tone:#ffc65c}.role31.r3{--tone:#ff8a66}

@@ -44,7 +44,7 @@ const assert=require('node:assert/strict')
  const f=p.frames()[1]
  await f.waitForSelector('#feed')
  for(let i=0;i<480&&!await p.isVisible('main');i++){
-  if(await f.isVisible('#go'))await f.click('#go')
+  if(await f.isVisible('#go'))await f.evaluate(()=>document.querySelector('#go')?.click())
   else if(await f.isVisible('#feed'))await f.evaluate(()=>document.querySelector('#feed .tag')?.click())
   else if(await f.isVisible('#next'))await f.evaluate(()=>document.querySelector('#next')?.click())
   else if(await f.isVisible('body.contact canvas'))await p.touchscreen.tap(194,500)

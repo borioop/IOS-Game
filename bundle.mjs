@@ -17,4 +17,4 @@ export const matchPage=change=>read('index.html').replace('<script type="module"
 export const careerPage=engine=>read('hub.template')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
   .replace('/* ENGINE */',()=>engine)
-  .replace('/* APP */',()=>bundle(['weather','health','character','shop','league','episodes','panorama','season26','ratings31','transfers31','venues','world','savings23','arcs21','memory21','promises22','records27','stories','life','contracts','career','hub']))
+  .replace('/* APP */',()=>bundle(['weather','health','character','shop','league','episodes','panorama','season26','ratings31','transfers31','growth35','money35','venues','world','savings23','legacy35','arcs21','memory21','promises22','records27','stories','life','contracts','career','hub']))

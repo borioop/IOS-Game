@@ -2,6 +2,8 @@ import {venues} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
+import {review35} from './growth35.mjs'
+import {wage35,homePower35,yearEnd35} from './money35.mjs'
 import {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
 export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
@@ -300,7 +302,7 @@ export function draw27(ids,seed,t={}){
  const priority=shuffle(rng,range(36)).sort((a,b)=>group.filter(g=>g===group[b]).length-group.filter(g=>g===group[a]).length)
  const used=Array(36).fill(-1)
  const counts=near.map(()=>new Map())
- let remaining=0,flex=false
+ let remaining=0,flex=false,limit=2
  function place(k){
   if(k===36)return true
   if(--remaining<0)return false
@@ -309,7 +311,7 @@ export function draw27(ids,seed,t={}){
   const pots=flex?range(4).sort((a,b)=>Math.abs(a-origin)-Math.abs(b-origin)):[origin]
   for(const pot of pots)for(const j of shuffle(rng,range(9))){
    const pos=pot*9+j
-   if(used[pos]!==-1||counts[pos].get(g)||near[pos].some(p=>counts[p].get(g)>=2))continue
+   if(used[pos]!==-1||(counts[pos].get(g)&&limit<9)||near[pos].some(p=>counts[p].get(g)>=limit))continue
    used[pos]=idx
    for(const p of near[pos])counts[p].set(g,(counts[p].get(g)||0)+1)
    if(place(k+1))return true
@@ -318,10 +320,13 @@ export function draw27(ids,seed,t={}){
   }
   return false
  }
- for(let retry=0;retry<80;retry++){
+ for(let retry=0;retry<400;retry++){
    // When simulated power puts too many clubs from one association in a
    // pot, re-seed toward adjacent pots before publishing the draw.
    flex=retry>=60
+   // Title holders can bring a seventh or eighth club from one country. Then a
+   // third opponent from it is allowed, so a new season can always start.
+   limit=retry<120?2:retry<300?3:9
    remaining=500
    if(place(0)){
      t.pots27=range(4).map(n=>used.slice(n*9,n*9+9).map(i=>ids[i]))
@@ -626,6 +631,15 @@ export function watchers31(c){
   const scout=scouting31(c)
   return {scout,clubs:scout.games<3&&scout.previous==null?[]:bidders31(c,scout).slice(0,3)}
 }
+// A club that keeps its player pays what he is worth now, never less than before.
+function renew35(c){
+  const w=c.world
+  if(w.loan)return
+  const now=Math.round(wage35({interest:reputation(c),power:w.power[w.me],star:starRating(c),age:c.age+1})*(w.role31?roles31[2].pay:1))
+  if(now<=c.salary)return
+  c.log.unshift('Nowa umowa · pensja '+Math.round(c.salary*100)+' → '+now*100+' zł za mecz')
+  c.salary=now
+}
 function market(c,summer){
   const w=c.world
   if(w.loan||summer&&c.age>=40)return
@@ -635,6 +649,14 @@ function market(c,summer){
   const pool=bidders31(c,scout)
   const picks=pool.slice(0,Math.min(4,count))
   if(!picks.length)picks.push({id:w.divisions[division(w)].find(id=>id!==w.me)})
+  // From 30 on the childhood club asks every summer.
+  const home=c.home35?.id
+  if(summer&&home!=null&&home!==w.me&&c.age>=30){
+    const at=picks.findIndex(p=>p.id===home)
+    if(at>=0)picks.splice(at,1)
+    else if(picks.length>3)picks.pop()
+    picks.push({id:home})
+  }
   const wantsLoan=!summer&&(listed||c.ties[0]<45)
   if(wantsLoan){
     // A loan only makes sense where the player would actually play.
@@ -644,14 +666,15 @@ function market(c,summer){
   const offers=picks.map(({id},i)=>{
     const power=w.power[id],loan=wantsLoan&&i===0
     const interest=reputation(c)
-    const role=loan?0:role31(power,ability,output)
-    const rate=(interest+power)/24*2**(Math.max(0,power-45)/7)*roles31[role].pay
-    const raise=!loan&&power>w.power[w.me]&&output>=45?c.salary*(1.1+output*.003):0
+    const role=loan||id===home?0:role31(power,ability,output)
+    const deal={interest,power,star:starRating(c),age:c.age}
+    const rate=wage35(deal)*roles31[role].pay
+    const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
     return {id,years:1+Math.floor(rand(w)*3),reaction:country(id)===country(w.me)?-15:-5,
       salary:Math.max(2,Math.round(Math.max(rate,raise))),
-      bonus:Math.max(1,Math.round((interest+power)/120*2**(Math.max(0,power-45)/7))),
+      bonus:Math.max(1,Math.round(wage35({...deal,share:1/120}))),
       fee:c.shop?.staff.agent?Math.ceil(value(c)/80):0,loan,role,bench:role>1,
-      why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':reason31(scout,{id},role)}
+      why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':reason31(scout,{id},role)}
   })
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
   w.market={summer,listed,forced,scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
@@ -865,8 +888,19 @@ function finish(c){
   if(met)c.targets22=(c.targets22||0)+1
   const bonus=(met?goal.reward:0)+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
   const minutes=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season).reduce((sum,g)=>sum+(g.minutes??90),0)
-  w.close22={...goal,met,bonus,minutes}
+  const played=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
+  const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(h=>h!=='Spadek'))
+  w.close22={...goal,met,bonus,minutes,talent35:talent}
   c.cash=Math.round((c.cash+bonus)*100)/100
+  const year=yearEnd35(c)
+  if(year.income||year.bill){
+    const y=account(c)
+    y.other=Math.round(((y.other||0)+year.income)*100)/100
+    y.expenses=Math.round((y.expenses+year.paid)*100)/100
+    // The caller books the whole change of the wallet as awards, so take these out.
+    y.awards=Math.round((y.awards-year.income+year.paid)*100)/100
+    w.close22.year35=year
+  }
   if(place===1)w.medals++
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
@@ -910,14 +944,18 @@ export function advance(c){
     w.signedSR=o.signedSR??starRating(c)
     delete w.talk;delete w.notice;delete w.retry
     c.log.unshift('Nowy klub · '+team(o.id))
+    if(o.id===c.home35?.id&&!o.ties){
+      c.ties[2]=90;c.home35.back=true
+      c.log.unshift('Wracasz do klubu z dzieciństwa. Trybuny czekały na to latami.')
+    }
   }
   const winter=w.market&&!w.market.summer
   w.market=null
   if(w.end){
-    if(!o&&(w.until??0)<=c.season+1)w.until=c.season+2
+    if(!o&&(w.until??0)<=c.season+1){w.until=c.season+2;renew35(c)}
     delete w.loan
     w.divisions=w.next
-    for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w))
+    for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=homePower35(c,id,season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w)))
     for(let id=leagueIds.length;id<teams.length;id++)w.power[id]=nation31(id,w.power[id],rand(w))
     for(const roster of w.rosters)roster.forEach((id,j)=>{if(athlete(c,id).age===36)roster[j]+=generation})
     const ids=shuffle(w,leagueIds)
