@@ -63,6 +63,10 @@ export function privateRound(c){
    const loss=t.loss||3
    c.ties[3]=Math.max(0,c.ties[3]-loss)
    c.log.push('Brakuje czasu dla bliskich · relacja −'+loss)
+   if(c.ties[3]>0&&c.ties[3]<30){
+     c.ties[0]=Math.max(0,c.ties[0]-1);c.ties[1]=Math.max(0,c.ties[1]-1)
+     c.log.push('Partnerka mówi prasie, że klub nie oddaje jej wieczorów · trener i drużyna −1')
+   }
    if(c.ties[3]===0){
      split37(c)
      c.morale=Math.max(0,c.morale-10)

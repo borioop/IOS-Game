@@ -39,12 +39,12 @@ jobs:
             for i in $(seq 240); do grep -q GAME_CHECK run$run.txt && break; sleep 1; done
             xcrun simctl io booted screenshot run$run.png
             ps -axo rss,comm | grep -E 'WebContent|WebKit.GPU|Szatnia.app' | sort -rn | head -5
+            # The screen as text: the log is easier to reach than the artifact.
+            sips -Z 420 -s format jpeg -s formatOptions 45 run$run.png --out small.jpg > /dev/null
+            echo SCREEN; base64 -i small.jpg; echo SCREEN END
             grep GAME_CHECK run$run.txt || {
               cat run$run.txt
               xcrun simctl spawn booted log show --last 5m --style compact --predicate 'process == "Szatnia"' | tail -60 | cut -c1-300
-              # The screen as text: the log is easier to reach than the artifact.
-              sips -Z 420 -s format jpeg -s formatOptions 45 run$run.png --out small.jpg > /dev/null
-              echo SCREEN; base64 -i small.jpg; echo SCREEN END
               exit 1
             }
             xcrun simctl terminate booted pl.borioop.Szatnia; sleep 2

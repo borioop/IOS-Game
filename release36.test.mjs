@@ -52,7 +52,9 @@ test('the shop shows photos only, for all three sponsors of a place as well',()=
   c.season=20;c.cash=1e7;c.highStar=tier*3;c.shop={wear:0,pairs:{1:{left:1}},life:{estate:1,arrears35:1},staff:{},deals:{},arrears35:5}
   const html=shopPanel(c)
   assert.ok(!html.includes('<svg')&&!html.includes('undefined'))
-  for(const [,pic,name] of html.matchAll(/<div class="friendly (?:offerPic )?([^>]+)"><strong>([^<]+)/g)){
+  for(const [,pic,full] of html.matchAll(/<div class="friendly (?:offerPic )?([^>]+)"><strong>([^<]+)/g)){
+   // Better versions of the same thing share its photo.
+   const name=full.replace(/ I{2,3}$| • (Pro|Ekspert)$/,'').replace(/^Sesja • .*/,'Sesja')
    assert.ok(!seen.has(pic)||seen.get(pic)===name||pic==='staff shot7'&&name.startsWith('Szewc'),pic+': '+seen.get(pic)+' and '+name)
    seen.set(pic,name)
   }

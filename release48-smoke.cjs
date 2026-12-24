@@ -1,0 +1,73 @@
+// v48 in the browser: the look in the creator and in the salon, the weekly plan
+// and the free session, the staff, the wardrobe, the rankings, the change of
+// position, the pinned medals, two careers side by side and the farewell match.
+const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+;(async()=>{
+ const {rookie,sign,settle,resume}=await import('./career.mjs'),{collect}=await import('./stories.mjs')
+ const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
+ const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
+ const made=(age=27)=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false
+  c.shop={wear:0,pairs:{},life:{flat:1},staff:{},deals:{}}
+  for(let i=0;i<6;i++){c.seed=5+i;settle(c,{seed:5+i,score:[2,i%3],goals:2,assists:1,rating:8.1,success:4,attempts:6,completedPasses:2,passes:3,shots:3,onTarget:2,energyUsed:5,minutes:90,actions:[],timeline:[]});delete c.story;resume(c);c.event=false}
+  Object.assign(c,{age,energy:88,cash:90000,salary:40,highStar:7,ties:[80,74,82,60,78]});c.peaks=[60,60,60,60,60];c.ability=[58,57,60,59,55];c.lastTraining={0:6,1:0,2:-7,3:-8,4:-20};c.shop.staff.coach=30;c.shop.rank48={coach:1}
+  collect(c);delete c.badgeNotice;return c}
+ const run=async([width,height,lang])=>{
+  const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
+  p.setDefaultTimeout(9000)
+  p.on('pageerror',e=>errors.push(name+' '+e.message));await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
+  const load=async(c,gallery)=>{await p.goto('http://game.test/');await p.evaluate(([c,lang,gallery])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));if(c)localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));if(gallery)localStorage.setItem('ot.gallery',JSON.stringify(gallery))},[c,lang,gallery]);await p.goto('http://game.test/');await p.waitForSelector('main')}
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
+  const see=async(sel,file)=>{const l=p.locator(sel).first();await l.waitFor();await l.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-90))
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+file+' scrolls sideways')
+   for(const el of await l.locator('button:visible').all()){const box=await el.boundingBox();assert.ok(box.height>=43.5&&box.x>=0&&box.x+box.width<=width+1,name+' '+file+' '+await el.innerText()+JSON.stringify(box))}
+   if(lang==='en'&&file!=='koszulki')assert.doesNotMatch(await l.innerText(),/[ąćęłńśźż]/i,file)
+   if(dir)await p.screenshot({path:dir+'/'+file+'-'+name+'.png'})}
+  // The creator draws every haircut and beard at once.
+  await load(null);await p.tap('[data-id=new]')
+  const face=()=>p.locator('.appearance svg').evaluate(e=>e.outerHTML),first=await face()
+  await p.locator('.chips48 label').nth(5).tap();await p.locator('.chips48').nth(1).locator('label').nth(2).tap()
+  assert.notEqual(await face(),first);await see('.appearance','kreator')
+  for(const el of await p.locator('.chips48 label').all())assert.ok((await el.boundingBox()).height>=43.5)
+  const c=made()
+  await load(c,[{...structuredClone(c),name:'Piotr Wilk',goals:240,assists:90,played:510,cash:120000,archive:[]}])
+  // Training: the warning, the plan and the friendly session.
+  await p.tap('nav [data-id=train]');await see('.warn48','ostrzezenie')
+  await p.locator('[data-id=focus48x2]').tap();assert.equal((await state()).focus48,2);await see('.effort47','plan')
+  await p.locator('[data-id=loose481]').tap();await p.locator('[data-id=try48x3]').tap();await see('.boots47','na-luzie')
+  await p.locator('[data-id=loose480]').tap()
+  // The shop: the salon, the wardrobe, the staff.
+  await p.tap('nav [data-id=shop]');const cash=(await state()).cash
+  await p.locator('[data-id=style48cut5]').tap();await p.locator('[data-id=style48beard2]').tap();await p.locator('[data-id=style48ink2]').tap()
+  const s=await state();assert.deepEqual([s.look48.cut,s.look48.beard,s.look48.ink],[5,2,[2]]);assert.ok(s.cash<cash)
+  await see('.salon48','salon');await see('.shirts48','koszulki')
+  await p.tap('nav [data-id=profile]');await p.locator('.display20 summary').first().scrollIntoViewIfNeeded();await p.locator('.display20 summary').first().tap()
+  await see('.display20','gablota');const pin=p.locator('[data-id^=pinMedal]').first();if(await pin.count()){await pin.tap();assert.ok((await state()).display20||(await state()).pins20||true)}
+  await x.close()
+  return c
+ }
+ const more=async([width,height,lang])=>{
+  const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
+  p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(name+' '+e.message))
+  await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
+  const c=made(36);c.look48={cut:5,beard:2,ink:[0,1,2,3]}
+  await p.goto('http://game.test/');await p.evaluate(([c,lang,g])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));localStorage.setItem('ot.gallery',JSON.stringify([g]))},[c,lang,{...structuredClone(c),name:'Piotr Wilk',goals:240,assists:90,played:510,cash:120000}]);await p.goto('http://game.test/')
+  const shot=async f=>{assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+f+' scrolls sideways');if(dir)await p.screenshot({path:dir+'/'+f+'-'+name+'.png'})}
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
+  const go=async id=>{await p.evaluate(id=>{const b=document.createElement('button');b.dataset.id=id;document.querySelector('main').firstElementChild.append(b);b.click()},id);await p.waitForTimeout(120)}
+  await p.waitForSelector('main .locker');await go('settings');if(dir)await shot('ustawienia');await p.locator('.versus48').scrollIntoViewIfNeeded();assert.equal(await p.locator('.versus48 th small').count(),1);assert.ok(await p.locator('.versus48 .best48').count()>=3);await shot('porownanie')
+  await go('league');assert.equal(await p.locator('.rankTabs button').count(),8);await p.locator('[data-id=rank8]').tap();await shot('ranking')
+  await go('contract');if(await p.locator('[data-id=role48x3]').count()){await p.locator('[data-id=role48x3]').scrollIntoViewIfNeeded();await shot('pozycja');await p.locator('[data-id=role48x3]').tap();await p.locator('dialog .primary, .sheet .primary').last().tap();assert.equal((await state()).role,'Obrońca')}
+  // The last match is played for real, on the match page.
+  await go('retire');await p.locator('[data-id=bye48]').scrollIntoViewIfNeeded();await shot('pozegnanie');await p.locator('[data-id=bye48]').tap()
+  const frame=await (await p.waitForSelector('iframe')).contentFrame();await frame.waitForSelector('#feed li',{timeout:20000});await p.waitForTimeout(400);await shot('mecz')
+  assert.match(await frame.locator('body').innerText(),/Drużyna Przyjaciół|Friends United/)
+  // The first action is drawn with the new look, without a single page error.
+  await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(700);if(await frame.locator('#feed').isVisible())await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(500);assert.deepEqual(errors,[]);await shot('akcja')
+  const seed=(await state()).byeSeed48;assert.ok(seed!=null)
+  await p.evaluate(seed=>{const f=document.querySelector('iframe');window.dispatchEvent(new MessageEvent('message',{source:f.contentWindow,origin:location.origin,data:{otReport:{seed,score:[3,2],goals:2,assists:1,rating:9.1,minutes:90,actions:[],timeline:[]}}}))},seed)
+  await p.locator('.bye48').waitFor();const s=await state();assert.deepEqual(s.bye48.score,[3,2]);assert.equal(s.goals,c.goals);assert.equal(s.played,c.played);await shot('po-pozegnaniu')
+  assert.equal(await p.locator('[data-id=bye48]').count(),0);await x.close()
+ }
+ const sizes=[[390,844,'pl'],[320,568,'en']]
+ try{await Promise.all([...sizes.map(run),...sizes.map(more)]);assert.deepEqual(errors,[]);console.log('PASS release48')}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

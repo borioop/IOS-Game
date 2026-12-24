@@ -130,6 +130,14 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 
 Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), rodzaje sytuacji zależne od pozycji (`mix47` w `scenarios.mjs`), zaangażowanie i buty w odprawie, podkręcanie lotu i samolubne strzały (`choice47.mjs`), powody zmian, forma, passa i paski stylu gry (`form47.mjs`). Szczegóły: `AUDYT-v47.md`.
 
+## Wersja 48 · Zawodnik, sklep i koniec kariery
+
+- `look48.mjs`: fryzury, zarost, tatuaże, ceny i portret `face48`. Mecz dostaje je przez `sight48(c)`, a rysuje `view.mjs`.
+- `career48.mjs`: plan tygodnia, ostrzeżenia trenera, nagrody za dziesiątki, zmiana pozycji, mecz pożegnalny, porównanie karier i prognoza ofert.
+- Poziom butów trzyma para (`pairs[i].q`), poziom sztabu `shop.rank48`. Identyfikatory zakupów: `buyHire<kto>`, `buyHire<kto>1`, `buyHire<kto>2`.
+- Mecz pożegnalny i trening „Na luzie” nie przechodzą przez `settle`. Nic, co się w nich dzieje, nie może trafić do statystyk.
+- Przegląd: `node release48-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

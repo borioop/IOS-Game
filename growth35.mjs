@@ -35,7 +35,7 @@ export function full35(c,n){return value35(c,n)>=potential35(c)}
 export function train35(c,n,score){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25:0)+(c.shop?.life?.pitch35?.1:0)
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)
   add35(c,n,Math.max(0,score)*byLevel(c.ability[n])*byAge(c.age)*bonus)
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}

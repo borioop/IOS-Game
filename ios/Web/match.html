@@ -4899,6 +4899,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     const shirt=gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749'
     const trim=gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32'
     const pants=gk?'#173b2c':home?'#102743':'#7b2037'
+    const ink48=active?state.appearance?.ink:null,cut48=active&&state.appearance?.cut||0
     const skin=(active&&state.appearance?.skin)||['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
@@ -4979,6 +4980,7 @@ function render(c,w,h,state,overlay,recorded=null) {
       segment(knee,foot,gk?'#173b2c':shirt,.14)
       segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,.15)
       segment(hip,knee,skin,.2)
+      if(leg>0&&ink48?.includes(3))segment([hip[0]*.45+knee[0]*.55,hip[1]*.45+knee[1]*.55],knee,'#22344cb0',.15)
       // The shorts follow the thigh instead of staying behind it.
       segment(hip,[hip[0]+(knee[0]-hip[0])*.58,hip[1]+(knee[1]-hip[1])*.58],pants,.255)
     }
@@ -4999,6 +5001,8 @@ function render(c,w,h,state,overlay,recorded=null) {
       }
       if(cheer){elbow=[side*.38*W,shoulder-.32];hand=[side*.46*W+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
+      // Left forearm, right sleeve: ink under the rolled-up shirt.
+      if(ink48?.includes(side<0?0:1))segment(blend(elbow,hand,side<0?.2:0),blend(elbow,hand,.72),'#22344ccc',.11)
       if(gk) oval(...hand,.113,.126,'#e9fff1')
       segment([sx,shoulder],elbow,trim,.2)
       segment([sx,shoulder],[sx+(elbow[0]-sx)*.91,elbow[1]-.02],shirt,.165)
@@ -5036,17 +5040,31 @@ function render(c,w,h,state,overlay,recorded=null) {
     // the face shows on the half turned towards it.
     const turn=fs*.03,hy=shoulder-.25
     const hair=(active&&state.appearance?.hair)||(p.number%5===0?'#87421d':'#1f1923')
+    // Long hair falls behind the neck, a bun sits on the back of the head.
+    if(cut48===3)oval(turn-fs*.12,hy+.13,.225,.26,hair)
+    if(cut48===4)oval(turn-fs*.2,hy-.25+Math.max(0,fc)*.03,.1,.1,hair)
     oval(turn,hy,.214,.241,skin)
+    if(ink48?.includes(2))oval(turn-fs*.06,hy+.225,.09,.03,'#22344c')
     c.save()
     c.beginPath();c.ellipse(turn,hy,.214,.241,0,0,tau);c.clip()
     const back=clamp((fc+1)/2,0,1)
     // Hug the back edge of the head, so a turned head never shows a strand
     // of hair across the face.
     const hr=.226*back
-    if(back>.2)oval(turn-fs*(.226-hr),shoulder-.3,hr,.205,hair)
-    oval(turn,shoulder-.405,.24,.115,hair)
+    // Shaved sides let the skin through, a bald head shows no hair at all.
+    const faded=cut48===1||cut48===5
+    if(back>.2&&cut48!==6){if(faded)c.globalAlpha=.4;oval(turn-fs*(.226-hr),shoulder-.3,hr,.205,hair);c.globalAlpha=1}
+    if(cut48!==6){if(cut48===5)c.globalAlpha=.4;oval(turn,shoulder-.405,.24,.115,hair);c.globalAlpha=1}
+    const beard=active&&state.appearance?.beard
+    if(beard&&fc<.55){
+      const bx=turn+fs*.12
+      if(beard===3)oval(bx,hy+.075,.085,.024,hair)
+      else{c.globalAlpha=beard===1?.38:1;oval(bx,hy+.19,.2,.12,hair);c.globalAlpha=1}
+    }
     c.restore()
-    oval(turn-.05-fs*.05,shoulder-.444,.15,.076,hair)
+    if(cut48===2)for(let i=-2;i<3;i++)oval(turn+i*.095,shoulder-.44-(2-Math.abs(i))*.028,.078,.078,hair)
+    else if(cut48===5)for(let i=-1;i<2;i++)oval(turn-fs*i*.09,shoulder-.5+Math.abs(i)*.03,.055,.1,hair)
+    else if(cut48!==6)oval(turn-.05-fs*.05,shoulder-.444,.15,.076,hair)
     // Eyes sit either side of where he looks; only those facing the camera show.
     for(const eye of [-.42,.42]){
       const a=yaw+eye
@@ -6830,7 +6848,7 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={skin:career.skin,hair:career.hair}
+    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[]}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]

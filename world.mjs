@@ -87,6 +87,8 @@ export function startWorld(c,nation=0){
 }
 // Saves from before v31 carried placeholder strengths for national teams and
 // foreign clubs. Tables, results and the calendar stay as they were.
+// The strength of a club before the first season starts.
+export const firstPower48=id=>base31[id]
 export function strength31(c){
   const w=c.world
   if(!w||w.strength31)return false
@@ -144,11 +146,13 @@ function add(w,name,kind,ids,dates,group=false){
   for(const date of dates)w.calendar.push([date,index])
   return t
 }
+const labels22={Napastnik:'Gole',Skrzydłowy:'Gole i asysty',Pomocnik:'Asysty',Obrońca:'Czyste konta'}
 export function target22(c){
   const ratio=c.role==='Obrońca'?.6:c.role==='Pomocnik'?.75:c.role==='Skrzydłowy'?1.15:1
   const baseline=Math.ceil((8+Math.floor(overall(c)/6))*ratio)
   const prior=c.archive?.at(-1)?.objective
-  if(!prior)return Math.ceil(baseline*(c.ties[0]<42?.6:c.age===16?.75:1))
+  // After a change of position last year's numbers say nothing about the new job.
+  if(!prior||prior.label&&prior.label!==labels22[c.role])return Math.ceil(baseline*(c.ties[0]<42?.6:c.age===16?.75:1))
   // Blend last year's output with an OVR floor. A short or substitute season
   // lowers the next target without rewarding deliberately skipping every game.
   const exposure=clamp(prior.minutes/(90*25),.55,1)
@@ -688,7 +692,7 @@ function market(c,summer){
     return {id,years:1+Math.floor(rand(w)*3),reaction:fold?0:country(id)===country(w.me)?-15:-5,
       salary:Math.max(2,Math.round(Math.max(rate,raise))),
       bonus:Math.max(1,Math.round(wage35({...deal,share:1/120}))),
-      fee:c.shop?.staff.agent?Math.ceil(value(c)/80):0,loan,role,bench:role>1,
+      fee:c.shop?.staff.agent?Math.ceil(value(c)/80)*(1+(c.shop.rank48?.agent||0)):0,loan,role,bench:role>1,
       why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
   })
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])

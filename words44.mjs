@@ -2888,7 +2888,7 @@ W zapasie|In stock
 wypij w szatni lub w przerwie|drink it in the dressing room or at half-time
 Do torby|Into the bag
 Buty|Boots
-Ceny rosną wraz z umiejętnościami i pensją. Przez ostatnie 3 mecze premia maleje. Każdą parę można naprawić raz.|Prices rise with your skills and wages. The bonus shrinks over the last 3 matches. Each pair can be repaired once.
+Ceny rosną wraz z umiejętnościami i pensją. Lepsze wersje otwierają się od 4. i 7. gwiazdy. Przez ostatnie 3 mecze premia maleje. Każdą parę można naprawić raz.|Prices rise with your skills and wages. Better versions open at stars 4 and 7. The bonus shrinks over the last 3 matches. Each pair can be repaired once.
 Gole + asysty w karierze|Career goals + assists
 Rzuty wolne|Free kicks
 Odblokuj|Unlock
@@ -2900,7 +2900,7 @@ Szewc|Cobbler
 Trwałość|Durability
 Napraw|Repair
 atrakcyjność|appeal
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Umowy na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.|Your appeal to brands includes fans, phone, lifestyle and foundation. Deals last 10 matches. The rate depends on your wages and the brand. A win gives the bond +3, a defeat −6. Each target pays once per deal. Below 33 the deals lapse. Your first deal gives at least 55.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.|Your appeal to brands includes fans, phone, lifestyle and foundation. Up to four deals at a time, 10 matches each. The rate depends on your wages and the brand. A win gives the bond +3, a defeat −6. Each target pays once per deal. Below 33 the deals lapse. Your first deal gives at least 55.
 podróże|travel
 Cel wykonany|Target met
 za mecz|per match
@@ -3850,4 +3850,118 @@ Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzyd
 Skąd te zmiany?|Why the changes?
 Po dogrywce|After extra time
 Paski rosną tylko od udanych zagrań w meczach. Każdy poziom dodaje 1 punkt w tym rodzaju akcji.|These bars grow only from good play in matches. Each level adds 1 point in that kind of action.
+Klasyczna|Classic
+Wygolone boki|Shaved sides
+Loki|Curls
+Długie|Long
+Kok|Bun
+Irokez|Mohawk
+Na łyso|Bald
+Gładko|Clean-shaven
+Kilkudniowy|Stubble
+Broda i wąsy|Beard and moustache
+Tryb treningu|Training mode
+Broda|Beard
+Wąsy|Moustache
+Przedramię|Forearm
+Rękaw|Sleeve
+Szyja|Neck
+Łydka|Calf
+Tatuażysta|Tattoo artist
+Fryzjer|Barber
+nowy kolor|new colour
+Garderoba|Wardrobe
+Dres|Tracksuit
+Dżinsy i bluza|Jeans and hoodie
+Zimowy płaszcz|Winter coat
+Garnitur|Suit
+Smoking|Dinner jacket
+Kolekcja projektanta|Designer collection
+Pro|Pro
+Ekspert|Expert
+ostrzega, zanim umiejętność osłabnie|warns you before a skill fades
+Kolec|Stud
+Szyk|Chic
+Rosa|Dew
+Klejnot|Gem
+moda|fashion
+kosmetyki|cosmetics
+biżuteria|jewellery
+buty|boots
+Oceny od 7,0|Ratings from 7.0
+Oceny od 8,5|Ratings from 8.5
+Limit 4 umów|Limit of 4 deals
+Sesja|Photo shoot
+Energia −15%, sponsorzy +4, dwie wypłaty z góry|Energy −15%, sponsors +4, two payments up front
+Jadę na sesję|Go to the shoot
+Zdjęcia gotowe|Photos done
+Potrzebujesz 30% energii|You need 30% energy
+Umowa na 50 meczów. Od 4. gwiazdy dostępny jest poziom Pro na 100 meczów, od 7. Ekspert na 150. Ceny rosną razem z pensją.|A deal for 50 matches. From star 4 there is a Pro level for 100 matches, from star 7 an Expert for 150. Prices grow with your wages.
+Masz umowę|Under contract
+Partnerka mówi prasie, że klub nie oddaje jej wieczorów|Your girlfriend tells the press the club never gives her an evening back
+Plan tygodnia|Weekly plan
+Dostępne w świecie rozgrywek|Available once the season begins
+Pozycję zmienisz raz w sezonie|You can change position once a season
+Trener oczekuje 60 punktów zaufania|The coach expects 60 points of trust
+Zmiana jest możliwa do ósmej kolejki|You can change it up to round eight
+Nowa pozycja|New position
+Mecz pożegnalny|Farewell match
+Cały stadion wstaje, zanim sędzia zacznie|The whole stadium stands up before kick-off
+Najwyższa gwiazda|Highest star
+Majątek|Fortune
+Bardzo trudno|Very hard
+Trudno|Hard
+Wymagająco|Demanding
+Na twoim poziomie|At your level
+Prognoza trudności|Difficulty forecast
+Średnia siła ligi|Average strength of the league
+do twojego OVR|against your OVR
+Wszyscy zawodnicy|All players
+Mój klub|My club
+Mój kraj|My country
+Moja pozycja|My position
+Mój rocznik|My age
+Rekord sezonu|Season record
+Filtr klasyfikacji|Ranking filter
+Fryzura|Hairstyle
+Porównanie karier|Careers compared
+Obecna|Current
+Na punkty|For points
+Na luzie|Just for fun
+Bez kosztu i bez przyrostu. Możesz tu wypróbować każde buty, zanim je kupisz.|No cost and no gain. Try any boots here before you buy them.
+osłabnie po najbliższym meczu|will fade after the next match
+osłabnie za|will fade in
+Trener osobisty ostrzega|Your personal coach warns
+Tylko ręcznie|Manual only
+Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Choose a skill he will practise on his own when you miss a session.
+Gdy opuścisz sesję, po meczu dojdzie mały przyrost, a umiejętność nie osłabnie. Energia|When you miss a session, a small gain follows the match and the skill does not fade. Energy
+też trafia|scores too
+w tej kolejce, razem|this round, total
+Trener: „Masz grać od razu. Oczekuję goli i odwagi.”|Coach: “You play from day one. I expect goals and courage.”
+Trener: „Zaczniesz na ławce. Miejsce w składzie wywalczysz pracą.”|Coach: “You start on the bench. Work will win you a place.”
+Trener: „Stawiamy na młodych. Ucz się i nie bój się błędów.”|Coach: “We trust young players. Learn and do not fear mistakes.”
+Ostatni raz na swoim stadionie, przeciw przyjaciołom z całej kariery. Wynik nie zmienia statystyk.|One last time in your own stadium, against friends from your whole career. The score changes no statistics.
+Zagraj mecz pożegnalny|Play the farewell match
+Wygląd|Look
+Tatuaże|Tattoos
+Kolor|Colour
+Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.|You will see the changes on the pitch. Looks give no advantage, and a tattoo stays forever.
+Koszulki z kariery|Shirts of your career
+Zmiana pozycji zmienia akcje w meczu i cel trenera. Trener −5.|A new position changes your match situations and the coach's target. Coach −5.
+Siła drużyny|Team strength
+Zmienić pozycję?|Change position?
+Od następnego meczu grasz jako|From the next match you play as
+napastnik|a striker
+skrzydłowy|a winger
+pomocnik|a midfielder
+obrońca|a defender
+Kolejna zmiana dopiero w następnym sezonie.|The next change is possible next season.
+Zmieniam pozycję|Change position
+Drużyna Przyjaciół|Friends United
+goli w klubie|goals for the club
+asyst w klubie|assists for the club
+czystych kont w klubie|clean sheets for the club
+Bez przewagi|No advantage
+Sezony|Seasons
+Ostatni raz|One last time
 `

@@ -54,7 +54,7 @@ private struct GameView: UIViewRepresentable {
             source: Platform.script, injectionTime: .atDocumentStart, forMainFrameOnly: false
         ))
 
-        let view = WKWebView(frame: .zero, configuration: config)
+        let view = Screen(frame: .zero, configuration: config)
         view.uiDelegate = context.coordinator
         view.navigationDelegate = context.coordinator
         view.isOpaque = false
@@ -72,6 +72,21 @@ private struct GameView: UIViewRepresentable {
 
     // A layout update on rotation must not restart the match.
     func updateUIView(_ uiView: WKWebView, context: Context) {}
+}
+
+// SwiftUI reports no safe area to a view that ignores it, and the page would then
+// draw under the cutout: env(safe-area-inset-…) is what this property says.
+private final class Screen: WKWebView {
+    private var told = UIEdgeInsets.zero
+
+    override var safeAreaInsets: UIEdgeInsets { window?.safeAreaInsets ?? super.safeAreaInsets }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard safeAreaInsets != told else { return }
+        told = safeAreaInsets
+        safeAreaInsetsDidChange()
+    }
 }
 
 // Serves the folder Web from the app bundle. Pages opened as plain files may

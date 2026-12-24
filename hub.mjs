@@ -1,4 +1,6 @@
 import {legacy27} from './records27.mjs'
+import {look48,cuts48,beards48,inks48,barber48,tattoo48,style48,face48,sight48} from './look48.mjs'
+import {focusCost48,warn48,roles48,moveBlock48,position48,farewell48,bye48,compare48,forecast48,shirts48} from './career48.mjs'
 import {budgetAction,budgetPanel} from './savings23.mjs'
 import {firmsPanel35,homePanel35,legacyAction35,yearRows35} from './legacy35.mjs'
 import {full35,potential35,value35} from './growth35.mjs'
@@ -6,7 +8,7 @@ import {status22,journal25} from './promises22.mjs'
 import {raise22} from './contracts.mjs'
 import {people21} from './memory21.mjs'
 import {character,chemistry,styles30} from './character.mjs'
-import {climate,skyCell,matchDay31} from './weather.mjs'
+import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
 import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {cup361,lock361,next361,poster361,card361,save361,shield361} from './poster361.mjs'
@@ -19,15 +21,15 @@ import {speeches39,decider39,speak39,spoken39} from './stage39.mjs'
 import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
 import {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {styles47,steps47,level47} from './form47.mjs'
-import {boots,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
+import {boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
 import {offer46,double46,day46,adverts46} from './ads46.mjs'
-import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
+import {pinMedal,showcase,nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
 import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept,athlete} from './world.mjs'
+import {athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,set44,keep44,watch44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -192,7 +194,7 @@ function effort47(){
  const rate=c.rate||'medium',now=efforts47.find(x=>x[0]===rate)
  const pairs=c.shop?boots.map((b,i)=>[b,i]).filter(([,i])=>!i||c.shop.pairs[i]?.left>0):[]
  return '<section class="effort47"><h3>Zaangażowanie</h3><div class="seg47" role="group" aria-label="Zaangażowanie">'+efforts47.map(([id,name],i)=>'<button type="button" data-id="effort'+i+'" aria-pressed="'+(id===rate)+'">'+name+'</button>').join('')+'</div><p>'+now[2]+'</p>'+
-  (pairs.length>1?'<h3>Buty na ten mecz</h3><div class="boots47">'+pairs.map(([b,i])=>'<button type="button" data-id="pair'+i+'" aria-pressed="'+(c.shop.wear===i)+'"><strong>'+b[0]+'</strong><span>'+(i?'Zostało meczów: '+c.shop.pairs[i].left:'Bez limitu')+'</span></button>').join('')+'</div><p>'+boots[c.shop.wear][3]+(c.shop.wear===6?' · po strzale podkręcisz piłkę palcem':'')+'</p>':'')+'</section>'
+  (pairs.length>1?'<h3>Buty na ten mecz</h3><div class="boots47">'+pairs.map(([b,i])=>'<button type="button" data-id="pair'+i+'" aria-pressed="'+(c.shop.wear===i)+'"><strong>'+boot48(c,i).name+'</strong><span>'+(i?'Zostało meczów: '+c.shop.pairs[i].left:'Bez limitu')+'</span></button>').join('')+'</div><p>'+boot48(c,c.shop.wear).detail+(c.shop.wear===6?' · po strzale podkręcisz piłkę palcem':'')+'</p>':'')+'</section>'
 }
 function matchPreview(){
  const f=upcoming(c),cfg=setup(c),weather=climate(c.previewSeed,1,cfg.place)
@@ -211,7 +213,7 @@ function contractPage(){
     return visual(terms[k],k==='release'?(amount?'Aktywna':'Do negocjacji'):cashLabel(amount),t?.changes[k]?'Proponowany aneks':detail,{salary:'drinks shot7',bonus:'session shot1',assist:art36('asysta'),win:art36('wygrana'),clean:art36('czyste-konto'),streak:art36('seria'),release:art36('swoboda')}[k])
   }).join('')
   const header=panorama(30,'Kontrakt',team(w.me),'major')+row('Do końca sezonu',seasonLabel((w.until??c.season+1)-1+(t?.changes.years||0)))+salary
-  if(!t)return header+(w.notice?'<p>'+w.notice+'</p>':'')+(eligibility(c)?'<p>'+eligibility(c)+'</p>':btn('talkOpen','Rozpocznij rozmowy','primary'))+btn('club','Wróć do klubu')
+  if(!t)return header+(w.notice?'<p>'+w.notice+'</p>':'')+(eligibility(c)?'<p>'+eligibility(c)+'</p>':btn('talkOpen','Rozpocznij rozmowy','primary'))+position48Panel()+btn('club','Wróć do klubu')
   const pending=Object.keys(t.changes)
   const choices=fields.filter(k=>!t.changes[k]&&!(k==='release'&&last.release))
   const cost=k=>k==='salary'||k==='release'?3:k==='fee'||k==='win'?2:1
@@ -366,6 +368,7 @@ function haggle31(o,i){
   (splits.length>1?'<div class="split31"><small>Sposób wypłaty</small><div class="tabs26">'+splits.map(([mode,label],k)=>'<button type="button" aria-pressed="'+(o.mode===mode)+'" data-id="split31'+['fixed','variable','loyalty'][['Stała','Wyniki','Lojalność'].indexOf(label)]+'x'+i+'">'+label+'</button>').join('')+'</div><p>'+mode+'</p></div>':'')+
   '<p>Każdy temat poruszysz raz. Trzy odmowy kończą rozmowy, ale ustalone warunki zostają.</p></section>'
 }
+const forecastRow48=id=>{const f=forecast48(c,id);return '<div class="forecast48 '+f.tone+'"><span>Prognoza trudności</span><b>'+f.label+'</b><small>Średnia siła ligi · '+(f.gap>=0?'+':'−')+Math.abs(f.gap)+' do twojego OVR</small></div>'}
 function offer31(o,i){
  const w=c.world,d=(w.next||w.divisions).findIndex(ids=>ids.includes(o.id)),deal=package31(c,o),r=roles31[role(o)]
  const delta=deal.salary-c.salary,t=deal.terms||{}
@@ -376,7 +379,7 @@ function offer31(o,i){
  '<div class="power26"><span>Siła '+w.power[o.id]+'</span><meter min="0" max="100" value="'+w.power[o.id]+'"></meter><span>Twój klub '+w.power[w.me]+'</span></div>'+
  '<div class="stats26">'+stat31('Za występ',cashLabel(deal.salary))+stat31('Za gola',cashLabel(o.bonus))+stat31('Za podpis',cashLabel(o.fee))+extra+'</div>'+
  '<p>'+(delta===0?'Bez zmiany pensji':(delta>0?'+':'−')+cashLabel(Math.abs(delta))+' za występ')+' · Kibice '+o.reaction+'</p>'+
- (talking===i?haggle31(o,i):'')+
+ forecastRow48(o.id)+(talking===i?haggle31(o,i):'')+
  '<div class="deal31">'+btn('deal'+i,o.loan?'Podpisz wypożyczenie':'Podpisz kontrakt','primary')+btn('haggle'+i,talking===i?'Zamknij rozmowy':'Negocjuj','haggle')+'</div></div></article>'
 }
 function offers26(m){
@@ -422,9 +425,10 @@ function marketPanel(){
 function boards(){
   const w=c.world,d=division(w)
   const select=(name,labels,active=0)=>'<select aria-label="'+name+'">'+labels.map((s,i)=>'<option value="'+i+'" '+(active===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+  const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
   return '<div id="competitionArt"></div>'+clubTabs()+
     '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · złoty but','Historia świata','Historia klubu','Historia kadry'],d)+
-    '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+
+    '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP','Czyste konta','Występy','Rekord sezonu'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
     '<div id="rankings"></div><div id="archive"></div></div>'+
     '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.</p>'
 }
@@ -540,12 +544,15 @@ function refreshBoards(){
       }
       list=[...totals.values()]
     }
+    // Me and people like me: the same club, country, position or age.
+    const filter=Number(el.querySelectorAll('select')[1]?.value||0),self=athlete(c,0)
+    if(filter)list=list.filter(p=>!p.id||(filter===1?p.club===w.me:filter===2?p.country===self.country:filter===3?p.role===self.role:p.age===self.age))
     const ranked=list.filter(p=>p[key]>0&&Number.isFinite(p[key])&&(key!=='clean'||p.role==='Bramkarz')).sort((a,b)=>b[key]-a[key]||a.m-b.m||a.name.localeCompare(b.name,'pl'))
     let place=0
     ranked.forEach((p,j)=>{if(!j||ranked[j-1][key]!==p[key])place=j+1;p.place=place})
     const rows=ranked
     const label=page44.origin(el.querySelectorAll('.rankTabs button')[metric].firstChild)
-    el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp'][metric],'Klasyfikacje',label,'minor')
+    el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp','czyste-konto','historia','rekordy'][metric],'Klasyfikacje',label,'minor')
     el.querySelectorAll('.rankTabs button').forEach((b,j)=>b.classList.toggle('selected',j===metric))
     const entry=p=>'<div class="runner '+(!p.id?'mine':'')+'"><b>'+p.place+'</b><div>'+esc(p.name)+'<small>'+team(p.club)+'</small></div><span>'+p.m+'</span><strong>'+(key==='r'?p.r.toFixed(1).replace('.',','):Number(p[key].toFixed(2)))+'</strong></div>'
     const hero=rows.find(p=>!p.id)
@@ -595,12 +602,15 @@ const hairColors=['#1b1721','#563326','#91441e','#b57c44','#f4ce78','#e2e5ed']
 function appearance(){
   const swatches=(key,title,palette,names,index)=>'<fieldset><legend>'+title+'</legend>'+palette.map((hex,i)=>
     '<label title="'+names[i]+'"><input type="radio" name="'+key+'" value="'+hex+'" aria-label="'+names[i]+'" '+(index===i?'checked':'')+'><span style="background:'+hex+'"></span></label>').join('')+'</fieldset>'
+  const chips=(key,title,names)=>'<fieldset class="chips48"><legend>'+title+'</legend>'+names.map((name,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+(i?'':'checked')+'><span>'+name+'</span></label>').join('')+'</fieldset>'
   return '<div class="appearance"><svg viewBox="0 0 90 114" aria-hidden="true"><circle cx="45" cy="58" r="44" fill="#204879"/><path fill="var(--skin)" d="M33 59H57V80L73 85L45 108L17 85L33 80Z"/><path d="M33 63H57V77Q44 84 33 72" fill="#451b2050"/><path fill="#126beb" d="M0 114L6 91Q9 84 30 79Q45 101 60 79Q81 84 84 91L90 114Z"/><path stroke="#deff40" stroke-width="4" fill="none" d="M29 79Q45 104 61 79"/><g fill="var(--skin)"><ellipse cx="22" cy="47" rx="5" ry="8"/><ellipse cx="68" cy="47" rx="5" ry="8"/><path d="M21 31Q45 0 69 31L65 58Q45 89 25 58Z"/></g><path fill="var(--hair)" d="M22 46L18 24L24 25L22 17L45 7L42 11Q69 4 72 26L68 45L61 28Q49 34 29 31Z"/><path fill="#fff2" d="M22 27L51 11L43 19L62 13Q45 27 22 27"/><path stroke="#251924" stroke-width="3" stroke-linecap="round" d="M33 44V46M57 44V46M29 39L36 38M54 38L61 39"/><path fill="none" stroke="#351c2177" stroke-width="2" d="M46 46L43 52H47M39 59Q45 62 51 59"/></svg><div>'+
     swatches('skin','Karnacja',complexions,['Jasna','Brzoskwiniowa','Złocista','Miedziana','Brązowa','Ciemna'],1)+
-    swatches('hair','Kolor włosów',hairColors,['Czarne','Brązowe','Rude','Jasnobrązowe','Blond','Platynowe'],0)+'</div></div>'
+    swatches('hair','Kolor włosów',hairColors,['Czarne','Brązowe','Rude','Jasnobrązowe','Blond','Platynowe'],0)+'</div></div>'+chips('cut','Fryzura',cuts48)+chips('beard','Broda i wąsy',beards48)
 }
 root.addEventListener('change',e=>{
-  if(e.target.closest('.appearance'))e.target.closest('.appearance').style.setProperty('--'+e.target.name,e.target.value)
+  const form=e.target.form
+  if(form&&/^(cut|beard)$/.test(e.target.name))form.querySelector('.appearance svg').outerHTML=face48({cut:Number(form.elements.cut.value),beard:Number(form.elements.beard.value)})
+  else if(e.target.closest('.appearance'))e.target.closest('.appearance').style.setProperty('--'+e.target.name,e.target.value)
 })
 
 function creator(){
@@ -630,14 +640,29 @@ function history(p){
   return (p.history||[]).slice(-5).reverse().map(m=>'<details><summary>'+seasonLabel(m.season)+' · '+ (m.team||clubs[m.club])+' '+m.score.join('–')+' '+ (m.against||clubs[m.opponent])+'</summary>'+
     row('Gole / asysty',m.goals+' / '+m.assists)+row('Ocena',m.rating??'—')+(m.competition?row('Rozgrywki',m.competition):'')+(m.best?row('Najdalszy gol',m.best.distance+' m'):'')+'</details>').join('')
 }
+function versus48(){
+  const now=c&&!demo&&c.world?[c]:[],table=compare48([...now,...(read('ot.gallery')||[])])
+  if(!table)return ''
+  return '<div class="versus48"><h3>Porównanie karier</h3><table><thead><tr><th></th>'+table.names.map((n,i)=>'<th>'+esc(n)+(i===0&&now.length?'<small>Obecna</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+
+    table.rows.map(r=>'<tr><th>'+r.name+'</th>'+r.values.map((v,i)=>'<td class="'+(r.best[i]?'best48':'')+'">'+(r.name==='Majątek'?cashLabel(v):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
 function gallery(){
-  return (read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
-    row('Portfel i rezerwa',cashLabel((p.cash||0)+(p.savings23?.balance||0)))+legacy27(p)+p.archive.map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>'
+  return versus48()+((read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
+    row('Portfel i rezerwa',cashLabel((p.cash||0)+(p.savings23?.balance||0)))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
 }
 const art=i=>'<span aria-hidden="true" class="pic atlas'+Math.floor(i/18)+'" style="background-position:'+((i%6)*19.84+.4)+'% '+(Math.floor(i%18/6)*49.3+.7)+'%"></span>'
 const photo=(i,title,tag,group='')=>'<div class="banner photo shot'+i+' '+group+'"><div><small>'+tag+'</small><h1>'+title+'</h1></div></div>'
 const point35=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1})
 const growthGuide35=()=>guide('Jak rośnie zawodnik?','Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętność, tym wolniej rośnie. Powyżej 88 liczą się głównie dobre mecze.<br><br>Potencjał to najwyższy poziom, na jaki teraz pozwala twój talent. Rośnie po sezonie z co najmniej 18 meczami ligowymi: średnia 6,6 daje +1, 7,1 daje +2, 7,6 daje +3. Trofeum albo nagroda dokłada +1. Działa do 30. roku życia.<br><br>Umiejętność bez treningu słabnie po 12 meczach. Do 21. roku życia nie słabnie wcale.')
+let loose48=false,try48=null
+const loosePanel48=()=>pick44('Tryb treningu','loose48',[['0','Na punkty'],['1','Na luzie']],loose48?'1':'0')+(loose48?'<p>Bez kosztu i bez przyrostu. Możesz tu wypróbować każde buty, zanim je kupisz.</p><div class="boots47">'+boots.map((_,i)=>'<button type="button" data-id="try48x'+i+'" aria-pressed="'+((try48??c.shop?.wear??0)===i)+'"><strong>'+boot48(c,i).name+'</strong><span>'+boot48(c,i).detail+'</span></button>').join('')+'</div>':'')
+function alarm48(){
+  const warn=c.shop?.staff?.coach?warn48(c):[]
+  return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' osłabnie po najbliższym meczu':' osłabnie za '+x.left+' mecze')+'</span>').join('')+'</div>':''
+}
+function plan48(){
+  return '<section class="effort47"><h3>Plan tygodnia</h3><div class="seg47 plan48" role="group" aria-label="Plan tygodnia">'+[...skills,'Tylko ręcznie'].map((s,i)=>'<button type="button" data-id="focus48x'+i+'" aria-pressed="'+(i===5?c.focus48==null:c.focus48===i)+'">'+s+'</button>').join('')+'</div><p>'+(c.focus48==null?'Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.':'Gdy opuścisz sesję, po meczu dojdzie mały przyrost, a umiejętność nie osłabnie. Energia −'+focusCost48+'%.')+'</p></section>'
+}
 function trainingRoom(trial){
   if(!trial&&c.health?.injury&&absent(c).startsWith(c.health.injury))return photo(5,'Rehabilitacja','Przerwa w treningu','session')+'<h3>'+absent(c)+'</h3><p>Podczas leczenia umiejętności nie spadają. W szatni możesz symulować mecze do powrotu.</p>'+
     (c.health.rehab22?'<p>Plan wdrożony · przerwa krótsza o tydzień</p>':c.health.until>upcoming(c).date+10?
@@ -646,16 +671,16 @@ function trainingRoom(trial){
   const done=c.trainingKey===trainingKey(c)&&c.sessionResult
   const drill=done?.exercise??done?.n
   const result=done?'<div class="station friendly skill'+drill+' ready"><span><small>'+(done.interrupted?'Trening przerwany':'Trening ukończony · '+done.score+'/3')+'</small><strong>'+exercises[drill]+'</strong></span></div>'+
-    (done.interrupted||done.before==null?'':row(skills[done.n],point35(done.before)+' → '+point35(done.after)+' (+'+point35(done.points)+')'))+(done.coach?row('W tym trener osobisty','+25%'):'')+row('Zużyta energia','18%')+'<p>Kolejny trening po następnej kolejce ligowej.</p>':''
+    (done.interrupted||done.before==null?'':row(skills[done.n],point35(done.before)+' → '+point35(done.after)+' (+'+point35(done.points)+')'))+(done.coach?row('W tym trener osobisty','+'+(25+10*(c.shop?.rank48?.coach||0))+'%'):'')+row('Zużyta energia','18%')+'<p>Kolejny trening po następnej kolejce ligowej.</p>':''
   const head=trial?photo(n===6?1:0,n===6?'Sparing klubowy':'Testy klubowe','Akademia　/　'+n+' z 7'):panorama(16,'Trening','Energia '+c.energy+'%　/　Koszt 18%','major')
-  return head+(trial?(n===6?'<p>Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.</p>'+btn('play','Rozpocznij sparing','primary'):'<p>Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.</p>'):card361(c,badge(c))+(result||'<p>Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.</p>'))+
+  return head+(trial?(n===6?'<p>Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.</p>'+btn('play','Rozpocznij sparing','primary'):'<p>Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.</p>'):card361(c,badge(c))+(loose48?'':result||'<p>Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.</p>')+alarm48()+loosePanel48())+
     [...skills,'Technika',...(trial&&n<6?['Sparing']:[])].map((s,i)=>{
       const skill=i===5?2:i
-      const locked=trial?i!==n:done||c.energy<18||full35(c,skill)
-      const value=trial?(i<n?c.tests[i]+'/3':i===n?'Graj →':lock361):full35(c,skill)?c.ability[skill]+' max':point35(value35(c,skill))+' →'
+      const locked=trial?i!==n:loose48?false:done||c.energy<18||full35(c,skill)
+      const value=trial?(i<n?c.tests[i]+'/3':i===n?'Graj →':lock361):loose48?'Graj →':full35(c,skill)?c.ability[skill]+' max':point35(value35(c,skill))+' →'
       if(i===6)return '<div class="friendly shot1"><small>07　/　Finał testów</small><strong>Sparing klubowy</strong></div>'
       return btn('drill'+i,'<span><small>0'+(i+1)+'　/　'+s+'</small><strong>'+(exercises[i])+'</strong>'+(!trial?meter(value35(c,skill)):'')+'</span><b>'+value+'</b>','station friendly skill'+i+' '+(!locked?'ready':i<n&&trial?'done':''),locked)
-    }).join('')
+    }).join('')+(trial||loose48?'':plan48())
 }
 const scene={101:49,3:11,4:18,5:19,7:20,8:21,9:22,12:23,13:24,14:25,15:26,18:27,19:28,21:29,23:30,24:31,25:1,26:32,28:33,29:34,30:35,31:36,32:37,33:38,34:39,38:40,40:41,42:42,45:43,49:44,53:45,54:46,55:47,56:48,57:49,61:50,62:51,68:52,72:53,81:54,86:55,90:56,97:57}
 function decision(welcome){
@@ -884,7 +909,7 @@ function outcome(){
     '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
     scoring(r)+reportStyle30(r)+
     (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
-    (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor'):'')+
+    (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor')+(r.rival48?'<p class="rival48">'+esc(r.rival48.name)+' też trafia: +'+r.rival48.plus+' w tej kolejce, razem '+r.rival48.g+'.</p>':''):'')+
     (earned.length?panorama('medale','Nowe osiągnięcia',earned.length+' zdobytych','minor')+earned.map(achievement).join(''):'')+
     (close.length?'<details><summary>Najbliższe medale</summary>'+close.map(achievement).join('')+'</details>':'')+
     (extras.length?'<details><summary>Pozostałe zdarzenia</summary>'+extras.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+
@@ -949,9 +974,28 @@ function trophyRoom28(){
 }
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
 const pick44=(title,id,list,now)=>'<div class="pick44"><span>'+title+'</span><div class="segments361" role="group" aria-label="'+title+'">'+list.map(([k,name])=>'<button data-id="'+id+k+'" aria-pressed="'+(k===now)+'">'+name+'</button>').join('')+'</div></div>'
+// What the coaches of the first offers say about their plans.
+const wants48=['Trener: „Masz grać od razu. Oczekuję goli i odwagi.”','Trener: „Zaczniesz na ławce. Miejsce w składzie wywalczysz pracą.”','Trener: „Stawiamy na młodych. Ucz się i nie bój się błędów.”']
+const power48=id=>Math.round(firstPower48(id))
+const byePanel48=()=>c.bye48?panorama('mecz-pozegnalny','Mecz pożegnalny','Ostatni raz','cast24')+'<div class="paper bye48">'+row('Wynik',c.bye48.score.join(' : '))+row('Gole / asysty',c.bye48.goals+' / '+c.bye48.assists)+'</div>':panorama('mecz-pozegnalny','Mecz pożegnalny','Ostatni raz','cast24')+'<p>Ostatni raz na swoim stadionie, przeciw przyjaciołom z całej kariery. Wynik nie zmienia statystyk.</p>'+btn('bye48','Zagraj mecz pożegnalny','primary')
+function salon48(){
+  const l=look48(c),chips=(kind,names,on)=>'<div class="seg47 plan48" role="group">'+names.map((s,i)=>'<button type="button" data-id="style48'+kind+i+'" aria-pressed="'+on(i)+'">'+s+'</button>').join('')+'</div>'
+  return '<section class="salon48"><div class="head48" style="--skin:'+(c.skin||complexions[1])+';--hair:'+(c.hair||hairColors[0])+'">'+face48(l)+'<div><small>Wygląd</small><strong>'+cuts48[l.cut]+'</strong><span>'+beards48[l.beard]+(l.ink.length?' · Tatuaże: '+l.ink.length:'')+'</span></div></div>'+
+    '<div class="card48 '+art36('fryzjer')+'"><strong>Fryzjer</strong><b>'+cashLabel(barber48(c))+'</b></div>'+chips('cut',cuts48,i=>l.cut===i)+chips('beard',beards48,i=>l.beard===i)+
+    '<div class="tint48" role="group" aria-label="Kolor włosów">'+hairColors.map((h,i)=>'<button type="button" data-id="style48hair'+i+'" aria-label="Kolor '+(i+1)+'" aria-pressed="'+((c.hair||hairColors[0])===h)+'"><i style="background:'+h+'"></i></button>').join('')+'</div>'+
+    '<div class="card48 '+art36('tatuaz')+'"><strong>Tatuażysta</strong><b>'+cashLabel(tattoo48(c))+'</b></div>'+chips('ink',inks48,i=>l.ink.includes(i))+'<p>Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.</p></section>'
+}
+function shirtsPanel48(){
+  const list=shirts48(c)
+  return !list.length?'':'<section class="shirts48"><h3>Koszulki z kariery · '+list.length+'</h3><div>'+list.map(n=>{const id=teamData.findIndex(t=>t[0]===n),k=id<0?null:info(c.world,id);return '<figure><svg viewBox="0 0 60 56" aria-hidden="true"><path fill="'+(k?.color||'#2f5c9c')+'" stroke="'+(k?.accent||'#fff')+'" stroke-width="3" stroke-linejoin="round" d="M19 5L4 13L9 26L15 23V52H45V23L51 26L56 13L41 5Q30 14 19 5Z"/><text x="30" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="'+(k?.accent||'#fff')+'">'+c.number+'</text></svg><figcaption>'+esc(n)+'</figcaption></figure>'}).join('')+'</div></section>'
+}
+function position48Panel(){
+  const why=moveBlock48(c)
+  return '<section class="effort47"><h3>Pozycja</h3><div class="seg47 plan48" role="group" aria-label="Pozycja">'+roles48.map((s,i)=>'<button type="button" data-id="role48x'+i+'" aria-pressed="'+(c.role===s)+'" '+(why&&c.role!==s?'disabled':'')+'>'+s+'</button>').join('')+'</div><p>'+(why||'Zmiana pozycji zmienia akcje w meczu i cel trenera. Trener −5.')+'</p></section>'
+}
 function content(){
 
-  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c)):'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
+  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
@@ -961,14 +1005,14 @@ function content(){
   if(page==='new')return creator()
   if(page==='preview')return matchPreview()
   if(c.stage==='trial')return trainingRoom(true)
-  if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
+  if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+row('Siła drużyny',power48(academy(c,i))+' / 100')+'<p>'+wants48[i%3]+'</p>'+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
   if(c.event)return decision(true)
   if(c.stage==='report')return outcome()
   if(news40())return summerPage40(c,{...tools40,esc})+btn('summer40','Zaczynamy sezon','primary')
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
-  if(page==='shop')return panorama(37,'Styl życia','Poziom '+lifestyle(c)+' / 29 · '+cashLabel(c.cash),'major')+shopPanel(c,gift46()).replace(/<h2>.*?<\/h2>/,'')
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+showcase(c)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
+  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+Math.round(100*lifestyle(c)/allStyle48)+'% · '+cashLabel(c.cash),'major')+shopPanel(c,gift46()).replace(/<h2>.*?<\/h2>/,'')+salon48()+shirtsPanel48()
   if(page==='club')return clubPage33()
   return trainingRoom(false)
 }
@@ -1010,9 +1054,9 @@ function pickers(){
     field.hidden=true
     const title=field.getAttribute('aria-label')||field.parentNode.firstChild.textContent
     // Two or three choices of the creator lie on the table; long lists open a sheet.
-    if(field.form&&field.options.length<4){
+    if(field.form&&field.options.length<5){
       const group=document.createElement('div')
-      group.className='segments361'
+      group.className='segments361'+(field.options.length===4?' four48':'')
       group.setAttribute('role','group')
       group.setAttribute('aria-label',title)
       const buttons=Array.from(field.options,(o,i)=>{
@@ -1131,7 +1175,7 @@ function createPlayer(){
   }
   const data=Object.fromEntries(new FormData(form))
   c=rookie(data.name.trim()||'Alex Nowak',data.role,Number(data.number))
-  Object.assign(c,{skin:data.skin,hair:data.hair,origin:countries.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[]})
+  Object.assign(c,{look48:{cut:Number(data.cut)||0,beard:Number(data.beard)||0,ink:[]},skin:data.skin,hair:data.hair,origin:countries.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[]})
   page='home';save();draw()
 }
 root.onsubmit=e=>{
@@ -1174,8 +1218,10 @@ function launch(options){
 addEventListener('message',e=>{
   const r=e.data?.otReport
   if(arena.hidden||e.source!==arena.contentWindow||!r)return
-  const training=practice!=null
-  if(training){
+  const training=practice!=null,farewell=!training&&c.byeSeed48!=null&&r.seed===c.byeSeed48
+  if(farewell)bye48(c,r)
+  else if(training&&practice.free)practice=null
+  else if(training){
     if(r.seed!==practice.seed||!Number.isInteger(r.score)||r.score<0||r.score>3)return
     const n=practice.index
     if(c.stage==='trial'){
@@ -1198,7 +1244,8 @@ addEventListener('message',e=>{
   arena.removeAttribute('srcdoc')
   if(!engine)arena.src='about:blank'
   root.hidden=false
-  page=training&&c.stage==='hub'?'train':'home';draw()
+  page=farewell?'retire':training&&c.stage==='hub'?'train':'home';draw()
+  if(farewell)root.querySelector('.bye48')?.scrollIntoView({block:'center'})
 })
 root.onclick=e=>{
   const id=e.target.closest('button')?.dataset.id
@@ -1207,6 +1254,22 @@ root.onclick=e=>{
   const n=Number(id.match(/\d+$/)?.[0])
   if(id.startsWith('drawer43x'))return drawer43(e.target.closest('.trophyCase'),n)
   if(id==='home'||id==='settings')page=id
+  else if(id.startsWith('loose48')){loose48=id.endsWith('1');const y=scrollY;draw();scrollTo(0,y);return}
+  else if(id.startsWith('try48x')){try48=n;const y=scrollY;draw();scrollTo(0,y);return}
+  else if(id.startsWith('focus48x')){if(n===5)delete c.focus48;else c.focus48=n;const y=scrollY;save();draw();scrollTo(0,y);return}
+  else if(id.startsWith('role48x')){
+    if(n===roles48.indexOf(c.role))return
+    const box=sheet('Zmienić pozycję?','<p>Od następnego meczu grasz jako '+roles48[n].toLowerCase()+'. Kolejna zmiana dopiero w następnym sezonie.</p><button class="primary">Zmieniam pozycję</button><button>Wróć</button>',e.target)
+    box.querySelector('.primary').onclick=()=>{position48(c,n);save();box.close();const y=scrollY;draw();scrollTo(0,y)}
+    box.lastElementChild.onclick=()=>box.close()
+    return
+  }
+  else if(id.startsWith('style48')){
+    const kind=id.slice(7).replace(/\d+$/,''),y=scrollY
+    if(style48(c,kind,kind==='hair'?hairColors[n]:n)){collect(c);save()}
+    draw();scrollTo(0,y);return
+  }
+  else if(id.startsWith('pinMedal')){const y=scrollY,open=true;pinMedal(c,n);save();draw();root.querySelector('.display20 details').open=open;scrollTo(0,y);return}
   else if(/^(lang|coin|big|contrast|colors)44/.test(id)){
     const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)
     try{store().setItem('ot.'+k,JSON.stringify(v||!read('ot.'+k)))}catch{unavailable=true}
@@ -1229,6 +1292,13 @@ root.onclick=e=>{
   else if(id.startsWith('pair')&&c.shop){const i=Number(id.slice(4));if(!i||c.shop.pairs[i]?.left>0)c.shop.wear=i;const y=scrollY;save();draw();scrollTo(0,y);return}
   else if(id.startsWith('drill')){
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]
+    if(loose48&&c.stage==='hub'){
+      // A friendly session: any boots, no cost, nothing is written down.
+      const wear=try48??c.shop?.wear??0,twin=structuredClone(c)
+      twin.shop={...(twin.shop||{life:{},staff:{},deals:{}}),wear,pairs:{...(twin.shop?.pairs||{}),[wear]:{left:9,q:boot48(c,wear).q}}}
+      practice={index:n,seed,free:true}
+      return launch({...setup(twin),seed,exercise:n})
+    }
     if(c.stage!=='trial'){
       if(!reserveTraining(c,n===5?2:n))return
       c.sessionResult.exercise=n
@@ -1295,6 +1365,14 @@ root.onclick=e=>{
   }
   else if(id.startsWith('transfer'))transfer(c,n,clubs)
   else if(id==='retire')page='retire'
+  else if(id==='bye48'){
+    if(c.bye48||!c.world)return
+    const seed=c.byeSeed48=crypto.getRandomValues(new Uint32Array(1))[0],me=c.world.me,home=info(c.world,me)
+    const day=matchDay31(c.season,330),config=farewell48(c,{...setup({...c,previewSeed:seed}),capacity:home.capacity},seed)
+    Object.assign(config,{rights:{captain:true,free:true,penalty:true,edge:.2,role47:c.role},place:placeOf31(teamData[me][3],day),teams:[team(me).slice(0,3).toUpperCase(),'PRZ'],team:{attack:70,support:.6},opponent:{defense:60},vision:c.ability[3]/100,
+      kit:{home:home.color,homeTrim:home.accent,away:'#f3f6ff',awayTrim:'#1d3f7a',styles:[me%4,1]},clubs28:[{name:team(me),colors:[home.color,home.accent]},{name:'Drużyna Przyjaciół',colors:['#f3f6ff','#1d3f7a']}],tifo39:[home.color,home.accent]})
+    save();return launch(config)
+  }
   else if(id==='archive'&&page==='retire'&&!demo){
     try{
       const records=read('ot.gallery')||[]

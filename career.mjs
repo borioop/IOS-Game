@@ -1,3 +1,5 @@
+import {focusRound48,tens48} from './career48.mjs'
+import {sight48} from './look48.mjs'
 import {savePay,mature27} from './savings23.mjs'
 import {units41,gloves41,sharp41} from './rival41.mjs'
 import {check22} from './promises22.mjs'
@@ -165,7 +167,7 @@ export function setup(c){
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c)
-  const config=shopSetup(c,{academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const config=shopSetup(c,{academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:.54+c.form*.012+c.morale*.002,
@@ -311,6 +313,7 @@ export function settle(c,r){
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   if(!r.injury){
     fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
+    focusRound48(c,r,c.trainingKey===trainingKey(c))
     for(const i of experience35(c,r))c.log.push(skills[i]+' '+c.ability[i]+' · doświadczenie z meczów')
   }
   if(game){
@@ -349,6 +352,7 @@ export function settle(c,r){
     roundDare43(c,r,game,brief,before);note('Zadanie trenera')
     if(!game.national)roundCoach40(c,r,tools40,before)
     note('Charakter trenera')
+    const chased=game.t.kind==='league'?leaders(c,game.t).find(p=>p.id):null
     register(c,game,r)
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])
@@ -375,9 +379,15 @@ export function settle(c,r){
     if(c.age>30)well.senior=(well.senior||0)+1
     const reward=check22(c,r)
     if(reward){c.cash+=reward;benefits.push(['Dotrzymana obietnica',reward])}
+    let tens=0
+    if(!game.national)for(const [text,n] of tens48(c,r)){c.cash=Math.round((c.cash+n)*100)/100;tens+=n;benefits.push([text,n])}
     const balance=c.cash
     note('Powrót po urazie i obietnice')
     complete(c,r);note('Nagrody i tytuły')
+    if(chased){
+      const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
+      if(plus>0)r.rival48={name:chased.name,plus,g:chased.g+plus}
+    }
     closeDare43(c,r);note('Wyzwanie sezonu')
     const year=account(c)
     year.appearances++
@@ -386,7 +396,7 @@ export function settle(c,r){
     year.awards+=c.cash-balance
     const sponsor=r.sponsorPay||0
     const campaigns=r.campaigns||[],campaignPay=campaigns.reduce((sum,[,n])=>sum+n,0)
-    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-profit)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
+    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-profit-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national)
     r.unitOpponent=game.opponent
     const deposit=savePay(c,pay)
