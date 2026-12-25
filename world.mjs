@@ -2,8 +2,9 @@ import {seats42} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
+import {turn50} from './side50.mjs'
 import {review35} from './growth35.mjs'
-import {wage35,homePower35,yearEnd35} from './money35.mjs'
+import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
 import {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
@@ -507,14 +508,14 @@ function resolve(c,r){
     if(!star.id){w.stars++;c.log.push('Zawodnik meczu')}
     const previous=t.first?.find(([i,j])=>i===b&&j===a)
     const diff=x-y+(previous?previous[3]-previous[2]:0)
-    if(user&&previous)c.log.push('Dwumecz · '+(a===me?[x+previous[3],y+previous[2]]:[y+previous[2],x+previous[3]]).join(' : '))
+    if(user&&previous)c.log.push('Dwumecz · '+[x+previous[3],y+previous[2]].join(' : '))
     const pens=diff===0&&!group&&!league&&!firstLeg
     // v47: the player's own shoot-out decides his tie.
     const own=user&&pens&&r.pens47?.tally,lot=pens?rand(w):0
     const winner=diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
     if(!group&&!league)winners.push(winner)
     t.games.push([a,b,x,y,pens?winner:null])
-    if(user&&pens)c.log.push('Rzuty karne'+(own?' '+own.join(' : '):'')+' · wygrywa '+team(winner))
+    if(user&&pens)c.log.push('Rzuty karne'+(own?' '+turn50(own,a!==me).join(' : '):'')+' · wygrywa '+team(winner))
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
   t.round++
@@ -939,11 +940,12 @@ function finish(c){
   const goal=objective22(c)
   const met=goal.progress>=goal.target
   if(met)c.targets22=(c.targets22||0)+1
-  const bonus=(met?goal.reward:0)+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
+  const podium=places50(leaders(c,t)),extra50=prize50(podium,c.salary)
+  const bonus=(met?goal.reward:0)+extra50+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
   const minutes=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season).reduce((sum,g)=>sum+(g.minutes??90),0)
   const played=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
   const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(h=>h!=='Spadek'))
-  w.close22={...goal,met,bonus,minutes,talent35:talent}
+  w.close22={...goal,met,bonus,podium50:podium,prize50:extra50,minutes,talent35:talent}
   c.cash=Math.round((c.cash+bonus)*100)/100
   const year=yearEnd35(c)
   if(year.income||year.bill){

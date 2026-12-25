@@ -5,6 +5,8 @@ edges.push([0,67,135,202,270,337,405])
 // A photo of its own, named after its file: a36-NAME.webp.
 export const art36=name=>'art36 a-'+name
 export function panorama(n,title,tag='',kind='',extra=''){
+ if(typeof n==='string'&&n.startsWith('goods '))
+  return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip goods50" style="--slot:'+n.slice(6)+'"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
  if(typeof n==='string')
   return '<div class="pano '+kind+'"><i aria-hidden="true" class="strip '+art36(n)+'"></i><div><small>'+tag+'</small><strong>'+title+'</strong>'+extra+'</div></div>'
  if(n>=72&&n<=85){

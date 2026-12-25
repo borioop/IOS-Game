@@ -68,3 +68,11 @@ export function yearEnd35(c){
   }
   return {income,lines,bill,paid}
 }
+// v50: a place among the best scorers and passers of the league pays extra wages.
+export const podium50=[3,2,1]
+// rows: every player of the league with g, a and no id for the player himself.
+export function places50(rows){
+ const me=rows.find(p=>!p.id)
+ return ['g','a'].map(key=>me?.[key]?1+rows.filter(p=>p[key]>me[key]).length:0)
+}
+export const prize50=(places,salary)=>places.reduce((n,p)=>n+(podium50[p-1]||0)*salary,0)

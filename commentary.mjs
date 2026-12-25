@@ -1,4 +1,6 @@
 import {at31,noClock31,end31} from './clock31.mjs'
+import {turn50} from './side50.mjs'
+const told50=score=>turn50(score).join(' – ')
 // Text commentary between highlights. Each line carries the score after it,
 // so the feed can reveal goals one at a time.
 const pick=(random,list)=>list[Math.floor(random()*list.length)%list.length]
@@ -60,7 +62,7 @@ export function simulate(random,from,to,score,edge=0,clock=noClock31){
     if(clock.extra&&tick===91+clock.first+clock.second)lines.push(line(91,'Zaczyna się dogrywka.',score))
     if(clock.extra&&tick===106+clock.first+clock.second)lines.push(line(106,'Druga część dogrywki.',score))
     if(tick===restart){
-      lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half',clock.first))
+      lines.push(line(45,'Przerwa. Wynik '+told50(score)+'.',score,'half',clock.first))
       lines.push(line(46,'Rozpoczyna się druga połowa.',score))
     }
     // The side that needs a goal late takes more risks.
@@ -88,8 +90,8 @@ export function resultLines(s,score,random){
   const caught=s.events.some(e=>e.kind==='catch')
   const shooter=s.last
   if(s.finish && !s.enemyShot){
-    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+score.join(' – '),'goal')
-    else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+score.join(' – '),'goal')
+    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
+    else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
     else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+score.join(' – '),'goal')
     else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+score.join(' – '),'goal')
     else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+score.join(' – '),'goal')
@@ -118,7 +120,7 @@ export function resultLines(s,score,random){
     add('Rywal mija Cię i wychodzi sam na sam…','you')
     if(s.enemyOutcome==='goal'){
       score[1]++
-      add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+score.join(' – '),'against')
+      add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')
     }else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
     else add('…i uderza obok bramki.','info')
   }else if(shooter&&shooter!==s.hero&&shooter.team==='home')add('Partner uderza, ale nie zdobywa bramki.','you')
@@ -145,7 +147,7 @@ export function introLines(tick,score,random,edge,clock){
 // `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
 export function endLines(score,clock=noClock31,tie){
   const [a,b]=score
-  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+a+' – '+b+(tie.pens?', karne '+tie.pens.join(' – '):'')+'.',score,tie.won?'goal':'against')]
+  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
-  return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
+  return [line(90,'Koniec meczu. '+verdict+' Wynik '+told50(score)+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }

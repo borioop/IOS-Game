@@ -67,7 +67,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.match(all,/ \/ 999$/)
   await p.locator('.trophyCase').scrollIntoViewIfNeeded()
   await p.locator('.tabs43 button').last().tap()
-  assert.match(await p.locator('.trophyCase .row b').innerText(),/^0 \/ 12$/)
+  assert.match(await p.locator('.trophyCase .row b').innerText(),/^0 \/ 29$/)
   assert.ok(await p.locator('.milestone:visible').first().innerText().then(t=>/Ukryty medal/.test(t)))
   await shot('secret')
   await p.locator('.tabs43 button').nth(4).tap();await shot('drawer')

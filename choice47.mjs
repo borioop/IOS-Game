@@ -21,6 +21,16 @@ export function open47(s,line=-9){
     return p!==s.hero&&!p.gk&&p.y>=line&&value>.42&&value>own*1.5&&!near(p,s.defenders,2.4)&&!s.defenders.some(d=>inLane(d,s.ball,p))
   })
 }
+// v50: how many partners a player notices grows with Vision. `null` means all.
+export const seen50=v=>v==null||v>=.85?99:v<.3?1:v<.5?2:v<.7?3:4
+// The nearest ones first. Who is not noticed is still there and can be found with a pass.
+export function noticed50(s,p){
+  const n=seen50(s.vision50)
+  if(n>98)return true
+  const far=q=>Math.hypot(q.x-s.ball.x,q.y-s.ball.y),d=far(p)
+  return s.mates.filter(q=>q!==p&&q!==s.hero&&(!q.gk||s.passOnly)&&(far(q)<d||far(q)===d&&s.mates.indexOf(q)<s.mates.indexOf(p))).length<n
+}
+export const keen50=.7
 // Boots with "Podkręcenie": a finger still bends the ball for a moment after the
 // shot. `used` is how much of the bend is gone, in metres a second.
 export const bend47=3.4

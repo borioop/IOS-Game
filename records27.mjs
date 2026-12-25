@@ -1,5 +1,22 @@
 import {panorama} from './panorama.mjs'
 import {cashLabel} from './shop.mjs'
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+
+// v50: the longest goal and the longest completed pass, with the match they fell in.
+// Passes are kept since v50, goals since the first version.
+export const longest50=(actions,test)=>(actions||[]).filter(a=>test(a)&&a.distance>0).sort((a,b)=>b.distance-a.distance)[0]
+export const farGoal50=a=>!!a.goal
+export const farPass50=a=>a.kind==='pass'&&!!a.ok
+export function far50(c,season){
+ const top=key=>(c.history||[]).filter(h=>h[key]?.distance>0&&(season==null||h.season===season)).reduce((a,h)=>!a||h[key].distance>a[key].distance?h:a,null)
+ const of=key=>{const h=top(key);return h&&{distance:h[key].distance,minute:h[key].minute,season:h.season,against:h.against||''}}
+ return {goal:of('best'),pass:of('pass50')}
+}
+function farPanel50(c){
+ const all=far50(c),now=far50(c,c.season)
+ const tile=(label,x,y)=>'<div><small>'+label+'</small><b>'+(x?x.distance+' m':'—')+'</b>'+(x?'<span>'+(x.against?esc(x.against)+' · ':'')+'sezon '+x.season+(x.minute?' · '+x.minute+'′':'')+'</span><em>'+(y?'W tym sezonie '+y.distance+'\u00a0m':'W tym sezonie jeszcze nie')+'</em>':'<span>Czeka na pierwszy wpis</span>')+'</div>'
+ return '<div class="far50">'+tile('Najdalszy gol',all.goal,now.goal)+tile('Najdalsze podanie',all.pass,now.pass)+'</div>'
+}
 
 // Reconstruct records from real appearances, including saves made before v27.
 export function records27(c){
@@ -87,8 +104,8 @@ export function legacy27(c){
  if(!years.length)return ''
  const max=Math.max(1,...years.map(y=>y.g+y.p))
  const card=(k,label)=>'<div><small>'+label+'</small><b>'+(best(k)?.[k]||0)+'</b><small>'+(best(k)?'Sezon '+best(k).season:'—')+'</small></div>'
- return '<article class="card26 legacy27">'+panorama('rekordy','Rekordy sezonowe','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
- '<div class="body26"><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　● Asysty</span><span>'+years.at(-1).season+'</span></div>'+
+ return '<article class="card26 legacy27">'+panorama('rekordy','Rekordy kariery','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
+ '<div class="body26">'+farPanel50(c)+'<h4 class="line50">Najlepsze sezony</h4><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　● Asysty</span><span>'+years.at(-1).season+'</span></div>'+
  '<details><summary>Bilans kariery</summary>'+years.slice().reverse().map(y=>'<div class="sum26"><span>Sezon '+y.season+' · '+y.n+' wyst.</span><b>'+y.g+' G　'+y.p+' A</b></div>').join('')+'<p>Pensje i premie · '+cashLabel(sum('wages')/100)+'<br>Za podpis · '+cashLabel(sum('fees')/100)+'</p></details></div></article>'
 }
 

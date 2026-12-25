@@ -4,6 +4,7 @@
 // how the ball arrives in the close-up. One setup number always gives the same
 // starting picture; the match draws setups at random.
 import {create} from './game.mjs'
+import {cover50} from './keeper.mjs'
 import {setupDuel} from './duel.mjs'
 import {setupStage} from './chain.mjs'
 import {DEEP33,MID33} from './plays33.mjs'
@@ -493,7 +494,12 @@ export const KINDS=[
         ][o.def]
         placeLayout(s,layout,s.defenders,s.hero)
         set(s.mates[0],-side*4.6,o.y+1.4)
-        set(s.mates[1],side*2,o.y+8)
+        // v50: the cut-back is on: a partner shows himself where the lane is open.
+        let best=-1
+        for(const [x,y] of [[2,8],[2,6.5],[4,8],[0,7],[4,6.5],[0,9],[6,9]]){
+          const free=Math.min(2.6,...s.defenders.map(p=>lane50(s.ball,{x:side*x,y:o.y+y},p)))
+          if(free>best+.15){best=free;set(s.mates[1],side*x,o.y+y)}
+        }
         keep(s.keeper,side*[1.7,2.5][o.keeper],[1.6,.9][o.keeper])
       })
       s.pressing=o.def%2===0
@@ -573,6 +579,11 @@ export function decode(id){
   }
   return {type,kind,options}
 }
+// How far a rival stands from the way of a pass.
+function lane50(a,b,p){
+  const dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1)
+  return Math.hypot(a.x+t*dx-p.x,a.y+t*dy-p.y)
+}
 export function setupOf(type,variant){
   let id=0
   for(let i=0;i<type;i++)id+=KINDS[i].count
@@ -604,7 +615,10 @@ export function build(id,seed=0,shape=[0,0]){
       }
     }
   }
-  if(!s.restart&&!s.chain&&kind.base!==5)s.keeper.x+=random()*.5-.25
+  if(!s.restart&&!s.chain&&kind.base!==5){
+    const step=random()*.5-.25
+    if(s.penalty||s.duelPlayers||!cover50(s.keeper,s.ball))s.keeper.x+=step
+  }
   if(!s.duelPlayers)fairPress(s)
   Object.assign(s,{setup:id,type,options})
   return s

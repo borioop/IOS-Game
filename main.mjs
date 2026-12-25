@@ -13,6 +13,7 @@ import {arrow,closeup,strikeFlash,runs33,target33} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
+import {seat50,turn50} from './side50.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -20,7 +21,7 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d')
 const clips=[]
 let replayAt=0,recordAt=0,replayed=false
 // v39: after the replay of your goal the picture of your celebration.
-let joyShown=false
+let joyShown=false,joyEnd=0
 const joyBox=$('#joy')
 function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
 function remember(now){
@@ -55,20 +56,19 @@ function replay(now){
  return true
 }
 window.addEventListener('pointerdown',e=>{
- if(!joyBox.hidden){joyBox.hidden=true;after=9;e.stopImmediatePropagation();e.preventDefault();return}
+ if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
  document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
 const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
 function showJoy39(){
- const {name,art,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
- joyShown=true;after=2.1
- joyBox.style.setProperty('--art',art)
- joyBox.querySelector('small').textContent=mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
+ joyShown=true;joyEnd=performance.now()+2300
+ joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
  joyBox.querySelector('span').textContent=name
- joyBox.classList.toggle('big',mine>=3||n%50===0)
+ joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
  joyBox.hidden=false
  $('#next').hidden=true
 }
@@ -98,6 +98,13 @@ const params=new URLSearchParams(location.search)
 const career=window.otCareer
 // The career page speaks the language of the player and lends it to the match.
 if(career)try{window.parent.ot44?.(window)}catch{}
+seat50.away=career?.atHome===false
+// The photo is loaded and decoded before the first goal, never during the slide.
+if(career?.joy39){
+  const photo=joyBox.querySelector('img')
+  photo.src=career.joy39.art
+  photo.decode?.().catch(()=>{})
+}
 const exercise=career?.exercise
 const practicing=Number.isInteger(exercise)
 let attempts=0,passed=0
@@ -240,9 +247,9 @@ const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
 function buildBoard31(){
-  const side=({name,colors})=>{
+  const side=({name,colors},own,host)=>{
     const el=document.createElement('div')
-    el.className='team28'
+    el.className='team28'+(own?' own50':'')
     const mark=document.createElement('i')
     mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
     const monogram=document.createElement('em')
@@ -251,17 +258,23 @@ function buildBoard31(){
     const label=document.createElement('span')
     label.textContent=name
     el.append(mark,label)
+    if(career?.clubs28&&!career.neutral50){
+      const where=document.createElement('small')
+      where.textContent=host?'Gospodarze':'Goście'
+      el.append(where)
+    }
     return el
   }
   const center=document.createElement('div'),score=document.createElement('b'),time=document.createElement('small')
   center.className='result28'
   center.append(score,time)
-  feedClock.replaceChildren(side(clubs31[0]),center,side(clubs31[1]))
+  const [host,guest]=turn50([0,1])
+  feedClock.replaceChildren(side(clubs31[host],!host,true),center,side(clubs31[guest],!guest,false))
   board31={score,time,center}
 }
 function showScore31(score,flash){
   if(!board31)buildBoard31()
-  const text=score.join(' – ')
+  const text=turn50(score).join(' – ')
   if(board31.score.textContent!==text)board31.score.textContent=text
   if(flash){
     board31.center.classList.remove('ours','theirs')
@@ -272,7 +285,7 @@ function showScore31(score,flash){
 function showTime31(tick){
   if(!board31)buildBoard31()
   const clock=feed?.clock||noClock31,end=end31(clock)
-  const text=feed?.pens47?'Karne '+feed.pens47.join(' – '):label31(at31(Math.max(1,Math.min(end,tick)),clock))
+  const text=feed?.pens47?'Karne '+turn50(feed.pens47).join(' – '):label31(at31(Math.max(1,Math.min(end,tick)),clock))
   if(board31.time.textContent!==text)board31.time.textContent=text
   const share=t=>Math.max(0,Math.min(100,100*t/end))+'%'
   const line=$('#line31')
@@ -302,7 +315,7 @@ function spots47({side,ok}){
     $('#line31').after(box)
     $('#line31').hidden=true
   }
-  const row=box.children[side]
+  const row=box.children[seat50.away?1-side:side]
   const spot=[...row.children].find(i=>!i.className)||row.appendChild(document.createElement('i'))
   spot.className=ok?'in':'out'
 }
@@ -370,7 +383,7 @@ function revealLine(){
     li.classList.add('event28')
   }
   const minute=document.createElement('span')
-  minute.textContent=l.pen47?l.pen47.tally.join(':'):label31(l)
+  minute.textContent=l.pen47?turn50(l.pen47.tally).join(':'):label31(l)
   if(l.pen47){
     feed.pens47=l.pen47.tally
     li.dataset.pen=l.pen47.ok?'gol':'pudło'
@@ -540,6 +553,7 @@ function begin(s){
     s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
     s.initialRestart=s.restart
     s.captain31=!practicing&&!!career.rights?.captain
+    if(!practicing)s.vision50=career.vision
     s.leftFoot=career.leftFoot
     Object.assign(s.attrs,career.attrs)
     if(career.styles47)practised47(s,career.styles47)
@@ -567,7 +581,7 @@ function begin(s){
     s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[]}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
-      s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
+      s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
     if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
@@ -599,6 +613,8 @@ picker.onclick=e=>{
 
 function advance(){
   if(feed||state.phase!=='end'||state.submitted)return
+  // The picture always comes before the commentary, also after a quick tap.
+  if(joyDue39())return showJoy39()
   if(practicing){
     state.submitted=true
     if(practiceSuccess(state))passed++
@@ -806,8 +822,8 @@ canvas.onpointerup=e=>{
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
-  const [home,away]=career?.teams||['MY','RYW']
-  const label=state.pen47?home+'　'+state.pen47.tally.join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+label31(state)
+  const [home,away]=turn50(career?.teams||['MY','RYW'])
+  const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }
 function drawField(){
@@ -864,6 +880,12 @@ function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
+  // The pitch stands still under the picture, so the phone only has to slide it in.
+  if(!joyBox.hidden){
+    if(now>=joyEnd){joyBox.hidden=true;advance()}
+    requestAnimationFrame(frame)
+    return
+  }
   stepFeed(dt)
   listen32()
   if(!state){
@@ -931,8 +953,7 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
         document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
-      }else if(joyDue39()&&after>=(replayed?2.1:1.15))showJoy39()
-      else if(after>=wait+(joyShown?1.4:0))advance()
+      }else if(after>=(joyDue39()?replayed?2.1:1.15:wait))advance()
     }
     drawField()
     remember(now)

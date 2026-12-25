@@ -1,7 +1,7 @@
 import {sideContact,roofLanding33,lands33,chip33,drop33,carry33} from './physics.mjs'
 import {advanceChain,reach33,linked33} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
-import {anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
+import {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall} from './physics.mjs'
 import {profile,defaults} from './attributes.mjs'
 import {fillSquad} from './squad.mjs'
@@ -120,6 +120,7 @@ function launch(s,p,input,skill){
   s.kind=input.kind
   s.phase='flight'
   const corner=s.restart==='corner'
+  s.tight50=!s.restart&&!s.penalty&&tight50(s.ball)
   s.fromCorner=corner
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
@@ -339,6 +340,18 @@ function move(s,dt){
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
   const hands=hands41(g.skill)
+  // v50: a shot from a tight angle is read early: he only has to fall into its way.
+  if(['shot','volley'].includes(k)&&s.tight50){
+    if(t<.11+.2*(hands.react-.188))return stats
+    const f=facing50(g,b,s.strike24),z=b.z+b.vz*f.eta-4.905*f.eta*f.eta
+    if(f.eta>0&&f.eta<Math.max(.2,hands.dive)&&Math.abs(f.at)>(z<.6?.42:.8)&&Math.abs(f.at)<2.4){
+      Object.assign(g,{side:Math.sign(f.at),age:0,height:clamp(z-.22,.39,1.66),vx:0,vy:0})
+      return stats
+    }
+    if(Number.isFinite(f.eta))run(g,g.x+f.nx*f.at,Math.max(.35,g.y+f.ny*f.at),hands.speed,hands.pull,dt)
+    else brake(g,dt)
+    return stats
+  }
   if(t>hands.react){
     const target=eta<1.2?b.x+b.vx*eta:b.x*.35
     const offset=clamp(target,-4.2,4.2)-g.x
@@ -477,7 +490,7 @@ function step(s,dt){
   if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(s.cooldown<=0)anticipate(g,b,dt)
-  if(s.cooldown<=0 && touches(g,b)){
+  if(s.cooldown<=0 && (touches(g,b)||s.tight50&&['shot','volley'].includes(s.kind)&&block50(g,b,s.strike24))){
     let type=saveType(g,b,speed,{header:s.kind==='header'})
     const distance=Math.max(0,b.y)
     const timeToLine=distance/(type==='tip'?2.6+speed*.07:2.8+speed*.09)

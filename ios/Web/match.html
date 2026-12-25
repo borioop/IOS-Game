@@ -121,12 +121,13 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
 /* 39: the picture of your celebration after the replay. */
-#joy{position:fixed;z-index:8;left:0;right:0;top:50%;height:clamp(180px,43vw,330px);margin-top:calc(clamp(180px,43vw,330px)/-2);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%),var(--art) 60% 22%/cover #071630;border-block:4px solid #dbff41;animation:joy .42s cubic-bezier(.2,.9,.25,1.12)}
+#joy{position:fixed;z-index:8;left:0;right:0;top:50%;height:clamp(180px,43vw,330px);margin-top:calc(clamp(180px,43vw,330px)/-2);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
+#joy img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:60% 22%}#joy:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%)}
 #joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
 #joy small{font:20px/1 B,system-ui;text-transform:uppercase;color:#dbff41}#joy.big small{color:#ffc24a}
 #joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}
 #joy span{font:600 15px/1.2 system-ui;color:#dcebff}
-@keyframes joy{from{transform:translateX(-100%) skewX(8deg)}to{transform:none}}
+@keyframes joy{from{transform:translate3d(-100%,0,0)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){#joy{animation:none}}
 
 /* Match centre: scoreboard on top, commentary fills the space below it and
@@ -145,6 +146,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 #feed .team28 em{font:17px B}
 #feed .result28{display:grid;justify-items:center;gap:5px;padding-top:3px}
 #feed .result28 b{all:unset;font:46px/1 B;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000b}
+#feed .team28 small{display:block;margin-top:3px;font:600 12px/1.2 system-ui;color:#b9d2ee}#feed .own50 span{color:#dbff41}
 #feed .result28 small{font:21px/1 B;color:#05132c;background:#dbff41;padding:4px 12px;min-width:66px;font-variant-numeric:tabular-nums;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
 #feed .result28.ours b{animation:ours31 1.3s ease-out}
 #feed .result28.theirs b{animation:theirs31 1.3s ease-out}
@@ -201,7 +203,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
 <section id="feed" hidden><div class="tag">Komentarz na żywo</div><div class="clock"></div><div id="line31"><span></span></div><div id="conditions" hidden><span id="forecast"></span><button id="pace"></button></div><ol></ol><div id="act31"><button id="go" hidden>Twoja akcja →</button><button id="pick">☰ Wybierz akcję do przećwiczenia</button></div></section>
-<div id="joy" role="status" hidden><small></small><strong></strong><span></span></div>
+<div id="joy" role="status" hidden><img alt=""><small></small><strong></strong><span></span></div>
 <section id="picker" hidden><h2>Wybierz akcję</h2><p>Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.</p>
 <div><button data-scene="shot">Strzał</button><button data-scene="header">Główka</button>
 <button data-scene="volley">Wolej</button><button data-scene="free">Rzut wolny</button>
@@ -904,6 +906,40 @@ function hands41(skill=.76){
   const d=skill-.76
   return {react:.188-(d<0?1.15:.36)*d,speed:5.28+(d<0?8:5.4)*d,pull:17.84+(d<0?26:20)*d,dive:.26+(d<0?.85:.16)*d}
 }
+// v50: from a tight angle the goal is a narrow strip of light. The keeper stands
+// on the line that halves it, close to the near post, and fills most of it.
+function light50(b){
+  const y=Math.max(.05,b.y),near=[3.66*Math.sign(b.x||1)-b.x,-y],far=[-3.66*Math.sign(b.x||1)-b.x,-y]
+  const a=Math.hypot(...near),c=Math.hypot(...far),half=[near[0]/a+far[0]/c,near[1]/a+far[1]/c],n=Math.hypot(...half)
+  return {angle:Math.acos(clamp((near[0]*far[0]+near[1]*far[1])/(a*c))),x:half[0]/n,y:half[1]/n}
+}
+const tight50=b=>Math.abs(b.x)>=4.6&&Math.abs(b.x)>b.y*.8&&b.y<14&&light50(b).angle<.36
+function cover50(g,b,skill=g.skill??.76){
+  if(!tight50(b))return false
+  const {angle,x,y}=light50(b),wide=1.02+.3*(1-clamp(skill))
+  // As far from the ball as his body still fills the light, never past the near post
+  // into the goal, and not further out than a keeper dares.
+  const post=(Math.sign(b.x)*3.1-b.x)/x,out=(2.9-b.y)/y
+  const way=Math.max(Math.min(3.4,post),Math.min(post,Math.max(out,wide/Math.tan(angle/2))))
+  // A little of where he was stays: no two keepers stand on the same blade of grass.
+  g.x=(b.x+x*way)*.9+g.x*.1
+  g.y=Math.max(.42,(b.y+y*way)*.9+g.y*.1)
+  return true
+}
+// Against such a shot he faces the ball, not the pitch: his body and arms are measured
+// across the way of the shot. Returns how far the ball passes from him and when.
+function facing50(g,b,from){
+  const dx=from.x-g.x,dy=from.y-g.y,n=Math.hypot(dx,dy)||1,u=[dx/n,dy/n]
+  const depth=(b.x-g.x)*u[0]+(b.y-g.y)*u[1],across=(b.x-g.x)*u[1]-(b.y-g.y)*u[0]
+  const speed=-(b.vx*u[0]+b.vy*u[1]),eta=speed>.5?depth/speed:Infinity
+  return {depth,across,eta,at:across+(b.vx*u[1]-b.vy*u[0])*(Number.isFinite(eta)?eta:0),nx:u[1],ny:-u[0]}
+}
+function block50(g,b,from){
+  const f=facing50(g,b,from)
+  // Going down, he closes the gap under his arms with a leg and a hand.
+  const z=Math.abs(g.dive||0)>.35?Math.max(.42,b.z):b.z
+  return Math.abs(f.depth)<=.39&&touches(g,{x:g.x+f.across,y:g.y,z})
+}
 // A firm shot into the arms: the weakest drop three in ten, the best one in twenty-five.
 function spills41(level,b,speed){
   const n=Math.abs(b.x*91.7+b.vx*37.3+b.vy*11.9)
@@ -1134,7 +1170,7 @@ function updateCatch(g,b,dt){
   return s.age>=.65
 }
 
-return {hands41,spills41,SAVE_TEXT,anticipate,pose,touches,animateDive,saveType,startSave,deflect,updateCatch}
+return {hands41,light50,tight50,cover50,facing50,block50,spills41,SAVE_TEXT,anticipate,pose,touches,animateDive,saveType,startSave,deflect,updateCatch}
 })();
 modules.squad=(()=>{
 // Fill both teams to eleven players. The players that a highlight needs stay
@@ -1937,7 +1973,7 @@ modules.game=(()=>{
 const {sideContact,roofLanding33,lands33,chip33,drop33,carry33} = modules.physics;
 const {advanceChain,reach33,linked33} = modules.chain;
 const {setupDuel,updateDuel} = modules.duel;
-const {anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} = modules.keeper;
+const {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} = modules.keeper;
 const {kick,stepBall} = modules.physics;
 const {profile,defaults} = modules.attributes;
 const {fillSquad} = modules.squad;
@@ -2056,6 +2092,7 @@ function launch(s,p,input,skill){
   s.kind=input.kind
   s.phase='flight'
   const corner=s.restart==='corner'
+  s.tight50=!s.restart&&!s.penalty&&tight50(s.ball)
   s.fromCorner=corner
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
@@ -2275,6 +2312,18 @@ function move(s,dt){
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
   const hands=hands41(g.skill)
+  // v50: a shot from a tight angle is read early: he only has to fall into its way.
+  if(['shot','volley'].includes(k)&&s.tight50){
+    if(t<.11+.2*(hands.react-.188))return stats
+    const f=facing50(g,b,s.strike24),z=b.z+b.vz*f.eta-4.905*f.eta*f.eta
+    if(f.eta>0&&f.eta<Math.max(.2,hands.dive)&&Math.abs(f.at)>(z<.6?.42:.8)&&Math.abs(f.at)<2.4){
+      Object.assign(g,{side:Math.sign(f.at),age:0,height:clamp(z-.22,.39,1.66),vx:0,vy:0})
+      return stats
+    }
+    if(Number.isFinite(f.eta))run(g,g.x+f.nx*f.at,Math.max(.35,g.y+f.ny*f.at),hands.speed,hands.pull,dt)
+    else brake(g,dt)
+    return stats
+  }
   if(t>hands.react){
     const target=eta<1.2?b.x+b.vx*eta:b.x*.35
     const offset=clamp(target,-4.2,4.2)-g.x
@@ -2413,7 +2462,7 @@ function step(s,dt){
   if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(s.cooldown<=0)anticipate(g,b,dt)
-  if(s.cooldown<=0 && touches(g,b)){
+  if(s.cooldown<=0 && (touches(g,b)||s.tight50&&['shot','volley'].includes(s.kind)&&block50(g,b,s.strike24))){
     let type=saveType(g,b,speed,{header:s.kind==='header'})
     const distance=Math.max(0,b.y)
     const timeToLine=distance/(type==='tip'?2.6+speed*.07:2.8+speed*.09)
@@ -2589,6 +2638,7 @@ modules.scenarios=(()=>{
 // how the ball arrives in the close-up. One setup number always gives the same
 // starting picture; the match draws setups at random.
 const {create} = modules.game;
+const {cover50} = modules.keeper;
 const {setupDuel} = modules.duel;
 const {setupStage} = modules.chain;
 const {DEEP33,MID33} = modules.plays33;
@@ -3078,7 +3128,12 @@ const KINDS=[
         ][o.def]
         placeLayout(s,layout,s.defenders,s.hero)
         set(s.mates[0],-side*4.6,o.y+1.4)
-        set(s.mates[1],side*2,o.y+8)
+        // v50: the cut-back is on: a partner shows himself where the lane is open.
+        let best=-1
+        for(const [x,y] of [[2,8],[2,6.5],[4,8],[0,7],[4,6.5],[0,9],[6,9]]){
+          const free=Math.min(2.6,...s.defenders.map(p=>lane50(s.ball,{x:side*x,y:o.y+y},p)))
+          if(free>best+.15){best=free;set(s.mates[1],side*x,o.y+y)}
+        }
         keep(s.keeper,side*[1.7,2.5][o.keeper],[1.6,.9][o.keeper])
       })
       s.pressing=o.def%2===0
@@ -3158,6 +3213,11 @@ function decode(id){
   }
   return {type,kind,options}
 }
+// How far a rival stands from the way of a pass.
+function lane50(a,b,p){
+  const dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1)
+  return Math.hypot(a.x+t*dx-p.x,a.y+t*dy-p.y)
+}
 function setupOf(type,variant){
   let id=0
   for(let i=0;i<type;i++)id+=KINDS[i].count
@@ -3189,7 +3249,10 @@ function build(id,seed=0,shape=[0,0]){
       }
     }
   }
-  if(!s.restart&&!s.chain&&kind.base!==5)s.keeper.x+=random()*.5-.25
+  if(!s.restart&&!s.chain&&kind.base!==5){
+    const step=random()*.5-.25
+    if(s.penalty||s.duelPlayers||!cover50(s.keeper,s.ball))s.keeper.x+=step
+  }
   if(!s.duelPlayers)fairPress(s)
   Object.assign(s,{setup:id,type,options})
   return s
@@ -3291,8 +3354,23 @@ function next31(random,from,left,score,clock){
 
 return {clock31,noClock31,at31,tick31,end31,label31,next31}
 })();
+modules.side50=(()=>{
+// v50: the host always stands on the left and the visitor on the right, the way
+// television shows it. The rules keep every score as [ours, theirs]; only what
+// the player sees is turned. The match page takes its seat once, the career says
+// each time whether the match was away.
+const seat50={away:false}
+const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pair[1]]
+// The final tournaments of the national teams are played on neutral ground.
+const ground50=f=>f?.t?.kind==='national'&&f.t.phase===3?'neutral':f?.home?'home':'away'
+const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}
+
+return {seat50,turn50,ground50,where50}
+})();
 modules.commentary=(()=>{
 const {at31,noClock31,end31} = modules.clock31;
+const {turn50} = modules.side50;
+const told50=score=>turn50(score).join(' – ')
 // Text commentary between highlights. Each line carries the score after it,
 // so the feed can reveal goals one at a time.
 const pick=(random,list)=>list[Math.floor(random()*list.length)%list.length]
@@ -3354,7 +3432,7 @@ function simulate(random,from,to,score,edge=0,clock=noClock31){
     if(clock.extra&&tick===91+clock.first+clock.second)lines.push(line(91,'Zaczyna się dogrywka.',score))
     if(clock.extra&&tick===106+clock.first+clock.second)lines.push(line(106,'Druga część dogrywki.',score))
     if(tick===restart){
-      lines.push(line(45,'Przerwa. Wynik '+score.join(' – ')+'.',score,'half',clock.first))
+      lines.push(line(45,'Przerwa. Wynik '+told50(score)+'.',score,'half',clock.first))
       lines.push(line(46,'Rozpoczyna się druga połowa.',score))
     }
     // The side that needs a goal late takes more risks.
@@ -3382,8 +3460,8 @@ function resultLines(s,score,random){
   const caught=s.events.some(e=>e.kind==='catch')
   const shooter=s.last
   if(s.finish && !s.enemyShot){
-    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+score.join(' – '),'goal')
-    else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+score.join(' – '),'goal')
+    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
+    else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
     else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+score.join(' – '),'goal')
     else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+score.join(' – '),'goal')
     else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+score.join(' – '),'goal')
@@ -3412,7 +3490,7 @@ function resultLines(s,score,random){
     add('Rywal mija Cię i wychodzi sam na sam…','you')
     if(s.enemyOutcome==='goal'){
       score[1]++
-      add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+score.join(' – '),'against')
+      add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')
     }else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
     else add('…i uderza obok bramki.','info')
   }else if(shooter&&shooter!==s.hero&&shooter.team==='home')add('Partner uderza, ale nie zdobywa bramki.','you')
@@ -3439,9 +3517,9 @@ function introLines(tick,score,random,edge,clock){
 // `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
 function endLines(score,clock=noClock31,tie){
   const [a,b]=score
-  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+a+' – '+b+(tie.pens?', karne '+tie.pens.join(' – '):'')+'.',score,tie.won?'goal':'against')]
+  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
-  return [line(90,'Koniec meczu. '+verdict+' Wynik '+a+' – '+b+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
+  return [line(90,'Koniec meczu. '+verdict+' Wynik '+told50(score)+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }
 
 return {simulate,resultLines,chainLines,setupLines,introLines,endLines}
@@ -4502,6 +4580,52 @@ function stadiumMix(a,out,env,score,game,cue,info){
 
 return {impactKey,impacts,recordings,mixProfile,stadiumMix}
 })();
+modules.choice47=(()=>{
+// v47: what the player chose on the pitch. Pure functions over a match state.
+const goal=3.66
+// How much of the goal is open from a place, less with every metre.
+function sight47(x,y){
+  const angle=Math.abs(Math.atan2(goal-x,Math.max(.1,y))-Math.atan2(-goal-x,Math.max(.1,y)))
+  return angle/(1+Math.hypot(x,y)/25)
+}
+const near=(p,list,r)=>list.some(d=>Math.hypot(d.x-p.x,d.y-p.y)<r)
+// Distance of a point from the line of a pass.
+function inLane(d,a,b){
+  const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1
+  const t=Math.max(0,Math.min(1,((d.x-a.x)*dx+(d.y-a.y)*dy)/l))
+  return Math.hypot(d.x-a.x-t*dx,d.y-a.y-t*dy)<1.3
+}
+// A partner stands alone in a clearly better place and the way to him is free.
+function open47(s,line=-9){
+  if(s.restart||!s.ball)return false
+  const own=sight47(s.ball.x,s.ball.y)
+  return (s.mates||[]).some(p=>{
+    const value=sight47(p.x,p.y)
+    return p!==s.hero&&!p.gk&&p.y>=line&&value>.42&&value>own*1.5&&!near(p,s.defenders,2.4)&&!s.defenders.some(d=>inLane(d,s.ball,p))
+  })
+}
+// v50: how many partners a player notices grows with Vision. `null` means all.
+const seen50=v=>v==null||v>=.85?99:v<.3?1:v<.5?2:v<.7?3:4
+// The nearest ones first. Who is not noticed is still there and can be found with a pass.
+function noticed50(s,p){
+  const n=seen50(s.vision50)
+  if(n>98)return true
+  const far=q=>Math.hypot(q.x-s.ball.x,q.y-s.ball.y),d=far(p)
+  return s.mates.filter(q=>q!==p&&q!==s.hero&&(!q.gk||s.passOnly)&&(far(q)<d||far(q)===d&&s.mates.indexOf(q)<s.mates.indexOf(p))).length<n
+}
+const keen50=.7
+// Boots with "Podkręcenie": a finger still bends the ball for a moment after the
+// shot. `used` is how much of the bend is gone, in metres a second.
+const bend47=3.4
+function curl47(s,dx,used){
+  const step=Math.max(-bend47-used,Math.min(bend47-used,dx*.032))
+  s.ball.vx+=step
+  return used+step
+}
+const bends47=s=>s.phase==='flight'&&s.last===s.hero&&['shot','volley'].includes(s.kind)&&!s.finish&&s.saveTime==null&&s.ball.y>2&&!s.ball.inNet
+
+return {sight47,open47,seen50,noticed50,keen50,bend47,curl47,bends47}
+})();
 modules.view=(()=>{
 const {sceneLight,turf,precipitation} = modules.weather;
 const {bank} = modules.sounds;
@@ -4513,6 +4637,7 @@ const {pose} = modules.keeper;
 const {ARENA} = modules.duel;
 const {camera31,layout31,lens31} = modules.frame31;
 const {offsideLine31} = modules.game;
+const {noticed50,keen50} = modules.choice47;
 const {createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
@@ -4755,21 +4880,25 @@ function render(c,w,h,state,overlay,recorded=null) {
   }
   // The captain reads the rival line: everything beyond it is offside.
   function offside31(){
-    if(!state.captain31)return
+    if(!state.captain31&&!(state.vision50>=keen50))return
     const flying=state.phase==='flight'&&state.kickLine31!=null&&state.elapsed<.9
     const line=state.phase==='aim'?offsideLine31(state):flying?state.kickLine31:null
     if(line==null)return
     c.save()
     c.globalAlpha=flying?1-state.elapsed/.9:1
-    pitch([[-34,0],[34,0],[34,line],[-34,line]],'#ff623817')
-    const width=clamp(zoom*.13,2,4)
-    pitch([[-34,line],[34,line]],'#04122acc',width+2.4)
-    pitch([[-34,line],[34,line]],'#ffd84a',width)
-    const beyond=state.phase==='aim'?state.mates.filter(p=>p.y<line-.01):[]
+    if(state.captain31){
+      pitch([[-34,0],[34,0],[34,line],[-34,line]],'#ff623817')
+      const width=clamp(zoom*.13,2,4)
+      pitch([[-34,line],[34,line]],'#04122acc',width+2.4)
+      pitch([[-34,line],[34,line]],'#ffd84a',width)
+    }
+    // A player with good Vision spots an offside partner without the line.
+    const beyond=state.phase==='aim'?state.mates.filter(p=>p.y<line-.01&&(state.captain31||noticed50(state,p))):[]
     for(const p of beyond){
       const [x,y]=project(p.x,p.y),r=scaleAt(p.y)*1.15
       oval(x,y,r,r*.47,'#ff4d3d',2.4)
     }
+    if(!state.captain31)return c.restore()
     // The label takes the edge of the screen with fewer players on it.
     const y=project(0,line)[1]
     const busy=[0,0]
@@ -4797,7 +4926,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(x,y)
     c.scale(s,s)
-    if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)){
+    if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)&&noticed50(state,p)){
       oval(0,0,.76,.35,'#081530bb',.19)
       oval(0,0,.76,.35,'#cbff64',.10)
     }
@@ -6258,42 +6387,6 @@ function briefHalf43(b,r){
 
 return {briefs43,briefText43,briefDone43,briefHalf43}
 })();
-modules.choice47=(()=>{
-// v47: what the player chose on the pitch. Pure functions over a match state.
-const goal=3.66
-// How much of the goal is open from a place, less with every metre.
-function sight47(x,y){
-  const angle=Math.abs(Math.atan2(goal-x,Math.max(.1,y))-Math.atan2(-goal-x,Math.max(.1,y)))
-  return angle/(1+Math.hypot(x,y)/25)
-}
-const near=(p,list,r)=>list.some(d=>Math.hypot(d.x-p.x,d.y-p.y)<r)
-// Distance of a point from the line of a pass.
-function inLane(d,a,b){
-  const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1
-  const t=Math.max(0,Math.min(1,((d.x-a.x)*dx+(d.y-a.y)*dy)/l))
-  return Math.hypot(d.x-a.x-t*dx,d.y-a.y-t*dy)<1.3
-}
-// A partner stands alone in a clearly better place and the way to him is free.
-function open47(s,line=-9){
-  if(s.restart||!s.ball)return false
-  const own=sight47(s.ball.x,s.ball.y)
-  return (s.mates||[]).some(p=>{
-    const value=sight47(p.x,p.y)
-    return p!==s.hero&&!p.gk&&p.y>=line&&value>.42&&value>own*1.5&&!near(p,s.defenders,2.4)&&!s.defenders.some(d=>inLane(d,s.ball,p))
-  })
-}
-// Boots with "Podkręcenie": a finger still bends the ball for a moment after the
-// shot. `used` is how much of the bend is gone, in metres a second.
-const bend47=3.4
-function curl47(s,dx,used){
-  const step=Math.max(-bend47-used,Math.min(bend47-used,dx*.032))
-  s.ball.vx+=step
-  return used+step
-}
-const bends47=s=>s.phase==='flight'&&s.last===s.hero&&['shot','volley'].includes(s.kind)&&!s.finish&&s.saveTime==null&&s.ball.y>2&&!s.ball.inNet
-
-return {sight47,open47,bend47,curl47,bends47}
-})();
 modules.main=(()=>{
 const {climate,windText,skyCell,skyIcon361,safe45} = modules.weather;
 const {incident} = modules.health;
@@ -6310,6 +6403,7 @@ const {arrow,closeup,strikeFlash,runs33,target33} = modules.strikeView;
 const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
 const {open47,curl47,bends47} = modules.choice47;
+const {seat50,turn50} = modules.side50;
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -6317,7 +6411,7 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d')
 const clips=[]
 let replayAt=0,recordAt=0,replayed=false
 // v39: after the replay of your goal the picture of your celebration.
-let joyShown=false
+let joyShown=false,joyEnd=0
 const joyBox=$('#joy')
 function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
 function remember(now){
@@ -6352,20 +6446,19 @@ function replay(now){
  return true
 }
 window.addEventListener('pointerdown',e=>{
- if(!joyBox.hidden){joyBox.hidden=true;after=9;e.stopImmediatePropagation();e.preventDefault();return}
+ if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
  document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
 const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
 function showJoy39(){
- const {name,art,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
- joyShown=true;after=2.1
- joyBox.style.setProperty('--art',art)
- joyBox.querySelector('small').textContent=mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
+ joyShown=true;joyEnd=performance.now()+2300
+ joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
  joyBox.querySelector('span').textContent=name
- joyBox.classList.toggle('big',mine>=3||n%50===0)
+ joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
  joyBox.hidden=false
  $('#next').hidden=true
 }
@@ -6395,6 +6488,13 @@ const params=new URLSearchParams(location.search)
 const career=window.otCareer
 // The career page speaks the language of the player and lends it to the match.
 if(career)try{window.parent.ot44?.(window)}catch{}
+seat50.away=career?.atHome===false
+// The photo is loaded and decoded before the first goal, never during the slide.
+if(career?.joy39){
+  const photo=joyBox.querySelector('img')
+  photo.src=career.joy39.art
+  photo.decode?.().catch(()=>{})
+}
 const exercise=career?.exercise
 const practicing=Number.isInteger(exercise)
 let attempts=0,passed=0
@@ -6537,9 +6637,9 @@ const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
 function buildBoard31(){
-  const side=({name,colors})=>{
+  const side=({name,colors},own,host)=>{
     const el=document.createElement('div')
-    el.className='team28'
+    el.className='team28'+(own?' own50':'')
     const mark=document.createElement('i')
     mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
     const monogram=document.createElement('em')
@@ -6548,17 +6648,23 @@ function buildBoard31(){
     const label=document.createElement('span')
     label.textContent=name
     el.append(mark,label)
+    if(career?.clubs28&&!career.neutral50){
+      const where=document.createElement('small')
+      where.textContent=host?'Gospodarze':'Goście'
+      el.append(where)
+    }
     return el
   }
   const center=document.createElement('div'),score=document.createElement('b'),time=document.createElement('small')
   center.className='result28'
   center.append(score,time)
-  feedClock.replaceChildren(side(clubs31[0]),center,side(clubs31[1]))
+  const [host,guest]=turn50([0,1])
+  feedClock.replaceChildren(side(clubs31[host],!host,true),center,side(clubs31[guest],!guest,false))
   board31={score,time,center}
 }
 function showScore31(score,flash){
   if(!board31)buildBoard31()
-  const text=score.join(' – ')
+  const text=turn50(score).join(' – ')
   if(board31.score.textContent!==text)board31.score.textContent=text
   if(flash){
     board31.center.classList.remove('ours','theirs')
@@ -6569,7 +6675,7 @@ function showScore31(score,flash){
 function showTime31(tick){
   if(!board31)buildBoard31()
   const clock=feed?.clock||noClock31,end=end31(clock)
-  const text=feed?.pens47?'Karne '+feed.pens47.join(' – '):label31(at31(Math.max(1,Math.min(end,tick)),clock))
+  const text=feed?.pens47?'Karne '+turn50(feed.pens47).join(' – '):label31(at31(Math.max(1,Math.min(end,tick)),clock))
   if(board31.time.textContent!==text)board31.time.textContent=text
   const share=t=>Math.max(0,Math.min(100,100*t/end))+'%'
   const line=$('#line31')
@@ -6599,7 +6705,7 @@ function spots47({side,ok}){
     $('#line31').after(box)
     $('#line31').hidden=true
   }
-  const row=box.children[side]
+  const row=box.children[seat50.away?1-side:side]
   const spot=[...row.children].find(i=>!i.className)||row.appendChild(document.createElement('i'))
   spot.className=ok?'in':'out'
 }
@@ -6667,7 +6773,7 @@ function revealLine(){
     li.classList.add('event28')
   }
   const minute=document.createElement('span')
-  minute.textContent=l.pen47?l.pen47.tally.join(':'):label31(l)
+  minute.textContent=l.pen47?turn50(l.pen47.tally).join(':'):label31(l)
   if(l.pen47){
     feed.pens47=l.pen47.tally
     li.dataset.pen=l.pen47.ok?'gol':'pudło'
@@ -6837,6 +6943,7 @@ function begin(s){
     s.initialDuel=s.phase==='run'?(s.defending?'tackle':'dribble'):null
     s.initialRestart=s.restart
     s.captain31=!practicing&&!!career.rights?.captain
+    if(!practicing)s.vision50=career.vision
     s.leftFoot=career.leftFoot
     Object.assign(s.attrs,career.attrs)
     if(career.styles47)practised47(s,career.styles47)
@@ -6864,7 +6971,7 @@ function begin(s){
     s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[]}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
-      s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
+      s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
     if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
@@ -6896,6 +7003,8 @@ picker.onclick=e=>{
 
 function advance(){
   if(feed||state.phase!=='end'||state.submitted)return
+  // The picture always comes before the commentary, also after a quick tap.
+  if(joyDue39())return showJoy39()
   if(practicing){
     state.submitted=true
     if(practiceSuccess(state))passed++
@@ -7103,8 +7212,8 @@ canvas.onpointerup=e=>{
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
-  const [home,away]=career?.teams||['MY','RYW']
-  const label=state.pen47?home+'　'+state.pen47.tally.join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+state.score.join(' – ')+'　'+away+'　'+label31(state)
+  const [home,away]=turn50(career?.teams||['MY','RYW'])
+  const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }
 function drawField(){
@@ -7161,6 +7270,12 @@ function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
+  // The pitch stands still under the picture, so the phone only has to slide it in.
+  if(!joyBox.hidden){
+    if(now>=joyEnd){joyBox.hidden=true;advance()}
+    requestAnimationFrame(frame)
+    return
+  }
   stepFeed(dt)
   listen32()
   if(!state){
@@ -7228,8 +7343,7 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
         document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
-      }else if(joyDue39()&&after>=(replayed?2.1:1.15))showJoy39()
-      else if(after>=wait+(joyShown?1.4:0))advance()
+      }else if(after>=(joyDue39()?replayed?2.1:1.15:wait))advance()
     }
     drawField()
     remember(now)

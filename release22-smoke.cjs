@@ -22,6 +22,7 @@ const assert=require('node:assert/strict')
  }
  c.played=1;c.seed=42;c.age=19 // past the scene with the first wage
  ;(await import('./kin37.mjs')).kin37(c).at38=1 // and past the welcome in the dressing room
+ const calm=(await import('./events49.mjs')).state49(c);calm.fast=99;calm.at=99;c.gear50={at:999,book:{}} // no newer question in this match
  assert.ok(settle(c,{seed:42,passes:5,completedPasses:5,score:[1,0],rating:8,goals:0,assists:1,success:5,energyUsed:30}))
  assert.equal(c.story,3050)
  const load=async c=>{
@@ -40,11 +41,14 @@ const assert=require('node:assert/strict')
  assert.equal(saved.pledge22.remaining,3)
  saved.health={injury:'Uraz mięśnia',until:saved.world.calendar[0][0]+31,bans:{}}
  saved.cash=40
+ ;(await import('./stories.mjs')).collect(saved);saved.cash=40 // medals already won are paid before the check
  await load(saved)
  await click('train')
  await click('rehab')
  await snap('rehab')
- assert.equal(await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']).cash),39)
+ {const now=await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1'])),{badges}=await import('./stories.mjs'),{prize49}=await import('./medals49.mjs')
+  const prize=badges(now).filter(b=>now.badgeBook[b.id]&&!saved.badgeBook[b.id]).reduce((n,b)=>n+prize49[b.level],0)
+  assert.equal(now.cash,39+prize)}
  delete c.story
  c.reportStep='result'
  c.world.market={offers:[{id:0,salary:10,bonus:3,years:2,fee:2,reaction:-5}]}

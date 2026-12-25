@@ -84,7 +84,7 @@ test('v49: events keep their rhythm and one-off ones never return',()=>{
  const c=make(),seen=[],at=[]
  for(let k=0;k<160;k++){
   c.seed=k+1;c.energy=90;settle(c,report(c,{seed:k+1,goals:k%3===0?1:0,score:[k%4,k%3]}))
-  if(c.story!=null){const n=c.story;if(n>=first49){seen.push(n);at.push(c.played)}[0,1,2].some(i=>chooseStory(c,i))}
+  if(c.story!=null){const n=c.story;if(n>=first49&&n<8000){seen.push(n);at.push(c.played)}[0,1,2].some(i=>chooseStory(c,i))}
   resume(c);if(c.world.end)break;c.event=false
  }
  assert.ok(seen.length>=8,'only '+seen.length)

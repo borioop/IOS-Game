@@ -12,8 +12,12 @@ export const boots=[
   ['Uniwersalne',8,28,'Wszystkie atrybuty +3',{all:3}],
   ['Kontrola',10,33,'Technika +4, opanowanie +6',{technique:4,composure:6}],
   ['Podkręcenie',13.5,38,'Technika +4, wolne +8, siła −2',{technique:4,free:8,strength:-2}],
-  ['Mistrzowskie',28,60,'Siła +9, technika +7, opanowanie +5',{strength:9,technique:7,composure:5}]
+  ['Mistrzowskie',28,60,'Siła +9, technika +7, opanowanie +5',{strength:9,technique:7,composure:5}],
+  ['Wkręty',7,28,'W deszczu i na śniegu technika +8, szybkość +6 • na suchym bez premii',{technique:8,speed:6,acceleration:6}]
 ]
+// v50: long studs hold on a wet pitch and do nothing on a dry one.
+export const studs50=8
+export const wet50=sky=>['rain','storm','snow','wet'].includes(sky)
 // v48: three levels of quality in every line, opened by the star level. The
 // bonus grows, the price too. No pair gives more than 12 points to a skill.
 export const quality48=c=>(c.highStar||0)>=7?2:(c.highStar||0)>=4?1:0
@@ -46,6 +50,28 @@ const collections=[
   ['estate','Nieruchomości',[['Bungalow',4500],['Dom z ogrodem',7500],['Willa wakacyjna',12500],['Rezydencja',23000],['Hotel',35000],['Prywatna wyspa',50000],['Penthouse',65000],['Zamek',95000]]],
   ['wear','Garderoba',[['Dres',20],['Dżinsy i bluza',45],['Zimowy płaszcz',120],['Garnitur',320],['Smoking',900],['Kolekcja projektanta',2400]]]
 ]
+// v50: every personal thing also does one small thing of its own. It stops when
+// the set needs a repair.
+const perks50=['Opanowanie +3 na wyjeździe','Zajęcia z drużyną za 8% energii','Klub zniesie jedną odmowę więcej w negocjacjach','Kibice +1 po twoim golu',
+  'Sesja sponsora za 10% energii','Sponsorzy +1 po wygranej','Więź z Igorem słabnie dopiero po 14 meczach','Morale +2 po porażce']
+export const perk50=(c,i)=>(c.shop?.life?.personal||0)>i&&c.shop.life.durability>0
+export const meal50=(c,k)=>k===1&&perk50(c,1)?8:12
+const seasons50={estate:[5,6,8,10,12,14,16,18],other:[1,1,2,3,5,7,10,14]}
+// Everything the player has or could buy next, for the questions about things.
+export function shelf50(c){
+  const l=bag(c).life,list=life.map(([id,name,price])=>({id,name,price,owned:!!l[id],open:c.season>=(id==='flat'?4:id==='art'?14:1)&&!(id==='home'&&l.flat)}))
+  for(const [key,,items] of collections)items.forEach(([name,price],j)=>{
+    const lvl=l[key]||0
+    list.push({id:key,j,name,price,owned:j<lvl,worn:key==='personal'&&j<lvl&&!(l.durability>0),repair:money((items[lvl-1]?.[1]||0)*.2),open:j<=lvl&&c.season>=(seasons50[key]||seasons50.other)[j]})
+  })
+  return list
+}
+export function own50(c,x,fresh){
+  const l=(c.shop??=blank()).life
+  if(x.j==null)l[x.id]=true
+  else if(!x.owned)l[x.id]=x.j+1
+  if(x.id==='personal')l.durability=fresh?100:50
+}
 export function lifestyle(c){
   const l=bag(c).life
   return life.filter(([key])=>l[key]).length+(l.road||0)+(l.estate||0)+(l.personal||0)+(l.wear||0)
@@ -177,10 +203,10 @@ function catalog(c){
         if(s.shoots48)delete s.shoots48[i]
       })
     // Once per contract: an afternoon in front of the camera.
-    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −15%, sponsorzy +4, dwie wypłaty z góry: '+cashLabel(money(rate*2)),0,'Jadę na sesję',
+    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −'+(perk50(c,4)?10:15)+'%, sponsorzy +4, dwie wypłaty z góry: '+cashLabel(money(rate*2)),0,'Jadę na sesję',
       s.shoots48?.[i]?'Zdjęcia gotowe':c.energy<30?'Potrzebujesz 30% energii':'',()=>{
         ;(s.shoots48??={})[i]=true
-        c.energy-=15
+        c.energy-=perk50(c,4)?10:15
         c.ties[4]=cap(c.ties[4]+4)
         c.cash=money(c.cash+rate*2)
         c.shoots48=(c.shoots48||0)+1
@@ -197,7 +223,7 @@ function catalog(c){
   })
   for(const [key,title,items] of collections){
     const cost35=keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
-    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
+    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt.':'')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
       if((id==='bike'?'road':['home','flat'].includes(id)?'estate':'personal')!==key)continue
@@ -206,8 +232,8 @@ function catalog(c){
     }
     const lvl=s.life[key]||0
     if(c.world)items.forEach(([name,price],j)=>{
-      const season=(key==='estate'?[5,6,8,10,12,14,16,18]:[1,1,2,3,5,7,10,14])[j]
-      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów':key==='road'?'Energia po meczu +'+(j+1):key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Regeneracja po meczu +'+(j+1)
+      const season=(seasons50[key]||seasons50.other)[j]
+      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='road'?'Energia po meczu +'+(j+1):key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Regeneracja po meczu +'+(j+1)
       if(key==='personal'&&j===lvl-1&&!s.life.durability){
         item('Maintain',name,'Posiadasz · odnów na 50 spotkań',money(price*.2),'Odnów','',()=>{s.life.durability=50})
         return
@@ -258,11 +284,13 @@ const photos36={'Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
 const slots=['Telefon','Laptop','Słuchawki','Konsola','Aparat','Chronograf','Studio gamingowe','Sala kinowa','Rower','Skuter','Motocykl','Auto miejskie','Limuzyna','Auto sportowe','Jacht','Odrzutowiec',
   ...collections[2][2].map(([name])=>name)]
+// The picture of one thing as the header of a question about it.
+export const scene50=name=>{const slot=slots.indexOf(name);return photos36[name]??'goods '+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'}
 export function picture(id,name){
   if(photos36[name])return art36(photos36[name])
   const slot=slots.indexOf(name),n=Number(id.at(-1))
   if(slot>=0)return 'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
-  if(id.startsWith('buyBoot'))return 'boots shot'+n
+  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):'boots shot'+n
   if(id.startsWith('buyDrink'))return 'drinks shot'+n
   if(id.startsWith('buyShoot'))return art36('sesja')
   if(id.startsWith('buyDeal'))return 'staff shot'+(3+n)
@@ -311,11 +339,12 @@ export function shopSetup(c,config){
   const s=bag(c)
   config.inventory={...config.inventory,drinks:config.trial?0:s.stock||0}
   if(config.trial)return config
-  const factor=Math.min(1,(s.pairs[s.wear]?.left||0)/4)
+  // Studs are for a wet pitch: on a dry one they play like the free pair.
+  const factor=s.wear===studs50&&!config.wet50?0:Math.min(1,(s.pairs[s.wear]?.left||0)/4)
   const {buffs}=boot48(c,s.wear)
   const focus=s.drink===1||s.drink===3
   for(const key of Object.keys(config.attrs)){
-    const delta=(buffs[key]??buffs.all??0)*factor+(key==='composure'&&focus?6:0)
+    const delta=(buffs[key]??buffs.all??0)*factor+(key==='composure'?(focus?6:0)+(config.away50&&perk50(c,0)?3:0):0)
     config.attrs[key]=Math.min(1,config.attrs[key]+delta*.011)
   }
   config.free=Math.min(1,config.free+(buffs.free??buffs.all??0)*factor*.011)
@@ -337,7 +366,9 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     log('Charyzma • trener, drużyna i kibice +2')
   }
   if(s.life.durability){
-    c.morale=cap(c.morale+s.life.personal)
+    c.morale=cap(c.morale+s.life.personal+(perk50(c,7)&&r.score[0]<r.score[1]?2:0))
+    if(perk50(c,3)&&r.goals)c.ties[2]=cap(c.ties[2]+1)
+    if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
   const recovery=(s.arrears35?0:(s.life.road||0)+(s.life.estate||0))+(s.life.spa35?3:0)+(s.drink===4?15:0)+(s.life.bike?2:0)+(s.life.home&&!s.life.flat?6:0)+

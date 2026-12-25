@@ -5,6 +5,7 @@ import {teamData,upcoming} from './world.mjs'
 import {countries} from './season26.mjs'
 import {matchDay31} from './weather.mjs'
 import {character} from './character.mjs'
+import {perk50} from './shop.mjs'
 import {chains40,text40} from './world40.mjs'
 import {chains38,mates38,keys38,room38,names38,farewellRoom38} from './room38.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
@@ -142,7 +143,7 @@ export function round37(c,r,before){
  const slack=style==='Lojalny'?4:0
  const land=teamData[c.world.me][3]
  if(k.land?.name!==land)k.land={name:land,played:c.played}
- for(const [who,limit,label] of [['family',8,'Rodzina'],['friend',10,'Igor']]){
+ for(const [who,limit,label] of [['family',8,'Rodzina'],['friend',perk50(c,6)?14:10,'Igor']]){
   if(n-(k.seen[who]??n)>limit+slack&&k[who]>10){
    k[who]=Math.max(10,k[who]-2)
    if((n-k.seen[who])%4===1)c.log.push(label+' · od '+(n-k.seen[who])+' meczów bez spotkania, więź słabnie')

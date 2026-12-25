@@ -103,7 +103,7 @@ test('v47: the shoot-out of the player decides his tie',()=>{
   const tie=tie47(c,f);assert.deepEqual(tie,{first:[0,0],legs:false})
   c.seed=99;const cfg=setup(c);assert.ok(cfg.tie47);const ties=c.ties.slice()
   settle(c,played(99,{score:[1,1],extra47:true,pens47:{tally:won?[4,3]:[3,4],kick:won}}))
-  assert.equal(c.report.through47,won);assert.ok(c.log.some(l=>l.includes(won?'Rzuty karne 4 : 3':'Rzuty karne 3 : 4')))
+  assert.equal(c.report.through47,won);assert.ok(c.log.some(l=>l.includes(won===f.home?'Rzuty karne 4 : 3':'Rzuty karne 3 : 4')),'the host first')
   assert.ok(c.report.why47.some(x=>x.t==='Karny w serii'));assert.ok(ties.length)
  }
 })

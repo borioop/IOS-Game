@@ -23,6 +23,7 @@ const fs=require('node:fs')
   resume(c)
  }
  assert.ok(decider);delete decider.badgeNotice;decider.energy=90;decider.cash=500;decider.ties=[90,90,60,0,0]
+ ;(await import('./kin37.mjs')).kin37(decider).family=50;decider.ties[2]=60 // four celebrations open, no more
  decider.joy39={pick:'slizg',open:['slizg','choragiewka','taniec','cisza'],used:{slizg:6}}
  const report=JSON.parse(JSON.stringify(decider));report.speech39={i:1,at:report.played};report.seed=5
  settle(report,{seed:5,success:3,goals:1,assists:0,score:[2,1],rating:8.1,energyUsed:20,shots:4,minutes:90,timeline:[],actions:[]});delete report.badgeNotice
@@ -64,7 +65,7 @@ const fs=require('node:fs')
   await p.locator('.speech39').scrollIntoViewIfNeeded();await snap('speech','.speech39')
   await p.$eval('[data-id=kickoff]',b=>b.click())
   const f=await(await p.waitForSelector('#arena')).contentFrame()
-  await f.waitForFunction(()=>window.otCareer?.joy39?.art.startsWith('url('))
+  await f.waitForFunction(()=>window.otCareer?.joy39?.art.startsWith('data:image'))
   const config=await f.evaluate(()=>window.otCareer)
   assert.equal(config.joy39.name,'Taniec z drużyną');assert.equal(config.tifo39.length,2)
   await f.waitForSelector('#feed li');assert.ok((await f.locator('#feed li').first().innerText()).includes(config.stake39.title))

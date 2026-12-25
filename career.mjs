@@ -22,7 +22,10 @@ import {leagues} from './season26.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
-import {cashLabel,shopRound,shopSetup} from './shop.mjs'
+import {cashLabel,shopRound,shopSetup,wet50,meal50} from './shop.mjs'
+import {ground50} from './side50.mjs'
+import {far50,longest50,farGoal50,farPass50} from './records27.mjs'
+import {talk50,ease50} from './bond50.mjs'
 import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
 import {hash31} from './transfers31.mjs'
 import {train35,full35,experience35,fade35} from './growth35.mjs'
@@ -90,7 +93,7 @@ export function skip(c){
   c.missed=(c.missed||0)+1
   privateRound(c)
   delete c.reportStep
-  c.report={skipped:true,score,reason,teams:team(f.me)+' – '+team(f.opponent)}
+  c.report={skipped:true,score,reason,teams:team(f.me)+' – '+team(f.opponent),ground50:ground50(f),away50:!f.home}
   c.log.unshift('Regeneracja · energia '+c.energy+'%')
   c.stage='report'
   return true
@@ -113,7 +116,7 @@ export function activity(c,n,gain=2,reserved=false){
   if(n===5&&c.mealAt===turn)return
   if(n!==5&&!reserved&&!reserveTraining(c,n))return
   if(n!==5&&(!c.sessionResult?.interrupted||c.sessionResult.n!==n||c.trainingKey!==trainingKey(c)))return
-  const cost=n===5?costs.social:0
+  const cost=n===5?meal50(c,k):0
   if(c.energy<cost)return
   if(n===5&&c.ties[k]>=100&&c.morale>=100||n!==5&&full35(c,n))return
   c.energy-=cost
@@ -149,13 +152,15 @@ export function duties(c,national=upcoming(c)?.national){
   const w=c.world
   const captain=national?w.caps>=20&&w.trust>=75:(w?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80
   const peers=c.league?.season===c.season?c.league.players.filter(p=>p.club===c.club&&!p.hero):[]
-  const best=w?w.power[national?w.nation:w.me]:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
+  // The coach's own man gets the ball a little earlier than the numbers say.
+  const ease=!national&&w&&c.ties[0]>=85?ease50:0
+  const best=w?w.power[national?w.nation:w.me]-ease:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
   return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[2]>=best}
 }
 // Finals are played on neutral ground, everything else at the host's home.
 const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']
 export function place31(c,game){
-  const neutral=game.t.kind==='national'&&game.t.phase===3
+  const neutral=ground50(game)==='neutral'
   const country=neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
   return placeOf31(country,matchDay31(c.season,game.date))
 }
@@ -166,12 +171,19 @@ export function tie47(c,game){
   const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
   return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before}
 }
+// The ground and its weather, with what an agreement off the pitch has changed.
+export function placeOn50(c,game){
+  const m=mods49(c)
+  return {...place31(c,game),...(m.rain?{rain49:true}:m.heat?{heat49:true}:{})}
+}
+// Is the grass wet in any part of the match?
+export const wetDay50=(c,place)=>[1,40,80].some(min=>wet50(climate(c.seed??c.previewSeed,min,place).sky))
 export function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
-  const game=upcoming(c)
-  const config=shopSetup(c,{academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const game=upcoming(c),place=game&&placeOn50(c,game)
+  const config=shopSetup(c,{away50:!!game&&!game.home&&!trial,wet50:!!c.wet50||!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:.54+c.form*.012+c.morale*.002,
@@ -185,7 +197,8 @@ export function setup(c){
     const distance=hex=>Math.hypot(...rgb(hex).map((v,i)=>v-rgb(home.color)[i]))
     const swap=distance(away.color)<96&&distance(away.accent)>distance(away.color)
     config.atHome=!!game.home
-    config.place=place31(c,game)
+    config.neutral50=ground50(game)==='neutral'
+    config.place=place
     config.capacity=(game.home?home:away).capacity
     // One tie left in the bracket: this match decides the trophy.
     config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1
@@ -242,7 +255,6 @@ export function setup(c){
     config.skill=Math.max(.31,config.skill+m.skill)
     config.limit=Math.max(2,config.limit+m.limit)
     if(m.hurt!==1)config.hurt49=m.hurt
-    if(m.rain||m.heat)config.place={...config.place,...(m.rain?{rain49:true}:{heat49:true})}
     if(m.full)config.attendance=config.capacity||config.attendance
     if(m.empty){config.empty49=true;config.attendance=0;delete config.tifo39}
   }
@@ -285,9 +297,11 @@ export function settle(c,r){
   c.goals+=r.goals
   c.assists+=r.assists
   c.history??=[]
-  c.history.push({...(game?{team:team(game.me),against:team(game.opponent),competition:game.t.name,kind:game.t.kind}:{}),season:c.season,week:c.week+1,club:c.club,opponent:rival(c),seed:r.seed,
+  const old=far50(c),goal50=longest50(r.actions,farGoal50),pass50=longest50(r.actions,farPass50)
+  r.far50={goal:goal50?.distance,pass:pass50?.distance,topGoal:goal50?.distance>(old.goal?.distance||0),topPass:pass50?.distance>(old.pass?.distance||0)}
+  c.history.push({...(game?{team:team(game.me),against:team(game.opponent),competition:game.t.name,kind:game.t.kind,ground50:ground50(game),away50:!game.home}:{}),season:c.season,week:c.week+1,club:c.club,opponent:rival(c),seed:r.seed,
     score:r.score,rating:r.rating,goals:r.goals,assists:r.assists,minutes:r.minutes,
-    best:(r.actions||[]).filter(a=>a.goal).sort((a,b)=>b.distance-a.distance)[0]})
+    best:goal50,...(pass50?{pass50:{distance:pass50.distance,minute:pass50.minute}}:{})})
   if(game)rememberGame(c,r,game.national,captainBonus)
   c.played++
   c.highStar=starRating(c)
@@ -398,6 +412,7 @@ export function settle(c,r){
     if(!game.national)for(const [text,n] of tens48(c,r)){c.cash=Math.round((c.cash+n)*100)/100;tens+=n;benefits.push([text,n])}
     const balance=c.cash
     note('Powrót po urazie i obietnice')
+    if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
     complete(c,r);note('Nagrody i tytuły')
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
@@ -418,6 +433,8 @@ export function settle(c,r){
     r.summary={before,deposit,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
       after:{cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world.trust},
       team:team(game.me),opponent:team(game.opponent),competition:game.t.name,national:game.national}
+    r.ground50=ground50(game)
+    r.away50=!game.home
     c.stage='report'
     if(r.unit20){
       r.unit20.after=chemistry(c,game.national).score

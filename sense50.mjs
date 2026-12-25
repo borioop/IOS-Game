@@ -1,0 +1,45 @@
+// v50: what every number does right now. The figures come from the same rules
+// the match, the shop and the calendar use.
+import {setup,duties,recovery,trustNeeded31} from './career.mjs'
+import {zone50,zones50} from './bond50.mjs'
+import {starRating,reputation,division} from './world.mjs'
+import {leagues} from './season26.mjs'
+import {potential35} from './growth35.mjs'
+import {chemistry} from './character.mjs'
+import {seen50} from './choice47.mjs'
+const dec=(n,d=1)=>n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})
+const signed=(n,d=1)=>(n<0?'−':'+')+dec(Math.abs(n),d)
+export function sense50(c){
+ const w=c.world,a=c.ability,need=trustNeeded31(c),zone=zones50[zone50(c.ties[0],need)]
+ const ovr=a.reduce((x,y)=>x+y,0)/a.length,mates=seen50(a[3]/100),club=duties(c,false)
+ const tired=Math.max(0,100-Math.min(100,c.energy+recovery(c)))
+ const next=w&&c.seed==null&&c.stage==='hub'?setup(c):null
+ return [
+  ['Relacje',[
+   ['Trener',c.ties[0],zone.name+'. '+zone.rule],
+   ['Drużyna',c.ties[1],'Daje '+dec(c.ties[1]*.03)+' z 3 akcji w meczu. Zgranie zmienia celność partnerów o '+signed(w?chemistry(c,false).support*8:0)+' pkt'],
+   ['Kibice',c.ties[2],'Dokładają '+Math.round(c.ties[2]*.14)+' z 14 pkt reputacji i przyciągają lepszych sponsorów'],
+   ...(c.life?.since?[['Partnerka',c.ties[3]||0,(c.ties[3]||0)>=70?'Po urazie wracasz z morale wyższym o 4 dodatkowe punkty':(c.ties[3]||0)<30?'Związek wisi na włosku. Znajdź dla niej czas':'Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem']]:[]),
+   ['Sponsorzy',c.ties[4]||0,(c.ties[4]||0)<33?'Poniżej 33 pkt marka zrywa umowę':'Im wyżej, tym większa wypłata sponsora po meczu']
+  ]],
+  ['Dyspozycja',[
+   ['Energia',c.energy+'%',tired?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(tired*.45)+'%':'Zaczniesz mecz w pełni sił'],
+   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt. Liczy się pięć ostatnich ocen'],
+   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt'],
+   ...(next?[['Najbliższy mecz',next.limit,'Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie']]:[])
+  ]],
+  ['Umiejętności',[
+   ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
+   ['Siła',a[1],'Najmocniejszy strzał to '+Math.round(100*(.35+.65*(.38+a[1]*.006)))+'% skali'],
+   ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*(.3+.7*(.38+a[2]*.006)))+'%. Rzuty karne od '+club.best+' pkt'],
+   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Zasięg podania '+Math.round(100*(.65+.35*a[3]/100))+'%'],
+   ['Wolne',a[4],club.free?'Trener daje ci piłkę przy rzutach wolnych':'Trener odda ci rzuty wolne od '+club.best+' pkt']
+  ]],
+  ['Kariera',[
+   ['OVR',Math.round(ovr),'Dokłada '+dec(ovr*.049)+' akcji w meczu i ustala twoją rolę w nowym klubie'],
+   ['Potencjał',potential35(c),'Do tego poziomu dojdziesz treningiem i grą'],
+   ...(w?[['Gwiazda','★ '+starRating(c),'Podnosi pensję i reputację. Od ★ 8 rywale pilnują cię mocniej'],
+    ['Reputacja',reputation(c),'Decyduje, które kluby się zgłoszą'+(leagues[division(w)]?.[2]<3?'. Od 45 pkt otwiera kadrę':'')]]:[])
+  ]]
+ ]
+}

@@ -146,6 +146,14 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 - Mecz zapisuje w akcjach stan po golu (`to`), słupek (`post`), ostry kąt (`sharp`), gol po dryblingu lub odbiorze (`solo`) i asystę (`assist`).
 - Przegląd: `node release49-smoke.cjs [folder]`.
 
+## Wersja 50 · Ostatnie braki ze specyfikacji i uwagi z gry
+
+- `side50.mjs`: gospodarz po lewej, gość po prawej. Wynik w danych to zawsze `[nasz, rywala]`, obraca się tylko widok (`turn50`, `ground50`, `where50`).
+- Cieszynka w `main.mjs`: `joyDue39`, `showJoy39`, `joyEnd`. Gdy widać baner, `frame()` nie rysuje boiska, a relacja rusza dopiero po nim.
+- `records27.mjs`: `far50` zwraca najdalszy gol (`best`) i najdalsze podanie (`pass50`) z historii meczów, dla kariery albo sezonu.
+- `bond50.mjs`: rozmowa trenera przed zmianą składu i podania w kole. `gear50.mjs`: pytania o 35 rzeczy. `sense50.mjs`: „Co to zmienia?”. `keeper.mjs`: ostry kąt (`tight50`, `cover50`, `block50`).
+- Przegląd: `node release50-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

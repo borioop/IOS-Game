@@ -14,6 +14,40 @@ export function hands41(skill=.76){
   const d=skill-.76
   return {react:.188-(d<0?1.15:.36)*d,speed:5.28+(d<0?8:5.4)*d,pull:17.84+(d<0?26:20)*d,dive:.26+(d<0?.85:.16)*d}
 }
+// v50: from a tight angle the goal is a narrow strip of light. The keeper stands
+// on the line that halves it, close to the near post, and fills most of it.
+export function light50(b){
+  const y=Math.max(.05,b.y),near=[3.66*Math.sign(b.x||1)-b.x,-y],far=[-3.66*Math.sign(b.x||1)-b.x,-y]
+  const a=Math.hypot(...near),c=Math.hypot(...far),half=[near[0]/a+far[0]/c,near[1]/a+far[1]/c],n=Math.hypot(...half)
+  return {angle:Math.acos(clamp((near[0]*far[0]+near[1]*far[1])/(a*c))),x:half[0]/n,y:half[1]/n}
+}
+export const tight50=b=>Math.abs(b.x)>=4.6&&Math.abs(b.x)>b.y*.8&&b.y<14&&light50(b).angle<.36
+export function cover50(g,b,skill=g.skill??.76){
+  if(!tight50(b))return false
+  const {angle,x,y}=light50(b),wide=1.02+.3*(1-clamp(skill))
+  // As far from the ball as his body still fills the light, never past the near post
+  // into the goal, and not further out than a keeper dares.
+  const post=(Math.sign(b.x)*3.1-b.x)/x,out=(2.9-b.y)/y
+  const way=Math.max(Math.min(3.4,post),Math.min(post,Math.max(out,wide/Math.tan(angle/2))))
+  // A little of where he was stays: no two keepers stand on the same blade of grass.
+  g.x=(b.x+x*way)*.9+g.x*.1
+  g.y=Math.max(.42,(b.y+y*way)*.9+g.y*.1)
+  return true
+}
+// Against such a shot he faces the ball, not the pitch: his body and arms are measured
+// across the way of the shot. Returns how far the ball passes from him and when.
+export function facing50(g,b,from){
+  const dx=from.x-g.x,dy=from.y-g.y,n=Math.hypot(dx,dy)||1,u=[dx/n,dy/n]
+  const depth=(b.x-g.x)*u[0]+(b.y-g.y)*u[1],across=(b.x-g.x)*u[1]-(b.y-g.y)*u[0]
+  const speed=-(b.vx*u[0]+b.vy*u[1]),eta=speed>.5?depth/speed:Infinity
+  return {depth,across,eta,at:across+(b.vx*u[1]-b.vy*u[0])*(Number.isFinite(eta)?eta:0),nx:u[1],ny:-u[0]}
+}
+export function block50(g,b,from){
+  const f=facing50(g,b,from)
+  // Going down, he closes the gap under his arms with a leg and a hand.
+  const z=Math.abs(g.dive||0)>.35?Math.max(.42,b.z):b.z
+  return Math.abs(f.depth)<=.39&&touches(g,{x:g.x+f.across,y:g.y,z})
+}
 // A firm shot into the arms: the weakest drop three in ten, the best one in twenty-five.
 export function spills41(level,b,speed){
   const n=Math.abs(b.x*91.7+b.vx*37.3+b.vy*11.9)

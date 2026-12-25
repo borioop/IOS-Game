@@ -8,6 +8,7 @@ import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
+import {noticed50,keen50} from './choice47.mjs'
 import {createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
@@ -250,21 +251,25 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }
   // The captain reads the rival line: everything beyond it is offside.
   function offside31(){
-    if(!state.captain31)return
+    if(!state.captain31&&!(state.vision50>=keen50))return
     const flying=state.phase==='flight'&&state.kickLine31!=null&&state.elapsed<.9
     const line=state.phase==='aim'?offsideLine31(state):flying?state.kickLine31:null
     if(line==null)return
     c.save()
     c.globalAlpha=flying?1-state.elapsed/.9:1
-    pitch([[-34,0],[34,0],[34,line],[-34,line]],'#ff623817')
-    const width=clamp(zoom*.13,2,4)
-    pitch([[-34,line],[34,line]],'#04122acc',width+2.4)
-    pitch([[-34,line],[34,line]],'#ffd84a',width)
-    const beyond=state.phase==='aim'?state.mates.filter(p=>p.y<line-.01):[]
+    if(state.captain31){
+      pitch([[-34,0],[34,0],[34,line],[-34,line]],'#ff623817')
+      const width=clamp(zoom*.13,2,4)
+      pitch([[-34,line],[34,line]],'#04122acc',width+2.4)
+      pitch([[-34,line],[34,line]],'#ffd84a',width)
+    }
+    // A player with good Vision spots an offside partner without the line.
+    const beyond=state.phase==='aim'?state.mates.filter(p=>p.y<line-.01&&(state.captain31||noticed50(state,p))):[]
     for(const p of beyond){
       const [x,y]=project(p.x,p.y),r=scaleAt(p.y)*1.15
       oval(x,y,r,r*.47,'#ff4d3d',2.4)
     }
+    if(!state.captain31)return c.restore()
     // The label takes the edge of the screen with fewer players on it.
     const y=project(0,line)[1]
     const busy=[0,0]
@@ -292,7 +297,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(x,y)
     c.scale(s,s)
-    if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)){
+    if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)&&noticed50(state,p)){
       oval(0,0,.76,.35,'#081530bb',.19)
       oval(0,0,.76,.35,'#cbff64',.10)
     }

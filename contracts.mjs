@@ -1,4 +1,5 @@
 import {activeStyle30} from './character.mjs'
+import {perk50} from './shop.mjs'
 import {starRating,team,recordFee} from './world.mjs'
 
 export const terms={salary:'Pensja',bonus:'Gol',assist:'Asysta',win:'Wygrana',clean:'Czyste konto',years:'Dodatkowy sezon',fee:'Za podpis',streak:'Trzy wygrane z rzędu',release:'Swoboda transferu'}
@@ -35,7 +36,7 @@ export function negotiate(c,action,key,index){
     if(style?.argument)cards.push([style.name+' · osobowość',style.argument])
     if(c.kin37?.done.studia)cards.push(['Dyplom uczelni',3])
     if(agent)cards.push(['Agent · analiza rynku',3])
-    w.talk={cards,agent,patience:3,room:2+Math.floor(w.power[w.me]/35),changes:{},message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
+    w.talk={cards,agent,patience:perk50(c,2)?4:3,full:perk50(c,2)?4:3,room:2+Math.floor(w.power[w.me]/35),changes:{},message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
     delete w.notice
     return
   }

@@ -12,6 +12,7 @@ import {medalsStage39} from './stage39.mjs'
 import {medalsWorld40} from './world40.mjs'
 import {medals43} from './dare43.mjs'
 import {first49,panel49,choose49,pick49} from './events49.mjs'
+import {first50,panel50,choose50,pick50} from './gear50.mjs'
 import {medals49,meta49,prize49} from './medals49.mjs'
 import {openLate49} from './world.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
@@ -106,6 +107,7 @@ function options(c,i,apply=false){
   return text+' · '+(shown.join(', ')||'Bez dodatkowych kosztów')
 }
 export function storyPanel(c){
+  if(c.story>=first50)return panel50(c)
   if(c.story>=first49)return panel49(c)
   const story=stories.find(s=>s[0]===c.story)
   if(!story)return ''
@@ -122,7 +124,7 @@ function blocked(c,story,i){
 }
 export function chooseStory(c,index){
   if(c.story>=first49){
-    if(!choose49(c,index))return false
+    if(!(c.story>=first50?choose50:choose49)(c,index))return false
     delete c.story
     openLate49(c)
     collect(c)
@@ -347,6 +349,8 @@ export function storyRound(c,r){
   }
   const chapter=nextChapter(c,r)
   if(chapter){c.story=chapter;return}
+  const item=pick50(c,r)
+  if(item){c.story=item;return}
   const event=pick49(c,r,false)
   if(event){c.story=event;return}
   if(c.world&&c.played%3===0&&!r.injury)return

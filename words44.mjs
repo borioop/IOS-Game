@@ -1278,7 +1278,6 @@ Klub odmówi|The club will refuse
 Zmień warunek|Change the condition
 Co chcesz poprawić?|What do you want to improve?
 wybierz warunek|choose a condition
-Wybierz zmianę, potem argument. Za zaakceptowaną zmianę wydasz punkty budżetu. Trzecia odmowa kończy rozmowy bez aneksu i kosztuje 5 pkt zaufania trenera.|Choose a change, then an argument. An accepted change uses up budget points. The third refusal ends the talks without an amendment and costs 5 pts of the coach's trust.
 Brak budżetu|No budget
 Masz argument|You have an argument
 Brak mocnego argumentu|No strong argument
@@ -1544,7 +1543,6 @@ Stałe fragmenty w klubie|Set pieces at the club
 Ty wykonujesz|Taken by you
 twój wynik|your score
 próg|threshold
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.|The team's strength sets the threshold. Match it or become the captain. Free kicks are practised in training, while penalties and volleys build technique.
 Bez kosztów|At no cost
 Widzieliście się niedawno|You met recently
 Ostatnio|Last time
@@ -2166,6 +2164,8 @@ Niska|Low
 Wysoka|High
 ma już|already has
 goli. Dziś gra przeciwko nam.|goals. Today he plays against us.
+gole. Dziś gra przeciwko nam.|goals. Today he plays against us.
+ma już jednego gola. Dziś gra przeciwko nam.|already has one goal. Today he plays against us.
 Nowy mecz|New match
 Strzał|Shot
 Podanie|Pass
@@ -4949,4 +4949,205 @@ Poproś urząd o raty|Ask the tax office for instalments
 Co teraz?|What now?
 Czy dobrze chodzi?|Does it keep good time?
 Nagroda za każdy medal|Prize for each medal
+Klub szuka ci wypożyczenia albo nowej drużyny|The club is looking for a loan or a new team for you
+„Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej golem.”|“We are looking for a club where you will play. You can still change my mind. Preferably with a goal.”
+„Nie ma cię w moich planach. Plany czasem się zmieniają, gdy ktoś mocno pobiega.”|“You are not in my plans. Plans do change sometimes, when somebody runs hard.”
+Wchodzisz w trakcie meczu|You come on during the match
+„W sobotę zaczniesz na ławce. Jest wygodna, więc się nie przyzwyczajaj.”|“On Saturday you start on the bench. It is comfortable, so do not get used to it.”
+„Dziś zaczyna ktoś inny. Patrz uważnie, bo wejdziesz w najgorszym momencie. Dla nich.”|“Somebody else starts today. Watch closely, because you will come on at the worst moment. For them.”
+„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”|“I am taking you off the list. The bench is a place in the team too, you just have to get up from it.”
+„Zostajesz. Zacznij od ławki, a potem mnie do niej zniechęć.”|“You are staying. Start on the bench, then talk me out of it.”
+Grasz od początku, ale zapas zaufania jest mały|You start, but there is little trust to spare
+„Grasz dalej, tylko mam w zeszycie drugie nazwisko. Na razie ołówkiem.”|“You still play, but there is a second name in my notebook. In pencil, for now.”
+„Jeszcze jeden taki miesiąc i usiądziemy razem na ławce. Ja tam pracuję.”|“One more month like this and we will sit on the bench together. I work there.”
+„Od dziś wychodzisz w pierwszym składzie. Koszulkę wyprasowałem osobiście.”|“From today you are in the starting eleven. I ironed the shirt myself.”
+„Masz miejsce. Teraz spraw, żebym nie musiał o nim myśleć.”|“The place is yours. Now make sure I never have to think about it.”
+Pewne miejsce|A sure place
+Jeden słabszy mecz niczego nie zmienia|One weaker match changes nothing
+„Spokojnie, grasz. O rzutach wolnych znowu decyduje trening, nie sympatia.”|“Easy, you play. Free kicks are decided by training again, not by sympathy.”
+„Nadal na ciebie liczę. Po prostu przestałem o tym mówić na głos.”|“I still count on you. I have just stopped saying it out loud.”
+„Twoje nazwisko wpisuję jako drugie. Pierwszy zawsze jest bramkarz.”|“Your name is the second one I write down. The keeper always comes first.”
+„Skład układam od ciebie. Nie mów reszcie, bo też chcą być pierwsi.”|“I build the team starting from you. Do not tell the others, they want to be first too.”
+Zawodnik trenera|The coach's man
+Próg rzutów wolnych i karnych niższy o 10 pkt|The bar for free kicks and penalties is 10 pts lower
+„Przy wolnych już nie pytam, kto strzela. Pytam tylko, w który róg.”|“At free kicks I no longer ask who takes them. I only ask which corner.”
+„Prezes chciał wiedzieć, kogo nigdy bym nie sprzedał. Odpowiedź zajęła mi sekundę.”|“The chairman wanted to know who I would never sell. The answer took me a second.”
+Trener liczy podania i udaje, że nie jest pod wrażeniem|The coach counts the passes and pretends not to be impressed
+Kto się pomyli, ten zbiera piłki po treningu|Whoever slips up collects the balls after training
+Otwarty trening. Dzieci podpowiadają głośniej niż asystent|An open session. The children give louder tips than the assistant
+Goście sponsora stoją przy linii i filmują każde podanie|The sponsor's guests stand by the line and film every pass
+Dostępne między meczami|Available between matches
+Następne po meczu|The next one after the match
+Potrzebujesz|You need
+Potrzebujesz umowy ze sponsorem|You need a sponsorship deal
+Podania w kole|Passing circle
+Kapitan zakłada grupę drużyny. Do tej pory ustalenia docierały do ciebie jako ostatnie, razem z gazetą.|The captain is starting a team chat. Until now news reached you last, together with the paper.
+Dołącz do grupy|Join the chat
+Trener przygotowania fizycznego zaprasza na przejażdżkę. Trzydzieści kilometrów, podobno po płaskim.|The fitness coach invites you for a ride. Thirty kilometres, allegedly flat.
+Jedź ze sztabem|Ride with the staff
+Kolega z rezerw spóźnił się na ostatni autobus. Pyta o nocleg na twojej podłodze.|A teammate from the reserves missed the last bus. He asks to sleep on your floor.
+Przenocuj go|Let him stay
+Drużyna szuka miejsca na wspólne oglądanie hitu kolejki. Wszyscy patrzą na ciebie.|The team needs a place to watch the match of the week. Everybody looks at you.
+Zaproś ich do siebie|Invite them over
+Sponsor pyta, czy może pokazać gościom twoje obrazy. Obiecuje nie poprawiać ram.|A sponsor asks to show your paintings to guests. He promises not to straighten the frames.
+Urządź wieczór dla gości|Host an evening for the guests
+Didżej szatni złapał grypę. Ktoś musi wybrać muzykę przed rozgrzewką.|The dressing room DJ has the flu. Somebody has to pick the music before the warm-up.
+Podłącz się i graj|Plug in and play
+Szatnia urządza turniej na konsoli. Gospodarzem zostaje ten, kto ją ma.|The dressing room is holding a console tournament. The host is whoever owns one.
+Zrób turniej u siebie|Hold it at your place
+Analityk przysłał dwadzieścia minut nagrań rywala. Na telefonie widać tylko trawę.|The analyst sent twenty minutes of footage of the rival. On a phone you can only see grass.
+Obejrzyj wszystko|Watch it all
+Drużyna chce nagrać piosenkę dla szpitala dziecięcego. Śpiewać nie umie nikt.|The team wants to record a song for the children's hospital. Nobody can sing.
+Nagrajcie ją u ciebie|Record it at your place
+Klubowy fotograf zachorował, a kibice czekają na zdjęcia zza kulis.|The club photographer is ill and the fans are waiting for pictures from behind the scenes.
+Zrób zdjęcia w szatni|Take pictures in the dressing room
+Sponsor zaprasza na kolację. W zaproszeniu dwa razy podkreślił słowo „punktualnie”.|A sponsor invites you to dinner. In the invitation the word “punctually” is underlined twice.
+Przyjdź co do minuty|Arrive to the minute
+Igor zapisał was na charytatywny turniej gier. Transmisja rusza za godzinę.|Igor signed you both up for a charity gaming tournament. The stream starts in an hour.
+Usiądź obok Igora|Sit down next to Igor
+Trener chce pokazać drużynie film o wielkim finale. Klubowy rzutnik właśnie zaczął dymić.|The coach wants to show the team a film about a great final. The club projector has just started to smoke.
+Otwórz salę dla drużyny|Open your cinema to the team
+Kolega z ataku utknął na stacji. Trening za dwadzieścia minut, a jego torba jest większa od niego.|A fellow forward is stuck at the station. Training is in twenty minutes and his bag is bigger than he is.
+Podwieź go|Give him a lift
+Miasto prosi cię o udział w paradzie krwiodawców. Kask obowiązkowy, uśmiech mile widziany.|The city asks you to join the blood donors' parade. A helmet is a must, a smile is welcome.
+Pojedź w paradzie|Ride in the parade
+Trzech juniorów potrzebuje podwózki na sparing. Jeden ma chorobę lokomocyjną.|Three youth players need a lift to a friendly. One of them gets car sick.
+Zawieź juniorów|Drive the youngsters
+Kapitan bierze ślub i szuka auta. Twoje jako jedyne pasuje do kwiatów.|The captain is getting married and needs a car. Yours is the only one that matches the flowers.
+Zawieź parę młodą|Drive the newlyweds
+Klub wita gości z ligi. Prosi o limuzynę, bo w autokarze pachnie maścią na stłuczenia.|The club is welcoming guests from the league. It asks for your limousine, because the coach smells of bruise ointment.
+Pożycz limuzynę|Lend the limousine
+Muzeum miasta chce wystawić twoje auta przez weekend. Bilety pójdą na szkółkę.|The city museum wants to show your cars for a weekend. The tickets will pay for a football school.
+Otwórz wystawę|Open the exhibition
+Sponsor chce omówić nową kampanię na wodzie. Prosi, żeby morze było spokojne.|A sponsor wants to discuss a new campaign on the water. He asks for a calm sea.
+Zabierz go w rejs|Take him on a cruise
+Mgła uziemiła samolot drużyny. Do odprawy zostało czternaście godzin.|Fog has grounded the team's plane. The team talk is in fourteen hours.
+Zabierz drużynę|Fly the team
+Zuza szuka miejsca na wakacje z trzema koleżankami. Twój bungalow stoi pusty.|Zuza needs a place for a holiday with three friends. Your bungalow stands empty.
+Daj jej klucze|Give her the keys
+Drużyna planuje grilla. Potrzebny jest ogród i ktoś, kto umie rozpalić węgiel.|The team is planning a barbecue. It needs a garden and somebody who can light charcoal.
+Rozpal grilla|Light the barbecue
+Rodzice mają rocznicę ślubu. Od lat opowiadają o tygodniu nad morzem.|Your parents have a wedding anniversary. For years they have talked about a week by the sea.
+Zaproś ich do willi|Invite them to the villa
+Hotel odwołał salę dzień przed galą dla kibiców. Klub ma dwieście krzeseł i ani jednej ściany.|The hotel cancelled the hall a day before the fans' gala. The club has two hundred chairs and not a single wall.
+Otwórz rezydencję|Open the residence
+Autokar rywali zepsuł się pod miastem. Dwudziestu pięciu piłkarzy potrzebuje łóżek.|The rivals' coach broke down outside the city. Twenty-five footballers need beds.
+Daj im pokoje|Give them rooms
+Trener szuka miejsca na spokojny obóz. Bez zasięgu, bez kamer i bez kebaba.|The coach needs a quiet place for a training camp. No signal, no cameras and no kebab.
+Zorganizuj obóz|Host the camp
+Telewizja prosi o wywiad z widokiem na całe miasto. Ekipa ma trzy kamery i jedną drabinę.|Television asks for an interview with a view of the whole city. The crew has three cameras and one ladder.
+Zaproś ekipę|Invite the crew
+Szkoła pyta o lekcję historii na zamku. Dzieci chcą zobaczyć smoka albo chociaż piłkarza.|A school asks for a history lesson at the castle. The children want to see a dragon or at least a footballer.
+Przyjmij klasę|Welcome the class
+Osiedlowy turniej prosi cię o pierwsze kopnięcie. Strój ma być swojski.|A neighbourhood tournament asks you to kick it off. The dress code is homely.
+Przyjdź w dresie|Come in the tracksuit
+Dawna szkoła zaprasza na spotkanie. Dyrektor prosi, żeby nie przychodzić w korkach.|Your old school invites you to a meeting. The head asks you not to come in football boots.
+Odwiedź szkołę|Visit the school
+Klub kręci film świąteczny. Śnieg jest sztuczny, ale płaszcz ma być prawdziwy.|The club is shooting a Christmas film. The snow is fake, but the coat has to be real.
+Zagraj w filmie|Act in the film
+Kapitan prosi o zastępstwo na kolacji z władzami miasta. Przemówienie ma być krótkie.|The captain asks you to replace him at dinner with the city council. The speech should be short.
+Załóż garnitur i idź|Put on the suit and go
+Bal charytatywny szuka prowadzącego. Strój wieczorowy, dowcipy własne.|A charity ball needs a host. Evening dress, bring your own jokes.
+Poprowadź bal|Host the ball
+Dom mody zaprasza cię na wybieg. Zapewnia, że jest prosty i nie ma na nim spalonych.|A fashion house invites you to the catwalk. It promises that it is straight and has no offsides.
+Przejdź się po wybiegu|Walk the catwalk
+Wymów się|Make an excuse
+Napraw i pomóż|Repair it and help
+Kup nowy zestaw na 100 meczów|Buy a new set for 100 matches
+Kup i pomóż|Buy it and help
+Pożycz od kolegi|Borrow it from a teammate
+Do naprawy|Needs repair
+W dobrym stanie|In good condition
+Jeszcze tego nie masz|You do not have it yet
+Daje|Gives
+z 3 akcji w meczu. Zgranie zmienia celność partnerów o|of 3 actions a match. Chemistry changes the accuracy of your partners by
+Dokładają|They add
+z 14 pkt reputacji i przyciągają lepszych sponsorów|of 14 pts of reputation and attract better sponsors
+Po urazie wracasz z morale wyższym o 4 dodatkowe punkty|After an injury you return with 4 extra points of morale
+Związek wisi na włosku. Znajdź dla niej czas|The relationship hangs by a thread. Find time for her
+Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem|From 70 pts it helps you return from injury, below 30 pts a break-up is near
+Poniżej 33 pkt marka zrywa umowę|Below 33 pts the brand ends the deal
+Im wyżej, tym większa wypłata sponsora po meczu|The higher it is, the more the sponsor pays after a match
+Dyspozycja|Condition
+Zaczniesz mecz ze zmęczeniem|You start the match with fatigue of
+Biegasz wolniej o|You run slower by
+Zaczniesz mecz w pełni sił|You start the match at full strength
+Celność zagrań|Accuracy of play
+pkt. Liczy się pięć ostatnich ocen|pts. The last five ratings count
+z 20 pkt|of 20 pts
+Najbliższy mecz|Next match
+Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|That is how many actions you get. The team, OVR and work rate decide
+Biegasz do|You run up to
+m/s. Pomaga w dryblingu i dobiegu|m/s. It helps in dribbling and in reaching the ball
+Najmocniejszy strzał to|Your hardest shot reaches
+skali|of the scale
+Podkręcasz piłkę na|You bend the ball at
+Rzuty karne od|Penalties from
+Widzisz wszystkich partnerów|You see all your partners
+Widzisz jednego partnera|You see one partner
+Widzisz partnerów|Partners you see
+Zasięg podania|Pass range
+Trener daje ci piłkę przy rzutach wolnych|The coach gives you the ball at free kicks
+Trener odda ci rzuty wolne od|The coach will give you free kicks from
+Dokłada|Adds
+akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
+Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
+Gwiazda|Star
+Podnosi pensję i reputację. Od ★ 8 rywale pilnują cię mocniej|Raises your wage and reputation. From ★ 8 rivals mark you more tightly
+Decyduje, które kluby się zgłoszą|Decides which clubs come for you
+Od 45 pkt otwiera kadrę|From 45 pts it opens the national team
+Dziś murawa jest mokra, więc wkręty działają.|The pitch is wet today, so the studs work.
+Dziś murawa jest sucha, więc wkręty nic nie dają.|The pitch is dry today, so the studs do nothing.
+Miejsce wśród najlepszych|A place among the best
+Premia na koniec sezonu|A bonus at the end of the season
+Za co jest ta premia?|What is this bonus for?
+Liczą się dwie klasyfikacje twojej ligi: strzelców i asystentów. Każde miejsce na podium płaci osobno, więc król strzelców i najlepszy asystent w jednej osobie dostaje obie premie.|Two tables of your league count: goals and assists. Every place on the podium pays separately, so one man who tops both gets both bonuses.
+Klasyfikacja strzelców i asystentów|Goals and assists tables
+Pamięć i refleks|Memory and reflexes
+pół minuty|half a minute
+Ostatni wynik|Last result
+Zapamiętaj kolejność podań i ją powtórz. Raz na mecz|Remember the order of the passes and repeat it. Once a match
+energii. Wybierz, dla kogo grasz.|energy. Choose who you play for.
+Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.|The ball got away in the first round. The coach pretends he was looking at his phone.
+Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.|One round done. Your teammates ask for a rematch without witnesses.
+Dwie serie. Zaczyna to przypominać futbol.|Two rounds. It is starting to look like football.
+Trzy serie. Ktoś z trybun zagwizdał z podziwu.|Three rounds. Somebody in the stands whistled in admiration.
+Cztery serie. Kapitan pyta, czy masz oczy z tyłu głowy.|Four rounds. The captain asks if you have eyes in the back of your head.
+Komplet! Piłkę niesiesz do domu, a reszta zbiera pachołki.|A clean sweep! You take the ball home and the rest collect the cones.
+Seria|Round
+Patrz|Watch
+Twoja kolej|Your turn
+Podania do zapamiętania|Passes to remember
+Co to zmienia?|What does it change?
+Twoje liczby i ich działanie|Your numbers and what they do
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. You practise free kicks in training, while penalties and volleys improve technique.
+Rozmowa z trenerem|A talk with the coach
+Wkręty|Long studs
+W deszczu i na śniegu technika +8, szybkość|In rain and on snow technique +8, speed
+na suchym bez premii|no bonus on a dry pitch
+Opanowanie +3 na wyjeździe|Composure +3 away from home
+Zajęcia z drużyną za 8% energii|Team activities cost 8% energy
+Klub zniesie jedną odmowę więcej w negocjacjach|The club accepts one more refusal in negotiations
+Kibice +1 po twoim golu|Fans +1 after your goal
+Sesja sponsora za 10% energii|A sponsor's shoot costs 10% energy
+Sponsorzy +1 po wygranej|Sponsors +1 after a win
+Więź z Igorem słabnie dopiero po 14 meczach|The bond with Igor fades only after 14 matches
+Morale +2 po porażce|Morale +2 after a defeat
+sponsorzy +4, dwie wypłaty z góry|sponsors +4, two payments in advance
+Każda rzecz dokłada własny drobny efekt.|Each thing adds a small effect of its own.
+Wybierz zmianę, potem argument. Za zaakceptowaną zmianę wydasz punkty budżetu. Gdy skończą się odmowy, rozmowy upadają bez aneksu i kosztują 5 pkt zaufania trenera.|Choose a change, then an argument. An accepted change spends budget points. When the refusals run out, the talks end without an annex and cost 5 pts of the coach's trust.
+Gospodarze|Hosts
+Goście|Visitors
+Neutralny teren|Neutral ground
+Boisko|Ground
+Karny wykorzystany|Penalty scored
+Rekordy kariery|Career records
+Najlepsze sezony|Best seasons
+Najdalsze podanie|Longest pass
+Najdalsze podanie w metrach|Longest pass in metres
+rekord kariery|career record
+W tym sezonie|This season
+W tym sezonie jeszcze nie|Not yet this season
+Czeka na pierwszy wpis|Waiting for the first entry
+W deszczu i na śniegu|In rain and snow
 `
