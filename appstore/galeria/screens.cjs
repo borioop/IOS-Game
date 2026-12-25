@@ -1,7 +1,9 @@
 // Real screens of the career for the App Store gallery, in two languages:
 // node appstore/galeria/screens.cjs <folder> [pl|en] [name regexp]
+// PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
+const pad=!!process.env.PAD,[W,H]=pad?[1032,1376]:[440,956]
 const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path')
-const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||3)
+const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')
 ;(async()=>{
  const {star,young,spell}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team,upcoming}=await import('../../world.mjs')
@@ -9,7 +11,7 @@ const web=join(__dirname,'../../ios/Web')
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
-  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:440,height:956},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'}),p=await x.newPage(),name=lang==='pl'?'Jan Lis':'Alex Fox'
+  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'}),p=await x.newPage(),name=lang==='pl'?'Jan Lis':'Alex Fox'
   p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log(lang,e.message))
   await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
   const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(lang==='pl'?'PLN':'EUR');localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang]);await p.goto('http://game.test/');await p.waitForSelector('main');await p.waitForTimeout(700)}

@@ -30,7 +30,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 .versus{margin:0 5% 10px;padding:10px 4%;background:linear-gradient(105deg,#193769,#0d2046);clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);font-size:20px;text-align:center}
 .versus div{flex:1}.versus svg{display:block;width:48px;height:48px;margin:0 auto 4px}.versus i{color:var(--orange);font:28px B}
 .primary{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--lime);color:var(--ink);height:60px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);border-radius:0;font-size:29px}
-.home>*:not(.locker){flex-shrink:0}.home>.primary{width:91%;margin:0 auto 12px}.primary:after{content:'➜';font:26px Arial}
+.home>*:not(.locker){flex-shrink:0}.home>.primary{width:91%;margin:0 auto 12px}.primary:after{content:'➜';content:'➜' / '';font:26px Arial}
 nav{height:72px;background:#060e27;border-top:1px solid #243b65;padding:0 12px}
 nav button{display:grid;place-content:center;justify-items:center;gap:4px;flex:1;font-size:13px}
 section{padding:18px}.box,details{padding:14px;background:#10254c;margin:12px 0;border-radius:8px}
@@ -59,8 +59,9 @@ section:has(>.banner:first-child){padding-top:0}
 .standings .row b{white-space:nowrap}
 .standings .row:has(.hi){background:#dfff4110;border-left:3px solid var(--lime);padding-left:6px}
 .offer>div:first-child,summary:has(.pic){font:26px B;text-transform:uppercase}
-summary:after{content:'＋';color:var(--lime);margin-left:auto}
-details[open]>summary:after{content:'−'}
+summary:after{content:'＋';content:'＋' / '';color:var(--lime);margin-left:auto}
+details[open]>summary:after{content:'−';content:'−' / ''}
+[role=heading]:focus,h1:focus,h2:focus{outline:none}
 .box,details,.log,.challenge{background:linear-gradient(110deg,#193965,#0f2348);border:1px solid #abcaff1a;border-radius:8px}
 .log,.challenge{margin:8px 0;padding:9px;font-weight:650;overflow-wrap:anywhere;animation:arrive .35s ease-out}
 .log .pic,.row .pic{width:42px}
@@ -782,8 +783,7 @@ main:has(.debut) header .logo{visibility:hidden}
 .home .next361+.readiness{margin-top:0}
 @media(max-height:620px){.next361{margin-top:-14px;padding-block:4px}.next361 svg{width:24px;height:27px}.next361 strong{font-size:18px}}
 /* Trophies: a slim banner over the header, the name and rating stay in view. */
-/* The payday first, then the medal over the same bar. */
-.rewardToast{top:calc(env(safe-area-inset-top) + 2px);animation-delay:1.1s}
+.rewardToast{top:calc(env(safe-area-inset-top) + 2px)}
 .rewardToast .reward{min-height:52px;padding:6px 24% 6px 14px;border-radius:8px}
 .rewardToast .reward small{font-size:14px}
 .rewardToast .reward strong{margin-top:2px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1020,14 +1020,14 @@ main .pano .strip{mask-image:linear-gradient(90deg,transparent,#000 35%)}
 /* The dressing room: the shirt fills the screen, the match card stays in reach. */
 main.home{height:100dvh}
 .home .locker{min-height:0}.home .locker svg{width:100%}
-.home>*:not(.locker,header,nav){width:min(100% - 56px,620px);margin-inline:auto}
+.home>*:not(.locker,header,nav,.rewardToast,aside){width:min(100% - 56px,620px);margin-inline:auto}
 .home .identity{font-size:17px}.identity h1{font-size:44px}
 }
 @media(min-width:900px) and (min-height:560px) and (orientation:landscape){
 main.home:has(>nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,460px);grid-template-rows:auto 1fr repeat(9,auto) 1fr;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .home:has(>nav)>header{grid-column:1/-1}
 .home:has(>nav)>.locker{grid-column:1;grid-row:2/-1}
-.home:has(>nav)>*:not(.locker,header,nav){grid-column:2;width:calc(100% - 44px);margin-inline:22px}
+.home:has(>nav)>*:not(.locker,header,nav,.rewardToast,aside){grid-column:2;width:calc(100% - 44px);margin-inline:22px}
 .home:has(>nav)>.next361{align-self:end}
 }
 </style>

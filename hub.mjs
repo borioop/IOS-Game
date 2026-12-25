@@ -86,12 +86,13 @@ function starPanel(){
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
-  return '<nav>'+['Klub','Trening','Graj','Styl życia','Profil'].map((s,i)=>{
+  return '<nav aria-label="Menu gry">'+['Klub','Trening','Graj','Styl życia','Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
     return btn(id,icon([0,1,2,4,3][i])+s,((page==='league'?'club':page)===id?'active':'')+(!i&&offers43(c).length?' dot43':''))
   }).join('')+'</nav>'
 }
-const meter=v=>'<meter max="100" value="'+v+'"></meter>'
+// The number stands next to every bar, so VoiceOver reads it once.
+const meter=v=>'<meter aria-hidden="true" max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
 // v44: language, currency and help for the eyes. The first launch follows the phone.
@@ -492,7 +493,7 @@ function offer31(o,i){
  return '<article class="box offer card26" id="offer26x'+i+'">'+route26(o.id,w.me,leagues[d][0],countries[leagues[d][1]]+' · '+leagues[d][2]+'. poziom · '+(o.loan?'Wypożyczenie do lata':'Umowa na '+o.years+' sez.'))+
  cup27(o.id)+'<div class="body26">'+(o.why?'<blockquote>„'+esc(o.why)+'”</blockquote>':'')+
  '<div class="role31 r'+role(o)+'"><small>Twoja rola</small><strong>'+r.name+'</strong><span>'+r.short+(r.entry?'. Miejsce w składzie od '+r.need+' pkt zaufania trenera.':'')+'</span></div>'+
- '<div class="power26"><span>Siła '+w.power[o.id]+'</span><meter min="0" max="100" value="'+w.power[o.id]+'"></meter><span>Twój klub '+w.power[w.me]+'</span></div>'+
+ '<div class="power26"><span>Siła '+w.power[o.id]+'</span><meter aria-hidden="true" min="0" max="100" value="'+w.power[o.id]+'"></meter><span>Twój klub '+w.power[w.me]+'</span></div>'+
  '<div class="stats26">'+stat31('Za występ',cashLabel(deal.salary))+stat31('Za gola',cashLabel(o.bonus))+stat31('Za podpis',cashLabel(o.fee))+extra+'</div>'+
  '<p>'+(delta===0?'Bez zmiany pensji':(delta>0?'+':'−')+cashLabel(Math.abs(delta))+' za występ')+' · Kibice '+o.reaction+'</p>'+
  forecastRow48(o.id)+(talking===i?haggle31(o,i):'')+
@@ -514,7 +515,7 @@ function scouts31(){
  if(!scout)return ''
  const mood=scout.output>=80?'Gorące nazwisko':scout.output>=55?'Duże zainteresowanie':scout.output>=30?'Skauci na trybunach':'Cisza na rynku'
  const numbers=c.role==='Obrońca'?count31(scout.clean,'czyste konto','czyste konta','czystych kont'):count31(scout.goals,'gol','gole','goli')+', '+count31(scout.assists,'asysta','asysty','asyst')
- return '<article class="card26 scouts31">'+panorama('rynek',mood,'Rynek transferowy','cast24')+'<div class="body26"><div class="power26"><span>Zainteresowanie</span><meter min="0" max="100" value="'+scout.output+'"></meter><span>'+scout.output+'</span></div><p>'+(scout.games?numbers+' w lidze, '+count31(scout.games,'mecz','mecze','meczów')+'.':scout.previous==null?'Nikt cię jeszcze nie zna.':'Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.')+'</p>'+
+ return '<article class="card26 scouts31">'+panorama('rynek',mood,'Rynek transferowy','cast24')+'<div class="body26"><div class="power26"><span>Zainteresowanie</span><meter aria-hidden="true" min="0" max="100" value="'+scout.output+'"></meter><span>'+scout.output+'</span></div><p>'+(scout.games?numbers+' w lidze, '+count31(scout.games,'mecz','mecze','meczów')+'.':scout.previous==null?'Nikt cię jeszcze nie zna.':'Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.')+'</p>'+
   (clubs.length?clubs.map(o=>'<div class="watch31">'+badge26(o.id)+'<span><b>'+esc(team(o.id))+'</b><small>'+leagues[(c.world.next||c.world.divisions).findIndex(ids=>ids.includes(o.id))][0]+' · siła '+o.power+'</small></span><i>'+roles31[o.role].name+'</i></div>').join(''):'<p>Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.</p>')+
   guide('Kto może po mnie sięgnąć?','O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.')+'</div></article>'
 }
@@ -1197,7 +1198,7 @@ function content(){
   if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+age55(c.age),'major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -1349,18 +1350,26 @@ function draw(){
     root.append(toast)
     delete c.badgeNotice
     save()
-    setTimeout(()=>toast.remove(),4200)
+    setTimeout(()=>toast.remove(),3100)
   }
   if(told57){
     const note=document.createElement('aside')
     note.setAttribute('role','status');note.textContent=told57;told57=''
     root.append(note);setTimeout(()=>note.remove(),2600)
   }
+  // VoiceOver goes to the title of a new page instead of losing its place.
+  const place60=page+'|'+(c?.stage||'')
+  if(shown60!=null&&shown60!==place60){
+    const title=root.querySelector('section h1,section [role=heading],section h2,.identity h1')
+    if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
+  }
+  shown60=place60
   root.dataset.page=page
   bar33()
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
   scrollTo(0,0)
 }
+let shown60=null
 // The balance runs to its new value, so a purchase or a payday is visible.
 let shownCash39=null
 function countCash39(){
@@ -1497,7 +1506,7 @@ root.onclick=e=>{
   else if(id.startsWith('pinMedal')){const y=scrollY,open=true;pinMedal(c,n);save();draw();root.querySelector('.display20 details').open=open;scrollTo(0,y);return}
   else if(/^(lang|coin|big|contrast|colors)44/.test(id)){
     const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)
-    try{store().setItem('ot.'+k,JSON.stringify(v||!read('ot.'+k)))}catch{unavailable=true}
+    try{store().setItem('ot.'+k,JSON.stringify(v||!wants60('ot.'+k)))}catch{unavailable=true}
     const y=scrollY
     ease44();speak44();draw();scrollTo(0,y);return
   }
@@ -1690,21 +1699,35 @@ let page44={origin:n=>n.data}
 // v45: during a match the app keeps the screen on and holds back the gestures of the edges.
 function stage45(on){try{window.webkit?.messageHandlers?.match?.postMessage(on)}catch{}}
 const wide44=matchMedia('(orientation:landscape)')
-wide44.addEventListener('change',()=>{if(read('ot.big'))ease44()})
+wide44.addEventListener('change',()=>{if(wants60('ot.big'))ease44()})
+// v60: until the player decides, the game follows the text size and the contrast of the phone.
+const more60=matchMedia('(prefers-contrast:more)')
+more60.addEventListener('change',()=>ease44())
+function phoneText60(){
+  const probe=document.body.appendChild(document.createElement('i'))
+  probe.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body'
+  const big=probe.style.font!==''&&parseFloat(getComputedStyle(probe).fontSize)>=21
+  probe.remove();return big
+}
+const bigPhone60=phoneText60()
+function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.contrast'&&more60.matches)}
+// A window on an iPad is narrower than its screen.
+let window60=window.outerWidth
+addEventListener('resize',()=>{if(window60===window.outerWidth)return;window60=window.outerWidth;if(wants60('ot.big'))ease44()})
 function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
-  const w=read('ot.big')&&Math.max(320,Math.round(side/1.2))
+  const room=window.outerWidth>=320?Math.min(side,window.outerWidth):side,w=wants60('ot.big')&&Math.max(320,Math.round(room/1.2))
   document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1,maximum-scale=1')+',user-scalable=no,viewport-fit=cover'
   document.body.classList.toggle('colors44',!!read('ot.colors'))
-  contrast44(document,!!read('ot.contrast'))
+  contrast44(document,!!wants60('ot.contrast'))
 }
 function speak44(){
   set44(lang(),coin(),window.miss44)
   keep44(c?.name)
   page44.all?.()
 }
-window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!read('ot.contrast'));return {crest:crest44,code:code44}}
+window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
 speak44()
 page44=watch44(window)
 ease44()

@@ -1,0 +1,8 @@
+# ONE TOUCH v60: dostępność i drobne rzeczy
+
+- **VoiceOver w menu.** Tytuły są nagłówkami, więc można po nich skakać. Po wejściu na nową stronę czytanie zaczyna się od jej tytułu. Paski obok liczb i ozdobne strzałki są pomijane.
+- **Mecz.** Komentarz jest czytany na bieżąco. Samego strzału nie da się wykonać bez patrzenia na boisko, więc gry nie można ukończyć z samym VoiceOver. W App Store trzeba to podać uczciwie.
+- **Ustawienia telefonu.** Większy tekst i wyższy kontrast z iPhone'a działają od razu, dopóki gracz nie zmieni ich w grze.
+- **Okno na iPadzie.** Większe litery liczą się od szerokości okna, a nie całego ekranu.
+
+Sprawdzone narzędziem axe-core na 17 ekranach i w `release60-smoke.cjs`. Prawdziwego VoiceOver jeszcze nie było.

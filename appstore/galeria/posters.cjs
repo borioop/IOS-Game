@@ -1,13 +1,15 @@
 // The App Store gallery: every poster in two languages, 1320 × 2868 (iPhone 6.9").
 // node appstore/galeria/posters.cjs <folder with captures> [pl|en] [name regexp]
+// PAD=1 makes them 2064 × 2752 (iPad 13″) from captures taken with PAD=1.
 // Captures come from match.cjs (<folder>/m) and screens.cjs (<folder>/s): each poster
 // shows a real picture of the game. The photographs are in appstore/art.
 const {chromium}=require('playwright'),{mkdirSync,readFileSync,readdirSync,existsSync}=require('node:fs'),{join}=require('node:path')
-const raw=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||3),out=process.env.OUT||__dirname
+const raw=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),pad=!!process.env.PAD,[W,H]=pad?[1032,1376]:[440,956],dpr=Number(process.env.DPR||(pad?2:3)),out=process.env.OUT||(pad?join(__dirname,'ipad'):__dirname)
 // art: photograph and its place. tag, head: text, the line after | is lime.
 // phone: a screen in a frame [capture, left, top, width, turn]. cut: a part of a
 // screen [capture, x, y, w, h, left, top, width, turn] in points of 440 × 956.
 const list=[
+ {n:'00-logo',art:['dotyk','60% 60%'],logo:1,pl:['Kariera piłkarza','Jeden dotyk.|Cała kariera'],en:['Football career','One touch.|A whole career']},
  {n:'01-legenda',art:['wies','50% 70%'],pl:['Kariera piłkarza','Od boiska za domem|do legendy'],en:['Football career','From the village pitch|to legend'],phone:[['s/szatnia',98,372,300,5]]},
  {n:'02-dotyk',art:['dotyk','60% 60%'],pl:['Jeden dotyk','Dotknij piłki|w idealnym momencie'],en:['One touch','Tap the ball|at the perfect moment'],phone:[['m/dotyk',26,470,206,-7]]},
  {n:'03-dotyk-gra',full:'m/dotyk',pl:['Miejsce trafienia decyduje o locie','Jeden dotyk.|Jeden strzał'],en:['Where you hit it decides the flight','One touch.|One shot'],ring:[220,560],low:1},
@@ -56,7 +58,7 @@ const root=join(__dirname,'../..'),font=f=>b64(join(root,'assets',f),'x').replac
 const css=`@font-face{font-family:B;src:url(${font('barlow-condensed-latin-800-italic.woff2')})}@font-face{font-family:B;src:url(${font('barlow-condensed-latin-ext-800-italic.woff2')});unicode-range:U+0100-024F}
 *{box-sizing:border-box;margin:0}body{width:440px;height:956px;overflow:hidden;position:relative;background:#050f2b;color:#fff;font-family:B}
 .art,.shade,.shot{position:absolute;inset:0}.art{background-size:cover}.shot{width:440px;height:956px}
-.shade{background:linear-gradient(#040c24f2 0,#040c24d9 16%,#040c2499 27%,#040c2400 42%,#040c2400 74%,#040c24a8)}.low .shade{background:linear-gradient(#040c2400 58%,#040c24d9 74%,#040c24f7)}
+.shade{background:linear-gradient(#040c24f2 0,#040c24d9 16%,#040c2499 27%,#040c2400 42%,#040c2400 74%,#040c24a8)}.low .shade{background:linear-gradient(#040c2400 58%,#040c24d9 74%,#040c24 86%)}
 .text{position:absolute;left:28px;right:20px;top:58px;text-transform:uppercase;z-index:5}.low .text{top:auto;bottom:62px}
 .tag{display:inline-block;padding:7px 16px 6px 12px;font-size:17px;line-height:1;letter-spacing:.3px;background:#ff6634;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 h1{margin-top:12px;font-size:66px;line-height:.93;font-weight:400;letter-spacing:-.4px;text-shadow:0 3px 22px #020818b0}h1 span{display:block;white-space:nowrap;width:max-content}h1 .b{color:#dfff43}
@@ -65,9 +67,13 @@ h1{margin-top:12px;font-size:66px;line-height:.93;font-weight:400;letter-spacing
 .ring{position:absolute;z-index:4;width:150px;height:150px;margin:-75px;border:5px solid #dfff43;border-radius:50%;box-shadow:0 0 0 16px #dfff4326,0 0 44px #dfff4399}
 .strip{position:absolute;inset:0;background-size:440px 956px}.edge{position:absolute;inset:0;z-index:2}
 .tray{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:10px 8px;padding:330px 18px 0}.tray i{aspect-ratio:1;border-radius:14px;background-size:cover;box-shadow:0 8px 20px #0109,inset 0 0 0 1px #8ba0c833}
-.mark{position:absolute;z-index:6;right:18px;top:20px;font-size:17px;opacity:.95}.mark b{color:#ff6634;font-weight:400}`
+.logo{position:absolute;z-index:6;left:28px;top:300px;width:270px}.corner{position:absolute;z-index:6;left:28px;top:26px;height:21px}.corner.under{top:auto;bottom:24px}
+${pad?`body{width:1032px;height:1376px}.shot{width:1032px;height:1376px}.text{left:64px;right:40px;top:96px}.low .text{bottom:84px}
+.tag{font-size:33px;padding:12px 28px 11px 22px;clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%)}h1{margin-top:20px;font-size:132px}
+.phone{border-radius:4.6%/3.45%;padding:2.2%}.phone img{border-radius:2.6%/1.95%}.ring{width:290px;height:290px;margin:-145px;border-width:9px}
+.tray{gap:20px 18px;padding:440px 90px 0}.tray i{border-radius:24px}.strip{background-size:1032px 1376px}.logo{left:64px;top:470px;width:430px}.corner{left:64px;top:44px;height:34px}`:''}`
 ;(async()=>{
- const b=await chromium.launch(),x=await b.newContext({viewport:{width:440,height:956},deviceScaleFactor:dpr}),p=await x.newPage()
+ const b=await chromium.launch(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:dpr}),p=await x.newPage()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
   const cap=s=>{const f=join(raw,s[0],lang,s.slice(2)+'.png');if(!existsSync(f))throw Error('brak '+f);return b64(f,'png')},art=n=>b64(join(root,'appstore/art',n+'.webp'),'webp')
@@ -80,18 +86,22 @@ h1{margin-top:12px;font-size:66px;line-height:.93;font-weight:400;letter-spacing
     if(d.full)h+=`<img class="shot" src="${cap(d.full)}">`
     if(d.strips||d.photos){
      // Four skies, cut on the slant like the bars of the game.
-     const parts=d.strips||d.photos,k=parts.length,w=440/k,s=70
-     parts.forEach((n,i)=>{const l=i*w,r=l+w,P=(v,t)=>`${v+(t?s:-s)/1}px`;h+=`<div class="strip" style="background-image:url(${d.photos?art(n):cap(n)});${d.photos?'background-size:auto 956px;':''}background-position:${d.photos?`calc(${l+w/2}px - 269px + ${(50-parseInt(d.pos[i]))*5.38}px)`:Math.round(l+w/2-220)+'px'} 0;clip-path:polygon(${i?P(l,1):'0'} 0,${i<k-1?P(r,1):'440px'} 0,${i<k-1?P(r):'440px'} 956px,${i?P(l):'0'} 956px)"></div>`})
-     h+=`<svg class="edge" viewBox="0 0 440 956">${parts.slice(1).map((_,i)=>`<path d="M${(i+1)*w+s} 0L${(i+1)*w-s} 956" stroke="#dfff43" stroke-width="4"/>`).join('')}</svg>`
+     const parts=d.strips||d.photos,k=parts.length,w=W/k,s=pad?100:70
+     parts.forEach((n,i)=>{const l=i*w,r=l+w,P=(v,t)=>`${v+(t?s:-s)/1}px`;h+=`<div class="strip" style="background-image:url(${d.photos?art(n):cap(n)});${d.photos?`background-size:auto ${H}px;`:''}background-position:${d.photos?`${l+w/2-H*.2814+(50-parseInt(d.pos[i]))*H*.005628}px`:Math.round(l+w/2-W/2)+'px'} 0;clip-path:polygon(${i?P(l,1):'0'} 0,${i<k-1?P(r,1):W+'px'} 0,${i<k-1?P(r):W+'px'} ${H}px,${i?P(l):'0'} ${H}px)"></div>`})
+     h+=`<svg class="edge" viewBox="0 0 ${W} ${H}">${parts.slice(1).map((_,i)=>`<path d="M${(i+1)*w+s} 0L${(i+1)*w-s} ${H}" stroke="#dfff43" stroke-width="${pad?7:4}"/>`).join('')}</svg>`
     }
     if(d.grid)h+=`<div class="art" style="background:radial-gradient(circle at 50% 45%,#12357a,#040c24 75%)"></div><div class="tray">${readdirSync(join(root,'assets')).filter(f=>f.startsWith('t52-')).map(f=>`<i style="background-image:url(${b64(join(root,'assets',f),'webp')})"></i>`).join('')}</div>`
     h+='<div class="shade"></div>'
-    for(const [n,l,t,w,r] of d.phone||[])h+=`<div class="phone" style="left:${l}px;top:${t}px;width:${w}px;transform:rotate(${r}deg)"><img src="${cap(n)}"></div>`
-    for(const [n,cx,cy,cw,ch,l,t,w,r] of d.cut||[]){const z=w/cw;h+=`<div class="cut" style="left:${l}px;top:${t}px;width:${w}px;height:${ch*z}px;transform:rotate(${r}deg)"><img src="${cap(n)}" style="width:${440*z}px;left:${-cx*z}px;top:${-cy*z}px"></div>`}
-    if(d.ring)h+=`<i class="ring" style="left:${d.ring[0]}px;top:${d.ring[1]}px"></i>`
+    // An iPad stands lower and wider than a phone: on the side the poster leaves free.
+    const screens=pad?[...d.phone||[],...d.cut?.length?[[d.cut[0][0],0,0,0,d.cut[0][8]]]:[]].map(([n,l,t,w,r],i,a)=>{const wide=a.length>1?500:r?600:640;return [n,a.length>1?(i?W-wide-34:34):r?(r>0?W-wide-56:56):(W-wide)/2,a.length>1?640+i*30:r?520:480,wide,Math.sign(r)*Math.min(4,Math.abs(r))]}):d.phone||[]
+    for(const [n,l,t,w,r] of screens)h+=`<div class="phone" style="left:${l}px;top:${t}px;width:${w}px;transform:rotate(${r}deg)"><img src="${cap(n)}"></div>`
+    for(const [n,cx,cy,cw,ch,l,t,w,r] of pad?[]:d.cut||[]){const z=w/cw;h+=`<div class="cut" style="left:${l}px;top:${t}px;width:${w}px;height:${ch*z}px;transform:rotate(${r}deg)"><img src="${cap(n)}" style="width:${440*z}px;left:${-cx*z}px;top:${-cy*z}px"></div>`}
+    // The circle goes where the ball was when the picture was taken.
+    if(d.ring){const f=join(raw,'m',lang,d.full.slice(2)+'.json'),at=existsSync(f)?JSON.parse(readFileSync(f)):{x:d.ring[0],y:d.ring[1],r:pad?136:66},wide=2*Math.round(at.r+9);h+=`<i class="ring" style="left:${at.x}px;top:${at.y}px;width:${wide}px;height:${wide}px;margin:${-wide/2}px"></i>`}
+    h+=d.logo?`<img class="logo" src="${b64(join(root,'assets/logo-pion.webp'),'webp')}">`:`<img class="corner${d.full?' under':''}" src="${b64(join(root,'assets/logo.webp'),'webp')}">`
     h+=`<div class="text"><span class="tag">${tag}</span><h1><span>${one}</span><span class="b">${two}</span></h1></div>`
     await p.setContent(`<!DOCTYPE html><html lang="${lang}"><style>${css}</style><body class="${d.low?'low':''}">${h}</body></html>`)
-    await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));const h=document.querySelector('h1'),w=Math.max(...[...h.children].map(s=>s.offsetWidth));if(w>392)h.style.fontSize=Math.floor(66*392/w)+'px'})
+    await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));const h=document.querySelector('h1'),w=Math.max(...[...h.children].map(s=>s.offsetWidth)),room=innerWidth*.891;if(w>room)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*room/w)+'px'})
     await p.waitForTimeout(120);await p.screenshot({path:join(out,lang,d.n+'.jpg'),type:'jpeg',quality:88});console.log('ok',lang,d.n)
    }catch(e){console.log(lang,d.n,e.message.split('\n')[0])}
   }

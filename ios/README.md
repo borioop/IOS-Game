@@ -12,7 +12,17 @@ Zmiana pliku `ios/TESTFLIGHT` uruchamia `.github/workflows/testflight.yml`. Mac 
 | `ASC_ISSUER_ID` | „Issuer ID” znad tabeli kluczy |
 | `ASC_KEY` | cała treść pliku `.p8` |
 
-Klucz zespołowy musi mieć rolę **Admin**, bo inny nie pozwala Apple podpisać paczki. `ios/testflight.mjs` sprawdza sekrety, rejestruje identyfikator `pl.borioop.Szatnia` i po polsku mówi, czego brakuje. Bez sekretów gra tylko się buduje.
+Klucz zespołowy musi mieć rolę **Admin**, bo inny nie pozwala Apple podpisać paczki. `ios/testflight.mjs` sprawdza sekrety, rejestruje identyfikator `pl.borioop.Szatnia` i po polsku mówi, czego brakuje. Bez sekretów gra tylko się buduje, a niepodpisana paczka `Szatnia.zip` trafia do szkicu wydania (**Releases**, widoczne tylko dla właściciela).
+
+Tę paczkę można podpisać i wysłać bez Maca i bez sekretów w GitHubie. Klucz zostaje wtedy na komputerze, który wysyła:
+
+```sh
+node ios/send.mjs <folder>        # podpis i wysyłka do TestFlight
+node ios/send.mjs <folder> sign   # sam podpis, bez wysyłki
+node ios/center.mjs <folder>      # osiągnięcia i rankingi Game Center
+```
+
+W folderze muszą być `Szatnia.zip` i `key.json` z polami `id`, `issuer` i `file` (ścieżka do pliku `.p8`), a w systemie program `rcodesign`. Folder trzymaj poza repozytorium. `ios/center.mjs` można uruchamiać wiele razy: dopisuje tylko to, czego brakuje. Obrazki robi `python3 appstore/gamecenter/make.py`.
 
 ## Uruchomienie na Macu
 

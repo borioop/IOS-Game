@@ -395,7 +395,7 @@ function medal(level,title=''){
 export function achievement(b){
  const hidden=b.secret&&!b.won
  return '<div class="milestone '+(b.won?'earned':'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
-   '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
+   '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter aria-hidden="true" min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
    '<b>'+(b.won?'✓ '+(b.money?sum44(b.goal):b.goal):hidden?'?':b.money?sum44(b.value)+' / '+sum44(b.goal):b.value+' / '+b.goal)+'</b></div>'
 }
 export function trophiesPanel(c){

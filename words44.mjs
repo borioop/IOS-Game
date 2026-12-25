@@ -5710,4 +5710,6 @@ Zadanie dnia zrobione|Task of the day done
 Witaj z powrotem|Welcome back
 Czeka na ciebie|Waiting for you
 Wracam do szatni|Back to the dressing room
+Menu gry|Game menu
+Komentarz|Commentary
 `

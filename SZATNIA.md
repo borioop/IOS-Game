@@ -202,7 +202,10 @@ w paczce przed `poster361.mjs`. Opis zmian: `AUDYT-v56.md`.
 4. Przeprowadzić testy w TestFlight, poprawić błędy i wysłać do recenzji.
 
 ## v57–v58
-iCloud (`cloud57.mjs`), Game Center (`center57.mjs`), przypomnienia (`nudge57.mjs`), zadanie dnia i powrót po przerwie (`day58.mjs`). Opis: `AUDYT-v57.md`.
+iCloud (`cloud57.mjs`), Game Center (`center57.mjs`), przypomnienia (`nudge57.mjs`), zadanie dnia i powrót po przerwie (`day58.mjs`). Opis: `AUDYT-v57.md`. Osiągnięcia i rankingi wpisuje do Apple `ios/center.mjs`, a ich 44 obrazki robi `appstore/gamecenter/make.py`.
 
 ## v59
 Tablet i rozłożony telefon: blok `@media(min-width:700px) and (min-height:560px)` na końcu stylów w `hub.template` i mniejszy w `index.html`. Logo to `assets/logo.webp` i `assets/logo-pion.webp`, pliki do sklepu są w `appstore/logo`. Opis: `AUDYT-v59.md`.
+
+## v60
+Tytuły na zdjęciach są nagłówkami dla VoiceOver (`head60` w `panorama.mjs`), po zmianie strony fokus idzie na jej tytuł (`shown60`), a rozmiar tekstu i kontrast telefonu działają, dopóki gracz nie wybierze sam (`wants60`). Opis: `AUDYT-v60.md`.

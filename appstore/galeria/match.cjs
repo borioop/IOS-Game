@@ -1,7 +1,9 @@
 // Real pictures of the match for the App Store gallery, taken inside the app in
 // two languages: node appstore/galeria/match.cjs <folder> [pl|en] [name regexp]
-const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path')
-const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||3)
+// PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
+const pad=!!process.env.PAD,[W,H]=pad?[1032,1376]:[440,956]
+const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{join}=require('node:path')
+const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')
 ;(async()=>{
  const R=join(__dirname,'../../'),{KINDS,plan,decode}=await import(R+'scenarios.mjs'),{climate}=await import(R+'weather.mjs'),{generate}=await import(R+'match.mjs')
@@ -13,7 +15,7 @@ const web=join(__dirname,'../../ios/Web')
  const b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
-  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:440,height:956},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'})
+  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'})
   const save={...star(lang==='pl'?'Jan Lis':'Alex Fox'),energy:96}
   const shot=async(name,seed,weather,act,o={})=>{
    if(only&&!only.test(name))return
@@ -28,7 +30,8 @@ const web=join(__dirname,'../../ios/Web')
      for(let i=0;i<90;i++){if(await f.evaluate(()=>!!game.state&&!game.feed))break;await f.evaluate(()=>{document.querySelector('#feed').dispatchEvent(new PointerEvent('pointerdown'));document.querySelector('#go:not([hidden])')?.click();document.querySelector('#next:not([hidden])')?.click()});await p.waitForTimeout(60)}
      await f.evaluate(([w,score])=>{const s=game.state;s.weather=s.ball.surface=w;s.wind=w.wind;if(score)s.score=score},[weather,o.score])
      await p.waitForTimeout(350)
-     const snap=()=>p.screenshot({path:join(out,lang,name+'.png')})
+     // The place of the ball goes along with the picture: the poster circles it.
+     const snap=async ball=>{await p.screenshot({path:join(out,lang,name+'.png')});if(ball)writeFileSync(join(out,lang,name+'.json'),JSON.stringify(ball))}
      if(await act({p,f,snap})===false){await p.close();continue}
      console.log('ok',lang,name,s);await p.close();return
     }catch(e){console.log(lang,name,s,e.message.split('\n')[0]);await p.close()}
@@ -37,7 +40,7 @@ const web=join(__dirname,'../../ios/Web')
   // The arrow drawn at a point of the goal line: the finger goes the other way.
   const aim=async({p,f},to=0,power=126)=>{
    const h=await f.evaluate(()=>({x:game.state.hero.x,y:game.state.hero.y})),dx=(h.x-to)/Math.max(6,h.y)*power,n=Math.hypot(dx,power)/power
-   await p.mouse.move(220,600);await p.mouse.down();await p.mouse.move(220+dx/n/2,600+power/n/2);await p.mouse.move(220+dx/n,600+power/n);await p.waitForTimeout(220)
+   const X=W/2,Y=Math.round(H*.628);await p.mouse.move(X,Y);await p.mouse.down();await p.mouse.move(X+dx/n/2,Y+power/n/2);await p.mouse.move(X+dx/n,Y+power/n);await p.waitForTimeout(220)
    {const t=await f.evaluate(()=>document.body.innerText+' '+(game.state.aimKind||''));if(process.env.SAY)console.log(JSON.stringify(t));return t}
   }
   const freeze=f=>f.evaluate(()=>{window.requestAnimationFrame=()=>0})
@@ -46,7 +49,7 @@ const web=join(__dirname,'../../ios/Web')
   const held=async(f,ms=9000)=>{try{await f.waitForFunction(()=>window.held,null,{timeout:ms});return true}catch{return false}}
   const shoots=/Strza|Shot|Wolej|Volley|Głow|Head/i
   const aimed=(to,power,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await freeze(t.f);await t.p.waitForTimeout(60);await t.snap()}
-  const ball=(when,to=0,power=126,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await stop(t.f,'c&&('+when+')');await t.p.mouse.up();if(!await held(t.f,5000))return false;await t.p.waitForTimeout(60);await t.snap()}
+  const ball=(when,to=0,power=126,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await stop(t.f,'c&&('+when+')');await t.p.mouse.up();if(!await held(t.f,5000))return false;await t.p.waitForTimeout(60);await t.snap(await t.f.evaluate(()=>({x:game.contact.ball.x,y:game.contact.ball.y,r:game.contact.ball.r})))}
   // The whole goal: aim, touch, flight, and the picture in the frame that matters.
   const goal=(to,ox,oy,power=130,when='s.ball.inNet')=>async t=>{
    const {p,f}=t;if(!shoots.test(await aim(t,to,power)))return false;await p.mouse.up()

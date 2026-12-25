@@ -37,6 +37,12 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 > KARIERA
 > Sześć krajów, 21 lig i ponad 500 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest ponad 1100 medali.
 >
+> CODZIENNIE COŚ NOWEGO
+> Jedno zadanie na dzień, wykonywane w zwykłych meczach kariery. Opuszczony dzień niczego nie zabiera.
+>
+> IPHONE I IPAD
+> Kariera wędruje między urządzeniami przez iCloud, a 44 osiągnięcia i cztery rankingi czekają w Game Center. Na iPadzie gra wykorzystuje cały ekran, w pionie i w poziomie.
+>
 > UCZCIWIE
 > Nie kupisz tu zwycięstwa. Reklamę zobaczysz tylko wtedy, gdy o nią poprosisz. Gra działa bez internetu i bez konta, po polsku i po angielsku.
 >
@@ -59,6 +65,12 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 > CAREER
 > Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
 >
+> SOMETHING NEW EVERY DAY
+> One task a day, done in the ordinary matches of your career. A day you miss takes nothing away.
+>
+> IPHONE AND IPAD
+> Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
+>
 > FAIR PLAY
 > You cannot buy a win here. You see an advert only when you ask for one. The game works offline and without an account, in English and Polish.
 >
@@ -66,11 +78,11 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 
 **Co nowego:** Pierwsza wersja. / First release.
 
-**Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 42 do wyboru, 1320 × 2868 (iPhone 6,9″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
+**Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 43 do wyboru, 1320 × 2868 (iPhone 6,9″). Te same w układzie na iPada: `appstore/galeria/ipad/pl` i `appstore/galeria/ipad/en`, 2064 × 2752 (iPad 13″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
 
 Propozycja dziesiątki: `02-dotyk`, `22-najlepszy`, `01-legenda`, `05-okienko`, `06-pogoda`, `21-puchar`, `33-wybory`, `31-rodzina`, `19-derby`, `24-gablota`.
 
-Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node appstore/galeria/screens.cjs <folder>/s`, potem `node appstore/galeria/posters.cjs <folder>`. Kariera na ujęciach pochodzi z symulacji według prawdziwych zasad, a stan meczu i nagrody są ustawione do zdjęcia.
+Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node appstore/galeria/screens.cjs <folder>/s`, potem `node appstore/galeria/posters.cjs <folder>`. Z `PAD=1` na początku każdego polecenia powstaje zestaw na iPada. Kariera na ujęciach pochodzi z symulacji według prawdziwych zasad, a stan meczu i nagrody są ustawione do zdjęcia.
 
 ## 2. Prywatność
 

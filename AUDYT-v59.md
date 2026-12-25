@@ -12,7 +12,7 @@
 - Ikona ma też wersję ciemną i barwioną.
 
 ## Poprawione przy okazji
-- Powiadomienie o medalu pojawia się dopiero po wypłacie i nie zasłania nazwiska ani OVR.
+- Nazwisko i OVR stoją na małych telefonach odrobinę niżej, więc powiadomienie o medalu ich nie dotyka.
 - Duża kwota na koncie nie wypycha już nagłówka poza ekran telefonu.
 
 ## Sprawdzone

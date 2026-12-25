@@ -191,7 +191,7 @@ export function darePanel43(c,esc,btn){
   const p=progress43(c),all=p.theirs!=null?p.mine+p.theirs:0
   return '<article class="dare43 on">'+photo(d,'Wyzwanie sezonu · '+esc(d.who||''))+'<div class="body43">'+
    (p.theirs!=null?'<div class="duel43"><span>Ty</span><b>'+p.mine+' : '+p.theirs+'</b><span>'+esc(d.who.split(' ').at(-1))+'</span></div><div class="share43" style="--share:'+(all?100*p.mine/all:50)+'%"></div>':
-    '<div class="count43"><b>'+dareLine43(p)+'</b>'+(p.need?'<meter max="'+p.need+'" value="'+p.value+'"></meter>':'')+'</div>')+
+    '<div class="count43"><b>'+dareLine43(p)+'</b>'+(p.need?'<meter aria-hidden="true" max="'+p.need+'" value="'+p.value+'"></meter>':'')+'</div>')+
    '<p>'+esc(d.rule)+'</p>'+stakes(d)+'</div></article>'
  }
  const list=offers43(c)
