@@ -29,7 +29,7 @@ export function todo51(c){
   const now=['open','tired','done'].find(s=>ties.some(([,cost,done])=>state(cost,done)===s)),left=ties.filter(([,cost,done])=>state(cost,done)===now)
   list.push({id:'ties',name:'Relacje',cost:left.map(x=>x[1]).sort((a,b)=>a-b),go:left[0][0],state:now})
  }
- add('life','Życie',0,used37(c))
+ add('life','Wieczór',0,used37(c))
  if(talks51(c))add('contract','Umowa',0,false)
  return list
 }

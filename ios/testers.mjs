@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Nowe w tej wersji: strzał i podanie mają jedną siłę i jedną strzałkę. Trybuny śpiewają inaczej w derbach, w finale, na wyjeździe i przy pustych miejscach. Dobry mecz nie obniża już zaufania drużyny i kibiców. Sam wybierasz styl osobowości, gdy masz kilka mocnych. Gra wypełnia ekran iPada. Zagraj choć pół sezonu i napisz, czy celowanie jest jasne i czy dźwięk się nie zacina.'],
- ['en-GB','New in this version: a shot and a pass share one force and one arrow. The stands sing differently in a derby, in a final, away from home and in a half-empty ground. A good match no longer lowers the trust of the team and the fans. You pick your personality style when several are strong. The game fills the screen of an iPad. Play at least half a season and tell us whether aiming is clear and the sound never stutters.']]
+ ['pl','Nowe w tej wersji: wolny wieczór ma trzy jasne wybory: bliscy, drużyna albo nauka. Strzał i podanie mają jedną siłę i jedną strzałkę. Trybuny śpiewają inaczej w derbach, w finale, na wyjeździe i przy pustych miejscach. Dobry mecz nie obniża już zaufania drużyny i kibiców. Sam wybierasz styl osobowości, gdy masz kilka mocnych. Gra wypełnia ekran iPada. Zagraj choć pół sezonu i napisz, czy celowanie jest jasne i czy dźwięk się nie zacina.'],
+ ['en-GB','New in this version: a free evening has three clear choices: loved ones, the team or studies. A shot and a pass share one force and one arrow. The stands sing differently in a derby, in a final, away from home and in a half-empty ground. A good match no longer lowers the trust of the team and the fans. You pick your personality style when several are strong. The game fills the screen of an iPad. Play at least half a season and tell us whether aiming is clear and the sound never stutters.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

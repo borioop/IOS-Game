@@ -45,6 +45,8 @@ const fs=require('node:fs')
   const good={wide:0,small:0,cut:[],blank:0}
   // The dressing room: five people, one evening for one of them.
   await open(c);await p.tap('[data-id=club]');await p.tap('[data-part=relacje]')
+  // v66: the relations lead to the free evening, where the team is one of the choices.
+  await p.tap('.link66');await p.waitForTimeout(400)
   assert.equal(await p.locator('.mate38').count(),5)
   await p.locator('.room38').scrollIntoViewIfNeeded();await p.waitForTimeout(350)
   await snap('room','.room38')
@@ -52,7 +54,7 @@ const fs=require('node:fs')
   await p.tap('[data-id=kinroom1]')
   assert.equal((await saved()).room38.people.kolega.tie,72)
   assert.equal(await p.locator('.mate38:disabled').count(),5)
-  assert.match(await p.locator('.room38').innerText(),/Wolny wieczór już za tobą/i)
+  assert.match(await p.locator('.life37').innerText(),/Wolny wieczór już za tobą/i)
   // The public image in the profile.
   await p.evaluate(()=>scrollTo(0,0));await p.tap('[data-id=profile]')
   await p.locator('.image38').scrollIntoViewIfNeeded();await p.waitForTimeout(350)

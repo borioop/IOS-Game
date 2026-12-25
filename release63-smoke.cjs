@@ -57,6 +57,8 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.tap('nav [data-id=club]');await p.locator('.clubNav [data-id=league]').click();await p.locator('.next63 summary').click()
   assert.equal(await p.locator('.ahead63').count(),6);const f=upcoming(hub)
   assert.ok((await p.locator('.ahead63').first().innerText()).includes(team(f.opponent)));await shot('terminarz')
+  // v66: what is ahead stands above what is over.
+  assert.ok(await p.evaluate(()=>{const n=document.querySelector('.next63'),all=[...document.querySelectorAll('#boards summary')].filter(e=>/wyniki|results/i.test(e.textContent));return n.closest('#results')&&all.every(e=>n.compareDocumentPosition(e)&4)}))
   // The last season: one tap, one time.
   await p.tap('nav [data-id=club]');await tap('last63');assert.equal(await p.locator('.last63.on').count(),1);assert.equal(await p.locator('[data-id=last63]').count(),0)
   assert.equal((await saved()).last63.season,hub.season)

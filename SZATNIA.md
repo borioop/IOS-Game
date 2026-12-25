@@ -225,5 +225,8 @@ Szatnia pokazuje wszystkie czekające sprawy w siatce (`todoStrip51`, `wait62`, 
 ## v65
 Dobry mecz nie obniża żadnego paska (`good65` w `risk54.mjs`). Trybuny: `crowd65.mjs` wybiera nagrania z `match65.mjs` według rangi meczu, frekwencji i miejsca, a `audio32/make65.py` je przygotowuje. Oszczędności zniknęły, `closeSavings65` oddaje pieniądze ze starszych zapisów. `stay65` w `hub.mjs` trzyma miejsce na stronie po wyborze. Reklama podwaja całą kwotę (`offer46`), a napój za reklamę wycofano. Osobowość wybiera `pick65` w `character.mjs`, baner osiągnięcia rysuje `notice65.mjs`. Strzał i podanie mają jedną siłę: `force65` w `real53.mjs`, strzałkę kieruje `heading65` w `contact.mjs`. Kolumny na tablecie układa `cols65.mjs`. Testy: `release65.test.mjs`, `release65-smoke.cjs`, `pad65-smoke.cjs`, `arrow65-smoke.cjs`. Opis: `AUDYT-v65.md`.
 
+## v66
+Wolny wieczór ma jedno pytanie i trzy pola (`doors66` i `eve66` w `hub.mjs`): bliscy, drużyna (`roomPanel38`) i nauka. Z Relacji prowadzi tam `roomLink66`. Terminarz (`ahead63Panel`) stoi w wynikach rozgrywek nad „Nasze wyniki”. Testy: `release66.test.mjs`, `release66-smoke.cjs`. Opis: `AUDYT-v66.md`.
+
 ## Strona one-touch-game.pl
 Strona stoi w `docs/` i serwuje ją GitHub Pages z tej gałęzi. Buduje ją `node appstore/strona/build.mjs` (tekst w dwóch językach, prywatność z `legal51.mjs`, pomoc), wygląd jest w `style.css`, ruch w `site.js`. Po premierze zmień `live` na `true`: przyciski prowadzą wtedy do App Store. Zdjęcia: `obrazy.py`, nagrania meczu: `film.cjs`, obrazek do udostępniania: `og.cjs`. Przegląd: `node appstore/strona/sprawdz.cjs [folder]` i `site65.test.mjs`.

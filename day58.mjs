@@ -15,7 +15,7 @@ const once='Możesz to zrobić w jednym meczu, w dwóch też się liczy.',any='L
 export const days58=[
  {id:'podania',need:3,tie:1,from:'match',goal:'Podaj celnie 3 razy',how:once,count:r=>r.completedPasses||0},
  {id:'udzial',need:1,tie:2,from:'match',goal:'Strzel gola lub asystuj',how:any,count:r=>(r.goals||0)+(r.assists||0)},
- {id:'wieczor',need:1,mood:4,from:'evening',goal:'Spędź wieczór z bliskimi',how:'Wieczór zaplanujesz niżej, w części Życie.',count:()=>1},
+ {id:'wieczor',need:1,mood:4,from:'evening',goal:'Zaplanuj wolny wieczór',how:'W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.',count:()=>1},
  {id:'strzaly',need:2,tie:2,from:'match',goal:'Oddaj 2 celne strzały',how:once,count:r=>r.onTarget||0,when:c=>c.role!=='Obrońca'},
  {id:'trening',need:1,tie:0,from:'training',goal:'Trenuj na 3 gwiazdki',how:'Zrób to w zakładce Trening: trzy udane próby z trzech.',count:r=>r.score===3?1:0,when:c=>[0,1,2,3,4].some(i=>!full35(c,i))},
  {id:'mecze',need:2,tie:1,from:'match',goal:'Rozegraj 2 mecze',how:'Wynik nie ma znaczenia.',count:()=>1},

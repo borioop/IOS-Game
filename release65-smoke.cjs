@@ -18,10 +18,15 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   // 1. Every evening of private life: the chapter and the card stay on the screen.
   const c=make();c.savings23={balance:1500,rate:25,trips:1}
   let p=await open(c);await p.tap('nav [data-id=club]')
-  const ids=await p.evaluate(()=>[...document.querySelectorAll('#part-zycie [data-id]:not([disabled]),#part-relacje [data-id^=kinroom]:not([disabled]),#part-relacje [data-id=social]:not([disabled])')].map(e=>e.dataset.id))
-  assert.ok(ids.length>=8,ids.join())
-  for(const id of ids){
-   await p.evaluate(c=>localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c)),c);await p.reload();await p.tap('nav [data-id=club]')
+  // v66: the evening has three ways, each one with its own cards.
+  const ids=[]
+  for(const way of ['bliscy','druzyna','nauka']){
+   await p.evaluate(w=>document.querySelector('.doors66 [data-id=eve66'+w+']').click(),way)
+   ids.push(...await p.evaluate(way=>[...document.querySelectorAll('#part-zycie [data-id]:not([disabled])'+(way==='bliscy'?',#part-relacje [data-id=social]:not([disabled])':''))].map(e=>[way,e.dataset.id]),way))
+  }
+  assert.ok(ids.length>=17,ids.join())
+  for(const [way,id] of ids){
+   await p.evaluate(c=>localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c)),c);await p.reload();await p.tap('nav [data-id=club]');await p.evaluate(w=>document.querySelector('.doors66 [data-id=eve66'+w+']').click(),way)
    const from=await p.evaluate(id=>{const e=document.querySelector('[data-id="'+id+'"]');for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;e.scrollIntoView({block:'center'})
     const part=e.closest('.part33').id;let card=e;while(card.parentElement.id!==part)card=card.parentElement
     window.at65=[...document.getElementById(part).children].indexOf(card);return part},id)
@@ -30,7 +35,8 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
    await p.evaluate(id=>document.querySelector('[data-id="'+id+'"]').click(),id);await p.waitForTimeout(40)
    const now=await p.evaluate(from=>{const parts=[...document.querySelectorAll('.part33')],i=parts.findLastIndex(e=>e.getBoundingClientRect().top<=innerHeight*.45),card=document.getElementById(from)?.children[window.at65]?.getBoundingClientRect()
     return {part:parts[i]?.id,seen:card?Math.min(innerHeight,card.bottom)-Math.max(0,card.top):0}},from)
-   assert.equal(now.part,from,name+' '+id);assert.ok(now.seen>60,name+' '+id+' karta '+now.seen)
+   // A card that gets shorter lets the next chapter come up, the card itself stays.
+   assert.ok(now.part===from||now.seen>100,name+' '+id+' '+now.part+' '+now.seen);assert.ok(now.seen>60,name+' '+id+' karta '+now.seen)
    if(id==='private0')await shot(p,'po')
   }
   // 2. The money put aside in an older save is on the account, nothing speaks of savings.

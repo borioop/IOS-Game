@@ -1331,7 +1331,7 @@ Kto w ciebie wierzy i jak zbudować zaufanie|Who believes in you and how to buil
 Zbuduj zaufanie|Build trust
 Życie|Life
 Życie prywatne|Private life
-Rodzina, przyjaciel, dom i nauka|Family, friend, home and studies
+Wolny wieczór: bliscy, drużyna albo nauka|A free evening: loved ones, the team or studies
 Finanse|Finances
 Twoje firmy|Your businesses
 Twój klub|Your club
@@ -1569,7 +1569,7 @@ Język|Language
 Wolny czas|Free time
 kolejny wolny wieczór po meczu|next free evening after the match
 Masz jeden wolny wieczór.|You have one free evening.
-Komu go oddasz?|Who will you give it to?
+Z kim go spędzisz?|Who will you spend it with?
 Mama, tata i Zuza|Mum, dad and Zuza
 daleko stąd|far from here
 Od 70 pkt telefon z domu łagodzi porażki|From 70 pts a call from home softens defeats
@@ -1577,7 +1577,7 @@ Przyjaciel z podwórka|Friend from the yard
 Od 70 pkt pomaga utrzymać formę|From 70 pts he helps you keep your form
 Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.|You are homesick. Morale −1 after a match until you learn the language, bring your loved ones over or the team reaches 70 pts.
 Jak działa wolny czas?|How does free time work?
-Między meczami masz jeden wolny wieczór i oddajesz go jednej osobie. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Between matches you have one free evening and you give it to one person. The bond with your family weakens after 8 matches without meeting, with Igor after 10 and in a relationship after 4. At zero the relationship ends.
+Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Between matches you have one free evening: for your loved ones, for a teammate or for studies. The bond with your family weakens after 8 matches without meeting, with Igor after 10 and in a relationship after 4. At zero the relationship ends.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|From the age of 18 and 65 pts you can move in together. After two seasons and at 85 pts you can propose. Marriage gives 2 pts of morale after a match.
 Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Your playing style changes life too: a Loyal player has 4 more matches before a bond weakens and a Workaholic studies without losing energy.
 Znacie się z poprzedniego klubu|You know each other from your previous club
@@ -1585,7 +1585,15 @@ W klubie od sezonu|At the club since season
 Zapamięta cię, gdy odejdzie do większego klubu|He will remember you when he leaves for a bigger club
 Twoja szatnia|Your dressing room
 Wolny wieczór już za tobą|Your free evening is over
-Komu oddasz wolny wieczór?|Who gets your free evening?
+Wieczór z kolegą z drużyny|An evening with a teammate
+Wybierz kolegę|Choose a teammate
+Koledzy z szatni|Your teammates
+Nauka|Studies
+Wolny wieczór już za tobą.|Your free evening is over.
+Następny po meczu.|The next one comes after the match.
+Wieczór|Evening
+Dom / drużyna|Home / team
+Wolny wieczór|Free evening
 Następny po meczu|Next one after the match
 Jeden wieczór|One evening
 bliscy albo szatnia|loved ones or the dressing room
@@ -5733,8 +5741,8 @@ Możesz to zrobić w jednym meczu, w dwóch też się liczy.|You can do it in on
 Liczy się każdy twój dzisiejszy mecz.|Every match you play today counts.
 Podaj celnie 3 razy|Complete 3 passes
 Strzel gola lub asystuj|Score or assist
-Spędź wieczór z bliskimi|Evening with loved ones
-Wieczór zaplanujesz niżej, w części Życie.|You plan the evening below, in the Life part.
+Zaplanuj wolny wieczór|Plan your free evening
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|In the Life part, below: with loved ones, with a teammate or on studies.
 Oddaj 2 celne strzały|Take 2 shots on target
 Trenuj na 3 gwiazdki|Train for 3 stars
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Do it on the Training page: three good attempts out of three.

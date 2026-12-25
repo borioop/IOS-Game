@@ -300,7 +300,7 @@ function todoStrip51(p){
   const list=all.length>3?order.flatMap(s=>all.filter(x=>x.state===s)):all
   if(!all.some(x=>x.state==='open'))return ''
   const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa}
-  const note=x=>x.note||(x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.id==='ties'?(x.cost.length>1?'2 okazje':'1 okazja'):x.cost[0]?bolt51+'−'+x.cost[0]+'%':'1 wieczór')
+  const note=x=>x.note||(x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.id==='ties'?(x.cost.length>1?'2 okazje':'1 okazja'):x.cost[0]?bolt51+'−'+x.cost[0]+'%':'Dom / drużyna')
   return '<div class="todo51 '+(all.length>4?'n5x64'+(Math.ceil(all.length/4)<Math.ceil(all.length/3)?' wide64':''):'n'+all.length+'x64')+'"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+(pic[x.id]||sign62[x.id])+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
 }
 function lockerArt(p){
@@ -423,8 +423,8 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+coachPanel40()+roomPanel38()+trust64()],
-    ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
+    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+coachPanel40()+roomLink66()+trust64()],
+    ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?sub33('Klub z dzieciństwa')+homePanel35(c):'')]
   ].filter(x=>x[4])
   return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+level62()+(w?chooser61(c,esc,btn):'')+chapters33('Działy klubu',chapters)
@@ -654,7 +654,7 @@ function marketPanel(){
     guide('Skąd te oferty?', 'Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.')+
     offers26(m)
 }
-// v63: what is ahead, folded above the tables.
+// v63: what is ahead. v66: it stands right above the results of the player's team.
 function ahead63Panel(){
   const list=ahead63(c)
   return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':x.home?'U siebie':'Wyjazd')+'</b></div>').join(''))+'</div>':''
@@ -663,7 +663,7 @@ function boards(){
   const w=c.world,d=division(w)
   const select=(name,labels,active=0)=>'<select aria-label="'+name+'">'+labels.map((s,i)=>'<option value="'+i+'" '+(active===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
-  return '<div id="competitionArt"></div>'+clubTabs()+ahead63Panel()+
+  return '<div id="competitionArt"></div>'+clubTabs()+
     '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · złoty but','Historia świata','Historia klubu','Historia kadry'],d)+
     '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP','Czyste konta','Występy','Rekord sezonu'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
     '<div id="rankings"></div><div id="archive"></div></div>'+
@@ -709,7 +709,7 @@ function refreshBoards(){
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
-      html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
+      html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?Array.from({length:e.ids.length/e.size},(_,j)=>order.filter(id=>e.ids.slice(j*e.size,(j+1)*e.size).includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
@@ -1063,6 +1063,16 @@ function album37(k){
     return '<div class="memory37"><i aria-hidden="true" class="'+art36(s?s.line[0]:a.pic)+'"></i><div><small>'+age55(a.age)+' · sezon '+a.season+(s?' · '+s.title:'')+'</small><strong>'+esc(text)+'</strong></div></div>'
   }).join('')+'</details>'
 }
+// v66: one free evening, three ways to spend it, all behind one question. The
+// loved ones, the teammates and the books stand side by side, so nobody has to
+// guess that the dressing room asks for the same evening.
+let eve66='bliscy'
+function doors66(k,study){
+  const list=[['bliscy','rodzina-'+(stage37(c)?'dorosli':'mlody'),'Bliscy',['Rodzina','Igor',k.partner?.name&&c.life?.since?esc(k.partner.name):''].filter(Boolean).join(', ')],
+    c.world&&['druzyna','szatnia','Drużyna','Koledzy z szatni'],study&&['nauka','nauka','Nauka','Dla siebie']].filter(Boolean)
+  if(!list.some(x=>x[0]===eve66))eve66='bliscy'
+  return '<div class="doors66 n'+list.length+'x66" role="group" aria-label="Wolny wieczór">'+list.map(([id,pic,name,who])=>'<button type="button" data-id="eve66'+id+'" class="'+art36(pic)+'" aria-pressed="'+(id===eve66)+'"><strong>'+name+'</strong><span>'+who+'</span></button>').join('')+'</div>'
+}
 function privatePanel(){
   const k=kin37(c),l=c.life||{},n=turn37(c),stage=stage37(c),t=times37(c)
   const used=used37(c),off=c.seed!=null||c.stage!=='hub'
@@ -1075,16 +1085,17 @@ function privatePanel(){
     c.age<18?'':person37('kawiarnia','Miłość',lifestyle(c)<alone54?'Najpierw własne życie':'Kogo dziś poznasz?',null,lifestyle(c)<alone54?'Kup dwie rzeczy dla siebie, na przykład telefon i rower. Łatwiej kogoś poznać, gdy ma się o czym opowiadać · '+lifestyle(c)+' / '+alone54:'Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.',
       dates)
   const kid=k.kid?person37('dziecko',k.kid.name==='Zosia'?'Córka':'Syn',k.kid.name,null,nights37(c)?'Nieprzespane noce · energia −3 jeszcze przez '+(8-c.played+k.kid.played)+' '+form55(8-c.played+k.kid.played,'mecz','mecze','meczów'):(c.season-k.kid.season<1?'Pierwszy rok':years37(c.season-k.kid.season))+' · morale +1 po każdym meczu',''):''
-  const study=t.study.length?'<h4 class="line37">Dla siebie</h4><div class="ways37 solo37">'+(used?'':t.study.map((x,i)=>way37('kinstudy'+i,x.pic,x.name,x.cost,(k.study[x.id]||0)+' / '+x.need+' · Energia −'+x.energy+'<br>'+x.gain,off||x.cost>c.cash||c.energy<x.energy)).join(''))+'</div>'+
+  const study=t.study.length?'<div class="ways37 solo37">'+(used?'':t.study.map((x,i)=>way37('kinstudy'+i,x.pic,x.name,x.cost,(k.study[x.id]||0)+' / '+x.need+' · Energia −'+x.energy+'<br>'+x.gain,off||x.cost>c.cash||c.energy<x.energy)).join(''))+'</div>'+
     (used?t.study.map(x=>row(x.name,(k.study[x.id]||0)+' / '+x.need)).join(''):''):''
   const home=[k.own&&'Własny kąt',k.dog&&'Kapsel',k.house&&'Dom dla rodziców',k.done.prawko&&'Prawo jazdy',k.done.matura&&'Matura',k.done.studia&&'Dyplom',k.done.trener&&'Licencja trenerska',...(k.langs||[]).map(x=>'Język · '+x)].filter(Boolean)
   return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],age55(c.age)+' · Wolny czas','minor')+
-    '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>'+esc(k.turn===n?k.last:l.last||'')+'</b> · kolejny wolny wieczór po meczu':'<b>Masz jeden wolny wieczór.</b> Komu go oddasz?')+'</p>'+
+    '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>Wolny wieczór już za tobą.</b> Następny po meczu.':'<b>Masz jeden wolny wieczór.</b> Z kim go spędzisz?')+'</p>'+
+    doors66(k,!!study)+(eve66==='druzyna'?roomPanel38():eve66==='nauka'?study:
     person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
     person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
-    love+kid+study+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
-    (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+album37(k)+
-    guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór i oddajesz go jednej osobie. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
+    love+kid)+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
+    (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+(eve66==='bliscy'?album37(k):'')+
+    guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
 }
 // v38: five teammates from the real squad. A tap on a card gives him the free evening.
 function coachPanel40(){
@@ -1095,13 +1106,19 @@ function coachPanel40(){
 function roomPanel38(){
   if(!c.world)return ''
   const m=room38(c),used=used37(c),off=c.seed!=null||c.stage!=='hub'
-  return sub33('Twoja szatnia')+'<div class="room38">'+panorama('szatnia',used?'Wolny wieczór już za tobą':'Komu oddasz wolny wieczór?',used?'Następny po meczu':'Jeden wieczór · bliscy albo szatnia','minor')+
+  return '<div class="room38">'+
     keys38.map((key,i)=>{
       const {role,pic,rule,way:[title,bond,mood,energy,coach,squad]}=mates38[key],p=m.people[key]
       const gain=[effect37(bond,mood,energy),coach&&'Trener +'+coach,squad&&'Drużyna +'+squad].filter(Boolean).join(' · ')
       return btn('kinroom'+i,'<small>'+role+'</small><strong>'+esc(p.name)+'</strong><b>'+p.tie+' / 100</b>'+meter(p.tie)+'<span class="'+(p.tie>=70?'on':'')+'">'+(p.tie>=70?'':'Od 70 pkt · ')+rule+'</span>'+(used?'':'<em>'+title+'<i>'+gain+'</i></em>'),'mate38 '+art36(pic),off||used||c.energy+energy<0)
     }).join('')+
     guide('Jak działa szatnia?','To prawdziwi zawodnicy twojego klubu. Po transferze poznajesz nową szatnię, a przyjaźnie od 70 pkt zostają z tobą na zawsze. Twój gol to dla rywala o miejsce kolejny mecz na ławce, dlatego jego sympatię trudno utrzymać. Więź stygnie po 14 meczach bez kontaktu.')+'</div>'
+}
+// The way from the relations of the club to the evening with a teammate.
+function roomLink66(){
+  if(!c.world)return ''
+  const m=room38(c),used=used37(c)
+  return btn('room66','<small>Twoja szatnia</small><strong>Wieczór z kolegą z drużyny</strong><span>'+keys38.map(k=>esc(m.people[k].name)+' '+m.people[k].tie).join(' · ')+'</span><em'+(used?' class="off66">Wolny wieczór już za tobą':'>Wybierz kolegę')+' →</em>','link66 '+art36('szatnia'))
 }
 function imagePanel38(){
   const v=c.voice38,now=image38(c)
@@ -1829,6 +1846,8 @@ root.onclick=e=>{
   }
   else if(id==='sip')drinkFromBag(c)
   else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=stay65();spend37(c,id.slice(3,-1),n);collect(c);save();draw();y();return}
+  else if(id.startsWith('eve66')){const y=stay65();eve66=id.slice(5);draw();y();root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});return}
+  else if(id==='room66'){eve66='druzyna';draw();root.querySelector('#part-zycie')?.scrollIntoView({block:'start'});return}
   else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
   else if(id.startsWith('todo51x')){
     const x=[...todo51(c),...wait62(c)].find(x=>x.id===id.slice(7)),to=x?.go
