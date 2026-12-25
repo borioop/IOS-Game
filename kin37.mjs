@@ -5,7 +5,7 @@ import {teamData,upcoming} from './world.mjs'
 import {countries} from './season26.mjs'
 import {matchDay31} from './weather.mjs'
 import {character} from './character.mjs'
-import {perk50} from './shop.mjs'
+import {perk50,lifestyle} from './shop.mjs'
 import {chains40,text40} from './world40.mjs'
 import {chains38,mates38,keys38,room38,names38,farewellRoom38} from './room38.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
@@ -37,8 +37,10 @@ export const people37=[
  {name:'Sara',job:'fotografka',trait:'spontan',pic:'poznanie-sara',line:'Ma sto zdjęć piłki i ani jednego twojego uśmiechu'},
  {name:'Weronika',job:'pilotka',trait:'cierpliwosc',pic:'poznanie-weronika',line:'Czekacie na ten sam opóźniony lot'}
 ]
+export const alone54=2
 export function candidates37(c){
- if(c.age<18)return []
+ // v54: somebody new appears when the player has a life of his own.
+ if(c.age<18||lifestyle(c)<alone54)return []
  const free=people37.filter(p=>!kin37(c).past?.includes(p.name)),list=free.length?free:people37
  const i=turn37(c)%list.length
  return [list[i],list[(i+1)%list.length]].filter((p,j,a)=>a.indexOf(p)===j)

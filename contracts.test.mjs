@@ -30,7 +30,7 @@ test('failed talks never modify pay and impose a cooldown',()=>{
  assert.equal(c.world.talk,undefined)
  assert.equal(c.world.retry,9)
  assert.equal(c.salary,2)
- assert.equal(c.ties[0],70)
+ assert.equal(c.ties[0],65)
 })
 test('clean sheet and victory pay independently',()=>{
  const c=player()

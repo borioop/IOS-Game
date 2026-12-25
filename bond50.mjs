@@ -2,25 +2,26 @@
 // dressing room.
 import {hash31} from './transfers31.mjs'
 import {room38,keys38} from './room38.mjs'
+import {top54} from './risk54.mjs'
 const cap=x=>Math.max(0,Math.min(100,x))
 // ---- The trust of the coach -------------------------------------------------
 export const zones50=[
- {name:'Lista transferowa',rule:'Klub szuka ci wypożyczenia albo nowej drużyny',
-  down:['„Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej golem.”','„Nie ma cię w moich planach. Plany czasem się zmieniają, gdy ktoś mocno pobiega.”']},
+ {name:'Poza kadrą',rule:'Mecz oglądasz z trybun, a klub szuka ci nowej drużyny',
+  down:['„Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej na treningu.”','„Nie ma cię w moich planach. Plany czasem się zmieniają, gdy ktoś mocno pobiega.”']},
  {name:'Ławka rezerwowych',rule:'Wchodzisz w trakcie meczu',
   down:['„W sobotę zaczniesz na ławce. Jest wygodna, więc się nie przyzwyczajaj.”','„Dziś zaczyna ktoś inny. Patrz uważnie, bo wejdziesz w najgorszym momencie. Dla nich.”'],
   up:['„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”','„Zostajesz. Zacznij od ławki, a potem mnie do niej zniechęć.”']},
- {name:'Pierwszy skład',rule:'Grasz od początku, ale zapas zaufania jest mały',
-  down:['„Grasz dalej, tylko mam w zeszycie drugie nazwisko. Na razie ołówkiem.”','„Jeszcze jeden taki miesiąc i usiądziemy razem na ławce. Ja tam pracuję.”'],
-  up:['„Od dziś wychodzisz w pierwszym składzie. Koszulkę wyprasowałem osobiście.”','„Masz miejsce. Teraz spraw, żebym nie musiał o nim myśleć.”']},
- {name:'Pewne miejsce',rule:'Jeden słabszy mecz niczego nie zmienia',
+ {name:'Rotacja',rule:'Raz grasz od początku, raz wchodzisz z ławki',
+  down:['„Od teraz gracie na zmianę. Rotacja brzmi lepiej niż ławka, prawda?”','„Mam w zeszycie drugie nazwisko. Na razie ołówkiem, obok twojego.”'],
+  up:['„Czasem zaczniesz od początku. Przychodź w obu butach.”','„Wchodzisz do rotacji. Wywalcz sobie więcej niż co drugi mecz.”']},
+ {name:'Pierwszy skład',rule:'Grasz od początku',
   down:['„Spokojnie, grasz. O rzutach wolnych znowu decyduje trening, nie sympatia.”','„Nadal na ciebie liczę. Po prostu przestałem o tym mówić na głos.”'],
-  up:['„Twoje nazwisko wpisuję jako drugie. Pierwszy zawsze jest bramkarz.”','„Skład układam od ciebie. Nie mów reszcie, bo też chcą być pierwsi.”']},
- {name:'Zawodnik trenera',rule:'Próg rzutów wolnych i karnych niższy o 10 pkt',
-  up:['„Przy wolnych już nie pytam, kto strzela. Pytam tylko, w który róg.”','„Prezes chciał wiedzieć, kogo nigdy bym nie sprzedał. Odpowiedź zajęła mi sekundę.”']}
+  up:['„Od dziś wychodzisz w pierwszym składzie. Koszulkę wyprasowałem osobiście.”','„Masz miejsce. Teraz spraw, żebym nie musiał o nim myśleć.”']},
+ {name:'Pewne miejsce',rule:'Jedna akcja więcej, a próg rzutów wolnych niższy o 10 pkt',
+  up:['„Twoje nazwisko wpisuję jako drugie. Pierwszy zawsze jest bramkarz.”','„Prezes chciał wiedzieć, kogo nigdy bym nie sprzedał. Odpowiedź zajęła mi sekundę.”']}
 ]
 export const ease50=10
-export const bounds50=need=>[0,30,need,Math.min(84,need+14),85]
+export const bounds50=need=>[0,25,need,top54(need),85]
 export function zone50(trust,need){
  return bounds50(need).findLastIndex(x=>trust>=x)
 }

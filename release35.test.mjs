@@ -26,14 +26,14 @@ function season(c){
 test('training adds parts of a point, slows with level and age and stops at the potential',()=>{
   const c=player();c.scout35=80
   c.ability.fill(20)
-  assert.deepEqual(train35(c,0,3),{before:20,after:22.18,points:2.18,coach:false})
-  assert.equal(c.ability[0],22);assert.equal(value35(c,0),22.18)
+  assert.deepEqual(train35(c,0,3),{before:20,after:22.32,points:2.32,coach:false})
+  assert.equal(c.ability[0],22);assert.equal(value35(c,0),22.32)
   c.ability[1]=70;const young=train35(c,1,3).points
   c.age=31;c.ability[2]=70;assert.ok(train35(c,2,3).points<young/2)
   c.age=16;c.ability[3]=79;for(let i=0;i<9;i++)train35(c,3,3)
   assert.equal(value35(c,3),80);assert.equal(train35(c,3,3).points,0)
   c.ability[4]=20;c.shop={life:{},staff:{coach:9},deals:{},pairs:{}}
-  assert.ok(train35(c,4,3).points>2.18*1.2)
+  assert.ok(train35(c,4,3).points>2.32*1.2)
   assert.ok(c.ability.every(Number.isInteger))
 })
 test('good matches teach what was used, breaks cost little and only from the age of 21',()=>{
@@ -45,7 +45,7 @@ test('good matches teach what was used, breaks cost little and only from the age
   assert.deepEqual(fade35(d),[])
   d.age=25
   for(let i=0;i<600;i++){d.played++;fade35(d)}
-  assert.deepEqual(d.ability.map((v,i)=>value35(d,i)),[51,51,51,51,51])
+  assert.deepEqual(d.ability.map((v,i)=>value35(d,i)),[48,48,48,48,48])
 })
 test('the ceiling rises with seasons on the pitch and never sits below an old career',()=>{
   const c=player(),start=potential35(c)
@@ -156,7 +156,8 @@ test('ten seasons: nobody gets stuck, nobody drowns in money, matches bring at m
   const last=x=>x.years.at(-1),million=x=>last(x).cash/1e6
   const share=x=>last(x).ads/100/x.finances.slice(0,10).reduce((n,y)=>n+y.wages+y.awards+(y.other||0)+(y.fees||0),0)
   for(const x of [weak,good,great])assert.equal(x.years.length,10)
-  assert.ok(million(weak)>.05&&million(weak)<1,'weak '+million(weak))
+  // v54: who misses 85% of everything lives on the bench, and on the pay of one.
+  assert.ok(million(weak)>.02&&million(weak)<1,'weak '+million(weak))
   assert.ok(million(good)>3&&million(good)<14,'good '+million(good))
   assert.ok(million(great)>8&&million(great)<28,'great '+million(great))
   assert.ok(last(weak).ovr>=38&&last(good).ovr>=60&&last(great).ovr>=78,[weak,good,great].map(x=>last(x).ovr).join())

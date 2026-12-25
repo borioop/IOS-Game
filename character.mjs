@@ -29,7 +29,7 @@ export function rememberChoice(c,e){
 export function chemistry(c,national){
  const id=national?c.world.nation:c.world.me
  const series=c.character20?.units?.[id]||[]
- const trust=national?c.world.trust:c.ties[1]
+ const trust=national?c.world.nation54?.crew??50:c.ties[1]
  const score=cap(50+(trust-50)*.4+series.reduce((a,b)=>a+b,0))
  return {id,score,support:(score-50)/50}
 }

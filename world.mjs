@@ -1,3 +1,4 @@
+import {call54,worth54,cut54,release54,silence54,fee54,years54} from './risk54.mjs'
 import {seats42} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
@@ -36,7 +37,10 @@ const generation=teams.length*11
 export function academy(c,i){
   const groups=leagues.filter(([,n,t])=>n===(c.origin??0)&&t===3)
   const group=groups[i%groups.length][3]
-  return group[(Math.floor(i/groups.length)+(c.report?.seed??0)%group.length)%group.length]
+  const at=Math.floor(i/groups.length)+(c.report?.seed??0)%group.length,pick=k=>group[(at+k)%group.length]
+  // v54: an excellent trial brings scouts of better academies.
+  const more=(c.trial||0)>=14?6:(c.trial||0)>=8?3:0
+  return more?range(more).map(pick).sort((a,b)=>base31[b]-base31[a])[0]:pick(0)
 }
 export function team(id){return teamData[id][0]}
 export function seasonLabel(n){return (2025+n)+'/'+String(2026+n).slice(-2)}
@@ -77,10 +81,11 @@ export function selection(c){
   if(c.world.quit49)return 'Koniec gry w kadrze'
   if(leagues[division(c.world)][2]>2)return 'Wymagany awans na drugi poziom rozgrywkowy'
   if(reputation(c)<45&&!form27(c).excellent)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
-  return ''
+  // v54: a name is not enough. The last matches decide who gets the letter.
+  return call54(c)
 }
 export function reputation(c){return clamp(Math.round(overall(c)*.58+starRating(c)*1.5+c.form*1.6+c.ties[2]*.14+Math.min(18,c.goals*.6)+sponsors(c)*3))}
-export function value(c){return Math.round(0.9*(1+reputation(c)+c.world.stars*2+c.world.medals*4)**2/5)}
+export function value(c){return Math.round(worth54(c.age)*0.9*(1+reputation(c)+c.world.stars*2+c.world.medals*4)**2/5)}
 export function startWorld(c,nation=0){
   if(c.world||c.club==null)return
   const w=c.world={version:2,localNames:true,starVersion:2,signedSR:starRating(c),seed:(c.report?.seed||71357),me:academy(c,c.club),nation:nationalIds[nation],caps:0,trust:45,stars:0,medals:0,
@@ -567,7 +572,7 @@ function resolve(c,r){
   }
   if(r){
     w.last=t.name+' · '+stage
-    if(national){w.caps++;w.trust=clamp(w.trust+(r.rating>=7?4:-2))}
+    if(national){w.caps++;if(!r.bars54)w.trust=clamp(w.trust+(r.rating>=7?4:-2))}
     else{
       w.tenure++
       const status=['Ulubieniec','Ikona','Legenda'][[100,250,500].indexOf(w.tenure)]
@@ -661,7 +666,12 @@ function renew35(c){
   const w=c.world
   if(w.loan)return
   const now=Math.round(wage35({interest:reputation(c),power:w.power[w.me],star:starRating(c),age:c.age+1})*(w.role31?roles31[2].pay:1))
-  if(now<=c.salary)return
+  if(now<=c.salary){
+    // v54: from 32 on a new deal may be a smaller one.
+    const less=cut54(now,c.salary,c.age+1)
+    if(less<c.salary){c.log.unshift('Nowa umowa · pensja '+Math.round(c.salary*100)+' → '+less*100+' zł za mecz');c.salary=less;c.cut54=(c.cut54||0)+1}
+    return
+  }
   c.log.unshift('Nowa umowa · pensja '+Math.round(c.salary*100)+' → '+now*100+' zł za mecz')
   c.salary=now
 }
@@ -688,8 +698,9 @@ export function openLate49(c){
 function market(c,summer,only){
   const w=c.world
   if(w.loan||summer&&c.age>=40)return
-  const listed=c.ties[0]<30,fold=summer&&w.fold40===w.me,forced=summer&&(fold||c.ties[0]<18&&(w.until??0)<=c.season+1)
   const scout=scouting31(c),{output,reach,ability}=scout
+  const listed=c.ties[0]<25,fold=summer&&w.fold40===w.me,ends=(w.until??0)<=c.season+1,over=summer&&!fold&&ends&&release54(c,output)
+  const forced=summer&&(fold||over||c.ties[0]<32&&ends)
   const count=1+Number(rand(w)<.25+output/90)+Number(rand(w)<(output-25)/70)+Number(!!(w.request||listed||c.shop?.staff?.agent&&rand(w)<.5))
   const pool=bidders31(c,scout)
   const picks=only?[]:pool.slice(0,Math.min(4,count))
@@ -703,10 +714,13 @@ function market(c,summer,only){
     picks.push({id});tipped.set(id,tip.kind)
   }
   if(!only&&c.ev49){c.ev49.tips=[];if(summer)delete c.ev49.pull}
-  if(!picks.length)picks.push({id:w.divisions[division(w)].find(id=>id!==w.me)})
+  // v54: the telephone of a veteran does not have to ring.
+  const quiet=!only&&!tipped.size&&!fold&&silence54(c,output)
+  if(quiet)picks.length=0
+  else if(!picks.length)picks.push({id:w.divisions[division(w)].find(id=>id!==w.me)})
   // From 30 on the childhood club asks every summer.
   const home=c.home35?.id
-  if(summer&&home!=null&&home!==w.me&&c.age>=30){
+  if(summer&&home!=null&&home!==w.me&&c.age>=30&&!quiet){
     const at=picks.findIndex(p=>p.id===home)
     if(at>=0)picks.splice(at,1)
     else if(picks.length>3)picks.pop()
@@ -714,13 +728,13 @@ function market(c,summer,only){
   }
   // A coach who trusted the player and moved up asks for him.
   const call=w.call40?.season===c.season&&w.call40.club!==w.me?w.call40:null
-  if(call){
+  if(call&&!quiet){
     const at=picks.findIndex(p=>p.id===call.club)
     if(at>=0)picks.splice(at,1)
     else if(picks.length>3)picks.pop()
     picks.push({id:call.club})
   }
-  const wantsLoan=!only&&!summer&&(listed||c.ties[0]<45)
+  const wantsLoan=!only&&!summer&&!quiet&&(listed||c.ties[0]<45)
   if(wantsLoan){
     // A loan only makes sense where the player would actually play.
     const regular=pool.concat(bidders31(c,{...scout,reach:Math.max(28,Math.min(reach,Math.round(ability+output*.1+12)))})).find(p=>p.role<2)
@@ -734,15 +748,17 @@ function market(c,summer,only){
     const rate=wage35(deal)*roles31[role].pay
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
     const tip=loan?undefined:tipped.get(id),more={derby:1.35,far:3,sell:1.1}[tip]||1
-    return {id,years:1+Math.floor(rand(w)*3),reaction:tip==='derby'?-30:tip==='sell'?0:fold?0:country(id)===country(w.me)?-15:-5,
-      salary:Math.max(2,Math.round(Math.max(rate,raise,tip==='far'?c.salary:0)*more)),
+    const years=1+Math.floor(rand(w)*3),salary=Math.max(2,Math.round(Math.max(rate,raise,tip==='far'?c.salary:0)*more))
+    return {id,years,reaction:tip==='derby'?-30:tip==='sell'?0:fold?0:country(id)===country(w.me)?-15:-5,
+      salary,
       bonus:Math.max(1,Math.round(wage35({...deal,share:1/120}))),
-      fee:c.shop?.staff.agent?Math.ceil(value(c)/80)*(1+(c.shop.rank48?.agent||0)):0,loan,role,bench:role>1,
+      // v54: every season above the first is paid for when the ink is dry.
+      fee:(c.shop?.staff.agent?Math.ceil(value(c)/80)*(1+(c.shop.rank48?.agent||0)):0)+(loan?0:(years-1)*fee54(salary)),loan,role,bench:role>1,
       ...(tip?{tip49:tip}:{}),
       why:tip?why49[tip]:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
   })
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
-  w.market={summer,listed:listed&&!only,forced,...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
+  w.market={summer,listed:listed&&!only,forced,...(over?{over54:true}:{}),...(quiet?{quiet54:true}:{}),...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
 export function requestMove(c){
   const w=c.world
@@ -1075,7 +1091,7 @@ export function advance(c){
     c.age++;c.season++
     if(c.age>30){
       const care=Number(!!c.shop?.staff?.physio)+Number((c.well22?.healthy||0)>=25)
-      c.ability=c.ability.map((v,i)=>Math.max(1,v-Math.max(i<2?1:0,Math.ceil((c.age-30)/(i<2?2:5))-(i<2?care:Math.min(1,care)))))
+      c.ability=c.ability.map((v,i)=>Math.max(1,v-years54(c.age,i,care)))
     }
     if(c.well22)c.well22.healthy=0
     season(c)

@@ -5332,9 +5332,98 @@ Strzał!|Shot!
 Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|You start the match at full strength. Tiredness tells below 60%
 pkt, technika i podania|pts, technique and passing
 Liczy się pięć ostatnich ocen|The last five ratings count
-z 20 pkt. W ważnej chwili strzałka mniej drży|of 20 pts. At a big moment your aim shakes less
+z 10 pkt. W ważnej chwili strzałka mniej drży|of 10 pts. At a big moment your aim shakes less
 Im wyższa, tym łatwiej trafić czysto w piłkę|The higher it is, the easier it is to strike the ball cleanly
 Wykonujesz rzuty wolne i karne|You take free kicks and penalties
 Rzuty wolne i karne dostaniesz od|You get free kicks and penalties from
 Rzuty wolne i karne|Free kicks and penalties
+opanowanie +6, jedna umiejętność nie osłabnie|composure +6, one skill will not fade
+energii po trzech meczach, uraz krótszy o tydzień|energy after three matches, an injury a week shorter
+przed każdym meczem|before every match
+Sponsor napojów daje ci 20% zniżki.|Your drinks sponsor gives you 20% off.
+Zgrzewka izotoników|Pack of sports drinks
+Pięć sztuk w cenie czterech|Five for the price of four
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on fans, a phone, lifestyle and your foundation. Four deals at once at most, each for 10 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 brands leave and only return after 15 matches. A new deal lifts the relationship to at least 45.
+Marka obrażona|The brand is offended
+wróci za|back in
+Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Every item adds its own small effect. Items lift morale to at most
+Dom i pojazdy razem dają najwyżej|Your home and vehicles together give at most
+Im wyżej, tym trudniej o kolejne punkty|The higher it is, the harder it gets to gain more
+Średnia ostatnich ocen|Average of recent ratings
+Codzienność w szatni|Everyday life in the dressing room
+Pamięć trybun|What the stands remember
+Nastrój idzie za formą|Mood follows form
+Marki patrzą na formę i nazwisko|Brands watch your form and your name
+Poza kadrą meczową|Left out of the squad
+Selekcjoner odmładza kadrę|The national coach wants a younger squad
+Selekcjoner stawia na innych|The national coach prefers others
+potrzeba średniej ocen|average rating needed
+Po słabych meczach w kadrze wracasz do klubu|After poor games for your country you go back to your club
+Wiek|Age
+„Doświadczenie szanujemy. Metrykę też umiemy czytać.”|“We respect experience. We can also read a date of birth.”
+Słaba seria|Poor run
+„Liczby ładne, ale z zeszłego miesiąca. Ostatnie mecze widzieliśmy wszyscy.”|“Nice numbers, but from last month. We all saw the last few games.”
+„Dopiero wróciłeś po urazie. Doktor prosi, żebyśmy się nie spieszyli.”|“You have only just come back from injury. The doctor asks us not to rush.”
+Budżet|Budget
+„Twój agent zna rynek, a ja znam naszą kasę. Ona zna jeszcze mniej cyfr.”|“Your agent knows the market, I know our till. The till knows even fewer digits.”
+Długa umowa|Long contract
+„Umowa obowiązuje jeszcze długo. Nam się nie spieszy.”|“Your contract still has years to run. We are in no hurry.”
+Mocna kadra|Strong squad
+„Na twojej pozycji mam jeszcze dwóch ludzi. Obaj w formie.”|“I have two more men in your position. Both in form.”
+Mocny argument|Strong argument
+Dobry argument|Good argument
+Słaby argument|Weak argument
+Poza kadrą|Out of the squad
+Mecz oglądasz z trybun, a klub szuka ci nowej drużyny|You watch from the stands while the club looks for a new team for you
+„Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej na treningu.”|“We are looking for a club where you will play. You can still change my mind. Training is the best place for it.”
+Rotacja|Rotation
+Raz grasz od początku, raz wchodzisz z ławki|Sometimes you start, sometimes you come off the bench
+„Od teraz gracie na zmianę. Rotacja brzmi lepiej niż ławka, prawda?”|“From now on you two take turns. Rotation sounds better than the bench, right?”
+„Mam w zeszycie drugie nazwisko. Na razie ołówkiem, obok twojego.”|“There is a second name in my notebook. Only in pencil for now, next to yours.”
+„Czasem zaczniesz od początku. Przychodź w obu butach.”|“You will start now and then. Turn up in both boots.”
+„Wchodzisz do rotacji. Wywalcz sobie więcej niż co drugi mecz.”|“You are in the rotation. Earn yourself more than every other match.”
+Grasz od początku|You start
+Jedna akcja więcej, a próg rzutów wolnych niższy o 10 pkt|One more chance and a free-kick threshold 10 pts lower
+Podpisz aneks, by zaczęła obowiązywać.|Sign the annex to bring it into force.
+Klub idzie na kompromis|The club meets you halfway
+Klub odmawia. Na to nie ma już budżetu.|The club refuses. There is no budget left for that.
+Za słaby argument. Klub czeka na lepsze wyniki.|The argument is too weak. The club is waiting for better results.
+Argument dobry, ale prezes mówi nie. Spróbuj inną kartą.|A good argument, but the chairman says no. Try another card.
+Klub zerwał rozmowy. Trener −10. Wróć po 4 meczach.|The club broke off the talks. Coach −10. Come back after 4 matches.
+Trener widział twój trening|The coach saw you train
+Trener widzi, że się nie poddajesz|The coach sees that you do not give up
+w wypłacie|in your pay
+Polecenie mentora|Your mentor's recommendation
+Zna go tylko agent|Only an agent knows it
+Klub odpowiada|The club answers
+od razu|at once
+Łatwy warunek|Easy term
+Średni warunek|Medium term
+Trudny warunek|Hard term
+Każdego argumentu użyjesz tylko raz.|You can use each argument only once.
+Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Choose a change, then an argument. A strong argument raises the chance, but the club may still refuse or meet you halfway. When it loses patience the talks end without an annex and cost 10 pts of the coach's trust.
+Telefon milczy|The phone is silent
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|The club is not renewing your contract and nobody else has made an offer. You can hang up your boots with your head held high.
+W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Nobody asked about you in this window. You stay at your club. A good autumn can change that.
+Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|The club thanks you for the years together and is not renewing your contract. Choose a new club.
+Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|A captain gets an extra 10% of his wage for every appearance, at least 100 zł. While aiming he can move a teammate by up to 6 metres.
+Musisz grać na pierwszym lub drugim poziomie rozgrywek. Reputację zastąpi średnia 8,0 z pięciu ostatnich występów ligowych, dziś|You must play at the first or second league level. An average of 8.0 from your last five league games can replace reputation, today
+Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.|Three poor games in a row for your country mean a break of eight club matches. From the age of 34 the national coach asks for an average of 7.2.
+Relacje w kadrze|Relationships in the national team
+Drużyna narodowa|National team
+Kibice kadry|National team fans
+Czemu osobno?|Why separately?
+Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.|A match for your country changes only these three. Nobody at your club loses faith in you over a poor night for the national team.
+Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.|You start with 45 points of trust out of 100. It grows after good games for your country and falls after poor ones. You must meet both conditions.
+Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.|You watch this match from the stands. Training and time with the coach win his trust back.
+Rotacja zaczyna się od|Rotation starts at
+pkt, a pierwszy skład od|pts, the first team at
+pkt. Zaufanie idzie za średnią pięciu ostatnich ocen.|pts. Trust follows the average of your last five ratings.
+Najpierw własne życie|A life of your own first
+Kup dwie rzeczy dla siebie, na przykład telefon i rower. Łatwiej kogoś poznać, gdy ma się o czym opowiadać|Buy two things for yourself, such as a phone and a bike. It is easier to meet someone when you have something to talk about
+Mecz z trybun|A match from the stands
+Decyzja trenera|The coach's decision
+decyzja trenera|the coach's decision
+U siebie zmieniają frekwencję o|At home they change the attendance by
+jednorazowo|one-off
 `

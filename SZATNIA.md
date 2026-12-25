@@ -170,6 +170,15 @@ Wygrany finał, mistrzostwo, awans i przegrany finał mają scenę na cały ekra
 - Zawodnika meczu wybiera `world.mjs` spośród wszystkich po policzeniu ocen.
 - Opis i pomiary: `AUDYT-v53.md`. Testy: `release53.test.mjs`, `release53-smoke.cjs`.
 
+## Wersja 54 · kariera z ryzykiem
+
+`risk54.mjs` trzyma wszystkie progi: dokąd dążą paski relacji (`aims54`, `drift54`),
+rotację i trybuny (`start54`, `left54`), minuty rezerwowego (`minutes54`), szanse
+i odpowiedzi klubu w rozmowach (`odds54`, `counters54`), osobne paski kadry
+(`bars54`, `enter54`, `leave54`) oraz wiek (`worth54`, `years54`, `fall54`,
+`release54`, `silence54`). Losowość rozmów jest stała dla kariery, więc ponowne
+uruchomienie gry niczego nie zmienia. Opis zmian: `AUDYT-v54.md`.
+
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).

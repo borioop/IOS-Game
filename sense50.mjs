@@ -19,14 +19,14 @@ export function sense50(c){
   ['Relacje',[
    ['Trener',c.ties[0],zone.name+'. '+zone.rule],
    ['Drużyna',c.ties[1],'Daje '+dec(c.ties[1]*.03)+' z 3 akcji w meczu. Zgranie zmienia celność partnerów o '+signed(w?chemistry(c,false).support*8:0)+' pkt'],
-   ['Kibice',c.ties[2],'Dokładają '+Math.round(c.ties[2]*.14)+' z 14 pkt reputacji i przyciągają lepszych sponsorów'],
+   ['Kibice',c.ties[2],'Dokładają '+Math.round(c.ties[2]*.14)+' z 14 pkt reputacji i przyciągają lepszych sponsorów. U siebie zmieniają frekwencję o '+signed((c.ties[2]-50)*.16,0)+'%'],
    ...(c.life?.since?[['Partnerka',c.ties[3]||0,(c.ties[3]||0)>=70?'Po urazie wracasz z morale wyższym o 4 dodatkowe punkty':(c.ties[3]||0)<30?'Związek wisi na włosku. Znajdź dla niej czas':'Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem']]:[]),
    ['Sponsorzy',c.ties[4]||0,(c.ties[4]||0)<33?'Poniżej 33 pkt marka zrywa umowę':'Im wyżej, tym większa wypłata sponsora po meczu']
   ]],
   ['Dyspozycja',[
    ['Energia',c.energy+'%',tired>40?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(45*tired53(tired/100))+'%':'Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%'],
-   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt, technika i podania '+signed(c.form*.6)+'%. Liczy się pięć ostatnich ocen'],
-   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt. W ważnej chwili strzałka mniej drży'],
+   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*.6)+' pkt, technika i podania '+signed(c.form*.6)+'%. Liczy się pięć ostatnich ocen'],
+   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.1)+' z 10 pkt. W ważnej chwili strzałka mniej drży'],
    ...(next?[['Najbliższy mecz',next.limit,'Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie']]:[])
   ]],
   ['Umiejętności',[

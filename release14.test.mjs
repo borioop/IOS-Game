@@ -17,6 +17,8 @@ test('academy follows origin, independent of nationality',()=>{
 })
 test('one personal meeting per fixture, relationship milestones and expenses',()=>{
  const c=player();c.age=18
+ assert.equal(timeTogether(c,0),false,'first a life of his own')
+ c.shop={...c.shop,life:{...c.shop?.life,personal:2,durability:40}}
  assert.ok(timeTogether(c,0));assert.equal(timeTogether(c,0),false)
  c.played++;c.ties[3]=66
  const before=recovery(c)

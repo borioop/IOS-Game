@@ -73,8 +73,9 @@ test('v47: eight bars grow only from good actions',()=>{
 const made=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0});sign(c,0);c.event=false;return c}
 const played=(seed,over={})=>({seed,score:[1,1],goals:1,assists:0,success:4,attempts:6,rating:7.4,passes:4,completedPasses:3,shots:2,onTarget:1,wonDuels:0,duels:0,minutes:90,energyUsed:20,actions:[],timeline:[],workRate:'medium',...over})
 test('v47: work rate changes the number of chances and the coach sees it',()=>{
- const c=made();c.ties[1]=70;c.seed=4;const at=rate=>{c.rate=rate;return setup(c)}
+ const c=made();c.ties[0]=c.ties[1]=70;c.ability.fill(60);c.seed=4;const at=rate=>{c.rate=rate;return setup(c)}
  assert.equal(at('high').limit-at('medium').limit,2);assert.equal(at('medium').limit-at('low').limit,2);assert.equal(at('high').rights.role47,'Napastnik')
+ c.ties[0]=c.ties[1]=55
  const go=o=>{const d=structuredClone(c);settle(d,played(4,o));return d}
  assert.equal(go({workRate:'high'}).ties[0]-go({}).ties[0],1);assert.equal(go({workRate:'low',success:2}).ties[0]-go({success:2}).ties[0],-1)
  assert.equal(go({selfish47:3}).ties[1]-go({}).ties[1],-2);assert.equal(go({key47:1}).ties[2]-go({}).ties[2],1)
@@ -93,7 +94,8 @@ test('v47: every change of a relation has its reason',()=>{
 test('v47: the first match for a club counts double',()=>{
  const a=made(),b=structuredClone(a);b.world.tenure=3
  for(const c of [a,b]){c.seed=4;c.ties=[30,30,30,0,0];settle(c,played(4,{goals:0,score:[1,1],success:5}))}
- assert.ok(a.ties[0]-30>=2*(b.ties[0]-30)-2&&a.ties[0]>b.ties[0]);assert.ok(a.report.why47.some(x=>/× 2/.test(x.t)))
+ const won=c=>c.report.why47.find(x=>x.i===0&&/Udane akcje/.test(x.t)).d
+ assert.equal(won(a),2*won(b));assert.ok(a.ties[0]>b.ties[0]);assert.ok(a.report.why47.some(x=>/× 2/.test(x.t)))
 })
 test('v47: the shoot-out of the player decides his tie',()=>{
  for(const won of [true,false]){

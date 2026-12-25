@@ -10,7 +10,8 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 export function wage35({interest,power,star,age,share=1/24}){
   const level=2**(Math.max(0,power-45)/10)-1
   const standing=clamp(.1+.09*star,0,1)*(age<=18?.5:age<=20?.7:age<=22?.85:1)
-  return (interest+power)*share*(1+level*standing)
+  // v54: from 32 on a contract gets shorter and thinner.
+  return (interest+power)*share*(1+level*standing)*(age<32?1:Math.max(.25,.92-.09*(age-32)))
 }
 export const firms35=[
   {id:'bistro',name:'Restauracja',price:2500,season:4,text:'Stolik dla rodziny, drużyny i sąsiadów'},

@@ -10,6 +10,8 @@ const files=photoNames()
 const player=(o={})=>{
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,origin:0})
  sign(c,0);c.event=false;c.cash=1e5
+ // Two things of his own: from v54 on nobody new appears before that.
+ c.shop={wear:0,pairs:{},life:{personal:2,durability:50},staff:{},deals:{}}
  return Object.assign(c,o)
 }
 const quiet={score:[1,0],goals:0,assists:0}

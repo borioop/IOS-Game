@@ -1,6 +1,8 @@
 import {activeStyle30} from './character.mjs'
 import {perk50} from './shop.mjs'
 import {starRating,team,recordFee} from './world.mjs'
+import {counters54,odds54,fee54} from './risk54.mjs'
+import {hash31} from './transfers31.mjs'
 
 export const terms={salary:'Pensja',bonus:'Gol',assist:'Asysta',win:'Wygrana',clean:'Czyste konto',years:'Dodatkowy sezon',fee:'Za podpis',streak:'Trzy wygrane z rzędu',release:'Swoboda transferu'}
 export function eligibility(c){
@@ -13,6 +15,7 @@ export function eligibility(c){
 // v51: talks that can start now and cost nothing. Below 55 the coach takes the
 // request badly, so it is not advertised. Talks already open can be finished.
 export const talks51=c=>!!c.world?.talk||!!c.world&&!eligibility(c)&&c.ties[0]>=55
+export const cost54=key=>key==='salary'||key==='release'?3:key==='fee'||key==='win'?2:1
 export function raise22(c,key){
  if(key==='years'||key==='release')return 1
  return Math.max(key==='fee'?3:1,Math.round(c.salary*(key==='fee'?1.5:key==='salary'?.15:.06)))
@@ -39,7 +42,9 @@ export function negotiate(c,action,key,index){
     if(style?.argument)cards.push([style.name+' · osobowość',style.argument])
     if(c.kin37?.done.studia)cards.push(['Dyplom uczelni',3])
     if(agent)cards.push(['Agent · analiza rynku',3])
-    w.talk={cards,agent,patience:perk50(c,2)?4:3,full:perk50(c,2)?4:3,room:2+Math.floor(w.power[w.me]/35),changes:{},message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
+    const room=2+Math.floor(w.power[w.me]/35)
+    // v54: the club has read the papers too. It answers some of the cards.
+    w.talk={cards,agent,patience:perk50(c,2)?4:3,full:perk50(c,2)?4:3,room,counters:counters54(c,cards,room),changes:{},fair54:true,message:'Wybierz warunek i argument. Każdej karty możesz użyć raz.'}
     delete w.notice
     return
   }
@@ -51,8 +56,9 @@ export function negotiate(c,action,key,index){
       w.terms??={}
       for(const field of ['assist','win','clean','streak','release'])w.terms[field]=(w.terms[field]||0)+(a[field]||0)
       w.until=(w.until??c.season+1)+(a.years||0)
-      c.cash+=(a.fee||0)
-      recordFee(c,a.fee)
+      const fee=(a.fee||0)+(a.years?t.extra54||0:0)
+      c.cash+=fee
+      recordFee(c,fee)
       w.signedSR=starRating(c)
       w.notice='Podpisano aneks do kontraktu.'
       c.log.unshift(w.notice)
@@ -61,18 +67,22 @@ export function negotiate(c,action,key,index){
     return
   }
   if(action!=='bid'||!Object.hasOwn(terms,key)||!t.cards[index]||t.changes[key]||key==='release'&&w.terms?.release||key==='clean'&&c.role!=='Obrońca')return
-  const cost=key==='salary'||key==='release'?3:key==='fee'||key==='win'?2:1
+  const cost=cost54(key)
   const strength=t.cards[index][1]
   t.cards[index]=null
-  if(strength>=cost&&t.room>=cost){
-    t.changes[key]=raise22(c,key)
+  const full=raise22(c,key),chance=t.fair54?odds54(c,t,cost,strength):Number(strength>=cost)
+  // The same answer after a restart: only another card or another day changes it.
+  const roll=hash31(c.number||0,c.season,c.played,index*11+key.length*7+key.charCodeAt(0)),half=roll>=chance&&roll<chance+.18&&full>1&&!['years','release'].includes(key)
+  if(t.room>=cost&&(roll<chance||half)){
+    t.changes[key]=half?Math.max(1,Math.round(full/2)):full
+    if(key==='years')t.extra54=fee54(c.salary)
     t.room-=cost
-    t.message='Klub zgadza się na zmianę · '+terms[key]+'. Potwierdź aneks, by zaczęła obowiązywać.'
+    t.message=(half?'Klub idzie na kompromis · ':'Klub zgadza się na zmianę · ')+terms[key]+'. Podpisz aneks, by zaczęła obowiązywać.'
   }else{
-    t.message=t.room<cost?'Klub odmawia ze względu na budżet.':'Za słaby argument. Trener chce lepszych wyników.'
+    t.message=t.room<cost?'Klub odmawia. Na to nie ma już budżetu.':strength<cost?'Za słaby argument. Klub czeka na lepsze wyniki.':'Argument dobry, ale prezes mówi nie. Spróbuj inną kartą.'
     if(!--t.patience){
-      c.ties[0]=Math.max(0,c.ties[0]-5)
-      w.notice='Klub zerwał rozmowy. Trener −5. Wróć po 4 meczach.'
+      c.ties[0]=Math.max(0,c.ties[0]-10)
+      w.notice='Klub zerwał rozmowy. Trener −10. Wróć po 4 meczach.'
       w.retry=c.played+4
       delete w.talk
     }

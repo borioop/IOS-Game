@@ -9,6 +9,7 @@ import {clock31,at31,tick31,end31,label31} from './clock31.mjs'
 import {climate,average31,matchDay31} from './weather.mjs'
 import {base31,rating31,goals31} from './ratings31.mjs'
 import {rookie,sign,settle,resume,setup,trustNeeded31,bench} from './career.mjs'
+import {top54} from './risk54.mjs'
 import {teamData,team,division,strength31,watchers31,talk31,split31,package31,accept} from './world.mjs'
 import {leagues} from './season26.mjs'
 
@@ -202,7 +203,7 @@ test('one basic offer with a fixed salary; talks can improve it and patience run
  resume(c)
  if(role>=2){
   assert.ok(trustNeeded31(c)>42&&bench(c),'starts among the substitutes')
-  c.ties[0]=trustNeeded31(c);c.energy=100
+  c.ties[0]=top54(trustNeeded31(c));c.energy=100
   assert.ok(!bench(c),'and can win a place')
  }
 })

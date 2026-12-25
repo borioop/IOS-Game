@@ -5,7 +5,8 @@ import {budgetAction,budgetPanel} from './savings23.mjs'
 import {firmsPanel35,homePanel35,legacyAction35,yearRows35} from './legacy35.mjs'
 import {full35,potential35,value35} from './growth35.mjs'
 import {status22,journal25} from './promises22.mjs'
-import {raise22} from './contracts.mjs'
+import {raise22,cost54} from './contracts.mjs'
+import {marks54,bars54,names54,left54,top54,fee54,force54,label54,odds54} from './risk54.mjs'
 import {people21} from './memory21.mjs'
 import {character,chemistry,styles30} from './character.mjs'
 import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
@@ -27,7 +28,7 @@ import {ask50} from './gear50.mjs'
 import {zones50,zone50,who50,rounds50,gains50,cost50,ring50,shut50,open50,calls50,close50} from './bond50.mjs'
 import {sense50} from './sense50.mjs'
 import {podium50} from './money35.mjs'
-import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
+import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37,alone54} from './kin37.mjs'
 import {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {styles47,steps47,level47} from './form47.mjs'
 import {todo51} from './todo51.mjs'
@@ -238,19 +239,23 @@ function contractPage(){
   if(!t)return header+(w.notice?'<p>'+w.notice+'</p>':'')+(eligibility(c)?'<p>'+eligibility(c)+'</p>':btn('talkOpen','Rozpocznij rozmowy','primary'))+crown+position48Panel()+btn('club','Wróć do klubu')
   const pending=Object.keys(t.changes)
   const choices=fields.filter(k=>!t.changes[k]&&!(k==='release'&&last.release))
-  const cost=k=>k==='salary'||k==='release'?3:k==='fee'||k==='win'?2:1
-  const gain=k=>k==='release'?'Prośba o transfer bez kary':k==='years'?'Umowa dłuższa o sezon':k==='fee'?'+'+cashLabel(raise22(c,k))+' jednorazowo':cashLabel(current[k]||0)+' → '+cashLabel((current[k]||0)+raise22(c,k))
+  const cost=cost54
+  const gain=k=>k==='release'?'Prośba o transfer bez kary':k==='years'?'Umowa dłuższa o sezon · od razu '+cashLabel(fee54(c.salary)):k==='fee'?'+'+cashLabel(raise22(c,k))+' jednorazowo':cashLabel(current[k]||0)+' → '+cashLabel((current[k]||0)+(t.changes[k]??raise22(c,k)))
   const args=t.cards.filter(Boolean)
   const selected=choices.includes(t.selected)?t.selected:null
   const accepted=pending.map(k=>row(terms[k],gain(k))).join('')
-  const status='<div class="paper">'+row('Budżet rozmów',t.room+' pkt')+row('Możliwe odmowy',t.patience+' / '+(t.full||3))+'</div>'
+  // v54: only an agent knows what is left in the club's drawer.
+  const status='<div class="paper">'+row('Budżet rozmów',t.agent?t.room+' pkt':'Zna go tylko agent')+row('Cierpliwość klubu',t.patience+' / '+(t.full||3))+'</div>'+
+    (t.counters?.length?'<div class="paper counters54"><h3>Klub odpowiada</h3>'+t.counters.map(x=>row(x.name,t.cards[x.card]?t.cards[x.card][0].split(' · ')[0]+' −1':'')+'<p>'+x.text+'</p>').join('')+'</div>':'')
+  const hard=['','Łatwy warunek','Średni warunek','Trudny warunek']
+  const verdict=a=>{if(!t.agent)return force54(a[1]);const [,label]=cost(selected)>t.room?['low','Brak budżetu']:label54(odds54(c,t,cost(selected),a[1]));return force54(a[1])+' · '+label}
   const actions=t.room&&args.length&&choices.length?(selected?
     panorama('argument',terms[selected],'Krok 2 · wybierz argument','minor')+
-    '<p>'+gain(selected)+'. Potrzebujesz argumentu o sile co najmniej '+cost(selected)+'. Każdego użyjesz tylko raz.</p>'+
-    t.cards.map((a,i)=>a?btn('arg'+i,'<strong>'+a[0]+'</strong><small>Siła '+a[1]+' · '+(a[1]>=cost(selected)?'Klub przyjmie':'Klub odmówi')+'</small>','friendly stat '+proof(a[0])):'').join('')+btn('backTerms','Zmień warunek'):
+    '<p>'+gain(selected)+'. '+hard[cost(selected)]+'. Każdego argumentu użyjesz tylko raz.</p>'+
+    t.cards.map((a,i)=>a?btn('arg'+i,'<strong>'+a[0]+'</strong><small>'+verdict(a)+'</small>','friendly stat '+proof(a[0])):'').join('')+btn('backTerms','Zmień warunek'):
     panorama('warunek','Co chcesz poprawić?','Krok 1 · wybierz warunek','minor')+
-    '<p>Wybierz zmianę, potem argument. Za zaakceptowaną zmianę wydasz punkty budżetu. Gdy skończą się odmowy, rozmowy upadają bez aneksu i kosztują 5 pkt zaufania trenera.</p>'+
-    choices.map(k=>btn('term'+fields.indexOf(k),'<strong>'+terms[k]+'</strong><span>'+gain(k)+'</span><small>'+cost(k)+' pkt · '+(cost(k)>t.room?'Brak budżetu':args.some(a=>a[1]>=cost(k))?'Masz argument':'Brak mocnego argumentu')+'</small>','askTerm',cost(k)>t.room)).join('')):'<p>Nie ma już dostępnych zmian. Zakończ rozmowy.</p>'
+    '<p>Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.</p>'+
+    choices.map(k=>btn('term'+fields.indexOf(k),'<strong>'+terms[k]+'</strong><span>'+gain(k)+'</span><small>'+hard[cost(k)]+(t.agent&&cost(k)>t.room?' · Brak budżetu':'')+'</small>','askTerm',t.agent&&cost(k)>t.room)).join('')):'<p>Nie ma już dostępnych zmian. Zakończ rozmowy.</p>'
   return panorama('negocjacje','Negocjacje',team(w.me),'major')+status+
     (pending.length?'<div class="paper"><h3>Uzgodnione zmiany</h3>'+accepted+'<p>Wejdą w życie po podpisaniu aneksu.</p></div>':'')+
     (t.cards.some(a=>!a)?'<p class="impact">'+t.message+'</p>':'')+
@@ -439,8 +444,9 @@ function marketPanel(){
   }
   if(!m||w.end&&c.age>=40)return html
   if(m.signed)return html+route26(m.signed.id,w.me,'Podpisano','Za podpis · '+cashLabel(m.signed.fee)+(m.signed.terms?.loyalty26?' · Premia za 12 występów · '+cashLabel(m.signed.terms.loyalty26):''))+cup27(m.signed.id)+row('Pensja za mecz',cashLabel(m.signed.salary))+(m.signed.variable?row('Wygrana / asysta',cashLabel(m.signed.terms.win)+' / '+cashLabel(m.signed.terms.assist)):'')
+  if(!m.offers.length)return html+panorama('telefon-milczy','Telefon milczy',m.summer?'Letnie okno':'Zimowe okno','minor')+'<p>'+(m.forced?'Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.':'W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.')+'</p>'
   return html+panorama(m.fold?'zamknieta-brama':'okno',m.summer?'Letnie okno':'Zimowe okno',m.fold?'Upadłość klubu':m.forced?'Bez przedłużenia':m.listed?'Lista transferowa':'Oferty','minor')+
-    '<p>'+(m.fold?'Klub stracił płynność i zaczyna od nowa. Każdy piłkarz jest wolny, a kibice nie mają do was żalu. Wybierz nowy klub.':m.forced?'Wybierz nowy klub.':'Możesz zostać w klubie, przechodząc dalej.')+' Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.</p>'+
+    '<p>'+(m.fold?'Klub stracił płynność i zaczyna od nowa. Każdy piłkarz jest wolny, a kibice nie mają do was żalu. Wybierz nowy klub.':m.over54?'Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.':m.forced?'Wybierz nowy klub.':'Możesz zostać w klubie, przechodząc dalej.')+' Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.</p>'+
     guide('Skąd te oferty?', 'Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.')+
     offers26(m)
 }
@@ -802,20 +808,21 @@ function guide(title,text){
   return '<details class="guide"><summary>'+title+'</summary><p>'+text+'</p></details>'
 }
 function progressCard(title,status,lines,pic,help){
-  return '<section class="track"><div class="friendly '+pic+'"><small>'+title+'</small><strong>'+status+'</strong></div>'+lines.map(([label,v,target])=>'<div class="trackLine"><span>'+label+'</span><b>'+v+' / '+target+'</b></div>'+meter(Math.min(100,100*v/target))).join('')+guide('Jak to działa?',help)+'</section>'
+  return '<section class="track"><div class="friendly '+pic+'"><small>'+title+'</small><strong>'+status+'</strong></div>'+lines.map(([label,v,target])=>'<div class="trackLine"><span>'+label+'</span><b>'+(v+' / '+target).replace(/\./g,',')+'</b></div>'+meter(Math.min(100,100*v/target))).join('')+guide('Jak to działa?',help)+'</section>'
 }
-const perks=' Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.'
+const perks=' Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.'
 function nationalPanel(w){
-  const recent=form27(c),rep=reputation(c)
-  return progressCard('Powołanie',selection(c)||(recent.excellent?'W formie na kadrę':'Warunki spełnione'),[['Reputacja',rep,45],['Forma ligowa · '+recent.count+'/5',Number(recent.mean.toFixed(2)),8]],art36('powolanie'),'Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.')+
-    progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Ocena co najmniej 7 w meczu kadry daje 4 punkty. Niższa kosztuje 2 punkty. Musisz spełnić oba warunki.'+perks)+
+  const recent=form27(c),rep=reputation(c),marks=marks54(c,8),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:0,[coach,crew,love]=bars54(c,true)
+  return progressCard('Powołanie',selection(c)||(recent.excellent?'W formie na kadrę':'Warunki spełnione'),[['Reputacja',rep,45],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Reputację zastąpi średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
+    (w.caps?'<div class="box place33"><div class="trackLine"><strong>Relacje w kadrze</strong><em class="'+(coach<45?'':'on')+'">'+zones50[zone50(coach,45)].name+'</em></div>'+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
+    progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))
 }
 function rolePanel(){
   const d=duties(c,false),need=trustNeeded31(c),out=bench(c)
   return '<div class="box place33"><div class="trackLine"><strong>Miejsce w składzie</strong><em class="'+(out?'':'on')+'">'+(out?'Ławka rezerwowych':'Pierwszy skład')+'</em></div>'+
-    '<div class="trackLine"><span>Zaufanie trenera</span><b>'+c.ties[0]+' / '+need+'</b></div>'+meter(Math.min(100,100*c.ties[0]/need))+
-    '<p>Do pierwszego składu potrzebujesz '+need+' punktów zaufania trenera i 12% energii.</p>'+
+    '<div class="trackLine"><span>Zaufanie trenera</span><b>'+c.ties[0]+' / '+top54(need)+'</b></div>'+meter(Math.min(100,100*c.ties[0]/top54(need)))+
+    '<p>'+(left54(c)?'Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.':'Rotacja zaczyna się od '+need+' pkt, a pierwszy skład od '+top54(need)+' pkt. Zaufanie idzie za średnią pięciu ostatnich ocen.')+'</p>'+
     '<ol class="ladder50">'+zones50.map((z,i)=>'<li class="'+(i===zone50(c.ties[0],need)?'on':'')+'"><b>'+z.name+'</b><span>'+z.rule+'</span></li>').reverse().join('')+'</ol></div>'+
     progressCard('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'Droga do opaski',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]],'clubArt shot6','Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks)+
     sub33('Stałe fragmenty w klubie')+setPieces(d)
@@ -854,7 +861,7 @@ function privatePanel(){
   const trait=traits37[k.partner?.trait]
   const dates=used?'':optionsFor(c).map(([name,label,cost,points,mood,kind,who],i)=>way37('private'+i,who?who.pic:privateArt36[name],name,cost,(who||kind!=='date'?label+'<br>':'')+effect37(points,mood),off||cost>c.cash)).join('')
   const love=l.since?person37(privateArt36[l.last]||'spacer',status+(elapsed>=24?' · '+years37(Math.floor(elapsed/12)):elapsed?' · '+elapsed+' mies.':''),k.partner?.name||'Partnerka',c.ties[3],k.apart?'Związek na odległość · relacja −1 po meczu':(trait?trait.name+' · '+k.partner.job+'. '+trait.rule:''),dates):
-    c.age<18?'':person37('kawiarnia','Miłość','Kogo dziś poznasz?',null,'Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.',
+    c.age<18?'':person37('kawiarnia','Miłość',lifestyle(c)<alone54?'Najpierw własne życie':'Kogo dziś poznasz?',null,lifestyle(c)<alone54?'Kup dwie rzeczy dla siebie, na przykład telefon i rower. Łatwiej kogoś poznać, gdy ma się o czym opowiadać · '+lifestyle(c)+' / '+alone54:'Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.',
       dates)
   const kid=k.kid?person37('dziecko',k.kid.name==='Zosia'?'Córka':'Syn',k.kid.name,null,nights37(c)?'Nieprzespane noce · energia −3 jeszcze przez '+(8-c.played+k.kid.played)+' mecze':(c.season-k.kid.season<1?'Pierwszy rok':years37(c.season-k.kid.season))+' · morale +1 po każdym meczu',''):''
   const study=t.study.length?'<h4 class="line37">Dla siebie</h4><div class="ways37 solo37">'+(used?'':t.study.map((x,i)=>way37('kinstudy'+i,x.pic,x.name,x.cost,(k.study[x.id]||0)+' / '+x.need+' · Energia −'+x.energy+'<br>'+x.gain,off||x.cost>c.cash||c.energy<x.energy)).join(''))+'</div>'+
@@ -948,8 +955,8 @@ function statement(r){
 function changes(r){
   if(!r.summary)return ''
   const {before:b,after:a,national}=r.summary
-  const lines=['Trener','Drużyna','Kibice','Partnerka','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[4,10,29,'partner',31][i]])
-  if(national)lines.push(['Selekcjoner',b.trust,a.trust,21])
+  const land=r.summary.names54,lines=[...(land||['Trener','Drużyna','Kibice']),'Partnerka','Sponsorzy'].map((name,i)=>[name,b.ties[i],a.ties[i],[land?21:4,10,29,'partner',31][i]])
+  if(national&&!land)lines.push(['Selekcjoner',b.trust,a.trust,21])
   lines.push(['Energia',b.energy,a.energy,33],['Morale',b.morale,a.morale,28],['Forma',b.form,a.form,13])
   return '<div class="movement">'+lines.filter(([,x,y])=>Number.isFinite(x)&&x!==y).map(([name,x,y,pic])=>{
     const d=y-x,unit=name==='Energia'?'%':''
@@ -960,7 +967,7 @@ function changes(r){
 function why47Panel(r){
   if(!r.why47?.length)return ''
   const sign=n=>(n>0?'+':'−')+String(Math.abs(n)).replace('.',',')
-  const rows=['Trener','Drużyna','Kibice','Partnerka','Sponsorzy','Energia','Morale'].map((name,i)=>{
+  const rows=[...(r.summary?.names54||['Trener','Drużyna','Kibice']),'Partnerka','Sponsorzy','Energia','Morale'].map((name,i)=>{
     const list=r.why47.filter(x=>x.i===i)
     return list.length?'<div><b>'+name+'</b><ul>'+list.map(x=>'<li><span>'+esc(x.t)+'</span><i class="'+(x.d<0?'bad':'')+'">'+sign(x.d)+(i===5?'%':'')+'</i></li>').join('')+'</ul></div>':''
   }).join('')
@@ -979,7 +986,7 @@ function outcome(){
   const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market,scene=scene52()
   if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene)})
   const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary'):'')+
-    (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę'):'')
+    (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę',market?.forced&&!market.offers.length?'primary':''):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
   if(c.reportStep==='result'&&c.story==null)return (r.choice?panorama(r.choice.pic,'Twoja decyzja',r.choice.label,'major')+(r.choice.said?'<p class="said49">'+r.choice.said+'</p>':'')+'<div class="impact">'+esc(r.choice.effects)+'</div>':'')+(w?marketPanel():end?table():'')+next
   const [ours,theirs]=r.score
@@ -994,7 +1001,7 @@ function outcome(){
   const score='<div class="finalScore"><small>'+esc(w?.last||'Kolejka '+c.week)+(r.ground50?' · '+where50[r.ground50]:'')+'</small><div>'+side(host)+'<div class="verdict"><b>'+r.score[host]+' : '+r.score[guest]+'</b>'+(ours>theirs?'Wygrana':ours<theirs?'Porażka':'Remis')+(r.pens47?'<small class="pens47">Karne '+turn50(r.pens47.tally,r.away50).join(' : ')+'</small>':r.extra47?'<small class="pens47">Po dogrywce</small>':'')+'</div>'+side(guest)+'</div></div>'
   const best=r.mvp||((r.manOfMatch||c.log.includes('Zawodnik meczu'))&&w?{name:c.name,number:c.number,club:w.me}:null)
   const mvp=best&&w?'<div class="best"><svg viewBox="35 50 230 280"><defs><image id="fabricLight" href="data:image/webp;base64,ASSET(locker.webp)" width="300" height="375"/></defs>'+lockerArt({...c,archive:[],season:1,world:{...w,me:best.club}})+'<g fill="white" stroke="#061124" stroke-width="4" paint-order="stroke" text-anchor="middle"><text x="150" y="144" font-size="25" textLength="98" lengthAdjust="spacingAndGlyphs">'+esc(best.name.split(' ').at(-1).toUpperCase())+'</text><text x="150" y="238" font-size="96">'+best.number+'</text></g></svg><div><small>Zawodnik meczu</small><strong>'+esc(best.name)+'</strong>'+esc(team(best.club))+'</div></div>':''
-  if(r.skipped)return score+reportEvent(r.reason,'Przerwa w grze',!r.reason.startsWith('Zawieszenie'),true)+'<p>Bez pensji za mecz. Buty zachowują trwałość.</p>'+logs()+marketPanel()+next
+  if(r.skipped)return score+(r.left54?panorama('trener-lawka','Mecz z trybun','Decyzja trenera','minor'):reportEvent(r.reason,'Przerwa w grze',!r.reason.startsWith('Zawieszenie'),true))+'<p>Bez pensji za mecz. Buty zachowują trwałość.</p>'+logs()+marketPanel()+next
   const count=(label,n,m)=>'<div class="measure">'+row(label,(n??0)+' / '+(m??0))+meter(m?100*n/m:0)+'</div>'
   const close=nearest(c)
   const earned=badges(c).filter(b=>r.earned?.includes(b.id))

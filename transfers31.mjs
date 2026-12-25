@@ -18,9 +18,10 @@ export function output31({role,goals=0,assists=0,clean=0,games=0,rating=6}){
 // numbers. Ability only nudges it: a prolific scorer is wanted before he is ready.
 export function reach31({league,output,previous=null,honors=0,age=20,ability=20,caps=0}){
   const form=previous==null?output:.78*output+.22*previous
-  const youth=age<=21?3:age<=24?1:age>30?-1.5*(age-30):0
+  // v54: age counts after everything else. Nobody builds a team around a man of 36.
+  const youth=age<=21?3:age<=24?1:0,old=age>30?1.5*(age-30)+Math.max(0,age-33)*1.5:0
   const bonus=Math.min(8,honors)+Math.min(2,caps*.4)+clamp((ability-league+25)*.12,-3,4)
-  return Math.round(clamp(league+Math.min(30,(form-30)*.34+bonus+youth),28,99))
+  return Math.round(clamp(clamp(league+Math.min(30,(form-30)*.34+bonus+youth),28,99)-old,28,99))
 }
 // What the coach can honestly promise. need: trust that earns a place in the
 // starting eleven, trust: where the player begins.
@@ -104,6 +105,7 @@ export function haggle31(o,key,leverage,roll){
   if(got){
     if(key==='role')o.role--
     else o[key]=(o[key]||0)+got
+    if(key==='years')o.fee=(o.fee||0)+Math.max(3,Math.round(o.salary*4))
     talk.done.push(key)
     talk.text=half?'Spotkajmy się w połowie. Tyle możemy dać.':['Zgoda. Zależy nam na tobie.','Dobrze, wpisujemy to do umowy.','Prezes kiwa głową. Załatwione.'][talk.done.length%3]
     talk.tone='good'

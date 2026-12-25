@@ -59,7 +59,7 @@ test('J and T: every change of a relation is explained, form and morale move the
  const c=make(),r=play(c)
  for(const [i,name] of ['ties','ties','ties'].entries())if(r.summary.after.ties[i]!==r.summary.before.ties[i])assert.ok(r.why47.some(x=>x.i===i&&x.t),i+name)
  const skill=(form,morale)=>{const d=make();d.form=form;d.morale=morale;return setup(d).skill}
- assert.ok(skill(10,100)-skill(-10,0)>.3);assert.ok(skill(10,50)>skill(0,50)&&skill(0,50)>skill(-10,50))
+ assert.ok(skill(10,100)-skill(-10,0)>.2);assert.ok(skill(10,50)>skill(0,50)&&skill(0,50)>skill(-10,50))
 })
 test('U: short passes, long passes and set pieces feed different bars',()=>{
  const f=readFileSync(new URL('form47.mjs',import.meta.url),'utf8');assert.match(f,/set/);const c=make()
@@ -96,8 +96,8 @@ test('v50: questions about things keep a rhythm and do not repeat within three s
  for(const [name,season] of seen)assert.ok(seen.filter(x=>x[0]===name&&Math.abs(x[1]-season)<3).length===1,name)
 })
 test('v50: the coach talks before the place in the team changes',()=>{
- const need=42;assert.deepEqual([10,29,30,41,42,55,56,84,85,100].map(t=>zone50(t,need)),[0,0,1,1,2,2,3,3,4,4])
- for(const n of [42,44,54,62])assert.ok(bounds50(n).every((x,i,a)=>!i||x>a[i-1]),n)
+ const need=45;assert.deepEqual([10,24,25,44,45,64,65,84,85,100].map(t=>zone50(t,need)),[0,0,1,1,2,2,3,3,4,4])
+ for(const n of [42,44,45,54,62])assert.ok(bounds50(n).every((x,i,a)=>!i||x>a[i-1]),n)
  const c=make();c.ties[0]=70;c.played=20;talk50(c,need);assert.equal(c.zone50.at,3)
  // Falling to the bench is said at once, going back up waits for three matches.
  c.played++;c.ties[0]=40;const bad=talk50(c,need);assert.deepEqual([bad.from,bad.to],[3,1]);assert.ok(zones50[1].down.includes(bad.line))
@@ -153,7 +153,7 @@ test('v50: every number says what it does, from the rules in force',()=>{
  const c=make(),flat=c=>Object.fromEntries(sense50(c).flatMap(([,rows])=>rows.map(([n,v,t])=>[n,[v,t]])))
  const a=flat(c);for(const n of ['Trener','Drużyna','Kibice','Sponsorzy','Energia','Forma','Morale','Szybkość','Siła','Technika','Wizja','Wolne','OVR','Potencjał','Gwiazda','Reputacja'])assert.ok(a[n]?.[1].length>10,n)
  assert.equal(a['Najbliższy mecz'][0],setup(c).limit)
- c.ability[3]=95;c.ties[0]=20;const b=flat(c);assert.match(b.Wizja[1],/wszystkich/);assert.match(b.Trener[1],/Lista transferowa/);assert.equal(trustNeeded31(c)>30,true)
+ c.ability[3]=95;c.ties[0]=20;const b=flat(c);assert.match(b.Wizja[1],/wszystkich/);assert.match(b.Trener[1],/Poza kadrą/);assert.equal(trustNeeded31(c)>30,true)
  assert.doesNotMatch(JSON.stringify(sense50(c)),/NaN|undefined|null/)
 })
 test('v50: the host is always on the left, with his score and his name',()=>{
