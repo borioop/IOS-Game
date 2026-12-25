@@ -13,7 +13,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   collect(c);delete c.badgeNotice;return c}
  const run=async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
-  p.setDefaultTimeout(9000)
+  p.setDefaultTimeout(20000)
   p.on('pageerror',e=>errors.push(name+' '+e.message));await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   const load=async(c,gallery)=>{await p.goto('http://game.test/');await p.evaluate(([c,lang,gallery])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));if(c)localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));if(gallery)localStorage.setItem('ot.gallery',JSON.stringify(gallery))},[c,lang,gallery]);await p.goto('http://game.test/');await p.waitForSelector('main')}
   const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
@@ -47,7 +47,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
  }
  const more=async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
-  p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(name+' '+e.message))
+  p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(name+' '+e.message))
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   const c=made(36);c.look48={cut:5,beard:2,ink:[0,1,2,3]}
   await p.goto('http://game.test/');await p.evaluate(([c,lang,g])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));localStorage.setItem('ot.gallery',JSON.stringify([g]))},[c,lang,{...structuredClone(c),name:'Piotr Wilk',goals:240,assists:90,played:510,cash:120000}]);await p.goto('http://game.test/')

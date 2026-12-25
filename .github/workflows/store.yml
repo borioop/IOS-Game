@@ -1,0 +1,38 @@
+name: Shop
+# Buys everything in the test shop of Xcode: no account and no money.
+on:
+  push:
+    paths: ['ios/Store*', 'ios/SzatniaApp.swift', '.github/workflows/store.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  buy:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # The simulators of iOS 26.3–26.5 lose the test shop (Apple's FB22237318), so
+      # the newest system without that fault is used.
+      - name: Choose a system
+        run: |
+          xcrun simctl list runtimes | grep iOS
+          xcrun simctl list runtimes -j | python3 -c '
+          import json,sys
+          ok=[]
+          for r in json.load(sys.stdin)["runtimes"]:
+              v=tuple(int(x) for x in r["version"].split("."))
+              if r["isAvailable"] and r["identifier"].split(".")[-1].startswith("iOS") and not (26,3)<=v[:2]<=(26,5): ok.append((v,r))
+          v,r=max(ok,key=lambda x:x[0])
+          phone=[d for d in r["supportedDeviceTypes"] if d["name"].startswith("iPhone 1") and "Pro" not in d["name"]][-1]
+          print(phone["identifier"],r["identifier"])' > pick.txt
+          cat pick.txt
+          read kind os < pick.txt
+          id=$(xcrun simctl create Shop "$kind" "$os"); echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+      - name: Buy everything
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
+            -destination "id=$PHONE" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | grep -E "Test Case|error:|SKInternal|Executed|TEST (FAILED|SUCCEEDED)|failed:" | cut -c1-300
