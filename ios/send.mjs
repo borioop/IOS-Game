@@ -69,7 +69,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   run('rcodesign',['sign','--pem-file',file('signing.key'),'--certificate-der-file',file('signing.cer'),'--team-name',team,'--entitlements-xml-file',file('signed.entitlements'),'--timestamp-url','none',app])
   execFileSync('zip',['-qry','Szatnia.ipa','Payload'],{cwd:dir})
   const version=plist('CFBundleShortVersionString'),build=plist('CFBundleVersion')
-  console.log('Podpisane: '+version+' ('+build+'), '+Math.round(statSync(file('Szatnia.ipa')).size/1e6)+' MB, frameworki: '+(existsSync(join(app,'Frameworks'))?readdirSync(join(app,'Frameworks')).join(', '):'brak'))
+  console.log('Podpisane: '+version+' ('+build+'), '+Math.round(statSync(file('Szatnia.ipa')).size/1e6)+' MB, frameworki: '+(existsSync(join(app,'Frameworks'))?readdirSync(join(app,'Frameworks')).join(', '):'brak')+', reklamy: '+(plist('RewardedAdUnit').includes('3940256099942544')?'próbne':'prawdziwe'))
   if(only!=='sign'){
     const found=(await ask('v1/apps?limit=200&filter[bundleId]='+bundle)).data.find(x=>x.attributes.bundleId===bundle)
     if(!found)throw Error('Brakuje aplikacji w App Store Connect: Apps, plus, New App.')

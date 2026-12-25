@@ -32,3 +32,14 @@ test('the identifier is registered once and the missing app is explained',async(
 test('the project and the script use the same identifier',()=>{
   assert.ok(readFileSync(new URL('./Szatnia.xcodeproj/project.pbxproj',import.meta.url),'utf8').includes('PRODUCT_BUNDLE_IDENTIFIER = '+bundle+';'))
 })
+test('testers see demo adverts, the store version the real ones',()=>{
+  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8'),project=read('./Szatnia.xcodeproj/project.pbxproj'),demo='3940256099942544'
+  const ids=[...project.matchAll(/ADMOB_(?:APP|REWARD) = "ca-app-pub-(\d+)[~/]\d+";/g)].map(x=>x[1])
+  assert.equal(ids.length,4);assert.deepEqual(ids.slice(0,2),[demo,demo],'Debug never earns');assert.equal(ids[2],ids[3]);assert.notEqual(ids[2],demo)
+  assert.match(read('./TESTFLIGHT'),/^Reklamy: (próbne|prawdziwe)$/m)
+  const flow=read('../.github/workflows/testflight.yml');assert.ok(flow.includes("grep -qx 'Reklamy: prawdziwe' ios/TESTFLIGHT"))
+  assert.equal(flow.match(new RegExp('ca-app-pub-'+demo,'g')).length,2)
+  assert.ok(read('../appstore/app-ads.txt').startsWith('google.com, pub-'+ids[2]+', DIRECT, '))
+  const nets=[...read('./Info.plist').matchAll(/<string>([a-z0-9]{10})\.skadnetwork<\/string>/g)].map(x=>x[1])
+  assert.equal(nets[0],'cstr6suwn9');assert.equal(new Set(nets).size,nets.length);assert.ok(nets.length>=50)
+})

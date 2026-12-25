@@ -104,16 +104,22 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 
 Odpowiedzi są już wpisane do szkicu (`node ios/rating.mjs <folder>`). Apple wyliczyło z nich **12+**. Właściciel może je zmienić przed wysłaniem: App Store Connect → Informacje o aplikacji → Klasyfikacja wiekowa.
 
-## 4. Reklamy: zamiana identyfikatorów próbnych
+## 4. Reklamy
 
-W projekcie są identyfikatory testowe Google. Z nimi gra pokazuje reklamy próbne i nic nie zarabia.
+Identyfikatory właściciela są już w projekcie, tylko dla **Release**. Debug ma próbne z dokumentacji Google.
 
-1. Załóż konto AdMob i dodaj aplikację iOS z identyfikatorem `pl.borioop.Szatnia`.
-2. Utwórz blok reklamowy **z nagrodą**.
-3. W Xcode otwórz **Build Settings** i wpisz własne `ADMOB_APP` oraz `ADMOB_REWARD`, tylko dla **Release**. W Debug zostaw próbne: klikanie własnych reklam grozi blokadą konta.
-4. W AdMob → **Privacy & messaging** przygotuj wiadomość o zgodzie dla Europy. Bez niej w Europie reklamy się nie załadują.
-5. Uzupełnij `SKAdNetworkItems` w `Info.plist` listą z dokumentacji Google. Dziś jest tam tylko identyfikator samego Google.
-6. Na stronie wydawcy umieść plik `app-ads.txt` z AdMob.
+O tym, co trafia do paczki, decyduje wiersz w `ios/TESTFLIGHT`:
+
+- `Reklamy: próbne`: testerzy widzą reklamy próbne Google. Klikanie prawdziwych reklam we własnej grze grozi blokadą konta AdMob, dlatego tak jest na czas testów.
+- `Reklamy: prawdziwe`: **ustawić przed paczką do App Store.** Inaczej gra w sklepie nic nie zarobi. `ios/send.mjs` wypisuje, które reklamy są w paczce.
+
+Zostało:
+
+1. AdMob → **Prywatność i wyświetlanie wiadomości** → wiadomość o zgodzie dla Europy, opublikowana, z adresem polityki prywatności. Bez niej prawdziwe reklamy w Europie się nie załadują. Zrobić przed zmianą na `prawdziwe`.
+2. Plik `appstore/app-ads.txt` w głównym katalogu strony wydawcy, a adres tej strony w App Store Connect jako adres marketingowy. Bez niego Google ogranicza liczbę reklam. Porównać z wierszem, który pokazuje AdMob. Użytkownicy piszą sprzecznie o tym, czy AdMob uznaje adres `nazwa.github.io`; własna domena działa na pewno.
+3. Po premierze połączyć w AdMob aplikację z jej stroną w App Store i poczekać na sprawdzenie przez Google.
+
+`SKAdNetworkItems` w `Info.plist` ma 50 sieci reklamowych. Lista pochodzi z publicznej wtyczki AdMob z maja 2026, bo dokumentacja Google nie była dostępna z tej maszyny. Służy tylko do rozliczania reklam między sieciami.
 
 ## 5. Zakupy w aplikacji
 
