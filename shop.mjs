@@ -137,7 +137,13 @@ export function upkeep35(c){
 }
 const cap=n=>Math.min(100,Math.max(0,n))
 const blank=()=>({wear:0,pairs:{},life:{},staff:{},deals:{}})
-const bag=c=>c.shop||blank()
+// A save from an older version may lack a drawer of the shop. The first screen looks
+// into all of them, so they are filled in here.
+const bag=c=>{
+  if(!c.shop)return blank()
+  for(const [key,empty] of Object.entries(blank()))c.shop[key]??=empty
+  return c.shop
+}
 
 // The panel and the transaction handler use the same availability checks.
 // Rebuild at purchase time so an old button cannot bypass the current price.

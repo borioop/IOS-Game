@@ -31,3 +31,4 @@ Poziom „podań krótkich” i „podań długich” działał w meczu tylko w 
 
 ## Sprawdzenie
 `release62.test.mjs` pilnuje reguł, `release62-smoke.cjs` przechodzi te ekrany na 320, 390 i 820 px po polsku i po angielsku.
+- Starszy zapis bez części danych sklepu otwiera pierwszy ekran; wykrył to `release37-smoke.cjs`.

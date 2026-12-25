@@ -38,7 +38,7 @@ export function todo51(c){
 // what cannot be paid for. `at` is the button in the shop.
 export function wait62(c){
  if(!c.world||c.stage!=='hub'||c.event||c.seed!=null)return []
- const list=[],s=c.shop||{},rows=catalog(c).flatMap(g=>g.rows)
+ const list=[],rows=catalog(c).flatMap(g=>g.rows),s=c.shop||{}
  const add=(id,name,note,go,at,state='open')=>list.push({id,name,note,go,at,cost:[0],state})
  const free=start=>rows.find(r=>r.id.startsWith(start)&&!r.lock&&r.price<=c.cash)
  const h=c.health,f=upcoming(c)
@@ -46,7 +46,7 @@ export function wait62(c){
  const deal=free('buyDeal'),shoot=rows.find(r=>r.id.startsWith('buyShoot')&&r.lock!=='Zdjęcia gotowe')
  if(deal)add('sponsor','Sponsor','Podpisz','shop',deal.id)
  if(shoot)add('shoot','Sesja',shoot.lock?'Mało sił':'Zdjęcia','shop',shoot.id,shoot.lock?'tired':'open')
- const fix=s.wear&&s.pairs[s.wear].left<=3&&free('buyFix'+s.wear)
+ const fix=s.wear&&s.pairs[s.wear]?.left<=3&&free('buyFix'+s.wear)
  if(fix)add('boots','Buty','Napraw','shop',fix.id)
  else if(s.gone62?.boots&&rows.some(r=>/^buyBoot[1-9]/.test(r.id)&&!r.lock&&r.price<=c.cash))add('boots','Buty','Zużyte','shop',free('buyBoot').id)
  const left=Object.keys(s.gone62||{}).map(k=>k!=='boots'&&free('buyHire'+k)).find(Boolean)

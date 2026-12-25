@@ -110,3 +110,9 @@ test('v62: the pay waits for a choice and nothing else opens the way',()=>{
   assert.doesNotMatch(hub,/why47Panel|Skąd te zmiany|pinMedal|showcase\(|Wybierz medale/)
   assert.doesNotMatch(file('hub.template'),/\.why47|\.display20|pips58/)
 })
+test('v62: a save with half a shop opens the first screen and the shop',()=>{
+  for(const shop of [undefined,{},{life:{personal:2}},{life:{},deals:{}},{wear:1}]){
+    const c=make();if(shop)c.shop=shop;else delete c.shop
+    assert.ok(Array.isArray(wait62(c)));assert.ok(catalog(c).length>5)
+  }
+})

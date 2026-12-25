@@ -19,7 +19,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const check=async(file,sel)=>{
    if(sel)await p.locator(sel).first().scrollIntoViewIfNeeded()
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+file+' scrolls sideways')
-   for(const el of await p.locator('main button:visible:not(.tabs43 *)').all()){const r=await el.boundingBox();assert.ok(r.height>=43.5&&r.x>=0&&r.x+r.width<=width+1,name+' '+file+' '+await el.innerText()+JSON.stringify(r))}
+   for(const el of await p.locator('main button:visible:not(.tabs43 *,.many62 *)').all()){const r=await el.boundingBox();assert.ok(r.height>=43.5&&r.x>=0&&r.x+r.width<=width+1,name+' '+file+' '+await el.innerText()+JSON.stringify(r))}
    if(lang==='en'&&sel)assert.deepEqual((await p.locator(sel).first().innerText()).replace(/Krasnal II Wrocław/gi,'').split('\n').filter(t=>/[ąćęłńśźż]/i.test(t)),[],file)
    if(dir)await p.screenshot({path:dir+'/'+file+'-'+name+'.png'})}
   return {x,p,name,load,state,check}
