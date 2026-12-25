@@ -23,7 +23,7 @@ export function phonePanel57({cloud,center,nudge,quiet},now,{btn,toggle}){
   html+=toggle('cloud57','Zapis w iCloud',on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':!s.works?'iCloud jest teraz niedostępny. Gra zapisuje się na urządzeniu.':s.full?'W iCloud zabrakło miejsca na wszystkie kariery.':s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+
    asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')
  }
- html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: wielki mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
+ html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
  return html+centerPanel57(center,btn)
 }
 export const centerPanel57=(center,btn)=>center==='on'?'<div class="center57">'+btn('center57awards','Osiągnięcia<small>Game Center</small>')+btn('center57scores','Rankingi<small>Game Center</small>')+'</div>':center==='login'?btn('center57login','Zaloguj się w Game Center'):''

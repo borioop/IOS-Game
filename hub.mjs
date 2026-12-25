@@ -41,6 +41,7 @@ import {phone57} from './phone57.mjs'
 import {cloud57,head57} from './cloud57.mjs'
 import {nudges57} from './nudge57.mjs'
 import {report57} from './center57.mjs'
+import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {pinMedal,showcase,nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
@@ -173,6 +174,25 @@ function later57(){
   if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;sync57()},20000)
 }
 const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&c.stage==='hub'&&!c.event&&c.seed==null
+// v58: the task of the day and the way back after a longer break. The time of the
+// last visit belongs to the device, not to the career.
+let eve58=null,back58=0
+function visit58(){
+  const seen=read('ot.seen58')||{}
+  back58=!demo&&c?.world&&c.stage==='hub'&&c.played?away58(seen[slot]):0
+  if(!demo&&c)try{store().setItem('ot.seen58',JSON.stringify({...seen,[slot]:Date.now()}))}catch{}
+}
+const backNow58=()=>back58&&c?.stage==='hub'&&!c.event&&c.seed==null&&!news40()&&!copies57now()
+function backPage58(){
+  const w=c.world,at=standings(w.events[division(w)]).indexOf(w.me)+1,open=todo51(c).filter(x=>x.state==='open').map(x=>x.name),d=day58(c)
+  return backPanel58(c,back58,{esc,place:at?at+'. miejsce · '+title(division(w)):'',waits:[...(d&&!d.done?['Zadanie dnia']:[]),...open]})+btn('back58','Wracam do szatni','primary')
+}
+function daily58(from,r){
+  const x=note58(c,from,r)
+  if(!x)return
+  if(from==='match')c.report.day58=x
+  else if(x.done)told57='Zadanie dnia zrobione · '+x.reward+(x.drink?' · izotonik do torby':'')
+}
 const free57=()=>[1,2,3].some(i=>!read(key(i)))
 // Medals and records travel to Game Center once, the best of every career.
 async function tell57(){
@@ -354,7 +374,7 @@ const sub33=text=>'<h3 class="sub33">'+text+'</h3>'
 function clubPage33(){
   const w=c.world,w33=w&&info(w,w.nation)
   const chapters=[
-    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?status22(c)+goal33()+darePanel43(c,esc,btn)+marksPanel55()+progress26():status22(c)],
+    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?status22(c)+goal33()+dayPanel58(c)+darePanel43(c,esc,btn)+marksPanel55()+progress26():status22(c)],
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
@@ -691,7 +711,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -1077,7 +1097,7 @@ function outcome(){
   const extras=c.log.filter(s=>!/^(Wypłata|Trener |Drużyna |Sponsorzy |Agent |Opaska ·|Odznaki|Strzelcy|Zawodnik meczu|Wyścig o koronę)/.test(s))
   const action=c.story!=null||market||end?btn('resultOK',c.story!=null?'OK · Przejdź do decyzji':end?'Podsumowanie sezonu':'Zobacz oferty','primary'):next
   return score+(r.stake39?panorama(r.stake39.pic,r.stake39.verdict,r.stake39.title,'cast24'):'')+
-    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mark55(r)+report43(r)+report49(r)+mvp+
+    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mark55(r)+report43(r)+dayResult58(r.day58)+report49(r)+mvp+
     zoneReport50(r)+
     (r.promiseResult?panorama(r.promiseArt??10,r.promiseResult.split(' · ').slice(1).join(' · '),r.promiseResult.split(' · ')[0],'cast24'):status22(c))+
     statement(r)+
@@ -1184,6 +1204,7 @@ function content(){
   }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama('galeria','Galeria karier','Archiwum','minor')+gallery()
   if(page==='new')return creator()
   if(page==='home'&&copies57now())return copies57(slot,head57(c),cloud.state.asks[slot],free57(),Date.now(),{esc,btn})
+  if(page==='home'&&backNow58())return backPage58()
   if(page==='preview')return matchPreview()
   if(c.stage==='trial')return trainingRoom(true)
   if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+row('Siła drużyny',power48(academy(c,i))+' / 100')+'<p>'+wants48[i%3]+'</p>'+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
@@ -1293,11 +1314,13 @@ function pickers(){
 
 function draw(){
   keep44(c?.name)
+  if(eve58===c&&c&&used37(c)){daily58('evening');save()}
+  eve58=null
   // Closed in the middle of a ring: what was done counts, the energy is gone.
   if(c?.rondo50?.open!=null&&!ring){close50(c);save()}
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
   if(c?.world)c.highStar=starRating(c)
-  const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())&&!copies57now()
+  const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())&&!copies57now()&&!backNow58()
   root.className=home?'home':scene52()?'stage52':''
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong>':btn('home','ONE TOUCH','logo'))+(c?'<span class="cash">'+cashLabel(c.cash)+'</span>':'')+btn('settings',icon(5))+'</header>'
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
@@ -1423,9 +1446,11 @@ addEventListener('message',e=>{
       else sessions.streak=0
       activity(c,n===5?2:n,r.score,true)
       c.log.unshift(exercises[n]+' · '+r.score+'/3')
+      daily58('training',r)
     }
     practice=null
   }else if(!settle(c,r))return
+  else daily58('match',r)
   save()
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   tell57()
@@ -1440,6 +1465,7 @@ addEventListener('message',e=>{
 root.onclick=e=>{
   const id=e.target.closest('button')?.dataset.id
   if(!id)return
+  eve58=c&&!used37(c)?c:null
   if(id==='create')return createPlayer()
   const n=Number(id.match(/\d+$/)?.[0])
   if(id.startsWith('drawer43x'))return drawer43(e.target.closest('.trophyCase'),n)
@@ -1604,6 +1630,8 @@ root.onclick=e=>{
       c=null;page='settings'
     }catch{unavailable=true;draw();return}
   }
+  else if(id==='back58')back58=0
+  else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
   else if(id==='take46'&&c.report){c.report.took46=true;const y=scrollY;save();draw();scrollTo(0,y);return}
@@ -1680,8 +1708,15 @@ window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!read('o
 speak44()
 page44=watch44(window)
 ease44()
+visit58()
 draw()
 ask46()
 phoneStart57()
+document.addEventListener('visibilitychange',()=>{
+  const was=back58
+  visit58()
+  if(document.hidden)back58=was
+  else if(backNow58()&&page==='home'&&!root.hidden)draw()
+})
 // v50: the phone closed the game during a match: back on the pitch, in the same moment.
 if(!demo&&c?.seed!=null&&['hub','trial'].includes(c.stage))try{if(store().getItem('ot.match.'+c.seed))play()}catch{}

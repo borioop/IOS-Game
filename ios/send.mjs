@@ -66,7 +66,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const app=file('Payload/Szatnia.app'),plist=k=>run('python3',['-I','-c','import plistlib,sys;print(plistlib.load(open(sys.argv[1],"rb"))[sys.argv[2]])',join(app,'Info.plist'),k]).trim()
   writeFileSync(join(app,'embedded.mobileprovision'),content)
   writeFileSync(file('signed.entitlements'),entitlements(readFileSync(fileURLToPath(new URL('Szatnia.entitlements',import.meta.url)),'utf8'),team))
-  run('rcodesign',['sign','--pem-file',file('signing.key'),'--certificate-der-file',file('signing.cer'),'--team-name',team,'--entitlements-xml-file',file('signed.entitlements'),app])
+  run('rcodesign',['sign','--pem-file',file('signing.key'),'--certificate-der-file',file('signing.cer'),'--team-name',team,'--entitlements-xml-file',file('signed.entitlements'),'--timestamp-url','none',app])
   execFileSync('zip',['-qry','Szatnia.ipa','Payload'],{cwd:dir})
   const version=plist('CFBundleShortVersionString'),build=plist('CFBundleVersion')
   console.log('Podpisane: '+version+' ('+build+'), '+Math.round(statSync(file('Szatnia.ipa')).size/1e6)+' MB, frameworki: '+(existsSync(join(app,'Frameworks'))?readdirSync(join(app,'Frameworks')).join(', '):'brak'))

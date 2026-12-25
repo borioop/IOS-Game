@@ -200,3 +200,6 @@ w paczce przed `poster361.mjs`. Opis zmian: `AUDYT-v56.md`.
 2. Założyć konta Apple Developer i AdMob, podmienić próbne identyfikatory reklam, uzupełnić kontakt i adresy (`ios/APP_STORE.md`).
 3. Sprawdzić u prawnika barwy, miasta i nazwy turniejów, a angielskie teksty u osoby, dla której to język ojczysty.
 4. Przeprowadzić testy w TestFlight, poprawić błędy i wysłać do recenzji.
+
+## v57–v58
+iCloud (`cloud57.mjs`), Game Center (`center57.mjs`), przypomnienia (`nudge57.mjs`), zadanie dnia i powrót po przerwie (`day58.mjs`). Opis: `AUDYT-v57.md`.

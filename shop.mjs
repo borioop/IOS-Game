@@ -311,10 +311,10 @@ export function picture(id,name){
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
 }
 const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
-export function giftDrink46(c){
+export function giftDrink46(c,why='Za reklamę'){
   c.shop??=blank()
   c.shop.stock=(c.shop.stock||0)+1
-  c.log.unshift('Izotonik do torby • za reklamę')
+  c.log.unshift('Izotonik do torby · '+why)
 }
 export function shopPanel(c,gift=''){
   return '<h2>Szatnia • '+cashLabel(c.cash)+'</h2>'+catalog(c).map(({title,help,rows},i)=>

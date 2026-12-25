@@ -3768,7 +3768,7 @@ Reklama|Advert
 Szukam reklamy…|Looking for an advert…
 Podwojona wypłata|Doubled wages
 Podwojone wypłaty|Doubled wages
-Izotonik do torby • za reklamę|Isotonic drink for the bag • for an advert
+Izotonik do torby · Za reklamę|Isotonic drink for the bag • for an advert
 Zgody reklamowe|Advert consent
 Anuluj|Cancel
 Skrzydłowy|Winger
@@ -5675,7 +5675,6 @@ Ostatnia kopia|Last copy
 Kopia jest aktualna.|The copy is up to date.
 Przypomnienia o karierze|Career reminders
 Powiadomienia są wyłączone w ustawieniach telefonu.|Notifications are turned off in the settings of the phone.
-Najwyżej trzy po wyjściu z gry: wielki mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a big match, an open matter and one invitation. Then silence.
 Game Center|Game Center
 Rankingi|Leaderboards
 Zaloguj się w Game Center|Sign in to Game Center
@@ -5694,4 +5693,21 @@ Na dwóch urządzeniach są różne zapisy tej kariery. Wybierz, z którym grasz
 Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli używasz iCloud, kopia karier trafia też na twoje prywatne konto iCloud, żeby można było grać dalej na innym urządzeniu. Wydawca gry nie ma do niej dostępu. Kopię wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz w ustawieniach iCloud.|Careers, settings and results are saved on your device. If you use iCloud, a copy of your careers also goes to your private iCloud account, so you can carry on on another device. The publisher cannot access it. You can turn the copy off in the Settings of the game. Deleting the game deletes the careers from the device; you delete the copy in the iCloud settings.
 Jeśli na urządzeniu działa Game Center, gra przekazuje firmie Apple zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Game Center. Bez niego gra działa tak samo.|If Game Center is active on your device, the game sends Apple the achievements you earned and four numbers: career goals, goals in a season, longest goal and trophies. You decide in Game Center who can see them. The game works the same without it.
 Powiadomienia włączasz samodzielnie. Układa je twoje urządzenie, bez serwera i bez internetu.|You turn notifications on yourself. Your device prepares them, with no server and no internet.
+Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match or the task of the day, an open matter and one invitation. Then silence.
+Zadanie dnia|Task of the day
+Gol lub asysta|A goal or an assist
+Wieczór z bliskimi|Evening with loved ones
+Trening na trzy gwiazdki|Three stars in training
+Wygrany pojedynek|A duel won
+Wygrany mecz|A match won
+Zadania w tym tygodniu|Tasks this week
+z 3|of 3
+Trzy zadania w tygodniu to izotonik do torby.|Three tasks in a week put one isotonic drink in the bag.
+Zadania robisz w zwykłych meczach, na treningu i w wolny wieczór. Opuszczony dzień niczego nie zabiera.|You do the tasks in normal matches, in training and on a free evening. A missed day takes nothing away.
+izotonik do torby|an isotonic drink in the bag
+Trzy zadania dnia w tygodniu|Three tasks of the day in a week
+Zadanie dnia zrobione|Task of the day done
+Witaj z powrotem|Welcome back
+Czeka na ciebie|Waiting for you
+Wracam do szatni|Back to the dressing room
 `
