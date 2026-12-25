@@ -6,6 +6,7 @@ import {turn50} from './side50.mjs'
 import {review35} from './growth35.mjs'
 import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
+import {push52,gala52,votes52,awards52,minor52} from './gala52.mjs'
 import {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
 export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
@@ -550,10 +551,15 @@ function resolve(c,r){
     if(t.alive.length===1){
       t.winner=t.alive[0]
       if(t.kind==='world'&&country(t.winner)>=0)w.coeff[country(t.winner)]+=2
+      final52(c,t,me,r)
       if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Zdobywasz '+t.name+' · +'+Math.round(prize*100)+' zł')}
     }
   }
-  if(league&&t.round===2*(t.ids.length-1))t.winner=order(t)[0]
+  if(league&&t.round===2*(t.ids.length-1)){
+    const table=order(t);t.winner=table[0]
+    const line=t.stats[w.me+'.0'],tier=leagues[w.events.indexOf(t)]?.[2]
+    if(t.winner===w.me&&line)push52(c,{kind:'title',name:'Mistrzostwo · '+t.name,season:c.season,team:team(w.me),points:t.table[w.me][0],ahead:t.table[w.me][0]-t.table[table[1]][0],games:line[2],goals:line[0],assists:line[1],captain:!!r?.captain52,...(tier>1?{up:true}:{})})
+  }
   if(r){
     w.last=t.name+' · '+stage
     if(national){w.caps++;w.trust=clamp(w.trust+(r.rating>=7?4:-2))}
@@ -614,7 +620,7 @@ export function scouting31(c){
   const now={role:c.role,goals:sum(0),assists:sum(1),clean:sum(5),games,rating:games?sum(3)/games/10:6}
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
-  const honors=(closed?last:before)?.honors||[]
+  const honors=((closed?last:before)?.honors||[]).filter(h=>!minor52.includes(h))
   const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
@@ -908,14 +914,28 @@ function finish(c){
   const leagueGames=all.filter(p=>!p.id)
   const score=p=>p.points+p.r+p.star*2+p.clean
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
-  const winners={}
-  for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':ballon33(c)})){
+  const winners={},crystal=ballon33(c),young=all.filter(p=>p.age<=21)
+  for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Gracz klubu':local.filter(p=>p.club===w.me),
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
     const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
   const xi=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>local.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
   if(xi.some(p=>!p.id))honors.push('Jedenastka sezonu')
+  // v52: the vote, with the numbers of the whole season next to every name.
+  const whole=p=>{
+    const sum=[0,0,0,0]
+    for(const e of w.events)for(const [key,line] of Object.entries(e.stats))if(+key.split('.')[1]===p.id)sum.forEach((_,i)=>sum[i]+=line[i])
+    return {...p,record:sum[0],raw52:sum[1],r:sum[3]/Math.max(1,sum[2])/10}
+  }
+  const ranked=pool=>pool.slice().sort((a,b)=>score(b)-score(a))
+  const table52=(pool,rate)=>votes52(pool.slice(0,30),rate).map((v,i)=>i<3?{...v,...pick52(whole(pool[i])),team:team(pool[i].club)}:v)
+  const vote=gala52(c,[['Kryształowa Piłka',table52(crystal,p=>p.score33)],['Gracz ligi',table52(ranked(local),score)],['Młody zawodnik roku',table52(ranked(young),score)]])
+  const world52=ranked(leaders(c,combined(w)))
+  const best11=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>world52.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
+  const mine52=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
+  honors.push(...awards52(c,{tier:leagues[d][2],games:mine52.length,average:mine52.reduce((n,g)=>n+g.rating,0)/(mine52.length||1),
+    rank:local.slice().sort((a,b)=>b.points-a.points).findIndex(p=>!p.id),xi:best11.some(p=>!p.id)}))
   const history=[...w.events,combined(w)].map(e=>{
     const board=leaders(c,e)
     if(['world','cup','qual','national'].includes(e.kind)&&board.some(p=>!p.id)){
@@ -941,10 +961,10 @@ function finish(c){
   const met=goal.progress>=goal.target
   if(met)c.targets22=(c.targets22||0)+1
   const podium=places50(leaders(c,t)),extra50=prize50(podium,c.salary)
-  const bonus=(met?goal.reward:0)+extra50+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
+  const bonus=(met?goal.reward:0)+extra50+honors.filter(paid52).length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
   const minutes=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season).reduce((sum,g)=>sum+(g.minutes??90),0)
   const played=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
-  const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(h=>h!=='Spadek'))
+  const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(paid52))
   w.close22={...goal,met,bonus,podium50:podium,prize50:extra50,minutes,talent35:talent}
   c.cash=Math.round((c.cash+bonus)*100)/100
   const year=yearEnd35(c)
@@ -957,9 +977,10 @@ function finish(c){
     w.close22.year35=year
   }
   if(place===1)w.medals++
+  if(change>0&&place!==1)push52(c,{kind:'up',name:'Awans',season:c.season,team:team(w.me),place})
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
-  c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
+  c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,...(vote.place<=30?{vote52:vote.place}:{}),objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
   trim40(c,tools40)
   // Rare, and never at the top: the player's own club goes under.
   if(leagues[d][2]>1&&!w.loan&&!c.folded40&&c.season>=4&&c.age<38&&c.home35?.id!==w.me&&rand(w)<.03){
@@ -967,6 +988,15 @@ function finish(c){
     c.log.unshift('Upadłość klubu · '+team(w.me))
   }
   market(c,true)
+}
+const paid52=h=>h!=='Spadek'&&!minor52.includes(h)
+const pick52=p=>({g:p.record,a:p.raw52,r:Math.round(p.r*10)/10})
+// The last match of a cup, lifted or lost. A player who missed it was in the stand.
+function final52(c,t,me,r){
+  if(['playoff','qual','league'].includes(t.kind)||t.pairs.length!==1||!t.pairs[0].includes(me)||!(r||t.stats[me+'.0']))return
+  const [a,b,x,y,pens]=t.games.at(-1)
+  push52(c,{kind:t.winner===me?'cup':'lost',name:t.name,season:c.season,teams:[team(a),team(b)],ids:[a,b],mine:a===me?0:1,score:[x,y],...(pens!=null?{pens:r?.pens47?turn50(r.pens47.tally,a!==me):true}:{}),
+    ...(r?{goals:r.goals,assists:r.assists,rating:r.rating,captain:!!r.captain52}:{absent:true})})
 }
 function person40(c,base){
   const [given,family]=localNames[country(base)]||[first,last]

@@ -15,6 +15,7 @@ import {brief43,roundDare43,closeDare43} from './dare43.mjs'
 import {roundRoom38} from './room38.mjs'
 import {mods49,round49} from './events49.mjs'
 import {feats49} from './medals49.mjs'
+import {round52,missed52} from './gala52.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
@@ -85,6 +86,7 @@ export function skip(c){
   if(c.ev49?.off&&!(--c.ev49.off.n>0))delete c.ev49.off
   c.log=[]
   const before=c.cash
+  missed52(c,!!c.health?.injury&&!/^(Zawieszenie|Odpoczynek)/.test(reason))
   const score=simulateAbsence(c)
   closeDare43(c)
   account(c).awards+=c.cash-before
@@ -413,6 +415,8 @@ export function settle(c,r){
     const balance=c.cash
     note('Powrót po urazie i obietnice')
     if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
+    r.captain52=!!captainBonus
+    round52(c,r,{name:team(game.opponent),national:game.national})
     complete(c,r);note('Nagrody i tytuły')
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
@@ -471,6 +475,7 @@ function duty47(c,r,note){
 }
 export function resume(c){
   if(c.stage!=='report')return
+  delete c.scenes52
   if(c.world){
     if(c.age>=40&&c.world.end)return
     if(c.story==null&&advance(c))c.stage='hub'

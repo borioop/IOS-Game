@@ -49,9 +49,11 @@ function drawTifo39(c,w,from,to,[base,trim],random){
   }
 }
 function stand(w,h,edge,venue,academy,tifo) {
-  if(cached?.key === [w,h,edge,venue,academy,tifo].join()) return cached
+  // The boards carry our lettering: a layer drawn before the font arrived is drawn again.
+  const key=[w,h,edge,venue,academy,tifo,document.fonts?.check?.('13px B')??true].join()
+  if(cached?.key===key) return cached
   const layer = document.createElement('canvas')
-  layer.key = [w,h,edge,venue,academy,tifo].join()
+  layer.key = key
   layer.width = w*2
   layer.height = h*2
   const c = layer.getContext('2d')

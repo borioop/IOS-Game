@@ -98,8 +98,8 @@ test('v49: names go into the text and nothing is left open',()=>{
 test('v49: an end to the national team is final',()=>{
  const c=make();c.world.quit49=true;assert.equal(selection(c),'Koniec gry w kadrze')
 })
-test('v49: 999 medals, every new one can be won and every one has a drawer',()=>{
- const c=make(),list=badges(c);assert.equal(list.length,999);assert.ok(list.every(b=>tabs43.includes(b.tab)&&prize49[b.level]&&Number.isFinite(b.value)))
+test('v49: 1012 medals, every new one can be won and every one has a drawer',()=>{
+ const c=make(),list=badges(c);assert.equal(list.length,1012);assert.ok(list.every(b=>tabs43.includes(b.tab)&&prize49[b.level]&&Number.isFinite(b.value)))
  // The counters come from what a match records.
  const act=(o)=>({kind:'shot',ok:true,goal:true,minute:20,distance:12,...o})
  play(c,{score:[4,3],goals:4,assists:1,passes:9,completedPasses:8,rating:9.6,manOfMatch:true,actions:[

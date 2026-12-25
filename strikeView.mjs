@@ -84,7 +84,11 @@ export function runs33(c,s,project,time=0){
 }
 // The spot where the ball comes down when it is lofted with this pull. It turns
 // lime when a partner gets there first and amber when a rival is just as close.
+// v52: a lofted ball that would come down behind the goal line has no landing spot. The
+// ring stops on the line and says so, instead of hanging in the sky by the scoreboard.
 export function target33(c,s,{x,y,metres,partner,contested},project){
+  const b=s.ball,over=y<0&&b.y>0
+  if(over){x=b.x+(x-b.x)*b.y/(b.y-y);y=0;partner=null}
   const [px,py]=project(x,y),[qx]=project(x+1.5,y),[,qy]=project(x,y-1.5)
   const rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=contested?'#ffb545':partner?lime33:'#ffffff'
   c.save()
@@ -100,7 +104,7 @@ export function target33(c,s,{x,y,metres,partner,contested},project){
     c.stroke()
   }
   c.restore()
-  tag33(c,'GÓRĄ '+Math.round(metres)+' m',px,py-ry-13,partner?color:'#071a33e6',partner?'#071a33':'#ffffff',13)
+  tag33(c,over?'GÓRĄ ZA LINIĘ':'GÓRĄ '+Math.round(metres)+' m',px,py-ry-13,partner?color:over?'#ff7a4d':'#071a33e6',partner||over?'#071a33':'#ffffff',13)
 }
 
 // Twelve pentagonal panels on a rotating sphere. Sample seams along great circles.

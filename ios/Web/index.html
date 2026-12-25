@@ -980,6 +980,49 @@ main summary{align-content:center}
 header button:last-child{min-width:44px}
 main .steps .step{width:44px;height:44px}
 /* Photos of version 36: one file for one place in the game. */
+.s52-awans{--art:url(assets/s52-awans.webp)}
+.s52-elita{--art:url(assets/s52-elita.webp)}
+.s52-gala{--art:url(assets/s52-gala.webp)}
+.s52-galawin{--art:url(assets/s52-galawin.webp)}
+.s52-gwiazda{--art:url(assets/s52-gwiazda.webp)}
+.s52-kompas{--art:url(assets/s52-kompas.webp)}
+.s52-misa{--art:url(assets/s52-misa.webp)}
+.s52-pierscienie{--art:url(assets/s52-pierscienie.webp)}
+.s52-puchar{--art:url(assets/s52-puchar.webp)}
+.s52-srebro{--art:url(assets/s52-srebro.webp)}
+.s52-swiat{--art:url(assets/s52-swiat.webp)}
+.s52-tytul{--art:url(assets/s52-tytul.webp)}
+.s52-zagle{--art:url(assets/s52-zagle.webp)}
+.t52-but{--art:url(assets/t52-but.webp)}
+.t52-dlonie{--art:url(assets/t52-dlonie.webp)}
+.t52-globus{--art:url(assets/t52-globus.webp)}
+.t52-gwiazda{--art:url(assets/t52-gwiazda.webp)}
+.t52-gwizdek{--art:url(assets/t52-gwizdek.webp)}
+.t52-jedenastka{--art:url(assets/t52-jedenastka.webp)}
+.t52-kintsugi{--art:url(assets/t52-kintsugi.webp)}
+.t52-klucz{--art:url(assets/t52-klucz.webp)}
+.t52-kolumna{--art:url(assets/t52-kolumna.webp)}
+.t52-kometa{--art:url(assets/t52-kometa.webp)}
+.t52-kompas{--art:url(assets/t52-kompas.webp)}
+.t52-krysztal{--art:url(assets/t52-krysztal.webp)}
+.t52-kwiat{--art:url(assets/t52-kwiat.webp)}
+.t52-laur{--art:url(assets/t52-laur.webp)}
+.t52-lisc{--art:url(assets/t52-lisc.webp)}
+.t52-misa{--art:url(assets/t52-misa.webp)}
+.t52-obelisk{--art:url(assets/t52-obelisk.webp)}
+.t52-opaska{--art:url(assets/t52-opaska.webp)}
+.t52-pierscienie{--art:url(assets/t52-pierscienie.webp)}
+.t52-piramida{--art:url(assets/t52-piramida.webp)}
+.t52-puchar{--art:url(assets/t52-puchar.webp)}
+.t52-schody{--art:url(assets/t52-schody.webp)}
+.t52-siatka{--art:url(assets/t52-siatka.webp)}
+.t52-skala{--art:url(assets/t52-skala.webp)}
+.t52-strzala{--art:url(assets/t52-strzala.webp)}
+.t52-strzaly{--art:url(assets/t52-strzaly.webp)}
+.t52-szalik{--art:url(assets/t52-szalik.webp)}
+.t52-szklana{--art:url(assets/t52-szklana.webp)}
+.t52-tarcza{--art:url(assets/t52-tarcza.webp)}
+.t52-zagle{--art:url(assets/t52-zagle.webp)}
 .a-aero{--art:url(assets/a36-aero.webp)}
 .a-agent{--art:url(assets/a36-agent.webp)}
 .a-akademia{--art:url(assets/a36-akademia.webp)}
@@ -1630,6 +1673,37 @@ main .mate50{position:absolute;width:86px;min-height:86px;margin:-43px 0 0 -43px
 .far50{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.far50>div{padding:12px;border-radius:8px;background:linear-gradient(160deg,#17407a,#04122a 72%);border-bottom:3px solid var(--lime)}.far50 small{display:block;font:17px/1.05 B;text-transform:uppercase;color:#c4d7f0}.far50 b{display:block;margin:4px 0;font:40px/1 B;color:var(--lime)}.far50 span,.far50 em{display:block;font:600 13px/1.35 system-ui;color:#fff;overflow-wrap:anywhere}.far50 em{margin-top:4px;color:#a9c0de}.line50{margin:16px 0 8px;font:20px B;text-transform:uppercase;color:#fff}
 .sense50 details{margin:6px 0}.sense50 dl{margin:0}.sense50 dl>div{padding:10px 0;border-top:1px solid #29446a}.sense50 dt{display:flex;justify-content:space-between;gap:10px;font:22px/1 B;text-transform:uppercase;color:#fff}.sense50 dt b{color:var(--lime);font-weight:400}.sense50 dd{margin:5px 0 0;font:14px/1.4 system-ui;color:#c4d7f0}
 @media(prefers-reduced-motion:reduce){.ball50,.mate50 i{transition:none}.mate50.lit50 i{transform:none}}
+/* v52: a scene for the great moments, and trophies one can recognise */
+main.stage52{padding:0;background:#030819}.stage52>header,.stage52>nav,.stage52>.tabs33{display:none}.stage52>section{padding:0;display:flex}
+.scene52{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 18px)}
+.art52{position:absolute;inset:calc(var(--up,0%)*-1) 0 var(--up,0%);z-index:-3;background:var(--art) 50% 32%/cover;animation:drift52 7s cubic-bezier(.2,.7,.2,1) both}
+.scene52:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(#030819c9,#03081900 27%,#03081900 38%,#030819d9 66%,#030819 88%)}
+.head52 small{display:inline-block;font:19px/1 B;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--orange);padding:6px 14px 5px 11px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);animation:slide52 .5s .15s both}
+.head52 h1{font:clamp(44px,14.4vw,70px)/.9 B;text-transform:uppercase;margin:12px 0 0;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 3px 26px #030819;animation:slide52 .55s .3s both}
+.head52 p{margin:9px 0 0;font-size:16px;color:#e3ebfb;text-shadow:0 1px 10px #030819}
+.foot52{margin:0 -20px;padding:26px 20px 0;background:linear-gradient(#03081900,#030819b8 90px)}.foot52>*{margin:0}.foot52 h3{font-size:24px;margin:16px 0 9px}.foot52 .primary{width:100%;margin-top:14px}
+.score52{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px;text-align:center}.score52 span{display:grid;justify-items:center;gap:5px}.score52 svg{width:42px;height:46px}.score52 span small{font:17px/1.05 B;text-transform:uppercase;overflow-wrap:anywhere}.score52 .own52 small{color:var(--lime)}
+.score52>b{font:56px/.95 B;white-space:nowrap}.score52>b small{display:block;font:16px/1.2 B;color:#c6d4ef}
+.line52{text-align:center;font-size:16px;font-weight:650;color:#fff;padding-top:9px}.word52{font-size:15px;color:#d5e0f5;margin-bottom:10px!important}
+.picks52{display:grid;gap:8px}.picks52 button{min-height:50px;padding:11px 14px;text-align:left;font-size:17px;font-weight:650;background:#153062e6;border-left:4px solid var(--lime);border-radius:0 8px 8px 0}
+.said52{border-left:4px solid var(--orange);padding:2px 0 2px 13px;margin-top:16px!important;animation:slide52 .4s both}.said52 p{margin:0 0 5px;font-size:18px;line-height:1.35}.said52 small{font-size:15px;color:var(--lime)}
+.s52-elita{--up:20%}.s52-gala{--up:21%}.s52-galawin{--up:4%}.s52-misa{--up:8%}
+.won52.gala52 .picks52{grid-template-columns:1fr 1fr}.won52.gala52 .picks52 button{font-size:16px;line-height:1.2}
+.lost52 .art52{animation-duration:12s}.lost52 .head52 small{background:#5b6c8d}
+.podium52{list-style:none;padding:0;display:grid;gap:7px}.podium52 li{display:flex;align-items:center;gap:12px;background:#0b1f45e8;padding:9px 13px;border-left:4px solid #41639b}.podium52 li>span{flex:1;min-width:0}.podium52 b{display:block;font:24px/1 B;text-transform:uppercase}.podium52 small{display:block;font-size:14px;line-height:1.35;color:#c9d7f2}.podium52 em{font:38px/1 B;color:#7f9cce;min-width:20px;text-align:center}.podium52 strong{font:31px/1 B;text-align:right}.podium52 strong small{font:14px/1 system-ui}
+.podium52 .first52{background:linear-gradient(90deg,#5a4310f2,#1b2a49e8);border-color:#ffd257}.podium52 .first52 em,.podium52 .first52 strong{color:#ffd257}.podium52 .me52 b{color:var(--lime)}.podium52 .me52:not(.first52){border-color:var(--lime)}
+.gala52:after{background:linear-gradient(#030819e0,#03081930 26%,#03081900 38%,#030819e6 62%,#030819 86%)}.gala52 .podium52 li{animation:slide52 .45s both}.gala52 .podium52 li:nth-child(2){animation-delay:.12s}.gala52 .podium52 li:nth-child(3){animation-delay:.24s}
+.minor52 .art52{filter:blur(16px) brightness(.55);transform:scale(1.1);animation:none}.big52{position:absolute;z-index:-3;left:50%;top:16%;width:min(94%,430px);aspect-ratio:1;transform:translateX(-50%);background:var(--art) center/cover;mask:radial-gradient(closest-side,#000 62%,#0000)}
+.paper52{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.paper52 i{position:absolute;top:-4%;width:7px;height:13px;opacity:0;animation:fall52 3.2s linear 3}
+@keyframes fall52{0%{transform:none;opacity:1}80%{opacity:1}100%{transform:translate(var(--side),104dvh) rotate(var(--turn)) rotateX(360deg);opacity:0}}
+@keyframes drift52{from{transform:scale(1.13)}to{transform:none}}@keyframes slide52{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.statue52{display:block;background:var(--art) center/cover}
+.shelf52{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin:10px 0 16px}.tile52{position:relative;margin:0;background:#081a3a;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.tile52 .statue52{width:100%;aspect-ratio:1}
+.tile52 figcaption{padding:8px 9px 10px;display:grid;gap:3px}.tile52 b{font:18px/1 B;text-transform:uppercase;overflow-wrap:anywhere}.tile52 span{font-size:13px;line-height:1.25}.tile52 small{font-size:13px;line-height:1.25;color:#b9c9e6}.tile52 em{position:absolute;right:0;top:0;font:21px/1 B;background:var(--lime);color:var(--ink);padding:5px 9px 4px 12px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
+.dark52 .statue52{filter:grayscale(1) brightness(.32)}.dark52 b{color:#b9c9e6}.down52{border-left:4px solid var(--orange);padding-left:11px;font-weight:650}
+.names52{display:grid;margin:4px 0 14px}.names52>div{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #2a4675}.names52 .statue52{width:54px;height:54px;border-radius:8px;flex-shrink:0}.names52 small{display:block;font-size:14px;color:#b9c9e6}.names52 b{font-size:17px}.names52 .me52 b{color:var(--lime)}.vote52 b{color:var(--lime)}
+@media(max-height:700px){.scene52{padding-top:calc(env(safe-area-inset-top) + 16px);gap:10px}.head52 h1{font-size:42px}.score52>b{font-size:44px}.score52 svg{width:32px;height:35px}.foot52 h3{font-size:21px;margin:11px 0 7px}.picks52{gap:6px}.picks52 button{min-height:46px;padding:8px 12px;font-size:16px}.podium52 li{padding:6px 11px}.podium52 li:has(em) .club52,.podium52 li:has(em) .mark52{display:none}.podium52 em{font-size:29px}.podium52 strong{font-size:25px}.podium52{gap:5px}.gala52 .head52 h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.scene52 *{animation:none!important}.paper52{display:none}}
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>
 <script type="module">const engine=null
@@ -4268,6 +4342,153 @@ function chronicle40(c,h){
 
 return {kinds40,saga40,push40,form40,gem40,sagas40,window40,legends40,trim40,styles40,coach40,verdict40,roundCoach40,medalsWorld40,chains40,text40,summerPage40,chronicle40}
 })();
+modules.gala52=(()=>{
+// v52: a trophy, a lost final and the best player of the year get a scene of
+// their own. Before, a won final was one line of text in the report.
+const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
+// The picture of every honour, a photo of the t52 family.
+const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
+ [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa Europy/,'gwiazda'],[/^Dywizja Narodów/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
+ [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Gracz klasy/,'obelisk'],
+ [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
+ [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda społeczna/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
+const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
+const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Awans)/.test(name)
+// Awards for the season as a person. They bring no money and move no transfer.
+const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda społeczna','Nagroda fair play','Jedenastka świata']
+
+// ---- The scene after the last whistle ----
+const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
+ [/^Puchar Kontynentu/,'zagle','Kontynent jest wasz'],[/^Puchar Odkrywców/,'kompas','Odkryliście drogę na szczyt'],[/^Mistrzostwa świata/,'swiat','Mistrzowie świata'],
+ [/^Mistrzostwa Europy/,'gwiazda','Mistrzowie Europy'],[/^Dywizja Narodów/,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
+const scene52=name=>scenes.find(([test])=>test.test(name))||scenes[1]
+const push52=(c,scene)=>{(c.scenes52??=[]).push(scene);if(c.scenes52.length>4)c.scenes52.shift()}
+// What happens on the pitch with the medal already around the neck. One tap.
+function choices52(c,s){
+ if(s.kind==='gala'){
+  if(s.top[s.place]?.me!==true)return []
+  if(s.place===0)return [
+   {text:'Podziękuj rodzinie',said:'„Mamo, tato, to stoi u was na kredensie”.',fx:{M:8,K:2}},
+   {text:'Podziękuj trenerowi',said:'„On uwierzył, kiedy inni patrzyli na zegarek”.',fx:{T:8}},
+   {text:'Zaproś na scenę drużynę',said:'Siedmiu wbiega na scenę. Statuetka wraca bez zadrapania. Prawie.',fx:{D:8,K:1}},
+   ...(c.life?.since?[{text:'Podziękuj partnerce',said:'„Wiesz, ile kolacji zjadłaś beze mnie. Ta nagroda jest też twoja”.',fx:{P:9}}]:[{text:'Podziękuj kibicom',said:'„Śpiewaliście także wtedy, gdy nie było o czym”.',fx:{K:8}}])]
+  return [
+   {text:'Pogratuluj zwycięzcy',said:'Pierwszy wstajesz z fotela. Kamera to widzi.',fx:{K:4,D:2}},
+   {text:'„Za rok wrócę tu po swoje”',said:'Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.',fx:{M:5},vow:true},
+   {text:'Wyjdź przed bankietem',said:'Taksówka czeka od kwadransa. Puste krzesło też ktoś sfotografował.',fx:{M:3,K:-4,S:-3}}]
+ }
+ if(s.kind==='lost')return [
+  {text:'Podaj rękę każdemu rywalowi',said:'Ich kapitan przytrzymuje dłoń dłużej. „Wrócicie tu”.',fx:{K:4,T:1}},
+  {text:'Zbierz kolegów w kole',said:'Nikt nie mówi nic mądrego. Wystarczy, że stoicie razem.',fx:{D:6}},
+  {text:'Idź prosto do szatni',said:'Medal ląduje na dnie torby. Drzwi zamykasz za sobą sam.',fx:{M:4,K:-3}}]
+ if(s.kind==='up')return [
+  {text:'Daj się ponieść na ramionach',said:'Z tej wysokości widać dom, z którego kiedyś biegało się na te mecze.',fx:{K:7}},
+  {text:'Zostań na murawie z drużyną',said:'Ktoś wycina kawałek trawy na pamiątkę. Potem robi to pół składu.',fx:{D:6}},
+  {text:'Zadzwoń do domu',said:'Po drugiej stronie słychać tylko sąsiadów, którzy już wiedzą.',fx:{M:7}}]
+ const lift=s.captain&&!s.absent
+ const last=lift?{text:'Oddaj trofeum najstarszemu w drużynie',said:'„Ty pierwszy”. Najstarszy w szatni płacze i wcale się z tym nie kryje.',fx:{D:7}}:
+  {text:'Zostań na murawie z drużyną',said:'Światła gasną, a wy dalej siedzicie na środku boiska.',fx:{D:6}}
+ return [
+  {text:lift?'Podnieś trofeum pierwszy':'Oddaj medal dziecku z trybun',said:lift?'Metal jest zimny i cięższy, niż wyglądał w telewizji.':'Chłopiec z pierwszego rzędu nie puści tego medalu do matury.',fx:lift?{M:6,K:3}:{K:7}},
+  last,
+  {text:'Zadzwoń do domu',said:'Po drugiej stronie nikt nie może wydusić słowa. Tobie też nie idzie.',fx:{M:7}}]
+}
+const fields={T:[0,'trener'],D:[1,'drużyna'],K:[2,'kibice'],P:[3,'partnerka'],S:[4,'sponsorzy']}
+function answer52(c,i){
+ const s=c.scenes52?.[0],x=s&&s.said==null&&choices52(c,s)[i]
+ if(!x||s.kind==='gala'&&!s.open)return false
+ const text=[]
+ for(const [k,n] of Object.entries(x.fx)){
+  const old=k==='M'?c.morale:c.ties[fields[k][0]]||0,now=cap(old+n)
+  if(k==='M')c.morale=now
+  else c.ties[fields[k][0]]=now
+  if(now!==old)text.push((k==='M'?'morale':fields[k][1])+' '+(now>old?'+':'−')+Math.abs(now-old))
+ }
+ if(x.vow)c.vow52={season:c.season,place:s.place,label:s.label}
+ s.said=x.said;s.fx=text.join(' · ')||'bez zmian'
+ return true
+}
+function open52(c){const s=c.scenes52?.[0];if(s?.kind!=='gala'||s.open)return false;s.open=true;return true}
+function close52(c){
+ const s=c.scenes52?.[0]
+ if(!s||s.said==null&&choices52(c,s).length)return false
+ c.scenes52.shift();if(!c.scenes52.length)delete c.scenes52
+ return true
+}
+// The gala waits for the end of the season, a cup is lifted before the report.
+const due52=(c,late)=>{const s=c.scenes52?.[0];return s&&(s.kind!=='gala'||late)?s:undefined}
+
+// ---- The gala ----
+// A thousand votes go round by the square of the score, so a clear winner looks clear.
+function votes52(pool,score){
+ const top=pool.slice(0,30),raw=top.map(p=>Math.max(0,score(p))**2),sum=raw.reduce((a,b)=>a+b,0)||1
+ return top.map((p,i)=>({id:p.id,name:p.name,club:p.club,g:Math.round(p.record??p.g),a:p.raw52??Math.round(p.a),r:Math.round(p.r*10)/10,votes:Math.round(1000*raw[i]/sum),...(p.id?{}:{me:true})}))
+}
+// Only the most important table with the player in the first three is a gala.
+function gala52(c,tables){
+ const list=tables.map(([label,votes])=>({label,votes,place:votes.findIndex(p=>p.me)}))
+ const crystal=list.find(t=>t.label==='Kryształowa Piłka')
+ const vow=c.vow52
+ let word
+ if(vow&&vow.season<c.season){
+  const t=list.find(t=>t.label===vow.label),kept=!!t&&t.place>=0&&t.place<vow.place
+  const was=[c.ties[2],c.morale]
+  word={kept,label:vow.label};c.ties[2]=cap(c.ties[2]+(kept?7:-3));if(kept)c.morale=cap(c.morale+5)
+  const moved=[['kibice',c.ties[2]-was[0]],['morale',c.morale-was[1]]].filter(x=>x[1]).map(([k,n])=>k+' '+(n>0?'+':'−')+Math.abs(n)).join(', ')
+  delete c.vow52
+  if(kept)c.vows52=(c.vows52||0)+1
+  c.log.push((kept?'Obietnica z gali dotrzymana':'Obietnica z gali bez pokrycia')+(moved?' · '+moved:''))
+ }
+ const stage=list.find(t=>t.place>=0&&t.place<3&&t.votes.length>2)
+ if(stage)push52(c,{kind:'gala',label:stage.label,season:c.season,place:stage.place,top:stage.votes.slice(0,3),...(word?{word}:{})})
+ return {place:crystal&&crystal.place>=0?crystal.place+1:undefined,stage:stage?.label}
+}
+
+// ---- What the season remembers for the awards ----
+const kinds={volley:9,header:3}
+// How good a goal looked, 0–100: distance first, then the way it was struck.
+function beauty52(a){
+ const far=Math.min(46,Math.max(0,(a.distance||0)-8)*1.9)
+ const how=a.restart==='free'?8:a.restart==='corner'?18:a.restart==='penalty'?-25:0
+ const bend=a.kind==='header'?0:Math.min(8,Math.abs(a.gesture?.spin||0)*10)
+ return Math.max(0,Math.min(100,Math.round(34+far+how+bend+(kinds[a.kind]||0)+(a.solo?6:0))))
+}
+const year52=c=>c.year52?.season===c.season?c.year52:c.year52={season:c.season,missed:0,back:[0,0],fair:fair(c),good:good(c)}
+const fair=c=>(c.ev49?.flags?.fair||0)+(c.ev49?.flags?.fairplay||0)
+const good=c=>(c.shop?.life?.foundation||0)+(c.shop?.life?.academy||0)
+function round52(c,r,game){
+ const y=year52(c)
+ if(y.missed>=4&&!game.national){y.back[0]++;y.back[1]=Math.round((y.back[1]+r.rating)*10)/10}
+ for(const a of r.actions||[])if(a.goal){
+  const q=beauty52(a)
+  if(!(y.goal?.q>=q))y.goal={q,distance:a.distance||0,minute:a.minute,against:game.name}
+ }
+}
+function missed52(c,injured){if(injured)year52(c).missed++}
+// A fixed roll per season and club, so a reload cannot change the vote.
+const roll=(...n)=>{let x=n.reduce((h,v)=>Math.imul(h^v,0x9e3779b1)>>>0,0x5bd1e995);x^=x>>>15;x=Math.imul(x,0x85ebca6b)>>>0;x^=x>>>13;return (x>>>0)/4294967296}
+function awards52(c,{tier,games,average,rank,xi}){
+ const y=year52(c),won=[],bar=68+(3-tier)*4+Math.round(18*roll(c.season,c.world.me,7))
+ if(y.goal?.q>=bar)won.push('Gol sezonu')
+ if(games>=20&&average>=7&&c.ties[2]>=85)won.push('Nagroda kibiców')
+ if(c.age<=22&&games>=15&&rank<10&&!(c.archive||[]).some(a=>a.tier<=tier))won.push('Odkrycie sezonu')
+ if(y.missed>=4&&y.back[0]>=10&&y.back[1]/y.back[0]>=7.3)won.push('Powrót roku')
+ if(good(c)>y.good&&good(c)>=2)won.push('Nagroda społeczna')
+ if(fair(c)>y.fair)won.push('Nagroda fair play')
+ if(xi)won.push('Jedenastka świata')
+ return won
+}
+function medals52(c,family){
+ const all=(c.archive||[]),n=name=>all.filter(a=>a.honors.includes(name)).length
+ family('Podium Kryształowej Piłki',all.filter(a=>a.vote52<=3).length,[1,3,5])
+ family('Jedenastka świata',n('Jedenastka świata'),[1,5])
+ family('Gol sezonu',n('Gol sezonu'),[1,3])
+ for(const name of ['Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda społeczna','Nagroda fair play'])family(name,n(name))
+ family('Obietnica z gali',c.vows52)
+}
+
+return {trophy52,team52,minor52,scene52,push52,choices52,answer52,open52,close52,due52,votes52,gala52,beauty52,year52,round52,missed52,awards52,medals52}
+})();
 modules.world=(()=>{
 const {seats42} = modules.venues;
 const {countries,teams,leagues,europe,nationGroups} = modules.season26;
@@ -4277,6 +4498,7 @@ const {turn50} = modules.side50;
 const {review35} = modules.growth35;
 const {wage35,homePower35,yearEnd35,places50,prize50} = modules.money35;
 const {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} = modules.world40;
+const {push52,gala52,votes52,awards52,minor52} = modules.gala52;
 const {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} = modules.transfers31;
 const nationalStart=teams.length-Object.values(nationGroups).flat().length
 const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
@@ -4821,10 +5043,15 @@ function resolve(c,r){
     if(t.alive.length===1){
       t.winner=t.alive[0]
       if(t.kind==='world'&&country(t.winner)>=0)w.coeff[country(t.winner)]+=2
+      final52(c,t,me,r)
       if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Zdobywasz '+t.name+' · +'+Math.round(prize*100)+' zł')}
     }
   }
-  if(league&&t.round===2*(t.ids.length-1))t.winner=order(t)[0]
+  if(league&&t.round===2*(t.ids.length-1)){
+    const table=order(t);t.winner=table[0]
+    const line=t.stats[w.me+'.0'],tier=leagues[w.events.indexOf(t)]?.[2]
+    if(t.winner===w.me&&line)push52(c,{kind:'title',name:'Mistrzostwo · '+t.name,season:c.season,team:team(w.me),points:t.table[w.me][0],ahead:t.table[w.me][0]-t.table[table[1]][0],games:line[2],goals:line[0],assists:line[1],captain:!!r?.captain52,...(tier>1?{up:true}:{})})
+  }
   if(r){
     w.last=t.name+' · '+stage
     if(national){w.caps++;w.trust=clamp(w.trust+(r.rating>=7?4:-2))}
@@ -4885,7 +5112,7 @@ function scouting31(c){
   const now={role:c.role,goals:sum(0),assists:sum(1),clean:sum(5),games,rating:games?sum(3)/games/10:6}
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
-  const honors=(closed?last:before)?.honors||[]
+  const honors=((closed?last:before)?.honors||[]).filter(h=>!minor52.includes(h))
   const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
@@ -5179,14 +5406,28 @@ function finish(c){
   const leagueGames=all.filter(p=>!p.id)
   const score=p=>p.points+p.r+p.star*2+p.clean
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
-  const winners={}
-  for(const [label,pool] of Object.entries({'Młody zawodnik roku':all.filter(p=>p.age<=21),'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':ballon33(c)})){
+  const winners={},crystal=ballon33(c),young=all.filter(p=>p.age<=21)
+  for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Gracz klubu':local.filter(p=>p.club===w.me),
+    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
     const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
   const xi=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>local.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
   if(xi.some(p=>!p.id))honors.push('Jedenastka sezonu')
+  // v52: the vote, with the numbers of the whole season next to every name.
+  const whole=p=>{
+    const sum=[0,0,0,0]
+    for(const e of w.events)for(const [key,line] of Object.entries(e.stats))if(+key.split('.')[1]===p.id)sum.forEach((_,i)=>sum[i]+=line[i])
+    return {...p,record:sum[0],raw52:sum[1],r:sum[3]/Math.max(1,sum[2])/10}
+  }
+  const ranked=pool=>pool.slice().sort((a,b)=>score(b)-score(a))
+  const table52=(pool,rate)=>votes52(pool.slice(0,30),rate).map((v,i)=>i<3?{...v,...pick52(whole(pool[i])),team:team(pool[i].club)}:v)
+  const vote=gala52(c,[['Kryształowa Piłka',table52(crystal,p=>p.score33)],['Gracz ligi',table52(ranked(local),score)],['Młody zawodnik roku',table52(ranked(young),score)]])
+  const world52=ranked(leaders(c,combined(w)))
+  const best11=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>world52.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
+  const mine52=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
+  honors.push(...awards52(c,{tier:leagues[d][2],games:mine52.length,average:mine52.reduce((n,g)=>n+g.rating,0)/(mine52.length||1),
+    rank:local.slice().sort((a,b)=>b.points-a.points).findIndex(p=>!p.id),xi:best11.some(p=>!p.id)}))
   const history=[...w.events,combined(w)].map(e=>{
     const board=leaders(c,e)
     if(['world','cup','qual','national'].includes(e.kind)&&board.some(p=>!p.id)){
@@ -5212,10 +5453,10 @@ function finish(c){
   const met=goal.progress>=goal.target
   if(met)c.targets22=(c.targets22||0)+1
   const podium=places50(leaders(c,t)),extra50=prize50(podium,c.salary)
-  const bonus=(met?goal.reward:0)+extra50+honors.filter(x=>x!=='Spadek').length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
+  const bonus=(met?goal.reward:0)+extra50+honors.filter(paid52).length*Math.max(3,c.salary)+(place===1?6*c.salary:0)
   const minutes=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season).reduce((sum,g)=>sum+(g.minutes??90),0)
   const played=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
-  const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(h=>h!=='Spadek'))
+  const talent=review35(c,played.length,played.reduce((n,g)=>n+g.rating,0)/(played.length||1),honors.some(paid52))
   w.close22={...goal,met,bonus,podium50:podium,prize50:extra50,minutes,talent35:talent}
   c.cash=Math.round((c.cash+bonus)*100)/100
   const year=yearEnd35(c)
@@ -5228,9 +5469,10 @@ function finish(c){
     w.close22.year35=year
   }
   if(place===1)w.medals++
+  if(change>0&&place!==1)push52(c,{kind:'up',name:'Awans',season:c.season,team:team(w.me),place})
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
-  c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
+  c.archive.push({tier:leagues[d][2],season:c.season,club:c.club,team:team(w.me),place,honors,winners,...(vote.place<=30?{vote52:vote.place}:{}),objective:w.close22,xi:xi.map(p=>p.name),goals:leagueGames.reduce((s,p)=>s+p.g,0),assists:leagueGames.reduce((s,p)=>s+p.a,0)})
   trim40(c,tools40)
   // Rare, and never at the top: the player's own club goes under.
   if(leagues[d][2]>1&&!w.loan&&!c.folded40&&c.season>=4&&c.age<38&&c.home35?.id!==w.me&&rand(w)<.03){
@@ -5238,6 +5480,15 @@ function finish(c){
     c.log.unshift('Upadłość klubu · '+team(w.me))
   }
   market(c,true)
+}
+const paid52=h=>h!=='Spadek'&&!minor52.includes(h)
+const pick52=p=>({g:p.record,a:p.raw52,r:Math.round(p.r*10)/10})
+// The last match of a cup, lifted or lost. A player who missed it was in the stand.
+function final52(c,t,me,r){
+  if(['playoff','qual','league'].includes(t.kind)||t.pairs.length!==1||!t.pairs[0].includes(me)||!(r||t.stats[me+'.0']))return
+  const [a,b,x,y,pens]=t.games.at(-1)
+  push52(c,{kind:t.winner===me?'cup':'lost',name:t.name,season:c.season,teams:[team(a),team(b)],ids:[a,b],mine:a===me?0:1,score:[x,y],...(pens!=null?{pens:r?.pens47?turn50(r.pens47.tally,a!==me):true}:{}),
+    ...(r?{goals:r.goals,assists:r.assists,rating:r.rating,captain:!!r.captain52}:{absent:true})})
 }
 function person40(c,base){
   const [given,family]=localNames[country(base)]||[first,last]
@@ -7612,7 +7863,7 @@ const script49=[
 {key:'symulka',tag:'Zasady',mode:'gap3',when:({next,role})=>next&&!next.national&&role!=='Obrońca',title:'Wystarczy się przewrócić',
  q:'Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.',
  answers:[
-  {text:'Graj każdą akcję do końca',fx:{K:4,M:2},set:'fair'},
+  {text:'Graj każdą akcję do końca',fx:{K:4,M:2}},
   {text:'Powiedz na odprawie, że tak nie gracie',fx:{D:4,K:4,T:-2},set:'fair'},
   {text:'Przewróć się przy pierwszym kontakcie',fx:{T:4,M:4},risk:.6,bad:{K:-9,T:-3},ok:'Tym razem nikt nic nie powiedział',no:'Powtórka krąży po sieci z muzyką z baletu'}
  ]},
@@ -9358,6 +9609,7 @@ const {medalsWorld40} = modules.world40;
 const {medals43} = modules.dare43;
 const {first49,panel49,choose49,pick49} = modules.events49;
 const {first50,panel50,choose50,pick50} = modules.gear50;
+const {medals52} = modules.gala52;
 const {medals49,meta49,prize49} = modules.medals49;
 const {openLate49} = modules.world;
 const {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} = modules.kin37;
@@ -9517,7 +9769,7 @@ const drawers43=[
  ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],
  ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|W dobrej kondycji|Poziom gwiazdy|Premie za styl)/],
  ['Klub',/^(Wierność|Podpisz|Zdobądź trzy|Ukończ|Nowy rozdział|Zgranie w klubie|Z opaską|Kluby z|Cele trenera|Gole byłym|Zadania)/],
- ['Sezon',/sezon|Sezon|^(Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
+ ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
  ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Odbiory|Najdalszy)/]
 ]
 const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
@@ -9629,6 +9881,7 @@ function badges(c){
   medals43(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   medals49(c,family)
+  medals52(c,family)
   meta49(list,family,tabs43)
   return list
 }
@@ -10056,6 +10309,7 @@ const {brief43,roundDare43,closeDare43} = modules.dare43;
 const {roundRoom38} = modules.room38;
 const {mods49,round49} = modules.events49;
 const {feats49} = modules.medals49;
+const {round52,missed52} = modules.gala52;
 const {rest37,round37} = modules.kin37;
 const {register,scope,unavailableFor} = modules.health;
 const {simulateAbsence} = modules.world;
@@ -10126,6 +10380,7 @@ function skip(c){
   if(c.ev49?.off&&!(--c.ev49.off.n>0))delete c.ev49.off
   c.log=[]
   const before=c.cash
+  missed52(c,!!c.health?.injury&&!/^(Zawieszenie|Odpoczynek)/.test(reason))
   const score=simulateAbsence(c)
   closeDare43(c)
   account(c).awards+=c.cash-before
@@ -10454,6 +10709,8 @@ function settle(c,r){
     const balance=c.cash
     note('Powrót po urazie i obietnice')
     if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
+    r.captain52=!!captainBonus
+    round52(c,r,{name:team(game.opponent),national:game.national})
     complete(c,r);note('Nagrody i tytuły')
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
@@ -10512,6 +10769,7 @@ function duty47(c,r,note){
 }
 function resume(c){
   if(c.stage!=='report')return
+  delete c.scenes52
   if(c.world){
     if(c.age>=40&&c.world.end)return
     if(c.story==null&&advance(c))c.stage='hub'
@@ -10719,6 +10977,82 @@ function todo51(c){
 }
 
 return {todo51}
+})();
+modules.scene52=(()=>{
+// The pages of gala52.mjs: the scene after a final, the gala, the season's
+// awards and the trophy room. The rules live in gala52.mjs.
+const {choices52,scene52,trophy52,team52} = modules.gala52;
+const {count31} = modules.transfers31;
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const dec=n=>Number(n).toFixed(1).replace('.',',')
+const goals=n=>count31(n,'gol','gole','goli'),assists=n=>count31(n,'asysta','asysty','asyst')
+const statue52=name=>'<i class="statue52 t52-'+trophy52(name)+'" aria-hidden="true"></i>'
+// Paper in the colours of the club, falling for three seconds. Only style, no script.
+const paper=colors=>'<div class="paper52" aria-hidden="true">'+Array.from({length:34},(_,i)=>{
+ const a=(i*61)%100,b=(i*37)%23,c=(i*17)%7
+ return '<i style="left:'+a+'%;background:'+colors[i%colors.length]+';animation-delay:-'+(b/10).toFixed(1)+'s;animation-duration:'+(2.6+c/5).toFixed(1)+'s;--turn:'+(i%2?540:-420)+'deg;--side:'+((i*29)%60-30)+'px"></i>'
+}).join('')+'</div>'
+const asks={cup:'Medal jest już na szyi. Co robisz?',title:'Trofeum czeka na środku. Co robisz?',up:'Murawa należy do was. Co robisz?',lost:'Srebrny medal ciąży. Co robisz?'}
+function answers(c,s,btn){
+ const list=choices52(c,s)
+ if(s.said!=null||!list.length)return (s.said?'<div class="said52"><p>'+s.said+'</p><small>'+safe(s.fx)+'</small></div>':'')+btn('scene52x','Dalej','primary')
+ return '<h3>'+(s.kind==='gala'?s.place?'Kamera szuka twojej twarzy':'Komu dziękujesz?':asks[s.kind])+'</h3><div class="picks52">'+list.map((x,i)=>btn('answer52x'+i,x.text)).join('')+'</div>'
+}
+function galaPage(c,s,btn,colors){
+ const mine=s.top[s.place],own=s.place===0&&s.open,crystal=s.label==='Kryształowa Piłka'
+ const row=(p,i)=>'<li class="'+(p.me?'me52':'')+(s.open&&!i?' first52':'')+'">'+(s.open?'<em>'+(i+1)+'</em>':'')+'<span><b>'+safe(p.name)+'</b><small class="club52">'+safe(p.team)+'</small><small>'+goals(p.g)+' · '+assists(p.a)+'<span class="mark52"> · ocena '+dec(p.r)+'</span></small></span>'+(s.open?'<strong>'+p.votes+'<small>głosów</small></strong>':'')+'</li>'
+ // Before the envelope is opened the order must not give the winner away.
+ const list=s.open?s.top:s.top.slice().sort((a,b)=>a.name<b.name?-1:1)
+ return '<div class="scene52 gala52'+(own?' won52':'')+(crystal?'':' minor52')+'"><i class="art52 s52-'+(own&&crystal?'galawin':'gala')+'" aria-hidden="true"></i>'+(crystal?'':'<i class="big52 t52-'+trophy52(s.label)+'" aria-hidden="true"></i>')+(own?paper(colors):'')+
+  '<div class="head52"><small>Gala sezonu</small><h1>'+(s.open?own?'Nagroda jest twoja':safe(s.top[0].name):safe(s.label))+'</h1>'+(s.open?'<p>'+safe(s.label)+'</p>':'<p>Trzy nazwiska, jedna koperta. Jesteś wśród nominowanych.</p>')+'</div>'+
+  '<div class="foot52">'+(s.word&&!s.open?'<p class="word52">'+(s.word.kept?'Rok temu była zapowiedź przed kamerami. Dziś masz lepsze miejsce.':'Rok temu była zapowiedź przed kamerami. Wszyscy ją pamiętają.')+'</p>':'')+
+  '<ol class="podium52">'+list.map(row).join('')+'</ol>'+(s.open?answers(c,s,btn):btn('open52','Otwórz kopertę','primary'))+'</div></div>'
+}
+function scenePage52(c,s,{btn,badge,colors}){
+ if(s.kind==='gala')return galaPage(c,s,btn,colors)
+ const [,photo,title]=scene52(s.name),lost=s.kind==='lost'
+ const part=[...(s.goals?[goals(s.goals)]:[]),...(s.assists?[assists(s.assists)]:[]),...(s.rating?['ocena '+dec(s.rating)]:[])].join(' · ')
+ const line=s.kind==='title'?count31(s.points,'punkt','punkty','punktów')+' · przewaga '+count31(s.ahead,'punkt','punkty','punktów')+' · '+goals(s.goals)+' · '+assists(s.assists):
+  s.kind==='up'?'Miejsce w tabeli: '+s.place+'. Od nowego sezonu gracie ligę wyżej':
+  s.absent?'Finał bez ciebie na boisku. Medal jest także twój':part
+ const score=s.score?'<div class="score52">'+[0,1].map(i=>'<span class="'+(i===s.mine?'own52':'')+'">'+badge(s.ids[i])+'<small>'+safe(s.teams[i])+'</small></span>').join('<b>'+s.score.join(' : ')+(Array.isArray(s.pens)?'<small>Karne '+s.pens.join(' : ')+'</small>':'')+'</b>')+'</div>':''
+ return '<div class="scene52'+(lost?' lost52':' won52')+'"><i class="art52 s52-'+(lost?'srebro':photo)+'" aria-hidden="true"></i>'+(lost?'':paper(colors))+
+  '<div class="head52"><small>'+safe(s.name.replace(/^Mistrzostwo · /,''))+'</small><h1>'+(lost?'Srebro':s.kind==='title'&&s.up?'Mistrzostwo i awans':title)+'</h1>'+(s.team?'<p>'+safe(s.team)+'</p>':'')+'</div>'+
+  '<div class="foot52">'+score+(line?'<p class="line52">'+line+'</p>':'')+answers(c,s,btn)+'</div></div>'
+}
+// Tiles with the photo of every honour of the season. One award won in five
+// competitions is one statue with a counter, not five pictures of it.
+const tile=(head,where='',n=1,label='')=>'<figure class="tile52">'+statue52(head)+'<figcaption><b>'+safe(head)+'</b>'+(where?'<span>'+safe(where)+'</span>':'')+(label?'<small>'+safe(label)+'</small>':'')+'</figcaption>'+(n>1?'<em>× '+n+'</em>':'')+'</figure>'
+function shelf52(rows){
+ const found=new Map()
+ for(const [name,label] of rows){
+  const [head,...rest]=name.split(' · '),where=rest.filter(x=>x.length>1).join(' · '),x=found.get(head)||{n:0,where:new Set()}
+  x.n++;x.label=label;if(where)x.where.add(where)
+  found.set(head,x)
+ }
+ return [...found].sort((a,b)=>team52(b[0]+' ·')-team52(a[0]+' ·'))
+}
+const places=x=>[...x.where].slice(-2).join(', ')+(x.where.size>2?' i inne':'')
+function honours52(honors){
+ const list=shelf52(honors.filter(h=>h!=='Spadek').map(h=>[h]))
+ return (honors.includes('Spadek')?'<p class="down52">Spadek do niższej ligi</p>':'')+(list.length?'<div class="shelf52">'+list.map(([h,x])=>tile(h,places(x),x.n)).join('')+'</div>':honors.length?'':'<p>Sezon bez wyróżnień</p>')
+}
+const winners52=(winners,name)=>'<div class="names52">'+Object.entries(winners).map(([k,v])=>'<div class="'+(v===name?'me52':'')+'">'+statue52(k)+'<span><small>'+safe(k)+'</small><b>'+safe(v)+'</b></span></div>').join('')+'</div>'
+// The greatest ones stay on the shelf as shadows until they are won.
+const greats=[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],['Mistrzostwa Europy',/^Mistrzostwa Europy/],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
+function trophyRoom52(c,season){
+ const w=c.world,all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+a.team])))
+ const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label)
+ const missing=greats.filter(([,test])=>!all.some(([h])=>test.test(h)))
+ const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)
+ const shelf=(title,list)=>list.length?'<h3>'+title+'</h3><div class="shelf52">'+list.join('')+'</div>':''
+ return shelf('Trofea drużyny',cups.map(row))+
+  shelf('Wyróżnienia',[...(w.stars?[tile('Zawodnik meczu','Kariera',w.stars)]:[]),...own.map(row),...(w.loyalty||[]).map(x=>tile(x,'Klub'))])+
+  (votes.length?'<p class="vote52">Najlepsze miejsce w głosowaniu na Kryształową Piłkę: <b>'+Math.min(...votes)+'.</b></p>':'')+
+  shelf('Do zdobycia',missing.map(([name])=>'<figure class="tile52 dark52">'+statue52(name)+'<figcaption><b>'+name+'</b></figcaption></figure>'))
+}
+
+return {statue52,scenePage52,honours52,winners52,trophyRoom52}
 })();
 modules.legal51=(()=>{
 // v51: what the App Store asks for inside the game: how data is handled and whose
@@ -14062,6 +14396,7 @@ Ukryte medale|Hidden medals
 GABLOTA|TROPHY ROOM
 Wybierz medale|Choose medals
 GÓRĄ|LOFTED
+GÓRĄ ZA LINIĘ|LOFTED, OUT OF PLAY
 Dobij piłkę|Finish the rebound
 Uderz z woleja|Volley it
 Dotknij piłki|Touch the ball
@@ -16003,6 +16338,84 @@ Krój pisma Barlow Condensed, autorzy projektu Barlow, licencja SIL Open Font Li
 Reklamy obsługuje Google Mobile Ads SDK.|Adverts are served by the Google Mobile Ads SDK.
 Kluby, rozgrywki i zawodnicy są zmyśleni.|Clubs, competitions and players are fictional.
 Kontakt|Contact
+Gol sezonu|Goal of the Season
+Nagroda kibiców|Fans' Award
+Odkrycie sezonu|Breakthrough of the Season
+Powrót roku|Comeback of the Year
+Nagroda społeczna|Community Award
+Nagroda fair play|Fair Play Award
+Jedenastka świata|World XI
+Puchar jest wasz|The cup is yours
+Puchar ligi jest wasz|The league cup is yours
+Najlepsi w Europie|Best in Europe
+Kontynent jest wasz|The continent is yours
+Odkryliście drogę na szczyt|You found the way to the top
+Mistrzowie świata|World champions
+Mistrzowie Europy|European champions
+Pierwsi wśród narodów|First among nations
+Mistrzostwo i awans|Champions and promoted
+Podziękuj rodzinie|Thank your family
+„Mamo, tato, to stoi u was na kredensie”.|“Mum, Dad, this one goes on your sideboard.”
+Podziękuj trenerowi|Thank the coach
+„On uwierzył, kiedy inni patrzyli na zegarek”.|“He believed when others were checking their watches.”
+Zaproś na scenę drużynę|Call the team on stage
+Siedmiu wbiega na scenę. Statuetka wraca bez zadrapania. Prawie.|Seven of them storm the stage. The trophy comes back without a scratch. Almost.
+Podziękuj partnerce|Thank your partner
+„Wiesz, ile kolacji zjadłaś beze mnie. Ta nagroda jest też twoja”.|“You know how many dinners you ate without me. This award is yours too.”
+Podziękuj kibicom|Thank the fans
+„Śpiewaliście także wtedy, gdy nie było o czym”.|“You kept singing even when there was nothing to sing about.”
+Pogratuluj zwycięzcy|Congratulate the winner
+Pierwszy wstajesz z fotela. Kamera to widzi.|You are the first on your feet. The camera sees it.
+„Za rok wrócę tu po swoje”|“I'll be back next year for what's mine”
+Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.|The line is on every website. Next year someone will bring it up.
+Wyjdź przed bankietem|Leave before the dinner
+Taksówka czeka od kwadransa. Puste krzesło też ktoś sfotografował.|The taxi has been waiting for a quarter of an hour. Someone took a photo of the empty chair too.
+Podaj rękę każdemu rywalowi|Shake every opponent's hand
+Ich kapitan przytrzymuje dłoń dłużej. „Wrócicie tu”.|Their captain holds the handshake a little longer. “You'll be back here.”
+Zbierz kolegów w kole|Gather the team in a circle
+Nikt nie mówi nic mądrego. Wystarczy, że stoicie razem.|Nobody says anything clever. Standing together is enough.
+Idź prosto do szatni|Go straight to the dressing room
+Medal ląduje na dnie torby. Drzwi zamykasz za sobą sam.|The medal ends up at the bottom of your bag. You close the door behind you.
+Daj się ponieść na ramionach|Let them carry you on their shoulders
+Z tej wysokości widać dom, z którego kiedyś biegało się na te mecze.|From up here you can see the house you used to run to these matches from.
+Zostań na murawie z drużyną|Stay on the pitch with the team
+Ktoś wycina kawałek trawy na pamiątkę. Potem robi to pół składu.|Someone cuts out a piece of turf as a keepsake. Then half the squad does.
+Po drugiej stronie słychać tylko sąsiadów, którzy już wiedzą.|All you can hear on the line is the neighbours, who already know.
+Oddaj trofeum najstarszemu w drużynie|Hand the trophy to the oldest player
+„Ty pierwszy”. Najstarszy w szatni płacze i wcale się z tym nie kryje.|“You first.” The oldest man in the dressing room is crying and doesn't try to hide it.
+Światła gasną, a wy dalej siedzicie na środku boiska.|The lights go out and you are still sitting on the centre circle.
+Podnieś trofeum pierwszy|Lift the trophy first
+Oddaj medal dziecku z trybun|Give your medal to a child in the stand
+Metal jest zimny i cięższy, niż wyglądał w telewizji.|The metal is cold, and heavier than it looked on TV.
+Chłopiec z pierwszego rzędu nie puści tego medalu do matury.|The boy in the front row won't let go of that medal until he leaves school.
+Po drugiej stronie nikt nie może wydusić słowa. Tobie też nie idzie.|Nobody on the line can get a word out. Neither can you.
+Podium Kryształowej Piłki|Crystal Ball podium
+Obietnica z gali|A promise from the gala
+Obietnica z gali dotrzymana|Promise from the gala kept
+Obietnica z gali bez pokrycia|Promise from the gala not kept
+Medal jest już na szyi. Co robisz?|The medal is around your neck. What do you do?
+Trofeum czeka na środku. Co robisz?|The trophy is waiting in the middle. What do you do?
+Murawa należy do was. Co robisz?|The pitch is yours. What do you do?
+Srebrny medal ciąży. Co robisz?|The silver medal feels heavy. What do you do?
+Kamera szuka twojej twarzy|The camera is looking for your face
+Komu dziękujesz?|Who do you thank?
+głosów|votes
+Gala sezonu|Season gala
+Nagroda jest twoja|The award is yours
+Trzy nazwiska, jedna koperta. Jesteś wśród nominowanych.|Three names, one envelope. You are among the nominees.
+Rok temu była zapowiedź przed kamerami. Dziś masz lepsze miejsce.|Last year you made a promise on camera. Today you finish higher.
+Rok temu była zapowiedź przed kamerami. Wszyscy ją pamiętają.|Last year you made a promise on camera. Everyone remembers it.
+Otwórz kopertę|Open the envelope
+Od nowego sezonu gracie ligę wyżej|From next season you play one league up
+Miejsce w tabeli|League position
+Finał bez ciebie na boisku. Medal jest także twój|You missed the final. The medal is yours too
+Spadek do niższej ligi|Relegated to a lower league
+Trofea drużyny|Team trophies
+Wyróżnienia|Awards
+Najlepsze miejsce w głosowaniu na Kryształową Piłkę|Best finish in the Crystal Ball vote
+Do zdobycia|Still to win
+przewaga|lead
+i inne|and others
 `
 
 return {words44}
@@ -16232,6 +16645,8 @@ const {climate,skyCell,matchDay31,placeOf31} = modules.weather;
 const {panorama,eventArt,art36} = modules.panorama;
 const {contextArt} = modules.episodes;
 const {turn50,where50} = modules.side50;
+const {due52,answer52,open52,close52} = modules.gala52;
+const {scenePage52,honours52,winners52,trophyRoom52} = modules.scene52;
 const {cup361,lock361,next361,poster361,card361,save361,shield361} = modules.poster361;
 const {optionsFor,timeTogether,careerMonth,privateArt36} = modules.life;
 const {image38,tones38} = modules.voice38;
@@ -16648,7 +17063,7 @@ function marketPanel(){
   if(w.end){
     const a=c.archive.at(-1)
     html=panorama('sezon','Sezon '+seasonLabel(c.season),a.team+' · '+a.place+'. miejsce','minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
-      '<p>'+esc(a.honors.join(' · ')||'Sezon bez wyróżnień')+'</p>'+Object.entries(a.winners).map(([k,v])=>row(k,esc(v))).join('')+ballon33()+
+      honours52(a.honors)+winners52(a.winners,c.name)+ballon33()+
       '<details><summary>Jedenastka sezonu</summary>'+esc(a.xi.join(' · '))+'</details>'
   }
   if(w.end&&w.close22){
@@ -17190,8 +17605,12 @@ function scoring(r){
   return panorama(12,'Strzelcy','','minor')+turn50(r.scorers,r.away50).filter(Boolean).map(({team,players})=>
     '<div class="paper scorers"><strong>'+esc(team)+'</strong>'+([ ...new Set(players)].map(p=>row(esc(p),goals361(players.filter(v=>v===p).length))).join('')||'<small>Bez bramek</small>')+'</div>').join('')
 }
+// A lifted cup comes before the report, the gala before the season summary.
+const scene52=()=>c?.stage==='report'&&c.world&&!['settings','retire'].includes(page)?due52(c,c.world.end&&(c.report?.skipped||c.reportStep==='result'&&c.story==null)):undefined
+const paper52=s=>{const [,base,alt]=teamData[s.ids?s.ids[s.mine]:c.world.me]||[];return [base||'#286be5',alt||'#fff','#dbff41','#ffd257']}
 function outcome(){
-  const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market
+  const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market,scene=scene52()
+  if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene)})
   const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary'):'')+
     (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę'):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
@@ -17287,13 +17706,7 @@ const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto 
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''
- const card=(name,label)=>{
-  const shape=name.includes('But')||name.includes('strzelców')?'M4 13H18L22 23L40 31V38H4Z':name.includes('Piłka')?'M24 3A16 16 0 1 1 23.99 3M24 11L16 17L19 26H29L32 17Z':/Gracz|Zawodnik|MVP|asystent/.test(name)?'M24 2L30 15L45 17L34 27L37 42L24 35L11 42L14 27L3 17L18 15Z':'M9 5H39Q38 28 27 30V36H34V40H14V36H21V30Q10 28 9 5M10 10H3Q3 23 15 24M38 10H45Q45 23 33 24'
-  return '<article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="url(#gold28)" fill-rule="evenodd" stroke="#ffe19c" d="'+shape+'"/><path stroke="#b48b52" stroke-width="3" d="M10 45H38"/></svg><small>'+esc(label)+'</small>'+esc(name)+'</article>'
- }
- return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+'<svg width="0" height="0"><linearGradient id="gold28"><stop stop-color="#af6611"/><stop offset=".4" stop-color="#fff9ae"/><stop offset=".75" stop-color="#d49624"/><stop offset="1" stop-color="#fff1bc"/></linearGradient></svg><div class="cups28">'+
- card('Zawodnik meczu','Kariera × '+w.stars)+w.loyalty.map(x=>card(x,'Klub')).join('')+
- [...(c.archive||[])].reverse().map(a=>a.honors.filter(h=>h!=='Spadek').map(h=>card(h,seasonLabel(a.season)+' · '+a.team)).join('')).join('')+'</div>'+ballon33()
+ return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+trophyRoom52(c,seasonLabel)+ballon33()
 }
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
 const pick44=(title,id,list,now)=>'<div class="pick44"><span>'+title+'</span><div class="segments361" role="group" aria-label="'+title+'">'+list.map(([k,name])=>'<button data-id="'+id+k+'" aria-pressed="'+(k===now)+'">'+name+'</button>').join('')+'</div></div>'
@@ -17441,7 +17854,7 @@ function draw(){
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
   if(c?.world)c.highStar=starRating(c)
   const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())
-  root.className=home?'home':''
+  root.className=home?'home':scene52()?'stage52':''
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong>':btn('home','ONE TOUCH','logo'))+(c?'<span class="cash">'+cashLabel(c.cash)+'</span>':'')+btn('settings',icon(5))+'</header>'
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
   countCash39()
@@ -17461,7 +17874,7 @@ function draw(){
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
-  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event){
+  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event&&!scene52()){
     const titles=c.badgeNotice,toast=document.createElement('div')
     toast.className='rewardToast'
     toast.setAttribute('role','status')
@@ -17657,6 +18070,9 @@ root.onclick=e=>{
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
   else if(id.startsWith('title43x')){const y=scrollY;pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;scrollTo(0,y);return}
   else if(id.startsWith('join'))joinTeam(c,n)
+  else if(id.startsWith('answer52x'))answer52(c,n)
+  else if(id==='open52')open52(c)
+  else if(id==='scene52x')close52(c)
   else if(id==='resultOK'&&c.stage==='report')c.reportStep=c.story!=null?'decision':'result'
   else if(id.startsWith('choice')&&c.stage==='report'&&c.reportStep==='decision'){
     const pic=eventArt(c.story,c.season),label=page44.origin(e.target.closest('button').firstChild)

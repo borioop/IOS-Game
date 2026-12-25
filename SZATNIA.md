@@ -158,6 +158,10 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 
 Karta Graj pokazuje opcjonalne akcje na tę kolejkę (`todo51.mjs`): trening, relacje i życie. Dotknięcie prowadzi prosto do akcji. Ustawienia mają stronę Prywatność i licencje (`legal51.mjs`). Materiały do sklepu są w `ios/APP_STORE.md` i `appstore/`. Szczegóły: `AUDYT-v51.md`.
 
+## Wersja 52 · Wielka chwila
+
+Wygrany finał, mistrzostwo, awans i przegrany finał mają scenę na cały ekran z jedną decyzją (`gala52.mjs` to zasady, `scene52.mjs` wygląd). Gala z kopertą czeka przed podsumowaniem sezonu. Gablota i podsumowanie pokazują zdjęcia nagród `assets/t52-*.webp`, a sceny zdjęcia `assets/s52-*.webp`.
+
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).

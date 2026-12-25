@@ -18,9 +18,10 @@ export const matchPage=change=>read('index.html').replace('<script type="module"
 export const photoNames=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-([\w-]+)\.webp$/.exec(f)?.[1]??[]).sort()
 // A flat card cuts a photo at the top and bottom. Faces are high, these subjects are low.
 const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa','historia','czyste-konto','zareczyny','temat-34','temat-35','temat-55','temat-57','z-800','z-803','buty','sezon','opaska-kadry','powolanie','klucz-do-szafki','minuta-szczegolow','dziedzictwo','rekordy','styl-zycia','dzien-5','nastepne-spotkanie','prad','boisko','naprawa']
-const photos=()=>photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+'}').join('\n')
+const plain52=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^([st]52-[\w-]+)\.webp$/.exec(f)?.[1]??[]).sort().map(n=>'.'+n+'{--art:url(data:image/webp;base64,ASSET('+n+'.webp))}')
+const photos=()=>[...plain52(),...photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+'}')].join('\n')
 export const careerPage=engine=>read('hub.template')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
   .replace('/* ART36 */',photos)
   .replace('/* ENGINE */',()=>engine)
-  .replace('/* APP */',()=>bundle(['side50','weather','health','character','episodes','panorama','look48','shop','league','season26','names42','ratings31','transfers31','growth35','money35','venues','world40','world','ads46','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','stories','life','contracts','career48','career','choice47','sense50','todo51','legal51','poster361','words44','rules44','lang44','ease44','hub']))
+  .replace('/* APP */',()=>bundle(['side50','weather','health','character','episodes','panorama','look48','shop','league','season26','names42','ratings31','transfers31','growth35','money35','venues','world40','gala52','world','ads46','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','stories','life','contracts','career48','career','choice47','sense50','todo51','scene52','legal51','poster361','words44','rules44','lang44','ease44','hub']))

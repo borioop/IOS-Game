@@ -13,6 +13,7 @@ import {medalsWorld40} from './world40.mjs'
 import {medals43} from './dare43.mjs'
 import {first49,panel49,choose49,pick49} from './events49.mjs'
 import {first50,panel50,choose50,pick50} from './gear50.mjs'
+import {medals52} from './gala52.mjs'
 import {medals49,meta49,prize49} from './medals49.mjs'
 import {openLate49} from './world.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
@@ -172,7 +173,7 @@ const drawers43=[
  ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],
  ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|W dobrej kondycji|Poziom gwiazdy|Premie za styl)/],
  ['Klub',/^(Wierność|Podpisz|Zdobądź trzy|Ukończ|Nowy rozdział|Zgranie w klubie|Z opaską|Kluby z|Cele trenera|Gole byłym|Zadania)/],
- ['Sezon',/sezon|Sezon|^(Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
+ ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
  ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Odbiory|Najdalszy)/]
 ]
 export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
@@ -284,6 +285,7 @@ export function badges(c){
   medals43(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   medals49(c,family)
+  medals52(c,family)
   meta49(list,family,tabs43)
   return list
 }

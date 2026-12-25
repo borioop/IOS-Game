@@ -668,7 +668,7 @@ export const script49=[
 {key:'symulka',tag:'Zasady',mode:'gap3',when:({next,role})=>next&&!next.national&&role!=='Obrońca',title:'Wystarczy się przewrócić',
  q:'Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.',
  answers:[
-  {text:'Graj każdą akcję do końca',fx:{K:4,M:2},set:'fair'},
+  {text:'Graj każdą akcję do końca',fx:{K:4,M:2}},
   {text:'Powiedz na odprawie, że tak nie gracie',fx:{D:4,K:4,T:-2},set:'fair'},
   {text:'Przewróć się przy pierwszym kontakcie',fx:{T:4,M:4},risk:.6,bad:{K:-9,T:-3},ok:'Tym razem nikt nic nie powiedział',no:'Powtórka krąży po sieci z muzyką z baletu'}
  ]},

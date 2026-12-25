@@ -12,6 +12,8 @@ import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
 import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {turn50,where50} from './side50.mjs'
+import {due52,answer52,open52,close52} from './gala52.mjs'
+import {scenePage52,honours52,winners52,trophyRoom52} from './scene52.mjs'
 import {cup361,lock361,next361,poster361,card361,save361,shield361} from './poster361.mjs'
 import {optionsFor,timeTogether,careerMonth,privateArt36} from './life.mjs'
 import {image38,tones38} from './voice38.mjs'
@@ -428,7 +430,7 @@ function marketPanel(){
   if(w.end){
     const a=c.archive.at(-1)
     html=panorama('sezon','Sezon '+seasonLabel(c.season),a.team+' · '+a.place+'. miejsce','minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
-      '<p>'+esc(a.honors.join(' · ')||'Sezon bez wyróżnień')+'</p>'+Object.entries(a.winners).map(([k,v])=>row(k,esc(v))).join('')+ballon33()+
+      honours52(a.honors)+winners52(a.winners,c.name)+ballon33()+
       '<details><summary>Jedenastka sezonu</summary>'+esc(a.xi.join(' · '))+'</details>'
   }
   if(w.end&&w.close22){
@@ -970,8 +972,12 @@ function scoring(r){
   return panorama(12,'Strzelcy','','minor')+turn50(r.scorers,r.away50).filter(Boolean).map(({team,players})=>
     '<div class="paper scorers"><strong>'+esc(team)+'</strong>'+([ ...new Set(players)].map(p=>row(esc(p),goals361(players.filter(v=>v===p).length))).join('')||'<small>Bez bramek</small>')+'</div>').join('')
 }
+// A lifted cup comes before the report, the gala before the season summary.
+const scene52=()=>c?.stage==='report'&&c.world&&!['settings','retire'].includes(page)?due52(c,c.world.end&&(c.report?.skipped||c.reportStep==='result'&&c.story==null)):undefined
+const paper52=s=>{const [,base,alt]=teamData[s.ids?s.ids[s.mine]:c.world.me]||[];return [base||'#286be5',alt||'#fff','#dbff41','#ffd257']}
 function outcome(){
-  const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market
+  const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market,scene=scene52()
+  if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene)})
   const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary'):'')+
     (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę'):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
@@ -1067,13 +1073,7 @@ const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto 
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''
- const card=(name,label)=>{
-  const shape=name.includes('But')||name.includes('strzelców')?'M4 13H18L22 23L40 31V38H4Z':name.includes('Piłka')?'M24 3A16 16 0 1 1 23.99 3M24 11L16 17L19 26H29L32 17Z':/Gracz|Zawodnik|MVP|asystent/.test(name)?'M24 2L30 15L45 17L34 27L37 42L24 35L11 42L14 27L3 17L18 15Z':'M9 5H39Q38 28 27 30V36H34V40H14V36H21V30Q10 28 9 5M10 10H3Q3 23 15 24M38 10H45Q45 23 33 24'
-  return '<article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="url(#gold28)" fill-rule="evenodd" stroke="#ffe19c" d="'+shape+'"/><path stroke="#b48b52" stroke-width="3" d="M10 45H38"/></svg><small>'+esc(label)+'</small>'+esc(name)+'</article>'
- }
- return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+'<svg width="0" height="0"><linearGradient id="gold28"><stop stop-color="#af6611"/><stop offset=".4" stop-color="#fff9ae"/><stop offset=".75" stop-color="#d49624"/><stop offset="1" stop-color="#fff1bc"/></linearGradient></svg><div class="cups28">'+
- card('Zawodnik meczu','Kariera × '+w.stars)+w.loyalty.map(x=>card(x,'Klub')).join('')+
- [...(c.archive||[])].reverse().map(a=>a.honors.filter(h=>h!=='Spadek').map(h=>card(h,seasonLabel(a.season)+' · '+a.team)).join('')).join('')+'</div>'+ballon33()
+ return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+trophyRoom52(c,seasonLabel)+ballon33()
 }
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
 const pick44=(title,id,list,now)=>'<div class="pick44"><span>'+title+'</span><div class="segments361" role="group" aria-label="'+title+'">'+list.map(([k,name])=>'<button data-id="'+id+k+'" aria-pressed="'+(k===now)+'">'+name+'</button>').join('')+'</div></div>'
@@ -1221,7 +1221,7 @@ function draw(){
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
   if(c?.world)c.highStar=starRating(c)
   const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())
-  root.className=home?'home':''
+  root.className=home?'home':scene52()?'stage52':''
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong>':btn('home','ONE TOUCH','logo'))+(c?'<span class="cash">'+cashLabel(c.cash)+'</span>':'')+btn('settings',icon(5))+'</header>'
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
   countCash39()
@@ -1241,7 +1241,7 @@ function draw(){
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
-  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event){
+  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event&&!scene52()){
     const titles=c.badgeNotice,toast=document.createElement('div')
     toast.className='rewardToast'
     toast.setAttribute('role','status')
@@ -1437,6 +1437,9 @@ root.onclick=e=>{
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
   else if(id.startsWith('title43x')){const y=scrollY;pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;scrollTo(0,y);return}
   else if(id.startsWith('join'))joinTeam(c,n)
+  else if(id.startsWith('answer52x'))answer52(c,n)
+  else if(id==='open52')open52(c)
+  else if(id==='scene52x')close52(c)
   else if(id==='resultOK'&&c.stage==='report')c.reportStep=c.story!=null?'decision':'result'
   else if(id.startsWith('choice')&&c.stage==='report'&&c.reportStep==='decision'){
     const pic=eventArt(c.story,c.season),label=page44.origin(e.target.closest('button').firstChild)

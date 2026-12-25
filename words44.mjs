@@ -3238,6 +3238,7 @@ Ukryte medale|Hidden medals
 GABLOTA|TROPHY ROOM
 Wybierz medale|Choose medals
 GÓRĄ|LOFTED
+GÓRĄ ZA LINIĘ|LOFTED, OUT OF PLAY
 Dobij piłkę|Finish the rebound
 Uderz z woleja|Volley it
 Dotknij piłki|Touch the ball
@@ -5179,4 +5180,82 @@ Krój pisma Barlow Condensed, autorzy projektu Barlow, licencja SIL Open Font Li
 Reklamy obsługuje Google Mobile Ads SDK.|Adverts are served by the Google Mobile Ads SDK.
 Kluby, rozgrywki i zawodnicy są zmyśleni.|Clubs, competitions and players are fictional.
 Kontakt|Contact
+Gol sezonu|Goal of the Season
+Nagroda kibiców|Fans' Award
+Odkrycie sezonu|Breakthrough of the Season
+Powrót roku|Comeback of the Year
+Nagroda społeczna|Community Award
+Nagroda fair play|Fair Play Award
+Jedenastka świata|World XI
+Puchar jest wasz|The cup is yours
+Puchar ligi jest wasz|The league cup is yours
+Najlepsi w Europie|Best in Europe
+Kontynent jest wasz|The continent is yours
+Odkryliście drogę na szczyt|You found the way to the top
+Mistrzowie świata|World champions
+Mistrzowie Europy|European champions
+Pierwsi wśród narodów|First among nations
+Mistrzostwo i awans|Champions and promoted
+Podziękuj rodzinie|Thank your family
+„Mamo, tato, to stoi u was na kredensie”.|“Mum, Dad, this one goes on your sideboard.”
+Podziękuj trenerowi|Thank the coach
+„On uwierzył, kiedy inni patrzyli na zegarek”.|“He believed when others were checking their watches.”
+Zaproś na scenę drużynę|Call the team on stage
+Siedmiu wbiega na scenę. Statuetka wraca bez zadrapania. Prawie.|Seven of them storm the stage. The trophy comes back without a scratch. Almost.
+Podziękuj partnerce|Thank your partner
+„Wiesz, ile kolacji zjadłaś beze mnie. Ta nagroda jest też twoja”.|“You know how many dinners you ate without me. This award is yours too.”
+Podziękuj kibicom|Thank the fans
+„Śpiewaliście także wtedy, gdy nie było o czym”.|“You kept singing even when there was nothing to sing about.”
+Pogratuluj zwycięzcy|Congratulate the winner
+Pierwszy wstajesz z fotela. Kamera to widzi.|You are the first on your feet. The camera sees it.
+„Za rok wrócę tu po swoje”|“I'll be back next year for what's mine”
+Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.|The line is on every website. Next year someone will bring it up.
+Wyjdź przed bankietem|Leave before the dinner
+Taksówka czeka od kwadransa. Puste krzesło też ktoś sfotografował.|The taxi has been waiting for a quarter of an hour. Someone took a photo of the empty chair too.
+Podaj rękę każdemu rywalowi|Shake every opponent's hand
+Ich kapitan przytrzymuje dłoń dłużej. „Wrócicie tu”.|Their captain holds the handshake a little longer. “You'll be back here.”
+Zbierz kolegów w kole|Gather the team in a circle
+Nikt nie mówi nic mądrego. Wystarczy, że stoicie razem.|Nobody says anything clever. Standing together is enough.
+Idź prosto do szatni|Go straight to the dressing room
+Medal ląduje na dnie torby. Drzwi zamykasz za sobą sam.|The medal ends up at the bottom of your bag. You close the door behind you.
+Daj się ponieść na ramionach|Let them carry you on their shoulders
+Z tej wysokości widać dom, z którego kiedyś biegało się na te mecze.|From up here you can see the house you used to run to these matches from.
+Zostań na murawie z drużyną|Stay on the pitch with the team
+Ktoś wycina kawałek trawy na pamiątkę. Potem robi to pół składu.|Someone cuts out a piece of turf as a keepsake. Then half the squad does.
+Po drugiej stronie słychać tylko sąsiadów, którzy już wiedzą.|All you can hear on the line is the neighbours, who already know.
+Oddaj trofeum najstarszemu w drużynie|Hand the trophy to the oldest player
+„Ty pierwszy”. Najstarszy w szatni płacze i wcale się z tym nie kryje.|“You first.” The oldest man in the dressing room is crying and doesn't try to hide it.
+Światła gasną, a wy dalej siedzicie na środku boiska.|The lights go out and you are still sitting on the centre circle.
+Podnieś trofeum pierwszy|Lift the trophy first
+Oddaj medal dziecku z trybun|Give your medal to a child in the stand
+Metal jest zimny i cięższy, niż wyglądał w telewizji.|The metal is cold, and heavier than it looked on TV.
+Chłopiec z pierwszego rzędu nie puści tego medalu do matury.|The boy in the front row won't let go of that medal until he leaves school.
+Po drugiej stronie nikt nie może wydusić słowa. Tobie też nie idzie.|Nobody on the line can get a word out. Neither can you.
+Podium Kryształowej Piłki|Crystal Ball podium
+Obietnica z gali|A promise from the gala
+Obietnica z gali dotrzymana|Promise from the gala kept
+Obietnica z gali bez pokrycia|Promise from the gala not kept
+Medal jest już na szyi. Co robisz?|The medal is around your neck. What do you do?
+Trofeum czeka na środku. Co robisz?|The trophy is waiting in the middle. What do you do?
+Murawa należy do was. Co robisz?|The pitch is yours. What do you do?
+Srebrny medal ciąży. Co robisz?|The silver medal feels heavy. What do you do?
+Kamera szuka twojej twarzy|The camera is looking for your face
+Komu dziękujesz?|Who do you thank?
+głosów|votes
+Gala sezonu|Season gala
+Nagroda jest twoja|The award is yours
+Trzy nazwiska, jedna koperta. Jesteś wśród nominowanych.|Three names, one envelope. You are among the nominees.
+Rok temu była zapowiedź przed kamerami. Dziś masz lepsze miejsce.|Last year you made a promise on camera. Today you finish higher.
+Rok temu była zapowiedź przed kamerami. Wszyscy ją pamiętają.|Last year you made a promise on camera. Everyone remembers it.
+Otwórz kopertę|Open the envelope
+Od nowego sezonu gracie ligę wyżej|From next season you play one league up
+Miejsce w tabeli|League position
+Finał bez ciebie na boisku. Medal jest także twój|You missed the final. The medal is yours too
+Spadek do niższej ligi|Relegated to a lower league
+Trofea drużyny|Team trophies
+Wyróżnienia|Awards
+Najlepsze miejsce w głosowaniu na Kryształową Piłkę|Best finish in the Crystal Ball vote
+Do zdobycia|Still to win
+przewaga|lead
+i inne|and others
 `
