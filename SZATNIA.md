@@ -179,6 +179,15 @@ i odpowiedzi klubu w rozmowach (`odds54`, `counters54`), osobne paski kadry
 `release54`, `silence54`). Losowość rozmów jest stała dla kariery, więc ponowne
 uruchomienie gry niczego nie zmienia. Opis zmian: `AUDYT-v54.md`.
 
+## Wersja 55 · wydarzenia, rekordy i medale
+
+`repeat55.mjs` liczy, ile razy gracz widział dane pytanie, `record55.mjs` trzyma
+rekordy (`marks55`, `season55`), los tabeli (`fate55`) i fakty z meczu potrzebne
+medalom (`round55`), a `medals55.mjs` dopisuje medale z Załącznika B.
+`count55.mjs` odmienia liczebniki. Nowe wydarzenia dopisuje się na końcu
+`script49.mjs`, bo numer wydarzenia jest zapisany w karierze. Opis zmian:
+`AUDYT-v55.md`.
+
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).

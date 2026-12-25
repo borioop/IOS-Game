@@ -15,25 +15,27 @@ import {first49,panel49,choose49,pick49} from './events49.mjs'
 import {first50,panel50,choose50,pick50} from './gear50.mjs'
 import {medals52} from './gala52.mjs'
 import {medals49,meta49,prize49} from './medals49.mjs'
+import {medals55} from './medals55.mjs'
+import {tell55,times55} from './repeat55.mjs'
 import {openLate49} from './world.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
 // Stable ids follow appendix A. Changes are certain, with limits applied before display.
 export const stories=[
- [101,'Po meczu z liderem klasyfikacji reporter pyta o rywalizację.','Doceń rywala',{M:4},'Zapowiedz rewanż',{K:5,T:-2},c=>!!c.pressRival],
+ [101,'Po meczu z liderem klasyfikacji strzelców reporter pyta o rywalizację.','Doceń rywala',{M:4},'Zapowiedz rewanż',{K:5,T:-2},c=>!!c.pressRival],
  [3,'Rywal o miejsce chce poznać twój sposób na pressing.','Pokaż na boisku',{D:6,E:-5},'Omów plan z trenerem',{T:3}],
  [4,'Ktoś schował ci buty w lodówce.','Zrób zdjęcie na pamiątkę',{M:4},'Rozśmiesz szatnię',{D:3}],
  [5,'Weteran zaprasza na analizę twoich zagrań.','Przynieś nagrania',{T:6,E:-4},'Porozmawiaj na spacerze',{M:3},c=>c.age<=20],
  [7,'Dwóch kolegów chce wykonywać karne.','Poproś o listę wykonawców',{T:4},'Zaproponuj rotację',{D:4}],
  [8,'Kapitan kończy dziś 28 lat.','Zmontuj film z życzeniami',{D:6,E:-5},'Zadzwoń do niego',{M:3}],
  [9,'Klubowy czat budzi cię w nocy.','Wycisz telefon',{E:7},'Ustalcie godziny ciszy',{D:3}],
- [12,'Nowy stoper słabo zna polski.','Przygotuj słownik komend',{D:7,E:-6},'Połącz go z tłumaczem klubu',{T:3}],
+ [12,'Nowy stoper nie zna jeszcze języka.','Przygotuj słownik komend',{D:7,E:-6},'Połącz go z tłumaczem klubu',{T:3}],
  [13,'Ostry wślizg wywołał kłótnię na treningu.','Pogódź kolegów',{D:6,E:-3},'Zawołaj sztab',{T:4}],
  [14,'Część drużyny chce bojkotować odprawę.','Poproś trenera o rozmowę',{T:5},'Zbierz uwagi zespołu',{D:6,E:-4}],
  [15,'Skrzydłowy nie trafił do siatki od miesiąca.','Poćwiczcie razem',{D:6,E:-6},'Przypomnij mu najlepsze akcje',{M:4}],
  [18,'Kontuzjowany kolega tęskni za boiskiem.','Odwiedź go po zajęciach',{D:6,E:-4},'Wyślij mu skrót meczu',{M:3}],
  [19,'Kapitan oddaje ci głos na odprawie.','Wyróżnij rezerwowych',{D:4},'Przypomnij plan gry',{T:4}],
  [21,'Wieczór planszówek przeciąga się do późna.','Rozegraj finał',{D:5,E:-5},'Wróć wcześniej do domu',{E:8}],
- [23,'Dietetyk szuka ochotnika do pokazu.','Gotuj dla zespołu',{D:6,E:-4},'Ułóż własne menu',{E:5}],
+ [23,'Dietetyk szuka ochotnika do pokazu.','Ugotuj coś dla zespołu',{D:6,E:-4},'Ułóż własne menu',{E:5}],
  [24,'Wszyscy zakładają najpierw lewą skarpetę.','Dołącz do rytuału',{D:3},'Wymyśl własny rytuał',{M:4}],
  [25,'Napastnik uderza nawet z linii końcowej.','Umówcie znak do podania',{D:4},'Przygotuj analizę dla sztabu',{T:6,E:-4}],
  [26,'Legenda klubu żegna się z boiskiem.','Poprowadź szpaler',{D:4},'Przeczytaj list od trybun',{K:5}],
@@ -42,11 +44,11 @@ export const stories=[
  [30,'Na obozie zostało wolne popołudnie.','Poprowadź grę terenową',{D:7,E:-7},'Wybierz spokojny spacer',{E:6}],
  [31,'Trener pyta o twoją rolę.','Poproś o większą odpowiedzialność',{T:5},'Zaoferuj pomoc młodszym',{D:4}],
  [32,'Na boisku zostały pachołki po treningu.','Zrób dodatkową serię',{T:6,E:-6},'Pomóż zebrać sprzęt',{D:3}],
- [33,'Awaria tramwaju opóźnia twój przyjazd.','Uprzedź trenera',{T:3},'Zorganizuj wspólny dojazd',{D:6,E:-4}],
+ [33,'Zepsuł się tramwaj i spóźnisz się na trening.','Uprzedź trenera',{T:3},'Zorganizuj wspólny dojazd',{D:6,E:-4}],
  [34,'Analityk przesłał nagrania rywali.','Zaznacz luki w obronie',{T:6,E:-5},'Podziel pracę z kolegami',{D:3}],
  [38,'Asystent proponuje zmianę ustawienia stóp.','Przećwicz nowy ruch',{T:5,E:-4},'Obejrzyj demonstrację',{M:3}],
  [40,'Sztab zbiera pomysły na rzut wolny.','Rozrysuj wariant',{T:4},'Uzgodnij sygnał z partnerami',{D:4}],
- [42,'Na tablicy pojawił się niski blok.','Przejmij komunikację',{D:4},'Zapytaj o moment doskoku',{T:4}],
+ [42,'Na tablicy pojawił się niski blok.','Weź podpowiedzi na siebie',{D:4},'Zapytaj o moment doskoku',{T:4}],
  [45,'Fizjoterapeutka zaleca lżejszy dzień.','Zaplanuj drzemkę',{E:9},'Spędź czas z rodziną',{M:6}],
  [49,'Trener testuje grę trójką z tyłu.','Pomóż ustawić wahadła',{D:5},'Przygotuj raport po sparingu',{T:6,E:-4}],
  [53,'Psycholog pyta, co pomaga przed meczem.','Przećwicz wizualizację',{M:6},'Zaproś grupę na warsztat',{D:5}],
@@ -58,7 +60,7 @@ export const stories=[
  [62,'W sieci krąży fałszywy cytat z wywiadu.','Opublikuj sprostowanie',{K:4},'Poproś rzecznika o pomoc',{T:4}],
  [68,'Kamery dokumentalistów trafiają do klubu.','Przedstaw pracowników zaplecza',{D:4},'Oprowadź widzów po stadionie',{K:6,E:-4}],
  [72,'Radio pyta o początki twojej przygody z piłką.','Opowiedz o podwórku',{M:4},'Promuj lokalny turniej',{K:5}],
- [81,'Grupa dzieci czeka na autografy.','Podpisz wszystkie koszulki',{K:7,E:-5},'Zaproś do zdjęcia drużynę',{D:4}],
+ [81,'Grupa dzieci czeka na autografy.','Podpisz wszystkie koszulki',{K:7,E:-5},'Zaproś drużynę do zdjęcia',{D:4}],
  [86,'Klub zbiera sprzęt dla lokalnej szkółki.','Pomóż w sortowaniu',{K:6,E:-4},'Zorganizuj zbiórkę w szatni',{D:4}],
  [90,'Szkoła organizuje dzień sportu.','Poprowadź rozgrzewkę',{K:7,E:-6},'Nagraj lekcję o odpoczynku',{M:4}],
  [97,'Trybuny wymyśliły dla ciebie przyśpiewkę.','Podziękuj pod sektorem',{K:5},'Zaśpiewaj w autokarze',{D:4}]
@@ -93,7 +95,7 @@ function options(c,i,apply=false){
     const target=mate||(kin?kin37(c):j<0?c:c.ties), key=mate?'tie':kin?code==='R'?'family':'friend':j>=0?j:code==='M'?'morale':'energy'
     const old=target[key]??0, next=Math.min(100,Math.max(0,old+n))
     if(apply)target[key]=next
-    return next===old?'':(mate?.name||labels[code])+' '+(next>old?'+':'')+(next-old)
+    return next===old?'':(mate?.name||labels[code])+' '+(next>old?'+':'−')+Math.abs(next-old)
   })
   const shown=effects.filter(Boolean)
   if(!shown.some(v=>v.includes('+'))&&Object.values(gains).some(n=>n>0)){
@@ -173,8 +175,8 @@ const drawers43=[
  ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],
  ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|W dobrej kondycji|Poziom gwiazdy|Premie za styl)/],
  ['Klub',/^(Wierność|Podpisz|Zdobądź trzy|Ukończ|Nowy rozdział|Zgranie w klubie|Z opaską|Kluby z|Cele trenera|Gole byłym|Zadania)/],
- ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Wygrane pojedynki$|Pucharowe|Wielkie europejskie)/],
- ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Odbiory|Najdalszy)/]
+ ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Pucharowe|Wielkie europejskie)/],
+ ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Wygrane pojedynki|Odbiory|Najdalszy)/]
 ]
 export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
 const tab43=name=>drawers43.find(([,test])=>test.test(name))?.[0]||'Mecz'
@@ -213,7 +215,7 @@ export function badges(c){
   family('Hat-tricki',c.triples,[5,10,25])
   family('Seria z golem',c.goalRun,[3,5,8,10,15])
   family('Seria z asystą',c.assistRun,[3,5,8])
-  family('Gole w sezonie',c.storyStats?.goals,[10,20,30,40,50])
+  family('Gole w sezonie',c.storyStats?.goals,[10,20,30,40,50,60])
   family('Asysty w sezonie',c.storyStats?.assists,[10,15,20,30])
   ;['Szybkość','Siła','Technika','Wizja','Wolne'].forEach((name,i)=>family(name,c.ability[i],[25,50,75,90,100]))
   family('Wszechstronność',Math.min(...c.ability),[50,75,90,100])
@@ -227,7 +229,7 @@ export function badges(c){
   family('Sesje treningowe',training.count,[10,50,200,500])
   family('Perfekcyjne sesje',training.perfect,[5,25,100])
   family('Perfekcyjne sesje z rzędu',training.streak,[10])
-  family('Celne podania',career.passes,[25,100,500,1000])
+  family('Celne podania',career.passes,[25,100,500,1000,2500,5000,10000])
   family('Wygrane pojedynki',career.duels,[10,50,100,250])
   family('Odbiory',career.tackles,[10,50,100])
   family('Najdalszy gol w metrach',Math.max(0,...(c.history||[]).map(h=>h.best?.distance||0)),[20,25,30,35])
@@ -286,6 +288,7 @@ export function badges(c){
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
   medals49(c,family)
   medals52(c,family)
+  medals55(c,family)
   meta49(list,family,tabs43)
   return list
 }
@@ -337,6 +340,11 @@ export function storyRound(c,r){
   if(echo){c.story=echo;return}
   const now=pick49(c,r,true)
   if(now){c.story=now;return}
+  // v55: life off the pitch keeps its place also in the first, crowded seasons.
+  if(c.played-(c.ev49?.calm??-9)>=6&&!(c.played>=c.pendingChapter?.due)){
+    const calm=pick49(c,r,false)
+    if(calm){c.story=calm;return}
+  }
   const home=pick37(c,r)
   if(home){c.story=home;return}
   const talk=pickVoice38(c,r)
@@ -358,7 +366,7 @@ export function storyRound(c,r){
   if(c.world&&c.played%3===0&&!r.injury)return
   // Six pairings share a topic. Once shown, hold all of them until next season.
   const seen=new Set(s.seen.map(id=>id>=1000?1000+Math.floor((id-1000)/6):id))
-  const pool=stories.filter(([id,,,,,,gate,topic])=>id<2000&&!seen.has(topic==null?id:1000+topic)&&(!gate||gate(c,r)))
+  const pool=stories.filter(([id,,,,,,gate,topic])=>id<2000&&!seen.has(topic==null?id:1000+topic)&&times55(c,'s'+(topic??id))<3&&(!gate||gate(c,r)))
   if(!pool.length)return
   const seed=Math.imul((r.seed|0)^Math.imul(c.week,127)^Math.imul(c.season,563),2654435761)>>>0
   const special=pool.find(row=>row[0]===101)||pool.find(row=>row[0]===56)
@@ -370,6 +378,7 @@ export function storyRound(c,r){
   c.story=(special||purchase||choices[(seed>>>4)%choices.length])[0]
   c.readStories=[...(c.readStories||[]),c.story].slice(-300)
   s.seen.push(c.story)
+  tell55(c,'s'+(stories.find(row=>row[0]===c.story)?.[7]??c.story))
 }
 const metals={Brąz:'#ec9960',Srebro:'#ccdef6',Złoto:'#ffd343',Platyna:'#64f2db',Legenda:'#d29bff'}
 function medal(level,title=''){

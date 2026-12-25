@@ -49,7 +49,7 @@ export function buildOwn53(kind,seed=0,shape=[0,0]){
     Object.assign(s,{passOnly:true,buildUp:true,pressing:true,pressSpeed:[2.4,1.9],kind:'pass'})
     s.message='Wybij piłkę'
     s.hint31='Wybij piłkę daleko albo zagraj do partnera'
-    s.intro='Piłka spada pod Twoje nogi we własnym polu karnym, a rywale już dobiegają!'
+    s.intro='Piłka spada pod twoje nogi we własnym polu karnym, a rywale już dobiegają!'
   }else if(kind==='block'){
     // He covers one half of the goal, the shot mostly goes for the other.
     const x=between(-8,8),y=own(between(17,24)),hy=y+between(6,7.6),half=random()<.5?-1:1,covers=half*between(.4,1.7)

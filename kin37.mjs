@@ -220,7 +220,7 @@ export const chains37={
   acts:{'0.0':['own','Własny kąt · energia +1 po meczu']}},
  podworko:{title:'Igor z podwórka',when:c=>c.played>=12,lines:[
   ['transparent','Igor pisze pierwszy raz od miesiąca. Chce biletów i choć minuty w szatni.','Załatw bilety i wejście',{F:8,T:-2},'Daj bilety, szatnia po sezonie',{F:4,T:3},[1,8],[2,8]],
-  ['szatnia-igor','Igor siada na twoim miejscu w szatni i milknie. Potem pyta: „Pamiętasz, jak rysowaliśmy herb na bluzach?”','Zróbcie zdjęcie przy szafce',{F:7,M:3},'Zapoznaj go z drużyną',{D:5,F:4},[3,20,1],[3,20,1]],
+  ['szatnia-igor','Igor siada na twoim miejscu w szatni i milknie. Potem pyta: „Pamiętasz, jak rysowaliśmy herb na bluzach?”','Zróbcie zdjęcie przy szafce',{F:7,M:3},'Przedstaw go drużynie',{D:5,F:4},[3,20,1],[3,20,1]],
   ['transparent','Na trybunie rodzinnej Igor trzyma szalik z twoim podwórkowym przezwiskiem. Reporter pyta, co ono znaczy.','Opowiedz całą historię',{F:7,K:4},'Zostaw to między wami',{F:5,M:4},[3,20,1],[3,20,1]],
   ['kolacja-igor','„Zmieniłeś się” – mówi Igor i odkłada widelec. Przez całą kolację twój telefon dzwonił osiem razy.','Wyłącz go i posłuchaj',{F:9,M:2},'Opowiedz, jak wygląda twój tydzień',{F:2,T:3},[4,25,1],[5,15,1]],
   ['warsztat','Igor otwiera warsztat rowerowy przy waszym boisku. Nad ladą wisi zdjęcie z podstawówki. Stoicie na nim z jedną piłką.','Zostań pierwszym klientem',{F:9,PLN:-15},'Przetnij wstęgę przed kibicami',{F:5,K:5},[6,40,4],[6,40,4]],
@@ -246,8 +246,8 @@ export const chains37={
  dwadziesciajeden:{title:'Dwudzieste pierwsze urodziny',now:1,when:c=>c.age===21,lines:[
   ['gazeta-21','„Koniec talentu, pora na piłkarza” – tak brzmi tytuł w dniu twoich 21. urodzin. Ktoś przykleił go w szafce.','Podpiszcie go całą szatnią',{D:6,M:3},'Obiecaj trenerowi, że to potwierdzisz',{T:6}]]},
  trenerosiedla:{title:'Pierwszy gwizdek',when:c=>c.season>=5&&!foreign37(c),lines:[
-  ['zbiorka','Pan Henryk, twój pierwszy trener z osiedla, trafił do szpitala. Dawni chłopcy zbierają na jego rehabilitację.','Wpłać po cichu',{PLN:-30,M:9,F:4},'Ogłoś zbiórkę przed meczem',{K:8,F:3},[1,15],[1,15]],
-  ['trener-osiedla','Pan Henryk wraca na boisko o kulach. Pierwsze, co robi, to krzyczy na najmłodszych za złe ustawienie.','Poprowadźcie razem trening',{F:5,K:5,E:-4},'Podaj mu stary gwizdek',{M:7,F:4}]]},
+  ['zbiorka','Pan Wacław, twój pierwszy trener z osiedla, trafił do szpitala. Dawni chłopcy zbierają na jego rehabilitację.','Wpłać po cichu',{PLN:-30,M:9,F:4},'Ogłoś zbiórkę przed meczem',{K:8,F:3},[1,15],[1,15]],
+  ['trener-osiedla','Pan Wacław wraca na boisko o kulach. Pierwsze, co robi, to krzyczy na najmłodszych za złe ustawienie.','Poprowadźcie razem trening',{F:5,K:5,E:-4},'Podaj mu stary gwizdek',{M:7,F:4}]]},
  pies:{title:'Rudy kundel',when:c=>c.age>=19&&(kin37(c).own||c.life?.home),lines:[
   ['schronisko','Klub odwiedza schronisko. Rudy kundel kładzie ci łapę na bucie. Akurat na tym od rzutów wolnych.','Zabierz go do domu',{M:7,PLN:-1},'Zostań opiekunem schroniska',{K:5,M:3},[1,12]],
   ['pies-spacer','Kapsel zjadł zaproszenie na galę i jedną sznurówkę. Na spacer czeka już przy drzwiach.','Idź na długi spacer nad rzekę',{E:6,M:4},'Weź go na rozruch z drużyną',{D:6,M:3}]],
@@ -297,7 +297,7 @@ export const chains37={
   ['swieta-klub','Na klubowej choince wiszą małe korki z imionami zawodników. Pod nią siedzi debiutant, który pierwszy raz spędza święta sam.','Zaproś go do siebie',{D:8,M:3},'Zadzwońcie razem do domów',{R:6,D:4}],
   ['swieta-rodzina','Przy stole robi się ciasno. Najmłodsi pytają, ile lat jeszcze będziesz grał.','Powiedz im szczerze',{R:8,M:4},'Weź ich na noworoczny trening',{R:5,K:5}],
   ['swieta-dom','Tata trzyma dla ciebie ostatni kawałek ciasta. Pilnuje go od dwóch dni, bo Zuza próbowała już trzy razy.','Zostań do rana',{R:9,E:-4,M:3},'Podzielcie go na wideorozmowie',{R:5,M:5}],
-  ['swieta-klub','Kucharz klubowy gotuje dwanaście potraw. Trener udaje, że nie widzi dokładek.','Pomóż mu w kuchni',{D:6,M:4},'Zanieś talerz ochronie stadionu',{K:6,M:3}]],
+  ['swieta-klub','Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek.','Pomóż mu w kuchni',{D:6,M:4},'Zanieś talerz ochronie stadionu',{K:6,M:3}]],
   start:c=>early(c)?[0,3][c.season%2]:late(c)?[2,4,2][c.season%3]:[1,3,4][c.season%3]},
  wakacje:{title:'Przerwa letnia',now:1,when:c=>!!c.world?.end&&c.age<40,again:c=>c.season,lines:[
   ['wakacje-namiot','Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.','Jedź pod namiot',{F:9,M:8},'Zostań na obozie',{T:7,E:5}],
@@ -326,17 +326,21 @@ export function text37(c,text){
  return text40(c,names38(c,text)).replace('{partner}',k?.partner?.name||'Partnerka').replace('{dziecko}',k?.kid?.name||'Dziecko')
 }
 export const act37=(id,i)=>scene37(id)?.acts?.[scene37(id).j+'.'+i]
+const must55=new Set(['kryzys','rozstanie','przeprowadzka'])
 function open(c,key){
  const x=kin37(c).book[key],m=chains37[key]
  if(!x)return true
- return m.again&&x.next==null&&x.mark!==m.again(c)
+ if(!m.again||x.next!=null||x.mark===m.again(c))return false
+ // v55: what changes the rules of the home always comes. The rest returns less and less often.
+ const n=x.n||1,from=x.season??x.path.at(-1)?.season??0
+ return must55.has(key)||c.season-from>=Math.min(n,4)
 }
 export function pick37(c,r){
  if(!c.world||r.summary?.national&&!c.world.end||c.age>=40&&c.world.end)return
  const k=kin37(c)
  const ask=(key,j)=>{
   const m=chains37[key]
-  if(j===0&&open(c,key))k.book[key]={path:[],mark:m.again?.(c),next:m.start?.(c)??0}
+  if(j===0&&open(c,key))k.book[key]={path:[],mark:m.again?.(c),next:m.start?.(c)??0,n:(k.book[key]?k.book[key].n||1:0)+1,season:c.season}
   k[m.room?'at38':'at37']=c.played
   if(m.room)Object.assign(k.book[key],{club:c.world.me,id:m.who&&room38(c).people[m.who].id})
   return id37(key,k.book[key].next)

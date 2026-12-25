@@ -1,3 +1,4 @@
+import {form55} from './count55.mjs'
 import {panorama} from './panorama.mjs'
 import {cashLabel} from './shop.mjs'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -129,5 +130,5 @@ export function lockerSeal27(c){
 export function rewards27(c){
  const n=Object.keys(c.badgeBook||{}).length
  const next=ranks27.find(([goal])=>goal>n)
- return '<article class="card26"><div class="body26"><div class="seals27">'+ranks27.map(([goal,name],i)=>'<div class="'+(goal<=n?'lit':'')+'">'+seal27(i)+'<b>'+goal+'</b></div>').join('')+'</div><p>'+(next?'Do odznaki „'+next[1]+'” brakuje '+(next[0]-n)+' medali.':'Kolekcja odznak kompletna.')+' Najwyższa zdobyta odznaka zdobi twoją szatnię.</p></div></article>'
+ return '<article class="card26"><div class="body26"><div class="seals27">'+ranks27.map(([goal,name],i)=>'<div class="'+(goal<=n?'lit':'')+'">'+seal27(i)+'<b>'+goal+'</b></div>').join('')+'</div><p>'+(next?'Do odznaki „'+next[1]+'” brakuje '+(next[0]-n)+' '+form55(next[0]-n,'medalu','medali','medali')+'.':'Kolekcja odznak kompletna.')+' Najwyższa zdobyta odznaka zdobi twoją szatnię.</p></div></article>'
 }

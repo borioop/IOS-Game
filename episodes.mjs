@@ -36,7 +36,7 @@ const formats=[
  'Autokar wrócił późno w nocy. Rano masz wolne.',
  'Na obozie zwolniło się popołudnie.',
  'Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?',
- 'Fizjoterapeuta zaleca spokojniejszy dzień.',
+ 'Fizjoterapeutka zaleca spokojniejszy dzień.',
  'W hotelu czeka cię kilka godzin bez zajęć.',
  'Dostajesz wolne po intensywnym mikrocyklu.'
  ],[['Wybierz drzemkę',{E:7}],['Idź na spacer z kolegami',{D:4,E:2}],['Zadzwoń do bliskich',{M:6}],['Wybierz sesję rozciągania',{T:2,E:4}]]],
@@ -53,7 +53,7 @@ const formats=[
  'Zwycięstwo świętuje też sektor rodzinny.',
  'Po końcowym gwizdku z trybun leci twoje nazwisko.',
  'Dzieci z akademii proszą o pamiątkę po zwycięstwie.',
- 'Klub chce uwiecznić radość po trzech gwizdkach.',
+ 'Klub chce uwiecznić radość po ostatnim gwizdku.',
  'Po zwycięstwie spiker wywołuje cię na środek boiska.'
  ],[['Zabierz całą drużynę do zdjęcia',{D:5}],['Oddaj koszulkę najmłodszym',{K:5}],['Podziękuj sztabowi',{T:4}],['Zrób rundę honorową',{K:6,M:2,E:-4}]],(_,r)=>r.score[0]>r.score[1]],
  ['Po stracie punktów',[
@@ -215,7 +215,7 @@ threads.push(
  ['Z pierwszego rzędu','z-pierwszego-rzedu','Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.','Nagraj powitanie','Zorganizuj spacer po stadionie',
  'Dzieci odpowiadają filmem z własnym dopingiem.','Pokaż film w szatni','Odeślij im podpisaną piłkę',
  'Podczas spaceru dzieci proszą o wejście do tunelu.','Ustawcie się jak przed meczem','Oddaj głos kapitanowi juniorów'],
- ['Ostatni gasi światło','ostatni-gasi-swiatlo','Po treningu zostajesz sam z workiem piłek. Fizjoterapeuta patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
+ ['Ostatni gasi światło','ostatni-gasi-swiatlo','Po treningu zostajesz sam z workiem piłek. Fizjoterapeutka patrzy na zegarek.','Zamień strzały na rozciąganie','Zostań na pięć prób',
  'Po kilku dniach dołącza do ciebie połowa drużyny.','Zaproś fizjoterapeutę','Przygotuj plan w parach',
  'Trener widział dodatkowe próby. Chce znać twój plan odpoczynku.','Oddaj mu dziennik treningów','Zaplanuj wolny poranek'])
 import {character} from './character.mjs'

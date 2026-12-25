@@ -59,7 +59,7 @@ const moments={
  przed:{title:'Wywiad przed wielkim meczem',pic:'wywiad-przed',when:c=>!c.world.end&&!!stake38(c),lines:[
   ['Wszyscy mówią o waszym następnym meczu. Śpisz spokojnie?','szczerosc','Nie. Od wczoraj oglądam sufit','pewnosc+','Śpię jak ktoś, kto wygra','pokora','Rywal nie da nam spać na boisku','zespol','W autokarze wszyscy żartują. To dobry znak'],
   ['Kapitan rywali mówi, że niewiele o tobie słyszał. Odpowiesz mu?','pewnosc+','Przedstawimy się wynikiem','dystans','Nie czytałem','pokora','Ma prawo. Muszę dać mu powód','zespol','Niech zapyta o nas po meczu'],
-  ['Kto jest faworytem następnego meczu?','pokora','Oni. I dobrze','pewnosc+','My','szczerosc','Dowiemy się po pierwszym kwadransie','zespol','Ten, kto dłużej pobiegnie razem'],
+  ['Kto jest faworytem następnego meczu?','pokora','Oni. I dobrze','pewnosc+','My','szczerosc','Dowiemy się po pierwszym kwadransie','zespol','Ci, którzy dłużej będą biegać razem'],
   ['Jaki masz rytuał przed takim meczem?','szczerosc','Dzwonię do taty i oboje udajemy spokój','dystans','Szukam kluczy do mieszkania','zespol','Siadamy w kole i nikt nic nie mówi','pokora','Czyszczę buty sam, jak w akademii']]},
  zwyciestwo:{title:'Wywiad po gwizdku',pic:'wywiad-zwyciestwo',when:(c,r)=>r.score[0]-r.score[1]===1,lines:[
   ['Wygrywacie jednym golem, a ty schodzisz bez głosu. Kto tak krzyczał?','zespol','Cała obrona','szczerosc','Ja. Ze strachu','dystans','Mewy nad stadionem','pokora','Trener. Ja tylko powtarzałem'],
@@ -100,13 +100,13 @@ export function pickVoice38(c,r){
  // One question is never asked twice in a season, and the oldest one comes first.
  const next=k=>{
   const base=6000+moments38.indexOf(k)*10,ids=moments[k].lines.map((_,j)=>base+(j+(c.number||0))%moments[k].lines.length)
-  return ids.filter(id=>!v.asked.includes(id)).sort((a,b)=>(v.seen[a]||0)-(v.seen[b]||0))[0]
+  return ids.filter(id=>!v.asked.includes(id)&&(v.times?.[id]||0)<4).sort((a,b)=>(v.seen[a]||0)-(v.seen[b]||0))[0]
  }
  const key=c.played-v.at>=7&&!r.injury&&moments38.find(k=>(!c.world.end||k==='trofeum')&&(game||!['lawka','plotki'].includes(k))&&moments[k].when(c,r)&&next(k))
  v.medals=c.world.medals||0
  if(!key)return
  const id=next(key)
- v.at=c.played;v.seen[key]=v.seen[id]=c.played;v.asked.push(id)
+ v.at=c.played;v.seen[key]=v.seen[id]=c.played;v.asked.push(id);(v.times??={})[id]=(v.times[id]||0)+1
  return id
 }
 export function resolveVoice38(c,index){

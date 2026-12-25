@@ -9,13 +9,16 @@ import {hash31} from './transfers31.mjs'
 import {leagues} from './season26.mjs'
 import {lift35,value35,potential35} from './growth35.mjs'
 import {matchDay31} from './weather.mjs'
-import {upcoming,standings,leaders,division,team,selection,starRating,nations,tools40} from './world.mjs'
+import {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40} from './world.mjs'
 import {arcPayment} from './memory21.mjs'
 import {rememberChoice} from './character.mjs'
 import {derby38,stake38} from './stakes38.mjs'
 import {units41} from './rival41.mjs'
 import {mate38} from './room38.mjs'
+import {cashLabel} from './shop.mjs'
 import {kin37,foreign37,text37} from './kin37.mjs'
+import {season55} from './record55.mjs'
+import {form55} from './count55.mjs'
 export const first49=7000
 const byKey=Object.fromEntries(script49.map((e,i)=>[e.key,i]))
 script49.forEach((e,i)=>contextArt[first49+i]=[e.title,e.key])
@@ -23,6 +26,8 @@ export const scene49=id=>script49[id-first49]
 export const state49=c=>c.ev49??={at:-9,season:0,asked:[],book:{},tags:{},flags:{},next:[],later:[],over:[],mods:[],tips:[],seen:0}
 const cap=n=>Math.max(0,Math.min(100,n))
 const clubs49=()=>leagues.flatMap(l=>l[3])
+// The best of the eleven beside the player.
+const tenOf=c=>c.world.rosters[c.world.me].filter(id=>id).map(id=>athlete(c,id)).filter(p=>!p.retired&&p.role!=='Bramkarz').sort((a,b)=>b.level-a.level)[0]?.name
 // Everything a condition may ask about: the last match, the next one and the career.
 export function look49(c,r){
  const w=c.world,s=state49(c),[a,b]=r.score||[0,0],nat=!!r.summary?.national
@@ -32,6 +37,7 @@ export function look49(c,r){
  const actions=r.actions||[],goals=actions.filter(x=>x.goal),last=c.history?.at(-1)
  const day=f&&matchDay31(c.season,f.date),stake=next&&stake38(c,next),power=id=>w.power[id]
  const late=!w.end&&rounds&&round>=rounds*.75,top=late?leaders(c,league):[],me=top.find(p=>!p.id)
+ const f55=c.feats55||{},mark=!w.end&&league?season55(c):null
  const mate=top.find(p=>p.id&&p.club===w.me),granny=((c.number||0)*7+(c.origin||0)*3)%6,other=nations[granny===c.nationality?(granny+1)%6:granny]
  return {r,c,nat,next,round,season:c.season,played:c.played,age:c.age,role:c.role,
   T:c.ties[0],D:c.ties[1],K:c.ties[2],P:c.ties[3]||0,S:c.ties[4]||0,V:w.trust,E:c.energy,
@@ -51,16 +57,24 @@ export function look49(c,r){
   early:!w.end&&round<=3,winter:!!day&&day.getUTCMonth()===11&&day.getUTCDate()>=5,afterWinter:!!f&&f.date>230&&f.date<=252&&!w.market,
   justUp:!!c.archive?.at(-1)?.honors.includes('Awans')&&c.archive.at(-1).season===c.season-1,lastYear:(w.until??0)<=c.season+1,tier,abroad:foreign37(c),flag:s.flags,
   crownMate:!!mate&&mate.g>=3&&top.filter(p=>p.g>mate.g).length<3&&!(me?.g>=mate.g),crownMe:!!me&&me.g>=3&&top[0].g-me.g<=3&&top.indexOf(me)<4&&top.length>1,
-  mate,lider:top.find(p=>p.id)}
+  mate,lider:top.find(p=>p.id),
+  // v55: what the table and the record books say right after this match.
+  scored:a,led:(r.timeline||[]).some(l=>l.score?.[0]>l.score?.[1]),leak:actions.some(x=>x.own&&!x.ok),halfway:!!league&&!w.end&&round===league.ids.length-1,
+  fate:!nat&&f55.fate?.season===c.season&&f55.fate.at===c.played?f55.fate.now:'',topNew:!nat&&f55.rank?.season===c.season&&f55.rank.at===c.played,leagueNew:!!r.league55,
+  markLeft:mark?mark.mark+1-mark.goals:0,mark:mark?.mark,idol:tenOf(c),
+  deal:w.saga40?.news.find(n=>n.kind==='transfer'&&n.id!==w.me&&league?.ids.includes(n.id))}
 }
 const open49=(c,s,e)=>{
  if(e.mode==='follow')return false
  const x=s.book[e.key]
  if(!x)return true
- if(/once/.test(e.mode))return false
+ // v55: never twice in a season and only a few times in a career.
+ if(/once/.test(e.mode)||x.season===c.season||x.n>=(e.most||4))return false
  const gap=Number(/gap(\d)/.exec(e.mode)?.[1]||0)
  return gap?c.season-x.season>=gap:c.played-x.played>=15
 }
+// Doors that stay open only for a short time go first.
+const rare55=new Set(['jak-zaczac','wspollokator','pieniadze','piekarnia','hymn','udo-kadra','ranking','zagranica','dlug-kolegi','rocznica-debiutu','numer-gwiazdy','transfer-rywala'])
 // urgent: what only makes sense right after this match. The rest can wait.
 export function pick49(c,r,urgent){
  const w=c.world
@@ -77,7 +91,7 @@ export function pick49(c,r,urgent){
  if(!pool.length)return
  // A big moment, like the first call from the national team, waits for nobody.
  // Every other time first what cannot wait, then what has never happened, then the oldest.
- const rank=([e,i])=>(/!/.test(e.mode)?-9999:0)+(e.hot&&!s.hot?0:1000)+(s.book[e.key]?100+s.book[e.key].season:0)+hash31(r.seed|0,i,c.played)
+ const rank=([e,i])=>(/!/.test(e.mode)?-9999:0)+(rare55.has(e.key)&&!s.book[e.key]?-3000:0)+(e.hot&&!s.hot?0:1000)+(s.book[e.key]?100+s.book[e.key].season:0)+hash31(r.seed|0,i,c.played)
  const [e,i]=pool.map(p=>[p,rank(p)]).sort((a,b)=>a[1]-b[1])[0][0]
  s[urgent?'fast':'calm']=c.played
  if(!urgent)s.hot=!!e.hot
@@ -87,12 +101,13 @@ export function ask49(c,r,i,x=look49(c,r)){
  const s=state49(c),name=id=>id==null?'':team(id)
  s.at=c.played
  s.ins={nastepny:name(x.next?.opponent),rywal:name(r.unitOpponent),strzelec:x.mate?.name||'',lider:x.lider?.name||'',kraj:x.other,
-  n:script49[i].key==='okragly-gol'?c.goals+1:script49[i].key==='jubileusz'?c.played+1:x.inSeason}
+  n:script49[i].key==='okragly-gol'?c.goals+1:script49[i].key==='jubileusz'?c.played+1:x.inSeason,
+  gwiazda:x.idol||'',numer:c.number??'',cel:x.fate||'',rekord:x.mark?x.mark+' '+form55(x.mark,'gola','gole','goli'):'',lata:c.season===2?'rok':(c.season-1)+' lat',gracz:x.deal?.text.split(',')[0]||'',klub:name(x.deal?.id)}
  return first49+i
 }
 export function fill49(c,text){
  const ins=c.ev49?.ins||{}
- return text37(c,text.replace(/\{(nastepny|rywal|strzelec|lider|kraj|n)\}/g,(_,k)=>ins[k]??''))
+ return text37(c,text.replace(/\{(nastepny|rywal|strzelec|lider|kraj|n|gwiazda|numer|cel|rekord|lata|gracz|klub)\}/g,(_,k)=>ins[k]??''))
 }
 // ---- Effects ---------------------------------------------------------------
 const labels={T:'Trener',D:'Drużyna',K:'Kibice',P:'Partnerka',S:'Sponsorzy',M:'Morale',E:'Energia',R:'Rodzina',F:'Igor',V:'Selekcjoner'}
@@ -143,11 +158,15 @@ function mod49(m){
  if(m.hurt)list.push(m.hurt>=4?'bardzo duże ryzyko urazu':m.hurt>1?'większe ryzyko urazu':'mniejsze ryzyko urazu')
  if(m.full)list.push('komplet na trybunach')
  if(m.empty)list.push('puste trybuny')
+ if(m.heat)list.push('gracie w upale')
+ if(m.rain)list.push('gracie w ulewie')
  return list.length?on+' · '+list.join(', '):''
 }
+// The new wage: twelve per cent more and never less than one step.
+const raise55=c=>Math.max(c.salary+1,Math.round(c.salary*1.12))
 const acts49={
  pull:()=>'Większe kluby patrzą uważniej w najbliższym oknie',release:()=>'Swoboda transferu w umowie',stay:()=>'Umowa dłuższa o sezon, stawka bez zmian',
- raise:()=>'Pensja +12%',nation:()=>'Nowa kadra na całą karierę',quitnat:()=>'Koniec gry w kadrze',
+ raise:(_,c)=>'Pensja +'+cashLabel(raise55(c)-c.salary)+' za mecz',nation:()=>'Nowa kadra na całą karierę',quitnat:()=>'Koniec gry w kadrze',
  window:kind=>kind==='late'?'Oferta od razu na stole':'Dodatkowa oferta w najbliższym oknie'
 }
 export const word49=p=>p<=.2?'Małe ryzyko':p<=.4?'Ryzykowne':'Bardzo ryzykowne'
@@ -161,10 +180,13 @@ export function lock49(c,a){
 }
 // Nobody gets stuck: when every answer is out of reach, the last one is open and costs what is left.
 const locks49=(c,e)=>{const l=e.answers.map(a=>lock49(c,a));if(l.every(Boolean))l[l.length-1]='';return l}
+// When every bar is already full, a good answer protects the mood instead.
+const guarded55='Ochrona morale w następnym meczu'
+const guard55=(c,a)=>!a.risk&&Object.values(a.fx).some(n=>n>0)&&!effects49(c,a.fx).some(t=>t.includes('+'))
 // The lines under an answer: what is sure, what is at stake, what comes later.
 export function lines49(c,a){
- const act=a.act&&a.act[2]!=='won'?acts49[a.act[0]](a.act[1]):''
- const sure=[...effects49(c,a.fx),...(a.off?[absence(a.off)]:[]),...(act?[act]:[])]
+ const act=a.act&&a.act[2]!=='won'?acts49[a.act[0]](a.act[1],c):''
+ const sure=[...effects49(c,a.fx),...(guard55(c,a)?[guarded55]:[]),...(a.off?[absence(a.off)]:[]),...(act?[act]:[])]
  const out=[['',sure.join(', ')||(a.goal||a.later||a.over||a.mods?'':'Bez dodatkowych kosztów')]]
  if(a.risk){
   const lost=[...effects49(c,a.bad),...(a.badoff?[absence(a.badoff,true)]:[])].join(', ')
@@ -172,7 +194,7 @@ export function lines49(c,a){
  }
  if(a.goal){
   const [kind,win,lose]=a.goal
-  out.push(['goal49','<b>'+goals49[kind][0]+' w następnym meczu</b>'+effects49(c,win).join(', ')+(a.act?.[2]==='won'?' · '+acts49[a.act[0]](a.act[1]):'')+(effects49(c,lose).length?' · inaczej '+effects49(c,lose).join(', '):'')])
+  out.push(['goal49','<b>'+goals49[kind][0]+' w następnym meczu</b>'+effects49(c,win).join(', ')+(a.act?.[2]==='won'?' · '+acts49[a.act[0]](a.act[1],c):'')+(effects49(c,lose).length?' · inaczej '+effects49(c,lose).join(', '):'')])
  }
  for(const m of a.mods||[]){const t=mod49(m);if(t)out.push(['long49',t])}
  if(a.over){
@@ -195,8 +217,8 @@ export function choose49(c,i){
  const e=scene49(c.story),a=e?.answers[i],s=state49(c),w=c.world
  if(!a||locks49(c,e)[i])return false
  const lucky=!a.risk||hash31((c.report?.seed||0)|0,c.story,i,c.played)>=a.risk
- const got=effects49(c,lucky?a.fx:a.bad,true)
- if(lucky&&!got.some(t=>t.includes('+'))&&Object.values(a.fx).some(n=>n>0)&&!a.risk){c.support='morale';got.push('Ochrona morale w następnym meczu')}
+ const safe=guard55(c,a),got=effects49(c,lucky?a.fx:a.bad,true)
+ if(safe){c.support='morale';got.push(guarded55)}
  rememberChoice(c,lucky?a.fx:{...a.bad})
  const say=lucky?a.ok||a.say:a.no
  const add=(n,ban)=>{s.off={n:(s.off?.n||0)+n,...(ban?{ban:true}:{})};got.push(absence(n,ban))}
@@ -206,18 +228,18 @@ export function choose49(c,i){
  for(const m of a.mods||[])s.mods.push({...m,key:e.key})
  if(a.over)s.over.push({key:e.key,n:a.over[0],each:a.over[1],end:a.over[2]})
  if(a.later)s.later.push({key:e.key,due:c.played+a.later[0],fx:a.later[1],text:a.later[2]})
- if(a.next)s.next.push({key:a.next[0],due:c.played+a.next[1]})
+ if(a.next&&(lucky||!a.badoff))s.next.push({key:a.next[0],due:c.played+a.next[1]})
  if(a.set)s.flags[a.set]=(s.flags[a.set]||0)+1
- if(a.act&&a.act[2]!=='won'&&(lucky||a.act[0]!=='raise')){
-  const [kind,x]=a.act
+ if(a.act&&a.act[2]!=='won'&&lucky){
+  const [kind,x]=a.act,told=acts49[kind](x,c)
   if(kind==='pull')s.pull=Math.min(14,(s.pull||0)+Number(x))
   if(kind==='release')w.terms={...w.terms,release:1}
   if(kind==='stay')w.until=(w.until??c.season+1)+1
-  if(kind==='raise')c.salary=Math.max(c.salary+1,Math.round(c.salary*1.12))
+  if(kind==='raise')c.salary=raise55(c)
   if(kind==='quitnat')w.quit49=true
   if(kind==='nation'){const n=nations.indexOf(s.ins?.kraj);if(n>=0){w.nation=tools40.nations[n];c.nationality=n}}
   if(kind==='window')s.tips.push({kind:x,season:c.season,...(x==='derby'?{id:clubs49().filter(id=>derby38(w.me,id)).sort((a,b)=>w.power[b]-w.power[a])[0]}:{})})
-  got.push(acts49[kind](x))
+  got.push(told)
  }
  s.seen++
  s.tags[e.tag]=(s.tags[e.tag]||0)+1
@@ -235,7 +257,7 @@ export function mods49(c){
  for(const m of c.ev49?.mods||[]){
   out.skill+=m.skill||0;out.limit+=m.limit||0
   if(m.hurt)out.hurt*=m.hurt
-  for(const k of ['bench','start','rain','full','empty'])if(m[k])out[k]=true
+  for(const k of ['bench','start','rain','heat','full','empty'])if(m[k])out[k]=true
  }
  return out
 }

@@ -104,7 +104,7 @@ export function offers43(c){
  }
  else if(mate){
   const start=Math.max(0,Math.round(.85*(mine-usual(c,mate))))
-  list.push({kind:'szatnia',start,who:mate.name,rival:mate.id,club:w.me,pic:'pojedynek-szatnia',title:'Pojedynek w szatni',text:mate.name+' stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.'+(start?' Po zeszłym sezonie chce for: '+start+' na start.':''),rule:'Więcej goli i asyst w lidze niż '+mate.name+(start?' z forami '+start:''),win:'Drużyna +7, morale +5',lose:'Morale −5'})
+  list.push({kind:'szatnia',start,who:mate.name,rival:mate.id,club:w.me,pic:'pojedynek-szatnia',title:'Pojedynek w szatni',text:mate.name+' stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.'+(start?' Po zeszłym sezonie chce forów: '+start+' na start.':''),rule:'Więcej goli i asyst w lidze niż '+mate.name+(start?' · fory: '+start:''),win:'Drużyna +7, morale +5',lose:'Morale −5'})
  }
  list.push({kind:'slowo',who:vow(c),vow:v.id,need:v.need(c),pic:c.age<18?'siostra-boisko':'slowo-igora',title:v.title,text:vow(c)+': '+v.say,rule:v.rule(v.need(c)),win:(c.age<18?'Rodzina':'Igor')+' +12, morale +6',lose:'Bez kary'})
  if(derby!=null&&turn%3===0)list.push({kind:'trybuna',who:'Trybuna',club:w.me,derby:true,pic:'wyzwanie-trybun',title:'Derby są nasze',text:'Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.',rule:'Gol lub asysta w wygranych derbach',need:1,win:'Kibice +10',lose:'Kibice −2'})
@@ -257,7 +257,7 @@ export function medals43(c,family){
  family('Gole byłym klubom',s.byly,[1,5,15])
  family('Gole po trzydziestym piątym roku życia',s.weteran,[1,10,30])
  family('Wyzwania sezonu',d.won,[1,3,6,10,15])
- family('Wygrane pojedynki',d.duels,[1,3,6])
+ family('Wygrane pojedynki sezonu z gwiazdą ligi',d.duels,[1,3,6])
  family('Mistrzostwo kraju',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier===1),[1,3,5,10])
  family('Mistrzostwo niższej ligi',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier>1),[1,2])
  family('Awans',honors(c,h=>h==='Awans'),[1,2,4])
@@ -269,7 +269,7 @@ export function medals43(c,family){
  family('Mistrzostwo Europy',honors(c,h=>/^Mistrzostwa Europy/.test(h)),[1,2])
  family('Dublet: liga i puchar',year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))&&a.honors.some(h=>h.startsWith('Puchar kraju'))).length,[1,3])
  family('Potrójna korona',year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))&&a.honors.some(h=>h.startsWith('Puchar kraju'))&&a.honors.includes('Liga Elity')).length)
- family('Mistrz w różnych krajach',new Set(year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))).map(a=>a.honors.find(h=>h.startsWith('Mistrzostwo ·')))).size,[2,3])
+ family('Mistrz w różnych krajach',new Set(year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))).map(a=>a.honors.find(h=>h.startsWith('Mistrzostwo ·')))).size,[2,3,5])
  family('Kryształowa Piłka',honors(c,h=>h==='Kryształowa Piłka'),[1,3,5])
  family('Kryształowy But',honors(c,h=>h.startsWith('Kryształowy But')),[1,3])
  family('Gracz klubu',honors(c,h=>h==='Gracz klubu'),[1,3,6])
@@ -281,8 +281,8 @@ export function medals43(c,family){
  const goals={}
  for(const h of c.history||[])goals[h.season]=(goals[h.season]||0)+(h.goals||0)
  for(const [name,on] of [
-  ['Gol w debiucie',s.debiut],['Hat trick w przegranym meczu',s.naMarne],['Gol na ostatnich nogach',s.resztki],['Zwycięski gol po dziewięćdziesiątej',s.sekundy],
-  ['Cztery pudła i zwycięski uśmiech',s.upor],['Hat trick z ławki',s.joker],['Wygrana mimo czerwonej kartki',s.oslabienie],['Sześć goli różnicy',s.szostka],
+  ['Gol w debiucie',s.debiut],['Hat-trick w przegranym meczu',s.naMarne],['Gol na ostatnich nogach',s.resztki],['Zwycięski gol po dziewięćdziesiątej',s.sekundy],
+  ['Cztery pudła i zwycięski uśmiech',s.upor],['Hat-trick z ławki',s.joker],['Wygrana mimo czerwonej kartki',s.oslabienie],['Sześć goli różnicy',s.szostka],
   ['Reżyser: trzy asysty bez gola',s.rezyser],['Gol z drugiego końca miasta',s.prezent],
   ['Dokładnie 23 gole w sezonie',Object.entries(goals).some(([n,g])=>g===23&&n<c.season)],
   ['Siatka z piłkami',c.dares43?.list.some(x=>x.won===false&&x.kind==='szatnia')]

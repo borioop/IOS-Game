@@ -139,7 +139,7 @@ const assert=require('node:assert/strict')
  await touch('touchStart',180,510)
  await touch('touchEnd')
  await page.waitForFunction(()=>game.state.phase!=='run',null,{timeout:12000})
- assert.equal((await state()).message,'Rywal mija Cię')
+ assert.equal((await state()).message,'Rywal mija cię')
  await ended()
 
  // 9. Penalty and volley.

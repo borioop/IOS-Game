@@ -66,7 +66,7 @@ const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!sta
 function showJoy39(){
  const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
  joyShown=true;joyEnd=performance.now()+2300
- joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat-trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))

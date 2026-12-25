@@ -1,6 +1,7 @@
 // v40: a world that changes over twenty seasons. Clubs get owners, crises and
 // golden generations, players move where their level fits, coaches come and go,
 // and every summer leaves one page of news.
+import {age55} from './count55.mjs'
 import {teams,leagues} from './season26.mjs'
 import {art36,panorama} from './panorama.mjs'
 const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x))
@@ -122,7 +123,7 @@ export function window40(c,h){
  }
  const top=done.slice().sort((a,b)=>b.level+(gem40(b.id)?4:0)-a.level-(gem40(a.id)?4:0)).slice(0,3)
  for(const d of done.filter(d=>top.includes(d)||[d.from,d.to].includes(w.me)))
-  tell(c,s,'transfer',d.to,d.name+', '+d.age+' lat',{from:d.from})
+  tell(c,s,'transfer',d.to,d.name+', '+age55(d.age),{from:d.from})
  return done
 }
 // The best scorer among those who stop. His goals come from the record book.

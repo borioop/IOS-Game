@@ -32,7 +32,7 @@ test('v52: finals, the title and the gala come from the real season',()=>{
  const {c,seen}=strong(4,1),names=seen.map(s=>s.kind+' '+(s.name||s.label)),last=c.archive.at(-1)
  assert.ok(c.world.end)
  for(const s of seen.filter(s=>s.kind==='cup'||s.kind==='title'))assert.ok(last.honors.includes(s.name),s.name)
- for(const h of last.honors.filter(h=>/^(Mistrzostwo ·|Puchar |Liga Elity|Dywizja)/.test(h)))assert.ok(seen.some(s=>s.name===h),h)
+ for(const h of last.honors.filter(h=>/^(Mistrzostwo ·|Puchar |Liga Elity|Dywizja Narodów · A)/.test(h)))assert.ok(seen.some(s=>s.name===h),h)
  for(const s of seen.filter(s=>s.kind==='cup'))assert.deepEqual([s.score[s.mine],s.goals,s.rating],[3,2,9.2])
  const gala=seen.filter(s=>s.kind==='gala')
  assert.equal(gala.length,1);assert.equal(gala[0].label,'Kryształowa Piłka');assert.equal(gala[0].top.length,3)

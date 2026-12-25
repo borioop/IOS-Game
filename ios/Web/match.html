@@ -219,6 +219,13 @@ body.replaying #reset,body.replaying #menu{display:none}
 <button data-scene="">Losowy mecz</button>
 <button class="wide close" data-close>Wróć do gry</button></div></section>
 <script type="module">const modules={};
+modules.count55=(()=>{
+// v55: how a number changes the word after it in Polish: 1 mecz, 3 mecze, 5 meczów, 22 mecze.
+const form55=(n,one,few,many)=>n===1?one:n%10>1&&n%10<5&&(n%100<10||n%100>20)?few:many
+const age55=n=>n+' '+form55(n,'rok','lata','lat')
+
+return {form55,age55}
+})();
 modules.health=(()=>{
 // Fixed rolls per highlight keep a restored game from rerolling the incident.
 function incident(seed,index,missed,rate,fatigue,physio,yellows,risk=1){
@@ -1098,7 +1105,7 @@ function judge53(s){
   if(behind)return finish(s,g.won,'Wybite na rzut rożny')
   if(Math.abs(b.x)>33.9)return finish(s,true,'Wybite na aut!')
   if(far>SAFE)return finish(s,true,g.kind==='cut'||g.kind==='mark'?g.won?'Przechwyt!':'Rywale grają dalej':'Wybite daleko od bramki!',g.kind==='cut'||g.kind==='mark'?!g.won:false)
-  return roll(s,/odebrał/.test(msg)?'Rywal zabiera Ci piłkę pod bramką':g.won?'Strata pod własną bramką':'Rywal dochodzi do strzału',.4)
+  return roll(s,/odebrał/.test(msg)?'Rywal zabiera ci piłkę pod bramką':g.won?'Strata pod własną bramką':'Rywal dochodzi do strzału',.4)
 }
 function finish(s,good,text,bad){
   s.guard53.good=!!good&&!bad
@@ -1828,7 +1835,7 @@ function beaten(s){
   s.enemyOutcome=roll<chance?'goal':roll<chance+(1-chance)*.6?'save':'wide'
   s.beatenBy=runner.number
   s.phase='end'
-  s.message='Rywal mija Cię'
+  s.message='Rywal mija cię'
   s.events.push({minute:s.minute,result:'beaten',outcome:s.enemyOutcome})
 }
 function random_(s){return random((s.seed>>>0)^0x5bd1e995)}
@@ -1846,20 +1853,20 @@ modules.plays33=(()=>{
 // before the kick.
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const DEEP33=[
-  {name:'dwojka',message:'Dwóch na Tobie, podaj',
-    intros:['Dwóch napastników rusza do pressingu. Bramkarz gra do Ciebie!','Rywale podchodzą wysoko. Dwóch zamyka Ci środek!'],
+  {name:'dwojka',message:'Dwóch na tobie, podaj',
+    intros:['Dwóch napastników rusza do pressingu. Bramkarz gra do ciebie!','Rywale podchodzą wysoko. Dwóch zamyka ci środek!'],
     home:[{at:[-14,9],open:1},{at:[.4,16],open:1},{at:[14,8],open:1},{at:[7,28]}],
     away:[{at:[-3.8,6.6]},{at:[4,7]},{at:[2.8,20]},{at:[-9.5,17]},{at:[12.5,18.5]}],speed:[2.4,2.1]},
   {name:'nad',message:'Zagraj górą nad rywalem',high:true,
-    intros:['Napastnik rywali wyrasta tuż przed Tobą. Z przodu ktoś jest wolny!','Wszystkie krótkie podania zamknięte. Trzeba zagrać nad pressingiem!'],
+    intros:['Napastnik rywali wyrasta tuż przed tobą. Z przodu ktoś jest wolny!','Wszystkie krótkie podania zamknięte. Trzeba zagrać nad pressingiem!'],
     home:[{at:[1.2,26],open:2},{at:[-14,15]},{at:[13.5,14]}],
     away:[{at:[.2,3.9]},{at:[-6.8,8.5]},{at:[6.6,8.2]},{at:[-12.4,13]},{at:[12,12.2]},{at:[-6,31]},{at:[8,32]}],speed:[2.1,1.4]},
   {name:'przerzut',message:'Zmień stronę gry',wide:-10,
-    intros:['Rywale zagęścili jedną stronę boiska. Na drugiej jest wolne pole!','Pół drużyny rywali przy Tobie. Boczny obrońca macha po drugiej stronie!'],
+    intros:['Rywale zagęścili jedną stronę boiska. Na drugiej jest wolne pole!','Pół drużyny rywali przy tobie. Boczny obrońca macha po drugiej stronie!'],
     home:[{at:[23,9],open:2},{at:[-6,13]},{at:[7,19],open:1}],
     away:[{at:[1.4,6.4]},{at:[-5.6,8.4]},{at:[4.6,10.4]},{at:[-3.2,14.4]},{at:[9.6,20.6]},{at:[13,14]}],speed:[2.3,1.7]},
   {name:'linia',message:'Wyjdź spod linii',wide:-24.5,up:4,
-    intros:['Pressing przy linii bocznej. Rywale chcą Cię zamknąć w narożniku!','Boczny sektor i trzech rywali wokół. Szybka decyzja!'],
+    intros:['Pressing przy linii bocznej. Rywale chcą cię zamknąć w narożniku!','Boczny sektor i trzech rywali wokół. Szybka decyzja!'],
     home:[{at:[-1.5,18],open:1},{at:[13,10],open:1},{at:[8,24],open:2}],
     away:[{at:[3.6,5.2]},{at:[8,4]},{at:[4.4,14.4]},{at:[16.6,14]},{at:[2,25]}],speed:[2.4,1.8]},
   {name:'linie',message:'Zagraj między linie',
@@ -3075,6 +3082,7 @@ modules.scenarios=(()=>{
 // how the ball arrives in the close-up. One setup number always gives the same
 // starting picture; the match draws setups at random.
 const {create} = modules.game;
+const {form55} = modules.count55;
 const {cover50} = modules.keeper;
 const {setupDuel} = modules.duel;
 const {setupStage} = modules.chain;
@@ -3270,7 +3278,7 @@ const KINDS=[
       s.delivery=o.delivery
       const m=Math.round(Math.hypot(o.x,o.y))
       s.message=m>=24?'Strzał z dystansu · '+m+' m':'Znajdź lukę · '+m+' m od bramki'
-      s.intro=(o.press?'Rywale doskakują, a piłka trafia do Ciebie ':'Piłka trafia do Ciebie ')+m+' metrów od bramki.'
+      s.intro=(o.press?'Rywale doskakują, a piłka trafia do ciebie ':'Piłka trafia do ciebie ')+m+' '+form55(m,'metr','metry','metrów')+' od bramki.'
     }},
   {name:'header',base:3,weight:7,max:2,
     dims:{x:grid(-7,7,1.75),y:grid(5,13,1.6),height:3,side:2,def:HEAD_DEF.length},
@@ -3303,7 +3311,7 @@ const KINDS=[
       })
       s.received={vx:-side*9,vy:-2,vz:-3.2,spin:side*.3}
       s.message=(z<.6?'Półwolej':'Wolej')+' · piłka spada '+sideName(side)
-      s.intro='Piłka odbita '+sideName(side)+' spada przed Tobą!'
+      s.intro='Piłka odbita '+sideName(side)+' spada przed tobą!'
     }},
   {name:'free',base:4,weight:5,max:2,
     dims:{x:[-14,-10,-6,-3,0,3,6,10,14],d:grid(17,31,2),wall:4,keeper:2},
@@ -3335,7 +3343,8 @@ const KINDS=[
         keep(s.keeper,-side*(o.keeper?1.3:.6),1)
       })
       s.message='Rzut wolny · '+Math.round(Math.hypot(o.x,o.d))+' m · mur '+size
-      s.intro='Rzut wolny dla nas, '+Math.round(Math.hypot(o.x,o.d))+' metrów od bramki. W murze '+size+' rywali.'
+      const far=Math.round(Math.hypot(o.x,o.d))
+      s.intro='Rzut wolny dla nas, '+far+' '+form55(far,'metr','metry','metrów')+' od bramki. W murze '+size+' rywali.'
     }},
   {name:'pass',base:1,weight:6,max:2,
     dims:{x:grid(-18,18,6),y:[24,28,32,36],def:PASS_DEF.length,press:2,mates:PASS_MATES.length},
@@ -3436,7 +3445,7 @@ const KINDS=[
     build(s,o){
       s.duelPreset={side:o.side?1:-1,variation:o.variation/11,shift:o.shift,depth:o.depth}
       setupDuel(s)
-      s.intro='Przed Tobą ostatni obrońca. Mijaj go!'
+      s.intro='Przed tobą ostatni obrońca. Mijaj go!'
     }},
   {name:'defend',base:7,weight:7,max:2,
     dims:{side:2,variation:12,shift:[-1.2,-.6,0,.6,1.2],depth:[-.8,0,.8]},
@@ -3517,7 +3526,7 @@ const KINDS=[
       s.pressing=true
       s.received={vx:Math.sign(o.x-g[0]||1)*7,vy:4,vz:2,spin:0}
       s.message='Dobitka · bramkarz poza pozycją'
-      s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod Twoje nogi!'
+      s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!'
     }},
   {name:'overload',base:1,weight:6,max:2,
     dims:{x:grid(-10,10,4),y:[20,23.5,27,31],runs:RUNS.length,def:COVER.length,keeper:2},
@@ -3551,7 +3560,8 @@ const KINDS=[
       s.pressing=true
       s.message='Bramkarz daleko od bramki · spróbuj lobu'
       s.hint31='Bramkarz wyszedł · przelobuj go'
-      s.intro='Bramkarz rywali wyszedł daleko przed bramkę. Masz piłkę, '+Math.round(Math.hypot(o.x,o.y))+' metrów!'
+      const far=Math.round(Math.hypot(o.x,o.y))
+      s.intro='Bramkarz rywali wyszedł daleko przed bramkę. Masz piłkę, '+far+' '+form55(far,'metr','metry','metrów')+'!'
     }},
   {name:'angle',base:0,weight:5,max:1,
     dims:{side:2,x:[8,10.5,13,15.5],y:[4,6,8,10.5],def:4,keeper:2},
@@ -3842,7 +3852,7 @@ function buildOwn53(kind,seed=0,shape=[0,0]){
     Object.assign(s,{passOnly:true,buildUp:true,pressing:true,pressSpeed:[2.4,1.9],kind:'pass'})
     s.message='Wybij piłkę'
     s.hint31='Wybij piłkę daleko albo zagraj do partnera'
-    s.intro='Piłka spada pod Twoje nogi we własnym polu karnym, a rywale już dobiegają!'
+    s.intro='Piłka spada pod twoje nogi we własnym polu karnym, a rywale już dobiegają!'
   }else if(kind==='block'){
     // He covers one half of the goal, the shot mostly goes for the other.
     const x=between(-8,8),y=own(between(17,24)),hy=y+between(6,7.6),half=random()<.5?-1:1,covers=half*between(.4,1.7)
@@ -3998,7 +4008,7 @@ const PASSED33={
 }
 // v53: what a man did in front of his own goal (see guard53.mjs).
 const GUARD53={
-  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.'],
+  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.'],
   'Główka do partnera!':['Wygrywasz powietrze i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
   'Czyste wyjście z obrony!':['Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.','Żadnej paniki. Celne podanie spod własnej bramki.'],
   'Przechwyt i celne podanie!':['Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!','Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.'],
@@ -4006,7 +4016,7 @@ const GUARD53={
   'Wybite daleko od bramki!':['Wybijasz piłkę daleko poza pole karne.','Mocne wybicie. Obrona może się wreszcie wysunąć.'],
   'Wybite na aut!':['Wybijasz piłkę na aut. Bezpiecznie.'],
   'Wybite na rzut rożny':['Ratujesz sytuację kosztem rzutu rożnego.'],
-  'Rywale grają dalej':['Rywale mijają Cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
+  'Rywale grają dalej':['Rywale mijają cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
   good:['Niebezpieczeństwo zażegnane.'],bad:['Rywale utrzymują się przy piłce.']
 }
 const GUARD_LOST53={head:'Piłka zostaje w polu karnym i rywal składa się do strzału…',clear:'Tracisz piłkę pod własną bramką i rywal strzela…',
@@ -4053,7 +4063,7 @@ function resultLines(s,score,random){
   const shooter=s.last
   if(s.guard53?.done){
     if(s.enemyOutcome){
-      const g=s.guard53,first=g.fate?'Rywal uderza obok Ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
+      const g=s.guard53,first=g.fate?'Rywal uderza obok ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
       add(first,'you')
       if(s.enemyOutcome==='goal'){score[1]++;add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')}
       else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
@@ -4062,7 +4072,7 @@ function resultLines(s,score,random){
     return out
   }
   if(s.finish && !s.enemyShot){
-    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
+    if(s.assist)add('ASYSTA! Partner trafia po twoim podaniu. '+told50(score),'goal')
     else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
     else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+told50(score),'goal')
     else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+told50(score),'goal')
@@ -4081,15 +4091,15 @@ function resultLines(s,score,random){
   else if(msg==='Przechwyt rywali')add(s.loft33?'Rywal wygrywa głowę. Podanie przecięte.':'Rywale przecinają podanie.','you')
   else if(msg==='Bramkarz rywali uprzedza')add('Podanie za mocne. Bramkarz rywali wybiega i jest pierwszy.','you')
   else if(msg==='Spalony')add('Chorągiewka w górze. Spalony.','you')
-  else if(msg==='Odbiór rywala')add('Obrońca odbiera Ci piłkę wślizgiem.','you')
+  else if(msg==='Odbiór rywala')add('Obrońca odbiera ci piłkę wślizgiem.','you')
   else if(msg==='Obrońca zamyka drogę')add('Obrońca nie daje się minąć. Tracimy piłkę.','you')
   else if(msg==='Udany odbiór!')add('Odbierasz piłkę! Świetna interwencja.','you')
   else if(msg==='Brak kontaktu')add('Nie trafiasz w piłkę. Tracimy szansę.','you')
-  else if(msg==='Rywal odebrał piłkę')add('Rywal doskakuje i odbiera Ci piłkę.','you')
+  else if(msg==='Rywal odebrał piłkę')add('Rywal doskakuje i odbiera ci piłkę.','you')
   else if(msg==='Partner przejmuje piłkę')add('Partner przyjmuje piłkę i rozgląda się za kolejnym podaniem.','you')
   else if(/Rywale cofają|Niecelne podanie rywali/.test(msg))add('Rywale tracą piłkę.','you')
-  else if(msg==='Rywal mija Cię'){
-    add('Rywal mija Cię i wychodzi sam na sam…','you')
+  else if(msg==='Rywal mija cię'){
+    add('Rywal mija cię i wychodzi sam na sam…','you')
     if(s.enemyOutcome==='goal'){
       score[1]++
       add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')
@@ -4103,7 +4113,7 @@ function resultLines(s,score,random){
 function chainLines(s,n){
   // The next picture is said first when it has its own (v33).
   const text=n.intro||(n.chain.stage===1?'Partner rusza z piłką środkiem boiska.'
-    :'Piłka wraca do Ciebie tuż przed polem karnym!')
+    :'Piłka wraca do ciebie tuż przed polem karnym!')
   return [line(s.minute,text,n.score,'you',s.added)]
 }
 
@@ -7106,7 +7116,7 @@ const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!sta
 function showJoy39(){
  const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
  joyShown=true;joyEnd=performance.now()+2300
- joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
+ joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat-trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))

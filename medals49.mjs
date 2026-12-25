@@ -114,7 +114,7 @@ export function medals49(c,family){
  family('Gole w pierwszych sześciu minutach',s.early,[1,5,15])
  family('Gole w finałach',s.finalGoal,[1,3,8])
  family('Gole w derbach i klasykach',s.derbyGoal,[1,5,10,25])
- family('Hat trick w jednej połowie',s.half,[1,5])
+ family('Hat-trick w jednej połowie',s.half,[1,5])
  family('Asysty z rzutów rożnych',s.cornerAssist,[1,10,25])
  family('Asysty z rzutów wolnych',s.freeAssist,[1,10])
  family('Asysty po dośrodkowaniu',s.crossAssist,[1,10,25])
@@ -180,7 +180,7 @@ export function medals49(c,family){
  tab('Kadra')
  family('Pierwszy mecz w kadrze z golem',!!s.capGoal)
  family('Kadra przed dwudziestym rokiem życia',!!s.capYoung)
- family('Hat trick w kadrze',s.capTriple,[1,3])
+ family('Hat-trick w kadrze',s.capTriple,[1,3])
  family('Gole na mistrzostwach świata',s.worldGoal,[1,5,10])
  family('Kapitan kadry',s.capCaptain,[1,10,25])
  family('Zawodnik turnieju',honors(c,h=>h.startsWith('Zawodnik turnieju')).length,[1,3])
@@ -194,13 +194,13 @@ export function medals49(c,family){
  family('Tatuaże',c.look48?.ink?.length,[1,3,4])
  family('Cały styl życia',lifestyle(c),[allStyle48])
  tab('Fabuła')
- family('Przeżyte wydarzenia',ev.seen,[10,50,100,250])
+ family('Przeżyte wydarzenia',ev.seen,[10,50,100,250,500])
  family('Różne wydarzenia',size(ev.book),[25,50,100,150])
  family('Działy wydarzeń',size(ev.tags),[4,8,12])
  family('Obietnice spełnione na boisku',ev.kept,[1,5,15,30])
  family('Udane ryzyko',ev.lucky,[1,10,30])
  family('Odrzucone pokusy',ev.flags?.odmowa,[1,3,5])
- family('Zgłoszona próba ustawienia meczu',!!ev.flags?.zglosil)
+ family('Zgłoszona próba ustawienia meczu',!!ev.flags?.zglosil||!!c.arcs21?.[9]?.path.some(p=>p.j===0&&p.index===0))
  family('Przyznanie się przed sędzią',(ev.flags?.fair||0)+(ev.flags?.fairplay||0),[1,3])
  family('Mural z twoją twarzą',!!ev.flags?.mural)
  family('Własna biografia',!!ev.flags?.ksiazka)
@@ -211,12 +211,12 @@ export function medals49(c,family){
  family('Pozycje w kolejnych karierach',new Set([...(past.roles||[]),c.role]).size,[2,3,4])
  family('Kraje startu w kolejnych karierach',new Set([...(past.lands||[]),c.nationality??0]).size,[2,3,5])
  const clean=on=>s.from!=null&&!s.old&&!on?c.season-1:0
- family('Sezony bez ani jednego napoju',clean(s.drank),[1,5,10])
- family('Sezony tylko w podstawowych butach',clean(s.boots),[1,5,10])
+ family('Sezony od początku kariery bez napoju',clean(s.drank),[1,5,10])
+ family('Sezony od początku kariery w podstawowych butach',clean(s.boots),[1,5,10])
  tab('')
  family.secret=true
  for(const [name,on] of [
-  ['Hat trick w debiucie',s.debut3],['Trzy razy w słupek lub poprzeczkę w jednym meczu',s.post3],['Od słupka do siatki',s.postGoal],['Pięćdziesiąt razy w obramowanie',s.post>=50],
+  ['Hat-trick w debiucie',s.debut3],['Trzy razy w słupek lub poprzeczkę w jednym meczu',s.post3],['Od słupka do siatki',s.postGoal],['Pięćdziesiąt razy w obramowanie',s.post>=50],
   ['Dwa gole z wolnych w jednym meczu',s.twoFree],['Gol przy trzech golach straty i bez porażki',s.back],['Finał wygrany po karnych',s.pensFinal],
   ['Finał wygrany w podstawowych butach',s.plainFinal],['Najlepszy w finale na ostatnich nogach',s.tired],['Trzy derby z rzędu z golem i wygraną',s.derbyBest>=3],
   ['Opaska przed dziewiętnastymi urodzinami',s.youngCaptain],['Zawodnik meczu w debiucie',s.starDebut],['Zawodnik meczu w finale',s.starFinal],

@@ -8,7 +8,7 @@ export const joys39=[
  {id:'taniec',name:'Taniec z drużyną',need:'Zaufanie drużyny od 65 pkt',gain:'Drużyna +2',open:c=>c.ties[1]>=65,does:()=>({D:2})},
  {id:'serce',name:'Serce dla bliskich',need:'Więź z rodziną od 70 pkt',gain:'Rodzina +2',open:c=>kin37(c).family>=70,does:()=>({R:2})},
  {id:'cisza',name:'Uciszenie trybun',need:'Gol w wygranym meczu na wyjeździe',gain:'Na wyjeździe kibice +3 · u siebie kibice −2',open:(c,r,home)=>!!r&&r.goals>0&&r.score[0]>r.score[1]&&!home,does:home=>({K:home?-2:3})},
- {id:'skrzyzowane',name:'Skrzyżowane ręce',need:'Hat trick',gain:'Morale +3 · drużyna −1',open:c=>c.triples>0||c.bestGoals>=3,does:()=>({M:3,D:-1})},
+ {id:'skrzyzowane',name:'Skrzyżowane ręce',need:'Hat-trick',gain:'Morale +3 · drużyna −1',open:c=>c.triples>0||c.bestGoals>=3,does:()=>({M:3,D:-1})},
  {id:'skok-w-trybuny',name:'Skok w trybuny',need:'Zaufanie kibiców od 75 pkt',gain:'Kibice +4 · w lidze żółta kartka',card:true,open:c=>c.ties[2]>=75,does:()=>({K:4})},
  {id:'salto',name:'Salto',need:'50 goli w karierze',gain:'Kibice +3 · energia −3',open:c=>c.goals>=50,does:()=>({K:3,E:-3})},
  {id:'kolyska',name:'Kołyska',need:'Narodziny dziecka',gain:'Partnerka +2 · morale +1',open:c=>!!kin37(c).kid,does:()=>({P:2,M:1})}

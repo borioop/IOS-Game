@@ -67,7 +67,7 @@ test('Running straight into the defender loses the ball to a tackle',()=>{
 test('In defence, a passive hero is beaten and the outcome is commentary',()=>{
   for(let seed=0;seed<8;seed++){
     const s=duel(true,()=>null,seed)
-    assert.equal(s.message,'Rywal mija Cię')
+    assert.equal(s.message,'Rywal mija cię')
     assert.ok(['goal','save','wide'].includes(s.enemyOutcome))
     assert.ok(s.beatenBy)
   }

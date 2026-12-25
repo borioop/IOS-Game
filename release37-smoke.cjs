@@ -13,6 +13,7 @@ const fs=require('node:fs')
   return Object.assign(c,o)
  }
  const boy=player({played:3}),single=player({age:19,season:4,played:140})
+ single.shop={...single.shop,life:{personal:2,road:0,estate:0}} // v54: a life of one's own first
  const star=player({age:33,season:18,played:800,highStar:8,life:{since:5,month:(2025+5)*12+8,home:true,engaged:true,married:true,last:'Kolacja we dwoje',turn:799}})
  star.ties=[72,74,78,86,60]
  Object.assign(kin37(star),{family:82,friend:74,seen:{family:798,friend:795},partner:{...people37[0]},own:true,dog:true,house:true,kid:{name:'Zosia',season:12,played:520},

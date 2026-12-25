@@ -16,7 +16,7 @@ export function optionsFor(c){
   ['Powrót do kawiarni','Rocznica • wróćcie do miejsca pierwszej randki',0,9,6,'anniversary'],
   ['Wspólna podróż','Rocznica • wracacie wypoczęci, energia +8',Math.max(3,Math.round(c.salary*.75)),14,10,'holiday']]
  if(l.engaged&&!l.married)return [['Kameralny ślub','Zaproś najbliższych',0,7,10,'marry'],['Wesele','Świętuj z rodziną i drużyną',20,15,12,'marry']]
- if(points>=85&&c.age>=18&&c.season-l.since>=2&&!l.married&&!l.engaged)return [['Zaręczyny','Zaplanuj wspólną przyszłość',0,5,8,'engage'],['Jeszcze nie teraz','Wróć do rozmowy za mecz',0,0,2,'wait']]
+ if(points>=85&&c.age>=18&&c.season-l.since>=2&&!l.married&&!l.engaged)return [['Zaręczyny','Zaplanuj wspólną przyszłość',0,5,8,'engage'],['Jeszcze nie teraz','Wróć do rozmowy po następnym meczu',0,0,2,'wait']]
  if(points>=65&&c.age>=18&&!l.home)return [['Wspólne mieszkanie','Regeneracja +3 po meczu',8,8,7,'home'],['Wspólny weekend','Zostańcie przy obecnym układzie',0,2,4,'wait']]
  const pairs=[['Spacer nad rzeką','Kolacja we dwoje'],['Wspólne gotowanie','Wyjście do kina'],['Wieczór z planszówkami','Koncert'],['Piknik w parku','Wyjazd za miasto']]
  const [a,b]=pairs[(c.played+(c.missed||0))%pairs.length],t=trait37(c)

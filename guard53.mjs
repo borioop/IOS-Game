@@ -25,7 +25,7 @@ export function judge53(s){
   if(behind)return finish(s,g.won,'Wybite na rzut rożny')
   if(Math.abs(b.x)>33.9)return finish(s,true,'Wybite na aut!')
   if(far>SAFE)return finish(s,true,g.kind==='cut'||g.kind==='mark'?g.won?'Przechwyt!':'Rywale grają dalej':'Wybite daleko od bramki!',g.kind==='cut'||g.kind==='mark'?!g.won:false)
-  return roll(s,/odebrał/.test(msg)?'Rywal zabiera Ci piłkę pod bramką':g.won?'Strata pod własną bramką':'Rywal dochodzi do strzału',.4)
+  return roll(s,/odebrał/.test(msg)?'Rywal zabiera ci piłkę pod bramką':g.won?'Strata pod własną bramką':'Rywal dochodzi do strzału',.4)
 }
 function finish(s,good,text,bad){
   s.guard53.good=!!good&&!bad

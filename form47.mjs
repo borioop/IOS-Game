@@ -1,5 +1,6 @@
 // v47: why every number after a match changed, form as a wave over the last
 // five matches, runs and slumps, and what kind of footballer the player is.
+import {form55} from './count55.mjs'
 const cap=x=>Math.max(0,Math.min(100,x))
 const names=['trener','drużyna','kibice','partnerka','sponsorzy']
 // Notes every change of the relations, energy and morale with its reason. Call
@@ -39,12 +40,12 @@ export function roundRun47(c,r,was,note){
   if(now?.kind==='passa'){
     c.ties[2]=cap(c.ties[2]+1)
     note('Passa · '+now.n+'. mecz z rzędu')
-    c.log.push('Passa · '+now.n+' mecze z golem lub oceną 8,0 · kibice +1')
+    c.log.push('Passa · '+now.n+' '+form55(now.n,'mecz','mecze','meczów')+' z golem lub oceną 8,0 · kibice +1')
   }
   if(now?.kind==='kryzys'){
     c.ties[0]=cap(c.ties[0]-1)
     note('Kryzys · '+now.n+'. słaby mecz')
-    c.log.push('Kryzys · '+now.n+' słabe mecze · trener −1')
+    c.log.push('Kryzys · '+now.n+' '+form55(now.n,'słaby mecz','słabe mecze','słabych meczów')+' · trener −1')
   }
   if(was?.kind==='kryzys'&&!now&&r.rating>=8){
     c.morale=cap(c.morale+10)

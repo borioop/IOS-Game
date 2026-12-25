@@ -1,3 +1,4 @@
+import {form55,age55} from './count55.mjs'
 import {legacy27} from './records27.mjs'
 import {look48,cuts48,beards48,inks48,barber48,tattoo48,style48,face48,sight48} from './look48.mjs'
 import {focusCost48,warn48,roles48,moveBlock48,position48,farewell48,bye48,compare48,forecast48,shirts48} from './career48.mjs'
@@ -23,6 +24,7 @@ import {stake38} from './stakes38.mjs'
 import {joys39,joy39,pickJoy39,chosen39,signature39} from './joy39.mjs'
 import {speeches39,decider39,speak39,spoken39} from './stage39.mjs'
 import {scene49,fill49,goalPanel49,report49} from './events49.mjs'
+import {marks55} from './record55.mjs'
 import {past49} from './medals49.mjs'
 import {ask50} from './gear50.mjs'
 import {zones50,zone50,who50,rounds50,gains50,cost50,ring50,shut50,open50,calls50,close50} from './bond50.mjs'
@@ -296,7 +298,7 @@ const sub33=text=>'<h3 class="sub33">'+text+'</h3>'
 function clubPage33(){
   const w=c.world,w33=w&&info(w,w.nation)
   const chapters=[
-    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?status22(c)+goal33()+darePanel43(c,esc,btn)+progress26():status22(c)],
+    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?status22(c)+goal33()+darePanel43(c,esc,btn)+marksPanel55()+progress26():status22(c)],
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
@@ -357,6 +359,17 @@ function route26(id,from,tag,detail){
 function history26(){
  if(!c.moves26?.length)return ''
  return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
+}
+// v55: what the club and the league remember, with the distance to it.
+function marksPanel55(){
+  return panorama('rekord-klubu','Rekordy do pobicia','Gole','cast24')+'<div class="paper marks55">'+marks55(c).map(([name,mine,mark])=>
+    '<div class="row"><span>'+name+'<small>'+(mine>mark?'Rekord należy do ciebie':'Do rekordu brakuje: '+(mark+1-mine))+'</small></span><b>'+mine+' / '+mark+'</b></div>'+meter(Math.min(100,100*mine/(mark+1)))).join('')+'</div>'
+}
+function mark55(r){
+  const m=r.mark55
+  return (m?panorama('rekord-klubu',m.goals+' '+form55(m.goals,'gol','gole','goli')+' w sezonie ligi','Rekord klubu','cast24','<span>Premia +'+cashLabel(m.pay)+'</span>'):'')+
+    (r.league55?panorama('rekord-ligi','Nikt nie strzelił więcej w jednym sezonie','Rekord ligi','cast24'):'')+
+    (r.month55?panorama('czolowka-strzelcow','Najlepszy w lidze w minionym miesiącu','Zawodnik miesiąca','cast24'):'')
 }
 function progress26(){
  const w=c.world,amount=w?.terms?.loyalty26
@@ -524,7 +537,7 @@ function refreshBoards(){
     if(e.kind==='league'){
       if(leagues[i][2]===1){
         const [cl,el,co]=places22(w)[leagues[i][1]]
-        html+='<div class="paper">'+row('Liga Elity','TOP '+cl)+row('Puchar Kontynentu',el+' miejsca')+row('Puchar Odkrywców',String(co))+'<p>Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.</p></div>'
+        html+='<div class="paper">'+row('Liga Elity','TOP '+cl)+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.</p></div>'
       }
       const four=w.events.some(t=>t.four&&t.d===i)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
@@ -621,7 +634,7 @@ const shade361='<defs><linearGradient id="wall361" x2="0" y2="1"><stop stop-colo
 function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
-  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+p.age+' lat'+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
+  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(c?readiness(p)+todoStrip51(p):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
@@ -645,7 +658,7 @@ function creator(){
   const select=(title,name,items)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'
   return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
   select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
-  '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują Ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
+  '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
 function clubTabs(){
   return '<div class="clubNav">'+['club','league'].map((key,i)=>btn(key,(i?cup361:icon(0))+(i?'Rozgrywki':'Drużyna'),page===key?'current':'')).join('')+'</div>'
@@ -686,7 +699,7 @@ let loose48=false,try48=null
 const loosePanel48=()=>pick44('Tryb treningu','loose48',[['0','Na punkty'],['1','Na luzie']],loose48?'1':'0')+(loose48?'<p>Bez kosztu i bez przyrostu. Możesz tu wypróbować każde buty, zanim je kupisz.</p><div class="boots47">'+boots.map((_,i)=>'<button type="button" data-id="try48x'+i+'" aria-pressed="'+((try48??c.shop?.wear??0)===i)+'"><strong>'+boot48(c,i).name+'</strong><span>'+boot48(c,i).detail+'</span></button>').join('')+'</div>':'')
 function alarm48(){
   const warn=c.shop?.staff?.coach?warn48(c):[]
-  return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' osłabnie po najbliższym meczu':' osłabnie za '+x.left+' mecze')+'</span>').join('')+'</div>':''
+  return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' osłabnie po najbliższym meczu':' osłabnie za '+x.left+' '+form55(x.left,'mecz','mecze','meczów'))+'</span>').join('')+'</div>':''
 }
 function plan48(){
   return '<section class="effort47"><h3>Plan tygodnia</h3><div class="seg47 plan48" role="group" aria-label="Plan tygodnia">'+[...skills,'Tylko ręcznie'].map((s,i)=>'<button type="button" data-id="focus48x'+i+'" aria-pressed="'+(i===5?c.focus48==null:c.focus48===i)+'">'+s+'</button>').join('')+'</div><p>'+(c.focus48==null?'Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.':'Gdy opuścisz sesję, po meczu dojdzie mały przyrost, a umiejętność nie osłabnie. Energia −'+focusCost48+'%.')+'</p></section>'
@@ -719,7 +732,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=8000?ask50(c.story).tag+'　/　Twój wybór':c.story>=7000?scene49(c.story).tag+(scene49(c.story).mode==='follow'?'　/　Ciąg dalszy':'　/　Twój wybór'):c.story>=6000?'Wywiad　/　Wybierz postawę':scene37(c.story)?.room===1?'Szatnia　/　'+(c.world?esc(team(c.world.me)):''):scene37(c.story)?.room?'Wizerunek　/　Twój wybór':c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=8000?ask50(c.story).tag+'　/　Twój wybór':c.story>=7000?scene49(c.story).tag+(scene49(c.story).mode==='follow'?'　/　Ciąg dalszy':'　/　Twój wybór'):c.story>=6000?'Wywiad　/　Wybierz postawę':scene37(c.story)?.room===1?'Szatnia　/　'+(c.world?esc(team(c.world.me)):''):scene37(c.story)?.room?'Wizerunek　/　Twój wybór':c.story>=5000?'Życie prywatne　/　'+age55(c.age):c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -849,7 +862,7 @@ function album37(k){
   return '<details class="album37"><summary>'+panorama('album','Album rodzinny','Wspomnienia · '+k.album.length,'cast24')+'</summary>'+k.album.slice(-40).reverse().map(a=>{
     const s=a.id&&scene37(a.id)
     const text=s?s.line[2+a.index*2]:a.text
-    return '<div class="memory37"><i aria-hidden="true" class="'+art36(s?s.line[0]:a.pic)+'"></i><div><small>'+a.age+' lat · sezon '+a.season+(s?' · '+s.title:'')+'</small><strong>'+esc(text)+'</strong></div></div>'
+    return '<div class="memory37"><i aria-hidden="true" class="'+art36(s?s.line[0]:a.pic)+'"></i><div><small>'+age55(a.age)+' · sezon '+a.season+(s?' · '+s.title:'')+'</small><strong>'+esc(text)+'</strong></div></div>'
   }).join('')+'</details>'
 }
 function privatePanel(){
@@ -863,11 +876,11 @@ function privatePanel(){
   const love=l.since?person37(privateArt36[l.last]||'spacer',status+(elapsed>=24?' · '+years37(Math.floor(elapsed/12)):elapsed?' · '+elapsed+' mies.':''),k.partner?.name||'Partnerka',c.ties[3],k.apart?'Związek na odległość · relacja −1 po meczu':(trait?trait.name+' · '+k.partner.job+'. '+trait.rule:''),dates):
     c.age<18?'':person37('kawiarnia','Miłość',lifestyle(c)<alone54?'Najpierw własne życie':'Kogo dziś poznasz?',null,lifestyle(c)<alone54?'Kup dwie rzeczy dla siebie, na przykład telefon i rower. Łatwiej kogoś poznać, gdy ma się o czym opowiadać · '+lifestyle(c)+' / '+alone54:'Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.',
       dates)
-  const kid=k.kid?person37('dziecko',k.kid.name==='Zosia'?'Córka':'Syn',k.kid.name,null,nights37(c)?'Nieprzespane noce · energia −3 jeszcze przez '+(8-c.played+k.kid.played)+' mecze':(c.season-k.kid.season<1?'Pierwszy rok':years37(c.season-k.kid.season))+' · morale +1 po każdym meczu',''):''
+  const kid=k.kid?person37('dziecko',k.kid.name==='Zosia'?'Córka':'Syn',k.kid.name,null,nights37(c)?'Nieprzespane noce · energia −3 jeszcze przez '+(8-c.played+k.kid.played)+' '+form55(8-c.played+k.kid.played,'mecz','mecze','meczów'):(c.season-k.kid.season<1?'Pierwszy rok':years37(c.season-k.kid.season))+' · morale +1 po każdym meczu',''):''
   const study=t.study.length?'<h4 class="line37">Dla siebie</h4><div class="ways37 solo37">'+(used?'':t.study.map((x,i)=>way37('kinstudy'+i,x.pic,x.name,x.cost,(k.study[x.id]||0)+' / '+x.need+' · Energia −'+x.energy+'<br>'+x.gain,off||x.cost>c.cash||c.energy<x.energy)).join(''))+'</div>'+
     (used?t.study.map(x=>row(x.name,(k.study[x.id]||0)+' / '+x.need)).join(''):''):''
   const home=[k.own&&'Własny kąt',k.dog&&'Kapsel',k.house&&'Dom dla rodziców',k.done.prawko&&'Prawo jazdy',k.done.matura&&'Matura',k.done.studia&&'Dyplom',k.done.trener&&'Licencja trenerska',...(k.langs||[]).map(x=>'Język · '+x)].filter(Boolean)
-  return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],c.age+' lat · Wolny czas','minor')+
+  return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],age55(c.age)+' · Wolny czas','minor')+
     '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>'+esc(k.turn===n?k.last:l.last||'')+'</b> · kolejny wolny wieczór po meczu':'<b>Masz jeden wolny wieczór.</b> Komu go oddasz?')+'</p>'+
     person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
     person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
@@ -903,7 +916,7 @@ function imagePanel38(){
 }
 function healthPanel(){
   const h=c.health||{}
-  return '<section class="starGoal">'+panorama(absent(c)?'pauza':'zdrowie',absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' meczów')+row('Pauzy w karierze',c.missed||0)+
+  return '<section class="starGoal">'+panorama(absent(c)?'pauza':'zdrowie',absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' '+form55(c.played,'mecz','mecze','meczów'))+row('Pauzy w karierze',c.missed||0)+
     Object.entries(h.bans||{}).filter(([,n])=>n>0).map(([scope,n])=>row(({league:'Liga',national:'Kadra'})[scope]||scope,'Pauza · '+n)).join('')+
     row('Mecze z zapasem energii',Math.min(25,c.well22?.healthy||0)+' / 25')+
     guide('Jak dłużej utrzymać szybkość?', 'Kończ mecze bez kontuzji z energią co najmniej 40%. Po 25 takich występach w sezonie wolniej tracisz umiejętności po trzydziestce. Aktywny fizjoterapeuta daje dodatkową ochronę. Przy powrocie po urazie relacja od 70 pkt daje 4 dodatkowe punkty morale.')+
@@ -1008,7 +1021,7 @@ function outcome(){
   const extras=c.log.filter(s=>!/^(Wypłata|Trener |Drużyna |Sponsorzy |Agent |Opaska ·|Odznaki|Strzelcy|Zawodnik meczu|Wyścig o koronę)/.test(s))
   const action=c.story!=null||market||end?btn('resultOK',c.story!=null?'OK · Przejdź do decyzji':end?'Podsumowanie sezonu':'Zobacz oferty','primary'):next
   return score+(r.stake39?panorama(r.stake39.pic,r.stake39.verdict,r.stake39.title,'cast24'):'')+
-    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+report43(r)+report49(r)+mvp+
+    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mark55(r)+report43(r)+report49(r)+mvp+
     zoneReport50(r)+
     (r.promiseResult?panorama(r.promiseArt??10,r.promiseResult.split(' · ').slice(1).join(' · '),r.promiseResult.split(' · ')[0],'cast24'):status22(c))+
     statement(r)+
@@ -1019,7 +1032,7 @@ function outcome(){
     scoring(r)+reportStyle30(r)+
     (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
     (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor')+(r.rival48?'<p class="rival48">'+esc(r.rival48.name)+' też trafia: +'+r.rival48.plus+' w tej kolejce, razem '+r.rival48.g+'.</p>':''):'')+
-    (earned.length?panorama('medale','Nowe osiągnięcia',earned.length+' zdobytych','minor')+earned.map(achievement).join(''):'')+
+    (earned.length?panorama('medale','Nowe osiągnięcia',earned.length+' '+form55(earned.length,'zdobyty','zdobyte','zdobytych'),'minor')+earned.map(achievement).join(''):'')+
     (close.length?'<details><summary>Najbliższe medale</summary>'+close.map(achievement).join('')+'</details>':'')+
     (extras.length?'<details><summary>Pozostałe zdarzenia</summary>'+extras.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+
     '<div class="postAction">'+action+'</div>'
@@ -1105,7 +1118,7 @@ function position48Panel(){
 }
 function content(){
 
-  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+c.age+' lat','major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
+  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+age55(c.age),'major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
   if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
@@ -1122,7 +1135,7 @@ function content(){
   if(news40())return summerPage40(c,{...tools40,esc})+btn('summer40','Zaczynamy sezon','primary')
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+c.age+' lat · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+sensePanel50()+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+showcase(c)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+sensePanel50()+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+showcase(c)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+Math.round(100*lifestyle(c)/allStyle48)+'% · '+cashLabel(c.cash),'major')+shopPanel(c,gift46()).replace(/<h2>.*?<\/h2>/,'')+salon48()+shirtsPanel48()
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()

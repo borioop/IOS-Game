@@ -1,5 +1,6 @@
 // Version 36.1: pieces that make the career look like a match broadcast
 // instead of a settings page. Everything here only draws; no rules live here.
+import {age55} from './count55.mjs'
 import {skyIcon361} from './weather.mjs'
 import {teamData,team,standings,info,overall} from './world.mjs'
 import {value35,potential35} from './growth35.mjs'
@@ -77,5 +78,5 @@ export function card361(c,badge,full){
 export function save361(i,p,active,color){
   const shirt='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="'+(p?color:'none')+'" stroke="'+(p?'#ffffffb0':'#6f93c4')+'" stroke-width="1.6" '+(p?'':'stroke-dasharray="3 3"')+' d="M16 5Q24 11 32 5L44 12L39 22L35 20V44H13V20L9 22L4 12Z"/>'+(p?'<text x="24" y="33" text-anchor="middle" font-size="17" fill="#fff" stroke="#061124" stroke-width="3" paint-order="stroke">'+esc(p.number)+'</text>':'<path stroke="#dbff41" stroke-width="2.4" stroke-linecap="round" d="M24 21V33M18 27H30"/>')+'</svg>'
   const club=p?.world?team(p.world.me):null
-  return shirt+'<span><small>Kariera '+i+(p?' · sezon '+p.season:'')+'</small><strong>'+(p?esc(p.name):'Nowa kariera')+'</strong><em>'+(p?(club?esc(club):p.age+' lat')+' · OVR '+overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1}):'Wolne miejsce na zapis')+'</em></span>'+(active?'<b>Grasz</b>':'')
+  return shirt+'<span><small>Kariera '+i+(p?' · sezon '+p.season:'')+'</small><strong>'+(p?esc(p.name):'Nowa kariera')+'</strong><em>'+(p?(club?esc(club):age55(p.age))+' · OVR '+overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1}):'Wolne miejsce na zapis')+'</em></span>'+(active?'<b>Grasz</b>':'')
 }

@@ -51,7 +51,7 @@ const PASSED33={
 }
 // v53: what a man did in front of his own goal (see guard53.mjs).
 const GUARD53={
-  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.'],
+  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.'],
   'Główka do partnera!':['Wygrywasz powietrze i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
   'Czyste wyjście z obrony!':['Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.','Żadnej paniki. Celne podanie spod własnej bramki.'],
   'Przechwyt i celne podanie!':['Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!','Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.'],
@@ -59,7 +59,7 @@ const GUARD53={
   'Wybite daleko od bramki!':['Wybijasz piłkę daleko poza pole karne.','Mocne wybicie. Obrona może się wreszcie wysunąć.'],
   'Wybite na aut!':['Wybijasz piłkę na aut. Bezpiecznie.'],
   'Wybite na rzut rożny':['Ratujesz sytuację kosztem rzutu rożnego.'],
-  'Rywale grają dalej':['Rywale mijają Cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
+  'Rywale grają dalej':['Rywale mijają cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
   good:['Niebezpieczeństwo zażegnane.'],bad:['Rywale utrzymują się przy piłce.']
 }
 const GUARD_LOST53={head:'Piłka zostaje w polu karnym i rywal składa się do strzału…',clear:'Tracisz piłkę pod własną bramką i rywal strzela…',
@@ -106,7 +106,7 @@ export function resultLines(s,score,random){
   const shooter=s.last
   if(s.guard53?.done){
     if(s.enemyOutcome){
-      const g=s.guard53,first=g.fate?'Rywal uderza obok Ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
+      const g=s.guard53,first=g.fate?'Rywal uderza obok ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
       add(first,'you')
       if(s.enemyOutcome==='goal'){score[1]++;add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')}
       else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
@@ -115,7 +115,7 @@ export function resultLines(s,score,random){
     return out
   }
   if(s.finish && !s.enemyShot){
-    if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
+    if(s.assist)add('ASYSTA! Partner trafia po twoim podaniu. '+told50(score),'goal')
     else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
     else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+told50(score),'goal')
     else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+told50(score),'goal')
@@ -134,15 +134,15 @@ export function resultLines(s,score,random){
   else if(msg==='Przechwyt rywali')add(s.loft33?'Rywal wygrywa głowę. Podanie przecięte.':'Rywale przecinają podanie.','you')
   else if(msg==='Bramkarz rywali uprzedza')add('Podanie za mocne. Bramkarz rywali wybiega i jest pierwszy.','you')
   else if(msg==='Spalony')add('Chorągiewka w górze. Spalony.','you')
-  else if(msg==='Odbiór rywala')add('Obrońca odbiera Ci piłkę wślizgiem.','you')
+  else if(msg==='Odbiór rywala')add('Obrońca odbiera ci piłkę wślizgiem.','you')
   else if(msg==='Obrońca zamyka drogę')add('Obrońca nie daje się minąć. Tracimy piłkę.','you')
   else if(msg==='Udany odbiór!')add('Odbierasz piłkę! Świetna interwencja.','you')
   else if(msg==='Brak kontaktu')add('Nie trafiasz w piłkę. Tracimy szansę.','you')
-  else if(msg==='Rywal odebrał piłkę')add('Rywal doskakuje i odbiera Ci piłkę.','you')
+  else if(msg==='Rywal odebrał piłkę')add('Rywal doskakuje i odbiera ci piłkę.','you')
   else if(msg==='Partner przejmuje piłkę')add('Partner przyjmuje piłkę i rozgląda się za kolejnym podaniem.','you')
   else if(/Rywale cofają|Niecelne podanie rywali/.test(msg))add('Rywale tracą piłkę.','you')
-  else if(msg==='Rywal mija Cię'){
-    add('Rywal mija Cię i wychodzi sam na sam…','you')
+  else if(msg==='Rywal mija cię'){
+    add('Rywal mija cię i wychodzi sam na sam…','you')
     if(s.enemyOutcome==='goal'){
       score[1]++
       add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')
@@ -156,7 +156,7 @@ export function resultLines(s,score,random){
 export function chainLines(s,n){
   // The next picture is said first when it has its own (v33).
   const text=n.intro||(n.chain.stage===1?'Partner rusza z piłką środkiem boiska.'
-    :'Piłka wraca do Ciebie tuż przed polem karnym!')
+    :'Piłka wraca do ciebie tuż przed polem karnym!')
   return [line(s.minute,text,n.score,'you',s.added)]
 }
 

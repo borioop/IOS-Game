@@ -828,7 +828,7 @@ export function accept(c,index,variable=false){
   if(c.age>=40&&w.end)return false
   if(o.loan)w.loan={role31:w.role31,terms:w.terms,signedSR:w.signedSR,until:w.until??c.season+1,id:w.me,salary:c.salary,bonus:c.bonus,tenure:w.tenure,ties:c.ties.slice(0,3)}
   m.signed=o
-  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja'})
+  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja',...(m.late49?{late55:true}:{})})
   if(!o.loan)c.moves22=(c.moves22||0)+1
   c.log.unshift('Reakcja kibiców · '+o.reaction)
   c.ties[2]=clamp(c.ties[2]+o.reaction)

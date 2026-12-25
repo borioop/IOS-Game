@@ -29,7 +29,7 @@ test('Rivals who beat the hero finish off screen, in the commentary',()=>{
     if(TYPES[s.type]!=='defend')continue
     s.playing=true
     tick(s,1200)
-    assert.equal(s.message,'Rywal mija Cię')
+    assert.equal(s.message,'Rywal mija cię')
     // No live rival shot is played: the highlight ends right after the duel.
     assert.equal(s.phase,'end')
     outcomes.add(s.enemyOutcome)

@@ -16,9 +16,9 @@ const id=key=>first49+script49.findIndex(e=>e.key===key)
 const ask=(c,key)=>{c.report=report(c);c.stage='report';c.story=ask49(c,c.report,id(key)-first49);return scene49(c.story)}
 const all=script49.flatMap(e=>e.answers.map((a,i)=>({e,a,i})))
 
-test('v49: 162 events, each with its own words, photo and at least two ways out',()=>{
- assert.equal(script49.length,162)
- for(const f of ['key','title','q'])assert.equal(new Set(script49.map(e=>e[f])).size,162,f)
+test('v49: 177 events, each with its own words, photo and at least two ways out',()=>{
+ assert.equal(script49.length,177)
+ for(const f of ['key','title','q'])assert.equal(new Set(script49.map(e=>e[f])).size,177,f)
  for(const e of script49){
   assert.ok(existsSync('assets/a36-'+e.key+'.webp'),e.key)
   assert.ok(e.answers.length>=2&&e.answers.length<=3,e.key)
@@ -98,15 +98,15 @@ test('v49: names go into the text and nothing is left open',()=>{
 test('v49: an end to the national team is final',()=>{
  const c=make();c.world.quit49=true;assert.equal(selection(c),'Koniec gry w kadrze')
 })
-test('v49: 1012 medals, every new one can be won and every one has a drawer',()=>{
- const c=make(),list=badges(c);assert.equal(list.length,1012);assert.ok(list.every(b=>tabs43.includes(b.tab)&&prize49[b.level]&&Number.isFinite(b.value)))
+test('v49: 1163 medals, every new one can be won and every one has a drawer',()=>{
+ const c=make(),list=badges(c);assert.equal(list.length,1163);assert.ok(list.every(b=>tabs43.includes(b.tab)&&prize49[b.level]&&Number.isFinite(b.value)))
  // The counters come from what a match records.
  const act=(o)=>({kind:'shot',ok:true,goal:true,minute:20,distance:12,...o})
  play(c,{score:[4,3],goals:4,assists:1,passes:9,completedPasses:8,rating:9.6,manOfMatch:true,actions:[
   act({to:[1,3],minute:3,sharp:true,gesture:{lift:.5}}),act({to:[2,3],restart:'free',solo:'dribble',post:true}),act({to:[3,3],restart:'penalty'}),act({to:[4,3],kind:'header',minute:80}),
   {kind:'pass',ok:true,distance:28,minute:50,key:true,wide:true,assist:true,restart:'corner'},{kind:'dribble',ok:true,minute:51},{kind:'dribble',ok:true,minute:52}]})
  const s=c.feats49;assert.deepEqual([s.winner,s.back,s.lob,s.sharp,s.solo,s.postGoal,s.half,s.debut3,s.long,s.key,s.cross,s.cornerAssist,s.dribble,s.dribbleGame,s.trio,s.pensBest,s.passGame,s.early],[1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,8,1])
- for(const t of ['Gole zwycięskie','Hat trick w debiucie','Od słupka do siatki','Wolny, karny i główka w jednym sezonie'])assert.ok(badges(c).some(b=>b.title.startsWith(t)&&b.won),t)
+ for(const t of ['Gole zwycięskie','Hat-trick w debiucie','Od słupka do siatki','Wolny, karny i główka w jednym sezonie'])assert.ok(badges(c).some(b=>b.title.startsWith(t)&&b.won),t)
 })
 test('v49: a medal pays once, the report shows it and the books agree',()=>{
  const c=make(),r=play(c),paid=r.summary.benefits.find(([n])=>n==='Nagrody za medale')
@@ -119,7 +119,7 @@ test('v49: careers on one phone add up, an old save proves nothing it cannot kno
  const past=past49([{role:'Obrońca',nationality:2},{role:'Pomocnik',nationality:0}]);assert.deepEqual(past,{done:2,roles:['Obrońca','Pomocnik'],lands:[2,0]})
  const c=make();c.past49=past;const won=t=>badges(c).find(b=>b.title===t)
  assert.ok(won('Ukończone kariery · 1').won);assert.ok(!won('Ukończone kariery · 3').won);assert.ok(won('Pozycje w kolejnych karierach · 3').won)
- const old=make();old.played=200;old.season=8;play(old);assert.equal(badges(old).find(b=>b.title==='Sezony bez ani jednego napoju · 1').value,0)
+ const old=make();old.played=200;old.season=8;play(old);assert.equal(badges(old).find(b=>b.title==='Sezony od początku kariery bez napoju · 1').value,0)
  // A whole drawer.
  const full=make();full.badgeBook=Object.fromEntries(badges(full).filter(b=>b.tab==='Relacje').map(b=>[b.id,true]));assert.ok(badges(full).find(b=>b.title==='Komplet działu · Relacje').won)
 })

@@ -60,6 +60,7 @@ export function negotiate(c,action,key,index){
       c.cash+=fee
       recordFee(c,fee)
       w.signedSR=starRating(c)
+      c.deals55=(c.deals55||0)+1
       w.notice='Podpisano aneks do kontraktu.'
       c.log.unshift(w.notice)
     }

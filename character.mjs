@@ -24,7 +24,8 @@ export function rememberChoice(c,e){
  if(!c.world)return
  const m=c.character20??={}
  const changes=[e.D>0,0,e.T>0,0,e.D>0&&e.E<0,e.T<0,e.K>0,e.E<0]
- m.decisions=changes.map((yes,i)=>Math.min(25,(m.decisions?.[i]||0)*.9+(yes?5:0)))
+ // v55: going against the coach is rare, so each time says more about the player.
+ m.decisions=changes.map((yes,i)=>Math.min(i===5?50:25,(m.decisions?.[i]||0)*.9+(yes?i===5?12:5:0)))
 }
 export function chemistry(c,national){
  const id=national?c.world.nation:c.world.me
@@ -47,7 +48,7 @@ export function rememberGame(c,r,national,captain){
  const flair=(r.actions||[]).some(a=>a.goal&&['header','volley'].includes(a.kind))
  const game=[assists*2+tackles+Math.min(2,ok)+(captain?1:0),shots>passes?2+goals+onTarget:0,
    Math.round(quality*3)+(trained?1:0),2*Math.max(0,wonDuels-won)+(flair?3:0),
-   Math.min(4,Math.floor(c.world.tenure/25)),0,goals*2+assists+(r.rating>=8?1:0),(trained?3:0)+tackles]
+   Math.min(4,Math.floor(c.world.tenure/25)),((goals||assists)&&r.score&&r.score[0]<=r.score[1]?3:0)+(r.selfish47?2:0)+(r.yellows?1:0),goals*2+assists+(r.rating>=8?1:0),(trained?3:0)+tackles]
  m.games=[...(m.games||[]),game.map(v=>Math.min(4,v))].slice(-10)
  const units=m.units??={}
  const link=assists?6:ok>=2&&ok*4>=passes*3?5:ok>0&&ok*2>=passes?2:tackles?2:passes>=3&&ok===0?-3:0

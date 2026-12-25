@@ -185,7 +185,7 @@ export const script49=[
  answers:[
   {text:'Powiedz, że grasz dla klubu',fx:{K:5}},
   {text:'Powiedz, że na nią pracujesz',fx:{M:6,K:-2}},
-  {text:'Przekaż wypłatę szkółce',fx:{K:9,$:-2}}
+  {text:'Przekaż szkółce dwie wypłaty',fx:{K:9,$:-2}}
  ]},
 {key:'stare-zdjecie',tag:'Media',mode:'gap4',hot:1,when:({stakeKind})=>stakeKind==='derby',title:'Szalik rywala',
  q:'Przed derbami ktoś znajduje twoje zdjęcie z dzieciństwa. Masz na sobie szalik rywala.',
@@ -282,8 +282,8 @@ export const script49=[
   {text:'Świętuj za dwóch',fx:{K:2},goal:['goal',{K:9,D:3},{K:-3}]},
   {text:'Zajrzyj do dawnej szatni',fx:{M:5,E:-1}}
  ]},
-{key:'wyjazd',tag:'Kibice',mode:'now gap2',when:({away,nat})=>away&&!nat,title:'Dziewięć godzin w autobusie',
- q:'Czterystu kibiców jechało za wami dziewięć godzin. Ochrona już gasi światła.',
+{key:'wyjazd',tag:'Kibice',mode:'now gap2',when:({away,nat})=>away&&!nat,title:'Pełny sektor gości',
+ q:'Czterystu kibiców przyjechało za wami na wyjazd. Ochrona już gasi światła.',
  answers:[
   {text:'Podejdź i oddaj koszulkę',fx:{K:8,E:-1}},
   {text:'Kup im wszystkim herbatę na drogę',fx:{K:9,$:-2}},
@@ -400,11 +400,11 @@ export const script49=[
   {text:'Poproś o wypłatę teraz',fx:{$:5,T:-4}},
   {text:'Przekaż premię pracownikom klubu',fx:{K:9,D:4}}
  ]},
-{key:'zaleglosci',tag:'Pieniądze',mode:'gap4',when:({tier,round})=>tier===3&&round>=6,title:'Trzeci mecz bez wypłaty',
- q:'Trzeci mecz bez wypłaty dla drużyny. Magazynier pożycza wam na autobus.',
+{key:'zaleglosci',tag:'Pieniądze',mode:'gap4',when:({tier,round})=>tier===3&&round>=6,title:'Trzeci mecz bez premii',
+ q:'Trzeci mecz bez premii dla drużyny. Magazynier pożycza wam na autobus.',
  answers:[
-  {text:'Przyłącz się do protestu szatni',fx:{D:9,T:-6},later:[3,{$:4},'Klub wyrównuje zaległe pensje']},
-  {text:'Graj dalej',fx:{K:7},later:[6,{$:4},'Klub wyrównuje zaległe pensje']},
+  {text:'Przyłącz się do protestu szatni',fx:{D:9,T:-6},later:[3,{$:4},'Klub wyrównuje zaległe premie']},
+  {text:'Graj dalej',fx:{K:7},later:[6,{$:4},'Klub wyrównuje zaległe premie']},
   {text:'Zaproś magazyniera na kolację',fx:{D:6,$:-1}}
  ]},
 {key:'kokarda',tag:'Pieniądze',mode:'gap4',when:({star,life})=>star>=3&&life.road<5,title:'Czerwona kokarda',
@@ -554,7 +554,7 @@ export const script49=[
  q:'Zima, kolana i ten sam co roku telefon od taty: jeszcze jeden sezon czy już koniec?',
  answers:[
   {text:'Jeszcze jeden',fx:{M:7,T:2}},
-  {text:'Ten jest ostatni',fx:{K:9,D:4},set:'ostatni'},
+  {text:'Pomyślę o tym latem',fx:{K:9,D:4}},
   {text:'Zapytaj o to kolana',fx:{E:7}}
  ]},
 {key:'goraczka',tag:'Zdrowie',mode:'gap2',hot:1,when:({winter,next})=>winter&&next,title:'Trzydzieści osiem i dwie kreski',
@@ -644,7 +644,7 @@ export const script49=[
  answers:[
   {text:'Zanieś go lekarzowi klubu',fx:{T:7,M:1},say:'W środku było coś z listy zakazanej',set:'czysty'},
   {text:'Wyrzuć go do kosza',fx:{M:3,E:1}},
-  {text:'Spróbuj jednej łyżeczki',fx:{E:12},risk:.6,bad:{K:-12,T:-12,S:-8},badoff:6,ok:'To była zwykła glukoza',no:'Kontrola antydopingowa. Sześć tygodni zawieszenia'}
+  {text:'Spróbuj jednej łyżeczki',fx:{E:12},risk:.6,bad:{K:-12,T:-12,S:-8},badoff:6,ok:'To była zwykła glukoza',no:'Kontrola antydopingowa. Sześć meczów zawieszenia'}
  ]},
 {key:'czwartek',tag:'Zdrowie',mode:'gap3',when:({age})=>age>=32,title:'Mecz kończy się w czwartek',
  q:'Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.',
@@ -657,7 +657,7 @@ export const script49=[
  answers:[
   {text:'Porozmawiaj z nim w cztery oczy',fx:{D:3},next:['drugi-telefon-2',5]},
   {text:'Zgłoś to klubowi',fx:{K:8,T:6,D:-5},set:'zglosil'},
-  {text:'Poproś o pomoc kapitana',fx:{D:4,T:2}}
+  {text:'Poproś o pomoc kapitana',fx:{D:4,T:2},next:['drugi-telefon-2',5]}
  ]},
 {key:'drugi-telefon-2',tag:'Zasady',mode:'follow',when:()=>false,title:'Co teraz?',
  q:'{kolega} oddaje ci drugi telefon. „Przyszli do mojego brata” – mówi. „Co teraz?”',
@@ -669,7 +669,7 @@ export const script49=[
  q:'Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.',
  answers:[
   {text:'Graj każdą akcję do końca',fx:{K:4,M:2}},
-  {text:'Powiedz na odprawie, że tak nie gracie',fx:{D:4,K:4,T:-2},set:'fair'},
+  {text:'Powiedz na odprawie, że tak nie gracie',fx:{D:4,K:4,T:-2}},
   {text:'Przewróć się przy pierwszym kontakcie',fx:{T:4,M:4},risk:.6,bad:{K:-9,T:-3},ok:'Tym razem nikt nic nie powiedział',no:'Powtórka krąży po sieci z muzyką z baletu'}
  ]},
 {key:'reka',tag:'Zasady',mode:'now gap5',when:({goals,nat})=>goals>=1&&!nat,title:'Czego nie widział sędzia',
@@ -700,10 +700,10 @@ export const script49=[
   {text:'Zaproś ich na śniadanie po meczu',fx:{D:6,$:-1}}
  ]},
 {key:'towarzyski',tag:'Kadra',mode:'gap2',hot:1,when:({caps,next})=>caps>=2&&next&&next.national,title:'Kolano na zawołanie',
- q:'Kadra gra na drugim końcu Europy. Wystarczyłoby powiedzieć, że boli cię kolano.',
+ q:'Kadra gra za kilka dni. Wystarczyłoby powiedzieć, że boli cię kolano.',
  answers:[
   {text:'Jedź i zagraj',fx:{V:7,E:-4}},
-  {text:'Poproś selekcjonera wprost o wolne',fx:{E:9,V:1},off:1,risk:.3,bad:{E:9,V:-5},badoff:1,ok:'Selekcjoner docenia szczerość',no:'W słuchawce zapada długa cisza'},
+  {text:'Poproś selekcjonera wprost o wolne',fx:{E:9,V:1},off:1,risk:.3,bad:{E:9,V:-5},ok:'Selekcjoner docenia szczerość',no:'W słuchawce zapada długa cisza'},
   {text:'Powiedz, że boli',fx:{E:10,M:1},off:1,risk:.5,bad:{V:-12,K:-5},badoff:1,ok:'Nikt o nic nie pyta',no:'Ktoś nagrał cię na rowerze'}
  ]},
 {key:'przeciek-skladu',tag:'Zasady',mode:'gap4',when:({tenure,star})=>tenure>=4&&star>=2,title:'Skład godzinę wcześniej',
@@ -799,7 +799,7 @@ export const script49=[
   {text:'Zagrajcie dla niego',fx:{D:4},goal:['win',{D:7,K:6},{M:-2}]},
   {text:'Zanieś rodzinie koszulkę z podpisami',fx:{D:5,K:4,M:1}}
  ]},
-{key:'okragly-gol',tag:'Mecz',mode:'now! gap0',hot:1,when:({goalsAll})=>goalsAll>=49&&goalsAll%50===49,title:'Tekst już napisany',
+{key:'okragly-gol',tag:'Mecz',mode:'now! gap1',most:9,hot:1,when:({goalsAll})=>[49,99,199,299,399,499,749,999].includes(goalsAll),title:'Tekst już napisany',
  q:'Brakuje ci jednego gola do liczby {n}. Rzecznik klubu już napisał tekst.',
  answers:[
   {text:'Strzel go jak najszybciej',fx:{M:2},goal:['goal',{K:9,M:7},{M:-3}]},
@@ -830,7 +830,7 @@ export const script49=[
   {text:'Powiedz mu, że jest gotowy',fx:{D:4,M:3}}
  ]},
 {key:'cztery-pomylki',tag:'Mecz',mode:'now gap3',when:({yellow,won})=>yellow&&!won,title:'Cztery pomyłki',
- q:'Naliczyłeś sędziemu cztery pomyłki, a to tylko pierwsza połowa. Za miesiąc znów prowadzi wasz mecz.',
+ q:'Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za miesiąc znów prowadzi wasz mecz.',
  answers:[
   {text:'Skup się na piłce',fx:{M:4,T:3}},
   {text:'Wylicz je w wywiadzie',fx:{K:7,T:-2,$:-2}},
@@ -1020,7 +1020,7 @@ export const script49=[
 {key:'serduszka',tag:'Bliscy',mode:'gap2',when:({love,P})=>love&&P>=88,title:'Kalendarz na lodówce',
  q:'Na lodówce wisi kalendarz z twoimi meczami. Przy każdym {partner} narysowała serduszko.',
  answers:[
-  {text:'Dopisz jej wystawy i wyjazdy',fx:{M:7}},
+  {text:'Dopisz jej plany i wyjazdy',fx:{M:7}},
   {text:'Zabierz ją na weekend',fx:{M:9,E:3,$:-2}}
  ]},
 {key:'szczyt',tag:'Tabela',mode:'now gap1',when:({place,round,nat})=>place===1&&round>=9&&!nat,title:'Tabela zdjęta ze ściany',
@@ -1044,7 +1044,7 @@ export const script49=[
   {text:'Obejrzyj go jeszcze raz z szatnią',fx:{D:6}},
   {text:'Zaśnij z piłką',fx:{M:8}}
  ]},
-{key:'rece-bramkarza',tag:'Mecz',mode:'now gap2',when:({shots,goals})=>shots>=4&&!goals,title:'Najlepszy mecz jego życia',
+{key:'rece-bramkarza',tag:'Mecz',mode:'now gap2',when:({shots,goals,scored})=>shots>=4&&!goals&&scored<=1,title:'Najlepszy mecz jego życia',
  q:'Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz życia.',
  answers:[
   {text:'Zostań na sto strzałów',fx:{A2:.5,E:-7}},
@@ -1052,7 +1052,7 @@ export const script49=[
   {text:'Zapytaj go, co widział',fx:{T:3,M:2}}
  ]},
 {key:'getry',tag:'Mecz',mode:'now gap2',when:({run})=>run>=5,title:'Getry szczęścia',
- q:'Strzelasz w piątym meczu z rzędu. Magazynier odmawia prania twoich getrów.',
+ q:'Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.',
  answers:[
   {text:'Graj w nich dalej',fx:{K:2},goal:['goal',{K:8,M:5},{M:-4}]},
   {text:'Wypierz je sam',fx:{D:5,M:2}}
@@ -1074,5 +1074,111 @@ export const script49=[
  answers:[
   {text:'Ponieś mu karton do auta',fx:{K:5,M:3}},
   {text:'Zapytaj swojego trenera, jak się czuje',fx:{T:7}}
+ ]},
+// ---- v55: sixteen more, always at the end so that old saves keep their numbers ----
+{key:'dlug-kolegi',tag:'Szatnia',mode:'gap5',when:({age,played,tenure})=>age<=23&&played>=16&&tenure>=8,title:'Kieszenie na wierzchu',
+ q:'{kolega} od miesiąca je na twój rachunek. Dziś przy kasie znów wywraca kieszenie na drugą stronę.',
+ answers:[
+  {text:'Umorz dług za lekcje dryblingu',fx:{D:5,A2:.4}},
+  {text:'Poproś o zwrot po najbliższej wypłacie',fx:{$:2,D:-2}},
+  {text:'Niech spłaci go podaniem pod bramkę',goal:['goal',{D:6,M:4},{M:-2}],fx:{}}
+ ]},
+{key:'rekord-klubu',tag:'Mecz',mode:'now! gap1',hot:1,when:({markLeft,nat,next})=>markLeft>0&&markLeft<=2&&!nat&&next?.t.kind==='league',title:'Pusta rama',
+ q:'W korytarzu wisi portret rekordzisty klubu. W jednym sezonie ligi miał {rekord}. Obok ktoś powiesił pustą ramę.',
+ answers:[
+  {text:'Powiedz głośno, że to będzie dziś',fx:{K:3},goal:['goal',{K:6,M:5},{K:-3,M:-3}]},
+  {text:'Zdejmij ramę do końca sezonu',fx:{T:4,D:4,M:2}},
+  {text:'Zadzwoń do rekordzisty',fx:{K:4,M:3}}
+ ]},
+{key:'przed-barazem',tag:'Mecz',mode:'now! gap1',hot:1,when:({stakeKind})=>stakeKind==='baraz',title:'Krąg na środku boiska',
+ q:'Przed wami baraż. Trener woła wszystkich do kręgu i nagle brakuje mu słów. Cisza trwa o sekundę za długo.',
+ answers:[
+  {text:'Powiedz to, co wszyscy myślą',fx:{D:7,M:3}},
+  {text:'Opowiedz najgorszy dowcip świata',fx:{D:9,M:5},risk:.3,bad:{T:-4},ok:'Śmieje się nawet trener',no:'Nikt się nie śmieje. Trener zakazuje dowcipów do lata'},
+  {text:'Obiecaj gola',fx:{M:2},goal:['goal',{K:8,D:6,M:6},{K:-4,M:-3}]}
+ ]},
+{key:'numer-gwiazdy',tag:'Szatnia',mode:'gap5',when:({early,tenure,season,idol})=>early&&tenure>=15&&season>=2&&!!idol,title:'Ten sam numer',
+ q:'{gwiazda} przychodzi z uśmiechem i z prośbą. Od dziecka marzy o numerze {numer}, a ten numer nosisz ty.',
+ answers:[
+  {text:'Zostaw numer i zaproś go na kolację',fx:{D:5,$:-1}},
+  {text:'Rozstrzygnijcie to rzutami karnymi',fx:{D:6,M:5},risk:.35,bad:{D:4,M:-3},ok:'Numer zostaje na twoich plecach',no:'Przegrywasz, a on i tak oddaje ci koszulkę'},
+  {text:'Powiedz, że babcia wyszyła go na szaliku',fx:{D:2,R:4}}
+ ]},
+{key:'samoboj',tag:'Mecz',mode:'now gap5',when:({lost,margin,nat,leak})=>lost&&margin===-1&&!nat&&!leak,title:'Od pleców do siatki',
+ q:'Statystyk ogląda powtórkę trzeci raz. Zwycięski gol rywali wpadł po odbiciu od twoich pleców.',
+ answers:[
+  {text:'Postaw bramkarzowi obiad',fx:{D:5,$:-1}},
+  {text:'Zażartuj z tego w wywiadzie',fx:{K:6,M:4},risk:.3,bad:{K:-4,T:-2},ok:'Twój żart obiega całą ligę',no:'Po porażce nikt nie ma ochoty na żarty'},
+  {text:'Zostań na dodatkową grę obronną',fx:{T:5,E:-5}}
+ ]},
+{key:'pewny-cel',tag:'Mecz',mode:'now! gap1',hot:1,when:({fate})=>!!fate&&fate!=='spadek',title:'Radio w stołówce',
+ q:'Ktoś liczy punkty na serwetce i nagle wszyscy krzyczą. Tego nikt już wam nie odbierze: {cel}.',
+ answers:[
+  {text:'Zatańcz na stole',fx:{D:8,M:6},risk:.3,bad:{D:4,E:-5,$:-1},ok:'Stół wytrzymał',no:'Stół nie wytrzymał. Rachunek trafia do ciebie'},
+  {text:'Zadzwoń do domu',fx:{R:7,M:4}},
+  {text:'Przypomnij o jutrzejszym treningu',fx:{T:7,D:-1}}
+ ]},
+{key:'pewny-spadek',tag:'Mecz',mode:'now! gap1',hot:1,when:({fate})=>fate==='spadek',title:'Rachunek się nie zgadza',
+ q:'Punktów już nie wystarczy. Klub spada z ligi, a kibice wciąż stoją na trybunach.',
+ answers:[
+  {text:'Podejdź do nich bez słowa',fx:{K:8,M:-2}},
+  {text:'Obiecaj, że następny mecz wygracie',fx:{K:4,D:3},goal:['win',{K:6,M:5},{K:-4}]},
+  {text:'Zabierz młodszych do szatni',fx:{D:7,T:2}}
+ ]},
+{key:'rocznica-debiutu',tag:'Kariera',mode:'gap3',hot:1,when:({early,season,round})=>early&&round>=1&&[1,5,10,15].includes(season-1),title:'Świeczka w sali wideo',
+ q:'Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {lata}.',
+ answers:[
+  {text:'Pomyśl życzenie i nikomu nie mów',fx:{M:6}},
+  {text:'Policz błędy z tamtego meczu',fx:{T:5,A2:.3}},
+  {text:'Wyślij nagranie rodzicom',fx:{R:6,M:2}}
+ ]},
+{key:'nieznajomy',tag:'Zasady',mode:'gap5',when:({age,played,next})=>age>=18&&played>=45&&next&&!next.national,title:'Człowiek w kapturze',
+ q:'W parku zaczepia cię człowiek w kapturze. Ma kopertę i jedno życzenie: żebyście nie wygrali następnego meczu.',
+ answers:[
+  {text:'Odejdź i od razu to zgłoś',fx:{K:4,T:4,M:2},set:'zglosil'},
+  {text:'Odmów i nie mów o tym nikomu',fx:{M:-2},set:'odmowa',next:['szantaz',5]},
+  {text:'Weź kopertę',fx:{$:10,M:-8},risk:.8,bad:{K:-25,T:-25,D:-15,S:-20},badoff:6,ok:'Nikt nic nie widział. Śpisz coraz gorzej',no:'Policja czekała za rogiem. Koperta trafia do akt, a ty na trybuny',next:['szantaz',5]}
+ ]},
+{key:'szantaz',tag:'Zasady',mode:'follow',when:()=>false,title:'Zdjęcie z parku',
+ q:'Telefon dzwoni, zanim odpalisz silnik. Ktoś ma zdjęcie koperty z parku i chce pieniędzy za milczenie.',
+ answers:[
+  {text:'Jedź prosto na policję',fx:{K:5,T:5,M:4},set:'zglosil'},
+  {text:'Opowiedz o wszystkim w klubie',fx:{T:6,D:4},set:'zglosil'},
+  {text:'Zapłać za milczenie',fx:{$:-8,M:-4},risk:.6,bad:{$:-8,K:-12,T:-8},ok:'Telefon milczy. Na razie',no:'Pieniądze poszły, a zdjęcie i tak jest w gazecie'}
+ ]},
+{key:'strata-prowadzenia',tag:'Trener',mode:'now gap3',when:({led,won,nat})=>led&&!won&&!nat,title:'Puste wieszaki',
+ q:'Prowadziliście i to nie wystarczyło. Trener wskazuje puste wieszaki i pyta, gdzie jest drużyna, która prowadziła.',
+ answers:[
+  {text:'Weź winę na siebie',fx:{T:5,D:6,M:-3}},
+  {text:'Zaproponuj wspólną analizę wideo',fx:{T:6,E:-2}},
+  {text:'Powiedz, że zabrakło sił',fx:{E:6,D:3},risk:.5,bad:{T:-6},ok:'Trener zmienia plan tygodnia',no:'Trener dopisuje wam dodatkowe biegi'}
+ ]},
+{key:'czolowka-strzelcow',tag:'Tabela',mode:'now gap2',when:({topNew})=>topNew,title:'Pierwsza trójka',
+ q:'{kolega} podtyka ci telefon. W klasyfikacji strzelców ligi twoje nazwisko stoi już w pierwszej trójce.',
+ answers:[
+  {text:'Zrób zdjęcie ekranu',fx:{M:6}},
+  {text:'Kup całej drużynie lody',fx:{D:6,$:-1}},
+  {text:'Zapytaj, ile brakuje do pierwszego',fx:{},goal:['goal',{K:5,M:4},{M:-2}]}
+ ]},
+{key:'rekord-ligi',tag:'Tabela',mode:'now! once',hot:1,when:({leagueNew})=>leagueNew,title:'Stara skórzana piłka',
+ q:'W tunelu czeka dawny napastnik ze starą skórzaną piłką. Nikt nie strzelił w jednym sezonie ligi więcej od niego. Do dziś.',
+ answers:[
+  {text:'Poproś, żeby podpisał się obok ciebie',fx:{K:9,M:5}},
+  {text:'Oddaj piłkę do muzeum ligi',fx:{K:6,S:5}},
+  {text:'Zapytaj, jak bił rzuty wolne',fx:{A4:.6,M:3}}
+ ]},
+{key:'lider-jesieni',tag:'Tabela',mode:'now! gap2',hot:1,when:({halfway,place,nat})=>halfway&&place===1&&!nat,title:'Karton na szafie',
+ q:'Jesteście liderem na półmetku. Magazynier chowa na szafę karton i prosi, żeby nikt nie pytał, co jest w środku.',
+ answers:[
+  {text:'Zajrzyj, gdy nikt nie patrzy',fx:{M:7,D:3},risk:.4,bad:{D:-4},ok:'Koszulki mistrzów. Jest też twój numer',no:'Karton spada z hukiem. Szatnia mówi, że to pech'},
+  {text:'Udawaj, że niczego nie widzisz',fx:{D:5}},
+  {text:'Poproś trenera o mocniejszy trening',fx:{T:6,E:-4}}
+ ]},
+{key:'transfer-rywala',tag:'Media',mode:'gap3',when:({early,deal})=>early&&!!deal,title:'Samolot pełen fleszy',
+ q:'Cała liga mówi o jednym transferze. {gracz} zmienia barwy, a na lotnisku czekają tłumy. Nowy klub: {klub}.',
+ answers:[
+  {text:'Życz mu powodzenia przed kamerą',fx:{K:4,S:3}},
+  {text:'Zapytaj trenera, jak go zatrzymać',fx:{T:5}},
+  {text:'Zapowiedz, że to wy będziecie wyżej',fx:{D:5,K:5},risk:.35,bad:{T:-5},ok:'Szatnia wiesza tę gazetę nad lodówką',no:'Rywale wieszają tę gazetę w swojej szatni'}
  ]}
 ]

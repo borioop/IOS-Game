@@ -219,7 +219,7 @@ function beaten(s){
   s.enemyOutcome=roll<chance?'goal':roll<chance+(1-chance)*.6?'save':'wide'
   s.beatenBy=runner.number
   s.phase='end'
-  s.message='Rywal mija Cię'
+  s.message='Rywal mija cię'
   s.events.push({minute:s.minute,result:'beaten',outcome:s.enemyOutcome})
 }
 function random_(s){return random((s.seed>>>0)^0x5bd1e995)}

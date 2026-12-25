@@ -4,6 +4,7 @@
 // how the ball arrives in the close-up. One setup number always gives the same
 // starting picture; the match draws setups at random.
 import {create} from './game.mjs'
+import {form55} from './count55.mjs'
 import {cover50} from './keeper.mjs'
 import {setupDuel} from './duel.mjs'
 import {setupStage} from './chain.mjs'
@@ -199,7 +200,7 @@ export const KINDS=[
       s.delivery=o.delivery
       const m=Math.round(Math.hypot(o.x,o.y))
       s.message=m>=24?'Strzał z dystansu · '+m+' m':'Znajdź lukę · '+m+' m od bramki'
-      s.intro=(o.press?'Rywale doskakują, a piłka trafia do Ciebie ':'Piłka trafia do Ciebie ')+m+' metrów od bramki.'
+      s.intro=(o.press?'Rywale doskakują, a piłka trafia do ciebie ':'Piłka trafia do ciebie ')+m+' '+form55(m,'metr','metry','metrów')+' od bramki.'
     }},
   {name:'header',base:3,weight:7,max:2,
     dims:{x:grid(-7,7,1.75),y:grid(5,13,1.6),height:3,side:2,def:HEAD_DEF.length},
@@ -232,7 +233,7 @@ export const KINDS=[
       })
       s.received={vx:-side*9,vy:-2,vz:-3.2,spin:side*.3}
       s.message=(z<.6?'Półwolej':'Wolej')+' · piłka spada '+sideName(side)
-      s.intro='Piłka odbita '+sideName(side)+' spada przed Tobą!'
+      s.intro='Piłka odbita '+sideName(side)+' spada przed tobą!'
     }},
   {name:'free',base:4,weight:5,max:2,
     dims:{x:[-14,-10,-6,-3,0,3,6,10,14],d:grid(17,31,2),wall:4,keeper:2},
@@ -264,7 +265,8 @@ export const KINDS=[
         keep(s.keeper,-side*(o.keeper?1.3:.6),1)
       })
       s.message='Rzut wolny · '+Math.round(Math.hypot(o.x,o.d))+' m · mur '+size
-      s.intro='Rzut wolny dla nas, '+Math.round(Math.hypot(o.x,o.d))+' metrów od bramki. W murze '+size+' rywali.'
+      const far=Math.round(Math.hypot(o.x,o.d))
+      s.intro='Rzut wolny dla nas, '+far+' '+form55(far,'metr','metry','metrów')+' od bramki. W murze '+size+' rywali.'
     }},
   {name:'pass',base:1,weight:6,max:2,
     dims:{x:grid(-18,18,6),y:[24,28,32,36],def:PASS_DEF.length,press:2,mates:PASS_MATES.length},
@@ -365,7 +367,7 @@ export const KINDS=[
     build(s,o){
       s.duelPreset={side:o.side?1:-1,variation:o.variation/11,shift:o.shift,depth:o.depth}
       setupDuel(s)
-      s.intro='Przed Tobą ostatni obrońca. Mijaj go!'
+      s.intro='Przed tobą ostatni obrońca. Mijaj go!'
     }},
   {name:'defend',base:7,weight:7,max:2,
     dims:{side:2,variation:12,shift:[-1.2,-.6,0,.6,1.2],depth:[-.8,0,.8]},
@@ -446,7 +448,7 @@ export const KINDS=[
       s.pressing=true
       s.received={vx:Math.sign(o.x-g[0]||1)*7,vy:4,vz:2,spin:0}
       s.message='Dobitka · bramkarz poza pozycją'
-      s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod Twoje nogi!'
+      s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!'
     }},
   {name:'overload',base:1,weight:6,max:2,
     dims:{x:grid(-10,10,4),y:[20,23.5,27,31],runs:RUNS.length,def:COVER.length,keeper:2},
@@ -480,7 +482,8 @@ export const KINDS=[
       s.pressing=true
       s.message='Bramkarz daleko od bramki · spróbuj lobu'
       s.hint31='Bramkarz wyszedł · przelobuj go'
-      s.intro='Bramkarz rywali wyszedł daleko przed bramkę. Masz piłkę, '+Math.round(Math.hypot(o.x,o.y))+' metrów!'
+      const far=Math.round(Math.hypot(o.x,o.y))
+      s.intro='Bramkarz rywali wyszedł daleko przed bramkę. Masz piłkę, '+far+' '+form55(far,'metr','metry','metrów')+'!'
     }},
   {name:'angle',base:0,weight:5,max:1,
     dims:{side:2,x:[8,10.5,13,15.5],y:[4,6,8,10.5],def:4,keeper:2},

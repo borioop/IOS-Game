@@ -37,7 +37,8 @@ export function room38(c){
   const now=cast(c),taken=()=>Object.values(m.people).map(p=>p.id)
   for(const k of keys38)if(!ids.includes(m.people[k]?.id))delete m.people[k]
   for(const k of keys38)if(!m.people[k]){
-   const id=[now[k],...ids].find(id=>id&&!taken().includes(id))
+   // Two of the five friends never share a name.
+   const used=Object.values(m.people).map(p=>p.name),free=[now[k],...ids].filter(id=>id&&!taken().includes(id)),id=free.find(id=>!used.includes(athlete(c,id).name))??free[0]
    m.people[k]={id,name:athlete(c,id).name,tie:k==='rywal'?35:50,seen:c.played}
   }
   m.season=c.season
@@ -69,8 +70,8 @@ export function roundRoom38(c,r){
  for(const k of keys38)if(c.played-(p[k].seen??0)>14&&p[k].tie>40)p[k].tie--
  if(m.bet){
   delete m.bet
-  if(r.goals){p.zartownis.tie=cap(p.zartownis.tie+6);c.ties[1]=cap(c.ties[1]+5);c.log.push('Wygrany zakład · '+p.zartownis.name+' czyści buty, drużyna +5')}
-  else{c.energy=cap(c.energy-3);p.zartownis.tie=cap(p.zartownis.tie+4);c.log.push('Przegrany zakład · czyścisz buty całej szatni, energia −3')}
+  if(r.goals){p.zartownis.tie=cap(p.zartownis.tie+6);c.ties[1]=cap(c.ties[1]+5);c.log.push('Wygrane wyzwanie · '+p.zartownis.name+' czyści buty, drużyna +5')}
+  else{c.energy=cap(c.energy-3);p.zartownis.tie=cap(p.zartownis.tie+4);c.log.push('Przegrane wyzwanie · czyścisz buty całej szatni, energia −3')}
  }
 }
 const settled=(c,n)=>c.world.tenure>=n
@@ -108,8 +109,8 @@ export const chains38={
   ['telefony','Na korytarzu {mlody} przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.','Idźcie razem do trenera',{T:6,Y:5},'Załatw to w szatni',{Y:9,D:5,T:-2}]]},
  autokar:{title:'Nocny autokar',room:1,when:c=>settled(c,4),lines:[
   ['autokar','Trzecia w nocy, deszcz, do domu dwieście kilometrów. {mlody} zasypia ci na ramieniu.','Nie ruszaj się do samego końca',{Y:9,D:2,E:-3},'Zrób zdjęcie na tablicę w szatni',{Z:7,D:4}]]},
- zaklad:{title:'Zakład o szczotkę',room:1,who:'zartownis',again:c=>c.season,when:c=>settled(c,9)&&c.season>=2&&c.role!=='Obrońca',lines:[
-  ['zaklad-buty','{zartownis} kładzie przed tobą szczotkę. Strzelisz w następnym meczu albo przez tydzień czyścisz buty całej szatni.','Przyjmij zakład',{Z:5,M:3},'Wyczyśćcie je razem już dziś',{D:5,Z:5,E:-2}]],
+ zaklad:{title:'Wyzwanie o szczotkę',room:1,who:'zartownis',again:c=>c.season,when:c=>settled(c,9)&&c.season>=2&&c.role!=='Obrońca',lines:[
+  ['zaklad-buty','{zartownis} kładzie przed tobą szczotkę. Strzelisz w następnym meczu albo przez tydzień czyścisz buty całej szatni.','Przyjmij wyzwanie',{Z:5,M:3},'Wyczyśćcie je razem już dziś',{D:5,Z:5,E:-2}]],
   acts:{'0.0':['bet','Gol w następnym meczu: drużyna +5. Bez gola: energia −3']}},
  nastepca:{title:'Najmłodszy',room:1,who:'mlody',again:c=>c.world.me,when:c=>settled(c,7)&&c.age>=20,lines:[
   ['mlody','{mlody} trzeci raz wiąże te same buty. Za godzinę debiutuje.','Opowiedz mu, jak bałeś się przed swoim',{Y:11},'Obiecaj mu pierwsze podanie',{Y:7,D:5},[1,26,1],[1,26,1]],

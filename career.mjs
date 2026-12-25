@@ -15,6 +15,7 @@ import {brief43,roundDare43,closeDare43} from './dare43.mjs'
 import {roundRoom38} from './room38.mjs'
 import {mods49,round49} from './events49.mjs'
 import {feats49} from './medals49.mjs'
+import {round55,missed55,refuse55} from './record55.mjs'
 import {round52,missed52} from './gala52.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
@@ -99,6 +100,7 @@ export function skip(c){
   c.energy=Math.min(100,c.energy+recovery(c))
   c.world.last=f.t.name+' · bez występu'
   c.missed=(c.missed||0)+1
+  missed55(c)
   if(dropped){
     const more=patience54(worked)
     c.ties[0]=Math.min(100,c.ties[0]+more)
@@ -378,8 +380,8 @@ export function settle(c,r){
       c.pressRival=leader.name
       const gain=a>b?5:-2
       c.ties[2]=Math.max(0,Math.min(100,c.ties[2]+gain))
-      c.log.push('Pojedynek z liderem · kibice '+gain)
-      note('Pojedynek z liderem')
+      c.log.push('Pojedynek z liderem strzelców · kibice '+(gain>0?'+':'−')+Math.abs(gain))
+      note('Pojedynek z liderem strzelców')
     }
     if(!game.national&&a<b){
       const shield=[100,250,500].filter(n=>c.world.tenure>=n).length
@@ -436,8 +438,8 @@ export function settle(c,r){
     if(c.age>30)well.senior=(well.senior||0)+1
     const reward=check22(c,r)
     if(reward){c.cash+=reward;benefits.push(['Dotrzymana obietnica',reward])}
-    let tens=0
-    if(!game.national)for(const [text,n] of tens48(c,r)){c.cash=Math.round((c.cash+n)*100)/100;tens+=n;benefits.push([text,n])}
+    let tens=0,tensN=0
+    if(!game.national)for(const [text,n] of tens48(c,r)){tensN++;c.cash=Math.round((c.cash+n)*100)/100;tens+=n;benefits.push([text,n])}
     const balance=c.cash
     note('Powrót po urazie i obietnice')
     level54(c,before,note,{national:game.national,shield})
@@ -447,12 +449,14 @@ export function settle(c,r){
     r.captain52=!!captainBonus
     round52(c,r,{name:team(game.opponent),national:game.national})
     const tier=tools40.tier(c.world),land=tools40.country(c.world.me)
+    const late55=game.t.round>=game.t.phase?game.t.pairs?.length||0:0,knock=game.t.kind==='world'&&late55>1
     // The bars of the country go home before anything reads the club's again.
     const bars=c.ties.slice()
     if(land54)leave54(c,land54)
     complete(c,r);note('Nagrody i tytuły',!!land54)
     // After the awards are given, so that the player of the match counts too.
     feats49(c,r,game,stake,before,c.world.stars>stars,{land,tier,captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
+    round55(c,r,game,{stake,before,star:c.world.stars>stars,captain:!!captainBonus,pairs:game.t.kind==='national'?late55:0,knock,tens:tensN})
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
       if(plus>0)r.rival48={name:chased.name,plus,g:chased.g+plus}
@@ -513,7 +517,7 @@ export function resume(c){
   delete c.scenes52
   if(c.world){
     if(c.age>=40&&c.world.end)return
-    if(c.story==null&&advance(c))c.stage='hub'
+    if(c.story==null){refuse55(c);if(advance(c))c.stage='hub'}
     return
   }
   delete c.story

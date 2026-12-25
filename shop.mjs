@@ -86,7 +86,7 @@ const work48={agent:q=>'+'+(q+1)*10+'% wypłaty z pensji, goli i umów, min. '+c
 const staff=[
   ['agent','Agent'],
   ['coach','Trener osobisty'],
-  ['physio','Fizjoterapeuta'],
+  ['physio','Fizjoterapeutka'],
   ['psy','Psycholog']
 ]
 const sponsors=[

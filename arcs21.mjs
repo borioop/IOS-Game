@@ -100,7 +100,7 @@ Weteran przesyła zdjęcie szatni po waszym pojednaniu. Z tyłu każdy zostawił
 `Obcy język|Tłumacz
 Pierwsza odprawa za granicą. Rozumiesz ruch magnesów, ale nie rozumiesz komendy do pressingu.|Umów prywatną lekcję|Poproś kolegę o słowniczek
 Na lekcji poznajesz dwa identycznie brzmiące słowa. Jedno oznacza wyjście, drugie odwrót.|Nagraj wymowę z trenerem|Zaznacz różnicę na tablicy
-W słowniczku są też żarty z autokaru. Pierwszy raz możesz odpowiedzieć bez tłumacza.|Opowiedz własny żart|Naucz zespół polskiego zwrotu
+W słowniczku są też żarty z autokaru. Pierwszy raz możesz odpowiedzieć bez tłumacza.|Opowiedz własny żart|Naucz zespół zwrotu ze swojego kraju
 Radio proponuje pierwszy wywiad w nowym języku. Masz pięć minut na przygotowanie.|Spróbuj bez kartki|Poproś o próbę z tłumaczem
 Na trybunach pojawia się transparent z twoim ulubionym powiedzeniem. Jest w nim błąd.|Nagraj zabawną poprawkę|Odpowiedz transparentem
 Nowy zawodnik siedzi na pierwszej odprawie tak samo zagubiony jak ty kiedyś.|Przekaż mu swoje notatki|Usiądź obok i tłumacz
