@@ -59,8 +59,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await go('contract');if(await p.locator('[data-id=role48x3]').count()){await p.locator('[data-id=role48x3]').scrollIntoViewIfNeeded();await shot('pozycja');await p.locator('[data-id=role48x3]').tap();await p.locator('dialog .primary, .sheet .primary').last().tap();assert.equal((await state()).role,'Obrońca')}
   // The last match is played for real, on the match page.
   await go('retire');await p.locator('[data-id=bye48]').scrollIntoViewIfNeeded();await shot('pozegnanie');await p.locator('[data-id=bye48]').tap()
-  const frame=await (await p.waitForSelector('iframe')).contentFrame();await frame.waitForSelector('#feed li',{timeout:20000});await p.waitForTimeout(400);await shot('mecz')
-  assert.match(await frame.locator('body').innerText(),/Drużyna Przyjaciół|Friends United/)
+  const frame=await (await p.waitForSelector('iframe')).contentFrame();await frame.waitForFunction(()=>/Drużyna Przyjaciół|Friends United/i.test(document.body.innerText),null,{timeout:20000});await frame.waitForSelector('#feed li',{timeout:20000});await p.waitForTimeout(400);await shot('mecz')
   // The first action is drawn with the new look, without a single page error.
   await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(700);if(await frame.locator('#feed').isVisible())await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(500);assert.deepEqual(errors,[]);await shot('akcja')
   const seed=(await state()).byeSeed48;assert.ok(seed!=null)
