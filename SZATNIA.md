@@ -123,7 +123,7 @@ Nazwy klubów i rozgrywek są w `season26.mjs`, a kolejność na liście to sta�
 
 - `ads46.mjs` to jedyne miejsce, które zna reklamy. `offer46(c)` mówi, ile można podwoić, `double46(c, ziarno)` płaci dokładnie raz. Nowe źródło dochodu z meczu dopisuj do `c.rewardBase` tylko wtedy, gdy ma się podwajać.
 - Strona rozmawia z aplikacją przez `webkit.messageHandlers.reward` i dostaje jedno słowo: `earned`, `closed` albo `none`. Bez tego mostu ofert nie widać.
-- `ios/Rewards.swift` kompiluje się także bez pakietu Google Mobile Ads, wtedy nie wystawia mostu. Numery reklam są testowe: `ADMOB_APP` i `ADMOB_REWARD` w projekcie.
+- `ios/Rewards.swift` kompiluje się także bez pakietu Google Mobile Ads, wtedy nie wystawia mostu. Numery reklam `ADMOB_APP` i `ADMOB_REWARD` są w projekcie, a wiersz „Reklamy:” w `ios/TESTFLIGHT` wybiera próbne albo prawdziwe.
 - Kariera z reklamami: `career35({...players35.good, watch:true}, 10)`.
 
 ## Wersja 47 · Mecz według specyfikacji
@@ -197,7 +197,7 @@ w paczce przed `poster361.mjs`. Opis zmian: `AUDYT-v56.md`.
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).
-2. Założyć konta Apple Developer i AdMob, podmienić próbne identyfikatory reklam, uzupełnić kontakt i adresy (`ios/APP_STORE.md`).
+2. Uzupełnić kontakt i adresy, opublikować komunikat o zgodzie w AdMob i `app-ads.txt`, a potem zmienić „Reklamy: próbne” na „prawdziwe” (`ios/APP_STORE.md`).
 3. Sprawdzić u prawnika barwy, miasta i nazwy turniejów, a angielskie teksty u osoby, dla której to język ojczysty.
 4. Przeprowadzić testy w TestFlight, poprawić błędy i wysłać do recenzji.
 
@@ -218,3 +218,6 @@ Wypłata po meczu to obowiązkowy wybór (`pay62` i `wages62` w `hub.mjs`), drug
 
 ## v63
 Profil składa się z sześciu działów (`profile63` i `chapters33` w `hub.mjs`), a klub z dzieciństwa to pierwszy podpisany klub (`home35` ustawia `startWorld`). Zakupy: reguły w `shop63.mjs`, telefon w `ios/Store.swift`, szkice produktów w `ios/products.mjs`. Ostatni sezon, pożegnania z klubami, podsumowanie kariery i terminarz są w `last63.mjs`. Ankietę wieku wpisuje `ios/rating.mjs`. Opis: `AUDYT-v63.md`.
+
+## v64
+Szatnia pokazuje wszystkie czekające sprawy w siatce (`todoStrip51`, `wait62`, `free64`), bez formy i morale. „Zbuduj zaufanie” to `trust64` w `hub.mjs`: dwie karty tej samej budowy, a wybór osoby jest na stronie minigry. Styl życia ma działy (`life64`), do których przeszły firmy i sklep. `shopPage63` rysuje sklep także wtedy, gdy App Store milczy; `ask64` pyta go ponownie. Testy: `release64.test.mjs`, `release64-smoke.cjs`.

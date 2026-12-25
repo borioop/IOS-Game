@@ -1,4 +1,5 @@
-// v35 cards on the club page: companies and the club from the player's childhood.
+// v35 cards: the club from the player's childhood on the club page and, since v64,
+// the companies in the lifestyle.
 import {panorama} from './panorama.mjs'
 import {account,standings,team} from './world.mjs'
 import {leagues} from './season26.mjs'
@@ -33,6 +34,8 @@ function homeLock(c){
   if(h.season===c.season)return 'Następny projekt w przyszłym sezonie'
   return ''
 }
+// One project a season: can it be paid for today?
+export const work64=c=>!!(free(c)&&c.home35&&!homeLock(c)&&c.cash>=work35(c.home35.level)[1])
 export function legacyAction35(c,id){
   if(!free(c))return false
   const [,what,key,plan]=id.split('-')

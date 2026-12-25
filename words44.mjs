@@ -1334,7 +1334,6 @@ Zbuduj zaufanie|Build trust
 Życie prywatne|Private life
 Rodzina, przyjaciel, dom i nauka|Family, friend, home and studies
 Finanse|Finances
-Wpływy, oszczędności, firmy i twój pierwszy klub|Income, savings, businesses and your first club
 Twoje firmy|Your businesses
 Twój klub|Your club
 Działy klubu|Club sections
@@ -2124,7 +2123,6 @@ Poniżej 40 tyle samo zabiera.|Below 40 it takes the same away.
 Do kolejnej gwiazdki brakuje|To reach the next star you need
 Dokończ trening|Finish the session
 odbierz wynik|take the result
-Konto i dodatki|Account and extras
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|You can play the whole career without paying. These are only shortcuts.
 Kupione na zawsze|Bought for good
 Jeden zakup, na zawsze|One purchase, for good
@@ -3917,7 +3915,6 @@ po strzale podkręcisz piłkę palcem|bend the ball with your finger after the s
 Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.|Your position decides what you do on the pitch. A striker mostly shoots, a winger crosses and dribbles, a midfielder passes, and a defender wins the ball and heads it.
 Skąd te zmiany?|Why the changes?
 Po dogrywce|After extra time
-Paski rosną tylko od udanych zagrań w meczach. Każdy poziom dodaje 1 punkt w tym rodzaju akcji.|These bars grow only from good play in matches. Each level adds 1 point in that kind of action.
 Klasyczna|Classic
 Wygolone boki|Shaved sides
 Loki|Curls
@@ -5165,7 +5162,6 @@ Klasyfikacja strzelców i asystentów|Goals and assists tables
 Pamięć i refleks|Memory and reflexes
 pół minuty|half a minute
 Ostatni wynik|Last result
-Zapamiętaj kolejność podań i ją powtórz. Raz na mecz|Remember the order of the passes and repeat it. Once a match
 energii. Wybierz, dla kogo grasz.|energy. Choose who you play for.
 Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.|The ball got away in the first round. The coach pretends he was looking at his phone.
 Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.|One round done. Your teammates ask for a rematch without witnesses.
@@ -5866,4 +5862,39 @@ Rekord transferowy świata|World transfer record
 Rywal po losowaniu|Opponent after the draw
 Twój terminarz|Your fixtures
 Pozostałe wyróżnienia|Other honours
+Wpływy, oszczędności i twój pierwszy klub|Income, savings and your first club
+Udane zagrania w meczach napełniają pasek, a gol liczy się podwójnie. Pełny pasek to następny poziom i 1 punkt więcej w takich akcjach. Poziomów jest 5.|Good play in matches fills the bar, and a goal counts twice. A full bar means the next level and 1 more point in that kind of action. There are 5 levels.
+Najwyższy poziom|Highest level
+Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|You have two chances before every match. Use both, one or neither.
+Bez gry, od razu|No game, at once
+Minigra, pół minuty|Mini-game, half a minute
+Minigra|Mini-game
+Jedno kliknięcie i nagroda jest twoja.|One tap and the reward is yours.
+To spotkanie już za tobą.|This meeting is behind you.
+Zapamiętaj kolejność podań i powtórz ją. Sam wybierasz, z kim budujesz zaufanie.|Remember the order of the passes and repeat it. You choose whose trust you build.
+Z kim budujesz zaufanie?|Whose trust do you build?
+Pięciu kolegów poda piłkę. Zapamiętaj kolejność i powtórz ją. Każda udana seria jest dłuższa i daje więcej.|Five teammates pass the ball. Remember the order and repeat it. Every series is longer and gives more.
+okazje|chances
+okazja|chance
+Drugi raz|Second one
+Dawny klub|First club
+Działy stylu życia|Lifestyle chapters
+Na mecz|For the match
+Napoje i buty na najbliższe spotkania|Drinks and boots for the next matches
+Sztab i sponsorzy|Staff and sponsors
+Ludzie, którzy pracują na twoją karierę|People who work for your career
+Rzeczy, auta i domy, które zostają z tobą|Things, cars and homes that stay with you
+Zarabiają co sezon, także po końcu kariery|They earn every season, even after your career
+Fryzura, zarost, tatuaże i koszulki|Hair, beard, tattoos and shirts
+One Touch Pro i pieniądze do gry|One Touch Pro and money for the game
+Wkrótce|Coming soon
+najkorzystniej|best value
+Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.|Purchases are not available right now. They will turn on by themselves when the App Store answers.
+Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.|Money packs will appear here once you start a career at a club.
+Firmy|Businesses
+Sklep|Shop
+Zagraj|Play
+Idę|Let’s go
+następne po meczu|next one after the match
+Zaufanie|Trust
 `

@@ -8,11 +8,12 @@ import {meal50,catalog} from './shop.mjs'
 import {cost50,shut50} from './bond50.mjs'
 import {used37} from './kin37.mjs'
 import {talks51} from './contracts.mjs'
+import {work64} from './legacy35.mjs'
 const turn=c=>c.played+(c.missed||0)
 // open: can be done now, tired: not enough energy, done: used up until the match.
 // A thing that makes no sense today (an injury, a full bar) is not on the list.
 // The meeting and the ring of passes both build trust, so they are one entry:
-// `cost` is from the cheapest to the dearest of what is left, `go` the place.
+// `cost` holds the price of each one that is left, `go` is the place.
 export function todo51(c){
  if(!c.world||c.stage!=='hub'||c.event||c.seed!=null)return []
  const state=(cost,done)=>done?'done':cost&&c.energy<cost?'tired':'open'
@@ -54,5 +55,6 @@ export function wait62(c){
  const bill=free('buyArrears'),fresh=free('buyMaintain')
  if(bill)add('bill','Rachunek','Zapłać','shop',bill.id)
  if(fresh)add('renew','Sprzęt','Odnów','shop',fresh.id)
+ if(work64(c))add('home','Dawny klub','Wesprzyj','club','w35-work')
  return list
 }

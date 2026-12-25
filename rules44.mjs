@@ -30,4 +30,8 @@ export const rules44=[
  [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
  [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
  [/^(\d+) pensji$/,'$1 match wages'],
+ [/^Poziom (\d)$/,'Level $1'],
+ [/^(\d+) \/ (\d+) do poziomu (\d)$/,'$1 / $2 to level $3'],
+ [/^Zaufanie \+(\d+) do \+(\d+)$/,'Trust +$1 to +$2'],
+ [/^Do zdobycia \+(\d+) do \+(\d+)$/,'You can win +$1 to +$2'],
 ]

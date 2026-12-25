@@ -8,9 +8,9 @@ const cents=n=>Math.round(n*100)/100
 const home='pl.borioop.Szatnia.'
 export const proId63=home+'pro'
 export const packs63=[
- {id:home+'pensje10',wages:10,name:'10 pensji',pic:'portfel'},
- {id:home+'pensje40',wages:40,name:'40 pensji',pic:'torba-pieniedzy'},
- {id:home+'pensje120',wages:120,name:'120 pensji',pic:'skarbiec'}
+ {id:home+'pensje10',wages:10,name:'10 pensji',pic:'portfel',plan:'4,99 zł'},
+ {id:home+'pensje40',wages:40,name:'40 pensji',pic:'torba-pieniedzy',plan:'14,99 zł'},
+ {id:home+'pensje120',wages:120,name:'120 pensji',pic:'skarbiec',plan:'29,99 zł',best:true}
 ]
 export const worth63=(c,pack)=>cents(Math.max(1,c.salary)*pack.wages)
 // The number of the transaction is kept in the same career as the money.
@@ -74,14 +74,20 @@ export function shop63({ask,store,career,taken,saved,told}){
  return s
 }
 // The price comes from the App Store in the money of the player, so the page must not
-// convert it like the money of the game.
-export function shopPage63(c,s,{art,esc}){
- const price=s.price(proId63),row=text=>'<li>'+text+'</li>'
+// convert it like the money of the game. v64: the whole shop is always there. Until the
+// App Store answers, the buttons wait and `plan` (the price set for Poland) shows only
+// to a player who reads Polish. `back` adds the way out of the page of its own.
+export function shopPage63(c,s,{art,esc,polish,back}){
+ const row=text=>'<li>'+text+'</li>',wait='Wkrótce'
+ const tag=(id,plan)=>s.price(id)?'<b translate="no">'+esc(s.price(id))+'</b>':'<b class="wait64" translate="no">'+(polish?plan:'')+'</b>'
+ const buy=(k,id,plan)=>'data-id="buy63x'+k+'" '+(s.price(id)?'':'disabled')
+ const ready=s.goods.length>0
  const pro='<article class="pro63 '+art('dwie-wyplaty')+(s.pro?' on':'')+'"><small>'+(s.pro?'Kupione na zawsze':'Jeden zakup, na zawsze')+'</small><h3>One Touch Pro</h3><ul>'+
   row('Podwójna wypłata po każdym meczu')+row('Drugi trening przed każdym meczem')+row('Izotonik każdego dnia')+'</ul><p>Wszystko bez reklam.</p>'+
-  (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" data-id="buy63x0"><span>Kup</span><b translate="no">'+esc(price)+'</b></button>')+'</article>'
- const packs=c?.world?packs63.filter(p=>s.price(p.id)).map(p=>'<button type="button" class="pack63 '+art(p.pic)+'" data-id="buy63x'+(1+packs63.indexOf(p))+'"><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+'</span><b translate="no">'+esc(s.price(p.id))+'</b></button>').join(''):''
- return '<div class="shop63"><h2>Konto i dodatki</h2><p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+(s.pro||price?pro:'')+
-  (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'')+
-  '<button type="button" class="quiet63" data-id="restore63">Przywróć zakupy</button><button type="button" class="quiet63" data-id="home">Wróć</button></div>'
+  (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'29,99 zł')+'</button>')+'</article>'
+ const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?' · <em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
+ return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
+  (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+
+  (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'<p class="note63">Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.</p>')+
+  '<button type="button" class="quiet63" data-id="restore63">Przywróć zakupy</button>'+(back?'<button type="button" class="quiet63" data-id="home">Wróć</button>':'')+'</div>'
 }

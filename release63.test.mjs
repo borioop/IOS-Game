@@ -82,11 +82,11 @@ test('v63: Pro works offline, survives a restart and goes away after a refund',a
  apple.off=true;const next=make();await next.start();assert.equal(next.pro,true)
  apple.off=false;apple.pro=false;await next.look();assert.equal(next.pro,false);assert.equal(disk.has('ot.pro63'),false)
 })
-test('v63: the page shows only what is on sale, and prices of the App Store untouched',()=>{
+test('v63: the page sells only what is on sale, and prices of the App Store untouched',()=>{
  const c=signed(0,71,0),tools={art:n=>'a-'+n,esc:x=>x},shop=goods=>({pro:false,goods,price:id=>goods.find(g=>g.id===id)?.price||''})
  const full=shopPage63(c,shop([proId63,...packs63.map(p=>p.id)].map(id=>({id,price:'29,99 zł'}))),tools)
  assert.equal((full.match(/<b translate="no">29,99 zł<\/b>/g)||[]).length,4);assert.equal((full.match(/data-id="buy63x/g)||[]).length,4)
- const part=shopPage63(c,shop([{id:proId63,price:'1'}]),tools);assert.doesNotMatch(part,/Pieniądze do gry/)
+ const part=shopPage63(c,shop([{id:proId63,price:'1'}]),tools);assert.equal((part.match(/<button[^>]*data-id="buy63x\d" disabled/g)||[]).length,3)
  assert.match(full,/bez płacenia/);assert.match(full,/restore63/)
 })
 test('v63: the phone and the game speak of the same products and orders',()=>{

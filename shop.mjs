@@ -344,8 +344,9 @@ export function giftDrink46(c,why='Za reklamę'){
   c.shop.stock=(c.shop.stock||0)+1
   c.log.unshift('Izotonik do torby · '+why)
 }
-export function shopPanel(c,gift=''){
-  return '<h2>Szatnia • '+cashLabel(c.cash)+'</h2>'+catalog(c).map(({title,help,rows},i)=>
+// `only`: the shelves of one chapter of the page.
+export function shopPanel(c,gift='',only){
+  return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows})=>
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+(title==='Napoje'?gift:'')+
