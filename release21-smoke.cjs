@@ -40,7 +40,7 @@ const assert=require('node:assert/strict')
  await load(saved)
  await click('profile')
  await p.locator('.people21 summary').first().click()
- await p.locator('.people21 summary').last().click()
+ await p.locator('.people21').first().locator('summary').last().click()
  await snap('people','.people21')
  c.reportStep='decision';c.story=3020;c.cash=0
  c.arcs21[2]={name:'Oskar',path:[],trust:40,next:3020}

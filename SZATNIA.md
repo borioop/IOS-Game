@@ -67,7 +67,7 @@ W pliku season26.mjs zapisano dane dostarczone dla 2026/27. Kolejność drużyn 
 
 Terminarze są generowane. Każdy klub ligowy gra u siebie i na wyjeździe z każdym rywalem. W Europie 36 zespołów rozgrywa po 8 lub 6 spotkań, potem baraże i dwumecze do finału. W kolejnych sezonach o miejscach decydują tabele oraz współczynniki. Zespoły spoza sześciu krajów wracają w swoich europejskich rozgrywkach. Poza nimi w grze występują 54 reprezentacje z załącznika. Eliminacje i 32-zespołowy turniej światowy korzystają obecnie tylko z tej puli.
 
-Awanse, baraże, przydział miejsc europejskich, dwa puchary krajowe na kraj, kalendarz kadry i ekonomia wykorzystują wspólne reguły gry. Nie odwzorowują każdego regulaminu federacji. Remis po dwumeczu lub w meczu pucharowym rozstrzyga symulacja karnych. Nie ma jeszcze pełnego systemu negocjacji kartami ani osobnego edytora lig.
+Awanse, baraże, przydział miejsc europejskich, puchar krajowy (w Anglii dodatkowo puchar ligi), kalendarz kadry i ekonomia wykorzystują wspólne reguły gry. Nie odwzorowują każdego regulaminu federacji. Remis po dwumeczu lub w meczu pucharowym rozstrzyga symulacja karnych. Nie ma jeszcze pełnego systemu negocjacji kartami ani osobnego edytora lig.
 
 ## Wersja 37 · życie prywatne
 
@@ -215,3 +215,6 @@ Zapis w aplikacji idzie przez uchwyt `save` i nie zatrzymuje strony, bo `prompt(
 
 ## v62
 Wypłata po meczu to obowiązkowy wybór (`pay62` i `wages62` w `hub.mjs`), drugi trening otwiera `open62` w `ads46.mjs`, a czekające sprawy zbiera `wait62` w `todo51.mjs`. Nagłówek jest przyklejony, jego wysokość to `--head`. Przypomnienia liczą porę w `hour62`. Opis: `AUDYT-v62.md`.
+
+## v63
+Profil składa się z sześciu działów (`profile63` i `chapters33` w `hub.mjs`), a klub z dzieciństwa to pierwszy podpisany klub (`home35` ustawia `startWorld`). Zakupy: reguły w `shop63.mjs`, telefon w `ios/Store.swift`, szkice produktów w `ios/products.mjs`. Ostatni sezon, pożegnania z klubami, podsumowanie kariery i terminarz są w `last63.mjs`. Ankietę wieku wpisuje `ios/rating.mjs`. Opis: `AUDYT-v63.md`.

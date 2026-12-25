@@ -2608,7 +2608,7 @@ Rekordy sezonowe|Season records
 Kluby|Clubs
 Bilans kariery|Career record
 Pensje i premie|Wages and bonuses
-Za podpis|Signing bonuses
+Za podpis|Signing bonus
 Debiut|Debut
 Talent|Talent
 Nieśmiertelny|Immortal

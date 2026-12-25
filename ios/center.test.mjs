@@ -80,3 +80,39 @@ test('TestFlight: a friend goes to the outside group, asked for once',async()=>{
   assert.deepEqual(await friend(ask,'A','F@example.com'),{group:'była',tester:'był',texts:0})
   assert.equal(db.testers[0].home,'E');assert.equal(db.groups[1].attributes.isInternalGroup,false);assert.ok(about.every(a=>a[1].length<4000))
 })
+test('App Store: four purchases as drafts, prices from the Polish list, a second run adds nothing twice',async()=>{
+ const {fill,products}=await import('./products.mjs'),{packs63,proId63}=await import('../shop63.mjs')
+ assert.deepEqual(products.map(p=>p.id),[proId63,...packs63.map(p=>p.id)])
+ for(const p of products)for(const [name,text] of [p.pl,p.en])assert.ok(name.length<=30&&text.length<=45,name+' '+text.length)
+ const made=[],log=[]
+ const ask=async(path,method='GET',body)=>{
+  log.push(method+' '+path.split('?')[0].replace(/\/\d+/g,'/N'))
+  if(path.startsWith('v1/apps/7/inApp'))return {data:made}
+  if(path.startsWith('v1/territories'))return {data:[{id:'POL'},{id:'GBR'}]}
+  if(method==='POST'&&path==='v2/inAppPurchases'){const x={id:String(made.length+1),attributes:{...body.data.attributes,state:'MISSING_METADATA'},texts:[]};made.push(x);return {data:x}}
+  const of=made[Number(path.match(/inAppPurchases\/(\d+)/)?.[1])-1]
+  if(path.includes('/inAppPurchaseLocalizations?'))return {data:of.texts}
+  if(path.includes('/pricePoints'))return {data:[['a','4.99'],['b','14.99'],['c','29.99']].map(([id,customerPrice])=>({id,attributes:{customerPrice}}))}
+  if(path.endsWith('/appStoreReviewScreenshot'))return {data:of.shot||null}
+  if(path==='v1/inAppPurchaseLocalizations'){made[Number(body.data.relationships.inAppPurchaseV2.data.id)-1].texts.push({id:'t'+log.length,attributes:body.data.attributes});return {data:{id:'t'}}}
+  if(path==='v1/inAppPurchaseAppStoreReviewScreenshots'){made[Number(body.data.relationships.inAppPurchaseV2.data.id)-1].shot={id:'s'};return {data:{id:'s',attributes:{uploadOperations:[{url:'https://x.test/a',method:'PUT',offset:0,length:10,requestHeaders:[]}]}}}}
+  return {data:of||{id:'1',attributes:{}}}
+ }
+ let sent=0;const send=async()=>{sent++;return {ok:true}}
+ await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===2))
+ await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===2))
+ assert.ok(!log.some(l=>/ubmission|DELETE/.test(l)))
+})
+test('App Store: the age answers match the game, and the game itself is free',async()=>{
+ const {fill,free,answers}=await import('./rating.mjs'),sent=[]
+ const ask=async(path,method='GET',body)=>{
+  if(method!=='GET')sent.push([method,path,body])
+  if(path.endsWith('/appInfos'))return {data:[{id:'1',attributes:{state:'PREPARE_FOR_SUBMISSION'}}]}
+  if(path.includes('/appPricePoints'))return {data:[{id:'x',attributes:{customerPrice:'4.99'}},{id:'z',attributes:{customerPrice:'0.0'}}]}
+  return {data:{id:'d',attributes:{}}}
+ }
+ await fill(ask,'7');assert.equal(await free(ask,'7'),0)
+ assert.equal(answers.advertising,true);assert.equal(answers.lootBox,false);assert.equal(answers.gambling,false)
+ assert.deepEqual(sent.map(x=>x[0]+' '+x[1]),['PATCH v1/ageRatingDeclarations/d','POST v1/appPriceSchedules'])
+ assert.equal(sent[1][2].included[0].relationships.appPricePoint.data.id,'z')
+})

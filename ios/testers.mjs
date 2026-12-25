@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Nowe w tej wersji: wypłata po meczu to teraz wybór na dole ekranu, nagłówek zostaje na górze, a „Przed meczem” pokazuje wszystko, co na ciebie czeka. Sprawdź też drugi trening za reklamę i zadanie dnia. Napisz, co jest niejasne i czy mecze są za łatwe, czy za trudne.'],
- ['en-GB','New in this version: your pay after a match is a choice at the bottom of the screen, the header stays at the top and “Before the match” shows everything that waits for you. Try the second training for an advert and the task of the day too. Tell us what is unclear and if the matches are too easy or too hard.']]
+ ['pl','Nowe w tej wersji: profil ma sześć działów z paskiem na górze, klubem z dzieciństwa jest pierwszy klub, z którym podpiszesz kontrakt, a pod koniec kariery możesz ogłosić ostatni sezon. W rozgrywkach jest twój terminarz. Zagraj choć pół sezonu i napisz, czy w profilu łatwo coś znaleźć, co jest niejasne i czy mecze są za łatwe, czy za trudne.'],
+ ['en-GB','New in this version: the profile has six chapters with a bar at the top, your childhood club is the first club you sign for, and late in a career you can announce your last season. Competitions show your own fixtures. Play at least half a season and tell us whether things are easy to find in the profile, what is unclear and whether matches are too easy or too hard.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

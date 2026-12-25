@@ -1,0 +1,57 @@
+// Creates the four purchases of the game in App Store Connect as drafts:
+// node ios/products.mjs <directory with key.json>
+// Nothing is sent for review and nobody can pay before the owner signs the agreement for paid
+// apps. It can be run again: what is there stays, texts are set anew.
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+import {join,dirname} from 'node:path'
+import {pathToFileURL,fileURLToPath} from 'node:url'
+import {client} from './send.mjs'
+import {bundle,pem} from './testflight.mjs'
+const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
+const cash=['Pieniądze do gry na buty, sztab i styl życia','Game money for boots, staff and lifestyle']
+export const products=[
+  {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'29.99',pl:['One Touch Pro','Podwójna wypłata, drugi trening, bez reklam'],en:['One Touch Pro','Double pay, a second training, no adverts']},
+  {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',pl:['10 pensji',cash[0]],en:['10 match wages',cash[1]]},
+  {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',pl:['40 pensji',cash[0]],en:['40 match wages',cash[1]]},
+  {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',pl:['120 pensji',cash[0]],en:['120 match wages',cash[1]]}
+]
+const note='Tap the amount of money at the top of the screen to open the account page with all purchases. No sign-in is needed. Money is used only inside the career and cannot be exchanged for anything real.'
+export async function fill(ask,app,send=fetch,say=()=>{}){
+  const there=(await ask('v1/apps/'+app+'/inAppPurchasesV2?limit=50')).data,out=[]
+  const lands=(await ask('v1/territories?limit=200')).data.map(t=>({type:'territories',id:t.id}))
+  const picture=readFileSync(join(root,'appstore/konto.png'))
+  for(const p of products){
+    const it=there.find(x=>x.attributes.productId===p.id)||(await ask('v2/inAppPurchases','POST',{data:{type:'inAppPurchases',attributes:{name:p.en[0],productId:p.id,inAppPurchaseType:p.type,reviewNote:note,familySharable:false},relationships:{app:link('apps',app)}}})).data
+    const of=link('inAppPurchases',it.id),old=(await ask('v2/inAppPurchases/'+it.id+'/inAppPurchaseLocalizations?limit=50')).data
+    for(const [locale,[name,description]] of [['pl',p.pl],['en-GB',p.en]]){
+      const x=old.find(o=>o.attributes.locale===locale)
+      if(x)await ask('v1/inAppPurchaseLocalizations/'+x.id,'PATCH',{data:{type:'inAppPurchaseLocalizations',id:x.id,attributes:{name,description}}})
+      else await ask('v1/inAppPurchaseLocalizations','POST',{data:{type:'inAppPurchaseLocalizations',attributes:{locale,name,description},relationships:{inAppPurchaseV2:of}}})
+    }
+    const point=(await ask('v2/inAppPurchases/'+it.id+'/pricePoints?filter[territory]=POL&limit=8000')).data.find(x=>Number(x.attributes.customerPrice)===Number(p.price))
+    if(!point)throw Error('Apple nie ma ceny '+p.price+' zł')
+    await ask('v1/inAppPurchasePriceSchedules','POST',{data:{type:'inAppPurchasePriceSchedules',relationships:{inAppPurchase:of,baseTerritory:link('territories','POL'),manualPrices:{data:[{type:'inAppPurchasePrices',id:'${price}'}]}}},
+      included:[{type:'inAppPurchasePrices',id:'${price}',attributes:{startDate:null},relationships:{inAppPurchaseV2:of,inAppPurchasePricePoint:link('inAppPurchasePricePoints',point.id)}}]})
+    await ask('v1/inAppPurchaseAvailabilities','POST',{data:{type:'inAppPurchaseAvailabilities',attributes:{availableInNewTerritories:true},relationships:{inAppPurchase:of,availableTerritories:{data:lands}}}})
+    // One picture for the reviewer. It is not shown in the App Store.
+    const seen=await ask('v2/inAppPurchases/'+it.id+'/appStoreReviewScreenshot').catch(()=>null)
+    if(!seen?.data){
+      const {data}=await ask('v1/inAppPurchaseAppStoreReviewScreenshots','POST',{data:{type:'inAppPurchaseAppStoreReviewScreenshots',attributes:{fileName:'konto.png',fileSize:picture.length},relationships:{inAppPurchaseV2:of}}})
+      for(const o of data.attributes.uploadOperations){
+        const r=await send(o.url,{method:o.method,headers:Object.fromEntries((o.requestHeaders||[]).map(h=>[h.name,h.value])),body:picture.subarray(o.offset,o.offset+o.length)})
+        if(!r.ok)throw Error('Zdjęcie: '+r.status+' '+new URL(o.url).host)
+      }
+      await ask('v1/inAppPurchaseAppStoreReviewScreenshots/'+data.id,'PATCH',{data:{type:'inAppPurchaseAppStoreReviewScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:createHash('md5').update(picture).digest('hex')}}})
+    }
+    const now=(await ask('v2/inAppPurchases/'+it.id)).data.attributes.state
+    say(p.id+' · '+p.price+' zł · '+now);out.push([p.id,now])
+  }
+  return out
+}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
+  const k=JSON.parse(readFileSync(join(process.argv[2],'key.json'),'utf8')),ask=client({ASC_KEY_ID:k.id,ASC_ISSUER_ID:k.issuer,ASC_KEY:pem(readFileSync(k.file,'utf8'))})
+  const app=(await ask('v1/apps?limit=200&filter[bundleId]='+bundle)).data.find(x=>x.attributes.bundleId===bundle)
+  if(!app)throw Error('Nie ma jeszcze aplikacji w App Store Connect')
+  await fill(ask,app.id,fetch,x=>console.log(x))
+}

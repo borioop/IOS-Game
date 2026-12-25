@@ -10,7 +10,7 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 | Podtytuł (30) | Boisko, relacje, życie | Pitch, relationships, life |
 | Słowa kluczowe (100 bajtów) | piłka nożna,futbol,kariera,piłkarz,liga,transfer,trener,symulator,puchar,gol,offline | soccer,footballer,player,league,transfer,coach,simulator,cup,goal,striker,life,offline |
 
-Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikacji nie ma.
+Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji: One Touch Pro na zawsze i trzy paczki pieniędzy do gry (rozdział 5).
 
 **Tekst promocyjny (170)**
 
@@ -100,8 +100,9 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 | Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu. Wzięcie koperty kończy się karą albo szantażem |
 | Dostęp do internetu, czat, treści użytkowników | brak | Nie ma takich funkcji |
 | Reklamy | tak | Dobrowolne, w kategorii „dla wszystkich” |
+| Zakupy w aplikacji | nie są pytaniem o wiek | Nie ma losowych skrzynek; kupujący widzi dokładnie, co dostaje |
 
-Wiek wylicza Apple. Przy tych odpowiedziach może wyjść 13+.
+Odpowiedzi są już wpisane do szkicu (`node ios/rating.mjs <folder>`). Apple wyliczyło z nich **12+**. Właściciel może je zmienić przed wysłaniem: App Store Connect → Informacje o aplikacji → Klasyfikacja wiekowa.
 
 ## 4. Reklamy: zamiana identyfikatorów próbnych
 
@@ -114,7 +115,21 @@ W projekcie są identyfikatory testowe Google. Z nimi gra pokazuje reklamy prób
 5. Uzupełnij `SKAdNetworkItems` w `Info.plist` listą z dokumentacji Google. Dziś jest tam tylko identyfikator samego Google.
 6. Na stronie wydawcy umieść plik `app-ads.txt` z AdMob.
 
-## 5. TestFlight i wydanie
+## 5. Zakupy w aplikacji
+
+| Produkt | Rodzaj | Cena | Co daje |
+|---|---|---|---|
+| One Touch Pro | na zawsze | 29,99 zł | Podwójna wypłata po każdym meczu, drugi trening przed każdym meczem, izotonik każdego dnia. Bez reklam |
+| 10 pensji | zużywalny | 4,99 zł | Pieniądze do gry warte 10 pensji za mecz |
+| 40 pensji | zużywalny | 14,99 zł | 40 pensji |
+| 120 pensji | zużywalny | 29,99 zł | 120 pensji |
+
+- Szkice z cenami, opisami i zdjęciem dla recenzenta tworzy `node ios/products.mjs <folder>`. Stan u Apple: gotowe do wysłania.
+- Nikt nie zapłaci, dopóki właściciel nie podpisze umowy na płatne aplikacje i nie poda danych do przelewów i podatków. Do tego czasu sklep w grze jest niewidoczny, bo telefon nie dostaje listy produktów.
+- Pierwsze zakupy trzeba dołączyć do pierwszej wersji: strona wersji 1.0 → **Zakupy w aplikacji i subskrypcje** → zaznacz wszystkie cztery.
+- W notatce dla recenzenta: „Dotknij kwoty na górze ekranu, żeby otworzyć konto z zakupami”.
+
+## 6. TestFlight i wydanie
 
 1. Opłać Apple Developer Program i w Xcode → **Signing & Capabilities** wybierz swój zespół.
 2. W App Store Connect utwórz aplikację z identyfikatorem `pl.borioop.Szatnia` i uzupełnij status przedsiębiorcy w UE.
@@ -123,7 +138,7 @@ W projekcie są identyfikatory testowe Google. Z nimi gra pokazuje reklamy prób
 5. W TestFlight dodaj siebie, a potem grupę graczy. Przez co najmniej kilka dni sprawdzajcie zapis, baterię, wibracje, dźwięk i trudność.
 6. Popraw błędy, wyślij do recenzji i w notatce napisz: „Gra działa bez konta. Reklama z nagrodą pojawia się w raporcie po meczu, dopiero po dotknięciu przycisku”.
 
-## 6. Prawa i licencje
+## 7. Prawa i licencje
 
 - Krój Barlow Condensed: SIL OFL 1.1, treść licencji jest w `assets/OFL.txt` i w aplikacji.
 - Dźwięki i zdjęcia: ElevenLabs, konto właściciela. Zachowaj potwierdzenie płatnego planu z czasu ich tworzenia, bo od planu zależy prawo do użycia komercyjnego. **[sprawdź warunki planu]**
