@@ -203,3 +203,6 @@ w paczce przed `poster361.mjs`. Opis zmian: `AUDYT-v56.md`.
 
 ## v57–v58
 iCloud (`cloud57.mjs`), Game Center (`center57.mjs`), przypomnienia (`nudge57.mjs`), zadanie dnia i powrót po przerwie (`day58.mjs`). Opis: `AUDYT-v57.md`.
+
+## v59
+Tablet i rozłożony telefon: blok `@media(min-width:700px) and (min-height:560px)` na końcu stylów w `hub.template` i mniejszy w `index.html`. Logo to `assets/logo.webp` i `assets/logo-pion.webp`, pliki do sklepu są w `appstore/logo`. Opis: `AUDYT-v59.md`.

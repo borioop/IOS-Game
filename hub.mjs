@@ -1349,7 +1349,7 @@ function draw(){
     root.append(toast)
     delete c.badgeNotice
     save()
-    setTimeout(()=>toast.remove(),3100)
+    setTimeout(()=>toast.remove(),4200)
   }
   if(told57){
     const note=document.createElement('aside')

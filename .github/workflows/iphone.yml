@@ -17,7 +17,7 @@ jobs:
       matrix:
         mac: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       # A cold simulator needs minutes to start, so it starts while Xcode builds.
@@ -55,6 +55,19 @@ jobs:
             xcrun simctl terminate booted pl.borioop.Szatnia; sleep 2
           done
           ! grep 'GAME_CHECK failed' run*.txt
+      - name: Look at it on an iPad
+        run: |
+          xcrun simctl shutdown 'iPhone 17'
+          pad=$(xcrun simctl list devices available | grep 'iPad Pro 13' | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$pad"; xcrun simctl bootstatus "$pad" | tail -1
+          xcrun simctl install "$pad" build/Build/Products/Debug-iphonesimulator/Szatnia.app
+          export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check-ipad.js)"
+          xcrun simctl launch --console-pty "$pad" pl.borioop.Szatnia > runpad.txt 2>&1 &
+          for i in $(seq 180); do grep -q GAME_CHECK runpad.txt && break; sleep 1; done
+          xcrun simctl io "$pad" screenshot runpad.png
+          sips -Z 560 -s format jpeg -s formatOptions 45 runpad.png --out small.jpg > /dev/null
+          echo SCREEN; base64 -i small.jpg; echo SCREEN END
+          grep GAME_CHECK runpad.txt && ! grep 'GAME_CHECK failed' runpad.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

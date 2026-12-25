@@ -196,6 +196,13 @@ body.replaying #reset,body.replaying #menu{display:none}
 #pace{white-space:pre-line;font:19px/1.05 B,system-ui;text-transform:uppercase;padding:6px 14px}
 #pace::first-line{font:600 12px/1.3 system-ui;text-transform:none;color:#b9d2ee}
 @media(prefers-reduced-motion:reduce){#feed li,#feed .result28 b,#feed .tag:before{animation:none!important}}
+#feed:before{mask-image:linear-gradient(#000 62%,transparent)}
+/* 59: a tablet. The pitch fills the whole screen, the words grow with it. */
+@media(min-width:700px) and (min-height:560px){
+body>header,body>footer,#feed>:is(.clock,#line31,#pens47,#conditions,ol,#act31){zoom:1.3}
+#feed:before,#feed[data-sky]:before,#feed[data-break=yes]:before{height:calc(env(safe-area-inset-top) + 300px)}
+#feed .tag{font-size:21px}
+}
 </style></head>
 <body><canvas></canvas>
 <header><span id="liveSky"></span><b></b><button id="reset">Ponów</button><button id="menu">☰ Akcje</button></header>
