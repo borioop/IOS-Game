@@ -19867,6 +19867,8 @@ function launch(options){
     config.joy39={name:joy.name,goals:c.goals,player:c.name,art:getComputedStyle(probe).getPropertyValue('--art').trim().replace(/^url\((.*)\)$/,'$1').replace(/^["']|["']$/g,'')}
     probe.remove()
   }
+  // v61: the phone answers this once, here. Asked from the match, it would stop its sound.
+  try{store().getItem('ot.match.'+config.seed)}catch{}
   // The app keeps the match in its own file, the single-file build carries it as text.
   if(engine)arena.srcdoc=engine.replace('<body>',()=>'<body><script>window.otCareer='+JSON.stringify(config).replaceAll('<','\\u003c')+'<\/script>')
   else{

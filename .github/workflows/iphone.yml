@@ -59,6 +59,8 @@ jobs:
             xcrun simctl terminate booted pl.borioop.Szatnia; sleep 2
           done
           ! grep 'GAME_CHECK failed' run*.txt
+          # What was saved before the app was closed is there after it opens again.
+          grep -qE 'runsBefore[^,]*[1-9]' run2.txt
       - name: Look at it on an iPad
         run: |
           xcrun simctl shutdown 'iPhone 17'

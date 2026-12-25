@@ -1002,6 +1002,11 @@ if(typeof window!=='undefined'){
       master.threshold.value=-12
       master.ratio.value=4
       master.connect(audio.destination)
+      // The phone may take the sound away for a moment. It is asked back at once.
+      audio.addEventListener('statechange',()=>{
+        if(!['running','closed'].includes(audio.state)&&!document.hidden&&!window.otCareer?.muted)
+          setTimeout(()=>audio.resume().catch(()=>{}),200)
+      })
     }
     if(audio.state!=='running')audio.resume().catch(()=>{})
   }catch{}
@@ -1060,6 +1065,15 @@ function pcm(key,data){
   }
   return buffers.get(key)
 }
+// v61: the contacts are made ready one by one before they are needed, never at the kick.
+let ready61
+function warm61(){
+  ready61??=[...Object.entries(impacts),['chimepost',bank.post],['chimebar',bank.bar]].flatMap(([key,takes])=>takes.map((take,i)=>()=>pcm(key+i,take)))
+  for(let n=0;n<2&&ready61.length;n++){
+    const next=ready61.shift()
+    if(!next())ready61.push(next)
+  }
+}
 function impactSound(e,state){
   const {weather}=state,info={enemy:!!state.enemyShot,save:e.save,minute:state.minute}
   if(e.kind==='goal'){weatherSound(weather,e.score,'crossed',info);return}
@@ -1097,6 +1111,7 @@ export function matchSound(cue,env,info={}){
 let ambience,lastFront
 export function weatherSound(env,score,cue,info){
  if(!audio||audio.state!=='running'||!env||globalThis.otCareer?.muted)return
+ warm61()
  if(stadiumMix(audio,master,env,score,globalThis.otCareer,cue,info))return
  const front=env.sky+':'+env.wind
  if(front===lastFront)return

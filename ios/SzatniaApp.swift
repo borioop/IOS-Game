@@ -48,6 +48,7 @@ private struct GameView: UIViewRepresentable {
             config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "reward")
         }
         config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "phone")
+        config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "save")
         config.setURLSchemeHandler(GameFiles(), forURLScheme: GameFiles.scheme)
         config.websiteDataStore = .default()
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -164,7 +165,16 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             return replyHandler(nil, "Nieznane polecenie")
         }
         let host = message.webView?.window?.rootViewController
-        if message.name == "reward", let order = message.body as? String {
+        if message.name == "save", let input = message.body as? [String], input.count >= 2, input[0] != "read" {
+            // The few seconds the phone needs to finish if the player leaves right now.
+            let task = UIApplication.shared.beginBackgroundTask()
+            let job = line(up: input)
+            Task {
+                let done = (try? await job.value) != nil
+                UIApplication.shared.endBackgroundTask(task)
+                done ? replyHandler(true, nil) : replyHandler(nil, "Zapis gry jest niedostępny")
+            }
+        } else if message.name == "reward", let order = message.body as? String {
             rewards.handle(order, from: host) { replyHandler($0, nil) }
         } else if message.name == "phone", let order = message.body as? [String: Any], let page = message.webView {
             Task { replyHandler(await phone(order, page: page, host: host), nil) }
@@ -272,8 +282,14 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         decisionHandler(isGame(url) || empty ? .allow : .cancel)
     }
 
-    // Keep the checkpoint API synchronous. The embedded match reuses the
-    // top frame's bridge and therefore the same on-disk namespace.
+    // The checkpoint API stays synchronous for the game. The embedded match reuses
+    // the top frame's bridge and therefore the same on-disk namespace.
+    //
+    // window.prompt() waits for the phone, but WebKit stops the whole page for that
+    // time, its sound included: a save at the moment of a goal silenced the net and
+    // the stands. So only the first read of a key asks that way. What is known stays
+    // here, and a write is posted while the match plays on. After a failed write the
+    // next one waits for its answer again, so the game learns that nothing is saved.
     static let script = """
     (() => {
       if (window !== window.top) {
@@ -286,10 +302,34 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         if (response == null) throw new Error('Zapis gry jest niedostępny')
         return JSON.parse(response)
       }
+      const known = new Map()
+      let broken = false
+      const send = (key, value, ...parts) => {
+        if (broken) {
+          transfer(...parts)
+          broken = false
+        }
+        else window.webkit.messageHandlers.save.postMessage(parts).catch(() => {
+          broken = true
+          known.delete(key)
+        })
+        known.set(key, value)
+      }
       window.szatniaStorage = Object.freeze({
-        getItem(key) { return transfer('read', String(key)) },
-        setItem(key, value) { transfer('write', String(key), String(value)) },
-        removeItem(key) { transfer('remove', String(key)) }
+        getItem(key) {
+          key = String(key)
+          if (!known.has(key)) known.set(key, transfer('read', key))
+          return known.get(key)
+        },
+        setItem(key, value) {
+          key = String(key)
+          value = String(value)
+          send(key, value, 'write', key, value)
+        },
+        removeItem(key) {
+          key = String(key)
+          send(key, null, 'remove', key)
+        }
       })
     })()
     """
@@ -306,11 +346,10 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         do {
             let input = try JSONDecoder().decode([String].self, from: payload)
             guard input.count >= 2 else { completionHandler(nil); return }
+            let job = line(up: input)
             Task { @MainActor in
                 do {
-                    let response = try await Task.detached(priority: .userInitiated) {
-                        try Platform.transfer(input)
-                    }.value
+                    let response = try await job.value
                     let json = try JSONEncoder().encode(response)
                     completionHandler(String(decoding: json, as: UTF8.self))
                 } catch { completionHandler(nil) }
@@ -319,6 +358,18 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             // A failed read must never look like an empty slot.
             completionHandler(nil)
         }
+    }
+
+    // Reads and writes go one after another, in the order the game asked for them.
+    private var last: Task<String?, any Error>?
+    private func line(up input: [String]) -> Task<String?, any Error> {
+        let before = last
+        let job = Task.detached(priority: .userInitiated) {
+            _ = await before?.result
+            return try Platform.transfer(input)
+        }
+        last = job
+        return job
     }
 
     private nonisolated static let storageLock = NSLock()

@@ -6259,6 +6259,11 @@ if(typeof window!=='undefined'){
       master.threshold.value=-12
       master.ratio.value=4
       master.connect(audio.destination)
+      // The phone may take the sound away for a moment. It is asked back at once.
+      audio.addEventListener('statechange',()=>{
+        if(!['running','closed'].includes(audio.state)&&!document.hidden&&!window.otCareer?.muted)
+          setTimeout(()=>audio.resume().catch(()=>{}),200)
+      })
     }
     if(audio.state!=='running')audio.resume().catch(()=>{})
   }catch{}
@@ -6317,6 +6322,15 @@ function pcm(key,data){
   }
   return buffers.get(key)
 }
+// v61: the contacts are made ready one by one before they are needed, never at the kick.
+let ready61
+function warm61(){
+  ready61??=[...Object.entries(impacts),['chimepost',bank.post],['chimebar',bank.bar]].flatMap(([key,takes])=>takes.map((take,i)=>()=>pcm(key+i,take)))
+  for(let n=0;n<2&&ready61.length;n++){
+    const next=ready61.shift()
+    if(!next())ready61.push(next)
+  }
+}
 function impactSound(e,state){
   const {weather}=state,info={enemy:!!state.enemyShot,save:e.save,minute:state.minute}
   if(e.kind==='goal'){weatherSound(weather,e.score,'crossed',info);return}
@@ -6354,6 +6368,7 @@ function matchSound(cue,env,info={}){
 let ambience,lastFront
 function weatherSound(env,score,cue,info){
  if(!audio||audio.state!=='running'||!env||globalThis.otCareer?.muted)return
+ warm61()
  if(stadiumMix(audio,master,env,score,globalThis.otCareer,cue,info))return
  const front=env.sky+':'+env.wind
  if(front===lastFront)return
@@ -6883,6 +6898,11 @@ const {sceneLight,turf,precipitation} = modules.weather;
 const {CHIP33} = modules.physics;
 // Height on the ball, in radii below its middle, where a pass leaves the grass.
 const SPLIT33=(CHIP33-.095)/.91
+// v61: thousands of blades of grass are drawn once, before the first kick. Done
+// at the kick, they held the picture for a moment.
+function lawn61(c,w,h,venue){
+  c.drawImage(pitch(w,h,venue),0,0,1,1,0,0,1,1)
+}
 function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
   c.drawImage(pitch(w,h,contact?.venue),0,0)
@@ -6960,7 +6980,7 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.restore()
 }
 
-return {arrow,read53,runs33,target33,strikeFlash,closeup}
+return {arrow,read53,runs33,target33,strikeFlash,lawn61,closeup}
 })();
 modules.practice=(()=>{
 // Use live match states and physics with only the players needed at this station.
@@ -7070,7 +7090,7 @@ const {create, press, act, update, next, intent, offsideLine31, landing33} = mod
 const {render,captureFrame,duelScale,weatherSound,matchSound} = modules.view;
 const {watch32} = modules.cues32;
 const {pull,approach,position,impact} = modules.contact;
-const {arrow,closeup,strikeFlash,runs33,target33,read53} = modules.strikeView;
+const {arrow,closeup,lawn61,strikeFlash,runs33,target33,read53} = modules.strikeView;
 const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
 const {open47,curl47,bends47} = modules.choice47;
@@ -7149,6 +7169,7 @@ addEventListener('resize',resize)
 function start(s){
   resetReplay()
   state=s
+  lawn61(ctx,innerWidth,innerHeight,s.venue)
   if(!practicing&&s.minute)updateClock28()
   after=0
   checkpoint=structuredClone(s)
@@ -7614,6 +7635,7 @@ function begin(s){
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
+    lawn61(ctx,innerWidth,innerHeight,s.venue)
     if(career.entry)report.half=true
     if(!practicing&&s.minute>45&&!report.half){
       const before=(s.feed||[]).filter(l=>l.minute<=45&&l.tone!=='half')

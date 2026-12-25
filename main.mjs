@@ -9,7 +9,7 @@ import {create, press, act, update, next, intent, offsideLine31, landing33} from
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
-import {arrow,closeup,strikeFlash,runs33,target33,read53} from './strikeView.mjs'
+import {arrow,closeup,lawn61,strikeFlash,runs33,target33,read53} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
@@ -88,6 +88,7 @@ addEventListener('resize',resize)
 function start(s){
   resetReplay()
   state=s
+  lawn61(ctx,innerWidth,innerHeight,s.venue)
   if(!practicing&&s.minute)updateClock28()
   after=0
   checkpoint=structuredClone(s)
@@ -553,6 +554,7 @@ function begin(s){
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
+    lawn61(ctx,innerWidth,innerHeight,s.venue)
     if(career.entry)report.half=true
     if(!practicing&&s.minute>45&&!report.half){
       const before=(s.feed||[]).filter(l=>l.minute<=45&&l.tone!=='half')

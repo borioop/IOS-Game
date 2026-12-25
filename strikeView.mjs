@@ -392,6 +392,11 @@ import {sceneLight,turf,precipitation} from './weather.mjs'
 import {CHIP33} from './physics.mjs'
 // Height on the ball, in radii below its middle, where a pass leaves the grass.
 const SPLIT33=(CHIP33-.095)/.91
+// v61: thousands of blades of grass are drawn once, before the first kick. Done
+// at the kick, they held the picture for a moment.
+export function lawn61(c,w,h,venue){
+  c.drawImage(pitch(w,h,venue),0,0,1,1,0,0,1,1)
+}
 export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.save()
   c.drawImage(pitch(w,h,contact?.venue),0,0)
