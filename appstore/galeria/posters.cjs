@@ -71,7 +71,7 @@ h1{margin-top:12px;font-size:66px;line-height:.93;font-weight:400;letter-spacing
 ${pad?`body{width:1032px;height:1376px}.shot{width:1032px;height:1376px}.text{left:64px;right:40px;top:96px}.low .text{bottom:84px}
 .tag{font-size:33px;padding:12px 28px 11px 22px;clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%)}h1{margin-top:20px;font-size:132px}
 .phone{border-radius:4.6%/3.45%;padding:2.2%}.phone img{border-radius:2.6%/1.95%}.ring{width:290px;height:290px;margin:-145px;border-width:9px}
-.tray{gap:20px 18px;padding:440px 90px 0}.tray i{border-radius:24px}.strip{background-size:1032px 1376px}.logo{left:64px;top:470px;width:430px}.corner{left:64px;top:44px;height:34px}`:''}`
+.tray{gap:20px 18px;padding:440px 90px 0}.tray i{border-radius:24px}.strip{background-size:1032px 1376px}.logo{left:64px;top:500px;width:450px}.corner{left:64px;top:44px;height:34px}`:''}`
 ;(async()=>{
  const b=await chromium.launch(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:dpr}),p=await x.newPage()
  for(const lang of langs){

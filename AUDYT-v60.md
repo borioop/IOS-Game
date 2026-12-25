@@ -4,5 +4,8 @@
 - **Mecz.** Komentarz jest czytany na bieżąco. Samego strzału nie da się wykonać bez patrzenia na boisko, więc gry nie można ukończyć z samym VoiceOver. W App Store trzeba to podać uczciwie.
 - **Ustawienia telefonu.** Większy tekst i wyższy kontrast z iPhone'a działają od razu, dopóki gracz nie zmieni ich w grze.
 - **Okno na iPadzie.** Większe litery liczą się od szerokości okna, a nie całego ekranu.
+- **iPad w pionie.** Pytania i trening wypełniają wysoki ekran: większe zdjęcie, większe litery, wyższe karty ćwiczeń.
+- **Game Center.** `ios/center.mjs` wpisuje do Apple 44 osiągnięcia z obrazkami i 4 rankingi w dwóch językach. Czeka na utworzenie aplikacji w App Store Connect.
+- **App Store.** 43 plakaty na język z nowym logo, na iPhone’a i na iPada (`appstore/galeria`, `appstore/galeria/ipad`).
 
 Sprawdzone narzędziem axe-core na 17 ekranach i w `release60-smoke.cjs`. Prawdziwego VoiceOver jeszcze nie było.
