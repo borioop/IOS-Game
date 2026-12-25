@@ -34,3 +34,7 @@
 
 ## Sprawdzenie
 `release65.test.mjs` pilnuje reguł. W przeglądarce: `release65-smoke.cjs` (miejsce po wyborze, pieniądze, reklama), `pad65-smoke.cjs` (tablet, osobowość, banery) i `arrow65-smoke.cjs` (strzałka).
+
+Wynik: 546 z 546 testów reguł i 66 z 66 testów w przeglądarce. Jeden skrypt przekroczył czas otwarcia strony przy pełnym obciążeniu i przeszedł uruchomiony ponownie.
+
+Wersja testowa: 0.65.0 (65.18.1), wysłana do TestFlight. Reklamy są w niej próbne. Układ iPada był sprawdzany w przeglądarce i w symulatorze, nie na prawdziwym iPadzie, a nowych dźwięków nikt jeszcze nie słyszał na telefonie.
