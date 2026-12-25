@@ -221,3 +221,6 @@ Profil składa się z sześciu działów (`profile63` i `chapters33` w `hub.mjs`
 
 ## v64
 Szatnia pokazuje wszystkie czekające sprawy w siatce (`todoStrip51`, `wait62`, `free64`), bez formy i morale. „Zbuduj zaufanie” to `trust64` w `hub.mjs`: dwie karty tej samej budowy, a wybór osoby jest na stronie minigry. Styl życia ma działy (`life64`), do których przeszły firmy i sklep. `shopPage63` rysuje sklep także wtedy, gdy App Store milczy; `ask64` pyta go ponownie. Testy: `release64.test.mjs`, `release64-smoke.cjs`.
+
+## Strona one-touch-game.pl
+Strona stoi w `docs/` i serwuje ją GitHub Pages z tej gałęzi. Buduje ją `node appstore/strona/build.mjs` (tekst w dwóch językach, prywatność z `legal51.mjs`, pomoc), wygląd jest w `style.css`, ruch w `site.js`. Po premierze zmień `live` na `true`: przyciski prowadzą wtedy do App Store. Zdjęcia: `obrazy.py`, nagrania meczu: `film.cjs`, obrazek do udostępniania: `og.cjs`. Przegląd: `node appstore/strona/sprawdz.cjs [folder]` i `site65.test.mjs`.
