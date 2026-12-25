@@ -201,7 +201,7 @@ export function setup(c){
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c),place=game&&placeOn50(c,game)
-  const config=shopSetup(c,{away50:!!game&&!game.home&&!trial,wet50:!!c.wet50||!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const config=shopSetup(c,{away50:!!game&&!game.home&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,

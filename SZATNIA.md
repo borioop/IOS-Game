@@ -135,7 +135,7 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 - `look48.mjs`: fryzury, zarost, tatuaże, ceny i portret `face48`. Mecz dostaje je przez `sight48(c)`, a rysuje `view.mjs`.
 - `career48.mjs`: plan tygodnia, ostrzeżenia trenera, nagrody za dziesiątki, zmiana pozycji, mecz pożegnalny, porównanie karier i prognoza ofert.
 - Poziom butów trzyma para (`pairs[i].q`), poziom sztabu `shop.rank48`. Identyfikatory zakupów: `buyHire<kto>`, `buyHire<kto>1`, `buyHire<kto>2`.
-- Mecz pożegnalny i trening „Na luzie” nie przechodzą przez `settle`. Nic, co się w nich dzieje, nie może trafić do statystyk.
+- Mecz pożegnalny nie przechodzi przez `settle`. Nic, co się w nim dzieje, nie może trafić do statystyk.
 - Przegląd: `node release48-smoke.cjs [folder]`.
 
 ## Wersja 49 · Decyzje i medale ze specyfikacji

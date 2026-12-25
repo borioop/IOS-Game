@@ -6,7 +6,7 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 
 | Pole (limit) | Polski | English |
 |---|---|---|
-| Nazwa (30) | ONE TOUCH: Kariera Piłkarza | ONE TOUCH: Football Career |
+| Nazwa (30) | One-Touch: Kariera Piłkarza | One-Touch: Football Career |
 | Podtytuł (30) | Boisko, relacje, życie | Pitch, relationships, life |
 | Słowa kluczowe (100 bajtów) | piłka nożna,futbol,kariera,piłkarz,liga,transfer,trener,symulator,puchar,gol,offline | soccer,footballer,player,league,transfer,coach,simulator,cup,goal,striker,life,offline |
 

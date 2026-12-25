@@ -3862,7 +3862,6 @@ Na łyso|Bald
 Gładko|Clean-shaven
 Kilkudniowy|Stubble
 Broda i wąsy|Beard and moustache
-Tryb treningu|Training mode
 Broda|Beard
 Wąsy|Moustache
 Przedramię|Forearm
@@ -3928,9 +3927,6 @@ Filtr klasyfikacji|Ranking filter
 Fryzura|Hairstyle
 Porównanie karier|Careers compared
 Obecna|Current
-Na punkty|For points
-Na luzie|Just for fun
-Bez kosztu i bez przyrostu. Możesz tu wypróbować każde buty, zanim je kupisz.|No cost and no gain. Try any boots here before you buy them.
 osłabnie po najbliższym meczu|will fade after the next match
 osłabnie za|will fade in
 Trener osobisty ostrzega|Your personal coach warns

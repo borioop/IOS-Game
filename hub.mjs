@@ -772,8 +772,6 @@ const art=i=>'<span aria-hidden="true" class="pic atlas'+Math.floor(i/18)+'" sty
 const photo=(i,title,tag,group='')=>'<div class="banner photo shot'+i+' '+group+'"><div><small>'+tag+'</small><h1>'+title+'</h1></div></div>'
 const point35=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1})
 const growthGuide35=()=>guide('Jak rośnie zawodnik?','Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętność, tym wolniej rośnie. Powyżej 88 liczą się głównie dobre mecze.<br><br>Potencjał to najwyższy poziom, na jaki teraz pozwala twój talent. Rośnie po sezonie z co najmniej 18 meczami ligowymi: średnia 6,6 daje +1, 7,1 daje +2, 7,6 daje +3. Trofeum albo nagroda dokłada +1. Działa do 30. roku życia.<br><br>Umiejętność bez treningu słabnie po 12 meczach. Do 21. roku życia nie słabnie wcale.')
-let loose48=false,try48=null
-const loosePanel48=()=>pick44('Tryb treningu','loose48',[['0','Na punkty'],['1','Na luzie']],loose48?'1':'0')+(loose48?'<p>Bez kosztu i bez przyrostu. Możesz tu wypróbować każde buty, zanim je kupisz.</p><div class="boots47">'+boots.map((_,i)=>'<button type="button" data-id="try48x'+i+'" aria-pressed="'+((try48??c.shop?.wear??0)===i)+'"><strong>'+boot48(c,i).name+'</strong><span>'+boot48(c,i).detail+'</span></button>').join('')+'</div>':'')
 function alarm48(){
   const warn=c.shop?.staff?.coach?warn48(c):[]
   return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' osłabnie po najbliższym meczu':' osłabnie za '+x.left+' '+form55(x.left,'mecz','mecze','meczów'))+'</span>').join('')+'</div>':''
@@ -791,14 +789,14 @@ function trainingRoom(trial){
   const result=done?'<div class="station friendly skill'+drill+' ready"><span><small>'+(done.interrupted?'Trening przerwany':'Trening ukończony · '+done.score+'/3')+'</small><strong>'+exercises[drill]+'</strong></span></div>'+
     (done.interrupted||done.before==null?'':row(skills[done.n],point35(done.before)+' → '+point35(done.after)+' (+'+point35(done.points)+')'))+(done.coach?row('W tym trener osobisty','+'+(25+10*(c.shop?.rank48?.coach||0))+'%'):'')+row('Zużyta energia','18%')+'<p>Kolejny trening po następnej kolejce ligowej.</p>':''
   const head=trial?photo(n===6?1:0,n===6?'Sparing klubowy':'Testy klubowe','Akademia　/　'+n+' z 7'):panorama(16,'Trening','Energia '+c.energy+'%　/　Koszt 18%','major')
-  return head+(trial?(n===6?'<p>Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.</p>'+btn('play','Rozpocznij sparing','primary'):'<p>Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.</p>'):card361(c,badge(c))+(loose48?'':result||'<p>Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.</p>')+alarm48()+loosePanel48())+
+  return head+(trial?(n===6?'<p>Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.</p>'+btn('play','Rozpocznij sparing','primary'):'<p>Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.</p>'):card361(c,badge(c))+(result||'<p>Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.</p>')+alarm48())+
     [...skills,'Technika',...(trial&&n<6?['Sparing']:[])].map((s,i)=>{
       const skill=i===5?2:i
-      const locked=trial?i!==n:loose48?false:done||c.energy<18||full35(c,skill)
-      const value=trial?(i<n?c.tests[i]+'/3':i===n?'Graj →':lock361):loose48?'Graj →':full35(c,skill)?c.ability[skill]+' max':point35(value35(c,skill))+' →'
+      const locked=trial?i!==n:done||c.energy<18||full35(c,skill)
+      const value=trial?(i<n?c.tests[i]+'/3':i===n?'Graj →':lock361):full35(c,skill)?c.ability[skill]+' max':point35(value35(c,skill))+' →'
       if(i===6)return '<div class="friendly shot1"><small>07　/　Finał testów</small><strong>Sparing klubowy</strong></div>'
       return btn('drill'+i,'<span><small>0'+(i+1)+'　/　'+s+'</small><strong>'+(exercises[i])+'</strong>'+(!trial?meter(value35(c,skill)):'')+'</span><b>'+value+'</b>','station friendly skill'+i+' '+(!locked?'ready':i<n&&trial?'done':''),locked)
-    }).join('')+(trial||loose48?'':plan48())
+    }).join('')+(trial?'':plan48())
 }
 const scene={101:49,3:11,4:18,5:19,7:20,8:21,9:22,12:23,13:24,14:25,15:26,18:27,19:28,21:29,23:30,24:31,25:1,26:32,28:33,29:34,30:35,31:36,32:37,33:38,34:39,38:40,40:41,42:42,45:43,49:44,53:45,54:46,55:47,56:48,57:49,61:50,62:51,68:52,72:53,81:54,86:55,90:56,97:57}
 function decision(welcome){
@@ -1441,7 +1439,6 @@ addEventListener('message',e=>{
   if(arena.hidden||e.source!==arena.contentWindow||!r)return
   const training=practice!=null,farewell=!training&&c.byeSeed48!=null&&r.seed===c.byeSeed48
   if(farewell)bye48(c,r)
-  else if(training&&practice.free)practice=null
   else if(training){
     if(r.seed!==practice.seed||!Number.isInteger(r.score)||r.score<0||r.score>3)return
     const n=practice.index
@@ -1488,8 +1485,6 @@ root.onclick=e=>{
     return
   }
   else if(id==='ringBack')page='club'
-  else if(id.startsWith('loose48')){loose48=id.endsWith('1');const y=scrollY;draw();scrollTo(0,y);return}
-  else if(id.startsWith('try48x')){try48=n;const y=scrollY;draw();scrollTo(0,y);return}
   else if(id.startsWith('focus48x')){if(n===5)delete c.focus48;else c.focus48=n;const y=scrollY;save();draw();scrollTo(0,y);return}
   else if(id.startsWith('role48x')){
     if(n===roles48.indexOf(c.role))return
@@ -1544,14 +1539,6 @@ root.onclick=e=>{
   else if(id.startsWith('pair')&&c.shop){const i=Number(id.slice(4));if(!i||c.shop.pairs[i]?.left>0)c.shop.wear=i;const y=scrollY;save();draw();scrollTo(0,y);return}
   else if(id.startsWith('drill')){
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]
-    if(loose48&&c.stage==='hub'){
-      // A friendly session: any boots, no cost, nothing is written down.
-      const wear=try48??c.shop?.wear??0,twin=structuredClone(c)
-      twin.wet50=true
-      twin.shop={...(twin.shop||{life:{},staff:{},deals:{}}),wear,pairs:{...(twin.shop?.pairs||{}),[wear]:{left:9,q:boot48(c,wear).q}}}
-      practice={index:n,seed,free:true}
-      return launch({...setup(twin),seed,exercise:n})
-    }
     if(c.stage!=='trial'){
       if(!reserveTraining(c,n===5?2:n))return
       c.sessionResult.exercise=n

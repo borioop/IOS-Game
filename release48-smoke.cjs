@@ -30,11 +30,11 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   for(const el of await p.locator('.chips48 label').all())assert.ok((await el.boundingBox()).height>=43.5)
   const c=made()
   await load(c,[{...structuredClone(c),name:'Piotr Wilk',goals:240,assists:90,played:510,cash:120000,archive:[]}])
-  // Training: the warning, the plan and the friendly session.
+  // Training: the warning, the plan and no other mode.
   await p.tap('nav [data-id=train]');await see('.warn48','ostrzezenie')
   await p.locator('[data-id=focus48x2]').tap();assert.equal((await state()).focus48,2);await see('.effort47','plan')
-  await p.locator('[data-id=loose481]').tap();await p.locator('[data-id=try48x3]').tap();await see('.boots47','na-luzie')
-  await p.locator('[data-id=loose480]').tap()
+  // The owner took the friendly session out in v60: training has one meaning only.
+  assert.equal(await p.locator('main[data-page=train] .boots47,[data-id^=loose48],[data-id^=try48x]').count(),0)
   // The shop: the salon, the wardrobe, the staff.
   await p.tap('nav [data-id=shop]');const cash=(await state()).cash
   await p.locator('[data-id=style48cut5]').tap();await p.locator('[data-id=style48beard2]').tap();await p.locator('[data-id=style48ink2]').tap()

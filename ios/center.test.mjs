@@ -69,3 +69,14 @@ test('every name for Apple has only letters, digits, underscores and full stops'
   for(const x of [...awards57,...tables57])assert.match(x.id,/^[A-Za-z0-9_.]{1,100}$/)
   assert.equal(new Set(awards57.map(a=>a.id)).size,awards57.length)
 })
+test('TestFlight: a friend goes to the outside group, asked for once',async()=>{
+  const {friend,about}=await import('./testers.mjs'),db={groups:[{id:'I',attributes:{isInternalGroup:true,name:'ONE TOUCH: znajomi'}}],testers:[],texts:[]},ask=async(path,method='GET',body)=>{
+    const [p]=path.split('?'),d=body?.data
+    if(method==='GET')return{data:p.endsWith('/betaGroups')?db.groups:p.endsWith('/betaTesters')?db.testers:db.texts}
+    if(p==='v1/betaGroups'){const x={id:'E',attributes:d.attributes};db.groups.push(x);return{data:x}}
+    const list=p==='v1/betaTesters'?db.testers:db.texts;list.push({id:String(list.length),attributes:d.attributes,home:d.relationships.betaGroups?.data[0].id});return{}
+  }
+  assert.deepEqual(await friend(ask,'A','f@example.com'),{group:'nowa',tester:'nowy',texts:2})
+  assert.deepEqual(await friend(ask,'A','F@example.com'),{group:'była',tester:'był',texts:0})
+  assert.equal(db.testers[0].home,'E');assert.equal(db.groups[1].attributes.isInternalGroup,false);assert.ok(about.every(a=>a[1].length<4000))
+})

@@ -34,7 +34,8 @@ const assert=require('node:assert/strict')
  await click('drill3')
  await p.frameLocator('#arena').locator('canvas').waitFor()
  const box=await p.locator('#arena').boundingBox()
- assert.equal(box.width,510);assert.equal(box.height,890)
+ // Since v59 the match fills a big screen instead of standing in a phone-sized frame.
+ const screen=p.viewportSize();assert.equal(box.width,screen.width);assert.equal(box.height,screen.height)
  await snap('desktop')
  assert.deepEqual(errors,[])
  }finally{await b.close()}

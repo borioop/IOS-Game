@@ -8,7 +8,7 @@ permissions:
 # Only the newest version waits for a Mac.
 concurrency:
   group: iphone-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   simulator:
     # GitHub sometimes has no free Mac of one kind, so both kinds are asked.
