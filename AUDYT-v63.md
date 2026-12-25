@@ -35,4 +35,6 @@ To pierwszy klub, z którym podpiszesz kontrakt. Nie ma już osobnego wyboru w p
 - W serii karnych nie wybierasz kolejności strzelców.
 
 ## Sprawdzenie
-`release63.test.mjs` pilnuje reguł, `release63-smoke.cjs` przechodzi profil, zakupy, terminarz i koniec kariery na 320, 390 i 820 px po polsku i po angielsku. `ios/StoreTests.swift` kupuje wszystko na symulatorze.
+`release63.test.mjs` pilnuje reguł, `release63-smoke.cjs` przechodzi profil, zakupy, terminarz i koniec kariery na 320, 390 i 820 px po polsku i po angielsku. `ios/StoreTests.swift` kupuje wszystko na symulatorze. Robi to osobne zadanie `store.yml` na iOS 26.2, bo próbny sklep Apple nie działa w symulatorach 26.3–26.5.
+
+Wynik: 525 z 525 testów reguł, 62 z 62 testów w przeglądarce, 4 z 4 próbnych zakupów. Wersja 63.14.1 jest w TestFlight.
