@@ -35,7 +35,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 > Setki pytań z szatni, mediów i domu. Odpowiedzi mają skutki, a niektóre wracają po latach.
 >
 > KARIERA
-> Sześć krajów, 21 lig i ponad 500 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest 999 medali.
+> Sześć krajów, 21 lig i ponad 500 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest ponad 1100 medali.
 >
 > UCZCIWIE
 > Nie kupisz tu zwycięstwa. Reklamę zobaczysz tylko wtedy, gdy o nią poprosisz. Gra działa bez internetu i bez konta, po polsku i po angielsku.
@@ -57,7 +57,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 > Hundreds of questions from the dressing room, the media and home. Your answers have a price, and some of them come back years later.
 >
 > CAREER
-> Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are 999 medals to win.
+> Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
 >
 > FAIR PLAY
 > You cannot buy a win here. You see an advert only when you ask for one. The game works offline and without an account, in English and Polish.
@@ -81,7 +81,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 |---|---|---|
 | Przemoc, treści seksualne, horror, wulgaryzmy | brak | Nie ma ich w grze |
 | Alkohol, tytoń, narkotyki | rzadko, łagodnie | Pytanie o nieznany proszek i kontrolę antydopingową |
-| Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu, którą zgłaszasz |
+| Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu. Wzięcie koperty kończy się karą albo szantażem |
 | Dostęp do internetu, czat, treści użytkowników | brak | Nie ma takich funkcji |
 | Reklamy | tak | Dobrowolne, w kategorii „dla wszystkich” |
 

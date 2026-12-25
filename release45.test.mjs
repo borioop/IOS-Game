@@ -8,7 +8,10 @@ const swift=file('ios/SzatniaApp.swift'),plist=file('ios/Info.plist'),project=fi
 const png=name=>{const b=readFileSync(new URL(name,import.meta.url));return {width:b.readUInt32BE(16),height:b.readUInt32BE(20),alpha:b[25]===4||b[25]===6}}
 
 test('v45: the app uses nothing that Apple wants declared in the privacy manifest',()=>{
-  assert.match(file('ios/PrivacyInfo.xcprivacy'),/NSPrivacyAccessedAPITypes<\/key>\s*<array\/>/)
+  // Rewards.swift remembers one flag of the app itself: reason CA92.1.
+  const manifest=file('ios/PrivacyInfo.xcprivacy');assert.match(file('ios/Rewards.swift'),/UserDefaults/)
+  assert.match(manifest,/NSPrivacyAccessedAPICategoryUserDefaults<\/string>\s*<key>NSPrivacyAccessedAPITypeReasons<\/key>\s*<array>\s*<string>CA92\.1</);assert.equal(manifest.match(/NSPrivacyAccessedAPIType</g).length,1)
+  assert.doesNotMatch(file('ios/Rewards.swift'),/systemUptime|mach_absolute_time|creationDate|modificationDate|volumeAvailableCapacity|activeInputModes/)
   assert.doesNotMatch(swift,/systemUptime|mach_absolute_time|UserDefaults|AppStorage|creationDate|modificationDate|volumeAvailableCapacity|activeInputModes/)
 })
 
