@@ -7,6 +7,8 @@ import {generate,proceed} from './match.mjs'
 import {KINDS,build,setupOf,line53} from './scenarios.mjs'
 import {act,update,intent} from './game.mjs'
 import {approach,position,impact} from './contact.mjs'
+import vm from 'node:vm'
+import {matchPage,careerPage} from './bundle.mjs'
 import {rookie,sign,setup,settle,duties} from './career.mjs'
 import {units41,sharp41,gloves41,attackWord53} from './rival41.mjs'
 import {styles30} from './character.mjs'
@@ -112,4 +114,19 @@ test('v53: defensive work counts where tackles counted',()=>{
  settle(c,{seed:92,score:[1,0],rating:7.4,goals:0,assists:0,minutes:90,attempts:8,success:5,shots:0,onTarget:0,passes:4,completedPasses:4,wonDuels:0,duels:0,tackles:1,guards53:3,energyUsed:20,timeline:[],actions:[],workRate:'medium',fair53:true})
  assert.equal(c.totals.tackles,4)
  assert.equal(units41(c,c.world.me).attack>0,true)
+})
+// The sources ran, the built page did not: one import that the bundle could not read.
+test('v53: the built pages can be read by the phone and every module finds what it needs',()=>{
+ const scripts=html=>[...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1])
+ for(const [name,html] of [['match',matchPage()],['career',careerPage('""')]]){
+  const list=scripts(html);assert.ok(list.length)
+  for(const code of list){
+   assert.doesNotThrow(()=>new vm.Script('(async()=>{'+code.replace(/import\.meta/g,'({})')+'\n})'),name)
+   const ready=new Map()
+   for(const [,id,body,keys] of code.matchAll(/^modules\.(\w+)=\(\(\)=>\{\n([\s\S]*?)\nreturn \{([\w,]*)\}\n\}\)\(\);/gm)){
+    for(const [,names,from] of body.matchAll(/^const \{(.*)\} = modules\.(\w+);/gm)){
+     assert.ok(ready.has(from),name+': '+id+' needs '+from+' before it')
+     for(const n of names.split(',').map(x=>x.split(':')[0].trim()).filter(Boolean))assert.ok(ready.get(from).has(n),name+': '+id+' takes '+n+' from '+from)}
+    ready.set(id,new Set(keys.split(',')))}
+  }}
 })

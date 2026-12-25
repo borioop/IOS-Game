@@ -4,7 +4,7 @@ export const read=name=>readFileSync(new URL(name,import.meta.url),'utf8')
 export const bundle=(names,change=(name,text)=>text)=>names.map(name=>{
   const keys=[]
   const body=change(name,read(name+'.mjs'))
-    .replace(/^import (\{.*\}) from '\.\/(\w+)\.mjs'/gm,'const $1 = modules.$2;')
+    .replace(/^import (\{.*\}) from '\.\/(\w+)\.mjs'/gm,(_,names,from)=>'const '+names.replace(/ as /g,':')+' = modules.'+from+';')
     .replace(/^export (function|const) (\w+)/gm,(_,type,key)=>{
       keys.push(key)
       return type+' '+key
