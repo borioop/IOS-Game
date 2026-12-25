@@ -51,3 +51,9 @@ test('v61: a challenge that waits is the first thing in the club, one tap from t
   const hub=file('hub.mjs'),club=hub.slice(hub.indexOf('function clubPage33(){'))
   assert.ok(club.indexOf('chooser61(')<club.indexOf('jump33'))
 })
+
+test('v61: the phone does not take a write without a value for a failed one',()=>{
+  const swift=file('ios/SzatniaApp.swift')
+  assert.doesNotMatch(swift,/try\? await job\.value/)
+  assert.match(swift,/case \.success: replyHandler\(true, nil\)/)
+})

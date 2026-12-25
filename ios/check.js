@@ -70,6 +70,8 @@ await wait(1500)
 // One suspect after another, a second for each.
 note('- nic');await wait(1000)
 note('- zapis');s.setItem('check.none','1');await wait(1000)
+// The phone says yes to a write. Without that the game would ask in the old way, which stops the sound.
+if(await webkit.messageHandlers.save.postMessage(['write','check.none','1'])!==true)throw Error('Zapis bez potwierdzenia')
 note('- wibracja');webkit.messageHandlers.impact.postMessage('net');await wait(1000)
 note('- pytanie');JSON.parse(prompt('szatnia.storage.v1',JSON.stringify(['read','check.none'])));await wait(1500)
 note('- akcje');lost=longest=0;const before61=diary.length

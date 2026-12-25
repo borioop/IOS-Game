@@ -170,9 +170,13 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             let task = UIApplication.shared.beginBackgroundTask()
             let job = line(up: input)
             Task {
-                let done = (try? await job.value) != nil
+                // A write that worked has no value to give, so only the error counts here.
+                let result = await job.result
                 UIApplication.shared.endBackgroundTask(task)
-                done ? replyHandler(true, nil) : replyHandler(nil, "Zapis gry jest niedostępny")
+                switch result {
+                case .success: replyHandler(true, nil)
+                case .failure: replyHandler(nil, "Zapis gry jest niedostępny")
+                }
             }
         } else if message.name == "reward", let order = message.body as? String {
             rewards.handle(order, from: host) { replyHandler($0, nil) }
