@@ -2,7 +2,7 @@ import {due25,follow25,echoes25,promises22,offer22,terms22,promise22} from './pr
 import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
 import {rememberChoice,styles30} from './character.mjs'
 import {medals27} from './records27.mjs'
-import {lifestyle} from './shop.mjs'
+import {lifestyle,cashLabel} from './shop.mjs'
 import {panorama} from './panorama.mjs'
 import {episodes,chapters,nextChapter} from './episodes.mjs'
 import {mate38,medalsRoom38} from './room38.mjs'
@@ -11,6 +11,9 @@ import {medalsJoy39} from './joy39.mjs'
 import {medalsStage39} from './stage39.mjs'
 import {medalsWorld40} from './world40.mjs'
 import {medals43} from './dare43.mjs'
+import {first49,panel49,choose49,pick49} from './events49.mjs'
+import {medals49,meta49,prize49} from './medals49.mjs'
+import {openLate49} from './world.mjs'
 import {kin37,scenes37,scene37,pick37,resolve37,recall37,text37,act37,medals37} from './kin37.mjs'
 // Stable ids follow appendix A. Changes are certain, with limits applied before display.
 export const stories=[
@@ -103,6 +106,7 @@ function options(c,i,apply=false){
   return text+' · '+(shown.join(', ')||'Bez dodatkowych kosztów')
 }
 export function storyPanel(c){
+  if(c.story>=first49)return panel49(c)
   const story=stories.find(s=>s[0]===c.story)
   if(!story)return ''
   const headline=c.story===101&&c.pressRival?'„'+c.pressRival.replace(/[<>&]/g,'')+' czy ty? Kto zdobędzie koronę?” – pyta reporter.':text37(c,story[1])
@@ -117,6 +121,13 @@ function blocked(c,story,i){
  return cost<0&&c.cash!=null&&c.cash< -cost
 }
 export function chooseStory(c,index){
+  if(c.story>=first49){
+    if(!choose49(c,index))return false
+    delete c.story
+    openLate49(c)
+    collect(c)
+    return true
+  }
   const chosen=stories.find(s=>s[0]===c.story)
   if(!chosen||!(index>=0&&index<choices38(chosen))||blocked(c,chosen,index))return false
   if(c.world&&arcInfo(c.story)&&c.arcs21?.[arcInfo(c.story).i]?.next!==c.story)return false
@@ -149,7 +160,7 @@ export function chooseStory(c,index){
   return true
 }
 
-// A badge is a permanent collectible title. No impact on match pay.
+// A badge is a permanent collectible title with one small prize.
 // Every medal lies in one drawer. The names decide which.
 const drawers43=[
  ['Ukryte',/^$/],
@@ -163,7 +174,7 @@ const drawers43=[
  ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Odbiory|Najdalszy)/]
 ]
 export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
-const tab43=(name,secret)=>secret?'Ukryte':drawers43.find(([,test])=>test.test(name))?.[0]||'Mecz'
+const tab43=name=>drawers43.find(([,test])=>test.test(name))?.[0]||'Mecz'
 const sum44=v=>v>=1000000?(v/1000000).toLocaleString('pl-PL',{maximumFractionDigits:1})+' mln zł':Math.round(v).toLocaleString('pl-PL')+' zł'
 export function badges(c){
   const list=[]
@@ -175,7 +186,7 @@ export function badges(c){
       // Medals for money keep their id and show amounts in the chosen currency.
       const money=name.endsWith(' w zł')
       const title=(money?name.slice(0,-5):name)+(limits.length>1?' · '+(money?sum44(goal):goal):'')
-      list.push({id,title,won,value,goal,money,tab:tab43(name,family.secret),secret:!!family.secret,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
+      list.push({id,title,won,value,goal,money,tab:family.secret?'Ukryte':family.tab||tab43(name),secret:!!family.secret,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
     }
   }
   family('Weteran',(c.archive||[]).length,[15,20])
@@ -184,9 +195,9 @@ export function badges(c){
   family('Podpisz kontrakt',c.club!=null)
   if(c.world){
     family('Wierność klubowi',c.world.tenure,[100,250,500])
-    family('Reprezentacja',c.world.caps,[1,10,50,100])
-    family('Trofea',c.world.medals,[1,5,10])
-    family('Król strzelców',c.archive?.filter(a=>a.honors.some(h=>h.startsWith('Król strzelców'))).length)
+    family('Reprezentacja',c.world.caps,[1,10,25,50,100,150])
+    family('Trofea',c.world.medals,[1,5,10,20,30])
+    family('Król strzelców',c.archive?.filter(a=>a.honors.some(h=>h.startsWith('Król strzelców'))).length,[1,3,5])
   }
   family('Debiut w lidze',c.played)
   family('Pierwsze zwycięstwo',c.firstWin)
@@ -270,6 +281,8 @@ export function badges(c){
   medalsWorld40(c,family)
   medals43(c,family)
   if(c.world)for(const style of styles30)family('Premie za styl · '+style.name,c.style30?.[style.name],[1,5,20])
+  medals49(c,family)
+  meta49(list,family,tabs43)
   return list
 }
 export function collect(c){
@@ -278,7 +291,21 @@ export function collect(c){
   if(c.stage==='report'&&c.report&&unlocked.length)c.report.earned=[...(c.report.earned||[]),...unlocked.map(b=>b.id)]
   if(unlocked.length)c.badgeNotice=[...(c.badgeNotice||[]),...unlocked.map(b=>b.title)]
   for(const b of unlocked)c.badgeBook[b.id]=true
-  if(unlocked.length)c.log.unshift('Odznaki · '+unlocked.map(b=>b.title).join(', '))
+  if(!unlocked.length)return
+  c.log.unshift('Odznaki · '+unlocked.map(b=>b.title).join(', '))
+  // The three medals for signing are a start, not a win: they pay nothing.
+  if(!c.world||!c.played)return
+  // v49: every medal pays once. The prize belongs to the pay of the match that won it.
+  const prize=unlocked.reduce((n,b)=>n+prize49[b.level],0),year=c.finances?.at(-1),sum=c.stage==='report'?c.report?.summary:null
+  c.cash=Math.round((c.cash+prize)*100)/100
+  if(year?.season===c.season)year.awards=Math.round((year.awards+prize)*100)/100
+  if(sum){
+    const line=sum.benefits.find(([name])=>name==='Nagrody za medale')
+    if(line)line[1]+=prize
+    else sum.benefits.push(['Nagrody za medale',prize])
+    sum.total=Math.round((sum.total+prize)*100)/100
+    sum.after.cash=c.cash
+  }
 }
 export function storyRound(c,r){
   if(c.storyStats?.season!==c.season)c.storyStats={season:c.season,seen:[],goals:0,assists:0}
@@ -304,6 +331,8 @@ export function storyRound(c,r){
   flagMoments(c,r)
   const echo=due25(c)
   if(echo){c.story=echo;return}
+  const now=pick49(c,r,true)
+  if(now){c.story=now;return}
   const home=pick37(c,r)
   if(home){c.story=home;return}
   const talk=pickVoice38(c,r)
@@ -318,6 +347,8 @@ export function storyRound(c,r){
   }
   const chapter=nextChapter(c,r)
   if(chapter){c.story=chapter;return}
+  const event=pick49(c,r,false)
+  if(event){c.story=event;return}
   if(c.world&&c.played%3===0&&!r.injury)return
   // Six pairings share a topic. Once shown, hold all of them until next season.
   const seen=new Set(s.seen.map(id=>id>=1000?1000+Math.floor((id-1000)/6):id))
@@ -359,7 +390,7 @@ export function trophiesPanel(c){
  Object.entries(metals).map(([level,color],i)=>{
    const items=all.filter(b=>b.level===level).sort((a,b)=>a.won-b.won||b.value/b.goal-a.value/a.goal)
    const n=items.filter(b=>b.won).length
-   return '<details style="--metal:'+color+'" '+(i===0&&n===0?'open':'')+'><summary>'+medal(level)+'<strong>'+level+'</strong><b>'+n+' / '+items.length+'</b></summary>'+items.map(achievement).join('')+'</details>'
+   return '<details style="--metal:'+color+'" '+(i===0&&n===0?'open':'')+'><summary>'+medal(level)+'<strong>'+level+'</strong><b>'+n+' / '+items.length+'</b></summary><p class="prize49">Nagroda za każdy medal · '+cashLabel(prize49[level])+'</p>'+items.map(achievement).join('')+'</details>'
  }).join('')+'</div>'
 }
 

@@ -1,5 +1,5 @@
 // Fixed rolls per highlight keep a restored game from rerolling the incident.
-export function incident(seed,index,missed,rate,fatigue,physio,yellows){
+export function incident(seed,index,missed,rate,fatigue,physio,yellows,risk=1){
   let x=(seed^Math.imul(index+1,0x9e3779b1))>>>0
   const roll=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}
   roll()
@@ -9,7 +9,7 @@ export function incident(seed,index,missed,rate,fatigue,physio,yellows){
     if(roll()<.09)return {foul:true,red:true}
     return {foul:true,yellow:true,red:!!yellows}
   }
-  if(roll()<(.0016+.013*fatigue**3)*effort*(physio?.65:1)){
+  if(roll()<(.0016+.013*fatigue**3)*effort*(physio?.65:1)*risk){
     const severity=roll()
     const weeks=severity<.025?0:severity<.26?3+Math.floor(4*roll()):1+Math.floor(2*roll())
     return {injury:{weeks:weeks&&Math.max(1,weeks-Number(physio)),name:!weeks?'Zerwanie więzadła':weeks>2?'Uraz mięśnia':'Skręcenie stawu'}}
@@ -22,7 +22,10 @@ export function unavailableFor(c,f){
   const h=c.health
   if(h?.injury&&(h.until===null||f.date<h.until))return h.injury+' · '+(h.until===null?'do końca sezonu':Math.max(1,Math.ceil((h.until-f.date-1)/10))+' tyg.')
   const ban=h?.bans[scope(f)]
-  return ban?'Zawieszenie · pozostało spotkań: '+ban:''
+  if(ban)return 'Zawieszenie · pozostało spotkań: '+ban
+  // v49: a rest agreed with the coach, or a ban for something off the pitch.
+  const off=c.ev49?.off
+  return off?.n>0?(off.ban?'Zawieszenie · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
 }
 export function register(c,f,r){
   const h=c.health??={bans:{},yellow:0}

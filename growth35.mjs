@@ -31,6 +31,12 @@ function add35(c,n,x){
   rest[n]=Math.max(0,round(total-whole))
   return change
 }
+// v49: an event outside training that moves a skill. Returns the real change.
+export function lift35(c,n,x){
+  const before=value35(c,n)
+  add35(c,n,x)
+  return round(value35(c,n)-before)
+}
 export function full35(c,n){return value35(c,n)>=potential35(c)}
 export function train35(c,n,score){
   const before=value35(c,n)

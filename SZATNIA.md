@@ -138,6 +138,14 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 - Mecz pożegnalny i trening „Na luzie” nie przechodzą przez `settle`. Nic, co się w nich dzieje, nie może trafić do statystyk.
 - Przegląd: `node release48-smoke.cjs [folder]`.
 
+## Wersja 49 · Decyzje i medale ze specyfikacji
+
+- `script49.mjs`: 162 wydarzenia jako dane. Klucz wydarzenia to nazwa zdjęcia `assets/a36-<klucz>.webp`.
+- `events49.mjs`: wybór wydarzenia (`pick49`), odpowiedzi (`panel49`, `choose49`), skutki po meczu (`round49`) i panele. Stan leży w `c.ev49`, numery historii zaczynają się od 7000.
+- `medals49.mjs`: liczniki po meczu (`feats49`), medale (`medals49`), medale za medale (`meta49`) i nagrody (`prize49`). Szufladę ustawia `family.tab`.
+- Mecz zapisuje w akcjach stan po golu (`to`), słupek (`post`), ostry kąt (`sharp`), gol po dryblingu lub odbiorze (`solo`) i asystę (`assist`).
+- Przegląd: `node release49-smoke.cjs [folder]`.
+
 ## Do wydania na iOS
 
 1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.

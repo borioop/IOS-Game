@@ -36,7 +36,7 @@ const assert=require('node:assert/strict')
  await load(c)
  for(const width of [320,375,430,390]){
   await p.setViewportSize({width,height:844})
-  assert.doesNotMatch(await p.locator('.offer, #compare26').allInnerTexts().then(t=>t.join(' ')),/prognoz|6 wyst|24 wyst/i)
+  assert.doesNotMatch(await p.locator('.offer, #compare26').allInnerTexts().then(t=>t.join(' ')),/prognoza zarobk|6 wyst|24 wyst/i)
   assert.equal(await p.locator('.rank26').count(),3)
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth))
  }

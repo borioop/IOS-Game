@@ -22,6 +22,7 @@ import {newSounds} from './match20.mjs'
 export const recordings=newSounds
 export function mixProfile(game,env){
  const tier=game.theme==='world'||game.attendance>=62000?3:({village:0,town:1,stadium:2}[game.venue]??0)
+ if(game.empty49)return {tier:0,level:.02,weather:['storm','rain'].includes(env.sky)?'rain':null}
  const size=Math.min(1,Math.sqrt((game.attendance??game.capacity??[1800,12000,50000,70000][tier])/60000))
  const wet=['storm','rain'].includes(env.sky)
  return {tier,level:(.08+tier*.045+size*.14)*(wet?.74:env.sky==='snow'?.8:1),weather:wet?'rain':env.sky==='snow'?'winter':null}
@@ -199,7 +200,7 @@ export function stadiumMix(a,out,env,score,game,cue,info){
    play(cue,cue==='half'?.38:(.16+level)*(cue==='away'?.56:cue==='miss'?.79:1))
    next=t+(cue==='half'?2:cue==='miss'?4:6)
  }
- if(t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
+ if(!game.empty49&&t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
    if(modern){
      const songs=chants32(tier,lead,env.hour).filter(k=>k!==last)
      last=songs[Math.floor(Math.random()*songs.length)]

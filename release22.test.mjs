@@ -68,11 +68,12 @@ test('promise after reload pays exactly once, listed separately and recorded in 
  const r={seed:42,goals:0,assists:0,success:2,passes:2,completedPasses:2,rating:7,score:[0,0],energyUsed:20}
  assert.ok(settle(d,r))
  assert.equal(d.kept22,1)
- assert.equal(d.cash,5)
+ const medals=(r.summary.benefits.find(([name])=>name==='Nagrody za medale')?.[1]||0)
+ assert.equal(d.cash,5+medals)
  assert.equal(account(d).other,3)
- assert.equal(r.summary.benefits.reduce((n,[,v])=>n+v,0),5)
+ assert.equal(r.summary.benefits.reduce((n,[,v])=>n+v,0),5+medals)
  assert.ok(!settle(d,r))
- assert.equal(d.cash,5)
+ assert.equal(d.cash,5+medals)
 })
 test('dates and foundation spending actually resolve promises',()=>{
  const c=player(),r={score:[0,0],summary:{}}
@@ -127,8 +128,8 @@ test('a veteran cannot sign for another year or restart after the final season',
  assert.equal(c.stage,'report')
  assert.equal(c.age,40)
 })
-test('new career has 716 unique achievement thresholds',async()=>{
+test('new career has 999 unique achievement thresholds',async()=>{
  const {badges}=await import('./stories.mjs')
  const all=badges(player())
- assert.equal(new Set(all.map(b=>b.id)).size,716)
+ assert.equal(new Set(all.map(b=>b.id)).size,999)
 })

@@ -18,6 +18,8 @@ import {room38,mates38,keys38} from './room38.mjs'
 import {stake38} from './stakes38.mjs'
 import {joys39,joy39,pickJoy39,chosen39,signature39} from './joy39.mjs'
 import {speeches39,decider39,speak39,spoken39} from './stage39.mjs'
+import {scene49,fill49,goalPanel49,report49} from './events49.mjs'
+import {past49} from './medals49.mjs'
 import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37} from './kin37.mjs'
 import {trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {styles47,steps47,level47} from './form47.mjs'
@@ -199,7 +201,7 @@ function effort47(){
 function matchPreview(){
  const f=upcoming(c),cfg=setup(c),weather=climate(c.previewSeed,1,cfg.place)
  const stake=stake38(c,f)
- return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc))+speechPanel39(stake)+effort47()+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
+ return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc)+goalPanel49(c))+speechPanel39(stake)+effort47()+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
 }
 function contractPage(){
   const w=c.world,t=w.talk
@@ -691,7 +693,7 @@ function decision(welcome){
   }
   if(contextArt[c.story]){
     const [label,pic]=contextArt[c.story]
-    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=6000?'Wywiad　/　Wybierz postawę':scene37(c.story)?.room===1?'Szatnia　/　'+(c.world?esc(team(c.world.me)):''):scene37(c.story)?.room?'Wizerunek　/　Twój wybór':c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
+    return '<article class="decision">'+panorama(eventArt(c.story,c.season),label,c.story>=7000?scene49(c.story).tag+(scene49(c.story).mode==='follow'?'　/　Ciąg dalszy':'　/　Twój wybór'):c.story>=6000?'Wywiad　/　Wybierz postawę':scene37(c.story)?.room===1?'Szatnia　/　'+(c.world?esc(team(c.world.me)):''):scene37(c.story)?.room?'Wizerunek　/　Twój wybór':c.story>=5000?'Życie prywatne　/　'+c.age+' lat':c.story>=4100?'Ciąg dalszy':c.story>=4000?'Obietnica　/　Twój wybór':'Dylemat　/　Twój wybór','major')+storyPanel(c)+'</article>'
   }
   const image=scene[c.story]??12
   const title=image>=48&&image<=53?'Media':image>=36&&image<=47?'Sztab':image>=54?'Kibice':'W drużynie'
@@ -881,7 +883,7 @@ function outcome(){
   const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary'):'')+
     (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę'):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
-  if(c.reportStep==='result'&&c.story==null)return (r.choice?panorama(r.choice.pic,'Twoja decyzja',r.choice.label,'major')+'<div class="impact">'+esc(r.choice.effects)+'</div>':'')+(w?marketPanel():end?table():'')+next
+  if(c.reportStep==='result'&&c.story==null)return (r.choice?panorama(r.choice.pic,'Twoja decyzja',r.choice.label,'major')+(r.choice.said?'<p class="said49">'+r.choice.said+'</p>':'')+'<div class="impact">'+esc(r.choice.effects)+'</div>':'')+(w?marketPanel():end?table():'')+next
   const [ours,theirs]=r.score
   const names=r.summary?[r.summary.team,r.summary.opponent]:(r.teams||'My – Rywale').split(' – ')
   const side=j=>{
@@ -900,7 +902,7 @@ function outcome(){
   const extras=c.log.filter(s=>!/^(Wypłata|Trener |Drużyna |Sponsorzy |Agent |Opaska ·|Odznaki|Strzelcy|Zawodnik meczu|Wyścig o koronę)/.test(s))
   const action=c.story!=null||market||end?btn('resultOK',c.story!=null?'OK · Przejdź do decyzji':end?'Podsumowanie sezonu':'Zobacz oferty','primary'):next
   return score+(r.stake39?panorama(r.stake39.pic,r.stake39.verdict,r.stake39.title,'cast24'):'')+
-    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+report43(r)+mvp+
+    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+report43(r)+report49(r)+mvp+
     (r.promiseResult?panorama(r.promiseArt??10,r.promiseResult.split(' · ').slice(1).join(' · '),r.promiseResult.split(' · ')[0],'cast24'):status22(c))+
     statement(r)+
     (r.injury?reportEvent(r.injury.name,r.minutes+' min gry',true,false):'')+
@@ -1175,7 +1177,7 @@ function createPlayer(){
   }
   const data=Object.fromEntries(new FormData(form))
   c=rookie(data.name.trim()||'Alex Nowak',data.role,Number(data.number))
-  Object.assign(c,{look48:{cut:Number(data.cut)||0,beard:Number(data.beard)||0,ink:[]},skin:data.skin,hair:data.hair,origin:countries.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[]})
+  Object.assign(c,{look48:{cut:Number(data.cut)||0,beard:Number(data.beard)||0,ink:[]},skin:data.skin,hair:data.hair,origin:countries.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[],past49:past49(read('ot.gallery')||[])})
   page='home';save();draw()
 }
 root.onsubmit=e=>{
@@ -1326,6 +1328,7 @@ root.onclick=e=>{
     const old=c.log.length
     if(chooseStory(c,n)){
       c.report.choice={pic,label:esc(label),effects:esc(c.log[c.log.length-old-1].split(' · ').slice(1).join(' · '))}
+      if(c.ev49?.said){c.report.choice.said=esc(fill49(c,c.ev49.said));delete c.ev49.said}
       c.reportStep='result'
     }
   }

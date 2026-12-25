@@ -17,7 +17,7 @@ const assert=require('node:assert/strict')
  const load=async()=>{await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c);await p.reload()}
  await load()
  await p.click('[data-id="profile"]')
- const panel=p.locator('.traits20')
+ const panel=p.locator('section.traits20')
  await panel.locator('summary').click()
  assert.equal(await panel.locator('.effect30').count(),9)
  await panel.locator('summary').click()

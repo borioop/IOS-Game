@@ -3964,4 +3964,989 @@ czystych kont w klubie|clean sheets for the club
 Bez przewagi|No advantage
 Sezony|Seasons
 Ostatni raz|One last time
+Tajny Mikołaj|Secret Santa
+Losujecie karteczki z czapki. Na twojej jest tylko jedno słowo: trener.|Everyone draws a slip of paper from a hat. There is only one word on yours: coach.
+Kup mu porządną walizkę na wyjazdy|Buy him a decent case for away trips
+Wręcz mu gwizdek z jego imieniem|Give him a whistle with his name on it
+Gwizdek wisi odtąd na jego szyi|The whistle has hung around his neck ever since
+Trener nie ma dziś nastroju do żartów|The coach is in no mood for jokes today
+Upiecz piernik w kształcie boiska|Bake a gingerbread pitch
+Dwa pokoje, jedna kuchnia|Two rooms, one kitchen
+szuka kogoś do podziału czynszu. Ma wygodną kanapę i bardzo głośną perkusję.|is looking for someone to share the rent. He has a comfortable sofa and a very loud drum kit.
+Wprowadź się do niego|Move in with him
+Zostań u siebie|Stay in your own place
+Warsztat czynny do piątku|Back from the garage on Friday
+oddał auto do naprawy. Mieszka po drugiej stronie miasta i wstaje pół godziny później niż ty.|has left his car at the garage. He lives across town and gets up half an hour later than you do.
+Woź go przez cały tydzień|Drive him all week
+Umów się z drugim kierowcą na zmianę|Take turns with another driver
+Turniej na konsoli|Console tournament
+Szatnia ustala, u kogo odbędzie się turniej na konsoli. Wszyscy patrzą na ciebie.|The dressing room is deciding who will host the console tournament. Everyone is looking at you.
+Zaproś wszystkich do siebie|Invite everyone round
+Zagraj jeden mecz i wracaj spać|Play one game and go to bed
+Auto nie zapala|The car won't start
+Kontrolki gasną jedna po drugiej. Za godzinę masz być na odprawie.|The dashboard lights go out one by one. The team meeting starts in an hour.
+Wezwij pomoc drogową|Call roadside assistance
+Biegnij osiem kilometrów|Run eight kilometres
+Zadzwoń po kolegę z drużyny|Ring a teammate
+Coś kłuje w udzie|A twinge in the thigh
+Trzy dni do meczu, o którym mówi całe miasto. Przy rozciąganiu coś kłuje cię w udzie.|Three days to go until the match the whole town is talking about. You feel a twinge in your thigh while stretching.
+Powiedz o tym lekarzowi|Tell the doctor
+Zagraj mimo bólu|Play through the pain
+Magnes obok boiska|The magnet beside the pitch
+W pucharze trener chce dać ci odpocząć. Na tablicy twój magnes leży obok boiska.|The coach wants to rest you in the cup. Your magnet lies beside the pitch on the tactics board.
+Obejrzyj ten mecz z trybun|Watch this one from the stands
+Poproś o grę|Ask to play
+Koperta od kierownika|An envelope from the team manager
+Kierownik drużyny podaje ci rachunek za żółtą kartkę. Sporo jak na jedno słowo do sędziego.|The team manager hands you the bill for your yellow card. A lot of money for one word to the referee.
+Zapłać bez dyskusji|Pay without a word
+Odwołaj się|Appeal
+Trener oddaje ci rachunek i mruga|The coach hands the bill back with a wink
+Odwołanie kosztowało więcej niż kartka|The appeal cost more than the card
+Wpłać podwójnie na szkółkę|Pay double to the junior school
+Opaska na jeden mecz|The armband for one match
+Kapitan skręcił kostkę. Trener kładzie opaskę na twojej szafce.|The captain has sprained his ankle. The coach puts the armband on your locker.
+Załóż ją|Put it on
+Wskaż starszego kolegę|Point to an older teammate
+Trener mówi tylko o tobie|The coach talks only about you
+Na konferencji trener od dziesięciu minut mówi tylko o tobie. Dziennikarze odwracają głowy w twoją stronę.|The coach has talked about nobody but you for ten minutes. The reporters turn their heads your way.
+Podziękuj drużynie|Thank the team
+Ukłoń się|Take a bow
+Oddaj pochwałę sztabowi|Pass the praise on to the staff
+Od niego wymagam więcej|I expect more from him
+„Od niego wymagam więcej” – mówi trener przed kamerami. Radio powtarza to co godzinę.|I expect more from him,” the coach says on camera. The radio repeats it every hour.
+Odpowiedz na boisku|Answer on the pitch
+Odpowiedz w gazecie|Answer in the newspaper
+Zapukaj do jego gabinetu|Knock on his office door
+Stara bieżnia|The old treadmill
+Nowy sezon, stara bieżnia. Fizjolog podkręca tempo i patrzy, kto zejdzie pierwszy.|New season, old treadmill. The physiologist turns up the speed and watches who gets off first.
+Zejdź jako ostatni|Be the last one off
+Trzymaj równe tempo|Keep a steady pace
+Biegnij obok najmłodszych|Run beside the youngest
+Krawat już kupiony|The tie is already bought
+Kuzynka bierze ślub w dzień treningu. Mama kupiła ci już krawat.|Your cousin is getting married on a training day. Mum has already bought you a tie.
+Poproś trenera o wolne|Ask the coach for a day off
+Wyślij prezent i zostań|Send a present and stay
+Jedź bez pytania|Go without asking
+Kawa u prezesa|Coffee with the chairman
+Prezes zaprasza cię na kawę. Pyta, czy szatnia stoi jeszcze za trenerem.|The chairman invites you for coffee. He asks whether the dressing room is still behind the coach.
+Stań za nim murem|Back him completely
+Powiedz, że gracie dla klubu|Say that you play for the club
+Przyznaj, że pora na zmianę|Admit that it is time for a change
+Kartka dłuższa niż ty|A sheet longer than you are
+Trener przygotowania rozpisał ci program siły. Kartka jest dłuższa niż ty.|The fitness coach has written you a strength programme. The sheet is longer than you are.
+Zacznij od jutra|Start tomorrow
+Weź połowę|Do half of it
+Zostań przy swoim planie|Keep to your own plan
+Ktoś musi go pilnować|Someone has to mark him
+ma zawodnika, którego nikt nie umie zatrzymać. Trener patrzy na ciebie.|have a player nobody can stop. The coach looks at you.
+Weź go na siebie|Take him on yourself
+Zaproponuj krycie na zmianę|Suggest marking him in turns
+Telefon o|A call at
+Klub zakazał wywiadów. O 22:10 dzwoni dziennikarz i obiecuje, że nie poda nazwiska.|The club has banned interviews. At 22:10 a reporter rings and promises not to name you.
+Odłóż słuchawkę|Hang up
+Opowiedz mu wszystko anonimowo|Tell him everything anonymously
+Nikt się nie domyślił|Nobody has worked it out
+Wszyscy poznali cię po ulubionym powiedzonku|Everyone recognised your favourite phrase
+Zaproś go na otwarty trening|Invite him to an open training session
+Wanna pełna piłek|A bath full of balls
+Magazyn chce cię na okładce. Pomysł fotografa: ty, wanna i dwieście piłek.|A magazine wants you on its cover. The photographer's idea: you, a bathtub and two hundred balls.
+Wejdź do wanny|Get into the bath
+Zaproponuj zdjęcie na starym boisku|Suggest a picture on the old pitch
+Odmów, jutro trening|Say no, there is training tomorrow
+Czterdziesty dziewiąty|Forty-ninth
+Portal umieszcza cię wśród pięćdziesięciu największych talentów. Jesteś czterdziesty dziewiąty.|A website lists you among the fifty greatest talents. You are forty-ninth.
+Udostępnij z dopiskiem „Jeszcze 48”|Share it with the words “48 to go”
+Powiedz, że to tylko lista|Say that it is only a list
+Powieś listę w szafce|Hang the list in your locker
+Zdjęcie z tortem|A picture with a cake
+W gazecie jest twoje zdjęcie z nocy przed meczem. Trzymasz tort, a obok śpiewa mama.|The newspaper has a photo of you from the night before the match. You are holding a cake and Mum is singing beside you.
+Pokaż całe zdjęcie z mamą|Show the whole picture with Mum
+Przeproś trenera, zanim zapyta|Apologise to the coach before he asks
+Nie komentuj|No comment
+Jutro gazeta pisze już o kimś innym|The next day they write about somebody else
+Milczenie wygląda jak przyznanie się|Silence looks like an admission
+Patelnie w powietrzu|Frying pans in the air
+Telewizja zaprasza cię do jury programu z talentami. Pierwszy uczestnik żongluje patelniami.|Television invites you to judge a talent show. The first contestant juggles frying pans.
+Zasiądź w jury|Join the jury
+Nagraj krótkie pozdrowienia|Record a short greeting
+Zostań na treningu strzałów|Stay for shooting practice
+Filmik godzinę po porażce|A clip an hour after defeat
+Telefon sam opublikował stary filmik. Tańczysz na nim godzinę po dzisiejszej porażce.|Your phone has posted an old clip by itself. It shows you dancing an hour after today's defeat.
+Usuń go i przeproś|Delete it and apologise
+Nagraj wyjaśnienie z dystansem|Record an explanation with a smile
+Kibice nauczyli się twojego tańca|The fans have learned your dance
+Nikomu nie było dziś do śmiechu|Nobody felt like laughing today
+Zadzwoń do kapitana i wyjaśnij|Ring the captain and explain
+Kosz na pranie|The laundry basket
+W sieci krąży wyzwanie: piłka z dachu autokaru prosto do kosza na pranie.|A challenge is going round: a ball from the roof of the bus straight into a laundry basket.
+Nagraj swoją próbę|Film your attempt
+Kosz się przewraca, internet szaleje|The basket falls over and the internet goes wild
+Piłka trafia kierownika drużyny. Mem żyje tydzień|The ball hits the team manager. The meme lasts a week
+Zaproś do próby całą szatnię|Get the whole dressing room to try
+Zrób sobie wolny wieczór|Take the evening off
+Tytuł na pół strony|Half a page of headline
+Felietonista pisze, że ta liga jest dla ciebie za szybka. Tytuł zajmuje pół strony.|A columnist writes that this league is too fast for you. The headline fills half the page.
+Odpowiedz golem|Answer with a goal
+Napisz mu uprzejmy list|Write him a polite letter
+Wytnij artykuł na pamiątkę|Cut the article out as a souvenir
+Kto jest liderem?|Who is the leader?
+Konferencja kadry, pierwsze pytanie z sali: kto jest liderem tej drużyny?|National team press conference, the first question from the floor: who is the leader of this team?
+Kapitan|The captain
+Ten, kto dziś biegał najwięcej|Whoever ran the most today
+Ja|Me
+Sala bije brawo|The room applauds
+Selekcjoner przestaje się uśmiechać|The national coach stops smiling
+Głosowanie do północy|Voting until midnight
+Jesteś w trójce do nagrody piłkarza miesiąca. Głosują kibice, a głosowanie kończy się o północy.|You are among the three candidates for player of the month. The fans are voting until midnight.
+Poproś kibiców o głos|Ask the fans for their votes
+Statuetka stoi na lodówce|The trophy stands on your fridge
+Zabrakło jedenastu głosów|You were eleven votes short
+Poproś o głosy na kolegę|Ask them to vote for a teammate
+Idź spać|Go to bed
+Kwota co do złotówki|Down to the last coin
+Dziennikarz zna kwotę z twojej umowy co do złotówki. Pyta, czy jesteś jej wart.|A reporter knows the exact figure in your contract. He asks whether you are worth it.
+Powiedz, że grasz dla klubu|Say that you play for the club
+Powiedz, że na nią pracujesz|Say that you have earned it
+Przekaż wypłatę szkółce|Give one wage to the junior school
+Szalik rywala|The rival's scarf
+Przed derbami ktoś znajduje twoje zdjęcie z dzieciństwa. Masz na sobie szalik rywala.|Before the derby someone finds a childhood photo of you. You are wearing the rival's scarf.
+Przyznaj się z uśmiechem|Own up with a smile
+Zrzuć winę na wujka|Blame your uncle
+Wujek potwierdza na antenie|Your uncle confirms it on air
+Wujek zaprzecza na antenie|Your uncle denies it on air
+Oddaj szalik na aukcję dla szpitala|Give the scarf to a hospital auction
+Dziesięć metrów od sędziego|Ten metres from the referee
+Uważasz, że sędzia się dziś pomylił. Mikrofon jest przy tobie, a on stoi dziesięć metrów dalej.|You think the referee got it wrong today. The microphone is in front of you and he is ten metres away.
+Powiedz to głośno|Say it out loud
+Ugryź się w język|Bite your tongue
+Podziękuj mu za mecz|Thank him for the match
+Redakcja z innego kraju|A newsroom abroad
+Dzwoni redakcja z innego kraju. Pyta, czy widzisz siebie w tamtejszej lidze.|A newsroom abroad is on the phone. They ask whether you can see yourself in their league.
+Zostaw drzwi otwarte|Leave the door open
+Powiedz, że masz tu robotę|Say that you have work to do here
+Opowiedz im o swoim mieście|Tell them about your town
+Pierwsze pytanie na żywo|The first live question
+Rozmowa na żywo z kibicami. Pierwsze pytanie: „Kiedy wreszcie zaczniesz grać?”|A live chat with the fans. The first question: “When are you finally going to start playing?”
+Odpowiedz szczerze|Answer honestly
+Zażartuj|Make a joke
+Autor pytania prosi o koszulkę|The man who asked wants your shirt
+Żart brzmiał lepiej w głowie|The joke sounded better in your head
+Pokaż swój plan treningów|Show them your training plan
+Okładka bez środka|A cover with nothing inside
+Wydawca kładzie na stole pustą książkę z twoim nazwiskiem. Pyta, jak szczera ma być.|A publisher puts an empty book with your name on the table. He asks how honest it should be.
+Napisz wszystko|Write everything
+Szatnia czyta ją na głos w autokarze|The dressing room reads it aloud on the bus
+Rozdział o szatni nikogo tam nie rozbawił|Nobody in the dressing room enjoyed the chapter about them
+Napisz wersję dla dzieci|Write a version for children
+Odłóż to na emeryturę|Leave it until you retire
+Kacper zna wszystkie gole|Kacper knows every goal
+Ośmioletni Kacper leży w szpitalu i zna wszystkie twoje gole. Pielęgniarka pisze, że pyta o ciebie codziennie.|Eight-year-old Kacper is in hospital and knows every goal you have scored. The nurse writes that he asks about you every day.
+Pojedź do niego jeszcze dziś|Go and see him today
+Wyślij koszulkę i nagranie|Send a shirt and a video
+Obiecaj mu gola|Promise him a goal
+Płótno na całą trybunę|A banner across the stand
+Na trybunie rozwijają płótno wielkości boiska do siatkówki. To twoja twarz, tylko nos trochę za duży.|They unroll a banner the size of a volleyball court. It is your face, only the nose is a little too big.
+Podziękuj golem|Thank them with a goal
+Pomóż im je zwinąć po meczu|Help them roll it up after the match
+Poproś o płótno całej drużyny|Ask for one with the whole team
+Oddaj koszulkę|Hand over the shirt
+Przy zmianie słychać gwizdy. Ktoś w pierwszym rzędzie trzyma kartkę: „Oddaj koszulkę”.|There are whistles as you come off. Someone in the front row holds up a sign: “Hand over the shirt”.
+Zdejmij ją i mu oddaj|Take it off and give it to him
+Bij trybunom brawo|Applaud the stands
+Odpowiedz przy następnym golu|Answer with your next goal
+Zupa i jedno trudne pytanie|Soup and one hard question
+Klub kibica zaprasza cię w piątek do swojej świetlicy. Obiecują zupę i jedno trudne pytanie.|The supporters' club invites you to its common room on Friday. They promise soup and one hard question.
+Zostań do ostatniego pytania|Stay until the last question
+Wpadnij z dwoma kolegami|Drop in with two teammates
+Zaproś ich na trening|Invite them to training
+Urodzinowe życzenie|A birthday wish
+Dziewczynka z dziecięcej eskorty mówi, że w dniu następnego meczu ma urodziny. Chciałaby gola.|A girl from the children's escort says that the next match is on her birthday. She would like a goal.
+Obiecaj jej gola|Promise her a goal
+Obiecaj jej koszulkę|Promise her a shirt
+Chłopak w kapciach|A lad in slippers
+W ostatniej minucie na murawę wbiegł chłopak w kapciach. Chce zdjęcia, a ochrona jest trzy kroki za nim.|In the last minute a lad in slippers ran onto the pitch. He wants a photo and security is three steps behind him.
+Zrób sobie z nim zdjęcie|Pose for the photo
+Odprowadź go do ochrony|Walk him over to security
+Trybuna milczy|A silent stand
+Trybuna milczy od pierwszego gwizdka. Na płocie wisi żądanie zmiany zarządu.|The stand has been silent since kick-off. A banner on the fence demands a new board.
+Podejdź i ich wysłuchaj|Go over and listen
+Powiedz, że gracie dla wszystkich|Say that you play for everyone
+Zaproś obie strony do szatni|Invite both sides to the dressing room
+Cztery piętra|Four storeys
+Miasto chce namalować cię na ścianie kamienicy. Cztery piętra, od piwnicy po dach.|The town wants to paint you on the wall of a house. Four storeys, from the cellar to the roof.
+Zgódź się|Agree
+Poproś o mural całej drużyny|Ask for a mural of the whole team
+Dawne trybuny|Your old stands
+W następnym meczu grasz przeciw dawnemu klubowi. Tam wciąż pamiętają twoją przyśpiewkę.|In the next match you face your old club. They still remember your song there.
+Obiecaj, że nie będziesz świętować|Promise not to celebrate
+Świętuj za dwóch|Celebrate twice as hard
+Zajrzyj do dawnej szatni|Look into your old dressing room
+Dziewięć godzin w autobusie|Nine hours on a bus
+Czterystu kibiców jechało za wami dziewięć godzin. Ochrona już gasi światła.|Four hundred fans travelled nine hours to follow you. Security is already switching off the lights.
+Podejdź i oddaj koszulkę|Go over and give away your shirt
+Kup im wszystkim herbatę na drogę|Buy them all tea for the road
+Zejdź pod prysznic|Head for the shower
+Telefon brzęczy bez przerwy|The phone won't stop buzzing
+Po czerwonej kartce telefon nie przestaje brzęczeć. Nikt nie pisze miłych rzeczy.|Your phone has not stopped buzzing since the red card. Nobody is writing anything nice.
+Oddaj go kierownikowi na tydzień|Hand it to the team manager for a week
+Odpowiedz najostrzejszemu|Reply to the harshest one
+Kończycie rozmowę o piłce o drugiej w nocy|You end up talking football until two in the morning
+Twoja odpowiedź jest już na koszulkach|Your reply is already printed on T-shirts
+Przeczytaj drużynie najlepsze obelgi|Read the best insults to the team
+Ten sam termos od sześćdziesięciu lat|The same flask for sixty years
+Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i ten sam termos.|Mr Henryk has been coming to matches for sixty years. Always the same seat and the same flask.
+Zaproś go na trening|Invite him to training
+Obejrzyj z nim mecz rezerw|Watch a reserve match with him
+Załatw mu krzesełko z tabliczką|Get him a seat with a name plate
+Pole po ziemniakach|A potato field
+Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|The pitch looks like a field after the potato harvest. The club is collecting money for new grass.
+Dołóż się do zbiórki|Chip in
+Zorganizuj mecz pokazowy|Organise an exhibition match
+Zgłoś się do grabienia|Volunteer to rake
+Dwudziestu pod bramą|Twenty at the gate
+Po derbach pod bramą czeka dwudziestu ludzi. Nie przyszli po autografy.|Twenty people are waiting at the gate after the derby. They have not come for autographs.
+Wyjdź do nich sam|Go out to them alone
+Po godzinie częstują cię kanapką|An hour later they offer you a sandwich
+Rozmowa kończy się po jednym zdaniu|The talk ends after one sentence
+Wyjdź z kapitanem|Go out with the captain
+Zostaw to klubowi|Leave it to the club
+Wełniana koszulka|The woollen shirt
+Klub kończy sto lat. Dostajesz koszulkę z wełny i prośbę o krótkie przemówienie.|The club is one hundred years old. You are given a woollen shirt and asked for a short speech.
+Powiedz coś od serca|Speak from the heart
+Oddaj głos pani z pralni|Let the laundry lady speak
+Zagraj w wełnie sparing legend|Play in the legends' match in wool
+Zna twój numer buta|He knows your shoe size
+Kibic rywali krzyczał ci nad uchem przez cały mecz. Zna nawet twój numer buta.|A rival fan shouted in your ear for the whole match. He even knows your shoe size.
+Zaproś go na herbatę|Invite him for a cup of tea
+Podziękuj mu za uwagę|Thank him for his attention
+Obiecaj mu gola w następnym meczu|Promise him a goal in the next match
+Drożdżówki bez limitu|Unlimited buns
+Piekarnia z twojej ulicy chce zostać sponsorem. Daje niewiele, za to drożdżówki bez limitu.|The bakery on your street wants to sponsor you. It pays little, but the buns are unlimited.
+Zostań jej twarzą|Become its face
+Poczekaj na większą firmę|Wait for a bigger company
+Po tygodniu dzwoni hurtownia sprzętu|A week later a sports supplier calls
+Telefon milczy, a drożdżówki pachną|The phone is silent and the buns smell good
+Weź drożdżówki dla szatni|Take buns for the dressing room
+Sesja, która potrwa godzinę|A shoot that will take an hour
+Sponsor zaplanował zdjęcia na dzień przed meczem. Obiecuje, że potrwają godzinę. Zawsze tak mówi.|The sponsor has booked a photo shoot for the day before the match. He promises it will take an hour. He always says that.
+Przyjdź i się uśmiechaj|Turn up and smile
+Przełóż na dzień po meczu|Move it to the day after
+Zaproś fotografa na trening|Invite the photographer to training
+Dziesięć kartonów butów|Ten boxes of boots
+Producent butów przysłał dziesięć kartonów. Ty wciąż grasz w swojej starej parze.|The boot maker has sent ten boxes. You still play in your old pair.
+Załóż nową parę|Wear a new pair
+Zostań przy starych|Stick with the old ones
+Doradź im przy podeszwie|Advise them on the sole
+Rola życia|The role of a lifetime
+Scenariusz reklamy: przebrany za parówkę wykonujesz rzut karny.|The script of the advert: dressed as a hot dog, you take a penalty.
+Zagraj to z pełną powagą|Play it with a straight face
+Poproś o inny kostium|Ask for another costume
+Zostajesz musztardą. To awans|You become the mustard. It is a promotion
+Reżyser dzwoni do kogoś innego|The director rings somebody else
+Podziękuj i wróć na trening|Say no and go back to training
+Punkt siódmy umowy|Clause seven
+Sponsor przysyła pismo. Twoje ostatnie nocne zdjęcie łamie punkt siódmy umowy.|The sponsor sends a letter. Your latest night-time photo breaks clause seven of the contract.
+Przeproś osobiście|Apologise in person
+Wyślij agenta|Send your agent
+Zaproponuj dzień dla dzieci pracowników|Offer a day for the employees' children
+Doradca w białych butach|The adviser in white shoes
+Doradca w białych butach obiecuje dwadzieścia procent zysku w miesiąc. Podpisać trzeba dziś.|An adviser in white shoes promises twenty per cent profit in a month. You have to sign today.
+Pokaż papiery prawniczce|Show the papers to a lawyer
+Prawniczka znalazła trzy fałszywe pieczątki|The lawyer found three forged stamps
+Podpisz od ręki|Sign on the spot
+Pieniądze naprawdę wróciły. Nikt nie wie jak|The money really came back. Nobody knows how
+Numer doradcy już nie istnieje|The adviser's number no longer exists
+Odprowadź go do drzwi|Show him the door
+Pomyłka o jedno zero|Off by one zero
+Księgowy pomylił się o jedno zero. Urząd pisze uprzejmie, ale grubą czcionką.|Your accountant was off by one zero. The tax office writes politely, but in bold type.
+Zapłać od razu z odsetkami|Pay at once with interest
+Zatrudnij porządną księgową|Hire a proper accountant
+Takie listy już nie przyjdą|There will be no more letters like this
+Kawa na lotniskach|Airport coffee
+Agent chce wyższej prowizji. Mówi, że ceny kawy na lotniskach są straszne.|Your agent wants a higher commission. He says that coffee prices at airports are terrible.
+Zaproponuj premię od wyniku|Offer a performance bonus
+Agent zamawia dużą kawę|The agent orders a large coffee
+Agent nie odbiera przez trzy dni|The agent does not answer for three days
+Kup mu termos|Buy him a flask
+Wizytówka w bucie|A card in your boot
+Obcy agent zostawił wizytówkę w twoim bucie. Obiecuje klub, o którym marzysz.|A strange agent has left his card in your boot. He promises the club of your dreams.
+Spotkaj się z nim|Meet him
+Tym razem to nie były tylko obietnice|For once these were not just promises
+Trener widział was przez szybę kawiarni|The coach saw you through the café window
+Oddaj wizytówkę swojemu agentowi|Give the card to your own agent
+Awans szybszy niż konto|Promoted faster than the bank
+Klub awansował szybciej niż jego konto. Prezes prosi, żebyście poczekali na premię.|The club was promoted faster than its bank account. The chairman asks you to wait for your bonus.
+Poczekaj|Wait
+Prezes wypłaca zaległą premię za awans|The chairman pays the promotion bonus at last
+Poproś o wypłatę teraz|Ask to be paid now
+Przekaż premię pracownikom klubu|Give the bonus to the club staff
+Trzeci mecz bez wypłaty|Three matches without pay
+Trzeci mecz bez wypłaty dla drużyny. Magazynier pożycza wam na autobus.|Three matches without pay for the team. The kit man lends you money for the bus.
+Przyłącz się do protestu szatni|Join the dressing-room protest
+Klub wyrównuje zaległe pensje|The club settles the unpaid wages
+Graj dalej|Keep playing
+Zaproś magazyniera na kolację|Invite the kit man to dinner
+Czerwona kokarda|The red bow
+Dealer płaci za jedno zdjęcie w nowym aucie. Obok stoi już czerwona kokarda.|A car dealer will pay for one photo in a new car. The red bow is already there.
+Pozuj z kokardą|Pose with the bow
+Poproś o auto dla szkółki|Ask for a van for the junior school
+Przyjedź na zdjęcia rowerem|Arrive on a bicycle
+Uchylone drzwi|The door is ajar
+Wracasz z wyjazdu, a drzwi są uchylone. Zniknęła półka z pucharami z juniorów.|You come home from an away game and the door is ajar. The shelf with your junior cups is gone.
+Załóż porządny alarm|Fit a proper alarm
+Szukaj pucharów z kibicami|Search for the cups with the fans
+Puchary wracają w reklamówce. Były na targu|The cups come back in a carrier bag. They were at the market
+Znalazła się tylko półka|Only the shelf turned up
+Podpis pod kredytem|A signature on a loan
+kupuje mieszkanie i prosi cię o poręczenie kredytu. Długopis już trzyma w ręce.|is buying a flat and asks you to guarantee the loan. He already has the pen in his hand.
+Kolega spłaca raty co do dnia|He pays every instalment on the day
+Bank dzwoni do ciebie, nie do niego|The bank rings you, not him
+Znajdź mu doradcę|Find him an adviser
+Powiedz wprost, że nie podpiszesz|Tell him straight that you won't sign
+O trzy punkty wolniejszy|Three points slower
+Wydawca gry chce cię na okładce. W grze masz Szybkość o trzy punkty niższą niż w życiu.|A video game publisher wants you on the cover. In the game your Speed is three points lower than in real life.
+Stań na okładce|Be on the cover
+Zgódź się, jeśli poprawią Szybkość|Agree if they fix your Speed
+Dodali ci nawet jeden punkt gratis|They even added one point for free
+Okładkę dostał bramkarz|The goalkeeper got the cover
+Oddaj miejsce legendzie klubu|Give your place to a club legend
+Mecz, w którym nikt nie broni|A match without defenders
+Mecz gwiazd wypada w dniu, w którym miałeś odpoczywać. Płacą dobrze i nikt tam nie broni.|The all-star match falls on your day off. The pay is good and nobody defends.
+Zagraj cały mecz|Play the whole match
+Zagraj połowę na cel charytatywny|Play one half for charity
+Zostań w domu|Stay at home
+Dwie firmy, dwie stopy|Two companies, two feet
+Dwie firmy chcą ubrać twoje stopy. Jedna płaci więcej, druga robi wygodniejsze buty.|Two companies want your feet. One pays more, the other makes more comfortable boots.
+Weź pieniądze|Take the money
+Weź wygodę|Take the comfort
+Plama z trawy|A grass stain
+Kolekcjoner chce kupić koszulkę z twojego debiutu. Wciąż ma plamę z trawy.|A collector wants to buy the shirt from your debut. It still has a grass stain.
+Sprzedaj ją|Sell it
+Oddaj ją do muzeum klubu|Give it to the club museum
+Wystaw ją na aukcję dla szpitala|Put it in a hospital auction
+Klucz, który niczego nie otwiera|A key that opens nothing
+Burmistrz wręcza ci klucz do miasta i czek na wybrany cel. Klucz niczego nie otwiera.|The mayor gives you the key to the town and a cheque for a cause of your choice. The key opens nothing.
+Wybierz szkołę|Choose the school
+Wybierz schronisko dla zwierząt|Choose the animal shelter
+Wybierz boisko na osiedlu|Choose the neighbourhood pitch
+Szyld już zamówiony|The sign is already ordered
+Tata chce otworzyć sklep sportowy z twoim nazwiskiem. Szyld już zamówił.|Dad wants to open a sports shop with your name on it. He has already ordered the sign.
+Zainwestuj|Invest
+Sklep rodziców wychodzi na plus|Your parents' shop makes a profit
+Pomóż przy otwarciu|Help with the opening
+Poproś, żeby jeszcze poczekał|Ask him to wait a little longer
+Zbiórka na zdrowe kolano|A collection for a healthy knee
+Ktoś podszywa się pod ciebie i zbiera pieniądze na leczenie twojego kolana. Kolano masz zdrowe.|Someone is pretending to be you and collecting money to treat your knee. Your knee is fine.
+Nagraj ostrzeżenie od razu|Record a warning at once
+Zgłoś sprawę policji i bankowi|Report it to the police and the bank
+Oddaj ludziom ich pieniądze|Pay people their money back
+Umowa i koperta|A contract and an envelope
+Prezes kładzie na stole gotową umowę na kolejny rok. Obok leży koperta z premią.|The chairman puts a finished contract for another year on the table. Next to it is an envelope with a bonus.
+Podpisz bez targów|Sign without haggling
+Poproś o czas do namysłu|Ask for time to think
+Człowiek z notesem|The man with a notebook
+W sektorze gości siedzi człowiek z notesem.|A man with a notebook is sitting in the away section.
+przysięga, że to skaut większego klubu.|swears he is a scout from a bigger club.
+Zagraj pod jego notes|Play for his notebook
+Zagraj dla drużyny|Play for the team
+Dwadzieścia minut do północy|Twenty minutes to midnight
+Za dwadzieścia minut zamyka się okno transferowe. Dzwoni agent: jest klub, ale trzeba decydować teraz.|The transfer window closes in twenty minutes. Your agent calls: there is a club, but you must decide now.
+Poproś o szczegóły|Ask for the details
+Zostań tu, gdzie jesteś|Stay where you are
+Oferta z radia|An offer on the radio
+Prezes odrzucił ofertę za ciebie i nic ci nie powiedział. Dowiadujesz się z radia.|The chairman has turned down an offer for you and said nothing. You hear about it on the radio.
+Przyjmij to spokojnie|Take it calmly
+Poproś publicznie o zgodę na odejście|Ask in public to be allowed to leave
+Poproś o podwyżkę|Ask for a pay rise
+Prezes podpisuje, nie patrząc na kwotę|The chairman signs without looking at the figure
+Prezes włącza radio głośniej|The chairman turns the radio up
+Inny szalik|A different scarf
+Dzwoni dyrektor odwiecznego rywala. Oferuje dużo i pyta, czy umiesz zmienić szalik.|The director of your oldest rivals calls. He offers a lot and asks whether you can change your scarf.
+Posłuchaj oferty|Hear him out
+Odłóż słuchawkę i powiedz o tym kibicom|Hang up and tell the fans
+Odłóż słuchawkę i milcz|Hang up and say nothing
+Samolot wyślą sami|They will send the plane
+Klub z niższej ligi za granicą płaci trzy razy tyle co twój. Samolot wyślą po ciebie sami.|A lower-league club abroad pays three times what yours does. They will even send the plane.
+Zobacz ich ofertę|Look at their offer
+Powiedz, że chcesz grać z najlepszymi|Say that you want to play with the best
+Wyjście awaryjne|The emergency exit
+Agent chce wpisać do umowy niską kwotę odstępnego. „To jak wyjście awaryjne” – mówi.|Your agent wants a low release fee in the contract. “It is like an emergency exit,” he says.
+Wpisz ją|Put it in
+Zostań bez niej|Do without it
+Ślad na zdjęciu|A mark on the scan
+Lekarz nowego klubu znajduje na zdjęciu ślad starego urazu. Pyta, kiedy to było.|The new club's doctor finds the mark of an old injury on the scan. He asks when it happened.
+Opowiedz wszystko po kolei|Tell him everything
+Poproś o dodatkowe badania|Ask for more tests
+Dach nad trybuną|A roof over the stand
+Klub potrzebuje pieniędzy na dach trybuny. Prezes mówi wprost: najwięcej wart jesteś ty.|The club needs money for a roof over the stand. The chairman is blunt: you are worth the most.
+Zgódź się na sprzedaż|Agree to be sold
+Zostań i zagraj za ten dach|Stay and play for that roof
+Dołóż się do dachu|Help pay for the roof
+Akt urodzenia babci|Grandma's birth certificate
+Dzwoni selekcjoner innej kadry|The coach of another national team calls
+Znalazł akt urodzenia twojej babci.|He has found your grandmother's birth certificate.
+Zagraj dla kraju babci|Play for Grandma's country
+Zostań przy swojej kadrze|Stay with your own team
+Noga w górze|A leg in the air
+Leżysz z nogą w górze, a klub przysyła umowę na rok. Stawka ta sama, uśmiechy trochę mniejsze.|You are lying with your leg up and the club sends a one-year contract. The same wage, slightly smaller smiles.
+Podpisz i śpij spokojnie|Sign and sleep well
+Zaczekaj, aż wrócisz na boisko|Wait until you are back on the pitch
+Drugie krzesło|The second chair
+Trener proponuje ci drugie krzesło obok swojego. Dalej grasz, ale po treningu rozkładasz pachołki.|The coach offers you the second chair next to his. You keep playing, but after training you put out the cones.
+Przyjmij krzesło|Take the chair
+Zostań tylko piłkarzem|Stay just a footballer
+Ten sam telefon co zimą|The same call every winter
+Zima, kolana i ten sam co roku telefon od taty: jeszcze jeden sezon czy już koniec?|Winter, knees and the same call from Dad every year: one more season or is that it?
+Jeszcze jeden|One more
+Ten jest ostatni|This is the last one
+Zapytaj o to kolana|Ask your knees
+Trzydzieści osiem i dwie kreski|Thirty-eight point two
+Termometr pokazuje trzydzieści osiem i dwie kreski. Mecz tuż-tuż, a herbata stygnie.|The thermometer shows thirty-eight point two. The match is close and your tea is getting cold.
+Zostań w łóżku|Stay in bed
+Zagraj mimo gorączki|Play with a fever
+Puchnie, ale powoli|Swelling, but slowly
+Na treningu ktoś stanął ci na kostce. Puchnie, ale powoli.|Someone stepped on your ankle in training. It is swelling, but slowly.
+Lód i dwa dni spokoju|Ice and two quiet days
+Owiń ją i trenuj dalej|Tape it and train on
+Dwa plany na jednej kartce|Two plans on one sheet
+Uraz wraca przy każdym sprincie. Lekarz rysuje dwa plany: zabieg i przerwa albo leczenie w biegu.|The injury comes back with every sprint. The doctor draws two plans: surgery and a break, or treatment as you go.
+Zrób zabieg|Have the surgery
+Lecz się i graj|Get treatment and play
+Najnudniejsze ćwiczenia|The most boring exercises
+Fizjoterapeutka rozkłada gumy, piłkę i stoper. Mówi, że nudne ćwiczenia są najlepsze.|The physio lays out bands, a ball and a stopwatch. She says that boring exercises are the best.
+Zrób wszystko co do sekundy|Do everything to the second
+Zrób tylko te, które lubisz|Do only the ones you like
+Ile minut dasz radę?|How many minutes can you manage?
+Pierwszy mecz po przerwie za tobą. Trener pyta, ile minut dasz radę w następnym.|Your first match back is done. The coach asks how many minutes you can manage in the next one.
+Całe dziewięćdziesiąt|All ninety
+Pół godziny na początek|Half an hour to start with
+Sto dwanaście pęknięć|One hundred and twelve cracks
+Przed tobą finał, a sufit w hotelu ma dokładnie sto dwanaście pęknięć.|The final is ahead of you and the hotel ceiling has exactly one hundred and twelve cracks.
+Zaparz melisę i czytaj|Make herbal tea and read
+Obudź kolegę do rozmowy|Wake a teammate for a talk
+Obejrzyj finał sprzed lat|Watch an old final
+Trzy kilogramy wakacji|Three kilos of holiday
+Po wakacjach waga pokazuje trzy kilogramy więcej. Babcia mówi, że nareszcie wyglądasz zdrowo.|After the holidays the scales show three kilos more. Grandma says you look healthy at last.
+Biegaj przed śniadaniem|Run before breakfast
+Przejdź na dietę klubu|Go on the club's diet
+Zostaw to sezonowi|Leave it to the season
+Stopa na kartonie|A foot on cardboard
+Fizjoterapeutka odrysowuje twoją stopę na kartonie. Nowe wkładki trzeba rozchodzić.|The physio draws round your foot on a piece of cardboard. The new insoles need breaking in.
+Zacznij je nosić|Start wearing them
+Płuca jak dzwon|Lungs like a bell
+Wyniki badań: płuca jak dzwon, żelazo trochę poniżej normy.|The test results: lungs like a bell, iron slightly below normal.
+Jedz według kartki od lekarza|Eat what the doctor wrote down
+Poproś babcię o buraki|Ask Grandma for beetroot
+Wynik pamiętasz, minuty nie|You remember the score, not the minute
+W polu karnym zderzyliście się głowami. Pamiętasz wynik, ale nie pamiętasz minuty.|You clashed heads in the penalty area. You remember the score, but not the minute.
+Daj się zbadać|Let the doctor check you
+Zapytaj, kiedy możesz wrócić|Ask when you can return
+Po wstrząsie mózgu decyduje lekarz. To jedyna decyzja bez dyskusji|After a concussion the doctor decides. It is the one decision nobody argues with
+Nogi ważą tyle co autokar|Legs as heavy as the bus
+Masz za sobą już|You have already played
+meczów w tym sezonie. Nogi ważą tyle co autokar.|matches this season. Your legs weigh as much as the bus.
+Poproś o wolny mecz|Ask for a match off
+Zaciśnij zęby|Grit your teeth
+Skróć treningi|Shorten your training
+Pozycja gołębia|The pigeon pose
+Klub zatrudnił instruktorkę jogi. Stoper już utknął w pozycji gołębia.|The club has hired a yoga teacher. The centre-back is already stuck in the pigeon pose.
+Zapisz się na miesiąc|Sign up for a month
+Uwolnij stopera|Free the centre-back
+Trzy telefony i ani jednego do ciebie|Three calls and none to you
+Uraz przytrafił ci się na kadrze. Klub dzwoni do federacji, federacja do klubu, a nikt do ciebie.|You got injured on national duty. The club rings the federation, the federation rings the club and nobody rings you.
+Wracaj leczyć się w klubie|Go back to the club for treatment
+Zostań z lekarzem kadry|Stay with the national team doctor
+Połącz ich w jednej rozmowie|Put them on one call
+Po godzinie wymieniają się przepisami|An hour later they are swapping recipes
+Obie strony odkładają słuchawkę|Both sides hang up
+Proszek na wszystko|The powder for everything
+W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|A parcel from an unknown company contains a powder “for everything”. Half of the ingredients are missing from the label.
+Zanieś go lekarzowi klubu|Take it to the club doctor
+W środku było coś z listy zakazanej|There was something from the banned list in it
+Wyrzuć go do kosza|Throw it away
+Spróbuj jednej łyżeczki|Try one spoonful
+To była zwykła glukoza|It was ordinary glucose
+Kontrola antydopingowa. Sześć tygodni zawieszenia|A doping test. Six weeks of suspension
+Mecz kończy się w czwartek|The match ends on Thursday
+Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|After thirty a match does not end until Thursday. The physio suggests a new plan.
+Mniej treningów, więcej odnowy|Less training, more recovery
+Trenuj jak dawniej|Train as you always have
+Drugi telefon|The second phone
+trzeci raz podał prosto do rywala i nie wyglądał na zdziwionego. Po meczu chowa drugi telefon.|passed straight to an opponent for the third time and did not look surprised. After the match he hides a second phone.
+Porozmawiaj z nim w cztery oczy|Talk to him in private
+Zgłoś to klubowi|Report it to the club
+Poproś o pomoc kapitana|Ask the captain for help
+oddaje ci drugi telefon. „Przyszli do mojego brata” – mówi. „Co teraz?”|gives you the second phone. “They came to see my brother,” he says. “What now?”
+Idźcie razem na policję|Go to the police together
+Zaprowadź go do prezesa|Take him to the chairman
+Wystarczy się przewrócić|You only have to fall over
+Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.|The opposing defenders pull shirts. Someone on the bench whispers that in the box you only have to fall over.
+Graj każdą akcję do końca|Play every move to the end
+Powiedz na odprawie, że tak nie gracie|Say in the team talk that you don't play that way
+Przewróć się przy pierwszym kontakcie|Go down at the first touch
+Tym razem nikt nic nie powiedział|This time nobody said anything
+Powtórka krąży po sieci z muzyką z baletu|The replay goes round the internet set to ballet music
+Czego nie widział sędzia|What the referee did not see
+Na powtórce widać to, czego nie widział sędzia. Przed twoim golem piłka musnęła ci rękę.|The replay shows what the referee did not see. The ball brushed your hand before your goal.
+Przyznaj się przed kamerą|Own up on camera
+Dostajesz nagrodę fair play|You receive the fair play award
+Powiedz o tym trenerowi|Tell the coach
+Milcz i licz na szczęście|Say nothing and hope
+Nikt nie obejrzał powtórki do końca|Nobody watched the replay to the end
+Zdjęcie w powiększeniu jest na pierwszej stronie|The enlarged picture is on the front page
+Prezent bez zobowiązań|A gift with no strings
+W twojej szafce leży zegarek od obcego agenta. „Bez zobowiązań” – napisał trzy razy.|There is a watch from a strange agent in your locker. “No strings attached,” he wrote three times.
+Odeślij go jeszcze dziś|Send it back today
+Oddaj go na aukcję dla szpitala|Give it to a hospital auction
+Załóż go na rękę|Put it on
+Agent od zegarka siedzi w twojej kawiarni. Pyta, czy dobrze chodzi i czy porozmawiacie o umowie.|The agent with the watch is sitting in your café. He asks whether it keeps good time and whether you can talk about a contract.
+Oddaj mu równowartość i wyjdź|Pay him what it is worth and leave
+Posłuchaj go|Hear him out
+Tylko jedna godzina|Just one hour
+Wieczór przed meczem drużyna pisze: „Tylko jedna godzina”. Jest 22:40.|The night before the match the team texts: “Just one hour.” It is 22:40.
+Idź z nimi|Go with them
+Wracacie przed północą. Prawie|You are back before midnight. Almost
+Trener też był głodny o tej porze|The coach was hungry at that hour too
+Zaproś ich na śniadanie po meczu|Invite them to breakfast after the match
+Kolano na zawołanie|A knee on demand
+Kadra gra na drugim końcu Europy. Wystarczyłoby powiedzieć, że boli cię kolano.|The national team plays on the other side of Europe. All you would have to say is that your knee hurts.
+Jedź i zagraj|Go and play
+Poproś selekcjonera wprost o wolne|Ask the national coach for a rest
+Selekcjoner docenia szczerość|The coach values your honesty
+W słuchawce zapada długa cisza|There is a long silence on the line
+Powiedz, że boli|Say that it hurts
+Nikt o nic nie pyta|Nobody asks any questions
+Ktoś nagrał cię na rowerze|Someone filmed you on a bicycle
+Skład godzinę wcześniej|The line-up an hour early
+Dziennikarz proponuje pieniądze za skład podany godzinę wcześniej. Twierdzi, że robią to wszyscy.|A reporter offers money for the line-up an hour early. He claims that everyone does it.
+Odmów i uprzedź trenera|Refuse and warn the coach
+Podaj mu skład trampkarzy|Give him the under-twelves' line-up
+Sprzedaj skład|Sell the line-up
+Przelew przychodzi bez tytułu|The money arrives without a reference
+Trener podał ci fałszywy skład. Tylko tobie|The coach gave you a false line-up. Only you
+Przeprosił trzy razy|He apologised three times
+Ten sam obrońca kopnął cię trzy razy. Za każdym razem przepraszał z uśmiechem.|The same defender kicked you three times. Each time he apologised with a smile.
+Odpowiadaj tylko golami|Answer only with goals
+Pokaż nagranie trenerowi|Show the coach the video
+Poczekaj na niego w tunelu|Wait for him in the tunnel
+Kończy się na wymianie spojrzeń|It ends with an exchange of looks
+Kamera w tunelu działała. Mecz zawieszenia|The tunnel camera was working. A one-match ban
+Prezent od sędziego|A gift from the referee
+Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|The penalty you scored was a gift from the referee. You know it and so does the whole stadium.
+Przeproś bramkarza rywali|Apologise to their goalkeeper
+Ciesz się z wyniku|Enjoy the result
+Koło, którego nie było|The tyre that never was
+zaspał na odprawę. Prosi, żebyś powiedział trenerowi, że razem zmienialiście koło.|overslept for the team meeting. He asks you to tell the coach that you were changing a tyre together.
+Kryj go|Cover for him
+Trener pyta tylko, które koło|The coach only asks which wheel
+Każdy z was wskazał inne koło|Each of you pointed at a different wheel
+Namów go, żeby się przyznał|Persuade him to own up
+Budź go odtąd codziennie|Wake him every day from now on
+Nie da się tego bronić|You can't defend that
+napisał w sieci coś, czego nie da się bronić. Szatnia prosi, żebyś go poparł.|has posted something that cannot be defended. The dressing room asks you to support him.
+Odetnij się od wpisu|Distance yourself from the post
+Namów go, żeby go skasował|Persuade him to delete it
+Wyłącz telefon do rana|Switch your phone off until morning
+Auto bez tablic|A car without plates
+Wysłannik innego klubu czeka na parkingu w aucie bez tablic. Ma teczkę i miętowe cukierki.|An envoy from another club is waiting in the car park in a car without plates. He has a briefcase and mints.
+Zajrzyj do teczki|Look into the briefcase
+Nikt was nie widział|Nobody saw you
+Parking ma kamerę. Klub ma karę|The car park has a camera. You have a fine
+Weź tylko cukierka|Just take a mint
+Przyjaciel po drugiej stronie|A friend on the other side
+W następnym meczu naprzeciw ciebie stanie przyjaciel z juniorów. Dopiero wrócił po kontuzji kolana.|In the next match you will face a friend from the juniors. He has only just returned from a knee injury.
+Graj twardo, ale czysto|Play hard but clean
+Zadzwoń do niego przed meczem|Ring him before the match
+Obiecaj sobie, że go oszczędzisz|Promise yourself to go easy on him
+Podanie, którego nie było|The pass that wasn't yours
+Telewizja przypisała ci piękne podanie. Zagrał je|Television credited you with a beautiful pass. It was played by
+i właśnie to ogląda.|and he is watching right now.
+Sprostuj to na antenie|Put it right on air
+Uśmiechnij się tajemniczo|Smile mysteriously
+Kolega puszcza ci oko|He gives you a wink
+W szatni nikt nie podaje ci ręcznika|Nobody in the dressing room passes you a towel
+Pierwszy gwizdek czy ławka|First whistle or the bench
+Trener pyta, jak wolisz zacząć następny mecz: od pierwszego gwizdka czy z ławki.|The coach asks how you would like to start the next match: from the first whistle or from the bench.
+Od pierwszego gwizdka|From the first whistle
+Z ławki, na zmęczonych rywali|From the bench, against tired legs
+Chmury nad stadionem|Clouds over the stadium
+Prognoza na następny mecz: ulewa od pierwszej minuty. Kierownik wykłada na stół dwa rodzaje korków.|The forecast for the next match: heavy rain from the first minute. The kit man lays out two kinds of studs.
+Wkręć długie korki|Screw in the long studs
+Zostań przy krótkich i biegaj więcej|Keep the short ones and run more
+Bramkarz z ośmioma rękami|A goalkeeper with eight arms
+Bramkarz drużyny|The goalkeeper of
+jest w formie życia. Gazeta narysowała go z ośmioma rękami.|is in the form of his life. The newspaper has drawn him with eight arms.
+Zapowiedz, że go pokonasz|Announce that you will beat him
+Obejrzyj wszystkie jego mecze|Watch all of his matches
+Dorysuj mu dziewiątą rękę|Draw him a ninth arm
+Zna twój ulubiony róg|He knows your favourite corner
+W bramce rywali stanie dawny kolega. Zna twój ulubiony róg, bo razem zostawaliście po treningu.|A former teammate will be in goal for the opposition. He knows your favourite corner, because you used to stay after training together.
+Przećwicz drugi róg|Practise the other corner
+Strzelaj tam co zawsze|Shoot where you always do
+Wyślij mu wasze stare zdjęcie|Send him your old photo
+Bardzo duży tort|A very large cake
+Następny mecz będzie twoim|The next match will be number
+w karierze. Klub szykuje opaskę i bardzo duży tort.|of your career. The club is preparing an armband and a very large cake.
+Załóż opaskę|Wear the armband
+Podziel tort z pracownikami klubu|Share the cake with the club staff
+Człowiek od bramy|The man at the gate
+Odszedł pan, który przez czterdzieści lat otwierał wam bramę. Przed meczem będzie minuta ciszy.|The man who opened the gate for you for forty years has passed away. There will be a minute's silence before the match.
+Zagrajcie dla niego|Play for him
+Zanieś rodzinie koszulkę z podpisami|Take a signed shirt to his family
+Tekst już napisany|The text is already written
+Brakuje ci jednego gola do liczby|You are one goal short of
+Rzecznik klubu już napisał tekst.|The press officer has already written the text.
+Strzel go jak najszybciej|Score it as soon as possible
+Poproś, żeby go skasował|Ask him to delete it
+Korona dla kolegi|A crown for a teammate
+walczy o koronę króla strzelców. Do końca sezonu zostało tylko kilka kolejek.|is chasing the top scorer's crown. Only a few rounds are left this season.
+Obiecaj mu trzy podania|Promise him three passes
+Graj swoje|Play your own game
+Kierownik słucha radia|The team manager listens to the radio
+Walczysz o koronę króla strzelców.|You are chasing the top scorer's crown.
+gra na innym stadionie, a kierownik słucha radia.|plays in another stadium and the team manager is listening to the radio.
+Goń go golami|Chase him with goals
+Poproś, żeby wyłączył radio|Ask him to switch it off
+Kto zagra w obronie?|Who will play in defence?
+Środkowy obrońca pauzuje za kartki. Trener pyta, czy zagrasz trochę niżej niż zwykle.|The centre-back is suspended. The coach asks whether you will play a little deeper than usual.
+Zagraj niżej|Play deeper
+Zostań z przodu|Stay up front
+Siedemnaście lat i rękawice|Seventeen years and a pair of gloves
+Bramkarz ma grypę. Zastąpi go siedemnastolatek, który wczoraj pisał próbną maturę.|The goalkeeper has the flu. A seventeen-year-old who sat a mock exam yesterday will replace him.
+Obiecaj mu pomoc w obronie|Promise to help him in defence
+Powiedz mu, że jest gotowy|Tell him that he is ready
+Cztery pomyłki|Four mistakes
+Naliczyłeś sędziemu cztery pomyłki, a to tylko pierwsza połowa. Za miesiąc znów prowadzi wasz mecz.|You counted four mistakes by the referee, and that was only the first half. He will referee you again in a month.
+Skup się na piłce|Concentrate on the ball
+Wylicz je w wywiadzie|List them in an interview
+Przywitaj go po imieniu|Greet him by his first name
+Sędzia pamięta twój najlepszy gol|The referee remembers your best goal
+Sędzia ma inne imię|The referee has a different name
+Kasy zamknięte|The ticket office is closed
+Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Every ticket is sold and the ticket office is closed. Nobody in this town remembers when that last happened.
+Podziękuj miastu|Thank the town
+Wpuść dzieciaki spod płotu na swój koszt|Pay for the kids at the fence to come in
+Słychać każde słowo|You can hear every word
+Kara dla klubu: następny mecz bez publiczności. Będzie słychać każde słowo trenera.|The club is punished: the next match without a crowd. You will hear every word the coach says.
+Zbierzcie nagrania dopingu|Collect recordings of the fans
+Ustalcie hasła na cichym stadionie|Agree on calls in the quiet stadium
+Nie ma cienia|There is no shade
+Trzydzieści pięć stopni w cieniu, a na boisku nie ma cienia.|Thirty-five degrees in the shade, and there is no shade on the pitch.
+Zacznij następny mecz spokojnie|Start the next match slowly
+Ruszaj od pierwszej minuty|Go from the first minute
+Załatw przerwy na wodę|Arrange water breaks
+Czysty wślizg, zła kostka|A clean tackle, a bad ankle
+Rywal zszedł z boiska po starciu z tobą. Wślizg był czysty, kostka już nie.|An opponent went off after a clash with you. The tackle was clean, the ankle was not.
+Odwiedź go w szpitalu|Visit him in hospital
+Wyślij mu wiadomość|Send him a message
+Powiedz prasie, że faulu nie było|Tell the press it was no foul
+Dwa gole i cudzy karny|Two goals and someone else's penalty
+Masz dwa gole, ale karnego w końcówce wziął|You have two goals, but the late penalty was taken by
+W szatni pyta, czy się gniewasz.|In the dressing room he asks whether you are angry.
+Uściskaj go|Give him a hug
+Powiedz, że następny jest twój|Say that the next one is yours
+Umówcie się na serię jedenastek|Agree on a penalty shoot-out in training
+Nieznany numer|Unknown number
+Nieznany numer dzwoni trzy razy. Za czwartym odbierasz: to selekcjoner.|An unknown number rings three times. You answer the fourth call: it is the national coach.
+Zadzwoń najpierw do rodziców|Ring your parents first
+Powiedz o tym w szatni|Tell the dressing room
+Poproś o materiały o rywalu|Ask for the video of the opponents
+Kapitan albo ławka|Captain or the bench
+Młodzieżówka jedzie na turniej i chce cię na kapitana. U seniorów czeka głównie ławka.|The youth national team is going to a tournament and wants you as captain. With the seniors it is mostly the bench.
+Zostań u seniorów|Stay with the seniors
+Zagraj turniej młodzieżowy|Play the youth tournament
+Druga zwrotka|The second verse
+Do meczu kadry zostały dwa dni. Łapiesz się na tym, że nucisz hymn pod prysznicem.|Two days to go until the national team match. You catch yourself humming the anthem in the shower.
+Naucz się drugiej zwrotki|Learn the second verse
+Zadedykuj ten mecz rodzinie|Dedicate this match to your family
+Dwa telefony naraz|Two phones at once
+Klub prosi, żebyś odpuścił mecz kadry. W tej samej minucie na drugi telefon dzwoni selekcjoner.|The club asks you to skip the national team match. In the same minute the national coach rings your other phone.
+Jedź na kadrę|Go with the national team
+Zostań w klubie|Stay at the club
+Umów ich na wspólną rozmowę|Get them to talk to each other
+Ustalają, że zagrasz godzinę|They agree that you will play an hour
+Kończy się na dwóch głuchych telefonach|It ends with two dead lines
+Lista bez nazwiska|A list without your name
+Lista powołanych na kadrę kończy się przed twoim nazwiskiem.|The national squad list ends before your name.
+Odpowiedz formą|Answer with your form
+Zadzwoń i zapytaj, czego brakuje|Ring and ask what is missing
+Skomentuj to w radiu|Comment on it on the radio
+Chrapie w rytmie hymnu|He snores to the anthem
+Na zgrupowaniu dzielisz pokój z gwiazdą kadry. Chrapie w rytmie hymnu.|You share a room with the star of the national team. He snores to the rhythm of the anthem.
+Zaprzyjaźnij się z nim|Make friends with him
+Kup zatyczki do uszu|Buy earplugs
+Wyzwij go na sto podbić piłki|Challenge him to a hundred keep-ups
+Nie spierz go|Don't wash it out
+Legenda kadry kończy karierę. Oddaje ci swój numer i prosi, żebyś go nie sprał.|A legend of the national team retires. He gives you his number and asks you not to wash it out.
+Przyjmij numer|Accept the number
+Poproś o własny|Ask for one of your own
+Wszyscy mają dentystę|Everyone is at the dentist
+Przed wami mecz mistrzostw. Pół kraju wpisało sobie w pracy na ten dzień wizytę u dentysty.|A championship match is ahead of you. Half the country has told work that they are at the dentist that day.
+Wyłącz telefon do meczu|Switch your phone off until the match
+Wieża z kapsli|A tower of bottle caps
+Dziesiąty dzień w hotelu. Ktoś ułożył wieżę z kapsli wyższą od bramkarza.|The tenth day in the hotel. Someone has built a tower of bottle caps taller than the goalkeeper.
+Zorganizuj turniej kapsli|Organise a bottle-cap tournament
+Poćwicz rzuty wolne|Practise free kicks
+Zadzwoń do domu|Ring home
+Lekarz rozkłada ręce|The doctor shrugs
+Dwa dni do wielkiego meczu, a udo znowu ciągnie. Lekarz kadry rozkłada ręce.|Two days before the big match your thigh is pulling again. The team doctor shrugs.
+Zagraj od początku|Play from the start
+Wejdź w drugiej połowie|Come on in the second half
+Autobus bez dachu|The open-top bus
+Autobus bez dachu jedzie przez stolicę. Ktoś zakłada ci na głowę wieniec z papierowych kwiatów.|The open-top bus drives through the capital. Someone puts a wreath of paper flowers on your head.
+Zaśpiewaj do mikrofonu|Sing into the microphone
+Weź na dach rodziców|Take your parents up on the roof
+Pozwól dzieciom założyć medal|Let the children wear the medal
+Czy będziesz spał spokojnie?|Will you sleep well?
+Selekcjoner kładzie na stole opaskę kadry. Pyta tylko, czy będziesz spał spokojnie.|The national coach puts the captain's armband on the table. He only asks whether you will sleep well.
+Powiedz, że tak|Say yes
+Zapytaj o radę poprzedniego kapitana|Ask the previous captain for advice
+Kolejne walizki|Another suitcase
+Kolejne zgrupowanie, kolejne walizki. W domu pytają, kiedy wreszcie zostaniesz na weekend.|Another training camp, another suitcase. At home they ask when you will finally stay for a weekend.
+Zakończ grę w kadrze|Retire from the national team
+Zagraj jeszcze jeden turniej|Play one more tournament
+Dziesięć ostatnich minut|The last ten minutes
+Federacja zaprasza cię na mecz pożegnalny. Na bilecie jest zdjęcie z twojego pierwszego zgrupowania.|The federation invites you to a farewell match. The ticket has a photo from your first training camp.
+Zagraj ostatnie dziesięć minut|Play the last ten minutes
+Wyprowadź na murawę dzieci z eskorty|Lead the children's escort onto the pitch
+Same emotikony|Nothing but emojis
+Igor mówi, że odpisujesz mu tylko emotikonami. Ma rację.|Igor says that you only reply with emojis. He is right.
+Pojedź do niego bez zapowiedzi|Turn up at his place unannounced
+Zaproś go na tydzień|Invite him for a week
+Napisz mu długi list|Write him a long letter
+Druga szuflada|The second drawer
+Trener zostawia ci klucz do swojego gabinetu. „Kawa jest w drugiej szufladzie” – mówi.|The coach leaves you the key to his office. “The coffee is in the second drawer,” he says.
+Omawiajcie razem rywali|Study the opponents together
+Wstaw się za rezerwowymi|Put in a word for the reserves
+Jak numer z legitymacji|Like a number on a card
+Trener mówi ci „dzień dobry” tak, jakby czytał numer z legitymacji.|The coach says “good morning” to you as if he were reading a number off a card.
+Przychodź godzinę przed treningiem|Come in an hour before training
+Zapytaj wprost, co jest nie tak|Ask him straight out what is wrong
+Miejsce z tyłu autokaru|The seat at the back of the bus
+W autokarze trzymają ci miejsce z tyłu. Na oparciu ktoś wyszył twój numer.|They keep a seat for you at the back of the bus. Someone has embroidered your number on it.
+Posadź tam debiutanta|Give the seat to a debutant
+Zaproś wszystkich na grilla|Invite everyone to a barbecue
+Szum suszarki|The hum of the hairdryer
+Rozmowa w szatni urywa się, kiedy wchodzisz. Zostaje tylko szum suszarki.|The talk in the dressing room stops when you walk in. Only the hum of the hairdryer is left.
+Zapytaj, o co chodzi|Ask what is going on
+Przynieś śniadanie dla wszystkich|Bring breakfast for everyone
+Podawaj w następnym meczu|Pass in the next match
+Trzech chłopców o twoim imieniu|Three boys with your name
+W miejskim przedszkolu trzech chłopców dostało imię po tobie. Pani myli ich na każdym apelu.|Three boys at the town nursery were named after you. The teacher mixes them up at every roll call.
+Odwiedź całą trójkę|Visit all three
+Wyślij im małe koszulki|Send them tiny shirts
+Siedemdziesiąt procent taniej|Seventy per cent off
+Sklep klubowy przecenił twoją koszulkę o siedemdziesiąt procent. Nadal leży.|The club shop has cut the price of your shirt by seventy per cent. It is still there.
+Stań za ladą|Work behind the counter
+Kup wszystkie dla szkółki|Buy them all for the junior school
+Zapracuj na pełną cenę|Earn the full price back
+Mała sala z oknem|A small room with a window
+Sponsor nazwał twoim nazwiskiem salę konferencyjną. Jest mała, ale ma okno.|The sponsor has named a meeting room after you. It is small, but it has a window.
+Poprowadź w niej spotkanie|Chair a meeting in it
+Poproś o wsparcie szkółki|Ask for support for the junior school
+Słowo „niestety”|The word “unfortunately”
+Sponsor prosi o spotkanie. W zaproszeniu jest słowo „niestety”.|The sponsor asks for a meeting. The invitation contains the word “unfortunately”.
+Przyjdź z planem na pół roku|Come with a plan for six months
+Zaproś go na następny mecz|Invite him to the next match
+Kalendarz na lodówce|The calendar on the fridge
+Na lodówce wisi kalendarz z twoimi meczami. Przy każdym|A calendar with your matches hangs on the fridge. Next to each one
+narysowała serduszko.|has drawn a heart.
+Dopisz jej wystawy i wyjazdy|Add her exhibitions and trips
+Zabierz ją na weekend|Take her away for a weekend
+Tabela zdjęta ze ściany|The table comes off the wall
+Jesteście na szczycie tabeli. Trener zdejmuje ją ze ściany, żeby nikt nie patrzył.|You are top of the table. The coach takes it off the wall so that nobody looks at it.
+Schowaj ją do swojej szafki|Hide it in your locker
+Postaw drużynie ciasto|Buy the team a cake
+Zrób jej zdjęcie na pamiątkę|Take a picture of it
+Kolor buraków|The colour of beetroot
+Strefa spadkowa jest w tabeli czerwona. Kucharz przestał podawać buraki.|The relegation zone is red in the table. The cook has stopped serving beetroot.
+Zwołaj szatnię na rozmowę|Call a dressing-room meeting
+Zostań po treningu ze strzelcami|Stay after training with the strikers
+Obiecaj kibicom wygraną|Promise the fans a win
+Słychać trzy osiedla dalej|Heard three streets away
+Twój gol w końcówce słychać było trzy osiedla dalej. Sąsiadka zadzwoniła na policję.|Your late goal could be heard three streets away. A neighbour called the police.
+Zanieś jej kwiaty|Take her flowers
+Obejrzyj go jeszcze raz z szatnią|Watch it again with the dressing room
+Zaśnij z piłką|Fall asleep with the ball
+Najlepszy mecz jego życia|The best match of his life
+Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz życia.|All those shots and not one goal. Their goalkeeper thanks you for the best match of his life.
+Zostań na sto strzałów|Stay for a hundred shots
+Wyrzuć ten mecz z głowy|Put this match out of your mind
+Zapytaj go, co widział|Ask him what he saw
+Getry szczęścia|The lucky socks
+Strzelasz w piątym meczu z rzędu. Magazynier odmawia prania twoich getrów.|You have scored in five matches in a row. The kit man refuses to wash your socks.
+Graj w nich dalej|Keep wearing them
+Wypierz je sam|Wash them yourself
+Dziesiątka w gazecie|A ten in the paper
+Gazeta dała ci najwyższą możliwą ocenę. Tata kupił czternaście egzemplarzy.|The paper gave you the highest possible rating. Dad has bought fourteen copies.
+Podpisz mu wszystkie|Sign them all for him
+Powieś jeden w szatni nad umywalką|Hang one over the dressing-room sink
+Trójka z minusem|Three minus
+Gazeta dała ci trójkę. Dziadek mówi, że w szkole przyjmował je z radością.|The paper rated you three. Grandad says that at school he was always happy with a three.
+Zadzwoń do dziadka|Ring Grandad
+Przeanalizuj każdą minutę|Go through every minute
+Karton pod pachą|A box under his arm
+Trener drużyny|The coach of
+stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|lost his job right after your match. He walks past you with a box under his arm.
+Ponieś mu karton do auta|Carry the box to his car
+Zapytaj swojego trenera, jak się czuje|Ask your own coach how he feels
+Pieniądze|Money
+Zasady|Principles
+Tabela|Table
+Strzel gola|Score a goal
+Zalicz asystę|Make an assist
+Wygrajcie|Win the match
+Zagraj na ocenę co najmniej|Get a rating of at least
+Zalicz trzy celne podania|Complete three passes
+Wygraj dwa pojedynki lub odbiory|Win two duels or tackles
+następny mecz|next match
+W następnym meczu|In the next match
+w następnym meczu|in the next match
+Najbliższe mecze|Next matches
+zaczynasz na ławce|you start on the bench
+grasz od pierwszej minuty|you play from the first minute
+celniejsze zagrania|more accurate play
+mniej celne zagrania|less accurate play
+jedna akcja więcej|one more chance
+jedna akcja mniej|one chance fewer
+bardzo duże ryzyko urazu|very high risk of injury
+większe ryzyko urazu|higher risk of injury
+mniejsze ryzyko urazu|lower risk of injury
+komplet na trybunach|a full house
+puste trybuny|empty stands
+Większe kluby patrzą uważniej w najbliższym oknie|Bigger clubs will look closer in the next window
+Swoboda transferu w umowie|Freedom to leave in the contract
+Umowa dłuższa o sezon, stawka bez zmian|One more season on the contract, same wage
+Pensja +12%|Wage +12%
+Nowa kadra na całą karierę|A new national team for the whole career
+Koniec gry w kadrze|No more national team
+Oferta od razu na stole|An offer on the table at once
+Dodatkowa oferta w najbliższym oknie|An extra offer in the next window
+Małe ryzyko|Low risk
+Ryzykowne|Risky
+Bardzo ryzykowne|Very risky
+zawieszenie|ban
+pauza|rest
+Wymaga agenta|Needs an agent
+potrzeba|needs
+Gdy się nie uda|If it goes wrong
+bez zysku|no gain
+inaczej|otherwise
+po każdym|after each one
+na koniec|at the end
+Reszta wróci po kilku meczach|The rest comes back after a few matches
+udało się|it worked
+nie tym razem|not this time
+Plan wykonany|Plan completed
+Twoja obietnica|Your promise
+Obietnica spełniona|Promise kept
+Obietnica niespełniona|Promise broken
+Bez zmian|No change
+pozostało meczów|matches left
+Sprawy poza boiskiem|Off the pitch
+Wiemy, jaki szalik nosisz. Zapłacimy za to, żebyś go zmienił.|We know which scarf you wear. We will pay you to change it.
+U nas będziesz gwiazdą. Samolot już czeka.|With us you will be the star. The plane is waiting.
+Powiedziałeś głośno, że chcesz odejść. My słuchaliśmy.|You said out loud that you want to leave. We were listening.
+Kluby już się dogadały. Brakuje tylko twojego podpisu.|The clubs have a deal. All that is missing is your signature.
+Zegar tyka. Papiery są gotowe, wystarczy podpis.|The clock is ticking. The papers are ready, just sign.
+Gole otwierające wynik|Opening goals
+Gole zwycięskie|Winning goals
+Gole lobem|Goals with a chip
+Gole z ostrego kąta|Goals from a tight angle
+Gole po własnym dryblingu|Goals after your own dribble
+Odbiór i gol w jednej akcji|A tackle and a goal in one move
+Gole w pierwszych sześciu minutach|Goals in the first six minutes
+Gole w finałach|Goals in finals
+Gole w derbach i klasykach|Goals in derbies and classics
+Hat trick w jednej połowie|Hat-trick in one half
+Asysty z rzutów rożnych|Assists from corners
+Asysty z rzutów wolnych|Assists from free kicks
+Asysty po dośrodkowaniu|Assists from crosses
+Podania od 25 metrów|Passes from 25 metres
+Podania otwierające strzał|Passes that set up a shot
+Celne dośrodkowania|Accurate crosses
+Celne podania w meczu|Accurate passes in one match
+Udane dryblingi|Successful dribbles
+Udane dryblingi w meczu|Successful dribbles in one match
+Celne główki|Headers on target
+Wolne w światło bramki|Free kicks on target
+Karne bez pudła z rzędu|Penalties in a row without a miss
+Wygrane pięcioma golami|Wins by five goals
+Wygrane finały|Finals won
+Pasek|Bar
+Wszystkie paski stylu|All style bars
+Style osobowości w grze|Personality styles used in matches
+Zawodnik meczu w jednym sezonie|Player of the match in one season
+Zawodnik meczu z rzędu|Player of the match in a row
+Sezony ze średnią|Seasons with an average of
+Sezon bez oceny poniżej|A season with no rating below
+Wolny, karny i główka w jednym sezonie|Free kick, penalty and header in one season
+Król strzelców i asystent w jednym sezonie|Top scorer and top provider in one season
+Tytuły mistrza z rzędu|Championships in a row
+Mistrzostwo z różnymi klubami|Championships with different clubs
+Mistrz tuż po awansie|Champions straight after promotion
+Sezon ligowy bez porażki|An unbeaten league season
+Pokonani bramkarze w jednym sezonie ligi|Goalkeepers beaten in one league season
+Sezony bez kontuzji|Seasons without an injury
+Sezony z morale od|Seasons with morale from
+Sezony z rzędu w jednym klubie|Seasons in a row at one club
+Znów w pierwszym klubie|Back at the first club
+Z najniższej ligi na szczyt z jednym klubem|From the bottom league to the top with one club
+Opaska w różnych klubach|Armband at different clubs
+Kochany przez trybuny w różnych klubach|Loved by the stands at different clubs
+Sezony z zaufaniem trenera od|Seasons with the coach's trust from
+Kraje, w których grasz w lidze|Countries where you play in the league
+Szczeble ligowe z występem|League levels with an appearance
+Sezony z golem|Seasons with a goal
+Mistrzostwo po trzydziestym piątym roku życia|A championship after the age of thirty-five
+Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|The tenth star before the age of twenty-three
+Pensja większa od pierwszej (razy)|Wage compared with the first one (times)
+Stan konta w zł|Bank balance in zł
+Pierwszy mecz w kadrze z golem|National team debut with a goal
+Kadra przed dwudziestym rokiem życia|National team before the age of twenty
+Hat trick w kadrze|Hat-trick for the national team
+Gole na mistrzostwach świata|Goals at the World Cup
+Linie butów|Lines of boots
+Zużyte pary butów|Pairs of boots worn out
+Jakość butów|Quality of boots
+Eksperci w sztabie|Experts on your staff
+Wizyty u fryzjera i tatuażysty|Visits to the barber and the tattooist
+Cały styl życia|The whole lifestyle
+Przeżyte wydarzenia|Events lived through
+Różne wydarzenia|Different events
+Działy wydarzeń|Kinds of events
+Obietnice spełnione na boisku|Promises kept on the pitch
+Udane ryzyko|Risks that paid off
+Odrzucone pokusy|Temptations refused
+Zgłoszona próba ustawienia meczu|A match-fixing attempt reported
+Przyznanie się przed sędzią|Owning up to the referee
+Mural z twoją twarzą|A mural with your face
+Własna biografia|Your own biography
+Ukończone kariery|Careers completed
+Pozycje w kolejnych karierach|Positions across your careers
+Kraje startu w kolejnych karierach|Starting countries across your careers
+Sezony bez ani jednego napoju|Seasons without a single drink
+Sezony tylko w podstawowych butach|Seasons in basic boots only
+Hat trick w debiucie|Hat-trick on your debut
+Trzy razy w słupek lub poprzeczkę w jednym meczu|Woodwork three times in one match
+Od słupka do siatki|In off the woodwork
+Pięćdziesiąt razy w obramowanie|Fifty times against the woodwork
+Dwa gole z wolnych w jednym meczu|Two free-kick goals in one match
+Gol przy trzech golach straty i bez porażki|A goal from three down and no defeat
+Finał wygrany po karnych|A final won on penalties
+Finał wygrany w podstawowych butach|A final won in basic boots
+Najlepszy w finale na ostatnich nogach|Best in the final on your last legs
+Trzy derby z rzędu z golem i wygraną|Three derbies in a row with a goal and a win
+Opaska przed dziewiętnastymi urodzinami|The armband before your nineteenth birthday
+Zawodnik meczu w debiucie|Player of the match on your debut
+Zawodnik meczu w finale|Player of the match in a final
+Mecz na każdej pozycji|A match in every position
+Deszcz, śnieg i upał w jednym sezonie|Rain, snow and heat in one season
+Awans i spadek z tym samym klubem|Promotion and relegation with the same club
+Komplet działu|Section complete
+Nagrody za medale|Medal prizes
+Poproś urząd o raty|Ask the tax office for instalments
+Co teraz?|What now?
+Czy dobrze chodzi?|Does it keep good time?
+Nagroda za każdy medal|Prize for each medal
 `

@@ -188,7 +188,10 @@ function record(s){
     const wide=pass&&Math.abs(start.x)>15&&start.y<36&&Math.abs(target.x)<14&&target.y<19
     if(key)report.key47=(report.key47||0)+1
     if(e.free47&&!goal)report.selfish47=(report.selfish47||0)+1
-    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{})})
+    // v49: what the medals want to know about a goal, a pass and the frame.
+    const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
+    const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
+    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
   if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
@@ -196,7 +199,7 @@ function record(s){
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
-    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows)
+    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows,career.hurt49)
     if(event.foul)report.fouls=(report.fouls||0)+1
     if(event.yellow)report.yellows=(report.yellows||0)+1
     if(event.red||event.injury){
@@ -567,7 +570,7 @@ function begin(s){
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
-    if(!practicing)s.tifo39=career.tifo39
+    if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }

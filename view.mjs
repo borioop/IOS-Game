@@ -65,8 +65,10 @@ function stand(w,h,edge,venue,academy,tifo) {
     c.fillRect(0,y,w,2)
     for(let x=0;x<w;x+=4){
       if((x+w/5)%156<11) continue
-      c.fillStyle = ['#378597','#daebe7','#df6949','#6e9db5','#102342','#305879'][Math.floor(random()*6)]
-      c.globalAlpha = random()*.72
+      // Rows of empty seats when nobody is let in.
+      const bare=tifo==='pusto'
+      c.fillStyle = bare?'#2c4f7d':['#378597','#daebe7','#df6949','#6e9db5','#102342','#305879'][Math.floor(random()*6)]
+      c.globalAlpha = bare?.34:random()*.72
       c.fillRect(x+random()*2,y-random()*3,2+random(),4)
     }
     c.globalAlpha=1
@@ -80,7 +82,7 @@ function stand(w,h,edge,venue,academy,tifo) {
   }
   c.fillStyle=gradient(c,0,edge,'#040f20','#04152999','#031b2c33')
   c.fillRect(0,0,w,edge)
-  if(tifo&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
+  if(tifo&&tifo!=='pusto'&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
   c.fillStyle='#061828'
   c.fillRect(0,edge-board,w,board)
   c.textAlign='center'

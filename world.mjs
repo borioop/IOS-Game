@@ -72,6 +72,7 @@ export function form27(c){
  return {count:recent.length,mean,excellent:recent.length===5&&mean>=8}
 }
 export function selection(c){
+  if(c.world.quit49)return 'Koniec gry w kadrze'
   if(leagues[division(c.world)][2]>2)return 'Wymagany awans na drugi poziom rozgrywkowy'
   if(reputation(c)<45&&!form27(c).excellent)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
   return ''
@@ -634,7 +635,8 @@ export function scouting31(c){
 function bidders31(c,scout){
   const w=c.world,clubs=[]
   ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me)clubs.push({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]})})
-  return shortlist31(clubs,{reach:scout.reach,country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me]})
+  // v49: talks behind the scenes make bigger clubs look, never more than five points up.
+  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me]})
 }
 // Clubs following the player right now. The next window starts from this list.
 export function watchers31(c){
@@ -651,14 +653,44 @@ function renew35(c){
   c.log.unshift('Nowa umowa · pensja '+Math.round(c.salary*100)+' → '+now*100+' zł za mecz')
   c.salary=now
 }
-function market(c,summer){
+// v49: the club behind a conversation: the old rival, the money far away, or the
+// best one that would take him.
+function tip49(c,{kind,id},pool){
+  const w=c.world,mine=country(w.me)
+  const list=(w.next||w.divisions).flatMap((ids,d)=>ids.map(id=>({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]}))).filter(x=>x.id!==w.me)
+  const top=l=>l.sort((a,b)=>b.power-a.power||a.id-b.id)[0]?.id
+  if(kind==='derby')return list.some(x=>x.id===id)?id:undefined
+  if(kind==='far')return top(list.filter(x=>x.country!==mine&&x.tier>1&&x.power<w.power[w.me]))
+  return top(pool.slice())
+}
+const why49={derby:'Wiemy, jaki szalik nosisz. Zapłacimy za to, żebyś go zmienił.',far:'U nas będziesz gwiazdą. Samolot już czeka.',pull:'Powiedziałeś głośno, że chcesz odejść. My słuchaliśmy.',sell:'Kluby już się dogadały. Brakuje tylko twojego podpisu.',late:'Zegar tyka. Papiery są gotowe, wystarczy podpis.'}
+// The window closes tonight: one offer, one evening.
+export function openLate49(c){
+  const s=c.ev49,at=s?.tips?.findIndex(t=>t.kind==='late')
+  if(!(at>=0))return false
+  s.tips.splice(at,1)
+  if(c.world.end||c.world.market||c.world.loan)return false
+  market(c,false,'late')
+  return true
+}
+function market(c,summer,only){
   const w=c.world
   if(w.loan||summer&&c.age>=40)return
   const listed=c.ties[0]<30,fold=summer&&w.fold40===w.me,forced=summer&&(fold||c.ties[0]<18&&(w.until??0)<=c.season+1)
   const scout=scouting31(c),{output,reach,ability}=scout
   const count=1+Number(rand(w)<.25+output/90)+Number(rand(w)<(output-25)/70)+Number(!!(w.request||listed||c.shop?.staff?.agent&&rand(w)<.5))
   const pool=bidders31(c,scout)
-  const picks=pool.slice(0,Math.min(4,count))
+  const picks=only?[]:pool.slice(0,Math.min(4,count))
+  const tipped=new Map()
+  for(const tip of only?[{kind:only}]:c.ev49?.tips||[]){
+    const id=tip49(c,tip,pool)
+    if(id==null||tipped.has(id))continue
+    const at=picks.findIndex(p=>p.id===id)
+    if(at>=0)picks.splice(at,1)
+    else if(picks.length>3)picks.pop()
+    picks.push({id});tipped.set(id,tip.kind)
+  }
+  if(!only&&c.ev49){c.ev49.tips=[];if(summer)delete c.ev49.pull}
   if(!picks.length)picks.push({id:w.divisions[division(w)].find(id=>id!==w.me)})
   // From 30 on the childhood club asks every summer.
   const home=c.home35?.id
@@ -676,7 +708,7 @@ function market(c,summer){
     else if(picks.length>3)picks.pop()
     picks.push({id:call.club})
   }
-  const wantsLoan=!summer&&(listed||c.ties[0]<45)
+  const wantsLoan=!only&&!summer&&(listed||c.ties[0]<45)
   if(wantsLoan){
     // A loan only makes sense where the player would actually play.
     const regular=pool.concat(bidders31(c,{...scout,reach:Math.max(28,Math.min(reach,Math.round(ability+output*.1+12)))})).find(p=>p.role<2)
@@ -689,14 +721,16 @@ function market(c,summer){
     const deal={interest,power,star:starRating(c),age:c.age}
     const rate=wage35(deal)*roles31[role].pay
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
-    return {id,years:1+Math.floor(rand(w)*3),reaction:fold?0:country(id)===country(w.me)?-15:-5,
-      salary:Math.max(2,Math.round(Math.max(rate,raise))),
+    const tip=loan?undefined:tipped.get(id),more={derby:1.35,far:3,sell:1.1}[tip]||1
+    return {id,years:1+Math.floor(rand(w)*3),reaction:tip==='derby'?-30:tip==='sell'?0:fold?0:country(id)===country(w.me)?-15:-5,
+      salary:Math.max(2,Math.round(Math.max(rate,raise,tip==='far'?c.salary:0)*more)),
       bonus:Math.max(1,Math.round(wage35({...deal,share:1/120}))),
       fee:c.shop?.staff.agent?Math.ceil(value(c)/80)*(1+(c.shop.rank48?.agent||0)):0,loan,role,bench:role>1,
-      why:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
+      ...(tip?{tip49:tip}:{}),
+      why:tip?why49[tip]:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
   })
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
-  w.market={summer,listed,forced,...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
+  w.market={summer,listed:listed&&!only,forced,...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
 export function requestMove(c){
   const w=c.world
@@ -937,7 +971,7 @@ function person40(c,base){
   return given[Math.floor(rand(c.world)*given.length)]+' '+family[Math.floor(rand(c.world)*family.length)]
 }
 // What the module of world stories needs from this one.
-export const tools40={rand,athlete,country,team,person:person40,table:order,first:t=>order(t)[0],nations:nationalIds}
+export const tools40={rand,athlete,country,team,tier:w=>leagues[division(w)]?.[2],person:person40,table:order,first:t=>order(t)[0],nations:nationalIds}
 export function simulateAbsence(c){
   const f=upcoming(c),t=f.t,first=t.games.length
   complete(c)
@@ -980,7 +1014,7 @@ export function advance(c){
       c.log.unshift('Wracasz do klubu z dzieciństwa. Trybuny czekały na to latami.')
     }
   }
-  const winter=w.market&&!w.market.summer
+  const winter=w.market&&!w.market.summer,late=w.market?.late49
   w.market=null
   if(w.end){
     if(!o&&(w.until??0)<=c.season+1){w.until=c.season+2;renew35(c)}
@@ -1009,7 +1043,7 @@ export function advance(c){
     if(c.well22)c.well22.healthy=0
     season(c)
   }else if(winter){
-    if(!o)verdict40(c,tools40,true)
+    if(!o&&!late)verdict40(c,tools40,true)
     sync(c);seek(c)
   }
   coach40(c,tools40)

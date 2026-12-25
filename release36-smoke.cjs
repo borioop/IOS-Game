@@ -57,6 +57,8 @@ const fs=require('node:fs')
    assert.ok(all.length,name)
    for(const x of all){
     assert.ok(!x.broken,name+' · '+x.title+' · '+x.kind)
+    // Pro and Ekspert are the same person with a better contract.
+    x.title=x.title.replace(/ • (Pro|Ekspert)$/,'')
     const old=seen.get(x.key)
     if(old&&old.title!==x.title&&!same.some(r=>r.test(old.title)&&r.test(x.title)))(errors.push('photo twice: '+old.name+' · '+old.title+' | '+name+' · '+x.title+' ['+x.kind+']'))
     if(!old)seen.set(x.key,{...x,name})
@@ -71,8 +73,8 @@ const fs=require('node:fs')
   await p.tap('[data-id=profile]');await look('profil')
   await p.tap('[data-id=club]');await look('klub')
   await p.locator('[data-id=league]').first().tap();await look('rozgrywki')
-  for(const i of await p.locator('#boards select option').evaluateAll(l=>[l.length-4,l.length-3,l.length-2,l.length-1])){
-   await p.click('#boards .picker');await p.click('.choices [data-index="'+i+'"]');await look('tabela-'+i)
+  for(const i of await p.locator('#boards select').first().locator('option').evaluateAll(l=>[l.length-4,l.length-3,l.length-2,l.length-1])){
+   await p.locator('#boards .picker').first().click();await p.click('.choices [data-index="'+i+'"]');await look('tabela-'+i)
   }
   await p.tap('[data-id=settings]');await look('ustawienia')
   await open(talk);await p.tap('[data-id=club]');await p.tap('[data-part=umowa]');await p.tap('[data-id=contract]');await look('rozmowy')

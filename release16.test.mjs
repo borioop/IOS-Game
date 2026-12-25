@@ -22,6 +22,8 @@ test('every story branch survives reload and resolves once across seasons',()=>{
   assert.ok(next.story==null||next.story<2000||next.story>=5000);if(next.story!=null)chooseStory(next,0)
   next.season++;next.played++
   storyRound(next,report)
+  // Something at home or off the pitch may come first, but never twice in a row.
+  if(next.story>=5000){[0,1,2].some(k=>chooseStory(next,k));next.played++;storyRound(next,report)}
   assert.equal(next.story,2001+i*3+choice)
   assert.ok(chooseStory(next,0))
   assert.equal(next.finishedThreads,1)

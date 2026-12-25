@@ -34,7 +34,7 @@ const assert=require('node:assert/strict')
  }
  await pick(0,'5');await snap('england');assert.equal(await p.locator('.shirtGrid').count(),0);await pick(0,'36')
  await click('rank4')
- await click('rank5');assert.equal(await p.locator('#boards .picker').count(),1)
+ await click('rank5');assert.equal(await p.locator('#boards .picker').count(),2)
  const {rookie,sign,settle,resume}=await import('./career.mjs')
  const c=Object.assign(rookie('Adam Kot','Napastnik',10),{stage:'offer',nationality:0,trial:4})
  sign(c,0);c.event=false

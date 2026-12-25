@@ -52,6 +52,7 @@ test('different pairings of a story are not repeated inside one season',()=>{
  for(c.played=1;c.played<=65;c.played++){
    storyRound(c,{seed:c.played,score:[1,0],goals:0,assists:0})
    if(c.played%3===0&&c.story==null)continue
+   if(c.story>=7000){[0,1,2].some(i=>chooseStory(c,i));continue}
    const name=stories.find(r=>r[0]===c.story)[1]
    assert.ok(!titles.has(name));titles.add(name)
    chooseStory(c,0)

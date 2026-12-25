@@ -42,11 +42,13 @@ test('followup purchase is optional, accounted for once and cannot be replayed',
  c.cash=3
  const before=account(c).expenses
  assert.ok(chooseStory(c,0))
- assert.equal(c.cash,1)
+ // The medal for a kept promise pays its own small prize.
+ const paid=c.cash
+ assert.equal(paid,3)
  assert.equal(account(c).expenses,before+2)
  c.story=4102
  assert.equal(chooseStory(c,0),false)
- assert.equal(c.cash,1)
+ assert.equal(c.cash,paid)
 })
 test('each outcome includes a free choice and a unique scene',()=>{
  assert.equal(new Set(echoes25.map(e=>e[1])).size,20)

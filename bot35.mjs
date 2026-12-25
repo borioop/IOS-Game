@@ -45,7 +45,7 @@ export function career35({skill,drill,energy,role,dare,watch},seasons,start=1){
         if(ok){success++;if(rand()<.3)goals++;else if(rand()<.2)assists++}
         const goal=goals>g,shot=goal&&!['shot','header'].includes(kind)?'shot':kind
         actions.push({kind:shot,ok,goal,minute:Math.max(cfg.entry||1,Math.round((i+1)*90/(cfg.limit+1))),...(['shot','header'].includes(shot)?{distance:shot==='header'?7:Math.round(9+hash31(c.seed,i*7+5)*19)}:{})})
-        const e=incident(c.seed,i,!ok&&rand()<.16,'medium',Math.min(1,cfg.fatigue+used/100),cfg.physio,yellows)
+        const e=incident(c.seed,i,!ok&&rand()<.16,'medium',Math.min(1,cfg.fatigue+used/100),cfg.physio,yellows,cfg.hurt49)
         if(e.yellow)yellows++
         if(e.red||e.injury){red=e.red;injury=e.injury;break}
       }

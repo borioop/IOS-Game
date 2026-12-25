@@ -15,13 +15,14 @@ test('voluntary deposit after a match preserves gross income and survives reload
  const r={seed:42,score:[1,0],rating:7,goals:1,assists:0,success:1,energyUsed:30}
  assert.ok(settle(c,r))
  assert.equal(r.summary.deposit,.75)
- assert.equal(r.summary.total,2.25)
+ const medals=(r.summary.benefits.find(([name])=>name==='Nagrody za medale')?.[1]||0)
+ assert.equal(r.summary.total,2.25+medals)
  assert.equal(account(c).wages,3)
  assert.ok(!settle(c,r))
  const d=JSON.parse(JSON.stringify(c))
  d.stage='hub';delete d.seed
  assert.ok(budgetAction(d,'withdraw'))
- assert.equal(d.cash,3)
+ assert.equal(d.cash,3+medals)
  assert.ok(!budgetAction(d,'withdraw'))
  assert.equal(account(d).expenses,0)
 })

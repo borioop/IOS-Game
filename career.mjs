@@ -13,11 +13,13 @@ import {roundStage39} from './stage39.mjs'
 import {roundCoach40} from './world40.mjs'
 import {brief43,roundDare43,closeDare43} from './dare43.mjs'
 import {roundRoom38} from './room38.mjs'
+import {mods49,round49} from './events49.mjs'
+import {feats49} from './medals49.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {simulateAbsence} from './world.mjs'
 import {leagues} from './season26.mjs'
-import {matchDay31,placeOf31} from './weather.mjs'
+import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
 import {cashLabel,shopRound,shopSetup} from './shop.mjs'
@@ -76,7 +78,8 @@ export function skip(c){
   const f=upcoming(c),reason=absent(c)
   if(!reason||c.stage!=='hub'||c.event||c.seed!=null)return false
   const key=scope(f)
-  if(c.health.bans?.[key])c.health.bans[key]--
+  if(c.health?.bans?.[key])c.health.bans[key]--
+  if(c.ev49?.off&&!(--c.ev49.off.n>0))delete c.ev49.off
   c.log=[]
   const before=c.cash
   const score=simulateAbsence(c)
@@ -134,7 +137,8 @@ export function recovery(c){
 // A substitute has to earn more trust than a regular to start the next match.
 export function trustNeeded31(c){return c.world?.role31?.need??42}
 export function bench(c){
-  return c.ties[0]<trustNeeded31(c)||c.energy<12
+  const m=mods49(c)
+  return c.energy<12||!!m.bench||!m.start&&c.ties[0]<trustNeeded31(c)
 }
 // Substitutions come at a different minute in every match.
 export function entry31(c){
@@ -233,6 +237,14 @@ export function setup(c){
     const rivalStar=leaders(c,t).find(p=>p.club===opponent&&p.g>0)
     if(rivalStar)config.rivalStar={name:rivalStar.name,goals:rivalStar.g}
     config.opponent.defense=Math.min(100,units.defence+15)
+    // v49: what the player agreed to off the pitch.
+    const m=mods49(c)
+    config.skill=Math.max(.31,config.skill+m.skill)
+    config.limit=Math.max(2,config.limit+m.limit)
+    if(m.hurt!==1)config.hurt49=m.hurt
+    if(m.rain||m.heat)config.place={...config.place,...(m.rain?{rain49:true}:{heat49:true})}
+    if(m.full)config.attendance=config.capacity||config.attendance
+    if(m.empty){config.empty49=true;config.attendance=0;delete config.tifo39}
   }
   return config
 }
@@ -352,8 +364,11 @@ export function settle(c,r){
     roundDare43(c,r,game,brief,before);note('Zadanie trenera')
     if(!game.national)roundCoach40(c,r,tools40,before)
     note('Charakter trenera')
+    round49(c,r,game);note('Sprawy poza boiskiem')
     const chased=game.t.kind==='league'?leaders(c,game.t).find(p=>p.id):null
+    const stars=c.world.stars,sky=climate(r.seed,45,place31(c,game))
     register(c,game,r)
+    feats49(c,r,game,stake,before,c.world.stars>stars,{land:tools40.country(c.world.me),tier:tools40.tier(c.world),captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])
     if(c.support==='morale')c.morale=Math.max(before.morale,c.morale)

@@ -219,7 +219,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 <script type="module">const modules={};
 modules.health=(()=>{
 // Fixed rolls per highlight keep a restored game from rerolling the incident.
-function incident(seed,index,missed,rate,fatigue,physio,yellows){
+function incident(seed,index,missed,rate,fatigue,physio,yellows,risk=1){
   let x=(seed^Math.imul(index+1,0x9e3779b1))>>>0
   const roll=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}
   roll()
@@ -229,7 +229,7 @@ function incident(seed,index,missed,rate,fatigue,physio,yellows){
     if(roll()<.09)return {foul:true,red:true}
     return {foul:true,yellow:true,red:!!yellows}
   }
-  if(roll()<(.0016+.013*fatigue**3)*effort*(physio?.65:1)){
+  if(roll()<(.0016+.013*fatigue**3)*effort*(physio?.65:1)*risk){
     const severity=roll()
     const weeks=severity<.025?0:severity<.26?3+Math.floor(4*roll()):1+Math.floor(2*roll())
     return {injury:{weeks:weeks&&Math.max(1,weeks-Number(physio)),name:!weeks?'Zerwanie więzadła':weeks>2?'Uraz mięśnia':'Skręcenie stawu'}}
@@ -242,7 +242,10 @@ function unavailableFor(c,f){
   const h=c.health
   if(h?.injury&&(h.until===null||f.date<h.until))return h.injury+' · '+(h.until===null?'do końca sezonu':Math.max(1,Math.ceil((h.until-f.date-1)/10))+' tyg.')
   const ban=h?.bans[scope(f)]
-  return ban?'Zawieszenie · pozostało spotkań: '+ban:''
+  if(ban)return 'Zawieszenie · pozostało spotkań: '+ban
+  // v49: a rest agreed with the coach, or a ban for something off the pitch.
+  const off=c.ev49?.off
+  return off?.n>0?(off.ban?'Zawieszenie · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
 }
 function register(c,f,r){
   const h=c.health??={bans:{},yellow:0}
@@ -312,6 +315,9 @@ function average31({country,month,day=15}){
  return values[month]*(1-Math.abs(shift))+values[next]*Math.abs(shift)
 }
 function local31(mix,place,period){
+ // v49: an event announced the weather of this match.
+ if(place.heat49)return {sky:'clear',hour:['Rano','Zachód','Rano'][mix(2)%3],temp:35}
+ if(place.rain49)return {sky:['rain','rain','wet'][period],hour:['Rano','Zachód','Noc'][mix(2)%3],temp:Math.max(3,Math.round(average31(place)))}
  const zone=zones31[zoneOf31.get(place.country)||'polska'],mean=average31(place)
  const summer=place.month>3&&place.month<10
  const south=zone===zones31.poludnie
@@ -2054,6 +2060,7 @@ function launch(s,p,input,skill){
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
   s.cooldown=0
+  if(p===s.hero)delete s.frame49
   s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner)
   s.pass33=null
   s.path33=null
@@ -2403,7 +2410,7 @@ function step(s,dt){
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
-  if(event==='post'){s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
+  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(s.cooldown<=0)anticipate(g,b,dt)
   if(s.cooldown<=0 && touches(g,b)){
@@ -4295,6 +4302,7 @@ const {newSounds} = modules.match20;
 const recordings=newSounds
 function mixProfile(game,env){
  const tier=game.theme==='world'||game.attendance>=62000?3:({village:0,town:1,stadium:2}[game.venue]??0)
+ if(game.empty49)return {tier:0,level:.02,weather:['storm','rain'].includes(env.sky)?'rain':null}
  const size=Math.min(1,Math.sqrt((game.attendance??game.capacity??[1800,12000,50000,70000][tier])/60000))
  const wet=['storm','rain'].includes(env.sky)
  return {tier,level:(.08+tier*.045+size*.14)*(wet?.74:env.sky==='snow'?.8:1),weather:wet?'rain':env.sky==='snow'?'winter':null}
@@ -4472,7 +4480,7 @@ function stadiumMix(a,out,env,score,game,cue,info){
    play(cue,cue==='half'?.38:(.16+level)*(cue==='away'?.56:cue==='miss'?.79:1))
    next=t+(cue==='half'?2:cue==='miss'?4:6)
  }
- if(t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
+ if(!game.empty49&&t>=next&&!voices.reaction&&!voices.chant&&!globalThis.document?.hidden){
    if(modern){
      const songs=chants32(tier,lead,env.hour).filter(k=>k!==last)
      last=songs[Math.floor(Math.random()*songs.length)]
@@ -4562,8 +4570,10 @@ function stand(w,h,edge,venue,academy,tifo) {
     c.fillRect(0,y,w,2)
     for(let x=0;x<w;x+=4){
       if((x+w/5)%156<11) continue
-      c.fillStyle = ['#378597','#daebe7','#df6949','#6e9db5','#102342','#305879'][Math.floor(random()*6)]
-      c.globalAlpha = random()*.72
+      // Rows of empty seats when nobody is let in.
+      const bare=tifo==='pusto'
+      c.fillStyle = bare?'#2c4f7d':['#378597','#daebe7','#df6949','#6e9db5','#102342','#305879'][Math.floor(random()*6)]
+      c.globalAlpha = bare?.34:random()*.72
       c.fillRect(x+random()*2,y-random()*3,2+random(),4)
     }
     c.globalAlpha=1
@@ -4577,7 +4587,7 @@ function stand(w,h,edge,venue,academy,tifo) {
   }
   c.fillStyle=gradient(c,0,edge,'#040f20','#04152999','#031b2c33')
   c.fillRect(0,0,w,edge)
-  if(tifo&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
+  if(tifo&&tifo!=='pusto'&&(!venue||venue==='stadium'))drawTifo39(c,w,edge*.3,edge-board-6,tifo,random)
   c.fillStyle='#061828'
   c.fillRect(0,edge-board,w,board)
   c.textAlign='center'
@@ -6475,7 +6485,10 @@ function record(s){
     const wide=pass&&Math.abs(start.x)>15&&start.y<36&&Math.abs(target.x)<14&&target.y<19
     if(key)report.key47=(report.key47||0)+1
     if(e.free47&&!goal)report.selfish47=(report.selfish47||0)+1
-    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{})})
+    // v49: what the medals want to know about a goal, a pass and the frame.
+    const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
+    const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
+    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
   if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
@@ -6483,7 +6496,7 @@ function record(s){
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
-    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows)
+    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows,career.hurt49)
     if(event.foul)report.fouls=(report.fouls||0)+1
     if(event.yellow)report.yellows=(report.yellows||0)+1
     if(event.red||event.injury){
@@ -6854,7 +6867,7 @@ function begin(s){
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+' ma już '+star.goals+' goli. Dziś gra przeciwko nam.'},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
-    if(!practicing)s.tifo39=career.tifo39
+    if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
   }

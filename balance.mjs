@@ -37,7 +37,7 @@ for(const skill of [0,1,2]){
     used+=3.1;attempts++
     const ok=rand()<chance
     if(ok){success++;if(rand()<.18)goals++;else if(rand()<.12)assists++}
-    const e=incident(c.seed,i,!ok&&rand()<.16,'medium',Math.min(1,cfg.fatigue+used/100),cfg.physio,yellows)
+    const e=incident(c.seed,i,!ok&&rand()<.16,'medium',Math.min(1,cfg.fatigue+used/100),cfg.physio,yellows,cfg.hurt49)
     if(e.yellow)yellows++
     if(e.red||e.injury){red=e.red;injury=e.injury;break}
    }

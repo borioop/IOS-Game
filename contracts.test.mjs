@@ -21,7 +21,7 @@ test('new star unlocks a signed assist clause, settled once',()=>{
  c.seed=9
  const r={seed:9,goals:0,assists:1,score:[1,0],success:1}
  assert.ok(settle(c,r));assert.equal(settle(c,r),false)
- assert.equal(c.cash,3)
+ assert.equal(c.cash-(r.summary.benefits.find(([name])=>name==='Nagrody za medale')?.[1]||0),3)
 })
 test('failed talks never modify pay and impose a cooldown',()=>{
  const c=player();c.played=5;c.history=Array(5).fill({rating:7});c.ties[0]=75

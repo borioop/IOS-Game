@@ -43,6 +43,9 @@ export function average31({country,month,day=15}){
  return values[month]*(1-Math.abs(shift))+values[next]*Math.abs(shift)
 }
 function local31(mix,place,period){
+ // v49: an event announced the weather of this match.
+ if(place.heat49)return {sky:'clear',hour:['Rano','Zachód','Rano'][mix(2)%3],temp:35}
+ if(place.rain49)return {sky:['rain','rain','wet'][period],hour:['Rano','Zachód','Noc'][mix(2)%3],temp:Math.max(3,Math.round(average31(place)))}
  const zone=zones31[zoneOf31.get(place.country)||'polska'],mean=average31(place)
  const summer=place.month>3&&place.month<10
  const south=zone===zones31.poludnie

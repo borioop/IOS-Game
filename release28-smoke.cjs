@@ -37,7 +37,7 @@ const assert=require('node:assert/strict')
    }
    if(name==='club')await p.getByText('Twoja rola w reprezentacji',{exact:true}).waitFor()
    if(name==='train')assert.match(await p.locator('.station.skill1').first().innerText(),/ukończony/i)
-   if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),24)
+   if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),30)
    if(name==='home')assert.equal(await p.locator('#band').count(),1)
    assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth),name)
    if(width===390&&name==='profile')await p.locator('.cups28').screenshot({path:'/tmp/cups28.png'})

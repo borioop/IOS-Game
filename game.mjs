@@ -124,6 +124,7 @@ function launch(s,p,input,skill){
   if(s.restart==='penalty')penaltyGuess(s)
   s.restart=null
   s.cooldown=0
+  if(p===s.hero)delete s.frame49
   s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner)
   s.pass33=null
   s.path33=null
@@ -473,7 +474,7 @@ function step(s,dt){
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
-  if(event==='post'){s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
+  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(s.cooldown<=0)anticipate(g,b,dt)
   if(s.cooldown<=0 && touches(g,b)){
