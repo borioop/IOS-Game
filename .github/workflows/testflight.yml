@@ -1,12 +1,13 @@
 # Builds the game on a Mac at GitHub and sends it to TestFlight. No Mac at home.
 # It starts when ios/TESTFLIGHT changes. The three keys live in the repository's
-# Actions secrets; without them the game is only built.
+# Actions secrets. Without them the unsigned game waits in a draft release, which
+# only the owner can see, and ios/send.mjs signs and sends it from another machine.
 name: TestFlight
 on:
   push:
     paths: ['ios/TESTFLIGHT']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: testflight
 jobs:
@@ -33,6 +34,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO -quiet archive
           /usr/libexec/PlistBuddy -c 'Print :ApplicationProperties' "$RUNNER_TEMP/game.xcarchive/Info.plist"
           du -sh "$RUNNER_TEMP/game.xcarchive/Products/Applications/Szatnia.app"
+      - name: Niepodpisana gra do szkicu wydania
+        if: steps.apple.outputs.send != 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ditto -c -k --keepParent "$RUNNER_TEMP/game.xcarchive/Products/Applications/Szatnia.app" "$RUNNER_TEMP/Szatnia.zip"
+          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")))|.tagName' | while read -r old; do gh release delete "$old" --yes; done
+          gh release create "testflight-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/Szatnia.zip" \
+            --draft --target "$GITHUB_SHA" --title "TestFlight $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla ios/send.mjs. Nie publikować.'
       - name: Wysłanie do TestFlight
         if: steps.apple.outputs.send == 'yes'
         env:
