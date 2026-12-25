@@ -21,9 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # A cold simulator needs minutes to start, so it starts while Xcode builds.
+      # An Intel machine chokes on both at once and starts it afterwards.
       - name: Start the simulator
+        if: matrix.mac == 'macos-26'
         run: xcrun simctl boot 'iPhone 17'
       - name: Build
+        timeout-minutes: 14
         run: |
           xcodebuild -version
           xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
@@ -36,6 +39,7 @@ jobs:
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Play
         run: |
+          xcrun simctl boot 'iPhone 17' 2>/dev/null || true
           xcrun simctl bootstatus 'iPhone 17' | tail -2
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Szatnia.app
           export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check.js)"
