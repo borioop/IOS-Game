@@ -4,7 +4,7 @@ import {rookie,sign,setup,settle,resume,skip} from './career.mjs'
 import {upcoming,leaders,division,teamData} from './world.mjs'
 import {badges,nearest,tabs43,trophiesPanel} from './stories.mjs'
 import {briefs43,briefText43,briefDone43,briefHalf43} from './brief43.mjs'
-import {brief43,offers43,takeDare43,progress43,closeDare43,titles43,pickTitle43,title43,darePanel43} from './dare43.mjs'
+import {brief43,offers43,takeDare43,progress43,closeDare43,titles43,pickTitle43,title43,darePanel43,chooser61} from './dare43.mjs'
 import {career35,players35} from './bot35.mjs'
 const esc=s=>String(s),btn=(id,t)=>'<button data-id="'+id+'">'+t+'</button>'
 const make=(role='Napastnik',number=9,club=0)=>{const c=Object.assign(rookie('Jan Lis',role,number),{trial:4,stage:'offer',nationality:0});sign(c,club);c.event=false;c.ties[0]=60;return c}
@@ -53,7 +53,7 @@ test('three people offer a challenge, one can be taken in a season',()=>{
   const c=make(role,number),list=offers43(c)
   assert.equal(list.length,3);assert.equal(new Set(list.map(x=>x.who)).size,3)
   list.forEach(x=>{kinds.add(x.kind);for(const k of ['title','text','rule','win','lose','pic','who'])assert.ok(x[k],k);assert.doesNotMatch(JSON.stringify(x),/undefined|NaN/)})
-  assert.match(darePanel43(c,esc,btn),/dare2/)
+  assert.match(chooser61(c,esc,btn),/dare2/)
   assert.ok(takeDare43(c,number%3));assert.equal(offers43(c).length,0);assert.equal(takeDare43(c,0),false)
   assert.doesNotMatch(darePanel43(c,esc,btn),/undefined|NaN|data-id/)
  }

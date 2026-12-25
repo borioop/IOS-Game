@@ -44,7 +44,7 @@ import {report57} from './center57.mjs'
 import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {pinMedal,showcase,nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
-import {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
+import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
 import {names42} from './names42.mjs'
@@ -383,7 +383,7 @@ function clubPage33(){
     ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, oszczędności, firmy i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c)+sub33('Twoje firmy')+firmsPanel35(c):'')]
   ].filter(x=>x[4])
-  return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+
+  return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+(w?chooser61(c,esc,btn):'')+
     '<div class="jump33" role="navigation" aria-label="Działy klubu">'+chapters.map(([id,label],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+'">'+label+'</button>').join('')+'</div>'+
     chapters.map(([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body+'</div>').join('')
 }
@@ -712,7 +712,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -1559,6 +1559,8 @@ root.onclick=e=>{
   }
   else if(/^joy\d$/.test(id)){const y=scrollY;pickJoy39(c,n);save();draw();scrollTo(0,y);return}
   else if(/^speech\d$/.test(id)){const y=scrollY;speak39(c,n);save();draw();scrollTo(0,y);return}
+  else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
+  else if(id==='nodare61'){if(passDare61(c)){save();draw();scrollTo(0,0)}return}
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
   else if(id.startsWith('title43x')){const y=scrollY;pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;scrollTo(0,y);return}
   else if(id.startsWith('join'))joinTeam(c,n)

@@ -60,7 +60,7 @@ const vows=[
  {id:'daleko',title:'Gole z daleka',rule:n=>'Gole z 20 m lub dalej · '+n,need:c=>more(lastYear(c,h=>h.best?.distance>=20),2,8),gain:a=>a.goal&&a.distance>=20,say:'„Z naszego podwórka strzelało się przez dwa garaże. Pokaż im.”'},
  {id:'powietrze',title:'Głową i z woleja',rule:n=>'Gole głową lub z woleja · '+n,need:c=>more(((c.character20?.aerial||0)+(c.character20?.volley||0))/Math.max(1,c.season-1),2,10),gain:a=>a.goal&&['header','volley'].includes(a.kind),say:'„Pamiętasz, ile razy piłka lądowała u sąsiadki? Teraz ma lądować w siatce.”'},
  {id:'mecze',title:'Zawsze na liście',rule:n=>'Mecze z golem lub asystą · '+n,need:c=>more(lastYear(c,h=>h.goals+h.assists>0),c.role==='Obrońca'?5:8,28),round:r=>r.goals+r.assists>0,say:'„Wycinam z gazety każdy skrót, w którym jesteś. Zostało mi pół zeszytu.”'},
- {id:'oceny',title:'Wielkie wieczory',rule:n=>'Oceny od 8,0 · '+n,need:c=>more(lastYear(c,h=>h.rating>=8),3,20),round:r=>r.rating>=8,say:'„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”'}
+ {id:'oceny',title:'Wielkie wieczory',rule:n=>'Mecze z oceną 8,0 lub wyższą · '+n,need:c=>more(lastYear(c,h=>h.rating>=8),3,20),round:r=>r.rating>=8,say:'„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”'}
 ]
 const league=c=>c.world.events[division(c.world)]
 const line=(t,id)=>Object.entries(t.stats).reduce((s,[key,x])=>Number(key.split('.')[1])===id?[s[0]+x[0],s[1]+x[1]]:s,[0,0])
@@ -194,10 +194,23 @@ export function darePanel43(c,esc,btn){
     '<div class="count43"><b>'+dareLine43(p)+'</b>'+(p.need?'<meter aria-hidden="true" max="'+p.need+'" value="'+p.value+'"></meter>':'')+'</div>')+
    '<p>'+esc(d.rule)+'</p>'+stakes(d)+'</div></article>'
  }
- const list=offers43(c)
- if(list.length)return panorama('trzy-koperty','Wybierz jedno wyzwanie','Wyzwanie sezonu','major')+'<div class="dares43">'+list.map((x,i)=>'<article class="dare43">'+photo(x,esc(x.who||''))+'<div class="body43"><p>'+esc(x.text)+'</p><strong>'+esc(x.rule)+'</strong>'+stakes(x)+btn('dare'+i,'Przyjmij wyzwanie','primary')+'</div></article>').join('')+'</div>'
  const last=c.dares43?.list.at(-1)
  return last?.season===c.season?panorama(last.won?'wyzwanie-wygrane':'wyzwanie-przegrane',last.score+' · '+(last.won?'Wygrane':last.won==null?'Remis':'Przegrane'),last.title,'cast24'):''
+}
+// v61: a choice that waits stands first on the club page. What to do is the largest
+// line of every card, and a season without a challenge is a choice as well.
+export function chooser61(c,esc,btn){
+ const list=offers43(c)
+ if(!list.length)return ''
+ return '<section class="choose61"><h2>Wybierz wyzwanie na ten sezon</h2><p>Weź jedno. Postęp liczy się sam w zwykłych meczach.</p><div class="dares43">'+list.map((x,i)=>
+  '<article class="dare43"><i aria-hidden="true" class="'+art36(x.pic)+'"></i><div><small>'+esc(x.who||'')+' · '+(x.kind==='trener'?'Trener':x.title)+'</small><strong>'+esc(x.rule).replace(/^(.*) · (\d+)$/,'<b>$2 ×</b> $1')+'</strong></div><p>'+esc(x.text)+'</p>'+
+  '<p class="stakes43"><span><b>Wygrana</b>'+x.win+'</span><span><b>Porażka</b>'+x.lose+'</span></p>'+btn('dare'+i,'Wybieram')+'</article>').join('')+'</div>'+btn('nodare61','W tym sezonie bez wyzwania','quiet61')+'</section>'
+}
+export const dareStrip61=(c,btn)=>offers43(c).length?btn('dares61','<span><small>Wyzwanie sezonu</small><strong>Czeka na twój wybór</strong></span><em>Wybierz →</em>','day58 dare61 '+art36('trzy-koperty')):''
+export function passDare61(c){
+ if(!offers43(c).length)return false
+ c.dareSeason43=c.season
+ return true
 }
 // The two lines of the report: the coach's task and the challenge.
 export function report43(r){

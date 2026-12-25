@@ -724,6 +724,15 @@ main .titles43{padding:0}.titles43>details{margin:0;padding:0;border:0;border-ra
 .titles43 button[aria-pressed=true]{border-left-color:var(--lime)}.titles43 button[aria-pressed=true] strong{color:var(--lime)}.titles43 button:disabled{opacity:1;background:#081630;color:#8fa6c3}.titles43 button:disabled span{color:#8fa6c3}
 .tabs43{display:flex;gap:6px;margin:8px -16px 10px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.tabs43::-webkit-scrollbar{display:none}.tabs43 button{flex:none;width:auto;min-height:44px;margin:0;padding:3px 13px 0;border:1px solid #2f4f7d;border-radius:8px;background:#0d2142;color:#c4d9ef;font:18px/1 B;text-transform:uppercase}.tabs43 [aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0a1734}
 .trophyCase .secret43{display:none}.trophyCase.secrets43 .secret43{display:block}.trophyCase [hidden]{display:none}
+main .choose61{padding:0;margin:16px 0 6px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}.choose61 h2{margin:0;font:30px/1 B;text-transform:uppercase}.choose61>p{margin:5px 0 12px;font-size:15px;line-height:1.35;color:#dce8f7}
+.choose61 .dares43{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.choose61 .dare43{margin:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 13px;padding:0 13px 13px 0;border-color:#4d7db5}
+.choose61 .dare43>i{min-height:96px;background:var(--art) 72% 30%/auto 118% no-repeat;border-radius:0 0 12px 0}
+.choose61 .dare43>div{align-self:center;padding:11px 0 7px}.choose61 small{display:block;font:600 13px/1.25 system-ui;color:#b9d2ee}.choose61 strong{display:block;margin-top:4px;font:24px/1.04 B;text-transform:uppercase;color:var(--lime)}
+.choose61 .dare43>p{grid-column:1/-1;margin:9px 0 0 13px;font-size:14px;line-height:1.35;color:#dce8f7}.choose61 .dare43>.stakes43{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choose61 .dare43>button{grid-column:1/-1;width:calc(100% - 13px);min-height:46px;margin:11px 0 0 13px;padding:4px 12px 1px;border:0;border-radius:8px;background:var(--lime);color:#0a1734;font:22px/1 B;text-transform:uppercase;text-align:center}
+main .choose61 .quiet61{width:100%;min-height:46px;margin:8px 0 0;border:0;background:none;color:#b9d2ee;font:600 15px/1.2 system-ui;text-align:center;text-decoration:underline;text-underline-offset:4px}
+.home .day58.dare61{border-color:#ff6238;background:linear-gradient(90deg,#301c33 38%,#301c33a8 70%,#301c3370),var(--art) 100% 62%/70% auto no-repeat #301c33}.home .dare61 em{color:#ffb199}.choose61 strong b{color:#fff}
 main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% - 21px);width:10px;height:10px;border-radius:50%;background:#ff6238;box-shadow:0 0 0 2px #0c2042}
 .jump33{container-type:inline-size;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;margin:0 -16px;padding:0 6px;background:#071430f7;border-bottom:1px solid #2a4a78;box-shadow:0 10px 18px #020a1c8c}
 .jump33 button{flex:1 1 auto;min-width:0;min-height:48px;margin:0;padding:13px 2px 10px;border-radius:0;background:none;color:#a9c1dd;font:clamp(13px,4.35cqw,18px)/1 B;text-transform:uppercase;letter-spacing:.1px;border-bottom:4px solid transparent}
@@ -4865,6 +4874,7 @@ Gole głową lub z woleja|Headed goals or volleys
 „Pamiętasz, ile razy piłka lądowała u sąsiadki? Teraz ma lądować w siatce.”|“Remember how often the ball landed in the neighbour's garden? Now it has to land in the net.”
 Zawsze na liście|Always on the list
 Mecze z golem lub asystą|Matches with a goal or an assist
+Mecze z oceną 8,0 lub wyższą|Matches rated 8.0 or higher
 „Wycinam z gazety każdy skrót, w którym jesteś. Zostało mi pół zeszytu.”|“I cut every match report with you out of the paper. Half a notebook is left.”
 Wielkie wieczory|Big evenings
 „Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”|“Mum rates you more harshly than the papers. Make her agree with them.”
@@ -4903,8 +4913,14 @@ Nierozstrzygnięte|Drawn
 Przegrane|Lost
 Wygrana|Win
 Porażka|Defeat
-Wybierz jedno wyzwanie|Choose one challenge
 Przyjmij wyzwanie|Accept the challenge
+Wybierz|Choose
+Wybierz wyzwanie na ten sezon|Choose a challenge for this season
+Weź jedno. Postęp liczy się sam w zwykłych meczach.|Take one. Progress counts by itself in your normal matches.
+Wybieram|I choose this
+W tym sezonie bez wyzwania|No challenge this season
+Czeka na twój wybór|Waiting for your choice
+Wybierz →|Choose →
 Remis|Draw
 Zadanie trenera wykonane|Coach's task done
 Zadanie trenera|Coach's task
@@ -15678,7 +15694,7 @@ const vows=[
  {id:'daleko',title:'Gole z daleka',rule:n=>'Gole z 20 m lub dalej · '+n,need:c=>more(lastYear(c,h=>h.best?.distance>=20),2,8),gain:a=>a.goal&&a.distance>=20,say:'„Z naszego podwórka strzelało się przez dwa garaże. Pokaż im.”'},
  {id:'powietrze',title:'Głową i z woleja',rule:n=>'Gole głową lub z woleja · '+n,need:c=>more(((c.character20?.aerial||0)+(c.character20?.volley||0))/Math.max(1,c.season-1),2,10),gain:a=>a.goal&&['header','volley'].includes(a.kind),say:'„Pamiętasz, ile razy piłka lądowała u sąsiadki? Teraz ma lądować w siatce.”'},
  {id:'mecze',title:'Zawsze na liście',rule:n=>'Mecze z golem lub asystą · '+n,need:c=>more(lastYear(c,h=>h.goals+h.assists>0),c.role==='Obrońca'?5:8,28),round:r=>r.goals+r.assists>0,say:'„Wycinam z gazety każdy skrót, w którym jesteś. Zostało mi pół zeszytu.”'},
- {id:'oceny',title:'Wielkie wieczory',rule:n=>'Oceny od 8,0 · '+n,need:c=>more(lastYear(c,h=>h.rating>=8),3,20),round:r=>r.rating>=8,say:'„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”'}
+ {id:'oceny',title:'Wielkie wieczory',rule:n=>'Mecze z oceną 8,0 lub wyższą · '+n,need:c=>more(lastYear(c,h=>h.rating>=8),3,20),round:r=>r.rating>=8,say:'„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”'}
 ]
 const league=c=>c.world.events[division(c.world)]
 const line=(t,id)=>Object.entries(t.stats).reduce((s,[key,x])=>Number(key.split('.')[1])===id?[s[0]+x[0],s[1]+x[1]]:s,[0,0])
@@ -15812,10 +15828,23 @@ function darePanel43(c,esc,btn){
     '<div class="count43"><b>'+dareLine43(p)+'</b>'+(p.need?'<meter aria-hidden="true" max="'+p.need+'" value="'+p.value+'"></meter>':'')+'</div>')+
    '<p>'+esc(d.rule)+'</p>'+stakes(d)+'</div></article>'
  }
- const list=offers43(c)
- if(list.length)return panorama('trzy-koperty','Wybierz jedno wyzwanie','Wyzwanie sezonu','major')+'<div class="dares43">'+list.map((x,i)=>'<article class="dare43">'+photo(x,esc(x.who||''))+'<div class="body43"><p>'+esc(x.text)+'</p><strong>'+esc(x.rule)+'</strong>'+stakes(x)+btn('dare'+i,'Przyjmij wyzwanie','primary')+'</div></article>').join('')+'</div>'
  const last=c.dares43?.list.at(-1)
  return last?.season===c.season?panorama(last.won?'wyzwanie-wygrane':'wyzwanie-przegrane',last.score+' · '+(last.won?'Wygrane':last.won==null?'Remis':'Przegrane'),last.title,'cast24'):''
+}
+// v61: a choice that waits stands first on the club page. What to do is the largest
+// line of every card, and a season without a challenge is a choice as well.
+function chooser61(c,esc,btn){
+ const list=offers43(c)
+ if(!list.length)return ''
+ return '<section class="choose61"><h2>Wybierz wyzwanie na ten sezon</h2><p>Weź jedno. Postęp liczy się sam w zwykłych meczach.</p><div class="dares43">'+list.map((x,i)=>
+  '<article class="dare43"><i aria-hidden="true" class="'+art36(x.pic)+'"></i><div><small>'+esc(x.who||'')+' · '+(x.kind==='trener'?'Trener':x.title)+'</small><strong>'+esc(x.rule).replace(/^(.*) · (\d+)$/,'<b>$2 ×</b> $1')+'</strong></div><p>'+esc(x.text)+'</p>'+
+  '<p class="stakes43"><span><b>Wygrana</b>'+x.win+'</span><span><b>Porażka</b>'+x.lose+'</span></p>'+btn('dare'+i,'Wybieram')+'</article>').join('')+'</div>'+btn('nodare61','W tym sezonie bez wyzwania','quiet61')+'</section>'
+}
+const dareStrip61=(c,btn)=>offers43(c).length?btn('dares61','<span><small>Wyzwanie sezonu</small><strong>Czeka na twój wybór</strong></span><em>Wybierz →</em>','day58 dare61 '+art36('trzy-koperty')):''
+function passDare61(c){
+ if(!offers43(c).length)return false
+ c.dareSeason43=c.season
+ return true
 }
 // The two lines of the report: the coach's task and the challenge.
 function report43(r){
@@ -15942,7 +15971,7 @@ function pickTitle43(c,i){
  return true
 }
 
-return {brief43,briefPanel43,offers43,takeDare43,progress43,roundDare43,closeDare43,darePanel43,report43,titlePanel43,dareLine43,medals43,titles43,openTitles43,title43,pickTitle43}
+return {brief43,briefPanel43,offers43,takeDare43,progress43,roundDare43,closeDare43,darePanel43,chooser61,dareStrip61,passDare61,report43,titlePanel43,dareLine43,medals43,titles43,openTitles43,title43,pickTitle43}
 })();
 modules.form47=(()=>{
 // v47: why every number after a match changed, form as a wave over the last
@@ -18488,7 +18517,7 @@ const {report57} = modules.center57;
 const {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} = modules.day58;
 const {copies57,phonePanel57,centerPanel57,invite57} = modules.copies57;
 const {pinMedal,showcase,nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} = modules.stories;
-const {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} = modules.dare43;
+const {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} = modules.dare43;
 const {leaguePanel,transfer} = modules.league;
 const {leagues,countries} = modules.season26;
 const {names42} = modules.names42;
@@ -18827,7 +18856,7 @@ function clubPage33(){
     ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, oszczędności, firmy i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c)+sub33('Twoje firmy')+firmsPanel35(c):'')]
   ].filter(x=>x[4])
-  return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+
+  return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+(w?chooser61(c,esc,btn):'')+
     '<div class="jump33" role="navigation" aria-label="Działy klubu">'+chapters.map(([id,label],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+'">'+label+'</button>').join('')+'</div>'+
     chapters.map(([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body+'</div>').join('')
 }
@@ -19156,7 +19185,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -20003,6 +20032,8 @@ root.onclick=e=>{
   }
   else if(/^joy\d$/.test(id)){const y=scrollY;pickJoy39(c,n);save();draw();scrollTo(0,y);return}
   else if(/^speech\d$/.test(id)){const y=scrollY;speak39(c,n);save();draw();scrollTo(0,y);return}
+  else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
+  else if(id==='nodare61'){if(passDare61(c)){save();draw();scrollTo(0,0)}return}
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
   else if(id.startsWith('title43x')){const y=scrollY;pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;scrollTo(0,y);return}
   else if(id.startsWith('join'))joinTeam(c,n)

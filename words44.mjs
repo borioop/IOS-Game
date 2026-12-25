@@ -661,6 +661,7 @@ Gole głową lub z woleja|Headed goals or volleys
 „Pamiętasz, ile razy piłka lądowała u sąsiadki? Teraz ma lądować w siatce.”|“Remember how often the ball landed in the neighbour's garden? Now it has to land in the net.”
 Zawsze na liście|Always on the list
 Mecze z golem lub asystą|Matches with a goal or an assist
+Mecze z oceną 8,0 lub wyższą|Matches rated 8.0 or higher
 „Wycinam z gazety każdy skrót, w którym jesteś. Zostało mi pół zeszytu.”|“I cut every match report with you out of the paper. Half a notebook is left.”
 Wielkie wieczory|Big evenings
 „Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”|“Mum rates you more harshly than the papers. Make her agree with them.”
@@ -699,8 +700,14 @@ Nierozstrzygnięte|Drawn
 Przegrane|Lost
 Wygrana|Win
 Porażka|Defeat
-Wybierz jedno wyzwanie|Choose one challenge
 Przyjmij wyzwanie|Accept the challenge
+Wybierz|Choose
+Wybierz wyzwanie na ten sezon|Choose a challenge for this season
+Weź jedno. Postęp liczy się sam w zwykłych meczach.|Take one. Progress counts by itself in your normal matches.
+Wybieram|I choose this
+W tym sezonie bez wyzwania|No challenge this season
+Czeka na twój wybór|Waiting for your choice
+Wybierz →|Choose →
 Remis|Draw
 Zadanie trenera wykonane|Coach's task done
 Zadanie trenera|Coach's task

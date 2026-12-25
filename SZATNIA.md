@@ -211,4 +211,4 @@ Tablet i rozłożony telefon: blok `@media(min-width:700px) and (min-height:560p
 Tytuły na zdjęciach są nagłówkami dla VoiceOver (`head60` w `panorama.mjs`), po zmianie strony fokus idzie na jej tytuł (`shown60`), a rozmiar tekstu i kontrast telefonu działają, dopóki gracz nie wybierze sam (`wants60`). Opis: `AUDYT-v60.md`.
 
 ## v61
-Zapis w aplikacji idzie przez uchwyt `save` i nie zatrzymuje strony, bo `prompt()` w WebKit wycisza dźwięk. Pyta tylko pierwszy odczyt klucza. Murawę z bliska przygotowuje `lawn61`, dźwięki kontaktu `warm61`. Opis: `AUDYT-v61.md`.
+Zapis w aplikacji idzie przez uchwyt `save` i nie zatrzymuje strony, bo `prompt()` w WebKit wycisza dźwięk. Pyta tylko pierwszy odczyt klucza. Murawę z bliska przygotowuje `lawn61`, dźwięki kontaktu `warm61`. Opis: `AUDYT-v61.md`. Czekające wyzwanie sezonu pokazują `dareStrip61` na pierwszym ekranie i `chooser61` na górze klubu.
