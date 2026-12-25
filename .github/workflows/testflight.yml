@@ -1,0 +1,57 @@
+# Builds the game on a Mac at GitHub and sends it to TestFlight. No Mac at home.
+# It starts when ios/TESTFLIGHT changes. The three keys live in the repository's
+# Actions secrets; without them the game is only built.
+name: TestFlight
+on:
+  push:
+    paths: ['ios/TESTFLIGHT']
+permissions:
+  contents: read
+concurrency:
+  group: testflight
+jobs:
+  send:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Klucze Apple
+        id: apple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          KEY_FILE: ${{ runner.temp }}/apple.p8
+        run: node ios/testflight.mjs
+      # Unsigned: Apple signs the package during the export, so no certificate is kept.
+      - name: Budowanie gry
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/game.xcarchive" \
+            CURRENT_PROJECT_VERSION="$(sed -n 's/.*CURRENT_PROJECT_VERSION = \([0-9]*\);.*/\1/p' ios/Szatnia.xcodeproj/project.pbxproj | head -1).$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            CODE_SIGNING_ALLOWED=NO -quiet archive
+          /usr/libexec/PlistBuddy -c 'Print :ApplicationProperties' "$RUNNER_TEMP/game.xcarchive/Info.plist"
+          du -sh "$RUNNER_TEMP/game.xcarchive/Products/Applications/Szatnia.app"
+      - name: Wysłanie do TestFlight
+        if: steps.apple.outputs.send == 'yes'
+        env:
+          TEAM: ${{ steps.apple.outputs.team }}
+          KEY: ${{ steps.apple.outputs.key }}
+          ISSUER: ${{ steps.apple.outputs.issuer }}
+        run: |
+          plutil -create xml1 "$RUNNER_TEMP/export.plist"
+          put() { plutil -insert "$1" "-$2" "$3" "$RUNNER_TEMP/export.plist"; }
+          put method string app-store-connect
+          put destination string upload
+          put signingStyle string automatic
+          put teamID string "$TEAM"
+          put manageAppVersionAndBuildNumber bool NO
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/game.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/apple.p8" \
+            -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER"
+          echo '::notice::Gra poleciała do Apple. W TestFlight pojawi się po przetworzeniu.'
+      - name: Sprzątanie kluczy
+        if: always()
+        run: rm -f "$RUNNER_TEMP/apple.p8"

@@ -106,7 +106,7 @@ W projekcie są identyfikatory testowe Google. Z nimi gra pokazuje reklamy prób
 
 1. Opłać Apple Developer Program i w Xcode → **Signing & Capabilities** wybierz swój zespół.
 2. W App Store Connect utwórz aplikację z identyfikatorem `pl.borioop.Szatnia` i uzupełnij status przedsiębiorcy w UE.
-3. W Xcode wybierz **Any iOS Device**, potem **Product → Archive → Distribute App → App Store Connect**.
+3. Bez Maca: wpisz trzy sekrety z `ios/README.md` i zmień plik `ios/TESTFLIGHT`. Na Macu: w Xcode wybierz **Any iOS Device**, potem **Product → Archive → Distribute App → App Store Connect**.
 4. Każda następna wysyłka potrzebuje wyższego `CURRENT_PROJECT_VERSION`.
 5. W TestFlight dodaj siebie, a potem grupę graczy. Przez co najmniej kilka dni sprawdzajcie zapis, baterię, wibracje, dźwięk i trudność.
 6. Popraw błędy, wyślij do recenzji i w notatce napisz: „Gra działa bez konta. Reklama z nagrodą pojawia się w raporcie po meczu, dopiero po dotknięciu przycisku”.

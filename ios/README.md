@@ -2,6 +2,18 @@
 
 Aplikacja pokazuje grę z folderu `ios/Web` w systemowym WKWebView. Strony, obrazy i dźwięki są osobnymi plikami. Swift podaje je przez własny adres `onetouch://game/`, bo strona otwarta wprost z dysku nie może czytać sąsiednich plików. Gra wypełnia cały ekran, a strony same omijają wycięcie i pasek Home przez `env(safe-area-inset-…)`. Podczas meczu ekran nie gaśnie, a gest od dołu trzeba powtórzyć, żeby wyjść z gry. Gra działa w pionie na iPhonie z iOS 16.4 lub nowszym. Na iPadzie uruchomi się w oknie iPhone’a.
 
+## Bez Maca: TestFlight z przeglądarki
+
+Zmiana pliku `ios/TESTFLIGHT` uruchamia `.github/workflows/testflight.yml`. Mac w chmurze GitHuba buduje grę, a Apple podpisuje ją przy wysyłce. Potrzebne są płatne konto Apple Developer i trzy sekrety w **Settings → Secrets and variables → Actions**:
+
+| Nazwa | Co wkleić |
+|---|---|
+| `ASC_KEY_ID` | „Key ID” klucza z App Store Connect |
+| `ASC_ISSUER_ID` | „Issuer ID” znad tabeli kluczy |
+| `ASC_KEY` | cała treść pliku `.p8` |
+
+Klucz zespołowy musi mieć rolę **Admin**, bo inny nie pozwala Apple podpisać paczki. `ios/testflight.mjs` sprawdza sekrety, rejestruje identyfikator `pl.borioop.Szatnia` i po polsku mówi, czego brakuje. Bez sekretów gra tylko się buduje.
+
 ## Uruchomienie na Macu
 
 1. Zainstaluj Xcode 26 lub nowszy z App Store i otwórz go raz, żeby dograł składniki iOS. Apple przyjmuje do App Store tylko aplikacje zbudowane w tej wersji.
