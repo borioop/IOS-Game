@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {sign,rookie,settle,resume} from './career.mjs'
 import {selection,upcoming,accept,account} from './world.mjs'
 import {leagues} from './season26.mjs'
-import {budgetAction,mature27} from './savings23.mjs'
 import {badges,collect} from './stories.mjs'
 import {legacy27,lockerSeal27} from './records27.mjs'
 function player(origin=0){
@@ -26,24 +25,6 @@ test('all 21 domestic divisions gate selection by tier, never by season or count
  assert.ok(selection(c))
  c.ability.fill(100)
  assert.equal(selection(c),'')
-})
-test('investment locks principal, snapshots boosts and settles exactly once',()=>{
- const c=player()
- c.savings23={balance:20,rate:0}
- c.shop={staff:{},life:{foundation:1},deals:{0:1}}
- assert.ok(budgetAction(c,'startFund'))
- assert.equal(budgetAction(c,'withdraw'),false)
- assert.equal(budgetAction(c,'startFund'),false)
- c.played=9
- assert.equal(mature27(c),0)
- const d=JSON.parse(JSON.stringify(c))
- d.shop.deals={};d.seed=57
- const r={seed:57,rating:7,goals:0,assists:0,score:[0,0],success:1,energyUsed:20}
- assert.ok(settle(d,r))
- assert.equal(r.summary.benefits.find(x=>x[0]==='Program sponsorski')[1],1.2)
- assert.equal(account(d).other,1.2)
- assert.equal(d.savings23.balance,20)
- assert.equal(mature27(d),0)
 })
 test('older histories populate medals, records and permanent locker awards',()=>{
  const c=player()

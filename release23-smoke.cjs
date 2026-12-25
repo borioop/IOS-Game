@@ -20,17 +20,18 @@ const assert=require('node:assert/strict')
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth))
   await p.screenshot({path:'/tmp/'+name+'23'+(process.argv[2]||'')+'.png'})
  }
- c.cash=10;c.life={since:1};c.savings23={balance:6,rate:0}
+ // v65: the reserve is gone from the game. Money put aside in an older save comes back
+ // to the account once, and the finances have nothing about it any more.
+ c.cash=10;c.life={since:1};c.savings23={balance:6,rate:25}
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
  await p.reload()
  await click('club')
- await p.locator('.budget23 summary').click()
- await click('reserve25')
- await snap('reserve','.budget23')
- await click('familyTrip')
- const saved=await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
- assert.equal(saved.savings23.rate,25)
- assert.equal(saved.savings23.balance,4)
+ const saved=()=>p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
+ assert.equal(await p.locator('.budget23,[data-id=reserve25],[data-id=familyTrip]').count(),0)
+ await snap('reserve','#part-finanse')
+ await click('home');let now=await saved()
+ assert.ok(!('savings23' in now));assert.equal(now.cash,16)
+ await p.reload();now=await saved();assert.equal(now.cash,16)
  assert.deepEqual(errors,[])
  console.log('OK')
  }finally{await b.close()}

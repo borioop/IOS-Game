@@ -32,8 +32,17 @@ export function steep54(from,to){
   for(;rest>0;rest--)v+=Math.min(1,rest)*Math.max(.05,Math.min(1,(100-v)/30))
   return Math.min(100,Math.round(v))
 }
+// v65: a match nobody can hold against him: a win with a goal, an assist or a
+// good mark, and a great mark whatever the score.
+export function good65(r){
+  if(!r)return false
+  const [a,b]=r.pens47?.tally||r.score||[0,0],made=(r.goals||0)+(r.assists||0)
+  return r.rating>=8||a>b&&(made>0||r.rating>=7)
+}
 // The last step of the bars after a match. Every part has its own reason.
-export function level54(c,before,note,{national=false,shield}={}){
+// After a good match the way back to the average waits: it may slow a rise
+// down, but it never takes a bar below what it was before the match.
+export function level54(c,before,note,{national=false,shield,good=false}={}){
   const deals=c.shop?.deals?.some?.(x=>x)??Object.values(c.shop?.deals||{}).some(x=>x),bars=deals&&!national?[0,1,2,3,4]:[0,1,2,3]
   const get=i=>i===3?c.morale:c.ties[i],set=(i,v)=>{if(i===3)c.morale=v;else c.ties[i]=v}
   const was=i=>i===3?before.morale:before.ties[i]
@@ -44,6 +53,7 @@ export function level54(c,before,note,{national=false,shield}={}){
     if(!bars.includes(i))continue
     const old=get(i);let now=clamp(old+drift54(i,old,aims[i]))
     if(shield==='fans'&&i===2||shield==='morale'&&i===3)now=Math.max(now,Math.min(old,was(i)))
+    if(good&&i<4)now=Math.max(now,Math.min(old,was(i)+(was(i)<90?1:0)))
     set(i,now);note(reason)
   }
 }

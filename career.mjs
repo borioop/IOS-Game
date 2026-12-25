@@ -1,6 +1,5 @@
 import {tens48} from './career48.mjs'
 import {sight48} from './look48.mjs'
-import {savePay,mature27} from './savings23.mjs'
 import {units41,gloves41,sharp41} from './rival41.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
@@ -8,7 +7,7 @@ import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
 import {goodbye63} from './last63.mjs'
 import {privateRound} from './life.mjs'
 import {roundVoice38} from './voice38.mjs'
-import {stake38} from './stakes38.mjs'
+import {scene65,stake38} from './stakes38.mjs'
 import {roundJoy39} from './joy39.mjs'
 import {roundStage39} from './stage39.mjs'
 import {roundCoach40} from './world40.mjs'
@@ -35,7 +34,7 @@ import {spirit63,second62,train35,full35,experience35,fade35} from './growth35.m
 import {premiums} from './contracts.mjs'
 import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
-import {level54,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} from './risk54.mjs'
+import {level54,good65,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} from './risk54.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
 export const costs={train:18,social:12,rest:22}
@@ -250,6 +249,7 @@ export function setup(c){
       config.tifo39=[host.color,host.accent]
       config.attendance=Math.round((config.capacity||0)*(.95+draw*.05))
     }
+    config.crowd65=scene65({stake,love:love54,national,neutral:config.neutral50,final:config.final32})
     config.healthEnabled=true
     config.physio=!!c.shop?.staff.physio
     config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
@@ -441,8 +441,6 @@ export function settle(c,r){
     const preSponsor=c.cash
     earnStyle30(c,r,style,game.national);note('Styl · '+(style?.name||''))
     shopRound(c,r,pay);note('Zakupy i sponsorzy')
-    const profit=mature27(c)
-    if(profit)benefits.push(['Program sponsorski',profit])
     const well=c.well22??={}
     if(r.injury)well.pending=true
     else if(well.pending){
@@ -462,7 +460,7 @@ export function settle(c,r){
     if(!game.national)for(const [text,n] of tens48(c,r)){tensN++;c.cash=Math.round((c.cash+n)*100)/100;tens+=n;benefits.push([text,n])}
     const balance=c.cash
     note('Powrót po urazie i obietnice')
-    level54(c,before,note,{national:game.national,shield})
+    level54(c,before,note,{national:game.national,shield,good:good65(r)})
     // A good autumn in the club is read by the national coach as well.
     if(!game.national&&c.world.trust<45&&c.form>=4)c.world.trust++
     if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
@@ -489,11 +487,10 @@ export function settle(c,r){
     year.awards+=c.cash-balance
     const sponsor=r.sponsorPay||0
     const campaigns=r.campaigns||[],campaignPay=campaigns.reduce((sum,[,n])=>sum+n,0)
-    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-profit-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
+    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national);note('Polecenie mentora',!!land54)
     r.unitOpponent=game.opponent
-    const deposit=savePay(c,pay)
-    r.summary={before,deposit,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
+    r.summary={before,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
       ...(land54?{names54}:{}),after:{cash:c.cash,ties:land54?bars:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world.trust},
       team:team(game.me),opponent:team(game.opponent),competition:game.t.name,national:game.national}
     r.ground50=ground50(game)

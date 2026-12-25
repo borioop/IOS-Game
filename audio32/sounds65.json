@@ -1,0 +1,167 @@
+{
+ "model": "eleven_text_to_sound_v3",
+ "sounds": {
+  "derbyDuel": {
+   "seconds": 12,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Derby · dwie trybuny",
+   "trigger": "losowo w derbach i klasykach, od miasteczka w górę",
+   "prompt": "Thousands of football ultras chanting in unison without a break, one stand sings a deep wordless \"oh-oh-oooh\", the rival stand answers with aggressive \"hey! hey! hey!\", booming supporter drum all the way through, stadium echo, no commentary, no instruments except where named, no recognizable song"
+  },
+  "derbyRoar": {
+   "seconds": 10,
+   "type": "crowd",
+   "longest": 9,
+   "keep": 1,
+   "label": "Gol w derbach",
+   "trigger": "gol gospodarzy w derbach i klasyku",
+   "prompt": "Huge football crowd screaming with joy the instant a goal is scored, sustained deafening cheering for ten seconds, thousands of yelling voices, a few firecracker bangs, no commentary, no instruments except where named, no recognizable song"
+  },
+  "villageDerby": {
+   "seconds": 10,
+   "type": "chant",
+   "longest": 10,
+   "keep": 1,
+   "label": "Derby na wsi",
+   "trigger": "losowo w derbach na małym boisku",
+   "prompt": "Hundred local fans at a small village football derby, hoarse shouting, cowbells, one supporter drum, banging on metal fence, mocking laughter, intimate open-air recording, no commentary, no instruments except where named, no recognizable song"
+  },
+  "ourEnd": {
+   "seconds": 12,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Nasz sektor na wyjeździe",
+   "trigger": "losowo na wyjeździe, częściej gdy prowadzicie lub mecz jest ważny",
+   "prompt": "Two thousand travelling football supporters packed in one away corner singing a proud original wordless chant with drum and claps, close perspective, big hostile stadium quiet around them, no commentary, no instruments except where named, no recognizable song"
+  },
+  "ourEndGoal": {
+   "seconds": 9,
+   "type": "crowd",
+   "longest": 8,
+   "keep": 1,
+   "label": "Wasz gol na wyjeździe",
+   "trigger": "gol twojej drużyny na wyjeździe",
+   "prompt": "One away section of football supporters erupting wildly after their team scores, two thousand screaming voices close by, limbs and seats clattering, rest of the big stadium stunned and silent, no commentary, no instruments except where named, no recognizable song"
+  },
+  "finalWalkout": {
+   "seconds": 11,
+   "type": "crowd",
+   "longest": 10,
+   "keep": 1,
+   "label": "Wyjście na finał",
+   "trigger": "początek finału",
+   "prompt": "Giant stadium crowd cheering and applauding louder and louder, eighty thousand excited voices in one long crescendo, shouts, claps and whistles, two distant firework bangs, no commentary, no instruments except where named, no recognizable song"
+  },
+  "nationChant": {
+   "seconds": 12,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Doping dla kadry",
+   "trigger": "losowo w meczach reprezentacji",
+   "prompt": "Huge national team football crowd singing a slow proud original wordless chant in unison, families and men together, deep drum, long warm \"ooh oh oh\" phrases, giant stadium reverberation, no commentary, no instruments except where named, no recognizable song"
+  },
+  "nervous": {
+   "seconds": 10,
+   "type": "chant",
+   "longest": 10,
+   "keep": 1,
+   "label": "Nerwy na trybunach",
+   "trigger": "ostatni kwadrans meczu o stawkę przy wyniku na styku",
+   "prompt": "Nervous football stadium crowd in the last minutes of a decisive match, tense restless murmur, single anxious shouts, sudden collective gasps, uneven clapping, no commentary, no instruments except where named, no recognizable song"
+  },
+  "urge": {
+   "seconds": 10,
+   "type": "chant",
+   "longest": 10,
+   "keep": 1,
+   "label": "Niosą do wyrównania",
+   "trigger": "ostatni kwadrans, gospodarze przegrywają jednym golem",
+   "prompt": "Football stadium crowd driving their losing team forward, rhythmic stamping feet and loud repeated \"hey! hey! hey!\" shouts getting faster and louder, desperate hope, no commentary, no instruments except where named, no recognizable song"
+  },
+  "halfEmpty": {
+   "seconds": 10,
+   "type": "chant",
+   "longest": 10,
+   "keep": 1,
+   "label": "Pusty stadion",
+   "trigger": "losowo przy niskiej frekwencji",
+   "prompt": "Small group of two hundred football fans chanting in an almost empty big stadium, thin voices echoing off empty concrete stands and plastic seats, lonely drum, no commentary, no instruments except where named, no recognizable song"
+  },
+  "partyChant": {
+   "seconds": 12,
+   "type": "chant",
+   "longest": 12,
+   "keep": 1,
+   "label": "Święto na trybunach",
+   "trigger": "losowo, gdy gospodarze prowadzą co najmniej trzema golami",
+   "prompt": "Football stadium party during an easy win, thousands of happy supporters bouncing and singing a cheerful original wordless \"la la la\" chant, laughter, fast claps, no commentary, no instruments except where named, no recognizable song"
+  },
+  "exodus": {
+   "seconds": 8,
+   "type": "chant",
+   "longest": 8,
+   "keep": 1,
+   "label": "Kibice wychodzą",
+   "trigger": "końcówka, gospodarze przegrywają wysoko",
+   "prompt": "Disappointed football fans leaving early, plastic stadium seats flipping up, tired muttering, sparse sarcastic claps, scattered finger whistles, half-empty stand, no commentary, no instruments except where named, no recognizable song"
+  },
+  "titleWin": {
+   "seconds": 12,
+   "type": "crowd",
+   "longest": 11,
+   "keep": 1,
+   "label": "Koniec · cel osiągnięty",
+   "trigger": "koniec wygranego meczu o stawkę",
+   "prompt": "Football stadium in ecstasy at the end of a title-winning match, long overwhelming roar of joy, people crying and hugging, horns, thousands of voices breaking into wordless singing, no commentary, no instruments except where named, no recognizable song"
+  },
+  "whistleWall": {
+   "seconds": 6,
+   "type": "chant",
+   "longest": 6,
+   "keep": 1,
+   "label": "Ściana gwizdów",
+   "trigger": "twój atak, rożny i karny na wyjeździe w ważnym meczu lub przy pełnym stadionie",
+   "prompt": "Deafening wall of shrill human finger whistles from fifty thousand hostile football fans trying to distract an attacker, continuous and piercing, open-air stadium, no commentary, no instruments except where named, no recognizable song"
+  },
+  "freeBuild": {
+   "seconds": 6,
+   "type": "chant",
+   "longest": 6,
+   "keep": 1,
+   "label": "Klaskanie przed rzutem wolnym",
+   "trigger": "wasz rzut wolny u siebie",
+   "prompt": "Football stadium crowd clapping slowly in unison before a free kick, claps accelerating into rolling applause with a rising \"ooooh\", no commentary, no instruments except where named, no recognizable song"
+  },
+  "heroChant": {
+   "seconds": 8,
+   "type": "chant",
+   "longest": 8,
+   "keep": 1,
+   "label": "Przyśpiewka dla bohatera",
+   "trigger": "losowo u siebie, gdy trybuny cię lubią albo masz dwa gole",
+   "prompt": "Football stadium saluting its star player, rhythmic clap pattern clap clap clap-clap-clap followed by one huge joyful shout \"HEY!\", repeated, thousands of voices, no commentary, no instruments except where named, no recognizable song"
+  },
+  "levelRoar": {
+   "seconds": 8,
+   "type": "crowd",
+   "longest": 7,
+   "keep": 1,
+   "label": "Gol na wyrównanie",
+   "trigger": "gol gospodarzy na wyrównanie",
+   "prompt": "Football stadium after an equalising goal, sudden explosive roar mixed with relief, thousands shouting \"yes\" noises, fast urgent clapping pushing the team for more, no commentary, no instruments except where named, no recognizable song"
+  },
+  "villageWin": {
+   "seconds": 7,
+   "type": "crowd",
+   "longest": 6,
+   "keep": 1,
+   "label": "Koniec · wygrana na wsi",
+   "trigger": "koniec wygranego meczu na wsi",
+   "prompt": "Hundred local football supporters celebrating a win at a small village pitch, warm cheering, clapping along the fence, laughter, one cowbell, intimate open-air recording, no commentary, no instruments except where named, no recognizable song"
+  }
+ }
+}

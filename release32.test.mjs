@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {stadiumMix,impactKey,impacts} from './stadiumAudio.mjs'
+import {clips65} from './match65.mjs'
 import {hits32,clips32,loops32,LOOP_PAD} from './match32.mjs'
 import {newSounds} from './match20.mjs'
 import {watch32,beds32,spots32,chants32,crowd32} from './cues32.mjs'
@@ -99,7 +100,7 @@ function modern(venue='town',options={}){
    createBuffer:(n,size,rate)=>({duration:size/rate,getChannelData:()=>new Float32Array(size)}),
    createBufferSource:()=>({connect(){},stop(){this.stopped=true},start(when,offset){Object.assign(this,{when,offset});log.push(this)}}),
    decodeAudioData:(bytes,done)=>{jobs.push(()=>done({duration:5,bytes:Buffer.from(bytes).toString('base64')}))}}
- const name=src=>Object.entries({...clips32,...loops32}).filter(([,v])=>v.some(x=>(x.mp3||x)===src.buffer.bytes)).map(([k])=>k)
+ const name=src=>Object.entries({...clips32,...clips65,...loops32}).filter(([,v])=>v.some(x=>(x.mp3||x)===src.buffer.bytes)).map(([k])=>k)
  const play=(time,score,cue,info,env={sky:'clear',wind:0,hour:'Zachód'})=>{
    audio.currentTime=time
    stadiumMix(audio,{},env,score,{venue,seed:0,atHome:true,...options},cue,info)
@@ -151,7 +152,7 @@ test('a won final ends with victory, confetti and fireworks, a league win does n
    const {log,play,name,finish}=modern('stadium',{final32,atHome})
    play(0,[0,0],'sync');finish();play(1,[2,1],'sync');play(2,null,'end',{});finish();play(2.1,null,'sync')
    const heard=log.filter(s=>!s.loop&&s.buffer.bytes).flatMap(name)
-   assert.deepEqual(heard.sort(),final32?['confetti','fireworks','victory']:['victory'])
-   assert.ok(log.filter(s=>name(s).includes('victory')).every(s=>s.when>3))
+   assert.deepEqual(heard.sort(),final32?['confetti','fireworks','titleWin']:['victory'])
+   assert.ok(log.filter(s=>name(s).some(k=>['victory','titleWin'].includes(k))).every(s=>s.when>3))
  }
 })

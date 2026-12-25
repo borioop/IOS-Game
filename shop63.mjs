@@ -83,8 +83,8 @@ export function shopPage63(c,s,{art,esc,polish,back}){
  const buy=(k,id,plan)=>'data-id="buy63x'+k+'" '+(s.price(id)?'':'disabled')
  const ready=s.goods.length>0
  const pro='<article class="pro63 '+art('dwie-wyplaty')+(s.pro?' on':'')+'"><small>'+(s.pro?'Kupione na zawsze':'Jeden zakup, na zawsze')+'</small><h3>One Touch Pro</h3><ul>'+
-  row('Podwójna wypłata po każdym meczu')+row('Drugi trening przed każdym meczem')+row('Izotonik każdego dnia')+'</ul><p>Wszystko bez reklam.</p>'+
-  (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'29,99 zł')+'</button>')+'</article>'
+  row('Podwójna wypłata po każdym meczu')+row('Drugi trening przed każdym meczem')+'</ul><p>Wszystko bez reklam.</p>'+
+  (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'9,99 zł')+'</button>')+'</article>'
  const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?' · <em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
  return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
   (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+

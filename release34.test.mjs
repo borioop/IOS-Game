@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {hits19,beds19} from './match19.mjs'
 import {newSounds} from './match20.mjs'
+import {clips65} from './match65.mjs'
 import {hits32,clips32,loops32} from './match32.mjs'
 import {bank} from './sounds.mjs'
 import {approved} from './approved.mjs'
@@ -18,10 +19,10 @@ test.after(()=>rmSync(dir,{recursive:true}))
 const text=f=>readFileSync(join(dir,f),'utf8')
 
 test('the app build ships every sound of the game, sample for sample',()=>{
- const all=[['match19',{...hits19,...beds19}],['match20',newSounds],['match32',{...hits32,...clips32,...loops32}],['sounds',bank],['approved',approved]]
+ const all=[['match19',{...hits19,...beds19}],['match20',newSounds],['match32',{...hits32,...clips32,...loops32}],['match65',clips65],['sounds',bank],['approved',approved]]
  let n=0
  for(const [name,sounds] of all)for(const [key,takes] of Object.entries(sounds))for(const [i,take] of takes.entries()){
-  const mp3=take.mp3||key in clips32&&name==='match32'
+  const mp3=take.mp3||key in clips32&&name==='match32'||name==='match65'
   const file='sounds/'+name+'-'+key+'-'+i+(mp3?'.mp3':'.pcm')
   assert.ok(readFileSync(join(dir,file)).equals(Buffer.from(take.mp3||take,'base64')),file)
   assert.ok(text('match.html').includes('"./'+file+'"'),file)

@@ -6,9 +6,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const {career35,players35}=await import('./bot35.mjs'),{c:base}=career35(players35.good,1,1),report=structuredClone(base.report)
  Object.assign(base,{event:false,energy:80,stage:'hub'});delete base.report;delete base.seed;delete base.badgeNotice;delete base.scenes52
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
- for(const [w,h,lang] of [[744,1133,'pl'],[1024,1366,'en'],[1180,820,'pl'],[1376,1032,'en']].filter(x=>!process.argv[3]||process.argv[3].includes(x[0]+'x'+x[1]))){
+ // The four tablets side by side: the matches are what takes the time.
+ await Promise.all([[744,1133,'pl'],[1024,1366,'en'],[1180,820,'pl'],[1376,1032,'en']].filter(x=>!process.argv[3]||process.argv[3].includes(x[0]+'x'+x[1])).map(async([w,h,lang])=>{
   const x=await b.newContext({locale:lang==='en'?'en-GB':'pl-PL',viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:1}),p=await x.newPage(),size=w+'×'+h
-  p.on('pageerror',e=>errors.push(size+' '+e));p.setDefaultTimeout(7000)
+  p.on('pageerror',e=>errors.push(size+' '+e));p.setDefaultTimeout(25000)
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   const open=async c=>{await p.goto('http://game.test/');await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.szatnia.1.1']=JSON.stringify(c);localStorage['ot.lang']=JSON.stringify(l)},[c,lang]);await p.reload();await p.waitForSelector('header .logo')}
   const shot=n=>dir&&p.screenshot({path:dir+'/'+n+'-'+w+'.png'})
@@ -41,6 +42,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await p.waitForTimeout(500);await shot('mecz')
   assert.ok(await f.evaluate(()=>[...document.querySelectorAll('#feed .clock,#feed #conditions')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})),size+' match centre')
   await x.close()
- }
+ }))
  await b.close();assert.deepEqual(errors,[]);console.log('v59 smoke ok')
 })().catch(e=>{console.error(e);process.exit(1)})

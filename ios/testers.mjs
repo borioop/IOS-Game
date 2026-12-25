@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Nowe w tej wersji: szatnia pokazuje od razu wszystko, co czeka na twoją decyzję. W Relacjach są dwie jasne drogi do zaufania. Firmy i sklep znajdziesz w Stylu życia, a paski stylu gry mówią, ile brakuje do następnego poziomu. Zagraj choć pół sezonu i napisz, co jest niejasne i czy mecze są za łatwe, czy za trudne.'],
- ['en-GB','New in this version: the dressing room shows at once everything that waits for your decision. Relationships offer two clear ways to build trust. Businesses and the shop are in the Lifestyle, and the style bars say how much is missing to the next level. Play at least half a season and tell us what is unclear and whether matches are too easy or too hard.']]
+ ['pl','Nowe w tej wersji: strzał i podanie mają jedną siłę i jedną strzałkę. Trybuny śpiewają inaczej w derbach, w finale, na wyjeździe i przy pustych miejscach. Dobry mecz nie obniża już zaufania drużyny i kibiców. Sam wybierasz styl osobowości, gdy masz kilka mocnych. Gra wypełnia ekran iPada. Zagraj choć pół sezonu i napisz, czy celowanie jest jasne i czy dźwięk się nie zacina.'],
+ ['en-GB','New in this version: a shot and a pass share one force and one arrow. The stands sing differently in a derby, in a final, away from home and in a half-empty ground. A good match no longer lowers the trust of the team and the fans. You pick your personality style when several are strong. The game fills the screen of an iPad. Play at least half a season and tell us whether aiming is clear and the sound never stutters.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

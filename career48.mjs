@@ -62,7 +62,7 @@ export function bye48(c,r){
 export function compare48(list){
  if(list.length<2)return null
  const cut=list.slice(0,3)
- const rows=[['Mecze',p=>p.played],['Gole',p=>p.goals],['Asysty',p=>p.assists],['Sezony',p=>p.archive?.length||0],['Trofea',p=>p.world?.medals||0],['Występy w kadrze',p=>p.world?.caps||0],['Najdalszy gol w metrach',p=>far50(p).goal?.distance||0],['Najdalsze podanie w metrach',p=>far50(p).pass?.distance||0],['Najwyższa gwiazda',p=>p.highStar||0],['Majątek',p=>money((p.cash||0)+(p.savings23?.balance||0))]]
+ const rows=[['Mecze',p=>p.played],['Gole',p=>p.goals],['Asysty',p=>p.assists],['Sezony',p=>p.archive?.length||0],['Trofea',p=>p.world?.medals||0],['Występy w kadrze',p=>p.world?.caps||0],['Najdalszy gol w metrach',p=>far50(p).goal?.distance||0],['Najdalsze podanie w metrach',p=>far50(p).pass?.distance||0],['Najwyższa gwiazda',p=>p.highStar||0],['Majątek',p=>money(p.cash||0)]]
  return {names:cut.map(p=>p.name),rows:rows.map(([name,of])=>{const v=cut.map(of),best=Math.max(...v);return {name,values:v,best:best>0&&v.some(x=>x!==best)?v.map(x=>x===best):v.map(()=>false)}})}
 }
 // How much harder the league of an offer is than the present one.

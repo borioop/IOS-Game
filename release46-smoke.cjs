@@ -19,7 +19,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
    await p.evaluate(([c,lang])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c))},[c,lang]);await p.reload();return p}
   const cash=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).cash)
   const wide=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-  const c=make(5),start=c.cash,pay=12400+2*2100
+  const c=make(5),start=c.cash,pay=(await import('./ads46.mjs')).offer46(c)
 
   // 1. No adverts in the browser: no offer at all.
   let p=await open(c);assert.equal(await p.locator('.pay46').count(),0);await p.close()
@@ -55,12 +55,9 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.locator('.only62').waitFor();assert.equal(await p.locator('[data-id=double46]').count(),0);assert.match(await p.locator('.pay46 p').innerText(),lang==='pl'?/Reklama jest teraz niedostępna/:/no advert right now/)
   await p.tap('[data-id=take46]');assert.equal(await p.locator('.pay46').count(),0);assert.equal(await cash(p),start);await p.close()
 
-  // 5. The drink: once a day.
+  // 5. The drink of the day is gone for good (v65), nothing in the shop asks for an advert.
   p=await open(make(5,false),['earned']);await p.tap('nav [data-id=shop]')
-  await p.locator('[data-id=gift46]').scrollIntoViewIfNeeded();if(dir)await p.screenshot({path:dir+'/drink-'+name+'.png'});await wide(p)
-  await p.tap('[data-id=gift46]');await p.locator('dialog.sheet').waitFor();await p.evaluate(()=>finish())
-  await p.locator('[data-id=gift46][disabled]').waitFor()
-  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).shop.stock),1)
+  assert.equal(await p.locator('[data-id=gift46]').count(),0);assert.doesNotMatch(await p.locator('main').innerText(),/reklam|advert/i);await wide(p)
   // 6. Consent can be changed in the settings where the law asks for it.
   await p.tap('[data-id=settings]');await p.locator('[data-id=privacy46]').tap()
   assert.equal((await p.evaluate(()=>asked)).at(-1),'privacy');await p.close();await x.close()

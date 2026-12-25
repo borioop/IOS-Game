@@ -31,12 +31,11 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.equal(await p.locator('main .fit63').count(),0);assert.doesNotMatch(await p.locator('main .energy').first().innerText(),/forma|morale|form/i)
   const all=await p.locator('.todo51 button').all();assert.ok(all.length>=7,name+' '+all.length)
   for(const w of wait62(base))assert.equal(await p.locator('[data-id=todo51x'+w.id+']').count(),1,w.id)
-  assert.equal(await p.locator('[data-id=todo51xgift]').count(),1);assert.equal(await p.locator('[data-id=todo51xtrain].open51').count(),1,'the second training counts')
+  assert.equal(await p.locator('[data-id=todo51xgift]').count(),0);assert.equal(await p.locator('[data-id=todo51xtrain].open51').count(),1,'the second training counts')
   for(const el of all){const r=await el.boundingBox();assert.ok(r.x>=0&&r.x+r.width<=width+.5&&r.height>=43.5&&r.width>=64,name+' '+JSON.stringify(r))}
   assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.todo51 button')].every(b=>[...b.children].every(e=>{const o=b.getBoundingClientRect(),i=e.getBoundingClientRect();return !i.width||i.left>=o.left-1&&i.right<=o.right+1}))),name+' cut '+await p.evaluate(()=>[...document.querySelectorAll('.todo51 button')].map(b=>b.innerText+':'+Math.round(b.clientWidth)+'<'+Math.max(...[...b.children].map(e=>Math.round(e.getBoundingClientRect().width))))))
   assert.ok(await p.evaluate(()=>document.querySelector('[data-id=play]').getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top+1),name+' play in reach')
   await check('locker');await shot('szatnia');await p.evaluate(()=>scrollTo(0,9999));await shot('szatnia-dol');await p.evaluate(()=>scrollTo(0,0))
-  await p.tap('[data-id=todo51xgift]');await p.waitForTimeout(80);assert.ok(await p.locator('[data-id=gift46]').isVisible());await p.tap('nav [data-id=home]')
   // 3. Trust: two cards of the same build, the person is chosen inside the game.
   await p.tap('[data-id=todo51xties]');await p.waitForTimeout(80)
   assert.equal(await p.locator('.way64').count(),2);assert.equal(await p.locator('.way64 .primary:enabled').count(),2);assert.equal(await p.locator('[data-id^=ring50x]').count(),0)
@@ -56,9 +55,9 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await check('bars');await shot('paski')
   // 6. The shop is there before the App Store answers and opens by itself.
   await p.locator('button.cash').tap();await p.waitForSelector('.shop63');assert.equal(await p.locator('.pack63').count(),3);assert.equal(await p.locator('[data-id^=buy63x]:enabled').count(),0)
-  const text=await p.locator('.shop63').innerText();if(lang==='pl')assert.ok(['29,99 zł','4,99 zł','14,99 zł'].every(t=>text.includes(t)));else assert.doesNotMatch(text,/\d,99/)
+  const text=await p.locator('.shop63').innerText();if(lang==='pl')assert.ok(['9,99 zł','29,99 zł','4,99 zł','14,99 zł'].every(t=>text.includes(t)));else assert.doesNotMatch(text,/\d,99/)
   await check('shop');await shot('sklep',true)
-  await p.evaluate(()=>{fake.goods=[['pro','29,99 zł'],['pensje10','4,99 zł'],['pensje40','14,99 zł'],['pensje120','29,99 zł']].map(([i,price])=>({id:'pl.borioop.Szatnia.'+i,price}));Object.defineProperty(document,'hidden',{value:false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))})
+  await p.evaluate(()=>{fake.goods=[['pro','9,99 zł'],['pensje10','4,99 zł'],['pensje40','14,99 zł'],['pensje120','29,99 zł']].map(([i,price])=>({id:'pl.borioop.Szatnia.'+i,price}));Object.defineProperty(document,'hidden',{value:false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))})
   await p.waitForFunction(()=>document.querySelectorAll('[data-id^=buy63x]:not([disabled])').length===4);assert.equal(await p.locator('.soon64').count(),0);await shot('sklep-otwarty',true)
   await p.tap('[data-id=buy63x1]');assert.deepEqual(await p.evaluate(()=>fake.bought),['pl.borioop.Szatnia.pensje10'])
   await x.close()

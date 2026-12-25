@@ -3,7 +3,7 @@
 // piece is missing in the English dictionary.
 import {readFileSync} from 'node:fs'
 export const matchFiles44=['count55','health','weather','duel','plays33','chain','guard53','own53','game','scenarios','clock31','commentary','pens47','match','fx','match19','match20','choice47','view','contact','strikeView','practice','brief43','main']
-export const careerFiles44=['count55','repeat55','side50','weather','health','character','episodes','panorama','look48','transfers31','risk54','shop','league','names42','ratings31','growth35','money35','venues','world40','gala52','world','last63','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','record55','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','medals55','stories','life','contracts','career48','career','sense50','todo51','day58','nudge57','copies57','shop63','scene52','legal51','poster361','hub']
+export const careerFiles44=['count55','repeat55','side50','weather','health','character','episodes','panorama','look48','transfers31','risk54','shop','league','names42','ratings31','growth35','money35','venues','world40','gala52','world','last63','rival41','savings65','notice65','cols65','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','record55','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','medals55','stories','life','contracts','career48','career','sense50','todo51','day58','nudge57','copies57','shop63','scene52','legal51','poster361','hub']
 const word=/\p{L}/u
 // String literals of a module, without comments and regular expressions.
 export function literals44(s){

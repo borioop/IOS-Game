@@ -73,6 +73,10 @@ export function shake53({stakes=0,calm=.6,dead=null,skilled=0}){
   return Math.max(0,(nerves+hand)*(1-.07*skilled))
 }
 export const tremble53=(size,time,seed=0)=>size*(.62*Math.sin(time*5.1+seed%7)+.38*Math.sin(time*8.7+seed%11))
+// v65: one force for everything that is kicked. The finger draws the same arrow whether
+// it points at the goal, at a partner or at a partner standing in front of the goal;
+// how far it can be drawn depends on the strength and the tired legs only.
+export const force65=(strength,fatigue=0)=>(.35+.65*strength)*(1-.12*fatigue)
 // Spin a foot can give, and how forgiving the ball is.
 export const spin53=(technique,shot=true)=>shot?.12+.88*technique:.3+.7*technique
 export const sweet53=(technique,skilled=0)=>mix(.88,1.1,(technique-.4)/.58)*(1+.014*skilled)

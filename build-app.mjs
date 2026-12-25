@@ -9,7 +9,7 @@ rmSync(out,{recursive:true,force:true})
 for(const d of ['assets','sounds'])mkdirSync(join(out,d),{recursive:true})
 // "key": ["base64", …] or "key": [{…, "mp3": "base64"}] → the path of a file.
 function unpack(name,text){
-  if(!['sounds','approved','match19','match20','match32'].includes(name))return text
+  if(!['sounds','approved','match19','match20','match32','match65'].includes(name))return text
   return text.replace(/"(\w+)": \[(.*?)\]/gs,(_,key,takes)=>{
     let n=0
     return '"'+key+'": ['+takes.replace(/"([A-Za-z0-9+\/=]{200,})"/g,(_,data)=>{

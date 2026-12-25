@@ -93,7 +93,7 @@ test('v44: four currencies in both languages, and Polish with zł is untouched',
 test('v44: medals for money show an amount and keep their id',()=>{
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{})
  const money=badges(c).filter(b=>b.money)
- assert.equal(money.length,22)
+ assert.equal(money.length,17)
  for(const b of money){assert.match(b.id,/ w zł-\d+$/);assert.match(b.title,/ · [\d\s,]+(mln )?zł$/);assert.doesNotMatch(b.title,/w zł/)}
 })
 test('v44: in the colour-blind mode the teams differ by brightness',()=>{

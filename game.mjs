@@ -705,6 +705,11 @@ export function miss53(s,p,speed){
   return true
 }
 
+// Does the ray go between the posts?
+export function facing65(s,angle){
+  const {x,y}=s.ball,forward=Math.cos(angle)
+  return forward>0&&Math.abs(x+y*Math.sin(angle)/forward)<=3.66
+}
 // Classify the ray without redirecting it or guaranteeing a reception.
 export function intent(s,angle){
   if(s.ball.z>1)return 'header'
@@ -712,7 +717,7 @@ export function intent(s,angle){
   if(s.passOnly)return 'pass'
   const {x,y}=s.ball
   const dx=Math.sin(angle),forward=Math.cos(angle)
-  const goal=forward>0 && Math.abs(x+y*dx/forward)<=3.66
+  const goal=facing65(s,angle)
   let kind=goal?'shot':'pass'
   for(const p of s.mates){
     const along=(p.x-x)*dx+(y-p.y)*forward

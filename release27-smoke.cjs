@@ -15,7 +15,6 @@ const assert=require('node:assert/strict')
  await p.goto('http://game.test/')
  const click=id=>p.click('[data-id="'+id+'"]')
  const {collect}=await import('./stories.mjs')
- c.savings23={balance:30,rate:10}
  c.history=Array.from({length:60},(_,j)=>({season:1+Math.floor(j/10),team:'Test',score:[2,1],kind:'league',goals:Number(j%7<3),assists:Number(j%8<3),rating:8,minutes:78}))
  c.played=60;collect(c);delete c.badgeNotice
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c)
@@ -30,8 +29,7 @@ const assert=require('node:assert/strict')
   }
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth))
   await click('club')
-  await p.locator('.budget23 summary').click()
-  if(width===390)await p.locator('.budget23 .card26').screenshot({path:'/tmp/fund27.png'})
+  assert.equal(await p.locator('.budget23').count(),0)
   await click('league')
   const k=c.world.events.findIndex(t=>t.kind==='world')
   await p.click('#boards .picker');await p.click('.choices [data-index="'+k+'"]')

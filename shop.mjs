@@ -339,17 +339,17 @@ export function picture(id,name){
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
 }
 const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
-export function giftDrink46(c,why='Za reklamę'){
+export function giftDrink46(c,why){
   c.shop??=blank()
   c.shop.stock=(c.shop.stock||0)+1
   c.log.unshift('Izotonik do torby · '+why)
 }
 // `only`: the shelves of one chapter of the page.
-export function shopPanel(c,gift='',only){
+export function shopPanel(c,only){
   return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows})=>
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
-    '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+(title==='Napoje'?gift:'')+
+    '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+

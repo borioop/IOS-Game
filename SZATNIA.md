@@ -222,5 +222,8 @@ Profil składa się z sześciu działów (`profile63` i `chapters33` w `hub.mjs`
 ## v64
 Szatnia pokazuje wszystkie czekające sprawy w siatce (`todoStrip51`, `wait62`, `free64`), bez formy i morale. „Zbuduj zaufanie” to `trust64` w `hub.mjs`: dwie karty tej samej budowy, a wybór osoby jest na stronie minigry. Styl życia ma działy (`life64`), do których przeszły firmy i sklep. `shopPage63` rysuje sklep także wtedy, gdy App Store milczy; `ask64` pyta go ponownie. Testy: `release64.test.mjs`, `release64-smoke.cjs`.
 
+## v65
+Dobry mecz nie obniża żadnego paska (`good65` w `risk54.mjs`). Trybuny: `crowd65.mjs` wybiera nagrania z `match65.mjs` według rangi meczu, frekwencji i miejsca, a `audio32/make65.py` je przygotowuje. Oszczędności zniknęły, `closeSavings65` oddaje pieniądze ze starszych zapisów. `stay65` w `hub.mjs` trzyma miejsce na stronie po wyborze. Reklama podwaja całą kwotę (`offer46`), a napój za reklamę wycofano. Osobowość wybiera `pick65` w `character.mjs`, baner osiągnięcia rysuje `notice65.mjs`. Strzał i podanie mają jedną siłę: `force65` w `real53.mjs`, strzałkę kieruje `heading65` w `contact.mjs`. Kolumny na tablecie układa `cols65.mjs`. Testy: `release65.test.mjs`, `release65-smoke.cjs`, `pad65-smoke.cjs`, `arrow65-smoke.cjs`. Opis: `AUDYT-v65.md`.
+
 ## Strona one-touch-game.pl
 Strona stoi w `docs/` i serwuje ją GitHub Pages z tej gałęzi. Buduje ją `node appstore/strona/build.mjs` (tekst w dwóch językach, prywatność z `legal51.mjs`, pomoc), wygląd jest w `style.css`, ruch w `site.js`. Po premierze zmień `live` na `true`: przyciski prowadzą wtedy do App Store. Zdjęcia: `obrazy.py`, nagrania meczu: `film.cjs`, obrazek do udostępniania: `og.cjs`. Przegląd: `node appstore/strona/sprawdz.cjs [folder]` i `site65.test.mjs`.

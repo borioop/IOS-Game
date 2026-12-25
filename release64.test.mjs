@@ -23,8 +23,8 @@ test('v64: the chapters of the lifestyle hold every shelf once',()=>{
  const all=[...file('shop.mjs').match(/const shelves=\{(.*)\}/)[1].matchAll(/(?:^|,)'?([^,:']+)'?:/g)].map(m=>m[1])
  assert.equal(new Set(used).size,used.length);assert.deepEqual(used.slice().sort(),all.sort())
  for(const g of catalog(c))assert.ok(used.includes(g.title),g.title)
- const one=shopPanel(c,'GIFT',['Buty']);assert.equal((one.match(/class="shelf"/g)||[]).length,1);assert.doesNotMatch(one,/GIFT/)
- assert.match(shopPanel(c,'GIFT',['Napoje']),/GIFT/);assert.equal((shopPanel(c).match(/class="shelf"/g)||[]).length,catalog(c).length)
+ const one=shopPanel(c,['Buty']);assert.equal((one.match(/class="shelf"/g)||[]).length,1)
+ assert.equal((shopPanel(c).match(/class="shelf"/g)||[]).length,catalog(c).length)
 })
 test('v64: the companies left the club, form and morale left the locker',()=>{
  const source=file('hub.mjs'),club=source.slice(source.indexOf('function clubPage33'),source.indexOf('function clubPage33')+6000)

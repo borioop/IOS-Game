@@ -483,7 +483,6 @@ main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(
 .decision button:disabled{opacity:.62}
 .promise22{display:grid;gap:7px;margin:12px 0;padding:16px;border:1px solid #335478;border-left:4px solid #ff6938;background:linear-gradient(115deg,#183761,#0a1934);border-radius:8px;font-size:15px;line-height:1.45}
 .promise22 strong{font-size:21px}.promise22 small{letter-spacing:.07em;color:#dfff37}.promise22 progress{width:100%;accent-color:#dfff37}
-.budget23{margin:14px 0;padding:0 12px;border:1px solid #335478;border-radius:12px;background:#0b1c38}.budget23 summary{padding:16px 0;font-weight:bold}.rates23{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.budget23 button{min-height:44px;padding:8px;font-size:15px;border-radius:8px;background:#224579;color:white}.rates23 button[aria-pressed=true]{background:#dfff37;color:#071733}
 
 .people21 details,.people21 summary{display:block;width:100%;border:0;background:none;padding:0;list-style:none}
 .people21 details{margin:12px 0}
@@ -596,18 +595,8 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
 .mine27{background:#1b4162}
 .meta28{margin-top:8px;font-size:14px;line-height:1.55;font-weight:700;color:#e3f3ff;text-shadow:0 1px 3px #000;background:#031331bd;padding:7px 10px;border-left:3px solid var(--lime);border-radius:3px}
 .starGoal>.pano:first-child{margin:-14px -14px 14px;border-radius:0}
-.budget23 .ticks26{margin-top:10px}
-.effect30{padding:13px 15px;border-left:3px solid var(--lime);background:linear-gradient(115deg,#24476b,#091a34);border-radius:3px 12px 12px 3px;margin:9px 0 15px}
-.effect30 b{display:block;color:var(--lime);font:23px B;text-transform:uppercase}
-.effect30 span,.style30 span{display:block;font:600 14px/1.35 system-ui;color:#eff8ff;margin-top:5px}
-.effect30 small{display:block;border-top:1px solid #ffffff30;margin-top:10px;padding-top:9px;letter-spacing:0}
+.style30 span{display:block;font:600 14px/1.35 system-ui;color:#eff8ff;margin-top:5px}
 .style30{border-left:3px solid var(--lime)}
-.track30{display:flex;gap:6px;margin:12px 0}
-.track30>div{flex:1;background:#081932;border-radius:8px;color:#ccdef6;text-align:center;padding:10px 0;font:14px B;text-transform:uppercase}
-.track30 i{display:block;width:24px;line-height:24px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(130deg,#fff1ce,var(--ore,#c37441) 65%);color:#142441;font-style:normal;box-shadow:0 2px 6px #0006}
-.track30>div:nth-child(2){--ore:#94aec9}.track30>div:nth-child(3){--ore:#ffba22}
-.track30 b{display:block;font:700 12px system-ui;margin-top:3px}
-.track30 .won{box-shadow:inset 0 -3px var(--lime);color:var(--lime)}
 .tone-cele{--tone:#dbff41}.tone-umowa{--tone:#5fd8ff}.tone-rola{--tone:#ff9152}.tone-kadra{--tone:#ffd257}.tone-relacje{--tone:#ff86a6}.tone-zycie{--tone:#ffb86b}.tone-finanse{--tone:#66f0b8}
 .tone-mecz{--tone:#dbff41}.tone-sztab{--tone:#5fd8ff}.tone-majatek{--tone:#ffd257}.tone-firmy{--tone:#66f0b8}.tone-wyglad{--tone:#ff86a6}.tone-sklep{--tone:#ff9152}
 .tone-rekordy{--tone:#dbff41}.tone-rozwoj{--tone:#5fd8ff}.tone-charakter{--tone:#ff9152}.tone-ludzie{--tone:#ff86a6}.tone-liczby{--tone:#66f0b8}.tone-gablota{--tone:#ffd257}
@@ -739,7 +728,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .prize49{margin:10px 14px;font:600 14px/1.4 system-ui;color:#bcd4ef}.said49{margin:0;padding:12px 16px;background:#0b1d3d;border-left:4px solid var(--lime);font:600 16px/1.4 system-ui;color:#fff}
 .versus48{margin:12px 0}.versus48 table{width:100%;border-collapse:collapse;table-layout:fixed}.versus48 th{overflow-wrap:anywhere}@media(max-width:350px){.versus48 td,.versus48 tbody th{font-size:13px!important;padding:9px 3px!important}}.versus48 th,.versus48 td{padding:9px 6px;border-bottom:1px solid #29446a;text-align:right;font:15px system-ui;color:#fff}.versus48 tbody th{text-align:left;color:#bcd4ef;font-weight:400}.versus48 thead th{font:18px/1.05 B;text-transform:uppercase;vertical-align:bottom}.versus48 thead small{display:block;margin-top:3px;font:12px system-ui;color:var(--lime);text-transform:none}.versus48 .best48{color:var(--lime);font-weight:700}
 .rival48{margin:-4px 0 14px;padding:10px 14px;border-left:4px solid #ff6a45;background:#0b1d3d;font:15px/1.4 system-ui}
-.bars47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:16px 0;padding:14px;border:1px solid #29446a;border-radius:12px;background:#0a1b38}.bars47>:is(h3,p){grid-column:1/-1}.bars47 h3{margin:0;font:24px/1 B;text-transform:uppercase;color:#fff}.bars47 p{margin:6px 0 8px;font-size:13px;line-height:1.4;color:#bdd3ee}.bars47>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;gap:4px 8px;align-items:start;padding:9px 0;border-top:1px solid #223c61}.bars47 b{display:block;font:20px/1 B;color:#fff}.bars47 small{grid-column:1/-1;font-size:12px;color:#a9c1df}.bars47 em{grid-column:1/-1;font:17px/1.2 B;color:var(--lime)}.bars47 meter{grid-column:1/-1}.bars47 span{grid-column:1/-1;font-size:12px;font-weight:600;color:#dcebfb}
+.bars47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:16px 0;padding:14px;border:1px solid #29446a;border-radius:12px;background:#0a1b38}.bars47>:is(h3,p){grid-column:1/-1}.bars47 h3{margin:0;font:24px/1 B;text-transform:uppercase;color:#fff}.bars47 p{margin:6px 0 8px;font-size:13px;line-height:1.4;color:#bdd3ee}.bars47>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto auto;gap:4px 8px;align-items:start;padding:9px 0;border-top:1px solid #223c61}.bars47 b{display:block;font:20px/1 B;color:#fff}.bars47 small{grid-column:1/-1;font-size:12px;color:#a9c1df}.bars47 em{grid-column:1/-1;font:17px/1.2 B;color:var(--lime)}.bars47 meter{grid-column:1/-1}.bars47 span{grid-column:1/-1;font-size:12px;font-weight:600;color:#dcebfb}
 .effort47{margin:16px 0;padding:14px;border:1px solid #29446a;border-radius:12px;background:#0a1b38}.effort47 h3{margin:0 0 8px;font:24px/1 B;text-transform:uppercase;color:#fff}.effort47 p{margin:9px 0 0;font-size:14px;line-height:1.35;color:#bdd3ee}.effort47 p+h3{margin-top:16px}
 .seg47{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}:is(.effort47,.salon48) .seg47 button,.effort47 .boots47 button{margin:0;min-height:46px;padding:8px 6px;border:1px solid #35557f;border-radius:9px;background:#0f2751;color:#fff;font:21px/1 B;text-transform:uppercase;text-align:center}
 :is(.effort47,.salon48) .seg47 button[aria-pressed=true],.effort47 button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#071431}
@@ -946,7 +935,7 @@ body:has(#arena:not([hidden])):before{display:none}
 .ladder50{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}.ladder50 li{padding:8px 10px;border-left:3px solid #29446a;background:#0d2044}.ladder50 b{display:block;font:20px/1.05 B;text-transform:uppercase;color:#c4d7f0}.ladder50 span{font:13px/1.3 system-ui;color:#a9c0de}
 .ladder50 li.on{border-color:var(--lime);background:#16335c}.ladder50 li.on b{color:var(--lime)}.ladder50 li.on span{color:#fff}
 .gear50{margin:0 0 8px;font:600 14px/1.3 system-ui;color:#a9c0de}.gear50 b{color:var(--lime)}
-.lead64{margin:0 0 12px;font-size:15px;line-height:1.4;color:#d3e4f8}.ways64{display:grid;gap:12px}#ufnosc64{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--head) + 36px)}.part33>#ufnosc64{margin-bottom:14px}
+.lead64{margin:0 0 12px;font-size:15px;line-height:1.4;color:#d3e4f8}.ways64{display:grid;gap:12px}#ufnosc64{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--head) + 36px)}:is(.part33,.col65)>#ufnosc64{margin-bottom:14px}
 .way64{position:relative;isolation:isolate;overflow:hidden;padding:15px;border:1px solid #37598a;border-radius:14px;background-color:#0b1c3b}.way64:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1c3b 22%,#0b1c3bd9 52%,#0b1c3b59 88%),linear-gradient(0deg,#0b1c3b 24%,transparent 66%),var(--art,none) 100% 0/auto 74% no-repeat}
 .way64 small{display:block;font:16px/1.1 B;color:var(--tone);text-transform:uppercase}.way64 h4{margin:4px 0 6px;font:25px/1.03 B;text-transform:uppercase;color:#fff}.way64 p{max-width:34ch;margin:0 0 11px;font-size:14px;line-height:1.4;color:#d3e4f8}
 .gains64{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.gains64>*{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:7px;background:#07142fd9;font:600 14px/1.1 system-ui;color:#e6f2ff}.gains64 b{color:var(--lime)}.gains64 svg{width:9px;height:12px;color:#ffb86b}
@@ -995,9 +984,9 @@ button.cash{width:auto;min-height:44px;margin:0 0 0 auto;padding:0;border:0;back
 .quiet63{display:block;min-height:44px;width:auto;margin:0;padding:8px 0;border:0;background:none;color:#d5e5f8;text-decoration:underline;font:500 15px system-ui;text-transform:none;box-shadow:none}
 @media(max-width:340px){.pack63{grid-template-columns:76px minmax(0,1fr) auto;gap:0 10px}.pack63 i{width:76px}.pack63 strong{font-size:19px}.pack63 b{padding:11px 9px;font-size:17px}}
 /* v63: the profile in chapters. The folded cards line up with the rest. */
-.part33>:is(.people21,.sense50){padding:0}.part33>.people21 details{margin:0}.part33>.people21>details>details{margin:8px 0 0}.sum63 b{color:#fff!important}.sum26{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.part33>:is(.starGoal,.traits20) .row b{white-space:nowrap}.legacy27 .sum26 i{font-style:normal;color:#6fcdf5}:is(.titles43,.joy39) summary:after{margin-left:0}
-.part33>:is(.traits20,.image38){overflow:hidden}.part33>:is(.traits20,.image38)>.pano:first-child{margin:-16px -16px 14px;border-radius:0}.part33>.traits20>.pano small{font:17px/1.1 B;letter-spacing:0}
-main[data-page=profile] .jump33 button{flex:1 0 min-content;font-size:clamp(12px,4.05cqw,18px)}.note63{color:#c3d8f0}.part33>:is(.starGoal,.traits20,.image38,.joy39,.titles43,.bars47,.legacy27){margin-top:0;margin-bottom:14px}
+:is(.part33,.col65)>:is(.people21,.sense50){padding:0}:is(.part33,.col65)>.people21 details{margin:0}:is(.part33,.col65)>.people21>details>details{margin:8px 0 0}.sum63 b{color:#fff!important}.sum26{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}:is(.part33,.col65)>:is(.starGoal,.traits20) .row b{white-space:nowrap}.legacy27 .sum26 i{font-style:normal;color:#6fcdf5}:is(.titles43,.joy39) summary:after{margin-left:0}
+:is(.part33,.col65)>:is(.traits20,.image38){overflow:hidden}:is(.part33,.col65)>:is(.traits20,.image38)>.pano:first-child{margin:-16px -16px 14px;border-radius:0}:is(.part33,.col65)>.traits20>.pano small{font:17px/1.1 B;letter-spacing:0}
+main[data-page=profile] .jump33 button{flex:1 0 min-content;font-size:clamp(12px,4.05cqw,18px)}.note63{color:#c3d8f0}:is(.part33,.col65)>:is(.starGoal,.traits20,.image38,.joy39,.titles43,.bars47,.legacy27){margin-top:0;margin-bottom:14px}
 .far50{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.far50>div{padding:12px;border-radius:8px;background:linear-gradient(160deg,#17407a,#04122a 72%);border-bottom:3px solid var(--lime)}.far50 small{display:block;font:17px/1.05 B;text-transform:uppercase;color:#c4d7f0}.far50 b{display:block;margin:4px 0;font:40px/1 B;color:var(--lime)}.far50 span,.far50 em{display:block;font:600 13px/1.35 system-ui;color:#fff;overflow-wrap:anywhere}.far50 em{margin-top:4px;color:#a9c0de}.line50{margin:16px 0 8px;font:20px B;text-transform:uppercase;color:#fff}
 .sense50 details{margin:6px 0}.sense50 dl{margin:0}.sense50 dl>div{padding:10px 0;border-top:1px solid #29446a}.sense50 dt{display:flex;justify-content:space-between;gap:10px;font:22px/1 B;text-transform:uppercase;color:#fff}.sense50 dt b{color:var(--lime);font-weight:400}.sense50 dd{margin:5px 0 0;font:14px/1.4 system-ui;color:#c4d7f0}
 @media(prefers-reduced-motion:reduce){.ball50,.mate50 i{transition:none}.mate50.lit50 i{transform:none}}
@@ -1033,57 +1022,93 @@ main.stage52{padding:0;background:#030819}.stage52>header,.stage52>nav,.stage52>
 @media(max-height:700px){.scene52{padding-top:calc(env(safe-area-inset-top) + 16px);gap:10px}.head52 h1{font-size:42px}.score52>b{font-size:44px}.score52 svg{width:32px;height:35px}.foot52 h3{font-size:21px;margin:11px 0 7px}.picks52{gap:6px}.picks52 button{min-height:46px;padding:8px 12px;font-size:16px}.podium52 li{padding:6px 11px}.podium52 li:has(em) .club52,.podium52 li:has(em) .mark52{display:none}.podium52 em{font-size:29px}.podium52 strong{font-size:25px}.podium52{gap:5px}.gala52 .head52 h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.scene52 *{animation:none!important}.paper52{display:none}}
 .marks55 .row{border:0;padding-bottom:6px;align-items:center}.marks55 .row span{display:block}.marks55 .row small{display:block}.marks55 .row b{white-space:nowrap}.marks55 meter{margin-bottom:8px}.counters54{padding-bottom:12px}.counters54 .row{border:0;padding-bottom:4px}.counters54 p{margin:0 0 10px;padding:0 0 10px;font-style:italic;opacity:.92;border-bottom:1px solid #ffffff14}.counters54 p:last-child{border:0;margin:0;padding:0}
-/* v59: a tablet and an open foldable phone. The very same parts, laid side by side on a
-   wide screen instead of in one narrow strip. A phone never gets here: it is narrower,
-   or lower when it lies on its side. */
+/* v65: the personality is a list of eight, the way the image is; the medals wait below. */
+.who65{display:grid;gap:2px;margin:12px -8px 6px}.mood65{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 9px;width:auto;margin:0;padding:10px 8px;border:0;border-radius:8px;background:none;color:#c4d5ec;text-align:left;font:14px/1.3 system-ui;clip-path:none}
+.mood65 b{font:20px/1 B;text-transform:uppercase;color:#e6f0ff}.mood65 em{justify-self:start;padding:4px 8px 3px;border-radius:4px;font:15px/1 B;text-transform:uppercase;color:var(--ink);background:var(--say)}.mood65 u{grid-column:3;font:20px/1 B;text-decoration:none;color:#fff}
+.mood65 i{grid-column:1/-1;height:8px;transform:skewX(-14deg);background:linear-gradient(90deg,var(--say) var(--n),#1b345b var(--n))}.traits20 .mood65 small{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 8px;font:13px/1.35 system-ui;letter-spacing:0;color:#b9cde8}.mood65 strong{font-weight:700;color:var(--say)}
+.mood65.on{background:linear-gradient(100deg,color-mix(in srgb,var(--say) 24%,#0b1e40),#0b1e40);box-shadow:inset 4px 0 var(--say)}.mood65.on b{color:var(--say)}button.mood65{box-shadow:inset 0 0 0 1px var(--say)}button.mood65 em{color:var(--say);background:#07142b;box-shadow:inset 0 0 0 1px var(--say)}
+.traits20 .tip65{margin:4px 0 8px;font-size:13px;color:#b9cde8}.medals65 .row b i{font-style:normal;margin-right:3px;color:#38547c}.medals65 .m0.won{color:#f0a36b}.medals65 .m1.won{color:#cfe0f5}.medals65 .m2.won{color:#ffd24a}
+@supports(grid-template-rows:subgrid){.bars47>div{grid-row:span 6;grid-template-rows:subgrid}}
+.bars47 .gives65{display:flex;align-items:baseline;gap:6px;margin:0;font:600 13px/1.3 system-ui;color:#e6f0ff}.gives65 strong{font:21px/1 B;color:var(--lime)}.bars47 .gives65.off{color:#a3b8d6}.gives65.off strong{color:#8fa6c6}
+/* v65: the banner of a medal: the same place and size, a look for every kind. */
+.rewardToast .reward{display:flex;align-items:center;gap:11px;border-left-color:var(--metal)}.rewardToast .reward>div{min-width:0}.rewardToast .reward small{color:var(--metal)}
+.rewardToast .mark65{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#07142b;background:radial-gradient(circle at 32% 24%,#fff,var(--metal) 58%);box-shadow:0 0 14px color-mix(in srgb,var(--metal) 55%,transparent)}.mark65 svg{width:21px;height:21px}
+.rewardToast[data-kind=star] .reward{box-shadow:inset 0 0 0 1px #fff3b8}.rewardToast[data-kind=star] .reward:before{background:linear-gradient(90deg,#ffe57a,#ffbd38 52%,#ff9d2e00 88%)}.rewardToast[data-kind=star] :is(.reward small,.reward strong){color:#2a1500;text-shadow:none}
+.rewardToast[data-kind=star] .mark65{color:#2a1500;background:#2a1500;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,63% 32%,98% 35%,71% 57%,80% 92%,50% 73%,20% 92%,29% 57%,2% 35%,37% 32%);width:40px;height:40px}.rewardToast[data-kind=star] .mark65 svg{display:none}
+.rewardToast[data-kind=legend] .reward{box-shadow:inset 0 0 0 1px var(--metal)}.rewardToast[data-kind=legend] .reward:before{background:linear-gradient(90deg,#4a2490,#2a1463e8 48%,#2a146300 92%)}
+/* v59, v65: a tablet and an open foldable phone. The very same parts, laid side by side on
+   a wide screen instead of in one narrow strip. A phone never gets here: it is narrower,
+   or lower when it lies on its side. cols65.mjs shares the cards between the columns. */
 @media(min-width:700px) and (min-height:560px){
-body{--stage:100%}
+body{--stage:100%;--head:62px}
 main>section{padding-inline:28px;width:100%;max-width:1180px;margin-inline:auto}
-main>section>:is(.pano.major:first-child,.banner:first-child,.clubNav,.level62,.finalScore),main .jump33{margin-inline:-28px;padding-inline:28px}
-header{padding-inline:28px}
-main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}
-/* Columns: cards keep whole, headings and wide things go across. */
-main:is([data-page=train],[data-page=settings],[data-page=awards]):not(.afterMatch)>section,main.afterMatch>section:not(:has(>.decision)),.part33{columns:3 300px;column-gap:22px}
-.part33{container-type:normal}
-main>section>*,.part33>*{break-inside:avoid}
-main:is([data-page=train],[data-page=settings],[data-page=awards]):not(.afterMatch)>section>:not(.pano.major,.pano.minor,h3,.row),main.afterMatch>section:not(:has(>.decision))>:not(.finalScore,.pano,.row){margin-top:0;margin-bottom:14px}
-main>section>.pano.major:first-child{margin-bottom:18px}
-main>section>:is(.pano.major,.pano.minor,.banner,.clubNav,.jump33,.part33,.finalScore,.postAction,.shelf,.shelf52,.trophyCase,.titles43,h3,.primary),.part33>:is(.head33,.sub33,.pano,.shelf,.shop63,.salon48,.shirts48,#ufnosc64,.rail,.ties33,.pair33,.room38,.life37,.primary){column-span:all}
-.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,.titles43,h3){column-span:all}.part33>.legacy27>.body26{columns:2 300px;column-gap:28px}.part33>.legacy27>.body26>*{break-inside:avoid}.part33>.legacy27>.body26>h4{break-after:avoid}.part33>.sense50{columns:2 300px;column-gap:22px}.part33>.sense50>*{break-inside:avoid}.part33>.sense50>.pano{column-span:all}.part33>.sense50>details{margin:0 0 8px}
-.part33>.dares43{column-span:all;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.dares43>*{margin:0}
-.part33>.paper{column-span:all;columns:2 280px;column-gap:32px}.part33>.paper>*{break-inside:avoid}
-.part33>.pano.major{margin-inline:0;border-radius:12px}.part33>.ring50{padding:0}
-.room38,.life37{columns:2 480px;column-gap:22px}:is(.room38,.life37)>*{break-inside:avoid}
-.life37>:is(h3,.pano,.note37,.primary){column-span:all}
-main>section>:is(.sense50,.people21){padding:0}.shelf52{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.lato40{column-span:all;columns:2 300px;column-gap:22px}.lato40>*{break-inside:avoid}.lato40>.pano.major{column-span:all;margin-bottom:18px}.lato40>article{margin-top:0}
+main{overflow-x:clip}main>section>:is(.pano.major:first-child,.banner:first-child,.clubNav,.level62,.finalScore),#competitionArt>.pano,main .jump33{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}main>section>.pano.major:first-child+:is(.cols65,.card361,.pick44){margin-top:18px!important}
+header{height:62px;padding-inline:28px}.logo.logo{flex-basis:164px}.logo:before{height:29px}.cash.cash{font-size:26px}
+main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}main nav button,main nav button[data-id=home]{font-size:19px}.jump33 button,main[data-page=profile] .jump33 button{font-size:20px}
+.part33{container-type:normal}.head33 h2{font-size:34px}.head33 p{font-size:16px}
+/* Headings and wide things go across, everything else is a card of a column. */
+main>section>:is(.pano.major,.pano.minor,.banner,.clubNav,.jump33,.part33,.finalScore,.postAction,.shelf,.shelf52,.trophyCase,.titles43,h3,.primary),.part33>:is(.head33,.sub33,.shelf,.shop63,.salon48,.shirts48,#ufnosc64,.rail,.ties33,.room38,.life37,.primary){column-span:all}
+.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,.titles43,h3,.dares43,.paper,.traits20),.part33>.bars47,main>section>:is(.movement,.star63),.life37>:is(h3,.pano,.free37,.primary),main[data-page=contract]>section>:is(p,.row,.guide,button){column-span:all}
+.cols65{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px;margin-bottom:14px}.cols65.trial65{align-items:start}.col65{display:flex;flex-direction:column;gap:14px;min-width:0}.col65>*{margin-block:0!important;flex:none}.col65>.grow65{flex:1 0 auto}.col65>.sub33+*{margin-top:-2px!important}
+.col65>.pano.grow65 .strip.art36{background-size:cover}
+.col65>.grow65:has(>.pano:first-child){display:flex;flex-direction:column}.col65>.grow65>.pano:first-child{flex:1 0 auto;max-height:240px}
+.room38{display:grid;grid-template-columns:repeat(6,1fr)}.room38>*{grid-column:1/-1}.room38>.mate38{grid-column:span 3}.room38>.mate38:nth-of-type(5):last-of-type{grid-column:1/-1}
+.bars47{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}
+.part33>.legacy27>.body26{columns:2 280px;column-gap:28px}.part33>.legacy27>.body26>*{break-inside:avoid}.part33>.legacy27>.body26>h4{break-after:avoid}
+.part33>.sense50{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:0}.part33>.sense50>.pano{grid-column:1/-1;margin:0}.part33>.sense50>details{margin:0}
+.part33>.dares43{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.dares43>*{margin:0}.choose61 .dare43:last-child:nth-child(odd){grid-column:1/-1}
+.part33>.paper{columns:2 280px;column-gap:32px}.part33>.paper>*{break-inside:avoid}
+.part33>.pano.major{margin-inline:0;border-radius:12px}:is(.part33,.col65)>.ring50{padding:0}
+.traits20 .who65{grid-template-columns:1fr 1fr;gap:4px 14px}
+main>section>:is(.sense50,.people21){padding:0}.shelf52{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.lato40{display:block;columns:2 300px;column-gap:16px}.lato40>*{margin-bottom:12px!important}.lato40>*{break-inside:avoid}.lato40>.pano.major{column-span:all;margin-bottom:18px}.lato40>article{margin-top:0}
 .tabs43{flex-wrap:wrap}
-/* Reading and choosing: one calm column. */
-main>section:has(>:is(.decision,.poster361,form)){max-width:640px}
-main>section:has(>.poster361)>.poster361,main>section:has(>form)>.banner{margin-inline:-28px}
+/* Training: six equal pictures that fill the screen. */
+main[data-page=train]>section{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px;align-content:start}main[data-page=train]>section>*{grid-column:1/-1;margin-block:0!important}main[data-page=train]>section>.pano.major:first-child{margin-top:-14px!important}main[data-page=train]>section>:is(.card361,.station.friendly){grid-column:span 3}main[data-page=train]>section>.card361+p{grid-column:span 3;align-self:center}
+main[data-page=train] .station.friendly{min-height:max(150px,calc((100dvh - 520px)/3))}main[data-page=train] .station strong{font-size:26px}main[data-page=train] .station>b{white-space:nowrap;font-size:20px}
+/* The lifestyle: the choices of the barber are as wide as their words. */
+.salon48 .seg47{display:flex;flex-wrap:wrap}.salon48 .seg47.plan48 button{flex:0 1 auto;width:auto;min-width:118px;padding-inline:14px}
+.movement{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 14px}.movement>.pano{flex:1 1 200px;margin:0}
+/* A page with one thing to do. */
+main>section:has(>:is(.decision,form)){max-width:700px}
+main>section:has(>.poster361)>.poster361{margin-inline:-28px}
+main>section>form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}main>section>form>*{grid-column:1/-1}main>section>form>label{grid-column:auto}main>section>form>label:has([name=role],[name=foot]){grid-column:1/-1}
 main .pano .strip{mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .finalScore{margin-bottom:18px}.postAction{max-width:640px;margin-inline:auto!important}.pay46{padding:4px 20px 14px;border:1px solid #29446a;border-bottom:0;border-radius:18px 18px 0 0;background:#08142f!important}
-.rail .product{flex-basis:340px}.rail .product:last-child{margin-right:14px}
+.rail .product{flex:1 0 300px}.shelf>.friendly:not(.art36):before{right:180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 72%,transparent)}.rail .product:last-child{margin-right:14px}
 /* The dressing room: the shirt fills the screen, the match card stays in reach. */
 main.home{height:100dvh}
 .home .locker{min-height:0}.home .locker svg{width:100%}
-.home>*:not(.locker,header,nav,.rewardToast,aside){width:min(100% - 56px,620px);margin-inline:auto}
+.home>*:not(.locker,header,nav,.rewardToast,aside){width:min(100% - 56px,700px);margin-inline:auto}
 .home .identity{font-size:17px}.identity h1{font-size:44px}
+/* A trackpad and a mouse: what can be pressed answers. */
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover,summary:hover,a:hover{filter:brightness(1.12)}button:not(:disabled),summary{cursor:pointer}}
 }
-/* A tall tablet has room to spare: a choice and the training grow into it. */
-@media(min-width:700px) and (min-height:1000px){
-main>section:has(>.decision){zoom:1.3}
-main>section:has(>.decision) .pano.major{min-height:21dvh}main>section:has(>.decision) .pano .strip.art36{background-position-x:100%}
-main[data-page=train] .station.friendly{min-height:15dvh}
-@media(min-width:900px){main[data-page=train] .station.friendly{min-height:20dvh}}
-main[data-page=train] .station strong{font-size:27px}main[data-page=train] .station>b{white-space:nowrap;font-size:20px}
+/* A tall tablet has room to spare: a choice grows into it. */
+@media(min-width:700px) and (min-height:900px) and (orientation:portrait){
+main>section:has(>.decision){zoom:1.16}
+main>section:has(>.decision) .pano.major{min-height:22dvh}main>section:has(>.decision) .pano .strip.art36{background-position-x:100%}
 }
 @media(min-width:900px) and (min-height:560px) and (orientation:landscape){
-main.home:has(>nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,460px);grid-template-rows:auto 1fr repeat(9,auto) 1fr;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main.home:has(>nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,470px);grid-template-rows:auto 1fr repeat(9,auto) 1fr;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .home:has(>nav)>header{grid-column:1/-1}
 .home:has(>nav)>.locker{grid-column:1;grid-row:2/-1}
 .home:has(>nav)>*:not(.locker,header,nav,.rewardToast,aside){grid-column:2;width:calc(100% - 44px);margin-inline:22px}
 .home:has(>nav)>.next361{align-self:end}
+main[data-page=train]>section>:is(.station.friendly,.card361){grid-column:span 2}main[data-page=train]>section>.card361+p{grid-column:span 4}main[data-page=train] .station.friendly{min-height:max(140px,calc((100dvh - 450px)/2))}
+main>section>.pano.major:first-child{min-height:128px}main .banner.photo.banner:first-child{aspect-ratio:auto;height:min(25dvh,230px)}main .banner.photo.debut.banner:first-child:before{background-position:0 88%}
+main.trials>section{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}main.trials>section>*{grid-column:1/-1;margin-block:0!important}main.trials>section>.station{grid-column:auto;min-height:96px}main.trials>section>.station:nth-child(odd of .station):last-of-type{grid-column:1/-1}
+.sky361{padding:20px 22px 34px}.sky361.big39{padding-top:52px}.side361{padding-block:12px 12px;gap:6px}.side361 svg{height:74px;width:auto}.facts361{margin-bottom:0}
+.ties33.ties33{grid-template-columns:repeat(4,1fr)}.room38>.mate38{grid-column:span 2}.room38.room38>.mate38:nth-of-type(n+4){grid-column:span 3}.choose61 .dares43{grid-template-columns:repeat(3,1fr)}.choose61 .dare43:last-child:nth-child(odd){grid-column:auto}
+/* Two halves: the match on the left, what you choose on the right. */
+main>section:has(>.poster361){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 24px;align-content:start}main>section:has(>.poster361)>*{grid-column:2}main>section:has(>.poster361)>.poster361{grid-column:1;grid-row:1/20;margin:0 0 0 -28px}main>section:has(>.poster361)>:not(.poster361):nth-child(2){margin-top:20px}
+/* The gala and a lifted cup: the picture on the left, the words on the right. */
+.scene52{padding-left:calc(50% + 10px)}.scene52 .art52{inset:0 34% 0 0}.scene52:before{right:34%}.scene52:after{background:linear-gradient(90deg,#03081900 30%,#030819d0 52%,#030819 66%)!important}
+/* The shop of the game: One Touch Pro beside the money. */
+.shop63.shop63{max-width:980px}.shop63:has(>.pro63):has(>.packs63){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start}.shop63>*{grid-column:1/-1}.shop63>.pro63{grid-column:1;grid-row:3/7}.shop63>.pro63~*{grid-column:2}
+/* The creator: how you look on the left, who you are on the right. */
+main>section:has(>form){max-width:1040px}main>section>form{display:block;columns:2;column-gap:28px}main>section>form>*{break-inside:avoid}main>section>form>.appearance{margin-top:0}main>section>form>:is(p,.primary){column-span:all}
+#boards{columns:2;column-gap:24px}#boards>*{break-inside:avoid}#boards>.pano{break-after:avoid}#boards>label:first-child{column-span:all}
 }
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>

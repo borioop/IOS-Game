@@ -11,6 +11,13 @@ export function pull(dx,dy,limit,ball,project){
   return {angle:Math.atan2(lateral,forward),power:Math.min(1,length/limit),length}
 }
 
+// The arrow lies on the pitch: the way on the screen of a kick at this angle.
+export function heading65(angle,ball,project){
+  const [x,y]=project(ball.x,ball.y),[right]=project(ball.x+1,ball.y),[ahead,up]=project(ball.x,ball.y-1)
+  const dx=Math.sin(angle)*(right-x)+Math.cos(angle)*(ahead-x),dy=Math.cos(angle)*(up-y),d=Math.hypot(dx,dy)||1
+  return [dx/d,dy/d]
+}
+
 // A replay keeps the same incoming trajectory, even after a screen resize.
 function randomSource(seed){
   return ()=>{

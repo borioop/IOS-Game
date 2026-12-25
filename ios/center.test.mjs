@@ -92,16 +92,19 @@ test('App Store: four purchases as drafts, prices from the Polish list, a second
   if(method==='POST'&&path==='v2/inAppPurchases'){const x={id:String(made.length+1),attributes:{...body.data.attributes,state:'MISSING_METADATA'},texts:[]};made.push(x);return {data:x}}
   const of=made[Number(path.match(/inAppPurchases\/(\d+)/)?.[1])-1]
   if(path.includes('/inAppPurchaseLocalizations?'))return {data:of.texts}
-  if(path.includes('/pricePoints'))return {data:[['a','4.99'],['b','14.99'],['c','29.99']].map(([id,customerPrice])=>({id,attributes:{customerPrice}}))}
+  if(path.includes('/pricePoints'))return {data:[['a','4.99'],['b','14.99'],['c','29.99'],['d','9.99']].map(([id,customerPrice])=>({id,attributes:{customerPrice}}))}
   if(path.endsWith('/appStoreReviewScreenshot'))return {data:of.shot||null}
   if(path==='v1/inAppPurchaseLocalizations'){made[Number(body.data.relationships.inAppPurchaseV2.data.id)-1].texts.push({id:'t'+log.length,attributes:body.data.attributes});return {data:{id:'t'}}}
-  if(path==='v1/inAppPurchaseAppStoreReviewScreenshots'){made[Number(body.data.relationships.inAppPurchaseV2.data.id)-1].shot={id:'s'};return {data:{id:'s',attributes:{uploadOperations:[{url:'https://x.test/a',method:'PUT',offset:0,length:10,requestHeaders:[]}]}}}}
+  if(path==='v1/inAppPurchaseAppStoreReviewScreenshots'){made[Number(body.data.relationships.inAppPurchaseV2.data.id)-1].shot={id:'s'+body.data.relationships.inAppPurchaseV2.data.id,attributes:{}};return {data:{id:'s'+body.data.relationships.inAppPurchaseV2.data.id,attributes:{uploadOperations:[{url:'https://x.test/a',method:'PUT',offset:0,length:10,requestHeaders:[]}]}}}}
+  if(method==='PATCH'&&path.includes('ReviewScreenshots/')){made[Number(path.at(-1))-1].shot.attributes.sourceFileChecksum=body.data.attributes.sourceFileChecksum;return {}}
   return {data:of||{id:'1',attributes:{}}}
  }
  let sent=0;const send=async()=>{sent++;return {ok:true}}
  await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===2))
  await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===2))
  assert.ok(!log.some(l=>/ubmission|DELETE/.test(l)))
+ // An older picture for the reviewer is replaced, once.
+ made[0].shot.attributes.sourceFileChecksum='old';await fill(ask,'7',send);assert.equal(sent,5);assert.equal(log.filter(l=>/DELETE/.test(l)).length,1);await fill(ask,'7',send);assert.equal(sent,5)
 })
 test('App Store: the age answers match the game, and the game itself is free',async()=>{
  const {fill,free,answers}=await import('./rating.mjs'),sent=[]

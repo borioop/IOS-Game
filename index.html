@@ -203,6 +203,8 @@ body>header,body>footer,#feed>:is(.clock,#line31,#pens47,#conditions,ol,#act31){
 #feed:before,#feed[data-sky]:before,#feed[data-break=yes]:before{height:calc(env(safe-area-inset-top) + 300px)}
 #feed .tag{font-size:21px}
 }
+/* On its side the goal is right under the score, so the score moves to the corner. */
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){body>header{left:22px;right:auto;transform:none;margin:0}}
 </style></head>
 <body><canvas role="img" aria-label="Boisko"></canvas>
 <header><span id="liveSky"></span><b></b><button id="reset">Ponów</button><button id="menu">☰ Akcje</button></header>

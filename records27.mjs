@@ -91,10 +91,8 @@ export function medals27(c,family){
    'Punkty kanadyjskie w sezonie':[5,15,30,50,75]
  }))family(name,stats[name],limits)
  family('Kluby z występem',clubs,[2,3,5,7,10])
- family('Rodzinne wyjazdy',c.savings23?.trips,[1,3,5,10,15])
  family('Pensje i premie w zł',sum('wages'),[10000,50000,250000,1000000,10000000])
  family('Premie za podpis w zł',sum('fees'),[100,1000,10000,50000,100000])
- family('Wpłaty do rezerwy w zł',sum('deposits'),[500,2500,10000,50000,250000])
  for(const [key,name] of [['road','Pojazdy'],['personal','Kolekcja osobista'],['estate','Nieruchomości']])
    family(name,c.shop?.life?.[key],[1,2,4,6,8])
  family('Decyzje po obietnicach',c.journal25?.filter(e=>e.choice&&e.choice!=='Koniec związku').length,[1,2,4,6,9])

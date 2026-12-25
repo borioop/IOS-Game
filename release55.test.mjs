@@ -110,8 +110,8 @@ test('a rebel can be a rebel',()=>{
  const c=make();for(let k=0;k<8;k++){rememberGame(c,{score:[0,1],goals:1,assists:0,shots:1,onTarget:1,passes:2,completedPasses:1,actions:[],rating:6.4},false,false);rememberChoice(c,{T:-4,M:3})}
  assert.equal(character(c).lead,'Buntownik')
 })
-test('medals: 1174 with unique ids, the new ones wait for real facts',()=>{
- const c=make(),all=badges(c);assert.equal(all.length,1174);assert.equal(new Set(all.map(b=>b.id)).size,1174)
+test('medals: 1164 with unique ids, the new ones wait for real facts',()=>{
+ const c=make(),all=badges(c);assert.equal(all.length,1164);assert.equal(new Set(all.map(b=>b.id)).size,1164)
  for(const t of ['Pierwszy cały mecz','Kadra przed osiemnastymi urodzinami','Rzut rożny prosto do bramki','Pierwszy ukończony sezon','Podpis w ostatniej chwili'])assert.equal(won(c,t),false,t)
  const list=[{kind:'shot',ok:true,goal:true,minute:4,distance:34,restart:'corner'},{kind:'tackle',ok:true,minute:20},{kind:'dribble',ok:true,minute:30},{kind:'pass',ok:true,distance:31,minute:50},{kind:'block',ok:true,own:true,minute:60}]
  play(c,{actions:list,tackles:1,score:[2,0],rating:8.7})

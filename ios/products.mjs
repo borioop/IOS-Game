@@ -11,7 +11,7 @@ import {bundle,pem} from './testflight.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
 const cash=['Pieniądze do gry na buty, sztab i styl życia','Game money for boots, staff and lifestyle']
 export const products=[
-  {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'29.99',pl:['One Touch Pro','Podwójna wypłata, drugi trening, bez reklam'],en:['One Touch Pro','Double pay, a second training, no adverts']},
+  {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'9.99',pl:['One Touch Pro','Podwójna wypłata, drugi trening, bez reklam'],en:['One Touch Pro','Double pay, a second training, no adverts']},
   {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',pl:['10 pensji',cash[0]],en:['10 match wages',cash[1]]},
   {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',pl:['40 pensji',cash[0]],en:['40 match wages',cash[1]]},
   {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',pl:['120 pensji',cash[0]],en:['120 match wages',cash[1]]}
@@ -35,14 +35,16 @@ export async function fill(ask,app,send=fetch,say=()=>{}){
       included:[{type:'inAppPurchasePrices',id:'${price}',attributes:{startDate:null},relationships:{inAppPurchaseV2:of,inAppPurchasePricePoint:link('inAppPurchasePricePoints',point.id)}}]})
     await ask('v1/inAppPurchaseAvailabilities','POST',{data:{type:'inAppPurchaseAvailabilities',attributes:{availableInNewTerritories:true},relationships:{inAppPurchase:of,availableTerritories:{data:lands}}}})
     // One picture for the reviewer. It is not shown in the App Store.
-    const seen=await ask('v2/inAppPurchases/'+it.id+'/appStoreReviewScreenshot').catch(()=>null)
-    if(!seen?.data){
+    // An older picture gives way to the present one.
+    const seen=await ask('v2/inAppPurchases/'+it.id+'/appStoreReviewScreenshot').catch(()=>null),sum=createHash('md5').update(picture).digest('hex')
+    if(seen?.data&&seen.data.attributes?.sourceFileChecksum!==sum)await ask('v1/inAppPurchaseAppStoreReviewScreenshots/'+seen.data.id,'DELETE')
+    if(seen?.data?.attributes?.sourceFileChecksum!==sum){
       const {data}=await ask('v1/inAppPurchaseAppStoreReviewScreenshots','POST',{data:{type:'inAppPurchaseAppStoreReviewScreenshots',attributes:{fileName:'konto.png',fileSize:picture.length},relationships:{inAppPurchaseV2:of}}})
       for(const o of data.attributes.uploadOperations){
         const r=await send(o.url,{method:o.method,headers:Object.fromEntries((o.requestHeaders||[]).map(h=>[h.name,h.value])),body:picture.subarray(o.offset,o.offset+o.length)})
         if(!r.ok)throw Error('Zdjęcie: '+r.status+' '+new URL(o.url).host)
       }
-      await ask('v1/inAppPurchaseAppStoreReviewScreenshots/'+data.id,'PATCH',{data:{type:'inAppPurchaseAppStoreReviewScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:createHash('md5').update(picture).digest('hex')}}})
+      await ask('v1/inAppPurchaseAppStoreReviewScreenshots/'+data.id,'PATCH',{data:{type:'inAppPurchaseAppStoreReviewScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:sum}}})
     }
     const now=(await ask('v2/inAppPurchases/'+it.id)).data.attributes.state
     say(p.id+' · '+p.price+' zł · '+now);out.push([p.id,now])

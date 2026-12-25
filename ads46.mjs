@@ -1,15 +1,16 @@
-// v46: the only places where an advert gives something: the wages of a match,
-// one drink a day and, since v62, a second training before the next match. All of
-// them wait for a tap, a refusal takes nothing away.
+// v46: the only places where an advert gives something: the pay after a match and,
+// since v62, a second training before the next match. Both wait for a tap, a refusal
+// takes nothing away. The drink of the day was withdrawn by the owner in v65.
 import {account} from './world.mjs'
 import {trainingKey,sick54} from './career.mjs'
 import {full35} from './growth35.mjs'
 const cents=n=>Math.round(n*100)/100
-// Wages, goals, assists and the win. Sponsors, the armband, fees, prizes and
-// companies are never doubled.
+// v65, decided by the owner: the whole sum of the pay screen is doubled. Wages,
+// bonuses, sponsors, prizes, medals and the task of the day. A big evening is worth
+// an advert, a small one is easy to pass by.
 export function offer46(c){
-  const r=c.report
-  return c.stage==='report'&&c.world&&r&&!r.skipped&&!r.pay46&&c.rewardBase>0?cents(c.rewardBase):0
+  const r=c.report,s=r?.summary
+  return c.stage==='report'&&c.world&&s&&!r.skipped&&!r.pay46?Math.max(0,cents(s.total+(r.day58?.cash||0))):0
 }
 // The seed of the match is the number of the payment: it can be paid once.
 export function double46(c,seed){
@@ -35,7 +36,6 @@ export function open62(c){
   c.ads46=(c.ads46||0)+1
   return true
 }
-export const day46=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')
 // The adverts of the phone. The page only asks and gets one word back:
 // earned, closed (left too early), none (no advert) — see ios/Rewards.swift.
 export function adverts46(w){

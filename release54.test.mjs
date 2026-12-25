@@ -27,7 +27,11 @@ test('the last points are the hardest and nothing gets stuck at a hundred',()=>{
  const c=make();c.ties=[60,60,60,0,0];c.energy=100
  const seen=[]
  for(let k=0;k<60;k++){next(c);if(absent(c)){skip(c);continue}play(c,{rating:8.6,goals:2,success:6,score:[3,0]});c.energy=100;seen.push([...c.ties.slice(0,3),c.morale]);if(c.world.end)break}
- assert.ok(seen.at(-1).every(x=>x>=70&&x<=97),seen.at(-1)+'')
+ // v65: a brace in every match may carry a bar all the way, because a good match
+ // never takes anything back. The first ordinary one does.
+ assert.ok(seen.at(-1).every(x=>x>=70),seen.at(-1)+'')
+ const high=[...c.ties.slice(0,3),c.morale]
+ if(!c.world.end){next(c);if(!absent(c)){play(c,{rating:6.3,goals:0,assists:0,success:1,completedPasses:0,score:[1,1]});[...c.ties.slice(0,3),c.morale].forEach((v,i)=>{if(high[i]>=90)assert.ok(v<high[i],'pasek '+i+' '+high[i]+' → '+v)})}}
  // A bad month is felt.
  const top=c.ties[0];for(let k=0;k<5&&!c.world.end;k++){next(c);if(absent(c))skip(c);else play(c,{rating:4.8,goals:0,success:0,completedPasses:0,score:[0,2]})}
  if(!c.world.end)assert.ok(c.ties[0]<=top-15,top+' '+c.ties[0])

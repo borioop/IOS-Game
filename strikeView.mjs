@@ -7,9 +7,7 @@ function disc(c,x,y,r,color){
   c.arc(x,y,r,0,tau)
   c.fill()
 }
-export function arrow(c,origin,dx,dy,power){
-  const length=Math.hypot(dx,dy)
-  if(length<8)return
+export function arrow(c,origin,[dx,dy],length,power){
   const size=38+power*Math.min(innerHeight*.25,158)
   const color=power>.94?'#ffcd58':'#99ffbd'
   c.save()

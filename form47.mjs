@@ -56,14 +56,14 @@ export function roundRun47(c,r,was,note){
 }
 // ---- Eight bars that grow only from what happened on the pitch ----
 export const styles47=[
-  {id:'short',name:'Krótkie podania',rule:'Celne podania do 15 m',gain:'passing'},
-  {id:'long',name:'Długie podania',rule:'Celne podania powyżej 15 m',gain:'passing'},
-  {id:'finish',name:'Wykończenie',rule:'Gole i celne strzały z pola karnego',gain:'finishing'},
-  {id:'range',name:'Strzały z dystansu',rule:'Gole i celne strzały spoza pola karnego',gain:'finishing'},
-  {id:'head',name:'Gra głową',rule:'Celne główki i gole głową',gain:'heading'},
-  {id:'cross',name:'Dośrodkowania',rule:'Celne wrzutki z bocznych stref',gain:'passing'},
-  {id:'set',name:'Stałe fragmenty',rule:'Celne strzały i wrzutki ze stojącej piłki',gain:'free'},
-  {id:'dribble',name:'Drybling',rule:'Minięci obrońcy',gain:'dribbling'}
+  {id:'short',name:'Krótkie podania',rule:'Celne podania do 15 m',gives:'do celności krótkich podań',gain:'passing'},
+  {id:'long',name:'Długie podania',rule:'Celne podania powyżej 15 m',gives:'do celności długich podań',gain:'passing'},
+  {id:'finish',name:'Wykończenie',rule:'Gole i celne strzały z pola karnego',gives:'do strzałów z pola karnego',gain:'finishing'},
+  {id:'range',name:'Strzały z dystansu',rule:'Gole i celne strzały spoza pola karnego',gives:'do strzałów spoza pola karnego',gain:'finishing'},
+  {id:'head',name:'Gra głową',rule:'Celne główki i gole głową',gives:'do gry głową',gain:'heading'},
+  {id:'cross',name:'Dośrodkowania',rule:'Celne wrzutki z bocznych stref',gives:'do celności dośrodkowań',gain:'passing'},
+  {id:'set',name:'Stałe fragmenty',rule:'Celne strzały i wrzutki ze stojącej piłki',gives:'do strzałów i wrzutek ze stojącej piłki',gain:'free'},
+  {id:'dribble',name:'Drybling',rule:'Minięci obrońcy',gives:'do dryblingu',gain:'dribbling'}
 ]
 export const steps47=[10,30,70,150,300]
 export const level47=n=>steps47.filter(x=>n>=x).length

@@ -5,16 +5,16 @@ import {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} from
 import {endLines} from './commentary.mjs'
 import {draw47,told47,lines47} from './pens47.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
-import {create, press, act, update, next, intent, offsideLine31, landing33} from './game.mjs'
+import {create, press, act, update, next, intent, facing65, offsideLine31, landing33} from './game.mjs'
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
-import {pull,approach,position,impact} from './contact.mjs'
+import {pull,approach,position,impact,heading65} from './contact.mjs'
 import {arrow,closeup,lawn61,strikeFlash,runs33,target33,read53} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
 import {seat50,turn50} from './side50.mjs'
-import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53} from './real53.mjs'
+import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} from './real53.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -419,7 +419,7 @@ function revealLine(){
     const env=feed.liveWeather||feed.moment?.weather||state?.weather
     weatherSound(env,l.score,scored31(l)?'commentary':'sync',{minute:l.minute})
     if(l.cue)matchSound(l.cue,env)
-    if(l.text.startsWith('Koniec meczu'))matchSound('end',env)
+    if(l.text.startsWith('Koniec meczu'))matchSound('end',env,{pens:feed.pens47})
   }
   const goal=scored31(l)
   if(goal&&!marks31.some(m=>m.minute===l.minute&&(m.added||0)===(l.added||0)&&m.tone===l.tone&&m.score.join()===l.score.join()))marks31.push(l)
@@ -546,7 +546,7 @@ function listen32(){
   const env=feed?.liveWeather||feed?.moment?.weather||state?.weather
   if(whistle32&&(matchSound(whistle32,env)||!feed))whistle32=null
   weatherSound(env,feed||practicing?null:state?.score,'sync',
-    {penalty:!feed&&!practicing&&state?.restart==='penalty'&&state.phase==='aim',...(!feed&&state?{minute:state.minute}:{})})
+    {goals:practicing?0:report?.goals,penalty:!feed&&!practicing&&state?.restart==='penalty'&&state.phase==='aim',...(!feed&&state?{minute:state.minute}:{})})
   if(feed||!state)return
   for(const {kind,...info} of watch32(state,ears32))matchSound(kind,env,info)
 }
@@ -721,21 +721,20 @@ function readPull(e){
   const input=pull(dx,dy,limit,state.ball,project)
   const kind=intent(state,input.angle)
   if(career){
-    const ceiling=kind==='pass'?.65+.35*(career.vision??state.attrs.vision):.35+.65*state.attrs.strength
-    input.power=Math.min(input.power,ceiling*(1-.12*state.fatigue))
-    input.angle+=nerves53(kind)
+    input.power=Math.min(input.power,force65(state.attrs.strength,state.fatigue))
+    input.angle+=nerves53()
   }
-  return {...input,kind,dx,dy}
+  return {...input,kind,dx,dy,drawn:limit*input.power}
 }
 // v53: in the last minutes of a final the leg is heavier than on a Tuesday. The
 // arrow trembles, less with morale, technique and a drink for concentration.
-function nerves53(kind){
+function nerves53(){
   const s=state,real=s.real53
   if(!real||!career.calm53)return 0
   const stakes=stakes53({final:career.final32,stake:!!career.stake39,minute:s.minute,score:s.score,restart:s.restart,pens:!!s.pen47})
   const dead=s.restart==='free'||s.restart==='penalty'?career.free:null
   const size=shake53({stakes,calm:calm53({...career.calm53,technique:s.attrs.technique}),dead,skilled:dead==null?0:career.calm53.skilled})
-  return tremble53(size*(kind==='pass'?.6:1),s.time,s.seed||0)
+  return tremble53(size,s.time,s.seed||0)
 }
 let bend=0
 function finishContact(hit,reason){
@@ -875,11 +874,11 @@ function drawField(){
     if(state.phase==='aim')runs33(ctx,state,projectBall,state.time)
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
-    const dx=drag.x-drag.event.clientX,dy=drag.y-drag.event.clientY
     const input=readPull(drag.event)
-    const scale=career?Math.min(1,Math.min(175,innerHeight*.23,innerWidth*.39)*input.power/Math.max(1,input.length)):1
-    if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12)target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
-    arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
+    // The place where a high ball comes down helps in the open field. In front of the
+    // goal the picture is one and the same for a shot and a pass.
+    if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12&&!facing65(state,input.angle))target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
+    if(input.length>=8)arrow(ctx,projectBall(b.x,b.y,b.z),heading65(input.angle,b,projectBall),input.drawn,input.power)
   })
   $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'

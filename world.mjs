@@ -38,10 +38,13 @@ export function academy(c,i){
   const groups=leagues.filter(([,n,t])=>n===(c.origin??0)&&t===3)
   // v63: the first club stays the childhood club for life, so it is never a reserve side.
   const group=groups[i%groups.length][3].filter(id=>!/ (U\d+|II|III|B)( |$)/.test(teams[id][0]))
-  const at=Math.floor(i/groups.length)+(c.report?.seed??0)%group.length,pick=k=>group[(at+k)%group.length]
+  const from=(c.report?.seed??0)%group.length,pick=k=>group[(from+k)%group.length]
   // v54: an excellent trial brings scouts of better academies.
   const more=(c.trial||0)>=14?6:(c.trial||0)>=8?3:0
-  return more?range(more).map(pick).sort((a,b)=>base31[b]-base31[a])[0]:pick(0)
+  if(!more)return pick(Math.floor(i/groups.length))
+  // v65: three offers are three clubs. The strongest one has a place on the bench only.
+  const rank=[1,2,0].filter(j=>j%groups.length===i%groups.length).indexOf(i)
+  return range(more).map(pick).sort((a,b)=>base31[b]-base31[a])[rank]
 }
 export function team(id){return teamData[id][0]}
 export function seasonLabel(n){return (2025+n)+'/'+String(2026+n).slice(-2)}

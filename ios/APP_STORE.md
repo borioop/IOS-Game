@@ -125,7 +125,7 @@ Zostało:
 
 | Produkt | Rodzaj | Cena | Co daje |
 |---|---|---|---|
-| One Touch Pro | na zawsze | 29,99 zł | Podwójna wypłata po każdym meczu, drugi trening przed każdym meczem, izotonik każdego dnia. Bez reklam |
+| One Touch Pro | na zawsze | 9,99 zł | Podwójna wypłata po każdym meczu, drugi trening przed każdym meczem. Bez reklam |
 | 10 pensji | zużywalny | 4,99 zł | Pieniądze do gry warte 10 pensji za mecz |
 | 40 pensji | zużywalny | 14,99 zł | 40 pensji |
 | 120 pensji | zużywalny | 29,99 zł | 120 pensji |

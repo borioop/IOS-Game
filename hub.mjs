@@ -2,14 +2,16 @@ import {form55,age55} from './count55.mjs'
 import {legacy27} from './records27.mjs'
 import {look48,cuts48,beards48,inks48,barber48,tattoo48,style48,face48,sight48} from './look48.mjs'
 import {warn48,roles48,moveBlock48,position48,farewell48,bye48,compare48,forecast48,shirts48} from './career48.mjs'
-import {budgetAction,budgetPanel} from './savings23.mjs'
+import {closeSavings65} from './savings65.mjs'
 import {firmsPanel35,home63,homePanel35,legacyAction35,yearRows35} from './legacy35.mjs'
 import {step63,full35,potential35,value35} from './growth35.mjs'
 import {status22,journal25} from './promises22.mjs'
 import {raise22,cost54} from './contracts.mjs'
 import {marks54,bars54,names54,left54,top54,fee54,force54,label54,odds54} from './risk54.mjs'
 import {people21} from './memory21.mjs'
-import {character,chemistry,styles30} from './character.mjs'
+import {pick65,character,chemistry,styles30} from './character.mjs'
+import {notice65} from './notice65.mjs'
+import {columns65,kids65,parent65,wide65} from './cols65.mjs'
 import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
 import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
@@ -35,8 +37,8 @@ import {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,sta
 import {styles47,steps47,level47} from './form47.mjs'
 import {todo51,wait62} from './todo51.mjs'
 import {legal51} from './legal51.mjs'
-import {meal50,studs50,boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
-import {offer46,double46,extra62,open62,day46,adverts46} from './ads46.mjs'
+import {meal50,studs50,boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
+import {offer46,double46,extra62,open62,adverts46} from './ads46.mjs'
 import {phone57} from './phone57.mjs'
 import {cloud57,head57} from './cloud57.mjs'
 import {nudges57,visited62} from './nudge57.mjs'
@@ -142,6 +144,7 @@ function read(key){
       }
     }
     if(p?.world){strength31(p);home63(p)}
+    if(key.startsWith('ot.szatnia.'))closeSavings65(p)
     if(p?.world&&!p.world.starVersion){
       const w=p.world
       w.starVersion=2
@@ -184,7 +187,7 @@ const store63=phone&&shop63({ask:phone,store,career:()=>demo||!c?.world?null:c,
     if(now===seen63)return
     seen63=now
     if(root.hidden||practice||ring||document.querySelector('dialog'))return
-    const y=scrollY;draw();scrollTo(0,y)
+    const y=stay65();draw();y()
   }})
 let seen63=''
 const free63=()=>!!store63?.pro
@@ -194,7 +197,7 @@ const ask64=()=>{if(store63&&!store63.goods.length)store63.look()}
 async function buy63(id){
   const box=sheet('App Store','<p>Otwieram okno zakupu…</p>'),{word,sum}=await store63.buy(id)
   box.close()
-  const y=scrollY;draw();scrollTo(0,y)
+  const y=stay65();draw();y()
   if(word==='closed')return
   sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?'Zakup czeka na zgodę rodzica. Po zgodzie dopiszemy go do kariery.':word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
 }
@@ -291,7 +294,7 @@ const bolt51='<svg viewBox="0 0 12 16" aria-hidden="true"><path fill="currentCol
 function todoStrip51(p){
   // v64: every matter has its own field in rows, nothing hides behind the edge.
   // What an advert or One Touch Pro opens again counts as well.
-  const now=todo51(p),order=['open','tired','done'],all=[...now,...wait62(p),...free64(p)]
+  const now=todo51(p),order=['open','tired','done'],all=[...now,...wait62(p)]
   const second=now.find(x=>x.id==='train'),free=free63()
   if(second?.state==='done'&&second62()&&p.energy>=18&&(free||!short46&&adverts.online()))Object.assign(second,{state:'open',note:free?'Drugi raz':'Za reklamę'})
   const list=all.length>3?order.flatMap(s=>all.filter(x=>x.state===s)):all
@@ -299,11 +302,6 @@ function todoStrip51(p){
   const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa}
   const note=x=>x.note||(x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.id==='ties'?(x.cost.length>1?'2 okazje':'1 okazja'):x.cost[0]?bolt51+'−'+x.cost[0]+'%':'1 wieczór')
   return '<div class="todo51 '+(all.length>4?'n5x64'+(Math.ceil(all.length/4)<Math.ceil(all.length/3)?' wide64':''):'n'+all.length+'x64')+'"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+(pic[x.id]||sign62[x.id])+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
-}
-// The drink of the day waits in the bag shelf.
-function free64(p){
-  if(p.stage!=='hub'||p.event||p.seed!=null||!p.world||!adverts&&!free63()||read('ot.gift46')===day46()||!free63()&&(short46||!adverts.online()))return []
-  return [{id:'gift',name:'Napój',note:free63()?'Odbierz':'Za reklamę',go:'shop',at:'gift46',cost:[0],state:'open'}]
 }
 function lockerArt(p){
   const color=p.world?info(p.world,p.world.me).color:colors[p.club]
@@ -397,7 +395,7 @@ function ledger(){
     const income=y.wages+y.awards+(y.fees||0)+(y.other||0)+(y.ads||0)+(y.bought||0)
     const total=Math.max(income,y.expenses,1)
     const bars=[['Wpływy',income],['Wydatki',y.expenses]].map(([label,v])=>row(label,cashLabel(v))+'<div class="bar14"><i style="width:'+Math.max(0,100*v/total)+'%"></i></div>').join('')
-    const sheet=bars+(y.deposits||y.withdrawals?row('Do rezerwy / wypłacono',cashLabel(y.deposits||0)+' / '+cashLabel(y.withdrawals||0)):'')+guide('Skąd te kwoty?', ['Pensje i premie','Nagrody i stypendia','Sponsorzy, agent i historie','Za podpis','Zakupy i decyzje','Podwojone wypłaty','Paczki pieniędzy'].map((s,j)=>[s,[y.wages,y.awards,y.other||0,y.fees||0,y.expenses,y.ads,y.bought][j]]).filter(([,v])=>v!=null).map(([s,v])=>s+' · '+cashLabel(v)).join('<br>'))
+    const sheet=bars+guide('Skąd te kwoty?', ['Pensje i premie','Nagrody i stypendia','Sponsorzy, agent i historie','Za podpis','Zakupy i decyzje','Podwojone wypłaty','Paczki pieniędzy'].map((s,j)=>[s,[y.wages,y.awards,y.other||0,y.fees||0,y.expenses,y.ads,y.bought][j]]).filter(([,v])=>v!=null).map(([s,v])=>s+' · '+cashLabel(v)).join('<br>'))
     return '<details class="year" '+(i?'':'open')+'><summary>'+seasonLabel(y.season)+' · bilans '+cashLabel(income-y.expenses)+'</summary>'+sheet+'</details>'
   }).join('')+'</details>'
 }
@@ -427,7 +425,7 @@ function clubPage33(){
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
     ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+coachPanel40()+roomPanel38()+trust64()],
     ['zycie','Życie','Życie prywatne','Rodzina, przyjaciel, dom i nauka',privatePanel()],
-    ['finanse','Finanse','Finanse','Wpływy, oszczędności i twój pierwszy klub',ledger()+budgetPanel(c)+(w?sub33('Klub z dzieciństwa')+homePanel35(c):'')]
+    ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?sub33('Klub z dzieciństwa')+homePanel35(c):'')]
   ].filter(x=>x[4])
   return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+level62()+(w?chooser61(c,esc,btn):'')+chapters33('Działy klubu',chapters)
 }
@@ -438,7 +436,7 @@ const chapters33=(label,list)=>'<div class="jump33" role="navigation" aria-label
 function profile63(){
   const chapters=[
     ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
-    ['rozwoj','Rozwój','Rozwój','Poziom gwiazdy, styl gry i zdrowie',starPanel()+growthGuide35()+bars47()+healthPanel()],
+    ['rozwoj','Rozwój','Rozwój','Poziom gwiazdy, zdrowie i styl gry',starPanel()+growthGuide35()+healthPanel()+bars47()],
     ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c)],
     ['ludzie','Ludzie','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
@@ -471,9 +469,47 @@ const sign33=Object.fromEntries(Object.entries({
 // v62: the signs of the matters that wait only now and then.
 const sign62=Object.fromEntries(Object.entries({
   sponsor:'M4 20V9L12 4L20 9V20H15V14H9V20Z',shoot:'M3 7H8L10 4H14L16 7H21V19H3Z M12 9.5A3.5 3.5 0 1 0 12 16.5A3.5 3.5 0 1 0 12 9.5',
-  boots:'M3 6V17H21V14Q15 13 12 8L9 10V6Z M6 17V20 M12 17V20 M18 17V20',gift:'M9 2H15V5L17 8V22H7V8L9 5Z M7 12H17 M7 17H17',home:'M3 21V10L12 4L21 10V21Z M9 21V14H15V21 M12 4V1',staff:'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11 M2 20Q2 14 9 14T16 20 M18 8V14 M15 11H21',
+  boots:'M3 6V17H21V14Q15 13 12 8L9 10V6Z M6 17V20 M12 17V20 M18 17V20',home:'M3 21V10L12 4L21 10V21Z M9 21V14H15V21 M12 4V1',staff:'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11 M2 20Q2 14 9 14T16 20 M18 8V14 M15 11H21',
   bill:'M5 2H19V22L16 20L12 22L8 20L5 22Z M9 8H15 M9 12H15',renew:'M20 8A8.5 8.5 0 0 0 4.5 8 M4 4V8.5H8.5 M4 16A8.5 8.5 0 0 0 19.5 16 M20 20V15.5H15.5',rehab:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z'
 }).map(([id,d])=>[id,'<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg></i>']))
+// v65: a choice draws the page again. The tiles of a decision that was made are gone,
+// the page is shorter, and the same offset used to land in the next chapter: from
+// private life straight into the finances. Now the card that was tapped keeps its
+// place on the screen, open folds stay open and the shelves stay where they were.
+let tap65=null
+// By class first: a card that was chosen is no longer a button.
+const kind65=e=>e.classList[0]||e.tagName
+const fold65=d=>(d.closest('[id^=part-]')?.id||'')+'|'+(d.querySelector('summary')?.textContent||'').replace(/[\d\s.,·+−%/]+/g,' ').trim().slice(0,60)
+function stay65(){
+  const top=scrollY,from=tap65?.isConnected&&root.contains(tap65)?tap65:null,part=from?.closest('[id^=part-]')
+  const folds=new Map(Array.from(root.querySelectorAll('details'),d=>[fold65(d),d.open]))
+  const rails=Array.from(root.querySelectorAll('.rail'),el=>el.scrollLeft),path=[]
+  for(let e=from;e&&e!==root;e=parent65(e)){
+    const r=e.getBoundingClientRect()
+    path.unshift({kind:kind65(e),at:e===part?0:kids65(parent65(e)).filter(x=>kind65(x)===kind65(e)).indexOf(e),top:r.top,height:r.height})
+    if(e===part)break
+  }
+  return ()=>{
+    for(const d of root.querySelectorAll('details')){const was=folds.get(fold65(d));if(was!=null)d.open=was}
+    const now=root.querySelectorAll('.rail')
+    if(now.length===rails.length)now.forEach((el,i)=>el.scrollLeft=rails[i])
+    let el=null,was=null,next=part?root.querySelector('#'+part.id):null
+    path.forEach((step,i)=>{
+      if(i!==(was?path.indexOf(was)+1:0))return
+      const e=!i&&part?next:kids65(el||root).filter(x=>kind65(x)===step.kind)[step.at]
+      if(e){el=e;was=step}
+    })
+    scrollTo(0,top)
+    if(!el)return
+    const r=el.getBoundingClientRect(),edge=Math.max(0,...['header','.jump33'].map(q=>root.querySelector(q)).filter(x=>x&&['sticky','fixed'].includes(getComputedStyle(x).position)).map(x=>x.offsetHeight))+(root.querySelector('.jump33')?root.querySelector('header')?.offsetHeight||0:0)+8
+    // The same place on the screen. A card that lost its tiles comes down until it is seen again.
+    const seen=Math.min(innerHeight*.7,edge+r.height),place=was.height-r.height>30?Math.max(was.top,seen-r.height):was.top
+    scrollTo(0,Math.max(0,scrollY+r.top-place))
+    // And the chapter still fills most of the screen, so the next one never looks like the answer.
+    const end=next&&was.height-r.height>30?innerHeight*.8-next.getBoundingClientRect().bottom:0
+    if(end>0)scrollTo(0,Math.max(0,scrollY-end))
+  }
+}
 // The bar follows the page and a tap brings the chapter up.
 let spy33=null
 function bar33(){
@@ -849,7 +885,7 @@ function versus48(){
 }
 function gallery(){
   return versus48()+((read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
-    row('Portfel i rezerwa',cashLabel((p.cash||0)+(p.savings23?.balance||0)))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
+    row('Stan konta',cashLabel(p.cash||0))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
 }
 const art=i=>'<span aria-hidden="true" class="pic atlas'+Math.floor(i/18)+'" style="background-position:'+((i%6)*19.84+.4)+'% '+(Math.floor(i%18/6)*49.3+.7)+'%"></span>'
 const photo=(i,title,tag,group='')=>'<div class="banner photo shot'+i+' '+group+'"><div><small>'+tag+'</small><h1>'+title+'</h1></div></div>'
@@ -1094,9 +1130,9 @@ const pay62=()=>(adverts||free63())&&c?.stage==='report'&&!c.reportStep&&!c.repo
 const play62='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5V19.5L20 12Z"/></svg>'
 function wages62(){
   const pay=pay62()
-  if(free63())return '<div class="postAction pay46"><p><strong>Twoja wypłata za mecz</strong>One Touch Pro podwaja pensję i premie za gole, asysty i wygraną.</p><div>'+btn('double46','Odbierz podwójnie<b>'+cashLabel(2*pay)+'</b>','only62')+'</div></div>'
+  if(free63())return '<div class="postAction pay46"><p><strong>Twoja wypłata za mecz</strong>One Touch Pro podwaja całą kwotę: pensję, premie, sponsorów i nagrody.</p><div>'+btn('double46','Odbierz podwójnie<b>'+cashLabel(2*pay)+'</b>','only62')+'</div></div>'
   const off=short46||!adverts.online()
-  return '<div class="postAction pay46"><p><strong>Twoja wypłata za mecz</strong>'+(off?'Reklama jest teraz niedostępna.':'Reklama podwaja pensję i premie za gole, asysty i wygraną.')+'</p><div>'+
+  return '<div class="postAction pay46"><p><strong>Twoja wypłata za mecz</strong>'+(off?'Reklama jest teraz niedostępna.':'Reklama podwaja całą kwotę: pensję, premie, sponsorów i nagrody.')+'</p><div>'+
     btn('take46','Odbierz<b>'+cashLabel(pay)+'</b>',off?'only62':'')+(off?'':btn('double46','<span>'+play62+'Podwój za reklamę</span><b>'+cashLabel(2*pay)+'</b>','twice62'))+'</div></div>'
 }
 // One more training before the next match, after the one that is always there.
@@ -1107,16 +1143,9 @@ function second62(){
   return '<section class="extra62 '+art36('drugi-trening')+'"><div><small>Drugi trening przed meczem</small><strong>'+(tired?'Za mało energii':'Chcesz potrenować jeszcze raz?')+'</strong><span>'+(tired?'Sesja kosztuje 18%. Masz '+c.energy+'%.':off?'Reklama jest teraz niedostępna.':free?'Raz na kolejkę. Energia −18%, połowa zwykłego postępu.':'Za obejrzenie reklamy, raz na kolejkę. Energia −18%, połowa zwykłego postępu.')+'</span></div>'+
     (tired||off?'':btn('extra62',free?'Trenuj drugi raz':play62+'Obejrzyj reklamę i trenuj','primary'))+'</section>'
 }
-function gift46(){
-  const free=free63()
-  if(!adverts&&!free)return ''
-  const used=read('ot.gift46')===day46(),off=!free&&(short46||!adverts.online())
-  return '<div class="product"><div class="friendly offerPic drinks shot5"><strong>Darmowy izotonik</strong><small>'+(free?'Do torby • raz dziennie':'Do torby • raz dziennie, za obejrzenie reklamy')+'</small></div>'+
-    '<button class="primary" data-id="gift46" '+(used||off?'disabled':'')+'>'+(used?'Wróć jutro':off?'Reklama niedostępna':free?'Odbierz':'Obejrzyj reklamę')+'</button></div>'
-}
 // Nothing on the page can change while an advert is loading or playing.
 async function watch46(reward){
-  if(free63()){reward();save();const y=scrollY;draw();scrollTo(0,y);return}
+  if(free63()){reward();save();const y=stay65();draw();y();return}
   const box=sheet('Reklama','<p>Szukam reklamy…</p><button>Anuluj</button>')
   let open=true
   box.lastElementChild.onclick=()=>box.close()
@@ -1128,16 +1157,15 @@ async function watch46(reward){
   short46=answer==='none'
   ask46()
   if(answer==='earned'){reward();save()}
-  const y=scrollY;draw();scrollTo(0,y)
+  const y=stay65();draw();y()
 }
 function statement(r){
-  const s=r.summary,more=r.pay46||0
+  const s=r.summary,day=r.day58?.cash||0,more=r.pay46||0
   if(!s)return '<div class="paper">'+c.log.filter(x=>/^Wypłata|^Sponsorzy|^Agent/.test(x)).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>'
-  return '<div class="paper">'+panorama(60,'+'+cashLabel(s.total+(s.deposit||0)+more),'Wpływy po meczu','income')+
+  return '<div class="paper">'+panorama(60,'+'+cashLabel(s.total+day+more),'Wpływy po meczu','income')+
     s.benefits.map(([label,amount])=>row(label,'+'+cashLabel(amount))).join('')+
-    (more?row('Podwojona wypłata','+'+cashLabel(more)):'')+(r.day58?.cash?row('Zadanie dnia','+'+cashLabel(r.day58.cash)):'')+
-    (s.deposit?row('Do rezerwy','−'+cashLabel(s.deposit))+row('Do portfela','+'+cashLabel(s.total+more)):'')+
-    (pay62()?'':row('Stan konta',cashLabel(s.before.cash)+' → '+cashLabel(s.after.cash+more+(r.day58?.cash||0))))+'</div>'
+    (day?row('Zadanie dnia','+'+cashLabel(day)):'')+(more?row('Podwojona wypłata','+'+cashLabel(more)):'')+
+    (pay62()?'':row('Stan konta',cashLabel(s.before.cash)+' → '+cashLabel(s.after.cash+more+day)))+'</div>'
 }
 function changes(r){
   if(!r.summary)return ''
@@ -1209,38 +1237,37 @@ function zoneReport50(r){
   const now=zones50[z.to],up=z.to>z.from
   return '<div class="zone50 '+(up?'up':'')+'">'+panorama(up?'trener-tak':'trener-lawka',now.name,'Rozmowa z trenerem','minor')+'<p>'+z.line+'</p><b>'+now.rule+'</b></div>'
 }
-function effect30(style){
- const extra=style.argument?'Dodatkowy argument w negocjacjach · '+style.argument+' pkt':style.appeal?'Atrakcyjność dla sponsorów +'+style.appeal:''
- return '<div class="effect30"><b>'+style.reward+'</b><span>'+style.rule+'</span>'+(extra?'<small>'+extra+'</small>':'')+'</div>'
-}
 function reportStyle30(r){
  const s=styles30.find(x=>x.name===r.style30?.name)
  return s?panorama(s.art,s.reward.replace(/\+\d+/, '+'+r.style30.delta),s.name+' · premia za styl','minor style30','<span>'+s.rule+'</span>'):''
 }
-function styleTrack30(style){
- const count=c.style30?.[style.name]||0
- const levels=[1,5,20]
- return '<div class="track30">'+levels.map((n,i)=>'<div class="'+(count>=n?'won':'')+'"><i>★</i>'+['Brąz','Srebro','Złoto'][i]+'<b>'+Math.min(count,n)+' / '+n+'</b></div>').join('')+'</div>'
-}
 // v47: the bars that grow only from what the player does in matches.
 function bars47(){
  const s=c.style47||{}
- return '<section class="bars47"><h3>Styl gry</h3><p>Udane zagrania w meczach napełniają pasek, a gol liczy się podwójnie. Pełny pasek to następny poziom i 1 punkt więcej w takich akcjach. Poziomów jest 5.</p>'+styles47.map(x=>{
+ return '<section class="bars47"><h3>Styl gry</h3><p>Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.</p>'+styles47.map(x=>{
   const n=s[x.id]||0,l=level47(n),next=steps47[l],from=steps47[l-1]||0
-  return '<div><b>'+x.name+'</b><small>'+x.rule+'</small><em>Poziom '+l+'</em>'+meter(next?100*(n-from)/(next-from):100)+'<span>'+(next?(n-from)+' / '+(next-from)+' do poziomu '+(l+1):'Najwyższy poziom')+'</span></div>'
+  return '<div><b>'+x.name+'</b><small>'+x.rule+'</small><p class="gives65'+(l?'':' off')+'"><strong>+'+l+'</strong><span>'+x.gives+'</span></p><em>Poziom '+l+'</em>'+meter(next?100*(n-from)/(next-from):100)+'<span>'+(next?(n-from)+' / '+(next-from)+' do poziomu '+(l+1):'Najwyższy poziom')+'</span></div>'
  }).join('')+'</section>'
 }
+// v65: built like the image: the style of today on the picture, all eight below it.
+const says65=['#dbff41','#ff6938','#6fb4ff','#ff9fc4','#ffb469','#ff5c5c','#b7a4ff','#55f2ad']
 function traitsPanel(){
  if(!c.world)return ''
- const {lead,values}=character(c),active=styles30.find(x=>x.name===lead)
- const games=c.character20?.games?.length||0
- return '<section class="traits20">'+panorama(active?.art??'osobowosc',lead,'Osobowość · ostatnie 10 występów')+
- (active?effect30(active)+styleTrack30(active):'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
+ const {lead,values,strong}=character(c),active=styles30.find(x=>x.name===lead)
+ const games=c.character20?.games?.length||0,medals=styles30.map(s=>[s,c.style30?.[s.name]||0]),goals=[1,5,20]
+ const extra=s=>s.argument?'<br>Argument w negocjacjach · '+s.argument+' pkt':s.appeal?'<br>Atrakcyjność dla sponsorów +'+s.appeal:''
+ return '<section class="traits20">'+panorama(active?.art??'osobowosc',lead,'Osobowość · ostatnie 10 występów','',active?'<span>'+active.reward+extra(active)+'</span>':'')+
+ (active?'':'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
+ '<div class="who65">'+values.map((v,i)=>{
+  const s=styles30[i],on=v.title===lead,free=!on&&strong.includes(v.title),tag=free?'button':'div'
+  return '<'+tag+(free?' type="button" data-id="mood65x'+i+'"':'')+' class="mood65'+(on?' on':'')+'" style="--say:'+says65[i]+'"><b>'+v.title+'</b>'+(on||free?'<em>'+(on?'Aktywna':'Wybierz')+'</em>':'')+'<u>'+v.value+'</u><i style="--n:'+v.value+'%"></i><small><strong>'+s.reward+'</strong><span>'+s.rule+'</span></small></'+tag+'>'
+ }).join('')+'</div>'+
+ '<p class="tip65">'+(strong.length?'Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.':'Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.')+'</p>'+
  row('Zgranie w klubie',chemistry(c,false).score+' / 100')+row('Zgranie w kadrze',chemistry(c,true).score+' / 100')+
- '<details class="guide"><summary>Jak kształtuje się mój styl?</summary><p>Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.</p><p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
+ '<details class="guide medals65"><summary>Medale za osobowość · '+medals.reduce((n,[,k])=>n+goals.filter(g=>k>=g).length,0)+' / 24</summary>'+medals.map(([s,k])=>'<div class="row"><span>'+s.name+'</span><b>'+goals.map((g,i)=>'<i class="'+(k>=g?'won':'')+' m'+i+'" aria-hidden="true">★</i>').join('')+' '+Math.min(k,20)+' / '+(goals.find(g=>k<g)||20)+'</b></div>').join('')+'<p>Medal dostajesz za 1, 5 i 20 meczów z premią danego stylu.</p></details>'+
+ '<details class="guide"><summary>Jak kształtuje się mój styl?</summary><p>Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.</p>'+values.map(v=>'<b>'+v.title+'</b> · '+v.hint).join('<br>')+'<p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
  '<p>Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.</p>'+
- '<p>Na zgranie pracują celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole. Zmienia ono ruch partnerów i celność ich strzałów.</p>'+
- values.map((v,i)=>panorama(styles30[i].art,v.title,(v.title===lead?'Aktywny · ':'')+v.value+' / 100')+meter(v.value)+'<p>'+v.hint+'</p>'+effect30(styles30[i])).join('')+'</details></section>'
+ '<p>Na zgranie pracują celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole. Zmienia ono ruch partnerów i celność ich strzałów.</p></details></section>'
 }
 function clubDetails28(){
  if(!c.world)return ''
@@ -1275,7 +1302,7 @@ const byePanel48=()=>c.bye48?panorama('mecz-pozegnalny','Mecz pożegnalny','Osta
 // v64: the lifestyle in chapters like the club and the profile. The companies moved
 // here from the finances of the club, the shop for real money is the last one.
 function life64(){
-  const shelf=(...names)=>shopPanel(c,gift46(),names)
+  const shelf=(...names)=>shopPanel(c,names)
   return [
     ['mecz','Mecz','Na mecz','Napoje i buty na najbliższe spotkania',shelf('Napoje','Buty')],
     ['sztab','Sztab','Sztab i sponsorzy','Ludzie, którzy pracują na twoją karierę',shelf('Sponsorzy','Sztab')],
@@ -1302,7 +1329,7 @@ function position48Panel(){
 }
 function content(){
 
-  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+age55(c.age),'major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+epilogue63(c,{esc,row})+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
+  if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+age55(c.age),'major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Stan konta',cashLabel(c.cash))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+epilogue63(c,{esc,row})+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='over63'){
     const p=(read('ot.gallery')||[])[0]
@@ -1455,10 +1482,12 @@ function draw(){
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
   if(c?.badgeNotice?.length&&page!=='settings'&&!c.event&&!scene52()){
-    const titles=c.badgeNotice,toast=document.createElement('div')
+    const n=notice65(badges(c),c.badgeNotice),toast=document.createElement('div')
     toast.className='rewardToast'
+    toast.dataset.kind=n.kind
+    toast.style.setProperty('--metal',n.tone)
     toast.setAttribute('role','status')
-    toast.innerHTML=panorama(22,esc(titles[0]),titles.length>1?'Nowe osiągnięcia · '+titles.length:'Osiągnięcie zdobyte','reward')
+    toast.innerHTML=panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>')
     root.append(toast)
     delete c.badgeNotice
     save()
@@ -1477,8 +1506,9 @@ function draw(){
   }
   shown60=place60
   root.dataset.page=page
-  bar33()
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
+  columns65(root)
+  bar33()
   scrollTo(0,0)
 }
 let shown60=null
@@ -1593,6 +1623,7 @@ addEventListener('message',e=>{
 root.onclick=e=>{
   const id=e.target.closest('button')?.dataset.id
   if(!id)return
+  tap65=e.target.closest('button')
   eve58=c&&!used37(c)?c:null
   if(id==='create')return createPlayer()
   const n=Number(id.match(/\d+$/)?.[0])
@@ -1602,7 +1633,7 @@ root.onclick=e=>{
   if(id==='shop'||id==='account63')ask64()
   if(id==='home'||id==='settings'||id==='account63')page=id
   else if(id.startsWith('buy63x')){buy63([proId63,...packs63.map(p=>p.id)][n]);return}
-  else if(id==='restore63'){store63.restore().then(ok=>{const y=scrollY;draw();scrollTo(0,y);sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?'Na tym koncie Apple nie ma zakupów do przywrócenia.':'Nie udało się połączyć z App Store.')+'</p>')});return}
+  else if(id==='restore63'){store63.restore().then(ok=>{const y=stay65();draw();y();sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?'Na tym koncie Apple nie ma zakupów do przywrócenia.':'Nie udało się połączyć z App Store.')+'</p>')});return}
   else if(id.startsWith('ring50x')){
     if(!open50(c,n))return
     save();page='ring';ring={round:0}
@@ -1618,25 +1649,25 @@ root.onclick=e=>{
   else if(id.startsWith('role48x')){
     if(n===roles48.indexOf(c.role))return
     const box=sheet('Zmienić pozycję?','<p>Od następnego meczu grasz jako '+roles48[n].toLowerCase()+'. Kolejna zmiana dopiero w następnym sezonie.</p><button class="primary">Zmieniam pozycję</button><button>Wróć</button>',e.target)
-    box.querySelector('.primary').onclick=()=>{position48(c,n);save();box.close();const y=scrollY;draw();scrollTo(0,y)}
+    box.querySelector('.primary').onclick=()=>{position48(c,n);save();box.close();const y=stay65();draw();y()}
     box.lastElementChild.onclick=()=>box.close()
     return
   }
   else if(id.startsWith('style48')){
-    const kind=id.slice(7).replace(/\d+$/,''),y=scrollY
+    const kind=id.slice(7).replace(/\d+$/,''),y=stay65()
     if(style48(c,kind,kind==='hair'?hairColors[n]:n)){collect(c);save()}
-    draw();scrollTo(0,y);return
+    draw();y();return
   }
   else if(/^(lang|coin|big|contrast|colors)44/.test(id)){
     const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)
     try{store().setItem('ot.'+k,JSON.stringify(v||!wants60('ot.'+k)))}catch{unavailable=true}
-    const y=scrollY
-    ease44();speak44();draw();scrollTo(0,y);return
+    const y=stay65()
+    ease44();speak44();draw();y();return
   }
   else if(id==='cloud57'){cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
   else if(id==='nudge57'){
     if(nudge57==='on')try{store().setItem('ot.noNudge',JSON.stringify(!quiet57()))}catch{unavailable=true}
-    else{allow57().then(()=>{const y=scrollY;draw();scrollTo(0,y)});return}
+    else{allow57().then(()=>{const y=stay65();draw();y()});return}
   }
   else if(id.startsWith('invite57')){
     try{store().setItem('ot.asked57','true')}catch{unavailable=true}
@@ -1663,8 +1694,8 @@ root.onclick=e=>{
   }
   else if(id==='skip'){if(skip(c))delete c.previewSeed}
   else if(id==='play'||id==='kickoff')return play()
-  else if(id.startsWith('effort')){c.rate=efforts47[Number(id.slice(6))][0];const y=scrollY;save();draw();scrollTo(0,y);return}
-  else if(id.startsWith('pair')&&c.shop){const i=Number(id.slice(4));if(!i||c.shop.pairs[i]?.left>0)c.shop.wear=i;const y=scrollY;save();draw();scrollTo(0,y);return}
+  else if(id.startsWith('effort')){c.rate=efforts47[Number(id.slice(6))][0];const y=stay65();save();draw();y();return}
+  else if(id.startsWith('pair')&&c.shop){const i=Number(id.slice(4));if(!i||c.shop.pairs[i]?.left>0)c.shop.wear=i;const y=stay65();save();draw();y();return}
   else if(id.startsWith('drill')){
     let left=leftDrill63(c)
     if(!left){
@@ -1689,12 +1720,13 @@ root.onclick=e=>{
     if(pool.length)c.arrival=pool[Math.floor(Math.random()*pool.length)]
     try{store().setItem('ot.arrivals',JSON.stringify([...used,c.arrival].slice(1-arrivals.length)))}catch{}
   }
-  else if(/^joy\d$/.test(id)){const y=scrollY;pickJoy39(c,n);save();draw();scrollTo(0,y);return}
-  else if(/^speech\d$/.test(id)){const y=scrollY;speak39(c,n);save();draw();scrollTo(0,y);return}
+  else if(id.startsWith('mood65x')){const y=stay65();pick65(c,n);save();draw();y();return}
+  else if(/^joy\d$/.test(id)){const y=stay65();pickJoy39(c,n);save();draw();y();return}
+  else if(/^speech\d$/.test(id)){const y=stay65();speak39(c,n);save();draw();y();return}
   else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
   else if(id==='nodare61'){if(passDare61(c)){save();draw();scrollTo(0,0)}return}
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
-  else if(id.startsWith('title43x')){const y=scrollY;pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;scrollTo(0,y);return}
+  else if(id.startsWith('title43x')){const y=stay65();pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;y();return}
   else if(id.startsWith('join'))joinTeam(c,n)
   else if(id.startsWith('answer52x'))answer52(c,n)
   else if(id==='open52')open52(c)
@@ -1768,8 +1800,8 @@ root.onclick=e=>{
   else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
-  else if(id?.startsWith('byeclub63')){if(!clubBye63(c,id.slice(9)))return;const y=scrollY;save();draw();scrollTo(0,y);return}
-  else if(id==='take46'&&c.report){c.report.took46=true;const y=scrollY;save();draw();scrollTo(0,y);return}
+  else if(id?.startsWith('byeclub63')){if(!clubBye63(c,id.slice(9)))return;const y=stay65();save();draw();y();return}
+  else if(id==='take46'&&c.report){c.report.took46=true;const y=stay65();save();draw();y();return}
   else if(id==='double46'&&pay62()){const seed=c.report.seed;watch46(()=>double46(c,seed));return}
   else if(id==='extra62'&&extra62(c)){watch46(()=>open62(c));return}
   else if(id==='continue'){short46=false;resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
@@ -1780,15 +1812,10 @@ root.onclick=e=>{
     root.append(note);setTimeout(()=>note.remove(),2100)
     return
   }
-  else if(id.startsWith('reserve')||id==='withdraw'||id==='familyTrip'||id==='startFund'||id==='cancelFund'){
-    const y=scrollY
-    if(budgetAction(c,id)){collect(c);save()}
-    draw();root.querySelector('.budget23').open=true;scrollTo(0,y);return
-  }
   else if(id.startsWith('w35-')){
-    const y=scrollY
+    const y=stay65()
     if(legacyAction35(c,id)){collect(c);save()}
-    draw();scrollTo(0,y);return
+    draw();y();return
   }
   else if(id==='rehab'){if(rehab22(c))collect(c)}
   else if(id==='talkOpen')negotiate(c,'open')
@@ -1801,11 +1828,10 @@ root.onclick=e=>{
     delete t.selected
   }
   else if(id==='sip')drinkFromBag(c)
-  else if(id==='gift46'){if(read('ot.gift46')!==day46())watch46(()=>{store().setItem('ot.gift46',JSON.stringify(day46()));giftDrink46(c)});return}
-  else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=scrollY;spend37(c,id.slice(3,-1),n);collect(c);save();draw();scrollTo(0,y);return}
-  else if(id.startsWith('private')){const y=scrollY;timeTogether(c,n);collect(c);save();draw();scrollTo(0,y);return}
+  else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=stay65();spend37(c,id.slice(3,-1),n);collect(c);save();draw();y();return}
+  else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
   else if(id.startsWith('todo51x')){
-    const x=[...todo51(c),...wait62(c),...free64(c)].find(x=>x.id===id.slice(7)),to=x?.go
+    const x=[...todo51(c),...wait62(c)].find(x=>x.id===id.slice(7)),to=x?.go
     page=['train','contract','shop'].includes(to)?to:'club';save();draw()
     if(x?.at){
       const it=root.querySelector('[data-id='+x.at+']'),card=it?.closest('.product'),rail=card?.closest('.rail')
@@ -1817,13 +1843,13 @@ root.onclick=e=>{
     else root.querySelector({meal:'#ufnosc64',ring:'#ufnosc64',life:'#part-zycie'}[to])?.scrollIntoView({block:'start'})
     return
   }
-  else if(id==='social'){const y=scrollY;activity(c,5);save();draw();scrollTo(0,y);return}
+  else if(id==='social'){const y=stay65();activity(c,5);save();draw();y();return}
   else if(id.startsWith('buy')){
-    const open=Array.from(root.querySelectorAll('.rail'),el=>el.scrollLeft),y=scrollY
+    const open=Array.from(root.querySelectorAll('.rail'),el=>el.scrollLeft),y=stay65()
     if(shopAction(c,id))collect(c)
     save();draw()
     root.querySelectorAll('.rail').forEach((el,i)=>el.scrollLeft=open[i])
-    scrollTo(0,y);return
+    y();return
   }else page=id
   save();draw()
 }
@@ -1831,6 +1857,9 @@ root.onclick=e=>{
 let page44={origin:n=>n.data}
 // v45: during a match the app keeps the screen on and holds back the gestures of the edges.
 function stage45(on){try{window.webkit?.messageHandlers?.match?.postMessage(on)}catch{}}
+// v65: a turned tablet or a window of another size gets its columns again.
+let width65=innerWidth,wait65=0
+addEventListener('resize',()=>{clearTimeout(wait65);wait65=setTimeout(()=>{if(innerWidth!==width65&&(wide65.matches||root.querySelector('.cols65'))){width65=innerWidth;const y=stay65();columns65(root);y()}},120)})
 const wide44=matchMedia('(orientation:landscape)')
 wide44.addEventListener('change',()=>{if(wants60('ot.big'))ease44()})
 // v60: until the player decides, the game follows the text size and the contrast of the phone.

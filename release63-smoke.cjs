@@ -22,7 +22,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   p.on('pageerror',e=>errors.push(e.message))
   // A phone with a shop: the same messages as in ios/Store.swift.
   await p.addInitScript(()=>{
-   const s=window.fake={pro:false,wait:[],n:1,done:0},goods=[['pro','29,99 zł'],['pensje10','4,99 zł'],['pensje40','14,99 zł'],['pensje120','29,99 zł']].map(([i,price])=>({id:'pl.borioop.Szatnia.'+i,price}))
+   const s=window.fake={pro:false,wait:[],n:1,done:0},goods=[['pro','9,99 zł'],['pensje10','4,99 zł'],['pensje40','14,99 zł'],['pensje120','29,99 zł']].map(([i,price])=>({id:'pl.borioop.Szatnia.'+i,price}))
    const answer=o=>{
     if(o.do==='store.state')return {goods,pro:s.pro,waiting:s.wait.slice()}
     if(o.do==='store.buy'){if(o.id.endsWith('.pro'))s.pro=true;else s.wait.push({id:o.id,number:String(1000+s.n++)});return 'bought'}

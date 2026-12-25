@@ -1296,7 +1296,6 @@ Finanse sezonu|Season finances
 Na koncie|In the account
 Wpływy|Income
 Wydatki|Spending
-Do rezerwy|Into the reserve
 wypłacono|paid out
 Skąd te kwoty?|Where do these amounts come from?
 Sponsorzy, agent i historie|Sponsors, agent and stories
@@ -1481,7 +1480,6 @@ Następny|Next
 Po zakończeniu bieżącego sezonu ten zapis przejdzie do świata rozgrywek.|When this season ends, this save will move to the full football world.
 Liga Północna|Northern League
 Najdalszy gol|Longest goal
-Portfel i rezerwa|Wallet and reserve
 Tu zobaczysz zakończone kariery.|Finished careers will appear here.
 Jak rośnie zawodnik?|How does a player grow?
 Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętność, tym wolniej rośnie. Powyżej 88 liczą się głównie dobre mecze.|Training gives the most at the beginning and up to the age of 21. The higher a skill, the slower it grows. Above 88 good matches count most.
@@ -1606,7 +1604,6 @@ Mecze z zapasem energii|Matches with energy to spare
 Jak dłużej utrzymać szybkość?|How to keep your speed for longer?
 Kończ mecze bez kontuzji z energią co najmniej 40%. Po 25 takich występach w sezonie wolniej tracisz umiejętności po trzydziestce. Aktywny fizjoterapeuta daje dodatkową ochronę. Przy powrocie po urazie relacja od 70 pkt daje 4 dodatkowe punkty morale.|Finish matches uninjured with at least 40% energy. After 25 such appearances in a season you lose skills more slowly after thirty. An active physio gives extra protection. When you come back from an injury, a relationship from 70 pts gives 4 extra points of morale.
 Wpływy po meczu|Income after the match
-Do portfela|Into the wallet
 Stan konta|Account balance
 Bez bramek|No goals
 Zakończ karierę|End your career
@@ -2101,7 +2098,7 @@ Najlepsze mecze i sezony całej kariery|The best matches and seasons of the care
 Pięć ostatnich meczów|The last five matches
 Pierwsze wpisy pojawią się po debiucie.|The first entries appear after your debut.
 Cała kariera|Whole career
-Poziom gwiazdy, styl gry i zdrowie|Star level, playing style and health
+Poziom gwiazdy, zdrowie i styl gry|Star level, health and playing style
 Charakter|Character
 Osobowość, wizerunek i znaki rozpoznawcze|Personality, image and trademarks
 Ludzie|People
@@ -2128,7 +2125,6 @@ Kupione na zawsze|Bought for good
 Jeden zakup, na zawsze|One purchase, for good
 Podwójna wypłata po każdym meczu|Double pay after every match
 Drugi trening przed każdym meczem|A second training before every match
-Izotonik każdego dnia|An isotonic drink every day
 Wszystko bez reklam.|All of it without adverts.
 ✓ Masz One Touch Pro|✓ You have One Touch Pro
 Pieniądze do gry|Money for the game
@@ -2146,11 +2142,10 @@ Pieniądze trafią na konto przy następnym uruchomieniu gry.|The money will rea
 Masz One Touch Pro.|You have One Touch Pro.
 Na tym koncie Apple nie ma zakupów do przywrócenia.|There are no purchases to restore on this Apple account.
 Nie udało się połączyć z App Store.|Could not connect to the App Store.
-One Touch Pro podwaja pensję i premie za gole, asysty i wygraną.|One Touch Pro doubles your wage and the bonuses for goals, assists and the win.
+One Touch Pro podwaja całą kwotę: pensję, premie, sponsorów i nagrody.|One Touch Pro doubles the whole sum: wage, bonuses, sponsors and prizes.
 Odbierz podwójnie|Take double
 Raz na kolejkę. Energia −18%, połowa zwykłego postępu.|Once a round. Energy −18%, half the usual progress.
 Trenuj drugi raz|Train again
-Do torby • raz dziennie|Into your bag • once a day
 Paczki pieniędzy|Money packs
 Zakupy|Purchases
 Zakupy w grze obsługuje Apple. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Apple. O zwrot pieniędzy prosi się w Apple.|Purchases in the game are handled by Apple. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Apple account. Refunds are requested from Apple.
@@ -2217,7 +2212,6 @@ Energia|Energy
 Niskie|Low
 Średnie|Medium
 Wysokie|High
-Napój|Drink
 Wypito|Finished
 Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.|Half-time. Choose your effort for the second half. More effort means more pace and more energy used.
 Druga połowa|Second half
@@ -2595,10 +2589,8 @@ Występy w jednym sezonie|Appearances in one season
 Punkty kanadyjskie w sezonie|Goals + assists in a season
 do zera|to nil
 Kluby z występem|Clubs played for
-Rodzinne wyjazdy|Family trips
 Pensje i premie w zł|Wages and bonuses in zł
 Premie za podpis w zł|Signing bonuses in zł
-Wpłaty do rezerwy w zł|Payments into the reserve in zł
 Kolekcja osobista|Personal collection
 Decyzje po obietnicach|Decisions after promises
 Sezony na podium|Seasons in the top three
@@ -2767,38 +2759,8 @@ Dzieliliście kiedyś szatnię.|You once shared a dressing room.
 Na twoim krześle leży koszulka z podpisami całej drużyny.|On your chair lies a shirt signed by the whole team.
 Swój człowiek w szatni|A friend in the dressing room
 Przyjaciele z dawnych klubów|Friends from former clubs
-Weekend bez telefonów|Weekend without phones
-Podróż śladami debiutu|Trip in the footsteps of your debut
-Rodzinny zjazd|Family gathering
-Wakacje po sezonie|Holiday after the season
-Wymaga związku|Needs a relationship
-Kolejny wyjazd w przyszłym sezonie|Next trip next season
-Po następnym meczu|After the next match
-Kapitał w programie sponsorskim|Capital in the sponsor programme
-Oszczędności|Savings
-ODKŁADAJ Z KAŻDEJ WYPŁATY|SET ASIDE FROM EVERY PAY
-pensji i premii meczowych|of match wages and bonuses
-Sponsorzy i nagrody zostają w portfelu. Możesz wycofać środki bez opłat. Wybierz 0%, żeby przestać odkładać.|Sponsor money and awards stay in your wallet. You can withdraw at no charge. Choose 0% to stop saving.
 Wypłać|Withdraw
-PORTFEL I REZERWA|WALLET AND RESERVE
-WSPÓLNY CEL|SHARED GOAL
-RAZ NA SEZON|ONCE PER SEASON
-Wyjazd za wami. Następny cel w przyszłym sezonie.|The trip is behind you. The next goal comes next season.
-Relacja do|Relationship up to
-Energia do|Energy up to
-Zastępuje spotkanie we dwoje. Koszt zależy od aktualnej pensji.|Replaces a date. The cost depends on your current wages.
-Zapłać z rezerwy|Pay from the reserve
-Kapitał w grze|Capital at work
-Zainwestuj rezerwę|Invest the reserve
-Program sponsorski|Sponsor programme
-Kapitał|Capital
 Zysk|Profit
-Po 10 występach zysk trafia do portfela. Kapitał zostaje w rezerwie. Limit to 20 pensji. Stawka przy starcie to 4% oraz po 1 pkt proc. za aktywnego sponsora i fundację.|After 10 appearances the profit goes to your wallet. The capital stays in the reserve. The limit is 20 wages. The starting rate is 4% plus 1 percentage point for each active sponsor and for the foundation.
-Aby wypłacić rezerwę, zrezygnuj z zysku. Emerytura przed terminem również kończy program bez zysku.|To withdraw the reserve, give up the profit. Retiring early also ends the programme without profit.
-Zrezygnuj z zysku|Give up the profit
-Odłóż minimum 100 zł|Set aside at least 100 zł
-Uruchom program|Start the programme
-Zarobiono łącznie|Earned in total
 z lewej|from the left
 z prawej|from the right
 Strzał z dystansu|Long-range shot
@@ -3802,7 +3764,6 @@ Północ|North
 Fala|Wave
 Ziarno|Grain
 Premie za podpis|Signing bonuses
-Wpłaty do rezerwy|Payments into the reserve
 Rytm|Rhythm
 Puls|Pulse
 Biegun|Polar
@@ -3822,17 +3783,12 @@ Podwój|Double it
 Bez reklamy|No advert
 Za reklamę|For an advert
 Reklama jest teraz niedostępna. Twoja wypłata jest już na koncie.|No advert is available right now. Your wages are already in your account.
-Podwajasz pensję i premie za gole, asysty i wygraną. Pozostałe wpływy się nie zmieniają.|You double your wages and the bonuses for goals, assists and the win. The rest of the income stays the same.
-Darmowy izotonik|Free isotonic drink
-Do torby • raz dziennie, za obejrzenie reklamy|For your bag • once a day, for watching an advert
-Wróć jutro|Back tomorrow
 Reklama niedostępna|No advert available
 Obejrzyj reklamę|Watch the advert
 Reklama|Advert
 Szukam reklamy…|Looking for an advert…
 Podwojona wypłata|Doubled wages
 Podwojone wypłaty|Doubled wages
-Izotonik do torby · Za reklamę|Isotonic drink for the bag • for an advert
 Zgody reklamowe|Advert consent
 Anuluj|Cancel
 Skrzydłowy|Winger
@@ -5139,13 +5095,13 @@ Najbliższy mecz|Next match
 Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|That is how many actions you get. The team, OVR and work rate decide
 Biegasz do|You run up to
 m/s. Pomaga w dryblingu i dobiegu|m/s. It helps in dribbling and in reaching the ball
-Najmocniejszy strzał to|Your hardest shot reaches
+Najmocniejszy strzał i podanie to|Your hardest shot and pass reach
 skali|of the scale
 Podkręcasz piłkę na|You bend the ball at
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
-Zasięg podania|Pass range
+Im wyższa, tym celniejsze podania|The higher, the more accurate your passes
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
@@ -5803,7 +5759,7 @@ Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy �
 Podwój za reklamę|Double it for an ad
 Twoja wypłata za mecz|Your pay for the match
 Reklama jest teraz niedostępna.|There is no advert right now.
-Reklama podwaja pensję i premie za gole, asysty i wygraną.|An advert doubles your wage and the bonuses for goals, assists and the win.
+Reklama podwaja całą kwotę: pensję, premie, sponsorów i nagrody.|An advert doubles the whole sum: wage, bonuses, sponsors and prizes.
 Drugi trening przed meczem|Second training before the match
 Za mało energii|Not enough energy
 Sesja kosztuje|A session costs
@@ -5862,8 +5818,8 @@ Rekord transferowy świata|World transfer record
 Rywal po losowaniu|Opponent after the draw
 Twój terminarz|Your fixtures
 Pozostałe wyróżnienia|Other honours
-Wpływy, oszczędności i twój pierwszy klub|Income, savings and your first club
-Udane zagrania w meczach napełniają pasek, a gol liczy się podwójnie. Pełny pasek to następny poziom i 1 punkt więcej w takich akcjach. Poziomów jest 5.|Good play in matches fills the bar, and a goal counts twice. A full bar means the next level and 1 more point in that kind of action. There are 5 levels.
+Wpływy, wydatki i twój pierwszy klub|Income, spending and your first club
+Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Every level adds +1 skill pt for good in that kind of action, on a scale of 100. The bar grows from good play in matches, and a goal counts twice. There are 5 levels, so +5 is the most you can get.
 Najwyższy poziom|Highest level
 Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|You have two chances before every match. Use both, one or neither.
 Bez gry, od razu|No game, at once
@@ -5897,4 +5853,19 @@ Zagraj|Play
 Idę|Let’s go
 następne po meczu|next one after the match
 Zaufanie|Trust
+do celności krótkich podań|to short pass accuracy
+do celności długich podań|to long pass accuracy
+do strzałów z pola karnego|to shots from inside the box
+do strzałów spoza pola karnego|to shots from outside the box
+do gry głową|to heading
+do celności dośrodkowań|to crossing accuracy
+do strzałów i wrzutek ze stojącej piłki|to set-piece shots and crosses
+do dryblingu|to dribbling
+Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.|Several styles have at least 70 pts. Choose the one that works in the next match.
+Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.|The style with the most points works. Once at least two have 70 pts, you choose.
+Medale za osobowość|Personality medals
+Medal dostajesz za 1, 5 i 20 meczów z premią danego stylu.|You get a medal for 1, 5 and 20 matches with the bonus of a style.
+Nowy poziom gwiazdy|New star level
+Argument w negocjacjach|Argument in contract talks
+Napój|Drink
 `

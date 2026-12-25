@@ -63,3 +63,5 @@ export function stake38(c,f=c.world&&upcoming(c)){
  }
  if(t.round>=9&&place<2&&rival<2)return pack('szczyt')
 }
+// v65: what the career tells the match page. Only plain values: it travels as text.
+export const scene65=({stake,love=50,national=false,neutral=false,final=false})=>({kind:stake?.kind||(final?'final':''),love,national,neutral})
