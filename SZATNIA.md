@@ -188,6 +188,12 @@ medalom (`round55`), a `medals55.mjs` dopisuje medale z Załącznika B.
 `script49.mjs`, bo numer wydarzenia jest zapisany w karierze. Opis zmian:
 `AUDYT-v55.md`.
 
+## Wersja 56
+
+Grafiki do App Store robią skrypty z `appstore/galeria`. Skróty i herby
+drużyn biorą język z `crest44` i `code44` w `lang44.mjs`, dlatego słownik stoi
+w paczce przed `poster361.mjs`. Opis zmian: `AUDYT-v56.md`.
+
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).

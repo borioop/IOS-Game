@@ -23,6 +23,7 @@ export const rules44=[
  [/Do odznaki „(.+?)” brakuje (\d+) medal[iu]\./,(_,x,n)=>n+(n==='1'?' more medal':' more medals')+' to the badge „'+x+'”.'],
  [/Noga (prawa|lewa)/g,(_,s)=>(s==='prawa'?'Right':'Left')+' foot'],
  [/Ocena ogólna ([\d,]+) na 100/,'Overall rating $1 out of 100'],
+ [/(\d+) mies\./g,(_,n)=>n+(n==='1'?' month':' months')],
  [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
  [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
 ]

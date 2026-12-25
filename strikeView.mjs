@@ -418,9 +418,12 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.shadowColor='#002719'
   const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':
     aim.kind==='pass'?'Dotknij piłki · podanie':'Dotknij piłki'
+  // White letters disappear on snow: there the words over the grass are dark.
+  const onSnow=aim.kind==='header'&&surface?.sky==='snow'
+  if(onSnow){c.fillStyle='#081830';c.shadowBlur=0}
   c.fillText(title.toUpperCase(),w/2,h*(aim.kind==='header'?.635:.19))
   c.font='600 '+Math.min(14,w*.036)+'px system-ui'
-  c.fillStyle='#d9ffe9'
+  c.fillStyle=onSnow?'#081830':'#d9ffe9'
   if(!contact?.path?.stationary)c.fillText('Stukaj, aż trafisz w piłkę',w/2,h*(aim.kind==='header'?.672:.225))
   const width=Math.min(w*.64,320)
   c.fillStyle='#ffffff33'
@@ -456,11 +459,12 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
     tag33(c,'GÓRĄ',x,y+r+size*1.15,lime33,'#071a33',high?size*1.25:size)
   }
   // A ball in the air at hip height can be struck first time.
-  if(aim.kind!=='header'&&aim.kind!=='pass'&&(ball.air??0)>.55&&!contact?.path?.stationary){
+  if(aim.kind!=='header'&&aim.kind!=='pass'&&title!=='Uderz z woleja'&&(ball.air??0)>.55&&!contact?.path?.stationary){
     c.font=Math.round(Math.min(21,w*.055))+'px B, system-ui'
     c.fillStyle='#ffe07a'
     c.shadowBlur=6
-    c.fillText('WOLEJ',x,y-r*1.25)
+    // Over the ball, or under it when the ball is close to the words at the top.
+    c.fillText('WOLEJ',x,y-r*1.25<h*.27?y+r*1.42:y-r*1.25)
   }
   c.restore()
 }

@@ -45,7 +45,7 @@ import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
-import {coins44,set44,keep44,watch44} from './lang44.mjs'
+import {coins44,set44,keep44,watch44,crest44,code44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
@@ -160,7 +160,7 @@ const colors=['#1887fc','#b241ef','#18c18e','#fe4938','#309457','#ed9c1b']
 function crest(i,name=clubs[i],id=null){
   if(id!=null){
     const [,base,alt]=teamData[id]
-    return '<div><svg viewBox="0 0 64 72"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+esc(team(id).split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase())+'</text></svg>'+name+'</div>'
+    return '<div><svg viewBox="0 0 64 72"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+esc(crest44(team(id)))+'</text></svg>'+name+'</div>'
   }
   const color=colors[i]
   const symbol=['M12 30Q17 26 23 30T35 30M23 27V11M20 14L14 24H20M26 16L32 24H26','M10 15L23 22L36 15L23 32Z','M11 22Q17 17 23 22T35 22M11 28Q17 23 23 28T35 28','M28 10L15 24H22L18 34L32 19H25Z','M23 11L13 28H33ZM23 28V34','M11 27H35M16 23A7 7 0 0 1 30 23M23 10V13'][i]
@@ -1007,7 +1007,7 @@ function outcome(){
   const side=j=>{
     const name=names[j]||'—',id=r.sides?.[j]??teamData.findIndex(a=>a[0]===name)
     const [,base,alt]=teamData[id]||['','#286be5','#fff']
-    const code=esc(name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase())
+    const code=esc(crest44(name))
     return '<div class="side'+(j||r.away50==null?'':' own50')+'"><svg viewBox="0 0 64 72"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+code+'</text></svg>'+esc(name)+(r.away50==null||r.ground50==='neutral'?'':'<small>'+(!!j===!!r.away50?'Gospodarze':'Goście')+'</small>')+'</div>'
   }
   const [host,guest]=turn50([0,1],r.away50)
@@ -1595,7 +1595,7 @@ function speak44(){
   keep44(c?.name)
   page44.all?.()
 }
-window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!read('ot.contrast'))}
+window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!read('ot.contrast'));return {crest:crest44,code:code44}}
 speak44()
 page44=watch44(window)
 ease44()

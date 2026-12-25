@@ -98,7 +98,8 @@ $('#reset').onclick=()=>{if(!feed)start(structuredClone(checkpoint))}
 const params=new URLSearchParams(location.search)
 const career=window.otCareer
 // The career page speaks the language of the player and lends it to the match.
-if(career)try{window.parent.ot44?.(window)}catch{}
+let letters=null
+if(career)try{letters=window.parent.ot44?.(window)}catch{}
 seat50.away=career?.atHome===false
 // The photo is loaded and decoded before the first goal, never during the slide.
 if(career?.joy39){
@@ -260,6 +261,8 @@ const sky31=minute=>climate(career.seed,minute,career.place||null)
 // The scoreboard is built once and then only its numbers change, so it never
 // moves while the commentary grows underneath.
 const clubs31=career?.clubs28||[{name:career?.teams?.[0]||'Moja drużyna',colors:['#dbff41','#0b1c3a']},{name:career?.teams?.[1]||'Rywale',colors:['#ff6238','#0b1c3a']}]
+// A national team is SPA in English and HIS in Polish.
+const codes31=(career?.teams||['MY','RYW']).map((t,i)=>letters&&clubs31[i]&&t===clubs31[i].name.slice(0,3).toUpperCase()?letters.code(clubs31[i].name):t)
 const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
@@ -270,7 +273,8 @@ function buildBoard31(){
     const mark=document.createElement('i')
     mark.style.background='linear-gradient(90deg,'+colors[0]+' 30%,'+colors[1]+' 30% 70%,'+colors[0]+' 70%)'
     const monogram=document.createElement('em')
-    monogram.textContent=name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+    monogram.translate=false
+    monogram.textContent=letters?letters.crest(name):name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
     mark.append(monogram)
     const label=document.createElement('span')
     label.textContent=name
@@ -844,7 +848,7 @@ canvas.onpointerup=e=>{
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
-  const [home,away]=turn50(career?.teams||['MY','RYW'])
+  const [home,away]=turn50(codes31)
   const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }

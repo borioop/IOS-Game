@@ -6,10 +6,11 @@ import {teamData,team,standings,info,overall} from './world.mjs'
 import {value35,potential35} from './growth35.mjs'
 import {skills} from './career.mjs'
 import {turn50,ground50,where50} from './side50.mjs'
+import {crest44} from './lang44.mjs'
 import {keeperWord41,defenceWord41,attackWord53} from './rival41.mjs'
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-export const initials361=name=>name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+export const initials361=name=>crest44(name)
 export function shield361(id,cls=''){
   const [,base,alt]=teamData[id]
   return '<svg class="shield361 '+cls+'" viewBox="0 0 64 72" aria-hidden="true"><path fill="'+base+'" stroke="#fff" stroke-width="2" d="M3 9L32 2L61 9V37Q61 56 32 70Q3 56 3 37Z"/><path fill="'+alt+'" d="M20 8L32 5L44 8V58L32 66L20 58Z"/><path fill="#07142b" d="M2 23H62V46H2Z"/><text x="32" y="40" fill="white" text-anchor="middle" font-size="16">'+esc(initials361(team(id)))+'</text></svg>'

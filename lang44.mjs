@@ -63,6 +63,9 @@ export function say44(text){
  if(state.lang==='pl'&&state.coin==='PLN'||!t.trim())return t
  let r=cache.get(t)
  if(r!=null)return r
+ // The codes of a scoreboard are names: LAT is Latina, not „lat”.
+ const board=/^(.{2,3}　\d+ – \d+　.{2,3}　)(.*)$/u.exec(t)
+ if(board)return board[1]+say44(board[2])
  r=t
  if(state.lang==='en'){
   for(const [from,to] of rules44)r=r.replace(from,to)
@@ -94,12 +97,15 @@ export function set44(lang,coin,miss){
  if(lang==='en'&&!index)build()
 }
 export const now44=()=>({...state})
+// The letters of a crest and of a scoreboard follow the language: Hiszpania H, Spain S.
+export const crest44=name=>say44(name).split(' ').filter(s=>s!=='and'&&s!=='i').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+export const code44=name=>say44(name).slice(0,3).toUpperCase()
 const attributes=['aria-label','placeholder','title']
 // A page keeps the original of every text it shows, so nothing is translated twice.
 export function watch44(win){
  const doc=win.document,shown=new WeakMap()
  const text=n=>{
-  if(n.parentNode?.closest?.('select,script,style'))return
+  if(n.parentNode?.closest?.('select,script,style,text,[translate=no]'))return
   const old=shown.get(n),from=old&&old[1]===n.data?old[0]:n.data,to=say44(from)
   if(to!==n.data)n.data=to
   shown.set(n,[from,to])

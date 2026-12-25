@@ -66,7 +66,11 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikac
 
 **Co nowego:** Pierwsza wersja. / First release.
 
-**Zrzuty ekranu:** `appstore/pl` i `appstore/en`, po sześć, 1320 × 2868 (iPhone 6,9″). Kolejność: kariera, boisko, relacje, życie prywatne, decyzje, medale. Nowe robi `node appstore/shots.cjs`. Kariera na zrzutach pochodzi z symulacji, a ekrany są prawdziwe.
+**Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 42 do wyboru, 1320 × 2868 (iPhone 6,9″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
+
+Propozycja dziesiątki: `02-dotyk`, `22-najlepszy`, `01-legenda`, `05-okienko`, `06-pogoda`, `21-puchar`, `33-wybory`, `31-rodzina`, `19-derby`, `24-gablota`.
+
+Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node appstore/galeria/screens.cjs <folder>/s`, potem `node appstore/galeria/posters.cjs <folder>`. Kariera na ujęciach pochodzi z symulacji według prawdziwych zasad, a stan meczu i nagrody są ustawione do zdjęcia.
 
 ## 2. Prywatność
 

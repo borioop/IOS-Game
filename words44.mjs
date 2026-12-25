@@ -652,7 +652,6 @@ Za słaby argument. Trener chce lepszych wyników.|The argument is too weak. The
 Klub zerwał rozmowy. Trener −5. Wróć po 4 meczach.|The club has broken off the talks. Coach −5. Come back after 4 matches.
 Odprawa selekcjonera|National coach's briefing
 Odprawa|Briefing
-Trener +2, drużyna|Coach +2, team
 drużyna +3 za trzecie z rzędu|team +3 for the third in a row
 Gole z daleka|Goals from distance
 Gole z 20 m lub dalej|Goals from 20 m or more
@@ -1166,7 +1165,7 @@ Nagraj dla nich wiadomość|Record a message for them
 Bliscy oprawili koszulkę. Pierwszy trener zaprasza cię na jubileusz szkółki.|Your family framed the shirt. Your first coach invites you to the football school's anniversary.
 Wypożycz koszulkę na wystawę|Lend the shirt to the exhibition
 Przywieź zdjęcia z debiutu|Bring photos from your debut
-Finał|Finale
+Finał|Final
 Część|Part
 rywal minięty|opponent beaten
 rywali miniętych|opponents beaten
@@ -3961,9 +3960,6 @@ obrońca|a defender
 Kolejna zmiana dopiero w następnym sezonie.|The next change is possible next season.
 Zmieniam pozycję|Change position
 Drużyna Przyjaciół|Friends United
-goli w klubie|goals for the club
-asyst w klubie|assists for the club
-czystych kont w klubie|clean sheets for the club
 Bez przewagi|No advantage
 Sezony|Seasons
 Ostatni raz|One last time
@@ -4132,6 +4128,11 @@ Pierwsze pytanie na żywo|The first live question
 Rozmowa na żywo z kibicami. Pierwsze pytanie: „Kiedy wreszcie zaczniesz grać?”|A live chat with the fans. The first question: “When are you finally going to start playing?”
 Odpowiedz szczerze|Answer honestly
 Zażartuj|Make a joke
+podpis|signing fee
+Zażartuj z tego w wywiadzie|Joke about it in an interview
+goli w klubie|goals for the club
+asyst w klubie|assists for the club
+czystych kont w klubie|clean sheets for the club
 Autor pytania prosi o koszulkę|The man who asked wants your shirt
 Żart brzmiał lepiej w głowie|The joke sounded better in your head
 Pokaż swój plan treningów|Show them your training plan
