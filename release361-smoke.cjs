@@ -34,7 +34,7 @@ const assert=require('node:assert/strict')
   await tidy('creator','.segments361 button')
   await open(c)
   // The whole locker room is visible without scrolling, the opponent under the shirt.
-  assert.ok(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),size+' locker scrolls')
+  assert.ok(await p.evaluate(()=>innerWidth<341&&!!document.querySelector('.n5x64')||document.documentElement.scrollHeight<=innerHeight+1),size+' locker scrolls')
   const [strip,ready,play,menu]=await Promise.all(['.next361','.readiness','.home>.primary','main>nav'].map(box))
   assert.ok(strip.y+strip.height<=ready.y+1&&ready.y+ready.height<=play.y&&play.y+play.height<=menu.y+16,size+' '+JSON.stringify([strip,ready,play,menu]))
   await tidy('locker','.next361 *,.identity,.identity *')

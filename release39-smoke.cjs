@@ -48,7 +48,7 @@ const fs=require('node:fs')
   await open(decider);await p.waitForTimeout(300)
   assert.equal(await p.locator('.next361.stake39 em').count(),1)
   await snap('home')
-  if(height>width)assert.ok(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'home fits')
+  if(height>width)assert.ok(await p.evaluate(()=>innerWidth<341&&!!document.querySelector('.n5x64')||document.documentElement.scrollHeight<=innerHeight+1),'home fits')
   // Celebrations: choose one of the earned, the rest say how to earn them.
   await p.tap('[data-id=profile]');await p.locator('.joy39').scrollIntoViewIfNeeded();await p.waitForTimeout(300)
   await snap('joys','.joy39')

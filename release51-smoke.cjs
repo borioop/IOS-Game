@@ -17,7 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   // The way to the match is never behind the bar of the bottom.
   assert.ok(await p.evaluate(()=>document.querySelector('.home>.primary').getBoundingClientRect().bottom<=document.querySelector('main>nav').getBoundingClientRect().top),name+' button')
   assert.equal(await strip.count(),3);assert.equal(await p.locator('.todo51 .open51:is([data-id$=train],[data-id$=ties],[data-id$=life])').count(),3)
-  assert.ok(await p.evaluate(()=>!!document.querySelector('.n4x64,.n5x64')||document.documentElement.scrollHeight<=innerHeight+1),name+' fits')
+  assert.ok(await p.evaluate(()=>!!document.querySelector('.n5x64')||document.documentElement.scrollHeight<=innerHeight+1),name+' fits')
   assert.deepEqual(await strip.evaluateAll(l=>l.filter(e=>e.getBoundingClientRect().height<44||[...e.querySelectorAll('strong,small')].some(t=>{const a=t.getBoundingClientRect(),b=e.getBoundingClientRect();return a.left<b.left||a.right>b.right})).map(e=>e.innerText)),[],name)
   if(lang==='en')assert.doesNotMatch(await p.locator('.todo51').innerText(),/[ąćęłńóśźż]/i)
   const seen=s=>p.waitForFunction(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight*.7},s)
@@ -38,7 +38,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   // A new star and a coach who trusts: the contract is the fourth entry.
   const d=await saved();d.energy=100;d.world.signedSR=0;d.ties[0]=70;delete d.badgeNotice;for(const k of ['trainingKey','mealAt','rondo50'])delete d[k];if(d.kin37)delete d.kin37.turn
   await p.evaluate(s=>localStorage['ot.szatnia.1.1']=JSON.stringify(s),d);await p.reload();await p.waitForSelector('[data-id=todo51xcontract]');await p.waitForTimeout(250);await shot('graj-umowa')
-  assert.equal(await strip.count(),4);assert.ok(await p.evaluate(()=>(!!document.querySelector('.n4x64,.n5x64')||document.documentElement.scrollHeight<=innerHeight+1)&&document.documentElement.scrollWidth<=innerWidth),name+' four fit')
+  assert.equal(await strip.count(),4);assert.ok(await p.evaluate(()=>(!!document.querySelector('.n5x64')||document.documentElement.scrollHeight<=innerHeight+1)&&document.documentElement.scrollWidth<=innerWidth),name+' four fit')
   assert.deepEqual(await strip.evaluateAll(l=>l.filter(e=>e.getBoundingClientRect().height<44||[...e.querySelectorAll('strong,small')].some(t=>{const a=t.getBoundingClientRect(),b=e.getBoundingClientRect();return a.left<b.left||a.right>b.right})).map(e=>e.innerText)),[],name+' four')
   if(lang==='en')assert.doesNotMatch(await p.locator('.todo51').innerText(),/[ąćęłńóśźż]/i)
   await p.tap('[data-id=todo51xcontract]');await seen('[data-id=talkOpen]');await shot('cel-contract');await p.tap('[data-id=talkOpen]');await p.waitForSelector('[data-id=talkAccept]')
