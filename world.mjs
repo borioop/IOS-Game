@@ -496,7 +496,12 @@ function resolve(c,r){
       }
     }
     let star=best.sort((a,b)=>b.rating-a.rating)[0]
-    if(user&&r.manOfMatch)star={id:0,line:t.stats[me+'.0']}
+    // v53: the best of all twenty-two. A draw at the top goes to the player.
+    if(user&&r.fair53){
+      const own=best.find(b=>b.club===me),mark=Math.round(r.rating*10)
+      if(own&&mark>=star.rating)star={id:0,line:t.stats[me+'.0'],rating:mark,club:me}
+      r.manOfMatch=star.id===0
+    }else if(user&&r.manOfMatch)star={id:0,line:t.stats[me+'.0']}
     if(user){
       const club=star.id?star.club:me
       const slot=w.rosters[club].indexOf(star.id)

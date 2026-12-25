@@ -1,6 +1,8 @@
 import {create} from './game.mjs'
 import {setupStage} from './chain.mjs'
-import {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47} from './scenarios.mjs'
+import {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47,line53,tilt53} from './scenarios.mjs'
+import {buildOwn53,choose53} from './own53.mjs'
+import {dice53} from './real53.mjs'
 import {HOME31,FORMATIONS31} from './squad.mjs'
 import {holdLine31} from './frame31.mjs'
 import {clock31,at31,tick31,end31,next31} from './clock31.mjs'
@@ -53,7 +55,7 @@ export function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
   const tick=live?live.tick:neutral(seed,index,limit,entry,clock),{minute,added}=at31(tick,clock)
   // v47: the position decides what a match is made of.
   const role=rights?.role47
-  let pick=plan(seed,role)[index%12]
+  let pick=plan(seed,role,tilt53(rights))[index%12]
   const random=generator(seed^Math.imul(index+1,0x51633e2d))
   if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type,role)
   const right=TYPES[pick.type]==='freeCross'?'free':TYPES[pick.type]
@@ -61,7 +63,12 @@ export function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
     const alternate=seedFor({Skrzydłowy:'cross',Pomocnik:'chainMid',Obrońca:'chainDeep'}[role]||'shot',(seed+index+1)>>>0)
     pick=plan(alternate)[0]
   }
-  const s=build(pick.setup,Math.floor(random()*4294967296),shape31(seed))
+  const kind=TYPES[pick.type],sceneSeed=Math.floor(random()*4294967296),real=rights?.units53
+  // v53: a defender and a midfielder also work in front of their own goal.
+  const own=real&&choose53(kind,role,dice53(sceneSeed,index,53))
+  const s=own?Object.assign(buildOwn53(own,sceneSeed,shape31(seed)),{type:pick.type,setup:pick.setup,options:{}}):build(pick.setup,sceneSeed,shape31(seed))
+  s.kind53=own||kind
+  if(real)line53(s,real.defence,rights.edge||0,dice53(sceneSeed,54))
   Object.assign(s,{matchSeed:seed,rights,index,limit,entry,minute,added,tick,clock,final:index===limit-1})
   if(index===0){
     const from=entry?tick31(entry,0,clock):0
@@ -111,7 +118,7 @@ function finale33(s,random){
   const type=TYPES.indexOf(name),want=(p.x>0)
   for(let k=0;k<40;k++){
     const id=setupOf(type,Math.floor(random()*KINDS[type].count)),{options}=decode(id)
-    if(options.side!=null?!!options.side===want:Math.abs(options.x-p.x*.4)<6)return build(id,Math.floor(random()*4294967296),s.shape)
+    if(options.side!=null?!!options.side===want:Math.abs(options.x-p.x*.4)<6)return Object.assign(build(id,Math.floor(random()*4294967296),s.shape),{kind53:name})
   }
   return null
 }
@@ -149,6 +156,7 @@ export function nextInChain(s){
     fairPress(n)
     n.chain={stage}
     n.message='Pod polem karnym · strzelaj lub podaj'
+    n.kind53='shot'
   }
   carry(s,n,s.minute)
   n.feed=resultLines(s,n.score,random).concat(chainLines(s,n))
@@ -249,6 +257,7 @@ export function rest47(s,done){
 export function spot47(s,{lines,score},plan){
   const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
   const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
+  n.kind53='penalty'
   carry(s,n,120)
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',

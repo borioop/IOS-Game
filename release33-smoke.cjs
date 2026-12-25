@@ -67,7 +67,7 @@ const fs=require('node:fs')
 
  // 2. The Golden Ball of a season without a major trophy is gone, the other stays.
  await p.tap('nav [data-id=profile]')
- const cups=(await p.locator('.cups28').innerText()).match(/kryształowa piłka/gi)
+ const cups=(await p.locator('.shelf52 figure:not(.dark52)').allInnerTexts()).join(' ').match(/kryształowa piłka/gi)
  assert.equal(cups?.length,1)
  assert.ok(await p.getByText('Kto zdobywa Kryształową Piłkę?').count())
 

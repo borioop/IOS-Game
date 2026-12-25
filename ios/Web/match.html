@@ -889,6 +889,316 @@ function profile(state, kind) {
 
 return {defaults,profile}
 })();
+modules.real53=(()=>{
+// v53: football realism of a career match. Every number of both teams and of the
+// player is turned here into metres, seconds and chances. Pure functions: a match
+// outside a career has no `real53` and plays exactly as before.
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const mix=(a,b,t)=>a+(b-a)*clamp(t)
+// 0 is the bottom of the lowest league, 1 the final of the greatest cup.
+const at53=level=>clamp(((level??50)-10)/85)
+function dice53(...parts){
+  let x=0x811c9dc5
+  for(const p of parts)x=Math.imul(x^((p*8191)|0)^(p>>>0),0x01000193)
+  x^=x>>>15;x=Math.imul(x,0x2c1b3c6d);x^=x>>>12
+  return (x>>>0)/4294967296
+}
+// ---- the rivals ----
+// How fast a defender closes down and how long he needs to see what happens.
+const legs53=level=>({speed:mix(5.7,8.3,at53(level)),pull:mix(11,19,at53(level)),wait:mix(.34,.03,at53(level)),
+  reach:mix(3.6,6.2,at53(level)),block:mix(.35,.52,at53(level)),cut:mix(.58,.8,at53(level))})
+// How long a player may look before the nearest rival is on the ball.
+const window53=(level,pace=.68)=>mix(2.35,1.3,at53(level))*mix(.86,1.14,(pace-.4)/.6)
+// After this many seconds of standing still they come without waiting for him.
+const look53=(level,pace=.68)=>mix(6.5,3.4,at53(level))*mix(.86,1.14,(pace-.4)/.6)
+// How often the first touch comes under pressure. `edge` is my team against theirs.
+const crowded53=(level,edge=0)=>clamp(mix(.18,.72,at53(level))-.16*edge,.08,.9)
+// Defenders stand closer to the ball when they are good and we are not.
+const tight53=(level,edge=0)=>clamp(mix(1.2,.86,at53(level))+.08*edge,.8,1.28)
+const wall53=(level,distance,roll)=>Math.round(clamp((distance<20?4.2:distance<26?3.4:2.4)+mix(-1,1,at53(level))+(roll-.5)*.9,2,5))
+// ---- the rival keeper ----
+const gloves53=level=>{
+  const t=at53(level)
+  return {
+    spring:4.6*clamp((t-.16)/.84)**1.15, // metres a second he flies sideways in a dive
+    stretch:mix(.7,1,t*1.7),     // and how far he gets down to the corner
+    early:mix(-.05,.075,t),      // how much sooner he commits
+    off:mix(1.05,.06,t),         // how far from the right place he stands, metres
+    rush:mix(.35,3.1,t),         // how fast he comes out alone against a runner
+    wake:mix(1.5,.25,t),         // and how long he hesitates
+    back:mix(1.1,4.6,t),         // how fast he runs back when caught far out
+    claimX:mix(2.6,8.4,t),claimY:mix(2.4,8.6,t),claims:mix(.18,.94,t),holds:mix(.3,.92,t),
+    spill:mix(.3,.04,t),         // a ball he should hold falls to the ground
+    beaten:.34*clamp((52-(level??50))/42), // a firm shot goes through his hands
+    reads:.3*clamp(((level??50)-60)/35)    // at a penalty he reads the run-up
+  }
+}
+// Where a keeper stands: on the line that halves the goal, a little off it when
+// he is weak. A good one also takes a step or two towards a shot from a distance.
+function stand53(g,b,level,seed){
+  const k=gloves53(level),t=at53(level),d=Math.hypot(b.x,b.y)
+  const half=(Math.atan2(3.66-b.x,b.y)+Math.atan2(-3.66-b.x,b.y))/2
+  const y=clamp(mix(.6,3.7,t)*clamp((d-4)/7,.3,1),.45,Math.max(.5,Math.min(3.7,d*.36)))
+  const x=b.x+Math.tan(half)*Math.max(.1,b.y-y)
+  g.x=clamp(x,-3,3)+(dice53(seed,71)-.5)*2*k.off
+  g.y=y
+}
+// ---- the ball at the feet of a partner ----
+// A hard pass bounces off a poor foot, more often on wet grass.
+function fumble53(real,speed,wet,seed,number){
+  const p=clamp((speed-8)/17)*mix(.42,.07,real.touch)*(wet?1.75:1)
+  return dice53(seed,number,17)<p
+}
+// ---- what the player carries onto the pitch ----
+// Full strength above 60 per cent of energy, then a straight fall.
+const tired53=used=>.9*clamp((used-.4)/.6)
+// Nerves: 0 in an ordinary minute, 1 in the last kick of a final.
+function stakes53({final=false,stake=false,minute=0,score=[0,0],restart=null,pens=false}={}){
+  const close=Math.abs(score[0]-score[1])<=1&&minute>=80
+  return clamp((final?.55:stake?.32:0)+(close?.25:0)+(restart==='penalty'?.3:0)+(pens?.35:0))
+}
+const calm53=({morale=55,form=0,technique=.6,focus=false})=>clamp(.12+morale*.0058+form*.012+technique*.22+(focus?.3:0))
+// How far the arrow trembles, in radians. A dead ball asks for free-kick skill.
+function shake53({stakes=0,calm=.6,dead=null,skilled=0}){
+  const nerves=.052*stakes*(1-calm),hand=dead==null?0:.021*(1-clamp(dead))
+  return Math.max(0,(nerves+hand)*(1-.07*skilled))
+}
+const tremble53=(size,time,seed=0)=>size*(.62*Math.sin(time*5.1+seed%7)+.38*Math.sin(time*8.7+seed%11))
+// Spin a foot can give, and how forgiving the ball is.
+const spin53=(technique,shot=true)=>shot?.12+.88*technique:.3+.7*technique
+const sweet53=(technique,skilled=0)=>mix(.88,1.1,(technique-.4)/.58)*(1+.014*skilled)
+const slow53=(technique,skilled=0)=>mix(.84,1.2,(technique-.4)/.58)*(1+.012*skilled)
+// ---- after the last whistle ----
+// The first good actions lift the mark quickly, the tenth hardly at all.
+const rating53=points=>Math.round(10*clamp(points>=0?6+4.15*(1-Math.exp(-points/11.5)):6+points*.28,1,10))/10
+// A chance everybody in the ground expected to go in.
+const clear53=s=>['breakaway','rebound'].includes(s.kind53)||s.initialRestart==='penalty'
+// ---- both teams and the player, put on one highlight ----
+function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}={}){
+  Object.assign(s.attrs,career.attrs)
+  const own=career.styles47,a=s.attrs
+  if(own){
+    const far=Math.hypot(s.ball.x,s.ball.y)>17
+    a.finishing+=s.restart?own.set:far?own.range:own.finish
+    a.heading+=own.head
+    a.dribbling+=own.dribble
+    a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
+  }
+  pace53(s,career,workRate)
+  const units=practicing?null:career.units41,level=units?.defence
+  s.challenge=practicing?0:career.challenge||0
+  const defense=(career.opponent?.defense??50)/100
+  if(!units)s.pressing||=!practicing&&!s.restart&&s.phase==='aim'&&(defense>.72||s.challenge>.55)
+  s.supportRun=practicing?0:career.team?.support||0
+  s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
+  if(s.restart==='free')a.technique=career.free+(own?.set||0)
+  s.skill=career.skill
+  s.fatigue=units?tired53(fatigue):fatigue
+  s.keeper.skill=career.keeper
+  if(!units)return s
+  s.rival41=career.sharp41
+  s.keeper.level41=units.keeper
+  const kind=s.kind53,open=s.phase==='aim'&&!s.restart
+  s.real53={defence:level,keeper:units.keeper,midfield:units.midfield??level,attack:units.attack??level,own:career.own53?.keeper??50,
+    pace:a.speed,styles:own,touch:at53(career.own53?.quality??career.team?.attack??50),wet:false}
+  if(open&&!s.passOnly&&s.ball.z<.4&&!s.guard53){
+    // Pressing: how many, how soon, and the pace of the player buys time.
+    const seed=s.seed??1
+    if(!['breakaway','rebound','overload','lob','cross','cutback','angle'].includes(kind))
+      s.pressing=dice53(seed,53)<crowded53(level,career.rights?.edge)
+    if(['shot','pass','cutback','overload'].includes(kind)&&!s.tight53)stand53(s.keeper,s.ball,units.keeper,seed)
+  }
+  if(s.pressing&&!s.restart&&s.phase==='aim')speed53(s)
+  if(['breakaway','rebound'].includes(kind))s.rush53=true
+  if(kind==='lob')s.back53=true
+  if(s.guard53?.shot)s.guard53.shot.speed=mix(18.5,25,at53(units.attack??level))
+  // Better midfielders and strikers play the pass harder.
+  if(s.guard53&&s.kind==='incoming'&&!s.guard53.shot){
+    const k=mix(.92,1.3,at53(units.midfield??level)),a=s.defenders[0],b=s.ball
+    b.vx*=k;b.vy*=k
+    // And a good striker is already moving to the near side of his marker.
+    if(kind==='mark'){const n=mix(0,2.1,at53(units.attack??level))/Math.hypot(b.x-a.x,b.y-a.y);a.x+=(b.x-a.x)*n;a.y+=(b.y-a.y)*n}
+  }
+  return s
+}
+function pace53(s,career,workRate){
+  const boost=workRate==='high'?1.14:workRate==='low'?.88:1
+  s.attrs.speed=Math.min(1,career.attrs.speed*boost)
+  s.attrs.acceleration=Math.min(1,career.attrs.acceleration*boost)
+}
+// The nearest rival reaches the ball after `window53` seconds, the second later.
+function speed53(s){
+  const real=s.real53,level=s.passOnly?Math.round((real.midfield*2+real.defence)/3):real.defence
+  const time=window53(level,real.pace),d=s.defenders.filter(p=>!p.wall).map(p=>Math.hypot(p.x-s.ball.x,p.y-s.ball.y)).sort((a,b)=>a-b)
+  s.pressSpeed=[clamp((d[0]-.69)/time,.35,mix(3.6,6.4,at53(level))),clamp((d[1]-.69)/(time*1.4),.25,mix(2.4,4.8,at53(level)))]
+}
+// ---- the keeper moves before the shot ----
+// Alone against a runner he comes out; caught far from goal he runs back.
+function sweep53(s,dt){
+  const g=s.keeper,b=s.ball,k=gloves53(s.real53.keeper)
+  s.alert53=(s.alert53||0)+dt
+  if(s.alert53<k.wake*(s.rebound?.7:1))return
+  if(s.rush53){
+    const d=Math.hypot(b.x-g.x,b.y-g.y)
+    if(d<mix(6.4,5.2,at53(s.real53.keeper))||g.y>9)return
+    const half=(Math.atan2(3.66-b.x,b.y)+Math.atan2(-3.66-b.x,b.y))/2,y=g.y+k.rush*dt
+    const x=clamp(b.x+Math.tan(half)*Math.max(.1,b.y-y),-4,4)
+    // Off the ground and across the goal first: he shuffles faster than he comes out.
+    const side=s.rebound?1.5+k.rush*1.2:k.rush
+    g.x+=clamp(x-g.x,-side*dt,side*dt)
+    g.y=y
+  }else if(s.back53&&g.y>1.6){
+    const d=Math.hypot(g.x-b.x*.06,g.y-1.4)
+    g.x+=(b.x*.06-g.x)/d*k.back*dt
+    g.y+=(1.4-g.y)/d*k.back*dt
+  }
+}
+// ---- crosses ----
+// Decided once, at the kick: does he come for it, and can he be there in time?
+function claim53(s,spot,time){
+  const real=s.real53,k=gloves53(real.keeper),g=s.keeper
+  if(Math.abs(spot.x)>k.claimX||spot.y>k.claimY||spot.y<.2)return null
+  if(dice53(s.seed??1,s.events.length,29)>k.claims)return null
+  const speed=mix(3.8,6.6,at53(real.keeper)),need=Math.hypot(spot.x-g.x,spot.y-g.y)/speed+mix(.42,.16,at53(real.keeper))
+  if(need>time+.12)return null
+  return {x:spot.x,y:spot.y,speed,hold:dice53(s.seed??1,31)<k.holds}
+}
+// ---- a rival alone in front of our keeper ----
+function against53(real,distance=0){
+  return clamp(.36+.34*at53(real.attack)-.36*at53(real.own)+.05*distance,.08,.82)
+}
+
+return {at53,dice53,legs53,window53,look53,crowded53,tight53,wall53,gloves53,stand53,fumble53,tired53,stakes53,calm53,shake53,tremble53,spin53,sweet53,slow53,rating53,clear53,outfit53,pace53,speed53,sweep53,claim53,against53}
+})();
+modules.guard53=(()=>{
+// v53: what a defender does in front of his own goal. The rules of five moments:
+// heading a cross away, clearing a loose ball, blocking a shot, marking a striker
+// and cutting out a pass. The goal behind them stands at y=105.
+const {stepBall} = modules.physics;
+const {against53,dice53,at53} = modules.real53;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const HOME53=105
+// How far the ball is from our goal.
+const home53=b=>Math.hypot(b.x,HOME53-b.y)
+const SAFE=24
+// Turns the end of a moment into what it meant for the team: `good` says whether
+// the danger is over. A ball that stays near the goal ends in a rival's shot.
+function judge53(s){
+  const g=s.guard53
+  if(!g||g.done)return s
+  g.done=true
+  const b=s.ball,msg=s.message,far=home53(b)
+  const ours=!!(s.receiver||s.chainNext),behind=b.y>HOME53-.2
+  if(g.blocked)return finish(s,true,'Zablokowany strzał!')
+  if(g.fate)return enemy(s,g.fate,{goal:'Gol dla rywali',save:'Nasz bramkarz broni!',wide:'Strzał rywala obok bramki'}[g.fate])
+  // A short header into a crowd in front of the goal helps nobody.
+  if(ours&&g.kind==='head'&&s.receiver&&home53(s.receiver)<17&&s.defenders.some(p=>Math.hypot(p.x-s.receiver.x,p.y-s.receiver.y)<5))return roll(s,'Rywal wygrywa drugą piłkę',.4)
+  if(ours)return finish(s,true,g.kind==='head'?'Główka do partnera!':g.kind==='clear'?'Czyste wyjście z obrony!':'Przechwyt i celne podanie!')
+  if(behind&&Math.abs(b.x)<3.66&&b.z<2.44&&!g.shot)return enemy(s,'goal','Piłka wpada do naszej bramki')
+  if(behind)return finish(s,g.won,'Wybite na rzut rożny')
+  if(Math.abs(b.x)>33.9)return finish(s,true,'Wybite na aut!')
+  if(far>SAFE)return finish(s,true,g.kind==='cut'||g.kind==='mark'?g.won?'Przechwyt!':'Rywale grają dalej':'Wybite daleko od bramki!',g.kind==='cut'||g.kind==='mark'?!g.won:false)
+  return roll(s,/odebrał/.test(msg)?'Rywal zabiera Ci piłkę pod bramką':g.won?'Strata pod własną bramką':'Rywal dochodzi do strzału',.4)
+}
+function finish(s,good,text,bad){
+  s.guard53.good=!!good&&!bad
+  s.message=text
+  return s
+}
+function roll(s,text,distance){
+  const chance=against53(s.real53||{attack:50,own:50},distance)*(s.guard53.shot?.9:.72)
+  const n=dice53(s.seed??1,s.minute||1,61)
+  return enemy(s,n<chance?'goal':n<chance+(1-chance)*.6?'save':'wide',text)
+}
+function enemy(s,outcome,text){
+  s.guard53.good=false
+  s.enemyOutcome=outcome
+  s.message=text
+  s.events.push({minute:s.minute,result:'guard',outcome})
+  return s
+}
+// ---- the block ----
+// The shooter needs a moment. How soon the player reads the direction depends on
+// his Vision, how fast he gets there on his Pace.
+const READ53=1.55
+// A better striker hides his shot longer.
+const tell53=s=>READ53-.3-.4*clamp(s.vision50??.6)+.2*at53(s.real53?.attack??50)
+const seen53=s=>s.guard53?.shot?clamp((s.elapsed-tell53(s))/.12):0
+function line53to(s){
+  const g=s.guard53,b=g.from,k=(s.hero.y-b.y)/(HOME53-b.y)
+  return b.x+(g.shot.x-b.x)*k
+}
+// A runner who picked the right way goes to the nearest place where he can be
+// first on the pass; the wrong way is only the wrong way.
+function cut53to(s,stats){
+  const {hero:h,ball:b,target:t}=s
+  let best=null
+  for(let k=.06;k<1.7;k+=.06){
+    const x=b.x+b.vx*k,y=b.y+b.vy*k,need=Math.max(0,Math.hypot(x-h.x,y-h.y)-.45)/stats.speed+.12
+    if(need<=k){best={x,y};break}
+  }
+  if(!best)return t
+  const ax=t.x-h.x,ay=t.y-h.y,bx=best.x-h.x,by=best.y-h.y,n=Math.hypot(ax,ay)*Math.hypot(bx,by)
+  if(Math.hypot(bx,by)<.5)return best
+  return n&&(ax*bx+ay*by)/n>.5-.35*stats.vision?best:t
+}
+function block53(s,dt,stats){
+  const {ball:b,hero:h,guard53:g}=s,{shot}=g,t=s.elapsed
+  const [shooter]=s.defenders
+  const move=(p,x,y,speed,pull)=>{
+    const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),want=Math.min(speed,d*6)
+    const ax=(d?dx/d*want:0)-p.vx,ay=(d?dy/d*want:0)-p.vy,a=Math.hypot(ax,ay),k=a>pull*dt?pull*dt/a:1
+    p.vx+=ax*k;p.vy+=ay*k;p.x+=p.vx*dt;p.y+=p.vy*dt
+  }
+  // Run up to the ball, then through it.
+  if(t<READ53)move(shooter,b.x-.1,b.y-(t<READ53-.45?1.7:.35),t<READ53-.45?2.2:5.4,16)
+  else move(shooter,shooter.x,shooter.y,.5,9)
+  const way=line53to(s)
+  if(s.target){
+    // The way he chose; on the right side he stops in the line of the shot.
+    const side=Math.sign(s.target.x-h.x)
+    g.side??=side
+    const right=g.side===Math.sign(way-h.x)||Math.abs(way-h.x)<.12
+    move(h,right?way:h.x+g.side*2,g.y0-.25,stats.speed*.92,stats.acceleration*1.25,dt)
+  }else move(h,h.x,g.y0,1,12)
+  h.x=clamp(h.x,-33,33)
+  if(s.homeKeeper&&!g.fate)move(s.homeKeeper,clamp(b.x*.16,-1.6,1.6),HOME53-1.7,2.4,8)
+  if(t<READ53)return
+  if(!g.gone){
+    g.gone=true
+    const dx=shot.x-b.x,dy=HOME53-b.y,d=Math.hypot(dx,dy)
+    Object.assign(b,{vx:dx/d*shot.speed,vy:dy/d*shot.speed,vz:shot.rise,z:.11,spin:0})
+    s.fx?.push({kind:'kick',x:b.x,y:b.y,z:b.z,contactKind:'shot',power:.9,lift:.1,team:'away'})
+    s.events.push({minute:s.minute,number:shooter.number,kind:'enemyShot'})
+  }
+  stepBall(b,dt,0)
+  if(Math.abs(b.y-h.y)<.42&&Math.abs(b.x-h.x)<.4+.3*stats.reach&&b.z<2.05){
+    g.blocked=true
+    h.slide=Math.abs(b.x-h.x)>.45?1:0
+    s.fx?.push({kind:'block',x:b.x,y:b.y,z:b.z,power:1})
+    Object.assign(b,{vx:b.vx*.3+(b.x<h.x?-3:3),vy:-Math.abs(b.vy)*.42,vz:3.4})
+    s.events.push({kind:'tackle53',minute:s.minute,number:h.number})
+    return 'end'
+  }
+  if(!g.fate&&b.y>h.y+.9){
+    // Past the last man: from here the goal, the keeper or the post decides.
+    const chance=against53(s.real53||{attack:50,own:50})*.95,n=dice53(s.seed??1,s.minute||1,61)
+    g.fate=n<chance?'goal':n<chance+(1-chance)*.62?'save':'wide'
+    const time=Math.max(.05,(HOME53-b.y)/Math.max(6,b.vy)),k=s.homeKeeper
+    if(g.fate==='wide')b.vx=((shot.x<0?-1:1)*(4.3+dice53(s.seed??1,62))-b.x)/time
+    g.at=g.fate==='save'?b.x+b.vx*time*.8:k?k.x+(b.x+b.vx*time>k.x?-.5:.5):0
+  }
+  if(g.fate&&s.homeKeeper)move(s.homeKeeper,clamp(g.at,-3.6,3.6),HOME53-1.2,g.fate==='save'?9.5:4,60)
+  if(g.fate==='save'&&b.y>HOME53-1.7){
+    s.fx?.push({kind:'glove',x:b.x,y:b.y,z:b.z,power:.8,save:'parry'})
+    Object.assign(b,{vx:b.x<0?-6:6,vy:-4,vz:2.6})
+    return 'end'
+  }
+  if(b.y>HOME53+.35)return 'end'
+}
+
+return {HOME53,home53,judge53,READ53,tell53,seen53,line53to,cut53to,block53}
+})();
 modules.keeper=(()=>{
 // Each segment is a capsule in the vertical plane of the goal, in metres.
 // Both the renderer and the contact test consume these exact endpoints.
@@ -1099,7 +1409,7 @@ function animateDive(g,dt){
   }
   const t=clamp(g.age/.235)
   const recovery=clamp((g.age-.61)/.36)
-  g.dive=g.side*Math.sin(t*Math.PI/2)*(1-recovery)
+  g.dive=g.side*Math.sin(t*Math.PI/2)*(1-recovery)*(g.stretch53??1)
   g.landing=clamp((g.age-.24)/.28)*Math.abs(g.dive)
   if(recovery===1){g.side=0;g.spring=0}
 }
@@ -1298,6 +1608,7 @@ return {FORMATIONS31,HOME31,slot,fillSquad,anchor}
 })();
 modules.duel=(()=>{
 const {profile} = modules.attributes;
+const {against53,at53} = modules.real53;
 
 // Duel screen. Attack: one defender against you. Defence: two attackers against
 // you. You steer freely (forwards, back, sideways). The finger sets a target
@@ -1511,7 +1822,8 @@ function beaten(s){
   const random=random_(s)
   const runner=s.defenders[0]
   const distance_=Math.abs(s.hero.x-runner.x)+Math.max(0,runner.y-s.hero.y)
-  const chance=clamp(.3+.35*(s.finishAccuracy??.6)+.05*distance_-.3*(s.keeper.skill-.6),.12,.8)
+  // v53: their striker against our keeper, not the other way round.
+  const chance=s.real53?against53(s.real53,distance_):clamp(.3+.35*(s.finishAccuracy??.6)+.05*distance_-.3*(s.keeper.skill-.6),.12,.8)
   const roll=random()
   s.enemyOutcome=roll<chance?'goal':roll<chance+(1-chance)*.6?'save':'wide'
   s.beatenBy=runner.number
@@ -1683,6 +1995,7 @@ modules.chain=(()=>{
 const {stepBall,drop33} = modules.physics;
 const {fillSquad,slot} = modules.squad;
 const {plays33,choose33,stage33,look33} = modules.plays33;
+const {at53,fumble53,dice53} = modules.real53;
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const gap=(p,b)=>Math.hypot(p.x-b.x,p.y-b.y)
@@ -1781,7 +2094,7 @@ function meeting(s,p,horizon){
 // stop and watch.
 function advanceChain(s,dt){
   const {hero:h,ball:b,keeper:g}=s
-  const flying=Math.hypot(b.vx,b.vy)>.5,high=s.loft33&&(b.vz>0||b.z>2.3),hard=s.challenge||0
+  const flying=Math.hypot(b.vx,b.vy)>.5,high=s.loft33&&(b.vz>0||b.z>2.3),hard=s.real53?Math.max(-.35,Math.min(1.15,1.7*at53(s.real53.midfield)-.72+.35*(s.challenge||0))):s.challenge||0
   brake(h,dt)
   const teammates=s.homeKeeper?[...s.mates,s.homeKeeper]:s.mates
   let receiver=null,best=Infinity
@@ -1833,6 +2146,17 @@ function advanceChain(s,dt){
   for(const p of teammates){
     if((p===s.last&&s.elapsed<.4)||gap(p,b)>.84||b.z>2.18)continue
     if(s.offside?.includes(p))return stop(s,'Spalony')
+    // v53: a poor first touch, more often after a hard pass on wet grass.
+    if(s.real53&&!p.gk){
+      if(p.miss53!=null&&s.time-p.miss53<.42)continue
+      const speed=Math.hypot(b.vx,b.vy,b.vz)
+      if(p.miss53==null&&fumble53(s.real53,speed,s.real53.wet,s.seed??1,p.number)){
+        p.miss53=s.time
+        Object.assign(b,{vx:b.vx*.34+(dice53(s.seed??1,p.number,5)-.5)*3.4,vy:b.vy*.34,vz:Math.min(1.6,speed*.09),z:Math.min(.5,b.z),spin:0})
+        s.message='Piłka odskakuje partnerowi!'
+        continue
+      }
+    }
     s.fx?.push({kind:'trap',x:b.x,y:b.y,z:b.z,power:Math.min(1,Math.hypot(b.vx,b.vy)/20)})
     linked33(s,p)
     Object.assign(b,{x:p.x,y:p.y-.45,z:.11,vx:0,vy:0,vz:0})
@@ -1915,6 +2239,12 @@ function camera31(state,w,h){
     const k=ratio*zoom*(1-tilt*(b.y-offset))/span
     depth=1/(k+tilt)
   }
+  // v53: work in front of our own goal shows that goal, still and whole.
+  const guard=!pass&&state.guard53&&state.guard53.kind!=='cut'?state.guard53:null
+  if(guard){
+    offset=clamp(Math.min(guard.from?.y??b.y,hero.y)-(guard.shot?13:15),0,80)
+    depth=107-offset
+  }
   // Near a corner flag (either side) the camera widens towards the goal.
   // Signed: negative on the left, positive on the right.
   if(wing){
@@ -1925,7 +2255,7 @@ function camera31(state,w,h){
   // v33: a passing stage is framed around the ball and the partners who offer
   // themselves. Once the ball is on its way the picture travels with it.
   const eye=pass&&state.look33!=null?(state.phase==='aim'?state.look33:b.x*.75+state.look33*.25):null
-  return {offset,depth,zoom,look:clamp(b.x,-26,26),wide,tilt,wing,...(eye==null?{}:{eye})}
+  return {offset,depth,zoom,look:clamp(guard?.shot?b.x*.35+hero.x*.45:b.x,-26,26),wide,tilt,wing,...(eye==null?{}:{eye})}
 }
 // Ground projection of one camera position.
 function lens31({offset,depth,zoom:baseZoom,look,wide,tilt,eye},b,w,h,wing=0){
@@ -1974,7 +2304,9 @@ const {sideContact,roofLanding33,lands33,chip33,drop33,carry33} = modules.physic
 const {advanceChain,reach33,linked33} = modules.chain;
 const {setupDuel,updateDuel} = modules.duel;
 const {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} = modules.keeper;
-const {kick,stepBall} = modules.physics;
+const {kick,stepBall,drop33 as fall53} = modules.physics;
+const {legs53,gloves53,at53,dice53,fumble53,sweep53,claim53,look53,speed53} = modules.real53;
+const {block53,judge53,cut53to,HOME53} = modules.guard53;
 const {profile,defaults} = modules.attributes;
 const {fillSquad} = modules.squad;
 
@@ -2094,7 +2426,9 @@ function launch(s,p,input,skill){
   const corner=s.restart==='corner'
   s.tight50=!s.restart&&!s.penalty&&tight50(s.ball)
   s.fromCorner=corner
-  if(s.restart==='penalty')penaltyGuess(s)
+  if(s.restart==='penalty')penaltyGuess(s,input.angle)
+  delete s.claim53
+  s.asked53=false
   s.restart=null
   s.cooldown=0
   if(p===s.hero)delete s.frame49
@@ -2118,8 +2452,9 @@ function launch(s,p,input,skill){
 // At a penalty the keeper guesses blind: he picks a side and a height before
 // the kick, whatever the taker does, and throws himself all the way there.
 // Now and then he gambles on the middle and stays on his feet.
-function penaltyGuess(s){
-  let seed=((s.seed??7)^Math.imul(s.minute||1,0x27d4eb2f)^Math.floor((s.time||0)*977))>>>0
+function penaltyGuess(s,angle=0){
+  // v53: in a career the choice of the keeper is part of the match, not of the clock.
+  let seed=((s.seed??7)^Math.imul(s.minute||1,0x27d4eb2f)^(s.real53?0:Math.floor((s.time||0)*977)))>>>0
   const random=()=>{
     seed=(seed+0x6d2b79f5)>>>0
     let x=Math.imul(seed^(seed>>>16),0x85ebca6b)
@@ -2129,7 +2464,8 @@ function penaltyGuess(s){
   // About one penalty in six he stays in the middle, so a shot straight
   // down the centre is a gamble too.
   const roll=random()
-  const side=roll<.16?0:roll<.58?-1:1
+  let side=roll<.16?0:roll<.58?-1:1
+  if(s.real53&&dice53(s.seed??7,s.minute||1,13)<gloves53(s.real53.keeper).reads)side=Math.abs(angle)<.09?0:Math.sign(angle)
   s.penaltyGuess={side,height:.28+random()**1.5*1.25,at:s.time}
 }
 
@@ -2232,10 +2568,54 @@ function brake(p,dt,rate=6){
 // Before the kick everyone stands and watches. Only the pressing rivals run,
 // and only while the arrow is being pulled.
 function hold(s,dt){
+  if(s.real53)wait53(s,dt)
   for(const p of s.players){
     if(p.team==='keeper'||(s.aiming&&p.pressing))continue
     if(p.vx||p.vy)brake(p,dt,9)
   }
+}
+
+// v53: a career moment does not wait for ever. Once the player pulls the arrow, or
+// has looked around long enough, the pressing rivals and the keeper are on the move.
+const late53=s=>!!s.real53&&s.phase==='aim'&&(s.looked53||0)>look53(s.real53.defence,s.real53.pace)
+function wait53(s,dt){
+  if(!s.aiming)s.looked53=(s.looked53||0)+dt
+  const late=late53(s)
+  if(late&&!s.aiming)press(s,dt*.75)
+  if((late||s.aiming)&&!s.restart&&!s.guard53&&s.phase==='aim')sweep53(s,dt)
+}
+// The keeper leaves his line for a high ball. He takes it, or fists it away.
+function come53(s,dt){
+  const {ball:b,keeper:g,claim53:c}=s
+  const spot=b.vz>0||b.z>1.9?fall53(b,1.9):{x:b.x+b.vx*.12,y:b.y+b.vy*.12}
+  run(g,spot.x,Math.max(.3,spot.y),c.speed,22,dt)
+  g.leap=clamp((g.leap||0)+(dist(g,b)<2.2&&b.z>1.7?dt*7:-dt*2))
+  g.reading=true
+}
+function reached53(s){
+  const {ball:b,keeper:g,claim53:c}=s
+  if(!c||b.z>2.95||dist(g,b)>.95)return false
+  delete s.claim53
+  const type=c.hold?'catch':'punch',speed=Math.hypot(b.vx,b.vy,b.vz)
+  startSave(g,b,type)
+  b.flutter=0
+  s.trail=[]
+  fx(s,c.hold?'catch':'glove',b,{power:Math.min(1,speed/28),save:type})
+  s.assistCandidate=false
+  s.events.push({kind:'claim'})
+  if(c.hold){
+    s.phase='catch'
+    s.message='Bramkarz wyłapuje dośrodkowanie'
+    s.claimed53=true
+    return true
+  }
+  deflect(g,b,type,speed)
+  s.rebound=true
+  s.cooldown=.63
+  s.kind='rebound'
+  s.message='Bramkarz piąstkuje!'
+  s.saveTime=s.time
+  return true
 }
 
 // After the whistle players slow down instead of freezing mid-stride.
@@ -2247,13 +2627,14 @@ function move(s,dt){
   const {ball:b,hero:h,keeper:g,elapsed:t,kind:k}=s
   const stats=profile(s,["incoming","rebound"].includes(k)?"dribble":k)
   h.jump=Math.max(0,h.jump-dt)
-  const aim=s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
+  const guard=s.guard53&&k==='incoming'
+  const aim=guard?s.target?cut53to(s,stats):h:s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
   if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
   // No return pass is coming: after his own pass the hero stops and watches.
   else if(k==='pass'&&s.last===h)brake(h,dt)
   else if(s.penalty&&s.last===h&&s.elapsed<.5)run(h,h.x,h.y-1,2,6,dt)
   else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
-  if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*.06,-2.5,2.5),101.8,2,6,dt)
+  if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*(s.guard53?.2:.06),-2.5,2.5),s.guard53?HOME53-1.6:101.8,2,6,dt)
   for(const p of s.mates){
     // Under a lofted pass the partners nearest to the drop attack it.
     if(s.loft33&&k==='pass'&&p!==s.last&&(b.vz>0||b.z>2.3)){
@@ -2270,7 +2651,7 @@ function move(s,dt){
     else shape(s,p,dt)
   }
   // v41: a strong back line reads the ball sooner and gets there faster.
-  const sharp=s.rival41||0
+  const sharp=s.rival41||0,legs=s.real53&&legs53(s.guard53?s.real53.attack:s.real53.defence)
   for(const [i,p] of s.defenders.entries()){
     // Rivals read a lofted pass a moment later, then attack the drop as well.
     if(s.loft33&&k==='pass'&&(b.vz>0||b.z>2.3)&&!p.wall){
@@ -2291,9 +2672,9 @@ function move(s,dt){
     // Don't run onto a ball the hero is about to take: stop short of it.
     // A parry surprises them: they react a moment later than the hero.
     const beaten=dist(p,b)<1.8 && dist(h,b)<dist(p,b)-.2
-    if(t<-.24*sharp&&k!=='dribble')brake(p,dt)
-    else if(!beaten && (dist(target,p)<5+sharp || k==='dribble' && i===0 || k==='rebound'&&dist(p,b)<11&&s.cooldown<.35))
-      run(p,target.x,target.y,6.6+1.1*sharp,14+4*sharp,dt)
+    if(t<(legs?legs.wait:-.24*sharp)&&k!=='dribble')brake(p,dt)
+    else if(!beaten && (dist(target,p)<(legs?legs.reach:5+sharp) || k==='dribble' && i===0 || k==='rebound'&&dist(p,b)<11&&s.cooldown<.35))
+      run(p,target.x,target.y,legs?legs.speed:6.6+1.1*sharp,legs?legs.pull:14+4*sharp,dt)
     else shape(s,p,dt)
   }
   if(s.cooldown>0 || g.side)return stats
@@ -2302,16 +2683,17 @@ function move(s,dt){
       s.penaltyDone=true
       // A full-stretch dive: he pushes off and flies towards the post.
       const {side,height}=s.penaltyGuess
-      if(side)Object.assign(g,{side,age:0,height,spring:7.7,vx:0,vy:0})
+      if(side)Object.assign(g,{side,age:0,height,spring:s.real53?6.3+2*at53(s.real53.keeper):7.7,vx:0,vy:0})
     }
     return stats
   }
   // A blind guess: no late reaction to the penalty itself. A rebound that
   // follows is defended as usual.
   if(s.penalty && s.penaltyDone && s.time-s.penaltyGuess.at<1.1)return stats
+  if(s.claim53)return come53(s,dt),stats
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
-  const hands=hands41(g.skill)
+  const hands=hands41(g.skill),gloves=s.real53&&gloves53(s.real53.keeper)
   // v50: a shot from a tight angle is read early: he only has to fall into its way.
   if(['shot','volley'].includes(k)&&s.tight50){
     if(t<.11+.2*(hands.react-.188))return stats
@@ -2327,13 +2709,16 @@ function move(s,dt){
   if(t>hands.react){
     const target=eta<1.2?b.x+b.vx*eta:b.x*.35
     const offset=clamp(target,-4.2,4.2)-g.x
-    if(eta>0 && eta<hands.dive && Math.abs(offset)>.64 && Math.abs(target)<5){
+    if(eta>0 && eta<hands.dive+(gloves?.early||0) && Math.abs(offset)>.64 && Math.abs(target)<5){
       const z=b.z+b.vz*eta-4.905*eta*eta
       Object.assign(g,{side:Math.sign(offset),age:0,height:clamp(z-.22,.39,1.66)})
+      // v53: a strong keeper pushes off and flies as far as the shot asks for. One who
+      // has just run out of his goal has no time to set his feet.
+      if(gloves)Object.assign(g,{stretch53:gloves.stretch,spring:clamp((Math.abs(offset)-1.15)/Math.max(.12,eta),0,gloves.spring*(s.rush53?.5:1))})
       g.vx=g.vy=0
       return stats
     }
-    run(g,g.x+offset,b.y<6?1.7:1.05,hands.speed,hands.pull,dt)
+    run(g,g.x+offset,gloves&&!s.penalty?Math.max(b.y<6?1.7:1.05,g.y):b.y<6?1.7:1.05,hands.speed,hands.pull,dt)
   }
   return stats
 }
@@ -2346,6 +2731,7 @@ function end(s,text){
 
 function update(s,dt){
   step(s,dt)
+  if(s.guard53&&s.phase==='end'&&!s.guard53.done)judge53(s)
   const hits=s.ball.hits
   if(hits?.length){
     for(const h of hits)fx(s,h.kind,h,{power:h.power})
@@ -2378,7 +2764,7 @@ function step(s,dt){
   if(s.phase==='catch'){
     s.time+=dt
     settle(s,dt)
-    if(updateCatch(s.keeper,s.ball,dt))end(s,'Bramkarz łapie')
+    if(updateCatch(s.keeper,s.ball,dt))end(s,s.claimed53?'Bramkarz wyłapuje dośrodkowanie':'Bramkarz łapie')
     return
   }
   if(s.phase==='out'){
@@ -2427,12 +2813,25 @@ function step(s,dt){
     if(s.trail.length>11||s.kind==='rebound'||b.inNet)s.trail.shift()
   }
   if(s.passOnly)return advanceChain(s,dt)
+  if(s.guard53?.shot&&s.kind==='incoming'){
+    const over=block53(s,dt,profile(s,'dribble'))
+    for(const p of s.players)if(p!==h&&p!==s.defenders[0]&&p!==s.homeKeeper)brake(p,dt)
+    if(over)end(s,s.message)
+    return
+  }
   if(b.inNet){
     stepBall(b,dt,s.wind)
     if(s.elapsed>1.15)end(s,s.finish)
     return
   }
   s.cooldown-=dt
+  // One look at the cross tells the keeper whether it is his ball.
+  if(s.real53&&!s.asked53&&s.elapsed>.14&&(s.kind==='pass'||s.fromCorner)&&s.last?.team==='home'){
+    s.asked53=true
+    const spot=b.z>.7&&b.vz>1?fall53(b,1.9):null
+    const claim=spot&&claim53(s,spot,spot.t)
+    if(claim)s.claim53=claim
+  }
   const stats=move(s,dt)
   const event=stepBall(b,dt,s.wind)
   if(event==='goal'){
@@ -2461,7 +2860,8 @@ function step(s,dt){
   }
   if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
-  if(s.cooldown<=0)anticipate(g,b,dt)
+  if(reached53(s))return
+  if(s.cooldown<=0&&!s.claim53)anticipate(g,b,dt)
   if(s.cooldown<=0 && (touches(g,b)||s.tight50&&['shot','volley'].includes(s.kind)&&block50(g,b,s.strike24))){
     let type=saveType(g,b,speed,{header:s.kind==='header'})
     const distance=Math.max(0,b.y)
@@ -2469,8 +2869,20 @@ function step(s,dt){
     if(type==='tip'&&b.z+(4.3+speed*.06)*timeToLine-5*timeToLine**2<2.68)type='parry'
     if(type==='fingertip'&&Math.abs(b.x)+(4.2+speed*.12)*timeToLine<3.92)type='parry'
     // v41: in a career match a shaky keeper can spill a ball he should hold.
-    const spill=type==='catch'&&g.level41!=null&&spills41(g.level41,b,speed)
-    if(spill)type='parry'
+    const gloves=s.real53&&gloves53(s.real53.keeper),luck=gloves?dice53(s.seed??1,Math.round(b.x*50),Math.round(speed*9)):1
+    // v53: too hard for weak hands: the ball slows down and goes on behind him.
+    if(gloves&&speed>14&&luck>1-gloves.beaten&&!s.beaten53){
+      s.beaten53=true
+      fx(s,'glove',b,{power:.5,save:'parry'})
+      Object.assign(b,{vx:b.vx*.8,vy:b.vy*.62,vz:b.vz*.6,flutter:0})
+      s.cooldown=.7
+      s.message='Piłka przechodzi pod rękami!'
+      s.events.push({kind:'fumble'})
+      return
+    }
+    const spill=gloves?type==='catch'?speed>5&&luck<gloves.spill:['parry','punch','foot'].includes(type)&&luck<gloves.spill*1.25
+      :type==='catch'&&g.level41!=null&&spills41(g.level41,b,speed)
+    if(spill&&type==='catch')type='parry'
     startSave(g,b,type)
     b.flutter=0
     s.trail=[]
@@ -2483,6 +2895,7 @@ function step(s,dt){
     }
     deflect(g,b,type,speed)
     if(spill)Object.assign(b,{vx:b.vx*.6,vy:4.6,vz:1.4})
+    s.spilled53=!!spill
     s.tipped=type==='tip'||type==='fingertip'
     s.rebound=true
     s.assistCandidate=false
@@ -2503,11 +2916,12 @@ function step(s,dt){
       return end(s,'Przechwyt rywali')
     }
   }
+  const cut53=s.real53&&legs53(s.guard53?s.real53.attack:s.real53.defence)
   for(const p of s.defenders){
     if(p===s.last && s.elapsed<.35)continue
     if(p===s.blocker && s.time-s.blockTime<.28)continue
     if(s.loft33&&s.elapsed<.45&&!reach33(s,p))continue
-    if(dist(p,b)<(speed>18?.44:.68) && b.z<1.84+p.jump){
+    if(dist(p,b)<(cut53?speed>18?cut53.block:cut53.cut:speed>18?.44:.68) && b.z<1.84+p.jump){
       if(speed>12 && (s.kind!=='pass'||speed>19)){
         fx(s,'block',b,{power:Math.min(1,speed/26)})
         b.vx=.28*b.vx+(b.x<p.x?-1.4:1.4)
@@ -2526,6 +2940,7 @@ function step(s,dt){
       return end(s,'Przechwyt rywali')
     }
   }
+  const guard53=s.guard53&&s.kind==='incoming'
   if((s.last!==h||s.elapsed>.32) && dist(h,b)<stats.reach && b.z<2.1 &&
       (s.kind!=='dribble'||s.elapsed>.59)){
     if(s.offside?.includes(h))return end(s,'Spalony')
@@ -2539,11 +2954,20 @@ function step(s,dt){
     s.kind=h.jump?'header':'shot'
     s.focus=0
     s.phase='aim'
+    // v53: won in front of our own goal, now play it out before they are back.
+    if(guard53){
+      s.guard53.won=true
+      s.target=null
+      Object.assign(s,{passOnly:true,buildUp:true,kind:'pass',pressing:true,looked53:0,message:'Przechwyt! Zagraj pierwsze podanie'})
+      if(s.real53)speed53(s)
+      s.events.push({kind:'cut53',minute:s.minute,number:h.number})
+    }
     return
   }
   for(const p of s.mates){
     if((p===s.last && s.elapsed<.4)||dist(p,b)>.84||b.z>2.18||s.kind==='incoming')continue
     if(s.offside?.includes(p))return end(s,'Spalony')
+    if(miss53(s,p,speed))continue
     fx(s,'trap',b,{power:Math.min(1,speed/20)})
     linked33(s,p)
     // No return passes: near goal the partner shoots, elsewhere play moves on.
@@ -2566,6 +2990,19 @@ function step(s,dt){
     return
   }
   if(event==='stopped'||s.elapsed>6||s.events.length>48)return end(s,'Koniec akcji')
+}
+
+// v53: the first touch of a partner can let him down. The ball stays in play.
+function miss53(s,p,speed){
+  if(!s.real53||p.gk)return false
+  if(p.miss53!=null&&s.time-p.miss53<.42)return true
+  if(p.miss53!=null||s.kind!=='pass'||!fumble53(s.real53,speed,s.real53.wet,s.seed??1,p.number))return false
+  p.miss53=s.time
+  const b=s.ball,out=dice53(s.seed??1,p.number,5)-.5
+  Object.assign(b,{vx:b.vx*.34+out*3.4,vy:b.vy*.34,vz:Math.min(1.6,speed*.09),z:Math.min(.5,b.z),spin:0})
+  fx(s,'trap',b,{power:Math.min(1,speed/14)})
+  s.message='Piłka odskakuje partnerowi!'
+  return true
 }
 
 // Classify the ray without redirecting it or guaranteeing a reception.
@@ -2629,7 +3066,7 @@ function press(s,dt){
   }
 }
 
-return {SCENARIOS,create,next,landing33,act,update,intent,startRun,offsideLine31,offsideAtKick,press}
+return {SCENARIOS,create,next,landing33,act,late53,update,miss53,intent,startRun,offsideLine31,offsideAtKick,press}
 })();
 modules.scenarios=(()=>{
 // Highlight catalogue. A setup is a kind of situation plus one value of each
@@ -2644,6 +3081,7 @@ const {setupStage} = modules.chain;
 const {DEEP33,MID33} = modules.plays33;
 const {fillSquad} = modules.squad;
 const {holdLine31,onScreen31} = modules.frame31;
+const {tight53,wall53} = modules.real53;
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const grid=(a,b,step)=>{
@@ -3224,6 +3662,49 @@ function setupOf(type,variant){
   return id+(variant%KINDS[type].count)
 }
 
+// Settle the full squads: apart, and partners onside in open play.
+function settled53(s){
+  spread(s)
+  if(s.restart&&s.restart!=='free')return s
+  // Each step can disturb the one before: repeat until nobody moves.
+  for(let k=0,last;k<10;k++){
+    holdLine31(s)
+    onside(s)
+    spread(s)
+    const now=s.players.reduce((n,p)=>n+p.x*3.7+p.y,0)
+    if((now===last||k===6)&&!untangle(s))break
+    last=now
+  }
+  return s
+}
+// v53: the back line of a career match. Good defenders stand on the toes of the
+// player, poor ones a step away, and the wall grows with them.
+function line53(s,level,edge,roll){
+  if(s.duelPlayers||s.guard53||s.chain&&!s.counter31||s.kind==='incoming')return s
+  if(s.restart==='free'&&s.kind53==='free'){
+    const want=wall53(level,Math.hypot(s.ball.x,s.ball.y),roll),wall=s.defenders.filter(p=>p.wall)
+    const [a,b]=wall,dx=b.x-a.x,dy=b.y-a.y,mid={x:(wall[0].x+wall.at(-1).x)/2,y:(wall[0].y+wall.at(-1).y)/2}
+    const spare=s.defenders.filter(p=>!p.wall).sort((p,q)=>Math.hypot(p.x-mid.x,p.y-mid.y)-Math.hypot(q.x-mid.x,q.y-mid.y))
+    while(wall.length<want&&spare.length>3){const p=spare.shift();p.wall=true;delete p.extra;wall.push(p)}
+    while(wall.length>want){const p=wall.pop();delete p.wall;p.extra=true;set(p,mid.x+(mid.x>0?-4:4),Math.max(5,mid.y-5))}
+    wall.forEach((p,i)=>set(p,mid.x+dx*(i-(want-1)/2),mid.y+dy*(i-(want-1)/2)))
+    s.message=s.message.replace(/mur \d/,'mur '+want)
+    s.intro=s.intro.replace(/W murze \d/,'W murze '+want)
+    return settled53(s)
+  }
+  if(s.restart)return s
+  const k=tight53(level,edge)
+  for(const p of s.defenders){
+    if(p.extra||p.wall)continue
+    const dx=p.x-s.hero.x,dy=p.y-s.hero.y,d=Math.hypot(dx,dy)
+    // Never closer than an arm's length and nobody is dragged across the box.
+    if(d>11)continue
+    const n=Math.max(1.5,d*k)/d
+    set(p,s.hero.x+dx*n,s.hero.y+dy*n)
+  }
+  return settled53(s)
+}
+
 // Builds the starting state of one setup. Wind, keeper form and the finish of
 // partners stay continuous and come from the seed.
 function build(id,seed=0,shape=[0,0]){
@@ -3235,19 +3716,7 @@ function build(id,seed=0,shape=[0,0]){
   s.keeper.skill=.56+random()*.38
   kind.build(s,options)
   if(!s.duelPlayers){
-    // Settle the full squads: apart, and partners onside in open play.
-    spread(s)
-    if(!s.restart||s.restart==='free'){
-      // Each step can disturb the one before: repeat until nobody moves.
-      for(let k=0,last;k<10;k++){
-        holdLine31(s)
-        onside(s)
-        spread(s)
-        const now=s.players.reduce((n,p)=>n+p.x*3.7+p.y,0)
-        if((now===last||k===6)&&!untangle(s))break
-        last=now
-      }
-    }
+    settled53(s)
   }
   if(!s.restart&&!s.chain&&kind.base!==5){
     const step=random()*.5-.25
@@ -3273,9 +3742,22 @@ const weights47=Object.fromEntries(Object.entries(mix47).map(([role,groups])=>[r
   return share?119*share*k.weight/names.split(' ').reduce((n,name)=>n+KINDS.find(x=>x.name===name).weight,0):0
 })]))
 const fits47=(name,role)=>!weights47[role]||weights47[role][KINDS.findIndex(k=>k.name===name)]>0
-function plan(seed,role){
+// v53: a strong side gives its player clear chances, a weak one makes him run
+// after the ball. A man who takes the free kicks and penalties sees more of them.
+const clear53=['breakaway','rebound','angle','overload','cutback','cross'],toil53=['defend','intercept','chainDeep']
+const tilt53=rights=>rights?.units53?{edge:Math.round((rights.edge||0)*3)/3,free:!!rights.free,penalty:!!rights.penalty}:undefined
+function lean53(name,tilt){
+  if(!tilt)return 1
+  // A loose ball in front of an open goal is rarer than a pass into the box.
+  if(clear53.includes(name))return (name==='rebound'?.5:name==='breakaway'?.8:1)*(1+.55*tilt.edge)
+  if(toil53.includes(name))return 1-.5*tilt.edge
+  if(name==='free')return tilt.free?1.9:1
+  if(name==='penalty')return tilt.penalty?1.7:1
+  return 1
+}
+function plan(seed,role,tilt){
   seed>>>=0
-  const own=weights47[role],key=own?role+seed:seed
+  const own=weights47[role]?.map((n,i)=>n*lean53(KINDS[i].name,tilt)),key=own?role+seed+(tilt?[tilt.edge,tilt.free,tilt.penalty].join():''):seed
   if(plans.has(key))return plans.get(key)
   const weight=t=>own?own[t]:KINDS[t].weight,most=t=>own&&own[t]>16?3:KINDS[t].max
   const random=generator(seed^0x5bd1e995)
@@ -3294,6 +3776,11 @@ function plan(seed,role){
     let setup=setupOf(type,Math.floor(random()*KINDS[type].count))
     // A midfielder shoots from a distance.
     if(role==='Pomocnik'&&KINDS[type].name==='shot')for(let k=0;k<30&&decode(setup).options.y<19;k++)setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    // v53: against a better side the shots come from further out.
+    else if(tilt?.edge&&KINDS[type].name==='shot'){
+      const other=setupOf(type,Math.floor(random()*KINDS[type].count)),far=id=>decode(id).options.y
+      if(random()<Math.abs(tilt.edge)&&(tilt.edge<0?far(other)>far(setup):far(other)<far(setup)))setup=other
+    }
     list.push({type,setup})
   }
   if(plans.size>256)plans.delete(plans.keys().next().value)
@@ -3301,7 +3788,97 @@ function plan(seed,role){
   return list
 }
 
-return {onside,fairPress,KINDS,TOTAL,decode,setupOf,build,fits47,plan}
+return {set,spread,onside,fairPress,restage,KINDS,TOTAL,decode,setupOf,settled53,line53,build,fits47,tilt53,plan}
+})();
+modules.own53=(()=>{
+// v53: the pictures of the five defending moments of guard53.mjs. The catalogue of
+// scenarios.mjs shows the rival's goal, these are played in front of our own.
+const {create} = modules.game;
+const {set,restage,spread} = modules.scenarios;
+const {HOME53} = modules.guard53;
+const OWN53=['cut','mark','block','clear','head']
+// Which one a role meets when the plan of the match asks for defending.
+function choose53(kind,role,roll){
+  if(kind==='header')return role==='Obrońca'?'head':null
+  if(kind!=='intercept')return null
+  const share={Obrońca:[.28,.5,.76,1],Pomocnik:[.62,.72,.9,1]}[role]
+  return share?OWN53[share.findIndex(x=>roll<x)]:null
+}
+function generator(seed){
+  return ()=>{
+    seed=(seed+0x6d2b79f5)|0
+    let x=Math.imul(seed^(seed>>>15),1|seed)
+    x^=x+Math.imul(x^(x>>>7),61|x)
+    return ((x^(x>>>14))>>>0)/4294967296
+  }
+}
+const sideName=side=>side<0?'z lewej':'z prawej'
+function buildOwn53(kind,seed=0,shape=[0,0]){
+  const random=generator(seed^0x1d5c3a77),side=random()<.5?-1:1,between=(a,b)=>a+(b-a)*random()
+  const s=create(kind==='head'?3:kind==='clear'?1:5,[shape[0],shape[1],random()*2-1])
+  s.seed=seed>>>0
+  Object.assign(s,{wind:(random()-.5)*3,attackSide:1,finishAccuracy:random(),guard53:{kind},restart:null,shotOnly:false})
+  const own=d=>HOME53-d,[a,b,c]=s.defenders,[m,n]=s.mates
+  if(kind==='head'){
+    const x=between(-5,5),y=own(between(6,12)),[z,jump]=[[1.75,.05],[1.95,.25],[2.2,.5]][Math.floor(random()*3)]
+    restage(s,()=>{
+      set(s.hero,x,y);s.hero.jump=jump
+      Object.assign(s.ball,{x,y:y-.95,z})
+      set(a,x-side*1.5,y+.5);set(b,x+side*between(3,5),y-1.4);set(c,-side*between(8,12),y-5)
+      set(m,x-side*between(4,6),y+1.6);set(n,side*between(12,18),y-between(12,18))
+    })
+    s.received={vx:-side*12,vy:1.5,vz:-2.2,spin:side*.4}
+    s.message='Główka obronna · wybij '+sideName(side)
+    s.hint31='Wybij głową daleko od bramki albo do partnera'
+    s.intro='Dośrodkowanie rywali '+sideName(side)+'. Wyskakujesz we własnym polu karnym!'
+  }else if(kind==='clear'){
+    const x=between(-11,11),y=own(between(7,15))
+    restage(s,()=>{
+      set(s.hero,x,y)
+      Object.assign(s.ball,{x,y:y-.55,z:.11})
+      set(a,x+side*between(1.6,2.8),y-between(3,4.4));set(b,x-side*between(3.4,5),y-between(2.2,4));set(c,side*between(6,12),y-between(9,14))
+      set(m,-side*between(13,19),y-between(4,10));set(n,side*between(2,9),y-between(17,24))
+    })
+    Object.assign(s,{passOnly:true,buildUp:true,pressing:true,pressSpeed:[2.4,1.9],kind:'pass'})
+    s.message='Wybij piłkę'
+    s.hint31='Wybij piłkę daleko albo zagraj do partnera'
+    s.intro='Piłka spada pod Twoje nogi we własnym polu karnym, a rywale już dobiegają!'
+  }else if(kind==='block'){
+    // He covers one half of the goal, the shot mostly goes for the other.
+    const x=between(-8,8),y=own(between(17,24)),hy=y+between(6,7.6),half=random()<.5?-1:1,covers=half*between(.4,1.7)
+    const at=random()<.12?covers:-half*between(1.9,3.3),hx=x+(covers-x)*(hy-y)/(HOME53-y)
+    restage(s,()=>{
+      set(s.hero,hx,hy)
+      Object.assign(s.ball,{x,y,z:.11,vx:0,vy:0,vz:0})
+      set(a,x-.5*side,y-3.1);set(b,x+side*between(7,10),y-1);set(c,-side*between(6,9),y+4)
+      set(m,-side*between(6,9),hy+1.5);set(n,side*between(7,10),hy+.6)
+    })
+    Object.assign(s.guard53,{shot:{x:at,speed:21.5,rise:between(.6,3)},from:{x,y},y0:hy})
+    s.last=a
+    s.message='Zablokuj strzał'
+    s.hint31='Przesuń palcem w stronę, w którą leci strzał'
+    s.intro='Rywal składa się do strzału z '+Math.round(Math.hypot(x,HOME53-y))+' metrów. Jesteś ostatni przed bramkarzem!'
+  }else{
+    const mark=kind==='mark',lane=mark?own(between(8,13)):own(between(26,42)),px=-side*(mark?between(16,22):between(9,14)),rx=side*(mark?between(0,3):between(7,11))
+    const slope=mark?0:between(-3,3),speed=mark?between(11,14):between(8.5,12)
+    restage(s,()=>{
+      // The passer, the man the ball is meant for, and one more runner.
+      set(b,px,lane-(mark?between(2,6):0));set(a,rx,lane-.3+slope);set(c,side*between(9,14),lane-between(5,9))
+      set(s.hero,mark?rx-side*between(-.4,1):between(-2,2),lane+(mark?between(1,1.8):between(3.2,4.6))+slope*.5)
+      const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)
+      Object.assign(s.ball,{x:b.x+dx/d,y:b.y+dy/d,z:.11,vx:dx/d*speed,vy:dy/d*speed,vz:0})
+      set(m,-side*between(7,12),lane+(mark?2:between(7,10)));set(n,side*between(8,13),lane+(mark?1:between(7,10)))
+    })
+    s.last=b
+    s.message=mark?'Pilnuj napastnika':'Przechwyć podanie'
+    s.hint31='Przesuń palcem w kierunku biegu'
+    s.intro=mark?'Rywal dogrywa wzdłuż bramki. Wejdź przed napastnika!':'Rywale rozgrywają piłkę na naszej połowie. Czytaj podanie!'
+  }
+  spread(s)
+  return s
+}
+
+return {OWN53,choose53,buildOwn53}
 })();
 modules.clock31=(()=>{
 // Match clock. One tick is one minute of play, stoppage time included:
@@ -3419,6 +3996,21 @@ const PASSED33={
   'KRÓTKO I CELNIE':['Krótko do partnera i wychodzimy spod pressingu.','Szybkie rozegranie na małej przestrzeni. Gramy dalej!'],
   other:['Celne podanie! Gramy dalej.','Dokładnie do partnera. Akcja nabiera tempa!']
 }
+// v53: what a man did in front of his own goal (see guard53.mjs).
+const GUARD53={
+  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.'],
+  'Główka do partnera!':['Wygrywasz powietrze i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
+  'Czyste wyjście z obrony!':['Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.','Żadnej paniki. Celne podanie spod własnej bramki.'],
+  'Przechwyt i celne podanie!':['Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!','Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.'],
+  'Przechwyt!':['Przecinasz podanie. Akcja rywali skończona.'],
+  'Wybite daleko od bramki!':['Wybijasz piłkę daleko poza pole karne.','Mocne wybicie. Obrona może się wreszcie wysunąć.'],
+  'Wybite na aut!':['Wybijasz piłkę na aut. Bezpiecznie.'],
+  'Wybite na rzut rożny':['Ratujesz sytuację kosztem rzutu rożnego.'],
+  'Rywale grają dalej':['Rywale mijają Cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
+  good:['Niebezpieczeństwo zażegnane.'],bad:['Rywale utrzymują się przy piłce.']
+}
+const GUARD_LOST53={head:'Piłka zostaje w polu karnym i rywal składa się do strzału…',clear:'Tracisz piłkę pod własną bramką i rywal strzela…',
+  mark:'Napastnik jest przy piłce pierwszy i strzela…',cut:'Tracisz piłkę i rywal rusza na bramkę…',other:'Rywal dochodzi do strzału…'}
 const plural=n=>n===1?'minutę':n<5?'minuty':'minut'
 
 // Simulates the minutes between two highlights. Mutates score. With a clock
@@ -3459,12 +4051,22 @@ function resultLines(s,score,random){
   const save=s.events.find(e=>e.kind==='save')
   const caught=s.events.some(e=>e.kind==='catch')
   const shooter=s.last
+  if(s.guard53?.done){
+    if(s.enemyOutcome){
+      const g=s.guard53,first=g.fate?'Rywal uderza obok Ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
+      add(first,'you')
+      if(s.enemyOutcome==='goal'){score[1]++;add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')}
+      else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
+      else add('…i uderza obok bramki.','info')
+    }else add(pick(random,GUARD53[msg]||(s.guard53.good?GUARD53.good:GUARD53.bad)),'you')
+    return out
+  }
   if(s.finish && !s.enemyShot){
     if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
     else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
-    else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+score.join(' – '),'goal')
-    else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+score.join(' – '),'goal')
-    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+score.join(' – '),'goal')
+    else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+told50(score),'goal')
+    else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+told50(score),'goal')
+    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+told50(score),'goal')
     return out
   }
   if(save&&!caught)add({tip:'Bramkarz przenosi piłkę nad poprzeczką!',fingertip:'Bramkarz koniuszkami palców wybija piłkę za słupek!',
@@ -3584,7 +4186,9 @@ return {settled47,draw47,told47,lines47}
 modules.match=(()=>{
 const {create} = modules.game;
 const {setupStage} = modules.chain;
-const {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47} = modules.scenarios;
+const {KINDS,build,decode,plan,setupOf,fairPress,onside,fits47,line53,tilt53} = modules.scenarios;
+const {buildOwn53,choose53} = modules.own53;
+const {dice53} = modules.real53;
 const {HOME31,FORMATIONS31} = modules.squad;
 const {holdLine31} = modules.frame31;
 const {clock31,at31,tick31,end31,next31} = modules.clock31;
@@ -3637,7 +4241,7 @@ function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
   const tick=live?live.tick:neutral(seed,index,limit,entry,clock),{minute,added}=at31(tick,clock)
   // v47: the position decides what a match is made of.
   const role=rights?.role47
-  let pick=plan(seed,role)[index%12]
+  let pick=plan(seed,role,tilt53(rights))[index%12]
   const random=generator(seed^Math.imul(index+1,0x51633e2d))
   if(live)pick=fitScore(pick,generator(seed^Math.imul(index+7,0x3c6ef35f)),minute,live.score,live.type,role)
   const right=TYPES[pick.type]==='freeCross'?'free':TYPES[pick.type]
@@ -3645,7 +4249,12 @@ function generate(seed,index=0,limit=12,entry=0,rights=null,live=null){
     const alternate=seedFor({Skrzydłowy:'cross',Pomocnik:'chainMid',Obrońca:'chainDeep'}[role]||'shot',(seed+index+1)>>>0)
     pick=plan(alternate)[0]
   }
-  const s=build(pick.setup,Math.floor(random()*4294967296),shape31(seed))
+  const kind=TYPES[pick.type],sceneSeed=Math.floor(random()*4294967296),real=rights?.units53
+  // v53: a defender and a midfielder also work in front of their own goal.
+  const own=real&&choose53(kind,role,dice53(sceneSeed,index,53))
+  const s=own?Object.assign(buildOwn53(own,sceneSeed,shape31(seed)),{type:pick.type,setup:pick.setup,options:{}}):build(pick.setup,sceneSeed,shape31(seed))
+  s.kind53=own||kind
+  if(real)line53(s,real.defence,rights.edge||0,dice53(sceneSeed,54))
   Object.assign(s,{matchSeed:seed,rights,index,limit,entry,minute,added,tick,clock,final:index===limit-1})
   if(index===0){
     const from=entry?tick31(entry,0,clock):0
@@ -3695,7 +4304,7 @@ function finale33(s,random){
   const type=TYPES.indexOf(name),want=(p.x>0)
   for(let k=0;k<40;k++){
     const id=setupOf(type,Math.floor(random()*KINDS[type].count)),{options}=decode(id)
-    if(options.side!=null?!!options.side===want:Math.abs(options.x-p.x*.4)<6)return build(id,Math.floor(random()*4294967296),s.shape)
+    if(options.side!=null?!!options.side===want:Math.abs(options.x-p.x*.4)<6)return Object.assign(build(id,Math.floor(random()*4294967296),s.shape),{kind53:name})
   }
   return null
 }
@@ -3733,6 +4342,7 @@ function nextInChain(s){
     fairPress(n)
     n.chain={stage}
     n.message='Pod polem karnym · strzelaj lub podaj'
+    n.kind53='shot'
   }
   carry(s,n,s.minute)
   n.feed=resultLines(s,n.score,random).concat(chainLines(s,n))
@@ -3833,6 +4443,7 @@ function rest47(s,done){
 function spot47(s,{lines,score},plan){
   const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
   const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
+  n.kind53='penalty'
   carry(s,n,120)
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
@@ -5753,6 +6364,7 @@ return {duelScale,captureFrame,render,matchSound,weatherSound}
 })();
 modules.contact=(()=>{
 const {stepBall} = modules.physics;
+const {sweet53,slow53} = modules.real53;
 // The pull points away from the target. Invert the perspective at the ball.
 function pull(dx,dy,limit,ball,project){
   const [x,y]=project(ball.x,ball.y)
@@ -5785,9 +6397,14 @@ function approach(s,kind,power=.65){
   const direction=Math.sign(incoming?.vx||0)||(random()<.5?-1:1)
   const rate=heading ? 1.9 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
   // A header crosses the frame fast, so even the hardest one keeps a fair window.
-  const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
+  // v53: a good technique gives a wider sweet spot and more time on a moving ball,
+  // and so does the skill trained by doing the same thing again and again.
+  const own=s.real53&&(s.real53.styles||{}),far=Math.hypot(s.ball.x,s.ball.y)>17
+  const skilled=own?100*((s.restart?own.set:heading?own.head:kind==='pass'?((own.short||0)+(own.long||0))/2:far?own.range:own.finish)||0):0
+  const slow=own?slow53(s.attrs.technique,skilled):1
+  const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))*slow
   const path={surface:s.weather,stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
-    pressure,skill:s.attrs.technique,rebound:!!s.rebound,bounces:[]}
+    pressure,skill:s.attrs.technique,...(own?{sweet:sweet53(s.attrs.technique,skilled)}:{}),rebound:!!s.rebound,bounces:[]}
   if(path.stationary)return path
 
   // Simulate the incoming ball once at native physics speed. Playback speed
@@ -5827,7 +6444,7 @@ function approach(s,kind,power=.65){
 
 function position(path,t,w,h){
   const f=Math.max(0,Math.min(1,t/path.duration))
-  const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)
+  const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)*(path.sweet||1)
   if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0,air:.11}
   const frames=path.frames, last=frames.length-1
   const i=Math.min(last-1,Math.floor(f*last))
@@ -5855,6 +6472,8 @@ function impact(aim,ball,x,y){
 return {pull,approach,position,impact}
 })();
 modules.strikeView=(()=>{
+const {noticed50} = modules.choice47;
+const {seen53,line53to,HOME53} = modules.guard53;
 const tau=2*Math.PI
 function disc(c,x,y,r,color){
   c.fillStyle=color
@@ -5889,6 +6508,31 @@ function arrow(c,origin,dx,dy,power){
   c.restore()
 }
 
+// v53: the way of a rival's shot, as soon as a defender reads it off his body.
+function read53(c,s,project){
+  const g=s.guard53,seen=seen53(s)
+  if(!g?.shot||!seen||g.gone)return
+  const b=g.from,[x,y]=project(b.x,b.y),side=Math.sign(line53to(s)-s.hero.x)
+  c.save()
+  c.globalAlpha=seen
+  c.setLineDash([7,6])
+  c.lineWidth=3
+  c.strokeStyle='#ff6238'
+  c.beginPath()
+  c.moveTo(x,y)
+  c.lineTo(...project(b.x+(g.shot.x-b.x)*1,HOME53))
+  c.stroke()
+  if(!s.target){
+    const [hx,hy]=project(s.hero.x,s.hero.y)
+    c.setLineDash([])
+    c.fillStyle='#ff6238'
+    for(let k=0;k<3;k++){
+      const at=hx+side*(30+k*13)
+      c.beginPath();c.moveTo(at,hy-17);c.lineTo(at+side*10,hy-9);c.lineTo(at,hy-1);c.closePath();c.fill()
+    }
+  }
+  c.restore()
+}
 const lime33='#dcff41'
 function tag33(c,text,x,y,color,ink,size=14){
   c.save()
@@ -5912,7 +6556,7 @@ function tag33(c,text,x,y,color,ink,size=14){
 // v33: where partners go once the ball is played to them.
 function runs33(c,s,project,time=0){
   for(const p of s.mates){
-    if(!p.run33)continue
+    if(!p.run33||!(s.captain31||noticed50(s,p)))continue
     const steps=9,at=k=>project(p.x+(p.run33.x-p.x)*k,p.y+(p.run33.y-p.y)*k)
     c.save()
     for(let i=2;i<steps;i++){
@@ -6295,7 +6939,7 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.restore()
 }
 
-return {arrow,runs33,target33,strikeFlash,closeup}
+return {arrow,read53,runs33,target33,strikeFlash,closeup}
 })();
 modules.practice=(()=>{
 // Use live match states and physics with only the players needed at this station.
@@ -6405,11 +7049,12 @@ const {create, press, act, update, next, intent, offsideLine31, landing33} = mod
 const {render,captureFrame,duelScale,weatherSound,matchSound} = modules.view;
 const {watch32} = modules.cues32;
 const {pull,approach,position,impact} = modules.contact;
-const {arrow,closeup,strikeFlash,runs33,target33} = modules.strikeView;
+const {arrow,closeup,strikeFlash,runs33,target33,read53} = modules.strikeView;
 const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
 const {open47,curl47,bends47} = modules.choice47;
 const {seat50,turn50} = modules.side50;
+const {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53} = modules.real53;
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -6567,7 +7212,20 @@ function record(s){
     if(won&&s.initialDuel==='tackle')report.tackles++
     log(s.initialDuel,!!won,won?2:-1)
   }
-  const kicks=events.filter(e=>e.contact&&e.number===s.hero.number)
+  const all=events.filter(e=>e.contact&&e.number===s.hero.number),guard=s.guard53
+  // v53: work in front of our own goal is counted by what became of the danger.
+  if(guard){
+    const kind=guard.kind==='block'?'block':['cut','mark'].includes(guard.kind)?'intercept':'clear'
+    const ok=kind==='block'?!!guard.blocked:kind==='intercept'?!!guard.won:!!guard.good
+    if(ok)report.guards53=(report.guards53||0)+1
+    log(kind,ok,ok?kind==='block'?2.5:2:-1,{own:true})
+    if(all.length&&all[0].kind==='pass'){
+      report.passes++
+      if(s.receiver){report.completedPasses++;report.success++;report.points+=.5}
+    }
+    if(s.enemyOutcome==='goal')report.points--
+  }
+  const kicks=guard?[]:all
   for(const [index,e] of kicks.entries()){
     const i=events.indexOf(e)
     const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
@@ -6594,11 +7252,14 @@ function record(s){
     // v49: what the medals want to know about a goal, a pass and the frame.
     const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
     const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
-    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
+    // A clean chance that does not go in is remembered.
+    const wasted=!pass&&!goal&&clear53(s)&&index===0&&!s.pen47
+    if(wasted)report.wasted53=(report.wasted53||0)+1
+    log(e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
-  if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
+  if(!kicks.length&&!s.initialDuel&&!guard)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
-  const rate={low:.65,medium:1,high:1.45}[report.workRate]||1
+  const rate=(career.units41?{low:.62,medium:1.08,high:1.75}:{low:.65,medium:1,high:1.45})[report.workRate]||1
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
@@ -6894,25 +7555,18 @@ function halfTime(s){
 function result(s){
   showFeed(report.finalLines,()=>parent.postMessage({otReport:report},'*'),{label:'Podsumowanie →',auto:false})
 }
-// v47: what the player has done often he does a little better.
-function practised47(s,own){
-  const a=s.attrs,far=Math.hypot(s.ball.x,s.ball.y)>17
-  a.finishing+=s.restart?own.set:far?own.range:own.finish
-  a.heading+=own.head
-  a.dribbling+=own.dribble
-  a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
-}
-function applyPace(s){
-  const boost=report.workRate==='high'?1.14:report.workRate==='low'?.88:1
-  s.attrs.speed=Math.min(1,career.attrs.speed*boost)
-  s.attrs.acceleration=Math.min(1,career.attrs.acceleration*boost)
-}
 const paceLabels={low:'Niska',medium:'Średnia',high:'Wysoka'}
 $('#pace').onclick=()=>{
   if(!feed?.moment)return
   const keys=['low','medium','high']
+  const s=feed.moment,from=s.base53??={limit:s.limit,rate:report.workRate}
   report.workRate=keys[(keys.indexOf(report.workRate)+1)%3]
-  applyPace(feed.moment)
+  pace53(s,career,report.workRate)
+  // v53: who runs more is where the ball is a little more often, from now on.
+  if(!s.bonus&&!s.extra47){
+    s.limit=Math.max(s.index+1,Math.min(12,from.limit+keys.indexOf(report.workRate)-keys.indexOf(from.rate)))
+    s.final=s.index===s.limit-1
+  }
   feed.auto=false
   $('#pace').textContent='Intensywność\n'+paceLabels[report.workRate]
   persist(feed.moment,'ready')
@@ -6951,25 +7605,14 @@ function begin(s){
     s.captain31=!practicing&&!!career.rights?.captain
     if(!practicing)s.vision50=career.vision
     s.leftFoot=career.leftFoot
-    Object.assign(s.attrs,career.attrs)
-    if(career.styles47)practised47(s,career.styles47)
-    applyPace(s)
+    outfit53(s,career,{practicing,workRate:report.workRate,fatigue:fatigue()})
     if(!practicing){
-      s.challenge=career.challenge||0
       s.weather=sky31(s.minute)
       if(career.conditions?.wind!=null)s.weather.wind=career.conditions.wind
       s.wind=s.weather.wind
       s.ball.surface=s.weather
+      if(s.real53)s.real53.wet=['rain','wet','storm','snow'].includes(s.weather.sky)
     }
-    const defense=(career.opponent?.defense??50)/100
-    s.pressing ||= !practicing && !s.restart && s.phase==='aim' && (defense>.72||s.challenge>.55)
-    s.supportRun=practicing?0:career.team?.support||0
-    s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
-    if(s.restart==='free')s.attrs.technique=career.free+(career.styles47?.set||0)
-    s.skill=career.skill
-    s.fatigue=fatigue()
-    s.keeper.skill=career.keeper
-    if(!practicing&&career.units41){s.rival41=career.sharp41;s.keeper.level41=career.units41.keeper}
     const former=s.hero.number
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
@@ -7058,8 +7701,7 @@ function advance(){
     report.finalLines=lines
     report.energyUsed=Math.round(report.energyUsed)
     report.energyEnd=Math.round(100*(1-fatigue()))
-    report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
-    report.manOfMatch=report.rating>=8.5&&score[0]>=score[1]
+    verdict53(score[0]>=score[1])
     persist(state,'final')
     result(state)
     return
@@ -7078,6 +7720,13 @@ function kicked47(){
   report.energyUsed+=1
   finish47(lines47(s.pen47,told.kicks,score),score)
 }
+// v53: the mark grows more slowly with every good action, and the player of the
+// match is chosen among all twenty-two once the table is counted (world.mjs).
+function verdict53(kept){
+  report.rating=career.units41?rating53(report.points):Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
+  if(career.units41)report.fair53=true
+  report.manOfMatch=!career.units41&&report.rating>=8.5&&kept
+}
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
@@ -7087,14 +7736,13 @@ function finish47(lines,score){
   report.finalLines=lines
   report.energyUsed=Math.round(report.energyUsed)
   report.energyEnd=Math.round(100*(1-fatigue()))
-  report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
-  report.manOfMatch=report.rating>=8.5&&(a>b||score[0]>score[1])
+  verdict53(a>b||score[0]>score[1])
   persist(state,'final')
   result(state)
 }
 $('#next').onclick=advance
 // Read-only hook for automated browser checks.
-if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed}}
+if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed},get report(){return report}}
 if(practicing)practiceAction()
 else if(!restore())begin(career?generate(career.seed,0,career.limit,career.entry,career.rights):training?create(0):newMatch())
 
@@ -7106,8 +7754,19 @@ function readPull(e){
   if(career){
     const ceiling=kind==='pass'?.65+.35*(career.vision??state.attrs.vision):.35+.65*state.attrs.strength
     input.power=Math.min(input.power,ceiling*(1-.12*state.fatigue))
+    input.angle+=nerves53(kind)
   }
   return {...input,kind,dx,dy}
+}
+// v53: in the last minutes of a final the leg is heavier than on a Tuesday. The
+// arrow trembles, less with morale, technique and a drink for concentration.
+function nerves53(kind){
+  const s=state,real=s.real53
+  if(!real||!career.calm53)return 0
+  const stakes=stakes53({final:career.final32,stake:!!career.stake39,minute:s.minute,score:s.score,restart:s.restart,pens:!!s.pen47})
+  const dead=s.restart==='free'||s.restart==='penalty'?career.free:null
+  const size=shake53({stakes,calm:calm53({...career.calm53,technique:s.attrs.technique}),dead,skilled:dead==null?0:career.calm53.skilled})
+  return tremble53(size*(kind==='pass'?.6:1),s.time,s.seed||0)
 }
 let bend=0
 function finishContact(hit,reason){
@@ -7117,7 +7776,7 @@ function finishContact(hit,reason){
     const origin={x:state.ball.x,y:state.ball.y}
     const free=career&&!practicing&&hit.kind==='shot'&&open47(state,offsideLine31(state)??-9)
     bend=0
-    if(career)hit.spin*=hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
+    if(career)hit.spin*=state.real53?spin53(state.attrs.technique,hit.kind!=='pass'&&state.restart!=='corner'):hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
     if(career&&hit.contact&&!practicing){
       const error=hit.contact.u*.095*(state.challenge||0)
       hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
@@ -7125,6 +7784,8 @@ function finishContact(hit,reason){
     if(act(state,hit)&&career){
       state.events.at(-1).origin=origin
       if(free&&state.kind==='shot')state.events.at(-1).free47=true
+      // v53: the kick is taken. Closing the game now does not take it back.
+      persist(state,'ready')
     }
   }
   else{
@@ -7194,7 +7855,12 @@ canvas.onpointermove=e=>{
     mate.x=Math.max(-33,Math.min(33,origin.x+dx*k))
     mate.y=Math.max(1,Math.min(104,origin.y+dy*k))
   }else if(state.phase==='run')steer(e)
-  else drag.event=e
+  else{
+    drag.event=e
+    // v53: in front of our own goal the first move of the finger already counts.
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+    if(state.guard53&&state.kind==='incoming'&&!state.target&&Math.hypot(dx,dy)>26)act(state,{kind:'shot',angle:Math.atan2(dx,-dy),power:.5})
+  }
 }
 canvas.onpointercancel=()=>{drag=null}
 canvas.onpointerup=e=>{
@@ -7208,7 +7874,7 @@ canvas.onpointerup=e=>{
   drag=null
   if(aim.length<12)return
   if(state.kind==='incoming'){
-    act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
+    if(!state.guard53?.shot||!state.target)act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
     contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue}
     // A pass is played along the grass or over the rivals, by where it is hit.
@@ -7236,6 +7902,7 @@ function drawField(){
       ctx.setLineDash([6,4]);ctx.strokeStyle='#dcff41';ctx.lineWidth=2;ctx.stroke()
       ctx.restore()
     }
+    if(state.guard53)read53(ctx,state,projectBall)
     if(state.phase==='aim')runs33(ctx,state,projectBall,state.time)
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
@@ -7251,13 +7918,13 @@ function drawField(){
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
   if(aim&&state.hint31&&!state.events.length)caption=state.hint31
   if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
-  if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
+  if(state.kind==='incoming'&&!end)caption=!state.guard53?'Przesuń palcem w kierunku biegu':!state.target?state.hint31:state.guard53.gone?'Strzał!':state.message
   if(career?.curl47&&bends47(state)&&state.elapsed>.05)caption='Przesuń palcem w bok · podkręć piłkę w locie'
   if(drag?.mate&&aim)caption=drag.mate.y<(offsideLine31(state)??-9)-.01?'Partner na spalonym · cofnij go za linię':'Ustaw partnera · do 6 m od pozycji wyjściowej'
   if(drag&&aim&&!drag.base){

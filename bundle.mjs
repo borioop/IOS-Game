@@ -13,7 +13,7 @@ export const bundle=(names,change=(name,text)=>text)=>names.map(name=>{
 }).join('\n')
 // The page of the match and the page of the career, before images are resolved.
 export const matchPage=change=>read('index.html').replace('<script type="module" src="main.mjs"></script>',
-  ()=>'<script type="module">const modules={};\n'+bundle(['health','weather','physics','attributes','keeper','squad','duel','plays33','chain','frame31','game','scenarios','clock31','side50','commentary','pens47','match','fx','sounds','approved','match19','match20','match32','samples34','cues32','stadiumAudio','choice47','view','contact','strikeView','practice','brief43','main'],change)+'</script>')
+  ()=>'<script type="module">const modules={};\n'+bundle(['health','weather','physics','attributes','real53','guard53','keeper','squad','duel','plays33','chain','frame31','game','scenarios','own53','clock31','side50','commentary','pens47','match','fx','sounds','approved','match19','match20','match32','samples34','cues32','stadiumAudio','choice47','view','contact','strikeView','practice','brief43','main'],change)+'</script>')
 // One rule of style for every photo a36-NAME.webp.
 export const photoNames=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-([\w-]+)\.webp$/.exec(f)?.[1]??[]).sort()
 // A flat card cuts a photo at the top and bottom. Faces are high, these subjects are low.
@@ -24,4 +24,4 @@ export const careerPage=engine=>read('hub.template')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
   .replace('/* ART36 */',photos)
   .replace('/* ENGINE */',()=>engine)
-  .replace('/* APP */',()=>bundle(['side50','weather','health','character','episodes','panorama','look48','shop','league','season26','names42','ratings31','transfers31','growth35','money35','venues','world40','gala52','world','ads46','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','stories','life','contracts','career48','career','choice47','sense50','todo51','scene52','legal51','poster361','words44','rules44','lang44','ease44','hub']))
+  .replace('/* APP */',()=>bundle(['side50','weather','health','real53','character','episodes','panorama','look48','shop','league','season26','names42','ratings31','transfers31','growth35','money35','venues','world40','gala52','world','ads46','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','stories','life','contracts','career48','career','choice47','sense50','todo51','scene52','legal51','poster361','words44','rules44','lang44','ease44','hub']))

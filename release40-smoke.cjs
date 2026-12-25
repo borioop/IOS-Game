@@ -39,6 +39,8 @@ const fs=require('node:fs')
    await p.evaluate(c=>{localStorage.clear();localStorage['ot.szatnia.1.1']=JSON.stringify(c)},save)
    await p.reload();await p.waitForTimeout(250)
   }
+  // v52: the scenes after a final or a gala come before the summary of the season.
+  const scenes=async()=>{while(await p.locator('.scene52').count())for(const id of ['open52','answer52x0','scene52x']){const b=p.locator('[data-id='+id+']');if(await b.count())await b.tap()}}
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
   const snap=async(name,target,full)=>shots&&(target?p.locator(target).first():p).screenshot({path:shots+'/'+name+'-'+width+'.png',...(full?{fullPage:true}:{})})
   const fits=root=>p.evaluate(root=>({wide:document.body.scrollWidth-document.documentElement.clientWidth,
@@ -61,7 +63,7 @@ const fs=require('node:fs')
   await p.$eval('#boards select',(s,i)=>{s.value=i;s.dispatchEvent(new Event('change',{bubbles:true}))},String(history));await p.locator('.chron40').scrollIntoViewIfNeeded();await p.waitForTimeout(200)
   assert.ok(await p.locator('.chron40 div').count()>=3);assert.deepEqual(await fits('.chron40'),good);await snap('chronicle')
   // A bankrupt club: no way back, only new offers.
-  await open(market);await p.waitForTimeout(200)
+  await open(market);await scenes();await p.waitForTimeout(200)
   assert.equal(await p.locator('[data-id=continue]').count(),0)
   assert.ok((await p.locator('main').innerText()).includes('Klub stracił płynność'))
   await p.getByText('Klub stracił płynność').scrollIntoViewIfNeeded();await snap('fold')

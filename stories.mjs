@@ -326,7 +326,7 @@ export function storyRound(c,r){
   if(r.goals>=3)c.triples=(c.triples||0)+1
   if(r.score[0]>r.score[1])c.firstWin=true
   const totals=c.totals??={}
-  for(const [key,n] of Object.entries({passes:r.completedPasses,duels:r.wonDuels,tackles:r.tackles,campaigns:r.campaigns?.length})){
+  for(const [key,n] of Object.entries({passes:r.completedPasses,duels:r.wonDuels,tackles:(r.tackles||0)+(r.guards53||0),campaigns:r.campaigns?.length})){
     totals[key]=(totals[key]||0)+(n||0)
   }
   collect(c)

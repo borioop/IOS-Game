@@ -34,7 +34,7 @@ test('rookies have no free kicks or penalties across successive match moments',(
    }
  }
  c.ability[4]=100
- assert.ok(duties(c).free&&!duties(c).penalty)
+ assert.ok(duties(c).free&&duties(c).penalty,'one skill decides both')
  c.played=20;c.ties[0]=c.ties[1]=80
  assert.ok(duties(c).captain&&duties(c).penalty)
  c.ties[0]=30

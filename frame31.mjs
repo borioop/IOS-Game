@@ -44,6 +44,12 @@ export function camera31(state,w,h){
     const k=ratio*zoom*(1-tilt*(b.y-offset))/span
     depth=1/(k+tilt)
   }
+  // v53: work in front of our own goal shows that goal, still and whole.
+  const guard=!pass&&state.guard53&&state.guard53.kind!=='cut'?state.guard53:null
+  if(guard){
+    offset=clamp(Math.min(guard.from?.y??b.y,hero.y)-(guard.shot?13:15),0,80)
+    depth=107-offset
+  }
   // Near a corner flag (either side) the camera widens towards the goal.
   // Signed: negative on the left, positive on the right.
   if(wing){
@@ -54,7 +60,7 @@ export function camera31(state,w,h){
   // v33: a passing stage is framed around the ball and the partners who offer
   // themselves. Once the ball is on its way the picture travels with it.
   const eye=pass&&state.look33!=null?(state.phase==='aim'?state.look33:b.x*.75+state.look33*.25):null
-  return {offset,depth,zoom,look:clamp(b.x,-26,26),wide,tilt,wing,...(eye==null?{}:{eye})}
+  return {offset,depth,zoom,look:clamp(guard?.shot?b.x*.35+hero.x*.45:b.x,-26,26),wide,tilt,wing,...(eye==null?{}:{eye})}
 }
 // Ground projection of one camera position.
 export function lens31({offset,depth,zoom:baseZoom,look,wide,tilt,eye},b,w,h,wing=0){

@@ -1,4 +1,5 @@
 import {profile} from './attributes.mjs'
+import {against53,at53} from './real53.mjs'
 
 // Duel screen. Attack: one defender against you. Defence: two attackers against
 // you. You steer freely (forwards, back, sideways). The finger sets a target
@@ -212,7 +213,8 @@ function beaten(s){
   const random=random_(s)
   const runner=s.defenders[0]
   const distance_=Math.abs(s.hero.x-runner.x)+Math.max(0,runner.y-s.hero.y)
-  const chance=clamp(.3+.35*(s.finishAccuracy??.6)+.05*distance_-.3*(s.keeper.skill-.6),.12,.8)
+  // v53: their striker against our keeper, not the other way round.
+  const chance=s.real53?against53(s.real53,distance_):clamp(.3+.35*(s.finishAccuracy??.6)+.05*distance_-.3*(s.keeper.skill-.6),.12,.8)
   const roll=random()
   s.enemyOutcome=roll<chance?'goal':roll<chance+(1-chance)*.6?'save':'wide'
   s.beatenBy=runner.number

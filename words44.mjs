@@ -485,7 +485,6 @@ Wygrana w klubie po 10 występach w jego barwach|A win for a club after 10 appea
 Gol lub asysta mimo remisu albo porażki|A goal or an assist despite a draw or a defeat
 Gol albo asysta przy aktywnej umowie sponsorskiej|A goal or an assist with an active sponsor deal
 Sponsorzy|Sponsors
-Co najmniej 2 udane odbiory|At least 2 successful tackles
 Energia +3%|Energy +3%
 Nasz napastnik uderza z dystansu. Tuż obok słupka!|Our forward shoots from distance. Just past the post!
 Bramkarz rywali łapie dośrodkowanie z prawej strony.|Their keeper catches the cross from the right.
@@ -5072,10 +5071,7 @@ Im wyżej, tym większa wypłata sponsora po meczu|The higher it is, the more th
 Dyspozycja|Condition
 Zaczniesz mecz ze zmęczeniem|You start the match with fatigue of
 Biegasz wolniej o|You run slower by
-Zaczniesz mecz w pełni sił|You start the match at full strength
 Celność zagrań|Accuracy of play
-pkt. Liczy się pięć ostatnich ocen|pts. The last five ratings count
-z 20 pkt|of 20 pts
 Najbliższy mecz|Next match
 Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|That is how many actions you get. The team, OVR and work rate decide
 Biegasz do|You run up to
@@ -5083,13 +5079,10 @@ m/s. Pomaga w dryblingu i dobiegu|m/s. It helps in dribbling and in reaching the
 Najmocniejszy strzał to|Your hardest shot reaches
 skali|of the scale
 Podkręcasz piłkę na|You bend the ball at
-Rzuty karne od|Penalties from
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
 Zasięg podania|Pass range
-Trener daje ci piłkę przy rzutach wolnych|The coach gives you the ball at free kicks
-Trener odda ci rzuty wolne od|The coach will give you free kicks from
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
@@ -5121,7 +5114,7 @@ Twoja kolej|Your turn
 Podania do zapamiętania|Passes to remember
 Co to zmienia?|What does it change?
 Twoje liczby i ich działanie|Your numbers and what they do
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. You practise free kicks in training, while penalties and volleys improve technique.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. Free kicks and penalties depend on the Free kicks skill, which you practise in training.
 Rozmowa z trenerem|A talk with the coach
 Wkręty|Long studs
 W deszczu i na śniegu technika +8, szybkość|In rain and on snow technique +8, speed
@@ -5258,4 +5251,90 @@ Najlepsze miejsce w głosowaniu na Kryształową Piłkę|Best finish in the Crys
 Do zdobycia|Still to win
 przewaga|lead
 i inne|and others
+Piłka odskakuje partnerowi!|Your team-mate lets the ball run away!
+Zablokowany strzał!|Shot blocked!
+Gol dla rywali|Opponents score
+Nasz bramkarz broni!|Our keeper saves!
+Strzał rywala obok bramki|Their shot goes wide
+Rywal wygrywa drugą piłkę|An opponent wins the second ball
+Główka do partnera!|Headed to a team-mate!
+Czyste wyjście z obrony!|Played cleanly out of defence!
+Przechwyt i celne podanie!|Interception and a good pass!
+Piłka wpada do naszej bramki|The ball goes into our own net
+Wybite na rzut rożny|Cleared for a corner
+Wybite na aut!|Cleared into touch!
+Rywale grają dalej|Opponents keep the ball
+Wybite daleko od bramki!|Cleared well away from goal!
+Rywal zabiera Ci piłkę pod bramką|An opponent robs you in front of goal
+Strata pod własną bramką|Ball lost in front of our goal
+Rywal dochodzi do strzału|An opponent gets a shot away
+Główka obronna · wybij z lewej|Defensive header · clear it from the left
+Główka obronna · wybij z prawej|Defensive header · clear it from the right
+Główka obronna|Defensive header
+wybij z lewej|clear it from the left
+wybij z prawej|clear it from the right
+Główka obronna · wybij|Defensive header · clear it
+wybij|clear it
+Wybij głową daleko od bramki albo do partnera|Head it far from goal or to a team-mate
+Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Their cross from the left. You jump for it in your own box!
+Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Their cross from the right. You jump for it in your own box!
+Dośrodkowanie rywali|Opposition cross
+Wyskakujesz we własnym polu karnym!|You jump for it in your own box!
+Wybij piłkę|Clear the ball
+Wybij piłkę daleko albo zagraj do partnera|Clear it long or find a team-mate
+Piłka spada pod Twoje nogi we własnym polu karnym, a rywale już dobiegają!|The ball drops at your feet in your own box and opponents are closing in!
+Zablokuj strzał|Block the shot
+Przesuń palcem w stronę, w którą leci strzał|Swipe towards the side the shot is going
+Rywal składa się do strzału z|An opponent shapes to shoot from
+metrów. Jesteś ostatni przed bramkarzem!|metres. You are the last man in front of the keeper!
+Pilnuj napastnika|Mark the striker
+Rywal dogrywa wzdłuż bramki. Wejdź przed napastnika!|They play it across the goal. Get in front of the striker!
+Rywale rozgrywają piłkę na naszej połowie. Czytaj podanie!|They are passing it around in our half. Read the pass!
+Bramkarz wyłapuje dośrodkowanie|The keeper claims the cross
+Bramkarz piąstkuje!|The keeper punches it clear!
+Piłka przechodzi pod rękami!|It goes under his hands!
+Przechwyt! Zagraj pierwsze podanie|Interception! Play the first pass
+Rzucasz się pod strzał i blokujesz piłkę ciałem!|You throw yourself in front of the shot and block it!
+Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.|Block! It comes off you and the danger is over.
+Wygrywasz powietrze i zgrywasz piłkę do partnera.|You win it in the air and nod it to a team-mate.
+Czysta główka prosto do kolegi. Wychodzimy z opresji.|A clean header straight to a team-mate. We are out of trouble.
+Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Under pressure you find a team-mate. We play out calmly.
+Żadnej paniki. Celne podanie spod własnej bramki.|No panic. A good pass from in front of our own goal.
+Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!|You read the pass, take the ball and release a team-mate at once!
+Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.|Interception and first pass forward. That is how counters begin.
+Przecinasz podanie. Akcja rywali skończona.|You cut out the pass. Their attack is over.
+Wybijasz piłkę daleko poza pole karne.|You clear it far out of the box.
+Mocne wybicie. Obrona może się wreszcie wysunąć.|A big clearance. The back line can finally push up.
+Wybijasz piłkę na aut. Bezpiecznie.|You put it into touch. Safety first.
+Ratujesz sytuację kosztem rzutu rożnego.|You save the day at the cost of a corner.
+Rywale mijają Cię podaniem i grają dalej.|They pass it around you and play on.
+Podanie przechodzi obok. Trzeba wracać.|The pass goes by. Time to track back.
+Niebezpieczeństwo zażegnane.|Danger averted.
+Rywale utrzymują się przy piłce.|They keep possession.
+Piłka zostaje w polu karnym i rywal składa się do strzału…|The ball stays in the box and an opponent shapes to shoot…
+Tracisz piłkę pod własną bramką i rywal strzela…|You lose it in front of our goal and an opponent shoots…
+Napastnik jest przy piłce pierwszy i strzela…|The striker gets there first and shoots…
+Tracisz piłkę i rywal rusza na bramkę…|You lose the ball and an opponent drives at goal…
+Rywal dochodzi do strzału…|An opponent gets a shot away…
+Rywal uderza obok Ciebie…|An opponent shoots past you…
+…i pewnie wykańcza. Gol dla rywali.|…and finishes with ease. Opponents score.
+…strzela przy słupku. Gol dla rywali.|…and finds the corner. Opponents score.
+…ale nasz bramkarz broni strzał!|…but our keeper saves!
+…i uderza obok bramki.|…and puts it wide.
+Obrona i atak rywali|Rival defence and attack
+Ukrywa strzał do końca|Hides the shot to the last
+Strzela bez przyjęcia|Shoots first time
+Szuka miejsca do strzału|Looks for room to shoot
+Długo składa się do strzału|Slow to get a shot away
+Akcje w obronie|Defensive plays
+Co najmniej 2 udane akcje w obronie|At least 2 good defensive plays
+Strzał!|Shot!
+Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|You start the match at full strength. Tiredness tells below 60%
+pkt, technika i podania|pts, technique and passing
+Liczy się pięć ostatnich ocen|The last five ratings count
+z 20 pkt. W ważnej chwili strzałka mniej drży|of 20 pts. At a big moment your aim shakes less
+Im wyższa, tym łatwiej trafić czysto w piłkę|The higher it is, the easier it is to strike the ball cleanly
+Wykonujesz rzuty wolne i karne|You take free kicks and penalties
+Rzuty wolne i karne dostaniesz od|You get free kicks and penalties from
+Rzuty wolne i karne|Free kicks and penalties
 `

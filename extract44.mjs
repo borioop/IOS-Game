@@ -2,7 +2,7 @@
 // into the pieces that lang44.mjs looks up. The test uses it to prove that no
 // piece is missing in the English dictionary.
 import {readFileSync} from 'node:fs'
-export const matchFiles44=['health','weather','duel','plays33','chain','game','scenarios','clock31','commentary','pens47','match','fx','match19','match20','choice47','view','contact','strikeView','practice','brief43','main']
+export const matchFiles44=['health','weather','duel','plays33','chain','guard53','own53','game','scenarios','clock31','commentary','pens47','match','fx','match19','match20','choice47','view','contact','strikeView','practice','brief43','main']
 export const careerFiles44=['side50','weather','health','character','episodes','panorama','look48','shop','league','names42','ratings31','transfers31','growth35','money35','venues','world40','gala52','world','rival41','savings23','legacy35','arcs21','memory21','promises22','records27','stakes38','voice38','room38','kin37','script49','events49','gear50','bond50','joy39','stage39','brief43','dare43','form47','medals49','stories','life','contracts','career48','career','sense50','todo51','scene52','legal51','poster361','hub']
 const word=/\p{L}/u
 // String literals of a module, without comments and regular expressions.

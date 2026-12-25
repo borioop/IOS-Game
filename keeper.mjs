@@ -207,7 +207,7 @@ export function animateDive(g,dt){
   }
   const t=clamp(g.age/.235)
   const recovery=clamp((g.age-.61)/.36)
-  g.dive=g.side*Math.sin(t*Math.PI/2)*(1-recovery)
+  g.dive=g.side*Math.sin(t*Math.PI/2)*(1-recovery)*(g.stretch53??1)
   g.landing=clamp((g.age-.24)/.28)*Math.abs(g.dive)
   if(recovery===1){g.side=0;g.spring=0}
 }

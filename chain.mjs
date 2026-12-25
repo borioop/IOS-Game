@@ -4,6 +4,7 @@
 import {stepBall,drop33} from './physics.mjs'
 import {fillSquad,slot} from './squad.mjs'
 import {plays33,choose33,stage33,look33} from './plays33.mjs'
+import {at53,fumble53,dice53} from './real53.mjs'
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const gap=(p,b)=>Math.hypot(p.x-b.x,p.y-b.y)
@@ -102,7 +103,7 @@ function meeting(s,p,horizon){
 // stop and watch.
 export function advanceChain(s,dt){
   const {hero:h,ball:b,keeper:g}=s
-  const flying=Math.hypot(b.vx,b.vy)>.5,high=s.loft33&&(b.vz>0||b.z>2.3),hard=s.challenge||0
+  const flying=Math.hypot(b.vx,b.vy)>.5,high=s.loft33&&(b.vz>0||b.z>2.3),hard=s.real53?Math.max(-.35,Math.min(1.15,1.7*at53(s.real53.midfield)-.72+.35*(s.challenge||0))):s.challenge||0
   brake(h,dt)
   const teammates=s.homeKeeper?[...s.mates,s.homeKeeper]:s.mates
   let receiver=null,best=Infinity
@@ -154,6 +155,17 @@ export function advanceChain(s,dt){
   for(const p of teammates){
     if((p===s.last&&s.elapsed<.4)||gap(p,b)>.84||b.z>2.18)continue
     if(s.offside?.includes(p))return stop(s,'Spalony')
+    // v53: a poor first touch, more often after a hard pass on wet grass.
+    if(s.real53&&!p.gk){
+      if(p.miss53!=null&&s.time-p.miss53<.42)continue
+      const speed=Math.hypot(b.vx,b.vy,b.vz)
+      if(p.miss53==null&&fumble53(s.real53,speed,s.real53.wet,s.seed??1,p.number)){
+        p.miss53=s.time
+        Object.assign(b,{vx:b.vx*.34+(dice53(s.seed??1,p.number,5)-.5)*3.4,vy:b.vy*.34,vz:Math.min(1.6,speed*.09),z:Math.min(.5,b.z),spin:0})
+        s.message='Piłka odskakuje partnerowi!'
+        continue
+      }
+    }
     s.fx?.push({kind:'trap',x:b.x,y:b.y,z:b.z,power:Math.min(1,Math.hypot(b.vx,b.vy)/20)})
     linked33(s,p)
     Object.assign(b,{x:p.x,y:p.y-.45,z:.11,vx:0,vy:0,vz:0})

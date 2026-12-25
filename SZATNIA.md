@@ -162,6 +162,14 @@ Karta Graj pokazuje opcjonalne akcje na tę kolejkę (`todo51.mjs`): trening, re
 
 Wygrany finał, mistrzostwo, awans i przegrany finał mają scenę na cały ekran z jedną decyzją (`gala52.mjs` to zasady, `scene52.mjs` wygląd). Gala z kopertą czeka przed podsumowaniem sezonu. Gablota i podsumowanie pokazują zdjęcia nagród `assets/t52-*.webp`, a sceny zdjęcia `assets/s52-*.webp`.
 
+## Wersja 53 · rywal ma swoją klasę
+
+- `real53.mjs` zamienia siłę obu drużyn i zawodnika na metry, sekundy i szanse. Mecz bez kariery gra się po staremu.
+- `own53.mjs` buduje pięć sytuacji pod własną bramką, a `guard53.mjs` rozstrzyga, co się stało z zagrożeniem.
+- Strzał zapisuje się w chwili kopnięcia, więc zamknięcie gry go nie cofa.
+- Zawodnika meczu wybiera `world.mjs` spośród wszystkich po policzeniu ocen.
+- Opis i pomiary: `AUDYT-v53.md`. Testy: `release53.test.mjs`, `release53-smoke.cjs`.
+
 ## Do wydania na iOS
 
 1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).

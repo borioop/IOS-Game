@@ -31,7 +31,7 @@ import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,
 import {hash31} from './transfers31.mjs'
 import {train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
-import {why47,wave47,run47,roundRun47,count47,bonus47} from './form47.mjs'
+import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -157,7 +157,7 @@ export function duties(c,national=upcoming(c)?.national){
   // The coach's own man gets the ball a little earlier than the numbers say.
   const ease=!national&&w&&c.ties[0]>=85?ease50:0
   const best=w?w.power[national?w.nation:w.me]-ease:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
-  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[2]>=best}
+  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[4]>=best}
 }
 // Finals are played on neutral ground, everything else at the host's home.
 const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']
@@ -249,9 +249,17 @@ export function setup(c){
     config.keeper=gloves41(units.keeper,challenge)
     config.sharp41=sharp41(units.defence,challenge)
     config.units41=units
+    // v53: our own keeper behind the player, and how well his partners play.
+    const mine=units41(c,me)
+    config.own53={keeper:mine.keeper,quality:Math.max(1,Math.min(99,home.level+support*8))}
+    config.rights.units53=units
+    config.calm53={morale:c.morale,form:c.form,focus:[1,3].includes(c.shop?.drink),skilled:level47(c.style47?.set||0)}
     const rivalStar=leaders(c,t).find(p=>p.club===opponent&&p.g>0)
     if(rivalStar)config.rivalStar={name:rivalStar.name,goals:rivalStar.g}
     config.opponent.defense=Math.min(100,units.defence+15)
+    // v53: the home crowd carries, and form is felt in the feet, not only in the head.
+    if(game.home&&!config.neutral50)config.skill+=.012
+    for(const k of ['finishing','passing','dribbling','technique','composure','heading'])config.attrs[k]=Math.min(1,config.attrs[k]*(1+.006*c.form))
     // v49: what the player agreed to off the pitch.
     const m=mods49(c)
     config.skill=Math.max(.31,config.skill+m.skill)
@@ -384,7 +392,6 @@ export function settle(c,r){
     const chased=game.t.kind==='league'?leaders(c,game.t).find(p=>p.id):null
     const stars=c.world.stars,sky=climate(r.seed,45,place31(c,game))
     register(c,game,r)
-    feats49(c,r,game,stake,before,c.world.stars>stars,{land:tools40.country(c.world.me),tier:tools40.tier(c.world),captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])
     if(c.support==='morale')c.morale=Math.max(before.morale,c.morale)
@@ -417,7 +424,10 @@ export function settle(c,r){
     if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
     r.captain52=!!captainBonus
     round52(c,r,{name:team(game.opponent),national:game.national})
+    const tier=tools40.tier(c.world),land=tools40.country(c.world.me)
     complete(c,r);note('Nagrody i tytuły')
+    // After the awards are given, so that the player of the match counts too.
+    feats49(c,r,game,stake,before,c.world.stars>stars,{land,tier,captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
       if(plus>0)r.rival48={name:chased.name,plus,g:chased.g+plus}

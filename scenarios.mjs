@@ -10,6 +10,7 @@ import {setupStage} from './chain.mjs'
 import {DEEP33,MID33} from './plays33.mjs'
 import {fillSquad} from './squad.mjs'
 import {holdLine31,onScreen31} from './frame31.mjs'
+import {tight53,wall53} from './real53.mjs'
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const grid=(a,b,step)=>{
@@ -17,7 +18,7 @@ const grid=(a,b,step)=>{
   for(let v=a;v<=b+1e-9;v+=step)out.push(Math.round(v*100)/100)
   return out
 }
-const set=(p,x,y)=>Object.assign(p,{x:clamp(x,-33,33),y:clamp(y,1.3,103),vx:0,vy:0,jump:0})
+export const set=(p,x,y)=>Object.assign(p,{x:clamp(x,-33,33),y:clamp(y,1.3,103),vx:0,vy:0,jump:0})
 const sideName=side=>side<0?'z lewej':'z prawej'
 // The keeper stands on or near his line, closer than any outfield player may.
 const keep=(g,x,y)=>Object.assign(g,{x,y,vx:0,vy:0})
@@ -41,7 +42,7 @@ function toward(h,a,b){
 // moves and the wall stands shoulder to shoulder on purpose. Partners (and
 // everyone at a penalty) only step sideways or back, rivals sideways or
 // towards their goal: nobody who is onside, or outside the box, leaves it.
-function spread(s){
+export function spread(s){
   const field=[...s.mates,...s.defenders]
   const order=[s.hero,...field.filter(p=>p.wall),...field.filter(p=>!p.wall&&!p.extra),...field.filter(p=>p.extra&&!p.wall)]
   for(let k=0,moved=true;k<12&&moved;k++){
@@ -104,7 +105,7 @@ export function fairPress(s){
 
 // Keep the players the highlight needs, place them, then fill both teams to
 // eleven around the new ball position.
-function restage(s,place,after){
+export function restage(s,place,after){
   s.mates=s.mates.filter(p=>!p.extra)
   s.defenders=s.defenders.filter(p=>!p.extra)
   s.homeKeeper=null
@@ -590,6 +591,49 @@ export function setupOf(type,variant){
   return id+(variant%KINDS[type].count)
 }
 
+// Settle the full squads: apart, and partners onside in open play.
+export function settled53(s){
+  spread(s)
+  if(s.restart&&s.restart!=='free')return s
+  // Each step can disturb the one before: repeat until nobody moves.
+  for(let k=0,last;k<10;k++){
+    holdLine31(s)
+    onside(s)
+    spread(s)
+    const now=s.players.reduce((n,p)=>n+p.x*3.7+p.y,0)
+    if((now===last||k===6)&&!untangle(s))break
+    last=now
+  }
+  return s
+}
+// v53: the back line of a career match. Good defenders stand on the toes of the
+// player, poor ones a step away, and the wall grows with them.
+export function line53(s,level,edge,roll){
+  if(s.duelPlayers||s.guard53||s.chain&&!s.counter31||s.kind==='incoming')return s
+  if(s.restart==='free'&&s.kind53==='free'){
+    const want=wall53(level,Math.hypot(s.ball.x,s.ball.y),roll),wall=s.defenders.filter(p=>p.wall)
+    const [a,b]=wall,dx=b.x-a.x,dy=b.y-a.y,mid={x:(wall[0].x+wall.at(-1).x)/2,y:(wall[0].y+wall.at(-1).y)/2}
+    const spare=s.defenders.filter(p=>!p.wall).sort((p,q)=>Math.hypot(p.x-mid.x,p.y-mid.y)-Math.hypot(q.x-mid.x,q.y-mid.y))
+    while(wall.length<want&&spare.length>3){const p=spare.shift();p.wall=true;delete p.extra;wall.push(p)}
+    while(wall.length>want){const p=wall.pop();delete p.wall;p.extra=true;set(p,mid.x+(mid.x>0?-4:4),Math.max(5,mid.y-5))}
+    wall.forEach((p,i)=>set(p,mid.x+dx*(i-(want-1)/2),mid.y+dy*(i-(want-1)/2)))
+    s.message=s.message.replace(/mur \d/,'mur '+want)
+    s.intro=s.intro.replace(/W murze \d/,'W murze '+want)
+    return settled53(s)
+  }
+  if(s.restart)return s
+  const k=tight53(level,edge)
+  for(const p of s.defenders){
+    if(p.extra||p.wall)continue
+    const dx=p.x-s.hero.x,dy=p.y-s.hero.y,d=Math.hypot(dx,dy)
+    // Never closer than an arm's length and nobody is dragged across the box.
+    if(d>11)continue
+    const n=Math.max(1.5,d*k)/d
+    set(p,s.hero.x+dx*n,s.hero.y+dy*n)
+  }
+  return settled53(s)
+}
+
 // Builds the starting state of one setup. Wind, keeper form and the finish of
 // partners stay continuous and come from the seed.
 export function build(id,seed=0,shape=[0,0]){
@@ -601,19 +645,7 @@ export function build(id,seed=0,shape=[0,0]){
   s.keeper.skill=.56+random()*.38
   kind.build(s,options)
   if(!s.duelPlayers){
-    // Settle the full squads: apart, and partners onside in open play.
-    spread(s)
-    if(!s.restart||s.restart==='free'){
-      // Each step can disturb the one before: repeat until nobody moves.
-      for(let k=0,last;k<10;k++){
-        holdLine31(s)
-        onside(s)
-        spread(s)
-        const now=s.players.reduce((n,p)=>n+p.x*3.7+p.y,0)
-        if((now===last||k===6)&&!untangle(s))break
-        last=now
-      }
-    }
+    settled53(s)
   }
   if(!s.restart&&!s.chain&&kind.base!==5){
     const step=random()*.5-.25
@@ -639,9 +671,22 @@ const weights47=Object.fromEntries(Object.entries(mix47).map(([role,groups])=>[r
   return share?119*share*k.weight/names.split(' ').reduce((n,name)=>n+KINDS.find(x=>x.name===name).weight,0):0
 })]))
 export const fits47=(name,role)=>!weights47[role]||weights47[role][KINDS.findIndex(k=>k.name===name)]>0
-export function plan(seed,role){
+// v53: a strong side gives its player clear chances, a weak one makes him run
+// after the ball. A man who takes the free kicks and penalties sees more of them.
+const clear53=['breakaway','rebound','angle','overload','cutback','cross'],toil53=['defend','intercept','chainDeep']
+export const tilt53=rights=>rights?.units53?{edge:Math.round((rights.edge||0)*3)/3,free:!!rights.free,penalty:!!rights.penalty}:undefined
+function lean53(name,tilt){
+  if(!tilt)return 1
+  // A loose ball in front of an open goal is rarer than a pass into the box.
+  if(clear53.includes(name))return (name==='rebound'?.5:name==='breakaway'?.8:1)*(1+.55*tilt.edge)
+  if(toil53.includes(name))return 1-.5*tilt.edge
+  if(name==='free')return tilt.free?1.9:1
+  if(name==='penalty')return tilt.penalty?1.7:1
+  return 1
+}
+export function plan(seed,role,tilt){
   seed>>>=0
-  const own=weights47[role],key=own?role+seed:seed
+  const own=weights47[role]?.map((n,i)=>n*lean53(KINDS[i].name,tilt)),key=own?role+seed+(tilt?[tilt.edge,tilt.free,tilt.penalty].join():''):seed
   if(plans.has(key))return plans.get(key)
   const weight=t=>own?own[t]:KINDS[t].weight,most=t=>own&&own[t]>16?3:KINDS[t].max
   const random=generator(seed^0x5bd1e995)
@@ -660,6 +705,11 @@ export function plan(seed,role){
     let setup=setupOf(type,Math.floor(random()*KINDS[type].count))
     // A midfielder shoots from a distance.
     if(role==='Pomocnik'&&KINDS[type].name==='shot')for(let k=0;k<30&&decode(setup).options.y<19;k++)setup=setupOf(type,Math.floor(random()*KINDS[type].count))
+    // v53: against a better side the shots come from further out.
+    else if(tilt?.edge&&KINDS[type].name==='shot'){
+      const other=setupOf(type,Math.floor(random()*KINDS[type].count)),far=id=>decode(id).options.y
+      if(random()<Math.abs(tilt.edge)&&(tilt.edge<0?far(other)>far(setup):far(other)<far(setup)))setup=other
+    }
     list.push({type,setup})
   }
   if(plans.size>256)plans.delete(plans.keys().next().value)

@@ -7,6 +7,7 @@ import {leagues} from './season26.mjs'
 import {potential35} from './growth35.mjs'
 import {chemistry} from './character.mjs'
 import {seen50} from './choice47.mjs'
+import {tired53,spin53} from './real53.mjs'
 const dec=(n,d=1)=>n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})
 const signed=(n,d=1)=>(n<0?'−':'+')+dec(Math.abs(n),d)
 export function sense50(c){
@@ -23,17 +24,17 @@ export function sense50(c){
    ['Sponsorzy',c.ties[4]||0,(c.ties[4]||0)<33?'Poniżej 33 pkt marka zrywa umowę':'Im wyżej, tym większa wypłata sponsora po meczu']
   ]],
   ['Dyspozycja',[
-   ['Energia',c.energy+'%',tired?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(tired*.45)+'%':'Zaczniesz mecz w pełni sił'],
-   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt. Liczy się pięć ostatnich ocen'],
-   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt'],
+   ['Energia',c.energy+'%',tired>40?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(45*tired53(tired/100))+'%':'Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%'],
+   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt, technika i podania '+signed(c.form*.6)+'%. Liczy się pięć ostatnich ocen'],
+   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt. W ważnej chwili strzałka mniej drży'],
    ...(next?[['Najbliższy mecz',next.limit,'Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie']]:[])
   ]],
   ['Umiejętności',[
    ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
    ['Siła',a[1],'Najmocniejszy strzał to '+Math.round(100*(.35+.65*(.38+a[1]*.006)))+'% skali'],
-   ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*(.3+.7*(.38+a[2]*.006)))+'%. Rzuty karne od '+club.best+' pkt'],
+   ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*spin53(.38+a[2]*.006))+'%. Im wyższa, tym łatwiej trafić czysto w piłkę'],
    ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Zasięg podania '+Math.round(100*(.65+.35*a[3]/100))+'%'],
-   ['Wolne',a[4],club.free?'Trener daje ci piłkę przy rzutach wolnych':'Trener odda ci rzuty wolne od '+club.best+' pkt']
+   ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[
    ['OVR',Math.round(ovr),'Dokłada '+dec(ovr*.049)+' akcji w meczu i ustala twoją rolę w nowym klubie'],

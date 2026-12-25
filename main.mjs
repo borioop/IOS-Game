@@ -9,11 +9,12 @@ import {create, press, act, update, next, intent, offsideLine31, landing33} from
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact} from './contact.mjs'
-import {arrow,closeup,strikeFlash,runs33,target33} from './strikeView.mjs'
+import {arrow,closeup,strikeFlash,runs33,target33,read53} from './strikeView.mjs'
 import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
 import {seat50,turn50} from './side50.mjs'
+import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53} from './real53.mjs'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('canvas'), ctx=canvas.getContext('2d')
@@ -171,7 +172,20 @@ function record(s){
     if(won&&s.initialDuel==='tackle')report.tackles++
     log(s.initialDuel,!!won,won?2:-1)
   }
-  const kicks=events.filter(e=>e.contact&&e.number===s.hero.number)
+  const all=events.filter(e=>e.contact&&e.number===s.hero.number),guard=s.guard53
+  // v53: work in front of our own goal is counted by what became of the danger.
+  if(guard){
+    const kind=guard.kind==='block'?'block':['cut','mark'].includes(guard.kind)?'intercept':'clear'
+    const ok=kind==='block'?!!guard.blocked:kind==='intercept'?!!guard.won:!!guard.good
+    if(ok)report.guards53=(report.guards53||0)+1
+    log(kind,ok,ok?kind==='block'?2.5:2:-1,{own:true})
+    if(all.length&&all[0].kind==='pass'){
+      report.passes++
+      if(s.receiver){report.completedPasses++;report.success++;report.points+=.5}
+    }
+    if(s.enemyOutcome==='goal')report.points--
+  }
+  const kicks=guard?[]:all
   for(const [index,e] of kicks.entries()){
     const i=events.indexOf(e)
     const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
@@ -198,11 +212,14 @@ function record(s){
     // v49: what the medals want to know about a goal, a pass and the frame.
     const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
     const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
-    log(e.kind,ok,goal?5:ok?key?2:pass&&distance>15?1.5:1:-1,{distance,restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
+    // A clean chance that does not go in is remembered.
+    const wasted=!pass&&!goal&&clear53(s)&&index===0&&!s.pen47
+    if(wasted)report.wasted53=(report.wasted53||0)+1
+    log(e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
-  if(!kicks.length&&!s.initialDuel)log('miss',false,-1)
+  if(!kicks.length&&!s.initialDuel&&!guard)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
-  const rate={low:.65,medium:1,high:1.45}[report.workRate]||1
+  const rate=(career.units41?{low:.62,medium:1.08,high:1.75}:{low:.65,medium:1,high:1.45})[report.workRate]||1
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
@@ -498,25 +515,18 @@ function halfTime(s){
 function result(s){
   showFeed(report.finalLines,()=>parent.postMessage({otReport:report},'*'),{label:'Podsumowanie →',auto:false})
 }
-// v47: what the player has done often he does a little better.
-function practised47(s,own){
-  const a=s.attrs,far=Math.hypot(s.ball.x,s.ball.y)>17
-  a.finishing+=s.restart?own.set:far?own.range:own.finish
-  a.heading+=own.head
-  a.dribbling+=own.dribble
-  a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
-}
-function applyPace(s){
-  const boost=report.workRate==='high'?1.14:report.workRate==='low'?.88:1
-  s.attrs.speed=Math.min(1,career.attrs.speed*boost)
-  s.attrs.acceleration=Math.min(1,career.attrs.acceleration*boost)
-}
 const paceLabels={low:'Niska',medium:'Średnia',high:'Wysoka'}
 $('#pace').onclick=()=>{
   if(!feed?.moment)return
   const keys=['low','medium','high']
+  const s=feed.moment,from=s.base53??={limit:s.limit,rate:report.workRate}
   report.workRate=keys[(keys.indexOf(report.workRate)+1)%3]
-  applyPace(feed.moment)
+  pace53(s,career,report.workRate)
+  // v53: who runs more is where the ball is a little more often, from now on.
+  if(!s.bonus&&!s.extra47){
+    s.limit=Math.max(s.index+1,Math.min(12,from.limit+keys.indexOf(report.workRate)-keys.indexOf(from.rate)))
+    s.final=s.index===s.limit-1
+  }
   feed.auto=false
   $('#pace').textContent='Intensywność\n'+paceLabels[report.workRate]
   persist(feed.moment,'ready')
@@ -555,25 +565,14 @@ function begin(s){
     s.captain31=!practicing&&!!career.rights?.captain
     if(!practicing)s.vision50=career.vision
     s.leftFoot=career.leftFoot
-    Object.assign(s.attrs,career.attrs)
-    if(career.styles47)practised47(s,career.styles47)
-    applyPace(s)
+    outfit53(s,career,{practicing,workRate:report.workRate,fatigue:fatigue()})
     if(!practicing){
-      s.challenge=career.challenge||0
       s.weather=sky31(s.minute)
       if(career.conditions?.wind!=null)s.weather.wind=career.conditions.wind
       s.wind=s.weather.wind
       s.ball.surface=s.weather
+      if(s.real53)s.real53.wet=['rain','wet','storm','snow'].includes(s.weather.sky)
     }
-    const defense=(career.opponent?.defense??50)/100
-    s.pressing ||= !practicing && !s.restart && s.phase==='aim' && (defense>.72||s.challenge>.55)
-    s.supportRun=practicing?0:career.team?.support||0
-    s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
-    if(s.restart==='free')s.attrs.technique=career.free+(career.styles47?.set||0)
-    s.skill=career.skill
-    s.fatigue=fatigue()
-    s.keeper.skill=career.keeper
-    if(!practicing&&career.units41){s.rival41=career.sharp41;s.keeper.level41=career.units41.keeper}
     const former=s.hero.number
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
@@ -662,8 +661,7 @@ function advance(){
     report.finalLines=lines
     report.energyUsed=Math.round(report.energyUsed)
     report.energyEnd=Math.round(100*(1-fatigue()))
-    report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
-    report.manOfMatch=report.rating>=8.5&&score[0]>=score[1]
+    verdict53(score[0]>=score[1])
     persist(state,'final')
     result(state)
     return
@@ -682,6 +680,13 @@ function kicked47(){
   report.energyUsed+=1
   finish47(lines47(s.pen47,told.kicks,score),score)
 }
+// v53: the mark grows more slowly with every good action, and the player of the
+// match is chosen among all twenty-two once the table is counted (world.mjs).
+function verdict53(kept){
+  report.rating=career.units41?rating53(report.points):Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
+  if(career.units41)report.fair53=true
+  report.manOfMatch=!career.units41&&report.rating>=8.5&&kept
+}
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
@@ -691,14 +696,13 @@ function finish47(lines,score){
   report.finalLines=lines
   report.energyUsed=Math.round(report.energyUsed)
   report.energyEnd=Math.round(100*(1-fatigue()))
-  report.rating=Math.max(1,Math.min(10,Math.round(60+report.points*3)/10))
-  report.manOfMatch=report.rating>=8.5&&(a>b||score[0]>score[1])
+  verdict53(a>b||score[0]>score[1])
   persist(state,'final')
   result(state)
 }
 $('#next').onclick=advance
 // Read-only hook for automated browser checks.
-if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed}}
+if(params.has('debug'))window.game={get state(){return state},get contact(){return contact},get project(){return project},get feed(){return feed},get report(){return report}}
 if(practicing)practiceAction()
 else if(!restore())begin(career?generate(career.seed,0,career.limit,career.entry,career.rights):training?create(0):newMatch())
 
@@ -710,8 +714,19 @@ function readPull(e){
   if(career){
     const ceiling=kind==='pass'?.65+.35*(career.vision??state.attrs.vision):.35+.65*state.attrs.strength
     input.power=Math.min(input.power,ceiling*(1-.12*state.fatigue))
+    input.angle+=nerves53(kind)
   }
   return {...input,kind,dx,dy}
+}
+// v53: in the last minutes of a final the leg is heavier than on a Tuesday. The
+// arrow trembles, less with morale, technique and a drink for concentration.
+function nerves53(kind){
+  const s=state,real=s.real53
+  if(!real||!career.calm53)return 0
+  const stakes=stakes53({final:career.final32,stake:!!career.stake39,minute:s.minute,score:s.score,restart:s.restart,pens:!!s.pen47})
+  const dead=s.restart==='free'||s.restart==='penalty'?career.free:null
+  const size=shake53({stakes,calm:calm53({...career.calm53,technique:s.attrs.technique}),dead,skilled:dead==null?0:career.calm53.skilled})
+  return tremble53(size*(kind==='pass'?.6:1),s.time,s.seed||0)
 }
 let bend=0
 function finishContact(hit,reason){
@@ -721,7 +736,7 @@ function finishContact(hit,reason){
     const origin={x:state.ball.x,y:state.ball.y}
     const free=career&&!practicing&&hit.kind==='shot'&&open47(state,offsideLine31(state)??-9)
     bend=0
-    if(career)hit.spin*=hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
+    if(career)hit.spin*=state.real53?spin53(state.attrs.technique,hit.kind!=='pass'&&state.restart!=='corner'):hit.kind==='shot'&&state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
     if(career&&hit.contact&&!practicing){
       const error=hit.contact.u*.095*(state.challenge||0)
       hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
@@ -729,6 +744,8 @@ function finishContact(hit,reason){
     if(act(state,hit)&&career){
       state.events.at(-1).origin=origin
       if(free&&state.kind==='shot')state.events.at(-1).free47=true
+      // v53: the kick is taken. Closing the game now does not take it back.
+      persist(state,'ready')
     }
   }
   else{
@@ -798,7 +815,12 @@ canvas.onpointermove=e=>{
     mate.x=Math.max(-33,Math.min(33,origin.x+dx*k))
     mate.y=Math.max(1,Math.min(104,origin.y+dy*k))
   }else if(state.phase==='run')steer(e)
-  else drag.event=e
+  else{
+    drag.event=e
+    // v53: in front of our own goal the first move of the finger already counts.
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+    if(state.guard53&&state.kind==='incoming'&&!state.target&&Math.hypot(dx,dy)>26)act(state,{kind:'shot',angle:Math.atan2(dx,-dy),power:.5})
+  }
 }
 canvas.onpointercancel=()=>{drag=null}
 canvas.onpointerup=e=>{
@@ -812,7 +834,7 @@ canvas.onpointerup=e=>{
   drag=null
   if(aim.length<12)return
   if(state.kind==='incoming'){
-    act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
+    if(!state.guard53?.shot||!state.target)act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
     contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue}
     // A pass is played along the grass or over the rivals, by where it is hit.
@@ -840,6 +862,7 @@ function drawField(){
       ctx.setLineDash([6,4]);ctx.strokeStyle='#dcff41';ctx.lineWidth=2;ctx.stroke()
       ctx.restore()
     }
+    if(state.guard53)read53(ctx,state,projectBall)
     if(state.phase==='aim')runs33(ctx,state,projectBall,state.time)
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
@@ -855,13 +878,13 @@ function drawField(){
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+' · tylko podanie':state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
   if(aim&&state.hint31&&!state.events.length)caption=state.hint31
   if(state.phase==="run")caption=state.defending?"Obrona · odbierz piłkę przed linią":"Drybling 1 na 1 · Prowadź palcem"
-  if(state.kind==='incoming'&&!end)caption='Przesuń palcem w kierunku biegu'
+  if(state.kind==='incoming'&&!end)caption=!state.guard53?'Przesuń palcem w kierunku biegu':!state.target?state.hint31:state.guard53.gone?'Strzał!':state.message
   if(career?.curl47&&bends47(state)&&state.elapsed>.05)caption='Przesuń palcem w bok · podkręć piłkę w locie'
   if(drag?.mate&&aim)caption=drag.mate.y<(offsideLine31(state)??-9)-.01?'Partner na spalonym · cofnij go za linię':'Ustaw partnera · do 6 m od pozycji wyjściowej'
   if(drag&&aim&&!drag.base){

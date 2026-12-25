@@ -690,10 +690,6 @@ button.rank26{display:grid;grid-template-columns:29px 1fr auto;align-items:cente
 .mine27{background:#1b4162}
 .meta28{margin-top:8px;font-size:14px;line-height:1.55;font-weight:700;color:#e3f3ff;text-shadow:0 1px 3px #000;background:#031331bd;padding:7px 10px;border-left:3px solid var(--lime);border-radius:3px}
 .starGoal>.pano:first-child{margin:-14px -14px 14px;border-radius:0}
-.cups28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.cups28 article{background:radial-gradient(ellipse at top,#84542f66,transparent 65%),linear-gradient(150deg,#1d3657,#060f21);box-shadow:inset 0 -3px #b67a38,inset 0 0 0 1px #ffcd7d4d;border-radius:12px;text-align:center;padding:12px 8px 17px;font:18px/1.18 B;text-transform:uppercase;overflow-wrap:anywhere}
-.cups28 svg{display:block;width:52px;margin:2px auto 10px;filter:drop-shadow(0 3px 6px #0009)}
-.cups28 small{display:block;font:700 12px/1.3 system-ui;color:#ffd691;margin-bottom:6px}
 .budget23 .ticks26{margin-top:10px}
 .effect30{padding:13px 15px;border-left:3px solid var(--lime);background:linear-gradient(115deg,#24476b,#091a34);border-radius:3px 12px 12px 3px;margin:9px 0 15px}
 .effect30 b{display:block;color:var(--lime);font:23px B;text-transform:uppercase}
@@ -2023,6 +2019,187 @@ function register(c,f,r){
 
 return {incident,scope,unavailableFor,register}
 })();
+modules.real53=(()=>{
+// v53: football realism of a career match. Every number of both teams and of the
+// player is turned here into metres, seconds and chances. Pure functions: a match
+// outside a career has no `real53` and plays exactly as before.
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const mix=(a,b,t)=>a+(b-a)*clamp(t)
+// 0 is the bottom of the lowest league, 1 the final of the greatest cup.
+const at53=level=>clamp(((level??50)-10)/85)
+function dice53(...parts){
+  let x=0x811c9dc5
+  for(const p of parts)x=Math.imul(x^((p*8191)|0)^(p>>>0),0x01000193)
+  x^=x>>>15;x=Math.imul(x,0x2c1b3c6d);x^=x>>>12
+  return (x>>>0)/4294967296
+}
+// ---- the rivals ----
+// How fast a defender closes down and how long he needs to see what happens.
+const legs53=level=>({speed:mix(5.7,8.3,at53(level)),pull:mix(11,19,at53(level)),wait:mix(.34,.03,at53(level)),
+  reach:mix(3.6,6.2,at53(level)),block:mix(.35,.52,at53(level)),cut:mix(.58,.8,at53(level))})
+// How long a player may look before the nearest rival is on the ball.
+const window53=(level,pace=.68)=>mix(2.35,1.3,at53(level))*mix(.86,1.14,(pace-.4)/.6)
+// After this many seconds of standing still they come without waiting for him.
+const look53=(level,pace=.68)=>mix(6.5,3.4,at53(level))*mix(.86,1.14,(pace-.4)/.6)
+// How often the first touch comes under pressure. `edge` is my team against theirs.
+const crowded53=(level,edge=0)=>clamp(mix(.18,.72,at53(level))-.16*edge,.08,.9)
+// Defenders stand closer to the ball when they are good and we are not.
+const tight53=(level,edge=0)=>clamp(mix(1.2,.86,at53(level))+.08*edge,.8,1.28)
+const wall53=(level,distance,roll)=>Math.round(clamp((distance<20?4.2:distance<26?3.4:2.4)+mix(-1,1,at53(level))+(roll-.5)*.9,2,5))
+// ---- the rival keeper ----
+const gloves53=level=>{
+  const t=at53(level)
+  return {
+    spring:4.6*clamp((t-.16)/.84)**1.15, // metres a second he flies sideways in a dive
+    stretch:mix(.7,1,t*1.7),     // and how far he gets down to the corner
+    early:mix(-.05,.075,t),      // how much sooner he commits
+    off:mix(1.05,.06,t),         // how far from the right place he stands, metres
+    rush:mix(.35,3.1,t),         // how fast he comes out alone against a runner
+    wake:mix(1.5,.25,t),         // and how long he hesitates
+    back:mix(1.1,4.6,t),         // how fast he runs back when caught far out
+    claimX:mix(2.6,8.4,t),claimY:mix(2.4,8.6,t),claims:mix(.18,.94,t),holds:mix(.3,.92,t),
+    spill:mix(.3,.04,t),         // a ball he should hold falls to the ground
+    beaten:.34*clamp((52-(level??50))/42), // a firm shot goes through his hands
+    reads:.3*clamp(((level??50)-60)/35)    // at a penalty he reads the run-up
+  }
+}
+// Where a keeper stands: on the line that halves the goal, a little off it when
+// he is weak. A good one also takes a step or two towards a shot from a distance.
+function stand53(g,b,level,seed){
+  const k=gloves53(level),t=at53(level),d=Math.hypot(b.x,b.y)
+  const half=(Math.atan2(3.66-b.x,b.y)+Math.atan2(-3.66-b.x,b.y))/2
+  const y=clamp(mix(.6,3.7,t)*clamp((d-4)/7,.3,1),.45,Math.max(.5,Math.min(3.7,d*.36)))
+  const x=b.x+Math.tan(half)*Math.max(.1,b.y-y)
+  g.x=clamp(x,-3,3)+(dice53(seed,71)-.5)*2*k.off
+  g.y=y
+}
+// ---- the ball at the feet of a partner ----
+// A hard pass bounces off a poor foot, more often on wet grass.
+function fumble53(real,speed,wet,seed,number){
+  const p=clamp((speed-8)/17)*mix(.42,.07,real.touch)*(wet?1.75:1)
+  return dice53(seed,number,17)<p
+}
+// ---- what the player carries onto the pitch ----
+// Full strength above 60 per cent of energy, then a straight fall.
+const tired53=used=>.9*clamp((used-.4)/.6)
+// Nerves: 0 in an ordinary minute, 1 in the last kick of a final.
+function stakes53({final=false,stake=false,minute=0,score=[0,0],restart=null,pens=false}={}){
+  const close=Math.abs(score[0]-score[1])<=1&&minute>=80
+  return clamp((final?.55:stake?.32:0)+(close?.25:0)+(restart==='penalty'?.3:0)+(pens?.35:0))
+}
+const calm53=({morale=55,form=0,technique=.6,focus=false})=>clamp(.12+morale*.0058+form*.012+technique*.22+(focus?.3:0))
+// How far the arrow trembles, in radians. A dead ball asks for free-kick skill.
+function shake53({stakes=0,calm=.6,dead=null,skilled=0}){
+  const nerves=.052*stakes*(1-calm),hand=dead==null?0:.021*(1-clamp(dead))
+  return Math.max(0,(nerves+hand)*(1-.07*skilled))
+}
+const tremble53=(size,time,seed=0)=>size*(.62*Math.sin(time*5.1+seed%7)+.38*Math.sin(time*8.7+seed%11))
+// Spin a foot can give, and how forgiving the ball is.
+const spin53=(technique,shot=true)=>shot?.12+.88*technique:.3+.7*technique
+const sweet53=(technique,skilled=0)=>mix(.88,1.1,(technique-.4)/.58)*(1+.014*skilled)
+const slow53=(technique,skilled=0)=>mix(.84,1.2,(technique-.4)/.58)*(1+.012*skilled)
+// ---- after the last whistle ----
+// The first good actions lift the mark quickly, the tenth hardly at all.
+const rating53=points=>Math.round(10*clamp(points>=0?6+4.15*(1-Math.exp(-points/11.5)):6+points*.28,1,10))/10
+// A chance everybody in the ground expected to go in.
+const clear53=s=>['breakaway','rebound'].includes(s.kind53)||s.initialRestart==='penalty'
+// ---- both teams and the player, put on one highlight ----
+function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}={}){
+  Object.assign(s.attrs,career.attrs)
+  const own=career.styles47,a=s.attrs
+  if(own){
+    const far=Math.hypot(s.ball.x,s.ball.y)>17
+    a.finishing+=s.restart?own.set:far?own.range:own.finish
+    a.heading+=own.head
+    a.dribbling+=own.dribble
+    a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
+  }
+  pace53(s,career,workRate)
+  const units=practicing?null:career.units41,level=units?.defence
+  s.challenge=practicing?0:career.challenge||0
+  const defense=(career.opponent?.defense??50)/100
+  if(!units)s.pressing||=!practicing&&!s.restart&&s.phase==='aim'&&(defense>.72||s.challenge>.55)
+  s.supportRun=practicing?0:career.team?.support||0
+  s.finishAccuracy=career.team?.attack!=null?career.team.attack/100:s.finishAccuracy
+  if(s.restart==='free')a.technique=career.free+(own?.set||0)
+  s.skill=career.skill
+  s.fatigue=units?tired53(fatigue):fatigue
+  s.keeper.skill=career.keeper
+  if(!units)return s
+  s.rival41=career.sharp41
+  s.keeper.level41=units.keeper
+  const kind=s.kind53,open=s.phase==='aim'&&!s.restart
+  s.real53={defence:level,keeper:units.keeper,midfield:units.midfield??level,attack:units.attack??level,own:career.own53?.keeper??50,
+    pace:a.speed,styles:own,touch:at53(career.own53?.quality??career.team?.attack??50),wet:false}
+  if(open&&!s.passOnly&&s.ball.z<.4&&!s.guard53){
+    // Pressing: how many, how soon, and the pace of the player buys time.
+    const seed=s.seed??1
+    if(!['breakaway','rebound','overload','lob','cross','cutback','angle'].includes(kind))
+      s.pressing=dice53(seed,53)<crowded53(level,career.rights?.edge)
+    if(['shot','pass','cutback','overload'].includes(kind)&&!s.tight53)stand53(s.keeper,s.ball,units.keeper,seed)
+  }
+  if(s.pressing&&!s.restart&&s.phase==='aim')speed53(s)
+  if(['breakaway','rebound'].includes(kind))s.rush53=true
+  if(kind==='lob')s.back53=true
+  if(s.guard53?.shot)s.guard53.shot.speed=mix(18.5,25,at53(units.attack??level))
+  // Better midfielders and strikers play the pass harder.
+  if(s.guard53&&s.kind==='incoming'&&!s.guard53.shot){
+    const k=mix(.92,1.3,at53(units.midfield??level)),a=s.defenders[0],b=s.ball
+    b.vx*=k;b.vy*=k
+    // And a good striker is already moving to the near side of his marker.
+    if(kind==='mark'){const n=mix(0,2.1,at53(units.attack??level))/Math.hypot(b.x-a.x,b.y-a.y);a.x+=(b.x-a.x)*n;a.y+=(b.y-a.y)*n}
+  }
+  return s
+}
+function pace53(s,career,workRate){
+  const boost=workRate==='high'?1.14:workRate==='low'?.88:1
+  s.attrs.speed=Math.min(1,career.attrs.speed*boost)
+  s.attrs.acceleration=Math.min(1,career.attrs.acceleration*boost)
+}
+// The nearest rival reaches the ball after `window53` seconds, the second later.
+function speed53(s){
+  const real=s.real53,level=s.passOnly?Math.round((real.midfield*2+real.defence)/3):real.defence
+  const time=window53(level,real.pace),d=s.defenders.filter(p=>!p.wall).map(p=>Math.hypot(p.x-s.ball.x,p.y-s.ball.y)).sort((a,b)=>a-b)
+  s.pressSpeed=[clamp((d[0]-.69)/time,.35,mix(3.6,6.4,at53(level))),clamp((d[1]-.69)/(time*1.4),.25,mix(2.4,4.8,at53(level)))]
+}
+// ---- the keeper moves before the shot ----
+// Alone against a runner he comes out; caught far from goal he runs back.
+function sweep53(s,dt){
+  const g=s.keeper,b=s.ball,k=gloves53(s.real53.keeper)
+  s.alert53=(s.alert53||0)+dt
+  if(s.alert53<k.wake*(s.rebound?.7:1))return
+  if(s.rush53){
+    const d=Math.hypot(b.x-g.x,b.y-g.y)
+    if(d<mix(6.4,5.2,at53(s.real53.keeper))||g.y>9)return
+    const half=(Math.atan2(3.66-b.x,b.y)+Math.atan2(-3.66-b.x,b.y))/2,y=g.y+k.rush*dt
+    const x=clamp(b.x+Math.tan(half)*Math.max(.1,b.y-y),-4,4)
+    // Off the ground and across the goal first: he shuffles faster than he comes out.
+    const side=s.rebound?1.5+k.rush*1.2:k.rush
+    g.x+=clamp(x-g.x,-side*dt,side*dt)
+    g.y=y
+  }else if(s.back53&&g.y>1.6){
+    const d=Math.hypot(g.x-b.x*.06,g.y-1.4)
+    g.x+=(b.x*.06-g.x)/d*k.back*dt
+    g.y+=(1.4-g.y)/d*k.back*dt
+  }
+}
+// ---- crosses ----
+// Decided once, at the kick: does he come for it, and can he be there in time?
+function claim53(s,spot,time){
+  const real=s.real53,k=gloves53(real.keeper),g=s.keeper
+  if(Math.abs(spot.x)>k.claimX||spot.y>k.claimY||spot.y<.2)return null
+  if(dice53(s.seed??1,s.events.length,29)>k.claims)return null
+  const speed=mix(3.8,6.6,at53(real.keeper)),need=Math.hypot(spot.x-g.x,spot.y-g.y)/speed+mix(.42,.16,at53(real.keeper))
+  if(need>time+.12)return null
+  return {x:spot.x,y:spot.y,speed,hold:dice53(s.seed??1,31)<k.holds}
+}
+// ---- a rival alone in front of our keeper ----
+function against53(real,distance=0){
+  return clamp(.36+.34*at53(real.attack)-.36*at53(real.own)+.05*distance,.08,.82)
+}
+
+return {at53,dice53,legs53,window53,look53,crowded53,tight53,wall53,gloves53,stand53,fumble53,tired53,stakes53,calm53,shake53,tremble53,spin53,sweet53,slow53,rating53,clear53,outfit53,pace53,speed53,sweep53,claim53,against53}
+})();
 modules.character=(()=>{
 // Only use decisions made in this save. Earlier careers start with neutral chemistry.
 const traits=[
@@ -2062,7 +2239,7 @@ function chemistry(c,national){
 function rememberGame(c,r,national,captain){
  const m=c.character20??={}
  const {id,score}=chemistry(c,national)
- const {passes=0,completedPasses:ok=0,shots=0,onTarget=0,assists=0,goals=0,tackles=0,wonDuels=0}=r
+ const {passes=0,completedPasses:ok=0,shots=0,onTarget=0,assists=0,goals=0,tackles:won=0,wonDuels=0}=r,tackles=won+(r.guards53||0)
  const quality=(ok+onTarget)/Math.max(1,passes+shots)
  const trained=(c.sessions?.count||0)>(m.sessions||0)
  m.sessions=c.sessions?.count||0
@@ -2072,7 +2249,7 @@ function rememberGame(c,r,national,captain){
  }
  const flair=(r.actions||[]).some(a=>a.goal&&['header','volley'].includes(a.kind))
  const game=[assists*2+tackles+Math.min(2,ok)+(captain?1:0),shots>passes?2+goals+onTarget:0,
-   Math.round(quality*3)+(trained?1:0),2*Math.max(0,wonDuels-tackles)+(flair?3:0),
+   Math.round(quality*3)+(trained?1:0),2*Math.max(0,wonDuels-won)+(flair?3:0),
    Math.min(4,Math.floor(c.world.tenure/25)),0,goals*2+assists+(r.rating>=8?1:0),(trained?3:0)+tackles]
  m.games=[...(m.games||[]),game.map(v=>Math.min(4,v))].slice(-10)
  const units=m.units??={}
@@ -2095,7 +2272,7 @@ const styles30=[
  {art:'lojalny',rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
  {art:'buntownik',rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
  {art:'ulubieniec',rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
- {art:'pracoholik',rule:'Co najmniej 2 udane odbiory',reward:'Energia +3%',target:'energy',amount:3,hit:r=>r.tackles>=2}
+ {art:'pracoholik',rule:'Co najmniej 2 udane akcje w obronie',reward:'Energia +3%',target:'energy',amount:3,hit:r=>(r.tackles||0)+(r.guards53||0)>=2}
 ].map((s,i)=>({...s,name:traits[i][0]}))
 function activeStyle30(c){
  if(!c.world)return
@@ -4988,7 +5165,12 @@ function resolve(c,r){
       }
     }
     let star=best.sort((a,b)=>b.rating-a.rating)[0]
-    if(user&&r.manOfMatch)star={id:0,line:t.stats[me+'.0']}
+    // v53: the best of all twenty-two. A draw at the top goes to the player.
+    if(user&&r.fair53){
+      const own=best.find(b=>b.club===me),mark=Math.round(r.rating*10)
+      if(own&&mark>=star.rating)star={id:0,line:t.stats[me+'.0'],rating:mark,club:me}
+      r.manOfMatch=star.id===0
+    }else if(user&&r.manOfMatch)star={id:0,line:t.stats[me+'.0']}
     if(user){
       const club=star.id?star.club:me
       const slot=w.rosters[club].indexOf(star.id)
@@ -5626,18 +5808,19 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const mean=list=>list.reduce((sum,x)=>sum+x,0)/list.length
 function units41(c,id){
   const w=c.world,roster=w.rosters[id]
-  if(!roster?.length){const n=Math.round(w.power[id]);return {defence:n,keeper:n,name:''}}
-  const men=roster.map(p=>athlete(c,p)),back=men.slice(6,10),last=men[10]||back[0]
-  return {defence:Math.round(mean(back.map(p=>p.level))),keeper:Math.round(last.level),name:last.name}
+  if(!roster?.length){const n=Math.round(w.power[id]);return {defence:n,keeper:n,midfield:n,attack:n,name:''}}
+  const men=roster.map(p=>athlete(c,p)),back=men.slice(6,10),last=men[10]||back[0],level=list=>Math.round(mean(list.map(p=>p.level)))
+  return {defence:level(back),keeper:Math.round(last.level),midfield:level(men.slice(3,6)),attack:level(men.slice(0,3)),name:last.name}
 }
 // How sharp a back line is: -1 in a village, 0 in a good second league, 1 at the top.
 const sharp41=(level,challenge=0)=>Math.round(100*clamp((level-64)/28+.2*challenge,-1,1))/100
 const gloves41=(level,challenge=0)=>Math.min(.99,.53+level*.004+.1*challenge)
 const words=(level,list)=>list[level>=85?0:level>=70?1:level>=55?2:3]
 const keeperWord41=level=>words(level,['Refleks światowej klasy','Pewny chwyt','Nie zdąży do słupka','Wypuszcza piłkę'])
+const attackWord53=level=>words(level,['Ukrywa strzał do końca','Strzela bez przyjęcia','Szuka miejsca do strzału','Długo składa się do strzału'])
 const defenceWord41=level=>words(level,['Dobiega natychmiast','Czyta proste podania','Zostawia miejsce','Rusza za późno'])
 
-return {units41,sharp41,gloves41,keeperWord41,defenceWord41}
+return {units41,sharp41,gloves41,keeperWord41,attackWord53,defenceWord41}
 })();
 modules.savings23=(()=>{
 const {panorama} = modules.panorama;
@@ -8312,7 +8495,7 @@ function look49(c,r){
  const mate=top.find(p=>p.id&&p.club===w.me),granny=((c.number||0)*7+(c.origin||0)*3)%6,other=nations[granny===c.nationality?(granny+1)%6:granny]
  return {r,c,nat,next,round,season:c.season,played:c.played,age:c.age,role:c.role,
   T:c.ties[0],D:c.ties[1],K:c.ties[2],P:c.ties[3]||0,S:c.ties[4]||0,V:w.trust,E:c.energy,
-  goals:r.goals||0,assists:r.assists||0,shots:r.shots||0,rating:r.rating||0,tackles:r.tackles||0,won:a>b,lost:a<b,margin:a-b,away:r.away49===true,
+  goals:r.goals||0,assists:r.assists||0,shots:r.shots||0,rating:r.rating||0,tackles:(r.tackles||0)+(r.guards53||0),won:a>b,lost:a<b,margin:a-b,away:r.away49===true,
   duelsLost:actions.filter(x=>['dribble','duel','tackle'].includes(x.kind)&&!x.ok).length,
   penGoal:goals.some(x=>x.restart==='penalty'),lateGoal:goals.some(x=>x.minute>=85),yellow:!!r.yellows&&!r.red,red:!!r.red,
   cup:nat&&/^Mistrzostwa/.test(last?.competition||''),trophy:nat&&w.events.some(e=>e.name===last?.competition&&e.winner===w.nation),back:!r.injury&&c.played-(s.back??-99)<=2,
@@ -8407,7 +8590,7 @@ function effects49(c,fx,apply=false){
 const goals49={
  goal:['Strzel gola',r=>r.goals>0],assist:['Zalicz asystę',r=>r.assists>0],win:['Wygrajcie',r=>r.score[0]>r.score[1]],
  rate7:['Zagraj na ocenę co najmniej 7',r=>r.rating>=7],rate8:['Zagraj na ocenę co najmniej 8',r=>r.rating>=8],
- pass3:['Zalicz trzy celne podania',r=>(r.completedPasses||0)>=3],duel2:['Wygraj dwa pojedynki lub odbiory',r=>(r.wonDuels||0)+(r.tackles||0)>=2]
+ pass3:['Zalicz trzy celne podania',r=>(r.completedPasses||0)>=3],duel2:['Wygraj dwa pojedynki lub odbiory',r=>(r.wonDuels||0)+(r.tackles||0)+(r.guards53||0)>=2]
 }
 const matches=n=>n===1?'następny mecz':'mecze: '+n
 function mod49(m){
@@ -9922,7 +10105,7 @@ function storyRound(c,r){
   if(r.goals>=3)c.triples=(c.triples||0)+1
   if(r.score[0]>r.score[1])c.firstWin=true
   const totals=c.totals??={}
-  for(const [key,n] of Object.entries({passes:r.completedPasses,duels:r.wonDuels,tackles:r.tackles,campaigns:r.campaigns?.length})){
+  for(const [key,n] of Object.entries({passes:r.completedPasses,duels:r.wonDuels,tackles:(r.tackles||0)+(r.guards53||0),campaigns:r.campaigns?.length})){
     totals[key]=(totals[key]||0)+(n||0)
   }
   collect(c)
@@ -10325,7 +10508,7 @@ const {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,s
 const {hash31} = modules.transfers31;
 const {train35,full35,experience35,fade35} = modules.growth35;
 const {premiums} = modules.contracts;
-const {why47,wave47,run47,roundRun47,count47,bonus47} = modules.form47;
+const {why47,wave47,run47,roundRun47,count47,bonus47,level47} = modules.form47;
 const {art36} = modules.panorama;
 const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -10451,7 +10634,7 @@ function duties(c,national=upcoming(c)?.national){
   // The coach's own man gets the ball a little earlier than the numbers say.
   const ease=!national&&w&&c.ties[0]>=85?ease50:0
   const best=w?w.power[national?w.nation:w.me]-ease:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
-  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[2]>=best}
+  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[4]>=best}
 }
 // Finals are played on neutral ground, everything else at the host's home.
 const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']
@@ -10543,9 +10726,17 @@ function setup(c){
     config.keeper=gloves41(units.keeper,challenge)
     config.sharp41=sharp41(units.defence,challenge)
     config.units41=units
+    // v53: our own keeper behind the player, and how well his partners play.
+    const mine=units41(c,me)
+    config.own53={keeper:mine.keeper,quality:Math.max(1,Math.min(99,home.level+support*8))}
+    config.rights.units53=units
+    config.calm53={morale:c.morale,form:c.form,focus:[1,3].includes(c.shop?.drink),skilled:level47(c.style47?.set||0)}
     const rivalStar=leaders(c,t).find(p=>p.club===opponent&&p.g>0)
     if(rivalStar)config.rivalStar={name:rivalStar.name,goals:rivalStar.g}
     config.opponent.defense=Math.min(100,units.defence+15)
+    // v53: the home crowd carries, and form is felt in the feet, not only in the head.
+    if(game.home&&!config.neutral50)config.skill+=.012
+    for(const k of ['finishing','passing','dribbling','technique','composure','heading'])config.attrs[k]=Math.min(1,config.attrs[k]*(1+.006*c.form))
     // v49: what the player agreed to off the pitch.
     const m=mods49(c)
     config.skill=Math.max(.31,config.skill+m.skill)
@@ -10678,7 +10869,6 @@ function settle(c,r){
     const chased=game.t.kind==='league'?leaders(c,game.t).find(p=>p.id):null
     const stars=c.world.stars,sky=climate(r.seed,45,place31(c,game))
     register(c,game,r)
-    feats49(c,r,game,stake,before,c.world.stars>stars,{land:tools40.country(c.world.me),tier:tools40.tier(c.world),captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
     if(c.support==='energy')c.energy=Math.min(100,c.energy+5)
     if(c.support==='fans')c.ties[2]=Math.max(before.ties[2],c.ties[2])
     if(c.support==='morale')c.morale=Math.max(before.morale,c.morale)
@@ -10711,7 +10901,10 @@ function settle(c,r){
     if(!game.national){const said=talk50(c,trustNeeded31(c));if(said)r.zone50=said}
     r.captain52=!!captainBonus
     round52(c,r,{name:team(game.opponent),national:game.national})
+    const tier=tools40.tier(c.world),land=tools40.country(c.world.me)
     complete(c,r);note('Nagrody i tytuły')
+    // After the awards are given, so that the player of the match counts too.
+    feats49(c,r,game,stake,before,c.world.stars>stars,{land,tier,captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
     if(chased){
       const plus=(game.t.stats[chased.club+'.'+chased.id]?.[0]??chased.g)-chased.g
       if(plus>0)r.rival48={name:chased.name,plus,g:chased.g+plus}
@@ -10902,6 +11095,7 @@ const {leagues} = modules.season26;
 const {potential35} = modules.growth35;
 const {chemistry} = modules.character;
 const {seen50} = modules.choice47;
+const {tired53,spin53} = modules.real53;
 const dec=(n,d=1)=>n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})
 const signed=(n,d=1)=>(n<0?'−':'+')+dec(Math.abs(n),d)
 function sense50(c){
@@ -10918,17 +11112,17 @@ function sense50(c){
    ['Sponsorzy',c.ties[4]||0,(c.ties[4]||0)<33?'Poniżej 33 pkt marka zrywa umowę':'Im wyżej, tym większa wypłata sponsora po meczu']
   ]],
   ['Dyspozycja',[
-   ['Energia',c.energy+'%',tired?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(tired*.45)+'%':'Zaczniesz mecz w pełni sił'],
-   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt. Liczy się pięć ostatnich ocen'],
-   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt'],
+   ['Energia',c.energy+'%',tired>40?'Zaczniesz mecz ze zmęczeniem '+tired+'%. Biegasz wolniej o '+Math.round(45*tired53(tired/100))+'%':'Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%'],
+   ['Forma',c.form>0?'+'+c.form:c.form<0?'−'+-c.form:0,'Celność zagrań '+signed(c.form*1.2)+' pkt, technika i podania '+signed(c.form*.6)+'%. Liczy się pięć ostatnich ocen'],
+   ['Morale',c.morale,'Celność zagrań '+signed(c.morale*.2)+' z 20 pkt. W ważnej chwili strzałka mniej drży'],
    ...(next?[['Najbliższy mecz',next.limit,'Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie']]:[])
   ]],
   ['Umiejętności',[
    ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
    ['Siła',a[1],'Najmocniejszy strzał to '+Math.round(100*(.35+.65*(.38+a[1]*.006)))+'% skali'],
-   ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*(.3+.7*(.38+a[2]*.006)))+'%. Rzuty karne od '+club.best+' pkt'],
+   ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*spin53(.38+a[2]*.006))+'%. Im wyższa, tym łatwiej trafić czysto w piłkę'],
    ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Zasięg podania '+Math.round(100*(.65+.35*a[3]/100))+'%'],
-   ['Wolne',a[4],club.free?'Trener daje ci piłkę przy rzutach wolnych':'Trener odda ci rzuty wolne od '+club.best+' pkt']
+   ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[
    ['OVR',Math.round(ovr),'Dokłada '+dec(ovr*.049)+' akcji w meczu i ustala twoją rolę w nowym klubie'],
@@ -11078,7 +11272,7 @@ const {teamData,team,standings,info,overall} = modules.world;
 const {value35,potential35} = modules.growth35;
 const {skills} = modules.career;
 const {turn50,ground50,where50} = modules.side50;
-const {keeperWord41,defenceWord41} = modules.rival41;
+const {keeperWord41,defenceWord41,attackWord53} = modules.rival41;
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const initials361=name=>name.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()
@@ -11133,7 +11327,7 @@ function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
-        tile(backIcon,'Obrona rywali',cfg.units41.defence,'<span>'+defenceWord41(cfg.units41.defence)+'</span>')+
+        tile(backIcon,'Obrona i atak rywali',cfg.units41.defence+' / '+(cfg.units41.attack??cfg.units41.defence),'<span>'+(c.role==='Obrońca'?attackWord53(cfg.units41.attack??50):defenceWord41(cfg.units41.defence))+'</span>')+
       tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+
       tile(skyIcon361(weather),weather.hour,weather.label+(weather.temp==null?'':' · '+String(weather.temp).replace('-','−')+'°C'),'<span>'+wind+'</span>')+
     '</div></div>'
@@ -11643,7 +11837,6 @@ Wygrana w klubie po 10 występach w jego barwach|A win for a club after 10 appea
 Gol lub asysta mimo remisu albo porażki|A goal or an assist despite a draw or a defeat
 Gol albo asysta przy aktywnej umowie sponsorskiej|A goal or an assist with an active sponsor deal
 Sponsorzy|Sponsors
-Co najmniej 2 udane odbiory|At least 2 successful tackles
 Energia +3%|Energy +3%
 Nasz napastnik uderza z dystansu. Tuż obok słupka!|Our forward shoots from distance. Just past the post!
 Bramkarz rywali łapie dośrodkowanie z prawej strony.|Their keeper catches the cross from the right.
@@ -16230,10 +16423,7 @@ Im wyżej, tym większa wypłata sponsora po meczu|The higher it is, the more th
 Dyspozycja|Condition
 Zaczniesz mecz ze zmęczeniem|You start the match with fatigue of
 Biegasz wolniej o|You run slower by
-Zaczniesz mecz w pełni sił|You start the match at full strength
 Celność zagrań|Accuracy of play
-pkt. Liczy się pięć ostatnich ocen|pts. The last five ratings count
-z 20 pkt|of 20 pts
 Najbliższy mecz|Next match
 Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|That is how many actions you get. The team, OVR and work rate decide
 Biegasz do|You run up to
@@ -16241,13 +16431,10 @@ m/s. Pomaga w dryblingu i dobiegu|m/s. It helps in dribbling and in reaching the
 Najmocniejszy strzał to|Your hardest shot reaches
 skali|of the scale
 Podkręcasz piłkę na|You bend the ball at
-Rzuty karne od|Penalties from
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
 Zasięg podania|Pass range
-Trener daje ci piłkę przy rzutach wolnych|The coach gives you the ball at free kicks
-Trener odda ci rzuty wolne od|The coach will give you free kicks from
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
@@ -16279,7 +16466,7 @@ Twoja kolej|Your turn
 Podania do zapamiętania|Passes to remember
 Co to zmienia?|What does it change?
 Twoje liczby i ich działanie|Your numbers and what they do
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. You practise free kicks in training, while penalties and volleys improve technique.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. Free kicks and penalties depend on the Free kicks skill, which you practise in training.
 Rozmowa z trenerem|A talk with the coach
 Wkręty|Long studs
 W deszczu i na śniegu technika +8, szybkość|In rain and on snow technique +8, speed
@@ -16416,6 +16603,92 @@ Najlepsze miejsce w głosowaniu na Kryształową Piłkę|Best finish in the Crys
 Do zdobycia|Still to win
 przewaga|lead
 i inne|and others
+Piłka odskakuje partnerowi!|Your team-mate lets the ball run away!
+Zablokowany strzał!|Shot blocked!
+Gol dla rywali|Opponents score
+Nasz bramkarz broni!|Our keeper saves!
+Strzał rywala obok bramki|Their shot goes wide
+Rywal wygrywa drugą piłkę|An opponent wins the second ball
+Główka do partnera!|Headed to a team-mate!
+Czyste wyjście z obrony!|Played cleanly out of defence!
+Przechwyt i celne podanie!|Interception and a good pass!
+Piłka wpada do naszej bramki|The ball goes into our own net
+Wybite na rzut rożny|Cleared for a corner
+Wybite na aut!|Cleared into touch!
+Rywale grają dalej|Opponents keep the ball
+Wybite daleko od bramki!|Cleared well away from goal!
+Rywal zabiera Ci piłkę pod bramką|An opponent robs you in front of goal
+Strata pod własną bramką|Ball lost in front of our goal
+Rywal dochodzi do strzału|An opponent gets a shot away
+Główka obronna · wybij z lewej|Defensive header · clear it from the left
+Główka obronna · wybij z prawej|Defensive header · clear it from the right
+Główka obronna|Defensive header
+wybij z lewej|clear it from the left
+wybij z prawej|clear it from the right
+Główka obronna · wybij|Defensive header · clear it
+wybij|clear it
+Wybij głową daleko od bramki albo do partnera|Head it far from goal or to a team-mate
+Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Their cross from the left. You jump for it in your own box!
+Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Their cross from the right. You jump for it in your own box!
+Dośrodkowanie rywali|Opposition cross
+Wyskakujesz we własnym polu karnym!|You jump for it in your own box!
+Wybij piłkę|Clear the ball
+Wybij piłkę daleko albo zagraj do partnera|Clear it long or find a team-mate
+Piłka spada pod Twoje nogi we własnym polu karnym, a rywale już dobiegają!|The ball drops at your feet in your own box and opponents are closing in!
+Zablokuj strzał|Block the shot
+Przesuń palcem w stronę, w którą leci strzał|Swipe towards the side the shot is going
+Rywal składa się do strzału z|An opponent shapes to shoot from
+metrów. Jesteś ostatni przed bramkarzem!|metres. You are the last man in front of the keeper!
+Pilnuj napastnika|Mark the striker
+Rywal dogrywa wzdłuż bramki. Wejdź przed napastnika!|They play it across the goal. Get in front of the striker!
+Rywale rozgrywają piłkę na naszej połowie. Czytaj podanie!|They are passing it around in our half. Read the pass!
+Bramkarz wyłapuje dośrodkowanie|The keeper claims the cross
+Bramkarz piąstkuje!|The keeper punches it clear!
+Piłka przechodzi pod rękami!|It goes under his hands!
+Przechwyt! Zagraj pierwsze podanie|Interception! Play the first pass
+Rzucasz się pod strzał i blokujesz piłkę ciałem!|You throw yourself in front of the shot and block it!
+Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.|Block! It comes off you and the danger is over.
+Wygrywasz powietrze i zgrywasz piłkę do partnera.|You win it in the air and nod it to a team-mate.
+Czysta główka prosto do kolegi. Wychodzimy z opresji.|A clean header straight to a team-mate. We are out of trouble.
+Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Under pressure you find a team-mate. We play out calmly.
+Żadnej paniki. Celne podanie spod własnej bramki.|No panic. A good pass from in front of our own goal.
+Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!|You read the pass, take the ball and release a team-mate at once!
+Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.|Interception and first pass forward. That is how counters begin.
+Przecinasz podanie. Akcja rywali skończona.|You cut out the pass. Their attack is over.
+Wybijasz piłkę daleko poza pole karne.|You clear it far out of the box.
+Mocne wybicie. Obrona może się wreszcie wysunąć.|A big clearance. The back line can finally push up.
+Wybijasz piłkę na aut. Bezpiecznie.|You put it into touch. Safety first.
+Ratujesz sytuację kosztem rzutu rożnego.|You save the day at the cost of a corner.
+Rywale mijają Cię podaniem i grają dalej.|They pass it around you and play on.
+Podanie przechodzi obok. Trzeba wracać.|The pass goes by. Time to track back.
+Niebezpieczeństwo zażegnane.|Danger averted.
+Rywale utrzymują się przy piłce.|They keep possession.
+Piłka zostaje w polu karnym i rywal składa się do strzału…|The ball stays in the box and an opponent shapes to shoot…
+Tracisz piłkę pod własną bramką i rywal strzela…|You lose it in front of our goal and an opponent shoots…
+Napastnik jest przy piłce pierwszy i strzela…|The striker gets there first and shoots…
+Tracisz piłkę i rywal rusza na bramkę…|You lose the ball and an opponent drives at goal…
+Rywal dochodzi do strzału…|An opponent gets a shot away…
+Rywal uderza obok Ciebie…|An opponent shoots past you…
+…i pewnie wykańcza. Gol dla rywali.|…and finishes with ease. Opponents score.
+…strzela przy słupku. Gol dla rywali.|…and finds the corner. Opponents score.
+…ale nasz bramkarz broni strzał!|…but our keeper saves!
+…i uderza obok bramki.|…and puts it wide.
+Obrona i atak rywali|Rival defence and attack
+Ukrywa strzał do końca|Hides the shot to the last
+Strzela bez przyjęcia|Shoots first time
+Szuka miejsca do strzału|Looks for room to shoot
+Długo składa się do strzału|Slow to get a shot away
+Akcje w obronie|Defensive plays
+Co najmniej 2 udane akcje w obronie|At least 2 good defensive plays
+Strzał!|Shot!
+Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|You start the match at full strength. Tiredness tells below 60%
+pkt, technika i podania|pts, technique and passing
+Liczy się pięć ostatnich ocen|The last five ratings count
+z 20 pkt. W ważnej chwili strzałka mniej drży|of 20 pts. At a big moment your aim shakes less
+Im wyższa, tym łatwiej trafić czysto w piłkę|The higher it is, the easier it is to strike the ball cleanly
+Wykonujesz rzuty wolne i karne|You take free kicks and penalties
+Rzuty wolne i karne dostaniesz od|You get free kicks and penalties from
+Rzuty wolne i karne|Free kicks and penalties
 `
 
 return {words44}
@@ -17456,10 +17729,10 @@ function rolePanel(){
 // Free kicks and penalties are two rows of one card: the photo belongs to the
 // main goal of a chapter only.
 function setPieces(d){
-  return '<div class="pair33">'+[['Rzuty wolne',4,d.free],['Rzuty karne',2,d.penalty]].map(([label,i,active])=>
+  return '<div class="pair33">'+[['Rzuty wolne i karne',4,d.free]].map(([label,i,active])=>
     '<section class="track slim33"><div class="trackLine"><strong>'+label+'</strong><em class="'+(active?'on':'')+'">'+(active?'Ty wykonujesz':'Brakuje '+(d.best-c.ability[i])+' pkt')+'</em></div>'+
     '<div class="trackLine"><span>'+skills[i]+' · twój wynik / próg</span><b>'+c.ability[i]+' / '+d.best+'</b></div>'+meter(Math.min(100,100*c.ability[i]/d.best))+'</section>').join('')+
-    guide('Jak to działa?','Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.')+'</div>'
+    guide('Jak to działa?','Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.')+'</div>'
 }
 // v37: people first. Each person has a photo, a bond and two ways to spend the
 // one free evening before the next match.
@@ -17641,7 +17914,7 @@ function outcome(){
     (r.injury?reportEvent(r.injury.name,r.minutes+' min gry',true,false):'')+
     (r.red||r.yellows?panorama(20,r.red?'Czerwona kartka':'Żółta kartka',r.minutes+' min gry','minor'):'')+
     panorama(61,'Statystyki','Twój występ','minor')+
-    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
+    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.guards53?row('Akcje w obronie',r.guards53):'')+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
     scoring(r)+reportStyle30(r)+
     (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
     (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor')+(r.rival48?'<p class="rival48">'+esc(r.rival48.name)+' też trafia: +'+r.rival48.plus+' w tej kolejce, razem '+r.rival48.g+'.</p>':''):'')+

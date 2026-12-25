@@ -1,3 +1,5 @@
+import {noticed50} from './choice47.mjs'
+import {seen53,line53to,HOME53} from './guard53.mjs'
 const tau=2*Math.PI
 function disc(c,x,y,r,color){
   c.fillStyle=color
@@ -32,6 +34,31 @@ export function arrow(c,origin,dx,dy,power){
   c.restore()
 }
 
+// v53: the way of a rival's shot, as soon as a defender reads it off his body.
+export function read53(c,s,project){
+  const g=s.guard53,seen=seen53(s)
+  if(!g?.shot||!seen||g.gone)return
+  const b=g.from,[x,y]=project(b.x,b.y),side=Math.sign(line53to(s)-s.hero.x)
+  c.save()
+  c.globalAlpha=seen
+  c.setLineDash([7,6])
+  c.lineWidth=3
+  c.strokeStyle='#ff6238'
+  c.beginPath()
+  c.moveTo(x,y)
+  c.lineTo(...project(b.x+(g.shot.x-b.x)*1,HOME53))
+  c.stroke()
+  if(!s.target){
+    const [hx,hy]=project(s.hero.x,s.hero.y)
+    c.setLineDash([])
+    c.fillStyle='#ff6238'
+    for(let k=0;k<3;k++){
+      const at=hx+side*(30+k*13)
+      c.beginPath();c.moveTo(at,hy-17);c.lineTo(at+side*10,hy-9);c.lineTo(at,hy-1);c.closePath();c.fill()
+    }
+  }
+  c.restore()
+}
 const lime33='#dcff41'
 function tag33(c,text,x,y,color,ink,size=14){
   c.save()
@@ -55,7 +82,7 @@ function tag33(c,text,x,y,color,ink,size=14){
 // v33: where partners go once the ball is played to them.
 export function runs33(c,s,project,time=0){
   for(const p of s.mates){
-    if(!p.run33)continue
+    if(!p.run33||!(s.captain31||noticed50(s,p)))continue
     const steps=9,at=k=>project(p.x+(p.run33.x-p.x)*k,p.y+(p.run33.y-p.y)*k)
     c.save()
     for(let i=2;i<steps;i++){

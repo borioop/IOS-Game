@@ -823,10 +823,10 @@ function rolePanel(){
 // Free kicks and penalties are two rows of one card: the photo belongs to the
 // main goal of a chapter only.
 function setPieces(d){
-  return '<div class="pair33">'+[['Rzuty wolne',4,d.free],['Rzuty karne',2,d.penalty]].map(([label,i,active])=>
+  return '<div class="pair33">'+[['Rzuty wolne i karne',4,d.free]].map(([label,i,active])=>
     '<section class="track slim33"><div class="trackLine"><strong>'+label+'</strong><em class="'+(active?'on':'')+'">'+(active?'Ty wykonujesz':'Brakuje '+(d.best-c.ability[i])+' pkt')+'</em></div>'+
     '<div class="trackLine"><span>'+skills[i]+' · twój wynik / próg</span><b>'+c.ability[i]+' / '+d.best+'</b></div>'+meter(Math.min(100,100*c.ability[i]/d.best))+'</section>').join('')+
-    guide('Jak to działa?','Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. Rzuty wolne ćwiczysz na treningu, a karne i woleje rozwijają technikę.')+'</div>'
+    guide('Jak to działa?','Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.')+'</div>'
 }
 // v37: people first. Each person has a photo, a bond and two ways to spend the
 // one free evening before the next match.
@@ -1008,7 +1008,7 @@ function outcome(){
     (r.injury?reportEvent(r.injury.name,r.minutes+' min gry',true,false):'')+
     (r.red||r.yellows?panorama(20,r.red?'Czerwona kartka':'Żółta kartka',r.minutes+' min gry','minor'):'')+
     panorama(61,'Statystyki','Twój występ','minor')+
-    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
+    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.guards53?row('Akcje w obronie',r.guards53):'')+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
     scoring(r)+reportStyle30(r)+
     (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r):'')+
     (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor')+(r.rival48?'<p class="rival48">'+esc(r.rival48.name)+' też trafia: +'+r.rival48.plus+' w tej kolejce, razem '+r.rival48.g+'.</p>':''):'')+

@@ -36,6 +36,8 @@ const fs=require('node:fs')
    await p.evaluate(c=>{localStorage.clear();localStorage['ot.szatnia.1.1']=JSON.stringify(c)},save)
    await p.reload()
   }
+  // v52: the scenes after a final or a gala come before the summary of the season.
+  const scenes=async()=>{while(await p.locator('.scene52').count())for(const id of ['open52','answer52x0','scene52x']){const b=p.locator('[data-id='+id+']');if(await b.count())await b.tap()}}
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
   const snap=async(name,target)=>shots&&(target?p.locator(target).first():p).screenshot({path:shots+'/'+name+'-'+width+'.png'})
   const fits=()=>p.evaluate(()=>({wide:document.body.scrollWidth-document.documentElement.clientWidth,
@@ -64,7 +66,7 @@ const fs=require('node:fs')
   await snap('trening');assert.equal((await fits()).wide,0)
   await p.tap('[data-id=shop]')
   assert.match(await p.locator('main').innerText(),/Zaplecze/i)
-  await open(done)
+  await open(done);await scenes()
   const end=await p.locator('main').innerText()
   assert.match(end,/Potencjał/);assert.match(end,/Restauracja/);assert.match(end,/Utrzymanie domów i pojazdów/);assert.match(end,/miejsce/)
   await snap('sezon');assert.equal((await fits()).wide,0)

@@ -36,7 +36,7 @@ export function chemistry(c,national){
 export function rememberGame(c,r,national,captain){
  const m=c.character20??={}
  const {id,score}=chemistry(c,national)
- const {passes=0,completedPasses:ok=0,shots=0,onTarget=0,assists=0,goals=0,tackles=0,wonDuels=0}=r
+ const {passes=0,completedPasses:ok=0,shots=0,onTarget=0,assists=0,goals=0,tackles:won=0,wonDuels=0}=r,tackles=won+(r.guards53||0)
  const quality=(ok+onTarget)/Math.max(1,passes+shots)
  const trained=(c.sessions?.count||0)>(m.sessions||0)
  m.sessions=c.sessions?.count||0
@@ -46,7 +46,7 @@ export function rememberGame(c,r,national,captain){
  }
  const flair=(r.actions||[]).some(a=>a.goal&&['header','volley'].includes(a.kind))
  const game=[assists*2+tackles+Math.min(2,ok)+(captain?1:0),shots>passes?2+goals+onTarget:0,
-   Math.round(quality*3)+(trained?1:0),2*Math.max(0,wonDuels-tackles)+(flair?3:0),
+   Math.round(quality*3)+(trained?1:0),2*Math.max(0,wonDuels-won)+(flair?3:0),
    Math.min(4,Math.floor(c.world.tenure/25)),0,goals*2+assists+(r.rating>=8?1:0),(trained?3:0)+tackles]
  m.games=[...(m.games||[]),game.map(v=>Math.min(4,v))].slice(-10)
  const units=m.units??={}
@@ -69,7 +69,7 @@ export const styles30=[
  {art:'lojalny',rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
  {art:'buntownik',rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
  {art:'ulubieniec',rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
- {art:'pracoholik',rule:'Co najmniej 2 udane odbiory',reward:'Energia +3%',target:'energy',amount:3,hit:r=>r.tackles>=2}
+ {art:'pracoholik',rule:'Co najmniej 2 udane akcje w obronie',reward:'Energia +3%',target:'energy',amount:3,hit:r=>(r.tackles||0)+(r.guards53||0)>=2}
 ].map((s,i)=>({...s,name:traits[i][0]}))
 export function activeStyle30(c){
  if(!c.world)return

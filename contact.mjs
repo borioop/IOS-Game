@@ -1,4 +1,5 @@
 import {stepBall} from './physics.mjs'
+import {sweet53,slow53} from './real53.mjs'
 // The pull points away from the target. Invert the perspective at the ball.
 export function pull(dx,dy,limit,ball,project){
   const [x,y]=project(ball.x,ball.y)
@@ -31,9 +32,14 @@ export function approach(s,kind,power=.65){
   const direction=Math.sign(incoming?.vx||0)||(random()<.5?-1:1)
   const rate=heading ? 1.9 : s.rebound ? 1.48 : 1+Math.min(.32,pace/55)
   // A header crosses the frame fast, so even the hardest one keeps a fair window.
-  const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))
+  // v53: a good technique gives a wider sweet spot and more time on a moving ball,
+  // and so does the skill trained by doing the same thing again and again.
+  const own=s.real53&&(s.real53.styles||{}),far=Math.hypot(s.ball.x,s.ball.y)>17
+  const skilled=own?100*((s.restart?own.set:heading?own.head:kind==='pass'?((own.short||0)+(own.long||0))/2:far?own.range:own.finish)||0):0
+  const slow=own?slow53(s.attrs.technique,skilled):1
+  const duration=Math.max(heading?.66:.46,3.8/((1+2.2*power**1.8)*rate*(1+.24*pressure+.12*s.fatigue)))*slow
   const path={surface:s.weather,stationary:!!s.restart,duration:s.restart?Infinity:duration,direction,heading,volley,
-    pressure,skill:s.attrs.technique,rebound:!!s.rebound,bounces:[]}
+    pressure,skill:s.attrs.technique,...(own?{sweet:sweet53(s.attrs.technique,skilled)}:{}),rebound:!!s.rebound,bounces:[]}
   if(path.stationary)return path
 
   // Simulate the incoming ball once at native physics speed. Playback speed
@@ -73,7 +79,7 @@ export function approach(s,kind,power=.65){
 
 export function position(path,t,w,h){
   const f=Math.max(0,Math.min(1,t/path.duration))
-  const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)
+  const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)*(path.sweet||1)
   if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0,air:.11}
   const frames=path.frames, last=frames.length-1
   const i=Math.min(last-1,Math.floor(f*last))

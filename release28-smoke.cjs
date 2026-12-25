@@ -32,15 +32,15 @@ const assert=require('node:assert/strict')
   for(const name of ['home','profile','club','shop','train']){
    await click(name)
    if(name==='profile'){
-    assert.match(await p.locator('.cups28').innerText(),/AWANS/i)
-    assert.doesNotMatch(await p.locator('.cups28').innerText(),/gracz świata/i)
+    assert.match((await p.locator('.shelf52').allInnerTexts()).join(' '),/AWANS/i)
+    assert.doesNotMatch((await p.locator('.shelf52').allInnerTexts()).join(' '),/gracz świata/i)
    }
    if(name==='club')await p.getByText('Twoja rola w reprezentacji',{exact:true}).waitFor()
    if(name==='train')assert.match(await p.locator('.station.skill1').first().innerText(),/ukończony/i)
    if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),30)
    if(name==='home')assert.equal(await p.locator('#band').count(),1)
    assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth),name)
-   if(width===390&&name==='profile')await p.locator('.cups28').screenshot({path:'/tmp/cups28.png'})
+   if(width===390&&name==='profile')await p.locator('.shelf52').first().screenshot({path:'/tmp/cups28.png'})
    if(width===390&&name==='shop')for(const id of ['flat','art']){
     const product=p.locator('.product:has([data-id="buyLife'+id+'"])')
     await product.evaluate(el=>el.scrollIntoView({block:'center',inline:'start'}))

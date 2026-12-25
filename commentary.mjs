@@ -49,6 +49,21 @@ const PASSED33={
   'KRÓTKO I CELNIE':['Krótko do partnera i wychodzimy spod pressingu.','Szybkie rozegranie na małej przestrzeni. Gramy dalej!'],
   other:['Celne podanie! Gramy dalej.','Dokładnie do partnera. Akcja nabiera tempa!']
 }
+// v53: what a man did in front of his own goal (see guard53.mjs).
+const GUARD53={
+  'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od Ciebie i niebezpieczeństwo mija.'],
+  'Główka do partnera!':['Wygrywasz powietrze i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
+  'Czyste wyjście z obrony!':['Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.','Żadnej paniki. Celne podanie spod własnej bramki.'],
+  'Przechwyt i celne podanie!':['Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!','Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.'],
+  'Przechwyt!':['Przecinasz podanie. Akcja rywali skończona.'],
+  'Wybite daleko od bramki!':['Wybijasz piłkę daleko poza pole karne.','Mocne wybicie. Obrona może się wreszcie wysunąć.'],
+  'Wybite na aut!':['Wybijasz piłkę na aut. Bezpiecznie.'],
+  'Wybite na rzut rożny':['Ratujesz sytuację kosztem rzutu rożnego.'],
+  'Rywale grają dalej':['Rywale mijają Cię podaniem i grają dalej.','Podanie przechodzi obok. Trzeba wracać.'],
+  good:['Niebezpieczeństwo zażegnane.'],bad:['Rywale utrzymują się przy piłce.']
+}
+const GUARD_LOST53={head:'Piłka zostaje w polu karnym i rywal składa się do strzału…',clear:'Tracisz piłkę pod własną bramką i rywal strzela…',
+  mark:'Napastnik jest przy piłce pierwszy i strzela…',cut:'Tracisz piłkę i rywal rusza na bramkę…',other:'Rywal dochodzi do strzału…'}
 const plural=n=>n===1?'minutę':n<5?'minuty':'minut'
 
 // Simulates the minutes between two highlights. Mutates score. With a clock
@@ -89,12 +104,22 @@ export function resultLines(s,score,random){
   const save=s.events.find(e=>e.kind==='save')
   const caught=s.events.some(e=>e.kind==='catch')
   const shooter=s.last
+  if(s.guard53?.done){
+    if(s.enemyOutcome){
+      const g=s.guard53,first=g.fate?'Rywal uderza obok Ciebie…':GUARD_LOST53[g.kind]||GUARD_LOST53.other
+      add(first,'you')
+      if(s.enemyOutcome==='goal'){score[1]++;add(pick(random,['…i pewnie wykańcza. Gol dla rywali.','…strzela przy słupku. Gol dla rywali.'])+' '+told50(score),'against')}
+      else if(s.enemyOutcome==='save')add('…ale nasz bramkarz broni strzał!','info')
+      else add('…i uderza obok bramki.','info')
+    }else add(pick(random,GUARD53[msg]||(s.guard53.good?GUARD53.good:GUARD53.bad)),'you')
+    return out
+  }
   if(s.finish && !s.enemyShot){
     if(s.assist)add('ASYSTA! Partner trafia po Twoim podaniu. '+told50(score),'goal')
     else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
-    else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+score.join(' – '),'goal')
-    else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+score.join(' – '),'goal')
-    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+score.join(' – '),'goal')
+    else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+told50(score),'goal')
+    else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+told50(score),'goal')
+    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+told50(score),'goal')
     return out
   }
   if(save&&!caught)add({tip:'Bramkarz przenosi piłkę nad poprzeczką!',fingertip:'Bramkarz koniuszkami palców wybija piłkę za słupek!',
