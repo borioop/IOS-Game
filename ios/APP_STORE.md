@@ -1,0 +1,115 @@
+# ONE TOUCH w App Store: materiały i lista kontrolna
+
+Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzupełnia właściciel.
+
+## 1. Wpis w sklepie
+
+| Pole (limit) | Polski | English |
+|---|---|---|
+| Nazwa (30) | ONE TOUCH: Kariera Piłkarza | ONE TOUCH: Football Career |
+| Podtytuł (30) | Boisko, relacje, życie | Pitch, relationships, life |
+| Słowa kluczowe (100 bajtów) | piłka nożna,futbol,kariera,piłkarz,liga,transfer,trener,symulator,puchar,gol,offline | soccer,footballer,player,league,transfer,coach,simulator,cup,goal,striker,life,offline |
+
+Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupów w aplikacji nie ma.
+
+**Tekst promocyjny (170)**
+
+> Masz szesnaście lat i jeden test w akademii. Reszta zależy od tego, co zrobisz na boisku i poza nim.
+
+> You are sixteen and have one trial at an academy. The rest depends on what you do on the pitch and off it.
+
+**Opis**
+
+> Zaczynasz jako szesnastolatek na testach w akademii. Kończysz jako legenda albo jako ktoś, kto mógł nią zostać.
+>
+> BOISKO
+> Grasz tylko swoje akcje: strzały, podania, drybling, odbiory, rzuty wolne i karne. Ciągniesz strzałkę, wybierasz kierunek i siłę, a potem miejsce na piłce. Liczą się wiatr, deszcz, śnieg, zmęczenie i to, kto cię kryje. Mecz trwa około półtorej minuty.
+>
+> RELACJE
+> Trener, szatnia, kibice i sponsorzy pamiętają, co robisz. Zaufanie trenera daje miejsce w składzie, a jego brak ławkę. Koledzy z drużyny mają charaktery, a trener, który ci ufa, może zabrać cię do nowego klubu.
+>
+> ŻYCIE PRYWATNE
+> Rodzina, przyjaciel z podwórka, partnerka, dom i nauka. Masz jeden wolny wieczór między meczami i decydujesz, komu go oddasz.
+>
+> DECYZJE
+> Setki pytań z szatni, mediów i domu. Odpowiedzi mają skutki, a niektóre wracają po latach.
+>
+> KARIERA
+> Sześć krajów, 21 lig i ponad 500 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest 999 medali.
+>
+> UCZCIWIE
+> Nie kupisz tu zwycięstwa. Reklamę zobaczysz tylko wtedy, gdy o nią poprosisz. Gra działa bez internetu i bez konta, po polsku i po angielsku.
+>
+> Kluby, rozgrywki i zawodnicy są zmyśleni.
+
+> You start at sixteen, on trial at an academy. You finish as a legend, or as someone who could have been one.
+>
+> THE PITCH
+> You play only your own moments: shots, passes, dribbles, tackles, free kicks and penalties. Pull the arrow, choose the direction and the power, then the spot on the ball. Wind, rain, snow, tiredness and the man marking you all matter. A match takes about a minute and a half.
+>
+> RELATIONSHIPS
+> The coach, the dressing room, the fans and the sponsors remember what you do. The coach's trust gives you a place in the team, and without it you sit on the bench. Team-mates have characters of their own, and a coach who believes in you may take you to a new club.
+>
+> PRIVATE LIFE
+> Family, a friend from the old yard, a girlfriend, a home and studies. You have one free evening between matches and you decide who gets it.
+>
+> DECISIONS
+> Hundreds of questions from the dressing room, the media and home. Your answers have a price, and some of them come back years later.
+>
+> CAREER
+> Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are 999 medals to win.
+>
+> FAIR PLAY
+> You cannot buy a win here. You see an advert only when you ask for one. The game works offline and without an account, in English and Polish.
+>
+> Clubs, competitions and players are fictional.
+
+**Co nowego:** Pierwsza wersja. / First release.
+
+**Zrzuty ekranu:** `appstore/pl` i `appstore/en`, po sześć, 1320 × 2868 (iPhone 6,9″). Kolejność: kariera, boisko, relacje, życie prywatne, decyzje, medale. Nowe robi `node appstore/shots.cjs`. Kariera na zrzutach pochodzi z symulacji, a ekrany są prawdziwe.
+
+## 2. Prywatność
+
+- Polityka jest w grze (**Ustawienia → Prywatność i licencje**) i na stronie `appstore/privacy.html`. Przed wydaniem wpisz kontakt w `contact51` (`legal51.mjs`), uruchom `node build-app.mjs` i `node appstore/build.mjs`, a stronę umieść pod publicznym adresem.
+- Adres polityki: **[URL]**. Adres pomocy: **[URL]**.
+- Etykieta prywatności: sama gra niczego nie zbiera. Dane zbiera zestaw reklamowy Google. Propozycja do zaznaczenia: przybliżona lokalizacja, identyfikator urządzenia, interakcje z produktem, dane reklamowe, awarie i wydajność. Śledzenie: **nie**. Przed wysłaniem porównaj z aktualną tabelą Google: https://developers.google.com/admob/ios/privacy/data-disclosure. Z tej sesji strony nie dało się otworzyć, więc lista wymaga sprawdzenia.
+- Gra nie pyta o śledzenie (ATT), bo dopasowywanie reklam jest wyłączone w `Rewards.swift`.
+
+## 3. Ankieta wieku (propozycja odpowiedzi)
+
+| Temat | Odpowiedź | Dlaczego |
+|---|---|---|
+| Przemoc, treści seksualne, horror, wulgaryzmy | brak | Nie ma ich w grze |
+| Alkohol, tytoń, narkotyki | rzadko, łagodnie | Pytanie o nieznany proszek i kontrolę antydopingową |
+| Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu, którą zgłaszasz |
+| Dostęp do internetu, czat, treści użytkowników | brak | Nie ma takich funkcji |
+| Reklamy | tak | Dobrowolne, w kategorii „dla wszystkich” |
+
+Wiek wylicza Apple. Przy tych odpowiedziach może wyjść 13+.
+
+## 4. Reklamy: zamiana identyfikatorów próbnych
+
+W projekcie są identyfikatory testowe Google. Z nimi gra pokazuje reklamy próbne i nic nie zarabia.
+
+1. Załóż konto AdMob i dodaj aplikację iOS z identyfikatorem `pl.borioop.Szatnia`.
+2. Utwórz blok reklamowy **z nagrodą**.
+3. W Xcode otwórz **Build Settings** i wpisz własne `ADMOB_APP` oraz `ADMOB_REWARD`, tylko dla **Release**. W Debug zostaw próbne: klikanie własnych reklam grozi blokadą konta.
+4. W AdMob → **Privacy & messaging** przygotuj wiadomość o zgodzie dla Europy. Bez niej w Europie reklamy się nie załadują.
+5. Uzupełnij `SKAdNetworkItems` w `Info.plist` listą z dokumentacji Google. Dziś jest tam tylko identyfikator samego Google.
+6. Na stronie wydawcy umieść plik `app-ads.txt` z AdMob.
+
+## 5. TestFlight i wydanie
+
+1. Opłać Apple Developer Program i w Xcode → **Signing & Capabilities** wybierz swój zespół.
+2. W App Store Connect utwórz aplikację z identyfikatorem `pl.borioop.Szatnia` i uzupełnij status przedsiębiorcy w UE.
+3. W Xcode wybierz **Any iOS Device**, potem **Product → Archive → Distribute App → App Store Connect**.
+4. Każda następna wysyłka potrzebuje wyższego `CURRENT_PROJECT_VERSION`.
+5. W TestFlight dodaj siebie, a potem grupę graczy. Przez co najmniej kilka dni sprawdzajcie zapis, baterię, wibracje, dźwięk i trudność.
+6. Popraw błędy, wyślij do recenzji i w notatce napisz: „Gra działa bez konta. Reklama z nagrodą pojawia się w raporcie po meczu, dopiero po dotknięciu przycisku”.
+
+## 6. Prawa i licencje
+
+- Krój Barlow Condensed: SIL OFL 1.1, treść licencji jest w `assets/OFL.txt` i w aplikacji.
+- Dźwięki i zdjęcia: ElevenLabs, konto właściciela. Zachowaj potwierdzenie płatnego planu z czasu ich tworzenia, bo od planu zależy prawo do użycia komercyjnego. **[sprawdź warunki planu]**
+- Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Prawnik powinien ocenić podobieństwo barw i miast oraz nazwy „Mistrzostwa świata” i „Mistrzostwa Europy”.
+- Nazwa ONE TOUCH: krótkie wyszukanie nie pokazało gry piłkarskiej o tej nazwie w App Store. To nie jest badanie znaków towarowych. **[EUIPO i UPRP]**

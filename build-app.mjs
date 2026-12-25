@@ -23,6 +23,7 @@ const pages={
   'match.html':matchPage(unpack).replace('<body>','<body><script>window.otCareer=parent.otMatch34</script>'),
   'index.html':careerPage('null').replace(/(?:data:[\w/]+;base64,)ASSET\((.*?)\)/g,'assets/$1')
 }
+copyFileSync(new URL('assets/OFL.txt',import.meta.url),join(out,'assets','OFL.txt')) // the licence of the font travels with it
 for(const [file,html] of Object.entries(pages)){
   for(const [,name] of html.matchAll(/assets\/([\w.-]+\.(?:webp|png|svg|woff2))/g))
     copyFileSync(new URL('assets/'+name,import.meta.url),join(out,'assets',name))

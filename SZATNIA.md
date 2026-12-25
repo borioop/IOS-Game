@@ -154,9 +154,13 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 - `bond50.mjs`: rozmowa trenera przed zmianą składu i podania w kole. `gear50.mjs`: pytania o 35 rzeczy. `sense50.mjs`: „Co to zmienia?”. `keeper.mjs`: ostry kąt (`tight50`, `cover50`, `block50`).
 - Przegląd: `node release50-smoke.cjs [folder]`.
 
+## Wersja 51 · Przed meczem i App Store
+
+Karta Graj pokazuje opcjonalne akcje na tę kolejkę (`todo51.mjs`): trening, spotkanie, podania w kole i bliskich. Dotknięcie prowadzi prosto do akcji. Ustawienia mają stronę Prywatność i licencje (`legal51.mjs`). Materiały do sklepu są w `ios/APP_STORE.md` i `appstore/`. Szczegóły: `AUDYT-v51.md`.
+
 ## Do wydania na iOS
 
-1. Zweryfikować kompilację i archiwizację Release na Macu, ustawić zespół, identyfikator oraz podpis. Sprawdzić ikonę, ekran startowy, orientacje i bezpieczne obszary iPhone’a i iPada.
-2. Przetestować wydajność, dotyk, zawieszanie i odzyskiwanie gry, przerwania i aktualizacje zapisu. Dodać migracje i kopię zapasową. Przetestować pełną karierę i balans ekonomii.
-3. Dokończyć zaplanowane ligi, puchary, reprezentację, negocjacje, urazy, rozwój życia prywatnego, personalizację oraz finał kariery. Dopracować audio, haptykę i dostępność.
-4. Przeprowadzić beta-testy w TestFlight. Przygotować prywatność, klasyfikację wiekową, licencje i materiały App Store Connect. Zweryfikować zgodność ostatecznej aplikacji z zasadami App Store i przekazać do recenzji.
+1. Uruchomić grę na prawdziwym iPhonie i zmierzyć płynność, pamięć, baterię, dźwięk oraz wibracje (`ios/README.md`).
+2. Założyć konta Apple Developer i AdMob, podmienić próbne identyfikatory reklam, uzupełnić kontakt i adresy (`ios/APP_STORE.md`).
+3. Sprawdzić u prawnika barwy, miasta i nazwy turniejów, a angielskie teksty u osoby, dla której to język ojczysty.
+4. Przeprowadzić testy w TestFlight, poprawić błędy i wysłać do recenzji.

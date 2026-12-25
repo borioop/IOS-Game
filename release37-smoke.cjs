@@ -49,7 +49,7 @@ const fs=require('node:fs')
   assert.deepEqual(await fits(),{wide:0,small:0,cut:[],blank:0})
   await p.tap('[data-id=kinfamily0]')
   let now=await saved()
-  assert.ok(now.kin37.family>62);assert.equal(await p.locator('.way37').count(),0)
+  assert.ok(now.kin37.family>62);assert.equal(await p.locator('.life37 .way37').count(),0)
   await snap('16-po','.life37')
   // Nineteen: two people to meet, one evening.
   await life(single)

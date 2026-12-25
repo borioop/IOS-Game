@@ -5150,4 +5150,35 @@ W tym sezonie|This season
 W tym sezonie jeszcze nie|Not yet this season
 Czeka na pierwszy wpis|Waiting for the first entry
 W deszczu i na śniegu|In rain and snow
+Przed meczem|Before the match
+opcjonalnie|optional
+Spotkanie|Meeting
+Podania|Passes
+Zrobione|Done
+Mało sił|Low energy
+wieczór|evening
+Prywatność i licencje|Privacy and licences
+Wróć do ustawień|Back to settings
+Zapis gry|Saved game
+Kariery, ustawienia i wyniki są zapisane tylko w tym telefonie.|Careers, settings and results are saved only on this phone.
+Gra nie ma kont i niczego o tobie nie wysyła.|The game has no accounts and sends nothing about you.
+Zapis może trafić do kopii zapasowej telefonu, jeśli ją włączysz.|The save may be part of the backup of your phone if you turn it on.
+Usunięcie gry usuwa kariery.|Deleting the game deletes the careers.
+Reklamy|Adverts
+Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę albo odebrać napój.|The game shows an advert only when you ask for one: to double your pay or to get a drink.
+Dopiero wtedy łączy się z Google AdMob.|Only then does it connect to Google AdMob.
+Google może otrzymać adres IP, przybliżoną lokalizację z tego adresu, identyfikatory urządzenia i aplikacji, dane o obejrzeniu reklamy oraz dane techniczne.|Google may receive your IP address, the approximate location behind it, device and app identifiers, data about watching the advert and technical data.
+Bez reklam gra działa w całości i bez internetu.|Without adverts the whole game works, also offline.
+Zgoda|Consent
+Reklamy nie są dopasowywane do ciebie, a gra nie śledzi cię w innych aplikacjach.|Adverts are not personalised and the game does not track you in other apps.
+Tam, gdzie wymaga tego prawo, przed pierwszą reklamą zobaczysz pytanie o zgodę.|Where the law requires it, you will be asked for consent before the first advert.
+Decyzję zmienisz w Ustawieniach.|You can change your decision in Settings.
+Twoje prawa|Your rights
+Dane z telefonu usuniesz razem z grą.|You remove the data on the phone together with the game.
+O dane przekazane przy reklamie możesz zapytać wydawcę gry albo Google.|About the data passed on with an advert you can ask the publisher of the game or Google.
+Licencje|Licences
+Krój pisma Barlow Condensed, autorzy projektu Barlow, licencja SIL Open Font License 1.1.|Typeface Barlow Condensed, The Barlow Project Authors, SIL Open Font License 1.1.
+Reklamy obsługuje Google Mobile Ads SDK.|Adverts are served by the Google Mobile Ads SDK.
+Kluby, rozgrywki i zawodnicy są zmyśleni.|Clubs, competitions and players are fictional.
+Kontakt|Contact
 `
