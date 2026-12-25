@@ -9,7 +9,7 @@ import {incident} from './health.mjs'
 import {chooseStory} from './stories.mjs'
 import {potential35} from './growth35.mjs'
 import {offers43,takeDare43} from './dare43.mjs'
-import {double46} from './ads46.mjs'
+import {double46,open62} from './ads46.mjs'
 // skill: how often a move works. drill: result of a training from 0 to 3.
 // every: how much energy the player keeps before a training.
 export const players35={
@@ -17,7 +17,7 @@ export const players35={
   good:{skill:1,drill:2,energy:58,role:'Pomocnik'},
   great:{skill:2,drill:3,energy:58,role:'Napastnik'}
 }
-// watch: takes the advert after every match.
+// watch: takes the advert after every match and for the second training.
 export function career35({skill,drill,energy,role,dare,watch},seasons,start=1){
   let seed=119+skill*7+start*1009,ads=0
   const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
@@ -28,7 +28,9 @@ export function career35({skill,drill,energy,role,dare,watch},seasons,start=1){
     const w=c.world,tier=leagues[division(w)][2]
     if(absent(c))skip(c)
     else{
-      if(c.energy>=energy)activity(c,c.ability.indexOf(Math.min(...c.ability)),drill)
+      const train=()=>c.energy>=energy&&activity(c,c.ability.indexOf(Math.min(...c.ability)),drill)
+      train()
+      if(watch&&c.energy>=energy&&open62(c))train()
       if(c.energy<48)shopAction(c,'buyDrink0')
       for(let i=0;i<4;i++)if(!c.shop?.deals[i])shopAction(c,'buyDeal'+i)
       for(const key of ['agent','physio','coach'])if(!c.shop?.staff[key])shopAction(c,'buyHire'+key)

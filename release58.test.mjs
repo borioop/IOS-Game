@@ -26,9 +26,11 @@ test('progress adds up over matches and pays once a day',()=>{
   for(let d=1;d<20;d++)if(day58(c,at(d)).id==='podania')now=at(d)
   const energy=c.energy,cash=c.cash
   assert.equal(note58(c,'training',{score:3},now),undefined);assert.equal(note58(c,'match',{completedPasses:0},now),undefined);assert.equal(c.day58,undefined)
-  assert.deepEqual(note58(c,'match',{completedPasses:2},now),{goal:'Celne podania · 3',have:2,need:3,done:false,reward:'Drużyna +2',drink:false});assert.equal(c.ties[1],50)
+  assert.deepEqual(note58(c,'match',{completedPasses:2},now),{goal:'Podaj celnie 3 razy',have:2,need:3,done:false,reward:'500 zł · Drużyna +2',drink:false});assert.equal(c.ties[1],50)
   assert.equal(note58(c,'match',{completedPasses:2},now).done,true);assert.equal(c.ties[1],52)
-  assert.equal(note58(c,'match',{completedPasses:9},now),undefined);assert.equal(c.ties[1],52);assert.deepEqual([c.energy,c.cash],[energy,cash])
+  assert.equal(note58(c,'match',{completedPasses:9},now),undefined);assert.equal(c.ties[1],52);assert.equal(c.energy,energy)
+  // v62: one match wage, never less than 500 zł, paid once and written in the books.
+  assert.equal(c.cash,Math.round((cash+Math.max(5,Math.round(c.salary)))*100)/100);assert.ok(c.finances.at(-1).other>=5)
   assert.match(dayStrip58(c,(id,t)=>t,now),/Zrobione/)
 })
 test('three days of one week give one drink, a missed day takes nothing',()=>{
@@ -37,7 +39,9 @@ test('three days of one week give one drink, a missed day takes nothing',()=>{
   assert.equal(weekOf58(dayOf58(at(4))),weekOf58(dayOf58(at(10))));assert.equal(weekOf58(dayOf58(at(3)))+1,weekOf58(dayOf58(at(4))))
   assert.equal(finish(c,at(4)).drink,false);finish(c,at(6));assert.equal(finish(c,at(9)).drink,true);assert.equal(finish(c,at(10)).drink,false)
   assert.equal(c.shop.stock,stock+1);assert.equal(day58(c,at(10)).week,4);assert.equal(day58(c,at(11)).week,0);assert.equal(c.shop.stock,stock+1)
-  assert.match(dayResult58({goal:'Gol lub asysta',done:true,reward:'Kibice +2',drink:true}),/izotonik/);assert.equal(dayResult58(),'')
+  assert.match(dayResult58({goal:'Gol lub asysta',done:true,reward:'Kibice +2',drink:true}),/Trzecie zadanie.*izotonik/);assert.equal(dayResult58(),'')
+  // v62: a plain sentence says what is done and what is left, there are no unnamed bars.
+  const html=dayPanel58(c,at(10))+dayStrip58(c,(id,t)=>t,at(10));assert.ok(!/pips/.test(html));assert.match(dayPanel58(c,at(11)),/Zadania w tym tygodniu: 0 z 3\. Trzecie daje dodatkowo [\d\s]+zł i izotonik do torby/)
 })
 test('the task of tomorrow is the reminder when no big match waits',()=>{
   let plain=0

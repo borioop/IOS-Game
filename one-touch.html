@@ -907,6 +907,7 @@ modules.real53=(()=>{
 // v53: football realism of a career match. Every number of both teams and of the
 // player is turned here into metres, seconds and chances. Pure functions: a match
 // outside a career has no `real53` and plays exactly as before.
+const {carry33} = modules.physics;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 const mix=(a,b,t)=>a+(b-a)*clamp(t)
 // 0 is the bottom of the lowest league, 1 the final of the greatest cup.
@@ -987,6 +988,10 @@ const slow53=(technique,skilled=0)=>mix(.84,1.2,(technique-.4)/.58)*(1+.012*skil
 const rating53=points=>Math.round(10*clamp(points>=0?6+4.15*(1-Math.exp(-points/11.5)):6+points*.28,1,10))/10
 // A chance everybody in the ground expected to go in.
 const clear53=s=>['breakaway','rebound'].includes(s.kind53)||s.initialRestart==='penalty'
+// The level of the bar that belongs to the length of this pass: up to 15 metres or more.
+function own62(s,power){
+  if(s.own62)s.attrs.passing=s.own62.base+s.own62[carry33(power,s.skill,s.fatigue)>15?'long':'short']
+}
 // ---- both teams and the player, put on one highlight ----
 function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}={}){
   Object.assign(s.attrs,career.attrs)
@@ -996,7 +1001,10 @@ function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}={}){
     a.finishing+=s.restart?own.set:far?own.range:own.finish
     a.heading+=own.head
     a.dribbling+=own.dribble
-    a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
+    // v62: a pass is short or long only when it is played, see own62.
+    const free=!s.restart&&!(Math.abs(s.ball.x)>15&&s.ball.y<36)
+    s.own62=free?{base:a.passing,short:own.short,long:own.long}:null
+    a.passing+=s.restart?own.set:free?own.short:own.cross
   }
   pace53(s,career,workRate)
   const units=practicing?null:career.units41,level=units?.defence
@@ -1082,7 +1090,7 @@ function against53(real,distance=0){
   return clamp(.36+.34*at53(real.attack)-.36*at53(real.own)+.05*distance,.08,.82)
 }
 
-return {at53,dice53,legs53,window53,look53,crowded53,tight53,wall53,gloves53,stand53,fumble53,tired53,stakes53,calm53,shake53,tremble53,spin53,sweet53,slow53,rating53,clear53,outfit53,pace53,speed53,sweep53,claim53,against53}
+return {at53,dice53,legs53,window53,look53,crowded53,tight53,wall53,gloves53,stand53,fumble53,tired53,stakes53,calm53,shake53,tremble53,spin53,sweet53,slow53,rating53,clear53,own62,outfit53,pace53,speed53,sweep53,claim53,against53}
 })();
 modules.guard53=(()=>{
 // v53: what a defender does in front of his own goal. The rules of five moments:
@@ -2319,7 +2327,7 @@ const {advanceChain,reach33,linked33} = modules.chain;
 const {setupDuel,updateDuel} = modules.duel;
 const {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} = modules.keeper;
 const {kick,stepBall,drop33:fall53} = modules.physics;
-const {legs53,gloves53,at53,dice53,fumble53,sweep53,claim53,look53,speed53} = modules.real53;
+const {legs53,gloves53,at53,dice53,fumble53,sweep53,claim53,look53,speed53,own62} = modules.real53;
 const {block53,judge53,cut53to,HOME53} = modules.guard53;
 const {profile,defaults} = modules.attributes;
 const {fillSquad} = modules.squad;
@@ -2486,6 +2494,7 @@ function penaltyGuess(s,angle=0){
 // Where a lofted pass comes down with the present pull, and the partner who
 // gets there: he stands near the spot or runs past it.
 function landing33(s,angle,power){
+  own62(s,power)
   const b=s.ball,metres=carry33(power,profile(s,'pass').skill,s.fatigue)
   const x=b.x+Math.sin(angle)*metres,y=b.y-Math.cos(angle)*metres
   let partner=null,best=4.6
@@ -2520,6 +2529,7 @@ function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   s.pressure=clamp(1-Math.min(...s.defenders.map(p=>dist(p,s.hero)))/4)
   s.timing=contact?1:clamp(timing)
   s.angle=angle
+  if(kind==='pass')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]

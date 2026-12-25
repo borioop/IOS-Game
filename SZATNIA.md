@@ -212,3 +212,6 @@ Tytuły na zdjęciach są nagłówkami dla VoiceOver (`head60` w `panorama.mjs`)
 
 ## v61
 Zapis w aplikacji idzie przez uchwyt `save` i nie zatrzymuje strony, bo `prompt()` w WebKit wycisza dźwięk. Pyta tylko pierwszy odczyt klucza. Murawę z bliska przygotowuje `lawn61`, dźwięki kontaktu `warm61`. Opis: `AUDYT-v61.md`. Czekające wyzwanie sezonu pokazują `dareStrip61` na pierwszym ekranie i `chooser61` na górze klubu.
+
+## v62
+Wypłata po meczu to obowiązkowy wybór (`pay62` i `wages62` w `hub.mjs`), drugi trening otwiera `open62` w `ads46.mjs`, a czekające sprawy zbiera `wait62` w `todo51.mjs`. Nagłówek jest przyklejony, jego wysokość to `--head`. Przypomnienia liczą porę w `hour62`. Opis: `AUDYT-v62.md`.

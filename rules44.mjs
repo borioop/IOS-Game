@@ -12,6 +12,7 @@ export const rules44=[
  [new RegExp('(\\d) ('+long.filter((_,i)=>i%2===0).join('|')+')(?!\\p{L})','gu'),(_,d,m)=>d+' '+long[long.indexOf(m)+1]],
  // Column heads and results: matches, won, drawn, lost, clean sheets.
  [/^(M|Z|R|P|CK)$/,t=>letters[t]],
+ [/(\d+)\. siła ligi/,(_,a)=>nth44(a)+' strongest in the league'],
  [/Na papierze jesteście na (\d+)\. miejscu z (\d+)\. (.+) papierowi nie wierzy/,(_,a,b,who)=>'On paper you are '+nth44(a)+' of '+b+'. '+who+' does not believe in paper'],
  [/(\d+)\. (miejsc[eu]|poziom)(?!\p{L})/gu,(_,n,what)=>nth44(n)+(what==='poziom'?' level':' place')],
  [/od (\d+) mecz\S* bez spotkania, więź słabnie/,'$1 matches without meeting, the bond is weakening'],

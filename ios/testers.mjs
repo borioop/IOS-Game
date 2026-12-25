@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Zagraj kilka meczów. Sprawdź, czy nic nie chowa się pod wycięciem i paskiem na dole, czy dźwięk i wibracje działają, czy gra jest płynna i czy po zamknięciu w trakcie meczu wszystko wraca. Napisz też, czy jest za łatwo, czy za trudno.'],
- ['en-GB','Play a few matches. Check that nothing hides under the notch or the bar at the bottom, that sound and vibration work, that the game runs smoothly and that it comes back after you close it in the middle of a match. Tell us if it is too easy or too hard.']]
+ ['pl','Nowe w tej wersji: wypłata po meczu to teraz wybór na dole ekranu, nagłówek zostaje na górze, a „Przed meczem” pokazuje wszystko, co na ciebie czeka. Sprawdź też drugi trening za reklamę i zadanie dnia. Napisz, co jest niejasne i czy mecze są za łatwe, czy za trudne.'],
+ ['en-GB','New in this version: your pay after a match is a choice at the bottom of the screen, the header stays at the top and “Before the match” shows everything that waits for you. Try the second training for an advert and the task of the day too. Tell us what is unclear and if the matches are too easy or too hard.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

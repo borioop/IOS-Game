@@ -3,7 +3,7 @@ import {advanceChain,reach33,linked33} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
 import {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
 import {kick,stepBall,drop33 as fall53} from './physics.mjs'
-import {legs53,gloves53,at53,dice53,fumble53,sweep53,claim53,look53,speed53} from './real53.mjs'
+import {legs53,gloves53,at53,dice53,fumble53,sweep53,claim53,look53,speed53,own62} from './real53.mjs'
 import {block53,judge53,cut53to,HOME53} from './guard53.mjs'
 import {profile,defaults} from './attributes.mjs'
 import {fillSquad} from './squad.mjs'
@@ -170,6 +170,7 @@ function penaltyGuess(s,angle=0){
 // Where a lofted pass comes down with the present pull, and the partner who
 // gets there: he stands near the spot or runs past it.
 export function landing33(s,angle,power){
+  own62(s,power)
   const b=s.ball,metres=carry33(power,profile(s,'pass').skill,s.fatigue)
   const x=b.x+Math.sin(angle)*metres,y=b.y-Math.cos(angle)*metres
   let partner=null,best=4.6
@@ -204,6 +205,7 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   s.pressure=clamp(1-Math.min(...s.defenders.map(p=>dist(p,s.hero)))/4)
   s.timing=contact?1:clamp(timing)
   s.angle=angle
+  if(kind==='pass')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]

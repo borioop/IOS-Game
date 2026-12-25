@@ -77,13 +77,16 @@ export function form27(c){
  const mean=recent.reduce((n,h)=>n+h.rating,0)/(recent.length||1)
  return {count:recent.length,mean,excellent:recent.length===5&&mean>=8}
 }
+// v62: the player sees one number of his level everywhere, so the letter asks for the same one.
+export const call62=40
 export function selection(c){
   if(c.world.quit49)return 'Koniec gry w kadrze'
   if(leagues[division(c.world)][2]>2)return 'Wymagany awans na drugi poziom rozgrywkowy'
-  if(reputation(c)<45&&!form27(c).excellent)return 'Brakuje '+(45-reputation(c))+' pkt reputacji'
+  if(overall(c)<call62&&!form27(c).excellent)return 'Brakuje '+Math.ceil(call62-overall(c))+' OVR'
   // v54: a name is not enough. The last matches decide who gets the letter.
   return call54(c)
 }
+// How loud the name is: an inner number of offers, wages and the market value. The pages never show it.
 export function reputation(c){return clamp(Math.round(overall(c)*.58+starRating(c)*1.5+c.form*1.6+c.ties[2]*.14+Math.min(18,c.goals*.6)+sponsors(c)*3))}
 export function value(c){return Math.round(worth54(c.age)*0.9*(1+reputation(c)+c.world.stars*2+c.world.medals*4)**2/5)}
 export function startWorld(c,nation=0){
@@ -110,7 +113,7 @@ export function title(d){return leagues[d][0]}
 export function info(w,i){
   const level=w.power[i]
   const seats=seats42[i],capacity=seats?Math.abs(seats):null,provisional=!(seats>0)
-  return {level,capacity,stadium:'Stadion · '+team(i),provisional,budget:level*level*8,reputation:clamp(Math.round((level+(w.coeff[country(i)]||10))/1.2)),color:teamData[i][1],accent:teamData[i][2]}
+  return {level,capacity,stadium:'Stadion · '+team(i),provisional,budget:level*level*8,color:teamData[i][1],accent:teamData[i][2]}
 }
 // Circle method. Mirror fixtures in the second half, including home advantage.
 export function pairs(ids,k){

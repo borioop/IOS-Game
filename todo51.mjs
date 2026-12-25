@@ -1,9 +1,10 @@
 // v51: what can still be done before the next match, for the first screen. Every
 // one of these is optional and comes back after the match. The answers come from
 // the same rules that open or close the buttons in training and in the club.
-import {costs,outing,trainingKey,absent} from './career.mjs'
+import {costs,outing,trainingKey,absent,rehabCost} from './career.mjs'
+import {upcoming} from './world.mjs'
 import {full35} from './growth35.mjs'
-import {meal50} from './shop.mjs'
+import {meal50,catalog} from './shop.mjs'
 import {cost50,shut50} from './bond50.mjs'
 import {used37} from './kin37.mjs'
 import {talks51} from './contracts.mjs'
@@ -29,5 +30,29 @@ export function todo51(c){
  }
  add('life','Życie',0,used37(c))
  if(talks51(c))add('contract','Umowa',0,false)
+ return list
+}
+// v62: matters that wait only now and then: a brand with a contract, a photo
+// session, a shorter break after an injury, boots, staff and bills. Each one is on
+// the list only while the button behind it really works, so an empty wallet hides
+// what cannot be paid for. `at` is the button in the shop.
+export function wait62(c){
+ if(!c.world||c.stage!=='hub'||c.event||c.seed!=null)return []
+ const list=[],s=c.shop||{},rows=catalog(c).flatMap(g=>g.rows)
+ const add=(id,name,note,go,at,state='open')=>list.push({id,name,note,go,at,cost:[0],state})
+ const free=start=>rows.find(r=>r.id.startsWith(start)&&!r.lock&&r.price<=c.cash)
+ const h=c.health,f=upcoming(c)
+ if(h?.injury&&!h.rehab22&&f&&h.until>f.date+10&&c.cash>=rehabCost(c))add('rehab','Leczenie','Skróć','train')
+ const deal=free('buyDeal'),shoot=rows.find(r=>r.id.startsWith('buyShoot')&&r.lock!=='Zdjęcia gotowe')
+ if(deal)add('sponsor','Sponsor','Podpisz','shop',deal.id)
+ if(shoot)add('shoot','Sesja',shoot.lock?'Mało sił':'Zdjęcia','shop',shoot.id,shoot.lock?'tired':'open')
+ const fix=s.wear&&s.pairs[s.wear].left<=3&&free('buyFix'+s.wear)
+ if(fix)add('boots','Buty','Napraw','shop',fix.id)
+ else if(s.gone62?.boots&&rows.some(r=>/^buyBoot[1-9]/.test(r.id)&&!r.lock&&r.price<=c.cash))add('boots','Buty','Zużyte','shop',free('buyBoot').id)
+ const left=Object.keys(s.gone62||{}).map(k=>k!=='boots'&&free('buyHire'+k)).find(Boolean)
+ if(left)add('staff','Sztab','Zatrudnij','shop',left.id)
+ const bill=free('buyArrears'),fresh=free('buyMaintain')
+ if(bill)add('bill','Rachunek','Zapłać','shop',bill.id)
+ if(fresh)add('renew','Sprzęt','Odnów','shop',fresh.id)
  return list
 }

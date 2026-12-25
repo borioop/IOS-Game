@@ -51,9 +51,10 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   for(const el of await p.locator('.effort47 button').all())assert.ok((await el.boundingBox()).height>=44)
   const c=made();c.seed=7;settle(c,{seed:7,score:[1,1],goals:1,assists:1,success:5,attempts:8,rating:7.8,passes:6,completedPasses:4,shots:3,onTarget:2,wonDuels:1,duels:1,minutes:120,energyUsed:30,workRate:'high',selfish47:1,key47:1,extra47:true,pens47:{tally:[4,3],kick:true},
    actions:[...Array(11)].map((_,i)=>({kind:i%3?'pass':'shot',ok:true,distance:8+i*2,minute:9+i})),timeline:[]});c.event=false
-  await load(c);await p.locator('.why47').scrollIntoViewIfNeeded();assert.ok(await p.locator('.why47 li').count()>=6);if(dir)await p.screenshot({path:dir+'/why-'+name+'.png'})
+  // v62: the owner took the list of reasons out of the report.
+  await load(c);assert.equal(await p.locator('.why47').count(),0)
   assert.match(await p.locator('.finalScore .pens47').innerText(),/4 : 3/);if(dir){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:dir+'/report-'+name+'.png'})}
-  assert.ok(await wide());if(lang==='en')assert.doesNotMatch(await p.locator('.why47').innerText(),/[ąćęłńśźż]/i)
+  assert.ok(await wide());
   c.stage='hub';delete c.report;delete c.story;await load(c);await p.tap('nav [data-id=profile]');await p.locator('.bars47').scrollIntoViewIfNeeded();assert.equal(await p.locator('.bars47>div').count(),8);if(dir)await p.screenshot({path:dir+'/bars-'+name+'.png'})
   assert.ok(await wide());await x.close()
  }

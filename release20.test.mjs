@@ -43,18 +43,7 @@ test('one reaction per goal, host and visitor differ, wind coexists with rain',(
  mix(null,'half');assert.ok(sources.at(-1)<2)
  mix(null,'miss');assert.ok(sources.at(-1)>4)
 })
-import {badges,pinMedal,nearest,showcase} from './stories.mjs'
-test('showcase retains five unique wins across reload, cannot pin a locked medal',()=>{
- const c=player(),rows=badges(c)
- const locked=rows.map((b,i)=>!b.won?i:-1).filter(i=>i>=0)
- assert.equal(pinMedal(c,locked[0]),false)
- for(const i of locked.slice(0,6))c.badgeBook[rows[i].id]=true
- for(const i of locked.slice(0,5))assert.ok(pinMedal(c,i))
- const saved=JSON.parse(JSON.stringify(c))
- assert.equal(pinMedal(saved,locked[5]),false)
- assert.ok(pinMedal(saved,locked[1]))
- assert.ok(pinMedal(saved,locked[5]))
- assert.equal(new Set(saved.pinned20).size,5)
- assert.match(showcase(saved),/5 Z 5/)
- assert.ok(nearest(saved).every(b=>!b.won&&b.value>0))
+import {badges,nearest} from './stories.mjs'
+test('the nearest medals are always the ones still to win',()=>{
+ assert.ok(nearest(player()).every(b=>!b.won&&b.value>0))
 })

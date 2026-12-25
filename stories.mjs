@@ -419,22 +419,3 @@ export function nearest(c){
   seen.add(name);return true
  }).slice(0,3)
 }
-export function pinMedal(c,index){
- const b=badges(c)[index]
- if(!b?.won)return false
- const ids=c.pinned20??=[]
- if(ids.includes(b.id))ids.splice(ids.indexOf(b.id),1)
- else if(ids.length<5)ids.push(b.id)
- else return false
- return true
-}
-export function showcase(c,open=false){
- const list=badges(c),pinned=c.pinned20||[]
- const medals=pinned.map(id=>list.find(b=>b.id===id&&b.won)).filter(Boolean)
- return '<div class="traits20 display20"><small>GABLOTA　/　'+medals.length+' Z 5</small>'+
- '<div class="rack20">'+Array.from({length:5},(_,i)=>medals[i]?'<span style="color:'+metals[medals[i].level]+'">'+medal(medals[i].level,medals[i].title)+'</span>':'<span>☆</span>').join('')+'</div>'+
- medals.map(b=>'<div class="row"><span>'+b.title+'</span><b>'+b.level+'</b></div>').join('')+
- '<details '+(open?'open':'')+'><summary>Wybierz medale</summary>'+
- list.map((b,i)=>!b.won?'':'<button aria-pressed="'+pinned.includes(b.id)+'" data-id="pinMedal'+i+'" '+(!pinned.includes(b.id)&&medals.length>=5?'disabled':'')+'>'+b.title+' · '+b.level+'<b>'+(pinned.includes(b.id)?'−':'+')+'</b></button>').join('')+
- '</details></div>'
-}

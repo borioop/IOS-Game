@@ -59,6 +59,6 @@ test('the app: one rewarded advert, asked for by the player, without tracking',(
   assert.match(swift,/maxAdContentRating = \.general/);assert.match(swift,/publisherPrivacyPersonalizationState = \.disabled/)
   assert.doesNotMatch(swift,/Interstitial|BannerView|AppOpenAd|ATTrackingManager/)
   assert.doesNotMatch(plist,/NSUserTrackingUsageDescription/);assert.match(plist,/GADApplicationIdentifier/)
-  // The advert starts from two buttons and nowhere else.
-  assert.equal(page.match(/watch46\(\(\)=>/g).length,2);assert.equal(page.match(/adverts\.watch\(\)/g).length,1)
+  // The advert starts from three buttons and nowhere else: pay, drink, second training.
+  assert.equal(page.match(/watch46\(\(\)=>/g).length,3);assert.equal(page.match(/adverts\.watch\(\)/g).length,1)
 })

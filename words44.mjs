@@ -3502,7 +3502,6 @@ Noc|Night
 Pogodnie|Clear skies
 bez wiatru|no wind
 Wymagany awans na drugi poziom rozgrywkowy|You need promotion to the second league level
-pkt reputacji|pts of reputation
 Stadion|Stadium
 Puchar kraju|National cup
 Puchar ligi|League cup
@@ -5070,7 +5069,6 @@ Jeszcze tego nie masz|You do not have it yet
 Daje|Gives
 z 3 akcji w meczu. Zgranie zmienia celność partnerów o|of 3 actions a match. Chemistry changes the accuracy of your partners by
 Dokładają|They add
-z 14 pkt reputacji i przyciągają lepszych sponsorów|of 14 pts of reputation and attract better sponsors
 Po urazie wracasz z morale wyższym o 4 dodatkowe punkty|After an injury you return with 4 extra points of morale
 Związek wisi na włosku. Znajdź dla niej czas|The relationship hangs by a thread. Find time for her
 Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem|From 70 pts it helps you return from injury, below 30 pts a break-up is near
@@ -5095,7 +5093,6 @@ Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
 Gwiazda|Star
-Podnosi pensję i reputację. Od ★ 8 rywale pilnują cię mocniej|Raises your wage and reputation. From ★ 8 rivals mark you more tightly
 Decyduje, które kluby się zgłoszą|Decides which clubs come for you
 Od 45 pkt otwiera kadrę|From 45 pts it opens the national team
 Dziś murawa jest mokra, więc wkręty działają.|The pitch is wet today, so the studs work.
@@ -5164,7 +5161,7 @@ Gra nie ma kont i niczego o tobie nie wysyła.|The game has no accounts and send
 Zapis może trafić do kopii zapasowej telefonu, jeśli ją włączysz.|The save may be part of the backup of your phone if you turn it on.
 Usunięcie gry usuwa kariery.|Deleting the game deletes the careers.
 Reklamy|Adverts
-Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę albo odebrać napój.|The game shows an advert only when you ask for one: to double your pay or to get a drink.
+Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę, potrenować drugi raz przed meczem albo odebrać napój.|The game shows an advert only when you ask for one: to double your pay, to train a second time before a match or to get a drink.
 Dopiero wtedy łączy się z Google AdMob.|Only then does it connect to Google AdMob.
 Google może otrzymać adres IP, przybliżoną lokalizację z tego adresu, identyfikatory urządzenia i aplikacji, dane o obejrzeniu reklamy oraz dane techniczne.|Google may receive your IP address, the approximate location behind it, device and app identifiers, data about watching the advert and technical data.
 Bez reklam gra działa w całości i bez internetu.|Without adverts the whole game works, also offline.
@@ -5414,7 +5411,6 @@ Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odw
 W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Nobody asked about you in this window. You stay at your club. A good autumn can change that.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|The club thanks you for the years together and is not renewing your contract. Choose a new club.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|A captain gets an extra 10% of his wage for every appearance, at least 100 zł. While aiming he can move a teammate by up to 6 metres.
-Musisz grać na pierwszym lub drugim poziomie rozgrywek. Reputację zastąpi średnia 8,0 z pięciu ostatnich występów ligowych, dziś|You must play at the first or second league level. An average of 8.0 from your last five league games can replace reputation, today
 Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.|Three poor games in a row for your country mean a break of eight club matches. From the age of 34 the national coach asks for an average of 7.2.
 Relacje w kadrze|Relationships in the national team
 Drużyna narodowa|National team
@@ -5699,14 +5695,9 @@ Powiadomienia włączasz samodzielnie. Układa je twoje urządzenie, bez serwera
 Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match or the task of the day, an open matter and one invitation. Then silence.
 Zadanie dnia|Task of the day
 Gol lub asysta|A goal or an assist
-Wieczór z bliskimi|Evening with loved ones
-Trening na trzy gwiazdki|Three stars in training
-Wygrany pojedynek|A duel won
 Wygrany mecz|A match won
 Zadania w tym tygodniu|Tasks this week
 z 3|of 3
-Trzy zadania w tygodniu to izotonik do torby.|Three tasks in a week put one isotonic drink in the bag.
-Zadania robisz w zwykłych meczach, na treningu i w wolny wieczór. Opuszczony dzień niczego nie zabiera.|You do the tasks in normal matches, in training and on a free evening. A missed day takes nothing away.
 izotonik do torby|an isotonic drink in the bag
 Trzy zadania dnia w tygodniu|Three tasks of the day in a week
 Zadanie dnia zrobione|Task of the day done
@@ -5715,4 +5706,55 @@ Czeka na ciebie|Waiting for you
 Wracam do szatni|Back to the dressing room
 Menu gry|Game menu
 Komentarz|Commentary
+Trenerka osobista|Personal trainer
+Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o|They attract clubs and better sponsors. At home they change the attendance by
+Kadrę otwiera OVR|The national team opens at OVR
+Podnosi pensję i przyciąga kluby. Od ★ 8 rywale pilnują cię mocniej|Raises your wage and attracts clubs. From ★ 8 rivals mark you more tightly
+Leczenie|Treatment
+Skróć|Shorten
+Sponsor|Sponsor
+Zdjęcia|Photos
+Zużyte|Worn out
+Rachunek|Bill
+Sprzęt|Gadgets
+Możesz to zrobić w jednym meczu, w dwóch też się liczy.|You can do it in one match, two count as well.
+Liczy się każdy twój dzisiejszy mecz.|Every match you play today counts.
+Podaj celnie 3 razy|Complete 3 passes
+Strzel gola lub asystuj|Score or assist
+Spędź wieczór z bliskimi|Evening with loved ones
+Wieczór zaplanujesz niżej, w części Życie.|You plan the evening below, in the Life part.
+Oddaj 2 celne strzały|Take 2 shots on target
+Trenuj na 3 gwiazdki|Train for 3 stars
+Zrób to w zakładce Trening: trzy udane próby z trzech.|Do it on the Training page: three good attempts out of three.
+Rozegraj 2 mecze|Play 2 matches
+Wynik nie ma znaczenia.|The result does not matter.
+Wygraj pojedynek|Win a duel
+Wygraj mecz|Win a match
+jutro nowe|a new one tomorrow
+Nowe zadanie czeka jutro.|A new task is waiting tomorrow.
+Nagroda|Reward
+nagroda|reward
+Trzecie daje dodatkowo|The third one also gives
+i izotonik do torby|and an isotonic drink in the bag
+i izotonik|and an isotonic drink
+premia tygodnia|weekly bonus
+Premia za trzy zadania w tym tygodniu jest już u ciebie.|You already have the bonus for three tasks this week.
+Trzecie zadanie w tym tygodniu|Third task this week
+Twój OVR|Your OVR
+Druga sesja czeka.|The second session is waiting.
+Wybierz ćwiczenie. Koszt pobieramy na starcie.|Pick a drill. The cost is taken at the start.
+Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś|You must play at the first or second league level. Instead of OVR an average of 8.0 from your last five league games is enough, today
+Podwój za reklamę|Double it for an ad
+Twoja wypłata za mecz|Your pay for the match
+Reklama jest teraz niedostępna.|There is no advert right now.
+Reklama podwaja pensję i premie za gole, asysty i wygraną.|An advert doubles your wage and the bonuses for goals, assists and the win.
+Drugi trening przed meczem|Second training before the match
+Za mało energii|Not enough energy
+Sesja kosztuje|A session costs
+Masz|You have
+Chcesz potrenować jeszcze raz?|Want to train once more?
+Za obejrzenie reklamy, raz na kolejkę. Energia −18%, połowa zwykłego postępu.|For watching an advert, once a round. Energy −18%, half of the usual progress.
+Obejrzyj reklamę i trenuj|Watch an advert and train
+OVR drużyny|Team OVR
+Średnia ligi|League average
 `

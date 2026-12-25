@@ -151,7 +151,7 @@ test('v50: a place among the best scorers and passers pays once, at the end of t
 })
 test('v50: every number says what it does, from the rules in force',()=>{
  const c=make(),flat=c=>Object.fromEntries(sense50(c).flatMap(([,rows])=>rows.map(([n,v,t])=>[n,[v,t]])))
- const a=flat(c);for(const n of ['Trener','Drużyna','Kibice','Sponsorzy','Energia','Forma','Morale','Szybkość','Siła','Technika','Wizja','Wolne','OVR','Potencjał','Gwiazda','Reputacja'])assert.ok(a[n]?.[1].length>10,n)
+ const a=flat(c);for(const n of ['Trener','Drużyna','Kibice','Sponsorzy','Energia','Forma','Morale','Szybkość','Siła','Technika','Wizja','Wolne','OVR','Potencjał','Gwiazda'])assert.ok(a[n]?.[1].length>10,n)
  assert.equal(a['Najbliższy mecz'][0],setup(c).limit)
  c.ability[3]=95;c.ties[0]=20;const b=flat(c);assert.match(b.Wizja[1],/wszystkich/);assert.match(b.Trener[1],/Poza kadrą/);assert.equal(trustNeeded31(c)>30,true)
  assert.doesNotMatch(JSON.stringify(sense50(c)),/NaN|undefined|null/)

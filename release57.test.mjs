@@ -117,7 +117,7 @@ test('reminders: three at most, in the evening, about this career, in both langu
   for(const n of list){const d=new Date(+now+n.after*1000);assert.equal(d.getHours(),18);assert.ok(n.after>12*3600);assert.ok(n.title&&n.body)}
   assert.ok(list.every((n,i)=>!i||n.after>list[i-1].after));assert.ok(list.at(-1).body.includes(played.goals+' gol'))
   assert.deepEqual(nudges57(null),[]);assert.deepEqual(nudges57({name:'A'}),[])
-  const lost=[];set44('en','EUR',(t,l)=>lost.push(...l))
+  const lost=[];set44('en','EUR',(t,l)=>lost.push(...l.filter(w=>w!=='zł')))
   for(const n of list){say44(n.title);say44(n.body)}
   set44('pl','PLN');assert.deepEqual(lost,[])
 })

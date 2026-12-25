@@ -1,4 +1,4 @@
-import {focusRound48,tens48} from './career48.mjs'
+import {tens48} from './career48.mjs'
 import {sight48} from './look48.mjs'
 import {savePay,mature27} from './savings23.mjs'
 import {units41,gloves41,sharp41} from './rival41.mjs'
@@ -30,7 +30,7 @@ import {far50,longest50,farGoal50,farPass50} from './records27.mjs'
 import {talk50,ease50} from './bond50.mjs'
 import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
 import {hash31} from './transfers31.mjs'
-import {train35,full35,experience35,fade35} from './growth35.mjs'
+import {second62,train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
 import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
@@ -92,7 +92,7 @@ export function skip(c){
   if(!dropped&&c.health?.bans?.[key])c.health.bans[key]--
   if(!dropped&&c.ev49?.off&&!(--c.ev49.off.n>0))delete c.ev49.off
   c.log=[]
-  const before=c.cash,worked=c.trainingKey===trainingKey(c)
+  const before=c.cash,worked=[c.trainingKey,c.extra62].includes(trainingKey(c))
   missed52(c,!!c.health?.injury&&!/^(Zawieszenie|Odpoczynek)/.test(reason))
   const score=simulateAbsence(c)
   closeDare43(c)
@@ -146,7 +146,7 @@ export function activity(c,n,gain=2,reserved=false){
     // A session without one good rep does not stop the clock.
     c.lastTraining??={}
     if(gain>0)c.lastTraining[n]=c.played
-    c.sessionResult={n,score:gain,...train35(c,n,gain),exercise:c.sessionResult.exercise??n}
+    c.sessionResult={n,score:gain,...train35(c,n,gain,c.extra62===trainingKey(c)?second62:1),exercise:c.sessionResult.exercise??n}
     c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
     collect(c)
   }
@@ -369,7 +369,6 @@ export function settle(c,r){
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   if(!r.injury){
     fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
-    focusRound48(c,r,c.trainingKey===trainingKey(c))
     for(const i of experience35(c,r))c.log.push(skills[i]+' '+c.ability[i]+' · doświadczenie z meczów')
   }
   if(game){

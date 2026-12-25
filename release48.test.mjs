@@ -3,9 +3,8 @@ import assert from 'node:assert/strict'
 import {rookie,sign,setup,settle,resume} from './career.mjs'
 import {overall,target22,team} from './world.mjs'
 import {boots,boot48,shopAction,shopPanel,allStyle48,lifestyle} from './shop.mjs'
-import {value35} from './growth35.mjs'
 import {look48,style48,sight48,barber48,tattoo48,face48,cuts48,beards48} from './look48.mjs'
-import {focusRound48,warn48,tens48,position48,moveBlock48,farewell48,bye48,compare48,forecast48,shirts48,roles48} from './career48.mjs'
+import {warn48,tens48,position48,moveBlock48,farewell48,bye48,compare48,forecast48,shirts48,roles48} from './career48.mjs'
 const make=(role='Napastnik')=>{const c=Object.assign(rookie('Jan Lis',role,9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.energy=90;c.cash=5000;c.salary=10
  c.shop={wear:0,pairs:{},life:{},staff:{},deals:{}};return c}
 const report=(c,extra={})=>({seed:c.seed,score:[2,0],goals:1,assists:0,rating:7.4,success:4,attempts:6,passes:4,completedPasses:3,shots:2,onTarget:1,energyUsed:8,minutes:90,actions:[],timeline:[],...extra})
@@ -22,14 +21,6 @@ test('v48: the barber and the tattooist change the look, cost money and give not
  // Old careers have the look they always had.
  delete c.look48;assert.deepEqual(sight48(c),{cut48:0,beard48:0,ink48:[]})
  for(let i=0;i<cuts48.length;i++)for(let j=0;j<beards48.length;j++)assert.doesNotMatch(face48({cut:i,beard:j,ink:[2]}),/undefined|NaN/)
-})
-test('v48: the weekly focus works only when the session is skipped, and it costs energy',()=>{
- const c=make();c.focus48=2
- const skill=value35(c,2),energy=c.energy
- assert.ok(focusRound48(c,{},false)>0);assert.ok(value35(c,2)>skill);assert.equal(c.energy,energy-6)
- assert.equal(focusRound48(c,{},true),0);assert.equal(focusRound48(c,{injury:{}},false),0)
- c.energy=10;assert.equal(focusRound48(c,{},false),0)
- delete c.focus48;c.energy=90;assert.equal(focusRound48(c,{},false),0)
 })
 test('v48: the personal coach names the skills that are about to fade',()=>{
  const c=make();c.age=26;c.played=40;c.peaks=[60,60,60,60,60];c.ability=[60,60,60,60,60];c.lastTraining={0:39,1:38,2:29,3:28,4:20}

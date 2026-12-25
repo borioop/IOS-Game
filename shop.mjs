@@ -89,6 +89,8 @@ const staff=[
   ['physio','Fizjoterapeutka'],
   ['psy','Psycholog']
 ]
+// The person changes with the rank, so the name of the job follows the photo.
+const who62={coach:{2:'Trenerka osobista'},physio:{1:'Fizjoterapeuta'}}
 const sponsors=[
   ['Ziarno • piekarnia',30,.5],
   ['Fala • napoje',45,1],
@@ -139,7 +141,7 @@ const bag=c=>c.shop||blank()
 
 // The panel and the transaction handler use the same availability checks.
 // Rebuild at purchase time so an old button cannot bypass the current price.
-function catalog(c){
+export function catalog(c){
   const s=bag(c),groups=[]
   let rows
   function group(title,help){
@@ -188,6 +190,7 @@ function catalog(c){
       owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Blokada · '+cashLabel(price):'',()=>{
         if(!owned)s.pairs[i]=q?{left:duration,q}:{left:duration}
         s.wear=i
+        if(s.gone62)delete s.gone62.boots
       })
     if(repair){
       const extra=Math.min(10,duration-p.left)
@@ -231,8 +234,8 @@ function catalog(c){
   for(const [key,name] of staff)ranks48.forEach((rank,q)=>{
     const hired=s.staff[key],mine=hired&&(s.rank48?.[key]||0)===q
     if((c.highStar||0)<from48[q]&&!mine)return
-    item('Hire'+key+(q||''),name+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
-      mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
+    item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
+      mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
   })
   for(const [key,title,items] of collections){
     const cost35=keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
@@ -295,6 +298,8 @@ const photos36={'Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Ko
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
+const hired62={agent:['agent-pro','agent-ekspert'],coach:['trener-pro','trener-ekspert'],physio:['fizjo-pro','fizjo-ekspert'],psy:['psycholog-pro','psycholog-ekspert']}
+const shoots62={Ziarno:'sesja-ziarno',Fala:'sesja-fala','Północ':'sesja-polnoc',Orbit:'sesja-orbit',Kolec:'sesja-kolec',Szyk:'sesja-szyk',Rosa:'sesja-rosa',Klejnot:'sesja-klejnot',Rytm:'sesja-rytm',Puls:'sesja-puls',Biegun:'sesja-biegun',Piksel:'sesja-piksel',Aero:'sesja-aero','Prąd':'sesja-prad',Horyzont:'sesja-horyzont',Zenit:'sesja-zenit'}
 const slots=['Telefon','Laptop','Słuchawki','Konsola','Aparat','Chronograf','Studio gamingowe','Sala kinowa','Rower','Skuter','Motocykl','Auto miejskie','Limuzyna','Auto sportowe','Jacht','Odrzutowiec',
   ...collections[2][2].map(([name])=>name)]
 // The picture of one thing as the header of a question about it.
@@ -305,7 +310,10 @@ export function picture(id,name){
   if(slot>=0)return 'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
   if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):'boots shot'+n
   if(id.startsWith('buyDrink'))return 'drinks shot'+n
-  if(id.startsWith('buyShoot'))return art36('sesja')
+  // v62: a photo of its own for every brand in front of the camera and every rank of the staff.
+  if(id.startsWith('buyShoot'))return art36(shoots62[name.split(' • ')[1]]||'sesja')
+  const hired=/^buyHire([a-z]+)([12])$/.exec(id)
+  if(hired)return art36(hired62[hired[1]][hired[2]-1])
   if(id.startsWith('buyDeal'))return 'staff shot'+(3+n)
   if(id.startsWith('buyHireagent'))return art36('agent')
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
@@ -386,7 +394,7 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   if(s.wear){
     const p=s.pairs[s.wear]
     log(boot48(c,s.wear).name+' • pozostałe mecze: '+(--p.left))
-    if(!p.left)s.wear=0
+    if(!p.left){s.wear=0;s.gone62={...s.gone62,boots:1}}
   }
   if(s.drink===2||s.drink===3){
     for(let i=0;i<3;i++)c.ties[i]=cap(c.ties[i]+2)
@@ -444,5 +452,5 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     log('Agent • premia +'+cashLabel(fee))
   }
   c.cash=money(c.cash+income+bonus)
-  for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key]}
+  for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key];s.gone62={...s.gone62,[key]:1}}
 }

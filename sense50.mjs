@@ -2,7 +2,7 @@
 // the match, the shop and the calendar use.
 import {setup,duties,recovery,trustNeeded31} from './career.mjs'
 import {zone50,zones50} from './bond50.mjs'
-import {starRating,reputation,division} from './world.mjs'
+import {starRating,division,call62} from './world.mjs'
 import {leagues} from './season26.mjs'
 import {potential35} from './growth35.mjs'
 import {chemistry} from './character.mjs'
@@ -19,7 +19,7 @@ export function sense50(c){
   ['Relacje',[
    ['Trener',c.ties[0],zone.name+'. '+zone.rule],
    ['Drużyna',c.ties[1],'Daje '+dec(c.ties[1]*.03)+' z 3 akcji w meczu. Zgranie zmienia celność partnerów o '+signed(w?chemistry(c,false).support*8:0)+' pkt'],
-   ['Kibice',c.ties[2],'Dokładają '+Math.round(c.ties[2]*.14)+' z 14 pkt reputacji i przyciągają lepszych sponsorów. U siebie zmieniają frekwencję o '+signed((c.ties[2]-50)*.16,0)+'%'],
+   ['Kibice',c.ties[2],'Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o '+signed((c.ties[2]-50)*.16,0)+'%'],
    ...(c.life?.since?[['Partnerka',c.ties[3]||0,(c.ties[3]||0)>=70?'Po urazie wracasz z morale wyższym o 4 dodatkowe punkty':(c.ties[3]||0)<30?'Związek wisi na włosku. Znajdź dla niej czas':'Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem']]:[]),
    ['Sponsorzy',c.ties[4]||0,(c.ties[4]||0)<33?'Poniżej 33 pkt marka zrywa umowę':'Im wyżej, tym większa wypłata sponsora po meczu']
   ]],
@@ -37,10 +37,9 @@ export function sense50(c){
    ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[
-   ['OVR',Math.round(ovr),'Dokłada '+dec(ovr*.049)+' akcji w meczu i ustala twoją rolę w nowym klubie'],
+   ['OVR',Math.round(ovr),'Dokłada '+dec(ovr*.049)+' akcji w meczu i ustala twoją rolę w nowym klubie'+(w&&leagues[division(w)]?.[2]<3?'. Kadrę otwiera OVR '+call62:'')],
    ['Potencjał',potential35(c),'Do tego poziomu dojdziesz treningiem i grą'],
-   ...(w?[['Gwiazda','★ '+starRating(c),'Podnosi pensję i reputację. Od ★ 8 rywale pilnują cię mocniej'],
-    ['Reputacja',reputation(c),'Decyduje, które kluby się zgłoszą'+(leagues[division(w)]?.[2]<3?'. Od 45 pkt otwiera kadrę':'')]]:[])
+   ...(w?[['Gwiazda','★ '+starRating(c),'Podnosi pensję i przyciąga kluby. Od ★ 8 rywale pilnują cię mocniej']]:[])
   ]]
  ]
 }

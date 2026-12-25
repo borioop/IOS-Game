@@ -1,6 +1,7 @@
 // v53: football realism of a career match. Every number of both teams and of the
 // player is turned here into metres, seconds and chances. Pure functions: a match
 // outside a career has no `real53` and plays exactly as before.
+import {carry33} from './physics.mjs'
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 const mix=(a,b,t)=>a+(b-a)*clamp(t)
 // 0 is the bottom of the lowest league, 1 the final of the greatest cup.
@@ -81,6 +82,10 @@ export const slow53=(technique,skilled=0)=>mix(.84,1.2,(technique-.4)/.58)*(1+.0
 export const rating53=points=>Math.round(10*clamp(points>=0?6+4.15*(1-Math.exp(-points/11.5)):6+points*.28,1,10))/10
 // A chance everybody in the ground expected to go in.
 export const clear53=s=>['breakaway','rebound'].includes(s.kind53)||s.initialRestart==='penalty'
+// The level of the bar that belongs to the length of this pass: up to 15 metres or more.
+export function own62(s,power){
+  if(s.own62)s.attrs.passing=s.own62.base+s.own62[carry33(power,s.skill,s.fatigue)>15?'long':'short']
+}
 // ---- both teams and the player, put on one highlight ----
 export function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}={}){
   Object.assign(s.attrs,career.attrs)
@@ -90,7 +95,10 @@ export function outfit53(s,career,{practicing=false,workRate='medium',fatigue=0}
     a.finishing+=s.restart?own.set:far?own.range:own.finish
     a.heading+=own.head
     a.dribbling+=own.dribble
-    a.passing+=s.restart?own.set:Math.abs(s.ball.x)>15&&s.ball.y<36?own.cross:(own.short+own.long)/2
+    // v62: a pass is short or long only when it is played, see own62.
+    const free=!s.restart&&!(Math.abs(s.ball.x)>15&&s.ball.y<36)
+    s.own62=free?{base:a.passing,short:own.short,long:own.long}:null
+    a.passing+=s.restart?own.set:free?own.short:own.cross
   }
   pace53(s,career,workRate)
   const units=practicing?null:career.units41,level=units?.defence

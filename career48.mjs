@@ -1,22 +1,11 @@
-// v48: small rules of a career that were still missing: the weekly focus, the
+// v48: small rules of a career that were still missing: the
 // warning of the personal coach, rewards for every ten, a change of position,
 // the farewell match and the comparison of finished careers.
 import {far50} from './records27.mjs'
-import {train35,full35,value35} from './growth35.mjs'
+import {value35} from './growth35.mjs'
 import {team,overall,target22} from './world.mjs'
 const skills=['Szybkość','Siła','Technika','Wizja','Rzuty wolne']
 const money=n=>Math.round(n*100)/100
-export const focusCost48=6
-// The skill that works in the background when the player skips his own session.
-export function focusRound48(c,r,trained){
- const n=c.focus48
- if(n==null||trained||r.injury||full35(c,n)||c.energy<focusCost48+12)return 0
- const {points}=train35(c,n,.6)
- ;(c.lastTraining??={})[n]=c.played
- c.energy-=focusCost48
- c.log.push('Plan tygodnia · '+skills[n]+' +'+String(points).replace('.',',')+' · energia −'+focusCost48+'%')
- return points
-}
 // Skills that start to fade within three matches, soonest first.
 export function warn48(c){
  if(c.age<21)return []

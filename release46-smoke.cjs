@@ -28,13 +28,15 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   p=await open(c,['closed','earned','earned'])
   const [take,twice]=await Promise.all(['take46','double46'].map(id=>p.locator('[data-id='+id+']').boundingBox()))
   assert.ok(Math.abs(take.width-twice.width)<1&&Math.abs(take.height-twice.height)<1&&take.height>=44)
-  await p.locator('.pay46').scrollIntoViewIfNeeded();if(dir)await p.screenshot({path:dir+'/offer-'+name+'.png'});await wide(p)
+  // v62: the choice stands at the bottom of the screen, the way on opens after it and the bar at the top does not count the pay yet.
+  assert.ok(take.y+take.height<=height&&take.y>height*.5);assert.equal(await p.locator('[data-id=resultOK],[data-id=continue]').count(),0)
+  const money=()=>p.locator('header .cash').innerText(),waiting=await money();if(dir)await p.screenshot({path:dir+'/offer-'+name+'.png'});await wide(p)
   await p.tap('[data-id=double46]');await p.locator('dialog.sheet').waitFor()
   await p.evaluate(()=>finish());await p.locator('dialog.sheet').waitFor({state:'detached'})
   assert.equal(await cash(p),start)
   await p.tap('[data-id=double46]');await p.locator('dialog.sheet').waitFor();await p.evaluate(()=>finish())
   await p.locator('.pay46').waitFor({state:'detached'})
-  assert.equal(await cash(p),start+pay)
+  assert.equal(await cash(p),start+pay);assert.equal(await p.locator('[data-id=resultOK],[data-id=continue]').count(),1);await p.waitForTimeout(900);assert.notEqual(await money(),waiting)
   await p.reload();assert.equal(await p.locator('.pay46').count(),0);assert.equal(await cash(p),start+pay)
   assert.match(await p.locator('main').innerText(),lang==='pl'?/Podwojona wypłata/:/Doubled wages/)
   if(dir){await p.getByText(lang==='pl'?'Podwojona wypłata':'Doubled wages').scrollIntoViewIfNeeded();await p.screenshot({path:dir+'/paid-'+name+'.png'})}
@@ -50,7 +52,8 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
 
   // 4. No advert to show: the button says why and the game goes on.
   p=await open(c,['none']);await p.tap('[data-id=double46]');await p.locator('dialog.sheet').waitFor();await p.evaluate(()=>finish())
-  await p.locator('[data-id=double46][disabled]').waitFor();assert.match(await p.locator('.pay46 p').innerText(),lang==='pl'?/na koncie/:/in your account/);await p.close()
+  await p.locator('.only62').waitFor();assert.equal(await p.locator('[data-id=double46]').count(),0);assert.match(await p.locator('.pay46 p').innerText(),lang==='pl'?/Reklama jest teraz niedostępna/:/no advert right now/)
+  await p.tap('[data-id=take46]');assert.equal(await p.locator('.pay46').count(),0);assert.equal(await cash(p),start);await p.close()
 
   // 5. The drink: once a day.
   p=await open(make(5,false),['earned']);await p.tap('nav [data-id=shop]')

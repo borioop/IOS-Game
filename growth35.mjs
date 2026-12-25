@@ -44,11 +44,13 @@ export function lift35(c,n,x){
 export function full35(c,n){return value35(c,n)>=peak54(c,n)}
 // v54: a poor session still teaches a little, a perfect one more than its parts.
 export const drill54=[.25,1,2,3.2]
-export function train35(c,n,score){
+// v62: `part` is less than one for the second session of a round.
+export const second62=.5
+export function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
   const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)
-  add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus)
+  add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part)
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}
 }
