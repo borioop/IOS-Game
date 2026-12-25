@@ -36,36 +36,58 @@ const art=await w.fetch('./assets/tactics361.svg');out.svg=art.status+' '+art.he
 const ctx=new w.AudioContext(),mp3=await (await w.fetch('./sounds/match32-chantOle-0.mp3')).arrayBuffer()
 out.mp3seconds=+(await ctx.decodeAudioData(mp3)).duration.toFixed(1)
 out.audioSession=w.navigator.audioSession?.type||'brak'
-// v61: one action of the match, played with a finger, while its sound is watched.
-// The match is saved at the kick and at the end of the action.
-const heard=[],kicks=[];let match
-const start=w.AudioBufferSourceNode.prototype.start
-w.AudioBufferSourceNode.prototype.start=function(...a){
-  if(!match&&this.context!==ctx){match=this.context;match.addEventListener('statechange',()=>heard.push(match.state))}
-  kicks.push(+w.performance.now().toFixed());return start.apply(this,a)
-}
+// v61: the sound of the match and the pace of its picture, with a diary of what
+// happened just before each trouble. The game reads the state of its sound in every
+// frame, and that is how its context is found.
+const diary=[],T=()=>Math.round(w.performance.now()),note=(...a)=>diary.push(T()+' '+a.join(' '))
+let match,callback=0,previous=0,clock=0,lost=0,longest=0
+const kind=w.BaseAudioContext||Object.getPrototypeOf(w.AudioContext.prototype).constructor,state=Object.getOwnPropertyDescriptor(kind.prototype,'state')
+const read=c=>state.get.call(c)
+Object.defineProperty(kind.prototype,'state',{configurable:true,get(){
+  if(!match&&this!==ctx){match=this;note('dźwięk',read(this));this.addEventListener('statechange',()=>note('DŹWIĘK',read(this)))}
+  return read(this)
+}})
+const next=w.requestAnimationFrame.bind(w)
+w.requestAnimationFrame=work=>next(now=>{
+  const gap=previous&&now-previous,from=w.performance.now();previous=now
+  if(match&&clock&&gap>0){const gone=(match.currentTime-clock)*1000;lost+=Math.max(0,gap-gone-30);if(gap-gone>60)note('dźwięk stał',Math.round(gap-gone),'ms')}
+  clock=match?.currentTime
+  if(gap>90){note('obraz stał',Math.round(gap),'ms, poprzednia klatka liczyła się',Math.round(callback));longest=Math.max(longest,gap)}
+  work(now);callback=w.performance.now()-from
+})
+const timed=(name,work)=>function(...a){const t=w.performance.now(),v=work.apply(this,a);const ms=w.performance.now()-t;if(ms>8||name==='zapis')note(name,String(a[0]).slice(0,14),Math.round(ms),'ms');return v}
+w.szatniaStorage={getItem:timed('ODCZYT',s.getItem),setItem:timed('zapis',s.setItem),removeItem:s.removeItem}
+w.structuredClone=timed('kopia',w.structuredClone)
+const starts=w.AudioBufferSourceNode.prototype.start
+let sounds=0
+w.AudioBufferSourceNode.prototype.start=function(...a){sounds++;return starts.apply(this,a)}
+for(const [t,name] of [[w.document,'visibilitychange'],[w,'blur'],[w,'focus'],[window,'blur'],[window,'focus']])t.addEventListener(name,()=>note(name,document.hidden?'ukryta':''))
 const cv=w.document.querySelector('canvas'),body=w.document.body
 cv.setPointerCapture=()=>{}
 const finger=(type,x,y)=>cv.dispatchEvent(new w.PointerEvent(type,{pointerId:1,isPrimary:true,button:0,clientX:x,clientY:y,bubbles:true}))
 const seen=id=>{const b=w.document.querySelector(id);return b&&!b.hidden&&b.getClientRects().length?b:null}
-let longest=0,previous,watching=false
-const beat=now=>{if(watching&&previous)longest=Math.max(longest,now-previous);previous=now;w.requestAnimationFrame(beat)};w.requestAnimationFrame(beat)
+await wait(1500)
+// One suspect after another, a second for each.
+note('- nic');await wait(1000)
+note('- zapis');s.setItem('check.none','1');await wait(1000)
+note('- wibracja');webkit.messageHandlers.impact.postMessage('net');await wait(1000)
+note('- pytanie');JSON.parse(prompt('szatnia.storage.v1',JSON.stringify(['read','check.none'])));await wait(1500)
+note('- akcje');lost=longest=0;const before61=diary.length
 let played=0
-for(const limit=performance.now()+70000;performance.now()<limit&&played<2;){
+for(const limit=performance.now()+70000;performance.now()<limit&&played<3;){
   if(body.classList.contains('feeding')){seen('#go')?.click();await wait(120);continue}
   if(seen('#next')){seen('#next').click();await wait(120);continue}
   const mid=innerWidth/2
   finger('pointerdown',mid,innerHeight*.55);for(let i=1;i<6;i++){finger('pointermove',mid,innerHeight*(.55+.035*i));await wait(16)}
   finger('pointerup',mid,innerHeight*.73);await wait(60)
   if(!body.classList.contains('contact')){await wait(120);continue}
-  watching=true
+  note('piłka z bliska')
   for(let i=0;i<400&&body.classList.contains('contact');i++){finger('pointerdown',innerWidth*(.08+.12*(i%8)),innerHeight*(.4+.06*(Math.floor(i/8)%7)));if(i%8===7)await wait(12)}
-  await until('koniec akcji',()=>seen('#next')||body.classList.contains('feeding')||seen('#joy'))
-  await wait(400);watching=false;played++
+  note('kopnięcie')
+  // A rebound goes on without a word, so nobody waits for the end longer than this.
+  for(let i=0;i<70&&!(seen('#next')||body.classList.contains('feeding')||seen('#joy'));i++)await wait(100)
+  note('koniec akcji');await wait(500);played++
 }
-out.actions=played;out.sounds=kicks.length;out.soundLost=heard.join();out.longestFrame=Math.round(longest)
-if(!played||!kicks.length)throw Error('Akcja: '+JSON.stringify(out))
-if(heard.length)throw Error('Dźwięk przerywa: '+JSON.stringify(out))
-// The old way, for the record: does a question to the phone stop the sound?
-ask('read','check.none');await wait(1200);out.soundWhenAsked=heard.join()
-return JSON.stringify(out)
+Object.assign(out,{actions:played,sounds,soundLostMs:Math.round(lost),longestFrame:Math.round(longest),diary})
+const cut=diary.slice(before61).filter(x=>/DŹWIĘK (?!running)/.test(x)).length
+return JSON.stringify(out)+(played&&sounds&&!cut?'':' GAME_CHECK failed: dźwięk przerwał '+cut+' razy, akcje '+played)
