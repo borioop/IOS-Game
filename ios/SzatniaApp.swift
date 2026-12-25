@@ -47,6 +47,7 @@ private struct GameView: UIViewRepresentable {
         if Rewards.available {
             config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "reward")
         }
+        config.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "phone")
         config.setURLSchemeHandler(GameFiles(), forURLScheme: GameFiles.scheme)
         config.websiteDataStore = .default()
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -128,6 +129,9 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
                               WKScriptMessageHandlerWithReply {
     private let stage: Stage
     private let rewards = Rewards()
+    private let cloud = Cloud()
+    private let center = Center()
+    private let nudges = Nudges()
     private var lastImpact = ContinuousClock.now
     // Kept ready, so the phone answers together with the ball.
     private let rigid = UIImpactFeedbackGenerator(style: .rigid)
@@ -156,9 +160,64 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage,
                                replyHandler: @escaping (Any?, String?) -> Void) {
-        guard message.name == "reward", message.frameInfo.isMainFrame, isGame(message.webView?.url),
-              let order = message.body as? String else { return replyHandler(nil, "Nieznane polecenie") }
-        rewards.handle(order, from: message.webView?.window?.rootViewController) { replyHandler($0, nil) }
+        guard message.frameInfo.isMainFrame, isGame(message.webView?.url) else {
+            return replyHandler(nil, "Nieznane polecenie")
+        }
+        let host = message.webView?.window?.rootViewController
+        if message.name == "reward", let order = message.body as? String {
+            rewards.handle(order, from: host) { replyHandler($0, nil) }
+        } else if message.name == "phone", let order = message.body as? [String: Any], let page = message.webView {
+            Task { replyHandler(await phone(order, page: page, host: host), nil) }
+        } else {
+            replyHandler(nil, "Nieznane polecenie")
+        }
+    }
+
+    // iCloud, Game Center and reminders (phone57.mjs). The page asks and gets one
+    // answer; news from the outside comes to it as an event of the window.
+    private func phone(_ order: [String: Any], page: WKWebView, host: UIViewController?) async -> Any? {
+        let text = { (key: String) in order[key] as? String ?? "" }
+        let news = { [weak page] (name: String) in
+            { @MainActor (word: String) in
+                _ = page?.evaluateJavaScript("window.dispatchEvent(new CustomEvent('\(name)',{detail:'\(word)'}))")
+            }
+        }
+        switch text("do") {
+        case "cloud.start":
+            cloud.start(tell: news("ot-cloud"))
+            return cloud.heads
+        case "cloud.heads": return cloud.heads
+        case "cloud.read": return await cloud.read(text("key"))
+        case "cloud.write":
+            // A career is sent when the player leaves the game: ask for the few
+            // seconds the phone needs to finish.
+            let task = UIApplication.shared.beginBackgroundTask()
+            defer { UIApplication.shared.endBackgroundTask(task) }
+            return await cloud.write(text("key"), head: text("head"), text: text("text"))
+        case "center.start":
+            center.start(tell: news("ot-center"))
+            return center.state
+        case "center.open":
+            center.open(text("place"), from: host)
+            return center.state
+        case "center.report":
+            return await center.report(
+                achievements: order["achievements"] as? [String: Double] ?? [:],
+                scores: order["scores"] as? [String: Int] ?? [:]
+            )
+        case "nudge.state": return await nudges.state()
+        case "nudge.allow": return await nudges.allow()
+        case "nudge.settings":
+            nudges.openSettings()
+            return nil
+        case "nudge.clear":
+            nudges.clear()
+            return nil
+        case "nudge.plan":
+            await nudges.plan(order["list"] as? [[String: Any]] ?? [])
+            return nil
+        default: return nil
+        }
     }
 
     private func impact(_ kind: String) {

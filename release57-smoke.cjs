@@ -1,0 +1,74 @@
+// v57: a phone with iCloud, Game Center and reminders, played by a small double.
+const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+;(async()=>{
+ const {rookie,sign}=await import('./career.mjs')
+ const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
+ const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
+ const make=(name,played,goals)=>{const c=Object.assign(rookie(name,'Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;return Object.assign(c,{played,goals})}
+ const bridge=({nudge,center})=>{
+  const cells=()=>JSON.parse(localStorage.getItem('test.cells')||'{}'),asked=window.asked=[]
+  window.state={nudge,center}
+  const answer=o=>{
+   if(o.do==='cloud.start'||o.do==='cloud.heads')return{works:true,device:'iPhone',heads:Object.fromEntries(Object.entries(cells()).map(([k,v])=>[k,v.head]))}
+   if(o.do==='cloud.read')return cells()[o.key]?.text??null
+   if(o.do==='cloud.write'){localStorage.setItem('test.cells',JSON.stringify({...cells(),[o.key]:{head:o.head,text:o.text}}));return'ok'}
+   if(o.do==='center.start')return window.state.center
+   if(o.do==='center.report')return true
+   if(o.do==='nudge.allow')return window.state.nudge='on'
+   if(o.do==='nudge.state')return window.state.nudge
+   return null
+  }
+  Object.defineProperty(window,'webkit',{value:{messageHandlers:{phone:{postMessage:o=>{asked.push(structuredClone(o));return Promise.resolve(answer(o))}}}}})
+ }
+ await Promise.all([[390,844,'pl'],[320,568,'pl'],[390,844,'en'],[320,568,'en']].map(async([width,height,lang])=>{
+  const x=await b.newContext({locale:'pl-PL',...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:dir?2:1}),name=lang+width,lost=[]
+  const open=async(saves,set={nudge:'ask',center:'on'})=>{const p=await x.newPage();p.on('pageerror',e=>errors.push(name+' '+e.message))
+   await p.addInitScript(bridge,set)
+   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/')
+   await p.evaluate(([s,lang])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));for(const [k,v] of Object.entries(s))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))},[saves,lang]);await p.reload();return p}
+  const wide=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name)
+  // The new texts are English on an English phone; names of people and clubs stay.
+  const done=p=>p.close(),english=async p=>{if(lang==='en')lost.push(...await p.evaluate(()=>[...document.querySelectorAll('.line57,.center57,[data-id$="57"],[data-id^=copy57],.copy57 b,.copy57 em,.copy57 small,section>p')].map(e=>e.innerText).filter(t=>/[ąćęłńóśźż]|\b(kopia|mecz|dni|Tak|Nie)\b/i.test(t))))}
+  const shot=async(p,n)=>{if(dir)await p.screenshot({path:dir+'/'+n+'-'+name+'.png'})}
+
+  // 1. The first start sends the career and its medals. Settings show all three services.
+  let p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7)})
+  await p.waitForFunction(()=>asked.some(o=>o.do==='cloud.write')&&asked.some(o=>o.do==='center.report'))
+  const sent=await p.evaluate(()=>asked.find(o=>o.do==='center.report'));assert.equal(sent.scores['ot.t.gole'],7);assert.equal(sent.achievements['ot.gol'],100)
+  assert.equal(JSON.parse(await p.evaluate(()=>asked.find(o=>o.do==='cloud.write').head)).name,'Jan Lis')
+  await p.tap('[data-id=settings]');await p.locator('[data-id=cloud57]').scrollIntoViewIfNeeded();await p.evaluate(()=>scrollBy(0,innerHeight*.45));await wide(p);await english(p);await shot(p,'settings')
+  assert.ok((await p.locator('[data-id=cloud57]').getAttribute('class')).includes(' on'))
+  await p.tap('[data-id=center57scores]');assert.equal(await p.evaluate(()=>asked.at(-1).place),'scores')
+  await p.tap('[data-id=nudge57]');await p.locator('[data-id=nudge57].on').waitFor();assert.ok(await p.evaluate(()=>asked.some(o=>o.do==='nudge.allow')))
+  // Leaving the game writes the reminders, coming back removes them.
+  const hide=on=>p.evaluate(on=>{Object.defineProperty(document,'hidden',{value:on,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},on)
+  await hide(true);const list=await p.evaluate(()=>asked.findLast(o=>o.do==='nudge.plan').list);assert.ok(list.length&&list.length<4);if(lang==='en')assert.ok(!/[ąęłśżź]/.test(list.map(n=>n.title).join()),JSON.stringify(list))
+  await p.evaluate(()=>{asked.length=0});await hide(false);assert.ok(await p.evaluate(()=>asked.some(o=>o.do==='nudge.clear')))
+  await p.tap('[data-id=nudge57]');assert.equal(await p.locator('[data-id=nudge57].on').count(),0);await p.evaluate(()=>{asked.length=0});await hide(true);assert.ok(!await p.evaluate(()=>asked.some(o=>o.do==='nudge.plan')))
+  await p.tap('[data-id=cloud57]');assert.match(await p.locator('.line57').first().innerText(),lang==='pl'?/tylko na tym urządzeniu/:/only on this device/)
+  await done(p)
+
+  // 2. Another career in the same place: both are shown, nothing is replaced before the tap.
+  const other=JSON.stringify(make('Adam Nowak',31,18)),{sum57}=await import('./cloud57.mjs')
+  const cells={'career.1':{head:JSON.stringify({sum:sum57(other),at:Date.now()-864e5,device:'iPad',name:'Adam Nowak',number:9,season:1,played:31,goals:18,club:'Kraków Lajkonik'}),text:other}}
+  p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'test.cells':cells})
+  await p.locator('.copy57').nth(1).waitFor();await wide(p);await english(p);await shot(p,'copies')
+  for(const id of ['mine','cloud','both'])assert.ok((await p.locator('[data-id=copy57'+id+']').boundingBox()).height>=44)
+  assert.match(await p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1')),/Jan Lis/)
+  await p.tap('[data-id=copy57both]');await p.locator('.identity').waitFor()
+  const names=await p.evaluate(()=>[1,2].map(i=>JSON.parse(localStorage.getItem('ot.szatnia.1.'+i)).name));assert.deepEqual(names,['Jan Lis','Adam Nowak']);await done(p)
+  p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'test.cells':cells});await p.locator('.copy57').first().waitFor();await p.tap('[data-id=copy57cloud]');await p.locator('.identity').waitFor()
+  assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await done(p)
+
+  // 3. A new phone: the career comes by itself. Without Game Center no button promises it.
+  p=await open({'test.cells':cells},{nudge:'off',center:'off'});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await p.locator('aside').waitFor()
+  await p.tap('[data-id=settings]');assert.equal(await p.locator('.center57,[data-id=center57login]').count(),0)
+  await p.tap('[data-id=nudge57]');assert.equal(await p.evaluate(()=>asked.at(-1).do),'nudge.settings');await done(p)
+  assert.deepEqual([...new Set(lost)],[],name)
+  await x.close()
+ }))
+ // 4. A browser knows nothing about it.
+ const p=await b.newPage();await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/');await p.click('[data-id=settings]')
+ assert.equal(await p.locator('[data-id=cloud57],[data-id=nudge57],.line57').count(),0)
+ assert.deepEqual(errors,[]);await b.close();console.log('v57 ok')
+})().catch(e=>{console.error(e);process.exit(1)})

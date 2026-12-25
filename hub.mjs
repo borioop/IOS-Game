@@ -37,6 +37,11 @@ import {todo51} from './todo51.mjs'
 import {legal51} from './legal51.mjs'
 import {meal50,studs50,boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag,giftDrink46} from './shop.mjs'
 import {offer46,double46,day46,adverts46} from './ads46.mjs'
+import {phone57} from './phone57.mjs'
+import {cloud57,head57} from './cloud57.mjs'
+import {nudges57} from './nudge57.mjs'
+import {report57} from './center57.mjs'
+import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {pinMedal,showcase,nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
@@ -45,7 +50,7 @@ import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,reputation,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
-import {coins44,set44,keep44,watch44,crest44,code44} from './lang44.mjs'
+import {coins44,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
@@ -148,6 +153,57 @@ function save(){
     if(store().getItem('ot.slot')!==JSON.stringify(slot))store().setItem('ot.slot',JSON.stringify(slot))
     unavailable=false
   }catch{unavailable=true}
+  later57()
+}
+// v57: iCloud, Game Center and reminders. Nothing here exists outside the app.
+const phone=phone57(window)
+let center57='off',nudge57='ask',timer57=0,told57=''
+// A career on the screen is replaced only from its own calm hub.
+const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
+const cloud=phone&&cloud57({ask:phone,store,key,free:()=>[1,2,3].find(i=>!store().getItem(key(i))),told(what,i){
+  if(what!=='take'||i!==slot||demo)return
+  c=read(key(slot));page='home';told57='Wczytano nowszy zapis z iCloud'
+}})
+async function sync57(news){
+  if(!cloud)return
+  await (news?cloud.news(calm57):cloud.sync(calm57))
+  if(told57||root.hidden!==true&&(page==='settings'||page==='home'&&copies57now()))draw()
+}
+function later57(){
+  if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;sync57()},20000)
+}
+const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&c.stage==='hub'&&!c.event&&c.seed==null
+const free57=()=>[1,2,3].some(i=>!read(key(i)))
+// Medals and records travel to Game Center once, the best of every career.
+async function tell57(){
+  if(center57!=='on'||demo||!c?.world)return
+  const sent=read('ot.center57')||{},r=report57(c,sent)
+  if(!Object.keys(r.achievements).length&&!Object.keys(r.scores).length)return
+  if(await phone('center.report',r)===true)try{store().setItem('ot.center57',JSON.stringify({...sent,...r.achievements,...r.scores}))}catch{}
+}
+const quiet57=()=>read('ot.noNudge')===true
+function plan57now(){
+  if(phone&&nudge57==='on'&&!quiet57()&&!demo)phone('nudge.plan',{list:nudges57(c).map(n=>({...n,title:say44(n.title),body:say44(n.body)}))})
+}
+async function allow57(){
+  if(nudge57==='off')return phone('nudge.settings')
+  nudge57=await phone('nudge.allow')||nudge57
+  try{store().setItem('ot.noNudge',JSON.stringify(nudge57!=='on'))}catch{unavailable=true}
+}
+async function phoneStart57(){
+  if(!phone)return
+  addEventListener('ot-cloud',()=>sync57(true))
+  addEventListener('ot-center',e=>{if(e.detail===center57)return;center57=e.detail;tell57();if(['settings','profile'].includes(page)&&!root.hidden)draw()})
+  document.addEventListener('visibilitychange',async()=>{
+    if(document.hidden){cloud.sync(calm57);plan57now()}
+    else{phone('nudge.clear');nudge57=await phone('nudge.state')||nudge57;sync57(true)}
+  })
+  phone('nudge.clear')
+  nudge57=await phone('nudge.state')||nudge57
+  center57=await phone('center.start')||center57
+  tell57()
+  await cloud.start(calm57)
+  if(told57||copies57now()||page==='home'&&c?.stage==='hub'&&!root.hidden)draw()
 }
 function example(){
   const p=rookie('Alex Nowak','Napastnik',10)
@@ -635,7 +691,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(c?readiness(p)+todoStrip51(p):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -1121,12 +1177,13 @@ function content(){
   if(page==='retire')return panorama('pozegnanie','Ostatni gwizdek',esc(c.name)+' · '+age55(c.age),'major')+row('Mecze / kadra',c.played+' / '+(c.world?.caps||0))+row('Gole / asysty',c.goals+' / '+c.assists)+row('Trofea',c.world?.medals||0)+row('Dotrzymane obietnice',c.kept22||0)+row('Portfel i rezerwa',cashLabel(c.cash+(c.savings23?.balance||0)))+(c.world?'<h3>Ostatni mecz</h3><div class="bye37">'+panorama('ostatnie-trybuny','Kto przyszedł się pożegnać','Po ostatnim gwizdku','cast24')+farewell37(c).map(([a,b])=>'<p><b>'+a+'</b>'+esc(b)+'</p>').join('')+'</div>'+album37(kin37(c))+byePanel48():'')+legacy27(c)+'<p>Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.</p>'+btn('archive','Zakończ i zachowaj rekord')+btn('home','Gram dalej')
 
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!read('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!read('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
   }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama('galeria','Galeria karier','Archiwum','minor')+gallery()
   if(page==='new')return creator()
+  if(page==='home'&&copies57now())return copies57(slot,head57(c),cloud.state.asks[slot],free57(),Date.now(),{esc,btn})
   if(page==='preview')return matchPreview()
   if(c.stage==='trial')return trainingRoom(true)
   if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+row('Siła drużyny',power48(academy(c,i))+' / 100')+'<p>'+wants48[i%3]+'</p>'+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
@@ -1135,7 +1192,7 @@ function content(){
   if(news40())return summerPage40(c,{...tools40,esc})+btn('summer40','Zaczynamy sezon','primary')
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
-  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+sensePanel50()+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+showcase(c)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
+  if(page==='profile')return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+sensePanel50()+growthGuide35()+starPanel()+titlePanel43(c)+joyPanel39()+bars47()+traitsPanel()+imagePanel38()+people21(c)+journal25(c)+history26()+legacy27(c)+trophyRoom28()+healthPanel()+row('Gole / asysty',c.goals+' / '+c.assists)+row('Morale',c.morale)+row('Forma',c.form)+showcase(c)+panorama('osiagniecia','Osiągnięcia','Kolekcja','major collection')+centerPanel57(center57,btn)+trophiesPanel(c)+panorama('historia','Historia występów','Kariera','minor')+history(c)
   if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+Math.round(100*lifestyle(c)/allStyle48)+'% · '+cashLabel(c.cash),'major')+shopPanel(c,gift46()).replace(/<h2>.*?<\/h2>/,'')+salon48()+shirtsPanel48()
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
@@ -1240,7 +1297,7 @@ function draw(){
   if(c?.rondo50?.open!=null&&!ring){close50(c);save()}
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
   if(c?.world)c.highStar=starRating(c)
-  const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())
+  const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())&&!copies57now()
   root.className=home?'home':scene52()?'stage52':''
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong>':btn('home','ONE TOUCH','logo'))+(c?'<span class="cash">'+cashLabel(c.cash)+'</span>':'')+btn('settings',icon(5))+'</header>'
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
@@ -1270,6 +1327,11 @@ function draw(){
     delete c.badgeNotice
     save()
     setTimeout(()=>toast.remove(),3100)
+  }
+  if(told57){
+    const note=document.createElement('aside')
+    note.setAttribute('role','status');note.textContent=told57;told57=''
+    root.append(note);setTimeout(()=>note.remove(),2600)
   }
   root.dataset.page=page
   bar33()
@@ -1366,6 +1428,7 @@ addEventListener('message',e=>{
   }else if(!settle(c,r))return
   save()
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
+  tell57()
   arena.hidden=true
   stage45(false)
   arena.removeAttribute('srcdoc')
@@ -1411,6 +1474,24 @@ root.onclick=e=>{
     try{store().setItem('ot.'+k,JSON.stringify(v||!read('ot.'+k)))}catch{unavailable=true}
     const y=scrollY
     ease44();speak44();draw();scrollTo(0,y);return
+  }
+  else if(id==='cloud57'){cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
+  else if(id==='nudge57'){
+    if(nudge57==='on')try{store().setItem('ot.noNudge',JSON.stringify(!quiet57()))}catch{unavailable=true}
+    else{allow57().then(()=>{const y=scrollY;draw();scrollTo(0,y)});return}
+  }
+  else if(id.startsWith('invite57')){
+    try{store().setItem('ot.asked57','true')}catch{unavailable=true}
+    if(id==='invite57yes'){allow57().then(draw);return}
+  }
+  else if(id.startsWith('center57')){phone('center.open',{place:id==='center57scores'?'scores':'awards'});return}
+  else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
+  else if(id.startsWith('copy57')){
+    cloud.choose(slot,id.slice(6)).then(ok=>{
+      if(!ok)told57='Zapis z iCloud jest teraz niedostępny'
+      c=read(key(slot));page='home';draw()
+    })
+    return
   }
   else if(id==='haptic'){try{store().setItem('ot.noHaptics',JSON.stringify(!read('ot.noHaptics')))}catch{unavailable=true}}
   else if(id==='sound'){try{store().setItem('ot.muted',JSON.stringify(!read('ot.muted')))}catch{unavailable=true}}
@@ -1601,5 +1682,6 @@ page44=watch44(window)
 ease44()
 draw()
 ask46()
+phoneStart57()
 // v50: the phone closed the game during a match: back on the pitch, in the same moment.
 if(!demo&&c?.seed!=null&&['hub','trial'].includes(c.stage))try{if(store().getItem('ot.match.'+c.seed))play()}catch{}

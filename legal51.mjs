@@ -3,7 +3,9 @@
 // `contact51` is filled by the publisher before the release (ios/APP_STORE.md).
 export const contact51=''
 export const policy51=[
- ['Zapis gry','Kariery, ustawienia i wyniki są zapisane tylko w tym telefonie. Gra nie ma kont i niczego o tobie nie wysyła. Zapis może trafić do kopii zapasowej telefonu, jeśli ją włączysz. Usunięcie gry usuwa kariery.'],
+ ['Zapis gry','Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli używasz iCloud, kopia karier trafia też na twoje prywatne konto iCloud, żeby można było grać dalej na innym urządzeniu. Wydawca gry nie ma do niej dostępu. Kopię wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz w ustawieniach iCloud.'],
+ ['Game Center','Jeśli na urządzeniu działa Game Center, gra przekazuje firmie Apple zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Game Center. Bez niego gra działa tak samo.'],
+ ['Przypomnienia','Powiadomienia włączasz samodzielnie. Układa je twoje urządzenie, bez serwera i bez internetu.'],
  ['Reklamy','Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę albo odebrać napój. Dopiero wtedy łączy się z Google AdMob. Google może otrzymać adres IP, przybliżoną lokalizację z tego adresu, identyfikatory urządzenia i aplikacji, dane o obejrzeniu reklamy oraz dane techniczne. Bez reklam gra działa w całości i bez internetu.'],
  ['Zgoda','Reklamy nie są dopasowywane do ciebie, a gra nie śledzi cię w innych aplikacjach. Tam, gdzie wymaga tego prawo, przed pierwszą reklamą zobaczysz pytanie o zgodę. Decyzję zmienisz w Ustawieniach.'],
  ['Twoje prawa','Dane z telefonu usuniesz razem z grą. O dane przekazane przy reklamie możesz zapytać wydawcę gry albo Google.'],
