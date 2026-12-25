@@ -45,9 +45,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ditto -c -k --keepParent "$RUNNER_TEMP/game.xcarchive/Products/Applications/Szatnia.app" "$RUNNER_TEMP/Szatnia.zip"
-          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")) and (.tagName|startswith("testflight-'"$GITHUB_RUN_NUMBER"'-")|not))|.tagName' | while read -r old; do gh release delete "$old" --yes; done
-          gh release create "testflight-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT-${{ matrix.mac }}" "$RUNNER_TEMP/Szatnia.zip" \
-            --draft --target "$GITHUB_SHA" --title "TestFlight $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla ios/send.mjs. Nie publikować.'
+          # The new game first, a few times if GitHub is down for a moment. Old drafts can wait.
+          name="testflight-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT-${{ matrix.mac }}"
+          for try in 1 2 3 4; do
+            gh release create "$name" "$RUNNER_TEMP/Szatnia.zip" \
+              --draft --target "$GITHUB_SHA" --title "TestFlight $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla ios/send.mjs. Nie publikować.' && break
+            [ "$try" = 4 ] && exit 1
+            sleep 20
+          done
+          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")) and (.tagName|startswith("testflight-'"$GITHUB_RUN_NUMBER"'-")|not))|.tagName' | while read -r old; do gh release delete "$old" --yes || true; done || true
       - name: Wysłanie do TestFlight
         if: steps.apple.outputs.send == 'yes' && matrix.mac == 'macos-26'
         env:
