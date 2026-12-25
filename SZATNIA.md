@@ -156,7 +156,7 @@ Dogrywka i rzuty karne w pucharach (`pens47.mjs`, `extraTime47` w `match.mjs`), 
 
 ## Wersja 51 · Przed meczem i App Store
 
-Karta Graj pokazuje opcjonalne akcje na tę kolejkę (`todo51.mjs`): trening, spotkanie, podania w kole i bliskich. Dotknięcie prowadzi prosto do akcji. Ustawienia mają stronę Prywatność i licencje (`legal51.mjs`). Materiały do sklepu są w `ios/APP_STORE.md` i `appstore/`. Szczegóły: `AUDYT-v51.md`.
+Karta Graj pokazuje opcjonalne akcje na tę kolejkę (`todo51.mjs`): trening, relacje i życie. Dotknięcie prowadzi prosto do akcji. Ustawienia mają stronę Prywatność i licencje (`legal51.mjs`). Materiały do sklepu są w `ios/APP_STORE.md` i `appstore/`. Szczegóły: `AUDYT-v51.md`.
 
 ## Do wydania na iOS
 

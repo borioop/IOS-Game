@@ -10,6 +10,9 @@ export function eligibility(c){
   if(starRating(c)<=(w.signedSR??1))return 'Zdobądź kolejną gwiazdkę. Przy podpisie miałeś '+(w.signedSR??1)+' / 10.'
   return ''
 }
+// v51: talks that can start now and cost nothing. Below 55 the coach takes the
+// request badly, so it is not advertised. Talks already open can be finished.
+export const talks51=c=>!!c.world?.talk||!!c.world&&!eligibility(c)&&c.ties[0]>=55
 export function raise22(c,key){
  if(key==='years'||key==='release')return 1
  return Math.max(key==='fee'?3:1,Math.round(c.salary*(key==='fee'?1.5:key==='salary'?.15:.06)))

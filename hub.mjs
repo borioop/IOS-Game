@@ -173,9 +173,9 @@ const bolt51='<svg viewBox="0 0 12 16" aria-hidden="true"><path fill="currentCol
 function todoStrip51(p){
   const list=todo51(p),left=list.filter(x=>x.state==='open').length
   if(!left)return ''
-  const pic={train:icon(1),meal:sign33.relacje,ring:ballIcon,life:sign33.zycie}
-  const note=x=>x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.cost?bolt51+'−'+x.cost+'%':'1 wieczór'
-  return '<div class="todo51"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+pic[x.id]+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
+  const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa}
+  const note=x=>x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.cost[0]?bolt51+'−'+x.cost.join('–')+'%':'1 wieczór'
+  return '<div class="todo51'+(list.length>3?' four51':'')+'"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+pic[x.id]+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
 }
 function lockerArt(p){
   const color=p.world?info(p.world,p.world.me).color:colors[p.club]
@@ -1537,10 +1537,10 @@ root.onclick=e=>{
   else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=scrollY;spend37(c,id.slice(3,-1),n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('private')){const y=scrollY;timeTogether(c,n);collect(c);save();draw();scrollTo(0,y);return}
   else if(id.startsWith('todo51x')){
-    const to=id.slice(7)
-    page=to==='train'?'train':'club';save();draw()
-    if(to==='train')scrollTo(0,0)
-    else root.querySelector({meal:'[data-id=social]',ring:'.ring50',life:'#part-zycie'}[to])?.scrollIntoView({block:to==='life'?'start':'center'})
+    const to=todo51(c).find(x=>x.id===id.slice(7))?.go
+    page=to==='train'||to==='contract'?to:'club';save();draw()
+    if(page!=='club'){scrollTo(0,0);if(to==='contract')root.querySelector('[data-id=talkOpen]')?.scrollIntoView({block:'center'})}
+    else root.querySelector({meal:'[data-id=social]',ring:'.ring50',life:'#part-zycie'}[to])?.scrollIntoView({block:to==='ring'?'center':'start'})
     return
   }
   else if(id==='social'){const y=scrollY;activity(c,5);save();draw();scrollTo(0,y);return}

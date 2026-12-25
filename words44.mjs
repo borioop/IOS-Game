@@ -5152,8 +5152,6 @@ Czeka na pierwszy wpis|Waiting for the first entry
 W deszczu i na śniegu|In rain and snow
 Przed meczem|Before the match
 opcjonalnie|optional
-Spotkanie|Meeting
-Podania|Passes
 Zrobione|Done
 Mało sił|Low energy
 wieczór|evening

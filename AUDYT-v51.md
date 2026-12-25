@@ -4,7 +4,8 @@
 
 ## Przed meczem
 
-- Karta **Graj** pokazuje, co można jeszcze zrobić przed najbliższym meczem: **Trening**, **Spotkanie** z drużyną, **Podania** w kole i wieczór z **bliskimi**. Przy każdej akcji jest koszt.
+- Karta **Graj** pokazuje, co można jeszcze zrobić przed najbliższym meczem: **Trening** (umiejętności), **Relacje** (spotkanie z drużyną i podania w kole) i **Życie** (wieczór z bliskimi). Przy każdej akcji jest koszt.
+- **Umowa** pojawia się jako czwarty przycisk tylko wtedy, gdy rozmowy mogą naprawdę ruszyć: jest nowa gwiazdka od podpisu, trener ufa na co najmniej 55 pkt i nie trwa przerwa po zerwanych rozmowach.
 - Dotknięcie prowadzi prosto do tej akcji. Wcześniej trzeba było wejść w Klub i ją znaleźć.
 - Zrobiona akcja gaśnie, a przy braku sił jest napis „Mało sił”. Gdy nic nie zostało, pasek znika.
 - Wszystko jest opcjonalne. Zasady, koszty i efekty akcji się nie zmieniły.

@@ -15,17 +15,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await strip.first().waitFor();await p.waitForTimeout(250);await shot('graj')
   // The way to the match is never behind the bar of the bottom.
   assert.ok(await p.evaluate(()=>document.querySelector('.home>.primary').getBoundingClientRect().bottom<=document.querySelector('main>nav').getBoundingClientRect().top),name+' button')
-  assert.equal(await strip.count(),4);assert.equal(await p.locator('.todo51 .open51').count(),4)
+  assert.equal(await strip.count(),3);assert.equal(await p.locator('.todo51 .open51').count(),3)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),name+' fits')
   assert.deepEqual(await strip.evaluateAll(l=>l.filter(e=>e.getBoundingClientRect().height<44||[...e.querySelectorAll('strong,small')].some(t=>{const a=t.getBoundingClientRect(),b=e.getBoundingClientRect();return a.left<b.left||a.right>b.right})).map(e=>e.innerText)),[],name)
   if(lang==='en')assert.doesNotMatch(await p.locator('.todo51').innerText(),/[ąćęłńóśźż]/i)
   const seen=s=>p.waitForFunction(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight*.7},s)
-  for(const [id,target] of [['meal','[data-id=social]'],['ring','.ring50'],['life','#part-zycie']]){
+  for(const [id,target] of [['ties','[data-id=social]'],['ties','.ring50'],['life','#part-zycie']]){
    await p.tap('[data-id=todo51x'+id+']');await seen(target);await shot('cel-'+id);await p.tap('nav [data-id=home]');await strip.first().waitFor()
   }
   await p.tap('[data-id=todo51xtrain]');await p.waitForSelector('.home',{state:'detached'});await shot('cel-train');await p.tap('nav [data-id=home]')
   // One done: it is ticked off. All done: the strip is gone.
-  await p.tap('[data-id=todo51xmeal]');await p.tap('[data-id=social]');await p.tap('nav [data-id=home]');assert.equal(await p.locator('.todo51 .done51').count(),1);await shot('graj-jedno')
+  await p.tap('[data-id=todo51xties]');await p.tap('[data-id=social]');await p.tap('nav [data-id=home]');assert.equal(await p.locator('.todo51 .done51').count(),0);assert.match(await p.locator('[data-id=todo51xties]').innerText(),/−15%/)
+  await p.tap('[data-id=todo51xties]');await seen('.ring50');await shot('cel-ring');await p.tap('nav [data-id=home]');await shot('graj-jedno')
   const s=await saved();s.energy=9;await p.evaluate(s=>localStorage['ot.szatnia.1.1']=JSON.stringify(s),s);await p.reload();await strip.first().waitFor();assert.equal(await p.locator('.todo51 .tired51').count(),2)
   await shot('graj-sily');await p.tap('[data-id=todo51xlife]');await p.locator('#part-zycie [data-id=kinfamily0]').tap();await p.tap('nav [data-id=home]');await p.waitForSelector('main .locker');assert.equal(await p.locator('.todo51').count(),0)
   // The policy is reachable from the settings and fits the phone.
@@ -33,6 +34,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' policy')
   if(lang==='en')assert.doesNotMatch(await p.locator('main').innerText(),/[ąćęłńóśźż]/i)
   await p.tap('main .primary[data-id=settings]');await p.waitForSelector('[data-id=legal]')
+  // A new star and a coach who trusts: the contract is the fourth entry.
+  const d=await saved();d.energy=100;d.world.signedSR=0;d.ties[0]=70;delete d.badgeNotice;for(const k of ['trainingKey','mealAt','rondo50'])delete d[k];if(d.kin37)delete d.kin37.turn
+  await p.evaluate(s=>localStorage['ot.szatnia.1.1']=JSON.stringify(s),d);await p.reload();await p.waitForSelector('[data-id=todo51xcontract]');await p.waitForTimeout(250);await shot('graj-umowa')
+  assert.equal(await strip.count(),4);assert.ok(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth),name+' four fit')
+  assert.deepEqual(await strip.evaluateAll(l=>l.filter(e=>e.getBoundingClientRect().height<44||[...e.querySelectorAll('strong,small')].some(t=>{const a=t.getBoundingClientRect(),b=e.getBoundingClientRect();return a.left<b.left||a.right>b.right})).map(e=>e.innerText)),[],name+' four')
+  if(lang==='en')assert.doesNotMatch(await p.locator('.todo51').innerText(),/[ąćęłńóśźż]/i)
+  await p.tap('[data-id=todo51xcontract]');await seen('[data-id=talkOpen]');await shot('cel-contract');await p.tap('[data-id=talkOpen]');await p.waitForSelector('[data-id=talkAccept]')
   await x.close()
  }
  await Promise.all([[320,568,'pl'],[320,568,'en'],[375,667,'pl'],[390,844,'pl'],[430,932,'en']].map(run))
