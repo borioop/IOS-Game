@@ -173,18 +173,19 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         }
     }
 
+    private func news(_ name: String, to page: WKWebView) -> @MainActor (String) -> Void {
+        { [weak page] word in
+            _ = page?.evaluateJavaScript("window.dispatchEvent(new CustomEvent('\(name)',{detail:'\(word)'}))")
+        }
+    }
+
     // iCloud, Game Center and reminders (phone57.mjs). The page asks and gets one
     // answer; news from the outside comes to it as an event of the window.
     private func phone(_ order: [String: Any], page: WKWebView, host: UIViewController?) async -> Any? {
         let text = { (key: String) in order[key] as? String ?? "" }
-        let news = { [weak page] (name: String) in
-            { @MainActor (word: String) in
-                _ = page?.evaluateJavaScript("window.dispatchEvent(new CustomEvent('\(name)',{detail:'\(word)'}))")
-            }
-        }
         switch text("do") {
         case "cloud.start":
-            cloud.start(tell: news("ot-cloud"))
+            cloud.start(tell: news("ot-cloud", to: page))
             return cloud.heads
         case "cloud.heads": return cloud.heads
         case "cloud.read": return await cloud.read(text("key"))
@@ -195,7 +196,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             defer { UIApplication.shared.endBackgroundTask(task) }
             return await cloud.write(text("key"), head: text("head"), text: text("text"))
         case "center.start":
-            center.start(tell: news("ot-center"))
+            center.start(tell: news("ot-center", to: page))
             return center.state
         case "center.open":
             center.open(text("place"), from: host)
