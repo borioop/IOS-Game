@@ -28,3 +28,5 @@ Prawdziwe kody AdMob są w wersji do sklepu. Testerzy dostają próbne reklamy G
 `release64.test.mjs` pilnuje reguł, a `release64-smoke.cjs` przechodzi wszystkie sześć zmian na 320, 390 i 820 px, po polsku i po angielsku.
 
 Wynik: 531 z 531 testów reguł i 63 z 63 testów w przeglądarce. Dwa skrypty przekroczyły czas przy pełnym obciążeniu i przeszły uruchomione ponownie.
+
+Wersja testowa: 0.64.0 (64.17.1), przyjęta przez Apple 25 grudnia 2026 i zgłoszona do oceny dla testerów z zewnątrz. Reklamy są w niej próbne.
