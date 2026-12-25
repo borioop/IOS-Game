@@ -12,7 +12,12 @@ concurrency:
   group: testflight
 jobs:
   send:
-    runs-on: macos-26
+    # GitHub sometimes has no free Mac of one kind, so both kinds are asked.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -40,11 +45,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ditto -c -k --keepParent "$RUNNER_TEMP/game.xcarchive/Products/Applications/Szatnia.app" "$RUNNER_TEMP/Szatnia.zip"
-          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")))|.tagName' | while read -r old; do gh release delete "$old" --yes; done
-          gh release create "testflight-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/Szatnia.zip" \
+          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")) and (.tagName|startswith("testflight-'"$GITHUB_RUN_NUMBER"'-")|not))|.tagName' | while read -r old; do gh release delete "$old" --yes; done
+          gh release create "testflight-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT-${{ matrix.mac }}" "$RUNNER_TEMP/Szatnia.zip" \
             --draft --target "$GITHUB_SHA" --title "TestFlight $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla ios/send.mjs. Nie publikować.'
       - name: Wysłanie do TestFlight
-        if: steps.apple.outputs.send == 'yes'
+        if: steps.apple.outputs.send == 'yes' && matrix.mac == 'macos-26'
         env:
           TEAM: ${{ steps.apple.outputs.team }}
           KEY: ${{ steps.apple.outputs.key }}
