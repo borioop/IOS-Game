@@ -134,7 +134,7 @@ nav button[data-id=home] svg{width:35px;height:35px;stroke:#081638;fill:#91bd32}
 .home .locker{min-height:min(93cqw,max(235px,100dvh - 385px))}.home .locker svg{width:min(100%,max(250px,100dvh - 350px))}
 main[data-page=shop] summary:has(.pic){gap:16px}
 main[data-page=shop] summary .pic{width:54px}
-@media(max-width:365px){.readiness button{font-size:11px}.banner .pic,.decision .banner .pic{height:72%;top:14%}.banner h1{font-size:26px}.station,.trials .station{grid-template-columns:50px 1fr auto}}
+@media(max-width:365px){.readiness button{font-size:12px}.banner .pic,.decision .banner .pic{height:72%;top:14%}.banner h1{font-size:26px}.station,.trials .station{grid-template-columns:50px 1fr auto}}
 .atlas0{background-image:url(data:image/webp;base64,ASSET(gear.webp))}
 .atlas1{background-image:url(data:image/webp;base64,ASSET(team.webp))}
 .atlas2{background-image:url(data:image/webp;base64,ASSET(media.webp))}

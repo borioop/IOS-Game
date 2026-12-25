@@ -27,6 +27,7 @@ z meczów i szukał polskich słów.
 - Przy woleju napis „WOLEJ” nie wchodzi już na tytuł ani na piłkę.
 - „Uderz głową” na śniegu jest ciemne, więc da się je przeczytać.
 - Podpisy „Gospodarze” i „Goście” są czytelne także na jasnych barwach klubu.
+- Pogoda, znacznik relacji i podpis tempa w meczu mają 12 px zamiast 11.
 
 ## Czego ta wersja nie sprawdza
 
