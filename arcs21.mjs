@@ -106,7 +106,7 @@ Na trybunach pojawia się transparent z twoim ulubionym powiedzeniem. Jest w nim
 Nowy zawodnik siedzi na pierwszej odprawie tak samo zagubiony jak ty kiedyś.|Przekaż mu swoje notatki|Usiądź obok i tłumacz
 Dawni kibice zapraszają cię do lokalnego radia. Prowadzący puszcza nagranie twoich pierwszych słów.|Oddaj mikrofon tłumaczowi|Nagraj pozdrowienia dla trybun`,
 `Ostatni taniec|Rzecznik klubu
-Masz czterdzieści lat. Rzecznik pyta, jak ogłosić ostatni sezon kariery.|Powiedz o tym na stadionie|Zacznij od rozmowy z drużyną
+To twój ostatni sezon. Rzecznik pyta, jak powiedzieć o nim kibicom.|Powiedz o tym na stadionie|Zacznij od rozmowy z drużyną
 Po ogłoszeniu kibice proszą o wybór piosenki na pożegnanie.|Wybierz przyśpiewkę z debiutu|Pozwól głosować trybunom
 Koledzy po rozmowie w szatni chcą przygotować pożegnalny film.|Przekaż nagrania z akademii|Nagrajcie go w autokarze
 Dawny klub wysłał zaproszenie na murawę. W tunelu czeka twój pierwszy trener.|Wyjdźcie razem|Zaproś też juniorów

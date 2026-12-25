@@ -113,7 +113,9 @@ test('bankruptcy frees every player and the club falls one level',()=>{
  assert.ok(ready)
  let found=0
  for(let i=125;i<400&&!found;i++){
-  const x=JSON.parse(ready),w=x.world;x.season=5;x.folded40=undefined;w.seed=i*99991+7;w.until=9;x.ties=[60,60,60,0,0]
+  const x=JSON.parse(ready),w=x.world;x.season=5
+  // v63: the childhood club never folds under the player, so he plays for another one.
+  x.home35={id:clubs.find(id=>id!==w.me),level:0,spent:0};x.folded40=undefined;w.seed=i*99991+7;w.until=9;x.ties=[60,60,60,0,0]
   for(let n=0;n<4&&!w.end;n++){
    x.seed=50+n;settle(x,{seed:50+n,success:3,goals:0,assists:0,score:[0,0],rating:6,energyUsed:20,shots:1,minutes:90})
    if(x.story!=null)[0,1].some(k=>chooseStory(x,k))

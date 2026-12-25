@@ -1,5 +1,10 @@
 // Use live match states and physics with only the players needed at this station.
-export function preparePractice(s,exercise,attempt){
+// v63: the drill grows with the skill it trains (step63 in growth35.mjs): farther from
+// the goal, one more man in the way and, from the third step on, wind that the
+// screen shows. Below that the training ground is calm.
+export function preparePractice(s,exercise,attempt,step=0){
+  const windy=step>1&&[1,2,3,4].includes(exercise)
+  s.wind=windy?Math.sign(Math.sin(s.seed)||1)*(step===2?1.2:2.2):0
   s.practice=exercise
   s.venue='training'
   s.pressing=false
@@ -8,7 +13,7 @@ export function preparePractice(s,exercise,attempt){
   if(s.shotOnly&&exercise!==5){
     // Use the existing scenario seed to vary angle and distance within each band.
     const u=((s.seed>>>0)%997)/997
-    const radius=(exercise===4?18:exercise===2?7:8)+attempt*(exercise===4?3:5)+u*2
+    const radius=(exercise===4?18:exercise===2?7:8)+attempt*(exercise===4?3:5)+u*2+step*1.2
     const angle=Math.sin(s.seed)*(.17+.09*attempt)
     const x=radius*Math.sin(angle),y=radius*Math.cos(angle)
     hero.x+=x-ball.x
@@ -35,13 +40,13 @@ export function preparePractice(s,exercise,attempt){
     s.look33=null
     s.play33=null
     s.message='Podaj do partnera'
-    s.mates.forEach((p,i)=>place(p,ball.x+(i?1:-1)*8,ball.y-12-i*5))
-    s.defenders=s.defenders.slice(0,attempt)
-    s.defenders.forEach((p,i)=>place(p,ball.x+(i?4:-3),ball.y-9-i*3))
+    s.mates.forEach((p,i)=>place(p,ball.x+(i?1:-1)*8,ball.y-12-i*5-step))
+    s.defenders=s.defenders.slice(0,attempt+(step>1?1:0))
+    s.defenders.forEach((p,i)=>place(p,ball.x+[-3,4,0][i],ball.y-9-i*3))
   }else{
     s.mates=[]
     const wall=exercise===4
-    s.defenders=s.defenders.slice(0,wall?2+attempt:attempt)
+    s.defenders=s.defenders.slice(0,wall?Math.min(4,2+attempt+(step>2?1:0)):Math.min(2,attempt+(step>2?1:0)))
     const length=Math.hypot(ball.x,ball.y)
     const dx=ball.x/length,dy=ball.y/length
     s.defenders.forEach((p,i)=>{

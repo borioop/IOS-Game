@@ -27,7 +27,7 @@ test('the poster and the locker name the same opponent, ground and day',()=>{
  assert.ok(strip.includes(f.home?'U siebie':'Wyjazd'))
  assert.match(poster,/W składzie|Wchodzisz w/);assert.match(poster,/widzów/);assert.match(poster,/Bramkarz rywali/);assert.match(poster,/Obrona i atak rywali/)
  // Before the first round there is no table to boast about.
- assert.doesNotMatch(poster,/Miejsce|Forma/)
+ assert.doesNotMatch(poster,/Miejsce|Forma<\/th>|Forma<\/span>/)
  assert.equal(next361(undefined,date),'')
  f.t.table[f.me][3]='ZRP'
  const later=poster361(c,f,cfg,weather,date,'0% 0%')

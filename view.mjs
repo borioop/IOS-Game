@@ -412,6 +412,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const trim=gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32'
     const pants=gk?'#173b2c':home?'#102743':'#7b2037'
     const ink48=active?state.appearance?.ink:null,cut48=active&&state.appearance?.cut||0
+    // v63: the hero plays in the pair he wears, the others in plain dark ones.
+    const shoe=active&&state.appearance?.boots||null
     const skin=(active&&state.appearance?.skin)||['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
@@ -490,7 +492,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
       if(target)[knee,foot]=reach(hip,target,leg)
       segment(knee,foot,dark,.2)
       segment(knee,foot,gk?'#173b2c':shirt,.14)
-      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,.15)
+      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,shoe?.18:.15)
+      if(shoe)segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],shoe,.125)
       segment(hip,knee,skin,.2)
       if(leg>0&&ink48?.includes(3))segment([hip[0]*.45+knee[0]*.55,hip[1]*.45+knee[1]*.55],knee,'#22344cb0',.15)
       // The shorts follow the thigh instead of staying behind it.
@@ -515,6 +518,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
       segment(elbow,hand,skin,.137)
       // Left forearm, right sleeve: ink under the rolled-up shirt.
       if(ink48?.includes(side<0?0:1))segment(blend(elbow,hand,side<0?.2:0),blend(elbow,hand,.72),'#22344ccc',.11)
+      if(active&&state.appearance?.bands)segment(blend(elbow,hand,.74),blend(elbow,hand,.88),'#ff8a1f',.15)
       if(gk) oval(...hand,.113,.126,'#e9fff1')
       segment([sx,shoulder],elbow,trim,.2)
       segment([sx,shoulder],[sx+(elbow[0]-sx)*.91,elbow[1]-.02],shirt,.165)

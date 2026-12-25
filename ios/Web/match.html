@@ -5679,6 +5679,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     const trim=gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32'
     const pants=gk?'#173b2c':home?'#102743':'#7b2037'
     const ink48=active?state.appearance?.ink:null,cut48=active&&state.appearance?.cut||0
+    // v63: the hero plays in the pair he wears, the others in plain dark ones.
+    const shoe=active&&state.appearance?.boots||null
     const skin=(active&&state.appearance?.skin)||['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
@@ -5757,7 +5759,8 @@ function render(c,w,h,state,overlay,recorded=null) {
       if(target)[knee,foot]=reach(hip,target,leg)
       segment(knee,foot,dark,.2)
       segment(knee,foot,gk?'#173b2c':shirt,.14)
-      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,.15)
+      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,shoe?.18:.15)
+      if(shoe)segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],shoe,.125)
       segment(hip,knee,skin,.2)
       if(leg>0&&ink48?.includes(3))segment([hip[0]*.45+knee[0]*.55,hip[1]*.45+knee[1]*.55],knee,'#22344cb0',.15)
       // The shorts follow the thigh instead of staying behind it.
@@ -5782,6 +5785,7 @@ function render(c,w,h,state,overlay,recorded=null) {
       segment(elbow,hand,skin,.137)
       // Left forearm, right sleeve: ink under the rolled-up shirt.
       if(ink48?.includes(side<0?0:1))segment(blend(elbow,hand,side<0?.2:0),blend(elbow,hand,.72),'#22344ccc',.11)
+      if(active&&state.appearance?.bands)segment(blend(elbow,hand,.74),blend(elbow,hand,.88),'#ff8a1f',.15)
       if(gk) oval(...hand,.113,.126,'#e9fff1')
       segment([sx,shoulder],elbow,trim,.2)
       segment([sx,shoulder],[sx+(elbow[0]-sx)*.91,elbow[1]-.02],shirt,.165)
@@ -6994,7 +6998,12 @@ return {arrow,read53,runs33,target33,strikeFlash,lawn61,closeup}
 })();
 modules.practice=(()=>{
 // Use live match states and physics with only the players needed at this station.
-function preparePractice(s,exercise,attempt){
+// v63: the drill grows with the skill it trains (step63 in growth35.mjs): farther from
+// the goal, one more man in the way and, from the third step on, wind that the
+// screen shows. Below that the training ground is calm.
+function preparePractice(s,exercise,attempt,step=0){
+  const windy=step>1&&[1,2,3,4].includes(exercise)
+  s.wind=windy?Math.sign(Math.sin(s.seed)||1)*(step===2?1.2:2.2):0
   s.practice=exercise
   s.venue='training'
   s.pressing=false
@@ -7003,7 +7012,7 @@ function preparePractice(s,exercise,attempt){
   if(s.shotOnly&&exercise!==5){
     // Use the existing scenario seed to vary angle and distance within each band.
     const u=((s.seed>>>0)%997)/997
-    const radius=(exercise===4?18:exercise===2?7:8)+attempt*(exercise===4?3:5)+u*2
+    const radius=(exercise===4?18:exercise===2?7:8)+attempt*(exercise===4?3:5)+u*2+step*1.2
     const angle=Math.sin(s.seed)*(.17+.09*attempt)
     const x=radius*Math.sin(angle),y=radius*Math.cos(angle)
     hero.x+=x-ball.x
@@ -7030,13 +7039,13 @@ function preparePractice(s,exercise,attempt){
     s.look33=null
     s.play33=null
     s.message='Podaj do partnera'
-    s.mates.forEach((p,i)=>place(p,ball.x+(i?1:-1)*8,ball.y-12-i*5))
-    s.defenders=s.defenders.slice(0,attempt)
-    s.defenders.forEach((p,i)=>place(p,ball.x+(i?4:-3),ball.y-9-i*3))
+    s.mates.forEach((p,i)=>place(p,ball.x+(i?1:-1)*8,ball.y-12-i*5-step))
+    s.defenders=s.defenders.slice(0,attempt+(step>1?1:0))
+    s.defenders.forEach((p,i)=>place(p,ball.x+[-3,4,0][i],ball.y-9-i*3))
   }else{
     s.mates=[]
     const wall=exercise===4
-    s.defenders=s.defenders.slice(0,wall?2+attempt:attempt)
+    s.defenders=s.defenders.slice(0,wall?Math.min(4,2+attempt+(step>2?1:0)):Math.min(2,attempt+(step>2?1:0)))
     const length=Math.hypot(ball.x,ball.y)
     const dx=ball.x/length,dy=ball.y/length
     s.defenders.forEach((p,i)=>{
@@ -7201,15 +7210,17 @@ if(career?.joy39){
 }
 const exercise=career?.exercise
 const practicing=Number.isInteger(exercise)
-let attempts=0,passed=0
+// v63: a session broken off by a call goes on from the next attempt.
+let [attempts,passed]=career?.tried63||[0,0]
 function practiceAction(){
   const kind=['dribble','shot','volley','chainMid','free','penalty'][exercise]
   const seed=seedFor(kind,(career.seed+Math.imul(attempts,2654435761))>>>0)
   const s=generate(seed)
-  preparePractice(s,exercise,attempts)
+  preparePractice(s,exercise,attempts,career.step63)
   s.feed=[]
   begin(s)
 }
+const dec63=n=>String(n).replace('.',',')
 function practiceSuccess(s){
   if(exercise===0)return s.beat
   if(exercise===3)return s.chainNext
@@ -7674,12 +7685,13 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[]}
+    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
+    if(!practicing&&career.bye63&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.bye63},...(s.feed||[])]
     if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
@@ -7969,7 +7981,7 @@ function drawField(){
     if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12)target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
     arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
   })
-  $('#liveSky').textContent=state.weather&&!practicing?windText(state.weather):''
+  $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'
   updateClock28()
   $('#next').hidden=!end||!!feed
@@ -8064,7 +8076,10 @@ function frame(now){
         state.phase='end'
         state.message='Bramkarz broni'
       }
-      if(career&&phase!=='end'&&state.phase==='end')persist(state,'ready')
+      if(career&&phase!=='end'&&state.phase==='end'){
+        persist(state,'ready')
+        if(practicing)parent.postMessage({otTry:{seed:career.seed,tries:attempts+1,passed:passed+(practiceSuccess(state)?1:0)}},'*')
+      }
       if(phase!==state.phase)drag=null
       elapsed-=1/120
     }

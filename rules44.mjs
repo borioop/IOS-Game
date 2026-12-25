@@ -22,9 +22,12 @@ export const rules44=[
  [/(\d+)[ \u00a0](?:lata|lat|rok)(?=$|,| ·)/g,(_,n)=>n+(n>=15?' years old':n==='1'?' year':' years')],
  [/(\d+)[ \u00a0]lata\b/g,'$1 years'],
  [/Do odznaki „(.+?)” brakuje (\d+) medal[iu]\./,(_,x,n)=>n+(n==='1'?' more medal':' more medals')+' to the badge „'+x+'”.'],
+ [/Do kolejnej gwiazdki brakuje: (.+)/,(_,x)=>'To reach the next star you need: '+x.replace(/(\d+) wyst\S+/,(_,m)=>m+(m==='1'?' more match':' more matches')).replace('średnia','an average of').replace('1. lub 2. liga','the 1st or 2nd tier').replace('1. liga','the 1st tier')],
+ [/próba (\d) z 3/,'attempt $1 of 3'],
  [/Noga (prawa|lewa)/g,(_,s)=>(s==='prawa'?'Right':'Left')+' foot'],
  [/Ocena ogólna ([\d,]+) na 100/,'Overall rating $1 out of 100'],
  [/(\d+) mies\./g,(_,n)=>n+(n==='1'?' month':' months')],
  [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
  [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
+ [/^(\d+) pensji$/,'$1 match wages'],
 ]

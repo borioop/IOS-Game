@@ -46,11 +46,17 @@ export function full35(c,n){return value35(c,n)>=peak54(c,n)}
 export const drill54=[.25,1,2,3.2]
 // v62: `part` is less than one for the second session of a round.
 export const second62=.5
+// v63: how hard the drills of a skill are, from 0 to 3.
+export const step63=skill=>[45,60,75].filter(n=>skill>=n).length
+// v63: morale outside training and matches: nothing between 40 and 70, up to 1 at
+// 100 and down to −1 at 0. Training moves by a tenth of it.
+export const spirit63=({morale:m=50})=>m>70?(m-70)/30:m<40?(m-40)/40:0
+export const mood63=c=>1+.1*spirit63(c)
 export function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
   const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)
-  add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part)
+  add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}
 }

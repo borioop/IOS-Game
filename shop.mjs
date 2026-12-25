@@ -16,6 +16,8 @@ export const boots=[
   ['Mistrzowskie',28,60,'Siła +9, technika +7, opanowanie +5',{strength:9,technique:7,composure:5}],
   ['Wkręty',7,28,'W deszczu i na śniegu technika +8, szybkość +6 • na suchym bez premii',{technique:8,speed:6,acceleration:6}]
 ]
+// v63: the colour of each pair on the pitch, the same as in its photo.
+export const shoe63=['','#92e41c','#e0212a','#21cfc6','#e2e7f2','#8a30dd','#fb6e14','#edbd2b','#c6e86a']
 // v50: long studs hold on a wet pitch and do nothing on a dry one.
 export const studs50=8
 export const wet50=sky=>['rain','storm','snow','wet'].includes(sky)
@@ -102,6 +104,14 @@ const sponsors=[
   ['Klejnot • biżuteria',80,1.5]
 ]
 const deals48=4
+// v63: the boot brand sends its own pair, a new one when it wears out, and pays
+// only for matches played in it.
+export const pair63=4
+function supply63(c){
+  const s=c.shop,q=quality48(c),old=s.pairs[pair63],fresh=boot48(c,pair63,Math.max(q,old?.left>0?old.q||0:0))
+  s.pairs[pair63]={left:fresh.duration,...(fresh.q?{q:fresh.q}:{})}
+  s.wear=pair63
+}
 const campaigns=[
   ['Występy',8,()=>1],
   ['Wygrane pojedynki',5,r=>r.wonDuels||0],
@@ -206,6 +216,9 @@ export function catalog(c){
       })
     }
   })
+  // v63: shin pads protect, wristbands are only for the look.
+  item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
+  item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(lifestyle(c)/2)
@@ -215,11 +228,12 @@ export function catalog(c){
     const [goal,limit]=campaigns[i],done=s.targets?.[i]||0
     const rate=sponsorFee(c,pay*(1+tier*.3))
     const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(rate)):''
-    item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+details,0,'Podpisz',
+    item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
       s.deals[i]?'Mecze: '+s.deals[i]:s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
         s.deals[i]=10
+        if(i===4){s.kit63=true;supply63(c)}
         ;(s.targets??={})[i]=0
         c.ties[4]=Math.max(45,c.ties[4])
         if(s.shoots48)delete s.shoots48[i]
@@ -300,7 +314,7 @@ export function drinkFromBag(c){
   return true
 }
 // Items outside the photo sheet of the shop have photos of their own.
-const photos36={'Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
+const photos36={Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
@@ -366,6 +380,8 @@ export function shopSetup(c,config){
   const s=bag(c)
   config.inventory={...config.inventory,drinks:config.trial?0:s.stock||0}
   if(config.trial)return config
+  config.boots63=shoe63[s.wear||0]
+  config.bands63=!!s.bands63?.on
   // Studs are for a wet pitch: on a dry one they play like the free pair.
   const factor=s.wear===studs50&&!config.wet50?0:Math.min(1,(s.pairs[s.wear]?.left||0)/4)
   const {buffs}=boot48(c,s.wear)
@@ -397,10 +413,15 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   if(!s)return
   const log=line=>c.log.push(line)
   if(r.drinkUsed&&s.stock>0)s.stock--
+  const worn63=s.wear
+  if(s.pads63&&!--s.pads63){delete s.pads63;log('Ochraniacze się zużyły')}
   if(s.wear){
     const p=s.pairs[s.wear]
     log(boot48(c,s.wear).name+' • pozostałe mecze: '+(--p.left))
-    if(!p.left){s.wear=0;s.gone62={...s.gone62,boots:1}}
+    if(!p.left){
+      if(s.wear===pair63&&s.kit63&&s.deals[4]>1){supply63(c);log('Kolec • nowa para na kolejne mecze')}
+      else{s.wear=0;s.gone62={...s.gone62,boots:1}}
+    }
   }
   if(s.drink===2||s.drink===3){
     for(let i=0;i<3;i++)c.ties[i]=cap(c.ties[i]+2)
@@ -428,8 +449,9 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     const change=Math.sign(a-b)*(a>b?3:6)+(s.life.art?2:0)
     c.ties[4]=cap(c.ties[4]+change)
     for(const i of active){
-      const rate=sponsorFee(c,sponsors[i][2]*(1+(s.brands?.[i]||0)*.3))
-      income+=rate
+      const rate=sponsorFee(c,sponsors[i][2]*(1+(s.brands?.[i]||0)*.3)),duty=i==='4'&&s.kit63&&worn63!==pair63
+      if(duty){c.ties[4]=cap(c.ties[4]-3);log('Kolec • mecz w innych butach, bez wypłaty, relacja −3')}
+      else income+=rate
       if(c.world){
         const [name,limit,score]=campaigns[i]
         const old=(s.targets??={})[i]||0
@@ -444,6 +466,7 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
         // A brand that walks away does not come back next week.
         if(left)(s.block54??={})[i]=c.played+15
         delete s.deals[i]
+        if(i==='4')delete s.kit63
         if(s.brands)delete s.brands[i]
         if(s.targets)delete s.targets[i]
         log('Koniec umowy • '+(s.names?.[i]||sponsors[i][0]))

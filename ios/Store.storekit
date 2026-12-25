@@ -1,0 +1,99 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": []
+  },
+  "identifier": "63A0B1C2",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "63000001",
+      "localizations": [
+        {
+          "description": "Podwójna wypłata bez reklam, na zawsze",
+          "displayName": "One Touch Pro",
+          "locale": "pl"
+        },
+        {
+          "description": "Double pay without adverts, for good",
+          "displayName": "One Touch Pro",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "pl.borioop.Szatnia.pro",
+      "referenceName": "One Touch Pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "63000002",
+      "localizations": [
+        {
+          "description": "Pieniądze do gry: 10 pensji",
+          "displayName": "10 pensji",
+          "locale": "pl"
+        },
+        {
+          "description": "Game money: 10 wages",
+          "displayName": "10 wages",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "pl.borioop.Szatnia.pensje10",
+      "referenceName": "10 pensji",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "63000003",
+      "localizations": [
+        {
+          "description": "Pieniądze do gry: 40 pensji",
+          "displayName": "40 pensji",
+          "locale": "pl"
+        },
+        {
+          "description": "Game money: 40 wages",
+          "displayName": "40 wages",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "pl.borioop.Szatnia.pensje40",
+      "referenceName": "40 pensji",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "63000004",
+      "localizations": [
+        {
+          "description": "Pieniądze do gry: 120 pensji",
+          "displayName": "120 pensji",
+          "locale": "pl"
+        },
+        {
+          "description": "Game money: 120 wages",
+          "displayName": "120 wages",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "pl.borioop.Szatnia.pensje120",
+      "referenceName": "120 pensji",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "pl",
+    "_storefront": "POL"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

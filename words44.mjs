@@ -2072,7 +2072,6 @@ Przejdź dalej, aby zostać w klubie. Po transferze relacje z trenerem, drużyn�
 za gol|per goal
 Wyścig o koronę|Race for the crown
 Gole w kolejce|Goals in the round
-Cała kariera|Whole career
 obecne kluby|current clubs
 Archiwum ligi|League archive
 Sezon|Season
@@ -2081,8 +2080,6 @@ Wszystkie projekty gotowe|All projects complete
 Następny projekt w przyszłym sezonie|Next project next season
 Klub z dzieciństwa|Childhood club
 twoja firma|your business
-Komu kibicujesz od zawsze?|Who have you always supported?
-Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.|Choose the small club where it all began. When you earn money you will help it climb the leagues, and at the end of your career you can play for it. The choice cannot be changed.
 Liga|League
 Miejsce|Place
 Siła|Strength
@@ -2098,6 +2095,69 @@ na sezon, po rozbudowie|per season, after expansion
 Kup firmę|Buy the business
 Twoja firma|Your business
 Rozwój|Growth
+Pierwszy klub zostanie twoim klubem z dzieciństwa. Gdy zarobisz, pomożesz mu rosnąć, a po latach możesz tu wrócić.|Your first club becomes your childhood club. Once you earn money you will help it grow, and years later you can come back.
+Rekordy|Records
+Rekordy i statystyki|Records and stats
+Najlepsze mecze i sezony całej kariery|The best matches and seasons of the career
+Pięć ostatnich meczów|The last five matches
+Pierwsze wpisy pojawią się po debiucie.|The first entries appear after your debut.
+Cała kariera|Whole career
+Poziom gwiazdy, styl gry i zdrowie|Star level, playing style and health
+Charakter|Character
+Osobowość, wizerunek i znaki rozpoznawcze|Personality, image and trademarks
+Ludzie|People
+Ludzie i historia|People and history
+Poznane osoby, obietnice i transfery|People you met, promises and transfers
+Liczby|Numbers
+Twoje liczby|Your numbers
+Co dokładnie zmieniają w meczu i w karierze|What exactly they change in a match and in the career
+Stan na dziś|As of today
+Medale|Medals
+Gablota i medale|Trophies and medals
+Trofea, wyróżnienia i osiągnięcia|Trophies, honours and achievements
+Działy profilu|Profile sections
+Puchary krajowe|National cups
+Według rozgrywek|By competition
+Ćwiczenia mają cztery poziomy: od 45, 60 i 75 pkt umiejętności rośnie odległość i dochodzi obrońca, a od 60 wieje wiatr.|The drills have four levels: from 45, 60 and 75 points of a skill the distance grows and one more defender comes in, and from 60 there is wind.
+Morale powyżej 70 dodaje do 10% postępu na treningu i do 2% energii po meczu.|Morale above 70 adds up to 10% progress in training and up to 2% energy after a match.
+Poniżej 40 tyle samo zabiera.|Below 40 it takes the same away.
+Do kolejnej gwiazdki brakuje|To reach the next star you need
+Dokończ trening|Finish the session
+odbierz wynik|take the result
+Konto i dodatki|Account and extras
+Całą karierę przejdziesz bez płacenia. To tylko skróty.|You can play the whole career without paying. These are only shortcuts.
+Kupione na zawsze|Bought for good
+Jeden zakup, na zawsze|One purchase, for good
+Podwójna wypłata po każdym meczu|Double pay after every match
+Drugi trening przed każdym meczem|A second training before every match
+Izotonik każdego dnia|An isotonic drink every day
+Wszystko bez reklam.|All of it without adverts.
+✓ Masz One Touch Pro|✓ You have One Touch Pro
+Pieniądze do gry|Money for the game
+Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.|Money buys boots, staff and lifestyle. You earn skills only in matches and in training.
+Przywróć zakupy|Restore purchases
+Otwieram okno zakupu…|Opening the purchase window…
+Dziękujemy|Thank you
+App Store|App Store
+Na konto trafiło|Added to your account:
+Zakup|Purchase
+Zakup czeka na zgodę rodzica. Po zgodzie dopiszemy go do kariery.|The purchase is waiting for a parent's approval. Once approved, it will be added to your career.
+Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.|The purchase did not go through. Try again in a moment.
+Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.|You have One Touch Pro. From now on every match pays double.
+Pieniądze trafią na konto przy następnym uruchomieniu gry.|The money will reach your account the next time you start the game.
+Masz One Touch Pro.|You have One Touch Pro.
+Na tym koncie Apple nie ma zakupów do przywrócenia.|There are no purchases to restore on this Apple account.
+Nie udało się połączyć z App Store.|Could not connect to the App Store.
+One Touch Pro podwaja pensję i premie za gole, asysty i wygraną.|One Touch Pro doubles your wage and the bonuses for goals, assists and the win.
+Odbierz podwójnie|Take double
+Raz na kolejkę. Energia −18%, połowa zwykłego postępu.|Once a round. Energy −18%, half the usual progress.
+Trenuj drugi raz|Train again
+Do torby • raz dziennie|Into your bag • once a day
+Paczki pieniędzy|Money packs
+Zakupy|Purchases
+Zakupy w grze obsługuje Apple. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Apple. O zwrot pieniędzy prosi się w Apple.|Purchases in the game are handled by Apple. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Apple account. Refunds are requested from Apple.
+Zmień cieszynkę|Change celebration
+Na zgranie pracują celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole. Zmienia ono ruch partnerów i celność ich strzałów.|Chemistry comes from accurate passes, assists and tackles in the last six matches and from the trust of the team. It changes how your teammates move and how well they shoot.
 Zysk na sezon|Profit per season
 Zarobiono|Earned
 Wybierz plan na ten sezon. Rozliczymy go po ostatniej kolejce.|Choose a plan for this season. We settle it after the last round.
@@ -5067,7 +5127,7 @@ Do naprawy|Needs repair
 W dobrym stanie|In good condition
 Jeszcze tego nie masz|You do not have it yet
 Daje|Gives
-z 3 akcji w meczu. Zgranie zmienia celność partnerów o|of 3 actions a match. Chemistry changes the accuracy of your partners by
+z 3 akcji w meczu. Zgranie i ostatnie wyniki zmieniają celność partnerów o|of 3 actions a match. Chemistry and recent results change the accuracy of your partners by
 Dokładają|They add
 Po urazie wracasz z morale wyższym o 4 dodatkowe punkty|After an injury you return with 4 extra points of morale
 Związek wisi na włosku. Znajdź dla niej czas|The relationship hangs by a thread. Find time for her
@@ -5757,4 +5817,53 @@ Za obejrzenie reklamy, raz na kolejkę. Energia −18%, połowa zwykłego postę
 Obejrzyj reklamę i trenuj|Watch an advert and train
 OVR drużyny|Team OVR
 Średnia ligi|League average
+Ochraniacze|Shin pads
+Ryzyko kontuzji −20% przez 40 meczów|Injury risk −20% for 40 matches
+Opaski na nadgarstki|Wristbands
+Widać je na boisku|You can see them on the pitch
+na rękach|on your wrists
+Tylko dla wyglądu, widać je na boisku|Only for the look, you can see them on the pitch
+Zdejmij|Take off
+daje parę|gives you the pair
+i płaci tylko za mecze w niej|and pays only for matches played in it
+Ochraniacze się zużyły|The shin pads are worn out
+nowa para na kolejne mecze|a new pair for the next matches
+mecz w innych butach, bez wypłaty|a match in other boots, no payment
+Ostatni sezon ogłoszony|Last season announced
+Grasz dalej mimo pożegnania|You play on after the goodbye
+Gospodarze wręczają ci koszulkę z podpisami obu drużyn.|The hosts hand you a shirt signed by both teams.
+Spiker rywali czyta twoje liczby. Trybuny słuchają w ciszy, a potem klaszczą.|The home announcer reads out your numbers. The stands listen in silence, then clap.
+Kapitan rywali prosi o wspólne zdjęcie przed pierwszym gwizdkiem.|The rival captain asks for a photo together before the first whistle.
+Chłopiec do podawania piłek trzyma kartkę: „Dziękuję, że grałeś”.|A ball boy holds up a card: “Thank you for playing”.
+Na trybunie wisi powiększony fragment twojego listu. Dawni kibice biją brawo.|A large copy of a line from your letter hangs in the stand. Your old fans applaud.
+Dawni kibice pamiętają twoją rundę honorową. Zamiast gwizdów są brawa.|Your old fans remember your lap of honour. There is applause instead of whistles.
+To może być twój ostatni mecz przed własną publicznością. Cały stadion stoi.|This may be your last match in front of your own fans. The whole stadium is standing.
+Twój dawny klub wiesza na trybunie transparent z twoim nazwiskiem.|Your old club hangs a banner with your name in the stand.
+Strzelasz im od lat, a trybuny i tak biją brawo na pożegnanie.|You have scored against them for years, and the stands still applaud your goodbye.
+Ostatni sezon|Last season
+Ogłoszony|Announced
+Każdy stadion żegna cię po swojemu. Po sezonie zakończysz karierę albo zmienisz zdanie.|Every stadium says goodbye in its own way. After the season you end your career or change your mind.
+Od 34. roku życia|From the age of 34
+Możesz ogłosić, że to twój ostatni sezon. Kibice +10, drużyna +5 i pożegnanie na każdym stadionie. Zmiana zdania kosztuje kibice −10.|You can announce that this is your last season. Fans +10, team +5 and a goodbye at every stadium. Changing your mind costs fans −10.
+Ogłaszam ostatni sezon|Announce my last season
+Runda honorowa|Lap of honour
+List do kibiców|Letter to the fans
+Obchodzisz boisko dookoła, a trybuny śpiewają twoje nazwisko. Tego nikt ci nie zabierze.|You walk around the pitch while the stands sing your name. Nobody can take that away from you.
+Twój list wisi na bramie stadionu. Kibice robią mu zdjęcia i podpisują się pod spodem.|Your letter hangs on the stadium gate. Fans take photos of it and sign their names below.
+Pożegnanie z klubem|Goodbye to the club
+Morale +6. Po powrocie do klubu kibice zaczynają 10 pkt wyżej.|Morale +6. If you come back, the fans start 10 pts higher.
+Sponsorzy +4. Po powrocie do klubu kibice zaczynają 20 pkt wyżej.|Sponsors +4. If you come back, the fans start 20 pts higher.
+Najlepsze gole|Best goals
+To twój ostatni sezon. Rzecznik pyta, jak powiedzieć o nim kibicom.|This is your last season. The press officer asks how to tell the fans.
+Pożegnania z klubami|Goodbyes to clubs
+Trasa pożegnalna|Farewell tour
+Prezes klubu|Club chairman
+Twój agent|Your agent
+Zmieniam zdanie, gram dalej|I change my mind, I play on
+Rekord transferowy klubu|Club transfer record
+Rekord transferowy ligi|League transfer record
+Rekord transferowy świata|World transfer record
+Rywal po losowaniu|Opponent after the draw
+Twój terminarz|Your fixtures
+Pozostałe wyróżnienia|Other honours
 `

@@ -41,6 +41,8 @@ export function next361(f,date,stake){
 }
 
 // Two halves in club colours, the way television opens a match.
+// v63: what the player brings to the match, on the first screen and in the briefing.
+export const fit63=(c,energy=true)=>'<div class="fit63">'+(energy?'<span>Energia<b>'+c.energy+'%</b></span>':'')+'<span>Forma<b class="'+(c.form<0?'low':'')+'">'+(c.form>0?'+':c.form<0?'−':'')+Math.abs(c.form||0)+'</b></span><span>Morale<b class="'+(c.morale<40?'low':'')+'">'+c.morale+'</b></span></div>'
 export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
   const a=f.home?f.me:f.opponent,b=f.home?f.opponent:f.me,power=c.world.power
   const league=f.t.kind==='league',order=league?standings(f.t):[]
@@ -60,7 +62,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
     '<div class="clash361">'+side(a,left,'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
     '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
-    brief+'<div class="facts361">'+
+    fit63(c)+brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
         tile(backIcon,'Obrona i atak rywali',cfg.units41.defence+' / '+(cfg.units41.attack??cfg.units41.defence),'<span>'+(c.role==='Obrońca'?attackWord53(cfg.units41.attack??50):defenceWord41(cfg.units41.defence))+'</span>')+
       tile(venueIcon,'Stadion',esc(venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+

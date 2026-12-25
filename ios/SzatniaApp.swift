@@ -133,6 +133,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
     private let cloud = Cloud()
     private let center = Center()
     private let nudges = Nudges()
+    private let store = Store()
     private var lastImpact = ContinuousClock.now
     // Kept ready, so the phone answers together with the ball.
     private let rigid = UIImpactFeedbackGenerator(style: .rigid)
@@ -193,7 +194,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         }
     }
 
-    // iCloud, Game Center and reminders (phone57.mjs). The page asks and gets one
+    // iCloud, Game Center, reminders and purchases (phone57.mjs). The page asks and gets one
     // answer; news from the outside comes to it as an event of the window.
     private func phone(_ order: [String: Any], page: WKWebView, host: UIViewController?) async -> Any? {
         let text = { (key: String) in order[key] as? String ?? "" }
@@ -231,6 +232,18 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         case "nudge.plan":
             await nudges.plan(order["list"] as? [[String: Any]] ?? [])
             return nil
+        case "store.start":
+            store.start(tell: news("ot-store", to: page))
+            return nil
+        case "store.state": return await store.state()
+        case "store.buy": return await store.buy(text("id"))
+        case "store.restore": return await store.restore()
+        case "store.done":
+            // The career with the money was sent to the disk a moment ago. The pack is
+            // finished only when that write has worked.
+            if case .failure? = await last?.result { return false }
+            await store.done(text("number"))
+            return true
         default: return nil
         }
     }

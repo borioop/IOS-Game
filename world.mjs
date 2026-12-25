@@ -36,7 +36,8 @@ const leagueIds=leagues.flatMap(l=>l[3])
 const generation=teams.length*11
 export function academy(c,i){
   const groups=leagues.filter(([,n,t])=>n===(c.origin??0)&&t===3)
-  const group=groups[i%groups.length][3]
+  // v63: the first club stays the childhood club for life, so it is never a reserve side.
+  const group=groups[i%groups.length][3].filter(id=>!/ (U\d+|II|III|B)( |$)/.test(teams[id][0]))
   const at=Math.floor(i/groups.length)+(c.report?.seed??0)%group.length,pick=k=>group[(at+k)%group.length]
   // v54: an excellent trial brings scouts of better academies.
   const more=(c.trial||0)>=14?6:(c.trial||0)>=8?3:0
@@ -94,6 +95,7 @@ export function startWorld(c,nation=0){
   const w=c.world={version:2,localNames:true,starVersion:2,signedSR:starRating(c),seed:(c.report?.seed||71357),me:academy(c,c.club),nation:nationalIds[nation],caps:0,trust:45,stars:0,medals:0,
     divisions:leagues.map(l=>l[3].slice()),power:base31.slice(),strength31:1,
     coeff:[7,19,17,16,15,12],records:{},history:[],loyalty:[],tenure:0,rosters:teams.map((_,i)=>range(11).map(j=>i*11+j+1))}
+  c.home35={id:w.me,level:0,spent:0}
   season(c)
 }
 // Saves from before v31 carried placeholder strengths for national teams and
@@ -435,6 +437,8 @@ function rosterName(c,id,base){
   const n=id*37+base*61
   return given[Math.floor(n/family.length)%given.length]+' '+family[n%family.length]
 }
+// v63: a made-up name for somebody who does not play, from a number between 0 and 1.
+export const person63=x=>first[Math.floor(x*1e4)%first.length]+' '+last[Math.floor(x*1e6)%last.length]
 export function athlete(c,id){
   // In the line-ups of the world a winger plays in the front three.
   if(!id)return {name:c.name,age:c.age,role:c.role==='Skrzydłowy'?'Napastnik':c.role,level:overall(c),country:nationalIds.indexOf(c.world.nation)}
@@ -825,19 +829,31 @@ export function split31(c,index,mode){
 export function package31(c,o){
   return o.mode==='loyalty'?loyalty26(c,o):o.mode==='variable'?variable22(o):o
 }
+// v63: does this move break the transfer record of the club, of its league or of the
+// world? Stronger clubs have paid more before.
+const paid63=power=>600*2**((power-45)/13)
+export function record63(c,id){
+  const w=c.world,price=value(c),league=w.divisions.find(ids=>ids.includes(id))||[id]
+  if(price<paid63(w.power[id]))return 0
+  if(price<1.2*paid63(Math.max(...league.map(k=>w.power[k]))))return 1
+  return price<14000?2:3
+}
+export const records63=['','Rekord transferowy klubu','Rekord transferowy ligi','Rekord transferowy świata']
 export function accept(c,index,variable=false){
   const w=c.world,m=w?.market,base=m?.offers[index],o=variable==="loyalty"?loyalty26(c,base):variable?variable22(base):base
   if(c.stage!=='report'||!o||m.signed||c.story!=null)return false
   if(c.age>=40&&w.end)return false
   if(o.loan)w.loan={role31:w.role31,terms:w.terms,signedSR:w.signedSR,until:w.until??c.season+1,id:w.me,salary:c.salary,bonus:c.bonus,tenure:w.tenure,ties:c.ties.slice(0,3)}
   m.signed=o
-  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja',...(m.late49?{late55:true}:{})})
+  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,...(o.loan?{}:{top:record63(c,o.id)}),kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja',...(m.late49?{late55:true}:{})})
   if(!o.loan)c.moves22=(c.moves22||0)+1
   c.log.unshift('Reakcja kibiców · '+o.reaction)
   c.ties[2]=clamp(c.ties[2]+o.reaction)
   w.request=false
   c.cash+=o.fee
   recordFee(c,o.fee)
+  const top=c.moves26.at(-1).top
+  if(top)c.log.unshift(records63[top]+' · '+team(o.id))
   return true
 }
 // Six playable countries. Guest teams retain their original competition.
@@ -1065,6 +1081,9 @@ export function advance(c){
     w.signedSR=o.signedSR??starRating(c)
     delete w.talk;delete w.notice;delete w.retry
     c.log.unshift('Nowy klub · '+team(o.id))
+    // v63: a club that got a proper goodbye remembers it.
+    const kept63=!o.ties&&c.byes63?.findLast(b=>b.id===o.id)
+    if(kept63)c.ties[2]=clamp(c.ties[2]+(kept63.kind==='letter'?20:10))
     if(o.id===c.home35?.id&&!o.ties){
       c.ties[2]=90;c.home35.back=true
       c.log.unshift('Wracasz do klubu z dzieciństwa. Trybuny czekały na to latami.')

@@ -33,7 +33,7 @@ test('overall uses all five permanent attributes and shop items have individual 
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17)
   const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
-  assert.equal(art.length,67)
+  assert.equal(art.length,69)
   assert.equal(new Set(art).size,art.length)
 })
 test('league day, extra cup tie, no accidental double settlement',()=>{

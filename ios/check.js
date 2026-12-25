@@ -5,7 +5,8 @@ const until=async(what,test)=>{for(let i=0;i<200;i++){const v=test();if(v)return
 const out={url:location.href,width:innerWidth,height:innerHeight,language:navigator.language}
 // The game fills the screen and both pages know the cutout and the home bar.
 const room=d=>{const e=d.createElement('i');e.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';d.body.append(e);const s=d.defaultView.getComputedStyle(e),v=[parseFloat(s.paddingTop),parseFloat(s.paddingBottom)];e.remove();return v}
-for(let i=0;i<30&&!(room(document)[0]>40);i++)await wait(100)
+// A slow machine learns about them a few seconds after the page.
+for(let i=0;i<150&&!(room(document)[0]>40&&innerHeight===screen.height);i++)await wait(100)
 out.room=room(document)
 if(innerHeight!==screen.height||!(out.room[0]>40&&out.room[1]>20))throw Error('Ekran: '+JSON.stringify([innerHeight,screen.height,out.room]))
 const s=window.szatniaStorage,before=s.getItem('check.runs')

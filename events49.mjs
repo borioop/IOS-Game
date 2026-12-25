@@ -51,7 +51,7 @@ export function look49(c,r){
   oldClub:!!next&&!next.national&&!!c.moves26?.some(m=>m.from===next.opponent&&m.kind!=='Wypożyczenie'),
   star:starRating(c),place,down:tier<3&&round>0&&place>table.length-3,bad:round>0&&place>table.length*.7,
   moved:!!c.moves26?.length,tenure:w.tenure,caps:w.caps,left:!w.quit49&&!!selection(c),quit:!!w.quit49,other,
-  love:!!c.life?.since,life:{personal:0,road:0,estate:0,...c.shop?.life,boots:!!c.shop?.deals?.[1]},deals:Object.keys(c.shop?.deals||{}).length,agent:!!c.shop?.staff?.agent,
+  love:!!c.life?.since,life:{personal:0,road:0,estate:0,...c.shop?.life,boots:!!c.shop?.deals?.[4]},deals:Object.keys(c.shop?.deals||{}).length,agent:!!c.shop?.staff?.agent,
   cash:c.cash,loan:!!w.loan,release:!!w.terms?.release,captain:w.tenure>=20&&c.ties[0]>=80&&c.ties[1]>=80,
   run:c.goalRun||0,dry:c.voice38?.dry||0,goalsAll:c.goals,inSeason:(c.history||[]).filter(h=>h.season===c.season).length,
   early:!w.end&&round<=3,winter:!!day&&day.getUTCMonth()===11&&day.getUTCDate()>=5,afterWinter:!!f&&f.date>230&&f.date<=252&&!w.market,

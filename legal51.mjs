@@ -8,6 +8,7 @@ export const policy51=[
  ['Przypomnienia','Powiadomienia włączasz samodzielnie. Układa je twoje urządzenie, bez serwera i bez internetu.'],
  ['Reklamy','Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę, potrenować drugi raz przed meczem albo odebrać napój. Dopiero wtedy łączy się z Google AdMob. Google może otrzymać adres IP, przybliżoną lokalizację z tego adresu, identyfikatory urządzenia i aplikacji, dane o obejrzeniu reklamy oraz dane techniczne. Bez reklam gra działa w całości i bez internetu.'],
  ['Zgoda','Reklamy nie są dopasowywane do ciebie, a gra nie śledzi cię w innych aplikacjach. Tam, gdzie wymaga tego prawo, przed pierwszą reklamą zobaczysz pytanie o zgodę. Decyzję zmienisz w Ustawieniach.'],
+ ['Zakupy','Zakupy w grze obsługuje Apple. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Apple. O zwrot pieniędzy prosi się w Apple.'],
  ['Twoje prawa','Dane z telefonu usuniesz razem z grą. O dane przekazane przy reklamie możesz zapytać wydawcę gry albo Google.'],
  ['Licencje','Krój pisma Barlow Condensed, autorzy projektu Barlow, licencja SIL Open Font License 1.1. Reklamy obsługuje Google Mobile Ads SDK. Kluby, rozgrywki i zawodnicy są zmyśleni.']
 ]

@@ -62,7 +62,7 @@ export function pickArc(c,r){
  if(!c.world||!r.summary||c.played<2)return
  const w=c.world,flags=c.flags21||{},book=c.arcs21??={}
  const foreign=teamData[w.me][3]!==countries[c.origin??0]
- const late=c.age>=40
+ const late=c.age>=40||c.last63?.season===c.season
  const allowed=[c.played>=4,flags.penalty,c.age>=18&&c.cash>=8,c.season>=2,
   !r.summary.national&&(r.goals||c.pressRival),true,c.played>=8,flags.injury,!!c.life?.since,
   c.played>=25,!!c.shop?.life?.foundation||c.played>=18,!r.summary.national&&w.tenure>=20&&c.ties[0]>=80&&c.ties[1]>=80,foreign,late]

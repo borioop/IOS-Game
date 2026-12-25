@@ -5,6 +5,7 @@ import {units41,gloves41,sharp41} from './rival41.mjs'
 import {check22} from './promises22.mjs'
 import {mentorReferral} from './memory21.mjs'
 import {rememberGame,chemistry,activeStyle30,earnStyle30} from './character.mjs'
+import {goodbye63} from './last63.mjs'
 import {privateRound} from './life.mjs'
 import {roundVoice38} from './voice38.mjs'
 import {stake38} from './stakes38.mjs'
@@ -30,7 +31,7 @@ import {far50,longest50,farGoal50,farPass50} from './records27.mjs'
 import {talk50,ease50} from './bond50.mjs'
 import {tools40,starRating,account,info,team,teamData,upcoming,advance,complete,startWorld,division,leaders} from './world.mjs'
 import {hash31} from './transfers31.mjs'
-import {second62,train35,full35,experience35,fade35} from './growth35.mjs'
+import {spirit63,second62,train35,full35,experience35,fade35} from './growth35.mjs'
 import {premiums} from './contracts.mjs'
 import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
@@ -122,7 +123,23 @@ export function reserveTraining(c,n){
  c.trainingKey=trainingKey(c)
  c.energy-=costs.train
  c.sessionResult={n,score:0,points:0,interrupted:true}
+ delete c.drill63
  return true
+}
+// v63: a session that was broken off waits with the attempts already made. The one
+// that was under way starts again, like a moment of a match. The tests of a new
+// player are kept in the same way, so closing the game does not draw them again.
+export function startDrill63(c,n,seed){return c.drill63={n,seed,tries:0,passed:0}}
+export function tryDrill63(c,r){
+ const d=c.drill63
+ if(d?.seed!==r.seed||r.tries!==d.tries+1||r.tries>3||r.passed-d.passed>1||r.passed<d.passed)return false
+ d.tries=r.tries;d.passed=r.passed
+ return true
+}
+export function leftDrill63(c){
+ if(c.stage==='trial')return c.drill63?.n===c.tests?.length?c.drill63:null
+ if(c.stage!=='hub'||!c.sessionResult?.interrupted||c.trainingKey!==trainingKey(c))return null
+ return c.drill63||null
 }
 export function activity(c,n,gain=2,reserved=false){
   if(n!==5&&c.health?.injury&&sick54(c).startsWith(c.health.injury))return
@@ -152,7 +169,8 @@ export function activity(c,n,gain=2,reserved=false){
   }
 }
 export function recovery(c){
-  return (c.life?.home&&!c.kin37?.apart?3:0)+rest37(c)+(c.shop?.staff?.coach?1+(c.shop.rank48?.coach||0):0)+Math.max(10,costs.rest-Math.max(0,c.age-30))
+  // v63: a happy player sleeps better: up to two points either way.
+  return Math.round(2*spirit63(c))+(c.life?.home&&!c.kin37?.apart?3:0)+rest37(c)+(c.shop?.staff?.coach?1+(c.shop.rank48?.coach||0):0)+Math.max(10,costs.rest-Math.max(0,c.age-30))
 }
 // A substitute has to earn more trust than a regular to start the next match.
 export function trustNeeded31(c){return c.world?.role31?.need??45}
@@ -256,6 +274,8 @@ export function setup(c){
     config.team={attack:Math.max(1,Math.min(99,home.level+support*8)),support}
     // v47: the more a player runs, the more often he is where the ball is.
     const rate={low:-2,high:2}[config.workRate]||0
+    // v63: every ground says goodbye in the announced last season.
+    config.bye63=goodbye63(c,game)||undefined
     config.limit=Math.max(3,Math.min(rate>0?12:10,minutes54(1.6+crew*.03+ovr*.049+edge*2+(c.age>=19?.6:0)+(config.entry?rate/2:rate+extra54(trust54)),config.entry)))
     config.rights.role47=c.role
     config.styles47=bonus47(c)
@@ -283,6 +303,7 @@ export function setup(c){
     config.skill=Math.max(.31,config.skill+m.skill)
     config.limit=Math.max(2,config.limit+m.limit)
     if(m.hurt!==1)config.hurt49=m.hurt
+    if(c.shop?.pads63)config.hurt49=(config.hurt49??1)*.8
     if(m.full)config.attendance=config.capacity||config.attendance
     if(m.empty){config.empty49=true;config.attendance=0;delete config.tifo39}
   }

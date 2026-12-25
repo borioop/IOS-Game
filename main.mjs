@@ -110,15 +110,17 @@ if(career?.joy39){
 }
 const exercise=career?.exercise
 const practicing=Number.isInteger(exercise)
-let attempts=0,passed=0
+// v63: a session broken off by a call goes on from the next attempt.
+let [attempts,passed]=career?.tried63||[0,0]
 function practiceAction(){
   const kind=['dribble','shot','volley','chainMid','free','penalty'][exercise]
   const seed=seedFor(kind,(career.seed+Math.imul(attempts,2654435761))>>>0)
   const s=generate(seed)
-  preparePractice(s,exercise,attempts)
+  preparePractice(s,exercise,attempts,career.step63)
   s.feed=[]
   begin(s)
 }
+const dec63=n=>String(n).replace('.',',')
 function practiceSuccess(s){
   if(exercise===0)return s.beat
   if(exercise===3)return s.chainNext
@@ -583,12 +585,13 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[]}
+    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
     }
     if(!practicing&&career.stake39&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.stake39.title+'. '+career.stake39.text+'.'},...(s.feed||[])]
+    if(!practicing&&career.bye63&&!report.timeline.length)s.feed=[{minute:1,score:[0,0],tone:'neutral',text:career.bye63},...(s.feed||[])]
     if(!practicing)s.tifo39=career.empty49?'pusto':career.tifo39
     report.timeline.push(...(s.feed||[]))
     persist(s,'ready')
@@ -878,7 +881,7 @@ function drawField(){
     if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12)target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
     arrow(ctx,projectBall(b.x,b.y,b.z),dx*scale,dy*scale,input.power)
   })
-  $('#liveSky').textContent=state.weather&&!practicing?windText(state.weather):''
+  $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'
   updateClock28()
   $('#next').hidden=!end||!!feed
@@ -973,7 +976,10 @@ function frame(now){
         state.phase='end'
         state.message='Bramkarz broni'
       }
-      if(career&&phase!=='end'&&state.phase==='end')persist(state,'ready')
+      if(career&&phase!=='end'&&state.phase==='end'){
+        persist(state,'ready')
+        if(practicing)parent.postMessage({otTry:{seed:career.seed,tries:attempts+1,passed:passed+(practiceSuccess(state)?1:0)}},'*')
+      }
       if(phase!==state.phase)drag=null
       elapsed-=1/120
     }

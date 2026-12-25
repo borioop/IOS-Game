@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {fade35,experience35,potential35,review35,train35,value35} from './growth35.mjs'
-import {firms35,homePower35,homes35,profit35,wage35,works35,yearEnd35} from './money35.mjs'
+import {firms35,homePower35,profit35,wage35,works35,yearEnd35} from './money35.mjs'
 import {legacyAction35,home35,homePanel35,firmsPanel35} from './legacy35.mjs'
 import {rookie,sign,setup,settle,resume,absent,skip} from './career.mjs'
 import {account,draw27,team,teamData,upcoming} from './world.mjs'
+import {leagues} from './season26.mjs'
 import {shopAction,shopPanel,shopRound,upkeep35} from './shop.mjs'
 function player(){
   const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,nationality:0,stage:'offer'})
@@ -101,13 +102,11 @@ test('an unpaid bill waits, takes the comfort away and can be settled',()=>{
   c.cash=1000;assert.ok(shopAction(c,'buyArrears'));assert.equal(c.shop.arrears35,undefined)
   shopRound(c,{score:[1,0],goals:0,assists:0});assert.equal(c.energy,55)
 })
-test('the childhood club: chosen once, one project a season, stronger next year, always a way home',()=>{
-  const c=player(),three=homes35(c)
-  assert.equal(new Set(three).size,3);assert.deepEqual(three,homes35(c))
-  assert.ok(three.every(id=>teamData[id][3]==='Polska'&&!/ (II|U\d+)( |$)/.test(team(id))))
-  assert.match(homePanel35(c),/Komu kibicujesz/)
-  assert.ok(legacyAction35(c,'w35-home-1'));assert.equal(legacyAction35(c,'w35-home-0'),false)
-  assert.equal(c.home35.id,three[1]);assert.equal(home35(c).name,team(three[1]))
+test('the childhood club: one project a season, stronger next year, always a way home',()=>{
+  const c=player(),three=leagues.filter(l=>l[1]===0&&l[2]===3).flatMap(l=>l[3]).filter(id=>id!==c.world.me&&!/ (II|U\d+)( |$)/.test(team(id)))
+  // The player has left the club he started in (release63.test.mjs checks how it is set).
+  c.home35={id:three[1],level:0,spent:0}
+  assert.equal(home35(c).name,team(three[1]))
   c.cash=1e6
   assert.equal(legacyAction35(c,'w35-work'),false)
   for(c.season=3;c.season<12;c.season++){

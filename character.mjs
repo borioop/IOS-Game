@@ -27,12 +27,19 @@ export function rememberChoice(c,e){
  // v55: going against the coach is rare, so each time says more about the player.
  m.decisions=changes.map((yes,i)=>Math.min(i===5?50:25,(m.decisions?.[i]||0)*.9+(yes?i===5?12:5:0)))
 }
+// v63: the mood of the team: the last five results of the club, up to 5 points
+// either way. A dressing room that wins plays better for everybody.
+export function mates63(c){
+ const club=c.world?.me,last=(c.history||[]).filter(h=>h.score&&!['national','qual'].includes(h.kind)&&h.club===c.club).slice(-5)
+ return club==null?0:last.reduce((n,{score:[a,b]})=>n+Math.sign(a-b),0)
+}
 export function chemistry(c,national){
  const id=national?c.world.nation:c.world.me
  const series=c.character20?.units?.[id]||[]
  const trust=national?c.world.nation54?.crew??50:c.ties[1]
- const score=cap(50+(trust-50)*.4+series.reduce((a,b)=>a+b,0))
- return {id,score,support:(score-50)/50}
+ const mood=national?0:mates63(c)
+ const score=cap(50+(trust-50)*.4+series.reduce((a,b)=>a+b,0)+mood)
+ return {id,score,support:(score-50)/50,mood}
 }
 export function rememberGame(c,r,national,captain){
  const m=c.character20??={}

@@ -4,13 +4,20 @@ import {account,standings,team} from './world.mjs'
 import {leagues} from './season26.mjs'
 import {base31} from './ratings31.mjs'
 import {cashLabel} from './shop.mjs'
-import {firms35,homePower35,homes35,plans35,profit35,top35,work35} from './money35.mjs'
+import {firms35,homePower35,plans35,profit35,top35,work35} from './money35.mjs'
 const round=n=>Math.round(n*100)/100
 const free=c=>c.world&&c.stage==='hub'&&!c.event&&c.seed==null
 function pay(c,price){
   c.cash=round(c.cash-price)
   const y=account(c)
   y.expenses=round(y.expenses+price)
+}
+// v63: the club of the first contract is the childhood club. A save from before
+// that keeps the club it chose; the rest find theirs in their own history.
+export function home63(c){
+  if(!c.world||c.home35)return false
+  c.home35={id:c.moves26?.[0]?.from??c.world.me,level:0,spent:0}
+  return true
 }
 // Where the childhood club stands today.
 export function home35(c){
@@ -29,14 +36,6 @@ function homeLock(c){
 export function legacyAction35(c,id){
   if(!free(c))return false
   const [,what,key,plan]=id.split('-')
-  if(what==='home'){
-    const club=homes35(c)[Number(key)]
-    if(c.home35||club==null)return false
-    c.home35={id:club,level:0,spent:0}
-    c.morale=Math.min(100,c.morale+5)
-    c.log.unshift('Klub z dzieciństwa · '+team(club))
-    return true
-  }
   if(what==='work'){
     if(!c.home35||homeLock(c))return false
     const [name,price]=work35(c.home35.level)
@@ -68,8 +67,7 @@ const stat=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>'
 export function homePanel35(c){
   if(!c.world)return ''
   const h=c.home35
-  if(!h)return '<article class="card26 home35">'+panorama('boisko-wiejskie','Klub z dzieciństwa','Komu kibicujesz od zawsze?','cast24')+'<div class="body26"><p>Wybierz mały klub, od którego wszystko się zaczęło. Gdy zarobisz, pomożesz mu wspinać się przez ligi, a na koniec kariery możesz w nim zagrać. Wyboru nie da się zmienić.</p>'+
-    homes35(c).map((id,i)=>button('w35-home-'+i,'<strong>'+team(id)+'</strong><small>'+(leagues.find(l=>l[3].includes(id))?.[0]||'')+'</small>','pick35')).join('')+'</div></article>'
+  if(!h)return ''
   const now=home35(c),lock=homeLock(c),[name,price]=work35(h.level),short=!lock&&c.cash<price
   const next=homePower35({home35:{...h,level:h.level+1}},h.id,0),power=c.world.power[h.id]
   return '<article class="card26 home35">'+panorama(h.level>=7?'klub-po-remoncie':'boisko-wiejskie',now.name,'Klub z dzieciństwa','cast24')+'<div class="body26"><div class="stats26">'+

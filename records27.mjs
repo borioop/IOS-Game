@@ -100,13 +100,29 @@ export function medals27(c,family){
  family('Decyzje po obietnicach',c.journal25?.filter(e=>e.choice&&e.choice!=='Koniec związku').length,[1,2,4,6,9])
  family('Sezony na podium',c.archive?.filter(y=>y.place>0&&y.place<=3).length,[1,3,5,10,15])
 }
+// v63: the whole career by competition, from the matches kept in the save.
+export function split63(c){
+ const names={league:'Liga',cup:'Puchary krajowe',world:'Europa'},rows=new Map()
+ for(const h of c.history||[]){
+  if(!h.score||h.minutes===0)continue
+  const name=['national','qual'].includes(h.kind)?'Kadra':names[h.kind]
+  if(!name)continue
+  const r=rows.get(name)||rows.set(name,{name,n:0,g:0,a:0}).get(name)
+  r.n++;r.g+=h.goals||0;r.a+=h.assists||0
+ }
+ return ['Liga','Puchary krajowe','Europa','Kadra'].map(n=>rows.get(n)).filter(Boolean)
+}
+function splitPanel63(c){
+ const rows=split63(c)
+ return rows.length<2?'':'<h4 class="line50">Według rozgrywek</h4><table class="split63"><tr><th></th><th>Mecze</th><th>Gole</th><th>Asysty</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td><b>'+r.g+'</b></td><td><b>'+r.a+'</b></td></tr>').join('')+'</table>'
+}
 export function legacy27(c){
  const {years,stats,clubs,best,sum}=records27(c)
  if(!years.length)return ''
  const max=Math.max(1,...years.map(y=>y.g+y.p))
  const card=(k,label)=>'<div><small>'+label+'</small><b>'+(best(k)?.[k]||0)+'</b><small>'+(best(k)?'Sezon '+best(k).season:'—')+'</small></div>'
  return '<article class="card26 legacy27">'+panorama('rekordy','Rekordy kariery','Kluby · '+clubs+'　 /　 Wygrane · '+(stats['Wygrane mecze']||0),'cast24')+
- '<div class="body26">'+farPanel50(c)+'<h4 class="line50">Najlepsze sezony</h4><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　● Asysty</span><span>'+years.at(-1).season+'</span></div>'+
+ '<div class="body26">'+farPanel50(c)+'<h4 class="line50">Cała kariera</h4><div class="stats26 sum63">'+[['Mecze',c.played],['Gole',c.goals],['Asysty',c.assists]].map(([t,n])=>'<div><small>'+t+'</small><b>'+(n||0)+'</b></div>').join('')+'</div>'+splitPanel63(c)+'<h4 class="line50">Najlepsze sezony</h4><div class="stats26">'+card('g','Gole')+card('p','Asysty')+card('w','Wygrane')+'</div><div class="chart27">'+years.map(y=>'<div title="Sezon '+y.season+'"><i style="height:'+y.p/max*100+'%"></i><b style="height:'+y.g/max*100+'%"></b></div>').join('')+'</div><div class="sum26"><span>Sezon '+years[0].season+'</span><span><em>● Gole</em>　<i>● Asysty</i></span><span>'+years.at(-1).season+'</span></div>'+
  '<details><summary>Bilans kariery</summary>'+years.slice().reverse().map(y=>'<div class="sum26"><span>Sezon '+y.season+' · '+y.n+' wyst.</span><b>'+y.g+' G　'+y.p+' A</b></div>').join('')+'<p>Pensje i premie · '+cashLabel(sum('wages')/100)+'<br>Za podpis · '+cashLabel(sum('fees')/100)+'</p></details></div></article>'
 }
 

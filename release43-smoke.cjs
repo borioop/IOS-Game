@@ -64,7 +64,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.ok(await p.isDisabled('[data-id=title43x14]'))
   await p.evaluate(()=>scrollTo(0,0));await shot('title');await p.locator('.titles43').scrollIntoViewIfNeeded();await shot('titles')
   const all=await p.locator('.trophyCase .row b').innerText()
-  assert.match(all,/ \/ 1163$/)
+  assert.match(all,/ \/ 1174$/)
   await p.locator('.trophyCase').scrollIntoViewIfNeeded()
   await p.locator('.tabs43 button').last().tap()
   assert.match(await p.locator('.trophyCase .row b').innerText(),/^0 \/ 38$/)

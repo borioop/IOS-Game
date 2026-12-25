@@ -1,9 +1,7 @@
 // v35: wages, the bills of a rich player, his companies and the club he grew up
 // supporting. Results follow from decisions, nothing here is a lottery.
 import {upkeep35} from './shop.mjs'
-import {countries,leagues,teams} from './season26.mjs'
 import {base31} from './ratings31.mjs'
-import {hash31} from './transfers31.mjs'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 // What a club pays for one match. Strong clubs pay many times more, but the full
 // rate is for an established star, not for a seventeen-year-old after one good year.
@@ -33,13 +31,6 @@ export const works35=[
   ['Sztab i skauci',5000],['Baza treningowa',12000],['Nowoczesny stadion',30000],['Fundusz transferowy',50000]
 ]
 export function work35(level){return works35[Math.min(level,works35.length-1)]}
-// Three small clubs from the player's country, always the same three.
-export function homes35(c){
-  const at=countries.indexOf(teams[c.world?.nation]?.[0])
-  const land=at>=0?at:c.origin||0
-  const pool=leagues.filter(l=>l[1]===land&&l[2]===3).flatMap(l=>l[3]).filter(id=>!/ (U\d+|II|III|B)( |$)/.test(teams[id][0]))
-  return pool.map(id=>[id,hash31(id,c.number||0,String(c.name||'').length)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0])
-}
 // Money lifts the club slowly. It still has to win its matches to go up.
 export function homePower35(c,id,power){
   const h=c.home35
