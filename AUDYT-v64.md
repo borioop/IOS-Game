@@ -23,3 +23,8 @@ Pod każdym paskiem jest teraz poziom i droga do następnego, na przykład „Po
 
 ## Reklamy
 Prawdziwe kody AdMob są w wersji do sklepu. Testerzy dostają próbne reklamy Google, bo klikanie własnych prawdziwych reklam grozi blokadą konta.
+
+## Sprawdzenie
+`release64.test.mjs` pilnuje reguł, a `release64-smoke.cjs` przechodzi wszystkie sześć zmian na 320, 390 i 820 px, po polsku i po angielsku.
+
+Wynik: 531 z 531 testów reguł i 63 z 63 testów w przeglądarce. Dwa skrypty przekroczyły czas przy pełnym obciążeniu i przeszły uruchomione ponownie.
