@@ -46,9 +46,26 @@ test('Game Center: a run cut short is finished by the next one',async()=>{
 })
 test('Game Center: 44 different pictures, 1024 by 1024, and texts that fit',()=>{
   const dir=new URL('../appstore/gamecenter/',import.meta.url),files=readdirSync(dir).filter(f=>f.endsWith('.jpg'))
-  assert.deepEqual(files.map(f=>'ot.'+f.slice(0,-4)).sort(),awards57.map(a=>a.id).sort())
+  assert.deepEqual(files.map(f=>'ot.'+f.slice(0,-4).replaceAll('-','_')).sort(),awards57.map(a=>a.id).sort())
   assert.equal(new Set(files.map(f=>createHash('md5').update(readFileSync(new URL(f,dir))).digest('hex'))).size,44)
   for(const f of files){const b=readFileSync(new URL(f,dir));let i=2;while(b[i+1]<0xc0||b[i+1]>0xc2)i+=2+b.readUInt16BE(i+2);assert.deepEqual([b.readUInt16BE(i+5),b.readUInt16BE(i+7),b[i+9]],[1024,1024,3],f)}
   for(const a of awards57)for(const k of ['pl','en']){assert.ok(a[k][0].length<=30,a[k][0]);assert.ok(a[k][1].length<=100,a[k][1])}
   for(const t of tables57)assert.ok(t.pl.length<=30&&t.en.length<=30)
+})
+test('TestFlight: one internal group with the owner, asked for once',async()=>{
+  const {invite,asks}=await import('./testers.mjs'),db={groups:[],testers:[],texts:[]},ask=async(path,method='GET',body)=>{
+    const [p]=path.split('?'),d=body?.data
+    if(method==='GET')return{data:p.endsWith('/betaGroups')?db.groups:p==='v1/users'?[{attributes:{roles:['DEVELOPER'],username:'b@x'}},{attributes:{roles:['ACCOUNT_HOLDER','ADMIN'],username:'A@x',firstName:'A',lastName:'B'}}]:p.endsWith('/betaTesters')?db.testers:p==='v1/builds'?[{id:'B',attributes:{version:'60.1.1',processingState:'VALID'}}]:db.texts}
+    if(method==='POST'&&p==='v1/betaGroups'){db.groups.push({id:'G',attributes:d.attributes});return{data:db.groups[0]}}
+    if(method==='POST'&&p==='v1/betaTesters'){db.testers.push({id:'T',attributes:{email:d.attributes.email.toLowerCase()}});return{}}
+    if(method==='POST'){db.texts.push({id:String(db.texts.length),attributes:d.attributes});return{}}
+    throw Error(method+p)
+  }
+  assert.deepEqual(await invite(ask,'A'),{group:'nowa',tester:'nowy',texts:2,build:'60.1.1 VALID'})
+  assert.deepEqual(await invite(ask,'A'),{group:'była',tester:'był',texts:0,build:'60.1.1 VALID'})
+  assert.ok(db.groups[0].attributes.isInternalGroup&&asks.every(a=>a[1].length<4000))
+})
+test('every name for Apple has only letters, digits, underscores and full stops',()=>{
+  for(const x of [...awards57,...tables57])assert.match(x.id,/^[A-Za-z0-9_.]{1,100}$/)
+  assert.equal(new Set(awards57.map(a=>a.id)).size,awards57.length)
 })

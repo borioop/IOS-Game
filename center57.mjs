@@ -49,7 +49,7 @@ export const awards57=[
  ['komplet','Wszechstronność-90',30,'klub','Zawodnik kompletny','Podnieś wszystkie umiejętności do 90.','The complete player','Raise every skill to 90.'],
  ['gwiazda','Poziom gwiazdy-10',25,'nagroda','Dziesięć gwiazdek','Osiągnij najwyższy poziom gwiazdy.','Ten stars','Reach the highest star level.'],
  ['pozegnanie','Ukończone kariery-1',20,'klub','Ostatni gwizdek','Zakończ pierwszą karierę.','Final whistle','Finish your first career.']
-].map(([id,medal,points,photo,pl,plText,en,enText])=>({id:'ot.'+id,medal,points,photo,pl:[pl,plText],en:[en,enText]}))
+].map(([id,medal,points,photo,pl,plText,en,enText])=>({id:'ot.'+id.replaceAll('-','_'),medal,points,photo,pl:[pl,plText],en:[en,enText]}))
 // The four numbers people compare after a match. Higher is better in every one.
 export const tables57=[
  {id:'ot.t.gole',pl:'Gole w karierze',en:'Career goals',max:5000,of:c=>c.goals||0},

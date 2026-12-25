@@ -6,11 +6,11 @@ import {readFileSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client} from './send.mjs'
-import {bundle} from './testflight.mjs'
+import {bundle,pem} from './testflight.mjs'
 import {awards57,tables57} from '../center57.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
-export const locales=[['pl','pl'],['en-US','en']]
-const picture=id=>readFileSync(join(root,'appstore/gamecenter',id.replace('ot.','')+'.jpg'))
+export const locales=[['pl','pl'],['en-GB','en']]
+const picture=id=>readFileSync(join(root,'appstore/gamecenter',id.replace('ot.','').replaceAll('_','-')+'.jpg'))
 async function all(ask,path){
   const list=[];let next=path
   while(next){const r=await ask(next);list.push(...r.data);next=r.links?.next?.replace(/^https:\/\/[^/]+\//,'')}
@@ -19,7 +19,7 @@ async function all(ask,path){
 const missing=e=>e.status===404
 export async function detail(ask,app){
   const now=await ask('v1/apps/'+app+'/gameCenterDetail').catch(e=>{if(missing(e))return{};throw e})
-  return now.data?.id||(await ask('v1/gameCenterDetails','POST',{data:{type:'gameCenterDetails',attributes:{challengeEnabled:false},relationships:{app:link('apps',app)}}})).data.id
+  return now.data?.id||(await ask('v1/gameCenterDetails','POST',{data:{type:'gameCenterDetails',relationships:{app:link('apps',app)}}})).data.id
 }
 // A new entry always comes with its first version: Apple's names hang on the version.
 const entry=(kind,attributes,home)=>({data:{type:kind+'s',attributes,relationships:{gameCenterDetail:link('gameCenterDetails',home),versions:{data:[{type:kind+'Versions',id:'${new}'}]}}},included:[{type:kind+'Versions',id:'${new}'}]})
@@ -65,8 +65,8 @@ export async function register(ask,app,send=fetch,say=()=>{}){
   return out
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
-  const s=JSON.parse(readFileSync(join(process.argv[2],'key.json'),'utf8')),ask=client({...s,key:readFileSync(s.file,'utf8')})
-  const app=(await ask('v1/apps?filter[bundleId]='+bundle)).data[0]
+  const k=JSON.parse(readFileSync(join(process.argv[2],'key.json'),'utf8')),ask=client({ASC_KEY_ID:k.id,ASC_ISSUER_ID:k.issuer,ASC_KEY:pem(readFileSync(k.file,'utf8'))})
+  const app=(await ask('v1/apps?limit=200&filter[bundleId]='+bundle)).data.find(x=>x.attributes.bundleId===bundle)
   if(!app)throw Error('Nie ma jeszcze aplikacji w App Store Connect')
   console.log(await register(ask,app.id,fetch,x=>console.log(x)))
 }

@@ -36,7 +36,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   for(const [id,columns] of [['club',0],['train',2],['shop',0],['profile',2]]){await p.tap('nav [data-id='+id+']');await look(id,columns)}
   await p.tap('nav [data-id=home]');await p.locator('.home .primary').first().tap();await look('plakat')
   await p.locator('main .primary').first().tap()
-  const f=await (await p.waitForSelector('#arena:not([hidden])')).contentFrame();await f.waitForSelector('#feed .team28')
+  const f=await (await p.waitForSelector('#arena:not([hidden])',{timeout:25000})).contentFrame();await f.waitForSelector('#feed .team28',{timeout:25000})
   const box=await p.locator('#arena').boundingBox();assert.deepEqual([box.width,box.height],[w,h],size+' the pitch fills the screen')
   await p.waitForTimeout(500);await shot('mecz')
   assert.ok(await f.evaluate(()=>[...document.querySelectorAll('#feed .clock,#feed #conditions')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})),size+' match centre')

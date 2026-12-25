@@ -20,6 +20,7 @@ Tę paczkę można podpisać i wysłać bez Maca i bez sekretów w GitHubie. Klu
 node ios/send.mjs <folder>        # podpis i wysyłka do TestFlight
 node ios/send.mjs <folder> sign   # sam podpis, bez wysyłki
 node ios/center.mjs <folder>      # osiągnięcia i rankingi Game Center
+node ios/testers.mjs <folder>     # grupa testowa w TestFlight z właścicielem konta
 ```
 
 W folderze muszą być `Szatnia.zip` i `key.json` z polami `id`, `issuer` i `file` (ścieżka do pliku `.p8`), a w systemie program `rcodesign`. Folder trzymaj poza repozytorium. `ios/center.mjs` można uruchamiać wiele razy: dopisuje tylko to, czego brakuje. Obrazki robi `python3 appstore/gamecenter/make.py`.
