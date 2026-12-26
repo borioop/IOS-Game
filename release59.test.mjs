@@ -7,7 +7,7 @@ const png=n=>{const b=bytes(n);return{width:b.readUInt32BE(16),height:b.readUInt
 
 test('v59: the app is made for iPhone and iPad and turns with the iPad',()=>{
   const project=file('ios/Szatnia.xcodeproj/project.pbxproj'),plist=file('ios/Info.plist')
-  assert.equal(project.match(/TARGETED_DEVICE_FAMILY = "1,2";/g).length,2)
+  assert.equal(project.match(/TARGETED_DEVICE_FAMILY = "1,2";/g).length,4)
   // Full screen only would shut the game out of windows and foldable screens.
   assert.doesNotMatch(plist,/UIRequiresFullScreen/)
   const pad=plist.split('UISupportedInterfaceOrientations~ipad')[1].split('</array>')[0]

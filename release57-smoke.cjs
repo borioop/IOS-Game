@@ -43,6 +43,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // Leaving the game writes the reminders, coming back removes them.
   const hide=on=>p.evaluate(on=>{Object.defineProperty(document,'hidden',{value:on,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},on)
   await hide(true);const list=await p.evaluate(()=>asked.findLast(o=>o.do==='nudge.plan').list);assert.ok(list.length&&list.length<4);if(lang==='en')assert.ok(!/[ąęłśżź]/.test(list.map(n=>n.title).join()),JSON.stringify(list))
+  // v68: leaving also writes the card of the widget, in the language of the game.
+  const card=await p.evaluate(()=>JSON.parse(asked.findLast(o=>o.do==='widget.show').card));assert.equal(card.tasks.length,7);assert.equal(card.match.teams.filter(t=>t.mine).length,1);if(lang==='en')assert.ok(!/[ąęłśżź]/.test(JSON.stringify([card.words,card.tasks,card.place,card.match.title])),JSON.stringify(card))
   await p.evaluate(()=>{asked.length=0});await hide(false);assert.ok(await p.evaluate(()=>asked.some(o=>o.do==='nudge.clear')))
   await p.tap('[data-id=nudge57]');assert.equal(await p.locator('[data-id=nudge57].on').count(),0);await p.evaluate(()=>{asked.length=0});await hide(true);assert.ok(!await p.evaluate(()=>asked.some(o=>o.do==='nudge.plan')))
   await p.tap('[data-id=cloud57]');assert.match(await p.locator('.line57').first().innerText(),lang==='pl'?/tylko na tym urządzeniu/:/only on this device/)

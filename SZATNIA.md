@@ -231,5 +231,8 @@ Wolny wieczór ma jedno pytanie i trzy pola (`doors66` i `eve66` w `hub.mjs`): b
 ## v67
 Lot piłki jest z wersji sprzed v66 i wspólny dla strzału i podania; podcinkę daje dopiero spód piłki (`CHIP67`, `UNDER67`, `WIDE67` w `physics.mjs`, `deep67` w `contact.mjs`). Wskaźniki szatni: `gauge67.mjs`. Gra startuje po angielsku (`lang` w `hub.mjs`), kraj podpowiada `land67`. Próby w przeglądarce z polskim ustawieniem wybierają polski przez `polish67.cjs`. Reklama między meczami: `due67` i `count67` w `ads46.mjs`, `prepare` i `rest` w `ios/Rewards.swift`, kod jednostki `ADMOB_BREAK`. Opis: `AUDYT-v67.md`.
 
+## v68
+Podcinka zaczyna się na linii `UNDER67` (0,82 promienia) w `physics.mjs`. Nowe rzeczy sklepu są w `goods68.mjs`, a `open68`, `part68` i `news68` w `shop.mjs` mówią, co już jest dostępne. Konfetti rysuje `paper68.mjs`. Widżet: kartę składa `widget68.mjs`, gra wysyła ją przy wyjściu (`card68` w `hub.mjs`, polecenie `widget.show`), a rysuje ją `ios/CareerCard.swift` w rozszerzeniu `SzatniaWidget` (`ios/Widget`). Rozszerzenie ma własny identyfikator, profil i podpis w `ios/send.mjs`. Opis: `AUDYT-v68.md`.
+
 ## Strona one-touch-game.pl
 Strona stoi w `docs/` i serwuje ją GitHub Pages z tej gałęzi. Buduje ją `node appstore/strona/build.mjs` (tekst w dwóch językach, prywatność z `legal51.mjs`, pomoc), wygląd jest w `style.css`, ruch w `site.js`. Po premierze zmień `live` na `true`: przyciski prowadzą wtedy do App Store. Zdjęcia: `obrazy.py`, nagrania meczu: `film.cjs`, obrazek do udostępniania: `og.cjs`. Przegląd: `node appstore/strona/sprawdz.cjs [folder]` i `site65.test.mjs`.
