@@ -60,7 +60,8 @@ const ctx=new w.AudioContext(),mp3=await (await w.fetch('./sounds/match32-chantO
 out.mp3seconds=+(await ctx.decodeAudioData(mp3)).duration.toFixed(1);out.audio=ctx.state+' '+ctx.sampleRate+' '+Math.round((ctx.outputLatency||ctx.baseLatency)*1000)+' ms'
 let sounds=0;const starts=w.AudioBufferSourceNode.prototype.start;w.AudioBufferSourceNode.prototype.start=function(...a){sounds++;return starts.apply(this,a)}
 const seen=id=>{const b=w.document.querySelector(id);return b&&!b.hidden&&b.getClientRects().length?b:null}
-;(await until('go',()=>seen('#go'))).click();await wait(500)
+// The commentary before the first situation can take a minute on a slow emulator.
+;(await until('go',()=>seen('#go'),1200)).click();await wait(500)
 const gaps=await new Promise(done=>{const list=[];let last;const tick=now=>{if(last)list.push(now-last);last=now;list.length<200?w.requestAnimationFrame(tick):done(list)};w.requestAnimationFrame(tick)})
 gaps.sort((a,b)=>a-b);out.frameMedian=+gaps[100].toFixed(1);out.frameP95=+gaps[190].toFixed(1)
 const cv=w.document.querySelector('canvas'),body=w.document.body;cv.setPointerCapture=()=>{};out.canvas=[cv.width,cv.height]

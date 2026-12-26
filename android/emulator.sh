@@ -75,8 +75,9 @@ adb logcat -d -s OneTouch:V | grep -qE 'runsBefore[^,]*[1-9]' || fail "zapis nie
 adb shell run-as $app rm files/check.js
 adb shell input keyevent BACK; sleep 1; shot back
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch || fail "Wstecz zamknął mecz od razu"
-# The picture took longer than the warning counts, so both presses come again, together.
-sleep 3; adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 4
+# The picture took longer than the warning counts, so both presses come again, together:
+# in one call, because on a busy emulator each call alone can outlast the warning.
+sleep 3; adb shell 'input keyevent BACK; sleep 1; input keyevent BACK'; sleep 6
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch && fail "drugie Wstecz nie wyszło z gry"
 adb shell pidof $app > /dev/null || fail "gra zamknęła się po wyjściu"
 
