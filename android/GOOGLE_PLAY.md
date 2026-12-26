@@ -46,7 +46,7 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 1. Play Console → **Testuj i publikuj → Test wewnętrzny → Utwórz nową wersję**.
 2. Przy pytaniu o podpisywanie zostaw domyślne podpisywanie przez Google.
 3. Przeciągnij plik `one-touch.aab`, który dostałeś ode mnie. **Dalej → Zapisz i opublikuj**.
-4. W zakładce **Testerzy** dodaj swój adres Google i kogoś z Androidem.
+4. W zakładce **Testerzy** dodaj swój adres Google i kogoś z Androidem. Te same adresy wpisz od razu w **Testowanie licencji** (krok 8, punkt 3), żeby zakupy były próbne.
 
 Resztę robię JA:
 
@@ -126,9 +126,14 @@ Testerzy zawsze widzą reklamy próbne. Prawdziwe włącza dopiero `-Padverts=re
 
 1. **Testuj i publikuj → Test zamknięty**, ścieżka Alpha, kraje: wszystkie.
 2. **Testerzy → Utwórz listę e-mailową**: co najmniej 12 osób z telefonem z Androidem, lepiej 15–20, bo ktoś zawsze wypadnie. Potrzebny jest adres ich konta Google.
-3. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy.
-4. Niech grają naprawdę i piszą uwagi. Google pyta potem, co zgłosili i co poprawiliśmy.
-5. Po 14 dniach na pulpicie pojawi się **Poproś o dostęp do wersji produkcyjnej**. Odpowiedzi przygotuję z ich uwag.
+3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup). Zrób to samo ze swoim adresem przed testem wewnętrznym.
+4. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy.
+   Gotowa wiadomość do wklejenia:
+
+   > Cześć! Robię grę piłkarską One Touch i szukam osób z telefonem z Androidem, które pograją w nią przed premierą. Podaj mi adres Google, którego używasz w Google Play. Potem dostaniesz link: klikasz „Zostań testerem”, pobierasz grę i zostawiasz ją na telefonie przez dwa tygodnie. Reklamy i zakupy są próbne, nic nie kosztują. Każda uwaga pomaga!
+
+5. Niech grają naprawdę i piszą uwagi. Google pyta potem, co zgłosili i co poprawiliśmy.
+6. Po 14 dniach na pulpicie pojawi się **Poproś o dostęp do wersji produkcyjnej**. Odpowiedzi przygotuję z ich uwag.
 
 ## 9. Premiera razem z App Store
 

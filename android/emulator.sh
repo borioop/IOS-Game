@@ -5,7 +5,11 @@ set -u
 out=$1 kind=$2 app=pl.borioop.onetouch.test main=pl.borioop.onetouch.test/pl.borioop.onetouch.MainActivity
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out"
-fail() { echo "BŁĄD: $*"; adb logcat -d | grep -iE "onetouch|FATAL|chromium|AndroidRuntime" | tail -80 | cut -c1-300; shot fail; exit 1; }
+# An emulator that has died would keep adb waiting for ever.
+adb() { timeout 100 "$ANDROID_HOME/platform-tools/adb" "$@"; }
+gone() { [ "$(timeout 10 "$ANDROID_HOME/platform-tools/adb" get-state 2> /dev/null)" = device ] && return 1
+  echo "BŁĄD: emulator zniknął"; pgrep -a qemu | cut -c1-120; tail -40 emulator.txt | cut -c1-300; sudo dmesg | tail -15; free -m; exit 1; }
+fail() { gone; echo "BŁĄD: $*"; adb logcat -d | grep -iE "onetouch|FATAL|chromium|AndroidRuntime" | tail -80 | cut -c1-300; shot fail; exit 1; }
 # A picture for the artifact and a small one in the log, which is easier to reach.
 shot() {
   adb exec-out screencap -p > "$out/$kind-$1.png"
@@ -20,7 +24,7 @@ start() { adb shell am start -W -n $main | grep -E "TotalTime|Error|LaunchState"
 stop() { adb shell am force-stop $app; }
 # Puts a file into the folder of the game.
 give() { adb push "$1" /data/local/tmp/$2 > /dev/null; adb shell "chmod 644 /data/local/tmp/$2; run-as $app sh -c 'mkdir -p files; cp /data/local/tmp/$2 files/$2'"; }
-heard() { for i in $(seq "$2"); do adb logcat -d -s OneTouch:V | grep -m1 "$1" && return 0; sleep 1; done; return 1; }
+heard() { for i in $(seq "$2"); do adb logcat -d -s OneTouch:V | grep -m1 "$1" && return 0; [ $((i % 5)) = 0 ] && gone; sleep 1; done; return 1; }
 
 adb install -r -g "$here/app/build/outputs/apk/debug/app-debug.apk" || exit 1
 adb shell settings put global window_animation_scale 1; adb shell settings put secure immersive_mode_confirmations confirmed

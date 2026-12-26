@@ -42,12 +42,15 @@ const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['duzy',412,915,42,24
   if(!/Google Play/.test(words))errors.push(tag+' brak Google Play w ustawieniach')
   // The button of Android goes back, and leaves the game only from the first page.
   assert.equal(await p.evaluate(()=>otBack71()),'done',tag+' wstecz');await p.waitForTimeout(80);assert.equal(await p.evaluate(()=>otBack71()),'leave',tag+' wyjście')
+  // The smallest phone is also a slow one: its match starts with fewer dots.
+  const slow=tag.includes('maly');if(slow)await p.evaluate(()=>{window.otPace71={step:2}})
   await p.locator('nav [data-id=home]').tap();await p.locator('[data-id=play]').first().tap();await p.waitForTimeout(80);await p.locator('[data-id=kickoff]').first().tap()
   const f=await (await p.waitForSelector('iframe')).contentFrame();await f.waitForSelector('#feed .team28')
   assert.ok((await p.evaluate(()=>asked71)).includes('match true'))
   for(let i=0;i<60&&await f.evaluate(()=>document.body.classList.contains('feeding'));i++){const go=f.locator('#go');if(await go.isVisible().catch(()=>false))await go.tap({timeout:900}).catch(()=>{});await p.waitForTimeout(150)}
   await p.waitForTimeout(500);const m=await f.evaluate(top=>{const c=document.querySelector('canvas').getBoundingClientRect(),s=[...document.querySelectorAll('.score,#score,#board')].find(e=>e.getClientRects().length)?.getBoundingClientRect();return {w:c.width,h:c.height,iw:innerWidth,ih:innerHeight,top:s?.top}},top)
   assert.ok(Math.abs(m.w-m.iw)<2&&Math.abs(m.h-m.ih)<2,tag+' boisko '+JSON.stringify(m));if(m.top<top-3)errors.push(tag+' wynik pod wycięciem '+m.top)
+  if(slow)assert.ok(await f.evaluate(()=>Math.abs(document.querySelector('canvas').width-Math.floor(innerWidth*Math.min(1.3,devicePixelRatio)))<2),tag+' ostrość')
   await shot('match')
   const mid=w/2;await p.evaluate(()=>0);await f.evaluate(async({mid,h})=>{const cv=document.querySelector('canvas');cv.setPointerCapture=()=>{};const go=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:1,isPrimary:true,button:0,clientX:x,clientY:y,bubbles:true}));go('pointerdown',mid,h*.55);for(let i=1;i<7;i++){go('pointermove',mid,h*(.55+.03*i));await new Promise(r=>setTimeout(r,16))}go('pointerup',mid,h*.73)},{mid,h})
   await p.waitForTimeout(500);await shot('ball')
