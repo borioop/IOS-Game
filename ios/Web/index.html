@@ -1169,6 +1169,7 @@ main .steps .step{width:44px;height:44px}
 .a-glos-szatni{--art:url(assets/a36-glos-szatni.webp)}
 .a-glosowanie{--art:url(assets/a36-glosowanie.webp)}
 .a-gokarty{--art:url(assets/a36-gokarty.webp)}
+.a-gol-facebook{--art:url(assets/a36-gol-facebook.webp)}
 .a-gol-instagram{--art:url(assets/a36-gol-instagram.webp)}
 .a-gol-meczu{--art:url(assets/a36-gol-meczu.webp)}
 .a-gol-tiktok{--art:url(assets/a36-gol-tiktok.webp)}
@@ -10902,7 +10903,9 @@ Nowe|New
 po wygranej|after a win
 po porażce|after a defeat
 Obserwuj nas na Instagramie|Follow us on Instagram
+Obserwuj nas na Facebooku|Follow us on Facebook
 Obserwuj nas na TikToku|Follow us on TikTok
+Gole, rozmowy z graczami i nowości.|Goals, talks with players and news.
 Obserwuj nas na X|Follow us on X
 Codziennie nowe gole i podania z boiska.|New goals and passes from the pitch every day.
 Krótkie filmy z najładniejszych akcji.|Short films of the finest moves.
@@ -10917,6 +10920,7 @@ Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do k
 Otwórz ponownie|Open again
 Otwórz Instagram|Open Instagram
 Otwórz TikTok|Open TikTok
+Otwórz Facebook|Open Facebook
 Otwórz X|Open X
 Zobacz|Show me
 Otwórz|Open
@@ -19631,15 +19635,16 @@ modules.fans70=(()=>{
 // months, and never on the first days.
 //
 // The tasks of the community send the player to our profiles. They give no money and
-// no items: Instagram, TikTok and X forbid paying for likes and followers, and a
+// no items: Instagram, Facebook, TikTok and X forbid paying for likes and followers, and a
 // profile that does it can be taken down.
 const {names71,droid71} = modules.phone71;
 const day=864e5
 // The names of our profiles, the only place to change them. The game and the website
 // (appstore/strona/build.mjs) read them from here. No name: no task and no link.
-const names70={instagram:'',tiktok:'',x:''}
+const names70={instagram:'',facebook:'',tiktok:'',x:''}
 const nets70={
   instagram:{name:'Instagram',pic:'gol-instagram',url:n=>'https://www.instagram.com/'+n+'/',follow:'Obserwuj nas na Instagramie',why:'Codziennie nowe gole i podania z boiska.'},
+  facebook:{name:'Facebook',pic:'gol-facebook',url:n=>'https://www.facebook.com/'+n,follow:'Obserwuj nas na Facebooku',why:'Gole, rozmowy z graczami i nowości.'},
   tiktok:{name:'TikTok',pic:'gol-tiktok',url:n=>'https://www.tiktok.com/@'+n,follow:'Obserwuj nas na TikToku',why:'Krótkie filmy z najładniejszych akcji.'},
   x:{name:'X',pic:'gol-x',url:n=>'https://x.com/'+n,follow:'Obserwuj nas na X',why:'Nowości o grze i pytania do graczy.'}
 }

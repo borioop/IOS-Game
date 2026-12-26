@@ -155,7 +155,7 @@ class Bridge(
     }
 
     companion object {
-        val places = setOf("www.instagram.com", "www.tiktok.com", "x.com", "play.google.com")
+        val places = setOf("www.instagram.com", "www.facebook.com", "www.tiktok.com", "x.com", "play.google.com")
 
         private fun list(text: String) = JSONArray(text).let { all -> List(all.length()) { all.getString(it) } }
 

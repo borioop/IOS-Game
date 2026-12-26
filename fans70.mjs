@@ -6,15 +6,16 @@
 // months, and never on the first days.
 //
 // The tasks of the community send the player to our profiles. They give no money and
-// no items: Instagram, TikTok and X forbid paying for likes and followers, and a
+// no items: Instagram, Facebook, TikTok and X forbid paying for likes and followers, and a
 // profile that does it can be taken down.
 import {names71,droid71} from './phone71.mjs'
 const day=864e5
 // The names of our profiles, the only place to change them. The game and the website
 // (appstore/strona/build.mjs) read them from here. No name: no task and no link.
-export const names70={instagram:'',tiktok:'',x:''}
+export const names70={instagram:'',facebook:'',tiktok:'',x:''}
 export const nets70={
   instagram:{name:'Instagram',pic:'gol-instagram',url:n=>'https://www.instagram.com/'+n+'/',follow:'Obserwuj nas na Instagramie',why:'Codziennie nowe gole i podania z boiska.'},
+  facebook:{name:'Facebook',pic:'gol-facebook',url:n=>'https://www.facebook.com/'+n,follow:'Obserwuj nas na Facebooku',why:'Gole, rozmowy z graczami i nowości.'},
   tiktok:{name:'TikTok',pic:'gol-tiktok',url:n=>'https://www.tiktok.com/@'+n,follow:'Obserwuj nas na TikToku',why:'Krótkie filmy z najładniejszych akcji.'},
   x:{name:'X',pic:'gol-x',url:n=>'https://x.com/'+n,follow:'Obserwuj nas na X',why:'Nowości o grze i pytania do graczy.'}
 }

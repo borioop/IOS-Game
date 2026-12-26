@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Nowe w tej wersji: podcinka wygląda jak dawniej, z przerywaną linią i napisami, ale zajmuje tylko dół piłki. Od wersji 68 są też: 49 nowych rzeczy w sklepie, herby na ekranie „Lato w futbolu” i widżet One-Touch na ekran telefonu. Sprawdź przede wszystkim strzały i podania z podcinką, konfetti po sezonie i to, czy widżet zmienia się po wyjściu z gry.'],
- ['en-GB','New in this version: the chip looks as it used to, with a dashed line and signs, but takes only the bottom of the ball. Since version 68 there are also 49 new things in the shop, club crests on the summer screen and a One-Touch widget for your Home Screen. Above all, try shots and passes with the chip, look at the confetti after a season and check that the widget changes when you leave the game.']]
+ ['pl','Ostatnia wersja przed premierą. Nowe: przyciski wypłaty po meczu nie nachodzą na dolny pasek na iPadzie, w Ustawieniach jest „Oceń grę” i adres contact@one-touch-game.pl, a bardzo małe ekrany mają dopasowaną szatnię. Sprawdź przede wszystkim: próbny zakup w sklepie (w TestFlight nic nie kosztuje), reklamę za podwójną wypłatę, dźwięk przy golu i to, czy kariera jest na miejscu po zamknięciu gry.'],
+ ['en-GB','The last version before the release. New: the pay buttons after a match no longer touch the bottom bar on an iPad, the settings have “Rate the game” and the address contact@one-touch-game.pl, and very small screens have a fitted dressing room. Above all, please try a purchase in the shop (free in TestFlight), the advert that doubles your pay, the sound of a goal, and check that your career is still there after closing the game.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

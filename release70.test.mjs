@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {names70,nets70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,page70,panel70,review70} from './fans70.mjs'
-const day=864e5,now=Date.UTC(2027,2,10,18),names={instagram:'a',tiktok:'b',x:'c'}
+const day=864e5,now=Date.UTC(2027,2,10,18),names={instagram:'a',facebook:'d',tiktok:'b',x:'c'}
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 
 test('the rating is asked after a really good evening only',()=>{
@@ -21,7 +21,7 @@ test('never on the first days and at most three times in a year',()=>{
   assert.equal(asked,3)
 })
 test('no name of a profile: no task, no strip, only the rating in the settings',()=>{
-  const none={instagram:'',tiktok:'',x:''},btn=(id,label)=>'<b '+id+'>'+label+'</b>'
+  const none={instagram:'',facebook:'',tiktok:'',x:''},btn=(id,label)=>'<b '+id+'>'+label+'</b>'
   assert.deepEqual(tasks70(none,null,now),[]);assert.equal(strip70({played:99},none,null,now),false)
   assert.ok(!panel70(none,null,now,{btn}).includes('fans70'));assert.ok(panel70(none,null,now,{btn}).includes('rate70'))
   assert.equal(tasks70({...none,tiktok:'b'},null,now).length,2)
@@ -29,11 +29,11 @@ test('no name of a profile: no task, no strip, only the rating in the settings',
 })
 test('profiles once, the goal of the week every week and on another profile',()=>{
   let kept
-  assert.equal(tasks70(names,kept,now).length,4)
-  for(const id of ['instagram','tiktok','x','week'])kept=done70(kept,id,now)
+  assert.equal(tasks70(names,kept,now).length,5)
+  for(const id of ['instagram','facebook','tiktok','x','week'])kept=done70(kept,id,now)
   assert.ok(tasks70(names,kept,now).every(t=>t.done))
   const next=tasks70(names,kept,now+7*day);assert.deepEqual(next.filter(t=>!t.done).map(t=>t.id),['week'])
-  assert.equal(new Set([0,7,14].map(d=>tasks70(names,null,now+d*day).at(-1).net)).size,3)
+  assert.equal(new Set([0,7,14,21].map(d=>tasks70(names,null,now+d*day).at(-1).net)).size,4)
 })
 test('the strip does not nag',()=>{
   const c={played:15}

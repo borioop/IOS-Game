@@ -243,7 +243,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             return true
         case "link.open":
             guard let url = URL(string: text("url")), url.scheme == "https",
-                  ["www.instagram.com", "www.tiktok.com", "x.com", "apps.apple.com"].contains(url.host() ?? "")
+                  ["www.instagram.com", "www.facebook.com", "www.tiktok.com", "x.com", "apps.apple.com"].contains(url.host() ?? "")
             else { return false }
             return await UIApplication.shared.open(url)
         case "widget.show":

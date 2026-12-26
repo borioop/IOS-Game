@@ -5947,7 +5947,9 @@ Nowe|New
 po wygranej|after a win
 po porażce|after a defeat
 Obserwuj nas na Instagramie|Follow us on Instagram
+Obserwuj nas na Facebooku|Follow us on Facebook
 Obserwuj nas na TikToku|Follow us on TikTok
+Gole, rozmowy z graczami i nowości.|Goals, talks with players and news.
 Obserwuj nas na X|Follow us on X
 Codziennie nowe gole i podania z boiska.|New goals and passes from the pitch every day.
 Krótkie filmy z najładniejszych akcji.|Short films of the finest moves.
@@ -5962,6 +5964,7 @@ Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do k
 Otwórz ponownie|Open again
 Otwórz Instagram|Open Instagram
 Otwórz TikTok|Open TikTok
+Otwórz Facebook|Open Facebook
 Otwórz X|Open X
 Zobacz|Show me
 Otwórz|Open

@@ -6,7 +6,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const make=played=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;return Object.assign(c,{played,goals:7})}
  const bridge=()=>{window.asked=[];window.opens=true
   Object.defineProperty(window,'webkit',{value:{messageHandlers:{phone:{postMessage:o=>{asked.push(structuredClone(o));return Promise.resolve(o.do==='link.open'?window.opens:o.do==='rate.ask'?true:o.do==='nudge.state'?'on':o.do==='center.start'?'off':null)}}}}})}
- const html=n=>fs.readFileSync('career.html','utf8').replace(/names70=\{[^}]*\}/,"names70={instagram:'"+n+"',tiktok:'"+n+"',x:'"+n+"'}")
+ const html=n=>fs.readFileSync('career.html','utf8').replace(/names70=\{[^}]*\}/,"names70={instagram:'"+n+"',facebook:'"+n+"',tiktok:'"+n+"',x:'"+n+"'}")
  await Promise.all([[390,844,'pl'],[320,568,'en'],[375,812,'en'],[1180,820,'pl'],[820,1180,'en']].map(async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:dir?2:1}),name=lang+width
   const open=async(c,more={},n='one.touch')=>{const p=await x.newPage();p.on('pageerror',e=>errors.push(name+' '+e.message));await p.addInitScript(bridge)
@@ -20,13 +20,13 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // The smallest phone has no room for the strip: the page opens from the settings.
   const small=height<640;assert.equal(await p.locator('.fans57').isVisible(),!small);if(small){await p.tap('[data-id=settings]');await p.locator('[data-id=fans70]').scrollIntoViewIfNeeded()}
   else if(width<height)assert.ok(await p.evaluate(()=>document.querySelector('[data-id=play]').getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top+1),name)
-  await p.tap('[data-id=fans70]');await p.locator('.fans70 article').first().waitFor();assert.equal(await p.locator('.fans70 article').count(),4);await wide(p);await english(p);await shot(p,'zadania')
+  await p.tap('[data-id=fans70]');await p.locator('.fans70 article').first().waitFor();assert.equal(await p.locator('.fans70 article').count(),5);await wide(p);await english(p);await shot(p,'zadania')
   for(const h of await p.locator('.fans70 button').evaluateAll(l=>l.map(e=>e.getBoundingClientRect().height)))assert.ok(h>=44)
   await p.evaluate(()=>{window.opens=false});await p.tap('[data-id=fan70instagram]');await p.waitForTimeout(60);assert.equal(await p.locator('.done70').count(),0)
   await p.evaluate(()=>{window.opens=true});await p.tap('[data-id=fan70instagram]');await p.locator('.done70').waitFor();assert.equal(await p.evaluate(()=>asked.at(-1).url),'https://www.instagram.com/one.touch/')
   await p.tap('[data-id=fan70week]');await p.waitForFunction(()=>document.querySelectorAll('.done70').length===2);await shot(p,'zrobione')
   await p.tap('[data-id=home]');await p.locator('.identity').waitFor();assert.equal(await p.locator('.invite57').count(),0)
-  await p.tap('[data-id=settings]');await p.locator('[data-id=rate70]').scrollIntoViewIfNeeded();await english(p);assert.match(await p.locator('[data-id=fans70]').innerText(),/2 \/ 4/);await shot(p,'ustawienia')
+  await p.tap('[data-id=settings]');await p.locator('[data-id=rate70]').scrollIntoViewIfNeeded();await english(p);assert.match(await p.locator('[data-id=fans70]').innerText(),/2 \/ 5/);await shot(p,'ustawienia')
   await p.tap('[data-id=rate70]');assert.match(await p.evaluate(()=>asked.at(-1).url),/^https:\/\/apps\.apple\.com\/app\/id\d+\?action=write-review$/);await p.close()
   // 2. No names yet: nothing about profiles anywhere.
   p=await open(make(16),{},'');await p.locator('.identity').waitFor();assert.equal(await p.locator('[data-id=fans70]').count(),0);await p.tap('[data-id=settings]');assert.equal(await p.locator('[data-id=fans70]').count(),0);assert.equal(await p.locator('[data-id=rate70]').count(),1);await p.close()

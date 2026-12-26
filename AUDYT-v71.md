@@ -23,5 +23,8 @@ Ta sama gra, ten sam kod meczu i kariery. Różni się tylko to, co daje telefon
 - Stary składnik WebView: gra prosi o jego aktualizację zamiast pokazać pusty ekran.
 - Gra nie czyta identyfikatora reklamowego telefonu.
 
+## Dopisek: Facebook
+Karta „Bądź z nami” ma też Facebooka. Nazwy profili wpisuje się w `names70` (`fans70.mjs`), bez nazwy zadanie się nie pokazuje.
+
 ## Google Play
 Opis, grafiki i narzędzia czekają w `android/` i `appstore/play`. Krok po kroku: `android/GOOGLE_PLAY.md`.
