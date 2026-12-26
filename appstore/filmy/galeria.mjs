@@ -22,7 +22,7 @@ header{padding:34px 20px 26px;background:linear-gradient(120deg,#17408f,#0a1a40 
 main{max-width:1240px;margin:auto;padding:22px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:18px}
 article{background:var(--panel);display:grid;grid-template-columns:42% minmax(0,1fr);align-content:start}article.done{opacity:.55}
 .film{position:relative;border:0;padding:0;background:#0a1a40;cursor:pointer;grid-row:1/3;align-self:start;display:block}.film img,.film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#0a1a40}
-.film i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;background:var(--lime);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.film i::after{content:'';position:absolute;left:24px;top:18px;border:13px solid transparent;border-left:20px solid #081430;border-right:0}
+.film i{position:absolute;left:50%;top:70%;width:62px;height:62px;margin:-31px;background:var(--lime);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.film i::after{content:'';position:absolute;left:24px;top:18px;border:13px solid transparent;border-left:20px solid #081430;border-right:0}
 .film.on i{display:none}
 .top{padding:16px 16px 0}.top b{color:var(--lime);font-size:26px}h2{font-size:30px;margin-top:4px}
 .save{padding:14px 16px 16px;display:grid;gap:9px;align-content:end}
