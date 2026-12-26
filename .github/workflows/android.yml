@@ -56,10 +56,10 @@ jobs:
         timeout-minutes: 14
         run: |
           sudo chmod 666 /dev/kvm; pip install -q pillow
-          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin; export ANDROID_AVD_HOME=$HOME/avd; mkdir -p "$ANDROID_AVD_HOME"
           for i in 1 2 3; do yes | $tools/sdkmanager --install '${{ matrix.image }}' emulator platform-tools > sdk.txt 2>&1 && break; tail -3 sdk.txt; sleep 5; done
           echo no | $tools/avdmanager create avd -n game -k '${{ matrix.image }}' -d ${{ matrix.device }} --force
-          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> ~/.android/avd/game.avd/config.ini
+          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/game.avd/config.ini"
           nohup $ANDROID_HOME/emulator/emulator -avd game -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$ANDROID_HOME/platform-tools
           adb wait-for-device
