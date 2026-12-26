@@ -1,12 +1,13 @@
 // Looks for the prettiest goals and passes with the real rules of the match:
 // node appstore/filmy/szukaj.mjs <out.json> <seconds> <worker> <workers>
+// SET=2 looks only on the grounds of the second set, LOOK=<name> on one ground, SEED gives other tries.
 import {writeFileSync} from 'node:fs'
 import {plan,decode,KINDS} from '../../scenarios.mjs'
 import {update,press,act,intent} from '../../game.mjs'
 import {approach,position,impact} from '../../contact.mjs'
 import {force65,spin53} from '../../real53.mjs'
 import {CHIP67} from '../../physics.mjs'
-import {looks,config,dress,begin,sky,W,H} from './swiat.mjs'
+import {looks,second,config,dress,begin,sky,W,H} from './swiat.mjs'
 const [out,seconds=50,me=0,all=1]=process.argv.slice(2).map((x,i)=>i?Number(x):x)
 let q=(me+1)*7919+Number(process.env.SEED||0);const rnd=()=>{q=(q+0x6d2b79f5)|0;let x=Math.imul(q^(q>>>15),1|q);x^=x+Math.imul(x^(x>>>7),61|x);return ((x^(x>>>14))>>>0)/4294967296},pick=l=>l[Math.floor(rnd()*l.length)],span=(a,b)=>a+rnd()*(b-a)
 export const WAIT=27,PULL=66,FPS=60
@@ -52,7 +53,7 @@ export function labels(r,type){
 }
 const main=()=>{
  const kinds='shot free volley header lob angle breakaway corner penalty rebound cross cutback overload pass freeCross cornerHeader'.split(' '),weight={shot:6,free:12,lob:3,volley:3,angle:2,cross:4,overload:3,cutback:2,pass:2,penalty:1,header:1,corner:2,freeCross:3}
- const bag=kinds.flatMap(k=>Array(weight[k]||2).fill(k)),names=Object.keys(looks),found=[],end=Date.now()+seconds*1000,count={}
+ const bag=kinds.flatMap(k=>Array(weight[k]||2).fill(k)),names=process.env.LOOK?[process.env.LOOK]:process.env.SET==='2'?second:Object.keys(looks),found=[],end=Date.now()+seconds*1000,count={}
  const seeds=new Map();for(let s=1+me;s<60000;s+=all){const a=plan(s,'Napastnik')[0],k=KINDS[a.type].name;if(!seeds.has(k))seeds.set(k,[]);seeds.get(k).push(s)}
  let n=0
  while(Date.now()<end){

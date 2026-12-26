@@ -33,8 +33,38 @@ export const looks={
  deszcznoc:[47,30,'town','cup','rain','Noc','cup',1],
  miasto:[338,336,'town',null,'clear','Zachód','',1],
  burzamiasto:[132,134,'town',null,'storm','Noc','derby',1],
- srebro:[78,80,'stadium','cup','clear','Zachód','final',1]
+ srebro:[78,80,'stadium','cup','clear','Zachód','final',1],
+ // The second set of films: other clubs, grounds and skies.
+ mglawies:[28,33,'village',null,'mist','Rano','',1],
+ burzawies:[277,281,'village',null,'storm','Zachód','',1],
+ wiesnoc:[178,176,'village',null,'clear','Noc','',1],
+ sniegwiesnoc:[276,285,'village',null,'snow','Noc','',1],
+ mokrawies:[92,86,'village',null,'wet','Rano','',1],
+ miastorano:[84,81,'town',null,'clear','Rano','',1],
+ miastomgla:[36,38,'town',null,'mist','Noc','',1],
+ miastosnieg:[361,371,'town',null,'snow','Noc','derby',1],
+ miastodeszcz:[465,419,'town',null,'rain','Rano','',1],
+ miastokaluze:[307,308,'town',null,'wet','Zachód','',1],
+ miastoulewa:[259,280,'town',null,'storm','Rano','',1],
+ miastopuchar:[187,188,'town','cup','clear','Noc','cup',1],
+ rzeka:[415,429,'stadium',null,'clear','Zachód','derby',1],
+ ciesnina:[420,468,'stadium',null,'storm','Noc','derby',1],
+ huta:[251,265,'stadium',null,'mist','Noc','derby',1],
+ stolica:[306,314,'stadium',null,'clear','Noc','title',1],
+ poludnie:[165,163,'stadium',null,'clear','Rano','top',1],
+ port:[156,179,'stadium',null,'wet','Noc','top',1],
+ londyn:[3,19,'stadium',null,'rain','Noc','derby',1],
+ sniegtytul:[16,18,'stadium',null,'snow','Noc','title',1],
+ fiord:[427,473,'stadium',null,'snow','Rano','',1],
+ finalnoc:[452,416,'stadium','world','clear','Noc','final',1],
+ finaldeszcz:[250,157,'stadium','world','rain','Noc','final',1],
+ pucharmgla:[365,376,'stadium','cup','mist','Zachód','cup',1],
+ burzatop:[455,471,'stadium',null,'storm','Zachód','top',1],
+ deszczrano:[13,8,'stadium',null,'rain','Rano','derby',1],
+ mokryzachod:[69,68,'stadium',null,'wet','Zachód','derby',1],
+ finalkaluze:[423,435,'stadium','cup','wet','Zachód','final',1]
 }
+export const second=Object.keys(looks).slice(25)
 const seats={village:3200,town:16000,stadium:64000}
 const skies={}
 export function sky(name,hour,wind=4){

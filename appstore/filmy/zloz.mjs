@@ -13,7 +13,7 @@ for(const [i,d] of list.entries()){
  const parts=d.clips.map((m,k)=>{const j=JSON.parse(readFileSync(join(clips,m.id+'.json'))),last=k===d.clips.length-1
   // The first film frame shows the title, the next moments start with the finger on the screen.
   return {id:m.id,from:k?14:0,to:last?j.marks.end-4:Math.min(j.marks.replay-4,j.marks.net+140),touch:j.marks.touch}})
- const END=126,args=[],f=[];let at=0
+ const END=150,args=[],f=[];let at=0
  for(const p of parts){args.push('-i',join(clips,p.id+'.mp4'));p.at=at;at+=p.to-p.from}
  const n=parts.length,cuts=[...parts.slice(1).map(p=>p.at),at]
  // A card is shown for exactly so many frames, from the frame where it belongs.
@@ -33,7 +33,7 @@ for(const [i,d] of list.entries()){
  cuts.forEach((c,k)=>{const from=c-CUT/2;late(bands[k],from,'band'+k);over('band'+k,`1080-(n-${from})/${CUT}*3280`,0)})
  f.push(`[w${w}]trim=end_frame=${at+END},format=yuv420p[video]`,`[a]loudnorm=I=-13.5:TP=-1.2:LRA=11,aresample=48000[sound]`)
  const tmp=to.replace('.mp4','.part.mp4')
- const r=spawnSync('ffmpeg',['-v','error','-y',...args,'-filter_complex',f.join(';'),'-map','[video]','-map','[sound]','-r','60','-c:v','libx264','-preset','fast','-crf','22','-maxrate','7500k','-bufsize','15M','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','192k','-movflags','+faststart',tmp],{encoding:'utf8'})
+ const r=spawnSync('ffmpeg',['-v','error','-y',...args,'-filter_complex',f.join(';'),'-map','[video]','-map','[sound]','-r','60','-c:v','libx264','-preset',process.env.PRESET||'medium','-crf',process.env.CRF||'22','-maxrate','7500k','-bufsize','15M','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','192k','-movflags','+faststart',tmp],{encoding:'utf8'})
  if(r.status){console.log('BŁĄD',name,r.stderr.slice(0,600));continue}
  renameSync(tmp,to);console.log('ok',name,((at+END)/F).toFixed(1)+' s')
 }
