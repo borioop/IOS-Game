@@ -16,7 +16,7 @@ export const words={
  pen:['One kick. Left, right or down the middle?','Jeden strzał. Lewo, prawo czy środek?','#penalty'],
  village:['Every career starts on a pitch like this.','Każda kariera zaczyna się na takim boisku.','#grassroots'],
  bar2:['The crossbar is my best teammate.','Poprzeczka to mój najlepszy kolega z drużyny.','#crossbar'],
- long:['Fifty metres, one touch. Who plays you a ball like this?','Pięćdziesiąt metrów, jeden dotyk. Kto ci tak podaje?','#longpass'],
+ long:['One ball from midfield, one goal. Who plays you a pass like this?','Jedno podanie ze środka pola i gol. Kto ci tak podaje?','#throughball'],
  night:['Everything looks better under the lights.','Przy jupiterach wszystko wygląda lepiej.','#underthelights'],
  header:['Win the header, win the match.','Wygrana główka, wygrany mecz.','#header'],
  cutback:['Easy goals start with a hard pass.','Łatwe gole zaczynają się od trudnego podania.','#assist'],

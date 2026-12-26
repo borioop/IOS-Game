@@ -61,7 +61,7 @@ const days=[
  ['pen','PENALTIES.','NERVES OF STEEL.',m=>clean(m)&&m.type==='penalty'&&(has(m,'top')||has(m,'panenka')),m=>clean(m)&&m.type==='penalty'],
  ['village','VILLAGE PITCH.','WORLD-CLASS GOALS.',at(village,clean),at(village,assist),at(village,clean)],
  ['bar2','BAR DOWN.','EVERY TIME.',m=>clean(m)&&has(m,'bar')],
- ['long','50 METRES.','ONE TOUCH.',m=>m.r.got>=50],
+ ['long','FROM MIDFIELD.','STRAIGHT TO GOAL.',m=>assist(m)&&m.type==='pass'&&m.r.dist>32],
  ['night','UNDER THE LIGHTS.','NIGHT GOALS.',at(night,m=>clean(m)&&!has(m,'chip'))],
  ['header','RISE.','AND SCORE.',m=>clean(m)&&has(m,'header')],
  ['cutback','CUT IT BACK.','TAP IT IN.',m=>assist(m)&&['cutback','cross'].includes(m.type)&&!has(m,'assist-header')],
