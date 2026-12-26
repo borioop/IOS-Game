@@ -46,12 +46,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: a, kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: -gpu swiftshader_indirect -no-audio}
-          - {id: b, kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: -gpu swangle_indirect -no-audio}
-          - {id: c, kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: -gpu lavapipe -no-audio}
-          - {id: d, kind: phone, image: 'system-images;android-34;google_apis;x86_64', device: pixel_7, gpu: -gpu swiftshader_indirect -no-audio}
-          - {id: e, kind: tablet, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: -gpu swiftshader_indirect -no-audio -feature -Vulkan}
-          - {id: f, kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: -gpu swiftshader_indirect}
+          # With the usual software graphics the emulator itself dies in the middle of a match.
+          - {kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: lavapipe}
+          - {kind: tablet, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: lavapipe}
+          - {kind: old, image: 'system-images;android-26;google_apis;x86_64', device: pixel, gpu: swiftshader_indirect}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -64,7 +62,7 @@ jobs:
           for i in 1 2 3; do yes | $tools/sdkmanager --install '${{ matrix.image }}' emulator platform-tools > sdk.txt 2>&1 && break; tail -3 sdk.txt; sleep 5; done
           echo no | $tools/avdmanager create avd -n game -k '${{ matrix.image }}' -d ${{ matrix.device }} --force
           printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/game.avd/config.ini"
-          nohup $ANDROID_HOME/emulator/emulator -avd game -no-window -no-boot-anim -no-snapshot ${{ matrix.gpu }} > emulator.txt 2>&1 &
+          nohup $ANDROID_HOME/emulator/emulator -avd game -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$ANDROID_HOME/platform-tools
           adb wait-for-device
           until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do sleep 2; done
@@ -75,7 +73,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android-${{ matrix.id }}-${{ matrix.kind }}
+          name: android-${{ matrix.kind }}
           path: pictures
   # The build that passed waits, unsigned, in a draft release only the owner can see.
   # android/sign.sh signs it on another machine.

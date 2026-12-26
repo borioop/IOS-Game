@@ -8,7 +8,7 @@ mkdir -p "$out"
 # An emulator that has died would keep adb waiting for ever.
 adb() { timeout 100 "$ANDROID_HOME/platform-tools/adb" "$@"; }
 gone() { [ "$(timeout 10 "$ANDROID_HOME/platform-tools/adb" get-state 2> /dev/null)" = device ] && return 1
-  echo "BŁĄD: emulator zniknął"; pgrep -a qemu | cut -c1-120; tail -40 emulator.txt | cut -c1-300; sudo dmesg | tail -15; free -m; exit 1; }
+  { echo "BŁĄD: emulator zniknął"; pgrep -a qemu | cut -c1-120; tail -40 emulator.txt | cut -c1-300; sudo dmesg | tail -15; free -m; } >&2; exit 1; }
 fail() { gone; echo "BŁĄD: $*"; adb logcat -d | grep -iE "onetouch|FATAL|chromium|AndroidRuntime" | tail -80 | cut -c1-300; shot fail; exit 1; }
 # A picture for the artifact and a small one in the log, which is easier to reach.
 shot() {
@@ -66,6 +66,7 @@ for run in 1 2; do
   shot match$run
   adb logcat -d -s OneTouch:V | grep -q "GAME_CHECK failed" && fail "sprawdzian"
   adb shell dumpsys meminfo $app | grep -E "TOTAL PSS|TOTAL:" | head -1
+  echo "emulator: $(ps -eo rss,comm | awk '/qemu/{s+=$1}END{print int(s/1024)}') MB"
   [ $run = 1 ] && stop
 done
 adb logcat -d -s OneTouch:V | grep -qE 'runsBefore[^,]*[1-9]' || fail "zapis nie przetrwał"
@@ -74,7 +75,8 @@ adb logcat -d -s OneTouch:V | grep -qE 'runsBefore[^,]*[1-9]' || fail "zapis nie
 adb shell run-as $app rm files/check.js
 adb shell input keyevent BACK; sleep 1; shot back
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch || fail "Wstecz zamknął mecz od razu"
-adb shell input keyevent BACK; sleep 2
+# The picture took longer than the warning counts, so both presses come again, together.
+sleep 3; adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 4
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch && fail "drugie Wstecz nie wyszło z gry"
 adb shell pidof $app > /dev/null || fail "gra zamknęła się po wyjściu"
 

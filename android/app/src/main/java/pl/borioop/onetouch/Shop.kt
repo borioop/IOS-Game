@@ -20,8 +20,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
 
 // Purchases for real money through Google Play. The game needs no server and never sees
 // a card or an account.
@@ -62,7 +60,7 @@ class Shop(private val host: Activity) : PurchasesUpdatedListener {
                 done.complete(false)
             }
         })
-        return withTimeoutOrNull(8000) { done.await() } ?: false
+        return withTimeoutOrNull(6000) { done.await() } ?: false
     }
 
     // What is on sale with prices in the money of the player's country, whether Pro is
@@ -115,32 +113,40 @@ class Shop(private val host: Activity) : PurchasesUpdatedListener {
     // The money is in a saved career.
     suspend fun done(number: String): Boolean {
         val one = purchases()?.find { number(it) == number } ?: return false
-        return suspendCoroutine { go ->
+        return soon<Boolean> { go ->
             client.consumeAsync(ConsumeParams.newBuilder().setPurchaseToken(one.purchaseToken).build()) { result, _ ->
-                go.resume(result.responseCode == BillingResponseCode.OK)
+                go.complete(result.responseCode == BillingResponseCode.OK)
             }
-        }
+        } ?: false
     }
 
     // Google Play knows the account already, so a fresh question is all there is to do.
     suspend fun restore(): Boolean = ready() && purchases() != null
 
-    private suspend fun products(): Map<String, ProductDetails> = suspendCoroutine { go ->
+    private suspend fun products(): Map<String, ProductDetails> = soon<Map<String, ProductDetails>> { go ->
         val list = ids.values.map { QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(ProductType.INAPP).build() }
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(list).build()) { _, found ->
-            go.resume(found.productDetailsList.associateBy { it.productId })
+            go.complete(found.productDetailsList.associateBy { it.productId })
         }
-    }
+    } ?: emptyMap()
 
-    private suspend fun purchases(): List<Purchase>? = suspendCoroutine { go ->
+    private suspend fun purchases(): List<Purchase>? = soon<List<Purchase>?> { go ->
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(ProductType.INAPP).build()) { result, list ->
-            go.resume(list.takeIf { result.responseCode == BillingResponseCode.OK })
+            go.complete(list.takeIf { result.responseCode == BillingResponseCode.OK })
         }
     }
 
     // Google gives the money back after three days when nobody confirms the purchase.
-    private suspend fun acknowledge(one: Purchase) = suspendCoroutine { go ->
-        client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(one.purchaseToken).build()) { go.resume(Unit) }
+    private suspend fun acknowledge(one: Purchase) = soon<Unit> { go ->
+        client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(one.purchaseToken).build()) { go.complete(Unit) }
+    }
+
+    // On a phone without a working Google Play the library can keep a question for itself.
+    // The page asks one thing at a time, so silence would stop every later purchase.
+    private suspend fun <T> soon(ask: (CompletableDeferred<T>) -> Unit): T? {
+        val answer = CompletableDeferred<T>()
+        ask(answer)
+        return withTimeoutOrNull(8000) { answer.await() }
     }
 
     // A short number that is the same at every start. The career remembers it.

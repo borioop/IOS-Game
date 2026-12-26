@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -79,10 +80,10 @@ class Rewards(private val host: Activity, private val scope: CoroutineScope) {
         if (mine != ticket) return
         if (!may) return finish("none")
         start()
-        val advert = suspendCoroutine { go ->
+        val advert = soon<RewardedAd?> { go ->
             RewardedAd.load(host, BuildConfig.REWARD, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) = go.resume(ad)
-                override fun onAdFailedToLoad(error: LoadAdError) = go.resume(null)
+                override fun onAdLoaded(ad: RewardedAd) { go.complete(ad) }
+                override fun onAdFailedToLoad(error: LoadAdError) { go.complete(null) }
             })
         }
         if (mine != ticket) return
@@ -101,10 +102,10 @@ class Rewards(private val host: Activity, private val scope: CoroutineScope) {
             asking = !info.canRequestAds() && info.consentStatus == ConsentInformation.ConsentStatus.REQUIRED
             if (!info.canRequestAds()) return if (asking) "ask" else "none"
             start()
-            short = suspendCoroutine { go ->
+            short = soon<InterstitialAd?> { go ->
                 InterstitialAd.load(host, BuildConfig.BREAK, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
-                    override fun onAdLoaded(ad: InterstitialAd) = go.resume(ad)
-                    override fun onAdFailedToLoad(error: LoadAdError) = go.resume(null)
+                    override fun onAdLoaded(ad: InterstitialAd) { go.complete(ad) }
+                    override fun onAdFailedToLoad(error: LoadAdError) { go.complete(null) }
                 })
             }
             loaded = System.currentTimeMillis()
@@ -142,8 +143,15 @@ class Rewards(private val host: Activity, private val scope: CoroutineScope) {
         return info.canRequestAds()
     }
 
-    private suspend fun update(): Boolean = suspendCoroutine { go ->
-        info.requestConsentInfoUpdate(host, ConsentRequestParameters.Builder().build(), { go.resume(true) }, { go.resume(false) })
+    private suspend fun update(): Boolean = soon<Boolean>(12_000) { go ->
+        info.requestConsentInfoUpdate(host, ConsentRequestParameters.Builder().build(), { go.complete(true) }, { go.complete(false) })
+    } ?: false
+
+    // An answer that never comes must not hold up the next question.
+    private suspend fun <T> soon(limit: Long = 60_000, ask: (CompletableDeferred<T>) -> Unit): T? {
+        val answer = CompletableDeferred<T>()
+        ask(answer)
+        return withTimeoutOrNull(limit) { answer.await() }
     }
 
     // No profile of the player: general adverts for every age, no tracking.
