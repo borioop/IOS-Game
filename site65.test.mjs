@@ -27,6 +27,6 @@ test('strona: lekka na telefonie i bez prywatnych danych',()=>{
  for(const p of pages)assert.ok(!/@(gmail|outlook|wp)\./.test(read(p)),p)
 })
 test('strona: pokazuje prawdziwą grę — same ekrany, kadry i nagrania z meczu',()=>{
- for(const p of ['index.html','pl/index.html'])for(const [,u] of read(p).matchAll(/<img[^>]*src="\/([^"?]*)/g))assert.match(u,/^img\/(ui\/|k-|logo)/,u)
+ for(const p of ['index.html','pl/index.html'])for(const [,u] of read(p).matchAll(/<img[^>]*src="\/([^"?]*)/g))assert.match(u,/^img\/(ui\/|k-|logo|app-store\.svg|google-play\.svg)/,u)
  assert.ok(!/not for sale|nie jest na sprzedaż/i.test(read('index.html')+read('pl/index.html')))
 })

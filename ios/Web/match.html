@@ -22,7 +22,7 @@ output{padding:5px 11px;font-size:12px;max-width:97vw;text-align:center;white-sp
 @media(max-height:520px){footer{left:auto;right:6px;transform:none;align-items:flex-end}header{left:6px;transform:none}footer section{left:auto;right:0;transform:none}button,b{padding:6px 9px}}
 @media(max-width:365px){button,b{font-size:12px;padding:9px 10px}}
 /* The close-up draws the weather itself. */
-body.contact b,body.contact footer,body.contact #liveSky{display:none}
+body.contact b,body.contact footer,body.contact #under77{display:none}
 body.contact header{left:auto;right:12px;transform:none}
 body.contact #reset{font-size:12px}
 body.feeding header,body.feeding footer{display:none}
@@ -109,7 +109,7 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 #feed ol{flex-shrink:1;min-height:0}
 #feed[data-sky]:before{background:linear-gradient(transparent 46%,#06102c 99%),url(assets/weather18.webp) var(--pos)/404% 404% no-repeat;width:max(100%,72vh);height:max(56.25vw,40.5vh);left:50%;transform:translateX(-50%)}
 #feed[data-sky][data-hour=Noc]:before{filter:brightness(.46) saturate(.72)}
-#liveSky:not(:empty){position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#05132cda;padding:3px 9px;border-radius:0 0 7px 7px;font:600 12px system-ui;color:#fff}
+#under77{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:max-content;max-width:calc(100vw - 16px)}#under77>:not(:empty){background:#05132cda;padding:3px 9px;border-radius:0 0 7px 7px;font:600 12px system-ui;color:#fff}
 #feed .clock:has(.team28){display:grid;grid-template-columns:1fr 76px 1fr;width:min(100%,460px);align-items:center;padding:10px 6px;border:1px solid #5881ae77;background:linear-gradient(125deg,#142c53f5,#06122cf5);border-bottom:3px solid #ff6738;border-radius:12px 12px 0 0;letter-spacing:0;white-space:normal;text-align:center;box-sizing:border-box}
 .team28{font:700 12px/1.1 system-ui;overflow-wrap:anywhere;color:white;min-width:0}
 .team28 i{display:grid;place-items:center;clip-path:polygon(50% 0,100% 11%,95% 70%,50% 100%,5% 70%,0 11%);width:38px;height:42px;margin:0 auto 4px}
@@ -148,6 +148,8 @@ body.replaying #reset,body.replaying #menu{display:none}
 #feed .result28 b{all:unset;font:46px/1 B;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000b}
 #feed .team28 small{display:block;margin-top:3px;font:600 12px/1.2 system-ui;color:#b9d2ee}#feed .own50 span{color:#dbff41}
 #feed .result28 small{font:21px/1 B;color:#05132c;background:#dbff41;padding:4px 12px;min-width:66px;font-variant-numeric:tabular-nums;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+#leg77 strong{color:#dbff41;font-variant-numeric:tabular-nums}#leg77 i,#feed .leg77 i{font-style:normal}
+#feed .result28 .leg77{font:600 12px/1.25 system-ui;color:#dcebff;text-shadow:0 1px 5px #000a}#feed .leg77 strong{display:block;font:20px/1.1 B;color:#dbff41;font-variant-numeric:tabular-nums}
 #feed .result28.ours b{animation:ours31 1.3s ease-out}
 #feed .result28.theirs b{animation:theirs31 1.3s ease-out}
 @keyframes ours31{0%{color:#dbff41}18%{color:#dbff41;transform:scale(1.28)}60%{color:#dbff41;transform:none}}
@@ -204,10 +206,11 @@ body>header,body>footer,#feed>:is(.clock,#line31,#pens47,#conditions,ol,#act31){
 #feed .tag{font-size:21px}
 }
 /* On its side the goal is right under the score, so the score moves to the corner. */
-@media(min-width:900px) and (min-height:560px) and (orientation:landscape){body>header{left:22px;right:auto;transform:none;margin:0}}
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){body>header{left:22px;right:auto;transform:none;margin:0}#under77{left:0;transform:none;justify-content:flex-start}}
+@media(max-height:520px){#under77{left:0;transform:none;justify-content:flex-start}}
 </style></head>
 <body><script>window.otCareer=parent.otMatch34</script><canvas role="img" aria-label="Boisko"></canvas>
-<header><span id="liveSky"></span><b></b><button id="reset">Ponów</button><button id="menu">☰ Akcje</button></header>
+<header><span id="under77"><span id="leg77"></span><span id="liveSky"></span></span><b></b><button id="reset">Ponów</button><button id="menu">☰ Akcje</button></header>
 <footer>
 <section><output></output></section>
 <button id="next" hidden>Dalej →</button></footer>
@@ -2484,7 +2487,12 @@ function launch(s,p,input,skill){
   delete s.chase74
   // v74: whoever stands right beside a partner when he shoots leaves that shot alone.
   s.beside74=s.mates.includes(p)&&input.kind!=='pass'?s.mates.filter(q=>q!==p&&dist(q,p)<3.5):null
-  s.assistCandidate=s.mates.includes(p) && s.last===s.hero && s.kind==='pass' && input.kind!=='pass'
+  // v77: an assist as in real football. Any kick of the player counts, a pass or a ball
+  // struck at the goal, if it comes to the scorer clean. A touch of the keeper, a rival,
+  // the frame (kind 'rebound') or of another partner on the way ends it.
+  s.assistCandidate=s.mates.includes(p)&&s.last===s.hero&&input.kind!=='pass'&&
+    ['pass','shot','header','volley'].includes(s.kind)&&(!s.touch77||s.touch77===p)
+  delete s.touch77
   s.rebound=false
   s.trail=[]
   s.power=input.power
@@ -3014,6 +3022,7 @@ function step(s,dt){
     // v53: too hard for weak hands: the ball slows down and goes on behind him.
     if(gloves&&speed>14&&luck>1-gloves.beaten&&!s.beaten53){
       s.beaten53=true
+      s.touch77=g
       fx(s,'glove',b,{power:.5,save:'parry'})
       Object.assign(b,{vx:b.vx*.8,vy:b.vy*.62,vz:b.vz*.6,flutter:0})
       s.cooldown=.7
@@ -3039,7 +3048,6 @@ function step(s,dt){
     s.spilled53=!!spill
     s.tipped=type==='tip'||type==='fingertip'
     s.rebound=true
-    s.assistCandidate=false
     s.cooldown=.63
     s.kind='rebound'
     s.message=s.tipped?'Końce palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
@@ -3072,7 +3080,6 @@ function step(s,dt){
         s.blockTime=s.time
         s.kind='rebound'
         s.rebound=true
-        s.assistCandidate=false
         s.message='Blok'
         s.events.push({kind:'block'})
         return
@@ -3139,6 +3146,7 @@ function miss53(s,p,speed){
   if(p.miss53!=null&&s.time-p.miss53<.42)return true
   if(p.miss53!=null||s.kind!=='pass'||!fumble53(s.real53,speed,s.real53.wet,s.seed??1,p.number))return false
   p.miss53=s.time
+  s.touch77=p
   const b=s.ball,out=dice53(s.seed??1,p.number,5)-.5
   Object.assign(b,{vx:b.vx*.34+out*3.4,vy:b.vy*.34,vz:Math.min(1.6,speed*.09),z:Math.min(.5,b.z),spin:0})
   fx(s,'trap',b,{power:Math.min(1,speed/14)})
@@ -7540,10 +7548,13 @@ function record(s){
   for(const [index,e] of kicks.entries()){
     const i=events.indexOf(e)
     const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
-    const pass=e.kind==='pass'
+    // v77: a ball struck at the goal that a partner takes clean was a pass.
+    const other=following.findIndex(v=>v.number!=null&&v.number!==s.hero.number),mine=other<0?following:following.slice(0,other)
+    const taken=(other>=0||!!s.receiver&&e===kicks.at(-1))&&!mine.some(v=>['catch','save','block','fumble','claim'].includes(v.kind))&&!(s.frame49&&e===kicks.at(-1))
+    const pass=e.kind==='pass'||taken&&['shot','header','volley'].includes(e.kind)
     const goal=s.finish&&s.last===s.hero&&e===kicks.at(-1)
-    const ok=pass?!!(s.receiver||s.chainNext||s.assist||following.some(v=>v.number!=null&&v.number!==s.hero.number)):
-      !!(goal||following.some(v=>['catch','save'].includes(v.kind)))
+    const ok=pass?!!(s.receiver||s.chainNext||s.assist||other>=0):
+      !!(goal||mine.some(v=>['catch','save'].includes(v.kind)))
     if(pass){
       report.passes++
       if(ok)report.completedPasses++
@@ -7559,14 +7570,14 @@ function record(s){
     const key=pass&&ok&&!s.assist&&following.some(v=>v.number!==s.hero.number&&['shot','header','volley'].includes(v.kind))
     const wide=pass&&Math.abs(start.x)>15&&start.y<36&&Math.abs(target.x)<14&&target.y<19
     if(key)report.key47=(report.key47||0)+1
-    if(e.free47&&!goal)report.selfish47=(report.selfish47||0)+1
+    if(e.free47&&!goal&&!pass)report.selfish47=(report.selfish47||0)+1
     // v49: what the medals want to know about a goal, a pass and the frame.
     const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
     const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
     // A clean chance that does not go in is remembered.
     const wasted=!pass&&!goal&&clear53(s)&&index===0&&!s.pen47
     if(wasted)report.wasted53=(report.wasted53||0)+1
-    log(e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
+    log(pass?'pass':e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
   if(!kicks.length&&!s.initialDuel&&!guard)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
@@ -7616,6 +7627,16 @@ const codes31=(career?.teams||['MY','RYW']).map((t,i)=>letters&&clubs31[i]&&t===
 const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
+// v77: the second leg of a tie keeps the result of the first one in sight, each
+// number on the side of today's club, like the score itself.
+function leg77(){
+  const el=document.createElement('span'),label=document.createElement('i'),score=document.createElement('strong')
+  el.className='leg77'
+  label.textContent='Pierwszy mecz'
+  score.textContent=turn50(career.tie47.first).join(' – ')
+  el.append(label,' ',score)
+  return el
+}
 function buildBoard31(){
   const side=({name,colors},own,host)=>{
     const el=document.createElement('div')
@@ -7639,6 +7660,7 @@ function buildBoard31(){
   const center=document.createElement('div'),score=document.createElement('b'),time=document.createElement('small')
   center.className='result28'
   center.append(score,time)
+  if(career?.tie47?.legs)center.append(leg77())
   const [host,guest]=turn50([0,1])
   feedClock.replaceChildren(side(clubs31[host],!host,true),center,side(clubs31[guest],!guest,false))
   board31={score,time,center}
@@ -8200,6 +8222,7 @@ canvas.onpointerup=e=>{
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
+  if(career?.tie47?.legs&&!practicing&&!$('#leg77').firstChild)$('#leg77').append(...leg77().childNodes)
   const [home,away]=turn50(codes31)
   const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label

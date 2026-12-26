@@ -813,6 +813,7 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex;gap:4px}.tongu
 .versus361{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:34px}
 .versus361 b{font:25px/1 B}.versus361 b:last-child{text-align:right}
 .versus361 small{font:16px B;text-transform:uppercase;color:#a9c6e8}
+.leg77 .versus361:first-child{min-height:42px;border-bottom:1px solid #ffffff1f;margin-bottom:6px}.leg77 .versus361:first-child b{font-size:32px;color:var(--lime)}.leg77 .versus361:first-child small{color:#e8f2ff}
 .scale361{height:8px;margin:2px 0 6px;transform:skew(-22deg);background:linear-gradient(90deg,var(--a) calc(var(--share) - 2px),#06102c 0 calc(var(--share) + 2px),var(--b) 0);box-shadow:0 0 0 1px #ffffff2e}
 .pips361{display:inline-flex;gap:3px}
 .pips361 i{display:grid;place-items:center;width:20px;height:20px;border-radius:4px;font:14px/1 B;color:#fff;background:#4a5f80}

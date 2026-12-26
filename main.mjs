@@ -198,10 +198,13 @@ function record(s){
   for(const [index,e] of kicks.entries()){
     const i=events.indexOf(e)
     const following=events.slice(i+1,kicks[index+1]?events.indexOf(kicks[index+1]):undefined)
-    const pass=e.kind==='pass'
+    // v77: a ball struck at the goal that a partner takes clean was a pass.
+    const other=following.findIndex(v=>v.number!=null&&v.number!==s.hero.number),mine=other<0?following:following.slice(0,other)
+    const taken=(other>=0||!!s.receiver&&e===kicks.at(-1))&&!mine.some(v=>['catch','save','block','fumble','claim'].includes(v.kind))&&!(s.frame49&&e===kicks.at(-1))
+    const pass=e.kind==='pass'||taken&&['shot','header','volley'].includes(e.kind)
     const goal=s.finish&&s.last===s.hero&&e===kicks.at(-1)
-    const ok=pass?!!(s.receiver||s.chainNext||s.assist||following.some(v=>v.number!=null&&v.number!==s.hero.number)):
-      !!(goal||following.some(v=>['catch','save'].includes(v.kind)))
+    const ok=pass?!!(s.receiver||s.chainNext||s.assist||other>=0):
+      !!(goal||mine.some(v=>['catch','save'].includes(v.kind)))
     if(pass){
       report.passes++
       if(ok)report.completedPasses++
@@ -217,14 +220,14 @@ function record(s){
     const key=pass&&ok&&!s.assist&&following.some(v=>v.number!==s.hero.number&&['shot','header','volley'].includes(v.kind))
     const wide=pass&&Math.abs(start.x)>15&&start.y<36&&Math.abs(target.x)<14&&target.y<19
     if(key)report.key47=(report.key47||0)+1
-    if(e.free47&&!goal)report.selfish47=(report.selfish47||0)+1
+    if(e.free47&&!goal&&!pass)report.selfish47=(report.selfish47||0)+1
     // v49: what the medals want to know about a goal, a pass and the frame.
     const post=!pass&&e===kicks.at(-1)&&!!s.frame49,sharp=goal&&!s.initialRestart&&Math.abs(start.x)>Math.max(4,start.y*1.4)
     const more={...(goal?{to:s.score.slice()}:{}),...(sharp?{sharp}:{}),...(post?{post}:{}),...(goal&&won&&s.initialDuel?{solo:s.initialDuel}:{}),...(pass&&s.assist&&e===kicks.at(-1)?{assist:true}:{})}
     // A clean chance that does not go in is remembered.
     const wasted=!pass&&!goal&&clear53(s)&&index===0&&!s.pen47
     if(wasted)report.wasted53=(report.wasted53||0)+1
-    log(e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
+    log(pass?'pass':e.kind,ok,goal?5:ok?key?2:wasted?0:pass&&distance>15?1.5:1:wasted?-2:-1,{distance,...(wasted?{wasted}:{}),restart:s.initialRestart,goal:!!goal,gesture:e.contact,...(wide?{wide}:{}),...(key?{key}:{}),...(e.free47?{selfish:true}:{}),...more})
   }
   if(!kicks.length&&!s.initialDuel&&!guard)log('miss',false,-1)
   if(s.assist){report.assists++;report.points+=3}
@@ -274,6 +277,16 @@ const codes31=(career?.teams||['MY','RYW']).map((t,i)=>letters&&clubs31[i]&&t===
 const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')
+// v77: the second leg of a tie keeps the result of the first one in sight, each
+// number on the side of today's club, like the score itself.
+function leg77(){
+  const el=document.createElement('span'),label=document.createElement('i'),score=document.createElement('strong')
+  el.className='leg77'
+  label.textContent='Pierwszy mecz'
+  score.textContent=turn50(career.tie47.first).join(' – ')
+  el.append(label,' ',score)
+  return el
+}
 function buildBoard31(){
   const side=({name,colors},own,host)=>{
     const el=document.createElement('div')
@@ -297,6 +310,7 @@ function buildBoard31(){
   const center=document.createElement('div'),score=document.createElement('b'),time=document.createElement('small')
   center.className='result28'
   center.append(score,time)
+  if(career?.tie47?.legs)center.append(leg77())
   const [host,guest]=turn50([0,1])
   feedClock.replaceChildren(side(clubs31[host],!host,true),center,side(clubs31[guest],!guest,false))
   board31={score,time,center}
@@ -858,6 +872,7 @@ canvas.onpointerup=e=>{
 }
 const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
+  if(career?.tie47?.legs&&!practicing&&!$('#leg77').firstChild)$('#leg77').append(...leg77().childNodes)
   const [home,away]=turn50(codes31)
   const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label

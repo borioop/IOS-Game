@@ -116,7 +116,12 @@ function launch(s,p,input,skill){
   delete s.chase74
   // v74: whoever stands right beside a partner when he shoots leaves that shot alone.
   s.beside74=s.mates.includes(p)&&input.kind!=='pass'?s.mates.filter(q=>q!==p&&dist(q,p)<3.5):null
-  s.assistCandidate=s.mates.includes(p) && s.last===s.hero && s.kind==='pass' && input.kind!=='pass'
+  // v77: an assist as in real football. Any kick of the player counts, a pass or a ball
+  // struck at the goal, if it comes to the scorer clean. A touch of the keeper, a rival,
+  // the frame (kind 'rebound') or of another partner on the way ends it.
+  s.assistCandidate=s.mates.includes(p)&&s.last===s.hero&&input.kind!=='pass'&&
+    ['pass','shot','header','volley'].includes(s.kind)&&(!s.touch77||s.touch77===p)
+  delete s.touch77
   s.rebound=false
   s.trail=[]
   s.power=input.power
@@ -646,6 +651,7 @@ function step(s,dt){
     // v53: too hard for weak hands: the ball slows down and goes on behind him.
     if(gloves&&speed>14&&luck>1-gloves.beaten&&!s.beaten53){
       s.beaten53=true
+      s.touch77=g
       fx(s,'glove',b,{power:.5,save:'parry'})
       Object.assign(b,{vx:b.vx*.8,vy:b.vy*.62,vz:b.vz*.6,flutter:0})
       s.cooldown=.7
@@ -671,7 +677,6 @@ function step(s,dt){
     s.spilled53=!!spill
     s.tipped=type==='tip'||type==='fingertip'
     s.rebound=true
-    s.assistCandidate=false
     s.cooldown=.63
     s.kind='rebound'
     s.message=s.tipped?'Końce palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
@@ -704,7 +709,6 @@ function step(s,dt){
         s.blockTime=s.time
         s.kind='rebound'
         s.rebound=true
-        s.assistCandidate=false
         s.message='Blok'
         s.events.push({kind:'block'})
         return
@@ -771,6 +775,7 @@ export function miss53(s,p,speed){
   if(p.miss53!=null&&s.time-p.miss53<.42)return true
   if(p.miss53!=null||s.kind!=='pass'||!fumble53(s.real53,speed,s.real53.wet,s.seed??1,p.number))return false
   p.miss53=s.time
+  s.touch77=p
   const b=s.ball,out=dice53(s.seed??1,p.number,5)-.5
   Object.assign(b,{vx:b.vx*.34+out*3.4,vy:b.vy*.34,vz:Math.min(1.6,speed*.09),z:Math.min(.5,b.z),spin:0})
   fx(s,'trap',b,{power:Math.min(1,speed/14)})

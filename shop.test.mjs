@@ -50,7 +50,8 @@ test('Sponsor retirement, expiring agent, wage premium and capped recovery',()=>
   for(const key of ['Deal0','Hireagent','Hirecoach','Lifehome'])assert.ok(shopAction(c,'buy'+key))
   const initial=c.cash
   for(let i=0;i<50;i++)shopRound(c,result)
-  assert.equal(c.cash,initial+55)
+  // Fifty wages with the agent and twenty matches with the sponsor.
+  assert.equal(c.cash,initial+60)
   assert.equal(c.energy,100)
   assert.deepEqual(c.shop.deals,{})
   assert.deepEqual(c.shop.staff,{})

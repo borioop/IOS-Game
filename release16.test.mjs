@@ -43,7 +43,7 @@ test('sponsor goals pay once per agreement, then reset',()=>{
   c.ties.fill(100)
   assert.ok(shopAction(c,'buyDeal'+i))
   let count=0
-  for(let j=0;j<10;j++){
+  for(let j=0;j<20;j++){
    c=JSON.parse(JSON.stringify(c))
    const r=c.report={goals:1,assists:1,wonDuels:2,score:[2,0]}
    shopRound(c,r)
@@ -57,7 +57,7 @@ test('sponsor goals pay once per agreement, then reset',()=>{
 })
 test('campaign bonus is listed separately and cannot be collected twice',()=>{
  const c=player()
- shopAction(c,'buyDeal0');c.shop.targets[0]=7
+ shopAction(c,'buyDeal0');c.shop.targets[0]=15
  c.seed=33
  const r={seed:33,goals:0,assists:0,score:[0,0],rating:6,success:1,minutes:90}
  assert.ok(settle(c,r))

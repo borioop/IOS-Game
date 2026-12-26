@@ -203,7 +203,7 @@ test('boots: the colour of the pair on the pitch, the duty to the boot sponsor',
  c.shop.wear=0;const poor=c.cash,trust=c.ties[4];shopRound(c,r);assert.equal(c.cash,poor);assert.ok(c.ties[4]<=trust)
  // A worn-out pair is replaced as long as the contract runs.
  c.shop.wear=pair63;c.shop.pairs[pair63].left=1;shopRound(c,r);assert.equal(c.shop.wear,pair63);assert.ok(c.shop.pairs[pair63].left>1)
- for(let i=0;i<8;i++)shopRound(c,r)
+ for(let i=0;i<18;i++)shopRound(c,r)
  assert.equal(c.shop.deals[4],undefined);assert.equal(c.shop.kit63,undefined)
 })
 test('shin pads lower the risk for forty matches, wristbands only show',()=>{

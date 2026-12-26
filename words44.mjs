@@ -5372,7 +5372,7 @@ przed każdym meczem|before every match
 Sponsor napojów daje ci 20% zniżki.|Your drinks sponsor gives you 20% off.
 Zgrzewka izotoników|Pack of sports drinks
 Pięć sztuk w cenie czterech|Five for the price of four
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on fans, a phone, lifestyle and your foundation. Four deals at once at most, each for 10 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 brands leave and only return after 15 matches. A new deal lifts the relationship to at least 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on fans, a phone, lifestyle and your foundation. Four deals at once at most, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 brands leave and only return after 15 matches. A new deal lifts the relationship to at least 45.
 Marka obrażona|The brand is offended
 wróci za|back in
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Every item adds its own small effect. Items lift morale to at most
@@ -6216,4 +6216,6 @@ Własny ośrodek treningowy|Your own training ground
 Atrakcyjność z rzeczy rośnie najwyżej o|Things raise your appeal by at most
 Kolejne sezony: jeszcze|Coming in later seasons:
 i jeszcze|and another
+Wynik pierwszego meczu|First leg result
+sponsorzy +4, cztery wypłaty z góry|sponsors +4, four payments in advance
 `

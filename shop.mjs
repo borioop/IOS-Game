@@ -122,6 +122,9 @@ function supply63(c){
   s.pairs[pair63]={left:fresh.duration,...(fresh.q?{q:fresh.q}:{})}
   s.wear=pair63
 }
+// v77: a contract lasts twenty matches, so its target and its bonus are twice as
+// large. One signed before keeps its ten matches and its old target.
+export const span77=20
 const campaigns=[
   ['Występy',8,()=>1],
   ['Wygrane pojedynki',5,r=>r.wonDuels||0],
@@ -132,6 +135,7 @@ const campaigns=[
   ['Celne podania',25,r=>r.completedPasses||0],
   ['Oceny od 8,5',2,r=>Number(r.rating>=8.5)]
 ]
+const target77=(s,i)=>{const [name,limit,score]=campaigns[i],times=s.deals[i]&&!s.span77?.[i]?1:2;return [name,limit*times,score,times]}
 const money=n=>Math.round(n*100)/100
 // Local partners guarantee a minimum fee while entry-level wages are low.
 export function sponsorFee(c,base){
@@ -231,34 +235,35 @@ export function catalog(c){
   item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
-  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
+  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
-    const [goal,limit]=campaigns[i],done=s.targets?.[i]||0
+    const [goal,limit,,times]=target77(s,i),done=s.targets?.[i]||0
     const rate=sponsorFee(c,pay*(1+tier*.3))
-    const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(rate)):''
+    const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
       s.deals[i]?'Mecze: '+s.deals[i]:s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
-        s.deals[i]=10
+        s.deals[i]=span77
+        ;(s.span77??={})[i]=true
         if(i===4){s.kit63=true;supply63(c)}
         ;(s.targets??={})[i]=0
         c.ties[4]=Math.max(45,c.ties[4])
         if(s.shoots48)delete s.shoots48[i]
       })
     // Once per contract: an afternoon in front of the camera.
-    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −'+(perk50(c,4)?10:15)+'%, sponsorzy +4, dwie wypłaty z góry: '+cashLabel(money(rate*2)),0,'Jadę na sesję',
+    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −'+(perk50(c,4)?10:15)+'%, '+(times>1?'sponsorzy +4, cztery wypłaty z góry':'sponsorzy +4, dwie wypłaty z góry')+': '+cashLabel(money(rate*2*times)),0,'Jadę na sesję',
       s.shoots48?.[i]?'Zdjęcia gotowe':c.energy<30?'Potrzebujesz 30% energii':'',()=>{
         ;(s.shoots48??={})[i]=true
         c.energy-=perk50(c,4)?10:15
         c.ties[4]=cap(c.ties[4]+4)
-        c.cash=money(c.cash+rate*2)
+        c.cash=money(c.cash+rate*2*times)
         c.shoots48=(c.shoots48||0)+1
         const year=c.finances?.at(-1)
-        if(year?.season===c.season)year.other=money((year.other||0)+rate*2)
+        if(year?.season===c.season)year.other=money((year.other||0)+rate*2*times)
       })
   })
   group('Sztab','Umowa na 50 meczów. Od 4. gwiazdy dostępny jest poziom Pro na 100 meczów, od 7. Ekspert na 150. Ceny rosną razem z pensją.')
@@ -501,12 +506,12 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
       if(duty){c.ties[4]=cap(c.ties[4]-3);log('Kolec • mecz w innych butach, bez wypłaty, relacja −3')}
       else income+=rate
       if(c.world){
-        const [name,limit,score]=campaigns[i]
+        const [,limit,score,times]=target77(s,i),paid=money(rate*times)
         const old=(s.targets??={})[i]||0
         const current=s.targets[i]=Math.min(limit,old+score(r))
         if(current===limit&&old<limit){
-          bonus+=rate
-          ;(r.campaigns??=[]).push(['Cel · '+(s.names?.[i]||sponsors[i][0]).split(' • ')[0],rate])
+          bonus+=paid
+          ;(r.campaigns??=[]).push(['Cel · '+(s.names?.[i]||sponsors[i][0]).split(' • ')[0],paid])
         }
       }
       const left=c.ties[4]<33
@@ -515,6 +520,7 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
         if(left)(s.block54??={})[i]=c.played+15
         delete s.deals[i]
         if(i==='4')delete s.kit63
+        if(s.span77)delete s.span77[i]
         if(s.brands)delete s.brands[i]
         if(s.targets)delete s.targets[i]
         log('Koniec umowy • '+(s.names?.[i]||sponsors[i][0]))

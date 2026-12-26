@@ -233,16 +233,18 @@ class MainActivity : ComponentActivity() {
 
     private fun back() {
         val view = page ?: return finish()
+        // The time of the press, not of the answer: a busy page may answer late.
+        val now = SystemClock.uptimeMillis()
         view.evaluateJavascript("window.otBack71?window.otBack71():'leave'") { said ->
             val word = org.json.JSONArray("[$said]").optString(0)
             when {
                 word == "done" -> {}
-                word == "leave" || SystemClock.uptimeMillis() - left < 2500 -> {
+                word == "leave" || now - left < 2500 -> {
                     left = 0
                     moveTaskToBack(true)
                 }
                 else -> {
-                    left = SystemClock.uptimeMillis()
+                    left = now
                     Toast.makeText(this, word, Toast.LENGTH_SHORT).show()
                 }
             }

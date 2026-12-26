@@ -906,6 +906,7 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex;gap:4px}.tongu
 .versus361{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:34px}
 .versus361 b{font:25px/1 B}.versus361 b:last-child{text-align:right}
 .versus361 small{font:16px B;text-transform:uppercase;color:#a9c6e8}
+.leg77 .versus361:first-child{min-height:42px;border-bottom:1px solid #ffffff1f;margin-bottom:6px}.leg77 .versus361:first-child b{font-size:32px;color:var(--lime)}.leg77 .versus361:first-child small{color:#e8f2ff}
 .scale361{height:8px;margin:2px 0 6px;transform:skew(-22deg);background:linear-gradient(90deg,var(--a) calc(var(--share) - 2px),#06102c 0 calc(var(--share) + 2px),var(--b) 0);box-shadow:0 0 0 1px #ffffff2e}
 .pips361{display:inline-flex;gap:3px}
 .pips361 i{display:grid;place-items:center;width:20px;height:20px;border-radius:4px;font:14px/1 B;color:#fff;background:#4a5f80}
@@ -4362,6 +4363,9 @@ function supply63(c){
   s.pairs[pair63]={left:fresh.duration,...(fresh.q?{q:fresh.q}:{})}
   s.wear=pair63
 }
+// v77: a contract lasts twenty matches, so its target and its bonus are twice as
+// large. One signed before keeps its ten matches and its old target.
+const span77=20
 const campaigns=[
   ['Występy',8,()=>1],
   ['Wygrane pojedynki',5,r=>r.wonDuels||0],
@@ -4372,6 +4376,7 @@ const campaigns=[
   ['Celne podania',25,r=>r.completedPasses||0],
   ['Oceny od 8,5',2,r=>Number(r.rating>=8.5)]
 ]
+const target77=(s,i)=>{const [name,limit,score]=campaigns[i],times=s.deals[i]&&!s.span77?.[i]?1:2;return [name,limit*times,score,times]}
 const money=n=>Math.round(n*100)/100
 // Local partners guarantee a minimum fee while entry-level wages are low.
 function sponsorFee(c,base){
@@ -4471,34 +4476,35 @@ function catalog(c){
   item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
-  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
+  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
-    const [goal,limit]=campaigns[i],done=s.targets?.[i]||0
+    const [goal,limit,,times]=target77(s,i),done=s.targets?.[i]||0
     const rate=sponsorFee(c,pay*(1+tier*.3))
-    const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(rate)):''
+    const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
       s.deals[i]?'Mecze: '+s.deals[i]:s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
-        s.deals[i]=10
+        s.deals[i]=span77
+        ;(s.span77??={})[i]=true
         if(i===4){s.kit63=true;supply63(c)}
         ;(s.targets??={})[i]=0
         c.ties[4]=Math.max(45,c.ties[4])
         if(s.shoots48)delete s.shoots48[i]
       })
     // Once per contract: an afternoon in front of the camera.
-    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −'+(perk50(c,4)?10:15)+'%, sponsorzy +4, dwie wypłaty z góry: '+cashLabel(money(rate*2)),0,'Jadę na sesję',
+    if(c.world&&s.deals[i])item('Shoot'+i,'Sesja • '+name.split(' • ')[0],'Energia −'+(perk50(c,4)?10:15)+'%, '+(times>1?'sponsorzy +4, cztery wypłaty z góry':'sponsorzy +4, dwie wypłaty z góry')+': '+cashLabel(money(rate*2*times)),0,'Jadę na sesję',
       s.shoots48?.[i]?'Zdjęcia gotowe':c.energy<30?'Potrzebujesz 30% energii':'',()=>{
         ;(s.shoots48??={})[i]=true
         c.energy-=perk50(c,4)?10:15
         c.ties[4]=cap(c.ties[4]+4)
-        c.cash=money(c.cash+rate*2)
+        c.cash=money(c.cash+rate*2*times)
         c.shoots48=(c.shoots48||0)+1
         const year=c.finances?.at(-1)
-        if(year?.season===c.season)year.other=money((year.other||0)+rate*2)
+        if(year?.season===c.season)year.other=money((year.other||0)+rate*2*times)
       })
   })
   group('Sztab','Umowa na 50 meczów. Od 4. gwiazdy dostępny jest poziom Pro na 100 meczów, od 7. Ekspert na 150. Ceny rosną razem z pensją.')
@@ -4741,12 +4747,12 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
       if(duty){c.ties[4]=cap(c.ties[4]-3);log('Kolec • mecz w innych butach, bez wypłaty, relacja −3')}
       else income+=rate
       if(c.world){
-        const [name,limit,score]=campaigns[i]
+        const [,limit,score,times]=target77(s,i),paid=money(rate*times)
         const old=(s.targets??={})[i]||0
         const current=s.targets[i]=Math.min(limit,old+score(r))
         if(current===limit&&old<limit){
-          bonus+=rate
-          ;(r.campaigns??=[]).push(['Cel · '+(s.names?.[i]||sponsors[i][0]).split(' • ')[0],rate])
+          bonus+=paid
+          ;(r.campaigns??=[]).push(['Cel · '+(s.names?.[i]||sponsors[i][0]).split(' • ')[0],paid])
         }
       }
       const left=c.ties[4]<33
@@ -4755,6 +4761,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
         if(left)(s.block54??={})[i]=c.played+15
         delete s.deals[i]
         if(i==='4')delete s.kit63
+        if(s.span77)delete s.span77[i]
         if(s.brands)delete s.brands[i]
         if(s.targets)delete s.targets[i]
         log('Koniec umowy • '+(s.names?.[i]||sponsors[i][0]))
@@ -4772,7 +4779,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key];s.gone62={...s.gone62,[key]:1}}
 }
 
-return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,meal50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,open68,part68,rank48,pair63,sponsorFee,upkeep35,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
+return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,meal50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,open68,part68,rank48,pair63,span77,sponsorFee,upkeep35,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
 })();
 modules.league=(()=>{
 const {cashLabel} = modules.shop;
@@ -10850,7 +10857,7 @@ przed każdym meczem|before every match
 Sponsor napojów daje ci 20% zniżki.|Your drinks sponsor gives you 20% off.
 Zgrzewka izotoników|Pack of sports drinks
 Pięć sztuk w cenie czterech|Five for the price of four
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on fans, a phone, lifestyle and your foundation. Four deals at once at most, each for 10 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 brands leave and only return after 15 matches. A new deal lifts the relationship to at least 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on fans, a phone, lifestyle and your foundation. Four deals at once at most, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 brands leave and only return after 15 matches. A new deal lifts the relationship to at least 45.
 Marka obrażona|The brand is offended
 wróci za|back in
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Every item adds its own small effect. Items lift morale to at most
@@ -11694,6 +11701,8 @@ Własny ośrodek treningowy|Your own training ground
 Atrakcyjność z rzeczy rośnie najwyżej o|Things raise your appeal by at most
 Kolejne sezony: jeszcze|Coming in later seasons:
 i jeszcze|and another
+Wynik pierwszego meczu|First leg result
+sponsorzy +4, cztery wypłaty z góry|sponsors +4, four payments in advance
 `
 
 return {words44}
@@ -20758,13 +20767,15 @@ function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
+  // v77: the first leg, each number on the side of today's crest, the way the scoreboard shows it.
+  const leg=cfg.tie47?.legs&&(f.home?cfg.tie47.first:[...cfg.tie47.first].reverse())
   const venue=info(c.world,a)
   const tile=(pic,title,text,more='')=>'<div>'+pic+'<p><small>'+title+'</small><strong>'+text+'</strong>'+more+'</p></div>'
   const wind=weather.wind?Math.abs(weather.wind)+' m/s '+(weather.wind<0?'←':'→'):'bez wiatru'
   return '<div class="poster361">'+(stake?'<div class="sky361 big39 '+art+'"><small>'+day(date)+' · '+esc(f.t.name)+' · '+esc(f.stage)+'</small><h1>'+stake.title+'</h1><span>'+stake.text+'</span></div>':
     '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+'</span></div>')+
     '<div class="clash361">'+side(a,left,'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
-    '<div class="tale361">'+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
+    '<div class="tale361'+(leg?' leg77':'')+'">'+(leg?versus(leg[0],'Wynik pierwszego meczu',leg[1]):'')+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     fit63(c)+brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
