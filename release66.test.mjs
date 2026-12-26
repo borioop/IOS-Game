@@ -7,7 +7,7 @@ import {spend37} from './kin37.mjs'
 import {room38,keys38} from './room38.mjs'
 import {days58,day58,note58} from './day58.mjs'
 import {create,act,update,landing33,drops66} from './game.mjs'
-import {CHIP66} from './physics.mjs'
+import {CHIP66,kick} from './physics.mjs'
 import {impact} from './contact.mjs'
 import {packs63,shopPage63} from './shop63.mjs'
 import {say44,set44} from './lang44.mjs'
@@ -42,7 +42,9 @@ test('v66: the same pull and the same touch give the same flight, whatever the k
 test('v66: the harder the pull, the faster the ball, with no step between a calm pass and a strike',()=>{
  const pace=power=>Math.hypot(...flight('shot',{angle:0,power,lift:.1,spin:0}).slice(0,3)),all=Array.from({length:51},(_,i)=>pace(i/50))
  all.slice(1).forEach((v,i)=>assert.ok(v>all[i]&&v-all[i]<1.4,i+': '+all[i]+' '+v))
- assert.ok(all[10]<8&&all[50]>30)
+ assert.ok(all[5]<7&&all[50]>30)
+ // From six tenths of the pull it is the strike the game has always had.
+ for(const p of [.6,.8,1])assert.ok(Math.abs(Math.hypot(...['vx','vy','vz'].map(k=>kick({x:0,y:18,z:.11},{power:p,skill:1})[k]))-(10+24*p))<1e-9)
 })
 test('v66: a touch under the ball chips a shot over the keeper who came out, and one on his line gets back',()=>{
  const chip=(out,power)=>{const s=create(0);s.mates=[];s.defenders=[];s.players=[s.hero,s.keeper];Object.assign(s.hero,{x:0,y:20});Object.assign(s.ball,{x:0,y:19.45});s.keeper.y=out

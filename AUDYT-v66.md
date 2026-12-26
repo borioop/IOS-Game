@@ -15,7 +15,7 @@
 - **Podcinka działa wszędzie.** Na piłce jest jedna linia: nad nią „UDERZENIE”, pod nią „PODCINKA”. Trawa tuż pod piłką też liczy się jako dotknięcie. Na rzutach wolnych linia leży niżej, żeby nad murem dało się też mocno uderzyć.
 - Przy podcince siła mówi, gdzie piłka spadnie. Pokazuje to jeden pierścień na boisku: „PODCINKA 20 m” albo „PODCINKA W BRAMKĘ”.
 - Bramkarz na swojej linii zdąży wrócić pod podcinkę, więc nie jest to sposób na każdą akcję. Przy idealnej sile słaby bramkarz z linii puszcza najwyżej około połowy takich strzałów, mocny około jednej trzeciej. Gdy wyjdzie daleko z bramki, wpada prawie każdy.
-- Mocno uderzoną piłkę partner trudniej opanuje. Zwykłe strzały są takie same jak przedtem.
+- Mocno uderzoną piłkę partner trudniej opanuje. Strzały od 60% mocy lecą dokładnie tak jak przedtem, słabsze trochę spokojniej, żeby krótka strzałka dawała lekkie podanie.
 - Wizja pomaga teraz tak samo w celności strzałów i podań.
 
 ## Sklep

@@ -21,7 +21,7 @@ test('A wall blocks a low free kick',()=>{
   assert.equal(s.message,'Dobitka!')
 })
 test('A completed pass never comes back: the partner finishes near goal',()=>{
-  const s=play(1,'pass',-1.12,.5)
+  const s=play(1,'pass',-1.12,.4)
   assert.equal(s.events[1].kind,'shot')
   assert.equal(s.events[1].number,7)
   assert.equal(s.phase,'end')
@@ -31,7 +31,7 @@ test('The far runner reaches a through ball but a defender cuts out a central pa
   const s=play(1,'pass',.8,.55)
   assert.equal(s.events[1].number,9)
   assert.ok(s.mates[1].y<18)
-  assert.equal(play(1,'pass',0,.5).message,'Przechwyt rywali')
+  assert.equal(play(1,'pass',0,.35).message,'Przechwyt rywali')
 })
 test('Header redirects a high ball',()=>{
   assert.equal(play(3,'header',.23,.82,.28).score[0],1)

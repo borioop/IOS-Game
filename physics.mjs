@@ -24,9 +24,9 @@ export const CHIP66=.45,FREE66=.7
 export const line66=restart=>restart==='free'?FREE66:CHIP66
 const foot66=['shot','volley','pass']
 export const chip33=(kind,lift,corner,line=CHIP66)=>foot66.includes(kind)&&!corner&&lift>=line
-// A short arrow plays a calm ball, a long one a hard strike, with no step in between.
+// A short arrow plays a calm ball. From six tenths of the pull it is the full strike.
 function pace66(power,air){
-  const p=clamp(power),t=clamp((p-.3)/.4),k=t*t*(3-2*t)
+  const p=clamp(power),t=clamp((p-.2)/.4),k=t*t*(3-2*t)
   return (4+20*p)*(1-k)+(air?12+26*p:10+24*p)*k
 }
 export function carry33(power,skill=.85,fatigue=0){
