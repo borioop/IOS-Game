@@ -14,6 +14,7 @@ export const stores=[['apple','App Store','https://apps.apple.com/app/id68520588
 const here=new URL('.',import.meta.url),out=new URL('../../docs/',import.meta.url)
 const put=(path,text)=>{const f=new URL(path,out);mkdirSync(new URL('.',f),{recursive:true});writeFileSync(f,text)}
 for(const f of ['style.css','site.js'])copyFileSync(new URL(f,here),new URL(f,out))
+for(const f of ['app-store.svg','google-play.svg'])copyFileSync(new URL(f,here),new URL('img/'+f,out))
 copyFileSync(new URL('../app-ads.txt',here),new URL('app-ads.txt',out))
 const stamp=createHash('sha1').update(readFileSync(new URL('style.css',here))+readFileSync(new URL('site.js',here))).digest('hex').slice(0,8)
 const wide=(n,eager)=>`<img src="/img/k-${n}.webp" alt="" width="1600" height="900" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
@@ -27,7 +28,8 @@ for(const lang of ['pl','en']){
  const mail=contact51?`<a href="mailto:${contact51}">${contact51}</a>`:''
  // One button for each shop. The small one in the bar leads to the shop of the reader's phone (site.js).
  const small=()=>{const on=stores.filter(([k])=>live[k]);return on.length?`<a class="go small" href="${on[0][2]}"${on.map(([k,,u])=>` data-${k}="${u}"`).join('')}><span>${t('Pobierz','Get the game')}</span></a>`:`<span class="go soon small"><span>${t('Wkrótce','Coming soon')}</span></span>`}
- const button=()=>'<div class="shops">'+stores.map(([k,name,u])=>live[k]?`<a class="go" href="${u}"><span><small>${k==='apple'?t('Pobierz z','Download on the'):t('Pobierz z','Get it on')}</small>${name}</span></a>`:`<span class="go soon"><span><small>${k==='apple'?t('Wkrótce w','Soon on the'):t('Wkrótce w','Soon on')}</small>${name}</span></span>`).join('')+'</div>'
+ const logo=k=>`<img src="/img/${k==='apple'?'app-store':'google-play'}.svg" alt="" width="38" height="38">`
+ const button=()=>'<div class="shops">'+stores.map(([k,name,u])=>live[k]?`<a class="go" href="${u}">${logo(k)}<span><small>${k==='apple'?t('Pobierz z','Download on the'):t('Pobierz z','Get it on')}</small>${name}</span></a>`:`<span class="go soon">${logo(k)}<span><small>${k==='apple'?t('Wkrótce w','Soon on the'):t('Wkrótce w','Soon on')}</small>${name}</span></span>`).join('')+'</div>'
  const head=(title,about,page)=>`<!doctype html>
 <html lang="${lang}">
 <head>
