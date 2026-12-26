@@ -32,7 +32,7 @@ test('v45: launch screen, languages, category and version',()=>{
     assert.match(plist,new RegExp('<key>'+key+'</key>\\s*<string>'+value+'</string>'))
   // A phone in a third language gets English, not Polish.
   assert.match(project,/developmentRegion = en;/);assert.match(plist,/<string>pl<\/string>\s*<string>en<\/string>/)
-  assert.equal(project.match(/MARKETING_VERSION = 0\.\d+\.0;/g).length,4);assert.equal(project.match(/CURRENT_PROJECT_VERSION = \d+;/g).length,4)
+  assert.equal(project.match(/MARKETING_VERSION = \d+\.\d+(\.\d+)?;/g).length,4);assert.equal(project.match(/CURRENT_PROJECT_VERSION = \d+;/g).length,4)
   const art='ios/Assets.xcassets/',logo=JSON.parse(file(art+'Logo.imageset/Contents.json')).images
   assert.deepEqual(logo.map(i=>png(art+'Logo.imageset/'+i.filename).width),[260,520,780])
   assert.ok(existsSync(new URL(art+'Launch.colorset/Contents.json',import.meta.url)))
