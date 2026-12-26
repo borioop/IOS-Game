@@ -11,13 +11,12 @@ const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.
 // The first ten in the order proposed to the owner.
 export const ten=['02','22','01','05','06','21','33','31','19','24']
 export const sizes=[['APP_IPHONE_67','appstore/galeria/'],['APP_IPAD_PRO_3GEN_129','appstore/galeria/ipad/'],['APP_IPHONE_DUO','appstore/galeria/duo/']]
-const names={pl:'One-Touch: Football Career','en-GB':'One-Touch: Football Career'}
 export function texts(md=readFileSync(join(root,'ios/APP_STORE.md'),'utf8')){
   const row=n=>md.match(new RegExp('^\\| '+n+' [^|]*\\|([^|]+)\\|([^|]+)\\|','m')).slice(1).map(x=>x.trim())
   // A title in bold, then the Polish quote and the English one.
   const quotes=t=>md.split('**'+t)[1].split('\n\n').filter(x=>x.startsWith('>')).slice(0,2).map(x=>x.split('\n').map(l=>l.replace(/^> ?/,'')).join('\n').trim())
-  const [sub,keys,promo,about]=[row('Podtytuł'),row('Słowa kluczowe'),quotes('Tekst promocyjny'),quotes('Opis')]
-  return ['pl','en-GB'].map((locale,i)=>({locale,name:names[locale],subtitle:sub[i],keywords:keys[i],promotionalText:promo[i],description:about[i]}))
+  const [names,sub,keys,promo,about]=[row('Nazwa'),row('Podtytuł'),row('Słowa kluczowe'),quotes('Tekst promocyjny'),quotes('Opis')]
+  return ['pl','en-GB'].map((locale,i)=>({locale,name:names[i],subtitle:sub[i],keywords:keys[i],promotionalText:promo[i],description:about[i]}))
 }
 const local=(ask,path,type,parent,id)=>async(locale,attributes)=>{
   const old=(await ask(path)).data.find(x=>x.attributes.locale===locale)
@@ -43,13 +42,16 @@ export async function pictures(ask,place,locale,send,say){
       await ask('v1/appScreenshots/'+data.id,'PATCH',{data:{type:'appScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:createHash('md5').update(bytes).digest('hex')}}})
       order.push(data.id);added++;say(locale+' '+type+' '+file)
     }
-    await ask('v1/appScreenshotSets/'+set+'/relationships/appScreenshots','PATCH',{data:order.map(id=>({type:'appScreenshots',id}))})
+    // Apple refuses even the same order once the version waits in a submission.
+    if(order.join()!==there.map(x=>x.id).join())await ask('v1/appScreenshotSets/'+set+'/relationships/appScreenshots','PATCH',{data:order.map(id=>({type:'appScreenshots',id}))})
   }
   return added
 }
+// The draft keeps its page open to changes also once it lies in a submission not yet sent.
+const open=s=>['PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW'].includes(s)
 export async function fill(ask,app,send=fetch,say=()=>{}){
-  const version=(await ask('v1/apps/'+app+'/appStoreVersions?limit=10')).data.find(v=>v.attributes.appVersionState==='PREPARE_FOR_SUBMISSION')
-  const info=(await ask('v1/apps/'+app+'/appInfos')).data.find(v=>v.attributes.state==='PREPARE_FOR_SUBMISSION')
+  const version=(await ask('v1/apps/'+app+'/appStoreVersions?limit=10')).data.find(v=>open(v.attributes.appVersionState))
+  const info=(await ask('v1/apps/'+app+'/appInfos')).data.find(v=>open(v.attributes.state))
   if(!version||!info)throw Error('Nie ma szkicu strony w App Store')
   await ask('v1/appInfos/'+info.id,'PATCH',{data:{type:'appInfos',id:info.id,relationships:{primaryCategory:link('appCategories','GAMES'),primarySubcategoryOne:link('appCategories','GAMES_SPORTS'),primarySubcategoryTwo:link('appCategories','GAMES_SIMULATION')}}})
   let added=0

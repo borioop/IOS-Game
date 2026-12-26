@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders">Lembretes da carreira</string>
+    <string name="widget">Próximo jogo</string>
+    <string name="widget_wide">Próximo jogo e desafio do dia</string>
+    <string name="widget_text">Seu próximo jogo, a energia e o desafio do dia</string>
+    <string name="empty_title">Sua carreira te espera</string>
+    <string name="empty_text">Abra o jogo</string>
+    <string name="old_title">Falta uma atualização</string>
+    <string name="old_text">O jogo precisa de uma versão mais nova do Android System WebView. É um componente gratuito do Android no Google Play e atualiza em um minuto.</string>
+    <string name="old_update">Atualizar</string>
+    <string name="old_play">Jogar assim mesmo</string>
+</resources>

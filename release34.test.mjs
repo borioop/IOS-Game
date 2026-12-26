@@ -31,9 +31,12 @@ test('the app build ships every sound of the game, sample for sample',()=>{
  assert.equal(readdirSync(join(dir,'sounds')).length,n)
 })
 test('the pages of the app are light and every image they name is there',()=>{
+ // The five languages of v78 are plain text, read only when chosen. They do not slow the start
+ // (measured with a processor six times slower), so the limit holds for the game without them.
+ const words=readFileSync(new URL('words78.mjs',import.meta.url),'utf8').length
  for(const f of ['index.html','match.html']){
   const html=text(f)
-  assert.ok(html.length<1.6e6,f+' '+html.length)
+  assert.ok(html.length-(f==='index.html'?words:0)<1.6e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

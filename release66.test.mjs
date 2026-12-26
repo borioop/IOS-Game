@@ -1,3 +1,4 @@
+import {products,tongues} from './ios/products.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -8,7 +9,6 @@ import {room38,keys38} from './room38.mjs'
 import {days58,day58,note58} from './day58.mjs'
 import {packs63,shopPage63} from './shop63.mjs'
 import {say44,set44} from './lang44.mjs'
-const file=n=>readFileSync(new URL(n,import.meta.url),'utf8')
 const make=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);Object.assign(c,{event:false,age:20,cash:9000,energy:90,played:14,salary:900});return c}
 const evening=c=>todo51(c).find(x=>x.id==='life')
 test('one free evening: the family, a teammate or a course, never two of them',()=>{
@@ -34,6 +34,7 @@ test('v66: the packs in the shop hold 30, 120 and 360 match wages, in both langu
  assert.deepEqual(packs63.map(p=>p.wages),[30,120,360]);assert.deepEqual(packs63.map(p=>p.name),['30 pensji','120 pensji','360 pensji']);assert.deepEqual(packs63.map(p=>p.plan),['4,99 zł','14,99 zł','29,99 zł'])
  const html=shopPage63(c,{goods:[],pro:false,price:()=>''},{cashLabel:n=>n+' zł',art:()=>'',polish:true,escape:t=>t})
  for(const p of packs63)assert.ok(html.includes('<span>'+p.name),p.name)
- const apple=file('ios/products.mjs');for(const n of [30,120,360])assert.ok(apple.includes(n+' pensji')&&apple.includes(n+' match wages'),n)
+ const packs=products.filter(p=>p.type==='CONSUMABLE');assert.deepEqual(packs.map(p=>p.pl[0]),['30 pensji','120 pensji','360 pensji']);assert.deepEqual(packs.map(p=>p.en[0]),['30 match wages','120 match wages','360 match wages'])
+ for(const l of tongues)for(const [i,n] of [30,120,360].entries()){assert.ok(packs[i][l][0].startsWith(n+' '),l);assert.ok(packs[i][l][0].length<=30&&packs[i][l][1].length<=45,l)}
  set44('en','PLN');try{for(const n of [30,120,360])assert.equal(say44(n+' pensji'),n+' match wages');assert.equal(say44('najkorzystniej'),'best value')}finally{set44('pl','PLN')}
 })

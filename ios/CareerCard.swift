@@ -84,7 +84,13 @@ enum Look {
 
     static func font(_ size: CGFloat) -> Font { .custom("OneTouchDisplay-ExtraBoldItalic", fixedSize: size) }
 
-    static var polish: Bool { Bundle.main.preferredLocalizations.first == "pl" }
+    // The seven languages of the game, in the order of every list of words below.
+    static let tongue: Int = {
+        let first = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2))
+        return ["pl", "en", "es", "pt", "de", "fr", "it"].firstIndex(of: first) ?? 1
+    }()
+
+    static func say(_ words: String...) -> String { words[tongue] }
 }
 
 private extension Color {
@@ -211,9 +217,9 @@ struct EmptyFace: View {
         VStack(alignment: .leading, spacing: 4) {
             Image("Logo", bundle: Look.bundle).resizable().scaledToFit().frame(maxWidth: 150, maxHeight: 30, alignment: .leading)
             Spacer(minLength: 0)
-            Text(Look.polish ? "TWOJA KARIERA CZEKA" : "YOUR CAREER AWAITS")
+            Text(Look.say("TWOJA KARIERA CZEKA", "YOUR CAREER AWAITS", "TU CARRERA TE ESPERA", "SUA CARREIRA TE ESPERA", "DEINE KARRIERE WARTET", "TA CARRIÈRE T’ATTEND", "LA TUA CARRIERA TI ASPETTA"))
                 .font(Look.font(23)).foregroundColor(.white).lineLimit(3).minimumScaleFactor(0.7)
-            Text(Look.polish ? "Otwórz grę" : "Open the game").font(.system(size: 12, weight: .semibold)).foregroundColor(Look.lime)
+            Text(Look.say("Otwórz grę", "Open the game", "Abre el juego", "Abra o jogo", "Spiel öffnen", "Ouvre le jeu", "Apri il gioco")).font(.system(size: 12, weight: .semibold)).foregroundColor(Look.lime)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
@@ -231,7 +237,7 @@ struct LockFace: View {
                 Text("\(card.words.energy) \(card.energy)%\(card.place.isEmpty ? "" : " · " + card.place)").font(.system(size: 12)).lineLimit(1).minimumScaleFactor(0.7)
             } else {
                 Text("ONE TOUCH").font(Look.font(17)).widgetAccentable()
-                Text(Look.polish ? "Twoja kariera czeka" : "Your career awaits").font(.system(size: 13))
+                Text(Look.say("Twoja kariera czeka", "Your career awaits", "Tu carrera te espera", "Sua carreira te espera", "Deine Karriere wartet", "Ta carrière t’attend", "La tua carriera ti aspetta")).font(.system(size: 13))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -261,16 +267,16 @@ struct CardFace: View {
 extension CareerCard {
     // The picture in the gallery of widgets, before there is a career to show.
     static func sample(on date: Date) -> CareerCard {
-        let pl = Look.polish, day = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
+        let day = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
         return CareerCard(
-            words: Words(next: pl ? "Następny mecz" : "Next match", energy: pl ? "Energia" : "Energy", task: pl ? "Zadanie dnia" : "Task of the day", done: pl ? "Zrobione" : "Done"),
-            energy: 82, place: pl ? "3. miejsce" : "3rd place", league: pl ? "Liga Polska 1" : "Polish League 1",
+            words: Words(next: Look.say("Następny mecz", "Next match", "Próximo partido", "Próximo jogo", "Nächstes Spiel", "Prochain match", "Prossima partita"), energy: Look.say("Energia", "Energy", "Energía", "Energia", "Energie", "Énergie", "Energia"), task: Look.say("Zadanie dnia", "Task of the day", "Reto del día", "Desafio do dia", "Tagesaufgabe", "Défi du jour", "Sfida del giorno"), done: Look.say("Zrobione", "Done", "Hecho", "Feito", "Geschafft", "Fait", "Fatto")),
+            energy: 82, place: Look.say("3. miejsce", "3rd place", "3.º puesto", "3º lugar", "Platz 3", "3e place", "3º posto"), league: Look.say("Liga Polska 1", "Polish League 1", "Liga Polaca 1", "Liga Polonesa 1", "Polnische Liga 1", "Ligue polonaise 1", "Lega Polacca 1"),
             tasks: [Chore(
                 date: String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0),
-                goal: pl ? "Podaj celnie 3 razy" : "Complete 3 passes",
-                reward: pl ? "Pieniądze i drużyna +2" : "Money and team +2", done: false
+                goal: Look.say("Podaj celnie 3 razy", "Complete 3 passes", "Completa 3 pases", "Acerte 3 passes", "3 Pässe anbringen", "Réussis 3 passes", "Completa 3 passaggi"),
+                reward: Look.say("Pieniądze i drużyna +2", "Money and team +2", "Dinero y equipo +2", "Dinheiro e time +2", "Geld und Team +2", "Argent et équipe +2", "Soldi e squadra +2"), done: false
             )],
-            match: Match(title: pl ? "Kolejka 12" : "Round 12", league: pl ? "Liga Polska 1" : "Polish League 1", where: pl ? "U siebie" : "Home", teams: [
+            match: Match(title: Look.say("Kolejka 12", "Round 12", "Jornada 12", "Rodada 12", "12. Spieltag", "12e journée", "12ª giornata"), league: Look.say("Liga Polska 1", "Polish League 1", "Liga Polaca 1", "Liga Polonesa 1", "Polnische Liga 1", "Ligue polonaise 1", "Lega Polacca 1"), where: Look.say("U siebie", "Home", "En casa", "Em casa", "Heimspiel", "À domicile", "In casa"), teams: [
                 Team(name: "Syrena Warszawa", short: "SW", base: "#00703C", trim: "#FFFFFF", mine: true),
                 Team(name: "Jura Częstochowa", short: "JC", base: "#D71920", trim: "#0A4DA2", mine: false)
             ])

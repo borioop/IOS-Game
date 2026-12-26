@@ -1,0 +1,59 @@
+// The achievements and the leaderboards of center57.mjs in the five languages of v78,
+// for Game Center and Google Play Games only: the game itself shows its own medals.
+const names='es|pt|de|fr|it'.split('|')
+// id | es | pt | de | fr | it, each "name = text"
+const awards=`
+debiut|Primer pitido = Juega tu primer partido de liga.|Primeiro apito = Faça seu primeiro jogo no campeonato.|Erster Anpfiff = Bestreite dein erstes Ligaspiel.|Premier coup de sifflet = Joue ton premier match de championnat.|Primo fischio = Gioca la tua prima partita di campionato.
+gol|Primer gol = Marca el primer gol de tu carrera.|Primeiro gol = Marque o primeiro gol da carreira.|Erstes Tor = Schieß dein erstes Karrieretor.|Premier but = Marque le premier but de ta carrière.|Primo gol = Segna il primo gol della carriera.
+asysta|Primera asistencia = Da la primera asistencia de tu carrera.|Primeira assistência = Dê a primeira assistência da carreira.|Erste Vorlage = Gib deine erste Karrierevorlage.|Première passe décisive = Donne la première passe décisive de ta carrière.|Primo assist = Servi il primo assist della carriera.
+gole-100|Centenario de goles = Marca 100 goles en tu carrera.|Cem gols = Marque 100 gols na carreira.|Hundert Tore = Schieß 100 Karrieretore.|Cent buts = Marque 100 buts en carrière.|Cento gol = Segna 100 gol in carriera.
+gole-500|Quinientos goles = Marca 500 goles en tu carrera.|Quinhentos gols = Marque 500 gols na carreira.|Fünfhundert Tore = Schieß 500 Karrieretore.|Cinq cents buts = Marque 500 buts en carrière.|Cinquecento gol = Segna 500 gol in carriera.
+gole-1000|El gol mil = Marca 1000 goles en tu carrera.|O milésimo gol = Marque 1000 gols na carreira.|Das tausendste Tor = Schieß 1000 Karrieretore.|Le millième but = Marque 1000 buts en carrière.|Il millesimo gol = Segna 1000 gol in carriera.
+asysty-100|El director de orquesta = Da 100 asistencias en tu carrera.|O maestro = Dê 100 assistências na carreira.|Der Dirigent = Gib 100 Karrierevorlagen.|Le chef d’orchestre = Donne 100 passes décisives en carrière.|Il direttore d’orchestra = Servi 100 assist in carriera.
+asysty-300|El arquitecto = Da 300 asistencias en tu carrera.|O arquiteto = Dê 300 assistências na carreira.|Der Architekt = Gib 300 Karrierevorlagen.|L’architecte = Donne 300 passes décisives en carrière.|L’architetto = Servi 300 assist in carriera.
+mecze-100|Cien partidos = Juega 100 partidos.|Cem jogos = Faça 100 jogos.|Hundert Spiele = Bestreite 100 Spiele.|Cent matchs = Joue 100 matchs.|Cento partite = Gioca 100 partite.
+mecze-500|Quinientos partidos = Juega 500 partidos.|Quinhentos jogos = Faça 500 jogos.|Fünfhundert Spiele = Bestreite 500 Spiele.|Cinq cents matchs = Joue 500 matchs.|Cinquecento partite = Gioca 500 partite.
+hat-trick|Hat-trick = Marca 3 goles en un partido.|Hat-trick = Marque 3 gols no mesmo jogo.|Dreierpack = Schieß 3 Tore in einem Spiel.|Triplé = Marque 3 buts dans le même match.|Tripletta = Segna 3 gol in una partita.
+piatka|Manita = Marca 5 goles en un partido.|Cinco num jogo só = Marque 5 gols no mesmo jogo.|Fünferpack = Schieß 5 Tore in einem Spiel.|Quintuplé = Marque 5 buts dans le même match.|Cinquina = Segna 5 gol in una partita.
+z-daleka|Desde treinta metros = Marca desde 30 metros o más.|Dos trinta metros = Marque de 30 metros ou mais.|Aus dreißig Metern = Triff aus mindestens 30 Metern.|De trente mètres = Marque de 30 mètres ou plus.|Da trenta metri = Segna da almeno 30 metri.
+glowa|El rey del aire = Marca 25 goles de cabeza.|Rei do jogo aéreo = Marque 25 gols de cabeça.|Lufthoheit = Schieß 25 Kopfballtore.|Le roi des airs = Marque 25 buts de la tête.|Il re dell’aria = Segna 25 gol di testa.
+wolej|Sin dejarla caer = Marca 10 goles de volea.|De primeira = Marque 10 gols de voleio.|Volley genommen = Schieß 10 Volleytore.|De volée = Marque 10 buts de volée.|Al volo = Segna 10 gol al volo.
+wolne|Por encima de la barrera = Marca 15 goles de falta directa.|Por cima da barreira = Marque 15 gols de falta.|Über die Mauer = Schieß 15 Freistoßtore.|Par-dessus le mur = Marque 15 buts sur coup franc.|Sopra la barriera = Segna 15 gol su punizione.
+karne|Sangre fría = Marca 5 penaltis seguidos.|Sangue-frio = Converta 5 pênaltis seguidos.|Eiskalt = Verwandle 5 Elfmeter in Folge.|Sang-froid = Marque 5 penalties d’affilée.|Sangue freddo = Segna 5 rigori di fila.
+zawodnik-meczu|El mejor del partido = Sé el jugador del partido 25 veces.|O craque do jogo = Seja o craque do jogo 25 vezes.|Bester Mann = Werde 25-mal Spieler des Spiels.|L’homme du match = Sois élu homme du match 25 fois.|Il migliore in campo = Sii il migliore in campo 25 volte.
+derby|La ciudad es nuestra = Gana 5 derbis o clásicos.|A cidade é nossa = Vença 5 clássicos.|Die Stadt gehört uns = Gewinne 5 Derbys oder Klassiker.|La ville est à nous = Gagne 5 derbys ou classiques.|La città è nostra = Vinci 5 derby o classiche.
+podania|Mil pases = Completa 1000 pases.|Mil passes = Acerte 1000 passes.|Tausend Pässe = Bring 1000 Pässe an.|Mille passes = Réussis 1000 passes.|Mille passaggi = Completa 1000 passaggi.
+dryblingi|Imparable = Completa 200 regates.|Imparável = Acerte 200 dribles.|Nicht zu stoppen = Gewinne 200 Dribblings.|Inarrêtable = Réussis 200 dribbles.|Inarrestabile = Completa 200 dribbling.
+odbiory|Entrada limpia = Roba 50 balones.|Desarme limpo = Faça 50 desarmes.|Sauber geklärt = Erobere 50-mal den Ball.|Tacle propre = Réussis 50 tacles.|Contrasto pulito = Vinci 50 contrasti.
+awans|Un piso más arriba = Asciende a una división superior.|Um andar acima = Conquiste o acesso à divisão de cima.|Ein Stockwerk höher = Steig in eine höhere Liga auf.|Un étage plus haut = Obtiens la montée dans une division supérieure.|Un piano più su = Conquista la promozione nella serie superiore.
+mistrz|Campeón de liga = Gana una liga de primera división.|Campeão nacional = Conquiste o título da primeira divisão.|Landesmeister = Werde Meister in einer ersten Liga.|Champion national = Remporte un championnat de première division.|Campione nazionale = Vinci un campionato di massima serie.
+mistrz-5|Dinastía = Gana 5 ligas de primera división.|Dinastia = Conquiste 5 títulos da primeira divisão.|Dynastie = Hol 5 Meistertitel.|Dynastie = Remporte 5 championnats de première division.|Dinastia = Vinci 5 campionati di massima serie.
+puchar|La copa en alto = Gana una copa nacional.|Taça erguida = Conquiste uma copa nacional.|Pokal in die Höhe = Hol einen nationalen Pokal.|La coupe en l’air = Remporte une coupe nationale.|Coppa al cielo = Vinci una coppa nazionale.
+liga-elity|En la cima de Europa = Gana la Liga Élite.|No topo da Europa = Conquiste a Liga de Elite.|Europas Gipfel = Gewinne die Elite-Liga.|Le toit de l’Europe = Remporte la Ligue Élite.|Sul tetto d’Europa = Vinci la Lega Élite.
+korona|Triplete = Gana la liga con la copa y la Liga Élite en una temporada.|Tríplice coroa = Vença o campeonato com a copa e a Liga de Elite na mesma temporada.|Das Triple = Hol Meisterschaft und Pokal und Elite-Liga in einer Saison.|Le triplé historique = Gagne le championnat avec la coupe et la Ligue Élite la même saison.|Triplete = Vinci il campionato con la coppa e la Lega Élite in una stagione.
+strzelec|Máximo goleador = Termina como máximo goleador.|Artilheiro = Termine como artilheiro.|Torschützenkönig = Werde Torschützenkönig.|Meilleur buteur = Termine meilleur buteur.|Capocannoniere = Chiudi da capocannoniere.
+krysztal|El Balón de Cristal = Gana el Balón de Cristal.|A Bola de Cristal = Conquiste a Bola de Cristal.|Der Kristallball = Gewinne den Kristallball.|Le Ballon de cristal = Remporte le Ballon de cristal.|Il Pallone di Cristallo = Vinci il Pallone di Cristallo.
+krysztal-3|Tres Balones de Cristal = Gana el Balón de Cristal 3 veces.|Três Bolas de Cristal = Conquiste a Bola de Cristal 3 vezes.|Drei Kristallbälle = Gewinne den Kristallball 3-mal.|Trois Ballons de cristal = Remporte le Ballon de cristal 3 fois.|Tre Palloni di Cristallo = Vinci il Pallone di Cristallo 3 volte.
+kadra|Convocado = Juega con tu selección.|Convocado = Jogue pela sua seleção.|Nominiert = Spiel für deine Nationalelf.|Sélectionné = Joue avec ta sélection.|Convocato = Gioca con la tua nazionale.
+kadra-100|El club de los cien = Juega 100 partidos con tu selección.|O clube dos cem = Faça 100 jogos pela seleção.|Der Hunderterklub = Bestreite 100 Länderspiele.|Le club des cent = Honore 100 sélections.|Il club dei cento = Gioca 100 partite in nazionale.
+swiat|Campeón del mundo = Gana el Mundial.|Campeão mundial = Conquiste o Mundial.|Weltmeister = Gewinne die Weltmeisterschaft.|Champion du monde = Remporte le Mondial.|Campione del mondo = Vinci i Mondiali.
+europa|Campeón de Europa = Gana el Campeonato de Europa.|Campeão europeu = Conquiste o Campeonato Europeu.|Europameister = Gewinne die Europameisterschaft.|Champion d’Europe = Remporte le Championnat d’Europe.|Campione d’Europa = Vinci gli Europei.
+opaska|Capitán = Juega 25 partidos con el brazalete.|Capitão = Faça 25 jogos com a braçadeira.|Kapitän = Trag die Binde in 25 Spielen.|Capitaine = Joue 25 matchs avec le brassard.|Capitano = Gioca 25 partite con la fascia.
+wiernosc|Un solo escudo = Juega 250 partidos con un mismo club.|Um só escudo = Faça 250 jogos pelo mesmo clube.|Ein Wappen = Bestreite 250 Spiele für einen Verein.|Un seul blason = Joue 250 matchs pour un même club.|Un solo stemma = Gioca 250 partite con lo stesso club.
+slub|El sí más importante = Cásate.|O sim mais importante = Case-se.|Das wichtigste Ja = Heirate.|Le plus beau oui = Marie-toi.|Il sì più importante = Sposati.
+album|Álbum familiar = Reúne 30 recuerdos con los tuyos.|Álbum de família = Junte 30 lembranças com os seus.|Familienalbum = Sammle 30 Erinnerungen mit deinen Liebsten.|Album de famille = Réunis 30 souvenirs avec tes proches.|Album di famiglia = Raccogli 30 ricordi con i tuoi cari.
+dom|Las llaves para mamá = Compra una casa a tus padres.|As chaves da mamãe = Compre uma casa para seus pais.|Schlüssel für Mama = Kauf deinen Eltern ein Haus.|Les clés pour maman = Achète une maison à tes parents.|Le chiavi per mamma = Compra una casa ai tuoi genitori.
+powrot|De nuevo en pie = Vuelve a jugar tras una lesión.|De pé outra vez = Volte a jogar depois de uma lesão.|Wieder auf den Beinen = Kehr nach einer Verletzung zurück.|De nouveau debout = Reviens après une blessure.|Di nuovo in piedi = Torna in campo dopo un infortunio.
+komplet|El jugador total = Sube todas tus habilidades a 90.|O jogador completo = Leve todas as habilidades a 90.|Der komplette Spieler = Bring alle Fähigkeiten auf 90.|Le joueur complet = Monte toutes tes qualités à 90.|Il giocatore completo = Porta tutte le abilità a 90.
+gwiazda|Diez estrellas = Alcanza el nivel de estrella más alto.|Dez estrelas = Chegue ao nível máximo de estrela.|Zehn Sterne = Erreiche das höchste Star-Level.|Dix étoiles = Atteins le plus haut niveau de star.|Dieci stelle = Raggiungi il livello stella più alto.
+pozegnanie|Pitido final = Termina tu primera carrera.|Apito final = Encerre sua primeira carreira.|Schlusspfiff = Beende deine erste Karriere.|Coup de sifflet final = Termine ta première carrière.|Fischio finale = Chiudi la tua prima carriera.
+`
+const tables=`
+ot.t.gole|Goles en la carrera|Gols na carreira|Karrieretore|Buts en carrière|Gol in carriera
+ot.t.sezon|Goles en una temporada|Gols numa temporada|Tore in einer Saison|Buts en une saison|Gol in una stagione
+ot.t.metry|Gol más lejano en metros|Gol mais distante em metros|Weitestes Tor in Metern|But le plus lointain en mètres|Gol da più lontano in metri
+ot.t.trofea|Trofeos en la carrera|Títulos na carreira|Titel in der Karriere|Trophées en carrière|Trofei in carriera
+`
+const read=(text,id,cell)=>Object.fromEntries(text.trim().split('\n').map(l=>{const [k,...c]=l.split('|');return [id(k),Object.fromEntries(c.map((t,i)=>[names[i],cell(t)]))]}))
+export const awards78=read(awards,k=>'ot.'+k.replaceAll('-','_'),t=>t.split(' = '))
+export const tables78=read(tables,k=>k,t=>t)

@@ -6,11 +6,11 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 
 | Pole (limit) | Polski | English |
 |---|---|---|
-| Nazwa (30) | One-Touch: Football Career | One-Touch: Football Career |
-| Podtytuł (30) | Symulator życia piłkarza | Footballer life simulator |
-| Słowa kluczowe (100 bajtów) | piłka nożna,futbol,piłkarski,kariera,liga,transfer,trener,puchar,gol,mecz,strzał,karny,offline | soccer,player,striker,kick,penalty,goal,shoot,league,cup,transfer,coach,academy,legend,rpg,offline |
+| Nazwa (30) | One-Touch: Kariera Piłkarza | One-Touch: Football Career |
+| Podtytuł (30) | Piłka nożna: symulator życia | Footballer life simulator |
+| Słowa kluczowe (100 bajtów) | futbol,piłkarz,piłkarski,liga,transfer,trener,puchar,gol,mecz,strzał,karny,rzut wolny,offline | soccer,player,striker,kick,penalty,goal,shoot,league,cup,transfer,coach,academy,legend,rpg,offline |
 
-Pozostałe języki strony w sklepie (angielski dla USA, niemiecki, francuski, hiszpański dla Hiszpanii i Ameryki, włoski, portugalski) są w `ios/languages.mjs`. Gra jest po angielsku i polsku, i każdy z tych opisów mówi to na początku. Słowa kluczowe nie powtarzają słów z nazwy ani podtytułu, bo Apple liczy je osobno.
+Pozostałe języki strony w sklepie (angielski dla USA, niemiecki, francuski, hiszpański dla Hiszpanii i Ameryki, włoski, portugalski) są w `ios/languages.mjs`. Każdy język ma własną nazwę po „One-Touch:”, a na telefonie gra nazywa się wszędzie One-Touch. Gra jest od wersji 78 w siedmiu językach i każdy z tych opisów mówi to na początku. Słowa kluczowe nie powtarzają słów z nazwy ani podtytułu, bo Apple liczy je osobno.
 
 Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji: One Touch Pro na zawsze i trzy paczki pieniędzy do gry (rozdział 5).
 
@@ -46,7 +46,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Kariera wędruje między urządzeniami przez iCloud, a 44 osiągnięcia i cztery rankingi czekają w Game Center. Na iPadzie gra wykorzystuje cały ekran, w pionie i w poziomie.
 >
 > UCZCIWIE
-> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku i po angielsku.
+> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku, angielsku, hiszpańsku, portugalsku, niemiecku, francusku i włosku.
 >
 > Kluby, rozgrywki i zawodnicy są zmyśleni.
 
@@ -74,7 +74,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 >
 > FAIR PLAY
-> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English and Polish.
+> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian and Polish.
 >
 > Clubs, competitions and players are fictional.
 
@@ -174,7 +174,8 @@ Zostało:
 - Krój Barlow Condensed: SIL OFL 1.1, treść licencji jest w `assets/OFL.txt` i w aplikacji.
 - Dźwięki i zdjęcia: ElevenLabs, konto właściciela. Zachowaj potwierdzenie płatnego planu z czasu ich tworzenia, bo od planu zależy prawo do użycia komercyjnego. **[sprawdź warunki planu]**
 - Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Barwy, miasta i nazwy „Mistrzostwa świata” i „Mistrzostwa Europy” zostają: herb to zawsze ta sama tarcza z inicjałami, a nazwy mistrzostw opisują rozgrywki. Po angielsku gra pisze „World Championship”, bo „World Cup” zastrzega FIFA. W reklamach i słowach kluczowych nie używać nazw prawdziwych klubów.
-- Nazwa One-Touch: Football Career zostaje decyzją właściciela.
+- Nazwa One-Touch: Football Career zostaje decyzją właściciela. W sklepach człon po dwukropku jest przetłumaczony (USA: Soccer Career, dalej hiszpański, portugalski, niemiecki, francuski, włoski i polski), a na ekranie telefonu gra zawsze nazywa się One-Touch.
+- „Eurocopa” to znak UEFA, dlatego gra pisze po hiszpańsku i portugalsku „Campeonato de Europa” i „Campeonato Europeu”. „World Cup”, „Copa do Mundo” i „Coupe du monde” też nie występują.
 
 ## Ocena gry i profile społecznościowe (v70)
 

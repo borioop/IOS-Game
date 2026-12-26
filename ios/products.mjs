@@ -9,26 +9,44 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
-const cash=['Pieniądze do gry na buty, sztab i styl życia','Game money for boots, staff and lifestyle']
+// The languages of the game. The name has room for 30 letters at Apple, the text for 45.
+export const tongues=['pl','en','es','pt','de','fr','it']
+const pro={pl:'Podwójna wypłata, drugi trening, bez reklam',en:'Double pay, a second training, no adverts',es:'Sueldo doble, segundo entreno, sin anuncios',pt:'Salário dobrado, treino extra, sem anúncios',
+  de:'Doppeltes Gehalt, 2. Training, keine Werbung',fr:'Salaire doublé, 2e entraînement, sans pub',it:'Stipendio doppio, più allenamento, zero spot'}
+const cash={pl:'Pieniądze do gry na buty, sztab i styl życia',en:'Game money for boots, staff and lifestyle',es:'Dinero del juego para botas, equipo y vida',pt:'Dinheiro do jogo: chuteiras, equipe e vida',
+  de:'Spielgeld für Schuhe, Team und Lebensstil',fr:'Argent du jeu : crampons, staff, style de vie',it:'Denaro di gioco: scarpini, staff, stile vita'}
+const wages={pl:'pensji',en:'match wages',es:'sueldos',pt:'salários',de:'Gehälter',fr:'salaires',it:'stipendi'}
+const said=f=>Object.fromEntries(tongues.map(l=>[l,f(l)])),pack=n=>said(l=>[n+' '+wages[l],cash[l]])
+// Language of the game → its places in App Store Connect.
+export const places=[['pl','pl'],['en-GB','en'],['en-US','en'],['es-ES','es'],['es-MX','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it','it']]
 export const products=[
-  {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'9.99',pl:['One Touch Pro','Podwójna wypłata, drugi trening, bez reklam'],en:['One Touch Pro','Double pay, a second training, no adverts']},
-  {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',pl:['30 pensji',cash[0]],en:['30 match wages',cash[1]]},
-  {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',pl:['120 pensji',cash[0]],en:['120 match wages',cash[1]]},
-  {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',pl:['360 pensji',cash[0]],en:['360 match wages',cash[1]]}
+  {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'9.99',...said(l=>['One Touch Pro',pro[l]])},
+  {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',...pack(30)},
+  {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',...pack(120)},
+  {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',...pack(360)}
 ]
 const note='Tap the amount of money at the top of the screen to open the account page with all purchases. No sign-in is needed. Money is used only inside the career and cannot be exchanged for anything real.'
+// Name and text in every language. What is already the same is left alone, because Apple
+// refuses any change of a product that waits in a submission.
+export async function say78(ask,p,id){
+  const of=link('inAppPurchases',id),old=(await ask('v2/inAppPurchases/'+id+'/inAppPurchaseLocalizations?limit=50')).data;let changed=0
+  for(const [locale,lang] of places){
+    const [name,description]=p[lang],x=old.find(o=>o.attributes.locale===locale)
+    if(x?.attributes.name===name&&x.attributes.description===description)continue
+    if(x)await ask('v1/inAppPurchaseLocalizations/'+x.id,'PATCH',{data:{type:'inAppPurchaseLocalizations',id:x.id,attributes:{name,description}}})
+    else await ask('v1/inAppPurchaseLocalizations','POST',{data:{type:'inAppPurchaseLocalizations',attributes:{locale,name,description},relationships:{inAppPurchaseV2:of}}})
+    changed++
+  }
+  return changed
+}
 export async function fill(ask,app,send=fetch,say=()=>{}){
   const there=(await ask('v1/apps/'+app+'/inAppPurchasesV2?limit=50')).data,out=[]
   const lands=(await ask('v1/territories?limit=200')).data.map(t=>({type:'territories',id:t.id}))
   const picture=readFileSync(join(root,'appstore/konto.png'))
   for(const p of products){
     const it=there.find(x=>x.attributes.productId===p.id)||(await ask('v2/inAppPurchases','POST',{data:{type:'inAppPurchases',attributes:{name:p.en[0],productId:p.id,inAppPurchaseType:p.type,reviewNote:note,familySharable:false},relationships:{app:link('apps',app)}}})).data
-    const of=link('inAppPurchases',it.id),old=(await ask('v2/inAppPurchases/'+it.id+'/inAppPurchaseLocalizations?limit=50')).data
-    for(const [locale,[name,description]] of [['pl',p.pl],['en-GB',p.en]]){
-      const x=old.find(o=>o.attributes.locale===locale)
-      if(x)await ask('v1/inAppPurchaseLocalizations/'+x.id,'PATCH',{data:{type:'inAppPurchaseLocalizations',id:x.id,attributes:{name,description}}})
-      else await ask('v1/inAppPurchaseLocalizations','POST',{data:{type:'inAppPurchaseLocalizations',attributes:{locale,name,description},relationships:{inAppPurchaseV2:of}}})
-    }
+    const of=link('inAppPurchases',it.id)
+    await say78(ask,p,it.id)
     const point=(await ask('v2/inAppPurchases/'+it.id+'/pricePoints?filter[territory]=POL&limit=8000')).data.find(x=>Number(x.attributes.customerPrice)===Number(p.price))
     if(!point)throw Error('Apple nie ma ceny '+p.price+' zł')
     await ask('v1/inAppPurchasePriceSchedules','POST',{data:{type:'inAppPurchasePriceSchedules',relationships:{inAppPurchase:of,baseTerritory:link('territories','POL'),manualPrices:{data:[{type:'inAppPurchasePrices',id:'${price}'}]}}},

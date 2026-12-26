@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders">Avisos de la carrera</string>
+    <string name="widget">Próximo partido</string>
+    <string name="widget_wide">Próximo partido y reto del día</string>
+    <string name="widget_text">Tu próximo partido, la energía y el reto del día</string>
+    <string name="empty_title">Tu carrera te espera</string>
+    <string name="empty_text">Abre el juego</string>
+    <string name="old_title">Falta una actualización</string>
+    <string name="old_text">El juego necesita una versión más reciente de Android System WebView. Es un componente gratuito de Android en Google Play y se actualiza en un minuto.</string>
+    <string name="old_update">Actualizar</string>
+    <string name="old_play">Jugar igualmente</string>
+</resources>

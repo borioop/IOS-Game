@@ -8,8 +8,12 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 import {awards57,tables57} from '../center57.mjs'
+import {awards78,tables78} from '../center78.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
-export const locales=[['pl','pl'],['en-GB','en']]
+export const locales=[['pl','pl'],['en-GB','en'],['es-ES','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it','it']]
+// Name and text of an achievement, name of a leaderboard, in one language.
+export const award=(a,k)=>a[k]||awards78[a.id][k]
+export const table=(t,k)=>t[k]||tables78[t.id][k]
 const picture=id=>readFileSync(join(root,'appstore/gamecenter',id.replace('ot.','').replaceAll('_','-')+'.jpg'))
 async function all(ask,path){
   const list=[];let next=path
@@ -46,20 +50,26 @@ async function image(ask,place,id,send){
   }
   await ask('v2/gameCenterAchievementImages/'+data.id,'PATCH',{data:{type:'gameCenterAchievementImages',id:data.id,attributes:{uploaded:true}}})
 }
+// Four at a time: every achievement carries a picture in every language. After a refusal
+// nothing new starts, and the ones under way are finished first.
+async function each(list,work){
+  const q=[...list],ends=await Promise.allSettled(Array.from({length:4},async()=>{while(q.length)try{await work(q.shift())}catch(e){q.length=0;throw e}}))
+  const bad=ends.find(e=>e.status==='rejected');if(bad)throw bad.reason
+}
 export async function register(ask,app,send=fetch,say=()=>{}){
   const home=await detail(ask,app),out={awards:0,tables:0,names:0}
   const old=new Map((await all(ask,'v1/gameCenterDetails/'+home+'/gameCenterAchievementsV2?limit=200')).map(x=>[x.attributes.vendorIdentifier,x.id]))
-  for(const a of awards57){
+  await each(awards57,async a=>{
     let id=old.get(a.id)
     if(!id){id=(await ask('v2/gameCenterAchievements','POST',entry('gameCenterAchievement',{referenceName:a.en[0],vendorIdentifier:a.id,points:a.points,showBeforeEarned:true,repeatable:false},home))).data.id;out.awards++}
-    out.names+=await names(ask,'gameCenterAchievement',id,k=>({name:a[k][0],beforeEarnedDescription:a[k][1],afterEarnedDescription:a[k][1]}),place=>image(ask,place,a.id,send))
+    await names(ask,'gameCenterAchievement',id,k=>({name:award(a,k)[0],beforeEarnedDescription:award(a,k)[1],afterEarnedDescription:award(a,k)[1]}),place=>image(ask,place,a.id,send)).then(n=>{out.names+=n})
     say(a.id)
-  }
+  })
   const tables=new Map((await all(ask,'v1/gameCenterDetails/'+home+'/gameCenterLeaderboardsV2?limit=200')).map(x=>[x.attributes.vendorIdentifier,x.id]))
   for(const t of tables57){
     let id=tables.get(t.id)
     if(!id){id=(await ask('v2/gameCenterLeaderboards','POST',entry('gameCenterLeaderboard',{defaultFormatter:'INTEGER',referenceName:t.en,vendorIdentifier:t.id,submissionType:'BEST_SCORE',scoreSortType:'DESC',scoreRangeStart:'0',scoreRangeEnd:String(t.max)},home))).data.id;out.tables++}
-    out.names+=await names(ask,'gameCenterLeaderboard',id,k=>({name:t[k]}))
+    out.names+=await names(ask,'gameCenterLeaderboard',id,k=>({name:table(t,k)}))
     say(t.id)
   }
   return out

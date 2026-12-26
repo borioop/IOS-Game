@@ -60,7 +60,7 @@ import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
-import {coins44,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
+import {coins44,langs78,life78,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
@@ -104,7 +104,7 @@ function star63(){
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
-  return '<nav aria-label="Menu gry">'+['Klub','Trening','Graj','Styl życia','Profil'].map((s,i)=>{
+  return '<nav aria-label="Menu gry">'+['Klub','Trening','Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
     return btn(id,icon([0,1,2,4,3][i])+s,((page==='league'?'club':page)===id?'active':'')+(!i&&offers43(c).length?' dot43':''))
   }).join('')+'</nav>'
@@ -114,7 +114,8 @@ const meter=v=>'<meter aria-hidden="true" max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
 // v44: language, currency and help for the eyes. v67: the game is made for the whole
-// world, so it starts in English. Polish is one tap away on the first screen.
+// world, so it starts in English. v78: a phone in one of the five new languages starts in
+// its own. Every other language is one tap away on the first screen.
 const lang=()=>read('ot.lang')||'en'
 const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
@@ -883,6 +884,11 @@ function appearance(){
     swatches('hair','Kolor włosów',hairColors,['Czarne','Brązowe','Rude','Jasnobrązowe','Blond','Platynowe'],0)+'</div></div>'+chips('cut','Fryzura',cuts48)+chips('beard','Broda i wąsy',beards48)
 }
 root.addEventListener('change',e=>{
+  if(e.target.matches('.tongue78')){
+    try{store().setItem('ot.lang',JSON.stringify(e.target.value))}catch{unavailable=true}
+    const y=stay65()
+    speak44();draw();y();root.querySelector('.picker:has(+.tongue78)')?.focus({preventScroll:true});return
+  }
   const form=e.target.form
   if(form&&/^(cut|beard)$/.test(e.target.name))form.querySelector('.appearance svg').outerHTML=face48({cut:Number(form.elements.cut.value),beard:Number(form.elements.beard.value)})
   else if(e.target.closest('.appearance'))e.target.closest('.appearance').style.setProperty('--'+e.target.name,e.target.value)
@@ -897,7 +903,7 @@ const land67=()=>{
 function creator(){
   const land=land67()
   const select=(title,name,items,chosen)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option'+(s===chosen?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'
-  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+(lang()==='pl'?'Alex Nowak':'Alex Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
+  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+'Alex '+({pl:'Nowak',es:'Vega',pt:'Rocha',de:'Brandt',fr:'Marchand',it:'Conti'}[lang()]||'Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
   select('Kraj akademii','origin',countries,land.origin)+select('Reprezentacja','nation',nations,land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
@@ -1371,6 +1377,8 @@ function trophyRoom28(){
  return panorama(23,'Gablota','Trofea i wyróżnienia','minor')+trophyRoom52(c,seasonLabel)+ballon33()
 }
 const toggle361=(id,name,on)=>btn(id,'<span>'+name+' <small>· '+(on?'włączone':'wyłączone')+'</small></span><i aria-hidden="true"></i>','toggle361'+(on?' on':''))
+// Seven names do not fit beside each other, so the phone shows its own list.
+const tongue78=()=>'<select class="tongue78" aria-label="'+say44('Język')+'">'+langs78.map(([k,name])=>'<option value="'+k+'" lang="'+k+'"'+(k===lang()?' selected':'')+'>'+name+'</option>').join('')+'</select>'
 const pick44=(title,id,list,now)=>'<div class="pick44"><span>'+title+'</span><div class="segments361" role="group" aria-label="'+title+'">'+list.map(([k,name])=>'<button data-id="'+id+k+'" aria-pressed="'+(k===now)+'">'+name+'</button>').join('')+'</div></div>'
 // What the coaches of the first offers say about their plans.
 const wants48=['Trener: „Masz grać od razu. Oczekuję goli i odwagi.”','Trener: „Zaczniesz na ławce. Miejsce w składzie wywalczysz pracą.”','Trener: „Stawiamy na młodych. Ucz się i nie bój się błędów.”']
@@ -1415,7 +1423,7 @@ function content(){
   if(page==='account63'&&sell63())return shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl',back:true})
   if(page==='fans70')return page70(names70,read('ot.fans70'),Date.now(),{btn,panorama})
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361})+panel70(names70,read('ot.fans70'),Date.now(),{btn}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+'<label class="pick44"><span>Język</span>'+tongue78()+'</label>'+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361})+panel70(names70,read('ot.fans70'),Date.now(),{btn}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -1540,7 +1548,7 @@ function draw(){
   if(c?.world)c.highStar=starRating(c)
   const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())&&!copies57now()&&!backNow58()
   root.className=home?'home':scene52()?'stage52':''
-  const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67" role="group" aria-label="Język">'+[['en','English'],['pl','Polski']].map(([k,name])=>'<button type="button" lang="'+k+'" data-id="lang44'+k+'" aria-pressed="'+(lang()===k)+'">'+name+'</button>').join('')+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
+  const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67">'+tongue78()+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
   ready67()
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
   if(root.querySelector('.paper52'))start68(root.querySelector('.paper52'),show68.key)
@@ -1738,7 +1746,7 @@ root.onclick=e=>{
     if(style48(c,kind,kind==='hair'?hairColors[n]:n)){collect(c);save()}
     draw();y();return
   }
-  else if(/^(lang|coin|big|contrast|colors)44/.test(id)){
+  else if(/^(coin|big|contrast|colors)44/.test(id)){
     const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)
     try{store().setItem('ot.'+k,JSON.stringify(v||!wants60('ot.'+k)))}catch{unavailable=true}
     const y=stay65()
@@ -2008,8 +2016,8 @@ window.otBack71=()=>{
 }
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
 // A career begun before v67 followed the phone, so it keeps its language. A new player
-// starts in English. Written once, so careers that arrive from iCloud change nothing.
-if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':'en'))}catch{}
+// starts in the language of the phone, or in English. Written once, so careers that arrive from iCloud change nothing.
+if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':langs78.find(([k])=>k!=='pl'&&k===(navigator.language||'').slice(0,2).toLowerCase())?.[0]||'en'))}catch{}
 speak44()
 page44=watch44(window)
 ease44()

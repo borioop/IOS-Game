@@ -1244,7 +1244,7 @@ lub 2.|or second.
 Trening|Training
 Graj|Play
 Profil|Profile
-Gracz świata|Citizen of the world
+Gracz świata|World player
 Szatnia czeka na twoje słowa|The dressing room waits for your words
 Szatnia cię słyszała|The dressing room heard you
 Przemowa kapitana|Captain's speech
@@ -6218,4 +6218,5 @@ Kolejne sezony: jeszcze|Coming in later seasons:
 i jeszcze|and another
 Wynik pierwszego meczu|First leg result
 sponsorzy +4, cztery wypłaty z góry|sponsors +4, four payments in advance
+MY|US
 `

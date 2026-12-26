@@ -1,4 +1,4 @@
-// v67: English from the first screen, the language and the country of the phone, and
+// v67: English from the first screen (v78: or one of the five languages the phone speaks), the language and the country of the phone, and
 // the short advert between matches: every fifth, from the second season, not for Pro.
 const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
@@ -9,15 +9,17 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   p.on('pageerror',e=>errors.push(e.message));if(script)await p.addInitScript(...script)
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/');return p}
 
- // 1. English for everyone, Polish by one tap, the academy in the country of the phone.
+ // The list of languages opens as a sheet, like every list of the game.
+ const names={en:'English',pl:'Polski'},speak=async(p,k)=>{await p.tap('.picker:has(+.tongue78)');await p.tap('.choices button:text-is("'+names[k]+'")')}
+ // 1. The language of the phone or English, Polish from the list, the academy in the country of the phone.
  await Promise.all([['pl-PL','Polska'],['de-CH','Niemcy','Szwajcaria'],['en-US','Anglia'],['uk-UA','Anglia','Ukraina'],['ja-JP','Anglia']].map(async([locale,origin,nation=origin],i)=>{
   const p=await open({locale,viewport:{width:i%2?320:390,height:i%2?568:844}})
-  assert.match(await p.locator('main').innerText(),/Start your career/i);assert.equal(await p.evaluate(()=>document.documentElement.lang),'en')
-  for(const id of ['lang44en','lang44pl'])assert.ok((await p.locator('[data-id='+id+']').boundingBox()).height>=44)
+  const german=locale.startsWith('de');assert.match(await p.locator('main').innerText(),german?/Karriere/i:/Start your career/i);assert.equal(await p.evaluate(()=>document.documentElement.lang),german?'de':'en')
+  assert.ok((await p.locator('.tongue67 .picker').boundingBox()).height>=44)
   if(dir)await p.screenshot({path:dir+'/start-'+locale+'.png'})
-  if(!i){await p.tap('[data-id=lang44pl]');assert.match(await p.locator('main').innerText(),/Rozpocznij karierę/i);await p.reload();assert.match(await p.locator('main').innerText(),/Rozpocznij karierę/i);await p.tap('[data-id=lang44en]')}
+  if(!i){await speak(p,'pl');assert.match(await p.locator('main').innerText(),/Rozpocznij karierę/i);await p.reload();assert.match(await p.locator('main').innerText(),/Rozpocznij karierę/i);await speak(p,'en')}
   await p.tap('[data-id=new]');const v=await p.evaluate(()=>Object.fromEntries(['origin','nation','name'].map(n=>[n,document.querySelector('[name='+n+']').value])))
-  assert.equal(await p.locator('.tongue67').count(),0);assert.equal(v.name,'Alex Carter')
+  assert.equal(await p.locator('.tongue67').count(),0);assert.equal(v.name.split(' ')[1],german?'Brandt':'Carter')
   // The value of an option is its translated text; the game reads the index of the choice.
   const words=await p.evaluate(()=>['origin','nation'].map(n=>document.querySelector('[name='+n+']').selectedIndex))
   const {countries}=await import('./season26.mjs'),{nations}=await import('./world.mjs');assert.deepEqual(words,[countries.indexOf(origin),nations.indexOf(nation)],locale)

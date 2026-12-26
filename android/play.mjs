@@ -8,7 +8,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client,app,play} from './google.mjs'
-import {locales,pages,title,short,full,details,pictures} from './page.mjs'
+import {locales,tongues,pages,title,short,full,details,pictures} from './page.mjs'
 import {products} from '../ios/products.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=play+'androidpublisher/v3/applications/'+app,up=play+'upload/androidpublisher/v3/applications/'+app
 
@@ -31,7 +31,7 @@ async function edit(ask,work){
 export const page=(ask,say=()=>{},file=f=>readFileSync(join(root,'appstore/play',f)))=>edit(ask,async id=>{
   await ask(api+'/edits/'+id+'/details','PUT',details)
   for(const [language,text] of pages){
-    await ask(api+'/edits/'+id+'/listings/'+language,'PUT',{language,title,shortDescription:short[text],fullDescription:full(text)})
+    await ask(api+'/edits/'+id+'/listings/'+language,'PUT',{language,title:title(text),shortDescription:short[text],fullDescription:full(text)})
     say(language)
   }
   for(const [language,lang] of locales){
@@ -50,7 +50,7 @@ export async function sell(ask,say=()=>{}){
     const net=(Number(p.price)/1.23).toFixed(2),r=await ask(api+'/pricing:convertRegionPrices','POST',{price:money(net,'PLN')})
     const regions=Object.values(r.convertedRegionPrices).map(x=>({regionCode:x.regionCode,availability:'AVAILABLE',price:x.regionCode==='PL'?money(p.price,'PLN'):x.price}))
     await ask(api+'/onetimeproducts/'+p.sku+'?allowMissing=true&updateMask=listings,purchaseOptions&regionsVersion.version='+encodeURIComponent(r.regionVersion.version),'PATCH',{
-      packageName:app,productId:p.sku,listings:locales.map(([languageCode,lang])=>({languageCode,title:p[lang][0],description:p[lang][1]})),
+      packageName:app,productId:p.sku,listings:tongues.map(([languageCode,lang])=>({languageCode,title:p[lang][0],description:p[lang][1]})),
       purchaseOptions:[{purchaseOptionId:'buy',buyOption:{legacyCompatible:true},regionalPricingAndAvailabilityConfigs:regions,
         newRegionsConfig:{availability:'AVAILABLE',usdPrice:r.convertedOtherRegionsPrice.usdPrice,eurPrice:r.convertedOtherRegionsPrice.eurPrice}}]
     })

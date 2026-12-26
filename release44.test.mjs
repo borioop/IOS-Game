@@ -19,7 +19,7 @@ const people=lists.flat(2)
 const same=new Set([...people,'Instagram','Facebook','Android',...publisher51.split(' '),...teams.flatMap(t=>t[0].split(/\s+/)),
  ...'ONE TOUCH One Touch Infinity Showman Sprinter Orbit Aero U mln zł Zreal Drink Stock Pack Boot Fix Deal Hire Shoot Arrears Life Maintain Pads Bands'.split(' '),
  ...'Tier Base Legacy Marek Eryk Damian Nowak Kania Kuba Iga Witek Adrian Lena Artur Anita Nadia Bruno Maks Julia Klara Olga Nina Hania Sara Weronika Igor Kapsel Zosia Staś Zuza Maja BÓR ŚWI Polski English'.split(' '),
- ...'Carter Port Sokół Brzeg Hel Iskra Piła Bór Puck Świt Toruń Leon Leo Noa Luis Alex Sam Omar Tiago Max Adam Eric Emil Ian Noah Rui'.split(' ')])
+ ...'Vega Rocha Brandt Marchand Conti Carter Port Sokół Brzeg Hel Iskra Piła Bór Puck Świt Toruń Leon Leo Noa Luis Alex Sam Omar Tiago Max Adam Eric Emil Ian Noah Rui'.split(' ')])
 test('v44: every Polish text of the sources has an English one',()=>{
  const left=[];let now
  set44('en','PLN',(t,lost)=>{
@@ -40,10 +40,9 @@ test('v44: the texts of the two pages are translated too',()=>{
   for(const m of s.matchAll(/(?:aria-label|placeholder|title)="([^"]+)"/g))say44(m[1])
  }
  assert.deepEqual(left,[])
- // A text in the style sheet cannot be watched, it needs its own rule.
+ // A text in the style sheet cannot be watched: it comes from a variable that watch44 fills.
  const css=readFileSync(new URL('index.html',import.meta.url),'utf8')+readFileSync(new URL('hub.template',import.meta.url),'utf8')
- const drawn=[...css.matchAll(/([^{}]*)\{[^{}]*content:'([^']*\p{L}{3}[^']*)'/gu)]
- assert.equal(drawn.filter(m=>!m[1].includes('html[lang=en]')).length,drawn.filter(m=>m[1].includes('html[lang=en]')).length)
+ assert.deepEqual([...css.matchAll(/content:'([^']*\p{L}{3}[^']*)'/gu)].map(m=>m[1]),[]);assert.match(css,/content:var\(--skip78,/)
 })
 test('v44: the dictionary is clean',()=>{
  assert.equal(new Set(entries.map(e=>e[0])).size,entries.length)

@@ -55,7 +55,7 @@ android {
         // The page needs a WebView that is updated by the store. Android 8 still has one.
         minSdk = 26
         targetSdk = 36
-        versionCode = 7701
+        versionCode = 7801
         versionName = "1.0.0"
         manifestPlaceholders["admob"] = code("admob.app")
         buildConfigField("String", "REWARD", "\"${code("admob.reward")}\"")
@@ -71,7 +71,7 @@ android {
 
     // The languages of the game. The libraries of Google bring eighty more.
     androidResources {
-        localeFilters += listOf("en", "pl")
+        localeFilters += listOf("en", "pl", "es", "pt", "de", "fr", "it")
     }
 
     // The key for uploads never enters the repository: gradle -Pkeystore=… -PkeystorePassword=…

@@ -3,6 +3,8 @@
 // so the language can change at any time and no career has to be converted.
 import {words44} from './words44.mjs'
 import {rules44} from './rules44.mjs'
+import {words78} from './words78.mjs'
+import {grammar78} from './grammar78.mjs'
 import {teams} from './season26.mjs'
 // Fixed rates of the game: 100 zł is 25 €, 25 $ or 20 £.
 export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.25],GBP:['£',.2]}
@@ -10,14 +12,29 @@ const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
 let index,upper,names
 const cache=new Map()
+// v78: five more languages. English is the pattern and keeps its own rules.
+export const langs78=[['en','English'],['es','Español'],['pt','Português (Brasil)'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['pl','Polski']]
 const flip=t=>t[0]===t[0].toLowerCase()?t[0].toUpperCase()+t.slice(1):t[0].toLowerCase()+t.slice(1)
-function build(){
- const all=new Map()
- for(const line of words44.split('\n')){const i=line.indexOf('|');if(i>0)all.set(line.slice(0,i),line.slice(i+1))}
+let built,frames,exact,digits78=false
+function build(lang){
+ const all=new Map(),other=words78[lang]
+ const own=other?.words.split('\n')
+ words44.split('\n').forEach((line,n)=>{const i=line.indexOf('|');if(i>0)all.set(line.slice(0,i),own?.[n]||line.slice(i+1))})
+ frames=new Map()
+ for(const line of other?.more.split('\n')||[]){
+  const i=line.indexOf('|')
+  if(i<1)continue
+  const a=line.slice(0,i),b=line.slice(i+1)
+  if(!a.includes('{')){all.set(a,b);continue}
+  const k=start.exec(a)?.[0]||'',one=[frame78(a),b]
+  if(!frames.has(k))frames.set(k,[])
+  frames.get(k).push(one)
+ }
  for(const t of teams)if(!all.has(t[0]))all.set(t[0],t[0])
  for(const [a,b] of [...all])if(/[^.]\.$/.test(a)&&/\.$/.test(b)&&!all.has(a.slice(0,-1)))all.set(a.slice(0,-1),b.slice(0,-1))
  for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b))
  names=new Set(teams.flatMap(t=>t[0].split(/\s+/)))
+ built=lang;digits78=!!other;exact=all
  index=shelf(all)
  upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toUpperCase()]))
 }
@@ -37,23 +54,71 @@ function pieces(t,map){
  let out='',i=0
  const lost=[]
  while(i<t.length){
-  const k=(letter.test(t[i])||t[i]==='„')&&(!i||!letter.test(t[i-1]))?start.exec(t.slice(i,i+40))?.[0]:null
+  const k=(letter.test(t[i])||t[i]==='„'||digits78&&t[i]>='0'&&t[i]<='9'&&!/[\d.,]/.test(t[i-1]||''))&&(!i||!letter.test(t[i-1]))?start.exec(t.slice(i,i+40))?.[0]:null
   if(!k){out+=t[i++];continue}
   const hit=map.get(k)?.find(([a])=>t.startsWith(a,i)&&!(letter.test(a.at(-1))&&letter.test(t[i+a.length]||' ')))
   if(hit){out+=hit[1];i+=hit[0].length;continue}
+  if(!letter.test(k)){out+=k;i+=k.length;continue}
   if(k[0]==='„'){out+='„';i++;continue}
   if(names.has(k)){out+=k;i+=k.length;continue}
   lost.push(k);out+=k;i+=k.length
  }
  return [out,lost]
 }
+// v78: a whole phrase with gaps, for a language that needs another order of words. In the
+// Polish text {} is any words and {#} a number. In the other one {1} is the first gap
+// translated, {1o} and {1a} its ordinal, {1?gol:goles} the form for one and for many.
+function frame78(a){
+ return new RegExp('^'+a.split(/(\{#?\})/).map(p=>p==='{}'?'(.+?)':p==='{#}'?'([+−-]?\\d[\\d\u00a0\u202f,.]*|\ue000.)':p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$','u')
+}
+function fill78(b,got,g){
+ return b.replace(/\{(\d)(o|a|\?([^:}]*):([^}]*))?\}/g,(_,n,how,one,many)=>{
+  const v=got[n-1]??''
+  if(how==='o'||how==='a')return g.nth(v.replace(/\D/g,''),how==='a')
+  if(how)return g.one(Number(v.replace(/[^\d,]/g,'').replace(',','.')))?one:many
+  return /\p{L}/u.test(v)?part78(v,g):v
+ })
+}
+function whole78(t,g){
+ for(const k of [start.exec(t)?.[0],''])for(const [test,b] of (k!=null&&frames.get(k))||[]){
+  const m=test.exec(t)
+  if(m)return fill78(b,m.slice(1),g)
+ }
+ // The same phrase may stand in quotation marks or close a sentence.
+ if(t[0]==='„'&&t.endsWith('”')&&t.length>2){const r=whole78(t.slice(1,-1),g);return r==null?r:'„'+r+'”'}
+ if(t.endsWith('.')&&!t.endsWith('..')){const r=whole78(t.slice(0,-1),g);return r==null?r:r.endsWith('.')?r:r+'.'}
+}
+function part78(t,g,keep){
+ const one=whole78(t,g)??exact.get(t)
+ if(one!=null)return one
+ // A phrase may also be one sentence of a longer text.
+ if(keep)t=t.split(/(?<=[.!?…]”?) (?=[\p{Lu}„+−\d\ue000])/u).map((s,i,all)=>{const r=all.length>1?whole78(s,g):null;return r==null?s:keep(g.figures(r))}).join(' ')
+ const loud=/\p{Lu}{3}/u.test(t)&&t===t.toUpperCase()
+ let [out,lost]=pieces(t,index)
+ if(loud&&lost.length)[out,lost]=pieces(t,upper)
+ state.miss?.(t,lost,out)
+ return out
+}
+// Money and dates are ready before the words, and stay out of their way.
+function say78(t){
+ const g=grammar78[state.lang],kept=[],keep=x=>{kept.push(x);return '\ue000'+String.fromCharCode(0xe100+kept.length-1)}
+ let r=coin44(t,keep)
+ r=g.dates(r,keep)
+ r=r.split(/( [·•] |\n)/).map((p,i)=>i%2||!letter.test(p)?p:g.table[p]??p.replace(/\S.*\S|\S/s,x=>part78(x,g,keep))).join('')
+ r=g.figures(r)
+ // A kept phrase may hold a kept sum.
+ for(let i=0;i<3&&r.includes('\ue000');i++)r=r.replace(/\ue000(.)/g,(_,x)=>kept[x.charCodeAt(0)-0xe100])
+ return g.quotes(r)
+}
 // Numbers of an English text: 7,5 is 7.5 and 12 500 is 12,500.
 const figures=t=>t.replace(/(\d),(\d)(?!\d\d(?!\d))/g,'$1.$2').replace(/(\d)[\u00a0\u202f](?=\d{3})/g,'$1,')
-export function coin44(t){
+export function coin44(t,keep=x=>x){
  if(state.coin==='PLN'&&state.lang==='pl')return t
+ const g=grammar78[state.lang]
  const [sign,rate]=coins44[state.coin]
  return t.replace(/([+−-]?)(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ]?(mln )?zł/g,(_,plus,n,mln)=>{
   const v=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate
+  if(g)return keep(plus+g.money(v,mln,sign))
   const text=v.toLocaleString(state.lang==='pl'?'pl-PL':'en-GB',{maximumFractionDigits:mln?1:0})+(mln?state.lang==='pl'?' mln':'M':'')
   return plus+(state.lang==='pl'||sign==='zł'?text+' '+sign:sign+text)
  })
@@ -65,9 +130,11 @@ export function say44(text){
  if(r!=null)return r
  // The codes of a scoreboard are names: LAT is Latina, not „lat”.
  const board=/^(.{2,3}　\d+ – \d+　.{2,3}　)(.*)$/u.exec(t)
- if(board)return board[1]+say44(board[2])
+ // Only the trial match has no clubs: there the board says us and them.
+ if(board)return board[1].replace(/^MY　|　RYW　/g,x=>x.replace(/\p{L}+/u,say44))+say44(board[2])
  r=t
- if(state.lang==='en'){
+ if(grammar78[state.lang])r=say78(r)
+ else if(state.lang==='en'){
   for(const [from,to] of rules44)r=r.replace(from,to)
   if(letter.test(r)){
    const loud=/\p{Lu}{3}/u.test(r)&&r===r.toUpperCase()
@@ -91,14 +158,15 @@ export function keep44(name){
  for(const w of name.split(/\s+/))names.add(w)
  cache.clear();cache.set(name,name)
 }
+export const life78=()=>grammar78[state.lang]?.life||'Styl życia'
 export function set44(lang,coin,miss){
  state.lang=lang;state.coin=coins44[coin]?coin:'PLN';state.miss=miss||null
  cache.clear()
- if(lang==='en'&&!index)build()
+ if(lang!=='pl'&&built!==lang)build(lang)
 }
 export const now44=()=>({...state})
 // The letters of a crest and of a scoreboard follow the language: Hiszpania H, Spain S.
-export const crest44=name=>say44(name).split(' ').filter(s=>s!=='and'&&s!=='i').map(s=>s[0]).join('').slice(0,3).toUpperCase()
+export const crest44=name=>say44(name).split(' ').filter(s=>!/^(and|i|y|e|und|et)$/.test(s)).map(s=>s[0]).join('').slice(0,3).toUpperCase()
 export const code44=name=>say44(name).slice(0,3).toUpperCase()
 const attributes=['aria-label','placeholder','title']
 // A page keeps the original of every text it shows, so nothing is translated twice.
@@ -141,7 +209,13 @@ export function watch44(win){
    c[k]=function(t,...rest){return draw.call(this,say44(t),...rest)}
   }
  }
- const all=()=>{doc.documentElement.lang=state.lang;tree(doc)}
+ const all=()=>{
+  const root=doc.documentElement
+  root.lang=state.lang==='pt'?'pt-BR':state.lang
+  // The one text that a style sheet draws.
+  root.style?.setProperty('--skip78',JSON.stringify(say44('Dotknij, aby przewinąć')))
+  tree(doc)
+ }
  all()
  // The Polish original of a text node, for the code that saves what it shows.
  return {all,origin:n=>shown.get(n)?.[0]??n.data}

@@ -17,12 +17,13 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
  }
  const tap=(p,id)=>p.$eval('[data-id="'+id+'"]',e=>e.click())
  const text=p=>p.locator('body').innerText()
+ const names={en:'English',pl:'Polski'},speak=async(p,k)=>{await p.tap('.picker:has(+.tongue78)');await p.tap('.choices button:text-is("'+names[k]+'")')}
  const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
  const shot=async(p,name)=>{if(dir)await p.screenshot({path:dir+'/'+name+'.png'})}
  // Every page weighs 56 MB, so three jobs run at a time.
  const jobs=[
   // 1. The first launch follows the phone.
-  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,500','en'],['en-US',/play the match/i,'$3,125','en'],['de-DE',/play the match/i,'€3,125','en']].map(([locale,word,cash,lang])=>async()=>{
+  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,500','en'],['en-US',/play the match/i,'$3,125','en'],['de-DE',/spielen/i,'3.125 €','de'],['ja-JP',/play the match/i,'€3,125','en']].map(([locale,word,cash,lang])=>async()=>{
    const p=await open(locale)
    assert.match(await text(p),word);assert.equal((await p.locator('.cash').innerText()).replace(/\s/g,' '),cash)
    assert.equal(await p.evaluate(()=>document.documentElement.lang),lang)
@@ -46,12 +47,12 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
    const p=await open('en-GB'),saved=()=>p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1'))
    await tap(p,'settings');await shot(p,'settings')
    assert.equal(await p.locator('[data-id=langen]').count(),0)
-   assert.equal(await p.locator('[data-id=lang44en]').getAttribute('aria-pressed'),'true')
-   await tap(p,'lang44pl');assert.match(await text(p),/Większe litery/)
+   assert.equal(await p.locator('.tongue78').inputValue(),'en')
+   await speak(p,'pl');assert.match(await text(p),/Większe litery/)
    assert.equal(await p.locator('[data-id=coin44GBP]').getAttribute('aria-pressed'),'false')
    await tap(p,'coin44EUR');await tap(p,'home');assert.equal((await p.locator('.cash').innerText()).replace(/\s/g,' '),'3125 €')
    await p.reload();assert.match(await text(p),/€/);assert.doesNotMatch(await text(p),/Play the match/i)
-   await tap(p,'settings');await tap(p,'lang44en');await tap(p,'club');assert.match(await text(p),/Targets and bonuses/i)
+   await tap(p,'settings');await speak(p,'en');await tap(p,'club');assert.match(await text(p),/Targets and bonuses/i)
    assert.doesNotMatch(await saved(),/League|Forward|Round/)
    assert.ok(JSON.parse(await saved()).role==='Napastnik')
    await p.context().close()
@@ -76,7 +77,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
    const f=await(await p.waitForSelector('#arena')).contentFrame()
    await f.waitForSelector('#feed .team28');await f.waitForFunction(()=>/referee|starts|begins/i.test(document.querySelector('#feed').innerText))
    const said=await f.evaluate(()=>document.querySelector('#feed').innerText);assert.match(said,/Live/i);assert.match(said,/Intensity/i)
-   assert.match(await f.evaluate(()=>getComputedStyle(document.querySelector('#act31'),'::after').content),/Tap to skip|none/)
+   assert.match(await f.evaluate(()=>getComputedStyle(document.querySelector('#act31'),'::after').content),/Tap to (skip|speed up)|none/)
    const kit=await f.evaluate(()=>[window.otCareer.clear44,window.otCareer.kit.home,window.otCareer.kit.away]);const {ratio44}=await import('./ease44.mjs')
    assert.equal(kit[0],true);assert.ok(ratio44(kit[1],kit[2])>=3);await shot(p,'match')
    await p.context().close()

@@ -2,19 +2,22 @@
 // from ios/languages.mjs, so both shops say the same; what differs stands here.
 import {readFileSync} from 'node:fs'
 import {languages} from '../ios/languages.mjs'
+import {texts} from '../ios/store.mjs'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
-// The languages of the game itself: purchases, news of a version and pictures come in these two.
+// Pictures come in these two languages, purchases in all the languages of the game.
 export const locales=[['en-US','en'],['pl-PL','pl']]
+export const tongues=[...locales,['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it']]
 // The languages of the page. Google shows the pictures of en-US wherever a language has none.
 export const pages=[['en-US','en-US'],['pl-PL','pl'],['en-GB','en'],['de-DE','de-DE'],['fr-FR','fr-FR'],['es-ES','es-ES'],['es-419','es-MX'],['it-IT','it'],['pt-BR','pt-BR']]
-export const title='One-Touch: Football Career'
+// The same names as in the App Store.
+export const title=lang=>languages.find(l=>l.locale===lang)?.name||texts().find(l=>l.locale===({en:'en-GB'}[lang]||lang)).name
 // At most 80 letters.
 export const short={
   en:'Start on trial at sixteen. Aim, touch the ball and live a footballer’s career.',
   pl:'Zacznij od testów w akademii. Celuj, dotknij piłki i przeżyj karierę piłkarza.',
   'en-US':'Start on trial at sixteen. Aim, touch the ball and live a soccer player’s life.',
   'de-DE':'Mit 16 zum Probetraining. Ziele, triff den Ball und lebe eine Fußballkarriere.',
-  'fr-FR':'À l’essai à seize ans. Visez, frappez le ballon, vivez une carrière de foot.',
+  'fr-FR':'À l’essai à seize ans. Vise, frappe le ballon et vis une carrière de foot.',
   'es-ES':'A prueba con 16 años. Apunta, toca el balón y vive la vida de un futbolista.',
   'es-MX':'A prueba a los 16 años. Apunta, toca el balón y vive la vida de un futbolista.',
   it:'In prova a sedici anni. Mira, tocca il pallone e vivi la vita di un calciatore.',
@@ -25,7 +28,7 @@ const phones={
   en:['IPHONE AND IPAD','PHONE AND TABLET\nYour career moves between devices through Google Play Games, where 44 achievements and four leaderboards wait too. On a tablet and an open foldable the game uses the whole screen, upright and on its side.'],
   pl:['IPHONE I IPAD','TELEFON I TABLET\nKariera wędruje między urządzeniami przez Gry Google Play, gdzie czekają też 44 osiągnięcia i cztery rankingi. Na tablecie i rozłożonym telefonie gra wykorzystuje cały ekran, w pionie i w poziomie.'],
   'de-DE':['IPHONE UND IPAD','SMARTPHONE UND TABLET\nDeine Karriere wandert über Google Play Spiele von Gerät zu Gerät. Dort warten auch 44 Erfolge und vier Bestenlisten. Auf Tablets und aufgeklappten Geräten nutzt das Spiel den ganzen Bildschirm.'],
-  'fr-FR':['IPHONE ET IPAD','TÉLÉPHONE ET TABLETTE\nVotre carrière passe d’un appareil à l’autre avec Google Play Jeux, où 44 succès et quatre classements vous attendent aussi. Sur une tablette ou un téléphone déplié, le jeu occupe tout l’écran.'],
+  'fr-FR':['IPHONE ET IPAD','TÉLÉPHONE ET TABLETTE\nTa carrière passe d’un appareil à l’autre avec Google Play Jeux, où 44 succès et quatre classements t’attendent aussi. Sur une tablette ou un téléphone déplié, le jeu occupe tout l’écran.'],
   'es-ES':['IPHONE Y IPAD','MÓVIL Y TABLET\nTu carrera pasa de un dispositivo a otro con Google Play Juegos, donde también te esperan 44 logros y cuatro clasificaciones. En una tablet o un plegable abierto, el juego usa toda la pantalla.'],
   'es-MX':['IPHONE Y IPAD','CELULAR Y TABLET\nTu carrera pasa de un dispositivo a otro con Google Play Juegos, donde también te esperan 44 logros y cuatro tablas de posiciones. En una tablet o un plegable abierto, el juego usa toda la pantalla.'],
   it:['IPHONE E IPAD','TELEFONO E TABLET\nLa carriera passa da un dispositivo all’altro con Google Play Giochi, dove ti aspettano anche 44 obiettivi e quattro classifiche. Su un tablet o un pieghevole aperto il gioco usa tutto lo schermo.'],

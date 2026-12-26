@@ -1,17 +1,17 @@
 // The App Store page in languages beyond Polish and British English (APP_STORE.md):
 // node ios/languages.mjs <directory with key.json>
-// Words of the name (one, touch, football, career) are never repeated in the keywords:
-// Apple already counts them. Every description says near the top which languages the game speaks.
+// Every language has its own name after "One-Touch:". Words of the name and of the line below
+// it are never repeated in the keywords: Apple already counts them. The game itself speaks
+// each of these languages since version 78, and every description says so near the top.
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 import {pictures} from './store.mjs'
-export const name='One-Touch: Football Career'
 const privacy='https://one-touch-game.pl/en/privacy/',help='https://one-touch-game.pl/en/'
 export const languages=[
-{locale:'en-US',subtitle:'Soccer player life simulator',
+{locale:'en-US',name:'One-Touch: Soccer Career',subtitle:'Football player life simulator',
 keywords:'striker,kick,penalty,goal,shoot,dribble,league,cup,transfer,coach,academy,legend,story,rpg,offline',
 promotionalText:'You are sixteen and have one trial at an academy. The rest depends on what you do on the field and off it.',
 description:`You start at sixteen, on trial at a soccer academy. You finish as a legend, or as someone who could have been one.
@@ -38,15 +38,15 @@ IPHONE AND IPAD
 Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 
 FAIR PLAY
-You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English and Polish.
+You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian and Polish.
 
 Clubs, competitions and players are fictional.`},
-{locale:'de-DE',subtitle:'Fußball-Karriere-Simulator',
-keywords:'fussball,fußballer,profi,spieler,stürmer,elfmeter,freistoß,liga,pokal,transfer,trainer,offline',
+{locale:'de-DE',name:'One-Touch: Fußball-Karriere',subtitle:'Simulator: Leben als Fußballer',
+keywords:'fussball,profi,spieler,stürmer,elfmeter,freistoß,liga,pokal,transfer,trainer,tor,offline',
 promotionalText:'Du bist sechzehn und hast ein einziges Probetraining. Alles Weitere hängt davon ab, was du auf dem Platz und daneben tust.',
 description:`Du beginnst mit sechzehn beim Probetraining einer Akademie. Du endest als Legende oder als jemand, der eine hätte werden können.
 
-Das Spiel ist auf Englisch und Polnisch.
+Das ganze Spiel ist auf Deutsch, außerdem auf Englisch, Spanisch, Französisch, Italienisch, Portugiesisch und Polnisch.
 
 AUF DEM PLATZ
 Du spielst nur deine eigenen Szenen: Schüsse, Pässe, Dribblings, Zweikämpfe, Freistöße und Elfmeter. Du ziehst den Pfeil, wählst Richtung und Kraft und dann den Punkt am Ball. Wind, Regen, Schnee, Müdigkeit und dein Gegenspieler zählen mit. Ein Spiel dauert rund anderthalb Minuten.
@@ -70,41 +70,41 @@ FAIR
 Siege kann man hier nicht kaufen. Werbung kann deinen Lohn verdoppeln, wenn du es willst. Ab der zweiten Saison erscheint außerdem alle fünf Spiele eine kurze Werbung, und One Touch Pro entfernt sie ganz. Das Spiel läuft offline und ohne Konto.
 
 Vereine, Wettbewerbe und Spieler sind erfunden.`},
-{locale:'fr-FR',subtitle:'Simulateur de carrière de foot',
-keywords:'footballeur,joueur,buteur,but,penalty,coup franc,ligue,coupe,transfert,entraineur,vie,hors ligne',
-promotionalText:'Vous avez seize ans et un seul essai dans une académie. La suite dépend de ce que vous ferez sur le terrain et en dehors.',
-description:`Vous commencez à seize ans, à l'essai dans une académie. Vous finissez en légende, ou comme celui qui aurait pu en devenir une.
+{locale:'fr-FR',name:'One-Touch: Carrière de Foot',subtitle:'Simulateur de footballeur',
+keywords:'football,joueur,buteur,but,penalty,coup franc,ligue,coupe,transfert,entraineur,vie,hors ligne',
+promotionalText:'Tu as seize ans et un seul essai dans un centre de formation. La suite dépend de ce que tu feras sur le terrain et en dehors.',
+description:`Tu commences à seize ans, à l'essai dans un centre de formation. Tu finis en légende, ou comme celui qui aurait pu en devenir une.
 
-Le jeu est en anglais et en polonais.
+Tout le jeu est en français. Il existe aussi en anglais, espagnol, portugais, allemand, italien et polonais.
 
 LE TERRAIN
-Vous ne jouez que vos propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Tirez la flèche, choisissez la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et votre défenseur comptent. Un match dure environ une minute et demie.
+Tu ne joues que tes propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Tire la flèche, choisis la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et ton défenseur comptent. Un match dure environ une minute et demie.
 
 LES RELATIONS
-L'entraîneur, le vestiaire, les supporters et les sponsors se souviennent de ce que vous faites. La confiance de l'entraîneur vous donne une place dans l'équipe. Sans elle, c'est le banc.
+L'entraîneur, le vestiaire, les supporters et les sponsors se souviennent de ce que tu fais. La confiance de l'entraîneur te donne une place dans l'équipe. Sans elle, c'est le banc.
 
 LA VIE PRIVÉE
-La famille, un ami d'enfance, une petite amie, une maison et les études. Entre deux matchs, vous avez une soirée libre et vous décidez à qui vous la donnez.
+La famille, un ami d'enfance, une petite amie, une maison et les études. Entre deux matchs, tu as une soirée libre et tu décides à qui tu la donnes.
 
 LES CHOIX
-Des centaines de questions venues du vestiaire, des médias et de la maison. Vos réponses ont un prix, et certaines reviennent des années plus tard.
+Des centaines de questions venues du vestiaire, des médias et de la maison. Tes réponses ont un prix, et certaines reviennent des années plus tard.
 
 LA CARRIÈRE
 Six pays, 21 championnats et plus de 500 clubs imaginaires. Montées, descentes, coupes, équipe nationale, transferts, négociations, blessures et un match d'adieu. Plus de 1100 médailles à gagner.
 
 IPHONE ET IPAD
-Votre carrière passe d'un appareil à l'autre avec iCloud. 44 succès et quatre classements vous attendent dans Game Center.
+Ta carrière passe d'un appareil à l'autre avec iCloud. 44 succès et quatre classements t'attendent dans Game Center.
 
 FRANC JEU
-On n'achète pas la victoire ici. Une publicité peut doubler votre salaire si vous le demandez. À partir de la deuxième saison, une courte publicité apparaît aussi tous les cinq matchs, et One Touch Pro les supprime toutes. Le jeu fonctionne hors ligne et sans compte.
+On n'achète pas la victoire ici. Une publicité peut doubler ton salaire si tu le demandes. À partir de la deuxième saison, une courte publicité apparaît aussi tous les cinq matchs, et One Touch Pro les supprime toutes. Le jeu fonctionne hors ligne et sans compte.
 
 Les clubs, les compétitions et les joueurs sont imaginaires.`},
-{locale:'es-ES',subtitle:'Vida y carrera de futbolista',
-keywords:'futbol,fútbol,jugador,delantero,gol,penalti,tiro libre,liga,copa,fichajes,entrenador,simulador',
+{locale:'es-ES',name:'One-Touch: Carrera de Fútbol',subtitle:'Simulador: vida de futbolista',
+keywords:'futbol,jugador,delantero,gol,penalti,tiro libre,liga,copa,fichajes,entrenador,cantera,offline',
 promotionalText:'Tienes dieciséis años y una sola prueba en una academia. El resto depende de lo que hagas en el campo y fuera de él.',
 description:`Empiezas con dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
 
-El juego está en inglés y en polaco.
+Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán y polaco.
 
 EL CAMPO
 Juegas solo tus propias jugadas: disparos, pases, regates, entradas, tiros libres y penaltis. Tiras de la flecha, eliges la dirección y la potencia, y después el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
@@ -128,12 +128,12 @@ JUEGO LIMPIO
 Aquí no se compran victorias. Un anuncio puede doblar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
 
 Los clubes, las competiciones y los jugadores son ficticios.`},
-{locale:'es-MX',subtitle:'Vida y carrera de futbolista',
-keywords:'futbol,fútbol,jugador,delantero,gol,penal,tiro libre,liga,copa,fichajes,entrenador,simulador,soccer',
+{locale:'es-MX',name:'One-Touch: Carrera de Fútbol',subtitle:'Simulador: vida de futbolista',
+keywords:'futbol,jugador,delantero,gol,penal,tiro libre,liga,copa,fichajes,entrenador,soccer,offline',
 promotionalText:'Tienes dieciséis años y una sola prueba en una academia. Lo demás depende de lo que hagas en la cancha y fuera de ella.',
 description:`Empiezas a los dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
 
-El juego está en inglés y en polaco.
+Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán y polaco.
 
 LA CANCHA
 Juegas solo tus propias jugadas: tiros, pases, regates, barridas, tiros libres y penales. Jalas la flecha, eliges la dirección y la potencia, y luego el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
@@ -157,12 +157,12 @@ JUEGO LIMPIO
 Aquí no se compran victorias. Un anuncio puede duplicar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
 
 Los clubes, las competencias y los jugadores son ficticios.`},
-{locale:'it',subtitle:'Vita e carriera da calciatore',
-keywords:'calcio,giocatore,attaccante,gol,rigore,punizione,campionato,coppa,mercato,allenatore,simulatore',
+{locale:'it',name:'One-Touch: Carriera nel Calcio',subtitle:'Simulatore: vita da calciatore',
+keywords:'giocatore,attaccante,gol,rigore,punizione,campionato,coppa,mercato,allenatore,bomber,offline',
 promotionalText:'Hai sedici anni e un solo provino in un’accademia. Il resto dipende da quello che farai in campo e fuori.',
 description:`Cominci a sedici anni, in prova in un'accademia. Finisci da leggenda, o da chi avrebbe potuto diventarlo.
 
-Il gioco è in inglese e in polacco.
+Tutto il gioco è in italiano. C'è anche in inglese, spagnolo, portoghese, francese, tedesco e polacco.
 
 IL CAMPO
 Giochi solo le tue azioni: tiri, passaggi, dribbling, contrasti, punizioni e rigori. Tiri la freccia, scegli la direzione e la potenza, poi il punto del pallone. Contano il vento, la pioggia, la neve, la stanchezza e chi ti marca. Una partita dura circa un minuto e mezzo.
@@ -186,12 +186,12 @@ GIOCO PULITO
 Qui le vittorie non si comprano. Una pubblicità può raddoppiare lo stipendio, se lo chiedi tu. Dalla seconda stagione compare anche una breve pubblicità ogni cinque partite, e One Touch Pro le toglie tutte. Il gioco funziona senza connessione e senza account.
 
 Club, competizioni e giocatori sono inventati.`},
-{locale:'pt-BR',subtitle:'Vida e carreira de jogador',
-keywords:'futebol,atacante,gol,pênalti,falta,liga,copa,transferência,técnico,simulador,craque,offline',
+{locale:'pt-BR',name:'One-Touch: Carreira no Futebol',subtitle:'Simulador de vida de jogador',
+keywords:'atacante,gol,pênalti,falta,liga,copa,transferência,técnico,craque,boleiro,offline',
 promotionalText:'Você tem dezesseis anos e um único teste na academia. O resto depende do que você fizer dentro e fora de campo.',
 description:`Você começa aos dezesseis anos, em teste numa academia. Termina como lenda, ou como alguém que poderia ter sido uma.
 
-O jogo está em inglês e polonês.
+O jogo inteiro está em português do Brasil. Também está em inglês, espanhol, francês, italiano, alemão e polonês.
 
 O CAMPO
 Você joga só os seus próprios lances: chutes, passes, dribles, desarmes, faltas e pênaltis. Puxe a seta, escolha a direção e a força e depois o ponto da bola. Contam o vento, a chuva, a neve, o cansaço e quem marca você. Uma partida dura cerca de um minuto e meio.
@@ -228,7 +228,7 @@ export async function fill(ask,say=console.log){
     return (await ask('v1/'+type,'POST',{data:{type,attributes:{locale,...attributes},relationships:{[parent]:link(parent+'s',id)}}})).data.id
   }
   for(const l of languages){
-    await put('v1/appInfos/'+info.id+'/appInfoLocalizations?limit=50','appInfoLocalizations','appInfo',info.id,l.locale,{name,subtitle:l.subtitle,privacyPolicyUrl:privacy})
+    await put('v1/appInfos/'+info.id+'/appInfoLocalizations?limit=50','appInfoLocalizations','appInfo',info.id,l.locale,{name:l.name,subtitle:l.subtitle,privacyPolicyUrl:privacy})
     const place=await put('v1/appStoreVersions/'+version.id+'/appStoreVersionLocalizations?limit=50','appStoreVersionLocalizations','appStoreVersion',version.id,l.locale,{description:l.description,keywords:l.keywords,promotionalText:l.promotionalText,supportUrl:help,marketingUrl:help})
     // The United States get their own set. The other languages show the pictures of the main one.
     if(l.locale==='en-US')await pictures(ask,place,l.locale,fetch,say)

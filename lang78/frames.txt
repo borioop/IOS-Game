@@ -1,0 +1,56 @@
+# Polish | es | pt | de | fr | it. {} any words, {#} a number, {1} the first of them, {1o} {1a} its ordinal, {1?one:many}.
+{#}. miejsce|{1o} puesto|{1o} lugar|Platz {1}|{1a} place|{1o} posto
+{#}. miejsce, {}|{1o} puesto, {2}|{1o} lugar, {2}|Platz {1}, {2}|{1a} place, {2}|{1o} posto, {2}
+{#}. miejscu|{1o} puesto|{1o} lugar|Platz {1}|{1a} place|{1o} posto
+cel {#}.|objetivo: {1o}|meta: {1o}|Ziel: Platz {1}|objectif : {1a}|obiettivo: {1o}
+{#}. siła ligi|{1o} de la liga en nivel|{1o} da liga em força|Nr. {1} der Liga nach Stärke|{1a} force du championnat|{1a} forza del campionato
+{#}. poziom|{1a} división|{1a} divisão|{1}. Liga|{1a} division|{1a} divisione
+{#}. poziom rozgrywkowy|{1a} división|{1a} divisão|{1}. Liga|{1a} division|{1a} divisione
+{#} sez.|{1} {1?temporada:temporadas}|{1} {1?temporada:temporadas}|{1} {1?Saison:Saisons}|{1} {1?saison:saisons}|{1} {1?stagione:stagioni}
+Umowa na {#} sez.|Contrato: {1} {1?temporada:temporadas}|Contrato: {1} {1?temporada:temporadas}|Vertrag: {1} {1?Saison:Saisons}|Contrat : {1} {1?saison:saisons}|Contratto: {1} {1?stagione:stagioni}
+do końca {#}|hasta el final de {1}|até o fim de {1}|bis Ende {1}|jusqu’à la fin de {1}|fino al termine del {1}
+{#} rok|{1} año|{1} ano|{1} Jahr|{1} an|{1} anno
+{#} lata|{1} años|{1} anos|{1} Jahre|{1} ans|{1} anni
+{#} lat|{1} años|{1} anos|{1} Jahre|{1} ans|{1} anni
+{}, {#} lat|{1}, {2} años|{1}, {2} anos|{1}, {2} Jahre|{1}, {2} ans|{1}, {2} anni
+{}, {#} lata|{1}, {2} años|{1}, {2} anos|{1}, {2} Jahre|{1}, {2} ans|{1}, {2} anni
+{#} mies.|{1} {1?mes:meses}|{1} {1?mês:meses}|{1} {1?Monat:Monate}|{1} mois|{1} {1?mese:mesi}
+{#} wyst.|{1} {1?partido:partidos}|{1} {1?jogo:jogos}|{1} {1?Spiel:Spiele}|{1} {1?match:matchs}|{1} {1?presenza:presenze}
+próba {#} z {#}|intento {1} de {2}|tentativa {1} de {2}|Versuch {1} von {2}|essai {1} sur {2}|tentativo {1} di {2}
+Noga prawa|Diestro|Destro|Rechtsfuß|Droitier|Destro
+Noga lewa|Zurdo|Canhoto|Linksfuß|Gaucher|Mancino
+Ocena ogólna {#} na 100|Valoración global: {1} de 100|Nota geral: {1} de 100|Gesamtstärke: {1} von 100|Niveau général : {1} sur 100|Valutazione generale: {1} su 100
+{#} pensji|{1} sueldos|{1} salários|{1} Gehälter|{1} salaires|{1} stipendi
+Poziom {#}|Nivel {1}|Nível {1}|Stufe {1}|Niveau {1}|Livello {1}
+{#} / {#} do poziomu {#}|{1} / {2} para el nivel {3}|{1} / {2} para o nível {3}|{1} / {2} bis Stufe {3}|{1} / {2} pour le niveau {3}|{1} / {2} per il livello {3}
+Zaufanie {#} do {#}|Confianza: de {1} a {2}|Confiança: de {1} a {2}|Vertrauen: {1} bis {2}|Confiance : de {1} à {2}|Fiducia: da {1} a {2}
+Do zdobycia {#} do {#}|En juego: de {1} a {2}|Em jogo: de {1} a {2}|Zu holen: {1} bis {2}|En jeu : de {1} à {2}|In palio: da {1} a {2}
+Średnia ocen {#} robi wrażenie na naszych skautach|Una nota media de {1} impresiona a nuestros ojeadores|Média de {1} nas notas impressiona nossos olheiros|Ein Notenschnitt von {1} beeindruckt unsere Scouts|Une moyenne de {1} impressionne nos recruteurs|Una media voto di {1} ha colpito i nostri osservatori
+Średnia ocen {#} robi wrażenie na naszych skautach.|Una nota media de {1} impresiona a nuestros ojeadores.|Média de {1} nas notas impressiona nossos olheiros.|Ein Notenschnitt von {1} beeindruckt unsere Scouts.|Une moyenne de {1} impressionne nos recruteurs.|Una media voto di {1} ha colpito i nostri osservatori.
+Do odznaki „{}” brakuje {#} medalu.|Falta {2} medalla para la insignia „{1}”.|Falta {2} medalha para o emblema „{1}”.|Noch {2} Medaille bis zum Abzeichen „{1}”.|Encore {2} médaille pour l’insigne „{1}”.|Manca {2} medaglia per il distintivo „{1}”.
+Do odznaki „{}” brakuje {#} medali.|Faltan {2} medallas para la insignia „{1}”.|Faltam {2} medalhas para o emblema „{1}”.|Noch {2} Medaillen bis zum Abzeichen „{1}”.|Encore {2} médailles pour l’insigne „{1}”.|Mancano {2} medaglie per il distintivo „{1}”.
+Do kolejnej gwiazdki brakuje: {}|Para la próxima estrella te falta: {1}|Para a próxima estrela falta: {1}|Bis zum nächsten Stern fehlt: {1}|Pour la prochaine étoile, il te manque : {1}|Per la prossima stella ti manca: {1}
+1. lub 2. liga|1.ª o 2.ª división|1ª ou 2ª divisão|1. oder 2. Liga|1re ou 2e division|1ª o 2ª divisione
+1. liga|1.ª división|1ª divisão|1. Liga|1re division|1ª divisione
+Po zeszłym sezonie chce forów: {#} na start.|Tras la temporada pasada pide ventaja: {1} de salida.|Depois da última temporada, quer vantagem: {1} de saída.|Nach der letzten Saison will er einen Vorsprung: {1} zum Start.|Après la saison passée, il veut de l’avance : {1} au départ.|Dopo la scorsa stagione vuole un vantaggio: {1} in partenza.
+Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Media de tus relaciones en el club y en casa. La más floja: {1} {2}|Média das relações no clube e em casa. A mais fraca: {1} {2}|Schnitt deiner Beziehungen im Verein und zu Hause. Die schwächste: {1} {2}|Moyenne de tes relations au club et à la maison. La plus faible : {1} {2}|Media dei rapporti nel club e a casa. Il più debole: {1} {2}
+{#} z {#}|{1} de {2}|{1} de {2}|{1} von {2}|{1} sur {2}|{1} su {2}
+poziom {#} z {#}|nivel {1} de {2}|nível {1} de {2}|Stufe {1} von {2}|niveau {1} sur {2}|livello {1} su {2}
+Ukończ testy na trzy gwiazdki|Completa la prueba con tres estrellas|Passe na peneira com três estrelas|Schließe das Probetraining mit drei Sternen ab|Réussis l’essai avec trois étoiles|Supera il provino con tre stelle
+Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisión {1} de {2} pts, entrenamiento {3}%, descanso {4}% de energía|Precisão {1} de {2} pts, treino {3}%, descanso {4}% de energia|Genauigkeit {1} von {2} Pkt., Training {3}%, Erholung {4}% Energie|Précision {1} sur {2} pts, entraînement {3}%, repos {4}% d’énergie|Precisione {1} su {2} pt, allenamento {3}%, riposo {4}% di energia
+od {#} mecz bez spotkania, więź słabnie|{1} partido sin veros, el vínculo se enfría|{1} jogo sem se ver, o laço enfraquece|seit {1} Spiel nicht gesehen, die Bindung lässt nach|{1} match sans vous voir, le lien faiblit|{1} partita senza vedervi, il legame si indebolisce
+od {#} mecze bez spotkania, więź słabnie|{1} partidos sin veros, el vínculo se enfría|{1} jogos sem se ver, o laço enfraquece|seit {1} Spielen nicht gesehen, die Bindung lässt nach|{1} matchs sans vous voir, le lien faiblit|{1} partite senza vedervi, il legame si indebolisce
+od {#} meczów bez spotkania, więź słabnie|{1} partidos sin veros, el vínculo se enfría|{1} jogos sem se ver, o laço enfraquece|seit {1} Spielen nicht gesehen, die Bindung lässt nach|{1} matchs sans vous voir, le lien faiblit|{1} partite senza vedervi, il legame si indebolisce
+{#} mecz temu|hace {1} partido|há {1} jogo|vor {1} Spiel|il y a {1} match|{1} partita fa
+{#} mecze temu|hace {1} partidos|há {1} jogos|vor {1} Spielen|il y a {1} matchs|{1} partite fa
+{#} meczów temu|hace {1} partidos|há {1} jogos|vor {1} Spielen|il y a {1} matchs|{1} partite fa
+{#} dni temu|hace {1} días|há {1} dias|vor {1} Tagen|il y a {1} jours|{1} giorni fa
+do końca {#}/{#}|hasta el final de {1}/{2}|até o fim de {1}/{2}|bis Ende {1}/{2}|jusqu’à la fin de {1}/{2}|fino al termine del {1}/{2}
+umowa do końca {#}/{#}|contrato hasta el final de {1}/{2}|contrato até o fim de {1}/{2}|Vertrag bis Ende {1}/{2}|contrat jusqu’à la fin de {1}/{2}|contratto fino al termine del {1}/{2}
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Sobre el papel sois el {1o} de {2}. El míster {3} no cree en los papeles.|No papel, vocês são o {1o} de {2}. O técnico {3} não acredita em papel.|Auf dem Papier seid ihr {1}. von {2}. Trainer {3} glaubt nicht an Papier.|Sur le papier, vous êtes {1o}s sur {2}. Le coach {3} ne croit pas au papier.|Sulla carta siete {1o} su {2}. Mister {3} alla carta non crede.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Sobre el papel sois el {1o} de {2}. El míster {3} quiere que el papel diga la verdad.|No papel, vocês são o {1o} de {2}. O técnico {3} quer que o papel diga a verdade.|Auf dem Papier seid ihr {1}. von {2}. Trainer {3} will, dass das Papier recht behält.|Sur le papier, vous êtes {1o}s sur {2}. Le coach {3} veut que le papier dise vrai.|Sulla carta siete {1o} su {2}. Mister {3} vuole che la carta dica il vero.
+Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duży tort.|El próximo será tu partido número {1}. El club prepara un brazalete y una tarta enorme.|O próximo será o seu jogo de número {1}. O clube prepara uma braçadeira e um bolo enorme.|Das nächste Spiel ist dein {1}. als Profi. Der Verein bereitet eine Binde und eine riesige Torte vor.|Le prochain match sera ton {1o} en carrière. Le club prépare un brassard et un énorme gâteau.|La prossima sarà la tua partita numero {1}. Il club prepara una fascia e una torta enorme.
+{#} goli w {#} meczach. Takich liczb nie da się przeoczyć.|{1} goles en {2} partidos. Números así no pasan desapercibidos.|{1} gols em {2} jogos. Números assim não passam despercebidos.|{1} Tore in {2} Spielen. Solche Zahlen übersieht niemand.|{1} buts en {2} matchs. Des chiffres pareils, ça ne passe pas inaperçu.|{1} gol in {2} partite. Numeri così non passano inosservati.
+{#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} goles en {2} partidos. Números así no pasan desapercibidos.|{1} gols em {2} jogos. Números assim não passam despercebidos.|{1} Tore in {2} Spielen. Solche Zahlen übersieht niemand.|{1} buts en {2} matchs. Des chiffres pareils, ça ne passe pas inaperçu.|{1} gol in {2} partite. Numeri così non passano inosservati.
+miejsce {#} lub wyżej|puesto {1} o mejor|{1o} lugar ou melhor|Platz {1} oder besser|{1a} place ou mieux|{1o} posto o meglio
+regeneracja {#}%|recup. {1}%|recup. {1}%|Erholung {1}%|récup. {1}%|recupero {1}%

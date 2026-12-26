@@ -179,7 +179,7 @@ body.replaying #reset,body.replaying #menu{display:none}
 #act31{display:grid;justify-items:center;align-content:end;gap:8px;width:100%;min-height:62px;padding:8px 12px 0;border-top:1px solid #ffffff1c}
 #feed #go{font-size:23px;padding:11px 34px;min-height:48px}
 #feed #go[hidden]{display:block;visibility:hidden}
-#act31{position:relative}#act31:has(#go[hidden]):after{content:'Dotknij, aby przewinąć';position:absolute;bottom:18px;font:600 13px system-ui;color:#a9c3e4;pointer-events:none}html[lang=en] #act31:has(#go[hidden]):after{content:'Tap to skip'}
+#act31{position:relative}#act31:has(#go[hidden]):after{content:var(--skip78,'Dotknij, aby przewinąć');position:absolute;bottom:18px;font:600 13px system-ui;color:#a9c3e4;pointer-events:none}
 .break31{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(100%,496px)}
 .break31 p{grid-column:1/-1;margin:0;padding:8px 12px;border-radius:8px;font:700 14px system-ui;color:#fff;background:linear-gradient(90deg,#17865d var(--left,100%),#16294a var(--left,100%))}
 #feed .break31 button{min-height:48px;padding:8px 4px;border-radius:9px;clip-path:none;background:#10254a;border:1px solid #4a6ea1;font-size:14px}
