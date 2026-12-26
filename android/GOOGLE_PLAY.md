@@ -39,7 +39,16 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 6. Play Console → **Użytkownicy i uprawnienia → Zaproś nowych użytkowników**, wklej ten adres, dodaj aplikację One-Touch i zaznacz wszystkie uprawnienia aplikacji. Zaproś.
 7. Wyślij mi pobrany plik w rozmowie, tak jak wcześniej klucz Apple. Nie wysyłaj go nikomu innemu.
 
-## 5. Gra, strona i zakupy (JA)
+## 5. Gra, strona i zakupy
+
+**Pierwszą paczkę wgrywasz TY**, bo dopiero z niej Google poznaje identyfikator `pl.borioop.onetouch` i zaczyna wpuszczać program:
+
+1. Play Console → **Testuj i publikuj → Test wewnętrzny → Utwórz nową wersję**.
+2. Przy pytaniu o podpisywanie zostaw domyślne podpisywanie przez Google.
+3. Przeciągnij plik `one-touch.aab`, który dostałeś ode mnie. **Dalej → Zapisz i opublikuj**.
+4. W zakładce **Testerzy** dodaj swój adres Google i kogoś z Androidem.
+
+Resztę robię JA:
 
 ```bash
 bash android/sign.sh <folder z kluczem> <rozpakowany android.zip> <folder na wynik>
@@ -48,7 +57,7 @@ node android/play.mjs <folder z google.json> page
 node android/play.mjs <folder z google.json> goods
 ```
 
-Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Pierwsza linia ją podpisuje, druga wysyła grę, trzecia teksty i grafiki po polsku i angielsku (`appstore/play`), czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc przycisk **Opublikuj w teście wewnętrznym** naciskasz TY.
+Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty i grafiki po polsku i angielsku (`appstore/play`), a czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
 
 Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce.
 
