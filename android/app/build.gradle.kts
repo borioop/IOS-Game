@@ -117,6 +117,8 @@ androidComponents {
 
 dependencies {
     implementation("androidx.activity:activity:1.13.1")
+    // Google Play brings an old copy of this one, and that one breaks the question about notifications.
+    implementation("androidx.fragment:fragment:1.8.9")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("com.android.billingclient:billing:9.2.1")

@@ -29,7 +29,7 @@ jobs:
         run: |
           ls -la outputs/apk/debug outputs/bundle/release || true
           sed -n '1,60p' reports/lint-results-debug.txt 2>/dev/null | cut -c1-260 || true
-          "$ANDROID_HOME"/build-tools/36.*/aapt2 dump permissions outputs/apk/debug/app-debug.apk | sort || true
+          "$(ls -d "$ANDROID_HOME"/build-tools/36.*/aapt2 | tail -1)" dump permissions outputs/apk/debug/app-debug.apk | sort || true
       - uses: actions/upload-artifact@v4
         with:
           name: android-build
