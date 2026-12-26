@@ -21,8 +21,10 @@
 - Wizja pomaga teraz tak samo w celności strzałów i podań.
 
 ## Sklep
-- Paczki mają 30, 120 i 360 pensji. Ceny zostały: 4,99, 14,99 i 29,99 zł.
+- Paczki mają 30, 120 i 360 pensji. Ceny zostały: 4,99, 14,99 i 29,99 zł. Trzy boty grały po 8 sezonów z największą paczką i bez niej: majątek rośnie nawet kilka razy, a OVR i liga prawie się nie zmieniają.
 
 ## Sprawdzenie
 `release66.test.mjs` porównuje lot strzału i podania dla 90 ustawień i pilnuje podcinki, pierścienia oraz bramkarza. `chip66-smoke.cjs` robi to samo palcem na 320, 390 i 1180 px.
 `release66.test.mjs` pilnuje, że wieczór jest jeden. `release66-smoke.cjs` przechodzi wszystkie trzy pola na 320, 375, 390 i 1180 px, po polsku i po angielsku. Kolejności w Rozgrywkach pilnuje `release63-smoke.cjs`.
+
+Przeszło 555 z 555 testów automatycznych i 68 z 68 prób w przeglądarce (sześć po powtórzeniu, bo komputer był przeciążony). W TestFlight jest wersja 0.66.0 (66.22.1).
