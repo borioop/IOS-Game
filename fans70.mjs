@@ -54,7 +54,7 @@ const count=list=>list.filter(t=>t.done).length+' / '+list.length
 export const invite70=btn=>'<div class="invite57 fans57"><span><small>Bądź z nami</small>Zobacz najładniejsze gole z gry?</span>'+btn('fans70','Zobacz')+btn('fans70no','Nie')+'</div>'
 export function panel70(names,kept,now,{btn}){
   const list=tasks70(names,kept,now)
-  return '<h3>Bądź z nami</h3><div class="center57">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
+  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
 }
 export function page70(names,kept,now,{btn,panorama}){
   const list=tasks70(names,kept,now)

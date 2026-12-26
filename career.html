@@ -925,7 +925,7 @@ main[data-page=preview]>section>[data-id=home]{margin-top:10px;text-align:center
 .toggle361 i:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:20px;background:#c9daf0;transition:transform .18s}
 .toggle361.on i{background:var(--lime)}.toggle361.on i:after{background:var(--ink);transform:translateX(28px)}
 .line57{margin:2px 4px 12px;font:500 13px/1.35 system-ui;color:#a9c6e8}
-.center57{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.center57 small{display:block;font:500 13px/1.3 system-ui;color:#a9c6e8}
+:is(.center57,.pair70){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}:is(.center57,.pair70) small{display:block;font:500 13px/1.3 system-ui;color:#a9c6e8}
 .copy57{margin:14px 0 0;padding:14px 16px;border-radius:12px;border-left:4px solid var(--lime);background:linear-gradient(112deg,#17345f,#0a1b38)}
 .copy57 small,.copy57 strong,.copy57 span,.copy57 b,.copy57 em{display:block}.copy57 small{font:16px/1.1 B;text-transform:uppercase;color:var(--lime)}
 .copy57 strong{margin:5px 0 3px;font:27px/1 B;text-transform:uppercase;overflow-wrap:anywhere}.copy57 span,.copy57 em{font:500 14px/1.35 system-ui;color:#b9d2ee}.copy57 b{margin:5px 0;font:650 15px/1.3 system-ui}
@@ -934,7 +934,7 @@ main[data-page=preview]>section>[data-id=home]{margin-top:10px;text-align:center
 .fans70 small{font:16px/1.1 B;color:var(--lime);text-transform:uppercase}.fans70 h4{margin:4px 0 5px;font:24px/1.03 B;text-transform:uppercase;color:#fff}.fans70 p{margin:0 0 11px;font-size:14px;line-height:1.4;color:#d3e4f8}.fans70 button{height:auto;min-height:48px;margin:auto 0 0;padding:8px 12px;font-size:20px}.fans70 .primary:after{display:none}.done70 i{filter:saturate(.35) brightness(.75)}.done70 small{color:#60e0a4}
 @media(min-width:700px){.fans70{grid-template-columns:1fr 1fr}}
 /* The smallest phones keep the way to the match on the first screen. */
-@media(max-height:640px){.fans57{display:none}}.center57 button:only-child{grid-column:1/-1}
+@media(max-height:640px){.fans57{display:none}}.pair70 button:only-child{grid-column:1/-1}
 .invite57 small{display:block;font:15px/1.2 B;text-transform:uppercase;color:var(--lime)}.invite57 button{min-width:52px;min-height:44px;padding:4px 10px}
 .home .day58{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:92%;min-height:44px;margin:0 4% 9px;padding:4px 12px;border:1px solid #35598c;border-left:4px solid var(--lime);border-radius:8px;background:#0b1d3ce6;color:#fff;text-align:left}
 .day58 span{min-width:0}.day58 small,.day58 strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day58 small{font:600 12px/1.2 system-ui;color:#b9d2ee}.day58 strong{font:18px/1.1 B;text-transform:uppercase}
@@ -19632,7 +19632,7 @@ const count=list=>list.filter(t=>t.done).length+' / '+list.length
 const invite70=btn=>'<div class="invite57 fans57"><span><small>Bądź z nami</small>Zobacz najładniejsze gole z gry?</span>'+btn('fans70','Zobacz')+btn('fans70no','Nie')+'</div>'
 function panel70(names,kept,now,{btn}){
   const list=tasks70(names,kept,now)
-  return '<h3>Bądź z nami</h3><div class="center57">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
+  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
 }
 function page70(names,kept,now,{btn,panorama}){
   const list=tasks70(names,kept,now)
