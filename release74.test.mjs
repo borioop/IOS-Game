@@ -8,7 +8,7 @@ import {train35} from './growth35.mjs'
 import {catalog,shopAction,shopPanel,news68,open68,part68,lifestyle} from './shop.mjs'
 import {goods68,sum68,gain74,most74} from './goods68.mjs'
 import {goods74} from './goods74.mjs'
-import {existsSync,readFileSync} from 'node:fs'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {set44,say44} from './lang44.mjs'
 const near=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 // A pass to one of the men in front, followed to its end.
@@ -47,6 +47,19 @@ test('v75: a man offside right beside the shooter does not spoil the shot',()=>{
   return {s,flown,a}
  }
  const close=scene(1.5);assert.ok(close.flown>4,'the shot gets away: '+close.flown)
+})
+test('v76: every shop card keeps its own height and its photo fills it',()=>{
+ const css=readFileSync(new URL('hub.template',import.meta.url),'utf8')
+ // A height set aside for cards off the screen stretched the whole shelf to 330 px.
+ assert.ok(!/content-visibility|contain-intrinsic/.test(css))
+ const shown=new Set()
+ for(const season of [1,8,20])for(const star of [0,5,8]){
+  const c=make(season);c.highStar=star;c.shop??={};c.shop.pairs={1:{left:1}};c.ties[2]=100
+  const cards=[...shopPanel(c).matchAll(/<div class="friendly offerPic ([^>]+)">/g)].map(m=>m[1]);assert.ok(cards.length>60)
+  for(const card of cards){const [,photo]=/^art36 a-([\w-]+)/.exec(card)||[];assert.ok(photo,'a shared sheet leaves black bands: '+card);assert.ok(existsSync(new URL('assets/a36-'+photo+'.webp',import.meta.url)),photo);shown.add(photo)}
+ }
+ // Every photo cut from a sheet is on some card.
+ assert.deepEqual(readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-(k-\w+)\.webp$/.exec(f)?.[1]??[]).filter(n=>!shown.has(n)),[])
 })
 test('v74: the man who goes for the ball is the one who gets there first',()=>{
  const s=build(setupOf(KINDS.findIndex(k=>k.name==='pass'),37),916,[0,0]),field=s.mates.filter(p=>!p.gk&&!p.extra);s.wind=0

@@ -365,16 +365,17 @@ export const scene50=name=>{const slot=slots.indexOf(name);return photos36[name]
 export function picture(id,name){
   if(photos36[name])return art36(photos36[name])
   const slot=slots.indexOf(name),n=Number(id.at(-1))
-  if(slot>=0)return 'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
-  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):'boots shot'+n
-  if(id.startsWith('buyDrink'))return 'drinks shot'+n
+  // v76: a file of its own for every photo, so it fills a card of any height.
+  if(slot>=0)return art36('k-rzecz'+slot)
+  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):art36('k-but'+n)
+  if(id.startsWith('buyDrink'))return art36('k-napoj'+n)
   // v62: a photo of its own for every brand in front of the camera and every rank of the staff.
   if(id.startsWith('buyShoot'))return art36(shoots62[name.split(' • ')[1]]||'sesja')
   const hired=/^buyHire([a-z]+)([12])$/.exec(id)
   if(hired)return art36(hired62[hired[1]][hired[2]-1])
-  if(id.startsWith('buyDeal'))return 'staff shot'+(3+n)
+  if(id.startsWith('buyDeal'))return art36('k-sztab'+(3+n))
   if(id.startsWith('buyHireagent'))return art36('agent')
-  return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
+  return art36({buyStock:'k-napoj5',buyHirecoach:'k-sztab0',buyHirephysio:'k-sztab1',buyHirepsy:'k-sztab2'}[id.replace(/\d$/,'')]||'k-sztab7')
 }
 const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),'Dla bliskich':art36('dla-bliskich'),Dziedzictwo:art36('dziedzictwo')}
 export function giftDrink46(c,why){

@@ -379,8 +379,7 @@ main>section{min-width:0;width:100%}
 .steps{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#031330db;border-radius:8px}
 .steps .step{margin:0;width:40px;height:42px;font:26px B;padding:0;background:transparent}
 .rail{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 0 12px 12px;scrollbar-color:#6f94be #102344;scrollbar-width:thin}
-/* v74: cards off the screen are not drawn, so a long shelf stays smooth. */
-.rail .product{content-visibility:auto;contain-intrinsic-size:300px 330px;flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
+.rail .product{flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
 .rail .product:last-child{margin-right:14%}.rail .offerPic{flex:1}
 
 .bank4{background-image:url(data:image/webp;base64,ASSET(threads16.webp))}

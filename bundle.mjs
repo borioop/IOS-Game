@@ -20,8 +20,10 @@ const side74=JSON.parse(readFileSync(new URL('side74.json',import.meta.url),'utf
 export const photoNames=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-([\w-]+)\.webp$/.exec(f)?.[1]??[]).sort()
 // A flat card cuts a photo at the top and bottom. Faces are high, these subjects are low.
 const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa','historia','czyste-konto','zareczyny','temat-34','temat-35','temat-55','temat-57','z-800','z-803','buty','sezon','opaska-kadry','powolanie','klucz-do-szafki','minuta-szczegolow','dziedzictwo','rekordy','styl-zycia','dzien-5','nastepne-spotkanie','prad','boisko','naprawa']
+// v76: on a tall card these need their right side, or the person or thing is cut.
+const right=['agent','kolec','dres','projektant','sala-trofeow']
 const plain52=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^([st]52-[\w-]+)\.webp$/.exec(f)?.[1]??[]).sort().map(n=>'.'+n+'{--art:url(data:image/webp;base64,ASSET('+n+'.webp))}')
-const photos=()=>[...plain52(),...photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+(n.slice(2) in side74&&n.startsWith('m-')?';--side:'+side74[n.slice(2)]*10+'%':'')+'}')].join('\n')
+const photos=()=>[...plain52(),...photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+(right.includes(n)?';--side:88%':'')+(n.startsWith('k-')?';--high:50%'+(n.startsWith('k-rzecz')?'':';--side:100%'):'')+(n.slice(2) in side74&&n.startsWith('m-')?';--side:'+side74[n.slice(2)]*10+'%':'')+'}')].join('\n')
 export const careerPage=engine=>read('hub.template')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
   .replace('/* ART36 */',photos)

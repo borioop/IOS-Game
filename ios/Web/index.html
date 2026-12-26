@@ -472,8 +472,7 @@ main>section{min-width:0;width:100%}
 .steps{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#031330db;border-radius:8px}
 .steps .step{margin:0;width:40px;height:42px;font:26px B;padding:0;background:transparent}
 .rail{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 0 12px 12px;scrollbar-color:#6f94be #102344;scrollbar-width:thin}
-/* v74: cards off the screen are not drawn, so a long shelf stays smooth. */
-.rail .product{content-visibility:auto;contain-intrinsic-size:300px 330px;flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
+.rail .product{flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
 .rail .product:last-child{margin-right:14%}.rail .offerPic{flex:1}
 
 .bank4{background-image:url(assets/threads16.webp)}
@@ -1053,7 +1052,7 @@ main .steps .step{width:44px;height:44px}
 .t52-tarcza{--art:url(assets/t52-tarcza.webp)}
 .t52-zagle{--art:url(assets/t52-zagle.webp)}
 .a-aero{--art:url(assets/a36-aero.webp)}
-.a-agent{--art:url(assets/a36-agent.webp)}
+.a-agent{--art:url(assets/a36-agent.webp);--side:88%}
 .a-agent-ekspert{--art:url(assets/a36-agent-ekspert.webp)}
 .a-agent-pro{--art:url(assets/a36-agent-pro.webp)}
 .a-akademia{--art:url(assets/a36-akademia.webp)}
@@ -1117,7 +1116,7 @@ main .steps .step{width:44px;height:44px}
 .a-dom-rodzicow{--art:url(assets/a36-dom-rodzicow.webp)}
 .a-dom-w-gorach{--art:url(assets/a36-dom-w-gorach.webp)}
 .a-dom-zuzy{--art:url(assets/a36-dom-zuzy.webp)}
-.a-dres{--art:url(assets/a36-dres.webp)}
+.a-dres{--art:url(assets/a36-dres.webp);--side:88%}
 .a-druga-ojczyzna{--art:url(assets/a36-druga-ojczyzna.webp)}
 .a-drugi-telefon{--art:url(assets/a36-drugi-telefon.webp)}
 .a-drugi-telefon-2{--art:url(assets/a36-drugi-telefon-2.webp)}
@@ -1196,6 +1195,52 @@ main .steps .step{width:44px;height:44px}
 .a-jeszcze-rok{--art:url(assets/a36-jeszcze-rok.webp)}
 .a-joga{--art:url(assets/a36-joga.webp)}
 .a-jubileusz{--art:url(assets/a36-jubileusz.webp)}
+.a-k-but0{--art:url(assets/a36-k-but0.webp);--high:50%;--side:100%}
+.a-k-but1{--art:url(assets/a36-k-but1.webp);--high:50%;--side:100%}
+.a-k-but2{--art:url(assets/a36-k-but2.webp);--high:50%;--side:100%}
+.a-k-but3{--art:url(assets/a36-k-but3.webp);--high:50%;--side:100%}
+.a-k-but4{--art:url(assets/a36-k-but4.webp);--high:50%;--side:100%}
+.a-k-but5{--art:url(assets/a36-k-but5.webp);--high:50%;--side:100%}
+.a-k-but6{--art:url(assets/a36-k-but6.webp);--high:50%;--side:100%}
+.a-k-but7{--art:url(assets/a36-k-but7.webp);--high:50%;--side:100%}
+.a-k-napoj0{--art:url(assets/a36-k-napoj0.webp);--high:50%;--side:100%}
+.a-k-napoj1{--art:url(assets/a36-k-napoj1.webp);--high:50%;--side:100%}
+.a-k-napoj2{--art:url(assets/a36-k-napoj2.webp);--high:50%;--side:100%}
+.a-k-napoj3{--art:url(assets/a36-k-napoj3.webp);--high:50%;--side:100%}
+.a-k-napoj4{--art:url(assets/a36-k-napoj4.webp);--high:50%;--side:100%}
+.a-k-napoj5{--art:url(assets/a36-k-napoj5.webp);--high:50%;--side:100%}
+.a-k-rzecz0{--art:url(assets/a36-k-rzecz0.webp);--high:50%}
+.a-k-rzecz1{--art:url(assets/a36-k-rzecz1.webp);--high:50%}
+.a-k-rzecz10{--art:url(assets/a36-k-rzecz10.webp);--high:50%}
+.a-k-rzecz11{--art:url(assets/a36-k-rzecz11.webp);--high:50%}
+.a-k-rzecz12{--art:url(assets/a36-k-rzecz12.webp);--high:50%}
+.a-k-rzecz13{--art:url(assets/a36-k-rzecz13.webp);--high:50%}
+.a-k-rzecz14{--art:url(assets/a36-k-rzecz14.webp);--high:50%}
+.a-k-rzecz15{--art:url(assets/a36-k-rzecz15.webp);--high:50%}
+.a-k-rzecz16{--art:url(assets/a36-k-rzecz16.webp);--high:50%}
+.a-k-rzecz17{--art:url(assets/a36-k-rzecz17.webp);--high:50%}
+.a-k-rzecz18{--art:url(assets/a36-k-rzecz18.webp);--high:50%}
+.a-k-rzecz19{--art:url(assets/a36-k-rzecz19.webp);--high:50%}
+.a-k-rzecz2{--art:url(assets/a36-k-rzecz2.webp);--high:50%}
+.a-k-rzecz20{--art:url(assets/a36-k-rzecz20.webp);--high:50%}
+.a-k-rzecz21{--art:url(assets/a36-k-rzecz21.webp);--high:50%}
+.a-k-rzecz22{--art:url(assets/a36-k-rzecz22.webp);--high:50%}
+.a-k-rzecz23{--art:url(assets/a36-k-rzecz23.webp);--high:50%}
+.a-k-rzecz3{--art:url(assets/a36-k-rzecz3.webp);--high:50%}
+.a-k-rzecz4{--art:url(assets/a36-k-rzecz4.webp);--high:50%}
+.a-k-rzecz5{--art:url(assets/a36-k-rzecz5.webp);--high:50%}
+.a-k-rzecz6{--art:url(assets/a36-k-rzecz6.webp);--high:50%}
+.a-k-rzecz7{--art:url(assets/a36-k-rzecz7.webp);--high:50%}
+.a-k-rzecz8{--art:url(assets/a36-k-rzecz8.webp);--high:50%}
+.a-k-rzecz9{--art:url(assets/a36-k-rzecz9.webp);--high:50%}
+.a-k-sztab0{--art:url(assets/a36-k-sztab0.webp);--high:50%;--side:100%}
+.a-k-sztab1{--art:url(assets/a36-k-sztab1.webp);--high:50%;--side:100%}
+.a-k-sztab2{--art:url(assets/a36-k-sztab2.webp);--high:50%;--side:100%}
+.a-k-sztab3{--art:url(assets/a36-k-sztab3.webp);--high:50%;--side:100%}
+.a-k-sztab4{--art:url(assets/a36-k-sztab4.webp);--high:50%;--side:100%}
+.a-k-sztab5{--art:url(assets/a36-k-sztab5.webp);--high:50%;--side:100%}
+.a-k-sztab6{--art:url(assets/a36-k-sztab6.webp);--high:50%;--side:100%}
+.a-k-sztab7{--art:url(assets/a36-k-sztab7.webp);--high:50%;--side:100%}
 .a-kabriolet{--art:url(assets/a36-kabriolet.webp)}
 .a-kamper{--art:url(assets/a36-kamper.webp)}
 .a-kanadyjska{--art:url(assets/a36-kanadyjska.webp);--high:62%}
@@ -1221,7 +1266,7 @@ main .steps .step{width:44px;height:44px}
 .a-kokarda{--art:url(assets/a36-kokarda.webp)}
 .a-kolacja{--art:url(assets/a36-kolacja.webp)}
 .a-kolacja-igor{--art:url(assets/a36-kolacja-igor.webp)}
-.a-kolec{--art:url(assets/a36-kolec.webp)}
+.a-kolec{--art:url(assets/a36-kolec.webp);--side:88%}
 .a-kolega{--art:url(assets/a36-kolega.webp)}
 .a-kolega-po-kontuzji{--art:url(assets/a36-kolega-po-kontuzji.webp)}
 .a-kolekcja-aut{--art:url(assets/a36-kolekcja-aut.webp)}
@@ -1644,7 +1689,7 @@ main .steps .step{width:44px;height:44px}
 .a-prezes{--art:url(assets/a36-prezes.webp)}
 .a-prezes-przy-oknie{--art:url(assets/a36-prezes-przy-oknie.webp)}
 .a-profesjonalista{--art:url(assets/a36-profesjonalista.webp)}
-.a-projektant{--art:url(assets/a36-projektant.webp)}
+.a-projektant{--art:url(assets/a36-projektant.webp);--side:88%}
 .a-proszek{--art:url(assets/a36-proszek.webp)}
 .a-prowizja{--art:url(assets/a36-prowizja.webp)}
 .a-przecena{--art:url(assets/a36-przecena.webp)}
@@ -1692,7 +1737,7 @@ main .steps .step{width:44px;height:44px}
 .a-rytm{--art:url(assets/a36-rytm.webp)}
 .a-rywal{--art:url(assets/a36-rywal.webp)}
 .a-sala{--art:url(assets/a36-sala.webp)}
-.a-sala-trofeow{--art:url(assets/a36-sala-trofeow.webp)}
+.a-sala-trofeow{--art:url(assets/a36-sala-trofeow.webp);--side:88%}
 .a-salto{--art:url(assets/a36-salto.webp)}
 .a-samoboj{--art:url(assets/a36-samoboj.webp)}
 .a-sauna{--art:url(assets/a36-sauna.webp)}
@@ -4560,16 +4605,17 @@ const scene50=name=>{const slot=slots.indexOf(name);return photos36[name]??'good
 function picture(id,name){
   if(photos36[name])return art36(photos36[name])
   const slot=slots.indexOf(name),n=Number(id.at(-1))
-  if(slot>=0)return 'goods" style="--slot:'+(1+slot%4*32.67)+'% '+(1+Math.floor(slot/4)*19.6)+'%'
-  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):'boots shot'+n
-  if(id.startsWith('buyDrink'))return 'drinks shot'+n
+  // v76: a file of its own for every photo, so it fills a card of any height.
+  if(slot>=0)return art36('k-rzecz'+slot)
+  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):art36('k-but'+n)
+  if(id.startsWith('buyDrink'))return art36('k-napoj'+n)
   // v62: a photo of its own for every brand in front of the camera and every rank of the staff.
   if(id.startsWith('buyShoot'))return art36(shoots62[name.split(' • ')[1]]||'sesja')
   const hired=/^buyHire([a-z]+)([12])$/.exec(id)
   if(hired)return art36(hired62[hired[1]][hired[2]-1])
-  if(id.startsWith('buyDeal'))return 'staff shot'+(3+n)
+  if(id.startsWith('buyDeal'))return art36('k-sztab'+(3+n))
   if(id.startsWith('buyHireagent'))return art36('agent')
-  return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
+  return art36({buyStock:'k-napoj5',buyHirecoach:'k-sztab0',buyHirephysio:'k-sztab1',buyHirepsy:'k-sztab2'}[id.replace(/\d$/,'')]||'k-sztab7')
 }
 const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),'Dla bliskich':art36('dla-bliskich'),Dziedzictwo:art36('dziedzictwo')}
 function giftDrink46(c,why){
