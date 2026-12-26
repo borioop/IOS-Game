@@ -1,8 +1,9 @@
 name: Shop
-# Buys everything in the test shop of Xcode: no account and no money.
+# Buys everything in the test shop of Xcode: no account and no money. The same run asks
+# Google about the real advert codes: a simulator is a test device, so nothing is counted.
 on:
   push:
-    paths: ['ios/Store*', 'ios/SzatniaApp.swift', '.github/workflows/store.yml']
+    paths: ['ios/Store*', 'ios/Rewards.swift', 'ios/SzatniaApp.swift', '.github/workflows/store.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,4 +36,5 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
             -destination "id=$PHONE" -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO test 2>&1 | grep -E "Test Case|error:|SKInternal|Executed|TEST (FAILED|SUCCEEDED)|failed:" | cut -c1-300
+            ADMOB_APP='ca-app-pub-6287739615626062~7922977497' ADMOB_REWARD='ca-app-pub-6287739615626062/6955023520' ADMOB_BREAK='ca-app-pub-6287739615626062/1291934620' \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | grep -E "ADVERT|Test Case|error:|SKInternal|Executed|TEST (FAILED|SUCCEEDED)|failed:" | cut -c1-300

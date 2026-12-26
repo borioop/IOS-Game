@@ -7,8 +7,10 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 | Pole (limit) | Polski | English |
 |---|---|---|
 | Nazwa (30) | One-Touch: Football Career | One-Touch: Football Career |
-| Podtytuł (30) | Boisko, relacje, życie | Pitch, relationships, life |
-| Słowa kluczowe (100 bajtów) | piłka nożna,futbol,kariera,piłkarz,liga,transfer,trener,symulator,puchar,gol,offline | soccer,footballer,player,league,transfer,coach,simulator,cup,goal,striker,life,offline |
+| Podtytuł (30) | Symulator życia piłkarza | Footballer life simulator |
+| Słowa kluczowe (100 bajtów) | piłka nożna,futbol,piłkarski,kariera,liga,transfer,trener,puchar,gol,mecz,strzał,karny,offline | soccer,player,striker,kick,penalty,goal,shoot,league,cup,transfer,coach,academy,legend,rpg,offline |
+
+Pozostałe języki strony w sklepie (angielski dla USA, niemiecki, francuski, hiszpański dla Hiszpanii i Ameryki, włoski, portugalski) są w `ios/languages.mjs`. Gra jest po angielsku i polsku, i każdy z tych opisów mówi to na początku. Słowa kluczowe nie powtarzają słów z nazwy ani podtytułu, bo Apple liczy je osobno.
 
 Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji: One Touch Pro na zawsze i trzy paczki pieniędzy do gry (rozdział 5).
 

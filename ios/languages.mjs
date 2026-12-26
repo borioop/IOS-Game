@@ -1,0 +1,238 @@
+// The App Store page in languages beyond Polish and British English (APP_STORE.md):
+// node ios/languages.mjs <directory with key.json>
+// Words of the name (one, touch, football, career) are never repeated in the keywords:
+// Apple already counts them. Every description says near the top which languages the game speaks.
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {client} from './send.mjs'
+import {bundle,pem} from './testflight.mjs'
+export const name='One-Touch: Football Career'
+const privacy='https://one-touch-game.pl/en/privacy/',help='https://one-touch-game.pl/en/'
+export const languages=[
+{locale:'en-US',subtitle:'Soccer player life simulator',
+keywords:'striker,kick,penalty,goal,shoot,dribble,league,cup,transfer,coach,academy,legend,story,rpg,offline',
+promotionalText:'You are sixteen and have one trial at an academy. The rest depends on what you do on the field and off it.',
+description:`You start at sixteen, on trial at a soccer academy. You finish as a legend, or as someone who could have been one.
+
+THE FIELD
+You play only your own moments: shots, passes, dribbles, tackles, free kicks and penalties. Pull the arrow, choose the direction and the power, then the spot on the ball. Wind, rain, snow, tiredness and the player marking you all matter. A match takes about a minute and a half.
+
+RELATIONSHIPS
+The coach, the locker room, the fans and the sponsors remember what you do. The coach's trust gives you a place in the team, and without it you sit on the bench. Teammates have characters of their own, and a coach who believes in you may take you to a new club.
+
+PRIVATE LIFE
+Family, a friend from the old neighborhood, a girlfriend, a home and studies. You have one free evening between matches and you decide who gets it.
+
+DECISIONS
+Hundreds of questions from the locker room, the media and home. Your answers have a price, and some of them come back years later.
+
+CAREER
+Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
+
+SOMETHING NEW EVERY DAY
+One task a day, done in the ordinary matches of your career. A day you miss takes nothing away.
+
+IPHONE AND IPAD
+Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
+
+FAIR PLAY
+You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English and Polish.
+
+Clubs, competitions and players are fictional.`},
+{locale:'de-DE',subtitle:'Fußball-Karriere-Simulator',
+keywords:'fussball,fußballer,profi,spieler,stürmer,elfmeter,freistoß,liga,pokal,transfer,trainer,offline',
+promotionalText:'Du bist sechzehn und hast ein einziges Probetraining. Alles Weitere hängt davon ab, was du auf dem Platz und daneben tust.',
+description:`Du beginnst mit sechzehn beim Probetraining einer Akademie. Du endest als Legende oder als jemand, der eine hätte werden können.
+
+Das Spiel ist auf Englisch und Polnisch.
+
+AUF DEM PLATZ
+Du spielst nur deine eigenen Szenen: Schüsse, Pässe, Dribblings, Zweikämpfe, Freistöße und Elfmeter. Du ziehst den Pfeil, wählst Richtung und Kraft und dann den Punkt am Ball. Wind, Regen, Schnee, Müdigkeit und dein Gegenspieler zählen mit. Ein Spiel dauert rund anderthalb Minuten.
+
+BEZIEHUNGEN
+Trainer, Kabine, Fans und Sponsoren merken sich, was du tust. Das Vertrauen des Trainers bringt dich in die Startelf, ohne es sitzt du auf der Bank.
+
+PRIVATLEBEN
+Familie, ein Freund aus Kindertagen, die Freundin, ein Zuhause und die Schule. Zwischen zwei Spielen hast du einen freien Abend und entscheidest, wem er gehört.
+
+ENTSCHEIDUNGEN
+Hunderte Fragen aus Kabine, Medien und Familie. Antworten haben Folgen, und manche kommen Jahre später zurück.
+
+KARRIERE
+Sechs Länder, 21 Ligen und über 500 erfundene Vereine. Aufstieg, Abstieg, Pokale, Nationalmannschaft, Wechsel, Verhandlungen, Verletzungen und ein Abschiedsspiel. Über 1100 Medaillen warten.
+
+IPHONE UND IPAD
+Deine Karriere wandert über iCloud von Gerät zu Gerät. In Game Center gibt es 44 Erfolge und vier Bestenlisten.
+
+FAIR
+Siege kann man hier nicht kaufen. Werbung kann deinen Lohn verdoppeln, wenn du es willst. Ab der zweiten Saison erscheint außerdem alle fünf Spiele eine kurze Werbung, und One Touch Pro entfernt sie ganz. Das Spiel läuft offline und ohne Konto.
+
+Vereine, Wettbewerbe und Spieler sind erfunden.`},
+{locale:'fr-FR',subtitle:'Simulateur de carrière de foot',
+keywords:'footballeur,joueur,buteur,but,penalty,coup franc,ligue,coupe,transfert,entraineur,vie,hors ligne',
+promotionalText:'Vous avez seize ans et un seul essai dans une académie. La suite dépend de ce que vous ferez sur le terrain et en dehors.',
+description:`Vous commencez à seize ans, à l'essai dans une académie. Vous finissez en légende, ou comme celui qui aurait pu en devenir une.
+
+Le jeu est en anglais et en polonais.
+
+LE TERRAIN
+Vous ne jouez que vos propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Tirez la flèche, choisissez la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et votre défenseur comptent. Un match dure environ une minute et demie.
+
+LES RELATIONS
+L'entraîneur, le vestiaire, les supporters et les sponsors se souviennent de ce que vous faites. La confiance de l'entraîneur vous donne une place dans l'équipe. Sans elle, c'est le banc.
+
+LA VIE PRIVÉE
+La famille, un ami d'enfance, une petite amie, une maison et les études. Entre deux matchs, vous avez une soirée libre et vous décidez à qui vous la donnez.
+
+LES CHOIX
+Des centaines de questions venues du vestiaire, des médias et de la maison. Vos réponses ont un prix, et certaines reviennent des années plus tard.
+
+LA CARRIÈRE
+Six pays, 21 championnats et plus de 500 clubs imaginaires. Montées, descentes, coupes, équipe nationale, transferts, négociations, blessures et un match d'adieu. Plus de 1100 médailles à gagner.
+
+IPHONE ET IPAD
+Votre carrière passe d'un appareil à l'autre avec iCloud. 44 succès et quatre classements vous attendent dans Game Center.
+
+FRANC JEU
+On n'achète pas la victoire ici. Une publicité peut doubler votre salaire si vous le demandez. À partir de la deuxième saison, une courte publicité apparaît aussi tous les cinq matchs, et One Touch Pro les supprime toutes. Le jeu fonctionne hors ligne et sans compte.
+
+Les clubs, les compétitions et les joueurs sont imaginaires.`},
+{locale:'es-ES',subtitle:'Vida y carrera de futbolista',
+keywords:'futbol,fútbol,jugador,delantero,gol,penalti,tiro libre,liga,copa,fichajes,entrenador,simulador',
+promotionalText:'Tienes dieciséis años y una sola prueba en una academia. El resto depende de lo que hagas en el campo y fuera de él.',
+description:`Empiezas con dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
+
+El juego está en inglés y en polaco.
+
+EL CAMPO
+Juegas solo tus propias jugadas: disparos, pases, regates, entradas, tiros libres y penaltis. Tiras de la flecha, eliges la dirección y la potencia, y después el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
+
+RELACIONES
+El entrenador, el vestuario, la afición y los patrocinadores recuerdan lo que haces. La confianza del entrenador te da un sitio en el equipo; sin ella, te quedas en el banquillo.
+
+VIDA PRIVADA
+La familia, un amigo del barrio, una novia, una casa y los estudios. Tienes una tarde libre entre partidos y decides a quién se la das.
+
+DECISIONES
+Cientos de preguntas del vestuario, de la prensa y de casa. Tus respuestas tienen un precio, y algunas vuelven años después.
+
+CARRERA
+Seis países, 21 ligas y más de 500 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
+
+IPHONE Y IPAD
+Tu carrera pasa de un dispositivo a otro con iCloud. En Game Center te esperan 44 logros y cuatro clasificaciones.
+
+JUEGO LIMPIO
+Aquí no se compran victorias. Un anuncio puede doblar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
+
+Los clubes, las competiciones y los jugadores son ficticios.`},
+{locale:'es-MX',subtitle:'Vida y carrera de futbolista',
+keywords:'futbol,fútbol,jugador,delantero,gol,penal,tiro libre,liga,copa,fichajes,entrenador,simulador,soccer',
+promotionalText:'Tienes dieciséis años y una sola prueba en una academia. Lo demás depende de lo que hagas en la cancha y fuera de ella.',
+description:`Empiezas a los dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
+
+El juego está en inglés y en polaco.
+
+LA CANCHA
+Juegas solo tus propias jugadas: tiros, pases, regates, barridas, tiros libres y penales. Jalas la flecha, eliges la dirección y la potencia, y luego el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
+
+RELACIONES
+El entrenador, el vestidor, la afición y los patrocinadores recuerdan lo que haces. La confianza del entrenador te da un lugar en el equipo; sin ella, te quedas en la banca.
+
+VIDA PRIVADA
+La familia, un amigo del barrio, una novia, una casa y los estudios. Tienes una noche libre entre partidos y decides a quién se la das.
+
+DECISIONES
+Cientos de preguntas del vestidor, de la prensa y de tu casa. Tus respuestas tienen un precio, y algunas regresan años después.
+
+CARRERA
+Seis países, 21 ligas y más de 500 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
+
+IPHONE Y IPAD
+Tu carrera pasa de un dispositivo a otro con iCloud. En Game Center te esperan 44 logros y cuatro tablas de posiciones.
+
+JUEGO LIMPIO
+Aquí no se compran victorias. Un anuncio puede duplicar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
+
+Los clubes, las competencias y los jugadores son ficticios.`},
+{locale:'it',subtitle:'Vita e carriera da calciatore',
+keywords:'calcio,giocatore,attaccante,gol,rigore,punizione,campionato,coppa,mercato,allenatore,simulatore',
+promotionalText:'Hai sedici anni e un solo provino in un’accademia. Il resto dipende da quello che farai in campo e fuori.',
+description:`Cominci a sedici anni, in prova in un'accademia. Finisci da leggenda, o da chi avrebbe potuto diventarlo.
+
+Il gioco è in inglese e in polacco.
+
+IL CAMPO
+Giochi solo le tue azioni: tiri, passaggi, dribbling, contrasti, punizioni e rigori. Tiri la freccia, scegli la direzione e la potenza, poi il punto del pallone. Contano il vento, la pioggia, la neve, la stanchezza e chi ti marca. Una partita dura circa un minuto e mezzo.
+
+I RAPPORTI
+L'allenatore, lo spogliatoio, i tifosi e gli sponsor ricordano quello che fai. La fiducia dell'allenatore ti dà un posto in squadra; senza, resti in panchina.
+
+LA VITA PRIVATA
+La famiglia, un amico d'infanzia, una ragazza, una casa e lo studio. Hai una sera libera tra una partita e l'altra e decidi a chi dedicarla.
+
+LE SCELTE
+Centinaia di domande dallo spogliatoio, dai giornalisti e da casa. Le risposte hanno un prezzo, e alcune tornano dopo anni.
+
+LA CARRIERA
+Sei paesi, 21 campionati e oltre 500 club inventati. Promozioni, retrocessioni, coppe, nazionale, trasferimenti, trattative, infortuni e una partita d'addio. Ci sono oltre 1100 medaglie da vincere.
+
+IPHONE E IPAD
+La carriera passa da un dispositivo all'altro con iCloud. In Game Center ti aspettano 44 obiettivi e quattro classifiche.
+
+GIOCO PULITO
+Qui le vittorie non si comprano. Una pubblicità può raddoppiare lo stipendio, se lo chiedi tu. Dalla seconda stagione compare anche una breve pubblicità ogni cinque partite, e One Touch Pro le toglie tutte. Il gioco funziona senza connessione e senza account.
+
+Club, competizioni e giocatori sono inventati.`},
+{locale:'pt-BR',subtitle:'Vida e carreira de jogador',
+keywords:'futebol,atacante,gol,pênalti,falta,liga,copa,transferência,técnico,simulador,craque,offline',
+promotionalText:'Você tem dezesseis anos e um único teste na academia. O resto depende do que você fizer dentro e fora de campo.',
+description:`Você começa aos dezesseis anos, em teste numa academia. Termina como lenda, ou como alguém que poderia ter sido uma.
+
+O jogo está em inglês e polonês.
+
+O CAMPO
+Você joga só os seus próprios lances: chutes, passes, dribles, desarmes, faltas e pênaltis. Puxe a seta, escolha a direção e a força e depois o ponto da bola. Contam o vento, a chuva, a neve, o cansaço e quem marca você. Uma partida dura cerca de um minuto e meio.
+
+RELAÇÕES
+O técnico, o vestiário, a torcida e os patrocinadores se lembram do que você faz. A confiança do técnico garante um lugar no time; sem ela, você fica no banco.
+
+VIDA PESSOAL
+A família, um amigo de infância, uma namorada, uma casa e os estudos. Você tem uma noite livre entre as partidas e decide com quem vai passar.
+
+DECISÕES
+Centenas de perguntas do vestiário, da imprensa e de casa. As respostas têm um preço, e algumas voltam anos depois.
+
+CARREIRA
+Seis países, 21 ligas e mais de 500 clubes fictícios. Acessos, rebaixamentos, copas, seleção, transferências, negociações, lesões e um jogo de despedida. São mais de 1100 medalhas.
+
+IPHONE E IPAD
+Sua carreira passa de um aparelho para outro pelo iCloud. No Game Center esperam 44 conquistas e quatro rankings.
+
+JOGO LIMPO
+Aqui não se compram vitórias. Um anúncio pode dobrar seu salário, se você pedir. A partir da segunda temporada, um anúncio curto também aparece a cada cinco partidas, e o One Touch Pro remove todos. O jogo funciona sem internet e sem conta.
+
+Os clubes, as competições e os jogadores são fictícios.`}
+]
+const link=(type,id)=>({data:{type,id}})
+export async function fill(ask,say=console.log){
+  const app=(await ask('v1/apps?filter[bundleId]='+bundle)).data[0].id
+  const version=(await ask('v1/apps/'+app+'/appStoreVersions?limit=5')).data.find(v=>['PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW','REJECTED','DEVELOPER_REJECTED','METADATA_REJECTED'].includes(v.attributes.appStoreState))
+  if(!version)throw Error('No version that can be changed')
+  const info=(await ask('v1/apps/'+app+'/appInfos')).data.find(i=>i.attributes.state!=='READY_FOR_DISTRIBUTION')
+  const put=async(path,type,parent,id,locale,attributes)=>{
+    const old=(await ask(path)).data.find(x=>x.attributes.locale===locale)
+    if(old){await ask('v1/'+type+'/'+old.id,'PATCH',{data:{type,id:old.id,attributes}});return old.id}
+    return (await ask('v1/'+type,'POST',{data:{type,attributes:{locale,...attributes},relationships:{[parent]:link(parent+'s',id)}}})).data.id
+  }
+  for(const l of languages){
+    await put('v1/appInfos/'+info.id+'/appInfoLocalizations?limit=50','appInfoLocalizations','appInfo',info.id,l.locale,{name,subtitle:l.subtitle,privacyPolicyUrl:privacy})
+    await put('v1/appStoreVersions/'+version.id+'/appStoreVersionLocalizations?limit=50','appStoreVersionLocalizations','appStoreVersion',version.id,l.locale,{description:l.description,keywords:l.keywords,promotionalText:l.promotionalText,supportUrl:help,marketingUrl:help})
+    say(l.locale+' ok')
+  }
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const k=JSON.parse(readFileSync(join(process.argv[2],'key.json'),'utf8'))
+  await fill(client({ASC_KEY_ID:k.id,ASC_ISSUER_ID:k.issuer,ASC_KEY:pem(readFileSync(k.file,'utf8'))}))
+}

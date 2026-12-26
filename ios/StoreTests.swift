@@ -62,3 +62,16 @@ final class StoreTests: XCTestCase {
         XCTAssertFalse(owned)
     }
 }
+
+// The codes of the adverts and the question about data for Europe, asked of Google
+// itself. Runs only in a build with the real codes (.github/workflows/store.yml).
+@MainActor
+final class AdvertTests: XCTestCase {
+    func testGoogleKnowsTheAdvertsAndTheQuestion() async throws {
+        let app = Bundle.main.object(forInfoDictionaryKey: "GADApplicationIdentifier") as? String ?? ""
+        try XCTSkipIf(app.isEmpty || app.contains("3940256099942544"), "demo codes")
+        let said = await Rewards().probe()
+        for (what, answer) in said.sorted(by: { $0.key < $1.key }) { print("ADVERT \(what): \(answer)") }
+        XCTAssertEqual(said, ["consent": "ok", "form": "ok", "reward": "ok", "break": "ok"])
+    }
+}

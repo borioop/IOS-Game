@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readdirSync} from 'node:fs'
 import {fill,texts,ten,sizes} from './store.mjs'
+import {languages,name} from './languages.mjs'
 test('App Store texts fit the limits of Apple and come in the right language',()=>{
   const [pl,en]=texts();assert.deepEqual([pl.locale,en.locale],['pl','en-GB'])
   for(const t of [pl,en]){assert.ok([...t.name].length<=30&&[...t.subtitle].length<=30);assert.ok(Buffer.byteLength(t.keywords)<=100);assert.ok(t.promotionalText.length<=170);assert.ok(t.description.length>1000&&t.description.length<=4000);assert.doesNotMatch(t.description,/^>|\*\*/m)}
@@ -24,4 +25,15 @@ test('App Store page: ten pictures a set in the agreed order, and a second run a
   assert.equal(db.appStoreVersionLocalizations.length,2);assert.equal(Object.keys(db.order).length,4)
   for(const o of Object.values(db.order))assert.deepEqual(o,ten)
   assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:0})
+})
+test('App Store page in more languages: within the limits, no word paid for twice, honest about the language of the game',()=>{
+  assert.deepEqual(languages.map(l=>l.locale),['en-US','de-DE','fr-FR','es-ES','es-MX','it','pt-BR'])
+  for(const l of [...languages,...texts()]){
+    assert.ok([...l.subtitle].length<=30,l.locale);assert.ok(Buffer.byteLength(l.keywords)<=100&&l.keywords.length>=80,l.locale+' '+Buffer.byteLength(l.keywords))
+    assert.ok(l.promotionalText.length<=170,l.locale);assert.ok(l.description.length>1000&&l.description.length<4000,l.locale);assert.ok(!/, | ,/.test(l.keywords))
+    const taken=(name+' '+l.subtitle).toLowerCase().split(/[^\p{L}]+/u),words=l.keywords.toLowerCase().split(',');assert.equal(new Set(words).size,words.length)
+    for(const w of words)assert.ok(!taken.includes(w),l.locale+' '+w)
+  }
+  const says={'en-US':/in English and Polish/,'de-DE':/auf Englisch und Polnisch/,'fr-FR':/en anglais et en polonais/,'es-ES':/en inglés y en polaco/,'es-MX':/en inglés y en polaco/,it:/in inglese e in polacco/,'pt-BR':/em inglês e polonês/}
+  for(const l of languages){assert.match(l.description,says[l.locale]);if(l.locale!=='en-US')assert.ok(l.description.search(says[l.locale])<220,l.locale)}
 })

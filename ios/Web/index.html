@@ -20993,7 +20993,7 @@ function reportEvent(title,subtitle,medical,red){
 const logs=()=>c.log.map(s=>'<div class="log">'+art(/Regeneracja/.test(s)?58:/Wypłata|premia|Sponsor/.test(s)?65:/Trener/.test(s)?11:/Drużyna/.test(s)?12:8)+esc(s)+'</div>').join('')
 function history(p){
   return (p.history||[]).slice(-5).reverse().map(m=>'<details><summary>'+seasonLabel(m.season)+' · '+turn50([m.team||clubs[m.club],m.against||clubs[m.opponent]],m.away50).join(' '+turn50(m.score,m.away50).join('–')+' ')+'</summary>'+(m.ground50?row('Boisko',where50[m.ground50]):'')+
-    row('Gole / asysty',m.goals+' / '+m.assists)+row('Ocena',m.rating??'—')+(m.competition?row('Rozgrywki',m.competition):'')+(m.best?row('Najdalszy gol',m.best.distance+' m'):'')+(m.pass50?row('Najdalsze podanie',m.pass50.distance+' m'):'')+'</details>').join('')
+    row('Gole / asysty',m.goals+' / '+m.assists)+row('Ocena',m.rating==null?'—':Number(m.rating).toFixed(1).replace('.',','))+(m.competition?row('Rozgrywki',m.competition):'')+(m.best?row('Najdalszy gol',m.best.distance+' m'):'')+(m.pass50?row('Najdalsze podanie',m.pass50.distance+' m'):'')+'</details>').join('')
 }
 function versus48(){
   const now=c&&!demo&&c.world?[c]:[],table=compare48([...now,...(read('ot.gallery')||[])])
@@ -21400,7 +21400,7 @@ function bars47(){
  }).join('')+'</section>'
 }
 // v65: built like the image: the style of today on the picture, all eight below it.
-const says65=['#dbff41','#ff6938','#6fb4ff','#ff9fc4','#ffb469','#ff5c5c','#b7a4ff','#55f2ad']
+const says65=['#dbff41','#ff7d52','#6fb4ff','#ff9fc4','#ffb469','#ff5c5c','#b7a4ff','#55f2ad']
 function traitsPanel(){
  if(!c.world)return ''
  const {lead,values,strong}=character(c),active=styles30.find(x=>x.name===lead)

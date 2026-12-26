@@ -174,6 +174,30 @@ final class Rewards: NSObject {
         guard let host else { return }
         Task { try? await ConsentForm.presentPrivacyOptionsForm(from: host) }
     }
+
+    #if DEBUG
+    // For the check on a simulator (StoreTests.swift): what does Google answer to the
+    // codes of this build? A simulator is always a test device, so nothing is earned.
+    func probe() async -> [String: String] {
+        var said: [String: String] = [:]
+        let info = ConsentInformation.shared
+        // A player in Europe must get the question about data.
+        info.reset()
+        let europe = RequestParameters(), pretend = DebugSettings()
+        pretend.geography = .EEA
+        europe.debugSettings = pretend
+        do {
+            try await info.requestConsentInfoUpdate(with: europe)
+            said["consent"] = info.consentStatus == .required ? "ok" : "status \(info.consentStatus.rawValue)"
+            said["form"] = info.formStatus == .available ? "ok" : "form \(info.formStatus.rawValue)"
+        } catch { said["consent"] = "\(error)" }
+        info.reset()
+        start()
+        do { _ = try await RewardedAd.load(with: unit, request: Request()); said["reward"] = "ok" } catch { said["reward"] = "\(error)" }
+        do { _ = try await InterstitialAd.load(with: pause, request: Request()); said["break"] = "ok" } catch { said["break"] = "\(error)" }
+        return said
+    }
+    #endif
     #else
     private func watch(from host: UIViewController?, ticket: Int) { finish("none") }
     private func prepare(_ reply: @escaping Reply) { reply("none") }

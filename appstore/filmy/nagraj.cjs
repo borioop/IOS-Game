@@ -1,9 +1,11 @@
 // Records chosen moments of the real match, 1080 x 1920, 60 frames a second, with the
 // sound of the game: node appstore/filmy/nagraj.cjs <moves.json> <folder> [worker] [workers]
 // JEZYK=pl records the Polish game, ONLY=regexp chosen moments.
+// SIZE=443x960 VIDEO=886x1920 SHORT=1 records for the App Store: another screen, 30 frames
+// a second and no replay.
 // The match runs on a clock of its own, so every frame and every sound is exact.
 const {chromium}=require('playwright'),{mkdirSync,readFileSync,writeFileSync,existsSync,rmSync,renameSync}=require('node:fs'),{join}=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events')
-const [W,H]=[405,720],FPS=60,[moves,out,me=0,all=1]=process.argv.slice(2).map((x,i)=>i>1?Number(x):x),ONLY=process.env.ONLY&&new RegExp(process.env.ONLY),PL=process.env.JEZYK==='pl'
+const two=(v,d)=>v?v.split('x').map(Number):d,[W,H]=two(process.env.SIZE,[405,720]),[VW,VH]=two(process.env.VIDEO,[1080,1920]),SHORT=!!process.env.SHORT,FPS=60,[moves,out,me=0,all=1]=process.argv.slice(2).map((x,i)=>i>1?Number(x):x),ONLY=process.env.ONLY&&new RegExp(process.env.ONLY),PL=process.env.JEZYK==='pl'
 const web=join(__dirname,'../../ios/Web'),R=join(__dirname,'../../')
 // Runs inside the match before its own code.
 const clock=()=>{
@@ -51,7 +53,7 @@ const clock=()=>{
  for(const m of list){
   // Several recorders may share one folder: the first to come takes the moment.
   const mine=join(out,'.'+m.id);if(existsSync(join(out,m.id+'.mp4')))continue;try{mkdirSync(mine)}catch{continue}
-  const began=Date.now(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1080/W,hasTouch:true,isMobile:true,locale:PL?'pl-PL':'en-GB'}),p=await x.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log(m.id,e.message))
+  const began=Date.now(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:VW/W,hasTouch:true,isMobile:true,locale:PL?'pl-PL':'en-GB'}),p=await x.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log(m.id,e.message))
   let enc
   try{
    await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f==='match.html'?r.fulfill({body:match,contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
@@ -77,9 +79,10 @@ const clock=()=>{
    if(scene.kind!==m.type)throw Error('other scene '+scene.kind)
    await p.evaluate(()=>{const d=document.createElement('div');d.id='finger';d.style.cssText='position:fixed;z-index:9999;left:0;top:0;width:56px;height:56px;margin:-28px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#ffffffd9 0 34%,#ffffff40 36% 60%,#ffffff14 62%);box-shadow:0 0 0 2px #ffffff80,0 6px 18px #0008';document.body.append(d)})
    const cdp=await x.newCDPSession(p),from=await f.evaluate(()=>soundAt()),raw=join(out,m.id+'.'+process.pid+'.raw.mp4'),log=[]
-   enc=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',String(FPS),'-i','-','-vf','scale=1080:1920:flags=lanczos,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','14','-threads','1',raw],{stdio:['pipe','inherit','inherit']})
+   enc=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',String(SHORT?FPS/2:FPS),'-i','-','-vf','scale='+VW+':'+VH+':flags=lanczos,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','14','-threads','1',raw],{stdio:['pipe','inherit','inherit']})
    const closed=once(enc,'close');let n=0;const marks={}
    const shoot=async finger=>{
+    if(SHORT&&n%2){n++;return}
     await p.evaluate(v=>{const d=document.querySelector('#finger');if(!v){d.style.opacity=0;return}d.style.opacity=v[2];d.style.transform='translate('+v[0]+'px,'+v[1]+'px) scale('+v[3]+')'},finger||null)
     const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,optimizeForSpeed:true})
     if(!enc.stdin.write(Buffer.from(data,'base64')))await once(enc.stdin,'drain')
@@ -103,6 +106,7 @@ const clock=()=>{
     if(net==null&&s.inNet){net=marks.net=n;if(!!m.r.finish!==!!s.finish)throw Error('other end')}
     if(net!=null&&s.replay&&!marks.replay)marks.replay=n
     if(marks.replay&&!s.replay){marks.end=n;break}
+    if(SHORT&&net!=null&&n-net>104){marks.end=n;break}
     if(got==null&&net==null&&s.phase==='end'){got=marks.done=n;if(m.r.finish)throw Error('no goal: '+s.message);if(!s.got)throw Error('not received')}
     if(got!=null&&n-got>50){marks.end=n;break}
     if(s.feed)break
