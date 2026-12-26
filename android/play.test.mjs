@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {pass} from './google.mjs'
-import {full,short,title,pictures,locales} from './page.mjs'
+import {full,short,title,pictures,locales,pages} from './page.mjs'
 import {page,sell,send,goods} from './play.mjs'
 import {sheets,zip,link} from './games.mjs'
 import {awards57,tables57} from '../center57.mjs'
@@ -24,8 +24,10 @@ test('the note for Google is signed with the key of the owner',async()=>{
 })
 test('the texts fit the page and never mention the other shop',()=>{
   assert.ok(title.length<=30)
-  for(const [,lang] of locales){
-    assert.ok(short[lang].length<=80);assert.ok(full(lang).length<=4000&&full(lang).length>1200)
+  assert.equal(pages.length,9);assert.equal(new Set(pages.map(p=>full(p[1]))).size,9)
+  for(const [,lang] of pages){
+    assert.ok(short[lang].length<=80,lang+' '+short[lang].length);assert.ok(full(lang).length<=4000&&full(lang).length>1200)
+    assert.match(full(lang),/Google Play/)
     assert.doesNotMatch(title+short[lang]+full(lang),/iphone|ipad|icloud|game center|apple|app store/i)
   }
 })
@@ -39,7 +41,7 @@ const robot=answers=>{const calls=[];return [calls,async(url,method='GET',body)=
 test('the page goes out as one change, and nothing stays behind after a mistake',async()=>{
   const [calls,ask]=robot((m,u)=>u==='/edits'?{id:'7'}:{});await page(ask,()=>{},()=>new Uint8Array(1))
   assert.deepEqual(calls[0].slice(0,2),['POST','/edits']);assert.deepEqual(calls.at(-1).slice(0,2),['POST','/edits/7:commit'])
-  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,2*(2+8+6+6))
+  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,2*(2+8+6+6));assert.deepEqual(calls.filter(c=>c[0]==='PUT'&&c[2].fullDescription).map(c=>c[2].language),pages.map(p=>p[0]))
   const [bad,worse]=robot((m,u)=>u==='/edits'?{id:'7'}:u.endsWith('/details')?Error('no'):{})
   await assert.rejects(page(worse,()=>{},()=>new Uint8Array(1)),/no/);assert.deepEqual(bad.at(-1).slice(0,2),['DELETE','/edits/7'])
 })

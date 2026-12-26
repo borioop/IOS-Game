@@ -8,7 +8,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client,app,play} from './google.mjs'
-import {locales,title,short,full,details,pictures} from './page.mjs'
+import {locales,pages,title,short,full,details,pictures} from './page.mjs'
 import {products} from '../ios/products.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=play+'androidpublisher/v3/applications/'+app,up=play+'upload/androidpublisher/v3/applications/'+app
 
@@ -30,8 +30,11 @@ async function edit(ask,work){
 }
 export const page=(ask,say=()=>{},file=f=>readFileSync(join(root,'appstore/play',f)))=>edit(ask,async id=>{
   await ask(api+'/edits/'+id+'/details','PUT',details)
+  for(const [language,text] of pages){
+    await ask(api+'/edits/'+id+'/listings/'+language,'PUT',{language,title,shortDescription:short[text],fullDescription:full(text)})
+    say(language)
+  }
   for(const [language,lang] of locales){
-    await ask(api+'/edits/'+id+'/listings/'+language,'PUT',{language,title,shortDescription:short[lang],fullDescription:full(lang)})
     for(const [kind,files] of Object.entries(pictures(lang))){
       await ask(api+'/edits/'+id+'/listings/'+language+'/'+kind,'DELETE')
       // The photographs behind the screens of the game were painted by a computer, and Google asks about that.

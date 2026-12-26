@@ -55,8 +55,8 @@ android {
         // The page needs a WebView that is updated by the store. Android 8 still has one.
         minSdk = 26
         targetSdk = 36
-        versionCode = 7001
-        versionName = "0.70.0"
+        versionCode = 7301
+        versionName = "1.0.0"
         manifestPlaceholders["admob"] = code("admob.app")
         buildConfigField("String", "REWARD", "\"${code("admob.reward")}\"")
         buildConfigField("String", "BREAK", "\"${code("admob.break")}\"")

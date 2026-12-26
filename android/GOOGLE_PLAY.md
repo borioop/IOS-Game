@@ -2,7 +2,7 @@
 
 Kto co robi: **TY** to rzeczy, które Google każe zrobić właścicielowi konta w przeglądarce. **JA** to rzeczy, które robi program z tego folderu, gdy dostanie klucz z kroku 4.
 
-Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 dni bez przerwy**, zanim Google w ogóle pozwoli wydać grę ([zasady Google](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Dlatego konto i lista testerów są pierwsze.
+Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 dni bez przerwy**, zanim Google w ogóle pozwoli wydać grę ([zasady Google](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Dlatego konto i lista testerów są pierwsze. Test wewnętrzny z kroku 5 do tych 14 dni się nie liczy, liczy się dopiero test zamknięty.
 
 ## 1. Konto (TY)
 
@@ -57,7 +57,7 @@ node android/play.mjs <folder z google.json> page
 node android/play.mjs <folder z google.json> goods
 ```
 
-Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty i grafiki po polsku i angielsku (`appstore/play`), a czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
+Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty w 9 językach (`android/page.mjs`) i grafiki po polsku i angielsku (`appstore/play`), a czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
 
 Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce.
 
@@ -125,9 +125,9 @@ Testerzy zawsze widzą reklamy próbne. Prawdziwe włącza dopiero `-Padverts=re
 ## 8. Test zamknięty, 14 dni (TY)
 
 1. **Testuj i publikuj → Test zamknięty**, ścieżka Alpha, kraje: wszystkie.
-2. **Testerzy → Utwórz listę e-mailową**: co najmniej 12 osób z telefonem z Androidem, lepiej 15–20, bo ktoś zawsze wypadnie. Potrzebny jest adres ich konta Google.
+2. **Testerzy → Utwórz listę e-mailową**: co najmniej 12 osób z telefonem z Androidem, lepiej 15–20, bo ktoś zawsze wypadnie. Potrzebny jest adres ich konta Google. Muszą to być prawdziwe osoby, które naprawdę grają. Google patrzy, czy testerzy używają gry, i potrafi odmówić, gdy test był tylko na papierze, więc kilka kont założonych przez jedną osobę to za duże ryzyko.
 3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup). Zrób to samo ze swoim adresem przed testem wewnętrznym.
-4. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy.
+4. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy. Kto wypisze się i wróci, liczy swoje 14 dni od nowa. W dniu wniosku nadal musi być zapisanych co najmniej 12 osób.
    Gotowa wiadomość do wklejenia:
 
    > Cześć! Robię grę piłkarską One Touch i szukam osób z telefonem z Androidem, które pograją w nią przed premierą. Podaj mi adres Google, którego używasz w Google Play. Potem dostaniesz link: klikasz „Zostań testerem”, pobierasz grę i zostawiasz ją na telefonie przez dwa tygodnie. Reklamy i zakupy są próbne, nic nie kosztują. Każda uwaga pomaga!
