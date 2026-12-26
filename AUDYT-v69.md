@@ -9,3 +9,7 @@
 
 ## Sprawdzenie
 `release69.test.mjs`, `chip66-smoke.cjs` (telefon, mały telefon i iPad, strzał i podanie).
+
+Przeszło 566 z 566 testów automatycznych i 70 z 70 prób w przeglądarce. Pięć prób przekroczyło czas na obciążonej maszynie i przeszło w spokojnej powtórce.
+
+W TestFlight właściciela jest wersja 0.69.0 (69.25.1). Dla znajomych czeka zgłoszenie: Apple przyjmuje najwyżej sześć zgłoszeń na dobę, a 25 grudnia poszło ich sześć. Do grupy znajomych trzeba zgłaszać tylko te wersje, które mają naprawdę dostać.
