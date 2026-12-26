@@ -665,7 +665,7 @@ function boards(){
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
   return '<div id="competitionArt"></div>'+clubTabs()+
     '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · złoty but','Historia świata','Historia klubu','Historia kadry'],d)+
-    '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP','Czyste konta','Występy','Rekord sezonu'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
+    '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
     '<div id="rankings"></div><div id="archive"></div></div>'+
     '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.</p>'
 }
@@ -767,7 +767,7 @@ function refreshBoards(){
       }
       t={stats}
     }
-    const key=['g','g','a','points','r','star','clean','m','record'][k]
+    const key=['g','g','a','points','r','star'][k]
     let list=leaders(c,t).filter(p=>(extra!==2||p.club===w.me)&&(extra!==3||p.club===w.nation)&&(extra!==1||p.club<nationalStart))
     if(extra===1){
       const totals=new Map()
@@ -775,8 +775,7 @@ function refreshBoards(){
         const prev=totals.get(p.id)
         if(prev){
           prev.r=(prev.r*prev.m+p.r*p.m)/(prev.m+p.m)
-          for(const field of ['m','points','g','a','star','clean'])prev[field]+=p[field]
-          prev.record=Math.max(prev.record,p.record)
+          for(const field of ['m','points','g','a','star'])prev[field]+=p[field]
         }else totals.set(p.id,p)
       }
       list=[...totals.values()]
@@ -784,16 +783,16 @@ function refreshBoards(){
     // Me and people like me: the same club, country, position or age.
     const filter=Number(el.querySelectorAll('select')[1]?.value||0),self=athlete(c,0)
     if(filter)list=list.filter(p=>!p.id||(filter===1?p.club===w.me:filter===2?p.country===self.country:filter===3?p.role===self.role:p.age===self.age))
-    const ranked=list.filter(p=>p[key]>0&&Number.isFinite(p[key])&&(key!=='clean'||p.role==='Bramkarz')).sort((a,b)=>b[key]-a[key]||a.m-b.m||a.name.localeCompare(b.name,'pl'))
+    const ranked=list.filter(p=>p[key]>0&&Number.isFinite(p[key])).sort((a,b)=>b[key]-a[key]||a.m-b.m||a.name.localeCompare(b.name,'pl'))
     let place=0
     ranked.forEach((p,j)=>{if(!j||ranked[j-1][key]!==p[key])place=j+1;p.place=place})
     const rows=ranked
     const label=page44.origin(el.querySelectorAll('.rankTabs button')[metric].firstChild)
-    el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp','czyste-konto','historia','rekordy'][metric],'Klasyfikacje',label,'minor')
+    el.querySelector('#rankingArt').innerHTML=panorama([8,63,'kanadyjska','ocena','mvp'][metric],'Klasyfikacje',label,'minor')
     el.querySelectorAll('.rankTabs button').forEach((b,j)=>b.classList.toggle('selected',j===metric))
     const entry=p=>'<div class="runner '+(!p.id?'mine':'')+'"><b>'+p.place+'</b><div>'+esc(p.name)+'<small>'+team(p.club)+'</small></div><span>'+p.m+'</span><strong>'+(key==='r'?p.r.toFixed(1).replace('.',','):Number(p[key].toFixed(2)))+'</strong></div>'
     const hero=rows.find(p=>!p.id)
-    const head='<div class="runner columns"><b>#</b><div>Zawodnik</div><span>M</span><strong>'+['G','A','G+A','Ocena','MVP','CK','M','G'][metric]+'</strong></div>'
+    const head='<div class="runner columns"><b>#</b><div>Zawodnik</div><span>M</span><strong>'+['G','A','G+A','Ocena','MVP'][metric]+'</strong></div>'
     el.querySelector('#rankings').innerHTML=(!extra?'<p>Najwyższe ligi · wyniki ważone współczynnikiem kraju.</p>':'')+
       (rows.length?head+rows.slice(0,10).map(entry).join('')+(hero&&rows.indexOf(hero)>=10?entry(hero):''):'<p>Brak wyników w tej klasyfikacji.</p>')
   }

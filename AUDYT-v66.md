@@ -10,6 +10,8 @@
 ## Rozgrywki
 - „Najbliższe mecze · Twój terminarz” stoi teraz tuż nad „Nasze wyniki”. „Ostatnie wyniki” całej ligi są niżej, pod tabelą.
 
+- W klasyfikacjach zostały strzelcy, asystenci, kanadyjska, ocena i MVP. Czyste konta, występy i rekord sezonu zniknęły.
+
 ## Strzał i podanie to jedno kopnięcie
 - Ta sama strzałka i to samo miejsce dotknięcia dają zawsze ten sam lot piłki. Nazwa „Strzał” albo „Podanie” niczego już w nim nie zmienia: ani siły, ani wysokości, ani rotacji, ani celności.
 - **Podcinka działa wszędzie.** Na piłce jest jedna linia: nad nią „UDERZENIE”, pod nią „PODCINKA”. Trawa tuż pod piłką też liczy się jako dotknięcie. Na rzutach wolnych linia leży niżej, żeby nad murem dało się też mocno uderzyć.

@@ -55,7 +55,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
   const go=async id=>{await p.evaluate(id=>{const b=document.createElement('button');b.dataset.id=id;document.querySelector('main').firstElementChild.append(b);b.click()},id);await p.waitForTimeout(120)}
   await p.waitForSelector('main .locker');await go('settings');if(dir)await shot('ustawienia');await p.locator('.versus48').scrollIntoViewIfNeeded();assert.equal(await p.locator('.versus48 th small').count(),1);assert.ok(await p.locator('.versus48 .best48').count()>=3);await shot('porownanie')
-  await go('league');assert.equal(await p.locator('.rankTabs button').count(),8);await p.locator('[data-id=rank8]').tap();await shot('ranking')
+  await go('league');assert.deepEqual(await p.locator('.rankTabs button').allTextContents(),lang==='en'?['Scorers','Assists','Goals + assists','Rating','MVP']:['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP']);await p.locator('[data-id=rank5]').tap();await p.locator('.rankTabs').evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-200));await shot('ranking')
   await go('contract');if(await p.locator('[data-id=role48x3]').count()){await p.locator('[data-id=role48x3]').scrollIntoViewIfNeeded();await shot('pozycja');await p.locator('[data-id=role48x3]').tap();await p.locator('dialog .primary, .sheet .primary').last().tap();assert.equal((await state()).role,'Obrońca')}
   // The last match is played for real, on the match page.
   await go('retire');await p.locator('[data-id=bye48]').scrollIntoViewIfNeeded();await shot('pozegnanie');await p.locator('[data-id=bye48]').tap()

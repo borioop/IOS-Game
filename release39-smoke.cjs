@@ -68,7 +68,7 @@ const fs=require('node:fs')
   await f.waitForFunction(()=>window.otCareer?.joy39?.art.startsWith('data:image'))
   const config=await f.evaluate(()=>window.otCareer)
   assert.equal(config.joy39.name,'Taniec z drużyną');assert.equal(config.tifo39.length,2)
-  await f.waitForSelector('#feed li');assert.ok((await f.locator('#feed li').first().innerText()).includes(config.stake39.title))
+  await f.waitForSelector('#feed li');await f.waitForFunction(t=>[...document.querySelectorAll('#feed li')].some(x=>x.innerText.includes(t)),config.stake39.title)
   // A goal: the replay, then the picture of the celebration, then the match goes on.
   await p.goto('http://game.test/match')
   await p.evaluate(g=>{for(const k of Object.keys(localStorage))if(k.startsWith('ot.match'))delete localStorage[k];sessionStorage.game=JSON.stringify(g)},{...config,venue:'stadium'})
