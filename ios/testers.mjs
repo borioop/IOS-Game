@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','To jest wersja do App Store. Uwaga: reklamy są już prawdziwe, więc nie dotykaj ich i nie oglądaj bez potrzeby, bo Google może uznać to za nadużycie. Nowe: w Ustawieniach są nasze profile na Instagramie, TikToku i X. Sprawdź, czy przyciski otwierają właściwe profile i czy kariera jest na miejscu.'],
- ['en-GB','This is the version for the App Store. Please note: the adverts are real now, so do not tap them and do not watch them without need, because Google may treat that as abuse. New: our profiles on Instagram, TikTok and X are in the settings. Please check that the buttons open the right profiles and that your career is still there.']]
+ ['pl','To jest wersja do App Store. Uwaga: reklamy są już prawdziwe, więc nie dotykaj ich i nie oglądaj bez potrzeby, bo Google może uznać to za nadużycie. Dopóki gry nie ma w App Store, Google może nie mieć reklamy do pokazania i gra powie wtedy, że reklama jest niedostępna. Sprawdź, czy kariera jest na miejscu i czy zakupy działają.'],
+ ['en-GB','This is the version for the App Store. Please note: the adverts are real now, so do not tap them and do not watch them without need, because Google may treat that as abuse. Until the game is in the App Store Google may have no advert to show, and the game will say so. Please check that your career is still there and that purchases work.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

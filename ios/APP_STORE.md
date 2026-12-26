@@ -153,6 +153,13 @@ Zostało:
 
 `appstore/naglowek` ma cztery grafiki: nagłówek strony gry (3840 × 1646) i obrazek w wynikach wyszukiwania (3840 × 2560), po polsku i po angielsku. Tworzy je `appstore/galeria/naglowek.cjs` z prawdziwych ujęć z gry. W folderze są kopie JPG, a skrypt zapisuje pliki PNG, bo nagłówek Apple przyjmuje tylko w tym formacie. Ważna część musi leżeć w środku, bo Apple przycina brzegi. Są wgrane do wersji 1.0 przez API (`appAssetLibraryImages` i `appAssetLibraryPlacements`). Nowe można wgrać bez nowej wersji gry.
 
+## 5b. Filmy, zrzuty na składany iPhone i promowany zakup
+
+- **Filmy (App Preview):** trzy na iPhone'a i trzy na iPada, po polsku i po angielsku, po około 21 sekund: gole, podania i główki, życie poza boiskiem. Ujęcia z meczu nagrywa `appstore/filmy/nagraj.cjs` (`SHORT=1`), ekrany kariery `appstore/filmy/kariera.cjs`, a całość składa `appstore/filmy/sklep.py` w formacie Apple (H.264 High 4.0, 30 klatek, 886 × 1920 i 1200 × 1600). Plików nie ma w repozytorium, bo są duże.
+- **Zrzuty na iPhone Duo:** `appstore/galeria/duo` (2007 × 2853), ta sama dziesiątka co na zwykłym iPhonie. Apple wymaga ich od kwietnia 2027.
+- **Promowany zakup:** One Touch Pro ma w sklepie własny obrazek (`appstore/zakupy/pro.png`, 1024 × 1024, bez napisów) i może się pokazać w wynikach wyszukiwania. Gra przyjmuje taki zakup przez `PurchaseIntent` (`ios/Store.swift`).
+- **Zmiana strony po dodaniu do szkicu:** teksty można poprawiać, ale filmy i zrzuty dopiero po wyjęciu wersji ze szkicu wysyłki.
+
 ## 6. TestFlight i wydanie
 
 1. Opłać Apple Developer Program i w Xcode → **Signing & Capabilities** wybierz swój zespół.

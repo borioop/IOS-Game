@@ -21,8 +21,8 @@ test('App Store page: ten pictures a set in the agreed order, and a second run a
     const x=db[p[0]].find(x=>x.id===p[1]);Object.assign(x.attributes,d.attributes);if(d.attributes?.uploaded)x.attributes.assetDeliveryState={state:'UPLOAD_COMPLETE'};return{data:x}
   }
   const send=async(u,o)=>{sent+=o.body.length;return{ok:true}}
-  assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:40});assert.ok(sent>1e6)
-  assert.equal(db.appStoreVersionLocalizations.length,2);assert.equal(Object.keys(db.order).length,4)
+  assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:60});assert.ok(sent>1e6)
+  assert.equal(db.appStoreVersionLocalizations.length,2);assert.equal(Object.keys(db.order).length,6)
   for(const o of Object.values(db.order))assert.deepEqual(o,ten)
   assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:0})
 })

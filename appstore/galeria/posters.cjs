@@ -1,11 +1,12 @@
 // The App Store gallery: every poster in two languages, 1320 × 2868 (iPhone 6.9").
 // node appstore/galeria/posters.cjs <folder with captures> [pl|en] [name regexp]
 // PAD=1 makes them 2064 × 2752 (iPad 13″) from captures taken with PAD=1.
+// DUO=1 makes them 2007 × 2853 (iPhone Duo, open) from captures taken with SIZE=669x951.
 // PLAY=1 makes them 9:16 for Google Play: 1080 × 1920, or 1620 × 2880 for tablets with PAD=1.
 // Captures come from match.cjs (<folder>/m) and screens.cjs (<folder>/s): each poster
 // shows a real picture of the game. The photographs are in appstore/art.
 const {chromium}=require('playwright'),{mkdirSync,readFileSync,readdirSync,existsSync}=require('node:fs'),{join}=require('node:path')
-const raw=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),pad=!!process.env.PAD,play=!!process.env.PLAY,[W,H]=play?pad?[1080,1920]:[540,960]:pad?[1032,1376]:[440,956],dpr=Number(process.env.DPR||(play?pad?1.5:2:pad?2:3)),out=process.env.OUT||(pad?join(__dirname,'ipad'):__dirname)
+const raw=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),duo=!!process.env.DUO,pad=duo||!!process.env.PAD,play=!!process.env.PLAY,[W,H]=duo?[1032,1467]:play?pad?[1080,1920]:[540,960]:pad?[1032,1376]:[440,956],dpr=Number(process.env.DPR||(duo?2007/1032:play?pad?1.5:2:pad?2:3)),out=process.env.OUT||(duo?join(__dirname,'duo'):pad?join(__dirname,'ipad'):__dirname)
 // art: photograph and its place. tag, head: text, the line after | is lime.
 // phone: a screen in a frame [capture, left, top, width, turn]. cut: a part of a
 // screen [capture, x, y, w, h, left, top, width, turn] in points of 440 × 956.
@@ -72,7 +73,7 @@ h1{margin-top:12px;font-size:66px;line-height:.93;font-weight:400;letter-spacing
 ${pad?`body{width:1032px;height:1376px}.shot{width:1032px;height:1376px}.text{left:64px;right:40px;top:96px}.low .text{bottom:84px}
 .tag{font-size:33px;padding:12px 28px 11px 22px;clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%)}h1{margin-top:20px;font-size:132px}
 .phone{border-radius:4.6%/3.45%;padding:2.2%}.phone img{border-radius:2.6%/1.95%}.ring{width:290px;height:290px;margin:-145px;border-width:9px}
-.tray{gap:20px 18px;padding:440px 90px 0}.tray i{border-radius:24px}.strip{background-size:1032px 1376px}.logo{left:64px;top:500px;width:450px}.corner{left:64px;top:44px;height:34px}`:''}${play?`body,.shot{width:${W}px;height:${H}px}.shot{object-fit:cover}${pad?'.text{top:120px}.corner{top:58px}h1{font-size:140px}':'h1{font-size:78px}.tag{font-size:20px}.logo{width:330px}'}`:''}`
+.tray{gap:20px 18px;padding:440px 90px 0}.tray i{border-radius:24px}.strip{background-size:1032px 1376px}.logo{left:64px;top:500px;width:450px}.corner{left:64px;top:44px;height:34px}`:''}${duo?`body,.shot{width:${W}px;height:${H}px}`:''}${play?`body,.shot{width:${W}px;height:${H}px}.shot{object-fit:cover}${pad?'.text{top:120px}.corner{top:58px}h1{font-size:140px}':'h1{font-size:78px}.tag{font-size:20px}.logo{width:330px}'}`:''}`
 ;(async()=>{
  const b=await chromium.launch(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:dpr}),p=await x.newPage()
  for(const lang of langs){
