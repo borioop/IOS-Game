@@ -168,3 +168,11 @@ test('v71: Polish and English say the same things', () => {
   const names = path => [...file(root + path).matchAll(/<string name="(\w+)"(?! translatable="false")/g)].map(m => m[1]).sort()
   assert.deepEqual(names('res/values-pl/words.xml'), names('res/values/words.xml'))
 })
+
+test('v71: the public policy tells players of both phones what happens to their data', () => {
+  for (const path of ['appstore/privacy.html', 'docs/prywatnosc/index.html']) {
+    const text = file(path)
+    for (const word of ['iPhone i iPad', '· Android', 'Gry Google Play', 'konto iCloud', 'kontem Google']) assert.ok(text.includes(word), path + ': ' + word)
+  }
+  assert.match(file('docs/en/privacy/index.html'), /iPhone and iPad[^]*· Android/)
+})

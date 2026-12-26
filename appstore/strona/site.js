@@ -4,6 +4,8 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.
 // The bar at the top gets its button once the big one has left the screen.
 const bar=$('.bar'),first=$('.hero .act')
 if(first)new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<innerHeight/2)).observe(first);else bar.classList.add('on')
+// The button in the bar opens the shop of this phone.
+const shop=$('a.go.small');if(shop?.dataset.google&&/Android/i.test(navigator.userAgent))shop.href=shop.dataset.google
 const paint=()=>bar.classList.toggle('bg',scrollY>24);addEventListener('scroll',paint,{passive:true});paint()
 
 // Films load when they come close and play only while they are seen.
