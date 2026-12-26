@@ -4485,14 +4485,14 @@ Quédate con el médico de la selección
 Júntalos en una sola llamada
 Una hora después se intercambian recetas
 Los dos cuelgan el teléfono
-El remedio para todo
-En un paquete de una empresa desconocida viene un suplemento „para todo”. En la etiqueta falta la mitad de los ingredientes.
+El batido para todo
+En un paquete de una empresa desconocida viene un preparado para batidos „para todo”. En la etiqueta falta la mitad de los ingredientes.
 Llévaselo al médico del club
-Llevaba algo de la lista de sustancias prohibidas
+El batido llevaba mucho tiempo caducado
 Tíralo a la basura
-Prueba una cucharadita
-Era simple glucosa
-Control antidopaje. Seis partidos de sanción
+Bebe un vaso
+Era un simple batido de plátano
+Dolor de barriga. Te pierdes un partido
 El partido acaba el jueves
 A partir de los treinta, un partido no se acaba hasta el jueves. La fisio propone un nuevo plan.
 Menos entrenos, más recuperación
@@ -5664,7 +5664,7 @@ Gol olímpico
 Tres penaltis en un partido
 Un no a un grande y título con un pequeño
 Falso asesor desenmascarado
-Suplemento sospechoso entregado al médico
+Batido sospechoso entregado al médico
 Temporadas desde el inicio sin una bebida
 Temporadas desde el inicio con las botas básicas
 Duelos de la temporada ganados a la estrella de la liga
@@ -10796,14 +10796,14 @@ Fique com o médico da seleção
 Junte todos numa ligação só
 Uma hora depois, estão trocando receitas
 Os dois lados desligam
-O pó para tudo
-Num pacote de uma empresa desconhecida há um pó „para tudo”. No rótulo falta metade da composição.
+O shake para tudo
+Num pacote de uma empresa desconhecida há um preparo para shake „para tudo”. No rótulo falta metade da composição.
 Leve ao médico do clube
-Tinha algo da lista proibida
+O shake estava vencido fazia tempo
 Jogue no lixo
-Prove uma colherzinha
-Era glicose comum
-Exame antidoping. Seis jogos de suspensão
+Tome um copo
+Era um shake de banana comum
+Dor de barriga. Você perde um jogo
 O jogo só acaba na quinta
 Depois dos trinta, o jogo só acaba na quinta-feira. A fisioterapeuta propõe um novo plano.
 Menos treino, mais recuperação
@@ -11975,7 +11975,7 @@ Gol olímpico
 Três pênaltis em um jogo
 Não ao clube grande e título com o pequeno
 Falso conselheiro desmascarado
-Pó suspeito entregue ao médico
+Shake suspeito entregue ao médico
 Temporadas sem bebida desde o início da carreira
 Temporadas com chuteiras básicas desde o início da carreira
 Duelos da temporada vencidos contra a estrela da liga
@@ -17102,14 +17102,14 @@ Beim Arzt der Nationalmannschaft bleiben
 Alle in ein Gespräch schalten
 Nach einer Stunde tauschen sie Rezepte aus
 Beide Seiten legen auf
-Das Pulver für alles
-Im Paket einer unbekannten Firma steckt ein Pulver „für alles”. Auf dem Etikett fehlt die Hälfte der Zutaten.
-Es dem Mannschaftsarzt bringen
-Da war etwas von der Dopingliste drin
+Der Shake für alles
+Im Paket einer unbekannten Firma steckt ein Shake-Mix „für alles”. Auf dem Etikett fehlt die Hälfte der Zutaten.
+Ihn dem Mannschaftsarzt bringen
+Der Shake war längst abgelaufen
 In den Müll werfen
-Einen Löffel probieren
-Es war ganz normaler Traubenzucker
-Dopingkontrolle. Sechs Spiele Sperre
+Ein Glas trinken
+Es war ein ganz normaler Bananenshake
+Bauchschmerzen. Du verpasst ein Spiel
 Das Spiel endet am Donnerstag
 Mit über dreißig endet ein Spiel erst am Donnerstag. Die Physiotherapeutin schlägt einen neuen Plan vor.
 Weniger Training, mehr Regeneration
@@ -18281,7 +18281,7 @@ Ecke direkt verwandelt
 Drei Elfmeter in einem Spiel
 Großem Verein abgesagt und mit einem kleinen den Titel geholt
 Falschen Berater entlarvt
-Verdächtiges Pulver beim Arzt abgegeben
+Verdächtigen Shake beim Arzt abgegeben
 Saisons seit Karrierebeginn ohne Getränk
 Saisons seit Karrierebeginn in Basisschuhen
 Gewonnene Saisonduelle mit dem Star der Liga
@@ -23421,14 +23421,14 @@ Rester avec le médecin de la sélection
 Les réunir sur un seul appel
 Une heure après, ils s’échangent des recettes
 Les deux camps raccrochent
-La poudre miracle
-Un colis d’une marque inconnue contient une poudre „pour tout”. Il manque la moitié de la composition sur l’étiquette.
+Le shake miracle
+Un colis d’une marque inconnue contient une préparation pour shake „pour tout”. Il manque la moitié de la composition sur l’étiquette.
 L’apporter au médecin du club
-Il y avait dedans un produit de la liste interdite
-La jeter à la poubelle
-Goûter une petite cuillère
-C’était du simple glucose
-Contrôle antidopage. Six matchs de suspension
+Le shake était périmé depuis longtemps
+Le jeter à la poubelle
+En boire un verre
+C’était un simple shake à la banane
+Mal de ventre. Tu rates un match
 Un match qui finit le jeudi
 Passé trente ans, un match ne se termine que le jeudi. La kiné propose un nouveau programme.
 Moins d’entraînement, plus de récup
@@ -24600,7 +24600,7 @@ But sur corner direct
 Trois penalties en un match
 Non à un grand club et titre avec un petit
 Faux conseiller démasqué
-Poudre suspecte remise au médecin
+Shake suspect remis au médecin
 Saisons depuis le début de carrière sans boisson
 Saisons depuis le début de carrière en crampons de base
 Duels de saison gagnés contre la star du championnat
@@ -29748,14 +29748,14 @@ Resta col medico della nazionale
 Mettili in una sola chiamata
 Dopo un’ora si scambiano ricette
 Riattaccano tutti e due
-La polvere che cura tutto
-Nel pacco di un’azienda sconosciuta c’è una polvere „per tutto”. Sull’etichetta manca metà degli ingredienti.
-Portala al medico del club
-Dentro c’era una sostanza proibita
-Buttala nel cestino
-Provane un cucchiaino
-Era normalissimo glucosio
-Controllo antidoping. Sei giornate di squalifica
+Il frullato miracoloso
+Nel pacco di un’azienda sconosciuta c’è un preparato per frullati „per tutto”. Sull’etichetta manca metà degli ingredienti.
+Portalo al medico del club
+Il frullato era scaduto da un pezzo
+Buttalo nel cestino
+Bevine un bicchiere
+Era un normalissimo frullato alla banana
+Mal di pancia. Salti una partita
 La partita finisce giovedì
 Dopo i trent’anni una partita finisce solo il giovedì. La fisioterapista propone un nuovo piano.
 Meno allenamenti, più recupero
@@ -30927,7 +30927,7 @@ Gol olimpico
 Tre rigori in una partita
 No a un grande club e titolo con un piccolo
 Smascherato il finto consulente
-Polvere sospetta consegnata al medico
+Frullato sospetto consegnato al medico
 Stagioni senza bevande da inizio carriera
 Stagioni con gli scarpini base da inizio carriera
 Duelli della stagione vinti contro la stella del campionato

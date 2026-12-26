@@ -4483,14 +4483,14 @@ Zostań z lekarzem kadry|Rester avec le médecin de la sélection
 Połącz ich w jednej rozmowie|Les réunir sur un seul appel
 Po godzinie wymieniają się przepisami|Une heure après, ils s’échangent des recettes
 Obie strony odkładają słuchawkę|Les deux camps raccrochent
-Proszek na wszystko|La poudre miracle
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|Un colis d’une marque inconnue contient une poudre „pour tout”. Il manque la moitié de la composition sur l’étiquette.
+Koktajl na wszystko|Le shake miracle
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Un colis d’une marque inconnue contient une préparation pour shake „pour tout”. Il manque la moitié de la composition sur l’étiquette.
 Zanieś go lekarzowi klubu|L’apporter au médecin du club
-W środku było coś z listy zakazanej|Il y avait dedans un produit de la liste interdite
-Wyrzuć go do kosza|La jeter à la poubelle
-Spróbuj jednej łyżeczki|Goûter une petite cuillère
-To była zwykła glukoza|C’était du simple glucose
-Kontrola antydopingowa. Sześć meczów zawieszenia|Contrôle antidopage. Six matchs de suspension
+Koktajl był dawno po terminie|Le shake était périmé depuis longtemps
+Wyrzuć go do kosza|Le jeter à la poubelle
+Wypij jedną szklankę|En boire un verre
+To był zwykły koktajl bananowy|C’était un simple shake à la banane
+Ból brzucha. Opuszczasz mecz|Mal de ventre. Tu rates un match
 Mecz kończy się w czwartek|Un match qui finit le jeudi
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|Passé trente ans, un match ne se termine que le jeudi. La kiné propose un nouveau programme.
 Mniej treningów, więcej odnowy|Moins d’entraînement, plus de récup
@@ -5662,7 +5662,7 @@ Rzut rożny prosto do bramki|But sur corner direct
 Trzy karne w jednym meczu|Trois penalties en un match
 Odmowa wielkiemu klubowi i tytuł z małym|Non à un grand club et titre avec un petit
 Fałszywy doradca zdemaskowany|Faux conseiller démasqué
-Podejrzany proszek oddany lekarzowi|Poudre suspecte remise au médecin
+Podejrzany koktajl oddany lekarzowi|Shake suspect remis au médecin
 Sezony od początku kariery bez napoju|Saisons depuis le début de carrière sans boisson
 Sezony od początku kariery w podstawowych butach|Saisons depuis le début de carrière en crampons de base
 Wygrane pojedynki sezonu z gwiazdą ligi|Duels de saison gagnés contre la star du championnat

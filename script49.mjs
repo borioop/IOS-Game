@@ -639,12 +639,12 @@ export const script49=[
   {text:'Zostań z lekarzem kadry',fx:{V:8,T:-4}},
   {text:'Połącz ich w jednej rozmowie',fx:{T:5,V:5},risk:.4,bad:{T:-3,V:-3},ok:'Po godzinie wymieniają się przepisami',no:'Obie strony odkładają słuchawkę'}
  ]},
-{key:'proszek',tag:'Zdrowie',mode:'gap5',when:({star})=>star>=2,title:'Proszek na wszystko',
- q:'W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.',
+{key:'proszek',tag:'Zdrowie',mode:'gap5',when:({star})=>star>=2,title:'Koktajl na wszystko',
+ q:'W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.',
  answers:[
-  {text:'Zanieś go lekarzowi klubu',fx:{T:7,M:1},say:'W środku było coś z listy zakazanej',set:'czysty'},
+  {text:'Zanieś go lekarzowi klubu',fx:{T:7,M:1},say:'Koktajl był dawno po terminie',set:'czysty'},
   {text:'Wyrzuć go do kosza',fx:{M:3,E:1}},
-  {text:'Spróbuj jednej łyżeczki',fx:{E:12},risk:.6,bad:{K:-12,T:-12,S:-8},badoff:6,ok:'To była zwykła glukoza',no:'Kontrola antydopingowa. Sześć meczów zawieszenia'}
+  {text:'Wypij jedną szklankę',fx:{E:9},risk:.6,bad:{E:-9,T:-6,M:-3},badoff:1,ok:'To był zwykły koktajl bananowy',no:'Ból brzucha. Opuszczasz mecz'}
  ]},
 {key:'czwartek',tag:'Zdrowie',mode:'gap3',when:({age})=>age>=32,title:'Mecz kończy się w czwartek',
  q:'Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.',

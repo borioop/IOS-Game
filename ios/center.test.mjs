@@ -116,6 +116,9 @@ test('App Store: the age answers match the game, and the game itself is free',as
   return {data:{id:'d',attributes:{}}}
  }
  await fill(ask,'7');assert.equal(await free(ask,'7'),0)
+ // 9+: one serious theme (the envelope for a fixed match), and nothing about substances in any text of the game.
+ assert.equal(answers.alcoholTobaccoOrDrugUseOrReferences,'NONE');assert.equal(answers.matureOrSuggestiveThemes,'INFREQUENT')
+ const {words44}=await import('../words44.mjs');assert.ok(!/\b(?:drugs?|doping|banned list|alcohol|beer|wine|cigarettes?)\b/i.test(words44.split('\n').map(l=>l.slice(l.indexOf('|')+1)).join('\n')))
  assert.equal(answers.advertising,true);assert.equal(answers.lootBox,false);assert.equal(answers.gambling,false)
  assert.deepEqual(sent.map(x=>x[0]+' '+x[1]),['PATCH v1/ageRatingDeclarations/d','POST v1/appPriceSchedules'])
  assert.equal(sent[1][2].included[0].relationships.appPricePoint.data.id,'z')

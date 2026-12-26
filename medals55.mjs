@@ -110,7 +110,7 @@ export function medals55(c,family){
   ['Pudło z kilku metrów i mimo to wygrana',s.sitter],['Wejście z ławki i gol pierwszym zagraniem',s.firstTouch],['Obiecany gol dla dziecka z eskorty',s.wish],
   ['Czerwona kartka w debiucie i hat-trick tydzień później',s.redThenThree],['Rzut rożny prosto do bramki',s.olimpico],['Trzy karne w jednym meczu',s.threePens],
   ['Odmowa wielkiemu klubowi i tytuł z małym',!!s.refused&&years.some(a=>a.team===s.refused.club&&a.season>=s.refused.season&&honour(a,'Mistrzostwo ·'))],
-  ['Fałszywy doradca zdemaskowany',flags.oszustwo],['Podejrzany proszek oddany lekarzowi',flags.czysty]
+  ['Fałszywy doradca zdemaskowany',flags.oszustwo],['Podejrzany koktajl oddany lekarzowi',flags.czysty]
  ])family(name,!!on)
  family.secret=false
 }

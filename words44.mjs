@@ -1816,7 +1816,7 @@ Poprowadź całą lekcję|Lead the whole lesson
 Odpowiedz na pytania w przerwie|Answer questions during the break
 Mama znajduje w plecaku trzy nietknięte zeszyty. Nie krzyczy. Siada obok i czeka, aż coś powiesz.|Mum finds three untouched notebooks in your backpack. She does not shout. She sits down and waits for you to speak.
 Ułóżcie razem plan nauki|Make a study plan together
-Powiedz, że stawiasz tylko na piłkę|Say you are betting on football alone
+Powiedz, że stawiasz tylko na piłkę|Say football is all that matters to you
 Osiemnaste urodziny|Eighteenth birthday
 Osiemnaście świeczek i stół za mały dla wszystkich. Kapitan pisze, że w szatni też czeka tort.|Eighteen candles and a table too small for everyone. The captain writes that there is a cake in the dressing room too.
 Zostań z rodziną i Igorem|Stay with the family and Igor
@@ -4486,14 +4486,14 @@ Zostań z lekarzem kadry|Stay with the national team doctor
 Połącz ich w jednej rozmowie|Put them on one call
 Po godzinie wymieniają się przepisami|An hour later they are swapping recipes
 Obie strony odkładają słuchawkę|Both sides hang up
-Proszek na wszystko|The powder for everything
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|A parcel from an unknown company contains a powder “for everything”. Half of the ingredients are missing from the label.
+Koktajl na wszystko|The shake for everything
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|A parcel from an unknown company contains a shake mix “for everything”. Half of the ingredients are missing from the label.
 Zanieś go lekarzowi klubu|Take it to the club doctor
-W środku było coś z listy zakazanej|There was something from the banned list in it
+Koktajl był dawno po terminie|The shake was long past its date
 Wyrzuć go do kosza|Throw it away
-Spróbuj jednej łyżeczki|Try one spoonful
-To była zwykła glukoza|It was ordinary glucose
-Kontrola antydopingowa. Sześć meczów zawieszenia|A doping test. A six-match ban
+Wypij jedną szklankę|Drink one glass
+To był zwykły koktajl bananowy|It was an ordinary banana shake
+Ból brzucha. Opuszczasz mecz|A stomach ache. You miss a match
 Mecz kończy się w czwartek|The match ends on Thursday
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|After thirty a match does not end until Thursday. The physio suggests a new plan.
 Mniej treningów, więcej odnowy|Less training, more recovery
@@ -5665,7 +5665,7 @@ Rzut rożny prosto do bramki|A corner straight into the net
 Trzy karne w jednym meczu|Three penalties in one match
 Odmowa wielkiemu klubowi i tytuł z małym|A big club turned down and the title with a small one
 Fałszywy doradca zdemaskowany|The fake adviser exposed
-Podejrzany proszek oddany lekarzowi|The suspicious powder handed to the doctor
+Podejrzany koktajl oddany lekarzowi|The suspicious shake handed to the doctor
 Sezony od początku kariery bez napoju|Seasons from the start of the career without a drink
 Sezony od początku kariery w podstawowych butach|Seasons from the start of the career in basic boots
 Wygrane pojedynki sezonu z gwiazdą ligi|Season duels won against the star of the league

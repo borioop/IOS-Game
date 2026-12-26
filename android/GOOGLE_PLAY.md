@@ -81,7 +81,7 @@ Play Console → **Zasady i programy → Zawartość aplikacji**.
 | Temat | Odpowiedź |
 |---|---|
 | Przemoc, strach, treści seksualne, wulgaryzmy | Nie |
-| Alkohol, tytoń, narkotyki | Tak, tylko wzmianka w tekście. Jest pytanie o nieznany proszek i kontrola antydopingowa, nikt niczego nie zażywa na ekranie |
+| Alkohol, tytoń, narkotyki | Nie |
 | Hazard, symulowany hazard, losowe skrzynki | Nie |
 | Gracze rozmawiają ze sobą albo wymieniają treści | Nie |
 | Udostępnianie lokalizacji innym | Nie |

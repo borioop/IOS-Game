@@ -4483,14 +4483,14 @@ Zostań z lekarzem kadry|Beim Arzt der Nationalmannschaft bleiben
 Połącz ich w jednej rozmowie|Alle in ein Gespräch schalten
 Po godzinie wymieniają się przepisami|Nach einer Stunde tauschen sie Rezepte aus
 Obie strony odkładają słuchawkę|Beide Seiten legen auf
-Proszek na wszystko|Das Pulver für alles
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|Im Paket einer unbekannten Firma steckt ein Pulver „für alles”. Auf dem Etikett fehlt die Hälfte der Zutaten.
-Zanieś go lekarzowi klubu|Es dem Mannschaftsarzt bringen
-W środku było coś z listy zakazanej|Da war etwas von der Dopingliste drin
+Koktajl na wszystko|Der Shake für alles
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Im Paket einer unbekannten Firma steckt ein Shake-Mix „für alles”. Auf dem Etikett fehlt die Hälfte der Zutaten.
+Zanieś go lekarzowi klubu|Ihn dem Mannschaftsarzt bringen
+Koktajl był dawno po terminie|Der Shake war längst abgelaufen
 Wyrzuć go do kosza|In den Müll werfen
-Spróbuj jednej łyżeczki|Einen Löffel probieren
-To była zwykła glukoza|Es war ganz normaler Traubenzucker
-Kontrola antydopingowa. Sześć meczów zawieszenia|Dopingkontrolle. Sechs Spiele Sperre
+Wypij jedną szklankę|Ein Glas trinken
+To był zwykły koktajl bananowy|Es war ein ganz normaler Bananenshake
+Ból brzucha. Opuszczasz mecz|Bauchschmerzen. Du verpasst ein Spiel
 Mecz kończy się w czwartek|Das Spiel endet am Donnerstag
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|Mit über dreißig endet ein Spiel erst am Donnerstag. Die Physiotherapeutin schlägt einen neuen Plan vor.
 Mniej treningów, więcej odnowy|Weniger Training, mehr Regeneration
@@ -5662,7 +5662,7 @@ Rzut rożny prosto do bramki|Ecke direkt verwandelt
 Trzy karne w jednym meczu|Drei Elfmeter in einem Spiel
 Odmowa wielkiemu klubowi i tytuł z małym|Großem Verein abgesagt und mit einem kleinen den Titel geholt
 Fałszywy doradca zdemaskowany|Falschen Berater entlarvt
-Podejrzany proszek oddany lekarzowi|Verdächtiges Pulver beim Arzt abgegeben
+Podejrzany koktajl oddany lekarzowi|Verdächtigen Shake beim Arzt abgegeben
 Sezony od początku kariery bez napoju|Saisons seit Karrierebeginn ohne Getränk
 Sezony od początku kariery w podstawowych butach|Saisons seit Karrierebeginn in Basisschuhen
 Wygrane pojedynki sezonu z gwiazdą ligi|Gewonnene Saisonduelle mit dem Star der Liga

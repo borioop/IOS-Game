@@ -4483,14 +4483,14 @@ Zostań z lekarzem kadry|Fique com o médico da seleção
 Połącz ich w jednej rozmowie|Junte todos numa ligação só
 Po godzinie wymieniają się przepisami|Uma hora depois, estão trocando receitas
 Obie strony odkładają słuchawkę|Os dois lados desligam
-Proszek na wszystko|O pó para tudo
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|Num pacote de uma empresa desconhecida há um pó „para tudo”. No rótulo falta metade da composição.
+Koktajl na wszystko|O shake para tudo
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Num pacote de uma empresa desconhecida há um preparo para shake „para tudo”. No rótulo falta metade da composição.
 Zanieś go lekarzowi klubu|Leve ao médico do clube
-W środku było coś z listy zakazanej|Tinha algo da lista proibida
+Koktajl był dawno po terminie|O shake estava vencido fazia tempo
 Wyrzuć go do kosza|Jogue no lixo
-Spróbuj jednej łyżeczki|Prove uma colherzinha
-To była zwykła glukoza|Era glicose comum
-Kontrola antydopingowa. Sześć meczów zawieszenia|Exame antidoping. Seis jogos de suspensão
+Wypij jedną szklankę|Tome um copo
+To był zwykły koktajl bananowy|Era um shake de banana comum
+Ból brzucha. Opuszczasz mecz|Dor de barriga. Você perde um jogo
 Mecz kończy się w czwartek|O jogo só acaba na quinta
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|Depois dos trinta, o jogo só acaba na quinta-feira. A fisioterapeuta propõe um novo plano.
 Mniej treningów, więcej odnowy|Menos treino, mais recuperação
@@ -5662,7 +5662,7 @@ Rzut rożny prosto do bramki|Gol olímpico
 Trzy karne w jednym meczu|Três pênaltis em um jogo
 Odmowa wielkiemu klubowi i tytuł z małym|Não ao clube grande e título com o pequeno
 Fałszywy doradca zdemaskowany|Falso conselheiro desmascarado
-Podejrzany proszek oddany lekarzowi|Pó suspeito entregue ao médico
+Podejrzany koktajl oddany lekarzowi|Shake suspeito entregue ao médico
 Sezony od początku kariery bez napoju|Temporadas sem bebida desde o início da carreira
 Sezony od początku kariery w podstawowych butach|Temporadas com chuteiras básicas desde o início da carreira
 Wygrane pojedynki sezonu z gwiazdą ligi|Duelos da temporada vencidos contra a estrela da liga

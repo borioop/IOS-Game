@@ -5,9 +5,9 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
-const never=['contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic']
+const never=['contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','alcoholTobaccoOrDrugUseOrReferences','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic']
 const no=['gambling','lootBox','healthOrWellnessTopics','messagingAndChat','parentalControls','ageAssurance','unrestrictedWebAccess','userGeneratedContent','socialMedia','datingAndRelationships','sharedLocation']
-export const answers={...Object.fromEntries(never.map(k=>[k,'NONE'])),...Object.fromEntries(no.map(k=>[k,false])),alcoholTobaccoOrDrugUseOrReferences:'INFREQUENT',advertising:true}
+export const answers={...Object.fromEntries(never.map(k=>[k,'NONE'])),...Object.fromEntries(no.map(k=>[k,false])),matureOrSuggestiveThemes:'INFREQUENT',advertising:true}
 export async function fill(ask,app){
   const info=(await ask('v1/apps/'+app+'/appInfos')).data.find(v=>v.attributes.state==='PREPARE_FOR_SUBMISSION')
   if(!info)throw Error('Nie ma szkicu strony w App Store')

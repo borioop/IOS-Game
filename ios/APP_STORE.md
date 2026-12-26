@@ -108,13 +108,14 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 | Temat | Odpowiedź | Dlaczego |
 |---|---|---|
 | Przemoc, treści seksualne, horror, wulgaryzmy | brak | Nie ma ich w grze |
-| Alkohol, tytoń, narkotyki | rzadko, łagodnie | Pytanie o nieznany proszek i kontrolę antydopingową |
-| Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu. Wzięcie koperty kończy się karą albo szantażem |
+| Alkohol, tytoń, narkotyki | brak | Od wersji 79 nie ma wydarzenia z proszkiem i kontrolą antydopingową |
+| Poważne tematy (Mature or Suggestive Themes) | rzadko | Jedno wydarzenie z próbą ustawienia meczu. Wzięcie koperty kończy się karą albo szantażem |
+| Hazard, zakłady, skrzynki losowe | brak | Nie ma ich w grze |
 | Dostęp do internetu, czat, treści użytkowników | brak | Nie ma takich funkcji |
 | Reklamy | tak | Dobrowolne z nagrodą i krótka co pięć meczów od drugiego sezonu, w kategorii „dla wszystkich” |
 | Zakupy w aplikacji | nie są pytaniem o wiek | Nie ma losowych skrzynek; kupujący widzi dokładnie, co dostaje |
 
-Odpowiedzi są już wpisane do szkicu (`node ios/rating.mjs <folder>`). Apple wyliczyło z nich **12+**. Właściciel może je zmienić przed wysłaniem: App Store Connect → Informacje o aplikacji → Klasyfikacja wiekowa.
+Odpowiedzi są już wpisane do szkicu (`node ios/rating.mjs <folder>`). Dają **9+**. Właściciel może je zmienić przed wysłaniem: App Store Connect → Informacje o aplikacji → Klasyfikacja wiekowa.
 
 ## 4. Reklamy
 

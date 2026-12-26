@@ -4483,14 +4483,14 @@ Zostań z lekarzem kadry|Resta col medico della nazionale
 Połącz ich w jednej rozmowie|Mettili in una sola chiamata
 Po godzinie wymieniają się przepisami|Dopo un’ora si scambiano ricette
 Obie strony odkładają słuchawkę|Riattaccano tutti e due
-Proszek na wszystko|La polvere che cura tutto
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|Nel pacco di un’azienda sconosciuta c’è una polvere „per tutto”. Sull’etichetta manca metà degli ingredienti.
-Zanieś go lekarzowi klubu|Portala al medico del club
-W środku było coś z listy zakazanej|Dentro c’era una sostanza proibita
-Wyrzuć go do kosza|Buttala nel cestino
-Spróbuj jednej łyżeczki|Provane un cucchiaino
-To była zwykła glukoza|Era normalissimo glucosio
-Kontrola antydopingowa. Sześć meczów zawieszenia|Controllo antidoping. Sei giornate di squalifica
+Koktajl na wszystko|Il frullato miracoloso
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Nel pacco di un’azienda sconosciuta c’è un preparato per frullati „per tutto”. Sull’etichetta manca metà degli ingredienti.
+Zanieś go lekarzowi klubu|Portalo al medico del club
+Koktajl był dawno po terminie|Il frullato era scaduto da un pezzo
+Wyrzuć go do kosza|Buttalo nel cestino
+Wypij jedną szklankę|Bevine un bicchiere
+To był zwykły koktajl bananowy|Era un normalissimo frullato alla banana
+Ból brzucha. Opuszczasz mecz|Mal di pancia. Salti una partita
 Mecz kończy się w czwartek|La partita finisce giovedì
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|Dopo i trent’anni una partita finisce solo il giovedì. La fisioterapista propone un nuovo piano.
 Mniej treningów, więcej odnowy|Meno allenamenti, più recupero
@@ -5662,7 +5662,7 @@ Rzut rożny prosto do bramki|Gol olimpico
 Trzy karne w jednym meczu|Tre rigori in una partita
 Odmowa wielkiemu klubowi i tytuł z małym|No a un grande club e titolo con un piccolo
 Fałszywy doradca zdemaskowany|Smascherato il finto consulente
-Podejrzany proszek oddany lekarzowi|Polvere sospetta consegnata al medico
+Podejrzany koktajl oddany lekarzowi|Frullato sospetto consegnato al medico
 Sezony od początku kariery bez napoju|Stagioni senza bevande da inizio carriera
 Sezony od początku kariery w podstawowych butach|Stagioni con gli scarpini base da inizio carriera
 Wygrane pojedynki sezonu z gwiazdą ligi|Duelli della stagione vinti contro la stella del campionato

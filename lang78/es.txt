@@ -4483,14 +4483,14 @@ Zostań z lekarzem kadry|Quédate con el médico de la selección
 Połącz ich w jednej rozmowie|Júntalos en una sola llamada
 Po godzinie wymieniają się przepisami|Una hora después se intercambian recetas
 Obie strony odkładają słuchawkę|Los dos cuelgan el teléfono
-Proszek na wszystko|El remedio para todo
-W paczce od nieznanej firmy jest proszek „na wszystko”. Na etykiecie brakuje połowy składu.|En un paquete de una empresa desconocida viene un suplemento „para todo”. En la etiqueta falta la mitad de los ingredientes.
+Koktajl na wszystko|El batido para todo
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|En un paquete de una empresa desconocida viene un preparado para batidos „para todo”. En la etiqueta falta la mitad de los ingredientes.
 Zanieś go lekarzowi klubu|Llévaselo al médico del club
-W środku było coś z listy zakazanej|Llevaba algo de la lista de sustancias prohibidas
+Koktajl był dawno po terminie|El batido llevaba mucho tiempo caducado
 Wyrzuć go do kosza|Tíralo a la basura
-Spróbuj jednej łyżeczki|Prueba una cucharadita
-To była zwykła glukoza|Era simple glucosa
-Kontrola antydopingowa. Sześć meczów zawieszenia|Control antidopaje. Seis partidos de sanción
+Wypij jedną szklankę|Bebe un vaso
+To był zwykły koktajl bananowy|Era un simple batido de plátano
+Ból brzucha. Opuszczasz mecz|Dolor de barriga. Te pierdes un partido
 Mecz kończy się w czwartek|El partido acaba el jueves
 Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.|A partir de los treinta, un partido no se acaba hasta el jueves. La fisio propone un nuevo plan.
 Mniej treningów, więcej odnowy|Menos entrenos, más recuperación
@@ -5662,7 +5662,7 @@ Rzut rożny prosto do bramki|Gol olímpico
 Trzy karne w jednym meczu|Tres penaltis en un partido
 Odmowa wielkiemu klubowi i tytuł z małym|Un no a un grande y título con un pequeño
 Fałszywy doradca zdemaskowany|Falso asesor desenmascarado
-Podejrzany proszek oddany lekarzowi|Suplemento sospechoso entregado al médico
+Podejrzany koktajl oddany lekarzowi|Batido sospechoso entregado al médico
 Sezony od początku kariery bez napoju|Temporadas desde el inicio sin una bebida
 Sezony od początku kariery w podstawowych butach|Temporadas desde el inicio con las botas básicas
 Wygrane pojedynki sezonu z gwiazdą ligi|Duelos de la temporada ganados a la estrella de la liga
