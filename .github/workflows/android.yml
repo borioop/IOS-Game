@@ -1,0 +1,24 @@
+# Builds the Android app and plays a moment of it on an emulator.
+name: Android
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: What is there
+        run: |
+          java -version 2>&1; echo "$ANDROID_HOME"; ls "$ANDROID_HOME" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"; ls -la /dev/kvm; gradle --version | head -5
+          for a in com/android/tools/build/gradle com/android/billingclient/billing com/google/android/gms/play-services-ads com/google/android/gms/play-services-games-v2 com/google/android/ump/user-messaging-platform com/google/android/play/review com/google/android/play/app-update androidx/webkit/webkit androidx/work/work-runtime androidx/activity/activity androidx/core/core androidx/test/runner androidx/test/ext/junit androidx/test/uiautomator/uiautomator; do
+            echo "$a: $(curl -sL https://dl.google.com/dl/android/maven2/$a/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'alpha|beta|rc|dev' | tail -3 | tr '\n' ' ')"
+          done
+          curl -sL https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | grep -vE 'Beta|RC|dev' | tail -3
+          curl -s https://services.gradle.org/versions/current | head -5
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -E 'system-images;android-(2[6-9]|3[0-9]).*(google_apis|playstore|default).*x86_64|platforms;android-3[5-9]|build-tools;3[6-9]' | cut -c1-110
