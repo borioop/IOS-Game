@@ -69,6 +69,14 @@ test('v49: a promise is checked in the next match, once',()=>{
   assert.equal(play(c).goal49,undefined)
  }
 })
+test('v79: a bad shake is a missed match, never a ban, and no text speaks of banned substances',()=>{
+ const seen=new Set()
+ for(let n=0;n<40;n++){
+  const c=make();play(c);c.report={...report(c),seed:n*7919};c.stage='report';c.story=ask49(c,c.report,id('proszek')-first49)
+  assert.match(panel49(c),/Gdy się nie uda · [^<]*pauza · następny mecz/);assert.doesNotMatch(panel49(c),/zawieszenie|antydoping|zakazan/i)
+  choose49(c,2);const off=state49(c).off;if(off){seen.add('ill');assert.equal(off.n,1);assert.ok(!off.ban)}else seen.add('fine')}
+ assert.deepEqual([...seen].sort(),['fine','ill'])
+})
 test('v49: rest, bans, benches and later news run out',()=>{
  const c=make();play(c);state49(c).off={n:2,ban:true}
  assert.match(absent(c),/Zawieszenie · pozostało spotkań: 2/);assert.ok(absent(c))

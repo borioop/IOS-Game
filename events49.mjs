@@ -189,7 +189,7 @@ export function lines49(c,a){
  const sure=[...effects49(c,a.fx),...(guard55(c,a)?[guarded55]:[]),...(a.off?[absence(a.off)]:[]),...(act?[act]:[])]
  const out=[['',sure.join(', ')||(a.goal||a.later||a.over||a.mods?'':'Bez dodatkowych kosztów')]]
  if(a.risk){
-  const lost=[...effects49(c,a.bad),...(a.badoff?[absence(a.badoff,true)]:[])].join(', ')
+  const lost=[...effects49(c,a.bad),...(a.badoff?[absence(a.badoff,!a.ill)]:[])].join(', ')
   out.push(['risk49 r'+(a.risk<=.2?1:a.risk<=.4?2:3),'<b>'+word49(a.risk)+'</b>Gdy się nie uda · '+(lost||'bez zysku')])
  }
  if(a.goal){
@@ -223,7 +223,7 @@ export function choose49(c,i){
  const say=lucky?a.ok||a.say:a.no
  const add=(n,ban)=>{s.off={n:(s.off?.n||0)+n,...(ban?{ban:true}:{})};got.push(absence(n,ban))}
  if(a.off&&(lucky||!a.badoff))add(a.off)
- if(!lucky&&a.badoff)add(a.badoff,true)
+ if(!lucky&&a.badoff)add(a.badoff,!a.ill)
  if(a.goal)s.goal={key:e.key,kind:a.goal[0],win:a.goal[1],lose:a.goal[2],...(a.act?.[2]==='won'?{pull:Number(a.act[1])}:{})}
  for(const m of a.mods||[])s.mods.push({...m,key:e.key})
  if(a.over)s.over.push({key:e.key,n:a.over[0],each:a.over[1],end:a.over[2]})

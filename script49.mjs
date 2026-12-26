@@ -644,7 +644,7 @@ export const script49=[
  answers:[
   {text:'Zanieś go lekarzowi klubu',fx:{T:7,M:1},say:'Koktajl był dawno po terminie',set:'czysty'},
   {text:'Wyrzuć go do kosza',fx:{M:3,E:1}},
-  {text:'Wypij jedną szklankę',fx:{E:9},risk:.6,bad:{E:-9,T:-6,M:-3},badoff:1,ok:'To był zwykły koktajl bananowy',no:'Ból brzucha. Opuszczasz mecz'}
+  {text:'Wypij jedną szklankę',fx:{E:9},risk:.6,bad:{E:-9,T:-6,M:-3},badoff:1,ill:1,ok:'To był zwykły koktajl bananowy',no:'Ból brzucha. Opuszczasz mecz'}
  ]},
 {key:'czwartek',tag:'Zdrowie',mode:'gap3',when:({age})=>age>=32,title:'Mecz kończy się w czwartek',
  q:'Po trzydziestce mecz kończy się dopiero w czwartek. Fizjoterapeutka proponuje nowy plan.',
