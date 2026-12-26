@@ -2,7 +2,7 @@
 // what a match or a decision really records. None needs luck in a game of
 // chance, a purchase or an advert.
 import {styles47,level47} from './form47.mjs'
-import {allStyle48,lifestyle,rank48} from './shop.mjs'
+import {base68,allBase68,rank48} from './shop.mjs'
 const clubGame=h=>h.team&&!['national','qual'].includes(h.kind)
 // What the count starts from. A career older than this version cannot prove
 // that it never drank or never changed boots.
@@ -192,7 +192,7 @@ export function medals49(c,family){
  family('Eksperci w sztabie',size(s.experts),[1,2,4])
  family('Wizyty u fryzjera i tatuażysty',c.visits48,[1,5,15])
  family('Tatuaże',c.look48?.ink?.length,[1,3,4])
- family('Cały styl życia',lifestyle(c),[allStyle48])
+ family('Cały styl życia',base68(c),[allBase68])
  tab('Fabuła')
  family('Przeżyte wydarzenia',ev.seen,[10,50,100,250,500])
  family('Różne wydarzenia',size(ev.book),[25,50,100,150])

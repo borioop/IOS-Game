@@ -5,7 +5,7 @@ import {bench,duties,trustNeeded31} from './career.mjs'
 import {upcoming} from './world.mjs'
 import {bars54,left54,top54} from './risk54.mjs'
 import {kin37} from './kin37.mjs'
-import {lifestyle,allStyle48} from './shop.mjs'
+import {part68} from './shop.mjs'
 // Everyone the player has a bond with today. The partner counts when he has one.
 export function bonds67(c){
  const k=kin37(c),t=c.ties
@@ -24,7 +24,7 @@ export function spot67(c){
 }
 export function gauges67(c){
  if(!c.world)return []
- const joy=joy67(c),spot=spot67(c),style=Math.round(100*lifestyle(c)/allStyle48)
+ const joy=joy67(c),spot=spot67(c),style=part68(c)
  return [
   {id:'joy',name:'Szczęście',value:joy.value,text:joy.value+'%',low:joy.value<40,part:joy.part},
   {id:'spot',name:spot.name,value:spot.value,text:spot.word,low:['Trybuny','Ławka'].includes(spot.word),part:spot.part},

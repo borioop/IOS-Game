@@ -33,7 +33,7 @@ test('overall uses all five permanent attributes and shop items have individual 
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17)
   const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
-  assert.equal(art.length,69)
+  assert.equal(art.length,118)
   assert.equal(new Set(art).size,art.length)
 })
 test('league day, extra cup tie, no accidental double settlement',()=>{
@@ -217,7 +217,7 @@ test('an unsuccessful session consumes energy and the round, even across a reloa
  assert.equal(copy.ability[0],skill)
  assert.equal(copy.energy,c.energy)
 })
-test('coach credit is applied, housing is gated and purchased cards stay in price order',()=>{
+test('coach credit is applied, housing is gated and purchased cards wait at the end in price order',()=>{
  const c=player()
  c.cash=10000
  assert.ok(shopAction(c,'buyHirecoach'))
@@ -235,7 +235,7 @@ test('coach credit is applied, housing is gated and purchased cards stay in pric
  assert.ok(shopAction(c,'buyLifeflat'))
  assert.equal(cash-c.cash,3500)
  const html=shopPanel(JSON.parse(JSON.stringify(c)))
- for(const [a,b] of [['Skuter','Motocykl'],['Słuchawki','Galeria'],['Bursa klubowa','Mieszkanie'],['Mieszkanie','Bungalow']]){
+ for(const [a,b] of [['Skuter','Motocykl'],['Słuchawki','Galeria'],['Bursa klubowa','Mieszkanie'],['Bungalow','Mieszkanie']]){
    assert.ok(html.includes(a)&&html.indexOf(a)<html.indexOf(b))
  }
 })

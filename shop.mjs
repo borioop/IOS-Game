@@ -1,6 +1,7 @@
 import {activeStyle30} from './character.mjs'
 import {art36} from './panorama.mjs'
 import {comfort54,joy54} from './risk54.mjs'
+import {goods68,text68,has68,sum68,give68} from './goods68.mjs'
 export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -75,11 +76,18 @@ export function own50(c,x,fresh){
   else if(!x.owned)l[x.id]=x.j+1
   if(x.id==='personal')l.durability=fresh?100:50
 }
-export function lifestyle(c){
+export function base68(c){
   const l=bag(c).life
   return life.filter(([key])=>l[key]).length+(l.road||0)+(l.estate||0)+(l.personal||0)+(l.wear||0)
 }
-export const allStyle48=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
+export const lifestyle=c=>base68(c)+has68(c.shop?.life).length
+export const allBase68=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
+export const allStyle48=allBase68+goods68.length
+// How many of them the shop has opened so far: the measure of the lifestyle grows
+// with the seasons, so a new season always brings something to look at.
+export const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
+  collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
+export const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,open68(c),lifestyle(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 export const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
@@ -143,6 +151,7 @@ export function upkeep35(c){
   const l=c.shop?.life||{}
   const owned=collections.filter(([key])=>key==='road'||key==='estate').flatMap(([key,,items])=>items.slice(0,l[key]||0).map(i=>i[1]))
   if(l.flat)owned.push(3500)
+  owned.push(...has68(l).filter(g=>g[1]==='road'||g[1]==='estate').map(g=>g[3]))
   return owned.reduce((sum,price)=>sum+keep35(price),0)
 }
 const cap=n=>Math.min(100,Math.max(0,n))
@@ -221,7 +230,7 @@ export function catalog(c){
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
-  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(lifestyle(c)/2)
+  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+sum68(s.life,'appeal')
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
@@ -257,8 +266,17 @@ export function catalog(c){
     item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
       mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
   })
+  // v68: bought once, in any order. What opened this season stands first, then the rest
+  // that is for sale, what waits for a later season and what the player already owns.
+  const fresh68=news68(c)
+  const goods=shelf=>{
+    if(c.world)for(const [key,where,name,price,season,does] of goods68)if(where===shelf)
+      item('own68'+key,name,text68(does),price,shelf==='gift'?'Podaruj':'Kup',
+        s.life[key]?shelf==='gift'?'Podarowane':'Posiadasz':c.season<season?'Od sezonu '+season:does.love&&!c.life?.since?'Wymaga związku':'',()=>{s.life[key]=true;give68(c,does)})
+  }
+  const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:!r.lock&&fresh68.includes(r.name)?0:1
   for(const [key,title,items] of collections){
-    const cost35=keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
+    const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
     group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?'':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
@@ -281,12 +299,20 @@ export function catalog(c){
       })
     })
     const cost=r=>r.id==='buyMaintain'?items[lvl-1][1]:r.price
-    rows.sort((a,b)=>cost(a)-cost(b))
+    goods(key)
+    rows.sort((a,b)=>done(a)-done(b)||cost(a)-cost(b))
+  }
+  if(c.world){
+    group('Dla bliskich','Prezenty działają od razu i zbliżają do ludzi, którzy są z tobą poza boiskiem.')
+    goods('gift')
+    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
   }
   if(c.world){
     group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
     for(const [key,name,price,season,detail] of base35)
       item('Base'+key,name,detail,price,'Kup',s.life[key]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[key]=true})
+    goods('base')
+    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
   }
   if(c.world&&c.season>=3){
     group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
@@ -303,6 +329,16 @@ export function catalog(c){
   return groups
 }
 
+// Everything that opened this season and is not in the player's hands yet.
+export function news68(c){
+  if(!c.world||c.season<2)return []
+  const l=c.shop?.life||{}
+  return [...life.filter(([id])=>!l[id]&&(id==='flat'?4:id==='art'?14:1)===c.season).map(x=>x[1]),
+    ...collections.flatMap(([key,,items])=>items.filter((_,j)=>j>=(l[key]||0)&&(seasons50[key]||seasons50.other)[j]===c.season).map(x=>x[0])),
+    ...base35.filter(([key,,,season])=>!l[key]&&season===c.season).map(x=>x[1]),
+    ...goods68.filter(g=>g[4]===c.season&&!l[g[0]]).map(g=>g[2])]
+}
+
 const escapeHtml=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
 export function drinkFromBag(c){
   if(c.stage!=='hub'||c.seed!=null||c.event||c.energy>=100||!c.shop?.stock||c.shop.drink!=null)return false
@@ -314,7 +350,7 @@ export function drinkFromBag(c){
   return true
 }
 // Items outside the photo sheet of the shop have photos of their own.
-const photos36={Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
+const photos36={...Object.fromEntries(goods68.map(g=>[g[2],g[6]])),Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
@@ -338,7 +374,7 @@ export function picture(id,name){
   if(id.startsWith('buyHireagent'))return art36('agent')
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
 }
-const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
+const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),'Dla bliskich':art36('dla-bliskich'),Dziedzictwo:art36('dziedzictwo')}
 export function giftDrink46(c,why){
   c.shop??=blank()
   c.shop.stock=(c.shop.stock||0)+1
@@ -346,14 +382,15 @@ export function giftDrink46(c,why){
 }
 // `only`: the shelves of one chapter of the page.
 export function shopPanel(c,only){
+  const fresh=news68(c)
   return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows})=>
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
-      '<div class="product"><div class="friendly offerPic '+picture(id,name)+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
+      '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&lock!=='Posiadasz'&&price&&id.startsWith('buyLife')?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
+      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
 }
 
 export function shopAction(c,id){
@@ -399,7 +436,7 @@ export function shopSetup(c,config){
 // Houses, cars, a bike and the spa together: rest at home has a limit.
 export function homeRest54(c){
   const s=c.shop,l=s?.life
-  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0))+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
+  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
 }
 // Things and a psychologist help when it is bad. They do not make a champion's mood.
 const cheer54=(now,n)=>now>=joy54?now:Math.min(joy54,now+n)
@@ -434,6 +471,9 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?sum68(s.life,'win'):lost68?sum68(s.life,'loss'):0
+  if(lift68)c.morale=cheer54(c.morale,lift68)
+  if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer'))
   const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink

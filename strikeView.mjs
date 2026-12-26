@@ -387,7 +387,7 @@ export function strikeFlash(c,mark,ball){
 }
 
 import {sceneLight,turf,precipitation} from './weather.mjs'
-import {WIDE67} from './physics.mjs'
+import {UNDER67,WIDE67} from './physics.mjs'
 // v61: thousands of blades of grass are drawn once, before the first kick. Done
 // at the kick, they held the picture for a moment.
 export function lawn61(c,w,h,venue){
@@ -435,8 +435,17 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
   if(contact?.chip67){
-    // The place of the chip: the grass right under the ball, lower than any strike.
-    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19))
+    // The place of the chip: everything on the ball below the line, and the grass
+    // right under it. The line is where the owner drew it.
+    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19)),low=Math.acos(UNDER67)
+    c.save()
+    c.shadowBlur=0
+    c.beginPath()
+    c.arc(x,y,r,Math.PI/2-low,Math.PI/2+low)
+    c.closePath()
+    c.fillStyle='#d9ff3838'
+    c.fill()
+    c.restore()
     c.save()
     c.shadowBlur=0
     c.lineCap='round'
@@ -445,6 +454,11 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
       c.strokeStyle=color
       c.beginPath()
       c.arc(x,y,r*1.05,Math.PI/2-edge,Math.PI/2+edge)
+      c.stroke()
+      c.lineWidth=width-1
+      c.beginPath()
+      c.moveTo(x-r*Math.sin(low),y+r*UNDER67)
+      c.lineTo(x+r*Math.sin(low),y+r*UNDER67)
       c.stroke()
     }
     c.restore()

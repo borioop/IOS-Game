@@ -5886,4 +5886,62 @@ Jako kapitan|As captain
 Skład|Squad
 Trybuny|Stands
 Ławka|Bench
+Ekspres do kawy|Coffee machine
+Rower dla Igora|A bike for Igor
+Wakacje dla rodziców|A holiday for your parents
+Skórzana kurtka|Leather jacket
+Stroje dla drużyny Zuzy|Kits for Zuza's team
+Sygnet|Signet ring
+Nowa kuchnia dla rodziców|A new kitchen for your parents
+Akwarium|Aquarium
+Naszyjnik dla partnerki|A necklace for your partner
+Motorówka|Motorboat
+Kamper|Camper van
+Stół bilardowy|Pool table
+Garnitur na miarę|Tailor-made suit
+Auto dla taty|A car for Dad
+Sauna w ogrodzie|Garden sauna
+Kolekcja sneakersów|Sneaker collection
+Rejs dla rodziny|A family cruise
+Zabytkowy kabriolet|Vintage convertible
+Kolekcja winyli|Vinyl collection
+Skuter wodny|Jet ski
+Domek w górach|Mountain chalet
+Furgonetka dla Igora|A van for Igor
+Kolia z szafirem|Sapphire necklace
+Obraz dawnego mistrza|Old Master painting
+Jacht żaglowy|Sailing yacht
+Kolekcja zegarków|Watch collection
+Autokar dla juniorów|A coach for the juniors
+Stadnina koni|Stud farm
+Sala trofeów|Trophy room
+Mieszkanie dla Zuzy|A flat for Zuza
+Helikopter|Helicopter
+Stypendia dla dzieci z osiedla|Scholarships for local kids
+Tor kartingowy|Go-kart track
+Samochód wyścigowy|Racing car
+Podróż dookoła świata we dwoje|A trip around the world for two
+Studio filmowe|Film studio
+Latarnia morska|Lighthouse
+Boisko dla osiedla|A pitch for the neighbourhood
+Prywatne planetarium|Private planetarium
+Zabytkowy pociąg|Vintage train
+Ogród botaniczny|Botanical garden
+Klinika dla dzieci|Children's clinic
+Łódź podwodna|Submarine
+Biblioteka imienia babci|A library in Grandma's name
+Superjacht|Superyacht
+Wieżowiec|Skyscraper
+Pomnik pierwszego trenera|A statue of your first coach
+Lot w kosmos|Flight to space
+Własny stadion|Your own stadium
+Podaruj|Give
+Podarowane|Given
+Wymaga związku|Needs a relationship
+Dla bliskich|For your people
+Prezenty działają od razu i zbliżają do ludzi, którzy są z tobą poza boiskiem.|Gifts work at once and bring you closer to the people who are with you off the pitch.
+Nowe w sezonie|New in season
+Nowe|New
+po wygranej|after a win
+po porażce|after a defeat
 `

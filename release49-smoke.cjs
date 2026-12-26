@@ -1,5 +1,5 @@
 // v49 in the browser: a question with its risks, a promise and the news after it,
-// the ban in the dressing room and 1164 medals. node release49-smoke.cjs [folder]
+// the ban in the dressing room and 1167 medals. node release49-smoke.cjs [folder]
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,resume}=await import('./career.mjs'),{script49}=await import('./script49.mjs'),{ask49,state49}=await import('./events49.mjs')
@@ -46,7 +46,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('nav [data-id=profile]');await p.waitForTimeout(150)
   const go=async id=>{await p.evaluate(id=>{const b=document.createElement('button');b.dataset.id=id;document.querySelector('main').firstElementChild.append(b);b.click()},id);await p.waitForTimeout(150)}
   if(!await p.locator('.trophyCase').count())await go('trophies')
-  if(await p.locator('.trophyCase').count()){assert.match(await p.locator('.trophyCase>.row').innerText(),/\/ 1164/);await p.locator('.trophyCase details').first().evaluate(d=>d.open=true);await check('medale','.trophyCase')}
+  if(await p.locator('.trophyCase').count()){assert.match(await p.locator('.trophyCase>.row').innerText(),/\/ 1167/);await p.locator('.trophyCase details').first().evaluate(d=>d.open=true);await check('medale','.trophyCase')}
   else errors.push(name+' no medals')
   await x.close()
  }))

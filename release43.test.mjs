@@ -70,9 +70,9 @@ test('a duel follows the real scorers of the league and ends with the season or 
  closeDare43(draw,{});assert.equal(draw.dares43.list[0].won,null);assert.deepEqual(draw.ties,before)
  for(const [start,won] of [[-50,true],[500,false]]){const e=structuredClone(c);e.world.end=true;e.dare43.times=1;e.dare43.start=start;const r={};closeDare43(e,r);assert.equal(r.dare43.won,won);assert.equal(e.dares43[won?'won':'lost'],1);assert.equal(e.dare43,undefined)}
 })
-test('1164 medals lie in ten drawers and the hidden ones keep their secret',()=>{
+test('1167 medals lie in ten drawers and the hidden ones keep their secret',()=>{
  const c=make(),all=badges(c)
- assert.equal(new Set(all.map(b=>b.id)).size,1164);assert.ok(all.every(b=>tabs43.includes(b.tab)))
+ assert.equal(new Set(all.map(b=>b.id)).size,1167);assert.ok(all.every(b=>tabs43.includes(b.tab)))
  for(const tab of tabs43)assert.ok(all.filter(b=>b.tab===tab).length>=10,tab)
  const hidden=all.filter(b=>b.secret);assert.equal(hidden.length,37);assert.ok(hidden.every(b=>b.tab==='Ukryte'))
  const html=trophiesPanel(c);for(const b of hidden)assert.ok(!html.includes('<strong>'+b.title),b.title)

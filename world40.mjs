@@ -258,11 +258,11 @@ export function summerPage40(c,h){
  const mine=x=>x.id===w.me||x.from===w.me
  const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
  const pics={trener:'nowy-trener',legenda:'koniec-kariery'},titles={trener:'Zmiana na ławce',legenda:'Koniec kariery'}
- const deals=s.news.filter(x=>x.kind==='transfer')
+ const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''
  return '<div class="lato40">'+panorama('lato-w-futbolu','Lato '+(2025+c.season),'Świat futbolu','major')+
-  list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><strong>'+esc(h.team(x.id))+'</strong><span>'+esc(x.text)+'</span></article>').join('')+
-  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span>'+esc(h.team(x.from))+' → '+esc(h.team(x.id))+'</span></div>').join('')+'</div>':'')+
-  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
+  list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><div class="club68">'+crest(x.id)+'<strong>'+esc(h.team(x.id))+'</strong></div><span>'+esc(x.text)+'</span></article>').join('')+
+  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
+  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
 }
 export function chronicle40(c,h){
  const s=c.world?.saga40

@@ -286,6 +286,9 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .product .primary{height:auto;min-height:44px;font-size:21px;padding:9px;clip-path:none}
 .product .primary:disabled{opacity:1;color:#c2d2ec;background:#162d50}
 .product .primary:disabled:after{display:none}
+.tag68{display:table;margin:0 0 6px;padding:2px 9px 1px;border-radius:4px;background:var(--lime);color:#07142c;font:italic 15px/1.35 B;text-transform:uppercase;text-shadow:none}
+.fresh68{margin:0 0 14px!important;font:15px/1.45 system-ui;color:#d7e5fb}
+.fresh68 b{color:var(--lime)}
 .worldLine{text-align:center;font:17px B;text-transform:uppercase;margin-bottom:5px}
 #boards select{margin:5px 0;width:100%;font-size:16px}
 #boards small{display:block;font:13px/1.3 system-ui;color:#acc3e2}
@@ -787,7 +790,9 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .news40 small,.coach40 small{font:17px/1 B;text-transform:uppercase;color:var(--lime)}.news40 strong,.coach40 strong{font:clamp(24px,6.8vw,30px)/1.02 B;text-transform:uppercase;max-width:74%;margin:3px 0 4px}.news40 span,.coach40 span{max-width:66%;font-size:14px;font-weight:600;line-height:1.35;color:#dbe8fa}
 .news40.mine40{border-color:var(--lime);box-shadow:inset 4px 0 0 var(--lime)}
 .deals40,.champs40{border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38}.deals40 .pano{margin:0;border-radius:0}.deals40>div:not(.pano){padding:11px 16px;border-top:1px solid #29446a}.deals40 b{display:block;font:20px/1.1 B;text-transform:uppercase}.deals40 span{font-size:14px;font-weight:600;line-height:1.35;color:#c4d5ec}.deals40 .mine40{box-shadow:inset 4px 0 0 var(--lime)}
-.champs40 h3{margin:0;padding:13px 16px 9px;font:20px/1 B;text-transform:uppercase;color:var(--lime)}.champs40 div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 16px;border-top:1px solid #29446a}.champs40 span{font-size:14px;color:#c4d5ec}.champs40 b{font:19px/1.1 B;text-transform:uppercase;text-align:right}
+.champs40 h3{margin:0;padding:13px 16px 9px;font:20px/1 B;text-transform:uppercase;color:var(--lime)}.champs40 div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1px 12px;padding:9px 16px;border-top:1px solid #29446a}.champs40 svg{grid-row:span 2}.champs40 span{font-size:14px;line-height:1.25;color:#c4d5ec}.champs40 b{font:20px/1.05 B;text-transform:uppercase}
+.lato40 svg{flex:none;width:30px;height:33px;filter:drop-shadow(0 1px 3px #0009)}.club68{display:flex;align-items:center;gap:10px;max-width:84%;margin:5px 0 6px}.news40 .club68 svg{width:36px;height:40px}.news40 .club68 strong{max-width:none;min-width:0;margin:0}
+.deals40 .move68{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:8px;margin-top:7px}.move68 i{font-style:normal;color:var(--lime);padding:0 2px}.deals40 .move68 svg{width:26px;height:29px}
 .coach40{position:relative;isolation:isolate;overflow:hidden;margin:0 0 16px;padding:15px 16px 13px;min-height:168px;border:1px solid #29446a;border-radius:12px;background:#071530;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 5px #000,0 0 2px #000}
 .coach40 b{font:17px/1 B;color:var(--lime)}.coach40 meter{margin:6px 0 7px;max-width:52%}.coach40 em{margin-top:6px;font:600 13px/1.35 system-ui;color:#dcff94;max-width:78%}
 .chron40{margin:0 0 16px;border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38}.chron40 div{display:grid;grid-template-columns:auto 1fr;gap:1px 14px;padding:10px 16px;border-top:1px solid #29446a}.chron40 div:first-child{border-top:0}.chron40 i{grid-row:span 2;align-self:center;font:24px/1 B;color:var(--lime)}.chron40 b{font:19px/1.1 B;text-transform:uppercase}.chron40 span{font-size:14px;line-height:1.35;color:#c4d5ec}
@@ -1045,6 +1050,7 @@ main .steps .step{width:44px;height:44px}
 .a-agent-ekspert{--art:url(assets/a36-agent-ekspert.webp)}
 .a-agent-pro{--art:url(assets/a36-agent-pro.webp)}
 .a-akademia{--art:url(assets/a36-akademia.webp)}
+.a-akwarium{--art:url(assets/a36-akwarium.webp)}
 .a-album{--art:url(assets/a36-album.webp)}
 .a-alibi{--art:url(assets/a36-alibi.webp)}
 .a-analityk{--art:url(assets/a36-analityk.webp)}
@@ -1052,18 +1058,23 @@ main .steps .step{width:44px;height:44px}
 .a-archiwum{--art:url(assets/a36-archiwum.webp)}
 .a-argument{--art:url(assets/a36-argument.webp)}
 .a-asysta{--art:url(assets/a36-asysta.webp)}
+.a-auto-taty{--art:url(assets/a36-auto-taty.webp)}
 .a-autografy{--art:url(assets/a36-autografy.webp)}
 .a-autokar{--art:url(assets/a36-autokar.webp)}
+.a-autokar-juniorow{--art:url(assets/a36-autokar-juniorow.webp)}
 .a-awaria{--art:url(assets/a36-awaria.webp)}
 .a-babcia{--art:url(assets/a36-babcia.webp)}
 .a-babcia-dom{--art:url(assets/a36-babcia-dom.webp)}
 .a-badania{--art:url(assets/a36-badania.webp)}
 .a-bez-powolania{--art:url(assets/a36-bez-powolania.webp)}
+.a-biblioteka{--art:url(assets/a36-biblioteka.webp)}
 .a-biegun{--art:url(assets/a36-biegun.webp)}
+.a-bilard{--art:url(assets/a36-bilard.webp)}
 .a-bilety-dla-rodziny{--art:url(assets/a36-bilety-dla-rodziny.webp)}
 .a-bluza{--art:url(assets/a36-bluza.webp)}
 .a-boisko{--art:url(assets/a36-boisko.webp);--high:62%}
 .a-boisko-nazwisko{--art:url(assets/a36-boisko-nazwisko.webp)}
+.a-boisko-osiedle{--art:url(assets/a36-boisko-osiedle.webp)}
 .a-boisko-wiejskie{--art:url(assets/a36-boisko-wiejskie.webp)}
 .a-bojkot{--art:url(assets/a36-bojkot.webp)}
 .a-brama-stadionu{--art:url(assets/a36-brama-stadionu.webp)}
@@ -1094,8 +1105,11 @@ main .steps .step{width:44px;height:44px}
 .a-debiutancka-koszulka{--art:url(assets/a36-debiutancka-koszulka.webp)}
 .a-dentysta{--art:url(assets/a36-dentysta.webp)}
 .a-derby{--art:url(assets/a36-derby.webp)}
+.a-dla-bliskich{--art:url(assets/a36-dla-bliskich.webp)}
 .a-dlug-kolegi{--art:url(assets/a36-dlug-kolegi.webp)}
 .a-dom-rodzicow{--art:url(assets/a36-dom-rodzicow.webp)}
+.a-dom-w-gorach{--art:url(assets/a36-dom-w-gorach.webp)}
+.a-dom-zuzy{--art:url(assets/a36-dom-zuzy.webp)}
 .a-dres{--art:url(assets/a36-dres.webp)}
 .a-druga-ojczyzna{--art:url(assets/a36-druga-ojczyzna.webp)}
 .a-drugi-telefon{--art:url(assets/a36-drugi-telefon.webp)}
@@ -1122,6 +1136,7 @@ main .steps .step{width:44px;height:44px}
 .a-dzien-8{--art:url(assets/a36-dzien-8.webp)}
 .a-dzien-9{--art:url(assets/a36-dzien-9.webp)}
 .a-dzwonek{--art:url(assets/a36-dzwonek.webp)}
+.a-ekspres{--art:url(assets/a36-ekspres.webp)}
 .a-emotikony{--art:url(assets/a36-emotikony.webp)}
 .a-eskorta{--art:url(assets/a36-eskorta.webp)}
 .a-europa{--art:url(assets/a36-europa.webp)}
@@ -1135,16 +1150,19 @@ main .steps .step{width:44px;height:44px}
 .a-forma{--art:url(assets/a36-forma.webp)}
 .a-fryzjer{--art:url(assets/a36-fryzjer.webp)}
 .a-fundacja{--art:url(assets/a36-fundacja.webp)}
+.a-furgonetka-igora{--art:url(assets/a36-furgonetka-igora.webp)}
 .a-galeria{--art:url(assets/a36-galeria.webp)}
 .a-garaze{--art:url(assets/a36-garaze.webp)}
 .a-garderoba{--art:url(assets/a36-garderoba.webp)}
 .a-garnitur{--art:url(assets/a36-garnitur.webp)}
+.a-garnitur-miara{--art:url(assets/a36-garnitur-miara.webp)}
 .a-gazeta-21{--art:url(assets/a36-gazeta-21.webp)}
 .a-gazeta-rywal{--art:url(assets/a36-gazeta-rywal.webp)}
 .a-getry{--art:url(assets/a36-getry.webp)}
 .a-glos-mlodych{--art:url(assets/a36-glos-mlodych.webp)}
 .a-glos-szatni{--art:url(assets/a36-glos-szatni.webp)}
 .a-glosowanie{--art:url(assets/a36-glosowanie.webp)}
+.a-gokarty{--art:url(assets/a36-gokarty.webp)}
 .a-goraczka{--art:url(assets/a36-goraczka.webp)}
 .a-gotowanie{--art:url(assets/a36-gotowanie.webp)}
 .a-gra-wideo{--art:url(assets/a36-gra-wideo.webp)}
@@ -1152,6 +1170,7 @@ main .steps .step{width:44px;height:44px}
 .a-gwiazda{--art:url(assets/a36-gwiazda.webp)}
 .a-gwizdy{--art:url(assets/a36-gwizdy.webp)}
 .a-hejt{--art:url(assets/a36-hejt.webp)}
+.a-helikopter{--art:url(assets/a36-helikopter.webp)}
 .a-historia{--art:url(assets/a36-historia.webp);--high:62%}
 .a-hit-lata{--art:url(assets/a36-hit-lata.webp)}
 .a-horyzont{--art:url(assets/a36-horyzont.webp)}
@@ -1164,6 +1183,8 @@ main .steps .step{width:44px;height:44px}
 .a-jeszcze-rok{--art:url(assets/a36-jeszcze-rok.webp)}
 .a-joga{--art:url(assets/a36-joga.webp)}
 .a-jubileusz{--art:url(assets/a36-jubileusz.webp)}
+.a-kabriolet{--art:url(assets/a36-kabriolet.webp)}
+.a-kamper{--art:url(assets/a36-kamper.webp)}
 .a-kanadyjska{--art:url(assets/a36-kanadyjska.webp);--high:62%}
 .a-kapitanowie{--art:url(assets/a36-kapitanowie.webp)}
 .a-kapsle{--art:url(assets/a36-kapsle.webp)}
@@ -1176,6 +1197,7 @@ main .steps .step{width:44px;height:44px}
 .a-klasa{--art:url(assets/a36-klasa.webp)}
 .a-klasowka{--art:url(assets/a36-klasowka.webp)}
 .a-klejnot{--art:url(assets/a36-klejnot.webp)}
+.a-klinika{--art:url(assets/a36-klinika.webp)}
 .a-klub{--art:url(assets/a36-klub.webp)}
 .a-klub-po-remoncie{--art:url(assets/a36-klub-po-remoncie.webp)}
 .a-klub-w-kryzysie{--art:url(assets/a36-klub-w-kryzysie.webp)}
@@ -1190,6 +1212,7 @@ main .steps .step{width:44px;height:44px}
 .a-kolega{--art:url(assets/a36-kolega.webp)}
 .a-kolega-po-kontuzji{--art:url(assets/a36-kolega-po-kontuzji.webp)}
 .a-kolekcja-aut{--art:url(assets/a36-kolekcja-aut.webp)}
+.a-kolia{--art:url(assets/a36-kolia.webp)}
 .a-kolyska{--art:url(assets/a36-kolyska.webp)}
 .a-komplet{--art:url(assets/a36-komplet.webp)}
 .a-koncert{--art:url(assets/a36-koncert.webp)}
@@ -1209,19 +1232,23 @@ main .steps .step{width:44px;height:44px}
 .a-kryzys{--art:url(assets/a36-kryzys.webp)}
 .a-krzeslo{--art:url(assets/a36-krzeslo.webp)}
 .a-ksiazka{--art:url(assets/a36-ksiazka.webp)}
+.a-kuchnia-rodzicow{--art:url(assets/a36-kuchnia-rodzicow.webp)}
 .a-kurs-jezyka{--art:url(assets/a36-kurs-jezyka.webp)}
 .a-kurs-trenerski{--art:url(assets/a36-kurs-trenerski.webp)}
 .a-kuzyn{--art:url(assets/a36-kuzyn.webp)}
 .a-kuzyn-dlugi{--art:url(assets/a36-kuzyn-dlugi.webp)}
 .a-laboratorium{--art:url(assets/a36-laboratorium.webp)}
+.a-latarnia{--art:url(assets/a36-latarnia.webp)}
 .a-lato-w-futbolu{--art:url(assets/a36-lato-w-futbolu.webp)}
 .a-lawka-woda{--art:url(assets/a36-lawka-woda.webp)}
 .a-legitymacja{--art:url(assets/a36-legitymacja.webp)}
 .a-lider{--art:url(assets/a36-lider.webp)}
 .a-lider-jesieni{--art:url(assets/a36-lider-jesieni.webp)}
 .a-list-do-kibicow{--art:url(assets/a36-list-do-kibicow.webp)}
+.a-lodz-podwodna{--art:url(assets/a36-lodz-podwodna.webp)}
 .a-lojalnosc{--art:url(assets/a36-lojalnosc.webp);--high:62%}
 .a-lojalny{--art:url(assets/a36-lojalny.webp)}
+.a-lot-kosmos{--art:url(assets/a36-lot-kosmos.webp)}
 .a-ludzie{--art:url(assets/a36-ludzie.webp)}
 .a-maly-slub{--art:url(assets/a36-maly-slub.webp)}
 .a-maskotka{--art:url(assets/a36-maskotka.webp)}
@@ -1241,6 +1268,7 @@ main .steps .step{width:44px;height:44px}
 .a-mlot-kowadlo{--art:url(assets/a36-mlot-kowadlo.webp)}
 .a-moje-transfery{--art:url(assets/a36-moje-transfery.webp)}
 .a-moneta{--art:url(assets/a36-moneta.webp)}
+.a-motorowka{--art:url(assets/a36-motorowka.webp)}
 .a-mundial{--art:url(assets/a36-mundial.webp)}
 .a-mural{--art:url(assets/a36-mural.webp)}
 .a-murawa{--art:url(assets/a36-murawa.webp)}
@@ -1251,6 +1279,7 @@ main .steps .step{width:44px;height:44px}
 .a-naprawa{--art:url(assets/a36-naprawa.webp);--high:62%}
 .a-narodziny{--art:url(assets/a36-narodziny.webp)}
 .a-nastepne-spotkanie{--art:url(assets/a36-nastepne-spotkanie.webp);--high:62%}
+.a-naszyjnik{--art:url(assets/a36-naszyjnik.webp)}
 .a-nauka{--art:url(assets/a36-nauka.webp)}
 .a-negocjacje{--art:url(assets/a36-negocjacje.webp)}
 .a-niedzielny-obiad{--art:url(assets/a36-niedzielny-obiad.webp)}
@@ -1279,6 +1308,7 @@ main .steps .step{width:44px;height:44px}
 .a-obietnica-8{--art:url(assets/a36-obietnica-8.webp)}
 .a-obietnica-9{--art:url(assets/a36-obietnica-9.webp)}
 .a-obietnice{--art:url(assets/a36-obietnice.webp)}
+.a-obraz-mistrza{--art:url(assets/a36-obraz-mistrza.webp)}
 .a-obrazy{--art:url(assets/a36-obrazy.webp)}
 .a-ocena{--art:url(assets/a36-ocena.webp)}
 .a-ochraniacze{--art:url(assets/a36-ochraniacze.webp)}
@@ -1288,6 +1318,7 @@ main .steps .step{width:44px;height:44px}
 .a-odstepne{--art:url(assets/a36-odstepne.webp)}
 .a-oferta{--art:url(assets/a36-oferta.webp);--high:62%}
 .a-ogrod{--art:url(assets/a36-ogrod.webp)}
+.a-ogrod-botaniczny{--art:url(assets/a36-ogrod-botaniczny.webp)}
 .a-okladka{--art:url(assets/a36-okladka.webp)}
 .a-okno{--art:url(assets/a36-okno.webp)}
 .a-okno-24{--art:url(assets/a36-okno-24.webp)}
@@ -1328,20 +1359,24 @@ main .steps .step{width:44px;height:44px}
 .a-pizza{--art:url(assets/a36-pizza.webp)}
 .a-plan-sily{--art:url(assets/a36-plan-sily.webp)}
 .a-plan-trenera{--art:url(assets/a36-plan-trenera.webp)}
+.a-planetarium{--art:url(assets/a36-planetarium.webp)}
 .a-planszowki{--art:url(assets/a36-planszowki.webp)}
 .a-plaszcz{--art:url(assets/a36-plaszcz.webp)}
 .a-plebiscyt{--art:url(assets/a36-plebiscyt.webp)}
 .a-pochwala{--art:url(assets/a36-pochwala.webp)}
+.a-pociag{--art:url(assets/a36-pociag.webp)}
 .a-pod-drzwiami{--art:url(assets/a36-pod-drzwiami.webp)}
 .a-pod-prad{--art:url(assets/a36-pod-prad.webp)}
 .a-podania-w-kole{--art:url(assets/a36-podania-w-kole.webp)}
 .a-podatki{--art:url(assets/a36-podatki.webp)}
 .a-podroz{--art:url(assets/a36-podroz.webp)}
+.a-podroz-swiat{--art:url(assets/a36-podroz-swiat.webp)}
 .a-podwozka{--art:url(assets/a36-podwozka.webp)}
 .a-pojedynek-gwiazda{--art:url(assets/a36-pojedynek-gwiazda.webp)}
 .a-pojedynek-na-karne{--art:url(assets/a36-pojedynek-na-karne.webp)}
 .a-pojedynek-szatnia{--art:url(assets/a36-pojedynek-szatnia.webp)}
 .a-pokolenie-kadry{--art:url(assets/a36-pokolenie-kadry.webp)}
+.a-pomnik-trenera{--art:url(assets/a36-pomnik-trenera.webp)}
 .a-poreczenie{--art:url(assets/a36-poreczenie.webp)}
 .a-portfel{--art:url(assets/a36-portfel.webp)}
 .a-posada{--art:url(assets/a36-posada.webp)}
@@ -1388,6 +1423,7 @@ main .steps .step{width:44px;height:44px}
 .a-radio-prezes{--art:url(assets/a36-radio-prezes.webp)}
 .a-ranking{--art:url(assets/a36-ranking.webp)}
 .a-rece-bramkarza{--art:url(assets/a36-rece-bramkarza.webp)}
+.a-rejs-rodziny{--art:url(assets/a36-rejs-rodziny.webp)}
 .a-reka{--art:url(assets/a36-reka.webp)}
 .a-reklama-zegarek{--art:url(assets/a36-reklama-zegarek.webp)}
 .a-rekord-klubu{--art:url(assets/a36-rekord-klubu.webp)}
@@ -1403,6 +1439,7 @@ main .steps .step{width:44px;height:44px}
 .a-rodzina-mlody{--art:url(assets/a36-rodzina-mlody.webp)}
 .a-rosa{--art:url(assets/a36-rosa.webp)}
 .a-rotacja{--art:url(assets/a36-rotacja.webp)}
+.a-rower-igora{--art:url(assets/a36-rower-igora.webp)}
 .a-rowery{--art:url(assets/a36-rowery.webp)}
 .a-rozbity-rywal{--art:url(assets/a36-rozbity-rywal.webp)}
 .a-rozgrywki{--art:url(assets/a36-rozgrywki.webp)}
@@ -1414,8 +1451,10 @@ main .steps .step{width:44px;height:44px}
 .a-rytm{--art:url(assets/a36-rytm.webp)}
 .a-rywal{--art:url(assets/a36-rywal.webp)}
 .a-sala{--art:url(assets/a36-sala.webp)}
+.a-sala-trofeow{--art:url(assets/a36-sala-trofeow.webp)}
 .a-salto{--art:url(assets/a36-salto.webp)}
 .a-samoboj{--art:url(assets/a36-samoboj.webp)}
+.a-sauna{--art:url(assets/a36-sauna.webp)}
 .a-schronisko{--art:url(assets/a36-schronisko.webp)}
 .a-sciaga{--art:url(assets/a36-sciaga.webp)}
 .a-sedzia{--art:url(assets/a36-sedzia.webp)}
@@ -1450,26 +1489,36 @@ main .steps .step{width:44px;height:44px}
 .a-skarbiec{--art:url(assets/a36-skarbiec.webp)}
 .a-skaut{--art:url(assets/a36-skaut.webp)}
 .a-skok-w-trybuny{--art:url(assets/a36-skok-w-trybuny.webp)}
+.a-skorzana-kurtka{--art:url(assets/a36-skorzana-kurtka.webp)}
 .a-skrzyzowane{--art:url(assets/a36-skrzyzowane.webp)}
+.a-skuter-wodny{--art:url(assets/a36-skuter-wodny.webp)}
 .a-slizg{--art:url(assets/a36-slizg.webp)}
 .a-slowo-igora{--art:url(assets/a36-slowo-igora.webp)}
 .a-smoking{--art:url(assets/a36-smoking.webp)}
+.a-sneakersy{--art:url(assets/a36-sneakersy.webp)}
 .a-spacer{--art:url(assets/a36-spacer.webp)}
 .a-spotkanie-z-fanami{--art:url(assets/a36-spotkanie-z-fanami.webp)}
 .a-spozniona-kolacja{--art:url(assets/a36-spozniona-kolacja.webp)}
+.a-stadion{--art:url(assets/a36-stadion.webp)}
+.a-stadnina{--art:url(assets/a36-stadnina.webp)}
 .a-stare-zdjecie{--art:url(assets/a36-stare-zdjecie.webp)}
 .a-strata-prowadzenia{--art:url(assets/a36-strata-prowadzenia.webp)}
+.a-stroje-zuzy{--art:url(assets/a36-stroje-zuzy.webp)}
 .a-studia{--art:url(assets/a36-studia.webp)}
 .a-studio{--art:url(assets/a36-studio.webp)}
+.a-studio-filmowe{--art:url(assets/a36-studio-filmowe.webp)}
 .a-studio-tv{--art:url(assets/a36-studio-tv.webp)}
 .a-styl-zycia{--art:url(assets/a36-styl-zycia.webp);--high:62%}
+.a-stypendia{--art:url(assets/a36-stypendia.webp)}
 .a-sufit{--art:url(assets/a36-sufit.webp)}
+.a-superjacht{--art:url(assets/a36-superjacht.webp)}
 .a-suszarka{--art:url(assets/a36-suszarka.webp)}
 .a-swiatla{--art:url(assets/a36-swiatla.webp)}
 .a-swieta-dom{--art:url(assets/a36-swieta-dom.webp)}
 .a-swieta-klub{--art:url(assets/a36-swieta-klub.webp)}
 .a-swieta-rodzina{--art:url(assets/a36-swieta-rodzina.webp)}
 .a-swoboda{--art:url(assets/a36-swoboda.webp)}
+.a-sygnet{--art:url(assets/a36-sygnet.webp)}
 .a-symulka{--art:url(assets/a36-symulka.webp)}
 .a-szaliki{--art:url(assets/a36-szaliki.webp)}
 .a-szantaz{--art:url(assets/a36-szantaz.webp)}
@@ -1594,11 +1643,14 @@ main .steps .step{width:44px;height:44px}
 .a-wakacje-jezioro{--art:url(assets/a36-wakacje-jezioro.webp)}
 .a-wakacje-namiot{--art:url(assets/a36-wakacje-namiot.webp)}
 .a-wakacje-plaza{--art:url(assets/a36-wakacje-plaza.webp)}
+.a-wakacje-rodzicow{--art:url(assets/a36-wakacje-rodzicow.webp)}
 .a-walizki{--art:url(assets/a36-walizki.webp)}
 .a-warsztat{--art:url(assets/a36-warsztat.webp)}
 .a-warunek{--art:url(assets/a36-warunek.webp)}
 .a-wesele{--art:url(assets/a36-wesele.webp)}
 .a-weteran{--art:url(assets/a36-weteran.webp)}
+.a-wiezowiec{--art:url(assets/a36-wiezowiec.webp)}
+.a-winyle{--art:url(assets/a36-winyle.webp)}
 .a-wizerunek{--art:url(assets/a36-wizerunek.webp)}
 .a-wizytowka{--art:url(assets/a36-wizytowka.webp)}
 .a-wkladki{--art:url(assets/a36-wkladki.webp)}
@@ -1616,6 +1668,7 @@ main .steps .step{width:44px;height:44px}
 .a-wygrana{--art:url(assets/a36-wygrana.webp);--high:62%}
 .a-wyjazd{--art:url(assets/a36-wyjazd.webp)}
 .a-wyscig{--art:url(assets/a36-wyscig.webp)}
+.a-wyscigowka{--art:url(assets/a36-wyscigowka.webp)}
 .a-wyszyty-numer{--art:url(assets/a36-wyszyty-numer.webp)}
 .a-wywiad-gwiazda{--art:url(assets/a36-wywiad-gwiazda.webp)}
 .a-wywiad-lawka{--art:url(assets/a36-wywiad-lawka.webp)}
@@ -1671,6 +1724,7 @@ main .steps .step{width:44px;height:44px}
 .a-zabieg{--art:url(assets/a36-zabieg.webp)}
 .a-zadanie-dnia{--art:url(assets/a36-zadanie-dnia.webp)}
 .a-zadanie-wykonane{--art:url(assets/a36-zadanie-wykonane.webp)}
+.a-zaglowka{--art:url(assets/a36-zaglowka.webp)}
 .a-zagranica{--art:url(assets/a36-zagranica.webp)}
 .a-zaklad-buty{--art:url(assets/a36-zaklad-buty.webp)}
 .a-zakupy-z-mama{--art:url(assets/a36-zakupy-z-mama.webp)}
@@ -1685,6 +1739,7 @@ main .steps .step{width:44px;height:44px}
 .a-zdrowie{--art:url(assets/a36-zdrowie.webp)}
 .a-zegarek-49{--art:url(assets/a36-zegarek-49.webp)}
 .a-zegarek-50{--art:url(assets/a36-zegarek-50.webp)}
+.a-zegarki{--art:url(assets/a36-zegarki.webp)}
 .a-zenit{--art:url(assets/a36-zenit.webp)}
 .a-zgrzewka{--art:url(assets/a36-zgrzewka.webp)}
 .a-zjazd{--art:url(assets/a36-zjazd.webp)}
@@ -1801,10 +1856,10 @@ main[data-page=profile] .jump33 button{flex:1 0 min-content;font-size:clamp(12px
 /* v52: a scene for the great moments, and trophies one can recognise */
 main.stage52{padding:0;background:#030819}.stage52>header,.stage52>nav,.stage52>.tabs33{display:none}.stage52>section{padding:0;display:flex}
 .scene52{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 18px)}
-.art52{position:absolute;inset:calc(var(--up,0%)*-1) 0 var(--up,0%);z-index:-3;background:var(--art) 50% 32%/cover;animation:drift52 7s cubic-bezier(.2,.7,.2,1) both}
+.art52{position:absolute;inset:calc(var(--up,0%)*-1) 0 var(--up,0%);z-index:-3;background:var(--art) 50% 32%/cover;animation:drift52 7s var(--since68,0s) cubic-bezier(.2,.7,.2,1) both;will-change:transform}
 .scene52:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(#030819c9,#03081900 27%,#03081900 38%,#030819d9 66%,#030819 88%)}
-.head52 small{display:inline-block;font:19px/1 B;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--orange);padding:6px 14px 5px 11px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);animation:slide52 .5s .15s both}
-.head52 h1{font:clamp(44px,14.4vw,70px)/.9 B;text-transform:uppercase;margin:12px 0 0;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 3px 26px #030819;animation:slide52 .55s .3s both}
+.head52 small{display:inline-block;font:19px/1 B;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--orange);padding:6px 14px 5px 11px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);animation:slide52 .5s calc(.15s + var(--since68,0s)) both}
+.head52 h1{font:clamp(44px,14.4vw,70px)/.9 B;text-transform:uppercase;margin:12px 0 0;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 3px 26px #030819;animation:slide52 .55s calc(.3s + var(--since68,0s)) both}
 .head52 p{margin:9px 0 0;font-size:16px;color:#e3ebfb;text-shadow:0 1px 10px #030819}
 .foot52{margin:0 -20px;padding:26px 20px 0;background:linear-gradient(#03081900,#030819b8 90px)}.foot52>*{margin:0}.foot52 h3{font-size:24px;margin:16px 0 9px}.foot52 .primary{width:100%;margin-top:14px}
 .score52{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px;text-align:center}.score52 span{display:grid;justify-items:center;gap:5px}.score52 svg{width:42px;height:46px}.score52 span small{font:17px/1.05 B;text-transform:uppercase;overflow-wrap:anywhere}.score52 .own52 small{color:var(--lime)}
@@ -1817,10 +1872,9 @@ main.stage52{padding:0;background:#030819}.stage52>header,.stage52>nav,.stage52>
 .lost52 .art52{animation-duration:12s}.lost52 .head52 small{background:#5b6c8d}
 .podium52{list-style:none;padding:0;display:grid;gap:7px}.podium52 li{display:flex;align-items:center;gap:12px;background:#0b1f45e8;padding:9px 13px;border-left:4px solid #41639b}.podium52 li>span{flex:1;min-width:0}.podium52 b{display:block;font:24px/1 B;text-transform:uppercase}.podium52 small{display:block;font-size:14px;line-height:1.35;color:#c9d7f2}.podium52 em{font:38px/1 B;color:#7f9cce;min-width:20px;text-align:center}.podium52 strong{font:31px/1 B;text-align:right}.podium52 strong small{font:14px/1 system-ui}
 .podium52 .first52{background:linear-gradient(90deg,#5a4310f2,#1b2a49e8);border-color:#ffd257}.podium52 .first52 em,.podium52 .first52 strong{color:#ffd257}.podium52 .me52 b{color:var(--lime)}.podium52 .me52:not(.first52){border-color:var(--lime)}
-.gala52:after{background:linear-gradient(#030819e0,#03081930 26%,#03081900 38%,#030819e6 62%,#030819 86%)}.gala52 .podium52 li{animation:slide52 .45s both}.gala52 .podium52 li:nth-child(2){animation-delay:.12s}.gala52 .podium52 li:nth-child(3){animation-delay:.24s}
+.gala52:after{background:linear-gradient(#030819e0,#03081930 26%,#03081900 38%,#030819e6 62%,#030819 86%)}.gala52 .podium52 li{animation:slide52 .45s var(--since68,0s) both}.gala52 .podium52 li:nth-child(2){animation-delay:calc(.12s + var(--since68,0s))}.gala52 .podium52 li:nth-child(3){animation-delay:calc(.24s + var(--since68,0s))}
 .minor52 .art52{filter:blur(16px) brightness(.55);transform:scale(1.1);animation:none}.big52{position:absolute;z-index:-3;left:50%;top:16%;width:min(94%,430px);aspect-ratio:1;transform:translateX(-50%);background:var(--art) center/cover;mask:radial-gradient(closest-side,#000 62%,#0000)}
-.paper52{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.paper52 i{position:absolute;top:-4%;width:7px;height:13px;opacity:0;animation:fall52 3.2s linear 3}
-@keyframes fall52{0%{transform:none;opacity:1}80%{opacity:1}100%{transform:translate(var(--side),104dvh) rotate(var(--turn)) rotateX(360deg);opacity:0}}
+.paper52{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @keyframes drift52{from{transform:scale(1.13)}to{transform:none}}@keyframes slide52{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 .statue52{display:block;background:var(--art) center/cover}
 .shelf52{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin:10px 0 16px}.tile52{position:relative;margin:0;background:#081a3a;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.tile52 .statue52{width:100%;aspect-ratio:1}
@@ -2279,9 +2333,10 @@ function note(b,kind,extra) {
 // v67: a pass is struck exactly like a shot: along the grass, with a curl, with the
 // falling leaf from low on the ball. The chip lies lower still, right under the ball.
 // Where it is touched, in radii of the ball below its middle and to each side.
+// v68: the line drawn by the owner on the ball. Everything on the ball below it is a chip.
 const CHIP67=.92
-const UNDER67=.9
-const WIDE67=.55
+const UNDER67=.82
+const WIDE67=.58
 const foot67=['shot','volley','pass']
 const chip33=(kind,lift,corner)=>foot67.includes(kind)&&!corner&&lift>=CHIP67
 function carry33(power,skill=.85,fatigue=0){
@@ -3555,10 +3610,83 @@ const force54=n=>n>=3?'Mocny argument':n===2?'Dobry argument':'Słaby argument'
 
 return {marks54,aims54,drift54,steep54,good65,level54,top54,rotated54,start54,left54,patience54,extra54,minutes54,cap54,call54,crew54,bars54,enter54,leave54,names54,armband54,caps54,comfort54,joy54,worth54,years54,fall54,cut54,release54,silence54,counters54,odds54,fee54,label54,force54}
 })();
+modules.goods68=(()=>{
+// v68: things of their own, next to the four collections. At least three new ones
+// open in every season from the second one on, and the late ones cost enough for
+// money to have somewhere to go. Each is bought once, in any order, and has a photo.
+// [key, shelf, name, price in club credits, season, what it does, photo]
+const goods68=[
+ ['ekspres','personal','Ekspres do kawy',60,2,{rest:1},'ekspres'],
+ ['rowerIgora','gift','Rower dla Igora',90,2,{friend:10},'rower-igora'],
+ ['wakacje','gift','Wakacje dla rodziców',160,2,{family:12},'wakacje-rodzicow'],
+ ['kurtka','wear','Skórzana kurtka',220,2,{appeal:1},'skorzana-kurtka'],
+ ['strojeZuzy','gift','Stroje dla drużyny Zuzy',250,3,{family:10},'stroje-zuzy'],
+ ['sygnet','wear','Sygnet',380,3,{appeal:1},'sygnet'],
+ ['kuchnia','gift','Nowa kuchnia dla rodziców',450,3,{family:14},'kuchnia-rodzicow'],
+ ['akwarium','personal','Akwarium',300,4,{loss:1},'akwarium'],
+ ['naszyjnik','gift','Naszyjnik dla partnerki',700,4,{love:12},'naszyjnik'],
+ ['motorowka','road','Motorówka',900,4,{rest:1},'motorowka'],
+ ['kamper','road','Kamper',1800,5,{rest:1},'kamper'],
+ ['bilard','personal','Stół bilardowy',1400,6,{team:6},'bilard'],
+ ['garniturMiara','wear','Garnitur na miarę',1600,6,{appeal:1},'garnitur-miara'],
+ ['autoTaty','gift','Auto dla taty',2200,6,{family:16},'auto-taty'],
+ ['sauna','base','Sauna w ogrodzie',2600,7,{rest:1},'sauna'],
+ ['sneakersy','wear','Kolekcja sneakersów',2800,8,{appeal:1},'sneakersy'],
+ ['rejs','gift','Rejs dla rodziny',3500,8,{family:16,mood:5},'rejs-rodziny'],
+ ['kabriolet','road','Zabytkowy kabriolet',6000,8,{appeal:1,mood:6},'kabriolet'],
+ ['winyle','personal','Kolekcja winyli',2000,9,{win:1},'winyle'],
+ ['skuterWodny','road','Skuter wodny',4000,9,{rest:1},'skuter-wodny'],
+ ['gory','estate','Domek w górach',9000,9,{rest:1,mood:6},'dom-w-gorach'],
+ ['furgonetka','gift','Furgonetka dla Igora',5000,10,{friend:16},'furgonetka-igora'],
+ ['kolia','gift','Kolia z szafirem',8000,11,{love:16},'kolia'],
+ ['obraz','personal','Obraz dawnego mistrza',12000,11,{appeal:2},'obraz-mistrza'],
+ ['zaglowka','road','Jacht żaglowy',14000,11,{mood:10},'zaglowka'],
+ ['zegarki','wear','Kolekcja zegarków',9000,12,{appeal:2},'zegarki'],
+ ['autokar','gift','Autokar dla juniorów',10000,12,{team:5,fans:8},'autokar-juniorow'],
+ ['stadnina','estate','Stadnina koni',18000,12,{family:10,mood:6},'stadnina'],
+ ['trofea','base','Sala trofeów',12000,13,{cheer:1},'sala-trofeow'],
+ ['domZuzy','gift','Mieszkanie dla Zuzy',15000,13,{family:18},'dom-zuzy'],
+ ['helikopter','road','Helikopter',26000,13,{rest:1,appeal:1},'helikopter'],
+ ['stypendia','gift','Stypendia dla dzieci z osiedla',10000,15,{fans:10},'stypendia'],
+ ['gokarty','estate','Tor kartingowy',22000,15,{team:10},'gokarty'],
+ ['wyscigowka','road','Samochód wyścigowy',28000,15,{appeal:1,fans:6},'wyscigowka'],
+ ['podroz','gift','Podróż dookoła świata we dwoje',16000,16,{love:18,mood:8},'podroz-swiat'],
+ ['film','personal','Studio filmowe',24000,16,{appeal:2},'studio-filmowe'],
+ ['latarnia','estate','Latarnia morska',34000,16,{mood:12},'latarnia'],
+ ['boisko','gift','Boisko dla osiedla',18000,17,{fans:10,friend:8},'boisko-osiedle'],
+ ['planetarium','personal','Prywatne planetarium',20000,17,{loss:1},'planetarium'],
+ ['pociag','road','Zabytkowy pociąg',42000,17,{fans:8,mood:6},'pociag'],
+ ['ogrod','estate','Ogród botaniczny',30000,18,{family:10,mood:8},'ogrod-botaniczny'],
+ ['klinika','gift','Klinika dla dzieci',45000,18,{fans:15},'klinika'],
+ ['podwodna','road','Łódź podwodna',60000,18,{mood:15},'lodz-podwodna'],
+ ['biblioteka','gift','Biblioteka imienia babci',35000,19,{family:20},'biblioteka'],
+ ['superjacht','road','Superjacht',90000,19,{team:12,mood:8},'superjacht'],
+ ['wiezowiec','estate','Wieżowiec',120000,19,{appeal:3},'wiezowiec'],
+ ['pomnik','gift','Pomnik pierwszego trenera',25000,20,{fans:10,friend:10},'pomnik-trenera'],
+ ['kosmos','personal','Lot w kosmos',150000,20,{fans:12,mood:20},'lot-kosmos'],
+ ['stadion','estate','Własny stadion',200000,20,{fans:20},'stadion']
+]
+// Lasting effects say when they work, a gesture says what it gives at once.
+const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],
+ ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n]]
+const text68=does=>words.filter(([k])=>does[k]).map(([k,say])=>say(does[k])).join(' • ')
+const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]===shelf))
+const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
+// What a gesture changes on the day it is bought.
+function give68(c,does){
+ const cap=n=>Math.min(100,Math.max(0,Math.round(n))),k=c.kin37
+ if(does.mood)c.morale=cap(c.morale+does.mood)
+ for(const [what,i] of [['team',1],['fans',2],['love',3]])if(does[what])c.ties[i]=cap(c.ties[i]+does[what])
+ if(k)for(const who of ['family','friend'])if(does[who])k[who]=cap(k[who]+does[who])
+}
+
+return {goods68,text68,has68,sum68,give68}
+})();
 modules.shop=(()=>{
 const {activeStyle30} = modules.character;
 const {art36} = modules.panorama;
 const {comfort54,joy54} = modules.risk54;
+const {goods68,text68,has68,sum68,give68} = modules.goods68;
 function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -3633,11 +3761,18 @@ function own50(c,x,fresh){
   else if(!x.owned)l[x.id]=x.j+1
   if(x.id==='personal')l.durability=fresh?100:50
 }
-function lifestyle(c){
+function base68(c){
   const l=bag(c).life
   return life.filter(([key])=>l[key]).length+(l.road||0)+(l.estate||0)+(l.personal||0)+(l.wear||0)
 }
-const allStyle48=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
+const lifestyle=c=>base68(c)+has68(c.shop?.life).length
+const allBase68=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
+const allStyle48=allBase68+goods68.length
+// How many of them the shop has opened so far: the measure of the lifestyle grows
+// with the seasons, so a new season always brings something to look at.
+const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
+  collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
+const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,open68(c),lifestyle(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
@@ -3701,6 +3836,7 @@ function upkeep35(c){
   const l=c.shop?.life||{}
   const owned=collections.filter(([key])=>key==='road'||key==='estate').flatMap(([key,,items])=>items.slice(0,l[key]||0).map(i=>i[1]))
   if(l.flat)owned.push(3500)
+  owned.push(...has68(l).filter(g=>g[1]==='road'||g[1]==='estate').map(g=>g[3]))
   return owned.reduce((sum,price)=>sum+keep35(price),0)
 }
 const cap=n=>Math.min(100,Math.max(0,n))
@@ -3779,7 +3915,7 @@ function catalog(c){
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
-  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(lifestyle(c)/2)
+  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+sum68(s.life,'appeal')
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
@@ -3815,8 +3951,17 @@ function catalog(c){
     item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
       mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
   })
+  // v68: bought once, in any order. What opened this season stands first, then the rest
+  // that is for sale, what waits for a later season and what the player already owns.
+  const fresh68=news68(c)
+  const goods=shelf=>{
+    if(c.world)for(const [key,where,name,price,season,does] of goods68)if(where===shelf)
+      item('own68'+key,name,text68(does),price,shelf==='gift'?'Podaruj':'Kup',
+        s.life[key]?shelf==='gift'?'Podarowane':'Posiadasz':c.season<season?'Od sezonu '+season:does.love&&!c.life?.since?'Wymaga związku':'',()=>{s.life[key]=true;give68(c,does)})
+  }
+  const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:!r.lock&&fresh68.includes(r.name)?0:1
   for(const [key,title,items] of collections){
-    const cost35=keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
+    const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
     group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?'':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
@@ -3839,12 +3984,20 @@ function catalog(c){
       })
     })
     const cost=r=>r.id==='buyMaintain'?items[lvl-1][1]:r.price
-    rows.sort((a,b)=>cost(a)-cost(b))
+    goods(key)
+    rows.sort((a,b)=>done(a)-done(b)||cost(a)-cost(b))
+  }
+  if(c.world){
+    group('Dla bliskich','Prezenty działają od razu i zbliżają do ludzi, którzy są z tobą poza boiskiem.')
+    goods('gift')
+    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
   }
   if(c.world){
     group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
     for(const [key,name,price,season,detail] of base35)
       item('Base'+key,name,detail,price,'Kup',s.life[key]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[key]=true})
+    goods('base')
+    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
   }
   if(c.world&&c.season>=3){
     group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
@@ -3861,6 +4014,16 @@ function catalog(c){
   return groups
 }
 
+// Everything that opened this season and is not in the player's hands yet.
+function news68(c){
+  if(!c.world||c.season<2)return []
+  const l=c.shop?.life||{}
+  return [...life.filter(([id])=>!l[id]&&(id==='flat'?4:id==='art'?14:1)===c.season).map(x=>x[1]),
+    ...collections.flatMap(([key,,items])=>items.filter((_,j)=>j>=(l[key]||0)&&(seasons50[key]||seasons50.other)[j]===c.season).map(x=>x[0])),
+    ...base35.filter(([key,,,season])=>!l[key]&&season===c.season).map(x=>x[1]),
+    ...goods68.filter(g=>g[4]===c.season&&!l[g[0]]).map(g=>g[2])]
+}
+
 const escapeHtml=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
 function drinkFromBag(c){
   if(c.stage!=='hub'||c.seed!=null||c.event||c.energy>=100||!c.shop?.stock||c.shop.drink!=null)return false
@@ -3872,7 +4035,7 @@ function drinkFromBag(c){
   return true
 }
 // Items outside the photo sheet of the shop have photos of their own.
-const photos36={Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
+const photos36={...Object.fromEntries(goods68.map(g=>[g[2],g[6]])),Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
@@ -3896,7 +4059,7 @@ function picture(id,name){
   if(id.startsWith('buyHireagent'))return art36('agent')
   return {buyStock:'drinks shot5',buyHirecoach:'staff shot0',buyHirephysio:'staff shot1',buyHirepsy:'staff shot2'}[id.replace(/\d$/,'')]||'staff shot7'
 }
-const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),Dziedzictwo:art36('dziedzictwo')}
+const shelves={Garderoba:art36('garderoba'),Napoje:'shot2',Buty:art36('buty'),Sponsorzy:'shot4',Sztab:'shot5','Styl życia':art36('styl-zycia'),Pojazdy:'shot6',Nieruchomości:art36('nieruchomosci'),Zaplecze:art36('zaplecze'),'Dla bliskich':art36('dla-bliskich'),Dziedzictwo:art36('dziedzictwo')}
 function giftDrink46(c,why){
   c.shop??=blank()
   c.shop.stock=(c.shop.stock||0)+1
@@ -3904,14 +4067,15 @@ function giftDrink46(c,why){
 }
 // `only`: the shelves of one chapter of the page.
 function shopPanel(c,only){
+  const fresh=news68(c)
   return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows})=>
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
-      '<div class="product"><div class="friendly offerPic '+picture(id,name)+'"><strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
+      '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&lock!=='Posiadasz'&&price&&id.startsWith('buyLife')?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
+      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
 }
 
 function shopAction(c,id){
@@ -3957,7 +4121,7 @@ function shopSetup(c,config){
 // Houses, cars, a bike and the spa together: rest at home has a limit.
 function homeRest54(c){
   const s=c.shop,l=s?.life
-  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0))+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
+  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
 }
 // Things and a psychologist help when it is bad. They do not make a champion's mood.
 const cheer54=(now,n)=>now>=joy54?now:Math.min(joy54,now+n)
@@ -3992,6 +4156,9 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?sum68(s.life,'win'):lost68?sum68(s.life,'loss'):0
+  if(lift68)c.morale=cheer54(c.morale,lift68)
+  if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer'))
   const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink
@@ -4043,7 +4210,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key];s.gone62={...s.gone62,[key]:1}}
 }
 
-return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,meal50,shelf50,own50,lifestyle,allStyle48,rank48,pair63,sponsorFee,upkeep35,catalog,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
+return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,meal50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,open68,part68,rank48,pair63,sponsorFee,upkeep35,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
 })();
 modules.league=(()=>{
 const {cashLabel} = modules.shop;
@@ -10635,6 +10802,64 @@ Jako kapitan|As captain
 Skład|Squad
 Trybuny|Stands
 Ławka|Bench
+Ekspres do kawy|Coffee machine
+Rower dla Igora|A bike for Igor
+Wakacje dla rodziców|A holiday for your parents
+Skórzana kurtka|Leather jacket
+Stroje dla drużyny Zuzy|Kits for Zuza's team
+Sygnet|Signet ring
+Nowa kuchnia dla rodziców|A new kitchen for your parents
+Akwarium|Aquarium
+Naszyjnik dla partnerki|A necklace for your partner
+Motorówka|Motorboat
+Kamper|Camper van
+Stół bilardowy|Pool table
+Garnitur na miarę|Tailor-made suit
+Auto dla taty|A car for Dad
+Sauna w ogrodzie|Garden sauna
+Kolekcja sneakersów|Sneaker collection
+Rejs dla rodziny|A family cruise
+Zabytkowy kabriolet|Vintage convertible
+Kolekcja winyli|Vinyl collection
+Skuter wodny|Jet ski
+Domek w górach|Mountain chalet
+Furgonetka dla Igora|A van for Igor
+Kolia z szafirem|Sapphire necklace
+Obraz dawnego mistrza|Old Master painting
+Jacht żaglowy|Sailing yacht
+Kolekcja zegarków|Watch collection
+Autokar dla juniorów|A coach for the juniors
+Stadnina koni|Stud farm
+Sala trofeów|Trophy room
+Mieszkanie dla Zuzy|A flat for Zuza
+Helikopter|Helicopter
+Stypendia dla dzieci z osiedla|Scholarships for local kids
+Tor kartingowy|Go-kart track
+Samochód wyścigowy|Racing car
+Podróż dookoła świata we dwoje|A trip around the world for two
+Studio filmowe|Film studio
+Latarnia morska|Lighthouse
+Boisko dla osiedla|A pitch for the neighbourhood
+Prywatne planetarium|Private planetarium
+Zabytkowy pociąg|Vintage train
+Ogród botaniczny|Botanical garden
+Klinika dla dzieci|Children's clinic
+Łódź podwodna|Submarine
+Biblioteka imienia babci|A library in Grandma's name
+Superjacht|Superyacht
+Wieżowiec|Skyscraper
+Pomnik pierwszego trenera|A statue of your first coach
+Lot w kosmos|Flight to space
+Własny stadion|Your own stadium
+Podaruj|Give
+Podarowane|Given
+Wymaga związku|Needs a relationship
+Dla bliskich|For your people
+Prezenty działają od razu i zbliżają do ludzi, którzy są z tobą poza boiskiem.|Gifts work at once and bring you closer to the people who are with you off the pitch.
+Nowe w sezonie|New in season
+Nowe|New
+po wygranej|after a win
+po porażce|after a defeat
 `
 
 return {words44}
@@ -11436,11 +11661,11 @@ function summerPage40(c,h){
  const mine=x=>x.id===w.me||x.from===w.me
  const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
  const pics={trener:'nowy-trener',legenda:'koniec-kariery'},titles={trener:'Zmiana na ławce',legenda:'Koniec kariery'}
- const deals=s.news.filter(x=>x.kind==='transfer')
+ const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''
  return '<div class="lato40">'+panorama('lato-w-futbolu','Lato '+(2025+c.season),'Świat futbolu','major')+
-  list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><strong>'+esc(h.team(x.id))+'</strong><span>'+esc(x.text)+'</span></article>').join('')+
-  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span>'+esc(h.team(x.from))+' → '+esc(h.team(x.id))+'</span></div>').join('')+'</div>':'')+
-  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
+  list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><div class="club68">'+crest(x.id)+'<strong>'+esc(h.team(x.id))+'</strong></div><span>'+esc(x.text)+'</span></article>').join('')+
+  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
+  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
 }
 function chronicle40(c,h){
  const s=c.world?.saga40
@@ -16966,7 +17191,7 @@ modules.medals49=(()=>{
 // what a match or a decision really records. None needs luck in a game of
 // chance, a purchase or an advert.
 const {styles47,level47} = modules.form47;
-const {allStyle48,lifestyle,rank48} = modules.shop;
+const {base68,allBase68,rank48} = modules.shop;
 const clubGame=h=>h.team&&!['national','qual'].includes(h.kind)
 // What the count starts from. A career older than this version cannot prove
 // that it never drank or never changed boots.
@@ -17156,7 +17381,7 @@ function medals49(c,family){
  family('Eksperci w sztabie',size(s.experts),[1,2,4])
  family('Wizyty u fryzjera i tatuażysty',c.visits48,[1,5,15])
  family('Tatuaże',c.look48?.ink?.length,[1,3,4])
- family('Cały styl życia',lifestyle(c),[allStyle48])
+ family('Cały styl życia',base68(c),[allBase68])
  tab('Fabuła')
  family('Przeżyte wydarzenia',ev.seen,[10,50,100,250,500])
  family('Różne wydarzenia',size(ev.book),[25,50,100,150])
@@ -17568,7 +17793,7 @@ function badges(c){
   family('Sponsorzy jednocześnie',Object.keys(shop?.deals||{}).length,[1,2,3,4])
   family('Cele sponsorów',career.campaigns,[1,5,20,50])
   family('Pełny sztab',Object.keys(shop?.staff||{}).length,[4])
-  family('Poziom stylu życia',lifestyle(c),[5,10,15,20])
+  family('Poziom stylu życia',lifestyle(c),[5,10,15,20,35,50,65])
   family('Akademia juniorów',life.academy,[1,3,5])
   family('Fundacja sportowa',life.foundation,[1,3,5])
   family('Pierwsza randka',!!c.life?.since)
@@ -18635,7 +18860,7 @@ const {bench,duties,trustNeeded31} = modules.career;
 const {upcoming} = modules.world;
 const {bars54,left54,top54} = modules.risk54;
 const {kin37} = modules.kin37;
-const {lifestyle,allStyle48} = modules.shop;
+const {part68} = modules.shop;
 // Everyone the player has a bond with today. The partner counts when he has one.
 function bonds67(c){
  const k=kin37(c),t=c.ties
@@ -18654,7 +18879,7 @@ function spot67(c){
 }
 function gauges67(c){
  if(!c.world)return []
- const joy=joy67(c),spot=spot67(c),style=Math.round(100*lifestyle(c)/allStyle48)
+ const joy=joy67(c),spot=spot67(c),style=part68(c)
  return [
   {id:'joy',name:'Szczęście',value:joy.value,text:joy.value+'%',low:joy.value<40,part:joy.part},
   {id:'spot',name:spot.name,value:spot.value,text:spot.word,low:['Trybuny','Ławka'].includes(spot.word),part:spot.part},
@@ -19390,36 +19615,34 @@ const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const dec=n=>Number(n).toFixed(1).replace('.',',')
 const goals=n=>count31(n,'gol','gole','goli'),assists=n=>count31(n,'asysta','asysty','asyst')
 const statue52=name=>'<i class="statue52 t52-'+trophy52(name)+'" aria-hidden="true"></i>'
-// Paper in the colours of the club, falling for three seconds. Only style, no script.
-const paper=colors=>'<div class="paper52" aria-hidden="true">'+Array.from({length:34},(_,i)=>{
- const a=(i*61)%100,b=(i*37)%23,c=(i*17)%7
- return '<i style="left:'+a+'%;background:'+colors[i%colors.length]+';animation-delay:-'+(b/10).toFixed(1)+'s;animation-duration:'+(2.6+c/5).toFixed(1)+'s;--turn:'+(i%2?540:-420)+'deg;--side:'+((i*29)%60-30)+'px"></i>'
-}).join('')+'</div>'
+// Paper in the colours of the club. paper68.mjs lets it fall.
+const paper=colors=>'<canvas class="paper52" data-colors="'+colors.join(',')+'" aria-hidden="true"></canvas>'
 const asks={cup:'Medal jest już na szyi. Co robisz?',title:'Trofeum czeka na środku. Co robisz?',up:'Murawa należy do was. Co robisz?',lost:'Srebrny medal ciąży. Co robisz?'}
 function answers(c,s,btn){
  const list=choices52(c,s)
  if(s.said!=null||!list.length)return (s.said?'<div class="said52"><p>'+s.said+'</p><small>'+safe(s.fx)+'</small></div>':'')+btn('scene52x','Dalej','primary')
  return '<h3>'+(s.kind==='gala'?s.place?'Kamera szuka twojej twarzy':'Komu dziękujesz?':asks[s.kind])+'</h3><div class="picks52">'+list.map((x,i)=>btn('answer52x'+i,x.text)).join('')+'</div>'
 }
-function galaPage(c,s,btn,colors){
+function galaPage(c,s,btn,colors,since){
  const mine=s.top[s.place],own=s.place===0&&s.open,crystal=s.label==='Kryształowa Piłka'
  const row=(p,i)=>'<li class="'+(p.me?'me52':'')+(s.open&&!i?' first52':'')+'">'+(s.open?'<em>'+(i+1)+'</em>':'')+'<span><b>'+safe(p.name)+'</b><small class="club52">'+safe(p.team)+'</small><small>'+goals(p.g)+' · '+assists(p.a)+'<span class="mark52"> · ocena '+dec(p.r)+'</span></small></span>'+(s.open?'<strong>'+p.votes+'<small>głosów</small></strong>':'')+'</li>'
  // Before the envelope is opened the order must not give the winner away.
  const list=s.open?s.top:s.top.slice().sort((a,b)=>a.name<b.name?-1:1)
- return '<div class="scene52 gala52'+(own?' won52':'')+(crystal?'':' minor52')+'"><i class="art52 s52-'+(own&&crystal?'galawin':'gala')+'" aria-hidden="true"></i>'+(crystal?'':'<i class="big52 t52-'+trophy52(s.label)+'" aria-hidden="true"></i>')+(own?paper(colors):'')+
+ return '<div class="scene52 gala52'+(own?' won52':'')+(crystal?'':' minor52')+'"'+since+'><i class="art52 s52-'+(own&&crystal?'galawin':'gala')+'" aria-hidden="true"></i>'+(crystal?'':'<i class="big52 t52-'+trophy52(s.label)+'" aria-hidden="true"></i>')+(own?paper(colors):'')+
   '<div class="head52"><small>Gala sezonu</small><h1>'+(s.open?own?'Nagroda jest twoja':safe(s.top[0].name):safe(s.label))+'</h1>'+(s.open?'<p>'+safe(s.label)+'</p>':'<p>Trzy nazwiska, jedna koperta. Jesteś wśród nominowanych.</p>')+'</div>'+
   '<div class="foot52">'+(s.word&&!s.open?'<p class="word52">'+(s.word.kept?'Rok temu była zapowiedź przed kamerami. Dziś masz lepsze miejsce.':'Rok temu była zapowiedź przed kamerami. Wszyscy ją pamiętają.')+'</p>':'')+
   '<ol class="podium52">'+list.map(row).join('')+'</ol>'+(s.open?answers(c,s,btn):btn('open52','Otwórz kopertę','primary'))+'</div></div>'
 }
-function scenePage52(c,s,{btn,badge,colors}){
- if(s.kind==='gala')return galaPage(c,s,btn,colors)
+function scenePage52(c,s,{btn,badge,colors,at=0}){
+ const since=' style="--since68:-'+at.toFixed(2)+'s"'
+ if(s.kind==='gala')return galaPage(c,s,btn,colors,since)
  const [,photo,title]=scene52(s.name),lost=s.kind==='lost'
  const part=[...(s.goals?[goals(s.goals)]:[]),...(s.assists?[assists(s.assists)]:[]),...(s.rating?['ocena '+dec(s.rating)]:[])].join(' · ')
  const line=s.kind==='title'?count31(s.points,'punkt','punkty','punktów')+' · przewaga '+count31(s.ahead,'punkt','punkty','punktów')+' · '+goals(s.goals)+' · '+assists(s.assists):
   s.kind==='up'?'Miejsce w tabeli: '+s.place+'. Od nowego sezonu gracie ligę wyżej':
   s.absent?'Finał bez ciebie na boisku. Medal jest także twój':part
  const score=s.score?'<div class="score52">'+[0,1].map(i=>'<span class="'+(i===s.mine?'own52':'')+'">'+badge(s.ids[i])+'<small>'+safe(s.teams[i])+'</small></span>').join('<b>'+s.score.join(' : ')+(Array.isArray(s.pens)?'<small>Karne '+s.pens.join(' : ')+'</small>':'')+'</b>')+'</div>':''
- return '<div class="scene52'+(lost?' lost52':' won52')+'"><i class="art52 s52-'+(lost?'srebro':photo)+'" aria-hidden="true"></i>'+(lost?'':paper(colors))+
+ return '<div class="scene52'+(lost?' lost52':' won52')+'"'+since+'><i class="art52 s52-'+(lost?'srebro':photo)+'" aria-hidden="true"></i>'+(lost?'':paper(colors))+
   '<div class="head52"><small>'+safe(s.name.replace(/^Mistrzostwo · /,''))+'</small><h1>'+(lost?'Srebro':s.kind==='title'&&s.up?'Mistrzostwo i awans':title)+'</h1>'+(s.team?'<p>'+safe(s.team)+'</p>':'')+'</div>'+
   '<div class="foot52">'+score+(line?'<p class="line52">'+line+'</p>':'')+answers(c,s,btn)+'</div></div>'
 }
@@ -19456,6 +19679,54 @@ function trophyRoom52(c,season){
 }
 
 return {statue52,scenePage52,honours52,winners52,trophyRoom52}
+})();
+modules.paper68=(()=>{
+// v68: the paper after a cup, a title or a promotion. One canvas instead of 34
+// moving elements: a place is worked out from the time alone, so a lost frame never
+// makes a piece jump, and an answer on the same screen does not start it again.
+const count=64,rain=2.4
+const hash=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)}
+const life68=rain+5.4
+// Where piece i is after t seconds on a screen w by h, or null when it is not there.
+function piece68(i,t,w,h){
+ const own=t-rain*hash(i,1)*(i<14?.25:1),speed=h*(.2+.13*hash(i,2)),y=own*speed-24
+ if(own<0||y>h)return null
+ const swing=w*(.025+.05*hash(i,3)),beat=1.5+1.8*hash(i,4),phase=6.283*hash(i,5)
+ const x=w*((i+.5*hash(i,6))/count*1.06-.03)+swing*Math.sin(beat*own+phase)
+ // The flip of a sheet in the air: its height narrows and comes back.
+ return {x,y,turn:phase+(hash(i,7)<.5?-1:1)*(1.1+1.7*hash(i,8))*own,flip:Math.cos((3.2+3.4*hash(i,9))*own+phase),
+  wide:7+5*hash(i,10),tall:11+7*hash(i,11),alpha:Math.min(1,Math.max(0,(h*.94-y)/(h*.2)))}
+}
+const show={key:null,t:0,last:0,canvas:null}
+function frame(now){
+ const {canvas}=show
+ if(!canvas?.isConnected){show.canvas=null;return}
+ // A pause of the phone, a picture being read: the paper waits, it does not skip.
+ show.t+=Math.min(.05,Math.max(0,(now-show.last)/1000));show.last=now
+ if(show.t>life68){canvas.remove();show.canvas=null;return}
+ const w=canvas.clientWidth,h=canvas.clientHeight,k=Math.min(2,globalThis.devicePixelRatio||1),c=canvas.getContext('2d')
+ if(canvas.width!==Math.round(w*k)||canvas.height!==Math.round(h*k)){canvas.width=Math.round(w*k);canvas.height=Math.round(h*k)}
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height)
+ for(let i=0;i<count;i++){
+  const p=piece68(i,show.t,w,h)
+  if(!p||!p.alpha)continue
+  const cos=Math.cos(p.turn)*k,sin=Math.sin(p.turn)*k
+  c.setTransform(cos,sin,-sin*p.flip,cos*p.flip,p.x*k,p.y*k)
+  c.globalAlpha=p.alpha;c.fillStyle=show.colors[i%show.colors.length]
+  c.fillRect(-p.wide/2,-p.tall/2,p.wide,p.tall)
+ }
+ requestAnimationFrame(frame)
+}
+function start68(canvas,key){
+ if(show.key!==key){show.key=key;show.t=0}
+ if(!canvas)return
+ if(show.t>life68||matchMedia('(prefers-reduced-motion:reduce)').matches){canvas.remove();return}
+ const running=show.canvas
+ show.canvas=canvas;show.colors=canvas.dataset.colors.split(',')
+ if(!running){show.last=performance.now();requestAnimationFrame(frame)}
+}
+
+return {life68,piece68,start68}
 })();
 modules.legal51=(()=>{
 // v51: what the App Store asks for inside the game: how data is handled and whose
@@ -19620,6 +19891,7 @@ const {contextArt} = modules.episodes;
 const {turn50,where50} = modules.side50;
 const {due52,answer52,open52,close52} = modules.gala52;
 const {scenePage52,honours52,winners52,trophyRoom52} = modules.scene52;
+const {start68} = modules.paper68;
 const {sides361,cup361,lock361,next361,poster361,card361,save361,shield361} = modules.poster361;
 const {optionsFor,timeTogether,careerMonth,privateArt36} = modules.life;
 const {image38,tones38} = modules.voice38;
@@ -19640,7 +19912,7 @@ const {styles47,steps47,level47} = modules.form47;
 const {todo51,wait62} = modules.todo51;
 const {gauges67,joy67} = modules.gauge67;
 const {legal51} = modules.legal51;
-const {meal50,studs50,boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
+const {meal50,studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
 const {offer46,double46,extra62,open62,adverts46,due67,count67} = modules.ads46;
 const {phone57} = modules.phone57;
 const {cloud57,head57} = modules.cloud57;
@@ -20834,9 +21106,16 @@ function scoring(r){
 // A lifted cup comes before the report, the gala before the season summary.
 const scene52=()=>c?.stage==='report'&&c.world&&!['settings','retire'].includes(page)?due52(c,c.world.end&&(c.report?.skipped||c.reportStep==='result'&&c.story==null)):undefined
 const paper52=s=>{const [,base,alt]=teamData[s.ids?s.ids[s.mine]:c.world.me]||[];return [base||'#286be5',alt||'#fff','#dbff41','#ffd257']}
+// An answer draws the scene again: its pictures go on from the same moment.
+const show68={key:'',at:0}
+function since68(s){
+  const key=[c.season,s.kind,s.name||s.label,!!s.open].join(' ')
+  if(show68.key!==key){show68.key=key;show68.at=performance.now()}
+  return (performance.now()-show68.at)/1000
+}
 function outcome(){
   const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market,scene=scene52()
-  if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene)})
+  if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene),at:since68(scene)})
   const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):end&&lastYear63(c)&&!demo?btn('retire','Zakończ karierę','primary')+(!market?.forced||market.signed?btn('continue','Zmieniam zdanie, gram dalej'):''):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary')+(rest67==='ready'&&pause67()?'<small class="rest67">Najpierw krótka reklama. One Touch Pro wyłącza przerwy.</small>':''):'')+
     (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę',market?.forced&&!market.offers.length?'primary':''):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
@@ -20949,11 +21228,11 @@ const byePanel48=()=>c.bye48?panorama('mecz-pozegnalny','Mecz pożegnalny','Osta
 // v64: the lifestyle in chapters like the club and the profile. The companies moved
 // here from the finances of the club, the shop for real money is the last one.
 function life64(){
-  const shelf=(...names)=>shopPanel(c,names)
+  const shelf=(...names)=>shopPanel(c,names),news=news68(c)
   return [
     ['mecz','Mecz','Na mecz','Napoje i buty na najbliższe spotkania',shelf('Napoje','Buty')],
     ['sztab','Sztab','Sztab i sponsorzy','Ludzie, którzy pracują na twoją karierę',shelf('Sponsorzy','Sztab')],
-    ['majatek','Majątek','Majątek','Rzeczy, auta i domy, które zostają z tobą',shelf('Styl życia','Pojazdy','Nieruchomości','Garderoba','Zaplecze','Dziedzictwo')],
+    ['majatek','Majątek','Majątek','Rzeczy, auta i domy, które zostają z tobą',(news.length?'<p class="fresh68"><b>Nowe w sezonie '+c.season+'</b> '+news.join(' · ')+'</p>':'')+shelf('Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo')],
     ['firmy','Firmy','Twoje firmy','Zarabiają co sezon, także po końcu kariery',c.world?firmsPanel35(c):''],
     ['wyglad','Wygląd','Wygląd','Fryzura, zarost, tatuaże i koszulki',salon48()+shirtsPanel48()],
     ['sklep','Sklep','Sklep','One Touch Pro i pieniądze do gry',store63&&!demo?shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl'}):'']
@@ -20997,11 +21276,11 @@ function content(){
   if(c.stage==='offer')return panorama('pierwsza-umowa','Oferty kontraktu','Sparing · '+c.report.score.join(' : '),'major')+'<p class="note63">Pierwszy klub zostanie twoim klubem z dzieciństwa. Gdy zarobisz, pomożesz mu rosnąć, a po latach możesz tu wrócić.</p>'+offers(c).map(i=>'<div class="box offer">'+offerHeading(academy(c,i))+row('Rola',i===1?'Rezerwa · od 46. min':'Pierwszy skład')+row('Pensja za mecz',cashLabel(i===0?2:1))+row('Premia za gol',cashLabel(i===1?0:1))+row('Siła drużyny',power48(academy(c,i))+' / 100')+'<p>'+wants48[i%3]+'</p>'+btn('sign'+i,'Podpisz','primary')+'</div>').join('')
   if(c.event)return decision(true)
   if(c.stage==='report')return outcome()
-  if(news40())return summerPage40(c,{...tools40,esc})+btn('summer40','Zaczynamy sezon','primary')
+  if(news40())return summerPage40(c,{...tools40,esc,badge:id=>badge26(id).replace(/^<div>|<\/div>$/g,'')})+btn('summer40','Zaczynamy sezon','primary')
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
-  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+Math.round(100*lifestyle(c)/allStyle48)+'% · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64())
+  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+lifestyle(c)+' / '+open68(c)+' · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64())
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)
@@ -21112,6 +21391,7 @@ function draw(){
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67" role="group" aria-label="Język">'+[['en','English'],['pl','Polski']].map(([k,name])=>'<button type="button" lang="'+k+'" data-id="lang44'+k+'" aria-pressed="'+(lang()===k)+'">'+name+'</button>').join('')+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
   ready67()
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
+  if(root.querySelector('.paper52'))start68(root.querySelector('.paper52'),show68.key)
   countCash39()
   for(const [id,title] of [['settings','Ustawienia']])root.querySelector('[data-id="'+id+'"]').setAttribute('aria-label',title)
   refreshBoards()
@@ -21507,6 +21787,7 @@ root.onclick=e=>{
   else if(id==='social'){const y=stay65();activity(c,5);save();draw();y();return}
   else if(id.startsWith('buy')){
     const open=Array.from(root.querySelectorAll('.rail'),el=>el.scrollLeft),y=stay65()
+    kin37(c)
     if(shopAction(c,id))collect(c)
     save();draw()
     root.querySelectorAll('.rail').forEach((el,i)=>el.scrollLeft=open[i])

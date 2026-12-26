@@ -237,7 +237,7 @@ export function badges(c){
   family('Sponsorzy jednocześnie',Object.keys(shop?.deals||{}).length,[1,2,3,4])
   family('Cele sponsorów',career.campaigns,[1,5,20,50])
   family('Pełny sztab',Object.keys(shop?.staff||{}).length,[4])
-  family('Poziom stylu życia',lifestyle(c),[5,10,15,20])
+  family('Poziom stylu życia',lifestyle(c),[5,10,15,20,35,50,65])
   family('Akademia juniorów',life.academy,[1,3,5])
   family('Fundacja sportowa',life.foundation,[1,3,5])
   family('Pierwsza randka',!!c.life?.since)

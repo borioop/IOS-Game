@@ -101,7 +101,7 @@ export function position(path,t,w,h){
 }
 
 // All impact coordinates use the last visible ball, not the next simulation frame.
-// v67: the chip is a touch right under the ball: its very bottom and the grass below it.
+// v67: the chip is a touch right under the ball: its bottom and the grass below it.
 // It is lower than any strike, so the falling leaf keeps its whole place on the ball.
 export const deep67=ball=>ball.still?1.44:1.3
 export function impact(aim,ball,x,y){

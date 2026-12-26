@@ -20,9 +20,10 @@ function note(b,kind,extra) {
 // v67: a pass is struck exactly like a shot: along the grass, with a curl, with the
 // falling leaf from low on the ball. The chip lies lower still, right under the ball.
 // Where it is touched, in radii of the ball below its middle and to each side.
+// v68: the line drawn by the owner on the ball. Everything on the ball below it is a chip.
 export const CHIP67=.92
-export const UNDER67=.9
-export const WIDE67=.55
+export const UNDER67=.82
+export const WIDE67=.58
 const foot67=['shot','volley','pass']
 export const chip33=(kind,lift,corner)=>foot67.includes(kind)&&!corner&&lift>=CHIP67
 export function carry33(power,skill=.85,fatigue=0){

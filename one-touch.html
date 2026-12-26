@@ -560,9 +560,10 @@ function note(b,kind,extra) {
 // v67: a pass is struck exactly like a shot: along the grass, with a curl, with the
 // falling leaf from low on the ball. The chip lies lower still, right under the ball.
 // Where it is touched, in radii of the ball below its middle and to each side.
+// v68: the line drawn by the owner on the ball. Everything on the ball below it is a chip.
 const CHIP67=.92
-const UNDER67=.9
-const WIDE67=.55
+const UNDER67=.82
+const WIDE67=.58
 const foot67=['shot','volley','pass']
 const chip33=(kind,lift,corner)=>foot67.includes(kind)&&!corner&&lift>=CHIP67
 function carry33(power,skill=.85,fatigue=0){
@@ -6678,7 +6679,7 @@ function position(path,t,w,h){
 }
 
 // All impact coordinates use the last visible ball, not the next simulation frame.
-// v67: the chip is a touch right under the ball: its very bottom and the grass below it.
+// v67: the chip is a touch right under the ball: its bottom and the grass below it.
 // It is lower than any strike, so the falling leaf keeps its whole place on the ball.
 const deep67=ball=>ball.still?1.44:1.3
 function impact(aim,ball,x,y){
@@ -7085,7 +7086,7 @@ function strikeFlash(c,mark,ball){
 }
 
 const {sceneLight,turf,precipitation} = modules.weather;
-const {WIDE67} = modules.physics;
+const {UNDER67,WIDE67} = modules.physics;
 // v61: thousands of blades of grass are drawn once, before the first kick. Done
 // at the kick, they held the picture for a moment.
 function lawn61(c,w,h,venue){
@@ -7133,8 +7134,17 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
   if(contact?.chip67){
-    // The place of the chip: the grass right under the ball, lower than any strike.
-    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19))
+    // The place of the chip: everything on the ball below the line, and the grass
+    // right under it. The line is where the owner drew it.
+    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19)),low=Math.acos(UNDER67)
+    c.save()
+    c.shadowBlur=0
+    c.beginPath()
+    c.arc(x,y,r,Math.PI/2-low,Math.PI/2+low)
+    c.closePath()
+    c.fillStyle='#d9ff3838'
+    c.fill()
+    c.restore()
     c.save()
     c.shadowBlur=0
     c.lineCap='round'
@@ -7143,6 +7153,11 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
       c.strokeStyle=color
       c.beginPath()
       c.arc(x,y,r*1.05,Math.PI/2-edge,Math.PI/2+edge)
+      c.stroke()
+      c.lineWidth=width-1
+      c.beginPath()
+      c.moveTo(x-r*Math.sin(low),y+r*UNDER67)
+      c.lineTo(x+r*Math.sin(low),y+r*UNDER67)
       c.stroke()
     }
     c.restore()
