@@ -25,3 +25,5 @@
 
 ## Sprawdzenie
 `release67.test.mjs` pilnuje lotu piłki, podcinki i wskaźników, `release46.test.mjs` liczenia meczów do reklamy, a `break67-smoke.cjs` przechodzi pierwszy ekran w pięciu językach telefonu i całą reklamę między meczami.
+
+Przeszło 557 z 557 testów automatycznych i 69 z 69 prób w przeglądarce (osiem po poprawce waluty i powtórzeniu). Symulator iPhone'a i iPada przeszedł na v66.
