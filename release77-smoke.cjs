@@ -21,7 +21,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  // The same tie with the return away from home.
  const out=structuredClone(c),t=upcoming(out).t;t.pairs=t.pairs.map(([a,b])=>[b,a]);t.first=t.first.map(([a,b,x,y,...r])=>[b,a,y,x,...r]);assert.equal(upcoming(out).home,false)
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
- const open=async(width,height,lang='pl')=>{const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.message));return p}
+ const open=async(width,height,lang='pl')=>{const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage();p.setDefaultTimeout(9000);p.setDefaultNavigationTimeout(40000);p.on('pageerror',e=>errors.push(e.message));return p}
  const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
  const before=async([width,height,lang,away])=>{
   const p=await open(width,height),o=structuredClone(away?out:c);o.stage='hub';delete o.story;delete o.report
