@@ -2,6 +2,7 @@
 // Every number of the model is in this file.
 import {hash31} from './transfers31.mjs'
 import {fall54} from './risk54.mjs'
+import {sum68} from './goods68.mjs'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const round=x=>Math.round(x*100)/100
 // The higher the level, the less a session gives. Above 88 only matches help.
@@ -55,7 +56,7 @@ export const mood63=c=>1+.1*spirit63(c)
 export function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+sum68(c.shop?.life,'drill')/100
   add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}

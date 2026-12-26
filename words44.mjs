@@ -5985,4 +5985,235 @@ Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.|The match is on. Go back onc
 Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli grasz z kontem Gier Google Play, kopia karier trafia też na twoje konto Google, żeby można było grać dalej na innym urządzeniu. Kopię może tworzyć także sam Android, jeśli masz włączoną kopię zapasową telefonu. Wydawca gry nie ma do nich dostępu. Kopię w Google Play wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz na swoim koncie Google.|Careers, settings and results are saved on your device. If you play with a Google Play Games account, a copy of your careers also goes to your Google account, so you can carry on playing on another device. Android itself may also make a copy if the backup of your phone is on. The publisher of the game has no access to them. You can turn the Google Play copy off in the Settings of the game. Deleting the game removes the careers from the device, and you can delete the copy in your Google account.
 Jeśli jesteś w Grach Google Play, gra przekazuje firmie Google zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Grach Google Play. Bez nich gra działa tak samo.|If you use Google Play Games, the game sends Google the achievements you earned and four numbers: career goals, goals in a season, longest goal and trophies. You decide in Google Play Games who sees them. Without it the game works the same.
 Zakupy w grze obsługuje Google Play. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Google. O zwrot pieniędzy prosi się w Google Play.|Purchases in the game are handled by Google Play. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Google account. Refunds are requested from Google Play.
+Gitara|Guitar
+Stół do ping-ponga|Ping-pong table
+Perkusja|Drum kit
+Wielkie łóżko|King-size bed
+Teleskop|Telescope
+Maszyna do popcornu|Popcorn machine
+Stół do piłkarzyków|Table football
+Pianino|Upright piano
+Fotel do masażu|Massage chair
+Dron z kamerą|Camera drone
+Automat do gier|Arcade machine
+Ściana wspinaczkowa|Climbing wall
+Symulator wyścigów|Racing simulator
+Kolekcja komiksów|Comic book collection
+Szafa grająca|Jukebox
+Rzeźba z brązu|Bronze sculpture
+Fortepian|Grand piano
+Stare aparaty|Vintage cameras
+Kuchnia mistrza|Chef's kitchen
+Domowa biblioteka|Home library
+Koszulki legend|Shirts of legends
+Domowa kręgielnia|Home bowling alley
+Meteoryt|Meteorite
+Zegar z wieży|Tower clock
+Pokój zagadek|Escape room
+Stare mapy|Old maps
+Szkielet dinozaura|Dinosaur skeleton
+Symulator lotu|Flight simulator
+Wodospad w salonie|Living-room waterfall
+Rzadki diament|Rare diamond
+Mozaika z twoim golem|Mosaic of your goal
+Robot domowy|Home robot
+Oceanarium|Oceanarium
+Kapsuła czasu|Time capsule
+Antyczna zbroja|Antique armour
+Koncert orkiestry|Private orchestra
+Skała z Księżyca|Moon rock
+Film o twojej karierze|A film about your career
+Hulajnoga elektryczna|Electric scooter
+Longboard|Longboard
+Rower szosowy|Road bike
+Kajak|Kayak
+Rower elektryczny|E-bike
+Quad|Quad bike
+Buggy plażowe|Beach buggy
+Ponton z silnikiem|Motor dinghy
+Auto terenowe|Off-roader
+Motocykl crossowy|Motocross bike
+Skuter śnieżny|Snowmobile
+Klasyczny motocykl|Classic motorcycle
+Pickup|Pickup truck
+Katamaran|Catamaran
+Elektryczne auto|Electric car
+Wóz z lodami|Ice-cream van
+Auto rajdowe|Rally car
+Motocykl z koszem|Sidecar motorcycle
+Monster truck|Monster truck
+Motolotnia|Microlight
+Piętrowy autobus|Double-decker bus
+Balon|Hot-air balloon
+Supersamochód|Supercar
+Szybowiec|Glider
+Poduszkowiec|Hovercraft
+Zabytkowy traktor|Vintage tractor
+Barka|River barge
+Zabytkowy tramwaj|Vintage tram
+Dwupłatowiec|Biplane
+Karoca|Carriage
+Wodnosamolot|Seaplane
+Hiperauto|Hypercar
+Parowiec|Paddle steamer
+Amfibia|Amphibious car
+Sterowiec|Airship
+Żaglowiec|Tall ship
+Latający samochód|Flying car
+Kolejka linowa|Cable car
+Działka z altaną|Allotment garden
+Garaż|Garage
+Domek na drzewie|Tree house
+Kawałek lasu|Plot of woodland
+Kawalerka pod wynajem|Studio to let
+Domek nad jeziorem|Lake cabin
+Stara stodoła|Old barn
+Miejsce w marinie|Marina berth
+Loft|Loft
+Sad jabłoniowy|Apple orchard
+Dom na wodzie|Houseboat
+Dom w szeregu|Terraced house
+Dom na plaży|Beach house
+Młyn wodny|Watermill
+Kamienica|Tenement house
+Staw z pomostem|Pond with a jetty
+Farma|Farm
+Szklane igloo|Glass igloo
+Dworek|Manor house
+Kort tenisowy|Tennis court
+Dom na klifie|Clifftop house
+Pole lawendy|Lavender field
+Apartament przy stoku|Ski apartment
+Gaj oliwny|Olive grove
+Pole golfowe|Golf course
+Hacjenda|Hacienda
+Wiatrak|Windmill
+Pałac nad kanałem|Canal palace
+Port jachtowy|Yacht harbour
+Teatr|Theatre
+Twierdza nad morzem|Sea fortress
+Rezerwat przyrody|Nature reserve
+Stok narciarski|Ski slope
+Hala koncertowa|Concert hall
+Archipelag|Archipelago
+Park rozrywki|Theme park
+Dom pod wodą|Underwater house
+Miasteczko sportowe|Sports village
+Czapka z daszkiem|Baseball cap
+Okulary przeciwsłoneczne|Sunglasses
+Skórzany plecak|Leather backpack
+Kurtka puchowa|Puffer jacket
+Kapelusz|Fedora
+Pasek z klamrą|Buckle belt
+Sztyblety|Chelsea boots
+Srebrny łańcuch|Silver chain
+Jedwabny krawat|Silk tie
+Torba podróżna|Travel bag
+Lniany garnitur|Linen suit
+Własny zapach|Bespoke fragrance
+Aksamitna marynarka|Velvet jacket
+Spinki do mankietów|Cufflinks
+Kaszmirowy sweter|Cashmere jumper
+Skórzane rękawiczki|Leather gloves
+Trencz|Trench coat
+Buty na miarę|Bespoke shoes
+Jedwabny szlafrok|Silk robe
+Zegarek kieszonkowy|Pocket watch
+Kurtka lotnicza|Flight jacket
+Bransoleta z tytanu|Titanium bracelet
+Walizki na miarę|Bespoke luggage
+Frak|Tailcoat
+Garderoba z lustrami|Walk-in wardrobe
+Biały smoking|White dinner jacket
+Złote trampki|Golden trainers
+Płaszcz z wikunii|Vicuna coat
+Marynarka haftowana złotem|Gold-embroidered jacket
+Szpilka z brylantem|Diamond tie pin
+Własna linia butów|Your own shoe line
+Prywatny krawiec|Private tailor
+Zegarek z tourbillonem|Tourbillon watch
+Peleryna z wystawy|Museum cape
+Pierścień mistrza|Champion's ring
+Kostiumy z filmów|Film costumes
+Jedyny taki zegarek|One-of-a-kind watch
+Dom mody|Fashion house
+Telefon dla Zuzy|A phone for Zuza
+Bilety dla Igora|Tickets for Igor
+Piłki dla szkoły|Footballs for your school
+Album dla rodziców|Album for your parents
+Obóz piłkarski Zuzy|Football camp for Zuza
+Konsola dla Igora|A console for Igor
+Rocznica rodziców|Your parents' anniversary
+Weekend we dwoje|A weekend for two
+Ogród dla mamy|A garden for Mum
+Warsztat dla taty|A workshop for Dad
+Nurkowanie z Igorem|Diving with Igor
+Kolczyki|Earrings
+Sala gimnastyczna szkoły|A gym for the school
+Studia Zuzy|University for Zuza
+Schronisko dla psów|Dog shelter
+Wyprawa z tatą|A trip with Dad
+Motocykl dla Igora|A motorcycle for Igor
+Suknia od projektantki|Designer dress
+Altana dla rodziców|A summer house for your parents
+Karetka dla szpitala|An ambulance for the hospital
+Kawiarnia mamy|Mum's café
+Plac zabaw|Playground
+Siłownia Igora|Igor's gym
+Pierścionek z brylantem|Diamond ring
+Rejs z drużyną|A cruise with the team
+Sprzęt dla szpitala|Hospital equipment
+Dom dla babci|A house for Grandma
+Szczeniak|Puppy
+Mural na osiedlu|Mural on the estate
+Auto dla Zuzy|A car for Zuza
+Restauracja rodziców|Your parents' restaurant
+Ogród różany|Rose garden
+Internat dla juniorów|Boarding house for juniors
+Łódź dla Igora|A boat for Igor
+Dom dla dzieci|Children's home
+Willa dla was dwojga|A villa for the two of you
+Szkoła sportowa|Sports school
+Zjazd całej rodziny|Family reunion
+Wałek do masażu|Foam roller
+Mata do rozciągania|Stretching mat
+Zestaw hantli|Dumbbell set
+Drabinka koordynacyjna|Agility ladder
+Rower stacjonarny|Exercise bike
+Małe bramki|Small goals
+Buty uciskowe|Compression boots
+Bieżnia|Treadmill
+Ścianka do podań|Passing wall
+Stacja koktajli|Shake station
+Łóżko do masażu|Massage table
+Ekran do analizy|Analysis screen
+Wanna z lodem|Ice bath
+Trampolina do ćwiczeń|Fitness trampoline
+Ergometr wioślarski|Rowing machine
+Kamery nad boiskiem|Pitch cameras
+Komora tlenowa|Oxygen chamber
+Łóżko z pomiarem snu|Sleep-tracking bed
+Wyrzutnia piłek|Ball launcher
+Pokój ciszy|Quiet room
+Basen z przeciwprądem|Counter-current pool
+Lampy podczerwone|Infrared lamps
+Bieżnia wodna|Underwater treadmill
+Trening w goglach|VR training
+Jacuzzi|Hot tub
+Laboratorium żywienia|Nutrition lab
+Kriokomora|Cryo chamber
+Sala do jogi|Yoga studio
+Tor sprinterski|Sprint track
+Gabinet fizjoterapii|Physio room
+Grota solna|Salt cave
+Robot bramkarz|Robot goalkeeper
+Hala z boiskiem|Indoor pitch
+Tunel aerodynamiczny|Wind tunnel
+Baza wysokogórska|High-altitude camp
+Centrum analiz|Analysis centre
+Centrum regeneracji|Recovery centre
+Własny ośrodek treningowy|Your own training ground
+Atrakcyjność z rzeczy rośnie najwyżej o|Things raise your appeal by at most
+Kolejne sezony: jeszcze|Coming in later seasons:
+i jeszcze|and another
 `

@@ -8,8 +8,8 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 
 1. Wejdź na https://play.google.com/console i zaloguj się kontem Google, którego używasz do AdMob.
 2. Wybierz konto **osobiste** (Personal). Konto firmowe wymaga zarejestrowanej firmy i numeru D-U-N-S.
-3. Nazwa dewelopera, którą widzą gracze: `One Touch`. Kontakt dla graczy: `contact@one-touch-game.pl`. Strona: `https://one-touch-game.pl`.
-4. Zapłać 25 USD (raz na zawsze) i potwierdź tożsamość dokumentem.
+3. Nazwa dewelopera, którą widzą gracze: **Twoje imię i nazwisko, dokładnie tak jak w App Store**, żeby w obu sklepach było to samo. Na stronie „Informacje o Tobie”: strona internetowa `https://one-touch-game.pl`, inne konta Google → **Nie**, jeśli żadne inne nie otwierało Play Console. Kontakt dla graczy: `contact@one-touch-game.pl`. Strona: `https://one-touch-game.pl`.
+4. Aplikacje: jedna, gra, z zakupami i reklamami. Zapłać 25 USD (raz na zawsze) i potwierdź tożsamość dokumentem.
 5. Google sprawdza też, czy masz dostęp do **prawdziwego telefonu z Androidem 10 lub nowszym**: instalujesz na nim aplikację Google Play Console, logujesz się i dotykasz „Zweryfikuj” ([opis](https://support.google.com/googleplay/android-developer/answer/14316361?hl=en)). Telefon może być pożyczony.
 6. Zajrzyj do **Informacje o koncie → strona dewelopera** i sprawdź, które dane będą publiczne. Przy grze z zakupami Google może w Unii pokazać pełny adres. Zasady właśnie się zmieniają, więc liczy się to, co pokaże ten ekran.
 

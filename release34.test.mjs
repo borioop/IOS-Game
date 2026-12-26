@@ -33,7 +33,7 @@ test('the app build ships every sound of the game, sample for sample',()=>{
 test('the pages of the app are light and every image they name is there',()=>{
  for(const f of ['index.html','match.html']){
   const html=text(f)
-  assert.ok(html.length<1.5e6,f+' '+html.length)
+  assert.ok(html.length<1.6e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

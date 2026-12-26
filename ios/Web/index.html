@@ -472,7 +472,8 @@ main>section{min-width:0;width:100%}
 .steps{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#031330db;border-radius:8px}
 .steps .step{margin:0;width:40px;height:42px;font:26px B;padding:0;background:transparent}
 .rail{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 0 12px 12px;scrollbar-color:#6f94be #102344;scrollbar-width:thin}
-.rail .product{flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
+/* v74: cards off the screen are not drawn, so a long shelf stays smooth. */
+.rail .product{content-visibility:auto;contain-intrinsic-size:300px 330px;flex:0 0 86%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 8px}
 .rail .product:last-child{margin-right:14%}.rail .offerPic{flex:1}
 
 .bank4{background-image:url(assets/threads16.webp)}
@@ -764,7 +765,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .free37{margin:10px 0 14px;font-size:15px;color:#bcd0ea}.free37 b{color:#fff}.free37.on{padding:11px 14px;border-left:4px solid var(--tone);background:linear-gradient(90deg,#3b2a1c,#0d214200);color:#ffe3c2}
 .person37{margin:0 0 16px;padding:0;border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38}
 .face37{position:relative;isolation:isolate;min-height:clamp(136px,38vw,176px);padding:14px 16px 13px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 2px 6px #000}
-.face37:before,.way37:before,.memory37 i{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132b9c 46%,transparent 84%),var(--art) 50% var(--high,14%)/cover}
+.face37:before,.way37:before,.memory37 i{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132b9c 46%,transparent 84%),var(--art) var(--side,50%) var(--high,14%)/cover}
 .face37 small{font:17px/1 B;text-transform:uppercase;color:var(--tone)}
 .face37 strong{font:clamp(25px,7.4vw,32px)/1.02 B;text-transform:uppercase;max-width:74%;margin:3px 0 4px}
 .face37 b{font:17px/1 B;color:var(--tone)}.face37 meter{margin:6px 0 5px;max-width:58%}
@@ -786,7 +787,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 /* v40: the summer page, the coach and the chronicle */
 .lato40{display:grid;gap:12px}.lato40>.pano{margin:0}.lato40+.primary{margin-top:18px}
 .news40{position:relative;isolation:isolate;overflow:hidden;min-height:132px;padding:14px 16px 13px;border:1px solid #29446a;border-radius:12px;background:#071530;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 5px #000,0 0 2px #000}
-.news40:before,.coach40:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132ba0 46%,transparent 84%),var(--art) 50% var(--high,14%)/cover}
+.news40:before,.coach40:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132ba0 46%,transparent 84%),var(--art) var(--side,50%) var(--high,14%)/cover}
 .news40 small,.coach40 small{font:17px/1 B;text-transform:uppercase;color:var(--lime)}.news40 strong,.coach40 strong{font:clamp(24px,6.8vw,30px)/1.02 B;text-transform:uppercase;max-width:74%;margin:3px 0 4px}.news40 span,.coach40 span{max-width:66%;font-size:14px;font-weight:600;line-height:1.35;color:#dbe8fa}
 .news40.mine40{border-color:var(--lime);box-shadow:inset 4px 0 0 var(--lime)}
 .deals40,.champs40{border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38}.deals40 .pano{margin:0;border-radius:0}.deals40>div:not(.pano){padding:11px 16px;border-top:1px solid #29446a}.deals40 b{display:block;font:20px/1.1 B;text-transform:uppercase}.deals40 span{font-size:14px;font-weight:600;line-height:1.35;color:#c4d5ec}.deals40 .mine40{box-shadow:inset 4px 0 0 var(--lime)}
@@ -845,11 +846,11 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .doors66 strong{font:clamp(20px,5.8vw,25px)/1 B;text-transform:uppercase}.doors66 span{font-size:12.5px;font-weight:600;line-height:1.25;color:#d3e2f6}
 .doors66 [aria-pressed=true]{border-color:var(--lime);box-shadow:inset 0 -5px 0 var(--lime)}.doors66 [aria-pressed=true]:before{filter:brightness(1.12)}.doors66 [aria-pressed=true] strong{color:var(--lime)}.doors66 button:active{transform:scale(.98)}
 .link66{position:relative;isolation:isolate;overflow:hidden;width:100%;margin:0 0 16px;padding:14px 16px 13px;min-height:140px;border:1px solid #29446a;border-radius:12px;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-shadow:0 1px 5px #000,0 0 2px #000}
-.link66:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132ba8 55%,#06132b40),var(--art) 50% var(--high,14%)/cover}
+.link66:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df2,#06132ba8 55%,#06132b40),var(--art) var(--side,50%) var(--high,14%)/cover}
 .link66 small{font:17px/1 B;text-transform:uppercase;color:var(--tone)}.link66 strong{font:clamp(23px,6.6vw,29px)/1.02 B;text-transform:uppercase}.link66 span{font-size:13px;font-weight:600;line-height:1.4;color:#d3e2f6}.doors66.n3x66 span{min-height:2.5em}.link66 .off66.off66{color:#a9bbd4}.link66 em{font:18px/1.05 B;text-transform:uppercase;color:var(--lime);margin-top:3px}
 .room38{border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38;margin:0 0 16px}.room38>.banner.pano,.room38>.pano{margin:0;border-radius:0}.room38 .guide{margin:0;padding:12px 15px}
 .mate38{position:relative;isolation:isolate;overflow:hidden;width:100%;margin:0;padding:13px 16px 12px;min-height:148px;border:0;border-top:1px solid #29446a;border-radius:0;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 5px #000,0 0 2px #000}
-.mate38:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df5,#06132ba8 48%,transparent 86%),var(--art) 50% var(--high,14%)/cover}
+.mate38:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d1df5,#06132ba8 48%,transparent 86%),var(--art) var(--side,50%) var(--high,14%)/cover}
 .mate38 small{font:17px/1 B;text-transform:uppercase;color:var(--tone)}.mate38 strong{font:clamp(24px,6.8vw,30px)/1.02 B;text-transform:uppercase;max-width:72%;margin:3px 0 4px}
 .mate38 b{font:17px/1 B;color:var(--tone)}.mate38 meter{margin:6px 0 5px;max-width:52%}.mate38 span{font-size:13px;font-weight:600;line-height:1.35;color:#d3e2f6;max-width:66%}.mate38 span.on{color:var(--lime)}
 .mate38 em{align-self:flex-start;margin-top:9px;padding:8px 12px 7px;border-left:4px solid var(--lime);background:#0b2247e6;font:18px/1.05 B;text-transform:uppercase}.mate38 em i{display:block;margin-top:3px;font:600 13px/1.3 system-ui;text-transform:none;color:#dcff94}
@@ -1262,6 +1263,234 @@ main .steps .step{width:44px;height:44px}
 .a-lojalny{--art:url(assets/a36-lojalny.webp)}
 .a-lot-kosmos{--art:url(assets/a36-lot-kosmos.webp)}
 .a-ludzie{--art:url(assets/a36-ludzie.webp)}
+.a-m-aksamit{--art:url(assets/a36-m-aksamit.webp);--side:100%}
+.a-m-album{--art:url(assets/a36-m-album.webp);--side:90%}
+.a-m-amfibia{--art:url(assets/a36-m-amfibia.webp);--side:90%}
+.a-m-aparaty{--art:url(assets/a36-m-aparaty.webp);--side:10%}
+.a-m-archipelag{--art:url(assets/a36-m-archipelag.webp);--side:50%}
+.a-m-automat{--art:url(assets/a36-m-automat.webp);--side:70%}
+.a-m-autozuzy{--art:url(assets/a36-m-autozuzy.webp);--side:60%}
+.a-m-balon{--art:url(assets/a36-m-balon.webp);--side:50%}
+.a-m-barka{--art:url(assets/a36-m-barka.webp);--side:70%}
+.a-m-bialy{--art:url(assets/a36-m-bialy.webp);--side:70%}
+.a-m-bieznia{--art:url(assets/a36-m-bieznia.webp);--side:70%}
+.a-m-bilety{--art:url(assets/a36-m-bilety.webp);--side:20%}
+.a-m-bramkarz{--art:url(assets/a36-m-bramkarz.webp);--side:70%}
+.a-m-bramki{--art:url(assets/a36-m-bramki.webp);--side:70%}
+.a-m-brylant{--art:url(assets/a36-m-brylant.webp);--side:60%}
+.a-m-buggy{--art:url(assets/a36-m-buggy.webp);--side:80%}
+.a-m-centrum{--art:url(assets/a36-m-centrum.webp);--side:90%}
+.a-m-cisza{--art:url(assets/a36-m-cisza.webp);--side:100%}
+.a-m-cross{--art:url(assets/a36-m-cross.webp);--side:40%}
+.a-m-czapka{--art:url(assets/a36-m-czapka.webp);--side:70%}
+.a-m-diament{--art:url(assets/a36-m-diament.webp);--side:40%}
+.a-m-dinozaur{--art:url(assets/a36-m-dinozaur.webp);--side:70%}
+.a-m-dombabci{--art:url(assets/a36-m-dombabci.webp);--side:70%}
+.a-m-dommody{--art:url(assets/a36-m-dommody.webp);--side:60%}
+.a-m-drabinka{--art:url(assets/a36-m-drabinka.webp);--side:60%}
+.a-m-dron{--art:url(assets/a36-m-dron.webp);--side:60%}
+.a-m-drzewo{--art:url(assets/a36-m-drzewo.webp);--side:70%}
+.a-m-dwojga{--art:url(assets/a36-m-dwojga.webp);--side:90%}
+.a-m-dworek{--art:url(assets/a36-m-dworek.webp);--side:70%}
+.a-m-dwuplat{--art:url(assets/a36-m-dwuplat.webp);--side:90%}
+.a-m-dzialka{--art:url(assets/a36-m-dzialka.webp);--side:80%}
+.a-m-dzieci{--art:url(assets/a36-m-dzieci.webp);--side:60%}
+.a-m-ebike{--art:url(assets/a36-m-ebike.webp);--side:90%}
+.a-m-ekran{--art:url(assets/a36-m-ekran.webp);--side:60%}
+.a-m-elektryk{--art:url(assets/a36-m-elektryk.webp);--side:40%}
+.a-m-farma{--art:url(assets/a36-m-farma.webp);--side:90%}
+.a-m-filmoty{--art:url(assets/a36-m-filmoty.webp);--side:0%}
+.a-m-fortepian{--art:url(assets/a36-m-fortepian.webp);--side:60%}
+.a-m-fotel{--art:url(assets/a36-m-fotel.webp);--side:70%}
+.a-m-frak{--art:url(assets/a36-m-frak.webp);--side:70%}
+.a-m-gabinet{--art:url(assets/a36-m-gabinet.webp);--side:90%}
+.a-m-garaz{--art:url(assets/a36-m-garaz.webp);--side:60%}
+.a-m-gitara{--art:url(assets/a36-m-gitara.webp);--side:100%}
+.a-m-gogle{--art:url(assets/a36-m-gogle.webp);--side:50%}
+.a-m-golf{--art:url(assets/a36-m-golf.webp);--side:90%}
+.a-m-grota{--art:url(assets/a36-m-grota.webp);--side:100%}
+.a-m-hacjenda{--art:url(assets/a36-m-hacjenda.webp);--side:80%}
+.a-m-haft{--art:url(assets/a36-m-haft.webp);--side:70%}
+.a-m-hala{--art:url(assets/a36-m-hala.webp);--side:80%}
+.a-m-hantle{--art:url(assets/a36-m-hantle.webp);--side:80%}
+.a-m-hiper{--art:url(assets/a36-m-hiper.webp);--side:40%}
+.a-m-hulajnoga{--art:url(assets/a36-m-hulajnoga.webp);--side:50%}
+.a-m-igloo{--art:url(assets/a36-m-igloo.webp);--side:80%}
+.a-m-internat{--art:url(assets/a36-m-internat.webp);--side:70%}
+.a-m-jacuzzi{--art:url(assets/a36-m-jacuzzi.webp);--side:60%}
+.a-m-jedyny{--art:url(assets/a36-m-jedyny.webp);--side:90%}
+.a-m-jezioro{--art:url(assets/a36-m-jezioro.webp);--side:70%}
+.a-m-joga{--art:url(assets/a36-m-joga.webp);--side:70%}
+.a-m-kajak{--art:url(assets/a36-m-kajak.webp);--side:50%}
+.a-m-kamery{--art:url(assets/a36-m-kamery.webp);--side:50%}
+.a-m-kamienica{--art:url(assets/a36-m-kamienica.webp);--side:90%}
+.a-m-kapelusz{--art:url(assets/a36-m-kapelusz.webp);--side:70%}
+.a-m-kapsula{--art:url(assets/a36-m-kapsula.webp);--side:90%}
+.a-m-karetka{--art:url(assets/a36-m-karetka.webp);--side:30%}
+.a-m-karoca{--art:url(assets/a36-m-karoca.webp);--side:100%}
+.a-m-kaszmir{--art:url(assets/a36-m-kaszmir.webp);--side:90%}
+.a-m-katamaran{--art:url(assets/a36-m-katamaran.webp);--side:40%}
+.a-m-kawalerka{--art:url(assets/a36-m-kawalerka.webp);--side:50%}
+.a-m-kawiarnia{--art:url(assets/a36-m-kawiarnia.webp);--side:90%}
+.a-m-kieszonkowy{--art:url(assets/a36-m-kieszonkowy.webp);--side:50%}
+.a-m-klasyk{--art:url(assets/a36-m-klasyk.webp);--side:50%}
+.a-m-klif{--art:url(assets/a36-m-klif.webp);--side:80%}
+.a-m-kokpit{--art:url(assets/a36-m-kokpit.webp);--side:50%}
+.a-m-koktajle{--art:url(assets/a36-m-koktajle.webp);--side:60%}
+.a-m-kolczyki{--art:url(assets/a36-m-kolczyki.webp);--side:70%}
+.a-m-kolejka{--art:url(assets/a36-m-kolejka.webp);--side:70%}
+.a-m-komiksy{--art:url(assets/a36-m-komiksy.webp);--side:50%}
+.a-m-koncert{--art:url(assets/a36-m-koncert.webp);--side:80%}
+.a-m-konsola{--art:url(assets/a36-m-konsola.webp);--side:80%}
+.a-m-kort{--art:url(assets/a36-m-kort.webp);--side:70%}
+.a-m-kostiumy{--art:url(assets/a36-m-kostiumy.webp);--side:20%}
+.a-m-kosz{--art:url(assets/a36-m-kosz.webp);--side:50%}
+.a-m-krawat{--art:url(assets/a36-m-krawat.webp);--side:70%}
+.a-m-krawiec{--art:url(assets/a36-m-krawiec.webp);--side:90%}
+.a-m-kregle{--art:url(assets/a36-m-kregle.webp);--side:70%}
+.a-m-krio{--art:url(assets/a36-m-krio.webp);--side:80%}
+.a-m-ksiazki{--art:url(assets/a36-m-ksiazki.webp);--side:70%}
+.a-m-ksiezyc{--art:url(assets/a36-m-ksiezyc.webp);--side:70%}
+.a-m-kuchnia{--art:url(assets/a36-m-kuchnia.webp);--side:60%}
+.a-m-lampy{--art:url(assets/a36-m-lampy.webp);--side:80%}
+.a-m-lancuch{--art:url(assets/a36-m-lancuch.webp);--side:60%}
+.a-m-las{--art:url(assets/a36-m-las.webp);--side:80%}
+.a-m-latajacy{--art:url(assets/a36-m-latajacy.webp);--side:60%}
+.a-m-lawenda{--art:url(assets/a36-m-lawenda.webp);--side:60%}
+.a-m-legendy{--art:url(assets/a36-m-legendy.webp);--side:10%}
+.a-m-lezanka{--art:url(assets/a36-m-lezanka.webp);--side:50%}
+.a-m-linia{--art:url(assets/a36-m-linia.webp);--side:90%}
+.a-m-lniany{--art:url(assets/a36-m-lniany.webp);--side:90%}
+.a-m-lod{--art:url(assets/a36-m-lod.webp);--side:60%}
+.a-m-lody{--art:url(assets/a36-m-lody.webp);--side:30%}
+.a-m-lodzigora{--art:url(assets/a36-m-lodzigora.webp);--side:90%}
+.a-m-loft{--art:url(assets/a36-m-loft.webp);--side:40%}
+.a-m-longboard{--art:url(assets/a36-m-longboard.webp);--side:70%}
+.a-m-lotnicza{--art:url(assets/a36-m-lotnicza.webp);--side:70%}
+.a-m-lozko{--art:url(assets/a36-m-lozko.webp);--side:100%}
+.a-m-lustra{--art:url(assets/a36-m-lustra.webp);--side:90%}
+.a-m-mapy{--art:url(assets/a36-m-mapy.webp);--side:80%}
+.a-m-marina{--art:url(assets/a36-m-marina.webp);--side:70%}
+.a-m-mata{--art:url(assets/a36-m-mata.webp);--side:100%}
+.a-m-meteoryt{--art:url(assets/a36-m-meteoryt.webp);--side:50%}
+.a-m-miasteczko{--art:url(assets/a36-m-miasteczko.webp);--side:0%}
+.a-m-mlyn{--art:url(assets/a36-m-mlyn.webp);--side:80%}
+.a-m-monster{--art:url(assets/a36-m-monster.webp);--side:50%}
+.a-m-motolotnia{--art:url(assets/a36-m-motolotnia.webp);--side:50%}
+.a-m-motorigora{--art:url(assets/a36-m-motorigora.webp);--side:90%}
+.a-m-mozaika{--art:url(assets/a36-m-mozaika.webp);--side:90%}
+.a-m-mural{--art:url(assets/a36-m-mural.webp);--side:90%}
+.a-m-namiare{--art:url(assets/a36-m-namiare.webp);--side:40%}
+.a-m-narty{--art:url(assets/a36-m-narty.webp);--side:80%}
+.a-m-nawodzie{--art:url(assets/a36-m-nawodzie.webp);--side:60%}
+.a-m-nurkowanie{--art:url(assets/a36-m-nurkowanie.webp);--side:100%}
+.a-m-oboz{--art:url(assets/a36-m-oboz.webp);--side:40%}
+.a-m-oceanarium{--art:url(assets/a36-m-oceanarium.webp);--side:40%}
+.a-m-ogrodek{--art:url(assets/a36-m-ogrodek.webp);--side:90%}
+.a-m-okulary{--art:url(assets/a36-m-okulary.webp);--side:50%}
+.a-m-oliwki{--art:url(assets/a36-m-oliwki.webp);--side:100%}
+.a-m-orkiestra{--art:url(assets/a36-m-orkiestra.webp);--side:40%}
+.a-m-osrodek{--art:url(assets/a36-m-osrodek.webp);--side:50%}
+.a-m-palac{--art:url(assets/a36-m-palac.webp);--side:70%}
+.a-m-park{--art:url(assets/a36-m-park.webp);--side:90%}
+.a-m-parowiec{--art:url(assets/a36-m-parowiec.webp);--side:60%}
+.a-m-pasek{--art:url(assets/a36-m-pasek.webp);--side:60%}
+.a-m-peleryna{--art:url(assets/a36-m-peleryna.webp);--side:70%}
+.a-m-perfumy{--art:url(assets/a36-m-perfumy.webp);--side:80%}
+.a-m-perkusja{--art:url(assets/a36-m-perkusja.webp);--side:90%}
+.a-m-pianino{--art:url(assets/a36-m-pianino.webp);--side:80%}
+.a-m-pickup{--art:url(assets/a36-m-pickup.webp);--side:60%}
+.a-m-pierscien{--art:url(assets/a36-m-pierscien.webp);--side:50%}
+.a-m-pierscionek{--art:url(assets/a36-m-pierscionek.webp);--side:60%}
+.a-m-pietrowy{--art:url(assets/a36-m-pietrowy.webp);--side:60%}
+.a-m-pilkarzyki{--art:url(assets/a36-m-pilkarzyki.webp);--side:90%}
+.a-m-pilki{--art:url(assets/a36-m-pilki.webp);--side:70%}
+.a-m-pingpong{--art:url(assets/a36-m-pingpong.webp);--side:90%}
+.a-m-placzabaw{--art:url(assets/a36-m-placzabaw.webp);--side:90%}
+.a-m-plaza{--art:url(assets/a36-m-plaza.webp);--side:50%}
+.a-m-plecak{--art:url(assets/a36-m-plecak.webp);--side:60%}
+.a-m-poduszkowiec{--art:url(assets/a36-m-poduszkowiec.webp);--side:80%}
+.a-m-podwodny{--art:url(assets/a36-m-podwodny.webp);--side:10%}
+.a-m-ponton{--art:url(assets/a36-m-ponton.webp);--side:60%}
+.a-m-popcorn{--art:url(assets/a36-m-popcorn.webp);--side:90%}
+.a-m-port{--art:url(assets/a36-m-port.webp);--side:60%}
+.a-m-przeciwprad{--art:url(assets/a36-m-przeciwprad.webp);--side:80%}
+.a-m-psy{--art:url(assets/a36-m-psy.webp);--side:70%}
+.a-m-puch{--art:url(assets/a36-m-puch.webp);--side:80%}
+.a-m-quad{--art:url(assets/a36-m-quad.webp);--side:50%}
+.a-m-rajd{--art:url(assets/a36-m-rajd.webp);--side:80%}
+.a-m-regeneracja{--art:url(assets/a36-m-regeneracja.webp);--side:80%}
+.a-m-rejs{--art:url(assets/a36-m-rejs.webp);--side:60%}
+.a-m-rekawiczki{--art:url(assets/a36-m-rekawiczki.webp);--side:80%}
+.a-m-restauracja{--art:url(assets/a36-m-restauracja.webp);--side:90%}
+.a-m-rezerwat{--art:url(assets/a36-m-rezerwat.webp);--side:90%}
+.a-m-robot{--art:url(assets/a36-m-robot.webp);--side:60%}
+.a-m-rocznica{--art:url(assets/a36-m-rocznica.webp);--side:70%}
+.a-m-rodos{--art:url(assets/a36-m-rodos.webp);--side:80%}
+.a-m-rozany{--art:url(assets/a36-m-rozany.webp);--side:70%}
+.a-m-ryby{--art:url(assets/a36-m-ryby.webp);--side:90%}
+.a-m-rzezba{--art:url(assets/a36-m-rzezba.webp);--side:40%}
+.a-m-sad{--art:url(assets/a36-m-sad.webp);--side:80%}
+.a-m-salagim{--art:url(assets/a36-m-salagim.webp);--side:100%}
+.a-m-scianka{--art:url(assets/a36-m-scianka.webp);--side:80%}
+.a-m-sen{--art:url(assets/a36-m-sen.webp);--side:50%}
+.a-m-silka{--art:url(assets/a36-m-silka.webp);--side:50%}
+.a-m-sniezny{--art:url(assets/a36-m-sniezny.webp);--side:60%}
+.a-m-spinki{--art:url(assets/a36-m-spinki.webp);--side:70%}
+.a-m-stacjonarny{--art:url(assets/a36-m-stacjonarny.webp);--side:60%}
+.a-m-staw{--art:url(assets/a36-m-staw.webp);--side:60%}
+.a-m-sterowiec{--art:url(assets/a36-m-sterowiec.webp);--side:70%}
+.a-m-stodola{--art:url(assets/a36-m-stodola.webp);--side:70%}
+.a-m-stok{--art:url(assets/a36-m-stok.webp);--side:60%}
+.a-m-studia{--art:url(assets/a36-m-studia.webp);--side:60%}
+.a-m-sukienka{--art:url(assets/a36-m-sukienka.webp);--side:70%}
+.a-m-super{--art:url(assets/a36-m-super.webp);--side:80%}
+.a-m-symulator{--art:url(assets/a36-m-symulator.webp);--side:50%}
+.a-m-szafa{--art:url(assets/a36-m-szafa.webp);--side:60%}
+.a-m-szczeniak{--art:url(assets/a36-m-szczeniak.webp);--side:60%}
+.a-m-szereg{--art:url(assets/a36-m-szereg.webp);--side:80%}
+.a-m-szkola{--art:url(assets/a36-m-szkola.webp);--side:60%}
+.a-m-szlafrok{--art:url(assets/a36-m-szlafrok.webp);--side:70%}
+.a-m-szosa{--art:url(assets/a36-m-szosa.webp);--side:70%}
+.a-m-szpital{--art:url(assets/a36-m-szpital.webp);--side:80%}
+.a-m-sztyblety{--art:url(assets/a36-m-sztyblety.webp);--side:70%}
+.a-m-szybowiec{--art:url(assets/a36-m-szybowiec.webp);--side:90%}
+.a-m-teatr{--art:url(assets/a36-m-teatr.webp);--side:40%}
+.a-m-telefon{--art:url(assets/a36-m-telefon.webp);--side:90%}
+.a-m-teleskop{--art:url(assets/a36-m-teleskop.webp);--side:90%}
+.a-m-terenowka{--art:url(assets/a36-m-terenowka.webp);--side:50%}
+.a-m-tlen{--art:url(assets/a36-m-tlen.webp);--side:60%}
+.a-m-tor{--art:url(assets/a36-m-tor.webp);--side:100%}
+.a-m-torba{--art:url(assets/a36-m-torba.webp);--side:70%}
+.a-m-tourbillon{--art:url(assets/a36-m-tourbillon.webp);--side:70%}
+.a-m-traktor{--art:url(assets/a36-m-traktor.webp);--side:100%}
+.a-m-trampki{--art:url(assets/a36-m-trampki.webp);--side:60%}
+.a-m-trampolina{--art:url(assets/a36-m-trampolina.webp);--side:50%}
+.a-m-tramwaj{--art:url(assets/a36-m-tramwaj.webp);--side:90%}
+.a-m-trencz{--art:url(assets/a36-m-trencz.webp);--side:70%}
+.a-m-tunel{--art:url(assets/a36-m-tunel.webp);--side:40%}
+.a-m-twierdza{--art:url(assets/a36-m-twierdza.webp);--side:80%}
+.a-m-tytan{--art:url(assets/a36-m-tytan.webp);--side:60%}
+.a-m-uciskowe{--art:url(assets/a36-m-uciskowe.webp);--side:40%}
+.a-m-walek{--art:url(assets/a36-m-walek.webp);--side:70%}
+.a-m-walizki{--art:url(assets/a36-m-walizki.webp);--side:90%}
+.a-m-warsztat{--art:url(assets/a36-m-warsztat.webp);--side:50%}
+.a-m-weekend{--art:url(assets/a36-m-weekend.webp);--side:40%}
+.a-m-wiatrak{--art:url(assets/a36-m-wiatrak.webp);--side:80%}
+.a-m-wikunia{--art:url(assets/a36-m-wikunia.webp);--side:60%}
+.a-m-wioslarz{--art:url(assets/a36-m-wioslarz.webp);--side:60%}
+.a-m-wodna{--art:url(assets/a36-m-wodna.webp);--side:60%}
+.a-m-wodnosamolot{--art:url(assets/a36-m-wodnosamolot.webp);--side:50%}
+.a-m-wodospad{--art:url(assets/a36-m-wodospad.webp);--side:50%}
+.a-m-wspinaczka{--art:url(assets/a36-m-wspinaczka.webp);--side:70%}
+.a-m-wyrzutnia{--art:url(assets/a36-m-wyrzutnia.webp);--side:40%}
+.a-m-wysoko{--art:url(assets/a36-m-wysoko.webp);--side:30%}
+.a-m-zagadki{--art:url(assets/a36-m-zagadki.webp);--side:90%}
+.a-m-zaglowiec{--art:url(assets/a36-m-zaglowiec.webp);--side:70%}
+.a-m-zbroja{--art:url(assets/a36-m-zbroja.webp);--side:50%}
+.a-m-zegar{--art:url(assets/a36-m-zegar.webp);--side:50%}
+.a-m-zjazd{--art:url(assets/a36-m-zjazd.webp);--side:70%}
+.a-m-zywienie{--art:url(assets/a36-m-zywienie.webp);--side:80%}
 .a-maly-slub{--art:url(assets/a36-maly-slub.webp)}
 .a-maskotka{--art:url(assets/a36-maskotka.webp)}
 .a-matura{--art:url(assets/a36-matura.webp)}
@@ -1759,9 +1988,9 @@ main .steps .step{width:44px;height:44px}
 .a-zmiany{--art:url(assets/a36-zmiany.webp)}
 .a-zwrot{--art:url(assets/a36-zwrot.webp)}
 .a-zza-miedzy{--art:url(assets/a36-zza-miedzy.webp)}
-.pano .strip.art36{left:0;height:100%;aspect-ratio:auto;background:var(--art) 50% var(--high,14%)/cover}
-main .friendly.art36:before,main .ledger>summary.art36:before{inset:0;width:auto;height:100%;transform:none;aspect-ratio:auto;mask-image:none;background:linear-gradient(90deg,#030d1dfa,#06132bb8 44%,transparent 82%),var(--art) 50% var(--high,14%)/cover}
-main .shelf>.friendly.art36:before{background:linear-gradient(90deg,#030d1de8,#06132b70 42%,transparent 74%),var(--art) 50% var(--high,14%)/cover;filter:brightness(1.3)}
+.pano .strip.art36{left:0;height:100%;aspect-ratio:auto;background:var(--art) var(--side,50%) var(--high,14%)/cover}
+main .friendly.art36:before,main .ledger>summary.art36:before{inset:0;width:auto;height:100%;transform:none;aspect-ratio:auto;mask-image:none;background:linear-gradient(90deg,#030d1dfa,#06132bb8 44%,transparent 82%),var(--art) var(--side,50%) var(--high,14%)/cover}
+main .shelf>.friendly.art36:before{background:linear-gradient(90deg,#030d1de8,#06132b70 42%,transparent 74%),var(--art) var(--side,50%) var(--high,14%)/cover;filter:brightness(1.3)}
 /* v44: language, currency and help for the eyes */
 html[lang=en] .jump33 button{flex:1 0 min-content;font-size:clamp(12px,4cqw,17px);letter-spacing:0}
 .pick44{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:6px 0;padding:4px 6px 4px 14px;border-radius:12px;background:linear-gradient(112deg,#17345f,#0d2144);font-weight:650}
@@ -3650,12 +3879,249 @@ const force54=n=>n>=3?'Mocny argument':n===2?'Dobry argument':'Słaby argument'
 
 return {marks54,aims54,drift54,steep54,good65,level54,top54,rotated54,start54,left54,patience54,extra54,minutes54,cap54,call54,crew54,bars54,enter54,leave54,names54,armband54,caps54,comfort54,joy54,worth54,years54,fall54,cut54,release54,silence54,counters54,odds54,fee54,label54,force54}
 })();
+modules.goods74=(()=>{
+// v74: two more things on every shelf of the property page in every season from the
+// second one to the twentieth. Same columns as in goods68.mjs.
+const goods74=[
+ ['gitara74','personal','Gitara',25,2,{mood:3},'m-gitara'],
+ ['pingpong74','personal','Stół do ping-ponga',35,2,{team:3},'m-pingpong'],
+ ['perkusja74','personal','Perkusja',70,3,{mood:4},'m-perkusja'],
+ ['lozko74','personal','Wielkie łóżko',90,3,{rest:1},'m-lozko'],
+ ['teleskop74','personal','Teleskop',120,4,{loss:1},'m-teleskop'],
+ ['popcorn74','personal','Maszyna do popcornu',60,4,{friend:4},'m-popcorn'],
+ ['pilkarzyki74','personal','Stół do piłkarzyków',90,5,{team:4},'m-pilkarzyki'],
+ ['pianino74','personal','Pianino',250,5,{mood:4},'m-pianino'],
+ ['fotel74','personal','Fotel do masażu',300,6,{rest:1},'m-fotel'],
+ ['dron74','personal','Dron z kamerą',150,6,{fans:3},'m-dron'],
+ ['automat74','personal','Automat do gier',350,7,{friend:5},'m-automat'],
+ ['wspinaczka74','personal','Ściana wspinaczkowa',800,7,{team:4},'m-wspinaczka'],
+ ['symulator74','personal','Symulator wyścigów',900,8,{mood:5},'m-symulator'],
+ ['komiksy74','personal','Kolekcja komiksów',1200,8,{friend:6},'m-komiksy'],
+ ['szafa74','personal','Szafa grająca',600,9,{team:5},'m-szafa'],
+ ['rzezba74','personal','Rzeźba z brązu',2500,9,{appeal:1},'m-rzezba'],
+ ['fortepian74','personal','Fortepian',3500,10,{mood:6},'m-fortepian'],
+ ['aparaty74','personal','Stare aparaty',1500,10,{brand:4},'m-aparaty'],
+ ['kuchnia74','personal','Kuchnia mistrza',4000,11,{family:6},'m-kuchnia'],
+ ['ksiazki74','personal','Domowa biblioteka',3000,11,{loss:1},'m-ksiazki'],
+ ['legendy74','personal','Koszulki legend',3500,12,{win:1},'m-legendy'],
+ ['kregle74','personal','Domowa kręgielnia',6000,12,{team:7},'m-kregle'],
+ ['meteoryt74','personal','Meteoryt',5000,13,{mood:6},'m-meteoryt'],
+ ['zegar74','personal','Zegar z wieży',4500,13,{loss:1},'m-zegar'],
+ ['zagadki74','personal','Pokój zagadek',5500,14,{team:6},'m-zagadki'],
+ ['mapy74','personal','Stare mapy',4000,14,{brand:5},'m-mapy'],
+ ['dinozaur74','personal','Szkielet dinozaura',14000,15,{fans:6},'m-dinozaur'],
+ ['kokpit74','personal','Symulator lotu',9000,15,{mood:7},'m-kokpit'],
+ ['wodospad74','personal','Wodospad w salonie',8000,16,{rest:1},'m-wodospad'],
+ ['diament74','personal','Rzadki diament',20000,16,{appeal:2},'m-diament'],
+ ['mozaika74','personal','Mozaika z twoim golem',9000,17,{win:1},'m-mozaika'],
+ ['robot74','personal','Robot domowy',12000,17,{rest:1},'m-robot'],
+ ['oceanarium74','personal','Oceanarium',22000,18,{loss:1},'m-oceanarium'],
+ ['kapsula74','personal','Kapsuła czasu',3000,18,{fans:6},'m-kapsula'],
+ ['zbroja74','personal','Antyczna zbroja',18000,19,{appeal:1},'m-zbroja'],
+ ['orkiestra74','personal','Koncert orkiestry',10000,19,{mood:10},'m-orkiestra'],
+ ['ksiezyc74','personal','Skała z Księżyca',40000,20,{mood:12},'m-ksiezyc'],
+ ['filmoty74','personal','Film o twojej karierze',30000,20,{fans:12},'m-filmoty'],
+ ['hulajnoga74','road','Hulajnoga elektryczna',30,2,{mood:2},'m-hulajnoga'],
+ ['longboard74','road','Longboard',10,2,{mood:2},'m-longboard'],
+ ['szosa74','road','Rower szosowy',90,3,{friend:4},'m-szosa'],
+ ['kajak74','road','Kajak',35,3,{mood:3},'m-kajak'],
+ ['ebike74','road','Rower elektryczny',120,4,{rest:1},'m-ebike'],
+ ['quad74','road','Quad',350,4,{friend:5},'m-quad'],
+ ['buggy74','road','Buggy plażowe',500,5,{mood:4},'m-buggy'],
+ ['ponton74','road','Ponton z silnikiem',400,5,{family:5},'m-ponton'],
+ ['terenowka74','road','Auto terenowe',1800,6,{family:5},'m-terenowka'],
+ ['cross74','road','Motocykl crossowy',450,6,{mood:4},'m-cross'],
+ ['sniezny74','road','Skuter śnieżny',600,7,{mood:4},'m-sniezny'],
+ ['klasyk74','road','Klasyczny motocykl',900,7,{appeal:1},'m-klasyk'],
+ ['pickup74','road','Pickup',2200,8,{friend:6},'m-pickup'],
+ ['katamaran74','road','Katamaran',4500,8,{family:6},'m-katamaran'],
+ ['elektryk74','road','Elektryczne auto',3000,9,{rest:1},'m-elektryk'],
+ ['lody74','road','Wóz z lodami',800,9,{fans:5},'m-lody'],
+ ['rajd74','road','Auto rajdowe',5000,10,{fans:5},'m-rajd'],
+ ['kosz74','road','Motocykl z koszem',1200,10,{love:6},'m-kosz'],
+ ['monster74','road','Monster truck',4500,11,{fans:6},'m-monster'],
+ ['motolotnia74','road','Motolotnia',2500,11,{mood:5},'m-motolotnia'],
+ ['pietrowy74','road','Piętrowy autobus',3500,12,{team:6},'m-pietrowy'],
+ ['balon74','road','Balon',3000,12,{love:7},'m-balon'],
+ ['super74','road','Supersamochód',14000,13,{appeal:1},'m-super'],
+ ['szybowiec74','road','Szybowiec',5000,13,{mood:6},'m-szybowiec'],
+ ['poduszkowiec74','road','Poduszkowiec',6000,14,{friend:7},'m-poduszkowiec'],
+ ['traktor74','road','Zabytkowy traktor',3000,14,{family:6},'m-traktor'],
+ ['barka74','road','Barka',9000,15,{rest:1},'m-barka'],
+ ['tramwaj74','road','Zabytkowy tramwaj',8000,15,{fans:7},'m-tramwaj'],
+ ['dwuplat74','road','Dwupłatowiec',12000,16,{mood:7},'m-dwuplat'],
+ ['karoca74','road','Karoca',7000,16,{love:8},'m-karoca'],
+ ['wodnosamolot74','road','Wodnosamolot',22000,17,{rest:1},'m-wodnosamolot'],
+ ['hiper74','road','Hiperauto',35000,17,{appeal:2},'m-hiper'],
+ ['parowiec74','road','Parowiec',30000,18,{team:8},'m-parowiec'],
+ ['amfibia74','road','Amfibia',12000,18,{mood:7},'m-amfibia'],
+ ['sterowiec74','road','Sterowiec',45000,19,{fans:10},'m-sterowiec'],
+ ['zaglowiec74','road','Żaglowiec',55000,19,{family:10},'m-zaglowiec'],
+ ['latajacy74','road','Latający samochód',70000,20,{mood:12},'m-latajacy'],
+ ['kolejka74','road','Kolejka linowa',40000,20,{fans:10},'m-kolejka'],
+ ['dzialka74','estate','Działka z altaną',250,2,{family:5},'m-dzialka'],
+ ['garaz74','estate','Garaż',400,2,{mood:2},'m-garaz'],
+ ['drzewo74','estate','Domek na drzewie',150,3,{friend:4},'m-drzewo'],
+ ['las74','estate','Kawałek lasu',500,3,{mood:3},'m-las'],
+ ['kawalerka74','estate','Kawalerka pod wynajem',2500,4,{brand:3},'m-kawalerka'],
+ ['jezioro74','estate','Domek nad jeziorem',1800,4,{rest:1},'m-jezioro'],
+ ['stodola74','estate','Stara stodoła',1500,5,{friend:6},'m-stodola'],
+ ['marina74','estate','Miejsce w marinie',900,5,{mood:4},'m-marina'],
+ ['loft74','estate','Loft',5000,6,{mood:5},'m-loft'],
+ ['sad74','estate','Sad jabłoniowy',1200,6,{family:6},'m-sad'],
+ ['nawodzie74','estate','Dom na wodzie',4500,7,{rest:1},'m-nawodzie'],
+ ['szereg74','estate','Dom w szeregu',5500,7,{family:7},'m-szereg'],
+ ['plaza74','estate','Dom na plaży',8000,8,{mood:6},'m-plaza'],
+ ['mlyn74','estate','Młyn wodny',4000,8,{fans:4},'m-mlyn'],
+ ['kamienica74','estate','Kamienica',14000,9,{brand:6},'m-kamienica'],
+ ['staw74','estate','Staw z pomostem',2500,9,{rest:1},'m-staw'],
+ ['farma74','estate','Farma',9000,10,{family:8},'m-farma'],
+ ['igloo74','estate','Szklane igloo',5000,10,{love:7},'m-igloo'],
+ ['dworek74','estate','Dworek',12000,11,{family:8},'m-dworek'],
+ ['kort74','estate','Kort tenisowy',6000,11,{team:6},'m-kort'],
+ ['klif74','estate','Dom na klifie',15000,12,{mood:7},'m-klif'],
+ ['lawenda74','estate','Pole lawendy',5000,12,{love:8},'m-lawenda'],
+ ['stok74','estate','Apartament przy stoku',13000,13,{team:7},'m-stok'],
+ ['oliwki74','estate','Gaj oliwny',8000,13,{family:8},'m-oliwki'],
+ ['golf74','estate','Pole golfowe',25000,14,{brand:8},'m-golf'],
+ ['hacjenda74','estate','Hacjenda',18000,14,{mood:8},'m-hacjenda'],
+ ['wiatrak74','estate','Wiatrak',9000,15,{fans:6},'m-wiatrak'],
+ ['palac74','estate','Pałac nad kanałem',30000,15,{appeal:1},'m-palac'],
+ ['port74','estate','Port jachtowy',32000,16,{brand:8},'m-port'],
+ ['teatr74','estate','Teatr',28000,16,{fans:8},'m-teatr'],
+ ['twierdza74','estate','Twierdza nad morzem',40000,17,{mood:9},'m-twierdza'],
+ ['rezerwat74','estate','Rezerwat przyrody',26000,17,{fans:9},'m-rezerwat'],
+ ['narty74','estate','Stok narciarski',45000,18,{team:9},'m-narty'],
+ ['koncert74','estate','Hala koncertowa',42000,18,{fans:10},'m-koncert'],
+ ['archipelag74','estate','Archipelag',90000,19,{mood:10},'m-archipelag'],
+ ['park74','estate','Park rozrywki',80000,19,{fans:12},'m-park'],
+ ['podwodny74','estate','Dom pod wodą',110000,20,{appeal:2},'m-podwodny'],
+ ['miasteczko74','estate','Miasteczko sportowe',140000,20,{team:12},'m-miasteczko'],
+ ['czapka74','wear','Czapka z daszkiem',2,2,{fans:2},'m-czapka'],
+ ['okulary74','wear','Okulary przeciwsłoneczne',8,2,{mood:2},'m-okulary'],
+ ['plecak74','wear','Skórzany plecak',12,3,{mood:2},'m-plecak'],
+ ['puch74','wear','Kurtka puchowa',15,3,{brand:2},'m-puch'],
+ ['kapelusz74','wear','Kapelusz',10,4,{fans:3},'m-kapelusz'],
+ ['pasek74','wear','Pasek z klamrą',15,4,{brand:2},'m-pasek'],
+ ['sztyblety74','wear','Sztyblety',20,5,{mood:3},'m-sztyblety'],
+ ['lancuch74','wear','Srebrny łańcuch',40,5,{fans:3},'m-lancuch'],
+ ['krawat74','wear','Jedwabny krawat',12,6,{brand:3},'m-krawat'],
+ ['torba74','wear','Torba podróżna',60,6,{team:3},'m-torba'],
+ ['lniany74','wear','Lniany garnitur',40,7,{love:4},'m-lniany'],
+ ['perfumy74','wear','Własny zapach',80,7,{love:5},'m-perfumy'],
+ ['aksamit74','wear','Aksamitna marynarka',70,8,{mood:4},'m-aksamit'],
+ ['spinki74','wear','Spinki do mankietów',90,8,{brand:4},'m-spinki'],
+ ['kaszmir74','wear','Kaszmirowy sweter',50,9,{family:3},'m-kaszmir'],
+ ['rekawiczki74','wear','Skórzane rękawiczki',30,9,{brand:3},'m-rekawiczki'],
+ ['trencz74','wear','Trencz',110,10,{appeal:1},'m-trencz'],
+ ['namiare74','wear','Buty na miarę',180,10,{brand:4},'m-namiare'],
+ ['szlafrok74','wear','Jedwabny szlafrok',60,11,{mood:4},'m-szlafrok'],
+ ['kieszonkowy74','wear','Zegarek kieszonkowy',400,11,{family:5},'m-kieszonkowy'],
+ ['lotnicza74','wear','Kurtka lotnicza',250,12,{fans:4},'m-lotnicza'],
+ ['tytan74','wear','Bransoleta z tytanu',350,12,{brand:5},'m-tytan'],
+ ['walizki74','wear','Walizki na miarę',500,13,{team:4},'m-walizki'],
+ ['frak74','wear','Frak',300,13,{brand:5},'m-frak'],
+ ['lustra74','wear','Garderoba z lustrami',1500,14,{mood:6},'m-lustra'],
+ ['bialy74','wear','Biały smoking',400,14,{love:6},'m-bialy'],
+ ['trampki74','wear','Złote trampki',1800,15,{fans:7},'m-trampki'],
+ ['wikunia74','wear','Płaszcz z wikunii',1200,15,{appeal:1},'m-wikunia'],
+ ['haft74','wear','Marynarka haftowana złotem',1500,16,{brand:6},'m-haft'],
+ ['brylant74','wear','Szpilka z brylantem',3000,16,{appeal:1},'m-brylant'],
+ ['linia74','wear','Własna linia butów',8000,17,{fans:8},'m-linia'],
+ ['krawiec74','wear','Prywatny krawiec',4000,17,{appeal:1},'m-krawiec'],
+ ['tourbillon74','wear','Zegarek z tourbillonem',12000,18,{appeal:1},'m-tourbillon'],
+ ['peleryna74','wear','Peleryna z wystawy',3500,18,{fans:6},'m-peleryna'],
+ ['pierscien74','wear','Pierścień mistrza',9000,19,{team:8},'m-pierscien'],
+ ['kostiumy74','wear','Kostiumy z filmów',6000,19,{fans:8},'m-kostiumy'],
+ ['jedyny74','wear','Jedyny taki zegarek',40000,20,{appeal:2},'m-jedyny'],
+ ['dommody74','wear','Dom mody',90000,20,{brand:12},'m-dommody'],
+ ['telefon74','gift','Telefon dla Zuzy',12,2,{family:4},'m-telefon'],
+ ['bilety74','gift','Bilety dla Igora',6,2,{friend:4},'m-bilety'],
+ ['pilki74','gift','Piłki dla szkoły',20,3,{fans:4},'m-pilki'],
+ ['album74','gift','Album dla rodziców',5,3,{family:4},'m-album'],
+ ['oboz74','gift','Obóz piłkarski Zuzy',40,4,{family:5},'m-oboz'],
+ ['konsola74','gift','Konsola dla Igora',22,4,{friend:5},'m-konsola'],
+ ['rocznica74','gift','Rocznica rodziców',35,5,{family:6},'m-rocznica'],
+ ['weekend74','gift','Weekend we dwoje',40,5,{love:6},'m-weekend'],
+ ['ogrodek74','gift','Ogród dla mamy',150,6,{family:6},'m-ogrodek'],
+ ['warsztat74','gift','Warsztat dla taty',200,6,{family:7},'m-warsztat'],
+ ['nurkowanie74','gift','Nurkowanie z Igorem',80,7,{friend:6},'m-nurkowanie'],
+ ['kolczyki74','gift','Kolczyki',120,7,{love:7},'m-kolczyki'],
+ ['salagim74','gift','Sala gimnastyczna szkoły',2500,8,{fans:7},'m-salagim'],
+ ['studia74','gift','Studia Zuzy',400,8,{family:8},'m-studia'],
+ ['psy74','gift','Schronisko dla psów',900,9,{fans:6},'m-psy'],
+ ['ryby74','gift','Wyprawa z tatą',150,9,{family:6},'m-ryby'],
+ ['motorigora74','gift','Motocykl dla Igora',500,10,{friend:9},'m-motorigora'],
+ ['sukienka74','gift','Suknia od projektantki',250,10,{love:7},'m-sukienka'],
+ ['rodos74','gift','Altana dla rodziców',1500,11,{family:8},'m-rodos'],
+ ['karetka74','gift','Karetka dla szpitala',4500,11,{fans:8},'m-karetka'],
+ ['kawiarnia74','gift','Kawiarnia mamy',3500,12,{family:10},'m-kawiarnia'],
+ ['placzabaw74','gift','Plac zabaw',2500,12,{fans:7},'m-placzabaw'],
+ ['silka74','gift','Siłownia Igora',4000,13,{friend:10},'m-silka'],
+ ['pierscionek74','gift','Pierścionek z brylantem',2500,13,{love:10},'m-pierscionek'],
+ ['rejs74','gift','Rejs z drużyną',3000,14,{team:10},'m-rejs'],
+ ['szpital74','gift','Sprzęt dla szpitala',9000,14,{fans:9},'m-szpital'],
+ ['dombabci74','gift','Dom dla babci',7000,15,{family:11},'m-dombabci'],
+ ['szczeniak74','gift','Szczeniak',60,15,{love:8},'m-szczeniak'],
+ ['mural74','gift','Mural na osiedlu',400,16,{fans:6},'m-mural'],
+ ['autozuzy74','gift','Auto dla Zuzy',1800,16,{family:8},'m-autozuzy'],
+ ['restauracja74','gift','Restauracja rodziców',9000,17,{family:11},'m-restauracja'],
+ ['rozany74','gift','Ogród różany',2500,17,{love:9},'m-rozany'],
+ ['internat74','gift','Internat dla juniorów',22000,18,{fans:8},'m-internat'],
+ ['lodzigora74','gift','Łódź dla Igora',5000,18,{friend:10},'m-lodzigora'],
+ ['dzieci74','gift','Dom dla dzieci',35000,19,{fans:12},'m-dzieci'],
+ ['dwojga74','gift','Willa dla was dwojga',40000,19,{love:14},'m-dwojga'],
+ ['szkola74','gift','Szkoła sportowa',60000,20,{fans:14},'m-szkola'],
+ ['zjazd74','gift','Zjazd całej rodziny',1500,20,{family:12},'m-zjazd'],
+ ['walek74','base','Wałek do masażu',2,2,{coach:2},'m-walek'],
+ ['mata74','base','Mata do rozciągania',3,2,{mood:2},'m-mata'],
+ ['hantle74','base','Zestaw hantli',12,3,{coach:2},'m-hantle'],
+ ['drabinka74','base','Drabinka koordynacyjna',2,3,{coach:2},'m-drabinka'],
+ ['stacjonarny74','base','Rower stacjonarny',25,4,{drill:1},'m-stacjonarny'],
+ ['bramki74','base','Małe bramki',20,4,{friend:3},'m-bramki'],
+ ['uciskowe74','base','Buty uciskowe',45,5,{rest:1},'m-uciskowe'],
+ ['bieznia74','base','Bieżnia',90,5,{drill:1},'m-bieznia'],
+ ['scianka74','base','Ścianka do podań',70,6,{coach:3},'m-scianka'],
+ ['koktajle74','base','Stacja koktajli',30,6,{mood:3},'m-koktajle'],
+ ['lezanka74','base','Łóżko do masażu',60,7,{rest:1},'m-lezanka'],
+ ['ekran74','base','Ekran do analizy',150,7,{coach:4},'m-ekran'],
+ ['lod74','base','Wanna z lodem',120,8,{loss:1},'m-lod'],
+ ['trampolina74','base','Trampolina do ćwiczeń',15,8,{mood:3},'m-trampolina'],
+ ['wioslarz74','base','Ergometr wioślarski',90,9,{drill:1},'m-wioslarz'],
+ ['kamery74','base','Kamery nad boiskiem',600,9,{coach:4},'m-kamery'],
+ ['tlen74','base','Komora tlenowa',1200,10,{rest:1},'m-tlen'],
+ ['sen74','base','Łóżko z pomiarem snu',400,10,{mood:4},'m-sen'],
+ ['wyrzutnia74','base','Wyrzutnia piłek',500,11,{drill:1},'m-wyrzutnia'],
+ ['cisza74','base','Pokój ciszy',800,11,{loss:1},'m-cisza'],
+ ['przeciwprad74','base','Basen z przeciwprądem',3500,12,{drill:1},'m-przeciwprad'],
+ ['lampy74','base','Lampy podczerwone',900,12,{coach:4},'m-lampy'],
+ ['wodna74','base','Bieżnia wodna',4000,13,{coach:5},'m-wodna'],
+ ['gogle74','base','Trening w goglach',1500,13,{drill:1},'m-gogle'],
+ ['jacuzzi74','base','Jacuzzi',1200,14,{team:6},'m-jacuzzi'],
+ ['zywienie74','base','Laboratorium żywienia',3000,14,{rest:1},'m-zywienie'],
+ ['krio74','base','Kriokomora',5000,15,{win:1},'m-krio'],
+ ['joga74','base','Sala do jogi',2000,15,{mood:6},'m-joga'],
+ ['tor74','base','Tor sprinterski',7000,16,{drill:1},'m-tor'],
+ ['gabinet74','base','Gabinet fizjoterapii',4500,16,{coach:6},'m-gabinet'],
+ ['grota74','base','Grota solna',4000,17,{rest:1},'m-grota'],
+ ['bramkarz74','base','Robot bramkarz',12000,17,{drill:1},'m-bramkarz'],
+ ['hala74','base','Hala z boiskiem',25000,18,{team:8},'m-hala'],
+ ['tunel74','base','Tunel aerodynamiczny',30000,18,{drill:1},'m-tunel'],
+ ['wysoko74','base','Baza wysokogórska',35000,19,{drill:1},'m-wysoko'],
+ ['centrum74','base','Centrum analiz',18000,19,{coach:8},'m-centrum'],
+ ['regeneracja74','base','Centrum regeneracji',45000,20,{mood:10},'m-regeneracja'],
+ ['osrodek74','base','Własny ośrodek treningowy',90000,20,{team:12},'m-osrodek']
+]
+
+return {goods74}
+})();
 modules.goods68=(()=>{
 // v68: things of their own, next to the four collections. At least three new ones
 // open in every season from the second one on, and the late ones cost enough for
 // money to have somewhere to go. Each is bought once, in any order, and has a photo.
 // [key, shelf, name, price in club credits, season, what it does, photo]
-const goods68=[
+const {goods74} = modules.goods74;
+const first68=[
  ['ekspres','personal','Ekspres do kawy',60,2,{rest:1},'ekspres'],
  ['rowerIgora','gift','Rower dla Igora',90,2,{friend:10},'rower-igora'],
  ['wakacje','gift','Wakacje dla rodziców',160,2,{family:12},'wakacje-rodzicow'],
@@ -3706,27 +4172,31 @@ const goods68=[
  ['kosmos','personal','Lot w kosmos',150000,20,{fans:12,mood:20},'lot-kosmos'],
  ['stadion','estate','Własny stadion',200000,20,{fans:20},'stadion']
 ]
+const goods68=[...first68,...goods74]
 // Lasting effects say when they work, a gesture says what it gives at once.
-const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],
- ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n]]
+const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
+ ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]
 const text68=does=>words.filter(([k])=>does[k]).map(([k,say])=>say(does[k])).join(' • ')
 const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]===shelf))
 const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
+// v74: with so many things the lasting ones stop adding up at some point.
+const most74={appeal:20,win:3,loss:3}
+const gain74=(life,what)=>Math.min(most74[what],sum68(life,what))
 // What a gesture changes on the day it is bought.
 function give68(c,does){
  const cap=n=>Math.min(100,Math.max(0,Math.round(n))),k=c.kin37
  if(does.mood)c.morale=cap(c.morale+does.mood)
- for(const [what,i] of [['team',1],['fans',2],['love',3]])if(does[what])c.ties[i]=cap(c.ties[i]+does[what])
+ for(const [what,i] of [['coach',0],['team',1],['fans',2],['love',3],['brand',4]])if(does[what])c.ties[i]=cap(c.ties[i]+does[what])
  if(k)for(const who of ['family','friend'])if(does[who])k[who]=cap(k[who]+does[who])
 }
 
-return {goods68,text68,has68,sum68,give68}
+return {goods68,text68,has68,sum68,most74,gain74,give68}
 })();
 modules.shop=(()=>{
 const {activeStyle30} = modules.character;
 const {art36} = modules.panorama;
 const {comfort54,joy54} = modules.risk54;
-const {goods68,text68,has68,sum68,give68} = modules.goods68;
+const {goods68,text68,has68,sum68,give68,gain74,most74} = modules.goods68;
 function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -3812,7 +4282,9 @@ const allStyle48=allBase68+goods68.length
 // with the seasons, so a new season always brings something to look at.
 const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
   collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
-const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,open68(c),lifestyle(c))))
+// v74: nobody has to own everything. A third of the things of v74 makes the full measure.
+const full74=c=>open68(c)-Math.floor(goods68.filter(g=>g[0].endsWith('74')&&c.season>=g[4]).length*2/3)
+const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,full74(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
@@ -3955,7 +4427,7 @@ function catalog(c){
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
-  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+sum68(s.life,'appeal')
+  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
@@ -4002,7 +4474,7 @@ function catalog(c){
   const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:!r.lock&&fresh68.includes(r.name)?0:1
   for(const [key,title,items] of collections){
     const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
-    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?'':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
+    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' Atrakcyjność z rzeczy rośnie najwyżej o '+most74.appeal+'.':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
       if((id==='bike'?'road':['home','flat'].includes(id)?'estate':'personal')!==key)continue
@@ -4108,14 +4580,18 @@ function giftDrink46(c,why){
 // `only`: the shelves of one chapter of the page.
 function shopPanel(c,only){
   const fresh=news68(c)
-  return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows})=>
+  // v74: a shelf shows what the player can have now and what opens within two seasons.
+  const later=r=>Number(/^Od sezonu (\d+)$/.exec(r.lock)?.[1]||0)>c.season+2
+  return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,rows:all})=>{
+    const rows=all.filter(r=>!later(r)),more=all.length-rows.length
+    return (
     '<div class="shelf"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
-    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+'</p>'+
+    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div><p>'+help+(more?' <b>Kolejne sezony: jeszcze '+more+'.</b>':'')+'</p>'+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
       '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>').join('')
+      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>')}).join('')
 }
 
 function shopAction(c,id){
@@ -4196,7 +4672,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
-  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?sum68(s.life,'win'):lost68?sum68(s.life,'loss'):0
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win'):lost68?gain74(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
   if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer'))
   const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.tonic54?5:0)
@@ -10941,6 +11417,237 @@ Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.|The match is on. Go back onc
 Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli grasz z kontem Gier Google Play, kopia karier trafia też na twoje konto Google, żeby można było grać dalej na innym urządzeniu. Kopię może tworzyć także sam Android, jeśli masz włączoną kopię zapasową telefonu. Wydawca gry nie ma do nich dostępu. Kopię w Google Play wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz na swoim koncie Google.|Careers, settings and results are saved on your device. If you play with a Google Play Games account, a copy of your careers also goes to your Google account, so you can carry on playing on another device. Android itself may also make a copy if the backup of your phone is on. The publisher of the game has no access to them. You can turn the Google Play copy off in the Settings of the game. Deleting the game removes the careers from the device, and you can delete the copy in your Google account.
 Jeśli jesteś w Grach Google Play, gra przekazuje firmie Google zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Grach Google Play. Bez nich gra działa tak samo.|If you use Google Play Games, the game sends Google the achievements you earned and four numbers: career goals, goals in a season, longest goal and trophies. You decide in Google Play Games who sees them. Without it the game works the same.
 Zakupy w grze obsługuje Google Play. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Google. O zwrot pieniędzy prosi się w Google Play.|Purchases in the game are handled by Google Play. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Google account. Refunds are requested from Google Play.
+Gitara|Guitar
+Stół do ping-ponga|Ping-pong table
+Perkusja|Drum kit
+Wielkie łóżko|King-size bed
+Teleskop|Telescope
+Maszyna do popcornu|Popcorn machine
+Stół do piłkarzyków|Table football
+Pianino|Upright piano
+Fotel do masażu|Massage chair
+Dron z kamerą|Camera drone
+Automat do gier|Arcade machine
+Ściana wspinaczkowa|Climbing wall
+Symulator wyścigów|Racing simulator
+Kolekcja komiksów|Comic book collection
+Szafa grająca|Jukebox
+Rzeźba z brązu|Bronze sculpture
+Fortepian|Grand piano
+Stare aparaty|Vintage cameras
+Kuchnia mistrza|Chef's kitchen
+Domowa biblioteka|Home library
+Koszulki legend|Shirts of legends
+Domowa kręgielnia|Home bowling alley
+Meteoryt|Meteorite
+Zegar z wieży|Tower clock
+Pokój zagadek|Escape room
+Stare mapy|Old maps
+Szkielet dinozaura|Dinosaur skeleton
+Symulator lotu|Flight simulator
+Wodospad w salonie|Living-room waterfall
+Rzadki diament|Rare diamond
+Mozaika z twoim golem|Mosaic of your goal
+Robot domowy|Home robot
+Oceanarium|Oceanarium
+Kapsuła czasu|Time capsule
+Antyczna zbroja|Antique armour
+Koncert orkiestry|Private orchestra
+Skała z Księżyca|Moon rock
+Film o twojej karierze|A film about your career
+Hulajnoga elektryczna|Electric scooter
+Longboard|Longboard
+Rower szosowy|Road bike
+Kajak|Kayak
+Rower elektryczny|E-bike
+Quad|Quad bike
+Buggy plażowe|Beach buggy
+Ponton z silnikiem|Motor dinghy
+Auto terenowe|Off-roader
+Motocykl crossowy|Motocross bike
+Skuter śnieżny|Snowmobile
+Klasyczny motocykl|Classic motorcycle
+Pickup|Pickup truck
+Katamaran|Catamaran
+Elektryczne auto|Electric car
+Wóz z lodami|Ice-cream van
+Auto rajdowe|Rally car
+Motocykl z koszem|Sidecar motorcycle
+Monster truck|Monster truck
+Motolotnia|Microlight
+Piętrowy autobus|Double-decker bus
+Balon|Hot-air balloon
+Supersamochód|Supercar
+Szybowiec|Glider
+Poduszkowiec|Hovercraft
+Zabytkowy traktor|Vintage tractor
+Barka|River barge
+Zabytkowy tramwaj|Vintage tram
+Dwupłatowiec|Biplane
+Karoca|Carriage
+Wodnosamolot|Seaplane
+Hiperauto|Hypercar
+Parowiec|Paddle steamer
+Amfibia|Amphibious car
+Sterowiec|Airship
+Żaglowiec|Tall ship
+Latający samochód|Flying car
+Kolejka linowa|Cable car
+Działka z altaną|Allotment garden
+Garaż|Garage
+Domek na drzewie|Tree house
+Kawałek lasu|Plot of woodland
+Kawalerka pod wynajem|Studio to let
+Domek nad jeziorem|Lake cabin
+Stara stodoła|Old barn
+Miejsce w marinie|Marina berth
+Loft|Loft
+Sad jabłoniowy|Apple orchard
+Dom na wodzie|Houseboat
+Dom w szeregu|Terraced house
+Dom na plaży|Beach house
+Młyn wodny|Watermill
+Kamienica|Tenement house
+Staw z pomostem|Pond with a jetty
+Farma|Farm
+Szklane igloo|Glass igloo
+Dworek|Manor house
+Kort tenisowy|Tennis court
+Dom na klifie|Clifftop house
+Pole lawendy|Lavender field
+Apartament przy stoku|Ski apartment
+Gaj oliwny|Olive grove
+Pole golfowe|Golf course
+Hacjenda|Hacienda
+Wiatrak|Windmill
+Pałac nad kanałem|Canal palace
+Port jachtowy|Yacht harbour
+Teatr|Theatre
+Twierdza nad morzem|Sea fortress
+Rezerwat przyrody|Nature reserve
+Stok narciarski|Ski slope
+Hala koncertowa|Concert hall
+Archipelag|Archipelago
+Park rozrywki|Theme park
+Dom pod wodą|Underwater house
+Miasteczko sportowe|Sports village
+Czapka z daszkiem|Baseball cap
+Okulary przeciwsłoneczne|Sunglasses
+Skórzany plecak|Leather backpack
+Kurtka puchowa|Puffer jacket
+Kapelusz|Fedora
+Pasek z klamrą|Buckle belt
+Sztyblety|Chelsea boots
+Srebrny łańcuch|Silver chain
+Jedwabny krawat|Silk tie
+Torba podróżna|Travel bag
+Lniany garnitur|Linen suit
+Własny zapach|Bespoke fragrance
+Aksamitna marynarka|Velvet jacket
+Spinki do mankietów|Cufflinks
+Kaszmirowy sweter|Cashmere jumper
+Skórzane rękawiczki|Leather gloves
+Trencz|Trench coat
+Buty na miarę|Bespoke shoes
+Jedwabny szlafrok|Silk robe
+Zegarek kieszonkowy|Pocket watch
+Kurtka lotnicza|Flight jacket
+Bransoleta z tytanu|Titanium bracelet
+Walizki na miarę|Bespoke luggage
+Frak|Tailcoat
+Garderoba z lustrami|Walk-in wardrobe
+Biały smoking|White dinner jacket
+Złote trampki|Golden trainers
+Płaszcz z wikunii|Vicuna coat
+Marynarka haftowana złotem|Gold-embroidered jacket
+Szpilka z brylantem|Diamond tie pin
+Własna linia butów|Your own shoe line
+Prywatny krawiec|Private tailor
+Zegarek z tourbillonem|Tourbillon watch
+Peleryna z wystawy|Museum cape
+Pierścień mistrza|Champion's ring
+Kostiumy z filmów|Film costumes
+Jedyny taki zegarek|One-of-a-kind watch
+Dom mody|Fashion house
+Telefon dla Zuzy|A phone for Zuza
+Bilety dla Igora|Tickets for Igor
+Piłki dla szkoły|Footballs for your school
+Album dla rodziców|Album for your parents
+Obóz piłkarski Zuzy|Football camp for Zuza
+Konsola dla Igora|A console for Igor
+Rocznica rodziców|Your parents' anniversary
+Weekend we dwoje|A weekend for two
+Ogród dla mamy|A garden for Mum
+Warsztat dla taty|A workshop for Dad
+Nurkowanie z Igorem|Diving with Igor
+Kolczyki|Earrings
+Sala gimnastyczna szkoły|A gym for the school
+Studia Zuzy|University for Zuza
+Schronisko dla psów|Dog shelter
+Wyprawa z tatą|A trip with Dad
+Motocykl dla Igora|A motorcycle for Igor
+Suknia od projektantki|Designer dress
+Altana dla rodziców|A summer house for your parents
+Karetka dla szpitala|An ambulance for the hospital
+Kawiarnia mamy|Mum's café
+Plac zabaw|Playground
+Siłownia Igora|Igor's gym
+Pierścionek z brylantem|Diamond ring
+Rejs z drużyną|A cruise with the team
+Sprzęt dla szpitala|Hospital equipment
+Dom dla babci|A house for Grandma
+Szczeniak|Puppy
+Mural na osiedlu|Mural on the estate
+Auto dla Zuzy|A car for Zuza
+Restauracja rodziców|Your parents' restaurant
+Ogród różany|Rose garden
+Internat dla juniorów|Boarding house for juniors
+Łódź dla Igora|A boat for Igor
+Dom dla dzieci|Children's home
+Willa dla was dwojga|A villa for the two of you
+Szkoła sportowa|Sports school
+Zjazd całej rodziny|Family reunion
+Wałek do masażu|Foam roller
+Mata do rozciągania|Stretching mat
+Zestaw hantli|Dumbbell set
+Drabinka koordynacyjna|Agility ladder
+Rower stacjonarny|Exercise bike
+Małe bramki|Small goals
+Buty uciskowe|Compression boots
+Bieżnia|Treadmill
+Ścianka do podań|Passing wall
+Stacja koktajli|Shake station
+Łóżko do masażu|Massage table
+Ekran do analizy|Analysis screen
+Wanna z lodem|Ice bath
+Trampolina do ćwiczeń|Fitness trampoline
+Ergometr wioślarski|Rowing machine
+Kamery nad boiskiem|Pitch cameras
+Komora tlenowa|Oxygen chamber
+Łóżko z pomiarem snu|Sleep-tracking bed
+Wyrzutnia piłek|Ball launcher
+Pokój ciszy|Quiet room
+Basen z przeciwprądem|Counter-current pool
+Lampy podczerwone|Infrared lamps
+Bieżnia wodna|Underwater treadmill
+Trening w goglach|VR training
+Jacuzzi|Hot tub
+Laboratorium żywienia|Nutrition lab
+Kriokomora|Cryo chamber
+Sala do jogi|Yoga studio
+Tor sprinterski|Sprint track
+Gabinet fizjoterapii|Physio room
+Grota solna|Salt cave
+Robot bramkarz|Robot goalkeeper
+Hala z boiskiem|Indoor pitch
+Tunel aerodynamiczny|Wind tunnel
+Baza wysokogórska|High-altitude camp
+Centrum analiz|Analysis centre
+Centrum regeneracji|Recovery centre
+Własny ośrodek treningowy|Your own training ground
+Atrakcyjność z rzeczy rośnie najwyżej o|Things raise your appeal by at most
+Kolejne sezony: jeszcze|Coming in later seasons:
+i jeszcze|and another
 `
 
 return {words44}
@@ -11277,6 +11984,7 @@ modules.growth35=(()=>{
 // Every number of the model is in this file.
 const {hash31} = modules.transfers31;
 const {fall54} = modules.risk54;
+const {sum68} = modules.goods68;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const round=x=>Math.round(x*100)/100
 // The higher the level, the less a session gives. Above 88 only matches help.
@@ -11330,7 +12038,7 @@ const mood63=c=>1+.1*spirit63(c)
 function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+sum68(c.shop?.life,'drill')/100
   add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}
@@ -21456,7 +22164,7 @@ function life64(){
   return [
     ['mecz','Mecz','Na mecz','Napoje i buty na najbliższe spotkania',shelf('Napoje','Buty')],
     ['sztab','Sztab','Sztab i sponsorzy','Ludzie, którzy pracują na twoją karierę',shelf('Sponsorzy','Sztab')],
-    ['majatek','Majątek','Majątek','Rzeczy, auta i domy, które zostają z tobą',(news.length?'<p class="fresh68"><b>Nowe w sezonie '+c.season+'</b> '+news.join(' · ')+'</p>':'')+shelf('Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo')],
+    ['majatek','Majątek','Majątek','Rzeczy, auta i domy, które zostają z tobą',(news.length?'<p class="fresh68"><b>Nowe w sezonie '+c.season+'</b> '+news.slice(0,4).join(' · ')+(news.length>4?' · i jeszcze '+(news.length-4):'')+'</p>':'')+shelf('Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo')],
     ['firmy','Firmy','Twoje firmy','Zarabiają co sezon, także po końcu kariery',c.world?firmsPanel35(c):''],
     ['wyglad','Wygląd','Wygląd','Fryzura, zarost, tatuaże i koszulki',salon48()+shirtsPanel48()],
     ['sklep','Sklep','Sklep','One Touch Pro i pieniądze do gry',store63&&!demo?shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl'}):'']

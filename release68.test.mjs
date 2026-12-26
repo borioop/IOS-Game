@@ -27,7 +27,7 @@ test('v68: every thing has its own photo, an effect and words in both languages'
  set44('en','USD')
  for(const [key,,name,price,,does,photo] of goods68){
   assert.ok(existsSync(new URL('assets/a36-'+photo+'.webp',import.meta.url)),photo);assert.match(picture('buyown68'+key,name),new RegExp('a-'+photo))
-  assert.ok(price>=60&&text68(does));for(const t of [name,text68(does)])assert.doesNotMatch(say44(t),/[ąćęłńóśźż]| po /i,t)
+  assert.ok(price>=2&&text68(does));for(const t of [name,text68(does)])assert.doesNotMatch(say44(t),/[ąćęłńóśźż]| po /i,t)
  }
  set44('pl','PLN')
 })
@@ -53,5 +53,5 @@ test('v68: the new things stand first, what the player has at the end',()=>{
   const order=g.rows.map(r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:String(r.lock).startsWith('Od sezonu')?2:!r.lock&&news68(c).includes(r.name)?0:1);assert.deepEqual(order,[...order].sort(),g.title)
  }
  const html=shopPanel(c);assert.equal(html.split('class="tag68"').length-1,news68(c).length);assert.ok(!news68(c).includes('Sygnet'))
- assert.equal(html.split('<div class="product">').length-1,catalog(c).flatMap(g=>g.rows).length)
+ const shown=catalog(c).flatMap(g=>g.rows).filter(r=>!(Number(String(r.lock).slice(9))>c.season+2));assert.equal(html.split('<div class="product">').length-1,shown.length)
 })

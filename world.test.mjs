@@ -32,9 +32,13 @@ test('overall uses all five permanent attributes and shop items have individual 
   assert.equal(c.ability[2],21);assert.equal(overall(c),17)
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17)
-  const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
-  assert.equal(art.length,118)
-  assert.equal(new Set(art).size,art.length)
+  // v74: the first season shows what is open and the next two; the last one shows everything.
+  for(const [season,cards] of [[1,77],[20,348]]){
+    c.season=season
+    const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
+    assert.equal(art.length,cards)
+    assert.equal(new Set(art).size,art.length)
+  }
 })
 test('league day, extra cup tie, no accidental double settlement',()=>{
   const c=player()
@@ -234,8 +238,9 @@ test('coach credit is applied, housing is gated and purchased cards wait at the 
  const cash=c.cash
  assert.ok(shopAction(c,'buyLifeflat'))
  assert.equal(cash-c.cash,3500)
- const html=shopPanel(JSON.parse(JSON.stringify(c)))
- for(const [a,b] of [['Skuter','Motocykl'],['Słuchawki','Galeria'],['Bursa klubowa','Mieszkanie'],['Bungalow','Mieszkanie']]){
-   assert.ok(html.includes(a)&&html.indexOf(a)<html.indexOf(b))
+ // v74: the gallery opens later, so it is looked for at the end of the career.
+ for(const [season,a,b] of [[4,'Skuter','Motocykl'],[20,'Słuchawki','Galeria'],[4,'Bursa klubowa','Mieszkanie'],[4,'Bungalow','Mieszkanie']]){
+   const html=shopPanel({...JSON.parse(JSON.stringify(c)),season}),at=name=>html.indexOf('<strong>'+name+'</strong>')
+   assert.ok(at(a)>0&&at(a)<at(b),a+' '+b)
  }
 })

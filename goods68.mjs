@@ -2,7 +2,8 @@
 // open in every season from the second one on, and the late ones cost enough for
 // money to have somewhere to go. Each is bought once, in any order, and has a photo.
 // [key, shelf, name, price in club credits, season, what it does, photo]
-export const goods68=[
+import {goods74} from './goods74.mjs'
+const first68=[
  ['ekspres','personal','Ekspres do kawy',60,2,{rest:1},'ekspres'],
  ['rowerIgora','gift','Rower dla Igora',90,2,{friend:10},'rower-igora'],
  ['wakacje','gift','Wakacje dla rodziców',160,2,{family:12},'wakacje-rodzicow'],
@@ -53,16 +54,20 @@ export const goods68=[
  ['kosmos','personal','Lot w kosmos',150000,20,{fans:12,mood:20},'lot-kosmos'],
  ['stadion','estate','Własny stadion',200000,20,{fans:20},'stadion']
 ]
+export const goods68=[...first68,...goods74]
 // Lasting effects say when they work, a gesture says what it gives at once.
-const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],
- ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n]]
+const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
+ ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]
 export const text68=does=>words.filter(([k])=>does[k]).map(([k,say])=>say(does[k])).join(' • ')
 export const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]===shelf))
 export const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
+// v74: with so many things the lasting ones stop adding up at some point.
+export const most74={appeal:20,win:3,loss:3}
+export const gain74=(life,what)=>Math.min(most74[what],sum68(life,what))
 // What a gesture changes on the day it is bought.
 export function give68(c,does){
  const cap=n=>Math.min(100,Math.max(0,Math.round(n))),k=c.kin37
  if(does.mood)c.morale=cap(c.morale+does.mood)
- for(const [what,i] of [['team',1],['fans',2],['love',3]])if(does[what])c.ties[i]=cap(c.ties[i]+does[what])
+ for(const [what,i] of [['coach',0],['team',1],['fans',2],['love',3],['brand',4]])if(does[what])c.ties[i]=cap(c.ties[i]+does[what])
  if(k)for(const who of ['family','friend'])if(does[who])k[who]=cap(k[who]+does[who])
 }
