@@ -109,17 +109,17 @@ export function runs33(c,s,project,time=0){
 }
 // The spot where the ball comes down when it is lofted with this pull. It turns
 // lime when a partner gets there first and amber when a rival is just as close.
-// v52: a lofted ball that would come down behind the goal line has no landing spot. The
-// ring stops on the line and says so, instead of hanging in the sky by the scoreboard.
-export function target33(c,s,{x,y,metres,partner,contested},project){
-  const b=s.ball,over=y<0&&b.y>0
-  if(over){x=b.x+(x-b.x)*b.y/(b.y-y);y=0;partner=null}
+// v66: one ring for a shot and a pass. It is there as long as the chip stays on the pitch
+// or drops into the goal, and goes away when the pull is too long for either.
+export function target33(c,s,{x,y,metres,partner,contested,goal},project){
+  if(goal)({x,y}=goal)
+  else if(y<.2||Math.abs(x)>34)return
   const [px,py]=project(x,y),[qx]=project(x+1.5,y),[,qy]=project(x,y-1.5)
-  const rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=contested?'#ffb545':partner?lime33:'#ffffff'
+  const good=goal||partner,rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=!goal&&contested?'#ffb545':good?lime33:'#ffffff'
   c.save()
   c.beginPath()
   c.ellipse(px,py,rx,ry,0,0,tau)
-  c.fillStyle=partner?color+'38':'#ffffff1f'
+  c.fillStyle=good?color+'38':'#ffffff1f'
   c.fill()
   for(const [width,stroke] of [[5,'#04182eb0'],[2.4,color]]){
     c.lineWidth=width
@@ -129,7 +129,7 @@ export function target33(c,s,{x,y,metres,partner,contested},project){
     c.stroke()
   }
   c.restore()
-  tag33(c,over?'GÓRĄ ZA LINIĘ':'GÓRĄ '+Math.round(metres)+' m',px,py-ry-13,partner?color:over?'#ff7a4d':'#071a33e6',partner||over?'#071a33':'#ffffff',13)
+  tag33(c,goal?'PODCINKA W BRAMKĘ':'PODCINKA '+Math.round(metres)+' m',px,py-ry-13,good?color:'#071a33e6',good?'#071a33':'#ffffff',13)
 }
 
 // Twelve pentagonal panels on a rotating sphere. Sample seams along great circles.
@@ -387,9 +387,8 @@ export function strikeFlash(c,mark,ball){
 }
 
 import {sceneLight,turf,precipitation} from './weather.mjs'
-import {CHIP33} from './physics.mjs'
-// Height on the ball, in radii below its middle, where a pass leaves the grass.
-const SPLIT33=(CHIP33-.095)/.91
+// Height on the ball, in radii below its middle, where a kick turns into a chip.
+const split66=line=>(line-.095)/.91
 // v61: thousands of blades of grass are drawn once, before the first kick. Done
 // at the kick, they held the picture for a moment.
 export function lawn61(c,w,h,venue){
@@ -420,7 +419,7 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.shadowBlur=7
   c.shadowColor='#002719'
   const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':
-    aim.kind==='pass'?'Dotknij piłki · podanie':'Dotknij piłki'
+    'Dotknij piłki'
   // White letters disappear on snow: there the words over the grass are dark.
   const onSnow=aim.kind==='header'&&surface?.sky==='snow'
   if(onSnow){c.fillStyle='#081830';c.shadowBlur=0}
@@ -438,12 +437,13 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
   if(contact?.split33){
-    // The pass goes over the rivals when the ball is hit below this line.
-    const cut=y+r*SPLIT33,half=r*Math.sqrt(1-SPLIT33*SPLIT33),high=contact.split33==='high'
+    // v66: hit below this line, the ball goes over the rivals. A shot and a pass have
+    // one line, one sign and one flight.
+    const low=split66(contact.line66),cut=y+r*low,half=r*Math.sqrt(1-low*low),high=contact.split33==='high'
     c.save()
     c.shadowBlur=0
     c.beginPath()
-    c.arc(x,y,r*.985,Math.asin(SPLIT33),Math.PI-Math.asin(SPLIT33))
+    c.arc(x,y,r*.985,Math.asin(low),Math.PI-Math.asin(low))
     c.closePath()
     c.fillStyle='#dcff4138'
     c.fill()
@@ -458,16 +458,9 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
     }
     c.restore()
     const size=Math.max(13,Math.min(17,r*.2))
-    tag33(c,'PO ZIEMI',x,y-r-size*1.1,'#071a33e6','#ffffff',size)
-    tag33(c,'GÓRĄ',x,y+r+size*1.15,lime33,'#071a33',high?size*1.25:size)
-  }
-  // A ball in the air at hip height can be struck first time.
-  if(aim.kind!=='header'&&aim.kind!=='pass'&&title!=='Uderz z woleja'&&(ball.air??0)>.55&&!contact?.path?.stationary){
-    c.font=Math.round(Math.min(21,w*.055))+'px B, system-ui'
-    c.fillStyle='#ffe07a'
-    c.shadowBlur=6
-    // Over the ball, or under it when the ball is close to the words at the top.
-    c.fillText('WOLEJ',x,y-r*1.25<h*.27?y+r*1.42:y-r*1.25)
+    const volley=(ball.air??0)>.55&&!contact.path.stationary
+    tag33(c,volley?'WOLEJ':'UDERZENIE',x,y-r-size*1.1,volley?'#ffe07a':'#071a33e6',volley?'#071a33':'#ffffff',size)
+    tag33(c,'PODCINKA',x,y+r+size*1.15,lime33,'#071a33',high?size*1.25:size)
   }
   c.restore()
 }

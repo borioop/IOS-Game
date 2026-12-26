@@ -55,7 +55,8 @@ export function stand53(g,b,level,seed){
 // ---- the ball at the feet of a partner ----
 // A hard pass bounces off a poor foot, more often on wet grass.
 export function fumble53(real,speed,wet,seed,number){
-  const p=clamp((speed-8)/17)*mix(.42,.07,real.touch)*(wet?1.75:1)
+  // v66: a ball struck like a shot reaches a partner too, but it is hard to bring down.
+  const p=(clamp((speed-8)/17)+1.1*clamp((speed-15)/9))*mix(.42,.07,real.touch)*(wet?1.75:1)
   return dice53(seed,number,17)<p
 }
 // ---- what the player carries onto the pitch ----

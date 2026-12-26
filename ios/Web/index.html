@@ -1775,7 +1775,7 @@ button.cash{width:auto;min-height:44px;margin:0 0 0 auto;padding:0;border:0;back
 .pro63{overflow:hidden;padding:clamp(118px,33cqw,190px) 18px 18px;border:2px solid var(--lime);border-radius:18px;background:linear-gradient(180deg,#07142f00 56px,#07142f clamp(120px,34cqw,196px)),var(--art) 50% 0/100% auto no-repeat #07142f}.pro63 small{color:var(--lime);font:16px/1 B;text-transform:uppercase}.pro63 h3{margin:5px 0 10px;font:32px/1 B;text-transform:uppercase}
 .pro63 ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}.pro63 li{display:flex;gap:9px;font-size:16px;line-height:1.35}.pro63 li:before{content:'✓';color:var(--lime);font-weight:900}.pro63 p{margin:10px 0 16px;color:#b9d0ec;font-size:15px}
 .pro63 button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;margin:0;padding:12px 18px;border:0;border-radius:12px;background:var(--lime);color:#07142f;font:22px/1 B;text-transform:uppercase}.pro63 button b{text-transform:none}.have63{display:block;font:22px/1.1 B;color:var(--lime);text-transform:uppercase}
-.shop63 button:disabled{background:#142b52;color:#c4d7f0;opacity:1}.shop63 button:disabled .wait64{background:none;color:#e6f2ff;border:1px solid #4d6f9f}.pro63 button:disabled .wait64{border:0}.wait64:empty{display:none}.soon64{margin:0 0 14px;padding:11px 13px;border-left:3px solid #ff9152;border-radius:8px;background:#13294e;color:#e6f2ff;font-size:14px;line-height:1.45}.pack63 em{font-style:normal;font-weight:700;color:var(--lime)}.part33>.shop63{padding:0;max-width:none}
+.shop63 button:disabled{background:#142b52;color:#c4d7f0;opacity:1}.shop63 button:disabled .wait64{background:none;color:#e6f2ff;border:1px solid #4d6f9f}.pro63 button:disabled .wait64{border:0}.wait64:empty{display:none}.soon64{margin:0 0 14px;padding:11px 13px;border-left:3px solid #ff9152;border-radius:8px;background:#13294e;color:#e6f2ff;font-size:14px;line-height:1.45}.pack63 em{display:inline-block;white-space:nowrap;font-style:normal;font-weight:700;color:var(--lime)}.pack63 em::before{content:'·';margin:0 5px;color:#b9d0ec}.part33>.shop63{padding:0;max-width:none}
 .packs63{display:grid;gap:10px}.pack63{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:0 13px;width:100%;margin:0;padding:0 13px 0 0;overflow:hidden;border:1px solid #2c4a74;border-radius:14px;background:#0d2145;color:#fff;text-align:left}.pack63 i{grid-row:1/3;width:104px;height:78px;background:var(--art) 62% 50%/cover}.pack63 strong{align-self:end;font:23px/1.05 B;white-space:nowrap}.pack63 span{align-self:start;margin-top:3px;color:#b9d0ec;font:500 14px/1.3 system-ui}.pack63 b{grid-column:3;grid-row:1/3;padding:12px;border-radius:10px;background:var(--lime);color:#07142f;font:19px/1 B;white-space:nowrap}.shop63 .note63{margin:12px 0;font-size:14px;line-height:1.45}
 .quiet63{display:block;min-height:44px;width:auto;margin:0;padding:8px 0;border:0;background:none;color:#d5e5f8;text-decoration:underline;font:500 15px system-ui;text-transform:none;box-shadow:none}
 @media(max-width:340px){.pack63{grid-template-columns:76px minmax(0,1fr) auto;gap:0 10px}.pack63 i{width:76px}.pack63 strong{font-size:19px}.pack63 b{padding:11px 9px;font-size:17px}}
@@ -2251,7 +2251,7 @@ const BAR=2.50
 const R = .11, FRAME = R + .06
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi, x))
 const strikes = {
-  shot: [10,24,.66], pass: [4,20,.8], dribble: [3,5,0], header: [8,14,.60],
+  shot: [10,24,.66], pass: [4,20,.66], dribble: [3,5,0], header: [8,14,.60],
   // A clean volley carries more pace, but contact under the centre balloons it.
   volley: [12,26,.74]
 }
@@ -2261,11 +2261,21 @@ function note(b,kind,extra) {
   if (b.hits) b.hits.push({kind,x:b.x,y:b.y,z:b.z,...extra})
 }
 
-// v33: a pass struck clearly under the ball is a chip. It leaves the grass at
+// v33: a ball struck clearly under its middle is a chip. It leaves the grass at
 // 32 to 53 degrees, so it clears a rival who is closing in, and the power sets
 // where it comes down instead of how fast it flies.
-const CHIP33=.28
-const chip33=(kind,lift,corner)=>kind==='pass'&&!corner&&lift>=CHIP33
+// v66: a shot and a pass are one and the same kick. Only the pull and the place of the
+// touch decide about the flight, never the name the game gives to it afterwards. A dead
+// ball in front of a wall has its line lower, so a strike can still clear the wall.
+const CHIP66=.45,FREE66=.7
+const line66=restart=>restart==='free'?FREE66:CHIP66
+const foot66=['shot','volley','pass']
+const chip33=(kind,lift,corner,line=CHIP66)=>foot66.includes(kind)&&!corner&&lift>=line
+// A short arrow plays a calm ball, a long one a hard strike, with no step in between.
+function pace66(power,air){
+  const p=clamp(power),t=clamp((p-.3)/.4),k=t*t*(3-2*t)
+  return (4+20*p)*(1-k)+(air?12+26*p:10+24*p)*k
+}
 function carry33(power,skill=.85,fatigue=0){
   return (6+39*clamp(power))*(.93+.07*clamp(skill))*(1-.1*clamp(fatigue))
 }
@@ -2293,23 +2303,24 @@ function drop33(b,z=.11){
   return {x:b.x+b.vx*t*slow,y:b.y+b.vy*t*slow,t}
 }
 
-function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false}={}) {
-  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[kind] ?? strikes.pass
-  let speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
+function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false,line=CHIP66,air=kind==='volley'}={}) {
+  const struck = foot66.includes(kind)
+  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[struck?air?'volley':'shot':kind] ?? strikes.pass
+  let speed = (struck&&!corner ? pace66(power,air) : base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
   const heading = kind === 'header'
   // High contact settings flatten out: a ball struck far under its centre is
   // not launched at a steep angle but carries a dipping, falling-leaf flight.
   const l = clamp(lift), soft = l<=.35 ? l : .35+(l-.35)*.55
   let pitch = (soft - (heading ? .25 : 0)) * maxPitch
-  const struck = kind==='shot' || kind==='volley'
   b.dip = struck && !corner ? clamp((l-.3)/.5)*clamp((power-.4)/.45) : 0
   b.flutter=struck&&!corner?clamp((l-.23)/.1)*clamp((power-.83)/.17)*clamp(1-Math.abs(spin)/.11):0
   b.turn=0
   b.airTime = 0
-  const chip=chip33(kind,l,corner)
+  const chip=chip33(kind,l,corner,line)
   if(chip){
-    pitch=.56+.37*clamp((l-CHIP33)/.58)
+    pitch=.56+.37*clamp((l-line)/(1-line))
     speed=chipSpeed(carry33(power,skill,fatigue),pitch)
+    b.dip=b.flutter=0
   }
   b.chip=chip
   const planar = speed * Math.cos(pitch)
@@ -2321,7 +2332,7 @@ function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot'
   b.inNet = false
   b.roofImpact=null
   b.roofTop=null
-  b.bend=struck&&!corner?1.27:chip?.5:1
+  b.bend=chip?.5:struck&&!corner?1.27:1
   b.netImpact=null
   b.sideImpact=null
   b.frameHit=null
@@ -2575,7 +2586,7 @@ function stepBall(b,dt,wind=0) {
   return contact
 }
 
-return {POST,BAR,CHIP33,chip33,carry33,drop33,kick,sideContact,rearPoint,roofPoint,overRoof33,roofLanding33,lands33,stepBall}
+return {POST,BAR,CHIP66,line66,chip33,carry33,drop33,kick,sideContact,rearPoint,roofPoint,overRoof33,roofLanding33,lands33,stepBall}
 })();
 modules.real53=(()=>{
 // v53: football realism of a career match. Every number of both teams and of the
@@ -2635,7 +2646,8 @@ function stand53(g,b,level,seed){
 // ---- the ball at the feet of a partner ----
 // A hard pass bounces off a poor foot, more often on wet grass.
 function fumble53(real,speed,wet,seed,number){
-  const p=clamp((speed-8)/17)*mix(.42,.07,real.touch)*(wet?1.75:1)
+  // v66: a ball struck like a shot reaches a partner too, but it is hard to bring down.
+  const p=(clamp((speed-8)/17)+1.1*clamp((speed-15)/9))*mix(.42,.07,real.touch)*(wet?1.75:1)
   return dice53(seed,number,17)<p
 }
 // ---- what the player carries onto the pitch ----
@@ -8002,14 +8014,14 @@ Znajdziesz je na boisku|You will find them on the pitch
 Ukryte medale|Hidden medals
 GABLOTA|TROPHY ROOM
 Wybierz medale|Choose medals
-GÓRĄ|LOFTED
-GÓRĄ ZA LINIĘ|LOFTED, OUT OF PLAY
+PODCINKA|CHIP
+PODCINKA W BRAMKĘ|CHIP INTO THE GOAL
 Dobij piłkę|Finish the rebound
 Uderz z woleja|Volley it
 Dotknij piłki|Touch the ball
 Stukaj, aż trafisz w piłkę|Tap until you hit the ball
 MOC|POWER
-PO ZIEMI|ALONG THE GROUND
+UDERZENIE|STRIKE
 WOLEJ|VOLLEY
 Podstawowy skład|Starting eleven
 Od 1. minuty|From the 1st minute
@@ -9838,7 +9850,7 @@ Podkręcasz piłkę na|You bend the ball at
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
-Im wyższa, tym celniejsze podania|The higher, the more accurate your passes
+Im wyższa, tym celniejsze strzały i podania|The higher, the more accurate your shots and passes
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
@@ -10641,7 +10653,7 @@ const rules44=[
  [/(\d+) mies\./g,(_,n)=>n+(n==='1'?' month':' months')],
  [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
  [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
- [/^(\d+) pensji$/,'$1 match wages'],
+ [/^(\d+) pensji$/,(_,n)=>n+' match wages'],
  [/^Poziom (\d)$/,'Level $1'],
  [/^(\d+) \/ (\d+) do poziomu (\d)$/,'$1 / $2 to level $3'],
  [/^Zaufanie \+(\d+) do \+(\d+)$/,'Trust +$1 to +$2'],
@@ -16948,7 +16960,7 @@ function feats49(c,r,game,stake,before,star,where){
   if(to&&to[0]===1&&!to[1])add('opener')
   if(to&&won&&to[0]===b+1)add('winner')
   if(to&&to[1]-to[0]>=2&&a>=b)once('back',true)
-  if(g.gesture?.lift>.42&&g.kind==='shot')add('lob')
+  if(['shot','volley'].includes(g.kind)&&g.gesture?.chip)add('lob')
   if(g.sharp)add('sharp')
   if(g.solo==='dribble')add('solo')
   if(g.solo==='tackle')add('steal')
@@ -18733,7 +18745,7 @@ function sense50(c){
    ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
    ['Siła',a[1],'Najmocniejszy strzał i podanie to '+Math.round(100*force65(.38+a[1]*.006))+'% skali'],
    ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*spin53(.38+a[2]*.006))+'%. Im wyższa, tym łatwiej trafić czysto w piłkę'],
-   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze podania'],
+   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze strzały i podania'],
    ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[
@@ -19204,10 +19216,12 @@ const {cashLabel} = modules.shop;
 const cents=n=>Math.round(n*100)/100
 const home='pl.borioop.Szatnia.'
 const proId63=home+'pro'
+// The numbers in the identifiers are only the names the App Store knows since v63.
+// They cannot be changed there and nobody sees them. v66: 30, 120 and 360 wages.
 const packs63=[
- {id:home+'pensje10',wages:10,name:'10 pensji',pic:'portfel',plan:'4,99 zł'},
- {id:home+'pensje40',wages:40,name:'40 pensji',pic:'torba-pieniedzy',plan:'14,99 zł'},
- {id:home+'pensje120',wages:120,name:'120 pensji',pic:'skarbiec',plan:'29,99 zł',best:true}
+ {id:home+'pensje10',wages:30,name:'30 pensji',pic:'portfel',plan:'4,99 zł'},
+ {id:home+'pensje40',wages:120,name:'120 pensji',pic:'torba-pieniedzy',plan:'14,99 zł'},
+ {id:home+'pensje120',wages:360,name:'360 pensji',pic:'skarbiec',plan:'29,99 zł',best:true}
 ]
 const worth63=(c,pack)=>cents(Math.max(1,c.salary)*pack.wages)
 // The number of the transaction is kept in the same career as the money.
@@ -19282,7 +19296,7 @@ function shopPage63(c,s,{art,esc,polish,back}){
  const pro='<article class="pro63 '+art('dwie-wyplaty')+(s.pro?' on':'')+'"><small>'+(s.pro?'Kupione na zawsze':'Jeden zakup, na zawsze')+'</small><h3>One Touch Pro</h3><ul>'+
   row('Podwójna wypłata po każdym meczu')+row('Drugi trening przed każdym meczem')+'</ul><p>Wszystko bez reklam.</p>'+
   (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'9,99 zł')+'</button>')+'</article>'
- const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?' · <em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
+ const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?'<em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
  return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
   (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+
   (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'<p class="note63">Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.</p>')+

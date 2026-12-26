@@ -19,10 +19,12 @@ test('Pull away from target, cap power, respect pitch perspective',()=>{
 test('Impact changes elevation and spin without changing launch speed',()=>{
   const speed=b=>Math.hypot(b.vx,b.vy,b.vz)
   const center=strike(0,0)
-  for(const [x,y] of [[-60,0],[60,0],[0,-70],[0,70]]){
+  for(const [x,y] of [[-60,0],[60,0],[0,-70],[0,30]]){
     assert.ok(Math.abs(speed(center)-speed(strike(x,y)))<1e-8)
   }
-  assert.ok(strike(0,-50).vz<center.vz && center.vz<strike(0,50).vz)
+  assert.ok(strike(0,-50).vz<center.vz && center.vz<strike(0,30).vz)
+  // Further under the ball it is a chip: softer and steeper than any strike.
+  assert.ok(strike(0,70).vz>strike(0,30).vz && speed(strike(0,70))<speed(center))
   assert.ok(strike(-60,0).spin>0 && strike(60,0).spin<0)
   assert.ok(speed(strike(0,0,.4))<speed(center))
 })

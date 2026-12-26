@@ -3273,14 +3273,14 @@ Znajdziesz je na boisku|You will find them on the pitch
 Ukryte medale|Hidden medals
 GABLOTA|TROPHY ROOM
 Wybierz medale|Choose medals
-GÓRĄ|LOFTED
-GÓRĄ ZA LINIĘ|LOFTED, OUT OF PLAY
+PODCINKA|CHIP
+PODCINKA W BRAMKĘ|CHIP INTO THE GOAL
 Dobij piłkę|Finish the rebound
 Uderz z woleja|Volley it
 Dotknij piłki|Touch the ball
 Stukaj, aż trafisz w piłkę|Tap until you hit the ball
 MOC|POWER
-PO ZIEMI|ALONG THE GROUND
+UDERZENIE|STRIKE
 WOLEJ|VOLLEY
 Podstawowy skład|Starting eleven
 Od 1. minuty|From the 1st minute
@@ -5109,7 +5109,7 @@ Podkręcasz piłkę na|You bend the ball at
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
-Im wyższa, tym celniejsze podania|The higher, the more accurate your passes
+Im wyższa, tym celniejsze strzały i podania|The higher, the more accurate your shots and passes
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing

@@ -29,7 +29,7 @@ export const rules44=[
  [/(\d+) mies\./g,(_,n)=>n+(n==='1'?' month':' months')],
  [/(\d+) wyst\./g,(_,n)=>n+(n==='1'?' app':' apps')],
  [/Średnia ocen ([\d,]+) robi wrażenie na naszych skautach/,'An average rating of $1 has impressed our scouts'],
- [/^(\d+) pensji$/,'$1 match wages'],
+ [/^(\d+) pensji$/,(_,n)=>n+' match wages'],
  [/^Poziom (\d)$/,'Level $1'],
  [/^(\d+) \/ (\d+) do poziomu (\d)$/,'$1 / $2 to level $3'],
  [/^Zaufanie \+(\d+) do \+(\d+)$/,'Trust +$1 to +$2'],

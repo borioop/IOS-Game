@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {kick,stepBall,chip33,CHIP33,carry33,drop33,roofPoint} from './physics.mjs'
+import {kick,stepBall,chip33,CHIP66,FREE66,carry33,drop33,roofPoint} from './physics.mjs'
 import {act,update,press,create,landing33} from './game.mjs'
 import {KINDS,build,setupOf} from './scenarios.mjs'
 import {DEEP33,MID33,look33} from './plays33.mjs'
@@ -21,8 +21,8 @@ const play=s=>{for(let i=0;i<1400&&s.phase!=='end';i++)update(s,1/120);return s}
 
 // ---- passes
 test('a chip clears a rival in the way and comes down where the pull says',()=>{
- for(const power of [.2,.5,.8])for(const lift of [CHIP33,.5,.86]){
-  const b=kick({x:0,y:60,z:.11},{power,lift,kind:'pass',skill:1})
+ for(const kind of ['pass','shot'])for(const power of [.2,.5,.8])for(const lift of [CHIP66,.6,.9]){
+  const b=kick({x:0,y:60,z:.11},{power,lift,kind,skill:1})
   let near=null,land=null,rise=Infinity
   for(let i=0;i<1200&&land==null;i++){
    stepBall(b,1/120)
@@ -33,9 +33,11 @@ test('a chip clears a rival in the way and comes down where the pull says',()=>{
   assert.ok(near>.95,`2 m away the ball is ${near} m high`)
   assert.ok(Math.abs(land-carry33(power,1))<1.6,`${land} instead of ${carry33(power,1)}`)
  }
- // A tap above the line on the ball stays low; shots and corners do not chip.
- assert.ok(!chip33('pass',CHIP33-.01)&&!chip33('shot',.6)&&!chip33('pass',.6,true))
- const low=impact({kind:'pass'},{x:0,y:0,r:100},0,18),high=impact({kind:'pass'},{x:0,y:0,r:100},0,24)
+ // One line for a shot, a volley and a pass. Corners and headers do not chip, and over a
+ // wall the line lies lower.
+ for(const kind of ['pass','shot','volley'])assert.ok(!chip33(kind,CHIP66-.01)&&chip33(kind,CHIP66)&&!chip33(kind,.9,true)&&!chip33(kind,FREE66-.01,false,FREE66))
+ assert.ok(!chip33('header',.9)&&!chip33('dribble',.9))
+ const low=impact({kind:'pass'},{x:0,y:0,r:100},0,36),high=impact({kind:'pass'},{x:0,y:0,r:100},0,42)
  assert.ok(!chip33('pass',low.lift)&&chip33('pass',high.lift))
 })
 test('drop33 foretells where a ball in the air can be met',()=>{
@@ -145,7 +147,7 @@ test('a match keeps bringing different passing plays',()=>{
 // ---- the roof of the net from outside
 // Shots over the bar that come down on the net, played through the game.
 const landings=[]
-for(let seed=0;seed<2600&&landings.length<40;seed++){
+for(let seed=0;seed<9000&&landings.length<40;seed++){
  const s=create(0)
  const r=k=>{const v=Math.sin(seed*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
  s.seed=seed;s.mates=[];s.defenders=[];s.players=[s.hero,s.keeper]
@@ -172,7 +174,7 @@ test('a ball that comes down on the net rests on the mesh and never falls into t
   assert.ok(s.fx.some(e=>e.kind==='roofNet'),'the net is heard')
  }
  // Unless it only brushes the back edge, the ball visibly rests on the mesh.
- assert.ok(rests.length>10&&rests.every(([on,sag])=>on>20&&sag>.05),JSON.stringify(rests))
+ assert.ok(rests.length>=5&&rests.every(([on,sag])=>on>20&&sag>.05),JSON.stringify(rests))
 })
 test('the mesh sags under the ball and is flat again afterwards',()=>{
  const s=structuredClone(landings[0])

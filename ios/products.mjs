@@ -12,9 +12,9 @@ const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.
 const cash=['Pieniądze do gry na buty, sztab i styl życia','Game money for boots, staff and lifestyle']
 export const products=[
   {id:bundle+'.pro',type:'NON_CONSUMABLE',price:'9.99',pl:['One Touch Pro','Podwójna wypłata, drugi trening, bez reklam'],en:['One Touch Pro','Double pay, a second training, no adverts']},
-  {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',pl:['10 pensji',cash[0]],en:['10 match wages',cash[1]]},
-  {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',pl:['40 pensji',cash[0]],en:['40 match wages',cash[1]]},
-  {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',pl:['120 pensji',cash[0]],en:['120 match wages',cash[1]]}
+  {id:bundle+'.pensje10',type:'CONSUMABLE',price:'4.99',pl:['30 pensji',cash[0]],en:['30 match wages',cash[1]]},
+  {id:bundle+'.pensje40',type:'CONSUMABLE',price:'14.99',pl:['120 pensji',cash[0]],en:['120 match wages',cash[1]]},
+  {id:bundle+'.pensje120',type:'CONSUMABLE',price:'29.99',pl:['360 pensji',cash[0]],en:['360 match wages',cash[1]]}
 ]
 const note='Tap the amount of money at the top of the screen to open the account page with all purchases. No sign-in is needed. Money is used only inside the career and cannot be exchanged for anything real.'
 export async function fill(ask,app,send=fetch,say=()=>{}){

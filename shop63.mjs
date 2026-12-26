@@ -7,10 +7,12 @@ import {cashLabel} from './shop.mjs'
 const cents=n=>Math.round(n*100)/100
 const home='pl.borioop.Szatnia.'
 export const proId63=home+'pro'
+// The numbers in the identifiers are only the names the App Store knows since v63.
+// They cannot be changed there and nobody sees them. v66: 30, 120 and 360 wages.
 export const packs63=[
- {id:home+'pensje10',wages:10,name:'10 pensji',pic:'portfel',plan:'4,99 zł'},
- {id:home+'pensje40',wages:40,name:'40 pensji',pic:'torba-pieniedzy',plan:'14,99 zł'},
- {id:home+'pensje120',wages:120,name:'120 pensji',pic:'skarbiec',plan:'29,99 zł',best:true}
+ {id:home+'pensje10',wages:30,name:'30 pensji',pic:'portfel',plan:'4,99 zł'},
+ {id:home+'pensje40',wages:120,name:'120 pensji',pic:'torba-pieniedzy',plan:'14,99 zł'},
+ {id:home+'pensje120',wages:360,name:'360 pensji',pic:'skarbiec',plan:'29,99 zł',best:true}
 ]
 export const worth63=(c,pack)=>cents(Math.max(1,c.salary)*pack.wages)
 // The number of the transaction is kept in the same career as the money.
@@ -85,7 +87,7 @@ export function shopPage63(c,s,{art,esc,polish,back}){
  const pro='<article class="pro63 '+art('dwie-wyplaty')+(s.pro?' on':'')+'"><small>'+(s.pro?'Kupione na zawsze':'Jeden zakup, na zawsze')+'</small><h3>One Touch Pro</h3><ul>'+
   row('Podwójna wypłata po każdym meczu')+row('Drugi trening przed każdym meczem')+'</ul><p>Wszystko bez reklam.</p>'+
   (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'9,99 zł')+'</button>')+'</article>'
- const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?' · <em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
+ const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?'<em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
  return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
   (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+
   (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'<p class="note63">Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.</p>')+

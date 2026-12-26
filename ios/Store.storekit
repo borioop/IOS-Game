@@ -32,44 +32,24 @@
       "internalID": "63000002",
       "localizations": [
         {
-          "description": "Pieniądze do gry: 10 pensji",
-          "displayName": "10 pensji",
+          "description": "Pieniądze do gry: 30 pensji",
+          "displayName": "30 pensji",
           "locale": "pl"
         },
         {
-          "description": "Game money: 10 wages",
-          "displayName": "10 wages",
+          "description": "Game money: 30 wages",
+          "displayName": "30 wages",
           "locale": "en_GB"
         }
       ],
       "productID": "pl.borioop.Szatnia.pensje10",
-      "referenceName": "10 pensji",
+      "referenceName": "30 pensji",
       "type": "Consumable"
     },
     {
       "displayPrice": "14.99",
       "familyShareable": false,
       "internalID": "63000003",
-      "localizations": [
-        {
-          "description": "Pieniądze do gry: 40 pensji",
-          "displayName": "40 pensji",
-          "locale": "pl"
-        },
-        {
-          "description": "Game money: 40 wages",
-          "displayName": "40 wages",
-          "locale": "en_GB"
-        }
-      ],
-      "productID": "pl.borioop.Szatnia.pensje40",
-      "referenceName": "40 pensji",
-      "type": "Consumable"
-    },
-    {
-      "displayPrice": "29.99",
-      "familyShareable": false,
-      "internalID": "63000004",
       "localizations": [
         {
           "description": "Pieniądze do gry: 120 pensji",
@@ -82,8 +62,28 @@
           "locale": "en_GB"
         }
       ],
-      "productID": "pl.borioop.Szatnia.pensje120",
+      "productID": "pl.borioop.Szatnia.pensje40",
       "referenceName": "120 pensji",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "63000004",
+      "localizations": [
+        {
+          "description": "Pieniądze do gry: 360 pensji",
+          "displayName": "360 pensji",
+          "locale": "pl"
+        },
+        {
+          "description": "Game money: 360 wages",
+          "displayName": "360 wages",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "pl.borioop.Szatnia.pensje120",
+      "referenceName": "360 pensji",
       "type": "Consumable"
     }
   ],

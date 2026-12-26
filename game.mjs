@@ -1,4 +1,4 @@
-import {sideContact,roofLanding33,lands33,chip33,drop33,carry33} from './physics.mjs'
+import {sideContact,roofLanding33,lands33,chip33,drop33,carry33,line66} from './physics.mjs'
 import {advanceChain,reach33,linked33} from './chain.mjs'
 import {setupDuel,updateDuel} from './duel.mjs'
 import {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} from './keeper.mjs'
@@ -121,7 +121,7 @@ function launch(s,p,input,skill){
   s.elapsed=0
   s.kind=input.kind
   s.phase='flight'
-  const corner=s.restart==='corner'
+  const corner=s.restart==='corner',line=line66(s.restart)
   s.tight50=!s.restart&&!s.penalty&&tight50(s.ball)
   s.fromCorner=corner
   if(s.restart==='penalty')penaltyGuess(s,input.angle)
@@ -130,18 +130,20 @@ function launch(s,p,input,skill){
   s.restart=null
   s.cooldown=0
   if(p===s.hero)delete s.frame49
-  s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner)
+  s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner,line)
+  // The same ball at the feet of a rival ends the same way, whatever it was called.
+  s.foot66=p===s.hero&&['shot','volley','pass'].includes(input.kind)
   s.pass33=null
   s.path33=null
   s.kick33=input.kind==='pass'&&p===s.hero?{x:s.ball.x,y:s.ball.y,line:s.kickLine31,
     closest:Math.min(99,...s.defenders.map(q=>dist(q,s.ball))),rivals:s.defenders.map(q=>({x:q.x,y:q.y}))}:null
-  kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
+  kick(s.ball,{...input,corner,line,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
   s.strike=input.kind!=='shot'?'standard':Math.abs(input.spin||0)>.38?'curl':
-    input.power>.73&&input.lift<.18?'drive':input.lift>.42?'loft':'standard'
+    input.power>.73&&input.lift<.18?'drive':s.loft33?'loft':'standard'
   s.strikeSpin=input.spin||0
   fx(s,'kick',s.ball,{contactKind:input.kind,pass:input.kind==='pass',power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
@@ -171,7 +173,7 @@ function penaltyGuess(s,angle=0){
 // gets there: he stands near the spot or runs past it.
 export function landing33(s,angle,power){
   own62(s,power)
-  const b=s.ball,metres=carry33(power,profile(s,'pass').skill,s.fatigue)
+  const b=s.ball,metres=carry33(power,profile(s,'foot').skill,s.fatigue)
   const x=b.x+Math.sin(angle)*metres,y=b.y-Math.cos(angle)*metres
   let partner=null,best=4.6
   for(const p of s.mates){
@@ -187,6 +189,22 @@ export function landing33(s,angle,power){
   const rival=Math.min(99,...s.defenders.map(p=>Math.hypot(p.x-x,p.y-y)))
   return {x,y,metres,partner,contested:!!partner&&.34+Math.max(0,rival-.8)/5.8<best/7.6+.12}
 }
+// v66: does a chip with this pull drop into the goal? The flight is measured on the line,
+// halfway between the flattest and the steepest chip.
+export function drops66(s,angle,metres){
+  const {x,y}=s.ball,forward=Math.cos(angle)
+  if(!facing65(s,angle))return null
+  const way=y/forward,z=.11+way*Math.tan(.75)*(1-way/metres)
+  return way<metres&&z<2.3?{x:x+y*Math.tan(angle),y:0}:null
+}
+// A chip is named after the place where it comes down: at a partner it is a pass, also
+// in front of the goal; over him and at the goal it is a shot.
+function name66(s,kind,angle,power){
+  if(s.shotOnly||s.passOnly||s.restart==='corner')return kind
+  const l=landing33(s,angle,power)
+  if(l.partner&&l.y>.8)return 'pass'
+  return facing65(s,angle)?'shot':kind
+}
 
 export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   if(![angle,power,lift,spin,timing].every(Number.isFinite)) return false
@@ -199,19 +217,20 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   else if(kind==='header') return false
   if(s.shotOnly&&kind==='pass')kind='shot'
   if(s.passOnly)kind='pass'
+  if(['shot','volley','pass'].includes(kind)&&chip33(kind,clamp(lift),s.restart==='corner',line66(s.restart)))kind=name66(s,kind,angle,clamp(power))
   const airborne=s.ball.z>.4 || contact?.air>.55
   if(kind==='shot'&&airborne)kind='volley'
   if(kind==='volley'&&!airborne)kind='shot'
   s.pressure=clamp(1-Math.min(...s.defenders.map(p=>dist(p,s.hero)))/4)
   s.timing=contact?1:clamp(timing)
   s.angle=angle
-  if(kind==='pass')own62(s,power)
+  if(kind!=='header'&&kind!=='dribble')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
-  launch(s,s.hero,{kind,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
+  launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
   if(contact){
-    s.events.at(-1).contact={...contact,power,angle,lift,spin}
+    s.events.at(-1).contact={...contact,power,angle,lift,spin,...(s.loft33?{chip:true}:{})}
     s.quality=''
     s.received=null
   }
@@ -318,6 +337,28 @@ function reached53(s){
   return true
 }
 
+// v66: a chip hangs in the air, so a keeper near his line has the time to go back under
+// it. Only one who stands well off his line, or a ball dropped into the corner, beats him.
+function under66(s,dt){
+  const {ball:b,keeper:g}=s
+  if(b.vy>-.5||b.y<.2)return false
+  const line=b.y/-b.vy,z=b.z+b.vz*line-4.905*line*line,x=b.x+b.vx*line
+  if(z<-.6||z>3||Math.abs(x)>4.4)return false
+  const hands=hands41(g.skill),back=s.real53?gloves53(s.real53.keeper).back:3.1+2.2*(g.skill??.76)
+  if(s.elapsed<hands.react+.2){brake(g,dt);return true}
+  // Under the ball at the height of his gloves, but never behind his own line.
+  const spot=fall53(b,1.75),y=clamp(spot.y,.45,Math.max(.45,g.y)),eta=Math.max(0,(b.y-y)/-b.vy)
+  const at=b.x+b.vx*eta,height=b.z+b.vz*eta-4.905*eta*eta,offset=clamp(at,-3.7,3.7)-g.x
+  if(eta<hands.dive&&Math.abs(b.y-g.y)<4&&Math.abs(offset)>.64&&Math.abs(g.y-y)<.6){
+    Object.assign(g,{side:Math.sign(offset),age:0,height:clamp(height-.22,.39,1.66),vx:0,vy:0})
+    return true
+  }
+  // Facing the ball he shuffles back slower than he runs forward or along the line.
+  const dx=offset,dy=y-g.y,d=Math.hypot(dx,dy),share=d?Math.max(0,-dy)/d:0
+  run(g,g.x+offset,y,hands.speed*(1-share)+Math.min(hands.speed,back)*share,hands.pull*.7,dt)
+  return true
+}
+
 // After the whistle players slow down instead of freezing mid-stride.
 function settle(s,dt){
   for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,3.2)
@@ -391,6 +432,7 @@ function move(s,dt){
   // follows is defended as usual.
   if(s.penalty && s.penaltyDone && s.time-s.penaltyGuess.at<1.1)return stats
   if(s.claim53)return come53(s,dt),stats
+  if(s.loft33&&s.last===h&&k!=='rebound'&&under66(s,dt))return stats
   const danger=b.vy<-.5 && b.y>g.y
   const eta=danger?(b.y-g.y)/-b.vy:Infinity
   const hands=hands41(g.skill),gloves=s.real53&&gloves53(s.real53.keeper)
@@ -622,7 +664,7 @@ function step(s,dt){
     if(p===s.blocker && s.time-s.blockTime<.28)continue
     if(s.loft33&&s.elapsed<.45&&!reach33(s,p))continue
     if(dist(p,b)<(cut53?speed>18?cut53.block:cut53.cut:speed>18?.44:.68) && b.z<1.84+p.jump){
-      if(speed>12 && (s.kind!=='pass'||speed>19)){
+      if(speed>(s.foot66&&s.last===h&&s.kind!=='rebound'?17:12)){
         fx(s,'block',b,{power:Math.min(1,speed/26)})
         b.vx=.28*b.vx+(b.x<p.x?-1.4:1.4)
         b.vy=Math.abs(b.vy)*.42+1.5

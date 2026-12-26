@@ -103,7 +103,7 @@ test('v49: 1164 medals, every new one can be won and every one has a drawer',()=
  // The counters come from what a match records.
  const act=(o)=>({kind:'shot',ok:true,goal:true,minute:20,distance:12,...o})
  play(c,{score:[4,3],goals:4,assists:1,passes:9,completedPasses:8,rating:9.6,manOfMatch:true,actions:[
-  act({to:[1,3],minute:3,sharp:true,gesture:{lift:.5}}),act({to:[2,3],restart:'free',solo:'dribble',post:true}),act({to:[3,3],restart:'penalty'}),act({to:[4,3],kind:'header',minute:80}),
+  act({to:[1,3],minute:3,sharp:true,gesture:{lift:.5,chip:true}}),act({to:[2,3],restart:'free',solo:'dribble',post:true}),act({to:[3,3],restart:'penalty'}),act({to:[4,3],kind:'header',minute:80}),
   {kind:'pass',ok:true,distance:28,minute:50,key:true,wide:true,assist:true,restart:'corner'},{kind:'dribble',ok:true,minute:51},{kind:'dribble',ok:true,minute:52}]})
  const s=c.feats49;assert.deepEqual([s.winner,s.back,s.lob,s.sharp,s.solo,s.postGoal,s.half,s.debut3,s.long,s.key,s.cross,s.cornerAssist,s.dribble,s.dribbleGame,s.trio,s.pensBest,s.passGame,s.early],[1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,8,1])
  for(const t of ['Gole zwycięskie','Hat-trick w debiucie','Od słupka do siatki','Wolny, karny i główka w jednym sezonie'])assert.ok(badges(c).some(b=>b.title.startsWith(t)&&b.won),t)

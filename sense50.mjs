@@ -34,7 +34,7 @@ export function sense50(c){
    ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
    ['Siła',a[1],'Najmocniejszy strzał i podanie to '+Math.round(100*force65(.38+a[1]*.006))+'% skali'],
    ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*spin53(.38+a[2]*.006))+'%. Im wyższa, tym łatwiej trafić czysto w piłkę'],
-   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze podania'],
+   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze strzały i podania'],
    ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[

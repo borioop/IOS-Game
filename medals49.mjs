@@ -17,7 +17,7 @@ export function feats49(c,r,game,stake,before,star,where){
   if(to&&to[0]===1&&!to[1])add('opener')
   if(to&&won&&to[0]===b+1)add('winner')
   if(to&&to[1]-to[0]>=2&&a>=b)once('back',true)
-  if(g.gesture?.lift>.42&&g.kind==='shot')add('lob')
+  if(['shot','volley'].includes(g.kind)&&g.gesture?.chip)add('lob')
   if(g.sharp)add('sharp')
   if(g.solo==='dribble')add('solo')
   if(g.solo==='tackle')add('steal')

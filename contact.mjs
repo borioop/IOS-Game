@@ -87,7 +87,7 @@ export function approach(s,kind,power=.65){
 export function position(path,t,w,h){
   const f=Math.max(0,Math.min(1,t/path.duration))
   const r=Math.min(w*.198,h*.14,148)*(.86+.18*path.skill-.1*path.pressure)*(path.sweet||1)
-  if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0,air:.11}
+  if(path.stationary)return {x:w/2,y:h*.59,r,turn:0,roll:0,ground:h*.59+r,spin:0,air:.11,still:true}
   const frames=path.frames, last=frames.length-1
   const i=Math.min(last-1,Math.floor(f*last))
   const value=k=>frames[i][k]+(frames[i+1][k]-frames[i][k])*(f*last-i)
@@ -100,10 +100,17 @@ export function position(path,t,w,h){
   return {x,y:Math.max(r+10,Math.min(h-r-10,y)),r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
 }
 
+// v66: under the ball there is grass, so a finger just below it still digs under it. The
+// ball that lies still leaves the whole sign below it to the finger.
+const under66=(u,v,still)=>v>0&&Math.abs(u)<=.75&&v<=(still?1.36:1.15)
 // All impact coordinates use the last visible ball, not the next simulation frame.
 export function impact(aim,ball,x,y){
-  const u=(x-ball.x)/ball.r, v=(y-ball.y)/ball.r
-  if(u*u+v*v>1)return null
+  const u=(x-ball.x)/ball.r
+  let v=(y-ball.y)/ball.r
+  if(u*u+v*v>1){
+    if(!aim.under||!under66(u,v,ball.still))return null
+    v=Math.min(v,.95*Math.sqrt(1-u*u))
+  }
   const header=aim.kind==='header'
   const lift=Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
   const incomingSpin=ball.spin??0

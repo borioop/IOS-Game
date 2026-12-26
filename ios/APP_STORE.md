@@ -126,9 +126,9 @@ Zostało:
 | Produkt | Rodzaj | Cena | Co daje |
 |---|---|---|---|
 | One Touch Pro | na zawsze | 9,99 zł | Podwójna wypłata po każdym meczu, drugi trening przed każdym meczem. Bez reklam |
-| 10 pensji | zużywalny | 4,99 zł | Pieniądze do gry warte 10 pensji za mecz |
-| 40 pensji | zużywalny | 14,99 zł | 40 pensji |
-| 120 pensji | zużywalny | 29,99 zł | 120 pensji |
+| 30 pensji | zużywalny | 4,99 zł | Pieniądze do gry warte 30 pensji za mecz |
+| 120 pensji | zużywalny | 14,99 zł | 120 pensji |
+| 360 pensji | zużywalny | 29,99 zł | 360 pensji |
 
 - Szkice z cenami, opisami i zdjęciem dla recenzenta tworzy `node ios/products.mjs <folder>`. Stan u Apple: gotowe do wysłania.
 - Nikt nie zapłaci, dopóki właściciel nie podpisze umowy na płatne aplikacje i nie poda danych do przelewów i podatków. Do tego czasu sklep w grze jest niewidoczny, bo telefon nie dostaje listy produktów.
