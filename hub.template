@@ -837,6 +837,11 @@ main[data-page=preview]>section>[data-id=home]{margin-top:10px;text-align:center
 .copy57 small,.copy57 strong,.copy57 span,.copy57 b,.copy57 em{display:block}.copy57 small{font:16px/1.1 B;text-transform:uppercase;color:var(--lime)}
 .copy57 strong{margin:5px 0 3px;font:27px/1 B;text-transform:uppercase;overflow-wrap:anywhere}.copy57 span,.copy57 em{font:500 14px/1.35 system-ui;color:#b9d2ee}.copy57 b{margin:5px 0;font:650 15px/1.3 system-ui}
 .invite57{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;margin:8px 16px 0;padding:8px 8px 8px 14px;border-radius:10px;background:#0b1d3cd9;font:600 15px/1.25 system-ui}
+.fans70{display:grid;gap:12px;margin:0 0 14px}.fans70 article{display:grid;grid-template-columns:minmax(96px,31%) minmax(0,1fr);overflow:hidden;border:1px solid #37598a;border-radius:14px;background:#0b1c3b}.fans70 i{background:var(--art) 50% 0/cover no-repeat}.fans70 article>div{display:flex;flex-direction:column;padding:13px 14px 14px}
+.fans70 small{font:16px/1.1 B;color:var(--lime);text-transform:uppercase}.fans70 h4{margin:4px 0 5px;font:24px/1.03 B;text-transform:uppercase;color:#fff}.fans70 p{margin:0 0 11px;font-size:14px;line-height:1.4;color:#d3e4f8}.fans70 button{height:auto;min-height:48px;margin:auto 0 0;padding:8px 12px;font-size:20px}.fans70 .primary:after{display:none}.done70 i{filter:saturate(.35) brightness(.75)}.done70 small{color:#60e0a4}
+@media(min-width:700px){.fans70{grid-template-columns:1fr 1fr}}
+/* The smallest phones keep the way to the match on the first screen. */
+@media(max-height:640px){.fans57{display:none}}.center57 button:only-child{grid-column:1/-1}
 .invite57 small{display:block;font:15px/1.2 B;text-transform:uppercase;color:var(--lime)}.invite57 button{min-width:52px;min-height:44px;padding:4px 10px}
 .home .day58{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:92%;min-height:44px;margin:0 4% 9px;padding:4px 12px;border:1px solid #35598c;border-left:4px solid var(--lime);border-radius:8px;background:#0b1d3ce6;color:#fff;text-align:left}
 .day58 span{min-width:0}.day58 small,.day58 strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day58 small{font:600 12px/1.2 system-ui;color:#b9d2ee}.day58 strong{font:18px/1.1 B;text-transform:uppercase}

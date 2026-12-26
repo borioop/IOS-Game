@@ -48,6 +48,7 @@ import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
 import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
+import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
 import {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} from './last63.mjs'
 import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
@@ -252,6 +253,20 @@ function card68(){
   if(!phone||demo)return
   const card=widget68(c,say44)
   phone('widget.show',{card:card?JSON.stringify(card):''})
+}
+// v70: what this phone remembers about the rating and the tasks of the community.
+const keep70=(name,v)=>{try{store().setItem(name,JSON.stringify(v))}catch{unavailable=true}}
+const fans70=()=>phone&&!demo&&c?.world&&strip70(c,names70,read('ot.fans70'))
+// The window of the phone comes when the locker room has been quiet for a moment.
+// Anything else on the screen, a tap or a match: not now.
+let mood70=0
+function rate70now(){
+  const mine=++mood70
+  if(!phone||demo||!c?.world||!ask70(c,read('ot.rate70'),read('ot.visits62')))return
+  setTimeout(async()=>{
+    if(mine!==mood70||!root.classList.contains('home')||root.hidden||document.hidden||document.querySelector('dialog[open]'))return
+    if(await phone('rate.ask')===true)keep70('ot.rate70',{t:Date.now()})
+  },1600)
 }
 async function allow57(){
   if(nudge57==='off')return phone('nudge.settings')
@@ -853,7 +868,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -1397,8 +1412,9 @@ function content(){
     if(p)return panorama('ostatnie-trybuny','Dziękujemy, '+esc(p.name.split(' ')[0]),'Koniec kariery','major')+'<div class="paper over63"><strong>'+p.goals+'</strong><span>'+form55(p.goals,'gol','gole','goli')+'</span><strong>'+p.assists+'</strong><span>'+form55(p.assists,'asysta','asysty','asyst')+'</span><strong>'+p.played+'</strong><span>'+form55(p.played,'mecz','mecze','meczów')+'</span></div>'+epilogue63(p,{esc,row})+btn('new63','Nowa kariera','primary')+btn('settings','Galeria karier')
   }
   if(page==='account63'&&sell63())return shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl',back:true})
+  if(page==='fans70')return page70(names70,read('ot.fans70'),Date.now(),{btn,panorama})
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361})+panel70(names70,read('ot.fans70'),Date.now(),{btn}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -1863,6 +1879,14 @@ root.onclick=e=>{
   else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
+  else if(id==='rate70'){phone?.('link.open',{url:review70});return}
+  else if(id==='fans70'){keep70('ot.fans70',seen70(read('ot.fans70')));page='fans70'}
+  else if(id==='fans70no')keep70('ot.fans70',refuse70(read('ot.fans70')))
+  else if(id.startsWith('fan70')){
+    const t=tasks70(names70,read('ot.fans70')).find(t=>'fan70'+t.id===id),y=stay65()
+    phone?.('link.open',{url:t.url}).then(ok=>{if(ok!==true)return;keep70('ot.fans70',done70(read('ot.fans70'),t.id));if(page==='fans70'){draw();y()}})
+    return
+  }
   else if(id?.startsWith('byeclub63')){if(!clubBye63(c,id.slice(9)))return;const y=stay65();save();draw();y();return}
   else if(id==='take46'&&c.report){c.report.took46=true;const y=stay65();save();draw();y();return}
   else if(id==='double46'&&pay62()){const seed=c.report.seed;watch46(()=>double46(c,seed));return}
@@ -1873,7 +1897,11 @@ root.onclick=e=>{
     c.rest67=-1;save()
     adverts.rest().then(v=>{if(v!=='closed')c.rest67=before;on.disabled=false;on.click()});return
   }
-  else if(id==='continue'){short46=false;rest67='';count67(c);resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
+  else if(id==='continue'){short46=false;rest67=''
+    // A good evening without an advert at its end is the moment to ask for a rating.
+    const good=proud70(c.report);count67(c)
+    if(good&&c.rest67!==0)setTimeout(rate70now)
+    resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
   else if(c.stage!=='hub'||c.event||c.seed!=null){
     const note=document.createElement('aside')
     note.textContent=c.stage==='trial'?'Najpierw ukończ testy i sparing':c.seed!=null?'Dokończ mecz':'Najpierw podejmij decyzję'

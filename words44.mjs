@@ -3283,7 +3283,7 @@ Stukaj, aż trafisz w piłkę|Tap until you hit the ball
 MOC|POWER
 WOLEJ|VOLLEY
 Podstawowy skład|Starting eleven
-Od 1. minuty|From the 1st minute
+Od 1. minuty|From minute 1
 Walka o miejsce w składzie|Fight for a place
 Od 1. minuty, trener obserwuje|From the 1st minute, the coach is watching
 Zmiennik|Substitute
@@ -5946,4 +5946,23 @@ Nowe w sezonie|New in season
 Nowe|New
 po wygranej|after a win
 po porażce|after a defeat
+Obserwuj nas na Instagramie|Follow us on Instagram
+Obserwuj nas na TikToku|Follow us on TikTok
+Obserwuj nas na X|Follow us on X
+Codziennie nowe gole i podania z boiska.|New goals and passes from the pitch every day.
+Krótkie filmy z najładniejszych akcji.|Short films of the finest moves.
+Nowości o grze i pytania do graczy.|News about the game and questions to players.
+Polub gola tygodnia|Like the goal of the week
+Otwórz najnowszy film i zostaw serce. Nowe zadanie co tydzień.|Open the latest film and leave a heart. A new task every week.
+Bądź z nami|Join us
+Zobacz najładniejsze gole z gry?|See the finest goals from the game?
+Zadania społeczności|Community tasks
+Oceń grę|Rate the game
+Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do kolejnych graczy.|We show the finest moves from the game. Every like helps us reach more players.
+Otwórz ponownie|Open again
+Otwórz Instagram|Open Instagram
+Otwórz TikTok|Open TikTok
+Otwórz X|Open X
+Zobacz|Show me
+Otwórz|Open
 `

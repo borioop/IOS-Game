@@ -930,6 +930,11 @@ main[data-page=preview]>section>[data-id=home]{margin-top:10px;text-align:center
 .copy57 small,.copy57 strong,.copy57 span,.copy57 b,.copy57 em{display:block}.copy57 small{font:16px/1.1 B;text-transform:uppercase;color:var(--lime)}
 .copy57 strong{margin:5px 0 3px;font:27px/1 B;text-transform:uppercase;overflow-wrap:anywhere}.copy57 span,.copy57 em{font:500 14px/1.35 system-ui;color:#b9d2ee}.copy57 b{margin:5px 0;font:650 15px/1.3 system-ui}
 .invite57{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;margin:8px 16px 0;padding:8px 8px 8px 14px;border-radius:10px;background:#0b1d3cd9;font:600 15px/1.25 system-ui}
+.fans70{display:grid;gap:12px;margin:0 0 14px}.fans70 article{display:grid;grid-template-columns:minmax(96px,31%) minmax(0,1fr);overflow:hidden;border:1px solid #37598a;border-radius:14px;background:#0b1c3b}.fans70 i{background:var(--art) 50% 0/cover no-repeat}.fans70 article>div{display:flex;flex-direction:column;padding:13px 14px 14px}
+.fans70 small{font:16px/1.1 B;color:var(--lime);text-transform:uppercase}.fans70 h4{margin:4px 0 5px;font:24px/1.03 B;text-transform:uppercase;color:#fff}.fans70 p{margin:0 0 11px;font-size:14px;line-height:1.4;color:#d3e4f8}.fans70 button{height:auto;min-height:48px;margin:auto 0 0;padding:8px 12px;font-size:20px}.fans70 .primary:after{display:none}.done70 i{filter:saturate(.35) brightness(.75)}.done70 small{color:#60e0a4}
+@media(min-width:700px){.fans70{grid-template-columns:1fr 1fr}}
+/* The smallest phones keep the way to the match on the first screen. */
+@media(max-height:640px){.fans57{display:none}}.center57 button:only-child{grid-column:1/-1}
 .invite57 small{display:block;font:15px/1.2 B;text-transform:uppercase;color:var(--lime)}.invite57 button{min-width:52px;min-height:44px;padding:4px 10px}
 .home .day58{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:92%;min-height:44px;margin:0 4% 9px;padding:4px 12px;border:1px solid #35598c;border-left:4px solid var(--lime);border-radius:8px;background:#0b1d3ce6;color:#fff;text-align:left}
 .day58 span{min-width:0}.day58 small,.day58 strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day58 small{font:600 12px/1.2 system-ui;color:#b9d2ee}.day58 strong{font:18px/1.1 B;text-transform:uppercase}
@@ -1164,6 +1169,11 @@ main .steps .step{width:44px;height:44px}
 .a-glos-szatni{--art:url(assets/a36-glos-szatni.webp)}
 .a-glosowanie{--art:url(assets/a36-glosowanie.webp)}
 .a-gokarty{--art:url(assets/a36-gokarty.webp)}
+.a-gol-instagram{--art:url(assets/a36-gol-instagram.webp)}
+.a-gol-meczu{--art:url(assets/a36-gol-meczu.webp)}
+.a-gol-tiktok{--art:url(assets/a36-gol-tiktok.webp)}
+.a-gol-week{--art:url(assets/a36-gol-week.webp)}
+.a-gol-x{--art:url(assets/a36-gol-x.webp)}
 .a-goraczka{--art:url(assets/a36-goraczka.webp)}
 .a-gotowanie{--art:url(assets/a36-gotowanie.webp)}
 .a-gra-wideo{--art:url(assets/a36-gra-wideo.webp)}
@@ -8200,7 +8210,7 @@ Stukaj, aż trafisz w piłkę|Tap until you hit the ball
 MOC|POWER
 WOLEJ|VOLLEY
 Podstawowy skład|Starting eleven
-Od 1. minuty|From the 1st minute
+Od 1. minuty|From minute 1
 Walka o miejsce w składzie|Fight for a place
 Od 1. minuty, trener obserwuje|From the 1st minute, the coach is watching
 Zmiennik|Substitute
@@ -10863,6 +10873,25 @@ Nowe w sezonie|New in season
 Nowe|New
 po wygranej|after a win
 po porażce|after a defeat
+Obserwuj nas na Instagramie|Follow us on Instagram
+Obserwuj nas na TikToku|Follow us on TikTok
+Obserwuj nas na X|Follow us on X
+Codziennie nowe gole i podania z boiska.|New goals and passes from the pitch every day.
+Krótkie filmy z najładniejszych akcji.|Short films of the finest moves.
+Nowości o grze i pytania do graczy.|News about the game and questions to players.
+Polub gola tygodnia|Like the goal of the week
+Otwórz najnowszy film i zostaw serce. Nowe zadanie co tydzień.|Open the latest film and leave a heart. A new task every week.
+Bądź z nami|Join us
+Zobacz najładniejsze gole z gry?|See the finest goals from the game?
+Zadania społeczności|Community tasks
+Oceń grę|Rate the game
+Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do kolejnych graczy.|We show the finest moves from the game. Every like helps us reach more players.
+Otwórz ponownie|Open again
+Otwórz Instagram|Open Instagram
+Otwórz TikTok|Open TikTok
+Otwórz X|Open X
+Zobacz|Show me
+Otwórz|Open
 `
 
 return {words44}
@@ -19546,6 +19575,75 @@ const invite57=btn=>'<div class="invite57"><span><small>Przypomnienia</small>Daw
 
 return {copies57,phonePanel57,centerPanel57,invite57}
 })();
+modules.fans70=(()=>{
+// v70: asking for a rating and the tasks of the community.
+//
+// The rating is asked by the window of the phone itself (ios/SzatniaApp.swift). The
+// rules of the store: no window of our own, nothing given in return, at most three
+// times in a year. So the game asks only after a really good evening, once in four
+// months, and never on the first days.
+//
+// The tasks of the community send the player to our profiles. They give no money and
+// no items: Instagram, TikTok and X forbid paying for likes and followers, and a
+// profile that does it can be taken down.
+const day=864e5
+// The names of our profiles, the only place to change them. The game and the website
+// (appstore/strona/build.mjs) read them from here. No name: no task and no link.
+const names70={instagram:'',tiktok:'',x:''}
+const nets70={
+  instagram:{name:'Instagram',pic:'gol-instagram',url:n=>'https://www.instagram.com/'+n+'/',follow:'Obserwuj nas na Instagramie',why:'Codziennie nowe gole i podania z boiska.'},
+  tiktok:{name:'TikTok',pic:'gol-tiktok',url:n=>'https://www.tiktok.com/@'+n,follow:'Obserwuj nas na TikToku',why:'Krótkie filmy z najładniejszych akcji.'},
+  x:{name:'X',pic:'gol-x',url:n=>'https://x.com/'+n,follow:'Obserwuj nas na X',why:'Nowości o grze i pytania do graczy.'}
+}
+const review70='https://apps.apple.com/app/id6852058819?action=write-review'
+
+// A good evening: a win, a goal or an assist and a high mark.
+function proud70(r){
+  return !!r&&!r.skipped&&r.score?.[0]>r.score?.[1]&&r.rating>=7.5&&r.goals+r.assists>0
+}
+// kept: {t: the last question}. visits: the last openings of the game (nudge57.mjs).
+function ask70(c,kept,visits,now=Date.now()){
+  return c.played>=10&&visits?.length>=3&&now-(kept?.t||0)>=122*day
+}
+
+const week70=now=>Math.floor((now/day+3)/7)
+// One task for every profile, once, and one that comes back every week.
+function tasks70(names,kept,now=Date.now()){
+  const mine=Object.keys(nets70).filter(k=>names[k]),week=week70(now)
+  if(!mine.length)return []
+  const turn=mine[week%mine.length]
+  return [
+    ...mine.map(k=>({id:k,pic:nets70[k].pic,net:nets70[k].name,title:nets70[k].follow,text:nets70[k].why,url:nets70[k].url(names[k]),done:!!kept?.done?.[k]})),
+    {id:'week',pic:'gol-week',net:nets70[turn].name,title:'Polub gola tygodnia',text:'Otwórz najnowszy film i zostaw serce. Nowe zadanie co tydzień.',url:nets70[turn].url(names[turn]),done:kept?.week===week}
+  ]
+}
+function done70(kept,id,now=Date.now()){
+  return id==='week'?{...kept,week:week70(now)}:{...kept,done:{...kept?.done,[id]:1}}
+}
+// The strip of the locker room: after fifteen matches, when something is still to do.
+// Opened: quiet for a week. Refused: quiet for three weeks, refused twice: for good.
+function strip70(c,names,kept,now=Date.now()){
+  return c.played>=15&&!(kept?.no>=2)&&now>=(kept?.until||0)&&tasks70(names,kept,now).some(t=>!t.done)
+}
+const seen70=(kept,now=Date.now())=>({...kept,until:now+7*day})
+const refuse70=(kept,now=Date.now())=>({...kept,no:(kept?.no||0)+1,until:now+21*day})
+
+const count=list=>list.filter(t=>t.done).length+' / '+list.length
+const invite70=btn=>'<div class="invite57 fans57"><span><small>Bądź z nami</small>Zobacz najładniejsze gole z gry?</span>'+btn('fans70','Zobacz')+btn('fans70no','Nie')+'</div>'
+function panel70(names,kept,now,{btn}){
+  const list=tasks70(names,kept,now)
+  return '<h3>Bądź z nami</h3><div class="center57">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
+}
+function page70(names,kept,now,{btn,panorama}){
+  const list=tasks70(names,kept,now)
+  return panorama('gol-meczu','Bądź z nami','Zadania społeczności · '+count(list),'major')+
+    '<p class="note63">Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do kolejnych graczy.</p>'+
+    '<div class="fans70">'+list.map(t=>'<article class="'+(t.done?'done70':'')+'"><i aria-hidden="true" class="art36 a-'+t.pic+'"></i><div><small>'+t.net+(t.done?' · zrobione':'')+'</small><h4>'+t.title+'</h4><p>'+t.text+'</p>'+btn('fan70'+t.id,t.done?'Otwórz ponownie':'Otwórz '+t.net,t.done?'':'primary')+'</div></article>').join('')+'</div>'+
+    btn('home','Do szatni','primary')
+}
+
+return {names70,nets70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70}
+})();
 modules.shop63=(()=>{
 // v63: what can be bought for real money (ios/Store.swift). The whole career is
 // open without it. One Touch Pro replaces every advert of the game for good:
@@ -19961,6 +20059,7 @@ const {widget68} = modules.widget68;
 const {report57} = modules.center57;
 const {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} = modules.day58;
 const {copies57,phonePanel57,centerPanel57,invite57} = modules.copies57;
+const {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} = modules.fans70;
 const {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} = modules.last63;
 const {packs63,proId63,shop63,shopPage63} = modules.shop63;
 const {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} = modules.stories;
@@ -20165,6 +20264,20 @@ function card68(){
   if(!phone||demo)return
   const card=widget68(c,say44)
   phone('widget.show',{card:card?JSON.stringify(card):''})
+}
+// v70: what this phone remembers about the rating and the tasks of the community.
+const keep70=(name,v)=>{try{store().setItem(name,JSON.stringify(v))}catch{unavailable=true}}
+const fans70=()=>phone&&!demo&&c?.world&&strip70(c,names70,read('ot.fans70'))
+// The window of the phone comes when the locker room has been quiet for a moment.
+// Anything else on the screen, a tap or a match: not now.
+let mood70=0
+function rate70now(){
+  const mine=++mood70
+  if(!phone||demo||!c?.world||!ask70(c,read('ot.rate70'),read('ot.visits62')))return
+  setTimeout(async()=>{
+    if(mine!==mood70||!root.classList.contains('home')||root.hidden||document.hidden||document.querySelector('dialog[open]'))return
+    if(await phone('rate.ask')===true)keep70('ot.rate70',{t:Date.now()})
+  },1600)
 }
 async function allow57(){
   if(nudge57==='off')return phone('nudge.settings')
@@ -20766,7 +20879,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -21310,8 +21423,9 @@ function content(){
     if(p)return panorama('ostatnie-trybuny','Dziękujemy, '+esc(p.name.split(' ')[0]),'Koniec kariery','major')+'<div class="paper over63"><strong>'+p.goals+'</strong><span>'+form55(p.goals,'gol','gole','goli')+'</span><strong>'+p.assists+'</strong><span>'+form55(p.assists,'asysta','asysty','asyst')+'</span><strong>'+p.played+'</strong><span>'+form55(p.played,'mecz','mecze','meczów')+'</span></div>'+epilogue63(p,{esc,row})+btn('new63','Nowa kariera','primary')+btn('settings','Galeria karier')
   }
   if(page==='account63'&&sell63())return shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl',back:true})
+  if(page==='fans70')return page70(names70,read('ot.fans70'),Date.now(),{btn,panorama})
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361})+panel70(names70,read('ot.fans70'),Date.now(),{btn}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -21776,6 +21890,14 @@ root.onclick=e=>{
   else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
+  else if(id==='rate70'){phone?.('link.open',{url:review70});return}
+  else if(id==='fans70'){keep70('ot.fans70',seen70(read('ot.fans70')));page='fans70'}
+  else if(id==='fans70no')keep70('ot.fans70',refuse70(read('ot.fans70')))
+  else if(id.startsWith('fan70')){
+    const t=tasks70(names70,read('ot.fans70')).find(t=>'fan70'+t.id===id),y=stay65()
+    phone?.('link.open',{url:t.url}).then(ok=>{if(ok!==true)return;keep70('ot.fans70',done70(read('ot.fans70'),t.id));if(page==='fans70'){draw();y()}})
+    return
+  }
   else if(id?.startsWith('byeclub63')){if(!clubBye63(c,id.slice(9)))return;const y=stay65();save();draw();y();return}
   else if(id==='take46'&&c.report){c.report.took46=true;const y=stay65();save();draw();y();return}
   else if(id==='double46'&&pay62()){const seed=c.report.seed;watch46(()=>double46(c,seed));return}
@@ -21786,7 +21908,11 @@ root.onclick=e=>{
     c.rest67=-1;save()
     adverts.rest().then(v=>{if(v!=='closed')c.rest67=before;on.disabled=false;on.click()});return
   }
-  else if(id==='continue'){short46=false;rest67='';count67(c);resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
+  else if(id==='continue'){short46=false;rest67=''
+    // A good evening without an advert at its end is the moment to ask for a rating.
+    const good=proud70(c.report);count67(c)
+    if(good&&c.rest67!==0)setTimeout(rate70now)
+    resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
   else if(c.stage!=='hub'||c.event||c.seed!=null){
     const note=document.createElement('aside')
     note.textContent=c.stage==='trial'?'Najpierw ukończ testy i sparing':c.seed!=null?'Dokończ mecz':'Najpierw podejmij decyzję'

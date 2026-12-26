@@ -162,3 +162,10 @@ Zostało:
 - Dźwięki i zdjęcia: ElevenLabs, konto właściciela. Zachowaj potwierdzenie płatnego planu z czasu ich tworzenia, bo od planu zależy prawo do użycia komercyjnego. **[sprawdź warunki planu]**
 - Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Barwy, miasta i nazwy „Mistrzostwa świata” i „Mistrzostwa Europy” zostają: herb to zawsze ta sama tarcza z inicjałami, a nazwy mistrzostw opisują rozgrywki. Po angielsku gra pisze „World Championship”, bo „World Cup” zastrzega FIFA. W reklamach i słowach kluczowych nie używać nazw prawdziwych klubów.
 - Nazwa One-Touch: Football Career zostaje decyzją właściciela.
+
+## Ocena gry i profile społecznościowe (v70)
+
+- Prośba o ocenę to wyłącznie okienko systemu (`AppStore.requestReview`). Gra prosi po bardzo dobrym meczu, najwyżej trzy razy w roku i nigdy w pierwszych dniach. W TestFlight okienko się nie pojawia, działa dopiero w wersji ze sklepu.
+- Przycisk „Oceń grę” w Ustawieniach otwiera stronę gry w App Store. Zadziała po premierze.
+- Za ocenę, polubienie i obserwowanie gra nic nie daje. Zakazują tego zasady App Store (3.2.2) oraz regulaminy Instagrama, TikToka i X.
+- Nazwy profili wpisuje się w jednym miejscu: `names70` w `fans70.mjs`. Bez nazwy zadanie i odnośnik w stopce strony się nie pokazują.

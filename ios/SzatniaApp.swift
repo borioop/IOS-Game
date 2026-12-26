@@ -3,6 +3,7 @@ import WebKit
 import UIKit
 import WidgetKit
 import CoreText
+import StoreKit
 
 @main
 struct SzatniaApp: App {
@@ -234,6 +235,17 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         case "nudge.plan":
             await nudges.plan(order["list"] as? [[String: Any]] ?? [])
             return nil
+        case "rate.ask":
+            // The phone decides whether its window comes: at most three times in a year
+            // and never in TestFlight. Nothing in the game depends on the answer.
+            guard let scene = page.window?.windowScene else { return false }
+            AppStore.requestReview(in: scene)
+            return true
+        case "link.open":
+            guard let url = URL(string: text("url")), url.scheme == "https",
+                  ["www.instagram.com", "www.tiktok.com", "x.com", "apps.apple.com"].contains(url.host() ?? "")
+            else { return false }
+            return await UIApplication.shared.open(url)
         case "widget.show":
             let kept = CardBox.write(text("card"))
             WidgetCenter.shared.reloadAllTimelines()

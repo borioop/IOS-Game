@@ -3,6 +3,7 @@
 // Screens of the game: ../galeria/screens.cjs and obrazy.py. Films of the real match: film.cjs and pogoda.cjs.
 // Backgrounds from the match: kadry.cjs. Look: style.css. Life: site.js.
 // `live` turns the "coming soon" buttons into links to the App Store.
+import {names70,nets70} from '../../fans70.mjs'
 import {writeFileSync,mkdirSync,readFileSync,copyFileSync,statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {policy51,contact51,publisher51} from '../../legal51.mjs'
@@ -55,7 +56,7 @@ ${live?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<link r
 <header class="bar"><a class="mark" href="${pages.home[lang]}"><img src="/img/logo.webp" alt="ONE TOUCH" width="900" height="157"></a><nav aria-label="${t('Język i sklep','Language and store')}">${page==='home'?button('small'):''}<a class="lang" href="${pages[page][other]}" hreflang="${other}" lang="${other}">${other==='en'?'English':'Polski'}</a></nav></header>
 `
  const foot=`<footer><img src="/img/logo.webp" alt="ONE TOUCH" width="900" height="157" loading="lazy">
-<nav aria-label="${t('Stopka','Footer')}"><a href="${pages.privacy[lang]}">${t('Prywatność','Privacy')}</a><a href="${pages.help[lang]}">${t('Pomoc','Support')}</a><a href="${pages.home[other]}" hreflang="${other}" lang="${other}">${other==='en'?'English':'Polski'}</a>${mail}</nav>
+<nav aria-label="${t('Stopka','Footer')}"><a href="${pages.privacy[lang]}">${t('Prywatność','Privacy')}</a><a href="${pages.help[lang]}">${t('Pomoc','Support')}</a><a href="${pages.home[other]}" hreflang="${other}" lang="${other}">${other==='en'?'English':'Polski'}</a>${mail}${Object.keys(nets70).filter(k=>names70[k]).map(k=>`<a href="${nets70[k].url(names70[k])}" rel="me noopener">${nets70[k].name}</a>`).join('')}</nav>
 <p>${t('Kluby, rozgrywki i zawodnicy są zmyśleni. App Store, iPhone i iPad to znaki towarowe Apple Inc.','Clubs, competitions and players are fictional. App Store, iPhone and iPad are trademarks of Apple Inc.')}</p></footer>
 <script src="/site.js?${stamp}" defer></script>
 </body>
