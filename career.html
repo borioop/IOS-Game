@@ -1994,6 +1994,28 @@ const age55=n=>n+' '+form55(n,'rok','lata','lat')
 
 return {form55,age55}
 })();
+modules.phone71=(()=>{
+// v71: one game, two kinds of phones. The Android app sets `otPhone71` before the
+// page starts (android/app/src/main/assets/bridge.js); without it this is an iPhone
+// or a browser. Only the names of the services differ, everything else is common.
+const now=()=>globalThis.otPhone71
+const droid71=()=>!!now()
+// Has the player set large letters in the settings of Android? Null: ask the page.
+const large71=()=>now()?.large??null
+const names71=()=>now()?
+ {store:'Google Play',cloud:'Google Play',center:'Gry Google Play',login:'Zaloguj się w Grach Google Play',device:'Android',
+  save:'Zapis w Google Play',from:'Gram zapisem z Google Play',newer:'Wczytano nowszy zapis z Google Play',away:'Zapis z Google Play jest teraz niedostępny',
+  sleeps:'Google Play jest teraz niedostępne. Gra zapisuje się na urządzeniu.',full:'W Google Play zabrakło miejsca na wszystkie kariery.',
+  pending:'Zakup czeka na płatność albo zgodę rodzica. Potem dopiszemy go do kariery.',none:'Na tym koncie Google nie ma zakupów do przywrócenia.',lost:'Nie udało się połączyć z Google Play.',
+  soon:'Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie Google Play.'}:
+ {store:'App Store',cloud:'iCloud',center:'Game Center',login:'Zaloguj się w Game Center',device:'iPhone',
+  save:'Zapis w iCloud',from:'Gram zapisem z iCloud',newer:'Wczytano nowszy zapis z iCloud',away:'Zapis z iCloud jest teraz niedostępny',
+  sleeps:'iCloud jest teraz niedostępny. Gra zapisuje się na urządzeniu.',full:'W iCloud zabrakło miejsca na wszystkie kariery.',
+  pending:'Zakup czeka na zgodę rodzica. Po zgodzie dopiszemy go do kariery.',none:'Na tym koncie Apple nie ma zakupów do przywrócenia.',lost:'Nie udało się połączyć z App Store.',
+  soon:'Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.'}
+
+return {droid71,large71,names71}
+})();
 modules.repeat55=(()=>{
 // v55: the same question at most once a season and only a few times in a career.
 // Every family of stories keeps its own key in one small book: [times, last season].
@@ -10892,6 +10914,23 @@ Otwórz TikTok|Open TikTok
 Otwórz X|Open X
 Zobacz|Show me
 Otwórz|Open
+Google Play|Google Play
+Gry Google Play|Google Play Games
+Zaloguj się w Grach Google Play|Sign in to Google Play Games
+Zapis w Google Play|Save to Google Play
+Gram zapisem z Google Play|Play the Google Play save
+Wczytano nowszy zapis z Google Play|A newer save from Google Play has been loaded
+Zapis z Google Play jest teraz niedostępny|The Google Play save is not available right now
+Google Play jest teraz niedostępne. Gra zapisuje się na urządzeniu.|Google Play is not available right now. The game is saved on the device.
+W Google Play zabrakło miejsca na wszystkie kariery.|Google Play has no more room for all careers.
+Zakup czeka na płatność albo zgodę rodzica. Potem dopiszemy go do kariery.|The purchase is waiting for the payment or a parent's approval. Then it will be added to your career.
+Na tym koncie Google nie ma zakupów do przywrócenia.|There are no purchases to restore on this Google account.
+Nie udało się połączyć z Google Play.|Could not connect to Google Play.
+Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie Google Play.|Purchases are not available right now. They will turn on by themselves when Google Play answers.
+Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.|The match is on. Go back once more to leave the game.
+Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli grasz z kontem Gier Google Play, kopia karier trafia też na twoje konto Google, żeby można było grać dalej na innym urządzeniu. Kopię może tworzyć także sam Android, jeśli masz włączoną kopię zapasową telefonu. Wydawca gry nie ma do nich dostępu. Kopię w Google Play wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz na swoim koncie Google.|Careers, settings and results are saved on your device. If you play with a Google Play Games account, a copy of your careers also goes to your Google account, so you can carry on playing on another device. Android itself may also make a copy if the backup of your phone is on. The publisher of the game has no access to them. You can turn the Google Play copy off in the Settings of the game. Deleting the game removes the careers from the device, and you can delete the copy in your Google account.
+Jeśli jesteś w Grach Google Play, gra przekazuje firmie Google zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Grach Google Play. Bez nich gra działa tak samo.|If you use Google Play Games, the game sends Google the achievements you earned and four numbers: career goals, goals in a season, longest goal and trophies. You decide in Google Play Games who sees them. Without it the game works the same.
+Zakupy w grze obsługuje Google Play. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Google. O zwrot pieniędzy prosi się w Google Play.|Purchases in the game are handled by Google Play. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Google account. Refunds are requested from Google Play.
 `
 
 return {words44}
@@ -19260,6 +19299,7 @@ modules.cloud57=(()=>{
 // replaced without a question only when nothing would be lost. In every other case
 // the player sees both and decides.
 const {team} = modules.world;
+const {names71} = modules.phone71;
 // The fingerprint of a saved text.
 function sum57(text){
  let a=2166136261,b=5381
@@ -19298,7 +19338,7 @@ function merge57(mine,theirs){
 function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
  const note=()=>{try{return JSON.parse(store().getItem('ot.cloud57'))||{}}catch{return {}}}
  const keep=n=>store().setItem('ot.cloud57',JSON.stringify(n))
- const at='career.',state={works:false,device:'iPhone',asks:{},full:false,last:0}
+ const at='career.',state={works:false,none:false,device:names71().device,asks:{},full:false,last:0}
  let heads={},busy=false,again=false
  const local=i=>store().getItem(key(i))
  const base=(i,sum)=>{const n=note();n.base={...n.base,[i]:sum};if(sum==null)delete n.base[i];keep(n)}
@@ -19357,7 +19397,7 @@ function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
   busy=false
   if(again){again=false;return sync(open)}
  }
- const learn=r=>{state.works=!!r?.works;state.device=r?.device||state.device;heads={};for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}}
+ const learn=r=>{state.works=!!r?.works;state.none=!!r?.none;state.device=r?.device||state.device;heads={};for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}}
  return {state,
   on:()=>!note().off,
   turn(on){const n=note();if(on)delete n.off;else n.off=true;keep(n)},
@@ -19545,6 +19585,7 @@ modules.copies57=(()=>{
 const {panorama} = modules.panorama;
 const {seasonLabel} = modules.world;
 const {form55} = modules.count55;
+const {names71} = modules.phone71;
 const when=(at,now)=>{
  const d=new Date(at),days=Math.round((new Date(now).setHours(0,0,0,0)-new Date(at).setHours(0,0,0,0))/864e5)
  const time=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})
@@ -19554,22 +19595,22 @@ const card=(title,h,esc,when)=>'<article class="copy57"><small>'+title+'</small>
  '<strong>'+esc(h.name)+' · '+h.number+'</strong><span>'+(h.club?esc(h.club)+' · ':'')+seasonLabel(h.season)+'</span><b>'+h.played+' '+form55(h.played,'mecz','mecze','meczów')+' · '+h.goals+' '+form55(h.goals,'gol','gole','goli')+'</b>')+(when?'<em>'+when+'</em>':'')+'</article>'
 // Two careers in one place: both stay until the player decides.
 function copies57(i,mine,theirs,free,now,{esc,btn}){
- return panorama('rekordy','Dwa zapisy kariery','Kariera '+i+' · iCloud','major')+'<p>Na dwóch urządzeniach są różne zapisy tej kariery. Wybierz, z którym grasz dalej.</p>'+
+ return panorama('rekordy','Dwa zapisy kariery','Kariera '+i+' · '+names71().cloud,'major')+'<p>Na dwóch urządzeniach są różne zapisy tej kariery. Wybierz, z którym grasz dalej.</p>'+
   card('Na tym urządzeniu',mine,esc,'')+btn('copy57mine','Gram tym zapisem','primary')+
-  card('iCloud · '+esc(theirs.device||'iPhone'),theirs,esc,'Zapisano '+when(theirs.at,now))+(theirs.gone?btn('copy57cloud','Zakończ też tutaj'):btn('copy57cloud','Gram zapisem z iCloud','primary')+
+  card(names71().cloud+' · '+esc(theirs.device||names71().device),theirs,esc,'Zapisano '+when(theirs.at,now))+(theirs.gone?btn('copy57cloud','Zakończ też tutaj'):btn('copy57cloud',names71().from,'primary')+
   (free?btn('copy57both','Zachowaj oba'):''))+(free&&!theirs.gone?'<p>Drugi zapis trafi wtedy na wolne miejsce. Znajdziesz go w ustawieniach.</p>':'')
 }
 function phonePanel57({cloud,center,nudge,quiet},now,{btn,toggle}){
  let html='<h3>Twój telefon</h3>'
- if(cloud){
+ if(cloud&&!cloud.state.none){
   const s=cloud.state,on=cloud.on(),asks=Object.keys(s.asks)
-  html+=toggle('cloud57','Zapis w iCloud',on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':!s.works?'iCloud jest teraz niedostępny. Gra zapisuje się na urządzeniu.':s.full?'W iCloud zabrakło miejsca na wszystkie kariery.':s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+
+  html+=toggle('cloud57',names71().save,on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':!s.works?names71().sleeps:s.full?names71().full:s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+
    asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')
  }
  html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
  return html+centerPanel57(center,btn)
 }
-const centerPanel57=(center,btn)=>center==='on'?'<div class="center57">'+btn('center57awards','Osiągnięcia<small>Game Center</small>')+btn('center57scores','Rankingi<small>Game Center</small>')+'</div>':center==='login'?btn('center57login','Zaloguj się w Game Center'):''
+const centerPanel57=(center,btn)=>center==='on'?'<div class="center57">'+btn('center57awards','Osiągnięcia<small>'+names71().center+'</small>')+btn('center57scores','Rankingi<small>'+names71().center+'</small>')+'</div>':center==='login'?btn('center57login',names71().login):''
 // Asked once, when there is something worth a reminder.
 const invite57=btn=>'<div class="invite57"><span><small>Przypomnienia</small>Dawać znać przed wielkim meczem?</span>'+btn('invite57yes','Tak')+btn('invite57no','Nie')+'</div>'
 
@@ -19586,6 +19627,7 @@ modules.fans70=(()=>{
 // The tasks of the community send the player to our profiles. They give no money and
 // no items: Instagram, TikTok and X forbid paying for likes and followers, and a
 // profile that does it can be taken down.
+const {names71,droid71} = modules.phone71;
 const day=864e5
 // The names of our profiles, the only place to change them. The game and the website
 // (appstore/strona/build.mjs) read them from here. No name: no task and no link.
@@ -19595,7 +19637,7 @@ const nets70={
   tiktok:{name:'TikTok',pic:'gol-tiktok',url:n=>'https://www.tiktok.com/@'+n,follow:'Obserwuj nas na TikToku',why:'Krótkie filmy z najładniejszych akcji.'},
   x:{name:'X',pic:'gol-x',url:n=>'https://x.com/'+n,follow:'Obserwuj nas na X',why:'Nowości o grze i pytania do graczy.'}
 }
-const review70='https://apps.apple.com/app/id6852058819?action=write-review'
+const review70=()=>droid71()?'https://play.google.com/store/apps/details?id=pl.borioop.onetouch':'https://apps.apple.com/app/id6852058819?action=write-review'
 
 // A good evening: a win, a goal or an assist and a high mark.
 function proud70(r){
@@ -19632,7 +19674,7 @@ const count=list=>list.filter(t=>t.done).length+' / '+list.length
 const invite70=btn=>'<div class="invite57 fans57"><span><small>Bądź z nami</small>Zobacz najładniejsze gole z gry?</span>'+btn('fans70','Zobacz')+btn('fans70no','Nie')+'</div>'
 function panel70(names,kept,now,{btn}){
   const list=tasks70(names,kept,now)
-  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
+  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>'+names71().store+'</small>')+'</div>'
 }
 function page70(names,kept,now,{btn,panorama}){
   const list=tasks70(names,kept,now)
@@ -19650,6 +19692,7 @@ modules.shop63=(()=>{
 // the double wage, the second training and the drink of the day. A pack is a number
 // of today's wages, so it means the same for a junior and for a star.
 const {account} = modules.world;
+const {names71} = modules.phone71;
 const {cashLabel} = modules.shop;
 const cents=n=>Math.round(n*100)/100
 const home='pl.borioop.Szatnia.'
@@ -19736,7 +19779,7 @@ function shopPage63(c,s,{art,esc,polish,back}){
   (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'9,99 zł')+'</button>')+'</article>'
  const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?'<em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
  return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
-  (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+
+  (ready||s.pro?'':'<p class="soon64" role="status">'+names71().soon+'</p>')+pro+
   (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'<p class="note63">Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.</p>')+
   '<button type="button" class="quiet63" data-id="restore63">Przywróć zakupy</button>'+(back?'<button type="button" class="quiet63" data-id="home">Wróć</button>':'')+'</div>'
 }
@@ -19866,6 +19909,7 @@ function start68(canvas,key){
 return {life68,piece68,start68}
 })();
 modules.legal51=(()=>{
+const {droid71} = modules.phone71;
 // v51: what the App Store asks for inside the game: how data is handled and whose
 // work is used. The same text becomes the public page (node appstore/build.mjs).
 // The name and the address are public with the owner's consent; the law asks who answers for the data.
@@ -19881,9 +19925,16 @@ const policy51=[
  ['Twoje prawa','Dane z telefonu usuniesz razem z grą. O dane przekazane przy reklamie możesz zapytać wydawcę gry albo Google.'],
  ['Licencje','Krój pisma Barlow Condensed, autorzy projektu Barlow, licencja SIL Open Font License 1.1. Reklamy obsługuje Google Mobile Ads SDK. Kluby, rozgrywki i zawodnicy są zmyśleni.']
 ]
-const legal51=()=>'<div class="legal51">'+policy51.map(([name,text])=>'<section><h3>'+name+'</h3><p>'+text+'</p></section>').join('')+'<section><h3>Kontakt</h3><p>Wydawca gry i administrator danych<br><b>'+publisher51+'</b></p><p>'+contact51+'</p></section>'+'</div>'
+// v71: the same three subjects on Android, where Google stands in the place of Apple.
+const droidPolicy71={
+ 'Zapis gry':['Zapis gry','Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli grasz z kontem Gier Google Play, kopia karier trafia też na twoje konto Google, żeby można było grać dalej na innym urządzeniu. Kopię może tworzyć także sam Android, jeśli masz włączoną kopię zapasową telefonu. Wydawca gry nie ma do nich dostępu. Kopię w Google Play wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz na swoim koncie Google.'],
+ 'Game Center':['Gry Google Play','Jeśli jesteś w Grach Google Play, gra przekazuje firmie Google zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Grach Google Play. Bez nich gra działa tak samo.'],
+ 'Zakupy':['Zakupy','Zakupy w grze obsługuje Google Play. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Google. O zwrot pieniędzy prosi się w Google Play.']
+}
+const policyHere71=()=>policy51.map(one=>droid71()&&droidPolicy71[one[0]]||one)
+const legal51=()=>'<div class="legal51">'+policyHere71().map(([name,text])=>'<section><h3>'+name+'</h3><p>'+text+'</p></section>').join('')+'<section><h3>Kontakt</h3><p>Wydawca gry i administrator danych<br><b>'+publisher51+'</b></p><p>'+contact51+'</p></section>'+'</div>'
 
-return {publisher51,contact51,policy51,legal51}
+return {publisher51,contact51,policy51,droidPolicy71,policyHere71,legal51}
 })();
 modules.poster361=(()=>{
 // Version 36.1: pieces that make the career look like a match broadcast
@@ -20059,6 +20110,7 @@ const {widget68} = modules.widget68;
 const {report57} = modules.center57;
 const {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} = modules.day58;
 const {copies57,phonePanel57,centerPanel57,invite57} = modules.copies57;
+const {names71,large71} = modules.phone71;
 const {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} = modules.fans70;
 const {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} = modules.last63;
 const {packs63,proId63,shop63,shopPage63} = modules.shop63;
@@ -20194,7 +20246,7 @@ let center57='off',nudge57='ask',timer57=0,told57=''
 const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
 const cloud=phone&&cloud57({ask:phone,store,key,free:()=>[1,2,3].find(i=>!store().getItem(key(i))),told(what,i){
   if(what!=='take'||i!==slot||demo)return
-  c=read(key(slot));page='home';told57='Wczytano nowszy zapis z iCloud'
+  c=read(key(slot));page='home';told57=names71().newer
 }})
 // v63: purchases. A pack that was paid for goes to the career on the screen.
 const store63=phone&&shop63({ask:phone,store,career:()=>demo||!c?.world?null:c,
@@ -20211,11 +20263,11 @@ const sell63=()=>!!store63&&!demo
 // v64: the App Store is asked again until it answers with the goods.
 const ask64=()=>{if(store63&&!store63.goods.length)store63.look()}
 async function buy63(id){
-  const box=sheet('App Store','<p>Otwieram okno zakupu…</p>'),{word,sum}=await store63.buy(id)
+  const box=sheet(names71().store,'<p>Otwieram okno zakupu…</p>'),{word,sum}=await store63.buy(id)
   box.close()
   const y=stay65();draw();y()
   if(word==='closed')return
-  sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?'Zakup czeka na zgodę rodzica. Po zgodzie dopiszemy go do kariery.':word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
+  sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?names71().pending:word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
 }
 async function sync57(news){
   if(!cloud)return
@@ -21723,7 +21775,7 @@ root.onclick=e=>{
   if(id==='shop'||id==='account63')ask64()
   if(id==='home'||id==='settings'||id==='account63')page=id
   else if(id.startsWith('buy63x')){buy63([proId63,...packs63.map(p=>p.id)][n]);return}
-  else if(id==='restore63'){store63.restore().then(ok=>{const y=stay65();draw();y();sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?'Na tym koncie Apple nie ma zakupów do przywrócenia.':'Nie udało się połączyć z App Store.')+'</p>')});return}
+  else if(id==='restore63'){store63.restore().then(ok=>{const y=stay65();draw();y();sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?names71().none:names71().lost)+'</p>')});return}
   else if(id.startsWith('ring50x')){
     if(!open50(c,n))return
     save();page='ring';ring={round:0}
@@ -21767,7 +21819,7 @@ root.onclick=e=>{
   else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
   else if(id.startsWith('copy57')){
     cloud.choose(slot,id.slice(6)).then(ok=>{
-      if(!ok)told57='Zapis z iCloud jest teraz niedostępny'
+      if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()
     })
     return
@@ -21890,7 +21942,7 @@ root.onclick=e=>{
   else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
-  else if(id==='rate70'){phone?.('link.open',{url:review70});return}
+  else if(id==='rate70'){phone?.('link.open',{url:review70()});return}
   else if(id==='fans70'){keep70('ot.fans70',seen70(read('ot.fans70')));page='fans70'}
   else if(id==='fans70no')keep70('ot.fans70',refuse70(read('ot.fans70')))
   else if(id.startsWith('fan70')){
@@ -21987,7 +22039,7 @@ function phoneText60(){
   const big=probe.style.font!==''&&parseFloat(getComputedStyle(probe).fontSize)>=21
   probe.remove();return big
 }
-const bigPhone60=phoneText60()
+const bigPhone60=large71()??phoneText60()
 function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.contrast'&&more60.matches)}
 // A window on an iPad is narrower than its screen.
 let window60=window.outerWidth
@@ -22004,6 +22056,17 @@ function speak44(){
   set44(lang(),coin(),window.miss44)
   keep44(c?.name)
   page44.all?.()
+}
+// v71: the Back gesture of Android. 'done': the page used it, 'leave': there is
+// nowhere to go back to, so the game goes to the background. Any other word is shown
+// first, because a match must not vanish after one careless swipe.
+window.otBack71=()=>{
+  const box=[...document.querySelectorAll('dialog[open]')].pop()
+  if(box){box.close();return 'done'}
+  if(root.hidden)return say44('Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.')
+  const back=(page==='home'?[]:page==='legal'?['settings']:page==='ring'?['ringBack']:['home']).map(id=>root.querySelector('[data-id="'+id+'"]')).find(b=>b&&!b.disabled)
+  if(!back)return 'leave'
+  back.click();return 'done'
 }
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
 // A career begun before v67 followed the phone, so it keeps its language. A new player

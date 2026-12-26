@@ -48,6 +48,7 @@ import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
 import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
+import {names71,large71} from './phone71.mjs'
 import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
 import {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} from './last63.mjs'
 import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
@@ -183,7 +184,7 @@ let center57='off',nudge57='ask',timer57=0,told57=''
 const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
 const cloud=phone&&cloud57({ask:phone,store,key,free:()=>[1,2,3].find(i=>!store().getItem(key(i))),told(what,i){
   if(what!=='take'||i!==slot||demo)return
-  c=read(key(slot));page='home';told57='Wczytano nowszy zapis z iCloud'
+  c=read(key(slot));page='home';told57=names71().newer
 }})
 // v63: purchases. A pack that was paid for goes to the career on the screen.
 const store63=phone&&shop63({ask:phone,store,career:()=>demo||!c?.world?null:c,
@@ -200,11 +201,11 @@ const sell63=()=>!!store63&&!demo
 // v64: the App Store is asked again until it answers with the goods.
 const ask64=()=>{if(store63&&!store63.goods.length)store63.look()}
 async function buy63(id){
-  const box=sheet('App Store','<p>Otwieram okno zakupu…</p>'),{word,sum}=await store63.buy(id)
+  const box=sheet(names71().store,'<p>Otwieram okno zakupu…</p>'),{word,sum}=await store63.buy(id)
   box.close()
   const y=stay65();draw();y()
   if(word==='closed')return
-  sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?'Zakup czeka na zgodę rodzica. Po zgodzie dopiszemy go do kariery.':word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
+  sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?names71().pending:word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
 }
 async function sync57(news){
   if(!cloud)return
@@ -1712,7 +1713,7 @@ root.onclick=e=>{
   if(id==='shop'||id==='account63')ask64()
   if(id==='home'||id==='settings'||id==='account63')page=id
   else if(id.startsWith('buy63x')){buy63([proId63,...packs63.map(p=>p.id)][n]);return}
-  else if(id==='restore63'){store63.restore().then(ok=>{const y=stay65();draw();y();sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?'Na tym koncie Apple nie ma zakupów do przywrócenia.':'Nie udało się połączyć z App Store.')+'</p>')});return}
+  else if(id==='restore63'){store63.restore().then(ok=>{const y=stay65();draw();y();sheet('Przywróć zakupy','<p>'+(store63.pro?'Masz One Touch Pro.':ok?names71().none:names71().lost)+'</p>')});return}
   else if(id.startsWith('ring50x')){
     if(!open50(c,n))return
     save();page='ring';ring={round:0}
@@ -1756,7 +1757,7 @@ root.onclick=e=>{
   else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
   else if(id.startsWith('copy57')){
     cloud.choose(slot,id.slice(6)).then(ok=>{
-      if(!ok)told57='Zapis z iCloud jest teraz niedostępny'
+      if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()
     })
     return
@@ -1879,7 +1880,7 @@ root.onclick=e=>{
   else if(id==='day58'){page='club';save();draw();root.querySelector('.dayCard58')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
-  else if(id==='rate70'){phone?.('link.open',{url:review70});return}
+  else if(id==='rate70'){phone?.('link.open',{url:review70()});return}
   else if(id==='fans70'){keep70('ot.fans70',seen70(read('ot.fans70')));page='fans70'}
   else if(id==='fans70no')keep70('ot.fans70',refuse70(read('ot.fans70')))
   else if(id.startsWith('fan70')){
@@ -1976,7 +1977,7 @@ function phoneText60(){
   const big=probe.style.font!==''&&parseFloat(getComputedStyle(probe).fontSize)>=21
   probe.remove();return big
 }
-const bigPhone60=phoneText60()
+const bigPhone60=large71()??phoneText60()
 function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.contrast'&&more60.matches)}
 // A window on an iPad is narrower than its screen.
 let window60=window.outerWidth
@@ -1993,6 +1994,17 @@ function speak44(){
   set44(lang(),coin(),window.miss44)
   keep44(c?.name)
   page44.all?.()
+}
+// v71: the Back gesture of Android. 'done': the page used it, 'leave': there is
+// nowhere to go back to, so the game goes to the background. Any other word is shown
+// first, because a match must not vanish after one careless swipe.
+window.otBack71=()=>{
+  const box=[...document.querySelectorAll('dialog[open]')].pop()
+  if(box){box.close();return 'done'}
+  if(root.hidden)return say44('Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.')
+  const back=(page==='home'?[]:page==='legal'?['settings']:page==='ring'?['ringBack']:['home']).map(id=>root.querySelector('[data-id="'+id+'"]')).find(b=>b&&!b.disabled)
+  if(!back)return 'leave'
+  back.click();return 'done'
 }
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
 // A career begun before v67 followed the phone, so it keeps its language. A new player

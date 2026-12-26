@@ -1,4 +1,4 @@
-# Builds the Android app and plays a moment of it on an emulator.
+# Builds the Android app and plays a moment of it on emulators.
 name: Android
 on:
   push:
@@ -9,16 +9,66 @@ concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  look:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
-      - name: What is there
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {cache-read-only: false}
+      - name: Build
+        working-directory: android
         run: |
-          java -version 2>&1; echo "$ANDROID_HOME"; ls "$ANDROID_HOME" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"; ls -la /dev/kvm; gradle --version | head -5
-          for a in com/android/tools/build/gradle com/android/billingclient/billing com/google/android/gms/play-services-ads com/google/android/gms/play-services-games-v2 com/google/android/ump/user-messaging-platform com/google/android/play/review com/google/android/play/app-update androidx/webkit/webkit androidx/work/work-runtime androidx/activity/activity androidx/core/core androidx/test/runner androidx/test/ext/junit androidx/test/uiautomator/uiautomator; do
-            echo "$a: $(curl -sL https://dl.google.com/dl/android/maven2/$a/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'alpha|beta|rc|dev' | tail -3 | tr '\n' ' ')"
-          done
-          curl -sL https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | grep -vE 'Beta|RC|dev' | tail -3
-          curl -s https://services.gradle.org/versions/current | head -5
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -E 'system-images;android-(2[6-9]|3[0-9]).*(google_apis|playstore|default).*x86_64|platforms;android-3[5-9]|build-tools;3[6-9]' | cut -c1-110
+          gradle --version | grep -E "^Gradle|Launcher"
+          gradle --console=plain :app:assembleDebug :app:bundleRelease :app:lintDebug 2>&1 | tail -80 | cut -c1-400; exit ${PIPESTATUS[0]}
+      - name: What came out
+        if: always()
+        working-directory: android/app/build
+        run: |
+          ls -la outputs/apk/debug outputs/bundle/release || true
+          sed -n '1,60p' reports/lint-results-debug.txt 2>/dev/null | cut -c1-260 || true
+          "$ANDROID_HOME"/build-tools/36.*/aapt2 dump permissions outputs/apk/debug/app-debug.apk | sort || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/mapping/release/mapping.txt
+  play:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7}
+          - {kind: tablet, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7}
+          - {kind: old, image: 'system-images;android-26;google_apis;x86_64', device: pixel}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: android-build, path: android/app/build/outputs}
+      - name: Start the emulator
+        timeout-minutes: 14
+        run: |
+          sudo chmod 666 /dev/kvm; pip install -q pillow
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          for i in 1 2 3; do yes | $tools/sdkmanager --install '${{ matrix.image }}' emulator platform-tools > sdk.txt 2>&1 && break; tail -3 sdk.txt; sleep 5; done
+          echo no | $tools/avdmanager create avd -n game -k '${{ matrix.image }}' -d ${{ matrix.device }} --force
+          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> ~/.android/avd/game.avd/config.ini
+          nohup $ANDROID_HOME/emulator/emulator -avd game -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.txt 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$ANDROID_HOME/platform-tools
+          adb wait-for-device
+          until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do sleep 2; done
+          until adb shell pm list packages 2>/dev/null | grep -q webview; do sleep 2; done; sleep 5
+      - name: Play
+        run: bash android/emulator.sh pictures ${{ matrix.kind }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.kind }}
+          path: pictures

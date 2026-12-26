@@ -53,6 +53,6 @@ test('likes and ratings are never paid for',()=>{
 })
 test('the phone opens only our profiles and the store',()=>{
   const swift=read('ios/SzatniaApp.swift'),hosts=JSON.parse('['+swift.match(/\[("www\.instagram[^\]]+)\]/)[1]+']')
-  for(const url of [...Object.values(nets70).map(n=>n.url('one.touch')),review70]){const u=new URL(url);assert.equal(u.protocol,'https:');assert.ok(hosts.includes(u.host),url)}
+  for(const url of [...Object.values(nets70).map(n=>n.url('one.touch')),review70()]){const u=new URL(url);assert.equal(u.protocol,'https:');assert.ok(hosts.includes(u.host),url)}
   assert.match(swift,/AppStore\.requestReview\(in: scene\)/)
 })

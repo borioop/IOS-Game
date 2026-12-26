@@ -2,6 +2,7 @@
 // replaced without a question only when nothing would be lost. In every other case
 // the player sees both and decides.
 import {team} from './world.mjs'
+import {names71} from './phone71.mjs'
 // The fingerprint of a saved text.
 export function sum57(text){
  let a=2166136261,b=5381
@@ -40,7 +41,7 @@ export function merge57(mine,theirs){
 export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
  const note=()=>{try{return JSON.parse(store().getItem('ot.cloud57'))||{}}catch{return {}}}
  const keep=n=>store().setItem('ot.cloud57',JSON.stringify(n))
- const at='career.',state={works:false,device:'iPhone',asks:{},full:false,last:0}
+ const at='career.',state={works:false,none:false,device:names71().device,asks:{},full:false,last:0}
  let heads={},busy=false,again=false
  const local=i=>store().getItem(key(i))
  const base=(i,sum)=>{const n=note();n.base={...n.base,[i]:sum};if(sum==null)delete n.base[i];keep(n)}
@@ -99,7 +100,7 @@ export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
   busy=false
   if(again){again=false;return sync(open)}
  }
- const learn=r=>{state.works=!!r?.works;state.device=r?.device||state.device;heads={};for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}}
+ const learn=r=>{state.works=!!r?.works;state.none=!!r?.none;state.device=r?.device||state.device;heads={};for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}}
  return {state,
   on:()=>!note().off,
   turn(on){const n=note();if(on)delete n.off;else n.off=true;keep(n)},

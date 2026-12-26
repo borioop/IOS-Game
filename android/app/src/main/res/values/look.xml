@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launch">#060F2B</color>
+    <style name="Stage" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch</item>
+        <item name="android:colorPrimary">@color/launch</item>
+        <item name="android:colorPrimaryDark">@color/launch</item>
+        <item name="android:colorAccent">#DBFF41</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

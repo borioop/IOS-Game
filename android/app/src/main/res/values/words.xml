@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name" translatable="false">One-Touch</string>
+    <string name="reminders">Career reminders</string>
+    <string name="widget">Next match</string>
+    <string name="widget_wide">Next match and task of the day</string>
+    <string name="widget_text">Your next match, energy and task of the day</string>
+    <string name="empty_title">Your career awaits</string>
+    <string name="empty_text">Open the game</string>
+    <string name="old_title">One update is missing</string>
+    <string name="old_text">The game needs a newer Android System WebView. It is a free part of Android from Google Play and updates in a minute.</string>
+    <string name="old_update">Update</string>
+    <string name="old_play">Play anyway</string>
+</resources>

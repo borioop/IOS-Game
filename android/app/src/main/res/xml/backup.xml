@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The careers travel with the backup of the phone and to a new phone. Nothing else does. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="saves/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="saves/" />
+    </device-transfer>
+</data-extraction-rules>

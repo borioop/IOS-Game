@@ -5965,4 +5965,21 @@ Otwórz TikTok|Open TikTok
 Otwórz X|Open X
 Zobacz|Show me
 Otwórz|Open
+Google Play|Google Play
+Gry Google Play|Google Play Games
+Zaloguj się w Grach Google Play|Sign in to Google Play Games
+Zapis w Google Play|Save to Google Play
+Gram zapisem z Google Play|Play the Google Play save
+Wczytano nowszy zapis z Google Play|A newer save from Google Play has been loaded
+Zapis z Google Play jest teraz niedostępny|The Google Play save is not available right now
+Google Play jest teraz niedostępne. Gra zapisuje się na urządzeniu.|Google Play is not available right now. The game is saved on the device.
+W Google Play zabrakło miejsca na wszystkie kariery.|Google Play has no more room for all careers.
+Zakup czeka na płatność albo zgodę rodzica. Potem dopiszemy go do kariery.|The purchase is waiting for the payment or a parent's approval. Then it will be added to your career.
+Na tym koncie Google nie ma zakupów do przywrócenia.|There are no purchases to restore on this Google account.
+Nie udało się połączyć z Google Play.|Could not connect to Google Play.
+Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie Google Play.|Purchases are not available right now. They will turn on by themselves when Google Play answers.
+Mecz trwa. Cofnij jeszcze raz, żeby wyjść z gry.|The match is on. Go back once more to leave the game.
+Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli grasz z kontem Gier Google Play, kopia karier trafia też na twoje konto Google, żeby można było grać dalej na innym urządzeniu. Kopię może tworzyć także sam Android, jeśli masz włączoną kopię zapasową telefonu. Wydawca gry nie ma do nich dostępu. Kopię w Google Play wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz na swoim koncie Google.|Careers, settings and results are saved on your device. If you play with a Google Play Games account, a copy of your careers also goes to your Google account, so you can carry on playing on another device. Android itself may also make a copy if the backup of your phone is on. The publisher of the game has no access to them. You can turn the Google Play copy off in the Settings of the game. Deleting the game removes the careers from the device, and you can delete the copy in your Google account.
+Jeśli jesteś w Grach Google Play, gra przekazuje firmie Google zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Grach Google Play. Bez nich gra działa tak samo.|If you use Google Play Games, the game sends Google the achievements you earned and four numbers: career goals, goals in a season, longest goal and trophies. You decide in Google Play Games who sees them. Without it the game works the same.
+Zakupy w grze obsługuje Google Play. Gra dostaje tylko potwierdzenie, co kupiono, a nie widzi karty ani danych konta. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Google. O zwrot pieniędzy prosi się w Google Play.|Purchases in the game are handled by Google Play. The game only receives confirmation of what was bought and never sees your card or account details. One Touch Pro comes back on every device with the same Google account. Refunds are requested from Google Play.
 `

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- Only in a test build: draws the widget into a file (android/emulator.sh). -->
+        <receiver android:name=".Cards" android:exported="true" tools:ignore="ExportedReceiver" />
+    </application>
+</manifest>

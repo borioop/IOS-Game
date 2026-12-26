@@ -8,6 +8,7 @@
 // The tasks of the community send the player to our profiles. They give no money and
 // no items: Instagram, TikTok and X forbid paying for likes and followers, and a
 // profile that does it can be taken down.
+import {names71,droid71} from './phone71.mjs'
 const day=864e5
 // The names of our profiles, the only place to change them. The game and the website
 // (appstore/strona/build.mjs) read them from here. No name: no task and no link.
@@ -17,7 +18,7 @@ export const nets70={
   tiktok:{name:'TikTok',pic:'gol-tiktok',url:n=>'https://www.tiktok.com/@'+n,follow:'Obserwuj nas na TikToku',why:'Krótkie filmy z najładniejszych akcji.'},
   x:{name:'X',pic:'gol-x',url:n=>'https://x.com/'+n,follow:'Obserwuj nas na X',why:'Nowości o grze i pytania do graczy.'}
 }
-export const review70='https://apps.apple.com/app/id6852058819?action=write-review'
+export const review70=()=>droid71()?'https://play.google.com/store/apps/details?id=pl.borioop.onetouch':'https://apps.apple.com/app/id6852058819?action=write-review'
 
 // A good evening: a win, a goal or an assist and a high mark.
 export function proud70(r){
@@ -54,7 +55,7 @@ const count=list=>list.filter(t=>t.done).length+' / '+list.length
 export const invite70=btn=>'<div class="invite57 fans57"><span><small>Bądź z nami</small>Zobacz najładniejsze gole z gry?</span>'+btn('fans70','Zobacz')+btn('fans70no','Nie')+'</div>'
 export function panel70(names,kept,now,{btn}){
   const list=tasks70(names,kept,now)
-  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>App Store</small>')+'</div>'
+  return '<h3>Bądź z nami</h3><div class="pair70">'+(list.length?btn('fans70','Zadania społeczności<small>Zrobione '+count(list)+'</small>'):'')+btn('rate70','Oceń grę<small>'+names71().store+'</small>')+'</div>'
 }
 export function page70(names,kept,now,{btn,panorama}){
   const list=tasks70(names,kept,now)

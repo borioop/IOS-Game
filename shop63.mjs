@@ -3,6 +3,7 @@
 // the double wage, the second training and the drink of the day. A pack is a number
 // of today's wages, so it means the same for a junior and for a star.
 import {account} from './world.mjs'
+import {names71} from './phone71.mjs'
 import {cashLabel} from './shop.mjs'
 const cents=n=>Math.round(n*100)/100
 const home='pl.borioop.Szatnia.'
@@ -89,7 +90,7 @@ export function shopPage63(c,s,{art,esc,polish,back}){
   (s.pro?'<b class="have63">✓ Masz One Touch Pro</b>':'<button type="button" '+buy(0,proId63)+'><span>'+(s.price(proId63)?'Kup':wait)+'</span>'+tag(proId63,'9,99 zł')+'</button>')+'</article>'
  const packs=c?.world?packs63.map((p,i)=>'<button type="button" class="pack63 '+art(p.pic)+'" '+buy(i+1,p.id)+'><i aria-hidden="true"></i><strong>'+cashLabel(worth63(c,p))+'</strong><span>'+p.name+(p.best?'<em>najkorzystniej</em>':'')+'</span>'+(s.price(p.id)||polish?tag(p.id,p.plan):'<b class="wait64">'+wait+'</b>')+'</button>').join(''):''
  return '<div class="shop63">'+(back?'<h2>Sklep</h2>':'')+'<p class="lead63">Całą karierę przejdziesz bez płacenia. To tylko skróty.</p>'+
-  (ready||s.pro?'':'<p class="soon64" role="status">Zakupy są chwilowo niedostępne. Włączą się same, gdy odpowie App Store.</p>')+pro+
+  (ready||s.pro?'':'<p class="soon64" role="status">'+names71().soon+'</p>')+pro+
   (packs?'<h3>Pieniądze do gry</h3><div class="packs63">'+packs+'</div><p class="note63">Za pieniądze kupisz buty, sztab i styl życia. Umiejętności zdobywasz tylko w meczach i na treningu.</p>':'<p class="note63">Paczki pieniędzy pojawią się tutaj, gdy zaczniesz karierę w klubie.</p>')+
   '<button type="button" class="quiet63" data-id="restore63">Przywróć zakupy</button>'+(back?'<button type="button" class="quiet63" data-id="home">Wróć</button>':'')+'</div>'
 }
