@@ -1,7 +1,8 @@
 // Real pictures of the match for the App Store gallery, taken inside the app in
 // two languages: node appstore/galeria/match.cjs <folder> [pl|en] [name regexp]
 // PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
-const pad=!!process.env.PAD,[W,H]=pad?[1032,1376]:[440,956]
+// SIZE=1366x1024 takes them on a screen of any size (naglowek.cjs).
+const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
 const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{join}=require('node:path')
 const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')
@@ -49,7 +50,9 @@ const web=join(__dirname,'../../ios/Web')
   const held=async(f,ms=9000)=>{try{await f.waitForFunction(()=>window.held,null,{timeout:ms});return true}catch{return false}}
   const shoots=/Strza|Shot|Wolej|Volley|Głow|Head/i
   const aimed=(to,power,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await freeze(t.f);await t.p.waitForTimeout(60);await t.snap()}
-  const ball=(when,to=0,power=126,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await stop(t.f,'c&&('+when+')');await t.p.mouse.up();if(!await held(t.f,5000))return false;await t.p.waitForTimeout(60);await t.snap(await t.f.evaluate(()=>({x:game.contact.ball.x,y:game.contact.ball.y,r:game.contact.ball.r})))}
+  // CLEAN=1: the ball and the ground alone, without the words and signs over them.
+  const clean=f=>f.evaluate(()=>{const c=CanvasRenderingContext2D.prototype,r=c.fillRect;c.fillText=()=>{};c.fillRect=function(x,y,w,h){if(h!==4)r.call(this,x,y,w,h)};const k=game.contact;if(k)k.chip67=false;for(const x of document.querySelectorAll('body *'))if(!x.querySelector('canvas')&&x.tagName!=='CANVAS')x.style.visibility='hidden'})
+  const ball=(when,to=0,power=126,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;if(process.env.CLEAN){await t.p.mouse.up();await t.f.waitForFunction(()=>!!game.contact);await clean(t.f)}await stop(t.f,'c&&('+when+')');await t.p.mouse.up();if(!await held(t.f,5000))return false;await t.p.waitForTimeout(60);await t.snap(await t.f.evaluate(()=>({x:game.contact.ball.x,y:game.contact.ball.y,r:game.contact.ball.r})))}
   // The whole goal: aim, touch, flight, and the picture in the frame that matters.
   const goal=(to,ox,oy,power=130,when='s.ball.inNet')=>async t=>{
    const {p,f}=t;if(!shoots.test(await aim(t,to,power)))return false;await p.mouse.up()
@@ -70,6 +73,7 @@ const web=join(__dirname,'../../ios/Web')
   await shot('rog',seeds('corner',()=>true,'Skrzydłowy'),sky('rain','Zachód'),aimed(0,110),{cfg:{role:'Skrzydłowy'}})
   await shot('dotyk',seeds('free',D).slice(2),sky('rain','Noc'),ball('c.y>H*.4'))
   await shot('dotykslonce',seeds('shot',A(14,24)).slice(20),sky('clear','Rano'),ball('Math.abs(c.x-W/2)<W*.06',0,126,shoots))
+  await shot('dotykzachod',seeds('shot',A(14,24)).slice(20),sky('clear','Zachód'),ball('Math.abs(c.x-W/2)<W*.02',0,126,shoots))
   await shot('wolej',seeds('volley',A(8,18)),sky('clear','Noc'),ball('Math.abs(c.x-W/2)<W*.05',0,126,shoots))
   await shot('glowa',seeds('header'),sky('clear','Zachód'),ball('Math.abs(c.x-W/2)<W*.05'))
   await shot('glowasnieg',seeds('header').slice(9),sky('snow','Noc'),ball('Math.abs(c.x-W/2)<W*.05'))
