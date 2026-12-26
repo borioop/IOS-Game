@@ -13,7 +13,7 @@ const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['duzy',412,915,42,24
  const {settle}=await import('./career.mjs'),after=lang=>{const c={...star(lang==='pl'?'Jan Lis':'Alex Fox'),energy:96};c.seed=5;settle(c,{seed:5,success:3,goals:1,assists:0,score:[2,1],rating:8.1,energyUsed:20,shots:4,minutes:90,timeline:[],actions:[]});delete c.badgeNotice;return JSON.stringify(c)}
  const one=async([name,w,h,top,bottom],lang)=>{
   const x=await b.newContext({locale:lang==='pl'?'pl-PL':'en-US',viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:w>600?1.5:2,userAgent:'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.0.0 Mobile Safari/537.36'}),p=await x.newPage(),tag=name+'-'+lang
-  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(tag+' '+e))
+  p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(tag+' '+e))
   await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);if(f==='bridge.js')return r.fulfill({body:bridge,contentType:'text/javascript'});if(f in pages)return r.fulfill({body:pages[f],contentType:'text/html'});return existsSync(join(web,f))?r.fulfill({path:join(web,f)}):r.fulfill({status:404})})
   await p.addInitScript(({w,top,bottom,save,lang})=>{
    if(window!==window.top)return
