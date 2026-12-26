@@ -14,6 +14,7 @@ import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
 import {seat50,turn50} from './side50.mjs'
+import {pace71} from './pace71.mjs'
 import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} from './real53.mjs'
 
 const $=selector=>document.querySelector(selector)
@@ -74,8 +75,11 @@ function showJoy39(){
  $('#next').hidden=true
 }
 let last=performance.now(),elapsed=0
+// Only in the Android app. The page of the career remembers it for the next match.
+let pace=null
+try{if(parent.otPhone71)pace=pace71(parent.otPace71||={})}catch{}
 function resize(){
-  const ratio=Math.min(2,devicePixelRatio)
+  const ratio=Math.min(pace?.ratio()||2,devicePixelRatio)
   canvas.width=innerWidth*ratio
   canvas.height=innerHeight*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -87,6 +91,7 @@ resize()
 addEventListener('resize',resize)
 function start(s){
   resetReplay()
+  if(pace?.settle())resize()
   state=s
   lawn61(ctx,innerWidth,innerHeight,s.venue)
   if(!practicing&&s.minute)updateClock28()
@@ -910,6 +915,7 @@ function drawField(){
 }
 function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
+  if(state&&!feed)pace?.seen(now-last)
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
   // The pitch stands still under the picture, so the phone only has to slide it in.

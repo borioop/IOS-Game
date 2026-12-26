@@ -235,6 +235,35 @@ const age55=n=>n+' '+form55(n,'rok','lata','lat')
 
 return {form55,age55}
 })();
+modules.pace71=(()=>{
+// v71: Android runs on phones of every price. When the picture keeps coming late, the
+// pitch is drawn with fewer dots, one step at a time and only between two situations.
+// Where that changes nothing (a phone that saves its battery shows 30 pictures a second
+// whatever is drawn) the full sharpness comes back and stays.
+const steps71=[2,1.6,1.3]
+const pace71=(kept={})=>{
+  let list=[]
+  kept.step||=0
+  return {
+    ratio:()=>steps71[kept.step],
+    // A pause is not a slow picture: the app was away or something was loading.
+    seen(gap){if(!kept.fixed&&gap>0&&gap<200)list.push(gap)},
+    // Has the sharpness changed since the last situation?
+    settle(){
+      if(kept.fixed||list.length<90)return false
+      const middle=list.sort((a,b)=>a-b)[list.length>>1],before=kept.before
+      list=[]
+      kept.before=0
+      if(before&&middle>before*.9){kept.step--;kept.fixed=true;return true}
+      if(middle<=21||kept.step===steps71.length-1)return false
+      kept.before=middle;kept.step++
+      return true
+    }
+  }
+}
+
+return {pace71}
+})();
 modules.health=(()=>{
 // Fixed rolls per highlight keep a restored game from rerolling the incident.
 function incident(seed,index,missed,rate,fatigue,physio,yellows,risk=1){
@@ -7286,6 +7315,7 @@ const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
 const {open47,curl47,bends47} = modules.choice47;
 const {seat50,turn50} = modules.side50;
+const {pace71} = modules.pace71;
 const {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} = modules.real53;
 
 const $=selector=>document.querySelector(selector)
@@ -7346,8 +7376,11 @@ function showJoy39(){
  $('#next').hidden=true
 }
 let last=performance.now(),elapsed=0
+// Only in the Android app. The page of the career remembers it for the next match.
+let pace=null
+try{if(parent.otPhone71)pace=pace71(parent.otPace71||={})}catch{}
 function resize(){
-  const ratio=Math.min(2,devicePixelRatio)
+  const ratio=Math.min(pace?.ratio()||2,devicePixelRatio)
   canvas.width=innerWidth*ratio
   canvas.height=innerHeight*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -7359,6 +7392,7 @@ resize()
 addEventListener('resize',resize)
 function start(s){
   resetReplay()
+  if(pace?.settle())resize()
   state=s
   lawn61(ctx,innerWidth,innerHeight,s.venue)
   if(!practicing&&s.minute)updateClock28()
@@ -8182,6 +8216,7 @@ function drawField(){
 }
 function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
+  if(state&&!feed)pace?.seen(now-last)
   last=now
   if(replay(now)){requestAnimationFrame(frame);return}
   // The pitch stands still under the picture, so the phone only has to slide it in.

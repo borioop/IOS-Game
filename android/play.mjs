@@ -56,10 +56,19 @@ export async function sell(ask,say=()=>{}){
   }
 }
 export const news={en:'Your career starts here.',pl:'Twoja kariera zaczyna się tutaj.'}
-export const send=(ask,file,track='internal',say=()=>{},map)=>edit(ask,async id=>{
+// Before its first review an app takes only drafts from a program: then the owner presses
+// the last button in Play Console.
+export const send=async(ask,file,track='internal',say=()=>{},map)=>{
+  try{return await put(ask,file,track,say,map,'completed')}catch(e){
+    if(!/draft app/i.test(e.message))throw e
+    say('Szkic: dokończ w Play Console')
+    return put(ask,file,track,say,map,'draft')
+  }
+}
+const put=(ask,file,track,say,map,status)=>edit(ask,async id=>{
   const {versionCode}=await ask(up+'/edits/'+id+'/bundles?uploadType=media','POST',file,'application/octet-stream')
   if(map)await ask(up+'/edits/'+id+'/apks/'+versionCode+'/deobfuscationFiles/proguard?uploadType=media','POST',map,'application/octet-stream')
-  await ask(api+'/edits/'+id+'/tracks/'+track,'PUT',{track,releases:[{versionCodes:[String(versionCode)],status:'completed',releaseNotes:locales.map(([language,lang])=>({language,text:news[lang]}))}]})
+  await ask(api+'/edits/'+id+'/tracks/'+track,'PUT',{track,releases:[{versionCodes:[String(versionCode)],status,releaseNotes:locales.map(([language,lang])=>({language,text:news[lang]}))}]})
   say('Wersja '+versionCode+' → '+track)
   return versionCode
 })

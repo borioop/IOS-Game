@@ -46,7 +46,7 @@ for(const page of ['club','train','shop','profile']){
  need(document.documentElement.scrollWidth<=innerWidth,'Szerokość '+page,document.documentElement.scrollWidth)
 }
 const words=document.body.innerText;need(!/iCloud|Game Center|App Store|iPhone|iPad|Apple/.test(words),'Nazwa Apple',words.match(/.{0,30}(iCloud|Game Center|App Store|iPhone|iPad|Apple).{0,30}/)?.[0])
-await click('play');await wait(300);t=performance.now();await click('kickoff')
+await click('home');await click('play');await wait(300);t=performance.now();await click('kickoff')
 const frame=document.querySelector('iframe')
 await until('match',()=>frame.contentDocument?.querySelector('#feed .team28'));out.matchOpen=Math.round(performance.now()-t)
 const w=frame.contentWindow;need(String(edge(w.document))===String(edge(document))||edge(w.document)[1]===0,'Krawędzie meczu',edge(w.document))

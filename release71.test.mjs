@@ -1,3 +1,4 @@
+import {pace71} from './pace71.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
@@ -181,4 +182,27 @@ test('v71: the advert library is started before it is told to keep no identifier
   const ads = file('android/app/src/main/java/pl/borioop/onetouch/Rewards.kt')
   const begun = ads.indexOf('MobileAds.initialize(host)'), told = ads.indexOf('MobileAds.putPublisherFirstPartyIdEnabled(false)')
   assert.ok(begun > 0 && told > begun)
+})
+
+test('v71: a slow phone draws the pitch with fewer dots, a phone that saves its battery does not', () => {
+  const play = (pace, gap) => { for (let i = 0; i < 120; i++) pace.seen(gap()); return pace.settle() }
+  const quick = pace71()
+  for (let i = 0; i < 5; i++) assert.equal(play(quick, () => 16.7), false)
+  assert.equal(quick.ratio(), 2)
+  // Slow, and every step helps. The next match starts where this one ended.
+  const kept = {}, slow = pace71(kept)
+  for (let i = 0; i < 6; i++) play(slow, () => 13 * slow.ratio())
+  assert.equal(slow.ratio(), 1.6)
+  assert.equal(pace71(kept).ratio(), 1.6)
+  // Always 30 pictures a second: one attempt, then sharp for good.
+  const saver = pace71()
+  assert.equal(play(saver, () => 33.4), true)
+  assert.equal(play(saver, () => 33.4), true)
+  for (let i = 0; i < 5; i++) assert.equal(play(saver, () => 33.4), false)
+  assert.equal(saver.ratio(), 2)
+  // A few pictures or a long pause say nothing.
+  const pause = pace71()
+  for (let i = 0; i < 200; i++) pause.seen(900)
+  assert.equal(pause.settle(), false)
+  assert.match(file('main.mjs'), /if\(parent\.otPhone71\)pace=/)
 })

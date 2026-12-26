@@ -90,8 +90,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro")
             signingConfig = signingConfigs.findByName("upload")
         }
+        // The emulators play the test build, so unused code is cut out of it as well.
         debug {
             applicationIdSuffix = ".test"
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro")
         }
     }
 

@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
         bridge = Bridge(this, lifecycleScope, Saves(applicationContext))
         onBackPressedDispatcher.addCallback(this) { back() }
         open()
-        if (state == null) old()
+        old()
     }
 
     // A phone is held upright, as on the iPhone. A tablet and an open foldable turn.
@@ -275,6 +275,7 @@ class MainActivity : ComponentActivity() {
             it.destroy()
         }
         page = null
+        warning?.dismiss()
         super.onDestroy()
     }
 
@@ -290,11 +291,15 @@ class MainActivity : ComponentActivity() {
         answer.await()
     }
 
+    private var warning: AlertDialog? = null
+
+    // Android 8 makes the activity twice when a WebView starts, so the question waits for
+    // an answer, not for the first start.
     private fun old() {
         val now = WebView.getCurrentWebViewPackage() ?: return
         val version = now.versionName?.substringBefore('.')?.toIntOrNull() ?: return
-        if (version >= NEEDED) return
-        AlertDialog.Builder(this).setTitle(R.string.old_title).setMessage(R.string.old_text)
+        if (version >= NEEDED || told) return
+        warning = AlertDialog.Builder(this).setTitle(R.string.old_title).setMessage(R.string.old_text)
             .setPositiveButton(R.string.old_update) { _, _ ->
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${now.packageName}")))
@@ -303,7 +308,8 @@ class MainActivity : ComponentActivity() {
                 if (version < 100) finish()
             }
             // Below 100 the game does not start at all, so there is nothing to go on with.
-            .apply { if (version >= 100) setNegativeButton(R.string.old_play, null) else setCancelable(false) }.show()
+            .apply { if (version >= 100) setNegativeButton(R.string.old_play) { _, _ -> told = true } else setCancelable(false) }
+            .show()
     }
 
     // A test build runs a script left in its folder (android/emulator.sh) and writes down
@@ -320,6 +326,7 @@ class MainActivity : ComponentActivity() {
 
         // The styles of the game need color-mix() (111). Every Android from 8 up can have it.
         const val NEEDED = 111
+        private var told = false
         val types = mapOf(
             "html" to "text/html", "js" to "text/javascript", "txt" to "text/plain", "svg" to "image/svg+xml",
             "webp" to "image/webp", "png" to "image/png", "woff2" to "font/woff2", "mp3" to "audio/mpeg", "pcm" to "application/octet-stream"

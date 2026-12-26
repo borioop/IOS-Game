@@ -78,3 +78,16 @@ test('no key and no signature of the owner is ever in the repository',()=>{
   assert.doesNotMatch(list,/google\.json|\.jks|\.keystore|\.p8|\.p12/)
   assert.match(readFileSync(here('.gitignore'),'utf8'),/jks/)
 })
+test('a new app takes a draft when Google refuses a finished release', async () => {
+  const seen = []
+  const ask = async (url, method = 'GET', body) => {
+    if (url.endsWith('/edits')) return {id: 'e'}
+    if (url.includes('/bundles')) return {versionCode: 7001}
+    if (url.includes('/tracks/')) seen.push(body.releases[0].status)
+    if (url.endsWith(':commit') && seen.at(-1) === 'completed') throw Error('Only releases with status draft may be created on draft app.')
+    return {}
+  }
+  assert.equal(await send(ask, new Uint8Array(2), 'internal'), 7001)
+  assert.deepEqual(seen, ['completed', 'draft'])
+  await assert.rejects(send(async url => { if (url.endsWith('/edits')) return {id: 'e'}; throw Error('inny błąd') }, new Uint8Array(2)), /inny błąd/)
+})

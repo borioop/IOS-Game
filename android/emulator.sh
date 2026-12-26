@@ -92,4 +92,15 @@ if [ -n "$page" ] && adb root > /dev/null 2>&1; then
   adb logcat -d -s OneTouch:V | grep "page gone" || echo "strona nie padła"
 fi
 adb logcat -d | grep -A25 "FATAL EXCEPTION" | grep -A25 onetouch && fail "gra zamknęła się"
+if [ "$kind" = phone ]; then
+  # The version for the shop, signed with a key made for this one moment.
+  apks=$here/app/build/outputs/apk/release; tools=$(ls -d "$ANDROID_HOME"/build-tools/3[5-9].* | tail -1)
+  keytool -genkeypair -keystore once.jks -storepass onetouch -alias once -keyalg RSA -validity 2 -dname CN=once 2> /dev/null
+  "$tools/zipalign" -f -P 16 4 "$apks/app-release-unsigned.apk" shop.apk && "$tools/apksigner" sign --ks once.jks --ks-pass pass:onetouch shop.apk || fail "podpis wersji do sklepu"
+  stop; adb install -r -g shop.apk || fail "wersja do sklepu się nie instaluje"
+  adb logcat -c; adb shell am start -W -n pl.borioop.onetouch/pl.borioop.onetouch.MainActivity | grep -E "TotalTime|Error"
+  sleep 8; shot shop1; adb shell input tap 540 2215; sleep 4; shot shop2
+  adb logcat -d | grep -A25 "FATAL EXCEPTION" | grep -A25 onetouch && fail "wersja do sklepu zamknęła się"
+  adb shell pidof pl.borioop.onetouch > /dev/null || fail "wersja do sklepu nie działa"
+fi
 echo "DOBRZE $kind"

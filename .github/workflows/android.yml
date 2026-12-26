@@ -22,12 +22,12 @@ jobs:
         working-directory: android
         run: |
           gradle --version | grep -E "^Gradle|Launcher"
-          gradle --console=plain :app:assembleDebug :app:bundleRelease :app:lintDebug 2>&1 | tail -80 | cut -c1-400; exit ${PIPESTATUS[0]}
+          gradle --console=plain :app:assembleDebug :app:assembleRelease :app:bundleRelease :app:lintDebug 2>&1 | tail -80 | cut -c1-400; exit ${PIPESTATUS[0]}
       - name: What came out
         if: always()
         working-directory: android/app/build
         run: |
-          ls -la outputs/apk/debug outputs/bundle/release || true
+          ls -la outputs/apk/debug outputs/apk/release outputs/bundle/release || true
           sed -n '1,60p' reports/lint-results-debug.txt 2>/dev/null | cut -c1-260 || true
           "$(ls -d "$ANDROID_HOME"/build-tools/36.*/aapt2 | tail -1)" dump permissions outputs/apk/debug/app-debug.apk | sort || true
       - uses: actions/upload-artifact@v4
@@ -35,6 +35,7 @@ jobs:
           name: android-build
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
             android/app/build/outputs/mapping/release/mapping.txt
   play:
@@ -72,3 +73,26 @@ jobs:
         with:
           name: android-${{ matrix.kind }}
           path: pictures
+  # The build that passed waits, unsigned, in a draft release only the owner can see.
+  # android/sign.sh signs it on another machine.
+  keep:
+    needs: play
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: android-build, path: build}
+      - run: |
+          cd build && zip -qr0 ../android.zip apk/release bundle mapping && cd ..
+          name="android-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          for try in 1 2 3 4; do
+            gh release create "$name" android.zip --draft --target "$GITHUB_SHA" --title "Android $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla android/sign.sh. Nie publikować.' && break
+            [ "$try" = 4 ] && exit 1
+            sleep 15
+          done
+          gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("android-")))|.tagName' | grep -vx "$name" | while read -r old; do gh release delete "$old" --yes; done || true
