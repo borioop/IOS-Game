@@ -5,7 +5,7 @@ const count=(r,test)=>(r.actions||[]).filter(test).length
 export const briefs43=[
  {id:'dystans',title:'Uderzaj z daleka',goal:()=>'Celny strzał z 18 m lub dalej',done:r=>count(r,a=>kick(a)&&a.ok&&a.distance>=18)},
  {id:'cel',title:'Zatrudnij bramkarza',goal:n=>'Celne strzały · '+n,done:r=>r.onTarget||0},
- {id:'gol',title:'Skończ akcję',goal:()=>'Twój gol',done:r=>r.goals||0},
+ {id:'gol',title:'Wykończ akcję',goal:()=>'Twój gol',done:r=>r.goals||0},
  {id:'start',title:'Zacznij od pierwszej minuty',goal:()=>'Twój gol do przerwy',done:r=>count(r,a=>a.goal&&a.minute<=45)},
  {id:'asysta',title:'Znajdź kolegę',goal:()=>'Asysta',done:r=>r.assists||0},
  {id:'klepka',title:'Graj piłką',goal:n=>'Celne podania · '+n,done:r=>r.completedPasses||0},

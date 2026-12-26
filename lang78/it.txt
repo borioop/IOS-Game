@@ -1,7 +1,7 @@
 # Polish|it. Made once from the Polish and English texts, corrected by hand since. Then: node lang78.mjs
 Uczeń|L’allievo
 Młody z akademii|Giovane del vivaio
-Na końcu treningu|A fine allenamento
+Pod koniec treningu|A fine allenamento
 próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|prova il tiro a giro. Dopo il sesto tentativo raccoglie i coni. Vi restano dieci minuti.
 Pokaż ustawienie stopy|Mostragli come mettere il piede
 Zaproś na analizę wideo|Invitalo a rivedersi in video
@@ -26,7 +26,7 @@ Dopisz datę pierwszego treningu|Aggiungi la data del primo allenamento
 Odkupienie|Riscatto
 Psycholożka|Psicologa
 Po niewykorzystanym karnym omijasz telefon.|Dopo il rigore sbagliato eviti il telefono.
-pyta, który moment wraca, kiedy zamykasz oczy.|ti chiede quale momento torna quando chiudi gli occhi.
+pyta, który moment wraca, kiedy zamykasz oczy.|ti chiede quale momento ti torna in mente quando chiudi gli occhi.
 Opowiedz o rozbiegu|Racconta la rincorsa
 Zacznij od reakcji trybun|Parti dalla reazione degli spalti
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|Nel video noti un’esitazione appena prima dell’impatto. Come ritrovi il ritmo?
@@ -40,7 +40,7 @@ Powtórz ćwiczenie oddechowe|Ripeti l’esercizio di respirazione
 Podejdź z kolegą do jedenastki|Vai al dischetto con un compagno
 W treningowej serii trener każe ci czekać do końca. Bramkarz zna już twój ulubiony róg.|Nella serie di rigori in allenamento il mister ti fa tirare per ultimo. Il portiere conosce già il tuo angolo preferito.
 Zostań przy planie|Resta fedele al piano
-Poproś o losową kolejność|Chiedi un ordine a sorte
+Poproś o losową kolejność|Chiedi di sorteggiare l’ordine
 Przy kolejnym karnym kamera łapie twoją twarz. Tym razem pamiętasz każdy krok.|Al rigore successivo la telecamera ti inquadra il viso. Stavolta ricordi ogni passo.
 Opisz przygotowanie juniorom|Spiega ai ragazzi come ti prepari
 Po kolejnym karnym wraca pytanie o tamto pudło. Obok ciebie siedzi debiutant.|Dopo un altro rigore torna la domanda su quell’errore. Accanto a te siede un esordiente.
@@ -49,8 +49,8 @@ Oddaj głos młodemu|Lascia parlare il giovane
 Pod poprzeczką|Sotto la traversa
 Wspólnik|Socio
 znalazł lokal obok starej trybuny. Chce otworzyć mały bar dla kibiców. Brakuje mu części kaucji.|ha trovato un locale accanto alla vecchia tribuna. Vuole aprire un piccolo bar per i tifosi. Gli manca una parte della cauzione.
-Wejdź jako wspólnik|Entra come socio
-Pomóż przy otwarciu bez udziałów|Aiuta all’apertura, senza quote
+Wejdź jako wspólnik|Entra in società
+Pomóż przy otwarciu bez udziałów|Aiutalo ad aprire, senza quote
 W barze pękła rura. Wspólnik wysyła zdjęcie zalanej podłogi i rachunek za naprawę.|Nel bar è scoppiato un tubo. Il socio ti manda la foto del pavimento allagato e il conto dell’idraulico.
 Pokryj część rachunku|Copri una parte del conto
 Odpracuj weekend przy remoncie|Un weekend di lavori con lui
@@ -59,13 +59,13 @@ Kup udział|Compra la quota
 Zostań gościem honorowym|Resta ospite d’onore
 Lokal wychodzi na prostą. Jest pierwszy zysk. Co zrobisz ze swoją częścią?|Il locale si è rimesso in piedi. C’è il primo utile. Che fai con la tua parte?
 Odbierz dywidendę|Incassa il dividendo
-Zostaw pieniądze na rozwój|Lascia i soldi per crescere
+Zostaw pieniądze na rozwój|Reinvesti nel locale
 Bar szuka pomysłu na wtorki bez futbolu. Na ścianie wisi twoja pierwsza koszulka.|Al bar serve un’idea per i martedì senza calcio. Alla parete c’è la tua prima maglia.
 Urządź quiz o klubie|Organizza un quiz sul club
 Oddaj salę drużynie juniorów|Presta la sala ai ragazzi delle giovanili
 Właściciel chce nazwać salę twoim nazwiskiem. Na otwarcie przyjadą dawni koledzy.|Il proprietario vuole dare il tuo nome alla sala. All’inaugurazione verranno i vecchi compagni.
-Oddaj nazwę kibicom|Il nome lo danno i tifosi
-Bar obchodzi rocznicę. Przy stoliku w rogu siedzą ludzie, którzy skręcali tam pierwsze krzesła.|Il bar festeggia l’anniversario. Al tavolo d’angolo siedono quelli che ne montarono le prime sedie.
+Oddaj nazwę kibicom|Fai scegliere il nome ai tifosi
+Bar obchodzi rocznicę. Przy stoliku w rogu siedzą ludzie, którzy skręcali tam pierwsze krzesła.|Il bar festeggia l’anniversario. Al tavolo d’angolo siedono quelli che ne avevano montato le prime sedie.
 Dołącz do nich po treningu|Raggiungili dopo l’allenamento
 Nagraj toast z autokaru|Registra un brindisi dal pullman
 Opiekun boiska|Custode del campo
@@ -92,7 +92,7 @@ Podziękuj pierwszej drużynie|Ringrazia la prima squadra
 Napisz dedykację dla dzieci|Scrivi una dedica ai bambini
 Rywal życia|Rivale di sempre
 Rywal|Avversario
-ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|è in corsa con te in classifica. Un giornalista chiede chi mollerà per primo.
+ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|è testa a testa con te in classifica. Un giornalista chiede chi mollerà per primo.
 Doceń jego regularność|Elogia la sua costanza
 Postaw na siebie|Punta su di te
 Rywal przesyła ci fragment wywiadu i propozycję wspólnego treningu.|Il rivale ti manda un pezzo della sua intervista e ti propone di allenarvi insieme.
@@ -101,13 +101,13 @@ Zaproponuj wymianę nagrań|Proponi uno scambio di video
 Twoją wypowiedź wydrukowano na okładce. Rywal odsyła ją z autografem.|Le tue parole sono finite in copertina. Il rivale te la rimanda con l’autografo.
 Odpowiedz z humorem|Rispondi con una battuta
 Zaproś go do rozmowy bez kamer|Invitalo a parlare senza telecamere
-Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Al gala avete lo stesso numero di tavolo. L’organizzatore vuole una breve sfida di precisione.
+Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Al gala vi hanno messi allo stesso tavolo. L’organizzatore vuole una breve sfida di precisione.
 Zagrajcie dla szkółki|Giocate per la scuola calcio
-Stwórzcie wspólny duet|Giocate in coppia
-W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|In rete si litiga sulle vostre statistiche. Il rivale ti chiede di chiuderla insieme.
+Wystąpcie w duecie|Giocate in coppia
+W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|Sui social si litiga sulle vostre statistiche. Il rivale ti chiede di chiuderla insieme.
 Nagrajcie wspólny apel|Registrate un appello insieme
 Podkreśl wkład obu drużyn|Sottolinea il merito delle due squadre
-Ktoś odnalazł artykuł o waszym pierwszym wyścigu. Rywal chce zliczyć wszystkie spotkania.|Qualcuno ha ritrovato un articolo sulla vostra prima sfida. Il rivale vuole contare tutti gli incroci.
+Ktoś odnalazł artykuł o waszym pierwszym wyścigu. Rywal chce zliczyć wszystkie spotkania.|Qualcuno ha ritrovato un articolo sulla vostra prima sfida. Il rivale vuole contare tutti i precedenti.
 Zróbcie odcinek o rywalizacji|Fate una puntata sulla rivalità
 Zaproście trenerów obu zespołów|Invitate i mister delle due squadre
 Po latach dostajesz paczkę. W środku są dwie koszulki i prośba o ostatnią wymianę.|Dopo anni ti arriva un pacco. Dentro ci sono due maglie e la richiesta di un ultimo scambio.
@@ -117,11 +117,11 @@ Poza mikrofonem|A microfoni spenti
 Dziennikarka|Giornalista
 wyłącza dyktafon. Pyta, czego bałeś się przed pierwszym wejściem na boisko.|spegne il registratore. Ti chiede di cosa avevi paura prima del tuo primo ingresso in campo.
 Opowiedz o tremie|Racconta la tensione
-Zostaw to w szatni|Lascialo nello spogliatoio
+Zostaw to w szatni|Che resti nello spogliatoio
 W tekście zabrakło twojego wyznania. Dziennikarka dotrzymała słowa. Teraz pyta o presję na juniorach.|Nell’articolo la tua confessione non c’è. La giornalista è stata di parola. Ora chiede della pressione sui ragazzi.
 Porozmawiaj pod nazwiskiem|Parla mettendoci la faccia
 Zaproś psycholożkę klubu|Invita la psicologa del club
-Dziennikarka uszanowała twoją ciszę. Prosi o materiał o drodze na trening.|La giornalista ha rispettato il tuo silenzio. Ti chiede un servizio sulla strada verso il campo.
+Dziennikarka uszanowała twoją ciszę. Prosi o materiał o drodze na trening.|La giornalista ha rispettato il tuo silenzio. Ora vuole fare un servizio sulla strada che fai per andare all’allenamento.
 Pokaż trasę z domu|Mostra il tragitto da casa
 Zaproś ją do autokaru|Invitala sul pullman
 Wydawca chce ostrego tytułu o szatni. Autorka wysyła ci roboczą okładkę przed publikacją.|L’editore vuole un titolo forte sullo spogliatoio. Lei ti manda la bozza della copertina prima dell’uscita.
@@ -129,7 +129,7 @@ Zaproponuj własny tytuł|Proponi un titolo tuo
 Poproś drużynę o zdanie|Chiedi il parere della squadra
 W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Nell’articolo spunta una critica anonima. L’autrice ti offre spazio per rispondere.
 Pokaż pełne nagranie|Mostra il video integrale
-Zapytaj o sprostowanie|Chiedi una rettifica
+Poproś o sprostowanie|Chiedi una rettifica
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|Passano dieci anni. Sul tavolo ci sono il primo capitolo della tua biografia e un vecchio registratore.
 Przeznacz honorarium na juniorów|Dai il compenso ai ragazzi del vivaio
 Przyjmij honorarium|Accetta il compenso
@@ -156,7 +156,7 @@ Zorganizuj spotkanie absolwentów|Riunisci i suoi ex giocatori
 Mentor kończy pracę. Chce, żebyś poprowadził ostatnią odprawę.|Il mentore lascia la panchina. Vuole che sia tu a guidare l’ultima riunione tecnica.
 Przynieś dawną tablicę|Porta la vecchia lavagna
 Oddaj głos jego wychowankom|Lascia parlare i suoi ragazzi
-Na pożegnanie trener daje ci gwizdek z pierwszego meczu. Co mu zostawisz?|Come saluto il mister ti dà il fischietto della tua prima partita. Tu cosa gli lasci?
+Na pożegnanie trener daje ci gwizdek z pierwszego meczu. Co mu zostawisz?|Al momento dei saluti il mister ti dà il fischietto della tua prima partita. Tu cosa gli lasci?
 Koszulkę z dedykacją|Una maglia con dedica
 List od całej grupy|Lettera del gruppo
 Droga powrotna|La via del ritorno
@@ -207,21 +207,21 @@ Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiąt
 Przygotuj rodzinny album|Prepara un album di famiglia
 Zróbcie wieczór wspomnień|Fate una serata dei ricordi
 Koperta|La busta
-Oficer ds. uczciwości|Responsabile integrità
-Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Qualcuno offre soldi per regalare un corner apposta. Al messaggio è allegata una foto della porta dello spogliatoio.
+Rzecznik etyki|Responsabile integrità
+Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Qualcuno ti offre soldi per regalare un corner. Al messaggio è allegata una foto della porta dello spogliatoio.
 Zgłoś próbę od razu|Denuncia tutto subito
 Zabezpiecz wiadomość z kapitanem|Salva il messaggio col capitano
 Po zgłoszeniu dostajesz numer sprawy. Ktoś próbuje ustalić, kto przekazał dowody.|Dopo la denuncia ti danno un numero di pratica. Qualcuno cerca di scoprire chi ha consegnato le prove.
 Przekaż nowe wiadomości|Consegna i nuovi messaggi
 Poproś klub o ochronę|Chiedi protezione al club
-Kapitan rozpoznaje ten sam numer u innego gracza. Wspólnie składacie zgłoszenie. Kto ma towarzyszyć juniorowi?|Il capitano riconosce lo stesso numero sul telefono di un altro. Denunciate insieme. Chi accompagna il ragazzo?
+Kapitan rozpoznaje ten sam numer u innego gracza. Wspólnie składacie zgłoszenie. Kto ma towarzyszyć juniorowi?|Il capitano riconosce lo stesso numero sul telefono di un altro compagno. Denunciate insieme. Chi accompagna il ragazzo?
 Idź z nim na rozmowę|Vai con lui al colloquio
 Zaproś klubowego prawnika|Chiama l’avvocato del club
 Śledczy proszą o odtworzenie dnia pierwszego kontaktu. Zespół ma właśnie odprawę.|Gli inquirenti ti chiedono di ricostruire il giorno del primo contatto. La squadra è in riunione tecnica.
 Złóż zeznania na miejscu|Deponi subito
 Przełóż odprawę z trenerem|Sposta la riunione col mister
-W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|In rete gira uno screenshot falso della chat. Il club prepara un comunicato.
-Autoryzuj chronologię|Conferma la cronologia
+W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Sui social gira uno screenshot falso della chat. Il club prepara un comunicato.
+Potwierdź przebieg zdarzeń|Conferma la cronologia
 Poproś o ochronę świadków|Chiedi di proteggere i testimoni
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|Il caso è chiuso. La federazione ti propone di partecipare ai corsi per gli esordienti.
 Opowiedz o presji|Parla della pressione
@@ -312,7 +312,7 @@ Dawny klub wysłał zaproszenie na murawę. W tunelu czeka twój pierwszy trener
 Wyjdźcie razem|Uscite insieme
 Zaproś też juniorów|Invita anche i ragazzi
 Weterani proszą o jeszcze jeden wspólny trening. Zostały wam dwa wolne poranki.|I veterani chiedono un ultimo allenamento insieme. Vi restano due mattine libere.
-Zagrajcie na małe bramki|Partitella a porte piccole
+Zagrajcie na małe bramki|Partitella a porticine
 Wróćcie na pierwsze boisko|Tornate al primo campo
 Na pożegnalnym spotkaniu dziecko pyta, co zabierzesz z szatni na zawsze.|All’incontro d’addio un bambino chiede cosa ti porterai per sempre dallo spogliatoio.
 Podaruj mu koszulkę|Regalagli la maglia
@@ -324,7 +324,7 @@ Uderzaj z daleka|Tira da fuori
 Celny strzał z 18 m lub dalej|Tiro in porta da 18 m o più
 Zatrudnij bramkarza|Impegna il portiere
 Celne strzały|Tiri in porta
-Skończ akcję|Chiudi l’azione
+Wykończ akcję|Chiudi l’azione
 Twój gol|Un tuo gol
 Zacznij od pierwszej minuty|Parti forte dal primo minuto
 Twój gol do przerwy|Un tuo gol nel primo tempo
@@ -345,7 +345,7 @@ Gol lub asysta z ławki|Gol o assist dalla panchina
 Trener przypomina|Il mister ricorda
 Zadanie trenera wykonane.|Compito del mister svolto.
 Zadanie trenera przepadło, ale mecz trwa.|Compito del mister sfumato, ma si gioca ancora.
-Brakuje|Ancora
+Brakuje|Mancano
 Pierwszy kontrakt|Primo contratto
 bez występu|senza giocare
 Regeneracja|Recupero
@@ -354,7 +354,7 @@ występ|presenza
 Występ w kadrze|Presenza in nazionale
 Pensja za występ|Stipendio a partita
 Seria trzech zwycięstw|Tre vittorie di fila
-Opaska kapitana|Fascia di capitano
+Opaska kapitana|Fascia da capitano
 Wypłata|Compenso
 w tym premie dodatkowe|di cui premi extra
 pensja i gole|stipendio e gol
@@ -381,11 +381,11 @@ Nagrywam refren dla kibiców|Registro il ritornello per i tifosi
 Wolne są trzy szafki. Gdzie zostawiasz torbę?|Ci sono tre armadietti liberi. Dove lasci la borsa?
 Obok drugiego debiutanta|Accanto all’altro esordiente
 Przy tablicy taktycznej|Vicino alla lavagna tattica
-Pod flagą fanów|Sotto la bandiera dei tifosi
+Pod flagą kibiców|Sotto la bandiera dei tifosi
 Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?|Hai un quarto d’ora prima del primo allenamento. Come lo usi?
 Gram z chłopakami w dziadka|Torello con i compagni
 Pytam o swoje zadania|Chiedo i miei compiti
-Podpisuję koszulki pod płotem|Firmo maglie alla recinzione
+Podpisuję koszulki przy ogrodzeniu|Firmo maglie alla recinzione
 Klub szykuje film o twoim transferze. Co pokażesz?|Il club prepara un video sul tuo trasferimento. Cosa mostri?
 Pierwsze spotkanie z drużyną|Il primo incontro con la squadra
 Analizę taktyki ze sztabem|L’analisi tattica con lo staff
@@ -405,7 +405,7 @@ Kibicom na prezentacji|Ai tifosi alla presentazione
 Do odjazdu autokaru zostało dziesięć minut.|Mancano dieci minuti alla partenza del pullman.
 Pomagam załadować sprzęt|Aiuto a caricare il materiale
 Oglądam z trenerem akcje rywala|Guardo col mister le azioni degli avversari
-Pozuję do zdjęć przy bramie|Mi faccio le foto al cancello
+Pozuję do zdjęć przy bramie|Mi fermo al cancello per le foto
 Masz wybrać muzykę na pierwszą rozgrzewkę.|Scegli tu la musica del primo riscaldamento.
 Zbieram propozycje od drużyny|Raccolgo le proposte della squadra
 Ustalam rytm ze sztabem|Decido il ritmo con lo staff
@@ -413,7 +413,7 @@ Wybieram hymn z trybun|Scelgo l’inno della curva
 Pierwszy otwarty trening dobiegł końca. Na co masz jeszcze siłę?|Il primo allenamento a porte aperte è finito. Per cosa hai ancora energie?
 Organizuję konkurs poprzeczek|Organizzo la sfida della traversa
 Ćwiczę słabszą nogę z trenerem|Alleno il piede debole col mister
-Gram z dziećmi na małe bramki|Partitella a porte piccole con i bambini
+Gram z dziećmi na małe bramki|Partitella a porticine coi bambini
 Kapitan oddaje ci głos przed wyjściem na murawę.|Prima di entrare in campo il capitano ti lascia la parola.
 Dziękuję za przyjęcie do ekipy|Ringrazio il gruppo per l’accoglienza
 Przypominam plan na pressing|Ripasso il piano per il pressing
@@ -464,7 +464,7 @@ Szukasz swojego stylu|Cerchi il tuo stile
 Po twojej asyście łatwiej nam się zrozumieć.|Dopo il tuo assist ci capiamo meglio.
 Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!|Hai visto il mio taglio prima che partissi. Che palla!
 Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|Teniamo il ritmo. Alla prossima azione mi propongo prima.
-Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.|Smisti bene il gioco. Cercami tra le linee.
+Dobrze rozdzielasz piłki. Szukaj mnie między liniami.|Smisti bene il gioco. Cercami tra le linee.
 Kilka podań nam uciekło. Spróbujmy krócej.|Qualche passaggio ci è scappato. Proviamo più corto.
 Zacznijmy od prostych piłek po ziemi.|Partiamo da palle semplici, rasoterra.
 Twój odbiór dał nam chwilę oddechu.|Il tuo recupero ci ha fatto rifiatare.
@@ -492,7 +492,7 @@ Przewrotka! Piłka przelatuje wysoko nad bramką.|Rovesciata! La palla vola alta
 Mocny strzał z dystansu! Bramkarz wybija na róg.|Bordata da fuori! Il portiere mette in corner.
 Dwójkowa akcja na lewej stronie. Ostatnie podanie jest za mocne.|Uno-due sulla sinistra. L’ultimo passaggio è troppo lungo.
 Nasz pomocnik szuka okienka. Piłka mija bramkę o centymetry!|Il nostro centrocampista cerca il sette. Fuori di centimetri!
-Poprzeczka! Bramkarz rywali tylko odprowadził piłkę wzrokiem.|Traversa! Il portiere avversario ha solo potuto guardare.
+Poprzeczka! Bramkarz rywali tylko odprowadził piłkę wzrokiem.|Traversa! Il portiere avversario può solo guardare.
 Zamieszanie pod bramką rywali. Obrońca wybija sprzed linii!|Mischia nell’area avversaria. Un difensore salva sulla linea!
 Prostopadłe podanie za obronę. Bramkarz jest szybszy.|Filtrante alle spalle della difesa. Il portiere arriva prima.
 Niskie dośrodkowanie przecina pole karne. Nikt nie zamyka akcji.|Cross basso che attraversa l’area. Nessuno ci arriva.
@@ -582,7 +582,7 @@ GOL! Partner dopada do odbitej piłki i trafia!|GOL! Il compagno si avventa sull
 GOL! Pewnie wykorzystany rzut karny.|GOL! Rigore trasformato con sicurezza.
 GOL! Fantastyczny wolej!|GOL! Tiro al volo fantastico!
 GOL!|GOL!
-Piłka odbija się od obramowania i wpada!|La palla bacia il legno ed entra!
+Piłka odbija się od obramowania bramki i wpada!|La palla bacia il legno ed entra!
 Trafiasz do siatki!|La metti in rete!
 Bramkarz przenosi piłkę nad poprzeczką!|Il portiere alza la palla sopra la traversa!
 Bramkarz koniuszkami palców wybija piłkę za słupek!|Il portiere la toglie dal palo con la punta delle dita!
@@ -636,7 +636,6 @@ pozostało|ancora
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś|Conquista un’altra stella. Alla firma ne avevi
 Trener oczekuje 55 pkt zaufania. Przedwczesna prośba kosztuje 2 pkt.|Il mister vuole 55 pt di fiducia. Chiedere troppo presto costa 2 pt.
 Staż w klubie|Militanza nel club
-Gracz meczu|Uomo partita
 Zrealizowane cele trenera|Obiettivi del mister centrati
 osobowość|personalità
 analiza rynku|analisi di mercato
@@ -673,7 +672,7 @@ Gole i asysty w lidze: ponad|Gol e assist in campionato: oltre
 Więcej goli i asyst w lidze niż|Più gol e assist in campionato di
 Kibice +8, sponsorzy|Tifosi +8, sponsor
 Pojedynek w szatni|Duello nello spogliatoio
-stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.|mette una rete di palloni accanto al tuo armadietto. Chi perde la porta fino a fine estate.
+stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.|mette una rete di palloni accanto al tuo armadietto. Chi perde se la porta dietro fino a fine estate.
 Po zeszłym sezonie chce forów|Dopo la scorsa stagione vuole un vantaggio
 na start.|in partenza.
 fory|vantaggio
@@ -681,7 +680,7 @@ Drużyna +7, morale|Squadra +7, morale
 Bez kary|Nessun malus
 Trybuna|La curva
 Derby są nasze|Il derby è nostro
-Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|Il tamburino della prima fila chiede una cosa sola: che quest’anno la città vesta i vostri colori.
+Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|Il tamburista della prima fila chiede una cosa sola: che quest’anno la città vesta i vostri colori.
 Gol lub asysta w wygranych derbach|Gol o assist nei derby vinti
 Tytuł|Titolo
 lub wyżej|o meglio
@@ -773,14 +772,14 @@ Wierność klubowi|Fedeltà al club
 Mistrz kraju|Campione nazionale
 Mistrzostwo najwyższej ligi|Titolo della massima serie
 Korona króla strzelców|Titolo di capocannoniere
-Kryształowy|Re di Cristallo
+Zdobywca Kryształowej Piłki|Re di Cristallo
 Odbiór rywala|Fermato in tackle
 Obrońca zamyka drogę|Il difensore chiude
 Mijasz obrońcę|Salti il difensore
 Niecelne podanie rywali|Passaggio avversario sbagliato
 Udany odbiór!|Bel contrasto!
 Rywale cofają piłkę|Gli avversari arretrano
-Rywal mija cię|Vieni saltato
+Rywal mija cię|Ti saltano
 Analiza|Analisi
 Sztab pyta, co zmienić przy wyjściu spod pressingu.|Lo staff chiede cosa cambiare nell’uscita dal pressing.
 Po przerwie rywale zamykali środek. Trener szuka odpowiedzi.|Nella ripresa gli avversari chiudevano il centro. Il mister cerca una risposta.
@@ -808,7 +807,7 @@ Młody rezerwowy ma dość siedzenia na ławce.|Una giovane riserva non ne può 
 Nowy obrońca wciąż gubi się przy zmianach krycia.|Il nuovo difensore si perde ancora nei cambi di marcatura.
 Jeden z kolegów mówi, że nikt nie słucha jego podpowiedzi.|Un compagno dice che nessuno ascolta i suoi consigli.
 Bramkarz nie może przestać myśleć o straconych golach.|Il portiere non smette di pensare ai gol presi.
-Kolega czyta o sobie złośliwe komentarze w internecie.|Un compagno legge commenti cattivi su di sé in rete.
+Kolega czyta o sobie złośliwe komentarze w internecie.|Un compagno legge commenti cattivi su di sé sui social.
 Zawodnik z akademii boi się odezwać na odprawie.|Un ragazzo del vivaio ha paura di parlare in riunione tecnica.
 Zostań z nim po treningu|Resta con lui dopo l’allenamento
 Poproś kapitana o wsparcie|Chiedi aiuto al capitano
@@ -863,7 +862,7 @@ Po meczu w szatni panuje niezręczna cisza.|Dopo la partita nello spogliatoio c�
 Kibice pytają, dlaczego nie udało się wygrać.|I tifosi chiedono perché non è arrivata la vittoria.
 Stacja telewizyjna szuka przyczyn słabego wyniku.|Una TV cerca le cause del brutto risultato.
 W autobusie trwa spór o niewykorzystane okazje.|Sul pullman si litiga per le occasioni sprecate.
-W sieci pojawia się ostra krytyka gry zespołu.|In rete piovono critiche dure sul gioco della squadra.
+W sieci pojawia się ostra krytyka gry zespołu.|Sui social piovono critiche dure sul gioco della squadra.
 Klubowa kamera czeka na twój komentarz do wyniku.|La telecamera del club aspetta il tuo commento sul risultato.
 Weź odpowiedzialność|Mettici la faccia
 Stań w obronie zespołu|Difendi la squadra
@@ -882,7 +881,7 @@ Weź ze sobą kolegę z drużyny|Porta con te un compagno
 Prześlij pamiątki z klubu|Manda dei ricordi del club
 Klubowe media|Media del club
 Klub kręci film z dnia meczowego.|Il club gira un film sul giorno della partita.
-Ekipa dokumentalna pyta, komu poświęcić kolejny odcinek.|Una troupe di documentari chiede a chi dedicare la prossima puntata.
+Ekipa dokumentalna pyta, komu poświęcić kolejny odcinek.|Una troupe di documentaristi chiede a chi dedicare la prossima puntata.
 Fotograf planuje serię zdjęć zza kulis.|Un fotografo prepara una serie di scatti dietro le quinte.
 Na jubileusz klubu powstaje album o ludziach wokół drużyny.|Per l’anniversario del club nasce un album sulle persone intorno alla squadra.
 Lokalna gazeta szuka bohaterów szatni.|Il giornale locale cerca gli eroi dello spogliatoio.
@@ -925,7 +924,7 @@ Na podwórku, gdzie zaczynałeś grać, zamykają boisko. Sąsiedzi skarżą si�
 Zaproponuj ciche godziny|Proponi orari di silenzio
 Zbierz ekipę do remontu|Raduna gente per i lavori
 Ustaliliście godziny gry. Dwie grupy chcą ten sam termin tuż po szkole.|Avete fissato gli orari di gioco. Due gruppi vogliono lo stesso turno, appena dopo la scuola.
-Ułóż grafik z trenerem|Fai i turni con il mister
+Ułóż grafik z trenerem|Stabilisci i turni col mister
 Zagrajcie mieszany turniej|Giocate un torneo misto
 Nowe siatki tłumią hałas. Brakuje kogoś do poprowadzenia pierwszych zajęć.|Le nuove reti attutiscono il rumore. Manca qualcuno che guidi il primo allenamento.
 Poprowadź rozgrzewkę|Guida il riscaldamento
@@ -949,12 +948,12 @@ Rozrysuj ruch bez piłki|Disegna i movimenti senza palla
 Pokaż akcję w pełnym tempie|Mostra l’azione a tutta velocità
 Rezerwowi przygotowali własną cieszynkę. Chcą ją przećwiczyć po zajęciach.|Le riserve hanno preparato un’esultanza tutta loro. Vogliono provarla dopo la seduta.
 Zostań na próbę|Resta per la prova
-Zaproś całą jedenastkę|Chiama tutti gli undici
+Zaproś całą jedenastkę|Chiama tutti e undici
 W drodze|In viaggio
 Autokar utknął w korku. Do hotelu są jeszcze trzy godziny, a chłopaki nie mogą zasnąć.|Il pullman è bloccato nel traffico. All’hotel mancano tre ore e i ragazzi non riescono a dormire.
 Zaproponuj quiz o klubie|Proponi un quiz sul club
 Poproś o ciszę i zgaś światło|Chiedi silenzio e spegni la luce
-Quiz wygrywa nowy obrońca. Nikt nie wiedział, że jego dziadek tu grał.|Il quiz lo vince il nuovo difensore. Nessuno sapeva che suo nonno ha giocato qui.
+Quiz wygrywa nowy obrońca. Nikt nie wiedział, że jego dziadek tu grał.|Il quiz lo vince il nuovo difensore. Nessuno sapeva che suo nonno aveva giocato qui.
 Poszukajcie zdjęć w archiwum|Cercate le foto in archivio
 Nagrajcie rozmowę z dziadkiem|Registrate una chiacchierata col nonno
 Po spokojnym powrocie kapitan chce na stałe wydzielić cichą strefę.|Dopo un ritorno tranquillo il capitano vuole una zona silenzio fissa.
@@ -987,7 +986,7 @@ Pomóż przy bagażach|Dai una mano con i borsoni
 Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|Il capitano ti ha svelato che il giro della mattina lo decidono i nuovi. Stavolta piove.
 Zaplanuj krótką pętlę|Scegli un giro breve
 Zaproponuj rozruch w hotelu|Proponi il risveglio muscolare in hotel
-Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|Il team manager ricorda la mano con i borsoni. Ti fa scegliere tra due numeri per gli allenamenti.
+Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|Il team manager non ha dimenticato il tuo aiuto con i borsoni. Ti fa scegliere tra due numeri per gli allenamenti.
 Wybierz numer z debiutu|Scegli il numero dell’esordio
 Ustąp pierwszeństwa juniorowi|Lascia scegliere prima un ragazzo
 Z opaską|Con la fascia
@@ -1141,7 +1140,7 @@ Podczas rozmowy wideo brat zauważa puste ściany. Chce wysłać ci pamiątki z 
 Poproś o zdjęcie drużyny|Chiedi la foto di squadra
 Wybierz szalik z pierwszego wyjazdu|Scegli la sciarpa della prima trasferta
 Pierwszy start w Europie|Esordio in Europa
-Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.|Prima del ritorno dalla partita europea l’addetto stampa ti chiede un breve video. Hai tempo per una sola ripresa.
+Przed powrotem z europejskiego meczu rzecznik prosi o krótką relację. Masz czas na jedno ujęcie.|Prima del rientro dalla trasferta europea l’addetto stampa ti chiede un breve video. Hai tempo per una sola ripresa.
 Pokaż pracę sztabu|Mostra lo staff al lavoro
 Podejdź do sektora gości|Vai sotto il settore ospiti
 Nagranie z fizjoterapeutą ma więcej odsłon niż skrót meczu. Klub prosi o ciąg dalszy.|Il video col fisioterapista ha più visualizzazioni degli highlights. Il club vuole il seguito.
@@ -1185,7 +1184,7 @@ nie przepuść rywali|non far passare nessuno
 Rzut karny|Rigore
 Wolej|Al volo
 piłka spada przed polem karnym|la palla scende al limite dell’area
-Krytyczny błąd|Errore grave
+Fatalne|Errore grave
 Nieudane|Sbagliato
 Przeciętne|Discreto
 Dobre|Buono
@@ -1206,9 +1205,8 @@ Po słupku obok bramki|Palo e fuori
 Po poprzeczce poza bramką|Traversa e fuori
 Nad poprzeczką|Sopra la traversa
 Obok bramki|A lato
-Obramowanie!|Legno!
+Obramowanie bramki!|Legno!
 Chwyt|Presa
-Końce palców!|Punta delle dita!
 Wypuścił piłkę!|Non trattiene!
 Blok|Murato
 Dobitka!|Ribattuta!
@@ -1234,7 +1232,7 @@ mecz pauzy|salti un turno
 Strzał na bramkę|Tiri in porta
 Podanie w środku pola|Passaggio a centrocampo
 Pojemność nieznana|Capienza sconosciuta
-do 20 gier|fino a 20 gare
+do 20 meczów|fino a 20 gare
 Poziom ligi|Livello campionato
 Spełniony|Raggiunto
 lub 2.|o 2.
@@ -1254,7 +1252,7 @@ Staż|Esperienza
 Gracz|Giocatore
 Bez utraty zaufania przy prośbie o transfer|Nessuna perdita di fiducia se chiedi il trasferimento
 Brak klauzuli|Nessuna clausola
-Seria w klubie|Serie nel club
+Seria wygranych|Serie nel club
 Za występ|Per presenza
 Za każdą bramkę|Per gol
 Za każdą asystę|Per assist
@@ -1300,7 +1298,7 @@ Zakupy i decyzje|Acquisti e decisioni
 Cel trenera|Obiettivo del mister
 w lidze|in campionato
 Wypłata na koniec sezonu|Pagamento a fine stagione
-Do celu|Al traguardo
+Do celu|Da fare
 Jak trener ustala cel?|Come sceglie l’obiettivo il mister?
 Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta. Liczy się tylko liga. Od kolejnego sezonu trener uwzględnia wynik i minuty w lidze z poprzedniego roku oraz OVR. Premia to 2,5 pensji za mecz, minimum 500 zł, zaokrąglona do setek.|L’attaccante segna, l’ala mette insieme gol e assist, il centrocampista serve assist e il difensore tiene la porta inviolata. Conta solo il campionato. Dalla stagione successiva il mister guarda anche numeri e minuti in campionato dell’anno prima e l’OVR. Il premio vale 2,5 stipendi a partita, minimo 500 zł, arrotondato alle centinaia.
 do końca|fino al
@@ -1320,13 +1318,13 @@ Kontrakt i transfer|Contratto e trasferimento
 umowa do końca|contratto fino al
 Rola|Ruolo
 Twoja rola w klubie|Il tuo ruolo nel club
-Skład, opaska kapitana i stałe fragmenty|Formazione, fascia di capitano e calci piazzati
+Skład, opaska kapitana i stałe fragmenty|Formazione, fascia da capitano e calci piazzati
 Twoja rola w reprezentacji|Il tuo ruolo in nazionale
 występy|presenze
 Relacje w klubie|Rapporti nel club
 Kto w ciebie wierzy i jak zbudować zaufanie|Chi crede in te e come guadagnarti la fiducia
 Zbuduj zaufanie|Conquista fiducia
-Życie|Vita
+Życie|Privato
 Życie prywatne|Vita privata
 Wolny wieczór: bliscy, drużyna albo nauka|Serata libera: i tuoi cari, la squadra o lo studio
 Finanse|Finanze
@@ -1341,9 +1339,9 @@ Premia lojalnościowa|Premio fedeltà
 Występy w klubie|Presenze nel club
 odpadł|eliminato
 za występ|a presenza
-Duża szansa|Chance alta
-Średnia szansa|Chance media
-Mała szansa|Chance bassa
+Duża szansa|Buone chance
+Średnia szansa|Qualche chance
+Mała szansa|Poche chance
 Stała|Fissa
 Wyniki|Risultati
 Pensja o 20% niższa. W zamian premia za wygraną i asystę.|Stipendio più basso del 20%. In cambio premi per vittorie e assist.
@@ -1352,7 +1350,7 @@ Ta sama kwota za każdy występ.|La stessa cifra per ogni presenza.
 Cierpliwość klubu|Pazienza del club
 Słuchamy. O czym chcesz porozmawiać?|Ti ascoltiamo. Di cosa vuoi parlare?
 Wszystko omówione. Możesz podpisać umowę.|È tutto definito. Puoi firmare il contratto.
-Sposób wypłaty|Tipo di paga
+Sposób wypłaty|Tipo di stipendio
 Każdy temat poruszysz raz. Trzy odmowy kończą rozmowy, ale ustalone warunki zostają.|Ogni tema si affronta una volta sola. Tre rifiuti chiudono la trattativa, ma i punti concordati restano.
 Po 12 występach|Dopo 12 presenze
 Wypożyczenie do lata|Prestito fino all’estate
@@ -1401,7 +1399,6 @@ Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|I nuovi tifosi pa
 Skąd te oferty?|Perché queste offerte?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|I club guardano gol, assist, voti, premi e livello del tuo campionato. Una grande stagione attira squadre più forti anche se l’OVR è ancora basso. Più è grande il divario tra la forza del club e il tuo OVR, più è modesto il ruolo di partenza. Ogni contratto si può trattare prima della firma.
 Rozgrywki|Competizioni
-złoty but|scarpa d’oro
 Historia świata|Albo d’oro mondiale
 Historia klubu|Storia del club
 Historia kadry|Storia della nazionale
@@ -1446,7 +1443,7 @@ Rozpocznij karierę|Inizia la carriera
 Kapitan klubu|Capitano del club
 Symuluj mecz|Simula la partita
 Wznów mecz|Riprendi partita
-Graj mecz|Gioca partita
+Zagraj mecz|Gioca partita
 Karnacja|Carnagione
 Jasna|Chiara
 Brzoskwiniowa|Pesca
@@ -1520,7 +1517,7 @@ Do następnego meczu|Fino alla prossima partita
 Jak to działa?|Come funziona?
 Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Il capitano guadagna 100 zł in più a presenza. Mentre miri può spostare un compagno fino a 6 metri.
 Powołanie|Convocazione
-W formie na kadrę|Forma da nazionale
+Reprezentacyjna forma|Forma da nazionale
 Warunki spełnione|Condizioni raggiunte
 Forma ligowa|Forma in campionato
 Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.|In prima e seconda serie bastano 45 pt di reputazione o la media 8,0 nelle ultime cinque presenze di campionato. In terza serie la convocazione non arriva, qualunque sia il Paese. Contano abilità, forma, gol, popolarità, tifosi e sponsor. La fiducia del ct pesa nella scelta del capitano.
@@ -1576,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Come funziona il tempo libero?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Fra una partita e l’altra hai una sola serata libera: per i tuoi cari, per un compagno o per lo studio. Il legame con la famiglia si indebolisce dopo 8 partite senza vedersi, con Igor dopo 10, in coppia dopo 4. A zero la storia finisce.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Dai 18 anni e con 65 pt potete andare a vivere insieme. Dopo due stagioni e con 85 pt puoi farle la proposta. Il matrimonio dà 2 pt di morale dopo la partita.
-Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Lo stile di gioco cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Lo stile di gioco cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
 Znacie się z poprzedniego klubu|Vi conoscete dal club precedente
 W klubie od sezonu|Nel club dalla stagione
 Zapamięta cię, gdy odejdzie do większego klubu|Si ricorderà di te quando andrà in un club più grande
@@ -1603,7 +1600,7 @@ Jak działa wizerunek?|Come funziona l’immagine?
 Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.|Non ci sono risposte sbagliate. Ma lo stesso atteggiamento pesa in modo diverso dopo una vittoria e dopo una sconfitta. I tifosi ricordano le promesse, e ogni immagine apre una storia tutta sua.
 Gotowy do gry|Pronto a giocare
 Zdrowie|Salute
-Pauzy w karierze|Stop in carriera
+Opuszczone mecze|Stop in carriera
 Pauza|Stop
 Mecze z zapasem energii|Partite con energia di riserva
 Jak dłużej utrzymać szybkość?|Come restare veloci più a lungo?
@@ -1633,11 +1630,11 @@ Najbliższe medale|Medaglie vicine
 Pozostałe zdarzenia|Altri eventi
 Dodatkowy argument w negocjacjach|Un argomento in più nella trattativa
 Atrakcyjność dla sponsorów|Appeal per gli sponsor
-premia za styl|premio di stile
+premia za styl|bonus di stile
 Osobowość|Personalità
 ostatnie 10 występów|ultime 10 presenze
-Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.|Gioca tre partite e arriva a 20 pt in un tratto. Lo stile dominante dà un premio dalla partita successiva.
-W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.|In partita vale solo lo stile che avevi al fischio d’inizio. Il premio si prende una volta a gara, fino al limite di 100 pt.
+Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.|Gioca tre partite e arriva a 20 pt in un tratto. Lo stile dominante dà un bonus dalla partita successiva.
+W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.|In partita vale solo lo stile che avevi al fischio d’inizio. Il bonus si prende una volta a gara, fino al limite di 100 pt.
 Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.|Il tratto dominante apre storie in più. Le sbloccano anche gli altri tratti da 40 pt, e il Ribelle da 10. Lo stile da solo non aumenta l’OVR.
 Zgranie w kadrze|Intesa in nazionale
 Celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole wpływają na ruch partnerów i celność ich strzałów.|Passaggi riusciti, assist e contrasti nelle ultime sei partite e la fiducia nel gruppo influiscono sui movimenti dei compagni e sulla precisione dei loro tiri.
@@ -1825,7 +1822,7 @@ Sprawdź wszystko drugi raz|Ricontrolla tutto
 Matura zdana|Maturità superata
 możesz iść na studia|puoi andare all’università
 Pierwsze klucze|Le prime chiavi
-Klucze do wynajętego mieszkania leżą na blacie. W środku są tylko materac i echo.|Le chiavi dell’appartamento in affitto sono sul bancone. Dentro ci sono solo un materasso e l’eco.
+Klucze do wynajętego mieszkania leżą na blacie. W środku są tylko materac i echo.|Le chiavi dell’appartamento in affitto sono sul piano della cucina. Dentro ci sono solo un materasso e l’eco.
 Wprowadź się dzisiaj|Trasferisciti oggi
 Zostań jeszcze rok z rodzicami|Resta un altro anno con i tuoi
 Po tygodniu w lodówce masz tylko izotoniki. Pod drzwiami stoi torba od mamy, a w niej sześć pudełek z obiadem.|Dopo una settimana in frigo hai solo integratori. Alla porta c’è una borsa della mamma con sei pranzi pronti.
@@ -1899,7 +1896,7 @@ Zjazd klasowy wypada trzy dni przed meczem. Ktoś pisze na grupie: „Gwiazda i 
 Wpadnij na dwie godziny|Passa per due ore
 Nagraj powitanie z całą szatnią|Registra un saluto con tutto lo spogliatoio
 Dwudzieste pierwsze urodziny|Il ventunesimo compleanno
-„Koniec talentu, pora na piłkarza” – tak brzmi tytuł w dniu twoich 21. urodzin. Ktoś przykleił go w szafce.|„Basta talento, ora serve il calciatore” – dice il titolo nel giorno dei tuoi 21 anni. Qualcuno te l’ha attaccato nell’armadietto.
+„Koniec talentu, pora na piłkarza” – tak brzmi tytuł w dniu twoich 21. urodzin. Ktoś przykleił go w szafce.|„Finito il tempo della promessa, ora serve il calciatore” – dice il titolo nel giorno dei tuoi 21 anni. Qualcuno te l’ha attaccato nell’armadietto.
 Podpiszcie go całą szatnią|Fatelo firmare a tutti
 Obiecaj trenerowi, że to potwierdzisz|Prometti al mister di dimostrarlo
 Pierwszy gwizdek|Il primo fischio
@@ -2021,7 +2018,7 @@ Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek
 Pomóż mu w kuchni|Aiutalo in cucina
 Zanieś talerz ochronie stadionu|Porta un piatto ai custodi dello stadio
 Przerwa letnia|Pausa estiva
-Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.|I primi giorni liberi da mesi. Igor ha una tenda e due biglietti del treno. Il club ha un ritiro individuale.
+Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.|I primi giorni liberi da mesi. Igor ha una tenda e due biglietti del treno. Il club ti offre un ritiro personalizzato.
 Jedź pod namiot|Vai in tenda
 Zostań na obozie|Resta in ritiro
 Plaża z bliskimi albo trzy tygodnie z trenerem od szybkości. Przerwa jest tylko jedna.|La spiaggia con i tuoi cari o tre settimane col preparatore della velocità. La pausa è una sola.
@@ -2082,7 +2079,7 @@ Następny projekt w przyszłym sezonie|Il prossimo progetto la prossima stagione
 Klub z dzieciństwa|Il club dell’infanzia
 twoja firma|la tua attività
 Liga|Campionato
-Miejsce|Posto
+Miejsce|Posizione
 Siła|Forza
 Grasz tam, gdzie wszystko się zaczęło.|Giochi dove tutto è cominciato.
 Klub ma już wszystko, co mogą dać pieniądze. Reszta zależy od piłkarzy.|Il club ha già tutto quello che i soldi possono dare. Il resto dipende dai giocatori.
@@ -2191,7 +2188,7 @@ Czas tylko dla was|Tempo solo per voi due
 Zaplanuj coś specjalnego|Organizza qualcosa di speciale
 Pierwsze spotkanie|Primo incontro
 Rocznica związku|Anniversario di coppia
-zaplanuj wieczór w zakładce Klub|organizza una serata nella scheda Club
+zaplanuj wieczór w zakładce Klub|organizza una serata nella sezione Club
 Brakuje czasu dla bliskich|Poco tempo per i tuoi cari
 POWTÓRKA|REPLAY
 Dotknij, aby pominąć|Tocca per saltare
@@ -2202,7 +2199,7 @@ w karierze|in carriera
 Nie udało się zapisać przebiegu meczu|Impossibile salvare la partita
 Druga żółta! Opuszczasz boisko.|Secondo giallo! Lasci il campo.
 Czerwona kartka! Gramy w osłabieniu.|Rosso! Giochiamo in inferiorità numerica.
-Spóźniony odbiór. Żółta kartka.|Contrasto in ritardo. Ammonito.
+Spóźnione wejście. Żółta kartka.|Contrasto in ritardo. Ammonito.
 Trener musi cię zmienić.|Il mister deve sostituirti.
 Faul przy odbiorze.|Fallo nel contrasto.
 Moja drużyna|La mia squadra
@@ -2241,15 +2238,15 @@ omiń mur|supera la barriera
 uderz z powietrza|calcia al volo
 pokonaj bramkarza|batti il portiere
 tylko podanie|solo passaggio
-reaguj szybko|sii rapido
+reaguj szybko|fai in fretta
 wyceluj główkę|mira di testa
 dośrodkuj w pole karne|crossa in area
-naciągnij strzałkę|tira la freccia
+naciągnij strzałkę|trascina la freccia
 Piłka w powietrzu|Palla a mezz’aria
 uderz z woleja|calcia al volo
 Pod bramką|Sotto porta
 strzelaj albo podaj do partnera|tira o passa al compagno
-Naciągnij strzałkę w stronę bramki lub partnera|Tira la freccia verso la porta o un compagno
+Naciągnij strzałkę w stronę bramki lub partnera|Trascina la freccia verso la porta o un compagno
 Obrona|Difesa
 odbierz piłkę przed linią|ruba palla prima della linea
 Drybling 1 na|Dribbling 1 contro
@@ -2312,7 +2309,7 @@ Zostań twarzą firmy|Mettici la faccia
 Zysk wyższy o 60%. Kibice −5, wymaga 70 pkt u kibiców.|Utile più alto del 60%. Tifosi −5, servono 70 pt con i tifosi.
 Nowe stroje i piłki|Nuovi completi e palloni
 Boisko ze sztuczną trawą|Campo in sintetico
-Akademia dla dzieci|Accademia per bambini
+Akademia dla dzieci|Vivaio per i più piccoli
 Nowa trybuna|Nuova tribuna
 Sztab i skauci|Staff e osservatori
 Baza treningowa|Centro sportivo
@@ -2357,7 +2354,7 @@ Kontra 4 na 3, podaj|4 contro 3, passala
 Kontra! Czterech naszych na trzech rywali!|Contropiede! Quattro dei nostri contro tre!
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Intercetto a centrocampo e siamo in superiorità. Le fasce sono libere!
 Znajdź wolnego partnera|Trova l’uomo libero
-Rywale kryją jeden na jednego. Kto się urwał?|Gli avversari marcano a uomo. Chi si è smarcato?
+Rywale kryją jeden na jeden. Kto się urwał?|Gli avversari marcano a uomo. Chi si è smarcato?
 Każdy nasz ma swojego obrońcę. Prawie każdy.|Tutti i nostri hanno un difensore addosso. Quasi tutti.
 Dorzuć za plecy obrony|Palla dietro la difesa
 Linia obrony rywali stoi prawie na środku boiska. Za nią same wolne metry!|La loro difesa è quasi a metà campo. Alle spalle c’è una prateria!
@@ -2395,7 +2392,7 @@ Własne boisko|Il nostro campo
 Wychowankowie chcą obejrzeć twój mecz. Przed wyjazdem planują zbiórkę na remont szatni.|I tuoi ragazzi vogliono vedere la tua partita. Prima del viaggio organizzano una raccolta per rifare lo spogliatoio.
 Wesprzyj lokalny futbol|Sostieni il calcio locale
 Przekaż koszulkę na aukcję|Metti all’asta la maglia
-Inwestycje w akademię lub fundację|Investimenti nell’accademia o nella fondazione
+Inwestycje w akademię lub fundację|Investimenti nel settore giovanile o nella fondazione
 Po drugiej stronie|Dall’altra parte
 Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.|Dopo la sconfitta il rivale ti manda la foto del risultato. Nello spogliatoio cala il silenzio.
 Poprowadź zespół do dwóch zwycięstw|Porta la squadra a due vittorie
@@ -2411,7 +2408,7 @@ Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć p
 Obiecaj więcej wygranych pojedynków|Prometti più duelli vinti
 Zaproponuj zmianę krycia|Proponi di cambiare marcatura
 Nowy lider|Nuovo leader
-Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.|Il veterano ti chiede una mano con le ali più giovani. Vuole che tu mostri loro come si fa l’ultimo passaggio.
+Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.|Il veterano ti chiede una mano con le ali più giovani. Vuole che tu mostri loro come si fa l’ultimo passaggio.
 Postaw sobie cel asyst|Fissa un obiettivo di assist
 Poprowadź odprawę|Guida la riunione tecnica
 Pod flagą|Sotto la bandiera
@@ -2708,7 +2705,7 @@ stawia go na środku: „Tak wyglądała druga połowa. Grałeś sam”.|la mett
 Dołóż dziesięć pozostałych|Aggiungi le altre dieci
 Pokaż mu wynik|Mostragli il risultato
 Przeciek|La talpa
-Wasz skład trafił do internetu na dwie godziny przed odprawą. Trener stawia na stole koszyk i prosi o telefony.|La vostra formazione è finita in rete due ore prima della riunione tecnica. Il mister posa sul tavolo un cestino e chiede i telefoni.
+Wasz skład trafił do internetu na dwie godziny przed odprawą. Trener stawia na stole koszyk i prosi o telefony.|La vostra formazione è finita online due ore prima della riunione tecnica. Il mister posa sul tavolo un cestino e chiede i telefoni.
 Oddaj swój jako pierwszy|Consegna il tuo per primo
 Poproś o rozmowę bez trenera|Chiedi di parlarne senza il mister
 Na korytarzu|Nel corridoio
@@ -2738,7 +2735,7 @@ czeka na ciebie w tunelu. Kiedyś dzieliliście szatnię, dziś graliście przec
 Wymieńcie się koszulkami|Scambiatevi le maglie
 Umówcie się na kolację|Organizzate una cena
 Twarz zegarka|Il volto dell’orologio
-Producent zegarków szuka kogoś, kto patrzy w obiektyw tak jak w oczy bramkarza. Pomyślał o tobie.|Una casa di orologi cerca qualcuno che guardi l’obiettivo come si guarda un portiere negli occhi. Ha pensato a te.
+Producent zegarków szuka kogoś, kto patrzy w obiektyw tak jak w oczy bramkarza. Pomyślał o tobie.|Una marca di orologi cerca qualcuno che guardi l’obiettivo come si guarda un portiere negli occhi. Ha pensato a te.
 Zagraj w reklamie sam|Gira lo spot da solo
 Weź do niej całą szatnię|Portaci tutto lo spogliatoio
 Szalik z twoim nazwiskiem|La sciarpa col tuo nome
@@ -2807,7 +2804,7 @@ Wycofaj piłkę do partnera albo strzelaj|Mettila dietro per il compagno o tira
 Dochodzisz do linii końcowej|Arrivi sul fondo
 Partnerzy wbiegają na jedenasty metr!|I compagni attaccano il dischetto!
 Dobitka|Ribattuta
-bramkarz poza pozycją|portiere fuori posizione
+bramkarz źle ustawiony|portiere fuori posizione
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|Tiro del compagno, il portiere respinge proprio sui tuoi piedi!
 Kontra|Contropiede
 trzech na dwóch|tre contro due
@@ -2861,7 +2858,7 @@ Bursa klubowa|Convitto del club
 Energia +6 po meczu|Energia +6 dopo la partita
 Mieszkanie|Appartamento
 Energia +8 po meczu zamiast bonusu bursy|Energia +8 dopo la partita invece del bonus del convitto
-Galeria|Galleria
+Galeria|Quadri
 Sponsorzy +2 po meczu z aktywną umową|Sponsor +2 dopo la partita con un contratto attivo
 Osobiste|Personali
 Słuchawki|Cuffie
@@ -2928,7 +2925,7 @@ Odblokuj|Sblocca
 Załóż|Indossa
 Kup|Compra
 Na nogach|Ai piedi
-Blokada|Bloccato
+Zamknięte|Bloccato
 Szewc|Calzolaio
 Trwałość|Durata
 Napraw|Ripara
@@ -2962,7 +2959,7 @@ Zaplecze|Strutture
 Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.|Il tuo posto per lavorare. Lo compri una volta e vale fino a fine carriera.
 Dziedzictwo|Eredità
 Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.|Fai crescere il calcio locale. Ogni livello è un nuovo progetto. Le spese non aumentano l’OVR.
-Akademia juniorów|Accademia giovanile
+Akademia juniorów|Settore giovanile
 Fundacja sportowa|Fondazione sportiva
 Poziom|Livello
 morale +4, po asyście drużyna +1 za poziom (do 3)|morale +4, dopo un assist, squadra +1 per livello (fino a 3)
@@ -3136,7 +3133,7 @@ Chroń kolegów przed krytyką|Proteggi i compagni dalle critiche
 Kibice nagrywają podcast o kulisach meczów.|I tifosi registrano un podcast sul dietro le quinte delle partite.
 Przyjdź do studia|Vai in studio
 Nagrajcie wspólne pozdrowienia|Registrate un saluto insieme
-W sieci krąży fałszywy cytat z wywiadu.|In rete gira una frase falsa attribuita a una tua intervista.
+W sieci krąży fałszywy cytat z wywiadu.|Sui social gira una frase falsa attribuita a una tua intervista.
 Opublikuj sprostowanie|Pubblica una smentita
 Poproś rzecznika o pomoc|Chiedi aiuto all’ufficio stampa
 Kamery dokumentalistów trafiają do klubu.|Una troupe di documentaristi arriva al club.
@@ -3233,12 +3230,11 @@ Wszystkie relacje na 100%|Tutti i rapporti al 100%
 Forma|Forma
 Praca z fizjoterapeutą|Lavoro col fisioterapista
 Odzyskane zaufanie|Fiducia ritrovata
-Słowo honoru|Parola d’onore
 Cele trenera|Obiettivi del mister
 Powrót po urazie|Rientro dall’infortunio
 Rocznice razem|Anniversari insieme
 Czas we dwoje|Tempo per due
-W dobrej kondycji|In piena forma
+Mecze z rzędu z zapasem energii|In piena forma
 Wychowankowie i fundacja|Allievi e fondazione
 Powrót do domu|Ritorno a casa
 Własne firmy|Le tue attività
@@ -3250,7 +3246,7 @@ Mecze z premią za wygraną|Partite con premio vittoria
 Nowy rozdział w klubie|Nuovo capitolo in un club
 Bliskie więzi|Legami stretti
 Długie historie|Storie lunghe
-Po latach|Anni dopo
+Znajomość na lata|Anni dopo
 Bez niecelnego podania (min. 3)|Nessun passaggio sbagliato (min. 3)
 Asysta i odbiór w meczu|Assist e contrasto vinto in una partita
 Gole głową|Gol di testa
@@ -3260,7 +3256,7 @@ Mecze z co najmniej 2 asystami|Partite con almeno 2 assist
 Zgranie w klubie|Intesa nel club
 Zgranie reprezentacji|Intesa in nazionale
 Wątki osobowości|Storie di carattere
-Premie za styl|Premi di stile
+Premie za styl|Bonus di stile
 Odznaki|Distintivi
 Ukryty medal|Medaglia nascosta
 Zdobyte medale|Medaglie vinte
@@ -3300,7 +3296,7 @@ Skauci oglądali cię kilka razy. Chcemy dać ci szansę.|I nostri osservatori t
 Wyższa pensja|Stipendio più alto
 Premia za gola|Premio gol
 Kwota za podpis|Premio alla firma
-Mocniejsza rola|Ruolo più importante
+Ważniejsza rola|Ruolo più importante
 Dłuższy kontrakt|Contratto più lungo
 Spotkajmy się w połowie. Tyle możemy dać.|Veniamoci incontro. Di più non possiamo dare.
 Zgoda. Zależy nam na tobie.|Affare fatto. Teniamo a te.
@@ -3355,7 +3351,7 @@ Wywiad po meczu życia|Intervista dopo la partita della vita
 Strzelasz, a wszyscy patrzą tylko na ciebie. Kto jest dziś bohaterem?|Segni e tutti guardano solo te. Chi è l’eroe di oggi?
 Miałem szczęście do piłek|Mi sono arrivati i palloni giusti
 Przyzwyczajcie się do tego widoku|Abituatevi a questo spettacolo
-Cała jedenastka i ławka|Tutti gli undici e la panchina
+Cała jedenastka i ławka|Tutti e undici, più la panchina
 Zapytajcie bramkarza rywali|Chiedetelo al loro portiere
 Trybuny skandowały twoje nazwisko przez dziesięć minut. Co wtedy czujesz?|Lo stadio ha scandito il tuo nome per dieci minuti. Cosa senti in quei momenti?
 Że jestem u siebie|Che sono a casa mia
@@ -3463,7 +3459,7 @@ Nie. Od wczoraj oglądam sufit|No. Da ieri fisso il soffitto
 Rywal nie da nam spać na boisku|In campo non ci faranno dormire
 W autokarze wszyscy żartują. To dobry znak|Sul pullman scherzano tutti. È un buon segno
 Kapitan rywali mówi, że niewiele o tobie słyszał. Odpowiesz mu?|Il loro capitano dice di aver sentito parlare poco di te. Gli rispondi?
-Przedstawimy się wynikiem|Ci presenteremo col risultato
+Przedstawimy się wynikiem|Ci faremo conoscere col risultato
 Nie czytałem|Non l’ho letto
 Ma prawo. Muszę dać mu powód|Ci sta. Devo dargli un motivo
 Niech zapyta o nas po meczu|Chieda di noi dopo la partita
@@ -3473,7 +3469,7 @@ My|Noi
 Dowiemy się po pierwszym kwadransie|Lo sapremo dopo il primo quarto d’ora
 Ci, którzy dłużej będą biegać razem|Chi riuscirà a correre insieme più a lungo
 Jaki masz rytuał przed takim meczem?|Che rito hai prima di una partita così?
-Dzwonię do taty i oboje udajemy spokój|Chiamo papà e facciamo tutti e due finta di essere calmi
+Dzwonię do taty i obaj udajemy spokój|Chiamo papà e facciamo tutti e due finta di essere calmi
 Szukam kluczy do mieszkania|Cerco le chiavi di casa
 Siadamy w kole i nikt nic nie mówi|Ci sediamo in cerchio e nessuno dice niente
 Czyszczę buty sam, jak w akademii|Mi pulisco gli scarpini da solo, come nelle giovanili
@@ -3514,7 +3510,7 @@ kibice +6, morale|tifosi +6, morale
 Gazety cytują twoją obietnicę z wywiadu|I giornali rispolverano la promessa della tua intervista
 Przed mikrofonem|Davanti al microfono
 Słowo z wywiadu|Promessa in intervista
-Twarze w mediach|Volti nei media
+Wizerunki w mediach|Volti nei media
 Słońce|Sole
 Mgła|Nebbia
 Deszcz|Pioggia
@@ -3547,7 +3543,7 @@ Bramkarz|Portiere
 Zawodnik meczu|Migliore in campo
 Dwumecz|Doppia sfida
 Rzuty karne|Calci di rigore
-Zdobywasz|Trofeo vinto:
+Trofeum zdobyte:|Trofeo vinto:
 Ulubieniec|Beniamino
 Ikona|Icona
 Legenda|Leggenda
@@ -3579,13 +3575,13 @@ Czyste konta|Porte inviolate
 Asysty|Assist
 Gole|Gol
 Młody zawodnik roku|Giovane dell’anno
-Gracz klubu|MVP del club
-Gracz ligi|MVP del campionato
+Najlepszy w klubie|MVP del club
+Najlepszy w lidze|MVP del campionato
 Piłkarz roku|Giocatore dell’anno
 Drugie ligi|Serie cadette
 Trzecie ligi|Terze serie
 Kto zostaje Piłkarzem roku?|Chi è il Giocatore dell’anno?
-Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Il migliore di tutti i campionati dello stesso livello nei sei paesi. L’MVP del campionato è il migliore del suo torneo, l’MVP del club della sua squadra.
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Il migliore di tutti i campionati dello stesso livello nei sei paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
 Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Un Pallone di Cristallo da noi non va in panchina.
 Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Con il Pallone di Cristallo in bacheca parti titolare. Il resto lo costruiamo intorno a te.
 Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Il miglior giocatore del mondo non deve dimostrarci niente. La maglia ti aspetta già.
@@ -3593,7 +3589,7 @@ Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Campioni del mondo.
 Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Campioni d’Europa. Una generazione da libri di storia
 Jedenastka sezonu|Undici della stagione
 Zawodnik turnieju|MVP del torneo
-Lider G+A|Leader G+A
+Lider kanadyjskiej|Leader G+A
 Świat|Mondo
 Premie sezonowe łącznie|Totale premi stagionali
 Upadłość klubu|Fallimento del club
@@ -3651,7 +3647,7 @@ Powiedz szczerze, co nie działa|Digli sinceramente cosa non funziona
 Poproś, żeby najpierw poznał ludzi|Chiedigli di conoscere prima le persone
 Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.|L’ex allenatore ti ha lasciato sulla sedia un foglio con lo schema che provavate solo voi due.
 Pokaż ją nowemu trenerowi|Mostralo al nuovo allenatore
-Zachowaj ją i zadzwoń do starego|Tienilo e chiama il vecchio mister
+Zachowaj ją i zadzwoń do dawnego trenera|Tienilo e chiama il vecchio mister
 Telefon od trenera|Una telefonata del mister
 prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.|ti invita a un caffè lontano dalle telecamere. Nel nuovo club gli manca qualcuno di cui fidarsi. In inverno ti manderà un’offerta.
 Powiedz, że wysłuchasz|Digli che lo ascolterai
@@ -3694,7 +3690,7 @@ Rozegranie od środka|Azione dal centro
 Rozegranie od tyłu|Costruzione dal basso
 Wycofanie piłki|Palla a rimorchio
 Kontra 3 na 2|Contropiede 3 contro 2
-Lob|Lob
+Lob|Pallonetto
 Wolny z boku|Punizione laterale
 Losowy mecz|Partita casuale
 Wróć do gry|Torna in campo
@@ -3817,11 +3813,11 @@ Słupek!|Palo!
 Za lekko, bramkarz łapie piłkę.|Troppo debole, il portiere blocca.
 Nasz zespół, seria|La nostra squadra, rigore
 Rywale, seria|Avversari, rigore
-Ty trafiasz!|Segni tu!
-Ty nie trafiasz.|Tu sbagli.
+Trafiasz!|Segni tu!
+Nie trafiasz.|Tu sbagli.
 Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Dopo 90 minuti è ancora parità. Si va ai supplementari!
 Koniec dogrywki. O wszystkim zdecydują rzuty karne!|Finiscono i supplementari. Si decide tutto ai calci di rigore!
-Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|Ora tocca a te. Vai verso il dischetto…
+Teraz ty. Podchodzisz do piłki na jedenastym metrze…|Ora tocca a te. Vai verso il dischetto…
 Koniec meczu po rzutach karnych|Finisce dopo i calci di rigore
 Koniec meczu po dogrywce|Finisce dopo i supplementari
 Karne|Rigori
@@ -3960,8 +3956,8 @@ Filtr klasyfikacji|Filtro classifica
 Fryzura|Capelli
 Porównanie karier|Carriere a confronto
 Obecna|Attuale
-osłabnie po najbliższym meczu|calerà dopo la prossima partita
-osłabnie za|calerà tra
+w dół po najbliższym meczu|calerà dopo la prossima partita
+w dół za|calerà tra
 Trener osobisty ostrzega|Il personal trainer ti avvisa
 Tylko ręcznie|Solo a mano
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Scegli un’abilità che il giocatore allenerà da solo quando salti una seduta.
@@ -4106,7 +4102,7 @@ Kibice nauczyli się twojego tańca|I tifosi hanno imparato il tuo balletto
 Nikomu nie było dziś do śmiechu|Oggi nessuno aveva voglia di ridere
 Zadzwoń do kapitana i wyjaśnij|Chiama il capitano e spiega
 Kosz na pranie|Il cesto della biancheria
-W sieci krąży wyzwanie: piłka z dachu autokaru prosto do kosza na pranie.|In rete gira una sfida: palla dal tetto del pullman dritta nel cesto della biancheria.
+W sieci krąży wyzwanie: piłka z dachu autokaru prosto do kosza na pranie.|Sui social gira una sfida: palla dal tetto del pullman dritta nel cesto della biancheria.
 Nagraj swoją próbę|Filma il tuo tentativo
 Kosz się przewraca, internet szaleje|Il cesto si ribalta, il web impazzisce
 Piłka trafia kierownika drużyny. Mem żyje tydzień|La palla colpisce il team manager. Il meme dura una settimana
@@ -4231,8 +4227,8 @@ Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i t
 Zaproś go na trening|Invitalo all’allenamento
 Obejrzyj z nim mecz rezerw|Guarda con lui una partita delle riserve
 Załatw mu krzesełko z tabliczką|Fagli avere un seggiolino con la targhetta
-Pole po ziemniakach|Un campo di patate
-Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|Il terreno di gioco sembra un campo di patate. Il club raccoglie soldi per un prato nuovo.
+Kartoflisko|Un campo di patate
+Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.|Il terreno di gioco sembra un campo di patate. Il club raccoglie soldi per un prato nuovo.
 Dołóż się do zbiórki|Partecipa alla colletta
 Zorganizuj mecz pokazowy|Organizza una partita di esibizione
 Zgłoś się do grabienia|Offriti per passare il rastrello
@@ -4482,9 +4478,9 @@ Poproś o wolny mecz|Chiedi un turno di riposo
 Zaciśnij zęby|Stringi i denti
 Skróć treningi|Accorcia gli allenamenti
 Pozycja gołębia|La posizione del piccione
-Klub zatrudnił instruktorkę jogi. Stoper już utknął w pozycji gołębia.|Il club ha assunto un’istruttrice di yoga. Lo stopper è già rimasto incastrato nella posizione del piccione.
+Klub zatrudnił instruktorkę jogi. Stoper już utknął w pozycji gołębia.|Il club ha assunto un’istruttrice di yoga. Il centrale è già rimasto incastrato nella posizione del piccione.
 Zapisz się na miesiąc|Iscriviti per un mese
-Uwolnij stopera|Libera lo stopper
+Uwolnij stopera|Libera il centrale
 Trzy telefony i ani jednego do ciebie|Tre telefonate, nessuna a te
 Uraz przytrafił ci się na kadrze. Klub dzwoni do federacji, federacja do klubu, a nikt do ciebie.|Ti sei fatto male in nazionale. Il club chiama la federazione, la federazione chiama il club, e nessuno chiama te.
 Wracaj leczyć się w klubie|Torna a curarti nel club
@@ -4512,13 +4508,13 @@ Poproś o pomoc kapitana|Chiedi aiuto al capitano
 oddaje ci drugi telefon. „Przyszli do mojego brata” – mówi. „Co teraz?”|ti consegna il secondo telefono. „Sono andati da mio fratello”, dice. „E adesso?”
 Idźcie razem na policję|Andate insieme alla polizia
 Zaprowadź go do prezesa|Portalo dal presidente
-Wystarczy się przewrócić|Basta buttarsi
-Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.|I difensori avversari tirano le maglie. Dalla panchina qualcuno sussurra che in area basta buttarsi.
+Wystarczy się przewrócić|Basta un tuffo
+Obrońcy rywali łapią za koszulki. Ktoś z ławki szepcze, że w polu karnym wystarczy się przewrócić.|I difensori avversari tirano le maglie. Dalla panchina qualcuno sussurra che in area basta un tuffo.
 Graj każdą akcję do końca|Gioca ogni azione fino in fondo
 Powiedz na odprawie, że tak nie gracie|Di’ in riunione che voi non giocate così
 Przewróć się przy pierwszym kontakcie|Vai giù al primo contatto
 Tym razem nikt nic nie powiedział|Stavolta nessuno ha detto niente
-Powtórka krąży po sieci z muzyką z baletu|Il replay gira in rete con la musica di un balletto
+Powtórka krąży po sieci z muzyką z baletu|Il replay fa il giro dei social con la musica di un balletto
 Czego nie widział sędzia|Quello che l’arbitro non ha visto
 Na powtórce widać to, czego nie widział sędzia. Przed twoim golem piłka musnęła ci rękę.|Il replay mostra quello che l’arbitro non ha visto. Prima del tuo gol la palla ti ha sfiorato la mano.
 Przyznaj się przed kamerą|Confessa davanti alla telecamera
@@ -4565,7 +4561,7 @@ Poczekaj na niego w tunelu|Aspettalo nel tunnel
 Kończy się na wymianie spojrzeń|Finisce con uno scambio di sguardi
 Kamera w tunelu działała. Mecz zawieszenia|La telecamera del tunnel funzionava. Una giornata di squalifica
 Prezent od sędziego|Un regalo dell’arbitro
-Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Il rigore che hai segnato era un regalo dell’arbitro. Lo sai tu e lo sa tutto lo stadio.
+Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Il rigore che hai segnato era un regalo dell’arbitro. Lo sai tu e lo sa tutto lo stadio.
 Przeproś bramkarza rywali|Scusati col portiere avversario
 Ciesz się z wyniku|Goditi il risultato
 Koło, którego nie było|La gomma mai bucata
@@ -4576,7 +4572,7 @@ Każdy z was wskazał inne koło|Ognuno di voi ha indicato una gomma diversa
 Namów go, żeby się przyznał|Convincilo a confessare
 Budź go odtąd codziennie|D’ora in poi sveglialo ogni giorno
 Nie da się tego bronić|Questo non si può difendere
-napisał w sieci coś, czego nie da się bronić. Szatnia prosi, żebyś go poparł.|ha scritto in rete una cosa indifendibile. Lo spogliatoio ti chiede di appoggiarlo.
+napisał w sieci coś, czego nie da się bronić. Szatnia prosi, żebyś go poparł.|ha scritto sui social una cosa indifendibile. Lo spogliatoio ti chiede di appoggiarlo.
 Odetnij się od wpisu|Prendi le distanze dal post
 Namów go, żeby go skasował|Convincilo a cancellarlo
 Wyłącz telefon do rana|Spegni il telefono fino a domattina
@@ -4653,7 +4649,7 @@ Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za mies
 Skup się na piłce|Pensa solo alla palla
 Wylicz je w wywiadzie|Elencali in un’intervista
 Przywitaj go po imieniu|Salutalo chiamandolo per nome
-Sędzia pamięta twój najlepszy gol|L’arbitro ricorda il tuo gol più bello
+Sędzia pamięta twojego najlepszego gola|L’arbitro ricorda il tuo gol più bello
 Sędzia ma inne imię|L’arbitro ha un altro nome
 Kasy zamknięte|Botteghini chiusi
 Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Tutto esaurito, botteghini chiusi. In questa città nessuno ricorda quando è successo l’ultima volta.
@@ -4806,7 +4802,7 @@ Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz 
 Zostań na sto strzałów|Fermati per cento tiri
 Wyrzuć ten mecz z głowy|Togliti questa partita dalla testa
 Zapytaj go, co widział|Chiedigli cosa ha visto
-Getry szczęścia|Calzettoni fortunati
+Szczęśliwe getry|Calzettoni fortunati
 Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.|Segni partita dopo partita. Il magazziniere si rifiuta di lavarti i calzettoni.
 Graj w nich dalej|Continua a usarli
 Wypierz je sam|Lavali tu
@@ -4828,10 +4824,10 @@ Zasady|Principi
 Tabela|Classifica
 Strzel gola|Segna un gol
 Zalicz asystę|Fai un assist
-Wygrajcie|Vincete
+Wygrajcie|Vittoria
 Zagraj na ocenę co najmniej|Prendi un voto di almeno
 Zalicz trzy celne podania|Completa tre passaggi
-Wygraj dwa pojedynki lub odbiory|Vinci due duelli o contrasti
+Zalicz dwa odbiory lub wygrane pojedynki|Vinci due duelli o contrasti
 następny mecz|prossima partita
 W następnym meczu|Nella prossima partita
 w następnym meczu|nella prossima partita
@@ -4895,8 +4891,7 @@ Hat-trick w jednej połowie|Tripletta in un tempo
 Asysty z rzutów rożnych|Assist da corner
 Asysty z rzutów wolnych|Assist da punizione
 Asysty po dośrodkowaniu|Assist da cross
-Podania od 25 metrów|Passaggi da 25 metri in su
-Podania otwierające strzał|Passaggi che portano al tiro
+Podania na min. 25 metrów|Passaggi da 25 metri in su
 Celne dośrodkowania|Cross riusciti
 Celne podania w meczu|Passaggi riusciti in una partita
 Udane dryblingi|Dribbling riusciti
@@ -4906,8 +4901,7 @@ Wolne w światło bramki|Punizioni nello specchio
 Karne bez pudła z rzędu|Rigori di fila senza errori
 Wygrane pięcioma golami|Vittorie con cinque gol di scarto
 Wygrane finały|Finali vinte
-Pasek|Barra
-Wszystkie paski stylu|Tutte le barre dello stile
+Wszystkie style gry|Tutte le barre dello stile
 Style osobowości w grze|Stili di personalità usati in partita
 Zawodnik meczu w jednym sezonie|Migliore in campo in una stagione
 Zawodnik meczu z rzędu|Migliore in campo di fila
@@ -4926,21 +4920,21 @@ Sezony z rzędu w jednym klubie|Stagioni di fila nello stesso club
 Znów w pierwszym klubie|Di nuovo nel primo club
 Z najniższej ligi na szczyt z jednym klubem|Dall’ultima serie alla vetta con un solo club
 Opaska w różnych klubach|Fascia in club diversi
-Kochany przez trybuny w różnych klubach|Amato dai tifosi in club diversi
+Ulubieniec trybun w różnych klubach|Amato dai tifosi in club diversi
 Sezony z zaufaniem trenera od|Stagioni con fiducia del mister da
 Kraje, w których grasz w lidze|Paesi in cui giochi in campionato
 Szczeble ligowe z występem|Categorie con una presenza
 Sezony z golem|Stagioni in gol
 Mistrzostwo po trzydziestym piątym roku życia|Titolo vinto dopo i trentacinque anni
 Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|Decima stella prima dei ventitré anni
-Pensja większa od pierwszej (razy)|Stipendio rispetto al primo (volte)
+Pensja wyższa od pierwszej (razy)|Stipendio rispetto al primo (volte)
 Stan konta w zł|Saldo del conto in zł
 Wartość rynkowa w zł|Valore di mercato in zł
 Pierwszy mecz w kadrze z golem|Esordio in nazionale con gol
 Kadra przed dwudziestym rokiem życia|In nazionale prima dei vent’anni
 Hat-trick w kadrze|Tripletta in nazionale
 Gole na mistrzostwach świata|Gol ai Mondiali
-Linie butów|Linee scarpini
+Różne modele butów|Linee scarpini
 Zużyte pary butów|Scarpini consumati
 Jakość butów|Qualità scarpini
 Eksperci w sztabie|Esperti nello staff
@@ -4953,7 +4947,7 @@ Obietnice spełnione na boisku|Promesse mantenute in campo
 Udane ryzyko|Rischi premiati
 Odrzucone pokusy|Tentazioni respinte
 Zgłoszona próba ustawienia meczu|Tentata combine denunciata
-Przyznanie się przed sędzią|Confessione all’arbitro
+Przyznanie się po niesłusznym golu|Confessione all’arbitro
 Mural z twoją twarzą|Un murale con la tua faccia
 Własna biografia|La tua biografia
 Ukończone kariery|Carriere concluse
@@ -4964,12 +4958,12 @@ Sezony tylko w podstawowych butach|Stagioni solo con gli scarpini base
 Hat-trick w debiucie|Tripletta all’esordio
 Trzy razy w słupek lub poprzeczkę w jednym meczu|Tre legni in una partita
 Od słupka do siatki|Palo e gol
-Pięćdziesiąt razy w obramowanie|Cinquanta legni colpiti
+Pięćdziesiąt razy w słupek lub poprzeczkę|Cinquanta legni colpiti
 Dwa gole z wolnych w jednym meczu|Due gol su punizione in una partita
-Gol przy trzech golach straty i bez porażki|Gol sotto di tre reti e senza perdere
+Gol przy trzech golach straty i mecz bez porażki|Gol sotto di tre reti e rimonta riuscita
 Finał wygrany po karnych|Finale vinta ai rigori
 Finał wygrany w podstawowych butach|Finale vinta con gli scarpini base
-Najlepszy w finale na ostatnich nogach|Migliore della finale con le gambe finite
+Najlepszy w finale na ostatnich nogach|Migliore in finale con le gambe a pezzi
 Trzy derby z rzędu z golem i wygraną|Tre derby di fila con gol e vittoria
 Opaska przed dziewiętnastymi urodzinami|La fascia prima dei diciannove anni
 Zawodnik meczu w debiucie|Migliore in campo all’esordio
@@ -5212,7 +5206,7 @@ Gol sezonu|Gol della stagione
 Nagroda kibiców|Premio dei tifosi
 Odkrycie sezonu|Rivelazione dell’anno
 Powrót roku|Ritorno dell’anno
-Nagroda społeczna|Premio solidarietà
+Nagroda za pomoc innym|Premio solidarietà
 Nagroda fair play|Premio fair play
 Jedenastka świata|Undici mondiale
 Puchar jest wasz|La coppa è vostra
@@ -5303,13 +5297,13 @@ Wybite daleko od bramki!|Spazzata lontano dalla porta!
 Rywal zabiera ci piłkę pod bramką|L’avversario ti ruba palla sotto porta
 Strata pod własną bramką|Palla persa davanti alla nostra porta
 Rywal dochodzi do strzału|L’avversario arriva al tiro
-Główka obronna · wybij z lewej|Respinta di testa · spazza da sinistra
-Główka obronna · wybij z prawej|Respinta di testa · spazza da destra
-Główka obronna|Respinta di testa
-wybij z lewej|spazza da sinistra
-wybij z prawej|spazza da destra
-Główka obronna · wybij|Respinta di testa · spazza
-wybij|spazza
+Wybij głową · wrzutka z lewej|Respinta di testa · spazza da sinistra
+Wybij głową · wrzutka z prawej|Respinta di testa · spazza da destra
+Wybij głową|Respinta di testa
+wrzutka z lewej|spazza da sinistra
+wrzutka z prawej|spazza da destra
+Wybij głową · wrzutka|Respinta di testa · spazza
+wrzutka|spazza
 Wybij głową daleko od bramki albo do partnera|Manda di testa lontano dalla porta o verso un compagno
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Cross avversario da sinistra. Salti di testa nella tua area!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Cross avversario da destra. Salti di testa nella tua area!
@@ -5331,7 +5325,7 @@ Piłka przechodzi pod rękami!|La palla gli passa sotto le mani!
 Przechwyt! Zagraj pierwsze podanie|Intercetto! Gioca il primo passaggio
 Rzucasz się pod strzał i blokujesz piłkę ciałem!|Ti butti sul tiro e lo respingi col corpo!
 Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.|Muro! La palla ti sbatte addosso e il pericolo è passato.
-Wygrywasz powietrze i zgrywasz piłkę do partnera.|Vinci il duello aereo e fai sponda per il compagno.
+Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.|Vinci il duello aereo e fai sponda per il compagno.
 Czysta główka prosto do kolegi. Wychodzimy z opresji.|Colpo di testa pulito, dritto al compagno. Siamo fuori dai guai.
 Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Sotto pressione trovi il compagno. Usciamo con calma dalla nostra area.
 Żadnej paniki. Celne podanie spod własnej bramki.|Niente panico. Passaggio preciso davanti alla nostra porta.
@@ -5361,10 +5355,10 @@ Ukrywa strzał do końca|Nasconde il tiro fino all’ultimo
 Strzela bez przyjęcia|Calcia di prima
 Szuka miejsca do strzału|Cerca lo spazio per il tiro
 Długo składa się do strzału|Ci mette tanto a calciare
-Akcje w obronie|Azioni difensive
-Co najmniej 2 udane akcje w obronie|Almeno 2 azioni difensive riuscite
+Interwencje w obronie|Azioni difensive
+Co najmniej 2 udane interwencje w obronie|Almeno 2 azioni difensive riuscite
 Strzał!|Tiro!
-Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Comincerai la partita al pieno delle forze. La stanchezza si sente sotto il 60%
+Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Comincerai la partita nel pieno delle forze. La stanchezza si sente sotto il 60%
 pkt, technika i podania|pt, tecnica e passaggi
 Liczy się pięć ostatnich ocen|Contano gli ultimi cinque voti
 z 10 pkt. W ważnej chwili strzałka mniej drży|su 10 pt. Nei momenti che contano la freccia trema meno
@@ -5400,7 +5394,7 @@ Słaba seria|Serie negativa
 „Liczby ładne, ale z zeszłego miesiąca. Ostatnie mecze widzieliśmy wszyscy.”|„Bei numeri, ma del mese scorso. Le ultime partite le abbiamo viste tutti.”
 „Dopiero wróciłeś po urazie. Doktor prosi, żebyśmy się nie spieszyli.”|„Sei appena rientrato da un infortunio. Il dottore ci chiede di non avere fretta.”
 Budżet|Budget
-„Twój agent zna rynek, a ja znam naszą kasę. Ona zna jeszcze mniej cyfr.”|„Il tuo agente conosce il mercato, io conosco la nostra cassa. Di cifre, lei ne conosce ancora meno.”
+„Twój agent zna rynek, a ja znam naszą kasę. Ona zna jeszcze mniej cyfr.”|„Il tuo agente conosce il mercato, io conosco la nostra cassa. E lì dentro di zeri ce ne sono pochi.”
 Długa umowa|Contratto lungo
 „Umowa obowiązuje jeszcze długo. Nam się nie spieszy.”|„Il contratto è ancora lungo. Noi non abbiamo fretta.”
 Mocna kadra|Rosa forte
@@ -5438,7 +5432,7 @@ Trudny warunek|Condizione difficile
 Każdego argumentu użyjesz tylko raz.|Ogni argomento vale una volta sola.
 Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Scegli la modifica, poi l’argomento. Un argomento forte aumenta le possibilità, ma il club può anche rifiutare o venirti incontro a metà. Se perde la pazienza, la trattativa salta senza accordo e costa 10 pt di fiducia del mister.
 Telefon milczy|Il telefono tace
-Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|Il club non ti rinnova il contratto e nessun altro ha fatto un’offerta. Puoi appendere gli scarpini al chiodo a testa alta.
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.|Il club non ti rinnova il contratto e nessun altro ha fatto un’offerta. Puoi appendere gli scarpini al chiodo a testa alta.
 W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|In questa finestra nessuno ha chiesto di te. Resti nel club. Un buon autunno può cambiare le cose.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|Il club ti ringrazia per gli anni insieme e non ti rinnova il contratto. Scegli un nuovo club.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Il capitano prende per ogni presenza un 10% di stipendio in più, almeno 100 zł. Mentre mira può spostare un compagno di massimo 6 metri.
@@ -5596,7 +5590,7 @@ Zawodnik miesiąca w lidze|Giocatore del mese in campionato
 Zawodnik miesiąca|Giocatore del mese
 Jedenastka kolejki|Undici della giornata
 Pierwszy cały mecz|Primi novanta minuti
-Pierwsze podanie od 25 metrów|Primo passaggio da 25 metri in su
+Pierwsze podanie na min. 25 metrów|Primo passaggio da 25 metri in su
 Pierwszy odbiór|Primo contrasto vinto
 Pierwszy udany drybling|Primo dribbling riuscito
 Pierwsza celna główka|Primo colpo di testa in porta
@@ -5618,13 +5612,13 @@ Miesiąc z golem w każdym meczu ligi|Un mese sempre in gol in campionato
 Pierwsza dziesiątka strzelców|Tra i primi dieci marcatori
 Pierwsza trójka strzelców|Tra i primi tre marcatori
 Najlepszy strzelec jesieni|Miglior marcatore d’autunno
-Korona strzelców w ostatniej kolejce|Capocannoniere all’ultima giornata
-Korona strzelców z przewagą dziesięciu goli|Capocannoniere con dieci gol di vantaggio
-Korony strzelców w różnych rozgrywkach|Capocannoniere in competizioni diverse
+Korona króla strzelców w ostatniej kolejce|Capocannoniere all’ultima giornata
+Korona króla strzelców z przewagą dziesięciu goli|Capocannoniere con dieci gol di vantaggio
+Korony króla strzelców w różnych rozgrywkach|Capocannoniere in competizioni diverse
 Król strzelców przed dwudziestymi urodzinami|Capocannoniere prima dei vent’anni
 Król strzelców po trzydziestym trzecim roku życia|Capocannoniere dopo i trentatré anni
 Sezony ze średnią 9,0|Stagioni con media 9,0
-Dziesiątki z rzędu|Dieci in pagella di fila
+Perfekcyjne występy z rzędu|Dieci in pagella di fila
 Mistrzostwo zapewnione z twoim golem|Titolo matematico con un tuo gol
 Utrzymanie w ostatniej kolejce|Salvezza all’ultima giornata
 Komplet zwycięstw u siebie|Tutte vinte in casa
@@ -5753,7 +5747,7 @@ Liczy się każdy twój dzisiejszy mecz.|Conta ogni tua partita di oggi.
 Podaj celnie 3 razy|Completa 3 passaggi
 Strzel gola lub asystuj|Segna o fai un assist
 Zaplanuj wolny wieczór|Organizza la serata libera
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Nella sezione Vita, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Nella sezione Privato, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
 Oddaj 2 celne strzały|Fai 2 tiri in porta
 Trenuj na 3 gwiazdki|Allenamento da 3 stelle
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Fallo nella sezione Training: tre prove riuscite su tre.
@@ -6187,7 +6181,7 @@ Zestaw hantli|Set di manubri
 Drabinka koordynacyjna|Scaletta da agilità
 Rower stacjonarny|Cyclette
 Małe bramki|Porticine
-Buty uciskowe|Stivali a compressione
+Buty kompresyjne|Stivali a compressione
 Bieżnia|Tapis roulant
 Ścianka do podań|Muro per i passaggi
 Stacja koktajli|Angolo frullati
@@ -6202,7 +6196,7 @@ Komora tlenowa|Camera iperbarica
 Wyrzutnia piłek|Macchina sparapalloni
 Pokój ciszy|Stanza del silenzio
 Basen z przeciwprądem|Piscina controcorrente
-Lampy podczerwone|Lampade a infrarossi
+Lampy na podczerwień|Lampade a infrarossi
 Bieżnia wodna|Tapis roulant in acqua
 Trening w goglach|Allenamento in VR
 Jacuzzi|Idromassaggio
@@ -6252,3 +6246,7 @@ pauza na {#} spotk.|fuori per {1} {1?gara:gare}
 Kolejne sezony: jeszcze {#}.|Nelle prossime stagioni {1?ne arriva:ne arrivano} ancora {1}.
 Dom i pojazdy razem dają najwyżej {#} energii po meczu.|Casa e veicoli insieme danno al massimo {1} di energia dopo la partita.
 {#}% energii|{1}% di energia
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Sulla carta siete al {1o} posto su {2}. Mister {3} alla carta non crede.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Sulla carta siete al {1o} posto su {2}. Mister {3} vuole che la carta dica la verità.
+{#}. poziom rozgrywkowy|{1a} serie
+{#}. poziom|{1a} serie

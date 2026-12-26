@@ -60,7 +60,7 @@ const moments={
   ['Wszyscy mówią o waszym następnym meczu. Śpisz spokojnie?','szczerosc','Nie. Od wczoraj oglądam sufit','pewnosc+','Śpię jak ktoś, kto wygra','pokora','Rywal nie da nam spać na boisku','zespol','W autokarze wszyscy żartują. To dobry znak'],
   ['Kapitan rywali mówi, że niewiele o tobie słyszał. Odpowiesz mu?','pewnosc+','Przedstawimy się wynikiem','dystans','Nie czytałem','pokora','Ma prawo. Muszę dać mu powód','zespol','Niech zapyta o nas po meczu'],
   ['Kto jest faworytem następnego meczu?','pokora','Oni. I dobrze','pewnosc+','My','szczerosc','Dowiemy się po pierwszym kwadransie','zespol','Ci, którzy dłużej będą biegać razem'],
-  ['Jaki masz rytuał przed takim meczem?','szczerosc','Dzwonię do taty i oboje udajemy spokój','dystans','Szukam kluczy do mieszkania','zespol','Siadamy w kole i nikt nic nie mówi','pokora','Czyszczę buty sam, jak w akademii']]},
+  ['Jaki masz rytuał przed takim meczem?','szczerosc','Dzwonię do taty i obaj udajemy spokój','dystans','Szukam kluczy do mieszkania','zespol','Siadamy w kole i nikt nic nie mówi','pokora','Czyszczę buty sam, jak w akademii']]},
  zwyciestwo:{title:'Wywiad po gwizdku',pic:'wywiad-zwyciestwo',when:(c,r)=>r.score[0]-r.score[1]===1,lines:[
   ['Wygrywacie jednym golem, a ty schodzisz bez głosu. Kto tak krzyczał?','zespol','Cała obrona','szczerosc','Ja. Ze strachu','dystans','Mewy nad stadionem','pokora','Trener. Ja tylko powtarzałem'],
   ['Trener nazwał to wymęczoną wygraną. Zgadzasz się?','pokora','Trener widzi więcej','pewnosc','Wygrana to wygrana','szczerosc','Męczyliśmy się okropnie','zespol','Męczyliśmy się razem'],
@@ -155,5 +155,5 @@ export function medalsVoice38(c,family){
  const v=c.voice38||{}
  family('Przed mikrofonem',v.total,[5,20,50,100])
  family('Słowo z wywiadu',v.kept,[1,3,10])
- family('Twarze w mediach',v.images?.length,[1,3,5])
+ family('Wizerunki w mediach',v.images?.length,[1,3,5])
 }

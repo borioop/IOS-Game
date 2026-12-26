@@ -2,7 +2,7 @@
 // the next scene. The full path also determines the closing relationship.
 export const scripts21=[
 `Uczeń|Młody z akademii
-Na końcu treningu {osoba} próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|Pokaż ustawienie stopy|Zaproś na analizę wideo
+Pod koniec treningu {osoba} próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|Pokaż ustawienie stopy|Zaproś na analizę wideo
 Pierwszy celny wolny! Twój uczeń chce jeszcze dziś powtórzyć uderzenie sto razy.|Ustal limit prób|Poproś go o pokaz dla grupy
 Na nagraniu widać błąd w rozbiegu. Twój uczeń prosi o kopię dla rodziców.|Nagrajcie też poprawną próbę|Zaproś rodziców na trening
 Do waszej dwójki dołączają kolejni juniorzy. Dla jednego zabrakło miejsca w busie na turniej.|Opłać przejazd|Zorganizuj wspólny transport
@@ -37,7 +37,7 @@ Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.
 {osoba} ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|Doceń jego regularność|Postaw na siebie
 Rywal przesyła ci fragment wywiadu i propozycję wspólnego treningu.|Zaproś go na boisko|Zaproponuj wymianę nagrań
 Twoją wypowiedź wydrukowano na okładce. Rywal odsyła ją z autografem.|Odpowiedz z humorem|Zaproś go do rozmowy bez kamer
-Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Zagrajcie dla szkółki|Stwórzcie wspólny duet
+Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Zagrajcie dla szkółki|Wystąpcie w duecie
 W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|Nagrajcie wspólny apel|Podkreśl wkład obu drużyn
 Ktoś odnalazł artykuł o waszym pierwszym wyścigu. Rywal chce zliczyć wszystkie spotkania.|Zróbcie odcinek o rywalizacji|Zaproście trenerów obu zespołów
 Po latach dostajesz paczkę. W środku są dwie koszulki i prośba o ostatnią wymianę.|Przywieź własną osobiście|Zorganizuj wystawę dla kibiców`,
@@ -46,7 +46,7 @@ Po latach dostajesz paczkę. W środku są dwie koszulki i prośba o ostatnią w
 W tekście zabrakło twojego wyznania. Dziennikarka dotrzymała słowa. Teraz pyta o presję na juniorach.|Porozmawiaj pod nazwiskiem|Zaproś psycholożkę klubu
 Dziennikarka uszanowała twoją ciszę. Prosi o materiał o drodze na trening.|Pokaż trasę z domu|Zaproś ją do autokaru
 Wydawca chce ostrego tytułu o szatni. Autorka wysyła ci roboczą okładkę przed publikacją.|Zaproponuj własny tytuł|Poproś drużynę o zdanie
-W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Pokaż pełne nagranie|Zapytaj o sprostowanie
+W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Pokaż pełne nagranie|Poproś o sprostowanie
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|Przeznacz honorarium na juniorów|Przyjmij honorarium
 Dziesięć lat później autorka wraca z archiwum. Na ostatniej stronie zostawia miejsce dla ciebie.|Napisz list do siebie z debiutu|Oddaj ostatnie słowo rodzinie`,
 `Pierwszy trener|Mentor
@@ -73,12 +73,12 @@ Pojawia się temat mieszkania bliżej stadionu. Dojazd byłby krótszy tylko dla
 W waszym kalendarzu znów przybyło podróży. Którą tradycję chcecie zachować?|Niedzielne śniadanie|Wieczorny telefon po meczu
 Na strychu znajdujecie kartkę z planem pierwszego wolnego dnia. Teraz macie cały tydzień.|Powtórzcie pierwszy poranek|Zabierz bliskich na wakacje
 Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiątkami?|Przygotuj rodzinny album|Zróbcie wieczór wspomnień`,
-`Koperta|Oficer ds. uczciwości
+`Koperta|Rzecznik etyki
 Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Zgłoś próbę od razu|Zabezpiecz wiadomość z kapitanem
 Po zgłoszeniu dostajesz numer sprawy. Ktoś próbuje ustalić, kto przekazał dowody.|Przekaż nowe wiadomości|Poproś klub o ochronę
 Kapitan rozpoznaje ten sam numer u innego gracza. Wspólnie składacie zgłoszenie. Kto ma towarzyszyć juniorowi?|Idź z nim na rozmowę|Zaproś klubowego prawnika
 Śledczy proszą o odtworzenie dnia pierwszego kontaktu. Zespół ma właśnie odprawę.|Złóż zeznania na miejscu|Przełóż odprawę z trenerem
-W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Autoryzuj chronologię|Poproś o ochronę świadków
+W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Potwierdź przebieg zdarzeń|Poproś o ochronę świadków
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|Opowiedz o presji|Pomóż przygotować poradnik
 W klubie powstaje bezpieczna ścieżka zgłoszeń. Juniorzy mają wybrać swoich przedstawicieli.|Zorganizuj zebranie|Zaproś niezależnego eksperta`,
 `Równe szanse|Koordynatorka

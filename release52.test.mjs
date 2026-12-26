@@ -19,7 +19,7 @@ const strong=(seasons,start)=>{
  return {c,seen}
 }
 test('v52: every honour has a photo of its own and every scene its picture',()=>{
- const honours=['Mistrzostwo · Liga','Puchar kraju · Polska','Puchar ligi · Anglia','Liga Elity','Puchar Kontynentu','Puchar Odkrywców','Mistrzostwa świata','Mistrzostwa Europy','Dywizja Narodów · A','Awans','Kryształowa Piłka','Kryształowy But','Król strzelców · Liga','Najlepszy asystent · Liga','Lider G+A · Świat','Młody zawodnik roku','Gracz klubu','Gracz ligi','Gracz klasy','Jedenastka sezonu','Zawodnik turnieju · Liga Elity','Zawodnik meczu',...minor52]
+ const honours=['Mistrzostwo · Liga','Puchar kraju · Polska','Puchar ligi · Anglia','Liga Elity','Puchar Kontynentu','Puchar Odkrywców','Mistrzostwa świata','Mistrzostwa Europy','Dywizja Narodów · A','Awans','Kryształowa Piłka','Kryształowy But','Król strzelców · Liga','Najlepszy asystent · Liga','Lider kanadyjskiej · Świat','Młody zawodnik roku','Najlepszy w klubie','Najlepszy w lidze','Gracz klasy','Jedenastka sezonu','Zawodnik turnieju · Liga Elity','Zawodnik meczu',...minor52]
  const files=honours.map(trophy52)
  assert.equal(new Set(files).size,honours.length)
  for(const f of [...files,'klucz'])assert.ok(existsSync('assets/t52-'+f+'.webp'),f)
@@ -63,8 +63,8 @@ test('v52: a scene asks once, shows what really changed and leaves before the ne
  c.scenes52=[{kind:'cup',name:'Liga Elity'}];resume(c);assert.equal(c.scenes52,undefined)
 })
 test('v52: a promise from the gala is checked a year later',()=>{
- const make=place=>({season:3,ties:[50,50,95,50,50],morale:98,log:[],vow52:{season:2,place:1,label:'Gracz ligi'}}),pool=[{id:4,name:'A',club:1,g:9,a:1,r:80,s:9},{id:0,name:'B',club:2,g:9,a:1,r:80,s:10},{id:5,name:'C',club:3,g:9,a:1,r:80,s:3}]
- const run=order=>{const c=make();gala52(c,[['Gracz ligi',votes52(order.map(i=>pool[i]),p=>p.s)]]);return c}
+ const make=place=>({season:3,ties:[50,50,95,50,50],morale:98,log:[],vow52:{season:2,place:1,label:'Najlepszy w lidze'}}),pool=[{id:4,name:'A',club:1,g:9,a:1,r:80,s:9},{id:0,name:'B',club:2,g:9,a:1,r:80,s:10},{id:5,name:'C',club:3,g:9,a:1,r:80,s:3}]
+ const run=order=>{const c=make();gala52(c,[['Najlepszy w lidze',votes52(order.map(i=>pool[i]),p=>p.s)]]);return c}
  const kept=run([1,0,2]),broken=run([0,2,1])
  assert.equal(kept.vows52,1);assert.equal(kept.ties[2],100);assert.match(kept.log[0],/dotrzymana · kibice \+5, morale \+2/)
  assert.equal(broken.vows52,undefined);assert.equal(broken.ties[2],92);assert.equal(kept.vow52,undefined);assert.ok(kept.scenes52[0].word.kept)
@@ -78,7 +78,7 @@ test('v52: the awards of a season ask for a reason',()=>{
  for(let i=0;i<4;i++)missed52(c,true)
  for(let i=0;i<10;i++)round52(c,r([]),{name:'X'});assert.ok(ask().includes('Powrót roku'))
  round52(c,r([{kind:'shot',goal:true,distance:34,minute:80,gesture:{spin:.9},solo:'dribble'}]),{name:'X'});assert.ok(ask().includes('Gol sezonu'));assert.equal(c.year52.goal.distance,34)
- c.ev49.flags.fair=1;c.shop.life.foundation=2;assert.ok(ask().includes('Nagroda fair play')&&ask().includes('Nagroda społeczna'))
+ c.ev49.flags.fair=1;c.shop.life.foundation=2;assert.ok(ask().includes('Nagroda fair play')&&ask().includes('Nagroda za pomoc innym'))
  c.season=3;assert.equal(year52(c).missed,0);assert.ok(!ask().includes('Nagroda fair play'))
 })
 test('v52: one award won many times is one statue with a counter',()=>{

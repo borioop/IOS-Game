@@ -30,8 +30,8 @@ Do zdobycia {#} do {#}|En juego: de {1} a {2}|Em jogo: de {1} a {2}|Zu holen: {1
 Do odznaki „{}” brakuje {#} medalu.|Falta {2} medalla para la insignia „{1}”.|Falta {2} medalha para o emblema „{1}”.|Noch {2} Medaille bis zum Abzeichen „{1}”.|Encore {2} médaille pour l’insigne „{1}”.|Manca {2} medaglia per il distintivo „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Faltan {2} medallas para la insignia „{1}”.|Faltam {2} medalhas para o emblema „{1}”.|Noch {2} Medaillen bis zum Abzeichen „{1}”.|Encore {2} médailles pour l’insigne „{1}”.|Mancano {2} medaglie per il distintivo „{1}”.
 Do kolejnej gwiazdki brakuje: {}|Para la próxima estrella te falta: {1}|Para a próxima estrela falta: {1}|Bis zum nächsten Stern fehlt: {1}|Pour la prochaine étoile, il te manque : {1}|Per la prossima stella ti manca: {1}
-1. lub 2. liga|1.ª o 2.ª división|1ª ou 2ª divisão|1. oder 2. Liga|1re ou 2e division|1ª o 2ª divisione
-1. liga|1.ª división|1ª divisão|1. Liga|1re division|1ª divisione
+1. lub 2. liga|1.ª o 2.ª división|1ª ou 2ª divisão|1. oder 2. Liga|1re ou 2e division|1ª o 2ª serie
+1. liga|1.ª división|1ª divisão|1. Liga|1re division|1ª serie
 Po zeszłym sezonie chce forów: {#} na start.|Tras la temporada pasada pide ventaja: {1} de salida.|Depois da última temporada, quer vantagem: {1} de saída.|Nach der letzten Saison will er einen Vorsprung: {1} zum Start.|Après la saison passée, il veut de l’avance : {1} au départ.|Dopo la scorsa stagione vuole un vantaggio: {1} in partenza.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Media de tus relaciones en el club y en casa. La más floja: {1} {2}|Média das relações no clube e em casa. A mais fraca: {1} {2}|Schnitt deiner Beziehungen im Verein und zu Hause. Die schwächste: {1} {2}|Moyenne de tes relations au club et à la maison. La plus faible : {1} {2}|Media dei rapporti nel club e a casa. Il più debole: {1} {2}
 {#} z {#}|{1} de {2}|{1} de {2}|{1} von {2}|{1} sur {2}|{1} su {2}

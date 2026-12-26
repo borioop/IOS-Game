@@ -247,7 +247,7 @@ export const chains40={
   ['zlote-pokolenie','Pięciu chłopaków z akademii wchodzi do szatni w tym samym tygodniu. Wszyscy znają twoje gole na pamięć.','Weź ich pod swoje skrzydła',{D:9,E:-3},'Zagrajcie na treningu pięciu na pięciu',{T:6,M:5}]]},
  trener40:{title:'Nowy trener',when:c=>!!c.world?.coach40?.fresh&&c.world.coach40.club===c.world.me,again:c=>c.world.coach40?.name+c.world.coach40?.since,lines:[
   ['nowy-trener','{trener} zaczyna od rozmów w cztery oczy. Pyta cię, co w tej drużynie trzeba zmienić.','Powiedz szczerze, co nie działa',{T:8,D:-2},'Poproś, żeby najpierw poznał ludzi',{D:6,T:3}],
-  ['odejscie-trenera','Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.','Pokaż ją nowemu trenerowi',{T:9},'Zachowaj ją i zadzwoń do starego',{M:7,F:2}]],
+  ['odejscie-trenera','Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.','Pokaż ją nowemu trenerowi',{T:9},'Zachowaj ją i zadzwoń do dawnego trenera',{M:7,F:2}]],
   start:c=>(c.coaches40?.at(-1)?.trust||0)>=70?1:0},
  telefon40:{title:'Telefon od trenera',when:c=>!!c.world?.call40&&c.world.call40.season<=c.season&&!c.world.call40.told,again:c=>c.world.call40?.name+c.world.call40?.season,lines:[
   ['telefon-trenera','{dawnytrener} prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.','Powiedz, że wysłuchasz',{M:6,T:-4},'Powiedz, że tu masz jeszcze coś do zrobienia',{K:5,T:5}]]}

@@ -303,8 +303,8 @@ export const script49=[
   {text:'Obejrzyj z nim mecz rezerw',fx:{K:6,M:5,E:-2}},
   {text:'Załatw mu krzesełko z tabliczką',fx:{K:9,$:-2}}
  ]},
-{key:'murawa',tag:'Kibice',mode:'gap3',when:({tier})=>tier===3,title:'Pole po ziemniakach',
- q:'Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.',
+{key:'murawa',tag:'Kibice',mode:'gap3',when:({tier})=>tier===3,title:'Kartoflisko',
+ q:'Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.',
  answers:[
   {text:'Dołóż się do zbiórki',fx:{K:8,$:-5}},
   {text:'Zorganizuj mecz pokazowy',fx:{K:6,D:3,E:-6}},
@@ -721,7 +721,7 @@ export const script49=[
   {text:'Poczekaj na niego w tunelu',fx:{M:6,D:2},risk:.6,bad:{K:-5,T:-4},badoff:1,ok:'Kończy się na wymianie spojrzeń',no:'Kamera w tunelu działała. Mecz zawieszenia'}
  ]},
 {key:'prezent-sedziego',tag:'Zasady',mode:'now gap3',when:({penGoal,nat})=>penGoal&&!nat,title:'Prezent od sędziego',
- q:'Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.',
+ q:'Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.',
  answers:[
   {text:'Powiedz to głośno',fx:{K:8,T:-3},set:'fair'},
   {text:'Przeproś bramkarza rywali',fx:{K:4,M:3}},
@@ -834,7 +834,7 @@ export const script49=[
  answers:[
   {text:'Skup się na piłce',fx:{M:4,T:3}},
   {text:'Wylicz je w wywiadzie',fx:{K:7,T:-2,$:-2}},
-  {text:'Przywitaj go po imieniu',fx:{M:6,K:2},risk:.3,bad:{M:-2},ok:'Sędzia pamięta twój najlepszy gol',no:'Sędzia ma inne imię'}
+  {text:'Przywitaj go po imieniu',fx:{M:6,K:2},risk:.3,bad:{M:-2},ok:'Sędzia pamięta twojego najlepszego gola',no:'Sędzia ma inne imię'}
  ]},
 {key:'komplet',tag:'Mecz',mode:'gap4',when:({tier,star,next})=>tier>=2&&star>=4&&next&&next.home,title:'Kasy zamknięte',
  q:'Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.',
@@ -1051,7 +1051,7 @@ export const script49=[
   {text:'Wyrzuć ten mecz z głowy',fx:{M:6}},
   {text:'Zapytaj go, co widział',fx:{T:3,M:2}}
  ]},
-{key:'getry',tag:'Mecz',mode:'now gap2',when:({run})=>run>=5,title:'Getry szczęścia',
+{key:'getry',tag:'Mecz',mode:'now gap2',when:({run})=>run>=5,title:'Szczęśliwe getry',
  q:'Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.',
  answers:[
   {text:'Graj w nich dalej',fx:{K:2},goal:['goal',{K:8,M:5},{M:-4}]},

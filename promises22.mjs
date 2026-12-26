@@ -11,7 +11,7 @@ const list=[
  ['Po drugiej stronie','obietnica-4','Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.','Poprowadź zespół do dwóch zwycięstw','Pogratuluj rywalowi',{T:3},'Wygrane',2,5,(c,r)=>r.score[0]<r.score[1]],
  ['Głos trybun','obietnica-5','Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje małe wyzwanie.','Podejmij wyzwanie','Zaproś dzieci na trening',{K:3},'Oceny co najmniej 7,5',2,4,c=>c.played>9],
  ['Na posterunku','obietnica-6','Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć podanie.','Obiecaj więcej wygranych pojedynków','Zaproponuj zmianę krycia',{D:3},'Wygrane pojedynki',3,5,(c,r)=>r.duels>0],
- ['Nowy lider','obietnica-7','Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
+ ['Nowy lider','obietnica-7','Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.','Postaw sobie cel asyst','Poprowadź odprawę',{M:3},'Asysty',2,6,c=>c.age>=29],
  ['Pod flagą','obietnica-8','Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.','Zagraj równo w klubie i kadrze','Poproś o analizę występu',{T:2},'Oceny co najmniej 7,0',3,5,(c,r)=>r.summary?.national],
  ['Pucharowy wieczór','obietnica-9','Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.','Zapowiedz udział przy dwóch golach','Podziękuj za doping',{K:3},'Gole i asysty',2,5,(c,r)=>c.history?.at(-1)?.kind==='cup']
 ]

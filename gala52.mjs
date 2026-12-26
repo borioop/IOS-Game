@@ -4,13 +4,13 @@ const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
 const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa Europy/,'gwiazda'],[/^Dywizja Narodów/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
- [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Piłkarz roku/,'obelisk'],
+ [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
- [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda społeczna/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
+ [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda za pomoc innym/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 export const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
 export const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Awans)/.test(name)
 // Awards for the season as a person. They bring no money and move no transfer.
-export const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda społeczna','Nagroda fair play','Jedenastka świata']
+export const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play','Jedenastka świata']
 
 // ---- The scene after the last whistle ----
 const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
@@ -128,7 +128,7 @@ export function awards52(c,{tier,games,average,rank,xi}){
  if(games>=20&&average>=7&&c.ties[2]>=85)won.push('Nagroda kibiców')
  if(c.age<=22&&games>=15&&rank<10&&!(c.archive||[]).some(a=>a.tier<=tier))won.push('Odkrycie sezonu')
  if(y.missed>=4&&y.back[0]>=10&&y.back[1]/y.back[0]>=7.3)won.push('Powrót roku')
- if(good(c)>y.good&&good(c)>=2)won.push('Nagroda społeczna')
+ if(good(c)>y.good&&good(c)>=2)won.push('Nagroda za pomoc innym')
  if(fair(c)>y.fair)won.push('Nagroda fair play')
  if(xi)won.push('Jedenastka świata')
  return won
@@ -138,6 +138,6 @@ export function medals52(c,family){
  family('Podium Kryształowej Piłki',all.filter(a=>a.vote52<=3).length,[1,3,5])
  family('Jedenastka świata',n('Jedenastka świata'),[1,5])
  family('Gol sezonu',n('Gol sezonu'),[1,3])
- for(const name of ['Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda społeczna','Nagroda fair play'])family(name,n(name))
+ for(const name of ['Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play'])family(name,n(name))
  family('Obietnica z gali',c.vows52)
 }

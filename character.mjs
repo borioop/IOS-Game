@@ -71,7 +71,7 @@ export function rememberGame(c,r,national,captain){
  const link=assists?6:ok>=2&&ok*4>=passes*3?5:ok>0&&ok*2>=passes?2:tackles?2:passes>=3&&ok===0?-3:0
  units[id]=[...(units[id]||[]),link].slice(-6)
  const notes=assists?['Po twojej asyście łatwiej nam się zrozumieć.','Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!']:
- link===5?['Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.','Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.']:
+ link===5?['Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.','Dobrze rozdzielasz piłki. Szukaj mnie między liniami.']:
  link<0?['Kilka podań nam uciekło. Spróbujmy krócej.','Zacznijmy od prostych piłek po ziemi.']:
  tackles?['Twój odbiór dał nam chwilę oddechu.']:goals?['Następnym razem też szukamy cię pod bramką.']:
  ok?['Dobra wymiana. Kolejnym razem spróbujmy z pierwszej piłki.']:[]
@@ -87,7 +87,7 @@ export const styles30=[
  {art:'lojalny',rule:'Wygrana w klubie po 10 występach w jego barwach',reward:'Drużyna +3',target:1,amount:3,hit:(r,c,n)=>!n&&c.world.tenure>=10&&r.score[0]>r.score[1],argument:3},
  {art:'buntownik',rule:'Gol lub asysta mimo remisu albo porażki',reward:'Morale +4',amount:4,hit:r=>r.score[0]<=r.score[1]&&(r.goals>0||r.assists>0),argument:2},
  {art:'ulubieniec',rule:'Gol albo asysta przy aktywnej umowie sponsorskiej',reward:'Sponsorzy +2',target:4,amount:2,hit:(r,c)=>(r.goals>0||r.assists>0)&&Object.values(c.shop?.deals||{}).some(v=>v>0),appeal:7},
- {art:'pracoholik',rule:'Co najmniej 2 udane akcje w obronie',reward:'Energia +3%',target:'energy',amount:3,hit:r=>(r.tackles||0)+(r.guards53||0)>=2}
+ {art:'pracoholik',rule:'Co najmniej 2 udane interwencje w obronie',reward:'Energia +3%',target:'energy',amount:3,hit:r=>(r.tackles||0)+(r.guards53||0)>=2}
 ].map((s,i)=>({...s,name:traits[i][0]}))
 export function activeStyle30(c){
  if(!c.world)return

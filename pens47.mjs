@@ -48,6 +48,6 @@ const BAD=['Bramkarz broni!','Nad poprzeczką!','Słupek!','Za lekko, bramkarz �
 export function lines47(plan,kicks,score){
   return kicks.map(({side,ok,number,tally,mine})=>({minute:120,score:score.slice(),tone:'pen47',side,
     pen47:{side,ok,tally},
-    text:(mine?ok?'Ty trafiasz! ':'Ty nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
+    text:(mine?ok?'Trafiasz! ':'Nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
       (mine?'':(ok?GOOD:BAD)[(number*3+side+(plan.ours.length?plan.ours.filter(Boolean).length:0))%4])}))
 }

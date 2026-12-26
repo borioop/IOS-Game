@@ -9,7 +9,7 @@ export function medals55(c,family){
  const ageAt=a=>c.age-(c.season-a.season),whole=test=>Object.entries(s.years||{}).filter(([n,y])=>n<c.season&&y.n>=20&&test(y))
  tab('Mecz')
  family('Pierwszy cały mecz',!!s.fullGame)
- family('Pierwsze podanie od 25 metrów',!!f.long)
+ family('Pierwsze podanie na min. 25 metrów',!!f.long)
  family('Pierwszy odbiór',!!totals.tackles)
  family('Pierwszy udany drybling',!!f.dribble)
  family('Pierwsza celna główka',!!f.header)
@@ -37,10 +37,10 @@ export function medals55(c,family){
  family('Pierwsza dziesiątka strzelców',!!s.top10)
  family('Pierwsza trójka strzelców',!!s.top3)
  family('Najlepszy strzelec jesieni',!!s.autumn)
- family('Korona strzelców w ostatniej kolejce',!!s.lastRound)
- family('Korona strzelców z przewagą dziesięciu goli',!!s.ten)
+ family('Korona króla strzelców w ostatniej kolejce',!!s.lastRound)
+ family('Korona króla strzelców z przewagą dziesięciu goli',!!s.ten)
  const crowned=years.filter(a=>honour(a,'Król strzelców ·'))
- family('Korony strzelców w różnych rozgrywkach',new Set(crowned.flatMap(a=>a.honors.filter(h=>h.startsWith('Król strzelców ·')))).size,[2,3])
+ family('Korony króla strzelców w różnych rozgrywkach',new Set(crowned.flatMap(a=>a.honors.filter(h=>h.startsWith('Król strzelców ·')))).size,[2,3])
  family('Król strzelców przed dwudziestymi urodzinami',crowned.some(a=>ageAt(a)<20))
  family('Król strzelców po trzydziestym trzecim roku życia',crowned.some(a=>ageAt(a)>33))
  const grade={}
@@ -48,7 +48,7 @@ export function medals55(c,family){
  family('Sezony ze średnią 9,0',Object.values(grade).filter(l=>l.length>=20&&l.reduce((n,x)=>n+x,0)/l.length>=9).length,[1,3])
  let tens=0,most=0
  for(const h of games){tens=h.rating>=10?tens+1:0;most=Math.max(most,tens)}
- family('Dziesiątki z rzędu',most,[2,3,5])
+ family('Perfekcyjne występy z rzędu',most,[2,3,5])
  family('Rekord klubu w jednym sezonie ligi',s.clubMarks,[1,3])
  family('Rekord ligi w jednym sezonie',!!s.leagueMarks)
  family('Najlepszy strzelec w historii klubu',size(s.tops),[1,2])

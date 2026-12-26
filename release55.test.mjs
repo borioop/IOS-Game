@@ -115,5 +115,5 @@ test('medals: 1167 with unique ids, the new ones wait for real facts',()=>{
  for(const t of ['Pierwszy cały mecz','Kadra przed osiemnastymi urodzinami','Rzut rożny prosto do bramki','Pierwszy ukończony sezon','Podpis w ostatniej chwili'])assert.equal(won(c,t),false,t)
  const list=[{kind:'shot',ok:true,goal:true,minute:4,distance:34,restart:'corner'},{kind:'tackle',ok:true,minute:20},{kind:'dribble',ok:true,minute:30},{kind:'pass',ok:true,distance:31,minute:50},{kind:'block',ok:true,own:true,minute:60}]
  play(c,{actions:list,tackles:1,score:[2,0],rating:8.7})
- for(const t of ['Pierwszy cały mecz','Rzut rożny prosto do bramki','Pierwszy odbiór','Pierwszy udany drybling','Pierwsze podanie od 25 metrów','Zablokowane strzały · 1','Jedenastka kolejki · 1'])assert.equal(won(c,t),true,t)
+ for(const t of ['Pierwszy cały mecz','Rzut rożny prosto do bramki','Pierwszy odbiór','Pierwszy udany drybling','Pierwsze podanie na min. 25 metrów','Zablokowane strzały · 1','Jedenastka kolejki · 1'])assert.equal(won(c,t),true,t)
 })

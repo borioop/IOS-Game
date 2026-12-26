@@ -1,7 +1,7 @@
 # Polish|pt. Made once from the Polish and English texts, corrected by hand since. Then: node lang78.mjs
 Uczeń|Pupilo
 Młody z akademii|Garoto da base
-Na końcu treningu|No fim do treino
+Pod koniec treningu|No fim do treino
 próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|tenta bater com efeito. Depois da sexta tentativa, recolhe os cones. Vocês ainda têm dez minutos.
 Pokaż ustawienie stopy|Mostre como apoiar o pé
 Zaproś na analizę wideo|Chame para ver os vídeos
@@ -32,7 +32,7 @@ Zacznij od reakcji trybun|Comece pela reação da torcida
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|No vídeo dá para ver a hesitação bem antes de bater na bola. Como você vai recuperar o ritmo?
 Ćwicz jeden krok bez piłki|Treine um passo sem bola
 Zmień tempo z bramkarzem|Varie o ritmo com o goleiro
-Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Da arquibancada, você se lembra quase só de uma vaia. Agora ouve o som do jogo no fone.
+Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Do que vinha da arquibancada, você só guardou uma vaia. Agora ouve o som do jogo no fone.
 Wróć do tego momentu|Volte àquele momento
 Poproś o ćwiczenie w ciszy|Peça um exercício em silêncio
 Przed sparingiem znów czujesz napięcie. Masz czas na jeden rytuał.|Antes do amistoso, a tensão volta. Dá tempo para um único ritual.
@@ -57,7 +57,7 @@ Odpracuj weekend przy remoncie|Trabalhe um fim de semana na reforma
 Na otwarcie przyszło pół osiedla. Właściciel proponuje ci teraz niewielki udział.|Meio bairro apareceu na inauguração. Agora o dono oferece a você uma pequena parte.
 Kup udział|Compre a parte
 Zostań gościem honorowym|Fique como convidado de honra
-Lokal wychodzi na prostą. Jest pierwszy zysk. Co zrobisz ze swoją częścią?|O bar se aprumou. Veio o primeiro lucro. O que você faz com a sua parte?
+Lokal wychodzi na prostą. Jest pierwszy zysk. Co zrobisz ze swoją częścią?|O bar engrenou. Veio o primeiro lucro. O que você faz com a sua parte?
 Odbierz dywidendę|Receba o dividendo
 Zostaw pieniądze na rozwój|Deixe o dinheiro para o bar crescer
 Bar szuka pomysłu na wtorki bez futbolu. Na ścianie wisi twoja pierwsza koszulka.|O bar procura uma ideia para as terças sem futebol. Na parede está sua primeira camisa.
@@ -91,8 +91,8 @@ Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.
 Podziękuj pierwszej drużynie|Agradeça ao primeiro time
 Napisz dedykację dla dzieci|Escreva algo para as crianças
 Rywal życia|Eterno rival
-Rywal|Adversário
-ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|disputa a artilharia com você. O repórter pergunta quem vai aliviar primeiro.
+Rywal|Rival
+ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|disputa a artilharia com você. O repórter pergunta quem vai tirar o pé primeiro.
 Doceń jego regularność|Elogie a regularidade dele
 Postaw na siebie|Aposte em você
 Rywal przesyła ci fragment wywiadu i propozycję wspólnego treningu.|O rival manda um trecho da entrevista dele e a ideia de um treino juntos.
@@ -103,7 +103,7 @@ Odpowiedz z humorem|Responda com humor
 Zaproś go do rozmowy bez kamer|Chame para conversar sem câmeras
 Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Na premiação, vocês dois estão na mesma mesa. O organizador quer um duelo rápido de pontaria.
 Zagrajcie dla szkółki|Joguem pela escolinha
-Stwórzcie wspólny duet|Formem uma dupla
+Wystąpcie w duecie|Formem uma dupla
 W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|Na internet, brigam pelos números de vocês. O rival pede que acabem com isso juntos.
 Nagrajcie wspólny apel|Gravem um apelo juntos
 Podkreśl wkład obu drużyn|Destaque o papel dos dois times
@@ -129,7 +129,7 @@ Zaproponuj własny tytuł|Sugira sua manchete
 Poproś drużynę o zdanie|Peça a opinião do time
 W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Na matéria aparece uma crítica anônima. A autora oferece espaço para sua resposta.
 Pokaż pełne nagranie|Mostre a gravação completa
-Zapytaj o sprostowanie|Peça uma retificação
+Poproś o sprostowanie|Peça uma retificação
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|Passou uma década. Na mesa, o primeiro capítulo da sua biografia e um velho gravador.
 Przeznacz honorarium na juniorów|Doe o cachê à base
 Przyjmij honorarium|Aceite o cachê
@@ -207,7 +207,7 @@ Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiąt
 Przygotuj rodzinny album|Monte um álbum de família
 Zróbcie wieczór wspomnień|Façam uma noite de lembranças
 Koperta|O envelope
-Oficer ds. uczciwości|Oficial de integridade
+Rzecznik etyki|Oficial de integridade
 Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Alguém oferece dinheiro para você ceder um escanteio de propósito. Junto da mensagem, uma foto da porta do vestiário.
 Zgłoś próbę od razu|Denuncie na hora
 Zabezpiecz wiadomość z kapitanem|Guarde a mensagem com o capitão
@@ -221,7 +221,7 @@ Zaproś klubowego prawnika|Chame o advogado do clube
 Złóż zeznania na miejscu|Deponha ali mesmo
 Przełóż odprawę z trenerem|Mude a preleção com o técnico
 W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Na internet aparece um print falso da conversa. O clube prepara uma nota.
-Autoryzuj chronologię|Aprove a cronologia
+Potwierdź przebieg zdarzeń|Aprove a cronologia
 Poproś o ochronę świadków|Peça proteção às testemunhas
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|Caso encerrado. A federação convida você para o curso dos estreantes.
 Opowiedz o presji|Fale sobre a pressão
@@ -324,7 +324,7 @@ Uderzaj z daleka|Arrisque de longe
 Celny strzał z 18 m lub dalej|Chute no gol a 18 m ou mais
 Zatrudnij bramkarza|Dê trabalho ao goleiro
 Celne strzały|Chutes no gol
-Skończ akcję|Conclua a jogada
+Wykończ akcję|Conclua a jogada
 Twój gol|Seu gol
 Zacznij od pierwszej minuty|Comece desde o primeiro minuto
 Twój gol do przerwy|Seu gol no primeiro tempo
@@ -381,11 +381,11 @@ Nagrywam refren dla kibiców|Gravo o refrão para a torcida
 Wolne są trzy szafki. Gdzie zostawiasz torbę?|Há três armários livres. Onde você deixa a mochila?
 Obok drugiego debiutanta|Ao lado do outro estreante
 Przy tablicy taktycznej|Perto do quadro tático
-Pod flagą fanów|Sob a bandeira da torcida
+Pod flagą kibiców|Sob a bandeira da torcida
 Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?|Faltam quinze minutos para o primeiro treino. O que você faz?
 Gram z chłopakami w dziadka|Jogo bobinho com a rapaziada
 Pytam o swoje zadania|Pergunto minha função
-Podpisuję koszulki pod płotem|Autografo camisas no alambrado
+Podpisuję koszulki przy ogrodzeniu|Autografo camisas no alambrado
 Klub szykuje film o twoim transferze. Co pokażesz?|O clube prepara um vídeo da sua transferência. O que você mostra?
 Pierwsze spotkanie z drużyną|O primeiro encontro com o time
 Analizę taktyki ze sztabem|A análise tática com a comissão
@@ -464,7 +464,7 @@ Szukasz swojego stylu|Você procura seu estilo
 Po twojej asyście łatwiej nam się zrozumieć.|Depois da sua assistência, a gente se entende melhor.
 Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!|Você viu minha arrancada antes de eu sair. Que passe!
 Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|Vamos manter o ritmo. Na próxima eu apareço mais cedo.
-Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.|Você distribui bem a bola. Me procura entre as linhas.
+Dobrze rozdzielasz piłki. Szukaj mnie między liniami.|Você distribui bem a bola. Me procura entre as linhas.
 Kilka podań nam uciekło. Spróbujmy krócej.|Alguns passes escaparam. Vamos tentar mais curto.
 Zacznijmy od prostych piłek po ziemi.|Vamos começar com bola simples, no chão.
 Twój odbiór dał nam chwilę oddechu.|Seu desarme deu um respiro para o time.
@@ -515,7 +515,7 @@ Uderzenie z ostrego kąta. Boczna siatka.|Chute sem ângulo. Rede pelo lado de f
 Długa piłka za plecy naszej obrony. Chorągiewka w górze.|Bola longa nas costas da nossa zaga. Bandeira levantada.
 Trzy strzały rywali w jednej akcji. Wszystkie zablokowane!|Três chutes deles na mesma jogada. Todos travados!
 GOL! Napastnik zamyka akcję na dalszym słupku!|GOL! O atacante fecha no segundo pau e completa!
-GOL! Z dystansu, tuż pod poprzeczkę!|GOL! De longe, logo embaixo do travessão!
+GOL! Z dystansu, tuż pod poprzeczkę!|GOL! De longe, lá onde a coruja dorme!
 GOL! Obrońca wygrywa pojedynek w powietrzu i trafia głową po rożnym!|GOL! No escanteio, o zagueiro ganha pelo alto e testa para a rede!
 GOL! Skrzydłowy mija bramkarza i trafia do pustej bramki!|GOL! O ponta dribla o goleiro e toca para o gol vazio!
 GOL! Dobitka z pięciu metrów! Najszybciej zareagował nasz napastnik.|GOL! No rebote, a cinco metros do gol! Nosso atacante foi o mais esperto.
@@ -528,7 +528,7 @@ Gol dla rywali. Strzał przy samym słupku.|Gol deles. Chute rente à trave.
 Gol dla rywali po stałym fragmencie gry.|Gol deles na bola parada.
 Gol dla rywali. Główka z bliska po dośrodkowaniu.|Gol deles. Cabeçada de perto depois do cruzamento.
 Gol dla rywali. Dobitka po obronionym strzale.|Gol deles. No rebote, depois da defesa.
-Gol dla rywali. Uderzenie z dystansu wpada pod poprzeczkę.|Gol deles. Chute de longe que morre embaixo do travessão.
+Gol dla rywali. Uderzenie z dystansu wpada pod poprzeczkę.|Gol deles. Chute de longe, no ângulo.
 Spokojne rozegranie w środku pola.|Troca de passes sem pressa no meio-campo.
 Żółta kartka dla rywala za faul taktyczny.|Amarelo para o adversário por falta tática.
 Rywale dłużej utrzymują się przy piłce.|Eles ficam mais tempo com a bola.
@@ -582,7 +582,7 @@ GOL! Partner dopada do odbitej piłki i trafia!|GOL! O companheiro pega a sobra 
 GOL! Pewnie wykorzystany rzut karny.|GOL! Pênalti batido com categoria.
 GOL! Fantastyczny wolej!|GOL! Voleio espetacular!
 GOL!|GOL!
-Piłka odbija się od obramowania i wpada!|A bola bate na trave e entra!
+Piłka odbija się od obramowania bramki i wpada!|A bola bate na trave e entra!
 Trafiasz do siatki!|Você balança a rede!
 Bramkarz przenosi piłkę nad poprzeczką!|O goleiro espalma por cima do travessão!
 Bramkarz koniuszkami palców wybija piłkę za słupek!|O goleiro toca com a ponta dos dedos e desvia para fora!
@@ -603,7 +603,7 @@ Rywale przecinają podanie.|Eles cortam o passe.
 Podanie za mocne. Bramkarz rywali wybiega i jest pierwszy.|Passe forte demais. O goleiro deles sai e chega primeiro.
 Chorągiewka w górze. Spalony.|Bandeira levantada. Impedimento.
 Obrońca odbiera ci piłkę wślizgiem.|O zagueiro dá o carrinho e toma a bola de você.
-Obrońca nie daje się minąć. Tracimy piłkę.|O zagueiro não se deixa driblar. Perdemos a bola.
+Obrońca nie daje się minąć. Tracimy piłkę.|O zagueiro não cai no drible. Perdemos a bola.
 Odbierasz piłkę! Świetna interwencja.|Você rouba a bola! Que desarme.
 Brak kontaktu|Furada
 Nie trafiasz w piłkę. Tracimy szansę.|Você erra o tempo da bola. Perdemos a chance.
@@ -616,7 +616,7 @@ strzela przy słupku. Gol dla rywali.|bate no cantinho. Gol deles.
 ale nasz bramkarz broni strzał!|mas nosso goleiro defende!
 i uderza obok bramki.|e chuta para fora.
 Partner uderza, ale nie zdobywa bramki.|O companheiro chuta, mas não marca.
-Koniec akcji. Wracamy do ustawienia.|Fim da jogada. Voltamos à marcação.
+Koniec akcji. Wracamy do ustawienia.|Fim da jogada. Hora de recompor.
 Partner rusza z piłką środkiem boiska.|O companheiro arranca com a bola pelo meio.
 Piłka wraca do ciebie tuż przed polem karnym!|A bola volta para você na entrada da área!
 Sędzia rozpoczyna mecz.|O juiz apita o começo do jogo.
@@ -636,7 +636,6 @@ pozostało|faltam
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś|Conquiste mais uma estrela. Na assinatura, você tinha
 Trener oczekuje 55 pkt zaufania. Przedwczesna prośba kosztuje 2 pkt.|O técnico espera 55 pts de confiança. Pedir cedo demais custa 2 pts.
 Staż w klubie|Tempo de clube
-Gracz meczu|Craque do jogo
 Zrealizowane cele trenera|Metas do técnico cumpridas
 osobowość|personalidade
 analiza rynku|análise de mercado
@@ -652,7 +651,7 @@ Odprawa|Preleção
 drużyna +3 za trzecie z rzędu|time +3 pela terceira seguida
 Gole z daleka|Gols de longe
 Gole z 20 m lub dalej|Gols de 20 m ou mais
-„Z naszego podwórka strzelało się przez dwa garaże. Pokaż im.”|„No nosso quintal a gente chutava por cima de duas garagens. Mostra para eles.”
+„Z naszego podwórka strzelało się przez dwa garaże. Pokaż im.”|„Na nossa rua a gente chutava por cima de duas garagens. Mostra para eles.”
 Głową i z woleja|De cabeça e voleio
 Gole głową lub z woleja|Gols de cabeça ou de voleio
 „Pamiętasz, ile razy piłka lądowała u sąsiadki? Teraz ma lądować w siatce.”|„Lembra quantas vezes a bola caiu na casa da vizinha? Agora é para cair na rede.”
@@ -674,8 +673,8 @@ Więcej goli i asyst w lidze niż|Mais gols e assistências na liga que
 Kibice +8, sponsorzy|Torcida +8, patrocínio
 Pojedynek w szatni|Duelo no vestiário
 stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.|põe uma rede cheia de bolas ao lado do seu armário. Quem perder carrega até o fim do verão.
-Po zeszłym sezonie chce forów|Depois do último ano, ele quer vantagem
-na start.|de saída.
+Po zeszłym sezonie chce forów|Depois da última temporada, ele quer vantagem
+na start.|na largada.
 fory|vantagem
 Drużyna +7, morale|Time +7, moral
 Bez kary|Sem punição
@@ -729,8 +728,8 @@ Wyzwania sezonu|Desafios da temporada
 Mistrzostwo kraju|Título nacional
 Mistrzostwo niższej ligi|Título de divisão inferior
 Krajowy puchar|Copa nacional
-Mistrzostwo świata|Título mundial
-Mistrzostwo Europy|Título europeu
+Mistrzostwo świata|Título do Mundial
+Mistrzostwo Europy|Título do Europeu
 Dublet: liga i puchar|Dobradinha: liga e copa
 Potrójna korona|Tríplice coroa
 Mistrz w różnych krajach|Campeão em países diferentes
@@ -743,7 +742,7 @@ Hat-trick z ławki|Hat-trick saindo do banco
 Wygrana mimo czerwonej kartki|Vitória mesmo com cartão vermelho
 Sześć goli różnicy|Goleada por seis gols
 Reżyser: trzy asysty bez gola|Garçom: três assistências e nenhum gol
-Gol z drugiego końca miasta|Gol lá do outro lado da cidade
+Gol z drugiego końca miasta|Gol do meio da rua
 Dokładnie 23 gole w sezonie|Exatamente 23 gols na temporada
 Siatka z piłkami|Rede de bolas
 Nadzieja podwórka|Promessa da rua
@@ -772,15 +771,15 @@ meczów w jednym klubie|jogos por um só clube
 Wierność klubowi|Fidelidade ao clube
 Mistrz kraju|Campeão nacional
 Mistrzostwo najwyższej ligi|Título da primeira divisão
-Korona króla strzelców|Coroa de artilheiro
-Kryształowy|Cristal
-Odbiór rywala|Desarme do rival
-Obrońca zamyka drogę|Defensor fecha a porta
+Korona króla strzelców|Rei da artilharia
+Zdobywca Kryształowej Piłki|Cristal
+Odbiór rywala|Desarme deles
+Obrońca zamyka drogę|Zagueiro fecha a porta
 Mijasz obrońcę|Driblou o zagueiro
 Niecelne podanie rywali|Passe errado deles
 Udany odbiór!|Desarme certo!
 Rywale cofają piłkę|Eles recuam a bola
-Rywal mija cię|O rival passou
+Rywal mija cię|Você foi driblado
 Analiza|Análise
 Sztab pyta, co zmienić przy wyjściu spod pressingu.|A comissão pergunta o que mudar na saída de bola sob pressão.
 Po przerwie rywale zamykali środek. Trener szuka odpowiedzi.|Depois do intervalo, eles fecharam o meio. O técnico procura uma resposta.
@@ -1041,10 +1040,10 @@ Kibice przynieśli zdjęcie drużyny sprzed pół wieku. Rozpoznajesz na nim klu
 Zaproś go na spotkanie|Convide-o para um encontro
 Nagraj z nim wspomnienie|Grave uma lembrança com ele
 W barwach kraju|Com as cores do país
-Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.|Depois do jogo pela seleção, você volta no mesmo avião de um rival da liga. Há um lugar vago ao lado dele.
+Po występie w kadrze wracasz tym samym samolotem co ligowy rywal. Obok niego jest wolne miejsce.|Depois do jogo pela seleção, você volta no mesmo avião de um adversário da liga. Há um lugar vago ao lado dele.
 Przysiądź się|Sente ao lado dele
 Wróć z kolegami z klubu|Volte com os colegas de clube
-W czasie lotu wymieniliście się uwagami o grze w kadrze. Rywal przesłał ci dwa klipy.|No voo, vocês trocaram ideias sobre o jogo na seleção. O rival mandou dois vídeos.
+W czasie lotu wymieniliście się uwagami o grze w kadrze. Rywal przesłał ci dwa klipy.|No voo, vocês trocaram ideias sobre o jogo na seleção. Ele já mandou dois vídeos.
 Przeanalizuj oba|Analise os dois
 Podziękuj i zaproś go na trening|Agradeça e convide para um treino
 Koledzy z klubu proszą o pokazanie rozgrzewki reprezentacji.|Os colegas de clube pedem para ver o aquecimento da seleção.
@@ -1171,8 +1170,8 @@ Wypożycz koszulkę na wystawę|Empreste a camisa para a exposição
 Przywieź zdjęcia z debiutu|Leve fotos da estreia
 Finał|Final
 Część|Parte
-rywal minięty|rival driblado
-rywali miniętych|rivais driblados
+rywal minięty|marcador driblado
+rywali miniętych|marcadores driblados
 Znajdź lukę|Ache o espaço
 Zagraj na wolne pole|Jogue no espaço vazio
 Miń obrońcę|Drible o zagueiro
@@ -1185,7 +1184,7 @@ nie przepuść rywali|não deixe passar
 Rzut karny|Pênalti
 Wolej|Voleio
 piłka spada przed polem karnym|a bola cai na entrada da área
-Krytyczny błąd|Erro grave
+Fatalne|Erro grave
 Nieudane|Falhou
 Przeciętne|Regular
 Dobre|Bom
@@ -1206,9 +1205,8 @@ Po słupku obok bramki|Na trave e para fora
 Po poprzeczce poza bramką|No travessão e para fora
 Nad poprzeczką|Por cima do gol
 Obok bramki|Para fora
-Obramowanie!|Na trave!
+Obramowanie bramki!|Na trave!
 Chwyt|Agarrou
-Końce palców!|Ponta dos dedos!
 Wypuścił piłkę!|Bateu roupa!
 Blok|Travado
 Dobitka!|Rebote!
@@ -1218,7 +1216,7 @@ Partner przejmuje piłkę|O companheiro pega a bola
 Główka partnera|Companheiro cabeceia
 Strzał partnera|Companheiro chuta
 Koniec akcji|Fim da jogada
-Rywal odebrał piłkę|O rival roubou a bola
+Rywal odebrał piłkę|Roubaram sua bola
 Zerwanie więzadła|Ruptura de ligamento
 Uraz mięśnia|Lesão muscular
 Skręcenie stawu|Entorse
@@ -1234,14 +1232,14 @@ mecz pauzy|um jogo de gancho
 Strzał na bramkę|Chute no gol
 Podanie w środku pola|Passe no meio-campo
 Pojemność nieznana|Capacidade desconhecida
-do 20 gier|até 20 jogos
+do 20 meczów|até 20 jogos
 Poziom ligi|Nível da liga
 Spełniony|Cumprido
 lub 2.|ou 2.
 Trening|Treino
 Graj|Jogar
 Profil|Perfil
-Gracz świata|Craque do ano no mundo
+Gracz świata|Melhor do mundo
 Szatnia czeka na twoje słowa|O vestiário espera suas palavras
 Szatnia cię słyszała|O vestiário ouviu você
 Przemowa kapitana|Discurso do capitão
@@ -1254,7 +1252,7 @@ Staż|Tempo
 Gracz|Jogador
 Bez utraty zaufania przy prośbie o transfer|Sem perder confiança ao pedir transferência
 Brak klauzuli|Sem cláusula
-Seria w klubie|Sequência no clube
+Seria wygranych|Sequência no clube
 Za występ|Por jogo
 Za każdą bramkę|Por gol
 Za każdą asystę|Por assistência
@@ -1326,7 +1324,7 @@ występy|jogos
 Relacje w klubie|Relações no clube
 Kto w ciebie wierzy i jak zbudować zaufanie|Quem acredita em você e como ganhar confiança
 Zbuduj zaufanie|Ganhe confiança
-Życie|Vida
+Życie|Pessoal
 Życie prywatne|Vida pessoal
 Wolny wieczór: bliscy, drużyna albo nauka|Noite livre: família, time ou estudos
 Finanse|Finanças
@@ -1401,11 +1399,10 @@ Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|A nova torcida co
 Skąd te oferty?|De onde vêm as ofertas?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|Os clubes olham gols, assistências, notas, prêmios e o nível da sua liga. Uma grande temporada atrai clubes mais fortes, mesmo com OVR ainda baixo. Quanto maior a diferença entre a força do clube e o seu OVR, mais modesta a função no começo. Todo contrato pode ser negociado antes da assinatura.
 Rozgrywki|Competições
-złoty but|chuteira de ouro
 Historia świata|História mundial
 Historia klubu|História do clube
 Historia kadry|História da seleção
-Kanadyjska|Participações
+Kanadyjska|G+A
 Ocena|Nota
 Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.|Dois lugares dão acesso direto, o terceiro vai para a repescagem. Nos grupos da terceira divisão da Espanha e da Itália, o campeão sobe e o vice joga a repescagem. O coeficiente do país define quantas vagas ele tem na Liga de Elite.
 Koniec|Fim
@@ -1446,7 +1443,7 @@ Rozpocznij karierę|Começar a carreira
 Kapitan klubu|Capitão do clube
 Symuluj mecz|Simular jogo
 Wznów mecz|Retomar jogo
-Graj mecz|Ir para o jogo
+Zagraj mecz|Ir para o jogo
 Karnacja|Tom de pele
 Jasna|Clara
 Brzoskwiniowa|Pêssego
@@ -1520,7 +1517,7 @@ Do następnego meczu|Até o próximo jogo
 Jak to działa?|Como funciona?
 Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|O capitão ganha mais 100 zł por jogo. Ao mirar, pode arrastar um companheiro em até 6 metros.
 Powołanie|Convocação
-W formie na kadrę|Jogando bola de seleção
+Reprezentacyjna forma|Com futebol de seleção
 Warunki spełnione|Condições cumpridas
 Forma ligowa|Fase na liga
 Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.|Na primeira e na segunda divisão bastam 45 pts de reputação ou média 8,0 nos últimos cinco jogos da liga. Na terceira divisão não há convocação, seja qual for o país. Contam habilidades, fase, gols, popularidade, torcida e patrocinadores. A confiança do técnico da seleção pesa na escolha do capitão.
@@ -1576,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Como funciona o tempo livre?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre os jogos você tem uma noite livre: para a família, para um companheiro de time ou para estudar. O laço com a família enfraquece depois de 8 jogos sem se ver, com Igor depois de 10 e no namoro depois de 4. No zero, o namoro acaba.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|A partir dos 18 anos e com 65 pts, vocês podem morar juntos. Depois de duas temporadas e com 85 pts, você pode pedir a mão dela. O casamento dá 2 pts de moral depois do jogo.
-Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|O estilo de jogo também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|O estilo de jogo também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
 Znacie się z poprzedniego klubu|Vocês se conhecem do clube anterior
 W klubie od sezonu|No clube desde a temporada
 Zapamięta cię, gdy odejdzie do większego klubu|Vai se lembrar de você quando for para um clube maior
@@ -1603,7 +1600,7 @@ Jak działa wizerunek?|Como funciona a imagem?
 Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.|Não há resposta errada. Mas a mesma postura pesa diferente depois de uma vitória ou de uma derrota. A torcida não esquece promessa, e cada imagem abre uma história própria.
 Gotowy do gry|Pronto para jogar
 Zdrowie|Saúde
-Pauzy w karierze|Pausas na carreira
+Opuszczone mecze|Pausas na carreira
 Pauza|Pausa
 Mecze z zapasem energii|Jogos com energia de sobra
 Jak dłużej utrzymać szybkość?|Como manter a velocidade por mais tempo?
@@ -1615,7 +1612,7 @@ Zakończ karierę|Encerrar a carreira
 Kolejny sezon|Mais uma temporada
 Twoja decyzja|Sua decisão
 My – Rywale|Nós – Eles
-Przerwa w grze|Fora de combate
+Przerwa w grze|Fora dos gramados
 Bez pensji za mecz. Buty zachowują trwałość.|Sem salário por jogo. As chuteiras não se desgastam.
 Przejdź do decyzji|Ir para a decisão
 Podsumowanie sezonu|Resumo da temporada
@@ -1645,7 +1642,7 @@ Jak kształtuje się mój styl?|Como meu estilo se forma?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Seu estilo vem das atuações e das decisões fora de campo. A primeira avaliação sai depois de três jogos.
 Aktywny|Ativo
 Kto zdobywa Kryształową Piłkę?|Quem ganha a Bola de Cristal?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Só quem venceu nesta temporada a Liga de Elite, o Mundial ou o Campeonato Europeu. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o Europeu de Seleções. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
 But|Chuteira
 strzelców|artilheiros
 Piłka|Bola
@@ -1709,10 +1706,10 @@ Serce dla bliskich|Coração para a família
 Więź z rodziną od 70 pkt|Laço com a família: 70 pts ou mais
 Uciszenie trybun|Calar a torcida
 Gol w wygranym meczu na wyjeździe|Gol em vitória fora de casa
-Na wyjeździe kibice|Fora, torcida
+Na wyjeździe kibice|Fora de casa, torcida
 u siebie kibice|em casa, torcida
 Skrzyżowane ręce|Braços cruzados
-Skok w trybuny|Pulo na torcida
+Skok w trybuny|Pulo na galera
 Zaufanie kibiców od 75 pkt|Confiança da torcida: 75 pts ou mais
 w lidze żółta kartka|na liga, cartão amarelo
 Salto|Mortal
@@ -1722,7 +1719,7 @@ Nowa cieszynka|Nova comemoração
 Cieszynka|Comemoração
 Znak firmowy|Marca registrada
 od teraz kibice +1 za każdym razem|a partir de agora, torcida +1 toda vez
-Żółta kartka za skok w trybuny|Amarelo por pular na torcida
+Żółta kartka za skok w trybuny|Amarelo por pular na galera
 Repertuar cieszynek|Repertório de comemorações
 Dom rodzinny|Casa dos pais
 Pierwsze lata na swoim|Primeiros anos por conta própria
@@ -1763,7 +1760,7 @@ drużyna +8, kibice|time +8, torcida
 Prawo jazdy|Habilitação
 Energia +1 po każdym meczu|Energia +1 depois de cada jogo
 Nauka do matury|Cursinho
-Matura i droga na studia|Vestibular e porta da faculdade
+Matura i droga na studia|Vestibular e vaga na faculdade
 Studia zaoczne|Faculdade à noite
 Mocniejsza pozycja w negocjacjach|Mais força na negociação
 Kurs trenerski|Curso de técnico
@@ -2017,7 +2014,7 @@ Weź ich na noworoczny trening|Leve todos ao treino de Ano-Novo
 Tata trzyma dla ciebie ostatni kawałek ciasta. Pilnuje go od dwóch dni, bo Zuza próbowała już trzy razy.|Seu pai guarda para você o último pedaço de bolo. Está de olho há dois dias, porque Zuza já tentou três vezes.
 Zostań do rana|Fique até de manhã
 Podzielcie go na wideorozmowie|Dividam por chamada de vídeo
-Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek.|O cozinheiro do clube prepara a ceia. O técnico finge que não vê a repetição.
+Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek.|O cozinheiro do clube prepara a ceia. O técnico finge que não vê quem repete o prato.
 Pomóż mu w kuchni|Ajude na cozinha
 Zanieś talerz ochronie stadionu|Leve um prato aos seguranças
 Przerwa letnia|Férias de verão
@@ -2124,7 +2121,7 @@ Morale powyżej 70 dodaje do 10% postępu na treningu i do 2% energii po meczu.|
 Poniżej 40 tyle samo zabiera.|Abaixo de 40, tira o mesmo tanto.
 Do kolejnej gwiazdki brakuje|Para a próxima estrela, falta
 Dokończ trening|Terminar treino
-odbierz wynik|pegue o resultado
+odbierz wynik|ver resultado
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Dá para fazer a carreira inteira sem pagar. Isto são só atalhos.
 Kupione na zawsze|Comprado para sempre
 Jeden zakup, na zawsze|Uma compra, para sempre
@@ -2186,7 +2183,7 @@ Zaproś najbliższych|Convide os mais próximos
 Zaplanuj wspólną przyszłość|Planejem o futuro juntos
 Wróć do rozmowy po następnym meczu|Volte ao assunto depois do próximo jogo
 Regeneracja +3 po meczu|Recuperação +3 após o jogo
-Zostańcie przy obecnym układzie|Fiquem como estão
+Zostańcie przy obecnym układzie|Deixem tudo como está
 Czas tylko dla was|Tempo só para vocês dois
 Zaplanuj coś specjalnego|Planeje algo especial
 Pierwsze spotkanie|Primeiro encontro
@@ -2202,11 +2199,11 @@ w karierze|na carreira
 Nie udało się zapisać przebiegu meczu|Não foi possível salvar o jogo
 Druga żółta! Opuszczasz boisko.|Segundo amarelo! Você está expulso.
 Czerwona kartka! Gramy w osłabieniu.|Vermelho! Ficamos com um a menos.
-Spóźniony odbiór. Żółta kartka.|Chegou atrasado no lance. Cartão amarelo.
+Spóźnione wejście. Żółta kartka.|Chegou atrasado no lance. Cartão amarelo.
 Trener musi cię zmienić.|O técnico tem que tirar você.
 Faul przy odbiorze.|Falta no desarme.
 Moja drużyna|Meu time
-Rywale|Rivais
+Rywale|Adversário
 Koniec meczu|Fim de jogo
 Przerwa|Intervalo
 Sparing klubowy|Jogo-treino do clube
@@ -2217,7 +2214,7 @@ Energia|Energia
 Niskie|Baixo
 Średnie|Médio
 Wysokie|Alto
-Wypito|Bebido
+Wypito|Já tomou
 Przerwa. Wybierz zaangażowanie na drugą połowę. Wyższe zwiększa tempo i zużycie energii.|Intervalo. Escolha o empenho para o segundo tempo. Quanto maior, mais ritmo e mais energia gasta.
 Druga połowa|Segundo tempo
 Podsumowanie|Resumo
@@ -2231,7 +2228,7 @@ ma już jednego gola. Dziś gra przeciwko nam.|já tem um gol. Hoje joga contra 
 Nowy mecz|Novo jogo
 Strzał|Chute
 Podanie|Passe
-RYW|RIV
+RYW|ADV
 Próba|Tentativa
 Kolejna próba|Próxima tentativa
 Dalej|Seguir
@@ -2275,7 +2272,7 @@ Pewny siebie|Confiante
 Dociekliwa|Curiosa
 Wymagający|Exigente
 Systematyczna|Metódica
-Spontaniczna osoba|Pessoa espontânea
+Spontaniczna osoba|Espontânea
 Dyskretny|Discreto
 Pomysłowa|Criativa
 Bezpośredni|Direto
@@ -2329,7 +2326,7 @@ Kryształowy But|Chuteira de Cristal
 Dwóch na tobie, podaj|Dois em cima, toque
 Dwóch napastników rusza do pressingu. Bramkarz gra do ciebie!|Dois atacantes sobem a pressão. O goleiro sai jogando com você!
 Rywale podchodzą wysoko. Dwóch zamyka ci środek!|Eles adiantam a marcação. Dois fecham o meio!
-Zagraj górą nad rywalem|Jogue por cima do rival
+Zagraj górą nad rywalem|Jogue por cima do marcador
 Napastnik rywali wyrasta tuż przed tobą. Z przodu ktoś jest wolny!|O atacante deles aparece bem na sua frente. Lá adiante tem alguém livre!
 Wszystkie krótkie podania zamknięte. Trzeba zagrać nad pressingiem!|Todos os passes curtos estão fechados. Tem que jogar por cima da pressão!
 Zmień stronę gry|Inverta o jogo
@@ -2357,7 +2354,7 @@ Kontra 4 na 3, podaj|Contra-ataque 4 x 3, toque
 Kontra! Czterech naszych na trzech rywali!|Contra-ataque! Quatro dos nossos contra três!
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Bola roubada no meio-campo e estamos em vantagem. As pontas estão livres!
 Znajdź wolnego partnera|Ache quem está livre
-Rywale kryją jeden na jednego. Kto się urwał?|Eles marcam homem a homem. Quem se desmarcou?
+Rywale kryją jeden na jeden. Kto się urwał?|Eles marcam homem a homem. Quem se desmarcou?
 Każdy nasz ma swojego obrońcę. Prawie każdy.|Cada um dos nossos tem seu marcador. Quase todos.
 Dorzuć za plecy obrony|Jogue nas costas da zaga
 Linia obrony rywali stoi prawie na środku boiska. Za nią same wolne metry!|A linha de zaga deles está quase no meio do campo. Atrás dela, só gramado!
@@ -2397,9 +2394,9 @@ Wesprzyj lokalny futbol|Apoie o futebol local
 Przekaż koszulkę na aukcję|Doe uma camisa para o leilão
 Inwestycje w akademię lub fundację|Investimentos na escolinha ou na fundação
 Po drugiej stronie|Do outro lado
-Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.|Depois da derrota, um rival manda uma foto do placar. O vestiário fica em silêncio.
+Po przegranym meczu rywal wysyła ci zdjęcie wyniku. W szatni zapada cisza.|Depois da derrota, um adversário manda uma foto do placar. O vestiário fica em silêncio.
 Poprowadź zespół do dwóch zwycięstw|Leve o time a duas vitórias
-Pogratuluj rywalowi|Parabenize o rival
+Pogratuluj rywalowi|Parabenize o adversário
 Wygrane|Vitórias
 Głos trybun|Voz da torcida
 Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje małe wyzwanie.|As crianças do setor das famílias querem eleger sua melhor atuação do mês. A repórter propõe um pequeno desafio.
@@ -2411,7 +2408,7 @@ Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć p
 Obiecaj więcej wygranych pojedynków|Prometa ganhar mais divididas
 Zaproponuj zmianę krycia|Sugira mudar a marcação
 Nowy lider|Novo líder
-Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.|O veterano pede ajuda com os pontas mais novos. Quer que você ensine a dar o último passe.
+Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.|O veterano pede ajuda com os pontas mais novos. Quer que você ensine a dar o último passe.
 Postaw sobie cel asyst|Trace uma meta de assistências
 Poprowadź odprawę|Dê a preleção
 Pod flagą|Sob a bandeira
@@ -2453,10 +2450,10 @@ Na nowym boisku juniorzy malują pierwsze linie. Został jeden wolny weekend.|No
 Ufunduj turniej otwarcia|Banque o torneio de abertura
 Poprowadź pierwszy trening|Dê o primeiro treino
 Na drzwiach szatni wciąż wisi kartka o zbiórce. Rodzice pytają, czy mogą na ciebie liczyć.|Na porta do vestiário ainda está o aviso da vaquinha. Os pais perguntam se podem contar com você.
-Rywal odsyła zdjęcie tabeli. Tym razem gratuluje wam dwóch wygranych.|O rival devolve a foto da tabela. Desta vez, dá os parabéns pelas duas vitórias.
+Rywal odsyła zdjęcie tabeli. Tym razem gratuluje wam dwóch wygranych.|O adversário devolve a foto da tabela. Desta vez, dá os parabéns pelas duas vitórias.
 Zaproś go na wspólny obóz juniorów|Chame-o para um treino conjunto de juniores
 Oddaj głos kapitanowi|Passe a palavra ao capitão
-Rywal przypomina twoją zapowiedź zwycięstw. Mikrofony czekają przy wyjściu z szatni.|O rival lembra das vitórias que você anunciou. Os microfones esperam na saída do vestiário.
+Rywal przypomina twoją zapowiedź zwycięstw. Mikrofony czekają przy wyjściu z szatni.|O adversário lembra das vitórias que você anunciou. Os microfones esperam na saída do vestiário.
 Dzieci z rodzinnego sektora wybrały twój występ miesiąca. Jak odbierzesz nagrodę?|As crianças do setor das famílias elegeram sua atuação do mês. Como você recebe o prêmio?
 Kup dzieciom bilety na wyjazd|Dê a elas ingressos de um jogo fora
 Zabierz na scenę kolegów|Suba ao palco com o time
@@ -2612,7 +2609,7 @@ Kolekcja odznak kompletna.|Coleção de insígnias completa.
 Najwyższa zdobyta odznaka zdobi twoją szatnię.|A maior insígnia conquistada enfeita seu vestiário.
 Refleks światowej klasy|Reflexos de nível mundial
 Pewny chwyt|Mãos firmes
-Nie zdąży do słupka|Não chega na trave
+Nie zdąży do słupka|Não chega no canto
 Wypuszcza piłkę|Bate roupa
 Dobiega natychmiast|Dá o bote na hora
 Czyta proste podania|Lê passes simples
@@ -2770,7 +2767,7 @@ z lewej|pela esquerda
 z prawej|pela direita
 Strzał z dystansu|Chute de longe
 m od bramki|m do gol
-Rywale doskakują, a piłka trafia do ciebie|Eles chegam na marcação, e a bola vem para você
+Rywale doskakują, a piłka trafia do ciebie|Eles apertam a marcação, e a bola vem para você
 Piłka trafia do ciebie|A bola vem para você
 metrów od bramki.|metros do gol.
 rywali.|adversários.
@@ -2787,7 +2784,7 @@ Piłka odbita|Bola rebatida
 spada przed tobą!|sobra na sua frente!
 Rzut wolny dla nas|Falta para nós
 metrów od bramki. W murze|metros do gol. Na barreira,
-Rywal doskakuje|O rival chega
+Rywal doskakuje|O marcador chega
 zagraj szybko|solte rápido
 Rywale naciskają przed polem karnym!|Eles apertam na entrada da área!
 Masz piłkę przed polem karnym i chwilę czasu.|Você tem a bola na entrada da área e um respiro para pensar.
@@ -2807,7 +2804,7 @@ Wycofaj piłkę do partnera albo strzelaj|Passe para trás ao companheiro ou chu
 Dochodzisz do linii końcowej|Você chega à linha de fundo
 Partnerzy wbiegają na jedenasty metr!|Os companheiros correm para a marca do pênalti!
 Dobitka|Rebote
-bramkarz poza pozycją|goleiro fora de posição
+bramkarz źle ustawiony|goleiro fora de posição
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|O companheiro chuta e o goleiro rebate bem no seu pé!
 Kontra|Contra-ataque
 trzech na dwóch|três contra dois
@@ -2928,7 +2925,7 @@ Odblokuj|Desbloquear
 Załóż|Calçar
 Kup|Comprar
 Na nogach|Nos pés
-Blokada|Bloqueado
+Zamknięte|Bloqueado
 Szewc|Sapateiro
 Trwałość|Durabilidade
 Napraw|Consertar
@@ -3081,7 +3078,7 @@ Napastnik uderza nawet z linii końcowej.|O atacante chuta até da linha de fund
 Umówcie znak do podania|Combinem um sinal para o passe
 Przygotuj analizę dla sztabu|Prepare uma análise para a comissão
 Legenda klubu żegna się z boiskiem.|Um ídolo do clube se despede dos gramados.
-Poprowadź szpaler|Puxe o corredor
+Poprowadź szpaler|Puxe os aplausos
 Przeczytaj list od trybun|Leia a carta da torcida
 Portal pisze o odejściu twojego kolegi.|Um site fala da saída do seu companheiro.
 Wesprzyj go prywatnie|Apoie em particular
@@ -3098,7 +3095,7 @@ Zaoferuj pomoc młodszym|Ofereça ajuda aos mais novos
 Na boisku zostały pachołki po treningu.|Os cones do treino ficaram no campo.
 Zrób dodatkową serię|Faça mais uma série
 Pomóż zebrać sprzęt|Ajude a guardar o material
-Zepsuł się tramwaj i spóźnisz się na trening.|O bonde quebrou e você vai se atrasar para o treino.
+Zepsuł się tramwaj i spóźnisz się na trening.|O ônibus quebrou e você vai se atrasar para o treino.
 Uprzedź trenera|Avise o técnico
 Zorganizuj wspólny dojazd|Organize uma carona
 Analityk przesłał nagrania rywali.|O analista mandou vídeos do adversário.
@@ -3176,7 +3173,7 @@ Ochrona relacji z kibicami w następnym meczu|Protege a relação com a torcida 
 Ochrona morale w następnym meczu|Protege o moral no próximo jogo
 Więź|Laço
 Bez dodatkowych kosztów|Sem custo extra
-czy ty? Kto zdobędzie koronę?” – pyta reporter.|ou você? Quem fica com a coroa?” – pergunta o repórter.
+czy ty? Kto zdobędzie koronę?” – pyta reporter.|ou você? Quem leva a artilharia?” – pergunta o repórter.
 CEL|META
 NAGRODA|PRÊMIO
 Za mało środków|Saldo insuficiente
@@ -3233,12 +3230,11 @@ Wszystkie relacje na 100%|Todas as relações em 100%
 Forma|Fase
 Praca z fizjoterapeutą|Trabalho com fisioterapeuta
 Odzyskane zaufanie|Confiança recuperada
-Słowo honoru|Palavra de honra
 Cele trenera|Metas do técnico
 Powrót po urazie|Volta após lesão
 Rocznice razem|Aniversários a dois
 Czas we dwoje|Tempo a dois
-W dobrej kondycji|Em boa forma
+Mecze z rzędu z zapasem energii|Em boa forma
 Wychowankowie i fundacja|Pupilos e fundação
 Powrót do domu|De volta para casa
 Własne firmy|Negócios próprios
@@ -3250,7 +3246,7 @@ Mecze z premią za wygraną|Jogos com bicho por vitória
 Nowy rozdział w klubie|Novo capítulo no clube
 Bliskie więzi|Laços fortes
 Długie historie|Longas histórias
-Po latach|Anos depois
+Znajomość na lata|Anos depois
 Bez niecelnego podania (min. 3)|Sem errar passe (mín. 3)
 Asysta i odbiór w meczu|Assistência e desarme no jogo
 Gole głową|Gols de cabeça
@@ -3300,7 +3296,7 @@ Skauci oglądali cię kilka razy. Chcemy dać ci szansę.|Nossos olheiros viram 
 Wyższa pensja|Salário maior
 Premia za gola|Bônus por gol
 Kwota za podpis|Luvas
-Mocniejsza rola|Função maior
+Ważniejsza rola|Função maior
 Dłuższy kontrakt|Contrato mais longo
 Spotkajmy się w połowie. Tyle możemy dać.|Vamos dividir a diferença. É o que podemos oferecer.
 Zgoda. Zależy nam na tobie.|Fechado. Fazemos questão de você.
@@ -3313,7 +3309,7 @@ LINIA SPALONEGO|LINHA DE IMPEDIMENTO
 AKADEMIA|BASE
 NIE PRZEPUŚĆ ZA LINIĘ|NÃO DEIXE PASSAR DA LINHA
 PRZEJDŹ ZA LINIĘ|PASSE DA LINHA
-GOL RYWALI|GOL DO RIVAL
+GOL RYWALI|GOL DELES
 ASYSTA!|ASSISTÊNCIA!
 WOLEJ!|VOLEIO!
 TRENING|TREINO
@@ -3398,11 +3394,11 @@ Jak poczekalnia u dentysty|Igual sala de espera de dentista
 Ktoś w końcu się odezwie i wszystko sobie powiemy|Uma hora alguém fala e a gente põe tudo na mesa
 Ma koła i kierownicę|Tem rodas e volante
 Siedzę z przodu i oglądam swoje błędy|Sento na frente e revejo meus erros
-Prowadziliście grę, a punkty jadą do rywala. Da się to wytłumaczyć?|Vocês mandaram no jogo e os pontos vão para o rival. Dá para explicar?
+Prowadziliście grę, a punkty jadą do rywala. Da się to wytłumaczyć?|Vocês mandaram no jogo e os pontos vão para o adversário. Dá para explicar?
 Rywal zrobił mniej błędów|Eles erraram menos
 Nie. I to boli najbardziej|Não. E é isso que mais dói
 Wytłumaczę to wygraną w następnym meczu|Explico com uma vitória no próximo jogo
-Zabrakło nam jednego wspólnego kroku|Faltou darmos juntos mais um passo
+Zabrakło nam jednego wspólnego kroku|Faltou todo mundo dar mais um passo
 Wywiad bez goli|Entrevista sem gols
 Piłka nie chce wpaść od tygodni. Co ci się śni?|Faz semanas que a bola não quer entrar. O que aparece nos seus sonhos?
 Słupek. Zawsze ten sam słupek|A trave. Sempre a mesma trave
@@ -3473,7 +3469,7 @@ My|Nós
 Dowiemy się po pierwszym kwadransie|A gente descobre depois dos primeiros quinze minutos
 Ci, którzy dłużej będą biegać razem|Quem correr junto por mais tempo
 Jaki masz rytuał przed takim meczem?|Qual é o seu ritual antes de um jogo desses?
-Dzwonię do taty i oboje udajemy spokój|Ligo para o meu pai e nós dois fingimos calma
+Dzwonię do taty i obaj udajemy spokój|Ligo para o meu pai e nós dois fingimos calma
 Szukam kluczy do mieszkania|Procuro as chaves de casa
 Siadamy w kole i nikt nic nie mówi|Sentamos em roda e ninguém diz nada
 Czyszczę buty sam, jak w akademii|Limpo eu mesmo as chuteiras, como na base
@@ -3514,7 +3510,7 @@ kibice +6, morale|torcida +6, moral
 Gazety cytują twoją obietnicę z wywiadu|Os jornais lembram sua promessa da entrevista
 Przed mikrofonem|Diante do microfone
 Słowo z wywiadu|Palavra da entrevista
-Twarze w mediach|Faces na mídia
+Wizerunki w mediach|Imagens na mídia
 Słońce|Sol
 Mgła|Neblina
 Deszcz|Chuva
@@ -3530,8 +3526,8 @@ Wymagany awans na drugi poziom rozgrywkowy|Exige o acesso à segunda divisão
 Stadion|Estádio
 Puchar kraju|Copa nacional
 Puchar ligi|Copa da liga
-Mistrzostwa świata|Mundial
-Mistrzostwa Europy|Campeonato Europeu
+Mistrzostwa świata|Mundial de Seleções
+Mistrzostwa Europy|Europeu de Seleções
 Eliminacje|Eliminatórias
 Baraż|Repescagem
 Nie udało się rozlosować koszyków|Não foi possível sortear os potes
@@ -3547,7 +3543,7 @@ Bramkarz|Goleiro
 Zawodnik meczu|Craque do jogo
 Dwumecz|Agregado
 Rzuty karne|Pênaltis
-Zdobywasz|Campeão:
+Trofeum zdobyte:|Campeão:
 Ulubieniec|Xodó
 Ikona|Ídolo
 Legenda|Lenda
@@ -3579,13 +3575,13 @@ Czyste konta|Sem sofrer gols
 Asysty|Assistências
 Gole|Gols
 Młody zawodnik roku|Revelação do ano
-Gracz klubu|Craque do clube
-Gracz ligi|Craque da liga
+Najlepszy w klubie|Craque do clube
+Najlepszy w lidze|Craque da liga
 Piłkarz roku|Jogador do ano
 Drugie ligi|Segundas divisões
 Trzecie ligi|Terceiras divisões
 Kto zostaje Piłkarzem roku?|Quem é o Jogador do ano?
-Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|O melhor de todas as ligas do mesmo nível nos seis países. O Craque da liga é o melhor da liga dele, o Craque do clube, do próprio time.
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|O melhor de todas as ligas do mesmo nível nos seis países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
 Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Dono da Bola de Cristal não esquenta banco aqui.
 Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Com a Bola de Cristal na estante, você é titular. O resto a gente monta em volta de você.
 Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|O melhor do mundo não precisa provar nada para nós. A camisa já está esperando.
@@ -3593,7 +3589,7 @@ Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Campeões do mundo.
 Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Campeões da Europa. Uma geração para os livros de história
 Jedenastka sezonu|Seleção da temporada
 Zawodnik turnieju|Craque do torneio
-Lider G+A|Líder em G+A
+Lider kanadyjskiej|Líder em G+A
 Świat|Mundo
 Premie sezonowe łącznie|Total de bônus da temporada
 Upadłość klubu|Falência do clube
@@ -3651,7 +3647,7 @@ Powiedz szczerze, co nie działa|Diga com sinceridade o que não funciona
 Poproś, żeby najpierw poznał ludzi|Peça que primeiro ele conheça as pessoas
 Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.|Seu antigo técnico deixou na sua cadeira um papel com o posicionamento que só vocês dois treinavam.
 Pokaż ją nowemu trenerowi|Mostre ao novo técnico
-Zachowaj ją i zadzwoń do starego|Guarde e ligue para o antigo
+Zachowaj ją i zadzwoń do dawnego trenera|Guarde e ligue para o antigo
 Telefon od trenera|Ligação do técnico
 prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.|pede um café longe das câmeras. No novo clube, falta alguém em quem ele confie. Na janela de inverno, vai mandar uma proposta.
 Powiedz, że wysłuchasz|Diga que vai ouvir
@@ -3693,8 +3689,8 @@ Obrona 2 na 1|Defesa 2 contra 1
 Rozegranie od środka|Armação pelo meio
 Rozegranie od tyłu|Saída de bola
 Wycofanie piłki|Bola para trás
-Kontra 3 na 2|Contragolpe 3x2
-Lob|Cobertura
+Kontra 3 na 2|Contra-ataque 3x2
+Lob|Por cobertura
 Wolny z boku|Falta lateral
 Losowy mecz|Jogo aleatório
 Wróć do gry|Voltar ao jogo
@@ -3816,12 +3812,12 @@ Spokojnie po ziemi, w sam róg.|Com calma, rasteira, no cantinho.
 Słupek!|Na trave!
 Za lekko, bramkarz łapie piłkę.|Fraquinha, o goleiro encaixa.
 Nasz zespół, seria|Nosso time, cobrança
-Rywale, seria|Rivais, cobrança
-Ty trafiasz!|Você converte!
-Ty nie trafiasz.|Você desperdiça.
+Rywale, seria|Adversário, cobrança
+Trafiasz!|Você converte!
+Nie trafiasz.|Você desperdiça.
 Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Nada decidido em 90 minutos. Vamos para a prorrogação!
 Koniec dogrywki. O wszystkim zdecydują rzuty karne!|Fim da prorrogação. Vai ser tudo decidido nos pênaltis!
-Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|Agora é com você. Você caminha até a marca do pênalti…
+Teraz ty. Podchodzisz do piłki na jedenastym metrze…|Agora é com você. Você caminha até a marca do pênalti…
 Koniec meczu po rzutach karnych|Fim de jogo nos pênaltis
 Koniec meczu po dogrywce|Fim de jogo na prorrogação
 Karne|Pênaltis
@@ -3851,7 +3847,7 @@ Dośrodkowania|Cruzamentos
 Celne wrzutki z bocznych stref|Cruzamentos certos pelos lados
 Stałe fragmenty|Bola parada
 Celne strzały i wrzutki ze stojącej piłki|Chutes e cruzamentos certos de bola parada
-Minięci obrońcy|Rivais driblados
+Minięci obrońcy|Marcadores driblados
 Udane akcje|Lances certos
 Oczekiwania|Expectativas
 Stawka meczu|Peso do jogo
@@ -3960,8 +3956,8 @@ Filtr klasyfikacji|Filtro do ranking
 Fryzura|Corte
 Porównanie karier|Comparação de carreiras
 Obecna|Atual
-osłabnie po najbliższym meczu|vai cair depois do próximo jogo
-osłabnie za|vai cair em
+w dół po najbliższym meczu|vai cair depois do próximo jogo
+w dół za|vai cair em
 Trener osobisty ostrzega|Seu personal avisa
 Tylko ręcznie|Só manual
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Escolha a habilidade que ele vai treinar sozinho quando você faltar à sessão.
@@ -4217,7 +4213,7 @@ Zajrzyj do dawnej szatni|Passe no antigo vestiário
 Pełny sektor gości|Setor visitante lotado
 Czterystu kibiców przyjechało za wami na wyjazd. Ochrona już gasi światła.|Quatrocentos torcedores pegaram a estrada atrás de vocês. A segurança já está apagando as luzes.
 Podejdź i oddaj koszulkę|Vá até lá e dê a camisa
-Kup im wszystkim herbatę na drogę|Pague um chá a todos para a viagem
+Kup im wszystkim herbatę na drogę|Pague um café a todos para a viagem
 Zejdź pod prysznic|Vá para o chuveiro
 Telefon brzęczy bez przerwy|O celular não para de vibrar
 Po czerwonej kartce telefon nie przestaje brzęczeć. Nikt nie pisze miłych rzeczy.|Depois do cartão vermelho, o celular não para de vibrar. Ninguém escreve coisa boa.
@@ -4231,8 +4227,8 @@ Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i t
 Zaproś go na trening|Convide-o para o treino
 Obejrzyj z nim mecz rezerw|Veja com ele um jogo do time B
 Załatw mu krzesełko z tabliczką|Arranje uma cadeira com o nome dele
-Pole po ziemniakach|Um batatal
-Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|O campo parece um batatal. O clube arrecada dinheiro para um gramado novo.
+Kartoflisko|Um batatal
+Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.|O campo parece um batatal. O clube arrecada dinheiro para um gramado novo.
 Dołóż się do zbiórki|Entre na vaquinha
 Zorganizuj mecz pokazowy|Organize um jogo festivo
 Zgłoś się do grabienia|Vá passar o rastelo
@@ -4250,7 +4246,7 @@ Oddaj głos pani z pralni|Passe a palavra à senhora da lavanderia
 Zagraj w wełnie sparing legend|Jogue de lã o amistoso das lendas
 Zna twój numer buta|Sabe quanto você calça
 Kibic rywali krzyczał ci nad uchem przez cały mecz. Zna nawet twój numer buta.|Um torcedor rival gritou no seu ouvido o jogo inteiro. Sabe até quanto você calça.
-Zaproś go na herbatę|Convide-o para um chá
+Zaproś go na herbatę|Convide-o para um café
 Podziękuj mu za uwagę|Agradeça pela atenção
 Obiecaj mu gola w następnym meczu|Prometa a ele um gol no próximo jogo
 Drożdżówki bez limitu|Pão doce à vontade
@@ -4368,7 +4364,7 @@ Zainwestuj|Invista
 Sklep rodziców wychodzi na plus|A loja dos pais dá lucro
 Pomóż przy otwarciu|Ajude na inauguração
 Poproś, żeby jeszcze poczekał|Peça que ele espere mais um pouco
-Zbiórka na zdrowe kolano|Vaquinha para um joelho são
+Zbiórka na zdrowe kolano|Vaquinha para um joelho sadio
 Ktoś podszywa się pod ciebie i zbiera pieniądze na leczenie twojego kolana. Kolano masz zdrowe.|Alguém se passa por você e arrecada dinheiro para tratar o seu joelho. Seu joelho está ótimo.
 Nagraj ostrzeżenie od razu|Grave um alerta na hora
 Zgłoś sprawę policji i bankowi|Avise a polícia e o banco
@@ -4427,7 +4423,7 @@ Zaczekaj, aż wrócisz na boisko|Espere até voltar a campo
 Drugie krzesło|A segunda cadeira
 Trener proponuje ci drugie krzesło obok swojego. Dalej grasz, ale po treningu rozkładasz pachołki.|O técnico oferece a você a cadeira ao lado da dele. Você continua jogando, mas depois do treino arruma os cones.
 Przyjmij krzesło|Aceite a cadeira
-Zostań tylko piłkarzem|Continue só jogador
+Zostań tylko piłkarzem|Siga só como jogador
 Ten sam telefon co zimą|A mesma ligação de inverno
 Zima, kolana i ten sam co roku telefon od taty: jeszcze jeden sezon czy już koniec?|Inverno, joelhos e a mesma ligação do pai todo ano: mais uma temporada ou já deu?
 Jeszcze jeden|Mais uma
@@ -4565,7 +4561,7 @@ Poczekaj na niego w tunelu|Espere por ele no túnel
 Kończy się na wymianie spojrzeń|Fica só na troca de olhares
 Kamera w tunelu działała. Mecz zawieszenia|A câmera do túnel funcionava. Um jogo de suspensão
 Prezent od sędziego|Presente do juiz
-Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|O pênalti que você converteu foi um presente do juiz. Você sabe, e a arquibancada inteira também.
+Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|O pênalti que você converteu foi um presente do juiz. Você sabe, e a arquibancada inteira também.
 Przeproś bramkarza rywali|Peça desculpas ao goleiro deles
 Ciesz się z wyniku|Curta o resultado
 Koło, którego nie było|O pneu que nunca furou
@@ -4601,7 +4597,7 @@ W szatni nikt nie podaje ci ręcznika|No vestiário, ninguém passa a toalha par
 Pierwszy gwizdek czy ławka|Apito inicial ou banco
 Trener pyta, jak wolisz zacząć następny mecz: od pierwszego gwizdka czy z ławki.|O técnico pergunta como você prefere começar o próximo jogo: desde o apito inicial ou no banco.
 Od pierwszego gwizdka|Desde o apito inicial
-Z ławki, na zmęczonych rywali|Do banco, contra rivais cansados
+Z ławki, na zmęczonych rywali|Do banco, com o adversário cansado
 Chmury nad stadionem|Nuvens sobre o estádio
 Prognoza na następny mecz: ulewa od pierwszej minuty. Kierownik wykłada na stół dwa rodzaje korków.|Previsão para o próximo jogo: temporal desde o primeiro minuto. O supervisor põe na mesa dois tipos de trava.
 Wkręć długie korki|Coloque as travas altas
@@ -4609,7 +4605,7 @@ Zostań przy krótkich i biegaj więcej|Fique com as baixas e corra mais
 Bramkarz z ośmioma rękami|Goleiro de oito braços
 Bramkarz drużyny|O goleiro do time
 jest w formie życia. Gazeta narysowała go z ośmioma rękami.|vive a melhor fase da carreira. O jornal o desenhou com oito braços.
-Zapowiedz, że go pokonasz|Avise que vai vencê-lo
+Zapowiedz, że go pokonasz|Avise que vai fazer gol nele
 Obejrzyj wszystkie jego mecze|Veja todos os jogos dele
 Dorysuj mu dziewiątą rękę|Desenhe o nono braço
 Zna twój ulubiony róg|Ele conhece o seu canto preferido
@@ -4631,12 +4627,12 @@ Brakuje ci jednego gola do liczby|Falta um gol para você chegar a
 Rzecznik klubu już napisał tekst.|O assessor do clube já escreveu o texto.
 Strzel go jak najszybciej|Faça esse gol o quanto antes
 Poproś, żeby go skasował|Peça que ele apague
-Korona dla kolegi|Coroa para um colega
-walczy o koronę króla strzelców. Do końca sezonu zostało tylko kilka kolejek.|briga pela coroa de artilheiro. Faltam só algumas rodadas para o fim da temporada.
+Korona dla kolegi|Um colega artilheiro
+walczy o koronę króla strzelców. Do końca sezonu zostało tylko kilka kolejek.|briga pela artilharia. Faltam só algumas rodadas para o fim da temporada.
 Obiecaj mu trzy podania|Prometa três passes a ele
 Graj swoje|Faça o seu jogo
 Kierownik słucha radia|O supervisor ouve o rádio
-Walczysz o koronę króla strzelców.|Você briga pela coroa de artilheiro.
+Walczysz o koronę króla strzelców.|Você briga pela artilharia.
 gra na innym stadionie, a kierownik słucha radia.|joga em outro estádio, e o supervisor está de ouvido no rádio.
 Goń go golami|Responda com gols
 Poproś, żeby wyłączył radio|Peça que desligue o rádio
@@ -4653,7 +4649,7 @@ Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za mies
 Skup się na piłce|Concentre-se na bola
 Wylicz je w wywiadzie|Liste todos na entrevista
 Przywitaj go po imieniu|Cumprimente-o pelo nome
-Sędzia pamięta twój najlepszy gol|O juiz se lembra do seu gol mais bonito
+Sędzia pamięta twojego najlepszego gola|O juiz se lembra do seu gol mais bonito
 Sędzia ma inne imię|O nome do juiz é outro
 Kasy zamknięte|Bilheteria fechada
 Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Todos os ingressos vendidos, bilheteria fechada. Nesta cidade ninguém lembra quando foi a última vez.
@@ -4669,7 +4665,7 @@ Zacznij następny mecz spokojnie|Comece o próximo jogo com calma
 Ruszaj od pierwszej minuty|Vá para cima desde o primeiro minuto
 Załatw przerwy na wodę|Consiga paradas para hidratação
 Czysty wślizg, zła kostka|Carrinho limpo, tornozelo nem tanto
-Rywal zszedł z boiska po starciu z tobą. Wślizg był czysty, kostka już nie.|Um rival saiu de campo depois de uma dividida com você. O carrinho foi limpo, o tornozelo, nem tanto.
+Rywal zszedł z boiska po starciu z tobą. Wślizg był czysty, kostka już nie.|Um adversário saiu de campo depois de uma dividida com você. O carrinho foi limpo, o tornozelo, nem tanto.
 Odwiedź go w szpitalu|Visite-o no hospital
 Wyślij mu wiadomość|Mande uma mensagem
 Powiedz prasie, że faulu nie było|Diga à imprensa que não foi falta
@@ -4806,7 +4802,7 @@ Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz 
 Zostań na sto strzałów|Fique para cem chutes
 Wyrzuć ten mecz z głowy|Tire esse jogo da cabeça
 Zapytaj go, co widział|Pergunte o que ele viu
-Getry szczęścia|Meiões da sorte
+Szczęśliwe getry|Meiões da sorte
 Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.|Você marca jogo após jogo. O roupeiro se recusa a lavar seus meiões.
 Graj w nich dalej|Siga jogando com eles
 Wypierz je sam|Lave você mesmo
@@ -4831,7 +4827,7 @@ Zalicz asystę|Dê uma assistência
 Wygrajcie|Vençam
 Zagraj na ocenę co najmniej|Tire no mínimo nota
 Zalicz trzy celne podania|Acerte três passes
-Wygraj dwa pojedynki lub odbiory|Ganhe dois duelos ou desarmes
+Zalicz dwa odbiory lub wygrane pojedynki|Ganhe dois duelos ou desarmes
 następny mecz|próximo jogo
 W następnym meczu|No próximo jogo
 w następnym meczu|no próximo jogo
@@ -4895,8 +4891,7 @@ Hat-trick w jednej połowie|Hat-trick em um só tempo
 Asysty z rzutów rożnych|Assistências em escanteios
 Asysty z rzutów wolnych|Assistências em faltas
 Asysty po dośrodkowaniu|Assistências em cruzamentos
-Podania od 25 metrów|Passes de 25 metros ou mais
-Podania otwierające strzał|Passes para finalização
+Podania na min. 25 metrów|Passes de 25 metros ou mais
 Celne dośrodkowania|Cruzamentos certos
 Celne podania w meczu|Passes certos em um jogo
 Udane dryblingi|Dribles certos
@@ -4906,8 +4901,7 @@ Wolne w światło bramki|Cobranças de falta no gol
 Karne bez pudła z rzędu|Pênaltis seguidos sem errar
 Wygrane pięcioma golami|Vitórias por cinco gols
 Wygrane finały|Finais vencidas
-Pasek|Barra
-Wszystkie paski stylu|Todas as barras de estilo
+Wszystkie style gry|Todas as barras de estilo
 Style osobowości w grze|Estilos de personalidade em jogo
 Zawodnik meczu w jednym sezonie|Craque do jogo em uma temporada
 Zawodnik meczu z rzędu|Craque do jogo em sequência
@@ -4926,21 +4920,21 @@ Sezony z rzędu w jednym klubie|Temporadas seguidas em um clube
 Znów w pierwszym klubie|De volta ao primeiro clube
 Z najniższej ligi na szczyt z jednym klubem|Da última divisão ao topo com um só clube
 Opaska w różnych klubach|Braçadeira em clubes diferentes
-Kochany przez trybuny w różnych klubach|Xodó da torcida em clubes diferentes
+Ulubieniec trybun w różnych klubach|Xodó da torcida em clubes diferentes
 Sezony z zaufaniem trenera od|Temporadas com confiança do técnico a partir de
 Kraje, w których grasz w lidze|Países onde você joga na liga
 Szczeble ligowe z występem|Divisões em que atuou
 Sezony z golem|Temporadas com gol
 Mistrzostwo po trzydziestym piątym roku życia|Título da liga depois dos trinta e cinco anos
 Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|Décima estrela antes dos vinte e três anos
-Pensja większa od pierwszej (razy)|Salário maior que o primeiro (vezes)
+Pensja wyższa od pierwszej (razy)|Salário maior que o primeiro (vezes)
 Stan konta w zł|Saldo da conta em zł
 Wartość rynkowa w zł|Valor de mercado em zł
 Pierwszy mecz w kadrze z golem|Estreia na seleção com gol
 Kadra przed dwudziestym rokiem życia|Seleção antes dos vinte anos
 Hat-trick w kadrze|Hat-trick pela seleção
-Gole na mistrzostwach świata|Gols no Mundial
-Linie butów|Linhas de chuteiras
+Gole na mistrzostwach świata|Gols no Mundial de Seleções
+Różne modele butów|Linhas de chuteiras
 Zużyte pary butów|Pares de chuteiras gastos
 Jakość butów|Qualidade das chuteiras
 Eksperci w sztabie|Experts na equipe
@@ -4950,10 +4944,10 @@ Przeżyte wydarzenia|Eventos vividos
 Różne wydarzenia|Eventos diferentes
 Działy wydarzeń|Tipos de eventos
 Obietnice spełnione na boisku|Promessas cumpridas em campo
-Udane ryzyko|Riscos certeiros
+Udane ryzyko|Riscos que valeram
 Odrzucone pokusy|Tentações recusadas
 Zgłoszona próba ustawienia meczu|Denúncia de manipulação de jogo
-Przyznanie się przed sędzią|Sinceridade diante do juiz
+Przyznanie się po niesłusznym golu|Sinceridade diante do juiz
 Mural z twoją twarzą|Mural com o seu rosto
 Własna biografia|Sua própria biografia
 Ukończone kariery|Carreiras concluídas
@@ -4964,9 +4958,9 @@ Sezony tylko w podstawowych butach|Temporadas só com chuteiras básicas
 Hat-trick w debiucie|Hat-trick na estreia
 Trzy razy w słupek lub poprzeczkę w jednym meczu|Três bolas na trave ou no travessão em um jogo
 Od słupka do siatki|Da trave para a rede
-Pięćdziesiąt razy w obramowanie|Cinquenta bolas na trave
+Pięćdziesiąt razy w słupek lub poprzeczkę|Cinquenta bolas na trave
 Dwa gole z wolnych w jednym meczu|Dois gols de falta em um jogo
-Gol przy trzech golach straty i bez porażki|Gol com três de desvantagem e sem derrota
+Gol przy trzech golach straty i mecz bez porażki|Gol com três de desvantagem e sem derrota
 Finał wygrany po karnych|Final vencida nos pênaltis
 Finał wygrany w podstawowych butach|Final vencida com chuteiras básicas
 Najlepszy w finale na ostatnich nogach|Melhor da final já sem pernas
@@ -4989,7 +4983,7 @@ Klub szuka ci wypożyczenia albo nowej drużyny|O clube procura um empréstimo o
 Wchodzisz w trakcie meczu|Você entra durante o jogo
 „W sobotę zaczniesz na ławce. Jest wygodna, więc się nie przyzwyczajaj.”|„Sábado você começa no banco. Ele é confortável, então não se acostume.”
 „Dziś zaczyna ktoś inny. Patrz uważnie, bo wejdziesz w najgorszym momencie. Dla nich.”|„Hoje começa outro. Fique atento, porque você vai entrar no pior momento. Para eles.”
-„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”|„Estou tirando você da lista. Banco também é lugar no time, só que é preciso se levantar dele.”
+„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”|„Estou tirando você da lista. Banco também é lugar no time, só que você tem que levantar dele.”
 „Zostajesz. Zacznij od ławki, a potem mnie do niej zniechęć.”|„Você fica. Comece no banco e depois me faça desistir dessa ideia.”
 Grasz od początku, ale zapas zaufania jest mały|Você começa jogando, mas o crédito com o técnico é curto
 „Grasz dalej, tylko mam w zeszycie drugie nazwisko. Na razie ołówkiem.”|„Você continua jogando, só que tenho um segundo nome no caderno. Por enquanto, a lápis.”
@@ -5065,9 +5059,9 @@ Rodzice mają rocznicę ślubu. Od lat opowiadają o tygodniu nad morzem.|Seus p
 Zaproś ich do willi|Leve-os à casa de praia
 Hotel odwołał salę dzień przed galą dla kibiców. Klub ma dwieście krzeseł i ani jednej ściany.|O hotel cancelou o salão na véspera da festa da torcida. O clube tem duzentas cadeiras e nenhuma parede.
 Otwórz rezydencję|Abra a mansão
-Autokar rywali zepsuł się pod miastem. Dwudziestu pięciu piłkarzy potrzebuje łóżek.|O ônibus do rival quebrou na entrada da cidade. Vinte e cinco jogadores precisam de cama.
+Autokar rywali zepsuł się pod miastem. Dwudziestu pięciu piłkarzy potrzebuje łóżek.|O ônibus do adversário quebrou na entrada da cidade. Vinte e cinco jogadores precisam de cama.
 Daj im pokoje|Dê quartos a eles
-Trener szuka miejsca na spokojny obóz. Bez zasięgu, bez kamer i bez kebaba.|O técnico procura um lugar tranquilo para a concentração. Sem sinal, sem câmeras e sem kebab.
+Trener szuka miejsca na spokojny obóz. Bez zasięgu, bez kamer i bez kebaba.|O técnico procura um lugar tranquilo para a concentração. Sem sinal, sem câmeras e sem delivery.
 Zorganizuj obóz|Receba o time
 Telewizja prosi o wywiad z widokiem na całe miasto. Ekipa ma trzy kamery i jedną drabinę.|A TV pede uma entrevista com vista para a cidade inteira. A equipe tem três câmeras e uma escada.
 Zaproś ekipę|Receba a equipe
@@ -5212,7 +5206,7 @@ Gol sezonu|Gol da temporada
 Nagroda kibiców|Prêmio da torcida
 Odkrycie sezonu|Revelação da temporada
 Powrót roku|Retorno do ano
-Nagroda społeczna|Prêmio social
+Nagroda za pomoc innym|Prêmio social
 Nagroda fair play|Prêmio fair play
 Jedenastka świata|Seleção do mundo
 Puchar jest wasz|A copa é de vocês
@@ -5237,10 +5231,10 @@ Podziękuj kibicom|Agradeça à torcida
 Pogratuluj zwycięzcy|Parabenize o vencedor
 Pierwszy wstajesz z fotela. Kamera to widzi.|Você é o primeiro a se levantar da cadeira. A câmera vê.
 „Za rok wrócę tu po swoje”|„Ano que vem eu volto para buscar o que é meu”
-Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.|A frase corre todos os portais. Ano que vem, alguém vai lembrar.
+Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.|A frase roda todos os portais. Ano que vem, alguém vai lembrar.
 Wyjdź przed bankietem|Saia antes do jantar
 Taksówka czeka od kwadransa. Puste krzesło też ktoś sfotografował.|O táxi espera há quinze minutos. A cadeira vazia também saiu na foto.
-Podaj rękę każdemu rywalowi|Aperte a mão de cada rival
+Podaj rękę każdemu rywalowi|Aperte a mão de cada adversário
 Ich kapitan przytrzymuje dłoń dłużej. „Wrócicie tu”.|O capitão deles segura sua mão um pouco mais. „Vocês voltam aqui”.
 Zbierz kolegów w kole|Junte o time em roda
 Nikt nie mówi nic mądrego. Wystarczy, że stoicie razem.|Ninguém diz nada genial. Basta estarem juntos.
@@ -5291,7 +5285,7 @@ Zablokowany strzał!|Chute travado!
 Gol dla rywali|Gol deles
 Nasz bramkarz broni!|Nosso goleiro defende!
 Strzał rywala obok bramki|Chute deles para fora
-Rywal wygrywa drugą piłkę|O rival ganha a segunda bola
+Rywal wygrywa drugą piłkę|Eles ganham a segunda bola
 Główka do partnera!|De cabeça para o companheiro!
 Czyste wyjście z obrony!|Saída de bola limpa!
 Przechwyt i celne podanie!|Interceptação e passe certo!
@@ -5300,16 +5294,16 @@ Wybite na rzut rożny|Afastada para escanteio
 Wybite na aut!|Para a lateral!
 Rywale grają dalej|Eles seguem com a bola
 Wybite daleko od bramki!|Afastada para longe do gol!
-Rywal zabiera ci piłkę pod bramką|O rival rouba sua bola na frente do gol
+Rywal zabiera ci piłkę pod bramką|Roubam sua bola na frente do gol
 Strata pod własną bramką|Bola perdida na nossa área
-Rywal dochodzi do strzału|O rival consegue finalizar
-Główka obronna · wybij z lewej|Cabeceio na defesa · afaste da esquerda
-Główka obronna · wybij z prawej|Cabeceio na defesa · afaste da direita
-Główka obronna|Cabeceio na defesa
-wybij z lewej|afaste da esquerda
-wybij z prawej|afaste da direita
-Główka obronna · wybij|Cabeceio na defesa · afaste
-wybij|afaste
+Rywal dochodzi do strzału|Eles conseguem finalizar
+Wybij głową · wrzutka z lewej|Cabeceio na defesa · afaste da esquerda
+Wybij głową · wrzutka z prawej|Cabeceio na defesa · afaste da direita
+Wybij głową|Cabeceio na defesa
+wrzutka z lewej|afaste da esquerda
+wrzutka z prawej|afaste da direita
+Wybij głową · wrzutka|Cabeceio na defesa · afaste
+wrzutka|afaste
 Wybij głową daleko od bramki albo do partnera|Cabeceie para longe do gol ou para um companheiro
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Cruzamento deles pela esquerda. Você sobe na própria área!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Cruzamento deles pela direita. Você sobe na própria área!
@@ -5320,7 +5314,7 @@ Wybij piłkę daleko albo zagraj do partnera|Dê um chutão ou toque para um com
 Piłka spada pod twoje nogi we własnym polu karnym, a rywale już dobiegają!|A bola sobra no seu pé dentro da própria área, e eles já estão chegando!
 Zablokuj strzał|Trave o chute
 Przesuń palcem w stronę, w którą leci strzał|Deslize o dedo para o lado em que vai o chute
-Rywal składa się do strzału z|O rival arma o chute de
+Rywal składa się do strzału z|O adversário arma o chute de
 metrów. Jesteś ostatni przed bramkarzem!|metros. Você é o último antes do goleiro!
 Pilnuj napastnika|Marque o atacante
 Rywal dogrywa wzdłuż bramki. Wejdź przed napastnika!|Bola rasteira cruzando a área. Chegue antes do atacante!
@@ -5331,7 +5325,7 @@ Piłka przechodzi pod rękami!|A bola passa por baixo das mãos!
 Przechwyt! Zagraj pierwsze podanie|Interceptação! Dê o primeiro passe
 Rzucasz się pod strzał i blokujesz piłkę ciałem!|Você se joga na frente do chute e trava a bola com o corpo!
 Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.|Travou! A bola bate em você e o perigo passa.
-Wygrywasz powietrze i zgrywasz piłkę do partnera.|Você ganha pelo alto e ajeita para o companheiro.
+Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.|Você ganha pelo alto e ajeita para o companheiro.
 Czysta główka prosto do kolegi. Wychodzimy z opresji.|Cabeceio limpo no pé do companheiro. Saímos do sufoco.
 Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Mesmo pressionado, você acha o companheiro. Saímos jogando com calma.
 Żadnej paniki. Celne podanie spod własnej bramki.|Sem pânico. Passe certo na frente do próprio gol.
@@ -5346,23 +5340,23 @@ Rywale mijają cię podaniem i grają dalej.|Eles passam por você no toque e se
 Podanie przechodzi obok. Trzeba wracać.|O passe vai direto. Hora de voltar.
 Niebezpieczeństwo zażegnane.|Perigo afastado.
 Rywale utrzymują się przy piłce.|Eles seguem com a posse de bola.
-Piłka zostaje w polu karnym i rywal składa się do strzału…|A bola fica na área e o rival arma o chute…
-Tracisz piłkę pod własną bramką i rywal strzela…|Você perde a bola na frente do próprio gol e o rival chuta…
+Piłka zostaje w polu karnym i rywal składa się do strzału…|A bola fica na área e o adversário arma o chute…
+Tracisz piłkę pod własną bramką i rywal strzela…|Você perde a bola na frente do próprio gol e o adversário chuta…
 Napastnik jest przy piłce pierwszy i strzela…|O atacante chega primeiro e chuta…
-Tracisz piłkę i rywal rusza na bramkę…|Você perde a bola e o rival parte para o gol…
-Rywal dochodzi do strzału…|O rival consegue finalizar…
-Rywal uderza obok ciebie…|O rival chuta e a bola passa por você…
+Tracisz piłkę i rywal rusza na bramkę…|Você perde a bola e o adversário parte para o gol…
+Rywal dochodzi do strzału…|O adversário chega para o chute…
+Rywal uderza obok ciebie…|O adversário chuta e a bola passa por você…
 …i pewnie wykańcza. Gol dla rywali.|…e finaliza com categoria. Gol deles.
 …strzela przy słupku. Gol dla rywali.|…e bate no cantinho. Gol deles.
 …ale nasz bramkarz broni strzał!|…mas nosso goleiro defende!
 …i uderza obok bramki.|…e chuta para fora.
-Obrona i atak rywali|Defesa e ataque dos rivais
+Obrona i atak rywali|Defesa e ataque deles
 Ukrywa strzał do końca|Esconde o chute até o fim
 Strzela bez przyjęcia|Bate de primeira
 Szuka miejsca do strzału|Procura espaço para o chute
 Długo składa się do strzału|Demora para armar o chute
-Akcje w obronie|Lances defensivos
-Co najmniej 2 udane akcje w obronie|Pelo menos 2 lances defensivos certos
+Interwencje w obronie|Lances defensivos
+Co najmniej 2 udane interwencje w obronie|Pelo menos 2 lances defensivos certos
 Strzał!|Chute!
 Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Você começa o jogo inteiro. O cansaço pesa abaixo de 60%
 pkt, technika i podania|pts, técnica e passes
@@ -5419,7 +5413,7 @@ Raz grasz od początku, raz wchodzisz z ławki|Uma hora você começa, outra hor
 „Wchodzisz do rotacji. Wywalcz sobie więcej niż co drugi mecz.”|„Você entra no rodízio. Conquiste mais do que jogo sim, jogo não.”
 Grasz od początku|Você começa jogando
 Jedna akcja więcej, a próg rzutów wolnych niższy o 10 pkt|Um lance a mais, e o mínimo para faltas cai 10 pts
-Podpisz aneks, by zaczęła obowiązywać.|Assine o aditivo para que ela entre em vigor.
+Podpisz aneks, by zaczęła obowiązywać.|Assine o aditivo para começar a valer.
 Klub idzie na kompromis|O clube aceita um meio-termo
 Klub odmawia. Na to nie ma już budżetu.|O clube recusa. Não há mais orçamento para isso.
 Za słaby argument. Klub czeka na lepsze wyniki.|Argumento fraco demais. O clube espera resultados melhores.
@@ -5438,7 +5432,7 @@ Trudny warunek|Condição difícil
 Każdego argumentu użyjesz tylko raz.|Cada argumento só pode ser usado uma vez.
 Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Escolha uma mudança e depois um argumento. Um argumento forte aumenta a chance, mas o clube também pode recusar ou propor um meio-termo. Quando ele perde a paciência, a conversa termina sem aditivo e custa 10 pts de confiança do técnico.
 Telefon milczy|O telefone não toca
-Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|O clube não renova o contrato, e nenhum outro fez proposta. Você pode pendurar as chuteiras de cabeça erguida.
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.|O clube não renova o contrato, e nenhum outro fez proposta. Você pode pendurar as chuteiras de cabeça erguida.
 W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Nesta janela ninguém perguntou por você. Você fica no clube. Um bom primeiro turno pode mudar isso.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|O clube agradece pelos anos juntos e não renova o contrato. Escolha um novo clube.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|O capitão recebe por jogo mais 10% do salário, no mínimo 100 zł. Na hora de mirar, pode deslocar um companheiro em até 6 metros.
@@ -5485,7 +5479,7 @@ Kieszenie na wierzchu|Bolsos do avesso
 od miesiąca je na twój rachunek. Dziś przy kasie znów wywraca kieszenie na drugą stronę.|come por sua conta há um mês. Hoje, no caixa, virou os bolsos do avesso outra vez.
 Umorz dług za lekcje dryblingu|Perdoe a dívida em troca de aulas de drible
 Poproś o zwrot po najbliższej wypłacie|Peça que pague assim que cair o salário
-Niech spłaci go podaniem pod bramkę|Que pague com um passe na cara do gol
+Niech spłaci go podaniem pod bramkę|Que pague com um passe açucarado
 Pusta rama|Moldura vazia
 W korytarzu wisi portret rekordzisty klubu. W jednym sezonie ligi miał|No corredor está o retrato do recordista do clube. Em uma só temporada da liga, ele fez
 Obok ktoś powiesił pustą ramę.|Ao lado, alguém pendurou uma moldura vazia.
@@ -5596,7 +5590,7 @@ Zawodnik miesiąca w lidze|Craque do mês na liga
 Zawodnik miesiąca|Craque do mês
 Jedenastka kolejki|Seleção da rodada
 Pierwszy cały mecz|Primeiro jogo inteiro
-Pierwsze podanie od 25 metrów|Primeiro passe de 25 metros ou mais
+Pierwsze podanie na min. 25 metrów|Primeiro passe de 25 metros ou mais
 Pierwszy odbiór|Primeiro desarme
 Pierwszy udany drybling|Primeiro drible certo
 Pierwsza celna główka|Primeiro cabeceio no gol
@@ -5618,13 +5612,13 @@ Miesiąc z golem w każdym meczu ligi|Um mês com gol em todo jogo da liga
 Pierwsza dziesiątka strzelców|Entre os dez da artilharia
 Pierwsza trójka strzelców|Entre os três da artilharia
 Najlepszy strzelec jesieni|Artilheiro do primeiro turno
-Korona strzelców w ostatniej kolejce|Artilharia conquistada na última rodada
-Korona strzelców z przewagą dziesięciu goli|Artilheiro com dez gols de vantagem
-Korony strzelców w różnych rozgrywkach|Artilheiro em competições diferentes
+Korona króla strzelców w ostatniej kolejce|Artilharia conquistada na última rodada
+Korona króla strzelców z przewagą dziesięciu goli|Artilheiro com dez gols de vantagem
+Korony króla strzelców w różnych rozgrywkach|Artilheiro em competições diferentes
 Król strzelców przed dwudziestymi urodzinami|Artilheiro antes dos vinte anos
 Król strzelców po trzydziestym trzecim roku życia|Artilheiro depois dos trinta e três anos
 Sezony ze średnią 9,0|Temporadas com média 9,0
-Dziesiątki z rzędu|Notas dez seguidas
+Perfekcyjne występy z rzędu|Notas dez seguidas
 Mistrzostwo zapewnione z twoim golem|Título garantido com gol seu
 Utrzymanie w ostatniej kolejce|Salvos do rebaixamento na última rodada
 Komplet zwycięstw u siebie|Só vitórias em casa
@@ -5641,7 +5635,7 @@ Wielkie turnieje z kadrą|Grandes torneios com a seleção
 Półfinał wielkiego turnieju|Semifinal de um grande torneio
 Finał wielkiego turnieju|Final de um grande torneio
 Gol w każdym meczu grupy|Gol em todos os jogos do grupo
-Gol w finale mistrzostw świata|Gol na final do Mundial
+Gol w finale mistrzostw świata|Gol na final do Mundial de Seleções
 Mistrz świata i Europy|Campeão do mundo e da Europa
 Kapitan kadry do dwudziestego pierwszego roku życia|Capitão da seleção até os vinte e um anos
 Wielki finał wygrany z opaską kadry|Grande final vencida com a braçadeira da seleção
@@ -5663,7 +5657,7 @@ Jeden sponsor przez lata|Um só patrocinador por anos
 Premie za każde dziesięć goli i asyst|Bônus a cada dez gols e assistências
 Sezony bez ani jednej reklamy|Temporadas sem nenhum anúncio
 Trening jako asystent trenera|Treino como auxiliar do técnico
-Pudło z kilku metrów i mimo to wygrana|Gol perdido na cara e vitória mesmo assim
+Pudło z kilku metrów i mimo to wygrana|Perdeu gol feito e venceu mesmo assim
 Wejście z ławki i gol pierwszym zagraniem|Saiu do banco e marcou no primeiro toque
 Obiecany gol dla dziecka z eskorty|Gol prometido à criança que entrou com você
 Czerwona kartka w debiucie i hat-trick tydzień później|Vermelho na estreia e hat-trick uma semana depois
@@ -5740,7 +5734,7 @@ Komentarz|Narração
 Trenerka osobista|Personal trainer
 Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o|Atrai clubes e patrocinadores melhores. Em casa, muda o público em
 Kadrę otwiera OVR|A seleção abre com OVR
-Podnosi pensję i przyciąga kluby. Od ★ 8 rywale pilnują cię mocniej|Aumenta o salário e atrai clubes. A partir de ★ 8, os rivais marcam você mais de perto
+Podnosi pensję i przyciąga kluby. Od ★ 8 rywale pilnują cię mocniej|Aumenta o salário e atrai clubes. A partir de ★ 8, os adversários marcam você mais de perto
 Leczenie|Tratamento
 Skróć|Encurtar
 Sponsor|Patrocinador
@@ -5753,7 +5747,7 @@ Liczy się każdy twój dzisiejszy mecz.|Vale qualquer jogo seu de hoje.
 Podaj celnie 3 razy|Acerte 3 passes
 Strzel gola lub asystuj|Faça gol ou assistência
 Zaplanuj wolny wieczór|Planeje a noite livre
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Na parte Vida, mais abaixo: com quem você ama, com um colega de time ou estudando.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Na parte Pessoal, mais abaixo: com quem você ama, com um colega de time ou estudando.
 Oddaj 2 celne strzały|Dê 2 chutes no gol
 Trenuj na 3 gwiazdki|Treine para 3 estrelas
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Faça na aba Treino: três tentativas certas em três.
@@ -6187,7 +6181,7 @@ Zestaw hantli|Kit de halteres
 Drabinka koordynacyjna|Escada de agilidade
 Rower stacjonarny|Bicicleta ergométrica
 Małe bramki|Golzinhos
-Buty uciskowe|Botas de compressão
+Buty kompresyjne|Botas de compressão
 Bieżnia|Esteira
 Ścianka do podań|Paredão de passes
 Stacja koktajli|Bar de shakes
@@ -6202,7 +6196,7 @@ Komora tlenowa|Câmara hiperbárica
 Wyrzutnia piłek|Lançador de bolas
 Pokój ciszy|Sala de silêncio
 Basen z przeciwprądem|Piscina contracorrente
-Lampy podczerwone|Luz infravermelha
+Lampy na podczerwień|Luz infravermelha
 Bieżnia wodna|Esteira aquática
 Trening w goglach|Treino com óculos VR
 Jacuzzi|Hidromassagem
@@ -6251,3 +6245,4 @@ Potrzebujesz {#}% energii|Você precisa de {1}% de energia
 {} osłabnie za {}|{1}: queda em {2}
 Do odznaki „{}” brakuje {#} medalu.|Falta {2} medalha para a insígnia „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Faltam {2} medalhas para a insígnia „{1}”.
+Po zeszłym sezonie chce forów: {#} na start.|Depois da última temporada, quer {1} de vantagem na largada.

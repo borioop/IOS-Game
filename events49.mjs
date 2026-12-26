@@ -145,7 +145,7 @@ export function effects49(c,fx,apply=false){
 const goals49={
  goal:['Strzel gola',r=>r.goals>0],assist:['Zalicz asystę',r=>r.assists>0],win:['Wygrajcie',r=>r.score[0]>r.score[1]],
  rate7:['Zagraj na ocenę co najmniej 7',r=>r.rating>=7],rate8:['Zagraj na ocenę co najmniej 8',r=>r.rating>=8],
- pass3:['Zalicz trzy celne podania',r=>(r.completedPasses||0)>=3],duel2:['Wygraj dwa pojedynki lub odbiory',r=>(r.wonDuels||0)+(r.tackles||0)+(r.guards53||0)>=2]
+ pass3:['Zalicz trzy celne podania',r=>(r.completedPasses||0)>=3],duel2:['Zalicz dwa odbiory lub wygrane pojedynki',r=>(r.wonDuels||0)+(r.tackles||0)+(r.guards53||0)>=2]
 }
 const matches=n=>n===1?'następny mecz':'mecze: '+n
 function mod49(m){

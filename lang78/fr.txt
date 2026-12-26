@@ -1,7 +1,7 @@
 # Polish|fr. Made once from the Polish and English texts, corrected by hand since. Then: node lang78.mjs
 Uczeń|Le protégé
 Młody z akademii|Jeune de l’académie
-Na końcu treningu|En fin de séance
+Pod koniec treningu|En fin de séance
 próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|essaie d’enrouler sa frappe. Au bout du sixième essai, il ramasse les plots. Il vous reste dix minutes.
 Pokaż ustawienie stopy|Lui montrer le placement du pied
 Zaproś na analizę wideo|L’inviter à une séance vidéo
@@ -81,9 +81,9 @@ Zaproś okoliczne szkoły|Inviter les écoles du coin
 Na odnowionym boisku pojawiła się pierwsza drużyna dziewcząt. Brakuje sprzętu.|Sur le terrain rénové, voici la première équipe de filles. Il manque du matériel.
 Kup piłki i znaczniki|Acheter ballons et coupelles
 Oddaj zapasowe komplety|Donner des tenues de réserve
-Klub z dzieciństwa awansował do lokalnej ligi. Chce pokazać, od czego zaczynaliście.|Ton club d’enfance est monté dans la ligue locale. Il veut montrer d’où vous êtes partis.
+Klub z dzieciństwa awansował do lokalnej ligi. Chce pokazać, od czego zaczynaliście.|Ton club d’enfance est monté dans le championnat du district. Il veut montrer d’où vous êtes partis.
 Użycz pamiątek|Prêter des souvenirs
-Poprowadź spacer po osiedlu|Guider une balade dans le quartier
+Poprowadź spacer po osiedlu|Faire visiter le quartier
 Po latach juniorzy pytają, czy wrócisz tu jako trener, gdy skończysz grać.|Des années plus tard, les jeunes demandent si tu reviendras ici comme coach, une fois ta carrière finie.
 Zaproponuj letni obóz|Proposer un stage d’été
 Przedstaw im swojego mentora|Leur présenter ton mentor
@@ -103,9 +103,9 @@ Odpowiedz z humorem|Répondre avec humour
 Zaproś go do rozmowy bez kamer|L’inviter à parler sans caméras
 Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Au gala, vous avez le même numéro de table. L’organisateur veut un petit duel de précision.
 Zagrajcie dla szkółki|Jouer pour l’école de foot
-Stwórzcie wspólny duet|Former un duo
+Wystąpcie w duecie|Former un duo
 W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|Sur le net, on se dispute sur vos stats. Ton rival te demande d’y mettre fin ensemble.
-Nagrajcie wspólny apel|Filmer un appel commun
+Nagrajcie wspólny apel|Filmer un message commun
 Podkreśl wkład obu drużyn|Souligner le mérite des deux équipes
 Ktoś odnalazł artykuł o waszym pierwszym wyścigu. Rywal chce zliczyć wszystkie spotkania.|Quelqu’un a retrouvé un article sur votre premier duel. Ton rival veut compter tous vos face-à-face.
 Zróbcie odcinek o rywalizacji|Tourner un épisode sur la rivalité
@@ -129,10 +129,10 @@ Zaproponuj własny tytuł|Proposer ton propre titre
 Poproś drużynę o zdanie|Demander son avis à l’équipe
 W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Une critique anonyme figure dans l’article. L’autrice t’offre un droit de réponse.
 Pokaż pełne nagranie|Montrer la vidéo complète
-Zapytaj o sprostowanie|Demander un rectificatif
+Poproś o sprostowanie|Demander un rectificatif
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|Dix ans ont passé. Sur la table, le premier chapitre de ta biographie et un vieux dictaphone.
 Przeznacz honorarium na juniorów|Donner les droits aux jeunes
-Przyjmij honorarium|Accepter les droits
+Przyjmij honorarium|Toucher tes droits
 Dziesięć lat później autorka wraca z archiwum. Na ostatniej stronie zostawia miejsce dla ciebie.|Dix ans plus tard, l’autrice revient avec ses archives. Elle t’a laissé de la place sur la dernière page.
 Napisz list do siebie z debiutu|Écrire au débutant que tu étais
 Oddaj ostatnie słowo rodzinie|Laisser le dernier mot à la famille
@@ -207,7 +207,7 @@ Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiąt
 Przygotuj rodzinny album|Faire un album de famille
 Zróbcie wieczór wspomnień|Passer une soirée souvenirs
 Koperta|L’enveloppe
-Oficer ds. uczciwości|Responsable de l’intégrité
+Rzecznik etyki|Référent intégrité
 Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Quelqu’un propose de l’argent pour provoquer un corner. Au message est jointe une photo de l’entrée du vestiaire.
 Zgłoś próbę od razu|Signaler tout de suite
 Zabezpiecz wiadomość z kapitanem|Conserver le message avec le capitaine
@@ -221,12 +221,12 @@ Zaproś klubowego prawnika|Faire venir l’avocat du club
 Złóż zeznania na miejscu|Témoigner sur place
 Przełóż odprawę z trenerem|Décaler la causerie avec le coach
 W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Une fausse capture de la conversation circule en ligne. Le club prépare un communiqué.
-Autoryzuj chronologię|Valider la chronologie
+Potwierdź przebieg zdarzeń|Valider la chronologie
 Poproś o ochronę świadków|Demander la protection des témoins
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|Enquête close. La fédération te propose d’intervenir auprès des débutants.
 Opowiedz o presji|Parler de la pression
 Pomóż przygotować poradnik|Aider à écrire un guide
-W klubie powstaje bezpieczna ścieżka zgłoszeń. Juniorzy mają wybrać swoich przedstawicieli.|Le club crée une voie sûre pour les signalements. Les jeunes doivent choisir leurs représentants.
+W klubie powstaje bezpieczna ścieżka zgłoszeń. Juniorzy mają wybrać swoich przedstawicieli.|Le club ouvre une ligne sûre pour les signalements. Les jeunes doivent choisir leurs représentants.
 Zorganizuj zebranie|Organiser une réunion
 Zaproś niezależnego eksperta|Inviter un expert indépendant
 Równe szanse|À chances égales
@@ -251,7 +251,7 @@ Przekaż nagrodę koordynatorce|Remettre le prix à la coordinatrice
 Zbiórka stała się corocznym wydarzeniem. Kto ma poprowadzić kolejną edycję?|La collecte est devenue un rendez-vous annuel. Qui doit mener la prochaine édition ?
 Oddaj stery wychowankom|Passer le relais aux anciens
 Połącz akcję z klubową akademią|Associer le centre de formation du club
-Ciężar opaski|Poids du brassard
+Ciężar opaski|Le poids du brassard
 Weteran|Vétéran
 W szatni narasta spór o minuty rezerwowych. Wszyscy patrzą na twoją opaskę.|Dans le vestiaire, le ton monte sur le temps de jeu des remplaçants. Tous regardent ton brassard.
 Zwołaj zamknięte spotkanie|Réunir l’équipe à huis clos
@@ -263,7 +263,7 @@ Trener prosi o nazwiska niezadowolonych graczy. Obiecałeś im dyskrecję.|Le co
 Opisz problem bez nazwisk|Exposer le problème sans les noms
 Zaproponuj wspólne spotkanie|Proposer une réunion commune
 Po rozmowie najmłodszy rezerwowy prowadzi rozgrzewkę. Kilku starszych graczy przewraca oczami.|Après la discussion, le plus jeune remplaçant dirige l’échauffement. Quelques anciens lèvent les yeux au ciel.
-Stań pierwszy w szeregu|Se ranger le premier
+Stań pierwszy w szeregu|Montrer l’exemple
 Porozmawiaj ze starszyzną|Parler aux anciens
 Wszyscy usiedli przy jednym stole. Padła propozycja rady drużyny.|Tout le monde s’est assis à la même table. Quelqu’un propose un conseil des joueurs.
 Zorganizuj głosowanie|Organiser un vote
@@ -314,7 +314,7 @@ Zaproś też juniorów|Inviter aussi les jeunes
 Weterani proszą o jeszcze jeden wspólny trening. Zostały wam dwa wolne poranki.|Les vétérans demandent un dernier entraînement ensemble. Il vous reste deux matinées libres.
 Zagrajcie na małe bramki|Jouer sur petits buts
 Wróćcie na pierwsze boisko|Revenir sur le premier terrain
-Na pożegnalnym spotkaniu dziecko pyta, co zabierzesz z szatni na zawsze.|Au rendez-vous d’adieu, un enfant demande ce que tu emporteras du vestiaire pour toujours.
+Na pożegnalnym spotkaniu dziecko pyta, co zabierzesz z szatni na zawsze.|Le jour des adieux, un enfant demande ce que tu garderas du vestiaire pour toujours.
 Podaruj mu koszulkę|Lui offrir ton maillot
 Pokaż pierwsze zdjęcie drużyny|Montrer la première photo d’équipe
 Klub szykuje gablotę na twoje pamiątki. Zostało miejsce na jeden przedmiot.|Le club prépare une vitrine pour tes souvenirs. Il reste de la place pour un seul objet.
@@ -324,7 +324,7 @@ Uderzaj z daleka|Frapper de loin
 Celny strzał z 18 m lub dalej|Un tir cadré de 18 m ou plus
 Zatrudnij bramkarza|Faire bosser le gardien
 Celne strzały|Tirs cadrés
-Skończ akcję|Finir l’action
+Wykończ akcję|Finir l’action
 Twój gol|Ton but
 Zacznij od pierwszej minuty|Attaquer dès l’entame
 Twój gol do przerwy|Ton but avant la mi-temps
@@ -344,7 +344,7 @@ Wejdź i zmień mecz|Entrer et tout changer
 Gol lub asysta z ławki|Être décisif en sortie de banc
 Trener przypomina|Rappel du coach
 Zadanie trenera wykonane.|Consigne du coach respectée.
-Zadanie trenera przepadło, ale mecz trwa.|La consigne du coach est ratée, mais le match continue.
+Zadanie trenera przepadło, ale mecz trwa.|Consigne du coach manquée, mais le match continue.
 Brakuje|Il manque
 Pierwszy kontrakt|Premier contrat
 bez występu|sans jouer
@@ -381,11 +381,11 @@ Nagrywam refren dla kibiców|J’enregistre le refrain pour les fans
 Wolne są trzy szafki. Gdzie zostawiasz torbę?|Trois casiers sont libres. Où poses-tu ton sac ?
 Obok drugiego debiutanta|À côté de l’autre débutant
 Przy tablicy taktycznej|Près du tableau tactique
-Pod flagą fanów|Sous le drapeau des fans
+Pod flagą kibiców|Sous le drapeau des fans
 Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?|Il te reste un quart d’heure avant le premier entraînement. Comment l’occuper ?
 Gram z chłopakami w dziadka|Je fais un toro avec les gars
 Pytam o swoje zadania|Je demande mes consignes
-Podpisuję koszulki pod płotem|Je signe des maillots au grillage
+Podpisuję koszulki przy ogrodzeniu|Je signe des maillots au grillage
 Klub szykuje film o twoim transferze. Co pokażesz?|Le club prépare un film sur ton transfert. Que veux-tu montrer ?
 Pierwsze spotkanie z drużyną|La première rencontre avec l’équipe
 Analizę taktyki ze sztabem|L’analyse tactique avec le staff
@@ -463,8 +463,8 @@ Regularne treningi i walka o piłkę|Entraînement régulier et bataille pour le
 Szukasz swojego stylu|Tu cherches ton style
 Po twojej asyście łatwiej nam się zrozumieć.|Depuis ta passe décisive, on se comprend plus facilement.
 Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!|Tu as vu mon appel avant que je parte. Quelle passe !
-Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|On garde le rythme. À la prochaine action, je me montrerai plus tôt.
-Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.|Tu distribues bien. Cherche-moi entre les lignes.
+Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|On garde le rythme. À la prochaine action, je me proposerai plus tôt.
+Dobrze rozdzielasz piłki. Szukaj mnie między liniami.|Tu distribues bien. Cherche-moi entre les lignes.
 Kilka podań nam uciekło. Spróbujmy krócej.|On a raté quelques passes. Essayons plus court.
 Zacznijmy od prostych piłek po ziemi.|Commençons par des ballons simples, au sol.
 Twój odbiór dał nam chwilę oddechu.|Ton tacle nous a permis de souffler.
@@ -518,7 +518,7 @@ GOL! Napastnik zamyka akcję na dalszym słupku!|BUT ! L’attaquant conclut au 
 GOL! Z dystansu, tuż pod poprzeczkę!|BUT ! De loin, juste sous la barre !
 GOL! Obrońca wygrywa pojedynek w powietrzu i trafia głową po rożnym!|BUT ! Le défenseur s’élève plus haut que tout le monde et marque de la tête sur corner !
 GOL! Skrzydłowy mija bramkarza i trafia do pustej bramki!|BUT ! L’ailier efface le gardien et marque dans le but vide !
-GOL! Dobitka z pięciu metrów! Najszybciej zareagował nasz napastnik.|BUT ! Il avait bien suivi, à cinq mètres ! Notre attaquant a réagi le premier.
+GOL! Dobitka z pięciu metrów! Najszybciej zareagował nasz napastnik.|BUT ! Ballon repoussé, et notre attaquant surgit à cinq mètres ! Il avait bien suivi.
 GOL! Płaski strzał przy słupku kończy piękną wymianę podań!|BUT ! Une frappe au ras du poteau conclut un superbe mouvement !
 GOL! Rzut wolny nad murem i piłka w siatce!|BUT ! Coup franc par-dessus le mur et au fond des filets !
 GOL! Kontra trzech na dwóch rozegrana wzorowo!|BUT ! Un trois contre deux mené à la perfection !
@@ -556,7 +556,7 @@ Rywale rzucają wszystkie siły do ataku!|L’adversaire jette toutes ses forces
 Jeden gol rozstrzygnie ten mecz.|Un seul but décidera de ce match.
 Obie drużyny ruszają po zwycięstwo!|Les deux équipes veulent la victoire !
 Nerwowo na ławkach. Nikt nie chce się cofnąć.|Ça s’agite sur les bancs. Personne ne veut reculer.
-Lob nad rywalem prosto do partnera! Pressing rozbity.|Petit lob par-dessus l’adversaire, droit sur le partenaire ! Le pressing explose.
+Lob nad rywalem prosto do partnera! Pressing rozbity.|Petit lob par-dessus l’adversaire, droit sur le partenaire ! Le pressing est éliminé.
 Miękko, górą, nad doskakującym rywalem. Gramy dalej!|Tout en douceur, par-dessus l’adversaire qui sort. On continue !
 Dorzucasz piłkę za plecy obrony. Partner jest szybszy!|Tu déposes le ballon dans le dos de la défense. Ton partenaire est plus rapide !
 Podcinka nad linią obrony i partner wychodzi na wolne pole!|Ballon piqué par-dessus la ligne, et ton partenaire file dans l’espace !
@@ -582,7 +582,7 @@ GOL! Partner dopada do odbitej piłki i trafia!|BUT ! Ton partenaire surgit sur 
 GOL! Pewnie wykorzystany rzut karny.|BUT ! Le penalty est transformé avec sang-froid.
 GOL! Fantastyczny wolej!|BUT ! Une volée fantastique !
 GOL!|BUT !
-Piłka odbija się od obramowania i wpada!|Le ballon tape le montant et rentre !
+Piłka odbija się od obramowania bramki i wpada!|Le ballon tape le montant et rentre !
 Trafiasz do siatki!|Au fond des filets !
 Bramkarz przenosi piłkę nad poprzeczką!|Claquette du gardien au-dessus de la barre !
 Bramkarz koniuszkami palców wybija piłkę za słupek!|Du bout des gants, le gardien détourne à côté du poteau !
@@ -627,7 +627,7 @@ Wynik|Score
 Pensja|Salaire
 Gol|But
 Czyste konto|Clean sheet
-Dodatkowy sezon|Saison en plus
+Dodatkowy sezon|Une saison de plus
 Trzy wygrane z rzędu|Trois victoires d’affilée
 Swoboda transferu|Bon de sortie
 Rozmowy są dostępne w macierzystym klubie.|Les négociations se font dans ton club d’origine.
@@ -636,7 +636,6 @@ pozostało|encore
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś|Décroche une étoile de plus. À la signature, tu en avais
 Trener oczekuje 55 pkt zaufania. Przedwczesna prośba kosztuje 2 pkt.|Le coach attend 55 pts de confiance. Demander trop tôt coûte 2 pts.
 Staż w klubie|Ancienneté au club
-Gracz meczu|Homme du match
 Zrealizowane cele trenera|Objectifs du coach atteints
 osobowość|personnalité
 analiza rynku|analyse du marché
@@ -674,7 +673,7 @@ Więcej goli i asyst w lidze niż|Plus de buts et passes décisives en championn
 Kibice +8, sponsorzy|Supporters +8, sponsors
 Pojedynek w szatni|Duel au vestiaire
 stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.|pose un filet de ballons devant ton casier. Le perdant le porte jusqu’à la fin de l’été.
-Po zeszłym sezonie chce forów|Après l’an dernier, il veut de l’avance
+Po zeszłym sezonie chce forów|Après la saison passée, il veut de l’avance
 na start.|au départ.
 fory|avance
 Drużyna +7, morale|Équipe +7, moral
@@ -742,7 +741,7 @@ Cztery pudła i zwycięski uśmiech|Quatre ratés et le sourire du vainqueur
 Hat-trick z ławki|Triplé en sortie de banc
 Wygrana mimo czerwonej kartki|Victoire malgré le carton rouge
 Sześć goli różnicy|Six buts d’écart
-Reżyser: trzy asysty bez gola|Chef d’orchestre : trois passes, zéro but
+Reżyser: trzy asysty bez gola|Chef d’orchestre : trois passes D, zéro but
 Gol z drugiego końca miasta|But depuis l’autre bout de la ville
 Dokładnie 23 gole w sezonie|Exactement 23 buts en une saison
 Siatka z piłkami|Filet de ballons
@@ -753,9 +752,9 @@ Człowiek z charakterem|Homme de caractère
 wygrane wyzwania sezonu|défis de la saison gagnés
 Zwycięzca pojedynków|Vainqueur de duels
 wygrane pojedynki sezonu|duels de la saison gagnés
-Kat derbów|Tueur de derbys
+Kat derbów|Bourreau des derbys
 wygranych derbów lub klasyków|derbys ou classiques gagnés
-Człowiek ostatniej minuty|Homme de la dernière minute
+Człowiek ostatniej minuty|Homme des dernières minutes
 goli w końcówce|buts en fin de match
 Mistrz stałych fragmentów|Maître des coups de pied arrêtés
 goli z rzutów wolnych|buts sur coup franc
@@ -773,7 +772,7 @@ Wierność klubowi|Fidélité au club
 Mistrz kraju|Champion national
 Mistrzostwo najwyższej ligi|Titre de première division
 Korona króla strzelców|Couronne du meilleur buteur
-Kryształowy|Ballon de cristal
+Zdobywca Kryształowej Piłki|Ballon de cristal
 Odbiór rywala|Tacle adverse
 Obrońca zamyka drogę|Le défenseur ferme l’angle
 Mijasz obrońcę|Défenseur éliminé
@@ -805,7 +804,7 @@ Nagraj krótkie zaproszenie|Filmer une courte invitation
 Spędź popołudnie na miejscu|Passer l’après-midi sur place
 W szatni|Au vestiaire
 Młody rezerwowy ma dość siedzenia na ławce.|Un jeune remplaçant en a marre de chauffer le banc.
-Nowy obrońca wciąż gubi się przy zmianach krycia.|Le nouveau défenseur se perd encore quand il faut échanger le marquage.
+Nowy obrońca wciąż gubi się przy zmianach krycia.|Le nouveau défenseur se perd encore dans les changements de marquage.
 Jeden z kolegów mówi, że nikt nie słucha jego podpowiedzi.|Un coéquipier dit que personne n’écoute ses consignes.
 Bramkarz nie może przestać myśleć o straconych golach.|Le gardien ne pense qu’aux buts encaissés.
 Kolega czyta o sobie złośliwe komentarze w internecie.|Un coéquipier lit des commentaires méchants sur lui en ligne.
@@ -831,7 +830,7 @@ Na obozie zwolniło się popołudnie.|En stage, un après-midi s’est libéré.
 Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?|La pluie a annulé la séance sur herbe. Comment te reposes-tu ?
 Fizjoterapeutka zaleca spokojniejszy dzień.|La kiné conseille une journée plus tranquille.
 W hotelu czeka cię kilka godzin bez zajęć.|À l’hôtel, quelques heures sans programme t’attendent.
-Dostajesz wolne po intensywnym mikrocyklu.|Après un microcycle intense, tu as droit à un jour de repos.
+Dostajesz wolne po intensywnym mikrocyklu.|Après une grosse semaine de travail, tu as droit à un jour de repos.
 Wybierz drzemkę|Faire une sieste
 Idź na spacer z kolegami|Se balader avec des coéquipiers
 Zadzwoń do bliskich|Appeler tes proches
@@ -895,7 +894,7 @@ Najmłodszy gracz akademii nie trafił decydującego karnego. Wciąż stoi na je
 Zostań z nim na boisku|Rester avec lui sur le terrain
 Zabierz go na analizę|L’emmener à la vidéo
 Po wspólnym treningu chłopak prosi, żebyś stanął na bramce. Na trybunach jest już jego tata.|Après l’entraînement à deux, le gamin te demande de te mettre dans les buts. Son père est déjà en tribune.
-Daj mu pięć prób|Lui donner cinq tirs
+Daj mu pięć prób|Lui laisser cinq tirs
 Poproś tatę, żeby też zagrał|Demander au père de jouer aussi
 Na nagraniu widzicie, że bramkarz rusza przed strzałem. Chłopak chce pokazać to kolegom.|À la vidéo, vous voyez que le gardien part avant la frappe. Le gamin veut le montrer aux copains.
 Przygotujcie odprawę|Préparer une causerie
@@ -909,7 +908,7 @@ Zaproś wolontariuszy|Inviter des bénévoles
 Oddaj miejsca trenerom juniorów|Laisser les places aux éducateurs des jeunes
 Na osiedlu obejrzało was sto osób. Dzieci chcą poznać drużynę.|Dans le quartier, cent personnes vous ont regardés. Les enfants veulent rencontrer l’équipe.
 Wpadnij po treningu|Passer après l’entraînement
-Połączcie się z szatnią|Se connecter avec le vestiaire
+Połączcie się z szatnią|Faire un appel vidéo du vestiaire
 Drugi głos|Seconde voix
 Lokalne radio proponuje ci stały kwadrans po meczu. Kapitan nie chce wynosić spraw z szatni.|Une radio locale te propose un quart d’heure fixe après les matchs. Le capitaine ne veut pas que le linge sale sorte du vestiaire.
 Opowiadaj o taktyce|Parler tactique
@@ -934,7 +933,7 @@ Partner z ławki|Partenaire du banc
 Twój zmiennik od tygodnia wraca sam z treningu. Dziś czeka na ciebie przy wyjściu.|Depuis une semaine, ton remplaçant quitte l’entraînement seul. Aujourd’hui, il t’attend à la sortie.
 Pobiegajcie razem|Aller courir ensemble
 Zapytaj, co się stało|Demander ce qui ne va pas
-Po kilku wspólnych biegach zmiennik proponuje wyścig. Jutro macie ciężki trening.|Après quelques footings à deux, ton remplaçant propose une course. Demain, grosse séance.
+Po kilku wspólnych biegach zmiennik proponuje wyścig. Jutro macie ciężki trening.|Après quelques footings à deux, ton remplaçant propose de faire la course. Demain, grosse séance.
 Ustal krótkie odcinki|Fixer des distances courtes
 Zamień sprint na spacer|Troquer le sprint pour une balade
 Kolega przyznał, że myśli o odejściu. Właśnie dostał propozycję wypożyczenia.|Il t’avoue qu’il pense à partir. On vient de lui proposer un prêt.
@@ -984,7 +983,7 @@ Nowy adres|Nouvelle adresse
 Pierwszy wyjazd po zmianie klubu. Nie znasz jeszcze rytuałów drużyny.|Premier déplacement depuis ton changement de club. Tu ne connais pas encore les rituels de l’équipe.
 Usiądź obok kapitana|S’asseoir à côté du capitaine
 Pomóż przy bagażach|Aider avec les bagages
-Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|Le capitaine a vendu la mèche : les nouveaux tracent la balade du matin. Cette fois, il pleut.
+Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|Le capitaine a vendu la mèche : ce sont les nouveaux qui choisissent le parcours de la balade du matin. Cette fois, il pleut.
 Zaplanuj krótką pętlę|Prévoir une petite boucle
 Zaproponuj rozruch w hotelu|Proposer un réveil musculaire à l’hôtel
 Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|Le team manager n’a pas oublié ton aide pour les sacs. Il te laisse choisir entre deux numéros d’entraînement.
@@ -1054,9 +1053,9 @@ Głos szatni|Voix du vestiaire
 Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.|Deux coéquipiers se disputent sur le marquage. Les deux veulent que tu tranches.
 Rozrysuj podział stref|Dessiner le partage des zones
 Oddaj głos bramkarzowi|Laisser parler le gardien
-Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.|Les défenseurs ont collé ton croquis sur un casier. Il manque un signal pour échanger le marquage.
+Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.|Les défenseurs ont collé ton croquis sur un casier. Il manque un signal pour le changement de marquage.
 Ustal krótkie hasło|Choisir un mot bref
-Przećwicz zmianę po treningu|Répéter l’échange après la séance
+Przećwicz zmianę po treningu|Répéter le changement après la séance
 Bramkarz pierwszy raz prowadzi odprawę. Nikt mu nie przerywa.|Pour la première fois, le gardien mène la causerie. Personne ne l’interrompt.
 Zaproponuj mu stałą rolę|Lui proposer un rôle permanent
 Zaproś do rozmowy rezerwowych|Faire participer les remplaçants
@@ -1118,7 +1117,7 @@ Dzieci odpowiadają filmem z własnym dopingiem.|Les enfants répondent par un f
 Pokaż film w szatni|Passer le film au vestiaire
 Odeślij im podpisaną piłkę|Leur envoyer un ballon signé
 Podczas spaceru dzieci proszą o wejście do tunelu.|Pendant la visite, les enfants demandent à entrer dans le tunnel.
-Ustawcie się jak przed meczem|Se ranger comme avant un match
+Ustawcie się jak przed meczem|S’aligner comme avant un match
 Oddaj głos kapitanowi juniorów|Laisser parler le capitaine des jeunes
 Ostatni gasi światło|Le dernier éteint la lumière
 Po treningu zostajesz sam z workiem piłek. Fizjoterapeutka patrzy na zegarek.|Après l’entraînement, tu restes seul avec un sac de ballons. La kiné regarde sa montre.
@@ -1185,7 +1184,7 @@ nie przepuść rywali|ne laisse passer personne
 Rzut karny|Penalty
 Wolej|Volée
 piłka spada przed polem karnym|le ballon tombe à l’entrée de la surface
-Krytyczny błąd|Gros raté
+Fatalne|Gros raté
 Nieudane|Raté
 Przeciętne|Moyen
 Dobre|Bon
@@ -1206,9 +1205,8 @@ Po słupku obok bramki|Poteau sortant, à côté
 Po poprzeczce poza bramką|Barre et au-dessus
 Nad poprzeczką|Au-dessus
 Obok bramki|À côté
-Obramowanie!|Le montant !
+Obramowanie bramki!|Le montant !
 Chwyt|Capté
-Końce palców!|Bout des gants !
 Wypuścił piłkę!|Ballon relâché !
 Blok|Contré
 Dobitka!|À l’affût !
@@ -1234,11 +1232,11 @@ mecz pauzy|un match ferme
 Strzał na bramkę|Frappe au but
 Podanie w środku pola|Passe au milieu
 Pojemność nieznana|Capacité inconnue
-do 20 gier|20 matchs max
+do 20 meczów|20 matchs max
 Poziom ligi|Niveau du championnat
 Spełniony|Atteint
 lub 2.|ou 2.
-Trening|Training
+Trening|Séance
 Graj|Jouer
 Profil|Profil
 Gracz świata|Joueur mondial de l’année
@@ -1254,7 +1252,7 @@ Staż|Ancienneté
 Gracz|Joueur
 Bez utraty zaufania przy prośbie o transfer|Sans perte de confiance si tu demandes un transfert
 Brak klauzuli|Pas de clause
-Seria w klubie|Série au club
+Seria wygranych|Série au club
 Za występ|Par match
 Za każdą bramkę|Par but
 Za każdą asystę|Par passe décisive
@@ -1326,7 +1324,7 @@ występy|matchs
 Relacje w klubie|Relations au club
 Kto w ciebie wierzy i jak zbudować zaufanie|Qui croit en toi et comment gagner la confiance
 Zbuduj zaufanie|Gagner la confiance
-Życie|Vie
+Życie|Privé
 Życie prywatne|Vie privée
 Wolny wieczór: bliscy, drużyna albo nauka|Soirée libre : tes proches, l’équipe ou les études
 Finanse|Finances
@@ -1341,9 +1339,9 @@ Premia lojalnościowa|Prime de fidélité
 Występy w klubie|Matchs au club
 odpadł|éliminé
 za występ|par match
-Duża szansa|Forte chance
-Średnia szansa|Chance moyenne
-Mała szansa|Faible chance
+Duża szansa|Fortes chances
+Średnia szansa|Chances moyennes
+Mała szansa|Faibles chances
 Stała|Fixe
 Wyniki|Résultats
 Pensja o 20% niższa. W zamian premia za wygraną i asystę.|Salaire réduit de 20%. En échange, une prime par victoire et par passe décisive.
@@ -1396,13 +1394,12 @@ Bez przedłużenia|Sans prolongation
 Lista transferowa|Liste des transferts
 Klub stracił płynność i zaczyna od nowa. Każdy piłkarz jest wolny, a kibice nie mają do was żalu. Wybierz nowy klub.|Le club a déposé le bilan et repart de zéro. Tous les joueurs sont libres et les supporters ne vous en veulent pas. Choisis un nouveau club.
 Wybierz nowy klub.|Choisis un nouveau club.
-Możesz zostać w klubie, przechodząc dalej.|Tu peux rester au club en passant à la suite.
+Możesz zostać w klubie, przechodząc dalej.|Tu peux rester au club : il suffit de continuer.
 Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|Les nouveaux supporters partent de 35 pts. Tu perds ton statut actuel.
 Skąd te oferty?|Pourquoi ces offres ?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|Les clubs regardent les buts, les passes décisives, les notes, les prix et le niveau de ton championnat. Une superbe saison attire plus fort que toi, même si ton OVR est encore bas. Plus l’écart est grand entre la force du club et ton OVR, plus ton rôle est modeste au départ. Tu peux négocier chaque contrat avant de signer.
 Rozgrywki|Compétitions
-złoty but|soulier d’or
-Historia świata|Histoire mondiale
+Historia świata|Palmarès mondial
 Historia klubu|Histoire du club
 Historia kadry|Histoire en sélection
 Kanadyjska|Buts + passes
@@ -1446,7 +1443,7 @@ Rozpocznij karierę|Lancer ta carrière
 Kapitan klubu|Capitaine du club
 Symuluj mecz|Simuler le match
 Wznów mecz|Reprendre
-Graj mecz|Jouer le match
+Zagraj mecz|Jouer le match
 Karnacja|Teint
 Jasna|Clair
 Brzoskwiniowa|Pêche
@@ -1520,7 +1517,7 @@ Do następnego meczu|Jusqu’au prochain match
 Jak to działa?|Comment ça marche ?
 Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Le capitaine gagne 100 zł de plus par match. En visant, il peut déplacer un partenaire de 6 mètres au maximum.
 Powołanie|Convocation
-W formie na kadrę|Digne de la sélection
+Reprezentacyjna forma|Digne de la sélection
 Warunki spełnione|Conditions remplies
 Forma ligowa|Forme en championnat
 Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.|En première et deuxième division, il suffit de 45 pts de réputation ou d’une moyenne de 8,0 sur tes cinq derniers matchs de championnat. En troisième division, pas de convocation possible, quel que soit le pays. Comptent les qualités, la forme, les buts, la popularité, les supporters et les sponsors. La confiance du sélectionneur joue pour le choix du capitaine.
@@ -1574,9 +1571,9 @@ Przyjaciel z podwórka|Ami du quartier
 Od 70 pkt pomaga utrzymać formę|Dès 70 pts, il t’aide à garder la forme
 Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.|La maison te manque. Moral −1 après chaque match tant que tu n’as pas appris la langue, fait venir tes proches ou atteint 70 pts avec l’équipe.
 Jak działa wolny czas?|Comment marche le temps libre ?
-Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, en couple après 4. À zéro, le couple se sépare.
+Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, avec ta compagne après 4. À zéro, le couple se sépare.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Dès 18 ans et 65 pts, vous pouvez emménager ensemble. Après deux saisons et avec 85 pts, tu peux faire ta demande. Le mariage donne 2 pts de moral après un match.
-Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Le style de jeu change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Le style de jeu change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
 Znacie się z poprzedniego klubu|Vous vous connaissez de ton ancien club
 W klubie od sezonu|Au club depuis la saison
 Zapamięta cię, gdy odejdzie do większego klubu|Il se souviendra de toi en partant dans un plus grand club
@@ -1603,7 +1600,7 @@ Jak działa wizerunek?|Comment marche ton image ?
 Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.|Il n’y a pas de mauvaise réponse. Mais la même attitude ne fait pas le même effet après une victoire et après une défaite. Les supporters retiennent les promesses, et chaque image ouvre sa propre histoire.
 Gotowy do gry|Prêt à jouer
 Zdrowie|Santé
-Pauzy w karierze|Matchs manqués
+Opuszczone mecze|Matchs manqués
 Pauza|Absence
 Mecze z zapasem energii|Matchs finis avec du jus en réserve
 Jak dłużej utrzymać szybkość?|Comment rester rapide plus longtemps ?
@@ -1615,7 +1612,7 @@ Zakończ karierę|Arrêter ta carrière
 Kolejny sezon|Une saison de plus
 Twoja decyzja|Ta décision
 My – Rywale|Nous – Eux
-Przerwa w grze|Hors du groupe
+Przerwa w grze|Indisponible
 Bez pensji za mecz. Buty zachowują trwałość.|Pas de salaire de match. Tes crampons ne s’usent pas.
 Przejdź do decyzji|Passer à la décision
 Podsumowanie sezonu|Bilan de la saison
@@ -1638,7 +1635,7 @@ Osobowość|Personnalité
 ostatnie 10 występów|10 derniers matchs
 Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.|Joue trois matchs et atteins 20 pts sur un trait de caractère. Ton style dominant donne une prime dès le match suivant.
 W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.|En match, seul compte le style que tu avais au coup d’envoi. La prime se gagne une fois par match, dans la limite de 100 pts.
-Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.|Ton trait dominant ouvre des intrigues supplémentaires. Les autres traits les débloquent aussi à partir de 40 pts, et le Rebelle dès 10. Le style seul n’augmente pas l’OVR.
+Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.|Ton trait dominant ouvre des histoires en plus. Les autres traits les débloquent aussi à partir de 40 pts, et le Rebelle dès 10. Le style seul n’augmente pas l’OVR.
 Zgranie w kadrze|Cohésion en sélection
 Celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole wpływają na ruch partnerów i celność ich strzałów.|Les passes réussies, les passes décisives et les tacles des six derniers matchs, ainsi que la confiance du groupe, jouent sur les appels des partenaires et la précision de leurs tirs.
 Jak kształtuje się mój styl?|Comment se forge mon style ?
@@ -1707,7 +1704,7 @@ Taniec z drużyną|Danse avec l’équipe
 Zaufanie drużyny od 65 pkt|Confiance de l’équipe dès 65 pts
 Serce dla bliskich|Un cœur pour les tiens
 Więź z rodziną od 70 pkt|Lien avec la famille dès 70 pts
-Uciszenie trybun|Chut aux tribunes
+Uciszenie trybun|Doigt sur la bouche
 Gol w wygranym meczu na wyjeździe|Un but dans un match gagné à l’extérieur
 Na wyjeździe kibice|À l’extérieur : supporters
 u siebie kibice|à domicile : supporters
@@ -1763,7 +1760,7 @@ drużyna +8, kibice|équipe +8, supporters
 Prawo jazdy|Le permis
 Energia +1 po każdym meczu|Énergie +1 après chaque match
 Nauka do matury|Réviser pour le bac
-Matura i droga na studia|Le bac et la route de la fac
+Matura i droga na studia|Le bac, puis la fac
 Studia zaoczne|Études à distance
 Mocniejsza pozycja w negocjacjach|Position plus forte en négociation
 Kurs trenerski|Formation de coach
@@ -1835,7 +1832,7 @@ Własny kąt|Un chez-toi
 energia +1 po meczu|énergie +1 après le match
 Igor z podwórka|Igor du quartier
 Igor pisze pierwszy raz od miesiąca. Chce biletów i choć minuty w szatni.|Igor écrit enfin, après un mois. Il veut des billets et au moins une minute au vestiaire.
-Załatw bilety i wejście|Régler billets et visite
+Załatw bilety i wejście|Des billets et le vestiaire
 Daj bilety, szatnia po sezonie|Des billets, et le vestiaire après la saison
 Igor siada na twoim miejscu w szatni i milknie. Potem pyta: „Pamiętasz, jak rysowaliśmy herb na bluzach?”|Igor s’assoit à ta place dans le vestiaire et se tait. Puis il demande : „Tu te souviens quand on dessinait l’écusson sur nos sweats ?”
 Zróbcie zdjęcie przy szafce|Faire une photo devant le casier
@@ -1856,7 +1853,7 @@ Igor przynosi rysunek swojej córki. Jesteś na nim wyższy od bramki, a piłka 
 Powieś go w szatni|L’accrocher au vestiaire
 Zaproś ich oboje na mecz|Les inviter tous les deux au match
 Mama dzwoni|Maman appelle
-„Babcia pyta, czy jeszcze pamiętasz drogę” – mówi mama. To dwie godziny jazdy w jedną stronę.|„Mamie demande si tu te souviens encore de la route”, dit maman. C’est deux heures de voiture à l’aller.
+„Babcia pyta, czy jeszcze pamiętasz drogę” – mówi mama. To dwie godziny jazdy w jedną stronę.|„Mamie demande si tu te souviens encore de la route”, dit maman. Deux heures de voiture, rien que l’aller.
 Pojedź w wolny dzień|Y aller un jour de repos
 Zadzwoń do babci od razu|Appeler mamie tout de suite
 Babcia zna składy całej ligi. W grubym zeszycie zapisuje twoje gole piórem, a pudła ołówkiem.|Mamie connaît les compos de tout le championnat. Dans un gros cahier, elle note tes buts au stylo et tes ratés au crayon.
@@ -1903,10 +1900,10 @@ Dwudzieste pierwsze urodziny|Vingt et un ans
 Podpiszcie go całą szatnią|Le faire signer par tout le vestiaire
 Obiecaj trenerowi, że to potwierdzisz|Promettre au coach de le prouver
 Pierwszy gwizdek|Le premier sifflet
-Pan Wacław, twój pierwszy trener z osiedla, trafił do szpitala. Dawni chłopcy zbierają na jego rehabilitację.|Monsieur Wacław, ton premier coach du quartier, est à l’hôpital. Ses anciens gamins collectent pour sa rééducation.
+Pan Wacław, twój pierwszy trener z osiedla, trafił do szpitala. Dawni chłopcy zbierają na jego rehabilitację.|Monsieur Wacław, ton premier coach du quartier, est à l’hôpital. Ses anciens gamins font une collecte pour sa rééducation.
 Wpłać po cichu|Donner en silence
 Ogłoś zbiórkę przed meczem|Annoncer la collecte avant le match
-Pan Wacław wraca na boisko o kulach. Pierwsze, co robi, to krzyczy na najmłodszych za złe ustawienie.|Monsieur Wacław revient au terrain avec des béquilles. Première chose : il crie sur les plus petits, mal placés.
+Pan Wacław wraca na boisko o kulach. Pierwsze, co robi, to krzyczy na najmłodszych za złe ustawienie.|Monsieur Wacław revient au terrain avec des béquilles. À peine arrivé, il engueule les plus petits parce qu’ils sont mal placés.
 Poprowadźcie razem trening|Diriger une séance ensemble
 Podaj mu stary gwizdek|Lui tendre son vieux sifflet
 Rudy kundel|Le corniaud roux
@@ -1953,7 +1950,7 @@ Kartony stoją jeszcze zamknięte.|Les cartons sont encore fermés.
 nie ma tu ani pracy, ani znajomych.|n’a ici ni travail ni amis.
 Szukajcie pracy razem|Chercher du travail ensemble
 Spróbujcie na odległość|Essayer à distance
-wraca z pierwszego dnia w nowej pracy i zna już trzy słowa, których nie ma w żadnym słowniku.|rentre du premier jour au nouveau boulot et connaît déjà trois mots qu’aucun dictionnaire ne contient.
+wraca z pierwszego dnia w nowej pracy i zna już trzy słowa, których nie ma w żadnym słowniku.|rentre de son premier jour de boulot avec trois mots qu’aucun dictionnaire ne contient.
 Zapiszcie się na wspólny kurs|S’inscrire à un cours ensemble
 Zaproście nowych znajomych|Inviter les nouveaux amis
 Obraz w telefonie zamarza w pół słowa. Od tygodni widujecie się tylko na ekranie.|Sur le téléphone, l’image se fige au milieu d’un mot. Depuis des semaines, vous ne vous voyez que sur écran.
@@ -2003,7 +2000,7 @@ Zaproś całą grupę na stadion|Inviter toute la classe au stade
 wychodzi z tobą na murawę. Ściska twoją rękę mocniej niż kapitan rywali.|entre avec toi sur la pelouse et te serre la main plus fort que le capitaine adverse.
 Zróbcie rundę przy trybunach|Faire un tour devant les tribunes
 Pokaż, gdzie siedzą dziadkowie|Montrer où sont assis les grands-parents
-Przez 8 meczów energia −3, potem morale +1 po meczu|Pendant 8 matchs énergie −3, puis moral +1 après le match
+Przez 8 meczów energia −3, potem morale +1 po meczu|Énergie −3 pendant 8 matchs, puis moral +1 après chaque match
 Święta|Noël
 Dwa dni po świętach grasz mecz. Mama i tak nakrywa dla ciebie do stołu.|Deux jours après Noël, tu as match. Maman met quand même ton couvert.
 Wpadnij do domu na jedną noc|Passer une nuit à la maison
@@ -2119,7 +2116,7 @@ Trofea, wyróżnienia i osiągnięcia|Trophées, distinctions et succès
 Działy profilu|Rubriques du profil
 Puchary krajowe|Coupes nationales
 Według rozgrywek|Par compétition
-Ćwiczenia mają cztery poziomy: od 45, 60 i 75 pkt umiejętności rośnie odległość i dochodzi obrońca, a od 60 wieje wiatr.|Les exercices ont quatre niveaux : à 45, 60 et 75 pts de qualité, la distance augmente et un défenseur s’ajoute ; dès 60, il y a du vent.
+Ćwiczenia mają cztery poziomy: od 45, 60 i 75 pkt umiejętności rośnie odległość i dochodzi obrońca, a od 60 wieje wiatr.|Les exercices ont quatre niveaux : avec une qualité à 45, 60 puis 75 pts, la distance augmente et un défenseur s’ajoute ; dès 60, il y a du vent.
 Morale powyżej 70 dodaje do 10% postępu na treningu i do 2% energii po meczu.|Un moral au-dessus de 70 ajoute jusqu’à 10% de progrès à l’entraînement et jusqu’à 2% d’énergie après le match.
 Poniżej 40 tyle samo zabiera.|En dessous de 40, il en retire autant.
 Do kolejnej gwiazdki brakuje|Pour l’étoile suivante, il manque
@@ -2148,7 +2145,7 @@ Masz One Touch Pro.|Tu as One Touch Pro.
 Na tym koncie Apple nie ma zakupów do przywrócenia.|Aucun achat à restaurer sur ce compte Apple.
 Nie udało się połączyć z App Store.|Connexion à l’App Store impossible.
 One Touch Pro podwaja całą kwotę: pensję, premie, sponsorów i nagrody.|One Touch Pro double toute la somme : salaire, primes, sponsors et récompenses.
-Odbierz podwójnie|Prendre le double
+Odbierz podwójnie|Toucher le double
 Raz na kolejkę. Energia −18%, połowa zwykłego postępu.|Une fois par journée. Énergie −18%, la moitié des progrès habituels.
 Trenuj drugi raz|S’entraîner encore
 Paczki pieniędzy|Packs d’argent
@@ -2166,8 +2163,8 @@ zaległość|impayé
 Spotkanie w kawiarni|Rendez-vous au café
 Powrót do kawiarni|Retour au café
 Wspólna podróż|Voyage à deux
-Kameralny ślub|Mariage intime
-Wesele|Grande noce
+Kameralny ślub|Mariage intimiste
+Wesele|Grand mariage
 Jeszcze nie teraz|Pas encore
 Wspólne mieszkanie|Vivre ensemble
 Spacer nad rzeką|Balade à la rivière
@@ -2179,7 +2176,7 @@ Koncert|Concert
 Piknik w parku|Pique-nique au parc
 Wyjazd za miasto|Virée hors de la ville
 Rocznica|Anniversaire
-wróćcie do miejsca pierwszej randki|retournez au lieu du premier rendez-vous
+wróćcie do miejsca pierwszej randki|retournez sur les lieux du premier rendez-vous
 wracacie wypoczęci, energia|vous revenez reposés, énergie
 Zaproś najbliższych|Inviter les plus proches
 Świętuj z rodziną i drużyną|Fêter ça avec la famille et l’équipe
@@ -2202,7 +2199,7 @@ w karierze|de ta carrière
 Nie udało się zapisać przebiegu meczu|Impossible de sauvegarder le match
 Druga żółta! Opuszczasz boisko.|Deuxième jaune ! Tu quittes le terrain.
 Czerwona kartka! Gramy w osłabieniu.|Carton rouge ! On joue en infériorité.
-Spóźniony odbiór. Żółta kartka.|Tacle en retard. Carton jaune.
+Spóźnione wejście. Żółta kartka.|Tacle en retard. Carton jaune.
 Trener musi cię zmienić.|Le coach doit te remplacer.
 Faul przy odbiorze.|Faute sur le tacle.
 Moja drużyna|Mon équipe
@@ -2333,7 +2330,7 @@ Zagraj górą nad rywalem|Joue par-dessus l’adversaire
 Napastnik rywali wyrasta tuż przed tobą. Z przodu ktoś jest wolny!|L’attaquant adverse surgit juste devant toi. Devant, quelqu’un est démarqué !
 Wszystkie krótkie podania zamknięte. Trzeba zagrać nad pressingiem!|Toutes les passes courtes sont fermées. Il faut passer par-dessus le pressing !
 Zmień stronę gry|Renverse le jeu
-Rywale zagęścili jedną stronę boiska. Na drugiej jest wolne pole!|L’adversaire a densifié un côté du terrain. De l’autre, c’est ouvert !
+Rywale zagęścili jedną stronę boiska. Na drugiej jest wolne pole!|L’adversaire est massé d’un côté du terrain. De l’autre, c’est ouvert !
 Pół drużyny rywali przy tobie. Boczny obrońca macha po drugiej stronie!|La moitié de l’équipe adverse est sur toi. À l’opposé, le latéral lève le bras !
 Wyjdź spod linii|Sors du couloir
 Pressing przy linii bocznej. Rywale chcą cię zamknąć w narożniku!|Pressing le long de la touche. L’adversaire veut t’enfermer dans le coin !
@@ -2346,7 +2343,7 @@ Odbiór pod naszą bramką! Rywale zostali wysoko, skrzydłowy już rusza.|Ballo
 Przejmujemy rzut rożny rywali. Kontra!|On récupère le ballon sur leur corner. Contre !
 Zagraj w uliczkę|Joue dans l’intervalle
 Napastnik ustawia się między stoperami. Czeka na prostopadłe podanie!|L’attaquant se place entre les centraux. Il attend la passe en profondeur !
-Masz chwilę w środku pola. Między stoperami jest korytarz!|Tu as un instant au milieu. Entre les centraux, il y a un couloir !
+Masz chwilę w środku pola. Między stoperami jest korytarz!|Tu as un peu de temps au milieu. Entre les centraux, il y a un trou !
 Przerzuć na drugą stronę|Transversale à l’opposé
 Rywale przesunęli się za piłką. Skrzydłowy po drugiej stronie jest sam!|L’adversaire a coulissé vers le ballon. À l’opposé, l’ailier est tout seul !
 Tłok po naszej stronie. Długi przerzut otworzy całe skrzydło!|Ça bouchonne de notre côté. Une longue transversale ouvrira tout le couloir !
@@ -2357,7 +2354,7 @@ Kontra 4 na 3, podaj|À 4 contre 3, passe
 Kontra! Czterech naszych na trzech rywali!|Contre ! À quatre contre trois !
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Interception au milieu, on est en surnombre. Les ailes sont libres !
 Znajdź wolnego partnera|Trouve l’homme libre
-Rywale kryją jeden na jednego. Kto się urwał?|L’adversaire est en marquage individuel. Qui s’est démarqué ?
+Rywale kryją jeden na jeden. Kto się urwał?|L’adversaire est en marquage individuel. Qui s’est démarqué ?
 Każdy nasz ma swojego obrońcę. Prawie każdy.|Chacun des nôtres a son défenseur. Enfin, presque.
 Dorzuć za plecy obrony|Ballon dans leur dos
 Linia obrony rywali stoi prawie na środku boiska. Za nią same wolne metry!|La défense adverse joue presque au milieu du terrain. Derrière, c’est un boulevard !
@@ -2365,7 +2362,7 @@ Napastnik pokazuje na wolne pole za obroną. Dorzuć mu górą!|L’attaquant mo
 Szybko znajdź trzeciego|Vite, trouve le troisième
 Dwóch rywali doskakuje w środku pola. Trzeci partner jest wolny!|Deux adversaires sortent au milieu. Le troisième homme est libre !
 Mała gra w środku. Jedno podanie rozrywa pressing!|Petit jeu dans l’axe. Une seule passe fait sauter le pressing !
-U siebie|À domicile
+U siebie|Domicile
 Wyjazd|Extérieur
 Wchodzisz w|Tu entres à la
 W składzie|Titulaire
@@ -2387,7 +2384,7 @@ Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole
 Weź na siebie rozegranie|Prendre le jeu à ton compte
 Przećwiczcie ruch bez piłki|Travailler les appels
 Druga szansa|Seconde chance
-Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.|La kiné note au calendrier tes premiers matchs après les soins. Elle propose un carnet de charge.
+Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.|La kiné note au calendrier tes premiers matchs après les soins. Elle propose un carnet de suivi.
 Zachowaj zapas energii|Garder de l’énergie en réserve
 Skup się na leczeniu|Se concentrer sur les soins
 Występy zakończone z energią min. 40%|Matchs finis avec au moins 40% d’énergie
@@ -2411,7 +2408,7 @@ Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć p
 Obiecaj więcej wygranych pojedynków|Promettre plus de duels gagnés
 Zaproponuj zmianę krycia|Proposer un autre marquage
 Nowy lider|Nouveau leader
-Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.|Le vétéran te demande de l’aide avec les jeunes ailiers. Il veut que tu leur montres comment donner la dernière passe.
+Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.|Le vétéran te demande de l’aide avec les jeunes ailiers. Il veut que tu leur montres comment donner la dernière passe.
 Postaw sobie cel asyst|Viser des passes décisives
 Poprowadź odprawę|Mener la causerie
 Pod flagą|Pour le drapeau
@@ -2422,7 +2419,7 @@ Pucharowy wieczór|Soir de coupe
 Po meczu pucharowym kibice rozwijają transparent z twoim numerem. Prosisz o mikrofon.|Après le match de coupe, les supporters déploient une banderole à ton numéro. Tu demandes le micro.
 Zapowiedz udział przy dwóch golach|Promettre d’être impliqué sur deux buts
 Podziękuj za doping|Remercier pour le soutien
-Druga próba|Deuxième essai
+Druga próba|Seconde chance
 w ciągu kolejnych|d’ici
 występów. Sukces przywraca utracone zaufanie. Bez premii i dodatkowej kary.|matchs. Un succès rend la confiance perdue. Ni prime, ni pénalité en plus.
 Obietnica|Promesse
@@ -2440,7 +2437,7 @@ Nie udało się|C’est raté
 Na lodówce wiszą dwa bilety z waszych wieczorów. Co wpiszecie do kalendarza na kolejną wolną niedzielę?|Sur le frigo, deux billets de vos soirées. Que notez-vous au calendrier pour le prochain dimanche libre ?
 Zarezerwuj stolik nad rzeką|Réserver une table au bord de l’eau
 Zaplanuj spacer bez telefonów|Prévoir une balade sans téléphone
-Na stole czeka zimna kolacja. „Chcę widzieć cię w domu, a nie kolejne przeprosiny na ekranie”.|Un dîner froid attend sur la table. „Je veux te voir à la maison, pas lire encore des excuses sur un écran”.
+Na stole czeka zimna kolacja. „Chcę widzieć cię w domu, a nie kolejne przeprosiny na ekranie”.|Un dîner froid attend sur la table. „Je veux te voir à la maison, pas lire une énième excuse sur un écran”.
 Młody napastnik zaznaczył na nagraniu wszystkie twoje podania. Chce pokazać je juniorom.|Le jeune attaquant a repéré toutes tes passes sur la vidéo. Il veut les montrer aux jeunes.
 Opłać montaż dla akademii|Payer le montage pour l’académie
 Omów z nim ruch obrońców|Étudier avec lui les défenseurs
@@ -2454,7 +2451,7 @@ Ufunduj turniej otwarcia|Offrir un tournoi d’inauguration
 Poprowadź pierwszy trening|Diriger le premier entraînement
 Na drzwiach szatni wciąż wisi kartka o zbiórce. Rodzice pytają, czy mogą na ciebie liczyć.|Sur la porte du vestiaire, le mot sur la collecte est toujours là. Les parents demandent s’ils peuvent compter sur toi.
 Rywal odsyła zdjęcie tabeli. Tym razem gratuluje wam dwóch wygranych.|Ton rival renvoie une photo du classement. Cette fois, il vous félicite pour deux victoires.
-Zaproś go na wspólny obóz juniorów|L’inviter à un stage de jeunes commun
+Zaproś go na wspólny obóz juniorów|L’inviter à animer un stage de jeunes avec toi
 Oddaj głos kapitanowi|Laisser parler le capitaine
 Rywal przypomina twoją zapowiedź zwycięstw. Mikrofony czekają przy wyjściu z szatni.|Ton rival rappelle les victoires que tu avais annoncées. Les micros attendent à la sortie du vestiaire.
 Dzieci z rodzinnego sektora wybrały twój występ miesiąca. Jak odbierzesz nagrodę?|Les enfants de la tribune familiale ont élu ton match du mois. Comment reçois-tu le prix ?
@@ -2476,8 +2473,8 @@ Dzwoni selekcjoner. „Potrzebuję regularności. Jeden dobry mecz mi nie wystar
 Kibice przynoszą do klubu transparent z twoim numerem. Chcą oddać go na aukcję.|Les supporters apportent au club la banderole à ton numéro. Ils veulent la mettre aux enchères.
 Podbij stawkę na rzecz fundacji|Surenchérir au profit de la fondation
 Dołóż podpis całej drużyny|Ajouter la signature de toute l’équipe
-Na trybunie zwinięto transparent. Kibice pamiętają, co zapowiedziałeś po pucharowym wieczorze.|En tribune, la banderole est repliée. Les supporters n’ont pas oublié ce que tu avais annoncé après le soir de coupe.
-Poproś o drugą próbę|Demander un deuxième essai
+Na trybunie zwinięto transparent. Kibice pamiętają, co zapowiedziałeś po pucharowym wieczorze.|En tribune, la banderole est repliée. Les supporters n’ont pas oublié ce que tu avais promis le soir du match de coupe.
+Poproś o drugą próbę|Demander une seconde chance
 Przyznaj się do błędu i zamknij temat|Reconnaître l’erreur et clore le sujet
 Historia obietnic|Historique des promesses
 Dotrzymane|Honorées
@@ -2575,7 +2572,7 @@ Wygrane różnicą min. 3 goli|Victoires par 3 buts ou plus
 Gole w wygranych jedną bramką|Buts dans les victoires d’un but
 Asysty w wygranych jedną bramką|Passes décisives dans les victoires d’un but
 Wygrane z oceną|Victoires notées
-Mecze z golem przy remisie|Matchs nuls avec un but
+Mecze z golem przy remisie|Nuls où tu as marqué
 Oceny od|Notes d’au moins
 Perfekcyjne występy|Matchs parfaits
 Dublety i więcej|Doublés et plus
@@ -2737,7 +2734,7 @@ Zacznij go szykować na następcę|En faire ton successeur
 czeka na ciebie w tunelu. Kiedyś dzieliliście szatnię, dziś graliście przeciwko sobie.|t’attend dans le tunnel. Vous partagiez le même vestiaire, aujourd’hui vous étiez adversaires.
 Wymieńcie się koszulkami|Échanger les maillots
 Umówcie się na kolację|Prévoir un dîner
-Twarz zegarka|Le visage de la montre
+Twarz zegarka|L’homme à la montre
 Producent zegarków szuka kogoś, kto patrzy w obiektyw tak jak w oczy bramkarza. Pomyślał o tobie.|Un horloger cherche quelqu’un qui fixe l’objectif comme on fixe un gardien. Il a pensé à toi.
 Zagraj w reklamie sam|Tourner la pub seul
 Weź do niej całą szatnię|Emmener tout le vestiaire
@@ -2758,7 +2755,7 @@ W korytarzu klubu wiszą portrety całej drużyny. Pod twoim nazwiskiem jest pus
 Zostaw ją pustą|Le laisser vide
 Wstaw tam rysunek dziecka z trybun|Y mettre un dessin d’enfant venu des tribunes
 wnosi do szatni tort w kształcie twojego buta.|apporte au vestiaire un gâteau en forme de crampon à ta pointure.
-przyjechał aż z|est venu tout exprès du
+przyjechał aż z|a fait tout le voyage depuis
 przyjechał z klubu|est venu du club
 Dzieliliście kiedyś szatnię.|Vous avez partagé le même vestiaire.
 Na twoim krześle leży koszulka z podpisami całej drużyny.|Sur ta chaise, un maillot signé par toute l’équipe.
@@ -2807,7 +2804,7 @@ Wycofaj piłkę do partnera albo strzelaj|Joue en retrait pour un partenaire ou 
 Dochodzisz do linii końcowej|Tu débordes jusqu’à la ligne de but
 Partnerzy wbiegają na jedenasty metr!|Tes partenaires foncent vers le point de penalty !
 Dobitka|À l’affût
-bramkarz poza pozycją|gardien hors de position
+bramkarz źle ustawiony|gardien hors de position
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|Tir d’un partenaire, le gardien repousse le ballon droit dans tes pieds !
 Kontra|Contre
 trzech na dwóch|à trois contre deux
@@ -2878,7 +2875,7 @@ Motocykl|Moto
 Auto miejskie|Citadine
 Auto sportowe|Voiture de sport
 Limuzyna|Limousine
-Kolekcja aut|Collection d’autos
+Kolekcja aut|Collection de voitures
 Jacht|Yacht
 Odrzutowiec|Jet privé
 Nieruchomości|Immobilier
@@ -2928,7 +2925,7 @@ Odblokuj|Débloquer
 Załóż|Chausser
 Kup|Acheter
 Na nogach|Aux pieds
-Blokada|Bloqué
+Zamknięte|Bloqué
 Szewc|Cordonnier
 Trwałość|Solidité
 Napraw|Réparer
@@ -3010,7 +3007,7 @@ Finał coraz bliżej|La finale se rapproche
 Finał się oddala|La finale s’éloigne
 Szczyt jest wasz|Le sommet est à vous
 Na szczycie bez zmian|Rien ne bouge au sommet
-Rywal patrzy z góry|Le rival plane au-dessus
+Rywal patrzy z góry|Le rival vous regarde de haut
 zmiany relacji liczą się podwójnie|les changements de relation comptent double
 Przemowa|Discours
 Wygrane derby i klasyki|Derbys et classiques gagnés
@@ -3032,7 +3029,7 @@ Dwie najlepsze drużyny w tabeli|Les deux meilleures équipes du classement
 Po meczu z liderem klasyfikacji strzelców reporter pyta o rywalizację.|Après le match contre le meilleur buteur du championnat, un journaliste t’interroge sur votre rivalité.
 Doceń rywala|Saluer ton rival
 Zapowiedz rewanż|Annoncer la revanche
-Rywal o miejsce chce poznać twój sposób na pressing.|Ton concurrent au poste veut connaître ta façon de presser.
+Rywal o miejsce chce poznać twój sposób na pressing.|Ton concurrent au poste veut connaître tes secrets au pressing.
 Pokaż na boisku|Répondre sur le terrain
 Omów plan z trenerem|Voir le plan avec le coach
 Ktoś schował ci buty w lodówce.|Quelqu’un a caché tes crampons dans le frigo.
@@ -3233,12 +3230,11 @@ Wszystkie relacje na 100%|Toutes les relations à 100%
 Forma|Forme
 Praca z fizjoterapeutą|Travail avec un kiné
 Odzyskane zaufanie|Confiance retrouvée
-Słowo honoru|Parole d’honneur
 Cele trenera|Objectifs coach
 Powrót po urazie|Retour de blessure
 Rocznice razem|Nos anniversaires
 Czas we dwoje|Du temps à deux
-W dobrej kondycji|En pleine forme
+Mecze z rzędu z zapasem energii|En pleine forme
 Wychowankowie i fundacja|Protégés et fondation
 Powrót do domu|Retour à la maison
 Własne firmy|Entreprises
@@ -3250,7 +3246,7 @@ Mecze z premią za wygraną|Matchs avec prime de victoire
 Nowy rozdział w klubie|Nouveau chapitre dans un club
 Bliskie więzi|Liens forts
 Długie historie|Longues histoires
-Po latach|Avec le temps
+Znajomość na lata|Avec le temps
 Bez niecelnego podania (min. 3)|Aucune passe ratée (min. 3)
 Asysta i odbiór w meczu|Passe décisive et tacle dans un match
 Gole głową|Buts de la tête
@@ -3260,7 +3256,7 @@ Mecze z co najmniej 2 asystami|Matchs avec au moins 2 passes décisives
 Zgranie w klubie|Cohésion au club
 Zgranie reprezentacji|Cohésion en sélection
 Wątki osobowości|Traits de caractère
-Premie za styl|Bonus de style
+Premie za styl|Primes de style
 Odznaki|Badges
 Ukryty medal|Médaille cachée
 Zdobyte medale|Médailles gagnées
@@ -3273,7 +3269,7 @@ Wybierz medale|Choix des médailles
 PODCINKA|LOB
 UDERZENIE|FRAPPE
 PODCINKA ZA LINIĘ|LOB TROP LONG
-Dobij piłkę|Reprends-la
+Dobij piłkę|Reprends-le
 Uderz z woleja|Tente la volée
 Dotknij piłki|Touche le ballon
 Stukaj, aż trafisz w piłkę|Tape jusqu’à toucher le ballon
@@ -3300,7 +3296,7 @@ Skauci oglądali cię kilka razy. Chcemy dać ci szansę.|Nos recruteurs t’ont
 Wyższa pensja|Meilleur salaire
 Premia za gola|Prime de but
 Kwota za podpis|Prime à la signature
-Mocniejsza rola|Rôle plus fort
+Ważniejsza rola|Rôle plus fort
 Dłuższy kontrakt|Contrat plus long
 Spotkajmy się w połowie. Tyle możemy dać.|Coupons la poire en deux. Voilà ce qu’on peut donner.
 Zgoda. Zależy nam na tobie.|D’accord. On tient à toi.
@@ -3473,7 +3469,7 @@ My|Nous
 Dowiemy się po pierwszym kwadransie|On le saura après le premier quart d’heure
 Ci, którzy dłużej będą biegać razem|Ceux qui courront ensemble le plus longtemps
 Jaki masz rytuał przed takim meczem?|C’est quoi, ton rituel avant un match pareil ?
-Dzwonię do taty i oboje udajemy spokój|J’appelle mon père et on fait tous les deux semblant d’être calmes
+Dzwonię do taty i obaj udajemy spokój|J’appelle mon père et on fait tous les deux semblant d’être calmes
 Szukam kluczy do mieszkania|Je cherche les clés de l’appart
 Siadamy w kole i nikt nic nie mówi|On se met en cercle et personne ne dit rien
 Czyszczę buty sam, jak w akademii|Je nettoie mes crampons moi-même, comme au centre
@@ -3514,7 +3510,7 @@ kibice +6, morale|supporters +6, moral
 Gazety cytują twoją obietnicę z wywiadu|Les journaux ressortent ta promesse d’interview
 Przed mikrofonem|Face au micro
 Słowo z wywiadu|Parole d’interview
-Twarze w mediach|Visages dans les médias
+Wizerunki w mediach|Visages dans les médias
 Słońce|Soleil
 Mgła|Brouillard
 Deszcz|Pluie
@@ -3534,7 +3530,7 @@ Mistrzostwa świata|Mondial
 Mistrzostwa Europy|Championnat d’Europe
 Eliminacje|Éliminatoires
 Baraż|Barrage
-Nie udało się rozlosować koszyków|Impossible de tirer les chapeaux au sort
+Nie udało się rozlosować koszyków|Le tirage au sort n’a pas pu aboutir
 Finał o awans|Finale d’accession
 Półfinał o awans|Demi-finale d’accession
 O utrzymanie lub awans|Pour le maintien ou la montée
@@ -3547,7 +3543,7 @@ Bramkarz|Gardien
 Zawodnik meczu|Homme du match
 Dwumecz|Score cumulé
 Rzuty karne|Tirs au but
-Zdobywasz|Trophée :
+Trofeum zdobyte:|Trophée :
 Ulubieniec|Chouchou
 Ikona|Icône
 Legenda|Légende
@@ -3578,22 +3574,22 @@ Półfinał|Demi-finale
 Czyste konta|Clean sheets
 Asysty|Passes D
 Gole|Buts
-Młody zawodnik roku|Meilleur jeune de l’année
-Gracz klubu|Joueur du club
-Gracz ligi|Joueur du championnat
+Młody zawodnik roku|Meilleur espoir de l’année
+Najlepszy w klubie|Meilleur joueur du club
+Najlepszy w lidze|Meilleur joueur du championnat
 Piłkarz roku|Joueur de l’année
 Drugie ligi|Deuxièmes divisions
 Trzecie ligi|Troisièmes divisions
 Kto zostaje Piłkarzem roku?|Qui est le Joueur de l’année ?
-Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Le meilleur de tous les championnats du même niveau dans les six pays. Le Joueur du championnat est le meilleur du sien, le Joueur du club, celui de son équipe.
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Le meilleur de tous les championnats du même niveau dans les six pays. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
 Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Un Ballon de cristal, chez nous, ça ne cire pas le banc.
 Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Avec le Ballon de cristal dans la vitrine, tu es titulaire. Le reste, on le construit autour de toi.
 Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Le meilleur joueur du monde n’a rien à nous prouver. Le maillot t’attend déjà.
 Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Champions du monde. Une génération pour les livres d’histoire
 Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Champions d’Europe. Une génération pour les livres d’histoire
 Jedenastka sezonu|Équipe type de la saison
-Zawodnik turnieju|Joueur du tournoi
-Lider G+A|Leader B+P
+Zawodnik turnieju|Meilleur joueur du tournoi
+Lider kanadyjskiej|Leader B+P
 Świat|Monde
 Premie sezonowe łącznie|Total des primes de la saison
 Upadłość klubu|Faillite du club
@@ -3615,7 +3611,7 @@ Ojciec szatni|Père du vestiaire
 Po porażce zaufanie spada o połowę wolniej|Après une défaite, la confiance baisse deux fois moins vite
 Twarda ręka|Main de fer
 Ocena od 7,5: trener|Note de 7,5 ou plus : coach
-poniżej 6: trener|sous 6 : coach
+poniżej 6: trener|moins de 6 : coach
 Taktyk|Tacticien
 Cztery celne podania w meczu: trener|Quatre passes réussies dans un match : coach
 Odkrywca talentów|Découvreur de talents
@@ -3651,7 +3647,7 @@ Powiedz szczerze, co nie działa|Dire franchement ce qui ne va pas
 Poproś, żeby najpierw poznał ludzi|Lui demander d’apprendre d’abord à connaître les gens
 Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.|Ton ancien coach a laissé sur ta chaise une feuille avec le dispositif que vous ne travailliez qu’à deux.
 Pokaż ją nowemu trenerowi|La montrer au nouveau coach
-Zachowaj ją i zadzwoń do starego|La garder et appeler l’ancien
+Zachowaj ją i zadzwoń do dawnego trenera|La garder et appeler l’ancien
 Telefon od trenera|Un appel du coach
 prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.|te propose un café loin des caméras. Dans son nouveau club, il lui manque quelqu’un de confiance. Une offre arrivera cet hiver.
 Powiedz, że wysłuchasz|Dire que tu l’écouteras
@@ -3684,7 +3680,7 @@ Akcje|Actions
 Komentarz na żywo|Commentaire en direct
 Wybierz akcję do przećwiczenia|Choisir une action à travailler
 Wybierz akcję|Choisir une action
-Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.|Le nouveau match commencera par la situation choisie. Chaque appui tire au sort un autre placement des joueurs.
+Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.|Le nouveau match commencera par la situation choisie. À chaque appui, les joueurs sont placés autrement.
 Sam na sam|Face-à-face
 Przed polem karnym|Devant la surface
 Przechwyt|Interception
@@ -3817,11 +3813,11 @@ Słupek!|Le poteau !
 Za lekko, bramkarz łapie piłkę.|Trop mou, le gardien s’en saisit.
 Nasz zespół, seria|Notre équipe, tir
 Rywale, seria|Adversaires, tir
-Ty trafiasz!|Tu marques !
-Ty nie trafiasz.|Tu rates.
+Trafiasz!|Tu marques !
+Nie trafiasz.|Tu rates.
 Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Rien n’est fait après 90 minutes. On joue la prolongation !
 Koniec dogrywki. O wszystkim zdecydują rzuty karne!|Fin de la prolongation. Tout va se jouer aux tirs au but !
-Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|À toi. Tu t’avances vers le point de penalty…
+Teraz ty. Podchodzisz do piłki na jedenastym metrze…|À toi. Tu t’avances vers le point de penalty…
 Koniec meczu po rzutach karnych|Match terminé après les tirs au but
 Koniec meczu po dogrywce|Match terminé après prolongation
 Karne|TAB
@@ -3960,8 +3956,8 @@ Filtr klasyfikacji|Filtre du classement
 Fryzura|Coiffure
 Porównanie karier|Carrières comparées
 Obecna|En cours
-osłabnie po najbliższym meczu|en baisse après le prochain match
-osłabnie za|en baisse dans
+w dół po najbliższym meczu|en baisse après le prochain match
+w dół za|en baisse dans
 Trener osobisty ostrzega|Ton coach personnel prévient
 Tylko ręcznie|Manuel seulement
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Choisis la qualité que le joueur travaillera seul quand tu rateras une séance.
@@ -4231,8 +4227,8 @@ Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i t
 Zaproś go na trening|L’inviter à l’entraînement
 Obejrzyj z nim mecz rezerw|Voir un match de la réserve avec lui
 Załatw mu krzesełko z tabliczką|Lui trouver un siège à son nom
-Pole po ziemniakach|Un champ de patates
-Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|La pelouse est un vrai champ de patates. Le club collecte de l’argent pour la refaire.
+Kartoflisko|Un champ de patates
+Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.|La pelouse est un vrai champ de patates. Le club collecte de l’argent pour la refaire.
 Dołóż się do zbiórki|Participer à la collecte
 Zorganizuj mecz pokazowy|Organiser un match de gala
 Zgłoś się do grabienia|Venir ratisser
@@ -4493,7 +4489,7 @@ Połącz ich w jednej rozmowie|Les réunir sur un seul appel
 Po godzinie wymieniają się przepisami|Une heure après, ils s’échangent des recettes
 Obie strony odkładają słuchawkę|Les deux camps raccrochent
 Koktajl na wszystko|Le shake miracle
-W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Un colis d’une marque inconnue contient une préparation pour shake „pour tout”. Il manque la moitié de la composition sur l’étiquette.
+W paczce od nieznanej firmy jest koktajl w proszku „na wszystko”. Na etykiecie brakuje połowy składu.|Un colis d’une marque inconnue contient un shake en poudre „bon pour tout”. Il manque la moitié de la composition sur l’étiquette.
 Zanieś go lekarzowi klubu|L’apporter au médecin du club
 Koktajl był dawno po terminie|Le shake était périmé depuis longtemps
 Wyrzuć go do kosza|Le jeter à la poubelle
@@ -4565,7 +4561,7 @@ Poczekaj na niego w tunelu|L’attendre dans le tunnel
 Kończy się na wymianie spojrzeń|Ça se termine par un échange de regards
 Kamera w tunelu działała. Mecz zawieszenia|La caméra du tunnel tournait. Un match de suspension
 Prezent od sędziego|Un cadeau de l’arbitre
-Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Le penalty que tu as marqué était un cadeau de l’arbitre. Tu le sais, et tout le stade aussi.
+Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Le penalty que tu as marqué était un cadeau de l’arbitre. Tu le sais, et tout le stade aussi.
 Przeproś bramkarza rywali|T’excuser auprès du gardien adverse
 Ciesz się z wyniku|Savourer le résultat
 Koło, którego nie było|Le pneu qui n’a jamais crevé
@@ -4653,7 +4649,7 @@ Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za mies
 Skup się na piłce|Te concentrer sur le ballon
 Wylicz je w wywiadzie|En faire la liste en interview
 Przywitaj go po imieniu|Le saluer par son prénom
-Sędzia pamięta twój najlepszy gol|L’arbitre se souvient de ton plus beau but
+Sędzia pamięta twojego najlepszego gola|L’arbitre se souvient de ton plus beau but
 Sędzia ma inne imię|L’arbitre a un autre prénom
 Kasy zamknięte|Guichets fermés
 Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Tous les billets sont vendus, vous jouez à guichets fermés. Dans cette ville, personne ne se souvient de la dernière fois.
@@ -4662,7 +4658,7 @@ Wpuść dzieciaki spod płotu na swój koszt|Payer l’entrée aux gamins derri�
 Słychać każde słowo|On entend chaque mot
 Kara dla klubu: następny mecz bez publiczności. Będzie słychać każde słowo trenera.|Sanction pour le club : prochain match à huis clos. On entendra chaque mot du coach.
 Zbierzcie nagrania dopingu|Rassembler des enregistrements de chants
-Ustalcie hasła na cichym stadionie|Fixer des mots-clés dans le stade vide
+Ustalcie hasła na cichym stadionie|Convenir de codes dans le stade vide
 Nie ma cienia|Pas d’ombre
 Trzydzieści pięć stopni w cieniu, a na boisku nie ma cienia.|Trente-cinq degrés à l’ombre, et pas d’ombre sur le terrain.
 Zacznij następny mecz spokojnie|Commencer le prochain match en douceur
@@ -4806,7 +4802,7 @@ Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz 
 Zostań na sto strzałów|Rester faire cent tirs
 Wyrzuć ten mecz z głowy|Te sortir ce match de la tête
 Zapytaj go, co widział|Lui demander ce qu’il a vu
-Getry szczęścia|Chaussettes fétiches
+Szczęśliwe getry|Chaussettes fétiches
 Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.|Tu marques match après match. L’intendant refuse de laver tes chaussettes.
 Graj w nich dalej|Continuer à les porter
 Wypierz je sam|Les laver toi-même
@@ -4831,7 +4827,7 @@ Zalicz asystę|Faire une passe D
 Wygrajcie|Gagner
 Zagraj na ocenę co najmniej|Avoir une note d’au moins
 Zalicz trzy celne podania|Réussir trois passes
-Wygraj dwa pojedynki lub odbiory|Gagner deux duels ou tacles
+Zalicz dwa odbiory lub wygrane pojedynki|Gagner deux duels ou tacles
 następny mecz|prochain match
 W następnym meczu|Au prochain match
 w następnym meczu|au prochain match
@@ -4895,8 +4891,7 @@ Hat-trick w jednej połowie|Triplé en une mi-temps
 Asysty z rzutów rożnych|Passes décisives sur corner
 Asysty z rzutów wolnych|Passes décisives sur coup franc
 Asysty po dośrodkowaniu|Passes décisives sur centre
-Podania od 25 metrów|Passes d’au moins 25 mètres
-Podania otwierające strzał|Passes qui amènent un tir
+Podania na min. 25 metrów|Passes d’au moins 25 mètres
 Celne dośrodkowania|Centres réussis
 Celne podania w meczu|Passes réussies en un match
 Udane dryblingi|Dribbles réussis
@@ -4906,13 +4901,12 @@ Wolne w światło bramki|Coups francs cadrés
 Karne bez pudła z rzędu|Penalties réussis d’affilée
 Wygrane pięcioma golami|Victoires par cinq buts d’écart
 Wygrane finały|Finales gagnées
-Pasek|Barre
-Wszystkie paski stylu|Toutes les barres de style
+Wszystkie style gry|Toutes les jauges de style
 Style osobowości w grze|Styles de personnalité en match
 Zawodnik meczu w jednym sezonie|Homme du match sur une saison
 Zawodnik meczu z rzędu|Homme du match d’affilée
-Sezony ze średnią|Saisons avec moyenne de
-Sezon bez oceny poniżej|Saison sans note sous
+Sezony ze średnią|Saisons avec une moyenne de
+Sezon bez oceny poniżej|Saison sans note inférieure à
 Wolny, karny i główka w jednym sezonie|Coup franc, penalty et tête la même saison
 Król strzelców i asystent w jednym sezonie|Meilleur buteur et meilleur passeur la même saison
 Tytuły mistrza z rzędu|Titres de champion d’affilée
@@ -4926,34 +4920,34 @@ Sezony z rzędu w jednym klubie|Saisons d’affilée dans un seul club
 Znów w pierwszym klubie|Retour au premier club
 Z najniższej ligi na szczyt z jednym klubem|De la plus basse division au sommet avec un seul club
 Opaska w różnych klubach|Brassard dans des clubs différents
-Kochany przez trybuny w różnych klubach|Chouchou des tribunes dans des clubs différents
+Ulubieniec trybun w różnych klubach|Chouchou des tribunes dans des clubs différents
 Sezony z zaufaniem trenera od|Saisons avec une confiance du coach d’au moins
 Kraje, w których grasz w lidze|Pays où tu as joué en championnat
 Szczeble ligowe z występem|Divisions où tu as joué
 Sezony z golem|Saisons avec un but
 Mistrzostwo po trzydziestym piątym roku życia|Champion après trente-cinq ans
 Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|La dixième étoile avant vingt-trois ans
-Pensja większa od pierwszej (razy)|Salaire par rapport au premier (fois)
+Pensja wyższa od pierwszej (razy)|Multiplication du premier salaire (fois)
 Stan konta w zł|Solde du compte en zł
 Wartość rynkowa w zł|Valeur marchande en zł
 Pierwszy mecz w kadrze z golem|Buteur pour ta première sélection
 Kadra przed dwudziestym rokiem życia|International avant vingt ans
 Hat-trick w kadrze|Triplé en sélection
 Gole na mistrzostwach świata|Buts au Mondial
-Linie butów|Gammes de crampons
+Różne modele butów|Gammes de crampons
 Zużyte pary butów|Paires de crampons usées
 Jakość butów|Qualité des crampons
 Eksperci w sztabie|Experts dans le staff
 Wizyty u fryzjera i tatuażysty|Visites chez le coiffeur et le tatoueur
-Cały styl życia|Tout le style de vie
+Cały styl życia|Style de vie au complet
 Przeżyte wydarzenia|Événements vécus
 Różne wydarzenia|Événements différents
 Działy wydarzeń|Types d’événements
 Obietnice spełnione na boisku|Promesses tenues sur le terrain
-Udane ryzyko|Risques payants
+Udane ryzyko|Risques qui ont payé
 Odrzucone pokusy|Tentations refusées
 Zgłoszona próba ustawienia meczu|Tentative de match truqué signalée
-Przyznanie się przed sędzią|Faute avouée devant l’arbitre
+Przyznanie się po niesłusznym golu|Faute avouée devant l’arbitre
 Mural z twoją twarzą|Une fresque à ton visage
 Własna biografia|Ta propre biographie
 Ukończone kariery|Carrières terminées
@@ -4964,9 +4958,9 @@ Sezony tylko w podstawowych butach|Saisons avec les seuls crampons de base
 Hat-trick w debiucie|Triplé pour tes débuts
 Trzy razy w słupek lub poprzeczkę w jednym meczu|Trois poteaux ou barres en un match
 Od słupka do siatki|Poteau rentrant
-Pięćdziesiąt razy w obramowanie|Cinquante fois les montants
+Pięćdziesiąt razy w słupek lub poprzeczkę|Cinquante tirs sur les montants
 Dwa gole z wolnych w jednym meczu|Deux coups francs marqués en un match
-Gol przy trzech golach straty i bez porażki|But à trois buts de retard, et pas de défaite
+Gol przy trzech golach straty i mecz bez porażki|But à trois buts de retard, et pas de défaite
 Finał wygrany po karnych|Finale gagnée aux tirs au but
 Finał wygrany w podstawowych butach|Finale gagnée en crampons de base
 Najlepszy w finale na ostatnich nogach|Meilleur de la finale sur les rotules
@@ -4989,8 +4983,8 @@ Klub szuka ci wypożyczenia albo nowej drużyny|Le club te cherche un prêt ou u
 Wchodzisz w trakcie meczu|Tu entres en cours de match
 „W sobotę zaczniesz na ławce. Jest wygodna, więc się nie przyzwyczajaj.”|„Samedi, tu commences sur le banc. Il est confortable, alors ne t’y habitue pas.”
 „Dziś zaczyna ktoś inny. Patrz uważnie, bo wejdziesz w najgorszym momencie. Dla nich.”|„Aujourd’hui, c’est un autre qui débute. Regarde bien, tu entreras au pire moment. Pour eux.”
-„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”|„Je te retire de la liste. Le banc aussi est une place dans l’équipe, il faut juste s’en lever.”
-„Zostajesz. Zacznij od ławki, a potem mnie do niej zniechęć.”|„Tu restes. Commence sur le banc, puis dégoûte-moi de t’y laisser.”
+„Zdejmuję cię z listy. Ławka to też miejsce w drużynie, tylko trzeba z niej wstać.”|„Je te retire de la liste. Le banc, c’est aussi une place dans l’équipe, il faut juste s’en lever.”
+„Zostajesz. Zacznij od ławki, a potem mnie do niej zniechęć.”|„Tu restes. Commence sur le banc, puis ôte-moi l’envie de t’y laisser.”
 Grasz od początku, ale zapas zaufania jest mały|Tu débutes, mais la marge de confiance est mince
 „Grasz dalej, tylko mam w zeszycie drugie nazwisko. Na razie ołówkiem.”|„Tu joues toujours, mais j’ai un deuxième nom dans mon carnet. Au crayon, pour l’instant.”
 „Jeszcze jeden taki miesiąc i usiądziemy razem na ławce. Ja tam pracuję.”|„Encore un mois comme ça et on s’assiéra ensemble sur le banc. Moi, j’y travaille.”
@@ -4998,13 +4992,13 @@ Grasz od początku, ale zapas zaufania jest mały|Tu débutes, mais la marge de 
 „Masz miejsce. Teraz spraw, żebym nie musiał o nim myśleć.”|„La place est à toi. Maintenant, fais en sorte que je n’aie plus à y penser.”
 Pewne miejsce|Place assurée
 Jeden słabszy mecz niczego nie zmienia|Un match moins bon ne change rien
-„Spokojnie, grasz. O rzutach wolnych znowu decyduje trening, nie sympatia.”|„Tranquille, tu joues. Pour les coups francs, c’est de nouveau l’entraînement qui décide, pas l’affection.”
+„Spokojnie, grasz. O rzutach wolnych znowu decyduje trening, nie sympatia.”|„Tranquille, tu joues. Pour les coups francs, c’est de nouveau l’entraînement qui décide, pas les sentiments.”
 „Nadal na ciebie liczę. Po prostu przestałem o tym mówić na głos.”|„Je compte toujours sur toi. J’ai juste arrêté de le dire à voix haute.”
 „Twoje nazwisko wpisuję jako drugie. Pierwszy zawsze jest bramkarz.”|„Ton nom, je l’écris en deuxième. Le premier, c’est toujours le gardien.”
-„Skład układam od ciebie. Nie mów reszcie, bo też chcą być pierwsi.”|„Je bâtis l’équipe à partir de toi. Ne le dis pas aux autres, eux aussi veulent être les premiers.”
+„Skład układam od ciebie. Nie mów reszcie, bo też chcą być pierwsi.”|„Quand je fais ma compo, je commence par toi. Ne le dis pas aux autres, eux aussi veulent être les premiers.”
 Zawodnik trenera|Homme de confiance
 Próg rzutów wolnych i karnych niższy o 10 pkt|Seuil des coups francs et penalties abaissé de 10 pts
-„Przy wolnych już nie pytam, kto strzela. Pytam tylko, w który róg.”|„Sur coup franc, je ne demande plus qui tire. Je demande seulement quel côté.”
+„Przy wolnych już nie pytam, kto strzela. Pytam tylko, w który róg.”|„Sur coup franc, je ne demande plus qui tire. Je demande seulement de quel côté.”
 „Prezes chciał wiedzieć, kogo nigdy bym nie sprzedał. Odpowiedź zajęła mi sekundę.”|„Le président voulait savoir qui je ne vendrais jamais. Il m’a fallu une seconde pour répondre.”
 Trener liczy podania i udaje, że nie jest pod wrażeniem|Le coach compte les passes et fait semblant de ne pas être impressionné
 Kto się pomyli, ten zbiera piłki po treningu|Celui qui se rate ramasse les ballons après l’entraînement
@@ -5079,7 +5073,7 @@ Dawna szkoła zaprasza na spotkanie. Dyrektor prosi, żeby nie przychodzić w ko
 Odwiedź szkołę|Visiter l’école
 Klub kręci film świąteczny. Śnieg jest sztuczny, ale płaszcz ma być prawdziwy.|Le club tourne un film de Noël. La neige est fausse, mais le manteau doit être vrai.
 Zagraj w filmie|Jouer dans le film
-Kapitan prosi o zastępstwo na kolacji z władzami miasta. Przemówienie ma być krótkie.|Le capitaine te demande de le remplacer au dîner avec la mairie. Le discours doit être court.
+Kapitan prosi o zastępstwo na kolacji z władzami miasta. Przemówienie ma być krótkie.|Le capitaine te demande de le remplacer au dîner avec les élus de la ville. Le discours doit être court.
 Załóż garnitur i idź|Mettre le costume et y aller
 Bal charytatywny szuka prowadzącego. Strój wieczorowy, dowcipy własne.|Un bal de charité cherche un animateur. Tenue de soirée, blagues à fournir.
 Poprowadź bal|Animer le bal
@@ -5098,7 +5092,7 @@ z 3 akcji w meczu. Zgranie i ostatnie wyniki zmieniają celność partnerów o|d
 Dokładają|Ajoutent
 Po urazie wracasz z morale wyższym o 4 dodatkowe punkty|Après une blessure, tu reviens avec 4 points de moral en plus
 Związek wisi na włosku. Znajdź dla niej czas|Votre couple ne tient qu’à un fil. Trouve du temps pour elle
-Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem|Dès 70 pts, aide à revenir de blessure, sous 30 pts, la rupture menace
+Od 70 pkt pomaga wrócić po urazie, poniżej 30 pkt grozi rozstaniem|Dès 70 pts, elle aide à revenir de blessure ; sous 30 pts, la rupture menace
 Poniżej 33 pkt marka zrywa umowę|Sous 33 pts, la marque rompt le contrat
 Im wyżej, tym większa wypłata sponsora po meczu|Plus c’est haut, plus le sponsor paie après un match
 Dyspozycja|État de forme
@@ -5106,7 +5100,7 @@ Zaczniesz mecz ze zmęczeniem|Tu commences le match avec une fatigue de
 Biegasz wolniej o|Ta vitesse baisse de
 Celność zagrań|Précision du jeu
 Najbliższy mecz|Prochain match
-Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|Voilà combien d’actions tu y auras. L’équipe, l’OVR et l’engagement décident
+Tyle masz w nim akcji. Decydują drużyna, OVR i zaangażowanie|C’est ton nombre d’actions. Il dépend de l’équipe, de l’OVR et de l’engagement
 Biegasz do|Tu cours jusqu’à
 m/s. Pomaga w dryblingu i dobiegu|m/s. Aide à dribbler et à arriver premier sur le ballon
 Najmocniejszy strzał i podanie to|Ta frappe et ta passe les plus fortes atteignent
@@ -5212,7 +5206,7 @@ Gol sezonu|But de la saison
 Nagroda kibiców|Prix des supporters
 Odkrycie sezonu|Révélation de la saison
 Powrót roku|Retour de l’année
-Nagroda społeczna|Prix solidaire
+Nagroda za pomoc innym|Prix solidaire
 Nagroda fair play|Prix du fair-play
 Jedenastka świata|Onze mondial
 Puchar jest wasz|La coupe est à vous
@@ -5303,13 +5297,13 @@ Wybite daleko od bramki!|Dégagé loin du but !
 Rywal zabiera ci piłkę pod bramką|L’adversaire te chipe le ballon devant le but
 Strata pod własną bramką|Ballon perdu devant notre but
 Rywal dochodzi do strzału|L’adversaire parvient à frapper
-Główka obronna · wybij z lewej|Tête défensive · dégage, ça vient de gauche
-Główka obronna · wybij z prawej|Tête défensive · dégage, ça vient de droite
-Główka obronna|Tête défensive
-wybij z lewej|dégage, ça vient de gauche
-wybij z prawej|dégage, ça vient de droite
-Główka obronna · wybij|Tête défensive · dégage
-wybij|dégage
+Wybij głową · wrzutka z lewej|Tête défensive · dégage, ça vient de gauche
+Wybij głową · wrzutka z prawej|Tête défensive · dégage, ça vient de droite
+Wybij głową|Tête défensive
+wrzutka z lewej|dégage, ça vient de gauche
+wrzutka z prawej|dégage, ça vient de droite
+Wybij głową · wrzutka|Tête défensive · dégage
+wrzutka|dégage
 Wybij głową daleko od bramki albo do partnera|Dégage de la tête loin du but ou vers un partenaire
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Centre adverse venu de la gauche. Tu sautes dans ta propre surface !
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Centre adverse venu de la droite. Tu sautes dans ta propre surface !
@@ -5318,7 +5312,7 @@ Wyskakujesz we własnym polu karnym!|Tu sautes dans ta propre surface !
 Wybij piłkę|Dégage le ballon
 Wybij piłkę daleko albo zagraj do partnera|Dégage loin ou trouve un partenaire
 Piłka spada pod twoje nogi we własnym polu karnym, a rywale już dobiegają!|Le ballon te tombe dans les pieds dans ta propre surface, et les adversaires arrivent !
-Zablokuj strzał|Contre le tir
+Zablokuj strzał|Bloque le tir
 Przesuń palcem w stronę, w którą leci strzał|Glisse le doigt du côté où part la frappe
 Rywal składa się do strzału z|Un adversaire arme sa frappe à
 metrów. Jesteś ostatni przed bramkarzem!|mètres. Tu es le dernier défenseur devant le gardien !
@@ -5331,7 +5325,7 @@ Piłka przechodzi pod rękami!|Le ballon lui passe sous les mains !
 Przechwyt! Zagraj pierwsze podanie|Interception ! Joue la première passe
 Rzucasz się pod strzał i blokujesz piłkę ciałem!|Tu te jettes devant la frappe et tu contres le ballon !
 Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.|Contré ! Le ballon rebondit sur toi et le danger s’éloigne.
-Wygrywasz powietrze i zgrywasz piłkę do partnera.|Tu gagnes ton duel aérien et tu remises pour un partenaire.
+Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.|Tu gagnes ton duel aérien et tu remises pour un partenaire.
 Czysta główka prosto do kolegi. Wychodzimy z opresji.|Tête propre, droit sur un partenaire. On se donne de l’air.
 Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Sous pression, tu trouves un partenaire. On ressort proprement.
 Żadnej paniki. Celne podanie spod własnej bramki.|Pas de panique. Passe réussie devant notre but.
@@ -5361,10 +5355,10 @@ Ukrywa strzał do końca|Masque sa frappe jusqu’au bout
 Strzela bez przyjęcia|Frappe sans contrôle
 Szuka miejsca do strzału|Cherche l’espace pour frapper
 Długo składa się do strzału|Met du temps à armer sa frappe
-Akcje w obronie|Actions défensives
-Co najmniej 2 udane akcje w obronie|Au moins 2 actions défensives réussies
+Interwencje w obronie|Actions défensives
+Co najmniej 2 udane interwencje w obronie|Au moins 2 actions défensives réussies
 Strzał!|Frappe !
-Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Tu commences le match en pleine forme. La fatigue se sent sous 60%
+Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Tu commences le match en pleine forme. La fatigue se ressent sous 60%
 pkt, technika i podania|pts, technique et passes
 Liczy się pięć ostatnich ocen|Les cinq dernières notes comptent
 z 10 pkt. W ważnej chwili strzałka mniej drży|sur 10 pts. Dans les grands moments, la flèche tremble moins
@@ -5376,7 +5370,7 @@ opanowanie +6, jedna umiejętność nie osłabnie|sang-froid +6, une qualité ne
 energii po trzech meczach, uraz krótszy o tydzień|d’énergie après trois matchs, blessure plus courte d’une semaine
 przed każdym meczem|avant chaque match
 Sponsor napojów daje ci 20% zniżki.|Ton sponsor de boissons te fait 20% de remise.
-Zgrzewka izotoników|Pack isotonique
+Zgrzewka izotoników|Pack de boissons iso
 Pięć sztuk w cenie czterech|Cinq pour le prix de quatre
 Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins.
 Marka obrażona|Marque vexée
@@ -5409,13 +5403,13 @@ Mocny argument|Argument fort
 Dobry argument|Bon argument
 Słaby argument|Argument faible
 Poza kadrą|Hors du groupe
-Mecz oglądasz z trybun, a klub szuka ci nowej drużyny|Tu vois le match des tribunes, et le club te cherche une nouvelle équipe
+Mecz oglądasz z trybun, a klub szuka ci nowej drużyny|Tu suis le match depuis les tribunes, et le club te cherche une nouvelle équipe
 „Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej na treningu.”|„On te cherche un club où tu joueras. Tu peux encore me faire changer d’avis. De préférence à l’entraînement.”
 Rotacja|Rotation
 Raz grasz od początku, raz wchodzisz z ławki|Un coup titulaire, un coup sur le banc
 „Od teraz gracie na zmianę. Rotacja brzmi lepiej niż ławka, prawda?”|„À partir de maintenant, vous jouez à tour de rôle. Rotation, ça sonne mieux que banc, non ?”
 „Mam w zeszycie drugie nazwisko. Na razie ołówkiem, obok twojego.”|„J’ai un deuxième nom dans mon carnet. Au crayon, pour l’instant, juste à côté du tien.”
-„Czasem zaczniesz od początku. Przychodź w obu butach.”|„De temps en temps, tu débuteras. Viens avec tes deux chaussures.”
+„Czasem zaczniesz od początku. Przychodź w obu butach.”|„De temps en temps, tu débuteras. Garde tes crampons aux pieds.”
 „Wchodzisz do rotacji. Wywalcz sobie więcej niż co drugi mecz.”|„Tu entres dans la rotation. Va chercher mieux qu’un match sur deux.”
 Grasz od początku|Tu es titulaire
 Jedna akcja więcej, a próg rzutów wolnych niższy o 10 pkt|Une action de plus, et le seuil des coups francs baisse de 10 pts
@@ -5438,18 +5432,18 @@ Trudny warunek|Condition difficile
 Każdego argumentu użyjesz tylko raz.|Chaque argument ne sert qu’une fois.
 Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Choisis un changement, puis un argument. Un argument fort augmente tes chances, mais le club peut aussi refuser ou proposer un compromis. S’il perd patience, les négociations échouent sans avenant et coûtent 10 pts de confiance du coach.
 Telefon milczy|Silence radio
-Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|Le club ne prolonge pas ton contrat et personne d’autre n’a fait d’offre. Tu peux raccrocher les crampons la tête haute.
-W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Dans ce mercato, personne ne s’est renseigné sur toi. Tu restes au club. Un bon automne peut changer ça.
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.|Le club ne prolonge pas ton contrat et personne d’autre n’a fait d’offre. Tu peux raccrocher les crampons la tête haute.
+W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Lors de ce mercato, personne ne s’est renseigné sur toi. Tu restes au club. Un bon automne peut changer ça.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|Le club te remercie pour ces années et ne prolonge pas ton contrat. Choisis un nouveau club.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Le capitaine touche pour chaque match 10% de salaire en plus, au moins 100 zł. En visant, il peut déplacer un partenaire de 6 mètres au maximum.
 Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.|Trois mauvais matchs de suite en sélection, et c’est une pause de huit matchs de club. À partir de 34 ans, le sélectionneur exige une moyenne de 7,2.
 Relacje w kadrze|Relations en sélection
 Drużyna narodowa|Équipe nationale
-Kibice kadry|Supporters nationaux
+Kibice kadry|Fans de la sélection
 Czemu osobno?|Pourquoi à part ?
 Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.|Un match en sélection ne change que ces trois relations. Au club, personne ne perd confiance en toi pour une mauvaise soirée avec l’équipe nationale.
 Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.|Tu commences avec 45 points de confiance sur 100. Ils montent après les bons matchs en sélection et baissent après les mauvais. Il faut remplir les deux conditions.
-Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.|Tu vois ce match des tribunes. L’entraînement et les rendez-vous avec le coach ramènent la confiance.
+Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.|Tu suis ce match depuis les tribunes. L’entraînement et les rendez-vous avec le coach ramènent la confiance.
 Rotacja zaczyna się od|La rotation commence à
 pkt, a pierwszy skład od|pts, et le onze de départ à
 pkt. Zaufanie idzie za średnią pięciu ostatnich ocen.|pts. La confiance suit la moyenne de tes cinq dernières notes.
@@ -5458,7 +5452,7 @@ Kup dwie rzeczy dla siebie, na przykład telefon i rower. Łatwiej kogoś pozna�
 Mecz z trybun|Match en tribune
 Decyzja trenera|Décision du coach
 decyzja trenera|décision du coach
-U siebie zmieniają frekwencję o|À domicile, ils changent l’affluence de
+U siebie zmieniają frekwencję o|À domicile, ils font varier l’affluence de
 jednorazowo|une seule fois
 Parada!|Arrêt !
 Na róg nad poprzeczką!|Claquette, corner !
@@ -5596,7 +5590,7 @@ Zawodnik miesiąca w lidze|Joueur du mois du championnat
 Zawodnik miesiąca|Joueur du mois
 Jedenastka kolejki|Onze de la journée
 Pierwszy cały mecz|Premier match en entier
-Pierwsze podanie od 25 metrów|Première passe d’au moins 25 mètres
+Pierwsze podanie na min. 25 metrów|Première passe d’au moins 25 mètres
 Pierwszy odbiór|Premier tacle
 Pierwszy udany drybling|Premier dribble réussi
 Pierwsza celna główka|Première tête cadrée
@@ -5618,13 +5612,13 @@ Miesiąc z golem w każdym meczu ligi|Un mois avec un but à chaque match de cha
 Pierwsza dziesiątka strzelców|Top dix des buteurs
 Pierwsza trójka strzelców|Top trois des buteurs
 Najlepszy strzelec jesieni|Meilleur buteur de l’automne
-Korona strzelców w ostatniej kolejce|Meilleur buteur à la dernière journée
-Korona strzelców z przewagą dziesięciu goli|Meilleur buteur avec dix buts d’avance
-Korony strzelców w różnych rozgrywkach|Meilleur buteur de différentes compétitions
+Korona króla strzelców w ostatniej kolejce|Meilleur buteur à la dernière journée
+Korona króla strzelców z przewagą dziesięciu goli|Meilleur buteur avec dix buts d’avance
+Korony króla strzelców w różnych rozgrywkach|Meilleur buteur de différentes compétitions
 Król strzelców przed dwudziestymi urodzinami|Meilleur buteur avant vingt ans
 Król strzelców po trzydziestym trzecim roku życia|Meilleur buteur après trente-trois ans
 Sezony ze średnią 9,0|Saisons à 9,0 de moyenne
-Dziesiątki z rzędu|Notes de dix d’affilée
+Perfekcyjne występy z rzędu|Dix sur dix d’affilée
 Mistrzostwo zapewnione z twoim golem|Titre assuré sur un but de toi
 Utrzymanie w ostatniej kolejce|Maintien à la dernière journée
 Komplet zwycięstw u siebie|Que des victoires à domicile
@@ -5729,7 +5723,7 @@ Gol lub asysta|But ou passe D
 Wygrany mecz|Un match gagné
 Zadania w tym tygodniu|Défis cette semaine
 z 3|sur 3
-izotonik do torby|boisson dans le sac
+izotonik do torby|boisson iso dans le sac
 Trzy zadania dnia w tygodniu|Trois défis du jour en une semaine
 Zadanie dnia zrobione|Défi du jour réussi
 Witaj z powrotem|Content de te revoir
@@ -5738,7 +5732,7 @@ Wracam do szatni|Retour au vestiaire
 Menu gry|Menu du jeu
 Komentarz|Commentaire
 Trenerka osobista|Coach personnelle
-Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o|Ils attirent les clubs et de meilleurs sponsors. À domicile, ils changent l’affluence de
+Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o|Ils attirent les clubs et de meilleurs sponsors. À domicile, ils font varier l’affluence de
 Kadrę otwiera OVR|Sélection dès un OVR de
 Podnosi pensję i przyciąga kluby. Od ★ 8 rywale pilnują cię mocniej|Augmente le salaire et attire les clubs. Dès ★ 8, les adversaires te serrent de plus près
 Leczenie|Soins
@@ -5748,15 +5742,15 @@ Zdjęcia|Photos
 Zużyte|Usées
 Rachunek|Facture
 Sprzęt|Matériel
-Możesz to zrobić w jednym meczu, w dwóch też się liczy.|Tu peux le faire en un match, en deux ça compte aussi.
+Możesz to zrobić w jednym meczu, w dwóch też się liczy.|Tu peux le faire en un seul match, mais en deux, ça compte aussi.
 Liczy się każdy twój dzisiejszy mecz.|Chacun de tes matchs d’aujourd’hui compte.
 Podaj celnie 3 razy|Réussir 3 passes
 Strzel gola lub asystuj|Marquer ou faire marquer
 Zaplanuj wolny wieczór|Prévoir une soirée libre
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Dans la partie Vie, plus bas : avec tes proches, avec un coéquipier ou pour étudier.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Dans la partie Privé, plus bas : avec tes proches, avec un coéquipier ou pour étudier.
 Oddaj 2 celne strzały|Cadrer 2 tirs
 Trenuj na 3 gwiazdki|T’entraîner à 3 étoiles
-Zrób to w zakładce Trening: trzy udane próby z trzech.|À faire dans l’onglet Training : trois essais réussis sur trois.
+Zrób to w zakładce Trening: trzy udane próby z trzech.|À faire dans l’onglet Séance : trois essais réussis sur trois.
 Rozegraj 2 mecze|Jouer 2 matchs
 Wynik nie ma znaczenia.|Le résultat n’a pas d’importance.
 Wygraj pojedynek|Gagner un duel
@@ -5766,8 +5760,8 @@ Nowe zadanie czeka jutro.|Un nouveau défi t’attend demain.
 Nagroda|Récompense
 nagroda|récompense
 Trzecie daje dodatkowo|Le troisième donne en plus
-i izotonik do torby|et une boisson dans le sac
-i izotonik|et une boisson
+i izotonik do torby|et une boisson iso dans le sac
+i izotonik|et une boisson iso
 premia tygodnia|prime de la semaine
 Premia za trzy zadania w tym tygodniu jest już u ciebie.|Tu as déjà touché la prime pour les trois défis de la semaine.
 Trzecie zadanie w tym tygodniu|Troisième défi de la semaine
@@ -5775,7 +5769,7 @@ Twój OVR|Ton OVR
 Druga sesja czeka.|Deuxième séance prête.
 Wybierz ćwiczenie. Koszt pobieramy na starcie.|Choisis un exercice. Le coût est prélevé au départ.
 Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś|Il faut jouer en première ou en deuxième division. À la place de l’OVR, une moyenne de 8,0 sur tes cinq derniers matchs de championnat suffit, aujourd’hui
-Podwój za reklamę|Doubler contre une pub
+Podwój za reklamę|Doubler avec une pub
 Twoja wypłata za mecz|Ta paie pour le match
 Reklama jest teraz niedostępna.|Pas de pub disponible pour le moment.
 Reklama podwaja całą kwotę: pensję, premie, sponsorów i nagrody.|La pub double toute la somme : salaire, primes, sponsors et récompenses.
@@ -5790,7 +5784,7 @@ OVR drużyny|OVR de l’équipe
 Średnia ligi|Moy. du championnat
 Ochraniacze|Protège-tibias
 Ryzyko kontuzji −20% przez 40 meczów|Risque de blessure −20% pendant 40 matchs
-Opaski na nadgarstki|Bandeaux de poignet
+Opaski na nadgarstki|Poignets éponge
 Widać je na boisku|Visibles sur le terrain
 na rękach|aux poignets
 Tylko dla wyglądu, widać je na boisku|Juste pour le look, visibles sur le terrain
@@ -5838,17 +5832,17 @@ Rywal po losowaniu|Adversaire après le tirage
 Twój terminarz|Ton calendrier
 Pozostałe wyróżnienia|Autres distinctions
 Wpływy, wydatki i twój pierwszy klub|Revenus, dépenses et ton premier club
-Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Chaque niveau donne pour toujours +1 pt de qualité dans ce type d’action, sur une échelle de 100. La barre monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
+Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Chaque niveau ajoute définitivement +1 pt de qualité dans ce type d’action, sur une échelle de 100. La jauge monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
 Najwyższy poziom|Niveau maximum
 Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Avant chaque match, tu as deux occasions. Tu peux utiliser les deux, une seule ou aucune.
 Bez gry, od razu|Sans jeu, tout de suite
 Minigra, pół minuty|Mini-jeu, une demi-minute
 Minigra|Mini-jeu
-Jedno kliknięcie i nagroda jest twoja.|Une touche et la récompense est à toi.
-To spotkanie już za tobą.|Ce rendez-vous est déjà derrière toi.
-Zapamiętaj kolejność podań i powtórz ją. Sam wybierasz, z kim budujesz zaufanie.|Retiens l’ordre des passes et refais-le. Tu choisis avec qui tu bâtis la confiance.
+Jedno kliknięcie i nagroda jest twoja.|Un clic, et la récompense est à toi.
+To spotkanie już za tobą.|Ce rendez-vous a déjà eu lieu.
+Zapamiętaj kolejność podań i powtórz ją. Sam wybierasz, z kim budujesz zaufanie.|Retiens l’ordre des passes et reproduis-le. Tu choisis avec qui tu bâtis la confiance.
 Z kim budujesz zaufanie?|Avec qui bâtir la confiance ?
-Pięciu kolegów poda piłkę. Zapamiętaj kolejność i powtórz ją. Każda udana seria jest dłuższa i daje więcej.|Cinq coéquipiers font tourner le ballon. Retiens l’ordre et refais-le. Chaque série réussie est plus longue et rapporte plus.
+Pięciu kolegów poda piłkę. Zapamiętaj kolejność i powtórz ją. Każda udana seria jest dłuższa i daje więcej.|Cinq coéquipiers font tourner le ballon. Retiens l’ordre et reproduis-le. Chaque série réussie est plus longue et rapporte plus.
 okazje|occasions
 okazja|occasion
 Drugi raz|Deuxième fois
@@ -5880,8 +5874,8 @@ do gry głową|au jeu de tête
 do celności dośrodkowań|à la précision des centres
 do strzałów i wrzutek ze stojącej piłki|aux tirs et aux centres sur ballon arrêté
 do dryblingu|au dribble
-Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.|Plusieurs styles ont déjà au moins 70 pts. Choisis celui qui agit au prochain match.
-Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.|C’est le style avec le plus de points qui agit. Quand au moins deux ont 70 pts, c’est toi qui choisis.
+Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.|Plusieurs styles ont déjà au moins 70 pts. Choisis celui qui sera actif au prochain match.
+Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.|C’est le style avec le plus de points qui est actif. Quand au moins deux ont 70 pts, c’est toi qui choisis.
 Medale za osobowość|Médailles de personnalité
 Medal dostajesz za 1, 5 i 20 meczów z premią danego stylu.|Tu reçois une médaille pour 1, 5 et 20 matchs avec le bonus d’un style.
 Nowy poziom gwiazdy|Nouveau niveau de star
@@ -6149,7 +6143,7 @@ Piłki dla szkoły|Ballons pour l’école
 Album dla rodziców|Album pour les parents
 Obóz piłkarski Zuzy|Stage de foot de Zuza
 Konsola dla Igora|Console pour Igor
-Rocznica rodziców|Noces des parents
+Rocznica rodziców|Anniversaire de mariage
 Weekend we dwoje|Week-end à deux
 Ogród dla mamy|Jardin pour maman
 Warsztat dla taty|Atelier pour papa
@@ -6187,7 +6181,7 @@ Zestaw hantli|Jeu d’haltères
 Drabinka koordynacyjna|Échelle de rythme
 Rower stacjonarny|Vélo d’appartement
 Małe bramki|Mini-buts
-Buty uciskowe|Bottes de compression
+Buty kompresyjne|Bottes de compression
 Bieżnia|Tapis de course
 Ścianka do podań|Mur de passes
 Stacja koktajli|Bar à shakes
@@ -6202,7 +6196,7 @@ Komora tlenowa|Caisson à oxygène
 Wyrzutnia piłek|Lance-ballons
 Pokój ciszy|Salle de silence
 Basen z przeciwprądem|Bassin à contre-courant
-Lampy podczerwone|Lampes infrarouges
+Lampy na podczerwień|Lampes infrarouges
 Bieżnia wodna|Tapis aquatique
 Trening w goglach|Entraînement en VR
 Jacuzzi|Jacuzzi
@@ -6226,7 +6220,7 @@ Wynik pierwszego meczu|Score du match aller
 sponsorzy +4, cztery wypłaty z góry|sponsors +4, quatre versements d’avance
 MY|NOUS
 Siła +{#}, {}|Force +{1}, {2}
-Siła −{#}|Puissance −{1}
+Siła −{#}|Force −{1}
 Nierozstrzygnięte {}|Défi à égalité
 Do odznaki „{}” brakuje {#} medalu.|Encore {2} médaille pour le badge „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Encore {2} médailles pour le badge „{1}”.

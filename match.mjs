@@ -262,5 +262,5 @@ export function spot47(s,{lines,score},plan){
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
     feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
-      {minute:120,score:score.slice(),tone:'you',text:'Teraz Ty. Podchodzisz do piłki na jedenastym metrze…'})})
+      {minute:120,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
 }

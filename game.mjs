@@ -225,7 +225,7 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   if(kind==='pass')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
-  s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
+  s.quality=['Fatalne','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
   if(contact){
     s.events.at(-1).contact={...contact,power,angle,lift,spin}
@@ -636,7 +636,7 @@ function step(s,dt){
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
-  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
+  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie bramki!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(reached53(s))return
   if(s.cooldown<=0&&!s.claim53)anticipate(g,b,dt)
@@ -679,7 +679,7 @@ function step(s,dt){
     s.rebound=true
     s.cooldown=.63
     s.kind='rebound'
-    s.message=s.tipped?'Końce palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
+    s.message=s.tipped?'Koniuszkami palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
     s.saveType=type
     s.saveTime=s.time
     s.events.push({kind:'save',save:type})

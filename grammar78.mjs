@@ -34,7 +34,7 @@ export const grammar78={
   day:(d,m,y,full)=>full?d+' de '+m+(y?' de '+y:''):d+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinal','Quartas de final','Oitavas de final','16 avos de final','32 avos de final','Primeira fase'),
   table:{M:'J',Z:'V',R:'E',P:'D',CK:'JSG'}}),
- de:make({locale:'de-DE',million:'Mio.',quote:['„','“'],life:'Leben',nth:n=>n+'.',
+ de:make({locale:'de-DE',million:'Mio.',quote:['„','“'],life:'Lifestyle',nth:n=>n+'.',
   names:months('Januar Februar März April Mai Juni Juli August September Oktober November Dezember','Jan. Feb. März Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez.'),
   day:(d,m,y)=>d+'. '+m+(y?' '+y:''),
   rounds:rounds('Halbfinale','Viertelfinale','Achtelfinale','Sechzehntelfinale','2. Runde','1. Runde'),

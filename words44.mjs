@@ -4,7 +4,7 @@
 export const words44=`
 Uczeń|The protégé
 Młody z akademii|Academy youngster
-Na końcu treningu|At the end of training
+Pod koniec treningu|At the end of training
 próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|tries to curl the ball. After the sixth attempt he collects the cones. You have ten minutes left.
 Pokaż ustawienie stopy|Show him how to place his foot
 Zaproś na analizę wideo|Invite him to a video session
@@ -106,7 +106,7 @@ Odpowiedz z humorem|Reply with humour
 Zaproś go do rozmowy bez kamer|Invite him to talk without cameras
 Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|At the gala you both have the same table number. The host wants a quick accuracy duel.
 Zagrajcie dla szkółki|Play for the football school
-Stwórzcie wspólny duet|Team up as a duo
+Wystąpcie w duecie|Team up as a duo
 W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|People argue online about your numbers. Your rival asks you to end it together.
 Nagrajcie wspólny apel|Record a joint appeal
 Podkreśl wkład obu drużyn|Stress what both teams put in
@@ -132,7 +132,7 @@ Zaproponuj własny tytuł|Suggest your own headline
 Poproś drużynę o zdanie|Ask the team for an opinion
 W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Anonymous criticism appears in the article. The author offers you space for a reply.
 Pokaż pełne nagranie|Show the full recording
-Zapytaj o sprostowanie|Ask for a correction
+Poproś o sprostowanie|Ask for a correction
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|A decade has passed. On the table lie the first chapter of your biography and an old recorder.
 Przeznacz honorarium na juniorów|Give the fee to the juniors
 Przyjmij honorarium|Accept the fee
@@ -210,7 +210,7 @@ Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiąt
 Przygotuj rodzinny album|Make a family album
 Zróbcie wieczór wspomnień|Have an evening of memories
 Koperta|The envelope
-Oficer ds. uczciwości|Integrity officer
+Rzecznik etyki|Integrity officer
 Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Someone offers money for giving away a corner on purpose. A photo of the dressing room door is attached to the message.
 Zgłoś próbę od razu|Report the attempt at once
 Zabezpiecz wiadomość z kapitanem|Save the message together with the captain
@@ -224,7 +224,7 @@ Zaproś klubowego prawnika|Invite the club lawyer
 Złóż zeznania na miejscu|Give your statement on the spot
 Przełóż odprawę z trenerem|Move the briefing with the coach
 W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|A fake screenshot of the chat appears online. The club prepares a statement.
-Autoryzuj chronologię|Approve the timeline
+Potwierdź przebieg zdarzeń|Approve the timeline
 Poproś o ochronę świadków|Ask for protection of the witnesses
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|The case is closed. The federation invites you to help train the newcomers.
 Opowiedz o presji|Talk about the pressure
@@ -327,7 +327,7 @@ Uderzaj z daleka|Shoot from distance
 Celny strzał z 18 m lub dalej|A shot on target from 18 m or more
 Zatrudnij bramkarza|Keep the keeper busy
 Celne strzały|Shots on target
-Skończ akcję|Finish the move
+Wykończ akcję|Finish the move
 Twój gol|Your goal
 Zacznij od pierwszej minuty|Start from the first minute
 Twój gol do przerwy|Your goal before half-time
@@ -384,11 +384,11 @@ Nagrywam refren dla kibiców|I record the chorus for the fans
 Wolne są trzy szafki. Gdzie zostawiasz torbę?|Three lockers are free. Where do you leave your bag?
 Obok drugiego debiutanta|Next to the other debutant
 Przy tablicy taktycznej|By the tactics board
-Pod flagą fanów|Under the fans' flag
+Pod flagą kibiców|Under the fans' flag
 Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?|You have a quarter of an hour until your first training. How do you use it?
 Gram z chłopakami w dziadka|I play keep-ball with the lads
 Pytam o swoje zadania|I ask about my tasks
-Podpisuję koszulki pod płotem|I sign shirts at the fence
+Podpisuję koszulki przy ogrodzeniu|I sign shirts at the fence
 Klub szykuje film o twoim transferze. Co pokażesz?|The club is making a film about your transfer. What will you show?
 Pierwsze spotkanie z drużyną|The first meeting with the team
 Analizę taktyki ze sztabem|A tactical session with the staff
@@ -467,7 +467,7 @@ Szukasz swojego stylu|You are looking for your style
 Po twojej asyście łatwiej nam się zrozumieć.|After your assist it is easier for us to read each other.
 Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!|You saw my run before I started it. Great pass!
 Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|We keep the pace. I'll show for the ball earlier in the next move.
-Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.|You spread the ball well. Look for me between the lines.
+Dobrze rozdzielasz piłki. Szukaj mnie między liniami.|You spread the ball well. Look for me between the lines.
 Kilka podań nam uciekło. Spróbujmy krócej.|A few passes got away from us. Let's try shorter ones.
 Zacznijmy od prostych piłek po ziemi.|Let's start with simple balls along the ground.
 Twój odbiór dał nam chwilę oddechu.|Your tackle gave us room to breathe.
@@ -585,7 +585,7 @@ GOL! Partner dopada do odbitej piłki i trafia!|GOAL! Your teammate reaches the 
 GOL! Pewnie wykorzystany rzut karny.|GOAL! A confident penalty.
 GOL! Fantastyczny wolej!|GOAL! A fantastic volley!
 GOL!|GOAL!
-Piłka odbija się od obramowania i wpada!|The ball comes back off the woodwork and goes in!
+Piłka odbija się od obramowania bramki i wpada!|The ball comes back off the woodwork and goes in!
 Trafiasz do siatki!|You put it in the net!
 Bramkarz przenosi piłkę nad poprzeczką!|The keeper tips it over the bar!
 Bramkarz koniuszkami palców wybija piłkę za słupek!|The keeper gets his fingertips to it and turns it past the post!
@@ -639,7 +639,6 @@ pozostało|left
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś|Win another star. When you signed you had
 Trener oczekuje 55 pkt zaufania. Przedwczesna prośba kosztuje 2 pkt.|The coach expects 55 pts of trust. Asking too early costs 2 pts.
 Staż w klubie|Time at the club
-Gracz meczu|Man of the match
 Zrealizowane cele trenera|Coach's targets met
 osobowość|personality
 analiza rynku|market analysis
@@ -776,7 +775,7 @@ Wierność klubowi|Loyalty to a club
 Mistrz kraju|National champion
 Mistrzostwo najwyższej ligi|Top league title
 Korona króla strzelców|Top scorer's crown
-Kryształowy|Crystal
+Zdobywca Kryształowej Piłki|Crystal
 Odbiór rywala|Opponent tackles
 Obrońca zamyka drogę|Defender closes the lane
 Mijasz obrońcę|You beat the defender
@@ -1188,7 +1187,7 @@ nie przepuść rywali|do not let them past
 Rzut karny|Penalty
 Wolej|Volley
 piłka spada przed polem karnym|the ball drops outside the box
-Krytyczny błąd|Critical miss
+Fatalne|Critical miss
 Nieudane|Missed
 Przeciętne|Average
 Dobre|Good
@@ -1209,9 +1208,8 @@ Po słupku obok bramki|Off the post and wide
 Po poprzeczce poza bramką|Off the crossbar and over
 Nad poprzeczką|Over the bar
 Obok bramki|Wide
-Obramowanie!|Woodwork!
+Obramowanie bramki!|Woodwork!
 Chwyt|Caught
-Końce palców!|Fingertips!
 Wypuścił piłkę!|He spilled it!
 Blok|Block
 Dobitka!|Rebound!
@@ -1237,7 +1235,7 @@ mecz pauzy|one-match ban
 Strzał na bramkę|Shot on goal
 Podanie w środku pola|Pass in midfield
 Pojemność nieznana|Capacity unknown
-do 20 gier|up to 20 matches
+do 20 meczów|up to 20 matches
 Poziom ligi|League level
 Spełniony|Met
 lub 2.|or second.
@@ -1257,7 +1255,7 @@ Staż|Experience
 Gracz|Player
 Bez utraty zaufania przy prośbie o transfer|No loss of trust when you ask for a transfer
 Brak klauzuli|No clause
-Seria w klubie|Streak at the club
+Seria wygranych|Streak at the club
 Za występ|Per appearance
 Za każdą bramkę|Per goal
 Za każdą asystę|Per assist
@@ -1404,7 +1402,6 @@ Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|New fans start at
 Skąd te oferty?|Where do these offers come from?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|Clubs look at goals, assists, ratings, awards and the level of your league. A great season attracts stronger ones even when your OVR is still low. The bigger the gap between the club's strength and your OVR, the smaller your role at the start. You can negotiate every contract before signing.
 Rozgrywki|Competitions
-złoty but|golden boot
 Historia świata|World history
 Historia klubu|Club history
 Historia kadry|National team history
@@ -1449,7 +1446,7 @@ Rozpocznij karierę|Start your career
 Kapitan klubu|Club captain
 Symuluj mecz|Simulate the match
 Wznów mecz|Resume the match
-Graj mecz|Play the match
+Zagraj mecz|Play the match
 Karnacja|Skin tone
 Jasna|Light
 Brzoskwiniowa|Peach
@@ -1523,7 +1520,7 @@ Do następnego meczu|Until the next match
 Jak to działa?|How does it work?
 Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|The captain earns an extra 100 zł per appearance. While aiming he can drag a teammate by up to 6 metres.
 Powołanie|Call-up
-W formie na kadrę|In form for the national team
+Reprezentacyjna forma|In form for the national team
 Warunki spełnione|Conditions met
 Forma ligowa|League form
 Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.|On the first and second level 45 pts of reputation or an average of 8.0 over your last five league appearances is enough. On the third level there is no call-up, whatever the country. Skills, form, goals, popularity, fans and sponsors count. The national coach's trust matters when he picks the captain.
@@ -1579,7 +1576,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|How does free time work?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Between matches you have one free evening: for your loved ones, for a teammate or for studies. The bond with your family weakens after 8 matches without meeting, with Igor after 10 and in a relationship after 4. At zero the relationship ends.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|From the age of 18 and 65 pts you can move in together. After two seasons and at 85 pts you can propose. Marriage gives 2 pts of morale after a match.
-Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Your playing style changes life too: a Loyal player has 4 more matches before a bond weakens and a Workaholic studies without losing energy.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Your playing style changes life too: a Loyal player has 4 more matches before a bond weakens and a Workaholic studies without losing energy.
 Znacie się z poprzedniego klubu|You know each other from your previous club
 W klubie od sezonu|At the club since season
 Zapamięta cię, gdy odejdzie do większego klubu|He will remember you when he leaves for a bigger club
@@ -1606,7 +1603,7 @@ Jak działa wizerunek?|How does your image work?
 Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.|There are no wrong answers. But the same attitude works differently after a win and after a defeat. The fans remember your promises, and every image opens a story of its own.
 Gotowy do gry|Ready to play
 Zdrowie|Health
-Pauzy w karierze|Breaks in your career
+Opuszczone mecze|Breaks in your career
 Pauza|Break
 Mecze z zapasem energii|Matches with energy to spare
 Jak dłużej utrzymać szybkość?|How to keep your speed for longer?
@@ -2205,7 +2202,7 @@ w karierze|in your career
 Nie udało się zapisać przebiegu meczu|The match could not be saved
 Druga żółta! Opuszczasz boisko.|Second yellow! You leave the pitch.
 Czerwona kartka! Gramy w osłabieniu.|Red card! We are a man down.
-Spóźniony odbiór. Żółta kartka.|Late tackle. Yellow card.
+Spóźnione wejście. Żółta kartka.|Late tackle. Yellow card.
 Trener musi cię zmienić.|The coach has to take you off.
 Faul przy odbiorze.|You committed a foul in the tackle.
 Moja drużyna|My team
@@ -2360,7 +2357,7 @@ Kontra 4 na 3, podaj|Counter, 4 on 3, pass
 Kontra! Czterech naszych na trzech rywali!|Counter-attack! Four of ours against three!
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Ball won in midfield and we have the extra man. The wings are open!
 Znajdź wolnego partnera|Find the free teammate
-Rywale kryją jeden na jednego. Kto się urwał?|The opponents mark man to man. Who has got away?
+Rywale kryją jeden na jeden. Kto się urwał?|The opponents mark man to man. Who has got away?
 Każdy nasz ma swojego obrońcę. Prawie każdy.|Every one of ours has his own defender. Almost every one.
 Dorzuć za plecy obrony|Drop it behind the defence
 Linia obrony rywali stoi prawie na środku boiska. Za nią same wolne metry!|Their back line stands almost on the halfway line. Nothing but grass behind it!
@@ -2414,7 +2411,7 @@ Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć p
 Obiecaj więcej wygranych pojedynków|Promise more duels won
 Zaproponuj zmianę krycia|Suggest a change in marking
 Nowy lider|New leader
-Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.|The veteran asks you for help with the young wingers. He wants you to show them how to play the final pass.
+Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.|The veteran asks you for help with the young wingers. He wants you to show them how to play the final pass.
 Postaw sobie cel asyst|Set yourself an assist target
 Poprowadź odprawę|Lead a briefing
 Pod flagą|Under the flag
@@ -2810,7 +2807,7 @@ Wycofaj piłkę do partnera albo strzelaj|Cut it back to a teammate or shoot
 Dochodzisz do linii końcowej|You reach the byline
 Partnerzy wbiegają na jedenasty metr!|Teammates run towards the penalty spot!
 Dobitka|Rebound
-bramkarz poza pozycją|keeper out of position
+bramkarz źle ustawiony|keeper out of position
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|A teammate shoots and the keeper parries it right to your feet!
 Kontra|Counter
 trzech na dwóch|three on two
@@ -2931,7 +2928,7 @@ Odblokuj|Unlock
 Załóż|Put on
 Kup|Buy
 Na nogach|On your feet
-Blokada|Locked
+Zamknięte|Locked
 Szewc|Cobbler
 Trwałość|Durability
 Napraw|Repair
@@ -3236,12 +3233,11 @@ Wszystkie relacje na 100%|All relationships at 100%
 Forma|Form
 Praca z fizjoterapeutą|Work with a physio
 Odzyskane zaufanie|Trust regained
-Słowo honoru|Word of honour
 Cele trenera|Coach's targets
 Powrót po urazie|Comeback after injury
 Rocznice razem|Anniversaries together
 Czas we dwoje|Time for two
-W dobrej kondycji|In good shape
+Mecze z rzędu z zapasem energii|In good shape
 Wychowankowie i fundacja|Protégés and foundation
 Powrót do domu|Back home
 Własne firmy|Own businesses
@@ -3253,7 +3249,7 @@ Mecze z premią za wygraną|Matches with a win bonus
 Nowy rozdział w klubie|New chapter at a club
 Bliskie więzi|Close bonds
 Długie historie|Long stories
-Po latach|Years later
+Znajomość na lata|Years later
 Bez niecelnego podania (min. 3)|No misplaced pass (min. 3)
 Asysta i odbiór w meczu|Assist and tackle in one match
 Gole głową|Headed goals
@@ -3303,7 +3299,7 @@ Skauci oglądali cię kilka razy. Chcemy dać ci szansę.|Our scouts have watche
 Wyższa pensja|Higher wages
 Premia za gola|Goal bonus
 Kwota za podpis|Signing bonus
-Mocniejsza rola|Stronger role
+Ważniejsza rola|Stronger role
 Dłuższy kontrakt|Longer contract
 Spotkajmy się w połowie. Tyle możemy dać.|Let's meet halfway. This is what we can give.
 Zgoda. Zależy nam na tobie.|Agreed. We care about you.
@@ -3476,7 +3472,7 @@ My|We are
 Dowiemy się po pierwszym kwadransie|We will know after the first fifteen minutes
 Ci, którzy dłużej będą biegać razem|The team that keeps running together for longer
 Jaki masz rytuał przed takim meczem?|What is your ritual before a match like this?
-Dzwonię do taty i oboje udajemy spokój|I call my dad and we both pretend to be calm
+Dzwonię do taty i obaj udajemy spokój|I call my dad and we both pretend to be calm
 Szukam kluczy do mieszkania|I look for my flat keys
 Siadamy w kole i nikt nic nie mówi|We sit in a circle and nobody says a word
 Czyszczę buty sam, jak w akademii|I clean my boots myself, like in the academy
@@ -3517,7 +3513,7 @@ kibice +6, morale|fans +6, morale
 Gazety cytują twoją obietnicę z wywiadu|The papers quote your promise from the interview
 Przed mikrofonem|In front of the microphone
 Słowo z wywiadu|Word from the interview
-Twarze w mediach|Faces in the media
+Wizerunki w mediach|Faces in the media
 Słońce|Sunny
 Mgła|Fog
 Deszcz|Rain
@@ -3550,7 +3546,7 @@ Bramkarz|Goalkeeper
 Zawodnik meczu|Man of the match
 Dwumecz|Two legs
 Rzuty karne|Penalties
-Zdobywasz|You win
+Trofeum zdobyte:|You win
 Ulubieniec|Favourite
 Ikona|Icon
 Legenda|Legend
@@ -3582,13 +3578,13 @@ Czyste konta|Clean sheets
 Asysty|Assists
 Gole|Goals
 Młody zawodnik roku|Young player of the year
-Gracz klubu|Club player
-Gracz ligi|League player
+Najlepszy w klubie|Club player
+Najlepszy w lidze|League player
 Piłkarz roku|Player of the Year
 Drugie ligi|Second-tier leagues
 Trzecie ligi|Third-tier leagues
 Kto zostaje Piłkarzem roku?|Who is the Player of the Year?
-Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|The best player across every league of the same level in all six countries. The League Player of the Season is the best in his own league, the Club Player of the Season in his own team.
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|The best player across every league of the same level in all six countries. Goals, assists, ratings and star level count, and clean sheets for goalkeepers.
 Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Nobody who has won the Crystal Football sits on our bench.
 Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|With the Crystal Football in your cabinet, you start every game. We’ll build the rest around you.
 Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|The best player in the world has nothing to prove to us. The shirt is waiting.
@@ -3596,7 +3592,7 @@ Mistrzowie świata. O tym roczniku będą uczyć w szkołach|World champions. A 
 Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|European champions. A generation for the history books
 Jedenastka sezonu|Team of the season
 Zawodnik turnieju|Player of the tournament
-Lider G+A|Goals + assists leader
+Lider kanadyjskiej|Goals + assists leader
 Świat|World
 Premie sezonowe łącznie|Season bonuses in total
 Upadłość klubu|Club bankruptcy
@@ -3654,7 +3650,7 @@ Powiedz szczerze, co nie działa|Tell him honestly what does not work
 Poproś, żeby najpierw poznał ludzi|Ask him to get to know the people first
 Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.|Your former coach left a card on your chair with a set-up that only the two of you practised.
 Pokaż ją nowemu trenerowi|Show it to the new coach
-Zachowaj ją i zadzwoń do starego|Keep it and call the old one
+Zachowaj ją i zadzwoń do dawnego trenera|Keep it and call the old one
 Telefon od trenera|A call from the coach
 prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.|asks for a coffee away from the cameras. At his new club he lacks someone he trusts. He will send an offer in the winter.
 Powiedz, że wysłuchasz|Say you will listen
@@ -3820,11 +3816,11 @@ Słupek!|The post!
 Za lekko, bramkarz łapie piłkę.|Too soft, the keeper holds it.
 Nasz zespół, seria|Our team, round
 Rywale, seria|Opponents, round
-Ty trafiasz!|You score!
-Ty nie trafiasz.|You miss.
+Trafiasz!|You score!
+Nie trafiasz.|You miss.
 Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Nothing decided after 90 minutes. Extra time!
 Koniec dogrywki. O wszystkim zdecydują rzuty karne!|End of extra time. Penalties will decide it!
-Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|Your turn. You walk up to the spot…
+Teraz ty. Podchodzisz do piłki na jedenastym metrze…|Your turn. You walk up to the spot…
 Koniec meczu po rzutach karnych|Full time after penalties
 Koniec meczu po dogrywce|Full time after extra time
 Karne|Penalties
@@ -3963,8 +3959,8 @@ Filtr klasyfikacji|Ranking filter
 Fryzura|Hairstyle
 Porównanie karier|Careers compared
 Obecna|Current
-osłabnie po najbliższym meczu|will fade after the next match
-osłabnie za|will fade in
+w dół po najbliższym meczu|will fade after the next match
+w dół za|will fade in
 Trener osobisty ostrzega|Your personal coach warns
 Tylko ręcznie|Manual only
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Choose a skill he will practise on his own when you miss a session.
@@ -4234,8 +4230,8 @@ Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i t
 Zaproś go na trening|Invite him to training
 Obejrzyj z nim mecz rezerw|Watch a reserve match with him
 Załatw mu krzesełko z tabliczką|Get him a seat with a name plate
-Pole po ziemniakach|A potato field
-Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|The pitch looks like a field after the potato harvest. The club is collecting money for new grass.
+Kartoflisko|A potato field
+Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.|The pitch looks like a field after the potato harvest. The club is collecting money for new grass.
 Dołóż się do zbiórki|Chip in
 Zorganizuj mecz pokazowy|Organise an exhibition match
 Zgłoś się do grabienia|Volunteer to rake
@@ -4568,7 +4564,7 @@ Poczekaj na niego w tunelu|Wait for him in the tunnel
 Kończy się na wymianie spojrzeń|It ends with an exchange of looks
 Kamera w tunelu działała. Mecz zawieszenia|The tunnel camera was working. A one-match ban
 Prezent od sędziego|A gift from the referee
-Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|The penalty you scored was a gift from the referee. You know it and so does the whole stadium.
+Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|The penalty you scored was a gift from the referee. You know it and so does the whole stadium.
 Przeproś bramkarza rywali|Apologise to their goalkeeper
 Ciesz się z wyniku|Enjoy the result
 Koło, którego nie było|The tyre that never was
@@ -4656,7 +4652,7 @@ Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za mies
 Skup się na piłce|Concentrate on the ball
 Wylicz je w wywiadzie|List them in an interview
 Przywitaj go po imieniu|Greet him by his first name
-Sędzia pamięta twój najlepszy gol|The referee remembers your best goal
+Sędzia pamięta twojego najlepszego gola|The referee remembers your best goal
 Sędzia ma inne imię|The referee has a different name
 Kasy zamknięte|The ticket office is closed
 Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Every ticket is sold and the ticket office is closed. Nobody in this town remembers when that last happened.
@@ -4809,7 +4805,7 @@ Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz 
 Zostań na sto strzałów|Stay for a hundred shots
 Wyrzuć ten mecz z głowy|Put this match out of your mind
 Zapytaj go, co widział|Ask him what he saw
-Getry szczęścia|The lucky socks
+Szczęśliwe getry|The lucky socks
 Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.|You keep scoring, match after match. The kit man refuses to wash your socks.
 Graj w nich dalej|Keep wearing them
 Wypierz je sam|Wash them yourself
@@ -4834,7 +4830,7 @@ Zalicz asystę|Make an assist
 Wygrajcie|Win the match
 Zagraj na ocenę co najmniej|Get a rating of at least
 Zalicz trzy celne podania|Complete three passes
-Wygraj dwa pojedynki lub odbiory|Win two duels or tackles
+Zalicz dwa odbiory lub wygrane pojedynki|Win two duels or tackles
 następny mecz|next match
 W następnym meczu|In the next match
 w następnym meczu|in the next match
@@ -4898,8 +4894,7 @@ Hat-trick w jednej połowie|Hat-trick in one half
 Asysty z rzutów rożnych|Assists from corners
 Asysty z rzutów wolnych|Assists from free kicks
 Asysty po dośrodkowaniu|Assists from crosses
-Podania od 25 metrów|Passes from 25 metres
-Podania otwierające strzał|Passes that set up a shot
+Podania na min. 25 metrów|Passes from 25 metres
 Celne dośrodkowania|Accurate crosses
 Celne podania w meczu|Accurate passes in one match
 Udane dryblingi|Successful dribbles
@@ -4909,8 +4904,7 @@ Wolne w światło bramki|Free kicks on target
 Karne bez pudła z rzędu|Penalties in a row without a miss
 Wygrane pięcioma golami|Wins by five goals
 Wygrane finały|Finals won
-Pasek|Bar
-Wszystkie paski stylu|All style bars
+Wszystkie style gry|All style bars
 Style osobowości w grze|Personality styles used in matches
 Zawodnik meczu w jednym sezonie|Player of the match in one season
 Zawodnik meczu z rzędu|Player of the match in a row
@@ -4929,21 +4923,21 @@ Sezony z rzędu w jednym klubie|Seasons in a row at one club
 Znów w pierwszym klubie|Back at the first club
 Z najniższej ligi na szczyt z jednym klubem|From the bottom league to the top with one club
 Opaska w różnych klubach|Armband at different clubs
-Kochany przez trybuny w różnych klubach|Loved by the stands at different clubs
+Ulubieniec trybun w różnych klubach|Loved by the stands at different clubs
 Sezony z zaufaniem trenera od|Seasons with the coach's trust from
 Kraje, w których grasz w lidze|Countries where you play in the league
 Szczeble ligowe z występem|League levels with an appearance
 Sezony z golem|Seasons with a goal
 Mistrzostwo po trzydziestym piątym roku życia|A championship after the age of thirty-five
 Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|The tenth star before the age of twenty-three
-Pensja większa od pierwszej (razy)|Wage compared with the first one (times)
+Pensja wyższa od pierwszej (razy)|Wage compared with the first one (times)
 Stan konta w zł|Bank balance in zł
 Wartość rynkowa w zł|Market value in zł
 Pierwszy mecz w kadrze z golem|National team debut with a goal
 Kadra przed dwudziestym rokiem życia|National team before the age of twenty
 Hat-trick w kadrze|Hat-trick for the national team
 Gole na mistrzostwach świata|Goals at the World Championship
-Linie butów|Lines of boots
+Różne modele butów|Lines of boots
 Zużyte pary butów|Pairs of boots worn out
 Jakość butów|Quality of boots
 Eksperci w sztabie|Experts on your staff
@@ -4956,7 +4950,7 @@ Obietnice spełnione na boisku|Promises kept on the pitch
 Udane ryzyko|Risks that paid off
 Odrzucone pokusy|Temptations refused
 Zgłoszona próba ustawienia meczu|A match-fixing attempt reported
-Przyznanie się przed sędzią|Owning up to the referee
+Przyznanie się po niesłusznym golu|Owning up to the referee
 Mural z twoją twarzą|A mural with your face
 Własna biografia|Your own biography
 Ukończone kariery|Careers completed
@@ -4967,9 +4961,9 @@ Sezony tylko w podstawowych butach|Seasons in basic boots only
 Hat-trick w debiucie|Hat-trick on your debut
 Trzy razy w słupek lub poprzeczkę w jednym meczu|Woodwork three times in one match
 Od słupka do siatki|In off the woodwork
-Pięćdziesiąt razy w obramowanie|Fifty times against the woodwork
+Pięćdziesiąt razy w słupek lub poprzeczkę|Fifty times against the woodwork
 Dwa gole z wolnych w jednym meczu|Two free-kick goals in one match
-Gol przy trzech golach straty i bez porażki|A goal from three down and no defeat
+Gol przy trzech golach straty i mecz bez porażki|A goal from three down and no defeat
 Finał wygrany po karnych|A final won on penalties
 Finał wygrany w podstawowych butach|A final won in basic boots
 Najlepszy w finale na ostatnich nogach|Best in the final on your last legs
@@ -5215,7 +5209,7 @@ Gol sezonu|Goal of the Season
 Nagroda kibiców|Fans' Award
 Odkrycie sezonu|Breakthrough of the Season
 Powrót roku|Comeback of the Year
-Nagroda społeczna|Community Award
+Nagroda za pomoc innym|Community Award
 Nagroda fair play|Fair Play Award
 Jedenastka świata|World XI
 Puchar jest wasz|The cup is yours
@@ -5306,13 +5300,13 @@ Wybite daleko od bramki!|Cleared well away from goal!
 Rywal zabiera ci piłkę pod bramką|An opponent robs you in front of goal
 Strata pod własną bramką|Ball lost in front of our goal
 Rywal dochodzi do strzału|An opponent gets a shot away
-Główka obronna · wybij z lewej|Defensive header · clear it from the left
-Główka obronna · wybij z prawej|Defensive header · clear it from the right
-Główka obronna|Defensive header
-wybij z lewej|clear it from the left
-wybij z prawej|clear it from the right
-Główka obronna · wybij|Defensive header · clear it
-wybij|clear it
+Wybij głową · wrzutka z lewej|Defensive header · clear it from the left
+Wybij głową · wrzutka z prawej|Defensive header · clear it from the right
+Wybij głową|Defensive header
+wrzutka z lewej|clear it from the left
+wrzutka z prawej|clear it from the right
+Wybij głową · wrzutka|Defensive header · clear it
+wrzutka|clear it
 Wybij głową daleko od bramki albo do partnera|Head it far from goal or to a team-mate
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Their cross from the left. You jump for it in your own box!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Their cross from the right. You jump for it in your own box!
@@ -5334,7 +5328,7 @@ Piłka przechodzi pod rękami!|It goes under his hands!
 Przechwyt! Zagraj pierwsze podanie|Interception! Play the first pass
 Rzucasz się pod strzał i blokujesz piłkę ciałem!|You throw yourself in front of the shot and block it!
 Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.|Block! It comes off you and the danger is over.
-Wygrywasz powietrze i zgrywasz piłkę do partnera.|You win it in the air and nod it to a team-mate.
+Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.|You win it in the air and nod it to a team-mate.
 Czysta główka prosto do kolegi. Wychodzimy z opresji.|A clean header straight to a team-mate. We are out of trouble.
 Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Under pressure you find a team-mate. We play out calmly.
 Żadnej paniki. Celne podanie spod własnej bramki.|No panic. A good pass from in front of our own goal.
@@ -5364,8 +5358,8 @@ Ukrywa strzał do końca|Hides the shot to the last
 Strzela bez przyjęcia|Shoots first time
 Szuka miejsca do strzału|Looks for room to shoot
 Długo składa się do strzału|Slow to get a shot away
-Akcje w obronie|Defensive plays
-Co najmniej 2 udane akcje w obronie|At least 2 good defensive plays
+Interwencje w obronie|Defensive plays
+Co najmniej 2 udane interwencje w obronie|At least 2 good defensive plays
 Strzał!|Shot!
 Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|You start the match at full strength. Tiredness tells below 60%
 pkt, technika i podania|pts, technique and passing
@@ -5441,7 +5435,7 @@ Trudny warunek|Hard term
 Każdego argumentu użyjesz tylko raz.|You can use each argument only once.
 Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Choose a change, then an argument. A strong argument raises the chance, but the club may still refuse or meet you halfway. When it loses patience the talks end without an annex and cost 10 pts of the coach's trust.
 Telefon milczy|The phone is silent
-Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|The club is not renewing your contract and nobody else has made an offer. You can hang up your boots with your head held high.
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.|The club is not renewing your contract and nobody else has made an offer. You can hang up your boots with your head held high.
 W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|Nobody asked about you in this window. You stay at your club. A good autumn can change that.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|The club thanks you for the years together and is not renewing your contract. Choose a new club.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|A captain gets an extra 10% of his wage for every appearance, at least 100 zł. While aiming he can move a teammate by up to 6 metres.
@@ -5599,7 +5593,7 @@ Zawodnik miesiąca w lidze|League player of the month
 Zawodnik miesiąca|Player of the month
 Jedenastka kolejki|Team of the week
 Pierwszy cały mecz|First full match
-Pierwsze podanie od 25 metrów|First pass from 25 metres
+Pierwsze podanie na min. 25 metrów|First pass from 25 metres
 Pierwszy odbiór|First tackle won
 Pierwszy udany drybling|First successful dribble
 Pierwsza celna główka|First header on target
@@ -5621,13 +5615,13 @@ Miesiąc z golem w każdym meczu ligi|A month with a goal in every league match
 Pierwsza dziesiątka strzelców|Top ten of the scorers
 Pierwsza trójka strzelców|Top three of the scorers
 Najlepszy strzelec jesieni|Top scorer of the autumn
-Korona strzelców w ostatniej kolejce|The scoring crown on the last day
-Korona strzelców z przewagą dziesięciu goli|The scoring crown by ten goals
-Korony strzelców w różnych rozgrywkach|Scoring crowns in different competitions
+Korona króla strzelców w ostatniej kolejce|The scoring crown on the last day
+Korona króla strzelców z przewagą dziesięciu goli|The scoring crown by ten goals
+Korony króla strzelców w różnych rozgrywkach|Scoring crowns in different competitions
 Król strzelców przed dwudziestymi urodzinami|Top scorer before turning twenty
 Król strzelców po trzydziestym trzecim roku życia|Top scorer after the age of thirty-three
 Sezony ze średnią 9,0|Seasons with an average of 9.0
-Dziesiątki z rzędu|Perfect tens in a row
+Perfekcyjne występy z rzędu|Perfect tens in a row
 Mistrzostwo zapewnione z twoim golem|Title sealed with your goal
 Utrzymanie w ostatniej kolejce|Safe on the last day
 Komplet zwycięstw u siebie|Every home match won
@@ -6190,7 +6184,7 @@ Zestaw hantli|Dumbbell set
 Drabinka koordynacyjna|Agility ladder
 Rower stacjonarny|Exercise bike
 Małe bramki|Small goals
-Buty uciskowe|Compression boots
+Buty kompresyjne|Compression boots
 Bieżnia|Treadmill
 Ścianka do podań|Passing wall
 Stacja koktajli|Shake station
@@ -6205,7 +6199,7 @@ Komora tlenowa|Oxygen chamber
 Wyrzutnia piłek|Ball launcher
 Pokój ciszy|Quiet room
 Basen z przeciwprądem|Counter-current pool
-Lampy podczerwone|Infrared lamps
+Lampy na podczerwień|Infrared lamps
 Bieżnia wodna|Underwater treadmill
 Trening w goglach|VR training
 Jacuzzi|Hot tub

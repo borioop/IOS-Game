@@ -170,12 +170,12 @@ export function chooseStory(c,index){
 const drawers43=[
  ['Ukryte',/^$/],
  ['Kadra',/kadry|Kadra|^Reprezentacja|reprezentacji|^Mistrzostwo (świata|Europy)/],
- ['Fabuła',/historie|Obietnic|obietnic|honoru|Ludzie mojej|Bliskie więzi|Po latach|Wątki|Rozwiąż|mikrofonem|wywiadu|mediach|zaufanie/],
+ ['Fabuła',/historie|Obietnic|obietnic|honoru|Ludzie mojej|Bliskie więzi|Znajomość na lata|Wątki|Rozwiąż|mikrofonem|wywiadu|mediach|zaufanie/],
  ['Relacje',/^(Trener|Drużyna|Kibice|Pierwsza randka|Wspólny dom|Zaręczyny|Ślub|Wszystkie relacje|Rocznice|Czas we dwoje|Bliscy|Album|Wieczory|We troje|Dom dla|Najlepszy przyjaciel|Swój człowiek|Przyjaciele|Rodzinne|Trenerzy)/],
  ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],
- ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|W dobrej kondycji|Poziom gwiazdy|Premie za styl)/],
+ ['Umiejętności',/^(Szybkość|Siła|Technika|Wizja|Wolne|Wszechstronność|Sesje|Perfekcyjne sesje|Forma|Morale|Praca z fizjo|Powrót po urazie|Mecze z rzędu z zapasem energii|Poziom gwiazdy|Premie za styl)/],
  ['Klub',/^(Wierność|Podpisz|Zdobądź trzy|Ukończ|Nowy rozdział|Zgranie w klubie|Z opaską|Kluby z|Cele trenera|Gole byłym|Zadania)/],
- ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy asystent|Młody|Król|Trofea|Pucharowe|Wielkie europejskie)/],
+ ['Sezon',/sezon|Sezon|^(Nagroda|Powrót roku|Jedenastka świata|Podium|Mistrz|Awans|Krajowy|Liga Elity|Puchar (Kontynentu|Odkrywców)|Dublet:|Potrójna|Kryształow|Gracz|Najlepszy (asystent|w klubie|w lidze)|Młody|Król|Trofea|Pucharowe|Wielkie europejskie)/],
  ['Kariera',/karier|^(Weteran|Występy|Debiut|Pierwsze zwycięstwo|Zawodnik meczu|Minuty|Po trzydziestce|Gole po trzydziestym|Mecze z premią|Celne podania|Wygrane pojedynki|Odbiory|Najdalszy)/]
 ]
 export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
@@ -248,12 +248,12 @@ export function badges(c){
   family('Forma',c.form,[10])
   family('Praca z fizjoterapeutą',c.rehabs22,[1,3,5])
   family('Odzyskane zaufanie',c.repaired25,[1,3,5])
-  family('Słowo honoru',c.kept22,[1,3,5,8,10])
+  family('Dotrzymane obietnice',c.kept22,[1,3,5,8,10])
   family('Cele trenera',c.targets22,[1,3,5,10,15])
   family('Powrót po urazie',c.well22?.returns,[1,3,5])
   family('Rocznice razem',c.anniversaries22,[1,3,5,10])
   family('Czas we dwoje',c.dates22,[5,25,50,100,200])
-  family('W dobrej kondycji',c.well22?.best,[5,10,20,30,40])
+  family('Mecze z rzędu z zapasem energii',c.well22?.best,[5,10,20,30,40])
   family('Po trzydziestce',c.well22?.senior,[10,50,100,200,300])
   family('Wychowankowie i fundacja',Math.min(life.academy||0,life.foundation||0),[1,3,5,10])
   family('Klub z dzieciństwa',c.home35?.level,[1,4,8])
@@ -269,7 +269,7 @@ export function badges(c){
   family('Ludzie mojej kariery',people.length,[1,3,6,10,14])
   family('Bliskie więzi',people.filter(x=>x.trust>=75).length,[1,3,5,10])
   family('Długie historie',c.finals21,[1,3,5,10,14])
-  family('Po latach',Math.max(0,...people.map(x=>(x.path.at(-1)?.season||0)-x.season)),[1,3,5,10])
+  family('Znajomość na lata',Math.max(0,...people.map(x=>(x.path.at(-1)?.season||0)-x.season)),[1,3,5,10])
   const m=c.character20||{}
   for(const [key,title] of Object.entries({clean:'Bez niecelnego podania (min. 3)',creator:'Asysta i odbiór w meczu',aerial:'Gole głową',volley:'Gole z woleja',captain:'Z opaską na boisku',team:'Mecze z co najmniej 2 asystami'})){
     family(title,m[key],[1,5,10,25,50])

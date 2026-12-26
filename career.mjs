@@ -568,8 +568,8 @@ export function welcome(c,sing){
 // Scene, question, team choice, coach choice, supporters choice.
 export const arrivals=[
  [7,'Kapitan prosi o piosenkę. Cała szatnia czeka.','Zapraszam kapitana do duetu','Proszę trenera o pierwszy wers','Nagrywam refren dla kibiców'],
- [0,'Wolne są trzy szafki. Gdzie zostawiasz torbę?','Obok drugiego debiutanta','Przy tablicy taktycznej','Pod flagą fanów'],
- [1,'Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?','Gram z chłopakami w dziadka','Pytam o swoje zadania','Podpisuję koszulki pod płotem'],
+ [0,'Wolne są trzy szafki. Gdzie zostawiasz torbę?','Obok drugiego debiutanta','Przy tablicy taktycznej','Pod flagą kibiców'],
+ [1,'Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?','Gram z chłopakami w dziadka','Pytam o swoje zadania','Podpisuję koszulki przy ogrodzeniu'],
  [4,'Klub szykuje film o twoim transferze. Co pokażesz?','Pierwsze spotkanie z drużyną','Analizę taktyki ze sztabem','Spacer po sektorze rodzinnym'],
  [5,'Pierwszy trening za tobą. Ktoś zostawił worek piłek na środku boiska.','Pomagam młodszym go znieść','Ustawiam piłki do kolejnych zajęć','Zanoszę piłki na pokaz dla dzieci'],
  [3,'Na prezentacji pytają o cel na ten sezon.','Chcę ułatwić innym strzelanie goli','Chcę wywalczyć miejsce w składzie','Chcę dać trybunom powód do święta'],

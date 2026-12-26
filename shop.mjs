@@ -218,7 +218,7 @@ export function catalog(c){
       i===6&&c.ability[4]<25?'Rzuty wolne · '+c.ability[4]+'/25':
       i===5&&c.played<5?'Występy · '+c.played+'/5':''
     item('Boot'+i,name,(gate?'Odblokuj · '+gate+' • ':'')+detail+(i?' • mecze: '+(p?.left??duration)+'/'+duration:''),owned?0:price,
-      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Blokada · '+cashLabel(price):'',()=>{
+      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Zamknięte · '+cashLabel(price):'',()=>{
         if(!owned)s.pairs[i]=q?{left:duration,q}:{left:duration}
         s.wear=i
         if(s.gone62)delete s.gone62.boots

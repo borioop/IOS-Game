@@ -36,7 +36,7 @@ export const roles31=[
 // of a great tournament at least fights for a place in the first eleven.
 export function fame31(honors=[],tier){
   const has=test=>honors.some(h=>test.test(h))
-  return has(/^Kryształowa Piłka/)?3:has(/^(Kryształowy But|Zawodnik turnieju · (Liga Elity|Mistrzostwa ))/)||tier===1&&has(/^Piłkarz roku/)?2:tier===1&&has(/^(Gracz ligi|Król strzelców)/)?1:0
+  return has(/^Kryształowa Piłka/)?3:has(/^(Kryształowy But|Zawodnik turnieju · (Liga Elity|Mistrzostwa ))/)||tier===1&&has(/^Piłkarz roku/)?2:tier===1&&has(/^(Najlepszy w lidze|Król strzelców)/)?1:0
 }
 export const famed31=(role,fame=0)=>fame===3?0:fame===2?Math.min(role,1):Math.max(0,role-fame)
 export function role31(power,ability,output,fame=0){
@@ -88,7 +88,7 @@ export const asks31={
   salary:{name:'Wyższa pensja',hard:46},
   bonus:{name:'Premia za gola',hard:34},
   fee:{name:'Kwota za podpis',hard:42},
-  role:{name:'Mocniejsza rola',hard:58},
+  role:{name:'Ważniejsza rola',hard:58},
   years:{name:'Dłuższy kontrakt',hard:24}
 }
 export function gain31(o,key){

@@ -56,7 +56,7 @@ import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
-import {names42} from './names42.mjs'
+import {names42,names80} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
@@ -89,7 +89,7 @@ function starPanel(){
   const [games,ability,limit,form]=next
   return html+'<strong>Cel · '+(level+1)+' ★</strong>'+
     row('Występy',c.played+' / '+games)+meter(Math.min(100,c.played/games*100))+
-    row('OVR',rating(c)+' / '+ability)+row('Średnia ocen · do 20 gier', (avg?avg.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}):'—')+' / '+form.toLocaleString('pl-PL'))+
+    row('OVR',rating(c)+' / '+ability)+row('Średnia ocen · do 20 meczów', (avg?avg.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}):'—')+' / '+form.toLocaleString('pl-PL'))+
     (limit<3?row('Poziom ligi',tier<=limit?'Spełniony':limit===1?'1.':'1. lub 2.'):'')+'</div>'
 }
 // v63: the way to the next star after every match, with what is still missing.
@@ -133,7 +133,7 @@ function read(key){
       store().setItem(key,copy)
     }
     if(p?.world){
-      names42(p)
+      names42(p);names80(p)
       for(const a of p.archive||[]){
         if(a.tier==null){
           const last=p.history?.findLast(g=>g.season===a.season&&g.kind==='league')
@@ -392,7 +392,7 @@ function contractPage(){
   const current={salary:c.salary,bonus:c.bonus,...last}
   const salary=fields.filter(k=>!['years','fee'].includes(k)).map((k,i)=>{
     const amount=(current[k]||0)+(t?.changes[k]||0)
-    const detail=k==='release'?(amount?'Bez utraty zaufania przy prośbie o transfer':'Brak klauzuli'):k==='streak'?'Seria w klubie · '+(w.streak||0):({salary:'Za występ',bonus:'Za każdą bramkę',assist:'Za każdą asystę',win:'Za zwycięstwo',clean:'Za mecz bez straty gola'})[k]
+    const detail=k==='release'?(amount?'Bez utraty zaufania przy prośbie o transfer':'Brak klauzuli'):k==='streak'?'Seria wygranych · '+(w.streak||0):({salary:'Za występ',bonus:'Za każdą bramkę',assist:'Za każdą asystę',win:'Za zwycięstwo',clean:'Za mecz bez straty gola'})[k]
     return visual(terms[k],k==='release'?(amount?'Aktywna':'Do negocjacji'):cashLabel(amount),t?.changes[k]?'Proponowany aneks':detail,{salary:'drinks shot7',bonus:'session shot1',assist:art36('asysta'),win:art36('wygrana'),clean:art36('czyste-konto'),streak:art36('seria'),release:art36('swoboda')}[k])
   }).join('')
   const crown=panorama('premia-klasyfikacja','Miejsce wśród najlepszych','Premia na koniec sezonu','minor')+'<div class="paper">'+podium50.map((n,i)=>row((i+1)+'. miejsce',cashLabel(n*c.salary))).join('')+'</div>'+guide('Za co jest ta premia?','Liczą się dwie klasyfikacje twojej ligi: strzelców i asystentów. Każde miejsce na podium płaci osobno, więc król strzelców i najlepszy asystent w jednej osobie dostaje obie premie.')
@@ -692,7 +692,7 @@ function marketPanel(){
   }
   if(!m||w.end&&c.age>=40)return html
   if(m.signed)return html+route26(m.signed.id,w.me,'Podpisano','Za podpis · '+cashLabel(m.signed.fee)+(m.signed.terms?.loyalty26?' · Premia za 12 występów · '+cashLabel(m.signed.terms.loyalty26):''))+cup27(m.signed.id)+(c.moves26?.at(-1)?.top?row(records63[c.moves26.at(-1).top],cashLabel(value(c))):'')+row('Pensja za mecz',cashLabel(m.signed.salary))+(m.signed.variable?row('Wygrana / asysta',cashLabel(m.signed.terms.win)+' / '+cashLabel(m.signed.terms.assist)):'')+byePanel63(c,{btn,panorama,esc})
-  if(!m.offers.length)return html+panorama('telefon-milczy','Telefon milczy',m.summer?'Letnie okno':'Zimowe okno','minor')+'<p>'+(m.forced?'Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.':'W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.')+'</p>'
+  if(!m.offers.length)return html+panorama('telefon-milczy','Telefon milczy',m.summer?'Letnie okno':'Zimowe okno','minor')+'<p>'+(m.forced?'Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.':'W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.')+'</p>'
   return html+panorama(m.fold?'zamknieta-brama':'okno',m.summer?'Letnie okno':'Zimowe okno',m.fold?'Upadłość klubu':m.forced?'Bez przedłużenia':m.listed?'Lista transferowa':'Oferty','minor')+
     '<p>'+(m.fold?'Klub stracił płynność i zaczyna od nowa. Każdy piłkarz jest wolny, a kibice nie mają do was żalu. Wybierz nowy klub.':m.over54?'Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.':m.forced?'Wybierz nowy klub.':'Możesz zostać w klubie, przechodząc dalej.')+' Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.</p>'+
     guide('Skąd te oferty?', 'Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.')+
@@ -708,7 +708,7 @@ function boards(){
   const select=(name,labels,active=0)=>'<select aria-label="'+name+'">'+labels.map((s,i)=>'<option value="'+i+'" '+(active===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
   return '<div id="competitionArt"></div>'+clubTabs()+
-    '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · złoty but','Historia świata','Historia klubu','Historia kadry'],d)+
+    '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · Kryształowy But','Historia świata','Historia klubu','Historia kadry'],d)+
     '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
     '<div id="rankings"></div><div id="archive"></div></div>'+
     '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.</p>'
@@ -875,7 +875,7 @@ function locker(p){
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
-  btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
+  btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Zagraj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
 const hairColors=['#1b1721','#563326','#91441e','#b57c44','#f4ce78','#e2e5ed']
@@ -948,7 +948,7 @@ const point35=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1})
 const growthGuide35=()=>guide('Jak rośnie zawodnik?','Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętność, tym wolniej rośnie. Powyżej 88 liczą się głównie dobre mecze.<br><br>Potencjał to najwyższy poziom, na jaki teraz pozwala twój talent. Rośnie po sezonie z co najmniej 18 meczami ligowymi: średnia 6,6 daje +1, 7,1 daje +2, 7,6 daje +3. Trofeum albo nagroda dokłada +1. Działa do 30. roku życia.<br><br>Ćwiczenia mają cztery poziomy: od 45, 60 i 75 pkt umiejętności rośnie odległość i dochodzi obrońca, a od 60 wieje wiatr.<br><br>Morale powyżej 70 dodaje do 10% postępu na treningu i do 2% energii po meczu. Poniżej 40 tyle samo zabiera.<br><br>Umiejętność bez treningu słabnie po 12 meczach. Do 21. roku życia nie słabnie wcale.')
 function alarm48(){
   const warn=c.shop?.staff?.coach?warn48(c):[]
-  return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' osłabnie po najbliższym meczu':' osłabnie za '+x.left+' '+form55(x.left,'mecz','mecze','meczów'))+'</span>').join('')+'</div>':''
+  return warn.length?'<div class="warn48"><strong>Trener osobisty ostrzega</strong>'+warn.map(x=>'<span>'+x.name+(x.left===1?' w dół po najbliższym meczu':' w dół za '+x.left+' '+form55(x.left,'mecz','mecze','meczów'))+'</span>').join('')+'</div>':''
 }
 function trainingRoom(trial){
   if(!trial&&c.health?.injury&&absent(c).startsWith(c.health.injury))return photo(5,'Rehabilitacja','Przerwa w treningu','session')+'<h3>'+absent(c)+'</h3><p>Podczas leczenia umiejętności nie spadają. W szatni możesz symulować mecze do powrotu.</p>'+
@@ -1079,7 +1079,7 @@ function progressCard(title,status,lines,pic,help){
 const perks=' Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.'
 function nationalPanel(w){
   const recent=form27(c),marks=marks54(c,8),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:0,[coach,crew,love]=bars54(c,true)
-  return progressCard('Powołanie',selection(c)||(recent.excellent?'W formie na kadrę':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
+  return progressCard('Powołanie',selection(c)||(recent.excellent?'Reprezentacyjna forma':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
     (w.caps?'<div class="box place33"><div class="trackLine"><strong>Relacje w kadrze</strong><em class="'+(coach<45?'':'on')+'">'+zones50[zone50(coach,45)].name+'</em></div>'+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
     progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))
@@ -1150,7 +1150,7 @@ function privatePanel(){
     person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
     love+kid)+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
     (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+(eve66==='bliscy'?album37(k):'')+
-    guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
+    guide('Jak działa wolny czas?','Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.<br><br>Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.<br><br>Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.')+'</div>'
 }
 // v38: five teammates from the real squad. A tap on a card gives him the free evening.
 function coachPanel40(){
@@ -1186,7 +1186,7 @@ function imagePanel38(){
 }
 function healthPanel(){
   const h=c.health||{}
-  return '<section class="starGoal">'+panorama(absent(c)?'pauza':'zdrowie',absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' '+form55(c.played,'mecz','mecze','meczów'))+row('Pauzy w karierze',c.missed||0)+
+  return '<section class="starGoal">'+panorama(absent(c)?'pauza':'zdrowie',absent(c)||'Gotowy do gry','Zdrowie · '+c.played+' '+form55(c.played,'mecz','mecze','meczów'))+row('Opuszczone mecze',c.missed||0)+
     Object.entries(h.bans||{}).filter(([,n])=>n>0).map(([scope,n])=>row(({league:'Liga',national:'Kadra'})[scope]||scope,'Pauza · '+n)).join('')+
     row('Mecze z zapasem energii',Math.min(25,c.well22?.healthy||0)+' / 25')+
     guide('Jak dłużej utrzymać szybkość?', 'Kończ mecze bez kontuzji z energią co najmniej 40%. Po 25 takich występach w sezonie wolniej tracisz umiejętności po trzydziestce. Aktywny fizjoterapeuta daje dodatkową ochronę. Przy powrocie po urazie relacja od 70 pkt daje 4 dodatkowe punkty morale.')+
@@ -1307,7 +1307,7 @@ function outcome(){
     (r.injury?reportEvent(r.injury.name,r.minutes+' min gry',true,false):'')+
     (r.red||r.yellows?panorama(20,r.red?'Czerwona kartka':'Żółta kartka',r.minutes+' min gry','minor'):'')+
     panorama(61,'Statystyki','Twój występ','minor')+
-    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.guards53?row('Akcje w obronie',r.guards53):'')+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
+    '<div class="paper">'+count('Celne podania',r.completedPasses,r.passes)+count('Strzały celne',r.onTarget,r.shots)+count('Wygrane pojedynki',r.wonDuels,r.duels)+(r.guards53?row('Interwencje w obronie',r.guards53):'')+(r.far50?.goal?row('Najdalszy gol',r.far50.goal+' m'+(r.far50.topGoal?' · rekord kariery':'')):'')+(r.far50?.pass?row('Najdalsze podanie',r.far50.pass+' m'+(r.far50.topPass?' · rekord kariery':'')):'')+row('Zużyta energia',(r.energyUsed??0)+'%')+'</div>'+
     scoring(r)+reportStyle30(r)+
     (r.summary?panorama('zmiany','Co się zmieniło?','Przed meczem i po nim','minor')+changes(r)+star63():'')+
     (r.race?panorama('wyscig',r.race.place+'. miejsce',r.race.g+' '+(r.race.g===1?'gol':r.race.g%10>1&&r.race.g%10<5&&(r.race.g%100<12||r.race.g%100>14)?'gole':'goli')+' · '+(r.race.gap?'do lidera '+r.race.gap:'lider klasyfikacji'),'minor')+(r.rival48?'<p class="rival48">'+esc(r.rival48.name)+' też trafia: +'+r.rival48.plus+' w tej kolejce, razem '+r.rival48.g+'.</p>':''):'')+
@@ -1375,7 +1375,7 @@ function armband28(){
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
 const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
-  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.')
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''

@@ -1958,7 +1958,7 @@ const MID33=[
     home:[{at:[-13.5,9],run:[2,16],open:2},{at:[13.5,11],run:[-1,16],open:1},{at:[.5,17],run:[0,8],open:1}],
     away:[{at:[2.4,5.6]},{at:[-6.5,21]},{at:[1.6,24]},{at:[8.6,21.6]},{at:[-9,-6]},{at:[8,-7]},{at:[-2,-9]},{at:[16,-5]}],speed:[2.7,2]},
   {name:'krycie',message:'Znajdź wolnego partnera',
-    intros:['Rywale kryją jeden na jednego. Kto się urwał?','Każdy nasz ma swojego obrońcę. Prawie każdy.'],
+    intros:['Rywale kryją jeden na jeden. Kto się urwał?','Każdy nasz ma swojego obrońcę. Prawie każdy.'],
     home:[{at:[-9,11]},{at:[4.6,11]},{at:[16.5,8.5],open:2},{at:[1,22]}],
     away:[{at:[.4,5]},{at:[-8,9.4]},{at:[3.8,9.3]},{at:[.6,20.2]},{at:[12.4,18]},{at:[-14,20]}],speed:[2.4,1.4]},
   {name:'zaplecy',message:'Dorzuć za plecy obrony',high:true,
@@ -2596,7 +2596,7 @@ function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   if(kind==='pass')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
-  s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
+  s.quality=['Fatalne','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
   if(contact){
     s.events.at(-1).contact={...contact,power,angle,lift,spin}
@@ -3007,7 +3007,7 @@ function step(s,dt){
     s.message=s.tipped?'Rzut rożny':s.missText
     return
   }
-  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie!';s.kind='rebound';s.rebound=true}
+  if(event==='post'){if(s.last===h)s.frame49=true;s.message='Obramowanie bramki!';s.kind='rebound';s.rebound=true}
   const speed=Math.hypot(b.vx,b.vy,b.vz)
   if(reached53(s))return
   if(s.cooldown<=0&&!s.claim53)anticipate(g,b,dt)
@@ -3050,7 +3050,7 @@ function step(s,dt){
     s.rebound=true
     s.cooldown=.63
     s.kind='rebound'
-    s.message=s.tipped?'Końce palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
+    s.message=s.tipped?'Koniuszkami palców!':spill?'Wypuścił piłkę!':SAVE_TEXT[type]
     s.saveType=type
     s.saveTime=s.time
     s.events.push({kind:'save',save:type})
@@ -3672,7 +3672,7 @@ const KINDS=[
       s.rebound=true
       s.pressing=true
       s.received={vx:Math.sign(o.x-g[0]||1)*7,vy:4,vz:2,spin:0}
-      s.message='Dobitka · bramkarz poza pozycją'
+      s.message='Dobitka · bramkarz źle ustawiony'
       s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!'
     }},
   {name:'overload',base:1,weight:6,max:2,
@@ -3985,7 +3985,7 @@ function buildOwn53(kind,seed=0,shape=[0,0]){
       set(m,x-side*between(4,6),y+1.6);set(n,side*between(12,18),y-between(12,18))
     })
     s.received={vx:-side*12,vy:1.5,vz:-2.2,spin:side*.4}
-    s.message='Główka obronna · wybij '+sideName(side)
+    s.message='Wybij głową · wrzutka '+sideName(side)
     s.hint31='Wybij głową daleko od bramki albo do partnera'
     s.intro='Dośrodkowanie rywali '+sideName(side)+'. Wyskakujesz we własnym polu karnym!'
   }else if(kind==='clear'){
@@ -4156,7 +4156,7 @@ const PASSED33={
 // v53: what a man did in front of his own goal (see guard53.mjs).
 const GUARD53={
   'Zablokowany strzał!':['Rzucasz się pod strzał i blokujesz piłkę ciałem!','Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.'],
-  'Główka do partnera!':['Wygrywasz powietrze i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
+  'Główka do partnera!':['Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.','Czysta główka prosto do kolegi. Wychodzimy z opresji.'],
   'Czyste wyjście z obrony!':['Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.','Żadnej paniki. Celne podanie spod własnej bramki.'],
   'Przechwyt i celne podanie!':['Czytasz podanie, zabierasz piłkę i od razu uruchamiasz partnera!','Przechwyt i pierwsze podanie do przodu. Tak zaczynają się kontry.'],
   'Przechwyt!':['Przecinasz podanie. Akcja rywali skończona.'],
@@ -4223,7 +4223,7 @@ function resultLines(s,score,random){
     else if(shooter && shooter!==s.hero)add('GOL! Partner dopada do odbitej piłki i trafia! '+told50(score),'goal')
     else if(/karnego/.test(s.finish))add('GOL! Pewnie wykorzystany rzut karny. '+told50(score),'goal')
     else if(/woleja/.test(s.finish))add('GOL! Fantastyczny wolej! '+told50(score),'goal')
-    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania i wpada! ':'Trafiasz do siatki! ')+told50(score),'goal')
+    else add('GOL! '+(/słupka|poprzeczki/.test(s.finish)?'Piłka odbija się od obramowania bramki i wpada! ':'Trafiasz do siatki! ')+told50(score),'goal')
     return out
   }
   if(save&&!caught)add({tip:'Bramkarz przenosi piłkę nad poprzeczką!',fingertip:'Bramkarz koniuszkami palców wybija piłkę za słupek!',
@@ -4334,7 +4334,7 @@ const BAD=['Bramkarz broni!','Nad poprzeczką!','Słupek!','Za lekko, bramkarz �
 function lines47(plan,kicks,score){
   return kicks.map(({side,ok,number,tally,mine})=>({minute:120,score:score.slice(),tone:'pen47',side,
     pen47:{side,ok,tally},
-    text:(mine?ok?'Ty trafiasz! ':'Ty nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
+    text:(mine?ok?'Trafiasz! ':'Nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
       (mine?'':(ok?GOOD:BAD)[(number*3+side+(plan.ours.length?plan.ours.filter(Boolean).length:0))%4])}))
 }
 
@@ -4605,7 +4605,7 @@ function spot47(s,{lines,score},plan){
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
     feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
-      {minute:120,score:score.slice(),tone:'you',text:'Teraz Ty. Podchodzisz do piłki na jedenastym metrze…'})})
+      {minute:120,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
 }
 
 return {TYPES,shape31,generate,seedFor,nextInChain,followUp,advanceMatch,proceed,fullTime,extraTime47,over47,rest47,spot47}
@@ -7320,7 +7320,7 @@ const count=(r,test)=>(r.actions||[]).filter(test).length
 const briefs43=[
  {id:'dystans',title:'Uderzaj z daleka',goal:()=>'Celny strzał z 18 m lub dalej',done:r=>count(r,a=>kick(a)&&a.ok&&a.distance>=18)},
  {id:'cel',title:'Zatrudnij bramkarza',goal:n=>'Celne strzały · '+n,done:r=>r.onTarget||0},
- {id:'gol',title:'Skończ akcję',goal:()=>'Twój gol',done:r=>r.goals||0},
+ {id:'gol',title:'Wykończ akcję',goal:()=>'Twój gol',done:r=>r.goals||0},
  {id:'start',title:'Zacznij od pierwszej minuty',goal:()=>'Twój gol do przerwy',done:r=>count(r,a=>a.goal&&a.minute<=45)},
  {id:'asysta',title:'Znajdź kolegę',goal:()=>'Asysta',done:r=>r.assists||0},
  {id:'klepka',title:'Graj piłką',goal:n=>'Celne podania · '+n,done:r=>r.completedPasses||0},
@@ -7593,7 +7593,7 @@ function record(s){
       report.minutes=Math.max(1,s.minute-(career.entry||0))
     }
     if(event.foul||event.injury){
-      report.incident={cue:event.injury&&!event.foul?'injury':event.red||event.yellow?'card':'foul',minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
+      report.incident={cue:event.injury&&!event.foul?'injury':event.red||event.yellow?'card':'foul',minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźnione wejście. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
     }
   }
 }

@@ -21,7 +21,7 @@ const fs=require('node:fs')
  settle(after,{seed:77,score:[2,0],goals:1,assists:1,rating:8,success:3,completedPasses:2,passes:2,shots:2,energyUsed:20,minutes:90,yellows:1,actions:[],timeline:[]})
  after.reportStep='result';after.story??=3
  const asks=[4,86,1048,1300,1335,2045,2060,2072,3000,4000,4006,4110]
- const talk=player();talk.world.talk={cards:[['Gole w sezonie · 8',3],['Forma · 5',3],['Staż w klubie · 30',3],['Gracz meczu · 3',3],['Zrealizowane cele trenera · 2',3],['Profesjonalista · osobowość',2],['Agent · analiza rynku',3]],patience:3,room:4,changes:{},selected:'salary',message:''}
+ const talk=player();talk.world.talk={cards:[['Gole w sezonie · 8',3],['Forma · 5',3],['Staż w klubie · 30',3],['Zawodnik meczu · 3',3],['Zrealizowane cele trenera · 2',3],['Profesjonalista · osobowość',2],['Agent · analiza rynku',3]],patience:3,room:4,changes:{},selected:'salary',message:''}
  const first=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,report:{score:[2,1]}})
  const b=await chromium.launch(exe?{executablePath:exe}:{})
  try{

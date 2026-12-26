@@ -36,7 +36,7 @@ export function negotiate(c,action,key,index){
     const goals=games.reduce((s,g)=>s+g.goals,0)
     const agent=!!c.shop?.staff.agent
     const cards=[['Gole w sezonie · '+goals,goals>=6?3:goals>=2?2:1],['Forma · '+c.form,c.form>=5?3:c.form>0?2:1],
-      ['Staż w klubie · '+w.tenure,w.tenure>=25?3:w.tenure>=10?2:1],['Gracz meczu · '+w.stars,w.stars>=3?3:w.stars?2:1]]
+      ['Staż w klubie · '+w.tenure,w.tenure>=25?3:w.tenure>=10?2:1],['Zawodnik meczu · '+w.stars,w.stars>=3?3:w.stars?2:1]]
     if(c.targets22)cards.push(['Zrealizowane cele trenera · '+c.targets22,Math.min(3,1+c.targets22)])
     const style=activeStyle30(c)
     if(style?.argument)cards.push([style.name+' · osobowość',style.argument])

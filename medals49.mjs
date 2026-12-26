@@ -118,8 +118,8 @@ export function medals49(c,family){
  family('Asysty z rzutów rożnych',s.cornerAssist,[1,10,25])
  family('Asysty z rzutów wolnych',s.freeAssist,[1,10])
  family('Asysty po dośrodkowaniu',s.crossAssist,[1,10,25])
- family('Podania od 25 metrów',s.long,[10,50,250])
- family('Podania otwierające strzał',s.key,[10,50,250])
+ family('Podania na min. 25 metrów',s.long,[10,50,250])
+ family('Kluczowe podania',s.key,[10,50,250])
  family('Celne dośrodkowania',s.cross,[10,50,250])
  family('Celne podania w meczu',s.passGame,[4,7,10])
  family('Udane dryblingi',s.dribble,[10,50,200,500,1000])
@@ -130,8 +130,8 @@ export function medals49(c,family){
  family('Wygrane pięcioma golami',s.five,[1,5,15])
  family('Wygrane finały',s.finals,[1,3,8,15])
  tab('Umiejętności')
- for(const x of styles47)family('Pasek · '+x.name,level47(c.style47?.[x.id]||0),[1,3,5])
- family('Wszystkie paski stylu',Math.min(...styles47.map(x=>level47(c.style47?.[x.id]||0))),[1,3,5])
+ for(const x of styles47)family('Styl gry · '+x.name,level47(c.style47?.[x.id]||0),[1,3,5])
+ family('Wszystkie style gry',Math.min(...styles47.map(x=>level47(c.style47?.[x.id]||0))),[1,3,5])
  family('Style osobowości w grze',size(c.style30),[2,4,8])
  tab('Sezon')
  const grade={}
@@ -143,7 +143,7 @@ export function medals49(c,family){
  family('Sezony ze średnią 8,0',full.filter(l=>mean(l)>=8).length,[1,5])
  family('Sezon bez oceny poniżej 6',full.filter(l=>Math.min(...l)>=6).length)
  family('Wolny, karny i główka w jednym sezonie',s.trio,[1,3])
- family('Lider punktacji kanadyjskiej',honors(c,h=>h.startsWith('Lider G+A')).length,[1,3])
+ family('Lider punktacji kanadyjskiej',honors(c,h=>h.startsWith('Lider kanadyjskiej')).length,[1,3])
  family('Król strzelców i asystent w jednym sezonie',years.filter(a=>a.honors.some(h=>h.startsWith('Król strzelców')||h.startsWith('Kryształowy But'))&&a.honors.some(h=>h.startsWith('Najlepszy asystent'))).length)
  let run=0,best=0,last
  for(const a of years){run=champion(a)?(last===a.season-1?run+1:1):0;if(run)last=a.season;best=Math.max(best,run)}
@@ -167,7 +167,7 @@ export function medals49(c,family){
  family('Znów w pierwszym klubie',!!back)
  family('Z najniższej ligi na szczyt z jednym klubem',years.some((a,i)=>a.tier===1&&years.slice(0,i).some(x=>x.tier>=3&&x.team===a.team)&&years.slice(years.findIndex(x=>x.team===a.team),i).every(x=>x.team===a.team)))
  family('Opaska w różnych klubach',size(s.bands),[1,2,3])
- family('Kochany przez trybuny w różnych klubach',size(s.loved),[1,2,3])
+ family('Ulubieniec trybun w różnych klubach',size(s.loved),[1,2,3])
  family('Sezony z zaufaniem trenera od 85',whole(y=>!y.coach),[1,3,6])
  tab('Kariera')
  family('Kraje, w których grasz w lidze',size(s.lands),[2,3,5])
@@ -175,7 +175,7 @@ export function medals49(c,family){
  family('Sezony z golem',new Set(games.filter(h=>h.goals).map(h=>h.season)).size,[3,8,12,15])
  family('Mistrzostwo po trzydziestym piątym roku życia',years.filter(a=>champion(a)&&c.age-(c.season-a.season)>=35).length)
  family('Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia',(c.highStar||0)>=10&&c.age<23)
- family('Pensja większa od pierwszej (razy)',s.raise,[5,10,50,100])
+ family('Pensja wyższa od pierwszej (razy)',s.raise,[5,10,50,100])
  family('Stan konta w zł',(s.cash||0)*100,[100000,1000000,5000000,10000000])
  tab('Kadra')
  family('Pierwszy mecz w kadrze z golem',!!s.capGoal)
@@ -186,7 +186,7 @@ export function medals49(c,family){
  family('Zawodnik turnieju',honors(c,h=>h.startsWith('Zawodnik turnieju')).length,[1,3])
  tab('Styl życia')
  family('Garderoba',c.shop?.life?.wear,[1,3,6])
- family('Linie butów',size(s.lines),[1,3,5,7])
+ family('Różne modele butów',size(s.lines),[1,3,5,7])
  family('Zużyte pary butów',s.pairs,[1,10,25,50])
  family('Jakość butów',s.quality,[1,2])
  family('Eksperci w sztabie',size(s.experts),[1,2,4])
@@ -201,7 +201,7 @@ export function medals49(c,family){
  family('Udane ryzyko',ev.lucky,[1,10,30])
  family('Odrzucone pokusy',ev.flags?.odmowa,[1,3,5])
  family('Zgłoszona próba ustawienia meczu',!!ev.flags?.zglosil||!!c.arcs21?.[9]?.path.some(p=>p.j===0&&p.index===0))
- family('Przyznanie się przed sędzią',(ev.flags?.fair||0)+(ev.flags?.fairplay||0),[1,3])
+ family('Przyznanie się po niesłusznym golu',(ev.flags?.fair||0)+(ev.flags?.fairplay||0),[1,3])
  family('Mural z twoją twarzą',!!ev.flags?.mural)
  family('Własna biografia',!!ev.flags?.ksiazka)
  // The past careers of the same player on the same phone.
@@ -216,8 +216,8 @@ export function medals49(c,family){
  tab('')
  family.secret=true
  for(const [name,on] of [
-  ['Hat-trick w debiucie',s.debut3],['Trzy razy w słupek lub poprzeczkę w jednym meczu',s.post3],['Od słupka do siatki',s.postGoal],['Pięćdziesiąt razy w obramowanie',s.post>=50],
-  ['Dwa gole z wolnych w jednym meczu',s.twoFree],['Gol przy trzech golach straty i bez porażki',s.back],['Finał wygrany po karnych',s.pensFinal],
+  ['Hat-trick w debiucie',s.debut3],['Trzy razy w słupek lub poprzeczkę w jednym meczu',s.post3],['Od słupka do siatki',s.postGoal],['Pięćdziesiąt razy w słupek lub poprzeczkę',s.post>=50],
+  ['Dwa gole z wolnych w jednym meczu',s.twoFree],['Gol przy trzech golach straty i mecz bez porażki',s.back],['Finał wygrany po karnych',s.pensFinal],
   ['Finał wygrany w podstawowych butach',s.plainFinal],['Najlepszy w finale na ostatnich nogach',s.tired],['Trzy derby z rzędu z golem i wygraną',s.derbyBest>=3],
   ['Opaska przed dziewiętnastymi urodzinami',s.youngCaptain],['Zawodnik meczu w debiucie',s.starDebut],['Zawodnik meczu w finale',s.starFinal],
   ['Mecz na każdej pozycji',size(s.roles)>=4],['Deszcz, śnieg i upał w jednym sezonie',s.skies>=3],

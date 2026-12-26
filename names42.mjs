@@ -47,3 +47,39 @@ export function names42(p){
   p.names42=1
   return p
 }
+// v80: awards, medals and a title that a native reader could not guess. A save keeps
+// them as text (an award may carry „ · …”, a medal its goal „-5”), so the old name moves on.
+const old80=Object.entries({
+  'Gracz klubu':'Najlepszy w klubie','Gracz ligi':'Najlepszy w lidze','Lider G+A':'Lider kanadyjskiej','Nagroda społeczna':'Nagroda za pomoc innym',
+  'Kryształowy':'Zdobywca Kryształowej Piłki','Przyznanie się przed sędzią':'Przyznanie się po niesłusznym golu','Po latach':'Znajomość na lata',
+  'Słowo honoru':'Dotrzymane obietnice','Twarze w mediach':'Wizerunki w mediach','W dobrej kondycji':'Mecze z rzędu z zapasem energii',
+  'Pasek':'Styl gry','Wszystkie paski stylu':'Wszystkie style gry','Podania od 25 metrów':'Podania na min. 25 metrów',
+  'Pierwsze podanie od 25 metrów':'Pierwsze podanie na min. 25 metrów','Podania otwierające strzał':'Kluczowe podania','Dziesiątki z rzędu':'Perfekcyjne występy z rzędu',
+  'Linie butów':'Różne modele butów','Pensja większa od pierwszej (razy)':'Pensja wyższa od pierwszej (razy)','Kochany przez trybuny w różnych klubach':'Ulubieniec trybun w różnych klubach',
+  'Korona strzelców w ostatniej kolejce':'Korona króla strzelców w ostatniej kolejce','Korona strzelców z przewagą dziesięciu goli':'Korona króla strzelców z przewagą dziesięciu goli',
+  'Korony strzelców w różnych rozgrywkach':'Korony króla strzelców w różnych rozgrywkach','Pięćdziesiąt razy w obramowanie':'Pięćdziesiąt razy w słupek lub poprzeczkę',
+  'Gol przy trzech golach straty i bez porażki':'Gol przy trzech golach straty i mecz bez porażki'
+})
+export function name80(s){
+  for(const [from,to] of old80)if(s.startsWith(from)&&/^($| · |-\d+$)/.test(s.slice(from.length)))return to+s.slice(from.length)
+  return s
+}
+export function names80(p){
+  if(p.names80)return p
+  const keys=o=>o&&Object.fromEntries(Object.entries(o).map(([k,v])=>[name80(k),v]))
+  for(const a of p.archive||[]){
+    a.honors=(a.honors||[]).map(name80)
+    if(a.winners)a.winners=keys(a.winners)
+  }
+  if(p.badgeBook)p.badgeBook=keys(p.badgeBook)
+  if(p.badgeNotice)p.badgeNotice=p.badgeNotice.map(name80)
+  if(p.report?.earned)p.report.earned=p.report.earned.map(name80)
+  if(p.log)p.log=p.log.map(l=>typeof l==='string'&&l.startsWith('Odznaki · ')?'Odznaki · '+l.slice(10).split(', ').map(name80).join(', '):l)
+  if(p.titles43){
+    p.titles43.open=(p.titles43.open||[]).map(name80)
+    if(p.titles43.pick)p.titles43.pick=name80(p.titles43.pick)
+  }
+  if(p.vow52?.label)p.vow52.label=name80(p.vow52.label)
+  p.names80=1
+  return p
+}

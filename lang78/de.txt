@@ -1,7 +1,7 @@
 # Polish|de. Made once from the Polish and English texts, corrected by hand since. Then: node lang78.mjs
 Uczeń|Schützling
 Młody z akademii|Akademietalent
-Na końcu treningu|Nach dem Training:
+Pod koniec treningu|Nach dem Training:
 próbuje podkręcić piłkę. Po szóstej próbie zbiera pachołki. Zostało wam dziesięć minut.|versucht, den Ball zu schlenzen. Nach dem sechsten Versuch sammelt er die Hütchen ein. Euch bleiben zehn Minuten.
 Pokaż ustawienie stopy|Fußstellung zeigen
 Zaproś na analizę wideo|Zur Videoanalyse einladen
@@ -28,11 +28,11 @@ Psycholożka|Psychologin
 Po niewykorzystanym karnym omijasz telefon.|Nach dem verschossenen Elfmeter machst du einen Bogen ums Handy.
 pyta, który moment wraca, kiedy zamykasz oczy.|fragt, welcher Moment zurückkommt, wenn du die Augen schließt.
 Opowiedz o rozbiegu|Vom Anlauf erzählen
-Zacznij od reakcji trybun|Mit der Reaktion der Ränge anfangen
+Zacznij od reakcji trybun|Mit der Reaktion der Fans anfangen
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|Im Video siehst du dein Zögern kurz vor dem Schuss. Wie findest du zurück in den Rhythmus?
 Ćwicz jeden krok bez piłki|Einen Schritt ohne Ball üben
 Zmień tempo z bramkarzem|Tempo gegen den Keeper variieren
-Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Von den Rängen ist dir vor allem ein Pfiff geblieben. Du bekommst den Ton des Spiels auf die Kopfhörer.
+Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Vom Publikum ist dir vor allem ein Pfiff im Ohr geblieben. Du bekommst den Ton des Spiels auf die Kopfhörer.
 Wróć do tego momentu|Zu diesem Moment zurückgehen
 Poproś o ćwiczenie w ciszy|Um eine Übung in Stille bitten
 Przed sparingiem znów czujesz napięcie. Masz czas na jeden rytuał.|Vor dem Testspiel spürst du wieder die Anspannung. Du hast Zeit für ein Ritual.
@@ -88,7 +88,7 @@ Po latach juniorzy pytają, czy wrócisz tu jako trener, gdy skończysz grać.|J
 Zaproponuj letni obóz|Ein Sommercamp vorschlagen
 Przedstaw im swojego mentora|Ihnen deinen Mentor vorstellen
 Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.|An der Wand des Vereinsheims hängt schon dein Foto. Darunter ist noch Platz für einen Satz.
-Podziękuj pierwszej drużynie|Der ersten Mannschaft danken
+Podziękuj pierwszej drużynie|Deiner ersten Mannschaft danken
 Napisz dedykację dla dzieci|Den Kindern etwas widmen
 Rywal życia|Ewiger Rivale
 Rywal|Gegner
@@ -103,7 +103,7 @@ Odpowiedz z humorem|Mit Humor antworten
 Zaproś go do rozmowy bez kamer|Zum Gespräch ohne Kameras einladen
 Na gali obaj macie ten sam numer stolika. Organizator chce krótkiego pojedynku na celność.|Bei der Gala habt ihr beide dieselbe Tischnummer. Der Veranstalter will ein kurzes Duell im Zielschießen.
 Zagrajcie dla szkółki|Für die Fußballschule spielen
-Stwórzcie wspólny duet|Gemeinsam als Duo antreten
+Wystąpcie w duecie|Gemeinsam als Duo antreten
 W sieci trwa kłótnia o wasze statystyki. Rywal prosi, żebyście razem ją przerwali.|Im Netz streiten sie über eure Statistiken. Dein Rivale will, dass ihr das zusammen beendet.
 Nagrajcie wspólny apel|Gemeinsamen Aufruf drehen
 Podkreśl wkład obu drużyn|Beide Mannschaften loben
@@ -129,7 +129,7 @@ Zaproponuj własny tytuł|Eigene Schlagzeile vorschlagen
 Poproś drużynę o zdanie|Die Mannschaft fragen
 W artykule pojawia się anonimowa krytyka. Autorka oferuje ci miejsce na odpowiedź.|Im Artikel taucht anonyme Kritik auf. Die Autorin bietet dir Platz für eine Antwort.
 Pokaż pełne nagranie|Die ganze Aufnahme zeigen
-Zapytaj o sprostowanie|Nach einer Richtigstellung fragen
+Poproś o sprostowanie|Nach einer Richtigstellung fragen
 Mija dekada. Na stole leży pierwszy rozdział twojej biografii i stary dyktafon.|Zehn Jahre sind vergangen. Auf dem Tisch liegen das erste Kapitel deiner Biografie und ein altes Aufnahmegerät.
 Przeznacz honorarium na juniorów|Honorar an den Nachwuchs geben
 Przyjmij honorarium|Honorar annehmen
@@ -207,7 +207,7 @@ Po latach na lodówce brakuje miejsca na kolejne zdjęcie. Co zrobicie z pamiąt
 Przygotuj rodzinny album|Ein Familienalbum machen
 Zróbcie wieczór wspomnień|Einen Abend in Erinnerungen schwelgen
 Koperta|Umschlag
-Oficer ds. uczciwości|Integritätsbeauftragter
+Rzecznik etyki|Integritätsbeauftragter
 Ktoś oferuje pieniądze za sprowokowanie rzutu rożnego. Do wiadomości dołącza zdjęcie wejścia do szatni.|Jemand bietet Geld, wenn du absichtlich eine Ecke verschuldest. An der Nachricht hängt ein Foto vom Kabineneingang.
 Zgłoś próbę od razu|Den Versuch sofort melden
 Zabezpiecz wiadomość z kapitanem|Nachricht mit dem Kapitän sichern
@@ -221,7 +221,7 @@ Zaproś klubowego prawnika|Den Vereinsanwalt dazuholen
 Złóż zeznania na miejscu|Sofort vor Ort aussagen
 Przełóż odprawę z trenerem|Besprechung mit dem Trainer verschieben
 W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|Im Netz taucht ein gefälschter Screenshot des Chats auf. Der Verein bereitet eine Stellungnahme vor.
-Autoryzuj chronologię|Den zeitlichen Ablauf freigeben
+Potwierdź przebieg zdarzeń|Den zeitlichen Ablauf freigeben
 Poproś o ochronę świadków|Um Zeugenschutz bitten
 Postępowanie zakończone. Związek proponuje ci udział w szkoleniu debiutantów.|Das Verfahren ist abgeschlossen. Der Verband will dich bei der Schulung der Debütanten dabeihaben.
 Opowiedz o presji|Vom Druck erzählen
@@ -324,7 +324,7 @@ Uderzaj z daleka|Aus der Distanz
 Celny strzał z 18 m lub dalej|Schuss aufs Tor aus 18 m oder mehr
 Zatrudnij bramkarza|Prüf den Keeper
 Celne strzały|Schüsse aufs Tor
-Skończ akcję|Mach ihn rein
+Wykończ akcję|Mach ihn rein
 Twój gol|Dein Tor
 Zacznij od pierwszej minuty|Ab der ersten Minute
 Twój gol do przerwy|Dein Tor vor der Pause
@@ -344,7 +344,7 @@ Wejdź i zmień mecz|Rein und Spiel drehen
 Gol lub asysta z ławki|Tor oder Vorlage als Joker
 Trener przypomina|Der Trainer erinnert
 Zadanie trenera wykonane.|Auftrag des Trainers erfüllt.
-Zadanie trenera przepadło, ale mecz trwa.|Der Auftrag des Trainers ist futsch, aber das Spiel läuft weiter.
+Zadanie trenera przepadło, ale mecz trwa.|Der Auftrag des Trainers ist geplatzt, aber das Spiel läuft weiter.
 Brakuje|Fehlt noch:
 Pierwszy kontrakt|Erster Vertrag
 bez występu|ohne Einsatz
@@ -381,17 +381,17 @@ Nagrywam refren dla kibiców|Ich nehme den Refrain für die Fans auf
 Wolne są trzy szafki. Gdzie zostawiasz torbę?|Drei Spinde sind frei. Wo stellst du deine Tasche ab?
 Obok drugiego debiutanta|Neben dem zweiten Neuling
 Przy tablicy taktycznej|An der Taktiktafel
-Pod flagą fanów|Unter der Fanfahne
+Pod flagą kibiców|Unter der Fanfahne
 Masz kwadrans do pierwszego treningu. Jak go wykorzystasz?|Noch eine Viertelstunde bis zum ersten Training. Was machst du damit?
 Gram z chłopakami w dziadka|Ich spiele mit den Jungs Fünf gegen Zwei
 Pytam o swoje zadania|Ich frage nach meinen Aufgaben
-Podpisuję koszulki pod płotem|Ich signiere Trikots am Zaun
+Podpisuję koszulki przy ogrodzeniu|Ich signiere Trikots am Zaun
 Klub szykuje film o twoim transferze. Co pokażesz?|Der Verein dreht ein Video über deinen Wechsel. Was zeigst du?
 Pierwsze spotkanie z drużyną|Das erste Treffen mit der Mannschaft
 Analizę taktyki ze sztabem|Die Taktikanalyse mit dem Trainerstab
 Spacer po sektorze rodzinnym|Einen Gang durch den Familienblock
-Pierwszy trening za tobą. Ktoś zostawił worek piłek na środku boiska.|Das erste Training ist geschafft. Jemand hat den Ballsack am Mittelkreis vergessen.
-Pomagam młodszym go znieść|Ich trage ihn mit den Jüngeren rein
+Pierwszy trening za tobą. Ktoś zostawił worek piłek na środku boiska.|Das erste Training ist geschafft. Jemand hat das Ballnetz am Mittelkreis vergessen.
+Pomagam młodszym go znieść|Ich trage es mit den Jüngeren rein
 Ustawiam piłki do kolejnych zajęć|Ich lege die Bälle für morgen bereit
 Zanoszę piłki na pokaz dla dzieci|Ich nehme die Bälle für eine Show mit den Kids
 Na prezentacji pytają o cel na ten sezon.|Bei der Vorstellung fragen sie nach deinem Ziel für diese Saison.
@@ -464,7 +464,7 @@ Szukasz swojego stylu|Du suchst noch deinen Stil
 Po twojej asyście łatwiej nam się zrozumieć.|Seit deiner Vorlage verstehen wir uns fast blind.
 Widziałeś mój ruch, zanim ruszyłem. Świetne podanie!|Du hast meinen Laufweg gesehen, bevor ich los bin. Klasse Pass!
 Trzymamy tempo. Pokażę ci się wcześniej przy następnej akcji.|Wir halten das Tempo. Beim nächsten Angriff biete ich mich früher an.
-Dobrze rozdzielasz piłkę. Szukaj mnie między liniami.|Du verteilst die Bälle gut. Such mich zwischen den Linien.
+Dobrze rozdzielasz piłki. Szukaj mnie między liniami.|Du verteilst die Bälle gut. Such mich zwischen den Linien.
 Kilka podań nam uciekło. Spróbujmy krócej.|Ein paar Pässe sind uns versprungen. Lass uns kürzer spielen.
 Zacznijmy od prostych piłek po ziemi.|Fangen wir mit einfachen flachen Bällen an.
 Twój odbiór dał nam chwilę oddechu.|Dein Ballgewinn hat uns Luft verschafft.
@@ -547,15 +547,15 @@ Rywale ustawiają się niżej.|Der Gegner steht jetzt tiefer.
 Faul w środku pola. Sędzia uspokaja obu kapitanów.|Foul im Mittelfeld. Der Schiedsrichter beruhigt beide Kapitäne.
 Gramy już prawie całym zespołem na połowie rywali!|Fast die ganze Mannschaft steht jetzt in der gegnerischen Hälfte!
 Trener wpuszcza dodatkowego napastnika.|Der Trainer bringt einen weiteren Stürmer.
-Trybuny niosą nas do przodu. Potrzebujemy gola!|Die Ränge tragen uns nach vorne. Wir brauchen ein Tor!
+Trybuny niosą nas do przodu. Potrzebujemy gola!|Das Publikum trägt uns nach vorne. Wir brauchen ein Tor!
 Długa piłka w pole karne. Szukamy wyrównania!|Langer Ball in den Strafraum. Wir drängen auf den Ausgleich!
 Pilnujemy wyniku. Rywale podchodzą coraz wyżej.|Wir verwalten die Führung. Der Gegner rückt immer weiter auf.
-Trener wpuszcza obrońcę i każe trzymać linię.|Der Trainer bringt einen Verteidiger und will die Linie halten.
+Trener wpuszcza obrońcę i każe trzymać linię.|Der Trainer bringt einen Verteidiger, die Kette soll die Linie halten.
 Szanujemy piłkę przy linii bocznej. Czas gra dla nas.|Wir halten den Ball an der Seitenlinie. Die Zeit spielt für uns.
 Rywale rzucają wszystkie siły do ataku!|Der Gegner wirft alles nach vorne!
 Jeden gol rozstrzygnie ten mecz.|Ein Tor wird dieses Spiel entscheiden.
 Obie drużyny ruszają po zwycięstwo!|Beide Mannschaften gehen auf Sieg!
-Nerwowo na ławkach. Nikt nie chce się cofnąć.|Nervosität auf den Bänken. Keiner will zurückweichen.
+Nerwowo na ławkach. Nikt nie chce się cofnąć.|Nervosität auf beiden Bänken. Keiner will zurückstecken.
 Lob nad rywalem prosto do partnera! Pressing rozbity.|Über den Gegenspieler gelupft, genau zum Mitspieler! Das Pressing ist ausgehebelt.
 Miękko, górą, nad doskakującym rywalem. Gramy dalej!|Gefühlvoll über den anlaufenden Gegner. Weiter geht’s!
 Dorzucasz piłkę za plecy obrony. Partner jest szybszy!|Du hebst den Ball hinter die Abwehr. Dein Mitspieler ist schneller!
@@ -582,7 +582,7 @@ GOL! Partner dopada do odbitej piłki i trafia!|TOR! Dein Mitspieler staubt ab!
 GOL! Pewnie wykorzystany rzut karny.|TOR! Den Elfmeter sicher verwandelt.
 GOL! Fantastyczny wolej!|TOR! Was für eine Direktabnahme!
 GOL!|TOR!
-Piłka odbija się od obramowania i wpada!|Der Ball springt vom Aluminium ins Tor!
+Piłka odbija się od obramowania bramki i wpada!|Der Ball springt vom Aluminium ins Tor!
 Trafiasz do siatki!|Du netzt ein!
 Bramkarz przenosi piłkę nad poprzeczką!|Der Keeper lenkt den Ball über die Latte!
 Bramkarz koniuszkami palców wybija piłkę za słupek!|Mit den Fingerspitzen lenkt der Keeper den Ball um den Pfosten!
@@ -607,16 +607,16 @@ Obrońca nie daje się minąć. Tracimy piłkę.|Der Verteidiger lässt dich nic
 Odbierasz piłkę! Świetna interwencja.|Du gewinnst den Ball! Starke Aktion.
 Brak kontaktu|Kein Kontakt
 Nie trafiasz w piłkę. Tracimy szansę.|Du haust über den Ball. Chance vertan.
-Rywal doskakuje i odbiera ci piłkę.|Der Gegner geht drauf und nimmt dir den Ball ab.
+Rywal doskakuje i odbiera ci piłkę.|Der Gegner setzt nach und nimmt dir den Ball ab.
 Partner przyjmuje piłkę i rozgląda się za kolejnym podaniem.|Dein Mitspieler nimmt den Ball an und sucht die nächste Anspielstation.
 Rywale tracą piłkę.|Ballverlust beim Gegner.
 Rywal mija cię i wychodzi sam na sam…|Der Gegner geht an dir vorbei und ist allein vor dem Tor…
 i pewnie wykańcza. Gol dla rywali.|und schließt eiskalt ab. Tor für den Gegner.
-strzela przy słupku. Gol dla rywali.|trifft neben den Pfosten. Tor für den Gegner.
+strzela przy słupku. Gol dla rywali.|trifft genau ins Eck. Tor für den Gegner.
 ale nasz bramkarz broni strzał!|aber unser Keeper hält!
 i uderza obok bramki.|und schießt am Tor vorbei.
 Partner uderza, ale nie zdobywa bramki.|Dein Mitspieler schießt, trifft aber nicht.
-Koniec akcji. Wracamy do ustawienia.|Angriff vorbei. Zurück in die Ordnung.
+Koniec akcji. Wracamy do ustawienia.|Angriff vorbei. Zurück in die Grundordnung.
 Partner rusza z piłką środkiem boiska.|Dein Mitspieler geht mit dem Ball durch die Mitte.
 Piłka wraca do ciebie tuż przed polem karnym!|Der Ball kommt zu dir zurück, kurz vor dem Strafraum!
 Sędzia rozpoczyna mecz.|Der Schiedsrichter pfeift an.
@@ -636,7 +636,6 @@ pozostało|noch
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś|Hol dir den nächsten Stern. Bei der Unterschrift hattest du
 Trener oczekuje 55 pkt zaufania. Przedwczesna prośba kosztuje 2 pkt.|Der Trainer erwartet 55 Punkte Vertrauen. Zu früh gefragt kostet 2 Punkte.
 Staż w klubie|Zeit im Verein
-Gracz meczu|Mann des Spiels
 Zrealizowane cele trenera|Erfüllte Ziele des Trainers
 osobowość|Persönlichkeit
 analiza rynku|Marktanalyse
@@ -773,7 +772,7 @@ Wierność klubowi|Vereinstreue
 Mistrz kraju|Meister
 Mistrzostwo najwyższej ligi|Meister der höchsten Liga
 Korona króla strzelców|Torjägerkrone
-Kryształowy|Kristallkönig
+Zdobywca Kryształowej Piłki|Kristallkönig
 Odbiór rywala|Vom Ball getrennt
 Obrońca zamyka drogę|Verteidiger macht dicht
 Mijasz obrońcę|Vorbei am Mann
@@ -986,7 +985,7 @@ Usiądź obok kapitana|Neben den Kapitän setzen
 Pomóż przy bagażach|Beim Gepäck helfen
 Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|Der Kapitän verrät: Die Neuen planen die Route für den Morgenspaziergang. Diesmal regnet es.
 Zaplanuj krótką pętlę|Eine kurze Runde planen
-Zaproponuj rozruch w hotelu|Im Hotel locker aktivieren
+Zaproponuj rozruch w hotelu|Anschwitzen im Hotel vorschlagen
 Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|Der Teammanager weiß noch, dass du mit den Taschen geholfen hast. Du darfst dir eine von zwei Trainingsnummern aussuchen.
 Wybierz numer z debiutu|Die Nummer vom Debüt nehmen
 Ustąp pierwszeństwa juniorowi|Einem Junior den Vortritt lassen
@@ -1021,7 +1020,7 @@ W pudełku znajdujesz kartkę z celami sprzed debiutu. Jeden punkt wciąż czeka
 Dopisz nowy plan|Neues Ziel notieren
 Pokaż listę przyjacielowi|Die Liste dem Freund zeigen
 Powrót do biegu|Wieder laufen
-Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.|Zum ersten Mal nach der Verletzung machst du ein volles Training durch. Der Physiotherapeut schlägt noch einen Test vor.
+Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.|Zum ersten Mal nach der Verletzung machst du das komplette Training mit. Der Physiotherapeut schlägt noch einen Test vor.
 Sprawdź zwroty|Drehungen testen
 Wybierz spokojną regenerację|Ruhige Regeneration wählen
 Test pokazał niewielką różnicę między nogami. Sztab planuje kolejny tydzień.|Der Test zeigt einen kleinen Unterschied zwischen den Beinen. Der Trainerstab plant die nächste Woche.
@@ -1067,7 +1066,7 @@ Pokaż, gdzie spodziewasz się dobitki|Zeigen, wo der Abpraller hinkommt
 W sparingu słyszysz wasze hasło. Obrońca też je rozpoznał.|Im Testspiel hörst du euer Kommando. Der Verteidiger kennt es inzwischen auch.
 Zmień hasło na gest|Geste statt Kommando
 Zróbcie z tego pułapkę|Eine Falle daraus machen
-Po treningu kolega przynosi mapę twoich strzałów. Wie, gdzie najczęściej spada piłka.|Nach dem Training bringt dir ein Mitspieler die Karte deiner Schüsse. Er weiß, wo die Bälle meistens landen.
+Po treningu kolega przynosi mapę twoich strzałów. Wie, gdzie najczęściej spada piłka.|Nach dem Training zeigt dir ein Mitspieler die Grafik mit deinen Schüssen. Er weiß, wo die Bälle meistens landen.
 Ćwiczcie dobitki|Nachschüsse üben
 Oddaj mu pierwszą próbę|Ihm den ersten Versuch lassen
 Minuta szczegółów|Eine Minute Details
@@ -1121,7 +1120,7 @@ Podczas spaceru dzieci proszą o wejście do tunelu.|Beim Rundgang wollen die Ki
 Ustawcie się jak przed meczem|Aufstellen wie vor dem Spiel
 Oddaj głos kapitanowi juniorów|Den Juniorenkapitän reden lassen
 Ostatni gasi światło|Der Letzte macht’s Licht aus
-Po treningu zostajesz sam z workiem piłek. Fizjoterapeutka patrzy na zegarek.|Nach dem Training bleibst du mit dem Ballsack allein. Die Physiotherapeutin schaut auf die Uhr.
+Po treningu zostajesz sam z workiem piłek. Fizjoterapeutka patrzy na zegarek.|Nach dem Training bleibst du mit dem Ballnetz allein. Die Physiotherapeutin schaut auf die Uhr.
 Zamień strzały na rozciąganie|Statt Schüssen dehnen
 Zostań na pięć prób|Noch fünf Versuche machen
 Po kilku dniach dołącza do ciebie połowa drużyny.|Ein paar Tage später macht die halbe Mannschaft mit.
@@ -1185,7 +1184,7 @@ nie przepuść rywali|lass keinen vorbei
 Rzut karny|Elfmeter
 Wolej|Volley
 piłka spada przed polem karnym|der Ball kommt vor dem Strafraum runter
-Krytyczny błąd|Völlig verzogen
+Fatalne|Völlig daneben
 Nieudane|Misslungen
 Przeciętne|Mäßig
 Dobre|Gut
@@ -1206,10 +1205,9 @@ Po słupku obok bramki|Vom Pfosten ins Aus
 Po poprzeczce poza bramką|Von der Latte drüber
 Nad poprzeczką|Übers Tor
 Obok bramki|Am Tor vorbei
-Obramowanie!|Aluminium!
+Obramowanie bramki!|Aluminium!
 Chwyt|Gefangen
-Końce palców!|Fingerspitzen!
-Wypuścił piłkę!|Abprallen lassen!
+Wypuścił piłkę!|Lässt prallen!
 Blok|Geblockt
 Dobitka!|Abstauber!
 Przechwyt!|Abgefangen!
@@ -1234,7 +1232,7 @@ mecz pauzy|ein Spiel gesperrt
 Strzał na bramkę|Torschuss
 Podanie w środku pola|Pass im Mittelfeld
 Pojemność nieznana|Kapazität unbekannt
-do 20 gier|max. 20 Spiele
+do 20 meczów|max. 20 Spiele
 Poziom ligi|Liganiveau
 Spełniony|Erfüllt
 lub 2.|oder 2.
@@ -1254,7 +1252,7 @@ Staż|Erfahrung
 Gracz|Spieler
 Bez utraty zaufania przy prośbie o transfer|Kein Vertrauensverlust, wenn du um einen Wechsel bittest
 Brak klauzuli|Keine Klausel
-Seria w klubie|Serie im Verein
+Seria wygranych|Serie im Verein
 Za występ|Pro Einsatz
 Za każdą bramkę|Pro Tor
 Za każdą asystę|Pro Vorlage
@@ -1326,7 +1324,7 @@ występy|Einsätze
 Relacje w klubie|Beziehungen im Verein
 Kto w ciebie wierzy i jak zbudować zaufanie|Wer an dich glaubt und wie du Vertrauen aufbaust
 Zbuduj zaufanie|Vertrauen aufbauen
-Życie|Leben
+Życie|Privat
 Życie prywatne|Privatleben
 Wolny wieczór: bliscy, drużyna albo nauka|Freier Abend: Familie, Mannschaft oder Lernen
 Finanse|Finanzen
@@ -1401,7 +1399,6 @@ Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|Neue Fans starten
 Skąd te oferty?|Woher die Angebote?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|Die Vereine schauen auf Tore, Vorlagen, Bewertungen, Auszeichnungen und das Niveau deiner Liga. Eine starke Saison lockt größere Klubs an, auch wenn dein OVR noch niedrig ist. Je größer der Abstand zwischen der Stärke des Vereins und deinem OVR, desto kleiner deine Rolle zu Beginn. Über jeden Vertrag kannst du vor der Unterschrift verhandeln.
 Rozgrywki|Wettbewerbe
-złoty but|Goldener Schuh
 Historia świata|Welthistorie
 Historia klubu|Vereinshistorie
 Historia kadry|Länderspielhistorie
@@ -1425,10 +1422,10 @@ Grupa|Gruppe
 Pkt|Pkt
 Bramki|Tore
 Przesuń tabelę w bok, by zobaczyć pełny bilans.|Schieb die Tabelle zur Seite, um die ganze Bilanz zu sehen.
-Każdy zespół gra|Jedes Team macht
+Każdy zespół gra|Jedes Team bestreitet
 meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.|Spiele. Die ersten acht stehen im Achtelfinale. Die Plätze 9–24 gehen in die Play-offs.
 Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|Prognose nach aktuellem Ranking. Der Landespokalsieger hat Vorrang im Kontinentalpokal, wenn er nicht in der Elite-Liga spielt.
-Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.|Platz 1–2 steigt auf. In den Halbfinals spielen der 3. gegen den 6. und der 4. gegen den 5. Der Finalsieger steigt auf.
+Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.|Die Plätze 1–2 steigen auf. In den Halbfinals spielt der 3. gegen den 6. und der 4. gegen den 5. Der Finalsieger steigt auf.
 Ranking krajów|Länderranking
 Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.|Die Vereine holen Punkte in den europäischen Pokalen. Je besser das Land steht, desto eher bekommt es in der nächsten Saison Plätze in der Elite-Liga.
 Terminarz|Spielplan
@@ -1441,12 +1438,12 @@ Brak wyników w tej klasyfikacji.|Keine Einträge in dieser Rangliste.
 Archiwum sezonów|Saisonarchiv
 Historia|Historie
 Ocena ogólna|Gesamtstärke
-Jeden dotyk decyduje o karierze|Ein Kontakt entscheidet Karrieren
+Jeden dotyk decyduje o karierze|Ein Ballkontakt entscheidet Karrieren
 Rozpocznij karierę|Karriere starten
 Kapitan klubu|Vereinskapitän
 Symuluj mecz|Spiel simulieren
 Wznów mecz|Weiterspielen
-Graj mecz|Spiel starten
+Zagraj mecz|Spiel starten
 Karnacja|Hautton
 Jasna|Hell
 Brzoskwiniowa|Pfirsich
@@ -1498,7 +1495,7 @@ Kolejny trening po następnej kolejce ligowej.|Das nächste Training gibt es nac
 Testy klubowe|Probetraining
 Akademia|Akademie
 Koszt 18%|Kostet 18%
-Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.|Das Probetraining ist vorbei. Mach das Testspiel, um Angebote von Vereinen zu bekommen.
+Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.|Das Probetraining ist vorbei. Jetzt noch das Testspiel, dann kommen die Angebote der Vereine.
 Rozpocznij sparing|Testspiel starten
 Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.|Drei Versuche pro Fähigkeit. Zum Schluss kommt ein Testspiel.
 Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.|Eine Einheit pro Spieltag. Die Energie wird zu Beginn abgezogen. Das Potenzial wächst nach guten Saisons.
@@ -1520,7 +1517,7 @@ Do następnego meczu|Bis zum nächsten Spiel
 Jak to działa?|Wie geht das?
 Kapitan zarabia dodatkowe 100 zł za występ. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Der Kapitän verdient pro Einsatz 100 zł extra. Beim Zielen kann er einen Mitspieler um bis zu 6 Meter verschieben.
 Powołanie|Nominierung
-W formie na kadrę|Form für die Nationalelf
+Reprezentacyjna forma|Form für die Nationalelf
 Warunki spełnione|Bedingungen erfüllt
 Forma ligowa|Ligaform
 Na pierwszym i drugim poziomie wystarczy 45 pkt reputacji lub średnia 8,0 z ostatnich pięciu występów ligowych. Na trzecim poziomie powołanie jest niedostępne niezależnie od kraju. Liczą się umiejętności, forma, gole, popularność, kibice i sponsorzy. Zaufanie selekcjonera liczy się przy wyborze kapitana.|In der ersten und zweiten Liga reichen 45 Punkte Ansehen oder ein Schnitt von 8,0 aus den letzten fünf Ligaeinsätzen. Aus der dritten Liga wird niemand nominiert, egal in welchem Land. Es zählen Fähigkeiten, Form, Tore, Bekanntheit, Fans und Sponsoren. Das Vertrauen des Nationaltrainers zählt bei der Wahl des Kapitäns.
@@ -1541,9 +1538,9 @@ Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Erreiche alle drei Zi
 Stałe fragmenty w klubie|Standards im Verein
 Ty wykonujesz|Du trittst an
 twój wynik|dein Wert
-próg|Hürde
+próg|Schwelle
 Bez kosztów|Kostenlos
-Widzieliście się niedawno|Ihr habt euch erst gesehen
+Widzieliście się niedawno|Ihr habt euch gerade erst gesehen
 Ostatnio|Zuletzt
 mecz temu|Spiel her
 mecze temu|Spiele her
@@ -1576,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Wie funktioniert die Freizeit?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Zwischen den Spielen hast du einen freien Abend: für die Familie, für einen Mitspieler oder zum Lernen. Die Bindung zur Familie leidet nach 8 Spielen ohne Treffen, die zu Igor nach 10, eine Beziehung schon nach 4. Bei null ist die Beziehung vorbei.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Ab 18 Jahren und 65 Punkten könnt ihr zusammenziehen. Nach zwei Saisons und mit 85 Punkten kannst du ihr einen Antrag machen. Eine Ehe bringt 2 Punkte Moral nach jedem Spiel.
-Styl gry zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Auch dein Spielstil verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Auch dein Spielstil verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
 Znacie się z poprzedniego klubu|Ihr kennt euch vom letzten Verein
 W klubie od sezonu|Im Verein seit der Saison
 Zapamięta cię, gdy odejdzie do większego klubu|Er wird an dich denken, wenn er zu einem größeren Verein geht
@@ -1596,14 +1593,14 @@ Jeden wieczór|Ein Abend
 bliscy albo szatnia|Familie oder Kabine
 Od 70 pkt|Ab 70 Punkten
 Jak działa szatnia?|Was zählt in der Kabine?
-To prawdziwi zawodnicy twojego klubu. Po transferze poznajesz nową szatnię, a przyjaźnie od 70 pkt zostają z tobą na zawsze. Twój gol to dla rywala o miejsce kolejny mecz na ławce, dlatego jego sympatię trudno utrzymać. Więź stygnie po 14 meczach bez kontaktu.|Das sind die echten Spieler deines Vereins. Nach einem Wechsel lernst du eine neue Kabine kennen, Freundschaften ab 70 Punkten bleiben dir für immer. Für den Konkurrenten auf deiner Position heißt dein Tor wieder ein Spiel auf der Bank, deshalb ist seine Sympathie schwer zu halten. Eine Bindung kühlt nach 14 Spielen ohne Kontakt ab.
+To prawdziwi zawodnicy twojego klubu. Po transferze poznajesz nową szatnię, a przyjaźnie od 70 pkt zostają z tobą na zawsze. Twój gol to dla rywala o miejsce kolejny mecz na ławce, dlatego jego sympatię trudno utrzymać. Więź stygnie po 14 meczach bez kontaktu.|Das sind die echten Spieler deines Vereins. Nach einem Wechsel lernst du eine neue Kabine kennen, Freundschaften ab 70 Punkten bleiben dir für immer. Für den Konkurrenten auf deiner Position bedeutet jedes deiner Tore noch ein Spiel auf der Bank, deshalb ist seine Sympathie schwer zu halten. Eine Bindung kühlt nach 14 Spielen ohne Kontakt ab.
 Media dopiero cię poznają|Die Medien lernen dich gerade erst kennen
 Trzy podobne odpowiedzi budują wizerunek|Drei ähnliche Antworten prägen dein Image
 Jak działa wizerunek?|Wie funktioniert das Image?
 Nie ma złych odpowiedzi. Ta sama postawa działa jednak inaczej po wygranej i po porażce. Kibice zapamiętują obietnice, a każdy wizerunek otwiera własną historię.|Falsche Antworten gibt es nicht. Aber dieselbe Haltung wirkt nach einem Sieg anders als nach einer Niederlage. Die Fans merken sich Versprechen, und jedes Image öffnet eine eigene Geschichte.
 Gotowy do gry|Einsatzbereit
 Zdrowie|Gesundheit
-Pauzy w karierze|Zwangspausen
+Opuszczone mecze|Zwangspausen
 Pauza|Gesperrt
 Mecze z zapasem energii|Spiele mit Energiereserve
 Jak dłużej utrzymać szybkość?|Wie bleibst du länger schnell?
@@ -1726,7 +1723,7 @@ od teraz kibice +1 za każdym razem|ab jetzt jedes Mal Fans +1
 Repertuar cieszynek|Jubelrepertoire
 Dom rodzinny|Elternhaus
 Pierwsze lata na swoim|Die ersten Jahre allein
-Pełnia kariery|Blüte der Karriere
+Pełnia kariery|Bestes Fußballalter
 Po trzydziestce|Über dreißig
 Spokojna|Ruhig
 Zwykłe wieczory dają 3 pkt więcej|Ganz normale Abende bringen 3 Punkte mehr
@@ -1802,7 +1799,7 @@ Oprawcie jeden kadr w ramkę|Ein Standbild einrahmen
 Wyślij nagranie klubowi|Das Video dem Verein schicken
 Gola nie było. Tata czeka w deszczu pod bramą, trzyma kanapki i mówi, że widział twój powrót do obrony.|Kein Tor heute. Papa wartet im Regen am Ausgang, hat belegte Brote dabei und sagt, er habe deinen Sprint nach hinten gesehen.
 Pogadajcie w drodze do domu|Auf dem Heimweg reden
-Obiecaj następny raz|Fürs nächste Mal versprechen
+Obiecaj następny raz|Fürs nächste Mal eins versprechen
 Gol w następnym meczu: rodzina +8 i morale|Tor im nächsten Spiel: Familie +8 und Moral
 Szkoła i szatnia|Schule und Kabine
 Klasówka z matematyki wypada w dzień wyjazdu. Wychowawczyni proponuje, żebyś napisał ją wcześniej.|Die Matheklausur fällt auf den Tag der Auswärtsfahrt. Deine Klassenlehrerin schlägt vor, dass du sie vorher schreibst.
@@ -1952,7 +1949,7 @@ Kartony|Umzugskisten
 Kartony stoją jeszcze zamknięte.|Die Kisten sind noch zu.
 nie ma tu ani pracy, ani znajomych.|hat hier weder Arbeit noch Freunde.
 Szukajcie pracy razem|Zusammen Arbeit suchen
-Spróbujcie na odległość|Es mit Fernbeziehung versuchen
+Spróbujcie na odległość|Es mit einer Fernbeziehung versuchen
 wraca z pierwszego dnia w nowej pracy i zna już trzy słowa, których nie ma w żadnym słowniku.|kommt vom ersten Tag im neuen Job und kennt schon drei Wörter, die in keinem Wörterbuch stehen.
 Zapiszcie się na wspólny kurs|Zusammen einen Kurs belegen
 Zaproście nowych znajomych|Die neuen Bekannten einladen
@@ -2001,7 +1998,7 @@ odpowiada: „Spóźnia się na kolację”.|antwortet: „Zu spät zum Essen ko
 Zjedz jutro śniadanie w przedszkolu|Morgen im Kindergarten mitfrühstücken
 Zaproś całą grupę na stadion|Die ganze Gruppe ins Stadion einladen
 wychodzi z tobą na murawę. Ściska twoją rękę mocniej niż kapitan rywali.|läuft mit dir auf den Rasen ein und drückt deine Hand fester als der gegnerische Kapitän.
-Zróbcie rundę przy trybunach|Eine Runde an den Rängen vorbei drehen
+Zróbcie rundę przy trybunach|Eine Runde durchs Stadion drehen
 Pokaż, gdzie siedzą dziadkowie|Zeigen, wo Oma und Opa sitzen
 Przez 8 meczów energia −3, potem morale +1 po meczu|8 Spiele lang Energie −3, danach Moral +1 nach dem Spiel
 Święta|Weihnachten
@@ -2202,7 +2199,7 @@ w karierze|deiner Karriere
 Nie udało się zapisać przebiegu meczu|Der Spielverlauf konnte nicht gespeichert werden
 Druga żółta! Opuszczasz boisko.|Gelb-Rot! Du musst vom Platz.
 Czerwona kartka! Gramy w osłabieniu.|Rote Karte! Wir sind in Unterzahl.
-Spóźniony odbiór. Żółta kartka.|Zu spät im Zweikampf. Gelbe Karte.
+Spóźnione wejście. Żółta kartka.|Zu spät im Zweikampf. Gelbe Karte.
 Trener musi cię zmienić.|Der Trainer muss dich auswechseln.
 Faul przy odbiorze.|Foul im Zweikampf.
 Moja drużyna|Mein Team
@@ -2248,7 +2245,7 @@ naciągnij strzałkę|zieh den Pfeil auf
 Piłka w powietrzu|Ball in der Luft
 uderz z woleja|nimm ihn volley
 Pod bramką|Vorm Tor
-strzelaj albo podaj do partnera|schieß oder pass zum Mitspieler
+strzelaj albo podaj do partnera|schieß oder spiel den Mitspieler an
 Naciągnij strzałkę w stronę bramki lub partnera|Zieh den Pfeil zum Tor oder zum Mitspieler
 Obrona|Abwehr
 odbierz piłkę przed linią|hol den Ball vor der Linie
@@ -2264,7 +2261,7 @@ Moc|Kraft
 Mijasz obrońcę!|Vorbei am Mann!
 Trener daje znak. Wchodzisz z ławki!|Der Trainer winkt. Du wirst eingewechselt!
 Pod polem karnym|Vor dem Strafraum
-strzelaj lub podaj|schieß oder pass
+strzelaj lub podaj|schieß oder spiel ab
 Rzut rożny dla nas po interwencji bramkarza.|Ecke für uns nach der Parade des Keepers.
 Ostatnia szansa!|Letzte Chance!
 Ambitny|Ehrgeizig
@@ -2357,7 +2354,7 @@ Kontra 4 na 3, podaj|Konter 4 gegen 3, spiel ab
 Kontra! Czterech naszych na trzech rywali!|Konter! Vier von uns gegen drei!
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Ball im Mittelfeld abgefangen, wir sind in Überzahl. Die Flügel sind frei!
 Znajdź wolnego partnera|Freien Mann finden
-Rywale kryją jeden na jednego. Kto się urwał?|Der Gegner deckt Mann gegen Mann. Wer hat sich gelöst?
+Rywale kryją jeden na jeden. Kto się urwał?|Der Gegner deckt Mann gegen Mann. Wer hat sich gelöst?
 Każdy nasz ma swojego obrońcę. Prawie każdy.|Jeder von uns hat seinen Bewacher. Fast jeder.
 Dorzuć za plecy obrony|Ball hinter die Kette
 Linia obrony rywali stoi prawie na środku boiska. Za nią same wolne metry!|Die gegnerische Kette steht fast an der Mittellinie. Dahinter nur grüne Wiese!
@@ -2388,7 +2385,7 @@ Weź na siebie rozegranie|Den Spielaufbau übernehmen
 Przećwiczcie ruch bez piłki|Laufwege ohne Ball üben
 Druga szansa|Zweite Chance
 Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.|Die Physiotherapeutin markiert im Kalender deine ersten Spiele nach der Verletzung. Sie schlägt ein Belastungstagebuch vor.
-Zachowaj zapas energii|Dir die Kräfte einteilen
+Zachowaj zapas energii|Die Kräfte einteilen
 Skup się na leczeniu|Ganz auf die Reha setzen
 Występy zakończone z energią min. 40%|Spiele mit mind. 40% Energie beendet
 Własne boisko|Ein eigener Platz
@@ -2411,8 +2408,8 @@ Kapitan pokazuje nagranie z końcówki. Zabrakło jednego kroku, by przeciąć p
 Obiecaj więcej wygranych pojedynków|Mehr gewonnene Zweikämpfe versprechen
 Zaproponuj zmianę krycia|Eine andere Zuordnung vorschlagen
 Nowy lider|Neuer Anführer
-Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak dać ostatnie podanie.|Der Routinier bittet dich um Hilfe mit den jungen Flügelspielern. Du sollst ihnen zeigen, wie man den letzten Pass spielt.
-Postaw sobie cel asyst|Dir ein Vorlagenziel setzen
+Weteran prosi cię o pomoc z młodymi skrzydłowymi. Chce, żebyś pokazał im, jak zagrać ostatnie podanie.|Der Routinier bittet dich um Hilfe mit den jungen Flügelspielern. Du sollst ihnen zeigen, wie man den letzten Pass spielt.
+Postaw sobie cel asyst|Ein Vorlagenziel setzen
 Poprowadź odprawę|Die Besprechung leiten
 Pod flagą|Für dein Land
 Selekcjoner szuka kogoś, komu może zaufać w ważnych momentach. Pyta o regularność także poza kadrą.|Der Nationaltrainer sucht einen, auf den er sich in großen Momenten verlassen kann. Er fragt, ob du auch im Verein konstant lieferst.
@@ -2461,14 +2458,14 @@ Dzieci z rodzinnego sektora wybrały twój występ miesiąca. Jak odbierzesz nag
 Kup dzieciom bilety na wyjazd|Den Kindern Karten fürs Auswärtsspiel kaufen
 Zabierz na scenę kolegów|Die Kollegen mit auf die Bühne nehmen
 Reporterka wraca z pustą kartą do głosowania. „Który występ mam pokazać dzieciom?”|Die Reporterin kommt mit einem leeren Stimmzettel zurück. „Welchen Auftritt soll ich den Kindern zeigen?”
-Kapitan puszcza powtórki twoich odbiorów. Młodzi obrońcy proszą o lekcję.|Der Kapitän zeigt deine Ballgewinne in der Wiederholung. Die jungen Verteidiger wollen eine Lehrstunde.
+Kapitan puszcza powtórki twoich odbiorów. Młodzi obrońcy proszą o lekcję.|Der Kapitän zeigt deine Ballgewinne in der Wiederholung. Die jungen Verteidiger wollen Nachhilfe.
 Zamów analizę pojedynków dla zespołu|Eine Zweikampfanalyse fürs Team bestellen
 Pokaż ustawienie na odprawie|Das Stellungsspiel in der Besprechung zeigen
 Na tablicy kapitan rysuje lukę w kryciu. Po twojej stronie znów zabrakło odbioru.|Der Kapitän malt die Lücke in der Deckung an die Tafel. Auf deiner Seite fehlte wieder der Ballgewinn.
 Skrzydłowy po twojej asyście pierwszy przybiega ci podziękować. Chce zachować tę chwilę.|Nach deiner Vorlage kommt der Flügelspieler als Erster angerannt und bedankt sich. Diesen Moment will er behalten.
 Podaruj mu oprawione zdjęcie|Ihm ein gerahmtes Foto schenken
 Nagrajcie wspólny wywiad|Ein gemeinsames Interview geben
-Na treningu młodzi skrzydłowi tworzą pary bez ciebie. Weteran czeka na twoją reakcję.|Im Training bilden die jungen Flügelspieler ihre Paare ohne dich. Der Routinier wartet, was du tust.
+Na treningu młodzi skrzydłowi tworzą pary bez ciebie. Weteran czeka na twoją reakcję.|Im Training bilden die jungen Flügelspieler ihre Paare ohne dich. Der Routinier wartet ab, was du tust.
 Selekcjoner włącza nagrania twoich występów. Prosi o materiał dla debiutantów.|Der Nationaltrainer lässt Szenen deiner Auftritte laufen. Er will Material für die Debütanten.
 Sfinansuj warsztaty dla młodzieży|Einen Workshop für die Jugend bezahlen
 Opowiedz o presji debiutu|Vom Druck beim Debüt erzählen
@@ -2477,7 +2474,7 @@ Kibice przynoszą do klubu transparent z twoim numerem. Chcą oddać go na aukcj
 Podbij stawkę na rzecz fundacji|Das Gebot für die Stiftung hochtreiben
 Dołóż podpis całej drużyny|Das ganze Team unterschreiben lassen
 Na trybunie zwinięto transparent. Kibice pamiętają, co zapowiedziałeś po pucharowym wieczorze.|Auf den Rängen ist das Banner eingerollt. Die Fans wissen noch, was du nach dem Pokalabend angekündigt hast.
-Poproś o drugą próbę|Neuen Versuch erbitten
+Poproś o drugą próbę|Um einen zweiten Versuch bitten
 Przyznaj się do błędu i zamknij temat|Den Fehler zugeben und das Thema abhaken
 Historia obietnic|Deine Versprechen
 Dotrzymane|Gehalten
@@ -2632,7 +2629,7 @@ Rywal o miejsce|Dein Konkurrent
 Dzielicie się wysiłkiem: energia +1 po meczu|Ihr teilt euch die Arbeit: Energie +1 nach dem Spiel
 Zagrajcie jeden na jednego|Eins gegen eins spielen
 Dawny kolega|Ex-Mitspieler
-rozładował ciszę|brach das Schweigen
+rozładował ciszę|hat das Schweigen gebrochen
 czekał przy autokarze|hat am Bus gewartet
 pochwalił cię przy wszystkich|hat dich vor allen gelobt
 zabrał cię pod trybunę|hat dich mit in die Kurve genommen
@@ -2681,7 +2678,7 @@ W gazecie anonimowy piłkarz twierdzi, że grasz za nazwisko.|In der Zeitung beh
 siedzi obok i nie podnosi wzroku znad kawy.|sitzt daneben und schaut nicht von seinem Kaffee auf.
 Zapytaj go w cztery oczy|Ihn unter vier Augen fragen
 Odpowiedz tylko na boisku|Die Antwort nur auf dem Platz geben
-sam idzie do trenera. Chce spróbować ustawienia, w którym gracie razem, a nie zamiast siebie.|geht von selbst zum Trainer. Er will ein System testen, in dem ihr miteinander spielt und nicht einer für den anderen.
+sam idzie do trenera. Chce spróbować ustawienia, w którym gracie razem, a nie zamiast siebie.|geht von selbst zum Trainer. Er will ein System testen, in dem ihr zusammen spielt und keiner für den anderen auf die Bank muss.
 Zostańcie to przećwiczyć|Dableiben und es einüben
 Rozrysujcie to trenerowi|Es dem Trainer aufzeichnen
 Kawałek taśmy|Ein Stück Tape
@@ -2768,7 +2765,7 @@ Wypłać|Auszahlen
 Zysk|Gewinn
 z lewej|von links
 z prawej|von rechts
-Strzał z dystansu|Fernschuss
+Strzał z dystansu|Distanzschuss
 m od bramki|m vor dem Tor
 Rywale doskakują, a piłka trafia do ciebie|Die Gegner laufen dich an, du hast den Ball
 Piłka trafia do ciebie|Du hast den Ball
@@ -2800,14 +2797,14 @@ Przed tobą ostatni obrońca. Mijaj go!|Vor dir nur noch der letzte Verteidiger.
 Kontra rywali! Dwóch na jednego, jesteś ostatni.|Konter des Gegners! Zwei gegen einen, du bist der letzte Mann.
 Dośrodkuj|Flanken
 Dośrodkuj do partnera w polu karnym|Flanke auf den Mitspieler im Strafraum
-Uciekasz|Durchbruch am
+Uciekasz|Du bist durch auf dem
 skrzydłem. W polu karnym czekają partnerzy!|Flügel. Im Strafraum warten die Mitspieler!
 Wycofaj piłkę albo strzelaj|Zurücklegen oder schießen
 Wycofaj piłkę do partnera albo strzelaj|Auf den Mitspieler zurücklegen oder schießen
 Dochodzisz do linii końcowej|Durchbruch bis zur Grundlinie
 Partnerzy wbiegają na jedenasty metr!|Die Mitspieler stürmen Richtung Elfmeterpunkt!
 Dobitka|Abstauber
-bramkarz poza pozycją|Torwart steht falsch
+bramkarz źle ustawiony|Torwart steht falsch
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|Ein Mitspieler zieht ab, der Keeper lässt prallen, dir genau vor die Füße!
 Kontra|Konter
 trzech na dwóch|drei gegen zwei
@@ -2928,7 +2925,7 @@ Odblokuj|Freischalten
 Załóż|Anziehen
 Kup|Kaufen
 Na nogach|Am Fuß
-Blokada|Gesperrt
+Zamknięte|Gesperrt
 Szewc|Schuster
 Trwałość|Haltbarkeit
 Napraw|Reparieren
@@ -2943,7 +2940,7 @@ Brak oferty|Kein Angebot
 Sztab|Dein Team
 Każda umowa trwa 50 meczów. Ceny rosną razem z pensją.|Jeder Vertrag läuft 50 Spiele. Die Preise steigen mit deinem Gehalt.
 Zatrudnij|Engagieren
-Styl życia|Leben
+Styl życia|Lifestyle
 Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.|Jeder Kauf bleibt in deiner Sammlung. In jeder Reihe zählt der beste Bonus, den du hast.
 Utrzymanie to 3% ceny na sezon, na razie|Der Unterhalt kostet pro Saison 3% des Preises, derzeit
 Zaległe utrzymanie|Offener Unterhalt
@@ -2999,7 +2996,7 @@ Krok do przodu|Schritt nach vorn
 Krok do tyłu|Schritt zurück
 Tytuł coraz bliżej|Der Titel rückt näher
 Walka o tytuł trwa|Der Titelkampf läuft
-Rywale wracają do gry|Die Konkurrenz ist wieder dran
+Rywale wracają do gry|Die Konkurrenz holt auf
 Awans coraz bliżej|Der Aufstieg rückt näher
 Walka o awans trwa|Der Aufstiegskampf läuft
 Droga się wydłuża|Der Weg wird länger
@@ -3112,7 +3109,7 @@ Rozrysuj wariant|Variante aufzeichnen
 Uzgodnij sygnał z partnerami|Zeichen mit den Mitspielern absprechen
 Na tablicy pojawił się niski blok.|Auf der Taktiktafel steht ein tiefer Block.
 Weź podpowiedzi na siebie|Das Kommando übernehmen
-Zapytaj o moment doskoku|Fragen, wann wir draufgehen
+Zapytaj o moment doskoku|Fragen, wann wir anlaufen
 Fizjoterapeutka zaleca lżejszy dzień.|Die Physiotherapeutin empfiehlt einen leichteren Tag.
 Zaplanuj drzemkę|Nickerchen einplanen
 Spędź czas z rodziną|Zeit für die Familie
@@ -3151,8 +3148,8 @@ Zaproś drużynę do zdjęcia|Das Team mit aufs Foto holen
 Klub zbiera sprzęt dla lokalnej szkółki.|Der Verein sammelt Ausrüstung für die Fußballschule im Ort.
 Pomóż w sortowaniu|Beim Sortieren helfen
 Szkoła organizuje dzień sportu.|Eine Schule veranstaltet einen Sporttag.
-Nagraj lekcję o odpoczynku|Lektion über Erholung aufnehmen
-Trybuny wymyśliły dla ciebie przyśpiewkę.|Die Ränge haben einen Fangesang für dich gedichtet.
+Nagraj lekcję o odpoczynku|Video über Regeneration aufnehmen
+Trybuny wymyśliły dla ciebie przyśpiewkę.|Die Kurve hat einen Fangesang für dich gedichtet.
 Podziękuj pod sektorem|Sich vor der Kurve bedanken
 Zaśpiewaj w autokarze|Im Mannschaftsbus singen
 W szkółce brakuje piłek na sobotni turniej.|Der Fußballschule fehlen Bälle für das Turnier am Samstag.
@@ -3233,12 +3230,11 @@ Wszystkie relacje na 100%|Alle Beziehungen auf 100%
 Forma|Form
 Praca z fizjoterapeutą|Arbeit mit dem Physio
 Odzyskane zaufanie|Vertrauen zurückgewonnen
-Słowo honoru|Ehrenwort
 Cele trenera|Trainerziele
 Powrót po urazie|Nach Verletzung zurück
 Rocznice razem|Jahrestage
 Czas we dwoje|Zeit zu zweit
-W dobrej kondycji|Topfit
+Mecze z rzędu z zapasem energii|Topfit
 Wychowankowie i fundacja|Schützlinge und Stiftung
 Powrót do domu|Heimkehr
 Własne firmy|Eigene Firmen
@@ -3250,7 +3246,7 @@ Mecze z premią za wygraną|Spiele mit Siegprämie
 Nowy rozdział w klubie|Neues Kapitel im Verein
 Bliskie więzi|Enge Bindungen
 Długie historie|Lange Geschichten
-Po latach|Jahre später
+Znajomość na lata|Jahre später
 Bez niecelnego podania (min. 3)|Ohne Fehlpass (mind. 3)
 Asysta i odbiór w meczu|Vorlage und Ballgewinn im Spiel
 Gole głową|Kopfballtore
@@ -3294,13 +3290,13 @@ w sezonie. Szukamy kogoś, kto widzi więcej.|in einer Saison. Wir suchen einen,
 robi wrażenie na naszych skautach.|beeindruckt unsere Scouts.
 Awans|Aufstieg
 Pociągnąłeś swój klub do awansu. Chcemy mieć cię u siebie.|Du hast deinen Verein zum Aufstieg geführt. Wir wollen dich bei uns haben.
-Widzimy w tobie projekt na lata. Na początek uczysz się od lepszych.|Wir sehen in dir ein Projekt für Jahre. Am Anfang lernst du von Besseren.
+Widzimy w tobie projekt na lata. Na początek uczysz się od lepszych.|Wir planen langfristig mit dir. Am Anfang lernst du von Besseren.
 Potrzebujemy kogoś, kto od razu wejdzie do składu.|Wir brauchen einen, der sofort in die Startelf rückt.
 Skauci oglądali cię kilka razy. Chcemy dać ci szansę.|Unsere Scouts haben dich mehrmals beobachtet. Wir wollen dir eine Chance geben.
 Wyższa pensja|Höheres Gehalt
 Premia za gola|Torprämie
 Kwota za podpis|Handgeld
-Mocniejsza rola|Stärkere Rolle
+Ważniejsza rola|Stärkere Rolle
 Dłuższy kontrakt|Längerer Vertrag
 Spotkajmy się w połowie. Tyle możemy dać.|Treffen wir uns in der Mitte. So viel können wir geben.
 Zgoda. Zależy nam na tobie.|Einverstanden. Du bist uns wichtig.
@@ -3357,7 +3353,7 @@ Miałem szczęście do piłek|Die Bälle sind mir vor die Füße gefallen
 Przyzwyczajcie się do tego widoku|Gewöhnt euch an den Anblick
 Cała jedenastka i ławka|Die ganze Elf und die Bank
 Zapytajcie bramkarza rywali|Fragt den gegnerischen Torwart
-Trybuny skandowały twoje nazwisko przez dziesięć minut. Co wtedy czujesz?|Die Ränge haben zehn Minuten lang deinen Namen gerufen. Was fühlst du da?
+Trybuny skandowały twoje nazwisko przez dziesięć minut. Co wtedy czujesz?|Die Kurve hat zehn Minuten lang deinen Namen gerufen. Was fühlst du da?
 Że jestem u siebie|Dass ich zu Hause bin
 Że zaraz się rozpłaczę|Dass ich gleich losheule
 Że muszę wrócić do obrony|Dass ich nach hinten arbeiten muss
@@ -3473,7 +3469,7 @@ My|Wir
 Dowiemy się po pierwszym kwadransie|Das wissen wir nach der ersten Viertelstunde
 Ci, którzy dłużej będą biegać razem|Die, die länger füreinander laufen
 Jaki masz rytuał przed takim meczem?|Was ist dein Ritual vor so einem Spiel?
-Dzwonię do taty i oboje udajemy spokój|Ich rufe Papa an, und wir tun beide ganz ruhig
+Dzwonię do taty i obaj udajemy spokój|Ich rufe Papa an, und wir tun beide ganz ruhig
 Szukam kluczy do mieszkania|Ich suche meine Wohnungsschlüssel
 Siadamy w kole i nikt nic nie mówi|Wir sitzen im Kreis, und keiner sagt ein Wort
 Czyszczę buty sam, jak w akademii|Ich putze meine Schuhe selbst, wie in der Akademie
@@ -3514,7 +3510,7 @@ kibice +6, morale|Fans +6, Moral
 Gazety cytują twoją obietnicę z wywiadu|Die Zeitungen zitieren dein Versprechen aus dem Interview
 Przed mikrofonem|Vor dem Mikrofon
 Słowo z wywiadu|Wort im Interview
-Twarze w mediach|Gesichter in den Medien
+Wizerunki w mediach|Gesichter in den Medien
 Słońce|Sonne
 Mgła|Nebel
 Deszcz|Regen
@@ -3547,7 +3543,7 @@ Bramkarz|Torwart
 Zawodnik meczu|Spieler des Spiels
 Dwumecz|Gesamt
 Rzuty karne|Elfmeterschießen
-Zdobywasz|Titel geholt:
+Trofeum zdobyte:|Titel geholt:
 Ulubieniec|Liebling
 Ikona|Ikone
 Legenda|Legende
@@ -3579,13 +3575,13 @@ Czyste konta|Spiele zu null
 Asysty|Vorlagen
 Gole|Tore
 Młody zawodnik roku|Talent des Jahres
-Gracz klubu|Bester im Verein
-Gracz ligi|Bester der Liga
+Najlepszy w klubie|Bester im Verein
+Najlepszy w lidze|Bester der Liga
 Piłkarz roku|Spieler des Jahres
 Drugie ligi|Zweite Ligen
 Trzecie ligi|Dritte Ligen
 Kto zostaje Piłkarzem roku?|Wer wird Spieler des Jahres?
-Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Der Beste der Liga ragt in seiner Liga heraus, der Beste im Verein in seiner Mannschaft.
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
 Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Wer den Kristallball gewonnen hat, sitzt bei uns nicht auf der Bank.
 Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Mit dem Kristallball in der Vitrine stehst du in der Startelf. Den Rest bauen wir um dich herum.
 Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Der beste Spieler der Welt muss uns nichts beweisen. Das Trikot liegt schon bereit.
@@ -3593,11 +3589,11 @@ Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Weltmeister. Ein Ja
 Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Europameister. Ein Jahrgang für die Geschichtsbücher
 Jedenastka sezonu|Elf der Saison
 Zawodnik turnieju|Spieler des Turniers
-Lider G+A|Topscorer
+Lider kanadyjskiej|Topscorer
 Świat|Welt
 Premie sezonowe łącznie|Saisonprämien gesamt
 Upadłość klubu|Vereinspleite
-Wracasz do klubu z dzieciństwa. Trybuny czekały na to latami.|Du kehrst zum Verein deiner Kindheit zurück. Die Ränge haben jahrelang darauf gewartet.
+Wracasz do klubu z dzieciństwa. Trybuny czekały na to latami.|Du kehrst zum Verein deiner Kindheit zurück. Die Fans haben jahrelang darauf gewartet.
 Nowy właściciel|Neuer Besitzer
 Inwestor obiecuje wielki klub w kilka lat|Ein Investor verspricht in wenigen Jahren einen Topklub
 Kryzys finansowy|Finanzkrise
@@ -3611,7 +3607,7 @@ Reprezentacja ma najlepszy rocznik od lat|Die Nationalmannschaft hat den besten 
 Właściciel się wycofał i zostawił rachunki|Der Besitzer ist ausgestiegen und hat die Rechnungen dagelassen
 Klub stracił licencję i buduje skład od zera|Der Verein hat die Lizenz verloren und baut den Kader bei null auf
 kończy karierę. Gole|beendet die Karriere. Tore
-Ojciec szatni|Vater der Kabine
+Ojciec szatni|Vaterfigur
 Po porażce zaufanie spada o połowę wolniej|Nach Niederlagen sinkt das Vertrauen nur halb so schnell
 Twarda ręka|Harter Hund
 Ocena od 7,5: trener|Bewertung ab 7,5: Trainer
@@ -3651,7 +3647,7 @@ Powiedz szczerze, co nie działa|Ehrlich sagen, was nicht läuft
 Poproś, żeby najpierw poznał ludzi|Ihn bitten, erst die Leute kennenzulernen
 Dawny trener zostawił na twoim krześle kartkę z ustawieniem, które ćwiczyliście tylko we dwóch.|Dein früherer Trainer hat dir einen Zettel auf den Stuhl gelegt, mit einer Aufstellung, die nur ihr zwei geübt habt.
 Pokaż ją nowemu trenerowi|Ihn dem neuen Trainer zeigen
-Zachowaj ją i zadzwoń do starego|Ihn behalten und den alten anrufen
+Zachowaj ją i zadzwoń do dawnego trenera|Ihn behalten und den alten anrufen
 Telefon od trenera|Anruf vom Trainer
 prosi o kawę z dala od kamer. W nowym klubie brakuje mu kogoś, komu ufa. Zimą przyśle ofertę.|bittet um einen Kaffee abseits der Kameras. Im neuen Verein fehlt ihm einer, dem er vertraut. Im Winter schickt er ein Angebot.
 Powiedz, że wysłuchasz|Sagen, dass du es dir anhörst
@@ -3694,7 +3690,7 @@ Rozegranie od środka|Aufbau im Mittelfeld
 Rozegranie od tyłu|Aufbau von hinten
 Wycofanie piłki|Pass in den Rückraum
 Kontra 3 na 2|Konter 3 gegen 2
-Lob|Heber
+Lob|Lupfer
 Wolny z boku|Freistoßflanke
 Losowy mecz|Zufallsspiel
 Wróć do gry|Zurück ins Spiel
@@ -3817,11 +3813,11 @@ Słupek!|Pfosten!
 Za lekko, bramkarz łapie piłkę.|Zu schwach, der Torwart hält ihn fest.
 Nasz zespół, seria|Unser Team, Schütze
 Rywale, seria|Gegner, Schütze
-Ty trafiasz!|Du triffst!
-Ty nie trafiasz.|Du verschießt.
+Trafiasz!|Du triffst!
+Nie trafiasz.|Du verschießt.
 Po 90 minutach nie ma rozstrzygnięcia. Gramy dogrywkę!|Nach 90 Minuten keine Entscheidung. Es geht in die Verlängerung!
 Koniec dogrywki. O wszystkim zdecydują rzuty karne!|Die Verlängerung ist vorbei. Jetzt entscheidet das Elfmeterschießen!
-Teraz Ty. Podchodzisz do piłki na jedenastym metrze…|Jetzt du. Du gehst zum Elfmeterpunkt…
+Teraz ty. Podchodzisz do piłki na jedenastym metrze…|Jetzt du. Du gehst zum Elfmeterpunkt…
 Koniec meczu po rzutach karnych|Endstand nach Elfmeterschießen
 Koniec meczu po dogrywce|Endstand nach Verlängerung
 Karne|Elfmeter
@@ -3960,8 +3956,8 @@ Filtr klasyfikacji|Ranglistenfilter
 Fryzura|Frisur
 Porównanie karier|Karrieren im Vergleich
 Obecna|Aktuell
-osłabnie po najbliższym meczu|Rückgang nach dem nächsten Spiel
-osłabnie za|Rückgang in
+w dół po najbliższym meczu|Rückgang nach dem nächsten Spiel
+w dół za|Rückgang in
 Trener osobisty ostrzega|Dein Personal Trainer warnt
 Tylko ręcznie|Nur manuell
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Wähle eine Fähigkeit, die der Spieler allein trainiert, wenn du eine Einheit auslässt.
@@ -4070,7 +4066,7 @@ ma zawodnika, którego nikt nie umie zatrzymać. Trener patrzy na ciebie.|hat ei
 Weź go na siebie|Ihn selbst übernehmen
 Zaproponuj krycie na zmianę|Vorschlagen, ihn im Wechsel zu decken
 Telefon o|Anruf um
-Klub zakazał wywiadów. O 22:10 dzwoni dziennikarz i obiecuje, że nie poda nazwiska.|Der Verein hat Interviews verboten. Um 22:10 ruft ein Journalist an und verspricht, deinen Namen nicht zu nennen.
+Klub zakazał wywiadów. O 22:10 dzwoni dziennikarz i obiecuje, że nie poda nazwiska.|Der Verein hat Interviews verboten. Um 22:10 Uhr ruft ein Journalist an und verspricht, deinen Namen nicht zu nennen.
 Odłóż słuchawkę|Auflegen
 Opowiedz mu wszystko anonimowo|Ihm anonym alles erzählen
 Nikt się nie domyślił|Keiner ist dahintergekommen
@@ -4185,7 +4181,7 @@ Poproś o płótno całej drużyny|Um ein Banner vom ganzen Team bitten
 Oddaj koszulkę|Gib das Trikot her
 Przy zmianie słychać gwizdy. Ktoś w pierwszym rzędzie trzyma kartkę: „Oddaj koszulkę”.|Bei deiner Auswechslung gibt es Pfiffe. In der ersten Reihe hält einer ein Schild hoch: „Gib das Trikot her”.
 Zdejmij ją i mu oddaj|Es ausziehen und ihm geben
-Bij trybunom brawo|Den Rängen applaudieren
+Bij trybunom brawo|Dem Publikum applaudieren
 Odpowiedz przy następnym golu|Mit dem nächsten Tor antworten
 Zupa i jedno trudne pytanie|Suppe und eine schwere Frage
 Klub kibica zaprasza cię w piątek do swojej świetlicy. Obiecują zupę i jedno trudne pytanie.|Der Fanklub lädt dich am Freitag in seinen Treff ein. Versprochen sind Suppe und eine schwere Frage.
@@ -4231,8 +4227,8 @@ Pan Henryk chodzi na mecze od sześćdziesięciu lat. Zawsze to samo miejsce i t
 Zaproś go na trening|Ihn zum Training einladen
 Obejrzyj z nim mecz rezerw|Mit ihm ein Spiel der Zweiten schauen
 Załatw mu krzesełko z tabliczką|Ihm einen Sitz mit Namensschild besorgen
-Pole po ziemniakach|Kartoffelacker
-Boisko wygląda jak pole po ziemniakach. Klub zbiera na nową murawę.|Der Platz sieht aus wie ein Kartoffelacker. Der Verein sammelt für neuen Rasen.
+Kartoflisko|Kartoffelacker
+Boisko wygląda jak kartoflisko. Klub zbiera na nową murawę.|Der Platz sieht aus wie ein Kartoffelacker. Der Verein sammelt für neuen Rasen.
 Dołóż się do zbiórki|Etwas dazugeben
 Zorganizuj mecz pokazowy|Ein Benefizspiel organisieren
 Zgłoś się do grabienia|Sich zum Harken melden
@@ -4269,7 +4265,7 @@ Dziesięć kartonów butów|Zehn Kartons Schuhe
 Producent butów przysłał dziesięć kartonów. Ty wciąż grasz w swojej starej parze.|Der Schuhhersteller hat zehn Kartons geschickt. Du spielst immer noch in deinem alten Paar.
 Załóż nową parę|Neues Paar anziehen
 Zostań przy starych|Bei den alten bleiben
-Doradź im przy podeszwie|Bei der Sohle beraten
+Doradź im przy podeszwie|Sie bei der Sohle beraten
 Rola życia|Paraderolle
 Scenariusz reklamy: przebrany za parówkę wykonujesz rzut karny.|Das Drehbuch für den Werbespot: Als Würstchen verkleidet schießt du einen Elfmeter.
 Zagraj to z pełną powagą|Es mit vollem Ernst spielen
@@ -4345,7 +4341,7 @@ Okładkę dostał bramkarz|Das Cover hat der Torwart bekommen
 Oddaj miejsce legendzie klubu|Den Platz einer Vereinslegende überlassen
 Mecz, w którym nikt nie broni|Ein Spiel, in dem keiner verteidigt
 Mecz gwiazd wypada w dniu, w którym miałeś odpoczywać. Płacą dobrze i nikt tam nie broni.|Das All-Star-Spiel fällt auf deinen freien Tag. Die Bezahlung ist gut, und verteidigen tut da keiner.
-Zagraj cały mecz|Das ganze Spiel machen
+Zagraj cały mecz|Das ganze Spiel durchspielen
 Zagraj połowę na cel charytatywny|Eine Halbzeit für den guten Zweck spielen
 Zostań w domu|Zu Hause bleiben
 Dwie firmy, dwie stopy|Zwei Firmen, zwei Füße
@@ -4536,7 +4532,7 @@ Agent od zegarka siedzi w twojej kawiarni. Pyta, czy dobrze chodzi i czy porozma
 Oddaj mu równowartość i wyjdź|Ihm den Wert erstatten und gehen
 Posłuchaj go|Ihn anhören
 Tylko jedna godzina|Nur eine Stunde
-Wieczór przed meczem drużyna pisze: „Tylko jedna godzina”. Jest 22:40.|Am Abend vor dem Spiel schreibt die Mannschaft: „Nur eine Stunde”. Es ist 22:40.
+Wieczór przed meczem drużyna pisze: „Tylko jedna godzina”. Jest 22:40.|Am Abend vor dem Spiel schreibt die Mannschaft: „Nur eine Stunde”. Es ist 22:40 Uhr.
 Idź z nimi|Mitgehen
 Wracacie przed północą. Prawie|Ihr seid vor Mitternacht zurück. Fast
 Trener też był głodny o tej porze|Der Trainer hatte um die Zeit auch Hunger
@@ -4565,7 +4561,7 @@ Poczekaj na niego w tunelu|Im Tunnel auf ihn warten
 Kończy się na wymianie spojrzeń|Es bleibt bei bösen Blicken
 Kamera w tunelu działała. Mecz zawieszenia|Die Kamera im Tunnel lief. Ein Spiel Sperre
 Prezent od sędziego|Geschenk vom Schiri
-Rzut karny, po którym strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Der Elfmeter, den du verwandelt hast, war ein Geschenk vom Schiri. Das weißt du, und das weiß das ganze Stadion.
+Rzut karny, z którego strzeliłeś, był prezentem od sędziego. Wiesz to ty i całe trybuny.|Der Elfmeter, den du verwandelt hast, war ein Geschenk vom Schiri. Das weißt du, und das weiß das ganze Stadion.
 Przeproś bramkarza rywali|Sich beim Torwart entschuldigen
 Ciesz się z wyniku|Sich übers Ergebnis freuen
 Koło, którego nie było|Der Reifen, den es nie gab
@@ -4653,7 +4649,7 @@ Naliczyłeś sędziemu cztery pomyłki, a to tylko w pierwszej połowie. Za mies
 Skup się na piłce|Nur auf den Ball schauen
 Wylicz je w wywiadzie|Sie im Interview aufzählen
 Przywitaj go po imieniu|Ihn mit Vornamen begrüßen
-Sędzia pamięta twój najlepszy gol|Der Schiri erinnert sich an dein schönstes Tor
+Sędzia pamięta twojego najlepszego gola|Der Schiri erinnert sich an dein schönstes Tor
 Sędzia ma inne imię|Der Schiri heißt anders
 Kasy zamknięte|Kassen geschlossen
 Wszystkie bilety sprzedane, kasy zamknięte. W tym mieście nikt nie pamięta, kiedy to się ostatnio zdarzyło.|Alle Karten sind weg, die Kassen geschlossen. In dieser Stadt weiß keiner mehr, wann es das zuletzt gab.
@@ -4806,7 +4802,7 @@ Tyle strzałów i żadnego gola. Bramkarz rywali dziękuje ci za najlepszy mecz 
 Zostań na sto strzałów|Für hundert Schüsse dableiben
 Wyrzuć ten mecz z głowy|Das Spiel abhaken
 Zapytaj go, co widział|Ihn fragen, was er gesehen hat
-Getry szczęścia|Glücksstutzen
+Szczęśliwe getry|Glücksstutzen
 Strzelasz mecz za meczem. Magazynier odmawia prania twoich getrów.|Du triffst Spiel für Spiel. Der Zeugwart weigert sich, deine Stutzen zu waschen.
 Graj w nich dalej|Weiter damit spielen
 Wypierz je sam|Sie selbst waschen
@@ -4831,7 +4827,7 @@ Zalicz asystę|Eine Vorlage
 Wygrajcie|Ein Sieg
 Zagraj na ocenę co najmniej|Bewertung von mindestens
 Zalicz trzy celne podania|Drei angekommene Pässe
-Wygraj dwa pojedynki lub odbiory|Zwei gewonnene Zweikämpfe oder Ballgewinne
+Zalicz dwa odbiory lub wygrane pojedynki|Zwei gewonnene Zweikämpfe oder Ballgewinne
 następny mecz|nächstes Spiel
 W następnym meczu|Im nächsten Spiel
 w następnym meczu|im nächsten Spiel
@@ -4884,7 +4880,7 @@ Kluby już się dogadały. Brakuje tylko twojego podpisu.|Die Vereine sind sich 
 Zegar tyka. Papiery są gotowe, wystarczy podpis.|Die Uhr tickt. Die Papiere sind fertig, eine Unterschrift genügt.
 Gole otwierające wynik|Führungstore
 Gole zwycięskie|Siegtore
-Gole lobem|Tore per Heber
+Gole lobem|Tore per Lupfer
 Gole z ostrego kąta|Tore aus spitzem Winkel
 Gole po własnym dryblingu|Tore nach eigenem Dribbling
 Odbiór i gol w jednej akcji|Ballgewinn und Tor in einer Aktion
@@ -4895,8 +4891,7 @@ Hat-trick w jednej połowie|Dreierpack in einer Halbzeit
 Asysty z rzutów rożnych|Vorlagen nach Ecken
 Asysty z rzutów wolnych|Vorlagen nach Freistößen
 Asysty po dośrodkowaniu|Vorlagen per Flanke
-Podania od 25 metrów|Pässe ab 25 Metern
-Podania otwierające strzał|Torschussvorlagen
+Podania na min. 25 metrów|Pässe ab 25 Metern
 Celne dośrodkowania|Angekommene Flanken
 Celne podania w meczu|Angekommene Pässe im Spiel
 Udane dryblingi|Gelungene Dribblings
@@ -4906,8 +4901,7 @@ Wolne w światło bramki|Freistöße aufs Tor
 Karne bez pudła z rzędu|Elfmeter in Folge ohne Fehlschuss
 Wygrane pięcioma golami|Siege mit fünf Toren Abstand
 Wygrane finały|Gewonnene Finals
-Pasek|Balken
-Wszystkie paski stylu|Alle Stilbalken
+Wszystkie style gry|Alle Stilbalken
 Style osobowości w grze|Genutzte Persönlichkeitsstile
 Zawodnik meczu w jednym sezonie|Spieler des Spiels in einer Saison
 Zawodnik meczu z rzędu|Spieler des Spiels in Folge
@@ -4926,21 +4920,21 @@ Sezony z rzędu w jednym klubie|Saisons in Folge bei einem Verein
 Znów w pierwszym klubie|Zurück beim ersten Verein
 Z najniższej ligi na szczyt z jednym klubem|Mit einem Verein von ganz unten nach ganz oben
 Opaska w różnych klubach|Binde bei verschiedenen Vereinen
-Kochany przez trybuny w różnych klubach|Publikumsliebling bei verschiedenen Vereinen
+Ulubieniec trybun w różnych klubach|Publikumsliebling bei verschiedenen Vereinen
 Sezony z zaufaniem trenera od|Saisons mit Trainervertrauen ab
 Kraje, w których grasz w lidze|Länder, in denen du Liga gespielt hast
 Szczeble ligowe z występem|Ligaebenen mit Einsatz
 Sezony z golem|Saisons mit Tor
 Mistrzostwo po trzydziestym piątym roku życia|Meisterschaft nach dem fünfunddreißigsten Geburtstag
 Dziesiąta gwiazda przed dwudziestym trzecim rokiem życia|Zehnter Stern vor dem dreiundzwanzigsten Geburtstag
-Pensja większa od pierwszej (razy)|Gehalt gegenüber dem ersten (Faktor)
+Pensja wyższa od pierwszej (razy)|Gehalt gegenüber dem ersten (Faktor)
 Stan konta w zł|Kontostand in zł
 Wartość rynkowa w zł|Marktwert in zł
 Pierwszy mecz w kadrze z golem|Länderspieldebüt mit Tor
 Kadra przed dwudziestym rokiem życia|Nationalspieler unter zwanzig
 Hat-trick w kadrze|Dreierpack im Länderspiel
 Gole na mistrzostwach świata|Tore bei Weltmeisterschaften
-Linie butów|Schuhlinien
+Różne modele butów|Schuhlinien
 Zużyte pary butów|Durchgelaufene Schuhe
 Jakość butów|Schuhqualität
 Eksperci w sztabie|Experten im Team
@@ -4951,9 +4945,9 @@ Różne wydarzenia|Verschiedene Ereignisse
 Działy wydarzeń|Ereignisarten
 Obietnice spełnione na boisku|Auf dem Platz gehaltene Versprechen
 Udane ryzyko|Geglücktes Risiko
-Odrzucone pokusy|Abgelehnte Versuchungen
+Odrzucone pokusy|Versuchungen widerstanden
 Zgłoszona próba ustawienia meczu|Versuchte Spielmanipulation gemeldet
-Przyznanie się przed sędzią|Vor dem Schiri ehrlich gewesen
+Przyznanie się po niesłusznym golu|Vor dem Schiri ehrlich gewesen
 Mural z twoją twarzą|Wandbild mit deinem Gesicht
 Własna biografia|Eigene Biografie
 Ukończone kariery|Beendete Karrieren
@@ -4964,9 +4958,9 @@ Sezony tylko w podstawowych butach|Saisons nur in Basisschuhen
 Hat-trick w debiucie|Dreierpack beim Debüt
 Trzy razy w słupek lub poprzeczkę w jednym meczu|Dreimal Aluminium in einem Spiel
 Od słupka do siatki|Vom Pfosten ins Netz
-Pięćdziesiąt razy w obramowanie|Fünfzigmal Aluminium
+Pięćdziesiąt razy w słupek lub poprzeczkę|Fünfzigmal Aluminium
 Dwa gole z wolnych w jednym meczu|Zwei Freistoßtore in einem Spiel
-Gol przy trzech golach straty i bez porażki|Tor bei drei Toren Rückstand und nicht verloren
+Gol przy trzech golach straty i mecz bez porażki|Tor bei drei Toren Rückstand und nicht verloren
 Finał wygrany po karnych|Finale im Elfmeterschießen gewonnen
 Finał wygrany w podstawowych butach|Finale in Basisschuhen gewonnen
 Najlepszy w finale na ostatnich nogach|Bester im Finale auf der letzten Rille
@@ -5043,8 +5037,8 @@ Trener chce pokazać drużynie film o wielkim finale. Klubowy rzutnik właśnie 
 Otwórz salę dla drużyny|Das Heimkino für das Team öffnen
 Kolega z ataku utknął na stacji. Trening za dwadzieścia minut, a jego torba jest większa od niego.|Ein Sturmkollege hängt am Bahnhof fest. Training ist in zwanzig Minuten, und seine Tasche ist größer als er.
 Podwieź go|Ihn abholen
-Miasto prosi cię o udział w paradzie krwiodawców. Kask obowiązkowy, uśmiech mile widziany.|Die Stadt lädt dich zur Parade der Blutspender ein. Helm ist Pflicht, ein Lächeln gern gesehen.
-Pojedź w paradzie|Bei der Parade mitfahren
+Miasto prosi cię o udział w paradzie krwiodawców. Kask obowiązkowy, uśmiech mile widziany.|Die Stadt lädt dich zum Motorradkorso der Blutspender ein. Helm ist Pflicht, ein Lächeln gern gesehen.
+Pojedź w paradzie|Beim Korso mitfahren
 Trzech juniorów potrzebuje podwózki na sparing. Jeden ma chorobę lokomocyjną.|Drei Jugendspieler brauchen eine Mitfahrgelegenheit zum Testspiel. Einem wird im Auto immer schlecht.
 Zawieź juniorów|Die Jungs hinfahren
 Kapitan bierze ślub i szuka auta. Twoje jako jedyne pasuje do kwiatów.|Der Kapitän heiratet und sucht ein Auto. Nur deins passt zu den Blumen.
@@ -5212,7 +5206,7 @@ Gol sezonu|Tor der Saison
 Nagroda kibiców|Preis der Fans
 Odkrycie sezonu|Entdeckung der Saison
 Powrót roku|Comeback des Jahres
-Nagroda społeczna|Sozialpreis
+Nagroda za pomoc innym|Sozialpreis
 Nagroda fair play|Fair-Play-Preis
 Jedenastka świata|Weltelf
 Puchar jest wasz|Der Pokal gehört euch
@@ -5303,13 +5297,13 @@ Wybite daleko od bramki!|Weit weg vom Tor geklärt!
 Rywal zabiera ci piłkę pod bramką|Der Gegner nimmt dir vor dem Tor den Ball ab
 Strata pod własną bramką|Ballverlust vor dem eigenen Tor
 Rywal dochodzi do strzału|Der Gegner kommt zum Abschluss
-Główka obronna · wybij z lewej|Abwehrkopfball · Flanke von links
-Główka obronna · wybij z prawej|Abwehrkopfball · Flanke von rechts
-Główka obronna|Abwehrkopfball
-wybij z lewej|Flanke von links
-wybij z prawej|Flanke von rechts
-Główka obronna · wybij|Abwehrkopfball · Flanke
-wybij|Flanke
+Wybij głową · wrzutka z lewej|Abwehrkopfball · Flanke von links
+Wybij głową · wrzutka z prawej|Abwehrkopfball · Flanke von rechts
+Wybij głową|Abwehrkopfball
+wrzutka z lewej|Flanke von links
+wrzutka z prawej|Flanke von rechts
+Wybij głową · wrzutka|Abwehrkopfball · Flanke
+wrzutka|Flanke
 Wybij głową daleko od bramki albo do partnera|Köpf den Ball weit weg vom Tor oder zum Mitspieler
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Gegnerische Flanke von links. Du steigst im eigenen Strafraum hoch!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Gegnerische Flanke von rechts. Du steigst im eigenen Strafraum hoch!
@@ -5331,7 +5325,7 @@ Piłka przechodzi pod rękami!|Der Ball rutscht ihm unter den Händen durch!
 Przechwyt! Zagraj pierwsze podanie|Ball abgefangen! Spiel den ersten Pass
 Rzucasz się pod strzał i blokujesz piłkę ciałem!|Du wirfst dich in den Schuss und blockst ihn mit dem Körper!
 Blok! Piłka odbija się od ciebie i niebezpieczeństwo mija.|Block! Der Ball prallt von dir ab, die Gefahr ist vorbei.
-Wygrywasz powietrze i zgrywasz piłkę do partnera.|Du gewinnst das Luftduell und legst per Kopf auf den Mitspieler ab.
+Wygrywasz pojedynek w powietrzu i zgrywasz piłkę do partnera.|Du gewinnst das Luftduell und legst per Kopf auf den Mitspieler ab.
 Czysta główka prosto do kolegi. Wychodzimy z opresji.|Sauberer Kopfball direkt zum Kollegen. Wir können uns befreien.
 Pod presją znajdujesz partnera. Spokojnie wychodzimy spod bramki.|Unter Druck findest du den Mitspieler. In aller Ruhe hinten rausgespielt.
 Żadnej paniki. Celne podanie spod własnej bramki.|Keine Panik. Der Pass vor dem eigenen Tor kommt an.
@@ -5361,8 +5355,8 @@ Ukrywa strzał do końca|Verbirgt den Schuss bis zuletzt
 Strzela bez przyjęcia|Schießt direkt
 Szuka miejsca do strzału|Sucht die Lücke zum Schuss
 Długo składa się do strzału|Braucht lange für den Abschluss
-Akcje w obronie|Abwehraktionen
-Co najmniej 2 udane akcje w obronie|Mindestens 2 gelungene Abwehraktionen
+Interwencje w obronie|Abwehraktionen
+Co najmniej 2 udane interwencje w obronie|Mindestens 2 gelungene Abwehraktionen
 Strzał!|Schuss!
 Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Du gehst topfit ins Spiel. Müdigkeit spürst du unter 60%
 pkt, technika i podania|Pkt, Technik und Pässe
@@ -5427,7 +5421,7 @@ Argument dobry, ale prezes mówi nie. Spróbuj inną kartą.|Gutes Argument, abe
 Klub zerwał rozmowy. Trener −10. Wróć po 4 meczach.|Der Verein hat die Gespräche abgebrochen. Trainer −10. Komm nach 4 Spielen wieder.
 Trener widział twój trening|Der Trainer hat dein Training gesehen
 Trener widzi, że się nie poddajesz|Der Trainer sieht, dass du nicht aufgibst
-w wypłacie|im Gehalt
+w wypłacie|beim Gehalt
 Polecenie mentora|Empfehlung des Mentors
 Zna go tylko agent|Kennt nur ein Berater
 Klub odpowiada|Der Verein antwortet
@@ -5438,7 +5432,7 @@ Trudny warunek|Schwere Bedingung
 Każdego argumentu użyjesz tylko raz.|Jedes Argument kannst du nur einmal verwenden.
 Wybierz zmianę, potem argument. Mocny argument zwiększa szansę, ale klub może też odmówić albo pójść na kompromis. Gdy straci cierpliwość, rozmowy upadają bez aneksu i kosztują 10 pkt zaufania trenera.|Wähle eine Änderung, dann ein Argument. Ein starkes Argument erhöht die Chance, aber der Verein kann auch ablehnen oder dir nur entgegenkommen. Verliert er die Geduld, platzen die Gespräche ohne Vertragszusatz und kosten 10 Punkte Trainervertrauen.
 Telefon milczy|Das Telefon schweigt
-Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Buty możesz odwiesić z podniesioną głową.|Der Verein verlängert den Vertrag nicht, und kein anderer hat ein Angebot gemacht. Du kannst die Schuhe erhobenen Hauptes an den Nagel hängen.
+Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.|Der Verein verlängert den Vertrag nicht, und kein anderer hat ein Angebot gemacht. Du kannst die Schuhe erhobenen Hauptes an den Nagel hängen.
 W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.|In diesem Transferfenster hat keiner nach dir gefragt. Du bleibst im Verein. Ein guter Herbst kann das ändern.
 Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.|Der Verein dankt dir für die gemeinsamen Jahre und verlängert den Vertrag nicht. Such dir einen neuen Verein aus.
 Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmniej 100 zł. Przy celowaniu może przeciągnąć partnera o maksymalnie 6 metrów.|Der Kapitän bekommt für jeden Einsatz zusätzlich 10% Gehalt, mindestens 100 zł. Beim Zielen kann er einen Mitspieler um höchstens 6 Meter verschieben.
@@ -5596,7 +5590,7 @@ Zawodnik miesiąca w lidze|Spieler des Monats der Liga
 Zawodnik miesiąca|Spieler des Monats
 Jedenastka kolejki|Elf des Spieltags
 Pierwszy cały mecz|Erstmals durchgespielt
-Pierwsze podanie od 25 metrów|Erster Pass ab 25 Metern
+Pierwsze podanie na min. 25 metrów|Erster Pass ab 25 Metern
 Pierwszy odbiór|Erster Ballgewinn
 Pierwszy udany drybling|Erstes gelungenes Dribbling
 Pierwsza celna główka|Erster Kopfball aufs Tor
@@ -5618,13 +5612,13 @@ Miesiąc z golem w każdym meczu ligi|Ein Monat mit Tor in jedem Ligaspiel
 Pierwsza dziesiątka strzelców|Top Ten der Torjäger
 Pierwsza trójka strzelców|Top drei der Torjäger
 Najlepszy strzelec jesieni|Bester Torjäger der Hinrunde
-Korona strzelców w ostatniej kolejce|Torjägerkrone am letzten Spieltag
-Korona strzelców z przewagą dziesięciu goli|Torjägerkrone mit zehn Toren Vorsprung
-Korony strzelców w różnych rozgrywkach|Torjägerkronen in verschiedenen Wettbewerben
+Korona króla strzelców w ostatniej kolejce|Torjägerkrone am letzten Spieltag
+Korona króla strzelców z przewagą dziesięciu goli|Torjägerkrone mit zehn Toren Vorsprung
+Korony króla strzelców w różnych rozgrywkach|Torjägerkronen in verschiedenen Wettbewerben
 Król strzelców przed dwudziestymi urodzinami|Torschützenkönig vor dem zwanzigsten Geburtstag
 Król strzelców po trzydziestym trzecim roku życia|Torschützenkönig nach dem dreiunddreißigsten Geburtstag
 Sezony ze średnią 9,0|Saisons mit Schnitt 9,0
-Dziesiątki z rzędu|Bewertung zehn in Folge
+Perfekcyjne występy z rzędu|Bewertung zehn in Folge
 Mistrzostwo zapewnione z twoim golem|Meisterschaft mit deinem Tor perfekt gemacht
 Utrzymanie w ostatniej kolejce|Klassenerhalt am letzten Spieltag
 Komplet zwycięstw u siebie|Alle Heimspiele gewonnen
@@ -5753,7 +5747,7 @@ Liczy się każdy twój dzisiejszy mecz.|Jedes deiner heutigen Spiele zählt.
 Podaj celnie 3 razy|3 Pässe an den Mann bringen
 Strzel gola lub asystuj|Tor oder Vorlage beisteuern
 Zaplanuj wolny wieczór|Freien Abend planen
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Im Bereich Leben, weiter unten: mit deinen Liebsten, mit einem Mitspieler oder zum Lernen.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Im Bereich Privat, weiter unten: mit deinen Liebsten, mit einem Mitspieler oder zum Lernen.
 Oddaj 2 celne strzały|2 Schüsse aufs Tor bringen
 Trenuj na 3 gwiazdki|3 Sterne im Training holen
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Das geht unter Training: drei gelungene Versuche von drei.
@@ -5803,14 +5797,14 @@ mecz w innych butach, bez wypłaty|Spiel in anderen Schuhen, kein Geld
 Ostatni sezon ogłoszony|Letzte Saison angekündigt
 Grasz dalej mimo pożegnania|Du spielst trotz Abschied weiter
 Gospodarze wręczają ci koszulkę z podpisami obu drużyn.|Die Gastgeber überreichen dir ein Trikot mit den Unterschriften beider Teams.
-Spiker rywali czyta twoje liczby. Trybuny słuchają w ciszy, a potem klaszczą.|Der Stadionsprecher des Gegners liest deine Zahlen vor. Die Ränge hören still zu, dann klatschen sie.
+Spiker rywali czyta twoje liczby. Trybuny słuchają w ciszy, a potem klaszczą.|Der Stadionsprecher des Gegners liest deine Zahlen vor. Das Publikum hört still zu, dann klatscht es.
 Kapitan rywali prosi o wspólne zdjęcie przed pierwszym gwizdkiem.|Der gegnerische Kapitän bittet vor dem Anpfiff um ein gemeinsames Foto.
 Chłopiec do podawania piłek trzyma kartkę: „Dziękuję, że grałeś”.|Ein Balljunge hält einen Zettel hoch: „Danke, dass du gespielt hast”.
 Na trybunie wisi powiększony fragment twojego listu. Dawni kibice biją brawo.|Auf der Tribüne hängt ein vergrößerter Auszug aus deinem Brief. Die alten Fans applaudieren.
 Dawni kibice pamiętają twoją rundę honorową. Zamiast gwizdów są brawa.|Die alten Fans erinnern sich an deine Ehrenrunde. Statt Pfiffen gibt es Applaus.
 To może być twój ostatni mecz przed własną publicznością. Cały stadion stoi.|Das könnte dein letztes Spiel vor eigenem Publikum sein. Das ganze Stadion steht.
 Twój dawny klub wiesza na trybunie transparent z twoim nazwiskiem.|Dein alter Verein hängt ein Banner mit deinem Namen an die Tribüne.
-Strzelasz im od lat, a trybuny i tak biją brawo na pożegnanie.|Seit Jahren triffst du gegen sie, und zum Abschied klatschen die Ränge trotzdem.
+Strzelasz im od lat, a trybuny i tak biją brawo na pożegnanie.|Seit Jahren triffst du gegen sie, und zum Abschied klatscht das Publikum trotzdem.
 Ostatni sezon|Letzte Saison
 Ogłoszony|Angekündigt
 Każdy stadion żegna cię po swojemu. Po sezonie zakończysz karierę albo zmienisz zdanie.|Jedes Stadion verabschiedet dich auf seine Art. Nach der Saison beendest du die Karriere oder überlegst es dir anders.
@@ -5819,7 +5813,7 @@ Możesz ogłosić, że to twój ostatni sezon. Kibice +10, drużyna +5 i pożegn
 Ogłaszam ostatni sezon|Letzte Saison ankündigen
 Runda honorowa|Ehrenrunde
 List do kibiców|Brief an die Fans
-Obchodzisz boisko dookoła, a trybuny śpiewają twoje nazwisko. Tego nikt ci nie zabierze.|Du drehst eine Runde um den Platz, und die Ränge singen deinen Namen. Das nimmt dir keiner mehr.
+Obchodzisz boisko dookoła, a trybuny śpiewają twoje nazwisko. Tego nikt ci nie zabierze.|Du drehst eine Runde um den Platz, und die Kurve singt deinen Namen. Das nimmt dir keiner mehr.
 Twój list wisi na bramie stadionu. Kibice robią mu zdjęcia i podpisują się pod spodem.|Dein Brief hängt am Stadiontor. Die Fans machen Fotos davon und unterschreiben darunter.
 Pożegnanie z klubem|Abschied vom Verein
 Morale +6. Po powrocie do klubu kibice zaczynają 10 pkt wyżej.|Moral +6. Kommst du zurück, starten die Fans 10 Pkt höher.
@@ -6187,9 +6181,9 @@ Zestaw hantli|Hantelset
 Drabinka koordynacyjna|Koordinationsleiter
 Rower stacjonarny|Heimtrainer
 Małe bramki|Minitore
-Buty uciskowe|Recovery-Boots
+Buty kompresyjne|Recovery-Boots
 Bieżnia|Laufband
-Ścianka do podań|Passwand
+Ścianka do podań|Prellwand
 Stacja koktajli|Shake-Station
 Łóżko do masażu|Massageliege
 Ekran do analizy|Analysebildschirm
@@ -6202,7 +6196,7 @@ Komora tlenowa|Sauerstoffkammer
 Wyrzutnia piłek|Ballmaschine
 Pokój ciszy|Ruheraum
 Basen z przeciwprądem|Gegenstrompool
-Lampy podczerwone|Infrarotlampen
+Lampy na podczerwień|Infrarotlampen
 Bieżnia wodna|Wasserlaufband
 Trening w goglach|VR-Training
 Jacuzzi|Whirlpool
@@ -6267,3 +6261,4 @@ Awans do {#}/8 finału|Im Achtelfinale
 {} osłabnie za {#} meczów|{1}: Rückgang in {2} Spielen
 Rywal składa się do strzału z {#} metrów. Jesteś ostatni przed bramkarzem!|Der Gegner setzt aus {1} Metern zum Schuss an. Du bist der letzte Mann vor dem Keeper!
 seria ×{#}|Serie ×{1}
+Telefon o {#}:{#}|Anruf um {1}:{2} Uhr

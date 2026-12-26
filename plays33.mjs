@@ -51,7 +51,7 @@ export const MID33=[
     home:[{at:[-13.5,9],run:[2,16],open:2},{at:[13.5,11],run:[-1,16],open:1},{at:[.5,17],run:[0,8],open:1}],
     away:[{at:[2.4,5.6]},{at:[-6.5,21]},{at:[1.6,24]},{at:[8.6,21.6]},{at:[-9,-6]},{at:[8,-7]},{at:[-2,-9]},{at:[16,-5]}],speed:[2.7,2]},
   {name:'krycie',message:'Znajdź wolnego partnera',
-    intros:['Rywale kryją jeden na jednego. Kto się urwał?','Każdy nasz ma swojego obrońcę. Prawie każdy.'],
+    intros:['Rywale kryją jeden na jeden. Kto się urwał?','Każdy nasz ma swojego obrońcę. Prawie każdy.'],
     home:[{at:[-9,11]},{at:[4.6,11]},{at:[16.5,8.5],open:2},{at:[1,22]}],
     away:[{at:[.4,5]},{at:[-8,9.4]},{at:[3.8,9.3]},{at:[.6,20.2]},{at:[12.4,18]},{at:[-14,20]}],speed:[2.4,1.4]},
   {name:'zaplecy',message:'Dorzuć za plecy obrony',high:true,

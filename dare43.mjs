@@ -285,8 +285,8 @@ export function medals43(c,family){
  family('Mistrz w różnych krajach',new Set(year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))).map(a=>a.honors.find(h=>h.startsWith('Mistrzostwo ·')))).size,[2,3,5])
  family('Kryształowa Piłka',honors(c,h=>h==='Kryształowa Piłka'),[1,3,5])
  family('Kryształowy But',honors(c,h=>h.startsWith('Kryształowy But')),[1,3])
- family('Gracz klubu',honors(c,h=>h==='Gracz klubu'),[1,3,6])
- family('Gracz ligi',honors(c,h=>h==='Gracz ligi'),[1,3,5])
+ family('Najlepszy w klubie',honors(c,h=>h==='Najlepszy w klubie'),[1,3,6])
+ family('Najlepszy w lidze',honors(c,h=>h==='Najlepszy w lidze'),[1,3,5])
  family('Jedenastka sezonu',honors(c,h=>h==='Jedenastka sezonu'),[1,3,5,10])
  family('Najlepszy asystent',honors(c,h=>h.startsWith('Najlepszy asystent')),[1,3,5])
  family('Młody zawodnik roku',honors(c,h=>h==='Młody zawodnik roku'))
@@ -319,7 +319,7 @@ export const titles43=[
  ['Legenda klubu','250 meczów w jednym klubie',c=>c.world?.tenure>=250||c.badgeBook?.['Wierność klubowi-250']],
  ['Mistrz kraju','Mistrzostwo najwyższej ligi',c=>honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier===1)>0],
  ['Król strzelców','Korona króla strzelców',c=>honors(c,h=>h.startsWith('Król strzelców'))>0],
- ['Kryształowy','Kryształowa Piłka',c=>honors(c,h=>h==='Kryształowa Piłka')>0]
+ ['Zdobywca Kryształowej Piłki','Kryształowa Piłka',c=>honors(c,h=>h==='Kryształowa Piłka')>0]
 ].map(([name,need,open])=>({name,need,open}))
 export function openTitles43(c){
  const s=c.titles43??={open:[]}

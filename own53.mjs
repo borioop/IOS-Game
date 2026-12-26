@@ -35,7 +35,7 @@ export function buildOwn53(kind,seed=0,shape=[0,0]){
       set(m,x-side*between(4,6),y+1.6);set(n,side*between(12,18),y-between(12,18))
     })
     s.received={vx:-side*12,vy:1.5,vz:-2.2,spin:side*.4}
-    s.message='Główka obronna · wybij '+sideName(side)
+    s.message='Wybij głową · wrzutka '+sideName(side)
     s.hint31='Wybij głową daleko od bramki albo do partnera'
     s.intro='Dośrodkowanie rywali '+sideName(side)+'. Wyskakujesz we własnym polu karnym!'
   }else if(kind==='clear'){

@@ -29,8 +29,8 @@ test('v44: every Polish text of the sources has an English one',()=>{
  let n=0
  for(const f of files)for(const t of texts44(read44('./'+f+'.mjs'))){now=f;n++;say44(t)}
  assert.ok(n>5000)
- // Lists of names and of weather zones are never shown as one text.
- assert.deepEqual(left.filter(l=>!/^(world|weather): /.test(l)),[])
+ // Lists of names and of weather zones are never shown as one text, and names42 keeps the old names of saved careers.
+ assert.deepEqual(left.filter(l=>!/^(world|weather|names42): /.test(l)),[])
 })
 test('v44: the texts of the two pages are translated too',()=>{
  const left=[];set44('en','PLN',(t,lost)=>{if(lost.some(w=>!same.has(w)))left.push(t+' → '+lost)})

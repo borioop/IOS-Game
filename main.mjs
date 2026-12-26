@@ -243,7 +243,7 @@ function record(s){
       report.minutes=Math.max(1,s.minute-(career.entry||0))
     }
     if(event.foul||event.injury){
-      report.incident={cue:event.injury&&!event.foul?'injury':event.red||event.yellow?'card':'foul',minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźniony odbiór. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
+      report.incident={cue:event.injury&&!event.foul?'injury':event.red||event.yellow?'card':'foul',minute:s.minute,...(s.added?{added:s.added}:{}),score:s.score.slice(),tone:'info',text:event.red?(event.yellow?'Druga żółta! Opuszczasz boisko.':'Czerwona kartka! Gramy w osłabieniu.'):event.yellow?'Spóźnione wejście. Żółta kartka.':event.injury?event.injury.name+'. Trener musi cię zmienić.':'Faul przy odbiorze.'}
     }
   }
 }

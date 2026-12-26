@@ -572,7 +572,7 @@ function resolve(c,r){
       t.winner=t.alive[0]
       if(t.kind==='world'&&country(t.winner)>=0)w.coeff[country(t.winner)]+=2
       final52(c,t,me,r)
-      if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Zdobywasz '+t.name+' · +'+Math.round(prize*100)+' zł')}
+      if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Trofeum zdobyte: '+t.name+' · +'+Math.round(prize*100)+' zł')}
     }
   }
   if(league&&t.round===2*(t.ids.length-1)){
@@ -641,7 +641,7 @@ export function scouting31(c){
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
   const honors=((closed?last:before)?.honors||[]).filter(h=>!minor52.includes(h))
-  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Piłkarz roku|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
+  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Najlepszy w lidze|Piłkarz roku|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
   const previous=earlier.length?output31({role:c.role,goals:total('goals'),assists:total('assists'),
@@ -972,8 +972,8 @@ function finish(c){
   const score=p=>p.points+p.r+p.star*2+p.clean
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
   const winners={},crystal=ballon33(c),young=all.filter(p=>p.age<=21)
-  for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,[prime80(leagues[d][2])]:all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
+  for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Najlepszy w klubie':local.filter(p=>p.club===w.me),
+    'Najlepszy w lidze':local,[prime80(leagues[d][2])]:all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
     const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
@@ -987,7 +987,7 @@ function finish(c){
   }
   const ranked=pool=>pool.slice().sort((a,b)=>score(b)-score(a))
   const table52=(pool,rate)=>votes52(pool.slice(0,30),rate).map((v,i)=>i<3?{...v,...pick52(whole(pool[i])),team:team(pool[i].club)}:v)
-  const vote=gala52(c,[['Kryształowa Piłka',table52(crystal,p=>p.score33)],['Gracz ligi',table52(ranked(local),score)],['Młody zawodnik roku',table52(ranked(young),score)]])
+  const vote=gala52(c,[['Kryształowa Piłka',table52(crystal,p=>p.score33)],['Najlepszy w lidze',table52(ranked(local),score)],['Młody zawodnik roku',table52(ranked(young),score)]])
   const world52=ranked(leaders(c,combined(w)))
   const best11=['Bramkarz','Obrońca','Pomocnik','Napastnik'].flatMap((role,i)=>world52.filter(p=>p.role===role).slice(0,[1,4,3,3][i]))
   const mine52=(c.history||[]).filter(g=>g.season===c.season&&g.kind==='league'&&Number.isFinite(g.rating))
@@ -1003,7 +1003,7 @@ function finish(c){
     const top=['g','a','points'].map((key,i)=>{
       board.sort((a,b)=>b[key]-a[key])
       if(e.kind!=='playoff'&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
-        honors.push(!e.name&&i===0?'Kryształowy But':['Król strzelców','Najlepszy asystent','Lider G+A'][i]+' · '+(e.name||'Świat'))
+        honors.push(!e.name&&i===0?'Kryształowy But':['Król strzelców','Najlepszy asystent','Lider kanadyjskiej'][i]+' · '+(e.name||'Świat'))
       return board[0]?.[key]?[board[0].id,board[0][key]]:null
     })
     return [e.name||'Świat',e.winner,...top]

@@ -447,7 +447,7 @@ export const KINDS=[
       s.rebound=true
       s.pressing=true
       s.received={vx:Math.sign(o.x-g[0]||1)*7,vy:4,vz:2,spin:0}
-      s.message='Dobitka · bramkarz poza pozycją'
+      s.message='Dobitka · bramkarz źle ustawiony'
       s.intro='Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!'
     }},
   {name:'overload',base:1,weight:6,max:2,

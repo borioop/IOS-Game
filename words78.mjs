@@ -18,7 +18,7 @@ Paga el viaje
 Organiza un transporte para todos
 La cantera ha elegido a tu pupilo para jugar con los mayores. Pregunta si debería hacer la prueba en un club más grande.
 Habla con un ojeador
-Habla con él de minutos en el campo
+Habla con él de minutos de juego
 En la final del torneo de canteras, tu pupilo tiene la falta decisiva. Te busca con la mirada desde lejos.
 Hazle el gesto de siempre
 Déjale un momento de silencio
@@ -34,7 +34,7 @@ Empieza por la reacción de la grada
 En el vídeo ves una duda justo antes del golpeo. ¿Cómo recuperas el ritmo?
 Ensaya un paso sin balón
 Cambia el ritmo con el portero
-De la grada recuerdas sobre todo un silbido. Te llega el sonido del partido a los auriculares.
+De la grada recuerdas sobre todo un silbido. Te ponen en los auriculares el sonido del partido.
 Vuelve a ese momento
 Pide un ejercicio en silencio
 Antes del amistoso vuelves a notar los nervios. Te da tiempo a un solo ritual.
@@ -187,9 +187,9 @@ Visítalo
 Escríbele una carta
 Dos calendarios
 Pareja
-Por tercera vez se aplaza la noche para los dos. En la nevera cuelgan dos calendarios sin una sola fecha en común.
+Por tercera vez se aplaza la noche a solas. En la nevera cuelgan dos calendarios sin ninguna fecha en común.
 Reserva una mañana
-Propón una escapada juntos
+Proponle una escapada
 La primera mañana libre. El teléfono no para de sonar: han empezado los rumores de fichaje.
 Silencia los avisos
 Repasa los mensajes con ella
@@ -213,10 +213,10 @@ Oficial de integridad
 Alguien te ofrece dinero por provocar un córner. El mensaje trae una foto de la puerta del vestuario.
 Denúncialo al momento
 Guarda el mensaje con el capitán
-Tras la denuncia recibes un número de caso. Alguien intenta averiguar quién entregó las pruebas.
+Tras la denuncia te dan un número de expediente. Alguien intenta averiguar quién entregó las pruebas.
 Entrega los nuevos mensajes
 Pide protección al club
-El capitán reconoce el mismo número en el teléfono de otro jugador. La denuncia va conjunta. ¿Quién acompaña al juvenil?
+El capitán reconoce el mismo número en el teléfono de otro jugador. Será una denuncia conjunta. ¿Quién acompaña al juvenil?
 Ve con él a declarar
 Lleva al abogado del club
 Los investigadores piden reconstruir el día del primer contacto. El equipo tiene charla justo ahora.
@@ -288,7 +288,7 @@ En el glosario hay también bromas del autobús. Por primera vez puedes contesta
 Cuenta tu propio chiste
 Enseña al equipo un dicho de tu país
 La radio te propone la primera entrevista en el nuevo idioma. Tienes cinco minutos para prepararte.
-Prueba sin papeles
+Inténtalo sin leer
 Pide un ensayo con el intérprete
 En la grada aparece una pancarta con tu frase favorita. Lleva una errata.
 Graba una corrección con gracia
@@ -332,13 +332,13 @@ Enchufado desde el inicio
 Tu gol antes del descanso
 Busca al compañero
 Asistencia
-Juega el balón
+Mueve el balón
 Pases completados
 No regales el balón
 como mucho uno fallado
 Pisa el área
 Tiro a puerta de cabeza o de volea
-Cierra atrás
+Echa el cerrojo
 Partido sin encajar
 Cabeza fría
 Sin tarjetas y nota mínima de
@@ -361,7 +361,7 @@ Paga
 con primas extra de
 sueldo y goles
 acierto en las jugadas
-buenas acciones
+buenas jugadas
 El míster apuesta por ti
 entras en el once inicial
 parón en los entrenos
@@ -502,7 +502,7 @@ Falta lateral. Nuestro central cabecea a las manos del portero.
 El extremo recorta hacia dentro y dispara. Bloqueado.
 Robo arriba y disparo rápido. El portero la atrapa en dos tiempos.
 Pedimos penalti. El árbitro manda seguir.
-El rival ataca por la izquierda, para nuestro portero.
+El rival ataca por la izquierda, pero detiene nuestro portero.
 Disparo rival desde veinte metros, muy por encima.
 ¡Peligro en nuestra área! Un defensa despeja a banda.
 Falta para el rival, el balón se estrella en la barrera.
@@ -631,14 +631,13 @@ Gol
 Portería a cero
 Temporada extra
 Tres victorias seguidas
-Libertad de traspaso
+Cláusula de salida
 Se puede negociar en tu club de origen.
 Vuelve tras jugar más partidos
 pendientes:
 Gana otra estrella. Al firmar tenías
 El míster espera 55 pts de confianza. Pedirlo antes de tiempo cuesta 2 pts.
 Tiempo en el club
-Jugador del partido
 Objetivos del míster cumplidos
 personalidad
 estudio de mercado
@@ -689,7 +688,7 @@ Título
 o mejor
 Sobre el papel, el equipo está en el
 puesto de
-no se fía de los papeles.
+no se fía del papel.
 quiere que el papel no mienta.
 Míster +10, prima
 Reto de la temporada
@@ -775,7 +774,7 @@ Fidelidad al club
 Campeón de liga
 Título de la máxima categoría
 Corona de máximo goleador
-De Cristal
+Rey del Balón
 Robo del rival
 El defensa cierra el paso
 Superas al defensa
@@ -908,7 +907,7 @@ Organiza la vuelta con el club
 Monta una pantalla para verlo juntos
 El primer autobús se llenó en una hora. Quedan dos asientos junto al conductor.
 Invita a los voluntarios
-Dáselos a los técnicos de la base
+Dáselos a los técnicos de la cantera
 En el barrio vieron el partido cien personas. Los niños quieren conocer al equipo.
 Pásate tras el entreno
 Conecta en directo con el vestuario
@@ -988,7 +987,7 @@ Siéntate junto al capitán
 Ayuda con las maletas
 El capitán desvela que los nuevos eligen la ruta del paseo matinal. Esta vez llueve.
 Planea una vuelta corta
-Propón activación en el hotel
+Propón una activación en el hotel
 El delegado recuerda tu ayuda con las bolsas. Te deja elegir entre dos dorsales para entrenar.
 Elige el dorsal de tu debut
 Deja elegir antes a un juvenil
@@ -1026,7 +1025,7 @@ Volver a correr
 Primer entreno completo tras la lesión. El fisio propone una prueba más.
 Comprueba los giros
 Elige una recuperación tranquila
-La prueba mostró una pequeña diferencia entre las piernas. El cuerpo técnico planifica la próxima semana.
+La prueba mostró una pequeña diferencia entre una pierna y la otra. El cuerpo técnico planifica la próxima semana.
 Añade ejercicios de equilibrio
 Habla de las cargas con el míster
 Tras un día de descanso te sientes mejor. Un compañero más joven pasa por la misma lesión.
@@ -1210,7 +1209,6 @@ Por encima
 Fuera
 ¡A la madera!
 Atrapada
-¡Con las yemas!
 ¡Se le escapa!
 Bloqueo
 ¡Rechace!
@@ -1243,7 +1241,7 @@ o 2.
 Entreno
 Jugar
 Perfil
-Jugador mundial del año
+Mejor del mundo
 El vestuario espera tus palabras
 El vestuario te escuchó
 Arenga del capitán
@@ -1272,7 +1270,7 @@ Volver al club
 Pedir el traspaso sin castigo
 Una temporada más de contrato
 Margen del club
-Rechazos posibles
+Negativas posibles
 Paso
 elige un argumento
 Necesitas un argumento con fuerza mínima de
@@ -1328,7 +1326,7 @@ partidos
 Relaciones en el club
 Quién cree en ti y cómo ganar confianza
 Gana confianza
-Vida
+Personal
 Vida privada
 Una noche libre: los tuyos, el equipo o los estudios
 Finanzas
@@ -1384,8 +1382,8 @@ Aún no te conoce nadie.
 La nueva temporada apenas empieza. Los ojeadores recuerdan la anterior.
 fuerza
 Juega tres partidos de liga. Luego aparecerán los primeros ojeadores.
-¿Quién puede venir a por mí?
-Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede venir a por un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen.
+¿Quién puede ficharme?
+Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede fichar a un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen.
 asistencias en liga
 Temporada sin premios
 Primas de fin de temporada
@@ -1403,7 +1401,6 @@ La nueva afición empieza en 35 pts. Pierdes tu estatus actual.
 ¿De dónde salen?
 Los clubes miran los goles, las asistencias, las notas, los premios y el nivel de tu liga. Una gran temporada atrae a equipos más fuertes aunque tu OVR siga siendo bajo. Cuanto mayor es la diferencia entre la fuerza del club y tu OVR, más modesto es tu rol al principio. Todos los contratos se pueden negociar antes de firmar.
 Competiciones
-bota de oro
 Historia mundial
 Historia del club
 Historia de la selección
@@ -1584,7 +1581,7 @@ En el club desde la temporada
 Se acordará de ti cuando se vaya a un club más grande
 Tu vestuario
 Tu noche libre ya ha pasado
-Noche con un compañero de equipo
+Plan con un compañero de equipo
 Elegir compañero
 Compañeros de vestuario
 Estudios
@@ -1807,7 +1804,7 @@ Habla con él de camino a casa
 Promételo para la próxima
 Gol en el próximo partido: familia +8 y moral
 Colegio y vestuario
-El examen de matemáticas cae en día de partido fuera. La tutora propone que lo hagas antes.
+El examen de matemáticas cae el día de un partido fuera de casa. La tutora propone que lo hagas antes.
 Hazlo por la mañana, antes de salir
 Sáltatelo y descansa para el partido
 Un profesor cuelga tu camiseta en clase. Te pide que cuentes a los pequeños cómo llevas a la vez las clases y los entrenos.
@@ -1842,7 +1839,7 @@ Entradas sí, vestuario tras la temporada
 Igor se sienta en tu sitio del vestuario y se queda callado. Luego pregunta: „¿Te acuerdas de cuando pintábamos el escudo en las sudaderas?”
 Haz una foto con él en la taquilla
 Preséntaselo al equipo
-En la grada familiar, Igor lleva una bufanda con tu mote del barrio. Un periodista pregunta qué significa.
+En la grada familiar, Igor lleva una bufanda con tu apodo del barrio. Un periodista pregunta qué significa.
 Cuenta toda la historia
 Que quede entre tú y él
 „Has cambiado”, dice Igor y deja el tenedor. Durante la cena tu teléfono ha sonado ocho veces.
@@ -1973,7 +1970,7 @@ Tararéalo en una entrevista
 Aprende la segunda estrofa con el equipo
 Sin nostalgia durante 8 partidos
 Partido o aniversario
-El aniversario cae en día de partido fuera. Las entradas del concierto llevan un mes en la puerta de la nevera.
+El aniversario cae el día de un partido fuera de casa. Las entradas del concierto llevan un mes en la puerta de la nevera.
 Vuelve en el tren nocturno con flores
 Pasa la celebración al domingo
 La cena bajo un plato
@@ -2135,7 +2132,7 @@ Un segundo entreno antes de cada partido
 Todo sin anuncios.
 ✓ Tienes One Touch Pro
 Dinero para el juego
-Con dinero compras botas, equipo de trabajo y estilo de vida. Las habilidades solo se ganan en los partidos y en el entreno.
+Con dinero compras botas, staff y estilo de vida. Las habilidades solo se ganan en los partidos y en el entreno.
 Restaurar compras
 Abriendo la ventana de compra…
 Gracias
@@ -2167,7 +2164,7 @@ Mantenimiento de casas y vehículos
 deuda
 Cita en la cafetería
 De vuelta a la cafetería
-Viaje juntos
+Viaje en pareja
 Boda íntima
 Gran boda
 Aún no
@@ -2272,8 +2269,8 @@ Córner para nosotros tras la intervención del portero.
 Ambicioso
 Paciente
 Emprendedor
-Volcado en la escuela
-Seguro de sí
+Volcado en la cantera
+Seguro de sí mismo
 Curiosa
 Exigente
 Metódica
@@ -2366,7 +2363,7 @@ La defensa rival está casi en el centro del campo. ¡A su espalda, metros y met
 El delantero señala el espacio a la espalda. ¡Pónsela por arriba!
 Busca rápido al tercer hombre
 Dos rivales saltan en el medio. ¡El tercer hombre está libre!
-Fútbol en corto en el medio. ¡Un pase rompe la presión!
+Juego corto por dentro. ¡Un pase rompe la presión!
 En casa
 Fuera
 Entras en el
@@ -2884,7 +2881,7 @@ Colección de coches
 Yate
 Jet privado
 Inmuebles
-Bungalow
+Bungaló
 Casa con jardín
 Villa de vacaciones
 Mansión
@@ -2945,7 +2942,7 @@ Sin oferta
 Tu staff
 Cada contrato dura 50 partidos. Los precios suben con tu sueldo.
 Contratar
-Vida
+Estilo de vida
 Todo lo que compras se queda en tu colección. En cada serie cuenta el mejor bonus conseguido.
 El mantenimiento es el 3% del precio por temporada, de momento
 Mantenimiento sin pagar
@@ -3165,7 +3162,7 @@ Repasa las jugadas con el míster
 La afición organiza el primer viaje de los más jóvenes fuera de casa.
 Paga el autobús
 Ayuda con la colecta
-El portero reúne al equipo para pasar la noche juntos.
+El portero organiza una noche de equipo.
 Reserva la bolera
 Lleva juegos de mesa
 La casa familiar necesita un arreglo urgente.
@@ -3235,7 +3232,6 @@ Todas las relaciones al 100%
 Forma
 Trabajo con el fisio
 Confianza recuperada
-Palabra de honor
 Objetivos del míster
 Vuelta tras lesión
 Aniversarios juntos
@@ -3485,7 +3481,7 @@ Toda la defensa
 Yo. De miedo
 Las gaviotas del estadio
 El míster. Yo solo repetía
-El entrenador la llamó una victoria sufrida. ¿Estás de acuerdo?
+El entrenador habló de una victoria sufrida. ¿Estás de acuerdo?
 El míster ve más que yo
 Ganar es ganar
 Sufrimos muchísimo
@@ -3587,7 +3583,7 @@ Jugador del año
 Ligas de segunda
 Ligas de tercera
 ¿Quién es el Jugador del año?
-El mejor de todas las ligas del mismo nivel en los seis países. El Mejor de la liga lo es en la suya y el Mejor del club, en su equipo.
+El mejor de todas las ligas del mismo nivel en los seis países. Cuentan los goles, las asistencias, las notas y el nivel de estrella y, en los porteros, las porterías a cero.
 Un Balón de Cristal no se sienta en nuestro banquillo.
 Con el Balón de Cristal en la vitrina eres titular. El resto lo armamos a tu alrededor.
 El mejor del mundo no tiene que demostrarnos nada. La camiseta ya te espera.
@@ -3639,7 +3635,7 @@ Dale la bienvenida y quédate tras el entreno
 Di a la prensa que el puesto hay que ganárselo
 La caja vacía del club
 Los sueldos se retrasan por segundo mes. El presidente pregunta si la plantilla esperará hasta final de trimestre.
-Convence al vestuario de esperar
+Convence al vestuario de que espere
 Pide cobrar lo que marca el contrato
 El club apaga las luces tras el entreno para ahorrar. El utillero lleva un mes trabajando gratis.
 Haz una colecta en el vestuario
@@ -3683,7 +3679,7 @@ One Touch • Vestuario
 Toca para avanzar
 Otra vez
 Jugadas
-Comentario en directo
+Narración en directo
 Elige una jugada para practicar
 Elige una jugada
 El nuevo partido empezará con la situación elegida. Con cada toque cambia la colocación de los jugadores.
@@ -3966,7 +3962,7 @@ bajará tras el próximo partido
 bajará en
 Tu entrenador personal avisa
 Solo a mano
-Elige una habilidad que tu jugador practicará solo si te saltas una sesión.
+Elige una habilidad que tu jugador entrenará por su cuenta cuando te saltes una sesión.
 Si te saltas una sesión, tras el partido habrá una pequeña mejora y la habilidad no bajará. Energía
 también marca
 en esta jornada, en total
@@ -4040,7 +4036,7 @@ Señala a un veterano
 El míster solo habla de ti
 En la rueda de prensa, el entrenador lleva diez minutos hablando solo de ti. Los periodistas giran la cabeza hacia ti.
 Da las gracias al equipo
-Inclínate
+Haz una reverencia
 Pásale el elogio al cuerpo técnico
 A él le exijo más
 „A él le exijo más”, dice el entrenador ante las cámaras. La radio lo repite cada hora.
@@ -4101,7 +4097,7 @@ Entra en el jurado
 Graba un saludo breve
 Quédate a ensayar el tiro
 Un vídeo una hora después de perder
-Tu teléfono ha publicado solo un vídeo viejo. Sales bailando una hora después de la derrota de hoy.
+Tu teléfono ha publicado por su cuenta un vídeo viejo. Sales bailando una hora después de la derrota de hoy.
 Bórralo y pide perdón
 Graba una explicación con humor
 La afición se ha aprendido tu baile
@@ -4425,7 +4421,7 @@ Sigue con tu selección
 La pierna en alto
 Estás con la pierna en alto y el club te manda un contrato de un año. El mismo sueldo, las sonrisas algo más pequeñas.
 Firma y duerme tranquilo
-Espera a volver a los campos
+Espera a volver a jugar
 La segunda silla
 El míster te ofrece la segunda silla, junto a la suya. Sigues jugando, pero tras el entreno colocas los conos.
 Acepta la silla
@@ -4712,7 +4708,7 @@ Hazte amigo suyo
 Compra tapones para los oídos
 Rétalo a dar cien toques al balón
 Que no se destiña
-Una leyenda de la selección se retira. Te cede su dorsal y te pide que no lo dejes desteñir.
+Una leyenda de la selección se retira. Te cede su dorsal y te pide que no dejes que se destiña.
 Acepta el dorsal
 Pide uno propio
 Todos tienen dentista
@@ -4850,7 +4846,7 @@ menos riesgo de lesión
 lleno en las gradas
 gradas vacías
 Los clubes grandes se fijarán más en ti en el próximo mercado
-Libertad de salida en el contrato
+Cláusula de salida en el contrato
 Una temporada más de contrato, mismo sueldo
 Sueldo +12%
 Nueva selección para toda tu carrera
@@ -4898,7 +4894,6 @@ Asistencias de córner
 Asistencias de falta
 Asistencias de centro
 Pases de 25 metros o más
-Pases que dejan un tiro
 Centros precisos
 Pases completados en un partido
 Regates logrados
@@ -4908,7 +4903,6 @@ Tiros libres a puerta
 Penaltis seguidos sin fallar
 Victorias por cinco goles
 Finales ganadas
-Barra
 Todas las barras de estilo
 Estilos de personalidad usados
 Jugador del partido en una temporada
@@ -4991,7 +4985,7 @@ El club te busca una cesión o un nuevo equipo
 Entras con el partido empezado
 „El sábado empiezas en el banquillo. Es cómodo, así que no te acostumbres.”
 „Hoy empieza otro. Mira con atención, porque entrarás en el peor momento. Para ellos.”
-„Te saco de la lista. El banquillo también es un sitio en el equipo, solo hay que levantarse de él.”
+„Te quito de la lista de transferibles. El banquillo también es un sitio en el equipo, solo hay que levantarse de él.”
 „Te quedas. Empieza en el banquillo y luego quítame las ganas de dejarte ahí.”
 Eres titular, pero el margen de confianza es pequeño
 „Sigues jugando, pero en mi libreta hay un segundo nombre. De momento, a lápiz.”
@@ -5066,7 +5060,7 @@ Enciende el fuego
 Tus padres celebran su aniversario de boda. Llevan años hablando de una semana junto al mar.
 Invítalos a la villa
 El hotel ha cancelado el salón un día antes de la gala de la afición. El club tiene doscientas sillas y ni una sola pared.
-Abre la residencia
+Abre la mansión
 El autobús del rival se ha averiado a las afueras. Veinticinco futbolistas necesitan cama.
 Dales habitación
 El míster busca un sitio tranquilo para concentrarse. Sin cobertura, sin cámaras y sin kebab.
@@ -5119,7 +5113,7 @@ Ves a un compañero
 Compañeros que ves
 Cuanto más alta, más precisos son tus pases
 Suma
-jugadas por partido y fija tu papel en un nuevo club
+jugadas por partido y fija tu rol en un nuevo club
 A este nivel llegarás entrenando y jugando
 Estrella
 Decide qué clubes llaman a tu puerta
@@ -5285,7 +5279,7 @@ Descenso de categoría
 Trofeos del equipo
 Premios
 Mejor puesto en la votación del Balón de Cristal
-Por ganar
+Por conquistar
 ventaja de
 y otros
 ¡Se le va largo el control a tu compañero!
@@ -5325,7 +5319,7 @@ Desliza el dedo hacia donde va el tiro
 El rival arma la pierna desde
 metros. ¡Eres el último antes del portero!
 Vigila al delantero
-El rival la pone paralela a la portería. ¡Adelántate al delantero!
+El rival la cruza por delante de la portería. ¡Adelántate al delantero!
 El rival toca en nuestro campo. ¡Lee el pase!
 El portero atrapa el centro
 ¡Despeje de puños!
@@ -5402,7 +5396,7 @@ Mala racha
 „Bonitos números, pero son del mes pasado. Los últimos partidos los hemos visto todos.”
 „Acabas de volver de una lesión. El doctor nos pide que no tengamos prisa.”
 Presupuesto
-„Tu agente conoce el mercado y yo conozco nuestra caja. Ella conoce todavía menos cifras.”
+„Tu agente conoce el mercado y yo conozco nuestra caja. Y en la caja las cifras tienen menos ceros.”
 Contrato largo
 „Aún te queda mucho contrato. No tenemos prisa.”
 Plantilla fuerte
@@ -5614,7 +5608,7 @@ Habilidad recuperada
 Un partidazo tras tres flojos
 Energía a tope antes de una final
 Temporadas sin perder habilidad
-Décima estrella sin interrupción (temporadas)
+Temporadas seguidas con diez estrellas
 Primera temporada completa
 Un mes con gol en cada partido de liga
 Entre los diez máximos goleadores
@@ -5738,7 +5732,7 @@ Bienvenido de nuevo
 Te espera
 Vuelvo al vestuario
 Menú
-Comentario
+Narración
 Entrenadora personal
 Atraen a clubes y mejores sponsors. Efecto en el público de casa:
 Selección desde OVR
@@ -5750,12 +5744,12 @@ Fotos
 Gastadas
 Factura
 Aparatos
-Puedes hacerlo en un solo partido, en dos también cuenta.
+Puedes hacerlo en un solo partido; repartido en dos también cuenta.
 Cuenta cada partido que juegues hoy.
 Completa 3 pases
 Marca o asiste
 Planea tu noche libre
-En la sección Vida, más abajo: con los tuyos, con un compañero o estudiando.
+En la sección Personal, más abajo: con los tuyos, con un compañero o estudiando.
 Haz 2 tiros a puerta
 Entrena a 3 estrellas
 Hazlo en la pestaña Entreno: tres intentos buenos de tres.
@@ -5840,7 +5834,7 @@ Rival tras el sorteo
 Tu calendario
 Otros premios
 Ingresos, gastos y tu primer club
-Cada nivel da para siempre +1 pt de habilidad en ese tipo de jugada, en una escala de 100. La barra sube con las buenas acciones en los partidos y un gol cuenta el doble. Hay 5 niveles, así que lo máximo es +5.
+Cada nivel da para siempre +1 pt de habilidad en ese tipo de jugada, en una escala de 100. La barra sube con tus buenas jugadas en los partidos y un gol cuenta el doble. Hay 5 niveles, así que lo máximo es +5.
 Nivel máximo
 Antes de cada partido tienes dos ocasiones de ganar confianza. Puedes usar las dos, una o ninguna.
 Sin jugar, al instante
@@ -5901,7 +5895,7 @@ Bici para Igor
 Vacaciones para tus padres
 Chaqueta de cuero
 Equipación para el equipo de Zuza
-Sortija
+Anillo de sello
 Cocina nueva para tus padres
 Acuario
 Collar para tu pareja
@@ -5962,7 +5956,7 @@ Síguenos en X
 Cada día, nuevos goles y pases del campo.
 Vídeos cortos con las jugadas más bonitas.
 Novedades del juego y preguntas a los jugadores.
-Un like al gol semanal
+Like al gol de la semana
 Abre el último vídeo y deja un corazón. Un reto nuevo cada semana.
 Únete
 ¿Quieres ver los goles más bonitos del juego?
@@ -6190,7 +6184,7 @@ Escalera de agilidad
 Bici estática
 Miniporterías
 Botas de compresión
-Cinta
+Cinta de correr
 Pared para pases
 Barra de batidos
 Camilla de masaje
@@ -6217,7 +6211,7 @@ Cueva de sal
 Portero robot
 Campo cubierto
 Túnel de viento
-Centro en altura
+Centro de alta montaña
 Centro de análisis
 Centro de recuperación
 Ciudad deportiva propia
@@ -6354,7 +6348,7 @@ Comece pela reação da torcida
 No vídeo dá para ver a hesitação bem antes de bater na bola. Como você vai recuperar o ritmo?
 Treine um passo sem bola
 Varie o ritmo com o goleiro
-Da arquibancada, você se lembra quase só de uma vaia. Agora ouve o som do jogo no fone.
+Do que vinha da arquibancada, você só guardou uma vaia. Agora ouve o som do jogo no fone.
 Volte àquele momento
 Peça um exercício em silêncio
 Antes do amistoso, a tensão volta. Dá tempo para um único ritual.
@@ -6379,7 +6373,7 @@ Trabalhe um fim de semana na reforma
 Meio bairro apareceu na inauguração. Agora o dono oferece a você uma pequena parte.
 Compre a parte
 Fique como convidado de honra
-O bar se aprumou. Veio o primeiro lucro. O que você faz com a sua parte?
+O bar engrenou. Veio o primeiro lucro. O que você faz com a sua parte?
 Receba o dividendo
 Deixe o dinheiro para o bar crescer
 O bar procura uma ideia para as terças sem futebol. Na parede está sua primeira camisa.
@@ -6413,8 +6407,8 @@ Sua foto já está na parede da sede. Sobrou espaço para uma frase.
 Agradeça ao primeiro time
 Escreva algo para as crianças
 Eterno rival
-Adversário
-disputa a artilharia com você. O repórter pergunta quem vai aliviar primeiro.
+Rival
+disputa a artilharia com você. O repórter pergunta quem vai tirar o pé primeiro.
 Elogie a regularidade dele
 Aposte em você
 O rival manda um trecho da entrevista dele e a ideia de um treino juntos.
@@ -6837,7 +6831,7 @@ Chute sem ângulo. Rede pelo lado de fora.
 Bola longa nas costas da nossa zaga. Bandeira levantada.
 Três chutes deles na mesma jogada. Todos travados!
 GOL! O atacante fecha no segundo pau e completa!
-GOL! De longe, logo embaixo do travessão!
+GOL! De longe, lá onde a coruja dorme!
 GOL! No escanteio, o zagueiro ganha pelo alto e testa para a rede!
 GOL! O ponta dribla o goleiro e toca para o gol vazio!
 GOL! No rebote, a cinco metros do gol! Nosso atacante foi o mais esperto.
@@ -6850,7 +6844,7 @@ Gol deles. Chute rente à trave.
 Gol deles na bola parada.
 Gol deles. Cabeçada de perto depois do cruzamento.
 Gol deles. No rebote, depois da defesa.
-Gol deles. Chute de longe que morre embaixo do travessão.
+Gol deles. Chute de longe, no ângulo.
 Troca de passes sem pressa no meio-campo.
 Amarelo para o adversário por falta tática.
 Eles ficam mais tempo com a bola.
@@ -6925,7 +6919,7 @@ Eles cortam o passe.
 Passe forte demais. O goleiro deles sai e chega primeiro.
 Bandeira levantada. Impedimento.
 O zagueiro dá o carrinho e toma a bola de você.
-O zagueiro não se deixa driblar. Perdemos a bola.
+O zagueiro não cai no drible. Perdemos a bola.
 Você rouba a bola! Que desarme.
 Furada
 Você erra o tempo da bola. Perdemos a chance.
@@ -6938,7 +6932,7 @@ bate no cantinho. Gol deles.
 mas nosso goleiro defende!
 e chuta para fora.
 O companheiro chuta, mas não marca.
-Fim da jogada. Voltamos à marcação.
+Fim da jogada. Hora de recompor.
 O companheiro arranca com a bola pelo meio.
 A bola volta para você na entrada da área!
 O juiz apita o começo do jogo.
@@ -6958,7 +6952,6 @@ faltam
 Conquiste mais uma estrela. Na assinatura, você tinha
 O técnico espera 55 pts de confiança. Pedir cedo demais custa 2 pts.
 Tempo de clube
-Craque do jogo
 Metas do técnico cumpridas
 personalidade
 análise de mercado
@@ -6974,7 +6967,7 @@ Preleção
 time +3 pela terceira seguida
 Gols de longe
 Gols de 20 m ou mais
-„No nosso quintal a gente chutava por cima de duas garagens. Mostra para eles.”
+„Na nossa rua a gente chutava por cima de duas garagens. Mostra para eles.”
 De cabeça e voleio
 Gols de cabeça ou de voleio
 „Lembra quantas vezes a bola caiu na casa da vizinha? Agora é para cair na rede.”
@@ -6996,8 +6989,8 @@ Mais gols e assistências na liga que
 Torcida +8, patrocínio
 Duelo no vestiário
 põe uma rede cheia de bolas ao lado do seu armário. Quem perder carrega até o fim do verão.
-Depois do último ano, ele quer vantagem
-de saída.
+Depois da última temporada, ele quer vantagem
+na largada.
 vantagem
 Time +7, moral
 Sem punição
@@ -7051,8 +7044,8 @@ Desafios da temporada
 Título nacional
 Título de divisão inferior
 Copa nacional
-Título mundial
-Título europeu
+Título do Mundial
+Título do Europeu
 Dobradinha: liga e copa
 Tríplice coroa
 Campeão em países diferentes
@@ -7065,7 +7058,7 @@ Hat-trick saindo do banco
 Vitória mesmo com cartão vermelho
 Goleada por seis gols
 Garçom: três assistências e nenhum gol
-Gol lá do outro lado da cidade
+Gol do meio da rua
 Exatamente 23 gols na temporada
 Rede de bolas
 Promessa da rua
@@ -7094,15 +7087,15 @@ jogos por um só clube
 Fidelidade ao clube
 Campeão nacional
 Título da primeira divisão
-Coroa de artilheiro
+Rei da artilharia
 Cristal
-Desarme do rival
-Defensor fecha a porta
+Desarme deles
+Zagueiro fecha a porta
 Driblou o zagueiro
 Passe errado deles
 Desarme certo!
 Eles recuam a bola
-O rival passou
+Você foi driblado
 Análise
 A comissão pergunta o que mudar na saída de bola sob pressão.
 Depois do intervalo, eles fecharam o meio. O técnico procura uma resposta.
@@ -7363,10 +7356,10 @@ Torcedores trouxeram uma foto do time de meio século atrás. Nela você reconhe
 Convide-o para um encontro
 Grave uma lembrança com ele
 Com as cores do país
-Depois do jogo pela seleção, você volta no mesmo avião de um rival da liga. Há um lugar vago ao lado dele.
+Depois do jogo pela seleção, você volta no mesmo avião de um adversário da liga. Há um lugar vago ao lado dele.
 Sente ao lado dele
 Volte com os colegas de clube
-No voo, vocês trocaram ideias sobre o jogo na seleção. O rival mandou dois vídeos.
+No voo, vocês trocaram ideias sobre o jogo na seleção. Ele já mandou dois vídeos.
 Analise os dois
 Agradeça e convide para um treino
 Os colegas de clube pedem para ver o aquecimento da seleção.
@@ -7493,8 +7486,8 @@ Empreste a camisa para a exposição
 Leve fotos da estreia
 Final
 Parte
-rival driblado
-rivais driblados
+marcador driblado
+marcadores driblados
 Ache o espaço
 Jogue no espaço vazio
 Drible o zagueiro
@@ -7530,7 +7523,6 @@ Por cima do gol
 Para fora
 Na trave!
 Agarrou
-Ponta dos dedos!
 Bateu roupa!
 Travado
 Rebote!
@@ -7540,7 +7532,7 @@ O companheiro pega a bola
 Companheiro cabeceia
 Companheiro chuta
 Fim da jogada
-O rival roubou a bola
+Roubaram sua bola
 Ruptura de ligamento
 Lesão muscular
 Entorse
@@ -7563,7 +7555,7 @@ ou 2.
 Treino
 Jogar
 Perfil
-Craque do ano no mundo
+Melhor do mundo
 O vestiário espera suas palavras
 O vestiário ouviu você
 Discurso do capitão
@@ -7648,7 +7640,7 @@ jogos
 Relações no clube
 Quem acredita em você e como ganhar confiança
 Ganhe confiança
-Vida
+Pessoal
 Vida pessoal
 Noite livre: família, time ou estudos
 Finanças
@@ -7723,11 +7715,10 @@ A nova torcida começa com 35 pts. Você perde seu status atual.
 De onde vêm as ofertas?
 Os clubes olham gols, assistências, notas, prêmios e o nível da sua liga. Uma grande temporada atrai clubes mais fortes, mesmo com OVR ainda baixo. Quanto maior a diferença entre a força do clube e o seu OVR, mais modesta a função no começo. Todo contrato pode ser negociado antes da assinatura.
 Competições
-chuteira de ouro
 História mundial
 História do clube
 História da seleção
-Participações
+G+A
 Nota
 Dois lugares dão acesso direto, o terceiro vai para a repescagem. Nos grupos da terceira divisão da Espanha e da Itália, o campeão sobe e o vice joga a repescagem. O coeficiente do país define quantas vagas ele tem na Liga de Elite.
 Fim
@@ -7842,7 +7833,7 @@ Até o próximo jogo
 Como funciona?
 O capitão ganha mais 100 zł por jogo. Ao mirar, pode arrastar um companheiro em até 6 metros.
 Convocação
-Jogando bola de seleção
+Com futebol de seleção
 Condições cumpridas
 Fase na liga
 Na primeira e na segunda divisão bastam 45 pts de reputação ou média 8,0 nos últimos cinco jogos da liga. Na terceira divisão não há convocação, seja qual for o país. Contam habilidades, fase, gols, popularidade, torcida e patrocinadores. A confiança do técnico da seleção pesa na escolha do capitão.
@@ -7937,7 +7928,7 @@ Encerrar a carreira
 Mais uma temporada
 Sua decisão
 Nós – Eles
-Fora de combate
+Fora dos gramados
 Sem salário por jogo. As chuteiras não se desgastam.
 Ir para a decisão
 Resumo da temporada
@@ -7967,7 +7958,7 @@ Como meu estilo se forma?
 Seu estilo vem das atuações e das decisões fora de campo. A primeira avaliação sai depois de três jogos.
 Ativo
 Quem ganha a Bola de Cristal?
-Só quem venceu nesta temporada a Liga de Elite, o Mundial ou o Campeonato Europeu. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
+Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o Europeu de Seleções. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
 Chuteira
 artilheiros
 Bola
@@ -8031,10 +8022,10 @@ Coração para a família
 Laço com a família: 70 pts ou mais
 Calar a torcida
 Gol em vitória fora de casa
-Fora, torcida
+Fora de casa, torcida
 em casa, torcida
 Braços cruzados
-Pulo na torcida
+Pulo na galera
 Confiança da torcida: 75 pts ou mais
 na liga, cartão amarelo
 Mortal
@@ -8044,7 +8035,7 @@ Nova comemoração
 Comemoração
 Marca registrada
 a partir de agora, torcida +1 toda vez
-Amarelo por pular na torcida
+Amarelo por pular na galera
 Repertório de comemorações
 Casa dos pais
 Primeiros anos por conta própria
@@ -8085,7 +8076,7 @@ time +8, torcida
 Habilitação
 Energia +1 depois de cada jogo
 Cursinho
-Vestibular e porta da faculdade
+Vestibular e vaga na faculdade
 Faculdade à noite
 Mais força na negociação
 Curso de técnico
@@ -8339,7 +8330,7 @@ Leve todos ao treino de Ano-Novo
 Seu pai guarda para você o último pedaço de bolo. Está de olho há dois dias, porque Zuza já tentou três vezes.
 Fique até de manhã
 Dividam por chamada de vídeo
-O cozinheiro do clube prepara a ceia. O técnico finge que não vê a repetição.
+O cozinheiro do clube prepara a ceia. O técnico finge que não vê quem repete o prato.
 Ajude na cozinha
 Leve um prato aos seguranças
 Férias de verão
@@ -8446,7 +8437,7 @@ Moral acima de 70 dá até 10% a mais de progresso no treino e até 2% de energi
 Abaixo de 40, tira o mesmo tanto.
 Para a próxima estrela, falta
 Terminar treino
-pegue o resultado
+ver resultado
 Dá para fazer a carreira inteira sem pagar. Isto são só atalhos.
 Comprado para sempre
 Uma compra, para sempre
@@ -8508,7 +8499,7 @@ Comemore com a família e o time
 Planejem o futuro juntos
 Volte ao assunto depois do próximo jogo
 Recuperação +3 após o jogo
-Fiquem como estão
+Deixem tudo como está
 Tempo só para vocês dois
 Planeje algo especial
 Primeiro encontro
@@ -8528,7 +8519,7 @@ Chegou atrasado no lance. Cartão amarelo.
 O técnico tem que tirar você.
 Falta no desarme.
 Meu time
-Rivais
+Adversário
 Fim de jogo
 Intervalo
 Jogo-treino do clube
@@ -8539,7 +8530,7 @@ Energia
 Baixo
 Médio
 Alto
-Bebido
+Já tomou
 Intervalo. Escolha o empenho para o segundo tempo. Quanto maior, mais ritmo e mais energia gasta.
 Segundo tempo
 Resumo
@@ -8553,7 +8544,7 @@ já tem um gol. Hoje joga contra nós.
 Novo jogo
 Chute
 Passe
-RIV
+ADV
 Tentativa
 Próxima tentativa
 Seguir
@@ -8597,7 +8588,7 @@ Confiante
 Curiosa
 Exigente
 Metódica
-Pessoa espontânea
+Espontânea
 Discreto
 Criativa
 Direto
@@ -8651,7 +8642,7 @@ Chuteira de Cristal
 Dois em cima, toque
 Dois atacantes sobem a pressão. O goleiro sai jogando com você!
 Eles adiantam a marcação. Dois fecham o meio!
-Jogue por cima do rival
+Jogue por cima do marcador
 O atacante deles aparece bem na sua frente. Lá adiante tem alguém livre!
 Todos os passes curtos estão fechados. Tem que jogar por cima da pressão!
 Inverta o jogo
@@ -8719,9 +8710,9 @@ Apoie o futebol local
 Doe uma camisa para o leilão
 Investimentos na escolinha ou na fundação
 Do outro lado
-Depois da derrota, um rival manda uma foto do placar. O vestiário fica em silêncio.
+Depois da derrota, um adversário manda uma foto do placar. O vestiário fica em silêncio.
 Leve o time a duas vitórias
-Parabenize o rival
+Parabenize o adversário
 Vitórias
 Voz da torcida
 As crianças do setor das famílias querem eleger sua melhor atuação do mês. A repórter propõe um pequeno desafio.
@@ -8775,10 +8766,10 @@ No campo novo, os juniores pintam as primeiras linhas. Resta um fim de semana li
 Banque o torneio de abertura
 Dê o primeiro treino
 Na porta do vestiário ainda está o aviso da vaquinha. Os pais perguntam se podem contar com você.
-O rival devolve a foto da tabela. Desta vez, dá os parabéns pelas duas vitórias.
+O adversário devolve a foto da tabela. Desta vez, dá os parabéns pelas duas vitórias.
 Chame-o para um treino conjunto de juniores
 Passe a palavra ao capitão
-O rival lembra das vitórias que você anunciou. Os microfones esperam na saída do vestiário.
+O adversário lembra das vitórias que você anunciou. Os microfones esperam na saída do vestiário.
 As crianças do setor das famílias elegeram sua atuação do mês. Como você recebe o prêmio?
 Dê a elas ingressos de um jogo fora
 Suba ao palco com o time
@@ -8934,7 +8925,7 @@ Coleção de insígnias completa.
 A maior insígnia conquistada enfeita seu vestiário.
 Reflexos de nível mundial
 Mãos firmes
-Não chega na trave
+Não chega no canto
 Bate roupa
 Dá o bote na hora
 Lê passes simples
@@ -9092,7 +9083,7 @@ pela esquerda
 pela direita
 Chute de longe
 m do gol
-Eles chegam na marcação, e a bola vem para você
+Eles apertam a marcação, e a bola vem para você
 A bola vem para você
 metros do gol.
 adversários.
@@ -9109,7 +9100,7 @@ Bola rebatida
 sobra na sua frente!
 Falta para nós
 metros do gol. Na barreira,
-O rival chega
+O marcador chega
 solte rápido
 Eles apertam na entrada da área!
 Você tem a bola na entrada da área e um respiro para pensar.
@@ -9403,7 +9394,7 @@ O atacante chuta até da linha de fundo.
 Combinem um sinal para o passe
 Prepare uma análise para a comissão
 Um ídolo do clube se despede dos gramados.
-Puxe o corredor
+Puxe os aplausos
 Leia a carta da torcida
 Um site fala da saída do seu companheiro.
 Apoie em particular
@@ -9420,7 +9411,7 @@ Ofereça ajuda aos mais novos
 Os cones do treino ficaram no campo.
 Faça mais uma série
 Ajude a guardar o material
-O bonde quebrou e você vai se atrasar para o treino.
+O ônibus quebrou e você vai se atrasar para o treino.
 Avise o técnico
 Organize uma carona
 O analista mandou vídeos do adversário.
@@ -9498,7 +9489,7 @@ Protege a relação com a torcida no próximo jogo
 Protege o moral no próximo jogo
 Laço
 Sem custo extra
-ou você? Quem fica com a coroa?” – pergunta o repórter.
+ou você? Quem leva a artilharia?” – pergunta o repórter.
 META
 PRÊMIO
 Saldo insuficiente
@@ -9555,7 +9546,6 @@ Todas as relações em 100%
 Fase
 Trabalho com fisioterapeuta
 Confiança recuperada
-Palavra de honra
 Metas do técnico
 Volta após lesão
 Aniversários a dois
@@ -9635,7 +9625,7 @@ LINHA DE IMPEDIMENTO
 BASE
 NÃO DEIXE PASSAR DA LINHA
 PASSE DA LINHA
-GOL DO RIVAL
+GOL DELES
 ASSISTÊNCIA!
 VOLEIO!
 TREINO
@@ -9720,11 +9710,11 @@ Igual sala de espera de dentista
 Uma hora alguém fala e a gente põe tudo na mesa
 Tem rodas e volante
 Sento na frente e revejo meus erros
-Vocês mandaram no jogo e os pontos vão para o rival. Dá para explicar?
+Vocês mandaram no jogo e os pontos vão para o adversário. Dá para explicar?
 Eles erraram menos
 Não. E é isso que mais dói
 Explico com uma vitória no próximo jogo
-Faltou darmos juntos mais um passo
+Faltou todo mundo dar mais um passo
 Entrevista sem gols
 Faz semanas que a bola não quer entrar. O que aparece nos seus sonhos?
 A trave. Sempre a mesma trave
@@ -9836,7 +9826,7 @@ torcida +6, moral
 Os jornais lembram sua promessa da entrevista
 Diante do microfone
 Palavra da entrevista
-Faces na mídia
+Imagens na mídia
 Sol
 Neblina
 Chuva
@@ -9852,8 +9842,8 @@ Exige o acesso à segunda divisão
 Estádio
 Copa nacional
 Copa da liga
-Mundial
-Campeonato Europeu
+Mundial de Seleções
+Europeu de Seleções
 Eliminatórias
 Repescagem
 Não foi possível sortear os potes
@@ -9907,7 +9897,7 @@ Jogador do ano
 Segundas divisões
 Terceiras divisões
 Quem é o Jogador do ano?
-O melhor de todas as ligas do mesmo nível nos seis países. O Craque da liga é o melhor da liga dele, o Craque do clube, do próprio time.
+O melhor de todas as ligas do mesmo nível nos seis países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
 Dono da Bola de Cristal não esquenta banco aqui.
 Com a Bola de Cristal na estante, você é titular. O resto a gente monta em volta de você.
 O melhor do mundo não precisa provar nada para nós. A camisa já está esperando.
@@ -10015,8 +10005,8 @@ Defesa 2 contra 1
 Armação pelo meio
 Saída de bola
 Bola para trás
-Contragolpe 3x2
-Cobertura
+Contra-ataque 3x2
+Por cobertura
 Falta lateral
 Jogo aleatório
 Voltar ao jogo
@@ -10138,7 +10128,7 @@ Com calma, rasteira, no cantinho.
 Na trave!
 Fraquinha, o goleiro encaixa.
 Nosso time, cobrança
-Rivais, cobrança
+Adversário, cobrança
 Você converte!
 Você desperdiça.
 Nada decidido em 90 minutos. Vamos para a prorrogação!
@@ -10173,7 +10163,7 @@ Cruzamentos
 Cruzamentos certos pelos lados
 Bola parada
 Chutes e cruzamentos certos de bola parada
-Rivais driblados
+Marcadores driblados
 Lances certos
 Expectativas
 Peso do jogo
@@ -10539,7 +10529,7 @@ Passe no antigo vestiário
 Setor visitante lotado
 Quatrocentos torcedores pegaram a estrada atrás de vocês. A segurança já está apagando as luzes.
 Vá até lá e dê a camisa
-Pague um chá a todos para a viagem
+Pague um café a todos para a viagem
 Vá para o chuveiro
 O celular não para de vibrar
 Depois do cartão vermelho, o celular não para de vibrar. Ninguém escreve coisa boa.
@@ -10572,7 +10562,7 @@ Passe a palavra à senhora da lavanderia
 Jogue de lã o amistoso das lendas
 Sabe quanto você calça
 Um torcedor rival gritou no seu ouvido o jogo inteiro. Sabe até quanto você calça.
-Convide-o para um chá
+Convide-o para um café
 Agradeça pela atenção
 Prometa a ele um gol no próximo jogo
 Pão doce à vontade
@@ -10690,7 +10680,7 @@ Invista
 A loja dos pais dá lucro
 Ajude na inauguração
 Peça que ele espere mais um pouco
-Vaquinha para um joelho são
+Vaquinha para um joelho sadio
 Alguém se passa por você e arrecada dinheiro para tratar o seu joelho. Seu joelho está ótimo.
 Grave um alerta na hora
 Avise a polícia e o banco
@@ -10749,7 +10739,7 @@ Espere até voltar a campo
 A segunda cadeira
 O técnico oferece a você a cadeira ao lado da dele. Você continua jogando, mas depois do treino arruma os cones.
 Aceite a cadeira
-Continue só jogador
+Siga só como jogador
 A mesma ligação de inverno
 Inverno, joelhos e a mesma ligação do pai todo ano: mais uma temporada ou já deu?
 Mais uma
@@ -10923,7 +10913,7 @@ No vestiário, ninguém passa a toalha para você
 Apito inicial ou banco
 O técnico pergunta como você prefere começar o próximo jogo: desde o apito inicial ou no banco.
 Desde o apito inicial
-Do banco, contra rivais cansados
+Do banco, com o adversário cansado
 Nuvens sobre o estádio
 Previsão para o próximo jogo: temporal desde o primeiro minuto. O supervisor põe na mesa dois tipos de trava.
 Coloque as travas altas
@@ -10931,7 +10921,7 @@ Fique com as baixas e corra mais
 Goleiro de oito braços
 O goleiro do time
 vive a melhor fase da carreira. O jornal o desenhou com oito braços.
-Avise que vai vencê-lo
+Avise que vai fazer gol nele
 Veja todos os jogos dele
 Desenhe o nono braço
 Ele conhece o seu canto preferido
@@ -10953,12 +10943,12 @@ Falta um gol para você chegar a
 O assessor do clube já escreveu o texto.
 Faça esse gol o quanto antes
 Peça que ele apague
-Coroa para um colega
-briga pela coroa de artilheiro. Faltam só algumas rodadas para o fim da temporada.
+Um colega artilheiro
+briga pela artilharia. Faltam só algumas rodadas para o fim da temporada.
 Prometa três passes a ele
 Faça o seu jogo
 O supervisor ouve o rádio
-Você briga pela coroa de artilheiro.
+Você briga pela artilharia.
 joga em outro estádio, e o supervisor está de ouvido no rádio.
 Responda com gols
 Peça que desligue o rádio
@@ -10991,7 +10981,7 @@ Comece o próximo jogo com calma
 Vá para cima desde o primeiro minuto
 Consiga paradas para hidratação
 Carrinho limpo, tornozelo nem tanto
-Um rival saiu de campo depois de uma dividida com você. O carrinho foi limpo, o tornozelo, nem tanto.
+Um adversário saiu de campo depois de uma dividida com você. O carrinho foi limpo, o tornozelo, nem tanto.
 Visite-o no hospital
 Mande uma mensagem
 Diga à imprensa que não foi falta
@@ -11218,7 +11208,6 @@ Assistências em escanteios
 Assistências em faltas
 Assistências em cruzamentos
 Passes de 25 metros ou mais
-Passes para finalização
 Cruzamentos certos
 Passes certos em um jogo
 Dribles certos
@@ -11228,7 +11217,6 @@ Cobranças de falta no gol
 Pênaltis seguidos sem errar
 Vitórias por cinco gols
 Finais vencidas
-Barra
 Todas as barras de estilo
 Estilos de personalidade em jogo
 Craque do jogo em uma temporada
@@ -11261,7 +11249,7 @@ Valor de mercado em zł
 Estreia na seleção com gol
 Seleção antes dos vinte anos
 Hat-trick pela seleção
-Gols no Mundial
+Gols no Mundial de Seleções
 Linhas de chuteiras
 Pares de chuteiras gastos
 Qualidade das chuteiras
@@ -11272,7 +11260,7 @@ Eventos vividos
 Eventos diferentes
 Tipos de eventos
 Promessas cumpridas em campo
-Riscos certeiros
+Riscos que valeram
 Tentações recusadas
 Denúncia de manipulação de jogo
 Sinceridade diante do juiz
@@ -11311,7 +11299,7 @@ O clube procura um empréstimo ou um novo time para você
 Você entra durante o jogo
 „Sábado você começa no banco. Ele é confortável, então não se acostume.”
 „Hoje começa outro. Fique atento, porque você vai entrar no pior momento. Para eles.”
-„Estou tirando você da lista. Banco também é lugar no time, só que é preciso se levantar dele.”
+„Estou tirando você da lista. Banco também é lugar no time, só que você tem que levantar dele.”
 „Você fica. Comece no banco e depois me faça desistir dessa ideia.”
 Você começa jogando, mas o crédito com o técnico é curto
 „Você continua jogando, só que tenho um segundo nome no caderno. Por enquanto, a lápis.”
@@ -11387,9 +11375,9 @@ Seus pais fazem aniversário de casamento. Há anos falam daquela semana na prai
 Leve-os à casa de praia
 O hotel cancelou o salão na véspera da festa da torcida. O clube tem duzentas cadeiras e nenhuma parede.
 Abra a mansão
-O ônibus do rival quebrou na entrada da cidade. Vinte e cinco jogadores precisam de cama.
+O ônibus do adversário quebrou na entrada da cidade. Vinte e cinco jogadores precisam de cama.
 Dê quartos a eles
-O técnico procura um lugar tranquilo para a concentração. Sem sinal, sem câmeras e sem kebab.
+O técnico procura um lugar tranquilo para a concentração. Sem sinal, sem câmeras e sem delivery.
 Receba o time
 A TV pede uma entrevista com vista para a cidade inteira. A equipe tem três câmeras e uma escada.
 Receba a equipe
@@ -11559,10 +11547,10 @@ Agradeça à torcida
 Parabenize o vencedor
 Você é o primeiro a se levantar da cadeira. A câmera vê.
 „Ano que vem eu volto para buscar o que é meu”
-A frase corre todos os portais. Ano que vem, alguém vai lembrar.
+A frase roda todos os portais. Ano que vem, alguém vai lembrar.
 Saia antes do jantar
 O táxi espera há quinze minutos. A cadeira vazia também saiu na foto.
-Aperte a mão de cada rival
+Aperte a mão de cada adversário
 O capitão deles segura sua mão um pouco mais. „Vocês voltam aqui”.
 Junte o time em roda
 Ninguém diz nada genial. Basta estarem juntos.
@@ -11613,7 +11601,7 @@ Chute travado!
 Gol deles
 Nosso goleiro defende!
 Chute deles para fora
-O rival ganha a segunda bola
+Eles ganham a segunda bola
 De cabeça para o companheiro!
 Saída de bola limpa!
 Interceptação e passe certo!
@@ -11622,9 +11610,9 @@ Afastada para escanteio
 Para a lateral!
 Eles seguem com a bola
 Afastada para longe do gol!
-O rival rouba sua bola na frente do gol
+Roubam sua bola na frente do gol
 Bola perdida na nossa área
-O rival consegue finalizar
+Eles conseguem finalizar
 Cabeceio na defesa · afaste da esquerda
 Cabeceio na defesa · afaste da direita
 Cabeceio na defesa
@@ -11642,7 +11630,7 @@ Dê um chutão ou toque para um companheiro
 A bola sobra no seu pé dentro da própria área, e eles já estão chegando!
 Trave o chute
 Deslize o dedo para o lado em que vai o chute
-O rival arma o chute de
+O adversário arma o chute de
 metros. Você é o último antes do goleiro!
 Marque o atacante
 Bola rasteira cruzando a área. Chegue antes do atacante!
@@ -11668,17 +11656,17 @@ Eles passam por você no toque e seguem.
 O passe vai direto. Hora de voltar.
 Perigo afastado.
 Eles seguem com a posse de bola.
-A bola fica na área e o rival arma o chute…
-Você perde a bola na frente do próprio gol e o rival chuta…
+A bola fica na área e o adversário arma o chute…
+Você perde a bola na frente do próprio gol e o adversário chuta…
 O atacante chega primeiro e chuta…
-Você perde a bola e o rival parte para o gol…
-O rival consegue finalizar…
-O rival chuta e a bola passa por você…
+Você perde a bola e o adversário parte para o gol…
+O adversário chega para o chute…
+O adversário chuta e a bola passa por você…
 …e finaliza com categoria. Gol deles.
 …e bate no cantinho. Gol deles.
 …mas nosso goleiro defende!
 …e chuta para fora.
-Defesa e ataque dos rivais
+Defesa e ataque deles
 Esconde o chute até o fim
 Bate de primeira
 Procura espaço para o chute
@@ -11741,7 +11729,7 @@ Uma hora você começa, outra hora sai do banco
 „Você entra no rodízio. Conquiste mais do que jogo sim, jogo não.”
 Você começa jogando
 Um lance a mais, e o mínimo para faltas cai 10 pts
-Assine o aditivo para que ela entre em vigor.
+Assine o aditivo para começar a valer.
 O clube aceita um meio-termo
 O clube recusa. Não há mais orçamento para isso.
 Argumento fraco demais. O clube espera resultados melhores.
@@ -11807,7 +11795,7 @@ Bolsos do avesso
 come por sua conta há um mês. Hoje, no caixa, virou os bolsos do avesso outra vez.
 Perdoe a dívida em troca de aulas de drible
 Peça que pague assim que cair o salário
-Que pague com um passe na cara do gol
+Que pague com um passe açucarado
 Moldura vazia
 No corredor está o retrato do recordista do clube. Em uma só temporada da liga, ele fez
 Ao lado, alguém pendurou uma moldura vazia.
@@ -11963,7 +11951,7 @@ Quartas de final de um grande torneio
 Semifinal de um grande torneio
 Final de um grande torneio
 Gol em todos os jogos do grupo
-Gol na final do Mundial
+Gol na final do Mundial de Seleções
 Campeão do mundo e da Europa
 Capitão da seleção até os vinte e um anos
 Grande final vencida com a braçadeira da seleção
@@ -11985,7 +11973,7 @@ Um só patrocinador por anos
 Bônus a cada dez gols e assistências
 Temporadas sem nenhum anúncio
 Treino como auxiliar do técnico
-Gol perdido na cara e vitória mesmo assim
+Perdeu gol feito e venceu mesmo assim
 Saiu do banco e marcou no primeiro toque
 Gol prometido à criança que entrou com você
 Vermelho na estreia e hat-trick uma semana depois
@@ -12062,7 +12050,7 @@ Narração
 Personal trainer
 Atrai clubes e patrocinadores melhores. Em casa, muda o público em
 A seleção abre com OVR
-Aumenta o salário e atrai clubes. A partir de ★ 8, os rivais marcam você mais de perto
+Aumenta o salário e atrai clubes. A partir de ★ 8, os adversários marcam você mais de perto
 Tratamento
 Encurtar
 Patrocinador
@@ -12075,7 +12063,7 @@ Vale qualquer jogo seu de hoje.
 Acerte 3 passes
 Faça gol ou assistência
 Planeje a noite livre
-Na parte Vida, mais abaixo: com quem você ama, com um colega de time ou estudando.
+Na parte Pessoal, mais abaixo: com quem você ama, com um colega de time ou estudando.
 Dê 2 chutes no gol
 Treine para 3 estrelas
 Faça na aba Treino: três tentativas certas em três.
@@ -12581,7 +12569,7 @@ Do odznaki „{}” brakuje {#} medali.|Faltam {2} medalhas para a insígnia „
 Do kolejnej gwiazdki brakuje: {}|Para a próxima estrela falta: {1}
 1. lub 2. liga|1ª ou 2ª divisão
 1. liga|1ª divisão
-Po zeszłym sezonie chce forów: {#} na start.|Depois da última temporada, quer vantagem: {1} de saída.
+Po zeszłym sezonie chce forów: {#} na start.|Depois da última temporada, quer {1} de vantagem na largada.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Média das relações no clube e em casa. A mais fraca: {1} {2}
 {#} z {#}|{1} de {2}
 poziom {#} z {#}|nível {1} de {2}
@@ -12665,11 +12653,11 @@ Psychologin
 Nach dem verschossenen Elfmeter machst du einen Bogen ums Handy.
 fragt, welcher Moment zurückkommt, wenn du die Augen schließt.
 Vom Anlauf erzählen
-Mit der Reaktion der Ränge anfangen
+Mit der Reaktion der Fans anfangen
 Im Video siehst du dein Zögern kurz vor dem Schuss. Wie findest du zurück in den Rhythmus?
 Einen Schritt ohne Ball üben
 Tempo gegen den Keeper variieren
-Von den Rängen ist dir vor allem ein Pfiff geblieben. Du bekommst den Ton des Spiels auf die Kopfhörer.
+Vom Publikum ist dir vor allem ein Pfiff im Ohr geblieben. Du bekommst den Ton des Spiels auf die Kopfhörer.
 Zu diesem Moment zurückgehen
 Um eine Übung in Stille bitten
 Vor dem Testspiel spürst du wieder die Anspannung. Du hast Zeit für ein Ritual.
@@ -12725,7 +12713,7 @@ Jahre später fragen die Junioren, ob du nach der Karriere als Trainer zurückko
 Ein Sommercamp vorschlagen
 Ihnen deinen Mentor vorstellen
 An der Wand des Vereinsheims hängt schon dein Foto. Darunter ist noch Platz für einen Satz.
-Der ersten Mannschaft danken
+Deiner ersten Mannschaft danken
 Den Kindern etwas widmen
 Ewiger Rivale
 Gegner
@@ -12981,7 +12969,7 @@ Rein und Spiel drehen
 Tor oder Vorlage als Joker
 Der Trainer erinnert
 Auftrag des Trainers erfüllt.
-Der Auftrag des Trainers ist futsch, aber das Spiel läuft weiter.
+Der Auftrag des Trainers ist geplatzt, aber das Spiel läuft weiter.
 Fehlt noch:
 Erster Vertrag
 ohne Einsatz
@@ -13027,8 +13015,8 @@ Der Verein dreht ein Video über deinen Wechsel. Was zeigst du?
 Das erste Treffen mit der Mannschaft
 Die Taktikanalyse mit dem Trainerstab
 Einen Gang durch den Familienblock
-Das erste Training ist geschafft. Jemand hat den Ballsack am Mittelkreis vergessen.
-Ich trage ihn mit den Jüngeren rein
+Das erste Training ist geschafft. Jemand hat das Ballnetz am Mittelkreis vergessen.
+Ich trage es mit den Jüngeren rein
 Ich lege die Bälle für morgen bereit
 Ich nehme die Bälle für eine Show mit den Kids
 Bei der Vorstellung fragen sie nach deinem Ziel für diese Saison.
@@ -13184,15 +13172,15 @@ Der Gegner steht jetzt tiefer.
 Foul im Mittelfeld. Der Schiedsrichter beruhigt beide Kapitäne.
 Fast die ganze Mannschaft steht jetzt in der gegnerischen Hälfte!
 Der Trainer bringt einen weiteren Stürmer.
-Die Ränge tragen uns nach vorne. Wir brauchen ein Tor!
+Das Publikum trägt uns nach vorne. Wir brauchen ein Tor!
 Langer Ball in den Strafraum. Wir drängen auf den Ausgleich!
 Wir verwalten die Führung. Der Gegner rückt immer weiter auf.
-Der Trainer bringt einen Verteidiger und will die Linie halten.
+Der Trainer bringt einen Verteidiger, die Kette soll die Linie halten.
 Wir halten den Ball an der Seitenlinie. Die Zeit spielt für uns.
 Der Gegner wirft alles nach vorne!
 Ein Tor wird dieses Spiel entscheiden.
 Beide Mannschaften gehen auf Sieg!
-Nervosität auf den Bänken. Keiner will zurückweichen.
+Nervosität auf beiden Bänken. Keiner will zurückstecken.
 Über den Gegenspieler gelupft, genau zum Mitspieler! Das Pressing ist ausgehebelt.
 Gefühlvoll über den anlaufenden Gegner. Weiter geht’s!
 Du hebst den Ball hinter die Abwehr. Dein Mitspieler ist schneller!
@@ -13244,16 +13232,16 @@ Der Verteidiger lässt dich nicht vorbei. Ballverlust.
 Du gewinnst den Ball! Starke Aktion.
 Kein Kontakt
 Du haust über den Ball. Chance vertan.
-Der Gegner geht drauf und nimmt dir den Ball ab.
+Der Gegner setzt nach und nimmt dir den Ball ab.
 Dein Mitspieler nimmt den Ball an und sucht die nächste Anspielstation.
 Ballverlust beim Gegner.
 Der Gegner geht an dir vorbei und ist allein vor dem Tor…
 und schließt eiskalt ab. Tor für den Gegner.
-trifft neben den Pfosten. Tor für den Gegner.
+trifft genau ins Eck. Tor für den Gegner.
 aber unser Keeper hält!
 und schießt am Tor vorbei.
 Dein Mitspieler schießt, trifft aber nicht.
-Angriff vorbei. Zurück in die Ordnung.
+Angriff vorbei. Zurück in die Grundordnung.
 Dein Mitspieler geht mit dem Ball durch die Mitte.
 Der Ball kommt zu dir zurück, kurz vor dem Strafraum!
 Der Schiedsrichter pfeift an.
@@ -13273,7 +13261,6 @@ noch
 Hol dir den nächsten Stern. Bei der Unterschrift hattest du
 Der Trainer erwartet 55 Punkte Vertrauen. Zu früh gefragt kostet 2 Punkte.
 Zeit im Verein
-Mann des Spiels
 Erfüllte Ziele des Trainers
 Persönlichkeit
 Marktanalyse
@@ -13623,7 +13610,7 @@ Neben den Kapitän setzen
 Beim Gepäck helfen
 Der Kapitän verrät: Die Neuen planen die Route für den Morgenspaziergang. Diesmal regnet es.
 Eine kurze Runde planen
-Im Hotel locker aktivieren
+Anschwitzen im Hotel vorschlagen
 Der Teammanager weiß noch, dass du mit den Taschen geholfen hast. Du darfst dir eine von zwei Trainingsnummern aussuchen.
 Die Nummer vom Debüt nehmen
 Einem Junior den Vortritt lassen
@@ -13658,7 +13645,7 @@ In der Schachtel findest du einen Zettel mit deinen Zielen von vor dem Debüt. E
 Neues Ziel notieren
 Die Liste dem Freund zeigen
 Wieder laufen
-Zum ersten Mal nach der Verletzung machst du ein volles Training durch. Der Physiotherapeut schlägt noch einen Test vor.
+Zum ersten Mal nach der Verletzung machst du das komplette Training mit. Der Physiotherapeut schlägt noch einen Test vor.
 Drehungen testen
 Ruhige Regeneration wählen
 Der Test zeigt einen kleinen Unterschied zwischen den Beinen. Der Trainerstab plant die nächste Woche.
@@ -13704,7 +13691,7 @@ Zeigen, wo der Abpraller hinkommt
 Im Testspiel hörst du euer Kommando. Der Verteidiger kennt es inzwischen auch.
 Geste statt Kommando
 Eine Falle daraus machen
-Nach dem Training bringt dir ein Mitspieler die Karte deiner Schüsse. Er weiß, wo die Bälle meistens landen.
+Nach dem Training zeigt dir ein Mitspieler die Grafik mit deinen Schüssen. Er weiß, wo die Bälle meistens landen.
 Nachschüsse üben
 Ihm den ersten Versuch lassen
 Eine Minute Details
@@ -13758,7 +13745,7 @@ Beim Rundgang wollen die Kinder in den Spielertunnel.
 Aufstellen wie vor dem Spiel
 Den Juniorenkapitän reden lassen
 Der Letzte macht’s Licht aus
-Nach dem Training bleibst du mit dem Ballsack allein. Die Physiotherapeutin schaut auf die Uhr.
+Nach dem Training bleibst du mit dem Ballnetz allein. Die Physiotherapeutin schaut auf die Uhr.
 Statt Schüssen dehnen
 Noch fünf Versuche machen
 Ein paar Tage später macht die halbe Mannschaft mit.
@@ -13822,7 +13809,7 @@ lass keinen vorbei
 Elfmeter
 Volley
 der Ball kommt vor dem Strafraum runter
-Völlig verzogen
+Völlig daneben
 Misslungen
 Mäßig
 Gut
@@ -13845,8 +13832,7 @@ Von der Latte drüber
 Am Tor vorbei
 Aluminium!
 Gefangen
-Fingerspitzen!
-Abprallen lassen!
+Lässt prallen!
 Geblockt
 Abstauber!
 Abgefangen!
@@ -13963,7 +13949,7 @@ Einsätze
 Beziehungen im Verein
 Wer an dich glaubt und wie du Vertrauen aufbaust
 Vertrauen aufbauen
-Leben
+Privat
 Privatleben
 Freier Abend: Familie, Mannschaft oder Lernen
 Finanzen
@@ -14038,7 +14024,6 @@ Neue Fans starten bei 35 Punkten. Deinen bisherigen Status verlierst du.
 Woher die Angebote?
 Die Vereine schauen auf Tore, Vorlagen, Bewertungen, Auszeichnungen und das Niveau deiner Liga. Eine starke Saison lockt größere Klubs an, auch wenn dein OVR noch niedrig ist. Je größer der Abstand zwischen der Stärke des Vereins und deinem OVR, desto kleiner deine Rolle zu Beginn. Über jeden Vertrag kannst du vor der Unterschrift verhandeln.
 Wettbewerbe
-Goldener Schuh
 Welthistorie
 Vereinshistorie
 Länderspielhistorie
@@ -14062,10 +14047,10 @@ Gruppe
 Pkt
 Tore
 Schieb die Tabelle zur Seite, um die ganze Bilanz zu sehen.
-Jedes Team macht
+Jedes Team bestreitet
 Spiele. Die ersten acht stehen im Achtelfinale. Die Plätze 9–24 gehen in die Play-offs.
 Prognose nach aktuellem Ranking. Der Landespokalsieger hat Vorrang im Kontinentalpokal, wenn er nicht in der Elite-Liga spielt.
-Platz 1–2 steigt auf. In den Halbfinals spielen der 3. gegen den 6. und der 4. gegen den 5. Der Finalsieger steigt auf.
+Die Plätze 1–2 steigen auf. In den Halbfinals spielt der 3. gegen den 6. und der 4. gegen den 5. Der Finalsieger steigt auf.
 Länderranking
 Die Vereine holen Punkte in den europäischen Pokalen. Je besser das Land steht, desto eher bekommt es in der nächsten Saison Plätze in der Elite-Liga.
 Spielplan
@@ -14078,7 +14063,7 @@ Keine Einträge in dieser Rangliste.
 Saisonarchiv
 Historie
 Gesamtstärke
-Ein Kontakt entscheidet Karrieren
+Ein Ballkontakt entscheidet Karrieren
 Karriere starten
 Vereinskapitän
 Spiel simulieren
@@ -14135,7 +14120,7 @@ Das nächste Training gibt es nach dem nächsten Ligaspieltag.
 Probetraining
 Akademie
 Kostet 18%
-Das Probetraining ist vorbei. Mach das Testspiel, um Angebote von Vereinen zu bekommen.
+Das Probetraining ist vorbei. Jetzt noch das Testspiel, dann kommen die Angebote der Vereine.
 Testspiel starten
 Drei Versuche pro Fähigkeit. Zum Schluss kommt ein Testspiel.
 Eine Einheit pro Spieltag. Die Energie wird zu Beginn abgezogen. Das Potenzial wächst nach guten Saisons.
@@ -14178,9 +14163,9 @@ Erreiche alle drei Ziele, um die Mannschaft anzuführen.
 Standards im Verein
 Du trittst an
 dein Wert
-Hürde
+Schwelle
 Kostenlos
-Ihr habt euch erst gesehen
+Ihr habt euch gerade erst gesehen
 Zuletzt
 Spiel her
 Spiele her
@@ -14233,7 +14218,7 @@ Ein Abend
 Familie oder Kabine
 Ab 70 Punkten
 Was zählt in der Kabine?
-Das sind die echten Spieler deines Vereins. Nach einem Wechsel lernst du eine neue Kabine kennen, Freundschaften ab 70 Punkten bleiben dir für immer. Für den Konkurrenten auf deiner Position heißt dein Tor wieder ein Spiel auf der Bank, deshalb ist seine Sympathie schwer zu halten. Eine Bindung kühlt nach 14 Spielen ohne Kontakt ab.
+Das sind die echten Spieler deines Vereins. Nach einem Wechsel lernst du eine neue Kabine kennen, Freundschaften ab 70 Punkten bleiben dir für immer. Für den Konkurrenten auf deiner Position bedeutet jedes deiner Tore noch ein Spiel auf der Bank, deshalb ist seine Sympathie schwer zu halten. Eine Bindung kühlt nach 14 Spielen ohne Kontakt ab.
 Die Medien lernen dich gerade erst kennen
 Drei ähnliche Antworten prägen dein Image
 Wie funktioniert das Image?
@@ -14363,7 +14348,7 @@ Gelbe Karte für den Sprung in die Kurve
 Jubelrepertoire
 Elternhaus
 Die ersten Jahre allein
-Blüte der Karriere
+Bestes Fußballalter
 Über dreißig
 Ruhig
 Ganz normale Abende bringen 3 Punkte mehr
@@ -14439,7 +14424,7 @@ Ein Standbild einrahmen
 Das Video dem Verein schicken
 Kein Tor heute. Papa wartet im Regen am Ausgang, hat belegte Brote dabei und sagt, er habe deinen Sprint nach hinten gesehen.
 Auf dem Heimweg reden
-Fürs nächste Mal versprechen
+Fürs nächste Mal eins versprechen
 Tor im nächsten Spiel: Familie +8 und Moral
 Schule und Kabine
 Die Matheklausur fällt auf den Tag der Auswärtsfahrt. Deine Klassenlehrerin schlägt vor, dass du sie vorher schreibst.
@@ -14589,7 +14574,7 @@ Umzugskisten
 Die Kisten sind noch zu.
 hat hier weder Arbeit noch Freunde.
 Zusammen Arbeit suchen
-Es mit Fernbeziehung versuchen
+Es mit einer Fernbeziehung versuchen
 kommt vom ersten Tag im neuen Job und kennt schon drei Wörter, die in keinem Wörterbuch stehen.
 Zusammen einen Kurs belegen
 Die neuen Bekannten einladen
@@ -14638,7 +14623,7 @@ antwortet: „Zu spät zum Essen kommen”.
 Morgen im Kindergarten mitfrühstücken
 Die ganze Gruppe ins Stadion einladen
 läuft mit dir auf den Rasen ein und drückt deine Hand fester als der gegnerische Kapitän.
-Eine Runde an den Rängen vorbei drehen
+Eine Runde durchs Stadion drehen
 Zeigen, wo Oma und Opa sitzen
 8 Spiele lang Energie −3, danach Moral +1 nach dem Spiel
 Weihnachten
@@ -14885,7 +14870,7 @@ zieh den Pfeil auf
 Ball in der Luft
 nimm ihn volley
 Vorm Tor
-schieß oder pass zum Mitspieler
+schieß oder spiel den Mitspieler an
 Zieh den Pfeil zum Tor oder zum Mitspieler
 Abwehr
 hol den Ball vor der Linie
@@ -14901,7 +14886,7 @@ Kraft
 Vorbei am Mann!
 Der Trainer winkt. Du wirst eingewechselt!
 Vor dem Strafraum
-schieß oder pass
+schieß oder spiel ab
 Ecke für uns nach der Parade des Keepers.
 Letzte Chance!
 Ehrgeizig
@@ -15025,7 +15010,7 @@ Den Spielaufbau übernehmen
 Laufwege ohne Ball üben
 Zweite Chance
 Die Physiotherapeutin markiert im Kalender deine ersten Spiele nach der Verletzung. Sie schlägt ein Belastungstagebuch vor.
-Dir die Kräfte einteilen
+Die Kräfte einteilen
 Ganz auf die Reha setzen
 Spiele mit mind. 40% Energie beendet
 Ein eigener Platz
@@ -15049,7 +15034,7 @@ Mehr gewonnene Zweikämpfe versprechen
 Eine andere Zuordnung vorschlagen
 Neuer Anführer
 Der Routinier bittet dich um Hilfe mit den jungen Flügelspielern. Du sollst ihnen zeigen, wie man den letzten Pass spielt.
-Dir ein Vorlagenziel setzen
+Ein Vorlagenziel setzen
 Die Besprechung leiten
 Für dein Land
 Der Nationaltrainer sucht einen, auf den er sich in großen Momenten verlassen kann. Er fragt, ob du auch im Verein konstant lieferst.
@@ -15098,14 +15083,14 @@ Die Kinder aus dem Familienblock haben deinen Auftritt des Monats gewählt. Wie 
 Den Kindern Karten fürs Auswärtsspiel kaufen
 Die Kollegen mit auf die Bühne nehmen
 Die Reporterin kommt mit einem leeren Stimmzettel zurück. „Welchen Auftritt soll ich den Kindern zeigen?”
-Der Kapitän zeigt deine Ballgewinne in der Wiederholung. Die jungen Verteidiger wollen eine Lehrstunde.
+Der Kapitän zeigt deine Ballgewinne in der Wiederholung. Die jungen Verteidiger wollen Nachhilfe.
 Eine Zweikampfanalyse fürs Team bestellen
 Das Stellungsspiel in der Besprechung zeigen
 Der Kapitän malt die Lücke in der Deckung an die Tafel. Auf deiner Seite fehlte wieder der Ballgewinn.
 Nach deiner Vorlage kommt der Flügelspieler als Erster angerannt und bedankt sich. Diesen Moment will er behalten.
 Ihm ein gerahmtes Foto schenken
 Ein gemeinsames Interview geben
-Im Training bilden die jungen Flügelspieler ihre Paare ohne dich. Der Routinier wartet, was du tust.
+Im Training bilden die jungen Flügelspieler ihre Paare ohne dich. Der Routinier wartet ab, was du tust.
 Der Nationaltrainer lässt Szenen deiner Auftritte laufen. Er will Material für die Debütanten.
 Einen Workshop für die Jugend bezahlen
 Vom Druck beim Debüt erzählen
@@ -15114,7 +15099,7 @@ Die Fans bringen das Banner mit deiner Nummer in den Verein. Sie wollen es verst
 Das Gebot für die Stiftung hochtreiben
 Das ganze Team unterschreiben lassen
 Auf den Rängen ist das Banner eingerollt. Die Fans wissen noch, was du nach dem Pokalabend angekündigt hast.
-Neuen Versuch erbitten
+Um einen zweiten Versuch bitten
 Den Fehler zugeben und das Thema abhaken
 Deine Versprechen
 Gehalten
@@ -15269,7 +15254,7 @@ Dein Konkurrent
 Ihr teilt euch die Arbeit: Energie +1 nach dem Spiel
 Eins gegen eins spielen
 Ex-Mitspieler
-brach das Schweigen
+hat das Schweigen gebrochen
 hat am Bus gewartet
 hat dich vor allen gelobt
 hat dich mit in die Kurve genommen
@@ -15318,7 +15303,7 @@ In der Zeitung behauptet ein anonymer Spieler, dass du nur wegen deines Namens s
 sitzt daneben und schaut nicht von seinem Kaffee auf.
 Ihn unter vier Augen fragen
 Die Antwort nur auf dem Platz geben
-geht von selbst zum Trainer. Er will ein System testen, in dem ihr miteinander spielt und nicht einer für den anderen.
+geht von selbst zum Trainer. Er will ein System testen, in dem ihr zusammen spielt und keiner für den anderen auf die Bank muss.
 Dableiben und es einüben
 Es dem Trainer aufzeichnen
 Ein Stück Tape
@@ -15405,7 +15390,7 @@ Auszahlen
 Gewinn
 von links
 von rechts
-Fernschuss
+Distanzschuss
 m vor dem Tor
 Die Gegner laufen dich an, du hast den Ball
 Du hast den Ball
@@ -15437,7 +15422,7 @@ Vor dir nur noch der letzte Verteidiger. Geh an ihm vorbei!
 Konter des Gegners! Zwei gegen einen, du bist der letzte Mann.
 Flanken
 Flanke auf den Mitspieler im Strafraum
-Durchbruch am
+Du bist durch auf dem
 Flügel. Im Strafraum warten die Mitspieler!
 Zurücklegen oder schießen
 Auf den Mitspieler zurücklegen oder schießen
@@ -15580,7 +15565,7 @@ Kein Angebot
 Dein Team
 Jeder Vertrag läuft 50 Spiele. Die Preise steigen mit deinem Gehalt.
 Engagieren
-Leben
+Lifestyle
 Jeder Kauf bleibt in deiner Sammlung. In jeder Reihe zählt der beste Bonus, den du hast.
 Der Unterhalt kostet pro Saison 3% des Preises, derzeit
 Offener Unterhalt
@@ -15636,7 +15621,7 @@ Schritt nach vorn
 Schritt zurück
 Der Titel rückt näher
 Der Titelkampf läuft
-Die Konkurrenz ist wieder dran
+Die Konkurrenz holt auf
 Der Aufstieg rückt näher
 Der Aufstiegskampf läuft
 Der Weg wird länger
@@ -15749,7 +15734,7 @@ Variante aufzeichnen
 Zeichen mit den Mitspielern absprechen
 Auf der Taktiktafel steht ein tiefer Block.
 Das Kommando übernehmen
-Fragen, wann wir draufgehen
+Fragen, wann wir anlaufen
 Die Physiotherapeutin empfiehlt einen leichteren Tag.
 Nickerchen einplanen
 Zeit für die Familie
@@ -15788,8 +15773,8 @@ Das Team mit aufs Foto holen
 Der Verein sammelt Ausrüstung für die Fußballschule im Ort.
 Beim Sortieren helfen
 Eine Schule veranstaltet einen Sporttag.
-Lektion über Erholung aufnehmen
-Die Ränge haben einen Fangesang für dich gedichtet.
+Video über Regeneration aufnehmen
+Die Kurve hat einen Fangesang für dich gedichtet.
 Sich vor der Kurve bedanken
 Im Mannschaftsbus singen
 Der Fußballschule fehlen Bälle für das Turnier am Samstag.
@@ -15870,7 +15855,6 @@ Alle Beziehungen auf 100%
 Form
 Arbeit mit dem Physio
 Vertrauen zurückgewonnen
-Ehrenwort
 Trainerziele
 Nach Verletzung zurück
 Jahrestage
@@ -15931,7 +15915,7 @@ Bewertungsschnitt
 beeindruckt unsere Scouts.
 Aufstieg
 Du hast deinen Verein zum Aufstieg geführt. Wir wollen dich bei uns haben.
-Wir sehen in dir ein Projekt für Jahre. Am Anfang lernst du von Besseren.
+Wir planen langfristig mit dir. Am Anfang lernst du von Besseren.
 Wir brauchen einen, der sofort in die Startelf rückt.
 Unsere Scouts haben dich mehrmals beobachtet. Wir wollen dir eine Chance geben.
 Höheres Gehalt
@@ -15994,7 +15978,7 @@ Die Bälle sind mir vor die Füße gefallen
 Gewöhnt euch an den Anblick
 Die ganze Elf und die Bank
 Fragt den gegnerischen Torwart
-Die Ränge haben zehn Minuten lang deinen Namen gerufen. Was fühlst du da?
+Die Kurve hat zehn Minuten lang deinen Namen gerufen. Was fühlst du da?
 Dass ich zu Hause bin
 Dass ich gleich losheule
 Dass ich nach hinten arbeiten muss
@@ -16222,7 +16206,7 @@ Spieler des Jahres
 Zweite Ligen
 Dritte Ligen
 Wer wird Spieler des Jahres?
-Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Der Beste der Liga ragt in seiner Liga heraus, der Beste im Verein in seiner Mannschaft.
+Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
 Wer den Kristallball gewonnen hat, sitzt bei uns nicht auf der Bank.
 Mit dem Kristallball in der Vitrine stehst du in der Startelf. Den Rest bauen wir um dich herum.
 Der beste Spieler der Welt muss uns nichts beweisen. Das Trikot liegt schon bereit.
@@ -16234,7 +16218,7 @@ Topscorer
 Welt
 Saisonprämien gesamt
 Vereinspleite
-Du kehrst zum Verein deiner Kindheit zurück. Die Ränge haben jahrelang darauf gewartet.
+Du kehrst zum Verein deiner Kindheit zurück. Die Fans haben jahrelang darauf gewartet.
 Neuer Besitzer
 Ein Investor verspricht in wenigen Jahren einen Topklub
 Finanzkrise
@@ -16248,7 +16232,7 @@ Die Nationalmannschaft hat den besten Jahrgang seit Jahren
 Der Besitzer ist ausgestiegen und hat die Rechnungen dagelassen
 Der Verein hat die Lizenz verloren und baut den Kader bei null auf
 beendet die Karriere. Tore
-Vater der Kabine
+Vaterfigur
 Nach Niederlagen sinkt das Vertrauen nur halb so schnell
 Harter Hund
 Bewertung ab 7,5: Trainer
@@ -16331,7 +16315,7 @@ Aufbau im Mittelfeld
 Aufbau von hinten
 Pass in den Rückraum
 Konter 3 gegen 2
-Heber
+Lupfer
 Freistoßflanke
 Zufallsspiel
 Zurück ins Spiel
@@ -16707,7 +16691,7 @@ hat einen Spieler, den keiner stoppen kann. Der Trainer schaut dich an.
 Ihn selbst übernehmen
 Vorschlagen, ihn im Wechsel zu decken
 Anruf um
-Der Verein hat Interviews verboten. Um 22:10 ruft ein Journalist an und verspricht, deinen Namen nicht zu nennen.
+Der Verein hat Interviews verboten. Um 22:10 Uhr ruft ein Journalist an und verspricht, deinen Namen nicht zu nennen.
 Auflegen
 Ihm anonym alles erzählen
 Keiner ist dahintergekommen
@@ -16822,7 +16806,7 @@ Um ein Banner vom ganzen Team bitten
 Gib das Trikot her
 Bei deiner Auswechslung gibt es Pfiffe. In der ersten Reihe hält einer ein Schild hoch: „Gib das Trikot her”.
 Es ausziehen und ihm geben
-Den Rängen applaudieren
+Dem Publikum applaudieren
 Mit dem nächsten Tor antworten
 Suppe und eine schwere Frage
 Der Fanklub lädt dich am Freitag in seinen Treff ein. Versprochen sind Suppe und eine schwere Frage.
@@ -16906,7 +16890,7 @@ Zehn Kartons Schuhe
 Der Schuhhersteller hat zehn Kartons geschickt. Du spielst immer noch in deinem alten Paar.
 Neues Paar anziehen
 Bei den alten bleiben
-Bei der Sohle beraten
+Sie bei der Sohle beraten
 Paraderolle
 Das Drehbuch für den Werbespot: Als Würstchen verkleidet schießt du einen Elfmeter.
 Es mit vollem Ernst spielen
@@ -16982,7 +16966,7 @@ Das Cover hat der Torwart bekommen
 Den Platz einer Vereinslegende überlassen
 Ein Spiel, in dem keiner verteidigt
 Das All-Star-Spiel fällt auf deinen freien Tag. Die Bezahlung ist gut, und verteidigen tut da keiner.
-Das ganze Spiel machen
+Das ganze Spiel durchspielen
 Eine Halbzeit für den guten Zweck spielen
 Zu Hause bleiben
 Zwei Firmen, zwei Füße
@@ -17173,7 +17157,7 @@ Der Berater mit der Uhr sitzt in deinem Café. Er fragt, ob sie gut läuft und o
 Ihm den Wert erstatten und gehen
 Ihn anhören
 Nur eine Stunde
-Am Abend vor dem Spiel schreibt die Mannschaft: „Nur eine Stunde”. Es ist 22:40.
+Am Abend vor dem Spiel schreibt die Mannschaft: „Nur eine Stunde”. Es ist 22:40 Uhr.
 Mitgehen
 Ihr seid vor Mitternacht zurück. Fast
 Der Trainer hatte um die Zeit auch Hunger
@@ -17521,7 +17505,7 @@ Die Vereine sind sich einig. Es fehlt nur noch deine Unterschrift.
 Die Uhr tickt. Die Papiere sind fertig, eine Unterschrift genügt.
 Führungstore
 Siegtore
-Tore per Heber
+Tore per Lupfer
 Tore aus spitzem Winkel
 Tore nach eigenem Dribbling
 Ballgewinn und Tor in einer Aktion
@@ -17533,7 +17517,6 @@ Vorlagen nach Ecken
 Vorlagen nach Freistößen
 Vorlagen per Flanke
 Pässe ab 25 Metern
-Torschussvorlagen
 Angekommene Flanken
 Angekommene Pässe im Spiel
 Gelungene Dribblings
@@ -17543,7 +17526,6 @@ Freistöße aufs Tor
 Elfmeter in Folge ohne Fehlschuss
 Siege mit fünf Toren Abstand
 Gewonnene Finals
-Balken
 Alle Stilbalken
 Genutzte Persönlichkeitsstile
 Spieler des Spiels in einer Saison
@@ -17588,7 +17570,7 @@ Verschiedene Ereignisse
 Ereignisarten
 Auf dem Platz gehaltene Versprechen
 Geglücktes Risiko
-Abgelehnte Versuchungen
+Versuchungen widerstanden
 Versuchte Spielmanipulation gemeldet
 Vor dem Schiri ehrlich gewesen
 Wandbild mit deinem Gesicht
@@ -17680,8 +17662,8 @@ Der Trainer will der Mannschaft einen Film über ein großes Finale zeigen. Der 
 Das Heimkino für das Team öffnen
 Ein Sturmkollege hängt am Bahnhof fest. Training ist in zwanzig Minuten, und seine Tasche ist größer als er.
 Ihn abholen
-Die Stadt lädt dich zur Parade der Blutspender ein. Helm ist Pflicht, ein Lächeln gern gesehen.
-Bei der Parade mitfahren
+Die Stadt lädt dich zum Motorradkorso der Blutspender ein. Helm ist Pflicht, ein Lächeln gern gesehen.
+Beim Korso mitfahren
 Drei Jugendspieler brauchen eine Mitfahrgelegenheit zum Testspiel. Einem wird im Auto immer schlecht.
 Die Jungs hinfahren
 Der Kapitän heiratet und sucht ein Auto. Nur deins passt zu den Blumen.
@@ -18064,7 +18046,7 @@ Gutes Argument, aber der Präsident sagt Nein. Versuch es mit einer anderen Kart
 Der Verein hat die Gespräche abgebrochen. Trainer −10. Komm nach 4 Spielen wieder.
 Der Trainer hat dein Training gesehen
 Der Trainer sieht, dass du nicht aufgibst
-im Gehalt
+beim Gehalt
 Empfehlung des Mentors
 Kennt nur ein Berater
 Der Verein antwortet
@@ -18390,7 +18372,7 @@ Jedes deiner heutigen Spiele zählt.
 3 Pässe an den Mann bringen
 Tor oder Vorlage beisteuern
 Freien Abend planen
-Im Bereich Leben, weiter unten: mit deinen Liebsten, mit einem Mitspieler oder zum Lernen.
+Im Bereich Privat, weiter unten: mit deinen Liebsten, mit einem Mitspieler oder zum Lernen.
 2 Schüsse aufs Tor bringen
 3 Sterne im Training holen
 Das geht unter Training: drei gelungene Versuche von drei.
@@ -18440,14 +18422,14 @@ Spiel in anderen Schuhen, kein Geld
 Letzte Saison angekündigt
 Du spielst trotz Abschied weiter
 Die Gastgeber überreichen dir ein Trikot mit den Unterschriften beider Teams.
-Der Stadionsprecher des Gegners liest deine Zahlen vor. Die Ränge hören still zu, dann klatschen sie.
+Der Stadionsprecher des Gegners liest deine Zahlen vor. Das Publikum hört still zu, dann klatscht es.
 Der gegnerische Kapitän bittet vor dem Anpfiff um ein gemeinsames Foto.
 Ein Balljunge hält einen Zettel hoch: „Danke, dass du gespielt hast”.
 Auf der Tribüne hängt ein vergrößerter Auszug aus deinem Brief. Die alten Fans applaudieren.
 Die alten Fans erinnern sich an deine Ehrenrunde. Statt Pfiffen gibt es Applaus.
 Das könnte dein letztes Spiel vor eigenem Publikum sein. Das ganze Stadion steht.
 Dein alter Verein hängt ein Banner mit deinem Namen an die Tribüne.
-Seit Jahren triffst du gegen sie, und zum Abschied klatschen die Ränge trotzdem.
+Seit Jahren triffst du gegen sie, und zum Abschied klatscht das Publikum trotzdem.
 Letzte Saison
 Angekündigt
 Jedes Stadion verabschiedet dich auf seine Art. Nach der Saison beendest du die Karriere oder überlegst es dir anders.
@@ -18456,7 +18438,7 @@ Du kannst ankündigen, dass das deine letzte Saison ist. Fans +10, Team +5 und e
 Letzte Saison ankündigen
 Ehrenrunde
 Brief an die Fans
-Du drehst eine Runde um den Platz, und die Ränge singen deinen Namen. Das nimmt dir keiner mehr.
+Du drehst eine Runde um den Platz, und die Kurve singt deinen Namen. Das nimmt dir keiner mehr.
 Dein Brief hängt am Stadiontor. Die Fans machen Fotos davon und unterschreiben darunter.
 Abschied vom Verein
 Moral +6. Kommst du zurück, starten die Fans 10 Pkt höher.
@@ -18826,7 +18808,7 @@ Heimtrainer
 Minitore
 Recovery-Boots
 Laufband
-Passwand
+Prellwand
 Shake-Station
 Massageliege
 Analysebildschirm
@@ -18955,6 +18937,7 @@ Awans do {#}/8 finału|Im Achtelfinale
 {} osłabnie za {#} meczów|{1}: Rückgang in {2} Spielen
 Rywal składa się do strzału z {#} metrów. Jesteś ostatni przed bramkarzem!|Der Gegner setzt aus {1} Metern zum Schuss an. Du bist der letzte Mann vor dem Keeper!
 seria ×{#}|Serie ×{1}
+Telefon o {#}:{#}|Anruf um {1}:{2} Uhr
 w wypłacie +{#}|+{1} beim Gehalt
 Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta.|Der Stürmer schießt Tore, der Flügelspieler sammelt Tore und Vorlagen, der Mittelfeldspieler legt auf, und der Verteidiger hält die Null.
 Liczy się tylko liga.|Es zählt nur die Liga.
@@ -19046,9 +19029,9 @@ Inviter les écoles du coin
 Sur le terrain rénové, voici la première équipe de filles. Il manque du matériel.
 Acheter ballons et coupelles
 Donner des tenues de réserve
-Ton club d’enfance est monté dans la ligue locale. Il veut montrer d’où vous êtes partis.
+Ton club d’enfance est monté dans le championnat du district. Il veut montrer d’où vous êtes partis.
 Prêter des souvenirs
-Guider une balade dans le quartier
+Faire visiter le quartier
 Des années plus tard, les jeunes demandent si tu reviendras ici comme coach, une fois ta carrière finie.
 Proposer un stage d’été
 Leur présenter ton mentor
@@ -19070,7 +19053,7 @@ Au gala, vous avez le même numéro de table. L’organisateur veut un petit due
 Jouer pour l’école de foot
 Former un duo
 Sur le net, on se dispute sur vos stats. Ton rival te demande d’y mettre fin ensemble.
-Filmer un appel commun
+Filmer un message commun
 Souligner le mérite des deux équipes
 Quelqu’un a retrouvé un article sur votre premier duel. Ton rival veut compter tous vos face-à-face.
 Tourner un épisode sur la rivalité
@@ -19097,7 +19080,7 @@ Montrer la vidéo complète
 Demander un rectificatif
 Dix ans ont passé. Sur la table, le premier chapitre de ta biographie et un vieux dictaphone.
 Donner les droits aux jeunes
-Accepter les droits
+Toucher tes droits
 Dix ans plus tard, l’autrice revient avec ses archives. Elle t’a laissé de la place sur la dernière page.
 Écrire au débutant que tu étais
 Laisser le dernier mot à la famille
@@ -19172,7 +19155,7 @@ Des années après, plus de place sur le frigo pour une photo de plus. Que faite
 Faire un album de famille
 Passer une soirée souvenirs
 L’enveloppe
-Responsable de l’intégrité
+Référent intégrité
 Quelqu’un propose de l’argent pour provoquer un corner. Au message est jointe une photo de l’entrée du vestiaire.
 Signaler tout de suite
 Conserver le message avec le capitaine
@@ -19191,7 +19174,7 @@ Demander la protection des témoins
 Enquête close. La fédération te propose d’intervenir auprès des débutants.
 Parler de la pression
 Aider à écrire un guide
-Le club crée une voie sûre pour les signalements. Les jeunes doivent choisir leurs représentants.
+Le club ouvre une ligne sûre pour les signalements. Les jeunes doivent choisir leurs représentants.
 Organiser une réunion
 Inviter un expert indépendant
 À chances égales
@@ -19216,7 +19199,7 @@ Remettre le prix à la coordinatrice
 La collecte est devenue un rendez-vous annuel. Qui doit mener la prochaine édition ?
 Passer le relais aux anciens
 Associer le centre de formation du club
-Poids du brassard
+Le poids du brassard
 Vétéran
 Dans le vestiaire, le ton monte sur le temps de jeu des remplaçants. Tous regardent ton brassard.
 Réunir l’équipe à huis clos
@@ -19228,7 +19211,7 @@ Le coach veut les noms des mécontents. Tu leur as promis d’être discret.
 Exposer le problème sans les noms
 Proposer une réunion commune
 Après la discussion, le plus jeune remplaçant dirige l’échauffement. Quelques anciens lèvent les yeux au ciel.
-Se ranger le premier
+Montrer l’exemple
 Parler aux anciens
 Tout le monde s’est assis à la même table. Quelqu’un propose un conseil des joueurs.
 Organiser un vote
@@ -19279,7 +19262,7 @@ Inviter aussi les jeunes
 Les vétérans demandent un dernier entraînement ensemble. Il vous reste deux matinées libres.
 Jouer sur petits buts
 Revenir sur le premier terrain
-Au rendez-vous d’adieu, un enfant demande ce que tu emporteras du vestiaire pour toujours.
+Le jour des adieux, un enfant demande ce que tu garderas du vestiaire pour toujours.
 Lui offrir ton maillot
 Montrer la première photo d’équipe
 Le club prépare une vitrine pour tes souvenirs. Il reste de la place pour un seul objet.
@@ -19309,7 +19292,7 @@ Entrer et tout changer
 Être décisif en sortie de banc
 Rappel du coach
 Consigne du coach respectée.
-La consigne du coach est ratée, mais le match continue.
+Consigne du coach manquée, mais le match continue.
 Il manque
 Premier contrat
 sans jouer
@@ -19428,7 +19411,7 @@ Entraînement régulier et bataille pour le ballon
 Tu cherches ton style
 Depuis ta passe décisive, on se comprend plus facilement.
 Tu as vu mon appel avant que je parte. Quelle passe !
-On garde le rythme. À la prochaine action, je me montrerai plus tôt.
+On garde le rythme. À la prochaine action, je me proposerai plus tôt.
 Tu distribues bien. Cherche-moi entre les lignes.
 On a raté quelques passes. Essayons plus court.
 Commençons par des ballons simples, au sol.
@@ -19483,7 +19466,7 @@ BUT ! L’attaquant conclut au second poteau !
 BUT ! De loin, juste sous la barre !
 BUT ! Le défenseur s’élève plus haut que tout le monde et marque de la tête sur corner !
 BUT ! L’ailier efface le gardien et marque dans le but vide !
-BUT ! Il avait bien suivi, à cinq mètres ! Notre attaquant a réagi le premier.
+BUT ! Ballon repoussé, et notre attaquant surgit à cinq mètres ! Il avait bien suivi.
 BUT ! Une frappe au ras du poteau conclut un superbe mouvement !
 BUT ! Coup franc par-dessus le mur et au fond des filets !
 BUT ! Un trois contre deux mené à la perfection !
@@ -19521,7 +19504,7 @@ L’adversaire jette toutes ses forces en attaque !
 Un seul but décidera de ce match.
 Les deux équipes veulent la victoire !
 Ça s’agite sur les bancs. Personne ne veut reculer.
-Petit lob par-dessus l’adversaire, droit sur le partenaire ! Le pressing explose.
+Petit lob par-dessus l’adversaire, droit sur le partenaire ! Le pressing est éliminé.
 Tout en douceur, par-dessus l’adversaire qui sort. On continue !
 Tu déposes le ballon dans le dos de la défense. Ton partenaire est plus rapide !
 Ballon piqué par-dessus la ligne, et ton partenaire file dans l’espace !
@@ -19592,7 +19575,7 @@ Score
 Salaire
 But
 Clean sheet
-Saison en plus
+Une saison de plus
 Trois victoires d’affilée
 Bon de sortie
 Les négociations se font dans ton club d’origine.
@@ -19601,7 +19584,6 @@ encore
 Décroche une étoile de plus. À la signature, tu en avais
 Le coach attend 55 pts de confiance. Demander trop tôt coûte 2 pts.
 Ancienneté au club
-Homme du match
 Objectifs du coach atteints
 personnalité
 analyse du marché
@@ -19639,7 +19621,7 @@ Plus de buts et passes décisives en championnat que
 Supporters +8, sponsors
 Duel au vestiaire
 pose un filet de ballons devant ton casier. Le perdant le porte jusqu’à la fin de l’été.
-Après l’an dernier, il veut de l’avance
+Après la saison passée, il veut de l’avance
 au départ.
 avance
 Équipe +7, moral
@@ -19707,7 +19689,7 @@ Quatre ratés et le sourire du vainqueur
 Triplé en sortie de banc
 Victoire malgré le carton rouge
 Six buts d’écart
-Chef d’orchestre : trois passes, zéro but
+Chef d’orchestre : trois passes D, zéro but
 But depuis l’autre bout de la ville
 Exactement 23 buts en une saison
 Filet de ballons
@@ -19718,9 +19700,9 @@ Homme de caractère
 défis de la saison gagnés
 Vainqueur de duels
 duels de la saison gagnés
-Tueur de derbys
+Bourreau des derbys
 derbys ou classiques gagnés
-Homme de la dernière minute
+Homme des dernières minutes
 buts en fin de match
 Maître des coups de pied arrêtés
 buts sur coup franc
@@ -19770,7 +19752,7 @@ Filmer une courte invitation
 Passer l’après-midi sur place
 Au vestiaire
 Un jeune remplaçant en a marre de chauffer le banc.
-Le nouveau défenseur se perd encore quand il faut échanger le marquage.
+Le nouveau défenseur se perd encore dans les changements de marquage.
 Un coéquipier dit que personne n’écoute ses consignes.
 Le gardien ne pense qu’aux buts encaissés.
 Un coéquipier lit des commentaires méchants sur lui en ligne.
@@ -19796,7 +19778,7 @@ En stage, un après-midi s’est libéré.
 La pluie a annulé la séance sur herbe. Comment te reposes-tu ?
 La kiné conseille une journée plus tranquille.
 À l’hôtel, quelques heures sans programme t’attendent.
-Après un microcycle intense, tu as droit à un jour de repos.
+Après une grosse semaine de travail, tu as droit à un jour de repos.
 Faire une sieste
 Se balader avec des coéquipiers
 Appeler tes proches
@@ -19860,7 +19842,7 @@ Le plus jeune du centre a raté le penalty décisif. Il est toujours planté au 
 Rester avec lui sur le terrain
 L’emmener à la vidéo
 Après l’entraînement à deux, le gamin te demande de te mettre dans les buts. Son père est déjà en tribune.
-Lui donner cinq tirs
+Lui laisser cinq tirs
 Demander au père de jouer aussi
 À la vidéo, vous voyez que le gardien part avant la frappe. Le gamin veut le montrer aux copains.
 Préparer une causerie
@@ -19874,7 +19856,7 @@ Inviter des bénévoles
 Laisser les places aux éducateurs des jeunes
 Dans le quartier, cent personnes vous ont regardés. Les enfants veulent rencontrer l’équipe.
 Passer après l’entraînement
-Se connecter avec le vestiaire
+Faire un appel vidéo du vestiaire
 Seconde voix
 Une radio locale te propose un quart d’heure fixe après les matchs. Le capitaine ne veut pas que le linge sale sorte du vestiaire.
 Parler tactique
@@ -19899,7 +19881,7 @@ Partenaire du banc
 Depuis une semaine, ton remplaçant quitte l’entraînement seul. Aujourd’hui, il t’attend à la sortie.
 Aller courir ensemble
 Demander ce qui ne va pas
-Après quelques footings à deux, ton remplaçant propose une course. Demain, grosse séance.
+Après quelques footings à deux, ton remplaçant propose de faire la course. Demain, grosse séance.
 Fixer des distances courtes
 Troquer le sprint pour une balade
 Il t’avoue qu’il pense à partir. On vient de lui proposer un prêt.
@@ -19949,7 +19931,7 @@ Nouvelle adresse
 Premier déplacement depuis ton changement de club. Tu ne connais pas encore les rituels de l’équipe.
 S’asseoir à côté du capitaine
 Aider avec les bagages
-Le capitaine a vendu la mèche : les nouveaux tracent la balade du matin. Cette fois, il pleut.
+Le capitaine a vendu la mèche : ce sont les nouveaux qui choisissent le parcours de la balade du matin. Cette fois, il pleut.
 Prévoir une petite boucle
 Proposer un réveil musculaire à l’hôtel
 Le team manager n’a pas oublié ton aide pour les sacs. Il te laisse choisir entre deux numéros d’entraînement.
@@ -20019,9 +20001,9 @@ Voix du vestiaire
 Deux coéquipiers se disputent sur le marquage. Les deux veulent que tu tranches.
 Dessiner le partage des zones
 Laisser parler le gardien
-Les défenseurs ont collé ton croquis sur un casier. Il manque un signal pour échanger le marquage.
+Les défenseurs ont collé ton croquis sur un casier. Il manque un signal pour le changement de marquage.
 Choisir un mot bref
-Répéter l’échange après la séance
+Répéter le changement après la séance
 Pour la première fois, le gardien mène la causerie. Personne ne l’interrompt.
 Lui proposer un rôle permanent
 Faire participer les remplaçants
@@ -20083,7 +20065,7 @@ Les enfants répondent par un film avec leurs propres chants.
 Passer le film au vestiaire
 Leur envoyer un ballon signé
 Pendant la visite, les enfants demandent à entrer dans le tunnel.
-Se ranger comme avant un match
+S’aligner comme avant un match
 Laisser parler le capitaine des jeunes
 Le dernier éteint la lumière
 Après l’entraînement, tu restes seul avec un sac de ballons. La kiné regarde sa montre.
@@ -20173,7 +20155,6 @@ Au-dessus
 À côté
 Le montant !
 Capté
-Bout des gants !
 Ballon relâché !
 Contré
 À l’affût !
@@ -20203,7 +20184,7 @@ Capacité inconnue
 Niveau du championnat
 Atteint
 ou 2.
-Training
+Séance
 Jouer
 Profil
 Joueur mondial de l’année
@@ -20291,7 +20272,7 @@ matchs
 Relations au club
 Qui croit en toi et comment gagner la confiance
 Gagner la confiance
-Vie
+Privé
 Vie privée
 Soirée libre : tes proches, l’équipe ou les études
 Finances
@@ -20306,9 +20287,9 @@ Prime de fidélité
 Matchs au club
 éliminé
 par match
-Forte chance
-Chance moyenne
-Faible chance
+Fortes chances
+Chances moyennes
+Faibles chances
 Fixe
 Résultats
 Salaire réduit de 20%. En échange, une prime par victoire et par passe décisive.
@@ -20361,13 +20342,12 @@ Sans prolongation
 Liste des transferts
 Le club a déposé le bilan et repart de zéro. Tous les joueurs sont libres et les supporters ne vous en veulent pas. Choisis un nouveau club.
 Choisis un nouveau club.
-Tu peux rester au club en passant à la suite.
+Tu peux rester au club : il suffit de continuer.
 Les nouveaux supporters partent de 35 pts. Tu perds ton statut actuel.
 Pourquoi ces offres ?
 Les clubs regardent les buts, les passes décisives, les notes, les prix et le niveau de ton championnat. Une superbe saison attire plus fort que toi, même si ton OVR est encore bas. Plus l’écart est grand entre la force du club et ton OVR, plus ton rôle est modeste au départ. Tu peux négocier chaque contrat avant de signer.
 Compétitions
-soulier d’or
-Histoire mondiale
+Palmarès mondial
 Histoire du club
 Histoire en sélection
 Buts + passes
@@ -20539,7 +20519,7 @@ Ami du quartier
 Dès 70 pts, il t’aide à garder la forme
 La maison te manque. Moral −1 après chaque match tant que tu n’as pas appris la langue, fait venir tes proches ou atteint 70 pts avec l’équipe.
 Comment marche le temps libre ?
-Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, en couple après 4. À zéro, le couple se sépare.
+Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, avec ta compagne après 4. À zéro, le couple se sépare.
 Dès 18 ans et 65 pts, vous pouvez emménager ensemble. Après deux saisons et avec 85 pts, tu peux faire ta demande. Le mariage donne 2 pts de moral après un match.
 Le style de jeu change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
 Vous vous connaissez de ton ancien club
@@ -20580,7 +20560,7 @@ Arrêter ta carrière
 Une saison de plus
 Ta décision
 Nous – Eux
-Hors du groupe
+Indisponible
 Pas de salaire de match. Tes crampons ne s’usent pas.
 Passer à la décision
 Bilan de la saison
@@ -20603,7 +20583,7 @@ Personnalité
 10 derniers matchs
 Joue trois matchs et atteins 20 pts sur un trait de caractère. Ton style dominant donne une prime dès le match suivant.
 En match, seul compte le style que tu avais au coup d’envoi. La prime se gagne une fois par match, dans la limite de 100 pts.
-Ton trait dominant ouvre des intrigues supplémentaires. Les autres traits les débloquent aussi à partir de 40 pts, et le Rebelle dès 10. Le style seul n’augmente pas l’OVR.
+Ton trait dominant ouvre des histoires en plus. Les autres traits les débloquent aussi à partir de 40 pts, et le Rebelle dès 10. Le style seul n’augmente pas l’OVR.
 Cohésion en sélection
 Les passes réussies, les passes décisives et les tacles des six derniers matchs, ainsi que la confiance du groupe, jouent sur les appels des partenaires et la précision de leurs tirs.
 Comment se forge mon style ?
@@ -20672,7 +20652,7 @@ Danse avec l’équipe
 Confiance de l’équipe dès 65 pts
 Un cœur pour les tiens
 Lien avec la famille dès 70 pts
-Chut aux tribunes
+Doigt sur la bouche
 Un but dans un match gagné à l’extérieur
 À l’extérieur : supporters
 à domicile : supporters
@@ -20728,7 +20708,7 @@ Fin du mal du pays
 Le permis
 Énergie +1 après chaque match
 Réviser pour le bac
-Le bac et la route de la fac
+Le bac, puis la fac
 Études à distance
 Position plus forte en négociation
 Formation de coach
@@ -20800,7 +20780,7 @@ Un chez-toi
 énergie +1 après le match
 Igor du quartier
 Igor écrit enfin, après un mois. Il veut des billets et au moins une minute au vestiaire.
-Régler billets et visite
+Des billets et le vestiaire
 Des billets, et le vestiaire après la saison
 Igor s’assoit à ta place dans le vestiaire et se tait. Puis il demande : „Tu te souviens quand on dessinait l’écusson sur nos sweats ?”
 Faire une photo devant le casier
@@ -20821,7 +20801,7 @@ Igor apporte un dessin de sa fille. Tu y es plus grand que le but, et le ballon 
 L’accrocher au vestiaire
 Les inviter tous les deux au match
 Maman appelle
-„Mamie demande si tu te souviens encore de la route”, dit maman. C’est deux heures de voiture à l’aller.
+„Mamie demande si tu te souviens encore de la route”, dit maman. Deux heures de voiture, rien que l’aller.
 Y aller un jour de repos
 Appeler mamie tout de suite
 Mamie connaît les compos de tout le championnat. Dans un gros cahier, elle note tes buts au stylo et tes ratés au crayon.
@@ -20868,10 +20848,10 @@ Vingt et un ans
 Le faire signer par tout le vestiaire
 Promettre au coach de le prouver
 Le premier sifflet
-Monsieur Wacław, ton premier coach du quartier, est à l’hôpital. Ses anciens gamins collectent pour sa rééducation.
+Monsieur Wacław, ton premier coach du quartier, est à l’hôpital. Ses anciens gamins font une collecte pour sa rééducation.
 Donner en silence
 Annoncer la collecte avant le match
-Monsieur Wacław revient au terrain avec des béquilles. Première chose : il crie sur les plus petits, mal placés.
+Monsieur Wacław revient au terrain avec des béquilles. À peine arrivé, il engueule les plus petits parce qu’ils sont mal placés.
 Diriger une séance ensemble
 Lui tendre son vieux sifflet
 Le corniaud roux
@@ -20918,7 +20898,7 @@ Les cartons sont encore fermés.
 n’a ici ni travail ni amis.
 Chercher du travail ensemble
 Essayer à distance
-rentre du premier jour au nouveau boulot et connaît déjà trois mots qu’aucun dictionnaire ne contient.
+rentre de son premier jour de boulot avec trois mots qu’aucun dictionnaire ne contient.
 S’inscrire à un cours ensemble
 Inviter les nouveaux amis
 Sur le téléphone, l’image se fige au milieu d’un mot. Depuis des semaines, vous ne vous voyez que sur écran.
@@ -20968,7 +20948,7 @@ Inviter toute la classe au stade
 entre avec toi sur la pelouse et te serre la main plus fort que le capitaine adverse.
 Faire un tour devant les tribunes
 Montrer où sont assis les grands-parents
-Pendant 8 matchs énergie −3, puis moral +1 après le match
+Énergie −3 pendant 8 matchs, puis moral +1 après chaque match
 Noël
 Deux jours après Noël, tu as match. Maman met quand même ton couvert.
 Passer une nuit à la maison
@@ -21084,7 +21064,7 @@ Trophées, distinctions et succès
 Rubriques du profil
 Coupes nationales
 Par compétition
-Les exercices ont quatre niveaux : à 45, 60 et 75 pts de qualité, la distance augmente et un défenseur s’ajoute ; dès 60, il y a du vent.
+Les exercices ont quatre niveaux : avec une qualité à 45, 60 puis 75 pts, la distance augmente et un défenseur s’ajoute ; dès 60, il y a du vent.
 Un moral au-dessus de 70 ajoute jusqu’à 10% de progrès à l’entraînement et jusqu’à 2% d’énergie après le match.
 En dessous de 40, il en retire autant.
 Pour l’étoile suivante, il manque
@@ -21113,7 +21093,7 @@ Tu as One Touch Pro.
 Aucun achat à restaurer sur ce compte Apple.
 Connexion à l’App Store impossible.
 One Touch Pro double toute la somme : salaire, primes, sponsors et récompenses.
-Prendre le double
+Toucher le double
 Une fois par journée. Énergie −18%, la moitié des progrès habituels.
 S’entraîner encore
 Packs d’argent
@@ -21131,8 +21111,8 @@ impayé
 Rendez-vous au café
 Retour au café
 Voyage à deux
-Mariage intime
-Grande noce
+Mariage intimiste
+Grand mariage
 Pas encore
 Vivre ensemble
 Balade à la rivière
@@ -21144,7 +21124,7 @@ Concert
 Pique-nique au parc
 Virée hors de la ville
 Anniversaire
-retournez au lieu du premier rendez-vous
+retournez sur les lieux du premier rendez-vous
 vous revenez reposés, énergie
 Inviter les plus proches
 Fêter ça avec la famille et l’équipe
@@ -21298,7 +21278,7 @@ Joue par-dessus l’adversaire
 L’attaquant adverse surgit juste devant toi. Devant, quelqu’un est démarqué !
 Toutes les passes courtes sont fermées. Il faut passer par-dessus le pressing !
 Renverse le jeu
-L’adversaire a densifié un côté du terrain. De l’autre, c’est ouvert !
+L’adversaire est massé d’un côté du terrain. De l’autre, c’est ouvert !
 La moitié de l’équipe adverse est sur toi. À l’opposé, le latéral lève le bras !
 Sors du couloir
 Pressing le long de la touche. L’adversaire veut t’enfermer dans le coin !
@@ -21311,7 +21291,7 @@ Ballon récupéré devant notre but ! L’adversaire est resté haut, l’ailier
 On récupère le ballon sur leur corner. Contre !
 Joue dans l’intervalle
 L’attaquant se place entre les centraux. Il attend la passe en profondeur !
-Tu as un instant au milieu. Entre les centraux, il y a un couloir !
+Tu as un peu de temps au milieu. Entre les centraux, il y a un trou !
 Transversale à l’opposé
 L’adversaire a coulissé vers le ballon. À l’opposé, l’ailier est tout seul !
 Ça bouchonne de notre côté. Une longue transversale ouvrira tout le couloir !
@@ -21330,7 +21310,7 @@ L’attaquant montre l’espace derrière la défense. Sers-le par-dessus !
 Vite, trouve le troisième
 Deux adversaires sortent au milieu. Le troisième homme est libre !
 Petit jeu dans l’axe. Une seule passe fait sauter le pressing !
-À domicile
+Domicile
 Extérieur
 Tu entres à la
 Titulaire
@@ -21352,7 +21332,7 @@ Après l’entraînement, un jeune attaquant te montre trois actions où il éta
 Prendre le jeu à ton compte
 Travailler les appels
 Seconde chance
-La kiné note au calendrier tes premiers matchs après les soins. Elle propose un carnet de charge.
+La kiné note au calendrier tes premiers matchs après les soins. Elle propose un carnet de suivi.
 Garder de l’énergie en réserve
 Se concentrer sur les soins
 Matchs finis avec au moins 40% d’énergie
@@ -21387,7 +21367,7 @@ Soir de coupe
 Après le match de coupe, les supporters déploient une banderole à ton numéro. Tu demandes le micro.
 Promettre d’être impliqué sur deux buts
 Remercier pour le soutien
-Deuxième essai
+Seconde chance
 d’ici
 matchs. Un succès rend la confiance perdue. Ni prime, ni pénalité en plus.
 Promesse
@@ -21405,7 +21385,7 @@ C’est raté
 Sur le frigo, deux billets de vos soirées. Que notez-vous au calendrier pour le prochain dimanche libre ?
 Réserver une table au bord de l’eau
 Prévoir une balade sans téléphone
-Un dîner froid attend sur la table. „Je veux te voir à la maison, pas lire encore des excuses sur un écran”.
+Un dîner froid attend sur la table. „Je veux te voir à la maison, pas lire une énième excuse sur un écran”.
 Le jeune attaquant a repéré toutes tes passes sur la vidéo. Il veut les montrer aux jeunes.
 Payer le montage pour l’académie
 Étudier avec lui les défenseurs
@@ -21419,7 +21399,7 @@ Offrir un tournoi d’inauguration
 Diriger le premier entraînement
 Sur la porte du vestiaire, le mot sur la collecte est toujours là. Les parents demandent s’ils peuvent compter sur toi.
 Ton rival renvoie une photo du classement. Cette fois, il vous félicite pour deux victoires.
-L’inviter à un stage de jeunes commun
+L’inviter à animer un stage de jeunes avec toi
 Laisser parler le capitaine
 Ton rival rappelle les victoires que tu avais annoncées. Les micros attendent à la sortie du vestiaire.
 Les enfants de la tribune familiale ont élu ton match du mois. Comment reçois-tu le prix ?
@@ -21441,8 +21421,8 @@ Le sélectionneur appelle. „J’ai besoin de régularité. Un seul bon match n
 Les supporters apportent au club la banderole à ton numéro. Ils veulent la mettre aux enchères.
 Surenchérir au profit de la fondation
 Ajouter la signature de toute l’équipe
-En tribune, la banderole est repliée. Les supporters n’ont pas oublié ce que tu avais annoncé après le soir de coupe.
-Demander un deuxième essai
+En tribune, la banderole est repliée. Les supporters n’ont pas oublié ce que tu avais promis le soir du match de coupe.
+Demander une seconde chance
 Reconnaître l’erreur et clore le sujet
 Historique des promesses
 Honorées
@@ -21540,7 +21520,7 @@ Victoires par 3 buts ou plus
 Buts dans les victoires d’un but
 Passes décisives dans les victoires d’un but
 Victoires notées
-Matchs nuls avec un but
+Nuls où tu as marqué
 Notes d’au moins
 Matchs parfaits
 Doublés et plus
@@ -21702,7 +21682,7 @@ En faire ton successeur
 t’attend dans le tunnel. Vous partagiez le même vestiaire, aujourd’hui vous étiez adversaires.
 Échanger les maillots
 Prévoir un dîner
-Le visage de la montre
+L’homme à la montre
 Un horloger cherche quelqu’un qui fixe l’objectif comme on fixe un gardien. Il a pensé à toi.
 Tourner la pub seul
 Emmener tout le vestiaire
@@ -21723,7 +21703,7 @@ Dans le couloir du club, les portraits de toute l’équipe. Sous ton nom, un ca
 Le laisser vide
 Y mettre un dessin d’enfant venu des tribunes
 apporte au vestiaire un gâteau en forme de crampon à ta pointure.
-est venu tout exprès du
+a fait tout le voyage depuis
 est venu du club
 Vous avez partagé le même vestiaire.
 Sur ta chaise, un maillot signé par toute l’équipe.
@@ -21843,7 +21823,7 @@ Moto
 Citadine
 Voiture de sport
 Limousine
-Collection d’autos
+Collection de voitures
 Yacht
 Jet privé
 Immobilier
@@ -21975,7 +21955,7 @@ La finale se rapproche
 La finale s’éloigne
 Le sommet est à vous
 Rien ne bouge au sommet
-Le rival plane au-dessus
+Le rival vous regarde de haut
 les changements de relation comptent double
 Discours
 Derbys et classiques gagnés
@@ -21997,7 +21977,7 @@ Les deux meilleures équipes du classement
 Après le match contre le meilleur buteur du championnat, un journaliste t’interroge sur votre rivalité.
 Saluer ton rival
 Annoncer la revanche
-Ton concurrent au poste veut connaître ta façon de presser.
+Ton concurrent au poste veut connaître tes secrets au pressing.
 Répondre sur le terrain
 Voir le plan avec le coach
 Quelqu’un a caché tes crampons dans le frigo.
@@ -22198,7 +22178,6 @@ Toutes les relations à 100%
 Forme
 Travail avec un kiné
 Confiance retrouvée
-Parole d’honneur
 Objectifs coach
 Retour de blessure
 Nos anniversaires
@@ -22225,7 +22204,7 @@ Matchs avec au moins 2 passes décisives
 Cohésion au club
 Cohésion en sélection
 Traits de caractère
-Bonus de style
+Primes de style
 Badges
 Médaille cachée
 Médailles gagnées
@@ -22238,7 +22217,7 @@ Choix des médailles
 LOB
 FRAPPE
 LOB TROP LONG
-Reprends-la
+Reprends-le
 Tente la volée
 Touche le ballon
 Tape jusqu’à toucher le ballon
@@ -22499,7 +22478,7 @@ Mondial
 Championnat d’Europe
 Éliminatoires
 Barrage
-Impossible de tirer les chapeaux au sort
+Le tirage au sort n’a pas pu aboutir
 Finale d’accession
 Demi-finale d’accession
 Pour le maintien ou la montée
@@ -22543,21 +22522,21 @@ Demi-finale
 Clean sheets
 Passes D
 Buts
-Meilleur jeune de l’année
-Joueur du club
-Joueur du championnat
+Meilleur espoir de l’année
+Meilleur joueur du club
+Meilleur joueur du championnat
 Joueur de l’année
 Deuxièmes divisions
 Troisièmes divisions
 Qui est le Joueur de l’année ?
-Le meilleur de tous les championnats du même niveau dans les six pays. Le Joueur du championnat est le meilleur du sien, le Joueur du club, celui de son équipe.
+Le meilleur de tous les championnats du même niveau dans les six pays. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
 Un Ballon de cristal, chez nous, ça ne cire pas le banc.
 Avec le Ballon de cristal dans la vitrine, tu es titulaire. Le reste, on le construit autour de toi.
 Le meilleur joueur du monde n’a rien à nous prouver. Le maillot t’attend déjà.
 Champions du monde. Une génération pour les livres d’histoire
 Champions d’Europe. Une génération pour les livres d’histoire
 Équipe type de la saison
-Joueur du tournoi
+Meilleur joueur du tournoi
 Leader B+P
 Monde
 Total des primes de la saison
@@ -22580,7 +22559,7 @@ Père du vestiaire
 Après une défaite, la confiance baisse deux fois moins vite
 Main de fer
 Note de 7,5 ou plus : coach
-sous 6 : coach
+moins de 6 : coach
 Tacticien
 Quatre passes réussies dans un match : coach
 Découvreur de talents
@@ -22649,7 +22628,7 @@ Actions
 Commentaire en direct
 Choisir une action à travailler
 Choisir une action
-Le nouveau match commencera par la situation choisie. Chaque appui tire au sort un autre placement des joueurs.
+Le nouveau match commencera par la situation choisie. À chaque appui, les joueurs sont placés autrement.
 Face-à-face
 Devant la surface
 Interception
@@ -23458,7 +23437,7 @@ Les réunir sur un seul appel
 Une heure après, ils s’échangent des recettes
 Les deux camps raccrochent
 Le shake miracle
-Un colis d’une marque inconnue contient une préparation pour shake „pour tout”. Il manque la moitié de la composition sur l’étiquette.
+Un colis d’une marque inconnue contient un shake en poudre „bon pour tout”. Il manque la moitié de la composition sur l’étiquette.
 L’apporter au médecin du club
 Le shake était périmé depuis longtemps
 Le jeter à la poubelle
@@ -23627,7 +23606,7 @@ Payer l’entrée aux gamins derrière la grille
 On entend chaque mot
 Sanction pour le club : prochain match à huis clos. On entendra chaque mot du coach.
 Rassembler des enregistrements de chants
-Fixer des mots-clés dans le stade vide
+Convenir de codes dans le stade vide
 Pas d’ombre
 Trente-cinq degrés à l’ombre, et pas d’ombre sur le terrain.
 Commencer le prochain match en douceur
@@ -23861,7 +23840,6 @@ Passes décisives sur corner
 Passes décisives sur coup franc
 Passes décisives sur centre
 Passes d’au moins 25 mètres
-Passes qui amènent un tir
 Centres réussis
 Passes réussies en un match
 Dribbles réussis
@@ -23871,13 +23849,12 @@ Coups francs cadrés
 Penalties réussis d’affilée
 Victoires par cinq buts d’écart
 Finales gagnées
-Barre
-Toutes les barres de style
+Toutes les jauges de style
 Styles de personnalité en match
 Homme du match sur une saison
 Homme du match d’affilée
-Saisons avec moyenne de
-Saison sans note sous
+Saisons avec une moyenne de
+Saison sans note inférieure à
 Coup franc, penalty et tête la même saison
 Meilleur buteur et meilleur passeur la même saison
 Titres de champion d’affilée
@@ -23898,7 +23875,7 @@ Divisions où tu as joué
 Saisons avec un but
 Champion après trente-cinq ans
 La dixième étoile avant vingt-trois ans
-Salaire par rapport au premier (fois)
+Multiplication du premier salaire (fois)
 Solde du compte en zł
 Valeur marchande en zł
 Buteur pour ta première sélection
@@ -23910,12 +23887,12 @@ Paires de crampons usées
 Qualité des crampons
 Experts dans le staff
 Visites chez le coiffeur et le tatoueur
-Tout le style de vie
+Style de vie au complet
 Événements vécus
 Événements différents
 Types d’événements
 Promesses tenues sur le terrain
-Risques payants
+Risques qui ont payé
 Tentations refusées
 Tentative de match truqué signalée
 Faute avouée devant l’arbitre
@@ -23929,7 +23906,7 @@ Saisons avec les seuls crampons de base
 Triplé pour tes débuts
 Trois poteaux ou barres en un match
 Poteau rentrant
-Cinquante fois les montants
+Cinquante tirs sur les montants
 Deux coups francs marqués en un match
 But à trois buts de retard, et pas de défaite
 Finale gagnée aux tirs au but
@@ -23954,8 +23931,8 @@ Le club te cherche un prêt ou une nouvelle équipe
 Tu entres en cours de match
 „Samedi, tu commences sur le banc. Il est confortable, alors ne t’y habitue pas.”
 „Aujourd’hui, c’est un autre qui débute. Regarde bien, tu entreras au pire moment. Pour eux.”
-„Je te retire de la liste. Le banc aussi est une place dans l’équipe, il faut juste s’en lever.”
-„Tu restes. Commence sur le banc, puis dégoûte-moi de t’y laisser.”
+„Je te retire de la liste. Le banc, c’est aussi une place dans l’équipe, il faut juste s’en lever.”
+„Tu restes. Commence sur le banc, puis ôte-moi l’envie de t’y laisser.”
 Tu débutes, mais la marge de confiance est mince
 „Tu joues toujours, mais j’ai un deuxième nom dans mon carnet. Au crayon, pour l’instant.”
 „Encore un mois comme ça et on s’assiéra ensemble sur le banc. Moi, j’y travaille.”
@@ -23963,13 +23940,13 @@ Tu débutes, mais la marge de confiance est mince
 „La place est à toi. Maintenant, fais en sorte que je n’aie plus à y penser.”
 Place assurée
 Un match moins bon ne change rien
-„Tranquille, tu joues. Pour les coups francs, c’est de nouveau l’entraînement qui décide, pas l’affection.”
+„Tranquille, tu joues. Pour les coups francs, c’est de nouveau l’entraînement qui décide, pas les sentiments.”
 „Je compte toujours sur toi. J’ai juste arrêté de le dire à voix haute.”
 „Ton nom, je l’écris en deuxième. Le premier, c’est toujours le gardien.”
-„Je bâtis l’équipe à partir de toi. Ne le dis pas aux autres, eux aussi veulent être les premiers.”
+„Quand je fais ma compo, je commence par toi. Ne le dis pas aux autres, eux aussi veulent être les premiers.”
 Homme de confiance
 Seuil des coups francs et penalties abaissé de 10 pts
-„Sur coup franc, je ne demande plus qui tire. Je demande seulement quel côté.”
+„Sur coup franc, je ne demande plus qui tire. Je demande seulement de quel côté.”
 „Le président voulait savoir qui je ne vendrais jamais. Il m’a fallu une seconde pour répondre.”
 Le coach compte les passes et fait semblant de ne pas être impressionné
 Celui qui se rate ramasse les ballons après l’entraînement
@@ -24044,7 +24021,7 @@ Ton ancienne école t’invite à une rencontre. Le directeur demande de ne pas 
 Visiter l’école
 Le club tourne un film de Noël. La neige est fausse, mais le manteau doit être vrai.
 Jouer dans le film
-Le capitaine te demande de le remplacer au dîner avec la mairie. Le discours doit être court.
+Le capitaine te demande de le remplacer au dîner avec les élus de la ville. Le discours doit être court.
 Mettre le costume et y aller
 Un bal de charité cherche un animateur. Tenue de soirée, blagues à fournir.
 Animer le bal
@@ -24063,7 +24040,7 @@ des 3 actions par match. La cohésion et les derniers résultats changent la pr�
 Ajoutent
 Après une blessure, tu reviens avec 4 points de moral en plus
 Votre couple ne tient qu’à un fil. Trouve du temps pour elle
-Dès 70 pts, aide à revenir de blessure, sous 30 pts, la rupture menace
+Dès 70 pts, elle aide à revenir de blessure ; sous 30 pts, la rupture menace
 Sous 33 pts, la marque rompt le contrat
 Plus c’est haut, plus le sponsor paie après un match
 État de forme
@@ -24071,7 +24048,7 @@ Tu commences le match avec une fatigue de
 Ta vitesse baisse de
 Précision du jeu
 Prochain match
-Voilà combien d’actions tu y auras. L’équipe, l’OVR et l’engagement décident
+C’est ton nombre d’actions. Il dépend de l’équipe, de l’OVR et de l’engagement
 Tu cours jusqu’à
 m/s. Aide à dribbler et à arriver premier sur le ballon
 Ta frappe et ta passe les plus fortes atteignent
@@ -24283,7 +24260,7 @@ Tu sautes dans ta propre surface !
 Dégage le ballon
 Dégage loin ou trouve un partenaire
 Le ballon te tombe dans les pieds dans ta propre surface, et les adversaires arrivent !
-Contre le tir
+Bloque le tir
 Glisse le doigt du côté où part la frappe
 Un adversaire arme sa frappe à
 mètres. Tu es le dernier défenseur devant le gardien !
@@ -24329,7 +24306,7 @@ Met du temps à armer sa frappe
 Actions défensives
 Au moins 2 actions défensives réussies
 Frappe !
-Tu commences le match en pleine forme. La fatigue se sent sous 60%
+Tu commences le match en pleine forme. La fatigue se ressent sous 60%
 pts, technique et passes
 Les cinq dernières notes comptent
 sur 10 pts. Dans les grands moments, la flèche tremble moins
@@ -24341,7 +24318,7 @@ sang-froid +6, une qualité ne baisse pas
 d’énergie après trois matchs, blessure plus courte d’une semaine
 avant chaque match
 Ton sponsor de boissons te fait 20% de remise.
-Pack isotonique
+Pack de boissons iso
 Cinq pour le prix de quatre
 Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins.
 Marque vexée
@@ -24374,13 +24351,13 @@ Argument fort
 Bon argument
 Argument faible
 Hors du groupe
-Tu vois le match des tribunes, et le club te cherche une nouvelle équipe
+Tu suis le match depuis les tribunes, et le club te cherche une nouvelle équipe
 „On te cherche un club où tu joueras. Tu peux encore me faire changer d’avis. De préférence à l’entraînement.”
 Rotation
 Un coup titulaire, un coup sur le banc
 „À partir de maintenant, vous jouez à tour de rôle. Rotation, ça sonne mieux que banc, non ?”
 „J’ai un deuxième nom dans mon carnet. Au crayon, pour l’instant, juste à côté du tien.”
-„De temps en temps, tu débuteras. Viens avec tes deux chaussures.”
+„De temps en temps, tu débuteras. Garde tes crampons aux pieds.”
 „Tu entres dans la rotation. Va chercher mieux qu’un match sur deux.”
 Tu es titulaire
 Une action de plus, et le seuil des coups francs baisse de 10 pts
@@ -24404,17 +24381,17 @@ Chaque argument ne sert qu’une fois.
 Choisis un changement, puis un argument. Un argument fort augmente tes chances, mais le club peut aussi refuser ou proposer un compromis. S’il perd patience, les négociations échouent sans avenant et coûtent 10 pts de confiance du coach.
 Silence radio
 Le club ne prolonge pas ton contrat et personne d’autre n’a fait d’offre. Tu peux raccrocher les crampons la tête haute.
-Dans ce mercato, personne ne s’est renseigné sur toi. Tu restes au club. Un bon automne peut changer ça.
+Lors de ce mercato, personne ne s’est renseigné sur toi. Tu restes au club. Un bon automne peut changer ça.
 Le club te remercie pour ces années et ne prolonge pas ton contrat. Choisis un nouveau club.
 Le capitaine touche pour chaque match 10% de salaire en plus, au moins 100 zł. En visant, il peut déplacer un partenaire de 6 mètres au maximum.
 Trois mauvais matchs de suite en sélection, et c’est une pause de huit matchs de club. À partir de 34 ans, le sélectionneur exige une moyenne de 7,2.
 Relations en sélection
 Équipe nationale
-Supporters nationaux
+Fans de la sélection
 Pourquoi à part ?
 Un match en sélection ne change que ces trois relations. Au club, personne ne perd confiance en toi pour une mauvaise soirée avec l’équipe nationale.
 Tu commences avec 45 points de confiance sur 100. Ils montent après les bons matchs en sélection et baissent après les mauvais. Il faut remplir les deux conditions.
-Tu vois ce match des tribunes. L’entraînement et les rendez-vous avec le coach ramènent la confiance.
+Tu suis ce match depuis les tribunes. L’entraînement et les rendez-vous avec le coach ramènent la confiance.
 La rotation commence à
 pts, et le onze de départ à
 pts. La confiance suit la moyenne de tes cinq dernières notes.
@@ -24423,7 +24400,7 @@ Achète-toi deux choses, un téléphone et un vélo par exemple. C’est plus fa
 Match en tribune
 Décision du coach
 décision du coach
-À domicile, ils changent l’affluence de
+À domicile, ils font varier l’affluence de
 une seule fois
 Arrêt !
 Claquette, corner !
@@ -24589,7 +24566,7 @@ Meilleur buteur de différentes compétitions
 Meilleur buteur avant vingt ans
 Meilleur buteur après trente-trois ans
 Saisons à 9,0 de moyenne
-Notes de dix d’affilée
+Dix sur dix d’affilée
 Titre assuré sur un but de toi
 Maintien à la dernière journée
 Que des victoires à domicile
@@ -24694,7 +24671,7 @@ But ou passe D
 Un match gagné
 Défis cette semaine
 sur 3
-boisson dans le sac
+boisson iso dans le sac
 Trois défis du jour en une semaine
 Défi du jour réussi
 Content de te revoir
@@ -24703,7 +24680,7 @@ Retour au vestiaire
 Menu du jeu
 Commentaire
 Coach personnelle
-Ils attirent les clubs et de meilleurs sponsors. À domicile, ils changent l’affluence de
+Ils attirent les clubs et de meilleurs sponsors. À domicile, ils font varier l’affluence de
 Sélection dès un OVR de
 Augmente le salaire et attire les clubs. Dès ★ 8, les adversaires te serrent de plus près
 Soins
@@ -24713,15 +24690,15 @@ Photos
 Usées
 Facture
 Matériel
-Tu peux le faire en un match, en deux ça compte aussi.
+Tu peux le faire en un seul match, mais en deux, ça compte aussi.
 Chacun de tes matchs d’aujourd’hui compte.
 Réussir 3 passes
 Marquer ou faire marquer
 Prévoir une soirée libre
-Dans la partie Vie, plus bas : avec tes proches, avec un coéquipier ou pour étudier.
+Dans la partie Privé, plus bas : avec tes proches, avec un coéquipier ou pour étudier.
 Cadrer 2 tirs
 T’entraîner à 3 étoiles
-À faire dans l’onglet Training : trois essais réussis sur trois.
+À faire dans l’onglet Séance : trois essais réussis sur trois.
 Jouer 2 matchs
 Le résultat n’a pas d’importance.
 Gagner un duel
@@ -24731,8 +24708,8 @@ Un nouveau défi t’attend demain.
 Récompense
 récompense
 Le troisième donne en plus
-et une boisson dans le sac
-et une boisson
+et une boisson iso dans le sac
+et une boisson iso
 prime de la semaine
 Tu as déjà touché la prime pour les trois défis de la semaine.
 Troisième défi de la semaine
@@ -24740,7 +24717,7 @@ Ton OVR
 Deuxième séance prête.
 Choisis un exercice. Le coût est prélevé au départ.
 Il faut jouer en première ou en deuxième division. À la place de l’OVR, une moyenne de 8,0 sur tes cinq derniers matchs de championnat suffit, aujourd’hui
-Doubler contre une pub
+Doubler avec une pub
 Ta paie pour le match
 Pas de pub disponible pour le moment.
 La pub double toute la somme : salaire, primes, sponsors et récompenses.
@@ -24755,7 +24732,7 @@ OVR de l’équipe
 Moy. du championnat
 Protège-tibias
 Risque de blessure −20% pendant 40 matchs
-Bandeaux de poignet
+Poignets éponge
 Visibles sur le terrain
 aux poignets
 Juste pour le look, visibles sur le terrain
@@ -24803,17 +24780,17 @@ Adversaire après le tirage
 Ton calendrier
 Autres distinctions
 Revenus, dépenses et ton premier club
-Chaque niveau donne pour toujours +1 pt de qualité dans ce type d’action, sur une échelle de 100. La barre monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
+Chaque niveau ajoute définitivement +1 pt de qualité dans ce type d’action, sur une échelle de 100. La jauge monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
 Niveau maximum
 Avant chaque match, tu as deux occasions. Tu peux utiliser les deux, une seule ou aucune.
 Sans jeu, tout de suite
 Mini-jeu, une demi-minute
 Mini-jeu
-Une touche et la récompense est à toi.
-Ce rendez-vous est déjà derrière toi.
-Retiens l’ordre des passes et refais-le. Tu choisis avec qui tu bâtis la confiance.
+Un clic, et la récompense est à toi.
+Ce rendez-vous a déjà eu lieu.
+Retiens l’ordre des passes et reproduis-le. Tu choisis avec qui tu bâtis la confiance.
 Avec qui bâtir la confiance ?
-Cinq coéquipiers font tourner le ballon. Retiens l’ordre et refais-le. Chaque série réussie est plus longue et rapporte plus.
+Cinq coéquipiers font tourner le ballon. Retiens l’ordre et reproduis-le. Chaque série réussie est plus longue et rapporte plus.
 occasions
 occasion
 Deuxième fois
@@ -24845,8 +24822,8 @@ au jeu de tête
 à la précision des centres
 aux tirs et aux centres sur ballon arrêté
 au dribble
-Plusieurs styles ont déjà au moins 70 pts. Choisis celui qui agit au prochain match.
-C’est le style avec le plus de points qui agit. Quand au moins deux ont 70 pts, c’est toi qui choisis.
+Plusieurs styles ont déjà au moins 70 pts. Choisis celui qui sera actif au prochain match.
+C’est le style avec le plus de points qui est actif. Quand au moins deux ont 70 pts, c’est toi qui choisis.
 Médailles de personnalité
 Tu reçois une médaille pour 1, 5 et 20 matchs avec le bonus d’un style.
 Nouveau niveau de star
@@ -25114,7 +25091,7 @@ Ballons pour l’école
 Album pour les parents
 Stage de foot de Zuza
 Console pour Igor
-Noces des parents
+Anniversaire de mariage
 Week-end à deux
 Jardin pour maman
 Atelier pour papa
@@ -25247,7 +25224,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1a} place ou mieux
 regeneracja {#}%|récup. {1}%
 Siła +{#}, {}|Force +{1}, {2}
-Siła −{#}|Puissance −{1}
+Siła −{#}|Force −{1}
 Nierozstrzygnięte {}|Défi à égalité
 Morale {#} po meczu, do poziomu {#}|Moral {1} après le match, jusqu’à {2}
 Potrzebujesz {#}% energii|Il te faut {1}% d’énergie
@@ -25327,7 +25304,7 @@ Aggiungi la data del primo allenamento
 Riscatto
 Psicologa
 Dopo il rigore sbagliato eviti il telefono.
-ti chiede quale momento torna quando chiudi gli occhi.
+ti chiede quale momento ti torna in mente quando chiudi gli occhi.
 Racconta la rincorsa
 Parti dalla reazione degli spalti
 Nel video noti un’esitazione appena prima dell’impatto. Come ritrovi il ritmo?
@@ -25341,7 +25318,7 @@ Ripeti l’esercizio di respirazione
 Vai al dischetto con un compagno
 Nella serie di rigori in allenamento il mister ti fa tirare per ultimo. Il portiere conosce già il tuo angolo preferito.
 Resta fedele al piano
-Chiedi un ordine a sorte
+Chiedi di sorteggiare l’ordine
 Al rigore successivo la telecamera ti inquadra il viso. Stavolta ricordi ogni passo.
 Spiega ai ragazzi come ti prepari
 Dopo un altro rigore torna la domanda su quell’errore. Accanto a te siede un esordiente.
@@ -25350,8 +25327,8 @@ Lascia parlare il giovane
 Sotto la traversa
 Socio
 ha trovato un locale accanto alla vecchia tribuna. Vuole aprire un piccolo bar per i tifosi. Gli manca una parte della cauzione.
-Entra come socio
-Aiuta all’apertura, senza quote
+Entra in società
+Aiutalo ad aprire, senza quote
 Nel bar è scoppiato un tubo. Il socio ti manda la foto del pavimento allagato e il conto dell’idraulico.
 Copri una parte del conto
 Un weekend di lavori con lui
@@ -25360,13 +25337,13 @@ Compra la quota
 Resta ospite d’onore
 Il locale si è rimesso in piedi. C’è il primo utile. Che fai con la tua parte?
 Incassa il dividendo
-Lascia i soldi per crescere
+Reinvesti nel locale
 Al bar serve un’idea per i martedì senza calcio. Alla parete c’è la tua prima maglia.
 Organizza un quiz sul club
 Presta la sala ai ragazzi delle giovanili
 Il proprietario vuole dare il tuo nome alla sala. All’inaugurazione verranno i vecchi compagni.
-Il nome lo danno i tifosi
-Il bar festeggia l’anniversario. Al tavolo d’angolo siedono quelli che ne montarono le prime sedie.
+Fai scegliere il nome ai tifosi
+Il bar festeggia l’anniversario. Al tavolo d’angolo siedono quelli che ne avevano montato le prime sedie.
 Raggiungili dopo l’allenamento
 Registra un brindisi dal pullman
 Custode del campo
@@ -25393,7 +25370,7 @@ Ringrazia la prima squadra
 Scrivi una dedica ai bambini
 Rivale di sempre
 Avversario
-è in corsa con te in classifica. Un giornalista chiede chi mollerà per primo.
+è testa a testa con te in classifica. Un giornalista chiede chi mollerà per primo.
 Elogia la sua costanza
 Punta su di te
 Il rivale ti manda un pezzo della sua intervista e ti propone di allenarvi insieme.
@@ -25402,13 +25379,13 @@ Proponi uno scambio di video
 Le tue parole sono finite in copertina. Il rivale te la rimanda con l’autografo.
 Rispondi con una battuta
 Invitalo a parlare senza telecamere
-Al gala avete lo stesso numero di tavolo. L’organizzatore vuole una breve sfida di precisione.
+Al gala vi hanno messi allo stesso tavolo. L’organizzatore vuole una breve sfida di precisione.
 Giocate per la scuola calcio
 Giocate in coppia
-In rete si litiga sulle vostre statistiche. Il rivale ti chiede di chiuderla insieme.
+Sui social si litiga sulle vostre statistiche. Il rivale ti chiede di chiuderla insieme.
 Registrate un appello insieme
 Sottolinea il merito delle due squadre
-Qualcuno ha ritrovato un articolo sulla vostra prima sfida. Il rivale vuole contare tutti gli incroci.
+Qualcuno ha ritrovato un articolo sulla vostra prima sfida. Il rivale vuole contare tutti i precedenti.
 Fate una puntata sulla rivalità
 Invitate i mister delle due squadre
 Dopo anni ti arriva un pacco. Dentro ci sono due maglie e la richiesta di un ultimo scambio.
@@ -25418,11 +25395,11 @@ A microfoni spenti
 Giornalista
 spegne il registratore. Ti chiede di cosa avevi paura prima del tuo primo ingresso in campo.
 Racconta la tensione
-Lascialo nello spogliatoio
+Che resti nello spogliatoio
 Nell’articolo la tua confessione non c’è. La giornalista è stata di parola. Ora chiede della pressione sui ragazzi.
 Parla mettendoci la faccia
 Invita la psicologa del club
-La giornalista ha rispettato il tuo silenzio. Ti chiede un servizio sulla strada verso il campo.
+La giornalista ha rispettato il tuo silenzio. Ora vuole fare un servizio sulla strada che fai per andare all’allenamento.
 Mostra il tragitto da casa
 Invitala sul pullman
 L’editore vuole un titolo forte sullo spogliatoio. Lei ti manda la bozza della copertina prima dell’uscita.
@@ -25457,7 +25434,7 @@ Riunisci i suoi ex giocatori
 Il mentore lascia la panchina. Vuole che sia tu a guidare l’ultima riunione tecnica.
 Porta la vecchia lavagna
 Lascia parlare i suoi ragazzi
-Come saluto il mister ti dà il fischietto della tua prima partita. Tu cosa gli lasci?
+Al momento dei saluti il mister ti dà il fischietto della tua prima partita. Tu cosa gli lasci?
 Una maglia con dedica
 Lettera del gruppo
 La via del ritorno
@@ -25509,19 +25486,19 @@ Prepara un album di famiglia
 Fate una serata dei ricordi
 La busta
 Responsabile integrità
-Qualcuno offre soldi per regalare un corner apposta. Al messaggio è allegata una foto della porta dello spogliatoio.
+Qualcuno ti offre soldi per regalare un corner. Al messaggio è allegata una foto della porta dello spogliatoio.
 Denuncia tutto subito
 Salva il messaggio col capitano
 Dopo la denuncia ti danno un numero di pratica. Qualcuno cerca di scoprire chi ha consegnato le prove.
 Consegna i nuovi messaggi
 Chiedi protezione al club
-Il capitano riconosce lo stesso numero sul telefono di un altro. Denunciate insieme. Chi accompagna il ragazzo?
+Il capitano riconosce lo stesso numero sul telefono di un altro compagno. Denunciate insieme. Chi accompagna il ragazzo?
 Vai con lui al colloquio
 Chiama l’avvocato del club
 Gli inquirenti ti chiedono di ricostruire il giorno del primo contatto. La squadra è in riunione tecnica.
 Deponi subito
 Sposta la riunione col mister
-In rete gira uno screenshot falso della chat. Il club prepara un comunicato.
+Sui social gira uno screenshot falso della chat. Il club prepara un comunicato.
 Conferma la cronologia
 Chiedi di proteggere i testimoni
 Il caso è chiuso. La federazione ti propone di partecipare ai corsi per gli esordienti.
@@ -25613,7 +25590,7 @@ Il tuo vecchio club ti ha invitato in campo. Nel tunnel ti aspetta il tuo primo 
 Uscite insieme
 Invita anche i ragazzi
 I veterani chiedono un ultimo allenamento insieme. Vi restano due mattine libere.
-Partitella a porte piccole
+Partitella a porticine
 Tornate al primo campo
 All’incontro d’addio un bambino chiede cosa ti porterai per sempre dallo spogliatoio.
 Regalagli la maglia
@@ -25646,7 +25623,7 @@ Gol o assist dalla panchina
 Il mister ricorda
 Compito del mister svolto.
 Compito del mister sfumato, ma si gioca ancora.
-Ancora
+Mancano
 Primo contratto
 senza giocare
 Recupero
@@ -25655,7 +25632,7 @@ presenza
 Presenza in nazionale
 Stipendio a partita
 Tre vittorie di fila
-Fascia di capitano
+Fascia da capitano
 Compenso
 di cui premi extra
 stipendio e gol
@@ -25706,7 +25683,7 @@ Ai tifosi alla presentazione
 Mancano dieci minuti alla partenza del pullman.
 Aiuto a caricare il materiale
 Guardo col mister le azioni degli avversari
-Mi faccio le foto al cancello
+Mi fermo al cancello per le foto
 Scegli tu la musica del primo riscaldamento.
 Raccolgo le proposte della squadra
 Decido il ritmo con lo staff
@@ -25714,7 +25691,7 @@ Scelgo l’inno della curva
 Il primo allenamento a porte aperte è finito. Per cosa hai ancora energie?
 Organizzo la sfida della traversa
 Alleno il piede debole col mister
-Partitella a porte piccole con i bambini
+Partitella a porticine coi bambini
 Prima di entrare in campo il capitano ti lascia la parola.
 Ringrazio il gruppo per l’accoglienza
 Ripasso il piano per il pressing
@@ -25793,7 +25770,7 @@ Rovesciata! La palla vola alta sopra la porta.
 Bordata da fuori! Il portiere mette in corner.
 Uno-due sulla sinistra. L’ultimo passaggio è troppo lungo.
 Il nostro centrocampista cerca il sette. Fuori di centimetri!
-Traversa! Il portiere avversario ha solo potuto guardare.
+Traversa! Il portiere avversario può solo guardare.
 Mischia nell’area avversaria. Un difensore salva sulla linea!
 Filtrante alle spalle della difesa. Il portiere arriva prima.
 Cross basso che attraversa l’area. Nessuno ci arriva.
@@ -25937,7 +25914,6 @@ ancora
 Conquista un’altra stella. Alla firma ne avevi
 Il mister vuole 55 pt di fiducia. Chiedere troppo presto costa 2 pt.
 Militanza nel club
-Uomo partita
 Obiettivi del mister centrati
 personalità
 analisi di mercato
@@ -25974,7 +25950,7 @@ Gol e assist in campionato: oltre
 Più gol e assist in campionato di
 Tifosi +8, sponsor
 Duello nello spogliatoio
-mette una rete di palloni accanto al tuo armadietto. Chi perde la porta fino a fine estate.
+mette una rete di palloni accanto al tuo armadietto. Chi perde se la porta dietro fino a fine estate.
 Dopo la scorsa stagione vuole un vantaggio
 in partenza.
 vantaggio
@@ -25982,7 +25958,7 @@ Squadra +7, morale
 Nessun malus
 La curva
 Il derby è nostro
-Il tamburino della prima fila chiede una cosa sola: che quest’anno la città vesta i vostri colori.
+Il tamburista della prima fila chiede una cosa sola: che quest’anno la città vesta i vostri colori.
 Gol o assist nei derby vinti
 Titolo
 o meglio
@@ -26081,7 +26057,7 @@ Salti il difensore
 Passaggio avversario sbagliato
 Bel contrasto!
 Gli avversari arretrano
-Vieni saltato
+Ti saltano
 Analisi
 Lo staff chiede cosa cambiare nell’uscita dal pressing.
 Nella ripresa gli avversari chiudevano il centro. Il mister cerca una risposta.
@@ -26109,7 +26085,7 @@ Una giovane riserva non ne può più della panchina.
 Il nuovo difensore si perde ancora nei cambi di marcatura.
 Un compagno dice che nessuno ascolta i suoi consigli.
 Il portiere non smette di pensare ai gol presi.
-Un compagno legge commenti cattivi su di sé in rete.
+Un compagno legge commenti cattivi su di sé sui social.
 Un ragazzo del vivaio ha paura di parlare in riunione tecnica.
 Resta con lui dopo l’allenamento
 Chiedi aiuto al capitano
@@ -26164,7 +26140,7 @@ Dopo la partita nello spogliatoio c’è un silenzio imbarazzante.
 I tifosi chiedono perché non è arrivata la vittoria.
 Una TV cerca le cause del brutto risultato.
 Sul pullman si litiga per le occasioni sprecate.
-In rete piovono critiche dure sul gioco della squadra.
+Sui social piovono critiche dure sul gioco della squadra.
 La telecamera del club aspetta il tuo commento sul risultato.
 Mettici la faccia
 Difendi la squadra
@@ -26183,7 +26159,7 @@ Porta con te un compagno
 Manda dei ricordi del club
 Media del club
 Il club gira un film sul giorno della partita.
-Una troupe di documentari chiede a chi dedicare la prossima puntata.
+Una troupe di documentaristi chiede a chi dedicare la prossima puntata.
 Un fotografo prepara una serie di scatti dietro le quinte.
 Per l’anniversario del club nasce un album sulle persone intorno alla squadra.
 Il giornale locale cerca gli eroi dello spogliatoio.
@@ -26226,7 +26202,7 @@ Nel cortile dove hai cominciato chiudono il campetto. I vicini si lamentano del 
 Proponi orari di silenzio
 Raduna gente per i lavori
 Avete fissato gli orari di gioco. Due gruppi vogliono lo stesso turno, appena dopo la scuola.
-Fai i turni con il mister
+Stabilisci i turni col mister
 Giocate un torneo misto
 Le nuove reti attutiscono il rumore. Manca qualcuno che guidi il primo allenamento.
 Guida il riscaldamento
@@ -26250,12 +26226,12 @@ Disegna i movimenti senza palla
 Mostra l’azione a tutta velocità
 Le riserve hanno preparato un’esultanza tutta loro. Vogliono provarla dopo la seduta.
 Resta per la prova
-Chiama tutti gli undici
+Chiama tutti e undici
 In viaggio
 Il pullman è bloccato nel traffico. All’hotel mancano tre ore e i ragazzi non riescono a dormire.
 Proponi un quiz sul club
 Chiedi silenzio e spegni la luce
-Il quiz lo vince il nuovo difensore. Nessuno sapeva che suo nonno ha giocato qui.
+Il quiz lo vince il nuovo difensore. Nessuno sapeva che suo nonno aveva giocato qui.
 Cercate le foto in archivio
 Registrate una chiacchierata col nonno
 Dopo un ritorno tranquillo il capitano vuole una zona silenzio fissa.
@@ -26288,7 +26264,7 @@ Dai una mano con i borsoni
 Il capitano ti ha svelato che il giro della mattina lo decidono i nuovi. Stavolta piove.
 Scegli un giro breve
 Proponi il risveglio muscolare in hotel
-Il team manager ricorda la mano con i borsoni. Ti fa scegliere tra due numeri per gli allenamenti.
+Il team manager non ha dimenticato il tuo aiuto con i borsoni. Ti fa scegliere tra due numeri per gli allenamenti.
 Scegli il numero dell’esordio
 Lascia scegliere prima un ragazzo
 Con la fascia
@@ -26442,7 +26418,7 @@ In videochiamata tuo fratello nota le pareti vuote. Vuole mandarti i ricordi del
 Chiedi la foto di squadra
 Scegli la sciarpa della prima trasferta
 Esordio in Europa
-Prima del ritorno dalla partita europea l’addetto stampa ti chiede un breve video. Hai tempo per una sola ripresa.
+Prima del rientro dalla trasferta europea l’addetto stampa ti chiede un breve video. Hai tempo per una sola ripresa.
 Mostra lo staff al lavoro
 Vai sotto il settore ospiti
 Il video col fisioterapista ha più visualizzazioni degli highlights. Il club vuole il seguito.
@@ -26509,7 +26485,6 @@ Sopra la traversa
 A lato
 Legno!
 Presa
-Punta delle dita!
 Non trattiene!
 Murato
 Ribattuta!
@@ -26601,7 +26576,7 @@ Acquisti e decisioni
 Obiettivo del mister
 in campionato
 Pagamento a fine stagione
-Al traguardo
+Da fare
 Come sceglie l’obiettivo il mister?
 L’attaccante segna, l’ala mette insieme gol e assist, il centrocampista serve assist e il difensore tiene la porta inviolata. Conta solo il campionato. Dalla stagione successiva il mister guarda anche numeri e minuti in campionato dell’anno prima e l’OVR. Il premio vale 2,5 stipendi a partita, minimo 500 zł, arrotondato alle centinaia.
 fino al
@@ -26621,13 +26596,13 @@ Contratto e trasferimento
 contratto fino al
 Ruolo
 Il tuo ruolo nel club
-Formazione, fascia di capitano e calci piazzati
+Formazione, fascia da capitano e calci piazzati
 Il tuo ruolo in nazionale
 presenze
 Rapporti nel club
 Chi crede in te e come guadagnarti la fiducia
 Conquista fiducia
-Vita
+Privato
 Vita privata
 Serata libera: i tuoi cari, la squadra o lo studio
 Finanze
@@ -26642,9 +26617,9 @@ Premio fedeltà
 Presenze nel club
 eliminato
 a presenza
-Chance alta
-Chance media
-Chance bassa
+Buone chance
+Qualche chance
+Poche chance
 Fissa
 Risultati
 Stipendio più basso del 20%. In cambio premi per vittorie e assist.
@@ -26653,7 +26628,7 @@ La stessa cifra per ogni presenza.
 Pazienza del club
 Ti ascoltiamo. Di cosa vuoi parlare?
 È tutto definito. Puoi firmare il contratto.
-Tipo di paga
+Tipo di stipendio
 Ogni tema si affronta una volta sola. Tre rifiuti chiudono la trattativa, ma i punti concordati restano.
 Dopo 12 presenze
 Prestito fino all’estate
@@ -26702,7 +26677,6 @@ I nuovi tifosi partono da 35 pt. Perdi lo status attuale.
 Perché queste offerte?
 I club guardano gol, assist, voti, premi e livello del tuo campionato. Una grande stagione attira squadre più forti anche se l’OVR è ancora basso. Più è grande il divario tra la forza del club e il tuo OVR, più è modesto il ruolo di partenza. Ogni contratto si può trattare prima della firma.
 Competizioni
-scarpa d’oro
 Albo d’oro mondiale
 Storia del club
 Storia della nazionale
@@ -26934,11 +26908,11 @@ Medaglie vicine
 Altri eventi
 Un argomento in più nella trattativa
 Appeal per gli sponsor
-premio di stile
+bonus di stile
 Personalità
 ultime 10 presenze
-Gioca tre partite e arriva a 20 pt in un tratto. Lo stile dominante dà un premio dalla partita successiva.
-In partita vale solo lo stile che avevi al fischio d’inizio. Il premio si prende una volta a gara, fino al limite di 100 pt.
+Gioca tre partite e arriva a 20 pt in un tratto. Lo stile dominante dà un bonus dalla partita successiva.
+In partita vale solo lo stile che avevi al fischio d’inizio. Il bonus si prende una volta a gara, fino al limite di 100 pt.
 Il tratto dominante apre storie in più. Le sbloccano anche gli altri tratti da 40 pt, e il Ribelle da 10. Lo stile da solo non aumenta l’OVR.
 Intesa in nazionale
 Passaggi riusciti, assist e contrasti nelle ultime sei partite e la fiducia nel gruppo influiscono sui movimenti dei compagni e sulla precisione dei loro tiri.
@@ -27126,7 +27100,7 @@ Ricontrolla tutto
 Maturità superata
 puoi andare all’università
 Le prime chiavi
-Le chiavi dell’appartamento in affitto sono sul bancone. Dentro ci sono solo un materasso e l’eco.
+Le chiavi dell’appartamento in affitto sono sul piano della cucina. Dentro ci sono solo un materasso e l’eco.
 Trasferisciti oggi
 Resta un altro anno con i tuoi
 Dopo una settimana in frigo hai solo integratori. Alla porta c’è una borsa della mamma con sei pranzi pronti.
@@ -27200,7 +27174,7 @@ La rimpatriata di classe cade tre giorni prima della partita. Nel gruppo qualcun
 Passa per due ore
 Registra un saluto con tutto lo spogliatoio
 Il ventunesimo compleanno
-„Basta talento, ora serve il calciatore” – dice il titolo nel giorno dei tuoi 21 anni. Qualcuno te l’ha attaccato nell’armadietto.
+„Finito il tempo della promessa, ora serve il calciatore” – dice il titolo nel giorno dei tuoi 21 anni. Qualcuno te l’ha attaccato nell’armadietto.
 Fatelo firmare a tutti
 Prometti al mister di dimostrarlo
 Il primo fischio
@@ -27322,7 +27296,7 @@ Il cuoco del club prepara il pranzo di Natale. Il mister fa finta di non vedere 
 Aiutalo in cucina
 Porta un piatto ai custodi dello stadio
 Pausa estiva
-I primi giorni liberi da mesi. Igor ha una tenda e due biglietti del treno. Il club ha un ritiro individuale.
+I primi giorni liberi da mesi. Igor ha una tenda e due biglietti del treno. Il club ti offre un ritiro personalizzato.
 Vai in tenda
 Resta in ritiro
 La spiaggia con i tuoi cari o tre settimane col preparatore della velocità. La pausa è una sola.
@@ -27383,7 +27357,7 @@ Il prossimo progetto la prossima stagione
 Il club dell’infanzia
 la tua attività
 Campionato
-Posto
+Posizione
 Forza
 Giochi dove tutto è cominciato.
 Il club ha già tutto quello che i soldi possono dare. Il resto dipende dai giocatori.
@@ -27492,7 +27466,7 @@ Tempo solo per voi due
 Organizza qualcosa di speciale
 Primo incontro
 Anniversario di coppia
-organizza una serata nella scheda Club
+organizza una serata nella sezione Club
 Poco tempo per i tuoi cari
 REPLAY
 Tocca per saltare
@@ -27542,15 +27516,15 @@ supera la barriera
 calcia al volo
 batti il portiere
 solo passaggio
-sii rapido
+fai in fretta
 mira di testa
 crossa in area
-tira la freccia
+trascina la freccia
 Palla a mezz’aria
 calcia al volo
 Sotto porta
 tira o passa al compagno
-Tira la freccia verso la porta o un compagno
+Trascina la freccia verso la porta o un compagno
 Difesa
 ruba palla prima della linea
 Dribbling 1 contro
@@ -27613,7 +27587,7 @@ Mettici la faccia
 Utile più alto del 60%. Tifosi −5, servono 70 pt con i tifosi.
 Nuovi completi e palloni
 Campo in sintetico
-Accademia per bambini
+Vivaio per i più piccoli
 Nuova tribuna
 Staff e osservatori
 Centro sportivo
@@ -27696,7 +27670,7 @@ Il nostro campo
 I tuoi ragazzi vogliono vedere la tua partita. Prima del viaggio organizzano una raccolta per rifare lo spogliatoio.
 Sostieni il calcio locale
 Metti all’asta la maglia
-Investimenti nell’accademia o nella fondazione
+Investimenti nel settore giovanile o nella fondazione
 Dall’altra parte
 Dopo la sconfitta il rivale ti manda la foto del risultato. Nello spogliatoio cala il silenzio.
 Porta la squadra a due vittorie
@@ -28009,7 +27983,7 @@ la mette al centro: „Il secondo tempo è stato così. Hai giocato da solo”.
 Aggiungi le altre dieci
 Mostragli il risultato
 La talpa
-La vostra formazione è finita in rete due ore prima della riunione tecnica. Il mister posa sul tavolo un cestino e chiede i telefoni.
+La vostra formazione è finita online due ore prima della riunione tecnica. Il mister posa sul tavolo un cestino e chiede i telefoni.
 Consegna il tuo per primo
 Chiedi di parlarne senza il mister
 Nel corridoio
@@ -28039,7 +28013,7 @@ ti aspetta nel tunnel. Un tempo dividevate lo spogliatoio, oggi eravate avversar
 Scambiatevi le maglie
 Organizzate una cena
 Il volto dell’orologio
-Una casa di orologi cerca qualcuno che guardi l’obiettivo come si guarda un portiere negli occhi. Ha pensato a te.
+Una marca di orologi cerca qualcuno che guardi l’obiettivo come si guarda un portiere negli occhi. Ha pensato a te.
 Gira lo spot da solo
 Portaci tutto lo spogliatoio
 La sciarpa col tuo nome
@@ -28162,7 +28136,7 @@ Convitto del club
 Energia +6 dopo la partita
 Appartamento
 Energia +8 dopo la partita invece del bonus del convitto
-Galleria
+Quadri
 Sponsor +2 dopo la partita con un contratto attivo
 Personali
 Cuffie
@@ -28263,7 +28237,7 @@ Strutture
 Il tuo posto per lavorare. Lo compri una volta e vale fino a fine carriera.
 Eredità
 Fai crescere il calcio locale. Ogni livello è un nuovo progetto. Le spese non aumentano l’OVR.
-Accademia giovanile
+Settore giovanile
 Fondazione sportiva
 Livello
 morale +4, dopo un assist, squadra +1 per livello (fino a 3)
@@ -28437,7 +28411,7 @@ Proteggi i compagni dalle critiche
 I tifosi registrano un podcast sul dietro le quinte delle partite.
 Vai in studio
 Registrate un saluto insieme
-In rete gira una frase falsa attribuita a una tua intervista.
+Sui social gira una frase falsa attribuita a una tua intervista.
 Pubblica una smentita
 Chiedi aiuto all’ufficio stampa
 Una troupe di documentaristi arriva al club.
@@ -28534,7 +28508,6 @@ Tutti i rapporti al 100%
 Forma
 Lavoro col fisioterapista
 Fiducia ritrovata
-Parola d’onore
 Obiettivi del mister
 Rientro dall’infortunio
 Anniversari insieme
@@ -28561,7 +28534,7 @@ Partite con almeno 2 assist
 Intesa nel club
 Intesa in nazionale
 Storie di carattere
-Premi di stile
+Bonus di stile
 Distintivi
 Medaglia nascosta
 Medaglie vinte
@@ -28656,7 +28629,7 @@ Intervista dopo la partita della vita
 Segni e tutti guardano solo te. Chi è l’eroe di oggi?
 Mi sono arrivati i palloni giusti
 Abituatevi a questo spettacolo
-Tutti gli undici e la panchina
+Tutti e undici, più la panchina
 Chiedetelo al loro portiere
 Lo stadio ha scandito il tuo nome per dieci minuti. Cosa senti in quei momenti?
 Che sono a casa mia
@@ -28764,7 +28737,7 @@ Dormo come uno che vincerà
 In campo non ci faranno dormire
 Sul pullman scherzano tutti. È un buon segno
 Il loro capitano dice di aver sentito parlare poco di te. Gli rispondi?
-Ci presenteremo col risultato
+Ci faremo conoscere col risultato
 Non l’ho letto
 Ci sta. Devo dargli un motivo
 Chieda di noi dopo la partita
@@ -28886,7 +28859,7 @@ Giocatore dell’anno
 Serie cadette
 Terze serie
 Chi è il Giocatore dell’anno?
-Il migliore di tutti i campionati dello stesso livello nei sei paesi. L’MVP del campionato è il migliore del suo torneo, l’MVP del club della sua squadra.
+Il migliore di tutti i campionati dello stesso livello nei sei paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
 Un Pallone di Cristallo da noi non va in panchina.
 Con il Pallone di Cristallo in bacheca parti titolare. Il resto lo costruiamo intorno a te.
 Il miglior giocatore del mondo non deve dimostrarci niente. La maglia ti aspetta già.
@@ -28995,7 +28968,7 @@ Azione dal centro
 Costruzione dal basso
 Palla a rimorchio
 Contropiede 3 contro 2
-Lob
+Pallonetto
 Punizione laterale
 Partita casuale
 Torna in campo
@@ -29407,7 +29380,7 @@ I tifosi hanno imparato il tuo balletto
 Oggi nessuno aveva voglia di ridere
 Chiama il capitano e spiega
 Il cesto della biancheria
-In rete gira una sfida: palla dal tetto del pullman dritta nel cesto della biancheria.
+Sui social gira una sfida: palla dal tetto del pullman dritta nel cesto della biancheria.
 Filma il tuo tentativo
 Il cesto si ribalta, il web impazzisce
 La palla colpisce il team manager. Il meme dura una settimana
@@ -29783,9 +29756,9 @@ Chiedi un turno di riposo
 Stringi i denti
 Accorcia gli allenamenti
 La posizione del piccione
-Il club ha assunto un’istruttrice di yoga. Lo stopper è già rimasto incastrato nella posizione del piccione.
+Il club ha assunto un’istruttrice di yoga. Il centrale è già rimasto incastrato nella posizione del piccione.
 Iscriviti per un mese
-Libera lo stopper
+Libera il centrale
 Tre telefonate, nessuna a te
 Ti sei fatto male in nazionale. Il club chiama la federazione, la federazione chiama il club, e nessuno chiama te.
 Torna a curarti nel club
@@ -29813,13 +29786,13 @@ Chiedi aiuto al capitano
 ti consegna il secondo telefono. „Sono andati da mio fratello”, dice. „E adesso?”
 Andate insieme alla polizia
 Portalo dal presidente
-Basta buttarsi
-I difensori avversari tirano le maglie. Dalla panchina qualcuno sussurra che in area basta buttarsi.
+Basta un tuffo
+I difensori avversari tirano le maglie. Dalla panchina qualcuno sussurra che in area basta un tuffo.
 Gioca ogni azione fino in fondo
 Di’ in riunione che voi non giocate così
 Vai giù al primo contatto
 Stavolta nessuno ha detto niente
-Il replay gira in rete con la musica di un balletto
+Il replay fa il giro dei social con la musica di un balletto
 Quello che l’arbitro non ha visto
 Il replay mostra quello che l’arbitro non ha visto. Prima del tuo gol la palla ti ha sfiorato la mano.
 Confessa davanti alla telecamera
@@ -29877,7 +29850,7 @@ Ognuno di voi ha indicato una gomma diversa
 Convincilo a confessare
 D’ora in poi sveglialo ogni giorno
 Questo non si può difendere
-ha scritto in rete una cosa indifendibile. Lo spogliatoio ti chiede di appoggiarlo.
+ha scritto sui social una cosa indifendibile. Lo spogliatoio ti chiede di appoggiarlo.
 Prendi le distanze dal post
 Convincilo a cancellarlo
 Spegni il telefono fino a domattina
@@ -30129,7 +30102,7 @@ Principi
 Classifica
 Segna un gol
 Fai un assist
-Vincete
+Vittoria
 Prendi un voto di almeno
 Completa tre passaggi
 Vinci due duelli o contrasti
@@ -30197,7 +30170,6 @@ Assist da corner
 Assist da punizione
 Assist da cross
 Passaggi da 25 metri in su
-Passaggi che portano al tiro
 Cross riusciti
 Passaggi riusciti in una partita
 Dribbling riusciti
@@ -30207,7 +30179,6 @@ Punizioni nello specchio
 Rigori di fila senza errori
 Vittorie con cinque gol di scarto
 Finali vinte
-Barra
 Tutte le barre dello stile
 Stili di personalità usati in partita
 Migliore in campo in una stagione
@@ -30267,10 +30238,10 @@ Tre legni in una partita
 Palo e gol
 Cinquanta legni colpiti
 Due gol su punizione in una partita
-Gol sotto di tre reti e senza perdere
+Gol sotto di tre reti e rimonta riuscita
 Finale vinta ai rigori
 Finale vinta con gli scarpini base
-Migliore della finale con le gambe finite
+Migliore in finale con le gambe a pezzi
 Tre derby di fila con gol e vittoria
 La fascia prima dei diciannove anni
 Migliore in campo all’esordio
@@ -30665,7 +30636,7 @@ Ci mette tanto a calciare
 Azioni difensive
 Almeno 2 azioni difensive riuscite
 Tiro!
-Comincerai la partita al pieno delle forze. La stanchezza si sente sotto il 60%
+Comincerai la partita nel pieno delle forze. La stanchezza si sente sotto il 60%
 pt, tecnica e passaggi
 Contano gli ultimi cinque voti
 su 10 pt. Nei momenti che contano la freccia trema meno
@@ -30701,7 +30672,7 @@ Serie negativa
 „Bei numeri, ma del mese scorso. Le ultime partite le abbiamo viste tutti.”
 „Sei appena rientrato da un infortunio. Il dottore ci chiede di non avere fretta.”
 Budget
-„Il tuo agente conosce il mercato, io conosco la nostra cassa. Di cifre, lei ne conosce ancora meno.”
+„Il tuo agente conosce il mercato, io conosco la nostra cassa. E lì dentro di zeri ce ne sono pochi.”
 Contratto lungo
 „Il contratto è ancora lungo. Noi non abbiamo fretta.”
 Rosa forte
@@ -31054,7 +31025,7 @@ Conta ogni tua partita di oggi.
 Completa 3 passaggi
 Segna o fai un assist
 Organizza la serata libera
-Nella sezione Vita, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
+Nella sezione Privato, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
 Fai 2 tiri in porta
 Allenamento da 3 stelle
 Fallo nella sezione Training: tre prove riuscite su tre.
@@ -31532,8 +31503,8 @@ more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejscu|{1o} posto
 cel {#}.|obiettivo: {1o}
 {#}. siła ligi|{1a} forza del campionato
-{#}. poziom|{1a} divisione
-{#}. poziom rozgrywkowy|{1a} divisione
+{#}. poziom|{1a} serie
+{#}. poziom rozgrywkowy|{1a} serie
 {#} sez.|{1} {1?stagione:stagioni}
 Umowa na {#} sez.|Contratto: {1} {1?stagione:stagioni}
 do końca {#}|fino al termine del {1}
@@ -31558,8 +31529,8 @@ Do zdobycia {#} do {#}|In palio: da {1} a {2}
 Do odznaki „{}” brakuje {#} medalu.|Manca {2} medaglia per il distintivo „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Mancano {2} medaglie per il distintivo „{1}”.
 Do kolejnej gwiazdki brakuje: {}|Cosa manca per la prossima stella: {1}
-1. lub 2. liga|1ª o 2ª divisione
-1. liga|1ª divisione
+1. lub 2. liga|1ª o 2ª serie
+1. liga|1ª serie
 Po zeszłym sezonie chce forów: {#} na start.|Dopo la scorsa stagione vuole un vantaggio: {1} in partenza.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Media dei rapporti nel club e a casa. Il più debole: {1} {2}
 {#} z {#}|{1} su {2}
@@ -31575,8 +31546,8 @@ od {#} meczów bez spotkania, więź słabnie|{1} partite senza vedervi, il lega
 {#} dni temu|{1} giorni fa
 do końca {#}/{#}|fino al termine del {1}/{2}
 umowa do końca {#}/{#}|contratto fino al termine del {1}/{2}
-Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Sulla carta siete {1o} su {2}. Mister {3} alla carta non crede.
-Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Sulla carta siete {1o} su {2}. Mister {3} vuole che la carta dica il vero.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Sulla carta siete al {1o} posto su {2}. Mister {3} alla carta non crede.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Sulla carta siete al {1o} posto su {2}. Mister {3} vuole che la carta dica la verità.
 Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duży tort.|La prossima sarà la tua partita numero {1}. Il club prepara una fascia e una torta enorme.
 {#} goli w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol in {2} partite. Numeri così non passano inosservati.
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol in {2} partite. Numeri così non passano inosservati.
