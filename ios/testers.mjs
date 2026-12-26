@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Ostatnia wersja przed premierą. Nowe: przyciski wypłaty po meczu nie nachodzą na dolny pasek na iPadzie, w Ustawieniach jest „Oceń grę” i adres contact@one-touch-game.pl, a bardzo małe ekrany mają dopasowaną szatnię. Sprawdź przede wszystkim: próbny zakup w sklepie (w TestFlight nic nie kosztuje), reklamę za podwójną wypłatę, dźwięk przy golu i to, czy kariera jest na miejscu po zamknięciu gry.'],
- ['en-GB','The last version before the release. New: the pay buttons after a match no longer touch the bottom bar on an iPad, the settings have “Rate the game” and the address contact@one-touch-game.pl, and very small screens have a fitted dressing room. Above all, please try a purchase in the shop (free in TestFlight), the advert that doubles your pay, the sound of a goal, and check that your career is still there after closing the game.']]
+ ['pl','To jest wersja do App Store. Uwaga: reklamy są już prawdziwe, więc nie dotykaj ich i nie oglądaj bez potrzeby, bo Google może uznać to za nadużycie. Nowe: w Ustawieniach są nasze profile na Instagramie, TikToku i X. Sprawdź, czy przyciski otwierają właściwe profile i czy kariera jest na miejscu.'],
+ ['en-GB','This is the version for the App Store. Please note: the adverts are real now, so do not tap them and do not watch them without need, because Google may treat that as abuse. New: our profiles on Instagram, TikTok and X are in the settings. Please check that the buttons open the right profiles and that your career is still there.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

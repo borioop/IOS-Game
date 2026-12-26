@@ -28,3 +28,8 @@ Karta „Bądź z nami” ma też Facebooka. Nazwy profili wpisuje się w `names
 
 ## Google Play
 Opis, grafiki i narzędzia czekają w `android/` i `appstore/play`. Krok po kroku: `android/GOOGLE_PLAY.md`.
+
+## Wersja 1.0 do App Store (72)
+
+- Profile w grze i na stronie: Instagram `playonetouchgame`, TikTok `playonetouch`, X `playonetouch`. Facebook na razie bez profilu, więc jego zadanie się nie pokazuje.
+- Numer wersji `1.0`, taki sam jak w App Store Connect. Reklamy prawdziwe.
