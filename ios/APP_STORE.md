@@ -86,7 +86,7 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 
 ## 2. Prywatność
 
-- Polityka jest w grze (**Ustawienia → Prywatność i licencje**) i na stronie https://one-touch-game.pl/prywatnosc/ (po angielsku https://one-touch-game.pl/en/privacy/). Kontakt: `contact51` w `legal51.mjs`.
+- Polityka jest w grze (**Ustawienia → Prywatność i licencje**) i na stronie https://one-touch-game.pl/prywatnosc/ (po angielsku https://one-touch-game.pl/en/privacy/). Wydawca i kontakt: `publisher51` i `contact51` w `legal51.mjs`.
 - Sama gra niczego nie zbiera. Dane zbiera zestaw reklamowy Google. Lista niżej pochodzi z deklaracji, którą Google wkłada do naszej paczki (`GoogleMobileAds` 13.13.0 i `UserMessagingPlatform` 3.1.0, pliki `PrivacyInfo.xcprivacy`, paczka 69).
 
 | Dane w App Store Connect | Cele | Powiązane z osobą | Śledzenie |
@@ -160,5 +160,5 @@ Zostało:
 
 - Krój Barlow Condensed: SIL OFL 1.1, treść licencji jest w `assets/OFL.txt` i w aplikacji.
 - Dźwięki i zdjęcia: ElevenLabs, konto właściciela. Zachowaj potwierdzenie płatnego planu z czasu ich tworzenia, bo od planu zależy prawo do użycia komercyjnego. **[sprawdź warunki planu]**
-- Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Prawnik powinien ocenić podobieństwo barw i miast oraz nazwy „Mistrzostwa świata” i „Mistrzostwa Europy”.
-- Nazwa ONE TOUCH: krótkie wyszukanie nie pokazało gry piłkarskiej o tej nazwie w App Store. To nie jest badanie znaków towarowych. **[EUIPO i UPRP]**
+- Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Barwy, miasta i nazwy „Mistrzostwa świata” i „Mistrzostwa Europy” zostają: herb to zawsze ta sama tarcza z inicjałami, a nazwy mistrzostw opisują rozgrywki. Po angielsku gra pisze „World Championship”, bo „World Cup” zastrzega FIFA. W reklamach i słowach kluczowych nie używać nazw prawdziwych klubów.
+- Nazwa One-Touch: Football Career zostaje decyzją właściciela.

@@ -4,7 +4,7 @@
 // `live` turns the "coming soon" buttons into links to the App Store.
 import {writeFileSync,mkdirSync,readFileSync,copyFileSync,statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {policy51,contact51} from '../../legal51.mjs'
+import {policy51,contact51,publisher51} from '../../legal51.mjs'
 import {set44,say44} from '../../lang44.mjs'
 export const live=false,site='https://one-touch-game.pl',store='https://apps.apple.com/app/id6852058819'
 const here=new URL('.',import.meta.url),out=new URL('../../docs/',import.meta.url)
@@ -176,7 +176,7 @@ ${live?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<link r
 `+foot)
  const web=[t('Ta strona','This page'),t('Strona one-touch-game.pl nie używa plików cookie, statystyk ani reklam. Działa na serwerach GitHub, które ze względów bezpieczeństwa mogą zapisać adres IP odwiedzającego.','The page one-touch-game.pl uses no cookies, statistics or adverts. It runs on GitHub’s servers, which may log a visitor’s IP address for security.')]
  const paper=(title,about,page,body)=>put(pages[page][lang].slice(1)+'index.html',head(title+' · ONE TOUCH',about,page)+`<main id="main" class="paper"><h1>${title}</h1>${body}</main>\n`+foot)
- paper(t('Prywatność','Privacy'),t('Jak gra ONE TOUCH obchodzi się z danymi.','How the game ONE TOUCH handles data.'),'privacy',[...policy51.map(([a,b])=>[S(a),S(b)]),web,...(mail?[[S('Kontakt'),mail]]:[])].map(([a,b])=>`<h2>${a}</h2><p>${b}</p>`).join('\n'))
+ paper(t('Prywatność','Privacy'),t('Jak gra ONE TOUCH obchodzi się z danymi.','How the game ONE TOUCH handles data.'),'privacy',[...policy51.map(([a,b])=>[S(a),S(b)]),web,...(mail?[[S('Kontakt'),`${S('Wydawca gry i administrator danych')}<br><b>${publisher51}</b></p><p>${mail}`]]:[])].map(([a,b])=>`<h2>${a}</h2><p>${b}</p>`).join('\n'))
  const faq=[
   [t('Mam nowy telefon. Gdzie jest moja kariera?','I have a new phone. Where is my career?'),t('Zaloguj się na nim do tego samego konta iCloud, zainstaluj grę i ją otwórz. Kopia w iCloud musi być włączona w Ustawieniach gry na obu urządzeniach.','Sign in to the same iCloud account, install the game and open it. The iCloud copy must be switched on in the Settings of the game on both devices.')],
   [t('Zakup nie pojawił się w grze.','My purchase is missing.'),t('Otwórz w grze Styl życia → Sklep i wybierz przywracanie zakupów. One Touch Pro wraca na każdym urządzeniu z tym samym kontem Apple.','Open Lifestyle → Shop in the game and choose to restore purchases. One Touch Pro comes back on every device with the same Apple account.')],

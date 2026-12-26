@@ -10,12 +10,13 @@ import {teams,countries} from './season26.mjs'
 import {rookie} from './career.mjs'
 import {badges} from './stories.mjs'
 import {info} from './world.mjs'
+import {publisher51} from './legal51.mjs'
 const entries=words44.trim().split('\n').map(l=>l.split('|'))
 const files=[...new Set([...matchFiles44,...careerFiles44])]
 const lists=[...read44('./world.mjs').matchAll(/\['(\p{L}+(?: \p{L}+){7,})','(\p{L}+(?: \p{L}+){7,})'\]/gu)].map(m=>[m[1].split(' '),m[2].split(' ')])
 const people=lists.flat(2)
 // Polish and English share these: brands, names, abbreviations and class names.
-const same=new Set([...people,...teams.flatMap(t=>t[0].split(/\s+/)),
+const same=new Set([...people,...publisher51.split(' '),...teams.flatMap(t=>t[0].split(/\s+/)),
  ...'ONE TOUCH One Touch Infinity Showman Sprinter Orbit Aero U mln zł Zreal Drink Stock Pack Boot Fix Deal Hire Shoot Arrears Life Maintain Pads Bands'.split(' '),
  ...'Tier Base Legacy Marek Eryk Damian Nowak Kania Kuba Iga Witek Adrian Lena Artur Anita Nadia Bruno Maks Julia Klara Olga Nina Hania Sara Weronika Igor Kapsel Zosia Staś Zuza Maja BÓR ŚWI Polski English'.split(' '),
  ...'Carter Port Sokół Brzeg Hel Iskra Piła Bór Puck Świt Toruń Leon Leo Noa Luis Alex Sam Omar Tiago Max Adam Eric Emil Ian Noah Rui'.split(' ')])

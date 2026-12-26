@@ -5194,6 +5194,7 @@ Reklamy nie są dopasowywane do ciebie, a gra nie śledzi cię w innych aplikacj
 Tam, gdzie wymaga tego prawo, przed pierwszą reklamą zobaczysz pytanie o zgodę.|Where the law requires it, you will be asked for consent before the first advert.
 Decyzję zmienisz w Ustawieniach.|You can change your decision in Settings.
 Twoje prawa|Your rights
+Wydawca gry i administrator danych|Publisher of the game and data controller
 Dane z telefonu usuniesz razem z grą.|You remove the data on the phone together with the game.
 O dane przekazane przy reklamie możesz zapytać wydawcę gry albo Google.|About the data passed on with an advert you can ask the publisher of the game or Google.
 Licencje|Licences
