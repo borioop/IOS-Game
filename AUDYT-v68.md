@@ -23,4 +23,8 @@
 ## Sprawdzenie
 `release68.test.mjs`, `release68-smoke.cjs`, `widget68.test.mjs` i `ios/send.test.mjs`. Widżet rysuje symulator iPhone'a na kartach z prawdziwych karier (`ios/cards.mjs`).
 
+Przeszło 565 z 565 testów automatycznych i 70 z 70 prób w przeglądarce, dwie dopiero po powtórzeniu. Symulator iPhone'a i iPada przeszedł na Macu z procesorem Apple. Na starszym Macu z procesorem Intel oba próbne mecze się udały, a krok skończył się błędem po zamknięciu gry.
+
+W TestFlight jest wersja 0.68.0 (68.24.1).
+
 Zacięcia konfetti nie udało się odtworzyć na komputerze, więc płynność trzeba potwierdzić na iPhonie.
