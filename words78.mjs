@@ -3583,7 +3583,16 @@ Goles
 Mejor jugador joven del año
 Mejor del club
 Mejor de la liga
-Mejor de su categoría
+Jugador del año
+Ligas de segunda
+Ligas de tercera
+¿Quién es el Jugador del año?
+El mejor de todas las ligas del mismo nivel en los seis países. El Mejor de la liga lo es en la suya y el Mejor del club, en su equipo.
+Un Balón de Cristal no se sienta en nuestro banquillo.
+Con el Balón de Cristal en la vitrina eres titular. El resto lo armamos a tu alrededor.
+El mejor del mundo no tiene que demostrarnos nada. La camiseta ya te espera.
+Campeones del mundo. Una generación para los libros de historia
+Campeones de Europa. Una generación para los libros de historia
 Once de la temporada
 Mejor jugador del torneo
 Líder de G+A
@@ -9894,7 +9903,16 @@ Gols
 Revelação do ano
 Craque do clube
 Craque da liga
-Craque da divisão
+Jogador do ano
+Segundas divisões
+Terceiras divisões
+Quem é o Jogador do ano?
+O melhor de todas as ligas do mesmo nível nos seis países. O Craque da liga é o melhor da liga dele, o Craque do clube, do próprio time.
+Dono da Bola de Cristal não esquenta banco aqui.
+Com a Bola de Cristal na estante, você é titular. O resto a gente monta em volta de você.
+O melhor do mundo não precisa provar nada para nós. A camisa já está esperando.
+Campeões do mundo. Uma geração para os livros de história
+Campeões da Europa. Uma geração para os livros de história
 Seleção da temporada
 Craque do torneio
 Líder em G+A
@@ -16200,7 +16218,16 @@ Tore
 Talent des Jahres
 Bester im Verein
 Bester der Liga
-Bester der Klasse
+Spieler des Jahres
+Zweite Ligen
+Dritte Ligen
+Wer wird Spieler des Jahres?
+Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Der Beste der Liga ragt in seiner Liga heraus, der Beste im Verein in seiner Mannschaft.
+Wer den Kristallball gewonnen hat, sitzt bei uns nicht auf der Bank.
+Mit dem Kristallball in der Vitrine stehst du in der Startelf. Den Rest bauen wir um dich herum.
+Der beste Spieler der Welt muss uns nichts beweisen. Das Trikot liegt schon bereit.
+Weltmeister. Ein Jahrgang für die Geschichtsbücher
+Europameister. Ein Jahrgang für die Geschichtsbücher
 Elf der Saison
 Spieler des Turniers
 Topscorer
@@ -22519,7 +22546,16 @@ Buts
 Meilleur jeune de l’année
 Joueur du club
 Joueur du championnat
-Joueur de la division
+Joueur de l’année
+Deuxièmes divisions
+Troisièmes divisions
+Qui est le Joueur de l’année ?
+Le meilleur de tous les championnats du même niveau dans les six pays. Le Joueur du championnat est le meilleur du sien, le Joueur du club, celui de son équipe.
+Un Ballon de cristal, chez nous, ça ne cire pas le banc.
+Avec le Ballon de cristal dans la vitrine, tu es titulaire. Le reste, on le construit autour de toi.
+Le meilleur joueur du monde n’a rien à nous prouver. Le maillot t’attend déjà.
+Champions du monde. Une génération pour les livres d’histoire
+Champions d’Europe. Une génération pour les livres d’histoire
 Équipe type de la saison
 Joueur du tournoi
 Leader B+P
@@ -28846,7 +28882,16 @@ Gol
 Giovane dell’anno
 MVP del club
 MVP del campionato
-MVP di categoria
+Giocatore dell’anno
+Serie cadette
+Terze serie
+Chi è il Giocatore dell’anno?
+Il migliore di tutti i campionati dello stesso livello nei sei paesi. L’MVP del campionato è il migliore del suo torneo, l’MVP del club della sua squadra.
+Un Pallone di Cristallo da noi non va in panchina.
+Con il Pallone di Cristallo in bacheca parti titolare. Il resto lo costruiamo intorno a te.
+Il miglior giocatore del mondo non deve dimostrarci niente. La maglia ti aspetta già.
+Campioni del mondo. Una generazione da libri di storia
+Campioni d’Europa. Una generazione da libri di storia
 Undici della stagione
 MVP del torneo
 Leader G+A

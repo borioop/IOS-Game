@@ -3581,7 +3581,16 @@ Gole|Buts
 Młody zawodnik roku|Meilleur jeune de l’année
 Gracz klubu|Joueur du club
 Gracz ligi|Joueur du championnat
-Gracz klasy|Joueur de la division
+Piłkarz roku|Joueur de l’année
+Drugie ligi|Deuxièmes divisions
+Trzecie ligi|Troisièmes divisions
+Kto zostaje Piłkarzem roku?|Qui est le Joueur de l’année ?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Le meilleur de tous les championnats du même niveau dans les six pays. Le Joueur du championnat est le meilleur du sien, le Joueur du club, celui de son équipe.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Un Ballon de cristal, chez nous, ça ne cire pas le banc.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Avec le Ballon de cristal dans la vitrine, tu es titulaire. Le reste, on le construit autour de toi.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Le meilleur joueur du monde n’a rien à nous prouver. Le maillot t’attend déjà.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Champions du monde. Une génération pour les livres d’histoire
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Champions d’Europe. Une génération pour les livres d’histoire
 Jedenastka sezonu|Équipe type de la saison
 Zawodnik turnieju|Joueur du tournoi
 Lider G+A|Leader B+P

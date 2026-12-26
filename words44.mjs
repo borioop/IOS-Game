@@ -3584,7 +3584,16 @@ Gole|Goals
 Młody zawodnik roku|Young player of the year
 Gracz klubu|Club player
 Gracz ligi|League player
-Gracz klasy|Class player
+Piłkarz roku|Player of the Year
+Drugie ligi|Second-tier leagues
+Trzecie ligi|Third-tier leagues
+Kto zostaje Piłkarzem roku?|Who is the Player of the Year?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|The best player across every league of the same level in all six countries. The League Player of the Season is the best in his own league, the Club Player of the Season in his own team.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Nobody who has won the Crystal Football sits on our bench.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|With the Crystal Football in your cabinet, you start every game. We’ll build the rest around you.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|The best player in the world has nothing to prove to us. The shirt is waiting.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|World champions. A generation for the history books
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|European champions. A generation for the history books
 Jedenastka sezonu|Team of the season
 Zawodnik turnieju|Player of the tournament
 Lider G+A|Goals + assists leader

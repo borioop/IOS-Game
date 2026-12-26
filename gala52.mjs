@@ -4,7 +4,7 @@ const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
 const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa Europy/,'gwiazda'],[/^Dywizja Narodów/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
- [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Gracz klasy/,'obelisk'],
+ [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
  [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda społeczna/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 export const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'

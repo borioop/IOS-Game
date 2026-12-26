@@ -3581,7 +3581,16 @@ Gole|Goles
 Młody zawodnik roku|Mejor jugador joven del año
 Gracz klubu|Mejor del club
 Gracz ligi|Mejor de la liga
-Gracz klasy|Mejor de su categoría
+Piłkarz roku|Jugador del año
+Drugie ligi|Ligas de segunda
+Trzecie ligi|Ligas de tercera
+Kto zostaje Piłkarzem roku?|¿Quién es el Jugador del año?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|El mejor de todas las ligas del mismo nivel en los seis países. El Mejor de la liga lo es en la suya y el Mejor del club, en su equipo.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Un Balón de Cristal no se sienta en nuestro banquillo.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Con el Balón de Cristal en la vitrina eres titular. El resto lo armamos a tu alrededor.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|El mejor del mundo no tiene que demostrarnos nada. La camiseta ya te espera.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Campeones del mundo. Una generación para los libros de historia
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Campeones de Europa. Una generación para los libros de historia
 Jedenastka sezonu|Once de la temporada
 Zawodnik turnieju|Mejor jugador del torneo
 Lider G+A|Líder de G+A

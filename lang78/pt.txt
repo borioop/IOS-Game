@@ -3581,7 +3581,16 @@ Gole|Gols
 Młody zawodnik roku|Revelação do ano
 Gracz klubu|Craque do clube
 Gracz ligi|Craque da liga
-Gracz klasy|Craque da divisão
+Piłkarz roku|Jogador do ano
+Drugie ligi|Segundas divisões
+Trzecie ligi|Terceiras divisões
+Kto zostaje Piłkarzem roku?|Quem é o Jogador do ano?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|O melhor de todas as ligas do mesmo nível nos seis países. O Craque da liga é o melhor da liga dele, o Craque do clube, do próprio time.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Dono da Bola de Cristal não esquenta banco aqui.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Com a Bola de Cristal na estante, você é titular. O resto a gente monta em volta de você.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|O melhor do mundo não precisa provar nada para nós. A camisa já está esperando.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Campeões do mundo. Uma geração para os livros de história
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Campeões da Europa. Uma geração para os livros de história
 Jedenastka sezonu|Seleção da temporada
 Zawodnik turnieju|Craque do torneio
 Lider G+A|Líder em G+A

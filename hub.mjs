@@ -58,7 +58,7 @@ import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
 import {names42} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
+import {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -148,9 +148,13 @@ function read(key){
           a.honors=a.honors.filter(h=>h!=='Kryształowa Piłka')
           if(a.winners?.['Kryształowa Piłka']===p.name)delete a.winners['Kryształowa Piłka']
         }
+        // v80: „Gracz klasy” told nobody what it was for.
+        const old80='Gracz klasy',new80=prime80(a.tier)
+        a.honors=a.honors.map(h=>h===old80?new80:h)
+        if(a.winners?.[old80])a.winners=Object.fromEntries(Object.entries(a.winners).map(([k,v])=>[k===old80?new80:k,v]))
       }
     }
-    if(p?.world){strength31(p);home63(p)}
+    if(p?.world){strength31(p);home63(p);promise80(p)}
     if(key.startsWith('ot.szatnia.'))closeSavings65(p)
     if(p?.world&&!p.world.starVersion){
       const w=p.world
@@ -1370,7 +1374,8 @@ function armband28(){
  <defs><linearGradient id="weave"><stop stop-color="#795511"/><stop offset=".14" stop-color="#e2aa17"/><stop offset=".43" stop-color="#fff68a"/><stop offset=".76" stop-color="#ffd32f"/><stop offset="1" stop-color="#946109"/></linearGradient><pattern id="rib" width="1.1" height="2" patternUnits="userSpaceOnUse"><path stroke="#503404" opacity=".22" stroke-width=".34" d="M0 0v2"/></pattern><path id="band" d="M0 4Q20 11 45 4L44 34Q22 42 1 34Z"/></defs>
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
-const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')
+const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''

@@ -3581,7 +3581,16 @@ Gole|Gol
 Młody zawodnik roku|Giovane dell’anno
 Gracz klubu|MVP del club
 Gracz ligi|MVP del campionato
-Gracz klasy|MVP di categoria
+Piłkarz roku|Giocatore dell’anno
+Drugie ligi|Serie cadette
+Trzecie ligi|Terze serie
+Kto zostaje Piłkarzem roku?|Chi è il Giocatore dell’anno?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Il migliore di tutti i campionati dello stesso livello nei sei paesi. L’MVP del campionato è il migliore del suo torneo, l’MVP del club della sua squadra.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Un Pallone di Cristallo da noi non va in panchina.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Con il Pallone di Cristallo in bacheca parti titolare. Il resto lo costruiamo intorno a te.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Il miglior giocatore del mondo non deve dimostrarci niente. La maglia ti aspetta già.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Campioni del mondo. Una generazione da libri di storia
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Campioni d’Europa. Una generazione da libri di storia
 Jedenastka sezonu|Undici della stagione
 Zawodnik turnieju|MVP del torneo
 Lider G+A|Leader G+A

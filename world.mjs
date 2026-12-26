@@ -8,7 +8,7 @@ import {review35} from './growth35.mjs'
 import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
 import {push52,gala52,votes52,awards52,minor52} from './gala52.mjs'
-import {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} from './transfers31.mjs'
+import {hash31,output31,reach31,roles31,shortlist31,role31,fame31,famed31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
 export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
 const nationalIds=nations.map(name=>teams.findIndex((a,i)=>i>=nationalStart&&a[0]===name))
@@ -641,7 +641,7 @@ export function scouting31(c){
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
   const honors=((closed?last:before)?.honors||[]).filter(h=>!minor52.includes(h))
-  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
+  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Piłkarz roku|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
   const previous=earlier.length?output31({role:c.role,goals:total('goals'),assists:total('assists'),
@@ -657,13 +657,13 @@ export function scouting31(c){
   const league=weight?weights.reduce((n,x)=>n+x[0]*x[1],0)/weight:level(division(w))
   const ability=overall(c)
   const reach=reach31({league,output,previous,honors:points,age:c.age,ability,caps:w.caps})
-  return {...now,output,previous,honors,age:c.age,ability,league,reach}
+  return {...now,output,previous,honors,age:c.age,ability,league,reach,fame:fame31(honors,(closed?last:before)?.tier)}
 }
 function bidders31(c,scout){
   const w=c.world,clubs=[]
   ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me)clubs.push({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]})})
   // v49: talks behind the scenes make bigger clubs look, never more than five points up.
-  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me]})
+  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me],fame:scout.fame})
 }
 // Clubs following the player right now. The next window starts from this list.
 export function watchers31(c){
@@ -753,8 +753,9 @@ function market(c,summer,only){
   const offers=picks.map(({id},i)=>{
     const power=w.power[id],loan=wantsLoan&&i===0
     const interest=reputation(c)
-    const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output)-Number(called))
-    const deal={interest,power,star:starRating(c),age:c.age}
+    const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output,scout.fame)-Number(called))
+    // The best player in the world is not paid like a junior any more.
+    const deal={interest,power,star:starRating(c),age:scout.fame===3?Math.max(23,c.age):c.age}
     const rate=wage35(deal)*roles31[role].pay
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
     const tip=loan?undefined:tipped.get(id),more={derby:1.35,far:3,sell:1.1}[tip]||1
@@ -770,6 +771,19 @@ function market(c,summer,only){
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
   w.market={summer,listed:listed&&!only,forced,...(over?{over54:true}:{}),...(quiet?{quiet54:true}:{}),...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
+// A window that was open when v80 came: the same prize, the same promise.
+export function promise80(c){
+  const last=c.archive?.at(-1),fame=fame31(last?.honors,last?.tier)
+  if(fame<2||last.season<c.season-1)return
+  for(const o of c.world?.market?.offers||[]){
+    const role=famed31(o.role,fame)
+    if(o.loan||!(o.role>role))continue
+    o.salary=Math.max(o.salary,Math.round(o.salary*roles31[role].pay/roles31[o.role].pay))
+    o.role=role;o.bench=role>1
+  }
+}
+// The best player of all leagues of one level in the six countries.
+export const prime80=tier=>'Piłkarz roku · '+(['Najwyższe ligi','Drugie ligi','Trzecie ligi'][tier-1]||'Liga')
 export function requestMove(c){
   const w=c.world
   if(!w||w.request||w.loan||c.stage!=='hub'||c.seed!=null)return
@@ -959,7 +973,7 @@ function finish(c){
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
   const winners={},crystal=ballon33(c),young=all.filter(p=>p.age<=21)
   for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
+    'Gracz ligi':local,[prime80(leagues[d][2])]:all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
     const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }

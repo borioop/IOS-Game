@@ -3581,7 +3581,16 @@ Gole|Tore
 Młody zawodnik roku|Talent des Jahres
 Gracz klubu|Bester im Verein
 Gracz ligi|Bester der Liga
-Gracz klasy|Bester der Klasse
+Piłkarz roku|Spieler des Jahres
+Drugie ligi|Zweite Ligen
+Trzecie ligi|Dritte Ligen
+Kto zostaje Piłkarzem roku?|Wer wird Spieler des Jahres?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Der Beste der Liga ragt in seiner Liga heraus, der Beste im Verein in seiner Mannschaft.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Wer den Kristallball gewonnen hat, sitzt bei uns nicht auf der Bank.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|Mit dem Kristallball in der Vitrine stehst du in der Startelf. Den Rest bauen wir um dich herum.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|Der beste Spieler der Welt muss uns nichts beweisen. Das Trikot liegt schon bereit.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|Weltmeister. Ein Jahrgang für die Geschichtsbücher
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|Europameister. Ein Jahrgang für die Geschichtsbücher
 Jedenastka sezonu|Elf der Saison
 Zawodnik turnieju|Spieler des Turniers
 Lider G+A|Topscorer

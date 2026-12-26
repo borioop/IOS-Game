@@ -31,14 +31,22 @@ export const roles31=[
   {name:'Zmiennik',short:'Start z ławki',trust:36,need:54,pay:.86,entry:[46,63]},
   {name:'Głęboka rezerwa',short:'Końcówki meczów',trust:30,need:62,pay:.72,entry:[58,74]}
 ]
-export function role31(power,ability,output){
+// v80: a prize speaks before the numbers. Nobody signs the winner of the Crystal
+// Football for his bench, whatever his level, and the best man of the top leagues or
+// of a great tournament at least fights for a place in the first eleven.
+export function fame31(honors=[],tier){
+  const has=test=>honors.some(h=>test.test(h))
+  return has(/^Kryształowa Piłka/)?3:has(/^(Kryształowy But|Zawodnik turnieju · (Liga Elity|Mistrzostwa ))/)||tier===1&&has(/^Piłkarz roku/)?2:tier===1&&has(/^(Gracz ligi|Król strzelców)/)?1:0
+}
+export const famed31=(role,fame=0)=>fame===3?0:fame===2?Math.min(role,1):Math.max(0,role-fame)
+export function role31(power,ability,output,fame=0){
   const gap=power-ability-output*.1
-  return gap<=10?0:gap<=18?1:gap<=31?2:3
+  return famed31(gap<=10?0:gap<=18?1:gap<=31?2:3,fame)
 }
 // Clubs in range, best match first: one from abroad, one from the same
 // country, one that offers regular football, then the rest.
-export function shortlist31(clubs,{reach,country,salt,ability,output,own=0}){
-  const rated=clubs.filter(c=>c.power<=reach).map(c=>({...c,role:role31(c.power,ability,output)}))
+export function shortlist31(clubs,{reach,country,salt,ability,output,own=0,fame=0}){
+  const rated=clubs.filter(c=>c.power<=reach).map(c=>({...c,role:role31(c.power,ability,output,fame)}))
   const list=rated.filter(c=>c.power>=reach-15)
     .map(c=>({...c,score:hash31(c.id,salt)*8-(reach-c.power)*.42}))
     .sort((a,b)=>b.score-a.score||a.id-b.id)
@@ -60,7 +68,9 @@ export function count31(n,one,few,many){
   const d=n%10,h=n%100
   return n+' '+(n===1?one:d>1&&d<5&&(h<12||h>14)?few:many)
 }
+const crystal31=['Zdobywca Kryształowej Piłki nie siada u nas na ławce.','Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.','Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.']
 export function reason31({role,goals,assists,games,rating,honors=[],age,output},club,roleIndex){
+  if(fame31(honors)===3)return crystal31[club.id%crystal31.length]
   const lines=[]
   if(role!=='Obrońca'&&goals>=12)lines.push(count31(goals,'gol','gole','goli')+' w '+count31(games,'meczu','meczach','meczach')+'. Takich liczb nie da się przeoczyć.')
   if(honors.some(h=>h.startsWith('Król strzelców')))lines.push('Król strzelców pasuje do naszego pomysłu na atak.')

@@ -72,7 +72,12 @@ export function sagas40(c,h){
  begin(c,s,'pokolenie',claim(.06)?me:pick(clubs40.filter(id=>free(id)&&id!==me)))
  if(c.season%2===0){
   const nations=h.nations.filter(id=>!s.clubs[id]&&w.power[id]>=70)
-  begin(c,s,'kadra',rnd()<.12&&!s.clubs[w.nation]?w.nation:pick(nations))
+  // v80: after a title of the player's own country the golden generation is his.
+  const crown=w.events.find(e=>/^Mistrzostwa (świata|Europy)/.test(e.name||'')&&e.winner===w.nation)
+  if(crown){
+   s.clubs[w.nation]={kind:'kadra',since:c.season+1,until:c.season+1+kinds40.kadra.years}
+   tell(c,s,'kadra',w.nation,crown.name.startsWith('Mistrzostwa świata')?'Mistrzowie świata. O tym roczniku będą uczyć w szkołach':'Mistrzowie Europy. O tym roczniku będą uczyć w szkołach')
+  }else begin(c,s,'kadra',rnd()<.12&&!s.clubs[w.nation]?w.nation:pick(nations))
  }
  // Bankruptcy happens below the top level. The club swaps places with the
  // strongest side of the level below, unless there is no level below.
@@ -255,7 +260,7 @@ export function text40(c,text){
 export function summerPage40(c,h){
  const w=c.world,s=w.saga40,esc=h.esc,champions=(w.history.at(-1)?.history||[]).slice(0,leagues.length)
  const order=['upadlosc','trener','wlasciciel','kadra','pokolenie','kryzys','legenda']
- const mine=x=>x.id===w.me||x.from===w.me
+ const mine=x=>x.id===w.me||x.from===w.me||x.kind==='kadra'&&x.id===w.nation
  const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
  const pics={trener:'nowy-trener',legenda:'koniec-kariery'},titles={trener:'Zmiana na ławce',legenda:'Koniec kariery'}
  const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''

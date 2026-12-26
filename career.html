@@ -3693,14 +3693,22 @@ const roles31=[
   {name:'Zmiennik',short:'Start z ławki',trust:36,need:54,pay:.86,entry:[46,63]},
   {name:'Głęboka rezerwa',short:'Końcówki meczów',trust:30,need:62,pay:.72,entry:[58,74]}
 ]
-function role31(power,ability,output){
+// v80: a prize speaks before the numbers. Nobody signs the winner of the Crystal
+// Football for his bench, whatever his level, and the best man of the top leagues or
+// of a great tournament at least fights for a place in the first eleven.
+function fame31(honors=[],tier){
+  const has=test=>honors.some(h=>test.test(h))
+  return has(/^Kryształowa Piłka/)?3:has(/^(Kryształowy But|Zawodnik turnieju · (Liga Elity|Mistrzostwa ))/)||tier===1&&has(/^Piłkarz roku/)?2:tier===1&&has(/^(Gracz ligi|Król strzelców)/)?1:0
+}
+const famed31=(role,fame=0)=>fame===3?0:fame===2?Math.min(role,1):Math.max(0,role-fame)
+function role31(power,ability,output,fame=0){
   const gap=power-ability-output*.1
-  return gap<=10?0:gap<=18?1:gap<=31?2:3
+  return famed31(gap<=10?0:gap<=18?1:gap<=31?2:3,fame)
 }
 // Clubs in range, best match first: one from abroad, one from the same
 // country, one that offers regular football, then the rest.
-function shortlist31(clubs,{reach,country,salt,ability,output,own=0}){
-  const rated=clubs.filter(c=>c.power<=reach).map(c=>({...c,role:role31(c.power,ability,output)}))
+function shortlist31(clubs,{reach,country,salt,ability,output,own=0,fame=0}){
+  const rated=clubs.filter(c=>c.power<=reach).map(c=>({...c,role:role31(c.power,ability,output,fame)}))
   const list=rated.filter(c=>c.power>=reach-15)
     .map(c=>({...c,score:hash31(c.id,salt)*8-(reach-c.power)*.42}))
     .sort((a,b)=>b.score-a.score||a.id-b.id)
@@ -3722,7 +3730,9 @@ function count31(n,one,few,many){
   const d=n%10,h=n%100
   return n+' '+(n===1?one:d>1&&d<5&&(h<12||h>14)?few:many)
 }
+const crystal31=['Zdobywca Kryształowej Piłki nie siada u nas na ławce.','Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.','Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.']
 function reason31({role,goals,assists,games,rating,honors=[],age,output},club,roleIndex){
+  if(fame31(honors)===3)return crystal31[club.id%crystal31.length]
   const lines=[]
   if(role!=='Obrońca'&&goals>=12)lines.push(count31(goals,'gol','gole','goli')+' w '+count31(games,'meczu','meczach','meczach')+'. Takich liczb nie da się przeoczyć.')
   if(honors.some(h=>h.startsWith('Król strzelców')))lines.push('Król strzelców pasuje do naszego pomysłu na atak.')
@@ -3781,7 +3791,7 @@ function haggle31(o,key,leverage,roll){
   return true
 }
 
-return {hash31,output31,reach31,roles31,role31,shortlist31,count31,reason31,asks31,gain31,available31,chance31,haggle31}
+return {hash31,output31,reach31,roles31,fame31,famed31,role31,shortlist31,count31,reason31,asks31,gain31,available31,chance31,haggle31}
 })();
 modules.risk54=(()=>{
 // v54: a career that can go wrong. Trust, mood and popularity follow the last
@@ -9084,7 +9094,16 @@ Gole|Goals
 Młody zawodnik roku|Young player of the year
 Gracz klubu|Club player
 Gracz ligi|League player
-Gracz klasy|Class player
+Piłkarz roku|Player of the Year
+Drugie ligi|Second-tier leagues
+Trzecie ligi|Third-tier leagues
+Kto zostaje Piłkarzem roku?|Who is the Player of the Year?
+Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.|The best player across every league of the same level in all six countries. The League Player of the Season is the best in his own league, the Club Player of the Season in his own team.
+Zdobywca Kryształowej Piłki nie siada u nas na ławce.|Nobody who has won the Crystal Football sits on our bench.
+Z Kryształową Piłką w gablocie grasz od pierwszej minuty. Resztę ustawimy pod ciebie.|With the Crystal Football in your cabinet, you start every game. We’ll build the rest around you.
+Najlepszy piłkarz świata nie musi nam niczego udowadniać. Koszulka już czeka.|The best player in the world has nothing to prove to us. The shirt is waiting.
+Mistrzowie świata. O tym roczniku będą uczyć w szkołach|World champions. A generation for the history books
+Mistrzowie Europy. O tym roczniku będą uczyć w szkołach|European champions. A generation for the history books
 Jedenastka sezonu|Team of the season
 Zawodnik turnieju|Player of the tournament
 Lider G+A|Goals + assists leader
@@ -15353,7 +15372,16 @@ Goles
 Mejor jugador joven del año
 Mejor del club
 Mejor de la liga
-Mejor de su categoría
+Jugador del año
+Ligas de segunda
+Ligas de tercera
+¿Quién es el Jugador del año?
+El mejor de todas las ligas del mismo nivel en los seis países. El Mejor de la liga lo es en la suya y el Mejor del club, en su equipo.
+Un Balón de Cristal no se sienta en nuestro banquillo.
+Con el Balón de Cristal en la vitrina eres titular. El resto lo armamos a tu alrededor.
+El mejor del mundo no tiene que demostrarnos nada. La camiseta ya te espera.
+Campeones del mundo. Una generación para los libros de historia
+Campeones de Europa. Una generación para los libros de historia
 Once de la temporada
 Mejor jugador del torneo
 Líder de G+A
@@ -21664,7 +21692,16 @@ Gols
 Revelação do ano
 Craque do clube
 Craque da liga
-Craque da divisão
+Jogador do ano
+Segundas divisões
+Terceiras divisões
+Quem é o Jogador do ano?
+O melhor de todas as ligas do mesmo nível nos seis países. O Craque da liga é o melhor da liga dele, o Craque do clube, do próprio time.
+Dono da Bola de Cristal não esquenta banco aqui.
+Com a Bola de Cristal na estante, você é titular. O resto a gente monta em volta de você.
+O melhor do mundo não precisa provar nada para nós. A camisa já está esperando.
+Campeões do mundo. Uma geração para os livros de história
+Campeões da Europa. Uma geração para os livros de história
 Seleção da temporada
 Craque do torneio
 Líder em G+A
@@ -27970,7 +28007,16 @@ Tore
 Talent des Jahres
 Bester im Verein
 Bester der Liga
-Bester der Klasse
+Spieler des Jahres
+Zweite Ligen
+Dritte Ligen
+Wer wird Spieler des Jahres?
+Der beste Spieler aller Ligen derselben Spielklasse in den sechs Ländern. Der Beste der Liga ragt in seiner Liga heraus, der Beste im Verein in seiner Mannschaft.
+Wer den Kristallball gewonnen hat, sitzt bei uns nicht auf der Bank.
+Mit dem Kristallball in der Vitrine stehst du in der Startelf. Den Rest bauen wir um dich herum.
+Der beste Spieler der Welt muss uns nichts beweisen. Das Trikot liegt schon bereit.
+Weltmeister. Ein Jahrgang für die Geschichtsbücher
+Europameister. Ein Jahrgang für die Geschichtsbücher
 Elf der Saison
 Spieler des Turniers
 Topscorer
@@ -34289,7 +34335,16 @@ Buts
 Meilleur jeune de l’année
 Joueur du club
 Joueur du championnat
-Joueur de la division
+Joueur de l’année
+Deuxièmes divisions
+Troisièmes divisions
+Qui est le Joueur de l’année ?
+Le meilleur de tous les championnats du même niveau dans les six pays. Le Joueur du championnat est le meilleur du sien, le Joueur du club, celui de son équipe.
+Un Ballon de cristal, chez nous, ça ne cire pas le banc.
+Avec le Ballon de cristal dans la vitrine, tu es titulaire. Le reste, on le construit autour de toi.
+Le meilleur joueur du monde n’a rien à nous prouver. Le maillot t’attend déjà.
+Champions du monde. Une génération pour les livres d’histoire
+Champions d’Europe. Une génération pour les livres d’histoire
 Équipe type de la saison
 Joueur du tournoi
 Leader B+P
@@ -40616,7 +40671,16 @@ Gol
 Giovane dell’anno
 MVP del club
 MVP del campionato
-MVP di categoria
+Giocatore dell’anno
+Serie cadette
+Terze serie
+Chi è il Giocatore dell’anno?
+Il migliore di tutti i campionati dello stesso livello nei sei paesi. L’MVP del campionato è il migliore del suo torneo, l’MVP del club della sua squadra.
+Un Pallone di Cristallo da noi non va in panchina.
+Con il Pallone di Cristallo in bacheca parti titolare. Il resto lo costruiamo intorno a te.
+Il miglior giocatore del mondo non deve dimostrarci niente. La maglia ti aspetta già.
+Campioni del mondo. Una generazione da libri di storia
+Campioni d’Europa. Una generazione da libri di storia
 Undici della stagione
 MVP del torneo
 Leader G+A
@@ -44043,7 +44107,12 @@ function sagas40(c,h){
  begin(c,s,'pokolenie',claim(.06)?me:pick(clubs40.filter(id=>free(id)&&id!==me)))
  if(c.season%2===0){
   const nations=h.nations.filter(id=>!s.clubs[id]&&w.power[id]>=70)
-  begin(c,s,'kadra',rnd()<.12&&!s.clubs[w.nation]?w.nation:pick(nations))
+  // v80: after a title of the player's own country the golden generation is his.
+  const crown=w.events.find(e=>/^Mistrzostwa (świata|Europy)/.test(e.name||'')&&e.winner===w.nation)
+  if(crown){
+   s.clubs[w.nation]={kind:'kadra',since:c.season+1,until:c.season+1+kinds40.kadra.years}
+   tell(c,s,'kadra',w.nation,crown.name.startsWith('Mistrzostwa świata')?'Mistrzowie świata. O tym roczniku będą uczyć w szkołach':'Mistrzowie Europy. O tym roczniku będą uczyć w szkołach')
+  }else begin(c,s,'kadra',rnd()<.12&&!s.clubs[w.nation]?w.nation:pick(nations))
  }
  // Bankruptcy happens below the top level. The club swaps places with the
  // strongest side of the level below, unless there is no level below.
@@ -44226,7 +44295,7 @@ function text40(c,text){
 function summerPage40(c,h){
  const w=c.world,s=w.saga40,esc=h.esc,champions=(w.history.at(-1)?.history||[]).slice(0,leagues.length)
  const order=['upadlosc','trener','wlasciciel','kadra','pokolenie','kryzys','legenda']
- const mine=x=>x.id===w.me||x.from===w.me
+ const mine=x=>x.id===w.me||x.from===w.me||x.kind==='kadra'&&x.id===w.nation
  const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
  const pics={trener:'nowy-trener',legenda:'koniec-kariery'},titles={trener:'Zmiana na ławce',legenda:'Koniec kariery'}
  const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''
@@ -44252,7 +44321,7 @@ const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
 const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa Europy/,'gwiazda'],[/^Dywizja Narodów/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
- [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Gracz klasy/,'obelisk'],
+ [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider G\+A/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Gracz klubu/,'opaska'],[/^Gracz ligi/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
  [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda społeczna/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
@@ -44403,7 +44472,7 @@ const {review35} = modules.growth35;
 const {wage35,homePower35,yearEnd35,places50,prize50} = modules.money35;
 const {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} = modules.world40;
 const {push52,gala52,votes52,awards52,minor52} = modules.gala52;
-const {hash31,output31,reach31,roles31,shortlist31,role31,reason31,haggle31,chance31} = modules.transfers31;
+const {hash31,output31,reach31,roles31,shortlist31,role31,fame31,famed31,reason31,haggle31,chance31} = modules.transfers31;
 const nationalStart=teams.length-Object.values(nationGroups).flat().length
 const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
 const nationalIds=nations.map(name=>teams.findIndex((a,i)=>i>=nationalStart&&a[0]===name))
@@ -45036,7 +45105,7 @@ function scouting31(c){
   const last=c.archive?.at(-1),closed=last?.season===c.season
   const before=c.archive?.at(closed?-2:-1)
   const honors=((closed?last:before)?.honors||[]).filter(h=>!minor52.includes(h))
-  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Gracz klasy|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
+  const points=honors.reduce((n,h)=>n+(h.startsWith('Mistrzostwo ·')||h==='Awans'?1.5:/^(Król strzelców|Gracz ligi|Piłkarz roku|Kryształowa Piłka|Kryształowy But)/.test(h)?2:h==='Spadek'?-1:.7),0)
   const earlier=(c.history||[]).filter(g=>g.kind==='league'&&g.season===c.season-1&&Number.isFinite(g.rating))
   const total=key=>earlier.reduce((n,g)=>n+(g[key]||0),0)
   const previous=earlier.length?output31({role:c.role,goals:total('goals'),assists:total('assists'),
@@ -45052,13 +45121,13 @@ function scouting31(c){
   const league=weight?weights.reduce((n,x)=>n+x[0]*x[1],0)/weight:level(division(w))
   const ability=overall(c)
   const reach=reach31({league,output,previous,honors:points,age:c.age,ability,caps:w.caps})
-  return {...now,output,previous,honors,age:c.age,ability,league,reach}
+  return {...now,output,previous,honors,age:c.age,ability,league,reach,fame:fame31(honors,(closed?last:before)?.tier)}
 }
 function bidders31(c,scout){
   const w=c.world,clubs=[]
   ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me)clubs.push({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]})})
   // v49: talks behind the scenes make bigger clubs look, never more than five points up.
-  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me]})
+  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me],fame:scout.fame})
 }
 // Clubs following the player right now. The next window starts from this list.
 function watchers31(c){
@@ -45148,8 +45217,9 @@ function market(c,summer,only){
   const offers=picks.map(({id},i)=>{
     const power=w.power[id],loan=wantsLoan&&i===0
     const interest=reputation(c)
-    const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output)-Number(called))
-    const deal={interest,power,star:starRating(c),age:c.age}
+    const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output,scout.fame)-Number(called))
+    // The best player in the world is not paid like a junior any more.
+    const deal={interest,power,star:starRating(c),age:scout.fame===3?Math.max(23,c.age):c.age}
     const rate=wage35(deal)*roles31[role].pay
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
     const tip=loan?undefined:tipped.get(id),more={derby:1.35,far:3,sell:1.1}[tip]||1
@@ -45165,6 +45235,19 @@ function market(c,summer,only){
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
   w.market={summer,listed:listed&&!only,forced,...(over?{over54:true}:{}),...(quiet?{quiet54:true}:{}),...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
+// A window that was open when v80 came: the same prize, the same promise.
+function promise80(c){
+  const last=c.archive?.at(-1),fame=fame31(last?.honors,last?.tier)
+  if(fame<2||last.season<c.season-1)return
+  for(const o of c.world?.market?.offers||[]){
+    const role=famed31(o.role,fame)
+    if(o.loan||!(o.role>role))continue
+    o.salary=Math.max(o.salary,Math.round(o.salary*roles31[role].pay/roles31[o.role].pay))
+    o.role=role;o.bench=role>1
+  }
+}
+// The best player of all leagues of one level in the six countries.
+const prime80=tier=>'Piłkarz roku · '+(['Najwyższe ligi','Drugie ligi','Trzecie ligi'][tier-1]||'Liga')
 function requestMove(c){
   const w=c.world
   if(!w||w.request||w.loan||c.stage!=='hub'||c.seed!=null)return
@@ -45354,7 +45437,7 @@ function finish(c){
   const best=pool=>pool.sort((a,b)=>score(b)-score(a))[0]
   const winners={},crystal=ballon33(c),young=all.filter(p=>p.age<=21)
   for(const [label,pool] of Object.entries({'Młody zawodnik roku':young,'Gracz klubu':local.filter(p=>p.club===w.me),
-    'Gracz ligi':local,'Gracz klasy':all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
+    'Gracz ligi':local,[prime80(leagues[d][2])]:all.filter(p=>leagues[w.divisions.findIndex(ids=>ids.includes(p.club))][2]===leagues[d][2]),'Kryształowa Piłka':crystal})){
     const p=label==='Kryształowa Piłka'?pool[0]:best(pool)
     if(p){winners[label]=p.name;if(!p.id)honors.push(label)}
   }
@@ -45523,7 +45606,7 @@ function advance(c){
   return true
 }
 
-return {nationalStart,nations,teamData,academy,team,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,draw27,upcoming,person63,athlete,leaders,major33,ballon33,combined,standings,scouting31,watchers31,openLate49,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,record63,records63,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
+return {nationalStart,nations,teamData,academy,team,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,draw27,upcoming,person63,athlete,leaders,major33,ballon33,combined,standings,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,record63,records63,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
 })();
 modules.last63=(()=>{
 // v63: the end of a career and what is ahead. The player may announce the last
@@ -52620,7 +52703,7 @@ const {leaguePanel,transfer} = modules.league;
 const {leagues,countries} = modules.season26;
 const {names42} = modules.names42;
 const {summerPage40,chronicle40,coach40,styles40} = modules.world40;
-const {records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} = modules.world;
+const {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} = modules.world;
 const {terms,eligibility,negotiate} = modules.contracts;
 const {coins44,langs78,life78,set44,keep44,watch44,crest44,code44,say44} = modules.lang44;
 const {contrast44,kit44} = modules.ease44;
@@ -52710,9 +52793,13 @@ function read(key){
           a.honors=a.honors.filter(h=>h!=='Kryształowa Piłka')
           if(a.winners?.['Kryształowa Piłka']===p.name)delete a.winners['Kryształowa Piłka']
         }
+        // v80: „Gracz klasy” told nobody what it was for.
+        const old80='Gracz klasy',new80=prime80(a.tier)
+        a.honors=a.honors.map(h=>h===old80?new80:h)
+        if(a.winners?.[old80])a.winners=Object.fromEntries(Object.entries(a.winners).map(([k,v])=>[k===old80?new80:k,v]))
       }
     }
-    if(p?.world){strength31(p);home63(p)}
+    if(p?.world){strength31(p);home63(p);promise80(p)}
     if(key.startsWith('ot.szatnia.'))closeSavings65(p)
     if(p?.world&&!p.world.starVersion){
       const w=p.world
@@ -53932,7 +54019,8 @@ function armband28(){
  <defs><linearGradient id="weave"><stop stop-color="#795511"/><stop offset=".14" stop-color="#e2aa17"/><stop offset=".43" stop-color="#fff68a"/><stop offset=".76" stop-color="#ffd32f"/><stop offset="1" stop-color="#946109"/></linearGradient><pattern id="rib" width="1.1" height="2" patternUnits="userSpaceOnUse"><path stroke="#503404" opacity=".22" stroke-width=".34" d="M0 0v2"/></pattern><path id="band" d="M0 4Q20 11 45 4L44 34Q22 42 1 34Z"/></defs>
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
-const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')
+const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Gracz ligi jest najlepszy w swojej lidze, Gracz klubu w swojej drużynie.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''
