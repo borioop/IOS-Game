@@ -37,11 +37,12 @@ const assert=require('node:assert/strict')
    }
    if(name==='club')await p.getByText('Twoja rola w reprezentacji',{exact:true}).waitFor()
    if(name==='train')assert.match(await p.locator('.station.skill1').first().innerText(),/ukończony/i)
-   if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),30)
+   // v74: the shelves show what is open and the next two seasons.
+   if(name==='shop')assert.equal(await p.locator('[data-id^="buyTier"]').count(),12)
    if(name==='home')assert.equal(await p.locator('#band').count(),1)
    assert.ok(await p.evaluate(()=>document.body.scrollWidth<=document.documentElement.clientWidth),name)
    if(width===390&&name==='profile')await p.locator('.shelf52').first().screenshot({path:'/tmp/cups28.png'})
-   if(width===390&&name==='shop')for(const id of ['flat','art']){
+   if(width===390&&name==='shop')for(const id of await p.evaluate(()=>[...document.querySelectorAll('[data-id^="buyLife"]')].slice(0,2).map(b=>b.dataset.id.slice(7)))){
     const product=p.locator('.product:has([data-id="buyLife'+id+'"])')
     await product.evaluate(el=>el.scrollIntoView({block:'center',inline:'start'}))
     await product.screenshot({path:'/tmp/'+id+'28.png'})
