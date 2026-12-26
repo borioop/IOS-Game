@@ -24,6 +24,11 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.context().close()
  }))
 
+ // A Polish career from before v67 stays Polish, also after the next start.
+ {const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false
+  const p=await open({locale:'pl-PL'});await p.evaluate(c=>{localStorage.clear();localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c))},c)
+  for(let i=0;i<2;i++){await p.reload();assert.equal(await p.evaluate(()=>document.documentElement.lang),'pl')}await p.context().close()}
+
  // 2. The advert between matches.
  const make=(season,rest,pay,wait)=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);Object.assign(c,{event:false,salary:12400,bonus:2100,cash:50000,energy:60,seed:5})
   settle(c,{seed:5,score:[2,1],goals:2,assists:0,success:5,rating:8.1,passes:5,completedPasses:4,shots:4,onTarget:3,wonDuels:1,duels:1,minutes:90,energyUsed:20,actions:[],timeline:[]});c.event=false;c.story=null;c.season=season;c.rest67=rest;if(pay)c.report.pay46=10;else if(!wait)c.report.took46=true;return c}

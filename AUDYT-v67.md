@@ -11,9 +11,10 @@
 - Rekordy w Profilu są przed medalami.
 
 ## Rynek międzynarodowy
-- Gra zawsze startuje po angielsku. Polski wybiera się jednym dotknięciem na pierwszym ekranie albo w Ustawieniach.
-- Kraj akademii, reprezentacja i waluta podpowiadają się z kraju ustawionego w telefonie. Gracz może je zmienić.
+- Nowa gra zawsze startuje po angielsku. Kariera zaczęta wcześniej po polsku zostaje po polsku. Polski wybiera się jednym dotknięciem na pierwszym ekranie albo w Ustawieniach.
+- Kraj akademii i reprezentacja podpowiadają się z kraju ustawionego w telefonie. Waluta to euro, funt albo dolar zależnie od kraju, a po wybraniu polskiego złoty. Gracz może je zmienić.
 - Strona one-touch-game.pl otwiera się po angielsku, polska wersja jest pod `/pl/`.
+- Szkic w App Store obejmuje 173 kraje. Bez Chin i Wietnamu, bo tam gra potrzebuje najpierw lokalnej licencji.
 - Oficjalna nazwa w App Store: **One-Touch: Football Career**, w obu językach. Pod ikoną w telefonie: **One-Touch**. Logo i nazwa w grze bez zmian.
 
 ## Reklama między meczami

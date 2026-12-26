@@ -112,7 +112,7 @@ const store=()=>window.szatniaStorage||localStorage
 // v44: language, currency and help for the eyes. v67: the game is made for the whole
 // world, so it starts in English. Polish is one tap away on the first screen.
 const lang=()=>read('ot.lang')||'en'
-const coin=()=>read('ot.coin')||(lang()==='pl'||/^pl\b|-PL$/i.test(navigator.language)?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
+const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
 function read(key){
   try{
@@ -1949,6 +1949,9 @@ function speak44(){
   page44.all?.()
 }
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
+// A career begun before v67 followed the phone, so it keeps its language. A new player
+// starts in English. Written once, so careers that arrive from iCloud change nothing.
+if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':'en'))}catch{}
 speak44()
 page44=watch44(window)
 ease44()
