@@ -3,6 +3,8 @@
 buildscript {
     repositories {
         google()
+        // Google's copy of Maven Central. The original turns machines of GitHub away at busy hours.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
     dependencies {
