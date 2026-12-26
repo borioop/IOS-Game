@@ -10,8 +10,8 @@ import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 export const group='ONE TOUCH: testy'
 export const asks=[
- ['pl','Nowe w tej wersji: podcinka łapie wyżej, dotknij piłki od zielonej linii w dół. W sklepie jest 49 nowych rzeczy i nowy dział „Dla bliskich”, a w każdym sezonie odblokowują się co najmniej trzy. Konfetti po sezonie powinno lecieć płynnie, a na ekranie „Lato w futbolu” są herby klubów. Dodaj też widżet One-Touch na ekran telefonu: pokazuje następny mecz, energię i zadanie dnia. Sprawdź przede wszystkim konfetti po sezonie i to, czy widżet zmienia się po wyjściu z gry.'],
- ['en-GB','New in this version: the chip starts higher, touch the ball anywhere from the green line down. The shop has 49 new things and a new shelf, For your people, and at least three unlock every season. The confetti after a season should fall smoothly, and the summer screen shows club crests. You can also add the One-Touch widget to your Home Screen: it shows your next match, energy and the task of the day. Above all, look at the confetti after a season and check that the widget changes when you leave the game.']]
+ ['pl','Nowe w tej wersji: podcinka wygląda jak dawniej, z przerywaną linią i napisami, ale zajmuje tylko dół piłki. Od wersji 68 są też: 49 nowych rzeczy w sklepie, herby na ekranie „Lato w futbolu” i widżet One-Touch na ekran telefonu. Sprawdź przede wszystkim strzały i podania z podcinką, konfetti po sezonie i to, czy widżet zmienia się po wyjściu z gry.'],
+ ['en-GB','New in this version: the chip looks as it used to, with a dashed line and signs, but takes only the bottom of the ball. Since version 68 there are also 49 new things in the shop, club crests on the summer screen and a One-Touch widget for your Home Screen. Above all, try shots and passes with the chip, look at the confetti after a season and check that the widget changes when you leave the game.']]
 export async function invite(ask,app){
   const out={group:'była',tester:'był',texts:0}
   let home=(await ask('v1/apps/'+app+'/betaGroups?limit=200')).data.find(g=>g.attributes.isInternalGroup&&g.attributes.name===group)

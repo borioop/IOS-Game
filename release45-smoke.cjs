@@ -91,7 +91,7 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
    assert.equal(await p.evaluate(()=>getComputedStyle(document.body,':before').display),'none')
    // Letters drawn on the canvas are not on the page, so their places are written down. Those that fly with the ball may leave the screen.
    await f.evaluate(()=>{window.drawn45=[];const C=CanvasRenderingContext2D.prototype,draw=C.fillText
-    C.fillText=function(t,x,y,...r){if(this.canvas.isConnected){const q=this.getTransform().transformPoint(new DOMPoint(x,y)),k=innerWidth/this.canvas.width;if(!/^\d*$|^ONE TOUCH$|^PODCINKA|^WOLEJ/.test(t))drawn45.push([t,q.y*k])}return draw.call(this,t,x,y,...r)}})
+    C.fillText=function(t,x,y,...r){if(this.canvas.isConnected){const q=this.getTransform().transformPoint(new DOMPoint(x,y)),k=innerWidth/this.canvas.width;if(!/^\d*$|^ONE TOUCH$|^PODCINKA|^UDERZENIE|^WOLEJ/.test(t))drawn45.push([t,q.y*k])}return draw.call(this,t,x,y,...r)}})
    const start=Date.now(),seen={},bad=new Set();let done=false
    while(Date.now()-start<75000){
     if(await p.evaluate(()=>!document.querySelector('main').hidden)){done=true;break}

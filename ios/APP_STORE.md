@@ -113,7 +113,7 @@ O tym, co trafia do paczki, decyduje wiersz w `ios/TESTFLIGHT`:
 - `Reklamy: próbne`: testerzy widzą reklamy próbne Google. Klikanie prawdziwych reklam we własnej grze grozi blokadą konta AdMob, dlatego tak jest na czas testów.
 - `Reklamy: prawdziwe`: **ustawić przed paczką do App Store.** Inaczej gra w sklepie nic nie zarobi. `ios/send.mjs` wypisuje, które reklamy są w paczce.
 
-Reklama między meczami ma osobny kod `ADMOB_BREAK`. Dla Release jest pusty, dopóki właściciel nie utworzy w AdMob jednostki **pełnoekranowej**. Bez kodu gra po prostu jej nie pokazuje.
+Reklama między meczami ma osobny kod `ADMOB_BREAK`. Dla Release jest wpisany prawdziwy kod jednostki **pełnoekranowej** „Miedzy meczami” (od v69). Bez kodu gra po prostu jej nie pokazuje.
 
 Zostało:
 

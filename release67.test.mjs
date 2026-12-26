@@ -29,7 +29,7 @@ test('v67: a pass is the same strike as a shot, with the curl, the falling leaf 
   const x={angle:.12,power,lift,spin};assert.deepEqual(flight('pass',x),flight('shot',x),JSON.stringify(x))
  }
  for(const [x,y] of [[0,0],[30,60],[-20,85],[10,125]])assert.deepEqual({...touch('shot',x,y),kind:0},{...touch('pass',x,y),kind:0})
- assert.doesNotMatch(file('strikeView.mjs'),/· podanie|kind==='pass'|split33|UDERZENIE/)
+ assert.doesNotMatch(file('strikeView.mjs'),/· podanie|kind==='pass'|split33/)
 })
 test('v68: the falling leaf comes from low on the ball, the chip from the line drawn by the owner and down',()=>{
  const kind=y=>{const h=touch('shot',0,y,ball,{power:.95});if(!h)return 'obok';const b=kick({x:0,y:20,z:.11},h);return b.chip?'podcinka':b.dip>.25?'liść':'strzał'}

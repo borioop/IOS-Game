@@ -35,7 +35,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
    assert.equal(kick.chip,true,name+' '+kind);assert.ok(kick.rise>.4,JSON.stringify(kick));await p.waitForTimeout(450);await shot(kind+'-3');console.log(name,kind,JSON.stringify(kick),seen[kind].join('/'))
    await p.waitForFunction(()=>game.state.phase!=='flight',null,{timeout:15000})
   }
-  assert.deepEqual(seen.pass,seen.shot,name);assert.ok(seen.shot.includes('PODCINKA')&&!seen.shot.includes('UDERZENIE'),String(seen.shot))
+  assert.deepEqual(seen.pass,seen.shot,name);assert.ok(seen.shot.includes('PODCINKA')&&seen.shot.includes('UDERZENIE'),String(seen.shot))
   await x.close()
  }
  await Promise.all([run(390,844,[60,88,60,20,60],'telefon'),run(320,568,[60,20,60,92,60],'maly'),run(1180,820,[60,55,60,60,60],'tablet')])

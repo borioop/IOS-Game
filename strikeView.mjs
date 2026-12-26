@@ -387,7 +387,7 @@ export function strikeFlash(c,mark,ball){
 }
 
 import {sceneLight,turf,precipitation} from './weather.mjs'
-import {UNDER67,WIDE67} from './physics.mjs'
+import {UNDER67} from './physics.mjs'
 // v61: thousands of blades of grass are drawn once, before the first kick. Done
 // at the kick, they held the picture for a moment.
 export function lawn61(c,w,h,venue){
@@ -434,43 +434,35 @@ export function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillStyle=surface?.sky==='snow'?'#081830':'white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
+  // A ball in the air at hip height can be struck first time.
+  const volley=aim.kind!=='header'&&(ball.air??0)>.55&&!contact?.path?.stationary
   if(contact?.chip67){
-    // The place of the chip: everything on the ball below the line, and the grass
-    // right under it. The line is where the owner drew it.
-    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19)),low=Math.acos(UNDER67)
+    // The place of the chip is the ball below the line, where the owner drew it.
+    // v69: drawn as in v66, only smaller: a dashed line, a light lime field and signs.
+    const cut=y+r*UNDER67,half=r*.985*Math.sqrt(1-UNDER67**2),low=Math.asin(UNDER67),size=Math.max(13,Math.min(17,r*.2))
     c.save()
     c.shadowBlur=0
     c.beginPath()
-    c.arc(x,y,r,Math.PI/2-low,Math.PI/2+low)
+    c.arc(x,y,r*.985,low,Math.PI-low)
     c.closePath()
-    c.fillStyle='#d9ff3838'
+    c.fillStyle='#dcff4158'
     c.fill()
-    c.restore()
-    c.save()
-    c.shadowBlur=0
-    c.lineCap='round'
-    for(const [width,color] of [[6,'#061b35b0'],[3,lime33]]){
+    c.setLineDash([r*.11,r*.07])
+    // The dashes start in the middle, so both ends look the same.
+    c.lineDashOffset=r*.055-half%(r*.18)
+    for(const [width,color] of [[5,'#061b35b0'],[2.5,lime33]]){
       c.lineWidth=width
       c.strokeStyle=color
       c.beginPath()
-      c.arc(x,y,r*1.05,Math.PI/2-edge,Math.PI/2+edge)
-      c.stroke()
-      c.lineWidth=width-1
-      c.beginPath()
-      c.moveTo(x-r*Math.sin(low),y+r*UNDER67)
-      c.lineTo(x+r*Math.sin(low),y+r*UNDER67)
+      c.moveTo(x-half,cut)
+      c.lineTo(x+half,cut)
       c.stroke()
     }
     c.restore()
-    tag33(c,'PODCINKA',x,y+r*1.09+size*.8,'#071a33e6',lime33,size)
-  }
-  // A ball in the air at hip height can be struck first time.
-  if(aim.kind!=='header'&&title!=='Uderz z woleja'&&(ball.air??0)>.55&&!contact?.path?.stationary){
-    c.font=Math.round(Math.min(21,w*.055))+'px B, system-ui'
-    c.fillStyle='#ffe07a'
-    c.shadowBlur=6
-    // Over the ball, or under it when the ball is close to the words at the top.
-    c.fillText('WOLEJ',x,y-r*1.25<h*.27?y+r*1.42:y-r*1.25)
+    c.shadowBlur=0
+    // Over the ball, unless it flies close to the words at the top.
+    if(y-r-size*2>h*.24)tag33(c,volley?'WOLEJ':'UDERZENIE',x,y-r-size*1.1,volley?'#ffe07a':'#071a33e6',volley?'#071a33':'#ffffff',size)
+    tag33(c,'PODCINKA',x,y+r+size*1.15,lime33,'#071a33',size)
   }
   c.restore()
 }
