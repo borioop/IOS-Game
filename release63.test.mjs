@@ -99,6 +99,8 @@ test('v63: the phone and the game speak of the same products and orders',()=>{
  assert.match(project,/Store\.swift/);assert.match(project,/StoreTests\.swift/)
  // A signature that does not hold gives nothing.
  assert.match(swift,/case \.success\(\.unverified\): return "none"/)
+ // v73: Apple shows a purchase on the page of the shop only when the game takes it over.
+ assert.match(swift,/for await wish in PurchaseIntent\.intents where Self\.known/)
 })
 test('v63: drills are calm for a beginner, harder and windy for a good player',()=>{
  const make=(kind,exercise,attempt,step)=>preparePractice(generate(seedFor(kind,4711+attempt)),exercise,attempt,step)

@@ -1,7 +1,8 @@
 // Real screens of the career for the App Store gallery, in two languages:
 // node appstore/galeria/screens.cjs <folder> [pl|en] [name regexp]
 // PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
-const pad=!!process.env.PAD,[W,H]=pad?[1032,1376]:[440,956]
+// SIZE=669x951 takes them on a screen of any size, such as the open iPhone Duo.
+const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
 const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path')
 const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')

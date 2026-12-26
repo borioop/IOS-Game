@@ -14,6 +14,7 @@ final class Store {
 
     private var goods: [Product] = []
     private var watch: Task<Void, Never>?
+    private var wishes: Task<Void, Never>?
     private var buying = false
 
     // A purchase approved later by a parent, made on another device or taken back.
@@ -22,7 +23,16 @@ final class Store {
         watch = Task {
             for await _ in StoreKit.Transaction.updates { tell("news") }
         }
+        // A purchase that the player started on the page of the App Store. Without this
+        // Apple does not show One Touch Pro in the shop at all.
+        wishes = Task {
+            for await wish in PurchaseIntent.intents where Self.known(wish.product.id) {
+                if await buy(wish.product) == "bought" { tell("news") }
+            }
+        }
     }
+
+    static func known(_ id: String) -> Bool { id == pro || packs.contains(id) }
 
     // What is on sale with prices in the money of the player's country, whether Pro
     // is owned, and the packs that wait for a career.
@@ -39,7 +49,12 @@ final class Store {
 
     // bought, closed (changed their mind), pending (a parent has to agree) or none
     func buy(_ id: String) async -> String {
-        guard !buying, AppStore.canMakePayments, let product = goods.first(where: { $0.id == id }) else { return "none" }
+        guard let product = goods.first(where: { $0.id == id }) else { return "none" }
+        return await buy(product)
+    }
+
+    private func buy(_ product: Product) async -> String {
+        guard !buying, AppStore.canMakePayments else { return "none" }
         buying = true
         defer { buying = false }
         guard let result = try? await product.purchase() else { return "none" }
