@@ -44,6 +44,7 @@ import {offer46,double46,extra62,open62,adverts46,due67,count67} from './ads46.m
 import {phone57} from './phone57.mjs'
 import {cloud57,head57} from './cloud57.mjs'
 import {nudges57,visited62} from './nudge57.mjs'
+import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
 import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
@@ -246,6 +247,12 @@ const quiet57=()=>read('ot.noNudge')===true
 function plan57now(){
   if(phone&&nudge57==='on'&&!quiet57()&&!demo)phone('nudge.plan',{list:nudges57(c,new Date(),read('ot.visits62')).map(n=>({...n,title:say44(n.title),body:say44(n.body)}))})
 }
+// The card of the widget: this career, or an empty one when there is none.
+function card68(){
+  if(!phone||demo)return
+  const card=widget68(c,say44)
+  phone('widget.show',{card:card?JSON.stringify(card):''})
+}
 async function allow57(){
   if(nudge57==='off')return phone('nudge.settings')
   nudge57=await phone('nudge.allow')||nudge57
@@ -256,10 +263,11 @@ async function phoneStart57(){
   addEventListener('ot-cloud',()=>sync57(true))
   addEventListener('ot-center',e=>{if(e.detail===center57)return;center57=e.detail;tell57();if(['settings','profile'].includes(page)&&!root.hidden)draw()})
   document.addEventListener('visibilitychange',async()=>{
-    if(document.hidden){cloud.sync(calm57);plan57now()}
+    if(document.hidden){cloud.sync(calm57);plan57now();card68()}
     else{phone('nudge.clear');nudge57=await phone('nudge.state')||nudge57;sync57(true);ask64()}
   })
   phone('nudge.clear')
+  card68()
   nudge57=await phone('nudge.state')||nudge57
   center57=await phone('center.start')||center57
   tell57()

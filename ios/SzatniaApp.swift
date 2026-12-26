@@ -1,6 +1,8 @@
 import SwiftUI
 import WebKit
 import UIKit
+import WidgetKit
+import CoreText
 
 @main
 struct SzatniaApp: App {
@@ -232,6 +234,10 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         case "nudge.plan":
             await nudges.plan(order["list"] as? [[String: Any]] ?? [])
             return nil
+        case "widget.show":
+            let kept = CardBox.write(text("card"))
+            WidgetCenter.shared.reloadAllTimelines()
+            return kept
         case "store.start":
             store.start(tell: news("ot-store", to: page))
             return nil
@@ -272,6 +278,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
     // xcrun simctl launch --console … with SIMCTL_CHILD_GAME_CHECK="script" runs
     // the script in the page and prints what it returns.
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        if let cards = ProcessInfo.processInfo.environment["GAME_WIDGET"] { portrait(cards) }
         guard let check = ProcessInfo.processInfo.environment["GAME_CHECK"] else { return }
         webView.callAsyncJavaScript(check, in: nil, in: .page) { result in
             switch result {
@@ -279,6 +286,36 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
             case .failure(let error): print("GAME_CHECK failed: \(error)")
             }
         }
+    }
+
+    // GAME_WIDGET="[card, …]" (ios/cards.mjs) draws the widget in all its sizes with
+    // cards of real careers into Documents/widget.png: nobody can put a widget on the
+    // Home Screen of a simulator without a hand.
+    private func portrait(_ text: String) {
+        do {
+            let cards = try JSONDecoder().decode([CareerCard?].self, from: Data(text.utf8))
+            guard let url = Bundle.main.builtInPlugInsURL?.appendingPathComponent("SzatniaWidget.appex"),
+                  let widget = Bundle(url: url), let font = widget.url(forResource: "OneTouchDisplay", withExtension: "ttf") else {
+                return print("GAME_WIDGET failed: brak widżetu w grze")
+            }
+            Look.bundle = widget
+            CTFontManagerRegisterFontsForURL(font as CFURL, .process, nil)
+            let sheet = ImageRenderer(content: VStack(spacing: 12) {
+                ForEach(cards.indices, id: \.self) { i in
+                    HStack(spacing: 12) {
+                        ForEach([158.0, 338.0], id: \.self) { width in
+                            CardFace(card: cards[i], date: .now, wide: width > 200).padding(16).frame(width: width, height: 158)
+                                .background(Backdrop()).clipShape(RoundedRectangle(cornerRadius: 22))
+                        }
+                        LockFace(card: cards[i]).frame(width: 172, height: 76).foregroundColor(.white)
+                    }
+                }
+            }.padding(12).background(Color(white: 0.3)))
+            sheet.scale = 2
+            let file = URL.documentsDirectory.appendingPathComponent("widget.png")
+            try sheet.uiImage?.pngData()?.write(to: file)
+            print("GAME_WIDGET ok \(cards.count), pęk kluczy: \(CardBox.write("{}")), w pęku: \(CardBox.data()?.count ?? -1)")
+        } catch { print("GAME_WIDGET failed: \(error)") }
     }
     #endif
 

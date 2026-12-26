@@ -4,12 +4,30 @@ import {mkdtempSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {client,entitlements,certificate,profile,upload} from './send.mjs'
+import {client,entitlements,certificate,profile,upload,widget} from './send.mjs'
 const dir=()=>mkdtempSync(join(tmpdir(),'send-'))
 test('the signature asks for what the game uses and for nothing to debug it',()=>{
   const xml=entitlements(readFileSync(new URL('Szatnia.entitlements',import.meta.url),'utf8'),'TEAM123456')
   assert.ok(!xml.includes('$('));assert.equal(xml.match(/<\/plist>/g).length,1)
   assert.match(xml,/<key>application-identifier<\/key>\s*<string>TEAM123456\.pl\.borioop\.Szatnia</);assert.match(xml,/get-task-allow<\/key>\s*<false\/>/);assert.match(xml,/game-center/)
+})
+test('v68: the game and its widget sign for one shared place and each for itself',()=>{
+  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8'),game=entitlements(read('Szatnia.entitlements'),'TEAM123456'),small=entitlements(read('Widget/Widget.entitlements'),'TEAM123456',widget)
+  const group=x=>x.match(/keychain-access-groups<\/key>\s*<array>\s*<string>([^<]+)/)[1]
+  assert.equal(group(game),'TEAM123456.pl.borioop.Szatnia.shared');assert.equal(group(small),group(game))
+  assert.match(small,/<key>application-identifier<\/key>\s*<string>TEAM123456\.pl\.borioop\.Szatnia\.Widget</);assert.ok(!small.includes('$('));assert.ok(!/game-center|ubiquity/.test(small))
+  const project=read('Szatnia.xcodeproj/project.pbxproj'),all=k=>new Set([...project.matchAll(new RegExp(k+' = ([^;]+);','g'))].map(x=>x[1]))
+  assert.ok(project.includes('PRODUCT_BUNDLE_IDENTIFIER = '+widget+';'));assert.equal(all('CURRENT_PROJECT_VERSION').size,1);assert.equal(all('MARKETING_VERSION').size,1)
+})
+test('v68: the widget gets its identifier once, the game never gets a second one',async()=>{
+  const log=[],ids=[{id:'B',attributes:{identifier:'pl.borioop.Szatnia',seedId:'T'}}],ask=async(path,method='GET',body)=>{log.push(method+' '+path.split('?')[0])
+    if(path.startsWith('v1/bundleIds')&&method==='POST'){const x={id:'W',attributes:{...body.data.attributes,seedId:'T'}};ids.push(x);return{data:x}}
+    if(path.startsWith('v1/bundleIds'))return{data:ids}
+    if(method==='POST')return{data:{attributes:{profileContent:Buffer.from(body.data.relationships.bundleId.data.id).toString('base64')}}}
+    return{data:[{id:'P1',attributes:{name:'ONE TOUCH App Store'}},{id:'P2',attributes:{name:'ONE TOUCH Widget App Store'}}]}}
+  for(let i=0;i<2;i++)assert.equal((await profile(ask,{id:'C1'},widget,'ONE TOUCH Widget App Store')).content.toString(),'W')
+  assert.equal(log.filter(x=>x==='POST v1/bundleIds').length,1);assert.deepEqual([...new Set(log.filter(x=>x.startsWith('DELETE')))],['DELETE v1/profiles/P2'])
+  ids.length=0;await assert.rejects(profile(ask,{id:'C1'}))
 })
 test('the certificate is made once and its key stays in the work directory',async()=>{
   const d=dir(),sent=[],ask=async(path,method,body)=>{sent.push(body);return{data:{id:'C1',attributes:{name:'Apple Distribution',certificateContent:Buffer.from('cer').toString('base64')}}}}
