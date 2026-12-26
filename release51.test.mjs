@@ -39,6 +39,7 @@ test('v51: the privacy page tells what the adverts really do, in both languages'
  const {policy51,legal51}=await import('./legal51.mjs'),{readFileSync}=await import('node:fs')
  const swift=readFileSync(new URL('ios/Rewards.swift',import.meta.url),'utf8')
  assert.ok(swift.includes('publisherPrivacyPersonalizationState = .disabled'),'the policy promises adverts without a profile')
+ assert.ok(swift.includes('setPublisherFirstPartyIDEnabled(false)'),'the App Privacy answers say no tracking')
  assert.ok(!/ATTracking/.test(swift)&&/canRequestAds/.test(swift))
  assert.ok(readFileSync(new URL('assets/OFL.txt',import.meta.url),'utf8').includes('SIL OPEN FONT LICENSE'))
  for(const [name,text] of policy51)assert.ok(legal51().includes(name)&&legal51().includes(text))

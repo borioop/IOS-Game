@@ -4933,7 +4933,7 @@ Wartość rynkowa w zł|Market value in zł
 Pierwszy mecz w kadrze z golem|National team debut with a goal
 Kadra przed dwudziestym rokiem życia|National team before the age of twenty
 Hat-trick w kadrze|Hat-trick for the national team
-Gole na mistrzostwach świata|Goals at the World Cup
+Gole na mistrzostwach świata|Goals at the World Championship
 Linie butów|Lines of boots
 Zużyte pary butów|Pairs of boots worn out
 Jakość butów|Quality of boots
@@ -5634,7 +5634,7 @@ Wielkie turnieje z kadrą|Major tournaments with the national team
 Półfinał wielkiego turnieju|Semi-final of a major tournament
 Finał wielkiego turnieju|Final of a major tournament
 Gol w każdym meczu grupy|A goal in every group match
-Gol w finale mistrzostw świata|A goal in the World Cup final
+Gol w finale mistrzostw świata|A goal in the World Championship final
 Mistrz świata i Europy|World and European champion
 Kapitan kadry do dwudziestego pierwszego roku życia|National team captain by twenty-one
 Wielki finał wygrany z opaską kadry|A major final won as national team captain

@@ -38,7 +38,7 @@ export const awards57=[
  ['krysztal-3','Kryształowa Piłka-3',50,'nagroda','Trzy Kryształowe Piłki','Zdobądź Kryształową Piłkę 3 razy.','Three Crystal Footballs','Win the Crystal Football 3 times.'],
  ['kadra','Reprezentacja-1',15,'kadra','Powołanie','Zagraj w reprezentacji.','Called up','Play for your national team.'],
  ['kadra-100','Reprezentacja-100',25,'kadra','Klub stu','Zagraj 100 meczów w kadrze.','The hundred club','Win 100 caps.'],
- ['swiat','Mistrzostwo świata-1',40,'puchar','Mistrz świata','Wygraj mistrzostwa świata.','World champion','Win the World Cup.'],
+ ['swiat','Mistrzostwo świata-1',40,'puchar','Mistrz świata','Wygraj mistrzostwa świata.','World champion','Win the World Championship.'],
  ['europa','Mistrzostwo Europy-1',30,'puchar','Mistrz Europy','Wygraj mistrzostwa Europy.','European champion','Win the European Championship.'],
  ['opaska','Z opaską na boisku-25',15,'klub','Kapitan','Zagraj 25 meczów z opaską kapitana.','Captain','Play 25 matches as captain.'],
  ['wiernosc','Wierność klubowi-250',20,'klub','Jeden herb','Zagraj 250 meczów w jednym klubie.','One badge','Play 250 matches for one club.'],

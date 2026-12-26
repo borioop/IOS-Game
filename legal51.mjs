@@ -1,7 +1,7 @@
 // v51: what the App Store asks for inside the game: how data is handled and whose
 // work is used. The same text becomes the public page (node appstore/build.mjs).
 // `contact51` is filled by the publisher before the release (ios/APP_STORE.md).
-export const contact51=''
+export const contact51='contact@one-touch-game.pl'
 export const policy51=[
  ['Zapis gry','Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli używasz iCloud, kopia karier trafia też na twoje prywatne konto iCloud, żeby można było grać dalej na innym urządzeniu. Wydawca gry nie ma do niej dostępu. Kopię wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz w ustawieniach iCloud.'],
  ['Game Center','Jeśli na urządzeniu działa Game Center, gra przekazuje firmie Apple zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Game Center. Bez niego gra działa tak samo.'],

@@ -154,6 +154,8 @@ final class Rewards: NSObject {
         let settings = MobileAds.shared.requestConfiguration
         settings.maxAdContentRating = .general
         settings.publisherPrivacyPersonalizationState = .disabled
+        // No identifier of the player for the publisher either (the App Privacy answers rest on it).
+        settings.setPublisherFirstPartyIDEnabled(false)
         MobileAds.shared.start()
     }
 

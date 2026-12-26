@@ -86,10 +86,20 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 
 ## 2. Prywatność
 
-- Polityka jest w grze (**Ustawienia → Prywatność i licencje**) i na stronie `appstore/privacy.html`. Przed wydaniem wpisz kontakt w `contact51` (`legal51.mjs`), uruchom `node build-app.mjs` i `node appstore/build.mjs`, a stronę umieść pod publicznym adresem.
-- Adres polityki: **[URL]**. Adres pomocy: **[URL]**.
-- Etykieta prywatności: sama gra niczego nie zbiera. Dane zbiera zestaw reklamowy Google. Propozycja do zaznaczenia: przybliżona lokalizacja, identyfikator urządzenia, interakcje z produktem, dane reklamowe, awarie i wydajność. Śledzenie: **nie**. Przed wysłaniem porównaj z aktualną tabelą Google: https://developers.google.com/admob/ios/privacy/data-disclosure. Z tej sesji strony nie dało się otworzyć, więc lista wymaga sprawdzenia.
-- Gra nie pyta o śledzenie (ATT), bo dopasowywanie reklam jest wyłączone w `Rewards.swift`.
+- Polityka jest w grze (**Ustawienia → Prywatność i licencje**) i na stronie https://one-touch-game.pl/prywatnosc/ (po angielsku https://one-touch-game.pl/en/privacy/). Kontakt: `contact51` w `legal51.mjs`.
+- Sama gra niczego nie zbiera. Dane zbiera zestaw reklamowy Google. Lista niżej pochodzi z deklaracji, którą Google wkłada do naszej paczki (`GoogleMobileAds` 13.13.0 i `UserMessagingPlatform` 3.1.0, pliki `PrivacyInfo.xcprivacy`, paczka 69).
+
+| Dane w App Store Connect | Cele | Powiązane z osobą | Śledzenie |
+|---|---|---|---|
+| Location → Coarse Location | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | tak | nie |
+| Identifiers → Device ID | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | tak | nie |
+| Usage Data → Product Interaction | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | tak | nie |
+| Usage Data → Advertising Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | tak | nie |
+| Diagnostics → Crash Data | Analytics | nie | nie |
+| Diagnostics → Performance Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | nie | nie |
+| Diagnostics → Other Diagnostic Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | nie | nie |
+
+- Śledzenie. Google w swojej deklaracji zaznacza Device ID jako używany do śledzenia, bo zestaw domyślnie na to pozwala. U nas odpowiedź brzmi **nie**: gra nie pyta o ATT, więc nie dostaje identyfikatora reklamowego telefonu, a `Rewards.swift` wyłącza dopasowywanie reklam i identyfikator gracza dla wydawcy. Gdyby Apple uznało inaczej, trzeba dodać pytanie ATT i zmienić ten wiersz na „tak”. Odpowiedź „tak” bez pytania ATT oznacza odrzucenie.
 
 ## 3. Ankieta wieku (propozycja odpowiedzi)
 
