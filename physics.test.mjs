@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {kick,stepBall,FREE66} from './physics.mjs'
+import {kick,stepBall} from './physics.mjs'
 
 const launch=(opts={},x=0,y=18)=>kick({x,y,z:.11},{power:.85,lift:.25,...opts})
 function run(b,h=1/60) {
@@ -35,13 +35,13 @@ test('Spin bends flight symmetrically at different frame rates',()=>{
   assert.ok(r.x>1.5 && Math.abs(r.x+l.x)<.03)
 })
 test('Post and crossbar deflect shots even at low frame rates',()=>{
-  for(const b of [launch({power:1,lift:0},3.72),launch({power:.95,lift:.385})]) {
+  for(const b of [launch({power:1,lift:0},3.72),launch({lift:.47})]) {
     assert.equal(run(b,.1),'post')
     assert.ok(b.vy>0)
   }
 })
 test('Lofted pass bounces, rolls and stops',()=>{
-  const b=launch({kind:'pass',lift:.65,power:.3},0,30)
+  const b=launch({kind:'pass',lift:.95,power:.3},0,30)
   let bounced=false
   // A chip hangs in the air for about two seconds.
   for(let i=0;i<300;i++) {
@@ -60,9 +60,9 @@ test('Header retains the incoming contact height',()=>{
   assert.ok(b.vz<0)
   assert.equal(run(b),'goal')
 })
-test('A free kick struck far under the ball dips like a falling leaf instead of ballooning',()=>{
+test('A strike far under the ball dips like a falling leaf instead of ballooning',()=>{
   const flight=(lift,dip)=>{
-    const b=kick({x:0,y:22,z:.11},{power:.9,lift,kind:'shot',line:FREE66})
+    const b=kick({x:0,y:22,z:.11},{power:.9,lift,kind:'shot'})
     if(dip===false)b.dip=0
     let apex=0,atLine=null
     for(let i=0;i<400&&atLine===null;i++){stepBall(b,1/120);apex=Math.max(apex,b.z);if(b.y<=0)atLine=b.z}
@@ -72,6 +72,7 @@ test('A free kick struck far under the ball dips like a falling leaf instead of 
   assert.ok(leaf.dip>.5)
   assert.ok(leaf.apex<4.5)
   assert.ok(leaf.atLine<flat.atLine-.4)
+  assert.ok(flight(.91).apex<7)
   assert.equal(kick({x:0,y:20,z:.11},{power:.9,lift:.2,kind:'shot'}).dip,0)
 })
 test('both side nets absorb shots and record local impulse, not a second goal',()=>{

@@ -1,7 +1,7 @@
 // v50 in the browser: the talk with the coach, the ring of passes, what every
 // number does, questions about things, studs and a match that survives a kill.
 // node release50-smoke.cjs [folder for screenshots]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,resume}=await import('./career.mjs'),{calls50}=await import('./bond50.mjs'),{asks50,first50}=await import('./gear50.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

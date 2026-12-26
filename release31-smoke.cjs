@@ -1,4 +1,4 @@
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})

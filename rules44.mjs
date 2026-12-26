@@ -5,7 +5,10 @@ const letters={M:'P',Z:'W',R:'D',P:'L',CK:'CS'}
 const months={sty:'Jan',lut:'Feb',mar:'Mar',kwi:'Apr',maj:'May',cze:'Jun',lip:'Jul',sie:'Aug',wrz:'Sep',paź:'Oct',lis:'Nov',gru:'Dec'}
 const long='stycznia January lutego February marca March kwietnia April maja May czerwca June lipca July sierpnia August września September października October listopada November grudnia December'.split(' ')
 const rounds={2:'Semi-final',4:'Quarter-final',8:'Round of 16',16:'Round of 32',32:'Round of 64',64:'Round of 128'}
+const bonds67={Trener:'coach',Drużyna:'team',Kibice:'fans',Sponsorzy:'sponsors',Rodzina:'family',Przyjaciel:'friend',Partnerka:'partner'}
 export const rules44=[
+ [/Po zeszłym sezonie chce forów: (\d+) na start\./u,(_,n)=>'After last season he wants a head start of '+n+'.'],
+ [/Średnia relacji w klubie i w domu\. Najsłabsza: (\p{L}+) (\d+)/u,(_,who,n)=>'The average of your bonds at the club and at home. The weakest: '+bonds67[who]+' '+n],
  // A cup round, but not the counter "league phase · 1/8".
  [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>rounds[n]],
  [/(\d) (sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|lis|gru)(?!\p{L})/gu,(_,d,m)=>d+' '+months[m]],

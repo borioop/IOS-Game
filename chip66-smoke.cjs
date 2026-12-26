@@ -1,9 +1,10 @@
-// v66: one kick for a shot and a pass. The ball on the screen looks the same for both, a
-// touch under it chips both, and the ring shows where the chip comes down.
+// v67: a shot and a pass are one strike. The ball on the screen looks the same for both,
+// and a touch right under it chips both. In front of the goal there is only the arrow,
+// in the open field a ring shows where a chip comes down.
 // node chip66-smoke.cjs [folder for pictures]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),path=require('node:path')
 ;(async()=>{
- const {rookie,sign,setup}=await import('./career.mjs'),dir=process.argv[2],b=await chromium.launch(),errors=[]
+ const {rookie,sign,setup}=await import('./career.mjs'),dir=process.argv[2],b=await chromium.launch(),errors=[];let rings=0
  // A strong leg with a poor eye for a pass, and the other way round: the old game drew two arrows.
  const make=ability=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);Object.assign(c,{event:false,energy:96,ability,ties:[72,70,66,60,50],seed:21});const cfg=setup(c);delete cfg.stake39;delete cfg.entry;return JSON.parse(JSON.stringify(cfg))}
  const run=async(w,h,ability,name)=>{
@@ -24,19 +25,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   for(const [kind,a,part] of [['pass',-18,.36],['shot',0,.7]]){
    await place();await p.waitForTimeout(150)
    await send('touchStart',X,Y);await send('touchMove',X-Math.sin(a*Math.PI/180)*far*part,Y+Math.cos(a*Math.PI/180)*far*part);await frames()
-   const ring=(await said()).filter(t=>/^PODCINKA/.test(t));await shot(kind+'-1');assert.equal(ring.length,1,name+' '+kind+' '+ring)
+   const ring=(await said()).filter(t=>/^PODCINKA/.test(t));await shot(kind+'-1');assert.ok(kind==='pass'?ring.length<=1:!ring.length,name+' '+kind+' '+ring);rings+=ring.length
    await send('touchEnd');await p.waitForFunction(()=>game.contact?.ball&&game.contact.time>.35)
    const words=await said();await shot(kind+'-2');seen[kind]=words.filter(t=>/^[A-ZĄĆĘŁŃÓŚŹŻ ]{5,}$/.test(t)||/^Dotknij/.test(t)).sort()
    // Just under the ball: grass, and still a touch. The ball moves, so the tap goes where it is now.
-   await p.evaluate(()=>{const c=document.querySelector('canvas'),r=c.getBoundingClientRect(),b=game.contact.ball;c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,button:0,pointerId:7,pointerType:'touch',clientX:r.x+b.x,clientY:r.y+b.y+b.r*1.08}))})
+   await p.evaluate(()=>{const c=document.querySelector('canvas'),r=c.getBoundingClientRect(),b=game.contact.ball;c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,button:0,pointerId:7,pointerType:'touch',clientX:r.x+b.x,clientY:r.y+b.y+b.r*1.2}))})
    assert.ok(await p.evaluate(()=>game.contact.mark),name+' '+kind+': no touch');await p.waitForFunction(()=>game.state.phase!=='aim');await p.waitForTimeout(60)
    const kick=await p.evaluate(()=>({kind:game.state.kickKind,chip:game.state.loft33,rise:Math.atan2(game.state.ball.vz,Math.hypot(game.state.ball.vx,game.state.ball.vy))}))
-   assert.equal(kick.chip,true,name+' '+kind);assert.ok(kick.rise>.4,JSON.stringify(kick));await p.waitForTimeout(450);await shot(kind+'-3');console.log(name,kind,ring[0],JSON.stringify(kick),seen[kind].join('/'))
+   assert.equal(kick.chip,true,name+' '+kind);assert.ok(kick.rise>.4,JSON.stringify(kick));await p.waitForTimeout(450);await shot(kind+'-3');console.log(name,kind,JSON.stringify(kick),seen[kind].join('/'))
    await p.waitForFunction(()=>game.state.phase!=='flight',null,{timeout:15000})
   }
-  assert.deepEqual(seen.pass,seen.shot,name);assert.ok(seen.shot.includes('PODCINKA')&&seen.shot.includes('UDERZENIE'),String(seen.shot))
+  assert.deepEqual(seen.pass,seen.shot,name);assert.ok(seen.shot.includes('PODCINKA')&&!seen.shot.includes('UDERZENIE'),String(seen.shot))
   await x.close()
  }
  await Promise.all([run(390,844,[60,88,60,20,60],'telefon'),run(320,568,[60,20,60,92,60],'maly'),run(1180,820,[60,55,60,60,60],'tablet')])
- await b.close();assert.deepEqual(errors,[]);console.log('chip66-smoke ok')
+ await b.close();assert.ok(rings,'the ring of the open field');assert.deepEqual(errors,[]);console.log('chip66-smoke ok')
 })().catch(e=>{console.error(e);process.exit(1)})

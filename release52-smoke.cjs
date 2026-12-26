@@ -1,5 +1,5 @@
 // v52: a lifted cup before the report, the gala before the summary, photos in the trophy room.
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const {career35,players35}=await import('./bot35.mjs'),{settle,resume,setup,absent,skip}=await import('./career.mjs'),{accept}=await import('./world.mjs'),{chooseStory}=await import('./stories.mjs')

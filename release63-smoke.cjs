@@ -1,6 +1,6 @@
 // v63: the profile in chapters, the account with purchases, the last season, the goodbye to a
 // club, the page after the career and the fixtures. node release63-smoke.cjs [folder]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs'),{settle,resume}=await import('./career.mjs'),{accept,upcoming,team}=await import('./world.mjs'),{chooseStory}=await import('./stories.mjs'),{announce63}=await import('./last63.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
@@ -41,8 +41,8 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   // The profile: six chapters, records before numbers, the bar jumps to a chapter.
   await p.tap('nav [data-id=profile]')
   assert.equal(await p.locator('.jump33 button').count(),6)
-  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>e.id.slice(5))),['rekordy','rozwoj','charakter','ludzie','liczby','gablota'])
-  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 button')].map(e=>e.dataset.part)),['rekordy','rozwoj','charakter','ludzie','liczby','gablota'])
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>e.id.slice(5))),['rozwoj','charakter','ludzie','liczby','rekordy','gablota'])
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 button')].map(e=>e.dataset.part)),['rozwoj','charakter','ludzie','liczby','rekordy','gablota'])
   await shot('profil')
   // The account behind the money: a pack once, Pro for good, everything confirmed to the phone.
   await p.locator('button.cash').click();await p.waitForSelector('.shop63')

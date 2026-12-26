@@ -38,7 +38,9 @@ test('testers see demo adverts, the store version the real ones',()=>{
   assert.equal(ids.length,4);assert.deepEqual(ids.slice(0,2),[demo,demo],'Debug never earns');assert.equal(ids[2],ids[3]);assert.notEqual(ids[2],demo)
   assert.match(read('./TESTFLIGHT'),/^Reklamy: (próbne|prawdziwe)$/m)
   const flow=read('../.github/workflows/testflight.yml');assert.ok(flow.includes("grep -qx 'Reklamy: prawdziwe' ios/TESTFLIGHT"))
-  assert.equal(flow.match(new RegExp('ca-app-pub-'+demo,'g')).length,2)
+  assert.equal(flow.match(new RegExp('ca-app-pub-'+demo,'g')).length,3)
+  // The advert between matches: Google's own for the tests, an empty code until the owner has one.
+  const breaks=[...project.matchAll(/ADMOB_BREAK = "([^"]*)";/g)].map(x=>x[1]);assert.equal(breaks.length,2);assert.ok(breaks[0].includes(demo));assert.ok(!breaks[1]||breaks[1].startsWith(ids[2]===demo?'-':'ca-app-pub-'+ids[2]+'/'))
   assert.ok(read('../appstore/app-ads.txt').startsWith('google.com, pub-'+ids[2]+', DIRECT, '))
   const nets=[...read('./Info.plist').matchAll(/<string>([a-z0-9]{10})\.skadnetwork<\/string>/g)].map(x=>x[1])
   assert.equal(nets[0],'cstr6suwn9');assert.equal(new Set(nets).size,nets.length);assert.ok(nets.length>=50)

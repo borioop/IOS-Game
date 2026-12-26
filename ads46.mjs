@@ -36,6 +36,18 @@ export function open62(c){
   c.ads46=(c.ads46||0)+1
   return true
 }
+// v67, decided by the owner: from the second season a short advert stands between two
+// matches, once in five of them. One Touch Pro takes it away. A player who has just
+// watched one to double the pay is left alone for one match more.
+export const every67=5
+export function due67(c){
+  const r=c.report,n=(c.rest67||0)+1
+  return c.stage==='report'&&c.season>1&&!!r&&!r.skipped&&n>=every67&&!(r.pay46&&n===every67)
+}
+// The report is closed: one match more since the last advert.
+export function count67(c){
+  if(c.stage==='report'&&c.season>1&&c.report&&!c.report.skipped)c.rest67=(c.rest67||0)+1
+}
 // The adverts of the phone. The page only asks and gets one word back:
 // earned, closed (left too early), none (no advert) — see ios/Rewards.swift.
 export function adverts46(w){
@@ -45,6 +57,10 @@ export function adverts46(w){
     online:()=>w.navigator.onLine!==false,
     watch:()=>Promise.resolve(port.postMessage('watch')).catch(()=>'none'),
     cancel:()=>port.postMessage('cancel'),
+    // The advert between matches: loaded early (ready), shown at the way on (closed).
+    // What is not ready is skipped, nobody waits. `ask` means the consent comes first.
+    prepare:()=>Promise.resolve(port.postMessage('prepare')).catch(()=>'none'),
+    rest:()=>Promise.resolve(port.postMessage('rest')).catch(()=>'none'),
     // Does the law of this country ask for a way to change the consent?
     options:()=>Promise.resolve(port.postMessage('options')).then(v=>v==='required',()=>false),
     privacy:()=>port.postMessage('privacy')

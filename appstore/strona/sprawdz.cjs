@@ -12,7 +12,7 @@ if(out)mkdirSync(out,{recursive:true})
  const fits=async(p,say)=>{const over=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('h1 span,h2 span,.go,summary,.cap p')].filter(e=>e.offsetWidth&&!e.closest('.strips')).map(e=>{const r=document.createRange();r.selectNodeContents(e);const q=e.closest('.scene')?0:r.getBoundingClientRect().right-innerWidth;return q})]);assert.ok(over.every(n=>n<=0),say+' '+Math.max(...over))}
  const snap=(p,n)=>out&&p.screenshot({path:join(out,n+'.png')})
  const visit=async([w,h,lang])=>{
-  const p=await open(w,h,lang==='pl'?'/':'/en/'),name=lang+w;await fits(p,name);await snap(p,name+'-start')
+  const p=await open(w,h,lang==='pl'?'/pl/':'/'),name=lang+w;await fits(p,name);await snap(p,name+'-start')
   // Every picture and every link of the page exists.
   const links=await p.evaluate(()=>[...new Set([...document.querySelectorAll('a[href^="/"],link[href^="/"],meta[property="og:image"]')].map(e=>new URL(e.href||e.content).pathname))]);for(const l of links)assert.ok(existsSync(join(root,l.endsWith('/')?l+'index.html':l)),l)
   // The slanted cuts: the last scene covers the screen at the end of the road.

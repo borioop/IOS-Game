@@ -1,5 +1,5 @@
 // Version 36.1: the game screens fit every phone, nothing is cut or covered.
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 ;(async()=>{
  const {rookie,sign,settle,resume}=await import('./career.mjs')

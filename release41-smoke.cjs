@@ -1,6 +1,6 @@
 // Real browser check of v41: the poster names the rival keeper and rates his back
 // line, and the match is played against exactly them. node release41-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

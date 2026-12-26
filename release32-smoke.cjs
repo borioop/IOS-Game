@@ -1,6 +1,6 @@
 // Real browser check of the v32 sound: every recording decodes, loops have no
 // gap, a match plays the right sounds and nothing starts late or throws.
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

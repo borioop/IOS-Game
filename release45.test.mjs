@@ -28,7 +28,7 @@ test('v45: the game fills the screen and the match holds back the edges',()=>{
 })
 
 test('v45: launch screen, languages, category and version',()=>{
-  for(const [key,value] of [['UIColorName','Launch'],['UIImageName','Logo'],['LSApplicationCategoryType','public.app-category.sports-games'],['CFBundleDisplayName','ONE TOUCH']])
+  for(const [key,value] of [['UIColorName','Launch'],['UIImageName','Logo'],['LSApplicationCategoryType','public.app-category.sports-games'],['CFBundleDisplayName','One-Touch']])
     assert.match(plist,new RegExp('<key>'+key+'</key>\\s*<string>'+value+'</string>'))
   // A phone in a third language gets English, not Polish.
   assert.match(project,/developmentRegion = en;/);assert.match(plist,/<string>pl<\/string>\s*<string>en<\/string>/)

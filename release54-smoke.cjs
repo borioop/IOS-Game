@@ -1,6 +1,6 @@
 // v54 in the browser: rotation, the stands, talks with answers, the national bars
 // and a window without a single call, on small and large phones, in two languages.
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const {rookie,sign,skip,settle}=await import('./career.mjs'),{left54}=await import('./risk54.mjs'),{negotiate}=await import('./contracts.mjs')

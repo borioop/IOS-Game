@@ -1,5 +1,5 @@
 // v43: a task before the match, a challenge for the season, titles and drawers of medals.
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,setup}=await import('./career.mjs')
  const {upcoming}=await import('./world.mjs')

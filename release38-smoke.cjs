@@ -1,6 +1,6 @@
 // Real browser check of v38: the dressing room, an interview with four answers and
 // the public image. node release38-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

@@ -1,6 +1,6 @@
 // v55 in the browser: marks to beat, a record in the report, new events and the
 // new medals, on small and large phones, in two languages.
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const {rookie,sign,settle}=await import('./career.mjs'),{season55,clubMark55,leagueMark55}=await import('./record55.mjs'),{script49}=await import('./script49.mjs'),{ask49}=await import('./events49.mjs')

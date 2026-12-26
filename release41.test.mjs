@@ -50,7 +50,7 @@ test('a weak keeper spills three in ten, the best one in twenty-five, only in a 
  assert.ok(Math.abs(rate(35)-.3)<.04);assert.ok(rate(92)<.07)
  assert.equal(spills41(35,{x:0,vx:0,vy:-6},6),false)
  // A tame shot at the keeper: always held in the trials, now and then dropped in a match.
- const run=(level,i)=>{const s=create(0);s.keeper.skill=.7;if(level!=null)s.keeper.level41=level;s.defenders=[];s.players=s.players.filter(p=>p.team!=='away');act(s,{kind:'shot',angle:.01+i/1500,power:.45,lift:.1,spin:0});return fly(s)}
+ const run=(level,i)=>{const s=create(0);s.keeper.skill=.7;if(level!=null)s.keeper.level41=level;s.defenders=[];s.players=s.players.filter(p=>p.team!=='away');act(s,{kind:'shot',angle:.01+i/1500,power:.34,lift:.1,spin:0});return fly(s)}
  const spilled=level=>Array.from({length:90},(_,i)=>run(level,i)).filter(s=>s.events.some(e=>e.kind==='save')).length
  assert.equal(spilled(null),0)
  const weak=spilled(35),best=spilled(92);assert.ok(weak>10&&weak<45&&best<9&&best<weak,weak+' '+best)

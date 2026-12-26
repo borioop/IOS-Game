@@ -1,4 +1,4 @@
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 // Emulated touch through the whole training cycle (?fixtures) and the start of

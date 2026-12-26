@@ -13,7 +13,7 @@ for(const f of ['style.css','site.js'])copyFileSync(new URL(f,here),new URL(f,ou
 copyFileSync(new URL('../app-ads.txt',here),new URL('app-ads.txt',out))
 const stamp=createHash('sha1').update(readFileSync(new URL('style.css',here))+readFileSync(new URL('site.js',here))).digest('hex').slice(0,8)
 const art=(n,cls='',alt='',eager)=>`<img class="${cls}" src="/img/${n}-m.webp" srcset="/img/${n}-m.webp 760w, /img/${n}.webp 1152w" sizes="100vw" alt="${alt}" width="1152" height="2048" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
-const pages={home:{pl:'/',en:'/en/'},privacy:{pl:'/prywatnosc/',en:'/en/privacy/'},help:{pl:'/pomoc/',en:'/en/support/'}}
+const pages={home:{pl:'/pl/',en:'/'},privacy:{pl:'/prywatnosc/',en:'/en/privacy/'},help:{pl:'/pomoc/',en:'/en/support/'}}
 
 for(const lang of ['pl','en']){
  set44(lang,lang==='pl'?'PLN':'EUR')
@@ -89,7 +89,7 @@ ${live?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<link r
   ['Weź kopertę',['Kibice −25','Trener −25','Drużyna −15','Sponsorzy −20'],S('Policja czekała za rogiem. Koperta trafia do akt, a ty na trybuny')+'.']
  ]
  const trophies='krysztal puchar gwiazda but globus kometa laur misa siatka szklana tarcza pierscienie strzala kwiat'.split(' ').map(n=>`<img src="/img/t-${n}.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`).join('')
- put(pages.home[lang].slice(1)+'index.html',head(t('One-Touch: Kariera Piłkarza na iPhone’a i iPada','One-Touch: Football Career for iPhone and iPad'),t('Zaczynasz jako szesnastolatek na testach w akademii. Celujesz, dotykasz piłki i decydujesz, co dzieje się poza boiskiem. Kariera piłkarza na iPhone’a i iPada.','You start at sixteen, on trial at an academy. You aim, touch the ball and decide what happens off the pitch. A football career for iPhone and iPad.'),'home')+`<main id="main">
+ put(pages.home[lang].slice(1)+'index.html',head(t('One-Touch: Football Career na iPhone’a i iPada','One-Touch: Football Career for iPhone and iPad'),t('Zaczynasz jako szesnastolatek na testach w akademii. Celujesz, dotykasz piłki i decydujesz, co dzieje się poza boiskiem. Kariera piłkarza na iPhone’a i iPada.','You start at sixteen, on trial at an academy. You aim, touch the ball and decide what happens off the pitch. A football career for iPhone and iPad.'),'home')+`<main id="main">
 <section class="hero">
  <div class="back">${art('dotyk','','',1)}</div>
  <div class="say">
@@ -160,7 +160,7 @@ ${live?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<link r
 <section class="fair">
  ${h(t('Zwycięstwa','A win'),t('nie kupisz','is not for sale'))}
  <ul>
-  <li>${t('Reklamę zobaczysz tylko wtedy, gdy o nią poprosisz.','You see an advert only when you ask for one.')}</li>
+  <li>${t('Krótka reklama co pięć meczów, dopiero od drugiego sezonu.','A short advert once in five matches, only from the second season.')}</li>
   <li>${t('Gra działa bez internetu i bez zakładania konta.','The game works offline and without an account.')}</li>
   <li>${t('Kariera przechodzi między iPhone’em a iPadem przez iCloud.','Your career moves between iPhone and iPad through iCloud.')}</li>
  </ul>
@@ -187,8 +187,10 @@ ${live?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<link r
   ...(mail?[[t('Coś innego?','Something else?'),t('Napisz: ','Write to ')+mail]]:[])
  ]
  paper(t('Pomoc','Support'),t('Odpowiedzi na pytania o grę ONE TOUCH.','Answers to questions about the game ONE TOUCH.'),'help',faq.map(([a,b])=>`<h2>${a}</h2><p>${b}</p>`).join('\n'))
- if(lang==='pl')put('404.html',head('ONE TOUCH','ONE TOUCH','home').replace(/<link rel="(canonical|alternate)"[^>]*>\n/g,'')+`<main id="main" class="paper lost"><h1>Pudło</h1><p>Tej strony nie ma. This page does not exist.</p><p><a class="go" href="/"><span>Wróć na boisko</span></a></p></main>\n`+foot)
+ if(lang==='en')put('404.html',head('ONE TOUCH','ONE TOUCH','home').replace(/<link rel="(canonical|alternate)"[^>]*>\n/g,'')+`<main id="main" class="paper lost"><h1>Off target</h1><p>This page does not exist. Tej strony nie ma.</p><p><a class="go" href="/"><span>Back to the pitch</span></a></p></main>\n`+foot)
 }
+// v67: English took the main address. The old one leads there.
+put('en/index.html',`<!doctype html><html lang="en"><meta charset="utf-8"><title>One-Touch: Football Career</title><link rel="canonical" href="${site}/"><meta http-equiv="refresh" content="0;url=/"><a href="/">One-Touch: Football Career</a></html>\n`)
 put('CNAME','one-touch-game.pl\n');put('.nojekyll','');put('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`)
 put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg">\n</urlset>\n`.replace('http://www.w3.org/2000/svg','http://www.sitemaps.org/schemas/sitemap/0.9').replace('\n</urlset>',Object.values(pages).flatMap(p=>[p.pl,p.en]).map(u=>`\n<url><loc>${site+u}</loc></url>`).join('')+'\n</urlset>'))
 if(!contact51)console.log('Brak adresu kontaktowego: contact51 w legal51.mjs.')

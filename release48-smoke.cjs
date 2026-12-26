@@ -1,7 +1,7 @@
 // v48 in the browser: the look in the creator and in the salon, the weekly plan
 // and the free session, the staff, the wardrobe, the rankings, the change of
 // position, the pinned medals, two careers side by side and the farewell match.
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,resume}=await import('./career.mjs'),{collect}=await import('./stories.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

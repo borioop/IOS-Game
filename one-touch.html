@@ -544,7 +544,7 @@ const BAR=2.50
 const R = .11, FRAME = R + .06
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi, x))
 const strikes = {
-  shot: [10,24,.66], pass: [4,20,.66], dribble: [3,5,0], header: [8,14,.60],
+  shot: [10,24,.66], dribble: [3,5,0], header: [8,14,.60],
   // A clean volley carries more pace, but contact under the centre balloons it.
   volley: [12,26,.74]
 }
@@ -554,21 +554,17 @@ function note(b,kind,extra) {
   if (b.hits) b.hits.push({kind,x:b.x,y:b.y,z:b.z,...extra})
 }
 
-// v33: a ball struck clearly under its middle is a chip. It leaves the grass at
-// 32 to 53 degrees, so it clears a rival who is closing in, and the power sets
-// where it comes down instead of how fast it flies.
-// v66: a shot and a pass are one and the same kick. Only the pull and the place of the
-// touch decide about the flight, never the name the game gives to it afterwards. A dead
-// ball in front of a wall has its line lower, so a strike can still clear the wall.
-const CHIP66=.45,FREE66=.7
-const line66=restart=>restart==='free'?FREE66:CHIP66
-const foot66=['shot','volley','pass']
-const chip33=(kind,lift,corner,line=CHIP66)=>foot66.includes(kind)&&!corner&&lift>=line
-// A short arrow plays a calm ball. From six tenths of the pull it is the full strike.
-function pace66(power,air){
-  const p=clamp(power),t=clamp((p-.2)/.4),k=t*t*(3-2*t)
-  return (4+20*p)*(1-k)+(air?12+26*p:10+24*p)*k
-}
+// v33: a ball scooped from below is a chip. It leaves the grass at 32 to 53 degrees,
+// so it clears a rival who is closing in, and the power sets where it comes down
+// instead of how fast it flies.
+// v67: a pass is struck exactly like a shot: along the grass, with a curl, with the
+// falling leaf from low on the ball. The chip lies lower still, right under the ball.
+// Where it is touched, in radii of the ball below its middle and to each side.
+const CHIP67=.92
+const UNDER67=.9
+const WIDE67=.55
+const foot67=['shot','volley','pass']
+const chip33=(kind,lift,corner)=>foot67.includes(kind)&&!corner&&lift>=CHIP67
 function carry33(power,skill=.85,fatigue=0){
   return (6+39*clamp(power))*(.93+.07*clamp(skill))*(1-.1*clamp(fatigue))
 }
@@ -596,10 +592,10 @@ function drop33(b,z=.11){
   return {x:b.x+b.vx*t*slow,y:b.y+b.vy*t*slow,t}
 }
 
-function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false,line=CHIP66,air=kind==='volley'}={}) {
-  const struck = foot66.includes(kind)
-  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[struck?air?'volley':'shot':kind] ?? strikes.pass
-  let speed = (struck&&!corner ? pace66(power,air) : base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
+function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false,air=kind==='volley'}={}) {
+  const struck = foot67.includes(kind)
+  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[struck?air?'volley':'shot':kind]
+  let speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
   const heading = kind === 'header'
   // High contact settings flatten out: a ball struck far under its centre is
   // not launched at a steep angle but carries a dipping, falling-leaf flight.
@@ -609,9 +605,9 @@ function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot'
   b.flutter=struck&&!corner?clamp((l-.23)/.1)*clamp((power-.83)/.17)*clamp(1-Math.abs(spin)/.11):0
   b.turn=0
   b.airTime = 0
-  const chip=chip33(kind,l,corner,line)
+  const chip=chip33(kind,l,corner)
   if(chip){
-    pitch=.56+.37*clamp((l-line)/(1-line))
+    pitch=.56+.37*clamp((l-CHIP67)/(1-CHIP67))
     speed=chipSpeed(carry33(power,skill,fatigue),pitch)
     b.dip=b.flutter=0
   }
@@ -879,7 +875,7 @@ function stepBall(b,dt,wind=0) {
   return contact
 }
 
-return {POST,BAR,CHIP66,line66,chip33,carry33,drop33,kick,sideContact,rearPoint,roofPoint,overRoof33,roofLanding33,lands33,stepBall}
+return {POST,BAR,CHIP67,UNDER67,WIDE67,chip33,carry33,drop33,kick,sideContact,rearPoint,roofPoint,overRoof33,roofLanding33,lands33,stepBall}
 })();
 modules.attributes=(()=>{
 // Skill ratings are fractions [0,1]. Angles are in radians.
@@ -888,9 +884,7 @@ const defaults = Object.freeze({
   vision: .8, finishing: .8, passing: .8, dribbling: .8,
   composure: .8, stamina: .8, heading: .8, weakFoot: .8, positioning: .8
 })
-const specialty = { dribble: 'dribbling', header: 'heading' }
-// v66: one foot for a shot, a volley and a pass.
-const foot = ['foot','shot','pass','volley']
+const specialty = { shot: 'finishing', pass: 'passing', dribble: 'dribbling', header: 'heading' }
 const unit = value => Math.max(0, Math.min(1, value))
 
 function profile(state, kind) {
@@ -901,7 +895,7 @@ function profile(state, kind) {
   const weakerSide = kind === 'header' ? 0 : unit((state.leftFoot?1:-1)*(state.angle ?? 0) / .55)
   const technique = rating('technique')
   const ability = .55 * unit(state.skill ?? .8)
-    + .2 * (foot.includes(kind) ? (rating('finishing')+rating('passing'))/2 : rating(specialty[kind] ?? 'technique'))
+    + .2 * rating(specialty[kind] ?? 'technique')
     + .15 * technique + .1 * rating('strength')
   const skill = ability * (1 - pressure * (.32 - .24 * rating('composure')))
     * (1 - timingError * (.55 - .3 * technique))
@@ -976,8 +970,8 @@ function stand53(g,b,level,seed){
 // ---- the ball at the feet of a partner ----
 // A hard pass bounces off a poor foot, more often on wet grass.
 function fumble53(real,speed,wet,seed,number){
-  // v66: a ball struck like a shot reaches a partner too, but it is hard to bring down.
-  const p=(clamp((speed-8)/17)+1.1*clamp((speed-15)/9))*mix(.42,.07,real.touch)*(wet?1.75:1)
+  // v67: a pass struck like a shot is quicker, so a hard one is harder to bring down.
+  const p=(clamp((speed-8)/17)+1.1*clamp((speed-14)/8))*mix(.42,.07,real.touch)*(wet?1.75:1)
   return dice53(seed,number,17)<p
 }
 // ---- what the player carries onto the pitch ----
@@ -2342,7 +2336,7 @@ function holdLine31(s){
 return {shotFrame,layout31,camera31,lens31,onScreen31,holdLine31}
 })();
 modules.game=(()=>{
-const {sideContact,roofLanding33,lands33,chip33,drop33,carry33,line66} = modules.physics;
+const {sideContact,roofLanding33,lands33,chip33,drop33,carry33} = modules.physics;
 const {advanceChain,reach33,linked33} = modules.chain;
 const {setupDuel,updateDuel} = modules.duel;
 const {facing50,block50,tight50,anticipate,touches,animateDive,hands41,spills41,startSave,updateCatch,saveType,deflect,SAVE_TEXT} = modules.keeper;
@@ -2465,7 +2459,7 @@ function launch(s,p,input,skill){
   s.elapsed=0
   s.kind=input.kind
   s.phase='flight'
-  const corner=s.restart==='corner',line=line66(s.restart)
+  const corner=s.restart==='corner'
   s.tight50=!s.restart&&!s.penalty&&tight50(s.ball)
   s.fromCorner=corner
   if(s.restart==='penalty')penaltyGuess(s,input.angle)
@@ -2474,20 +2468,18 @@ function launch(s,p,input,skill){
   s.restart=null
   s.cooldown=0
   if(p===s.hero)delete s.frame49
-  s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner,line)
-  // The same ball at the feet of a rival ends the same way, whatever it was called.
-  s.foot66=p===s.hero&&['shot','volley','pass'].includes(input.kind)
+  s.loft33=p===s.hero&&chip33(input.kind,input.lift||0,corner)
   s.pass33=null
   s.path33=null
   s.kick33=input.kind==='pass'&&p===s.hero?{x:s.ball.x,y:s.ball.y,line:s.kickLine31,
     closest:Math.min(99,...s.defenders.map(q=>dist(q,s.ball))),rivals:s.defenders.map(q=>({x:q.x,y:q.y}))}:null
-  kick(s.ball,{...input,corner,line,skill,fatigue:p===s.hero?s.fatigue:.15})
+  kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
   s.strike=input.kind!=='shot'?'standard':Math.abs(input.spin||0)>.38?'curl':
-    input.power>.73&&input.lift<.18?'drive':s.loft33?'loft':'standard'
+    input.power>.73&&input.lift<.18?'drive':input.lift>.42?'loft':'standard'
   s.strikeSpin=input.spin||0
   fx(s,'kick',s.ball,{contactKind:input.kind,pass:input.kind==='pass',power:input.power,lift:input.lift||0,team:p.team,volley:input.kind==='volley'})
   s.events.push({minute:s.minute,number:p.number,kind:s.kind})
@@ -2517,7 +2509,7 @@ function penaltyGuess(s,angle=0){
 // gets there: he stands near the spot or runs past it.
 function landing33(s,angle,power){
   own62(s,power)
-  const b=s.ball,metres=carry33(power,profile(s,'foot').skill,s.fatigue)
+  const b=s.ball,metres=carry33(power,profile(s,'pass').skill,s.fatigue)
   const x=b.x+Math.sin(angle)*metres,y=b.y-Math.cos(angle)*metres
   let partner=null,best=4.6
   for(const p of s.mates){
@@ -2533,18 +2525,10 @@ function landing33(s,angle,power){
   const rival=Math.min(99,...s.defenders.map(p=>Math.hypot(p.x-x,p.y-y)))
   return {x,y,metres,partner,contested:!!partner&&.34+Math.max(0,rival-.8)/5.8<best/7.6+.12}
 }
-// v66: does a chip with this pull drop into the goal? The flight is measured on the line,
-// halfway between the flattest and the steepest chip.
-function drops66(s,angle,metres){
-  const {x,y}=s.ball,forward=Math.cos(angle)
-  if(!facing65(s,angle))return null
-  const way=y/forward,z=.11+way*Math.tan(.75)*(1-way/metres)
-  return way<metres&&z<2.3?{x:x+y*Math.tan(angle),y:0}:null
-}
 // A chip is named after the place where it comes down: at a partner it is a pass, also
 // in front of the goal; over him and at the goal it is a shot.
 function name66(s,kind,angle,power){
-  if(s.shotOnly||s.passOnly||s.restart==='corner')return kind
+  if(s.shotOnly||s.passOnly)return kind
   const l=landing33(s,angle,power)
   if(l.partner&&l.y>.8)return 'pass'
   return facing65(s,angle)?'shot':kind
@@ -2561,20 +2545,20 @@ function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   else if(kind==='header') return false
   if(s.shotOnly&&kind==='pass')kind='shot'
   if(s.passOnly)kind='pass'
-  if(['shot','volley','pass'].includes(kind)&&chip33(kind,clamp(lift),s.restart==='corner',line66(s.restart)))kind=name66(s,kind,angle,clamp(power))
+  if(chip33(kind,clamp(lift),s.restart==='corner'))kind=name66(s,kind,angle,clamp(power))
   const airborne=s.ball.z>.4 || contact?.air>.55
   if(kind==='shot'&&airborne)kind='volley'
   if(kind==='volley'&&!airborne)kind='shot'
   s.pressure=clamp(1-Math.min(...s.defenders.map(p=>dist(p,s.hero)))/4)
   s.timing=contact?1:clamp(timing)
   s.angle=angle
-  if(kind!=='header'&&kind!=='dribble')own62(s,power)
+  if(kind==='pass')own62(s,power)
   const stats=profile(s,kind)
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Krytyczny błąd','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
   if(contact){
-    s.events.at(-1).contact={...contact,power,angle,lift,spin,...(s.loft33?{chip:true}:{})}
+    s.events.at(-1).contact={...contact,power,angle,lift,spin}
     s.quality=''
     s.received=null
   }
@@ -3008,7 +2992,7 @@ function step(s,dt){
     if(p===s.blocker && s.time-s.blockTime<.28)continue
     if(s.loft33&&s.elapsed<.45&&!reach33(s,p))continue
     if(dist(p,b)<(cut53?speed>18?cut53.block:cut53.cut:speed>18?.44:.68) && b.z<1.84+p.jump){
-      if(speed>(s.foot66&&s.last===h&&s.kind!=='rebound'?17:12)){
+      if(speed>12 && (s.kind!=='pass'||speed>19)){
         fx(s,'block',b,{power:Math.min(1,speed/26)})
         b.vx=.28*b.vx+(b.x<p.x?-1.4:1.4)
         b.vy=Math.abs(b.vy)*.42+1.5
@@ -3157,7 +3141,7 @@ function press(s,dt){
   }
 }
 
-return {SCENARIOS,create,next,landing33,drops66,act,late53,update,miss53,facing65,intent,startRun,offsideLine31,offsideAtKick,press}
+return {SCENARIOS,create,next,landing33,act,late53,update,miss53,facing65,intent,startRun,offsideLine31,offsideAtKick,press}
 })();
 modules.scenarios=(()=>{
 // Highlight catalogue. A setup is a kind of situation plus one value of each
@@ -6591,7 +6575,7 @@ function weatherSound(env,score,cue,info){
 return {duelScale,captureFrame,render,matchSound,weatherSound}
 })();
 modules.contact=(()=>{
-const {stepBall} = modules.physics;
+const {stepBall,CHIP67,UNDER67,WIDE67} = modules.physics;
 const {sweet53,slow53} = modules.real53;
 // The pull points away from the target. Invert the perspective at the ball.
 function pull(dx,dy,limit,ball,project){
@@ -6693,25 +6677,23 @@ function position(path,t,w,h){
   return {x,y:Math.max(r+10,Math.min(h-r-10,y)),r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
 }
 
-// v66: under the ball there is grass, so a finger just below it still digs under it. The
-// ball that lies still leaves the whole sign below it to the finger.
-const under66=(u,v,still)=>v>0&&Math.abs(u)<=.75&&v<=(still?1.36:1.15)
 // All impact coordinates use the last visible ball, not the next simulation frame.
+// v67: the chip is a touch right under the ball: its very bottom and the grass below it.
+// It is lower than any strike, so the falling leaf keeps its whole place on the ball.
+const deep67=ball=>ball.still?1.44:1.3
 function impact(aim,ball,x,y){
-  const u=(x-ball.x)/ball.r
-  let v=(y-ball.y)/ball.r
-  if(u*u+v*v>1){
-    if(!aim.under||!under66(u,v,ball.still))return null
-    v=Math.min(v,.95*Math.sqrt(1-u*u))
-  }
-  const header=aim.kind==='header'
-  const lift=Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
+  const u=(x-ball.x)/ball.r, v=(y-ball.y)/ball.r,off=u*u+v*v>1
+  const header=aim.kind==='header',deep=deep67(ball)
+  const under=!header&&!aim.corner&&v>0&&Math.abs(u)<=WIDE67&&v<=deep&&(off||v>=UNDER67)
+  if(off&&!under)return null
+  const lift=under?CHIP67+(1-CHIP67)*Math.max(0,Math.min(1,(v-UNDER67)/(deep-UNDER67)))
+    :Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
   const incomingSpin=ball.spin??0
   const spin=Math.max(-1,Math.min(1,-1.34*u+incomingSpin*(ball.rebound?.38:.22)))
-  return {...aim,lift,spin,timing:1,contact:{u,v,incomingSpin,air:ball.air??.11}}
+  return {...aim,lift,spin,timing:1,contact:{u,v:Math.min(v,Math.sqrt(1-u*u)),incomingSpin,air:ball.air??.11}}
 }
 
-return {pull,heading65,approach,position,impact}
+return {pull,heading65,approach,position,deep67,impact}
 })();
 modules.strikeView=(()=>{
 const {noticed50} = modules.choice47;
@@ -6825,17 +6807,17 @@ function runs33(c,s,project,time=0){
 }
 // The spot where the ball comes down when it is lofted with this pull. It turns
 // lime when a partner gets there first and amber when a rival is just as close.
-// v66: one ring for a shot and a pass. It is there as long as the chip stays on the pitch
-// or drops into the goal, and goes away when the pull is too long for either.
-function target33(c,s,{x,y,metres,partner,contested,goal},project){
-  if(goal)({x,y}=goal)
-  else if(y<.2||Math.abs(x)>34)return
+// v52: a lofted ball that would come down behind the goal line has no landing spot. The
+// ring stops on the line and says so, instead of hanging in the sky by the scoreboard.
+function target33(c,s,{x,y,metres,partner,contested},project){
+  const b=s.ball,over=y<0&&b.y>0
+  if(over){x=b.x+(x-b.x)*b.y/(b.y-y);y=0;partner=null}
   const [px,py]=project(x,y),[qx]=project(x+1.5,y),[,qy]=project(x,y-1.5)
-  const good=goal||partner,rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=!goal&&contested?'#ffb545':good?lime33:'#ffffff'
+  const rx=Math.max(9,Math.abs(qx-px)),ry=Math.max(4,Math.abs(qy-py)),color=contested?'#ffb545':partner?lime33:'#ffffff'
   c.save()
   c.beginPath()
   c.ellipse(px,py,rx,ry,0,0,tau)
-  c.fillStyle=good?color+'38':'#ffffff1f'
+  c.fillStyle=partner?color+'38':'#ffffff1f'
   c.fill()
   for(const [width,stroke] of [[5,'#04182eb0'],[2.4,color]]){
     c.lineWidth=width
@@ -6845,7 +6827,7 @@ function target33(c,s,{x,y,metres,partner,contested,goal},project){
     c.stroke()
   }
   c.restore()
-  tag33(c,goal?'PODCINKA W BRAMKĘ':'PODCINKA '+Math.round(metres)+' m',px,py-ry-13,good?color:'#071a33e6',good?'#071a33':'#ffffff',13)
+  tag33(c,over?'PODCINKA ZA LINIĘ':'PODCINKA '+Math.round(metres)+' m',px,py-ry-13,partner?color:over?'#ff7a4d':'#071a33e6',partner||over?'#071a33':'#ffffff',13)
 }
 
 // Twelve pentagonal panels on a rotating sphere. Sample seams along great circles.
@@ -7103,8 +7085,7 @@ function strikeFlash(c,mark,ball){
 }
 
 const {sceneLight,turf,precipitation} = modules.weather;
-// Height on the ball, in radii below its middle, where a kick turns into a chip.
-const split66=line=>(line-.095)/.91
+const {WIDE67} = modules.physics;
 // v61: thousands of blades of grass are drawn once, before the first kick. Done
 // at the kick, they held the picture for a moment.
 function lawn61(c,w,h,venue){
@@ -7134,8 +7115,7 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillStyle='white'
   c.shadowBlur=7
   c.shadowColor='#002719'
-  const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':
-    'Dotknij piłki'
+  const title=aim.kind==='header'?'Uderz głową':ball.rebound?'Dobij piłkę':aim.kind==='volley'||contact?.path?.volley?'Uderz z woleja':'Dotknij piłki'
   // White letters disappear on snow: there the words over the grass are dark.
   const onSnow=aim.kind==='header'&&surface?.sky==='snow'
   if(onSnow){c.fillStyle='#081830';c.shadowBlur=0}
@@ -7152,31 +7132,29 @@ function closeup(c,w,h,ball,aim,remaining,contact,dt=1/60){
   c.fillStyle=surface?.sky==='snow'?'#081830':'white'
   c.fillText('MOC  '+Math.round(aim.power*100)+'%',w/2,h*.92)
   football(c,ball,surface?.sky==='snow')
-  if(contact?.split33){
-    // v66: hit below this line, the ball goes over the rivals. A shot and a pass have
-    // one line, one sign and one flight.
-    const low=split66(contact.line66),cut=y+r*low,half=r*Math.sqrt(1-low*low),high=contact.split33==='high'
+  if(contact?.chip67){
+    // The place of the chip: the grass right under the ball, lower than any strike.
+    const edge=Math.asin(WIDE67),size=Math.max(13,Math.min(18,r*.19))
     c.save()
     c.shadowBlur=0
-    c.beginPath()
-    c.arc(x,y,r*.985,Math.asin(low),Math.PI-Math.asin(low))
-    c.closePath()
-    c.fillStyle='#dcff4138'
-    c.fill()
-    c.setLineDash([r*.11,r*.07])
-    for(const [width,color] of [[5,'#061b35b0'],[2.5,lime33]]){
+    c.lineCap='round'
+    for(const [width,color] of [[6,'#061b35b0'],[3,lime33]]){
       c.lineWidth=width
       c.strokeStyle=color
       c.beginPath()
-      c.moveTo(x-half,cut)
-      c.lineTo(x+half,cut)
+      c.arc(x,y,r*1.05,Math.PI/2-edge,Math.PI/2+edge)
       c.stroke()
     }
     c.restore()
-    const size=Math.max(13,Math.min(17,r*.2))
-    const volley=(ball.air??0)>.55&&!contact.path.stationary
-    tag33(c,volley?'WOLEJ':'UDERZENIE',x,y-r-size*1.1,volley?'#ffe07a':'#071a33e6',volley?'#071a33':'#ffffff',size)
-    tag33(c,'PODCINKA',x,y+r+size*1.15,lime33,'#071a33',high?size*1.25:size)
+    tag33(c,'PODCINKA',x,y+r*1.09+size*.8,'#071a33e6',lime33,size)
+  }
+  // A ball in the air at hip height can be struck first time.
+  if(aim.kind!=='header'&&title!=='Uderz z woleja'&&(ball.air??0)>.55&&!contact?.path?.stationary){
+    c.font=Math.round(Math.min(21,w*.055))+'px B, system-ui'
+    c.fillStyle='#ffe07a'
+    c.shadowBlur=6
+    // Over the ball, or under it when the ball is close to the words at the top.
+    c.fillText('WOLEJ',x,y-r*1.25<h*.27?y+r*1.42:y-r*1.25)
   }
   c.restore()
 }
@@ -7292,8 +7270,7 @@ const {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} = mod
 const {endLines} = modules.commentary;
 const {draw47,told47,lines47} = modules.pens47;
 const {clock31,noClock31,at31,tick31,end31,label31} = modules.clock31;
-const {create, press, act, update, next, intent, offsideLine31, landing33, drops66} = modules.game;
-const {line66} = modules.physics;
+const {create, press, act, update, next, intent, facing65, offsideLine31, landing33} = modules.game;
 const {render,captureFrame,duelScale,weatherSound,matchSound} = modules.view;
 const {watch32} = modules.cues32;
 const {pull,approach,position,impact,heading65} = modules.contact;
@@ -8035,7 +8012,7 @@ function finishContact(hit,reason){
     if(career)hit.spin*=state.real53?spin53(state.attrs.technique,state.restart!=='corner'):state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
     if(career&&hit.contact&&!practicing){
       const error=hit.contact.u*.095*(state.challenge||0)
-      hit.angle+=error*(1.4-(career.vision??.5))
+      hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
     }
     if(act(state,hit)&&career){
       state.events.at(-1).origin=origin
@@ -8132,10 +8109,10 @@ canvas.onpointerup=e=>{
   if(state.kind==='incoming'){
     if(!state.guard53?.shot||!state.target)act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
-    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue,line66:line66(state.restart)}
-    // Every ball at the feet goes along the grass or over the rivals, by where it is hit.
-    aim.under=aim.kind!=='header'&&state.restart!=='corner'
-    if(aim.under)contact.split33=state.play33?.high||state.defenders.some(p=>Math.hypot(p.x-state.ball.x,p.y-state.ball.y)<3.6)?'high':'both'
+    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue}
+    // v67: one strike for a shot and a pass. The chip waits right under the ball.
+    aim.corner=state.restart==='corner'
+    contact.chip67=aim.kind!=='header'&&!aim.corner
     document.body.classList.add('contact')
   }
 }
@@ -8164,11 +8141,9 @@ function drawField(){
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const input=readPull(drag.event)
-    // The place where a chip comes down: one ring for a shot and a pass.
-    if(input.kind!=='header'&&state.restart!=='corner'&&input.length>=12){
-      const land=landing33(state,input.angle,input.power)
-      target33(ctx,state,{...land,goal:drops66(state,input.angle,land.metres)},projectBall)
-    }
+    // The place where a high ball comes down helps in the open field. In front of the
+    // goal the picture is one and the same for a shot and a pass.
+    if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12&&!facing65(state,input.angle))target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
     if(input.length>=8)arrow(ctx,projectBall(b.x,b.y,b.z),heading65(input.angle,b,projectBall),input.drawn,input.power)
   })
   $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''

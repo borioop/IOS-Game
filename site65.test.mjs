@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync,statSync} from 'node:fs'
 const at=p=>new URL('docs/'+p,import.meta.url),read=p=>readFileSync(at(p),'utf8')
-const pages=['index.html','en/index.html','prywatnosc/index.html','en/privacy/index.html','pomoc/index.html','en/support/index.html','404.html']
+const pages=['index.html','pl/index.html','en/index.html','prywatnosc/index.html','en/privacy/index.html','pomoc/index.html','en/support/index.html','404.html']
 test('strona: domena i plik reklamowy są na miejscu',()=>{
  assert.equal(read('CNAME').trim(),'one-touch-game.pl');assert.ok(existsSync(at('.nojekyll')))
  assert.equal(read('app-ads.txt'),readFileSync(new URL('appstore/app-ads.txt',import.meta.url),'utf8'))
@@ -15,8 +15,10 @@ test('strona: każdy plik i odnośnik istnieje, nic nie prowadzi do obcych serwe
  }
 })
 test('strona: angielska wersja nie ma polskich słów, a polska mówi o tym samym',()=>{
- for(const p of pages.filter(p=>p.startsWith('en/'))){const h=read(p).replace(/<a class="lang"[^]*?<\/a>|lang="pl">Polski/g,'').replace(/<[^>]*>/g,' ');assert.ok(!/[ąćęłńśźż]/i.test(h),p+' '+h.match(/.{0,30}[ąćęłńśźż].{0,30}/i))}
- const parts=p=>(read(p).match(/<(section|article|details|li)\b/g)||[]).length;assert.equal(parts('index.html'),parts('en/index.html'))
+ for(const p of pages.filter(p=>p.startsWith('en/')||p==='index.html')){const h=read(p).replace(/<a class="lang"[^]*?<\/a>|lang="pl">Polski/g,'').replace(/<[^>]*>/g,' ');assert.ok(!/[ąćęłńśźż]/i.test(h),p+' '+h.match(/.{0,30}[ąćęłńśźż].{0,30}/i))}
+ const parts=p=>(read(p).match(/<(section|article|details|li)\b/g)||[]).length;assert.ok(parts('index.html')>10);assert.equal(parts('index.html'),parts('pl/index.html'))
+ // v67: English stands at the main address and the old one leads there.
+ assert.match(read('index.html'),/<html lang="en">/);assert.match(read('pl/index.html'),/<html lang="pl">/);assert.match(read('en/index.html'),/http-equiv="refresh" content="0;url=\/"/)
 })
 test('strona: lekka na telefonie i bez prywatnych danych',()=>{
  assert.ok(statSync(at('img/dotyk-m.webp')).size<160e3);for(const f of ['gol-pl','gol-en','wolny-pl','wolny-en'])assert.ok(statSync(at('film/'+f+'.mp4')).size<1.6e6)

@@ -55,7 +55,7 @@ test('Parry follows through towards the flank, releases the ball and recovers',(
 
 test('A soft centre shot plays the catch before ending the attack',()=>{
   const s=create()
-  act(s,{kind:'shot',angle:0,power:.4,lift:.3})
+  act(s,{kind:'shot',angle:0,power:.3,lift:.6})
   for(let i=0;i<360 && s.phase==='flight';i++)update(s,1/120)
   assert.equal(s.phase,'catch')
   const tick=n=>{for(let i=0;i<n;i++)update(s,1/120)}

@@ -1,6 +1,6 @@
 // v49 in the browser: a question with its risks, a promise and the news after it,
 // the ban in the dressing room and 1164 medals. node release49-smoke.cjs [folder]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,resume}=await import('./career.mjs'),{script49}=await import('./script49.mjs'),{ask49,state49}=await import('./events49.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

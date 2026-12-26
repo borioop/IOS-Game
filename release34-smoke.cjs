@@ -1,7 +1,7 @@
 // The app build in a browser: pages, images and sounds come as separate files,
 // the match opens from its own page, sounds play and the hub returns.
 // node release34-smoke.cjs [directory for screenshots]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http')
 const types={'.svg':'image/svg+xml','.html':'text/html','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.pcm':'application/octet-stream'}

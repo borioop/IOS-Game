@@ -1,6 +1,6 @@
 // v47: a knockout tie on the match page: extra time, the kick of the player and
 // the board of the shoot-out, then the briefing and the reasons in the career.
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,settle,setup}=await import('./career.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

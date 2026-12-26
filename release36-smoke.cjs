@@ -1,6 +1,6 @@
 // Real browser check of v36: every screen shows its own photos, all of them load
 // and nothing sticks out. node release36-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

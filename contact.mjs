@@ -1,4 +1,4 @@
-import {stepBall} from './physics.mjs'
+import {stepBall,CHIP67,UNDER67,WIDE67} from './physics.mjs'
 import {sweet53,slow53} from './real53.mjs'
 // The pull points away from the target. Invert the perspective at the ball.
 export function pull(dx,dy,limit,ball,project){
@@ -100,20 +100,18 @@ export function position(path,t,w,h){
   return {x,y:Math.max(r+10,Math.min(h-r-10,y)),r,ground,turn:value('turn'),roll:value('roll'),spin:value('spin'),rebound:path.rebound,air:value('z')}
 }
 
-// v66: under the ball there is grass, so a finger just below it still digs under it. The
-// ball that lies still leaves the whole sign below it to the finger.
-const under66=(u,v,still)=>v>0&&Math.abs(u)<=.75&&v<=(still?1.36:1.15)
 // All impact coordinates use the last visible ball, not the next simulation frame.
+// v67: the chip is a touch right under the ball: its very bottom and the grass below it.
+// It is lower than any strike, so the falling leaf keeps its whole place on the ball.
+export const deep67=ball=>ball.still?1.44:1.3
 export function impact(aim,ball,x,y){
-  const u=(x-ball.x)/ball.r
-  let v=(y-ball.y)/ball.r
-  if(u*u+v*v>1){
-    if(!aim.under||!under66(u,v,ball.still))return null
-    v=Math.min(v,.95*Math.sqrt(1-u*u))
-  }
-  const header=aim.kind==='header'
-  const lift=Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
+  const u=(x-ball.x)/ball.r, v=(y-ball.y)/ball.r,off=u*u+v*v>1
+  const header=aim.kind==='header',deep=deep67(ball)
+  const under=!header&&!aim.corner&&v>0&&Math.abs(u)<=WIDE67&&v<=deep&&(off||v>=UNDER67)
+  if(off&&!under)return null
+  const lift=under?CHIP67+(1-CHIP67)*Math.max(0,Math.min(1,(v-UNDER67)/(deep-UNDER67)))
+    :Math.max(0,Math.min(1,(header ? .25 : .095)+v*.91))
   const incomingSpin=ball.spin??0
   const spin=Math.max(-1,Math.min(1,-1.34*u+incomingSpin*(ball.rebound?.38:.22)))
-  return {...aim,lift,spin,timing:1,contact:{u,v,incomingSpin,air:ball.air??.11}}
+  return {...aim,lift,spin,timing:1,contact:{u,v:Math.min(v,Math.sqrt(1-u*u)),incomingSpin,air:ball.air??.11}}
 }

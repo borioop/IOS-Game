@@ -1,7 +1,7 @@
 // Real browser check of v33: the club page in chapters, a lob over a pressing
 // rival played with a finger, the badge after it and the ball on the net roof.
 // node release33-smoke.cjs [width] [height]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{
@@ -96,10 +96,10 @@ const fs=require('node:fs')
   if(!attempt)await snap('pass-pull')
   await send('touchEnd')
   await p.waitForFunction(()=>{const b=game.contact?.ball;return b&&b.x>b.r&&b.x<innerWidth-b.r&&b.y>b.r})
-  assert.equal(await p.evaluate(()=>game.contact.split33),'high')
+  assert.equal(await p.evaluate(()=>game.contact.chip67),true)
   if(!attempt)await snap('pass-contact')
   const ball=await p.evaluate(()=>{const b=game.contact.ball;return b&&[b.x,b.y,b.r]})
-  await send('touchStart',ball[0],ball[1]+ball[2]*.45);await send('touchEnd')
+  await send('touchStart',ball[0],ball[1]+ball[2]*1.12);await send('touchEnd')
   await p.waitForFunction(()=>game.state.phase==='end'||!!game.feed||game.state.pass33)
   done=await p.evaluate(()=>game.state.pass33&&{...game.state.pass33})
  }

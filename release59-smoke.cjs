@@ -1,6 +1,6 @@
 // v59: every main page and a match on four tablets, standing and lying.
 // node release59-smoke.cjs [folder for pictures] [sizes, e.g. 744x1133,1180x820]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const {career35,players35}=await import('./bot35.mjs'),{c:base}=career35(players35.good,1,1),report=structuredClone(base.report)

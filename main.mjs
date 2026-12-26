@@ -5,8 +5,7 @@ import {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} from
 import {endLines} from './commentary.mjs'
 import {draw47,told47,lines47} from './pens47.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
-import {create, press, act, update, next, intent, offsideLine31, landing33, drops66} from './game.mjs'
-import {line66} from './physics.mjs'
+import {create, press, act, update, next, intent, facing65, offsideLine31, landing33} from './game.mjs'
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact,heading65} from './contact.mjs'
@@ -748,7 +747,7 @@ function finishContact(hit,reason){
     if(career)hit.spin*=state.real53?spin53(state.attrs.technique,state.restart!=='corner'):state.restart!=='corner' ? .52+.48*state.attrs.technique:.3+.7*state.attrs.technique
     if(career&&hit.contact&&!practicing){
       const error=hit.contact.u*.095*(state.challenge||0)
-      hit.angle+=error*(1.4-(career.vision??.5))
+      hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
     }
     if(act(state,hit)&&career){
       state.events.at(-1).origin=origin
@@ -845,10 +844,10 @@ canvas.onpointerup=e=>{
   if(state.kind==='incoming'){
     if(!state.guard53?.shot||!state.target)act(state,{...aim,angle:Math.atan2(aim.dx,-aim.dy)})
   }else{
-    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue,line66:line66(state.restart)}
-    // Every ball at the feet goes along the grass or over the rivals, by where it is hit.
-    aim.under=aim.kind!=='header'&&state.restart!=='corner'
-    if(aim.under)contact.split33=state.play33?.high||state.defenders.some(p=>Math.hypot(p.x-state.ball.x,p.y-state.ball.y)<3.6)?'high':'both'
+    contact={aim,path:approach(state,aim.kind,aim.power),time:0,taps:[],venue:state.venue}
+    // v67: one strike for a shot and a pass. The chip waits right under the ball.
+    aim.corner=state.restart==='corner'
+    contact.chip67=aim.kind!=='header'&&!aim.corner
     document.body.classList.add('contact')
   }
 }
@@ -877,11 +876,9 @@ function drawField(){
     if(!drag||state.phase!=='aim'||drag.base)return
     const b=state.ball
     const input=readPull(drag.event)
-    // The place where a chip comes down: one ring for a shot and a pass.
-    if(input.kind!=='header'&&state.restart!=='corner'&&input.length>=12){
-      const land=landing33(state,input.angle,input.power)
-      target33(ctx,state,{...land,goal:drops66(state,input.angle,land.metres)},projectBall)
-    }
+    // The place where a high ball comes down helps in the open field. In front of the
+    // goal the picture is one and the same for a shot and a pass.
+    if(input.kind==='pass'&&state.restart!=='corner'&&input.length>=12&&!facing65(state,input.angle))target33(ctx,state,landing33(state,input.angle,input.power),projectBall)
     if(input.length>=8)arrow(ctx,projectBall(b.x,b.y,b.z),heading65(input.angle,b,projectBall),input.drawn,input.power)
   })
   $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''

@@ -1,6 +1,6 @@
 // v66: the free evening is one question with three clear answers: the loved ones, the
 // team or a course. node release66-smoke.cjs [folder for pictures]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),path=require('node:path')
 ;(async()=>{
  const {rookie,sign}=await import('./career.mjs'),dir=process.argv[2],b=await chromium.launch(),errors=[],web=path.join(__dirname,'ios/Web')
  const make=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);Object.assign(c,{event:false,age:20,cash:9000,energy:90,played:14,salary:900,life:{since:1,turn:-5}});return c}

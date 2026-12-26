@@ -1,6 +1,6 @@
 // Real browser check of v35: the club from childhood, companies, parts of a point
 // in training and the summary of a season. node release35-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

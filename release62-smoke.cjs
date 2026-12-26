@@ -1,6 +1,6 @@
 // v62: the pay is chosen, the bar at the top never leaves, a second training for an
 // advert, everything that waits on the first screen and the level of the club.
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {settle,trainingKey}=await import('./career.mjs'),{career35,players35}=await import('./bot35.mjs'),{shopAction,catalog}=await import('./shop.mjs'),{wait62}=await import('./todo51.mjs'),{day58}=await import('./day58.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

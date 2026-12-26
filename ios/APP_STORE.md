@@ -6,7 +6,7 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 
 | Pole (limit) | Polski | English |
 |---|---|---|
-| Nazwa (30) | One-Touch: Kariera Piłkarza | One-Touch: Football Career |
+| Nazwa (30) | One-Touch: Football Career | One-Touch: Football Career |
 | Podtytuł (30) | Boisko, relacje, życie | Pitch, relationships, life |
 | Słowa kluczowe (100 bajtów) | piłka nożna,futbol,kariera,piłkarz,liga,transfer,trener,symulator,puchar,gol,offline | soccer,footballer,player,league,transfer,coach,simulator,cup,goal,striker,life,offline |
 
@@ -44,7 +44,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Kariera wędruje między urządzeniami przez iCloud, a 44 osiągnięcia i cztery rankingi czekają w Game Center. Na iPadzie gra wykorzystuje cały ekran, w pionie i w poziomie.
 >
 > UCZCIWIE
-> Nie kupisz tu zwycięstwa. Reklamę zobaczysz tylko wtedy, gdy o nią poprosisz. Gra działa bez internetu i bez konta, po polsku i po angielsku.
+> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku i po angielsku.
 >
 > Kluby, rozgrywki i zawodnicy są zmyśleni.
 
@@ -72,7 +72,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 >
 > FAIR PLAY
-> You cannot buy a win here. You see an advert only when you ask for one. The game works offline and without an account, in English and Polish.
+> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English and Polish.
 >
 > Clubs, competitions and players are fictional.
 
@@ -99,7 +99,7 @@ Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node apps
 | Alkohol, tytoń, narkotyki | rzadko, łagodnie | Pytanie o nieznany proszek i kontrolę antydopingową |
 | Hazard, zakłady, skrzynki losowe | brak | Jest tylko fabularna próba ustawienia meczu. Wzięcie koperty kończy się karą albo szantażem |
 | Dostęp do internetu, czat, treści użytkowników | brak | Nie ma takich funkcji |
-| Reklamy | tak | Dobrowolne, w kategorii „dla wszystkich” |
+| Reklamy | tak | Dobrowolne z nagrodą i krótka co pięć meczów od drugiego sezonu, w kategorii „dla wszystkich” |
 | Zakupy w aplikacji | nie są pytaniem o wiek | Nie ma losowych skrzynek; kupujący widzi dokładnie, co dostaje |
 
 Odpowiedzi są już wpisane do szkicu (`node ios/rating.mjs <folder>`). Apple wyliczyło z nich **12+**. Właściciel może je zmienić przed wysłaniem: App Store Connect → Informacje o aplikacji → Klasyfikacja wiekowa.
@@ -112,6 +112,8 @@ O tym, co trafia do paczki, decyduje wiersz w `ios/TESTFLIGHT`:
 
 - `Reklamy: próbne`: testerzy widzą reklamy próbne Google. Klikanie prawdziwych reklam we własnej grze grozi blokadą konta AdMob, dlatego tak jest na czas testów.
 - `Reklamy: prawdziwe`: **ustawić przed paczką do App Store.** Inaczej gra w sklepie nic nie zarobi. `ios/send.mjs` wypisuje, które reklamy są w paczce.
+
+Reklama między meczami ma osobny kod `ADMOB_BREAK`. Dla Release jest pusty, dopóki właściciel nie utworzy w AdMob jednostki **pełnoekranowej**. Bez kodu gra po prostu jej nie pokazuje.
 
 Zostało:
 
@@ -142,7 +144,7 @@ Zostało:
 3. Bez Maca: wpisz trzy sekrety z `ios/README.md` i zmień plik `ios/TESTFLIGHT`. Na Macu: w Xcode wybierz **Any iOS Device**, potem **Product → Archive → Distribute App → App Store Connect**.
 4. Każda następna wysyłka potrzebuje wyższego `CURRENT_PROJECT_VERSION`.
 5. W TestFlight dodaj siebie, a potem grupę graczy. Przez co najmniej kilka dni sprawdzajcie zapis, baterię, wibracje, dźwięk i trudność.
-6. Popraw błędy, wyślij do recenzji i w notatce napisz: „Gra działa bez konta. Reklama z nagrodą pojawia się w raporcie po meczu, dopiero po dotknięciu przycisku”.
+6. Popraw błędy, wyślij do recenzji i w notatce napisz: „Gra działa bez konta. Reklama z nagrodą pojawia się w raporcie po meczu, dopiero po dotknięciu przycisku. Krótka reklama między meczami pojawia się od drugiego sezonu, co pięć meczów”.
 
 ## 7. Prawa i licencje
 

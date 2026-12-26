@@ -18,7 +18,7 @@ function passAhead(s){
   // With no lane along the grass the way out is over the rivals (v33).
   if(lane(m)<3.4){
     const free=ahead.sort((p,q)=>alone(q)-alone(p))[0],far=Math.hypot(free.x-b.x,free.y-b.y)
-    return act(s,{kind:'pass',angle:Math.atan2(free.x-b.x,b.y-free.y),power:(far/.98-6)/39,lift:.55})
+    return act(s,{kind:'pass',angle:Math.atan2(free.x-b.x,b.y-free.y),power:(far/.98-6)/39,lift:.95})
   }
   return act(s,{kind:'shot',angle,power:.3+d/60})
 }

@@ -1,7 +1,7 @@
 // Real browser check of v39: celebrations in the profile and after a goal, the poster
 // of a final, the speech, the choreography in the stands and the headline of the report.
 // node release39-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

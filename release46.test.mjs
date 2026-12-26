@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {rookie,sign,settle,resume,skip} from './career.mjs'
 import {account} from './world.mjs'
-import {offer46,double46,adverts46} from './ads46.mjs'
+import {offer46,double46,adverts46,due67,count67,every67} from './ads46.mjs'
 import {career35,players35} from './bot35.mjs'
 const player=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;return c}
 const play=(c,seed=5,more={})=>{c.seed=seed;const r={seed,score:[2,1],goals:2,assists:1,success:5,rating:8,passes:5,completedPasses:4,shots:4,onTarget:3,minutes:90,energyUsed:20,actions:[],timeline:[],...more};assert.ok(settle(c,r));return r}
@@ -49,11 +49,25 @@ test('adverts bring comfort, not results',()=>{
   const top=x=>x.years.find(y=>y.tier===1)?.season||7
   assert.ok(Math.abs(top(free)-top(paid))<=1,[top(free),top(paid)].join())
 })
-test('the app: one rewarded advert, asked for by the player, without tracking',()=>{
+test('the app: a rewarded advert asked for by the player, a short one between matches, no tracking',()=>{
   const swift=readFileSync('ios/Rewards.swift','utf8'),plist=readFileSync('ios/Info.plist','utf8'),page=readFileSync('hub.mjs','utf8')
   assert.match(swift,/maxAdContentRating = \.general/);assert.match(swift,/publisherPrivacyPersonalizationState = \.disabled/)
-  assert.doesNotMatch(swift,/Interstitial|BannerView|AppOpenAd|ATTrackingManager/)
+  assert.doesNotMatch(swift,/BannerView|AppOpenAd|ATTrackingManager/)
   assert.doesNotMatch(plist,/NSUserTrackingUsageDescription/);assert.match(plist,/GADApplicationIdentifier/)
   // The advert starts from two buttons and nowhere else: pay and second training.
   assert.equal(page.match(/watch46\(\(\)=>/g).length,2);assert.equal(page.match(/adverts\.watch\(\)/g).length,1)
+})
+// v67, the owner's decision: a short advert once in five matches, from the second season.
+test('the advert between matches: not in the first season, every fifth match, never right after a rewarded one',()=>{
+  const run=(season,played,pay=()=>false)=>{const c={stage:'report',season},shown=[]
+    for(let i=1;i<=played;i++){c.report={seed:i,...(pay(i)?{pay46:10}:{})}
+      if(due67(c)){shown.push(i);c.rest67=-1}
+      count67(c)}
+    return shown.join()}
+  assert.equal(every67,5);assert.equal(run(1,30),'');assert.equal(run(2,21),'5,10,15,20')
+  assert.equal(run(2,12,i=>i===5),'6,11');assert.equal(run(2,12,()=>true),'6,12')
+  // A match watched from the stands does not count.
+  const c={stage:'report',season:3,rest67:4,report:{seed:1,skipped:true}};assert.equal(due67(c),false);count67(c);assert.equal(c.rest67,4)
+  // No advert at hand: the next match asks again.
+  c.report={seed:2};assert.equal(due67(c),true);count67(c);assert.equal(c.rest67,5);assert.equal(due67(c),true)
 })

@@ -1,6 +1,6 @@
 // v58: the task of the day on the first screen, in the club, after a match and
 // after a free evening, and the way back after a longer break.
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs'),{day58,days58,note58}=await import('./day58.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

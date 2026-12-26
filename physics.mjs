@@ -4,7 +4,7 @@ export const BAR=2.50
 const R = .11, FRAME = R + .06
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi, x))
 const strikes = {
-  shot: [10,24,.66], pass: [4,20,.66], dribble: [3,5,0], header: [8,14,.60],
+  shot: [10,24,.66], dribble: [3,5,0], header: [8,14,.60],
   // A clean volley carries more pace, but contact under the centre balloons it.
   volley: [12,26,.74]
 }
@@ -14,21 +14,17 @@ function note(b,kind,extra) {
   if (b.hits) b.hits.push({kind,x:b.x,y:b.y,z:b.z,...extra})
 }
 
-// v33: a ball struck clearly under its middle is a chip. It leaves the grass at
-// 32 to 53 degrees, so it clears a rival who is closing in, and the power sets
-// where it comes down instead of how fast it flies.
-// v66: a shot and a pass are one and the same kick. Only the pull and the place of the
-// touch decide about the flight, never the name the game gives to it afterwards. A dead
-// ball in front of a wall has its line lower, so a strike can still clear the wall.
-export const CHIP66=.45,FREE66=.7
-export const line66=restart=>restart==='free'?FREE66:CHIP66
-const foot66=['shot','volley','pass']
-export const chip33=(kind,lift,corner,line=CHIP66)=>foot66.includes(kind)&&!corner&&lift>=line
-// A short arrow plays a calm ball. From six tenths of the pull it is the full strike.
-function pace66(power,air){
-  const p=clamp(power),t=clamp((p-.2)/.4),k=t*t*(3-2*t)
-  return (4+20*p)*(1-k)+(air?12+26*p:10+24*p)*k
-}
+// v33: a ball scooped from below is a chip. It leaves the grass at 32 to 53 degrees,
+// so it clears a rival who is closing in, and the power sets where it comes down
+// instead of how fast it flies.
+// v67: a pass is struck exactly like a shot: along the grass, with a curl, with the
+// falling leaf from low on the ball. The chip lies lower still, right under the ball.
+// Where it is touched, in radii of the ball below its middle and to each side.
+export const CHIP67=.92
+export const UNDER67=.9
+export const WIDE67=.55
+const foot67=['shot','volley','pass']
+export const chip33=(kind,lift,corner)=>foot67.includes(kind)&&!corner&&lift>=CHIP67
 export function carry33(power,skill=.85,fatigue=0){
   return (6+39*clamp(power))*(.93+.07*clamp(skill))*(1-.1*clamp(fatigue))
 }
@@ -56,10 +52,10 @@ export function drop33(b,z=.11){
   return {x:b.x+b.vx*t*slow,y:b.y+b.vy*t*slow,t}
 }
 
-export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false,line=CHIP66,air=kind==='volley'}={}) {
-  const struck = foot66.includes(kind)
-  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[struck?air?'volley':'shot':kind] ?? strikes.pass
-  let speed = (struck&&!corner ? pace66(power,air) : base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
+export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind='shot',corner=false,air=kind==='volley'}={}) {
+  const struck = foot67.includes(kind)
+  const [base,gain,maxPitch] = corner ? [6,29,.83] : strikes[struck?air?'volley':'shot':kind]
+  let speed = (base + gain*clamp(power)) * (.8 + .2*clamp(skill)) * (1-.24*clamp(fatigue))
   const heading = kind === 'header'
   // High contact settings flatten out: a ball struck far under its centre is
   // not launched at a steep angle but carries a dipping, falling-leaf flight.
@@ -69,9 +65,9 @@ export function kick(b, {angle=0,power=.8,lift=0,spin=0,skill=.85,fatigue=0,kind
   b.flutter=struck&&!corner?clamp((l-.23)/.1)*clamp((power-.83)/.17)*clamp(1-Math.abs(spin)/.11):0
   b.turn=0
   b.airTime = 0
-  const chip=chip33(kind,l,corner,line)
+  const chip=chip33(kind,l,corner)
   if(chip){
-    pitch=.56+.37*clamp((l-line)/(1-line))
+    pitch=.56+.37*clamp((l-CHIP67)/(1-CHIP67))
     speed=chipSpeed(carry33(power,skill,fatigue),pitch)
     b.dip=b.flutter=0
   }

@@ -1,6 +1,6 @@
 // The build for the iPhone, from edge to edge: nothing hides behind the cutout or
 // the home bar, on any page and through a whole match. node release45-smoke.cjs [directory]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const dir=process.argv[2],web=path.join(__dirname,'ios/Web/')
 const types={html:'text/html',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',mp3:'audio/mpeg',pcm:'application/octet-stream'}
 // name, width, height, cutout, home bar
@@ -91,7 +91,7 @@ const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPh
    assert.equal(await p.evaluate(()=>getComputedStyle(document.body,':before').display),'none')
    // Letters drawn on the canvas are not on the page, so their places are written down. Those that fly with the ball may leave the screen.
    await f.evaluate(()=>{window.drawn45=[];const C=CanvasRenderingContext2D.prototype,draw=C.fillText
-    C.fillText=function(t,x,y,...r){if(this.canvas.isConnected){const q=this.getTransform().transformPoint(new DOMPoint(x,y)),k=innerWidth/this.canvas.width;if(!/^\d*$|^ONE TOUCH$|^PODCINKA|^UDERZENIE|^WOLEJ/.test(t))drawn45.push([t,q.y*k])}return draw.call(this,t,x,y,...r)}})
+    C.fillText=function(t,x,y,...r){if(this.canvas.isConnected){const q=this.getTransform().transformPoint(new DOMPoint(x,y)),k=innerWidth/this.canvas.width;if(!/^\d*$|^ONE TOUCH$|^PODCINKA|^WOLEJ/.test(t))drawn45.push([t,q.y*k])}return draw.call(this,t,x,y,...r)}})
    const start=Date.now(),seen={},bad=new Set();let done=false
    while(Date.now()-start<75000){
     if(await p.evaluate(()=>!document.querySelector('main').hidden)){done=true;break}

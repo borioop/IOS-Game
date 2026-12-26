@@ -11,7 +11,7 @@ const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.
 // The first ten in the order proposed to the owner.
 export const ten=['02','22','01','05','06','21','33','31','19','24']
 export const sizes=[['APP_IPHONE_67','appstore/galeria/'],['APP_IPAD_PRO_3GEN_129','appstore/galeria/ipad/']]
-const names={pl:'One-Touch: Kariera Piłkarza','en-GB':'One-Touch: Football Career'}
+const names={pl:'One-Touch: Football Career','en-GB':'One-Touch: Football Career'}
 export function texts(md=readFileSync(join(root,'ios/APP_STORE.md'),'utf8')){
   const row=n=>md.match(new RegExp('^\\| '+n+' [^|]*\\|([^|]+)\\|([^|]+)\\|','m')).slice(1).map(x=>x.trim())
   // A title in bold, then the Polish quote and the English one.

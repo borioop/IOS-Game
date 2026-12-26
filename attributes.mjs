@@ -4,9 +4,7 @@ export const defaults = Object.freeze({
   vision: .8, finishing: .8, passing: .8, dribbling: .8,
   composure: .8, stamina: .8, heading: .8, weakFoot: .8, positioning: .8
 })
-const specialty = { dribble: 'dribbling', header: 'heading' }
-// v66: one foot for a shot, a volley and a pass.
-const foot = ['foot','shot','pass','volley']
+const specialty = { shot: 'finishing', pass: 'passing', dribble: 'dribbling', header: 'heading' }
 const unit = value => Math.max(0, Math.min(1, value))
 
 export function profile(state, kind) {
@@ -17,7 +15,7 @@ export function profile(state, kind) {
   const weakerSide = kind === 'header' ? 0 : unit((state.leftFoot?1:-1)*(state.angle ?? 0) / .55)
   const technique = rating('technique')
   const ability = .55 * unit(state.skill ?? .8)
-    + .2 * (foot.includes(kind) ? (rating('finishing')+rating('passing'))/2 : rating(specialty[kind] ?? 'technique'))
+    + .2 * rating(specialty[kind] ?? 'technique')
     + .15 * technique + .1 * rating('strength')
   const skill = ability * (1 - pressure * (.32 - .24 * rating('composure')))
     * (1 - timingError * (.55 - .3 * technique))

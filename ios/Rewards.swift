@@ -4,12 +4,15 @@ import GoogleMobileAds
 import UserMessagingPlatform
 #endif
 
-// The only advert of the game: a rewarded one, and only after the player asks
-// for it. Nothing is loaded and nobody is asked for consent before that tap.
+// Two adverts. The rewarded one appears only after the player asks for it. Since v67 a
+// short one stands between two matches, once in five from the second season; the page
+// keeps the count (ads46.mjs) and One Touch Pro takes it away.
 //
 // The page waits for one word:
+//   ready   the short advert is loaded
+//   ask     this country wants a question about data first
 //   earned  the advert was watched to the end, the network confirmed the reward
-//   closed  the player left earlier or cancelled
+//   closed  the player left earlier or cancelled; the short advert has been shown
 //   none    no advert, no internet or no consent to load one
 @MainActor
 final class Rewards: NSObject {
@@ -31,6 +34,14 @@ final class Rewards: NSObject {
     private let unit = Bundle.main.object(forInfoDictionaryKey: "RewardedAdUnit") as? String ?? ""
     private var started = false
     private var advert: RewardedAd?
+    // The short advert is loaded while the player reads the report of a match, so the
+    // way on never waits for the network. A loaded one is good for an hour.
+    private let pause = Bundle.main.object(forInfoDictionaryKey: "BreakAdUnit") as? String ?? ""
+    private var short: InterstitialAd?
+    private var shown: InterstitialAd?
+    private var loaded = Date.distantPast
+    private var loading = false
+    private var asking = false
     #endif
 
     func handle(_ order: String, from host: UIViewController?, reply: @escaping Reply) {
@@ -40,6 +51,13 @@ final class Rewards: NSObject {
             self.reply = reply
             ticket += 1
             watch(from: host, ticket: ticket)
+        case "prepare":
+            prepare(reply)
+        case "rest":
+            guard self.reply == nil else { return reply("none") }
+            self.reply = reply
+            ticket += 1
+            rest(from: host)
         case "cancel":
             finish("closed")
             reply("")
@@ -78,6 +96,42 @@ final class Rewards: NSObject {
             } catch {
                 if ticket == self.ticket { finish("none") }
             }
+        }
+    }
+
+    private func prepare(_ reply: @escaping Reply) {
+        if short != nil, -loaded.timeIntervalSinceNow < 3000 { return reply("ready") }
+        guard !pause.isEmpty, !loading else { return reply("none") }
+        loading = true
+        short = nil
+        Task {
+            defer { loading = false }
+            let info = ConsentInformation.shared
+            try? await info.requestConsentInfoUpdate(with: RequestParameters())
+            asking = !info.canRequestAds && info.consentStatus == .required
+            guard info.canRequestAds else { return reply(asking ? "ask" : "none") }
+            start()
+            short = try? await InterstitialAd.load(with: pause, request: Request())
+            loaded = Date()
+            reply(short == nil ? "none" : "ready")
+        }
+    }
+
+    private func rest(from host: UIViewController?) {
+        guard let host else { return finish("none") }
+        if let advert = short {
+            short = nil
+            shown = advert
+            advert.fullScreenContentDelegate = self
+            return advert.present(from: host)
+        }
+        guard asking else { return finish("none") }
+        // The question alone. The advert comes after another match.
+        asking = false
+        UserDefaults.standard.set(true, forKey: "adverts.used")
+        Task {
+            _ = await consent(from: host)
+            finish("none")
         }
     }
 
@@ -120,6 +174,8 @@ final class Rewards: NSObject {
     }
     #else
     private func watch(from host: UIViewController?, ticket: Int) { finish("none") }
+    private func prepare(_ reply: @escaping Reply) { reply("none") }
+    private func rest(from host: UIViewController?) { finish("none") }
     private func options(_ reply: @escaping Reply) { reply("") }
     private func privacy(from host: UIViewController?) {}
     #endif
@@ -129,12 +185,14 @@ final class Rewards: NSObject {
 extension Rewards: FullScreenContentDelegate {
     func adDidDismissFullScreenContent(_ ad: any FullScreenPresentingAd) {
         advert = nil
+        shown = nil
         // Silent after "earned": the answer has been given already.
         finish("closed")
     }
 
     func ad(_ ad: any FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: any Error) {
         advert = nil
+        shown = nil
         finish("none")
     }
 }

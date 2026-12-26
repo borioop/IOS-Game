@@ -1,7 +1,7 @@
 // v65: the tablet in columns that end together, the same page on a phone afterwards; the
 // personality chosen by the player; the banner of an achievement in its colours.
 // node pad65-smoke.cjs [folder for pictures]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),path=require('node:path')
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs'),dir=process.argv[2],b=await chromium.launch(),errors=[],web=path.join(__dirname,'ios/Web')
  const {c:base}=career35(players35.good,2,1),report=structuredClone(base.report)

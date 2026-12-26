@@ -228,5 +228,8 @@ Dobry mecz nie obniża żadnego paska (`good65` w `risk54.mjs`). Trybuny: `crowd
 ## v66
 Wolny wieczór ma jedno pytanie i trzy pola (`doors66` i `eve66` w `hub.mjs`): bliscy, drużyna (`roomPanel38`) i nauka. Z Relacji prowadzi tam `roomLink66`. Terminarz (`ahead63Panel`) stoi w wynikach rozgrywek nad „Nasze wyniki”. Strzał, wolej i podanie mają jeden lot: `kick` w `physics.mjs` (`pace66`, `CHIP66`, dla wolnych `FREE66`), a nazwę podcince nadaje miejsce spadania (`name66` w `game.mjs`). Bramkarz wraca pod podcinkę w `under66`. Pierścień: `landing33`, `drops66`, `target33`. Testy: `release66.test.mjs`, `release66-smoke.cjs`, `chip66-smoke.cjs`. Opis: `AUDYT-v66.md`.
 
+## v67
+Lot piłki jest z wersji sprzed v66 i wspólny dla strzału i podania; podcinkę daje dopiero spód piłki (`CHIP67`, `UNDER67`, `WIDE67` w `physics.mjs`, `deep67` w `contact.mjs`). Wskaźniki szatni: `gauge67.mjs`. Gra startuje po angielsku (`lang` w `hub.mjs`), kraj podpowiada `land67`. Próby w przeglądarce z polskim ustawieniem wybierają polski przez `polish67.cjs`. Reklama między meczami: `due67` i `count67` w `ads46.mjs`, `prepare` i `rest` w `ios/Rewards.swift`, kod jednostki `ADMOB_BREAK`. Opis: `AUDYT-v67.md`.
+
 ## Strona one-touch-game.pl
 Strona stoi w `docs/` i serwuje ją GitHub Pages z tej gałęzi. Buduje ją `node appstore/strona/build.mjs` (tekst w dwóch językach, prywatność z `legal51.mjs`, pomoc), wygląd jest w `style.css`, ruch w `site.js`. Po premierze zmień `live` na `true`: przyciski prowadzą wtedy do App Store. Zdjęcia: `obrazy.py`, nagrania meczu: `film.cjs`, obrazek do udostępniania: `og.cjs`. Przegląd: `node appstore/strona/sprawdz.cjs [folder]` i `site65.test.mjs`.

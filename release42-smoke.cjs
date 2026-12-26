@@ -1,6 +1,6 @@
 // Real browser check of v42: an old save opens with the fictional names in every
 // table, and the longest of them fit a narrow phone. node release42-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

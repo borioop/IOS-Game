@@ -677,7 +677,7 @@ Więcej goli i asyst w lidze niż|More goals and assists in the league than
 Kibice +8, sponsorzy|Fans +8, sponsors
 Pojedynek w szatni|Dressing room duel
 stawia przy twojej szafce siatkę z piłkami. Przegrany nosi ją do końca lata.|puts a net of balls by your locker. The loser carries it until the end of summer.
-Po zeszłym sezonie chce forów|After last season he wants a head start:
+Po zeszłym sezonie chce forów|After last season he wants a head start
 na start.|at the start.
 fory|head start
 Drużyna +7, morale|Team +7, morale
@@ -2589,7 +2589,7 @@ Minuty na boisku|Minutes on the pitch
 Mecze z golem z 20 m lub dalej|Matches with a goal from 20 m or more
 Seria zwycięstw|Winning streak
 Seria bez porażki|Unbeaten run
-Kadra|National team
+Kadra|Country
 Puchar kraju lub ligi|National or league cup
 Europa|Europe
 Najwięcej wygranych w sezonie|Most wins in a season
@@ -3274,13 +3274,12 @@ Ukryte medale|Hidden medals
 GABLOTA|TROPHY ROOM
 Wybierz medale|Choose medals
 PODCINKA|CHIP
-PODCINKA W BRAMKĘ|CHIP INTO THE GOAL
+PODCINKA ZA LINIĘ|CHIP OUT OF PLAY
 Dobij piłkę|Finish the rebound
 Uderz z woleja|Volley it
 Dotknij piłki|Touch the ball
 Stukaj, aż trafisz w piłkę|Tap until you hit the ball
 MOC|POWER
-UDERZENIE|STRIKE
 WOLEJ|VOLLEY
 Podstawowy skład|Starting eleven
 Od 1. minuty|From the 1st minute
@@ -5109,7 +5108,7 @@ Podkręcasz piłkę na|You bend the ball at
 Widzisz wszystkich partnerów|You see all your partners
 Widzisz jednego partnera|You see one partner
 Widzisz partnerów|Partners you see
-Im wyższa, tym celniejsze strzały i podania|The higher, the more accurate your shots and passes
+Im wyższa, tym celniejsze podania|The higher, the more accurate your passes
 Dokłada|Adds
 akcji w meczu i ustala twoją rolę w nowym klubie|actions a match and sets your role at a new club
 Do tego poziomu dojdziesz treningiem i grą|You can reach this level by training and playing
@@ -5181,8 +5180,12 @@ Gra nie ma kont i niczego o tobie nie wysyła.|The game has no accounts and send
 Zapis może trafić do kopii zapasowej telefonu, jeśli ją włączysz.|The save may be part of the backup of your phone if you turn it on.
 Usunięcie gry usuwa kariery.|Deleting the game deletes the careers.
 Reklamy|Adverts
-Gra pokazuje reklamę tylko wtedy, gdy o nią poprosisz: żeby podwoić wypłatę, potrenować drugi raz przed meczem albo odebrać napój.|The game shows an advert only when you ask for one: to double your pay, to train a second time before a match or to get a drink.
-Dopiero wtedy łączy się z Google AdMob.|Only then does it connect to Google AdMob.
+Reklamę z nagrodą włączasz samodzielnie: żeby podwoić wypłatę albo potrenować drugi raz przed meczem.|You start a rewarded advert yourself: to double your pay or to train a second time before a match.
+Od drugiego sezonu co pięć meczów pojawia się też krótka reklama między meczami.|From the second season a short advert also appears between matches, once in five.
+One Touch Pro usuwa obie.|One Touch Pro removes both.
+Dopiero przy pierwszej reklamie gra łączy się z Google AdMob.|The game connects to Google AdMob only for its first advert.
+Najpierw krótka reklama. One Touch Pro wyłącza przerwy.|A short advert first. One Touch Pro removes the breaks.
+Żadnych reklam między meczami|No adverts between matches
 Google może otrzymać adres IP, przybliżoną lokalizację z tego adresu, identyfikatory urządzenia i aplikacji, dane o obejrzeniu reklamy oraz dane techniczne.|Google may receive your IP address, the approximate location behind it, device and app identifiers, data about watching the advert and technical data.
 Bez reklam gra działa w całości i bez internetu.|Without adverts the whole game works, also offline.
 Zgoda|Consent
@@ -5876,4 +5879,11 @@ Medal dostajesz za 1, 5 i 20 meczów z premią danego stylu.|You get a medal for
 Nowy poziom gwiazdy|New star level
 Argument w negocjacjach|Argument in contract talks
 Napój|Drink
+Szczęście|Happiness
+Przyjaciel|Friend
+Średnia relacji w klubie i w domu. Najsłabsza|The average of your bonds at the club and at home. The weakest
+Jako kapitan|As captain
+Skład|Squad
+Trybuny|Stands
+Ławka|Bench
 `

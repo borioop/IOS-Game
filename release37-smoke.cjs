@@ -1,6 +1,6 @@
 // Real browser check of v37: private life at 16, 24 and 33, a scene, the album and
 // the farewell. node release37-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

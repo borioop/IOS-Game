@@ -1,7 +1,7 @@
 // v64: the locker shows every open matter at once, trust in two clear ways, the companies in
 // the lifestyle, readable style bars and the shop before the App Store answers.
 // node release64-smoke.cjs [folder]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs'),{shopAction,catalog}=await import('./shop.mjs'),{wait62}=await import('./todo51.mjs'),{outing,trainingKey}=await import('./career.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)

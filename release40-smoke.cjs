@@ -1,6 +1,6 @@
 // Real browser check of v40: the page of summer news, the coach, the chronicle and
 // the market of a bankrupt club. node release40-smoke.cjs [folder]
-const {chromium}=require('playwright')
+const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{

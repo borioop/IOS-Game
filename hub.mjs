@@ -36,9 +36,10 @@ import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,
 import {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,startDrill63,tryDrill63,leftDrill63,arrivals,joinTeam,outing,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {styles47,steps47,level47} from './form47.mjs'
 import {todo51,wait62} from './todo51.mjs'
+import {gauges67,joy67} from './gauge67.mjs'
 import {legal51} from './legal51.mjs'
 import {meal50,studs50,boots,boot48,allStyle48,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
-import {offer46,double46,extra62,open62,adverts46} from './ads46.mjs'
+import {offer46,double46,extra62,open62,adverts46,due67,count67} from './ads46.mjs'
 import {phone57} from './phone57.mjs'
 import {cloud57,head57} from './cloud57.mjs'
 import {nudges57,visited62} from './nudge57.mjs'
@@ -108,9 +109,10 @@ function nav(){
 const meter=v=>'<meter aria-hidden="true" max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
-// v44: language, currency and help for the eyes. The first launch follows the phone.
-const lang=()=>read('ot.lang')||(/^pl/i.test(navigator.language||'')?'pl':'en')
-const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
+// v44: language, currency and help for the eyes. v67: the game is made for the whole
+// world, so it starts in English. Polish is one tap away on the first screen.
+const lang=()=>read('ot.lang')||'en'
+const coin=()=>read('ot.coin')||(lang()==='pl'||/^pl\b|-PL$/i.test(navigator.language)?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
 function read(key){
   try{
@@ -283,10 +285,16 @@ function crest(i,name=clubs[i],id=null){
   return '<div><svg viewBox="0 0 46 48"><path d="M3 6L23 2L43 6V23Q43 37 23 46Q3 37 3 23Z" fill="'+color+'" stroke="white" stroke-width="2"/><path d="M7 10L23 6L39 10V23Q39 34 23 41Q7 34 7 23Z" fill="#061639"/><path d="'+symbol+'" fill="none" stroke="white" stroke-width="2.6"/></svg>'+name+'</div>'
 }
 function readiness(p){
-  const count=p.shop?.stock||0
-  const used=p.shop?.drink!=null
-  return '<div class="readiness">'+btn('club','Trener <b>'+p.ties[0]+'</b>　Drużyna <b>'+p.ties[1]+'</b>')+
-    btn('sip',art(58)+(used?'Wypito':'Izotonik ×'+count),'',!count||used||p.energy>=100||p.seed!=null)+'</div>'
+  // v67: happiness, the place in the squad and the way of life, each one tap from the
+  // page that changes it.
+  const list=gauges67(p)
+  return !list.length?'':'<div class="readiness gauges67">'+list.map(g=>btn('gauge67'+g.id,'<strong>'+g.name+'</strong><small'+(g.low?' class="low67"':'')+'>'+g.text+'</small>'+meter(g.value))).join('')+'</div>'
+}
+// The drink stands beside the bar it fills.
+function energy67(p){
+  const count=p.shop?.stock||0,used=p.shop?.drink!=null
+  return '<div class="energy energy67"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+
+    btn('sip',art(58)+'<span>'+(used?'Wypito':'Napój ×'+count)+'</span>','',!count||used||p.energy>=100||p.seed!=null)+'</div>'
 }
 // v51: the optional things of this round, one tap away from the first screen. The
 // strip goes away when nothing is left, so the shirt gets its place back.
@@ -410,6 +418,11 @@ function contract33(){
     scouts31()+lastPanel63(c,btn)+
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
+function joyPanel67(){
+  if(!c.world)return ''
+  const j=joy67(c)
+  return '<div class="box joy67"><div class="trackLine"><strong>Szczęście</strong><b>'+j.value+'%</b></div>'+meter(j.value)+'<p>Średnia relacji w klubie i w domu. Najsłabsza: '+j.weak+' '+j.low+'.</p></div>'
+}
 function ties33(){
   return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
 }
@@ -423,7 +436,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',ties33()+coachPanel40()+roomLink66()+trust64()],
+    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',joyPanel67()+ties33()+coachPanel40()+roomLink66()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?sub33('Klub z dzieciństwa')+homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -431,15 +444,16 @@ function clubPage33(){
 }
 const chapters33=(label,list)=>'<div class="jump33" role="navigation" aria-label="'+label+'">'+list.map(([id,name],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+'">'+name+'</button>').join('')+'</div>'+
   list.map(([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body+'</div>').join('')
-// v63: the profile is built the same way. First the player and his records, then
-// what grows, who he is, the people, what every number does, and the trophies.
+// v63: the profile is built the same way. First the player and what grows, then who
+// he is, the people and what every number does. v67: the records stand beside the
+// trophies, right before them.
 function profile63(){
   const chapters=[
-    ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
     ['rozwoj','Rozwój','Rozwój','Poziom gwiazdy, zdrowie i styl gry',starPanel()+growthGuide35()+healthPanel()+bars47()],
     ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c)],
     ['ludzie','Ludzie','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
+    ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
     ['gablota','Medale','Gablota i medale','Trofea, wyróżnienia i osiągnięcia',trophyRoom28()+panorama('osiagniecia','Osiągnięcia','Kolekcja','minor collection')+centerPanel57(center57,btn)+trophiesPanel(c)]
   ].filter(x=>x[4])
   return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+chapters33('Działy profilu',chapters)
@@ -829,8 +843,8 @@ const shade361='<defs><linearGradient id="wall361" x2="0" y2="1"><stop stop-colo
 function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
-  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+' · '+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+'<div class="energy"><div>Energia · regeneracja +'+recovery(p)+'% <b>'+p.energy+'%</b></div>'+meter(p.energy)+'</div>'+ (absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Graj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -849,10 +863,17 @@ root.addEventListener('change',e=>{
   else if(e.target.closest('.appearance'))e.target.closest('.appearance').style.setProperty('--'+e.target.name,e.target.value)
 })
 
+// v67: the academy and the national team start with the country of the phone.
+const land67=()=>{
+  const [tongue,...rest]=(navigator.language||'').split('-'),region=(rest.find(x=>/^[A-Z]{2}$/i.test(x))||tongue).toUpperCase()
+  const nation={PL:'Polska',ES:'Hiszpania',IT:'Włochy',DE:'Niemcy',FR:'Francja',AT:'Austria',BE:'Belgia',BG:'Bułgaria',HR:'Chorwacja',CY:'Cypr',CZ:'Czechy',CS:'Czechy',DK:'Dania',DA:'Dania',EE:'Estonia',FI:'Finlandia',GR:'Grecja',EL:'Grecja',NL:'Holandia',IE:'Irlandia',IS:'Islandia',LT:'Litwa',LU:'Luksemburg',LV:'Łotwa',MT:'Malta',NO:'Norwegia',NB:'Norwegia',PT:'Portugalia',RO:'Rumunia',RS:'Serbia',SK:'Słowacja',SI:'Słowenia',CH:'Szwajcaria',SE:'Szwecja',TR:'Turcja',UA:'Ukraina',UK:'Ukraina',HU:'Węgry',GE:'Gruzja',AM:'Armenia',AZ:'Azerbejdżan',KZ:'Kazachstan',IL:'Izrael',AL:'Albania',BA:'Bośnia i Hercegowina',ME:'Czarnogóra',MK:'Macedonia Północna',MD:'Mołdawia'}[region==='UK'&&tongue!=='uk'?'':region]||'Anglia'
+  return {nation,origin:countries.includes(nation)?nation:({AT:'Niemcy',CH:'Niemcy',PT:'Hiszpania',BE:'Francja'})[region]||'Anglia'}
+}
 function creator(){
-  const select=(title,name,items)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'
-  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="Alex Nowak" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
-  select('Kraj akademii','origin',countries)+select('Reprezentacja','nation',nations)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
+  const land=land67()
+  const select=(title,name,items,chosen)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option'+(s===chosen?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'
+  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+(lang()==='pl'?'Alex Nowak':'Alex Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
+  select('Kraj akademii','origin',countries,land.origin)+select('Reprezentacja','nation',nations,land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
 function clubTabs(){
@@ -1159,6 +1180,14 @@ function second62(){
   return '<section class="extra62 '+art36('drugi-trening')+'"><div><small>Drugi trening przed meczem</small><strong>'+(tired?'Za mało energii':'Chcesz potrenować jeszcze raz?')+'</strong><span>'+(tired?'Sesja kosztuje 18%. Masz '+c.energy+'%.':off?'Reklama jest teraz niedostępna.':free?'Raz na kolejkę. Energia −18%, połowa zwykłego postępu.':'Za obejrzenie reklamy, raz na kolejkę. Energia −18%, połowa zwykłego postępu.')+'</span></div>'+
     (tired||off?'':btn('extra62',free?'Trenuj drugi raz':play62+'Obejrzyj reklamę i trenuj','primary'))+'</section>'
 }
+// v67: the advert between matches gets ready while the player reads the report.
+let rest67='',asked67
+function ready67(){
+  if(!adverts||demo||free63()||c?.stage!=='report'||!due67(c)||!adverts.online()||asked67===c.report.seed)return
+  const seed=asked67=c.report.seed
+  adverts.prepare().then(v=>{if(c?.report?.seed===seed)rest67=v==='ready'||v==='ask'?v:''})
+}
+const pause67=()=>rest67&&!free63()&&!demo&&due67(c)
 // Nothing on the page can change while an advert is loading or playing.
 async function watch46(reward){
   if(free63()){reward();save();const y=stay65();draw();y();return}
@@ -1206,7 +1235,7 @@ const paper52=s=>{const [,base,alt]=teamData[s.ids?s.ids[s.mine]:c.world.me]||[]
 function outcome(){
   const r=c.report,w=c.world,end=w?w.end:c.week===10,market=w?.market,scene=scene52()
   if(scene)return scenePage52(c,scene,{btn,badge:badge26,colors:paper52(scene)})
-  const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):end&&lastYear63(c)&&!demo?btn('retire','Zakończ karierę','primary')+(!market?.forced||market.signed?btn('continue','Zmieniam zdanie, gram dalej'):''):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary'):'')+
+  const next=end&&c.age>=40?btn('retire','Zakończ karierę','primary'):end&&lastYear63(c)&&!demo?btn('retire','Zakończ karierę','primary')+(!market?.forced||market.signed?btn('continue','Zmieniam zdanie, gram dalej'):''):(!market?.forced||market.signed?btn('continue',end?'Kolejny sezon':'Do szatni','primary')+(rest67==='ready'&&pause67()?'<small class="rest67">Najpierw krótka reklama. One Touch Pro wyłącza przerwy.</small>':''):'')+
     (end&&c.age<40&&!demo&&!c.league?.signed&&!market?.signed?btn('retire','Zakończ karierę',market?.forced&&!market.offers.length?'primary':''):'')
   if(c.reportStep==='decision'&&c.story!=null)return decision(false)
   if(c.reportStep==='result'&&c.story==null)return (r.choice?panorama(r.choice.pic,'Twoja decyzja',r.choice.label,'major')+(r.choice.said?'<p class="said49">'+r.choice.said+'</p>':'')+'<div class="impact">'+esc(r.choice.effects)+'</div>':'')+(w?marketPanel():end?table():'')+next
@@ -1353,7 +1382,7 @@ function content(){
   }
   if(page==='account63'&&sell63())return shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl',back:true})
   if(page==='legal')return panorama('ustawienia','Prywatność i licencje','ONE TOUCH','major')+legal51()+btn('settings','Wróć do ustawień','primary')
-  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['pl','Polski'],['en','English']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
+  if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+pick44('Język','lang44',[['en','English'],['pl','Polski']],lang())+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
@@ -1478,7 +1507,8 @@ function draw(){
   if(c?.world)c.highStar=starRating(c)
   const home=page==='home'&&(!c||c.stage==='hub'&&!c.event&&!news40())&&!copies57now()&&!backNow58()
   root.className=home?'home':scene52()?'stage52':''
-  const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
+  const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67" role="group" aria-label="Język">'+[['en','English'],['pl','Polski']].map(([k,name])=>'<button type="button" lang="'+k+'" data-id="lang44'+k+'" aria-pressed="'+(lang()===k)+'">'+name+'</button>').join('')+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
+  ready67()
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
   countCash39()
   for(const [id,title] of [['settings','Ustawienia']])root.querySelector('[data-id="'+id+'"]').setAttribute('aria-label',title)
@@ -1820,7 +1850,13 @@ root.onclick=e=>{
   else if(id==='take46'&&c.report){c.report.took46=true;const y=stay65();save();draw();y();return}
   else if(id==='double46'&&pay62()){const seed=c.report.seed;watch46(()=>double46(c,seed));return}
   else if(id==='extra62'&&extra62(c)){watch46(()=>open62(c));return}
-  else if(id==='continue'){short46=false;resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
+  else if(id==='continue'&&pause67()){
+    const on=e.target.closest('button'),before=c.rest67;on.disabled=true;rest67=''
+    // Written first: a game closed during the advert does not show it again.
+    c.rest67=-1;save()
+    adverts.rest().then(v=>{if(v!=='closed')c.rest67=before;on.disabled=false;on.click()});return
+  }
+  else if(id==='continue'){short46=false;rest67='';count67(c);resume(c);stay63(c);if(!c.world&&c.stage==='hub'&&!c.week)startWorld(c)}
   else if(c.stage!=='hub'||c.event||c.seed!=null){
     const note=document.createElement('aside')
     note.textContent=c.stage==='trial'?'Najpierw ukończ testy i sparing':c.seed!=null?'Dokończ mecz':'Najpierw podejmij decyzję'
@@ -1848,6 +1884,11 @@ root.onclick=e=>{
   else if(id.startsWith('eve66')){const y=stay65();eve66=id.slice(5);draw();y();root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});return}
   else if(id==='room66'){eve66='druzyna';draw();root.querySelector('#part-zycie')?.scrollIntoView({block:'start'});return}
   else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
+  else if(id.startsWith('gauge67')){
+    const g=gauges67(c).find(g=>'gauge67'+g.id===id);if(!g)return
+    page=g.part==='majatek'?'shop':'club';save();draw();root.querySelector('#part-'+g.part)?.scrollIntoView({block:'start'})
+    return
+  }
   else if(id.startsWith('todo51x')){
     const x=[...todo51(c),...wait62(c)].find(x=>x.id===id.slice(7)),to=x?.go
     page=['train','contract','shop'].includes(to)?to:'club';save();draw()

@@ -1,7 +1,7 @@
 // v65: one arrow for a shot and a pass. A finger that goes round at one distance draws an
 // arrow of one length, also when a partner stands between the ball and the goal.
 // node arrow65-smoke.cjs [folder for pictures]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),path=require('node:path')
 ;(async()=>{
  const {rookie,sign,setup}=await import('./career.mjs'),dir=process.argv[2],b=await chromium.launch(),errors=[]
  // A strong leg with a poor eye for a pass, and the other way round: the old game drew two arrows.

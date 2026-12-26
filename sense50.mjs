@@ -8,6 +8,7 @@ import {potential35} from './growth35.mjs'
 import {chemistry} from './character.mjs'
 import {spirit63} from './growth35.mjs'
 import {seen50} from './choice47.mjs'
+import {joy67} from './gauge67.mjs'
 import {tired53,spin53,force65} from './real53.mjs'
 const dec=(n,d=1)=>n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})
 const signed=(n,d=1)=>(n<0?'−':'+')+dec(Math.abs(n),d)
@@ -18,6 +19,7 @@ export function sense50(c){
  const next=w&&c.seed==null&&c.stage==='hub'?setup(c):null
  return [
   ['Relacje',[
+   ...(w?[['Szczęście',joy67(c).value+'%','Średnia relacji w klubie i w domu. Najsłabsza: '+joy67(c).weak+' '+joy67(c).low]]:[]),
    ['Trener',c.ties[0],zone.name+'. '+zone.rule],
    ['Drużyna',c.ties[1],'Daje '+dec(c.ties[1]*.03)+' z 3 akcji w meczu. Zgranie i ostatnie wyniki zmieniają celność partnerów o '+signed(w?chemistry(c,false).support*8:0)+' pkt'],
    ['Kibice',c.ties[2],'Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o '+signed((c.ties[2]-50)*.16,0)+'%'],
@@ -34,7 +36,7 @@ export function sense50(c){
    ['Szybkość',a[0],'Biegasz do '+dec(5+4*(.38+a[0]*.006))+' m/s. Pomaga w dryblingu i dobiegu'],
    ['Siła',a[1],'Najmocniejszy strzał i podanie to '+Math.round(100*force65(.38+a[1]*.006))+'% skali'],
    ['Technika',a[2],'Podkręcasz piłkę na '+Math.round(100*spin53(.38+a[2]*.006))+'%. Im wyższa, tym łatwiej trafić czysto w piłkę'],
-   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze strzały i podania'],
+   ['Wizja',a[3],(mates>98?'Widzisz wszystkich partnerów':mates===1?'Widzisz jednego partnera':'Widzisz partnerów: '+mates)+'. Im wyższa, tym celniejsze podania'],
    ['Wolne',a[4],club.free?'Wykonujesz rzuty wolne i karne':'Rzuty wolne i karne dostaniesz od '+club.best+' pkt']
   ]],
   ['Kariera',[

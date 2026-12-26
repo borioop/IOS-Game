@@ -1,6 +1,6 @@
 // v65: a choice in the club keeps the player where he was, savings are gone and their
 // money is back, the advert doubles the whole pay. node release65-smoke.cjs [folder]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),path=require('node:path')
 ;(async()=>{
  const {rookie,sign,settle}=await import('./career.mjs'),{offer46}=await import('./ads46.mjs')
  const dir=process.argv[2],b=await chromium.launch(),errors=[],web=path.join(__dirname,'ios/Web')

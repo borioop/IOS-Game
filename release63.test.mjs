@@ -41,7 +41,7 @@ test('v63: an older save finds its first club, a club chosen before stays',()=>{
 test('v63: the profile has chapters in the order asked for',()=>{
  const page=file('hub.mjs').match(/function profile63\(\)\{[\s\S]*?\n\}/)[0]
  const order=[...page.matchAll(/^    \['(\w+)'/gm)].map(m=>m[1])
- assert.deepEqual(order,['rekordy','rozwoj','charakter','ludzie','liczby','gablota'])
+ assert.deepEqual(order,['rozwoj','charakter','ludzie','liczby','rekordy','gablota'])
  assert.ok(page.indexOf('card361(')<page.indexOf('chapters33('))
  const signs=file('hub.mjs').match(/const sign33=[\s\S]*?\}\)\.map/)[0]
  for(const id of order){assert.match(signs,new RegExp("  "+id+":'"));assert.match(file('hub.template'),new RegExp('\\.tone-'+id+'\\{'))}

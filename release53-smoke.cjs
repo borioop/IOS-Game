@@ -1,7 +1,7 @@
 // v53 in the browser: the work in front of our own goal with a finger, a kick that
 // survives a kill of the app, and a pace that decides how often the ball comes.
 // node release53-smoke.cjs [folder for screenshots]
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {rookie,sign,setup}=await import('./career.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
