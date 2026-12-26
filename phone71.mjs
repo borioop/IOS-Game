@@ -1,5 +1,5 @@
 // v71: one game, two kinds of phones. The Android app sets `otPhone71` before the
-// page starts (android/app/src/main/assets/bridge.js); without it this is an iPhone
+// page starts (bridge.js of the Android app); without it this is an iPhone
 // or a browser. Only the names of the services differ, everything else is common.
 const now=()=>globalThis.otPhone71
 export const droid71=()=>!!now()

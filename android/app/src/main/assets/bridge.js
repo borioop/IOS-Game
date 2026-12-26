@@ -47,6 +47,8 @@
     const k = edges[2] ? page.defaultView.innerWidth / edges[2] : 1, style = page.documentElement.style
     style.setProperty('--sat', Math.round(edges[0] * k) + 'px')
     style.setProperty('--sab', Math.round(edges[1] * k) + 'px')
+    // Little room between the bars: the locker room gets tighter (hub.template).
+    page.documentElement.classList.toggle('low71', page.defaultView.innerHeight - (edges[0] + edges[1]) * k < 640)
   }
   window.otEdges71 = {
     add(page) {

@@ -30,7 +30,7 @@ function launch(store = new Map(), {haptics = true, broken = {}} = {}) {
       dispatchEvent: e => { events.push(e.type); (listeners[e.type] || []).forEach(f => f(e)) },
       requestAnimationFrame: f => f()
     }
-    w.document = {defaultView: w, documentElement: {style: {setProperty: (k, v) => vars[k] = v}}, addEventListener: (type, f) => (listeners[type] ||= []).push(f)}
+    w.document = {defaultView: w, documentElement: {classList: {toggle() {}}, style: {setProperty: (k, v) => vars[k] = v}}, addEventListener: (type, f) => (listeners[type] ||= []).push(f)}
     return w
   }
   const transfer = ([op, key, value]) => {
@@ -175,4 +175,10 @@ test('v71: the public policy tells players of both phones what happens to their 
     for (const word of ['iPhone i iPad', '· Android', 'Gry Google Play', 'konto iCloud', 'kontem Google']) assert.ok(text.includes(word), path + ': ' + word)
   }
   assert.match(file('docs/en/privacy/index.html'), /iPhone and iPad[^]*· Android/)
+})
+
+test('v71: the advert library is started before it is told to keep no identifier of the player', () => {
+  const ads = file('android/app/src/main/java/pl/borioop/onetouch/Rewards.kt')
+  const begun = ads.indexOf('MobileAds.initialize(host)'), told = ads.indexOf('MobileAds.putPublisherFirstPartyIdEnabled(false)')
+  assert.ok(begun > 0 && told > begun)
 })

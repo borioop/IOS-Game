@@ -5,7 +5,7 @@ set -u
 out=$1 kind=$2 app=pl.borioop.onetouch.test main=pl.borioop.onetouch.test/pl.borioop.onetouch.MainActivity
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out"
-fail() { echo "BŁĄD: $*"; adb logcat -d -t 400 | grep -vE "ViewRootImpl|Choreographer|gralloc|EGL_" | tail -150 | cut -c1-260; shot fail; exit 1; }
+fail() { echo "BŁĄD: $*"; adb logcat -d | grep -iE "onetouch|FATAL|chromium|AndroidRuntime" | tail -80 | cut -c1-300; shot fail; exit 1; }
 # A picture for the artifact and a small one in the log, which is easier to reach.
 shot() {
   adb exec-out screencap -p > "$out/$kind-$1.png"
@@ -29,6 +29,12 @@ adb shell dumpsys webviewupdate | grep -i "current webview" | head -1
 if [ "$kind" = old ]; then
   # The oldest Android the game installs on: it has to open and ask for a newer WebView.
   start; sleep 12; shot start
+  for i in $(seq 12); do
+    adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml > ui.xml
+    grep -q "WebView" ui.xml && break; sleep 2
+  done
+  grep -o 'text="[^"]\+"' ui.xml | head; grep -q "WebView" ui.xml || fail "brak prośby o nowszy WebView"
+  sleep 2; shot start2
   adb logcat -d | grep -A25 "FATAL EXCEPTION" | grep -A25 onetouch && fail "gra zamknęła się"
   adb shell pidof $app > /dev/null || fail "gra nie działa"
   node "$here/../ios/cards.mjs" > cards.json; give cards.json cards.json

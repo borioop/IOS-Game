@@ -158,9 +158,10 @@ class Rewards(private val host: Activity, private val scope: CoroutineScope) {
                     .setPublisherPrivacyPersonalizationState(RequestConfiguration.PublisherPrivacyPersonalizationState.DISABLED)
                     .build()
             )
-            // No identifier of the player for the publisher either (the data safety form rests on it).
-            MobileAds.putPublisherFirstPartyIdEnabled(false)
             MobileAds.initialize(host)
+            // No identifier of the player for the publisher either (the data safety form rests
+            // on it). The library refuses this before it has started.
+            MobileAds.putPublisherFirstPartyIdEnabled(false)
         }
     }
 

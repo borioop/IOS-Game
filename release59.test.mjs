@@ -17,7 +17,7 @@ test('v59: the app is made for iPhone and iPad and turns with the iPad',()=>{
 })
 
 test('v59: wide pages start only where a phone never gets',()=>{
-  const wide='@media(min-width:700px) and (min-height:560px)'
+  const wide='@media(min-width:640px) and (min-height:560px)'
   for(const name of ['hub.template','index.html'])assert.equal(file(name).split(wide).length,2,name)
   // The widest iPhone lying on its side is 956 by 440 points.
   assert.ok(440<560)

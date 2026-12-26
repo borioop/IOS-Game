@@ -300,8 +300,10 @@ class MainActivity : ComponentActivity() {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${now.packageName}")))
                 } catch (_: ActivityNotFoundException) {
                 }
+                if (version < 100) finish()
             }
-            .setNegativeButton(R.string.old_play, null).show()
+            // Below 100 the game does not start at all, so there is nothing to go on with.
+            .apply { if (version >= 100) setNegativeButton(R.string.old_play, null) else setCancelable(false) }.show()
     }
 
     // A test build runs a script left in its folder (android/emulator.sh) and writes down

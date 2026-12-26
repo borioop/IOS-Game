@@ -22,7 +22,7 @@ const order=new WeakMap()
 // The cards of a box in the order of the page, whether they stand in columns or not.
 export const kids65=box=>Array.from(box.children).flatMap(e=>e.classList.contains('cols65')?Array.from(e.children).flatMap(c=>Array.from(c.children)).sort((a,b)=>order.get(a)-order.get(b)):[e])
 export const parent65=e=>e.parentElement?.classList.contains('col65')?e.parentElement.parentElement.parentElement:e.parentElement
-export const wide65=matchMedia('(min-width:700px) and (min-height:560px)')
+export const wide65=matchMedia('(min-width:640px) and (min-height:560px)')
 const half65=matchMedia('(min-width:900px) and (min-height:560px) and (orientation:landscape)')
 const boxes='.part33,.life37,main[data-page=settings]>section,main[data-page=awards]>section,main[data-page=contract]>section,main.afterMatch>section'
 export function columns65(root){
