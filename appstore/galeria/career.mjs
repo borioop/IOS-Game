@@ -33,7 +33,7 @@ const tidy=(c,name)=>{
 export function star(name,rounds=22,start=4,seasons=3){
  const {c}=career35(players35.great,seasons,start)
  // One more season, then the summer window with a real signature.
- spell(c,80);if(!c.world.end)throw Error('season')
+ spell(c,140);if(!c.world.end)throw Error('season')
  if(c.story!=null)chooseStory(c,0)||chooseStory(c,1);delete c.story
  const offer=c.world.market?.offers[0];if(!offer)throw Error('no offers')
  const pool=c.world.next||c.world.divisions,top=id=>leagues[pool.findIndex(ids=>ids.includes(id))]?.[2]===1

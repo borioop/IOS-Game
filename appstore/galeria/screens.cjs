@@ -58,7 +58,7 @@ const web=join(__dirname,'../../ios/Web')
   await shot('gala',scene({kind:'gala',label:'Kryształowa Piłka',season:c5,place:0,top},true),()=>p.waitForTimeout(1200))
   await shot('galawin',scene({kind:'gala',label:'Kryształowa Piłka',season:c5,place:0,top,open:true,word:{kept:true}},true),()=>p.waitForTimeout(1600))
   // The window: who calls.
-  const calls=structuredClone(base);spell(calls,80);delete calls.story;if(calls.world.market)await shot('oferty',calls,()=>p.waitForTimeout(500));else console.log('no market')
+  const calls=structuredClone(base);spell(calls,140);delete calls.story;if(calls.world.market)await shot('oferty',calls,()=>p.waitForTimeout(500));else console.log('no market')
   await x.close()
  }
  await b.close()

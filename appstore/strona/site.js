@@ -35,16 +35,15 @@ if(road&&!still){
  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!run)draw()}).observe(road)
 }
 
-// Weather: tap a strip; until the first tap they change by themselves.
-const strips=$$('.strip')
-if(strips.length){
- const pick=s=>strips.forEach(o=>{o.classList.toggle('on',o===s);o.setAttribute('aria-pressed',o===s)});let own=still,timer=0
- strips.forEach(s=>s.addEventListener('click',()=>{own=true;clearInterval(timer);pick(s)}))
- new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersecting&&!own)timer=setInterval(()=>pick(strips[(strips.findIndex(s=>s.classList.contains('on'))+1)%strips.length]),3200)},{threshold:.5}).observe($('.strips'))
-}
+// Wide screens turn a rail with buttons, phones with a finger.
+$$('.rail').forEach(r=>{
+ const box=document.createElement('div');box.className='turn';box.setAttribute('aria-hidden','true')
+ for(const d of [-1,1]){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=d<0?'←':'→';b.onclick=()=>r.scrollBy({left:d*(r.firstElementChild.offsetWidth+28)*2,behavior:still?'instant':'smooth'});box.append(b)}
+ r.after(box)
+})
 
 // What comes into view.
 if(!still){
  const look=new IntersectionObserver(list=>{for(const e of list)if(e.isIntersecting){e.target.classList.add('in-view');look.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'})
- $$('.play h2,.play .say>p,.play .phone,.choice .say>h2,.choice .say>p,.card,.life .say>*,.rail,.world .say>*,.fair>*,.last .say>*').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('rise');look.observe(e)}})
+ $$('.play h2,.play .say>p,.play .phone,.choice .say>*,.ask,.goals .say>*,.life .say>*,.rail,.last .say>*').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('rise');look.observe(e)}})
 }

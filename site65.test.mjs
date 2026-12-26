@@ -21,6 +21,12 @@ test('strona: angielska wersja nie ma polskich słów, a polska mówi o tym samy
  assert.match(read('index.html'),/<html lang="en">/);assert.match(read('pl/index.html'),/<html lang="pl">/);assert.match(read('en/index.html'),/http-equiv="refresh" content="0;url=\/"/)
 })
 test('strona: lekka na telefonie i bez prywatnych danych',()=>{
- assert.ok(statSync(at('img/dotyk-m.webp')).size<160e3);for(const f of ['gol-pl','gol-en','wolny-pl','wolny-en'])assert.ok(statSync(at('film/'+f+'.mp4')).size<1.6e6)
+ for(const f of ['gol','wolny'])for(const l of ['pl','en'])assert.ok(statSync(at('film/'+f+'-'+l+'.mp4')).size<1.6e6)
+ for(const p of ['index.html','pl/index.html'])for(const [,u] of read(p).matchAll(/(?:src|poster)="\/([^"?]*webp)/g))assert.ok(statSync(at(u)).size<200e3,u)
+ for(const [,u] of read('index.html').matchAll(/data-film="\/(film\/p-[^"]*)/g))assert.ok(statSync(at(u)).size<9e5,u)
  for(const p of pages)assert.ok(!/@(gmail|outlook|wp)\./.test(read(p)),p)
+})
+test('strona: pokazuje prawdziwą grę — same ekrany, kadry i nagrania z meczu',()=>{
+ for(const p of ['index.html','pl/index.html'])for(const [,u] of read(p).matchAll(/<img[^>]*src="\/([^"?]*)/g))assert.match(u,/^img\/(ui\/|k-|logo)/,u)
+ assert.ok(!/not for sale|nie jest na sprzedaż/i.test(read('index.html')+read('pl/index.html')))
 })
