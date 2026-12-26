@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: testflight
+  group: testflight-${{ github.sha }}
 jobs:
   send:
     # GitHub sometimes has no free Mac of one kind, so both kinds are asked.

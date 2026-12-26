@@ -5,9 +5,9 @@ on:
     paths: ['ios/**', '.github/workflows/iphone.yml']
 permissions:
   contents: read
-# Only the newest version waits for a Mac.
+# Every version has a queue of its own: a Mac that hangs must not hold the next one.
 concurrency:
-  group: iphone-${{ github.ref }}
+  group: iphone-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   simulator:

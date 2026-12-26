@@ -23,28 +23,41 @@ function pass(kind,i,see){
  for(let f=0;f<1500&&['flight','catch','out'].includes(s.phase);f++){const before=s.last;update(s,1/120);see(s,before)}
  return s
 }
-test('v74: one mate goes for a pass, and a mate behind him never ends the attack offside',()=>{
- let passes=0,crowd=0,shots=0
- for(const kind of ['pass','cutback','overload','cross','shot','angle'])for(let i=0;i<60;i++){
-  let shooter=null,most=0
+test('v75: two mates never shoot at once, and offside after a shot by a mate stays',()=>{
+ let shots=0,both=0,offside=0
+ for(const kind of ['pass','cutback','overload','cross','shot','angle','freeCross','corner'])for(let i=0;i<70;i++){
+  let shooter=null,beside=null,clean=false
   const s=pass(kind,i,s=>{
-   if(s.kind==='pass')most=Math.max(most,s.mates.filter(q=>!q.gk&&Math.hypot(q.vx,q.vy)>2.6&&near(q,s.ball)<9&&(s.ball.x-q.x)*q.vx+(s.ball.y-q.y)*q.vy>0).length)
-   if(!shooter&&s.last!==s.hero&&s.mates.includes(s.last))shooter=s.last
+   if(shooter&&s.kind==='rebound')clean=false
+   if(s.last===s.hero||!s.mates.includes(s.last))return
+   if(shooter&&clean&&s.last!==shooter&&beside.includes(s.last))both++
+   if(s.last!==shooter){shooter=s.last;clean=true;beside=s.mates.filter(q=>q!==shooter&&near(q,shooter)<2.5)}
   })
-  if(!s)continue
-  passes++;if(most>1)crowd++
-  if(shooter){shots++;assert.notEqual(s.message,'Spalony',kind+' '+i)}
+  if(s&&shooter){shots++;if(s.message==='Spalony')offside++}
  }
- assert.ok(passes>250,'passes: '+passes);assert.ok(shots>100,'shots by a mate: '+shots);assert.ok(crowd<passes*.08,crowd+' of '+passes+' passes with two men running')
+ assert.ok(shots>200,'shots by a mate: '+shots);assert.equal(both,0,'two shots at once');assert.ok(offside>4,'offside after a shot by a mate: '+offside)
+})
+test('v75: a man offside right beside the shooter does not spoil the shot',()=>{
+ const scene=gap=>{
+  const s=build(setupOf(KINDS.findIndex(k=>k.name==='pass'),37),916,[0,0]),[a,b]=s.mates.filter(p=>!p.gk&&!p.extra);s.wind=0
+  s.players.forEach((p,i)=>{if(p!==a&&p!==b)Object.assign(p,{x:p.team==='keeper'?0:25+i*.5,y:p.team==='keeper'?0:30,vx:0,vy:0})})
+  Object.assign(a,{x:0,y:16,vx:0,vy:0});Object.assign(b,{x:0,y:16-gap,vx:0,vy:0})
+  Object.assign(s,{phase:'flight',kind:'pass',last:s.hero,elapsed:.6,offside:[b],seed:4});Object.assign(s.ball,{x:.2,y:16.2,z:.11,vx:0,vy:-3,vz:0})
+  let flown=0;for(let f=0;f<400&&s.phase==='flight';f++){update(s,1/120);if(s.last===a)flown=Math.max(flown,near(s.ball,a))}
+  return {s,flown,a}
+ }
+ const close=scene(1.5);assert.ok(close.flown>4,'the shot gets away: '+close.flown)
 })
 test('v74: the man who goes for the ball is the one who gets there first',()=>{
- const s=build(setupOf(KINDS.findIndex(k=>k.name==='pass'),37),916,[0,0]),field=s.mates.filter(p=>!p.gk);s.wind=0
- field.forEach((p,i)=>Object.assign(p,{x:-20+i,y:30,vx:0,vy:0}))
+ const s=build(setupOf(KINDS.findIndex(k=>k.name==='pass'),37),916,[0,0]),field=s.mates.filter(p=>!p.gk&&!p.extra);s.wind=0
+ s.mates.forEach((p,i)=>Object.assign(p,{x:-20+i,y:30,vx:0,vy:0}))
  Object.assign(field[0],{x:3,y:14});Object.assign(field[1],{x:5.5,y:13})
  s.offside=[];Object.assign(s,{phase:'flight',kind:'pass',last:s.hero,elapsed:.5});Object.assign(s.ball,{x:0,y:16,z:.11,vx:4,vy:-2,vz:0})
  assert.equal(chaser74(s),field[0])
- // A man offside from the pass leaves it to the one behind him when both are close.
- s.chase74=null;s.offside=[field[0]];Object.assign(field[1],{x:3.6,y:14.4});assert.equal(chaser74(s),field[1])
+ // He keeps the run when another is only as quick, and nobody chases a shot by a mate.
+ Object.assign(field[1],{x:3.2,y:14.1});assert.equal(chaser74(s),field[0])
+ Object.assign(s,{kind:'shot',last:field[1]});assert.equal(chaser74(s),null)
+ Object.assign(s,{kind:'rebound'});assert.equal(chaser74(s),field[0])
 })
 const make=(season=1)=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.energy=100;c.season=season;kin37(c);return c}
 const shelves=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze']

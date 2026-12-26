@@ -114,6 +114,8 @@ function launch(s,p,input,skill){
   s.offside=offsideAtKick(s,p)
   s.kickLine31=input.kind==='pass'?offsideLine31(s):null
   delete s.chase74
+  // v74: whoever stands right beside a partner when he shoots leaves that shot alone.
+  s.beside74=s.mates.includes(p)&&input.kind!=='pass'?s.mates.filter(q=>q!==p&&dist(q,p)<3.5):null
   s.assistCandidate=s.mates.includes(p) && s.last===s.hero && s.kind==='pass' && input.kind!=='pass'
   s.rebound=false
   s.trail=[]
@@ -355,29 +357,19 @@ function settle(s,dt){
   for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,3.2)
 }
 
-// v74: a partner's shot belongs to him until somebody stops it. The rest of the
-// team neither chases it nor plays it.
-const his74=s=>s.last!==s.hero&&['shot','header','volley'].includes(s.kind)&&s.mates.includes(s.last)
-// After a partner's shot whoever stood offside leaves the rebound to the others.
-const out74=(s,p)=>s.last!==s.hero&&s.mates.includes(s.last)&&!!s.offside?.includes(p)
-// The one partner who goes for a loose ball: the shortest run that gets there in
-// time, somebody onside first. He keeps the ball unless another is clearly closer.
-const EDGE74=.6
+// v74: of all partners near enough to a pass or a rebound only one runs: the one who
+// gets to the ball first. He keeps the run unless another is clearly quicker. So two
+// never arrive and shoot at once. Offside is judged as it always was.
 export function chaser74(s){
-  const b=s.ball,pass=s.kind==='pass',high=pass&&s.loft33&&(b.vz>0||b.z>2.3)
-  const spot=high&&drop33(b,1.6),help=pass?s.supportRun||0:0,far=high?9:pass?8+help*1.25:5
+  const b=s.ball,pass=s.kind==='pass',spot=pass&&s.loft33&&(b.vz>0||b.z>2.3)&&drop33(b,1.6),far=spot?9:pass?8+(s.supportRun||0)*1.25:5
+  // The shot of a partner is nobody's to chase until something stops it.
+  if(['shot','header','volley'].includes(s.kind)&&s.last!==s.hero&&s.mates.includes(s.last))return s.chase74=null
   let best=null,least=Infinity
   for(const p of s.mates){
-    if(p.gk||pass&&p===s.last||out74(s,p)||p.miss53!=null&&s.time-p.miss53<.42)continue
-    const at=spot||predict(p,b,pass?2:1.25)
-    if(dist(at,p)>=far)continue
-    // When he gets there, or never: then only how far the ball goes past him.
-    const cost=(spot?Math.max(spot.t,dist(spot,p)/7+.1)+dist(spot,p)*.03:meet74(p,b))+(s.offside?.includes(p)?.6:0)-(s.chase74===p?.2:0)
+    if(p===s.last||p.extra&&!spot||p.miss53!=null&&s.time-p.miss53<.42||dist(spot||predict(p,b,pass?2:1.25),p)>=far)continue
+    const cost=(spot?Math.max(spot.t,dist(spot,p)/7+.1)+dist(spot,p)*.03:meet74(p,b))-(s.chase74===p?.2:0)
     if(cost<least){least=cost;best=p}
   }
-  // A ball that comes back from the keeper is the player's own whenever he can have
-  // it about as soon as the partner.
-  if(best&&!pass&&!out74(s,s.hero)&&meet74(s.hero,b)<=least+EDGE74)best=null
   return s.chase74=best
 }
 // How soon a partner and a rolling ball can be in the same place.
@@ -390,15 +382,15 @@ function meet74(p,b){
   }
   return 3+miss
 }
-// Out of the way of a shot: a step to the side, off its line.
+
+// Two who came for the same ball: only the first one shoots.
+const beside74=(s,p)=>s.kind!=='rebound'&&s.elapsed<.8&&!!s.beside74?.includes(p)
+// He takes a step to the side, off the line of the ball.
 function aside74(p,b,dt){
-  const speed=Math.hypot(b.vx,b.vy)
-  if(speed<4)return false
-  const ux=b.vx/speed,uy=b.vy/speed,along=(p.x-b.x)*ux+(p.y-b.y)*uy,off=(p.x-b.x)*-uy+(p.y-b.y)*ux
-  if(along<0||Math.abs(off)>1.3)return false
-  const side=off<0?-1:1
-  run(p,p.x-uy*side*2,p.y+ux*side*2,6.4,20,dt)
-  return true
+  const speed=Math.hypot(b.vx,b.vy)||1,ux=b.vx/speed,uy=b.vy/speed,along=(p.x-b.x)*ux+(p.y-b.y)*uy,off=(p.y-b.y)*ux-(p.x-b.x)*uy
+  if(along<0||Math.abs(off)>1.3)return brake(p,dt)
+  const side=off<0?-2:2
+  run(p,p.x-uy*side,p.y+ux*side,6.4,20,dt)
 }
 
 function move(s,dt){
@@ -410,27 +402,24 @@ function move(s,dt){
   if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
   // No return pass is coming: after his own pass the hero stops and watches.
   else if(k==='pass'&&s.last===h)brake(h,dt)
-  // Nor does he run into the shot of a partner, or play the ball from offside.
-  else if(his74(s)&&aside74(h,b,dt));
-  else if(out74(s,h))brake(h,dt)
   else if(s.penalty&&s.last===h&&s.elapsed<.5)run(h,h.x,h.y-1,2,6,dt)
   else run(h,aim.x,aim.y,stats.speed,stats.acceleration,dt)
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*(s.guard53?.2:.06),-2.5,2.5),s.guard53?HOME53-1.6:101.8,2,6,dt)
-  // v74: one partner goes to the ball, never two at once. Under a lofted pass the
-  // others come closer for whatever falls down, on their own side of the drop.
-  const own=his74(s),free=!own&&k!=='dribble'&&k!=='incoming',goes=free?chaser74(s):null,help=k==='pass'?s.supportRun||0:0
-  const drop=k==='pass'&&s.loft33&&(b.vz>0||b.z>2.3)&&drop33(b,1.6)
+  const goes=k==='dribble'||k==='incoming'?null:chaser74(s)
   for(const p of s.mates){
-    if(p===goes){
-      const target=drop||predict(p,b,k==='pass'?2:1.25)
-      run(p,target.x,target.y,(k==='pass'?8:7.6)+help*.5,(k==='pass'?17:15)+help*2,dt)
-    }else if(own){
-      if(p===s.last||!aside74(p,b,dt))brake(p,dt)
-    }else if(drop&&p!==s.last){
-      const d=dist(drop,p)
-      if(d<9&&d>3.6)run(p,drop.x+(p.x-drop.x)/d*3.4,drop.y+(p.y-drop.y)/d*3.4,2.4,7,dt)
+    if(beside74(s,p)){aside74(p,b,dt);continue}
+    // Under a lofted pass the partner nearest to the drop attacks it.
+    if(s.loft33&&k==='pass'&&p!==s.last&&(b.vz>0||b.z>2.3)){
+      const spot=drop33(b,1.6)
+      if(p===goes)run(p,spot.x,spot.y,7.6,15,dt)
       else brake(p,dt)
-    }else if(free&&!p.gk)brake(p,dt)
+      continue
+    }
+    if(p.extra){shape(s,p,dt);continue}
+    const target=predict(p,b,k==='pass'?2:1.25)
+    const help=k==='pass'?s.supportRun||0:0
+    if(p===goes || k==='incoming' && p!==s.last && dist(target,p)<5)
+      run(p,target.x,target.y,7.6+help*.5,15+help*2,dt)
     else shape(s,p,dt)
   }
   // v41: a strong back line reads the ball sooner and gets there faster.
@@ -725,7 +714,7 @@ function step(s,dt){
     }
   }
   const guard53=s.guard53&&s.kind==='incoming'
-  if((s.last!==h||s.elapsed>.32) && !his74(s) && !out74(s,h) && dist(h,b)<stats.reach && b.z<2.1 &&
+  if((s.last!==h||s.elapsed>.32) && dist(h,b)<stats.reach && b.z<2.1 &&
       (s.kind!=='dribble'||s.elapsed>.59)){
     if(s.offside?.includes(h))return end(s,'Spalony')
     fx(s,'trap',b,{power:Math.min(1,speed/20)})
@@ -749,7 +738,7 @@ function step(s,dt){
     return
   }
   for(const p of s.mates){
-    if((p===s.last && s.elapsed<.4)||dist(p,b)>.84||b.z>2.18||s.kind==='incoming'||his74(s)||out74(s,p))continue
+    if((p===s.last && s.elapsed<.4)||dist(p,b)>.84||b.z>2.18||s.kind==='incoming'||beside74(s,p))continue
     if(s.offside?.includes(p))return end(s,'Spalony')
     if(miss53(s,p,speed))continue
     fx(s,'trap',b,{power:Math.min(1,speed/20)})
@@ -765,11 +754,8 @@ function step(s,dt){
     // The partner aims for the far corner with a seeded error that grows
     // with distance, so some finishes go wide or straight at the keeper.
     const roll=k=>{const v=Math.sin(((s.seed||0)>>>0)*1e-4+p.number*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
-    const spread=.92*(.7+Math.hypot(p.x,p.y)/16)*(1.25-(s.finishAccuracy??.6)*.6)
-    let goalX=(g.x>0?-1:1)*(2.5+(roll(1)-.5)*3*spread)
-    // v74: with one of his own in the way he takes the other corner.
-    const shut=x=>[h,...s.mates].some(q=>{const d=Math.hypot(x-b.x,b.y),a=((q.x-b.x)*(x-b.x)-(q.y-b.y)*b.y)/d;return q!==p&&a>0&&a<d&&Math.abs((q.x-b.x)*b.y+(q.y-b.y)*(x-b.x))/d<.7})
-    if(shut(goalX)&&!shut(-goalX))goalX=-goalX
+    const spread=(.7+Math.hypot(p.x,p.y)/16)*(1.25-(s.finishAccuracy??.6)*.6)
+    const goalX=(g.x>0?-1:1)*(2.5+(roll(1)-.5)*3*spread)
     const angle=Math.atan2(goalX-b.x,b.y)
     p.jump=b.z>1?.32:0
     launch(s,p,{kind:p.jump?'header':'shot',angle,power:.78+roll(2)*.12,lift:.1+roll(3)*.2,spin:0},.8)
