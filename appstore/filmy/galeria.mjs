@@ -1,11 +1,13 @@
 // The owner's page with the films of the month, their words and buttons to save them:
 // node appstore/filmy/galeria.mjs <plan.json> <folder with films/ solo/ posters/>
+// <folder>/adresy.json (optional) = {"films/01-bar.mp4":"/_blob/…"}: films kept outside the page's own files.
 import {readFileSync,writeFileSync,existsSync,statSync} from 'node:fs'
 import {join} from 'node:path'
 import {words,tags} from './opisy.mjs'
 const [plan,dir]=process.argv.slice(2),days=JSON.parse(readFileSync(plan)),big=t=>t.slice(0,1)+t.slice(1).toLowerCase()
+const at=existsSync(join(dir,'adresy.json'))?JSON.parse(readFileSync(join(dir,'adresy.json'),'utf8')):{},where=f=>at[f]??f
 const data=days.map(d=>{const n=String(d.day).padStart(2,'0')+'-'+d.id,has=f=>existsSync(join(dir,f)),mb=f=>Math.round(statSync(join(dir,f)).size/1e6)
- return {d:d.day,n,a:big(d.a),b:big(d.b),en:words[d.id][0],pl:words[d.id][1],t:[words[d.id][2],...tags].join(' '),mb:has('films/'+n+'.mp4')?mb('films/'+n+'.mp4'):0,solo:has('solo/s'+n+'.mp4')?mb('solo/s'+n+'.mp4'):0}}).filter(d=>d.mb)
+ return {d:d.day,n,a:big(d.a),b:big(d.b),en:words[d.id][0],pl:words[d.id][1],t:[words[d.id][2],...tags].join(' '),f:where('films/'+n+'.mp4'),s:where('solo/s'+n+'.mp4'),mb:has('films/'+n+'.mp4')?mb('films/'+n+'.mp4'):0,solo:has('solo/s'+n+'.mp4')?mb('solo/s'+n+'.mp4'):0}}).filter(d=>d.mb)
 writeFileSync(join(dir,'index.html'),`<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filmiki One Touch na 31 dni</title>
@@ -37,7 +39,7 @@ const days=${JSON.stringify(data).replace(/</g,'\\u003c')},main=document.querySe
 try{done=JSON.parse(localStorage['one-touch-filmy']||'{}')}catch{}
 const tell=t=>{say.textContent=t;say.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>say.classList.remove('on'),3200)}
 main.innerHTML=days.map(d=>\`<article id="dzien-\${d.d}"><button class="film" aria-label="Obejrzyj film na dzień \${d.d}"><img src="posters/\${d.n}.jpg" alt="" width="360" height="640" loading="lazy"><i></i></button><div class="top"><b>Dzień \${d.d}</b><h2>\${d.a} \${d.b}</h2></div>
-<div class="save"><button class="go" data-file="films/\${d.n}.mp4" data-name="one-touch-\${d.n}.mp4">Zapisz film</button>\${d.solo?\`<button class="plain" data-file="solo/s\${d.n}.mp4" data-name="one-touch-\${d.n}-bez-napisow.mp4">Bez napisów</button>\`:''}</div>
+<div class="save"><button class="go" data-file="\${d.f}" data-name="one-touch-\${d.n}.mp4">Zapisz film</button>\${d.solo?\`<button class="plain" data-file="\${d.s}" data-name="one-touch-\${d.n}-bez-napisow.mp4">Bez napisów</button>\`:''}</div>
 <div class="text"><p>\${d.en}\\n<span>\${d.pl}</span>\\n<span>\${d.t}</span></p><div class="two"><button class="plain" data-copy="en">Kopiuj EN</button><button class="plain" data-copy="pl">Kopiuj PL</button></div><label><input type="checkbox" id="ok-\${d.d}"> Opublikowany</label></div></article>\`).join('')
 const paint=()=>{let n=0;for(const d of days){const on=!!done[d.n];n+=on;const a=document.querySelector('#dzien-'+d.d);a.classList.toggle('done',on);a.querySelector('input').checked=on}document.querySelector('#bar i').style.width=n/days.length*100+'%';document.querySelector('#count').textContent='Opublikowane: '+n+' z '+days.length}
 paint()
@@ -45,7 +47,7 @@ let store=null;const ready=window.claude?.use?window.claude.use('downloads').the
 main.addEventListener('change',e=>{const d=days.find(d=>'ok-'+d.d===e.target.id);if(!d)return;done[d.n]=e.target.checked;try{localStorage['one-touch-filmy']=JSON.stringify(done)}catch{}paint()})
 main.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=days.find(d=>'dzien-'+d.d===b.closest('article').id)
- if(b.classList.contains('film')){if(b.classList.contains('on'))return;document.querySelectorAll('video').forEach(v=>v.pause());b.classList.add('on');const v=document.createElement('video');v.src='films/'+d.n+'.mp4';v.controls=true;v.playsInline=true;v.loop=true;v.poster='posters/'+d.n+'.jpg';b.querySelector('img').replaceWith(v);v.play().catch(()=>{});return}
+ if(b.classList.contains('film')){if(b.classList.contains('on'))return;document.querySelectorAll('video').forEach(v=>v.pause());b.classList.add('on');const v=document.createElement('video');v.src=d.f;v.controls=true;v.playsInline=true;v.loop=true;v.poster='posters/'+d.n+'.jpg';b.querySelector('img').replaceWith(v);v.play().catch(()=>{});return}
  if(b.dataset.copy){try{await navigator.clipboard.writeText(d[b.dataset.copy]+'\\n\\n'+d.t);tell('Opis skopiowany')}catch{tell('Nie udało się skopiować. Zaznacz tekst palcem.')}return}
  if(b.dataset.file){
   const old=b.textContent;b.disabled=true;b.textContent='Przygotowuję…'
