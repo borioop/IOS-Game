@@ -65,8 +65,9 @@ const gaps=await new Promise(done=>{const list=[];let last;const tick=now=>{if(l
 gaps.sort((a,b)=>a-b);out.frameMedian=+gaps[100].toFixed(1);out.frameP95=+gaps[190].toFixed(1)
 const cv=w.document.querySelector('canvas'),body=w.document.body;cv.setPointerCapture=()=>{};out.canvas=[cv.width,cv.height]
 const finger=(type,x,y)=>cv.dispatchEvent(new w.PointerEvent(type,{pointerId:1,isPrimary:true,button:0,clientX:x,clientY:y,bubbles:true}))
+// Two of the situations: after the last one the match would be over, and Back is tried in it.
 let played=0
-for(const limit=performance.now()+80000;performance.now()<limit&&played<3;){
+for(const limit=performance.now()+80000;performance.now()<limit&&played<2;){
  if(body.classList.contains('feeding')){seen('#go')?.click();await wait(120);continue}
  if(seen('#next')){seen('#next').click();await wait(120);continue}
  const mid=innerWidth/2

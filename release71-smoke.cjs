@@ -10,6 +10,7 @@ const pages={'':page('index.html'),'index.html':page('index.html'),'match.html':
 const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['duzy',412,915,42,24],['litery',300,667,30,13],['zlozony',344,882,40,24],['rozlozony',673,841,34,24],['tablet',800,1280,24,24],['lezacy',1280,800,24,24]]
 ;(async()=>{
  const dir=process.argv[2],only=process.argv[3]&&new RegExp(process.argv[3]),{star}=await import('./appstore/galeria/career.mjs'),b=await chromium.launch(),errors=[]
+ const {settle}=await import('./career.mjs'),after=lang=>{const c={...star(lang==='pl'?'Jan Lis':'Alex Fox'),energy:96};c.seed=5;settle(c,{seed:5,success:3,goals:1,assists:0,score:[2,1],rating:8.1,energyUsed:20,shots:4,minutes:90,timeline:[],actions:[]});delete c.badgeNotice;return JSON.stringify(c)}
  const one=async([name,w,h,top,bottom],lang)=>{
   const x=await b.newContext({locale:lang==='pl'?'pl-PL':'en-US',viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:w>600?1.5:2,userAgent:'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.0.0 Mobile Safari/537.36'}),p=await x.newPage(),tag=name+'-'+lang
   p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(tag+' '+e))
@@ -56,6 +57,9 @@ const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['duzy',412,915,42,24
   await p.waitForTimeout(500);await shot('ball')
   // Turned or folded, the match goes on.
   if(w>600){await p.setViewportSize({width:h,height:w});await p.waitForTimeout(250);const r=await f.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return Math.abs(c.width-innerWidth)<2&&Math.abs(c.height-innerHeight)<2});assert.ok(r,tag+' obrót');await shot('turned')}
+  // The pay after a match stays above the line of the gestures.
+  await p.evaluate(save=>{disk71['ot.szatnia.1.1']=save;sessionStorage.disk=JSON.stringify(disk71)},after(lang));await p.goto('http://game.test/index.html')
+  const low=await p.locator('.pay46 button').first().evaluate(e=>innerHeight-e.getBoundingClientRect().bottom);if(low<bottom)errors.push(tag+' wypłata pod paskiem '+low);await shot('pay')
   await x.close();return tag
  }
  const jobs=all.filter(s=>!only||only.test(s[0])).flatMap((s,i)=>[[s,i%2?'en':'pl']])
