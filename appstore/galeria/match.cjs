@@ -5,7 +5,7 @@
 const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
 const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{join}=require('node:path'),{pick,locale,player,shoots}=require('./tongues.cjs')
 const out=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
-const web=join(__dirname,'../../ios/Web')
+const web=process.env.WEB||join(__dirname,'../../ios/Web')
 ;(async()=>{
  const R=join(__dirname,'../../'),{KINDS,plan,decode}=await import(R+'scenarios.mjs'),{climate}=await import(R+'weather.mjs'),{generate}=await import(R+'match.mjs')
  const seeds=(kind,test=()=>true,role='Napastnik')=>{const l=[];for(let s=1;s<4e5&&l.length<60;s++){const a=plan(s,role)[0];if(KINDS[a.type].name===kind&&test(decode(a.setup).options))l.push(s)}if(!l.length)throw Error(kind);return l}

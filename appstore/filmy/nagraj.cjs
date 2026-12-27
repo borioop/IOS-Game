@@ -6,7 +6,7 @@
 // The match runs on a clock of its own, so every frame and every sound is exact.
 const {chromium}=require('playwright'),{mkdirSync,readFileSync,writeFileSync,existsSync,rmSync,renameSync}=require('node:fs'),{join}=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events')
 const two=(v,d)=>v?v.split('x').map(Number):d,[W,H]=two(process.env.SIZE,[405,720]),[VW,VH]=two(process.env.VIDEO,[1080,1920]),SHORT=!!process.env.SHORT,FPS=60,[moves,out,me=0,all=1]=process.argv.slice(2).map((x,i)=>i>1?Number(x):x),ONLY=process.env.ONLY&&new RegExp(process.env.ONLY),lang=process.env.JEZYK||'en',{locale,player}=require('../galeria/tongues.cjs')
-const web=join(__dirname,'../../ios/Web'),R=join(__dirname,'../../')
+const web=process.env.WEB||join(__dirname,'../../ios/Web'),R=join(__dirname,'../../')
 // Runs inside the match before its own code.
 const clock=()=>{
  if(window===top)return

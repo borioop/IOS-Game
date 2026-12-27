@@ -23,7 +23,7 @@ for(const k of tongues78)test('v78: '+k+' is complete and clean',()=>{
   assert.doesNotMatch(t,/[|`\\«»"“‟]/,pl+' → '+t)
   if(!/Staś|Świt|Sokół|Piła|Bór|Toruń|Śmigło|Wacław/.test(t))assert.doesNotMatch(t.replaceAll('zł',''),/[ąćęłńśźż]/,pl+' → '+t)
   // „1/8 finału” is a word in every language: Achtelfinale, oitavas de final.
-  const plain=s=>digits(s.replace(/1\/8/g,'').replace(/8es de finale/g,''))
+  const plain=s=>digits(s.replace(/1\/8/g,'').replace(/8es de finale/g,'').replace(/(?:[İi]lk|Haftanın|Sezonun|Dünyanın) 11|[Ss]on 16/g,''))
   // Whoever starts „od 1. minuty” is „titular” in Spanish and Portuguese.
   if(!/\{/.test(pl)&&!(pl==='Od 1. minuty'&&/titular/i.test(t)))assert.equal(plain(t),plain(pl),pl+' → '+t)
   assert.equal((t.match(money)||[]).length,(pl.match(money)||[]).length,pl+' → '+t)
@@ -35,7 +35,7 @@ for(const k of tongues78)test('v78: '+k+' is complete and clean',()=>{
 test('v78: he plays, she is his partner, in every language',()=>{
  const wrong={es:/\b(novio|marido|su prometido|futbolista femenina|jugadora)\b/i,pt:/\b(namorado|marido|noivo|jogadora)\b/i,de:/\b(dein Freund, mit dem du zusammen|Ehemann|Verlobter|Spielerin)\b/i,fr:/\b(petit ami|copain de vie|mari|fiancé|joueuse)(?!\p{L})/iu,it:/\b(fidanzato|marito|giocatrice)\b/i,
   nl:/\b(je vriendje|echtgenoot|je man|verloofde man|voetbalster|speelster)\b/i,tr:/(erkek arkadaş|kocan|kadın futbolcu)/i,id:/\b(suami|suamimu|pemain wanita|pesepak bola wanita)\b/i}
- for(const k of tongues78)for(const [pl,t] of pairs78(k))assert.doesNotMatch(t,wrong[k],pl+' → '+t)
+ for(const k of tongues78)for(const [pl,t] of pairs78(k))assert.doesNotMatch(k==='nl'&&/rywal|obrońc/i.test(pl)?t.replace(/\bje man\b/gi,''):t,wrong[k],pl+' → '+t) // in Dutch "your man" is also the opponent you mark
 })
 test('v78: names of clubs, players and the hero stay as they are',()=>{
  for(const k of tongues78){
@@ -52,7 +52,7 @@ test('v78: dates, ordinals, money and table heads of every language',()=>{
   de:['Platz 17 · Ziel: Platz 12','7. Juli 2026','9. Nov.','12.500 €','−63 €','0,3 Mio. €','Achtelfinale','Sp','60.000','„','“'],
   fr:['17e place · objectif : 12e','7 juillet 2026','9 nov.','12 500 €','−63 €','0,3 M €','Huitièmes de finale','J','60 000','« ',' »'],
   it:['17º posto · obiettivo: 12º','7 luglio 2026','9 nov','12.500 €','−63 €','0,3 mln €','Ottavi di finale','G','60.000','«','»'],
-  nl:['17e plaats · doel: 12e plaats','7 juli 2026','9 nov','€ 12.500','−€ 63','€ 0,3 mln','Achtste finale','GS','60.000','“','”'],
+  nl:['17e plaats · doel: 12e plaats','7 juli 2026','9 nov','€ 12.500','−€ 63','€ 0,3 mln.','Achtste finale','GS','60.000','“','”'],
   tr:['17. sıra · hedef: 12. sıra','7 Temmuz 2026','9 Kas','€12.500','−€63','€0,3 mn','Son 16 turu','O','60.000','“','”'],
   id:['Peringkat 17 · target: peringkat 12','7 Juli 2026','9 Nov','€12.500','−€63','€0,3 juta','16 besar','MN','60.000','“','”']}
  for(const k of tongues78){

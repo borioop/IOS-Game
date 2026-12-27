@@ -5,7 +5,7 @@
 const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
 const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path'),{pick,locale,player,coin}=require('./tongues.cjs')
 const out=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
-const web=join(__dirname,'../../ios/Web')
+const web=process.env.WEB||join(__dirname,'../../ios/Web')
 ;(async()=>{
  const {star,young,spell}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team,upcoming}=await import('../../world.mjs')
  const {season55}=await import('../../record55.mjs'),{negotiate}=await import('../../contracts.mjs'),{stake38}=await import('../../stakes38.mjs'),{resume}=await import('../../career.mjs'),{moments38}=await import('../../voice38.mjs')

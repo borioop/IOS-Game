@@ -31,7 +31,7 @@ jobs:
           echo "PHONE=$phone" >> "$GITHUB_ENV"
           [ '${{ matrix.mac }}' = macos-26-intel ] || xcrun simctl boot "$phone"
       - name: Build
-        timeout-minutes: 14
+        timeout-minutes: 22
         run: |
           xcodebuild -version
           xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \

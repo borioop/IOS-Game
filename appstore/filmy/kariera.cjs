@@ -4,7 +4,7 @@
 const {chromium,devices}=require('playwright'),{readFileSync,renameSync}=require('node:fs'),{join}=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events')
 const {locale,player,coin}=require('../galeria/tongues.cjs')
 const two=v=>v.split('x').map(Number),[W,H]=two(process.env.SIZE||'443x960'),[VW,VH]=two(process.env.VIDEO||'886x1920'),lang=process.env.JEZYK||'en',out=process.argv[2],FPS=30
-const root=join(__dirname,'../..'),web=join(root,'ios/Web'),R=root+'/'
+const root=join(__dirname,'../..'),web=(process.env.WEB||join(root,'ios/Web')),R=root+'/'
 ;(async()=>{
  const {star,spell}=await import('../galeria/career.mjs'),{script49}=await import(R+'script49.mjs'),{ask49}=await import(R+'events49.mjs'),{negotiate}=await import(R+'contracts.mjs'),{team,upcoming}=await import(R+'world.mjs')
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch(),name=player(lang)
