@@ -82,6 +82,7 @@ jobs:
           # What was saved before the app was closed is there after it opens again.
           grep -qE 'runsBefore[^,]*[1-9]' run2.txt
       - name: Look at it on an iPad
+        # The iPad of iOS 27 has a check of its own, ipad27.yml.
         if: matrix.mac != 'xcode-27'
         timeout-minutes: 15
         run: |
@@ -101,35 +102,3 @@ jobs:
         with:
           name: iphone-${{ matrix.mac }}
           path: run*.*
-  # The iPad of iOS 27 on a Mac of its own: after an iPhone it did not start in time.
-  # Every command has a limit, so the log says which one hangs.
-  tablet:
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build
-        run: |
-          xcodebuild -version
-          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO -quiet build
-      - name: Look at it on an iPad
-        timeout-minutes: 25
-        run: |
-          at() { local most=$1; shift; echo "$(date +%T) $*" | cut -c1-120; perl -e 'alarm shift; exec @ARGV' "$most" "$@"; }
-          xcrun simctl list devices available | grep -E 'iPad|^-- iOS'
-          for pad in $(xcrun simctl list devices available | grep -E 'iPad (Pro|Air).*(13|11)' | grep -oE '[0-9A-F-]{36}' | head -3); do
-            at 60 xcrun simctl boot "$pad" || true
-            if at 420 xcrun simctl bootstatus "$pad" | tail -3; [ "${PIPESTATUS[0]}" = 0 ]; then ready=$pad; break; fi
-            echo "ten iPad nie wstał: $pad"; at 60 xcrun simctl shutdown "$pad" || true
-          done
-          [ -n "$ready" ]
-          at 180 xcrun simctl install "$ready" build/Build/Products/Debug-iphonesimulator/Szatnia.app
-          export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check-ipad.js)"
-          echo "$(date +%T) gra"
-          xcrun simctl launch --console-pty "$ready" pl.borioop.Szatnia > runpad.txt 2>&1 &
-          for i in $(seq 240); do grep -q GAME_CHECK runpad.txt && break; sleep 1; done
-          at 90 xcrun simctl io "$ready" screenshot runpad.png && sips -Z 560 -s format jpeg -s formatOptions 45 runpad.png --out small.jpg > /dev/null && { echo SCREEN; base64 -i small.jpg; echo SCREEN END; }
-          tail -20 runpad.txt | cut -c1-600
-          grep GAME_CHECK runpad.txt && ! grep 'GAME_CHECK failed' runpad.txt

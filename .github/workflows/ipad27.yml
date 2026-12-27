@@ -1,0 +1,63 @@
+# The game on an iPad with iOS 27, in the simulator of Xcode 27. The machine has stopped
+# answering here before, so every part is a step of its own: the last one that is green says
+# how far it came. Settings, an app of Apple, opens first: does the iPad work without the game?
+name: iPad iOS 27
+on:
+  push:
+    paths: ['.github/workflows/ipad27.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ipad27-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  tablet:
+    strategy:
+      fail-fast: false
+      matrix:
+        pad: ['iPad Pro 13', 'iPad mini', 'iPad Air 11']
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        timeout-minutes: 15
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Szatnia.xcodeproj -scheme Szatnia -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          xcrun simctl list devices available | grep -E 'iPad|^-- iOS'
+          words='${{ matrix.pad }}'
+          PAD="$(xcrun simctl list devices available | grep -E "${words/ 1/.*1}" | tail -1 | grep -oE '[0-9A-F-]{36}')"
+          [ -n "$PAD" ]; echo "PAD=$PAD" >> "$GITHUB_ENV"
+          printf '%s\n' 'most=$1; shift' 'echo "$(date +%T) $*" | cut -c1-120' "exec perl -e 'alarm shift; exec @ARGV' \"\$most\" \"\$@\"" > at.sh
+      - name: Start the iPad
+        timeout-minutes: 3
+        run: bash at.sh 120 xcrun simctl boot "$PAD"
+      - name: Wait until it is ready
+        timeout-minutes: 10
+        run: bash at.sh 540 xcrun simctl bootstatus "$PAD" > boot.txt; tail -4 boot.txt; vm_stat | head -4; uptime
+      - name: Open Settings, without the game
+        timeout-minutes: 4
+        run: |
+          bash at.sh 90 xcrun simctl launch "$PAD" com.apple.Preferences; sleep 5
+          bash at.sh 90 xcrun simctl io "$PAD" screenshot settings.png; uptime
+      - name: Install the game
+        timeout-minutes: 4
+        run: bash at.sh 200 xcrun simctl install "$PAD" build/Build/Products/Debug-iphonesimulator/Szatnia.app
+      - name: Play
+        timeout-minutes: 6
+        run: |
+          export SIMCTL_CHILD_GAME_CHECK="$(cat ios/check-ipad.js)"
+          xcrun simctl launch --console-pty "$PAD" pl.borioop.Szatnia > runpad.txt 2>&1 < /dev/null &
+          for i in $(seq 240); do grep -q GAME_CHECK runpad.txt && break; sleep 1; done
+          uptime; tail -20 runpad.txt | cut -c1-600
+          grep GAME_CHECK runpad.txt && ! grep 'GAME_CHECK failed' runpad.txt
+      - name: Take a picture
+        if: always()
+        timeout-minutes: 3
+        run: |
+          bash at.sh 90 xcrun simctl io "$PAD" screenshot runpad.png
+          sips -Z 560 -s format jpeg -s formatOptions 45 runpad.png --out small.jpg > /dev/null
+          echo SCREEN; base64 -i small.jpg; echo SCREEN END
