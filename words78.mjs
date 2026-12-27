@@ -39301,7 +39301,7 @@ Güven kazan
 Yaşam
 Özel hayat
 Boş akşam: ailen, takım ya da ders
-Mali durum
+Finans
 Şirketlerin
 Kulübün
 Kulüp birimleri

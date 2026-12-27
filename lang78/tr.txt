@@ -1327,7 +1327,7 @@ Zbuduj zaufanie|Güven kazan
 Życie|Yaşam
 Życie prywatne|Özel hayat
 Wolny wieczór: bliscy, drużyna albo nauka|Boş akşam: ailen, takım ya da ders
-Finanse|Mali durum
+Finanse|Finans
 Twoje firmy|Şirketlerin
 Twój klub|Kulübün
 Działy klubu|Kulüp birimleri

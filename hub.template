@@ -796,6 +796,7 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex}main .tongue67
 .rewardToast .reward{min-height:52px;padding:6px 24% 6px 14px;border-radius:8px}
 .rewardToast .reward small{font-size:14px}
 .rewardToast .reward strong{margin-top:2px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rewardToast .reward:has(.long82){padding:3px 17% 3px 12px}.rewardToast .reward strong.long82{margin-top:1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-wrap:balance;line-height:1.04}
 /* Before the match. */
 .poster361{margin:-14px -16px 14px;background:#06102c}
 .sky361{padding:30px 16px 46px;background:linear-gradient(#030e2433,#030e2459 45%,#06102c 98%),url(data:image/webp;base64,ASSET(weather18.webp)) var(--pos)/404% 404%;text-shadow:0 2px 7px #000}

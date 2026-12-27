@@ -10,7 +10,7 @@ import {raise22,cost54} from './contracts.mjs'
 import {marks54,bars54,names54,left54,top54,fee54,force54,label54,odds54} from './risk54.mjs'
 import {people21} from './memory21.mjs'
 import {pick65,character,chemistry,styles30} from './character.mjs'
-import {notice65} from './notice65.mjs'
+import {notice65,fit82} from './notice65.mjs'
 import {columns65,kids65,parent65,wide65} from './cols65.mjs'
 import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
 import {panorama,eventArt,art36} from './panorama.mjs'
@@ -1582,6 +1582,8 @@ function draw(){
     toast.setAttribute('role','status')
     toast.innerHTML=panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>')
     root.append(toast)
+    // The other language is written before the next picture, so the name is measured then.
+    requestAnimationFrame(()=>fit82(toast.querySelector('strong')))
     delete c.badgeNotice
     save()
     setTimeout(()=>toast.remove(),3100)

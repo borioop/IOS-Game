@@ -18,3 +18,13 @@ export function notice65(list,titles){
   const [art,sign]=looks65[best.tab]||['osiagniecia','gablota']
   return {kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
 }
+// A long medal name keeps its last word and its number: first the letters get a little
+// smaller, and only a very long name takes a second line. The strip never grows, because
+// the player's name and rating are right under it.
+export function fit82(el){
+  if(!el||el.scrollWidth<=el.clientWidth)return
+  const base=parseFloat(getComputedStyle(el).fontSize),one=Math.floor(base*el.clientWidth/el.scrollWidth*10)/10,strip=el.closest('.reward'),tall=strip.offsetHeight
+  for(let size=one;size>=base*.78;size-=.2){el.style.fontSize=size+'px';if(el.scrollWidth<=el.clientWidth){el.style.fontSize=(size-.2)+'px';return}}
+  el.classList.add('long82')
+  for(let size=base*.78;size>=base*.55;size-=.4){el.style.fontSize=size+'px';if(strip.offsetHeight<=tall&&el.scrollHeight<=el.clientHeight+1)return}
+}

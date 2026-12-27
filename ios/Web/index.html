@@ -889,6 +889,7 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex}main .tongue67
 .rewardToast .reward{min-height:52px;padding:6px 24% 6px 14px;border-radius:8px}
 .rewardToast .reward small{font-size:14px}
 .rewardToast .reward strong{margin-top:2px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rewardToast .reward:has(.long82){padding:3px 17% 3px 12px}.rewardToast .reward strong.long82{margin-top:1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-wrap:balance;line-height:1.04}
 /* Before the match. */
 .poster361{margin:-14px -16px 14px;background:#06102c}
 .sky361{padding:30px 16px 46px;background:linear-gradient(#030e2433,#030e2459 45%,#06102c 98%),url(assets/weather18.webp) var(--pos)/404% 404%;text-shadow:0 2px 7px #000}
@@ -51095,7 +51096,7 @@ Güven kazan
 Yaşam
 Özel hayat
 Boş akşam: ailen, takım ya da ders
-Mali durum
+Finans
 Şirketlerin
 Kulübün
 Kulüp birimleri
@@ -65098,8 +65099,18 @@ function notice65(list,titles){
   const [art,sign]=looks65[best.tab]||['osiagniecia','gablota']
   return {kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
 }
+// A long medal name keeps its last word and its number: first the letters get a little
+// smaller, and only a very long name takes a second line. The strip never grows, because
+// the player's name and rating are right under it.
+function fit82(el){
+  if(!el||el.scrollWidth<=el.clientWidth)return
+  const base=parseFloat(getComputedStyle(el).fontSize),one=Math.floor(base*el.clientWidth/el.scrollWidth*10)/10,strip=el.closest('.reward'),tall=strip.offsetHeight
+  for(let size=one;size>=base*.78;size-=.2){el.style.fontSize=size+'px';if(el.scrollWidth<=el.clientWidth){el.style.fontSize=(size-.2)+'px';return}}
+  el.classList.add('long82')
+  for(let size=base*.78;size>=base*.55;size-=.4){el.style.fontSize=size+'px';if(strip.offsetHeight<=tall&&el.scrollHeight<=el.clientHeight+1)return}
+}
 
-return {tones65,looks65,notice65}
+return {tones65,looks65,notice65,fit82}
 })();
 modules.cols65=(()=>{
 // v65: on a tablet the cards of a page stand in columns that end on one line.
@@ -71960,7 +71971,7 @@ const {raise22,cost54} = modules.contracts;
 const {marks54,bars54,names54,left54,top54,fee54,force54,label54,odds54} = modules.risk54;
 const {people21} = modules.memory21;
 const {pick65,character,chemistry,styles30} = modules.character;
-const {notice65} = modules.notice65;
+const {notice65,fit82} = modules.notice65;
 const {columns65,kids65,parent65,wide65} = modules.cols65;
 const {climate,skyCell,matchDay31,placeOf31} = modules.weather;
 const {panorama,eventArt,art36} = modules.panorama;
@@ -73532,6 +73543,8 @@ function draw(){
     toast.setAttribute('role','status')
     toast.innerHTML=panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>')
     root.append(toast)
+    // The other language is written before the next picture, so the name is measured then.
+    requestAnimationFrame(()=>fit82(toast.querySelector('strong')))
     delete c.badgeNotice
     save()
     setTimeout(()=>toast.remove(),3100)
