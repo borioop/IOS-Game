@@ -1897,7 +1897,7 @@ root.onclick=e=>{
   else if(id==='bye48'){
     if(c.bye48||!c.world)return
     const seed=c.byeSeed48=crypto.getRandomValues(new Uint32Array(1))[0],me=c.world.me,home=info(c.world,me)
-    const day=matchDay31(c.season,330),config=farewell48(c,{...setup({...c,previewSeed:seed}),capacity:home.capacity},seed)
+    const day=matchDay31(c.season,490),config=farewell48(c,{...setup({...c,previewSeed:seed}),capacity:home.capacity},seed)
     Object.assign(config,{rights:{captain:true,free:true,penalty:true,edge:.2,role47:c.role},place:placeOf31(teamData[me][3],day),teams:[team(me).slice(0,3).toUpperCase(),'PRZ'],team:{attack:70,support:.6},opponent:{defense:60},vision:c.ability[3]/100,
       kit:{home:home.color,homeTrim:home.accent,away:'#f3f6ff',awayTrim:'#1d3f7a',styles:[me%4,1]},clubs28:[{name:team(me),colors:[home.color,home.accent]},{name:'Drużyna Przyjaciół',colors:['#f3f6ff','#1d3f7a']}],tifo39:[home.color,home.accent]})
     save();return launch(config)

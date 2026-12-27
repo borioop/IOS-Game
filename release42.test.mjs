@@ -30,7 +30,7 @@ test('competitions and awards have names of their own',()=>{
  assert.deepEqual(europe.map(l=>l[0]),['Liga Elity','Puchar Kontynentu','Puchar Odkrywców'])
  assert.equal(new Set(names).size,names.length)
  for(const file of readdirSync('.').filter(f=>/\.(mjs|template|html)$/.test(f)&&!/test\.mjs$/.test(f)))
-  assert.ok(!/Lig[aięo]d?z?e? Mistrzów|Liga Narodów|Puchar Europy|Puchar Konferencji|Złot[aą] Piłk|Złoty But|Ekstrakl|Ekstralig|Bundeslig|Premier League|Emirates|Spotify|Allianz|Red Bull/.test(readFileSync(file,'utf8')),file)
+  assert.ok(!/Lig[aięo]d?z?e? Mistrzów|Liga Narodów|Puchar Europy|Puchar Konferencji|Złot[aą] Piłk|Złoty But|Ekstrakl|Ekstralig|Bundeslig|Premier League|Emirates|Spotify|Allianz|Red Bull/.test(readFileSync(file,'utf8').replaceAll('United Arab Emirates','')),file)
  assert.ok(major33('Liga Elity'))
 })
 test('every ground keeps its size and takes the name of the club',()=>{

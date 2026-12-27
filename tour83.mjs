@@ -43,7 +43,7 @@ export const both83=c=>titles83[mine83(c)][1]
 export const home83=c=>cups83[mine83(c)]
 export const champs83=Object.entries(titles83).map(([zone,t])=>[cups83[zone],t[2]])
 const golden83=['Mistrzowie świata. O tym roczniku będą uczyć w szkołach','Mistrzowie Europy. O tym roczniku będą uczyć w szkołach','Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach','Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach','Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach','Mistrzowie Azji. O tym roczniku będą uczyć w szkołach','Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach']
-export const golden=name=>golden83.find(t=>t.startsWith(name.replace('Mistrzostwa','Mistrzowie')+'.'))
+export const golden=name=>golden83.find(t=>t.startsWith('Mistrzowie'+name.slice(11)+'.'))
 // Is it a championship of the world or of a continent, by its name?
 export const crown83=name=>/^Mistrzostwa (świata|Europy|Ameryki|Afryki|Azji|Oceanii)/i.test(name||'')
 // In which seasons the title is decided. Season 1 is 2026/27.
