@@ -46,6 +46,7 @@ import {cloud57,head57} from './cloud57.mjs'
 import {nudges57,visited62} from './nudge57.mjs'
 import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
+import {dot86,look86} from './fresh86.mjs'
 import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {names71,large71} from './phone71.mjs'
@@ -103,12 +104,24 @@ function star63(){
   const miss=[left&&left+' '+form55(left,'występ','występy','występów'),up&&'OVR +'+up,avg<form&&'średnia '+form.toLocaleString('pl-PL',{minimumFractionDigits:1}),tier>limit&&(limit===1?'1. liga':'1. lub 2. liga')].filter(Boolean)
   return '<div class="star63">'+row('Poziom gwiazdy','★ '+level+' / 10')+(miss.length?'<p>Do kolejnej gwiazdki brakuje: '+miss.join(', ')+'</p>':'')+'</div>'
 }
+// v86: the red dot. `at86` is what was new when the page was entered, it stays marked until
+// the page is left. The words are for VoiceOver.
+const say86='<small class="say86">Nowe</small>',tag86='<mark class="tag68">Nowe</mark>'
+let at86=null
+function enter86(){
+  const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys','titles','styles']
+  const more=page==='shop'?now.shop:lists.some(k=>now[k].length)
+  if(was){for(const k of lists)now[k]=[...new Set([...was.new[k],...now[k]])];now.shop||=was.new.shop}
+  at86={page,c,new:now,part:more?page==='shop'?'majatek':'charakter':was?.part}
+  if(more||!was)save()
+}
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
   return '<nav aria-label="Menu gry">'+['Klub',drill82(),'Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
-    return btn(id,icon([0,1,2,4,3][i])+s,((page==='league'?'club':page)===id?'active':'')+(!i&&offers43(c).length?' dot43':''))
+    const lit=i?dot86(c,id):offers43(c).length>0
+    return btn(id,icon([0,1,2,4,3][i])+s+(lit?say86:''),((page==='league'?'club':page)===id?'active':'')+(lit?' dot43':''))
   }).join('')+'</nav>'
 }
 // The number stands next to every bar, so VoiceOver reads it once.
@@ -373,10 +386,10 @@ function speechPanel39(stake){
 }
 function joyPanel39(){
  if(!c.world)return ''
- const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0
+ const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0,news=at86?.new.joys||[]
  return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','','<span>'+now.gain+' · raz na mecz</span>')+
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
-  '<details><summary>Zmień cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'><strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
+  '<details'+(news.length?' open':'')+'><summary>Zmień cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
 }
 // v47: how hard to run and which boots to wear, chosen in the briefing.
 const efforts47=[['low','Niskie','Mniej okazji i wolniejszy bieg, energia −35%'],['medium','Średnie','Zwykła liczba okazji i zwykły wysiłek'],['high','Wysokie','Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%']]
@@ -493,21 +506,22 @@ function clubPage33(){
   ].filter(x=>x[4])
   return panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())+clubTabs()+level62()+(w?chooser61(c,esc,btn):'')+chapters33('Działy klubu',chapters)
 }
-const chapters33=(label,list)=>'<div class="jump33" role="navigation" aria-label="'+label+'">'+list.map(([id,name],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+'">'+name+'</button>').join('')+'</div>'+
+const chapters33=(label,list,hot)=>'<div class="jump33" role="navigation" aria-label="'+label+'">'+list.map(([id,name],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+(id===hot?' dot86':'')+'">'+name+(id===hot?say86:'')+'</button>').join('')+'</div>'+
   list.map(([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body+'</div>').join('')
 // v63: the profile is built the same way. First the player and what grows, then who
 // he is, the people and what every number does. v67: the records stand beside the
 // trophies, right before them.
 function profile63(){
+  enter86()
   const chapters=[
     ['rozwoj','Rozwój','Rozwój','Poziom gwiazdy, zdrowie i styl gry',starPanel()+growthGuide35()+healthPanel()+bars47()],
-    ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c)],
+    ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c,at86.new.titles,tag86)],
     ['ludzie','Ludzie','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
     ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
     ['gablota','Medale','Gablota i medale','Trofea, wyróżnienia i osiągnięcia',trophyRoom28()+panorama('osiagniecia','Osiągnięcia','Kolekcja','minor collection')+centerPanel57(center57,btn)+trophiesPanel(c)]
   ].filter(x=>x[4])
-  return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+chapters33('Działy profilu',chapters)
+  return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+chapters33('Działy profilu',chapters,at86.part)
 }
 const fold63=(pic,title,sub,body)=>'<section class="people21"><details><summary>'+panorama(pic,title,sub,'cast24')+'</summary>'+body+'</details></section>'
 const sign33=Object.fromEntries(Object.entries({
@@ -584,7 +598,8 @@ function bar33(){
   if(!bar)return
   const tabs=[...bar.children],parts=tabs.map(b=>root.querySelector('#part-'+b.dataset.part))
   let lock=0
-  const mark=i=>tabs.forEach((b,k)=>{b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
+  // The dot of a chapter leads to the new thing itself and goes out there.
+  const mark=i=>tabs.forEach((b,k)=>{if(k===i&&at86&&b.classList.contains('dot86')){b.classList.remove('dot86');at86.part=null}b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
   const line=()=>bar.getBoundingClientRect().bottom+innerHeight*.18
   spy33=()=>{
     if(performance.now()<lock)return
@@ -595,8 +610,9 @@ function bar33(){
   tabs.forEach((b,i)=>b.onclick=()=>{
     const still=matchMedia('(prefers-reduced-motion:reduce)').matches
     lock=performance.now()+(still?0:700)
+    const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button')
     mark(i)
-    parts[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'})
+    ;(fresh||parts[i]).scrollIntoView({behavior:still?'auto':'smooth',block:fresh?'center':'start'})
   })
   spy33()
 }
@@ -1372,12 +1388,13 @@ function traitsPanel(){
  if(!c.world)return ''
  const {lead,values,strong}=character(c),active=styles30.find(x=>x.name===lead)
  const games=c.character20?.games?.length||0,medals=styles30.map(s=>[s,c.style30?.[s.name]||0]),goals=[1,5,20]
+ const news=at86?.new.styles||[]
  const extra=s=>s.argument?'<br>Argument w negocjacjach · '+s.argument+' pkt':s.appeal?'<br>Atrakcyjność dla sponsorów +'+s.appeal:''
  return '<section class="traits20">'+panorama(active?.art??'osobowosc',lead,'Osobowość · ostatnie 10 występów','',active?'<span>'+active.reward+extra(active)+'</span>':'')+
  (active?'':'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
  '<div class="who65">'+values.map((v,i)=>{
   const s=styles30[i],on=v.title===lead,free=!on&&strong.includes(v.title),tag=free?'button':'div'
-  return '<'+tag+(free?' type="button" data-id="mood65x'+i+'"':'')+' class="mood65'+(on?' on':'')+'" style="--say:'+says65[i]+'"><b>'+v.title+'</b>'+(on||free?'<em>'+(on?'Aktywna':'Wybierz')+'</em>':'')+'<u>'+v.value+'</u><i style="--n:'+v.value+'%"></i><small><strong>'+s.reward+'</strong><span>'+s.rule+'</span></small></'+tag+'>'
+  return '<'+tag+(free?' type="button" data-id="mood65x'+i+'"':'')+' class="mood65'+(on?' on':'')+'" style="--say:'+says65[i]+'">'+(free&&news.includes(v.title)?tag86:'')+'<b>'+v.title+'</b>'+(on||free?'<em>'+(on?'Aktywna':'Wybierz')+'</em>':'')+'<u>'+v.value+'</u><i style="--n:'+v.value+'%"></i><small><strong>'+s.reward+'</strong><span>'+s.rule+'</span></small></'+tag+'>'
  }).join('')+'</div>'+
  '<p class="tip65">'+(strong.length?'Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.':'Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.')+'</p>'+
  row('Zgranie w klubie',chemistry(c,false).score+' / 100')+row('Zgranie w kadrze',chemistry(c,true).score+' / 100')+
@@ -1476,7 +1493,8 @@ function content(){
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
-  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+lifestyle(c)+' / '+open68(c)+' · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64())
+  if(page==='shop')enter86()
+  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+lifestyle(c)+' / '+open68(c)+' · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64(),at86.part)
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)
@@ -1595,6 +1613,7 @@ function fit84(){
   }
 }
 function draw(){
+  if(at86&&at86.page!==page)at86=null
   keep44(c?.name)
   if(eve58===c&&c&&used37(c)){daily58('evening');save()}
   eve58=null

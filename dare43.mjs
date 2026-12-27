@@ -219,12 +219,12 @@ export function report43(r){
  return (b?b.ok?panorama('zadanie-wykonane',b.goal,'Zadanie trenera wykonane','cast24','<span>'+b.gain+'</span>'):'<div class="brief43 lost"><small>Zadanie trenera</small><strong>'+b.goal+'</strong><b>'+(b.need>1?b.got+' / '+b.need:'Tym razem nie')+'</b></div>':'')+
   (d?d.moved?'':panorama(d.pic,d.over?d.score+' · '+(d.won?'Wyzwanie wygrane':d.won==null?'Remis':'Wyzwanie przegrane'):dareLine43(d),d.title,'cast24',d.over?'<span>'+d.gain+'</span>':d.theirs!=null?'<span>Gole i asysty w lidze</span>':''):'')
 }
-export function titlePanel43(c){
+export function titlePanel43(c,news=[],tag=''){
  const s=openTitles43(c),now=title43(c)
  return '<section class="titles43">'+panorama('tytul',now||'Bez tytułu','Tytuł pod nazwiskiem','cast24')+
-  '<details><summary>Wybierz tytuł <b>'+s.open.length+' / '+titles43.length+'</b></summary>'+titles43.map((t,i)=>{
+  '<details'+(news.length?' open':'')+'><summary>Wybierz tytuł <b>'+s.open.length+' / '+titles43.length+'</b></summary>'+titles43.map((t,i)=>{
    const open=s.open.includes(t.name)
-   return '<button type="button" data-id="title43x'+i+'" aria-pressed="'+(t.name===now)+'" '+(open?'':'disabled')+'><strong>'+t.name+'</strong><span>'+t.need+'</span></button>'
+   return '<button type="button" data-id="title43x'+i+'" aria-pressed="'+(t.name===now)+'" '+(open?'':'disabled')+'>'+(news.includes(t.name)&&t.name!==now?tag:'')+'<strong>'+t.name+'</strong><span>'+t.need+'</span></button>'
   }).join('')+'</details></section>'
 }
 export function dareLine43(p){
