@@ -1,35 +1,23 @@
 import {call54,worth54,cut54,release54,silence54,fee54,years54} from './risk54.mjs'
 import {seats42} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
+import {guests83,names83} from './nations83.mjs'
+import {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83} from './tour83.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
-import {turn50} from './side50.mjs'
+import {turn50,neutral83} from './side50.mjs'
 import {review35} from './growth35.mjs'
 import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
 import {push52,gala52,votes52,awards52,minor52} from './gala52.mjs'
 import {hash31,output31,reach31,roles31,shortlist31,role31,fame31,famed31,reason31,haggle31,chance31} from './transfers31.mjs'
 export const nationalStart=teams.length-Object.values(nationGroups).flat().length
-export const nations=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
-const nationalIds=nations.map(name=>teams.findIndex((a,i)=>i>=nationalStart&&a[0]===name))
+const europe83=[...countries,...teams.slice(nationalStart).map(a=>a[0]).filter(n=>!countries.includes(n)).sort((a,b)=>a.localeCompare(b,'pl'))]
+// A career keeps the number of its country, so the rest of the world follows Europe.
+export const nations=[...europe83,...guests83.map(g=>g.name)]
+const nationalIds=nations.map((name,i)=>i<europe83.length?teams.findIndex((a,j)=>j>=nationalStart&&a[0]===name):teams.length+i-europe83.length)
 // Guest sides occupy their own player range so older career IDs stay stable.
-const guests=[
- ['Argentyna','84ccff','ffffff'],['Brazylia','ffd22d','00a54d'],
- ['Urugwaj','63cefa','162231'],['Kolumbia','ffce00','174fc6'],
- ['USA','ffffff','cb2744'],['Meksyk','008953','cf1835'],
- ['Kanada','cd1235','ffffff'],['Japonia','144fc9','ffffff'],
- ['Korea Południowa','e5344d','102045'],['Australia','ffcd14','008056'],
- ['Maroko','bf1633','027552'],['Senegal','ffffff','16a565'],
- ['Nigeria','4dc861','ffffff'],['Egipt','e72c36','172030'],
- ['Chile','d81926','163872'],['Ekwador','ffe241','143986'],
- ['Paragwaj','d91d30','ffffff'],['Peru','ffffff','e52b36'],
- ['Kostaryka','da1837','184994'],['Panama','ce1633','ffffff'],
- ['Jamajka','ffcd14','018236'],['Iran','ffffff','bf1730'],
- ['Arabia Saudyjska','087442','ffffff'],['Katar','831b45','ffffff'],
- ['Uzbekistan','ffffff','0071ba'],['Algieria','ffffff','00974d'],
- ['Ghana','ffffff','1b262f'],['Kamerun','08754e','eb2225'],
- ['Tunezja','ffffff','dc1629'],['Wybrzeże Kości Słoniowej','ff8521','078f55']
-]
+const guests=guests83.map(g=>[g.name,g.a,g.b])
 export const teamData=teams.concat(guests.map(([name,a,b])=>[name,'#'+a,'#'+b,name]))
 const country=id=>countries.indexOf(teamData[id][3])
 const leagueIds=leagues.flatMap(l=>l[3])
@@ -188,18 +176,17 @@ function season(c){
   // All first legs end on the same calendar day. No country plays during the transfer break.
   w.divisions.forEach((ids,d)=>{
     const half=ids.length-1
-    const dates=range(half*2).map(i=>10*Math.round(1+22*(i%half)/(half-1))+240*Math.floor(i/half))
-    add(w,title(d),'league',ids,dates)
+    add(w,title(d),'league',ids,[...weeks83(half,0),...weeks83(half,1)])
   })
   for(let n=0;n<countries.length;n++){
     const ids=w.divisions.flatMap((a,d)=>leagues[d][1]===n?a:[])
     const rounds=Math.ceil(Math.log2(ids.length))
-    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>14+i*2+Math.floor(43*j/(rounds-1))*10))
+    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>clear83(14+i*2+Math.floor(43*j/(rounds-1))*10)))
   }
   europe.forEach(([name,original],i)=>{
     const phase=i===2?6:8
     const ids=w.entries?.[i]||original
-    const dates=[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482])
+    const dates=[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482]).map(clear83)
     const t=add(w,name,'world',shuffle(w,ids),dates,true)
     t.phase=phase;t.size=36
     if(i===0){
@@ -207,20 +194,7 @@ function season(c){
       t.draw27=draw27(pots,w.seed,t)
     }
   })
-  const groups=w.groups||nationGroups
-  for(const letter of 'ABCD'){
-    const ids=Object.entries(groups).filter(([g])=>g[0]===letter).flatMap(([,a])=>a)
-    const t=add(w,'Dywizja Narodów · '+letter,'national',ids,[38,48,98,108,158,168].concat(letter==='A'?[368,488,498]:[]),true)
-    t.phase=6;t.size=letter==='D'?3:4;t.letter=letter
-  }
-  if(c.season%2===0){
-    const cup=c.season%4===0?'Mistrzostwa świata':'Mistrzostwa Europy'
-    const q=add(w,'Eliminacje · '+cup,'qual',seeded31(w,nationalIds,6),[208,258,298,338,398],true)
-    q.phase=5;q.size=6
-    const final=add(w,cup,'national',[],[508,518,528,538,548,558,568],true)
-    if(cup==='Mistrzostwa świata'){final.expanded=true;w.calendar.push([578,w.events.indexOf(final)])}
-    final.size=4;final.phase=3
-  }
+  plan83(c,tools83)
   // One play-off per feeder group. Never draw the same upper-division team twice.
   leagues.forEach(([,n,level],d)=>{
     if(level===1)return
@@ -247,7 +221,9 @@ function tree31(t,groups){
   const own=new Map(groups.flatMap((g,i)=>g.map(id=>[id,i])))
   const rank=ids=>order(t,ids)
   const seeds=[...rank(groups.map(g=>g[0])),...rank(groups.map(g=>g[1]))]
-  if(t.expanded)seeds.push(...rank(groups.map(g=>g[2])).slice(0,8))
+  // The best third teams fill the tree up to 8, 16 or 32 places.
+  const free=2**Math.ceil(Math.log2(seeds.length))-seeds.length
+  if(free)seeds.push(...rank(groups.map(g=>g[2])).slice(0,free))
   let path=[0]
   while(path.length<seeds.length)path=path.flatMap(i=>[i,2*path.length-1-i])
   const slots=path.map(i=>seeds[i])
@@ -261,6 +237,7 @@ function tree31(t,groups){
   }
   return slots
 }
+const tools83={add,order,rand,shuffle,seeded:seeded31}
 function sync(c){
   const w=c.world,t=w.events[division(w)]
   c.club=t.ids.indexOf(w.me)
@@ -364,7 +341,18 @@ function bracket27(w,t,sorted){
  t.alive=path.flatMap(i=>[seeds[16+i],seeds[8+(i^6)]])
  t.bracket27=true
 }
-function schedule(w,t){
+const home83=t=>p=>p[1]===t.host83?p.reverse():p
+// The fixtures of the groups are known on the day of the draw.
+export function groupPairs83(t,k){
+  const all=range(t.ids.length/t.size).flatMap(i=>pairs(t.ids.slice(i*t.size,i*t.size+t.size),k))
+  return t.host83!=null?all.map(home83(t)):all
+}
+// v83: is the next tie played over two legs?
+const two83=t=>t.kind==='world'?t.pairs?.length>1:!!(t.duel83||t.legs83>0)
+// The first leg settles nothing yet.
+export const firstLeg83=t=>t.kind!=='league'&&t.round>=t.phase&&!t.first&&two83(t)
+function schedule(c,t){
+  const w=c.world
   if(t.draw27&&t.round<t.phase)return t.draw27[t.round]
   if(t.kind==='world'&&t.round<t.phase)return europeanPairs(t.ids,t.round)
   if(t.kind==='league')return pairs(t.ids,t.round)
@@ -379,7 +367,10 @@ function schedule(w,t){
     t.ids=[order(w.events[t.d])[t.direct],high.at(-1-t.direct*t.count-t.offset)]
     return [t.ids]
   }
+  if(t.friendly83)return friendly83(w,t)
+  if(!t.ids.length&&t.field83)field83(c,t,tools83)
   if(!t.ids.length){
+    // A season begun before v83 ends the way it was drawn.
     const q=w.events.find(e=>e.kind==='qual')
     let qualified=q.alive.concat(order(q,q.third).slice(0,5))
     if(t.name==='Mistrzostwa świata'){
@@ -394,10 +385,28 @@ function schedule(w,t){
     t.ids=t.alive=seeded31(w,qualified,t.size)
     t.ids.forEach(id=>t.table[id]=[0,0,0,''])
   }
-  if(t.round<t.phase)return range(t.ids.length/t.size).flatMap(i=>pairs(t.ids.slice(i*t.size,i*t.size+t.size),t.round))
-  if(t.kind==='world'&&(t.round-t.phase)%2===1)return t.first.map(([a,b])=>[b,a])
+  if(t.round<t.phase)return groupPairs83(t,t.round)
+  if(t.kind==='world'?(t.round-t.phase)%2===1:t.first&&two83(t))return t.first.map(([a,b])=>[b,a])
+  if(t.duel83)return range(t.alive.length/2).map(i=>[t.alive[2*i+1],t.alive[2*i]])
   const count=t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
-  return range(count).map(i=>t.alive.slice(2*i,2*i+2))
+  const ties=range(count).map(i=>t.alive.slice(2*i,2*i+2))
+  // The better side of a two-legged tie hosts the return, the host of a tournament is always at home.
+  return t.legs83>0?ties.map(p=>p.reverse()):t.host83!=null?ties.map(home83(t)):ties
+}
+function stage83(t){
+  if(t.friendly83)return 'Mecz towarzyski'
+  if(t.round<t.phase)return (t.neutral83?'Faza grupowa · ':'')+'Kolejka '+(t.round+1)
+  if(t.duel83)return 'Dwumecz'
+  const n=t.pairs?.length
+  return n===1||t.take83==='bar'&&t.round?'Finał':t.take83==='bar'?'Półfinał':'1/'+n
+}
+// v83: in the winter of the Asian championship the player is with his country until it
+// goes out, so the club plays without him.
+export function camp83(c,f=upcoming(c)){
+  const w=c.world
+  if(!f||f.national||!w)return ''
+  const t=w.events.find(e=>e.winter83)
+  return t?.ids.length&&t.winner==null&&t.alive.includes(w.nation)&&!selection(c)?'Zgrupowanie kadry · '+t.name:''
 }
 export function upcoming(c){
   const w=c.world
@@ -406,14 +415,14 @@ export function upcoming(c){
   const me=national?w.nation:w.me
   const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
   const stage=t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
-  const leg=t.kind==='world'&&t.round>=t.phase&&t.pairs?.length>1?(t.first?' · rewanż':' · pierwszy mecz'):''
-  return {t,date,me,opponent,national,stage:stage+leg,home:t.pairs?.some(p=>p[0]===me)}
+  const leg=t.round>=t.phase&&two83(t)?(t.first?' · rewanż':' · pierwszy mecz'):''
+  return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me)}
 }
 function seek(c){
   const w=c.world
   while(w.calendar.length){
     const t=w.events[w.calendar[0][1]]
-    t.pairs=schedule(w,t)
+    t.pairs=schedule(c,t)
     const f=upcoming(c)
     if(f.opponent!=null&&(!f.national||!selection(c)))return
     resolve(c)
@@ -446,9 +455,9 @@ export function athlete(c,id){
   // In the line-ups of the world a winger plays in the front three.
   if(!id)return {name:c.name,age:c.age,role:c.role==='Skrzydłowy'?'Napastnik':c.role,level:overall(c),country:nationalIds.indexOf(c.world.nation)}
   if(id>1000000){
-    const n=id-1000001,base=teams.length+Math.floor(n/11),j=n%11
-    return {name:first[(n*13)%first.length]+' '+last[(n*7)%last.length],age:19+(n*7+c.season)%16,
-      role:j<3?'Napastnik':j<6?'Pomocnik':j<10?'Obrońca':'Bramkarz',level:clamp(c.world.power[base]+n%13-6),country:-1}
+    const n=id-1000001,at=Math.floor(n/11),base=teams.length+at,j=n%11,[given,family]=names83[guests83[at].names]
+    return {name:given[(n*5+at*3)%given.length]+' '+family[(n*7+at)%family.length],age:19+(n*7+c.season)%16,
+      role:j<3?'Napastnik':j<6?'Pomocnik':j<10?'Obrońca':'Bramkarz',level:clamp((c.world.power[base]??guests83[at].power)+n%13-6),country:europe83.length+at}
   }
   const index=(id-1)%generation,j=index%11,base=Math.floor(index/11)
   const retired=Math.floor((index*13%20+c.season-1)/20)>Math.floor((id-1)/generation)
@@ -485,15 +494,15 @@ function score(c,t,id,g,h,r){
 function resolve(c,r){
   const w=c.world,{t,me,national,stage}=upcoming(c)
   const group=t.round<t.phase,league=t.kind==='league'
-  const firstLeg=t.kind==='world'&&!group&&!t.first&&t.pairs.length>1
+  const firstLeg=firstLeg83(t)
   const winners=[]
   t.scorers=[]
   for(const [a,b] of t.pairs){
     const user=r&&(a===me||b===me)
-    const neutral=t.kind==='national'&&t.phase===3||!group&&!league&&t.pairs.length===1&&t.kind!=='playoff'
+    const neutral=t.real83?neutral83(t):t.kind==='national'&&t.phase===3||!group&&!league&&t.pairs.length===1&&t.kind!=='playoff'
     // Poisson draw around the expected goals of both sides.
     function goals(i,j){
-      const mean=goals31(strength(w,i),strength(w,j),neutral?0:i===a?1:-1),u=rand(w)
+      const mean=goals31(strength(w,i),strength(w,j),neutral?(t.host83===i?1:t.host83===j?-1:0):i===a?1:-1),u=rand(w)
       let n=0,p=Math.exp(-mean),sum=p
       while(u>sum&&n<9){n++;p*=mean/n;sum+=p}
       return n
@@ -540,12 +549,12 @@ function resolve(c,r){
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
   t.round++
-  if(group&&t.round===t.phase){
+  if(group&&t.round===t.phase&&!t.friendly83){
     const groups=range(t.ids.length/t.size).map(i=>order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
     if(t.kind==='world'){
       const sorted=groups[0]
       bracket27(w,t,sorted)
-    }else if(t.kind==='qual'){
+    }else if(t.kind==='qual'&&!t.real83){
       t.third=groups.map(g=>g[3])
       t.alive=groups.flatMap(g=>g.slice(0,3))
     }else{
@@ -567,8 +576,9 @@ function resolve(c,r){
       const slots=winners.length===8?[0,7,4,3,2,5,6,1]:[0,3,2,1]
       t.alive=range(winners.length/2).flatMap(i=>slots[2*i]<slots[2*i+1]?[winners[2*i+1],winners[2*i]]:winners.slice(2*i,2*i+2))
     }
+    if(t.first&&t.legs83)t.legs83--
     delete t.first
-    if(t.alive.length===1){
+    if(t.alive.length===1&&t.kind!=='qual'){
       t.winner=t.alive[0]
       if(t.kind==='world'&&country(t.winner)>=0)w.coeff[country(t.winner)]+=2
       final52(c,t,me,r)
@@ -593,6 +603,11 @@ function resolve(c,r){
   }
   delete t.pairs
   w.calendar.shift()
+  // v83: the last match of a round of qualifiers decides who goes on.
+  if(t.take83&&t.round>=t.phase&&!w.calendar.some(([,k])=>w.events[k]===t)){
+    end83(c,t,tools83)
+    if(r)c.log.push(news83(t,me))
+  }
 }
 export function leaders(c,t){
   return Object.entries(t.stats).map(([key,[g,a,m,r,star,clean]])=>{
@@ -602,11 +617,11 @@ export function leaders(c,t){
   }).sort((a,b)=>b.g-a.g||b.a-a.a)
 }
 // The Golden Ball goes only to someone who won the Champions League, the World
-// Cup or the Euro this season and played in it for the winning side. Among
+// Cup or the championship of his continent this season and played in it for the winning side. Among
 // them the best season decides: the numbers of the three tournaments and the
 // league, where a goal counts for more in a stronger league.
 // A loaded save calls the first of them simply "Liga Elity".
-export const major33=name=>/^(Liga Elity|Mistrzostwa (świata|Europy))/i.test(name||'')
+export const major33=name=>/^Liga Elity/i.test(name||'')||crown83(name)
 export function ballon33(c){
   const w=c.world,found=new Map()
   for(const e of w.events.filter(e=>major33(e.name)&&e.winner!=null))
@@ -936,17 +951,21 @@ function finish(c){
   const next=w.events.slice(0,leagues.length).map(e=>order(e))
   const top=countries.map((_,n)=>next[leagues.findIndex(l=>l[1]===n&&l[2]===1)].slice())
   w.entries=europe22(w,top)
-  w.groups={}
-  const divisions=w.events.filter(e=>e.letter).map(e=>e.ranks.map(a=>a.slice()))
-  for(let i=0;i<3;i++){
-    const lower=divisions[i+1],higher=divisions[i]
-    const down=higher.map(g=>g.at(-1)).sort((a,b)=>w.power[a]-w.power[b])
-    lower.forEach((g,j)=>{
-      const h=higher.find(a=>a.at(-1)===down[j])
-      ;[g[0],h[h.length-1]]=[h.at(-1),g[0]]
-    })
+  // The divisions of nations: Europe has four, North America three. They play every second
+  // year, so a season without them leaves the groups as they were.
+  for(const [zone,key] of [['EU','groups'],['NA','groupsNA']]){
+    const divisions=w.events.filter(e=>e.letter&&(e.zone83||'EU')===zone).map(e=>e.ranks.map(a=>a.slice()))
+    if(!divisions.length)continue
+    for(let i=0;i<divisions.length-1;i++){
+      const lower=divisions[i+1],higher=divisions[i]
+      const down=higher.map(g=>g.at(-1)).sort((a,b)=>w.power[a]-w.power[b])
+      lower.forEach((g,j)=>{
+        const h=higher.find(a=>a.at(-1)===down[j])
+        ;[g[0],h[h.length-1]]=[h.at(-1),g[0]]
+      })
+    }
+    w[key]=Object.fromEntries(divisions.flatMap((groups,i)=>groups.map((g,j)=>['ABCD'[i]+(j+1),g])))
   }
-  divisions.forEach((groups,i)=>groups.forEach((g,j)=>w.groups['ABCD'[i]+(j+1)]=g))
   for(const e of w.events.filter(e=>e.kind==='playoff')){
     const low=next[e.d],high=next[e.upper]
     for(let i=0;i<e.direct;i++){
@@ -995,14 +1014,16 @@ function finish(c){
     rank:local.slice().sort((a,b)=>b.points-a.points).findIndex(p=>!p.id),xi:best11.some(p=>!p.id)}))
   const history=[...w.events,combined(w)].map(e=>{
     const board=leaders(c,e)
-    if(['world','cup','qual','national'].includes(e.kind)&&board.some(p=>!p.id)){
+    // A friendly or a single tie gives no awards, a long table only when it is complete.
+    const small=e.friendly83||e.duel83||e.real83&&e.kind==='qual'&&(!e.phase||e.round<e.phase)
+    if(!small&&['world','cup','qual','national'].includes(e.kind)&&board.some(p=>!p.id)){
       const star=best(board.slice())
       if(star&&!star.id)honors.push('Zawodnik turnieju · '+e.name)
     }
     if((e.winner===w.me&&e.kind!=='league'||e.winner===w.nation)&&board.some(p=>!p.id))honors.push(e.name)
     const top=['g','a','points'].map((key,i)=>{
       board.sort((a,b)=>b[key]-a[key])
-      if(e.kind!=='playoff'&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
+      if(e.kind!=='playoff'&&!small&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
         honors.push(!e.name&&i===0?'Kryształowy But':['Król strzelców','Najlepszy asystent','Lider kanadyjskiej'][i]+' · '+(e.name||'Świat'))
       return board[0]?.[key]?[board[0].id,board[0][key]]:null
     })
@@ -1013,7 +1034,9 @@ function finish(c){
     line.forEach((v,i)=>totals[i]+=v)
     if(e.kind==='league')totals[6]=Math.max(totals[6],line[0])
   }
-  w.history.push({season:c.season,history})
+  // v83: the champions of the other continents belong to the history as well.
+  w.history.push({season:c.season,history:[...history,...others83(c,tools83).map(([name,id])=>[name,id,null,null,null])]})
+  close83(c,tools83)
   const goal=objective22(c)
   const met=goal.progress>=goal.target
   if(met)c.targets22=(c.targets22||0)+1
@@ -1075,7 +1098,7 @@ export function complete(c,r){
   if(f.t.kind==='league'){
     while(w.calendar[0]?.[0]===f.date){
       const other=w.events[w.calendar[0][1]]
-      other.pairs=schedule(w,other)
+      other.pairs=schedule(c,other)
       resolve(c)
     }
     if(f.date===230){market(c,false);if(w.market)return}
@@ -1117,6 +1140,7 @@ export function advance(c){
     if(w.call40&&w.call40.season<=c.season)delete w.call40
     for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=homePower35(c,id,season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w),push40(w,id)))
     for(let id=leagueIds.length;id<teams.length;id++)w.power[id]=nation31(id,w.power[id],rand(w),push40(w,id))
+    guests83.forEach((g,i)=>{const id=teams.length+i;w.power[id]=nation31(id,w.power[id]??g.power,rand(w),push40(w,id),g.power)})
     const gone=new Map()
     w.rosters.forEach((roster,club)=>{if(roster&&club<teams.length)roster.forEach((id,j)=>{
       const p=athlete(c,id)

@@ -1645,7 +1645,7 @@ Jak kształtuje się mój styl?|How is my style shaped?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Your style comes from your performances and your decisions off the pitch. You get your first rating after three appearances.
 Aktywny|Active
 Kto zdobywa Kryształową Piłkę?|Who wins the Crystal Football?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Only someone who has won the Elite League, the world title or the European title this season. Among the winners, goals, assists, ratings and the strength of the league count. A league title alone is not enough.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Only someone who has won the Elite League, the world title or the title of his continent this season. Among the winners, goals, assists, ratings and the strength of the league count. A league title alone is not enough.
 But|Boot
 strzelców|top scorer
 Piłka|Ball
@@ -2965,8 +2965,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Junior academy
 Fundacja sportowa|Sports foundation
 Poziom|Level
-morale +4, po asyście drużyna +1 za poziom (do 3)|morale +4, after an assist team +1 per level (up to 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|fans +3, sponsor appeal +2 per level (up to 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|morale +4, after an assist team +1 per level, at most
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|fans +3, sponsor appeal +2 per level, at most
 Wesprzyj|Support
 Izotonik z torby|Sports drink from the bag
 Szatnia|Dressing room
@@ -6222,4 +6222,187 @@ i jeszcze|and another
 Wynik pierwszego meczu|First leg result
 sponsorzy +4, cztery wypłaty z góry|sponsors +4, four payments in advance
 MY|US
+Boliwia|Bolivia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botswana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Chad
+Dżibuti|Djibouti
+Erytrea|Eritrea
+Eswatini|Eswatini
+Etiopia|Ethiopia
+Gabon|Gabon
+Gambia|Gambia
+Gwinea|Guinea
+Gwinea Bissau|Guinea-Bissau
+Gwinea Równikowa|Equatorial Guinea
+Kenia|Kenya
+Komory|Comoros
+Kongo|Congo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libya
+Madagaskar|Madagascar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauritania
+Mauritius|Mauritius
+Mozambik|Mozambique
+Namibia|Namibia
+Niger|Niger
+Republika Środkowoafrykańska|Central African Republic
+Rwanda|Rwanda
+Seszele|Seychelles
+Sierra Leone|Sierra Leone
+Somalia|Somalia
+Sudan|Sudan
+Sudan Południowy|South Sudan
+Tanzania|Tanzania
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|São Tomé and Príncipe
+Zambia|Zambia
+Zimbabwe|Zimbabwe
+Afganistan|Afghanistan
+Bahrajn|Bahrain
+Bangladesz|Bangladesh
+Bhutan|Bhutan
+Brunei|Brunei
+Chińskie Tajpej|Chinese Taipei
+Chiny|China
+Filipiny|Philippines
+Guam|Guam
+Hongkong|Hong Kong
+Indie|India
+Indonezja|Indonesia
+Jemen|Yemen
+Kambodża|Cambodia
+Kirgistan|Kyrgyzstan
+Korea Północna|North Korea
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Lebanon
+Makau|Macau
+Malediwy|Maldives
+Malezja|Malaysia
+Mjanma|Myanmar
+Mongolia|Mongolia
+Nepal|Nepal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palestine
+Singapur|Singapore
+Sri Lanka|Sri Lanka
+Syria|Syria
+Tadżykistan|Tajikistan
+Tajlandia|Thailand
+Timor Wschodni|Timor-Leste
+Turkmenistan|Turkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|United Arab Emirates
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua and Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|British Virgin Islands
+Dominika|Dominica
+Dominikana|Dominican Republic
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Cayman Islands
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Puerto Rico
+Saint Kitts i Nevis|Saint Kitts and Nevis
+Saint Lucia|Saint Lucia
+Saint Vincent i Grenadyny|Saint Vincent and the Grenadines
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad and Tobago
+Turks i Caicos|Turks and Caicos
+Wyspy Dziewicze USA|US Virgin Islands
+Fidżi|Fiji
+Nowa Kaledonia|New Caledonia
+Papua-Nowa Gwinea|Papua New Guinea
+Samoa|Samoa
+Samoa Amerykańskie|American Samoa
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Cook Islands
+Wyspy Salomona|Solomon Islands
+Mistrzostwa Ameryki Południowej|South American Championship
+Mistrzostwo Ameryki Południowej|South American title
+Mistrz świata i Ameryki Południowej|World and South American champion
+Mistrzowie Ameryki Południowej|South American champions
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|South American champions. A generation for the history books
+Mistrzostwa Ameryki Północnej|North American Championship
+Mistrzostwo Ameryki Północnej|North American title
+Mistrz świata i Ameryki Północnej|World and North American champion
+Mistrzowie Ameryki Północnej|North American champions
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|North American champions. A generation for the history books
+Mistrzostwa Afryki|African Championship
+Mistrzostwo Afryki|African title
+Mistrz świata i Afryki|World and African champion
+Mistrzowie Afryki|African champions
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|African champions. A generation for the history books
+Mistrzostwa Azji|Asian Championship
+Mistrzostwo Azji|Asian title
+Mistrz świata i Azji|World and Asian champion
+Mistrzowie Azji|Asian champions
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Asian champions. A generation for the history books
+Mistrzostwa Oceanii|Oceania Championship
+Mistrzostwo Oceanii|Oceania title
+Mistrz świata i Oceanii|World and Oceania champion
+Mistrzowie Oceanii|Oceania champions
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Oceania champions. A generation for the history books
+Ameryka Południowa|South America
+Ameryka Północna|North America
+Afryka|Africa
+Azja|Asia
+Oceania|Oceania
+Dywizja Ameryki Północnej|North American Division
+Baraże międzykontynentalne|Intercontinental play-offs
+Mecze towarzyskie kadry|International friendlies
+Mecz towarzyski|Friendly
+Faza grupowa|Group stage
+Runda|Round
+Zgrupowanie kadry|International duty
+Gospodarz turnieju|Tournament hosts
+Najbliższe turnieje|Next tournaments
+Baraż reprezentacji|National team play-off
+Przegrany obejrzy ten turniej w telewizji|The loser will watch this tournament on TV
+Kadra jedzie na mistrzostwa świata|Your country is going to the World Championship
+Kadra jedzie na mistrzostwa kontynentu|Your country is going to the continental championship
+Kadra gra dalej w eliminacjach|Your country stays in the qualifiers
+Kadrę czeka baraż|Your country faces a play-off
+Kadra odpada z eliminacji|Your country is out of the qualifiers
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|The top two of every group and the six best third-placed teams go to the tournament.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|The group winners and the seven best runners-up go to the championship. The eighth runner-up enters the intercontinental play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|The top six go to the championship. The seventh and the eighth enter the intercontinental play-offs. The qualifiers run over three seasons.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Home and away. The winner on aggregate goes through.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|The top two of every group go through.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|The top two of every group go to the championship. The best third-placed team enters the intercontinental play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|The top two of every group go to the tournament.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|The group winners go to the championship. The four best runners-up meet in a play-off. The qualifiers run over two seasons.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go to the tournament.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|The top two of every group go to the championship. The third and the fourth play on in the next round.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|The group winners go to the championship. The runners-up meet in a play-off.
+Na turniej jedzie tylko zwycięzca grupy.|Only the group winners go to the tournament.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|One match, no second leg. The winner of the final goes through.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|The top two of every group play the semi-finals. The winner of the final goes to the championship, the loser enters the intercontinental play-offs.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Eight teams from six continents play for the last two places at the championship.
+Z grupy wychodzą dwie najlepsze kadry.|The top two of every group go through.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|The top two of every group and the eight best third-placed teams go through.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go through.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|There are no points in friendlies, but the national coach watches every performance.
 `

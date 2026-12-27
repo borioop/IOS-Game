@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Bagaimana gayaku terbentuk?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Gayamu terbentuk dari penampilan dan keputusan di luar lapangan. Penilaian pertama muncul setelah tiga laga.
 Aktywny|Aktif
 Kto zdobywa Kryształową Piłkę?|Siapa yang meraih Bola Kristal?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Hanya pemain yang musim ini menjuarai Liga Elite, Kejuaraan Dunia, atau Kejuaraan Eropa. Di antara para juara, yang dihitung adalah gol, assist, rating, dan kekuatan liga. Gelar juara liga saja tidak cukup.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Hanya pemain yang musim ini menjuarai Liga Elite, Kejuaraan Dunia, atau kejuaraan benuanya. Di antara para juara, yang dihitung adalah gol, assist, rating, dan kekuatan liga. Gelar juara liga saja tidak cukup.
 But|Sepatu
 strzelców|top skor
 Piłka|Bola
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Akademi junior
 Fundacja sportowa|Yayasan olahraga
 Poziom|Level
-morale +4, po asyście drużyna +1 za poziom (do 3)|semangat +4, setelah assist tim +1 per level (maks. 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|suporter +3, daya tarik bagi sponsor +2 per level (maks. 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|semangat +4, setelah assist tim +1 per level, maksimal
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|suporter +3, daya tarik bagi sponsor +2 per level, maksimal
 Wesprzyj|Dukung
 Izotonik z torby|Isotonik dari tas
 Szatnia|Ruang ganti
@@ -6320,3 +6320,186 @@ Najbliższe mecze: {#}|{1} laga berikutnya
 po każdym {}|tiap laga: {1}
 na koniec {}|di akhir: {1}
 inaczej {}|kalau tidak: {1}
+Boliwia|Bolivia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botswana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Chad
+Dżibuti|Jibuti
+Erytrea|Eritrea
+Eswatini|Eswatini
+Etiopia|Etiopia
+Gabon|Gabon
+Gambia|Gambia
+Gwinea|Guinea
+Gwinea Bissau|Guinea-Bissau
+Gwinea Równikowa|Guinea Ekuatorial
+Kenia|Kenya
+Komory|Komoro
+Kongo|Kongo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libya
+Madagaskar|Madagaskar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauritania
+Mauritius|Mauritius
+Mozambik|Mozambik
+Namibia|Namibia
+Niger|Niger
+Republika Środkowoafrykańska|Republik Afrika Tengah
+Rwanda|Rwanda
+Seszele|Seychelles
+Sierra Leone|Sierra Leone
+Somalia|Somalia
+Sudan|Sudan
+Sudan Południowy|Sudan Selatan
+Tanzania|Tanzania
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|Sao Tome dan Principe
+Zambia|Zambia
+Zimbabwe|Zimbabwe
+Afganistan|Afganistan
+Bahrajn|Bahrain
+Bangladesz|Bangladesh
+Bhutan|Bhutan
+Brunei|Brunei
+Chińskie Tajpej|China Taipei
+Chiny|Tiongkok
+Filipiny|Filipina
+Guam|Guam
+Hongkong|Hong Kong
+Indie|India
+Indonezja|Indonesia
+Jemen|Yaman
+Kambodża|Kamboja
+Kirgistan|Kirgizstan
+Korea Północna|Korea Utara
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Lebanon
+Makau|Makau
+Malediwy|Maladewa
+Malezja|Malaysia
+Mjanma|Myanmar
+Mongolia|Mongolia
+Nepal|Nepal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palestina
+Singapur|Singapura
+Sri Lanka|Sri Lanka
+Syria|Suriah
+Tadżykistan|Tajikistan
+Tajlandia|Thailand
+Timor Wschodni|Timor Leste
+Turkmenistan|Turkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Uni Emirat Arab
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua dan Barbuda
+Aruba|Aruba
+Bahamy|Bahama
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|Kepulauan Virgin Britania
+Dominika|Dominika
+Dominikana|Republik Dominika
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Kepulauan Cayman
+Kuba|Kuba
+Montserrat|Montserrat
+Nikaragua|Nikaragua
+Portoryko|Puerto Riko
+Saint Kitts i Nevis|Saint Kitts dan Nevis
+Saint Lucia|Saint Lucia
+Saint Vincent i Grenadyny|Saint Vincent dan Grenadine
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad dan Tobago
+Turks i Caicos|Kepulauan Turks dan Caicos
+Wyspy Dziewicze USA|Kepulauan Virgin AS
+Fidżi|Fiji
+Nowa Kaledonia|Kaledonia Baru
+Papua-Nowa Gwinea|Papua Nugini
+Samoa|Samoa
+Samoa Amerykańskie|Samoa Amerika
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Kepulauan Cook
+Wyspy Salomona|Kepulauan Solomon
+Mistrzostwa Ameryki Południowej|Kejuaraan Amerika Selatan
+Mistrzostwo Ameryki Południowej|Juara Amerika Selatan
+Mistrz świata i Ameryki Południowej|Juara dunia dan Amerika Selatan
+Mistrzowie Ameryki Południowej|Juara Amerika Selatan
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Juara Amerika Selatan. Kisah generasi ini akan diajarkan di sekolah
+Mistrzostwa Ameryki Północnej|Kejuaraan Amerika Utara
+Mistrzostwo Ameryki Północnej|Juara Amerika Utara
+Mistrz świata i Ameryki Północnej|Juara dunia dan Amerika Utara
+Mistrzowie Ameryki Północnej|Juara Amerika Utara
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Juara Amerika Utara. Kisah generasi ini akan diajarkan di sekolah
+Mistrzostwa Afryki|Kejuaraan Afrika
+Mistrzostwo Afryki|Juara Afrika
+Mistrz świata i Afryki|Juara dunia dan Afrika
+Mistrzowie Afryki|Juara Afrika
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Juara Afrika. Kisah generasi ini akan diajarkan di sekolah
+Mistrzostwa Azji|Kejuaraan Asia
+Mistrzostwo Azji|Juara Asia
+Mistrz świata i Azji|Juara dunia dan Asia
+Mistrzowie Azji|Juara Asia
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Juara Asia. Kisah generasi ini akan diajarkan di sekolah
+Mistrzostwa Oceanii|Kejuaraan Oseania
+Mistrzostwo Oceanii|Juara Oseania
+Mistrz świata i Oceanii|Juara dunia dan Oseania
+Mistrzowie Oceanii|Juara Oseania
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Juara Oseania. Kisah generasi ini akan diajarkan di sekolah
+Ameryka Południowa|Amerika Selatan
+Ameryka Północna|Amerika Utara
+Afryka|Afrika
+Azja|Asia
+Oceania|Oseania
+Dywizja Ameryki Północnej|Divisi Amerika Utara
+Baraże międzykontynentalne|Play-off antarbenua
+Mecze towarzyskie kadry|Laga uji coba timnas
+Mecz towarzyski|Laga uji coba
+Faza grupowa|Fase grup
+Runda|Ronde
+Zgrupowanie kadry|Membela timnas
+Gospodarz turnieju|Tuan rumah
+Najbliższe turnieje|Turnamen berikutnya
+Baraż reprezentacji|Play-off timnas
+Przegrany obejrzy ten turniej w telewizji|Yang kalah akan menonton turnamen ini di TV
+Kadra jedzie na mistrzostwa świata|Timnas lolos ke Kejuaraan Dunia
+Kadra jedzie na mistrzostwa kontynentu|Timnas lolos ke kejuaraan antarnegara benua
+Kadra gra dalej w eliminacjach|Timnas lanjut di kualifikasi
+Kadrę czeka baraż|Timnas harus lewat play-off
+Kadra odpada z eliminacji|Timnas tersingkir dari kualifikasi
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Dua teratas tiap grup dan enam peringkat ketiga terbaik lolos ke turnamen.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Juara grup dan tujuh runner-up terbaik lolos ke Kejuaraan Dunia. Runner-up kedelapan masuk play-off antarbenua.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Enam teratas lolos ke Kejuaraan Dunia. Peringkat ketujuh dan kedelapan masuk play-off antarbenua. Kualifikasi berlangsung tiga musim.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Main kandang dan tandang. Pemenang agregat lolos.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Dua teratas tiap grup lolos.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga terbaik masuk play-off antarbenua.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Dua teratas tiap grup lolos ke turnamen.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Juara grup lolos ke Kejuaraan Dunia. Empat runner-up terbaik menjalani play-off. Kualifikasi berlangsung dua musim.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos ke turnamen.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga dan keempat lanjut ke ronde berikutnya.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Juara grup lolos ke Kejuaraan Dunia. Runner-up menjalani play-off.
+Na turniej jedzie tylko zwycięzca grupy.|Hanya juara grup yang lolos ke turnamen.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Satu laga tanpa leg kedua. Pemenang final lolos.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Dua teratas tiap grup main di semifinal. Pemenang final lolos ke Kejuaraan Dunia, yang kalah masuk play-off antarbenua.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Delapan timnas dari enam benua memperebutkan dua tiket terakhir ke Kejuaraan Dunia.
+Z grupy wychodzą dwie najlepsze kadry.|Dua teratas tiap grup lolos.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Dua teratas tiap grup dan delapan peringkat ketiga terbaik lolos.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Laga uji coba tidak memberi poin, tetapi pelatih timnas memantau setiap penampilan.

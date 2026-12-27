@@ -92,6 +92,8 @@ const full74=c=>open68(c)-Math.floor(goods68.filter(g=>g[0].endsWith('74')&&c.se
 export const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,full74(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
+// The highest level of the academy and of the foundation.
+export const top83=10
 export const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
 const work48={agent:q=>'+'+(q+1)*10+'% wypłaty z pensji, goli i umów, min. '+cashLabel(1),coach:q=>'Punkty z treningu +'+(25+q*10)+'% przy wyniku co najmniej 2/3 • energia +'+(1+q)+' przed każdym meczem • ostrzega, zanim umiejętność osłabnie',
   physio:q=>'Energia +'+(4+q*2)+' po meczu',psy:q=>'Morale +'+(3+q)+' po meczu, do poziomu '+joy54}
@@ -324,8 +326,9 @@ export function catalog(c){
   if(c.world&&c.season>=3){
     group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
     for(const [key,name,cost] of [['academy','Akademia juniorów',80],['foundation','Fundacja sportowa',40]]){
+      // v83: the card says how far it goes. A career from before the limit keeps what it has built.
       const level=s.life[key]||0
-      item('Legacy'+key,name,'Poziom '+level+(key==='academy'?' • morale +4, po asyście drużyna +1 za poziom (do 3)':' • kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)'),cost*(level+1),'Wesprzyj','',()=>{
+      item('Legacy'+key,name,'Poziom '+Math.min(level,top83)+' z '+top83+(key==='academy'?' • morale +4, po asyście drużyna +1 za poziom, najwyżej +3':' • kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej +10'),cost*(level+1),'Wesprzyj',level>=top83?'Najwyższy poziom':'',()=>{
         s.life[key]=level+1
         if(c.pledge22?.i===3)c.pledge22.count++
         if(key==='academy')c.morale=cap(c.morale+4)

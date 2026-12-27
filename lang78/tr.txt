@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Stilim nasıl oluşuyor?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Stilin maçlarından ve saha dışındaki kararlarından doğar. İlk değerlendirme üç maçtan sonra gelir.
 Aktywny|Aktif
 Kto zdobywa Kryształową Piłkę?|Kristal Top’u kim kazanır?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Yalnızca bu sezon Elit Lig’i, Dünya Şampiyonası’nı ya da Avrupa Şampiyonası’nı kazanmış biri. Kazananlar arasında goller, asistler, reytingler ve ligin gücü sayılır. Tek başına lig şampiyonluğu yetmez.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Yalnızca bu sezon Elit Lig’i, Dünya Şampiyonası’nı ya da kendi kıtasının şampiyonasını kazanmış biri. Kazananlar arasında goller, asistler, reytingler ve ligin gücü sayılır. Tek başına lig şampiyonluğu yetmez.
 But|Ayakkabı
 strzelców|golcüler
 Piłka|Top
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Altyapı akademisi
 Fundacja sportowa|Spor vakfı
 Poziom|Seviye
-morale +4, po asyście drużyna +1 za poziom (do 3)|moral +4, asistten sonra seviye başına takım +1 (en çok 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|taraftar +3, seviye başına sponsor cazibesi +2 (en çok 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|moral +4, asistten sonra seviye başına takım +1, en çok
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|taraftar +3, seviye başına sponsor cazibesi +2, en çok
 Wesprzyj|Destekle
 Izotonik z torby|Çantadan izotonik
 Szatnia|Soyunma odası
@@ -6423,3 +6423,186 @@ Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świ
 Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lata.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
 Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lat.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
 {} przychodzi z uśmiechem i z prośbą. Od dziecka marzy o numerze {#}, a ten numer nosisz ty.|{1} yüzünde gülümseme, dilinde bir ricayla geliyor. Çocukluğundan beri {2} numaranın hayalini kuruyor ama o numara senin sırtında.
+Boliwia|Bolivya
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botsvana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Çad
+Dżibuti|Cibuti
+Erytrea|Eritre
+Eswatini|Esvatini
+Etiopia|Etiyopya
+Gabon|Gabon
+Gambia|Gambiya
+Gwinea|Gine
+Gwinea Bissau|Gine-Bissau
+Gwinea Równikowa|Ekvator Ginesi
+Kenia|Kenya
+Komory|Komorlar
+Kongo|Kongo
+Lesotho|Lesotho
+Liberia|Liberya
+Libia|Libya
+Madagaskar|Madagaskar
+Malawi|Malavi
+Mali|Mali
+Mauretania|Moritanya
+Mauritius|Mauritius
+Mozambik|Mozambik
+Namibia|Namibya
+Niger|Nijer
+Republika Środkowoafrykańska|Orta Afrika Cumhuriyeti
+Rwanda|Ruanda
+Seszele|Seyşeller
+Sierra Leone|Sierra Leone
+Somalia|Somali
+Sudan|Sudan
+Sudan Południowy|Güney Sudan
+Tanzania|Tanzanya
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|Sao Tome ve Principe
+Zambia|Zambiya
+Zimbabwe|Zimbabve
+Afganistan|Afganistan
+Bahrajn|Bahreyn
+Bangladesz|Bangladeş
+Bhutan|Butan
+Brunei|Brunei
+Chińskie Tajpej|Çin Taipei
+Chiny|Çin
+Filipiny|Filipinler
+Guam|Guam
+Hongkong|Hong Kong
+Indie|Hindistan
+Indonezja|Endonezya
+Jemen|Yemen
+Kambodża|Kamboçya
+Kirgistan|Kırgızistan
+Korea Północna|Kuzey Kore
+Kuwejt|Kuveyt
+Laos|Laos
+Liban|Lübnan
+Makau|Makao
+Malediwy|Maldivler
+Malezja|Malezya
+Mjanma|Myanmar
+Mongolia|Moğolistan
+Nepal|Nepal
+Oman|Umman
+Pakistan|Pakistan
+Palestyna|Filistin
+Singapur|Singapur
+Sri Lanka|Sri Lanka
+Syria|Suriye
+Tadżykistan|Tacikistan
+Tajlandia|Tayland
+Timor Wschodni|Doğu Timor
+Turkmenistan|Türkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Birleşik Arap Emirlikleri
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua ve Barbuda
+Aruba|Aruba
+Bahamy|Bahamalar
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|Britanya Virjin Adaları
+Dominika|Dominika
+Dominikana|Dominik Cumhuriyeti
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Cayman Adaları
+Kuba|Küba
+Montserrat|Montserrat
+Nikaragua|Nikaragua
+Portoryko|Porto Riko
+Saint Kitts i Nevis|Saint Kitts ve Nevis
+Saint Lucia|Saint Lucia
+Saint Vincent i Grenadyny|Saint Vincent ve Grenadinler
+Salwador|El Salvador
+Surinam|Surinam
+Trynidad i Tobago|Trinidad ve Tobago
+Turks i Caicos|Turks ve Caicos
+Wyspy Dziewicze USA|ABD Virjin Adaları
+Fidżi|Fiji
+Nowa Kaledonia|Yeni Kaledonya
+Papua-Nowa Gwinea|Papua Yeni Gine
+Samoa|Samoa
+Samoa Amerykańskie|Amerikan Samoası
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Cook Adaları
+Wyspy Salomona|Solomon Adaları
+Mistrzostwa Ameryki Południowej|Güney Amerika Şampiyonası
+Mistrzostwo Ameryki Południowej|Güney Amerika şampiyonluğu
+Mistrz świata i Ameryki Południowej|Dünya ve Güney Amerika şampiyonu
+Mistrzowie Ameryki Południowej|Güney Amerika şampiyonu
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Güney Amerika şampiyonları. Bu nesli okullarda okutacaklar
+Mistrzostwa Ameryki Północnej|Kuzey Amerika Şampiyonası
+Mistrzostwo Ameryki Północnej|Kuzey Amerika şampiyonluğu
+Mistrz świata i Ameryki Północnej|Dünya ve Kuzey Amerika şampiyonu
+Mistrzowie Ameryki Północnej|Kuzey Amerika şampiyonu
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Kuzey Amerika şampiyonları. Bu nesli okullarda okutacaklar
+Mistrzostwa Afryki|Afrika Şampiyonası
+Mistrzostwo Afryki|Afrika şampiyonluğu
+Mistrz świata i Afryki|Dünya ve Afrika şampiyonu
+Mistrzowie Afryki|Afrika şampiyonu
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Afrika şampiyonları. Bu nesli okullarda okutacaklar
+Mistrzostwa Azji|Asya Şampiyonası
+Mistrzostwo Azji|Asya şampiyonluğu
+Mistrz świata i Azji|Dünya ve Asya şampiyonu
+Mistrzowie Azji|Asya şampiyonu
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Asya şampiyonları. Bu nesli okullarda okutacaklar
+Mistrzostwa Oceanii|Okyanusya Şampiyonası
+Mistrzostwo Oceanii|Okyanusya şampiyonluğu
+Mistrz świata i Oceanii|Dünya ve Okyanusya şampiyonu
+Mistrzowie Oceanii|Okyanusya şampiyonu
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Okyanusya şampiyonları. Bu nesli okullarda okutacaklar
+Ameryka Południowa|Güney Amerika
+Ameryka Północna|Kuzey Amerika
+Afryka|Afrika
+Azja|Asya
+Oceania|Okyanusya
+Dywizja Ameryki Północnej|Kuzey Amerika Divizyonu
+Baraże międzykontynentalne|Kıtalararası play-off
+Mecze towarzyskie kadry|Milli takım hazırlık maçları
+Mecz towarzyski|Hazırlık maçı
+Faza grupowa|Grup aşaması
+Runda|Tur
+Zgrupowanie kadry|Milli takım kampı
+Gospodarz turnieju|Ev sahibi
+Najbliższe turnieje|Sıradaki turnuvalar
+Baraż reprezentacji|Milli takım play-off’u
+Przegrany obejrzy ten turniej w telewizji|Kaybeden bu turnuvayı televizyondan izleyecek
+Kadra jedzie na mistrzostwa świata|Milli takım Dünya Şampiyonası’na gidiyor
+Kadra jedzie na mistrzostwa kontynentu|Milli takım kıta şampiyonasına gidiyor
+Kadra gra dalej w eliminacjach|Milli takım elemelerde yoluna devam ediyor
+Kadrę czeka baraż|Milli takımı play-off bekliyor
+Kadra odpada z eliminacji|Milli takım elemelerde elendi
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Turnuvaya her grubun ilk ikisi ve en iyi altı grup üçüncüsü gider.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Dünya Şampiyonası’na grup birincileri ve en iyi yedi grup ikincisi gider. Sekizincisi kıtalararası play-off oynar.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|İlk altı Dünya Şampiyonası’na gider. Yedinci ve sekizinci kıtalararası play-off oynar. Elemeler üç sezon sürer.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|İki maç oynanır. Toplam skorda üstün gelen tur atlar.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Her grubun ilk ikisi tur atlar.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Dünya Şampiyonası’na her grubun ilk ikisi gider. En iyi grup üçüncüsü kıtalararası play-off oynar.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Turnuvaya her grubun ilk ikisi gider.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Dünya Şampiyonası’na grup birincileri gider. En iyi dört grup ikincisi play-off oynar. Elemeler iki sezon sürer.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Turnuvaya her grubun ilk ikisi ve en iyi dört grup üçüncüsü gider.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Dünya Şampiyonası’na her grubun ilk ikisi gider. Üçüncü ve dördüncü bir sonraki turda devam eder.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Dünya Şampiyonası’na grup birincileri gider. İkinciler play-off oynar.
+Na turniej jedzie tylko zwycięzca grupy.|Turnuvaya yalnızca grup birincisi gider.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Tek maç, rövanş yok. Finali kazanan tur atlar.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Her grubun ilk ikisi yarı final oynar. Finali kazanan Dünya Şampiyonası’na gider, kaybeden kıtalararası play-off oynar.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Altı kıtadan sekiz milli takım Dünya Şampiyonası’ndaki son iki bilet için oynar.
+Z grupy wychodzą dwie najlepsze kadry.|Her grubun ilk ikisi tur atlar.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Her grubun ilk ikisi ve en iyi sekiz grup üçüncüsü tur atlar.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Her grubun ilk ikisi ve en iyi dört grup üçüncüsü tur atlar.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Hazırlık maçları puan getirmez ama milli takım hocası her performansı izler.

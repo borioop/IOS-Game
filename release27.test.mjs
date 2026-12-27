@@ -36,10 +36,10 @@ test('older histories populate medals, records and permanent locker awards',()=>
 })
 import {draw27,europeStatus27,europe22,standings} from './world.mjs'
 import {europe,teams,countries} from './season26.mjs'
-test('national group calendar unchanged, no international fixtures for third tier',()=>{
+test('national groups play in the real windows of the countries, no international fixtures for third tier',()=>{
  const c=player(),w=c.world
  for(const t of w.events.filter(t=>t.letter)){
-  assert.deepEqual(w.calendar.filter(([,i])=>w.events[i]===t).map(([d])=>d).slice(0,6),[38,48,98,108,158,168])
+  assert.deepEqual(w.calendar.filter(([,i])=>w.events[i]===t).map(([d])=>d).slice(0,6),[75,81,88,98,161,168])
  }
  assert.ok(selection(c))
 })

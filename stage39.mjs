@@ -7,7 +7,7 @@ export const speeches39=[
  {text:'„Każdy biegnie za kolegę”',rule:'Wygrana: drużyna +6 · porażka: drużyna −3',tie:1,name:'drużyna'},
  {text:'„Dziś niczego się nie boimy”',rule:'Po meczu morale +4 bez względu na wynik'}
 ]
-const deciders=['final','baraz','mistrz','awans','utrzymanie']
+const deciders=['final','baraz','kadra','mistrz','awans','utrzymanie']
 export const decider39=stake=>deciders.includes(stake?.kind)
 export function speak39(c,i){
  if(!speeches39[i]||c.seed!=null||!decider39(stake38(c)))return false
@@ -21,6 +21,7 @@ const verdicts={
  klasyk:['Cały kraj to widział','Rachunki wciąż otwarte','Rywal zgarnia nagłówki'],
  final:['Wielki wieczór','Nerwy do samego końca','Zabrakło jednego kroku'],
  baraz:['Krok do przodu','Nerwy do samego końca','Krok do tyłu'],
+ kadra:['Krok do przodu','Nerwy do samego końca','Krok do tyłu'],
  mistrz:['Tytuł coraz bliżej','Walka o tytuł trwa','Rywale wracają do gry'],
  awans:['Awans coraz bliżej','Walka o awans trwa','Droga się wydłuża'],
  utrzymanie:['Jest czym oddychać','Każdy punkt się liczy','Robi się gorąco'],

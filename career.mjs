@@ -19,7 +19,8 @@ import {round55,missed55,refuse55} from './record55.mjs'
 import {round52,missed52} from './gala52.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
-import {simulateAbsence} from './world.mjs'
+import {guests83} from './nations83.mjs'
+import {simulateAbsence,camp83,firstLeg83} from './world.mjs'
 import {leagues} from './season26.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
@@ -72,7 +73,7 @@ export function ranking(c){
 export const sick54=c=>unavailableFor(c,upcoming(c))
 export function absent(c){
   const f=upcoming(c),reason=unavailableFor(c,f)
-  return reason||(f&&!f.national&&!mods49(c).start&&c.seed==null?left54(c):'')
+  return reason||(f&&!f.national&&c.seed==null?camp83(c,f)||(mods49(c).start?'':left54(c)):'')
 }
 export function rehabCost(c){return c.shop?.staff?.physio?0:Math.max(1,Math.ceil(c.salary*.5))}
 export function rehab22(c){
@@ -86,7 +87,7 @@ export function rehab22(c){
   return true
 }
 export function skip(c){
-  const f=upcoming(c),reason=absent(c),dropped=!!reason&&!sick54(c)
+  const f=upcoming(c),reason=absent(c),dropped=!!reason&&!sick54(c)&&!camp83(c,f)
   if(!reason||c.stage!=='hub'||c.event||c.seed!=null)return false
   const key=scope(f)
   if(!dropped&&c.health?.bans?.[key])c.health.bans[key]--
@@ -196,13 +197,15 @@ export function duties(c,national=upcoming(c)?.national){
 const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']
 export function place31(c,game){
   const neutral=ground50(game)==='neutral'
-  const country=neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
-  return placeOf31(country,matchDay31(c.season,game.date))
+  const at=neutral&&game.t.real83?game.t.host83??game.t.ground83:null
+  const country=at!=null?teamData[at][3]:neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
+  const zone=guests83.find(g=>g.name===country)?.climate
+  return {...placeOf31(country,matchDay31(c.season,game.date)),...(zone?{zone}:{})}
 }
 // A knockout tie that has to be decided today, with the first leg if there was one.
 export function tie47(c,game){
   const {t,me,opponent}=game
-  if(t.kind==='league'||t.round<t.phase||t.kind==='world'&&!t.first&&t.pairs.length>1)return
+  if(t.kind==='league'||t.round<t.phase||t.friendly83||firstLeg83(t))return
   const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
   return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before}
 }

@@ -1644,7 +1644,7 @@ Los pases completados, las asistencias y los robos de los últimos seis partidos
 Tu estilo sale de tus partidos y de tus decisiones fuera del campo. La primera valoración llega tras tres partidos.
 Activo
 ¿Quién gana el Balón de Cristal?
-Solo quien haya ganado esta temporada la Liga Élite, el Mundial o el Campeonato de Europa. Entre los campeones cuentan los goles, las asistencias, las notas y el nivel de la liga. Ganar solo la liga de tu país no basta.
+Solo quien haya ganado esta temporada la Liga Élite, el Mundial o el campeonato de su continente. Entre los campeones cuentan los goles, las asistencias, las notas y el nivel de la liga. Ganar solo la liga de tu país no basta.
 Bota
 goleador
 Balón
@@ -2964,8 +2964,8 @@ Haz crecer el fútbol local. Cada nivel es un proyecto más. El gasto no sube el
 Cantera juvenil
 Fundación deportiva
 Nivel
-moral +4, tras una asistencia equipo +1 por nivel (hasta 3)
-afición +3, atractivo para los sponsors +2 por nivel (hasta 10)
+moral +4, tras una asistencia equipo +1 por nivel, como máximo
+afición +3, atractivo para los sponsors +2 por nivel, como máximo
 Apoyar
 Isotónico de la bolsa
 Vestuario
@@ -6221,6 +6221,189 @@ y otros
 Resultado de la ida
 sponsors +4, cuatro pagos por adelantado
 NOS
+Bolivia
+Venezuela
+Angola
+Benín
+Botsuana
+Burkina Faso
+Burundi
+Chad
+Yibuti
+Eritrea
+Esuatini
+Etiopía
+Gabón
+Gambia
+Guinea
+Guinea-Bisáu
+Guinea Ecuatorial
+Kenia
+Comoras
+Congo
+Lesoto
+Liberia
+Libia
+Madagascar
+Malaui
+Mali
+Mauritania
+Mauricio
+Mozambique
+Namibia
+Níger
+República Centroafricana
+Ruanda
+Seychelles
+Sierra Leona
+Somalia
+Sudán
+Sudán del Sur
+Tanzania
+Togo
+Uganda
+Santo Tomé y Príncipe
+Zambia
+Zimbabue
+Afganistán
+Baréin
+Bangladesh
+Bután
+Brunéi
+China Taipéi
+China
+Filipinas
+Guam
+Hong Kong
+India
+Indonesia
+Yemen
+Camboya
+Kirguistán
+Corea del Norte
+Kuwait
+Laos
+Líbano
+Macao
+Maldivas
+Malasia
+Myanmar
+Mongolia
+Nepal
+Omán
+Pakistán
+Palestina
+Singapur
+Sri Lanka
+Siria
+Tayikistán
+Tailandia
+Timor Oriental
+Turkmenistán
+Vietnam
+Emiratos Árabes Unidos
+Anguila
+Antigua y Barbuda
+Aruba
+Bahamas
+Barbados
+Belice
+Bermudas
+Islas Vírgenes Británicas
+Dominica
+República Dominicana
+Granada
+Guyana
+Guatemala
+Honduras
+Islas Caimán
+Cuba
+Montserrat
+Nicaragua
+Puerto Rico
+San Cristóbal y Nieves
+Santa Lucía
+San Vicente y las Granadinas
+El Salvador
+Surinam
+Trinidad y Tobago
+Islas Turcas y Caicos
+Islas Vírgenes de EE. UU.
+Fiyi
+Nueva Caledonia
+Papúa Nueva Guinea
+Samoa
+Samoa Americana
+Tahití
+Tonga
+Vanuatu
+Islas Cook
+Islas Salomón
+Campeonato Sudamericano
+Título sudamericano
+Campeón del mundo y de Sudamérica
+Campeones de Sudamérica
+Campeones de Sudamérica. Una generación para los libros de historia
+Campeonato Norteamericano
+Título norteamericano
+Campeón del mundo y de Norteamérica
+Campeones de Norteamérica
+Campeones de Norteamérica. Una generación para los libros de historia
+Campeonato Africano
+Título africano
+Campeón del mundo y de África
+Campeones de África
+Campeones de África. Una generación para los libros de historia
+Campeonato Asiático
+Título asiático
+Campeón del mundo y de Asia
+Campeones de Asia
+Campeones de Asia. Una generación para los libros de historia
+Campeonato de Oceanía
+Título de Oceanía
+Campeón del mundo y de Oceanía
+Campeones de Oceanía
+Campeones de Oceanía. Una generación para los libros de historia
+Sudamérica
+Norteamérica
+África
+Asia
+Oceanía
+División de Norteamérica
+Repechaje intercontinental
+Amistosos de la selección
+Amistoso
+Fase de grupos
+Ronda
+Con la selección
+País anfitrión
+Próximos torneos
+Repechaje de la selección
+El que pierda verá este torneo por la tele
+La selección va al Mundial
+La selección va al campeonato continental
+La selección sigue en las clasificatorias
+La selección jugará el repechaje
+La selección queda fuera en las clasificatorias
+Van al torneo las dos primeras de cada grupo y las seis mejores terceras.
+Van al Mundial las ganadoras de grupo y las siete mejores segundas. La octava juega el repechaje intercontinental.
+Las seis primeras van al Mundial. La séptima y la octava juegan el repechaje intercontinental. Las clasificatorias duran tres temporadas.
+Ida y vuelta. Pasa quien gane la eliminatoria.
+Pasan las dos primeras de cada grupo.
+Van al Mundial las dos primeras de cada grupo. La mejor tercera juega el repechaje intercontinental.
+Van al torneo las dos primeras de cada grupo.
+Van al Mundial las ganadoras de grupo. Las cuatro mejores segundas juegan un repechaje. Las clasificatorias duran dos temporadas.
+Van al torneo las dos primeras de cada grupo y las cuatro mejores terceras.
+Van al Mundial las dos primeras de cada grupo. La tercera y la cuarta siguen en la próxima ronda.
+Van al Mundial las ganadoras de grupo. Las segundas juegan un repechaje.
+Solo va al torneo la ganadora del grupo.
+Partido único, sin vuelta. Pasa quien gane la final.
+Las dos primeras de cada grupo juegan las semifinales. Quien gane la final va al Mundial y quien la pierda juega el repechaje intercontinental.
+Ocho selecciones de seis continentes juegan por las dos últimas plazas del Mundial.
+Pasan las dos primeras de cada grupo.
+Pasan las dos primeras de cada grupo y las ocho mejores terceras.
+Pasan las dos primeras de cada grupo y las cuatro mejores terceras.
+Los amistosos no dan puntos, pero el seleccionador se fija en cada actuación.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -6277,6 +6460,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} goles en {2} partidos. Números así no pasan desapercibidos.
 miejsce {#} lub wyżej|puesto {1} o mejor
 regeneracja {#}%|recup. {1}%
+Poziom {#} z {#}|Nivel {1} de {2}
 Derby|Derbi
 Rzut wolny dla nas, {#} metrów od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
 Rzut wolny dla nas, {#} metry od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
@@ -7959,7 +8143,7 @@ Como meu estilo se forma?
 Seu estilo vem das atuações e das decisões fora de campo. A primeira avaliação sai depois de três jogos.
 Ativo
 Quem ganha a Bola de Cristal?
-Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o Europeu de Seleções. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
+Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o campeonato do seu continente. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
 Chuteira
 artilheiros
 Bola
@@ -9279,8 +9463,8 @@ Desenvolva o futebol local. Cada nível é mais um projeto. O gasto não aumenta
 Escolinha de base
 Fundação esportiva
 Nível
-moral +4, após assistência time +1 por nível (até 3)
-torcida +3, apelo para patrocinadores +2 por nível (até 10)
+moral +4, após assistência time +1 por nível, no máximo
+torcida +3, apelo para patrocinadores +2 por nível, no máximo
 Apoiar
 Isotônico da mochila
 Vestiário
@@ -12536,6 +12720,189 @@ e mais
 Placar do jogo de ida
 patrocínio +4, quatro pagamentos adiantados
 NÓS
+Bolívia
+Venezuela
+Angola
+Benin
+Botsuana
+Burquina Faso
+Burundi
+Chade
+Djibuti
+Eritreia
+Eswatini
+Etiópia
+Gabão
+Gâmbia
+Guiné
+Guiné-Bissau
+Guiné Equatorial
+Quênia
+Comores
+Congo
+Lesoto
+Libéria
+Líbia
+Madagascar
+Malaui
+Mali
+Mauritânia
+Maurício
+Moçambique
+Namíbia
+Níger
+República Centro-Africana
+Ruanda
+Seicheles
+Serra Leoa
+Somália
+Sudão
+Sudão do Sul
+Tanzânia
+Togo
+Uganda
+São Tomé e Príncipe
+Zâmbia
+Zimbábue
+Afeganistão
+Barein
+Bangladesh
+Butão
+Brunei
+Taipé Chinês
+China
+Filipinas
+Guam
+Hong Kong
+Índia
+Indonésia
+Iêmen
+Camboja
+Quirguistão
+Coreia do Norte
+Kuwait
+Laos
+Líbano
+Macau
+Maldivas
+Malásia
+Mianmar
+Mongólia
+Nepal
+Omã
+Paquistão
+Palestina
+Singapura
+Sri Lanka
+Síria
+Tadjiquistão
+Tailândia
+Timor-Leste
+Turcomenistão
+Vietnã
+Emirados Árabes Unidos
+Anguila
+Antígua e Barbuda
+Aruba
+Bahamas
+Barbados
+Belize
+Bermudas
+Ilhas Virgens Britânicas
+Dominica
+República Dominicana
+Granada
+Guiana
+Guatemala
+Honduras
+Ilhas Cayman
+Cuba
+Montserrat
+Nicarágua
+Porto Rico
+São Cristóvão e Névis
+Santa Lúcia
+São Vicente e Granadinas
+El Salvador
+Suriname
+Trinidad e Tobago
+Ilhas Turcas e Caicos
+Ilhas Virgens Americanas
+Fiji
+Nova Caledônia
+Papua-Nova Guiné
+Samoa
+Samoa Americana
+Taiti
+Tonga
+Vanuatu
+Ilhas Cook
+Ilhas Salomão
+Sul-Americano de Seleções
+Título sul-americano
+Campeão do mundo e da América do Sul
+Campeões da América do Sul
+Campeões da América do Sul. Uma geração para os livros de história
+Norte-Americano de Seleções
+Título norte-americano
+Campeão do mundo e da América do Norte
+Campeões da América do Norte
+Campeões da América do Norte. Uma geração para os livros de história
+Africano de Seleções
+Título africano
+Campeão do mundo e da África
+Campeões da África
+Campeões da África. Uma geração para os livros de história
+Asiático de Seleções
+Título asiático
+Campeão do mundo e da Ásia
+Campeões da Ásia
+Campeões da Ásia. Uma geração para os livros de história
+Campeonato da Oceania
+Título da Oceania
+Campeão do mundo e da Oceania
+Campeões da Oceania
+Campeões da Oceania. Uma geração para os livros de história
+América do Sul
+América do Norte
+África
+Ásia
+Oceania
+Divisão da América do Norte
+Repescagem intercontinental
+Amistosos da seleção
+Amistoso
+Fase de grupos
+Fase
+Com a seleção
+País-sede
+Próximos torneios
+Repescagem da seleção
+Quem perder vai ver este torneio pela TV
+A seleção vai ao Mundial
+A seleção vai ao campeonato continental
+A seleção segue nas eliminatórias
+A seleção vai à repescagem
+A seleção cai nas eliminatórias
+Vão ao torneio as duas primeiras de cada grupo e as seis melhores terceiras colocadas.
+Vão ao Mundial as líderes dos grupos e as sete melhores segundas colocadas. A oitava joga a repescagem intercontinental.
+As seis primeiras vão ao Mundial. A sétima e a oitava jogam a repescagem intercontinental. As eliminatórias duram três temporadas.
+Ida e volta. Quem vencer no placar agregado avança.
+Avançam as duas primeiras de cada grupo.
+Vão ao Mundial as duas primeiras de cada grupo. A melhor terceira colocada joga a repescagem intercontinental.
+Vão ao torneio as duas primeiras de cada grupo.
+Vão ao Mundial as líderes dos grupos. As quatro melhores segundas colocadas jogam a repescagem. As eliminatórias duram duas temporadas.
+Vão ao torneio as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
+Vão ao Mundial as duas primeiras de cada grupo. A terceira e a quarta seguem na fase seguinte.
+Vão ao Mundial as líderes dos grupos. As segundas colocadas jogam a repescagem.
+Só a líder do grupo vai ao torneio.
+Jogo único, sem volta. Quem vencer a final avança.
+As duas primeiras de cada grupo jogam as semifinais. Quem vencer a final vai ao Mundial, quem perder joga a repescagem intercontinental.
+Oito seleções de seis continentes disputam as duas últimas vagas no Mundial.
+Avançam as duas primeiras de cada grupo.
+Avançam as duas primeiras de cada grupo e as oito melhores terceiras colocadas.
+Avançam as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
+Amistoso não vale ponto, mas o técnico da seleção observa cada atuação.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -12592,6 +12959,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gols em {2} jogos. Números assim não passam despercebidos.
 miejsce {#} lub wyżej|{1o} lugar ou melhor
 regeneracja {#}%|recup. {1}%
+Poziom {#} z {#}|Nível {1} de {2}
 Derby|Dérbi
 Piłka trafia do ciebie {#} {} od bramki.|A bola vem para você a {1} metros do gol.
 Rywale doskakują, a piłka trafia do ciebie {#} {} od bramki.|Eles chegam na marcação, e a bola vem para você a {1} metros do gol.
@@ -14269,7 +14637,7 @@ Wie entsteht mein Stil?
 Dein Stil ergibt sich aus deinen Auftritten und deinen Entscheidungen neben dem Platz. Die erste Einschätzung bekommst du nach drei Einsätzen.
 Aktiv
 Wer gewinnt den Kristallball?
-Nur wer in dieser Saison die Elite-Liga, die WM oder die EM gewonnen hat. Unter den Siegern zählen Tore, Vorlagen, Bewertungen und die Stärke der Liga. Die Meisterschaft allein reicht nicht.
+Nur wer in dieser Saison die Elite-Liga, die WM oder die Meisterschaft seines Kontinents gewonnen hat. Unter den Siegern zählen Tore, Vorlagen, Bewertungen und die Stärke der Liga. Die Meisterschaft allein reicht nicht.
 Schuh
 Torjäger
 Ball
@@ -15589,8 +15957,8 @@ Bring den Fußball vor Ort voran. Jede Stufe ist ein neues Projekt. Die Ausgaben
 Nachwuchsakademie
 Sportstiftung
 Stufe
-Moral +4, nach einer Vorlage Team +1 pro Stufe (bis 3)
-Fans +3, Werbewert +2 pro Stufe (bis 10)
+Moral +4, nach einer Vorlage Team +1 pro Stufe, höchstens
+Fans +3, Werbewert +2 pro Stufe, höchstens
 Unterstützen
 Iso-Drink getrunken
 Kabine
@@ -18846,6 +19214,189 @@ und noch
 Ergebnis des Hinspiels
 Sponsoren +4, vier Zahlungen im Voraus
 WIR
+Bolivien
+Venezuela
+Angola
+Benin
+Botsuana
+Burkina Faso
+Burundi
+Tschad
+Dschibuti
+Eritrea
+Eswatini
+Äthiopien
+Gabun
+Gambia
+Guinea
+Guinea-Bissau
+Äquatorialguinea
+Kenia
+Komoren
+Kongo
+Lesotho
+Liberia
+Libyen
+Madagaskar
+Malawi
+Mali
+Mauretanien
+Mauritius
+Mosambik
+Namibia
+Niger
+Zentralafrikanische Republik
+Ruanda
+Seychellen
+Sierra Leone
+Somalia
+Sudan
+Südsudan
+Tansania
+Togo
+Uganda
+São Tomé und Príncipe
+Sambia
+Simbabwe
+Afghanistan
+Bahrain
+Bangladesch
+Bhutan
+Brunei
+Chinesisch Taipeh
+China
+Philippinen
+Guam
+Hongkong
+Indien
+Indonesien
+Jemen
+Kambodscha
+Kirgisistan
+Nordkorea
+Kuwait
+Laos
+Libanon
+Macau
+Malediven
+Malaysia
+Myanmar
+Mongolei
+Nepal
+Oman
+Pakistan
+Palästina
+Singapur
+Sri Lanka
+Syrien
+Tadschikistan
+Thailand
+Osttimor
+Turkmenistan
+Vietnam
+Vereinigte Arabische Emirate
+Anguilla
+Antigua und Barbuda
+Aruba
+Bahamas
+Barbados
+Belize
+Bermuda
+Britische Jungferninseln
+Dominica
+Dominikanische Republik
+Grenada
+Guyana
+Guatemala
+Honduras
+Kaimaninseln
+Kuba
+Montserrat
+Nicaragua
+Puerto Rico
+St. Kitts und Nevis
+St. Lucia
+St. Vincent und die Grenadinen
+El Salvador
+Suriname
+Trinidad und Tobago
+Turks- und Caicosinseln
+Amerikanische Jungferninseln
+Fidschi
+Neukaledonien
+Papua-Neuguinea
+Samoa
+Amerikanisch-Samoa
+Tahiti
+Tonga
+Vanuatu
+Cookinseln
+Salomonen
+Südamerikameisterschaft
+Südamerika-Titel
+Welt- und Südamerikameister
+Südamerikameister
+Südamerikameister. Ein Jahrgang für die Geschichtsbücher
+Nordamerikameisterschaft
+Nordamerika-Titel
+Welt- und Nordamerikameister
+Nordamerikameister
+Nordamerikameister. Ein Jahrgang für die Geschichtsbücher
+Afrikameisterschaft
+Afrika-Titel
+Welt- und Afrikameister
+Afrikameister
+Afrikameister. Ein Jahrgang für die Geschichtsbücher
+Asienmeisterschaft
+Asien-Titel
+Welt- und Asienmeister
+Asienmeister
+Asienmeister. Ein Jahrgang für die Geschichtsbücher
+Ozeanienmeisterschaft
+Ozeanien-Titel
+Welt- und Ozeanienmeister
+Ozeanienmeister
+Ozeanienmeister. Ein Jahrgang für die Geschichtsbücher
+Südamerika
+Nordamerika
+Afrika
+Asien
+Ozeanien
+Nordamerika-Division
+Interkontinentale Play-offs
+Freundschaftsspiele der Nationalelf
+Freundschaftsspiel
+Gruppenphase
+Runde
+Bei der Nationalelf
+Gastgeber
+Die nächsten Turniere
+Play-off der Nationalelf
+Der Verlierer sieht das Turnier im Fernsehen
+Deine Nationalelf fährt zur WM
+Deine Nationalelf fährt zur Kontinentalmeisterschaft
+Deine Nationalelf bleibt in der Quali
+Deine Nationalelf muss in die Play-offs
+Deine Nationalelf scheidet in der Quali aus
+Zum Turnier fahren die ersten zwei jeder Gruppe und die sechs besten Gruppendritten.
+Zur WM fahren die Gruppensieger und die sieben besten Gruppenzweiten. Der achte spielt in den interkontinentalen Play-offs.
+Die ersten sechs fahren zur WM. Der Siebte und der Achte spielen in den interkontinentalen Play-offs. Die Qualifikation dauert drei Saisons.
+Hin- und Rückspiel. Wer in Summe gewinnt, ist weiter.
+Die ersten zwei jeder Gruppe kommen weiter.
+Zur WM fahren die ersten zwei jeder Gruppe. Der beste Gruppendritte spielt in den interkontinentalen Play-offs.
+Zum Turnier fahren die ersten zwei jeder Gruppe.
+Zur WM fahren die Gruppensieger. Die vier besten Gruppenzweiten gehen in die Play-offs. Die Qualifikation dauert zwei Saisons.
+Zum Turnier fahren die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
+Zur WM fahren die ersten zwei jeder Gruppe. Der Dritte und der Vierte spielen in der nächsten Runde weiter.
+Zur WM fahren die Gruppensieger. Die Gruppenzweiten gehen in die Play-offs.
+Nur der Gruppensieger fährt zum Turnier.
+Ein Spiel, kein Rückspiel. Wer das Finale gewinnt, ist weiter.
+Die ersten zwei jeder Gruppe stehen im Halbfinale. Der Finalsieger fährt zur WM, der Verlierer spielt in den interkontinentalen Play-offs.
+Acht Teams aus sechs Kontinenten spielen um die letzten zwei WM-Plätze.
+Die ersten zwei jeder Gruppe kommen weiter.
+Weiter kommen die ersten zwei jeder Gruppe und die acht besten Gruppendritten.
+Weiter kommen die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
+In Freundschaftsspielen gibt es keine Punkte, aber der Nationaltrainer sieht jeden Auftritt.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -18902,6 +19453,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} Tore in {2} Spielen. Solche Zahlen übersieht niemand.
 miejsce {#} lub wyżej|Platz {1} oder besser
 regeneracja {#}%|Erholung {1}%
+Poziom {#} z {#}|Stufe {1} von {2}
 Wpadasz w pole karne {}. Ostry kąt, bramkarz pilnuje krótkiego słupka.|Du ziehst {1} in den Strafraum. Spitzer Winkel, der Torwart deckt das kurze Eck.
 Dochodzisz do linii końcowej {}. Partnerzy wbiegają na jedenasty metr!|Du gehst {1} bis zur Grundlinie durch. Die Mitspieler stürmen Richtung Elfmeterpunkt!
 {#} gol w sezonie|{1} Tor in einer Saison
@@ -20592,7 +21144,7 @@ Comment se forge mon style ?
 Ton style vient de tes matchs et de tes choix hors du terrain. Tu reçois la première évaluation après trois matchs.
 Actif
 Qui gagne le Ballon de cristal ?
-Seulement un joueur qui a gagné cette saison la Ligue Élite, le Mondial ou le Championnat d’Europe. Entre les vainqueurs, on regarde les buts, les passes décisives, les notes et le niveau de leur championnat. Un simple titre de champion national ne suffit pas.
+Seulement un joueur qui a gagné cette saison la Ligue Élite, le Mondial ou le championnat de son continent. Entre les vainqueurs, on regarde les buts, les passes décisives, les notes et le niveau de leur championnat. Un simple titre de champion national ne suffit pas.
 Soulier
 buteurs
 Ballon
@@ -21912,8 +22464,8 @@ Développe le foot local. Chaque niveau est un nouveau projet. Les dépenses n�
 Académie des jeunes
 Fondation sportive
 Niveau
-moral +4, après une passe décisive équipe +1 par niveau (max. 3)
-supporters +3, attrait pour les sponsors +2 par niveau (max. 10)
+moral +4, après une passe décisive équipe +1 par niveau, au maximum
+supporters +3, attrait pour les sponsors +2 par niveau, au maximum
 Soutenir
 Boisson iso du sac
 Vestiaire
@@ -25169,6 +25721,189 @@ et encore
 Score du match aller
 sponsors +4, quatre versements d’avance
 NOUS
+Bolivie
+Venezuela
+Angola
+Bénin
+Botswana
+Burkina Faso
+Burundi
+Tchad
+Djibouti
+Érythrée
+Eswatini
+Éthiopie
+Gabon
+Gambie
+Guinée
+Guinée-Bissau
+Guinée équatoriale
+Kenya
+Comores
+Congo
+Lesotho
+Liberia
+Libye
+Madagascar
+Malawi
+Mali
+Mauritanie
+Maurice
+Mozambique
+Namibie
+Niger
+République centrafricaine
+Rwanda
+Seychelles
+Sierra Leone
+Somalie
+Soudan
+Soudan du Sud
+Tanzanie
+Togo
+Ouganda
+Sao Tomé-et-Principe
+Zambie
+Zimbabwe
+Afghanistan
+Bahreïn
+Bangladesh
+Bhoutan
+Brunei
+Taipei chinois
+Chine
+Philippines
+Guam
+Hong Kong
+Inde
+Indonésie
+Yémen
+Cambodge
+Kirghizstan
+Corée du Nord
+Koweït
+Laos
+Liban
+Macao
+Maldives
+Malaisie
+Myanmar
+Mongolie
+Népal
+Oman
+Pakistan
+Palestine
+Singapour
+Sri Lanka
+Syrie
+Tadjikistan
+Thaïlande
+Timor oriental
+Turkménistan
+Viêt Nam
+Émirats arabes unis
+Anguilla
+Antigua-et-Barbuda
+Aruba
+Bahamas
+Barbade
+Belize
+Bermudes
+Îles Vierges britanniques
+Dominique
+République dominicaine
+Grenade
+Guyana
+Guatemala
+Honduras
+Îles Caïmans
+Cuba
+Montserrat
+Nicaragua
+Porto Rico
+Saint-Kitts-et-Nevis
+Sainte-Lucie
+Saint-Vincent-et-les-Grenadines
+Salvador
+Suriname
+Trinité-et-Tobago
+Îles Turques-et-Caïques
+Îles Vierges américaines
+Fidji
+Nouvelle-Calédonie
+Papouasie-Nouvelle-Guinée
+Samoa
+Samoa américaines
+Tahiti
+Tonga
+Vanuatu
+Îles Cook
+Îles Salomon
+Championnat d’Amérique du Sud
+Titre sud-américain
+Champion du monde et d’Amérique du Sud
+Champions d’Amérique du Sud
+Champions d’Amérique du Sud. Une génération pour les livres d’histoire
+Championnat d’Amérique du Nord
+Titre nord-américain
+Champion du monde et d’Amérique du Nord
+Champions d’Amérique du Nord
+Champions d’Amérique du Nord. Une génération pour les livres d’histoire
+Championnat d’Afrique
+Titre africain
+Champion du monde et d’Afrique
+Champions d’Afrique
+Champions d’Afrique. Une génération pour les livres d’histoire
+Championnat d’Asie
+Titre asiatique
+Champion du monde et d’Asie
+Champions d’Asie
+Champions d’Asie. Une génération pour les livres d’histoire
+Championnat d’Océanie
+Titre d’Océanie
+Champion du monde et d’Océanie
+Champions d’Océanie
+Champions d’Océanie. Une génération pour les livres d’histoire
+Amérique du Sud
+Amérique du Nord
+Afrique
+Asie
+Océanie
+Division d’Amérique du Nord
+Barrages intercontinentaux
+Matchs amicaux de la sélection
+Match amical
+Phase de groupes
+Tour
+En sélection
+Pays hôte
+Prochains tournois
+Barrage de la sélection
+Le perdant regardera ce tournoi à la télé
+La sélection ira au Mondial
+La sélection ira au championnat continental
+La sélection poursuit les éliminatoires
+La sélection devra passer par les barrages
+La sélection est éliminée en éliminatoires
+Les deux premiers de chaque groupe et les six meilleurs troisièmes vont au tournoi.
+Les vainqueurs de groupe et les sept meilleurs deuxièmes vont au Mondial. Le huitième joue les barrages intercontinentaux.
+Les six premiers vont au Mondial. Le septième et le huitième jouent les barrages intercontinentaux. Les éliminatoires durent trois saisons.
+Match aller-retour. Le vainqueur au score cumulé se qualifie.
+Les deux premiers de chaque groupe se qualifient.
+Les deux premiers de chaque groupe vont au Mondial. Le meilleur troisième joue les barrages intercontinentaux.
+Les deux premiers de chaque groupe vont au tournoi.
+Les vainqueurs de groupe vont au Mondial. Les quatre meilleurs deuxièmes jouent un barrage. Les éliminatoires durent deux saisons.
+Les deux premiers de chaque groupe et les quatre meilleurs troisièmes vont au tournoi.
+Les deux premiers de chaque groupe vont au Mondial. Le troisième et le quatrième continuent au tour suivant.
+Les vainqueurs de groupe vont au Mondial. Les deuxièmes jouent un barrage.
+Seul le vainqueur du groupe va au tournoi.
+Un seul match, sans retour. Le vainqueur de la finale se qualifie.
+Les deux premiers de chaque groupe jouent les demi-finales. Le vainqueur de la finale va au Mondial, le perdant joue les barrages intercontinentaux.
+Huit sélections de six continents jouent les deux dernières places pour le Mondial.
+Les deux premiers de chaque groupe se qualifient.
+Les deux premiers de chaque groupe et les huit meilleurs troisièmes se qualifient.
+Les deux premiers de chaque groupe et les quatre meilleurs troisièmes se qualifient.
+Les matchs amicaux ne rapportent pas de points, mais le sélectionneur observe chaque prestation.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -25225,6 +25960,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} buts en {2} matchs. Des chiffres pareils, ça ne passe pas inaperçu.
 miejsce {#} lub wyżej|{1a} place ou mieux
 regeneracja {#}%|récup. {1}%
+Poziom {#} z {#}|Niveau {1} sur {2}
 Siła +{#}, {}|Force +{1}, {2}
 Siła −{#}|Force −{1}
 Nierozstrzygnięte {}|Défi à égalité
@@ -26922,7 +27658,7 @@ Come nasce il mio stile?
 Il tuo stile nasce dalle prestazioni e dalle scelte fuori dal campo. Il primo giudizio arriva dopo tre presenze.
 Attivo
 Chi vince il Pallone di Cristallo?
-Solo chi in questa stagione ha vinto la Lega Élite, i Mondiali o gli Europei. Tra i vincitori contano gol, assist, voti e forza del campionato. Il solo titolo nazionale non basta.
+Solo chi in questa stagione ha vinto la Lega Élite, i Mondiali o il campionato del suo continente. Tra i vincitori contano gol, assist, voti e forza del campionato. Il solo titolo nazionale non basta.
 Scarpa
 marcatori
 Pallone
@@ -28242,8 +28978,8 @@ Fai crescere il calcio locale. Ogni livello è un nuovo progetto. Le spese non a
 Settore giovanile
 Fondazione sportiva
 Livello
-morale +4, dopo un assist, squadra +1 per livello (fino a 3)
-tifosi +3, appeal per gli sponsor +2 per livello (fino a 10)
+morale +4, dopo un assist squadra +1 per livello, al massimo
+tifosi +3, appeal per gli sponsor +2 per livello, al massimo
 Sostieni
 Integratore dalla borsa
 Spogliatoio
@@ -31499,6 +32235,189 @@ e altri
 Risultato dell’andata
 sponsor +4, quattro compensi in anticipo
 NOI
+Bolivia
+Venezuela
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Ciad
+Gibuti
+Eritrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guinea
+Guinea-Bissau
+Guinea Equatoriale
+Kenya
+Comore
+Congo
+Lesotho
+Liberia
+Libia
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Mozambico
+Namibia
+Niger
+Repubblica Centrafricana
+Ruanda
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sud Sudan
+Tanzania
+Togo
+Uganda
+São Tomé e Príncipe
+Zambia
+Zimbabwe
+Afghanistan
+Bahrein
+Bangladesh
+Bhutan
+Brunei
+Taipei Cinese
+Cina
+Filippine
+Guam
+Hong Kong
+India
+Indonesia
+Yemen
+Cambogia
+Kirghizistan
+Corea del Nord
+Kuwait
+Laos
+Libano
+Macao
+Maldive
+Malaysia
+Myanmar
+Mongolia
+Nepal
+Oman
+Pakistan
+Palestina
+Singapore
+Sri Lanka
+Siria
+Tagikistan
+Thailandia
+Timor Est
+Turkmenistan
+Vietnam
+Emirati Arabi Uniti
+Anguilla
+Antigua e Barbuda
+Aruba
+Bahamas
+Barbados
+Belize
+Bermuda
+Isole Vergini Britanniche
+Dominica
+Repubblica Dominicana
+Grenada
+Guyana
+Guatemala
+Honduras
+Isole Cayman
+Cuba
+Montserrat
+Nicaragua
+Portorico
+Saint Kitts e Nevis
+Saint Lucia
+Saint Vincent e Grenadine
+El Salvador
+Suriname
+Trinidad e Tobago
+Turks e Caicos
+Isole Vergini Americane
+Figi
+Nuova Caledonia
+Papua Nuova Guinea
+Samoa
+Samoa Americane
+Tahiti
+Tonga
+Vanuatu
+Isole Cook
+Isole Salomone
+Campionato sudamericano
+Titolo sudamericano
+Campione del mondo e del Sudamerica
+Campioni del Sudamerica
+Campioni del Sudamerica. Una generazione da libri di storia
+Campionato nordamericano
+Titolo nordamericano
+Campione del mondo e del Nordamerica
+Campioni del Nordamerica
+Campioni del Nordamerica. Una generazione da libri di storia
+Campionato africano
+Titolo africano
+Campione del mondo e d’Africa
+Campioni d’Africa
+Campioni d’Africa. Una generazione da libri di storia
+Campionato asiatico
+Titolo asiatico
+Campione del mondo e d’Asia
+Campioni d’Asia
+Campioni d’Asia. Una generazione da libri di storia
+Campionato oceanico
+Titolo oceanico
+Campione del mondo e d’Oceania
+Campioni d’Oceania
+Campioni d’Oceania. Una generazione da libri di storia
+Sudamerica
+Nordamerica
+Africa
+Asia
+Oceania
+Divisione Nordamerica
+Spareggi intercontinentali
+Amichevoli della nazionale
+Amichevole
+Fase a gironi
+Turno
+In nazionale
+Paese ospitante
+Prossimi tornei
+Spareggio della nazionale
+Chi perde guarderà questo torneo in TV
+La nazionale va ai Mondiali
+La nazionale va al campionato continentale
+La nazionale va avanti nelle qualificazioni
+La nazionale va agli spareggi
+La nazionale è fuori dalle qualificazioni
+Vanno al torneo le prime due di ogni girone e le sei migliori terze.
+Vanno ai Mondiali le vincitrici dei gironi e le sette migliori seconde. L’ottava gioca gli spareggi intercontinentali.
+Le prime sei vanno ai Mondiali. La settima e l’ottava giocano gli spareggi intercontinentali. Le qualificazioni durano tre stagioni.
+Andata e ritorno. Passa chi vince nel complessivo.
+Passano le prime due di ogni girone.
+Vanno ai Mondiali le prime due di ogni girone. La migliore terza gioca gli spareggi intercontinentali.
+Vanno al torneo le prime due di ogni girone.
+Vanno ai Mondiali le vincitrici dei gironi. Le quattro migliori seconde giocano gli spareggi. Le qualificazioni durano due stagioni.
+Vanno al torneo le prime due di ogni girone e le quattro migliori terze.
+Vanno ai Mondiali le prime due di ogni girone. La terza e la quarta proseguono nel turno successivo.
+Vanno ai Mondiali le vincitrici dei gironi. Le seconde giocano uno spareggio.
+Va al torneo solo la vincitrice del girone.
+Gara secca, senza ritorno. Passa chi vince la finale.
+Le prime due di ogni girone giocano le semifinali. Chi vince la finale va ai Mondiali, chi perde gioca gli spareggi intercontinentali.
+Otto nazionali di sei continenti si giocano gli ultimi due posti ai Mondiali.
+Passano le prime due di ogni girone.
+Passano le prime due di ogni girone e le otto migliori terze.
+Passano le prime due di ogni girone e le quattro migliori terze.
+Le amichevoli non danno punti, ma il ct guarda ogni prestazione.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -31555,6 +32474,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol in {2} partite. Numeri così non passano inosservati.
 miejsce {#} lub wyżej|{1o} posto o meglio
 regeneracja {#}%|recupero {1}%
+Poziom {#} z {#}|Livello {1} di {2}
 Piłka trafia do ciebie {#} metrów od bramki.|La palla ti arriva a {1} metri dalla porta.
 Piłka trafia do ciebie {#} metry od bramki.|La palla ti arriva a {1} metri dalla porta.
 Rywale doskakują, a piłka trafia do ciebie {#} metrów od bramki.|Gli avversari stringono e la palla ti arriva a {1} metri dalla porta.
@@ -33233,7 +34153,7 @@ Hoe ontstaat mijn stijl?
 Je stijl volgt uit je wedstrijden en je keuzes buiten het veld. De eerste beoordeling krijg je na drie wedstrijden.
 Actief
 Wie wint de Kristallen Bal?
-Alleen iemand die dit seizoen de Eliteliga, het WK of het EK heeft gewonnen. Onder de winnaars tellen goals, assists, cijfers en de sterkte van de competitie. Alleen een landstitel is niet genoeg.
+Alleen iemand die dit seizoen de Eliteliga, het WK of het kampioenschap van zijn continent heeft gewonnen. Onder de winnaars tellen goals, assists, cijfers en de sterkte van de competitie. Alleen een landstitel is niet genoeg.
 Schoen
 topscorer
 Bal
@@ -34553,8 +35473,8 @@ Help het lokale voetbal vooruit. Elk niveau is een nieuw project. De uitgaven ve
 Jeugdacademie
 Sportstichting
 Niveau
-moraal +4, na een assist team +1 per niveau (tot 3)
-fans +3, uitstraling bij sponsors +2 per niveau (tot 10)
+moraal +4, na een assist team +1 per niveau, hoogstens
+fans +3, uitstraling bij sponsors +2 per niveau, hoogstens
 Steunen
 Sportdrank uit de tas
 Kleedkamer
@@ -37810,6 +38730,189 @@ en nog
 Uitslag heenwedstrijd
 sponsors +4, vier uitbetalingen vooraf
 WIJ
+Bolivia
+Venezuela
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Tsjaad
+Djibouti
+Eritrea
+Eswatini
+Ethiopië
+Gabon
+Gambia
+Guinee
+Guinee-Bissau
+Equatoriaal-Guinea
+Kenia
+Comoren
+Congo
+Lesotho
+Liberia
+Libië
+Madagaskar
+Malawi
+Mali
+Mauritanië
+Mauritius
+Mozambique
+Namibië
+Niger
+Centraal-Afrikaanse Republiek
+Rwanda
+Seychellen
+Sierra Leone
+Somalië
+Soedan
+Zuid-Soedan
+Tanzania
+Togo
+Oeganda
+Sao Tomé en Principe
+Zambia
+Zimbabwe
+Afghanistan
+Bahrein
+Bangladesh
+Bhutan
+Brunei
+Chinees Taipei
+China
+Filipijnen
+Guam
+Hongkong
+India
+Indonesië
+Jemen
+Cambodja
+Kirgizië
+Noord-Korea
+Koeweit
+Laos
+Libanon
+Macau
+Maldiven
+Maleisië
+Myanmar
+Mongolië
+Nepal
+Oman
+Pakistan
+Palestina
+Singapore
+Sri Lanka
+Syrië
+Tadzjikistan
+Thailand
+Oost-Timor
+Turkmenistan
+Vietnam
+Verenigde Arabische Emiraten
+Anguilla
+Antigua en Barbuda
+Aruba
+Bahama’s
+Barbados
+Belize
+Bermuda
+Britse Maagdeneilanden
+Dominica
+Dominicaanse Republiek
+Grenada
+Guyana
+Guatemala
+Honduras
+Kaaimaneilanden
+Cuba
+Montserrat
+Nicaragua
+Puerto Rico
+Saint Kitts en Nevis
+Saint Lucia
+Saint Vincent en de Grenadines
+El Salvador
+Suriname
+Trinidad en Tobago
+Turks- en Caicoseilanden
+Amerikaanse Maagdeneilanden
+Fiji
+Nieuw-Caledonië
+Papoea-Nieuw-Guinea
+Samoa
+Amerikaans-Samoa
+Tahiti
+Tonga
+Vanuatu
+Cookeilanden
+Salomonseilanden
+Zuid-Amerikaans kampioenschap
+Zuid-Amerikaanse titel
+Wereld- en Zuid-Amerikaans kampioen
+Zuid-Amerikaans kampioen
+Zuid-Amerikaans kampioen. Over deze lichting leren ze straks op school
+Noord-Amerikaans kampioenschap
+Noord-Amerikaanse titel
+Wereld- en Noord-Amerikaans kampioen
+Noord-Amerikaans kampioen
+Noord-Amerikaans kampioen. Over deze lichting leren ze straks op school
+Afrikaans kampioenschap
+Afrikaanse titel
+Wereld- en Afrikaans kampioen
+Afrikaans kampioen
+Afrikaans kampioen. Over deze lichting leren ze straks op school
+Aziatisch kampioenschap
+Aziatische titel
+Wereld- en Aziatisch kampioen
+Aziatisch kampioen
+Aziatisch kampioen. Over deze lichting leren ze straks op school
+Kampioenschap van Oceanië
+Titel van Oceanië
+Wereldkampioen en kampioen van Oceanië
+Kampioen van Oceanië
+Kampioen van Oceanië. Over deze lichting leren ze straks op school
+Zuid-Amerika
+Noord-Amerika
+Afrika
+Azië
+Oceanië
+Noord-Amerikaanse divisie
+Intercontinentale play-offs
+Oefeninterlands
+Oefeninterland
+Groepsfase
+Ronde
+Bij de nationale ploeg
+Gastland
+Volgende toernooien
+Play-off van de nationale ploeg
+De verliezer kijkt dit toernooi op tv
+Jouw land gaat naar het WK
+Jouw land gaat naar het continentale kampioenschap
+Jouw land gaat door in de kwalificatie
+Jouw land moet naar de play-offs
+Jouw land ligt uit de kwalificatie
+De eerste twee van elke groep en de zes beste nummers drie gaan naar het toernooi.
+De groepswinnaars en de zeven beste nummers twee gaan naar het WK. De achtste speelt de intercontinentale play-offs.
+De eerste zes gaan naar het WK. De nummers zeven en acht spelen de intercontinentale play-offs. De kwalificatie duurt drie seizoenen.
+Uit en thuis. De winnaar over twee duels gaat door.
+De eerste twee van elke groep gaan door.
+De eerste twee van elke groep gaan naar het WK. De beste nummer drie speelt de intercontinentale play-offs.
+De eerste twee van elke groep gaan naar het toernooi.
+De groepswinnaars gaan naar het WK. De vier beste nummers twee spelen play-offs. De kwalificatie duurt twee seizoenen.
+De eerste twee van elke groep en de vier beste nummers drie gaan naar het toernooi.
+De eerste twee van elke groep gaan naar het WK. De nummers drie en vier spelen verder in de volgende ronde.
+De groepswinnaars gaan naar het WK. De nummers twee spelen play-offs.
+Alleen de groepswinnaar gaat naar het toernooi.
+Eén wedstrijd, geen return. De winnaar van de finale gaat door.
+De eerste twee van elke groep spelen de halve finales. De winnaar van de finale gaat naar het WK, de verliezer speelt de intercontinentale play-offs.
+Acht landen uit zes continenten spelen om de laatste twee WK-tickets.
+De eerste twee van elke groep gaan door.
+De eerste twee van elke groep en de acht beste nummers drie gaan door.
+De eerste twee van elke groep en de vier beste nummers drie gaan door.
+Oefeninterlands leveren geen punten op, maar de bondscoach kijkt naar elk optreden.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -37866,6 +38969,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} goals in {2} wedstrijden. Zulke cijfers ziet niemand over het hoofd.
 miejsce {#} lub wyżej|{1o} plaats of hoger
 regeneracja {#}%|herstel {1}%
+Poziom {#} z {#}|Niveau {1} van {2}
 Morale {#} po meczu, do poziomu {#}|Moraal {1} na de wedstrijd, tot niveau {2}
 {#}/8 finału|Achtste finale
 Awans do {#}/8 finału|Door naar de achtste finales
@@ -39616,7 +40720,7 @@ Stilim nasıl oluşuyor?
 Stilin maçlarından ve saha dışındaki kararlarından doğar. İlk değerlendirme üç maçtan sonra gelir.
 Aktif
 Kristal Top’u kim kazanır?
-Yalnızca bu sezon Elit Lig’i, Dünya Şampiyonası’nı ya da Avrupa Şampiyonası’nı kazanmış biri. Kazananlar arasında goller, asistler, reytingler ve ligin gücü sayılır. Tek başına lig şampiyonluğu yetmez.
+Yalnızca bu sezon Elit Lig’i, Dünya Şampiyonası’nı ya da kendi kıtasının şampiyonasını kazanmış biri. Kazananlar arasında goller, asistler, reytingler ve ligin gücü sayılır. Tek başına lig şampiyonluğu yetmez.
 Ayakkabı
 golcüler
 Top
@@ -40936,8 +42040,8 @@ Yerel futbolu geliştir. Her seviye yeni bir proje. Bu harcamalar OVR’yi artı
 Altyapı akademisi
 Spor vakfı
 Seviye
-moral +4, asistten sonra seviye başına takım +1 (en çok 3)
-taraftar +3, seviye başına sponsor cazibesi +2 (en çok 10)
+moral +4, asistten sonra seviye başına takım +1, en çok
+taraftar +3, seviye başına sponsor cazibesi +2, en çok
 Destekle
 Çantadan izotonik
 Soyunma odası
@@ -44193,6 +45297,189 @@ ve ayrıca
 İlk maçın skoru
 sponsorlar +4, dört ödeme peşin
 BİZ
+Bolivya
+Venezuela
+Angola
+Benin
+Botsvana
+Burkina Faso
+Burundi
+Çad
+Cibuti
+Eritre
+Esvatini
+Etiyopya
+Gabon
+Gambiya
+Gine
+Gine-Bissau
+Ekvator Ginesi
+Kenya
+Komorlar
+Kongo
+Lesotho
+Liberya
+Libya
+Madagaskar
+Malavi
+Mali
+Moritanya
+Mauritius
+Mozambik
+Namibya
+Nijer
+Orta Afrika Cumhuriyeti
+Ruanda
+Seyşeller
+Sierra Leone
+Somali
+Sudan
+Güney Sudan
+Tanzanya
+Togo
+Uganda
+Sao Tome ve Principe
+Zambiya
+Zimbabve
+Afganistan
+Bahreyn
+Bangladeş
+Butan
+Brunei
+Çin Taipei
+Çin
+Filipinler
+Guam
+Hong Kong
+Hindistan
+Endonezya
+Yemen
+Kamboçya
+Kırgızistan
+Kuzey Kore
+Kuveyt
+Laos
+Lübnan
+Makao
+Maldivler
+Malezya
+Myanmar
+Moğolistan
+Nepal
+Umman
+Pakistan
+Filistin
+Singapur
+Sri Lanka
+Suriye
+Tacikistan
+Tayland
+Doğu Timor
+Türkmenistan
+Vietnam
+Birleşik Arap Emirlikleri
+Anguilla
+Antigua ve Barbuda
+Aruba
+Bahamalar
+Barbados
+Belize
+Bermuda
+Britanya Virjin Adaları
+Dominika
+Dominik Cumhuriyeti
+Grenada
+Guyana
+Guatemala
+Honduras
+Cayman Adaları
+Küba
+Montserrat
+Nikaragua
+Porto Riko
+Saint Kitts ve Nevis
+Saint Lucia
+Saint Vincent ve Grenadinler
+El Salvador
+Surinam
+Trinidad ve Tobago
+Turks ve Caicos
+ABD Virjin Adaları
+Fiji
+Yeni Kaledonya
+Papua Yeni Gine
+Samoa
+Amerikan Samoası
+Tahiti
+Tonga
+Vanuatu
+Cook Adaları
+Solomon Adaları
+Güney Amerika Şampiyonası
+Güney Amerika şampiyonluğu
+Dünya ve Güney Amerika şampiyonu
+Güney Amerika şampiyonu
+Güney Amerika şampiyonları. Bu nesli okullarda okutacaklar
+Kuzey Amerika Şampiyonası
+Kuzey Amerika şampiyonluğu
+Dünya ve Kuzey Amerika şampiyonu
+Kuzey Amerika şampiyonu
+Kuzey Amerika şampiyonları. Bu nesli okullarda okutacaklar
+Afrika Şampiyonası
+Afrika şampiyonluğu
+Dünya ve Afrika şampiyonu
+Afrika şampiyonu
+Afrika şampiyonları. Bu nesli okullarda okutacaklar
+Asya Şampiyonası
+Asya şampiyonluğu
+Dünya ve Asya şampiyonu
+Asya şampiyonu
+Asya şampiyonları. Bu nesli okullarda okutacaklar
+Okyanusya Şampiyonası
+Okyanusya şampiyonluğu
+Dünya ve Okyanusya şampiyonu
+Okyanusya şampiyonu
+Okyanusya şampiyonları. Bu nesli okullarda okutacaklar
+Güney Amerika
+Kuzey Amerika
+Afrika
+Asya
+Okyanusya
+Kuzey Amerika Divizyonu
+Kıtalararası play-off
+Milli takım hazırlık maçları
+Hazırlık maçı
+Grup aşaması
+Tur
+Milli takım kampı
+Ev sahibi
+Sıradaki turnuvalar
+Milli takım play-off’u
+Kaybeden bu turnuvayı televizyondan izleyecek
+Milli takım Dünya Şampiyonası’na gidiyor
+Milli takım kıta şampiyonasına gidiyor
+Milli takım elemelerde yoluna devam ediyor
+Milli takımı play-off bekliyor
+Milli takım elemelerde elendi
+Turnuvaya her grubun ilk ikisi ve en iyi altı grup üçüncüsü gider.
+Dünya Şampiyonası’na grup birincileri ve en iyi yedi grup ikincisi gider. Sekizincisi kıtalararası play-off oynar.
+İlk altı Dünya Şampiyonası’na gider. Yedinci ve sekizinci kıtalararası play-off oynar. Elemeler üç sezon sürer.
+İki maç oynanır. Toplam skorda üstün gelen tur atlar.
+Her grubun ilk ikisi tur atlar.
+Dünya Şampiyonası’na her grubun ilk ikisi gider. En iyi grup üçüncüsü kıtalararası play-off oynar.
+Turnuvaya her grubun ilk ikisi gider.
+Dünya Şampiyonası’na grup birincileri gider. En iyi dört grup ikincisi play-off oynar. Elemeler iki sezon sürer.
+Turnuvaya her grubun ilk ikisi ve en iyi dört grup üçüncüsü gider.
+Dünya Şampiyonası’na her grubun ilk ikisi gider. Üçüncü ve dördüncü bir sonraki turda devam eder.
+Dünya Şampiyonası’na grup birincileri gider. İkinciler play-off oynar.
+Turnuvaya yalnızca grup birincisi gider.
+Tek maç, rövanş yok. Finali kazanan tur atlar.
+Her grubun ilk ikisi yarı final oynar. Finali kazanan Dünya Şampiyonası’na gider, kaybeden kıtalararası play-off oynar.
+Altı kıtadan sekiz milli takım Dünya Şampiyonası’ndaki son iki bilet için oynar.
+Her grubun ilk ikisi tur atlar.
+Her grubun ilk ikisi ve en iyi sekiz grup üçüncüsü tur atlar.
+Her grubun ilk ikisi ve en iyi dört grup üçüncüsü tur atlar.
+Hazırlık maçları puan getirmez ama milli takım hocası her performansı izler.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -44249,6 +45536,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{2} maçta {1} gol. Bu rakamlar gözden kaçmaz.
 miejsce {#} lub wyżej|{1}. sıra veya üstü
 regeneracja {#}%|yenilenme {1}%
+Poziom {#} z {#}|Seviye {1}/{2}
 Morale {#} po meczu, do poziomu {#}|Maç sonunda moral {1}, en çok {2} seviyesine kadar
 {#}/8 finału|Son 16 turu
 Awans do {#}/8 finału|Son 16 turunda
@@ -46097,7 +47385,7 @@ Bagaimana gayaku terbentuk?
 Gayamu terbentuk dari penampilan dan keputusan di luar lapangan. Penilaian pertama muncul setelah tiga laga.
 Aktif
 Siapa yang meraih Bola Kristal?
-Hanya pemain yang musim ini menjuarai Liga Elite, Kejuaraan Dunia, atau Kejuaraan Eropa. Di antara para juara, yang dihitung adalah gol, assist, rating, dan kekuatan liga. Gelar juara liga saja tidak cukup.
+Hanya pemain yang musim ini menjuarai Liga Elite, Kejuaraan Dunia, atau kejuaraan benuanya. Di antara para juara, yang dihitung adalah gol, assist, rating, dan kekuatan liga. Gelar juara liga saja tidak cukup.
 Sepatu
 top skor
 Bola
@@ -47417,8 +48705,8 @@ Kembangkan sepak bola lokal. Setiap level adalah proyek baru. Pengeluaran ini ti
 Akademi junior
 Yayasan olahraga
 Level
-semangat +4, setelah assist tim +1 per level (maks. 3)
-suporter +3, daya tarik bagi sponsor +2 per level (maks. 10)
+semangat +4, setelah assist tim +1 per level, maksimal
+suporter +3, daya tarik bagi sponsor +2 per level, maksimal
 Dukung
 Isotonik dari tas
 Ruang ganti
@@ -50674,6 +51962,189 @@ dan masih ada
 Hasil leg pertama
 sponsor +4, empat bayaran di muka
 KITA
+Bolivia
+Venezuela
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Chad
+Jibuti
+Eritrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guinea
+Guinea-Bissau
+Guinea Ekuatorial
+Kenya
+Komoro
+Kongo
+Lesotho
+Liberia
+Libya
+Madagaskar
+Malawi
+Mali
+Mauritania
+Mauritius
+Mozambik
+Namibia
+Niger
+Republik Afrika Tengah
+Rwanda
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sudan Selatan
+Tanzania
+Togo
+Uganda
+Sao Tome dan Principe
+Zambia
+Zimbabwe
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+China Taipei
+Tiongkok
+Filipina
+Guam
+Hong Kong
+India
+Indonesia
+Yaman
+Kamboja
+Kirgizstan
+Korea Utara
+Kuwait
+Laos
+Lebanon
+Makau
+Maladewa
+Malaysia
+Myanmar
+Mongolia
+Nepal
+Oman
+Pakistan
+Palestina
+Singapura
+Sri Lanka
+Suriah
+Tajikistan
+Thailand
+Timor Leste
+Turkmenistan
+Vietnam
+Uni Emirat Arab
+Anguilla
+Antigua dan Barbuda
+Aruba
+Bahama
+Barbados
+Belize
+Bermuda
+Kepulauan Virgin Britania
+Dominika
+Republik Dominika
+Grenada
+Guyana
+Guatemala
+Honduras
+Kepulauan Cayman
+Kuba
+Montserrat
+Nikaragua
+Puerto Riko
+Saint Kitts dan Nevis
+Saint Lucia
+Saint Vincent dan Grenadine
+El Salvador
+Suriname
+Trinidad dan Tobago
+Kepulauan Turks dan Caicos
+Kepulauan Virgin AS
+Fiji
+Kaledonia Baru
+Papua Nugini
+Samoa
+Samoa Amerika
+Tahiti
+Tonga
+Vanuatu
+Kepulauan Cook
+Kepulauan Solomon
+Kejuaraan Amerika Selatan
+Juara Amerika Selatan
+Juara dunia dan Amerika Selatan
+Juara Amerika Selatan
+Juara Amerika Selatan. Kisah generasi ini akan diajarkan di sekolah
+Kejuaraan Amerika Utara
+Juara Amerika Utara
+Juara dunia dan Amerika Utara
+Juara Amerika Utara
+Juara Amerika Utara. Kisah generasi ini akan diajarkan di sekolah
+Kejuaraan Afrika
+Juara Afrika
+Juara dunia dan Afrika
+Juara Afrika
+Juara Afrika. Kisah generasi ini akan diajarkan di sekolah
+Kejuaraan Asia
+Juara Asia
+Juara dunia dan Asia
+Juara Asia
+Juara Asia. Kisah generasi ini akan diajarkan di sekolah
+Kejuaraan Oseania
+Juara Oseania
+Juara dunia dan Oseania
+Juara Oseania
+Juara Oseania. Kisah generasi ini akan diajarkan di sekolah
+Amerika Selatan
+Amerika Utara
+Afrika
+Asia
+Oseania
+Divisi Amerika Utara
+Play-off antarbenua
+Laga uji coba timnas
+Laga uji coba
+Fase grup
+Ronde
+Membela timnas
+Tuan rumah
+Turnamen berikutnya
+Play-off timnas
+Yang kalah akan menonton turnamen ini di TV
+Timnas lolos ke Kejuaraan Dunia
+Timnas lolos ke kejuaraan antarnegara benua
+Timnas lanjut di kualifikasi
+Timnas harus lewat play-off
+Timnas tersingkir dari kualifikasi
+Dua teratas tiap grup dan enam peringkat ketiga terbaik lolos ke turnamen.
+Juara grup dan tujuh runner-up terbaik lolos ke Kejuaraan Dunia. Runner-up kedelapan masuk play-off antarbenua.
+Enam teratas lolos ke Kejuaraan Dunia. Peringkat ketujuh dan kedelapan masuk play-off antarbenua. Kualifikasi berlangsung tiga musim.
+Main kandang dan tandang. Pemenang agregat lolos.
+Dua teratas tiap grup lolos.
+Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga terbaik masuk play-off antarbenua.
+Dua teratas tiap grup lolos ke turnamen.
+Juara grup lolos ke Kejuaraan Dunia. Empat runner-up terbaik menjalani play-off. Kualifikasi berlangsung dua musim.
+Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos ke turnamen.
+Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga dan keempat lanjut ke ronde berikutnya.
+Juara grup lolos ke Kejuaraan Dunia. Runner-up menjalani play-off.
+Hanya juara grup yang lolos ke turnamen.
+Satu laga tanpa leg kedua. Pemenang final lolos.
+Dua teratas tiap grup main di semifinal. Pemenang final lolos ke Kejuaraan Dunia, yang kalah masuk play-off antarbenua.
+Delapan timnas dari enam benua memperebutkan dua tiket terakhir ke Kejuaraan Dunia.
+Dua teratas tiap grup lolos.
+Dua teratas tiap grup dan delapan peringkat ketiga terbaik lolos.
+Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos.
+Laga uji coba tidak memberi poin, tetapi pelatih timnas memantau setiap penampilan.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -50730,6 +52201,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol dalam {2} laga. Angka seperti itu mustahil diabaikan.
 miejsce {#} lub wyżej|peringkat {1} atau lebih baik
 regeneracja {#}%|pemulihan {1}%
+Poziom {#} z {#}|Level {1} dari {2}
 Morale {#} po meczu, do poziomu {#}|Semangat {1} setelah laga, sampai level {2}
 {#}/8 finału|16 besar
 Awans do {#}/8 finału|Lolos ke 16 besar

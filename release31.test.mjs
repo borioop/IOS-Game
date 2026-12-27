@@ -143,7 +143,7 @@ test('weather follows the country and the calendar',()=>{
   const w=climate(i,20,{country:'Polska',month:3,day:10})
   assert.ok(w.temp>-3&&w.temp<22&&Number.isFinite(w.wind))
  }
- assert.equal(matchDay31(1,0).toISOString().slice(0,10),'2026-07-01')
+ for(const [date,day] of [[10,'2026-08-15'],[75,'2026-09-22'],[161,'2026-11-10'],[230,'2026-12-20'],[377,'2027-03-25'],[508,'2027-06-09'],[578,'2027-07-21']])assert.equal(matchDay31(1,date).toISOString().slice(0,10),day)
  const c=start();c.seed=11
  assert.deepEqual(Object.keys(setup(c).place),['country','month','day'])
  assert.equal(setup(c).place.country,'Polska')

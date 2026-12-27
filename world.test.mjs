@@ -132,7 +132,9 @@ test('nationality without a league, separate captain and 48-team World Cup',()=>
     if(i!==4)resume(c)
   }
   const w=c.world,t=w.events.find(e=>e.name==='Mistrzostwa świata')
-  assert.equal(t.ids.filter(id=>id>=teams.length).length,30)
+  // v83: 16 places for Europe, one more through the play-off of the continents.
+  const europe=t.ids.filter(id=>id<teams.length).length
+  assert.ok(europe===16||europe===17,String(europe))
   assert.equal(t.ids.length,48)
   assert.equal(t.games.length,103)
   assert.equal(t.winner,w.nation)

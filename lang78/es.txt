@@ -1643,7 +1643,7 @@ Jak kształtuje się mój styl?|¿Cómo se forma mi estilo?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Tu estilo sale de tus partidos y de tus decisiones fuera del campo. La primera valoración llega tras tres partidos.
 Aktywny|Activo
 Kto zdobywa Kryształową Piłkę?|¿Quién gana el Balón de Cristal?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Solo quien haya ganado esta temporada la Liga Élite, el Mundial o el Campeonato de Europa. Entre los campeones cuentan los goles, las asistencias, las notas y el nivel de la liga. Ganar solo la liga de tu país no basta.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Solo quien haya ganado esta temporada la Liga Élite, el Mundial o el campeonato de su continente. Entre los campeones cuentan los goles, las asistencias, las notas y el nivel de la liga. Ganar solo la liga de tu país no basta.
 But|Bota
 strzelców|goleador
 Piłka|Balón
@@ -2963,8 +2963,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Cantera juvenil
 Fundacja sportowa|Fundación deportiva
 Poziom|Nivel
-morale +4, po asyście drużyna +1 za poziom (do 3)|moral +4, tras una asistencia equipo +1 por nivel (hasta 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|afición +3, atractivo para los sponsors +2 por nivel (hasta 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|moral +4, tras una asistencia equipo +1 por nivel, como máximo
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|afición +3, atractivo para los sponsors +2 por nivel, como máximo
 Wesprzyj|Apoyar
 Izotonik z torby|Isotónico de la bolsa
 Szatnia|Vestuario
@@ -6258,3 +6258,186 @@ Potrzebujesz {#}% energii|Necesitas un {1}% de energía
 {#}/8 finału|Octavos de final
 Awans do {#}/8 finału|Pase a octavos de final
 Każdy zespół gra {#} meczów. Pierwsza ósemka awansuje do {#}/8 finału. Zespoły z miejsc {#}–{#} grają baraż.|Cada equipo juega {1} partidos. Los ocho primeros pasan a octavos de final. Los puestos {3}–{4} juegan el playoff.
+Boliwia|Bolivia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benín
+Botswana|Botsuana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Chad
+Dżibuti|Yibuti
+Erytrea|Eritrea
+Eswatini|Esuatini
+Etiopia|Etiopía
+Gabon|Gabón
+Gambia|Gambia
+Gwinea|Guinea
+Gwinea Bissau|Guinea-Bisáu
+Gwinea Równikowa|Guinea Ecuatorial
+Kenia|Kenia
+Komory|Comoras
+Kongo|Congo
+Lesotho|Lesoto
+Liberia|Liberia
+Libia|Libia
+Madagaskar|Madagascar
+Malawi|Malaui
+Mali|Mali
+Mauretania|Mauritania
+Mauritius|Mauricio
+Mozambik|Mozambique
+Namibia|Namibia
+Niger|Níger
+Republika Środkowoafrykańska|República Centroafricana
+Rwanda|Ruanda
+Seszele|Seychelles
+Sierra Leone|Sierra Leona
+Somalia|Somalia
+Sudan|Sudán
+Sudan Południowy|Sudán del Sur
+Tanzania|Tanzania
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|Santo Tomé y Príncipe
+Zambia|Zambia
+Zimbabwe|Zimbabue
+Afganistan|Afganistán
+Bahrajn|Baréin
+Bangladesz|Bangladesh
+Bhutan|Bután
+Brunei|Brunéi
+Chińskie Tajpej|China Taipéi
+Chiny|China
+Filipiny|Filipinas
+Guam|Guam
+Hongkong|Hong Kong
+Indie|India
+Indonezja|Indonesia
+Jemen|Yemen
+Kambodża|Camboya
+Kirgistan|Kirguistán
+Korea Północna|Corea del Norte
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Líbano
+Makau|Macao
+Malediwy|Maldivas
+Malezja|Malasia
+Mjanma|Myanmar
+Mongolia|Mongolia
+Nepal|Nepal
+Oman|Omán
+Pakistan|Pakistán
+Palestyna|Palestina
+Singapur|Singapur
+Sri Lanka|Sri Lanka
+Syria|Siria
+Tadżykistan|Tayikistán
+Tajlandia|Tailandia
+Timor Wschodni|Timor Oriental
+Turkmenistan|Turkmenistán
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Emiratos Árabes Unidos
+Anguilla|Anguila
+Antigua i Barbuda|Antigua y Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbados
+Belize|Belice
+Bermudy|Bermudas
+Brytyjskie Wyspy Dziewicze|Islas Vírgenes Británicas
+Dominika|Dominica
+Dominikana|República Dominicana
+Grenada|Granada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Islas Caimán
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Puerto Rico
+Saint Kitts i Nevis|San Cristóbal y Nieves
+Saint Lucia|Santa Lucía
+Saint Vincent i Grenadyny|San Vicente y las Granadinas
+Salwador|El Salvador
+Surinam|Surinam
+Trynidad i Tobago|Trinidad y Tobago
+Turks i Caicos|Islas Turcas y Caicos
+Wyspy Dziewicze USA|Islas Vírgenes de EE. UU.
+Fidżi|Fiyi
+Nowa Kaledonia|Nueva Caledonia
+Papua-Nowa Gwinea|Papúa Nueva Guinea
+Samoa|Samoa
+Samoa Amerykańskie|Samoa Americana
+Tahiti|Tahití
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Islas Cook
+Wyspy Salomona|Islas Salomón
+Mistrzostwa Ameryki Południowej|Campeonato Sudamericano
+Mistrzostwo Ameryki Południowej|Título sudamericano
+Mistrz świata i Ameryki Południowej|Campeón del mundo y de Sudamérica
+Mistrzowie Ameryki Południowej|Campeones de Sudamérica
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Campeones de Sudamérica. Una generación para los libros de historia
+Mistrzostwa Ameryki Północnej|Campeonato Norteamericano
+Mistrzostwo Ameryki Północnej|Título norteamericano
+Mistrz świata i Ameryki Północnej|Campeón del mundo y de Norteamérica
+Mistrzowie Ameryki Północnej|Campeones de Norteamérica
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Campeones de Norteamérica. Una generación para los libros de historia
+Mistrzostwa Afryki|Campeonato Africano
+Mistrzostwo Afryki|Título africano
+Mistrz świata i Afryki|Campeón del mundo y de África
+Mistrzowie Afryki|Campeones de África
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Campeones de África. Una generación para los libros de historia
+Mistrzostwa Azji|Campeonato Asiático
+Mistrzostwo Azji|Título asiático
+Mistrz świata i Azji|Campeón del mundo y de Asia
+Mistrzowie Azji|Campeones de Asia
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Campeones de Asia. Una generación para los libros de historia
+Mistrzostwa Oceanii|Campeonato de Oceanía
+Mistrzostwo Oceanii|Título de Oceanía
+Mistrz świata i Oceanii|Campeón del mundo y de Oceanía
+Mistrzowie Oceanii|Campeones de Oceanía
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Campeones de Oceanía. Una generación para los libros de historia
+Ameryka Południowa|Sudamérica
+Ameryka Północna|Norteamérica
+Afryka|África
+Azja|Asia
+Oceania|Oceanía
+Dywizja Ameryki Północnej|División de Norteamérica
+Baraże międzykontynentalne|Repechaje intercontinental
+Mecze towarzyskie kadry|Amistosos de la selección
+Mecz towarzyski|Amistoso
+Faza grupowa|Fase de grupos
+Runda|Ronda
+Zgrupowanie kadry|Con la selección
+Gospodarz turnieju|País anfitrión
+Najbliższe turnieje|Próximos torneos
+Baraż reprezentacji|Repechaje de la selección
+Przegrany obejrzy ten turniej w telewizji|El que pierda verá este torneo por la tele
+Kadra jedzie na mistrzostwa świata|La selección va al Mundial
+Kadra jedzie na mistrzostwa kontynentu|La selección va al campeonato continental
+Kadra gra dalej w eliminacjach|La selección sigue en las clasificatorias
+Kadrę czeka baraż|La selección jugará el repechaje
+Kadra odpada z eliminacji|La selección queda fuera en las clasificatorias
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Van al torneo las dos primeras de cada grupo y las seis mejores terceras.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Van al Mundial las ganadoras de grupo y las siete mejores segundas. La octava juega el repechaje intercontinental.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Las seis primeras van al Mundial. La séptima y la octava juegan el repechaje intercontinental. Las clasificatorias duran tres temporadas.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Ida y vuelta. Pasa quien gane la eliminatoria.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Pasan las dos primeras de cada grupo.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Van al Mundial las dos primeras de cada grupo. La mejor tercera juega el repechaje intercontinental.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Van al torneo las dos primeras de cada grupo.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Van al Mundial las ganadoras de grupo. Las cuatro mejores segundas juegan un repechaje. Las clasificatorias duran dos temporadas.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Van al torneo las dos primeras de cada grupo y las cuatro mejores terceras.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Van al Mundial las dos primeras de cada grupo. La tercera y la cuarta siguen en la próxima ronda.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Van al Mundial las ganadoras de grupo. Las segundas juegan un repechaje.
+Na turniej jedzie tylko zwycięzca grupy.|Solo va al torneo la ganadora del grupo.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Partido único, sin vuelta. Pasa quien gane la final.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Las dos primeras de cada grupo juegan las semifinales. Quien gane la final va al Mundial y quien la pierda juega el repechaje intercontinental.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Ocho selecciones de seis continentes juegan por las dos últimas plazas del Mundial.
+Z grupy wychodzą dwie najlepsze kadry.|Pasan las dos primeras de cada grupo.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Pasan las dos primeras de cada grupo y las ocho mejores terceras.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Pasan las dos primeras de cada grupo y las cuatro mejores terceras.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Los amistosos no dan puntos, pero el seleccionador se fija en cada actuación.

@@ -6,7 +6,9 @@ import {contextArt} from './episodes.mjs'
 
 // A season offset is measured from the first encounter, not from career start.
 const timing=[[0,1,3],[0,0,2],[0,1,2],[1,3,7],[0,1,4],[0,2,10],[1,4,8],[0,0,1],[0,1,3],[0,0,1],[0,2,5],[0,0,2],[0,0,1],[0,0,0]]
-const names=['Kuba','Iga','Oskar','Witek','Adrian','Lena','Artur','Anita','Alex','Marek','Nadia','Bruno','Maks','Daniel']
+// „Kuba” is a country now, so a friend with this name is called Kacper, in old saves too.
+const own=name=>name==='Kuba'?'Kacper':name
+const names=['Kacper','Iga','Oskar','Witek','Adrian','Lena','Artur','Anita','Alex','Marek','Nadia','Bruno','Maks','Daniel']
 const profiles=['Ambitny','Cierpliwa','Przedsiębiorczy','Oddany szkółce','Pewny siebie','Dociekliwa','Wymagający','Systematyczna','Spontaniczna osoba','Dyskretny','Pomysłowa','Bezpośredni','Towarzyski','Skrupulatny']
 const bonus=[
  'DT TM DK KT TM MK KM','MT TM MT MT TM KD MK','KD KM KD MK KD DK DM','KD TK DK KT DK DT MK',
@@ -126,9 +128,9 @@ export function intro21(c,text){
  const x=c.arcs21?.[arc.i]
  const previous=x?.path.at(-1)
  const recall=previous?'W sezonie '+previous.season+' wybrałeś „'+arc.lines[previous.j][1+previous.index]+'”.':''
- return '<div class="person21"><small>ROZDZIAŁ '+(arc.part+1)+' / 4 · '+arc.role+'</small><strong>'+safe(x?.name||names[arc.i])+' · '+(x?.trust??40)+'/100</strong>'+
+ return '<div class="person21"><small>ROZDZIAŁ '+(arc.part+1)+' / 4 · '+arc.role+'</small><strong>'+safe(own(x?.name)||names[arc.i])+' · '+(x?.trust??40)+'/100</strong>'+
  (x?.origin!==undefined&&x.origin!==c.world?.me?'<p>Poznaliście się w klubie '+safe(x.club)+'.</p>':'')+
- (recall?'<p>'+recall+'</p>':'')+'</div><b>'+text.replace('{osoba}',safe(x?.name||names[arc.i]))+'</b>'
+ (recall?'<p>'+recall+'</p>':'')+'</div><b>'+text.replace('{osoba}',safe(own(x?.name)||names[arc.i]))+'</b>'
 }
 export function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))

@@ -1,6 +1,7 @@
 // v55: the rest of Appendix B. The facts come from record55.mjs, the archive of
 // seasons and the history of matches. A medal appears only when a match, a table
 // or a signature proves it.
+import {crown83,both83} from './tour83.mjs'
 import {sagas} from './memory21.mjs'
 const honour=(a,start)=>a.honors.some(h=>h.startsWith(start))
 export function medals55(c,family){
@@ -77,7 +78,7 @@ export function medals55(c,family){
  family('Finał wielkiego turnieju',s.cupStage>=3)
  family('Gol w każdym meczu grupy',!!s.groupGoals)
  family('Gol w finale mistrzostw świata',!!s.finalGoal)
- family('Mistrz świata i Europy',years.some(a=>honour(a,'Mistrzostwa świata'))&&years.some(a=>honour(a,'Mistrzostwa Europy')))
+ family(both83(c),years.some(a=>honour(a,'Mistrzostwa świata'))&&years.some(a=>a.honors.some(h=>crown83(h)&&!/świata/.test(h))))
  family('Kapitan kadry do dwudziestego pierwszego roku życia',!!s.youngBand)
  family('Wielki finał wygrany z opaską kadry',!!s.bandCup)
  family('Twój karny w serii na wielkim turnieju',!!s.penShootCup)

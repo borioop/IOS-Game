@@ -44,7 +44,7 @@ test('a poor match still costs, and a good one is told apart',()=>{
 })
 
 // ---- the crowd ----
-const kinds=['','derby','klasyk','final','baraz','mistrz','awans','utrzymanie','polfinal','szczyt']
+const kinds=['','derby','klasyk','final','baraz','kadra','mistrz','awans','utrzymanie','polfinal','szczyt']
 const scene=(o={})=>read65({atHome:true,capacity:100,attendance:70,crowd65:{kind:'',love:50,national:false,neutral:false,...o.crowd65},...o})
 const cues=['roar','away','miss','woodwork','saved','skill','won','passed','corner','tension','free','penalty','foul','card','injury','late','kickoff','second','end']
 test('all 18 recordings are in the bank and every one of them can be heard',()=>{

@@ -1643,7 +1643,7 @@ Jak kształtuje się mój styl?|Como meu estilo se forma?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Seu estilo vem das atuações e das decisões fora de campo. A primeira avaliação sai depois de três jogos.
 Aktywny|Ativo
 Kto zdobywa Kryształową Piłkę?|Quem ganha a Bola de Cristal?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o Europeu de Seleções. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Só quem venceu nesta temporada a Liga de Elite, o Mundial de Seleções ou o campeonato do seu continente. Entre os campeões contam gols, assistências, notas e a força da liga. Só o título nacional não basta.
 But|Chuteira
 strzelców|artilheiros
 Piłka|Bola
@@ -2963,8 +2963,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Escolinha de base
 Fundacja sportowa|Fundação esportiva
 Poziom|Nível
-morale +4, po asyście drużyna +1 za poziom (do 3)|moral +4, após assistência time +1 por nível (até 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|torcida +3, apelo para patrocinadores +2 por nível (até 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|moral +4, após assistência time +1 por nível, no máximo
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|torcida +3, apelo para patrocinadores +2 por nível, no máximo
 Wesprzyj|Apoiar
 Izotonik z torby|Isotônico da mochila
 Szatnia|Vestiário
@@ -6247,3 +6247,186 @@ Potrzebujesz {#}% energii|Você precisa de {1}% de energia
 Do odznaki „{}” brakuje {#} medalu.|Falta {2} medalha para a insígnia „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Faltam {2} medalhas para a insígnia „{1}”.
 Po zeszłym sezonie chce forów: {#} na start.|Depois da última temporada, quer {1} de vantagem na largada.
+Boliwia|Bolívia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botsuana
+Burkina Faso|Burquina Faso
+Burundi|Burundi
+Czad|Chade
+Dżibuti|Djibuti
+Erytrea|Eritreia
+Eswatini|Eswatini
+Etiopia|Etiópia
+Gabon|Gabão
+Gambia|Gâmbia
+Gwinea|Guiné
+Gwinea Bissau|Guiné-Bissau
+Gwinea Równikowa|Guiné Equatorial
+Kenia|Quênia
+Komory|Comores
+Kongo|Congo
+Lesotho|Lesoto
+Liberia|Libéria
+Libia|Líbia
+Madagaskar|Madagascar
+Malawi|Malaui
+Mali|Mali
+Mauretania|Mauritânia
+Mauritius|Maurício
+Mozambik|Moçambique
+Namibia|Namíbia
+Niger|Níger
+Republika Środkowoafrykańska|República Centro-Africana
+Rwanda|Ruanda
+Seszele|Seicheles
+Sierra Leone|Serra Leoa
+Somalia|Somália
+Sudan|Sudão
+Sudan Południowy|Sudão do Sul
+Tanzania|Tanzânia
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|São Tomé e Príncipe
+Zambia|Zâmbia
+Zimbabwe|Zimbábue
+Afganistan|Afeganistão
+Bahrajn|Barein
+Bangladesz|Bangladesh
+Bhutan|Butão
+Brunei|Brunei
+Chińskie Tajpej|Taipé Chinês
+Chiny|China
+Filipiny|Filipinas
+Guam|Guam
+Hongkong|Hong Kong
+Indie|Índia
+Indonezja|Indonésia
+Jemen|Iêmen
+Kambodża|Camboja
+Kirgistan|Quirguistão
+Korea Północna|Coreia do Norte
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Líbano
+Makau|Macau
+Malediwy|Maldivas
+Malezja|Malásia
+Mjanma|Mianmar
+Mongolia|Mongólia
+Nepal|Nepal
+Oman|Omã
+Pakistan|Paquistão
+Palestyna|Palestina
+Singapur|Singapura
+Sri Lanka|Sri Lanka
+Syria|Síria
+Tadżykistan|Tadjiquistão
+Tajlandia|Tailândia
+Timor Wschodni|Timor-Leste
+Turkmenistan|Turcomenistão
+Wietnam|Vietnã
+Zjednoczone Emiraty Arabskie|Emirados Árabes Unidos
+Anguilla|Anguila
+Antigua i Barbuda|Antígua e Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermudas
+Brytyjskie Wyspy Dziewicze|Ilhas Virgens Britânicas
+Dominika|Dominica
+Dominikana|República Dominicana
+Grenada|Granada
+Gujana|Guiana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Ilhas Cayman
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicarágua
+Portoryko|Porto Rico
+Saint Kitts i Nevis|São Cristóvão e Névis
+Saint Lucia|Santa Lúcia
+Saint Vincent i Grenadyny|São Vicente e Granadinas
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad e Tobago
+Turks i Caicos|Ilhas Turcas e Caicos
+Wyspy Dziewicze USA|Ilhas Virgens Americanas
+Fidżi|Fiji
+Nowa Kaledonia|Nova Caledônia
+Papua-Nowa Gwinea|Papua-Nova Guiné
+Samoa|Samoa
+Samoa Amerykańskie|Samoa Americana
+Tahiti|Taiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Ilhas Cook
+Wyspy Salomona|Ilhas Salomão
+Mistrzostwa Ameryki Południowej|Sul-Americano de Seleções
+Mistrzostwo Ameryki Południowej|Título sul-americano
+Mistrz świata i Ameryki Południowej|Campeão do mundo e da América do Sul
+Mistrzowie Ameryki Południowej|Campeões da América do Sul
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Campeões da América do Sul. Uma geração para os livros de história
+Mistrzostwa Ameryki Północnej|Norte-Americano de Seleções
+Mistrzostwo Ameryki Północnej|Título norte-americano
+Mistrz świata i Ameryki Północnej|Campeão do mundo e da América do Norte
+Mistrzowie Ameryki Północnej|Campeões da América do Norte
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Campeões da América do Norte. Uma geração para os livros de história
+Mistrzostwa Afryki|Africano de Seleções
+Mistrzostwo Afryki|Título africano
+Mistrz świata i Afryki|Campeão do mundo e da África
+Mistrzowie Afryki|Campeões da África
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Campeões da África. Uma geração para os livros de história
+Mistrzostwa Azji|Asiático de Seleções
+Mistrzostwo Azji|Título asiático
+Mistrz świata i Azji|Campeão do mundo e da Ásia
+Mistrzowie Azji|Campeões da Ásia
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Campeões da Ásia. Uma geração para os livros de história
+Mistrzostwa Oceanii|Campeonato da Oceania
+Mistrzostwo Oceanii|Título da Oceania
+Mistrz świata i Oceanii|Campeão do mundo e da Oceania
+Mistrzowie Oceanii|Campeões da Oceania
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Campeões da Oceania. Uma geração para os livros de história
+Ameryka Południowa|América do Sul
+Ameryka Północna|América do Norte
+Afryka|África
+Azja|Ásia
+Oceania|Oceania
+Dywizja Ameryki Północnej|Divisão da América do Norte
+Baraże międzykontynentalne|Repescagem intercontinental
+Mecze towarzyskie kadry|Amistosos da seleção
+Mecz towarzyski|Amistoso
+Faza grupowa|Fase de grupos
+Runda|Fase
+Zgrupowanie kadry|Com a seleção
+Gospodarz turnieju|País-sede
+Najbliższe turnieje|Próximos torneios
+Baraż reprezentacji|Repescagem da seleção
+Przegrany obejrzy ten turniej w telewizji|Quem perder vai ver este torneio pela TV
+Kadra jedzie na mistrzostwa świata|A seleção vai ao Mundial
+Kadra jedzie na mistrzostwa kontynentu|A seleção vai ao campeonato continental
+Kadra gra dalej w eliminacjach|A seleção segue nas eliminatórias
+Kadrę czeka baraż|A seleção vai à repescagem
+Kadra odpada z eliminacji|A seleção cai nas eliminatórias
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Vão ao torneio as duas primeiras de cada grupo e as seis melhores terceiras colocadas.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Vão ao Mundial as líderes dos grupos e as sete melhores segundas colocadas. A oitava joga a repescagem intercontinental.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|As seis primeiras vão ao Mundial. A sétima e a oitava jogam a repescagem intercontinental. As eliminatórias duram três temporadas.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Ida e volta. Quem vencer no placar agregado avança.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Avançam as duas primeiras de cada grupo.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Vão ao Mundial as duas primeiras de cada grupo. A melhor terceira colocada joga a repescagem intercontinental.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Vão ao torneio as duas primeiras de cada grupo.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Vão ao Mundial as líderes dos grupos. As quatro melhores segundas colocadas jogam a repescagem. As eliminatórias duram duas temporadas.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Vão ao torneio as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Vão ao Mundial as duas primeiras de cada grupo. A terceira e a quarta seguem na fase seguinte.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Vão ao Mundial as líderes dos grupos. As segundas colocadas jogam a repescagem.
+Na turniej jedzie tylko zwycięzca grupy.|Só a líder do grupo vai ao torneio.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Jogo único, sem volta. Quem vencer a final avança.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|As duas primeiras de cada grupo jogam as semifinais. Quem vencer a final vai ao Mundial, quem perder joga a repescagem intercontinental.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Oito seleções de seis continentes disputam as duas últimas vagas no Mundial.
+Z grupy wychodzą dwie najlepsze kadry.|Avançam as duas primeiras de cada grupo.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Avançam as duas primeiras de cada grupo e as oito melhores terceiras colocadas.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Avançam as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Amistoso não vale ponto, mas o técnico da seleção observa cada atuação.

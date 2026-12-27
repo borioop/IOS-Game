@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Come nasce il mio stile?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Il tuo stile nasce dalle prestazioni e dalle scelte fuori dal campo. Il primo giudizio arriva dopo tre presenze.
 Aktywny|Attivo
 Kto zdobywa Kryształową Piłkę?|Chi vince il Pallone di Cristallo?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Solo chi in questa stagione ha vinto la Lega Élite, i Mondiali o gli Europei. Tra i vincitori contano gol, assist, voti e forza del campionato. Il solo titolo nazionale non basta.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Solo chi in questa stagione ha vinto la Lega Élite, i Mondiali o il campionato del suo continente. Tra i vincitori contano gol, assist, voti e forza del campionato. Il solo titolo nazionale non basta.
 But|Scarpa
 strzelców|marcatori
 Piłka|Pallone
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Settore giovanile
 Fundacja sportowa|Fondazione sportiva
 Poziom|Livello
-morale +4, po asyście drużyna +1 za poziom (do 3)|morale +4, dopo un assist, squadra +1 per livello (fino a 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|tifosi +3, appeal per gli sponsor +2 per livello (fino a 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|morale +4, dopo un assist squadra +1 per livello, al massimo
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|tifosi +3, appeal per gli sponsor +2 per livello, al massimo
 Wesprzyj|Sostieni
 Izotonik z torby|Integratore dalla borsa
 Szatnia|Spogliatoio
@@ -6250,3 +6250,186 @@ Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Su
 Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Sulla carta siete al {1o} posto su {2}. Mister {3} vuole che la carta dica la verità.
 {#}. poziom rozgrywkowy|{1a} serie
 {#}. poziom|{1a} serie
+Boliwia|Bolivia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botswana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Ciad
+Dżibuti|Gibuti
+Erytrea|Eritrea
+Eswatini|Eswatini
+Etiopia|Etiopia
+Gabon|Gabon
+Gambia|Gambia
+Gwinea|Guinea
+Gwinea Bissau|Guinea-Bissau
+Gwinea Równikowa|Guinea Equatoriale
+Kenia|Kenya
+Komory|Comore
+Kongo|Congo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libia
+Madagaskar|Madagascar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauritania
+Mauritius|Mauritius
+Mozambik|Mozambico
+Namibia|Namibia
+Niger|Niger
+Republika Środkowoafrykańska|Repubblica Centrafricana
+Rwanda|Ruanda
+Seszele|Seychelles
+Sierra Leone|Sierra Leone
+Somalia|Somalia
+Sudan|Sudan
+Sudan Południowy|Sud Sudan
+Tanzania|Tanzania
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|São Tomé e Príncipe
+Zambia|Zambia
+Zimbabwe|Zimbabwe
+Afganistan|Afghanistan
+Bahrajn|Bahrein
+Bangladesz|Bangladesh
+Bhutan|Bhutan
+Brunei|Brunei
+Chińskie Tajpej|Taipei Cinese
+Chiny|Cina
+Filipiny|Filippine
+Guam|Guam
+Hongkong|Hong Kong
+Indie|India
+Indonezja|Indonesia
+Jemen|Yemen
+Kambodża|Cambogia
+Kirgistan|Kirghizistan
+Korea Północna|Corea del Nord
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Libano
+Makau|Macao
+Malediwy|Maldive
+Malezja|Malaysia
+Mjanma|Myanmar
+Mongolia|Mongolia
+Nepal|Nepal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palestina
+Singapur|Singapore
+Sri Lanka|Sri Lanka
+Syria|Siria
+Tadżykistan|Tagikistan
+Tajlandia|Thailandia
+Timor Wschodni|Timor Est
+Turkmenistan|Turkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Emirati Arabi Uniti
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua e Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|Isole Vergini Britanniche
+Dominika|Dominica
+Dominikana|Repubblica Dominicana
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Isole Cayman
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Portorico
+Saint Kitts i Nevis|Saint Kitts e Nevis
+Saint Lucia|Saint Lucia
+Saint Vincent i Grenadyny|Saint Vincent e Grenadine
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad e Tobago
+Turks i Caicos|Turks e Caicos
+Wyspy Dziewicze USA|Isole Vergini Americane
+Fidżi|Figi
+Nowa Kaledonia|Nuova Caledonia
+Papua-Nowa Gwinea|Papua Nuova Guinea
+Samoa|Samoa
+Samoa Amerykańskie|Samoa Americane
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Isole Cook
+Wyspy Salomona|Isole Salomone
+Mistrzostwa Ameryki Południowej|Campionato sudamericano
+Mistrzostwo Ameryki Południowej|Titolo sudamericano
+Mistrz świata i Ameryki Południowej|Campione del mondo e del Sudamerica
+Mistrzowie Ameryki Południowej|Campioni del Sudamerica
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Campioni del Sudamerica. Una generazione da libri di storia
+Mistrzostwa Ameryki Północnej|Campionato nordamericano
+Mistrzostwo Ameryki Północnej|Titolo nordamericano
+Mistrz świata i Ameryki Północnej|Campione del mondo e del Nordamerica
+Mistrzowie Ameryki Północnej|Campioni del Nordamerica
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Campioni del Nordamerica. Una generazione da libri di storia
+Mistrzostwa Afryki|Campionato africano
+Mistrzostwo Afryki|Titolo africano
+Mistrz świata i Afryki|Campione del mondo e d’Africa
+Mistrzowie Afryki|Campioni d’Africa
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Campioni d’Africa. Una generazione da libri di storia
+Mistrzostwa Azji|Campionato asiatico
+Mistrzostwo Azji|Titolo asiatico
+Mistrz świata i Azji|Campione del mondo e d’Asia
+Mistrzowie Azji|Campioni d’Asia
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Campioni d’Asia. Una generazione da libri di storia
+Mistrzostwa Oceanii|Campionato oceanico
+Mistrzostwo Oceanii|Titolo oceanico
+Mistrz świata i Oceanii|Campione del mondo e d’Oceania
+Mistrzowie Oceanii|Campioni d’Oceania
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Campioni d’Oceania. Una generazione da libri di storia
+Ameryka Południowa|Sudamerica
+Ameryka Północna|Nordamerica
+Afryka|Africa
+Azja|Asia
+Oceania|Oceania
+Dywizja Ameryki Północnej|Divisione Nordamerica
+Baraże międzykontynentalne|Spareggi intercontinentali
+Mecze towarzyskie kadry|Amichevoli della nazionale
+Mecz towarzyski|Amichevole
+Faza grupowa|Fase a gironi
+Runda|Turno
+Zgrupowanie kadry|In nazionale
+Gospodarz turnieju|Paese ospitante
+Najbliższe turnieje|Prossimi tornei
+Baraż reprezentacji|Spareggio della nazionale
+Przegrany obejrzy ten turniej w telewizji|Chi perde guarderà questo torneo in TV
+Kadra jedzie na mistrzostwa świata|La nazionale va ai Mondiali
+Kadra jedzie na mistrzostwa kontynentu|La nazionale va al campionato continentale
+Kadra gra dalej w eliminacjach|La nazionale va avanti nelle qualificazioni
+Kadrę czeka baraż|La nazionale va agli spareggi
+Kadra odpada z eliminacji|La nazionale è fuori dalle qualificazioni
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Vanno al torneo le prime due di ogni girone e le sei migliori terze.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Vanno ai Mondiali le vincitrici dei gironi e le sette migliori seconde. L’ottava gioca gli spareggi intercontinentali.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Le prime sei vanno ai Mondiali. La settima e l’ottava giocano gli spareggi intercontinentali. Le qualificazioni durano tre stagioni.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Andata e ritorno. Passa chi vince nel complessivo.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Passano le prime due di ogni girone.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Vanno ai Mondiali le prime due di ogni girone. La migliore terza gioca gli spareggi intercontinentali.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Vanno al torneo le prime due di ogni girone.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Vanno ai Mondiali le vincitrici dei gironi. Le quattro migliori seconde giocano gli spareggi. Le qualificazioni durano due stagioni.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Vanno al torneo le prime due di ogni girone e le quattro migliori terze.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Vanno ai Mondiali le prime due di ogni girone. La terza e la quarta proseguono nel turno successivo.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Vanno ai Mondiali le vincitrici dei gironi. Le seconde giocano uno spareggio.
+Na turniej jedzie tylko zwycięzca grupy.|Va al torneo solo la vincitrice del girone.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Gara secca, senza ritorno. Passa chi vince la finale.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Le prime due di ogni girone giocano le semifinali. Chi vince la finale va ai Mondiali, chi perde gioca gli spareggi intercontinentali.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Otto nazionali di sei continenti si giocano gli ultimi due posti ai Mondiali.
+Z grupy wychodzą dwie najlepsze kadry.|Passano le prime due di ogni girone.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Passano le prime due di ogni girone e le otto migliori terze.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Passano le prime due di ogni girone e le quattro migliori terze.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Le amichevoli non danno punti, ma il ct guarda ogni prestazione.

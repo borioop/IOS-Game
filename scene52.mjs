@@ -1,5 +1,6 @@
 // The pages of gala52.mjs: the scene after a final, the gala, the season's
 // awards and the trophy room. The rules live in gala52.mjs.
+import {home83} from './tour83.mjs'
 import {choices52,scene52,trophy52,team52} from './gala52.mjs'
 import {count31} from './transfers31.mjs'
 import {nth82} from './lang44.mjs'
@@ -57,11 +58,11 @@ export function honours52(honors){
 }
 export const winners52=(winners,name)=>'<div class="names52">'+Object.entries(winners).map(([k,v])=>'<div class="'+(v===name?'me52':'')+'">'+statue52(k)+'<span><small>'+safe(k)+'</small><b>'+safe(v)+'</b></span></div>').join('')+'</div>'
 // The greatest ones stay on the shelf as shadows until they are won.
-const greats=[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],['Mistrzostwa Europy',/^Mistrzostwa Europy/],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
+const greats=c=>[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],[home83(c),RegExp('^'+home83(c))],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
 export function trophyRoom52(c,season){
  const w=c.world,all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+a.team])))
  const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label)
- const missing=greats.filter(([,test])=>!all.some(([h])=>test.test(h)))
+ const missing=greats(c).filter(([,test])=>!all.some(([h])=>test.test(h)))
  const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)
  const shelf=(title,list)=>list.length?'<h3>'+title+'</h3><div class="shelf52">'+list.join('')+'</div>':''
  return shelf('Trofea drużyny',cups.map(row))+

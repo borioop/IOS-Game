@@ -1,6 +1,7 @@
 // v40: a world that changes over twenty seasons. Clubs get owners, crises and
 // golden generations, players move where their level fits, coaches come and go,
 // and every summer leaves one page of news.
+import {crown83,golden} from './tour83.mjs'
 import {age55} from './count55.mjs'
 import {teams,leagues} from './season26.mjs'
 import {art36,panorama} from './panorama.mjs'
@@ -70,13 +71,13 @@ export function sagas40(c,h){
  begin(c,s,'wlasciciel',claim(.07)&&tier.get(me)<=3&&w.power[me]<=88?me:pick(middle))
  if(rnd()<.8)begin(c,s,'kryzys',claim(.05)?me:pick(strong.filter(free)))
  begin(c,s,'pokolenie',claim(.06)?me:pick(clubs40.filter(id=>free(id)&&id!==me)))
- if(c.season%2===0){
+ // v80: after a title of the player's own country the golden generation is his.
+ const crown=w.events.find(e=>crown83(e.name)&&e.winner===w.nation)
+ if(c.season%2===0||crown){
   const nations=h.nations.filter(id=>!s.clubs[id]&&w.power[id]>=70)
-  // v80: after a title of the player's own country the golden generation is his.
-  const crown=w.events.find(e=>/^Mistrzostwa (świata|Europy)/.test(e.name||'')&&e.winner===w.nation)
   if(crown){
    s.clubs[w.nation]={kind:'kadra',since:c.season+1,until:c.season+1+kinds40.kadra.years}
-   tell(c,s,'kadra',w.nation,crown.name.startsWith('Mistrzostwa świata')?'Mistrzowie świata. O tym roczniku będą uczyć w szkołach':'Mistrzowie Europy. O tym roczniku będą uczyć w szkołach')
+   tell(c,s,'kadra',w.nation,golden(crown.name))
   }else begin(c,s,'kadra',rnd()<.12&&!s.clubs[w.nation]?w.nation:pick(nations))
  }
  // Bankruptcy happens below the top level. The club swaps places with the
@@ -261,13 +262,15 @@ export function summerPage40(c,h){
  const w=c.world,s=w.saga40,esc=h.esc,champions=(w.history.at(-1)?.history||[]).slice(0,leagues.length)
  const order=['upadlosc','trener','wlasciciel','kadra','pokolenie','kryzys','legenda']
  const mine=x=>x.id===w.me||x.from===w.me||x.kind==='kadra'&&x.id===w.nation
- const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
+ // A title of the player's own country is the first news of the summer.
+ const crown=x=>x.kind==='kadra'&&x.id===w.nation&&x.text.startsWith('Mistrzowie')
+ const list=s.news.filter(x=>x.kind!=='transfer').sort((a,b)=>Number(crown(b))-Number(crown(a))||Number(mine(b))-Number(mine(a))||order.indexOf(a.kind)-order.indexOf(b.kind))
  const pics={trener:'nowy-trener',legenda:'koniec-kariery'},titles={trener:'Zmiana na ławce',legenda:'Koniec kariery'}
  const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''
  return '<div class="lato40">'+panorama('lato-w-futbolu','Lato '+(2025+c.season),'Świat futbolu','major')+
   list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><div class="club68">'+crest(x.id)+'<strong>'+esc(h.team(x.id))+'</strong></div><span>'+esc(x.text)+'</span></article>').join('')+
   (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
-  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
+  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).concat((w.history.at(-1)?.history||[]).filter(x=>crown83(x[0])&&x[1]!=null)).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
 }
 export function chronicle40(c,h){
  const s=c.world?.saga40

@@ -1,4 +1,5 @@
 import {teams,leagues} from './season26.mjs'
+import {guests83} from './nations83.mjs'
 // One strength scale for clubs and national teams, 1 to 99. A gap of ten points is a clear favourite.
 const clubs=`
 North London Crown 94|Manchester Skyline 92|Merseyside Anchors 90|London Regents 88|Birmingham Forge 86|Newcastle Bridges 85|Manchester Foundry 84|Lea Valley Knights 84|Brighton Breakers 84|Bournemouth Pier 83|Nottingham Archers 82|Putney Ferrymen 82|London Locks 82|Liverpool Harbour 82|South London Towers 81|Leeds Weavers 79|Sunderland Shipwrights 79|Coventry Spires 77|Ipswich Harvest 76|Hull Trawlers 74
@@ -24,12 +25,13 @@ Neptun Gdańsk 60|Żagiel Gdynia 59|Kłos Nieciecza 59|Tramwaj Łódź 58|Kolumn
 Żyrafa Tychy 43|Węgiel Łęczna 43|Brama Chojnice 40|Lach Nowy Sącz 40|Galicja Rzeszów 39|Ołówek Pruszków 39|Hartownia Stalowa Wola 38|Flisak Bydgoszcz 38|Spichlerz Grudziądz 38|Kombinat Kraków 37|Gondola Bielsko-Biała 37|Bryza Szczecin 37|Krasnal II Wrocław 36|Syrena II Warszawa 36|Śmigło Świdnik 36|Gorce Nowy Targ 35|Kruk Kleczew 35|Winnica Zielona Góra 34
 Lisboa Azulejo 88|Porto Ribeira 87|Lisboa Colinas 86|Eindhoven Gloeilamp 85|İstanbul Kule 85|İstanbul Boğaz 84|Rotterdam Maas 83|Brugge Kant 82|Pireas Limani 82|Braga Escadaria 82|Bodø Nordlys 81|Saint-Gilles Tram 81|Praha Vltava 80|Amsterdam Grachten 80|Praha Orloj 79|İstanbul Martı 79|Herning Hede 79|Trabzon Fındık 79|Donieck Terykon 78|Athina Plaka 78|Alkmaar Kaas 78|København Nyhavn 78|Beograd Kalemegdan 78|Budapest Duna 77|Plzeň Sladovna 77|Glasgow Cranes 77|Athina Akropoli 77|Enschede Textiel 77|Zagreb Tramvaj 76|Salzburg Festspiel 76|Bruxelles Écluse 76|Gent Gravensteen 76|Nijmegen Waalbrug 75|Sint-Truiden Bloesem 75|Stavanger Fjord 73|Graz Uhrturm 73|Paphos Mosaics 73|Bergen Brygge 73|Edinburgh Castle 73|Aarhus Havn 73|Thun Aare 73|Linz Donauhafen 72|Lugano Riva 72|Craiova Olteni 72|Split Marjan 72|Farum Sø 72|Mjällby Fyr 72|Bratislava Dunaj 71|Celje Grad 71|Jablonec Sklárna 71|Nikosia Agora 70|Heraklion Labyrinth 70|Sofia Vitosha 70|Sofia Serdika 70|Beer Sheva Oasis 69|Lillestrøm Sag 68|Baku Alov 67|Almaty Alatau 66|Torres Vedras Moinhos 64|Kuopio Järvi 64|Banja Luka Vrbas 64|Riga Daugava 64|Jerewan Kaskad 62|Kaunas Santaka 62|Tbilisi Narikala 62|Rrogozhina Via 60|Gibraltar Strait 55|Escaldes Termal 50`
 const national=`
-Hiszpania 94|Argentyna 93|Francja 93|Anglia 92|Brazylia 90|Maroko 89|Portugalia 89|Niemcy 88|Holandia 88|Belgia 87|Kolumbia 86|Chorwacja 85|Włochy 85|Norwegia 85|Szwajcaria 84|Meksyk 84|Japonia 84|Senegal 84|Urugwaj 84|USA 83|Dania 83|Ekwador 83|Turcja 83|Austria 82|Wybrzeże Kości Słoniowej 81|Korea Południowa 80|Algieria 80|Kanada 80|Nigeria 80|Australia 79|Iran 79|Egipt 79|Paragwaj 79|Ukraina 79|Szwecja 79|Grecja 79|Polska 78|Szkocja 78|Serbia 78|Czechy 78|Walia 77|Węgry 77|Kamerun 77|Ghana 76|Tunezja 75|Słowacja 75|Rumunia 75|Irlandia 75|Bośnia i Hercegowina 75|Uzbekistan 75|Panama 74|Peru 74|Słowenia 74|Gruzja 74|Albania 74|Chile 73|Arabia Saudyjska 73|Kosowo 73|Katar 72|Irlandia Północna 72|Islandia 72|Izrael 72|Kostaryka 71|Macedonia Północna 71|Finlandia 71|Jamajka 69|Bułgaria 67|Czarnogóra 67|Armenia 65|Luksemburg 65|Białoruś 64|Kazachstan 63|Wyspy Owcze 62|Cypr 61|Łotwa 59|Estonia 59|Azerbejdżan 58|Litwa 56|Mołdawia 55|Malta 52|Andora 46|Gibraltar 42|Liechtenstein 40|San Marino 34`
+Hiszpania 94|Francja 93|Anglia 92|Portugalia 89|Niemcy 88|Holandia 88|Belgia 87|Chorwacja 85|Włochy 85|Norwegia 85|Szwajcaria 84|Dania 83|Turcja 83|Austria 82|Ukraina 79|Szwecja 79|Grecja 79|Polska 78|Szkocja 78|Serbia 78|Czechy 78|Walia 77|Węgry 77|Słowacja 75|Rumunia 75|Irlandia 75|Bośnia i Hercegowina 75|Słowenia 74|Gruzja 74|Albania 74|Kosowo 73|Irlandia Północna 72|Islandia 72|Izrael 72|Macedonia Północna 71|Finlandia 71|Bułgaria 67|Czarnogóra 67|Armenia 65|Luksemburg 65|Białoruś 64|Kazachstan 63|Wyspy Owcze 62|Cypr 61|Łotwa 59|Estonia 59|Azerbejdżan 58|Litwa 56|Mołdawia 55|Malta 52|Andora 46|Gibraltar 42|Liechtenstein 40|San Marino 34`
 const table=new Map((clubs+national).trim().split(/[|\n]/).map(text=>{
   const cut=text.lastIndexOf(' ')
   return [text.slice(0,cut),Number(text.slice(cut+1))]
 }))
-export function rating31(name){return table.get(name)}
+const guests=new Map(guests83.map(g=>[g.name,g.power]))
+export function rating31(name){return table.get(name)??guests.get(name)}
 export const base31=teams.map(([name])=>rating31(name))
 const bound=(x,a,b)=>Math.min(b,Math.max(a,x))
 // Lowest, average and highest starting strength of one country's division level.
@@ -64,8 +66,8 @@ export function season31(id,power,country,tier,roll,push=0){
   const next=power+.3*(anchor31(id,tier)+push-power)+(roll-.5)*5
   return bound(settle31(id,country,tier,Math.round(next)),20,97)
 }
-export function nation31(id,power,roll,push=0){
-  return bound(Math.round(power+.35*(base31[id]+push-power)+(roll-.5)*3),20,97)
+export function nation31(id,power,roll,push=0,anchor=base31[id]){
+  return bound(Math.round(power+.35*(anchor+push-power)+(roll-.5)*3),20,97)
 }
 // Expected goals of a side against an opponent. Venue: 1 home, 0 neutral, -1 away.
 export function goals31(own,rival,venue=0){

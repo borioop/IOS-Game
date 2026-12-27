@@ -339,7 +339,10 @@ const zones31={
  srodziemne:['13 14 16 20 25 29 32 32 28 24 19 15',.36,.05,.03],kaukaz:['4 6 11 17 22 27 31 31 26 19 11 6',.25,.22,.08],
  tropiki:['30 30 31 31 30 30 29 29 29 30 30 30',.3,.48,.01],pustynia:['19 21 25 30 34 37 38 38 35 31 25 21',.08,.01,.03],
  poludnie:['28 27 25 22 18 15 15 17 19 22 25 27',.24,.3,.06],amerykaN:['7 9 14 19 24 29 31 30 27 21 14 9',.31,.3,.06],
- azja:['6 8 13 18 23 26 30 31 27 22 16 10',.2,.43,.04]
+ azja:['6 8 13 18 23 26 30 31 27 22 16 10',.2,.43,.04],
+ // v83: cool highlands, the monsoon, the edge of the Sahara and the islands of the far south.
+ wyzyna:['24 25 25 23 22 21 20 21 23 24 23 23',.24,.4,.05],monsun:['27 29 32 34 34 33 32 31 32 31 29 27',.1,.55,.03],
+ sahel:['32 35 38 40 39 36 32 31 33 36 35 32',.01,.3,.02],wyspyP:['24 24 22 19 16 14 13 14 16 17 19 22',.38,.33,.06]
 }
 const homes31={
  polska:'Polska Czechy Słowacja Węgry Austria Szwajcaria Liechtenstein',niemcy:'Niemcy Dania Luksemburg',
@@ -351,16 +354,24 @@ const homes31={
  pustynia:'Katar Arabia_Saudyjska Egipt',poludnie:'Argentyna Urugwaj Chile Paragwaj Australia',amerykaN:'USA Meksyk Kanada',azja:'Japonia Korea_Południowa'
 }
 const zoneOf31=new Map(Object.entries(homes31).flatMap(([zone,names])=>names.split(' ').map(n=>[n.replaceAll('_',' '),zone])))
-// Season 1 starts on 1 July 2026. Calendar steps are about 15 hours apart.
+// A country that is not on the list brings the name of its climate with it.
+const zoneAt=place=>zones31[zoneOf31.get(place.country)||place.zone||'polska']
+// Season 1 starts on 1 July 2026. v83: a step of the calendar is a day of the real season:
+// the leagues begin in the middle of August, the first half ends before Christmas, the
+// leagues end in May, the continents play from 9 June, the final of the world is on 21 July.
+const days83=[[0,38],[10,45],[230,172],[250,191],[470,323],[508,343],[578,385]]
 function matchDay31(season,date){
- return new Date(Date.UTC(2025+season,6,1+Math.floor(date*.63)))
+ const i=Math.max(1,days83.findIndex(([d],k)=>k&&(date<=d||k===days83.length-1))),[a,from]=days83[i-1],[b,to]=days83[i]
+ const day=Math.round(from+(date-a)*(to-from)/(b-a)),year=2026+season
+ // The second half counts from New Year, so a leap year moves nothing after February.
+ return day<184?new Date(Date.UTC(year-1,6,1+day)):new Date(Date.UTC(year,0,day-183+(year%4===0&&day>242?1:0)))
 }
 function placeOf31(country,day){
  return {country,month:day.getUTCMonth(),day:day.getUTCDate()}
 }
 // Average for the exact day, blended between the middles of two months.
-function average31({country,month,day=15}){
- const zone=zones31[zoneOf31.get(country)||'polska'],values=zone[0].split(' ').map(Number)
+function average31(place){
+ const {month,day=15}=place,values=zoneAt(place)[0].split(' ').map(Number)
  const shift=(day-15)/30,next=(month+(shift<0?11:1))%12
  return values[month]*(1-Math.abs(shift))+values[next]*Math.abs(shift)
 }
@@ -368,9 +379,9 @@ function local31(mix,place,period){
  // v49: an event announced the weather of this match.
  if(place.heat49)return {sky:'clear',hour:['Rano','Zachód','Rano'][mix(2)%3],temp:35}
  if(place.rain49)return {sky:['rain','rain','wet'][period],hour:['Rano','Zachód','Noc'][mix(2)%3],temp:Math.max(3,Math.round(average31(place)))}
- const zone=zones31[zoneOf31.get(place.country)||'polska'],mean=average31(place)
+ const zone=zoneAt(place),mean=average31(place)
  const summer=place.month>3&&place.month<10
- const south=zone===zones31.poludnie
+ const south=zone===zones31.poludnie||zone===zones31.wyspyP
  const hour=['Rano','Zachód','Noc'][mean>27?1+mix(2)%2:mix(2)%3]
  const temp=Math.round(mean+(mix(21)%1000)/1000*8-4-(hour==='Noc'?3:hour==='Zachód'?1:0))
  const roll=(mix(1)%1000)/1000,wet=zone[summer!==south?2:1],variant=mix(22)
@@ -4096,10 +4107,14 @@ modules.side50=(()=>{
 const seat50={away:false}
 const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pair[1]]
 // The final tournaments of the national teams are played on neutral ground.
-const ground50=f=>f?.t?.kind==='national'&&f.t.phase===3?'neutral':f?.home?'home':'away'
+// A tournament has one country for all its matches. Only the host is at home there.
+const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83
+// v83: the host of a tournament is at home there, everybody else is not.
+const guests83=({t,me,opponent})=>neutral83(t)&&t.host83!==me&&t.host83!==opponent
+const ground50=f=>(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
 const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}
 
-return {seat50,turn50,ground50,where50}
+return {seat50,turn50,neutral83,ground50,where50}
 })();
 modules.commentary=(()=>{
 const {at31,noClock31,end31} = modules.clock31;
@@ -5135,7 +5150,7 @@ modules.crowd65=(()=>{
 // stake, how full the ground is, how long is left and who is winning decide what
 // the terraces sing and how they answer. Pure data: nothing here plays audio.
 const {chants32,crowd32} = modules.cues32;
-const hot=['derby','klasyk'],decisive=['final','baraz','mistrz','awans','utrzymanie','polfinal']
+const hot=['derby','klasyk'],decisive=['final','baraz','kadra','mistrz','awans','utrzymanie','polfinal']
 // scene65 (stakes38.mjs) is what the career tells the match page about the evening.
 function read65(game){
   const s=game.crowd65||{},kind=s.kind||(game.final32?'final':'')

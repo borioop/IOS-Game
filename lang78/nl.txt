@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Hoe ontstaat mijn stijl?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Je stijl volgt uit je wedstrijden en je keuzes buiten het veld. De eerste beoordeling krijg je na drie wedstrijden.
 Aktywny|Actief
 Kto zdobywa Kryształową Piłkę?|Wie wint de Kristallen Bal?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Alleen iemand die dit seizoen de Eliteliga, het WK of het EK heeft gewonnen. Onder de winnaars tellen goals, assists, cijfers en de sterkte van de competitie. Alleen een landstitel is niet genoeg.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Alleen iemand die dit seizoen de Eliteliga, het WK of het kampioenschap van zijn continent heeft gewonnen. Onder de winnaars tellen goals, assists, cijfers en de sterkte van de competitie. Alleen een landstitel is niet genoeg.
 But|Schoen
 strzelców|topscorer
 Piłka|Bal
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Jeugdacademie
 Fundacja sportowa|Sportstichting
 Poziom|Niveau
-morale +4, po asyście drużyna +1 za poziom (do 3)|moraal +4, na een assist team +1 per niveau (tot 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|fans +3, uitstraling bij sponsors +2 per niveau (tot 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|moraal +4, na een assist team +1 per niveau, hoogstens
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|fans +3, uitstraling bij sponsors +2 per niveau, hoogstens
 Wesprzyj|Steunen
 Izotonik z torby|Sportdrank uit de tas
 Szatnia|Kleedkamer
@@ -6320,3 +6320,186 @@ Do odznaki „{}” brakuje {#} medalu.|Nog {2} medaille tot de badge „{1}”.
 Do odznaki „{}” brakuje {#} medali.|Nog {2} medailles tot de badge „{1}”.
 energia po meczu {#}|energie {1} na elke wedstrijd
 {#} morale po meczu|{1} moraal na elke wedstrijd
+Boliwia|Bolivia
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botswana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Tsjaad
+Dżibuti|Djibouti
+Erytrea|Eritrea
+Eswatini|Eswatini
+Etiopia|Ethiopië
+Gabon|Gabon
+Gambia|Gambia
+Gwinea|Guinee
+Gwinea Bissau|Guinee-Bissau
+Gwinea Równikowa|Equatoriaal-Guinea
+Kenia|Kenia
+Komory|Comoren
+Kongo|Congo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libië
+Madagaskar|Madagaskar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauritanië
+Mauritius|Mauritius
+Mozambik|Mozambique
+Namibia|Namibië
+Niger|Niger
+Republika Środkowoafrykańska|Centraal-Afrikaanse Republiek
+Rwanda|Rwanda
+Seszele|Seychellen
+Sierra Leone|Sierra Leone
+Somalia|Somalië
+Sudan|Soedan
+Sudan Południowy|Zuid-Soedan
+Tanzania|Tanzania
+Togo|Togo
+Uganda|Oeganda
+Wyspy Świętego Tomasza i Książęca|Sao Tomé en Principe
+Zambia|Zambia
+Zimbabwe|Zimbabwe
+Afganistan|Afghanistan
+Bahrajn|Bahrein
+Bangladesz|Bangladesh
+Bhutan|Bhutan
+Brunei|Brunei
+Chińskie Tajpej|Chinees Taipei
+Chiny|China
+Filipiny|Filipijnen
+Guam|Guam
+Hongkong|Hongkong
+Indie|India
+Indonezja|Indonesië
+Jemen|Jemen
+Kambodża|Cambodja
+Kirgistan|Kirgizië
+Korea Północna|Noord-Korea
+Kuwejt|Koeweit
+Laos|Laos
+Liban|Libanon
+Makau|Macau
+Malediwy|Maldiven
+Malezja|Maleisië
+Mjanma|Myanmar
+Mongolia|Mongolië
+Nepal|Nepal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palestina
+Singapur|Singapore
+Sri Lanka|Sri Lanka
+Syria|Syrië
+Tadżykistan|Tadzjikistan
+Tajlandia|Thailand
+Timor Wschodni|Oost-Timor
+Turkmenistan|Turkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Verenigde Arabische Emiraten
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua en Barbuda
+Aruba|Aruba
+Bahamy|Bahama’s
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|Britse Maagdeneilanden
+Dominika|Dominica
+Dominikana|Dominicaanse Republiek
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Kaaimaneilanden
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Puerto Rico
+Saint Kitts i Nevis|Saint Kitts en Nevis
+Saint Lucia|Saint Lucia
+Saint Vincent i Grenadyny|Saint Vincent en de Grenadines
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad en Tobago
+Turks i Caicos|Turks- en Caicoseilanden
+Wyspy Dziewicze USA|Amerikaanse Maagdeneilanden
+Fidżi|Fiji
+Nowa Kaledonia|Nieuw-Caledonië
+Papua-Nowa Gwinea|Papoea-Nieuw-Guinea
+Samoa|Samoa
+Samoa Amerykańskie|Amerikaans-Samoa
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Cookeilanden
+Wyspy Salomona|Salomonseilanden
+Mistrzostwa Ameryki Południowej|Zuid-Amerikaans kampioenschap
+Mistrzostwo Ameryki Południowej|Zuid-Amerikaanse titel
+Mistrz świata i Ameryki Południowej|Wereld- en Zuid-Amerikaans kampioen
+Mistrzowie Ameryki Południowej|Zuid-Amerikaans kampioen
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Zuid-Amerikaans kampioen. Over deze lichting leren ze straks op school
+Mistrzostwa Ameryki Północnej|Noord-Amerikaans kampioenschap
+Mistrzostwo Ameryki Północnej|Noord-Amerikaanse titel
+Mistrz świata i Ameryki Północnej|Wereld- en Noord-Amerikaans kampioen
+Mistrzowie Ameryki Północnej|Noord-Amerikaans kampioen
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Noord-Amerikaans kampioen. Over deze lichting leren ze straks op school
+Mistrzostwa Afryki|Afrikaans kampioenschap
+Mistrzostwo Afryki|Afrikaanse titel
+Mistrz świata i Afryki|Wereld- en Afrikaans kampioen
+Mistrzowie Afryki|Afrikaans kampioen
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Afrikaans kampioen. Over deze lichting leren ze straks op school
+Mistrzostwa Azji|Aziatisch kampioenschap
+Mistrzostwo Azji|Aziatische titel
+Mistrz świata i Azji|Wereld- en Aziatisch kampioen
+Mistrzowie Azji|Aziatisch kampioen
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Aziatisch kampioen. Over deze lichting leren ze straks op school
+Mistrzostwa Oceanii|Kampioenschap van Oceanië
+Mistrzostwo Oceanii|Titel van Oceanië
+Mistrz świata i Oceanii|Wereldkampioen en kampioen van Oceanië
+Mistrzowie Oceanii|Kampioen van Oceanië
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Kampioen van Oceanië. Over deze lichting leren ze straks op school
+Ameryka Południowa|Zuid-Amerika
+Ameryka Północna|Noord-Amerika
+Afryka|Afrika
+Azja|Azië
+Oceania|Oceanië
+Dywizja Ameryki Północnej|Noord-Amerikaanse divisie
+Baraże międzykontynentalne|Intercontinentale play-offs
+Mecze towarzyskie kadry|Oefeninterlands
+Mecz towarzyski|Oefeninterland
+Faza grupowa|Groepsfase
+Runda|Ronde
+Zgrupowanie kadry|Bij de nationale ploeg
+Gospodarz turnieju|Gastland
+Najbliższe turnieje|Volgende toernooien
+Baraż reprezentacji|Play-off van de nationale ploeg
+Przegrany obejrzy ten turniej w telewizji|De verliezer kijkt dit toernooi op tv
+Kadra jedzie na mistrzostwa świata|Jouw land gaat naar het WK
+Kadra jedzie na mistrzostwa kontynentu|Jouw land gaat naar het continentale kampioenschap
+Kadra gra dalej w eliminacjach|Jouw land gaat door in de kwalificatie
+Kadrę czeka baraż|Jouw land moet naar de play-offs
+Kadra odpada z eliminacji|Jouw land ligt uit de kwalificatie
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|De eerste twee van elke groep en de zes beste nummers drie gaan naar het toernooi.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|De groepswinnaars en de zeven beste nummers twee gaan naar het WK. De achtste speelt de intercontinentale play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|De eerste zes gaan naar het WK. De nummers zeven en acht spelen de intercontinentale play-offs. De kwalificatie duurt drie seizoenen.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Uit en thuis. De winnaar over twee duels gaat door.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|De eerste twee van elke groep gaan door.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|De eerste twee van elke groep gaan naar het WK. De beste nummer drie speelt de intercontinentale play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|De eerste twee van elke groep gaan naar het toernooi.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|De groepswinnaars gaan naar het WK. De vier beste nummers twee spelen play-offs. De kwalificatie duurt twee seizoenen.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|De eerste twee van elke groep en de vier beste nummers drie gaan naar het toernooi.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|De eerste twee van elke groep gaan naar het WK. De nummers drie en vier spelen verder in de volgende ronde.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|De groepswinnaars gaan naar het WK. De nummers twee spelen play-offs.
+Na turniej jedzie tylko zwycięzca grupy.|Alleen de groepswinnaar gaat naar het toernooi.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Eén wedstrijd, geen return. De winnaar van de finale gaat door.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|De eerste twee van elke groep spelen de halve finales. De winnaar van de finale gaat naar het WK, de verliezer speelt de intercontinentale play-offs.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Acht landen uit zes continenten spelen om de laatste twee WK-tickets.
+Z grupy wychodzą dwie najlepsze kadry.|De eerste twee van elke groep gaan door.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|De eerste twee van elke groep en de acht beste nummers drie gaan door.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|De eerste twee van elke groep en de vier beste nummers drie gaan door.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Oefeninterlands leveren geen punten op, maar de bondscoach kijkt naar elk optreden.

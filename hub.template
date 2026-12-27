@@ -254,7 +254,7 @@ form>small{display:block;color:#bcd3ec;font-size:14px;line-height:1.4;margin:0 0
 .sheet{width:min(92vw,450px);max-height:80dvh;background:#0a1c39;color:white;padding:14px;border:1px solid #527195;border-top:4px solid var(--lime);border-radius:14px;animation:arrive .2s ease-out}
 .sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:#010719cd;backdrop-filter:blur(5px)}
 .sheet header{padding:0;background:none;flex:none;height:54px}.sheet h2{margin:0;font-size:26px}.sheet header button{width:44px;height:44px;font:30px system-ui;padding:0;justify-content:center}
-.sheet input{flex-shrink:0;font-size:16px}.choices{overflow:auto;overscroll-behavior:contain}.choices button[aria-pressed=true]{background:var(--lime);color:#07132b}.choices button[aria-pressed=true]:after{content:'✓'}
+.sheet input{flex-shrink:0;font-size:16px}.choices{overflow:auto;overscroll-behavior:contain}.choices button[aria-pressed=true]{background:var(--lime);color:#07132b}.choices button[aria-pressed=true]:after{content:'✓'}.choices h4{margin:18px 0 8px;font:750 13px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#b9cdee}.choices h4:first-child{margin-top:4px}.choices h4[hidden]{display:none}
 body:has(.sheet[open]){overflow:hidden}.pause{padding:9px 14px;background:#572438;color:#fff4d8;border-left:4px solid #ffac42;font:21px B;text-transform:uppercase;margin:6px 5%}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;background:#102545;border:1px solid #335077;padding:4px}
 .tabs button,.tabs button.hi{width:100%;margin:0;border:none;border-radius:5px;padding:14px 0;transform:none;clip-path:none;letter-spacing:.5px}

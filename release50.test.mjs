@@ -145,7 +145,7 @@ test('v50: a place among the best scorers and passers pays once, at the end of t
  assert.deepEqual(places50([{g:10,a:2},{id:4,g:12,a:2},{id:5,g:3,a:9}]),[2,2]);assert.deepEqual(places50([{g:0,a:0},{id:4,g:1,a:1}]),[0,0])
  assert.equal(prize50([1,3],10),40);assert.equal(prize50([2,0],10),20);assert.equal(prize50([4,9],10),0)
  const c=make();c.ability=[90,90,90,90,90]
- for(let k=0;k<110&&!c.world.end;k++){c.energy=95;if(absent(c))skip(c);else{c.seed=1000+k;settle(c,report(c,{goals:4,assists:3,score:[5,0]}));if(c.world.end)break;delete c.story;resume(c)}}
+ for(let k=0;k<110&&!c.world.end;k++){c.energy=95;if(absent(c))skip(c);else{c.seed=1000+k;settle(c,report(c,{goals:2,assists:3,score:[5,0]}));if(c.world.end)break;delete c.story;resume(c)}}
  assert.ok(c.world.end,'season ended');const x=c.world.close22;assert.deepEqual(x.podium50,[1,1]);assert.equal(x.prize50,6*c.salary);assert.ok(x.bonus>=x.prize50)
  assert.ok(account(c).awards>=x.prize50)
 })

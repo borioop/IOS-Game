@@ -1,6 +1,7 @@
 // v43: challenges inside the career. The coach gives a task for every match and
 // three people offer a challenge for the season. A duel is played against the
 // real numbers of another footballer. The medals and titles come from both.
+import {crown83,title83} from './tour83.mjs'
 import {athlete,upcoming,teamData,team,division,title,standings,tools40} from './world.mjs'
 import {coach40} from './world40.mjs'
 import {units41} from './rival41.mjs'
@@ -279,7 +280,7 @@ export function medals43(c,family){
  family('Puchar Kontynentu',honors(c,h=>h==='Puchar Kontynentu'),[1,2])
  family('Puchar Odkrywców',honors(c,h=>h==='Puchar Odkrywców'),[1])
  family('Mistrzostwo świata',honors(c,h=>/^Mistrzostwa świata/.test(h)),[1,2])
- family('Mistrzostwo Europy',honors(c,h=>/^Mistrzostwa Europy/.test(h)),[1,2])
+ family(title83(c),honors(c,h=>crown83(h)&&!/świata/.test(h)),[1,2])
  family('Dublet: liga i puchar',year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))&&a.honors.some(h=>h.startsWith('Puchar kraju'))).length,[1,3])
  family('Potrójna korona',year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))&&a.honors.some(h=>h.startsWith('Puchar kraju'))&&a.honors.includes('Liga Elity')).length)
  family('Mistrz w różnych krajach',new Set(year.filter(a=>a.tier===1&&a.honors.some(h=>h.startsWith('Mistrzostwo ·'))).map(a=>a.honors.find(h=>h.startsWith('Mistrzostwo ·')))).size,[2,3,5])

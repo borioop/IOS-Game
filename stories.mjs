@@ -169,7 +169,7 @@ export function chooseStory(c,index){
 // Every medal lies in one drawer. The names decide which.
 const drawers43=[
  ['Ukryte',/^$/],
- ['Kadra',/kadry|Kadra|^Reprezentacja|reprezentacji|^Mistrzostwo (świata|Europy)/],
+ ['Kadra',/kadry|Kadra|^Reprezentacja|reprezentacji|^Mistrzostwo (świata|Europy|Ameryki|Afryki|Azji|Oceanii)/],
  ['Fabuła',/historie|Obietnic|obietnic|honoru|Ludzie mojej|Bliskie więzi|Znajomość na lata|Wątki|Rozwiąż|mikrofonem|wywiadu|mediach|zaufanie/],
  ['Relacje',/^(Trener|Drużyna|Kibice|Pierwsza randka|Wspólny dom|Zaręczyny|Ślub|Wszystkie relacje|Rocznice|Czas we dwoje|Bliscy|Album|Wieczory|We troje|Dom dla|Najlepszy przyjaciel|Swój człowiek|Przyjaciele|Rodzinne|Trenerzy)/],
  ['Styl życia',/^(Sponsorzy|Cele sponsorów|Pełny sztab|Poziom stylu|Akademia|Fundacja|Wychowankowie|Klub z dzieciństwa|Powrót do domu|Własne|Pensje|Premie za podpis|Wpłaty|Pojazdy|Kolekcja|Nieruchomości|Matura|Dyplom|Prawo jazdy|Licencja|Nowe języki)/],

@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Wie entsteht mein Stil?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Dein Stil ergibt sich aus deinen Auftritten und deinen Entscheidungen neben dem Platz. Die erste Einschätzung bekommst du nach drei Einsätzen.
 Aktywny|Aktiv
 Kto zdobywa Kryształową Piłkę?|Wer gewinnt den Kristallball?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Nur wer in dieser Saison die Elite-Liga, die WM oder die EM gewonnen hat. Unter den Siegern zählen Tore, Vorlagen, Bewertungen und die Stärke der Liga. Die Meisterschaft allein reicht nicht.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Nur wer in dieser Saison die Elite-Liga, die WM oder die Meisterschaft seines Kontinents gewonnen hat. Unter den Siegern zählen Tore, Vorlagen, Bewertungen und die Stärke der Liga. Die Meisterschaft allein reicht nicht.
 But|Schuh
 strzelców|Torjäger
 Piłka|Ball
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Nachwuchsakademie
 Fundacja sportowa|Sportstiftung
 Poziom|Stufe
-morale +4, po asyście drużyna +1 za poziom (do 3)|Moral +4, nach einer Vorlage Team +1 pro Stufe (bis 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|Fans +3, Werbewert +2 pro Stufe (bis 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|Moral +4, nach einer Vorlage Team +1 pro Stufe, höchstens
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|Fans +3, Werbewert +2 pro Stufe, höchstens
 Wesprzyj|Unterstützen
 Izotonik z torby|Iso-Drink getrunken
 Szatnia|Kabine
@@ -6262,3 +6262,186 @@ Awans do {#}/8 finału|Im Achtelfinale
 Rywal składa się do strzału z {#} metrów. Jesteś ostatni przed bramkarzem!|Der Gegner setzt aus {1} Metern zum Schuss an. Du bist der letzte Mann vor dem Keeper!
 seria ×{#}|Serie ×{1}
 Telefon o {#}:{#}|Anruf um {1}:{2} Uhr
+Boliwia|Bolivien
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Benin
+Botswana|Botsuana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Tschad
+Dżibuti|Dschibuti
+Erytrea|Eritrea
+Eswatini|Eswatini
+Etiopia|Äthiopien
+Gabon|Gabun
+Gambia|Gambia
+Gwinea|Guinea
+Gwinea Bissau|Guinea-Bissau
+Gwinea Równikowa|Äquatorialguinea
+Kenia|Kenia
+Komory|Komoren
+Kongo|Kongo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libyen
+Madagaskar|Madagaskar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauretanien
+Mauritius|Mauritius
+Mozambik|Mosambik
+Namibia|Namibia
+Niger|Niger
+Republika Środkowoafrykańska|Zentralafrikanische Republik
+Rwanda|Ruanda
+Seszele|Seychellen
+Sierra Leone|Sierra Leone
+Somalia|Somalia
+Sudan|Sudan
+Sudan Południowy|Südsudan
+Tanzania|Tansania
+Togo|Togo
+Uganda|Uganda
+Wyspy Świętego Tomasza i Książęca|São Tomé und Príncipe
+Zambia|Sambia
+Zimbabwe|Simbabwe
+Afganistan|Afghanistan
+Bahrajn|Bahrain
+Bangladesz|Bangladesch
+Bhutan|Bhutan
+Brunei|Brunei
+Chińskie Tajpej|Chinesisch Taipeh
+Chiny|China
+Filipiny|Philippinen
+Guam|Guam
+Hongkong|Hongkong
+Indie|Indien
+Indonezja|Indonesien
+Jemen|Jemen
+Kambodża|Kambodscha
+Kirgistan|Kirgisistan
+Korea Północna|Nordkorea
+Kuwejt|Kuwait
+Laos|Laos
+Liban|Libanon
+Makau|Macau
+Malediwy|Malediven
+Malezja|Malaysia
+Mjanma|Myanmar
+Mongolia|Mongolei
+Nepal|Nepal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palästina
+Singapur|Singapur
+Sri Lanka|Sri Lanka
+Syria|Syrien
+Tadżykistan|Tadschikistan
+Tajlandia|Thailand
+Timor Wschodni|Osttimor
+Turkmenistan|Turkmenistan
+Wietnam|Vietnam
+Zjednoczone Emiraty Arabskie|Vereinigte Arabische Emirate
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua und Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbados
+Belize|Belize
+Bermudy|Bermuda
+Brytyjskie Wyspy Dziewicze|Britische Jungferninseln
+Dominika|Dominica
+Dominikana|Dominikanische Republik
+Grenada|Grenada
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Kaimaninseln
+Kuba|Kuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Puerto Rico
+Saint Kitts i Nevis|St. Kitts und Nevis
+Saint Lucia|St. Lucia
+Saint Vincent i Grenadyny|St. Vincent und die Grenadinen
+Salwador|El Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinidad und Tobago
+Turks i Caicos|Turks- und Caicosinseln
+Wyspy Dziewicze USA|Amerikanische Jungferninseln
+Fidżi|Fidschi
+Nowa Kaledonia|Neukaledonien
+Papua-Nowa Gwinea|Papua-Neuguinea
+Samoa|Samoa
+Samoa Amerykańskie|Amerikanisch-Samoa
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Cookinseln
+Wyspy Salomona|Salomonen
+Mistrzostwa Ameryki Południowej|Südamerikameisterschaft
+Mistrzostwo Ameryki Południowej|Südamerika-Titel
+Mistrz świata i Ameryki Południowej|Welt- und Südamerikameister
+Mistrzowie Ameryki Południowej|Südamerikameister
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Südamerikameister. Ein Jahrgang für die Geschichtsbücher
+Mistrzostwa Ameryki Północnej|Nordamerikameisterschaft
+Mistrzostwo Ameryki Północnej|Nordamerika-Titel
+Mistrz świata i Ameryki Północnej|Welt- und Nordamerikameister
+Mistrzowie Ameryki Północnej|Nordamerikameister
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Nordamerikameister. Ein Jahrgang für die Geschichtsbücher
+Mistrzostwa Afryki|Afrikameisterschaft
+Mistrzostwo Afryki|Afrika-Titel
+Mistrz świata i Afryki|Welt- und Afrikameister
+Mistrzowie Afryki|Afrikameister
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Afrikameister. Ein Jahrgang für die Geschichtsbücher
+Mistrzostwa Azji|Asienmeisterschaft
+Mistrzostwo Azji|Asien-Titel
+Mistrz świata i Azji|Welt- und Asienmeister
+Mistrzowie Azji|Asienmeister
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Asienmeister. Ein Jahrgang für die Geschichtsbücher
+Mistrzostwa Oceanii|Ozeanienmeisterschaft
+Mistrzostwo Oceanii|Ozeanien-Titel
+Mistrz świata i Oceanii|Welt- und Ozeanienmeister
+Mistrzowie Oceanii|Ozeanienmeister
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Ozeanienmeister. Ein Jahrgang für die Geschichtsbücher
+Ameryka Południowa|Südamerika
+Ameryka Północna|Nordamerika
+Afryka|Afrika
+Azja|Asien
+Oceania|Ozeanien
+Dywizja Ameryki Północnej|Nordamerika-Division
+Baraże międzykontynentalne|Interkontinentale Play-offs
+Mecze towarzyskie kadry|Freundschaftsspiele der Nationalelf
+Mecz towarzyski|Freundschaftsspiel
+Faza grupowa|Gruppenphase
+Runda|Runde
+Zgrupowanie kadry|Bei der Nationalelf
+Gospodarz turnieju|Gastgeber
+Najbliższe turnieje|Die nächsten Turniere
+Baraż reprezentacji|Play-off der Nationalelf
+Przegrany obejrzy ten turniej w telewizji|Der Verlierer sieht das Turnier im Fernsehen
+Kadra jedzie na mistrzostwa świata|Deine Nationalelf fährt zur WM
+Kadra jedzie na mistrzostwa kontynentu|Deine Nationalelf fährt zur Kontinentalmeisterschaft
+Kadra gra dalej w eliminacjach|Deine Nationalelf bleibt in der Quali
+Kadrę czeka baraż|Deine Nationalelf muss in die Play-offs
+Kadra odpada z eliminacji|Deine Nationalelf scheidet in der Quali aus
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Zum Turnier fahren die ersten zwei jeder Gruppe und die sechs besten Gruppendritten.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Zur WM fahren die Gruppensieger und die sieben besten Gruppenzweiten. Der achte spielt in den interkontinentalen Play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Die ersten sechs fahren zur WM. Der Siebte und der Achte spielen in den interkontinentalen Play-offs. Die Qualifikation dauert drei Saisons.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Hin- und Rückspiel. Wer in Summe gewinnt, ist weiter.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Die ersten zwei jeder Gruppe kommen weiter.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Zur WM fahren die ersten zwei jeder Gruppe. Der beste Gruppendritte spielt in den interkontinentalen Play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Zum Turnier fahren die ersten zwei jeder Gruppe.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Zur WM fahren die Gruppensieger. Die vier besten Gruppenzweiten gehen in die Play-offs. Die Qualifikation dauert zwei Saisons.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Zum Turnier fahren die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Zur WM fahren die ersten zwei jeder Gruppe. Der Dritte und der Vierte spielen in der nächsten Runde weiter.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Zur WM fahren die Gruppensieger. Die Gruppenzweiten gehen in die Play-offs.
+Na turniej jedzie tylko zwycięzca grupy.|Nur der Gruppensieger fährt zum Turnier.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Ein Spiel, kein Rückspiel. Wer das Finale gewinnt, ist weiter.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Die ersten zwei jeder Gruppe stehen im Halbfinale. Der Finalsieger fährt zur WM, der Verlierer spielt in den interkontinentalen Play-offs.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Acht Teams aus sechs Kontinenten spielen um die letzten zwei WM-Plätze.
+Z grupy wychodzą dwie najlepsze kadry.|Die ersten zwei jeder Gruppe kommen weiter.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Weiter kommen die ersten zwei jeder Gruppe und die acht besten Gruppendritten.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Weiter kommen die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|In Freundschaftsspielen gibt es keine Punkte, aber der Nationaltrainer sieht jeden Auftritt.

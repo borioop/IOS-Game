@@ -1642,7 +1642,7 @@ Jak kształtuje się mój styl?|Comment se forge mon style ?
 Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.|Ton style vient de tes matchs et de tes choix hors du terrain. Tu reçois la première évaluation après trois matchs.
 Aktywny|Actif
 Kto zdobywa Kryształową Piłkę?|Qui gagne le Ballon de cristal ?
-Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Seulement un joueur qui a gagné cette saison la Ligue Élite, le Mondial ou le Championnat d’Europe. Entre les vainqueurs, on regarde les buts, les passes décisives, les notes et le niveau de leur championnat. Un simple titre de champion national ne suffit pas.
+Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.|Seulement un joueur qui a gagné cette saison la Ligue Élite, le Mondial ou le championnat de son continent. Entre les vainqueurs, on regarde les buts, les passes décisives, les notes et le niveau de leur championnat. Un simple titre de champion national ne suffit pas.
 But|Soulier
 strzelców|buteurs
 Piłka|Ballon
@@ -2962,8 +2962,8 @@ Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększa
 Akademia juniorów|Académie des jeunes
 Fundacja sportowa|Fondation sportive
 Poziom|Niveau
-morale +4, po asyście drużyna +1 za poziom (do 3)|moral +4, après une passe décisive équipe +1 par niveau (max. 3)
-kibice +3, atrakcyjność dla sponsorów +2 za poziom (do 10)|supporters +3, attrait pour les sponsors +2 par niveau (max. 10)
+morale +4, po asyście drużyna +1 za poziom, najwyżej|moral +4, après une passe décisive équipe +1 par niveau, au maximum
+kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej|supporters +3, attrait pour les sponsors +2 par niveau, au maximum
 Wesprzyj|Soutenir
 Izotonik z torby|Boisson iso du sac
 Szatnia|Vestiaire
@@ -6266,3 +6266,186 @@ Po meczu {} podaje ci bidon. Grasz na jego pozycji, a on oglądał to z ławki.|
 Na korytarzu {} przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|Dans le couloir, {1} t’avoue tout à voix basse. Il a envoyé la compo à son frère, et son frère à toute la classe.
 {#} występów|{1} matchs
 {#} występów, {}|{1} matchs, {2}
+Boliwia|Bolivie
+Wenezuela|Venezuela
+Angola|Angola
+Benin|Bénin
+Botswana|Botswana
+Burkina Faso|Burkina Faso
+Burundi|Burundi
+Czad|Tchad
+Dżibuti|Djibouti
+Erytrea|Érythrée
+Eswatini|Eswatini
+Etiopia|Éthiopie
+Gabon|Gabon
+Gambia|Gambie
+Gwinea|Guinée
+Gwinea Bissau|Guinée-Bissau
+Gwinea Równikowa|Guinée équatoriale
+Kenia|Kenya
+Komory|Comores
+Kongo|Congo
+Lesotho|Lesotho
+Liberia|Liberia
+Libia|Libye
+Madagaskar|Madagascar
+Malawi|Malawi
+Mali|Mali
+Mauretania|Mauritanie
+Mauritius|Maurice
+Mozambik|Mozambique
+Namibia|Namibie
+Niger|Niger
+Republika Środkowoafrykańska|République centrafricaine
+Rwanda|Rwanda
+Seszele|Seychelles
+Sierra Leone|Sierra Leone
+Somalia|Somalie
+Sudan|Soudan
+Sudan Południowy|Soudan du Sud
+Tanzania|Tanzanie
+Togo|Togo
+Uganda|Ouganda
+Wyspy Świętego Tomasza i Książęca|Sao Tomé-et-Principe
+Zambia|Zambie
+Zimbabwe|Zimbabwe
+Afganistan|Afghanistan
+Bahrajn|Bahreïn
+Bangladesz|Bangladesh
+Bhutan|Bhoutan
+Brunei|Brunei
+Chińskie Tajpej|Taipei chinois
+Chiny|Chine
+Filipiny|Philippines
+Guam|Guam
+Hongkong|Hong Kong
+Indie|Inde
+Indonezja|Indonésie
+Jemen|Yémen
+Kambodża|Cambodge
+Kirgistan|Kirghizstan
+Korea Północna|Corée du Nord
+Kuwejt|Koweït
+Laos|Laos
+Liban|Liban
+Makau|Macao
+Malediwy|Maldives
+Malezja|Malaisie
+Mjanma|Myanmar
+Mongolia|Mongolie
+Nepal|Népal
+Oman|Oman
+Pakistan|Pakistan
+Palestyna|Palestine
+Singapur|Singapour
+Sri Lanka|Sri Lanka
+Syria|Syrie
+Tadżykistan|Tadjikistan
+Tajlandia|Thaïlande
+Timor Wschodni|Timor oriental
+Turkmenistan|Turkménistan
+Wietnam|Viêt Nam
+Zjednoczone Emiraty Arabskie|Émirats arabes unis
+Anguilla|Anguilla
+Antigua i Barbuda|Antigua-et-Barbuda
+Aruba|Aruba
+Bahamy|Bahamas
+Barbados|Barbade
+Belize|Belize
+Bermudy|Bermudes
+Brytyjskie Wyspy Dziewicze|Îles Vierges britanniques
+Dominika|Dominique
+Dominikana|République dominicaine
+Grenada|Grenade
+Gujana|Guyana
+Gwatemala|Guatemala
+Honduras|Honduras
+Kajmany|Îles Caïmans
+Kuba|Cuba
+Montserrat|Montserrat
+Nikaragua|Nicaragua
+Portoryko|Porto Rico
+Saint Kitts i Nevis|Saint-Kitts-et-Nevis
+Saint Lucia|Sainte-Lucie
+Saint Vincent i Grenadyny|Saint-Vincent-et-les-Grenadines
+Salwador|Salvador
+Surinam|Suriname
+Trynidad i Tobago|Trinité-et-Tobago
+Turks i Caicos|Îles Turques-et-Caïques
+Wyspy Dziewicze USA|Îles Vierges américaines
+Fidżi|Fidji
+Nowa Kaledonia|Nouvelle-Calédonie
+Papua-Nowa Gwinea|Papouasie-Nouvelle-Guinée
+Samoa|Samoa
+Samoa Amerykańskie|Samoa américaines
+Tahiti|Tahiti
+Tonga|Tonga
+Vanuatu|Vanuatu
+Wyspy Cooka|Îles Cook
+Wyspy Salomona|Îles Salomon
+Mistrzostwa Ameryki Południowej|Championnat d’Amérique du Sud
+Mistrzostwo Ameryki Południowej|Titre sud-américain
+Mistrz świata i Ameryki Południowej|Champion du monde et d’Amérique du Sud
+Mistrzowie Ameryki Południowej|Champions d’Amérique du Sud
+Mistrzowie Ameryki Południowej. O tym roczniku będą uczyć w szkołach|Champions d’Amérique du Sud. Une génération pour les livres d’histoire
+Mistrzostwa Ameryki Północnej|Championnat d’Amérique du Nord
+Mistrzostwo Ameryki Północnej|Titre nord-américain
+Mistrz świata i Ameryki Północnej|Champion du monde et d’Amérique du Nord
+Mistrzowie Ameryki Północnej|Champions d’Amérique du Nord
+Mistrzowie Ameryki Północnej. O tym roczniku będą uczyć w szkołach|Champions d’Amérique du Nord. Une génération pour les livres d’histoire
+Mistrzostwa Afryki|Championnat d’Afrique
+Mistrzostwo Afryki|Titre africain
+Mistrz świata i Afryki|Champion du monde et d’Afrique
+Mistrzowie Afryki|Champions d’Afrique
+Mistrzowie Afryki. O tym roczniku będą uczyć w szkołach|Champions d’Afrique. Une génération pour les livres d’histoire
+Mistrzostwa Azji|Championnat d’Asie
+Mistrzostwo Azji|Titre asiatique
+Mistrz świata i Azji|Champion du monde et d’Asie
+Mistrzowie Azji|Champions d’Asie
+Mistrzowie Azji. O tym roczniku będą uczyć w szkołach|Champions d’Asie. Une génération pour les livres d’histoire
+Mistrzostwa Oceanii|Championnat d’Océanie
+Mistrzostwo Oceanii|Titre d’Océanie
+Mistrz świata i Oceanii|Champion du monde et d’Océanie
+Mistrzowie Oceanii|Champions d’Océanie
+Mistrzowie Oceanii. O tym roczniku będą uczyć w szkołach|Champions d’Océanie. Une génération pour les livres d’histoire
+Ameryka Południowa|Amérique du Sud
+Ameryka Północna|Amérique du Nord
+Afryka|Afrique
+Azja|Asie
+Oceania|Océanie
+Dywizja Ameryki Północnej|Division d’Amérique du Nord
+Baraże międzykontynentalne|Barrages intercontinentaux
+Mecze towarzyskie kadry|Matchs amicaux de la sélection
+Mecz towarzyski|Match amical
+Faza grupowa|Phase de groupes
+Runda|Tour
+Zgrupowanie kadry|En sélection
+Gospodarz turnieju|Pays hôte
+Najbliższe turnieje|Prochains tournois
+Baraż reprezentacji|Barrage de la sélection
+Przegrany obejrzy ten turniej w telewizji|Le perdant regardera ce tournoi à la télé
+Kadra jedzie na mistrzostwa świata|La sélection ira au Mondial
+Kadra jedzie na mistrzostwa kontynentu|La sélection ira au championnat continental
+Kadra gra dalej w eliminacjach|La sélection poursuit les éliminatoires
+Kadrę czeka baraż|La sélection devra passer par les barrages
+Kadra odpada z eliminacji|La sélection est éliminée en éliminatoires
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Les deux premiers de chaque groupe et les six meilleurs troisièmes vont au tournoi.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Les vainqueurs de groupe et les sept meilleurs deuxièmes vont au Mondial. Le huitième joue les barrages intercontinentaux.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Les six premiers vont au Mondial. Le septième et le huitième jouent les barrages intercontinentaux. Les éliminatoires durent trois saisons.
+Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Match aller-retour. Le vainqueur au score cumulé se qualifie.
+Dalej grają po dwie najlepsze kadry z każdej grupy.|Les deux premiers de chaque groupe se qualifient.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Les deux premiers de chaque groupe vont au Mondial. Le meilleur troisième joue les barrages intercontinentaux.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Les deux premiers de chaque groupe vont au tournoi.
+Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Les vainqueurs de groupe vont au Mondial. Les quatre meilleurs deuxièmes jouent un barrage. Les éliminatoires durent deux saisons.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les quatre meilleurs troisièmes vont au tournoi.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.|Les deux premiers de chaque groupe vont au Mondial. Le troisième et le quatrième continuent au tour suivant.
+Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Les vainqueurs de groupe vont au Mondial. Les deuxièmes jouent un barrage.
+Na turniej jedzie tylko zwycięzca grupy.|Seul le vainqueur du groupe va au tournoi.
+Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Un seul match, sans retour. Le vainqueur de la finale se qualifie.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Les deux premiers de chaque groupe jouent les demi-finales. Le vainqueur de la finale va au Mondial, le perdant joue les barrages intercontinentaux.
+Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Huit sélections de six continents jouent les deux dernières places pour le Mondial.
+Z grupy wychodzą dwie najlepsze kadry.|Les deux premiers de chaque groupe se qualifient.
+Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Les deux premiers de chaque groupe et les huit meilleurs troisièmes se qualifient.
+Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les quatre meilleurs troisièmes se qualifient.
+Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Les matchs amicaux ne rapportent pas de points, mais le sélectionneur observe chaque prestation.

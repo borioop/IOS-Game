@@ -50,6 +50,8 @@ import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from 
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {names71,large71} from './phone71.mjs'
 import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
+import {nationId83,zone83,rule83,ahead83} from './tour83.mjs'
+import {guests83,codes83,zones83,zoneNames83} from './nations83.mjs'
 import {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} from './last63.mjs'
 import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
@@ -114,8 +116,7 @@ const meter=v=>'<meter aria-hidden="true" max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
 // v44: language, currency and help for the eyes. v67: the game is made for the whole
-// world, so it starts in English. v78: a phone in one of the other languages starts in
-// its own. Every other language is one tap away on the first screen.
+// world, so it starts in English. v83: a phone in one of the ten languages starts in its own. Every other language is one tap away on the first screen.
 const lang=()=>read('ot.lang')||'en'
 const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
@@ -746,7 +747,9 @@ function refreshBoards(){
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?({2:71,3:19}[leagues[i]?.[2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+(2*e.ids.length-2):''),'major')
   let html=''
-  if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
+  const rule=rule83(e)
+  if(rule)html+='<p>'+rule.text+'</p>'
+  else if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
   if(e){
     const order=standings(e)
     const mine=['national','qual'].includes(e.kind)?w.nation:w.me
@@ -757,8 +760,9 @@ function refreshBoards(){
     }
     const groups=e.group?Array.from({length:e.ids.length/e.size},(_,j)=>order.filter(id=>e.ids.slice(j*e.size,(j+1)*e.size).includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
+    if(e.host83!=null)html+=row('Gospodarz turnieju',team(e.host83))
     if(e.winner!=null)html+=row('Zwycięzca',team(e.winner))
-    if(e.group||e.kind==='league')html+=groups.map((ids,g)=>{
+    if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
@@ -768,7 +772,7 @@ function refreshBoards(){
         const diff=gf-ga
         const up=w.events.find(t=>t.kind==='playoff'&&t.d===i),down=w.events.filter(t=>t.kind==='playoff'&&t.upper===i)
         const drop=down.reduce((n,t)=>n+t.direct+Number(!!t.four),0)
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?j<rule.go?'promote':j<rule.go+rule.maybe?'playoff':'':e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
         return '<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
@@ -900,15 +904,25 @@ root.addEventListener('change',e=>{
 
 // v67: the academy and the national team start with the country of the phone.
 const land67=()=>{
-  const [tongue,...rest]=(navigator.language||'').split('-'),region=(rest.find(x=>/^[A-Z]{2}$/i.test(x))||tongue).toUpperCase()
-  const nation={PL:'Polska',ES:'Hiszpania',IT:'Włochy',DE:'Niemcy',FR:'Francja',AT:'Austria',BE:'Belgia',BG:'Bułgaria',HR:'Chorwacja',CY:'Cypr',CZ:'Czechy',CS:'Czechy',DK:'Dania',DA:'Dania',EE:'Estonia',FI:'Finlandia',GR:'Grecja',EL:'Grecja',NL:'Holandia',IE:'Irlandia',IS:'Islandia',LT:'Litwa',LU:'Luksemburg',LV:'Łotwa',MT:'Malta',NO:'Norwegia',NB:'Norwegia',PT:'Portugalia',RO:'Rumunia',RS:'Serbia',SK:'Słowacja',SI:'Słowenia',CH:'Szwajcaria',SE:'Szwecja',TR:'Turcja',UA:'Ukraina',UK:'Ukraina',HU:'Węgry',GE:'Gruzja',AM:'Armenia',AZ:'Azerbejdżan',KZ:'Kazachstan',IL:'Izrael',AL:'Albania',BA:'Bośnia i Hercegowina',ME:'Czarnogóra',MK:'Macedonia Północna',MD:'Mołdawia'}[region==='UK'&&tongue!=='uk'?'':region]||'Anglia'
-  return {nation,origin:countries.includes(nation)?nation:({AT:'Niemcy',CH:'Niemcy',PT:'Hiszpania',BE:'Francja'})[region]||'Anglia'}
+  const [tongue,...rest]=(navigator.language||'').split('-'),region=rest.find(x=>/^[A-Z]{2}$/i.test(x))?.toUpperCase()
+  // The code of a language is not the code of a country: „sv” is Sweden, SV is El Salvador.
+  const spoken={cs:'CZ',da:'DK',el:'GR',et:'EE',sv:'SE',nb:'NO',nn:'NO',uk:'UA',sr:'RS',sl:'SI',sq:'AL',ka:'GE',hy:'AM',kk:'KZ',he:'IL',iw:'IL',be:'BY',bs:'BA',ga:'IE',en:'GB',ja:'JP',ko:'KR',zh:'CN',hi:'IN',vi:'VN',ms:'MY',fa:'IR',ar:'SA',th:'TH',in:'ID',az:'AZ',id:'ID',fr:'FR',de:'DE',es:'ES',pt:'PT',it:'IT',nl:'NL',pl:'PL',tr:'TR',fi:'FI',hu:'HU',ro:'RO',sk:'SK',hr:'HR',bg:'BG',lt:'LT',lv:'LV',mk:'MK',is:'IS',mt:'MT'}
+  const code=region||spoken[tongue.toLowerCase()],nation={PL:'Polska',ES:'Hiszpania',IT:'Włochy',DE:'Niemcy',FR:'Francja',AT:'Austria',BE:'Belgia',BG:'Bułgaria',HR:'Chorwacja',CY:'Cypr',CZ:'Czechy',DK:'Dania',EE:'Estonia',FI:'Finlandia',GR:'Grecja',NL:'Holandia',IE:'Irlandia',IS:'Islandia',LT:'Litwa',LU:'Luksemburg',LV:'Łotwa',MT:'Malta',NO:'Norwegia',PT:'Portugalia',RO:'Rumunia',RS:'Serbia',SK:'Słowacja',SI:'Słowenia',CH:'Szwajcaria',SE:'Szwecja',TR:'Turcja',UA:'Ukraina',HU:'Węgry',GE:'Gruzja',AM:'Armenia',AZ:'Azerbejdżan',KZ:'Kazachstan',IL:'Izrael',AL:'Albania',BA:'Bośnia i Hercegowina',ME:'Czarnogóra',MK:'Macedonia Północna',MD:'Mołdawia',BY:'Białoruś',XK:'Kosowo',AD:'Andora',LI:'Liechtenstein',SM:'San Marino',GI:'Gibraltar',FO:'Wyspy Owcze',...codes83}[code]||'Anglia'
+  // Young players of other continents come to the leagues that speak their language.
+  const pool=guests83.find(g=>g.name===nation)?.names,school=/^(latino|brazil|luso)/.test(pool)?'Hiszpania':/^(sahel|central|maghreb|haiti|malagasy|kanak)/.test(pool)?'Francja':/^(japan|korea)/.test(pool)?'Niemcy':'Anglia'
+  return {nation,origin:countries.includes(nation)?nation:({AT:'Niemcy',CH:'Niemcy',PT:'Hiszpania',BE:'Francja'})[code]||school}
+}
+// v83: every country of the world, by continent, in the alphabet of the chosen language.
+function nations83(chosen){
+  const groups=Object.fromEntries(zones83.map(z=>[z,[]]))
+  for(const name of nations)groups[zone83(nationId83(name))].push([say44(name),name])
+  return '<label>Reprezentacja<select name="nation">'+zones83.map(z=>'<optgroup label="'+say44(zoneNames83[z])+'">'+groups[z].sort((a,b)=>a[0].localeCompare(b[0],lang())).map(([,name])=>'<option value="'+name+'"'+(name===chosen?' selected':'')+'>'+name+'</option>').join('')+'</optgroup>').join('')+'</select></label>'
 }
 function creator(){
   const land=land67()
   const select=(title,name,items,chosen)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option'+(s===chosen?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'
   return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+'Alex '+({pl:'Nowak',es:'Vega',pt:'Rocha',de:'Brandt',fr:'Marchand',it:'Conti',nl:'Vos',tr:'Demir',id:'Pratama'}[lang()]||'Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
-  select('Kraj akademii','origin',countries,land.origin)+select('Reprezentacja','nation',nations,land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
+  select('Kraj akademii','origin',countries,land.origin)+nations83(land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
 function clubTabs(){
@@ -1080,6 +1094,7 @@ const perks=' Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmnie
 function nationalPanel(w){
   const recent=form27(c),marks=marks54(c,8),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:0,[coach,crew,love]=bars54(c,true)
   return progressCard('Powołanie',selection(c)||(recent.excellent?'Reprezentacyjna forma':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
+    '<div class="box place33"><div class="trackLine"><strong>Najbliższe turnieje</strong></div>'+ahead83(c).map(x=>row(x.name,matchDay31(x.season,x.date).toLocaleDateString('pl-PL',{month:'long',year:'numeric',timeZone:'UTC'})+' · '+team(x.host))).join('')+'</div>'+
     (w.caps?'<div class="box place33"><div class="trackLine"><strong>Relacje w kadrze</strong><em class="'+(coach<45?'':'on')+'">'+zones50[zone50(coach,45)].name+'</em></div>'+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
     progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))
@@ -1374,7 +1389,7 @@ function armband28(){
  <defs><linearGradient id="weave"><stop stop-color="#795511"/><stop offset=".14" stop-color="#e2aa17"/><stop offset=".43" stop-color="#fff68a"/><stop offset=".76" stop-color="#ffd32f"/><stop offset="1" stop-color="#946109"/></linearGradient><pattern id="rib" width="1.1" height="2" patternUnits="userSpaceOnUse"><path stroke="#503404" opacity=".22" stroke-width=".34" d="M0 0v2"/></pattern><path id="band" d="M0 4Q20 11 45 4L44 34Q22 42 1 34Z"/></defs>
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
-const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa Europy. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
+const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
   guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.')
 function trophyRoom28(){
  const w=c.world
@@ -1520,7 +1535,7 @@ function pickers(){
     trigger.onclick=()=>{
       const list=Array.from(field.options)
       const box=sheet(title,(list.length>10?'<input aria-label="Szukaj" placeholder="Szukaj…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">':'')+
-        '<div class="choices">'+list.map((o,i)=>'<button data-index="'+i+'" aria-pressed="'+o.selected+'">'+esc(o.text)+'</button>').join('')+'<p hidden>Brak wyników</p></div>',trigger)
+        '<div class="choices">'+list.map((o,i)=>(o===o.parentNode.firstElementChild&&o.parentNode.label?'<h4>'+esc(o.parentNode.label)+'</h4>':'')+'<button data-index="'+i+'" aria-pressed="'+o.selected+'">'+esc(o.text)+'</button>').join('')+'<p hidden>Brak wyników</p></div>',trigger)
       const choices=box.querySelector('.choices')
       const search=box.querySelector('input')
       if(search)search.oninput=()=>{
@@ -1528,6 +1543,12 @@ function pickers(){
         for(const button of choices.querySelectorAll('button')){
           button.hidden=!plain82(button.textContent).includes(plain82(search.value.trim()))
           if(!button.hidden)count++
+        }
+        // A continent without a hit disappears with its countries.
+        for(const head of choices.querySelectorAll('h4')){
+          let next=head.nextElementSibling
+          while(next?.hidden&&next.tagName==='BUTTON')next=next.nextElementSibling
+          head.hidden=next?.tagName!=='BUTTON'
         }
         choices.querySelector('p').hidden=!!count
       }
@@ -2024,9 +2045,8 @@ window.otBack71=()=>{
   back.click();return 'done'
 }
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
-// A career begun before v67 followed the phone, so it keeps its language. A new player
-// starts in the language of the phone, or in English. Written once, so careers that arrive from iCloud change nothing.
-if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':langs78.find(([k])=>k!=='pl'&&k===(navigator.language||'').slice(0,2).toLowerCase().replace('in','id'))?.[0]||'en'))}catch{}
+// v83: a new player starts in the language of the phone, Polish among them, or in English. Written once, so careers that arrive from iCloud change nothing.
+if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(langs78.find(([k])=>k===(navigator.language||'').slice(0,2).toLowerCase().replace('in','id'))?.[0]||'en'))}catch{}
 speak44()
 page44=watch44(window)
 ease44()
