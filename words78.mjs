@@ -40017,7 +40017,7 @@ Diploma çekmeceden çıkıyor. Kulüp sana sportif departmanda iş öneriyor.
 Dili ve insanları tanıyorsun. Eski kulübün o piyasa için gözlemci arıyor.
 Terlik, bahçe ve taktik konuşması yok. Bir ay idare eder.
 Çocukluğundan beri ilk kez kimse gününü planlamıyor.
-Yakınların
+Yakınlar
 Aile albümü
 Aileyle akşamlar
 Üniversite diploması

@@ -60,7 +60,7 @@ import {names42,names80} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
-import {coins44,langs78,life78,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
+import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
@@ -104,7 +104,7 @@ function star63(){
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
-  return '<nav aria-label="Menu gry">'+['Klub','Trening','Graj',life78(),'Profil'].map((s,i)=>{
+  return '<nav aria-label="Menu gry">'+['Klub',drill82(),'Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
     return btn(id,icon([0,1,2,4,3][i])+s,((page==='league'?'club':page)===id?'active':'')+(!i&&offers43(c).length?' dot43':''))
   }).join('')+'</nav>'

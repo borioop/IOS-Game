@@ -162,6 +162,7 @@ export function keep44(name){
  cache.clear();cache.set(name,name)
 }
 export const life78=()=>grammar78[state.lang]?.life||'Styl życia'
+export const drill82=()=>grammar78[state.lang]?.drill||'Trening'
 export function set44(lang,coin,miss){
  state.lang=lang;state.coin=coins44[coin]?coin:'PLN';state.miss=miss||null
  cache.clear()

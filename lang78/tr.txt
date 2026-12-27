@@ -2043,7 +2043,7 @@ Dyplom przestaje leżeć w szufladzie. Klub proponuje ci pracę w dziale sportow
 Znasz język i ludzi. Dawny klub szuka skauta na tamten rynek.|Dili ve insanları tanıyorsun. Eski kulübün o piyasa için gözlemci arıyor.
 Kapcie, ogród i żadnej odprawy. Przez miesiąc to wystarczy.|Terlik, bahçe ve taktik konuşması yok. Bir ay idare eder.
 Pierwszy raz od dzieciństwa nikt nie układa ci planu dnia.|Çocukluğundan beri ilk kez kimse gününü planlamıyor.
-Bliscy|Yakınların
+Bliscy|Yakınlar
 Album rodzinny|Aile albümü
 Wieczory z bliskimi|Aileyle akşamlar
 Dyplom uczelni|Üniversite diploması

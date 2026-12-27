@@ -7,9 +7,9 @@ const nbsp='\u00a0'
 const amount=(locale,mln)=>v=>v.toLocaleString(locale,{maximumFractionDigits:mln?1:0})
 // before: the sign of the currency stands before the number, tight without a space.
 // dot: 12.500, otherwise 12 500. percent: Turkish writes %50.
-const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,nth,one=n=>n===1,rounds,table,ending})=>({
+const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,drill,nth,one=n=>n===1,rounds,table,ending})=>({
  // The bottom bar has room for one short word where Polish says „styl życia”.
- nth,one,rounds,life,ending,
+ nth,one,rounds,life,drill,ending,
  money:(v,mln,sign)=>{const n=amount(locale,mln)(v)+(mln?nbsp+million:'');return before?sign+(tight?'':nbsp)+n:n+nbsp+sign},
  dates:(t,keep)=>t
   .replace(new RegExp('(\\d{1,2}) ('+long.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[0][long.indexOf(m)],y,true)))
@@ -74,7 +74,7 @@ export const grammar78={
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Halve finale','Kwartfinale','Achtste finale','Zestiende finale','Tweede ronde','Eerste ronde'),
   table:{M:'GS',Z:'W',R:'G',P:'V',CK:'CS'}}),
- tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',nth:n=>n+'.',one:()=>true,ending:ending82,
+ tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',drill:'İdman',nth:n=>n+'.',one:()=>true,ending:ending82,
   names:months('Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık','Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'),
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Yarı final','Çeyrek final','Son 16 turu','Son 32 turu','2. tur','1. tur'),

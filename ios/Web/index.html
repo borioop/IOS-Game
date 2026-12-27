@@ -51811,7 +51811,7 @@ Diploma çekmeceden çıkıyor. Kulüp sana sportif departmanda iş öneriyor.
 Dili ve insanları tanıyorsun. Eski kulübün o piyasa için gözlemci arıyor.
 Terlik, bahçe ve taktik konuşması yok. Bir ay idare eder.
 Çocukluğundan beri ilk kez kimse gününü planlamıyor.
-Yakınların
+Yakınlar
 Aile albümü
 Aileyle akşamlar
 Üniversite diploması
@@ -62644,9 +62644,9 @@ const nbsp='\u00a0'
 const amount=(locale,mln)=>v=>v.toLocaleString(locale,{maximumFractionDigits:mln?1:0})
 // before: the sign of the currency stands before the number, tight without a space.
 // dot: 12.500, otherwise 12 500. percent: Turkish writes %50.
-const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,nth,one=n=>n===1,rounds,table,ending})=>({
+const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,drill,nth,one=n=>n===1,rounds,table,ending})=>({
  // The bottom bar has room for one short word where Polish says „styl życia”.
- nth,one,rounds,life,ending,
+ nth,one,rounds,life,drill,ending,
  money:(v,mln,sign)=>{const n=amount(locale,mln)(v)+(mln?nbsp+million:'');return before?sign+(tight?'':nbsp)+n:n+nbsp+sign},
  dates:(t,keep)=>t
   .replace(new RegExp('(\\d{1,2}) ('+long.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[0][long.indexOf(m)],y,true)))
@@ -62711,7 +62711,7 @@ const grammar78={
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Halve finale','Kwartfinale','Achtste finale','Zestiende finale','Tweede ronde','Eerste ronde'),
   table:{M:'GS',Z:'W',R:'G',P:'V',CK:'CS'}}),
- tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',nth:n=>n+'.',one:()=>true,ending:ending82,
+ tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',drill:'İdman',nth:n=>n+'.',one:()=>true,ending:ending82,
   names:months('Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık','Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'),
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Yarı final','Çeyrek final','Son 16 turu','Son 32 turu','2. tur','1. tur'),
@@ -62890,6 +62890,7 @@ function keep44(name){
  cache.clear();cache.set(name,name)
 }
 const life78=()=>grammar78[state.lang]?.life||'Styl życia'
+const drill82=()=>grammar78[state.lang]?.drill||'Trening'
 function set44(lang,coin,miss){
  state.lang=lang;state.coin=coins44[coin]?coin:'PLN';state.miss=miss||null
  cache.clear()
@@ -62956,7 +62957,7 @@ function watch44(win){
  return {all,origin:n=>shown.get(n)?.[0]??n.data}
 }
 
-return {coins44,langs78,coin44,say44,keep44,life78,set44,now44,nth82,crest44,code44,watch44}
+return {coins44,langs78,coin44,say44,keep44,life78,drill82,set44,now44,nth82,crest44,code44,watch44}
 })();
 modules.names42=(()=>{
 // Careers saved before v42 hold club and competition names as plain text. The
@@ -72009,7 +72010,7 @@ const {names42,names80} = modules.names42;
 const {summerPage40,chronicle40,coach40,styles40} = modules.world40;
 const {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} = modules.world;
 const {terms,eligibility,negotiate} = modules.contracts;
-const {coins44,langs78,life78,set44,keep44,watch44,crest44,code44,say44} = modules.lang44;
+const {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} = modules.lang44;
 const {contrast44,kit44} = modules.ease44;
 const {roles31,asks31,available31,gain31,count31} = modules.transfers31;
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
@@ -72053,7 +72054,7 @@ function star63(){
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
-  return '<nav aria-label="Menu gry">'+['Klub','Trening','Graj',life78(),'Profil'].map((s,i)=>{
+  return '<nav aria-label="Menu gry">'+['Klub',drill82(),'Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
     return btn(id,icon([0,1,2,4,3][i])+s,((page==='league'?'club':page)===id?'active':'')+(!i&&offers43(c).length?' dot43':''))
   }).join('')+'</nav>'

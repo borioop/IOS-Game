@@ -1,4 +1,4 @@
-// v78: Spanish, Brazilian Portuguese, German, French and Italian. The game starts in the
+// v78, v82: Spanish, Brazilian Portuguese, German, French, Italian, Dutch, Turkish and Indonesian. The game starts in the
 // language of the phone, every tab fits a narrow screen without a Polish or an English
 // word, the list in Settings changes the language at once, the match speaks it too.
 // node release78-smoke.cjs [folder for screenshots]
@@ -21,7 +21,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(k+' '+e.message))
   await p.addInitScript(()=>{window.left78=new Set();window.miss44=(t,lost)=>{for(const w of lost)if(/^\p{Ll}{3,}$/u.test(w)&&t.includes(w))window.left78.add(w+' < '+t.slice(0,90))}})
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/')
-  const said=t=>{set44(k,'EUR');return say44(t).toLowerCase()},text=async()=>(await p.locator('body').innerText()).toLowerCase()
+  const low=t=>t.toLocaleLowerCase(k),said=t=>{set44(k,'EUR');return low(say44(t))},text=async()=>(await p.locator('body').innerText()).toLocaleLowerCase(await p.evaluate(()=>document.documentElement.lang))
   assert.equal(await p.evaluate(()=>document.documentElement.lang.slice(0,2)),k)
   assert.ok((await text()).includes(said('Rozpocznij karierę')),k+' first screen');if(dir)await p.screenshot({path:dir+'/'+k+'-1.png'})
   await tap(p,'new');await p.waitForSelector('[name=name]');const made=await look(p);assert.deepEqual([made.lost,made.wide],[[],false],k+' creator');if(dir)await p.screenshot({path:dir+'/'+k+'-2.png',fullPage:true})
