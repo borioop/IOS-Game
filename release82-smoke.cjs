@@ -13,9 +13,12 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   await x.route('http://game.test/**',r=>{const f=new URL(r.request().url()).pathname;r.fulfill({path:web+(f==='/'?'/index.html':f)})})
   await p.goto('http://game.test/');let tall=0
   for(const [i,name] of names.entries()){
-   await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.szatnia.1.1']=JSON.stringify(c);localStorage['ot.lang']=JSON.stringify(l)},[{...c,badgeNotice:[name]},lang]);await p.reload()
-   const strip=p.locator('.rewardToast');await strip.waitFor();await p.waitForTimeout(120)
-   const r=await strip.evaluate(t=>{const s=t.querySelector('strong');return {text:s.textContent,cut:s.scrollWidth>s.clientWidth||s.scrollHeight>s.clientHeight+1,tall:t.offsetHeight,size:parseFloat(getComputedStyle(s).fontSize)}})
+   // The strip leaves by itself after a few seconds; a slow machine may look too late, so it looks again.
+   let r;for(let go=0;go<4&&!r?.size;go++){
+    await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.szatnia.1.1']=JSON.stringify(c);localStorage['ot.lang']=JSON.stringify(l)},[{...c,badgeNotice:[name]},lang]);
+    await p.reload();const strip=p.locator('.rewardToast');await strip.waitFor();await p.waitForTimeout(120)
+    r=await strip.evaluate(t=>{const s=t.querySelector('strong');return {text:s.textContent,cut:s.scrollWidth>s.clientWidth||s.scrollHeight>s.clientHeight+1,tall:t.offsetHeight,size:parseFloat(getComputedStyle(s).fontSize)}}).catch(()=>null)
+   }
    // Letters such as ę come from the second font file, which is 3 px taller.
    if(!i)tall=r.tall
    assert.equal(r.cut,false,w+' '+lang+' '+r.text);assert.ok(r.tall<=tall+4,w+' '+lang+' '+r.text+' '+r.tall+'>'+tall);assert.ok(r.size>=11,w+' '+lang+' '+r.size);if(lang!=='pl')assert.notEqual(r.text,name)
