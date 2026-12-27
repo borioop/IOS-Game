@@ -10,7 +10,8 @@ import {matchDay31} from './weather.mjs'
 import {ahead63} from './last63.mjs'
 import {scene52,trophy52} from './gala52.mjs'
 import {set44,say44,crest44,langs78} from './lang44.mjs'
-import {catalog,top83} from './shop.mjs'
+import {catalog,top83,shopAction} from './shop.mjs'
+import {trophyRoom52} from './scene52.mjs'
 const make=name=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:nations.indexOf(name),tests:[]});sign(c,0);return c}
 const languages=langs78.map(l=>l[0])
 test('v83: 210 national teams, every one on its continent and with a name in ten languages',()=>{
@@ -109,6 +110,12 @@ test('v83: the legacy says how high it goes, and stops there',()=>{
  for(const [n,end] of [['Akademia juniorów','najwyżej +3'],['Fundacja sportowa','najwyżej +10']]){
   assert.equal(top83,10);assert.match(row(n).detail,/^Poziom \d+ z 10 • /);assert.ok(row(n).detail.endsWith(end))
  }
+ for(let i=0;i<12;i++)shopAction(c,'buyLegacyacademy')
+ assert.equal(c.shop.life.academy,10);assert.match(row('Akademia juniorów').detail,/^Poziom 10 z 10/)
+})
+test('v83: a cup won with the country shows the country, a cup of the club shows the club',()=>{
+ const c=make('Senegal');c.archive=[{season:2,team:'Koziołki Poznań',honors:['Mistrzostwa Afryki','Puchar kraju · Polska']}]
+ const room=trophyRoom52(c,s=>'Sezon '+s);assert.match(room,/Mistrzostwa Afryki<\/b><small>Sezon 2 · Senegal</);assert.match(room,/Sezon 2 · Koziołki Poznań</)
 })
 test('v83: a Polish phone starts in Polish, every other unknown one in English',()=>{
  const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8')
