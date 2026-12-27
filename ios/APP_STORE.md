@@ -179,6 +179,7 @@ Zostało:
 - Kluby, rozgrywki, stadiony i zawodnicy są zmyśleni. Barwy, miasta i nazwy „Mistrzostwa świata” i „Mistrzostwa Europy” zostają: herb to zawsze ta sama tarcza z inicjałami, a nazwy mistrzostw opisują rozgrywki. Po angielsku gra pisze „World Championship”, bo „World Cup” zastrzega FIFA. W reklamach i słowach kluczowych nie używać nazw prawdziwych klubów.
 - Nazwa One-Touch: Football Career zostaje decyzją właściciela. W sklepach człon po dwukropku jest przetłumaczony (USA: Soccer Career, dalej hiszpański, portugalski, niemiecki, francuski, włoski i polski), a na ekranie telefonu gra zawsze nazywa się One-Touch.
 - „Eurocopa” to znak UEFA, dlatego gra pisze po hiszpańsku i portugalsku „Campeonato de Europa” i „Campeonato Europeu”. „World Cup”, „Copa do Mundo” i „Coupe du monde” też nie występują.
+- Od paczki 83 można grać dla 210 reprezentacji. Turnieje pozostałych kontynentów mają nazwy opisowe w dziesięciu językach („Mistrzostwa Azji”, „African Championship”). Nie używać „Copa América”, „Gold Cup”, „AFCON”, „Asian Cup” ani nazw federacji, także w opisach sklepów. Przy pierwszej aktualizacji w opisie gry wpisać „210 reprezentacji” zamiast „reprezentacja”.
 
 ## Ocena gry i profile społecznościowe (v70)
 
