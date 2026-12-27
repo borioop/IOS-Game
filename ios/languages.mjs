@@ -235,7 +235,7 @@ KEUZES
 Honderden vragen uit de kleedkamer, van de media en van thuis. Je antwoorden hebben een prijs, en sommige komen jaren later terug.
 
 CARRIÈRE
-Zes landen, 21 competities en meer dan 500 verzonnen clubs. Promotie, degradatie, bekers, de nationale ploeg, transfers, onderhandelingen, blessures en een afscheidswedstrijd. Er zijn meer dan 1100 medailles te winnen.
+Zes landen, 21 competities en meer dan 500 fictieve clubs. Promotie, degradatie, bekers, de nationale ploeg, transfers, onderhandelingen, blessures en een afscheidswedstrijd. Er zijn meer dan 1100 medailles te winnen.
 
 IPHONE EN IPAD
 Je carrière gaat via iCloud mee van het ene naar het andere apparaat. In Game Center wachten 44 prestaties en vier ranglijsten.
@@ -243,7 +243,7 @@ Je carrière gaat via iCloud mee van het ene naar het andere apparaat. In Game C
 EERLIJK SPEL
 Een overwinning kun je hier niet kopen. Een advertentie kan je salaris verdubbelen, als jij dat wilt. Vanaf het tweede seizoen verschijnt er ook één keer per vijf wedstrijden een korte advertentie, en One Touch Pro haalt ze allemaal weg. Het spel werkt offline en zonder account.
 
-Clubs, competities en spelers zijn verzonnen.`},
+Clubs, competities en spelers zijn fictief.`},
 {locale:'tr',name:'One-Touch: Futbol Kariyeri',subtitle:'Futbolcu hayatı simülasyonu',
 keywords:'forvet,gol,penaltı,frikik,şut,çalım,lig,kupa,transfer,teknik direktör,maç,top,oyun,internetsiz',
 promotionalText:'On altı yaşındasın ve altyapı seçmelerinde tek bir şansın var. Gerisi sahada ve saha dışında yaptıklarına bağlı.',

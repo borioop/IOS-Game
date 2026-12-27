@@ -6297,7 +6297,7 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Korner
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Korner bizim! Arkadaşın sağdan ortalıyor, kalabalıkta yükseliyorsun.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} tünelin başında bekliyor. Yıllardır ilk boş hafta sonu.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} tünelin başında bekliyor. Yıllardır ilk boş hafta sonu.
-Przy podpisie miałeś {#} / 10.|İmza attığında {1} / 10 yıldızın vardı.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Bir yıldız daha kazan. İmza attığında {1} / 10 yıldızın vardı.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Beceriler antrenmansız ancak {1} maçtan sonra düşer, normalde {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Vakit ayırmamak {2} yerine {1} puan götürür
 Kontra {#} na {#}|Kontra, {1}’e {2}

@@ -31623,7 +31623,7 @@ Beginnen bij de reactie van het publiek
 Op de beelden zie je een aarzeling vlak voor het balcontact. Hoe vind je je ritme terug?
 Eén stap oefenen zonder bal
 Tempo variëren tegen de keeper
-Van de tribune herinner je je vooral dat ene fluitje. Je krijgt het wedstrijdgeluid op je koptelefoon.
+Van de tribunes is je vooral dat ene gefluit bijgebleven. Je krijgt het wedstrijdgeluid op je koptelefoon.
 Teruggaan naar dat moment
 Vragen om in stilte te oefenen
 Voor de oefenwedstrijd voel je de spanning weer. Je hebt tijd voor één ritueel.
@@ -31682,7 +31682,7 @@ Je foto hangt al in het clubhuis. Er is nog plek voor één zin.
 Je eerste team bedanken
 Iets voor de kinderen schrijven
 Eeuwige rivaal
-Rivaal
+Tegenstander
 is met jou verwikkeld in een nek-aan-nekrace op de ranglijst. Een verslaggever vraagt wie het eerst afhaakt.
 Zijn regelmaat prijzen
 Op jezelf inzetten
@@ -32078,7 +32078,7 @@ Onze spits haalt uit van afstand. Net naast de paal!
 Hun keeper plukt de voorzet van rechts uit de lucht.
 Onze corner wordt door hun verdediging weggewerkt.
 Kopbal over de lat.
-Snelle counter, maar de buitenspeler stond buitenspel.
+Snelle counter, maar de vleugelspeler stond buitenspel.
 Omhaal! De bal vliegt hoog over het doel.
 Knal van afstand! De keeper bokst hem tot corner.
 Een-tweetje op links. De laatste pass is te hard.
@@ -32251,7 +32251,7 @@ Duels met een goal of assist
 Duels met een 8,0 of hoger
 „Ik knip elk verslag uit de krant waar jij in staat. Er is nog een half plakboek over.”
 Grote avonden
-„Mama is strenger voor je dan de kranten. Zorg dat ze ze gelijk moet geven.”
+„Mama is strenger voor je dan de krant. Zorg dat ze de krant gelijk moet geven.”
 twee keer
 drie keer
 vier keer
@@ -32404,7 +32404,7 @@ Na de training bij hem blijven
 De aanvoerder om steun vragen
 Gesprek met de staf voorstellen
 Over je eigen twijfels vertellen
-Op de zender
+In de uitzending
 Een verslaggever vraagt wat je vanaf de tribune niet ziet.
 Op de radio vragen ze naar jouw weg naar het eerste elftal.
 De presentator vraagt wat jou rustig houdt in de slotfase.
@@ -32576,7 +32576,7 @@ Naast de aanvoerder zitten
 Helpen met de bagage
 De aanvoerder verklapt dat nieuwelingen de route van de ochtendwandeling uitzetten. Deze keer regent het.
 Een kort rondje uitzetten
-Losmaken in het hotel voorstellen
+Activatie in het hotel voorstellen
 De materiaalman is je hulp met de tassen niet vergeten. Je mag kiezen uit twee trainingsnummers.
 Het nummer van je debuut kiezen
 Een junior laten voorgaan
@@ -32586,7 +32586,7 @@ Met allebei gaan praten
 De volgorde met de staf bepalen
 Na het gesprek willen ze allebei een variant met z’n tweeën proberen. Alleen nog iemand voor de muur.
 In de muur staan
-Repetitie met de reserves regelen
+Oefensessie met de reserves regelen
 De lijst met nemers is klaar. Een van de afvallers wil weten hoe hij erop komt.
 Een precisietest afspreken
 Hem trainingsbeelden laten zien
@@ -32610,9 +32610,9 @@ Je eerste balcontact beschrijven
 In de doos vind je een briefje met doelen van voor je debuut. Eén punt staat nog open.
 Nieuw plan toevoegen
 De lijst aan je vriend laten zien
-Weer in looppas
+Weer aan het lopen
 Voor het eerst sinds je blessure maak je een hele training af. De fysiotherapeut stelt een extra test voor.
-Wendingen testen
+Wendbaarheid testen
 Voor rustig herstel kiezen
 De test toont een klein verschil tussen je benen. De staf plant de volgende week.
 Balansoefeningen toevoegen
@@ -32692,7 +32692,7 @@ Hem uitnodigen voor de opening
 De bank aan het museum schenken
 Tegendraads
 De trainer knipt uit de bespreking het stuk waarin jij je eigen keuze verdedigt.
-Een gesprek onder vier ogen vragen
+Om een gesprek onder vier ogen vragen
 Het team vertellen dat je het er niet mee eens bent
 De trainer geeft je tien minuten om het alternatief te laten zien.
 Een oefening leiden
@@ -32700,7 +32700,7 @@ Beelden meebrengen
 Je ploeggenoten willen je op de persconferentie steunen.
 Zelf de verantwoordelijkheid nemen
 Om een teambespreking vragen
-Van de eerste rij
+Vanaf de eerste rij
 De fans maken een vak klaar voor kinderen die voor het eerst naar een wedstrijd komen.
 Welkomstwoord opnemen
 Een stadiontour organiseren
@@ -32927,7 +32927,7 @@ Mijn transfers
 Getekende contracten
 Premie uitbetaald
 Loyaliteitspremie
-Duels voor de club
+Clubwedstrijden
 eruit
 per wedstrijd
 Grote kans
@@ -32954,7 +32954,7 @@ Salaris ongewijzigd
 Huurcontract tekenen
 Gesprekken afronden
 Club kiezen
-Je hebt een bod
+Er ligt een bod
 Biedingen
 Reputatie
 Gewilde naam
@@ -33028,8 +33028,8 @@ cijfers gewogen met de landencoëfficiënt.
 Geen cijfers in deze ranglijst.
 Seizoensarchief
 Historie
-Totaalscore
-Eén balcontact beslist je carrière
+Algemeen niveau
+Eén balcontact beslist over je carrière
 Carrière beginnen
 Clubaanvoerder
 Duel simuleren
@@ -33086,7 +33086,7 @@ Volgende training na de volgende speelronde.
 Proeftraining
 Academie
 Kost 18%
-De proeftraining zit erop. Speel het oefenduel om biedingen van clubs te krijgen.
+De proeftraining zit erop. Speel het oefenduel om contractaanbiedingen van clubs te krijgen.
 Oefenduel starten
 Drie pogingen per vaardigheid. Tot slot speel je een oefenduel.
 Eén sessie per speelronde. De energie gaat er bij de start af. Je potentieel groeit na goede seizoenen.
@@ -33172,7 +33172,7 @@ Jouw kleedkamer
 Je vrije avond zit erop
 Avond met een ploeggenoot
 Ploeggenoot kiezen
-Jouw ploeggenoten
+Je team
 Studie
 Je vrije avond zit erop.
 De volgende komt na de wedstrijd.
@@ -33220,7 +33220,7 @@ Nieuwe prestaties
 Volgende medailles
 Andere gebeurtenissen
 Extra argument bij onderhandelingen
-Aantrekkelijk voor sponsors
+Uitstraling bij sponsors
 stijlpremie
 Persoonlijkheid
 laatste 10 wedstrijden
@@ -33450,7 +33450,7 @@ Oma meteen bellen
 Oma kent alle opstellingen van de competitie. In een dik schrift noteert ze je goals met pen en je missers met potlood.
 Elke bladzijde signeren
 Samen de laatste wedstrijd bijschrijven
-Kleine zusje
+Je kleine zusje
 Zuza heeft zich aangemeld voor haar eerste training. Ze wil jouw nummer op haar rug.
 Haar naar het veld brengen
 Haar eerste schoenen kopen
@@ -33972,10 +33972,10 @@ Telefoon vandaag uitzetten
 Avonden met z’n tweeën
 De laatste pass
 Na de training laat een jonge spits je drie acties zien waarin hij vrij stond. Hij wil vaker de bal.
-De opbouw op je nemen
+De spelverdeling op je nemen
 Samen loopacties oefenen
 Tweede kans
-De fysiotherapeut zet je eerste wedstrijden na het herstel in de agenda. Ze stelt een logboek voor je belasting voor.
+De fysiotherapeut zet je eerste wedstrijden na het herstel in de agenda. Ze stelt voor om je belasting in een logboek bij te houden.
 Energie overhouden
 Je op je herstel richten
 Wedstrijden met min. 40% energie over
@@ -34051,7 +34051,7 @@ Je ploeggenoten mee het podium op nemen
 De verslaggever komt terug met een leeg stembiljet. „Welke wedstrijd moet ik de kinderen laten zien?”
 De aanvoerder draait de herhalingen van jouw tackles. De jonge verdedigers vragen om een les.
 Duelanalyse voor het team bestellen
-Op de bespreking laten zien hoe je staat
+Je positionering tonen bij de bespreking
 De aanvoerder tekent een gat in de dekking op het bord. Aan jouw kant pakte weer niemand de bal af.
 Na jouw assist rent de buitenspeler als eerste op je af om je te bedanken. Hij wil dit moment bewaren.
 Hem een ingelijste foto geven
@@ -34261,7 +34261,7 @@ trekt wit weg. Gisteren heb jij zijn ringtone verwisseld.
 Meteen bekennen
 Je gezicht in de plooi houden
 Dezelfde positie
-Na de wedstrijd:
+Na de wedstrijd
 geeft je een bidon. Jij speelt op zijn positie en hij zat op de bank toe te kijken.
 Vragen wat hij anders zou doen
 Zeggen dat je voor je plek moet knokken
@@ -34299,7 +34299,7 @@ Het lek
 Jullie opstelling stond twee uur voor de bespreking al online. De trainer zet een mandje op tafel en vraagt om de telefoons.
 Die van jou als eerste inleveren
 Om een gesprek zonder trainer vragen
-Op de gang:
+Op de gang
 biecht het je fluisterend op. Hij stuurde een foto van de opstelling naar zijn broer, en die naar zijn hele klas.
 Samen naar de trainer gaan
 In de kleedkamer regelen
@@ -34344,7 +34344,7 @@ De trainer meenemen naar de studio
 Een lege lijst
 In de gang van de club hangen portretten van het hele team. Onder jouw naam hangt een lege lijst, want je antwoordt de fotograaf nooit.
 Hem leeg laten
-Er een tekening van een kind van de tribune in doen
+Er een tekening van een jonge fan in doen
 brengt een taart in de vorm van jouw schoen de kleedkamer in.
 kwam helemaal van
 kwam over van
@@ -34521,7 +34521,7 @@ Schoenmaker
 Levensduur
 Repareren
 uitstraling
-Hoe aantrekkelijk je bent voor merken, hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 10 wedstrijden. Het bedrag hangt af van je salaris en het merk. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 vervallen de deals. Je eerste deal geeft minstens 55.
+Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 10 wedstrijden. Het bedrag hangt af van je salaris en het merk. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 vervallen de deals. Je eerste deal geeft minstens 55.
 reizen
 Doel gehaald
 per wedstrijd
@@ -34611,7 +34611,7 @@ Het hele land kijkt uit naar deze wedstrijd
 Kampioenswedstrijd
 Nog één goede avond en de titel is binnen
 Promotieduel
-Jullie zijn één stap van een hogere competitie
+Nog één stap naar een hogere competitie
 Degradatieduel
 Een nederlaag kan jullie degradatie betekenen
 Nog één tegenstander tot de finale
@@ -34741,8 +34741,8 @@ Helpen met sorteren
 Een school organiseert een sportdag.
 Les over rust nemen opnemen
 De tribune heeft een lied voor je bedacht.
-Voor het vak bedanken
-Het in de spelersbus zingen
+Het vak bedanken
+In de spelersbus zingen
 De voetbalschool komt ballen tekort voor het toernooi van zaterdag.
 Set ballen kopen
 De analist heeft beelden van je laatste passes klaargezet.
@@ -34773,12 +34773,12 @@ Verhaal
 Relaties
 Vaardigheden
 Carrière
-Duel
+Wedstrijd
 Brons
 Zilver
 Goud
 Platina
-Stage doorstaan
+Proef doorstaan
 Drie aanbiedingen krijgen
 Contract tekenen
 Nationale ploeg
@@ -34788,20 +34788,20 @@ Eerste zege
 Conflict oplossen
 Carrièregoals
 Carrière-assists
-Goals per duel
-Assists per duel
+Goals in één duel
+Assists in één duel
 Duels met een goal en een assist
 Scoringsreeks
 Assistreeks
-Goals per seizoen
-Assists per seizoen
+Goals in één seizoen
+Assists in één seizoen
 Snelheid
 Techniek
 Inzicht
 Vrije trap
 Veelzijdigheid
 Afgeronde verhalen
-Duels in je carrière
+Carrièrewedstrijden
 Seizoenen als prof
 Sterniveau
 Trainingssessies
@@ -34839,10 +34839,10 @@ Hechte banden
 Lange verhalen
 Vrienden voor jaren
 Geen verkeerde pass (min. 3)
-Assist en tackle in één duel
+Assist en tackle in één wedstrijd
 Kopgoals
 Goals uit volleys
-Met de band op het veld
+Met de aanvoerdersband
 Duels met minstens 2 assists
 Chemie bij de club
 Chemie nationale ploeg
@@ -34872,7 +34872,7 @@ Vechten voor een basisplaats
 Vanaf minuut 1, de trainer kijkt mee
 Invaller
 Begint op de bank
-Verre reserve
+Derde keus
 Korte invalbeurten
 Zulke cijfers kun je niet negeren.
 Een topscorer past precies in ons plan voor de aanval.
@@ -35011,7 +35011,7 @@ Laat ze volgende wedstrijd de sportpagina maar openslaan
 Welke krant?
 Die grap heb ik aan mezelf te danken
 Ja. Ik lig er wakker van
-Interview op de bank
+Interview vanaf de bank
 De meeste wedstrijden zie je vanaf de bank. Hoe ga je daarmee om?
 Ik moet beter trainen
 Slecht
@@ -35066,7 +35066,7 @@ We gaan in een kring zitten en niemand zegt iets
 Ik poets zelf mijn schoenen, net als in de jeugd
 Interview na afloop
 Jullie winnen met één goal verschil en jij bent je stem kwijt. Wie stond er zo te schreeuwen?
-Heel de defensie
+De hele verdediging
 Ik. Van angst
 Meeuwen boven het stadion
 De trainer. Ik herhaalde het alleen
@@ -35156,7 +35156,7 @@ Geen Europees voetbal
 Nieuw seizoen
 Huidig seizoen
 Geplaatst
-Bekerwinnaar
+Winnaar
 Ligt eruit
 Door naar de 1/8 finale
 finale
@@ -35268,7 +35268,7 @@ One Touch • Kleedkamer
 Tik om door te spoelen
 Opnieuw
 Acties
-Live commentaar
+Livecommentaar
 Kies een actie om te oefenen
 Kies een actie
 De nieuwe wedstrijd begint met de gekozen situatie. Elke tik geeft een andere opstelling van de spelers.
@@ -35338,7 +35338,7 @@ salaris
 techniek
 snelheid
 inzicht
-vrije trap
+vrije trappen
 familie
 zeges
 behaald
@@ -35466,7 +35466,7 @@ Normaal aantal kansen, normale inspanning
 Tot twee kansen meer, sneller lopen, trainer +1, energie +45%
 Inzet
 Schoenen voor dit duel
-Duels over
+Wedstrijden over
 Onbeperkt
 geef de bal na het schot effect met je vinger
 Je positie bepaalt wat je op het veld doet. Een aanvaller schiet vooral, een buitenspeler dribbelt en geeft voorzetten, een middenvelder verdeelt het spel met passes en een verdediger verovert de bal en kopt.
@@ -35894,8 +35894,8 @@ Met hem afspreken
 Deze keer bleef het niet bij beloften
 De trainer zag jullie door het raam van het café
 Het kaartje aan je eigen zaakwaarnemer geven
-Sneller omhoog dan de bank
-De club promoveerde sneller dan de bankrekening. De voorzitter vraagt jullie op de premie te wachten.
+Sneller omhoog dan de clubkas
+De club ging sneller omhoog dan zijn bankrekening. De voorzitter vraagt jullie nog even op de premie te wachten.
 Wachten
 De voorzitter betaalt de promotiepremie alsnog uit
 Nu om je geld vragen
@@ -35931,7 +35931,7 @@ Je kreeg er zelfs één punt gratis bij
 De cover ging naar de keeper
 Je plek aan een clublegende geven
 Een duel waarin niemand verdedigt
-De all-starwedstrijd valt op je rustdag. Ze betalen goed en niemand verdedigt er.
+De sterrenwedstrijd valt op je rustdag. Ze betalen goed en niemand verdedigt er.
 Hele duel spelen
 Eén helft voor het goede doel spelen
 Thuisblijven
@@ -36053,8 +36053,8 @@ Dat regelt het seizoen
 Een voet op karton
 De fysiotherapeut tekent je voet over op een stuk karton. De nieuwe zolen moet je nog inlopen.
 Ze gaan dragen
-Longen als een klok
-De uitslag van de keuring: longen als een klok, ijzer iets onder de norm.
+Paardenlongen
+De uitslag van de keuring: paardenlongen, ijzer iets onder de norm.
 Eten volgens de lijst van de dokter
 Oma om rode bieten vragen
 De stand wel, de minuut niet
@@ -36134,7 +36134,7 @@ Gaan en spelen
 De bondscoach gewoon om rust vragen
 De bondscoach waardeert je eerlijkheid
 Aan de andere kant van de lijn blijft het lang stil
-Pijn melden
+Pijn voorwenden
 Niemand vraagt iets
 Iemand heeft je op de fiets gefilmd
 De opstelling, een uur eerder
@@ -36229,7 +36229,7 @@ Goals als antwoord
 Hem vragen de radio uit te zetten
 Wie speelt er achterin?
 De centrale verdediger is geschorst. De trainer vraagt of je wat verder naar achteren wilt spelen dan normaal.
-Lager spelen
+Achterin spelen
 Voorin blijven
 Zeventien jaar en handschoenen
 De keeper heeft griep. Zijn vervanger is een jongen van zeventien, die gisteren nog proefexamen deed.
@@ -36471,7 +36471,7 @@ De clubs zijn er al uit. Alleen jouw handtekening ontbreekt nog.
 De klok tikt. De papieren liggen klaar, je hoeft alleen nog te tekenen.
 Openingstreffers
 Winnende goals
-Goals per lob
+Goals met een lob
 Goals uit een scherpe hoek
 Goals na een solo
 Bal veroveren en scoren in één actie
@@ -36484,9 +36484,9 @@ Assists uit vrije trappen
 Assists uit voorzetten
 Passes van min. 25 meter
 Aangekomen voorzetten
-Aangekomen passes per duel
+Aangekomen passes in één duel
 Geslaagde dribbels
-Geslaagde dribbels per duel
+Geslaagde dribbels in één duel
 Kopballen op doel
 Vrije trappen op doel
 Penalty’s op rij raak
@@ -36566,7 +36566,7 @@ Rubriek compleet
 Medaillepremies
 In termijnen betalen
 Wat nu?
-Loopt hij goed?
+Loopt het goed?
 Beloning per medaille
 De club zoekt een huurclub of een nieuw team voor je
 „We zoeken een club waar je aan spelen toekomt. Je kunt me nog op andere gedachten brengen. Het liefst met een goal.”
@@ -36960,10 +36960,10 @@ Vrije trappen en penalty’s
 kalmte +6, één vaardigheid zakt niet
 energie na drie wedstrijden, blessure een week korter
 voor elke wedstrijd
-Je drankjessponsor geeft je 20% korting.
+Je drankensponsor geeft je 20% korting.
 Tray sportdrank
 Vijf voor de prijs van vier
-Hoe aantrekkelijk je bent voor merken, hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
+Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
 Merk beledigd
 terug over
 Elk item heeft een eigen klein effect. Moraal door items stijgt tot hoogstens
@@ -37308,15 +37308,15 @@ Op twee toestellen staan verschillende versies van deze carrière. Kies met welk
 Carrières, instellingen en resultaten staan op je toestel. Gebruik je iCloud, dan gaat er ook een kopie van je carrières naar je eigen iCloud-account, zodat je op een ander toestel verder kunt spelen. De uitgever van de game heeft er geen toegang toe. De kopie zet je uit in de Instellingen van de game. Met de game verwijder je ook de carrières van je toestel. De kopie verwijder je in de iCloud-instellingen.
 Is Game Center actief op je toestel, dan geeft de game je behaalde prestaties en vier getallen door aan Apple: carrièregoals, goals per seizoen, verste goal en prijzen. Wie ze ziet, stel je in Game Center in. Zonder Game Center werkt de game precies hetzelfde.
 Meldingen zet je zelf aan. Je toestel maakt ze, zonder server en zonder internet.
-Hoogstens drie nadat je de game verlaat: een wedstrijd of de dagtaak, iets wat nog openstaat en één uitnodiging. Daarna stilte.
-Dagtaak
+Hoogstens drie nadat je de game verlaat: een wedstrijd of de dagopdracht, iets wat nog openstaat en één uitnodiging. Daarna stilte.
+Dagopdracht
 Goal of assist
 Een zege
 Taken deze week
 van de 3
 een sportdrank in je tas
-Drie dagtaken in één week
-Dagtaak gedaan
+Drie dagopdrachten in één week
+Dagopdracht gedaan
 Welkom terug
 Wacht op jou
 Naar de kleedkamer
@@ -37342,7 +37342,7 @@ In het onderdeel Leven, onderaan: met je naasten, met een ploeggenoot of aan je 
 Los 2 schoten op doel
 Train voor 3 sterren
 Doe het op het tabblad Training: drie geslaagde pogingen van de drie.
-Speel 2 duels
+Speel 2 wedstrijden
 De uitslag maakt niet uit.
 Win een duel
 Pak de zege
@@ -37390,7 +37390,7 @@ Je speelt door ondanks je afscheid
 De thuisploeg geeft je een shirt met de handtekeningen van beide teams.
 De speaker van de tegenstander leest je cijfers voor. De tribunes luisteren in stilte en klappen dan.
 Hun aanvoerder wil voor de aftrap met je op de foto.
-Een ballenjongen houdt een kartonnetje omhoog: „Bedankt voor al die wedstrijden”.
+Een ballenjongen houdt een kartonnetje omhoog: „Bedankt voor het voetbal”.
 Op de tribune hangt een uitvergroot stuk uit je brief. Je oude fans applaudisseren.
 Je oude fans zijn je ereronde niet vergeten. Er klinkt geen gefluit, maar applaus.
 Dit kan je laatste wedstrijd voor eigen publiek zijn. Het hele stadion staat.
@@ -37804,7 +37804,7 @@ Hoogtekamp
 Analysecentrum
 Herstelcentrum
 Eigen trainingscomplex
-Aantrekkelijkheid door items stijgt hoogstens met
+Uitstraling door items stijgt hoogstens met
 Volgende seizoenen: nog
 en nog
 Uitslag heenwedstrijd
@@ -37839,8 +37839,8 @@ Zaufanie {#} do {#}|Vertrouwen: {1} tot {2}
 Do zdobycia {#} do {#}|Te winnen: {1} tot {2}
 Średnia ocen {#} robi wrażenie na naszych skautach|Een gemiddeld cijfer van {1} maakt indruk op onze scouts
 Średnia ocen {#} robi wrażenie na naszych skautach.|Een gemiddeld cijfer van {1} maakt indruk op onze scouts.
-Do odznaki „{}” brakuje {#} medalu.|Nog {2} medaille tot het embleem „{1}”.
-Do odznaki „{}” brakuje {#} medali.|Nog {2} medailles tot het embleem „{1}”.
+Do odznaki „{}” brakuje {#} medalu.|Nog {2} medaille tot de badge „{1}”.
+Do odznaki „{}” brakuje {#} medali.|Nog {2} medailles tot de badge „{1}”.
 Do kolejnej gwiazdki brakuje: {}|Nog nodig voor de volgende ster: {1}
 1. lub 2. liga|1e of 2e divisie
 1. liga|1e divisie
@@ -37849,7 +37849,7 @@ Po zeszłym sezonie chce forów: {#} na start.|Na vorig seizoen wil hij een voor
 {#} z {#}|{1} van {2}
 poziom {#} z {#}|niveau {1} van {2}
 Ukończ testy na trzy gwiazdki|Rond de proeftraining af met drie sterren
-Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Nauwkeurigheid {1} van {2} ptn, training {3}%, herstel {4}% energie
+Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisie {1} van {2} punten, training {3}%, herstel {4}% energie
 od {#} mecz bez spotkania, więź słabnie|{1} wedstrijd niet gezien, de band wordt zwakker
 od {#} mecze bez spotkania, więź słabnie|{1} wedstrijden niet gezien, de band wordt zwakker
 od {#} meczów bez spotkania, więź słabnie|{1} wedstrijden niet gezien, de band wordt zwakker
@@ -37929,7 +37929,7 @@ Poznaliście się w klubie {}.|Jullie leerden elkaar kennen bij {1}.
 od sezonu {#}|sinds seizoen {1}
 Od sezonu {#}|Vanaf seizoen {1}
 Wchodzisz w {#}′|Je valt in: {1}′
-występ nr {#}|{1o} optreden
+występ nr {#}|{1o} wedstrijd
 Oceny od {#}|Cijfer {1} of hoger
 Oceny od {#} {#}/{#}|Cijfer {1} of hoger {2}/{3}
 Potrzebujesz argumentu o sile co najmniej {#}|Je hebt een argument van minstens {1} nodig
@@ -37944,11 +37944,26 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Corner
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Corner voor ons! Een ploeggenoot geeft voor van rechts en jij springt op in de drukte.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} staat bij de tunnel te wachten. Het eerste vrije weekend in jaren.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} staan bij de tunnel te wachten. Het eerste vrije weekend in jaren.
-Przy podpisie miałeś {#} / 10.|Bij de ondertekening had je {1} / 10.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Verdien nog een ster. Bij de ondertekening had je {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Vaardigheden zakken pas na {1} wedstrijden zonder training, niet na {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tijdgebrek kost {1} pt in plaats van {2}
 Kontra {#} na {#}|Counter, {1} tegen {2}
 Drybling {#} na {#}|Dribbel 1 tegen 1
+Po urazie {} kładzie przed tobą pusty kalendarz. Od czego chcesz zacząć powrót?|Na je blessure legt {1} een lege kalender voor je neer. Waarmee wil je je comeback beginnen?
+Na korytarzu {} przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|Op de gang biecht {1} het je fluisterend op. Hij stuurde een foto van de opstelling naar zijn broer, en die naar zijn hele klas.
+{#} goli w sezonie|{1} goals in één seizoen
+Rywal: {}. Trener ustala skład.|Tegenstander: {1}. De trainer maakt de opstelling.
+Rywal: {}. Szatnia czeka na ciebie.|Tegenstander: {1}. De kleedkamer wacht op je.
+Siła {#}|{1<15?Kracht:Sterkte} {1}
+siła {#}|{1<15?kracht:sterkte} {1}
+Morale po meczu {#} przez {#} występów|Moraal {1} na elke wedstrijd, {2} wedstrijden lang
+Energia po meczu {#}|Energie {1} na elke wedstrijd
+Regeneracja po meczu {#}|Herstel {1} na elke wedstrijd
+Energia {#} po meczu|Energie {1} na de wedstrijd
+Po meczu {} podaje ci bidon. Grasz na jego pozycji, a on oglądał to z ławki.|Na de wedstrijd geeft {1} je een bidon. Jij speelt op zijn positie en hij zat op de bank toe te kijken.
+Za sukces {} i zaufanie {#}. Za porażkę zaufanie {#}.|Gelukt: {1} en vertrouwen {2}. Mislukt: vertrouwen {3}.
+energia po meczu {#}|energie {1} na elke wedstrijd
+{#} morale po meczu|{1} moraal na elke wedstrijd
 w wypłacie +{#}|+{1} bij je salaris
 Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta.|Een aanvaller moet scoren, een vleugelspeler goals en assists verzamelen, een middenvelder assists geven en een verdediger de nul houden.
 Liczy się tylko liga.|Alleen de competitie telt.
@@ -44312,7 +44327,7 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Korner
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Korner bizim! Arkadaşın sağdan ortalıyor, kalabalıkta yükseliyorsun.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} tünelin başında bekliyor. Yıllardır ilk boş hafta sonu.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} tünelin başında bekliyor. Yıllardır ilk boş hafta sonu.
-Przy podpisie miałeś {#} / 10.|İmza attığında {1} / 10 yıldızın vardı.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Bir yıldız daha kazan. İmza attığında {1} / 10 yıldızın vardı.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Beceriler antrenmansız ancak {1} maçtan sonra düşer, normalde {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Vakit ayırmamak {2} yerine {1} puan götürür
 Kontra {#} na {#}|Kontra, {1}’e {2}
@@ -44394,7 +44409,7 @@ Ceritakan ancang-ancangmu
 Mulai dari reaksi tribun
 Di rekaman kamu terlihat ragu tepat sebelum menendang. Bagaimana kamu menemukan ritmemu lagi?
 Latih satu langkah tanpa bola
-Ubah tempo saat lawan kiper
+Ubah tempo bersama kiper
 Dari tribun, yang kamu ingat cuma satu siulan. Lewat headphone, kamu mendengarkan lagi suara laga itu.
 Kembali ke momen itu
 Minta latihan tanpa suara
@@ -44450,7 +44465,7 @@ Pandu tur keliling kampung
 Bertahun-tahun kemudian para junior bertanya, maukah kamu kembali sebagai pelatih setelah gantung sepatu.
 Usulkan kamp musim panas
 Kenalkan mentormu ke mereka
-Fotomu sudah terpajang di dinding rumah klub. Masih ada tempat untuk satu kalimat.
+Fotomu sudah terpajang di dinding gedung klub. Masih ada tempat untuk satu kalimat.
 Ucapkan terima kasih ke tim pertama
 Tulis pesan untuk anak-anak
 Rival abadi
@@ -44534,7 +44549,7 @@ Mulai dari latihan berpasangan
 Rekan-rekan tetap menyisakan kursimu di bus walau kamu absen. Bagaimana kamu berterima kasih?
 Bantu analisis lawan
 Temani pemain cadangan usai laga
-Kembali ke rumput, kamu mendapat grafik beban latihan. Satu bagian ditandai merah.
+Setelah kembali merumput, kamu mendapat grafik beban latihan. Satu bagian ditandai merah.
 Atur konsultasi tambahan
 Bahas dengan pelatih
 Seorang suporter dengan cedera serupa bertanya cara mengatasi keraguan.
@@ -44729,7 +44744,7 @@ jeda latihan
 pengalaman dari laga
 Ban kapten
 +100 zł dalam bayaran
-Duel dengan pemuncak top skor
+Duel dengan top skor sementara
 Janji yang ditepati
 Penghargaan dan beasiswa
 Duet dengan kapten
@@ -44772,7 +44787,7 @@ Aku berpose untuk foto di gerbang
 Kamu kebagian memilih musik untuk pemanasan pertama.
 Aku kumpulkan usulan dari tim
 Aku tentukan ritmenya dengan staf
-Aku pilih lagu kebangsaan tribun
+Aku pilih anthem suporter
 Latihan terbuka pertama sudah selesai. Masih kuat untuk apa lagi?
 Aku adakan lomba tembak mistar
 Aku latih kaki lemahku bareng pelatih
@@ -44861,7 +44876,7 @@ Umpan terobosan ke belakang bek. Kiper lebih cepat.
 Umpan silang mendatar melintasi kotak penalti. Tak ada yang menyambut.
 Tendangan bebas dari samping. Sundulan bek tengah kita tepat ke pelukan kiper.
 Winger menusuk ke tengah dan menembak. Diblok.
-Bola direbut di area lawan, langsung ditembak. Kiper baru lengket di tangkapan kedua.
+Bola direbut di area lawan, langsung ditembak. Kiper mengamankannya di usaha kedua.
 Kita menuntut penalti. Wasit menyuruh laga jalan terus.
 Lawan menyerang dari kiri, kiper kita menyelamatkan.
 Tembakan lawan dari dua puluh meter, jauh di atas mistar.
@@ -44913,7 +44928,7 @@ Pelatih memasukkan penyerang tambahan.
 Tribun mendorong kita maju. Kita butuh gol!
 Bola panjang ke kotak penalti. Kita mengejar gol penyeimbang!
 Kita menjaga keunggulan. Lawan makin naik menekan.
-Pelatih memasukkan bek dan menyuruh tim menjaga garis.
+Pelatih memasukkan bek dan menyuruh tim menjaga garis pertahanan.
 Kita menahan bola di pinggir lapangan. Waktu berpihak kepada kita.
 Lawan mengerahkan semua pemain untuk menyerang!
 Satu gol akan menentukan laga ini.
@@ -45190,7 +45205,7 @@ Ceritakan kesalahan pertamamu
 Istirahat
 Bus tim tiba larut malam. Pagi ini kamu libur.
 Di kamp latihan ada satu sore yang kosong.
-Hujan membatalkan latihan di rumput. Bagaimana kamu beristirahat?
+Latihan di lapangan batal karena hujan. Bagaimana kamu beristirahat?
 Fisioterapis menyarankan hari yang lebih santai.
 Di hotel kamu punya beberapa jam tanpa kegiatan.
 Kamu dapat libur setelah sepekan latihan intensif.
@@ -45204,7 +45219,7 @@ Sebelum laga uji coba, staf pelatih menjajal skema baru sepak pojok.
 Di lapangan samping berlangsung latihan duel satu lawan satu.
 Pelatih mengadakan lomba akurasi singkat.
 Tersisa lima belas menit untuk melatih kaki lemahmu.
-Di akhir sesi pelatih mengusulkan beberapa ulangan main satu sentuhan.
+Di akhir sesi pelatih mengusulkan beberapa repetisi main satu sentuhan.
 Selesaikan set penuh
 Bantu yang termuda
 Utamakan pemulihan
@@ -45416,7 +45431,7 @@ Suara ruang ganti
 Dua rekan bertengkar soal penjagaan. Keduanya ingin kamu angkat bicara.
 Gambar pembagian zona
 Biarkan kiper bicara
-Para bek menempel sketsamu di loker. Tinggal butuh kode untuk bertukar penjagaan.
+Para bek menempelkan sketsamu di loker. Tinggal butuh kode untuk bertukar penjagaan.
 Sepakati kode singkat
 Latih pertukarannya usai latihan
 Untuk pertama kalinya kiper memimpin arahan. Tak ada yang menyela.
@@ -45547,7 +45562,7 @@ jangan biarkan lawan lewat
 Penalti
 Voli
 bola jatuh di depan kotak penalti
-Fatal
+Buruk sekali
 Gagal
 Biasa
 Bagus
@@ -45741,7 +45756,7 @@ Minat klub
 laga
 Belum ada yang mengenalmu.
 Musim baru saja bergulir. Pemandu bakat masih ingat musim lalu.
-tenaga
+kekuatan
 Mainkan tiga laga liga. Setelah itu pemandu bakat pertama akan muncul.
 Siapa yang bisa merekrutku?
 Tawaran ditentukan oleh catatanmu di liga, rata-rata rating, level kompetisi, penghargaan, dan usia. Tidak ada batas OVR. Klub besar bisa datang untuk pencetak gol hebat dari liga bawah, tapi awalnya menaruhnya di bangku cadangan. OVR menentukan peran yang dijanjikan, sedangkan peraih Bola Kristal selalu masuk starting XI.
@@ -45774,9 +45789,9 @@ Leg kedua
 Leg pertama
 Dua timnas terbaik dari tiap grup lolos ke turnamen. 14 tim dari luar Eropa akan bergabung.
 Tiga timnas terbaik dari tiap grup dan lima peringkat keempat terbaik lolos.
-Kemenangan
+Juara
 Selesai
-Bertahan
+Masih bertahan
 Tersingkir
 Laga dimainkan
 Hasil kita
@@ -45800,7 +45815,7 @@ catatan dibobot dengan koefisien negara.
 Belum ada hasil di peringkat ini.
 Arsip musim
 Sejarah
-Rating umum
+Nilai keseluruhan
 Satu sentuhan menentukan karier
 Mulai karier
 Kapten klub
@@ -45868,7 +45883,7 @@ Hari pertama
 Pilihanmu
 Wawancara
 Pilih sikap
-Bersambung
+Kelanjutan
 Dilema
 Media
 Di dalam tim
@@ -45936,7 +45951,7 @@ Kamu rindu rumah. Semangat −1 usai laga, sampai kamu menguasai bahasanya, memb
 Bagaimana cara kerja waktu luang?
 Di antara dua laga kamu punya satu malam bebas: untuk orang terdekat, untuk rekan setim, atau untuk belajar. Ikatan dengan keluarga melemah setelah 8 laga tanpa bertemu, dengan Igor setelah 10, dan dengan pasangan setelah 4. Di angka nol, hubungan berakhir.
 Mulai usia 18 tahun dan 65 poin kalian bisa tinggal bersama. Setelah dua musim dan dengan 85 poin kamu bisa melamar. Pernikahan memberi 2 poin semangat usai laga.
-Kepribadian juga mengubah hidupmu: si Loyal punya 4 laga lebih lama sebelum ikatan melemah, dan si Pekerja keras belajar tanpa kehilangan energi.
+Kepribadian juga mengubah hidupmu: si Loyal punya waktu 4 laga lebih lama sebelum ikatan melemah, dan si Pekerja keras belajar tanpa kehilangan energi.
 Kalian sudah kenal dari klub sebelumnya
 Di klub sejak musim
 Dia akan mengingatmu saat pindah ke klub yang lebih besar
@@ -46016,7 +46031,7 @@ nonaktif
 Peluit akhir
 Janji ditepati
 Laga terakhir
-Siapa yang datang berpamitan
+Siapa yang datang melepasmu
 Setelah peluit akhir
 Simpanan ini akan masuk galeri di perangkat ini. Kamu tidak bisa lagi bermain dengan pemain ini.
 Akhiri dan simpan rekor
@@ -46059,7 +46074,7 @@ Kembali
 Tuntaskan dulu seleksi dan laga uji coba
 Selesaikan laga
 Ambil keputusan dulu
-Meluncur di lutut
+Meluncur dengan lutut
 Sejak awal karier
 Joget di bendera sudut
 gol sepanjang karier
@@ -46093,7 +46108,7 @@ Malam biasa memberi 3 poin lebih banyak
 Ambisius
 Dia punya kalendernya sendiri. Hubungan baru melemah setelah 6 laga tanpa bertemu
 Spontan
-Jalan keluar dan liburan memberi 4 poin lebih banyak
+Jalan-jalan dan liburan memberi 4 poin lebih banyak
 Kurang waktu memotong 1 poin, bukan
 Menumpahkan kopi ke program latihanmu dan langsung menggambar yang baru
 Selesai jaga malam saat kamu pulang dari tes kesehatan
@@ -46127,7 +46142,7 @@ Ujian akhir dan jalan menuju kuliah
 Kuliah paruh waktu
 Posisi lebih kuat dalam negosiasi
 Kursus pelatih
-Kepercayaan pelatih turun separuh lebih lambat
+Kepercayaan pelatih turun dua kali lebih lambat
 Cucu di rumah kakek
 Bahasa baru
 Ijazah sarjana
@@ -46259,7 +46274,7 @@ Reuni kelas jatuh tiga hari sebelum laga. Ada yang menulis di grup: „Si bintan
 Mampir dua jam
 Rekam salam bareng seisi ruang ganti
 Ulang tahun kedua puluh satu
-„Masa wonderkid habis, saatnya jadi pemain,” begitu judul berita di hari ulang tahunmu yang ke-21. Ada yang menempelnya di lokermu.
+„Masa wonderkid habis, saatnya jadi pemain,” begitu judul berita di hari ulang tahunmu yang ke-21. Ada yang menempelkannya di lokermu.
 Minta seisi ruang ganti meneken
 Janji ke pelatih akan membuktikannya
 Peluit pertama
@@ -46381,7 +46396,7 @@ Koki klub memasak hidangan Natal. Pelatih pura-pura tidak melihat siapa yang tam
 Bantu dia di dapur
 Antar sepiring ke satpam stadion
 Libur musim panas
-Libur pertama setelah berbulan-bulan. Igor punya tenda dan dua tiket kereta. Klub punya kamp individu.
+Libur pertama setelah berbulan-bulan. Igor punya tenda dan dua tiket kereta. Klub menawarkan kamp latihan individu.
 Pergi berkemah
 Tinggal di kamp
 Pantai bersama keluarga atau tiga minggu dengan pelatih kecepatan. Liburnya cuma sekali.
@@ -46406,7 +46421,7 @@ Ijazahmu tak lagi tersimpan di laci. Klub menawarimu pekerjaan di departemen ola
 Kamu paham bahasa dan orang-orangnya. Klub lamamu mencari pemandu bakat untuk pasar itu.
 Sandal rumah, taman, dan tanpa arahan pelatih. Cukuplah untuk sebulan.
 Untuk pertama kalinya sejak kecil tak ada yang mengatur harimu.
-Kerabat
+Orang terdekat
 Album keluarga
 Malam bersama keluarga
 Ijazah universitas
@@ -46466,8 +46481,8 @@ Seluruh karier
 Level bintang, kesehatan, dan gaya main
 Karakter
 Kepribadian, citra, dan ciri khas
-Orang-orang
-Orang-orang dan cerita
+Tokoh
+Tokoh dan cerita
 Orang yang kamu kenal, janji, dan transfer
 Angka
 Angka-angkamu
@@ -46713,7 +46728,7 @@ Sisi kita penuh sesak. Umpan panjang ke seberang akan membuka seluruh sayap!
 Umpan ke yang overlap
 Winger menusuk ke tengah dan menarik beknya. Bek sayap mulai overlap!
 Dua lawan satu di garis tepi. Umpan ke rekan yang overlap!
-Serangan 4 lawan 3, umpan
+Serangan balik 4v3, umpan
 Serangan balik! Empat pemain kita lawan tiga!
 Intersep di lini tengah dan kita unggul jumlah. Kedua sayap kosong!
 Cari rekan yang bebas
@@ -46738,10 +46753,10 @@ Slot simpanan kosong
 Kamu main
 Umpan ke rekan
 Waktu bersama
-Usai makan malam kamu lagi-lagi mengangkat telepon dari agen. Lalu dia bertanya kapan terakhir kali kalian punya malam untuk berdua saja.
+Usai makan malam kamu lagi-lagi mengangkat telepon dari agen. Lalu muncul pertanyaan: kapan terakhir kali kalian punya malam untuk berdua saja?
 Kosongkan dua malam
 Matikan ponsel hari ini
-Pertemuan berdua
+Kencan berdua
 Umpan terakhir
 Usai latihan seorang penyerang muda menunjukkan tiga momen saat dia berdiri bebas. Dia minta lebih banyak bola.
 Ambil alih pengaturan serangan
@@ -46996,7 +47011,7 @@ mencairkan suasana
 menunggumu di dekat bus
 memujimu di depan semua orang
 mengajakmu ke depan tribun
-ikut menanggung larimu
+ikut meringankan bebanmu
 Tantangan menang
 membersihkan sepatu, tim
 Tantangan gagal
@@ -47038,7 +47053,7 @@ menyodorkan botol minum. Kamu bermain di posisinya, dan dia menontonnya dari ban
 Tanya apa yang akan dia ubah
 Bilang posisi itu harus diperjuangkan
 Di koran, seorang pemain anonim menyebut kamu dimainkan cuma karena nama besar.
-duduk di sebelahmu dan tidak mengangkat mata dari kopinya.
+duduk di sebelahmu dan tidak mengangkat wajah dari kopinya.
 Tanya dia empat mata
 Jawab di lapangan saja
 menemui pelatih sendiri. Dia ingin mencoba formasi yang memainkan kalian berdua, bukan salah satu.
@@ -47171,7 +47186,7 @@ kiper salah posisi
 Rekanmu menembak, kiper menepis bola tepat ke kakimu!
 Serangan balik
 tiga lawan dua
-Serangan 3 lawan
+Serangan balik 3 lawan
 tembak atau umpan
 Serangan balik! Tiga lawan dua, lawan belum sempat turun.
 Kiper jauh dari gawang
@@ -47441,7 +47456,7 @@ Penyerang itu menembak bahkan dari garis gawang.
 Sepakati kode minta umpan
 Siapkan analisis untuk staf pelatih
 Legenda klub gantung sepatu.
-Pimpin barisan hormat
+Pimpin guard of honour
 Bacakan surat dari tribun
 Sebuah portal menulis rekanmu akan hengkang.
 Dukung dia secara pribadi
@@ -48052,7 +48067,7 @@ Bertahan 2 lawan 1
 Main dari tengah
 Main dari belakang
 Umpan tarik
-Counter 3 lawan 2
+Serangan balik 3v2
 Lob
 Free kick samping
 Laga acak
@@ -50604,7 +50619,7 @@ próba {#} z {#}|percobaan {1} dari {2}
 Noga prawa|Kaki kanan
 Noga lewa|Kaki kiri
 Ocena ogólna {#} na 100|Nilai keseluruhan: {1} dari 100
-{#} pensji|{1} kali gaji
+{#} pensji|Gaji {1} laga
 Poziom {#}|Level {1}
 {#} / {#} do poziomu {#}|{1} / {2} menuju level {3}
 Zaufanie {#} do {#}|Kepercayaan: {1} sampai {2}
@@ -50631,8 +50646,8 @@ od {#} meczów bez spotkania, więź słabnie|{1} laga tanpa bertemu, hubungan m
 {#} dni temu|{1} hari lalu
 do końca {#}/{#}|sampai akhir {1}/{2}
 umowa do końca {#}/{#}|kontrak sampai akhir {1}/{2}
-Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} tidak percaya kertas.
-Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} ingin kertas itu terbukti benar.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} tidak percaya hitungan di atas kertas.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} ingin itu terbukti di lapangan.
 Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duży tort.|Laga berikutnya adalah laga ke-{1} dalam kariermu. Klub menyiapkan ban kapten dan kue raksasa.
 {#} goli w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol dalam {2} laga. Angka seperti itu mustahil diabaikan.
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gol dalam {2} laga. Angka seperti itu mustahil diabaikan.
@@ -50716,7 +50731,7 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Sepak 
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Sepak pojok untuk kita! Rekanmu mengumpan dari kanan, kamu melompat di tengah kerumunan.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} menunggu di dekat lorong. Akhir pekan libur pertama setelah bertahun-tahun.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} menunggu di dekat lorong. Akhir pekan libur pertama setelah bertahun-tahun.
-Przy podpisie miałeś {#} / 10.|Saat tanda tangan kamu punya {1} / 10.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Raih satu bintang lagi. Saat tanda tangan kamu punya {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Kemampuan baru turun setelah {1} laga tanpa latihan, bukan {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tak punya waktu hanya memotong {1} poin, bukan {2}
 Kontra {#} na {#}|Serangan balik, {1} lawan {2}

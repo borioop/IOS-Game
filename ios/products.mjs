@@ -16,9 +16,9 @@ const pro={pl:'Podwójna wypłata, drugi trening, bez reklam',en:'Double pay, a 
   nl:'Dubbel salaris, extra training, geen reclame',tr:'Çift maaş, ikinci antrenman, reklam yok',id:'Gaji ganda, latihan kedua, tanpa iklan'}
 const cash={pl:'Pieniądze do gry na buty, sztab i styl życia',en:'Game money for boots, staff and lifestyle',es:'Dinero del juego para botas, equipo y vida',pt:'Dinheiro do jogo: chuteiras, equipe e vida',
   de:'Spielgeld für Schuhe, Team und Lebensstil',fr:'Argent du jeu : crampons, staff, style de vie',it:'Denaro di gioco: scarpini, staff, stile vita',
-  nl:'Spelgeld voor schoenen, team en levensstijl',tr:'Krampon, ekip ve yaşam için oyun parası',id:'Uang game untuk sepatu, tim, dan gaya hidup'}
-const wages={pl:'pensji',en:'match wages',es:'sueldos',pt:'salários',de:'Gehälter',fr:'salaires',it:'stipendi',nl:'salarissen',tr:'maaş',id:'kali gaji'}
-const said=f=>Object.fromEntries(tongues.map(l=>[l,f(l)])),pack=n=>said(l=>[n+' '+wages[l],cash[l]])
+  nl:'Speelgeld voor schoenen, team en levensstijl',tr:'Krampon, ekip ve yaşam için oyun parası',id:'Uang game untuk sepatu, tim, dan gaya hidup'}
+const wages={pl:'pensji',en:'match wages',es:'sueldos',pt:'salários',de:'Gehälter',fr:'salaires',it:'stipendi',nl:'salarissen',tr:'maaş'}
+const said=f=>Object.fromEntries(tongues.map(l=>[l,f(l)])),pack=n=>said(l=>[l==='id'?'Gaji '+n+' laga':n+' '+wages[l],cash[l]])
 // Language of the game → its places in App Store Connect.
 export const places=[['pl','pl'],['en-GB','en'],['en-US','en'],['es-ES','es'],['es-MX','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it','it'],['nl-NL','nl'],['tr','tr'],['id','id']]
 // The words stand apart: the Indonesian language is called "id", like the name of a product.

@@ -58,7 +58,7 @@ struct CareerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "career", provider: Diary()) { CareerView(moment: $0) }
             .configurationDisplayName(Look.say("Twoja kariera", "Your career", "Tu carrera", "Sua carreira", "Deine Karriere", "Ta carrière", "La tua carriera", "Jouw carrière", "Kariyerin", "Kariermu"))
-            .description(Look.say("Następny mecz, energia i zadanie dnia.", "Next match, energy and the task of the day.", "Próximo partido, energía y reto del día.", "Próximo jogo, energia e desafio do dia.", "Nächstes Spiel, Energie und Tagesaufgabe.", "Prochain match, énergie et défi du jour.", "Prossima partita, energia e sfida del giorno.", "Volgende wedstrijd, energie en de opdracht van de dag.", "Sıradaki maç, enerji ve günün görevi.", "Laga berikutnya, energi, dan tugas hari ini."))
+            .description(Look.say("Następny mecz, energia i zadanie dnia.", "Next match, energy and the task of the day.", "Próximo partido, energía y reto del día.", "Próximo jogo, energia e desafio do dia.", "Nächstes Spiel, Energie und Tagesaufgabe.", "Prochain match, énergie et défi du jour.", "Prossima partita, energia e sfida del giorno.", "Volgende wedstrijd, energie en de dagopdracht.", "Sıradaki maç, enerji ve günün görevi.", "Laga berikutnya, energi, dan tugas harian."))
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }

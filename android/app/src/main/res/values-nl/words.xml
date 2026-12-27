@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="reminders">Herinneringen aan je carrière</string>
+    <string name="reminders">Meldingen over je carrière</string>
     <string name="widget">Volgende wedstrijd</string>
-    <string name="widget_wide">Volgende wedstrijd en opdracht van de dag</string>
-    <string name="widget_text">Je volgende wedstrijd, je energie en de opdracht van de dag</string>
+    <string name="widget_wide">Volgende wedstrijd en dagopdracht</string>
+    <string name="widget_text">Je volgende wedstrijd, je energie en de dagopdracht</string>
     <string name="empty_title">Je carrière wacht</string>
     <string name="empty_text">Open het spel</string>
     <string name="old_title">Er ontbreekt een update</string>

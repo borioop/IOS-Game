@@ -32,7 +32,7 @@ Zacznij od reakcji trybun|Beginnen bij de reactie van het publiek
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|Op de beelden zie je een aarzeling vlak voor het balcontact. Hoe vind je je ritme terug?
 Ćwicz jeden krok bez piłki|Eén stap oefenen zonder bal
 Zmień tempo z bramkarzem|Tempo variëren tegen de keeper
-Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Van de tribune herinner je je vooral dat ene fluitje. Je krijgt het wedstrijdgeluid op je koptelefoon.
+Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Van de tribunes is je vooral dat ene gefluit bijgebleven. Je krijgt het wedstrijdgeluid op je koptelefoon.
 Wróć do tego momentu|Teruggaan naar dat moment
 Poproś o ćwiczenie w ciszy|Vragen om in stilte te oefenen
 Przed sparingiem znów czujesz napięcie. Masz czas na jeden rytuał.|Voor de oefenwedstrijd voel je de spanning weer. Je hebt tijd voor één ritueel.
@@ -91,7 +91,7 @@ Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.
 Podziękuj pierwszej drużynie|Je eerste team bedanken
 Napisz dedykację dla dzieci|Iets voor de kinderen schrijven
 Rywal życia|Eeuwige rivaal
-Rywal|Rivaal
+Rywal|Tegenstander
 ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|is met jou verwikkeld in een nek-aan-nekrace op de ranglijst. Een verslaggever vraagt wie het eerst afhaakt.
 Doceń jego regularność|Zijn regelmaat prijzen
 Postaw na siebie|Op jezelf inzetten
@@ -487,7 +487,7 @@ Nasz napastnik uderza z dystansu. Tuż obok słupka!|Onze spits haalt uit van af
 Bramkarz rywali łapie dośrodkowanie z prawej strony.|Hun keeper plukt de voorzet van rechts uit de lucht.
 Po naszym rzucie rożnym obrońcy wybijają piłkę.|Onze corner wordt door hun verdediging weggewerkt.
 Strzał głową nad poprzeczką.|Kopbal over de lat.
-Szybka kontra, ale skrzydłowy był na spalonym.|Snelle counter, maar de buitenspeler stond buitenspel.
+Szybka kontra, ale skrzydłowy był na spalonym.|Snelle counter, maar de vleugelspeler stond buitenspel.
 Przewrotka! Piłka przelatuje wysoko nad bramką.|Omhaal! De bal vliegt hoog over het doel.
 Mocny strzał z dystansu! Bramkarz wybija na róg.|Knal van afstand! De keeper bokst hem tot corner.
 Dwójkowa akcja na lewej stronie. Ostatnie podanie jest za mocne.|Een-tweetje op links. De laatste pass is te hard.
@@ -660,7 +660,7 @@ Mecze z golem lub asystą|Duels met een goal of assist
 Mecze z oceną 8,0 lub wyższą|Duels met een 8,0 of hoger
 „Wycinam z gazety każdy skrót, w którym jesteś. Zostało mi pół zeszytu.”|„Ik knip elk verslag uit de krant waar jij in staat. Er is nog een half plakboek over.”
 Wielkie wieczory|Grote avonden
-„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”|„Mama is strenger voor je dan de kranten. Zorg dat ze ze gelijk moet geven.”
+„Mama ocenia cię surowiej niż gazety. Zrób tak, żeby musiała się zgodzić.”|„Mama is strenger voor je dan de krant. Zorg dat ze de krant gelijk moet geven.”
 dwa razy|twee keer
 trzy razy|drie keer
 cztery razy|vier keer
@@ -813,7 +813,7 @@ Zostań z nim po treningu|Na de training bij hem blijven
 Poproś kapitana o wsparcie|De aanvoerder om steun vragen
 Zaproponuj rozmowę ze sztabem|Gesprek met de staf voorstellen
 Opowiedz o własnych wątpliwościach|Over je eigen twijfels vertellen
-Na antenie|Op de zender
+Na antenie|In de uitzending
 Reporter pyta, czego nie widać z wysokości trybun.|Een verslaggever vraagt wat je vanaf de tribune niet ziet.
 W radiu pada pytanie o drogę do pierwszego składu.|Op de radio vragen ze naar jouw weg naar het eerste elftal.
 Prowadzący pyta, co daje ci spokój w końcówce meczu.|De presentator vraagt wat jou rustig houdt in de slotfase.
@@ -985,7 +985,7 @@ Usiądź obok kapitana|Naast de aanvoerder zitten
 Pomóż przy bagażach|Helpen met de bagage
 Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|De aanvoerder verklapt dat nieuwelingen de route van de ochtendwandeling uitzetten. Deze keer regent het.
 Zaplanuj krótką pętlę|Een kort rondje uitzetten
-Zaproponuj rozruch w hotelu|Losmaken in het hotel voorstellen
+Zaproponuj rozruch w hotelu|Activatie in het hotel voorstellen
 Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|De materiaalman is je hulp met de tassen niet vergeten. Je mag kiezen uit twee trainingsnummers.
 Wybierz numer z debiutu|Het nummer van je debuut kiezen
 Ustąp pierwszeństwa juniorowi|Een junior laten voorgaan
@@ -995,7 +995,7 @@ Zaproś obu na rozmowę|Met allebei gaan praten
 Ustal kolejność ze sztabem|De volgorde met de staf bepalen
 Po rozmowie obaj chcą spróbować rozegrania we dwóch. Brakuje tylko kogoś do muru.|Na het gesprek willen ze allebei een variant met z’n tweeën proberen. Alleen nog iemand voor de muur.
 Stań w murze|In de muur staan
-Zorganizuj próbę z rezerwami|Repetitie met de reserves regelen
+Zorganizuj próbę z rezerwami|Oefensessie met de reserves regelen
 Lista wykonawców jest gotowa. Jeden z pominiętych chce wiedzieć, jak na nią trafić.|De lijst met nemers is klaar. Een van de afvallers wil weten hoe hij erop komt.
 Ustal test celności|Een precisietest afspreken
 Pokaż mu nagranie treningu|Hem trainingsbeelden laten zien
@@ -1019,9 +1019,9 @@ Opisz pierwszy kontakt z piłką|Je eerste balcontact beschrijven
 W pudełku znajdujesz kartkę z celami sprzed debiutu. Jeden punkt wciąż czeka.|In de doos vind je een briefje met doelen van voor je debuut. Eén punt staat nog open.
 Dopisz nowy plan|Nieuw plan toevoegen
 Pokaż listę przyjacielowi|De lijst aan je vriend laten zien
-Powrót do biegu|Weer in looppas
+Powrót do biegu|Weer aan het lopen
 Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.|Voor het eerst sinds je blessure maak je een hele training af. De fysiotherapeut stelt een extra test voor.
-Sprawdź zwroty|Wendingen testen
+Sprawdź zwroty|Wendbaarheid testen
 Wybierz spokojną regenerację|Voor rustig herstel kiezen
 Test pokazał niewielką różnicę między nogami. Sztab planuje kolejny tydzień.|De test toont een klein verschil tussen je benen. De staf plant de volgende week.
 Dodaj ćwiczenia równowagi|Balansoefeningen toevoegen
@@ -1101,7 +1101,7 @@ Zaproś go na otwarcie|Hem uitnodigen voor de opening
 Przekaż ławkę do muzeum|De bank aan het museum schenken
 Pod prąd|Tegendraads
 Trener wycina z odprawy fragment, w którym bronisz własnej decyzji.|De trainer knipt uit de bespreking het stuk waarin jij je eigen keuze verdedigt.
-Poproś o rozmowę w cztery oczy|Een gesprek onder vier ogen vragen
+Poproś o rozmowę w cztery oczy|Om een gesprek onder vier ogen vragen
 Powiedz drużynie, że się nie zgadzasz|Het team vertellen dat je het er niet mee eens bent
 Trener daje ci dziesięć minut na pokazanie alternatywy.|De trainer geeft je tien minuten om het alternatief te laten zien.
 Poprowadź ćwiczenie|Een oefening leiden
@@ -1109,7 +1109,7 @@ Przynieś nagranie|Beelden meebrengen
 Koledzy chcą poprzeć cię na konferencji.|Je ploeggenoten willen je op de persconferentie steunen.
 Weź odpowiedzialność na siebie|Zelf de verantwoordelijkheid nemen
 Poproś o wspólną odprawę|Om een teambespreking vragen
-Z pierwszego rzędu|Van de eerste rij
+Z pierwszego rzędu|Vanaf de eerste rij
 Kibice przygotowują sektor dla dzieci, które pierwszy raz przyjdą na mecz.|De fans maken een vak klaar voor kinderen die voor het eerst naar een wedstrijd komen.
 Nagraj powitanie|Welkomstwoord opnemen
 Zorganizuj spacer po stadionie|Een stadiontour organiseren
@@ -1336,7 +1336,7 @@ Moje transfery|Mijn transfers
 Podpisane umowy|Getekende contracten
 Premia wypłacona|Premie uitbetaald
 Premia lojalnościowa|Loyaliteitspremie
-Występy w klubie|Duels voor de club
+Występy w klubie|Clubwedstrijden
 odpadł|eruit
 za występ|per wedstrijd
 Duża szansa|Grote kans
@@ -1363,7 +1363,7 @@ Bez zmiany pensji|Salaris ongewijzigd
 Podpisz wypożyczenie|Huurcontract tekenen
 Zamknij rozmowy|Gesprekken afronden
 Wybierz klub|Club kiezen
-Masz ofertę|Je hebt een bod
+Masz ofertę|Er ligt een bod
 Oferty|Biedingen
 Reputacja|Reputatie
 Gorące nazwisko|Gewilde naam
@@ -1437,8 +1437,8 @@ wyniki ważone współczynnikiem kraju.|cijfers gewogen met de landencoëfficië
 Brak wyników w tej klasyfikacji.|Geen cijfers in deze ranglijst.
 Archiwum sezonów|Seizoensarchief
 Historia|Historie
-Ocena ogólna|Totaalscore
-Jeden dotyk decyduje o karierze|Eén balcontact beslist je carrière
+Ocena ogólna|Algemeen niveau
+Jeden dotyk decyduje o karierze|Eén balcontact beslist over je carrière
 Rozpocznij karierę|Carrière beginnen
 Kapitan klubu|Clubaanvoerder
 Symuluj mecz|Duel simuleren
@@ -1495,7 +1495,7 @@ Kolejny trening po następnej kolejce ligowej.|Volgende training na de volgende 
 Testy klubowe|Proeftraining
 Akademia|Academie
 Koszt 18%|Kost 18%
-Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.|De proeftraining zit erop. Speel het oefenduel om biedingen van clubs te krijgen.
+Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.|De proeftraining zit erop. Speel het oefenduel om contractaanbiedingen van clubs te krijgen.
 Rozpocznij sparing|Oefenduel starten
 Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.|Drie pogingen per vaardigheid. Tot slot speel je een oefenduel.
 Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.|Eén sessie per speelronde. De energie gaat er bij de start af. Je potentieel groeit na goede seizoenen.
@@ -1581,7 +1581,7 @@ Twoja szatnia|Jouw kleedkamer
 Wolny wieczór już za tobą|Je vrije avond zit erop
 Wieczór z kolegą z drużyny|Avond met een ploeggenoot
 Wybierz kolegę|Ploeggenoot kiezen
-Koledzy z szatni|Jouw ploeggenoten
+Koledzy z szatni|Je team
 Nauka|Studie
 Wolny wieczór już za tobą.|Je vrije avond zit erop.
 Następny po meczu.|De volgende komt na de wedstrijd.
@@ -1629,7 +1629,7 @@ Nowe osiągnięcia|Nieuwe prestaties
 Najbliższe medale|Volgende medailles
 Pozostałe zdarzenia|Andere gebeurtenissen
 Dodatkowy argument w negocjacjach|Extra argument bij onderhandelingen
-Atrakcyjność dla sponsorów|Aantrekkelijk voor sponsors
+Atrakcyjność dla sponsorów|Uitstraling bij sponsors
 premia za styl|stijlpremie
 Osobowość|Persoonlijkheid
 ostatnie 10 występów|laatste 10 wedstrijden
@@ -1859,7 +1859,7 @@ Zadzwoń do babci od razu|Oma meteen bellen
 Babcia zna składy całej ligi. W grubym zeszycie zapisuje twoje gole piórem, a pudła ołówkiem.|Oma kent alle opstellingen van de competitie. In een dik schrift noteert ze je goals met pen en je missers met potlood.
 Podpisz jej każdą stronę|Elke bladzijde signeren
 Dopiszcie razem ostatni mecz|Samen de laatste wedstrijd bijschrijven
-Młodsza siostra|Kleine zusje
+Młodsza siostra|Je kleine zusje
 Zuza zapisuje się na pierwszy trening. Na plecach chce mieć twój numer.|Zuza heeft zich aangemeld voor haar eerste training. Ze wil jouw nummer op haar rug.
 Odprowadź ją na boisko|Haar naar het veld brengen
 Kup jej pierwsze korki|Haar eerste schoenen kopen
@@ -2381,10 +2381,10 @@ Wyłącz telefon na dziś|Telefoon vandaag uitzetten
 Spotkania we dwoje|Avonden met z’n tweeën
 Ostatnie podanie|De laatste pass
 Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.|Na de training laat een jonge spits je drie acties zien waarin hij vrij stond. Hij wil vaker de bal.
-Weź na siebie rozegranie|De opbouw op je nemen
+Weź na siebie rozegranie|De spelverdeling op je nemen
 Przećwiczcie ruch bez piłki|Samen loopacties oefenen
 Druga szansa|Tweede kans
-Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.|De fysiotherapeut zet je eerste wedstrijden na het herstel in de agenda. Ze stelt een logboek voor je belasting voor.
+Fizjoterapeutka zaznacza w kalendarzu pierwsze mecze po leczeniu. Proponuje dziennik obciążeń.|De fysiotherapeut zet je eerste wedstrijden na het herstel in de agenda. Ze stelt voor om je belasting in een logboek bij te houden.
 Zachowaj zapas energii|Energie overhouden
 Skup się na leczeniu|Je op je herstel richten
 Występy zakończone z energią min. 40%|Wedstrijden met min. 40% energie over
@@ -2460,7 +2460,7 @@ Zabierz na scenę kolegów|Je ploeggenoten mee het podium op nemen
 Reporterka wraca z pustą kartą do głosowania. „Który występ mam pokazać dzieciom?”|De verslaggever komt terug met een leeg stembiljet. „Welke wedstrijd moet ik de kinderen laten zien?”
 Kapitan puszcza powtórki twoich odbiorów. Młodzi obrońcy proszą o lekcję.|De aanvoerder draait de herhalingen van jouw tackles. De jonge verdedigers vragen om een les.
 Zamów analizę pojedynków dla zespołu|Duelanalyse voor het team bestellen
-Pokaż ustawienie na odprawie|Op de bespreking laten zien hoe je staat
+Pokaż ustawienie na odprawie|Je positionering tonen bij de bespreking
 Na tablicy kapitan rysuje lukę w kryciu. Po twojej stronie znów zabrakło odbioru.|De aanvoerder tekent een gat in de dekking op het bord. Aan jouw kant pakte weer niemand de bal af.
 Skrzydłowy po twojej asyście pierwszy przybiega ci podziękować. Chce zachować tę chwilę.|Na jouw assist rent de buitenspeler als eerste op je af om je te bedanken. Hij wil dit moment bewaren.
 Podaruj mu oprawione zdjęcie|Hem een ingelijste foto geven
@@ -2670,7 +2670,7 @@ blednie. Wczoraj podmieniłeś mu dzwonek.|trekt wit weg. Gisteren heb jij zijn 
 Przyznaj się od razu|Meteen bekennen
 Zachowaj kamienną twarz|Je gezicht in de plooi houden
 Ta sama pozycja|Dezelfde positie
-Po meczu|Na de wedstrijd:
+Po meczu|Na de wedstrijd
 podaje ci bidon. Grasz na jego pozycji, a on oglądał to z ławki.|geeft je een bidon. Jij speelt op zijn positie en hij zat op de bank toe te kijken.
 Zapytaj, co zrobiłby inaczej|Vragen wat hij anders zou doen
 Powiedz, że o miejsce trzeba walczyć|Zeggen dat je voor je plek moet knokken
@@ -2708,7 +2708,7 @@ Przeciek|Het lek
 Wasz skład trafił do internetu na dwie godziny przed odprawą. Trener stawia na stole koszyk i prosi o telefony.|Jullie opstelling stond twee uur voor de bespreking al online. De trainer zet een mandje op tafel en vraagt om de telefoons.
 Oddaj swój jako pierwszy|Die van jou als eerste inleveren
 Poproś o rozmowę bez trenera|Om een gesprek zonder trainer vragen
-Na korytarzu|Op de gang:
+Na korytarzu|Op de gang
 przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|biecht het je fluisterend op. Hij stuurde een foto van de opstelling naar zijn broer, en die naar zijn hele klas.
 Idźcie razem do trenera|Samen naar de trainer gaan
 Załatw to w szatni|In de kleedkamer regelen
@@ -2753,7 +2753,7 @@ Weź trenera do studia|De trainer meenemen naar de studio
 Pusta ramka|Een lege lijst
 W korytarzu klubu wiszą portrety całej drużyny. Pod twoim nazwiskiem jest pusta ramka, bo nie odpisujesz fotografowi.|In de gang van de club hangen portretten van het hele team. Onder jouw naam hangt een lege lijst, want je antwoordt de fotograaf nooit.
 Zostaw ją pustą|Hem leeg laten
-Wstaw tam rysunek dziecka z trybun|Er een tekening van een kind van de tribune in doen
+Wstaw tam rysunek dziecka z trybun|Er een tekening van een jonge fan in doen
 wnosi do szatni tort w kształcie twojego buta.|brengt een taart in de vorm van jouw schoen de kleedkamer in.
 przyjechał aż z|kwam helemaal van
 przyjechał z klubu|kwam over van
@@ -2930,7 +2930,7 @@ Szewc|Schoenmaker
 Trwałość|Levensduur
 Napraw|Repareren
 atrakcyjność|uitstraling
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.|Hoe aantrekkelijk je bent voor merken, hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 10 wedstrijden. Het bedrag hangt af van je salaris en het merk. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 vervallen de deals. Je eerste deal geeft minstens 55.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 10 meczów. Stawka zależy od pensji i marki. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 umowy wygasają. Pierwsza umowa daje co najmniej 55.|Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 10 wedstrijden. Het bedrag hangt af van je salaris en het merk. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 vervallen de deals. Je eerste deal geeft minstens 55.
 podróże|reizen
 Cel wykonany|Doel gehaald
 za mecz|per wedstrijd
@@ -3020,7 +3020,7 @@ Na ten mecz czeka cały kraj|Het hele land kijkt uit naar deze wedstrijd
 Mecz o mistrzostwo|Kampioenswedstrijd
 Tytuł jest w zasięgu jednego dobrego wieczoru|Nog één goede avond en de titel is binnen
 Mecz o awans|Promotieduel
-Wyższa liga jest o krok|Jullie zijn één stap van een hogere competitie
+Wyższa liga jest o krok|Nog één stap naar een hogere competitie
 Mecz o utrzymanie|Degradatieduel
 Porażka może kosztować was ligę|Een nederlaag kan jullie degradatie betekenen
 Do finału został jeden rywal|Nog één tegenstander tot de finale
@@ -3150,8 +3150,8 @@ Pomóż w sortowaniu|Helpen met sorteren
 Szkoła organizuje dzień sportu.|Een school organiseert een sportdag.
 Nagraj lekcję o odpoczynku|Les over rust nemen opnemen
 Trybuny wymyśliły dla ciebie przyśpiewkę.|De tribune heeft een lied voor je bedacht.
-Podziękuj pod sektorem|Voor het vak bedanken
-Zaśpiewaj w autokarze|Het in de spelersbus zingen
+Podziękuj pod sektorem|Het vak bedanken
+Zaśpiewaj w autokarze|In de spelersbus zingen
 W szkółce brakuje piłek na sobotni turniej.|De voetbalschool komt ballen tekort voor het toernooi van zaterdag.
 Kup komplet piłek|Set ballen kopen
 Analityk przygotował nagranie twoich ostatnich podań.|De analist heeft beelden van je laatste passes klaargezet.
@@ -3182,12 +3182,12 @@ Fabuła|Verhaal
 Relacje|Relaties
 Umiejętności|Vaardigheden
 Kariera|Carrière
-Mecz|Duel
+Mecz|Wedstrijd
 Brąz|Brons
 Srebro|Zilver
 Złoto|Goud
 Platyna|Platina
-Ukończ testy|Stage doorstaan
+Ukończ testy|Proef doorstaan
 Zdobądź trzy oferty|Drie aanbiedingen krijgen
 Podpisz kontrakt|Contract tekenen
 Reprezentacja|Nationale ploeg
@@ -3197,20 +3197,20 @@ Pierwsze zwycięstwo|Eerste zege
 Rozwiąż konflikt|Conflict oplossen
 Gole w karierze|Carrièregoals
 Asysty w karierze|Carrière-assists
-Gole w meczu|Goals per duel
-Asysty w meczu|Assists per duel
+Gole w meczu|Goals in één duel
+Asysty w meczu|Assists in één duel
 Mecze z golem i asystą|Duels met een goal en een assist
 Seria z golem|Scoringsreeks
 Seria z asystą|Assistreeks
-Gole w sezonie|Goals per seizoen
-Asysty w sezonie|Assists per seizoen
+Gole w sezonie|Goals in één seizoen
+Asysty w sezonie|Assists in één seizoen
 Szybkość|Snelheid
 Technika|Techniek
 Wizja|Inzicht
 Wolne|Vrije trap
 Wszechstronność|Veelzijdigheid
 Zakończone historie|Afgeronde verhalen
-Występy w karierze|Duels in je carrière
+Występy w karierze|Carrièrewedstrijden
 Sezony zawodowe|Seizoenen als prof
 Poziom gwiazdy|Sterniveau
 Sesje treningowe|Trainingssessies
@@ -3248,10 +3248,10 @@ Bliskie więzi|Hechte banden
 Długie historie|Lange verhalen
 Znajomość na lata|Vrienden voor jaren
 Bez niecelnego podania (min. 3)|Geen verkeerde pass (min. 3)
-Asysta i odbiór w meczu|Assist en tackle in één duel
+Asysta i odbiór w meczu|Assist en tackle in één wedstrijd
 Gole głową|Kopgoals
 Gole z woleja|Goals uit volleys
-Z opaską na boisku|Met de band op het veld
+Z opaską na boisku|Met de aanvoerdersband
 Mecze z co najmniej 2 asystami|Duels met minstens 2 assists
 Zgranie w klubie|Chemie bij de club
 Zgranie reprezentacji|Chemie nationale ploeg
@@ -3281,7 +3281,7 @@ Walka o miejsce w składzie|Vechten voor een basisplaats
 Od 1. minuty, trener obserwuje|Vanaf minuut 1, de trainer kijkt mee
 Zmiennik|Invaller
 Start z ławki|Begint op de bank
-Głęboka rezerwa|Verre reserve
+Głęboka rezerwa|Derde keus
 Końcówki meczów|Korte invalbeurten
 Takich liczb nie da się przeoczyć.|Zulke cijfers kun je niet negeren.
 Król strzelców pasuje do naszego pomysłu na atak.|Een topscorer past precies in ons plan voor de aanval.
@@ -3420,7 +3420,7 @@ Niech w następnym meczu otworzą na sporcie|Laat ze volgende wedstrijd de sport
 Jaką gazetę?|Welke krant?
 Zapracowałem na ten żart|Die grap heb ik aan mezelf te danken
 Słyszałem. Nie śpię przez to|Ja. Ik lig er wakker van
-Wywiad z ławki|Interview op de bank
+Wywiad z ławki|Interview vanaf de bank
 Większość meczu oglądasz z ławki. Jak to znosisz?|De meeste wedstrijden zie je vanaf de bank. Hoe ga je daarmee om?
 Muszę lepiej trenować|Ik moet beter trainen
 Źle|Slecht
@@ -3475,7 +3475,7 @@ Siadamy w kole i nikt nic nie mówi|We gaan in een kring zitten en niemand zegt 
 Czyszczę buty sam, jak w akademii|Ik poets zelf mijn schoenen, net als in de jeugd
 Wywiad po gwizdku|Interview na afloop
 Wygrywacie jednym golem, a ty schodzisz bez głosu. Kto tak krzyczał?|Jullie winnen met één goal verschil en jij bent je stem kwijt. Wie stond er zo te schreeuwen?
-Cała obrona|Heel de defensie
+Cała obrona|De hele verdediging
 Ja. Ze strachu|Ik. Van angst
 Mewy nad stadionem|Meeuwen boven het stadion
 Trener. Ja tylko powtarzałem|De trainer. Ik herhaalde het alleen
@@ -3565,7 +3565,7 @@ Poza pucharami Europy|Geen Europees voetbal
 Nowy sezon|Nieuw seizoen
 Bieżący sezon|Huidig seizoen
 Zakwalifikowany|Geplaatst
-Zdobywca trofeum|Bekerwinnaar
+Zdobywca trofeum|Winnaar
 Odpadł|Ligt eruit
 Awans do 1/8 finału|Door naar de 1/8 finale
 finału|finale
@@ -3677,7 +3677,7 @@ One Touch • Szatnia|One Touch • Kleedkamer
 Dotknij, aby przewinąć|Tik om door te spoelen
 Ponów|Opnieuw
 Akcje|Acties
-Komentarz na żywo|Live commentaar
+Komentarz na żywo|Livecommentaar
 Wybierz akcję do przećwiczenia|Kies een actie om te oefenen
 Wybierz akcję|Kies een actie
 Nowy mecz zacznie się od wybranej sytuacji. Każde dotknięcie losuje inne ustawienie zawodników.|De nieuwe wedstrijd begint met de gekozen situatie. Elke tik geeft een andere opstelling van de spelers.
@@ -3747,7 +3747,7 @@ pensja|salaris
 technika|techniek
 szybkość|snelheid
 wizja|inzicht
-wolne|vrije trap
+wolne|vrije trappen
 rodzina|familie
 wygrane|zeges
 zdobytych|behaald
@@ -3875,7 +3875,7 @@ Zwykła liczba okazji i zwykły wysiłek|Normaal aantal kansen, normale inspanni
 Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%|Tot twee kansen meer, sneller lopen, trainer +1, energie +45%
 Zaangażowanie|Inzet
 Buty na ten mecz|Schoenen voor dit duel
-Zostało meczów|Duels over
+Zostało meczów|Wedstrijden over
 Bez limitu|Onbeperkt
 po strzale podkręcisz piłkę palcem|geef de bal na het schot effect met je vinger
 Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.|Je positie bepaalt wat je op het veld doet. Een aanvaller schiet vooral, een buitenspeler dribbelt en geeft voorzetten, een middenvelder verdeelt het spel met passes en een verdediger verovert de bal en kopt.
@@ -4303,8 +4303,8 @@ Spotkaj się z nim|Met hem afspreken
 Tym razem to nie były tylko obietnice|Deze keer bleef het niet bij beloften
 Trener widział was przez szybę kawiarni|De trainer zag jullie door het raam van het café
 Oddaj wizytówkę swojemu agentowi|Het kaartje aan je eigen zaakwaarnemer geven
-Awans szybszy niż konto|Sneller omhoog dan de bank
-Klub awansował szybciej niż jego konto. Prezes prosi, żebyście poczekali na premię.|De club promoveerde sneller dan de bankrekening. De voorzitter vraagt jullie op de premie te wachten.
+Awans szybszy niż konto|Sneller omhoog dan de clubkas
+Klub awansował szybciej niż jego konto. Prezes prosi, żebyście poczekali na premię.|De club ging sneller omhoog dan zijn bankrekening. De voorzitter vraagt jullie nog even op de premie te wachten.
 Poczekaj|Wachten
 Prezes wypłaca zaległą premię za awans|De voorzitter betaalt de promotiepremie alsnog uit
 Poproś o wypłatę teraz|Nu om je geld vragen
@@ -4340,7 +4340,7 @@ Dodali ci nawet jeden punkt gratis|Je kreeg er zelfs één punt gratis bij
 Okładkę dostał bramkarz|De cover ging naar de keeper
 Oddaj miejsce legendzie klubu|Je plek aan een clublegende geven
 Mecz, w którym nikt nie broni|Een duel waarin niemand verdedigt
-Mecz gwiazd wypada w dniu, w którym miałeś odpoczywać. Płacą dobrze i nikt tam nie broni.|De all-starwedstrijd valt op je rustdag. Ze betalen goed en niemand verdedigt er.
+Mecz gwiazd wypada w dniu, w którym miałeś odpoczywać. Płacą dobrze i nikt tam nie broni.|De sterrenwedstrijd valt op je rustdag. Ze betalen goed en niemand verdedigt er.
 Zagraj cały mecz|Hele duel spelen
 Zagraj połowę na cel charytatywny|Eén helft voor het goede doel spelen
 Zostań w domu|Thuisblijven
@@ -4462,8 +4462,8 @@ Zostaw to sezonowi|Dat regelt het seizoen
 Stopa na kartonie|Een voet op karton
 Fizjoterapeutka odrysowuje twoją stopę na kartonie. Nowe wkładki trzeba rozchodzić.|De fysiotherapeut tekent je voet over op een stuk karton. De nieuwe zolen moet je nog inlopen.
 Zacznij je nosić|Ze gaan dragen
-Płuca jak dzwon|Longen als een klok
-Wyniki badań: płuca jak dzwon, żelazo trochę poniżej normy.|De uitslag van de keuring: longen als een klok, ijzer iets onder de norm.
+Płuca jak dzwon|Paardenlongen
+Wyniki badań: płuca jak dzwon, żelazo trochę poniżej normy.|De uitslag van de keuring: paardenlongen, ijzer iets onder de norm.
 Jedz według kartki od lekarza|Eten volgens de lijst van de dokter
 Poproś babcię o buraki|Oma om rode bieten vragen
 Wynik pamiętasz, minuty nie|De stand wel, de minuut niet
@@ -4543,7 +4543,7 @@ Jedź i zagraj|Gaan en spelen
 Poproś selekcjonera wprost o wolne|De bondscoach gewoon om rust vragen
 Selekcjoner docenia szczerość|De bondscoach waardeert je eerlijkheid
 W słuchawce zapada długa cisza|Aan de andere kant van de lijn blijft het lang stil
-Powiedz, że boli|Pijn melden
+Powiedz, że boli|Pijn voorwenden
 Nikt o nic nie pyta|Niemand vraagt iets
 Ktoś nagrał cię na rowerze|Iemand heeft je op de fiets gefilmd
 Skład godzinę wcześniej|De opstelling, een uur eerder
@@ -4638,7 +4638,7 @@ Goń go golami|Goals als antwoord
 Poproś, żeby wyłączył radio|Hem vragen de radio uit te zetten
 Kto zagra w obronie?|Wie speelt er achterin?
 Środkowy obrońca pauzuje za kartki. Trener pyta, czy zagrasz trochę niżej niż zwykle.|De centrale verdediger is geschorst. De trainer vraagt of je wat verder naar achteren wilt spelen dan normaal.
-Zagraj niżej|Lager spelen
+Zagraj niżej|Achterin spelen
 Zostań z przodu|Voorin blijven
 Siedemnaście lat i rękawice|Zeventien jaar en handschoenen
 Bramkarz ma grypę. Zastąpi go siedemnastolatek, który wczoraj pisał próbną maturę.|De keeper heeft griep. Zijn vervanger is een jongen van zeventien, die gisteren nog proefexamen deed.
@@ -4880,7 +4880,7 @@ Kluby już się dogadały. Brakuje tylko twojego podpisu.|De clubs zijn er al ui
 Zegar tyka. Papiery są gotowe, wystarczy podpis.|De klok tikt. De papieren liggen klaar, je hoeft alleen nog te tekenen.
 Gole otwierające wynik|Openingstreffers
 Gole zwycięskie|Winnende goals
-Gole lobem|Goals per lob
+Gole lobem|Goals met een lob
 Gole z ostrego kąta|Goals uit een scherpe hoek
 Gole po własnym dryblingu|Goals na een solo
 Odbiór i gol w jednej akcji|Bal veroveren en scoren in één actie
@@ -4893,9 +4893,9 @@ Asysty z rzutów wolnych|Assists uit vrije trappen
 Asysty po dośrodkowaniu|Assists uit voorzetten
 Podania na min. 25 metrów|Passes van min. 25 meter
 Celne dośrodkowania|Aangekomen voorzetten
-Celne podania w meczu|Aangekomen passes per duel
+Celne podania w meczu|Aangekomen passes in één duel
 Udane dryblingi|Geslaagde dribbels
-Udane dryblingi w meczu|Geslaagde dribbels per duel
+Udane dryblingi w meczu|Geslaagde dribbels in één duel
 Celne główki|Kopballen op doel
 Wolne w światło bramki|Vrije trappen op doel
 Karne bez pudła z rzędu|Penalty’s op rij raak
@@ -4975,7 +4975,7 @@ Komplet działu|Rubriek compleet
 Nagrody za medale|Medaillepremies
 Poproś urząd o raty|In termijnen betalen
 Co teraz?|Wat nu?
-Czy dobrze chodzi?|Loopt hij goed?
+Czy dobrze chodzi?|Loopt het goed?
 Nagroda za każdy medal|Beloning per medaille
 Klub szuka ci wypożyczenia albo nowej drużyny|De club zoekt een huurclub of een nieuw team voor je
 „Szukamy ci klubu, w którym będziesz grał. Możesz jeszcze zmienić moje zdanie. Najlepiej golem.”|„We zoeken een club waar je aan spelen toekomt. Je kunt me nog op andere gedachten brengen. Het liefst met een goal.”
@@ -5369,10 +5369,10 @@ Rzuty wolne i karne|Vrije trappen en penalty’s
 opanowanie +6, jedna umiejętność nie osłabnie|kalmte +6, één vaardigheid zakt niet
 energii po trzech meczach, uraz krótszy o tydzień|energie na drie wedstrijden, blessure een week korter
 przed każdym meczem|voor elke wedstrijd
-Sponsor napojów daje ci 20% zniżki.|Je drankjessponsor geeft je 20% korting.
+Sponsor napojów daje ci 20% zniżki.|Je drankensponsor geeft je 20% korting.
 Zgrzewka izotoników|Tray sportdrank
 Pięć sztuk w cenie czterech|Vijf voor de prijs van vier
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Hoe aantrekkelijk je bent voor merken, hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
 Marka obrażona|Merk beledigd
 wróci za|terug over
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Elk item heeft een eigen klein effect. Moraal door items stijgt tot hoogstens
@@ -5717,15 +5717,15 @@ Na dwóch urządzeniach są różne zapisy tej kariery. Wybierz, z którym grasz
 Kariery, ustawienia i wyniki są zapisane na twoim urządzeniu. Jeśli używasz iCloud, kopia karier trafia też na twoje prywatne konto iCloud, żeby można było grać dalej na innym urządzeniu. Wydawca gry nie ma do niej dostępu. Kopię wyłączysz w Ustawieniach gry. Usunięcie gry usuwa kariery z urządzenia, a kopię usuniesz w ustawieniach iCloud.|Carrières, instellingen en resultaten staan op je toestel. Gebruik je iCloud, dan gaat er ook een kopie van je carrières naar je eigen iCloud-account, zodat je op een ander toestel verder kunt spelen. De uitgever van de game heeft er geen toegang toe. De kopie zet je uit in de Instellingen van de game. Met de game verwijder je ook de carrières van je toestel. De kopie verwijder je in de iCloud-instellingen.
 Jeśli na urządzeniu działa Game Center, gra przekazuje firmie Apple zdobyte osiągnięcia i cztery liczby: gole w karierze, gole w sezonie, najdalszy gol i trofea. Kto je zobaczy, ustawiasz w Game Center. Bez niego gra działa tak samo.|Is Game Center actief op je toestel, dan geeft de game je behaalde prestaties en vier getallen door aan Apple: carrièregoals, goals per seizoen, verste goal en prijzen. Wie ze ziet, stel je in Game Center in. Zonder Game Center werkt de game precies hetzelfde.
 Powiadomienia włączasz samodzielnie. Układa je twoje urządzenie, bez serwera i bez internetu.|Meldingen zet je zelf aan. Je toestel maakt ze, zonder server en zonder internet.
-Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Hoogstens drie nadat je de game verlaat: een wedstrijd of de dagtaak, iets wat nog openstaat en één uitnodiging. Daarna stilte.
-Zadanie dnia|Dagtaak
+Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Hoogstens drie nadat je de game verlaat: een wedstrijd of de dagopdracht, iets wat nog openstaat en één uitnodiging. Daarna stilte.
+Zadanie dnia|Dagopdracht
 Gol lub asysta|Goal of assist
 Wygrany mecz|Een zege
 Zadania w tym tygodniu|Taken deze week
 z 3|van de 3
 izotonik do torby|een sportdrank in je tas
-Trzy zadania dnia w tygodniu|Drie dagtaken in één week
-Zadanie dnia zrobione|Dagtaak gedaan
+Trzy zadania dnia w tygodniu|Drie dagopdrachten in één week
+Zadanie dnia zrobione|Dagopdracht gedaan
 Witaj z powrotem|Welkom terug
 Czeka na ciebie|Wacht op jou
 Wracam do szatni|Naar de kleedkamer
@@ -5751,7 +5751,7 @@ W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|In h
 Oddaj 2 celne strzały|Los 2 schoten op doel
 Trenuj na 3 gwiazdki|Train voor 3 sterren
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Doe het op het tabblad Training: drie geslaagde pogingen van de drie.
-Rozegraj 2 mecze|Speel 2 duels
+Rozegraj 2 mecze|Speel 2 wedstrijden
 Wynik nie ma znaczenia.|De uitslag maakt niet uit.
 Wygraj pojedynek|Win een duel
 Wygraj mecz|Pak de zege
@@ -5799,7 +5799,7 @@ Grasz dalej mimo pożegnania|Je speelt door ondanks je afscheid
 Gospodarze wręczają ci koszulkę z podpisami obu drużyn.|De thuisploeg geeft je een shirt met de handtekeningen van beide teams.
 Spiker rywali czyta twoje liczby. Trybuny słuchają w ciszy, a potem klaszczą.|De speaker van de tegenstander leest je cijfers voor. De tribunes luisteren in stilte en klappen dan.
 Kapitan rywali prosi o wspólne zdjęcie przed pierwszym gwizdkiem.|Hun aanvoerder wil voor de aftrap met je op de foto.
-Chłopiec do podawania piłek trzyma kartkę: „Dziękuję, że grałeś”.|Een ballenjongen houdt een kartonnetje omhoog: „Bedankt voor al die wedstrijden”.
+Chłopiec do podawania piłek trzyma kartkę: „Dziękuję, że grałeś”.|Een ballenjongen houdt een kartonnetje omhoog: „Bedankt voor het voetbal”.
 Na trybunie wisi powiększony fragment twojego listu. Dawni kibice biją brawo.|Op de tribune hangt een uitvergroot stuk uit je brief. Je oude fans applaudisseren.
 Dawni kibice pamiętają twoją rundę honorową. Zamiast gwizdów są brawa.|Je oude fans zijn je ereronde niet vergeten. Er klinkt geen gefluit, maar applaus.
 To może być twój ostatni mecz przed własną publicznością. Cały stadion stoi.|Dit kan je laatste wedstrijd voor eigen publiek zijn. Het hele stadion staat.
@@ -6213,7 +6213,7 @@ Baza wysokogórska|Hoogtekamp
 Centrum analiz|Analysecentrum
 Centrum regeneracji|Herstelcentrum
 Własny ośrodek treningowy|Eigen trainingscomplex
-Atrakcyjność z rzeczy rośnie najwyżej o|Aantrekkelijkheid door items stijgt hoogstens met
+Atrakcyjność z rzeczy rośnie najwyżej o|Uitstraling door items stijgt hoogstens met
 Kolejne sezony: jeszcze|Volgende seizoenen: nog
 i jeszcze|en nog
 Wynik pierwszego meczu|Uitslag heenwedstrijd
@@ -6282,7 +6282,7 @@ Poznaliście się w klubie {}.|Jullie leerden elkaar kennen bij {1}.
 od sezonu {#}|sinds seizoen {1}
 Od sezonu {#}|Vanaf seizoen {1}
 Wchodzisz w {#}′|Je valt in: {1}′
-występ nr {#}|{1o} optreden
+występ nr {#}|{1o} wedstrijd
 Oceny od {#}|Cijfer {1} of hoger
 Oceny od {#} {#}/{#}|Cijfer {1} of hoger {2}/{3}
 Potrzebujesz argumentu o sile co najmniej {#}|Je hebt een argument van minstens {1} nodig
@@ -6297,8 +6297,26 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Corner
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Corner voor ons! Een ploeggenoot geeft voor van rechts en jij springt op in de drukte.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} staat bij de tunnel te wachten. Het eerste vrije weekend in jaren.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} staan bij de tunnel te wachten. Het eerste vrije weekend in jaren.
-Przy podpisie miałeś {#} / 10.|Bij de ondertekening had je {1} / 10.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Verdien nog een ster. Bij de ondertekening had je {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Vaardigheden zakken pas na {1} wedstrijden zonder training, niet na {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tijdgebrek kost {1} pt in plaats van {2}
 Kontra {#} na {#}|Counter, {1} tegen {2}
 Drybling {#} na {#}|Dribbel 1 tegen 1
+Po urazie {} kładzie przed tobą pusty kalendarz. Od czego chcesz zacząć powrót?|Na je blessure legt {1} een lege kalender voor je neer. Waarmee wil je je comeback beginnen?
+Na korytarzu {} przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|Op de gang biecht {1} het je fluisterend op. Hij stuurde een foto van de opstelling naar zijn broer, en die naar zijn hele klas.
+{#} goli w sezonie|{1} goals in één seizoen
+Rywal: {}. Trener ustala skład.|Tegenstander: {1}. De trainer maakt de opstelling.
+Rywal: {}. Szatnia czeka na ciebie.|Tegenstander: {1}. De kleedkamer wacht op je.
+Siła {#}|{1<15?Kracht:Sterkte} {1}
+siła {#}|{1<15?kracht:sterkte} {1}
+Morale po meczu {#} przez {#} występów|Moraal {1} na elke wedstrijd, {2} wedstrijden lang
+Energia po meczu {#}|Energie {1} na elke wedstrijd
+Regeneracja po meczu {#}|Herstel {1} na elke wedstrijd
+Energia {#} po meczu|Energie {1} na de wedstrijd
+Po meczu {} podaje ci bidon. Grasz na jego pozycji, a on oglądał to z ławki.|Na de wedstrijd geeft {1} je een bidon. Jij speelt op zijn positie en hij zat op de bank toe te kijken.
+Za sukces {} i zaufanie {#}. Za porażkę zaufanie {#}.|Gelukt: {1} en vertrouwen {2}. Mislukt: vertrouwen {3}.
+Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisie {1} van {2} punten, training {3}%, herstel {4}% energie
+Do odznaki „{}” brakuje {#} medalu.|Nog {2} medaille tot de badge „{1}”.
+Do odznaki „{}” brakuje {#} medali.|Nog {2} medailles tot de badge „{1}”.
+energia po meczu {#}|energie {1} na elke wedstrijd
+{#} morale po meczu|{1} moraal na elke wedstrijd

@@ -31,7 +31,7 @@ Opowiedz o rozbiegu|Ceritakan ancang-ancangmu
 Zacznij od reakcji trybun|Mulai dari reaksi tribun
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|Di rekaman kamu terlihat ragu tepat sebelum menendang. Bagaimana kamu menemukan ritmemu lagi?
 Ćwicz jeden krok bez piłki|Latih satu langkah tanpa bola
-Zmień tempo z bramkarzem|Ubah tempo saat lawan kiper
+Zmień tempo z bramkarzem|Ubah tempo bersama kiper
 Z trybun pamiętasz głównie jeden gwizd. Dostajesz do słuchawek nagranie z meczu.|Dari tribun, yang kamu ingat cuma satu siulan. Lewat headphone, kamu mendengarkan lagi suara laga itu.
 Wróć do tego momentu|Kembali ke momen itu
 Poproś o ćwiczenie w ciszy|Minta latihan tanpa suara
@@ -87,7 +87,7 @@ Poprowadź spacer po osiedlu|Pandu tur keliling kampung
 Po latach juniorzy pytają, czy wrócisz tu jako trener, gdy skończysz grać.|Bertahun-tahun kemudian para junior bertanya, maukah kamu kembali sebagai pelatih setelah gantung sepatu.
 Zaproponuj letni obóz|Usulkan kamp musim panas
 Przedstaw im swojego mentora|Kenalkan mentormu ke mereka
-Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.|Fotomu sudah terpajang di dinding rumah klub. Masih ada tempat untuk satu kalimat.
+Na ścianie pawilonu jest już twoje zdjęcie. Zostało miejsce na jedno zdanie.|Fotomu sudah terpajang di dinding gedung klub. Masih ada tempat untuk satu kalimat.
 Podziękuj pierwszej drużynie|Ucapkan terima kasih ke tim pertama
 Napisz dedykację dla dzieci|Tulis pesan untuk anak-anak
 Rywal życia|Rival abadi
@@ -171,7 +171,7 @@ Zacznij od ćwiczeń w parze|Mulai dari latihan berpasangan
 Koledzy zostawili ci miejsce w autokarze mimo przerwy w grze. Jak im podziękujesz?|Rekan-rekan tetap menyisakan kursimu di bus walau kamu absen. Bagaimana kamu berterima kasih?
 Pomóż w analizie rywala|Bantu analisis lawan
 Zostań po meczu z rezerwowymi|Temani pemain cadangan usai laga
-Po powrocie na murawę dostajesz wykres obciążeń. Jeden odcinek jest zaznaczony na czerwono.|Kembali ke rumput, kamu mendapat grafik beban latihan. Satu bagian ditandai merah.
+Po powrocie na murawę dostajesz wykres obciążeń. Jeden odcinek jest zaznaczony na czerwono.|Setelah kembali merumput, kamu mendapat grafik beban latihan. Satu bagian ditandai merah.
 Ustal dodatkową konsultację|Atur konsultasi tambahan
 Omów go z trenerem|Bahas dengan pelatih
 Kibic po podobnej kontuzji pyta, jak poradzić sobie ze zwątpieniem.|Seorang suporter dengan cedera serupa bertanya cara mengatasi keraguan.
@@ -366,7 +366,7 @@ przerwa w treningu|jeda latihan
 doświadczenie z meczów|pengalaman dari laga
 Opaska|Ban kapten
 w wypłacie +100 zł|+100 zł dalam bayaran
-Pojedynek z liderem strzelców|Duel dengan pemuncak top skor
+Pojedynek z liderem strzelców|Duel dengan top skor sementara
 Dotrzymana obietnica|Janji yang ditepati
 Nagrody i stypendia|Penghargaan dan beasiswa
 Duet z kapitanem|Duet dengan kapten
@@ -409,7 +409,7 @@ Pozuję do zdjęć przy bramie|Aku berpose untuk foto di gerbang
 Masz wybrać muzykę na pierwszą rozgrzewkę.|Kamu kebagian memilih musik untuk pemanasan pertama.
 Zbieram propozycje od drużyny|Aku kumpulkan usulan dari tim
 Ustalam rytm ze sztabem|Aku tentukan ritmenya dengan staf
-Wybieram hymn z trybun|Aku pilih lagu kebangsaan tribun
+Wybieram hymn z trybun|Aku pilih anthem suporter
 Pierwszy otwarty trening dobiegł końca. Na co masz jeszcze siłę?|Latihan terbuka pertama sudah selesai. Masih kuat untuk apa lagi?
 Organizuję konkurs poprzeczek|Aku adakan lomba tembak mistar
 Ćwiczę słabszą nogę z trenerem|Aku latih kaki lemahku bareng pelatih
@@ -498,7 +498,7 @@ Prostopadłe podanie za obronę. Bramkarz jest szybszy.|Umpan terobosan ke belak
 Niskie dośrodkowanie przecina pole karne. Nikt nie zamyka akcji.|Umpan silang mendatar melintasi kotak penalti. Tak ada yang menyambut.
 Rzut wolny z boku. Nasz stoper uderza głową prosto w bramkarza.|Tendangan bebas dari samping. Sundulan bek tengah kita tepat ke pelukan kiper.
 Skrzydłowy schodzi do środka i strzela. Zablokowany.|Winger menusuk ke tengah dan menembak. Diblok.
-Wysoki odbiór i szybki strzał. Bramkarz broni na raty.|Bola direbut di area lawan, langsung ditembak. Kiper baru lengket di tangkapan kedua.
+Wysoki odbiór i szybki strzał. Bramkarz broni na raty.|Bola direbut di area lawan, langsung ditembak. Kiper mengamankannya di usaha kedua.
 Domagamy się karnego. Sędzia każe grać dalej.|Kita menuntut penalti. Wasit menyuruh laga jalan terus.
 Rywale atakują lewą stroną, nasz bramkarz broni.|Lawan menyerang dari kiri, kiper kita menyelamatkan.
 Strzał rywali z dwudziestu metrów, wysoko nad bramką.|Tembakan lawan dari dua puluh meter, jauh di atas mistar.
@@ -550,7 +550,7 @@ Trener wpuszcza dodatkowego napastnika.|Pelatih memasukkan penyerang tambahan.
 Trybuny niosą nas do przodu. Potrzebujemy gola!|Tribun mendorong kita maju. Kita butuh gol!
 Długa piłka w pole karne. Szukamy wyrównania!|Bola panjang ke kotak penalti. Kita mengejar gol penyeimbang!
 Pilnujemy wyniku. Rywale podchodzą coraz wyżej.|Kita menjaga keunggulan. Lawan makin naik menekan.
-Trener wpuszcza obrońcę i każe trzymać linię.|Pelatih memasukkan bek dan menyuruh tim menjaga garis.
+Trener wpuszcza obrońcę i każe trzymać linię.|Pelatih memasukkan bek dan menyuruh tim menjaga garis pertahanan.
 Szanujemy piłkę przy linii bocznej. Czas gra dla nas.|Kita menahan bola di pinggir lapangan. Waktu berpihak kepada kita.
 Rywale rzucają wszystkie siły do ataku!|Lawan mengerahkan semua pemain untuk menyerang!
 Jeden gol rozstrzygnie ten mecz.|Satu gol akan menentukan laga ini.
@@ -827,7 +827,7 @@ Opowiedz o pierwszym błędzie|Ceritakan kesalahan pertamamu
 Odpoczynek|Istirahat
 Autokar wrócił późno w nocy. Rano masz wolne.|Bus tim tiba larut malam. Pagi ini kamu libur.
 Na obozie zwolniło się popołudnie.|Di kamp latihan ada satu sore yang kosong.
-Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?|Hujan membatalkan latihan di rumput. Bagaimana kamu beristirahat?
+Deszcz odwołał zajęcia na murawie. Jak odpoczniesz?|Latihan di lapangan batal karena hujan. Bagaimana kamu beristirahat?
 Fizjoterapeutka zaleca spokojniejszy dzień.|Fisioterapis menyarankan hari yang lebih santai.
 W hotelu czeka cię kilka godzin bez zajęć.|Di hotel kamu punya beberapa jam tanpa kegiatan.
 Dostajesz wolne po intensywnym mikrocyklu.|Kamu dapat libur setelah sepekan latihan intensif.
@@ -841,7 +841,7 @@ Przed sparingiem sztab testuje nowy schemat rożnego.|Sebelum laga uji coba, sta
 Na bocznym boisku trwa trening pojedynków.|Di lapangan samping berlangsung latihan duel satu lawan satu.
 Trener organizuje krótki konkurs celności.|Pelatih mengadakan lomba akurasi singkat.
 Zostaje kwadrans na pracę nad słabszą nogą.|Tersisa lima belas menit untuk melatih kaki lemahmu.
-Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.|Di akhir sesi pelatih mengusulkan beberapa ulangan main satu sentuhan.
+Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.|Di akhir sesi pelatih mengusulkan beberapa repetisi main satu sentuhan.
 Zrób pełną serię|Selesaikan set penuh
 Pomóż najmłodszym|Bantu yang termuda
 Zadbaj o regenerację|Utamakan pemulihan
@@ -1053,7 +1053,7 @@ Głos szatni|Suara ruang ganti
 Dwóch kolegów kłóci się o krycie. Obaj chcą, żebyś zabrał głos.|Dua rekan bertengkar soal penjagaan. Keduanya ingin kamu angkat bicara.
 Rozrysuj podział stref|Gambar pembagian zona
 Oddaj głos bramkarzowi|Biarkan kiper bicara
-Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.|Para bek menempel sketsamu di loker. Tinggal butuh kode untuk bertukar penjagaan.
+Obrońcy przykleili twój szkic do szafki. Brakuje sygnału do zmiany krycia.|Para bek menempelkan sketsamu di loker. Tinggal butuh kode untuk bertukar penjagaan.
 Ustal krótkie hasło|Sepakati kode singkat
 Przećwicz zmianę po treningu|Latih pertukarannya usai latihan
 Bramkarz pierwszy raz prowadzi odprawę. Nikt mu nie przerywa.|Untuk pertama kalinya kiper memimpin arahan. Tak ada yang menyela.
@@ -1184,7 +1184,7 @@ nie przepuść rywali|jangan biarkan lawan lewat
 Rzut karny|Penalti
 Wolej|Voli
 piłka spada przed polem karnym|bola jatuh di depan kotak penalti
-Fatalne|Fatal
+Fatalne|Buruk sekali
 Nieudane|Gagal
 Przeciętne|Biasa
 Dobre|Bagus
@@ -1378,7 +1378,7 @@ Zainteresowanie|Minat klub
 meczów|laga
 Nikt cię jeszcze nie zna.|Belum ada yang mengenalmu.
 Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|Musim baru saja bergulir. Pemandu bakat masih ingat musim lalu.
-siła|tenaga
+siła|kekuatan
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Mainkan tiga laga liga. Setelah itu pemandu bakat pertama akan muncul.
 Kto może po mnie sięgnąć?|Siapa yang bisa merekrutku?
 O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Tawaran ditentukan oleh catatanmu di liga, rata-rata rating, level kompetisi, penghargaan, dan usia. Tidak ada batas OVR. Klub besar bisa datang untuk pencetak gol hebat dari liga bawah, tapi awalnya menaruhnya di bangku cadangan. OVR menentukan peran yang dijanjikan, sedangkan peraih Bola Kristal selalu masuk starting XI.
@@ -1411,9 +1411,9 @@ Rewanż|Leg kedua
 Pierwszy mecz|Leg pertama
 Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.|Dua timnas terbaik dari tiap grup lolos ke turnamen. 14 tim dari luar Eropa akan bergabung.
 Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.|Tiga timnas terbaik dari tiap grup dan lima peringkat keempat terbaik lolos.
-Zwycięstwo|Kemenangan
+Zwycięstwo|Juara
 Zakończono|Selesai
-W grze|Bertahan
+W grze|Masih bertahan
 Odpadnięcie|Tersingkir
 Rozegrane mecze|Laga dimainkan
 Nasze wyniki|Hasil kita
@@ -1437,7 +1437,7 @@ wyniki ważone współczynnikiem kraju.|catatan dibobot dengan koefisien negara.
 Brak wyników w tej klasyfikacji.|Belum ada hasil di peringkat ini.
 Archiwum sezonów|Arsip musim
 Historia|Sejarah
-Ocena ogólna|Rating umum
+Ocena ogólna|Nilai keseluruhan
 Jeden dotyk decyduje o karierze|Satu sentuhan menentukan karier
 Rozpocznij karierę|Mulai karier
 Kapitan klubu|Kapten klub
@@ -1505,7 +1505,7 @@ Pierwszy dzień|Hari pertama
 Twój wybór|Pilihanmu
 Wywiad|Wawancara
 Wybierz postawę|Pilih sikap
-Ciąg dalszy|Bersambung
+Ciąg dalszy|Kelanjutan
 Dylemat|Dilema
 Media|Media
 W drużynie|Di dalam tim
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Bagaimana cara kerja waktu luang?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Di antara dua laga kamu punya satu malam bebas: untuk orang terdekat, untuk rekan setim, atau untuk belajar. Ikatan dengan keluarga melemah setelah 8 laga tanpa bertemu, dengan Igor setelah 10, dan dengan pasangan setelah 4. Di angka nol, hubungan berakhir.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Mulai usia 18 tahun dan 65 poin kalian bisa tinggal bersama. Setelah dua musim dan dengan 85 poin kamu bisa melamar. Pernikahan memberi 2 poin semangat usai laga.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Kepribadian juga mengubah hidupmu: si Loyal punya 4 laga lebih lama sebelum ikatan melemah, dan si Pekerja keras belajar tanpa kehilangan energi.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Kepribadian juga mengubah hidupmu: si Loyal punya waktu 4 laga lebih lama sebelum ikatan melemah, dan si Pekerja keras belajar tanpa kehilangan energi.
 Znacie się z poprzedniego klubu|Kalian sudah kenal dari klub sebelumnya
 W klubie od sezonu|Di klub sejak musim
 Zapamięta cię, gdy odejdzie do większego klubu|Dia akan mengingatmu saat pindah ke klub yang lebih besar
@@ -1653,7 +1653,7 @@ wyłączone|nonaktif
 Ostatni gwizdek|Peluit akhir
 Dotrzymane obietnice|Janji ditepati
 Ostatni mecz|Laga terakhir
-Kto przyszedł się pożegnać|Siapa yang datang berpamitan
+Kto przyszedł się pożegnać|Siapa yang datang melepasmu
 Po ostatnim gwizdku|Setelah peluit akhir
 Zapis trafi do galerii na tym urządzeniu. Nie będzie można wrócić do gry tym zawodnikiem.|Simpanan ini akan masuk galeri di perangkat ini. Kamu tidak bisa lagi bermain dengan pemain ini.
 Zakończ i zachowaj rekord|Akhiri dan simpan rekor
@@ -1696,7 +1696,7 @@ Wróć|Kembali
 Najpierw ukończ testy i sparing|Tuntaskan dulu seleksi dan laga uji coba
 Dokończ mecz|Selesaikan laga
 Najpierw podejmij decyzję|Ambil keputusan dulu
-Ślizg na kolanach|Meluncur di lutut
+Ślizg na kolanach|Meluncur dengan lutut
 Od początku kariery|Sejak awal karier
 Taniec z chorągiewką|Joget di bendera sudut
 goli w karierze|gol sepanjang karier
@@ -1730,7 +1730,7 @@ Zwykłe wieczory dają 3 pkt więcej|Malam biasa memberi 3 poin lebih banyak
 Ambitna|Ambisius
 Ma własny kalendarz. Relacja słabnie dopiero po 6 meczach bez spotkania|Dia punya kalendernya sendiri. Hubungan baru melemah setelah 6 laga tanpa bertemu
 Spontaniczna|Spontan
-Wyjścia i wyjazdy dają 4 pkt więcej|Jalan keluar dan liburan memberi 4 poin lebih banyak
+Wyjścia i wyjazdy dają 4 pkt więcej|Jalan-jalan dan liburan memberi 4 poin lebih banyak
 Brak czasu kosztuje 1 pkt zamiast|Kurang waktu memotong 1 poin, bukan
 Rozlewa kawę na twój plan treningu i od razu szkicuje nowy|Menumpahkan kopi ke program latihanmu dan langsung menggambar yang baru
 Kończy nocny dyżur, kiedy ty wracasz z badań|Selesai jaga malam saat kamu pulang dari tes kesehatan
@@ -1764,7 +1764,7 @@ Matura i droga na studia|Ujian akhir dan jalan menuju kuliah
 Studia zaoczne|Kuliah paruh waktu
 Mocniejsza pozycja w negocjacjach|Posisi lebih kuat dalam negosiasi
 Kurs trenerski|Kursus pelatih
-Zaufanie trenera spada o połowę wolniej|Kepercayaan pelatih turun separuh lebih lambat
+Zaufanie trenera spada o połowę wolniej|Kepercayaan pelatih turun dua kali lebih lambat
 Wnuki u dziadków|Cucu di rumah kakek
 Nowy język|Bahasa baru
 Dyplom ukończenia studiów|Ijazah sarjana
@@ -1896,7 +1896,7 @@ Zjazd klasowy wypada trzy dni przed meczem. Ktoś pisze na grupie: „Gwiazda i 
 Wpadnij na dwie godziny|Mampir dua jam
 Nagraj powitanie z całą szatnią|Rekam salam bareng seisi ruang ganti
 Dwudzieste pierwsze urodziny|Ulang tahun kedua puluh satu
-„Koniec talentu, pora na piłkarza” – tak brzmi tytuł w dniu twoich 21. urodzin. Ktoś przykleił go w szafce.|„Masa wonderkid habis, saatnya jadi pemain,” begitu judul berita di hari ulang tahunmu yang ke-21. Ada yang menempelnya di lokermu.
+„Koniec talentu, pora na piłkarza” – tak brzmi tytuł w dniu twoich 21. urodzin. Ktoś przykleił go w szafce.|„Masa wonderkid habis, saatnya jadi pemain,” begitu judul berita di hari ulang tahunmu yang ke-21. Ada yang menempelkannya di lokermu.
 Podpiszcie go całą szatnią|Minta seisi ruang ganti meneken
 Obiecaj trenerowi, że to potwierdzisz|Janji ke pelatih akan membuktikannya
 Pierwszy gwizdek|Peluit pertama
@@ -2018,7 +2018,7 @@ Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek
 Pomóż mu w kuchni|Bantu dia di dapur
 Zanieś talerz ochronie stadionu|Antar sepiring ke satpam stadion
 Przerwa letnia|Libur musim panas
-Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.|Libur pertama setelah berbulan-bulan. Igor punya tenda dan dua tiket kereta. Klub punya kamp individu.
+Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.|Libur pertama setelah berbulan-bulan. Igor punya tenda dan dua tiket kereta. Klub menawarkan kamp latihan individu.
 Jedź pod namiot|Pergi berkemah
 Zostań na obozie|Tinggal di kamp
 Plaża z bliskimi albo trzy tygodnie z trenerem od szybkości. Przerwa jest tylko jedna.|Pantai bersama keluarga atau tiga minggu dengan pelatih kecepatan. Liburnya cuma sekali.
@@ -2043,7 +2043,7 @@ Dyplom przestaje leżeć w szufladzie. Klub proponuje ci pracę w dziale sportow
 Znasz język i ludzi. Dawny klub szuka skauta na tamten rynek.|Kamu paham bahasa dan orang-orangnya. Klub lamamu mencari pemandu bakat untuk pasar itu.
 Kapcie, ogród i żadnej odprawy. Przez miesiąc to wystarczy.|Sandal rumah, taman, dan tanpa arahan pelatih. Cukuplah untuk sebulan.
 Pierwszy raz od dzieciństwa nikt nie układa ci planu dnia.|Untuk pertama kalinya sejak kecil tak ada yang mengatur harimu.
-Bliscy|Kerabat
+Bliscy|Orang terdekat
 Album rodzinny|Album keluarga
 Wieczory z bliskimi|Malam bersama keluarga
 Dyplom uczelni|Ijazah universitas
@@ -2103,8 +2103,8 @@ Cała kariera|Seluruh karier
 Poziom gwiazdy, zdrowie i styl gry|Level bintang, kesehatan, dan gaya main
 Charakter|Karakter
 Osobowość, wizerunek i znaki rozpoznawcze|Kepribadian, citra, dan ciri khas
-Ludzie|Orang-orang
-Ludzie i historia|Orang-orang dan cerita
+Ludzie|Tokoh
+Ludzie i historia|Tokoh dan cerita
 Poznane osoby, obietnice i transfery|Orang yang kamu kenal, janji, dan transfer
 Liczby|Angka
 Twoje liczby|Angka-angkamu
@@ -2350,7 +2350,7 @@ Tłok po naszej stronie. Długi przerzut otworzy całe skrzydło!|Sisi kita penu
 Wypuść obiegającego|Umpan ke yang overlap
 Skrzydłowy schodzi do środka i ciągnie obrońcę. Boczny obrońca rusza na obieg!|Winger menusuk ke tengah dan menarik beknya. Bek sayap mulai overlap!
 Dwóch na jednego przy linii. Wypuść obiegającego!|Dua lawan satu di garis tepi. Umpan ke rekan yang overlap!
-Kontra 4 na 3, podaj|Serangan 4 lawan 3, umpan
+Kontra 4 na 3, podaj|Serangan balik 4v3, umpan
 Kontra! Czterech naszych na trzech rywali!|Serangan balik! Empat pemain kita lawan tiga!
 Przechwyt w środku pola i mamy przewagę. Skrzydła są wolne!|Intersep di lini tengah dan kita unggul jumlah. Kedua sayap kosong!
 Znajdź wolnego partnera|Cari rekan yang bebas
@@ -2375,10 +2375,10 @@ Wolne miejsce na zapis|Slot simpanan kosong
 Grasz|Kamu main
 Podaj do partnera|Umpan ke rekan
 Wspólny czas|Waktu bersama
-Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.|Usai makan malam kamu lagi-lagi mengangkat telepon dari agen. Lalu dia bertanya kapan terakhir kali kalian punya malam untuk berdua saja.
+Po kolacji znów odbierasz telefon od agenta. Pada pytanie, kiedy ostatnio mieliście wieczór tylko dla siebie.|Usai makan malam kamu lagi-lagi mengangkat telepon dari agen. Lalu muncul pertanyaan: kapan terakhir kali kalian punya malam untuk berdua saja?
 Zarezerwuj dwa wieczory|Kosongkan dua malam
 Wyłącz telefon na dziś|Matikan ponsel hari ini
-Spotkania we dwoje|Pertemuan berdua
+Spotkania we dwoje|Kencan berdua
 Ostatnie podanie|Umpan terakhir
 Młody napastnik po treningu pokazuje ci trzy akcje, w których miał wolne pole. Prosi o więcej piłek.|Usai latihan seorang penyerang muda menunjukkan tiga momen saat dia berdiri bebas. Dia minta lebih banyak bola.
 Weź na siebie rozegranie|Ambil alih pengaturan serangan
@@ -2633,7 +2633,7 @@ rozładował ciszę|mencairkan suasana
 czekał przy autokarze|menunggumu di dekat bus
 pochwalił cię przy wszystkich|memujimu di depan semua orang
 zabrał cię pod trybunę|mengajakmu ke depan tribun
-wziął część wysiłku na siebie|ikut menanggung larimu
+wziął część wysiłku na siebie|ikut meringankan bebanmu
 Wygrane wyzwanie|Tantangan menang
 czyści buty, drużyna|membersihkan sepatu, tim
 Przegrane wyzwanie|Tantangan gagal
@@ -2675,7 +2675,7 @@ podaje ci bidon. Grasz na jego pozycji, a on oglądał to z ławki.|menyodorkan 
 Zapytaj, co zrobiłby inaczej|Tanya apa yang akan dia ubah
 Powiedz, że o miejsce trzeba walczyć|Bilang posisi itu harus diperjuangkan
 W gazecie anonimowy piłkarz twierdzi, że grasz za nazwisko.|Di koran, seorang pemain anonim menyebut kamu dimainkan cuma karena nama besar.
-siedzi obok i nie podnosi wzroku znad kawy.|duduk di sebelahmu dan tidak mengangkat mata dari kopinya.
+siedzi obok i nie podnosi wzroku znad kawy.|duduk di sebelahmu dan tidak mengangkat wajah dari kopinya.
 Zapytaj go w cztery oczy|Tanya dia empat mata
 Odpowiedz tylko na boisku|Jawab di lapangan saja
 sam idzie do trenera. Chce spróbować ustawienia, w którym gracie razem, a nie zamiast siebie.|menemui pelatih sendiri. Dia ingin mencoba formasi yang memainkan kalian berdua, bukan salah satu.
@@ -2808,7 +2808,7 @@ bramkarz źle ustawiony|kiper salah posisi
 Strzał partnera, bramkarz odbija piłkę wprost pod twoje nogi!|Rekanmu menembak, kiper menepis bola tepat ke kakimu!
 Kontra|Serangan balik
 trzech na dwóch|tiga lawan dua
-Kontra 3 na|Serangan 3 lawan
+Kontra 3 na|Serangan balik 3 lawan
 strzelaj albo podaj|tembak atau umpan
 Kontra! Trzech na dwóch, rywale nie zdążyli wrócić.|Serangan balik! Tiga lawan dua, lawan belum sempat turun.
 Bramkarz daleko od bramki|Kiper jauh dari gawang
@@ -3078,7 +3078,7 @@ Napastnik uderza nawet z linii końcowej.|Penyerang itu menembak bahkan dari gar
 Umówcie znak do podania|Sepakati kode minta umpan
 Przygotuj analizę dla sztabu|Siapkan analisis untuk staf pelatih
 Legenda klubu żegna się z boiskiem.|Legenda klub gantung sepatu.
-Poprowadź szpaler|Pimpin barisan hormat
+Poprowadź szpaler|Pimpin guard of honour
 Przeczytaj list od trybun|Bacakan surat dari tribun
 Portal pisze o odejściu twojego kolegi.|Sebuah portal menulis rekanmu akan hengkang.
 Wesprzyj go prywatnie|Dukung dia secara pribadi
@@ -3689,7 +3689,7 @@ Obrona 2 na 1|Bertahan 2 lawan 1
 Rozegranie od środka|Main dari tengah
 Rozegranie od tyłu|Main dari belakang
 Wycofanie piłki|Umpan tarik
-Kontra 3 na 2|Counter 3 lawan 2
+Kontra 3 na 2|Serangan balik 3v2
 Lob|Lob
 Wolny z boku|Free kick samping
 Losowy mecz|Laga acak
@@ -6297,8 +6297,11 @@ Rzut rożny dla nas! Partner dośrodkowuje z lewej, wyskakujesz w tłoku.|Sepak 
 Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Sepak pojok untuk kita! Rekanmu mengumpan dari kanan, kamu melompat di tengah kerumunan.
 {} czeka przy tunelu. Pierwszy wolny weekend od lat.|{1} menunggu di dekat lorong. Akhir pekan libur pertama setelah bertahun-tahun.
 {} czekają przy tunelu. Pierwszy wolny weekend od lat.|{1} menunggu di dekat lorong. Akhir pekan libur pertama setelah bertahun-tahun.
-Przy podpisie miałeś {#} / 10.|Saat tanda tangan kamu punya {1} / 10.
+Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Raih satu bintang lagi. Saat tanda tangan kamu punya {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Kemampuan baru turun setelah {1} laga tanpa latihan, bukan {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tak punya waktu hanya memotong {1} poin, bukan {2}
 Kontra {#} na {#}|Serangan balik, {1} lawan {2}
 Drybling {#} na {#}|Dribel 1 lawan 1
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} tidak percaya hitungan di atas kertas.
+Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} ingin itu terbukti di lapangan.
+{#} pensji|Gaji {1} laga
