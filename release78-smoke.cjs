@@ -15,7 +15,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   lost:[...window.left78],wide:document.documentElement.scrollWidth>innerWidth,
   cut:[...document.querySelectorAll('nav button,.todo51 strong,.todo51 small,.gauges67 strong,.gauges67 small,button.primary')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.trim())
  }))
- const phones={es:'es-MX',pt:'pt-BR',de:'de-AT',fr:'fr-CA',it:'it-IT'}
+ const phones={es:'es-MX',pt:'pt-BR',de:'de-AT',fr:'fr-CA',it:'it-IT',nl:'nl-BE',tr:'tr-TR',id:'id-ID'}
  const one=async([k,locale],i)=>{
   const x=await b.newContext({...devices['iPhone 13'],locale,viewport:i%2?{width:320,height:568}:{width:375,height:667},deviceScaleFactor:dir?2:1}),p=await x.newPage()
   p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(k+' '+e.message))

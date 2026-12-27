@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders">Kariyer hatırlatmaları</string>
+    <string name="widget">Sıradaki maç</string>
+    <string name="widget_wide">Sıradaki maç ve günün görevi</string>
+    <string name="widget_text">Sıradaki maçın, enerjin ve günün görevi</string>
+    <string name="empty_title">Kariyerin seni bekliyor</string>
+    <string name="empty_text">Oyunu aç</string>
+    <string name="old_title">Bir güncelleme eksik</string>
+    <string name="old_text">Oyun için daha yeni bir Android System WebView sürümü gerekiyor. Bu, Android’in Google Play’deki ücretsiz bir parçası ve güncellemesi bir dakika sürüyor.</string>
+    <string name="old_update">Güncelle</string>
+    <string name="old_play">Yine de oyna</string>
+</resources>

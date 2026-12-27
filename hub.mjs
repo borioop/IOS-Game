@@ -114,7 +114,7 @@ const meter=v=>'<meter aria-hidden="true" max="100" value="'+v+'"></meter>'
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 const store=()=>window.szatniaStorage||localStorage
 // v44: language, currency and help for the eyes. v67: the game is made for the whole
-// world, so it starts in English. v78: a phone in one of the five new languages starts in
+// world, so it starts in English. v78: a phone in one of the other languages starts in
 // its own. Every other language is one tap away on the first screen.
 const lang=()=>read('ot.lang')||'en'
 const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
@@ -907,7 +907,7 @@ const land67=()=>{
 function creator(){
   const land=land67()
   const select=(title,name,items,chosen)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option'+(s===chosen?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'
-  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+'Alex '+({pl:'Nowak',es:'Vega',pt:'Rocha',de:'Brandt',fr:'Marchand',it:'Conti'}[lang()]||'Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
+  return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+'Alex '+({pl:'Nowak',es:'Vega',pt:'Rocha',de:'Brandt',fr:'Marchand',it:'Conti',nl:'Vos',tr:'Demir',id:'Pratama'}[lang()]||'Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
   select('Kraj akademii','origin',countries,land.origin)+select('Reprezentacja','nation',nations,land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
@@ -2022,7 +2022,7 @@ window.otBack71=()=>{
 window.ot44=win=>{keep44(c?.name);watch44(win);contrast44(win.document,!!wants60('ot.contrast'));return {crest:crest44,code:code44}}
 // A career begun before v67 followed the phone, so it keeps its language. A new player
 // starts in the language of the phone, or in English. Written once, so careers that arrive from iCloud change nothing.
-if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':langs78.find(([k])=>k!=='pl'&&k===(navigator.language||'').slice(0,2).toLowerCase())?.[0]||'en'))}catch{}
+if(!read('ot.lang')&&!demo)try{store().setItem('ot.lang',JSON.stringify(/^pl/i.test(navigator.language||'')&&[1,2,3].some(i=>read(key(i)))?'pl':langs78.find(([k])=>k!=='pl'&&k===(navigator.language||'').slice(0,2).toLowerCase().replace('in','id'))?.[0]||'en'))}catch{}
 speak44()
 page44=watch44(window)
 ease44()

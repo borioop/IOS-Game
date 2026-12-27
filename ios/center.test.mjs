@@ -33,16 +33,16 @@ function apple(){
 }
 test('Game Center: every achievement and table is entered once, in two languages, with a picture',async()=>{
   const a=apple(),first=await register(a.ask,'A',a.send)
-  assert.deepEqual(first,{awards:44,tables:4,names:336});assert.equal(a.db.images.length,308);assert.equal(a.sent.length,308)
+  assert.deepEqual(first,{awards:44,tables:4,names:480});assert.equal(a.db.images.length,440);assert.equal(a.sent.length,440)
   assert.equal(a.db.items.filter(x=>x.type==='gameCenterAchievements').reduce((s,x)=>s+x.attributes.points,0),1000)
   assert.deepEqual([...new Set(a.db.names.map(x=>x.attributes.locale))],locales.map(l=>l[0]))
-  assert.deepEqual(await register(a.ask,'A',a.send),{awards:0,tables:0,names:0});assert.equal(a.sent.length,308)
+  assert.deepEqual(await register(a.ask,'A',a.send),{awards:0,tables:0,names:0});assert.equal(a.sent.length,440)
 })
 test('Game Center: a run cut short is finished by the next one',async()=>{
   const a=apple();let left=30
   await assert.rejects(register(a.ask,'A',async(u,o)=>{if(!left--)throw Error('sieć');return a.send(u,o)}))
   const rest=await register(a.ask,'A',a.send)
-  assert.equal(a.db.items.length,48);assert.equal(a.db.names.length,336);assert.ok(a.db.images.length===308&&a.db.images.every(i=>i.attributes.assetDeliveryState?.state==='COMPLETE'));assert.ok(rest.awards<44)
+  assert.equal(a.db.items.length,48);assert.equal(a.db.names.length,480);assert.ok(a.db.images.length===440&&a.db.images.every(i=>i.attributes.assetDeliveryState?.state==='COMPLETE'));assert.ok(rest.awards<44)
 })
 test('Game Center: 44 different pictures, 1024 by 1024, and texts that fit',()=>{
   const dir=new URL('../appstore/gamecenter/',import.meta.url),files=readdirSync(dir).filter(f=>f.endsWith('.jpg'))
@@ -84,7 +84,7 @@ test('TestFlight: a friend goes to the outside group, asked for once',async()=>{
 test('App Store: four purchases as drafts, prices from the Polish list, a second run adds nothing twice',async()=>{
  const {fill,products}=await import('./products.mjs'),{packs63,proId63}=await import('../shop63.mjs')
  assert.deepEqual(products.map(p=>p.id),[proId63,...packs63.map(p=>p.id)])
- for(const p of products)for(const [name,text] of [p.pl,p.en])assert.ok(name.length<=30&&text.length<=45,name+' '+text.length)
+ for(const p of products)for(const [name,text] of [p.words.pl,p.words.en])assert.ok(name.length<=30&&text.length<=45,name+' '+text.length)
  const made=[],log=[]
  const ask=async(path,method='GET',body)=>{
   log.push(method+' '+path.split('?')[0].replace(/\/\d+/g,'/N'))
@@ -101,8 +101,8 @@ test('App Store: four purchases as drafts, prices from the Polish list, a second
   return {data:of||{id:'1',attributes:{}}}
  }
  let sent=0;const send=async()=>{sent++;return {ok:true}}
- await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===9))
- await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===9))
+ await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===12))
+ await fill(ask,'7',send);assert.equal(made.length,4);assert.equal(sent,4);assert.ok(made.every(x=>x.texts.length===12))
  assert.ok(!log.some(l=>/ubmission|DELETE/.test(l)))
  // An older picture for the reviewer is replaced, once.
  made[0].shot.attributes.sourceFileChecksum='old';await fill(ask,'7',send);assert.equal(sent,5);assert.equal(log.filter(l=>/DELETE/.test(l)).length,1);await fill(ask,'7',send);assert.equal(sent,5)

@@ -71,7 +71,7 @@ android {
 
     // The languages of the game. The libraries of Google bring eighty more.
     androidResources {
-        localeFilters += listOf("en", "pl", "es", "pt", "de", "fr", "it")
+        localeFilters += listOf("en", "pl", "es", "pt", "de", "fr", "it", "nl", "tr", "in")
     }
 
     // The key for uploads never enters the repository: gradle -Pkeystore=… -PkeystorePassword=…

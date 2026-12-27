@@ -50,7 +50,7 @@ export async function sell(ask,say=()=>{}){
     const net=(Number(p.price)/1.23).toFixed(2),r=await ask(api+'/pricing:convertRegionPrices','POST',{price:money(net,'PLN')})
     const regions=Object.values(r.convertedRegionPrices).map(x=>({regionCode:x.regionCode,availability:'AVAILABLE',price:x.regionCode==='PL'?money(p.price,'PLN'):x.price}))
     await ask(api+'/onetimeproducts/'+p.sku+'?allowMissing=true&updateMask=listings,purchaseOptions&regionsVersion.version='+encodeURIComponent(r.regionVersion.version),'PATCH',{
-      packageName:app,productId:p.sku,listings:tongues.map(([languageCode,lang])=>({languageCode,title:p[lang][0],description:p[lang][1]})),
+      packageName:app,productId:p.sku,listings:tongues.map(([languageCode,lang])=>({languageCode,title:p.words[lang][0],description:p.words[lang][1]})),
       purchaseOptions:[{purchaseOptionId:'buy',buyOption:{legacyCompatible:true},regionalPricingAndAvailabilityConfigs:regions,
         newRegionsConfig:{availability:'AVAILABLE',usdPrice:r.convertedOtherRegionsPrice.usdPrice,eurPrice:r.convertedOtherRegionsPrice.eurPrice}}]
     })
@@ -58,7 +58,7 @@ export async function sell(ask,say=()=>{}){
     say(p.sku+' '+p.price+' zł, krajów: '+regions.length)
   }
 }
-export const news={en:'Your career starts here.',pl:'Twoja kariera zaczyna się tutaj.',es:'Tu carrera empieza aquí.',pt:'Sua carreira começa aqui.',de:'Deine Karriere beginnt hier.',fr:'Ta carrière commence ici.',it:'La tua carriera comincia qui.'}
+export const news={en:'Your career starts here.',pl:'Twoja kariera zaczyna się tutaj.',es:'Tu carrera empieza aquí.',pt:'Sua carreira começa aqui.',de:'Deine Karriere beginnt hier.',fr:'Ta carrière commence ici.',it:'La tua carriera comincia qui.',nl:'Je carrière begint hier.',tr:'Kariyerin burada başlıyor.',id:'Kariermu dimulai di sini.'}
 // Before its first review an app takes only drafts from a program: then the owner presses
 // the last button in Play Console.
 export const send=async(ask,file,track='internal',say=()=>{},map)=>{

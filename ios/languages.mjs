@@ -2,7 +2,7 @@
 // node ios/languages.mjs <directory with key.json>
 // Every language has its own name after "One-Touch:". Words of the name and of the line below
 // it are never repeated in the keywords: Apple already counts them. The game itself speaks
-// each of these languages since version 78, and every description says so near the top.
+// each of these languages since version 78, Dutch, Turkish and Indonesian since 82, and every description says so near the top.
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -38,7 +38,7 @@ IPHONE AND IPAD
 Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 
 FAIR PLAY
-You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian and Polish.
+You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
 
 Clubs, competitions and players are fictional.`},
 {locale:'de-DE',name:'One-Touch: Fußball-Karriere',subtitle:'Simulator: Leben als Fußballer',
@@ -46,7 +46,7 @@ keywords:'fussball,profi,spieler,stürmer,elfmeter,freistoß,liga,pokal,transfer
 promotionalText:'Du bist sechzehn und hast ein einziges Probetraining. Alles Weitere hängt davon ab, was du auf dem Platz und daneben tust.',
 description:`Du beginnst mit sechzehn beim Probetraining einer Akademie. Du endest als Legende oder als jemand, der eine hätte werden können.
 
-Das ganze Spiel ist auf Deutsch, außerdem auf Englisch, Spanisch, Französisch, Italienisch, Portugiesisch und Polnisch.
+Das ganze Spiel ist auf Deutsch, außerdem auf Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Indonesisch und Polnisch.
 
 AUF DEM PLATZ
 Du spielst nur deine eigenen Szenen: Schüsse, Pässe, Dribblings, Zweikämpfe, Freistöße und Elfmeter. Du ziehst den Pfeil, wählst Richtung und Kraft und dann den Punkt am Ball. Wind, Regen, Schnee, Müdigkeit und dein Gegenspieler zählen mit. Ein Spiel dauert rund anderthalb Minuten.
@@ -75,7 +75,7 @@ keywords:'football,joueur,buteur,but,penalty,coup franc,ligue,coupe,transfert,en
 promotionalText:'Tu as seize ans et un seul essai dans un centre de formation. La suite dépend de ce que tu feras sur le terrain et en dehors.',
 description:`Tu commences à seize ans, à l'essai dans un centre de formation. Tu finis en légende, ou comme celui qui aurait pu en devenir une.
 
-Tout le jeu est en français. Il existe aussi en anglais, espagnol, portugais, allemand, italien et polonais.
+Tout le jeu est en français. Il existe aussi en anglais, espagnol, portugais, allemand, italien, néerlandais, turc, indonésien et polonais.
 
 LE TERRAIN
 Tu ne joues que tes propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Tire la flèche, choisis la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et ton défenseur comptent. Un match dure environ une minute et demie.
@@ -104,7 +104,7 @@ keywords:'futbol,jugador,delantero,gol,penalti,tiro libre,liga,copa,fichajes,ent
 promotionalText:'Tienes dieciséis años y una sola prueba en una academia. El resto depende de lo que hagas en el campo y fuera de él.',
 description:`Empiezas con dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
 
-Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán y polaco.
+Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán, neerlandés, turco, indonesio y polaco.
 
 EL CAMPO
 Juegas solo tus propias jugadas: disparos, pases, regates, entradas, tiros libres y penaltis. Tiras de la flecha, eliges la dirección y la potencia, y después el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
@@ -133,7 +133,7 @@ keywords:'futbol,jugador,delantero,gol,penal,tiro libre,liga,copa,fichajes,entre
 promotionalText:'Tienes dieciséis años y una sola prueba en una academia. Lo demás depende de lo que hagas en la cancha y fuera de ella.',
 description:`Empiezas a los dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
 
-Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán y polaco.
+Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán, neerlandés, turco, indonesio y polaco.
 
 LA CANCHA
 Juegas solo tus propias jugadas: tiros, pases, regates, barridas, tiros libres y penales. Jalas la flecha, eliges la dirección y la potencia, y luego el punto del balón. Cuentan el viento, la lluvia, la nieve, el cansancio y quien te marca. Un partido dura cerca de minuto y medio.
@@ -162,7 +162,7 @@ keywords:'giocatore,attaccante,gol,rigore,punizione,campionato,coppa,mercato,all
 promotionalText:'Hai sedici anni e un solo provino in un’accademia. Il resto dipende da quello che farai in campo e fuori.',
 description:`Cominci a sedici anni, in prova in un'accademia. Finisci da leggenda, o da chi avrebbe potuto diventarlo.
 
-Tutto il gioco è in italiano. C'è anche in inglese, spagnolo, portoghese, francese, tedesco e polacco.
+Tutto il gioco è in italiano. C'è anche in inglese, spagnolo, portoghese, francese, tedesco, olandese, turco, indonesiano e polacco.
 
 IL CAMPO
 Giochi solo le tue azioni: tiri, passaggi, dribbling, contrasti, punizioni e rigori. Tiri la freccia, scegli la direzione e la potenza, poi il punto del pallone. Contano il vento, la pioggia, la neve, la stanchezza e chi ti marca. Una partita dura circa un minuto e mezzo.
@@ -191,7 +191,7 @@ keywords:'atacante,gol,pênalti,falta,liga,copa,transferência,técnico,craque,b
 promotionalText:'Você tem dezesseis anos e um único teste na academia. O resto depende do que você fizer dentro e fora de campo.',
 description:`Você começa aos dezesseis anos, em teste numa academia. Termina como lenda, ou como alguém que poderia ter sido uma.
 
-O jogo inteiro está em português do Brasil. Também está em inglês, espanhol, francês, italiano, alemão e polonês.
+O jogo inteiro está em português do Brasil. Também está em inglês, espanhol, francês, italiano, alemão, holandês, turco, indonésio e polonês.
 
 O CAMPO
 Você joga só os seus próprios lances: chutes, passes, dribles, desarmes, faltas e pênaltis. Puxe a seta, escolha a direção e a força e depois o ponto da bola. Contam o vento, a chuva, a neve, o cansaço e quem marca você. Uma partida dura cerca de um minuto e meio.
@@ -214,7 +214,94 @@ Sua carreira passa de um aparelho para outro pelo iCloud. No Game Center esperam
 JOGO LIMPO
 Aqui não se compram vitórias. Um anúncio pode dobrar seu salário, se você pedir. A partir da segunda temporada, um anúncio curto também aparece a cada cinco partidas, e o One Touch Pro remove todos. O jogo funciona sem internet e sem conta.
 
-Os clubes, as competições e os jogadores são fictícios.`}
+Os clubes, as competições e os jogadores são fictícios.`},
+{locale:'nl-NL',name:'One-Touch: Voetbalcarrière',subtitle:'Simulator: leven als prof',
+keywords:'voetbal,voetballer,spits,goal,penalty,vrije trap,competitie,beker,transfer,trainer,offline',
+promotionalText:'Je bent zestien en krijgt één proeftraining bij een jeugdopleiding. De rest hangt af van wat je op het veld en daarbuiten doet.',
+description:`Je begint op je zestiende met een proeftraining bij een jeugdopleiding. Je eindigt als legende, of als iemand die er een had kunnen worden.
+
+Het hele spel is in het Nederlands. Je kunt ook kiezen voor Engels, Duits, Frans, Spaans, Portugees, Italiaans, Turks, Indonesisch en Pools.
+
+OP HET VELD
+Je speelt alleen je eigen acties: schoten, passes, dribbels, tackles, vrije trappen en penalty's. Trek aan de pijl, kies de richting en de kracht en daarna de plek op de bal. Wind, regen, sneeuw, vermoeidheid en je directe tegenstander tellen allemaal mee. Een wedstrijd duurt ongeveer anderhalve minuut.
+
+RELATIES
+De trainer, de kleedkamer, de fans en de sponsors onthouden wat je doet. Met het vertrouwen van de trainer sta je in de basis, zonder dat vertrouwen zit je op de bank.
+
+PRIVÉLEVEN
+Familie, een jeugdvriend, een vriendin, een huis en een studie. Tussen twee wedstrijden heb je één vrije avond en jij bepaalt wie die krijgt.
+
+KEUZES
+Honderden vragen uit de kleedkamer, van de media en van thuis. Je antwoorden hebben een prijs, en sommige komen jaren later terug.
+
+CARRIÈRE
+Zes landen, 21 competities en meer dan 500 verzonnen clubs. Promotie, degradatie, bekers, de nationale ploeg, transfers, onderhandelingen, blessures en een afscheidswedstrijd. Er zijn meer dan 1100 medailles te winnen.
+
+IPHONE EN IPAD
+Je carrière gaat via iCloud mee van het ene naar het andere apparaat. In Game Center wachten 44 prestaties en vier ranglijsten.
+
+EERLIJK SPEL
+Een overwinning kun je hier niet kopen. Een advertentie kan je salaris verdubbelen, als jij dat wilt. Vanaf het tweede seizoen verschijnt er ook één keer per vijf wedstrijden een korte advertentie, en One Touch Pro haalt ze allemaal weg. Het spel werkt offline en zonder account.
+
+Clubs, competities en spelers zijn verzonnen.`},
+{locale:'tr',name:'One-Touch: Futbol Kariyeri',subtitle:'Futbolcu hayatı simülasyonu',
+keywords:'forvet,gol,penaltı,frikik,şut,çalım,lig,kupa,transfer,teknik direktör,maç,top,oyun,internetsiz',
+promotionalText:'On altı yaşındasın ve altyapı seçmelerinde tek bir şansın var. Gerisi sahada ve saha dışında yaptıklarına bağlı.',
+description:`On altı yaşında, bir altyapının seçmelerinde başlıyorsun. Sonunda ya bir efsane oluyorsun ya da olabilecekken olamayan biri.
+
+Oyunun tamamı Türkçe. Ayrıca İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca, Felemenkçe, Endonezce ve Lehçe seçenekleri var.
+
+SAHA
+Yalnızca kendi pozisyonlarını oynuyorsun: şut, pas, çalım, top kapma, frikik ve penaltı. Oku çek, yönü ve gücü seç, sonra topa vuracağın noktayı belirle. Rüzgâr, yağmur, kar, yorgunluk ve seni tutan rakip, hepsinin etkisi var. Bir maç yaklaşık bir buçuk dakika sürüyor.
+
+İLİŞKİLER
+Hoca, soyunma odası, taraftar ve sponsorlar yaptıklarını unutmuyor. Hocanın güveni seni ilk 11'e taşıyor, o güven yoksa kulübede oturuyorsun.
+
+ÖZEL HAYAT
+Ailen, mahalleden bir arkadaşın, kız arkadaşın, evin ve derslerin. İki maç arasında tek bir boş akşamın var ve onu kime ayıracağına sen karar veriyorsun.
+
+KARARLAR
+Soyunma odasından, basından ve evden gelen yüzlerce soru. Verdiğin cevapların bir bedeli var, bazıları yıllar sonra karşına çıkıyor.
+
+KARİYER
+Altı ülke, 21 lig ve 500'den fazla kurgusal kulüp. Yükselme, küme düşme, kupalar, milli takım, transferler, pazarlıklar, sakatlıklar ve bir veda maçı. Kazanılacak 1100'den fazla madalya var.
+
+IPHONE VE IPAD
+Kariyerin iCloud ile bir cihazdan diğerine geçiyor. Game Center'da 44 başarı ve dört sıralama seni bekliyor.
+
+ADİL OYUN
+Burada galibiyet satın alınmaz. İstersen bir reklam maaşını ikiye katlayabilir. İkinci sezondan itibaren her beş maçta bir kısa bir reklam da çıkıyor, One Touch Pro bunların hepsini kaldırıyor. Oyun internetsiz ve hesap açmadan çalışıyor.
+
+Kulüpler, turnuvalar ve oyuncular kurgusaldır.`},
+{locale:'id',name:'One-Touch: Karier Sepak Bola',subtitle:'Simulator hidup pemain bola',
+keywords:'sepakbola,striker,gol,penalti,tendangan bebas,liga,piala,transfer,pelatih,timnas,game,offline',
+promotionalText:'Umurmu enam belas tahun dan kamu cuma punya satu kesempatan seleksi di akademi. Sisanya tergantung aksimu di dalam dan di luar lapangan.',
+description:`Kamu memulai di usia enam belas tahun, ikut seleksi di sebuah akademi. Di akhir cerita kamu jadi legenda, atau orang yang seharusnya bisa jadi legenda.
+
+Seluruh game ini berbahasa Indonesia. Tersedia juga dalam bahasa Inggris, Spanyol, Portugis, Jerman, Prancis, Italia, Belanda, Turki, dan Polandia.
+
+DI LAPANGAN
+Kamu hanya memainkan momenmu sendiri: tembakan, umpan, dribel, tekel, tendangan bebas, dan penalti. Tarik panahnya, pilih arah dan tenaga, lalu titik sentuh di bola. Angin, hujan, salju, kelelahan, dan pemain yang menjagamu ikut berpengaruh. Satu laga berlangsung sekitar satu setengah menit.
+
+HUBUNGAN
+Pelatih, ruang ganti, suporter, dan sponsor ingat semua yang kamu lakukan. Kepercayaan pelatih memberimu tempat di starting XI. Tanpa itu, kamu duduk di bangku cadangan.
+
+KEHIDUPAN PRIBADI
+Keluarga, sahabat masa kecil, pacar, rumah, dan sekolah. Di antara dua laga ada satu malam bebas, dan kamu yang memutuskan malam itu untuk siapa.
+
+KEPUTUSAN
+Ratusan pertanyaan dari ruang ganti, media, dan rumah. Setiap jawaban ada harganya, dan sebagian kembali bertahun-tahun kemudian.
+
+KARIER
+Enam negara, 21 liga, dan lebih dari 500 klub fiktif. Promosi, degradasi, piala, timnas, transfer, negosiasi, cedera, dan laga perpisahan. Ada lebih dari 1100 medali untuk diraih.
+
+IPHONE DAN IPAD
+Kariermu berpindah antarperangkat lewat iCloud. Di Game Center menanti 44 pencapaian dan empat papan peringkat.
+
+MAIN BERSIH
+Kemenangan tidak dijual di sini. Satu iklan bisa menggandakan gajimu kalau kamu mau. Mulai musim kedua, iklan singkat juga muncul setiap lima laga, dan One Touch Pro menghapus semuanya. Game ini bisa dimainkan offline dan tanpa akun.
+
+Klub, kompetisi, dan pemain di game ini fiktif.`}
 ]
 const link=(type,id)=>({data:{type,id}})
 export async function fill(ask,say=console.log){

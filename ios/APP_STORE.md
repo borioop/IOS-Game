@@ -46,7 +46,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Kariera wędruje między urządzeniami przez iCloud, a 44 osiągnięcia i cztery rankingi czekają w Game Center. Na iPadzie gra wykorzystuje cały ekran, w pionie i w poziomie.
 >
 > UCZCIWIE
-> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku, angielsku, hiszpańsku, portugalsku, niemiecku, francusku i włosku.
+> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku, angielsku, hiszpańsku, portugalsku, niemiecku, francusku, włosku, niderlandzku, turecku i indonezyjsku.
 >
 > Kluby, rozgrywki i zawodnicy są zmyśleni.
 
@@ -74,7 +74,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 >
 > FAIR PLAY
-> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian and Polish.
+> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
 >
 > Clubs, competitions and players are fictional.
 

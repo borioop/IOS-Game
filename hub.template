@@ -2,7 +2,7 @@
 <!-- /* FONT */ -->
 <style>
 @font-face{font-family:B;src:url(data:font/woff2;base64,ASSET(barlow-condensed-latin-800-italic.woff2))}
-@font-face{font-family:B;src:url(data:font/woff2;base64,ASSET(barlow-condensed-latin-ext-800-italic.woff2));unicode-range:U+0100-024F}
+@font-face{font-family:B;src:url(data:font/woff2;base64,ASSET(barlow-condensed-latin-ext-800-italic.woff2));unicode-range:U+0100-0130,U+0132-0151,U+0154-024F}
 *{box-sizing:border-box}body{margin:0;background:#030819;color:white;font:15px/1.4 system-ui;--lime:#dbff41;--ink:#071333;--orange:#ff6238;color-scheme:dark}
 :root{--stage:min(100%,510px)}main{width:var(--stage);margin:auto;background:linear-gradient(155deg,#112657,#05102e 70%);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main.home{display:flex;flex-direction:column;container-type:inline-size;height:clamp(590px,100dvh,calc(min(125vw,637.5px) + 360px))}[hidden]{display:none!important}

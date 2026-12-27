@@ -18,7 +18,7 @@
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (pl, en, es, "pt-BR", de, fr, it, Base);
+			knownRegions = (pl, en, es, "pt-BR", de, fr, it, nl, tr, id, Base);
 			mainGroup = AC0000000000000000000004;
 			productRefGroup = AC0000000000000000000005;
 			projectDirPath = "";

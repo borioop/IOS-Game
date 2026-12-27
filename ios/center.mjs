@@ -10,10 +10,10 @@ import {bundle,pem} from './testflight.mjs'
 import {awards57,tables57} from '../center57.mjs'
 import {awards78,tables78} from '../center78.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
-export const locales=[['pl','pl'],['en-GB','en'],['es-ES','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it','it']]
+export const locales=[['pl','pl'],['en-GB','en'],['es-ES','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it','it'],['nl-NL','nl'],['tr','tr'],['id','id']]
 // Name and text of an achievement, name of a leaderboard, in one language.
-export const award=(a,k)=>a[k]||awards78[a.id][k]
-export const table=(t,k)=>t[k]||tables78[t.id][k]
+export const award=(a,k)=>awards78[a.id][k]||a[k]
+export const table=(t,k)=>tables78[t.id][k]||t[k]
 const picture=id=>readFileSync(join(root,'appstore/gamecenter',id.replace('ot.','').replaceAll('_','-')+'.jpg'))
 async function all(ask,path){
   const list=[];let next=path

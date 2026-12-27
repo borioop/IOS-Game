@@ -23,7 +23,7 @@ test('the note for Google is signed with the key of the owner',async()=>{
   await assert.rejects(pass(key,async()=>({ok:false,json:async()=>({error:'x'})})),/klucza/)
 })
 test('the texts fit the page and never mention the other shop',()=>{
-  assert.equal(pages.length,9);assert.equal(new Set(pages.map(p=>full(p[1]))).size,9)
+  assert.equal(pages.length,12);assert.equal(new Set(pages.map(p=>full(p[1]))).size,12)
   for(const [,lang] of pages){
     assert.ok([...title(lang)].length<=30&&title(lang).startsWith('One-Touch: '),lang);assert.ok(short[lang].length<=80,lang+' '+short[lang].length);assert.ok(full(lang).length<=4000&&full(lang).length>1200)
     assert.match(full(lang),/Google Play/)

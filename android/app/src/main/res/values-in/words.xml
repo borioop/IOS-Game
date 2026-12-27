@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders">Pengingat karier</string>
+    <string name="widget">Laga berikutnya</string>
+    <string name="widget_wide">Laga berikutnya dan tugas hari ini</string>
+    <string name="widget_text">Laga berikutnya, energi, dan tugas hari ini</string>
+    <string name="empty_title">Kariermu menanti</string>
+    <string name="empty_text">Buka game</string>
+    <string name="old_title">Ada satu pembaruan yang kurang</string>
+    <string name="old_text">Game ini memerlukan Android System WebView versi lebih baru. Komponen Android ini gratis di Google Play dan pembaruannya hanya butuh semenit.</string>
+    <string name="old_update">Perbarui</string>
+    <string name="old_play">Tetap main</string>
+</resources>

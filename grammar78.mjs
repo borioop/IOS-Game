@@ -5,17 +5,18 @@ const short='sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|lis|gru'.split('|')
 const months=(l,s)=>[l.split(' '),s.split(' ')]
 const nbsp='\u00a0'
 const amount=(locale,mln)=>v=>v.toLocaleString(locale,{maximumFractionDigits:mln?1:0})
-// after: the sign of the currency follows the number. dot: 12.500, otherwise 12 500.
-const make=({locale,names,day,million,before,dot=true,quote,air,open,life,nth,one=n=>n===1,rounds,table})=>({
+// before: the sign of the currency stands before the number, tight without a space.
+// dot: 12.500, otherwise 12 500. percent: Turkish writes %50.
+const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,nth,one=n=>n===1,rounds,table,ending})=>({
  // The bottom bar has room for one short word where Polish says „styl życia”.
- nth,one,rounds,life,
- money:(v,mln,sign)=>{const n=amount(locale,mln)(v)+(mln?nbsp+million:'');return before?sign+nbsp+n:n+nbsp+sign},
+ nth,one,rounds,life,ending,
+ money:(v,mln,sign)=>{const n=amount(locale,mln)(v)+(mln?nbsp+million:'');return before?sign+(tight?'':nbsp)+n:n+nbsp+sign},
  dates:(t,keep)=>t
   .replace(new RegExp('(\\d{1,2}) ('+long.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[0][long.indexOf(m)],y,true)))
   .replace(new RegExp('(\\d{1,2}) ('+short.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[1][short.indexOf(m)],y,false)))
   // A cup round, but not the counter "league phase · 1/8".
   .replace(/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>keep(rounds[n])),
- figures:t=>dot?t.replace(/(\d)[\u00a0\u202f](?=\d{3}(?!\d))/g,'$1.'):t,
+ figures:t=>{if(dot)t=t.replace(/(\d)[\u00a0\u202f](?=\d{3}(?!\d))/g,'$1.');return percent?t.replace(/(?<![\d%])(\d[\d.,]*(?:–\d[\d.,]*)?)%/g,'%$1'):t},
  // French puts a space that never breaks before : ; ! and ?, Spanish opens what it closes
  // and writes 1.er and 3.er before the word that follows.
  quotes:t=>{if(open)t=t.replace(/(?<!\d)(\d*[13])\.º(?= (?:puesto|partido|gol|título|minuto|trofeo|año|lugar))/giu,(x,n)=>n.endsWith('11')?x:n+'.er');t=t.replace(/„\s?/g,quote[0]).replace(/\s?”/g,quote[1]);if(open)t=t.split(/(?<=[.!?…]»?) /).map(s=>['!¡','?¿'].reduce((s,[z,a])=>s.includes(z)&&!s.includes(a)?s.replace(/^[«\s]*/,x=>x+a):s,s)).join(' ')
@@ -23,6 +24,25 @@ const make=({locale,names,day,million,before,dot=true,quote,air,open,life,nth,on
  table
 })
 const rounds=(...r)=>Object.fromEntries([2,4,8,16,32,64].map((n,i)=>[n,r[i]]))
+// v82: a Turkish case follows the last vowel that is heard, also in a number: 2026’da,
+// 12’ye, Ali’nin, Umut’tan. Kinds: in (whose), i (whom), e (to), de (at), den (from).
+const digits82='sıfır bir iki üç dört beş altı yedi sekiz dokuz'.split(' '),tens82=' on yirmi otuz kırk elli altmış yetmiş seksen doksan'.split(' ')
+const heard82=v=>{
+ const n=v.replace(/\D+$/,'').split(',').pop().replace(/\D/g,'')
+ if(!n)return v
+ const zeros=/0*$/.exec(n)[0].length
+ if(zeros===n.length)return 'sıfır'
+ return zeros>5?'milyon':zeros>2?'bin':zeros===2?'yüz':zeros?tens82[n.at(-2)]:digits82[n.at(-1)]
+}
+export function ending82(v,kind){
+ const w=(/\d\D*$/.test(v)&&!/\p{L}/u.test(v)?heard82(v):v).toLocaleLowerCase('tr').replace(/[^\p{L}]+$/u,'')
+ // Letters of foreign names sound like the Turkish ones next to them.
+ const plain=[...w].map(x=>'aeıioöuü'.includes(x)?x:{â:'a',î:'i',û:'u',y:'y'}[x]||x.normalize('NFD')[0]).join('')
+ const vowels=plain.replace(/y$/,'i').replace(/[^aeıioöuü]/g,''),last=vowels.at(-1)||'e',open=/[aeıioöuü]$/.test(plain.replace(/(?<=[^aeıioöuü])y$/,'i'))
+ const back='aıou'.includes(last),wide=back?'a':'e',narrow=back?('ou'.includes(last)?'u':'ı'):('öü'.includes(last)?'ü':'i'),hard=/[fstkcçşhpxq]$/.test(plain)?'t':'d'
+ const end={in:(open?'n':'')+narrow+'n',i:(open?'y':'')+narrow,e:(open?'y':'')+wide,de:hard+wide,den:hard+wide+'n'}[kind]||''
+ return (/^\p{Ll}/u.test(v)?'':'’')+end
+}
 export const grammar78={
  es:make({locale:'es-ES',million:'M',quote:['«','»'],open:true,life:'Vida',nth:(n,f)=>n+(f?'.ª':'.º'),
   names:months('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre','ene feb mar abr may jun jul ago sep oct nov dic'),
@@ -48,5 +68,20 @@ export const grammar78={
   names:months('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre','gen feb mar apr mag giu lug ago set ott nov dic'),
   day:(d,m,y)=>(d==='1'?'1º':d)+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinale','Quarti di finale','Ottavi di finale','Sedicesimi di finale','Trentaduesimi di finale','Primo turno'),
-  table:{M:'G',Z:'V',R:'N',P:'P',CK:'PI'}})
+  table:{M:'G',Z:'V',R:'N',P:'P',CK:'PI'}}),
+ nl:make({locale:'nl-NL',million:'mln.',before:true,quote:['“','”'],life:'Leven',nth:n=>n+'e',
+  names:months('januari februari maart april mei juni juli augustus september oktober november december','jan feb mrt apr mei jun jul aug sep okt nov dec'),
+  day:(d,m,y)=>d+' '+m+(y?' '+y:''),
+  rounds:rounds('Halve finale','Kwartfinale','Achtste finale','Zestiende finale','Tweede ronde','Eerste ronde'),
+  table:{M:'GS',Z:'W',R:'G',P:'V',CK:'CS'}}),
+ tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',nth:n=>n+'.',one:()=>true,ending:ending82,
+  names:months('Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık','Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'),
+  day:(d,m,y)=>d+' '+m+(y?' '+y:''),
+  rounds:rounds('Yarı final','Çeyrek final','Son 16 turu','Son 32 turu','2. tur','1. tur'),
+  table:{M:'O',Z:'G',R:'B',P:'M',CK:'GYM'}}),
+ id:make({locale:'id-ID',million:'juta',before:true,tight:true,quote:['“','”'],life:'Hidup',nth:n=>'ke-'+n,one:()=>true,
+  names:months('Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember','Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'),
+  day:(d,m,y)=>d+' '+m+(y?' '+y:''),
+  rounds:rounds('Semifinal','Perempat final','16 besar','32 besar','64 besar','Babak pertama'),
+  table:{M:'MN',Z:'M',R:'S',P:'K',CK:'CS'}})
 }

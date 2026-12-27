@@ -12,9 +12,10 @@ const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
 let index,upper,names
 const cache=new Map()
-// v78: five more languages. English is the pattern and keeps its own rules.
-export const langs78=[['en','English'],['es','Español'],['pt','Português (Brasil)'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['pl','Polski']]
-const flip=t=>t[0]===t[0].toLowerCase()?t[0].toUpperCase()+t.slice(1):t[0].toLowerCase()+t.slice(1)
+// v78: more languages. English is the pattern and keeps its own rules.
+export const langs78=[['en','English'],['es','Español'],['pt','Português (Brasil)'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['nl','Nederlands'],['tr','Türkçe'],['id','Bahasa Indonesia'],['pl','Polski']]
+// v82: Turkish has İ next to i and I next to ı, a Dutch sentence begins with IJ.
+const flip=(t,l='pl')=>{const n=l==='nl'&&/^(ij|IJ)/.test(t)?2:1,a=t.slice(0,n);return (a===a.toLocaleLowerCase(l)?a.toLocaleUpperCase(l):a.toLocaleLowerCase(l))+t.slice(n)}
 let built,frames,exact,digits78=false
 function build(lang){
  const all=new Map(),other=words78[lang]
@@ -32,11 +33,11 @@ function build(lang){
  }
  for(const t of teams)if(!all.has(t[0]))all.set(t[0],t[0])
  for(const [a,b] of [...all])if(/[^.]\.$/.test(a)&&/\.$/.test(b)&&!all.has(a.slice(0,-1)))all.set(a.slice(0,-1),b.slice(0,-1))
- for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b))
+ for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b,lang))
  names=new Set(teams.flatMap(t=>t[0].split(/\s+/)))
  built=lang;digits78=!!other;exact=all
  index=shelf(all)
- upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toUpperCase()]))
+ upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toLocaleUpperCase(lang)]))
 }
 // Entries by their first word, the longest first.
 function shelf(all){
@@ -68,14 +69,16 @@ function pieces(t,map){
 // v78: a whole phrase with gaps, for a language that needs another order of words. In the
 // Polish text {} is any words and {#} a number. In the other one {1} is the first gap
 // translated, {1o} and {1a} its ordinal, {1?gol:goles} the form for one and for many.
+// v82: {1:in} puts a Turkish case behind a name or a number, with the right vowel.
 function frame78(a){
  return new RegExp('^'+a.split(/(\{#?\})/).map(p=>p==='{}'?'(.+?)':p==='{#}'?'([+−-]?\\d[\\d\u00a0\u202f,.]*|\ue000.)':p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$','u')
 }
 function fill78(b,got,g){
- return b.replace(/\{(\d)(o|a|\?([^:}]*):([^}]*))?\}/g,(_,n,how,one,many)=>{
+ return b.replace(/\{(\d)(o|a|:(\w+)|(?:<(\d+))?\?([^:}]*):([^}]*))?\}/g,(_,n,how,end,under,one,many)=>{
   const v=got[n-1]??''
+  if(end){const w=/\p{L}/u.test(v)?part78(v,g):v;return g.ending?w+g.ending(w,end):w}
   if(how==='o'||how==='a')return g.nth(v.replace(/\D/g,''),how==='a')
-  if(how)return g.one(Number(v.replace(/[^\d,]/g,'').replace(',','.')))?one:many
+  if(how){const x=Number(v.replace(/[^\d,]/g,'').replace(',','.'));return (under?x<under:g.one(x))?one:many}
   return /\p{L}/u.test(v)?part78(v,g):v
  })
 }
@@ -166,8 +169,10 @@ export function set44(lang,coin,miss){
 }
 export const now44=()=>({...state})
 // The letters of a crest and of a scoreboard follow the language: Hiszpania H, Spain S.
-export const crest44=name=>say44(name).split(' ').filter(s=>!/^(and|i|y|e|und|et)$/.test(s)).map(s=>s[0]).join('').slice(0,3).toUpperCase()
-export const code44=name=>say44(name).slice(0,3).toUpperCase()
+// A name that stays as it is keeps its letters: Milano is MIL in Turkish too.
+const loud44=(name,cut)=>{const t=say44(name);return cut(t).toLocaleUpperCase(t===name?'pl':state.lang)}
+export const crest44=name=>loud44(name,t=>t.split(/[ -]/).filter(s=>s&&!/^(and|i|y|e|und|et|en|ve|dan)$/.test(s)).map(s=>s[0]).join('').slice(0,3))
+export const code44=name=>loud44(name,t=>t.slice(0,3))
 const attributes=['aria-label','placeholder','title']
 // A page keeps the original of every text it shows, so nothing is translated twice.
 export function watch44(win){

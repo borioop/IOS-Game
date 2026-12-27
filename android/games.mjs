@@ -12,7 +12,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {awards57,tables57} from '../center57.mjs'
 import {awards78,tables78} from '../center78.mjs'
 // Google's names of the languages besides English.
-const places=[['pl','pl-PL'],['es','es-ES'],['pt','pt-BR'],['de','de-DE'],['fr','fr-FR'],['it','it-IT']]
+const places=[['pl','pl-PL'],['es','es-ES'],['pt','pt-BR'],['de','de-DE'],['fr','fr-FR'],['it','it-IT'],['nl','nl-NL'],['tr','tr-TR'],['id','id']]
 import {client,games} from './google.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=games+'games/v1configuration/'
 const picture=a=>a.id.replace('ot.','').replaceAll('_','-')+'.jpg'
@@ -22,7 +22,7 @@ export function sheets(){
   const clean=t=>{const x=said[t]||t;if(x.includes(',')||x.includes('\n'))throw Error('Przecinek: '+x);return x}
   return {
     'AchievementsMetadata.csv':awards57.map((a,i)=>[clean(a.en[0]),clean(a.en[1]),'True',100,'Revealed',a.points,i+1].join(',')),
-    'AchievementsLocalizations.csv':places.flatMap(([k,place])=>awards57.map(a=>{const [name,text]=a[k]||awards78[a.id][k];return [a.en[0],clean(name),clean(text),place].join(',')})),
+    'AchievementsLocalizations.csv':places.flatMap(([k,place])=>awards57.map(a=>{const [name,text]=awards78[a.id][k]||a[k];return [a.en[0],clean(name),clean(text),place].join(',')})),
     'AchievementsIconsMappings.csv':awards57.map(a=>[a.en[0],picture(a)].join(','))
   }
 }
@@ -43,7 +43,7 @@ async function all(ask,path){
   return list
 }
 const name=x=>(x.draft||x.published)?.name?.translations?.find(t=>t.locale.startsWith('en'))?.value
-const words=x=>({translations:[{locale:'en-US',value:x.en},...places.map(([k,locale])=>({locale,value:x[k]||tables78[x.id][k]}))]})
+const words=x=>({translations:[{locale:'en-US',value:x.en},...places.map(([k,locale])=>({locale,value:tables78[x.id][k]||x[k]}))]})
 export async function link(ask,number,say=()=>{}){
   const there=await all(ask,'applications/'+number+'/leaderboards')
   for(const [i,t] of tables57.entries())if(!there.some(x=>name(x)===t.en)){

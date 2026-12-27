@@ -1,12 +1,12 @@
-// v78: node lang78.mjs puts the five languages of the folder lang78 into words78.mjs.
+// v78: node lang78.mjs puts the languages of the folder lang78 into words78.mjs.
 // lang78/es.txt holds one "Polish|Spanish" pair in a line. The game carries every Polish
 // text only once: each language is a list in the order of words44.mjs, and "more" keeps the
 // pairs that English does not have, among them whole phrases with gaps (lang44.mjs).
-// frames.txt has such phrases for all five languages, a file of one language wins over it.
+// frames.txt has such phrases for all of them, a file of one language wins over it.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {words44} from './words44.mjs'
-export const tongues78=['es','pt','de','fr','it']
+export const tongues78=['es','pt','de','fr','it','nl','tr','id']
 const here=f=>new URL('lang78/'+f+'.txt',import.meta.url)
 const own78=k=>existsSync(here(k))?readFileSync(here(k),'utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]}):[]
 export const frames78=k=>readFileSync(here('frames'),'utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.split('|')).map(r=>[r[0],r[1+tongues78.indexOf(k)]])

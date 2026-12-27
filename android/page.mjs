@@ -5,9 +5,9 @@ import {languages} from '../ios/languages.mjs'
 import {texts} from '../ios/store.mjs'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
 // Pictures, purchases and news come in all the languages of the game.
-export const tongues=[['en-US','en'],['pl-PL','pl'],['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it']]
+export const tongues=[['en-US','en'],['pl-PL','pl'],['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it'],['nl-NL','nl'],['tr-TR','tr'],['id','id']]
 // The languages of the page. Google shows the pictures of en-US on the page in en-GB.
-export const pages=[['en-US','en-US'],['pl-PL','pl'],['en-GB','en'],['de-DE','de-DE'],['fr-FR','fr-FR'],['es-ES','es-ES'],['es-419','es-MX'],['it-IT','it'],['pt-BR','pt-BR']]
+export const pages=[['en-US','en-US'],['pl-PL','pl'],['en-GB','en'],['de-DE','de-DE'],['fr-FR','fr-FR'],['es-ES','es-ES'],['es-419','es-MX'],['it-IT','it'],['pt-BR','pt-BR'],['nl-NL','nl-NL'],['tr-TR','tr'],['id','id']]
 // The same names as in the App Store.
 export const title=lang=>languages.find(l=>l.locale===lang)?.name||texts().find(l=>l.locale===({en:'en-GB'}[lang]||lang)).name
 // At most 80 letters.
@@ -20,7 +20,10 @@ export const short={
   'es-ES':'A prueba con 16 años. Apunta, toca el balón y vive la vida de un futbolista.',
   'es-MX':'A prueba a los 16 años. Apunta, toca el balón y vive la vida de un futbolista.',
   it:'In prova a sedici anni. Mira, tocca il pallone e vivi la vita di un calciatore.',
-  'pt-BR':'Em teste aos 16 anos. Mire, toque na bola e viva a carreira de um jogador.'
+  'pt-BR':'Em teste aos 16 anos. Mire, toque na bola e viva a carreira de um jogador.',
+  'nl-NL':'Op proef op je zestiende. Richt, raak de bal en beleef de carrière van een prof.',
+  tr:'On altı yaşında seçmelere katıl. Nişan al, topa vur, futbolcu hayatını yaşa.',
+  id:'Ikut seleksi di usia 16. Bidik, sentuh bola, dan jalani karier pesepak bola.'
 }
 // The paragraph about the devices of Apple gives way to this one.
 const phones={
@@ -31,7 +34,10 @@ const phones={
   'es-ES':['IPHONE Y IPAD','MÓVIL Y TABLET\nTu carrera pasa de un dispositivo a otro con Google Play Juegos, donde también te esperan 44 logros y cuatro clasificaciones. En una tablet o un plegable abierto, el juego usa toda la pantalla.'],
   'es-MX':['IPHONE Y IPAD','CELULAR Y TABLET\nTu carrera pasa de un dispositivo a otro con Google Play Juegos, donde también te esperan 44 logros y cuatro tablas de posiciones. En una tablet o un plegable abierto, el juego usa toda la pantalla.'],
   it:['IPHONE E IPAD','TELEFONO E TABLET\nLa carriera passa da un dispositivo all’altro con Google Play Giochi, dove ti aspettano anche 44 obiettivi e quattro classifiche. Su un tablet o un pieghevole aperto il gioco usa tutto lo schermo.'],
-  'pt-BR':['IPHONE E IPAD','CELULAR E TABLET\nSua carreira passa de um aparelho para outro pelo Google Play Games, onde também esperam 44 conquistas e quatro rankings. Em um tablet ou dobrável aberto, o jogo usa a tela inteira.']
+  'pt-BR':['IPHONE E IPAD','CELULAR E TABLET\nSua carreira passa de um aparelho para outro pelo Google Play Games, onde também esperam 44 conquistas e quatro rankings. Em um tablet ou dobrável aberto, o jogo usa a tela inteira.'],
+  'nl-NL':['IPHONE EN IPAD','TELEFOON EN TABLET\nJe carrière gaat via Google Play Games mee van het ene naar het andere apparaat. Daar wachten ook 44 prestaties en vier ranglijsten. Op een tablet en een opengeklapte telefoon gebruikt het spel het hele scherm.'],
+  tr:['IPHONE VE IPAD','TELEFON VE TABLET\nKariyerin Google Play Games ile bir cihazdan diğerine geçiyor. Orada seni 44 başarı ve dört sıralama da bekliyor. Tablette ve açılmış katlanabilir telefonda oyun tüm ekranı kullanıyor.'],
+  id:['IPHONE DAN IPAD','PONSEL DAN TABLET\nKariermu berpindah antarperangkat lewat Google Play Game. Di sana juga menanti 44 pencapaian dan empat papan peringkat. Di tablet dan ponsel lipat yang terbuka, game ini memakai seluruh layar.']
 }
 phones['en-US']=phones.en
 export function full(lang){

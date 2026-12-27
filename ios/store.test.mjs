@@ -10,7 +10,7 @@ test('App Store texts fit the limits of Apple and come in the right language',()
   assert.match(pl.description,/^Zaczynasz.*zmyśleni\.$/s);assert.match(en.description,/^You start.*fictional\.$/s)
 })
 test('App Store page: ten pictures a set in the agreed order, and a second run adds nothing',async()=>{
-  for(const [,folder] of sizes)for(const l of ['pl','en','de','es','fr','it','pt'])for(const n of ten)assert.equal(readdirSync(new URL('../'+folder+l,import.meta.url)).filter(f=>f.startsWith(n+'-')).length,1)
+  for(const [,folder] of sizes)for(const l of ['pl','en','de','es','fr','it','pt','nl','tr','id'])for(const n of ten)assert.equal(readdirSync(new URL('../'+folder+l,import.meta.url)).filter(f=>f.startsWith(n+'-')).length,1)
   const db={},put=(t,x)=>((db[t]??=[]).push(x),x);let id=0,sent=0
   put('appStoreVersions',{id:'V',attributes:{versionString:'1.0',appVersionState:'PREPARE_FOR_SUBMISSION'}});put('appInfos',{id:'I',attributes:{state:'PREPARE_FOR_SUBMISSION'}})
   put('appStoreVersionLocalizations',{id:'L0',home:'V',attributes:{locale:'en-GB'}})
@@ -28,7 +28,7 @@ test('App Store page: ten pictures a set in the agreed order, and a second run a
   assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:0})
 })
 test('App Store page in more languages: within the limits, no word paid for twice, honest about the language of the game',()=>{
-  assert.deepEqual(languages.map(l=>l.locale),['en-US','de-DE','fr-FR','es-ES','es-MX','it','pt-BR'])
+  assert.deepEqual(languages.map(l=>l.locale),['en-US','de-DE','fr-FR','es-ES','es-MX','it','pt-BR','nl-NL','tr','id'])
   for(const l of [...languages,...texts()]){
     assert.ok(l.name.startsWith('One-Touch: ')&&[...l.name].length<=30,l.name);assert.ok([...l.subtitle].length<=30,l.locale);assert.ok(Buffer.byteLength(l.keywords)<=100&&l.keywords.length>=80,l.locale+' '+Buffer.byteLength(l.keywords))
     assert.ok(l.promotionalText.length<=170,l.locale);assert.ok(l.description.length>1000&&l.description.length<4000,l.locale);assert.ok(!/, | ,/.test(l.keywords))
@@ -36,13 +36,14 @@ test('App Store page in more languages: within the limits, no word paid for twic
     for(const w of words)assert.ok(!taken.includes(w),l.locale+' '+w)
   }
   // The language of the page is a language of the game, and the page says so at once.
-  const says={'de-DE':/^Das ganze Spiel ist auf Deutsch/m,'fr-FR':/^Tout le jeu est en français/m,'es-ES':/^Todo el juego está en español/m,'es-MX':/^Todo el juego está en español/m,it:/^Tutto il gioco è in italiano/m,'pt-BR':/^O jogo inteiro está em português do Brasil/m}
+  const says={'de-DE':/^Das ganze Spiel ist auf Deutsch/m,'fr-FR':/^Tout le jeu est en français/m,'es-ES':/^Todo el juego está en español/m,'es-MX':/^Todo el juego está en español/m,it:/^Tutto il gioco è in italiano/m,'pt-BR':/^O jogo inteiro está em português do Brasil/m,
+    'nl-NL':/^Het hele spel is in het Nederlands/m,tr:/^Oyunun tamamı Türkçe/m,id:/^Seluruh game ini berbahasa Indonesia/m}
   for(const l of languages)if(says[l.locale]){assert.match(l.description,says[l.locale]);assert.ok(l.description.search(says[l.locale])<220,l.locale)}
-  for(const l of [languages[0],texts()[1]])assert.match(l.description,/in English, Spanish, Portuguese, German, French, Italian and Polish/)
+  for(const l of [languages[0],texts()[1]])assert.match(l.description,/in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish/)
   // The French game says "tu", its page too.
   assert.doesNotMatch(languages.find(l=>l.locale==='fr-FR').description,/\b(vous|votre|vos)\b/i)
 })
 test('purchases are named in every language of the game, within the limits of Apple',()=>{
   assert.deepEqual([...new Set(places.map(p=>p[1]))].sort(),[...tongues].sort())
-  for(const p of products)for(const l of tongues){const [name,text]=p[l];assert.ok([...name].length<=30&&name.length>=2,name);assert.ok([...text].length<=45,text+' '+[...text].length)}
+  for(const p of products)for(const l of tongues){const [name,text]=p.words[l];assert.ok([...name].length<=30&&name.length>=2,name);assert.ok([...text].length<=45,text+' '+[...text].length)}
 })
