@@ -7,7 +7,7 @@ const web=join(__dirname,'ios/Web'),bridge=readFileSync(join(__dirname,'android/
 const page=f=>{const s=readFileSync(join(web,f),'utf8').replace(/env\(\s*safe-area-inset-(top|bottom)\s*(,[^()]*)?\)/g,(m,e)=>e==='top'?'var(--sat)':'var(--sab)');assert.ok(!s.includes('env(safe-area'));return s.replace(/<html[^>]*>/,m=>m+'<style>:root{--sat:0px;--sab:0px}</style><script src="bridge.js"></script>')}
 const pages={'':page('index.html'),'index.html':page('index.html'),'match.html':page('match.html')}
 // name, width, height, top, bottom: buttons at the bottom take 48, the thin line 16 to 24.
-const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['duzy',412,915,42,24],['litery',300,667,30,13],['zlozony',344,882,40,24],['rozlozony',673,841,34,24],['tablet',800,1280,24,24],['lezacy',1280,800,24,24]]
+const all=[['maly',360,640,24,48],['wysoki',360,800,36,16],['sredni',393,740,30,24],['duzy',412,915,42,24],['litery',300,667,30,13],['zlozony',344,882,40,24],['rozlozony',673,841,34,24],['tablet',800,1280,24,24],['lezacy',1280,800,24,24]]
 ;(async()=>{
  const dir=process.argv[2],only=process.argv[3]&&new RegExp(process.argv[3]),{star}=await import('./appstore/galeria/career.mjs'),b=await chromium.launch(),errors=[]
  const {settle}=await import('./career.mjs'),after=lang=>{const c={...star(lang==='pl'?'Jan Lis':'Alex Fox'),energy:96};c.seed=5;settle(c,{seed:5,success:3,goals:1,assists:0,score:[2,1],rating:8.1,energyUsed:20,shots:4,minutes:90,timeline:[],actions:[]});delete c.badgeNotice;return JSON.stringify(c)}

@@ -2119,7 +2119,12 @@ main .mate50{position:absolute;width:86px;min-height:86px;margin:-43px 0 0 -43px
 /* v71: phones with Android are narrower and keep more of the screen for the bars of the
    system. The locker gives way first, so the button of the match never lies on the energy. */
 .home:has(.n5x64) .locker{min-height:88px}
-.low71 .home .locker{min-height:88px}.low71 .home .next361{padding-block:4px}.low71 .home .next361 svg{width:24px;height:27px}.low71 .home .todo51{margin-bottom:4px}.low71 .home .todo51 p{margin-bottom:2px}.low71 .home .todo51>div{gap:5px}.low71 .home .todo51 button{min-height:44px;padding:1px 0}.low71 .home .gauges67 button{min-height:44px;padding-block:2px}.low71 .home .day58{min-height:44px;margin-bottom:3px;padding-block:1px}.low71 .home .energy{font-size:16px}
+:is(.low71 .home,.home.snug84) .locker{min-height:88px}:is(.low71 .home,.home.snug84) .next361{padding-block:4px}:is(.low71 .home,.home.snug84) .next361 svg{width:24px;height:27px}:is(.low71 .home,.home.snug84) .todo51{margin-bottom:4px}:is(.low71 .home,.home.snug84) .todo51 p{margin-bottom:2px}:is(.low71 .home,.home.snug84) .todo51>div{gap:5px}:is(.low71 .home,.home.snug84) .todo51 button{min-height:44px;padding:1px 0}:is(.low71 .home,.home.snug84) .gauges67 button{min-height:44px;padding-block:2px}:is(.low71 .home,.home.snug84) .day58{min-height:44px;margin-bottom:3px;padding-block:1px}:is(.low71 .home,.home.snug84) .energy{font-size:16px}
+/* v84: fit84 in hub.mjs measures the room and asks for these two steps only when it is missing. */
+.dot84{display:none}
+.snug84 .todo51.wide64>div{grid:auto/repeat(4,minmax(0,1fr))}.snug84 .todo51.n4x64>div{display:flex}.snug84 .todo51.n4x64 button{flex:1 1 auto;width:auto;padding-inline:3px}.snug84 .todo51:is(.n4x64,.n5x64) button{grid-template-columns:minmax(0,auto);justify-items:center;text-align:center;row-gap:1px}.snug84 .todo51:is(.n4x64,.n5x64) i{display:none}
+@media(max-width:389px){.snug84 .todo51.wide64 small{font-size:11px;letter-spacing:-.25px}}
+.home.tight84 .locker{min-height:66px}.home.tight84 .locker>.ovr{transform:scale(.72);transform-origin:100% 0}.home.tight84 .next361{margin-top:-14px;margin-bottom:3px;padding-block:3px}.home.tight84 .todo51>div{gap:4px}.home.tight84 .next361 small{font-size:11px;line-height:1.08;letter-spacing:-.2px}.home.tight84 .identity br,.home.tight84 .identity small{display:none}.home.tight84 .identity .dot84{display:inline;font-style:normal}
 @media(max-width:389px) and (max-height:700px){.todo51.wide64 small{font-size:11px;letter-spacing:-.25px}}
 @media(max-width:359px){.todo51 button{column-gap:2px}.todo51 small{font-size:11px;letter-spacing:-.25px}}
 html:not([lang=pl],[lang=en]) .todo51:not(.n4x64) small{font-size:11px;letter-spacing:-.2px}
@@ -75620,7 +75625,7 @@ const shade361='<defs><linearGradient id="wall361" x2="0" y2="1"><stop stop-colo
 function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
-  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
+  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br><i class="dot84"> · </i>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Zagraj mecz'):'Rozpocznij karierę','primary')
 }
@@ -76307,6 +76312,20 @@ function pickers(){
   }
 }
 
+// The button of the match never lies on the energy or the drink. When the week is full (many
+// things to do, a long name of the competition, a language with long words), the locker room
+// first gets tighter, then the shirt gives way. Screens with enough room stay as they were.
+function fit84(){
+  const h=root.matches('.home')?root:null,go=h?.querySelector(':scope>.primary'),energy=h?.querySelector('.energy67')
+  if(!go||!energy)return
+  h.classList.remove('snug84','tight84')
+  if(innerWidth>599||innerWidth>innerHeight)return
+  for(const step of ['snug84','tight84']){
+    const low=Math.max(...[...energy.children].map(e=>e.getBoundingClientRect().bottom))
+    if(low+3<=go.getBoundingClientRect().top&&document.documentElement.scrollHeight<=innerHeight+1&&h.querySelector('.locker').offsetHeight>95)return
+    h.classList.add(step)
+  }
+}
 function draw(){
   keep44(c?.name)
   if(eve58===c&&c&&used37(c)){daily58('evening');save()}
@@ -76320,6 +76339,7 @@ function draw(){
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67">'+tongue78()+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
   ready67()
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
+  if(home&&c)requestAnimationFrame(fit84)
   if(root.querySelector('.paper52'))start68(root.querySelector('.paper52'),show68.key)
   countCash39()
   for(const [id,title] of [['settings','Ustawienia']])root.querySelector('[data-id="'+id+'"]').setAttribute('aria-label',title)
@@ -76760,6 +76780,7 @@ const bigPhone60=large71()??phoneText60()
 function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.contrast'&&more60.matches)}
 // A window on an iPad is narrower than its screen.
 let window60=window.outerWidth
+let wait84;addEventListener('resize',()=>{clearTimeout(wait84);wait84=setTimeout(fit84,60)});document.fonts?.ready?.then(fit84)
 addEventListener('resize',()=>{if(window60===window.outerWidth)return;window60=window.outerWidth;if(wants60('ot.big'))ease44()})
 function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.

@@ -879,7 +879,7 @@ const shade361='<defs><linearGradient id="wall361" x2="0" y2="1"><stop stop-colo
 function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(p.name.split(' ').at(-1).toUpperCase())
-  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
+  return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br><i class="dot84"> · </i>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Zagraj mecz'):'Rozpocznij karierę','primary')
 }
@@ -1566,6 +1566,20 @@ function pickers(){
   }
 }
 
+// The button of the match never lies on the energy or the drink. When the week is full (many
+// things to do, a long name of the competition, a language with long words), the locker room
+// first gets tighter, then the shirt gives way. Screens with enough room stay as they were.
+function fit84(){
+  const h=root.matches('.home')?root:null,go=h?.querySelector(':scope>.primary'),energy=h?.querySelector('.energy67')
+  if(!go||!energy)return
+  h.classList.remove('snug84','tight84')
+  if(innerWidth>599||innerWidth>innerHeight)return
+  for(const step of ['snug84','tight84']){
+    const low=Math.max(...[...energy.children].map(e=>e.getBoundingClientRect().bottom))
+    if(low+3<=go.getBoundingClientRect().top&&document.documentElement.scrollHeight<=innerHeight+1&&h.querySelector('.locker').offsetHeight>95)return
+    h.classList.add(step)
+  }
+}
 function draw(){
   keep44(c?.name)
   if(eve58===c&&c&&used37(c)){daily58('evening');save()}
@@ -1579,6 +1593,7 @@ function draw(){
   const head='<header>'+(home&&!c?'<strong class="logo">ONE TOUCH</strong><div class="tongue67">'+tongue78()+'</div>':btn('home','ONE TOUCH','logo'))+(!c?'':sell63()?'<button type="button" class="cash" data-id="account63">'+cashLabel(cash62())+'</button>':'<span class="cash">'+cashLabel(cash62())+'</span>')+btn('settings',icon(5))+'</header>'
   ready67()
   root.innerHTML=head+(unavailable?'<small>Zapis niedostępny. Postęp jest tymczasowy.</small>':'')+(demo?'<small>Tryb próbny · bez zapisu</small>':'')+(home?locker(c):'<section>'+content()+'</section>')+nav()
+  if(home&&c)requestAnimationFrame(fit84)
   if(root.querySelector('.paper52'))start68(root.querySelector('.paper52'),show68.key)
   countCash39()
   for(const [id,title] of [['settings','Ustawienia']])root.querySelector('[data-id="'+id+'"]').setAttribute('aria-label',title)
@@ -2019,6 +2034,7 @@ const bigPhone60=large71()??phoneText60()
 function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.contrast'&&more60.matches)}
 // A window on an iPad is narrower than its screen.
 let window60=window.outerWidth
+let wait84;addEventListener('resize',()=>{clearTimeout(wait84);wait84=setTimeout(fit84,60)});document.fonts?.ready?.then(fit84)
 addEventListener('resize',()=>{if(window60===window.outerWidth)return;window60=window.outerWidth;if(wants60('ot.big'))ease44()})
 function ease44(){
   // A narrower page on the same glass makes every letter a fifth larger.

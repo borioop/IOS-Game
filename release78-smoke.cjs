@@ -11,9 +11,10 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
  settle(c,{seed:5,score:[2,1],goals:2,assists:0,success:5,rating:8.1,passes:5,completedPasses:4,shots:4,onTarget:3,wonDuels:1,duels:1,minutes:90,energyUsed:20,actions:[],timeline:[]});c.stage='hub';c.event=false;c.story=null;delete c.report
  const tap=(p,id)=>p.$eval('[data-id="'+id+'"]',e=>e.click())
  // What the dictionary could not say, one line of navigation that is cut, a sideways scroll.
+ // The light that runs over the match button ends outside it, so there only the words count.
  const look=p=>p.evaluate(()=>({
   lost:[...window.left78],wide:document.documentElement.scrollWidth>innerWidth,
-  cut:[...document.querySelectorAll('nav button,.todo51 strong,.todo51 small,.gauges67 strong,.gauges67 small,button.primary')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.trim())
+  cut:[...document.querySelectorAll('nav button,.todo51 strong,.todo51 small,.gauges67 strong,.gauges67 small,button.primary')].filter(e=>{if(!e.getClientRects().length)return false;if(!e.matches('button.primary'))return e.scrollWidth>e.clientWidth+1;const t=document.createRange(),r=e.getBoundingClientRect();t.selectNodeContents(e);return [...t.getClientRects()].some(q=>q.left<r.left-1||q.right>r.right+1)}).map(e=>e.textContent.trim())
  }))
  const phones={es:'es-MX',pt:'pt-BR',de:'de-AT',fr:'fr-CA',it:'it-IT',nl:'nl-BE',tr:'tr-TR',id:'id-ID'}
  const one=async([k,locale],i)=>{
