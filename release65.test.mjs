@@ -162,9 +162,10 @@ test('three clubs of the first offers are three different clubs, the strongest h
   assert.equal(new Set(ids).size,3,origin+' '+trial+' '+seed)
  }
 })
-test('an advert gives two things only: the pay again and a second training',()=>{
+// v85, the owner's wish: also a drink, when there is neither energy nor money for one.
+test('an advert gives three things only: the pay again, a second training and the rescue drink',()=>{
  const code=['hub.mjs','ads46.mjs','shop.mjs','shop63.mjs'].map(f=>readFileSync(new URL(f,import.meta.url),'utf8')).join('')
- assert.doesNotMatch(code,/gift46|Darmowy izotonik|Izotonik każdego dnia|Za reklamę'\)/);assert.equal((code.match(/watch46\(\(\)=>/g)||[]).length,2)
+ assert.doesNotMatch(code,/gift46|Darmowy izotonik|Izotonik każdego dnia|Za reklamę'\)/);assert.equal((code.match(/watch46\(\(\)=>/g)||[]).length,3)
 })
 
 // ---- one force, one arrow ----
