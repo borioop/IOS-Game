@@ -29,7 +29,7 @@ W folderze muszą być `Szatnia.zip` i `key.json` z polami `id`, `issuer` i `fil
 
 ## Uruchomienie na Macu
 
-1. Zainstaluj Xcode 26 lub nowszy z App Store i otwórz go raz, żeby dograł składniki iOS. Apple przyjmuje do App Store tylko aplikacje zbudowane w tej wersji.
+1. Zainstaluj Xcode 27 lub nowszy z App Store i otwórz go raz, żeby dograł składniki iOS. Od kwietnia 2027 Apple przyjmuje do App Store tylko aplikacje zbudowane w tej wersji.
 2. W Terminalu wklej:
 
    ```sh
@@ -52,7 +52,7 @@ Nowszą wersję pobierze:
 
 ## Kontrola bez Maca
 
-Po każdej zmianie w katalogu `ios` GitHub buduje aplikację w Xcode 26 i uruchamia ją dwa razy w symulatorze (`.github/workflows/iphone.yml`). Skrypt `ios/check.js` sprawdza pełny ekran i wycięcie, zapis po ponownym uruchomieniu, otwiera mecz, mierzy klatki i odczytuje dźwięki. Wynik i zrzuty ekranu są w zakładce **Actions**. Symulator nie zastąpi telefonu: nie pokaże prawdziwej płynności, pamięci, baterii ani wibracji.
+Po każdej zmianie w katalogu `ios` GitHub buduje aplikację w Xcode 27 i 26 i uruchamia ją dwa razy w symulatorze (`.github/workflows/iphone.yml`). Skrypt `ios/check.js` sprawdza pełny ekran i wycięcie, zapis po ponownym uruchomieniu, otwiera mecz, mierzy klatki i odczytuje dźwięki. Wynik i zrzuty ekranu są w zakładce **Actions**. Symulator nie zastąpi telefonu: nie pokaże prawdziwej płynności, pamięci, baterii ani wibracji.
 
 ## Zapis i kontrola na urządzeniu
 

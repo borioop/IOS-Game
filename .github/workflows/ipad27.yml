@@ -4,7 +4,7 @@
 name: iPad iOS 27
 on:
   push:
-    paths: ['.github/workflows/ipad27.yml']
+    paths: ['ios/TESTFLIGHT', '.github/workflows/ipad27.yml']
 permissions:
   contents: read
 concurrency:
