@@ -5957,7 +5957,7 @@ Nowości o grze i pytania do graczy.|Neues zum Spiel und Fragen an die Spieler.
 Polub gola tygodnia|Das Tor der Woche liken
 Otwórz najnowszy film i zostaw serce. Nowe zadanie co tydzień.|Öffne das neueste Video und lass ein Herz da. Jede Woche eine neue Aufgabe.
 Bądź z nami|Sei dabei
-Zobacz najładniejsze gole z gry?|Die schönsten Tore aus dem Spiel sehen?
+Zobacz najładniejsze gole z gry?|Die schönsten Tore sehen?
 Zadania społeczności|Community-Aufgaben
 Oceń grę|Spiel bewerten
 Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do kolejnych graczy.|Wir zeigen die schönsten Aktionen aus dem Spiel. Jedes Like hilft uns, weitere Spieler zu erreichen.

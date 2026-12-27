@@ -5960,7 +5960,7 @@ Nowości o grze i pytania do graczy.|News about the game and questions to player
 Polub gola tygodnia|Like the goal of the week
 Otwórz najnowszy film i zostaw serce. Nowe zadanie co tydzień.|Open the latest film and leave a heart. A new task every week.
 Bądź z nami|Join us
-Zobacz najładniejsze gole z gry?|Want to see the best goals from the game?
+Zobacz najładniejsze gole z gry?|See the best goals in the game?
 Zadania społeczności|Community tasks
 Oceń grę|Rate the game
 Pokazujemy najładniejsze akcje z gry. Każde polubienie pomaga nam trafić do kolejnych graczy.|We show the finest moves from the game. Every like helps us reach more players.

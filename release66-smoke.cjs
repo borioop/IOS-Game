@@ -28,7 +28,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('.doors66').getBoundingClientRect();return r.top>0&&r.top<innerHeight}),name+' link')
   // One evening: given to a teammate, it is gone for the family as well.
   const tie=(await saved()).room38?.people.kolega.tie??50;await p.locator('[data-id=kinroom1]').tap();assert.equal((await saved()).room38.people.kolega.tie,tie+8)
-  await on('druzyna');assert.equal(await p.locator('.mate38:not([disabled])').count(),0);assert.match(await p.locator('.free37').innerText(),lang==='pl'?/już za tobą/:/is over/);await shot('po')
+  await on('druzyna');assert.equal(await p.locator('.mate38:not([disabled])').count(),0);assert.match(await p.locator('.free37').innerText(),lang==='pl'?/już za tobą/:/used your free evening/);await shot('po')
   await door('bliscy').tap();assert.equal(await p.locator('.life37 .way37').count(),0)
   await x.close()
  }))

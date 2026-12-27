@@ -5959,7 +5959,7 @@ Novedades del juego y preguntas a los jugadores.
 Like al gol de la semana
 Abre el último vídeo y deja un corazón. Un reto nuevo cada semana.
 Únete
-¿Quieres ver los goles más bonitos del juego?
+¿Quieres ver los mejores goles?
 Retos de la comunidad
 Valóranos
 Mostramos las jugadas más bonitas del juego. Cada me gusta nos ayuda a llegar a más jugadores.
@@ -18582,7 +18582,7 @@ Neues zum Spiel und Fragen an die Spieler.
 Das Tor der Woche liken
 Öffne das neueste Video und lass ein Herz da. Jede Woche eine neue Aufgabe.
 Sei dabei
-Die schönsten Tore aus dem Spiel sehen?
+Die schönsten Tore sehen?
 Community-Aufgaben
 Spiel bewerten
 Wir zeigen die schönsten Aktionen aus dem Spiel. Jedes Like hilft uns, weitere Spieler zu erreichen.
@@ -31235,7 +31235,7 @@ Novità sul gioco e domande ai giocatori.
 Like al gol della settimana
 Apri l’ultimo video e lascia un cuore. Ogni settimana una nuova sfida.
 Resta con noi
-Vuoi vedere i gol più belli del gioco?
+Vuoi vedere i gol più belli?
 Sfide della community
 Vota il gioco
 Mostriamo le azioni più belle del gioco. Ogni like ci aiuta a raggiungere altri giocatori.
