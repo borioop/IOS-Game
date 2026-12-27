@@ -1,6 +1,6 @@
 #!/bin/bash
 # The three films of the App Store page for one device and one language, from the
-# recordings to the finished files: appstore/filmy/sklep.sh <folder> <ip|pad> <en|pl|de|es|fr|it|pt>
+# recordings to the finished files: appstore/filmy/sklep.sh <folder> <ip|pad> <en|pl|de|es|fr|it|pt|nl|tr|id>
 # The finished films land in <folder>/film. podglad.json has the chosen moments of the match.
 set -e
 F=$1 D=$2 L=$3; cd "$(dirname "$0")/../.."; mkdir -p "$F/film"
