@@ -33029,7 +33029,7 @@ Geen cijfers in deze ranglijst.
 Seizoensarchief
 Historie
 Algemeen niveau
-Eén balcontact beslist over je carrière
+Één balcontact beslist over je carrière
 Carrière beginnen
 Clubaanvoerder
 Duel simuleren

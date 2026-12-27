@@ -1438,7 +1438,7 @@ Brak wyników w tej klasyfikacji.|Geen cijfers in deze ranglijst.
 Archiwum sezonów|Seizoensarchief
 Historia|Historie
 Ocena ogólna|Algemeen niveau
-Jeden dotyk decyduje o karierze|Eén balcontact beslist over je carrière
+Jeden dotyk decyduje o karierze|Één balcontact beslist over je carrière
 Rozpocznij karierę|Carrière beginnen
 Kapitan klubu|Clubaanvoerder
 Symuluj mecz|Duel simuleren
