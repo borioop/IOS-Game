@@ -1009,7 +1009,7 @@ html:not([lang=pl],[lang=en]) .todo51:not(.n4x64) small{font-size:11px;letter-sp
 @media(max-width:389px){html:not([lang=pl],[lang=en]) .gauges67 small{font-size:11px;letter-spacing:-.25px}}
 /* v78: these languages run longer than Polish. On the narrowest phones a label gets a smaller letter or a second line. */
 @media(max-width:389px){.home .energy67>div{font-size:16.5px;letter-spacing:-.2px}}
-@media(max-width:430px){html:not([lang=pl],[lang=en]) .next361:not(.stake39) small{white-space:normal}html:not([lang=pl],[lang=en]) .next361 strong{font-size:19px}}
+.next361.kadra83 small{white-space:normal}.cup83{align-items:start;padding:7px 0;border-top:1px solid #ffffff14}.cup83 small{display:block;margin-top:2px;font:600 12px/1.3 system-ui;color:#9fb9da}.cup83 b{text-align:right}@media(max-width:430px){html:not([lang=pl],[lang=en]) .next361:not(.stake39) small{white-space:normal}html:not([lang=pl],[lang=en]) .next361 strong{font-size:19px}}
 @media(max-width:350px){
 html:not([lang=pl],[lang=en]) .next361 strong{font-size:17px}
 .home .energy67>div{font-size:14px;letter-spacing:-.2px}

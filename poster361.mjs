@@ -37,7 +37,7 @@ const day=(date,short)=>date.toLocaleDateString('pl-PL',{day:'numeric',month:sho
 export function next361(f,date,stake){
   if(!f||f.opponent==null)return ''
   const pair=turn50([f.me,f.opponent],!f.home)
-  return '<div class="next361'+(stake?' stake39':'')+'"><i class="pair50" role="img" aria-label="'+esc(pair.map(team).join(' – '))+'">'+pair.map(id=>shield361(id,id===f.me?'own50':'')).join('')+'</i><div><small>'+(stake?'<em>'+stake.title+'</em>':'')+esc(f.t.name)+' · '+esc(f.stage)+'</small><strong>'+esc(team(f.opponent))+'</strong></div><span><b>'+where50[ground50(f)]+'</b>'+day(date,true)+'</span></div>'
+  return '<div class="next361'+(stake?' stake39':'')+(f.t.real83?' kadra83':'')+'"><i class="pair50" role="img" aria-label="'+esc(pair.map(team).join(' – '))+'">'+pair.map(id=>shield361(id,id===f.me?'own50':'')).join('')+'</i><div><small>'+(stake?'<em>'+stake.title+'</em>':'')+esc(f.t.name)+' · '+esc(f.stage)+'</small><strong>'+esc(team(f.opponent))+'</strong></div><span><b>'+where50[ground50(f)]+'</b>'+day(date,true)+'</span></div>'
 }
 
 // Two halves in club colours, the way television opens a match.
