@@ -2,7 +2,7 @@
 // currency on the screen: it watches the page and rewrites the texts that appear,
 // so the language can change at any time and no career has to be converted.
 import {words44} from './words44.mjs'
-import {rules44} from './rules44.mjs'
+import {rules44,nth44} from './rules44.mjs'
 import {words78} from './words78.mjs'
 import {grammar78} from './grammar78.mjs'
 import {teams} from './season26.mjs'
@@ -171,6 +171,8 @@ export const now44=()=>({...state})
 // The letters of a crest and of a scoreboard follow the language: Hiszpania H, Spain S.
 // A name that stays as it is keeps its letters: Milano is MIL in Turkish too.
 const loud44=(name,cut)=>{const t=say44(name);return cut(t).toLocaleUpperCase(t===name?'pl':state.lang)}
+// A place that stands alone (5. in Polish) in the way of the chosen language: 5th, 5e, ke-5.
+export const nth82=n=>state.lang==='pl'?n+'.':state.lang==='en'?nth44(n):grammar78[state.lang]?.nth(n)||n+'.'
 export const crest44=name=>loud44(name,t=>t.split(/[ -]/).filter(s=>s&&!/^(and|i|y|e|und|et|en|ve|dan)$/.test(s)).map(s=>s[0]).join('').slice(0,3))
 export const code44=name=>loud44(name,t=>t.slice(0,3))
 const attributes=['aria-label','placeholder','title']

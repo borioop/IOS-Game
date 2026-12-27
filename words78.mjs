@@ -37982,7 +37982,7 @@ Video analizine çağır
 İlk isabetli frikik! Çırağın aynı vuruşu bugün yüz kere daha tekrarlamak istiyor.
 Deneme sayısını sınırla
 Gruba göstermesini iste
-Görüntüde koşu yolunda bir hata var. Çırağın ailesi için bir kopya istiyor.
+Görüntüde topa gelişinde bir hata görünüyor. Çırağın ailesi için bir kopya istiyor.
 Doğru vuruşu da kaydedin
 Ailesini antrenmana davet et
 İkinize başka altyapı oyuncuları da katılıyor. Turnuva minibüsünde birine yer kalmadı.
@@ -38001,7 +38001,7 @@ Kefaret
 Psikolog
 Kaçan penaltıdan sonra telefona bakmıyorsun.
 gözlerini kapatınca hangi anın geri geldiğini soruyor.
-Koşu yolunu anlat
+Topa gelişini anlat
 Tribünün tepkisinden başla
 Görüntüde topa vurmadan hemen önce bir tereddüt görüyorsun. Ritmini nasıl geri bulacaksın?
 Topsuz tek adım çalış
@@ -38066,7 +38066,7 @@ Kulüp binasının duvarında artık senin fotoğrafın var. Tek cümlelik yer k
 Çocuklara bir ithaf yaz
 Ezeli rakip
 Rakip
-gol krallığında seninle yarışıyor. Muhabir soruyor: önce kim pes eder?
+sıralamada seninle yarışıyor. Muhabir soruyor: önce kim pes eder?
 İstikrarını takdir et
 Kendine güven
 Rakibin sana röportajından bir parça yolluyor ve birlikte antrenman öneriyor.
@@ -38148,7 +38148,7 @@ Maçtan sonra yedeklerle kal
 Çime döndün ve yük grafiğin geldi. Bir bölümü kırmızıyla işaretli.
 Ek bir muayene ayarla
 Hocayla üzerinden geç
-Benzer bir sakatlık yaşayan taraftar, umutsuzlukla nasıl başa çıkacağını soruyor.
+Benzer bir sakatlık yaşayan bir taraftar, içindeki şüpheyle nasıl başa çıkacağını soruyor.
 Ona günlüğünü yolla
 Ekiple bir sohbet kaydet
 Bir rehabilitasyon merkezi seni sakat genç oyuncularla buluşmaya davet ediyor.
@@ -38191,9 +38191,9 @@ Kulüpten koruma iste
 Kaptan aynı numarayı başka bir oyuncunun telefonunda görüyor. Birlikte bildiriyorsunuz. Genç oyuncunun yanında kim olsun?
 Görüşmeye onunla git
 Kulüp avukatını çağır
-Soruşturmacılar ilk temasın olduğu günü anlatmanı istiyor. Tam o sırada takım konuşması var.
+Soruşturmacılar ilk temasın olduğu günü anlatmanı istiyor. Tam o sırada takımın taktik konuşması var.
 İfadeni hemen ver
-Hocayla konuşmayı ertele
+Taktik konuşmasını ertelet
 İnternette yazışmanın sahte bir ekran görüntüsü çıkıyor. Kulüp açıklama hazırlıyor.
 Olayların akışını onayla
 Tanıklar için koruma iste
@@ -38336,7 +38336,7 @@ etkili oyun
 temiz oyun
 Hoca sana güveniyor
 ilk 11’e giriyorsun
-antrenman arası
+antrenman eksiği
 maç tecrübesi
 Pazubant
 maaşa ek +100 zł
@@ -38363,11 +38363,11 @@ Tel örgünün orada forma imzalıyorum
 Kulüp transferinin filmini çekiyor. Ne göstereceksin?
 Takımla ilk buluşmamı
 Teknik ekiple taktik analizini
-Aile tribününde bir turu
+Aile tribünündeki turumu
 İlk antrenman bitti. Biri top çuvalını sahanın ortasında bırakmış.
 Gençlere taşımada yardım ediyorum
 Topları sonraki çalışmaya diziyorum
-Topları çocuklara gösteri için alıyorum
+Topları gösteri için çocuklara götürüyorum
 İmza töreninde bu sezonki hedefini soruyorlar.
 Arkadaşlarıma gol attırmak istiyorum
 İlk 11’de yer kapmak istiyorum
@@ -38421,7 +38421,7 @@ KISA VE TEMİZ
 İSABETLİ PAS
 Lider
 Asistler, top kapmalar ve takıma destek
-Solist
+Tek tabanca
 Atağı tek başına bitirmek
 Profesyonel
 İsabetli oyun ve hocanın güveni
@@ -38465,7 +38465,7 @@ Hızlı kontra ama kanat oyuncumuz ofsaytta.
 Röveşata! Top kalenin çok üzerinden gidiyor.
 Uzaktan sert şut! Kaleci kornere çeliyor.
 Solda güzel bir ver-kaç. Son pas fazla sert.
-Orta sahamız doksanı arıyor. Top santimlerle dışarı!
+Orta saha oyuncumuz doksanı arıyor. Top santimlerle dışarı!
 Üst direk! Rakip kaleci sadece bakakaldı.
 Rakip kale önü karıştı. Defans çizgiden çıkarıyor!
 Savunma arkasına ara pası. Kaleci daha çabuk.
@@ -38663,27 +38663,27 @@ sıra, takım sayısı
 kâğıda inanmıyor.
 kâğıttakini sahada görmek istiyor.
 Hoca +10, prim
-Sezon iddiası
+Meydan okuma
 Yenişemediniz
 Darılmaca yok
 Sonuçsuz
 Kaybedilen
 Galibiyet
 Yenilgi
-İddiayı kabul et
+Meydan okumayı kabul et
 Seç
-Bu sezonun iddiasını seç
+Bu sezonun meydan okumasını seç
 Birini al. İlerleme normal maçlarda kendiliğinden sayılır.
 Seçiyorum
-Bu sezon iddia yok
+Bu sezon meydan okuma yok
 Seçimini bekliyor
 Seç →
 Beraberlik
 Hocanın görevi tamam
 Hocanın görevi
 Bu sefer olmadı
-İddia kazanıldı
-İddia kaybedildi
+Meydan okuma tamam
+Meydan okuma kaçtı
 Ligde gol ve asist
 Unvansız
 İsminin altında unvan
@@ -38698,7 +38698,7 @@ Son dakika golleri
 Yedekten girip atılan goller
 Eski kulüplere goller
 Otuz beşinden sonraki goller
-Sezon iddiaları
+Meydan okumalar
 Lig şampiyonluğu
 Alt lig şampiyonluğu
 Ulusal kupa
@@ -38723,7 +38723,7 @@ Mahallenin umudu
 Hocanın sağ kolu
 taktik görevi
 Karakterli adam
-kazanılan sezon iddiası
+kazanılan meydan okuma
 Düelloların galibi
 kazanılan sezon düellosu
 Derbi celladı
@@ -38818,7 +38818,7 @@ Ters ayağın için on beş dakika kaldı.
 Hoca antrenmanın sonunda birkaç tur tek pas öneriyor.
 Setin tamamını yap
 En küçüklere yardım et
-Yenilenmene bak
+Toparlanmana bak
 Kaptanla başka bir varyasyon dene
 Galibiyet sonrası
 Galibiyetten sonra taraftar uzun süre stattan ayrılmıyor.
@@ -38959,7 +38959,7 @@ Kaptanın yanına otur
 Bavullara yardım et
 Kaptan ağzından kaçırdı: sabah yürüyüşünün yolunu yeniler çiziyor. Bu kez yağmur var.
 Kısa bir tur planla
-Otelde hareketlenme öner
+Otelde hafif bir çalışma öner
 İdari menajer çantalara yardımını unutmamış. Sana antrenman için iki numara bırakmış.
 İlk maçının numarasını seç
 Önce genç oyuncu seçsin
@@ -38996,7 +38996,7 @@ Listeyi arkadaşına göster
 Koşuya dönüş
 Sakatlıktan sonra ilk kez antrenmanı tam bitiriyorsun. Fizyoterapist ek bir test öneriyor.
 Dönüşleri dene
-Sakin bir yenilenme seç
+Dinlenip toparlanmayı seç
 Test iki bacağın arasında küçük bir fark gösterdi. Ekip gelecek haftayı planlıyor.
 Denge egzersizleri ekle
 Yüklenmeyi hocayla konuş
@@ -39127,7 +39127,7 @@ Takım sahada sana güveniyor. İki genç, rotasyona girmek için senden yardım
 Ek bir çalışma yaptır
 Onları kaptanla konuşmaya götür
 Ek antrenmanda gençlerin pres işaretini farklı anladığı ortaya çıkıyor.
-Topa basmayı çalışın
+Topa baskıyı çalışın
 Basit bir işarette anlaşın
 Kaptan taktik konuşmasında sözü gençlere vermek istiyor. İkisi de sana bakıyor.
 Sen başla, sözü onlara bırak
@@ -39292,7 +39292,7 @@ Sözleşme ve transfer
 sözleşme bitişi
 Rol
 Kulüpteki rolün
-Kadro, kaptan pazubandı ve duran toplar
+İlk 11, kaptan pazubandı ve duran toplar
 Milli takımdaki rolün
 maçlar
 Kulüpteki ilişkiler
@@ -39373,7 +39373,7 @@ Yeni taraftar 35 puanla başlar. Şimdiki statünü kaybedersin.
 Bu teklifler nereden?
 Kulüpler gollere, asistlere, reytinglere, ödüllere ve liginin seviyesine bakar. Harika bir sezon, OVR’n henüz düşükken bile daha güçlü kulüpleri çeker. Kulübün gücüyle OVR’n arasındaki fark büyüdükçe başlangıçtaki rolün küçülür. Her sözleşmeyi imzadan önce pazarlık edebilirsin.
 Turnuvalar
-Dünya tarihi
+Futbol tarihi
 Kulüp tarihi
 Milli takım tarihi
 Gol + asist
@@ -39384,7 +39384,7 @@ Lig aşaması fikstürü
 Rövanş
 İlk maç
 Turnuvaya her gruptan en iyi iki milli takım gider. Onlara Avrupa dışından 14 takım katılır.
-Gruptaki en iyi üç milli takım ve en iyi beş dördüncü turu geçer.
+Grupta ilk üçe giren milli takımlar ve en iyi beş grup dördüncüsü tur atlar.
 Galibiyet
 Bitti
 Yola devam
@@ -39454,7 +39454,7 @@ Antrenman en çok başlarda ve 21 yaşına kadar işe yarar. Beceri yükseldikç
 Potansiyel, yeteneğinin şu an izin verdiği en yüksek seviyedir. En az 18 lig maçlı bir sezondan sonra artar: 6,6 ortalama +1, 7,1 ortalama +2, 7,6 ortalama +3 verir. Kupa ya da ödül +1 ekler. 30 yaşına kadar geçerlidir.
 Çalışılmayan beceri 12 maçtan sonra düşer. 21 yaşına kadar hiç düşmez.
 Rehabilitasyon
-Antrenman arası
+Antrenmana ara
 Tedavi sırasında becerilerin düşmez. Soyunma odasında dönüşüne kadar maçları simüle edebilirsin.
 Plan devrede
 ara bir hafta kısaldı
@@ -39523,7 +39523,7 @@ Anılar
 Evlilik
 İlişkisi var
 Aşk
-Bugün kimle tanışırsın?
+Bugün kiminle tanışacaksın?
 İlişki isteğe bağlı. Bekâr hayatın sahada hiçbir zararı yok.
 Kız
 Oğul
@@ -39734,7 +39734,7 @@ takım +8, taraftar
 Ehliyet
 Her maçtan sonra enerji +1
 Sınava hazırlık
-Lise sınavı ve üniversite yolu
+Lise diploması ve üniversite yolu
 Açıköğretim
 Görüşmelerde daha güçlü elin olur
 Antrenörlük kursu
@@ -39789,7 +39789,7 @@ On sekizinci yaş günü
 On sekiz mum ve herkese dar gelen bir masa. Kaptan, soyunma odasında da pasta olduğunu yazıyor.
 Ailen ve Igor’la kal
 Takımı evine çağır
-Lise sınavı
+Lise bitirme sınavı
 Spor salonunda yalnız kalem sesleri var. Son soru olasılıktan. Penaltı hesaplar gibi çözüyorsun.
 İlk sonuca güven
 Her şeyi bir daha kontrol et
@@ -39830,7 +39830,7 @@ Annen arıyor
 „Babaannen yolu hâlâ hatırlıyor mu diye soruyor” diyor annen. Tek yön iki saatlik yol.
 İzin gününde git
 Babaanneni hemen ara
-Babaannen ligdeki bütün kadroları biliyor. Kalın bir deftere gollerini kalemle, kaçırdıklarını kurşun kalemle yazıyor.
+Babaannen ligdeki bütün kadroları biliyor. Kalın bir deftere gollerini dolma kalemle, kaçırdıklarını kurşun kalemle yazıyor.
 Her sayfasını imzala
 Son maçı birlikte yazın
 Küçük kız kardeş
@@ -39932,7 +39932,7 @@ Telefondaki görüntü sözün ortasında donuyor. Haftalardır birbirinizi sade
 Aramalara sabit saat koyun
 Uzak mesafe ilişkisi
 maçtan sonra ilişki −1
-Ayrılık bitti
+Hasret sona erdi
 İlişki artık zayıflamıyor
 Yemekte bütün takım senin anlamadığın bir espriye gülüyor. Sonra otelde ortalık çok sessiz.
 Dil kursuna yazıl
@@ -39988,12 +39988,12 @@ Onları yılbaşı antrenmanına götür
 Baban son dilim pastayı sana saklıyor. İki gündür başında nöbette, çünkü Zuza üç kez denedi bile.
 Sabaha kadar kal
 Görüntülü konuşurken paylaşın
-Kulüp aşçısı bayram yemeği pişiriyor. Hoca ikinci tabakları görmezden geliyor.
+Kulüp aşçısı Noel yemeği pişiriyor. Hoca ikinci tabakları görmezden geliyor.
 Mutfakta ona yardım et
 Stat görevlilerine bir tabak götür
 Yaz tatili
 Aylardır ilk tatil. Igor’da bir çadır ve iki tren bileti var. Kulüpte ise bireysel kamp.
-Çadıra git
+Igor’la çadır kur
 Kampta kal
 Ailenle plaj ya da sürat antrenörüyle üç hafta. Tatil bir tane.
 Ailenle plaja uç
@@ -40007,7 +40007,7 @@ Annenle baban son maça geldi. Annen daha marş çalarken ağlıyor.
 Aileye ayrılan koltuklar boş. Annen akşam arıyor.
 Igor bütün mahalleyi getirdi. Kale arkasından daha gür söylüyorlar.
 Igor tribünün tepesinden el sallıyor. Yarın mahalle sahasında buluşmak üzere sözleşiyorsunuz.
-Igor kısa bir mesaj yolluyor: „Eline sağlık”.
+Igor kısa bir mesaj yolluyor: „Ayağına sağlık”.
 Ev
 bekliyor
 tünelin başında. Yıllardır ilk boş hafta sonu.
@@ -40129,7 +40129,7 @@ Sevinci değiştir
 Uyumu son altı maçtaki isabetli paslar, asistler ve top kapmalar ile takımın güveni belirler. Uyum, arkadaşlarının koşularını ve şut isabetini değiştirir.
 Sezonluk kâr
 Kazanılan
-Bu sezon için bir plan seç. Son haftadan sonra hesaplaşırız.
+Bu sezon için bir plan seç. Kazancı son haftadan sonra hesaplarız.
 Potansiyel
 Büyütme
 Ev ve araç giderleri
@@ -40173,7 +40173,7 @@ oldu
 Maçın akışı kaydedilemedi
 İkinci sarı! Oyundan atıldın.
 Kırmızı kart! On kişi kaldık.
-Geç kalan müdahale. Sarı kart.
+Müdahalede geç kaldın. Sarı kart.
 Hoca seni çıkarmak zorunda.
 Top kaparken faul.
 Benim takımım
@@ -40249,7 +40249,7 @@ Sistemli
 Spontane
 Ketum
 Yaratıcı
-Dobra
+Açık sözlü
 Cana yakın
 Titiz
 Sezon
@@ -40294,7 +40294,7 @@ Polonya Ligi
 Elit Lig
 Kıta Kupası
 Kâşifler Kupası
-Uluslar Kümesi
+Uluslar Divizyonu
 Kristal Top
 Kristal Ayakkabı
 Üstünde iki kişi, pas ver
@@ -40373,8 +40373,8 @@ Takımı iki galibiyete taşı
 Rakibini tebrik et
 Galibiyet
 Tribünün sesi
-Aile tribünündeki çocuklar ayın en iyi maçını seçmek istiyor. Muhabir küçük bir iddia öneriyor.
-İddiaya var ol
+Aile tribünündeki çocuklar ayın en iyi maçını seçmek istiyor. Muhabir sana küçük bir meydan okuma öneriyor.
+Meydan okumaya varım
 Çocukları antrenmana davet et
 Reyting en az
 Nöbette
@@ -40608,9 +40608,9 @@ seni otobüsün yanında bekledi
 seni herkesin önünde övdü
 seni tribünün önüne götürdü
 yükün bir kısmını üstlendi
-Kazanılan iddia
+Kazanılan düello
 kramponları temizliyor, takım
-Kaybedilen iddia
+Kaybedilen düello
 bütün takımın kramponlarını temizliyorsun, enerji
 Hoş geldin
 Soyunma odasının ortasında bir sandalye, üstünde de mikrofon duruyor.
@@ -40679,11 +40679,11 @@ onu tam ortaya koyuyor: „İkinci yarı böyleydi. Tek başına oynadın”.
 Kalan on tanesini ekle
 Ona skoru göster
 Köstebek
-Kadronuz taktik konuşmasından iki saat önce internete düştü. Hoca masaya bir sepet koyup telefonları istiyor.
+İlk 11’iniz taktik konuşmasından iki saat önce internete düştü. Hoca masaya bir sepet koyup telefonları istiyor.
 Kendininkini ilk sen ver
 Hocasız konuşmak iste
 Koridorda
-sana fısıldayarak itiraf ediyor. Kadronun fotoğrafını kardeşine atmış, kardeşi de bütün sınıfa.
+sana fısıldayarak itiraf ediyor. İlk 11’in fotoğrafını kardeşine atmış, kardeşi de bütün sınıfa.
 Hocaya birlikte gidin
 Soyunma odasında çöz
 Gece otobüsü
@@ -40691,7 +40691,7 @@ Gecenin üçü, yağmur, eve iki yüz kilometre var.
 omzunda uyuyakalıyor.
 Yol bitene kadar kıpırdama
 Soyunma odası panosuna fotoğraf çek
-Fırça iddiası
+Fırça düellosu
 önüne bir fırça koyuyor. Ya sıradaki maçta gol atarsın ya da bir hafta bütün takımın kramponlarını temizlersin.
 Bugünden birlikte temizleyin
 Sıradaki maçta gol: takım +5. Gol yoksa: enerji
@@ -40888,7 +40888,7 @@ Her maçtan önce bir içecek, devre arasında bir tane daha. Hemen etki eder. F
 Sınır
 Enerji tam
 Çantaya izotonik
-Stokta
+Çantanda
 soyunma odasında ya da devre arasında iç
 Çantaya
 Krampon
@@ -40992,7 +40992,7 @@ Sabahtan beri sadece iki renk var
 Klasik
 Bütün ülke bu maçı bekliyor
 Şampiyonluk maçı
-Kupaya bir iyi gece uzaktasınız
+Şampiyonluk güzel bir gece kadar yakın
 Yükselme maçı
 Üst lige bir adım kaldı
 Kümede kalma maçı
@@ -41494,7 +41494,7 @@ Yağmur sonrası
 Sabah
 Gün batımı
 Gece
-Açık hava
+Açık
 rüzgâr yok
 İkinci lig seviyesine yükselmen gerekiyor
 Stadyum
@@ -41507,7 +41507,7 @@ Play-off
 Torbalardan kura çekilemedi
 Yükselme finali
 Yükselme yarı finali
-Kalma ya da yükselme
+Kümede kalma ya da yükselme
 Ön eleme
 Hafta
 Lig aşaması
@@ -41846,7 +41846,7 @@ kulüpte ilk maç × 2
 Kulüpte ilk maç
 Daha az pozisyon, daha yavaş koşu, enerji −35%
 Normal sayıda pozisyon, normal efor
-İki pozisyona kadar fazlası, daha hızlı koşu, hoca +1, enerji +45%
+En fazla iki pozisyon daha, daha hızlı koşu, hoca +1, enerji +45%
 Efor
 Bu maçın kramponu
 Kalan maç
@@ -42079,7 +42079,7 @@ Kaptanı ara ve durumu anlat
 İnternette bir meydan okuma dolaşıyor: Topu otobüsün tepesinden dosdoğru çamaşır sepetine at.
 Kendi denemeni çek
 Sepet devriliyor, internet yıkılıyor
-Top malzemeciye çarpıyor. Capsler bir hafta dönüyor
+Top idari menajere çarpıyor. Capsler bir hafta dönüyor
 Bütün soyunma odasını denemeye çağır
 Bu akşam kafanı dinle
 Yarım sayfalık manşet
@@ -42191,7 +42191,7 @@ Hepsine yolluk çay ısmarla
 Duşa gir
 Telefon durmadan titriyor
 Kırmızı karttan sonra telefonun susmak bilmiyor. Güzel bir şey yazan yok.
-Telefonu bir hafta malzemeciye ver
+Telefonu bir hafta idari menajere ver
 En ağırını yazana cevap ver
 Gecenin ikisinde hâlâ futbol konuşuyorsunuz
 Cevabın tişörtlere basılmış bile
@@ -42349,7 +42349,7 @@ Pazarlıksız imzala
 Düşünmek için süre iste
 Not defterli adam
 Deplasman tribününde not defterli bir adam oturuyor.
-yemin ediyor, daha büyük bir kulübün gözlemcisiymiş.
+yemin ediyor: Adam daha büyük bir kulübün gözlemcisi.
 Onun defterine oyna
 Takım için oyna
 Gece yarısına yirmi dakika
@@ -42364,7 +42364,7 @@ Zam iste
 Başkan rakama bakmadan imzalıyor
 Başkan radyonun sesini açıyor
 Başka bir atkı
-Ezeli rakibin direktörü arıyor. Çok para teklif ediyor ve atkı değiştirebilir misin diye soruyor.
+Ezeli rakibin sportif direktörü arıyor. Çok para teklif ediyor ve atkı değiştirebilir misin diye soruyor.
 Teklifi dinle
 Telefonu kapat ve taraftara anlat
 Telefonu kapat ve sus
@@ -42374,7 +42374,7 @@ Tekliflerine bak
 En iyilerle oynamak istediğini söyle
 Acil çıkış
 Menajerin sözleşmeye düşük bir serbest kalma bedeli yazdırmak istiyor. „Acil çıkış gibi düşün” diyor.
-Yazdır
+Maddeyi ekle
 Maddesiz devam et
 Filmdeki iz
 Yeni kulübün doktoru filmde eski bir sakatlığın izini buluyor. Bu ne zaman oldu diye soruyor.
@@ -42385,9 +42385,9 @@ Kulübe tribün çatısı için para lazım. Başkan lafı dolandırmıyor: En �
 Satılmayı kabul et
 Kal ve o çatı için oyna
 Çatıya sen de para koy
-Babaannenin doğum kâğıdı
+Babaannenin doğum belgesi
 Başka bir milli takımın hocası arıyor
-Babaannenin doğum kâğıdını bulmuş.
+Babaannenin doğum belgesini bulmuş.
 Babaannenin ülkesi için oyna
 Kendi milli takımında kal
 Ayak havada
@@ -42605,9 +42605,9 @@ Arkadaşına bir taç
 gol krallığı için yarışıyor. Sezonun sonuna sadece birkaç hafta kaldı.
 Ona üç pas sözü ver
 Oyununa bak
-Malzemeci radyo dinliyor
+İdari menajer radyo dinliyor
 Gol krallığı için yarışıyorsun.
-başka bir statta oynuyor, malzemecinin kulağı ise radyoda.
+başka bir statta oynuyor, idari menajerin kulağı ise radyoda.
 Golle yakala
 Radyoyu kapatmasını iste
 Savunmada kim oynayacak?
@@ -42692,7 +42692,7 @@ Kapak turnuvası düzenle
 Frikik çalış
 Evi ara
 Doktorun eli kolu bağlı
-Büyük maça iki gün var, uyluğun yine çekiyor. Milli takım doktoru ellerini iki yana açıyor.
+Büyük maça iki gün var, uyluğun yine sızlıyor. Milli takım doktoru ellerini iki yana açıyor.
 İlk 11’de oyna
 İkinci yarıda gir
 Üstü açık otobüs
@@ -42829,7 +42829,7 @@ Az riskli
 Riskli
 Çok riskli
 ceza
-mola
+dinlenme
 Menajer şart
 gereken
 Olmazsa
@@ -43005,7 +43005,7 @@ Kulübün fotoğrafçısı hastalandı, taraftar ise perde arkasından kareler b
 Soyunma odasında fotoğraf çek
 Sponsor akşam yemeğine çağırıyor. Davetiyede „vaktinde” kelimesinin altını iki kez çizmiş.
 Dakikası dakikasına git
-Igor ikinizi bir yardım turnuvasına, oyun başına yazdırmış. Yayın bir saat sonra başlıyor.
+Igor ikinizi hayır için düzenlenen bir oyun turnuvasına yazdırmış. Yayın bir saat sonra başlıyor.
 Igor’un yanına otur
 Hoca takıma büyük bir finalin filmini izletmek istiyor. Kulübün projektöründen az önce duman çıktı.
 Salonunu takıma aç
@@ -43332,7 +43332,7 @@ Topa gelişine vurur
 Savunma müdahaleleri
 En az 2 başarılı savunma müdahalesi
 Şut!
-Maça tam güçle başlarsın. Yorgunluk 60% altında hissedilir
+Maça tam güçle başlarsın. Yorgunluk, enerji 60%’ın altına inince hissedilir
 puan, teknik ve paslar
 Son beş reyting sayılır
 / 10 puan. Önemli anlarda okun daha az titrer
@@ -43736,10 +43736,10 @@ Yeni görev yarın seni bekliyor.
 Üçüncünün ek ödülü
 ve çantana bir izotonik
 ve bir izotonik
-hafta primi
+haftalık prim
 Bu haftaki üç görevin primi zaten sende.
 Bu haftanın üçüncü görevi
-Senin OVR
+Senin OVR’ın
 İkinci antrenman bekliyor.
 Çalışmanı seç. Enerji başlarken düşer.
 Birinci ya da ikinci seviye ligde oynamalısın. OVR yerine son beş lig maçında 8,0 ortalama da yeter, bugünkü ortalaman
@@ -44207,8 +44207,8 @@ do końca {#}|{1} sonuna kadar
 {#} rok|{1} {1<15?yıl:yaş}
 {#} lata|{1} {1<15?yıl:yaş}
 {#} lat|{1} {1<15?yıl:yaş}
-{}, {#} lat|{1}, {2} yaş
-{}, {#} lata|{1}, {2} yaş
+{}, {#} lat|{1}, {2} yaşında
+{}, {#} lata|{1}, {2} yaşında
 {#} mies.|{1} ay
 {#} wyst.|{1} maç
 próba {#} z {#}|deneme {1}/{2}
@@ -44287,7 +44287,7 @@ Sędzia dolicza {#} minut do pierwszej połowy.|Hakem ilk yarıya {1} dakika ekl
 do lidera {#}|liderin {1} puan gerisinde
 strata {#}|fark {1}
 wróci za {#} spotk.|{1} maç sonra dönecek
-pauza na {#} spotk.|{1} maç yok
+pauza na {#} spotk.|{1} maç cezalı
 jeszcze {#} spotk.|{1} maç daha
 pozostało spotkań: {#}|kalan maç: {1}
 {#}. mecz z rzędu|üst üste {1}. maç
@@ -44311,12 +44311,12 @@ W sezonie {#} wybrałeś „{}”.|{1}. sezonda seçimin: „{2}”.
 Poznaliście się w klubie {}.|{1} kulübünde tanıştınız.
 od sezonu {#}|{1}. sezondan beri
 Od sezonu {#}|{1}. sezondan itibaren
-Wchodzisz w {#}′|{1}′ oyuna giriyorsun
+Wchodzisz w {#}′|{1}. dakikada giriyorsun
 występ nr {#}|{1}. maç
 Oceny od {#}|Reyting en az {1}
 Oceny od {#} {#}/{#}|Reyting en az {1} {2}/{3}
 Potrzebujesz argumentu o sile co najmniej {#}|En az {1} gücünde bir argüman lazım
-Miejsce w składzie od {#} pkt zaufania trenera.|{1} hoca güveni puanından sonra ilk 11’desin.
+Miejsce w składzie od {#} pkt zaufania trenera.|Hoca güveni {1} puana ulaşınca ilk 11’desin.
 energia −3 jeszcze przez {#} mecz|{1} maç daha enerji −3
 energia −3 jeszcze przez {#} mecze|{1} maç daha enerji −3
 energia −3 jeszcze przez {#} meczów|{1} maç daha enerji −3
@@ -44368,6 +44368,83 @@ Zaczniesz mecz ze zmęczeniem {#}%. Biegasz wolniej o {#}%|Maça {1}% yorgunlukl
 Sesja kosztuje {#}%. Masz {#}%.|Antrenman {1}% enerji ister. Sende {2}% var.
 Trener drużyny {} stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|{1:in} hocası maçınızdan hemen sonra koltuğundan oldu. Koltuğunun altında bir koliyle yanından geçiyor.
 Masz dwa gole, ale karnego w końcówce wziął {}.|İki golün var ama sondaki penaltıyı {1} kullandı.
+Rzut rożny dla nas z lewej.|Soldan korner kazandık.
+Rzut rożny dla nas z prawej.|Sağdan korner kazandık.
+Dośrodkowanie z lewej w pole karne!|Soldan ceza sahasına orta geliyor!
+Dośrodkowanie z prawej w pole karne!|Sağdan ceza sahasına orta geliyor!
+Główka po rożnym z lewej|Soldan kornerde kafa
+Główka po rożnym z prawej|Sağdan kornerde kafa
+{#} m od bramki|kaleye {1} m
+Kolejka {#}|{1}. hafta
+Występ {#}|{1}. maç
+Lato {#}|{1} yazı
+Sezony {#}–{#}|{1}–{2}. sezonlar
+{#} miejsce|{1} kontenjan
+{#} miejsca|{1} kontenjan
+Gole w lidze|Lig golleri
+Gole / asysty w lidze|Ligde gol / asist
+Czyste konta w lidze|Ligde gol yenmeyen maç
+{#} {}, {#} {} w lidze, {#} {}.|Ligde {1} gol, {3} asist, {5} maç.
+{#} {}, {#} {} w lidze, {#} {}|Ligde {1} gol, {3} asist, {5} maç
+przewaga {#} punkt|{1} puan fark
+przewaga {#} punkty|{1} puan fark
+przewaga {#} punktów|{1} puan fark
+{#} gol w sezonie ligi|Bir lig sezonunda {1} gol
+{#} gole w sezonie ligi|Bir lig sezonunda {1} gol
+{#} goli w sezonie ligi|Bir lig sezonunda {1} gol
+{#} gol w sezonie ligowym|bir lig sezonunda {1} gol
+{#} gole w sezonie ligowym|bir lig sezonunda {1} gol
+{#} goli w sezonie ligowym|bir lig sezonunda {1} gol
+{#} gol w sezonie|bir sezonda {1} gol
+{#} gole w sezonie|bir sezonda {1} gol
+{#} goli w sezonie|bir sezonda {1} gol
+{#} meczów w jednym klubie|Tek kulüpte {1} maç
+{#} występ|{1} maç
+{#} występy|{1} maç
+{#} występów|{1} maç
+{#} występ, {}|{1} maç, {2}
+{#} występy, {}|{1} maç, {2}
+{#} występów, {}|{1} maç, {2}
+średnia {#}|{1} ortalama
+średnia {#}, {}|{1} ortalama, {2}
+OVR {#}, średnia {#}|OVR {1}, {2} ortalama
+OVR {#}, średnia {#}, {}|OVR {1}, {2} ortalama, {3}
+{} × {#} w ciągu kolejnych {#} występów|Önündeki {3} maçta: {1} × {2}
+{#} energii po trzech meczach, uraz krótszy o tydzień|üç maç sonra {1} enerji, sakatlık bir hafta kısa
+energia {#} przed każdym meczem|her maçtan önce enerji {1}
+Morale po meczu {#} przez {#} występów|{2} maç boyunca maç sonunda moral {1}
+Morale {#} po porażce|Yenilgide moral {1}
+Morale {#} po wygranej|Galibiyette moral {1}
+Kibice {#} po wygranej|Galibiyette taraftar {1}
+Energia {#} po meczu|Maç sonunda enerji {1}
+{#} za mecz|maç başına {1}
+Pensja {#} za mecz|Maç başına maaş {1}
+{#} za występ|maç başına {1}
+{#}% wypłaty z pensji, goli i umów, min. {#}|maaş, gol ve anlaşma gelirine {1}%, en az {2}
+Punkty z treningu {#}% przy wyniku co najmniej {}|Antrenman puanı {1}%, gereken sonuç en az {2}
+Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o {#}%|Kulüpleri ve daha iyi sponsorları çeker. İç sahada seyirci sayısını {1}% değiştirir
+Strzel gola w następnym meczu|Bir sonraki maçta gol at
+Zalicz asystę w następnym meczu|Bir sonraki maçta asist yap
+Wygrajcie w następnym meczu|Bir sonraki maçı kazanın
+Zalicz trzy celne podania w następnym meczu|Bir sonraki maçta üç isabetli pas ver
+Zalicz dwa odbiory lub wygrane pojedynki w następnym meczu|Bir sonraki maçta iki kez top kap ya da ikili mücadele kazan
+{}, Zagraj na ocenę co najmniej {#} w następnym meczu|{1}, sıradaki maçta en az {2} reyting al
+Zapisano {}|Kaydedildi: {1}
+{#} do twojego OVR|senin OVR’ına göre {1}
+Brakuje {#} pkt|{1} puan eksik
+Brakuje {#} OVR|{1} OVR eksik
+Podania od {#} metrów|En az {1} metrelik paslar
+Gracz meczu|Maçın adamı
+Gracz klubu|Kulübün oyuncusu
+Gracz ligi|Ligin oyuncusu
+Pierwszy skład. Grasz od początku|İlk 11. Maça baştan başlıyorsun
+Bramkarz drużyny {} jest w formie życia. Gazeta narysowała go z ośmioma rękami.|{1:in} kalecisi hayatının formunda. Gazete onu sekiz kollu çizmiş.
+Masz za sobą już {#} mecze w tym sezonie. Nogi ważą tyle co autokar.|Bu sezon şimdiden {1} maç oynadın. Bacakların otobüs kadar ağır.
+Masz za sobą już {#} meczów w tym sezonie. Nogi ważą tyle co autokar.|Bu sezon şimdiden {1} maç oynadın. Bacakların otobüs kadar ağır.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} rok.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lata.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lat.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+{} przychodzi z uśmiechem i z prośbą. Od dziecka marzy o numerze {#}, a ten numer nosisz ty.|{1} yüzünde gülümseme, dilinde bir ricayla geliyor. Çocukluğundan beri {2} numaranın hayalini kuruyor ama o numara senin sırtında.
 w wypłacie +{#}|maaşa ek +{1}
 Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta.|Forvet gol atar, kanat gol ve asist toplar, orta saha asist yapar, defans gol yedirmez.
 Liczy się tylko liga.|Sadece lig sayılır.
@@ -47535,7 +47612,7 @@ Beli satu set bola
 Analis menyiapkan rekaman umpan-umpan terakhirmu.
 Pesan analisis
 Bedah aksimu bersama pelatih
-Suporter mengatur laga tandang pertama untuk junior.
+Suporter mengurus perjalanan tandang pertama para junior.
 Bayar sewa bus
 Bantu galang dana
 Kiper mengajak tim menikmati malam bersama.
@@ -47571,7 +47648,7 @@ Teken kontrak
 Timnas
 Trofi
 Debut di liga
-Menang pertama
+Kemenangan perdana
 Redakan konflik
 Gol sepanjang karier
 Assist sepanjang karier
@@ -47598,7 +47675,7 @@ Tekel
 Gol terjauh dalam meter
 Sponsor aktif bersamaan
 Target sponsor
-Tim lengkap
+Tim pribadi lengkap
 Level gaya hidup
 Kencan pertama
 Tinggal bersama
@@ -47692,7 +47769,7 @@ ASSIST!
 VOLI!
 LATIHAN
 Rendah hati
-Sederhana
+Membumi
 Setelah menang: tim
 Percaya diri
 Setelah gol: suporter +2, tanpa gol
@@ -47704,7 +47781,7 @@ Setelah kalah: suporter
 Jenaka
 Misterius
 Setelah laga: energi
-Wawancara bermedali
+Wawancara sang juara
 Trofi ini milik kalian. Kamu persembahkan untuk siapa?
 Orang-orang yang mencuci jersey kami
 Seisi ruang ganti, dari kiper sampai juru masak
@@ -47716,7 +47793,7 @@ Kamu benar
 Jangan bolos latihan sekali pun
 Beli rak lebih besar
 Berapa banyak lagi malam seperti ini menantimu?
-Aku baru mulai panas
+Aku baru pemanasan
 Yang ini cukup untuk waktu lama
 Sebanyak yang kami rebut bersama
 Malam ini aku cuma menghitung konfeti
@@ -47769,14 +47846,14 @@ Karena aku terlalu banyak bikin kesalahan
 Itu kami bahas di ruang ganti, bukan di sini
 Seperti apa suasana bus setelah laga begini?
 Seperti ruang tunggu dokter gigi
-Akhirnya ada yang buka suara dan semua kami bicarakan
+Nanti ada yang buka suara, lalu semuanya kami bicarakan
 Ada rodanya, ada setirnya
 Aku duduk di depan dan menonton kesalahanku
 Kalian menguasai laga, tapi poin dibawa pulang lawan. Bisa dijelaskan?
 Lawan lebih sedikit bikin kesalahan
 Tidak. Dan itu yang paling sakit
 Akan kujelaskan dengan kemenangan di laga berikutnya
-Kami kurang satu langkah lagi, bersama-sama
+Cuma selangkah lagi, andai kami lebih kompak
 Wawancara tanpa gol
 Berminggu-minggu bola tak mau masuk. Kamu mimpi apa?
 Tiang. Selalu tiang yang sama
@@ -47798,7 +47875,7 @@ Laga berikutnya, silakan buka halaman olahraga
 Koran apa?
 Aku memang pantas dapat candaan itu
 Dengar. Sampai susah tidur
-Wawancara dari cadangan
+Wawancara bangku cadangan
 Kamu lebih sering menonton laga dari bangku cadangan. Bagaimana rasanya?
 Aku harus berlatih lebih baik
 Tidak enak
@@ -47810,7 +47887,7 @@ Mataku silau kena matahari
 Pada diriku, bukan pada pelatih
 Aku cemas soal skornya
 Sainganmu di posisi itu makin bagus. Kamu khawatir tergeser?
-Bagus kalau kami berdua
+Bagus, posisi itu punya dua pemain
 Biar dia yang khawatir
 Aku mengamatinya dan belajar
 Aku cuma takut laba-laba
@@ -47857,7 +47934,7 @@ Semua bek
 Aku. Saking takutnya
 Camar di atas stadion
 Pelatih. Aku cuma mengulang
-Pelatih menyebutnya kemenangan yang susah payah. Setuju?
+Pelatih menyebut ini kemenangan susah payah. Setuju?
 Pelatih lebih tahu
 Menang tetap menang
 Kami menderita sekali
@@ -47875,7 +47952,7 @@ Kami saling melirik
 Foto usai peluit memperlihatkanmu berlutut. Apa yang kamu ucapkan saat itu?
 Aku mencari lensa kontak, padahal aku tidak pakai
 „Akhirnya”
-„Terima kasih”. Kepada yang di atas
+„Terima kasih”. Kepada Yang di Atas
 Aku memanggil teman-teman untuk membantuku berdiri
 gol di laga berikutnya: suporter +6, semangat +4. Tanpa gol: suporter
 menang di laga berikutnya: suporter +6, semangat +4. Kalau tidak: suporter
@@ -48069,7 +48146,7 @@ Main dari belakang
 Umpan tarik
 Serangan balik 3v2
 Lob
-Free kick samping
+Tendangan bebas sayap
 Laga acak
 Kembali ke laga
 Dribel
@@ -48125,7 +48202,7 @@ gaji
 teknik
 kecepatan
 visi
-free kick
+tendangan bebas
 keluarga
 menang
 diraih
@@ -48183,9 +48260,9 @@ Sayap
 Perpanjangan waktu dimulai.
 Babak kedua perpanjangan waktu.
 Kita lolos!
-Penuh percaya diri, tipis di sisi tiang.
+Eksekusi tenang, masuk di dekat tiang.
 Kiper terbang ke arah yang salah.
-Keras ke bawah mistar!
+Keras, tepat di bawah mistar!
 Tenang, menyusur tanah, tepat ke pojok.
 Kena tiang!
 Terlalu pelan, kiper menangkap bola.
@@ -48258,7 +48335,7 @@ Tanpa batas
 setelah menembak, bola bisa dilengkungkan dengan jari
 Posisi menentukan tugasmu di lapangan. Penyerang lebih sering menembak, sayap mengirim umpan silang dan menggiring bola, gelandang mengumpan, sedangkan bek merebut bola dan menyundul.
 Kenapa berubah?
-Usai extra time
+Perpanjangan waktu
 Klasik
 Samping cepak
 Keriting
@@ -48360,7 +48437,7 @@ penyerang
 sayap
 gelandang
 bek
-Berikutnya baru bisa ganti lagi musim depan.
+Posisi baru bisa diganti lagi musim depan.
 Ganti posisi
 Tim Sahabat
 Tanpa keuntungan
@@ -48455,8 +48532,8 @@ Sebuah majalah ingin kamu jadi sampulnya. Ide sang fotografer: kamu, bak mandi, 
 Masuk ke bak mandi
 Usulkan foto di lapangan lama
 Tolak, besok latihan
-Keempat puluh sembilan
-Sebuah situs memasukkanmu ke daftar lima puluh talenta terbaik. Kamu keempat puluh sembilan.
+Peringkat empat puluh sembilan
+Sebuah situs memasukkanmu ke daftar lima puluh talenta terbaik. Kamu di peringkat empat puluh sembilan.
 Bagikan dengan tulisan „48 lagi”
 Bilang itu cuma daftar
 Tempel daftarnya di loker
@@ -48840,8 +48917,8 @@ Biar musim yang membereskan
 Telapak kaki di kardus
 Fisioterapis menjiplak telapak kakimu di kardus. Insol barunya perlu dibiasakan dulu.
 Mulai pakai insolnya
-Paru-paru kuda
-Hasil tes: paru-parumu sekuat kuda, zat besi sedikit di bawah normal.
+Napas kuda
+Hasil tes: napas kuda, zat besi sedikit di bawah normal.
 Makan sesuai catatan dokter
 Minta buah bit ke Nenek
 Ingat skor, lupa menit
@@ -49035,7 +49112,7 @@ Berterima kasih pada kota
 Bayari tiket anak-anak di balik pagar
 Setiap kata terdengar
 Hukuman untuk klub: laga berikutnya tanpa penonton. Setiap kata pelatih akan terdengar.
-Kumpulkan rekaman dukungan
+Kumpulkan rekaman chant
 Sepakati kode di stadion yang sunyi
 Tak ada tempat teduh
 Tiga puluh lima derajat di tempat teduh, dan di lapangan tak ada tempat teduh.
@@ -49138,7 +49215,7 @@ Obrolan di ruang ganti terhenti saat kamu masuk. Tinggal dengung hairdryer.
 Tanya ada apa
 Bawakan sarapan untuk semua
 Lebih rajin mengumpan di laga berikutnya
-Tiga anak bernama sepertimu
+Tiga anak dengan namamu
 Di TK kota ini ada tiga anak laki-laki yang diberi namamu. Bu guru selalu tertukar saat mengabsen.
 Kunjungi ketiganya
 Kirim jersey mungil untuk mereka
@@ -49202,7 +49279,7 @@ Prinsip
 Klasemen
 Cetak gol
 Bikin assist
-Menangkan laga
+Menang
 Main dengan rating minimal
 Lepaskan tiga umpan akurat
 Menangkan dua tekel atau duel
@@ -49559,7 +49636,7 @@ Game ini tidak punya akun dan tidak mengirim apa pun tentangmu.
 Data simpanan bisa masuk ke cadangan ponsel jika kamu mengaktifkannya.
 Menghapus game berarti menghapus kariermu.
 Iklan
-Iklan berhadiah hanya kamu sendiri yang memutarnya: untuk menggandakan gaji atau berlatih sekali lagi sebelum laga.
+Iklan berhadiah hanya diputar kalau kamu memilihnya: untuk menggandakan gaji atau berlatih sekali lagi sebelum laga.
 Mulai musim kedua, setiap lima laga juga muncul iklan singkat di antara laga.
 One Touch Pro menghapus keduanya.
 Baru pada iklan pertama game ini terhubung ke Google AdMob.
@@ -49596,7 +49673,7 @@ Juara dunia
 Juara Eropa
 Nomor satu di antara bangsa-bangsa
 Juara dan promosi
-Terima kasih, keluarga
+Berterima kasih ke keluarga
 „Ibu, Ayah, ini untuk lemari pajangan di rumah”.
 Berterima kasih ke pelatih
 „Dia percaya saat yang lain melirik jam”.
@@ -49661,7 +49738,7 @@ dan lainnya
 Kontrol rekanmu terlalu jauh!
 Tembakan diblok!
 Gol untuk lawan
-Kiper kita menyelamatkan!
+Diselamatkan kiper kita!
 Tembakan lawan melebar
 Lawan memenangi bola kedua
 Sundulan ke rekan!
@@ -49837,8 +49914,8 @@ Ditepis ke atas mistar, sepak pojok!
 Dengan ujung jari!
 Ditinju!
 Diselamatkan dengan kaki!
-Kiper menyelamatkan!
-Kiper menyelamatkan
+Diselamatkan kiper!
+Diselamatkan kiper
 tembak!
 Kita tersingkir.
 dimenangi
@@ -50660,11 +50737,11 @@ Awans do {#}/8 finału|Lolos ke 16 besar
 {} osłabnie za {#} mecz|{1}: turun dalam {2} laga
 {} osłabnie za {#} mecze|{1}: turun dalam {2} laga
 {} osłabnie za {#} meczów|{1}: turun dalam {2} laga
-Telefon o {#}:{#}|Telepon pukul {1}.{2}
+Telefon o {#}:{#}|Telepon pukul {1}:{2}
 {#}% energii|{1}% energi
 Potrzebujesz {#}% energii|Butuh {1}% energi
 Dom i pojazdy razem dają najwyżej {#} energii po meczu.|Rumah dan kendaraan bersama memberi maksimal {1} energi setelah laga.
-Dokłada {#} akcji w meczu i ustala twoją rolę w nowym klubie|Menambah {1} aksi per laga dan menentukan peranmu di klub baru
+Dokłada {#} akcji w meczu i ustala twoją rolę w nowym klubie|Menambah {1} peluang per laga dan menentukan peranmu di klub baru
 miejsce {#}|peringkat {1}
 Miejsce {#} lub wyżej|Peringkat {1} atau lebih baik
 Gol nr {#} w karierze|Gol ke-{1} dalam kariermu
@@ -50734,8 +50811,23 @@ Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Sepak
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Raih satu bintang lagi. Saat tanda tangan kamu punya {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Kemampuan baru turun setelah {1} laga tanpa latihan, bukan {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tak punya waktu hanya memotong {1} poin, bukan {2}
-Kontra {#} na {#}|Serangan balik, {1} lawan {2}
+Kontra {#} na {#}|Serangan balik {1}v{2}
 Drybling {#} na {#}|Dribel 1 lawan 1
+średnia {#}|rata-rata {1}
+{}, średnia {#}|{1}, rata-rata {2}
+średnia {#}, {}|rata-rata {1}, {2}
+{}, średnia {#}, {}|{1}, rata-rata {2}, {3}
+{#} występy|{1} laga
+{#} występów|{1} laga
+{#} goli w sezonie|{1} gol dalam semusim
+{#} gole w sezonie|{1} gol dalam semusim
+Rywal: {}|Lawan: {1}
+Rywale, seria {#}|Lawan, penendang ke-{1}
+Nasz zespół, seria {#}|Tim kita, penendang ke-{1}
+Najbliższe mecze: {#}|{1} laga berikutnya
+po każdym {}|tiap laga: {1}
+na koniec {}|di akhir: {1}
+inaczej {}|kalau tidak: {1}
 w wypłacie +{#}|+{1} dalam bayaran
 Napastnik zdobywa bramki, skrzydłowy zbiera gole i asysty, pomocnik asystuje, a obrońca zachowuje czyste konta.|Penyerang dinilai dari gol, winger dari gol dan assist, gelandang dari assist, dan bek dari clean sheet.
 Liczy się tylko liga.|Yang dihitung hanya liga.

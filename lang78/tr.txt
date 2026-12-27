@@ -8,7 +8,7 @@ Zaproś na analizę wideo|Video analizine çağır
 Pierwszy celny wolny! Twój uczeń chce jeszcze dziś powtórzyć uderzenie sto razy.|İlk isabetli frikik! Çırağın aynı vuruşu bugün yüz kere daha tekrarlamak istiyor.
 Ustal limit prób|Deneme sayısını sınırla
 Poproś go o pokaz dla grupy|Gruba göstermesini iste
-Na nagraniu widać błąd w rozbiegu. Twój uczeń prosi o kopię dla rodziców.|Görüntüde koşu yolunda bir hata var. Çırağın ailesi için bir kopya istiyor.
+Na nagraniu widać błąd w rozbiegu. Twój uczeń prosi o kopię dla rodziców.|Görüntüde topa gelişinde bir hata görünüyor. Çırağın ailesi için bir kopya istiyor.
 Nagrajcie też poprawną próbę|Doğru vuruşu da kaydedin
 Zaproś rodziców na trening|Ailesini antrenmana davet et
 Do waszej dwójki dołączają kolejni juniorzy. Dla jednego zabrakło miejsca w busie na turniej.|İkinize başka altyapı oyuncuları da katılıyor. Turnuva minibüsünde birine yer kalmadı.
@@ -27,7 +27,7 @@ Odkupienie|Kefaret
 Psycholożka|Psikolog
 Po niewykorzystanym karnym omijasz telefon.|Kaçan penaltıdan sonra telefona bakmıyorsun.
 pyta, który moment wraca, kiedy zamykasz oczy.|gözlerini kapatınca hangi anın geri geldiğini soruyor.
-Opowiedz o rozbiegu|Koşu yolunu anlat
+Opowiedz o rozbiegu|Topa gelişini anlat
 Zacznij od reakcji trybun|Tribünün tepkisinden başla
 Na nagraniu widzisz zawahanie tuż przed kontaktem. Jak wrócisz do rytmu?|Görüntüde topa vurmadan hemen önce bir tereddüt görüyorsun. Ritmini nasıl geri bulacaksın?
 Ćwicz jeden krok bez piłki|Topsuz tek adım çalış
@@ -92,7 +92,7 @@ Podziękuj pierwszej drużynie|İlk takımına teşekkür et
 Napisz dedykację dla dzieci|Çocuklara bir ithaf yaz
 Rywal życia|Ezeli rakip
 Rywal|Rakip
-ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|gol krallığında seninle yarışıyor. Muhabir soruyor: önce kim pes eder?
+ściga się z tobą w klasyfikacji. Reporter pyta, kto pierwszy odpuści.|sıralamada seninle yarışıyor. Muhabir soruyor: önce kim pes eder?
 Doceń jego regularność|İstikrarını takdir et
 Postaw na siebie|Kendine güven
 Rywal przesyła ci fragment wywiadu i propozycję wspólnego treningu.|Rakibin sana röportajından bir parça yolluyor ve birlikte antrenman öneriyor.
@@ -174,7 +174,7 @@ Zostań po meczu z rezerwowymi|Maçtan sonra yedeklerle kal
 Po powrocie na murawę dostajesz wykres obciążeń. Jeden odcinek jest zaznaczony na czerwono.|Çime döndün ve yük grafiğin geldi. Bir bölümü kırmızıyla işaretli.
 Ustal dodatkową konsultację|Ek bir muayene ayarla
 Omów go z trenerem|Hocayla üzerinden geç
-Kibic po podobnej kontuzji pyta, jak poradzić sobie ze zwątpieniem.|Benzer bir sakatlık yaşayan taraftar, umutsuzlukla nasıl başa çıkacağını soruyor.
+Kibic po podobnej kontuzji pyta, jak poradzić sobie ze zwątpieniem.|Benzer bir sakatlık yaşayan bir taraftar, içindeki şüpheyle nasıl başa çıkacağını soruyor.
 Wyślij swój dziennik|Ona günlüğünü yolla
 Nagraj rozmowę ze sztabem|Ekiple bir sohbet kaydet
 Ośrodek rehabilitacji zaprasza cię na spotkanie z kontuzjowanymi juniorami.|Bir rehabilitasyon merkezi seni sakat genç oyuncularla buluşmaya davet ediyor.
@@ -217,9 +217,9 @@ Poproś klub o ochronę|Kulüpten koruma iste
 Kapitan rozpoznaje ten sam numer u innego gracza. Wspólnie składacie zgłoszenie. Kto ma towarzyszyć juniorowi?|Kaptan aynı numarayı başka bir oyuncunun telefonunda görüyor. Birlikte bildiriyorsunuz. Genç oyuncunun yanında kim olsun?
 Idź z nim na rozmowę|Görüşmeye onunla git
 Zaproś klubowego prawnika|Kulüp avukatını çağır
-Śledczy proszą o odtworzenie dnia pierwszego kontaktu. Zespół ma właśnie odprawę.|Soruşturmacılar ilk temasın olduğu günü anlatmanı istiyor. Tam o sırada takım konuşması var.
+Śledczy proszą o odtworzenie dnia pierwszego kontaktu. Zespół ma właśnie odprawę.|Soruşturmacılar ilk temasın olduğu günü anlatmanı istiyor. Tam o sırada takımın taktik konuşması var.
 Złóż zeznania na miejscu|İfadeni hemen ver
-Przełóż odprawę z trenerem|Hocayla konuşmayı ertele
+Przełóż odprawę z trenerem|Taktik konuşmasını ertelet
 W sieci pojawia się fałszywy zrzut rozmowy. Klub przygotowuje oświadczenie.|İnternette yazışmanın sahte bir ekran görüntüsü çıkıyor. Kulüp açıklama hazırlıyor.
 Potwierdź przebieg zdarzeń|Olayların akışını onayla
 Poproś o ochronę świadków|Tanıklar için koruma iste
@@ -362,7 +362,7 @@ skuteczność akcji|etkili oyun
 udane zagrania|temiz oyun
 Trener stawia na ciebie|Hoca sana güveniyor
 wchodzisz do podstawowego składu|ilk 11’e giriyorsun
-przerwa w treningu|antrenman arası
+przerwa w treningu|antrenman eksiği
 doświadczenie z meczów|maç tecrübesi
 Opaska|Pazubant
 w wypłacie +100 zł|maaşa ek +100 zł
@@ -389,11 +389,11 @@ Podpisuję koszulki przy ogrodzeniu|Tel örgünün orada forma imzalıyorum
 Klub szykuje film o twoim transferze. Co pokażesz?|Kulüp transferinin filmini çekiyor. Ne göstereceksin?
 Pierwsze spotkanie z drużyną|Takımla ilk buluşmamı
 Analizę taktyki ze sztabem|Teknik ekiple taktik analizini
-Spacer po sektorze rodzinnym|Aile tribününde bir turu
+Spacer po sektorze rodzinnym|Aile tribünündeki turumu
 Pierwszy trening za tobą. Ktoś zostawił worek piłek na środku boiska.|İlk antrenman bitti. Biri top çuvalını sahanın ortasında bırakmış.
 Pomagam młodszym go znieść|Gençlere taşımada yardım ediyorum
 Ustawiam piłki do kolejnych zajęć|Topları sonraki çalışmaya diziyorum
-Zanoszę piłki na pokaz dla dzieci|Topları çocuklara gösteri için alıyorum
+Zanoszę piłki na pokaz dla dzieci|Topları gösteri için çocuklara götürüyorum
 Na prezentacji pytają o cel na ten sezon.|İmza töreninde bu sezonki hedefini soruyorlar.
 Chcę ułatwić innym strzelanie goli|Arkadaşlarıma gol attırmak istiyorum
 Chcę wywalczyć miejsce w składzie|İlk 11’de yer kapmak istiyorum
@@ -447,7 +447,7 @@ KRÓTKO I CELNIE|KISA VE TEMİZ
 CELNE PODANIE|İSABETLİ PAS
 Lider|Lider
 Asysty, odbiory i wsparcie kolegów|Asistler, top kapmalar ve takıma destek
-Indywidualista|Solist
+Indywidualista|Tek tabanca
 Samodzielne wykończenie akcji|Atağı tek başına bitirmek
 Profesjonalista|Profesyonel
 Celne zagrania i zaufanie trenera|İsabetli oyun ve hocanın güveni
@@ -491,7 +491,7 @@ Szybka kontra, ale skrzydłowy był na spalonym.|Hızlı kontra ama kanat oyuncu
 Przewrotka! Piłka przelatuje wysoko nad bramką.|Röveşata! Top kalenin çok üzerinden gidiyor.
 Mocny strzał z dystansu! Bramkarz wybija na róg.|Uzaktan sert şut! Kaleci kornere çeliyor.
 Dwójkowa akcja na lewej stronie. Ostatnie podanie jest za mocne.|Solda güzel bir ver-kaç. Son pas fazla sert.
-Nasz pomocnik szuka okienka. Piłka mija bramkę o centymetry!|Orta sahamız doksanı arıyor. Top santimlerle dışarı!
+Nasz pomocnik szuka okienka. Piłka mija bramkę o centymetry!|Orta saha oyuncumuz doksanı arıyor. Top santimlerle dışarı!
 Poprzeczka! Bramkarz rywali tylko odprowadził piłkę wzrokiem.|Üst direk! Rakip kaleci sadece bakakaldı.
 Zamieszanie pod bramką rywali. Obrońca wybija sprzed linii!|Rakip kale önü karıştı. Defans çizgiden çıkarıyor!
 Prostopadłe podanie za obronę. Bramkarz jest szybszy.|Savunma arkasına ara pası. Kaleci daha çabuk.
@@ -689,27 +689,27 @@ miejscu z|sıra, takım sayısı
 papierowi nie wierzy.|kâğıda inanmıyor.
 chce, żeby papier mówił prawdę.|kâğıttakini sahada görmek istiyor.
 Trener +10, premia|Hoca +10, prim
-Wyzwanie sezonu|Sezon iddiası
+Wyzwanie sezonu|Meydan okuma
 Obaj przy swoim|Yenişemediniz
 Nikt nie ma pretensji|Darılmaca yok
 Nierozstrzygnięte|Sonuçsuz
 Przegrane|Kaybedilen
 Wygrana|Galibiyet
 Porażka|Yenilgi
-Przyjmij wyzwanie|İddiayı kabul et
+Przyjmij wyzwanie|Meydan okumayı kabul et
 Wybierz|Seç
-Wybierz wyzwanie na ten sezon|Bu sezonun iddiasını seç
+Wybierz wyzwanie na ten sezon|Bu sezonun meydan okumasını seç
 Weź jedno. Postęp liczy się sam w zwykłych meczach.|Birini al. İlerleme normal maçlarda kendiliğinden sayılır.
 Wybieram|Seçiyorum
-W tym sezonie bez wyzwania|Bu sezon iddia yok
+W tym sezonie bez wyzwania|Bu sezon meydan okuma yok
 Czeka na twój wybór|Seçimini bekliyor
 Wybierz →|Seç →
 Remis|Beraberlik
 Zadanie trenera wykonane|Hocanın görevi tamam
 Zadanie trenera|Hocanın görevi
 Tym razem nie|Bu sefer olmadı
-Wyzwanie wygrane|İddia kazanıldı
-Wyzwanie przegrane|İddia kaybedildi
+Wyzwanie wygrane|Meydan okuma tamam
+Wyzwanie przegrane|Meydan okuma kaçtı
 Gole i asysty w lidze|Ligde gol ve asist
 Bez tytułu|Unvansız
 Tytuł pod nazwiskiem|İsminin altında unvan
@@ -724,7 +724,7 @@ Gole w pierwszym kwadransie|İlk on beş dakikada goller
 Gole po wejściu z ławki|Yedekten girip atılan goller
 Gole byłym klubom|Eski kulüplere goller
 Gole po trzydziestym piątym roku życia|Otuz beşinden sonraki goller
-Wyzwania sezonu|Sezon iddiaları
+Wyzwania sezonu|Meydan okumalar
 Mistrzostwo kraju|Lig şampiyonluğu
 Mistrzostwo niższej ligi|Alt lig şampiyonluğu
 Krajowy puchar|Ulusal kupa
@@ -749,7 +749,7 @@ Nadzieja podwórka|Mahallenin umudu
 Prawa ręka trenera|Hocanın sağ kolu
 zadań z odprawy|taktik görevi
 Człowiek z charakterem|Karakterli adam
-wygrane wyzwania sezonu|kazanılan sezon iddiası
+wygrane wyzwania sezonu|kazanılan meydan okuma
 Zwycięzca pojedynków|Düelloların galibi
 wygrane pojedynki sezonu|kazanılan sezon düellosu
 Kat derbów|Derbi celladı
@@ -844,7 +844,7 @@ Zostaje kwadrans na pracę nad słabszą nogą.|Ters ayağın için on beş daki
 Na koniec zajęć trener proponuje kilka powtórzeń gry z pierwszej piłki.|Hoca antrenmanın sonunda birkaç tur tek pas öneriyor.
 Zrób pełną serię|Setin tamamını yap
 Pomóż najmłodszym|En küçüklere yardım et
-Zadbaj o regenerację|Yenilenmene bak
+Zadbaj o regenerację|Toparlanmana bak
 Spróbuj wariantu z kapitanem|Kaptanla başka bir varyasyon dene
 Po zwycięstwie|Galibiyet sonrası
 Po wygranej kibice długo zostają na stadionie.|Galibiyetten sonra taraftar uzun süre stattan ayrılmıyor.
@@ -985,7 +985,7 @@ Usiądź obok kapitana|Kaptanın yanına otur
 Pomóż przy bagażach|Bavullara yardım et
 Kapitan zdradził, że nowi układają trasę porannego spaceru. Tym razem pada.|Kaptan ağzından kaçırdı: sabah yürüyüşünün yolunu yeniler çiziyor. Bu kez yağmur var.
 Zaplanuj krótką pętlę|Kısa bir tur planla
-Zaproponuj rozruch w hotelu|Otelde hareketlenme öner
+Zaproponuj rozruch w hotelu|Otelde hafif bir çalışma öner
 Kierownik pamięta pomoc przy torbach. Zostawił ci do wyboru dwa numery na trening.|İdari menajer çantalara yardımını unutmamış. Sana antrenman için iki numara bırakmış.
 Wybierz numer z debiutu|İlk maçının numarasını seç
 Ustąp pierwszeństwa juniorowi|Önce genç oyuncu seçsin
@@ -1022,7 +1022,7 @@ Pokaż listę przyjacielowi|Listeyi arkadaşına göster
 Powrót do biegu|Koşuya dönüş
 Po urazie pierwszy raz kończysz pełny trening. Fizjoterapeuta proponuje dodatkowy test.|Sakatlıktan sonra ilk kez antrenmanı tam bitiriyorsun. Fizyoterapist ek bir test öneriyor.
 Sprawdź zwroty|Dönüşleri dene
-Wybierz spokojną regenerację|Sakin bir yenilenme seç
+Wybierz spokojną regenerację|Dinlenip toparlanmayı seç
 Test pokazał niewielką różnicę między nogami. Sztab planuje kolejny tydzień.|Test iki bacağın arasında küçük bir fark gösterdi. Ekip gelecek haftayı planlıyor.
 Dodaj ćwiczenia równowagi|Denge egzersizleri ekle
 Omów obciążenia z trenerem|Yüklenmeyi hocayla konuş
@@ -1153,7 +1153,7 @@ Zespół ufa ci na boisku. Dwóch młodych graczy prosi, żebyś pomógł im wej
 Poprowadź dodatkowe ćwiczenie|Ek bir çalışma yaptır
 Zabierz ich na rozmowę z kapitanem|Onları kaptanla konuşmaya götür
 Na dodatkowym treningu wychodzi, że młodzi inaczej rozumieją sygnał do pressingu.|Ek antrenmanda gençlerin pres işaretini farklı anladığı ortaya çıkıyor.
-Przećwiczcie doskok do piłki|Topa basmayı çalışın
+Przećwiczcie doskok do piłki|Topa baskıyı çalışın
 Ustalcie prosty gest|Basit bir işarette anlaşın
 Kapitan chce oddać młodym głos na odprawie. Obaj patrzą na ciebie.|Kaptan taktik konuşmasında sözü gençlere vermek istiyor. İkisi de sana bakıyor.
 Zacznij i przekaż im głos|Sen başla, sözü onlara bırak
@@ -1318,7 +1318,7 @@ Kontrakt i transfer|Sözleşme ve transfer
 umowa do końca|sözleşme bitişi
 Rola|Rol
 Twoja rola w klubie|Kulüpteki rolün
-Skład, opaska kapitana i stałe fragmenty|Kadro, kaptan pazubandı ve duran toplar
+Skład, opaska kapitana i stałe fragmenty|İlk 11, kaptan pazubandı ve duran toplar
 Twoja rola w reprezentacji|Milli takımdaki rolün
 występy|maçlar
 Relacje w klubie|Kulüpteki ilişkiler
@@ -1399,7 +1399,7 @@ Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.|Yeni taraftar 35 
 Skąd te oferty?|Bu teklifler nereden?
 Kluby patrzą na gole, asysty, oceny, nagrody i poziom twojej ligi. Świetny sezon przyciąga silniejszych, nawet gdy OVR jest jeszcze niski. Im większa różnica między siłą klubu a twoim OVR, tym skromniejsza rola na start. Każdą umowę możesz negocjować przed podpisem.|Kulüpler gollere, asistlere, reytinglere, ödüllere ve liginin seviyesine bakar. Harika bir sezon, OVR’n henüz düşükken bile daha güçlü kulüpleri çeker. Kulübün gücüyle OVR’n arasındaki fark büyüdükçe başlangıçtaki rolün küçülür. Her sözleşmeyi imzadan önce pazarlık edebilirsin.
 Rozgrywki|Turnuvalar
-Historia świata|Dünya tarihi
+Historia świata|Futbol tarihi
 Historia klubu|Kulüp tarihi
 Historia kadry|Milli takım tarihi
 Kanadyjska|Gol + asist
@@ -1410,7 +1410,7 @@ Terminarz fazy ligowej|Lig aşaması fikstürü
 Rewanż|Rövanş
 Pierwszy mecz|İlk maç
 Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.|Turnuvaya her gruptan en iyi iki milli takım gider. Onlara Avrupa dışından 14 takım katılır.
-Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.|Gruptaki en iyi üç milli takım ve en iyi beş dördüncü turu geçer.
+Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.|Grupta ilk üçe giren milli takımlar ve en iyi beş grup dördüncüsü tur atlar.
 Zwycięstwo|Galibiyet
 Zakończono|Bitti
 W grze|Yola devam
@@ -1480,7 +1480,7 @@ Trening daje najwięcej na początku i do 21. roku życia. Im wyższa umiejętno
 Potencjał to najwyższy poziom, na jaki teraz pozwala twój talent. Rośnie po sezonie z co najmniej 18 meczami ligowymi: średnia 6,6 daje +1, 7,1 daje +2, 7,6 daje +3. Trofeum albo nagroda dokłada +1. Działa do 30. roku życia.|Potansiyel, yeteneğinin şu an izin verdiği en yüksek seviyedir. En az 18 lig maçlı bir sezondan sonra artar: 6,6 ortalama +1, 7,1 ortalama +2, 7,6 ortalama +3 verir. Kupa ya da ödül +1 ekler. 30 yaşına kadar geçerlidir.
 Umiejętność bez treningu słabnie po 12 meczach. Do 21. roku życia nie słabnie wcale.|Çalışılmayan beceri 12 maçtan sonra düşer. 21 yaşına kadar hiç düşmez.
 Rehabilitacja|Rehabilitasyon
-Przerwa w treningu|Antrenman arası
+Przerwa w treningu|Antrenmana ara
 Podczas leczenia umiejętności nie spadają. W szatni możesz symulować mecze do powrotu.|Tedavi sırasında becerilerin düşmez. Soyunma odasında dönüşüne kadar maçları simüle edebilirsin.
 Plan wdrożony|Plan devrede
 przerwa krótsza o tydzień|ara bir hafta kısaldı
@@ -1549,7 +1549,7 @@ Wspomnienia|Anılar
 Małżeństwo|Evlilik
 W związku|İlişkisi var
 Miłość|Aşk
-Kogo dziś poznasz?|Bugün kimle tanışırsın?
+Kogo dziś poznasz?|Bugün kiminle tanışacaksın?
 Związek jest dobrowolny. Życie w pojedynkę niczego nie psuje na boisku.|İlişki isteğe bağlı. Bekâr hayatın sahada hiçbir zararı yok.
 Córka|Kız
 Syn|Oğul
@@ -1760,7 +1760,7 @@ drużyna +8, kibice|takım +8, taraftar
 Prawo jazdy|Ehliyet
 Energia +1 po każdym meczu|Her maçtan sonra enerji +1
 Nauka do matury|Sınava hazırlık
-Matura i droga na studia|Lise sınavı ve üniversite yolu
+Matura i droga na studia|Lise diploması ve üniversite yolu
 Studia zaoczne|Açıköğretim
 Mocniejsza pozycja w negocjacjach|Görüşmelerde daha güçlü elin olur
 Kurs trenerski|Antrenörlük kursu
@@ -1815,7 +1815,7 @@ Osiemnaste urodziny|On sekizinci yaş günü
 Osiemnaście świeczek i stół za mały dla wszystkich. Kapitan pisze, że w szatni też czeka tort.|On sekiz mum ve herkese dar gelen bir masa. Kaptan, soyunma odasında da pasta olduğunu yazıyor.
 Zostań z rodziną i Igorem|Ailen ve Igor’la kal
 Zaproś szatnię do siebie|Takımı evine çağır
-Matura|Lise sınavı
+Matura|Lise bitirme sınavı
 W sali gimnastycznej słychać tylko długopisy. Ostatnie zadanie jest o prawdopodobieństwie. Liczysz je jak rzuty karne.|Spor salonunda yalnız kalem sesleri var. Son soru olasılıktan. Penaltı hesaplar gibi çözüyorsun.
 Zaufaj pierwszemu wynikowi|İlk sonuca güven
 Sprawdź wszystko drugi raz|Her şeyi bir daha kontrol et
@@ -1856,7 +1856,7 @@ Mama dzwoni|Annen arıyor
 „Babcia pyta, czy jeszcze pamiętasz drogę” – mówi mama. To dwie godziny jazdy w jedną stronę.|„Babaannen yolu hâlâ hatırlıyor mu diye soruyor” diyor annen. Tek yön iki saatlik yol.
 Pojedź w wolny dzień|İzin gününde git
 Zadzwoń do babci od razu|Babaanneni hemen ara
-Babcia zna składy całej ligi. W grubym zeszycie zapisuje twoje gole piórem, a pudła ołówkiem.|Babaannen ligdeki bütün kadroları biliyor. Kalın bir deftere gollerini kalemle, kaçırdıklarını kurşun kalemle yazıyor.
+Babcia zna składy całej ligi. W grubym zeszycie zapisuje twoje gole piórem, a pudła ołówkiem.|Babaannen ligdeki bütün kadroları biliyor. Kalın bir deftere gollerini dolma kalemle, kaçırdıklarını kurşun kalemle yazıyor.
 Podpisz jej każdą stronę|Her sayfasını imzala
 Dopiszcie razem ostatni mecz|Son maçı birlikte yazın
 Młodsza siostra|Küçük kız kardeş
@@ -1958,7 +1958,7 @@ Poproś o wolne i leć|İzin iste ve uç
 Ustalcie stałą godzinę rozmów|Aramalara sabit saat koyun
 Związek na odległość|Uzak mesafe ilişkisi
 relacja −1 po meczu|maçtan sonra ilişki −1
-Koniec rozłąki|Ayrılık bitti
+Koniec rozłąki|Hasret sona erdi
 Relacja przestaje słabnąć|İlişki artık zayıflamıyor
 Przy kolacji cała drużyna śmieje się z żartu, którego nie rozumiesz. W hotelu jest potem bardzo cicho.|Yemekte bütün takım senin anlamadığın bir espriye gülüyor. Sonra otelde ortalık çok sessiz.
 Zapisz się na kurs języka|Dil kursuna yazıl
@@ -2014,12 +2014,12 @@ Weź ich na noworoczny trening|Onları yılbaşı antrenmanına götür
 Tata trzyma dla ciebie ostatni kawałek ciasta. Pilnuje go od dwóch dni, bo Zuza próbowała już trzy razy.|Baban son dilim pastayı sana saklıyor. İki gündür başında nöbette, çünkü Zuza üç kez denedi bile.
 Zostań do rana|Sabaha kadar kal
 Podzielcie go na wideorozmowie|Görüntülü konuşurken paylaşın
-Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek.|Kulüp aşçısı bayram yemeği pişiriyor. Hoca ikinci tabakları görmezden geliyor.
+Kucharz klubowy gotuje świąteczny obiad. Trener udaje, że nie widzi dokładek.|Kulüp aşçısı Noel yemeği pişiriyor. Hoca ikinci tabakları görmezden geliyor.
 Pomóż mu w kuchni|Mutfakta ona yardım et
 Zanieś talerz ochronie stadionu|Stat görevlilerine bir tabak götür
 Przerwa letnia|Yaz tatili
 Pierwsze wolne od miesięcy. Igor ma namiot i dwa bilety na pociąg. Klub ma obóz indywidualny.|Aylardır ilk tatil. Igor’da bir çadır ve iki tren bileti var. Kulüpte ise bireysel kamp.
-Jedź pod namiot|Çadıra git
+Jedź pod namiot|Igor’la çadır kur
 Zostań na obozie|Kampta kal
 Plaża z bliskimi albo trzy tygodnie z trenerem od szybkości. Przerwa jest tylko jedna.|Ailenle plaj ya da sürat antrenörüyle üç hafta. Tatil bir tane.
 Leć na plażę z rodziną|Ailenle plaja uç
@@ -2033,7 +2033,7 @@ Rodzice przyszli na ostatni mecz. Mama płacze już przy hymnie.|Annenle baban s
 Miejsca dla rodziny są puste. Mama dzwoni wieczorem.|Aileye ayrılan koltuklar boş. Annen akşam arıyor.
 Igor przyprowadził całe podwórko. Śpiewają głośniej niż trybuna za bramką.|Igor bütün mahalleyi getirdi. Kale arkasından daha gür söylüyorlar.
 Igor macha z góry trybuny. Umawiacie się na jutro na orliku.|Igor tribünün tepesinden el sallıyor. Yarın mahalle sahasında buluşmak üzere sözleşiyorsunuz.
-Igor przysyła krótką wiadomość: „Dobra robota”.|Igor kısa bir mesaj yolluyor: „Eline sağlık”.
+Igor przysyła krótką wiadomość: „Dobra robota”.|Igor kısa bir mesaj yolluyor: „Ayağına sağlık”.
 Dom|Ev
 czekają|bekliyor
 przy tunelu. Pierwszy wolny weekend od lat.|tünelin başında. Yıllardır ilk boş hafta sonu.
@@ -2155,7 +2155,7 @@ Zmień cieszynkę|Sevinci değiştir
 Na zgranie pracują celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole. Zmienia ono ruch partnerów i celność ich strzałów.|Uyumu son altı maçtaki isabetli paslar, asistler ve top kapmalar ile takımın güveni belirler. Uyum, arkadaşlarının koşularını ve şut isabetini değiştirir.
 Zysk na sezon|Sezonluk kâr
 Zarobiono|Kazanılan
-Wybierz plan na ten sezon. Rozliczymy go po ostatniej kolejce.|Bu sezon için bir plan seç. Son haftadan sonra hesaplaşırız.
+Wybierz plan na ten sezon. Rozliczymy go po ostatniej kolejce.|Bu sezon için bir plan seç. Kazancı son haftadan sonra hesaplarız.
 Potencjał|Potansiyel
 Rozbudowa|Büyütme
 Utrzymanie domów i pojazdów|Ev ve araç giderleri
@@ -2199,7 +2199,7 @@ w karierze|oldu
 Nie udało się zapisać przebiegu meczu|Maçın akışı kaydedilemedi
 Druga żółta! Opuszczasz boisko.|İkinci sarı! Oyundan atıldın.
 Czerwona kartka! Gramy w osłabieniu.|Kırmızı kart! On kişi kaldık.
-Spóźnione wejście. Żółta kartka.|Geç kalan müdahale. Sarı kart.
+Spóźnione wejście. Żółta kartka.|Müdahalede geç kaldın. Sarı kart.
 Trener musi cię zmienić.|Hoca seni çıkarmak zorunda.
 Faul przy odbiorze.|Top kaparken faul.
 Moja drużyna|Benim takımım
@@ -2275,7 +2275,7 @@ Systematyczna|Sistemli
 Spontaniczna osoba|Spontane
 Dyskretny|Ketum
 Pomysłowa|Yaratıcı
-Bezpośredni|Dobra
+Bezpośredni|Açık sözlü
 Towarzyski|Cana yakın
 Skrupulatny|Titiz
 W sezonie|Sezon
@@ -2320,7 +2320,7 @@ Liga Polska|Polonya Ligi
 Liga Elity|Elit Lig
 Puchar Kontynentu|Kıta Kupası
 Puchar Odkrywców|Kâşifler Kupası
-Dywizja Narodów|Uluslar Kümesi
+Dywizja Narodów|Uluslar Divizyonu
 Kryształowa Piłka|Kristal Top
 Kryształowy But|Kristal Ayakkabı
 Dwóch na tobie, podaj|Üstünde iki kişi, pas ver
@@ -2399,8 +2399,8 @@ Poprowadź zespół do dwóch zwycięstw|Takımı iki galibiyete taşı
 Pogratuluj rywalowi|Rakibini tebrik et
 Wygrane|Galibiyet
 Głos trybun|Tribünün sesi
-Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje małe wyzwanie.|Aile tribünündeki çocuklar ayın en iyi maçını seçmek istiyor. Muhabir küçük bir iddia öneriyor.
-Podejmij wyzwanie|İddiaya var ol
+Dzieci z sektora rodzinnego chcą wybrać twój najlepszy występ miesiąca. Reporterka proponuje małe wyzwanie.|Aile tribünündeki çocuklar ayın en iyi maçını seçmek istiyor. Muhabir sana küçük bir meydan okuma öneriyor.
+Podejmij wyzwanie|Meydan okumaya varım
 Zaproś dzieci na trening|Çocukları antrenmana davet et
 Oceny co najmniej|Reyting en az
 Na posterunku|Nöbette
@@ -2634,9 +2634,9 @@ czekał przy autokarze|seni otobüsün yanında bekledi
 pochwalił cię przy wszystkich|seni herkesin önünde övdü
 zabrał cię pod trybunę|seni tribünün önüne götürdü
 wziął część wysiłku na siebie|yükün bir kısmını üstlendi
-Wygrane wyzwanie|Kazanılan iddia
+Wygrane wyzwanie|Kazanılan düello
 czyści buty, drużyna|kramponları temizliyor, takım
-Przegrane wyzwanie|Kaybedilen iddia
+Przegrane wyzwanie|Kaybedilen düello
 czyścisz buty całej szatni, energia|bütün takımın kramponlarını temizliyorsun, enerji
 Wkupne|Hoş geldin
 Krzesło stoi na środku szatni, a na nim mikrofon.|Soyunma odasının ortasında bir sandalye, üstünde de mikrofon duruyor.
@@ -2705,11 +2705,11 @@ stawia go na środku: „Tak wyglądała druga połowa. Grałeś sam”.|onu tam
 Dołóż dziesięć pozostałych|Kalan on tanesini ekle
 Pokaż mu wynik|Ona skoru göster
 Przeciek|Köstebek
-Wasz skład trafił do internetu na dwie godziny przed odprawą. Trener stawia na stole koszyk i prosi o telefony.|Kadronuz taktik konuşmasından iki saat önce internete düştü. Hoca masaya bir sepet koyup telefonları istiyor.
+Wasz skład trafił do internetu na dwie godziny przed odprawą. Trener stawia na stole koszyk i prosi o telefony.|İlk 11’iniz taktik konuşmasından iki saat önce internete düştü. Hoca masaya bir sepet koyup telefonları istiyor.
 Oddaj swój jako pierwszy|Kendininkini ilk sen ver
 Poproś o rozmowę bez trenera|Hocasız konuşmak iste
 Na korytarzu|Koridorda
-przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|sana fısıldayarak itiraf ediyor. Kadronun fotoğrafını kardeşine atmış, kardeşi de bütün sınıfa.
+przyznaje ci się szeptem. Wysłał zdjęcie składu bratu, a brat całej klasie.|sana fısıldayarak itiraf ediyor. İlk 11’in fotoğrafını kardeşine atmış, kardeşi de bütün sınıfa.
 Idźcie razem do trenera|Hocaya birlikte gidin
 Załatw to w szatni|Soyunma odasında çöz
 Nocny autokar|Gece otobüsü
@@ -2717,7 +2717,7 @@ Trzecia w nocy, deszcz, do domu dwieście kilometrów.|Gecenin üçü, yağmur, 
 zasypia ci na ramieniu.|omzunda uyuyakalıyor.
 Nie ruszaj się do samego końca|Yol bitene kadar kıpırdama
 Zrób zdjęcie na tablicę w szatni|Soyunma odası panosuna fotoğraf çek
-Wyzwanie o szczotkę|Fırça iddiası
+Wyzwanie o szczotkę|Fırça düellosu
 kładzie przed tobą szczotkę. Strzelisz w następnym meczu albo przez tydzień czyścisz buty całej szatni.|önüne bir fırça koyuyor. Ya sıradaki maçta gol atarsın ya da bir hafta bütün takımın kramponlarını temizlersin.
 Wyczyśćcie je razem już dziś|Bugünden birlikte temizleyin
 Gol w następnym meczu: drużyna +5. Bez gola: energia|Sıradaki maçta gol: takım +5. Gol yoksa: enerji
@@ -2914,7 +2914,7 @@ Wypij|İç
 Limit|Sınır
 Pełna energia|Enerji tam
 Izotonik do torby|Çantaya izotonik
-W zapasie|Stokta
+W zapasie|Çantanda
 wypij w szatni lub w przerwie|soyunma odasında ya da devre arasında iç
 Do torby|Çantaya
 Buty|Krampon
@@ -3018,7 +3018,7 @@ Od rana liczą się tylko dwa kolory|Sabahtan beri sadece iki renk var
 Klasyk|Klasik
 Na ten mecz czeka cały kraj|Bütün ülke bu maçı bekliyor
 Mecz o mistrzostwo|Şampiyonluk maçı
-Tytuł jest w zasięgu jednego dobrego wieczoru|Kupaya bir iyi gece uzaktasınız
+Tytuł jest w zasięgu jednego dobrego wieczoru|Şampiyonluk güzel bir gece kadar yakın
 Mecz o awans|Yükselme maçı
 Wyższa liga jest o krok|Üst lige bir adım kaldı
 Mecz o utrzymanie|Kümede kalma maçı
@@ -3520,7 +3520,7 @@ Po deszczu|Yağmur sonrası
 Rano|Sabah
 Zachód|Gün batımı
 Noc|Gece
-Pogodnie|Açık hava
+Pogodnie|Açık
 bez wiatru|rüzgâr yok
 Wymagany awans na drugi poziom rozgrywkowy|İkinci lig seviyesine yükselmen gerekiyor
 Stadion|Stadyum
@@ -3533,7 +3533,7 @@ Baraż|Play-off
 Nie udało się rozlosować koszyków|Torbalardan kura çekilemedi
 Finał o awans|Yükselme finali
 Półfinał o awans|Yükselme yarı finali
-O utrzymanie lub awans|Kalma ya da yükselme
+O utrzymanie lub awans|Kümede kalma ya da yükselme
 Runda wstępna|Ön eleme
 Kolejka|Hafta
 Faza ligowa|Lig aşaması
@@ -3872,7 +3872,7 @@ pierwszy mecz w klubie × 2|kulüpte ilk maç × 2
 Pierwszy mecz w klubie|Kulüpte ilk maç
 Mniej okazji i wolniejszy bieg, energia −35%|Daha az pozisyon, daha yavaş koşu, enerji −35%
 Zwykła liczba okazji i zwykły wysiłek|Normal sayıda pozisyon, normal efor
-Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%|İki pozisyona kadar fazlası, daha hızlı koşu, hoca +1, enerji +45%
+Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%|En fazla iki pozisyon daha, daha hızlı koşu, hoca +1, enerji +45%
 Zaangażowanie|Efor
 Buty na ten mecz|Bu maçın kramponu
 Zostało meczów|Kalan maç
@@ -4105,7 +4105,7 @@ Kosz na pranie|Çamaşır sepeti
 W sieci krąży wyzwanie: piłka z dachu autokaru prosto do kosza na pranie.|İnternette bir meydan okuma dolaşıyor: Topu otobüsün tepesinden dosdoğru çamaşır sepetine at.
 Nagraj swoją próbę|Kendi denemeni çek
 Kosz się przewraca, internet szaleje|Sepet devriliyor, internet yıkılıyor
-Piłka trafia kierownika drużyny. Mem żyje tydzień|Top malzemeciye çarpıyor. Capsler bir hafta dönüyor
+Piłka trafia kierownika drużyny. Mem żyje tydzień|Top idari menajere çarpıyor. Capsler bir hafta dönüyor
 Zaproś do próby całą szatnię|Bütün soyunma odasını denemeye çağır
 Zrób sobie wolny wieczór|Bu akşam kafanı dinle
 Tytuł na pół strony|Yarım sayfalık manşet
@@ -4217,7 +4217,7 @@ Kup im wszystkim herbatę na drogę|Hepsine yolluk çay ısmarla
 Zejdź pod prysznic|Duşa gir
 Telefon brzęczy bez przerwy|Telefon durmadan titriyor
 Po czerwonej kartce telefon nie przestaje brzęczeć. Nikt nie pisze miłych rzeczy.|Kırmızı karttan sonra telefonun susmak bilmiyor. Güzel bir şey yazan yok.
-Oddaj go kierownikowi na tydzień|Telefonu bir hafta malzemeciye ver
+Oddaj go kierownikowi na tydzień|Telefonu bir hafta idari menajere ver
 Odpowiedz najostrzejszemu|En ağırını yazana cevap ver
 Kończycie rozmowę o piłce o drugiej w nocy|Gecenin ikisinde hâlâ futbol konuşuyorsunuz
 Twoja odpowiedź jest już na koszulkach|Cevabın tişörtlere basılmış bile
@@ -4375,7 +4375,7 @@ Podpisz bez targów|Pazarlıksız imzala
 Poproś o czas do namysłu|Düşünmek için süre iste
 Człowiek z notesem|Not defterli adam
 W sektorze gości siedzi człowiek z notesem.|Deplasman tribününde not defterli bir adam oturuyor.
-przysięga, że to skaut większego klubu.|yemin ediyor, daha büyük bir kulübün gözlemcisiymiş.
+przysięga, że to skaut większego klubu.|yemin ediyor: Adam daha büyük bir kulübün gözlemcisi.
 Zagraj pod jego notes|Onun defterine oyna
 Zagraj dla drużyny|Takım için oyna
 Dwadzieścia minut do północy|Gece yarısına yirmi dakika
@@ -4390,7 +4390,7 @@ Poproś o podwyżkę|Zam iste
 Prezes podpisuje, nie patrząc na kwotę|Başkan rakama bakmadan imzalıyor
 Prezes włącza radio głośniej|Başkan radyonun sesini açıyor
 Inny szalik|Başka bir atkı
-Dzwoni dyrektor odwiecznego rywala. Oferuje dużo i pyta, czy umiesz zmienić szalik.|Ezeli rakibin direktörü arıyor. Çok para teklif ediyor ve atkı değiştirebilir misin diye soruyor.
+Dzwoni dyrektor odwiecznego rywala. Oferuje dużo i pyta, czy umiesz zmienić szalik.|Ezeli rakibin sportif direktörü arıyor. Çok para teklif ediyor ve atkı değiştirebilir misin diye soruyor.
 Posłuchaj oferty|Teklifi dinle
 Odłóż słuchawkę i powiedz o tym kibicom|Telefonu kapat ve taraftara anlat
 Odłóż słuchawkę i milcz|Telefonu kapat ve sus
@@ -4400,7 +4400,7 @@ Zobacz ich ofertę|Tekliflerine bak
 Powiedz, że chcesz grać z najlepszymi|En iyilerle oynamak istediğini söyle
 Wyjście awaryjne|Acil çıkış
 Agent chce wpisać do umowy niską kwotę odstępnego. „To jak wyjście awaryjne” – mówi.|Menajerin sözleşmeye düşük bir serbest kalma bedeli yazdırmak istiyor. „Acil çıkış gibi düşün” diyor.
-Wpisz ją|Yazdır
+Wpisz ją|Maddeyi ekle
 Zostań bez niej|Maddesiz devam et
 Ślad na zdjęciu|Filmdeki iz
 Lekarz nowego klubu znajduje na zdjęciu ślad starego urazu. Pyta, kiedy to było.|Yeni kulübün doktoru filmde eski bir sakatlığın izini buluyor. Bu ne zaman oldu diye soruyor.
@@ -4411,9 +4411,9 @@ Klub potrzebuje pieniędzy na dach trybuny. Prezes mówi wprost: najwięcej wart
 Zgódź się na sprzedaż|Satılmayı kabul et
 Zostań i zagraj za ten dach|Kal ve o çatı için oyna
 Dołóż się do dachu|Çatıya sen de para koy
-Akt urodzenia babci|Babaannenin doğum kâğıdı
+Akt urodzenia babci|Babaannenin doğum belgesi
 Dzwoni selekcjoner innej kadry|Başka bir milli takımın hocası arıyor
-Znalazł akt urodzenia twojej babci.|Babaannenin doğum kâğıdını bulmuş.
+Znalazł akt urodzenia twojej babci.|Babaannenin doğum belgesini bulmuş.
 Zagraj dla kraju babci|Babaannenin ülkesi için oyna
 Zostań przy swojej kadrze|Kendi milli takımında kal
 Noga w górze|Ayak havada
@@ -4631,9 +4631,9 @@ Korona dla kolegi|Arkadaşına bir taç
 walczy o koronę króla strzelców. Do końca sezonu zostało tylko kilka kolejek.|gol krallığı için yarışıyor. Sezonun sonuna sadece birkaç hafta kaldı.
 Obiecaj mu trzy podania|Ona üç pas sözü ver
 Graj swoje|Oyununa bak
-Kierownik słucha radia|Malzemeci radyo dinliyor
+Kierownik słucha radia|İdari menajer radyo dinliyor
 Walczysz o koronę króla strzelców.|Gol krallığı için yarışıyorsun.
-gra na innym stadionie, a kierownik słucha radia.|başka bir statta oynuyor, malzemecinin kulağı ise radyoda.
+gra na innym stadionie, a kierownik słucha radia.|başka bir statta oynuyor, idari menajerin kulağı ise radyoda.
 Goń go golami|Golle yakala
 Poproś, żeby wyłączył radio|Radyoyu kapatmasını iste
 Kto zagra w obronie?|Savunmada kim oynayacak?
@@ -4718,7 +4718,7 @@ Zorganizuj turniej kapsli|Kapak turnuvası düzenle
 Poćwicz rzuty wolne|Frikik çalış
 Zadzwoń do domu|Evi ara
 Lekarz rozkłada ręce|Doktorun eli kolu bağlı
-Dwa dni do wielkiego meczu, a udo znowu ciągnie. Lekarz kadry rozkłada ręce.|Büyük maça iki gün var, uyluğun yine çekiyor. Milli takım doktoru ellerini iki yana açıyor.
+Dwa dni do wielkiego meczu, a udo znowu ciągnie. Lekarz kadry rozkłada ręce.|Büyük maça iki gün var, uyluğun yine sızlıyor. Milli takım doktoru ellerini iki yana açıyor.
 Zagraj od początku|İlk 11’de oyna
 Wejdź w drugiej połowie|İkinci yarıda gir
 Autobus bez dachu|Üstü açık otobüs
@@ -4855,7 +4855,7 @@ Małe ryzyko|Az riskli
 Ryzykowne|Riskli
 Bardzo ryzykowne|Çok riskli
 zawieszenie|ceza
-pauza|mola
+pauza|dinlenme
 Wymaga agenta|Menajer şart
 potrzeba|gereken
 Gdy się nie uda|Olmazsa
@@ -5031,7 +5031,7 @@ Klubowy fotograf zachorował, a kibice czekają na zdjęcia zza kulis.|Kulübün
 Zrób zdjęcia w szatni|Soyunma odasında fotoğraf çek
 Sponsor zaprasza na kolację. W zaproszeniu dwa razy podkreślił słowo „punktualnie”.|Sponsor akşam yemeğine çağırıyor. Davetiyede „vaktinde” kelimesinin altını iki kez çizmiş.
 Przyjdź co do minuty|Dakikası dakikasına git
-Igor zapisał was na charytatywny turniej gier. Transmisja rusza za godzinę.|Igor ikinizi bir yardım turnuvasına, oyun başına yazdırmış. Yayın bir saat sonra başlıyor.
+Igor zapisał was na charytatywny turniej gier. Transmisja rusza za godzinę.|Igor ikinizi hayır için düzenlenen bir oyun turnuvasına yazdırmış. Yayın bir saat sonra başlıyor.
 Usiądź obok Igora|Igor’un yanına otur
 Trener chce pokazać drużynie film o wielkim finale. Klubowy rzutnik właśnie zaczął dymić.|Hoca takıma büyük bir finalin filmini izletmek istiyor. Kulübün projektöründen az önce duman çıktı.
 Otwórz salę dla drużyny|Salonunu takıma aç
@@ -5358,7 +5358,7 @@ Długo składa się do strzału|Şuta geç hazırlanır
 Interwencje w obronie|Savunma müdahaleleri
 Co najmniej 2 udane interwencje w obronie|En az 2 başarılı savunma müdahalesi
 Strzał!|Şut!
-Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Maça tam güçle başlarsın. Yorgunluk 60% altında hissedilir
+Zaczniesz mecz w pełni sił. Zmęczenie czuć poniżej 60%|Maça tam güçle başlarsın. Yorgunluk, enerji 60%’ın altına inince hissedilir
 pkt, technika i podania|puan, teknik ve paslar
 Liczy się pięć ostatnich ocen|Son beş reyting sayılır
 z 10 pkt. W ważnej chwili strzałka mniej drży|/ 10 puan. Önemli anlarda okun daha az titrer
@@ -5762,10 +5762,10 @@ nagroda|ödül
 Trzecie daje dodatkowo|Üçüncünün ek ödülü
 i izotonik do torby|ve çantana bir izotonik
 i izotonik|ve bir izotonik
-premia tygodnia|hafta primi
+premia tygodnia|haftalık prim
 Premia za trzy zadania w tym tygodniu jest już u ciebie.|Bu haftaki üç görevin primi zaten sende.
 Trzecie zadanie w tym tygodniu|Bu haftanın üçüncü görevi
-Twój OVR|Senin OVR
+Twój OVR|Senin OVR’ın
 Druga sesja czeka.|İkinci antrenman bekliyor.
 Wybierz ćwiczenie. Koszt pobieramy na starcie.|Çalışmanı seç. Enerji başlarken düşer.
 Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś|Birinci ya da ikinci seviye ligde oynamalısın. OVR yerine son beş lig maçında 8,0 ortalama da yeter, bugünkü ortalaman
@@ -6257,7 +6257,7 @@ Sędzia dolicza {#} minut do pierwszej połowy.|Hakem ilk yarıya {1} dakika ekl
 do lidera {#}|liderin {1} puan gerisinde
 strata {#}|fark {1}
 wróci za {#} spotk.|{1} maç sonra dönecek
-pauza na {#} spotk.|{1} maç yok
+pauza na {#} spotk.|{1} maç cezalı
 jeszcze {#} spotk.|{1} maç daha
 pozostało spotkań: {#}|kalan maç: {1}
 {#}. mecz z rzędu|üst üste {1}. maç
@@ -6281,12 +6281,12 @@ W sezonie {#} wybrałeś „{}”.|{1}. sezonda seçimin: „{2}”.
 Poznaliście się w klubie {}.|{1} kulübünde tanıştınız.
 od sezonu {#}|{1}. sezondan beri
 Od sezonu {#}|{1}. sezondan itibaren
-Wchodzisz w {#}′|{1}′ oyuna giriyorsun
+Wchodzisz w {#}′|{1}. dakikada giriyorsun
 występ nr {#}|{1}. maç
 Oceny od {#}|Reyting en az {1}
 Oceny od {#} {#}/{#}|Reyting en az {1} {2}/{3}
 Potrzebujesz argumentu o sile co najmniej {#}|En az {1} gücünde bir argüman lazım
-Miejsce w składzie od {#} pkt zaufania trenera.|{1} hoca güveni puanından sonra ilk 11’desin.
+Miejsce w składzie od {#} pkt zaufania trenera.|Hoca güveni {1} puana ulaşınca ilk 11’desin.
 energia −3 jeszcze przez {#} mecz|{1} maç daha enerji −3
 energia −3 jeszcze przez {#} mecze|{1} maç daha enerji −3
 energia −3 jeszcze przez {#} meczów|{1} maç daha enerji −3
@@ -6344,3 +6344,82 @@ Sesja kosztuje {#}%. Masz {#}%.|Antrenman {1}% enerji ister. Sende {2}% var.
 {#} dni temu|{1} gün önce
 Trener drużyny {} stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|{1:in} hocası maçınızdan hemen sonra koltuğundan oldu. Koltuğunun altında bir koliyle yanından geçiyor.
 Masz dwa gole, ale karnego w końcówce wziął {}.|İki golün var ama sondaki penaltıyı {1} kullandı.
+Rzut rożny dla nas z lewej.|Soldan korner kazandık.
+Rzut rożny dla nas z prawej.|Sağdan korner kazandık.
+Dośrodkowanie z lewej w pole karne!|Soldan ceza sahasına orta geliyor!
+Dośrodkowanie z prawej w pole karne!|Sağdan ceza sahasına orta geliyor!
+Główka po rożnym z lewej|Soldan kornerde kafa
+Główka po rożnym z prawej|Sağdan kornerde kafa
+{#} m od bramki|kaleye {1} m
+Kolejka {#}|{1}. hafta
+Występ {#}|{1}. maç
+Lato {#}|{1} yazı
+Sezony {#}–{#}|{1}–{2}. sezonlar
+{#} miejsce|{1} kontenjan
+{#} miejsca|{1} kontenjan
+{}, {#} lat|{1}, {2} yaşında
+{}, {#} lata|{1}, {2} yaşında
+Gole w lidze|Lig golleri
+Gole / asysty w lidze|Ligde gol / asist
+Czyste konta w lidze|Ligde gol yenmeyen maç
+{#} {}, {#} {} w lidze, {#} {}.|Ligde {1} gol, {3} asist, {5} maç.
+{#} {}, {#} {} w lidze, {#} {}|Ligde {1} gol, {3} asist, {5} maç
+przewaga {#} punkt|{1} puan fark
+przewaga {#} punkty|{1} puan fark
+przewaga {#} punktów|{1} puan fark
+{#} gol w sezonie ligi|Bir lig sezonunda {1} gol
+{#} gole w sezonie ligi|Bir lig sezonunda {1} gol
+{#} goli w sezonie ligi|Bir lig sezonunda {1} gol
+{#} gol w sezonie ligowym|bir lig sezonunda {1} gol
+{#} gole w sezonie ligowym|bir lig sezonunda {1} gol
+{#} goli w sezonie ligowym|bir lig sezonunda {1} gol
+{#} gol w sezonie|bir sezonda {1} gol
+{#} gole w sezonie|bir sezonda {1} gol
+{#} goli w sezonie|bir sezonda {1} gol
+{#} meczów w jednym klubie|Tek kulüpte {1} maç
+{#} występ|{1} maç
+{#} występy|{1} maç
+{#} występów|{1} maç
+{#} występ, {}|{1} maç, {2}
+{#} występy, {}|{1} maç, {2}
+{#} występów, {}|{1} maç, {2}
+średnia {#}|{1} ortalama
+średnia {#}, {}|{1} ortalama, {2}
+OVR {#}, średnia {#}|OVR {1}, {2} ortalama
+OVR {#}, średnia {#}, {}|OVR {1}, {2} ortalama, {3}
+{} × {#} w ciągu kolejnych {#} występów|Önündeki {3} maçta: {1} × {2}
+{#} energii po trzech meczach, uraz krótszy o tydzień|üç maç sonra {1} enerji, sakatlık bir hafta kısa
+energia {#} przed każdym meczem|her maçtan önce enerji {1}
+Morale po meczu {#} przez {#} występów|{2} maç boyunca maç sonunda moral {1}
+Morale {#} po porażce|Yenilgide moral {1}
+Morale {#} po wygranej|Galibiyette moral {1}
+Kibice {#} po wygranej|Galibiyette taraftar {1}
+Energia {#} po meczu|Maç sonunda enerji {1}
+{#} za mecz|maç başına {1}
+Pensja {#} za mecz|Maç başına maaş {1}
+{#} za występ|maç başına {1}
+{#}% wypłaty z pensji, goli i umów, min. {#}|maaş, gol ve anlaşma gelirine {1}%, en az {2}
+Punkty z treningu {#}% przy wyniku co najmniej {}|Antrenman puanı {1}%, gereken sonuç en az {2}
+Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o {#}%|Kulüpleri ve daha iyi sponsorları çeker. İç sahada seyirci sayısını {1}% değiştirir
+Strzel gola w następnym meczu|Bir sonraki maçta gol at
+Zalicz asystę w następnym meczu|Bir sonraki maçta asist yap
+Wygrajcie w następnym meczu|Bir sonraki maçı kazanın
+Zalicz trzy celne podania w następnym meczu|Bir sonraki maçta üç isabetli pas ver
+Zalicz dwa odbiory lub wygrane pojedynki w następnym meczu|Bir sonraki maçta iki kez top kap ya da ikili mücadele kazan
+{}, Zagraj na ocenę co najmniej {#} w następnym meczu|{1}, sıradaki maçta en az {2} reyting al
+Zapisano {}|Kaydedildi: {1}
+{#} do twojego OVR|senin OVR’ına göre {1}
+Brakuje {#} pkt|{1} puan eksik
+Brakuje {#} OVR|{1} OVR eksik
+Podania od {#} metrów|En az {1} metrelik paslar
+Gracz meczu|Maçın adamı
+Gracz klubu|Kulübün oyuncusu
+Gracz ligi|Ligin oyuncusu
+Pierwszy skład. Grasz od początku|İlk 11. Maça baştan başlıyorsun
+Bramkarz drużyny {} jest w formie życia. Gazeta narysowała go z ośmioma rękami.|{1:in} kalecisi hayatının formunda. Gazete onu sekiz kollu çizmiş.
+Masz za sobą już {#} mecze w tym sezonie. Nogi ważą tyle co autokar.|Bu sezon şimdiden {1} maç oynadın. Bacakların otobüs kadar ağır.
+Masz za sobą już {#} meczów w tym sezonie. Nogi ważą tyle co autokar.|Bu sezon şimdiden {1} maç oynadın. Bacakların otobüs kadar ağır.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} rok.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lata.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+Analityk puszcza nagranie twojego debiutu i stawia przed tobą babeczkę ze świeczką. Od tamtego meczu mija {#} lat.|Analist ilk maçının kaydını açıyor ve önüne mumlu bir kek koyuyor. O maçın üstünden {1} yıl geçti.
+{} przychodzi z uśmiechem i z prośbą. Od dziecka marzy o numerze {#}, a ten numer nosisz ty.|{1} yüzünde gülümseme, dilinde bir ricayla geliyor. Çocukluğundan beri {2} numaranın hayalini kuruyor ama o numara senin sırtında.

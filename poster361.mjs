@@ -6,7 +6,7 @@ import {teamData,team,standings,info,overall} from './world.mjs'
 import {value35,potential35} from './growth35.mjs'
 import {skills} from './career.mjs'
 import {turn50,ground50,where50} from './side50.mjs'
-import {crest44} from './lang44.mjs'
+import {crest44,nth82} from './lang44.mjs'
 import {keeperWord41,defenceWord41,attackWord53} from './rival41.mjs'
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -63,7 +63,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
     '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+'</span></div>')+
     '<div class="clash361">'+side(a,left,'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
     '<div class="tale361'+(leg?' leg77':'')+'">'+(leg?versus(leg[0],'Wynik pierwszego meczu',leg[1]):'')+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
-      (played?versus(order.indexOf(a)+1+'.','Miejsce',order.indexOf(b)+1+'.')+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
+      (played?versus(nth82(order.indexOf(a)+1),'Miejsce',nth82(order.indexOf(b)+1))+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     fit63(c)+brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
         tile(backIcon,'Obrona i atak rywali',cfg.units41.defence+' / '+(cfg.units41.attack??cfg.units41.defence),'<span>'+(c.role==='Obrońca'?attackWord53(cfg.units41.attack??50):defenceWord41(cfg.units41.defence))+'</span>')+

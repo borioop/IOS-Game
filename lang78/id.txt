@@ -3157,7 +3157,7 @@ Kup komplet piłek|Beli satu set bola
 Analityk przygotował nagranie twoich ostatnich podań.|Analis menyiapkan rekaman umpan-umpan terakhirmu.
 Zamów analizę|Pesan analisis
 Przejrzyj akcje z trenerem|Bedah aksimu bersama pelatih
-Kibice organizują pierwszy wyjazd juniorów.|Suporter mengatur laga tandang pertama untuk junior.
+Kibice organizują pierwszy wyjazd juniorów.|Suporter mengurus perjalanan tandang pertama para junior.
 Opłać autokar|Bayar sewa bus
 Pomóż w zbiórce|Bantu galang dana
 Bramkarz zbiera drużynę na wspólny wieczór.|Kiper mengajak tim menikmati malam bersama.
@@ -3193,7 +3193,7 @@ Podpisz kontrakt|Teken kontrak
 Reprezentacja|Timnas
 Trofea|Trofi
 Debiut w lidze|Debut di liga
-Pierwsze zwycięstwo|Menang pertama
+Pierwsze zwycięstwo|Kemenangan perdana
 Rozwiąż konflikt|Redakan konflik
 Gole w karierze|Gol sepanjang karier
 Asysty w karierze|Assist sepanjang karier
@@ -3220,7 +3220,7 @@ Odbiory|Tekel
 Najdalszy gol w metrach|Gol terjauh dalam meter
 Sponsorzy jednocześnie|Sponsor aktif bersamaan
 Cele sponsorów|Target sponsor
-Pełny sztab|Tim lengkap
+Pełny sztab|Tim pribadi lengkap
 Poziom stylu życia|Level gaya hidup
 Pierwsza randka|Kencan pertama
 Wspólny dom|Tinggal bersama
@@ -3314,7 +3314,7 @@ ASYSTA!|ASSIST!
 WOLEJ!|VOLI!
 TRENING|LATIHAN
 Pokora|Rendah hati
-Skromny|Sederhana
+Skromny|Membumi
 Po wygranej drużyna|Setelah menang: tim
 Pewność siebie|Percaya diri
 Po golu kibice +2, bez gola|Setelah gol: suporter +2, tanpa gol
@@ -3326,7 +3326,7 @@ Po porażce kibice|Setelah kalah: suporter
 Dystans|Jenaka
 Tajemniczy|Misterius
 Po meczu energia|Setelah laga: energi
-Wywiad z medalem|Wawancara bermedali
+Wywiad z medalem|Wawancara sang juara
 Trofeum jest wasze. Komu je dedykujesz?|Trofi ini milik kalian. Kamu persembahkan untuk siapa?
 Ludziom, którzy piorą nasze stroje|Orang-orang yang mencuci jersey kami
 Całej szatni, od bramkarza po kucharza|Seisi ruang ganti, dari kiper sampai juru masak
@@ -3338,7 +3338,7 @@ Miałeś rację|Kamu benar
 Nie opuszczaj żadnego treningu|Jangan bolos latihan sekali pun
 Kup większą półkę|Beli rak lebih besar
 Ile jeszcze takich wieczorów przed tobą?|Berapa banyak lagi malam seperti ini menantimu?
-Dopiero się rozkręcam|Aku baru mulai panas
+Dopiero się rozkręcam|Aku baru pemanasan
 Ten wystarczy mi na długo|Yang ini cukup untuk waktu lama
 Tyle, ile wywalczymy razem|Sebanyak yang kami rebut bersama
 Dziś liczę tylko konfetti|Malam ini aku cuma menghitung konfeti
@@ -3391,14 +3391,14 @@ Bo popełniłem za dużo błędów|Karena aku terlalu banyak bikin kesalahan
 Powiemy to sobie w szatni, nie tutaj|Itu kami bahas di ruang ganti, bukan di sini
 Jak wygląda autokar po takim meczu?|Seperti apa suasana bus setelah laga begini?
 Jak poczekalnia u dentysty|Seperti ruang tunggu dokter gigi
-Ktoś w końcu się odezwie i wszystko sobie powiemy|Akhirnya ada yang buka suara dan semua kami bicarakan
+Ktoś w końcu się odezwie i wszystko sobie powiemy|Nanti ada yang buka suara, lalu semuanya kami bicarakan
 Ma koła i kierownicę|Ada rodanya, ada setirnya
 Siedzę z przodu i oglądam swoje błędy|Aku duduk di depan dan menonton kesalahanku
 Prowadziliście grę, a punkty jadą do rywala. Da się to wytłumaczyć?|Kalian menguasai laga, tapi poin dibawa pulang lawan. Bisa dijelaskan?
 Rywal zrobił mniej błędów|Lawan lebih sedikit bikin kesalahan
 Nie. I to boli najbardziej|Tidak. Dan itu yang paling sakit
 Wytłumaczę to wygraną w następnym meczu|Akan kujelaskan dengan kemenangan di laga berikutnya
-Zabrakło nam jednego wspólnego kroku|Kami kurang satu langkah lagi, bersama-sama
+Zabrakło nam jednego wspólnego kroku|Cuma selangkah lagi, andai kami lebih kompak
 Wywiad bez goli|Wawancara tanpa gol
 Piłka nie chce wpaść od tygodni. Co ci się śni?|Berminggu-minggu bola tak mau masuk. Kamu mimpi apa?
 Słupek. Zawsze ten sam słupek|Tiang. Selalu tiang yang sama
@@ -3420,7 +3420,7 @@ Niech w następnym meczu otworzą na sporcie|Laga berikutnya, silakan buka halam
 Jaką gazetę?|Koran apa?
 Zapracowałem na ten żart|Aku memang pantas dapat candaan itu
 Słyszałem. Nie śpię przez to|Dengar. Sampai susah tidur
-Wywiad z ławki|Wawancara dari cadangan
+Wywiad z ławki|Wawancara bangku cadangan
 Większość meczu oglądasz z ławki. Jak to znosisz?|Kamu lebih sering menonton laga dari bangku cadangan. Bagaimana rasanya?
 Muszę lepiej trenować|Aku harus berlatih lebih baik
 Źle|Tidak enak
@@ -3432,7 +3432,7 @@ Słońce świeciło mi w oczy|Mataku silau kena matahari
 Na siebie, nie na trenera|Pada diriku, bukan pada pelatih
 Martwiłem się o wynik|Aku cemas soal skornya
 Twój rywal o miejsce gra coraz lepiej. Boisz się o skład?|Sainganmu di posisi itu makin bagus. Kamu khawatir tergeser?
-Dobrze, że jest nas dwóch|Bagus kalau kami berdua
+Dobrze, że jest nas dwóch|Bagus, posisi itu punya dua pemain
 Niech on się boi|Biar dia yang khawatir
 Podglądam go i się uczę|Aku mengamatinya dan belajar
 Boję się tylko pająków|Aku cuma takut laba-laba
@@ -3479,7 +3479,7 @@ Cała obrona|Semua bek
 Ja. Ze strachu|Aku. Saking takutnya
 Mewy nad stadionem|Camar di atas stadion
 Trener. Ja tylko powtarzałem|Pelatih. Aku cuma mengulang
-Trener nazwał to wymęczoną wygraną. Zgadzasz się?|Pelatih menyebutnya kemenangan yang susah payah. Setuju?
+Trener nazwał to wymęczoną wygraną. Zgadzasz się?|Pelatih menyebut ini kemenangan susah payah. Setuju?
 Trener widzi więcej|Pelatih lebih tahu
 Wygrana to wygrana|Menang tetap menang
 Męczyliśmy się okropnie|Kami menderita sekali
@@ -3497,7 +3497,7 @@ Patrzyliśmy na siebie|Kami saling melirik
 Zdjęcie po gwizdku pokazuje cię na kolanach. Co wtedy mówiłeś?|Foto usai peluit memperlihatkanmu berlutut. Apa yang kamu ucapkan saat itu?
 Szukałem soczewki, a nie noszę soczewek|Aku mencari lensa kontak, padahal aku tidak pakai
 „Nareszcie”|„Akhirnya”
-„Dziękuję”. Do kogoś z góry|„Terima kasih”. Kepada yang di atas
+„Dziękuję”. Do kogoś z góry|„Terima kasih”. Kepada Yang di Atas
 Wołałem chłopaków, żeby pomogli mi wstać|Aku memanggil teman-teman untuk membantuku berdiri
 gol w następnym meczu: kibice +6, morale +4. Bez gola: kibice|gol di laga berikutnya: suporter +6, semangat +4. Tanpa gol: suporter
 wygrana w następnym meczu: kibice +6, morale +4. Bez niej: kibice|menang di laga berikutnya: suporter +6, semangat +4. Kalau tidak: suporter
@@ -3691,7 +3691,7 @@ Rozegranie od tyłu|Main dari belakang
 Wycofanie piłki|Umpan tarik
 Kontra 3 na 2|Serangan balik 3v2
 Lob|Lob
-Wolny z boku|Free kick samping
+Wolny z boku|Tendangan bebas sayap
 Losowy mecz|Laga acak
 Wróć do gry|Kembali ke laga
 Drybling|Dribel
@@ -3747,7 +3747,7 @@ pensja|gaji
 technika|teknik
 szybkość|kecepatan
 wizja|visi
-wolne|free kick
+wolne|tendangan bebas
 rodzina|keluarga
 wygrane|menang
 zdobytych|diraih
@@ -3805,9 +3805,9 @@ Skrzydłowy|Sayap
 Zaczyna się dogrywka.|Perpanjangan waktu dimulai.
 Druga część dogrywki.|Babak kedua perpanjangan waktu.
 Gramy dalej!|Kita lolos!
-Pewnie, tuż przy słupku.|Penuh percaya diri, tipis di sisi tiang.
+Pewnie, tuż przy słupku.|Eksekusi tenang, masuk di dekat tiang.
 Bramkarz rzuca się w drugą stronę.|Kiper terbang ke arah yang salah.
-Mocno pod poprzeczkę!|Keras ke bawah mistar!
+Mocno pod poprzeczkę!|Keras, tepat di bawah mistar!
 Spokojnie po ziemi, w sam róg.|Tenang, menyusur tanah, tepat ke pojok.
 Słupek!|Kena tiang!
 Za lekko, bramkarz łapie piłkę.|Terlalu pelan, kiper menangkap bola.
@@ -3880,7 +3880,7 @@ Bez limitu|Tanpa batas
 po strzale podkręcisz piłkę palcem|setelah menembak, bola bisa dilengkungkan dengan jari
 Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.|Posisi menentukan tugasmu di lapangan. Penyerang lebih sering menembak, sayap mengirim umpan silang dan menggiring bola, gelandang mengumpan, sedangkan bek merebut bola dan menyundul.
 Skąd te zmiany?|Kenapa berubah?
-Po dogrywce|Usai extra time
+Po dogrywce|Perpanjangan waktu
 Klasyczna|Klasik
 Wygolone boki|Samping cepak
 Loki|Keriting
@@ -3982,7 +3982,7 @@ napastnik|penyerang
 skrzydłowy|sayap
 pomocnik|gelandang
 obrońca|bek
-Kolejna zmiana dopiero w następnym sezonie.|Berikutnya baru bisa ganti lagi musim depan.
+Kolejna zmiana dopiero w następnym sezonie.|Posisi baru bisa diganti lagi musim depan.
 Zmieniam pozycję|Ganti posisi
 Drużyna Przyjaciół|Tim Sahabat
 Bez przewagi|Tanpa keuntungan
@@ -4077,8 +4077,8 @@ Magazyn chce cię na okładce. Pomysł fotografa: ty, wanna i dwieście piłek.|
 Wejdź do wanny|Masuk ke bak mandi
 Zaproponuj zdjęcie na starym boisku|Usulkan foto di lapangan lama
 Odmów, jutro trening|Tolak, besok latihan
-Czterdziesty dziewiąty|Keempat puluh sembilan
-Portal umieszcza cię wśród pięćdziesięciu największych talentów. Jesteś czterdziesty dziewiąty.|Sebuah situs memasukkanmu ke daftar lima puluh talenta terbaik. Kamu keempat puluh sembilan.
+Czterdziesty dziewiąty|Peringkat empat puluh sembilan
+Portal umieszcza cię wśród pięćdziesięciu największych talentów. Jesteś czterdziesty dziewiąty.|Sebuah situs memasukkanmu ke daftar lima puluh talenta terbaik. Kamu di peringkat empat puluh sembilan.
 Udostępnij z dopiskiem „Jeszcze 48”|Bagikan dengan tulisan „48 lagi”
 Powiedz, że to tylko lista|Bilang itu cuma daftar
 Powieś listę w szafce|Tempel daftarnya di loker
@@ -4462,8 +4462,8 @@ Zostaw to sezonowi|Biar musim yang membereskan
 Stopa na kartonie|Telapak kaki di kardus
 Fizjoterapeutka odrysowuje twoją stopę na kartonie. Nowe wkładki trzeba rozchodzić.|Fisioterapis menjiplak telapak kakimu di kardus. Insol barunya perlu dibiasakan dulu.
 Zacznij je nosić|Mulai pakai insolnya
-Płuca jak dzwon|Paru-paru kuda
-Wyniki badań: płuca jak dzwon, żelazo trochę poniżej normy.|Hasil tes: paru-parumu sekuat kuda, zat besi sedikit di bawah normal.
+Płuca jak dzwon|Napas kuda
+Wyniki badań: płuca jak dzwon, żelazo trochę poniżej normy.|Hasil tes: napas kuda, zat besi sedikit di bawah normal.
 Jedz według kartki od lekarza|Makan sesuai catatan dokter
 Poproś babcię o buraki|Minta buah bit ke Nenek
 Wynik pamiętasz, minuty nie|Ingat skor, lupa menit
@@ -4657,7 +4657,7 @@ Podziękuj miastu|Berterima kasih pada kota
 Wpuść dzieciaki spod płotu na swój koszt|Bayari tiket anak-anak di balik pagar
 Słychać każde słowo|Setiap kata terdengar
 Kara dla klubu: następny mecz bez publiczności. Będzie słychać każde słowo trenera.|Hukuman untuk klub: laga berikutnya tanpa penonton. Setiap kata pelatih akan terdengar.
-Zbierzcie nagrania dopingu|Kumpulkan rekaman dukungan
+Zbierzcie nagrania dopingu|Kumpulkan rekaman chant
 Ustalcie hasła na cichym stadionie|Sepakati kode di stadion yang sunyi
 Nie ma cienia|Tak ada tempat teduh
 Trzydzieści pięć stopni w cieniu, a na boisku nie ma cienia.|Tiga puluh lima derajat di tempat teduh, dan di lapangan tak ada tempat teduh.
@@ -4760,7 +4760,7 @@ Rozmowa w szatni urywa się, kiedy wchodzisz. Zostaje tylko szum suszarki.|Obrol
 Zapytaj, o co chodzi|Tanya ada apa
 Przynieś śniadanie dla wszystkich|Bawakan sarapan untuk semua
 Podawaj w następnym meczu|Lebih rajin mengumpan di laga berikutnya
-Trzech chłopców o twoim imieniu|Tiga anak bernama sepertimu
+Trzech chłopców o twoim imieniu|Tiga anak dengan namamu
 W miejskim przedszkolu trzech chłopców dostało imię po tobie. Pani myli ich na każdym apelu.|Di TK kota ini ada tiga anak laki-laki yang diberi namamu. Bu guru selalu tertukar saat mengabsen.
 Odwiedź całą trójkę|Kunjungi ketiganya
 Wyślij im małe koszulki|Kirim jersey mungil untuk mereka
@@ -4824,7 +4824,7 @@ Zasady|Prinsip
 Tabela|Klasemen
 Strzel gola|Cetak gol
 Zalicz asystę|Bikin assist
-Wygrajcie|Menangkan laga
+Wygrajcie|Menang
 Zagraj na ocenę co najmniej|Main dengan rating minimal
 Zalicz trzy celne podania|Lepaskan tiga umpan akurat
 Zalicz dwa odbiory lub wygrane pojedynki|Menangkan dua tekel atau duel
@@ -5181,7 +5181,7 @@ Gra nie ma kont i niczego o tobie nie wysyła.|Game ini tidak punya akun dan tid
 Zapis może trafić do kopii zapasowej telefonu, jeśli ją włączysz.|Data simpanan bisa masuk ke cadangan ponsel jika kamu mengaktifkannya.
 Usunięcie gry usuwa kariery.|Menghapus game berarti menghapus kariermu.
 Reklamy|Iklan
-Reklamę z nagrodą włączasz samodzielnie: żeby podwoić wypłatę albo potrenować drugi raz przed meczem.|Iklan berhadiah hanya kamu sendiri yang memutarnya: untuk menggandakan gaji atau berlatih sekali lagi sebelum laga.
+Reklamę z nagrodą włączasz samodzielnie: żeby podwoić wypłatę albo potrenować drugi raz przed meczem.|Iklan berhadiah hanya diputar kalau kamu memilihnya: untuk menggandakan gaji atau berlatih sekali lagi sebelum laga.
 Od drugiego sezonu co pięć meczów pojawia się też krótka reklama między meczami.|Mulai musim kedua, setiap lima laga juga muncul iklan singkat di antara laga.
 One Touch Pro usuwa obie.|One Touch Pro menghapus keduanya.
 Dopiero przy pierwszej reklamie gra łączy się z Google AdMob.|Baru pada iklan pertama game ini terhubung ke Google AdMob.
@@ -5218,7 +5218,7 @@ Mistrzowie świata|Juara dunia
 Mistrzowie Europy|Juara Eropa
 Pierwsi wśród narodów|Nomor satu di antara bangsa-bangsa
 Mistrzostwo i awans|Juara dan promosi
-Podziękuj rodzinie|Terima kasih, keluarga
+Podziękuj rodzinie|Berterima kasih ke keluarga
 „Mamo, tato, to stoi u was na kredensie”.|„Ibu, Ayah, ini untuk lemari pajangan di rumah”.
 Podziękuj trenerowi|Berterima kasih ke pelatih
 „On uwierzył, kiedy inni patrzyli na zegarek”.|„Dia percaya saat yang lain melirik jam”.
@@ -5283,7 +5283,7 @@ i inne|dan lainnya
 Piłka odskakuje partnerowi!|Kontrol rekanmu terlalu jauh!
 Zablokowany strzał!|Tembakan diblok!
 Gol dla rywali|Gol untuk lawan
-Nasz bramkarz broni!|Kiper kita menyelamatkan!
+Nasz bramkarz broni!|Diselamatkan kiper kita!
 Strzał rywala obok bramki|Tembakan lawan melebar
 Rywal wygrywa drugą piłkę|Lawan memenangi bola kedua
 Główka do partnera!|Sundulan ke rekan!
@@ -5459,8 +5459,8 @@ Na róg nad poprzeczką!|Ditepis ke atas mistar, sepak pojok!
 Koniuszkami palców!|Dengan ujung jari!
 Wypiąstkowana!|Ditinju!
 Obrona nogą!|Diselamatkan dengan kaki!
-Bramkarz broni!|Kiper menyelamatkan!
-Bramkarz broni|Kiper menyelamatkan
+Bramkarz broni!|Diselamatkan kiper!
+Bramkarz broni|Diselamatkan kiper
 strzelaj!|tembak!
 Odpadamy.|Kita tersingkir.
 wygrywa|dimenangi
@@ -6226,11 +6226,11 @@ Awans do {#}/8 finału|Lolos ke 16 besar
 {} osłabnie za {#} mecz|{1}: turun dalam {2} laga
 {} osłabnie za {#} mecze|{1}: turun dalam {2} laga
 {} osłabnie za {#} meczów|{1}: turun dalam {2} laga
-Telefon o {#}:{#}|Telepon pukul {1}.{2}
+Telefon o {#}:{#}|Telepon pukul {1}:{2}
 {#}% energii|{1}% energi
 Potrzebujesz {#}% energii|Butuh {1}% energi
 Dom i pojazdy razem dają najwyżej {#} energii po meczu.|Rumah dan kendaraan bersama memberi maksimal {1} energi setelah laga.
-Dokłada {#} akcji w meczu i ustala twoją rolę w nowym klubie|Menambah {1} aksi per laga dan menentukan peranmu di klub baru
+Dokłada {#} akcji w meczu i ustala twoją rolę w nowym klubie|Menambah {1} peluang per laga dan menentukan peranmu di klub baru
 miejsce {#}|peringkat {1}
 Miejsce {#} lub wyżej|Peringkat {1} atau lebih baik
 Gol nr {#} w karierze|Gol ke-{1} dalam kariermu
@@ -6300,8 +6300,23 @@ Rzut rożny dla nas! Partner dośrodkowuje z prawej, wyskakujesz w tłoku.|Sepak
 Zdobądź kolejną gwiazdkę. Przy podpisie miałeś {#} / 10.|Raih satu bintang lagi. Saat tanda tangan kamu punya {1} / 10.
 Umiejętności słabną dopiero po {#} meczach bez treningu, nie po {#}|Kemampuan baru turun setelah {1} laga tanpa latihan, bukan {2}
 Brak czasu kosztuje {#} pkt zamiast {#}|Tak punya waktu hanya memotong {1} poin, bukan {2}
-Kontra {#} na {#}|Serangan balik, {1} lawan {2}
+Kontra {#} na {#}|Serangan balik {1}v{2}
 Drybling {#} na {#}|Dribel 1 lawan 1
 Na papierze jesteście na {#}. miejscu z {#}. Trener {} papierowi nie wierzy.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} tidak percaya hitungan di atas kertas.
 Na papierze jesteście na {#}. miejscu z {#}. Trener {} chce, żeby papier mówił prawdę.|Di atas kertas kalian peringkat {1} dari {2}. Pelatih {3} ingin itu terbukti di lapangan.
 {#} pensji|Gaji {1} laga
+średnia {#}|rata-rata {1}
+{}, średnia {#}|{1}, rata-rata {2}
+średnia {#}, {}|rata-rata {1}, {2}
+{}, średnia {#}, {}|{1}, rata-rata {2}, {3}
+{#} występy|{1} laga
+{#} występów|{1} laga
+{#} goli w sezonie|{1} gol dalam semusim
+{#} gole w sezonie|{1} gol dalam semusim
+Rywal: {}|Lawan: {1}
+Rywale, seria {#}|Lawan, penendang ke-{1}
+Nasz zespół, seria {#}|Tim kita, penendang ke-{1}
+Najbliższe mecze: {#}|{1} laga berikutnya
+po każdym {}|tiap laga: {1}
+na koniec {}|di akhir: {1}
+inaczej {}|kalau tidak: {1}

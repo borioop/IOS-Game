@@ -255,7 +255,7 @@ SAHA
 Yalnızca kendi pozisyonlarını oynuyorsun: şut, pas, çalım, top kapma, frikik ve penaltı. Oku çek, yönü ve gücü seç, sonra topa vuracağın noktayı belirle. Rüzgâr, yağmur, kar, yorgunluk ve seni tutan rakip, hepsinin etkisi var. Bir maç yaklaşık bir buçuk dakika sürüyor.
 
 İLİŞKİLER
-Hoca, soyunma odası, taraftar ve sponsorlar yaptıklarını unutmuyor. Hocanın güveni seni ilk 11'e taşıyor, o güven yoksa kulübede oturuyorsun.
+Hoca, soyunma odası, taraftar ve sponsorlar yaptıklarını unutmuyor. Hocanın güveni seni ilk 11’e taşıyor, o güven yoksa kulübede oturuyorsun.
 
 ÖZEL HAYAT
 Ailen, mahalleden bir arkadaşın, kız arkadaşın, evin ve derslerin. İki maç arasında tek bir boş akşamın var ve onu kime ayıracağına sen karar veriyorsun.
@@ -264,10 +264,10 @@ KARARLAR
 Soyunma odasından, basından ve evden gelen yüzlerce soru. Verdiğin cevapların bir bedeli var, bazıları yıllar sonra karşına çıkıyor.
 
 KARİYER
-Altı ülke, 21 lig ve 500'den fazla kurgusal kulüp. Yükselme, küme düşme, kupalar, milli takım, transferler, pazarlıklar, sakatlıklar ve bir veda maçı. Kazanılacak 1100'den fazla madalya var.
+Altı ülke, 21 lig ve 500’den fazla kurgusal kulüp. Yükselme, küme düşme, kupalar, milli takım, transferler, pazarlıklar, sakatlıklar ve bir veda maçı. Kazanılacak 1100’den fazla madalya var.
 
 IPHONE VE IPAD
-Kariyerin iCloud ile bir cihazdan diğerine geçiyor. Game Center'da 44 başarı ve dört sıralama seni bekliyor.
+Kariyerin iCloud ile bir cihazdan diğerine geçiyor. Game Center’da 44 başarı ve dört sıralama seni bekliyor.
 
 ADİL OYUN
 Burada galibiyet satın alınmaz. İstersen bir reklam maaşını ikiye katlayabilir. İkinci sezondan itibaren her beş maçta bir kısa bir reklam da çıkıyor, One Touch Pro bunların hepsini kaldırıyor. Oyun internetsiz ve hesap açmadan çalışıyor.

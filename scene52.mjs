@@ -2,6 +2,7 @@
 // awards and the trophy room. The rules live in gala52.mjs.
 import {choices52,scene52,trophy52,team52} from './gala52.mjs'
 import {count31} from './transfers31.mjs'
+import {nth82} from './lang44.mjs'
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const dec=n=>Number(n).toFixed(1).replace('.',',')
 const goals=n=>count31(n,'gol','gole','goli'),assists=n=>count31(n,'asysta','asysty','asyst')
@@ -65,6 +66,6 @@ export function trophyRoom52(c,season){
  const shelf=(title,list)=>list.length?'<h3>'+title+'</h3><div class="shelf52">'+list.join('')+'</div>':''
  return shelf('Trofea drużyny',cups.map(row))+
   shelf('Wyróżnienia',[...(w.stars?[tile('Zawodnik meczu','Kariera',w.stars)]:[]),...own.map(row),...(w.loyalty||[]).map(x=>tile(x,'Klub'))])+
-  (votes.length?'<p class="vote52">Najlepsze miejsce w głosowaniu na Kryształową Piłkę: <b>'+Math.min(...votes)+'.</b></p>':'')+
+  (votes.length?'<p class="vote52">Najlepsze miejsce w głosowaniu na Kryształową Piłkę: <b>'+nth82(Math.min(...votes))+'</b></p>':'')+
   shelf('Do zdobycia',missing.map(([name])=>'<figure class="tile52 dark52">'+statue52(name)+'<figcaption><b>'+name+'</b></figcaption></figure>'))
 }
