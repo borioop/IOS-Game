@@ -154,7 +154,7 @@ Zostało:
 
 ## 5a. Nagłówek i obrazek w wyszukiwarce (iOS 27)
 
-`appstore/naglowek` ma po dwie grafiki w każdym z siedmiu języków: nagłówek strony gry (3840 × 1646) i obrazek w wynikach wyszukiwania (3840 × 2560). Tworzy je `appstore/galeria/naglowek.cjs` z prawdziwych ujęć z gry. W folderze są kopie JPG, a skrypt zapisuje pliki PNG, bo nagłówek Apple przyjmuje tylko w tym formacie. Ważna część musi leżeć w środku, bo Apple przycina brzegi. Są wgrane do wersji 1.0 przez API (`appAssetLibraryImages` i `appAssetLibraryPlacements`). Nowe można wgrać bez nowej wersji gry.
+`appstore/naglowek` ma po dwie grafiki w każdym z siedmiu języków: nagłówek strony gry (3840 × 1646) i obrazek w wynikach wyszukiwania (3840 × 2560). Tworzy je `appstore/galeria/naglowek.cjs` z prawdziwych ujęć z gry. Przy pierwszej aktualizacji wstawia je, razem z filmami, `node ios/media.mjs <folder z key.json> <folder z filmami>`: każda strona dostaje wersję w swoim języku, a to, co już dobre, zostaje. W folderze są kopie JPG, a skrypt zapisuje pliki PNG, bo nagłówek Apple przyjmuje tylko w tym formacie. Ważna część musi leżeć w środku, bo Apple przycina brzegi. Są wgrane do wersji 1.0 przez API (`appAssetLibraryImages` i `appAssetLibraryPlacements`). Nowe można wgrać bez nowej wersji gry.
 
 ## 5b. Filmy, zrzuty na składany iPhone i promowany zakup
 
