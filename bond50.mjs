@@ -3,6 +3,7 @@
 import {hash31} from './transfers31.mjs'
 import {room38,keys38} from './room38.mjs'
 import {top54} from './risk54.mjs'
+import {perk50} from './shop.mjs'
 const cap=x=>Math.max(0,Math.min(100,x))
 // ---- The trust of the coach -------------------------------------------------
 export const zones50=[
@@ -40,7 +41,8 @@ export function talk50(c,need){
 // ---- The ring ---------------------------------------------------------------
 // Five teammates from the real squad pass the ball around you. Remember the
 // order and call it. One chance between two matches, about half a minute.
-export const cost50=15
+// v85: it is the only way to build trust before a match, always one chance.
+export const cost50=c=>perk50(c,1)?10:15
 export const rounds50=[3,4,5,6,7]
 export const gains50=[1,2,3,5,6,8]
 export const who50=[
@@ -54,14 +56,14 @@ export const ring50=c=>c.world?keys38.map(k=>({key:k,name:room38(c).people[k].na
 export function shut50(c,k){
  if(!c.world||c.stage!=='hub'||c.event||c.seed!=null)return 'Dostępne między meczami'
  if(c.rondo50?.turn===turn(c))return 'Następne po meczu'
- if(c.energy<cost50)return 'Potrzebujesz '+cost50+'% energii'
+ if(c.energy<cost50(c))return 'Potrzebujesz '+cost50(c)+'% energii'
  if(k===4&&!Object.keys(c.shop?.deals||{}).length)return 'Potrzebujesz umowy ze sponsorem'
  return c.ties[k]>=100?'Maksymalny poziom':''
 }
 // The energy goes first. Whoever closes the game in the middle gets what he had.
 export function open50(c,k){
  if(!who50.some(x=>x[0]===k)||shut50(c,k))return false
- c.energy-=cost50
+ c.energy-=cost50(c)
  c.rondo50={...c.rondo50,turn:turn(c),k,open:0}
  return true
 }

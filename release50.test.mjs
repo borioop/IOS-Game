@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {rookie,sign,setup,settle,resume,skip,absent,duties,activity,outing,trustNeeded31,wetDay50,placeOn50,bench} from './career.mjs'
+import {rookie,sign,setup,settle,resume,skip,absent,duties,trustNeeded31,wetDay50,placeOn50,bench} from './career.mjs'
 import {zones50,zone50,bounds50,talk50,open50,close50,calls50,shut50,ring50,rounds50,gains50,who50,cost50} from './bond50.mjs'
 import {asks50,ask50,answers50,panel50,choose50,pick50,first50,state50} from './gear50.mjs'
 import {sense50} from './sense50.mjs'
 import {seen50,noticed50} from './choice47.mjs'
 import {places50,prize50} from './money35.mjs'
-import {perk50,meal50,shelf50,shopSetup,boots,studs50,wet50,picture,scene50} from './shop.mjs'
+import {perk50,shelf50,shopRound,shopSetup,boots,studs50,wet50,picture,scene50} from './shop.mjs'
 import {negotiate} from './contracts.mjs'
 import {chooseStory,storyPanel} from './stories.mjs'
 import {account,upcoming,advance,team} from './world.mjs'
@@ -110,7 +110,7 @@ test('v50: the coach talks before the place in the team changes',()=>{
 })
 test('v50: the ring of passes gives by the score, costs energy and cannot be replayed by a reload',()=>{
  const c=make();c.energy=60;assert.equal(ring50(c).length,5);assert.equal(shut50(c,4),'Potrzebujesz umowy ze sponsorem')
- assert.ok(open50(c,1));assert.equal(c.energy,60-cost50);assert.equal(open50(c,1),false)
+ assert.ok(open50(c,1));assert.equal(c.energy,60-cost50(c));assert.equal(open50(c,1),false)
  for(let r=0;r<5;r++){const list=calls50(c,r);assert.equal(list.length,rounds50[r]);assert.deepEqual(list,calls50(c,r));for(let i=1;i<list.length;i++)assert.notEqual(list[i],list[i-1]);assert.ok(list.every(x=>x>=0&&x<5))}
  // The page closes in the middle: what was done counts, once.
  const saved=JSON.parse(JSON.stringify(c));saved.rondo50.open=3;const old=saved.ties[1];assert.equal(close50(saved).gain,gains50[3]);assert.equal(saved.ties[1],old+5);assert.equal(close50(saved),null);assert.equal(open50(saved,1),false)
@@ -118,8 +118,8 @@ test('v50: the ring of passes gives by the score, costs energy and cannot be rep
  c.energy=10;assert.match(shut50(c,0),/15%/)
 })
 test('v50: every personal thing does its small job only while the set works',()=>{
- const c=make();c.shop.life={personal:8,durability:20};assert.ok(perk50(c,0)&&perk50(c,7));assert.equal(meal50(c,1),8);assert.equal(meal50(c,0),12)
- c.shop.life.durability=0;assert.ok(!perk50(c,0));assert.equal(meal50(c,1),12)
+ const c=make();c.shop.life={personal:8,durability:20};assert.ok(perk50(c,0)&&perk50(c,7));assert.equal(cost50(c),10)
+ c.shop.life.durability=0;assert.ok(!perk50(c,0));assert.equal(cost50(c),15)
  // Composure away from home.
  const cfg=(life,away)=>shopSetup({...c,shop:{...c.shop,life}},{away50:away,attrs:{composure:.5,technique:.5},free:.5}).attrs.composure
  assert.ok(cfg({personal:1,durability:9},true)>.5);assert.equal(cfg({personal:1,durability:9},false),.5);assert.equal(cfg({personal:1,durability:0},true),.5)
@@ -128,8 +128,10 @@ test('v50: every personal thing does its small job only while the set works',()=
  if(talk({}))assert.equal(talk({personal:3,durability:9}),talk({})+1)
  // Eight different sentences in the shop.
  const s=readFileSync(new URL('shop.mjs',import.meta.url),'utf8').match(/const perks50=\[([\s\S]*?)\]/)[1];assert.equal(s.split("','").length>=7,true)
- // A team dinner costs less energy.
- const d=make();d.shop.life={personal:2,durability:9};while(outing(d)[1]!==1)d.played++;const e=d.energy;activity(d,5);assert.equal(d.energy,e-8)
+ // v85: the console makes the ring cheaper, the camera brings a fan after every win.
+ const d=make();d.shop.life={personal:2,durability:9};assert.equal(cost50(d),10);const e=d.energy;assert.ok(open50(d,1));assert.equal(d.energy,e-10)
+ const f=(life,score)=>{const x=make();x.shop.life=life;x.ties[2]=50;shopRound(x,{score,goals:0,assists:0});return x.ties[2]},cam={personal:5,durability:9}
+ assert.equal(f(cam,[2,0])-f({},[2,0]),1);assert.equal(f(cam,[1,1]),f({},[1,1]))
 })
 test('v50: studs work on a wet pitch and only there',()=>{
  assert.equal(boots[studs50][0],'Wkręty');assert.equal(picture('buyBoot'+studs50,'Wkręty'),'art36 a-korki-deszcz')

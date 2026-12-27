@@ -82,17 +82,7 @@ test('twenty seasons of reports, choices and saves preserve season and career to
  assert.equal(c.archive.reduce((s,a)=>s+a.goals,0),c.goals)
  assert.ok(c.age===36&&c.season===21)
 })
-test('team meal is usable once between matches even after reloading',()=>{
- let c=player();sign(c,1);welcome(c,false)
- activity(c,5)
- const energy=c.energy
- c=JSON.parse(JSON.stringify(c))
- activity(c,5)
- assert.equal(c.energy,energy)
- c.seed=654
- settle(c,{seed:654,score:[0,0],goals:0,assists:0,success:0})
- resume(c)
- const before=c.energy
- activity(c,5)
- assert.equal(c.energy,before-12)
+test('v85: the meeting that only took energy is gone, a tap on it in an old page does nothing',()=>{
+ const c=player();sign(c,1);welcome(c,false)
+ const before=JSON.stringify(c);activity(c,5);assert.equal(JSON.stringify(c),before)
 })

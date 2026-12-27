@@ -54,8 +54,9 @@ test('the app: a rewarded advert asked for by the player, a short one between ma
   assert.match(swift,/maxAdContentRating = \.general/);assert.match(swift,/publisherPrivacyPersonalizationState = \.disabled/)
   assert.doesNotMatch(swift,/BannerView|AppOpenAd|ATTrackingManager/)
   assert.doesNotMatch(plist,/NSUserTrackingUsageDescription/);assert.match(plist,/GADApplicationIdentifier/)
-  // The advert starts from two buttons and nowhere else: pay and second training.
-  assert.equal(page.match(/watch46\(\(\)=>/g).length,2);assert.equal(page.match(/adverts\.watch\(\)/g).length,1)
+  // The advert starts from three buttons and nowhere else: pay, second training and,
+  // since v85, a drink for a player with neither energy nor money for one.
+  assert.equal(page.match(/watch46\(\(\)=>/g).length,3);assert.equal(page.match(/adverts\.watch\(\)/g).length,1)
 })
 // v67, the owner's decision: a short advert once in five matches, from the second season.
 test('the advert between matches: not in the first season, every fifth match, never right after a rewarded one',()=>{

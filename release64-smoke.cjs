@@ -3,11 +3,11 @@
 // node release64-smoke.cjs [folder]
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
- const {career35,players35}=await import('./bot35.mjs'),{shopAction,catalog}=await import('./shop.mjs'),{wait62}=await import('./todo51.mjs'),{outing,trainingKey}=await import('./career.mjs')
+ const {career35,players35}=await import('./bot35.mjs'),{shopAction,catalog}=await import('./shop.mjs'),{wait62}=await import('./todo51.mjs'),{trainingKey}=await import('./career.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const base=career35(players35.good,2,1).c
  Object.assign(base,{event:false,stage:'hub',energy:82,cash:90000,ties:[60,62,64,60,60],morale:70,badgeNotice:[],style47:{short:37,finish:12,range:3,dribble:320}})
- for(const k of ['report','seed','story','rondo50','mealAt'])delete base[k];delete base.world.saga40?.show
+ for(const k of ['report','seed','story','rondo50'])delete base[k];delete base.world.saga40?.show
  Object.assign(base.shop,{deals:{},staff:{},wear:1,pairs:{1:{left:2}},gone62:{physio:1}});delete base.shop.block54
  const deal=()=>catalog(base).flatMap(g=>g.rows).find(r=>/^buyDeal/.test(r.id)&&!r.lock);shopAction(base,deal().id);base.cash=90000
  base.trainingKey=trainingKey(base);base.sessionResult={n:1,score:3,before:40,after:42.1,points:2.1,exercise:1}
@@ -36,11 +36,10 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.todo51 button')].every(b=>[...b.children].every(e=>{const o=b.getBoundingClientRect(),i=e.getBoundingClientRect();return !i.width||i.left>=o.left-1&&i.right<=o.right+1}))),name+' cut '+await p.evaluate(()=>[...document.querySelectorAll('.todo51 button')].map(b=>b.innerText+':'+Math.round(b.clientWidth)+'<'+Math.max(...[...b.children].map(e=>Math.round(e.getBoundingClientRect().width))))))
   assert.ok(await p.evaluate(()=>document.querySelector('[data-id=play]').getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top+1),name+' play in reach')
   await check('locker');await shot('szatnia');await p.evaluate(()=>scrollTo(0,9999));await shot('szatnia-dol');await p.evaluate(()=>scrollTo(0,0))
-  // 3. Trust: two cards of the same build, the person is chosen inside the game.
+  // 3. Trust: since v85 one card, the mini-game. The person is chosen inside it.
   await p.tap('[data-id=todo51xties]');await p.waitForTimeout(80)
-  assert.equal(await p.locator('.way64').count(),2);assert.equal(await p.locator('.way64 .primary:enabled').count(),2);assert.equal(await p.locator('[data-id^=ring50x]').count(),0)
-  await check('trust');await shot('zaufanie')
-  const k=outing(base)[1];await p.tap('[data-id=social]');let now=await saved();assert.ok(now.ties[k]>base.ties[k]);assert.equal(await p.locator('.done64').count(),1);await shot('zaufanie-po')
+  assert.equal(await p.locator('.way64').count(),1);assert.equal(await p.locator('.way64 .primary:enabled').count(),1);assert.equal(await p.locator('[data-id^=ring50x],[data-id=social]').count(),0)
+  await check('trust');await shot('zaufanie');let now=await saved()
   await p.tap('[data-id=ringGo64]');assert.equal((await saved()).energy,now.energy,'nothing is paid before the choice');assert.equal(await p.locator('.pick64 button').count(),4);await check('ring');await shot('wybor')
   await p.tap('[data-id=ringBack]');assert.ok(await p.locator('.way64').first().isVisible());await p.tap('[data-id=ringGo64]')
   await p.tap('[data-id=ring50x1]');await p.waitForSelector('.ringField50');assert.equal((await saved()).energy,now.energy-15)

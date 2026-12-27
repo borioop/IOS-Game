@@ -5147,10 +5147,10 @@ Tacos altos
 Con lluvia y nieve, técnica +8, velocidad
 en seco, sin bonus
 Sangre fría +3 fuera de casa
-Actividades con el equipo por un 8% de energía
+Rondo por un 10% de energía
 El club aguanta una negativa más en la negociación
 Afición +1 tras un gol tuyo
-Sesión de sponsor por un 10% de energía
+Sin anuncios
 Sponsors +1 tras ganar
 El vínculo con Igor no baja hasta pasados 14 partidos
 Moral +2 tras perder
@@ -5836,7 +5836,7 @@ Otros premios
 Ingresos, gastos y tu primer club
 Cada nivel da para siempre +1 pt de habilidad en ese tipo de jugada, en una escala de 100. La barra sube con tus buenas jugadas en los partidos y un gol cuenta el doble. Hay 5 niveles, así que lo máximo es +5.
 Nivel máximo
-Antes de cada partido tienes dos ocasiones de ganar confianza. Puedes usar las dos, una o ninguna.
+Una ocasión antes de cada partido.
 Sin jugar, al instante
 Minijuego, medio minuto
 Minijuego
@@ -11672,10 +11672,10 @@ Travas altas
 Na chuva e na neve: técnica +8, velocidade
 sem bônus no seco
 Frieza +3 fora de casa
-Atividades com o time por 8% de energia
+Roda de bobinho por 10% de energia
 O clube aceita uma recusa a mais na negociação
 Torcida +1 após gol seu
-Ensaio do patrocinador por 10% de energia
+Sem anúncio
 Patrocínio +1 após vitória
 O laço com Igor só enfraquece depois de 14 jogos
 Moral +2 após derrota
@@ -12361,7 +12361,7 @@ Outros prêmios
 Receitas, gastos e seu primeiro clube
 Cada nível dá +1 pt permanente de habilidade nesse tipo de lance, numa escala até 100. A barra cresce com boas jogadas nos jogos, e gol conta em dobro. São 5 níveis, então o máximo é +5.
 Nível máximo
-Antes de cada jogo você tem duas chances. Use as duas, uma ou nenhuma.
+Uma chance antes de cada jogo.
 Sem jogar, na hora
 Minijogo, meio minuto
 Minijogo
@@ -18192,10 +18192,10 @@ Langstollen
 Bei Regen und Schnee Technik +8, Tempo
 trocken kein Bonus
 Nervenstärke +3 auswärts
-Teamaktivitäten für 8% Energie
+Rondo für 10% Energie
 Der Verein nimmt in Verhandlungen eine Ablehnung mehr hin
 Fans +1 nach deinem Tor
-Sponsoren-Shooting für 10% Energie
+Keine Werbung
 Sponsoren +1 nach einem Sieg
 Die Bindung zu Igor lässt erst nach 14 Spielen nach
 Moral +2 nach Niederlage
@@ -18881,7 +18881,7 @@ Weitere Auszeichnungen
 Einnahmen, Ausgaben und dein erster Verein
 Jede Stufe bringt dauerhaft +1 Pkt Fähigkeit bei solchen Aktionen, auf einer Skala bis 100. Der Balken wächst mit gelungenen Aktionen im Spiel, ein Tor zählt doppelt. Es gibt 5 Stufen, mehr als +5 ist also nicht drin.
 Höchste Stufe
-Vor jedem Spiel hast du zwei Chancen. Du kannst beide nutzen, eine oder keine.
+Eine Chance vor jedem Spiel.
 Ohne Minispiel, sofort
 Minispiel, halbe Minute
 Minispiel
@@ -24725,10 +24725,10 @@ Vissés
 Sous la pluie et la neige, technique +8, vitesse
 sans bonus sur terrain sec
 Sang-froid +3 à l’extérieur
-Activités d’équipe pour 8% d’énergie
+Toro pour 10% d’énergie
 Le club tolère un refus de plus en négociation
 Supporters +1 après ton but
-Shooting du sponsor pour 10% d’énergie
+Pas de pub
 Sponsors +1 après une victoire
 Le lien avec Igor ne faiblit qu’après 14 matchs
 Moral +2 après une défaite
@@ -25414,7 +25414,7 @@ Autres distinctions
 Revenus, dépenses et ton premier club
 Chaque niveau ajoute définitivement +1 pt de qualité dans ce type d’action, sur une échelle de 100. La jauge monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
 Niveau maximum
-Avant chaque match, tu as deux occasions. Tu peux utiliser les deux, une seule ou aucune.
+Une occasion avant chaque match.
 Sans jeu, tout de suite
 Mini-jeu, une demi-minute
 Mini-jeu
@@ -31265,10 +31265,10 @@ Tacchetti
 Con pioggia e neve tecnica +8, velocità
 sull’asciutto nessun bonus
 Freddezza +3 in trasferta
-Attività di squadra: solo 8% di energia
+Torello: solo 10% di energia
 Il club accetta un rifiuto in più nella trattativa
 Tifosi +1 dopo un tuo gol
-Shooting dello sponsor: solo 10% di energia
+Nessuno spot
 Sponsor +1 dopo una vittoria
 Il legame con Igor cala solo dopo 14 partite
 Morale +2 dopo una sconfitta
@@ -31954,7 +31954,7 @@ Altri riconoscimenti
 Entrate, uscite e il tuo primo club
 Ogni livello dà per sempre +1 pt di abilità in quel tipo di azione, su una scala di 100. La barra cresce con le giocate riuscite in partita e il gol vale doppio. I livelli sono 5, quindi al massimo avrai +5.
 Livello più alto
-Prima di ogni partita hai due occasioni. Puoi usarle tutte e due, una sola o nessuna.
+Un’occasione prima di ogni partita.
 Senza giocare, subito
 Minigioco, mezzo minuto
 Minigioco
@@ -37786,10 +37786,10 @@ Schroefnoppen
 In regen en sneeuw techniek +8, snelheid
 op een droog veld geen bonus
 Kalmte +3 in uitduels
-Teamactiviteiten voor 8% energie
+Rondo voor 10% energie
 De club slikt één weigering meer bij onderhandelingen
 Fans +1 na jouw goal
-Sponsorshoot voor 10% energie
+Geen reclame
 Sponsors +1 na een zege
 De band met Igor zakt pas na 14 wedstrijden
 Moraal +2 na een nederlaag
@@ -38475,7 +38475,7 @@ Overige onderscheidingen
 Inkomsten, uitgaven en je eerste club
 Elk niveau geeft je voorgoed +1 punt vaardigheid bij zo’n actie, op een schaal tot 100. De balk groeit door geslaagde acties in wedstrijden, en een goal telt dubbel. Er zijn 5 niveaus, dus het hoogste wat je krijgt is +5.
 Hoogste niveau
-Voor elke wedstrijd heb je twee kansen. Gebruik ze allebei, één of geen.
+Eén kans voor elke wedstrijd.
 Zonder spel, meteen
 Minigame, halve minuut
 Minigame
@@ -44379,10 +44379,10 @@ Vidalı
 Yağmurda ve karda teknik +8, hız
 kuru zeminde etkisiz
 Deplasmanda soğukkanlılık +3
-Takımla etkinlik 8% enerji ister
+Ortada sıçan 10% enerji ister
 Kulüp pazarlıkta bir ret fazlasına katlanır
 Golünden sonra taraftar +1
-Sponsor çekimi 10% enerji ister
+Reklam yok
 Galibiyette sponsorlar +1
 Igor’la bağın ancak 14 maç sonra zayıflar
 Yenilgide moral +2
@@ -45068,7 +45068,7 @@ Diğer ödüller
 Gelirler, giderler ve ilk kulübün
 Her seviye, bu tür pozisyonlarda kalıcı olarak +1 yetenek puanı verir, ölçek 100 üzerinden. Çubuk maçlardaki başarılı hamlelerle dolar, gol iki kat sayılır. 5 seviye var, yani en fazla +5 alırsın.
 En yüksek seviye
-Her maçtan önce iki hakkın var. İkisini de, birini ya da hiçbirini kullanabilirsin.
+Her maçtan önce bir hak.
 Oyunsuz, hemen
 Mini oyun, yarım dakika
 Mini oyun
@@ -51070,10 +51070,10 @@ Pul panjang
 Saat hujan dan bersalju teknik +8, kecepatan
 tanpa bonus di lapangan kering
 Ketenangan +3 di laga tandang
-Aktivitas tim cukup 8% energi
+Kucing-kucingan cukup 10% energi
 Klub menoleransi satu penolakan lagi dalam negosiasi
 Suporter +1 setelah golmu
-Pemotretan sponsor cukup 10% energi
+Tak ada iklan
 Sponsor +1 setelah menang
 Ikatan dengan Igor baru melemah setelah 14 laga
 Semangat +2 setelah kalah
@@ -51759,7 +51759,7 @@ Penghargaan lainnya
 Pemasukan, pengeluaran, dan klub pertamamu
 Setiap level memberi +1 poin kemampuan permanen untuk aksi itu, dalam skala sampai 100. Bar naik berkat aksi sukses di laga, dan gol dihitung dua kali. Ada 5 level, jadi paling banyak kamu dapat +5.
 Level tertinggi
-Sebelum setiap laga ada dua kesempatan. Boleh pakai dua-duanya, satu, atau tidak sama sekali.
+Satu kesempatan sebelum tiap laga.
 Tanpa game, langsung
 Minigame, setengah menit
 Minigame

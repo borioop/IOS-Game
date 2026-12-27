@@ -5145,10 +5145,10 @@ Wkręty|Langstollen
 W deszczu i na śniegu technika +8, szybkość|Bei Regen und Schnee Technik +8, Tempo
 na suchym bez premii|trocken kein Bonus
 Opanowanie +3 na wyjeździe|Nervenstärke +3 auswärts
-Zajęcia z drużyną za 8% energii|Teamaktivitäten für 8% Energie
+Podania w kole za 10% energii|Rondo für 10% Energie
 Klub zniesie jedną odmowę więcej w negocjacjach|Der Verein nimmt in Verhandlungen eine Ablehnung mehr hin
 Kibice +1 po twoim golu|Fans +1 nach deinem Tor
-Sesja sponsora za 10% energii|Sponsoren-Shooting für 10% Energie
+Brak reklamy|Keine Werbung
 Sponsorzy +1 po wygranej|Sponsoren +1 nach einem Sieg
 Więź z Igorem słabnie dopiero po 14 meczach|Die Bindung zu Igor lässt erst nach 14 Spielen nach
 Morale +2 po porażce|Moral +2 nach Niederlage
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Weitere Auszeichnungen
 Wpływy, wydatki i twój pierwszy klub|Einnahmen, Ausgaben und dein erster Verein
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Jede Stufe bringt dauerhaft +1 Pkt Fähigkeit bei solchen Aktionen, auf einer Skala bis 100. Der Balken wächst mit gelungenen Aktionen im Spiel, ein Tor zählt doppelt. Es gibt 5 Stufen, mehr als +5 ist also nicht drin.
 Najwyższy poziom|Höchste Stufe
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Vor jedem Spiel hast du zwei Chancen. Du kannst beide nutzen, eine oder keine.
+Jedna okazja przed każdym meczem.|Eine Chance vor jedem Spiel.
 Bez gry, od razu|Ohne Minispiel, sofort
 Minigra, pół minuty|Minispiel, halbe Minute
 Minigra|Minispiel

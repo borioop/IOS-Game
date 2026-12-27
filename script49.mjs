@@ -338,7 +338,9 @@ export const script49=[
   {text:'Poczekaj na większą firmę',fx:{S:9},risk:.5,bad:{S:-2,M:-1},ok:'Po tygodniu dzwoni hurtownia sprzętu',no:'Telefon milczy, a drożdżówki pachną'},
   {text:'Weź drożdżówki dla szatni',fx:{D:5,E:2}}
  ]},
-{key:'zdjecia',tag:'Pieniądze',mode:'gap2',when:({deals})=>deals,title:'Sesja, która potrwa godzinę',
+// v85: photo sessions for sponsors left the game, so this one is never asked. The line
+// stays, because saved careers know the events by their place in the list.
+{key:'zdjecia',tag:'Pieniądze',mode:'gap2',when:()=>false,title:'Sesja, która potrwa godzinę',
  q:'Sponsor zaplanował zdjęcia na dzień przed meczem. Obiecuje, że potrwają godzinę. Zawsze tak mówi.',
  answers:[
   {text:'Przyjdź i się uśmiechaj',fx:{$:4,S:5,E:-7}},

@@ -19,7 +19,7 @@ const side74=JSON.parse(readFileSync(new URL('side74.json',import.meta.url),'utf
 // One rule of style for every photo a36-NAME.webp.
 export const photoNames=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-([\w-]+)\.webp$/.exec(f)?.[1]??[]).sort()
 // A flat card cuts a photo at the top and bottom. Faces are high, these subjects are low.
-const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa','historia','czyste-konto','zareczyny','temat-34','temat-35','temat-55','temat-57','z-800','z-803','buty','sezon','opaska-kadry','powolanie','klucz-do-szafki','minuta-szczegolow','dziedzictwo','rekordy','styl-zycia','dzien-5','nastepne-spotkanie','prad','boisko','naprawa']
+const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa','historia','zareczyny','temat-34','temat-35','temat-55','temat-57','z-800','z-803','buty','sezon','opaska-kadry','powolanie','klucz-do-szafki','minuta-szczegolow','dziedzictwo','rekordy','styl-zycia','dzien-5','nastepne-spotkanie','prad','boisko','naprawa']
 // v76: on a tall card these need their right side, or the person or thing is cut.
 const right=['agent','kolec','dres','projektant','sala-trofeow']
 const plain52=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^([st]52-[\w-]+)\.webp$/.exec(f)?.[1]??[]).sort().map(n=>'.'+n+'{--art:url(data:image/webp;base64,ASSET('+n+'.webp))}')

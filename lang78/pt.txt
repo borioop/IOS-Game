@@ -5146,10 +5146,10 @@ Wkręty|Travas altas
 W deszczu i na śniegu technika +8, szybkość|Na chuva e na neve: técnica +8, velocidade
 na suchym bez premii|sem bônus no seco
 Opanowanie +3 na wyjeździe|Frieza +3 fora de casa
-Zajęcia z drużyną za 8% energii|Atividades com o time por 8% de energia
+Podania w kole za 10% energii|Roda de bobinho por 10% de energia
 Klub zniesie jedną odmowę więcej w negocjacjach|O clube aceita uma recusa a mais na negociação
 Kibice +1 po twoim golu|Torcida +1 após gol seu
-Sesja sponsora za 10% energii|Ensaio do patrocinador por 10% de energia
+Brak reklamy|Sem anúncio
 Sponsorzy +1 po wygranej|Patrocínio +1 após vitória
 Więź z Igorem słabnie dopiero po 14 meczach|O laço com Igor só enfraquece depois de 14 jogos
 Morale +2 po porażce|Moral +2 após derrota
@@ -5835,7 +5835,7 @@ Pozostałe wyróżnienia|Outros prêmios
 Wpływy, wydatki i twój pierwszy klub|Receitas, gastos e seu primeiro clube
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Cada nível dá +1 pt permanente de habilidade nesse tipo de lance, numa escala até 100. A barra cresce com boas jogadas nos jogos, e gol conta em dobro. São 5 níveis, então o máximo é +5.
 Najwyższy poziom|Nível máximo
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Antes de cada jogo você tem duas chances. Use as duas, uma ou nenhuma.
+Jedna okazja przed każdym meczem.|Uma chance antes de cada jogo.
 Bez gry, od razu|Sem jogar, na hora
 Minigra, pół minuty|Minijogo, meio minuto
 Minigra|Minijogo

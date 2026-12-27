@@ -5145,10 +5145,10 @@ Wkręty|Vidalı
 W deszczu i na śniegu technika +8, szybkość|Yağmurda ve karda teknik +8, hız
 na suchym bez premii|kuru zeminde etkisiz
 Opanowanie +3 na wyjeździe|Deplasmanda soğukkanlılık +3
-Zajęcia z drużyną za 8% energii|Takımla etkinlik 8% enerji ister
+Podania w kole za 10% energii|Ortada sıçan 10% enerji ister
 Klub zniesie jedną odmowę więcej w negocjacjach|Kulüp pazarlıkta bir ret fazlasına katlanır
 Kibice +1 po twoim golu|Golünden sonra taraftar +1
-Sesja sponsora za 10% energii|Sponsor çekimi 10% enerji ister
+Brak reklamy|Reklam yok
 Sponsorzy +1 po wygranej|Galibiyette sponsorlar +1
 Więź z Igorem słabnie dopiero po 14 meczach|Igor’la bağın ancak 14 maç sonra zayıflar
 Morale +2 po porażce|Yenilgide moral +2
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Diğer ödüller
 Wpływy, wydatki i twój pierwszy klub|Gelirler, giderler ve ilk kulübün
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Her seviye, bu tür pozisyonlarda kalıcı olarak +1 yetenek puanı verir, ölçek 100 üzerinden. Çubuk maçlardaki başarılı hamlelerle dolar, gol iki kat sayılır. 5 seviye var, yani en fazla +5 alırsın.
 Najwyższy poziom|En yüksek seviye
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Her maçtan önce iki hakkın var. İkisini de, birini ya da hiçbirini kullanabilirsin.
+Jedna okazja przed każdym meczem.|Her maçtan önce bir hak.
 Bez gry, od razu|Oyunsuz, hemen
 Minigra, pół minuty|Mini oyun, yarım dakika
 Minigra|Mini oyun

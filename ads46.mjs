@@ -1,9 +1,11 @@
-// v46: the only places where an advert gives something: the pay after a match and,
-// since v62, a second training before the next match. Both wait for a tap, a refusal
-// takes nothing away. The drink of the day was withdrawn by the owner in v65.
+// v46: the only places where an advert gives something: the pay after a match, since
+// v62 a second training before the next match and since v85 a drink for a player who has
+// neither the energy nor the money for one. All wait for a tap, a refusal takes nothing
+// away. The drink of every day was withdrawn by the owner in v65 and stays withdrawn.
 import {account} from './world.mjs'
 import {trainingKey,sick54} from './career.mjs'
 import {full35} from './growth35.mjs'
+import {drink85,bag85} from './shop.mjs'
 const cents=n=>Math.round(n*100)/100
 // v65, decided by the owner: the whole sum of the pay screen is doubled. Wages,
 // bonuses, sponsors, prizes, medals and the task of the day. A big evening is worth
@@ -34,6 +36,21 @@ export function open62(c){
   c.extra62=trainingKey(c)
   delete c.trainingKey
   c.ads46=(c.ads46||0)+1
+  return true
+}
+// v85, decided by the owner: at the start of a career the energy and the money can both be
+// gone. Then, and only then, a drink can be had for an advert: the bag is empty, the
+// cheapest one costs more than there is, and it counts as the one drink of this match.
+export const thirst85=50
+export function dry85(c){
+  return c.stage==='hub'&&!!c.world&&!c.event&&c.seed==null&&c.energy<thirst85&&!c.shop?.stock&&c.shop?.drink==null&&c.cash<drink85(c)
+}
+export function sip85(c){
+  if(!dry85(c))return false
+  c.energy=Math.min(100,c.energy+20)
+  bag85(c).drink=0
+  c.ads46=(c.ads46||0)+1
+  c.log.unshift('Izotonik · energia +20%')
   return true
 }
 // v67, decided by the owner: from the second season a short advert stands between two

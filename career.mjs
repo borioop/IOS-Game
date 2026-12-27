@@ -25,7 +25,7 @@ import {leagues} from './season26.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
-import {cashLabel,shopRound,shopSetup,wet50,meal50,homeRest54} from './shop.mjs'
+import {cashLabel,shopRound,shopSetup,wet50,homeRest54} from './shop.mjs'
 import {ground50} from './side50.mjs'
 import {far50,longest50,farGoal50,farPass50} from './records27.mjs'
 import {talk50,ease50} from './bond50.mjs'
@@ -142,31 +142,17 @@ export function leftDrill63(c){
  return c.drill63||null
 }
 export function activity(c,n,gain=2,reserved=false){
-  if(n!==5&&c.health?.injury&&sick54(c).startsWith(c.health.injury))return
+  if(!skills[n])return
+  if(c.health?.injury&&sick54(c).startsWith(c.health.injury))return
   if(c.stage!=='hub'||c.seed!=null)return
-  const [name,k,boost,mood]=outing(c)
-  const turn=c.played+(c.missed||0)
-  if(n===5&&c.mealAt===turn)return
-  if(n!==5&&!reserved&&!reserveTraining(c,n))return
-  if(n!==5&&(!c.sessionResult?.interrupted||c.sessionResult.n!==n||c.trainingKey!==trainingKey(c)))return
-  const cost=n===5?meal50(c,k):0
-  if(c.energy<cost)return
-  if(n===5&&c.ties[k]>=100&&c.morale>=100||n!==5&&full35(c,n))return
-  c.energy-=cost
-  if(n===5){
-    c.mealAt=turn
-    const gain=Math.min(100-c.ties[k],boost),joy=Math.min(100-c.morale,mood)
-    c.ties[k]+=gain
-    c.morale+=joy
-    c.log.unshift(name+' · '+['Trener','Drużyna','Kibice'][k]+' +'+gain+' · morale +'+joy)
-  }else{
-    // A session without one good rep does not stop the clock.
-    c.lastTraining??={}
-    if(gain>0)c.lastTraining[n]=c.played
-    c.sessionResult={n,score:gain,...train35(c,n,gain,c.extra62===trainingKey(c)?second62:1),exercise:c.sessionResult.exercise??n}
-    c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
-    collect(c)
-  }
+  if(!reserved&&!reserveTraining(c,n))return
+  if(!c.sessionResult?.interrupted||c.sessionResult.n!==n||c.trainingKey!==trainingKey(c)||full35(c,n))return
+  // A session without one good rep does not stop the clock.
+  c.lastTraining??={}
+  if(gain>0)c.lastTraining[n]=c.played
+  c.sessionResult={n,score:gain,...train35(c,n,gain,c.extra62===trainingKey(c)?second62:1),exercise:c.sessionResult.exercise??n}
+  c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
+  collect(c)
 }
 export function recovery(c){
   // v63: a happy player sleeps better: up to two points either way.
@@ -595,19 +581,4 @@ export function joinTeam(c,i){
  c.morale=Math.min(100,c.morale+4)
  c.event=false
  c.log.unshift(arrivals[c.arrival][2+i]+' · '+bonds[i]+' +'+gain+' · morale +4')
-}
-const outings=[
- ['Posiłek z drużyną',1,6,4,'session shot6'],
- ['Analiza z trenerem',0,3,2,art36('analiza-z-trenerem')],
- ['Spotkanie z fanami',2,5,3,art36('spotkanie-z-fanami')],
- ['Wspólna rozgrzewka',1,5,5,art36('wspolna-rozgrzewka')],
- ['Rozmowa o taktyce',0,4,1,art36('rozmowa-o-taktyce')],
- ['Autografy po treningu',2,4,5,art36('autografy')],
- ['Konkurs wolejów',1,7,2,art36('konkurs-wolejow')],
- ['Praca z trenerem',0,3,3,art36('praca-z-trenerem')],
- ['Trening otwarty',2,5,4,art36('trening-otwarty')],
- ['Pojedynek na karne',1,5,4,art36('pojedynek-na-karne')]
-]
-export function outing(c){
- return outings[(c.played+(c.missed||0)+(c.arrival||0))%outings.length]
 }

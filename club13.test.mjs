@@ -1,4 +1,4 @@
-import {rookie,sign,arrivals,joinTeam,activity,outing} from './career.mjs'
+import {rookie,sign,arrivals,joinTeam} from './career.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 test('every arrival survives reload, all three choices apply only once',()=>{
@@ -15,19 +15,4 @@ test('every arrival survives reload, all three choices apply only once',()=>{
    joinTeam(c,1)
    assert.equal(JSON.stringify(c),before)
  }
-})
-test('ten different activities, one per fixture including absences',()=>{
- const c=rookie('Jan','Napastnik',11)
- c.stage='hub'
- const titles=new Set()
- for(let i=0;i<10;i++){
-   c.energy=100
-   titles.add(outing(c)[0])
-   activity(c,5)
-   activity(c,5)
-   assert.equal(c.energy,88)
-   if(i===2)c.missed=1
-   else c.played++
- }
- assert.equal(titles.size,10)
 })

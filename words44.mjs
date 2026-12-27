@@ -5148,10 +5148,10 @@ Wkręty|Long studs
 W deszczu i na śniegu technika +8, szybkość|In rain and on snow technique +8, speed
 na suchym bez premii|no bonus on a dry pitch
 Opanowanie +3 na wyjeździe|Composure +3 away from home
-Zajęcia z drużyną za 8% energii|Team activities cost 8% energy
+Podania w kole za 10% energii|The rondo costs 10% energy
 Klub zniesie jedną odmowę więcej w negocjacjach|The club puts up with one more refusal in negotiations
 Kibice +1 po twoim golu|Fans +1 after your goal
-Sesja sponsora za 10% energii|A sponsor's photo shoot costs 10% energy
+Brak reklamy|No advert now
 Sponsorzy +1 po wygranej|Sponsors +1 after a win
 Więź z Igorem słabnie dopiero po 14 meczach|The bond with Igor only starts to fade after 14 matches
 Morale +2 po porażce|Morale +2 after a defeat
@@ -5837,7 +5837,7 @@ Pozostałe wyróżnienia|Other honours
 Wpływy, wydatki i twój pierwszy klub|Income, spending and your first club
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Every level permanently adds +1 skill pt in that kind of move, on a scale of 100. The bar grows with good play in matches, and a goal counts twice. There are 5 levels, so +5 is the most you can get.
 Najwyższy poziom|Highest level
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|You have two chances before every match. Use both, one or neither.
+Jedna okazja przed każdym meczem.|One chance before every match.
 Bez gry, od razu|No game, at once
 Minigra, pół minuty|Mini-game, half a minute
 Minigra|Mini-game

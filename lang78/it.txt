@@ -5145,10 +5145,10 @@ Wkręty|Tacchetti
 W deszczu i na śniegu technika +8, szybkość|Con pioggia e neve tecnica +8, velocità
 na suchym bez premii|sull’asciutto nessun bonus
 Opanowanie +3 na wyjeździe|Freddezza +3 in trasferta
-Zajęcia z drużyną za 8% energii|Attività di squadra: solo 8% di energia
+Podania w kole za 10% energii|Torello: solo 10% di energia
 Klub zniesie jedną odmowę więcej w negocjacjach|Il club accetta un rifiuto in più nella trattativa
 Kibice +1 po twoim golu|Tifosi +1 dopo un tuo gol
-Sesja sponsora za 10% energii|Shooting dello sponsor: solo 10% di energia
+Brak reklamy|Nessuno spot
 Sponsorzy +1 po wygranej|Sponsor +1 dopo una vittoria
 Więź z Igorem słabnie dopiero po 14 meczach|Il legame con Igor cala solo dopo 14 partite
 Morale +2 po porażce|Morale +2 dopo una sconfitta
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Altri riconoscimenti
 Wpływy, wydatki i twój pierwszy klub|Entrate, uscite e il tuo primo club
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Ogni livello dà per sempre +1 pt di abilità in quel tipo di azione, su una scala di 100. La barra cresce con le giocate riuscite in partita e il gol vale doppio. I livelli sono 5, quindi al massimo avrai +5.
 Najwyższy poziom|Livello più alto
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Prima di ogni partita hai due occasioni. Puoi usarle tutte e due, una sola o nessuna.
+Jedna okazja przed każdym meczem.|Un’occasione prima di ogni partita.
 Bez gry, od razu|Senza giocare, subito
 Minigra, pół minuty|Minigioco, mezzo minuto
 Minigra|Minigioco

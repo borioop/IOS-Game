@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {rookie,sign,settle,resume,reserveTraining,activity} from './career.mjs'
+import {rookie,sign,settle,resume,reserveTraining} from './career.mjs'
 import {todo51} from './todo51.mjs'
 import {spend37} from './kin37.mjs'
 import {open50,close50} from './bond50.mjs'
@@ -9,9 +9,8 @@ const make=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,s
 const state=c=>Object.fromEntries(todo51(c).map(x=>[x.id,x.state]))
 test('v51: the first screen lists what is left before the match and follows the real rules',()=>{
  const c=make();assert.deepEqual(state(c),{train:'open',ties:'open',life:'open'})
- const ties=()=>todo51(c).find(x=>x.id==='ties');assert.deepEqual(ties().cost,[12,15]);assert.equal(ties().go,'meal')
+ const ties=()=>todo51(c).find(x=>x.id==='ties');assert.deepEqual(ties().cost,[15]);assert.equal(ties().go,'ring')
  assert.ok(reserveTraining(c,1));assert.equal(state(c).train,'done')
- const e=c.energy;activity(c,5);assert.equal(e-c.energy,12);assert.equal(state(c).ties,'open','the ring is still there');assert.deepEqual(ties().cost,[15]);assert.equal(ties().go,'ring')
  assert.ok(open50(c,1));close50(c,3);assert.equal(state(c).ties,'done')
  assert.ok(spend37(c,'family',0));assert.deepEqual(state(c),{train:'done',ties:'done',life:'done'})
  // After the match everything comes back.
@@ -20,10 +19,10 @@ test('v51: the first screen lists what is left before the match and follows the 
  assert.deepEqual(state(c),{train:'open',ties:'open',life:'open'})
 })
 test('v51: a thing out of reach says so, a thing without sense is not on the list',()=>{
- const c=make();c.energy=13;assert.deepEqual(state(c),{train:'tired',ties:'open',life:'open'});assert.deepEqual(todo51(c)[1].cost,[12]);c.energy=9;assert.equal(state(c).ties,'tired');c.energy=13
+ const c=make();c.energy=15;assert.deepEqual(state(c),{train:'tired',ties:'open',life:'open'});assert.deepEqual(todo51(c)[1].cost,[15]);c.energy=13;assert.equal(state(c).ties,'tired')
  assert.equal(reserveTraining(c,1),false);assert.equal(open50(c,1),false)
  c.energy=100;c.ties=[100,100,100,100,100];c.morale=100;assert.deepEqual(Object.keys(state(c)),['train','life'])
- c.event=true;assert.deepEqual(todo51(c),[]);assert.deepEqual(todo51(make()).map(x=>x.cost.join()),['18','12,15','0'])
+ c.event=true;assert.deepEqual(todo51(c),[]);assert.deepEqual(todo51(make()).map(x=>x.cost.join()),['18','15','0'])
 })
 test('v51: the contract is the fourth entry only when talks can really start',()=>{
  const c=make();c.ties[0]=60;assert.equal(state(c).contract,undefined,'no new star since the signature')

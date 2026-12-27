@@ -22,7 +22,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const ids=[]
   for(const way of ['bliscy','druzyna','nauka']){
    await p.evaluate(w=>document.querySelector('.doors66 [data-id=eve66'+w+']').click(),way)
-   ids.push(...await p.evaluate(way=>[...document.querySelectorAll('#part-zycie [data-id]:not([disabled])'+(way==='bliscy'?',#part-relacje [data-id=social]:not([disabled])':''))].map(e=>[way,e.dataset.id]),way))
+   ids.push(...await p.evaluate(way=>[...document.querySelectorAll('#part-zycie [data-id]:not([disabled])')].map(e=>[way,e.dataset.id]),way))
   }
   assert.ok(ids.length>=17,ids.join())
   for(const [way,id] of ids){

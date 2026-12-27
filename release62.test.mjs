@@ -43,9 +43,7 @@ test('v62: everything that waits is on the first screen, and only while its butt
   c.ties[2]=100;assert.ok(ids(c).includes('sponsor'))
   const row=x=>catalog(c).flatMap(g=>g.rows).find(r=>r.id===x.at)
   for(const x of wait62(c).filter(x=>x.at))assert.ok(row(x)&&(x.state==='tired'||!row(x).lock),x.id)
-  assert.ok(shopAction(c,wait62(c).find(x=>x.id==='sponsor').at));assert.ok(ids(c).includes('shoot'))
-  c.energy=20;assert.equal(wait62(c).find(x=>x.id==='shoot').state,'tired');c.energy=100
-  assert.ok(shopAction(c,wait62(c).find(x=>x.id==='shoot').at));assert.ok(!ids(c).includes('shoot'))
+  assert.ok(shopAction(c,wait62(c).find(x=>x.id==='sponsor').at));assert.ok(!ids(c).includes('sponsor')||Object.keys(c.shop.deals).length<4)
   // Boots: a repair near the end, a word when they are gone, silence after a new pair.
   assert.ok(shopAction(c,'buyBoot1'));assert.ok(!ids(c).includes('boots'));c.shop.pairs[1].left=2
   assert.equal(wait62(c).find(x=>x.id==='boots').note,'Napraw');c.shop.pairs[1].left=1;c.report={}
@@ -65,11 +63,12 @@ test('v62: every photo session and every rank of the staff has a photo of its ow
     const c=rich();c.ties[2]=100;c.highStar=star;c.shop.life={phone:true,wear:6,foundation:5,personal:5,durability:50}
     for(let i=0;i<4;i++)assert.ok(shopAction(c,'buyDeal'+i))
     const seen=new Map()
-    for(const r of catalog(c).flatMap(g=>g.rows).filter(r=>/^buy(Shoot|Deal|Hire)/.test(r.id))){
+    for(const r of catalog(c).flatMap(g=>g.rows).filter(r=>/^buy(Deal|Hire)/.test(r.id))){
       const p=picture(r.id,r.name);assert.ok(!seen.has(p),r.name+' = '+seen.get(p));seen.set(p,r.name)
     }
   }
-  assert.equal(readdirSync(new URL('assets',import.meta.url)).filter(f=>/^a36-sesja-/.test(f)).length,16)
+  // v85: the photo sessions left the game, their pictures too.
+  assert.equal(readdirSync(new URL('assets',import.meta.url)).filter(f=>/^a36-sesja/.test(f)).length,0)
 })
 
 test('v62: the reminder comes at the usual hour of this player, counted on this phone only',()=>{

@@ -68,7 +68,7 @@ test('v48: staff has three ranks and at most four brands pay at once',()=>{
  assert.ok(shopAction(c,'buyHirecoach2'));assert.equal(c.shop.rank48.coach,2);assert.equal(c.shop.staff.coach,150)
  let n=0;for(let i=0;i<8;i++)if(shopAction(c,'buyDeal'+i))n++
  assert.ok(n<=4,n);assert.equal(Object.values(c.shop.deals).filter(Boolean).length,n)
- const i=Object.keys(c.shop.deals)[0];if(i!=null){c.energy=80;const cash=c.cash;assert.ok(shopAction(c,'buyShoot'+i));assert.ok(c.cash>cash);assert.equal(c.energy,65);assert.equal(shopAction(c,'buyShoot'+i),false)}
+ const i=Object.keys(c.shop.deals)[0];if(i!=null){c.energy=80;const cash=c.cash;assert.equal(shopAction(c,'buyShoot'+i),false);assert.equal(c.cash,cash);assert.equal(c.energy,80)}
  const html=shopPanel(c);assert.doesNotMatch(html,/undefined|NaN/);assert.match(html,/Garderoba/)
 })
 test('v48: the wardrobe is part of the collection',()=>{

@@ -5145,10 +5145,10 @@ Wkręty|Schroefnoppen
 W deszczu i na śniegu technika +8, szybkość|In regen en sneeuw techniek +8, snelheid
 na suchym bez premii|op een droog veld geen bonus
 Opanowanie +3 na wyjeździe|Kalmte +3 in uitduels
-Zajęcia z drużyną za 8% energii|Teamactiviteiten voor 8% energie
+Podania w kole za 10% energii|Rondo voor 10% energie
 Klub zniesie jedną odmowę więcej w negocjacjach|De club slikt één weigering meer bij onderhandelingen
 Kibice +1 po twoim golu|Fans +1 na jouw goal
-Sesja sponsora za 10% energii|Sponsorshoot voor 10% energie
+Brak reklamy|Geen reclame
 Sponsorzy +1 po wygranej|Sponsors +1 na een zege
 Więź z Igorem słabnie dopiero po 14 meczach|De band met Igor zakt pas na 14 wedstrijden
 Morale +2 po porażce|Moraal +2 na een nederlaag
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Overige onderscheidingen
 Wpływy, wydatki i twój pierwszy klub|Inkomsten, uitgaven en je eerste club
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Elk niveau geeft je voorgoed +1 punt vaardigheid bij zo’n actie, op een schaal tot 100. De balk groeit door geslaagde acties in wedstrijden, en een goal telt dubbel. Er zijn 5 niveaus, dus het hoogste wat je krijgt is +5.
 Najwyższy poziom|Hoogste niveau
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Voor elke wedstrijd heb je twee kansen. Gebruik ze allebei, één of geen.
+Jedna okazja przed każdym meczem.|Eén kans voor elke wedstrijd.
 Bez gry, od razu|Zonder spel, meteen
 Minigra, pół minuty|Minigame, halve minuut
 Minigra|Minigame

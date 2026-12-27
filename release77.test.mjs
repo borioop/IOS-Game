@@ -60,7 +60,6 @@ const r=(o={})=>({score:[1,0],goals:0,assists:0,rating:6,...o})
 test('v77: a sponsor signs for twenty matches, with twice the target and twice the bonus',()=>{
  const c=player();assert.equal(span77,20)
  assert.match(row(c,'buyDeal0').detail,/Występy 0\/16/);assert.ok(shopAction(c,'buyDeal0'));assert.equal(c.shop.deals[0],20);assert.equal(row(c,'buyDeal0').lock,'Mecze: 20')
- assert.match(row(c,'buyShoot0').detail,/cztery wypłaty z góry/)
  let bonus=[]
  for(let k=0;k<19;k++){c.ties[4]=70;const m=r();shopRound(c,m);if(m.campaigns)bonus.push([k+1,m.campaigns[0][1],c.report?.sponsorPay])}
  assert.equal(bonus.length,1);assert.equal(bonus[0][0],16);assert.equal(c.shop.deals[0],1);c.ties[4]=70;shopRound(c,r());assert.equal(c.shop.deals[0],undefined);assert.equal(c.shop.span77[0],undefined)
@@ -69,7 +68,7 @@ test('v77: a sponsor signs for twenty matches, with twice the target and twice t
 })
 test('v77: a contract signed before keeps its ten matches, target and bonus',()=>{
  const c=player();c.shop.deals={0:6};c.shop.targets={0:4};c.shop.names={0:'Ziarno • piekarnia'}
- assert.match(row(c,'buyDeal0').detail,/Występy 4\/8/);assert.match(row(c,'buyShoot0').detail,/dwie wypłaty z góry/)
+ assert.match(row(c,'buyDeal0').detail,/Występy 4\/8/)
  const paid=[];for(let k=0;k<6;k++){c.ties[4]=70;const m=r();shopRound(c,m);if(m.campaigns)paid.push(k)}
  assert.deepEqual(paid,[3]);assert.equal(c.shop.deals[0],undefined)
  assert.ok(shopAction(c,'buyDeal0'));assert.equal(c.shop.deals[0],20)
@@ -79,6 +78,6 @@ test('v77: the new words are in English too',()=>{
  try{
   assert.match(say44('Wynik pierwszego meczu'),/First leg/);assert.match(say44('Pierwszy mecz'),/First leg/)
   const c=player(),group=catalog(c).find(g=>g.title==='Sponsorzy');assert.match(group.help,/20 meczów/);assert.match(say44(group.help),/20 matches/)
-  shopAction(c,'buyDeal0');assert.doesNotMatch(say44(row(c,'buyShoot0').detail),/[ąćęłńóśźż]|wypłaty/)
+  shopAction(c,'buyDeal0');assert.doesNotMatch(say44(row(c,'buyDeal0').detail),/[ąćęłńóśźż]|wypłaty/)
  }finally{set44('pl','PLN')}
 })

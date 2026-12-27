@@ -58,12 +58,11 @@ const fs=require('node:fs')
  })
  assert.ok(layout.wide<=0);assert.deepEqual(layout.clipped,[])
  assert.ok(layout.tabs>=44&&layout.cards>=8&&layout.between>=45,JSON.stringify(layout))
- // An action keeps the page where it is.
- await p.locator('[data-id=social]').scrollIntoViewIfNeeded()
- const y=await p.evaluate(()=>scrollY)
- await p.tap('[data-id=social]')
- assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<4)
- assert.ok(await p.isDisabled('[data-id=social]'))
+ // An action keeps the player in the chapter: a card that lost its tiles comes down to him.
+ await p.locator('#part-zycie [data-id=kinfamily0]').scrollIntoViewIfNeeded()
+ await p.evaluate(()=>document.querySelector('#part-zycie [data-id=kinfamily0]').click())
+ assert.ok(await p.evaluate(()=>{const r=document.querySelector('#part-zycie').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.5}))
+ assert.equal(await p.locator('#part-zycie [data-id=kinfamily0]:enabled').count(),0)
 
  // 2. The Golden Ball of a season without a major trophy is gone, the other stays.
  await p.tap('nav [data-id=profile]')

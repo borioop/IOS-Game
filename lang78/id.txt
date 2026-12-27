@@ -5145,10 +5145,10 @@ Wkręty|Pul panjang
 W deszczu i na śniegu technika +8, szybkość|Saat hujan dan bersalju teknik +8, kecepatan
 na suchym bez premii|tanpa bonus di lapangan kering
 Opanowanie +3 na wyjeździe|Ketenangan +3 di laga tandang
-Zajęcia z drużyną za 8% energii|Aktivitas tim cukup 8% energi
+Podania w kole za 10% energii|Kucing-kucingan cukup 10% energi
 Klub zniesie jedną odmowę więcej w negocjacjach|Klub menoleransi satu penolakan lagi dalam negosiasi
 Kibice +1 po twoim golu|Suporter +1 setelah golmu
-Sesja sponsora za 10% energii|Pemotretan sponsor cukup 10% energi
+Brak reklamy|Tak ada iklan
 Sponsorzy +1 po wygranej|Sponsor +1 setelah menang
 Więź z Igorem słabnie dopiero po 14 meczach|Ikatan dengan Igor baru melemah setelah 14 laga
 Morale +2 po porażce|Semangat +2 setelah kalah
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Penghargaan lainnya
 Wpływy, wydatki i twój pierwszy klub|Pemasukan, pengeluaran, dan klub pertamamu
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Setiap level memberi +1 poin kemampuan permanen untuk aksi itu, dalam skala sampai 100. Bar naik berkat aksi sukses di laga, dan gol dihitung dua kali. Ada 5 level, jadi paling banyak kamu dapat +5.
 Najwyższy poziom|Level tertinggi
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Sebelum setiap laga ada dua kesempatan. Boleh pakai dua-duanya, satu, atau tidak sama sekali.
+Jedna okazja przed każdym meczem.|Satu kesempatan sebelum tiap laga.
 Bez gry, od razu|Tanpa game, langsung
 Minigra, pół minuty|Minigame, setengah menit
 Minigra|Minigame

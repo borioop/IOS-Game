@@ -5145,10 +5145,10 @@ Wkręty|Vissés
 W deszczu i na śniegu technika +8, szybkość|Sous la pluie et la neige, technique +8, vitesse
 na suchym bez premii|sans bonus sur terrain sec
 Opanowanie +3 na wyjeździe|Sang-froid +3 à l’extérieur
-Zajęcia z drużyną za 8% energii|Activités d’équipe pour 8% d’énergie
+Podania w kole za 10% energii|Toro pour 10% d’énergie
 Klub zniesie jedną odmowę więcej w negocjacjach|Le club tolère un refus de plus en négociation
 Kibice +1 po twoim golu|Supporters +1 après ton but
-Sesja sponsora za 10% energii|Shooting du sponsor pour 10% d’énergie
+Brak reklamy|Pas de pub
 Sponsorzy +1 po wygranej|Sponsors +1 après une victoire
 Więź z Igorem słabnie dopiero po 14 meczach|Le lien avec Igor ne faiblit qu’après 14 matchs
 Morale +2 po porażce|Moral +2 après une défaite
@@ -5834,7 +5834,7 @@ Pozostałe wyróżnienia|Autres distinctions
 Wpływy, wydatki i twój pierwszy klub|Revenus, dépenses et ton premier club
 Każdy poziom daje na stałe +1 pkt umiejętności w takiej akcji, w skali do 100. Pasek rośnie od udanych zagrań w meczach, a gol liczy się podwójnie. Poziomów jest 5, więc najwięcej dostaniesz +5.|Chaque niveau ajoute définitivement +1 pt de qualité dans ce type d’action, sur une échelle de 100. La jauge monte avec les bons gestes en match, et un but compte double. Il y a 5 niveaux, donc +5 est le maximum.
 Najwyższy poziom|Niveau maximum
-Przed każdym meczem masz dwie okazje. Możesz użyć obu, jednej albo żadnej.|Avant chaque match, tu as deux occasions. Tu peux utiliser les deux, une seule ou aucune.
+Jedna okazja przed każdym meczem.|Une occasion avant chaque match.
 Bez gry, od razu|Sans jeu, tout de suite
 Minigra, pół minuty|Mini-jeu, une demi-minute
 Minigra|Mini-jeu
