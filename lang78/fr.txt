@@ -1252,7 +1252,7 @@ Staż|Ancienneté
 Gracz|Joueur
 Bez utraty zaufania przy prośbie o transfer|Sans perte de confiance si tu demandes un transfert
 Brak klauzuli|Pas de clause
-Seria wygranych|Série au club
+Seria wygranych|Série de victoires
 Za występ|Par match
 Za każdą bramkę|Par but
 Za każdą asystę|Par passe décisive
@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|La saison démarre à pe
 siła|force
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Joue trois matchs de championnat. Les premiers recruteurs viendront ensuite.
 Kto może po mnie sięgnąć?|Qui peut venir me chercher ?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de Cristal est toujours titulaire.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de cristal est toujours titulaire.
 asysty w lidze|passes D en championnat
 Sezon bez wyróżnień|Saison sans distinction
 Premie na koniec sezonu|Primes de fin de saison
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Comment marche le temps libre ?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, avec ta compagne après 4. À zéro, le couple se sépare.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Dès 18 ans et 65 pts, vous pouvez emménager ensemble. Après deux saisons et avec 85 pts, tu peux faire ta demande. Le mariage donne 2 pts de moral après un match.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Le style de jeu change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|La personnalité change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
 Znacie się z poprzedniego klubu|Vous vous connaissez de ton ancien club
 W klubie od sezonu|Au club depuis la saison
 Zapamięta cię, gdy odejdzie do większego klubu|Il se souviendra de toi en partant dans un plus grand club
@@ -3246,7 +3246,7 @@ Mecze z premią za wygraną|Matchs avec prime de victoire
 Nowy rozdział w klubie|Nouveau chapitre dans un club
 Bliskie więzi|Liens forts
 Długie historie|Longues histoires
-Znajomość na lata|Avec le temps
+Znajomość na lata|Amitié de longue date
 Bez niecelnego podania (min. 3)|Aucune passe ratée (min. 3)
 Asysta i odbiór w meczu|Passe décisive et tacle dans un match
 Gole głową|Buts de la tête
@@ -4901,7 +4901,7 @@ Wolne w światło bramki|Coups francs cadrés
 Karne bez pudła z rzędu|Penalties réussis d’affilée
 Wygrane pięcioma golami|Victoires par cinq buts d’écart
 Wygrane finały|Finales gagnées
-Wszystkie style gry|Toutes les jauges de style
+Wszystkie style gry|Tous les styles de jeu
 Style osobowości w grze|Styles de personnalité en match
 Zawodnik meczu w jednym sezonie|Homme du match sur une saison
 Zawodnik meczu z rzędu|Homme du match d’affilée
@@ -5297,13 +5297,13 @@ Wybite daleko od bramki!|Dégagé loin du but !
 Rywal zabiera ci piłkę pod bramką|L’adversaire te chipe le ballon devant le but
 Strata pod własną bramką|Ballon perdu devant notre but
 Rywal dochodzi do strzału|L’adversaire parvient à frapper
-Wybij głową · wrzutka z lewej|Tête défensive · dégage, ça vient de gauche
-Wybij głową · wrzutka z prawej|Tête défensive · dégage, ça vient de droite
-Wybij głową|Tête défensive
-wrzutka z lewej|dégage, ça vient de gauche
-wrzutka z prawej|dégage, ça vient de droite
-Wybij głową · wrzutka|Tête défensive · dégage
-wrzutka|dégage
+Wybij głową · wrzutka z lewej|Dégage de la tête · centre de la gauche
+Wybij głową · wrzutka z prawej|Dégage de la tête · centre de la droite
+Wybij głową|Dégage de la tête
+wrzutka z lewej|centre de la gauche
+wrzutka z prawej|centre de la droite
+Wybij głową · wrzutka|Dégage de la tête · centre
+wrzutka|centre
 Wybij głową daleko od bramki albo do partnera|Dégage de la tête loin du but ou vers un partenaire
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Centre adverse venu de la gauche. Tu sautes dans ta propre surface !
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Centre adverse venu de la droite. Tu sautes dans ta propre surface !

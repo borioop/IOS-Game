@@ -772,7 +772,7 @@ Wierność klubowi|Fidelidade ao clube
 Mistrz kraju|Campeão nacional
 Mistrzostwo najwyższej ligi|Título da primeira divisão
 Korona króla strzelców|Rei da artilharia
-Zdobywca Kryształowej Piłki|Cristal
+Zdobywca Kryształowej Piłki|Bola de Cristal
 Odbiór rywala|Desarme deles
 Obrońca zamyka drogę|Zagueiro fecha a porta
 Mijasz obrońcę|Driblou o zagueiro
@@ -1252,7 +1252,7 @@ Staż|Tempo
 Gracz|Jogador
 Bez utraty zaufania przy prośbie o transfer|Sem perder confiança ao pedir transferência
 Brak klauzuli|Sem cláusula
-Seria wygranych|Sequência no clube
+Seria wygranych|Sequência de vitórias
 Za występ|Por jogo
 Za każdą bramkę|Por gol
 Za każdą asystę|Por assistência
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Como funciona o tempo livre?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre os jogos você tem uma noite livre: para a família, para um companheiro de time ou para estudar. O laço com a família enfraquece depois de 8 jogos sem se ver, com Igor depois de 10 e no namoro depois de 4. No zero, o namoro acaba.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|A partir dos 18 anos e com 65 pts, vocês podem morar juntos. Depois de duas temporadas e com 85 pts, você pode pedir a mão dela. O casamento dá 2 pts de moral depois do jogo.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|O estilo de jogo também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|A personalidade também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
 Znacie się z poprzedniego klubu|Vocês se conhecem do clube anterior
 W klubie od sezonu|No clube desde a temporada
 Zapamięta cię, gdy odejdzie do większego klubu|Vai se lembrar de você quando for para um clube maior
@@ -3246,7 +3246,7 @@ Mecze z premią za wygraną|Jogos com bicho por vitória
 Nowy rozdział w klubie|Novo capítulo no clube
 Bliskie więzi|Laços fortes
 Długie historie|Longas histórias
-Znajomość na lata|Anos depois
+Znajomość na lata|Amizade de anos
 Bez niecelnego podania (min. 3)|Sem errar passe (mín. 3)
 Asysta i odbiór w meczu|Assistência e desarme no jogo
 Gole głową|Gols de cabeça
@@ -4901,7 +4901,7 @@ Wolne w światło bramki|Cobranças de falta no gol
 Karne bez pudła z rzędu|Pênaltis seguidos sem errar
 Wygrane pięcioma golami|Vitórias por cinco gols
 Wygrane finały|Finais vencidas
-Wszystkie style gry|Todas as barras de estilo
+Wszystkie style gry|Todos os estilos de jogo
 Style osobowości w grze|Estilos de personalidade em jogo
 Zawodnik meczu w jednym sezonie|Craque do jogo em uma temporada
 Zawodnik meczu z rzędu|Craque do jogo em sequência
@@ -5297,13 +5297,13 @@ Wybite daleko od bramki!|Afastada para longe do gol!
 Rywal zabiera ci piłkę pod bramką|Roubam sua bola na frente do gol
 Strata pod własną bramką|Bola perdida na nossa área
 Rywal dochodzi do strzału|Eles conseguem finalizar
-Wybij głową · wrzutka z lewej|Cabeceio na defesa · afaste da esquerda
-Wybij głową · wrzutka z prawej|Cabeceio na defesa · afaste da direita
-Wybij głową|Cabeceio na defesa
-wrzutka z lewej|afaste da esquerda
-wrzutka z prawej|afaste da direita
-Wybij głową · wrzutka|Cabeceio na defesa · afaste
-wrzutka|afaste
+Wybij głową · wrzutka z lewej|Afaste de cabeça · cruzamento da esquerda
+Wybij głową · wrzutka z prawej|Afaste de cabeça · cruzamento da direita
+Wybij głową|Afaste de cabeça
+wrzutka z lewej|cruzamento da esquerda
+wrzutka z prawej|cruzamento da direita
+Wybij głową · wrzutka|Afaste de cabeça · cruzamento
+wrzutka|cruzamento
 Wybij głową daleko od bramki albo do partnera|Cabeceie para longe do gol ou para um companheiro
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Cruzamento deles pela esquerda. Você sobe na própria área!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Cruzamento deles pela direita. Você sobe na própria área!

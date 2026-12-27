@@ -1254,7 +1254,7 @@ Veteranía
 Jugador
 Sin perder confianza al pedir el traspaso
 Sin cláusula
-Racha en el club
+Racha de victorias
 Por partido
 Por gol
 Por asistencia
@@ -1575,7 +1575,7 @@ Echas de menos tu casa. Moral −1 tras el partido hasta que aprendas el idioma,
 ¿Cómo funciona el tiempo libre?
 Entre partidos tienes una noche libre: para los tuyos, para un compañero de equipo o para estudiar. El vínculo con la familia se enfría tras 8 partidos sin verse, con Igor tras 10 y en pareja tras 4. A cero, la relación se acaba.
 Desde los 18 años y 65 pts ya se puede vivir en pareja. Tras dos temporadas y con 85 pts puedes pedirle matrimonio. El matrimonio da 2 pts de moral tras el partido.
-El estilo de juego también cambia la vida: el Leal tiene 4 partidos más antes de que el vínculo se enfríe y el Incansable estudia sin perder energía.
+La personalidad también cambia la vida: el Leal tiene 4 partidos más antes de que el vínculo se enfríe y el Incansable estudia sin perder energía.
 Viejo conocido de tu club anterior
 En el club desde la temporada
 Se acordará de ti cuando se vaya a un club más grande
@@ -3248,7 +3248,7 @@ Partidos con prima por ganar
 Nueva etapa en un club
 Vínculos fuertes
 Historias largas
-Años después
+Amistad de años
 Sin fallar un pase (mín. 3)
 Asistencia y robo en un partido
 Goles de cabeza
@@ -4903,7 +4903,7 @@ Tiros libres a puerta
 Penaltis seguidos sin fallar
 Victorias por cinco goles
 Finales ganadas
-Todas las barras de estilo
+Todos los estilos de juego
 Estilos de personalidad usados
 Jugador del partido en una temporada
 Racha de jugador del partido
@@ -5299,13 +5299,13 @@ El rival la conserva
 El rival te la roba junto a la portería
 Pérdida junto a nuestra portería
 El rival consigue tirar
-De cabeza · despeja el centro de la izquierda
-De cabeza · despeja el centro de la derecha
-Cabezazo defensivo
-despeja, izquierda
-despeja, derecha
-Cabezazo defensivo · despeja
-despeja
+Despeja de cabeza · centro de la izquierda
+Despeja de cabeza · centro de la derecha
+Despeja de cabeza
+centro de la izquierda
+centro de la derecha
+Despeja de cabeza · centro
+centro
 Despeja de cabeza lejos de la portería o hacia un compañero
 Centro rival desde la izquierda. ¡Saltas en tu propia área!
 Centro rival desde la derecha. ¡Saltas en tu propia área!
@@ -7088,7 +7088,7 @@ Fidelidade ao clube
 Campeão nacional
 Título da primeira divisão
 Rei da artilharia
-Cristal
+Bola de Cristal
 Desarme deles
 Zagueiro fecha a porta
 Driblou o zagueiro
@@ -7568,7 +7568,7 @@ Tempo
 Jogador
 Sem perder confiança ao pedir transferência
 Sem cláusula
-Sequência no clube
+Sequência de vitórias
 Por jogo
 Por gol
 Por assistência
@@ -7889,7 +7889,7 @@ Você sente saudade de casa. Moral −1 depois do jogo até aprender o idioma, t
 Como funciona o tempo livre?
 Entre os jogos você tem uma noite livre: para a família, para um companheiro de time ou para estudar. O laço com a família enfraquece depois de 8 jogos sem se ver, com Igor depois de 10 e no namoro depois de 4. No zero, o namoro acaba.
 A partir dos 18 anos e com 65 pts, vocês podem morar juntos. Depois de duas temporadas e com 85 pts, você pode pedir a mão dela. O casamento dá 2 pts de moral depois do jogo.
-O estilo de jogo também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
+A personalidade também muda a vida: o Leal tem 4 jogos a mais antes de o laço enfraquecer, e o Operário estuda sem perder energia.
 Vocês se conhecem do clube anterior
 No clube desde a temporada
 Vai se lembrar de você quando for para um clube maior
@@ -9562,7 +9562,7 @@ Jogos com bicho por vitória
 Novo capítulo no clube
 Laços fortes
 Longas histórias
-Anos depois
+Amizade de anos
 Sem errar passe (mín. 3)
 Assistência e desarme no jogo
 Gols de cabeça
@@ -11217,7 +11217,7 @@ Cobranças de falta no gol
 Pênaltis seguidos sem errar
 Vitórias por cinco gols
 Finais vencidas
-Todas as barras de estilo
+Todos os estilos de jogo
 Estilos de personalidade em jogo
 Craque do jogo em uma temporada
 Craque do jogo em sequência
@@ -11613,13 +11613,13 @@ Afastada para longe do gol!
 Roubam sua bola na frente do gol
 Bola perdida na nossa área
 Eles conseguem finalizar
-Cabeceio na defesa · afaste da esquerda
-Cabeceio na defesa · afaste da direita
-Cabeceio na defesa
-afaste da esquerda
-afaste da direita
-Cabeceio na defesa · afaste
-afaste
+Afaste de cabeça · cruzamento da esquerda
+Afaste de cabeça · cruzamento da direita
+Afaste de cabeça
+cruzamento da esquerda
+cruzamento da direita
+Afaste de cabeça · cruzamento
+cruzamento
 Cabeceie para longe do gol ou para um companheiro
 Cruzamento deles pela esquerda. Você sobe na própria área!
 Cruzamento deles pela direita. Você sobe na própria área!
@@ -13877,7 +13877,7 @@ Erfahrung
 Spieler
 Kein Vertrauensverlust, wenn du um einen Wechsel bittest
 Keine Klausel
-Serie im Verein
+Siegesserie
 Pro Einsatz
 Pro Tor
 Pro Vorlage
@@ -14198,7 +14198,7 @@ Du hast Heimweh. Moral −1 nach jedem Spiel, bis du die Sprache lernst, deine F
 Wie funktioniert die Freizeit?
 Zwischen den Spielen hast du einen freien Abend: für die Familie, für einen Mitspieler oder zum Lernen. Die Bindung zur Familie leidet nach 8 Spielen ohne Treffen, die zu Igor nach 10, eine Beziehung schon nach 4. Bei null ist die Beziehung vorbei.
 Ab 18 Jahren und 65 Punkten könnt ihr zusammenziehen. Nach zwei Saisons und mit 85 Punkten kannst du ihr einen Antrag machen. Eine Ehe bringt 2 Punkte Moral nach jedem Spiel.
-Auch dein Spielstil verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
+Auch deine Persönlichkeit verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
 Ihr kennt euch vom letzten Verein
 Im Verein seit der Saison
 Er wird an dich denken, wenn er zu einem größeren Verein geht
@@ -15871,7 +15871,7 @@ Spiele mit Siegprämie
 Neues Kapitel im Verein
 Enge Bindungen
 Lange Geschichten
-Jahre später
+Alte Bekannte
 Ohne Fehlpass (mind. 3)
 Vorlage und Ballgewinn im Spiel
 Kopfballtore
@@ -16581,8 +16581,8 @@ Ranglistenfilter
 Frisur
 Karrieren im Vergleich
 Aktuell
-Rückgang nach dem nächsten Spiel
-Rückgang in
+lässt nach dem nächsten Spiel nach
+lässt nach: noch
 Dein Personal Trainer warnt
 Nur manuell
 Wähle eine Fähigkeit, die der Spieler allein trainiert, wenn du eine Einheit auslässt.
@@ -17526,7 +17526,7 @@ Freistöße aufs Tor
 Elfmeter in Folge ohne Fehlschuss
 Siege mit fünf Toren Abstand
 Gewonnene Finals
-Alle Stilbalken
+Alle Spielstile
 Genutzte Persönlichkeitsstile
 Spieler des Spiels in einer Saison
 Spieler des Spiels in Folge
@@ -17922,12 +17922,12 @@ Weit weg vom Tor geklärt!
 Der Gegner nimmt dir vor dem Tor den Ball ab
 Ballverlust vor dem eigenen Tor
 Der Gegner kommt zum Abschluss
-Abwehrkopfball · Flanke von links
-Abwehrkopfball · Flanke von rechts
-Abwehrkopfball
+Köpf den Ball weg · Flanke von links
+Köpf den Ball weg · Flanke von rechts
+Köpf den Ball weg
 Flanke von links
 Flanke von rechts
-Abwehrkopfball · Flanke
+Köpf den Ball weg · Flanke
 Flanke
 Köpf den Ball weit weg vom Tor oder zum Mitspieler
 Gegnerische Flanke von links. Du steigst im eigenen Strafraum hoch!
@@ -20200,7 +20200,7 @@ Ancienneté
 Joueur
 Sans perte de confiance si tu demandes un transfert
 Pas de clause
-Série au club
+Série de victoires
 Par match
 Par but
 Par passe décisive
@@ -20329,7 +20329,7 @@ La saison démarre à peine. Les recruteurs se souviennent de la précédente.
 force
 Joue trois matchs de championnat. Les premiers recruteurs viendront ensuite.
 Qui peut venir me chercher ?
-Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de Cristal est toujours titulaire.
+Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de cristal est toujours titulaire.
 passes D en championnat
 Saison sans distinction
 Primes de fin de saison
@@ -20521,7 +20521,7 @@ La maison te manque. Moral −1 après chaque match tant que tu n’as pas appri
 Comment marche le temps libre ?
 Entre les matchs, tu as une soirée libre : pour tes proches, un coéquipier ou les études. Le lien avec ta famille faiblit après 8 matchs sans se voir, avec Igor après 10, avec ta compagne après 4. À zéro, le couple se sépare.
 Dès 18 ans et 65 pts, vous pouvez emménager ensemble. Après deux saisons et avec 85 pts, tu peux faire ta demande. Le mariage donne 2 pts de moral après un match.
-Le style de jeu change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
+La personnalité change aussi la vie : le Fidèle a 4 matchs de plus avant que le lien faiblisse, et le Bosseur étudie sans perdre d’énergie.
 Vous vous connaissez de ton ancien club
 Au club depuis la saison
 Il se souviendra de toi en partant dans un plus grand club
@@ -22194,7 +22194,7 @@ Matchs avec prime de victoire
 Nouveau chapitre dans un club
 Liens forts
 Longues histoires
-Avec le temps
+Amitié de longue date
 Aucune passe ratée (min. 3)
 Passe décisive et tacle dans un match
 Buts de la tête
@@ -23849,7 +23849,7 @@ Coups francs cadrés
 Penalties réussis d’affilée
 Victoires par cinq buts d’écart
 Finales gagnées
-Toutes les jauges de style
+Tous les styles de jeu
 Styles de personnalité en match
 Homme du match sur une saison
 Homme du match d’affilée
@@ -24245,13 +24245,13 @@ Dégagé loin du but !
 L’adversaire te chipe le ballon devant le but
 Ballon perdu devant notre but
 L’adversaire parvient à frapper
-Tête défensive · dégage, ça vient de gauche
-Tête défensive · dégage, ça vient de droite
-Tête défensive
-dégage, ça vient de gauche
-dégage, ça vient de droite
-Tête défensive · dégage
-dégage
+Dégage de la tête · centre de la gauche
+Dégage de la tête · centre de la droite
+Dégage de la tête
+centre de la gauche
+centre de la droite
+Dégage de la tête · centre
+centre
 Dégage de la tête loin du but ou vers un partenaire
 Centre adverse venu de la gauche. Tu sautes dans ta propre surface !
 Centre adverse venu de la droite. Tu sautes dans ta propre surface !
@@ -26530,7 +26530,7 @@ Esperienza
 Giocatore
 Nessuna perdita di fiducia se chiedi il trasferimento
 Nessuna clausola
-Serie nel club
+Serie di vittorie
 Per presenza
 Per gol
 Per assist
@@ -26851,7 +26851,7 @@ Hai nostalgia di casa. Morale −1 dopo la partita finché non impari la lingua,
 Come funziona il tempo libero?
 Fra una partita e l’altra hai una sola serata libera: per i tuoi cari, per un compagno o per lo studio. Il legame con la famiglia si indebolisce dopo 8 partite senza vedersi, con Igor dopo 10, in coppia dopo 4. A zero la storia finisce.
 Dai 18 anni e con 65 pt potete andare a vivere insieme. Dopo due stagioni e con 85 pt puoi farle la proposta. Il matrimonio dà 2 pt di morale dopo la partita.
-Lo stile di gioco cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
+La personalità cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
 Vi conoscete dal club precedente
 Nel club dalla stagione
 Si ricorderà di te quando andrà in un club più grande
@@ -28524,7 +28524,7 @@ Partite con premio vittoria
 Nuovo capitolo in un club
 Legami stretti
 Storie lunghe
-Anni dopo
+Amicizia di lunga data
 Nessun passaggio sbagliato (min. 3)
 Assist e contrasto vinto in una partita
 Gol di testa
@@ -30179,7 +30179,7 @@ Punizioni nello specchio
 Rigori di fila senza errori
 Vittorie con cinque gol di scarto
 Finali vinte
-Tutte le barre dello stile
+Tutti gli stili di gioco
 Stili di personalità usati in partita
 Migliore in campo in una stagione
 Migliore in campo di fila
@@ -30575,13 +30575,13 @@ Spazzata lontano dalla porta!
 L’avversario ti ruba palla sotto porta
 Palla persa davanti alla nostra porta
 L’avversario arriva al tiro
-Respinta di testa · spazza da sinistra
-Respinta di testa · spazza da destra
-Respinta di testa
-spazza da sinistra
-spazza da destra
-Respinta di testa · spazza
-spazza
+Respingi di testa · cross da sinistra
+Respingi di testa · cross da destra
+Respingi di testa
+cross da sinistra
+cross da destra
+Respingi di testa · cross
+cross
 Manda di testa lontano dalla porta o verso un compagno
 Cross avversario da sinistra. Salti di testa nella tua area!
 Cross avversario da destra. Salti di testa nella tua area!

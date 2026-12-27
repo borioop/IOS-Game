@@ -1252,7 +1252,7 @@ Staż|Esperienza
 Gracz|Giocatore
 Bez utraty zaufania przy prośbie o transfer|Nessuna perdita di fiducia se chiedi il trasferimento
 Brak klauzuli|Nessuna clausola
-Seria wygranych|Serie nel club
+Seria wygranych|Serie di vittorie
 Za występ|Per presenza
 Za każdą bramkę|Per gol
 Za każdą asystę|Per assist
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Come funziona il tempo libero?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Fra una partita e l’altra hai una sola serata libera: per i tuoi cari, per un compagno o per lo studio. Il legame con la famiglia si indebolisce dopo 8 partite senza vedersi, con Igor dopo 10, in coppia dopo 4. A zero la storia finisce.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Dai 18 anni e con 65 pt potete andare a vivere insieme. Dopo due stagioni e con 85 pt puoi farle la proposta. Il matrimonio dà 2 pt di morale dopo la partita.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Lo stile di gioco cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|La personalità cambia anche la vita: la Bandiera ha 4 partite in più prima che un legame si indebolisca, lo Stakanovista studia senza perdere energia.
 Znacie się z poprzedniego klubu|Vi conoscete dal club precedente
 W klubie od sezonu|Nel club dalla stagione
 Zapamięta cię, gdy odejdzie do większego klubu|Si ricorderà di te quando andrà in un club più grande
@@ -3246,7 +3246,7 @@ Mecze z premią za wygraną|Partite con premio vittoria
 Nowy rozdział w klubie|Nuovo capitolo in un club
 Bliskie więzi|Legami stretti
 Długie historie|Storie lunghe
-Znajomość na lata|Anni dopo
+Znajomość na lata|Amicizia di lunga data
 Bez niecelnego podania (min. 3)|Nessun passaggio sbagliato (min. 3)
 Asysta i odbiór w meczu|Assist e contrasto vinto in una partita
 Gole głową|Gol di testa
@@ -4901,7 +4901,7 @@ Wolne w światło bramki|Punizioni nello specchio
 Karne bez pudła z rzędu|Rigori di fila senza errori
 Wygrane pięcioma golami|Vittorie con cinque gol di scarto
 Wygrane finały|Finali vinte
-Wszystkie style gry|Tutte le barre dello stile
+Wszystkie style gry|Tutti gli stili di gioco
 Style osobowości w grze|Stili di personalità usati in partita
 Zawodnik meczu w jednym sezonie|Migliore in campo in una stagione
 Zawodnik meczu z rzędu|Migliore in campo di fila
@@ -5297,13 +5297,13 @@ Wybite daleko od bramki!|Spazzata lontano dalla porta!
 Rywal zabiera ci piłkę pod bramką|L’avversario ti ruba palla sotto porta
 Strata pod własną bramką|Palla persa davanti alla nostra porta
 Rywal dochodzi do strzału|L’avversario arriva al tiro
-Wybij głową · wrzutka z lewej|Respinta di testa · spazza da sinistra
-Wybij głową · wrzutka z prawej|Respinta di testa · spazza da destra
-Wybij głową|Respinta di testa
-wrzutka z lewej|spazza da sinistra
-wrzutka z prawej|spazza da destra
-Wybij głową · wrzutka|Respinta di testa · spazza
-wrzutka|spazza
+Wybij głową · wrzutka z lewej|Respingi di testa · cross da sinistra
+Wybij głową · wrzutka z prawej|Respingi di testa · cross da destra
+Wybij głową|Respingi di testa
+wrzutka z lewej|cross da sinistra
+wrzutka z prawej|cross da destra
+Wybij głową · wrzutka|Respingi di testa · cross
+wrzutka|cross
 Wybij głową daleko od bramki albo do partnera|Manda di testa lontano dalla porta o verso un compagno
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Cross avversario da sinistra. Salti di testa nella tua area!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Cross avversario da destra. Salti di testa nella tua area!

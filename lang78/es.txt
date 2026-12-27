@@ -1252,7 +1252,7 @@ Staż|Veteranía
 Gracz|Jugador
 Bez utraty zaufania przy prośbie o transfer|Sin perder confianza al pedir el traspaso
 Brak klauzuli|Sin cláusula
-Seria wygranych|Racha en el club
+Seria wygranych|Racha de victorias
 Za występ|Por partido
 Za każdą bramkę|Por gol
 Za każdą asystę|Por asistencia
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|¿Cómo funciona el tiempo libre?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Entre partidos tienes una noche libre: para los tuyos, para un compañero de equipo o para estudiar. El vínculo con la familia se enfría tras 8 partidos sin verse, con Igor tras 10 y en pareja tras 4. A cero, la relación se acaba.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Desde los 18 años y 65 pts ya se puede vivir en pareja. Tras dos temporadas y con 85 pts puedes pedirle matrimonio. El matrimonio da 2 pts de moral tras el partido.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|El estilo de juego también cambia la vida: el Leal tiene 4 partidos más antes de que el vínculo se enfríe y el Incansable estudia sin perder energía.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|La personalidad también cambia la vida: el Leal tiene 4 partidos más antes de que el vínculo se enfríe y el Incansable estudia sin perder energía.
 Znacie się z poprzedniego klubu|Viejo conocido de tu club anterior
 W klubie od sezonu|En el club desde la temporada
 Zapamięta cię, gdy odejdzie do większego klubu|Se acordará de ti cuando se vaya a un club más grande
@@ -3246,7 +3246,7 @@ Mecze z premią za wygraną|Partidos con prima por ganar
 Nowy rozdział w klubie|Nueva etapa en un club
 Bliskie więzi|Vínculos fuertes
 Długie historie|Historias largas
-Znajomość na lata|Años después
+Znajomość na lata|Amistad de años
 Bez niecelnego podania (min. 3)|Sin fallar un pase (mín. 3)
 Asysta i odbiór w meczu|Asistencia y robo en un partido
 Gole głową|Goles de cabeza
@@ -4901,7 +4901,7 @@ Wolne w światło bramki|Tiros libres a puerta
 Karne bez pudła z rzędu|Penaltis seguidos sin fallar
 Wygrane pięcioma golami|Victorias por cinco goles
 Wygrane finały|Finales ganadas
-Wszystkie style gry|Todas las barras de estilo
+Wszystkie style gry|Todos los estilos de juego
 Style osobowości w grze|Estilos de personalidad usados
 Zawodnik meczu w jednym sezonie|Jugador del partido en una temporada
 Zawodnik meczu z rzędu|Racha de jugador del partido
@@ -5297,13 +5297,13 @@ Wybite daleko od bramki!|¡Despeje lejos del área!
 Rywal zabiera ci piłkę pod bramką|El rival te la roba junto a la portería
 Strata pod własną bramką|Pérdida junto a nuestra portería
 Rywal dochodzi do strzału|El rival consigue tirar
-Wybij głową · wrzutka z lewej|De cabeza · despeja el centro de la izquierda
-Wybij głową · wrzutka z prawej|De cabeza · despeja el centro de la derecha
-Wybij głową|Cabezazo defensivo
-wrzutka z lewej|despeja, izquierda
-wrzutka z prawej|despeja, derecha
-Wybij głową · wrzutka|Cabezazo defensivo · despeja
-wrzutka|despeja
+Wybij głową · wrzutka z lewej|Despeja de cabeza · centro de la izquierda
+Wybij głową · wrzutka z prawej|Despeja de cabeza · centro de la derecha
+Wybij głową|Despeja de cabeza
+wrzutka z lewej|centro de la izquierda
+wrzutka z prawej|centro de la derecha
+Wybij głową · wrzutka|Despeja de cabeza · centro
+wrzutka|centro
 Wybij głową daleko od bramki albo do partnera|Despeja de cabeza lejos de la portería o hacia un compañero
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Centro rival desde la izquierda. ¡Saltas en tu propia área!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Centro rival desde la derecha. ¡Saltas en tu propia área!

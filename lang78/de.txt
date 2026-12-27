@@ -1252,7 +1252,7 @@ Staż|Erfahrung
 Gracz|Spieler
 Bez utraty zaufania przy prośbie o transfer|Kein Vertrauensverlust, wenn du um einen Wechsel bittest
 Brak klauzuli|Keine Klausel
-Seria wygranych|Serie im Verein
+Seria wygranych|Siegesserie
 Za występ|Pro Einsatz
 Za każdą bramkę|Pro Tor
 Za każdą asystę|Pro Vorlage
@@ -1573,7 +1573,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|Wie funktioniert die Freizeit?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Zwischen den Spielen hast du einen freien Abend: für die Familie, für einen Mitspieler oder zum Lernen. Die Bindung zur Familie leidet nach 8 Spielen ohne Treffen, die zu Igor nach 10, eine Beziehung schon nach 4. Bei null ist die Beziehung vorbei.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|Ab 18 Jahren und 65 Punkten könnt ihr zusammenziehen. Nach zwei Saisons und mit 85 Punkten kannst du ihr einen Antrag machen. Eine Ehe bringt 2 Punkte Moral nach jedem Spiel.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Auch dein Spielstil verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Auch deine Persönlichkeit verändert dein Leben: Eine treue Seele hat 4 Spiele mehr, bevor eine Bindung leidet, und ein Arbeitstier lernt ohne Energieverlust.
 Znacie się z poprzedniego klubu|Ihr kennt euch vom letzten Verein
 W klubie od sezonu|Im Verein seit der Saison
 Zapamięta cię, gdy odejdzie do większego klubu|Er wird an dich denken, wenn er zu einem größeren Verein geht
@@ -3246,7 +3246,7 @@ Mecze z premią za wygraną|Spiele mit Siegprämie
 Nowy rozdział w klubie|Neues Kapitel im Verein
 Bliskie więzi|Enge Bindungen
 Długie historie|Lange Geschichten
-Znajomość na lata|Jahre später
+Znajomość na lata|Alte Bekannte
 Bez niecelnego podania (min. 3)|Ohne Fehlpass (mind. 3)
 Asysta i odbiór w meczu|Vorlage und Ballgewinn im Spiel
 Gole głową|Kopfballtore
@@ -3956,8 +3956,8 @@ Filtr klasyfikacji|Ranglistenfilter
 Fryzura|Frisur
 Porównanie karier|Karrieren im Vergleich
 Obecna|Aktuell
-w dół po najbliższym meczu|Rückgang nach dem nächsten Spiel
-w dół za|Rückgang in
+w dół po najbliższym meczu|lässt nach dem nächsten Spiel nach
+w dół za|lässt nach: noch
 Trener osobisty ostrzega|Dein Personal Trainer warnt
 Tylko ręcznie|Nur manuell
 Wybierz umiejętność, którą zawodnik poćwiczy sam, gdy opuścisz sesję.|Wähle eine Fähigkeit, die der Spieler allein trainiert, wenn du eine Einheit auslässt.
@@ -4901,7 +4901,7 @@ Wolne w światło bramki|Freistöße aufs Tor
 Karne bez pudła z rzędu|Elfmeter in Folge ohne Fehlschuss
 Wygrane pięcioma golami|Siege mit fünf Toren Abstand
 Wygrane finały|Gewonnene Finals
-Wszystkie style gry|Alle Stilbalken
+Wszystkie style gry|Alle Spielstile
 Style osobowości w grze|Genutzte Persönlichkeitsstile
 Zawodnik meczu w jednym sezonie|Spieler des Spiels in einer Saison
 Zawodnik meczu z rzędu|Spieler des Spiels in Folge
@@ -5297,12 +5297,12 @@ Wybite daleko od bramki!|Weit weg vom Tor geklärt!
 Rywal zabiera ci piłkę pod bramką|Der Gegner nimmt dir vor dem Tor den Ball ab
 Strata pod własną bramką|Ballverlust vor dem eigenen Tor
 Rywal dochodzi do strzału|Der Gegner kommt zum Abschluss
-Wybij głową · wrzutka z lewej|Abwehrkopfball · Flanke von links
-Wybij głową · wrzutka z prawej|Abwehrkopfball · Flanke von rechts
-Wybij głową|Abwehrkopfball
+Wybij głową · wrzutka z lewej|Köpf den Ball weg · Flanke von links
+Wybij głową · wrzutka z prawej|Köpf den Ball weg · Flanke von rechts
+Wybij głową|Köpf den Ball weg
 wrzutka z lewej|Flanke von links
 wrzutka z prawej|Flanke von rechts
-Wybij głową · wrzutka|Abwehrkopfball · Flanke
+Wybij głową · wrzutka|Köpf den Ball weg · Flanke
 wrzutka|Flanke
 Wybij głową daleko od bramki albo do partnera|Köpf den Ball weit weg vom Tor oder zum Mitspieler
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Gegnerische Flanke von links. Du steigst im eigenen Strafraum hoch!

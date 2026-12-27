@@ -775,7 +775,7 @@ Wierność klubowi|Loyalty to a club
 Mistrz kraju|National champion
 Mistrzostwo najwyższej ligi|Top league title
 Korona króla strzelców|Top scorer's crown
-Zdobywca Kryształowej Piłki|Crystal
+Zdobywca Kryształowej Piłki|Crystal Football winner
 Odbiór rywala|You're tackled
 Obrońca zamyka drogę|Defender blocks your path
 Mijasz obrońcę|You beat the defender
@@ -1255,7 +1255,7 @@ Staż|Experience
 Gracz|Player
 Bez utraty zaufania przy prośbie o transfer|No loss of trust when you ask for a transfer
 Brak klauzuli|No clause
-Seria wygranych|Streak at the club
+Seria wygranych|Winning run
 Za występ|Per appearance
 Za każdą bramkę|Per goal
 Za każdą asystę|Per assist
@@ -1576,7 +1576,7 @@ Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie
 Jak działa wolny czas?|How does free time work?
 Między meczami masz jeden wolny wieczór: dla bliskich, dla kolegi z drużyny albo na naukę. Więź z rodziną słabnie po 8 meczach bez spotkania, z Igorem po 10, a w związku po 4. Przy zerze związek się kończy.|Between matches you have one free evening: for your loved ones, for a teammate or for your studies. The bond with your family weakens after 8 matches apart, with Igor after 10 and with a partner after 4. At zero the relationship ends.
 Od 18 lat i 65 pkt możecie zamieszkać razem. Po dwóch sezonach i przy 85 pkt możesz się oświadczyć. Małżeństwo daje 2 pkt morale po meczu.|From the age of 18 and 65 pts you can move in together. After two seasons and at 85 pts you can propose. Marriage gives 2 pts of morale after a match.
-Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Your playing style changes life too: a Loyal player has 4 more matches before a bond weakens and a Workaholic studies without losing energy.
+Osobowość zmienia też życie: Lojalny ma o 4 mecze więcej, zanim więź osłabnie, a Pracoholik uczy się bez straty energii.|Your personality changes life too: a Loyal player has 4 more matches before a bond weakens and a Workaholic studies without losing energy.
 Znacie się z poprzedniego klubu|You know each other from your previous club
 W klubie od sezonu|At the club since season
 Zapamięta cię, gdy odejdzie do większego klubu|He will remember you when he leaves for a bigger club
@@ -3249,7 +3249,7 @@ Mecze z premią za wygraną|Matches with a win bonus
 Nowy rozdział w klubie|New chapter at a club
 Bliskie więzi|Close bonds
 Długie historie|Long stories
-Znajomość na lata|Years later
+Znajomość na lata|Friends for years
 Bez niecelnego podania (min. 3)|No misplaced pass (min. 3)
 Asysta i odbiór w meczu|Assist and tackle in one match
 Gole głową|Headed goals
@@ -4904,7 +4904,7 @@ Wolne w światło bramki|Free kicks on target
 Karne bez pudła z rzędu|Penalties scored in a row
 Wygrane pięcioma golami|Wins by five goals
 Wygrane finały|Finals won
-Wszystkie style gry|All style bars
+Wszystkie style gry|All playing styles
 Style osobowości w grze|Personality styles used in matches
 Zawodnik meczu w jednym sezonie|Player of the match awards in one season
 Zawodnik meczu z rzędu|Player of the match awards in a row
@@ -5300,13 +5300,13 @@ Wybite daleko od bramki!|Cleared well away from goal!
 Rywal zabiera ci piłkę pod bramką|An opponent robs you in front of your own goal
 Strata pod własną bramką|Ball lost in front of our goal
 Rywal dochodzi do strzału|An opponent gets a shot away
-Wybij głową · wrzutka z lewej|Defensive header · clear it from the left
-Wybij głową · wrzutka z prawej|Defensive header · clear it from the right
-Wybij głową|Defensive header
-wrzutka z lewej|clear it from the left
-wrzutka z prawej|clear it from the right
-Wybij głową · wrzutka|Defensive header · clear it
-wrzutka|clear it
+Wybij głową · wrzutka z lewej|Head it clear · cross from the left
+Wybij głową · wrzutka z prawej|Head it clear · cross from the right
+Wybij głową|Head it clear
+wrzutka z lewej|cross from the left
+wrzutka z prawej|cross from the right
+Wybij głową · wrzutka|Head it clear · cross
+wrzutka|cross
 Wybij głową daleko od bramki albo do partnera|Head it well away from goal or to a teammate
 Dośrodkowanie rywali z lewej. Wyskakujesz we własnym polu karnym!|Their cross from the left. You go up for it in your own box!
 Dośrodkowanie rywali z prawej. Wyskakujesz we własnym polu karnym!|Their cross from the right. You go up for it in your own box!
