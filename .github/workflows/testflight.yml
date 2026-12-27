@@ -12,11 +12,12 @@ concurrency:
   group: testflight-${{ github.sha }}
 jobs:
   send:
-    # GitHub sometimes has no free Mac of one kind, so both kinds are asked.
+    # GitHub sometimes has no free Mac of one kind, so more kinds are asked. Xcode 27
+    # is the one to send: from April 2027 Apple takes nothing older.
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, macos-26-intel]
+        mac: [xcode-27, macos-26, macos-26-intel]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
@@ -62,7 +63,7 @@ jobs:
           done
           gh release list --limit 50 --json tagName,isDraft --jq '.[]|select(.isDraft and (.tagName|startswith("testflight-")) and (.tagName|startswith("testflight-'"$GITHUB_RUN_NUMBER"'-")|not))|.tagName' | while read -r old; do gh release delete "$old" --yes || true; done || true
       - name: Wysłanie do TestFlight
-        if: steps.apple.outputs.send == 'yes' && matrix.mac == 'macos-26'
+        if: steps.apple.outputs.send == 'yes' && matrix.mac == 'xcode-27'
         env:
           TEAM: ${{ steps.apple.outputs.team }}
           KEY: ${{ steps.apple.outputs.key }}

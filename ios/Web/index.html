@@ -53038,7 +53038,7 @@ function contractPage(){
   const w=c.world,t=w.talk
   const last=w.terms||{}
   const fields=Object.keys(terms).filter(k=>k!=='clean'||c.role==='Obrońca')
-  const proof=name=>name.startsWith('Gole')?'session shot2':name.startsWith('Forma')?art36('forma'):name.startsWith('Staż')?'session shot7':name.startsWith('Gracz')?'clubArt shot5':name.startsWith('Zreal')?'session shot3':name.startsWith('Agent')?art36('agent'):art36(styles30.find(x=>name.startsWith(x.name))?.art||'osobowosc')
+  const proof=name=>name.startsWith('Gole')?'session shot2':name.startsWith('Forma')?art36('forma'):name.startsWith('Staż')?'session shot7':name.startsWith('Zawodnik meczu')?'clubArt shot5':name.startsWith('Zreal')?'session shot3':name.startsWith('Agent')?art36('agent'):art36(styles30.find(x=>name.startsWith(x.name))?.art||'osobowosc')
   const current={salary:c.salary,bonus:c.bonus,...last}
   const salary=fields.filter(k=>!['years','fee'].includes(k)).map((k,i)=>{
     const amount=(current[k]||0)+(t?.changes[k]||0)
