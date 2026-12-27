@@ -58,7 +58,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // 4. A title under the name and the drawers of medals.
   const s=structuredClone(saved);s.briefs43={done:44,run:1,best:5,last:[]};s.stage='hub'
   await load(s);await tap('profile')
-  await p.locator('.titles43 summary').click()
+  // v86: a title won just now waits with its list open and is marked as new.
+  assert.equal(await p.locator('.titles43 details[open] [data-id=title43x1] mark').count(),1)
   await p.locator('[data-id=title43x1]').tap()
   assert.equal(await p.locator('.title43').innerText().then(t=>t.toLowerCase()),'prawa ręka trenera')
   assert.ok(await p.isDisabled('[data-id=title43x14]'))
