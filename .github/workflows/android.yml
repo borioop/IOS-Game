@@ -49,6 +49,8 @@ jobs:
           # With the usual software graphics the emulator itself dies in the middle of a match.
           - {kind: phone, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: lavapipe}
           - {kind: tablet, image: 'system-images;android-36;google_apis;x86_64', device: pixel_7, gpu: lavapipe}
+          # A weak phone: two processor cores and 2 GB of memory.
+          - {kind: weak, image: 'system-images;android-34;google_apis;x86_64', device: pixel, gpu: lavapipe, ram: 2048, cores: 2}
           - {kind: old, image: 'system-images;android-26;google_apis;x86_64', device: pixel, gpu: swiftshader_indirect}
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +63,7 @@ jobs:
           tools=$ANDROID_HOME/cmdline-tools/latest/bin; export ANDROID_AVD_HOME=$HOME/avd; mkdir -p "$ANDROID_AVD_HOME"
           for i in 1 2 3; do yes | $tools/sdkmanager --install '${{ matrix.image }}' emulator platform-tools > sdk.txt 2>&1 && break; tail -3 sdk.txt; sleep 5; done
           echo no | $tools/avdmanager create avd -n game -k '${{ matrix.image }}' -d ${{ matrix.device }} --force
-          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/game.avd/config.ini"
+          printf 'hw.ramSize=${{ matrix.ram || 4096 }}\nhw.cpu.ncore=${{ matrix.cores || 4 }}\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/game.avd/config.ini"
           nohup $ANDROID_HOME/emulator/emulator -avd game -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$ANDROID_HOME/platform-tools
           adb wait-for-device

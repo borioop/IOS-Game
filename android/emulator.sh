@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs the test build on a running emulator and plays a moment of the game.
-#   android/emulator.sh <folder for pictures> phone|tablet|old
+#   android/emulator.sh <folder for pictures> phone|weak|tablet|old
 set -u
 out=$1 kind=$2 app=pl.borioop.onetouch.test main=pl.borioop.onetouch.test/pl.borioop.onetouch.MainActivity
 here=$(cd "$(dirname "$0")" && pwd)
@@ -66,6 +66,11 @@ for run in 1 2; do
   shot match$run
   adb logcat -d -s OneTouch:V | grep -q "GAME_CHECK failed" && fail "sprawdzian"
   adb shell dumpsys meminfo $app | grep -E "TOTAL PSS|TOTAL:" | head -1
+  # What Google Play counts from February 2027: anonymous memory and swap, the app and its page.
+  for one in $(adb shell ps -A -o PID,NAME | grep -E "onetouch|sandboxed_process|SandboxedProcess" | awk '{print $1}'); do
+    adb shell "su 0 cat /proc/$one/status 2>/dev/null || cat /proc/$one/status 2>/dev/null" | awk '/^Name|^RssAnon|^VmSwap/{printf "%s ",$2}END{print ""}' | awk '{printf "PAMIEC %s %d MB\n",$1,($2+$3)/1024}'
+  done
+  adb shell cat /proc/meminfo | grep -E "MemTotal|MemAvailable" | awk '{printf "%s %d MB\n",$1,$2/1024}'
   echo "emulator: $(ps -eo rss,comm | awk '/qemu/{s+=$1}END{print int(s/1024)}') MB"
   [ $run = 1 ] && stop
 done
