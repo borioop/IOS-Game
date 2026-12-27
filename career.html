@@ -11754,6 +11754,7 @@ const rules44=[
  [new RegExp('(\\d) ('+long.filter((_,i)=>i%2===0).join('|')+')(?!\\p{L})','gu'),(_,d,m)=>d+' '+long[long.indexOf(m)+1]],
  // Column heads and results: matches, won, drawn, lost, clean sheets.
  [/^(M|Z|R|P|CK)$/,t=>letters[t]],
+ [/(^|· )1\. siła ligi/g,'$1Strongest in the league'],
  [/(\d+)\. siła ligi/,(_,a)=>nth44(a)+' strongest in the league'],
  [/Na papierze jesteście na (\d+)\. miejscu z (\d+)\./,(_,a,b)=>'On paper you are '+nth44(a)+' of '+b+'.'],
  [/(\d+)\. poziom rozgrywkowy/g,(_,n)=>nth44(n)+' tier'],
