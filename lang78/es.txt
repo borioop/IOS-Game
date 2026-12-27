@@ -679,6 +679,7 @@ fory|ventaja
 Drużyna +7, morale|Equipo +7, moral
 Bez kary|Sin castigo
 Trybuna|La grada
+Derby|Derbi
 Derby są nasze|El derbi es nuestro
 Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|El del bombo, en primera fila, solo pide una cosa: que este año la ciudad vista nuestros colores.
 Gol lub asysta w wygranych derbach|Gol o asistencia en derbis ganados

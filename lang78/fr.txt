@@ -5739,7 +5739,7 @@ Leczenie|Soins
 Skróć|Écourter
 Sponsor|Sponsor
 Zdjęcia|Photos
-Zużyte|Usées
+Zużyte|Usés
 Rachunek|Facture
 Sprzęt|Matériel
 Możesz to zrobić w jednym meczu, w dwóch też się liczy.|Tu peux le faire en un seul match, mais en deux, ça compte aussi.

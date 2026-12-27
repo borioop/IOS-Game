@@ -82,9 +82,11 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 
 **Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 43 do wyboru, 1320 × 2868 (iPhone 6,9″). Te same w układzie na iPada: `appstore/galeria/ipad/pl` i `appstore/galeria/ipad/en`, 2064 × 2752 (iPad 13″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
 
+**Pozostałe języki:** ta sama dziesiątka po niemiecku, hiszpańsku, francusku, włosku i portugalsku leży w `appstore/galeria/<de|es|fr|it|pt>`, `appstore/galeria/ipad/…` i `appstore/galeria/duo/…`. Na telefonie z plakatu widać grę w tym samym języku. Hiszpański zestaw służy też stronie dla Meksyku (`es-MX`). `node ios/languages.mjs <folder>` wstawia je razem z tekstami; Apple przyjmie je dopiero przy pierwszej aktualizacji, bo wersja 1.0 czeka na sprawdzenie.
+
 Propozycja dziesiątki: `02-dotyk`, `22-najlepszy`, `01-legenda`, `05-okienko`, `06-pogoda`, `21-puchar`, `33-wybory`, `31-rodzina`, `19-derby`, `24-gablota`.
 
-Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node appstore/galeria/screens.cjs <folder>/s`, potem `node appstore/galeria/posters.cjs <folder>`. Z `PAD=1` na początku każdego polecenia powstaje zestaw na iPada. Kariera na ujęciach pochodzi z symulacji według prawdziwych zasad, a stan meczu i nagrody są ustawione do zdjęcia.
+Nowe ujęcia i grafiki: `node appstore/galeria/match.cjs <folder>/m`, `node appstore/galeria/screens.cjs <folder>/s`, potem `node appstore/galeria/posters.cjs <folder>`. Z `PAD=1` na początku każdego polecenia powstaje zestaw na iPada. Na końcu można dopisać język, na przykład `de` albo `es,pt`; bez niego powstaje wszystkie siedem. Kariera na ujęciach pochodzi z symulacji według prawdziwych zasad, a stan meczu i nagrody są ustawione do zdjęcia.
 
 ## 2. Prywatność
 
@@ -152,12 +154,12 @@ Zostało:
 
 ## 5a. Nagłówek i obrazek w wyszukiwarce (iOS 27)
 
-`appstore/naglowek` ma cztery grafiki: nagłówek strony gry (3840 × 1646) i obrazek w wynikach wyszukiwania (3840 × 2560), po polsku i po angielsku. Tworzy je `appstore/galeria/naglowek.cjs` z prawdziwych ujęć z gry. W folderze są kopie JPG, a skrypt zapisuje pliki PNG, bo nagłówek Apple przyjmuje tylko w tym formacie. Ważna część musi leżeć w środku, bo Apple przycina brzegi. Są wgrane do wersji 1.0 przez API (`appAssetLibraryImages` i `appAssetLibraryPlacements`). Nowe można wgrać bez nowej wersji gry.
+`appstore/naglowek` ma po dwie grafiki w każdym z siedmiu języków: nagłówek strony gry (3840 × 1646) i obrazek w wynikach wyszukiwania (3840 × 2560). Tworzy je `appstore/galeria/naglowek.cjs` z prawdziwych ujęć z gry. W folderze są kopie JPG, a skrypt zapisuje pliki PNG, bo nagłówek Apple przyjmuje tylko w tym formacie. Ważna część musi leżeć w środku, bo Apple przycina brzegi. Są wgrane do wersji 1.0 przez API (`appAssetLibraryImages` i `appAssetLibraryPlacements`). Nowe można wgrać bez nowej wersji gry.
 
 ## 5b. Filmy, zrzuty na składany iPhone i promowany zakup
 
-- **Filmy (App Preview):** trzy na iPhone'a i trzy na iPada, po polsku i po angielsku, po około 21 sekund: gole, podania i główki, życie poza boiskiem. Ujęcia z meczu nagrywa `appstore/filmy/nagraj.cjs` (`SHORT=1`), ekrany kariery `appstore/filmy/kariera.cjs`, a całość składa `appstore/filmy/sklep.py` w formacie Apple (H.264 High 4.0, 30 klatek, 886 × 1920 i 1200 × 1600). Plików nie ma w repozytorium, bo są duże.
-- **Zrzuty na iPhone Duo:** `appstore/galeria/duo` (2007 × 2853), ta sama dziesiątka co na zwykłym iPhonie. Apple wymaga ich od kwietnia 2027.
+- **Filmy (App Preview):** trzy na iPhone'a i trzy na iPada, po polsku i po angielsku, po około 21 sekund: gole, podania i główki, życie poza boiskiem. Ujęcia z meczu nagrywa `appstore/filmy/nagraj.cjs` (`SHORT=1`), ekrany kariery `appstore/filmy/kariera.cjs`, a całość składa `appstore/filmy/sklep.py` w formacie Apple (H.264 High 4.0, 30 klatek, 886 × 1920 i 1200 × 1600). Komplet dla jednego urządzenia i języka robi `appstore/filmy/sklep.sh <folder> <ip|pad> <język>`, także po niemiecku, hiszpańsku, francusku, włosku i portugalsku (te wejdą z pierwszą aktualizacją). Plików nie ma w repozytorium, bo są duże.
+- **Zrzuty na iPhone Duo:** `appstore/galeria/duo` (2007 × 2853), ta sama dziesiątka co na zwykłym iPhonie, w siedmiu językach. Apple wymaga ich od kwietnia 2027.
 - **Promowany zakup:** One Touch Pro ma w sklepie własny obrazek (`appstore/zakupy/pro.png`, 1024 × 1024, bez napisów) i może się pokazać w wynikach wyszukiwania. Gra przyjmuje taki zakup przez `PurchaseIntent` (`ios/Store.swift`).
 - **Zmiana strony po dodaniu do szkicu:** teksty można poprawiać, ale filmy i zrzuty dopiero po wyjęciu wersji ze szkicu wysyłki.
 

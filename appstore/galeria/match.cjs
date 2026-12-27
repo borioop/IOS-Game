@@ -1,10 +1,10 @@
-// Real pictures of the match for the App Store gallery, taken inside the app in
-// two languages: node appstore/galeria/match.cjs <folder> [pl|en] [name regexp]
+// Real pictures of the match for the App Store gallery, taken inside the app in every
+// language of the game: node appstore/galeria/match.cjs <folder> [pl|en|de,es…] [name regexp]
 // PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
 // SIZE=1366x1024 takes them on a screen of any size (naglowek.cjs).
 const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
-const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{join}=require('node:path')
-const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
+const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{join}=require('node:path'),{pick,locale,player,shoots}=require('./tongues.cjs')
+const out=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')
 ;(async()=>{
  const R=join(__dirname,'../../'),{KINDS,plan,decode}=await import(R+'scenarios.mjs'),{climate}=await import(R+'weather.mjs'),{generate}=await import(R+'match.mjs')
@@ -16,8 +16,8 @@ const web=join(__dirname,'../../ios/Web')
  const b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
-  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'})
-  const save={...star(lang==='pl'?'Jan Lis':'Alex Fox'),energy:96}
+  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:locale[lang]})
+  const save={...star(player(lang)),energy:96}
   const shot=async(name,seed,weather,act,o={})=>{
    if(only&&!only.test(name))return
    for(const s of [seed].flat()){
@@ -48,7 +48,6 @@ const web=join(__dirname,'../../ios/Web')
   // The match stands still in the very frame in which the condition is true.
   const stop=(f,when)=>f.evaluate(when=>{const test=new Function('g','c','s','W','H','return '+when),raf=window.requestAnimationFrame.bind(window);window.held=false;window.requestAnimationFrame=fn=>raf(t=>{if(window.held)return;fn(t);const g=window.game;if(test(g,g.contact?.ball,g.state,innerWidth,innerHeight)){window.held=true}})},when)
   const held=async(f,ms=9000)=>{try{await f.waitForFunction(()=>window.held,null,{timeout:ms});return true}catch{return false}}
-  const shoots=/Strza|Shot|Wolej|Volley|Głow|Head/i
   const aimed=(to,power,say)=>async t=>{const text=await aim(t,to,power);if(say&&!say.test(text))return false;await freeze(t.f);await t.p.waitForTimeout(60);await t.snap()}
   // CLEAN=1: the ball and the ground alone, without the words and signs over them.
   const clean=f=>f.evaluate(()=>{const c=CanvasRenderingContext2D.prototype,r=c.fillRect;c.fillText=()=>{};c.fillRect=function(x,y,w,h){if(h!==4)r.call(this,x,y,w,h)};const k=game.contact;if(k)k.chip67=false;for(const x of document.querySelectorAll('body *'))if(!x.querySelector('canvas')&&x.tagName!=='CANVAS')x.style.visibility='hidden'})

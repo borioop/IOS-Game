@@ -679,6 +679,7 @@ fory|vantagem
 Drużyna +7, morale|Time +7, moral
 Bez kary|Sem punição
 Trybuna|Arquibancada
+Derby|Dérbi
 Derby są nasze|O clássico é nosso
 Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|O cara do bumbo, lá na primeira fila, pede uma coisa só: que este ano a cidade vista as cores de vocês.
 Gol lub asysta w wygranych derbach|Gol ou assistência em clássicos vencidos

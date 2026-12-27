@@ -1,13 +1,14 @@
 // The life off the pitch as a film for the App Store: real screens of a career, scrolled as
-// by a finger, 30 frames a second. SIZE=443x960 VIDEO=886x1920 JEZYK=en
+// by a finger, 30 frames a second. SIZE=443x960 VIDEO=886x1920 JEZYK=en (or pl, de, es, fr, it, pt)
 // node appstore/filmy/kariera.cjs <out.mp4>
 const {chromium,devices}=require('playwright'),{readFileSync,renameSync}=require('node:fs'),{join}=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events')
+const {locale,player,coin}=require('../galeria/tongues.cjs')
 const two=v=>v.split('x').map(Number),[W,H]=two(process.env.SIZE||'443x960'),[VW,VH]=two(process.env.VIDEO||'886x1920'),lang=process.env.JEZYK||'en',out=process.argv[2],FPS=30
 const root=join(__dirname,'../..'),web=join(root,'ios/Web'),R=root+'/'
 ;(async()=>{
  const {star,spell}=await import('../galeria/career.mjs'),{script49}=await import(R+'script49.mjs'),{ask49}=await import(R+'events49.mjs'),{negotiate}=await import(R+'contracts.mjs'),{team,upcoming}=await import(R+'world.mjs')
- const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch(),name=lang==='pl'?'Jan Lis':'Alex Fox'
- const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:VW/W,locale:lang==='pl'?'pl-PL':'en-GB'}),p=await x.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log(e.message))
+ const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch(),name=player(lang)
+ const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:VW/W,locale:locale[lang]}),p=await x.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log(e.message))
  await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
  const base=star(name),veteran=star(name,8,4,8),w=base.world
  const asked=structuredClone(base);spell(asked,1);delete asked.story;asked.stage='report';asked.story=ask49(asked,asked.report,script49.findIndex(e=>e.key==='trzeci-gol'));asked.reportStep='decision'
@@ -15,7 +16,7 @@ const root=join(__dirname,'../..'),web=join(root,'ios/Web'),R=root+'/'
  const cup=structuredClone(base);cup.stage='report';cup.report={score:[2,1],rating:8.7,goals:2,assists:1,actions:[],skipped:false};const ids=[w.me,upcoming(base).opponent];cup.scenes52=[{kind:'cup',name:'Puchar kraju · Anglia',season:base.season,teams:ids.map(team),ids,mine:0,score:[2,1],goals:2,assists:1,rating:8.7}]
  const tmp=out.replace('.mp4','.part.mp4'),enc=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',String(FPS),'-i','-','-vf','scale='+VW+':'+VH+':flags=lanczos,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','14',tmp],{stdio:['pipe','inherit','inherit']}),closed=once(enc,'close')
  const cdp=await x.newCDPSession(p);let frames=0
- const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(lang==='pl'?'PLN':'EUR');localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang]);await p.goto('http://game.test/')}
+ const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang,coin])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(coin);localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang,coin(lang)]);await p.goto('http://game.test/')}
  const ready=async(fresh)=>{await p.evaluate(()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');document.querySelectorAll('.rewardToast').forEach(e=>e.remove());if(!document.querySelector('#finger')){const d=document.createElement('div');d.id='finger';d.style.cssText='position:fixed;z-index:9999;left:0;top:0;width:56px;height:56px;margin:-28px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#ffffffd9 0 38%,#ffffff59 40% 68%,#0000 70%)';document.documentElement.append(d)}});await p.waitForTimeout(650);await p.evaluate(fresh=>document.getAnimations().forEach(a=>{a.pause();if(fresh)a.currentTime=0}),fresh)}
  // One frame: the page moves on by exactly 1/30 s.
  const shoot=async(y,dot)=>{

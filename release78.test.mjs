@@ -66,3 +66,6 @@ test('v78: every country and league has a crest of two or three letters',()=>{
  for(const k of tongues78){set44(k,'EUR');for(const x of countries){const n=typeof x==='string'?x:x[0];assert.match(crest44(n),/^[\p{L}]{1,3}$/u,k+' '+n)}}
  set44('pl','PLN')
 })
+test('long German names in the cabinet break with a hyphen',()=>{
+ assert.match(readFileSync(new URL('./hub.template',import.meta.url),'utf8'),/html\[lang=de\] \.tile52 b\{[^}]*hyphens:auto/)
+})

@@ -1,7 +1,7 @@
 # Films for the App Store page (App Preview): moments recorded by nagraj.cjs and the
 # life off the pitch by kariera.cjs, joined as Apple asks: H.264 High 4.0, 30 frames,
 # 10-12 Mb/s, stereo AAC 256 kb/s, 15-30 seconds.
-# python3 appstore/filmy/sklep.py <folder with recordings> <out> [ip|pad] [en|pl]
+# python3 appstore/filmy/sklep.py <folder with recordings> <out> [ip|pad] [en|pl|de|es|fr|it|pt]
 import subprocess, sys, os, json
 S,OUT,kind,lang=sys.argv[1:5];R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../')
 os.makedirs(OUT,exist_ok=True);clip=lambda c:f'{S}/{kind}-{lang}/{c}.mp4';snd=R+'ios/Web/sounds/'

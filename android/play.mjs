@@ -8,7 +8,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client,app,play} from './google.mjs'
-import {locales,tongues,pages,title,short,full,details,pictures} from './page.mjs'
+import {tongues,pages,title,short,full,details,pictures} from './page.mjs'
 import {products} from '../ios/products.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=play+'androidpublisher/v3/applications/'+app,up=play+'upload/androidpublisher/v3/applications/'+app
 
@@ -34,7 +34,7 @@ export const page=(ask,say=()=>{},file=f=>readFileSync(join(root,'appstore/play'
     await ask(api+'/edits/'+id+'/listings/'+language,'PUT',{language,title:title(text),shortDescription:short[text],fullDescription:full(text)})
     say(language)
   }
-  for(const [language,lang] of locales){
+  for(const [language,lang] of tongues){
     for(const [kind,files] of Object.entries(pictures(lang))){
       await ask(api+'/edits/'+id+'/listings/'+language+'/'+kind,'DELETE')
       // The photographs behind the screens of the game were painted by a computer, and Google asks about that.
@@ -58,7 +58,7 @@ export async function sell(ask,say=()=>{}){
     say(p.sku+' '+p.price+' zł, krajów: '+regions.length)
   }
 }
-export const news={en:'Your career starts here.',pl:'Twoja kariera zaczyna się tutaj.'}
+export const news={en:'Your career starts here.',pl:'Twoja kariera zaczyna się tutaj.',es:'Tu carrera empieza aquí.',pt:'Sua carreira começa aqui.',de:'Deine Karriere beginnt hier.',fr:'Ta carrière commence ici.',it:'La tua carriera comincia qui.'}
 // Before its first review an app takes only drafts from a program: then the owner presses
 // the last button in Play Console.
 export const send=async(ask,file,track='internal',say=()=>{},map)=>{
@@ -71,7 +71,7 @@ export const send=async(ask,file,track='internal',say=()=>{},map)=>{
 const put=(ask,file,track,say,map,status)=>edit(ask,async id=>{
   const {versionCode}=await ask(up+'/edits/'+id+'/bundles?uploadType=media','POST',file,'application/octet-stream')
   if(map)await ask(up+'/edits/'+id+'/apks/'+versionCode+'/deobfuscationFiles/proguard?uploadType=media','POST',map,'application/octet-stream')
-  await ask(api+'/edits/'+id+'/tracks/'+track,'PUT',{track,releases:[{versionCodes:[String(versionCode)],status,releaseNotes:locales.map(([language,lang])=>({language,text:news[lang]}))}]})
+  await ask(api+'/edits/'+id+'/tracks/'+track,'PUT',{track,releases:[{versionCodes:[String(versionCode)],status,releaseNotes:tongues.map(([language,lang])=>({language,text:news[lang]}))}]})
   say('Wersja '+versionCode+' → '+track)
   return versionCode
 })

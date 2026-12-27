@@ -10,7 +10,7 @@ test('App Store texts fit the limits of Apple and come in the right language',()
   assert.match(pl.description,/^Zaczynasz.*zmyśleni\.$/s);assert.match(en.description,/^You start.*fictional\.$/s)
 })
 test('App Store page: ten pictures a set in the agreed order, and a second run adds nothing',async()=>{
-  for(const [,folder] of sizes)for(const l of ['pl','en'])for(const n of ten)assert.equal(readdirSync(new URL('../'+folder+l,import.meta.url)).filter(f=>f.startsWith(n+'-')).length,1)
+  for(const [,folder] of sizes)for(const l of ['pl','en','de','es','fr','it','pt'])for(const n of ten)assert.equal(readdirSync(new URL('../'+folder+l,import.meta.url)).filter(f=>f.startsWith(n+'-')).length,1)
   const db={},put=(t,x)=>((db[t]??=[]).push(x),x);let id=0,sent=0
   put('appStoreVersions',{id:'V',attributes:{versionString:'1.0',appVersionState:'PREPARE_FOR_SUBMISSION'}});put('appInfos',{id:'I',attributes:{state:'PREPARE_FOR_SUBMISSION'}})
   put('appStoreVersionLocalizations',{id:'L0',home:'V',attributes:{locale:'en-GB'}})

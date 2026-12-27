@@ -1,10 +1,10 @@
-// Real screens of the career for the App Store gallery, in two languages:
-// node appstore/galeria/screens.cjs <folder> [pl|en] [name regexp]
+// Real screens of the career for the App Store gallery, in every language of the game:
+// node appstore/galeria/screens.cjs <folder> [pl|en|de,es…] [name regexp]
 // PAD=1 takes the pictures on an iPad 13″ instead of an iPhone 6.9″.
 // SIZE=669x951 takes them on a screen of any size, such as the open iPhone Duo.
 const pad=!!process.env.PAD,[W,H]=process.env.SIZE?process.env.SIZE.split('x').map(Number):pad?[1032,1376]:[440,956]
-const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path')
-const out=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
+const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require('node:fs'),{join}=require('node:path'),{pick,locale,player,coin}=require('./tongues.cjs')
+const out=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=join(__dirname,'../../ios/Web')
 ;(async()=>{
  const {star,young,spell}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team,upcoming}=await import('../../world.mjs')
@@ -12,14 +12,14 @@ const web=join(__dirname,'../../ios/Web')
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
-  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:lang==='pl'?'pl-PL':'en-GB'}),p=await x.newPage(),name=lang==='pl'?'Jan Lis':'Alex Fox'
+  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:dpr,locale:locale[lang]}),p=await x.newPage(),name=player(lang)
   p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log(lang,e.message))
   await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
-  const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(lang==='pl'?'PLN':'EUR');localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang]);await p.goto('http://game.test/');await p.waitForSelector('main');await p.waitForTimeout(700)}
+  const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang,coin])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(coin);localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang,coin(lang)]);await p.goto('http://game.test/');await p.waitForSelector('main');await p.waitForTimeout(700)}
   const base=star(name),veteran=star(name,8,4,8),kid=young(name,3),still=async()=>{for(let y=-1,n;y!==(n=await p.evaluate(()=>scrollY));y=n)await p.waitForTimeout(350)}
   const shot=async(n,c,act)=>{
    if(only&&!only.test(n))return
-   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png')});console.log('ok',lang,n)}
+   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png'),style:'.primary:before,[data-id=kickoff]:before{display:none!important}'});console.log('ok',lang,n)}
    catch(e){console.log(lang,n,e.message.split('\n')[0])}
   }
   // A place on the page put under the top edge, or under the bar of the club.

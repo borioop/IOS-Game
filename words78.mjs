@@ -6277,6 +6277,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} goles en {2} partidos. Números así no pasan desapercibidos.
 miejsce {#} lub wyżej|puesto {1} o mejor
 regeneracja {#}%|recup. {1}%
+Derby|Derbi
 Rzut wolny dla nas, {#} metrów od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
 Rzut wolny dla nas, {#} metry od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
 Bramkarz rywali wyszedł daleko przed bramkę. Masz piłkę, {#} metrów!|El portero rival está muy adelantado. ¡Tienes el balón a {1} metros!
@@ -12591,6 +12592,7 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 {#} gole w {#} meczach. Takich liczb nie da się przeoczyć.|{1} gols em {2} jogos. Números assim não passam despercebidos.
 miejsce {#} lub wyżej|{1o} lugar ou melhor
 regeneracja {#}%|recup. {1}%
+Derby|Dérbi
 Piłka trafia do ciebie {#} {} od bramki.|A bola vem para você a {1} metros do gol.
 Rywale doskakują, a piłka trafia do ciebie {#} {} od bramki.|Eles chegam na marcação, e a bola vem para você a {1} metros do gol.
 Rzut wolny dla nas, {#} {} od bramki.|Falta para nós, a {1} metros do gol.
@@ -24687,7 +24689,7 @@ Soins
 Écourter
 Sponsor
 Photos
-Usées
+Usés
 Facture
 Matériel
 Tu peux le faire en un seul match, mais en deux, ça compte aussi.

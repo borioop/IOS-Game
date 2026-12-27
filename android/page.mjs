@@ -4,10 +4,9 @@ import {readFileSync} from 'node:fs'
 import {languages} from '../ios/languages.mjs'
 import {texts} from '../ios/store.mjs'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
-// Pictures come in these two languages, purchases in all the languages of the game.
-export const locales=[['en-US','en'],['pl-PL','pl']]
-export const tongues=[...locales,['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it']]
-// The languages of the page. Google shows the pictures of en-US wherever a language has none.
+// Pictures, purchases and news come in all the languages of the game.
+export const tongues=[['en-US','en'],['pl-PL','pl'],['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it']]
+// The languages of the page. Google shows the pictures of en-US on the page in en-GB.
 export const pages=[['en-US','en-US'],['pl-PL','pl'],['en-GB','en'],['de-DE','de-DE'],['fr-FR','fr-FR'],['es-ES','es-ES'],['es-419','es-MX'],['it-IT','it'],['pt-BR','pt-BR']]
 // The same names as in the App Store.
 export const title=lang=>languages.find(l=>l.locale===lang)?.name||texts().find(l=>l.locale===({en:'en-GB'}[lang]||lang)).name

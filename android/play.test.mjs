@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {pass} from './google.mjs'
-import {full,short,title,pictures,locales,pages} from './page.mjs'
+import {full,short,title,pictures,tongues,pages} from './page.mjs'
 import {page,sell,send,goods} from './play.mjs'
 import {sheets,zip,link} from './games.mjs'
 import {awards57,tables57} from '../center57.mjs'
@@ -31,7 +31,7 @@ test('the texts fit the page and never mention the other shop',()=>{
   }
 })
 test('every picture of the page exists and has the size Google wants',()=>{
-  for(const [,lang] of locales)for(const [kind,files] of Object.entries(pictures(lang)))for(const f of files){
+  for(const [,lang] of tongues)for(const [kind,files] of Object.entries(pictures(lang)))for(const f of files){
     const at=here('../appstore/play/'+f);assert.ok(existsSync(at),f);assert.ok(statSync(at).size<8e6,f)
     if(kind==='icon')assert.ok(statSync(at).size<1048576)
   }
@@ -40,7 +40,7 @@ const robot=answers=>{const calls=[];return [calls,async(url,method='GET',body)=
 test('the page goes out as one change, and nothing stays behind after a mistake',async()=>{
   const [calls,ask]=robot((m,u)=>u==='/edits'?{id:'7'}:{});await page(ask,()=>{},()=>new Uint8Array(1))
   assert.deepEqual(calls[0].slice(0,2),['POST','/edits']);assert.deepEqual(calls.at(-1).slice(0,2),['POST','/edits/7:commit'])
-  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,2*(2+8+6+6));assert.deepEqual(calls.filter(c=>c[0]==='PUT'&&c[2].fullDescription).map(c=>c[2].language),pages.map(p=>p[0]))
+  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,tongues.length*(2+8+6+6));assert.deepEqual(calls.filter(c=>c[0]==='PUT'&&c[2].fullDescription).map(c=>c[2].language),pages.map(p=>p[0]))
   const [bad,worse]=robot((m,u)=>u==='/edits'?{id:'7'}:u.endsWith('/details')?Error('no'):{})
   await assert.rejects(page(worse,()=>{},()=>new Uint8Array(1)),/no/);assert.deepEqual(bad.at(-1).slice(0,2),['DELETE','/edits/7'])
 })
@@ -56,7 +56,7 @@ test('four goods, with our own price in Poland and prices of Google elsewhere',a
 test('a version goes to the testers with a word about it',async()=>{
   const [calls,ask]=robot((m,u)=>u==='/edits'?{id:'7'}:u.includes('/bundles')?{versionCode:7001}:{})
   assert.equal(await send(ask,new Uint8Array(2),'internal'),7001)
-  const track=calls.find(c=>c[1]==='/edits/7/tracks/internal')[2];assert.deepEqual(track.releases[0].versionCodes,['7001']);assert.equal(track.releases[0].releaseNotes.length,2)
+  const track=calls.find(c=>c[1]==='/edits/7/tracks/internal')[2];assert.deepEqual(track.releases[0].versionCodes,['7001']);assert.deepEqual(track.releases[0].releaseNotes.map(n=>n.language).sort(),tongues.map(t=>Array.isArray(t)?t[0]:t.locale||t).sort());assert.ok(track.releases[0].releaseNotes.every(n=>n.text.length>10&&n.text.length<=500))
 })
 test('44 achievements in the shape Google reads',()=>{
   const s=sheets(),meta=s['AchievementsMetadata.csv'].map(x=>x.split(','))

@@ -1,11 +1,11 @@
 // Records chosen moments of the real match, 1080 x 1920, 60 frames a second, with the
 // sound of the game: node appstore/filmy/nagraj.cjs <moves.json> <folder> [worker] [workers]
-// JEZYK=pl records the Polish game, ONLY=regexp chosen moments.
+// JEZYK=pl records the Polish game (or de, es, fr, it, pt), ONLY=regexp chosen moments.
 // SIZE=443x960 VIDEO=886x1920 SHORT=1 records for the App Store: another screen, 30 frames
 // a second and no replay.
 // The match runs on a clock of its own, so every frame and every sound is exact.
 const {chromium}=require('playwright'),{mkdirSync,readFileSync,writeFileSync,existsSync,rmSync,renameSync}=require('node:fs'),{join}=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events')
-const two=(v,d)=>v?v.split('x').map(Number):d,[W,H]=two(process.env.SIZE,[405,720]),[VW,VH]=two(process.env.VIDEO,[1080,1920]),SHORT=!!process.env.SHORT,FPS=60,[moves,out,me=0,all=1]=process.argv.slice(2).map((x,i)=>i>1?Number(x):x),ONLY=process.env.ONLY&&new RegExp(process.env.ONLY),PL=process.env.JEZYK==='pl'
+const two=(v,d)=>v?v.split('x').map(Number):d,[W,H]=two(process.env.SIZE,[405,720]),[VW,VH]=two(process.env.VIDEO,[1080,1920]),SHORT=!!process.env.SHORT,FPS=60,[moves,out,me=0,all=1]=process.argv.slice(2).map((x,i)=>i>1?Number(x):x),ONLY=process.env.ONLY&&new RegExp(process.env.ONLY),lang=process.env.JEZYK||'en',{locale,player}=require('../galeria/tongues.cjs')
 const web=join(__dirname,'../../ios/Web'),R=join(__dirname,'../../')
 // Runs inside the match before its own code.
 const clock=()=>{
@@ -49,15 +49,15 @@ const clock=()=>{
  mkdirSync(out,{recursive:true})
  const app=readFileSync(join(web,'index.html'),'utf8').replace("'match.html'","'match.html?debug'")
  const match=readFileSync(join(web,'match.html'),'utf8').replace(/Math\.min\(2,\s*devicePixelRatio\)/,'devicePixelRatio').replace('</head>','<style>:root{--top45:46px!important}#next,body.replaying output{visibility:hidden!important}</style></head>')
- const b=await chromium.launch(),career={...star(PL?'Jan Lis':'Alex Fox',8,4,8),energy:96}
+ const b=await chromium.launch(),career={...star(player(lang),8,4,8),energy:96}
  for(const m of list){
   // Several recorders may share one folder: the first to come takes the moment.
   const mine=join(out,'.'+m.id);if(existsSync(join(out,m.id+'.mp4')))continue;try{mkdirSync(mine)}catch{continue}
-  const began=Date.now(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:VW/W,hasTouch:true,isMobile:true,locale:PL?'pl-PL':'en-GB'}),p=await x.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log(m.id,e.message))
+  const began=Date.now(),x=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:VW/W,hasTouch:true,isMobile:true,locale:locale[lang]}),p=await x.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log(m.id,e.message))
   let enc
   try{
    await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f==='match.html'?r.fulfill({body:match,contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
-   await p.goto('http://game.test/empty');await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(l);localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[career,PL?'pl':'en'])
+   await p.goto('http://game.test/empty');await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(l);localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[career,lang])
    await p.addInitScript(clock);await p.addInitScript(cfg=>{if(window===top)Object.defineProperty(window,'otMatch34',{set(){this._m=structuredClone(cfg)},get(){return this._m}})},config(m.look,m.seed))
    await p.goto('http://game.test/');await p.locator('main [data-id=play]').tap();await p.locator('[data-id=kickoff]').tap()
    const f=await (await p.waitForSelector('#arena:not([hidden])')).contentFrame()

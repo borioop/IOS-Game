@@ -1,12 +1,13 @@
-// The App Store gallery: every poster in two languages, 1320 × 2868 (iPhone 6.9").
-// node appstore/galeria/posters.cjs <folder with captures> [pl|en] [name regexp]
+// The App Store gallery, 1320 × 2868 (iPhone 6.9"): every poster in Polish and English, and
+// the ten chosen for the shops in the other languages of the game.
+// node appstore/galeria/posters.cjs <folder with captures> [pl|en|de,es…] [name regexp]
 // PAD=1 makes them 2064 × 2752 (iPad 13″) from captures taken with PAD=1.
 // DUO=1 makes them 2007 × 2853 (iPhone Duo, open) from captures taken with SIZE=669x951.
 // PLAY=1 makes them 9:16 for Google Play: 1080 × 1920, or 1620 × 2880 for tablets with PAD=1.
 // Captures come from match.cjs (<folder>/m) and screens.cjs (<folder>/s): each poster
 // shows a real picture of the game. The photographs are in appstore/art.
-const {chromium}=require('playwright'),{mkdirSync,readFileSync,readdirSync,existsSync}=require('node:fs'),{join}=require('node:path')
-const raw=process.argv[2],langs=/^(pl|en)$/.test(process.argv[3])?[process.argv[3]]:['pl','en'],only=process.argv[4]&&new RegExp(process.argv[4]),duo=!!process.env.DUO,pad=duo||!!process.env.PAD,play=!!process.env.PLAY,[W,H]=duo?[1032,1467]:play?pad?[1080,1920]:[540,960]:pad?[1032,1376]:[440,956],dpr=Number(process.env.DPR||(duo?2007/1032:play?pad?1.5:2:pad?2:3)),out=process.env.OUT||(duo?join(__dirname,'duo'):pad?join(__dirname,'ipad'):__dirname)
+const {chromium}=require('playwright'),{mkdirSync,readFileSync,readdirSync,existsSync}=require('node:fs'),{join}=require('node:path'),{pick}=require('./tongues.cjs')
+const raw=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),duo=!!process.env.DUO,pad=duo||!!process.env.PAD,play=!!process.env.PLAY,[W,H]=duo?[1032,1467]:play?pad?[1080,1920]:[540,960]:pad?[1032,1376]:[440,956],dpr=Number(process.env.DPR||(duo?2007/1032:play?pad?1.5:2:pad?2:3)),out=process.env.OUT||(duo?join(__dirname,'duo'):pad?join(__dirname,'ipad'):__dirname)
 // art: photograph and its place. tag, head: text, the line after | is lime.
 // phone: a screen in a frame [capture, left, top, width, turn]. cut: a part of a
 // screen [capture, x, y, w, h, left, top, width, turn] in points of 440 × 956.
@@ -55,6 +56,60 @@ const list=[
  {n:'41-wszystko',art:['misa','50% 50%'],pl:['Boisko · relacje · życie','Cała kariera|w twoich rękach'],en:['Pitch · relationships · life','A whole career|in your hands'],phone:[['s/relacje',-14,470,214,-9],['s/zycie',240,470,214,9],['m/zachod',98,420,244,0]]},
  {n:'42-snieg-gra',full:'m/dotyksnieg',pl:['Zima na stadionie','Każda piłka|leci inaczej'],en:['Winter football','Every ball|flies differently'],ring:[219,629],low:1}
 ]
+// The ten posters of the shops in the other languages of the game: tag, then the headline.
+const more={
+ '01':{de:['Fußball-Karriere','Vom Bolzplatz|zur Legende'],
+  es:['Carrera de fútbol','Del barrio|a la leyenda'],
+  fr:['Carrière de foot','Du terrain de village|à la légende'],
+  it:['Carriera nel calcio','Dal campetto|alla leggenda'],
+  pt:['Carreira no futebol','Da várzea|para a história']},
+ '02':{de:['Ein Ballkontakt','Triff den Ball|im perfekten Moment'],
+  es:['Un toque','Toca el balón|en el momento justo'],
+  fr:['Une touche de balle','Touche le ballon|au moment parfait'],
+  it:['Un tocco','Tocca la palla|al momento giusto'],
+  pt:['Um toque','Toque na bola|na hora certa']},
+ '05':{de:['Torschüsse','Genau|in den Winkel'],
+  es:['Tiros','Directo|a la escuadra'],
+  fr:['Frappes','En pleine|lucarne'],
+  it:['Tiri','Dritto|nel sette'],
+  pt:['Chutes','Direto|na gaveta']},
+ '06':{de:['Sonne · Gewitter · Schnee · Nebel','Jedes Spiel,|anderes Wetter'],
+  es:['Sol · tormenta · nieve · niebla','Cada partido,|un clima distinto'],
+  fr:['Soleil · orage · neige · brouillard','À chaque match|sa météo'],
+  it:['Sole · temporale · neve · nebbia','Ogni partita,|un meteo diverso'],
+  pt:['Sol · tempestade · neve · neblina','Cada jogo,|um clima diferente']},
+ '19':{de:['Derbys · Endspiele · Abstiegskampf','Manche Spiele|vergisst du nie'],
+  es:['Derbis · finales · lucha por no descender','Hay partidos|que no se olvidan'],
+  fr:['Derbys · finales · lutte pour le maintien','Des matchs|qu’on n’oublie pas'],
+  it:['Derby · finali · lotta salvezza','Certe partite|non si dimenticano'],
+  pt:['Clássicos · finais · luta contra o rebaixamento','Alguns jogos|você nunca esquece']},
+ '21':{de:['Landes- und Europapokale','Hol dir|den Pokal'],
+  es:['Copas nacionales y europeas','Levanta|la copa'],
+  fr:['Coupes nationales et européennes','Soulève|la coupe'],
+  it:['Coppe nazionali ed europee','Alza|la coppa'],
+  pt:['Copas nacionais e europeias','Levante|a taça']},
+ '22':{de:['Kristallball','Werde der Beste|der Welt'],
+  es:['Balón de Cristal','Sé el mejor|del mundo'],
+  fr:['Ballon de cristal','Deviens le meilleur|du monde'],
+  it:['Pallone di Cristallo','Diventa il migliore|del mondo'],
+  pt:['Bola de Cristal','Seja o melhor|do mundo']},
+ '24':{de:['Titel und Auszeichnungen','Füll|deine Vitrine'],
+  es:['Trofeos y premios','Llena|tu vitrina'],
+  fr:['Trophées et distinctions','Remplis|ta vitrine'],
+  it:['Trofei e riconoscimenti','Riempi|la bacheca'],
+  pt:['Troféus e prêmios','Encha|sua vitrine']},
+ '31':{de:['Privatleben','Auch deine Liebsten|warten auf dich'],
+  es:['Vida privada','Los tuyos|también te esperan'],
+  fr:['Vie privée','Tes proches|t’attendent aussi'],
+  it:['Vita privata','Anche i tuoi cari|ti aspettano'],
+  pt:['Vida pessoal','Quem você ama|também te espera']},
+ '33':{de:['Hunderte Entscheidungen','Deine Wahl|hat Folgen'],
+  es:['Cientos de decisiones','Lo que eliges|tiene consecuencias'],
+  fr:['Des centaines de décisions','Tes choix|ont des conséquences'],
+  it:['Centinaia di decisioni','Le tue scelte|hanno conseguenze'],
+  pt:['Centenas de decisões','Suas escolhas|têm consequências']}
+}
+for(const d of list)Object.assign(d,more[d.n.slice(0,2)])
 const b64=(f,t)=>'data:image/'+t+';base64,'+readFileSync(f).toString('base64')
 const root=join(__dirname,'../..'),font=f=>b64(join(root,'assets',f),'x').replace('image/x','font/woff2')
 const css=`@font-face{font-family:B;src:url(${font('barlow-condensed-latin-800-italic.woff2')})}@font-face{font-family:B;src:url(${font('barlow-condensed-latin-ext-800-italic.woff2')});unicode-range:U+0100-024F}
@@ -80,7 +135,7 @@ ${pad?`body{width:1032px;height:1376px}.shot{width:1032px;height:1376px}.text{le
   mkdirSync(join(out,lang),{recursive:true})
   const cap=s=>{const f=join(raw,s[0],lang,s.slice(2)+'.png');if(!existsSync(f))throw Error('brak '+f);return b64(f,'png')},art=n=>b64(join(root,'appstore/art',n+'.webp'),'webp')
   for(const d of list){
-   if(only&&!only.test(d.n))continue
+   if(!d[lang]||only&&!only.test(d.n))continue
    try{
     const [tag,head]=d[lang],[one,two]=head.split('|')
     let h=''

@@ -230,8 +230,7 @@ export async function fill(ask,say=console.log){
   for(const l of languages){
     await put('v1/appInfos/'+info.id+'/appInfoLocalizations?limit=50','appInfoLocalizations','appInfo',info.id,l.locale,{name:l.name,subtitle:l.subtitle,privacyPolicyUrl:privacy})
     const place=await put('v1/appStoreVersions/'+version.id+'/appStoreVersionLocalizations?limit=50','appStoreVersionLocalizations','appStoreVersion',version.id,l.locale,{description:l.description,keywords:l.keywords,promotionalText:l.promotionalText,supportUrl:help,marketingUrl:help})
-    // The United States get their own set. The other languages show the pictures of the main one.
-    if(l.locale==='en-US')await pictures(ask,place,l.locale,fetch,say)
+    await pictures(ask,place,l.locale,fetch,say)
     say(l.locale+' ok')
   }
 }
