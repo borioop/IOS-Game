@@ -7638,7 +7638,7 @@ const sky31=minute=>climate(career.seed,minute,career.place||null)
 // moves while the commentary grows underneath.
 const clubs31=career?.clubs28||[{name:career?.teams?.[0]||'Moja drużyna',colors:['#dbff41','#0b1c3a']},{name:career?.teams?.[1]||'Rywale',colors:['#ff6238','#0b1c3a']}]
 // A national team is SPA in English and HIS in Polish.
-const codes31=(career?.teams||['MY','RYW']).map((t,i)=>letters&&clubs31[i]&&t===clubs31[i].name.slice(0,3).toUpperCase()?letters.code(clubs31[i].name):t)
+const codes31=(career?.teams||['MY','RYW']).map((t,i)=>letters&&!career?.letters83&&clubs31[i]&&t===clubs31[i].name.slice(0,3).toUpperCase()?letters.code(clubs31[i].name):t)
 const marks31=[]
 let shown31=null,board31=null
 const scored31=l=>['goal','against'].includes(l.tone)&&!l.text.startsWith('Koniec meczu')

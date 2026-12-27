@@ -5733,10 +5733,17 @@ kanak|Bertrand Joris César Georges Teaonui Heimano Jean Romain Kalo Tony Richar
 }))
 // The code of the country of the phone, for the first suggestion in the creator.
 const codes83=Object.fromEntries(guests83.map(g=>[g.code,g.name]))
+// The three letters of every national team on the score bar, the same in every language, as on television. The order is the order of `nations`.
+const short83=('POL ENG ESP ITA GER FRA ALB AND ARM AUT AZE BEL BLR BIH BUL CRO CYP MNE CZE DEN EST FIN GIB GRE GEO NED IRL NIR ISL ISR KAZ KOS LIE LTU LUX LVA MKD MLT MDA NOR POR ROU SMR SRB SVK SVN SCO SUI SWE TUR UKR WAL HUN FRO '+
+ 'ARG BRA URU COL USA MEX CAN JPN KOR AUS MAR SEN NGA EGY CHI ECU PAR PER CRC PAN JAM IRN KSA QAT UZB ALG GHA CMR TUN CIV BOL VEN '+
+ 'ANG BEN BOT BFA BDI CHA COD DJI ERI SWZ ETH GAB GAM GUI GNB EQG KEN COM CGO LES LBR LBY MAD MWI MLI MTN MRI MOZ NAM NIG RSA CTA CPV RWA SEY SLE SOM SDN SSD TAN TOG UGA STP ZAM ZIM '+
+ 'AFG BHR BAN BHU BRU TPE CHN PHI GUM HKG IND IDN IRQ YEM JOR CAM KGZ PRK KUW LAO LBN MAC MDV MAS MYA MNG NEP OMA PAK PLE SGP SRI SYR TJK THA TLS TKM VIE UAE '+
+ 'AIA ATG ARU BAH BRB BLZ BER VGB CUW DMA DOM GRN GUY GUA HAI HON CAY CUB MSR NCA PUR SKN LCA VIN SLV SUR TRI TCA VIR '+
+ 'FIJ NCL NZL PNG SAM ASA TAH TGA VAN COK SOL').split(' ')
 const zones83=['EU','SA','NA','AF','AS','OC']
 const zoneNames83={EU:'Europa',SA:'Ameryka Południowa',NA:'Ameryka Północna',AF:'Afryka',AS:'Azja',OC:'Oceania'}
 
-return {guests83,names83,codes83,zones83,zoneNames83}
+return {guests83,names83,codes83,short83,zones83,zoneNames83}
 })();
 modules.tour83=(()=>{
 // v83: the seasons of the national teams on six continents. Every continent has its own
@@ -72508,8 +72515,8 @@ const {round55,missed55,refuse55} = modules.record55;
 const {round52,missed52} = modules.gala52;
 const {rest37,round37} = modules.kin37;
 const {register,scope,unavailableFor} = modules.health;
-const {guests83} = modules.nations83;
-const {simulateAbsence,camp83,firstLeg83} = modules.world;
+const {guests83,short83} = modules.nations83;
+const {simulateAbsence,camp83,firstLeg83,nations} = modules.world;
 const {leagues} = modules.season26;
 const {matchDay31,placeOf31,climate} = modules.weather;
 const {recordRound,seasonEnd} = modules.league;
@@ -72747,6 +72754,7 @@ function setup(c){
     config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
     config.clubs28=[me,opponent].map(id=>({name:team(id),colors:[info(c.world,id).color,info(c.world,id).accent]}))
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
+    if(national){config.teams=[me,opponent].map(id=>short83[nations.indexOf(team(id))]);config.letters83=true}
     if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]
     const host=game.home?me:opponent

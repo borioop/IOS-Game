@@ -19,8 +19,8 @@ import {round55,missed55,refuse55} from './record55.mjs'
 import {round52,missed52} from './gala52.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
-import {guests83} from './nations83.mjs'
-import {simulateAbsence,camp83,firstLeg83} from './world.mjs'
+import {guests83,short83} from './nations83.mjs'
+import {simulateAbsence,camp83,firstLeg83,nations} from './world.mjs'
 import {leagues} from './season26.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
@@ -258,6 +258,7 @@ export function setup(c){
     config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
     config.clubs28=[me,opponent].map(id=>({name:team(id),colors:[info(c.world,id).color,info(c.world,id).accent]}))
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
+    if(national){config.teams=[me,opponent].map(id=>short83[nations.indexOf(team(id))]);config.letters83=true}
     if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]
     const host=game.home?me:opponent

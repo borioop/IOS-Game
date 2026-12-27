@@ -198,5 +198,12 @@ kanak|Bertrand Joris César Georges Teaonui Heimano Jean Romain Kalo Tony Richar
 }))
 // The code of the country of the phone, for the first suggestion in the creator.
 export const codes83=Object.fromEntries(guests83.map(g=>[g.code,g.name]))
+// The three letters of every national team on the score bar, the same in every language, as on television. The order is the order of `nations`.
+export const short83=('POL ENG ESP ITA GER FRA ALB AND ARM AUT AZE BEL BLR BIH BUL CRO CYP MNE CZE DEN EST FIN GIB GRE GEO NED IRL NIR ISL ISR KAZ KOS LIE LTU LUX LVA MKD MLT MDA NOR POR ROU SMR SRB SVK SVN SCO SUI SWE TUR UKR WAL HUN FRO '+
+ 'ARG BRA URU COL USA MEX CAN JPN KOR AUS MAR SEN NGA EGY CHI ECU PAR PER CRC PAN JAM IRN KSA QAT UZB ALG GHA CMR TUN CIV BOL VEN '+
+ 'ANG BEN BOT BFA BDI CHA COD DJI ERI SWZ ETH GAB GAM GUI GNB EQG KEN COM CGO LES LBR LBY MAD MWI MLI MTN MRI MOZ NAM NIG RSA CTA CPV RWA SEY SLE SOM SDN SSD TAN TOG UGA STP ZAM ZIM '+
+ 'AFG BHR BAN BHU BRU TPE CHN PHI GUM HKG IND IDN IRQ YEM JOR CAM KGZ PRK KUW LAO LBN MAC MDV MAS MYA MNG NEP OMA PAK PLE SGP SRI SYR TJK THA TLS TKM VIE UAE '+
+ 'AIA ATG ARU BAH BRB BLZ BER VGB CUW DMA DOM GRN GUY GUA HAI HON CAY CUB MSR NCA PUR SKN LCA VIN SLV SUR TRI TCA VIR '+
+ 'FIJ NCL NZL PNG SAM ASA TAH TGA VAN COK SOL').split(' ')
 export const zones83=['EU','SA','NA','AF','AS','OC']
 export const zoneNames83={EU:'Europa',SA:'Ameryka Południowa',NA:'Ameryka Północna',AF:'Afryka',AS:'Azja',OC:'Oceania'}

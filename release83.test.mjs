@@ -2,10 +2,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {guests83,names83,codes83,zones83,zoneNames83} from './nations83.mjs'
+import {guests83,names83,codes83,zones83,zoneNames83,short83} from './nations83.mjs'
 import {cups83,plays83,zone83,sides83,clear83,ahead83,crown83,champs83,title83,both83,home83,golden,nationId83} from './tour83.mjs'
 import {nations,upcoming,complete,advance,team,teamData,camp83,major33} from './world.mjs'
-import {rookie,sign} from './career.mjs'
+import {rookie,sign,setup} from './career.mjs'
 import {matchDay31} from './weather.mjs'
 import {ahead63} from './last63.mjs'
 import {scene52,trophy52} from './gala52.mjs'
@@ -68,7 +68,8 @@ function career(name,years,look){
    if(w.market){advance(c);continue}
    const f=upcoming(c);assert.ok(f.date>=last,name+' '+s);last=f.date
    const day=matchDay31(c.season,f.date).toISOString().slice(0,10)
-   if(f.national){seen.push([day,f.t.name,f.stage,f.t.friendly83]);assert.notEqual(f.opponent,f.me);assert.ok(team(f.opponent));const a=ahead63(c,1)[0];assert.equal(a.opponent,f.opponent);assert.equal(a.home,f.home)}
+   if(f.national){seen.push([day,f.t.name,f.stage,f.t.friendly83]);assert.notEqual(f.opponent,f.me);assert.ok(team(f.opponent));const a=ahead63(c,1)[0];assert.equal(a.opponent,f.opponent);assert.equal(a.home,f.home)
+    if(seen.length===1){const m=setup(structuredClone(c));assert.equal(m.letters83,true);assert.deepEqual(m.teams,[f.me,f.opponent].map(id=>short83[nations.indexOf(team(id))]))}}
    else{(c.history??=[]).push({season:c.season,kind:f.t.kind,rating:8,goals:1,assists:0,score:[2,0],minutes:90});assert.equal(clear83(f.date)===f.date||!f.t.real83&&f.t.kind!=='league',true,name+' '+day+' '+f.t.name)}
    c.log=[];complete(c,{score:g%4?[2,0]:[1,2],goals:1,assists:0,rating:8,minutes:90,passes:5})
   }
@@ -112,6 +113,10 @@ test('v83: the legacy says how high it goes, and stops there',()=>{
  }
  for(let i=0;i<12;i++)shopAction(c,'buyLegacyacademy')
  assert.equal(c.shop.life.academy,10);assert.match(row('Akademia juniorów').detail,/^Poziom 10 z 10/)
+})
+test('v83: the score bar shows the letters known from television, no two countries share them',()=>{
+ assert.equal(short83.length,nations.length);assert.equal(new Set(short83).size,210);assert.ok(short83.every(x=>/^[A-Z]{3}$/.test(x)))
+ for(const [n,x] of [['Polska','POL'],['Niemcy','GER'],['Wyspy Owcze','FRO'],['Argentyna','ARG'],['Wenezuela','VEN'],['Angola','ANG'],['RPA','RSA'],['Zimbabwe','ZIM'],['Afganistan','AFG'],['Korea Południowa','KOR'],['Korea Północna','PRK'],['Zjednoczone Emiraty Arabskie','UAE'],['Anguilla','AIA'],['Wyspy Dziewicze USA','VIR'],['Fidżi','FIJ'],['Wyspy Salomona','SOL']])assert.equal(short83[nations.indexOf(n)],x,n)
 })
 test('v83: a cup won with the country shows the country, a cup of the club shows the club',()=>{
  const c=make('Senegal');c.archive=[{season:2,team:'Koziołki Poznań',honors:['Mistrzostwa Afryki','Puchar kraju · Polska']}]
