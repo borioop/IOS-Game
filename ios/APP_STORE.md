@@ -10,7 +10,7 @@ Stan na 25 grudnia 2026 r. Teksty są gotowe do wklejenia. Pola z **[…]** uzup
 | Podtytuł (30) | Piłka nożna: symulator życia | Footballer life simulator |
 | Słowa kluczowe (100 bajtów) | futbol,piłkarz,piłkarski,liga,transfer,trener,puchar,gol,mecz,strzał,karny,rzut wolny,offline | soccer,player,striker,kick,penalty,goal,shoot,league,cup,transfer,coach,academy,legend,rpg,offline |
 
-Pozostałe języki strony w sklepie (angielski dla USA, niemiecki, francuski, hiszpański dla Hiszpanii i Ameryki, włoski, portugalski) są w `ios/languages.mjs`. Każdy język ma własną nazwę po „One-Touch:”, a na telefonie gra nazywa się wszędzie One-Touch. Gra jest od wersji 78 w siedmiu językach i każdy z tych opisów mówi to na początku. Słowa kluczowe nie powtarzają słów z nazwy ani podtytułu, bo Apple liczy je osobno.
+Pozostałe języki strony w sklepie (angielski dla USA, niemiecki, francuski, hiszpański dla Hiszpanii i Ameryki, włoski, portugalski, niderlandzki, turecki, indonezyjski) są w `ios/languages.mjs`. Każdy język ma własną nazwę po „One-Touch:”, a na telefonie gra nazywa się wszędzie One-Touch. Gra jest od wersji 78 w siedmiu językach i każdy z tych opisów mówi to na początku. Słowa kluczowe nie powtarzają słów z nazwy ani podtytułu, bo Apple liczy je osobno.
 
 Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji: One Touch Pro na zawsze i trzy paczki pieniędzy do gry (rozdział 5).
 
@@ -82,7 +82,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 
 **Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 43 do wyboru, 1320 × 2868 (iPhone 6,9″). Te same w układzie na iPada: `appstore/galeria/ipad/pl` i `appstore/galeria/ipad/en`, 2064 × 2752 (iPad 13″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
 
-**Pozostałe języki:** ta sama dziesiątka po niemiecku, hiszpańsku, francusku, włosku i portugalsku leży w `appstore/galeria/<de|es|fr|it|pt>`, `appstore/galeria/ipad/…` i `appstore/galeria/duo/…`. Na telefonie z plakatu widać grę w tym samym języku. Hiszpański zestaw służy też stronie dla Meksyku (`es-MX`). `node ios/languages.mjs <folder>` wstawia je razem z tekstami; Apple przyjmie je dopiero przy pierwszej aktualizacji, bo wersja 1.0 czeka na sprawdzenie.
+**Pozostałe języki:** ta sama dziesiątka po niemiecku, hiszpańsku, francusku, włosku, portugalsku, niderlandzku, turecku i indonezyjsku leży w `appstore/galeria/<de|es|fr|it|pt|nl|tr|id>`, `appstore/galeria/ipad/…` i `appstore/galeria/duo/…`. Na telefonie z plakatu widać grę w tym samym języku. Hiszpański zestaw służy też stronie dla Meksyku (`es-MX`). `node ios/languages.mjs <folder>` wstawia je razem z tekstami; Apple przyjmie je dopiero przy pierwszej aktualizacji, bo wersja 1.0 czeka na sprawdzenie.
 
 Propozycja dziesiątki: `02-dotyk`, `22-najlepszy`, `01-legenda`, `05-okienko`, `06-pogoda`, `21-puchar`, `33-wybory`, `31-rodzina`, `19-derby`, `24-gablota`.
 

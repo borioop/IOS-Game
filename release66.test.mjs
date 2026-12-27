@@ -35,6 +35,6 @@ test('v66: the packs in the shop hold 30, 120 and 360 match wages, in both langu
  const html=shopPage63(c,{goods:[],pro:false,price:()=>''},{cashLabel:n=>n+' zł',art:()=>'',polish:true,escape:t=>t})
  for(const p of packs63)assert.ok(html.includes('<span>'+p.name),p.name)
  const packs=products.filter(p=>p.type==='CONSUMABLE');assert.deepEqual(packs.map(p=>p.words.pl[0]),['30 pensji','120 pensji','360 pensji']);assert.deepEqual(packs.map(p=>p.words.en[0]),['30 match wages','120 match wages','360 match wages'])
- for(const l of tongues)for(const [i,n] of [30,120,360].entries()){assert.ok(packs[i].words[l][0].startsWith(n+' '),l);assert.ok(packs[i].words[l][0].length<=30&&packs[i].words[l][1].length<=45,l)}
+ for(const l of tongues)for(const [i,n] of [30,120,360].entries()){assert.ok(l==='id'?packs[i].words[l][0]==='Gaji '+n+' laga':packs[i].words[l][0].startsWith(n+' '),l);assert.ok(packs[i].words[l][0].length<=30&&packs[i].words[l][1].length<=45,l)}
  set44('en','PLN');try{for(const n of [30,120,360])assert.equal(say44(n+' pensji'),n+' match wages');assert.equal(say44('najkorzystniej'),'best value')}finally{set44('pl','PLN')}
 })

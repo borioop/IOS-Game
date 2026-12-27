@@ -16,7 +16,7 @@ const css=`@font-face{font-family:B;src:url(${font('barlow-condensed-latin-800-i
  // Google rounds the corners itself.
  await i.setContent(`<body style="margin:0"><img style="display:block;width:512px;height:512px" src="${b64('appstore/logo/ikona.png','image/png')}">`);await i.waitForTimeout(200)
  await i.screenshot({path:join(out,'ikona.png')})
- for(const [lang,one,two] of [['pl','Jeden dotyk.','Cała kariera.'],['en','One touch.','A whole career.'],['de','Ein Ballkontakt.','Eine ganze Karriere.'],['es','Un toque.','Toda una carrera.'],['fr','Une touche.','Toute une carrière.'],['it','Un tocco.','Un’intera carriera.'],['pt','Um toque.','Uma carreira inteira.']].filter(x=>langs.includes(x[0]))){
+ for(const [lang,one,two] of [['pl','Jeden dotyk.','Cała kariera.'],['en','One touch.','A whole career.'],['de','Ein Ballkontakt.','Eine ganze Karriere.'],['es','Un toque.','Toda una carrera.'],['fr','Une touche.','Toute une carrière.'],['it','Un tocco.','Un’intera carriera.'],['pt','Um toque.','Uma carreira inteira.'],['nl','Één balcontact.','Een hele carrière.'],['tr','Tek dokunuş.','Koca bir kariyer.'],['id','Satu sentuhan.','Satu karier penuh.']].filter(x=>langs.includes(x[0]))){
   const p=await b.newPage({viewport:{width:1024,height:500}})
   await p.setContent(`<!doctype html><html lang="${lang}"><style>${css}</style><body><div class="art"></div><div class="shade"></div>
 <div class="phone" style="left:575px;top:66px;width:196px;transform:rotate(-7deg)"><img src="${shot(lang,'s/szatnia')}"></div><div class="phone" style="left:776px;top:34px;width:210px;transform:rotate(6deg)"><img src="${shot(lang,'m/sniegrano')}"></div>

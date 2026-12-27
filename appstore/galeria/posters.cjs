@@ -71,7 +71,7 @@ const more={
   fr:['Une touche de balle','Touche le ballon|au moment parfait'],
   it:['Un tocco','Tocca la palla|al momento giusto'],
   pt:['Um toque','Toque na bola|na hora certa'],
-  nl:['Eén balcontact','Raak de bal|op het perfecte moment'],
+  nl:['Één balcontact','Raak de bal|op het perfecte moment'],
   tr:['Tek dokunuş','Topa tam|zamanında dokun'],
   id:['Satu sentuhan','Sentuh bola|di momen yang tepat']},
  '05':{de:['Torschüsse','Genau|in den Winkel'],
