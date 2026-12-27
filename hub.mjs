@@ -1526,7 +1526,7 @@ function pickers(){
       if(search)search.oninput=()=>{
         let count=0
         for(const button of choices.querySelectorAll('button')){
-          button.hidden=!button.textContent.toLowerCase().includes(search.value.trim().toLowerCase())
+          button.hidden=!plain82(button.textContent).includes(plain82(search.value.trim()))
           if(!button.hidden)count++
         }
         choices.querySelector('p').hidden=!!count
@@ -2008,6 +2008,8 @@ function speak44(){
   keep44(c?.name)
   page44.all?.()
 }
+// A search finds Świt by "swit" and İngiltere by "ingiltere".
+function plain82(t){return t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('ı','i')}
 // v71: the Back gesture of Android. 'done': the page used it, 'leave': there is
 // nowhere to go back to, so the game goes to the background. Any other word is shown
 // first, because a match must not vanish after one careless swipe.

@@ -19,7 +19,7 @@ const people=lists.flat(2)
 const same=new Set([...people,'Instagram','Facebook','Android',...publisher51.split(' '),...teams.flatMap(t=>t[0].split(/\s+/)),
  ...'ONE TOUCH One Touch Infinity Showman Sprinter Orbit Aero U mln zł Zreal Drink Stock Pack Boot Fix Deal Hire Shoot Arrears Life Maintain Pads Bands'.split(' '),
  ...'Tier Base Legacy Marek Eryk Damian Nowak Kania Kuba Iga Witek Adrian Lena Artur Anita Nadia Bruno Maks Julia Klara Olga Nina Hania Sara Weronika Igor Kapsel Zosia Staś Zuza Maja BÓR ŚWI Polski English'.split(' '),
- ...'Vega Rocha Brandt Marchand Conti Carter Port Sokół Brzeg Hel Iskra Piła Bór Puck Świt Toruń Leon Leo Noa Luis Alex Sam Omar Tiago Max Adam Eric Emil Ian Noah Rui'.split(' ')])
+ ...'Vega Rocha Brandt Marchand Conti Vos Demir Pratama Carter Port Sokół Brzeg Hel Iskra Piła Bór Puck Świt Toruń Leon Leo Noa Luis Alex Sam Omar Tiago Max Adam Eric Emil Ian Noah Rui'.split(' ')])
 test('v44: every Polish text of the sources has an English one',()=>{
  const left=[];let now
  set44('en','PLN',(t,lost)=>{
