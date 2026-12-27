@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|La saison démarre à pe
 siła|force
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Joue trois matchs de championnat. Les premiers recruteurs viendront ensuite.
 Kto może po mnie sięgnąć?|Qui peut venir me chercher ?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.|Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de Cristal est toujours titulaire.
 asysty w lidze|passes D en championnat
 Sezon bez wyróżnień|Saison sans distinction
 Premie na koniec sezonu|Primes de fin de saison

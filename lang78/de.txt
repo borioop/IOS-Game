@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|Die neue Saison läuft g
 siła|Stärke
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Mach drei Ligaspiele. Dann tauchen die ersten Beobachter auf.
 Kto może po mnie sięgnąć?|Wer kann mich holen?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.|Über Angebote entscheiden deine Ligawerte, dein Bewertungsschnitt, das Niveau der Liga, Auszeichnungen und dein Alter. Eine OVR-Grenze gibt es nicht. Ein großer Verein kann einen Torjäger aus einer unteren Liga holen, setzt ihn aber erst mal auf die Bank. Vom OVR hängt ab, welche Rolle er dir verspricht.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Über Angebote entscheiden deine Ligawerte, dein Bewertungsschnitt, das Niveau der Liga, Auszeichnungen und dein Alter. Eine OVR-Grenze gibt es nicht. Ein großer Verein kann einen Torjäger aus einer unteren Liga holen, setzt ihn aber erst mal auf die Bank. Vom OVR hängt ab, welche Rolle er dir verspricht. Der Gewinner des Kristallballs bekommt immer einen Stammplatz.
 asysty w lidze|Vorlagen in der Liga
 Sezon bez wyróżnień|Saison ohne Auszeichnungen
 Premie na koniec sezonu|Prämien am Saisonende

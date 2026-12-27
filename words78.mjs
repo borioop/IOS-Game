@@ -1326,7 +1326,7 @@ partidos
 Relaciones en el club
 Quién cree en ti y cómo ganar confianza
 Gana confianza
-Personal
+Ocio
 Vida privada
 Una noche libre: los tuyos, el equipo o los estudios
 Finanzas
@@ -1383,7 +1383,7 @@ La nueva temporada apenas empieza. Los ojeadores recuerdan la anterior.
 fuerza
 Juega tres partidos de liga. Luego aparecerán los primeros ojeadores.
 ¿Quién puede ficharme?
-Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede fichar a un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen.
+Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede fichar a un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen. El ganador del Balón de Cristal siempre es titular.
 asistencias en liga
 Temporada sin premios
 Primas de fin de temporada
@@ -5749,7 +5749,7 @@ Cuenta cada partido que juegues hoy.
 Completa 3 pases
 Marca o asiste
 Planea tu noche libre
-En la sección Personal, más abajo: con los tuyos, con un compañero o estudiando.
+En la sección Ocio, más abajo: con los tuyos, con un compañero o estudiando.
 Haz 2 tiros a puerta
 Entrena a 3 estrellas
 Hazlo en la pestaña Entreno: tres intentos buenos de tres.
@@ -7697,7 +7697,7 @@ A temporada está só começando. Os olheiros lembram da anterior.
 força
 Jogue três partidas da liga. Aí aparecem os primeiros olheiros.
 Quem pode vir atrás de mim?
-As ofertas dependem dos números na liga, da nota média, do nível da divisão, dos prêmios e da idade. Não há OVR mínimo. Um clube grande pode vir buscar um ótimo goleador de uma liga menor, mas ele vai para o banco. O OVR define a função que prometem a você.
+As ofertas dependem dos números na liga, da nota média, do nível da divisão, dos prêmios e da idade. Não há OVR mínimo. Um clube grande pode vir buscar um ótimo goleador de uma liga menor, mas ele vai para o banco. O OVR define a função que prometem a você. O vencedor da Bola de Cristal é sempre titular.
 assistências na liga
 Temporada sem prêmios
 Bônus de fim de temporada
@@ -14006,7 +14006,7 @@ Die neue Saison läuft gerade erst an. Die Scouts erinnern sich an die letzte.
 Stärke
 Mach drei Ligaspiele. Dann tauchen die ersten Beobachter auf.
 Wer kann mich holen?
-Über Angebote entscheiden deine Ligawerte, dein Bewertungsschnitt, das Niveau der Liga, Auszeichnungen und dein Alter. Eine OVR-Grenze gibt es nicht. Ein großer Verein kann einen Torjäger aus einer unteren Liga holen, setzt ihn aber erst mal auf die Bank. Vom OVR hängt ab, welche Rolle er dir verspricht.
+Über Angebote entscheiden deine Ligawerte, dein Bewertungsschnitt, das Niveau der Liga, Auszeichnungen und dein Alter. Eine OVR-Grenze gibt es nicht. Ein großer Verein kann einen Torjäger aus einer unteren Liga holen, setzt ihn aber erst mal auf die Bank. Vom OVR hängt ab, welche Rolle er dir verspricht. Der Gewinner des Kristallballs bekommt immer einen Stammplatz.
 Vorlagen in der Liga
 Saison ohne Auszeichnungen
 Prämien am Saisonende
@@ -20329,7 +20329,7 @@ La saison démarre à peine. Les recruteurs se souviennent de la précédente.
 force
 Joue trois matchs de championnat. Les premiers recruteurs viendront ensuite.
 Qui peut venir me chercher ?
-Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet.
+Les offres dépendent de tes chiffres en championnat, de ta note moyenne, du niveau du championnat, des prix et de l’âge. Aucun seuil d’OVR. Un grand club peut venir chercher un excellent buteur d’une division inférieure, mais il le mettra sur le banc. L’OVR décide du rôle qu’on te promet. Le vainqueur du Ballon de Cristal est toujours titulaire.
 passes D en championnat
 Saison sans distinction
 Primes de fin de saison
@@ -26602,7 +26602,7 @@ presenze
 Rapporti nel club
 Chi crede in te e come guadagnarti la fiducia
 Conquista fiducia
-Privato
+Svago
 Vita privata
 Serata libera: i tuoi cari, la squadra o lo studio
 Finanze
@@ -26659,7 +26659,7 @@ La nuova stagione è appena cominciata. Gli osservatori ricordano la scorsa.
 forza
 Gioca tre partite di campionato. Poi arriveranno i primi osservatori.
 Chi può venire a prendermi?
-Le offerte dipendono da numeri in campionato, media voto, livello del torneo, premi ed età. Non c’è una soglia di OVR. Un grande club può arrivare per un bomber di categoria inferiore, ma lo metterà in panchina. L’OVR decide il ruolo che ti promettono.
+Le offerte dipendono da numeri in campionato, media voto, livello del torneo, premi ed età. Non c’è una soglia di OVR. Un grande club può arrivare per un bomber di categoria inferiore, ma lo metterà in panchina. L’OVR decide il ruolo che ti promettono. Chi vince il Pallone di Cristallo parte sempre titolare.
 assist in campionato
 Stagione senza premi
 Premi di fine stagione
@@ -31025,7 +31025,7 @@ Conta ogni tua partita di oggi.
 Completa 3 passaggi
 Segna o fai un assist
 Organizza la serata libera
-Nella sezione Privato, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
+Nella sezione Svago, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
 Fai 2 tiri in porta
 Allenamento da 3 stelle
 Fallo nella sezione Training: tre prove riuscite su tre.

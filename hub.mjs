@@ -675,7 +675,7 @@ function scouts31(){
  const numbers=c.role==='Obrońca'?count31(scout.clean,'czyste konto','czyste konta','czystych kont'):count31(scout.goals,'gol','gole','goli')+', '+count31(scout.assists,'asysta','asysty','asyst')
  return '<article class="card26 scouts31">'+panorama('rynek',mood,'Rynek transferowy','cast24')+'<div class="body26"><div class="power26"><span>Zainteresowanie</span><meter aria-hidden="true" min="0" max="100" value="'+scout.output+'"></meter><span>'+scout.output+'</span></div><p>'+(scout.games?numbers+' w lidze, '+count31(scout.games,'mecz','mecze','meczów')+'.':scout.previous==null?'Nikt cię jeszcze nie zna.':'Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.')+'</p>'+
   (clubs.length?clubs.map(o=>'<div class="watch31">'+badge26(o.id)+'<span><b>'+esc(team(o.id))+'</b><small>'+leagues[(c.world.next||c.world.divisions).findIndex(ids=>ids.includes(o.id))][0]+' · siła '+o.power+'</small></span><i>'+roles31[o.role].name+'</i></div>').join(''):'<p>Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.</p>')+
-  guide('Kto może po mnie sięgnąć?','O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.')+'</div></article>'
+  guide('Kto może po mnie sięgnąć?','O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.')+'</div></article>'
 }
 function marketPanel(){
   const w=c.world,m=w.market

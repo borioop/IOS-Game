@@ -1324,7 +1324,7 @@ występy|partidos
 Relacje w klubie|Relaciones en el club
 Kto w ciebie wierzy i jak zbudować zaufanie|Quién cree en ti y cómo ganar confianza
 Zbuduj zaufanie|Gana confianza
-Życie|Personal
+Życie|Ocio
 Życie prywatne|Vida privada
 Wolny wieczór: bliscy, drużyna albo nauka|Una noche libre: los tuyos, el equipo o los estudios
 Finanse|Finanzas
@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|La nueva temporada apena
 siła|fuerza
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Juega tres partidos de liga. Luego aparecerán los primeros ojeadores.
 Kto może po mnie sięgnąć?|¿Quién puede ficharme?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.|Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede fichar a un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Las ofertas dependen de tus números en liga, la nota media, el nivel de la competición, los premios y la edad. No hay un mínimo de OVR. Un club grande puede fichar a un gran goleador de una liga inferior, pero lo sentará en el banquillo. El OVR decide el rol que te prometen. El ganador del Balón de Cristal siempre es titular.
 asysty w lidze|asistencias en liga
 Sezon bez wyróżnień|Temporada sin premios
 Premie na koniec sezonu|Primas de fin de temporada
@@ -5747,7 +5747,7 @@ Liczy się każdy twój dzisiejszy mecz.|Cuenta cada partido que juegues hoy.
 Podaj celnie 3 razy|Completa 3 pases
 Strzel gola lub asystuj|Marca o asiste
 Zaplanuj wolny wieczór|Planea tu noche libre
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|En la sección Personal, más abajo: con los tuyos, con un compañero o estudiando.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|En la sección Ocio, más abajo: con los tuyos, con un compañero o estudiando.
 Oddaj 2 celne strzały|Haz 2 tiros a puerta
 Trenuj na 3 gwiazdki|Entrena a 3 estrellas
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Hazlo en la pestaña Entreno: tres intentos buenos de tres.

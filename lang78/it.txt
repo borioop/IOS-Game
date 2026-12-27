@@ -1324,7 +1324,7 @@ występy|presenze
 Relacje w klubie|Rapporti nel club
 Kto w ciebie wierzy i jak zbudować zaufanie|Chi crede in te e come guadagnarti la fiducia
 Zbuduj zaufanie|Conquista fiducia
-Życie|Privato
+Życie|Svago
 Życie prywatne|Vita privata
 Wolny wieczór: bliscy, drużyna albo nauka|Serata libera: i tuoi cari, la squadra o lo studio
 Finanse|Finanze
@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|La nuova stagione è app
 siła|forza
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Gioca tre partite di campionato. Poi arriveranno i primi osservatori.
 Kto może po mnie sięgnąć?|Chi può venire a prendermi?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.|Le offerte dipendono da numeri in campionato, media voto, livello del torneo, premi ed età. Non c’è una soglia di OVR. Un grande club può arrivare per un bomber di categoria inferiore, ma lo metterà in panchina. L’OVR decide il ruolo che ti promettono.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|Le offerte dipendono da numeri in campionato, media voto, livello del torneo, premi ed età. Non c’è una soglia di OVR. Un grande club può arrivare per un bomber di categoria inferiore, ma lo metterà in panchina. L’OVR decide il ruolo che ti promettono. Chi vince il Pallone di Cristallo parte sempre titolare.
 asysty w lidze|assist in campionato
 Sezon bez wyróżnień|Stagione senza premi
 Premie na koniec sezonu|Premi di fine stagione
@@ -5747,7 +5747,7 @@ Liczy się każdy twój dzisiejszy mecz.|Conta ogni tua partita di oggi.
 Podaj celnie 3 razy|Completa 3 passaggi
 Strzel gola lub asystuj|Segna o fai un assist
 Zaplanuj wolny wieczór|Organizza la serata libera
-W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Nella sezione Privato, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
+W części Życie, niżej: z bliskimi, z kolegą z drużyny albo na naukę.|Nella sezione Svago, più in basso: con i tuoi cari, con un compagno di squadra o per studiare.
 Oddaj 2 celne strzały|Fai 2 tiri in porta
 Trenuj na 3 gwiazdki|Allenamento da 3 stelle
 Zrób to w zakładce Trening: trzy udane próby z trzech.|Fallo nella sezione Training: tre prove riuscite su tre.

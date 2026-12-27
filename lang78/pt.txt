@@ -1381,7 +1381,7 @@ Nowy sezon dopiero rusza. Skauci pamiętają poprzedni.|A temporada está só co
 siła|força
 Zagraj trzy mecze ligowe. Potem pojawią się pierwsi obserwatorzy.|Jogue três partidas da liga. Aí aparecem os primeiros olheiros.
 Kto może po mnie sięgnąć?|Quem pode vir atrás de mim?
-O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca.|As ofertas dependem dos números na liga, da nota média, do nível da divisão, dos prêmios e da idade. Não há OVR mínimo. Um clube grande pode vir buscar um ótimo goleador de uma liga menor, mas ele vai para o banco. O OVR define a função que prometem a você.
+O ofertach decydują liczby z ligi, średnia ocen, poziom rozgrywek, nagrody i wiek. Nie ma progu OVR. Duży klub może przyjść po świetnego strzelca z niższej ligi, ale posadzi go na ławce. OVR decyduje o roli, którą ci obieca, a zdobywca Kryształowej Piłki zawsze dostaje pierwszy skład.|As ofertas dependem dos números na liga, da nota média, do nível da divisão, dos prêmios e da idade. Não há OVR mínimo. Um clube grande pode vir buscar um ótimo goleador de uma liga menor, mas ele vai para o banco. O OVR define a função que prometem a você. O vencedor da Bola de Cristal é sempre titular.
 asysty w lidze|assistências na liga
 Sezon bez wyróżnień|Temporada sem prêmios
 Premie na koniec sezonu|Bônus de fim de temporada
