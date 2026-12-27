@@ -80,20 +80,20 @@ function career(name,years,look){
   }
   const champions=w.history.at(-1).history.map(x=>x[0]).filter(crown83)
   assert.deepEqual(champions.slice().sort(),[...(s%4===0?['world']:[]),...zones83.filter(z=>plays83(z,s))].map(z=>cups83[z]).sort(),name+' '+s)
-  for(const t of ahead83(c))assert.ok(team(t.host)&&t.season>=c.season)
+  for(const t of ahead83(c))assert.ok(t.hosts.length&&t.hosts.every(team)&&t.season>=c.season)
   look?.(s,seen,w)
   c.age=20;advance(c)
  }
 }
 const field=(w,name)=>w.events.find(e=>e.name===name)?.ids.length
 test('v83: four seasons of a South American: eighteen rounds, the championship and the world',()=>career('Kolumbia',4,(s,seen,w)=>{
- if(s===2){assert.equal(field(w,'Mistrzostwa Ameryki Południowej'),16);assert.equal(seen.filter(x=>x[1]==='Eliminacje · Mistrzostwa świata').length,6);assert.ok(seen.some(([d,n])=>n==='Mistrzostwa Ameryki Południowej'&&d>='2028-06-08'&&d<='2028-07-10'))}
- if(s===3)assert.equal(seen.filter(x=>x[1]==='Eliminacje · Mistrzostwa świata').length,10)
- if(s===4){assert.equal(field(w,'Mistrzostwa świata'),48);assert.equal(seen.filter(x=>x[1]==='Eliminacje · Mistrzostwa świata').length,2)}
+ if(s===2){assert.equal(field(w,'Mistrzostwa Ameryki Południowej'),16);assert.equal(seen.filter(x=>x[1]==='Eliminacje mistrzostw świata').length,6);assert.ok(seen.some(([d,n])=>n==='Mistrzostwa Ameryki Południowej'&&d>='2028-06-08'&&d<='2028-07-10'))}
+ if(s===3)assert.equal(seen.filter(x=>x[1]==='Eliminacje mistrzostw świata').length,10)
+ if(s===4){assert.equal(field(w,'Mistrzostwa świata'),48);assert.equal(seen.filter(x=>x[1]==='Eliminacje mistrzostw świata').length,2)}
 }))
 test('v83: four seasons of an African: two championships in two years, then the way to the world',()=>career('Senegal',4,(s,seen,w)=>{
- assert.equal(field(w,'Mistrzostwa Afryki'),s<3?24:undefined)
- if(s===3)assert.equal(seen.filter(x=>x[1]==='Eliminacje · Mistrzostwa świata').length>=8,true)
+ assert.equal(field(w,'Mistrzostwa Afryki'),[24,28][s-1])
+ if(s===3)assert.equal(seen.filter(x=>x[1]==='Eliminacje mistrzostw świata').length>=8,true)
 }))
 test('v83: four seasons of an Asian: the championship is played in winter, the club goes on without him',()=>career('Japonia',4,(s,seen,w)=>{
  if(s===2){assert.equal(field(w,'Mistrzostwa Azji'),24);const days=seen.filter(x=>x[1]==='Mistrzostwa Azji').map(x=>x[0]);assert.ok(days.length>=3&&days.every(d=>d>='2027-12-23'&&d<='2028-01-23'),days.join())}
@@ -103,7 +103,7 @@ test('v83: four seasons of a North American and of an islander',()=>{
  career('Nowa Zelandia',3,(s,seen,w)=>assert.equal(field(w,'Mistrzostwa Oceanii'),s===2?8:undefined))
 })
 test('v83: a European plays the divisions one year and the qualifiers the next',()=>career('Polska',2,(s,seen,w)=>{
- if(s===1)assert.ok(seen.every(x=>/^Dywizja Narodów/.test(x[1])));else assert.equal(field(w,'Mistrzostwa Europy'),24)
+ if(s===1)assert.ok(seen.every(x=>/^(Liga Reprezentacji|Eliminacje mistrzostw Europy|Mecze towarzyskie)/.test(x[1])));else assert.equal(field(w,'Mistrzostwa Europy'),24)
 }))
 test('v83: the legacy says how high it goes, and stops there',()=>{
  const c=make('Polska'),row=n=>catalog(c).flatMap(g=>g.rows).find(r=>r.name===n)

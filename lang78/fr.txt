@@ -2320,7 +2320,7 @@ Liga Polska|Ligue polonaise
 Liga Elity|Ligue Élite
 Puchar Kontynentu|Coupe Continentale
 Puchar Odkrywców|Coupe des Découvreurs
-Dywizja Narodów|Division des Nations
+Liga Reprezentacji|Ligue des Sélections
 Kryształowa Piłka|Ballon de cristal
 Kryształowy But|Soulier de cristal
 Dwóch na tobie, podaj|Deux sur toi, passe
@@ -6414,13 +6414,14 @@ Ameryka Północna|Amérique du Nord
 Afryka|Afrique
 Azja|Asie
 Oceania|Océanie
-Dywizja Ameryki Północnej|Division d’Amérique du Nord
-Baraże międzykontynentalne|Barrages intercontinentaux
+Liga Ameryki Północnej|Ligue d’Amérique du Nord
+Baraże interkontynentalne|Barrages intercontinentaux
 Mecze towarzyskie kadry|Matchs amicaux de la sélection
 Mecz towarzyski|Match amical
 Faza grupowa|Phase de groupes
 Runda|Tour
 Zgrupowanie kadry|En sélection
+Gospodarze turnieju|Pays hôtes
 Gospodarz turnieju|Pays hôte
 Najbliższe turnieje|Prochains tournois
 Baraż reprezentacji|Barrage de la sélection
@@ -6431,11 +6432,11 @@ Kadra gra dalej w eliminacjach|La sélection poursuit les éliminatoires
 Kadrę czeka baraż|La sélection devra passer par les barrages
 Kadra odpada z eliminacji|La sélection est éliminée en éliminatoires
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Les deux premiers de chaque groupe et les six meilleurs troisièmes vont au tournoi.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Les vainqueurs de groupe et les sept meilleurs deuxièmes vont au Mondial. Le huitième joue les barrages intercontinentaux.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Les six premiers vont au Mondial. Le septième et le huitième jouent les barrages intercontinentaux. Les éliminatoires durent trois saisons.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Les vainqueurs de groupe et les sept meilleurs deuxièmes vont au Mondial. Le huitième joue les barrages intercontinentaux.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|Les six premiers vont au Mondial. Le septième et le huitième jouent les barrages intercontinentaux. Les éliminatoires durent trois saisons.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Match aller-retour. Le vainqueur au score cumulé se qualifie.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Les deux premiers de chaque groupe se qualifient.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Les deux premiers de chaque groupe vont au Mondial. Le meilleur troisième joue les barrages intercontinentaux.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Les deux premiers de chaque groupe vont au Mondial. Le meilleur troisième joue les barrages intercontinentaux.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Les deux premiers de chaque groupe vont au tournoi.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Les vainqueurs de groupe vont au Mondial. Les quatre meilleurs deuxièmes jouent un barrage. Les éliminatoires durent deux saisons.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les quatre meilleurs troisièmes vont au tournoi.
@@ -6443,9 +6444,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Les vainqueurs de groupe vont au Mondial. Les deuxièmes jouent un barrage.
 Na turniej jedzie tylko zwycięzca grupy.|Seul le vainqueur du groupe va au tournoi.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Un seul match, sans retour. Le vainqueur de la finale se qualifie.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Les deux premiers de chaque groupe jouent les demi-finales. Le vainqueur de la finale va au Mondial, le perdant joue les barrages intercontinentaux.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Les deux premiers de chaque groupe jouent les demi-finales. Le vainqueur de la finale va au Mondial, le perdant joue les barrages intercontinentaux.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Huit sélections de six continents jouent les deux dernières places pour le Mondial.
 Z grupy wychodzą dwie najlepsze kadry.|Les deux premiers de chaque groupe se qualifient.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Les deux premiers de chaque groupe et les huit meilleurs troisièmes se qualifient.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les quatre meilleurs troisièmes se qualifient.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Les matchs amicaux ne rapportent pas de points, mais le sélectionneur observe chaque prestation.
+Eliminacje mistrzostw świata|Éliminatoires du Mondial
+Eliminacje mistrzostw Europy|Éliminatoires du Championnat d’Europe
+Eliminacje mistrzostw Ameryki Północnej|Éliminatoires du Championnat d’Amérique du Nord
+Eliminacje mistrzostw Afryki|Éliminatoires du Championnat d’Afrique
+Eliminacje mistrzostw Azji|Éliminatoires du Championnat d’Asie
+Eliminacje mistrzostw Oceanii|Éliminatoires du Championnat d’Océanie
+Trzecie miejsce|Troisième place
+Medal na osłodę|Une médaille pour se consoler
+Zostaje czwarte miejsce|Il faut se contenter de la quatrième place
+Mecz o trzecie miejsce|Match pour la troisième place
+Zwycięzca wraca do domu z medalem|Le vainqueur rentre avec une médaille
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Égalité après 90 minutes. Pas de prolongation, tout va se jouer aux tirs au but !
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Les vainqueurs de groupe et les huit meilleurs deuxièmes vont au tournoi. Les dernières places se jouent en barrages au mois de mars.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les six premiers de chacun vont au tournoi. Les places 7–9 et les vainqueurs des groupes D–F jouent les barrages.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les quatre premiers de chacun vont au Mondial. Les places 5–6 et les vainqueurs des groupes D–F jouent les barrages.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Match aller-retour. Le vainqueur au score cumulé va au tournoi.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Demi-finale et finale, sans match retour. Le vainqueur de la finale va au tournoi.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|L’Argentine, le Paraguay et l’Uruguay vont au Mondial en tant que pays hôtes. Parmi les autres, les trois meilleurs se qualifient et les deux suivants jouent les barrages intercontinentaux.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Les deux premiers de chaque groupe vont au tournoi. Le Kenya, la Tanzanie et l’Ouganda sont qualifiés d’office comme pays hôtes : une seule autre équipe sort de leur groupe.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les deux meilleurs troisièmes se qualifient.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Chaque équipe joue quatre matchs de groupe et les quatre premiers vont en quarts de finale.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Les deux premiers de chaque groupe vont en quarts de finale.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les deux meilleurs troisièmes vont en quarts de finale.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Les quatre mieux classés attendent en quarts de finale. Les deux premiers de chaque groupe les rejoignent.
+Zwycięzcy grup awansują do wyższej ligi.|Les vainqueurs de groupe montent dans la ligue supérieure.

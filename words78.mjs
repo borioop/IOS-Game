@@ -2322,7 +2322,7 @@ Liga Polaca
 Liga Élite
 Copa Continental
 Copa de los Descubridores
-División de Naciones
+Liga de Selecciones
 Balón de Cristal
 Bota de Cristal
 Tienes dos encima, pasa
@@ -6369,13 +6369,14 @@ Norteamérica
 África
 Asia
 Oceanía
-División de Norteamérica
+Liga de Norteamérica
 Repechaje intercontinental
 Amistosos de la selección
 Amistoso
 Fase de grupos
 Ronda
 Con la selección
+Países anfitriones
 País anfitrión
 Próximos torneos
 Repechaje de la selección
@@ -6404,6 +6405,31 @@ Pasan las dos primeras de cada grupo.
 Pasan las dos primeras de cada grupo y las ocho mejores terceras.
 Pasan las dos primeras de cada grupo y las cuatro mejores terceras.
 Los amistosos no dan puntos, pero el seleccionador se fija en cada actuación.
+Clasificación para el Mundial
+Clasificación para el Campeonato de Europa
+Clasificación para el Campeonato Norteamericano
+Clasificación para el Campeonato Africano
+Clasificación para el Campeonato Asiático
+Clasificación para el Campeonato de Oceanía
+Tercer puesto
+Una medalla de consuelo
+Toca conformarse con el cuarto puesto
+Partido por el tercer puesto
+Quien gane vuelve a casa con una medalla
+Empate tras los 90 minutos. No hay prórroga: ¡todo se decidirá en los penaltis!
+Van al torneo las ganadoras de grupo y las ocho mejores segundas. Las últimas plazas se juegan en los playoffs de marzo.
+En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las seis primeras de cada uno van al torneo. Los puestos 7–9 y las ganadoras de los grupos D–F juegan los playoffs.
+En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las cuatro primeras de cada uno van al Mundial. Los puestos 5–6 y las ganadoras de los grupos D–F juegan los playoffs.
+Ida y vuelta. Quien gane la eliminatoria va al torneo.
+Semifinal y final a partido único. Va al torneo quien gane la final.
+Argentina, Paraguay y Uruguay van al Mundial como anfitrionas. De las demás se clasifican las tres mejores y las dos siguientes juegan el repechaje intercontinental.
+Van al torneo las dos primeras de cada grupo. Kenia, Tanzania y Uganda tienen plaza fija como anfitrionas, así que de sus grupos solo se clasifica una selección más.
+Pasan las dos primeras de cada grupo y las dos mejores terceras.
+Cada selección juega cuatro partidos en el grupo y las cuatro primeras pasan a cuartos de final.
+Pasan a cuartos de final las dos primeras de cada grupo.
+Pasan a cuartos de final las dos primeras de cada grupo y las dos mejores terceras.
+Las cuatro mejor clasificadas del ranking esperan en cuartos de final. Se les unen las dos primeras de cada grupo.
+Las ganadoras de grupo ascienden a la liga superior.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -8821,7 +8847,7 @@ Liga Polonesa
 Liga de Elite
 Copa Continental
 Copa dos Descobridores
-Divisão das Nações
+Liga de Seleções
 Bola de Cristal
 Chuteira de Cristal
 Dois em cima, toque
@@ -12868,13 +12894,14 @@ América do Norte
 África
 Ásia
 Oceania
-Divisão da América do Norte
+Liga da América do Norte
 Repescagem intercontinental
 Amistosos da seleção
 Amistoso
 Fase de grupos
 Fase
 Com a seleção
+Países-sede
 País-sede
 Próximos torneios
 Repescagem da seleção
@@ -12903,6 +12930,31 @@ Avançam as duas primeiras de cada grupo.
 Avançam as duas primeiras de cada grupo e as oito melhores terceiras colocadas.
 Avançam as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
 Amistoso não vale ponto, mas o técnico da seleção observa cada atuação.
+Eliminatórias do Mundial
+Eliminatórias do Europeu
+Eliminatórias do Norte-Americano
+Eliminatórias do Africano
+Eliminatórias do Asiático
+Eliminatórias do Campeonato da Oceania
+Terceiro lugar
+Uma medalha de consolo
+Fica o quarto lugar
+Disputa do terceiro lugar
+Quem vencer volta para casa com uma medalha
+Empate nos 90 minutos. Não há prorrogação: tudo vai ser decidido nos pênaltis!
+Vão ao torneio as líderes dos grupos e as oito melhores segundas colocadas. As últimas vagas saem na repescagem de março.
+Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As seis primeiras de cada um vão ao torneio. As posições 7–9 e as líderes dos grupos D–F jogam a repescagem.
+Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As quatro primeiras de cada um vão ao Mundial. As posições 5–6 e as líderes dos grupos D–F jogam a repescagem.
+Ida e volta. Quem vencer no placar agregado vai ao torneio.
+Semifinal e final em jogo único. Quem vencer a final vai ao torneio.
+Argentina, Paraguai e Uruguai vão ao Mundial como países-sede. Das demais, as três melhores se classificam e as duas seguintes jogam a repescagem intercontinental.
+Vão ao torneio as duas primeiras de cada grupo. Quênia, Tanzânia e Uganda têm vaga garantida como países-sede, então só mais uma seleção sai dos grupos deles.
+Avançam as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+Cada seleção faz quatro jogos no grupo e as quatro primeiras vão às quartas de final.
+Vão às quartas de final as duas primeiras de cada grupo.
+Vão às quartas de final as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+As quatro mais bem ranqueadas esperam nas quartas de final. As duas primeiras de cada grupo se juntam a elas.
+As líderes dos grupos sobem para a liga de cima.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -15315,7 +15367,7 @@ Polnische Liga
 Elite-Liga
 Kontinentalpokal
 Entdeckerpokal
-Nationendivision
+Länderliga
 Kristallball
 Kristallschuh
 Gedoppelt, spiel ab
@@ -19362,13 +19414,14 @@ Nordamerika
 Afrika
 Asien
 Ozeanien
-Nordamerika-Division
+Nordamerika-Liga
 Interkontinentale Play-offs
 Freundschaftsspiele der Nationalelf
 Freundschaftsspiel
 Gruppenphase
 Runde
 Bei der Nationalelf
+Gastgeber
 Gastgeber
 Die nächsten Turniere
 Play-off der Nationalelf
@@ -19397,6 +19450,31 @@ Die ersten zwei jeder Gruppe kommen weiter.
 Weiter kommen die ersten zwei jeder Gruppe und die acht besten Gruppendritten.
 Weiter kommen die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
 In Freundschaftsspielen gibt es keine Punkte, aber der Nationaltrainer sieht jeden Auftritt.
+WM-Qualifikation
+EM-Qualifikation
+Qualifikation zur Nordamerikameisterschaft
+Qualifikation zur Afrikameisterschaft
+Qualifikation zur Asienmeisterschaft
+Qualifikation zur Ozeanienmeisterschaft
+Dritter Platz
+Eine Medaille zum Trost
+Es bleibt Platz vier
+Spiel um Platz drei
+Der Sieger fährt mit einer Medaille nach Hause
+Unentschieden nach 90 Minuten. Verlängerung gibt es nicht, jetzt entscheidet das Elfmeterschießen!
+Zum Turnier fahren die Gruppensieger und die acht besten Gruppenzweiten. Um die letzten Plätze geht es im März in den Play-offs.
+In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten sechs jeder dieser Gruppen fahren zum Turnier. Die Plätze 7–9 und die Sieger der Gruppen D–F spielen in den Play-offs.
+In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten vier jeder dieser Gruppen fahren zur WM. Die Plätze 5–6 und die Sieger der Gruppen D–F spielen in den Play-offs.
+Hin- und Rückspiel. Wer in Summe gewinnt, fährt zum Turnier.
+Halbfinale und Finale, jeweils ohne Rückspiel. Wer das Finale gewinnt, fährt zum Turnier.
+Argentinien, Paraguay und Uruguay sind als Gastgeber bei der WM dabei. Von den übrigen Teams kommen die besten drei weiter, die nächsten zwei spielen in den interkontinentalen Play-offs.
+Zum Turnier fahren die ersten zwei jeder Gruppe. Kenia, Tansania und Uganda sind als Gastgeber gesetzt, aus ihren Gruppen kommt deshalb nur noch ein weiteres Team weiter.
+Weiter kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Jedes Team hat vier Gruppenspiele, die ersten vier stehen im Viertelfinale.
+Ins Viertelfinale kommen die ersten zwei jeder Gruppe.
+Ins Viertelfinale kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Die vier Bestplatzierten der Rangliste warten im Viertelfinale. Dazu kommen die ersten zwei jeder Gruppe.
+Die Gruppensieger steigen in die höhere Liga auf.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -21822,7 +21900,7 @@ Ligue polonaise
 Ligue Élite
 Coupe Continentale
 Coupe des Découvreurs
-Division des Nations
+Ligue des Sélections
 Ballon de cristal
 Soulier de cristal
 Deux sur toi, passe
@@ -25869,13 +25947,14 @@ Amérique du Nord
 Afrique
 Asie
 Océanie
-Division d’Amérique du Nord
+Ligue d’Amérique du Nord
 Barrages intercontinentaux
 Matchs amicaux de la sélection
 Match amical
 Phase de groupes
 Tour
 En sélection
+Pays hôtes
 Pays hôte
 Prochains tournois
 Barrage de la sélection
@@ -25904,6 +25983,31 @@ Les deux premiers de chaque groupe se qualifient.
 Les deux premiers de chaque groupe et les huit meilleurs troisièmes se qualifient.
 Les deux premiers de chaque groupe et les quatre meilleurs troisièmes se qualifient.
 Les matchs amicaux ne rapportent pas de points, mais le sélectionneur observe chaque prestation.
+Éliminatoires du Mondial
+Éliminatoires du Championnat d’Europe
+Éliminatoires du Championnat d’Amérique du Nord
+Éliminatoires du Championnat d’Afrique
+Éliminatoires du Championnat d’Asie
+Éliminatoires du Championnat d’Océanie
+Troisième place
+Une médaille pour se consoler
+Il faut se contenter de la quatrième place
+Match pour la troisième place
+Le vainqueur rentre avec une médaille
+Égalité après 90 minutes. Pas de prolongation, tout va se jouer aux tirs au but !
+Les vainqueurs de groupe et les huit meilleurs deuxièmes vont au tournoi. Les dernières places se jouent en barrages au mois de mars.
+Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les six premiers de chacun vont au tournoi. Les places 7–9 et les vainqueurs des groupes D–F jouent les barrages.
+Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les quatre premiers de chacun vont au Mondial. Les places 5–6 et les vainqueurs des groupes D–F jouent les barrages.
+Match aller-retour. Le vainqueur au score cumulé va au tournoi.
+Demi-finale et finale, sans match retour. Le vainqueur de la finale va au tournoi.
+L’Argentine, le Paraguay et l’Uruguay vont au Mondial en tant que pays hôtes. Parmi les autres, les trois meilleurs se qualifient et les deux suivants jouent les barrages intercontinentaux.
+Les deux premiers de chaque groupe vont au tournoi. Le Kenya, la Tanzanie et l’Ouganda sont qualifiés d’office comme pays hôtes : une seule autre équipe sort de leur groupe.
+Les deux premiers de chaque groupe et les deux meilleurs troisièmes se qualifient.
+Chaque équipe joue quatre matchs de groupe et les quatre premiers vont en quarts de finale.
+Les deux premiers de chaque groupe vont en quarts de finale.
+Les deux premiers de chaque groupe et les deux meilleurs troisièmes vont en quarts de finale.
+Les quatre mieux classés attendent en quarts de finale. Les deux premiers de chaque groupe les rejoignent.
+Les vainqueurs de groupe montent dans la ligue supérieure.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -28336,7 +28440,7 @@ Lega Polacca
 Lega Élite
 Coppa Continentale
 Coppa degli Esploratori
-Divisione Nazioni
+Lega delle Nazionali
 Pallone di Cristallo
 Scarpa di Cristallo
 Raddoppio su di te, passala
@@ -32383,13 +32487,14 @@ Nordamerica
 Africa
 Asia
 Oceania
-Divisione Nordamerica
+Lega Nordamericana
 Spareggi intercontinentali
 Amichevoli della nazionale
 Amichevole
 Fase a gironi
 Turno
 In nazionale
+Paesi ospitanti
 Paese ospitante
 Prossimi tornei
 Spareggio della nazionale
@@ -32418,6 +32523,31 @@ Passano le prime due di ogni girone.
 Passano le prime due di ogni girone e le otto migliori terze.
 Passano le prime due di ogni girone e le quattro migliori terze.
 Le amichevoli non danno punti, ma il ct guarda ogni prestazione.
+Qualificazioni ai Mondiali
+Qualificazioni agli Europei
+Qualificazioni al Campionato nordamericano
+Qualificazioni al Campionato africano
+Qualificazioni al Campionato asiatico
+Qualificazioni al Campionato oceanico
+Terzo posto
+Una medaglia per consolarsi
+Resta il quarto posto
+Finale per il terzo posto
+Chi vince torna a casa con una medaglia
+Pari dopo 90 minuti. Niente supplementari: si decide tutto ai calci di rigore!
+Vanno al torneo le vincitrici dei gironi e le otto migliori seconde. Gli ultimi posti si giocano agli spareggi di marzo.
+Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime sei di ciascuno vanno al torneo. I posti 7–9 e le vincitrici dei gironi D–F giocano gli spareggi.
+Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime quattro di ciascuno vanno ai Mondiali. I posti 5–6 e le vincitrici dei gironi D–F giocano gli spareggi.
+Andata e ritorno. Chi vince nel complessivo va al torneo.
+Semifinale e finale in gara secca. Va al torneo chi vince la finale.
+Argentina, Paraguay e Uruguay vanno ai Mondiali da paesi ospitanti. Tra le altre si qualificano le tre migliori, le due successive giocano gli spareggi intercontinentali.
+Vanno al torneo le prime due di ogni girone. Kenya, Tanzania e Uganda hanno il posto sicuro da paesi ospitanti, quindi dai loro gironi si qualifica solo un’altra nazionale.
+Passano le prime due di ogni girone e le due migliori terze.
+Ogni nazionale gioca quattro partite nel girone e le prime quattro vanno ai quarti di finale.
+Vanno ai quarti di finale le prime due di ogni girone.
+Vanno ai quarti di finale le prime due di ogni girone e le due migliori terze.
+Le quattro nazionali più alte nel ranking aspettano ai quarti di finale. Le raggiungono le prime due di ogni girone.
+Le vincitrici dei gironi salgono nella lega superiore.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -34831,7 +34961,7 @@ Poolse Liga
 Eliteliga
 Continentale Beker
 Ontdekkersbeker
-Landendivisie
+Landencompetitie
 Kristallen Bal
 Kristallen Schoen
 Twee man op je, pass
@@ -38878,13 +39008,14 @@ Noord-Amerika
 Afrika
 Azië
 Oceanië
-Noord-Amerikaanse divisie
+Noord-Amerikaanse landencompetitie
 Intercontinentale play-offs
 Oefeninterlands
 Oefeninterland
 Groepsfase
 Ronde
 Bij de nationale ploeg
+Gastlanden
 Gastland
 Volgende toernooien
 Play-off van de nationale ploeg
@@ -38913,6 +39044,31 @@ De eerste twee van elke groep gaan door.
 De eerste twee van elke groep en de acht beste nummers drie gaan door.
 De eerste twee van elke groep en de vier beste nummers drie gaan door.
 Oefeninterlands leveren geen punten op, maar de bondscoach kijkt naar elk optreden.
+WK-kwalificatie
+EK-kwalificatie
+Kwalificatie Noord-Amerikaans kampioenschap
+Kwalificatie Afrikaans kampioenschap
+Kwalificatie Aziatisch kampioenschap
+Kwalificatie kampioenschap van Oceanië
+Derde plaats
+Een medaille als troost
+Het blijft bij plaats vier
+Troostfinale
+De winnaar gaat met een medaille naar huis
+Gelijk na 90 minuten. Geen verlenging: strafschoppen moeten de beslissing brengen!
+De groepswinnaars en de acht beste nummers twee gaan naar het toernooi. Om de laatste plaatsen wordt in maart gespeeld in de play-offs.
+In de groepen A–C speelt elk land zes wedstrijden tegen zes verschillende tegenstanders. De eerste zes van elk van die groepen gaan naar het toernooi. De plaatsen 7–9 en de winnaars van de groepen D–F spelen play-offs.
+In de groepen A–C speelt elk land zes wedstrijden tegen zes verschillende tegenstanders. De eerste vier van elk van die groepen gaan naar het WK. De plaatsen 5–6 en de winnaars van de groepen D–F spelen play-offs.
+Uit en thuis. De winnaar over twee duels gaat naar het toernooi.
+Halve finale en finale, zonder return. De winnaar van de finale gaat naar het toernooi.
+Argentinië, Paraguay en Uruguay gaan als gastland naar het WK. Van de andere landen plaatsen de beste drie zich, de volgende twee spelen de intercontinentale play-offs.
+De eerste twee van elke groep gaan naar het toernooi. Kenia, Tanzania en Oeganda zijn als gastland zeker van een plaats, dus uit hun groepen plaatst zich nog maar één land.
+De eerste twee van elke groep en de twee beste nummers drie gaan door.
+Elk land speelt vier groepswedstrijden, de eerste vier gaan naar de kwartfinales.
+De eerste twee van elke groep gaan naar de kwartfinales.
+De eerste twee van elke groep en de twee beste nummers drie gaan naar de kwartfinales.
+De vier hoogst geplaatste landen wachten in de kwartfinales. De eerste twee van elke groep komen erbij.
+De groepswinnaars promoveren naar de hogere divisie.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -41398,7 +41554,7 @@ Polonya Ligi
 Elit Lig
 Kıta Kupası
 Kâşifler Kupası
-Uluslar Divizyonu
+Milli Takımlar Ligi
 Kristal Top
 Kristal Ayakkabı
 Üstünde iki kişi, pas ver
@@ -45445,13 +45601,14 @@ Kuzey Amerika
 Afrika
 Asya
 Okyanusya
-Kuzey Amerika Divizyonu
+Kuzey Amerika Ligi
 Kıtalararası play-off
 Milli takım hazırlık maçları
 Hazırlık maçı
 Grup aşaması
 Tur
 Milli takım kampı
+Ev sahipleri
 Ev sahibi
 Sıradaki turnuvalar
 Milli takım play-off’u
@@ -45480,6 +45637,31 @@ Her grubun ilk ikisi tur atlar.
 Her grubun ilk ikisi ve en iyi sekiz grup üçüncüsü tur atlar.
 Her grubun ilk ikisi ve en iyi dört grup üçüncüsü tur atlar.
 Hazırlık maçları puan getirmez ama milli takım hocası her performansı izler.
+Dünya Şampiyonası Elemeleri
+Avrupa Şampiyonası Elemeleri
+Kuzey Amerika Şampiyonası Elemeleri
+Afrika Şampiyonası Elemeleri
+Asya Şampiyonası Elemeleri
+Okyanusya Şampiyonası Elemeleri
+Üçüncülük
+Teselli madalyası
+Dördüncülükle yetiniliyor
+Üçüncülük maçı
+Kazanan eve madalyayla döner
+90 dakika berabere bitti. Uzatma yok, her şeyi penaltılar belirleyecek!
+Turnuvaya grup birincileri ve en iyi sekiz grup ikincisi gider. Son biletler mart ayındaki play-off’larda dağıtılır.
+A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk altısı turnuvaya gider. 7–9. sıralar ve D–F gruplarının birincileri play-off oynar.
+A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk dördü Dünya Şampiyonası’na gider. 5–6. sıralar ve D–F gruplarının birincileri play-off oynar.
+İki maç oynanır. Toplam skorda üstün gelen turnuvaya gider.
+Yarı final ve final tek maç. Finali kazanan turnuvaya gider.
+Arjantin, Paraguay ve Uruguay ev sahibi olarak Dünya Şampiyonası’na gider. Diğerlerinden en iyi üçü bilet alır, sonraki ikisi kıtalararası play-off oynar.
+Turnuvaya her grubun ilk ikisi gider. Kenya, Tanzanya ve Uganda ev sahibi olarak yerini garantiledi; bu yüzden onların gruplarından yalnızca bir takım daha gider.
+Her grubun ilk ikisi ve en iyi iki grup üçüncüsü tur atlar.
+Her takım grupta dört maç oynar, ilk dört çeyrek finale çıkar.
+Çeyrek finale her grubun ilk ikisi çıkar.
+Çeyrek finale her grubun ilk ikisi ve en iyi iki grup üçüncüsü çıkar.
+Sıralamadaki en iyi dört takım çeyrek finalde bekler. Her grubun ilk ikisi onlara katılır.
+Grup birincileri bir üst lige çıkar.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -48063,7 +48245,7 @@ Liga Polandia
 Liga Elite
 Piala Kontinental
 Piala Penjelajah
-Divisi Bangsa-Bangsa
+Liga Tim Nasional
 Bola Kristal
 Sepatu Kristal
 Dua orang menutupmu, umpan
@@ -52110,13 +52292,14 @@ Amerika Utara
 Afrika
 Asia
 Oseania
-Divisi Amerika Utara
+Liga Amerika Utara
 Play-off antarbenua
 Laga uji coba timnas
 Laga uji coba
 Fase grup
 Ronde
 Membela timnas
+Tuan rumah
 Tuan rumah
 Turnamen berikutnya
 Play-off timnas
@@ -52145,6 +52328,31 @@ Dua teratas tiap grup lolos.
 Dua teratas tiap grup dan delapan peringkat ketiga terbaik lolos.
 Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos.
 Laga uji coba tidak memberi poin, tetapi pelatih timnas memantau setiap penampilan.
+Kualifikasi Kejuaraan Dunia
+Kualifikasi Kejuaraan Eropa
+Kualifikasi Kejuaraan Amerika Utara
+Kualifikasi Kejuaraan Afrika
+Kualifikasi Kejuaraan Asia
+Kualifikasi Kejuaraan Oseania
+Peringkat ketiga
+Medali pelipur lara
+Harus puas di tempat keempat
+Perebutan tempat ketiga
+Pemenangnya pulang membawa medali
+Imbang setelah 90 menit. Tanpa perpanjangan waktu, adu penalti yang menentukan segalanya!
+Juara grup dan delapan runner-up terbaik lolos ke turnamen. Tiket terakhir diperebutkan di play-off bulan Maret.
+Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Enam teratas tiap grup itu lolos ke turnamen. Peringkat 7–9 dan juara grup D–F masuk play-off.
+Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Empat teratas tiap grup itu lolos ke Kejuaraan Dunia. Peringkat 5–6 dan juara grup D–F masuk play-off.
+Main kandang dan tandang. Pemenang agregat lolos ke turnamen.
+Semifinal dan final satu laga, tanpa leg kedua. Pemenang final lolos ke turnamen.
+Argentina, Paraguay, dan Uruguay lolos ke Kejuaraan Dunia sebagai tuan rumah. Dari tim lainnya, tiga terbaik lolos dan dua berikutnya masuk play-off antarbenua.
+Dua teratas tiap grup lolos ke turnamen. Kenya, Tanzania, dan Uganda sudah pasti lolos sebagai tuan rumah, jadi dari grup mereka hanya satu tim lagi yang lolos.
+Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos.
+Tiap tim memainkan empat laga grup dan empat teratas lolos ke perempat final.
+Dua teratas tiap grup lolos ke perempat final.
+Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos ke perempat final.
+Empat tim dengan peringkat tertinggi menunggu di perempat final. Dua teratas tiap grup menyusul mereka.
+Juara grup naik ke liga yang lebih tinggi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

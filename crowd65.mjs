@@ -2,7 +2,7 @@
 // stake, how full the ground is, how long is left and who is winning decide what
 // the terraces sing and how they answer. Pure data: nothing here plays audio.
 import {chants32,crowd32} from './cues32.mjs'
-const hot=['derby','klasyk'],decisive=['final','baraz','kadra','mistrz','awans','utrzymanie','polfinal']
+const hot=['derby','klasyk'],decisive=['final','baraz','kadra','mistrz','awans','utrzymanie','polfinal','braz']
 // scene65 (stakes38.mjs) is what the career tells the match page about the evening.
 export function read65(game){
   const s=game.crowd65||{},kind=s.kind||(game.final32?'final':'')

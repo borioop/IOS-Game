@@ -2,10 +2,10 @@ import {call54,worth54,cut54,release54,silence54,fee54,years54} from './risk54.m
 import {seats42} from './venues.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {guests83,names83} from './nations83.mjs'
-import {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83} from './tour83.mjs'
+import {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83,groups84,fixtures84,byes84,settle84,ladder84} from './tour83.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
-import {turn50,neutral83} from './side50.mjs'
+import {turn50,neutral83,atHome84} from './side50.mjs'
 import {review35} from './growth35.mjs'
 import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
@@ -209,15 +209,21 @@ function season(c){
   seek(c)
 }
 // Pots by strength, one team from each pot in every group.
-function seeded31(w,ids,size){
+// The hosts of a tournament are always seeded, so they never meet in the groups.
+function seeded31(w,ids,size,hosts=[]){
   const count=ids.length/size
-  const ranked=ids.map(id=>[id,w.power[id]+rand(w)*2]).sort((a,b)=>b[1]-a[1]).map(a=>a[0])
+  const ranked=ids.map(id=>[id,w.power[id]+rand(w)*2]).sort((a,b)=>hosts.includes(b[0])-hosts.includes(a[0])||b[1]-a[1]).map(a=>a[0])
   const pots=range(size).map(i=>shuffle(w,ranked.slice(i*count,(i+1)*count)))
   return range(count).flatMap(g=>pots.map(pot=>pot[g]))
 }
 // Knockout tree: group winners avoid each other and their own group for as
 // long as possible. Consecutive entries meet.
 function tree31(t,groups){
+  // v84: the first four of two groups of eight meet crosswise.
+  if(groups.length===2&&t.size===8){
+    const [a,b]=groups
+    return [a[0],b[3],b[1],a[2],b[0],a[3],a[1],b[2]]
+  }
   const own=new Map(groups.flatMap((g,i)=>g.map(id=>[id,i])))
   const rank=ids=>order(t,ids)
   const seeds=[...rank(groups.map(g=>g[0])),...rank(groups.map(g=>g[1]))]
@@ -341,11 +347,11 @@ function bracket27(w,t,sorted){
  t.alive=path.flatMap(i=>[seeds[16+i],seeds[8+(i^6)]])
  t.bracket27=true
 }
-const home83=t=>p=>p[1]===t.host83?p.reverse():p
+const home83=(t,group=false)=>p=>atHome84(t,p[1],group)&&!atHome84(t,p[0],group)?p.reverse():p
 // The fixtures of the groups are known on the day of the draw.
 export function groupPairs83(t,k){
-  const all=range(t.ids.length/t.size).flatMap(i=>pairs(t.ids.slice(i*t.size,i*t.size+t.size),k))
-  return t.host83!=null?all.map(home83(t)):all
+  const all=fixtures84(t,k,pairs)
+  return t.host83!=null?all.map(home83(t,true)):all
 }
 // v83: is the next tie played over two legs?
 const two83=t=>t.kind==='world'?t.pairs?.length>1:!!(t.duel83||t.legs83>0)
@@ -367,7 +373,7 @@ function schedule(c,t){
     t.ids=[order(w.events[t.d])[t.direct],high.at(-1-t.direct*t.count-t.offset)]
     return [t.ids]
   }
-  if(t.friendly83)return friendly83(w,t)
+  if(t.friendly83)return friendly83(w,t,t.round,groupPairs83)
   if(!t.ids.length&&t.field83)field83(c,t,tools83)
   if(!t.ids.length){
     // A season begun before v83 ends the way it was drawn.
@@ -385,20 +391,49 @@ function schedule(c,t){
     t.ids=t.alive=seeded31(w,qualified,t.size)
     t.ids.forEach(id=>t.table[id]=[0,0,0,''])
   }
+  if(t.quiet84)quiet84(w,t)
+  if(t.swap84)settle84(w,t)
   if(t.round<t.phase)return groupPairs83(t,t.round)
+  // v84: the beaten semi-finalists meet once more, a day before the final.
+  if(t.losers84)return t.host83!=null?[t.losers84.slice()].map(home83(t)):[t.losers84.slice()]
   if(t.kind==='world'?(t.round-t.phase)%2===1:t.first&&two83(t))return t.first.map(([a,b])=>[b,a])
   if(t.duel83)return range(t.alive.length/2).map(i=>[t.alive[2*i+1],t.alive[2*i]])
-  const count=t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
+  const count=t.paths84?t.alive.length/2:t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
   const ties=range(count).map(i=>t.alive.slice(2*i,2*i+2))
   // The better side of a two-legged tie hosts the return, the host of a tournament is always at home.
   return t.legs83>0?ties.map(p=>p.reverse()):t.host83!=null?ties.map(home83(t)):ties
 }
+// The rounds nobody could watch: the table is ready when the career joins in.
+function quiet84(w,t){
+  for(;t.round<t.quiet84;t.round++)for(const [a,b] of groupPairs83(t,t.round)){
+    const x=poisson84(w,a,b,1),y=poisson84(w,b,a,-1)
+    tally84(t,a,x,y);tally84(t,b,y,x)
+    t.games.push([a,b,x,y,null])
+  }
+  delete t.quiet84
+}
+// Poisson draw around the expected goals of one side.
+function poisson84(w,i,j,ground){
+  const mean=goals31(strength(w,i),strength(w,j),ground),u=rand(w)
+  let n=0,p=Math.exp(-mean),sum=p
+  while(u>sum&&n<9){n++;p*=mean/n;sum+=p}
+  return n
+}
+// One result in the table of a team.
+function tally84(t,id,g,h){
+  const l=t.table[id]??=[0,0,0,'']
+  l[0]+=g>h?3:g===h?1:0;l[1]+=g;l[2]+=h;l[3]=(l[3]+(g>h?'Z':g<h?'P':'R')).slice(-5)
+  const col=g>h?4:g===h?5:6
+  l[col]=(l[col]||0)+1
+}
+const knock84={16:'1/16 finału',8:'1/8 finału',4:'Ćwierćfinał',2:'Półfinał',1:'Finał'}
 function stage83(t){
   if(t.friendly83)return 'Mecz towarzyski'
   if(t.round<t.phase)return (t.neutral83?'Faza grupowa · ':'')+'Kolejka '+(t.round+1)
   if(t.duel83)return 'Dwumecz'
-  const n=t.pairs?.length
-  return n===1||t.take83==='bar'&&t.round?'Finał':t.take83==='bar'?'Półfinał':'1/'+n
+  if(t.losers84)return 'Mecz o trzecie miejsce'
+  if(t.paths84||t.take83==='bar')return t.round?'Finał':'Półfinał'
+  return knock84[t.pairs?.length]||'1/'+t.pairs?.length
 }
 // v83: in the winter of the Asian championship the player is with his country until it
 // goes out, so the club plays without him.
@@ -500,18 +535,12 @@ function resolve(c,r){
   for(const [a,b] of t.pairs){
     const user=r&&(a===me||b===me)
     const neutral=t.real83?neutral83(t):t.kind==='national'&&t.phase===3||!group&&!league&&t.pairs.length===1&&t.kind!=='playoff'
-    // Poisson draw around the expected goals of both sides.
-    function goals(i,j){
-      const mean=goals31(strength(w,i),strength(w,j),neutral?(t.host83===i?1:t.host83===j?-1:0):i===a?1:-1),u=rand(w)
-      let n=0,p=Math.exp(-mean),sum=p
-      while(u>sum&&n<9){n++;p*=mean/n;sum+=p}
-      return n
-    }
+    const goals=(i,j)=>poisson84(w,i,j,neutral?atHome84(t,i)-atHome84(t,j):i===a?1:-1)
     const [x,y]=user?(a===me?r.score:[...r.score].reverse()):[goals(a,b),goals(b,a)]
     const best=[]
     for(const [i,g,h] of [[a,x,y],[b,y,x]]){
-      const l=t.table[i]??=[0,0,0,'']
-      if(!t.group||group){l[0]+=g>h?3:g===h?1:0;l[1]+=g;l[2]+=h;l[3]=(l[3]+(g>h?'Z':g<h?'P':'R')).slice(-5);const col=g>h?4:g===h?5:6;l[col]=(l[col]||0)+1}
+      t.table[i]??=[0,0,0,'']
+      if(!t.group||group)tally84(t,i,g,h)
       const from=t.scorers.length
       best.push({...score(c,t,i,g,h,user&&i===me?r:null),club:i})
       if(user){
@@ -550,7 +579,7 @@ function resolve(c,r){
   }
   t.round++
   if(group&&t.round===t.phase&&!t.friendly83){
-    const groups=range(t.ids.length/t.size).map(i=>order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
+    const groups=groups84(t).map(ids=>order(t,ids))
     if(t.kind==='world'){
       const sorted=groups[0]
       bracket27(w,t,sorted)
@@ -558,15 +587,21 @@ function resolve(c,r){
       t.third=groups.map(g=>g[3])
       t.alive=groups.flatMap(g=>g.slice(0,3))
     }else{
-      t.alive=tree31(t,groups)
+      t.alive=t.skip84?byes84(t,groups):tree31(t,groups)
       if(t.letter){
-        t.ranks=groups
+        t.ranks=groups;t.eight84=t.alive.slice()
         if(t.letter!=='A')t.winner=order(t,groups.map(g=>g[0]))[0]
       }
     }
   }else if(firstLeg){
     t.first=t.games.slice(-t.pairs.length)
+  }else if(t.losers84&&!group){
+    t.bronze84=winners[0]
+    if(r&&winners[0]===me)c.log.push('Trzecie miejsce · '+t.name)
+    delete t.losers84
   }else if(!group&&!league){
+    if(t.third84&&winners.length===2)t.losers84=t.alive.filter(id=>!winners.includes(id))
+    if(t.letter&&winners.length===4)t.four84=winners.slice()
     t.alive=winners.concat(t.alive.slice(t.pairs.length*2))
     if(t.byes){
       t.alive=t.bracket27?winners.flatMap((id,i)=>[id,t.byes[i]]):shuffle(w,t.alive.concat(t.byes))
@@ -951,21 +986,8 @@ function finish(c){
   const next=w.events.slice(0,leagues.length).map(e=>order(e))
   const top=countries.map((_,n)=>next[leagues.findIndex(l=>l[1]===n&&l[2]===1)].slice())
   w.entries=europe22(w,top)
-  // The divisions of nations: Europe has four, North America three. They play every second
-  // year, so a season without them leaves the groups as they were.
-  for(const [zone,key] of [['EU','groups'],['NA','groupsNA']]){
-    const divisions=w.events.filter(e=>e.letter&&(e.zone83||'EU')===zone).map(e=>e.ranks.map(a=>a.slice()))
-    if(!divisions.length)continue
-    for(let i=0;i<divisions.length-1;i++){
-      const lower=divisions[i+1],higher=divisions[i]
-      const down=higher.map(g=>g.at(-1)).sort((a,b)=>w.power[a]-w.power[b])
-      lower.forEach((g,j)=>{
-        const h=higher.find(a=>a.at(-1)===down[j])
-        ;[g[0],h[h.length-1]]=[h.at(-1),g[0]]
-      })
-    }
-    w[key]=Object.fromEntries(divisions.flatMap((groups,i)=>groups.map((g,j)=>['ABCD'[i]+(j+1),g])))
-  }
+  // The leagues of nations play every second year, so a season without them changes nothing.
+  ladder84(w,tools83)
   for(const e of w.events.filter(e=>e.kind==='playoff')){
     const low=next[e.d],high=next[e.upper]
     for(let i=0;i<e.direct;i++){

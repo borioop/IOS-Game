@@ -15,7 +15,7 @@ const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,op
   .replace(new RegExp('(\\d{1,2}) ('+long.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[0][long.indexOf(m)],y,true)))
   .replace(new RegExp('(\\d{1,2}) ('+short.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[1][short.indexOf(m)],y,false)))
   // A cup round, but not the counter "league phase · 1/8".
-  .replace(/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>keep(rounds[n])),
+  .replace(/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?: finału)?(?= ·|$)/g,(_,n)=>keep(rounds[n])),
  figures:t=>{if(dot)t=t.replace(/(\d)[\u00a0\u202f](?=\d{3}(?!\d))/g,'$1.');return percent?t.replace(/(?<![\d%])(\d[\d.,]*(?:–\d[\d.,]*)?)%/g,'%$1'):t},
  // French puts a space that never breaks before : ; ! and ?, Spanish opens what it closes
  // and writes 1.er and 3.er before the word that follows.

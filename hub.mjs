@@ -50,7 +50,7 @@ import {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from 
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {names71,large71} from './phone71.mjs'
 import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
-import {nationId83,zone83,rule83,ahead83} from './tour83.mjs'
+import {nationId83,zone83,rule83,ahead83,groups84} from './tour83.mjs'
 import {guests83,codes83,zones83,zoneNames83} from './nations83.mjs'
 import {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} from './last63.mjs'
 import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
@@ -58,7 +58,7 @@ import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
-import {names42,names80} from './names42.mjs'
+import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
 import {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
@@ -134,7 +134,7 @@ function read(key){
       store().setItem(key,copy)
     }
     if(p?.world){
-      names42(p);names80(p)
+      names42(p);names80(p);names84(p)
       for(const a of p.archive||[]){
         if(a.tier==null){
           const last=p.history?.findLast(g=>g.season===a.season&&g.kind==='league')
@@ -747,7 +747,7 @@ function refreshBoards(){
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?({2:71,3:19}[leagues[i]?.[2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+(2*e.ids.length-2):''),'major')
   let html=''
-  const rule=rule83(e)
+  const rule=rule83(e,c.season)
   if(rule)html+='<p>'+rule.text+'</p>'
   else if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
   if(e){
@@ -755,15 +755,17 @@ function refreshBoards(){
     const mine=['national','qual'].includes(e.kind)?w.nation:w.me
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
-      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
+      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
       html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
-    const groups=e.group?Array.from({length:e.ids.length/e.size},(_,j)=>order.filter(id=>e.ids.slice(j*e.size,(j+1)*e.size).includes(id))):[order]
+    const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
-    if(e.host83!=null)html+=row('Gospodarz turnieju',team(e.host83))
+    if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
     if(e.winner!=null)html+=row('Zwycięzca',team(e.winner))
+    if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
+      const marks=rule?.marks(ids,g)
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       ids.map((id,j)=>{
@@ -772,7 +774,7 @@ function refreshBoards(){
         const diff=gf-ga
         const up=w.events.find(t=>t.kind==='playoff'&&t.d===i),down=w.events.filter(t=>t.kind==='playoff'&&t.upper===i)
         const drop=down.reduce((n,t)=>n+t.direct+Number(!!t.four),0)
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?j<rule.go?'promote':j<rule.go+rule.maybe?'playoff':'':e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?marks[j]:e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
         return '<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
@@ -1094,7 +1096,7 @@ const perks=' Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmnie
 function nationalPanel(w){
   const recent=form27(c),marks=marks54(c,8),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:0,[coach,crew,love]=bars54(c,true)
   return progressCard('Powołanie',selection(c)||(recent.excellent?'Reprezentacyjna forma':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
-    '<div class="box place33"><div class="trackLine"><strong>Najbliższe turnieje</strong></div>'+ahead83(c).map(x=>'<div class="trackLine cup83"><span>'+x.name+'<small>Gospodarz turnieju · '+esc(team(x.host))+'</small></span><b translate="no">'+matchDay31(x.season,x.date).toLocaleDateString(lang()==='pl'?'pl-PL':lang(),{month:'long',year:'numeric',timeZone:'UTC'})+'</b></div>').join('')+'</div>'+
+    '<div class="box place33"><div class="trackLine"><strong>Najbliższe turnieje</strong></div>'+ahead83(c).map(x=>'<div class="trackLine cup83"><span>'+x.name+'<small>'+(x.hosts.length>1?'Gospodarze turnieju':'Gospodarz turnieju')+' · '+esc(x.hosts.map(team).join(' · '))+'</small></span><b translate="no">'+matchDay31(x.season,x.date).toLocaleDateString(lang()==='pl'?'pl-PL':lang(),{month:'long',year:'numeric',timeZone:'UTC'})+'</b></div>').join('')+'</div>'+
     (w.caps?'<div class="box place33"><div class="trackLine"><strong>Relacje w kadrze</strong><em class="'+(coach<45?'':'on')+'">'+zones50[zone50(coach,45)].name+'</em></div>'+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
     progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))

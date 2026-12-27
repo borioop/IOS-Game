@@ -4108,13 +4108,15 @@ const seat50={away:false}
 const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pair[1]]
 // The final tournaments of the national teams are played on neutral ground.
 // A tournament has one country for all its matches. Only the host is at home there.
-const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83
+const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83&&!t.homes84
 // v83: the host of a tournament is at home there, everybody else is not.
-const guests83=({t,me,opponent})=>neutral83(t)&&t.host83!==me&&t.host83!==opponent
+// v84: countries that host together are all at home in the groups. After them only the first one is.
+const atHome84=(t,id,group=t.round<t.phase)=>id===t.host83||group&&!!t.hosts84?.includes(id)
+const guests83=({t,me,opponent})=>neutral83(t)&&!atHome84(t,me)&&!atHome84(t,opponent)
 const ground50=f=>(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
 const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}
 
-return {seat50,turn50,neutral83,ground50,where50}
+return {seat50,turn50,neutral83,atHome84,ground50,where50}
 })();
 modules.commentary=(()=>{
 const {at31,noClock31,end31} = modules.clock31;
@@ -4291,7 +4293,7 @@ function introLines(tick,score,random,edge,clock){
 // `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
 function endLines(score,clock=noClock31,tie){
   const [a,b]=score
-  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
+  if(tie)return [line(tie.short?90:120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
   return [line(90,'Koniec meczu. '+verdict+' Wynik '+told50(score)+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }
@@ -4346,8 +4348,8 @@ function told47(plan,kick){
 }
 const GOOD=['Pewnie, tuż przy słupku.','Bramkarz rzuca się w drugą stronę.','Mocno pod poprzeczkę!','Spokojnie po ziemi, w sam róg.']
 const BAD=['Bramkarz broni!','Nad poprzeczką!','Słupek!','Za lekko, bramkarz łapie piłkę.']
-function lines47(plan,kicks,score){
-  return kicks.map(({side,ok,number,tally,mine})=>({minute:120,score:score.slice(),tone:'pen47',side,
+function lines47(plan,kicks,score,minute=120){
+  return kicks.map(({side,ok,number,tally,mine})=>({minute,score:score.slice(),tone:'pen47',side,
     pen47:{side,ok,tally},
     text:(mine?ok?'Trafiasz! ':'Nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
       (mine?'':(ok?GOOD:BAD)[(number*3+side+(plan.ours.length?plan.ours.filter(Boolean).length:0))%4])}))
@@ -4612,15 +4614,16 @@ function rest47(s,done){
   return {lines,score}
 }
 // The kick of the player in the shoot-out. The others before him are told first.
-function spot47(s,{lines,score},plan){
+function spot47(s,{lines,score},plan,short=false){
+  const at=short?90:120
   const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
   const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
   n.kind53='penalty'
-  carry(s,n,120)
+  carry(s,n,at)
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
-    feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
-      {minute:120,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
+    feed:lines.concat({minute:at,score:score.slice(),tone:'half',text:short?'Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!':'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score,at),
+      {minute:at,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
 }
 
 return {TYPES,shape31,generate,seedFor,nextInChain,followUp,advanceMatch,proceed,fullTime,extraTime47,over47,rest47,spot47}
@@ -5150,7 +5153,7 @@ modules.crowd65=(()=>{
 // stake, how full the ground is, how long is left and who is winning decide what
 // the terraces sing and how they answer. Pure data: nothing here plays audio.
 const {chants32,crowd32} = modules.cues32;
-const hot=['derby','klasyk'],decisive=['final','baraz','kadra','mistrz','awans','utrzymanie','polfinal']
+const hot=['derby','klasyk'],decisive=['final','baraz','kadra','mistrz','awans','utrzymanie','polfinal','braz']
 // scene65 (stakes38.mjs) is what the career tells the match page about the evening.
 function read65(game){
   const s=game.crowd65||{},kind=s.kind||(game.final32?'final':'')
@@ -8031,7 +8034,7 @@ function advance(){
     // rest is told, with him he gets one more moment and a kick in the shoot-out.
     if(career.tie47&&level47(score)){
       const absent=report.red||report.injury
-      if(!state.extra47){
+      if(!state.extra47&&!career.tie47.short){
         report.extra47=true
         report.minutes+=absent?0:30
         const n=extraTime47(state,{lines,score})
@@ -8040,9 +8043,12 @@ function advance(){
       }
       if(level47(score)){
         const plan=draw47(career.seed,career.rights?.edge||0,!!career.rights?.penalty)
-        if(!absent)return begin(spot47(state,{lines,score},plan))
+        // Without extra time the ninety minutes have just been told to the end: penalties follow.
+        const short=!!career.tie47.short
+        if(short)lines=lines.slice(0,-1)
+        if(!absent)return begin(spot47(state,{lines,score},plan,short))
         const told=told47(plan,plan.ours[plan.slot-1])
-        lines=lines.concat(lines47(plan,told.kicks.map(k=>({...k,mine:false})),score))
+        lines=lines.concat(lines47(plan,told.kicks.map(k=>({...k,mine:false})),score,short?90:120))
         report.pens47={tally:told.tally}
       }
       return finish47(lines,score)
@@ -8083,7 +8089,7 @@ function verdict53(kept){
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
-  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens}))
+  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens,short:career.tie47.short}))
   report.timeline.push(...lines)
   report.score=score
   report.finalLines=lines

@@ -4,19 +4,19 @@ import {champs83} from './tour83.mjs'
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
 const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
- [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^Dywizja /,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
+ [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
  [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
  [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda za pomoc innym/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 export const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
-export const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Awans)/.test(name)
+export const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)
 // Awards for the season as a person. They bring no money and move no transfer.
 export const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play','Jedenastka świata']
 
 // ---- The scene after the last whistle ----
 const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
  [/^Puchar Kontynentu/,'zagle','Kontynent jest wasz'],[/^Puchar Odkrywców/,'kompas','Odkryliście drogę na szczyt'],[/^Mistrzostwa świata/,'swiat','Mistrzowie świata'],
- ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^Dywizja /,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
+ ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
 export const scene52=name=>scenes.find(([test])=>test.test(name))||scenes[1]
 export const push52=(c,scene)=>{(c.scenes52??=[]).push(scene);if(c.scenes52.length>4)c.scenes52.shift()}
 // What happens on the pitch with the medal already around the neck. One tap.

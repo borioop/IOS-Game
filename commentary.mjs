@@ -172,7 +172,7 @@ export function introLines(tick,score,random,edge,clock){
 // `tie`: how a knockout tie ended (v47), for matches longer than ninety minutes.
 export function endLines(score,clock=noClock31,tie){
   const [a,b]=score
-  if(tie)return [line(120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
+  if(tie)return [line(tie.short?90:120,'Koniec meczu'+(tie.pens?' po rzutach karnych':' po dogrywce')+'. '+(tie.legs?tie.won?'Gramy dalej!':'Odpadamy.':tie.won?'Wygrywamy!':'Porażka.')+' Wynik '+told50(score)+(tie.pens?', karne '+told50(tie.pens):'')+'.',score,tie.won?'goal':'against')]
   const verdict=a>b?'Wygrywamy!':a<b?'Porażka.':'Remis.'
   return [line(90,'Koniec meczu. '+verdict+' Wynik '+told50(score)+'.',score,a>b?'goal':a<b?'against':'half',clock.second)]
 }

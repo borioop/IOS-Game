@@ -136,7 +136,8 @@ test('nationality without a league, separate captain and 48-team World Cup',()=>
   const europe=t.ids.filter(id=>id<teams.length).length
   assert.ok(europe===16||europe===17,String(europe))
   assert.equal(t.ids.length,48)
-  assert.equal(t.games.length,103)
+  // v84: with the match for the third place, as in the real one.
+  assert.equal(t.games.length,104)
   assert.equal(t.winner,w.nation)
   assert.equal(team(t.winner),nations[47])
   assert.ok(w.caps>=15)
@@ -196,7 +197,7 @@ test('all academies, two-tone kits and all summer league group sizes',()=>{
     }
   }
   assert.equal(new Set(w.entries.flat()).size,108)
-  assert.equal(new Set(Object.values(w.groups).flat()).size,54)
+  assert.equal(new Set(w.nations84.EU.flat()).size,54)
 })
 test('a Polish third-tier career actually gets a domestic cup fixture',()=>{
  const c=player()

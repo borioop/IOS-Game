@@ -6,8 +6,10 @@ export const seat50={away:false}
 export const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pair[1]]
 // The final tournaments of the national teams are played on neutral ground.
 // A tournament has one country for all its matches. Only the host is at home there.
-export const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83
+export const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83&&!t.homes84
 // v83: the host of a tournament is at home there, everybody else is not.
-const guests83=({t,me,opponent})=>neutral83(t)&&t.host83!==me&&t.host83!==opponent
+// v84: countries that host together are all at home in the groups. After them only the first one is.
+export const atHome84=(t,id,group=t.round<t.phase)=>id===t.host83||group&&!!t.hosts84?.includes(id)
+const guests83=({t,me,opponent})=>neutral83(t)&&!atHome84(t,me)&&!atHome84(t,opponent)
 export const ground50=f=>(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
 export const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}

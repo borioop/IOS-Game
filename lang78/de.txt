@@ -2320,7 +2320,7 @@ Liga Polska|Polnische Liga
 Liga Elity|Elite-Liga
 Puchar Kontynentu|Kontinentalpokal
 Puchar Odkrywców|Entdeckerpokal
-Dywizja Narodów|Nationendivision
+Liga Reprezentacji|Länderliga
 Kryształowa Piłka|Kristallball
 Kryształowy But|Kristallschuh
 Dwóch na tobie, podaj|Gedoppelt, spiel ab
@@ -6410,13 +6410,14 @@ Ameryka Północna|Nordamerika
 Afryka|Afrika
 Azja|Asien
 Oceania|Ozeanien
-Dywizja Ameryki Północnej|Nordamerika-Division
-Baraże międzykontynentalne|Interkontinentale Play-offs
+Liga Ameryki Północnej|Nordamerika-Liga
+Baraże interkontynentalne|Interkontinentale Play-offs
 Mecze towarzyskie kadry|Freundschaftsspiele der Nationalelf
 Mecz towarzyski|Freundschaftsspiel
 Faza grupowa|Gruppenphase
 Runda|Runde
 Zgrupowanie kadry|Bei der Nationalelf
+Gospodarze turnieju|Gastgeber
 Gospodarz turnieju|Gastgeber
 Najbliższe turnieje|Die nächsten Turniere
 Baraż reprezentacji|Play-off der Nationalelf
@@ -6427,11 +6428,11 @@ Kadra gra dalej w eliminacjach|Deine Nationalelf bleibt in der Quali
 Kadrę czeka baraż|Deine Nationalelf muss in die Play-offs
 Kadra odpada z eliminacji|Deine Nationalelf scheidet in der Quali aus
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Zum Turnier fahren die ersten zwei jeder Gruppe und die sechs besten Gruppendritten.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Zur WM fahren die Gruppensieger und die sieben besten Gruppenzweiten. Der achte spielt in den interkontinentalen Play-offs.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Die ersten sechs fahren zur WM. Der Siebte und der Achte spielen in den interkontinentalen Play-offs. Die Qualifikation dauert drei Saisons.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Zur WM fahren die Gruppensieger und die sieben besten Gruppenzweiten. Der achte spielt in den interkontinentalen Play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|Die ersten sechs fahren zur WM. Der Siebte und der Achte spielen in den interkontinentalen Play-offs. Die Qualifikation dauert drei Saisons.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Hin- und Rückspiel. Wer in Summe gewinnt, ist weiter.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Die ersten zwei jeder Gruppe kommen weiter.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Zur WM fahren die ersten zwei jeder Gruppe. Der beste Gruppendritte spielt in den interkontinentalen Play-offs.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Zur WM fahren die ersten zwei jeder Gruppe. Der beste Gruppendritte spielt in den interkontinentalen Play-offs.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Zum Turnier fahren die ersten zwei jeder Gruppe.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Zur WM fahren die Gruppensieger. Die vier besten Gruppenzweiten gehen in die Play-offs. Die Qualifikation dauert zwei Saisons.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Zum Turnier fahren die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
@@ -6439,9 +6440,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Zur WM fahren die Gruppensieger. Die Gruppenzweiten gehen in die Play-offs.
 Na turniej jedzie tylko zwycięzca grupy.|Nur der Gruppensieger fährt zum Turnier.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Ein Spiel, kein Rückspiel. Wer das Finale gewinnt, ist weiter.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Die ersten zwei jeder Gruppe stehen im Halbfinale. Der Finalsieger fährt zur WM, der Verlierer spielt in den interkontinentalen Play-offs.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Die ersten zwei jeder Gruppe stehen im Halbfinale. Der Finalsieger fährt zur WM, der Verlierer spielt in den interkontinentalen Play-offs.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Acht Teams aus sechs Kontinenten spielen um die letzten zwei WM-Plätze.
 Z grupy wychodzą dwie najlepsze kadry.|Die ersten zwei jeder Gruppe kommen weiter.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Weiter kommen die ersten zwei jeder Gruppe und die acht besten Gruppendritten.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Weiter kommen die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|In Freundschaftsspielen gibt es keine Punkte, aber der Nationaltrainer sieht jeden Auftritt.
+Eliminacje mistrzostw świata|WM-Qualifikation
+Eliminacje mistrzostw Europy|EM-Qualifikation
+Eliminacje mistrzostw Ameryki Północnej|Qualifikation zur Nordamerikameisterschaft
+Eliminacje mistrzostw Afryki|Qualifikation zur Afrikameisterschaft
+Eliminacje mistrzostw Azji|Qualifikation zur Asienmeisterschaft
+Eliminacje mistrzostw Oceanii|Qualifikation zur Ozeanienmeisterschaft
+Trzecie miejsce|Dritter Platz
+Medal na osłodę|Eine Medaille zum Trost
+Zostaje czwarte miejsce|Es bleibt Platz vier
+Mecz o trzecie miejsce|Spiel um Platz drei
+Zwycięzca wraca do domu z medalem|Der Sieger fährt mit einer Medaille nach Hause
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Unentschieden nach 90 Minuten. Verlängerung gibt es nicht, jetzt entscheidet das Elfmeterschießen!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Zum Turnier fahren die Gruppensieger und die acht besten Gruppenzweiten. Um die letzten Plätze geht es im März in den Play-offs.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten sechs jeder dieser Gruppen fahren zum Turnier. Die Plätze 7–9 und die Sieger der Gruppen D–F spielen in den Play-offs.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten vier jeder dieser Gruppen fahren zur WM. Die Plätze 5–6 und die Sieger der Gruppen D–F spielen in den Play-offs.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Hin- und Rückspiel. Wer in Summe gewinnt, fährt zum Turnier.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Halbfinale und Finale, jeweils ohne Rückspiel. Wer das Finale gewinnt, fährt zum Turnier.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentinien, Paraguay und Uruguay sind als Gastgeber bei der WM dabei. Von den übrigen Teams kommen die besten drei weiter, die nächsten zwei spielen in den interkontinentalen Play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Zum Turnier fahren die ersten zwei jeder Gruppe. Kenia, Tansania und Uganda sind als Gastgeber gesetzt, aus ihren Gruppen kommt deshalb nur noch ein weiteres Team weiter.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Weiter kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Jedes Team hat vier Gruppenspiele, die ersten vier stehen im Viertelfinale.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Ins Viertelfinale kommen die ersten zwei jeder Gruppe.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Ins Viertelfinale kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Die vier Bestplatzierten der Rangliste warten im Viertelfinale. Dazu kommen die ersten zwei jeder Gruppe.
+Zwycięzcy grup awansują do wyższej ligi.|Die Gruppensieger steigen in die höhere Liga auf.

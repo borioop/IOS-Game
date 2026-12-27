@@ -45,8 +45,8 @@ export function told47(plan,kick){
 }
 const GOOD=['Pewnie, tuż przy słupku.','Bramkarz rzuca się w drugą stronę.','Mocno pod poprzeczkę!','Spokojnie po ziemi, w sam róg.']
 const BAD=['Bramkarz broni!','Nad poprzeczką!','Słupek!','Za lekko, bramkarz łapie piłkę.']
-export function lines47(plan,kicks,score){
-  return kicks.map(({side,ok,number,tally,mine})=>({minute:120,score:score.slice(),tone:'pen47',side,
+export function lines47(plan,kicks,score,minute=120){
+  return kicks.map(({side,ok,number,tally,mine})=>({minute,score:score.slice(),tone:'pen47',side,
     pen47:{side,ok,tally},
     text:(mine?ok?'Trafiasz! ':'Nie trafiasz. ':side?'Rywale, seria '+number+'. ':'Nasz zespół, seria '+number+'. ')+
       (mine?'':(ok?GOOD:BAD)[(number*3+side+(plan.ours.length?plan.ours.filter(Boolean).length:0))%4])}))

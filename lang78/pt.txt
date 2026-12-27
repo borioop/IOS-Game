@@ -2321,7 +2321,7 @@ Liga Polska|Liga Polonesa
 Liga Elity|Liga de Elite
 Puchar Kontynentu|Copa Continental
 Puchar Odkrywców|Copa dos Descobridores
-Dywizja Narodów|Divisão das Nações
+Liga Reprezentacji|Liga de Seleções
 Kryształowa Piłka|Bola de Cristal
 Kryształowy But|Chuteira de Cristal
 Dwóch na tobie, podaj|Dois em cima, toque
@@ -6395,13 +6395,14 @@ Ameryka Północna|América do Norte
 Afryka|África
 Azja|Ásia
 Oceania|Oceania
-Dywizja Ameryki Północnej|Divisão da América do Norte
-Baraże międzykontynentalne|Repescagem intercontinental
+Liga Ameryki Północnej|Liga da América do Norte
+Baraże interkontynentalne|Repescagem intercontinental
 Mecze towarzyskie kadry|Amistosos da seleção
 Mecz towarzyski|Amistoso
 Faza grupowa|Fase de grupos
 Runda|Fase
 Zgrupowanie kadry|Com a seleção
+Gospodarze turnieju|Países-sede
 Gospodarz turnieju|País-sede
 Najbliższe turnieje|Próximos torneios
 Baraż reprezentacji|Repescagem da seleção
@@ -6412,11 +6413,11 @@ Kadra gra dalej w eliminacjach|A seleção segue nas eliminatórias
 Kadrę czeka baraż|A seleção vai à repescagem
 Kadra odpada z eliminacji|A seleção cai nas eliminatórias
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Vão ao torneio as duas primeiras de cada grupo e as seis melhores terceiras colocadas.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Vão ao Mundial as líderes dos grupos e as sete melhores segundas colocadas. A oitava joga a repescagem intercontinental.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|As seis primeiras vão ao Mundial. A sétima e a oitava jogam a repescagem intercontinental. As eliminatórias duram três temporadas.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Vão ao Mundial as líderes dos grupos e as sete melhores segundas colocadas. A oitava joga a repescagem intercontinental.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|As seis primeiras vão ao Mundial. A sétima e a oitava jogam a repescagem intercontinental. As eliminatórias duram três temporadas.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Ida e volta. Quem vencer no placar agregado avança.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Avançam as duas primeiras de cada grupo.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Vão ao Mundial as duas primeiras de cada grupo. A melhor terceira colocada joga a repescagem intercontinental.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Vão ao Mundial as duas primeiras de cada grupo. A melhor terceira colocada joga a repescagem intercontinental.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Vão ao torneio as duas primeiras de cada grupo.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Vão ao Mundial as líderes dos grupos. As quatro melhores segundas colocadas jogam a repescagem. As eliminatórias duram duas temporadas.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Vão ao torneio as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
@@ -6424,9 +6425,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Vão ao Mundial as líderes dos grupos. As segundas colocadas jogam a repescagem.
 Na turniej jedzie tylko zwycięzca grupy.|Só a líder do grupo vai ao torneio.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Jogo único, sem volta. Quem vencer a final avança.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|As duas primeiras de cada grupo jogam as semifinais. Quem vencer a final vai ao Mundial, quem perder joga a repescagem intercontinental.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|As duas primeiras de cada grupo jogam as semifinais. Quem vencer a final vai ao Mundial, quem perder joga a repescagem intercontinental.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Oito seleções de seis continentes disputam as duas últimas vagas no Mundial.
 Z grupy wychodzą dwie najlepsze kadry.|Avançam as duas primeiras de cada grupo.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Avançam as duas primeiras de cada grupo e as oito melhores terceiras colocadas.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Avançam as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Amistoso não vale ponto, mas o técnico da seleção observa cada atuação.
+Eliminacje mistrzostw świata|Eliminatórias do Mundial
+Eliminacje mistrzostw Europy|Eliminatórias do Europeu
+Eliminacje mistrzostw Ameryki Północnej|Eliminatórias do Norte-Americano
+Eliminacje mistrzostw Afryki|Eliminatórias do Africano
+Eliminacje mistrzostw Azji|Eliminatórias do Asiático
+Eliminacje mistrzostw Oceanii|Eliminatórias do Campeonato da Oceania
+Trzecie miejsce|Terceiro lugar
+Medal na osłodę|Uma medalha de consolo
+Zostaje czwarte miejsce|Fica o quarto lugar
+Mecz o trzecie miejsce|Disputa do terceiro lugar
+Zwycięzca wraca do domu z medalem|Quem vencer volta para casa com uma medalha
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Empate nos 90 minutos. Não há prorrogação: tudo vai ser decidido nos pênaltis!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Vão ao torneio as líderes dos grupos e as oito melhores segundas colocadas. As últimas vagas saem na repescagem de março.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As seis primeiras de cada um vão ao torneio. As posições 7–9 e as líderes dos grupos D–F jogam a repescagem.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As quatro primeiras de cada um vão ao Mundial. As posições 5–6 e as líderes dos grupos D–F jogam a repescagem.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Ida e volta. Quem vencer no placar agregado vai ao torneio.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Semifinal e final em jogo único. Quem vencer a final vai ao torneio.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguai e Uruguai vão ao Mundial como países-sede. Das demais, as três melhores se classificam e as duas seguintes jogam a repescagem intercontinental.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Vão ao torneio as duas primeiras de cada grupo. Quênia, Tanzânia e Uganda têm vaga garantida como países-sede, então só mais uma seleção sai dos grupos deles.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Avançam as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Cada seleção faz quatro jogos no grupo e as quatro primeiras vão às quartas de final.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Vão às quartas de final as duas primeiras de cada grupo.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Vão às quartas de final as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|As quatro mais bem ranqueadas esperam nas quartas de final. As duas primeiras de cada grupo se juntam a elas.
+Zwycięzcy grup awansują do wyższej ligi.|As líderes dos grupos sobem para a liga de cima.

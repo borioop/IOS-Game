@@ -11,7 +11,9 @@ export const rules44=[
  [/Po zeszłym sezonie chce forów: (\d+) na start\./u,(_,n)=>'After last season he wants a head start of '+n+'.'],
  [/Średnia relacji w klubie i w domu\. Najsłabsza: (\p{L}+) (\d+)/u,(_,who,n)=>'The average of your bonds at the club and at home. The weakest: '+bonds67[who]+' '+n],
  // A cup round, but not the counter "league phase · 1/8".
- [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>rounds[n]],
+ [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?: finału)?(?= ·|$)/g,(_,n)=>rounds[n]],
+ // v84: a round of the qualifiers and a round of matches stand side by side.
+ [/Runda (\d) · Kolejka (\d+)/g,(_,a,b)=>['First','Second','Third','Fourth','Fifth'][a-1]+' round · Matchday '+b],
  [/(\d) (sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|lis|gru)(?!\p{L})/gu,(_,d,m)=>d+' '+months[m]],
  [new RegExp('(\\d) ('+long.filter((_,i)=>i%2===0).join('|')+')(?!\\p{L})','gu'),(_,d,m)=>d+' '+long[long.indexOf(m)+1]],
  // Column heads and results: matches, won, drawn, lost, clean sheets.

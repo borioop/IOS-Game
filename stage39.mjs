@@ -25,6 +25,7 @@ const verdicts={
  mistrz:['Tytuł coraz bliżej','Walka o tytuł trwa','Rywale wracają do gry'],
  awans:['Awans coraz bliżej','Walka o awans trwa','Droga się wydłuża'],
  utrzymanie:['Jest czym oddychać','Każdy punkt się liczy','Robi się gorąco'],
+ braz:['Medal na osłodę','Nerwy do samego końca','Zostaje czwarte miejsce'],
  polfinal:['Finał coraz bliżej','Nerwy do samego końca','Finał się oddala'],
  szczyt:['Szczyt jest wasz','Na szczycie bez zmian','Rywal patrzy z góry']
 }

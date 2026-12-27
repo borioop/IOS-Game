@@ -99,9 +99,9 @@ export function ahead63(c,n=6){
   const t=w.events[i],k=round.get(i)??t.round
   round.set(i,k+1)
   const national=['national','qual'].includes(t.kind),me=national?w.nation:w.me
-  if(national&&!t.real83?!t.ids.includes(me):!(t.alive?.length?t.alive:t.ids).includes(me))continue
+  if(national&&!t.real83?!t.ids.includes(me):!(t.losers84&&k===t.round?t.losers84:t.alive?.length?t.alive:t.ids).includes(me))continue
   // v83: the groups of the national teams are drawn before the first match.
-  const drawn=t.friendly83?friendly83(w,t,k):t.real83&&k<t.phase?groupPairs83(t,k):null
+  const drawn=t.friendly83?friendly83(w,t,k,groupPairs83):t.real83&&k<t.phase?groupPairs83(t,k):null
   const now=t.pairs?.length&&k===t.round?t.pairs:t.kind==='league'?pairs(t.ids,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))
   if(now&&!pair)continue
   list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null})

@@ -2321,7 +2321,7 @@ Liga Polska|Liga Polaca
 Liga Elity|Liga Élite
 Puchar Kontynentu|Copa Continental
 Puchar Odkrywców|Copa de los Descubridores
-Dywizja Narodów|División de Naciones
+Liga Reprezentacji|Liga de Selecciones
 Kryształowa Piłka|Balón de Cristal
 Kryształowy But|Bota de Cristal
 Dwóch na tobie, podaj|Tienes dos encima, pasa
@@ -6406,13 +6406,14 @@ Ameryka Północna|Norteamérica
 Afryka|África
 Azja|Asia
 Oceania|Oceanía
-Dywizja Ameryki Północnej|División de Norteamérica
-Baraże międzykontynentalne|Repechaje intercontinental
+Liga Ameryki Północnej|Liga de Norteamérica
+Baraże interkontynentalne|Repechaje intercontinental
 Mecze towarzyskie kadry|Amistosos de la selección
 Mecz towarzyski|Amistoso
 Faza grupowa|Fase de grupos
 Runda|Ronda
 Zgrupowanie kadry|Con la selección
+Gospodarze turnieju|Países anfitriones
 Gospodarz turnieju|País anfitrión
 Najbliższe turnieje|Próximos torneos
 Baraż reprezentacji|Repechaje de la selección
@@ -6423,11 +6424,11 @@ Kadra gra dalej w eliminacjach|La selección sigue en las clasificatorias
 Kadrę czeka baraż|La selección jugará el repechaje
 Kadra odpada z eliminacji|La selección queda fuera en las clasificatorias
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Van al torneo las dos primeras de cada grupo y las seis mejores terceras.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Van al Mundial las ganadoras de grupo y las siete mejores segundas. La octava juega el repechaje intercontinental.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Las seis primeras van al Mundial. La séptima y la octava juegan el repechaje intercontinental. Las clasificatorias duran tres temporadas.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Van al Mundial las ganadoras de grupo y las siete mejores segundas. La octava juega el repechaje intercontinental.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|Las seis primeras van al Mundial. La séptima y la octava juegan el repechaje intercontinental. Las clasificatorias duran tres temporadas.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Ida y vuelta. Pasa quien gane la eliminatoria.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Pasan las dos primeras de cada grupo.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Van al Mundial las dos primeras de cada grupo. La mejor tercera juega el repechaje intercontinental.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Van al Mundial las dos primeras de cada grupo. La mejor tercera juega el repechaje intercontinental.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Van al torneo las dos primeras de cada grupo.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Van al Mundial las ganadoras de grupo. Las cuatro mejores segundas juegan un repechaje. Las clasificatorias duran dos temporadas.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Van al torneo las dos primeras de cada grupo y las cuatro mejores terceras.
@@ -6435,9 +6436,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Van al Mundial las ganadoras de grupo. Las segundas juegan un repechaje.
 Na turniej jedzie tylko zwycięzca grupy.|Solo va al torneo la ganadora del grupo.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Partido único, sin vuelta. Pasa quien gane la final.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Las dos primeras de cada grupo juegan las semifinales. Quien gane la final va al Mundial y quien la pierda juega el repechaje intercontinental.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Las dos primeras de cada grupo juegan las semifinales. Quien gane la final va al Mundial y quien la pierda juega el repechaje intercontinental.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Ocho selecciones de seis continentes juegan por las dos últimas plazas del Mundial.
 Z grupy wychodzą dwie najlepsze kadry.|Pasan las dos primeras de cada grupo.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Pasan las dos primeras de cada grupo y las ocho mejores terceras.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Pasan las dos primeras de cada grupo y las cuatro mejores terceras.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Los amistosos no dan puntos, pero el seleccionador se fija en cada actuación.
+Eliminacje mistrzostw świata|Clasificación para el Mundial
+Eliminacje mistrzostw Europy|Clasificación para el Campeonato de Europa
+Eliminacje mistrzostw Ameryki Północnej|Clasificación para el Campeonato Norteamericano
+Eliminacje mistrzostw Afryki|Clasificación para el Campeonato Africano
+Eliminacje mistrzostw Azji|Clasificación para el Campeonato Asiático
+Eliminacje mistrzostw Oceanii|Clasificación para el Campeonato de Oceanía
+Trzecie miejsce|Tercer puesto
+Medal na osłodę|Una medalla de consuelo
+Zostaje czwarte miejsce|Toca conformarse con el cuarto puesto
+Mecz o trzecie miejsce|Partido por el tercer puesto
+Zwycięzca wraca do domu z medalem|Quien gane vuelve a casa con una medalla
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Empate tras los 90 minutos. No hay prórroga: ¡todo se decidirá en los penaltis!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Van al torneo las ganadoras de grupo y las ocho mejores segundas. Las últimas plazas se juegan en los playoffs de marzo.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las seis primeras de cada uno van al torneo. Los puestos 7–9 y las ganadoras de los grupos D–F juegan los playoffs.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las cuatro primeras de cada uno van al Mundial. Los puestos 5–6 y las ganadoras de los grupos D–F juegan los playoffs.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Ida y vuelta. Quien gane la eliminatoria va al torneo.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Semifinal y final a partido único. Va al torneo quien gane la final.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguay y Uruguay van al Mundial como anfitrionas. De las demás se clasifican las tres mejores y las dos siguientes juegan el repechaje intercontinental.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Van al torneo las dos primeras de cada grupo. Kenia, Tanzania y Uganda tienen plaza fija como anfitrionas, así que de sus grupos solo se clasifica una selección más.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Pasan las dos primeras de cada grupo y las dos mejores terceras.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Cada selección juega cuatro partidos en el grupo y las cuatro primeras pasan a cuartos de final.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Pasan a cuartos de final las dos primeras de cada grupo.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Pasan a cuartos de final las dos primeras de cada grupo y las dos mejores terceras.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Las cuatro mejor clasificadas del ranking esperan en cuartos de final. Se les unen las dos primeras de cada grupo.
+Zwycięzcy grup awansują do wyższej ligi.|Las ganadoras de grupo ascienden a la liga superior.

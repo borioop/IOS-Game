@@ -2320,7 +2320,7 @@ Liga Polska|Liga Polandia
 Liga Elity|Liga Elite
 Puchar Kontynentu|Piala Kontinental
 Puchar Odkrywców|Piala Penjelajah
-Dywizja Narodów|Divisi Bangsa-Bangsa
+Liga Reprezentacji|Liga Tim Nasional
 Kryształowa Piłka|Bola Kristal
 Kryształowy But|Sepatu Kristal
 Dwóch na tobie, podaj|Dua orang menutupmu, umpan
@@ -6468,13 +6468,14 @@ Ameryka Północna|Amerika Utara
 Afryka|Afrika
 Azja|Asia
 Oceania|Oseania
-Dywizja Ameryki Północnej|Divisi Amerika Utara
-Baraże międzykontynentalne|Play-off antarbenua
+Liga Ameryki Północnej|Liga Amerika Utara
+Baraże interkontynentalne|Play-off antarbenua
 Mecze towarzyskie kadry|Laga uji coba timnas
 Mecz towarzyski|Laga uji coba
 Faza grupowa|Fase grup
 Runda|Ronde
 Zgrupowanie kadry|Membela timnas
+Gospodarze turnieju|Tuan rumah
 Gospodarz turnieju|Tuan rumah
 Najbliższe turnieje|Turnamen berikutnya
 Baraż reprezentacji|Play-off timnas
@@ -6485,11 +6486,11 @@ Kadra gra dalej w eliminacjach|Timnas lanjut di kualifikasi
 Kadrę czeka baraż|Timnas harus lewat play-off
 Kadra odpada z eliminacji|Timnas tersingkir dari kualifikasi
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Dua teratas tiap grup dan enam peringkat ketiga terbaik lolos ke turnamen.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Juara grup dan tujuh runner-up terbaik lolos ke Kejuaraan Dunia. Runner-up kedelapan masuk play-off antarbenua.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Enam teratas lolos ke Kejuaraan Dunia. Peringkat ketujuh dan kedelapan masuk play-off antarbenua. Kualifikasi berlangsung tiga musim.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Juara grup dan tujuh runner-up terbaik lolos ke Kejuaraan Dunia. Runner-up kedelapan masuk play-off antarbenua.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|Enam teratas lolos ke Kejuaraan Dunia. Peringkat ketujuh dan kedelapan masuk play-off antarbenua. Kualifikasi berlangsung tiga musim.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Main kandang dan tandang. Pemenang agregat lolos.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Dua teratas tiap grup lolos.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga terbaik masuk play-off antarbenua.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Dua teratas tiap grup lolos ke Kejuaraan Dunia. Peringkat ketiga terbaik masuk play-off antarbenua.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Dua teratas tiap grup lolos ke turnamen.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Juara grup lolos ke Kejuaraan Dunia. Empat runner-up terbaik menjalani play-off. Kualifikasi berlangsung dua musim.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos ke turnamen.
@@ -6497,9 +6498,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Juara grup lolos ke Kejuaraan Dunia. Runner-up menjalani play-off.
 Na turniej jedzie tylko zwycięzca grupy.|Hanya juara grup yang lolos ke turnamen.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Satu laga tanpa leg kedua. Pemenang final lolos.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Dua teratas tiap grup main di semifinal. Pemenang final lolos ke Kejuaraan Dunia, yang kalah masuk play-off antarbenua.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Dua teratas tiap grup main di semifinal. Pemenang final lolos ke Kejuaraan Dunia, yang kalah masuk play-off antarbenua.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Delapan timnas dari enam benua memperebutkan dua tiket terakhir ke Kejuaraan Dunia.
 Z grupy wychodzą dwie najlepsze kadry.|Dua teratas tiap grup lolos.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Dua teratas tiap grup dan delapan peringkat ketiga terbaik lolos.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Laga uji coba tidak memberi poin, tetapi pelatih timnas memantau setiap penampilan.
+Eliminacje mistrzostw świata|Kualifikasi Kejuaraan Dunia
+Eliminacje mistrzostw Europy|Kualifikasi Kejuaraan Eropa
+Eliminacje mistrzostw Ameryki Północnej|Kualifikasi Kejuaraan Amerika Utara
+Eliminacje mistrzostw Afryki|Kualifikasi Kejuaraan Afrika
+Eliminacje mistrzostw Azji|Kualifikasi Kejuaraan Asia
+Eliminacje mistrzostw Oceanii|Kualifikasi Kejuaraan Oseania
+Trzecie miejsce|Peringkat ketiga
+Medal na osłodę|Medali pelipur lara
+Zostaje czwarte miejsce|Harus puas di tempat keempat
+Mecz o trzecie miejsce|Perebutan tempat ketiga
+Zwycięzca wraca do domu z medalem|Pemenangnya pulang membawa medali
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Imbang setelah 90 menit. Tanpa perpanjangan waktu, adu penalti yang menentukan segalanya!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Juara grup dan delapan runner-up terbaik lolos ke turnamen. Tiket terakhir diperebutkan di play-off bulan Maret.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Enam teratas tiap grup itu lolos ke turnamen. Peringkat 7–9 dan juara grup D–F masuk play-off.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Empat teratas tiap grup itu lolos ke Kejuaraan Dunia. Peringkat 5–6 dan juara grup D–F masuk play-off.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Main kandang dan tandang. Pemenang agregat lolos ke turnamen.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Semifinal dan final satu laga, tanpa leg kedua. Pemenang final lolos ke turnamen.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguay, dan Uruguay lolos ke Kejuaraan Dunia sebagai tuan rumah. Dari tim lainnya, tiga terbaik lolos dan dua berikutnya masuk play-off antarbenua.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Dua teratas tiap grup lolos ke turnamen. Kenya, Tanzania, dan Uganda sudah pasti lolos sebagai tuan rumah, jadi dari grup mereka hanya satu tim lagi yang lolos.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Tiap tim memainkan empat laga grup dan empat teratas lolos ke perempat final.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Dua teratas tiap grup lolos ke perempat final.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos ke perempat final.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Empat tim dengan peringkat tertinggi menunggu di perempat final. Dua teratas tiap grup menyusul mereka.
+Zwycięzcy grup awansują do wyższej ligi.|Juara grup naik ke liga yang lebih tinggi.

@@ -207,7 +207,9 @@ export function tie47(c,game){
   const {t,me,opponent}=game
   if(t.kind==='league'||t.round<t.phase||t.friendly83||firstLeg83(t))return
   const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
-  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before}
+  // v84: both Americas go straight to penalties before the final, matches for the third place as well.
+  const short=t.losers84?!/świata/.test(t.name):!!t.short84&&t.pairs?.length>1
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{})}
 }
 // The ground and its weather, with what an agreement off the pitch has changed.
 export function placeOn50(c,game){
@@ -239,7 +241,7 @@ export function setup(c){
     config.place=place
     config.capacity=(game.home?home:away).capacity
     // One tie left in the bracket: this match decides the trophy.
-    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1
+    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
     const draw=((c.previewSeed??c.seed??0)%997)/997
     // v54: the player's own coach, room and supporters, or those of the country.
     const [trust54,crew,love54]=bars54(c,national)
@@ -471,7 +473,7 @@ export function settle(c,r){
     r.captain52=!!captainBonus
     round52(c,r,{name:team(game.opponent),national:game.national})
     const tier=tools40.tier(c.world),land=tools40.country(c.world.me)
-    const late55=game.t.round>=game.t.phase?game.t.pairs?.length||0:0,knock=game.t.kind==='world'&&late55>1
+    const late55=game.t.round>=game.t.phase?game.t.losers84?2:game.t.pairs?.length||0:0,knock=game.t.kind==='world'&&late55>1
     // The bars of the country go home before anything reads the club's again.
     const bars=c.ties.slice()
     if(land54)leave54(c,land54)

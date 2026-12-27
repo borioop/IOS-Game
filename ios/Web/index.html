@@ -2338,13 +2338,15 @@ const seat50={away:false}
 const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pair[1]]
 // The final tournaments of the national teams are played on neutral ground.
 // A tournament has one country for all its matches. Only the host is at home there.
-const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83
+const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83&&!t.homes84
 // v83: the host of a tournament is at home there, everybody else is not.
-const guests83=({t,me,opponent})=>neutral83(t)&&t.host83!==me&&t.host83!==opponent
+// v84: countries that host together are all at home in the groups. After them only the first one is.
+const atHome84=(t,id,group=t.round<t.phase)=>id===t.host83||group&&!!t.hosts84?.includes(id)
+const guests83=({t,me,opponent})=>neutral83(t)&&!atHome84(t,me)&&!atHome84(t,opponent)
 const ground50=f=>(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
 const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}
 
-return {seat50,turn50,neutral83,ground50,where50}
+return {seat50,turn50,neutral83,atHome84,ground50,where50}
 })();
 modules.weather=(()=>{
 // Fixed match fronts. A sub-action in the same minute always shares the surface.
@@ -5751,6 +5753,9 @@ modules.tour83=(()=>{
 // of September and October, of November and of March, the summer, and the winter for Asia.
 // Europe is always played out in full, the player's own continent as well. The rest of
 // the world is decided by strength and a bit of luck.
+// v84: the formats and the groups that the federations have announced: the twelve groups on the way
+// to Europe 2028, three leagues of eighteen from 2028, North America in two groups of eight,
+// twenty-eight teams in Africa from 2028, matches for the third place.
 const {teams,nationGroups} = modules.season26;
 const {guests83} = modules.nations83;
 const base=teams.length
@@ -5786,6 +5791,96 @@ const titles83={
 }
 // The continent of the player's country, for medals and headlines.
 const mine83=c=>c?.world?zone83(c.world.nation):'EU'
+// ---- v84: groups of any size ----
+// Five teams, and the first of them is busy elsewhere in the first two rounds.
+const five84=[[[1,2],[3,4]],[[3,1],[4,2]],[[2,0],[1,4]],[[0,3],[2,1]],[[4,0],[3,2]],[[0,1],[2,4]],[[0,2],[1,3]],[[3,0],[4,1]],[[0,4],[2,3]],[[1,0],[4,3]]]
+// Twelve teams from three pots, six rounds: two rivals from every pot, one at home and one away.
+const twelve84=[[[4,0],[5,1],[2,8],[3,9],[10,6],[11,7]],[[0,10],[1,11],[6,2],[7,3],[8,4],[9,5]],[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11]],[[0,5],[1,4],[9,2],[8,3],[6,11],[7,10]],[[11,0],[10,1],[2,7],[3,6],[4,9],[5,8]],[[1,2],[3,0],[5,6],[7,4],[9,10],[11,8]]]
+// The groups of an event: equal ones, or with sizes of their own. The first `skip84` teams wait for the knockout rounds.
+function groups84(t){
+ if(!t.ids.length)return []
+ if(!t.sizes84)return range(t.ids.length/t.size).map(i=>t.ids.slice(i*t.size,(i+1)*t.size))
+ let at=t.skip84||0
+ return t.sizes84.map(n=>t.ids.slice(at,at+=n))
+}
+// One round in all the groups. Groups of four can start later than groups of five.
+function fixtures84(t,k,pairs){
+ return groups84(t).flatMap((ids,g)=>{
+  const plan=ids.length===12?twelve84:t.rest84?.includes(g)?five84:null
+  if(plan)return plan[k].map(p=>p.map(i=>ids[i]))
+  const from=ids.length===4&&t.late84||0
+  return k<from?[]:pairs(ids,k-from)
+ })
+}
+// The four best wait in the quarter-finals for the first two of both groups.
+const byes84=(t,[a,b])=>{const s=t.ids.slice(0,4);return [s[0],b[1],s[3],a[0],s[1],a[1],s[2],b[0]]}
+const ids84=text=>text.split('|').map(nationId83)
+// The draw of 6 December 2026. In four pairs the quarter-finals of the league decide who takes which place.
+const euro84=()=>ids84('Hiszpania|Czechy|Polska|Wyspy Owcze|Francja|Irlandia|Macedonia Północna|Armenia|Portugalia|Słowenia|Islandia|Bułgaria|Norwegia|Serbia|Izrael|Estonia|Anglia|Szwecja|Rumunia|Białoruś|Niemcy|Walia|Gruzja|Cypr|Holandia|Irlandia Północna|Czarnogóra|Luksemburg|Litwa|Grecja|Węgry|Ukraina|Kazachstan|Liechtenstein|Belgia|Turcja|Słowacja|San Marino|Azerbejdżan|Dania|Szwajcaria|Szkocja|Łotwa|Malta|Włochy|Bośnia i Hercegowina|Albania|Finlandia|Andora|Chorwacja|Austria|Kosowo|Mołdawia|Gibraltar')
+const slots84=[[0,4],[8,24],[16,12],[20,34]]
+const africa84=()=>ids84('Maroko|Gabon|Niger|Lesotho|Egipt|Angola|Malawi|Sudan Południowy|Wybrzeże Kości Słoniowej|Ghana|Gambia|Somalia|RPA|Gwinea|Kenia|Erytrea|DR Konga|Gwinea Równikowa|Sierra Leone|Zimbabwe|Burkina Faso|Benin|Mauretania|Republika Środkowoafrykańska|Kamerun|Komory|Namibia|Kongo|Tunezja|Uganda|Libia|Botswana|Algieria|Zambia|Togo|Burundi|Senegal|Mozambik|Sudan|Etiopia|Mali|Republika Zielonego Przylądka|Rwanda|Liberia|Nigeria|Madagaskar|Tanzania|Gwinea Bissau')
+const asia84=()=>ids84('Arabia Saudyjska|Kuwejt|Oman|Palestyna|Uzbekistan|Bahrajn|Korea Północna|Jordania|Iran|Syria|Kirgistan|Chiny|Australia|Tadżykistan|Irak|Singapur|Korea Południowa|Zjednoczone Emiraty Arabskie|Wietnam|Liban|Japonia|Katar|Tajlandia|Indonezja')
+// Martinique plays there, but it has no team in the world championship: Puerto Rico is in its place.
+const north84=()=>ids84('Meksyk|USA|Kanada|Panama|Kostaryka|Haiti|Trynidad i Tobago|Curaçao|Nikaragua|Dominikana|Honduras|Jamajka|Gwatemala|Surinam|Portoryko|Salwador')
+const league84=(w,letter,zone)=>w.events.find(e=>e.letter===letter&&(e.zone83||'EU')===zone)
+// The way to Europe 2028: the real groups, with the quarter-finalists of this career in their eight places.
+function draw28(w){
+ const ids=euro84(),eight=league84(w,'A','EU')?.eight84,real=slots84.map(p=>p.map(i=>ids[i]))
+ if(!eight)return ids
+ const by=list=>ranked(w,list),out=by(real.flat().filter(id=>!eight.includes(id))),came=by(eight.filter(id=>!real.flat().includes(id)))
+ came.forEach((id,i)=>{ids[ids.indexOf(id)]=out[i]})
+ const ties=range(4).map(i=>eight.slice(2*i,2*i+2)),put=[]
+ for(const shared of [2,1,0])real.forEach((r,i)=>{
+  if(put[i])return
+  const k=ties.findIndex(p=>p.filter(id=>r.includes(id)).length>=shared)
+  if(k>=0)put[i]=ties.splice(k,1)[0]
+ })
+ slots84.forEach(([x,y],i)=>{[ids[x],ids[y]]=by(put[i])})
+ return ids
+}
+// After the quarter-finals the winners take their places in the groups of four.
+function settle84(w,t){
+ const four=league84(w,'A','EU')?.four84
+ if(!four)return
+ t.ids=t.ids.slice()
+ for(const [x,y] of slots84)if(four.includes(t.ids[y])&&!four.includes(t.ids[x]))[t.ids[x],t.ids[y]]=[t.ids[y],t.ids[x]]
+ t.alive=t.ids
+ delete t.swap84
+}
+// The leagues of nations as lists, the best first. Older saves hold them as groups.
+function lists84(w,zone){
+ const cut=zone==='EU'?[18,18,18]:[16,16,99],old=w[zone==='EU'?'groups':'groupsNA']
+ if(w.nations84?.[zone])return w.nations84[zone]
+ const all=old?[...'ABCD'].flatMap(k=>ranked(w,Object.entries(old).filter(([g])=>g[0]===k).flatMap(([,a])=>a))):ranked(w,ids83[zone])
+ let at=0
+ return cut.map(n=>all.slice(at,at+=n))
+}
+// Pots follow the order of the list, every group takes one team from each pot.
+function pots84(h,list,n){
+ const pots=range(Math.ceil(list.length/n)).map(i=>h.shuffle(null,list.slice(i*n,(i+1)*n)))
+ return range(n).map(g=>pots.map(p=>p[g]).filter(id=>id!=null))
+}
+// Who goes up and who goes down when a season of the leagues is over.
+function ladder84(w,h){
+ for(const zone of ['EU','NA']){
+  const all=w.events.filter(e=>e.letter&&(e.zone83||'EU')===zone&&e.ranks)
+  if(!all.length)continue
+  const rows=all.map(t=>range(Math.max(...t.ranks.map(g=>g.length))).map(k=>h.order(t,t.ranks.map(g=>g[k]).filter(id=>id!=null))))
+  let next
+  if(zone==='EU'&&all.length===4){
+   // The bridge of 2027: four leagues become three of eighteen.
+   const [A,B,C,D]=rows,down=A[3].slice(-2)
+   next=[[...A.flat().filter(id=>!down.includes(id)),...B[0]],[...down,...B.slice(1).flat(),...C[0]],[...C.slice(1).flat(),...D.flat()]]
+  }else{
+   const [A,B,C]=rows,n=zone==='EU'?3:4,top=all[0]
+   const first=[...new Set([...(top.four84||[]),...(top.eight84||[]),...A.flat()])],low=(all[0].skip84?A.slice(-2).flat():A.at(-1)).slice(-n),m=zone==='EU'?3:1,up=C.flat().slice(0,m),drop=B.at(-1).slice(-m)
+   // The lowest league of North America is one group of three, so one team changes places with it.
+   next=[[...first.filter(id=>!low.includes(id)),...B[0]],[...low,...B.slice(1).flat().filter(id=>!drop.includes(id)),...up],[...drop,...C.flat().slice(m)]]
+  }
+  (w.nations84??={})[zone]=next
+  delete w[zone==='EU'?'groups':'groupsNA']
+ }
+}
 const title83=c=>titles83[mine83(c)][0]
 const both83=c=>titles83[mine83(c)][1]
 const home83=c=>cups83[mine83(c)]
@@ -5806,6 +5901,9 @@ const places={
  OC:s=>['Nowa Zelandia','Fidżi','Papua-Nowa Gwinea','Wyspy Salomona','Nowa Kaledonia','Samoa'][(s-2)/4]
 }
 const host83=(cup,s)=>nationId83(places[cup](s))??nationId83('Hiszpania')
+// v84: a tournament of several countries names them all. In the groups each of them plays at home.
+const along={'world-4':['Hiszpania','Portugalia','Maroko'],'EU-2':['Anglia','Szkocja','Walia','Irlandia'],'EU-6':['Włochy','Turcja'],'AF-1':['Kenia','Tanzania','Uganda']}
+const hosts84=(cup,s)=>along[cup+'-'+s]?.map(nationId83)??[host83(cup,s)]
 // Hosts that cannot miss their own tournament, and how many of them have a place kept.
 const kept={
  'world-4':[['Hiszpania','Portugalia','Maroko','Argentyna','Urugwaj','Paragwaj'],6],'world-8':[['Arabia Saudyjska'],1],
@@ -5825,7 +5923,7 @@ function ahead83(c){
   const t=w.events.find(e=>e.name===cups83[cup])
   if(t?.winner!=null)s++
   while(!plays83(cup,s))s++
-  return {name:cups83[cup],season:s,date:opens83[cup],host:t&&s===c.season&&t.host83!=null?t.host83:host83(cup,s)}
+  return {name:cups83[cup],season:s,date:opens83[cup],hosts:t&&s===c.season&&t.host83!=null?t.hosts84??[t.host83]:hosts84(cup,s)}
  }).sort((a,b)=>a.season-b.season||a.date-b.date)
 }
 // A host left outside takes the last place that is not a host's.
@@ -5867,37 +5965,59 @@ function duels(w,h,ids){
  return all.slice(0,all.length/2).flatMap((id,i)=>[id,low[i]])
 }
 const second=n=>' · Runda '+n
+// The qualifiers have a name of their own in every language.
+const road84={world:'Eliminacje mistrzostw świata',EU:'Eliminacje mistrzostw Europy',NA:'Eliminacje mistrzostw Ameryki Północnej',AF:'Eliminacje mistrzostw Afryki',AS:'Eliminacje mistrzostw Azji',OC:'Eliminacje mistrzostw Oceanii'}
+const nations84='Liga Reprezentacji',north83='Liga Ameryki Północnej'
 function plan83(c,h){
  const w=c.world,s=c.season,own=zone83(w.nation),me=w.nation
  w.road83??={};w.carry83??={}
- for(const key of Object.keys(w.carry83))if(key!==own)delete w.carry83[key]
+ for(const key of Object.keys(w.carry83))if(key!==own&&key!=='EU28')delete w.carry83[key]
  guests83.forEach((g,i)=>{w.power[base+i]??=g.power})
  if(s%4===1)for(const zone of Object.keys(quota))delete w.road83[zone]
- const Q='Eliminacje · ',world=cups83.world
+ const world=road84.world,abroad=own==='EU'?'':' · Europa'
  const ev=(name,kind,ids,dates,more)=>{
   const t=h.add(w,name,kind,ids||[],dates,more.phase>0)
   Object.assign(t,{real83:true,dates83:dates,size:4},more)
   if(ids)seat83(w,t,ids)
   return t
  }
- const cup=(zone,dates,more={})=>ev(cups83[zone],'national',null,dates,{phase:3,field83:zone,neutral83:true,host83:host83(zone,s),...more})
+ const draw={shuffle:(_,a)=>h.shuffle(w,a)}
+ const cup=(zone,dates,more={})=>ev(cups83[zone],'national',null,dates,{phase:3,field83:zone,neutral83:true,host83:host83(zone,s),hosts84:hosts84(zone,s),...more})
+ const medal={third84:true}
  const duel=(name,ids,dates,field)=>ev(name,'qual',ids&&duels(w,h,ids),dates,{phase:0,duel83:true,take83:field,...(ids?{}:{field83:field})})
  // Qualifiers longer than a season wait for the next one with their table and results.
  const long=(key,ids,size,phase,dates,take)=>{
   const old=w.carry83[key]
   delete w.carry83[key]
   if(!old&&!ids)return
-  const t=ev(Q+world,'qual',old?.ids||ids,dates,{size,phase,carry83:key,take83:take})
+  const t=ev(world,'qual',old?.ids||ids,dates,{size,phase,carry83:key,take83:take})
   if(old)Object.assign(t,{table:old.table,games:old.games,round:old.round,from83:old.round})
  }
- // ---- Europe: the divisions of nations one year, the qualifiers the next.
+ // ---- Europe: the league of nations one year, the qualifiers the next.
  if(s%2){
-  const groups=w.groups||nationGroups
-  for(const letter of 'ABCD')ev('Dywizja Narodów · '+letter,'national',Object.entries(groups).filter(([g])=>g[0]===letter).flatMap(([,a])=>a),
-   [...W1,...W2,...(letter==='A'?[...W3,...W4]:[])],{phase:6,size:letter==='D'?3:4,letter,zone83:'EU',...(letter==='A'?{legs83:1,ground83:nationId83(['Niemcy','Włochy','Holandia','Francja','Portugalia','Hiszpania'][(s-1)/2%6])}:{})})
- }else{
-  const big=s%4===0
-  ev(Q+(big?world:cups83.EU)+(own==='EU'?'':' · Europa'),'qual',h.seeded(w,ids83.EU,6),[...W1,W2[0]],{phase:5,size:6,take83:big?'EUw':'EU'})
+  // The first season has the real groups. Later ones are drawn from pots.
+  const groups=s===1&&!w.nations84&&!w.groups?[...'ABCD'].map(k=>Object.entries(nationGroups).filter(([g])=>g[0]===k).map(([,a])=>a)):lists84(w,'EU').map(list=>pots84(draw,list,3))
+  groups.forEach((g,i)=>{
+   const letter='ABCD'[i]
+   ev(nations84+' · '+letter+abroad,'national',g.flat(),[...W1,...W2,...(i?[]:[...W3,508,514,515])],
+    {phase:6,size:g[0].length,letter,zone83:'EU',...(i?{}:{legs83:1,...medal,ground83:nationId83(['Anglia','Włochy','Holandia','Niemcy','Portugalia','Hiszpania'][(s-1)/2%6])})})
+  })
+ }
+ const e28={phase:10,sizes84:[4,4,4,4,4,4,5,5,5,5,5,5],late84:4,rest84:[6,8],take83:'EU28',carry83:'EU28'}
+ if(s===1)ev(road84.EU+abroad,'qual',null,[...W3,...W4],{...e28,field83:'EU28',swap84:true})
+ if(s%2===0){
+  const big=s%4===0,name=(big?world:road84.EU)
+  if(s===2){
+   // A career from before v84 did not play the four rounds of the spring: they are told, not played.
+   const old=w.carry83.EU28,t=ev(name+abroad,'qual',old?.ids||null,[...W1,...W2],{...e28,from83:4,...(old?{}:{field83:'EU28',quiet84:4})})
+   if(old)Object.assign(t,{table:old.table,games:old.games,round:old.round})
+   delete w.carry83.EU28
+  }else{
+   // Thirty-six teams in three groups of twelve, the rest one level lower.
+   const [A,B,C]=lists84(w,'EU'),top=A.concat(B),pots=range(3).map(i=>h.shuffle(w,top.slice(12*i,12*i+12)))
+   ev(name+abroad,'qual',[...range(3).flatMap(g=>pots.flatMap(p=>p.slice(4*g,4*g+4))),...pots84(draw,C,3).flat()],[...W1,...W2],{phase:6,sizes84:[12,12,12,6,6,6],take83:big?'EUwt':'EUt'})
+  }
+  ev(name+' · Baraż'+abroad,'qual',null,W3,{phase:0,field83:'EUpo',take83:'EUpo',world84:big})
   if(!big)cup('EU',[508,516,524,533,541,550,558])
  }
  // ---- South America: everybody plays everybody, eighteen rounds over three seasons.
@@ -5906,120 +6026,176 @@ function plan83(c,h){
   if(s%4===3)long('SA',null,10,18,[...W1,...W2,...W3,...W4],'SAw')
   if(s%4===0)long('SA',null,10,18,[75,81],'SAw')
  }
- if(s%4===2&&(own==='SA'||own==='NA'&&w.road83.six?.includes(me)))cup('SA',[508,518,528,538,548,558])
+ if(s%4===2&&(own==='SA'||own==='NA'&&w.road83.six?.includes(me)))cup('SA',[508,518,528,538,548,556,558],{...medal,short84:true})
  // ---- North America: a league and a championship in odd years, three rounds of qualifiers.
  if(own==='NA'){
   const all=ranked(w,ids83.NA)
   if(s%2){
-   if(!w.groupsNA){
-    const parts=[['A',all.slice(0,16),4],['B',all.slice(16,32),4],['C',all.slice(32),3]]
-    w.groupsNA=Object.fromEntries(parts.flatMap(([k,ids,size])=>{const flat=h.seeded(w,ids,size);return range(ids.length/size).map(i=>[k+(i+1),flat.slice(i*size,i*size+size)])}))
-   }
-   for(const letter of 'ABC')ev('Dywizja Ameryki Północnej · '+letter,'national',Object.entries(w.groupsNA).filter(([g])=>g[0]===letter).flatMap(([,a])=>a),
-    [75,88,98,...(letter==='A'?[...W2,...W3]:[])],{phase:3,size:letter==='C'?3:4,letter,zone83:'NA',...(letter==='A'?{legs83:1,ground83:nationId83('USA')}:{})})
-   cup('NA',[520,528,536,544,552,560])
+   const [A,B,C]=lists84(w,'NA'),real=s===1&&!w.nations84&&!w.groupsNA,rest=real?all.filter(id=>!north84().includes(id)):null
+   const top=real?north84():[...A.slice(0,4),...pots84(draw,A.slice(4),2).flat()]
+   // The four best start in the quarter-finals.
+   ev(north83+' · A','national',top,[...W1,...W2,377,384,385],{phase:4,sizes84:[6,6],skip84:4,letter:'A',zone83:'NA',legs83:1,...medal,ground83:nationId83('USA')})
+   ev(north83+' · B','national',pots84(draw,real?rest.slice(0,16):B,4).flat(),[...W1,...W2],{phase:6,letter:'B',zone83:'NA'})
+   ev(north83+' · C','national',real?rest.slice(16):C,[...W1,...W2],{phase:6,size:3,letter:'C',zone83:'NA'})
+   duel(road84.NA,null,W3,'NApre')
+   // Two groups of eight, four matches for everybody.
+   cup('NA',[520,526,533,540,547,553,560],{phase:4,size:8,short84:true})
   }else if(s%4===2){
-   duel(Q+world+second(1),all.slice(13),[75,81],'na1')
-   ev(Q+world+second(2),'qual',null,[88,98,...W2,...W3],{phase:6,field83:'na2',take83:'na2'})
-  }else ev(Q+world+second(3),'qual',h.seeded(w,w.road83.na3||quick(w,h,'NA',12),4),[...W1,...W2],{phase:6,take83:'NAw'})
+   duel(world+second(1),all.slice(13),[75,81],'na1')
+   ev(world+second(2),'qual',null,[88,98,...W2,...W3],{phase:6,field83:'na2',take83:'na2'})
+  }else ev(world+second(3),'qual',h.seeded(w,w.road83.na3||quick(w,h,'NA',12),4),[...W1,...W2],{phase:6,take83:'NAw'})
  }
  // ---- Africa: 24 teams every second year, nine groups on the way to the world championship.
  if(own==='AF'){
   if(plays83('AF',s)){
-   duel(Q+cups83.AF+' · Runda wstępna',ranked(w,ids83.AF).slice(42),[75,81],'af0')
-   ev(Q+cups83.AF,'qual',null,[88,98,...W2,...W3],{phase:6,field83:'af1',take83:'AF'})
-   cup('AF',[524,532,540,548,555,563,570])
+   // The groups of 2027 are the real ones. From 2028 on twenty-eight teams play.
+   if(s===1)ev(road84.AF,'qual',africa84(),[88,98,...W2,...W3],{phase:6,take83:'AF27'})
+   else{
+    duel(road84.AF+' · Runda wstępna',ranked(w,ids83.AF).slice(42),[75,81],'af0')
+    ev(road84.AF,'qual',null,[88,98,...W2,...W3],{phase:6,field83:'af1',take83:'AF28'})
+   }
+   cup('AF',[524,532,540,548,555,563,570,572],medal)
   }else if(s===3||s%4===2){delete w.carry83.AF;long('AF',h.seeded(w,ids83.AF,6),6,10,[...W1,...W2,...W3],'AFw')}
   if(s%4===0){
    long('AF',null,6,10,[75,81],'AFw')
-   duel(Q+world+' · Baraż',null,W2,'af2')
+   duel(world+' · Baraż',null,W2,'af2')
   }
  }
  // ---- Asia: the championship in the middle of winter, five rounds of qualifiers.
  if(own==='AS'){
   const all=ranked(w,ids83.AS)
   if(s%4===1&&s>1){
-   duel(Q+cups83.AS+' · Runda wstępna',all.slice(34),[75,81],'as0')
-   ev(Q+cups83.AS,'qual',null,[88,98,...W2,...W3],{phase:6,field83:'as0',take83:'AS'})
+   duel(road84.AS+' · Runda wstępna',all.slice(34),[75,81],'as0')
+   ev(road84.AS,'qual',null,[88,98,...W2,...W3],{phase:6,field83:'as0',take83:'AS'})
   }
   if(s%4===2){
-   duel(Q+world+second(1),all.slice(26),[75,81],'as1')
-   ev(Q+world+second(2),'qual',null,[88,98,...W2,...W3],{phase:6,field83:'as1',take83:'as2'})
+   duel(world+second(1),all.slice(26),[75,81],'as1')
+   ev(world+second(2),'qual',null,[88,98,...W2,...W3],{phase:6,field83:'as1',take83:'as2'})
    cup('AS',[234,239,244,249,257,265,273],{winter83:true})
   }
-  if(s%4===3)ev(Q+world+second(3),'qual',h.seeded(w,w.road83.as2||quick(w,h,'AS',18),6),[...W1,...W2,...W3,...W4],{size:6,phase:10,take83:'as3'})
+  if(s%4===3)ev(world+second(3),'qual',h.seeded(w,w.road83.as2||quick(w,h,'AS',18),6),[...W1,...W2,...W3,...W4],{size:6,phase:10,take83:'as3'})
   if(s%4===0){
-   ev(Q+world+second(4),'qual',h.seeded(w,w.road83.as4||quick(w,h,'AS',12).slice(6),3),[81,88,98],{size:3,phase:3,take83:'as4'})
-   duel(Q+world+second(5),null,W2,'as5')
+   ev(world+second(4),'qual',h.seeded(w,w.road83.as4||quick(w,h,'AS',12).slice(6),3),[81,88,98],{size:3,phase:3,neutral83:true,take83:'as4'})
+   duel(world+second(5),null,W2,'as5')
   }
  }
  // ---- Oceania: eleven islands, one place.
  if(own==='OC'){
   const all=ranked(w,ids83.OC)
   if(s%4===2){
-   ev(Q+cups83.OC,'qual',h.shuffle(w,all.slice(7)),[...W2,W3[0]],{phase:3,take83:'oc0'})
-   cup('OC',[548,554,559,564,570])
+   ev(road84.OC,'qual',h.shuffle(w,all.slice(7)),[...W2,W3[0]],{phase:3,take83:'oc0'})
+   cup('OC',[548,554,559,564,568,570],medal)
   }
   if(s%4===3){
-   ev(Q+world+second(1),'qual',[all[7],all[10],all[8],all[9]],[75,81],{phase:0,take83:'oc1',ground83:nationId83('Nowa Zelandia')})
-   ev(Q+world+second(2),'qual',null,[98,...W2,...W3],{phase:3,field83:'oc2',take83:'OCw',ground83:nationId83('Nowa Zelandia')})
+   ev(world+second(1),'qual',[all[7],all[10],all[8],all[9]],[75,81],{phase:0,take83:'oc1',ground83:nationId83('Nowa Zelandia')})
+   ev(world+second(2),'qual',null,[98,...W2,...W3],{phase:3,field83:'oc2',take83:'OCw',ground83:nationId83('Nowa Zelandia')})
   }
  }
  if(s%4===0){
   for(const zone of ['SA','NA','AF','AS','OC'])if(zone!==own){delete w.road83[zone];road(w,h,zone,s)}
-  ev('Baraże międzykontynentalne','qual',null,W3,{phase:0,size:8,field83:'bar',take83:'bar',ground83:host83('world',s)})
-  cup('world',[506,516,526,536,546,556,567,578])
+  ev('Baraże interkontynentalne','qual',null,W3,{phase:0,size:8,field83:'bar',take83:'bar',ground83:host83('world',s)})
+  cup('world',[506,516,526,536,546,556,567,576,578],medal)
  }
  // Friendlies fill the windows without a match for points.
- if(own!=='EU'){
-  const near=Object.values(ids83).flat().filter(id=>zone83(id)!==own).map(id=>[id,Math.abs(w.power[id]-w.power[me])+h.rand(w)*16]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0])
-  ev('Mecze towarzyskie kadry','qual',[me,...h.shuffle(w,near)],[89,99,162,169,378,386],{phase:6,size:7,friendly83:true})
- }
+ const near=Object.values(ids83).flat().filter(id=>zone83(id)!==own).map(id=>[id,Math.abs(w.power[id]-w.power[me])+h.rand(w)*16]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0])
+ ev('Mecze towarzyskie kadry','qual',[me,...h.shuffle(w,near)],[89,99,162,169,378,386],{phase:6,size:7,friendly83:true})
 }
 // The opponent of a friendly, or nobody when the country plays for points in that window.
-function friendly83(w,t,k=t.round){
+function friendly83(w,t,k,fix){
  const me=w.nation,[from,to]=windows[k>>1]
  if(t.ids[0]!==me)return []
- const busy=w.events.some(e=>e!==t&&['national','qual'].includes(e.kind)&&e.ids.includes(me)&&e.dates83?.some((d,i)=>d>=from&&d<=to&&((e.from83||0)+i<e.phase||e.alive.includes(me))))
+ const busy=w.events.some(e=>e!==t&&['national','qual'].includes(e.kind)&&e.ids.includes(me)&&e.dates83?.some((d,i)=>d>=from&&d<=to&&((e.from83||0)+i<e.phase?fix(e,(e.from83||0)+i).some(p=>p.includes(me)):e.alive.includes(me)||e.games.some(g=>g[0]===me||g[1]===me)&&e.kind==='qual'&&!e.phase)))
  return busy?[]:[k%2?[t.ids[k+1],me]:[me,t.ids[k+1]]]
 }
 // The teams of an event that waited for the results of another one.
 const fields={
- EU:w=>w.road83.euro,
+ EU:w=>w.road83.euro,EU28:w=>draw28(w),EUpo:w=>w.road83.eupo.ids,
+ // The ones who play for a place: beaten quarter-finalists, the middle of league A, the best of league B.
+ NApre:(w,h,s)=>{
+  const [a,b,c]=[...'ABC'].map(k=>league84(w,k,'NA')),row=k=>a.ranks.map(g=>g[k])
+  w.road83.nago=[...a.four84,...b.ranks.map(g=>g[0])]
+  return [...a.eight84.filter(id=>!a.four84.includes(id)),...row(2),...row(3),...b.ranks.map(g=>g[1]),...row(4),...(s===1?[]:h.order(c,c.ranks.flat()).slice(0,2))]
+ },
  world:(w,h,s)=>['EU','SA','NA','AF','AS','OC'].flatMap(zone=>road(w,h,zone,s).in).concat(w.road83.bar),
  bar:(w,h,s)=>['EU','AS','SA','AF','NA','OC'].flatMap(zone=>road(w,h,zone,s).po),
  SA:(w,h,s)=>ids83.SA.concat(guard(w.road83.six||quick(w,h,'NA',6),'SA',s,'NA')),
- NA:w=>['A','B'].flatMap((letter,i)=>w.events.find(e=>e.letter===letter&&e.zone83==='NA').ranks.flatMap(g=>g.slice(0,i?1:3))),
+ // Saudi Arabia is a guest of the first one.
+ NA:(w,h,s)=>w.road83.nago?guard(w.road83.nago.concat(w.road83.napre),'NA',s,'NA').concat(s===1?nationId83('Arabia Saudyjska'):[]):['A','B'].flatMap((letter,i)=>w.events.find(e=>e.letter===letter&&e.zone83==='NA').ranks.flatMap(g=>g.slice(0,i?1:3))),
  na2:w=>ranked(w,ids83.NA).slice(0,13).concat(w.road83.na1),
  af1:w=>ranked(w,ids83.AF).slice(0,42).concat(w.road83.af0),
  AF:w=>w.road83.af,af2:w=>w.road83.af2,
  as0:w=>ranked(w,ids83.AS).slice(0,34).concat(w.road83.as0),
  as1:w=>ranked(w,ids83.AS).slice(0,26).concat(w.road83.as1),
- // The field of the first winter was known before the career began.
- AS:(w,h,s)=>w.road83.as||(s===2?'Arabia Saudyjska|Japonia|Iran|Uzbekistan|Korea Południowa|Jordania|Australia|Irak|Zjednoczone Emiraty Arabskie|Katar|Oman|Palestyna|Bahrajn|Kirgistan|Chiny|Indonezja|Kuwejt|Korea Północna|Syria|Tadżykistan|Tajlandia|Wietnam|Liban|Singapur'.split('|').map(nationId83):guard(quick(w,h,'AS',24),'AS',s,'AS')),
+ // The groups of the first winter were drawn before the career began.
+ AS:(w,h,s)=>w.road83.as||(s===2?asia84():guard(quick(w,h,'AS',24),'AS',s,'AS')),
  as5:w=>w.road83.as5,
  OC:w=>ranked(w,ids83.OC).slice(0,7).concat(w.road83.oc0),oc2:w=>ranked(w,ids83.OC).slice(0,7).concat(w.road83.oc1)
 }
 function field83(c,t,h){
  const w=c.world,ids=fields[t.field83](w,h,c.season)
- if(t.duel83)seat83(w,t,duels(w,h,ids))
- else if(t.phase)seat83(w,t,h.seeded(w,ids,t.size))
+ if(t.field83==='EUpo'){
+  // As many ties as places: two legs. Fewer places: paths with a semi-final and a final.
+  const n=ids.length/4
+  if(2*w.road83.eupo.spots===ids.length){t.duel83=true;seat83(w,t,duels(w,h,ids))}
+  else{t.paths84=t.homes84=true;seat83(w,t,range(n).flatMap(i=>[ids[i],ids[4*n-1-i],ids[2*n-1-i],ids[2*n+i]]))}
+ }else if(t.field83==='EU28'||t.field83==='AS'&&c.season===2&&!w.road83.as)seat83(w,t,ids)
+ else if(t.duel83)seat83(w,t,duels(w,h,ids))
+ else if(t.phase)seat83(w,t,h.seeded(w,ids,t.size,t.hosts84))
  else{
   // Two paths of the intercontinental play-off: the favourites meet the outsiders.
   const a=ranked(w,ids)
   seat83(w,t,[a[0],a[7],a[3],a[4],a[1],a[6],a[2],a[5]])
  }
 }
-const tables=(t,h)=>range(t.ids.length/t.size).map(i=>h.order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
+const tables=(t,h)=>groups84(t).map(ids=>h.order(t,ids))
 // The first `top` of every group and the `best` of the next places.
 function best(t,h,top,more=0){
  const groups=tables(t,h),next=h.order(t,groups.map(g=>g[top]))
  return {groups,go:groups.flatMap(g=>g.slice(0,top)).concat(next.slice(0,more)),next:next.slice(more)}
 }
+// Second places from groups of four and of five: matches with the last of five do not count.
+function runners84(t,groups){
+ return groups.map(g=>{
+  const id=g[1],last=g[4]
+  let [p,x,y]=t.table[id]
+  if(last!=null)for(const [a,b,m,n] of t.games)if(a===id&&b===last||a===last&&b===id){const [u,v]=a===id?[m,n]:[n,m];p-=u>v?3:u===v?1:0;x-=u;y-=v}
+  return [id,p,x-y,x]
+ }).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]).map(x=>x[0])
+}
+// Hosts who did not make it on the pitch take the places kept for them.
+function invite84(t,h,go,cup,s,zone){
+ const [own,n]=hosts(cup,s,zone)
+ go.push(...h.order(t,own.filter(id=>!go.includes(id)&&t.ids.includes(id))).slice(0,n))
+}
+// Qualifiers in two levels: `each` places in every group of twelve, the rest in play-offs together
+// with the winners of the lower groups.
+function tier84(w,t,h,s,cup,total,each){
+ const g=tables(t,h),rows=range(12).flatMap(k=>h.order(t,g.slice(0,3).map(x=>x[k]))),go=rows.slice(0,3*each)
+ invite84(t,h,go,cup,s,'EU')
+ const spots=total-go.length,rest=rows.filter(id=>!go.includes(id)),low=h.order(t,g.slice(3).map(x=>x[0])).filter(id=>!go.includes(id)),n=2*spots-low.length
+ const po=rest.slice(0,n).concat(low)
+ w.road83.eupo={ids:po,spots}
+ return {go,po,next:rest[n]}
+}
 // What the last whistle decides: the ones who go on, and the ones who get a play-off.
 const ends={
  EU:(w,t,h,s)=>[w.road83.euro=guard(best(t,h,2,6).go,'EU',s,'EU')],
  EUw:(w,t,h,s)=>{const {go,next}=best(t,h,1,7),into=guard(go,'world',s,'EU'),po=[...go,...next].filter(id=>!into.includes(id)).slice(0,1);w.road83.EU={in:into,po};return [into,po]},
+ EU28:(w,t,h,s)=>{
+  const g=tables(t,h),next=runners84(t,g),go=[...g.map(x=>x[0]),...next.slice(0,8)]
+  invite84(t,h,go,'EU',s,'EU')
+  // Two free places: two paths. Three: three paths. Four: ties over two legs.
+  const spots=24-go.length,po=[...new Set(next.slice(8).concat(w.road83.nl28||ranked(w,ids83.EU)))].filter(id=>!go.includes(id)).slice(0,spots===3?12:8)
+  w.road83.euro=go;w.road83.eupo={ids:po,spots}
+  return [go,po]
+ },
+ EUt:(w,t,h,s)=>{const {go,po}=tier84(w,t,h,s,'EU',24,6);w.road83.euro=go;return [go,po]},
+ EUwt:(w,t,h,s)=>{const {go,po,next}=tier84(w,t,h,s,'world',quota.EU[0],4);w.road83.EU={in:go,po:[next]};return [go,po.concat(next)]},
+ EUpo:(w,t,h,s)=>{const list=s%4?w.road83.euro:w.road83.EU.in;list.push(...t.alive);return [t.alive]},
+ NApre:(w,t)=>[w.road83.napre=t.alive],
+ // The groups of the three hosts send only one more team.
+ AF27:(w,t,h,s)=>{const own=hosts('AF',s,'AF')[0];return [w.road83.af=tables(t,h).flatMap(g=>{const host=g.filter(id=>own.includes(id));return host.concat(g.filter(id=>!own.includes(id)).slice(0,2-host.length))})]},
+ AF28:(w,t,h,s)=>[w.road83.af=guard(best(t,h,2,4).go,'AF',s,'AF')],
  SAw:(w,t,h,s)=>{const a=h.order(t),into=guard(a.slice(0,6),'world',s,'SA'),po=a.filter(id=>!into.includes(id)).slice(0,2);w.road83.SA={in:into,po};return [into,po]},
  na1:(w,t)=>[w.road83.na1=t.alive],
  na2:(w,t,h)=>[w.road83.na3=best(t,h,2).go],
@@ -6043,36 +6219,60 @@ const ends={
 // The rule of a competition in one or two sentences, and how many places of a group are green or yellow.
 const rules={
  EU:['Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.',2,1],
- EUw:['Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.',1,1],
- SAw:['Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.',6,2],
+ EU28:['Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.',1,1],
+ EUt:['W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.',g=>g<3?[6,3]:[0,1]],
+ EUwt:['W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.',g=>g<3?[4,2]:[0,1]],
+ EUpo2:['Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.'],
+ EUpo:['Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.'],
+ EUw:['Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.',1,1],
+ SAw:['Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.',6,2],
+ SAw4:['Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.',6,2],
  na1:['Mecz i rewanż. Zwycięzca dwumeczu gra dalej.'],
  na2:['Dalej grają po dwie najlepsze kadry z każdej grupy.',2,0],
- NAw:['Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.',2,1],
+ NAw:['Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.',2,1],
  AF:['Na turniej jadą po dwie najlepsze kadry z każdej grupy.',2,0],
+ AF27:['Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.',2,0],
  AFw:['Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.',1,1],
  AS:['Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.',2,1],
  as3:['Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta grają dalej w następnej rundzie.',2,2],
  as4:['Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.',1,1],
  oc0:['Na turniej jedzie tylko zwycięzca grupy.',1,0],
  oc1:['Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.'],
- OCw:['Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.',2,0],
+ OCw:['Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.',2,0],
  bar:['Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.'],
  cup:['Z grupy wychodzą dwie najlepsze kadry.',2,0],
+ cup2:['Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.',2,1],
  cup3:['Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.',2,1],
  cup4:['Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.',2,1],
+ cup8:['Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.',4,0],
+ lgA:['Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.',2,0],
+ lgA3:['Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.',2,1],
+ lgNA:['Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.',2,0],
+ lgB:['Zwycięzcy grup awansują do wyższej ligi.',1,0],
  friendly:['Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.']
 }
-for(const [key,twin] of Object.entries({af0:'na1',af2:'na1',as0:'na1',as1:'na1',as5:'na1',as2:'na2'}))rules[key]=rules[twin]
-function rule83(t){
- if(!t?.real83||t.letter)return
+for(const [key,twin] of Object.entries({af0:'na1',af2:'na1',as0:'na1',as1:'na1',as5:'na1',as2:'na2',NApre:'EUpo2',AF28:'AS'}))rules[key]=rules[twin]
+// The marks of one group in the order of its table: 'promote', 'playoff' or nothing.
+function rule83(t,s=1){
+ if(!t?.real83)return
  const n=t.ids.length||t.name===cups83.world&&48||[cups83.SA,cups83.NA].includes(t.name)&&16||t.name===cups83.OC&&8||24
- const [text,go=0,maybe=0]=rules[t.friendly83?'friendly':t.take83||(n===48?'cup3':n===24?'cup4':'cup')]
- return {text,go,maybe}
+ const home=t.take83==='AF27'?hosts('AF',1,'AF')[0]:t.take83==='SAw'&&[2,3,4].includes(s)?hosts('world',4,'SA')[0]:[]
+ const key=t.friendly83?'friendly':t.letter?t.letter!=='A'?'lgB':t.skip84?'lgNA':t.size===6?'lgA3':'lgA':
+  t.take83==='EUpo'?t.duel83?'EUpo2':t.paths84?'EUpo':'':t.take83==='SAw'&&home.length?'SAw4':t.take83||(t.size===8?'cup8':n===48?'cup3':n===28?'cup2':n===24?'cup4':'cup')
+ if(!rules[key])return
+ const [text,go=0,maybe=0]=rules[key]
+ return {text,marks:(ids,g)=>{
+  let [a,b]=typeof go==='function'?go(g):[go,maybe]
+  // A host has a sure place, so the others count without him.
+  a-=ids.filter(id=>home.includes(id)).length
+  let j=0
+  return ids.map(id=>home.includes(id)?'promote':++j<=a?'promote':j<=a+b?'playoff':'')
+ }}
 }
 // What the last round of the qualifiers means for the country of the player.
 function news83(t,me){
- const go=t.through83.includes(me),world=/^(..w|as3|as4|bar)$/.test(t.take83)
- if(go)return world?'Kadra jedzie na mistrzostwa świata':/^(EU|AF|AS)$/.test(t.take83)?'Kadra jedzie na mistrzostwa kontynentu':'Kadra gra dalej w eliminacjach'
+ const go=t.through83.includes(me),world=t.world84||/^(..w|EUwt|as3|as4|bar)$/.test(t.take83)
+ if(go)return world?'Kadra jedzie na mistrzostwa świata':/^(EU|EU28|EUt|EUpo|NApre|AF|AF27|AF28|AS|oc0)$/.test(t.take83)?'Kadra jedzie na mistrzostwa kontynentu':'Kadra gra dalej w eliminacjach'
  if(t.maybe83.includes(me))return t.take83==='as3'?'Kadra gra dalej w eliminacjach':'Kadrę czeka baraż'
  return 'Kadra odpada z eliminacji'
 }
@@ -6087,10 +6287,15 @@ function close83(c,h){
  if(!w.road83)return
  for(const t of w.events){
   if(t.carry83&&t.round<t.phase)w.carry83[t.carry83]={ids:t.ids,table:t.table,games:t.games,round:t.round}
-  if(t.real83&&t.name===cups83.NA&&t.ids.length)w.road83.six=h.order(t,t.ids).sort((a,b)=>went(t,b)-went(t,a)).slice(0,6)
+  if(t.real83&&t.name===cups83.NA&&t.ids.length)w.road83.six=h.order(t,t.ids.filter(id=>zone83(id)==='NA')).sort((a,b)=>went(t,b)-went(t,a)).slice(0,6)
   else if(t.name===cups83.SA)delete w.road83.six
  }
- for(const key of ['as0','as1','af','af0','af2','na1','oc0','oc1','euro','bar',...(c.season%4===2?['as']:c.season%4===0?['na3','as2','as4','as5']:[])])delete w.road83[key]
+ if(c.season===1){
+  // Play-offs for Europe 2028: winners of the groups of leagues A, B and C first, then the whole table.
+  const all=[...'ABCD'].map(k=>league84(w,k,'EU')).filter(t=>t?.ranks),row=(t,k)=>h.order(t,t.ranks.map(g=>g[k]).filter(id=>id!=null))
+  if(all.length===4)w.road83.nl28=[...new Set([...all.slice(0,3).flatMap(t=>row(t,0)),...all.flatMap(t=>range(4).flatMap(k=>row(t,k)))])]
+ }
+ for(const key of ['nago','napre','eupo',...(c.season>1?['nl28']:[]),'as0','as1','af','af0','af2','na1','oc0','oc1','euro','bar',...(c.season%4===2?['as']:c.season%4===0?['na3','as2','as4','as5']:[])])delete w.road83[key]
 }
 // How far a team went: the number of its games.
 const went=(t,id)=>t.games.filter(g=>g[0]===id||g[1]===id).length
@@ -6102,7 +6307,7 @@ function others83(c,h){
  return out
 }
 
-return {nationId83,zone83,sides83,clear83,weeks83,cups83,opens83,title83,both83,home83,champs83,golden,crown83,plays83,host83,ahead83,seat83,plan83,friendly83,field83,rule83,news83,end83,close83,others83}
+return {nationId83,zone83,sides83,clear83,weeks83,cups83,opens83,groups84,fixtures84,byes84,settle84,ladder84,title83,both83,home83,champs83,golden,crown83,plays83,host83,hosts84,ahead83,seat83,road84,nations84,plan83,friendly83,field83,rule83,news83,end83,close83,others83}
 })();
 modules.words44=(()=>{
 // v44: the English texts of the game, one piece per line: Polish|English.
@@ -8430,7 +8635,7 @@ Liga Polska|Polish League
 Liga Elity|Elite League
 Puchar Kontynentu|Continental Cup
 Puchar Odkrywców|Discoverers Cup
-Dywizja Narodów|Nations Division
+Liga Reprezentacji|National Teams League
 Kryształowa Piłka|Crystal Football
 Kryształowy But|Crystal Boot
 Dwóch na tobie, podaj|Two on you, pass
@@ -12477,13 +12682,14 @@ Ameryka Północna|North America
 Afryka|Africa
 Azja|Asia
 Oceania|Oceania
-Dywizja Ameryki Północnej|North American Division
-Baraże międzykontynentalne|Intercontinental play-offs
+Liga Ameryki Północnej|North American League
+Baraże interkontynentalne|Intercontinental play-offs
 Mecze towarzyskie kadry|International friendlies
 Mecz towarzyski|Friendly
 Faza grupowa|Group stage
 Runda|Round
 Zgrupowanie kadry|International duty
+Gospodarze turnieju|Tournament hosts
 Gospodarz turnieju|Tournament hosts
 Najbliższe turnieje|Next tournaments
 Baraż reprezentacji|National team play-off
@@ -12494,11 +12700,11 @@ Kadra gra dalej w eliminacjach|Your country stays in the qualifiers
 Kadrę czeka baraż|Your country faces a play-off
 Kadra odpada z eliminacji|Your country is out of the qualifiers
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|The top two of every group and the six best third-placed teams go to the tournament.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|The group winners and the seven best runners-up go to the championship. The eighth runner-up enters the intercontinental play-offs.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|The top six go to the championship. The seventh and the eighth enter the intercontinental play-offs. The qualifiers run over three seasons.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|The group winners and the seven best runners-up go to the championship. The eighth runner-up enters the intercontinental play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|The top six go to the championship. The seventh and the eighth enter the intercontinental play-offs. The qualifiers run over three seasons.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Home and away. The winner on aggregate goes through.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|The top two of every group go through.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|The top two of every group go to the championship. The best third-placed team enters the intercontinental play-offs.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|The top two of every group go to the championship. The best third-placed team enters the intercontinental play-offs.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|The top two of every group go to the tournament.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|The group winners go to the championship. The four best runners-up meet in a play-off. The qualifiers run over two seasons.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go to the tournament.
@@ -12506,12 +12712,37 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|The group winners go to the championship. The runners-up meet in a play-off.
 Na turniej jedzie tylko zwycięzca grupy.|Only the group winners go to the tournament.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|One match, no second leg. The winner of the final goes through.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|The top two of every group play the semi-finals. The winner of the final goes to the championship, the loser enters the intercontinental play-offs.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|The top two of every group play the semi-finals. The winner of the final goes to the championship, the loser enters the intercontinental play-offs.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Eight teams from six continents play for the last two places at the championship.
 Z grupy wychodzą dwie najlepsze kadry.|The top two of every group go through.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|The top two of every group and the eight best third-placed teams go through.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go through.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|There are no points in friendlies, but the national coach watches every performance.
+Eliminacje mistrzostw świata|World Championship qualifiers
+Eliminacje mistrzostw Europy|European Championship qualifiers
+Eliminacje mistrzostw Ameryki Północnej|North American Championship qualifiers
+Eliminacje mistrzostw Afryki|African Championship qualifiers
+Eliminacje mistrzostw Azji|Asian Championship qualifiers
+Eliminacje mistrzostw Oceanii|Oceania Championship qualifiers
+Trzecie miejsce|Third place
+Medal na osłodę|A medal to ease the pain
+Zostaje czwarte miejsce|Fourth place it is
+Mecz o trzecie miejsce|Third-place match
+Zwycięzca wraca do domu z medalem|The winner goes home with a medal
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Level after 90 minutes. No extra time here, penalties will decide it!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|The group winners and the eight best runners-up go to the tournament. The last places are decided in play-offs in March.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|In groups A–C every team plays six matches against six different opponents. The top six of each of these groups go to the tournament. Places 7–9 and the winners of groups D–F enter the play-offs.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|In groups A–C every team plays six matches against six different opponents. The top four of each of these groups go to the championship. Places 5–6 and the winners of groups D–F enter the play-offs.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Home and away. The winner on aggregate goes to the tournament.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|A semi-final and a final, one match each. The winner of the final goes to the tournament.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguay and Uruguay go to the championship as hosts. The best three of the others qualify, and the next two enter the intercontinental play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|The top two of every group go to the tournament. Kenya, Tanzania and Uganda have sure places as hosts, so only one more team qualifies from each of their groups.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|The top two of every group and the two best third-placed teams go through.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Every team plays four group matches, and the top four go to the quarter-finals.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|The top two of every group go to the quarter-finals.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|The top two of every group and the two best third-placed teams go to the quarter-finals.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|The four highest-ranked teams wait in the quarter-finals. The top two of every group join them.
+Zwycięzcy grup awansują do wyższej ligi.|The group winners go up to the higher league.
 `
 
 return {words44}
@@ -12530,7 +12761,9 @@ const rules44=[
  [/Po zeszłym sezonie chce forów: (\d+) na start\./u,(_,n)=>'After last season he wants a head start of '+n+'.'],
  [/Średnia relacji w klubie i w domu\. Najsłabsza: (\p{L}+) (\d+)/u,(_,who,n)=>'The average of your bonds at the club and at home. The weakest: '+bonds67[who]+' '+n],
  // A cup round, but not the counter "league phase · 1/8".
- [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>rounds[n]],
+ [/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?: finału)?(?= ·|$)/g,(_,n)=>rounds[n]],
+ // v84: a round of the qualifiers and a round of matches stand side by side.
+ [/Runda (\d) · Kolejka (\d+)/g,(_,a,b)=>['First','Second','Third','Fourth','Fifth'][a-1]+' round · Matchday '+b],
  [/(\d) (sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|lis|gru)(?!\p{L})/gu,(_,d,m)=>d+' '+months[m]],
  [new RegExp('(\\d) ('+long.filter((_,i)=>i%2===0).join('|')+')(?!\\p{L})','gu'),(_,d,m)=>d+' '+long[long.indexOf(m)+1]],
  // Column heads and results: matches, won, drawn, lost, clean sheets.
@@ -14891,7 +15124,7 @@ Liga Polaca
 Liga Élite
 Copa Continental
 Copa de los Descubridores
-División de Naciones
+Liga de Selecciones
 Balón de Cristal
 Bota de Cristal
 Tienes dos encima, pasa
@@ -18938,13 +19171,14 @@ Norteamérica
 África
 Asia
 Oceanía
-División de Norteamérica
+Liga de Norteamérica
 Repechaje intercontinental
 Amistosos de la selección
 Amistoso
 Fase de grupos
 Ronda
 Con la selección
+Países anfitriones
 País anfitrión
 Próximos torneos
 Repechaje de la selección
@@ -18973,6 +19207,31 @@ Pasan las dos primeras de cada grupo.
 Pasan las dos primeras de cada grupo y las ocho mejores terceras.
 Pasan las dos primeras de cada grupo y las cuatro mejores terceras.
 Los amistosos no dan puntos, pero el seleccionador se fija en cada actuación.
+Clasificación para el Mundial
+Clasificación para el Campeonato de Europa
+Clasificación para el Campeonato Norteamericano
+Clasificación para el Campeonato Africano
+Clasificación para el Campeonato Asiático
+Clasificación para el Campeonato de Oceanía
+Tercer puesto
+Una medalla de consuelo
+Toca conformarse con el cuarto puesto
+Partido por el tercer puesto
+Quien gane vuelve a casa con una medalla
+Empate tras los 90 minutos. No hay prórroga: ¡todo se decidirá en los penaltis!
+Van al torneo las ganadoras de grupo y las ocho mejores segundas. Las últimas plazas se juegan en los playoffs de marzo.
+En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las seis primeras de cada uno van al torneo. Los puestos 7–9 y las ganadoras de los grupos D–F juegan los playoffs.
+En los grupos A–C cada selección juega seis partidos contra seis rivales distintos. Las cuatro primeras de cada uno van al Mundial. Los puestos 5–6 y las ganadoras de los grupos D–F juegan los playoffs.
+Ida y vuelta. Quien gane la eliminatoria va al torneo.
+Semifinal y final a partido único. Va al torneo quien gane la final.
+Argentina, Paraguay y Uruguay van al Mundial como anfitrionas. De las demás se clasifican las tres mejores y las dos siguientes juegan el repechaje intercontinental.
+Van al torneo las dos primeras de cada grupo. Kenia, Tanzania y Uganda tienen plaza fija como anfitrionas, así que de sus grupos solo se clasifica una selección más.
+Pasan las dos primeras de cada grupo y las dos mejores terceras.
+Cada selección juega cuatro partidos en el grupo y las cuatro primeras pasan a cuartos de final.
+Pasan a cuartos de final las dos primeras de cada grupo.
+Pasan a cuartos de final las dos primeras de cada grupo y las dos mejores terceras.
+Las cuatro mejor clasificadas del ranking esperan en cuartos de final. Se les unen las dos primeras de cada grupo.
+Las ganadoras de grupo ascienden a la liga superior.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -21390,7 +21649,7 @@ Liga Polonesa
 Liga de Elite
 Copa Continental
 Copa dos Descobridores
-Divisão das Nações
+Liga de Seleções
 Bola de Cristal
 Chuteira de Cristal
 Dois em cima, toque
@@ -25437,13 +25696,14 @@ América do Norte
 África
 Ásia
 Oceania
-Divisão da América do Norte
+Liga da América do Norte
 Repescagem intercontinental
 Amistosos da seleção
 Amistoso
 Fase de grupos
 Fase
 Com a seleção
+Países-sede
 País-sede
 Próximos torneios
 Repescagem da seleção
@@ -25472,6 +25732,31 @@ Avançam as duas primeiras de cada grupo.
 Avançam as duas primeiras de cada grupo e as oito melhores terceiras colocadas.
 Avançam as duas primeiras de cada grupo e as quatro melhores terceiras colocadas.
 Amistoso não vale ponto, mas o técnico da seleção observa cada atuação.
+Eliminatórias do Mundial
+Eliminatórias do Europeu
+Eliminatórias do Norte-Americano
+Eliminatórias do Africano
+Eliminatórias do Asiático
+Eliminatórias do Campeonato da Oceania
+Terceiro lugar
+Uma medalha de consolo
+Fica o quarto lugar
+Disputa do terceiro lugar
+Quem vencer volta para casa com uma medalha
+Empate nos 90 minutos. Não há prorrogação: tudo vai ser decidido nos pênaltis!
+Vão ao torneio as líderes dos grupos e as oito melhores segundas colocadas. As últimas vagas saem na repescagem de março.
+Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As seis primeiras de cada um vão ao torneio. As posições 7–9 e as líderes dos grupos D–F jogam a repescagem.
+Nos grupos A–C cada seleção faz seis jogos contra seis rivais diferentes. As quatro primeiras de cada um vão ao Mundial. As posições 5–6 e as líderes dos grupos D–F jogam a repescagem.
+Ida e volta. Quem vencer no placar agregado vai ao torneio.
+Semifinal e final em jogo único. Quem vencer a final vai ao torneio.
+Argentina, Paraguai e Uruguai vão ao Mundial como países-sede. Das demais, as três melhores se classificam e as duas seguintes jogam a repescagem intercontinental.
+Vão ao torneio as duas primeiras de cada grupo. Quênia, Tanzânia e Uganda têm vaga garantida como países-sede, então só mais uma seleção sai dos grupos deles.
+Avançam as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+Cada seleção faz quatro jogos no grupo e as quatro primeiras vão às quartas de final.
+Vão às quartas de final as duas primeiras de cada grupo.
+Vão às quartas de final as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
+As quatro mais bem ranqueadas esperam nas quartas de final. As duas primeiras de cada grupo se juntam a elas.
+As líderes dos grupos sobem para a liga de cima.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -27884,7 +28169,7 @@ Polnische Liga
 Elite-Liga
 Kontinentalpokal
 Entdeckerpokal
-Nationendivision
+Länderliga
 Kristallball
 Kristallschuh
 Gedoppelt, spiel ab
@@ -31931,13 +32216,14 @@ Nordamerika
 Afrika
 Asien
 Ozeanien
-Nordamerika-Division
+Nordamerika-Liga
 Interkontinentale Play-offs
 Freundschaftsspiele der Nationalelf
 Freundschaftsspiel
 Gruppenphase
 Runde
 Bei der Nationalelf
+Gastgeber
 Gastgeber
 Die nächsten Turniere
 Play-off der Nationalelf
@@ -31966,6 +32252,31 @@ Die ersten zwei jeder Gruppe kommen weiter.
 Weiter kommen die ersten zwei jeder Gruppe und die acht besten Gruppendritten.
 Weiter kommen die ersten zwei jeder Gruppe und die vier besten Gruppendritten.
 In Freundschaftsspielen gibt es keine Punkte, aber der Nationaltrainer sieht jeden Auftritt.
+WM-Qualifikation
+EM-Qualifikation
+Qualifikation zur Nordamerikameisterschaft
+Qualifikation zur Afrikameisterschaft
+Qualifikation zur Asienmeisterschaft
+Qualifikation zur Ozeanienmeisterschaft
+Dritter Platz
+Eine Medaille zum Trost
+Es bleibt Platz vier
+Spiel um Platz drei
+Der Sieger fährt mit einer Medaille nach Hause
+Unentschieden nach 90 Minuten. Verlängerung gibt es nicht, jetzt entscheidet das Elfmeterschießen!
+Zum Turnier fahren die Gruppensieger und die acht besten Gruppenzweiten. Um die letzten Plätze geht es im März in den Play-offs.
+In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten sechs jeder dieser Gruppen fahren zum Turnier. Die Plätze 7–9 und die Sieger der Gruppen D–F spielen in den Play-offs.
+In den Gruppen A–C hat jedes Team sechs Spiele gegen sechs verschiedene Gegner. Die ersten vier jeder dieser Gruppen fahren zur WM. Die Plätze 5–6 und die Sieger der Gruppen D–F spielen in den Play-offs.
+Hin- und Rückspiel. Wer in Summe gewinnt, fährt zum Turnier.
+Halbfinale und Finale, jeweils ohne Rückspiel. Wer das Finale gewinnt, fährt zum Turnier.
+Argentinien, Paraguay und Uruguay sind als Gastgeber bei der WM dabei. Von den übrigen Teams kommen die besten drei weiter, die nächsten zwei spielen in den interkontinentalen Play-offs.
+Zum Turnier fahren die ersten zwei jeder Gruppe. Kenia, Tansania und Uganda sind als Gastgeber gesetzt, aus ihren Gruppen kommt deshalb nur noch ein weiteres Team weiter.
+Weiter kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Jedes Team hat vier Gruppenspiele, die ersten vier stehen im Viertelfinale.
+Ins Viertelfinale kommen die ersten zwei jeder Gruppe.
+Ins Viertelfinale kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
+Die vier Bestplatzierten der Rangliste warten im Viertelfinale. Dazu kommen die ersten zwei jeder Gruppe.
+Die Gruppensieger steigen in die höhere Liga auf.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -34391,7 +34702,7 @@ Ligue polonaise
 Ligue Élite
 Coupe Continentale
 Coupe des Découvreurs
-Division des Nations
+Ligue des Sélections
 Ballon de cristal
 Soulier de cristal
 Deux sur toi, passe
@@ -38438,13 +38749,14 @@ Amérique du Nord
 Afrique
 Asie
 Océanie
-Division d’Amérique du Nord
+Ligue d’Amérique du Nord
 Barrages intercontinentaux
 Matchs amicaux de la sélection
 Match amical
 Phase de groupes
 Tour
 En sélection
+Pays hôtes
 Pays hôte
 Prochains tournois
 Barrage de la sélection
@@ -38473,6 +38785,31 @@ Les deux premiers de chaque groupe se qualifient.
 Les deux premiers de chaque groupe et les huit meilleurs troisièmes se qualifient.
 Les deux premiers de chaque groupe et les quatre meilleurs troisièmes se qualifient.
 Les matchs amicaux ne rapportent pas de points, mais le sélectionneur observe chaque prestation.
+Éliminatoires du Mondial
+Éliminatoires du Championnat d’Europe
+Éliminatoires du Championnat d’Amérique du Nord
+Éliminatoires du Championnat d’Afrique
+Éliminatoires du Championnat d’Asie
+Éliminatoires du Championnat d’Océanie
+Troisième place
+Une médaille pour se consoler
+Il faut se contenter de la quatrième place
+Match pour la troisième place
+Le vainqueur rentre avec une médaille
+Égalité après 90 minutes. Pas de prolongation, tout va se jouer aux tirs au but !
+Les vainqueurs de groupe et les huit meilleurs deuxièmes vont au tournoi. Les dernières places se jouent en barrages au mois de mars.
+Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les six premiers de chacun vont au tournoi. Les places 7–9 et les vainqueurs des groupes D–F jouent les barrages.
+Dans les groupes A–C, chaque équipe joue six matchs contre six adversaires différents. Les quatre premiers de chacun vont au Mondial. Les places 5–6 et les vainqueurs des groupes D–F jouent les barrages.
+Match aller-retour. Le vainqueur au score cumulé va au tournoi.
+Demi-finale et finale, sans match retour. Le vainqueur de la finale va au tournoi.
+L’Argentine, le Paraguay et l’Uruguay vont au Mondial en tant que pays hôtes. Parmi les autres, les trois meilleurs se qualifient et les deux suivants jouent les barrages intercontinentaux.
+Les deux premiers de chaque groupe vont au tournoi. Le Kenya, la Tanzanie et l’Ouganda sont qualifiés d’office comme pays hôtes : une seule autre équipe sort de leur groupe.
+Les deux premiers de chaque groupe et les deux meilleurs troisièmes se qualifient.
+Chaque équipe joue quatre matchs de groupe et les quatre premiers vont en quarts de finale.
+Les deux premiers de chaque groupe vont en quarts de finale.
+Les deux premiers de chaque groupe et les deux meilleurs troisièmes vont en quarts de finale.
+Les quatre mieux classés attendent en quarts de finale. Les deux premiers de chaque groupe les rejoignent.
+Les vainqueurs de groupe montent dans la ligue supérieure.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -40905,7 +41242,7 @@ Lega Polacca
 Lega Élite
 Coppa Continentale
 Coppa degli Esploratori
-Divisione Nazioni
+Lega delle Nazionali
 Pallone di Cristallo
 Scarpa di Cristallo
 Raddoppio su di te, passala
@@ -44952,13 +45289,14 @@ Nordamerica
 Africa
 Asia
 Oceania
-Divisione Nordamerica
+Lega Nordamericana
 Spareggi intercontinentali
 Amichevoli della nazionale
 Amichevole
 Fase a gironi
 Turno
 In nazionale
+Paesi ospitanti
 Paese ospitante
 Prossimi tornei
 Spareggio della nazionale
@@ -44987,6 +45325,31 @@ Passano le prime due di ogni girone.
 Passano le prime due di ogni girone e le otto migliori terze.
 Passano le prime due di ogni girone e le quattro migliori terze.
 Le amichevoli non danno punti, ma il ct guarda ogni prestazione.
+Qualificazioni ai Mondiali
+Qualificazioni agli Europei
+Qualificazioni al Campionato nordamericano
+Qualificazioni al Campionato africano
+Qualificazioni al Campionato asiatico
+Qualificazioni al Campionato oceanico
+Terzo posto
+Una medaglia per consolarsi
+Resta il quarto posto
+Finale per il terzo posto
+Chi vince torna a casa con una medaglia
+Pari dopo 90 minuti. Niente supplementari: si decide tutto ai calci di rigore!
+Vanno al torneo le vincitrici dei gironi e le otto migliori seconde. Gli ultimi posti si giocano agli spareggi di marzo.
+Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime sei di ciascuno vanno al torneo. I posti 7–9 e le vincitrici dei gironi D–F giocano gli spareggi.
+Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime quattro di ciascuno vanno ai Mondiali. I posti 5–6 e le vincitrici dei gironi D–F giocano gli spareggi.
+Andata e ritorno. Chi vince nel complessivo va al torneo.
+Semifinale e finale in gara secca. Va al torneo chi vince la finale.
+Argentina, Paraguay e Uruguay vanno ai Mondiali da paesi ospitanti. Tra le altre si qualificano le tre migliori, le due successive giocano gli spareggi intercontinentali.
+Vanno al torneo le prime due di ogni girone. Kenya, Tanzania e Uganda hanno il posto sicuro da paesi ospitanti, quindi dai loro gironi si qualifica solo un’altra nazionale.
+Passano le prime due di ogni girone e le due migliori terze.
+Ogni nazionale gioca quattro partite nel girone e le prime quattro vanno ai quarti di finale.
+Vanno ai quarti di finale le prime due di ogni girone.
+Vanno ai quarti di finale le prime due di ogni girone e le due migliori terze.
+Le quattro nazionali più alte nel ranking aspettano ai quarti di finale. Le raggiungono le prime due di ogni girone.
+Le vincitrici dei gironi salgono nella lega superiore.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -47400,7 +47763,7 @@ Poolse Liga
 Eliteliga
 Continentale Beker
 Ontdekkersbeker
-Landendivisie
+Landencompetitie
 Kristallen Bal
 Kristallen Schoen
 Twee man op je, pass
@@ -51447,13 +51810,14 @@ Noord-Amerika
 Afrika
 Azië
 Oceanië
-Noord-Amerikaanse divisie
+Noord-Amerikaanse landencompetitie
 Intercontinentale play-offs
 Oefeninterlands
 Oefeninterland
 Groepsfase
 Ronde
 Bij de nationale ploeg
+Gastlanden
 Gastland
 Volgende toernooien
 Play-off van de nationale ploeg
@@ -51482,6 +51846,31 @@ De eerste twee van elke groep gaan door.
 De eerste twee van elke groep en de acht beste nummers drie gaan door.
 De eerste twee van elke groep en de vier beste nummers drie gaan door.
 Oefeninterlands leveren geen punten op, maar de bondscoach kijkt naar elk optreden.
+WK-kwalificatie
+EK-kwalificatie
+Kwalificatie Noord-Amerikaans kampioenschap
+Kwalificatie Afrikaans kampioenschap
+Kwalificatie Aziatisch kampioenschap
+Kwalificatie kampioenschap van Oceanië
+Derde plaats
+Een medaille als troost
+Het blijft bij plaats vier
+Troostfinale
+De winnaar gaat met een medaille naar huis
+Gelijk na 90 minuten. Geen verlenging: strafschoppen moeten de beslissing brengen!
+De groepswinnaars en de acht beste nummers twee gaan naar het toernooi. Om de laatste plaatsen wordt in maart gespeeld in de play-offs.
+In de groepen A–C speelt elk land zes wedstrijden tegen zes verschillende tegenstanders. De eerste zes van elk van die groepen gaan naar het toernooi. De plaatsen 7–9 en de winnaars van de groepen D–F spelen play-offs.
+In de groepen A–C speelt elk land zes wedstrijden tegen zes verschillende tegenstanders. De eerste vier van elk van die groepen gaan naar het WK. De plaatsen 5–6 en de winnaars van de groepen D–F spelen play-offs.
+Uit en thuis. De winnaar over twee duels gaat naar het toernooi.
+Halve finale en finale, zonder return. De winnaar van de finale gaat naar het toernooi.
+Argentinië, Paraguay en Uruguay gaan als gastland naar het WK. Van de andere landen plaatsen de beste drie zich, de volgende twee spelen de intercontinentale play-offs.
+De eerste twee van elke groep gaan naar het toernooi. Kenia, Tanzania en Oeganda zijn als gastland zeker van een plaats, dus uit hun groepen plaatst zich nog maar één land.
+De eerste twee van elke groep en de twee beste nummers drie gaan door.
+Elk land speelt vier groepswedstrijden, de eerste vier gaan naar de kwartfinales.
+De eerste twee van elke groep gaan naar de kwartfinales.
+De eerste twee van elke groep en de twee beste nummers drie gaan naar de kwartfinales.
+De vier hoogst geplaatste landen wachten in de kwartfinales. De eerste twee van elke groep komen erbij.
+De groepswinnaars promoveren naar de hogere divisie.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -53967,7 +54356,7 @@ Polonya Ligi
 Elit Lig
 Kıta Kupası
 Kâşifler Kupası
-Uluslar Divizyonu
+Milli Takımlar Ligi
 Kristal Top
 Kristal Ayakkabı
 Üstünde iki kişi, pas ver
@@ -58014,13 +58403,14 @@ Kuzey Amerika
 Afrika
 Asya
 Okyanusya
-Kuzey Amerika Divizyonu
+Kuzey Amerika Ligi
 Kıtalararası play-off
 Milli takım hazırlık maçları
 Hazırlık maçı
 Grup aşaması
 Tur
 Milli takım kampı
+Ev sahipleri
 Ev sahibi
 Sıradaki turnuvalar
 Milli takım play-off’u
@@ -58049,6 +58439,31 @@ Her grubun ilk ikisi tur atlar.
 Her grubun ilk ikisi ve en iyi sekiz grup üçüncüsü tur atlar.
 Her grubun ilk ikisi ve en iyi dört grup üçüncüsü tur atlar.
 Hazırlık maçları puan getirmez ama milli takım hocası her performansı izler.
+Dünya Şampiyonası Elemeleri
+Avrupa Şampiyonası Elemeleri
+Kuzey Amerika Şampiyonası Elemeleri
+Afrika Şampiyonası Elemeleri
+Asya Şampiyonası Elemeleri
+Okyanusya Şampiyonası Elemeleri
+Üçüncülük
+Teselli madalyası
+Dördüncülükle yetiniliyor
+Üçüncülük maçı
+Kazanan eve madalyayla döner
+90 dakika berabere bitti. Uzatma yok, her şeyi penaltılar belirleyecek!
+Turnuvaya grup birincileri ve en iyi sekiz grup ikincisi gider. Son biletler mart ayındaki play-off’larda dağıtılır.
+A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk altısı turnuvaya gider. 7–9. sıralar ve D–F gruplarının birincileri play-off oynar.
+A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk dördü Dünya Şampiyonası’na gider. 5–6. sıralar ve D–F gruplarının birincileri play-off oynar.
+İki maç oynanır. Toplam skorda üstün gelen turnuvaya gider.
+Yarı final ve final tek maç. Finali kazanan turnuvaya gider.
+Arjantin, Paraguay ve Uruguay ev sahibi olarak Dünya Şampiyonası’na gider. Diğerlerinden en iyi üçü bilet alır, sonraki ikisi kıtalararası play-off oynar.
+Turnuvaya her grubun ilk ikisi gider. Kenya, Tanzanya ve Uganda ev sahibi olarak yerini garantiledi; bu yüzden onların gruplarından yalnızca bir takım daha gider.
+Her grubun ilk ikisi ve en iyi iki grup üçüncüsü tur atlar.
+Her takım grupta dört maç oynar, ilk dört çeyrek finale çıkar.
+Çeyrek finale her grubun ilk ikisi çıkar.
+Çeyrek finale her grubun ilk ikisi ve en iyi iki grup üçüncüsü çıkar.
+Sıralamadaki en iyi dört takım çeyrek finalde bekler. Her grubun ilk ikisi onlara katılır.
+Grup birincileri bir üst lige çıkar.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -60632,7 +61047,7 @@ Liga Polandia
 Liga Elite
 Piala Kontinental
 Piala Penjelajah
-Divisi Bangsa-Bangsa
+Liga Tim Nasional
 Bola Kristal
 Sepatu Kristal
 Dua orang menutupmu, umpan
@@ -64679,13 +65094,14 @@ Amerika Utara
 Afrika
 Asia
 Oseania
-Divisi Amerika Utara
+Liga Amerika Utara
 Play-off antarbenua
 Laga uji coba timnas
 Laga uji coba
 Fase grup
 Ronde
 Membela timnas
+Tuan rumah
 Tuan rumah
 Turnamen berikutnya
 Play-off timnas
@@ -64714,6 +65130,31 @@ Dua teratas tiap grup lolos.
 Dua teratas tiap grup dan delapan peringkat ketiga terbaik lolos.
 Dua teratas tiap grup dan empat peringkat ketiga terbaik lolos.
 Laga uji coba tidak memberi poin, tetapi pelatih timnas memantau setiap penampilan.
+Kualifikasi Kejuaraan Dunia
+Kualifikasi Kejuaraan Eropa
+Kualifikasi Kejuaraan Amerika Utara
+Kualifikasi Kejuaraan Afrika
+Kualifikasi Kejuaraan Asia
+Kualifikasi Kejuaraan Oseania
+Peringkat ketiga
+Medali pelipur lara
+Harus puas di tempat keempat
+Perebutan tempat ketiga
+Pemenangnya pulang membawa medali
+Imbang setelah 90 menit. Tanpa perpanjangan waktu, adu penalti yang menentukan segalanya!
+Juara grup dan delapan runner-up terbaik lolos ke turnamen. Tiket terakhir diperebutkan di play-off bulan Maret.
+Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Enam teratas tiap grup itu lolos ke turnamen. Peringkat 7–9 dan juara grup D–F masuk play-off.
+Di grup A–C tiap tim memainkan enam laga melawan enam lawan berbeda. Empat teratas tiap grup itu lolos ke Kejuaraan Dunia. Peringkat 5–6 dan juara grup D–F masuk play-off.
+Main kandang dan tandang. Pemenang agregat lolos ke turnamen.
+Semifinal dan final satu laga, tanpa leg kedua. Pemenang final lolos ke turnamen.
+Argentina, Paraguay, dan Uruguay lolos ke Kejuaraan Dunia sebagai tuan rumah. Dari tim lainnya, tiga terbaik lolos dan dua berikutnya masuk play-off antarbenua.
+Dua teratas tiap grup lolos ke turnamen. Kenya, Tanzania, dan Uganda sudah pasti lolos sebagai tuan rumah, jadi dari grup mereka hanya satu tim lagi yang lolos.
+Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos.
+Tiap tim memainkan empat laga grup dan empat teratas lolos ke perempat final.
+Dua teratas tiap grup lolos ke perempat final.
+Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos ke perempat final.
+Empat tim dengan peringkat tertinggi menunggu di perempat final. Dua teratas tiap grup menyusul mereka.
+Juara grup naik ke liga yang lebih tinggi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -64899,7 +65340,7 @@ const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,op
   .replace(new RegExp('(\\d{1,2}) ('+long.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[0][long.indexOf(m)],y,true)))
   .replace(new RegExp('(\\d{1,2}) ('+short.join('|')+')(?!\\p{L})(?: (\\d{4}))?','gu'),(_,d,m,y)=>keep(day(d,names[1][short.indexOf(m)],y,false)))
   // A cup round, but not the counter "league phase · 1/8".
-  .replace(/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?= ·|$)/g,(_,n)=>keep(rounds[n])),
+  .replace(/(?<!Faza ligowa · )(?<=^|· )1\/(2|4|8|16|32|64)(?: finału)?(?= ·|$)/g,(_,n)=>keep(rounds[n])),
  figures:t=>{if(dot)t=t.replace(/(\d)[\u00a0\u202f](?=\d{3}(?!\d))/g,'$1.');return percent?t.replace(/(?<![\d%])(\d[\d.,]*(?:–\d[\d.,]*)?)%/g,'%$1'):t},
  // French puts a space that never breaks before : ; ! and ?, Spanish opens what it closes
  // and writes 1.er and 3.er before the word that follows.
@@ -65221,7 +65662,7 @@ const events42={'1djzqyq':'Liga Włoska 1',
  '00dgqn1':'Liga Elity',
  '180sv9w':'Puchar Kontynentu',
  '0fnldlg':'Puchar Odkrywców',
- '1n7ixae':'Dywizja Narodów',
+ '1n7ixae':'Liga Reprezentacji',
  '1dg7j1i':'Kryształowa Piłka',
  '1ful9ce':'Kryształowy But'}
 const hash42=text=>{
@@ -65292,8 +65733,27 @@ function names80(p){
   p.names80=1
   return p
 }
+// v84: the competitions of the national teams have the names a supporter would use.
+const old84=[[/Dywizja Narodów/g,'Liga Reprezentacji'],[/Dywizja Ameryki Północnej/g,'Liga Ameryki Północnej'],[/Eliminacje · Mistrzostwa (?=świata|Europy|Ameryki|Afryki|Azji|Oceanii)/g,'Eliminacje mistrzostw '],[/Baraże międzykontynentalne/g,'Baraże interkontynentalne']]
+const name84=s=>/Dywizja|Eliminacje|międzykont/.test(s)?old84.reduce((t,[a,b])=>t.replace(a,b),s):s
+function names84(p){
+  if(p.names84)return p
+  const walk=x=>{
+    for(const key of Object.keys(x)){
+      const v=x[key],to=Array.isArray(x)?key:name84(key)
+      if(to!==key){delete x[key];x[to]=v}
+      if(typeof v==='string')x[to]=name84(v)
+      else if(v&&typeof v==='object')walk(v)
+    }
+  }
+  const {name}=p
+  walk(p)
+  p.name=name
+  p.names84=1
+  return p
+}
 
-return {name42,names42,name80,names80}
+return {name42,names42,name80,names80,name84,names84}
 })();
 modules.ratings31=(()=>{
 const {teams,leagues} = modules.season26;
@@ -65877,19 +66337,19 @@ const {champs83} = modules.tour83;
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
 const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
- [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^Dywizja /,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
+ [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
  [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
  [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda za pomoc innym/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
-const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Awans)/.test(name)
+const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)
 // Awards for the season as a person. They bring no money and move no transfer.
 const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play','Jedenastka świata']
 
 // ---- The scene after the last whistle ----
 const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
  [/^Puchar Kontynentu/,'zagle','Kontynent jest wasz'],[/^Puchar Odkrywców/,'kompas','Odkryliście drogę na szczyt'],[/^Mistrzostwa świata/,'swiat','Mistrzowie świata'],
- ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^Dywizja /,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
+ ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
 const scene52=name=>scenes.find(([test])=>test.test(name))||scenes[1]
 const push52=(c,scene)=>{(c.scenes52??=[]).push(scene);if(c.scenes52.length>4)c.scenes52.shift()}
 // What happens on the pitch with the medal already around the neck. One tap.
@@ -66023,10 +66483,10 @@ const {call54,worth54,cut54,release54,silence54,fee54,years54} = modules.risk54;
 const {seats42} = modules.venues;
 const {countries,teams,leagues,europe,nationGroups} = modules.season26;
 const {guests83,names83} = modules.nations83;
-const {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83} = modules.tour83;
+const {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83,groups84,fixtures84,byes84,settle84,ladder84} = modules.tour83;
 const {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} = modules.ratings31;
 const {activeStyle30} = modules.character;
-const {turn50,neutral83} = modules.side50;
+const {turn50,neutral83,atHome84} = modules.side50;
 const {review35} = modules.growth35;
 const {wage35,homePower35,yearEnd35,places50,prize50} = modules.money35;
 const {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} = modules.world40;
@@ -66230,15 +66690,21 @@ function season(c){
   seek(c)
 }
 // Pots by strength, one team from each pot in every group.
-function seeded31(w,ids,size){
+// The hosts of a tournament are always seeded, so they never meet in the groups.
+function seeded31(w,ids,size,hosts=[]){
   const count=ids.length/size
-  const ranked=ids.map(id=>[id,w.power[id]+rand(w)*2]).sort((a,b)=>b[1]-a[1]).map(a=>a[0])
+  const ranked=ids.map(id=>[id,w.power[id]+rand(w)*2]).sort((a,b)=>hosts.includes(b[0])-hosts.includes(a[0])||b[1]-a[1]).map(a=>a[0])
   const pots=range(size).map(i=>shuffle(w,ranked.slice(i*count,(i+1)*count)))
   return range(count).flatMap(g=>pots.map(pot=>pot[g]))
 }
 // Knockout tree: group winners avoid each other and their own group for as
 // long as possible. Consecutive entries meet.
 function tree31(t,groups){
+  // v84: the first four of two groups of eight meet crosswise.
+  if(groups.length===2&&t.size===8){
+    const [a,b]=groups
+    return [a[0],b[3],b[1],a[2],b[0],a[3],a[1],b[2]]
+  }
   const own=new Map(groups.flatMap((g,i)=>g.map(id=>[id,i])))
   const rank=ids=>order(t,ids)
   const seeds=[...rank(groups.map(g=>g[0])),...rank(groups.map(g=>g[1]))]
@@ -66362,11 +66828,11 @@ function bracket27(w,t,sorted){
  t.alive=path.flatMap(i=>[seeds[16+i],seeds[8+(i^6)]])
  t.bracket27=true
 }
-const home83=t=>p=>p[1]===t.host83?p.reverse():p
+const home83=(t,group=false)=>p=>atHome84(t,p[1],group)&&!atHome84(t,p[0],group)?p.reverse():p
 // The fixtures of the groups are known on the day of the draw.
 function groupPairs83(t,k){
-  const all=range(t.ids.length/t.size).flatMap(i=>pairs(t.ids.slice(i*t.size,i*t.size+t.size),k))
-  return t.host83!=null?all.map(home83(t)):all
+  const all=fixtures84(t,k,pairs)
+  return t.host83!=null?all.map(home83(t,true)):all
 }
 // v83: is the next tie played over two legs?
 const two83=t=>t.kind==='world'?t.pairs?.length>1:!!(t.duel83||t.legs83>0)
@@ -66388,7 +66854,7 @@ function schedule(c,t){
     t.ids=[order(w.events[t.d])[t.direct],high.at(-1-t.direct*t.count-t.offset)]
     return [t.ids]
   }
-  if(t.friendly83)return friendly83(w,t)
+  if(t.friendly83)return friendly83(w,t,t.round,groupPairs83)
   if(!t.ids.length&&t.field83)field83(c,t,tools83)
   if(!t.ids.length){
     // A season begun before v83 ends the way it was drawn.
@@ -66406,20 +66872,49 @@ function schedule(c,t){
     t.ids=t.alive=seeded31(w,qualified,t.size)
     t.ids.forEach(id=>t.table[id]=[0,0,0,''])
   }
+  if(t.quiet84)quiet84(w,t)
+  if(t.swap84)settle84(w,t)
   if(t.round<t.phase)return groupPairs83(t,t.round)
+  // v84: the beaten semi-finalists meet once more, a day before the final.
+  if(t.losers84)return t.host83!=null?[t.losers84.slice()].map(home83(t)):[t.losers84.slice()]
   if(t.kind==='world'?(t.round-t.phase)%2===1:t.first&&two83(t))return t.first.map(([a,b])=>[b,a])
   if(t.duel83)return range(t.alive.length/2).map(i=>[t.alive[2*i+1],t.alive[2*i]])
-  const count=t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
+  const count=t.paths84?t.alive.length/2:t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
   const ties=range(count).map(i=>t.alive.slice(2*i,2*i+2))
   // The better side of a two-legged tie hosts the return, the host of a tournament is always at home.
   return t.legs83>0?ties.map(p=>p.reverse()):t.host83!=null?ties.map(home83(t)):ties
 }
+// The rounds nobody could watch: the table is ready when the career joins in.
+function quiet84(w,t){
+  for(;t.round<t.quiet84;t.round++)for(const [a,b] of groupPairs83(t,t.round)){
+    const x=poisson84(w,a,b,1),y=poisson84(w,b,a,-1)
+    tally84(t,a,x,y);tally84(t,b,y,x)
+    t.games.push([a,b,x,y,null])
+  }
+  delete t.quiet84
+}
+// Poisson draw around the expected goals of one side.
+function poisson84(w,i,j,ground){
+  const mean=goals31(strength(w,i),strength(w,j),ground),u=rand(w)
+  let n=0,p=Math.exp(-mean),sum=p
+  while(u>sum&&n<9){n++;p*=mean/n;sum+=p}
+  return n
+}
+// One result in the table of a team.
+function tally84(t,id,g,h){
+  const l=t.table[id]??=[0,0,0,'']
+  l[0]+=g>h?3:g===h?1:0;l[1]+=g;l[2]+=h;l[3]=(l[3]+(g>h?'Z':g<h?'P':'R')).slice(-5)
+  const col=g>h?4:g===h?5:6
+  l[col]=(l[col]||0)+1
+}
+const knock84={16:'1/16 finału',8:'1/8 finału',4:'Ćwierćfinał',2:'Półfinał',1:'Finał'}
 function stage83(t){
   if(t.friendly83)return 'Mecz towarzyski'
   if(t.round<t.phase)return (t.neutral83?'Faza grupowa · ':'')+'Kolejka '+(t.round+1)
   if(t.duel83)return 'Dwumecz'
-  const n=t.pairs?.length
-  return n===1||t.take83==='bar'&&t.round?'Finał':t.take83==='bar'?'Półfinał':'1/'+n
+  if(t.losers84)return 'Mecz o trzecie miejsce'
+  if(t.paths84||t.take83==='bar')return t.round?'Finał':'Półfinał'
+  return knock84[t.pairs?.length]||'1/'+t.pairs?.length
 }
 // v83: in the winter of the Asian championship the player is with his country until it
 // goes out, so the club plays without him.
@@ -66521,18 +67016,12 @@ function resolve(c,r){
   for(const [a,b] of t.pairs){
     const user=r&&(a===me||b===me)
     const neutral=t.real83?neutral83(t):t.kind==='national'&&t.phase===3||!group&&!league&&t.pairs.length===1&&t.kind!=='playoff'
-    // Poisson draw around the expected goals of both sides.
-    function goals(i,j){
-      const mean=goals31(strength(w,i),strength(w,j),neutral?(t.host83===i?1:t.host83===j?-1:0):i===a?1:-1),u=rand(w)
-      let n=0,p=Math.exp(-mean),sum=p
-      while(u>sum&&n<9){n++;p*=mean/n;sum+=p}
-      return n
-    }
+    const goals=(i,j)=>poisson84(w,i,j,neutral?atHome84(t,i)-atHome84(t,j):i===a?1:-1)
     const [x,y]=user?(a===me?r.score:[...r.score].reverse()):[goals(a,b),goals(b,a)]
     const best=[]
     for(const [i,g,h] of [[a,x,y],[b,y,x]]){
-      const l=t.table[i]??=[0,0,0,'']
-      if(!t.group||group){l[0]+=g>h?3:g===h?1:0;l[1]+=g;l[2]+=h;l[3]=(l[3]+(g>h?'Z':g<h?'P':'R')).slice(-5);const col=g>h?4:g===h?5:6;l[col]=(l[col]||0)+1}
+      t.table[i]??=[0,0,0,'']
+      if(!t.group||group)tally84(t,i,g,h)
       const from=t.scorers.length
       best.push({...score(c,t,i,g,h,user&&i===me?r:null),club:i})
       if(user){
@@ -66571,7 +67060,7 @@ function resolve(c,r){
   }
   t.round++
   if(group&&t.round===t.phase&&!t.friendly83){
-    const groups=range(t.ids.length/t.size).map(i=>order(t,t.ids.slice(i*t.size,i*t.size+t.size)))
+    const groups=groups84(t).map(ids=>order(t,ids))
     if(t.kind==='world'){
       const sorted=groups[0]
       bracket27(w,t,sorted)
@@ -66579,15 +67068,21 @@ function resolve(c,r){
       t.third=groups.map(g=>g[3])
       t.alive=groups.flatMap(g=>g.slice(0,3))
     }else{
-      t.alive=tree31(t,groups)
+      t.alive=t.skip84?byes84(t,groups):tree31(t,groups)
       if(t.letter){
-        t.ranks=groups
+        t.ranks=groups;t.eight84=t.alive.slice()
         if(t.letter!=='A')t.winner=order(t,groups.map(g=>g[0]))[0]
       }
     }
   }else if(firstLeg){
     t.first=t.games.slice(-t.pairs.length)
+  }else if(t.losers84&&!group){
+    t.bronze84=winners[0]
+    if(r&&winners[0]===me)c.log.push('Trzecie miejsce · '+t.name)
+    delete t.losers84
   }else if(!group&&!league){
+    if(t.third84&&winners.length===2)t.losers84=t.alive.filter(id=>!winners.includes(id))
+    if(t.letter&&winners.length===4)t.four84=winners.slice()
     t.alive=winners.concat(t.alive.slice(t.pairs.length*2))
     if(t.byes){
       t.alive=t.bracket27?winners.flatMap((id,i)=>[id,t.byes[i]]):shuffle(w,t.alive.concat(t.byes))
@@ -66972,21 +67467,8 @@ function finish(c){
   const next=w.events.slice(0,leagues.length).map(e=>order(e))
   const top=countries.map((_,n)=>next[leagues.findIndex(l=>l[1]===n&&l[2]===1)].slice())
   w.entries=europe22(w,top)
-  // The divisions of nations: Europe has four, North America three. They play every second
-  // year, so a season without them leaves the groups as they were.
-  for(const [zone,key] of [['EU','groups'],['NA','groupsNA']]){
-    const divisions=w.events.filter(e=>e.letter&&(e.zone83||'EU')===zone).map(e=>e.ranks.map(a=>a.slice()))
-    if(!divisions.length)continue
-    for(let i=0;i<divisions.length-1;i++){
-      const lower=divisions[i+1],higher=divisions[i]
-      const down=higher.map(g=>g.at(-1)).sort((a,b)=>w.power[a]-w.power[b])
-      lower.forEach((g,j)=>{
-        const h=higher.find(a=>a.at(-1)===down[j])
-        ;[g[0],h[h.length-1]]=[h.at(-1),g[0]]
-      })
-    }
-    w[key]=Object.fromEntries(divisions.flatMap((groups,i)=>groups.map((g,j)=>['ABCD'[i]+(j+1),g])))
-  }
+  // The leagues of nations play every second year, so a season without them changes nothing.
+  ladder84(w,tools83)
   for(const e of w.events.filter(e=>e.kind==='playoff')){
     const low=next[e.d],high=next[e.upper]
     for(let i=0;i<e.direct;i++){
@@ -67291,9 +67773,9 @@ function ahead63(c,n=6){
   const t=w.events[i],k=round.get(i)??t.round
   round.set(i,k+1)
   const national=['national','qual'].includes(t.kind),me=national?w.nation:w.me
-  if(national&&!t.real83?!t.ids.includes(me):!(t.alive?.length?t.alive:t.ids).includes(me))continue
+  if(national&&!t.real83?!t.ids.includes(me):!(t.losers84&&k===t.round?t.losers84:t.alive?.length?t.alive:t.ids).includes(me))continue
   // v83: the groups of the national teams are drawn before the first match.
-  const drawn=t.friendly83?friendly83(w,t,k):t.real83&&k<t.phase?groupPairs83(t,k):null
+  const drawn=t.friendly83?friendly83(w,t,k,groupPairs83):t.real83&&k<t.phase?groupPairs83(t,k):null
   const now=t.pairs?.length&&k===t.round?t.pairs:t.kind==='league'?pairs(t.ids,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))
   if(now&&!pair)continue
   list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null})
@@ -68181,6 +68663,7 @@ const meet=(list,a,b)=>a!==b&&list.some(g=>g.includes(a)&&g.includes(b))
 const derby38=(a,b)=>meet(derbies,a,b)||meet(classics,a,b)
 const kinds={
  final:['Finał','Jeden mecz i jeden puchar','final'],
+ braz:['Mecz o trzecie miejsce','Zwycięzca wraca do domu z medalem','swiatla'],
  kadra:['Baraż reprezentacji','Przegrany obejrzy ten turniej w telewizji','moneta'],
  baraz:['Baraż','Ten mecz decyduje, w której lidze zagracie za rok','moneta'],
  derby:['Derby','Od rana liczą się tylko dwa kolory','derby'],
@@ -68200,6 +68683,7 @@ function stake38(c,f=c.world&&upcoming(c)){
  if(t.real83&&t.kind==='qual'&&!t.friendly83&&t.round>=t.phase)return pack('kadra')
  if(t.kind!=='league'){
   const ties=t.round<t.phase?0:t.pairs?.length
+  if(t.losers84)return pack('braz')
   if(ties===1)return pack('final')
   if(!f.national&&derby38(me,opponent))return pack(meet(classics,me,opponent)?'klasyk':'derby')
   return ties===2?pack('polfinal'):undefined
@@ -70917,6 +71401,7 @@ const verdicts={
  mistrz:['Tytuł coraz bliżej','Walka o tytuł trwa','Rywale wracają do gry'],
  awans:['Awans coraz bliżej','Walka o awans trwa','Droga się wydłuża'],
  utrzymanie:['Jest czym oddychać','Każdy punkt się liczy','Robi się gorąco'],
+ braz:['Medal na osłodę','Nerwy do samego końca','Zostaje czwarte miejsce'],
  polfinal:['Finał coraz bliżej','Nerwy do samego końca','Finał się oddala'],
  szczyt:['Szczyt jest wasz','Na szczycie bez zmian','Rywal patrzy z góry']
 }
@@ -72703,7 +73188,9 @@ function tie47(c,game){
   const {t,me,opponent}=game
   if(t.kind==='league'||t.round<t.phase||t.friendly83||firstLeg83(t))return
   const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
-  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before}
+  // v84: both Americas go straight to penalties before the final, matches for the third place as well.
+  const short=t.losers84?!/świata/.test(t.name):!!t.short84&&t.pairs?.length>1
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{})}
 }
 // The ground and its weather, with what an agreement off the pitch has changed.
 function placeOn50(c,game){
@@ -72735,7 +73222,7 @@ function setup(c){
     config.place=place
     config.capacity=(game.home?home:away).capacity
     // One tie left in the bracket: this match decides the trophy.
-    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1
+    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
     const draw=((c.previewSeed??c.seed??0)%997)/997
     // v54: the player's own coach, room and supporters, or those of the country.
     const [trust54,crew,love54]=bars54(c,national)
@@ -72967,7 +73454,7 @@ function settle(c,r){
     r.captain52=!!captainBonus
     round52(c,r,{name:team(game.opponent),national:game.national})
     const tier=tools40.tier(c.world),land=tools40.country(c.world.me)
-    const late55=game.t.round>=game.t.phase?game.t.pairs?.length||0:0,knock=game.t.kind==='world'&&late55>1
+    const late55=game.t.round>=game.t.phase?game.t.losers84?2:game.t.pairs?.length||0:0,knock=game.t.kind==='world'&&late55>1
     // The bars of the country go home before anything reads the club's again.
     const bars=c.ties.slice()
     if(land54)leave54(c,land54)
@@ -74304,7 +74791,7 @@ const {day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} = modu
 const {copies57,phonePanel57,centerPanel57,invite57} = modules.copies57;
 const {names71,large71} = modules.phone71;
 const {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} = modules.fans70;
-const {nationId83,zone83,rule83,ahead83} = modules.tour83;
+const {nationId83,zone83,rule83,ahead83,groups84} = modules.tour83;
 const {guests83,codes83,zones83,zoneNames83} = modules.nations83;
 const {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} = modules.last63;
 const {packs63,proId63,shop63,shopPage63} = modules.shop63;
@@ -74312,7 +74799,7 @@ const {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,t
 const {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} = modules.dare43;
 const {leaguePanel,transfer} = modules.league;
 const {leagues,countries} = modules.season26;
-const {names42,names80} = modules.names42;
+const {names42,names80,names84} = modules.names42;
 const {summerPage40,chronicle40,coach40,styles40} = modules.world40;
 const {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} = modules.world;
 const {terms,eligibility,negotiate} = modules.contracts;
@@ -74388,7 +74875,7 @@ function read(key){
       store().setItem(key,copy)
     }
     if(p?.world){
-      names42(p);names80(p)
+      names42(p);names80(p);names84(p)
       for(const a of p.archive||[]){
         if(a.tier==null){
           const last=p.history?.findLast(g=>g.season===a.season&&g.kind==='league')
@@ -75001,7 +75488,7 @@ function refreshBoards(){
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?({2:71,3:19}[leagues[i]?.[2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+(2*e.ids.length-2):''),'major')
   let html=''
-  const rule=rule83(e)
+  const rule=rule83(e,c.season)
   if(rule)html+='<p>'+rule.text+'</p>'
   else if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
   if(e){
@@ -75009,15 +75496,17 @@ function refreshBoards(){
     const mine=['national','qual'].includes(e.kind)?w.nation:w.me
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
-      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
+      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
       html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
-    const groups=e.group?Array.from({length:e.ids.length/e.size},(_,j)=>order.filter(id=>e.ids.slice(j*e.size,(j+1)*e.size).includes(id))):[order]
+    const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
-    if(e.host83!=null)html+=row('Gospodarz turnieju',team(e.host83))
+    if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
     if(e.winner!=null)html+=row('Zwycięzca',team(e.winner))
+    if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
+      const marks=rule?.marks(ids,g)
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       ids.map((id,j)=>{
@@ -75026,7 +75515,7 @@ function refreshBoards(){
         const diff=gf-ga
         const up=w.events.find(t=>t.kind==='playoff'&&t.d===i),down=w.events.filter(t=>t.kind==='playoff'&&t.upper===i)
         const drop=down.reduce((n,t)=>n+t.direct+Number(!!t.four),0)
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?j<rule.go?'promote':j<rule.go+rule.maybe?'playoff':'':e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?marks[j]:e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
         return '<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
@@ -75348,7 +75837,7 @@ const perks=' Kapitan dostaje za każdy występ dodatkowe 10% pensji, co najmnie
 function nationalPanel(w){
   const recent=form27(c),marks=marks54(c,8),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:0,[coach,crew,love]=bars54(c,true)
   return progressCard('Powołanie',selection(c)||(recent.excellent?'Reprezentacyjna forma':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
-    '<div class="box place33"><div class="trackLine"><strong>Najbliższe turnieje</strong></div>'+ahead83(c).map(x=>'<div class="trackLine cup83"><span>'+x.name+'<small>Gospodarz turnieju · '+esc(team(x.host))+'</small></span><b translate="no">'+matchDay31(x.season,x.date).toLocaleDateString(lang()==='pl'?'pl-PL':lang(),{month:'long',year:'numeric',timeZone:'UTC'})+'</b></div>').join('')+'</div>'+
+    '<div class="box place33"><div class="trackLine"><strong>Najbliższe turnieje</strong></div>'+ahead83(c).map(x=>'<div class="trackLine cup83"><span>'+x.name+'<small>'+(x.hosts.length>1?'Gospodarze turnieju':'Gospodarz turnieju')+' · '+esc(x.hosts.map(team).join(' · '))+'</small></span><b translate="no">'+matchDay31(x.season,x.date).toLocaleDateString(lang()==='pl'?'pl-PL':lang(),{month:'long',year:'numeric',timeZone:'UTC'})+'</b></div>').join('')+'</div>'+
     (w.caps?'<div class="box place33"><div class="trackLine"><strong>Relacje w kadrze</strong><em class="'+(coach<45?'':'on')+'">'+zones50[zone50(coach,45)].name+'</em></div>'+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
     progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
     sub33('Stałe fragmenty w kadrze')+setPieces(duties(c,true))

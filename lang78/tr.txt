@@ -2320,7 +2320,7 @@ Liga Polska|Polonya Ligi
 Liga Elity|Elit Lig
 Puchar Kontynentu|Kıta Kupası
 Puchar Odkrywców|Kâşifler Kupası
-Dywizja Narodów|Uluslar Divizyonu
+Liga Reprezentacji|Milli Takımlar Ligi
 Kryształowa Piłka|Kristal Top
 Kryształowy But|Kristal Ayakkabı
 Dwóch na tobie, podaj|Üstünde iki kişi, pas ver
@@ -6571,13 +6571,14 @@ Ameryka Północna|Kuzey Amerika
 Afryka|Afrika
 Azja|Asya
 Oceania|Okyanusya
-Dywizja Ameryki Północnej|Kuzey Amerika Divizyonu
-Baraże międzykontynentalne|Kıtalararası play-off
+Liga Ameryki Północnej|Kuzey Amerika Ligi
+Baraże interkontynentalne|Kıtalararası play-off
 Mecze towarzyskie kadry|Milli takım hazırlık maçları
 Mecz towarzyski|Hazırlık maçı
 Faza grupowa|Grup aşaması
 Runda|Tur
 Zgrupowanie kadry|Milli takım kampı
+Gospodarze turnieju|Ev sahipleri
 Gospodarz turnieju|Ev sahibi
 Najbliższe turnieje|Sıradaki turnuvalar
 Baraż reprezentacji|Milli takım play-off’u
@@ -6588,11 +6589,11 @@ Kadra gra dalej w eliminacjach|Milli takım elemelerde yoluna devam ediyor
 Kadrę czeka baraż|Milli takımı play-off bekliyor
 Kadra odpada z eliminacji|Milli takım elemelerde elendi
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Turnuvaya her grubun ilk ikisi ve en iyi altı grup üçüncüsü gider.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Dünya Şampiyonası’na grup birincileri ve en iyi yedi grup ikincisi gider. Sekizincisi kıtalararası play-off oynar.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|İlk altı Dünya Şampiyonası’na gider. Yedinci ve sekizinci kıtalararası play-off oynar. Elemeler üç sezon sürer.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Dünya Şampiyonası’na grup birincileri ve en iyi yedi grup ikincisi gider. Sekizincisi kıtalararası play-off oynar.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|İlk altı Dünya Şampiyonası’na gider. Yedinci ve sekizinci kıtalararası play-off oynar. Elemeler üç sezon sürer.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|İki maç oynanır. Toplam skorda üstün gelen tur atlar.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Her grubun ilk ikisi tur atlar.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Dünya Şampiyonası’na her grubun ilk ikisi gider. En iyi grup üçüncüsü kıtalararası play-off oynar.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Dünya Şampiyonası’na her grubun ilk ikisi gider. En iyi grup üçüncüsü kıtalararası play-off oynar.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Turnuvaya her grubun ilk ikisi gider.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Dünya Şampiyonası’na grup birincileri gider. En iyi dört grup ikincisi play-off oynar. Elemeler iki sezon sürer.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Turnuvaya her grubun ilk ikisi ve en iyi dört grup üçüncüsü gider.
@@ -6600,9 +6601,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Dünya Şampiyonası’na grup birincileri gider. İkinciler play-off oynar.
 Na turniej jedzie tylko zwycięzca grupy.|Turnuvaya yalnızca grup birincisi gider.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Tek maç, rövanş yok. Finali kazanan tur atlar.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Her grubun ilk ikisi yarı final oynar. Finali kazanan Dünya Şampiyonası’na gider, kaybeden kıtalararası play-off oynar.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Her grubun ilk ikisi yarı final oynar. Finali kazanan Dünya Şampiyonası’na gider, kaybeden kıtalararası play-off oynar.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Altı kıtadan sekiz milli takım Dünya Şampiyonası’ndaki son iki bilet için oynar.
 Z grupy wychodzą dwie najlepsze kadry.|Her grubun ilk ikisi tur atlar.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Her grubun ilk ikisi ve en iyi sekiz grup üçüncüsü tur atlar.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Her grubun ilk ikisi ve en iyi dört grup üçüncüsü tur atlar.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Hazırlık maçları puan getirmez ama milli takım hocası her performansı izler.
+Eliminacje mistrzostw świata|Dünya Şampiyonası Elemeleri
+Eliminacje mistrzostw Europy|Avrupa Şampiyonası Elemeleri
+Eliminacje mistrzostw Ameryki Północnej|Kuzey Amerika Şampiyonası Elemeleri
+Eliminacje mistrzostw Afryki|Afrika Şampiyonası Elemeleri
+Eliminacje mistrzostw Azji|Asya Şampiyonası Elemeleri
+Eliminacje mistrzostw Oceanii|Okyanusya Şampiyonası Elemeleri
+Trzecie miejsce|Üçüncülük
+Medal na osłodę|Teselli madalyası
+Zostaje czwarte miejsce|Dördüncülükle yetiniliyor
+Mecz o trzecie miejsce|Üçüncülük maçı
+Zwycięzca wraca do domu z medalem|Kazanan eve madalyayla döner
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|90 dakika berabere bitti. Uzatma yok, her şeyi penaltılar belirleyecek!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Turnuvaya grup birincileri ve en iyi sekiz grup ikincisi gider. Son biletler mart ayındaki play-off’larda dağıtılır.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk altısı turnuvaya gider. 7–9. sıralar ve D–F gruplarının birincileri play-off oynar.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|A–C gruplarında her takım altı farklı rakiple altı maç oynar. Bu grupların ilk dördü Dünya Şampiyonası’na gider. 5–6. sıralar ve D–F gruplarının birincileri play-off oynar.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|İki maç oynanır. Toplam skorda üstün gelen turnuvaya gider.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Yarı final ve final tek maç. Finali kazanan turnuvaya gider.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Arjantin, Paraguay ve Uruguay ev sahibi olarak Dünya Şampiyonası’na gider. Diğerlerinden en iyi üçü bilet alır, sonraki ikisi kıtalararası play-off oynar.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Turnuvaya her grubun ilk ikisi gider. Kenya, Tanzanya ve Uganda ev sahibi olarak yerini garantiledi; bu yüzden onların gruplarından yalnızca bir takım daha gider.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Her grubun ilk ikisi ve en iyi iki grup üçüncüsü tur atlar.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Her takım grupta dört maç oynar, ilk dört çeyrek finale çıkar.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Çeyrek finale her grubun ilk ikisi çıkar.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Çeyrek finale her grubun ilk ikisi ve en iyi iki grup üçüncüsü çıkar.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Sıralamadaki en iyi dört takım çeyrek finalde bekler. Her grubun ilk ikisi onlara katılır.
+Zwycięzcy grup awansują do wyższej ligi.|Grup birincileri bir üst lige çıkar.

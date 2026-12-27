@@ -12,7 +12,7 @@ const events42={'1djzqyq':'Liga Włoska 1',
  '00dgqn1':'Liga Elity',
  '180sv9w':'Puchar Kontynentu',
  '0fnldlg':'Puchar Odkrywców',
- '1n7ixae':'Dywizja Narodów',
+ '1n7ixae':'Liga Reprezentacji',
  '1dg7j1i':'Kryształowa Piłka',
  '1ful9ce':'Kryształowy But'}
 const hash42=text=>{
@@ -81,5 +81,24 @@ export function names80(p){
   }
   if(p.vow52?.label)p.vow52.label=name80(p.vow52.label)
   p.names80=1
+  return p
+}
+// v84: the competitions of the national teams have the names a supporter would use.
+const old84=[[/Dywizja Narodów/g,'Liga Reprezentacji'],[/Dywizja Ameryki Północnej/g,'Liga Ameryki Północnej'],[/Eliminacje · Mistrzostwa (?=świata|Europy|Ameryki|Afryki|Azji|Oceanii)/g,'Eliminacje mistrzostw '],[/Baraże międzykontynentalne/g,'Baraże interkontynentalne']]
+export const name84=s=>/Dywizja|Eliminacje|międzykont/.test(s)?old84.reduce((t,[a,b])=>t.replace(a,b),s):s
+export function names84(p){
+  if(p.names84)return p
+  const walk=x=>{
+    for(const key of Object.keys(x)){
+      const v=x[key],to=Array.isArray(x)?key:name84(key)
+      if(to!==key){delete x[key];x[to]=v}
+      if(typeof v==='string')x[to]=name84(v)
+      else if(v&&typeof v==='object')walk(v)
+    }
+  }
+  const {name}=p
+  walk(p)
+  p.name=name
+  p.names84=1
   return p
 }

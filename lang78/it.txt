@@ -2320,7 +2320,7 @@ Liga Polska|Lega Polacca
 Liga Elity|Lega Élite
 Puchar Kontynentu|Coppa Continentale
 Puchar Odkrywców|Coppa degli Esploratori
-Dywizja Narodów|Divisione Nazioni
+Liga Reprezentacji|Lega delle Nazionali
 Kryształowa Piłka|Pallone di Cristallo
 Kryształowy But|Scarpa di Cristallo
 Dwóch na tobie, podaj|Raddoppio su di te, passala
@@ -6398,13 +6398,14 @@ Ameryka Północna|Nordamerica
 Afryka|Africa
 Azja|Asia
 Oceania|Oceania
-Dywizja Ameryki Północnej|Divisione Nordamerica
-Baraże międzykontynentalne|Spareggi intercontinentali
+Liga Ameryki Północnej|Lega Nordamericana
+Baraże interkontynentalne|Spareggi intercontinentali
 Mecze towarzyskie kadry|Amichevoli della nazionale
 Mecz towarzyski|Amichevole
 Faza grupowa|Fase a gironi
 Runda|Turno
 Zgrupowanie kadry|In nazionale
+Gospodarze turnieju|Paesi ospitanti
 Gospodarz turnieju|Paese ospitante
 Najbliższe turnieje|Prossimi tornei
 Baraż reprezentacji|Spareggio della nazionale
@@ -6415,11 +6416,11 @@ Kadra gra dalej w eliminacjach|La nazionale va avanti nelle qualificazioni
 Kadrę czeka baraż|La nazionale va agli spareggi
 Kadra odpada z eliminacji|La nazionale è fuori dalle qualificazioni
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|Vanno al torneo le prime due di ogni girone e le sei migliori terze.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|Vanno ai Mondiali le vincitrici dei gironi e le sette migliori seconde. L’ottava gioca gli spareggi intercontinentali.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|Le prime sei vanno ai Mondiali. La settima e l’ottava giocano gli spareggi intercontinentali. Le qualificazioni durano tre stagioni.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|Vanno ai Mondiali le vincitrici dei gironi e le sette migliori seconde. L’ottava gioca gli spareggi intercontinentali.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|Le prime sei vanno ai Mondiali. La settima e l’ottava giocano gli spareggi intercontinentali. Le qualificazioni durano tre stagioni.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Andata e ritorno. Passa chi vince nel complessivo.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|Passano le prime due di ogni girone.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|Vanno ai Mondiali le prime due di ogni girone. La migliore terza gioca gli spareggi intercontinentali.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|Vanno ai Mondiali le prime due di ogni girone. La migliore terza gioca gli spareggi intercontinentali.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|Vanno al torneo le prime due di ogni girone.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|Vanno ai Mondiali le vincitrici dei gironi. Le quattro migliori seconde giocano gli spareggi. Le qualificazioni durano due stagioni.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|Vanno al torneo le prime due di ogni girone e le quattro migliori terze.
@@ -6427,9 +6428,34 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|Vanno ai Mondiali le vincitrici dei gironi. Le seconde giocano uno spareggio.
 Na turniej jedzie tylko zwycięzca grupy.|Va al torneo solo la vincitrice del girone.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|Gara secca, senza ritorno. Passa chi vince la finale.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|Le prime due di ogni girone giocano le semifinali. Chi vince la finale va ai Mondiali, chi perde gioca gli spareggi intercontinentali.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|Le prime due di ogni girone giocano le semifinali. Chi vince la finale va ai Mondiali, chi perde gioca gli spareggi intercontinentali.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Otto nazionali di sei continenti si giocano gli ultimi due posti ai Mondiali.
 Z grupy wychodzą dwie najlepsze kadry.|Passano le prime due di ogni girone.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|Passano le prime due di ogni girone e le otto migliori terze.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|Passano le prime due di ogni girone e le quattro migliori terze.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|Le amichevoli non danno punti, ma il ct guarda ogni prestazione.
+Eliminacje mistrzostw świata|Qualificazioni ai Mondiali
+Eliminacje mistrzostw Europy|Qualificazioni agli Europei
+Eliminacje mistrzostw Ameryki Północnej|Qualificazioni al Campionato nordamericano
+Eliminacje mistrzostw Afryki|Qualificazioni al Campionato africano
+Eliminacje mistrzostw Azji|Qualificazioni al Campionato asiatico
+Eliminacje mistrzostw Oceanii|Qualificazioni al Campionato oceanico
+Trzecie miejsce|Terzo posto
+Medal na osłodę|Una medaglia per consolarsi
+Zostaje czwarte miejsce|Resta il quarto posto
+Mecz o trzecie miejsce|Finale per il terzo posto
+Zwycięzca wraca do domu z medalem|Chi vince torna a casa con una medaglia
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Pari dopo 90 minuti. Niente supplementari: si decide tutto ai calci di rigore!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|Vanno al torneo le vincitrici dei gironi e le otto migliori seconde. Gli ultimi posti si giocano agli spareggi di marzo.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime sei di ciascuno vanno al torneo. I posti 7–9 e le vincitrici dei gironi D–F giocano gli spareggi.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|Nei gironi A–C ogni nazionale gioca sei partite contro sei avversarie diverse. Le prime quattro di ciascuno vanno ai Mondiali. I posti 5–6 e le vincitrici dei gironi D–F giocano gli spareggi.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Andata e ritorno. Chi vince nel complessivo va al torneo.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|Semifinale e finale in gara secca. Va al torneo chi vince la finale.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguay e Uruguay vanno ai Mondiali da paesi ospitanti. Tra le altre si qualificano le tre migliori, le due successive giocano gli spareggi intercontinentali.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|Vanno al torneo le prime due di ogni girone. Kenya, Tanzania e Uganda hanno il posto sicuro da paesi ospitanti, quindi dai loro gironi si qualifica solo un’altra nazionale.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|Passano le prime due di ogni girone e le due migliori terze.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Ogni nazionale gioca quattro partite nel girone e le prime quattro vanno ai quarti di finale.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Vanno ai quarti di finale le prime due di ogni girone.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Vanno ai quarti di finale le prime due di ogni girone e le due migliori terze.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Le quattro nazionali più alte nel ranking aspettano ai quarti di finale. Le raggiungono le prime due di ogni girone.
+Zwycięzcy grup awansują do wyższej ligi.|Le vincitrici dei gironi salgono nella lega superiore.

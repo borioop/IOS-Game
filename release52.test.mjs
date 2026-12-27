@@ -19,7 +19,7 @@ const strong=(seasons,start)=>{
  return {c,seen}
 }
 test('v52: every honour has a photo of its own and every scene its picture',()=>{
- const honours=['Mistrzostwo · Liga','Puchar kraju · Polska','Puchar ligi · Anglia','Liga Elity','Puchar Kontynentu','Puchar Odkrywców','Mistrzostwa świata','Mistrzostwa Europy','Dywizja Narodów · A','Awans','Kryształowa Piłka','Kryształowy But','Król strzelców · Liga','Najlepszy asystent · Liga','Lider kanadyjskiej · Świat','Młody zawodnik roku','Najlepszy w klubie','Najlepszy w lidze','Gracz klasy','Jedenastka sezonu','Zawodnik turnieju · Liga Elity','Zawodnik meczu',...minor52]
+ const honours=['Mistrzostwo · Liga','Puchar kraju · Polska','Puchar ligi · Anglia','Liga Elity','Puchar Kontynentu','Puchar Odkrywców','Mistrzostwa świata','Mistrzostwa Europy','Liga Reprezentacji · A','Awans','Kryształowa Piłka','Kryształowy But','Król strzelców · Liga','Najlepszy asystent · Liga','Lider kanadyjskiej · Świat','Młody zawodnik roku','Najlepszy w klubie','Najlepszy w lidze','Gracz klasy','Jedenastka sezonu','Zawodnik turnieju · Liga Elity','Zawodnik meczu',...minor52]
  const files=honours.map(trophy52)
  assert.equal(new Set(files).size,honours.length)
  for(const f of [...files,'klucz'])assert.ok(existsSync('assets/t52-'+f+'.webp'),f)
@@ -32,7 +32,7 @@ test('v52: finals, the title and the gala come from the real season',()=>{
  const {c,seen}=strong(4,1),names=seen.map(s=>s.kind+' '+(s.name||s.label)),last=c.archive.at(-1)
  assert.ok(c.world.end)
  for(const s of seen.filter(s=>s.kind==='cup'||s.kind==='title'))assert.ok(last.honors.includes(s.name),s.name)
- for(const h of last.honors.filter(h=>/^(Mistrzostwo ·|Puchar |Liga Elity|Dywizja Narodów · A)/.test(h)))assert.ok(seen.some(s=>s.name===h),h)
+ for(const h of last.honors.filter(h=>/^(Mistrzostwo ·|Puchar |Liga Elity|Liga Reprezentacji · A)/.test(h)))assert.ok(seen.some(s=>s.name===h),h)
  for(const s of seen.filter(s=>s.kind==='cup'))assert.deepEqual([s.score[s.mine],s.goals,s.rating],[3,2,9.2])
  const gala=seen.filter(s=>s.kind==='gala')
  assert.equal(gala.length,1);assert.equal(gala[0].label,'Kryształowa Piłka');assert.equal(gala[0].top.length,3)

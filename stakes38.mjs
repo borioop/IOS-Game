@@ -21,6 +21,7 @@ const meet=(list,a,b)=>a!==b&&list.some(g=>g.includes(a)&&g.includes(b))
 export const derby38=(a,b)=>meet(derbies,a,b)||meet(classics,a,b)
 const kinds={
  final:['Finał','Jeden mecz i jeden puchar','final'],
+ braz:['Mecz o trzecie miejsce','Zwycięzca wraca do domu z medalem','swiatla'],
  kadra:['Baraż reprezentacji','Przegrany obejrzy ten turniej w telewizji','moneta'],
  baraz:['Baraż','Ten mecz decyduje, w której lidze zagracie za rok','moneta'],
  derby:['Derby','Od rana liczą się tylko dwa kolory','derby'],
@@ -40,6 +41,7 @@ export function stake38(c,f=c.world&&upcoming(c)){
  if(t.real83&&t.kind==='qual'&&!t.friendly83&&t.round>=t.phase)return pack('kadra')
  if(t.kind!=='league'){
   const ties=t.round<t.phase?0:t.pairs?.length
+  if(t.losers84)return pack('braz')
   if(ties===1)return pack('final')
   if(!f.national&&derby38(me,opponent))return pack(meet(classics,me,opponent)?'klasyk':'derby')
   return ties===2?pack('polfinal'):undefined

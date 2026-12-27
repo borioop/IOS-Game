@@ -254,13 +254,14 @@ export function rest47(s,done){
   return {lines,score}
 }
 // The kick of the player in the shoot-out. The others before him are told first.
-export function spot47(s,{lines,score},plan){
+export function spot47(s,{lines,score},plan,short=false){
+  const at=short?90:120
   const type=TYPES.indexOf('penalty'),random=generator(s.seed^0x1f83d9ab)
   const n=build(setupOf(type,Math.floor(random()*KINDS[type].count)),Math.floor(random()*4294967296),s.shape)
   n.kind53='penalty'
-  carry(s,n,120)
+  carry(s,n,at)
   const told=told47(plan)
   return Object.assign(n,{score:score.slice(),added:0,final:true,bonus:true,pen47:{...plan,tally:told.tally},intro:'',
-    feed:lines.concat({minute:120,score:score.slice(),tone:'half',text:'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score),
-      {minute:120,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
+    feed:lines.concat({minute:at,score:score.slice(),tone:'half',text:short?'Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!':'Koniec dogrywki. O wszystkim zdecydują rzuty karne!'},lines47(plan,told.kicks,score,at),
+      {minute:at,score:score.slice(),tone:'you',text:'Teraz ty. Podchodzisz do piłki na jedenastym metrze…'})})
 }

@@ -666,7 +666,7 @@ function advance(){
     // rest is told, with him he gets one more moment and a kick in the shoot-out.
     if(career.tie47&&level47(score)){
       const absent=report.red||report.injury
-      if(!state.extra47){
+      if(!state.extra47&&!career.tie47.short){
         report.extra47=true
         report.minutes+=absent?0:30
         const n=extraTime47(state,{lines,score})
@@ -675,9 +675,12 @@ function advance(){
       }
       if(level47(score)){
         const plan=draw47(career.seed,career.rights?.edge||0,!!career.rights?.penalty)
-        if(!absent)return begin(spot47(state,{lines,score},plan))
+        // Without extra time the ninety minutes have just been told to the end: penalties follow.
+        const short=!!career.tie47.short
+        if(short)lines=lines.slice(0,-1)
+        if(!absent)return begin(spot47(state,{lines,score},plan,short))
         const told=told47(plan,plan.ours[plan.slot-1])
-        lines=lines.concat(lines47(plan,told.kicks.map(k=>({...k,mine:false})),score))
+        lines=lines.concat(lines47(plan,told.kicks.map(k=>({...k,mine:false})),score,short?90:120))
         report.pens47={tally:told.tally}
       }
       return finish47(lines,score)
@@ -718,7 +721,7 @@ function verdict53(kept){
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
-  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens}))
+  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens,short:career.tie47.short}))
   report.timeline.push(...lines)
   report.score=score
   report.finalLines=lines

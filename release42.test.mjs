@@ -71,7 +71,7 @@ test('an older save takes the new names and keeps the rest',()=>{
  assert.deepEqual(p.history[0],{team:'Śmigło Świdnik',against:'Barcelona Mosaico',competition:'Liga Polska 3'})
  assert.deepEqual(p.archive[0],{honors:['Kryształowa Piłka','Mistrzostwo · Liga Polska 1','Puchar kraju'],winners:{'Kryształowa Piłka':'Jan Lis','Kryształowy But · Świat':'Jan Lis'}})
  assert.deepEqual(p.log,['Śmigło Świdnik · dziecko miasta','Zwykły wpis bez zmian'])
- assert.deepEqual(p.world.events.map(e=>e.name),['Liga Elity','Dywizja Narodów · A'])
+ assert.deepEqual(p.world.events.map(e=>e.name),['Liga Elity','Liga Reprezentacji · A'])
  const once=JSON.stringify(p);names42(p);assert.equal(JSON.stringify(p),once)
  for(const [name] of [...teams,...leagues,...europe])assert.equal(name42(name),name)
  assert.equal(name42('Król strzelców · Liga Włoska C · B'),'Król strzelców · Liga Włoska 3 · B')

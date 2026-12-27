@@ -2323,7 +2323,7 @@ Liga Polska|Polish League
 Liga Elity|Elite League
 Puchar Kontynentu|Continental Cup
 Puchar Odkrywców|Discoverers Cup
-Dywizja Narodów|Nations Division
+Liga Reprezentacji|National Teams League
 Kryształowa Piłka|Crystal Football
 Kryształowy But|Crystal Boot
 Dwóch na tobie, podaj|Two on you, pass
@@ -6370,13 +6370,14 @@ Ameryka Północna|North America
 Afryka|Africa
 Azja|Asia
 Oceania|Oceania
-Dywizja Ameryki Północnej|North American Division
-Baraże międzykontynentalne|Intercontinental play-offs
+Liga Ameryki Północnej|North American League
+Baraże interkontynentalne|Intercontinental play-offs
 Mecze towarzyskie kadry|International friendlies
 Mecz towarzyski|Friendly
 Faza grupowa|Group stage
 Runda|Round
 Zgrupowanie kadry|International duty
+Gospodarze turnieju|Tournament hosts
 Gospodarz turnieju|Tournament hosts
 Najbliższe turnieje|Next tournaments
 Baraż reprezentacji|National team play-off
@@ -6387,11 +6388,11 @@ Kadra gra dalej w eliminacjach|Your country stays in the qualifiers
 Kadrę czeka baraż|Your country faces a play-off
 Kadra odpada z eliminacji|Your country is out of the qualifiers
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i sześć najlepszych z trzecich miejsc.|The top two of every group and the six best third-placed teams go to the tournament.
-Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach międzykontynentalnych.|The group winners and the seven best runners-up go to the championship. The eighth runner-up enters the intercontinental play-offs.
-Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach międzykontynentalnych. Eliminacje trwają trzy sezony.|The top six go to the championship. The seventh and the eighth enter the intercontinental play-offs. The qualifiers run over three seasons.
+Na mistrzostwa jadą zwycięzcy grup i siedem najlepszych kadr z drugich miejsc. Ósma z nich gra w barażach interkontynentalnych.|The group winners and the seven best runners-up go to the championship. The eighth runner-up enters the intercontinental play-offs.
+Sześć pierwszych kadr jedzie na mistrzostwa. Siódma i ósma grają w barażach interkontynentalnych. Eliminacje trwają trzy sezony.|The top six go to the championship. The seventh and the eighth enter the intercontinental play-offs. The qualifiers run over three seasons.
 Mecz i rewanż. Zwycięzca dwumeczu gra dalej.|Home and away. The winner on aggregate goes through.
 Dalej grają po dwie najlepsze kadry z każdej grupy.|The top two of every group go through.
-Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach międzykontynentalnych.|The top two of every group go to the championship. The best third-placed team enters the intercontinental play-offs.
+Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Najlepsza z trzecich miejsc gra w barażach interkontynentalnych.|The top two of every group go to the championship. The best third-placed team enters the intercontinental play-offs.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy.|The top two of every group go to the tournament.
 Na mistrzostwa jadą zwycięzcy grup. Cztery najlepsze kadry z drugich miejsc grają baraż. Eliminacje trwają dwa sezony.|The group winners go to the championship. The four best runners-up meet in a play-off. The qualifiers run over two seasons.
 Na turniej jadą po dwie najlepsze kadry z każdej grupy i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go to the tournament.
@@ -6399,10 +6400,35 @@ Na mistrzostwa jadą po dwie najlepsze kadry z każdej grupy. Trzecia i czwarta 
 Na mistrzostwa jadą zwycięzcy grup. Kadry z drugich miejsc grają baraż.|The group winners go to the championship. The runners-up meet in a play-off.
 Na turniej jedzie tylko zwycięzca grupy.|Only the group winners go to the tournament.
 Jeden mecz bez rewanżu. Zwycięzca finału gra dalej.|One match, no second leg. The winner of the final goes through.
-Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach międzykontynentalnych.|The top two of every group play the semi-finals. The winner of the final goes to the championship, the loser enters the intercontinental play-offs.
+Dwie najlepsze kadry z grupy grają w półfinale. Zwycięzca finału jedzie na mistrzostwa, przegrany gra w barażach interkontynentalnych.|The top two of every group play the semi-finals. The winner of the final goes to the championship, the loser enters the intercontinental play-offs.
 Osiem kadr z sześciu kontynentów gra o dwa ostatnie miejsca na mistrzostwach.|Eight teams from six continents play for the last two places at the championship.
 Z grupy wychodzą dwie najlepsze kadry.|The top two of every group go through.
 Z grupy wychodzą dwie najlepsze kadry i osiem najlepszych z trzecich miejsc.|The top two of every group and the eight best third-placed teams go through.
 Z grupy wychodzą dwie najlepsze kadry i cztery najlepsze z trzecich miejsc.|The top two of every group and the four best third-placed teams go through.
 Mecze towarzyskie nie dają punktów, ale selekcjoner patrzy na każdy występ.|There are no points in friendlies, but the national coach watches every performance.
+Eliminacje mistrzostw świata|World Championship qualifiers
+Eliminacje mistrzostw Europy|European Championship qualifiers
+Eliminacje mistrzostw Ameryki Północnej|North American Championship qualifiers
+Eliminacje mistrzostw Afryki|African Championship qualifiers
+Eliminacje mistrzostw Azji|Asian Championship qualifiers
+Eliminacje mistrzostw Oceanii|Oceania Championship qualifiers
+Trzecie miejsce|Third place
+Medal na osłodę|A medal to ease the pain
+Zostaje czwarte miejsce|Fourth place it is
+Mecz o trzecie miejsce|Third-place match
+Zwycięzca wraca do domu z medalem|The winner goes home with a medal
+Remis po 90 minutach. Dogrywki nie ma, o wszystkim zdecydują rzuty karne!|Level after 90 minutes. No extra time here, penalties will decide it!
+Na turniej jadą zwycięzcy grup i osiem najlepszych kadr z drugich miejsc. O ostatnie miejsca grają w marcu baraże.|The group winners and the eight best runners-up go to the tournament. The last places are decided in play-offs in March.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na turniej jedzie sześć najlepszych z każdej z tych grup. Miejsca 7–9 i zwycięzcy grup D–F grają w barażach.|In groups A–C every team plays six matches against six different opponents. The top six of each of these groups go to the tournament. Places 7–9 and the winners of groups D–F enter the play-offs.
+W grupach A–C każda kadra gra sześć meczów z sześcioma różnymi rywalami. Na mistrzostwa jadą cztery najlepsze z każdej z tych grup. Miejsca 5–6 i zwycięzcy grup D–F grają w barażach.|In groups A–C every team plays six matches against six different opponents. The top four of each of these groups go to the championship. Places 5–6 and the winners of groups D–F enter the play-offs.
+Mecz i rewanż. Zwycięzca dwumeczu jedzie na turniej.|Home and away. The winner on aggregate goes to the tournament.
+Półfinał i finał, bez rewanżów. Na turniej jedzie zwycięzca finału.|A semi-final and a final, one match each. The winner of the final goes to the tournament.
+Argentyna, Paragwaj i Urugwaj jadą na mistrzostwa jako gospodarze. Z pozostałych kadr awansują trzy najlepsze, a dwie następne grają w barażach interkontynentalnych.|Argentina, Paraguay and Uruguay go to the championship as hosts. The best three of the others qualify, and the next two enter the intercontinental play-offs.
+Na turniej jadą po dwie najlepsze kadry z każdej grupy. Kenia, Tanzania i Uganda mają pewne miejsca jako gospodarze, więc z ich grup awansuje jeszcze tylko jedna kadra.|The top two of every group go to the tournament. Kenya, Tanzania and Uganda have sure places as hosts, so only one more team qualifies from each of their groups.
+Z grupy wychodzą dwie najlepsze kadry i dwie najlepsze z trzecich miejsc.|The top two of every group and the two best third-placed teams go through.
+Każda kadra gra w grupie cztery mecze, a cztery najlepsze wchodzą do ćwierćfinału.|Every team plays four group matches, and the top four go to the quarter-finals.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|The top two of every group go to the quarter-finals.
+Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|The top two of every group and the two best third-placed teams go to the quarter-finals.
+Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|The four highest-ranked teams wait in the quarter-finals. The top two of every group join them.
+Zwycięzcy grup awansują do wyższej ligi.|The group winners go up to the higher league.
 `
