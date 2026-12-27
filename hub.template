@@ -193,6 +193,8 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .product .primary{height:auto;min-height:44px;font-size:21px;padding:9px;clip-path:none}
 .product .primary:disabled{opacity:1;color:#c2d2ec;background:#162d50}
 .product .primary:disabled:after{display:none}
+/* v81: a long wait with its price takes two lines in the height of one. */
+.product .wait81{padding:4px 9px;font-size:18px;line-height:1;text-wrap:balance}
 .tag68{display:table;margin:0 0 6px;padding:2px 9px 1px;border-radius:4px;background:var(--lime);color:#07142c;font:italic 15px/1.35 B;text-transform:uppercase;text-shadow:none}
 .fresh68{margin:0 0 14px!important;font:15px/1.45 system-ui;color:#d7e5fb}
 .fresh68 b{color:var(--lime)}

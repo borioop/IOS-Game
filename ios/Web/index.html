@@ -286,6 +286,8 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .product .primary{height:auto;min-height:44px;font-size:21px;padding:9px;clip-path:none}
 .product .primary:disabled{opacity:1;color:#c2d2ec;background:#162d50}
 .product .primary:disabled:after{display:none}
+/* v81: a long wait with its price takes two lines in the height of one. */
+.product .wait81{padding:4px 9px;font-size:18px;line-height:1;text-wrap:balance}
 .tag68{display:table;margin:0 0 6px;padding:2px 9px 1px;border-radius:4px;background:var(--lime);color:#07142c;font:italic 15px/1.35 B;text-transform:uppercase;text-shadow:none}
 .fresh68{margin:0 0 14px!important;font:15px/1.45 system-ui;color:#d7e5fb}
 .fresh68 b{color:var(--lime)}
@@ -4484,7 +4486,7 @@ function catalog(c){
       i===6&&c.ability[4]<25?'Rzuty wolne · '+c.ability[4]+'/25':
       i===5&&c.played<5?'Występy · '+c.played+'/5':''
     item('Boot'+i,name,(gate?'Odblokuj · '+gate+' • ':'')+detail+(i?' • mecze: '+(p?.left??duration)+'/'+duration:''),owned?0:price,
-      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Zamknięte · '+cashLabel(price):'',()=>{
+      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Zamknięte':'',()=>{
         if(!owned)s.pairs[i]=q?{left:duration,q}:{left:duration}
         s.wear=i
         if(s.gone62)delete s.gone62.boots
@@ -4654,6 +4656,9 @@ function giftDrink46(c,why){
   c.shop.stock=(c.shop.stock||0)+1
   c.log.unshift('Izotonik do torby · '+why)
 }
+// v81: whatever the player can still buy tells its price, also while it waits. The price
+// stands first: after „Najpierw kup · Motocykl” it would read as the price of the motorcycle.
+const waits81=/^(Od sezonu|Najpierw kup|Wymaga związku|Zamknięte)/
 // `only`: the shelves of one chapter of the page.
 function shopPanel(c,only){
   const fresh=news68(c)
@@ -4667,8 +4672,8 @@ function shopPanel(c,only){
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
-      '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>')}).join('')
+      '<button class="primary'+(waits81.test(lock)?' wait81':'')+'" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
+      (price&&waits81.test(lock)?cashLabel(price).replaceAll(' ','\u00a0')+' · '+escapeHtml(lock):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>')}).join('')
 }
 
 function shopAction(c,id){

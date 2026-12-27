@@ -218,7 +218,7 @@ export function catalog(c){
       i===6&&c.ability[4]<25?'Rzuty wolne · '+c.ability[4]+'/25':
       i===5&&c.played<5?'Występy · '+c.played+'/5':''
     item('Boot'+i,name,(gate?'Odblokuj · '+gate+' • ':'')+detail+(i?' • mecze: '+(p?.left??duration)+'/'+duration:''),owned?0:price,
-      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Zamknięte · '+cashLabel(price):'',()=>{
+      owned?'Załóż':'Kup',s.wear===i?'Na nogach':gate?'Zamknięte':'',()=>{
         if(!owned)s.pairs[i]=q?{left:duration,q}:{left:duration}
         s.wear=i
         if(s.gone62)delete s.gone62.boots
@@ -388,6 +388,9 @@ export function giftDrink46(c,why){
   c.shop.stock=(c.shop.stock||0)+1
   c.log.unshift('Izotonik do torby · '+why)
 }
+// v81: whatever the player can still buy tells its price, also while it waits. The price
+// stands first: after „Najpierw kup · Motocykl” it would read as the price of the motorcycle.
+const waits81=/^(Od sezonu|Najpierw kup|Wymaga związku|Zamknięte)/
 // `only`: the shelves of one chapter of the page.
 export function shopPanel(c,only){
   const fresh=news68(c)
@@ -401,8 +404,8 @@ export function shopPanel(c,only){
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong><small>'+escapeHtml(detail)+'</small></div>'+
-      '<button class="primary" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
-      (lock&&!/^(Posiadasz|Podarowane)$/.test(lock)&&price&&/^buy(Life|own)/.test(id)?escapeHtml(lock)+' · '+cashLabel(price):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>')}).join('')
+      '<button class="primary'+(waits81.test(lock)?' wait81':'')+'" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
+      (price&&waits81.test(lock)?cashLabel(price).replaceAll(' ','\u00a0')+' · '+escapeHtml(lock):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button></div>').join('')+'</div></div>')}).join('')
 }
 
 export function shopAction(c,id){
