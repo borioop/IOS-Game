@@ -2937,7 +2937,7 @@ za mecz|per wedstrijd
 Podpisz|Tekenen
 Mecze|Wedstrijden
 Brak oferty|Geen aanbod
-Sztab|Jouw team
+Sztab|Staf
 Każda umowa trwa 50 meczów. Ceny rosną razem z pensją.|Elk contract loopt 50 wedstrijden. De prijzen stijgen mee met je salaris.
 Zatrudnij|Aannemen
 Styl życia|Levensstijl

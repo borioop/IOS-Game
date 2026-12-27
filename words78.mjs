@@ -34528,7 +34528,7 @@ per wedstrijd
 Tekenen
 Wedstrijden
 Geen aanbod
-Jouw team
+Staf
 Elk contract loopt 50 wedstrijden. De prijzen stijgen mee met je salaris.
 Aannemen
 Levensstijl
