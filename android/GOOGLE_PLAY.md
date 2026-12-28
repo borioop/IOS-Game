@@ -128,10 +128,10 @@ Kategoria w sklepie: **Gra → Sportowe**. Te odpowiedzi to moja propozycja, pod
 
 **Gry Google Play** (osiągnięcia, rankingi, zapis w chmurze). Play Console → gra → **Zwiększaj liczbę użytkowników → Usługi gier Play → Konfiguracja i zarządzanie → Konfiguracja**:
 
-1. TY: na pytanie, czy gra używa już interfejsów API Google, odpowiedz **tak** i wybierz istniejący projekt `One Touch` z kroku 4. Nie twórz nowego projektu.
-2. TY: skonfiguruj ekran zgody (typ zewnętrzny, nazwa One-Touch, adres `contact@one-touch-game.pl`), zakresy `games` i `games_lite`, potem opublikuj go od razu. Zakres Dysku nie jest potrzebny.
+1. TY: **Utwórz nowy projekt w usługach gier Play** → projekt w chmurze `One Touch` z kroku 4 → niebieski przycisk na dole. Zrobione 29 grudnia 2026, numer projektu gry: `495935370044`. Druga opcja, istniejący projekt usług gier, ma pustą listę.
+2. TY: skonfiguruj ekran zgody (typ zewnętrzny, nazwa One-Touch, adres `contact@one-touch-game.pl`), zakresy `games` i `games_lite`, potem opublikuj go od razu. Zakres Dysku nie jest potrzebny. Bez logo: z logo Google wymaga weryfikacji.
 3. TY: dodaj dane logowania **Android** z nowym klientem OAuth: pakiet `pl.borioop.onetouch`, SHA-1 klucza, którym Google podpisuje grę: `67:51:7E:09:A1:EE:83:7C:C9:88:56:00:16:57:D1:F2:E8:73:26:73` (odczytany z pliku 8801 od Google, zgodny z odciskiem SHA-256 z ich serwera). Drugi klucz, przesyłania, jest potrzebny tylko do gry instalowanej poza sklepem.
-4. TY: edytuj właściwości → włącz **Zapisane gry** (Google włącza je do 24 godzin), dodaj polski (pl-PL), zapisz.
+4. TY: edytuj właściwości → włącz **Zapisane gry** (Google włącza je do 24 godzin) i dodaj wszystkie języki gry: pl-PL, es-ES, pt-BR, de-DE, fr-FR, it-IT, nl-NL, tr-TR, id. Bez nich Google odrzuca nazwy rankingów i osiągnięć (sprawdzone: „The locale pl-PL … is not supported”).
 5. TY: osiągnięcia → import → plik ZIP ode mnie → zapisz jako wersję roboczą.
 6. JA: `node android/games.mjs link <folder> <numer projektu>` dodaje cztery rankingi i wpisuje numery do gry. Potem nowa wersja gry.
 7. TY: dodaj ścieżkę testu zamkniętego do testerów usług gier, a przed premierą opublikuj projekt w **Konfiguracja i zarządzanie → Publikowanie**.
