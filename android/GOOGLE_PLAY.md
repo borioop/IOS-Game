@@ -78,7 +78,7 @@ node android/play.mjs <folder z google.json> closed 8701
 
 Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty w 12 językach (`android/page.mjs`) i grafiki w dziesięciu językach (`appstore/play`), czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store, piąta wysyła formularz „Bezpieczeństwo danych”, a szósta robi z wgranej już paczki szkic testu zamkniętego. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
 
-Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce. Pierwsza wysyłka: 8701, z 210 reprezentacjami do wyboru. Opisy w `android/page.mjs` już o nich mówią.
+Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce. Pierwsza wysyłka: 8701, z 210 reprezentacjami do wyboru. Od 29 grudnia 2026 w teście zamkniętym: 8801, ta sama gra co paczka 88 w App Store, razem z poprawionymi opisami strony. Opisy w `android/page.mjs` już o nich mówią.
 
 ## 6. Pytania o zawartość (TY)
 
