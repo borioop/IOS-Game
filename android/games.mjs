@@ -12,7 +12,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {awards57,tables57} from '../center57.mjs'
 import {awards78,tables78} from '../center78.mjs'
 // Google's names of the languages besides English.
-const places=[['pl','pl-PL'],['es','es-ES'],['pt','pt-BR'],['de','de-DE'],['fr','fr-FR'],['it','it-IT'],['nl','nl-NL'],['tr','tr-TR'],['id','id']]
+const places=[['pl','pl-PL'],['es','es-ES'],['es','es-419'],['pt','pt-BR'],['de','de-DE'],['fr','fr-FR'],['it','it-IT'],['nl','nl-NL'],['tr','tr-TR'],['id','id']]
 import {client,games} from './google.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=games+'games/v1configuration/'
 const picture=a=>a.id.replace('ot.','').replaceAll('_','-')+'.jpg'
