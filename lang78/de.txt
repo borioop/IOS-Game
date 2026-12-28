@@ -6471,3 +6471,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Ins Viertel
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Ins Viertelfinale kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Die vier Bestplatzierten der Rangliste warten im Viertelfinale. Dazu kommen die ersten zwei jeder Gruppe.
 Zwycięzcy grup awansują do wyższej ligi.|Die Gruppensieger steigen in die höhere Liga auf.
+Postęp|Fortschritt
+Co daje trzecie zadanie?|Was bringt die dritte Aufgabe?
+Zdobyte gwiazdy|Erreichte Sterne
+Do 20 ostatnich meczów|Höchstens die letzten 20 Spiele
+Spełnione|Erfüllt
+Nowości|Neuheiten
+Nowa|Neu
+Nowy|Neu
+Twój tytuł|Dein Titel
+Klub i dom|Klub und Zuhause
+Średnia relacji|Beziehungen im Schnitt
+Najsłabsza relacja|Schwächste Beziehung
+Jak rozwija się zawodnik?|Wie entwickelt sich ein Spieler?
+Kalendarz kadry|Kalender der Nationalelf
+Rotacja od|Rotation ab
+Pierwszy skład od|Startelf ab
+Jak wywalczyć miejsce?|Wie erkämpfst du dir einen Platz?
+Umiejętności meczowe|Fähigkeiten im Spiel
+Jak rozwijać styl gry?|Wie entwickelst du deinen Spielstil?
+Fryzura, zarost i tatuaże|Frisur, Bart und Tattoos
+Pensja, gole i umowy|Gehalt, Tore und Verträge
+Minimum|Mindestens
+wynik od 2/3|Ergebnis ab 2/3
+Ostrzega przed spadkiem umiejętności.|Warnt, bevor eine Fähigkeit nachlässt.
+Limit morale|Moral höchstens
+Atrakcyjność|Werbewert
+Do końca umowy|Vertrag läuft noch
+Aktywne umowy|Laufende Verträge
+Stawka za mecz|Geld pro Spiel
+Czas umowy|Vertragsdauer
+Utrzymanie|Unterhalt
+Poziomy i czas umowy|Stufen und Vertragsdauer
+Bonusy i kolejne sezony|Boni und nächste Saisons
+Zaufanie idzie za średnią pięciu ostatnich ocen.|Das Vertrauen folgt dem Schnitt deiner letzten fünf Bewertungen.
+Bonusy|Boni
+Droga do|Weg zum
+w pakiecie. Płatne tylko mecze w tej parze.|inklusive. Bezahlt werden nur Spiele in diesem Paar.
+Trzecie zadanie w tygodniu daje dodatkowo|Die dritte Aufgabe der Woche bringt zusätzlich

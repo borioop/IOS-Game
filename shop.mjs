@@ -94,6 +94,13 @@ export const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,full7
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 // The highest level of the academy and of the foundation.
 export const top83=10
+// v87: the same promises as rows of a card. `work48` stays the one sentence of them.
+const gains87={
+  agent:q=>[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
+  coach:q=>[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
+  physio:q=>[['Energia po meczu','+'+(4+q*2)]],
+  psy:q=>[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]]
+}
 export const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
 const work48={agent:q=>'+'+(q+1)*10+'% wypłaty z pensji, goli i umów, min. '+cashLabel(1),coach:q=>'Punkty z treningu +'+(25+q*10)+'% przy wyniku co najmniej 2/3 • energia +'+(1+q)+' przed każdym meczem • ostrzega, zanim umiejętność osłabnie',
   physio:q=>'Energia +'+(4+q*2)+' po meczu',psy:q=>'Morale +'+(3+q)+' po meczu, do poziomu '+joy54}
@@ -179,9 +186,9 @@ export const bag85=c=>{c.shop??=blank();return bag(c)}
 
 // The panel and the transaction handler use the same availability checks.
 // Rebuild at purchase time so an old button cannot bypass the current price.
-const gamesPL=n=>n+' '+form55(n,'mecz','mecze','meczów')
-export function catalog(c,compact=false){
-  const remaining=n=>compact?'Do końca umowy · '+gamesPL(n):'Mecze: '+n
+const games87=n=>n+' '+form55(n,'mecz','mecze','meczów')
+const left87=n=>'Do końca umowy · '+games87(n)
+export function catalog(c){
   const s=bag(c),groups=[]
   let rows
   function group(title,help){
@@ -245,7 +252,7 @@ export function catalog(c,compact=false){
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
-  if(compact)groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
+  groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
   sponsors.forEach(([name,min,pay],i)=>{
     const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
@@ -253,7 +260,7 @@ export function catalog(c,compact=false){
     const rate=sponsorFee(c,pay*(1+tier*.3))
     const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
-      s.deals[i]?remaining(s.deals[i]):s.block54?.[i]>c.played?(compact?'Przerwa w rozmowach · '+gamesPL(s.block54[i]-c.played):'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.'):appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
+      s.deals[i]?left87(s.deals[i]):s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
         s.deals[i]=span77
@@ -262,8 +269,8 @@ export function catalog(c,compact=false){
         ;(s.targets??={})[i]=0
         c.ties[4]=Math.max(45,c.ties[4])
       })
-    if(compact)rows.at(-1).duration=s.deals[i]?0:span77
-    if(compact)rows.at(-1).facts=[
+    rows.at(-1).duration=s.deals[i]?0:span77
+    rows.at(-1).facts=[
       ['Stawka za mecz','+'+cashLabel(rate)],
       !s.deals[i]&&['Atrakcyjność',appeal+' / '+min],
       c.world&&[goal,done>=limit?'Cel wykonany':done+' / '+limit],
@@ -276,16 +283,8 @@ export function catalog(c,compact=false){
     const hired=s.staff[key],mine=hired&&(s.rank48?.[key]||0)===q
     if((c.highStar||0)<from48[q]&&!mine)return
     item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
-      mine?remaining(hired):hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
-    if(compact){
-      const benefits={
-        agent:[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
-        coach:[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
-        physio:[['Energia po meczu','+'+(4+q*2)]],
-        psy:[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]]
-      }
-      rows.at(-1).facts=[['Czas umowy',gamesPL(terms48[q])],...benefits[key]]
-    }
+      mine?left87(hired):hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
+    rows.at(-1).facts=[['Czas umowy',games87(terms48[q])],...gains87[key](q)]
   })
   // v68: bought once, in any order. What opened this season stands first, then the rest
   // that is for sale, what waits for a later season and what the player already owns.
@@ -299,7 +298,7 @@ export function catalog(c,compact=false){
   for(const [key,title,items] of collections){
     const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
     group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' Atrakcyjność z rzeczy rośnie najwyżej o '+most74.appeal+'.':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
-    if(compact&&(key==='road'||key==='estate'))groups.at(-1).summary='Utrzymanie · '+cashLabel(cost35)+' / sezon'
+    if((key==='road'||key==='estate'))groups.at(-1).summary='Utrzymanie · '+cashLabel(cost35)+' / sezon'
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
       if((id==='bike'?'road':['home','flat'].includes(id)?'estate':'personal')!==key)continue
@@ -407,26 +406,26 @@ export function giftDrink46(c,why){
 const waits81=/^(Od sezonu|Najpierw kup|Wymaga związku|Zamknięte)/
 // `only`: the shelves of one chapter of the page.
 // `swap`: another button for one card, { id of the card: html }.
-function factsPL(facts){
-  return '<div class="factsPL">'+facts.filter(Boolean).map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span>'+(value==null?'':'<b>'+escapeHtml(String(value))+'</b>')+'</div>').join('')+'</div>'
+function facts87(facts){
+  return '<div class="facts87">'+facts.filter(Boolean).map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span>'+(value==null?'':'<b>'+escapeHtml(String(value))+'</b>')+'</div>').join('')+'</div>'
 }
-export function shopPanel(c,only,swap={},compact=false){
+export function shopPanel(c,only,swap={}){
   const fresh=news68(c)
   // v74: a shelf shows what the player can have now and what opens within two seasons.
   const later=r=>Number(/^Od sezonu (\d+)$/.exec(r.lock)?.[1]||0)>c.season+2
-  return catalog(c,compact).filter(g=>!only||only.includes(g.title)).map(({title,help,summary,rows:all})=>{
+  return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,summary,rows:all})=>{
     const rows=all.filter(r=>!later(r)),more=all.length-rows.length
-    const brief=compact&&!['Napoje','Buty'].includes(title)
+    const brief=!['Napoje','Buty'].includes(title)
     const rules=help+(more?' <b>Kolejne sezony: jeszcze '+more+'.</b>':'')
-    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':'Bonusy i kolejne sezony'))+'</summary><p>'+rules+'</p></details>':'<p>'+rules+'</p>'
+    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p></details>':'<p>'+rules+'</p>'
     return (
-    '<div class="shelf'+(brief?' briefPL':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
+    '<div class="shelf'+(brief?' brief87':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+intro+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock,facts,duration})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong>'+
       (duration?'<small>'+duration+' meczów</small>':'')+
-      (facts?'</div>'+factsPL(facts):'<small>'+escapeHtml(detail)+'</small></div>')+
+      (facts?'</div>'+facts87(facts):'<small>'+escapeHtml(detail)+'</small></div>')+
       (swap[id]||'<button class="primary'+(waits81.test(lock)?' wait81':'')+'" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
       (price&&waits81.test(lock)?cashLabel(price).replaceAll(' ','\u00a0')+' · '+escapeHtml(lock):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button>')+'</div>').join('')+'</div></div>')}).join('')
 }

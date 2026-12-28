@@ -40,9 +40,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('nav [data-id=shop]');const cash=(await state()).cash
   await p.locator('[data-id=style48cut5]').tap();await p.locator('[data-id=style48beard2]').tap();await p.locator('[data-id=style48ink2]').tap()
   const s=await state();assert.deepEqual([s.look48.cut,s.look48.beard,s.look48.ink],[5,2,[2]]);assert.ok(s.cash<cash)
-  await see('.salon48','salon');if(lang!=='pl')await see('.shirts48','koszulki')
+  await see('.salon48','salon')
   await p.tap('nav [data-id=profile]');assert.equal(await p.locator('.display20,[data-id^=pinMedal]').count(),0)
-  if(lang==='pl')await see('#part-ludzie .shirts48','koszulki')
+  await see('#part-ludzie .shirts48','koszulki')
   await x.close()
   return c
  }

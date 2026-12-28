@@ -45,4 +45,8 @@ export const rules44=[
  [/^(\d+) \/ (\d+) do poziomu (\d)$/,'$1 / $2 to level $3'],
  [/^Zaufanie \+(\d+) do \+(\d+)$/,'Trust +$1 to +$2'],
  [/^Do zdobycia \+(\d+) do \+(\d+)$/,'You can win +$1 to +$2'],
+ [/^Droga do (\d+)\. gwiazdy$/,'Road to star $1'],
+ [/^Do celu brakuje (\d+)$/,'$1 to go'],
+ [/^Trzecie zadanie w tygodniu daje dodatkowo (.+) i izotonik do torby\.$/,'The third task of the week adds $1 and a sports drink for your bag.'],
+ [/^Buty „(.+)” w pakiecie\. Płatne tylko mecze w tej parze\.$/,'“$1” boots included. Only matches in this pair are paid.'],
 ]

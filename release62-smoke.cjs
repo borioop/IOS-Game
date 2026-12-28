@@ -19,7 +19,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    await p.evaluate(([c,lang])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c))},[c,lang]);await p.reload();await p.locator('main>header').waitFor();return p}
   const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
   const check=async p=>{assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name)
-   if(lang==='en')assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.pay46,.extra62,.level62,.dayCard58,.todo51')].map(e=>e.innerText).filter(t=>/[ąćęłńśźż]/i.test(t))),[],name)}
+   if(lang==='en')assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.pay46,.extra62,.level62,#dzien87,.todo51')].map(e=>e.innerText).filter(t=>/[ąćęłńśźż]/i.test(t))),[],name)}
   const shot=async(p,n)=>{if(dir)await p.screenshot({path:dir+'/'+n+'-'+name+'.png'})}
   // The bar at the top stays where it is, however far the page has gone.
   const pinned=async(p,where)=>{await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await p.waitForTimeout(60)
@@ -52,7 +52,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // 4. The club: its level on a bar, no reputation, the task of the day in sentences.
   await p.tap('nav [data-id=club]');assert.equal(+(await p.locator('.level62 b').first().innerText()),base.world.power[base.world.me]);assert.doesNotMatch(await p.locator('main').innerText(),/reputa/i)
   await shot(p,'klub');await pinned(p,'club');await check(p)
-  if(day58(base,now)){await p.locator('.dayCard58').scrollIntoViewIfNeeded();assert.match(await p.locator('.dayCard58').innerText(),lang==='pl'?/Nagroda\s+[\d\s]+zł/:/Reward\s+€\d+/);await shot(p,'zadanie')}
+  if(day58(base,now)){await p.locator('#dzien87').scrollIntoViewIfNeeded();assert.match(await p.locator('#dzien87').innerText(),lang==='pl'?/Nagroda\s+[\d\s]+zł/:/Reward\s+€\d+/);await shot(p,'zadanie')}
   for(const id of ['shop','profile','train']){await p.tap('nav [data-id='+id+']');await p.waitForTimeout(60);await pinned(p,id)}
   await p.close();await x.close()
  }))

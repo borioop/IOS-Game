@@ -15,7 +15,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.addInitScript(([c,lang,more])=>{if(sessionStorage.getItem('set'))return;sessionStorage.setItem('set',1);localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));for(const k in more)localStorage.setItem(k,JSON.stringify(more[k]))},[c,lang,more]);await p.goto('http://game.test/');return p}
   const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
   const check=async p=>{assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name)
-   if(lang==='en')assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.day58,.dayCard58,.brief43,.back58 small,.pano small,aside')].map(e=>e.innerText).filter(t=>/[ąćęłńśźż]|\b(dnia|Zrobione|torby)\b/i.test(t))),[],name)}
+   if(lang==='en')assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.day58,#dzien87,.brief43,.back58 small,.pano small,aside')].map(e=>e.innerText).filter(t=>/[ąćęłńśźż]|\b(dnia|Zrobione|torby)\b/i.test(t))),[],name)}
   const shot=async(p,n)=>{if(dir)await p.screenshot({path:dir+'/'+n+'-'+name+'.png'})}
 
   // 1. The first screen: the longest task still fits in one line, and opening it changes no save.
@@ -28,7 +28,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    assert.ok(h>=44&&!cut,name+' '+t.id+' '+h);assert.ok(play,name+' play hidden');await check(p)
   }
   const now=when('podania');await p.clock.setSystemTime(now);await p.tap('[data-id=home]');assert.equal(await p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1')),before);await shot(p,'home')
-  await s.tap();await p.locator('.dayCard58').waitFor();await check(p);await shot(p,'club');await p.tap('[data-id=home]')
+  await s.tap();await p.locator('#dzien87').waitFor();await check(p);await shot(p,'club');await p.tap('[data-id=home]')
   // 2. A match moves the task, the report says it.
   await p.tap('[data-id=play]');await p.tap('[data-id=kickoff]');await p.locator('iframe').waitFor({state:'visible'})
   const seed=(await saved(p)).seed,frame=await (await p.$('iframe')).contentFrame()

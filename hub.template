@@ -990,6 +990,7 @@ main .mate50{position:absolute;width:86px;min-height:86px;margin:-43px 0 0 -43px
 /* v67: the gauges of the dressing room. */
 .home .gauges67{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .gauges67 button{display:grid;width:auto;align-content:center;justify-items:center;gap:1px;min-height:50px;margin:0;padding:4px 7px 5px;border:1px solid #26436e;border-radius:8px;background:linear-gradient(160deg,#12305f,#0a1c3d 75%);color:#fff;text-align:center;opacity:1}
+.gauges67 button{position:relative}.gauges67 .dot43:after{content:'';position:absolute;top:-4px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ff6238;box-shadow:0 0 0 2px #0c2042}
 .gauges67 strong{font:15px/1 B;text-transform:uppercase;white-space:nowrap}
 .gauges67 small{font:600 12px/1.2 system-ui;color:#cfe2f7;white-space:nowrap}
 .gauges67 small.low67{color:#ffa386}
@@ -1182,124 +1183,140 @@ main>section:has(>.poster361){display:grid;grid-template-columns:minmax(0,1.2fr)
 main>section:has(>form){max-width:1040px}main>section>form{display:block;columns:2;column-gap:28px}main>section>form>*{break-inside:avoid}main>section>form>.appearance{margin-top:0}main>section>form>:is(p,.primary){column-span:all}
 #boards{columns:2;column-gap:24px}#boards>*{break-inside:avoid}#boards>.pano{break-after:avoid}#boards>label:first-child{column-span:all}
 }
-/* v86 · Polish study, only the career chapters. */
-.pitchPL:is([data-page=club],[data-page=profile]) .part33{padding-top:18px}
-.pitchPL:is([data-page=club],[data-page=profile]) .head33{margin:0 0 14px;gap:12px}
-.pitchPL:is([data-page=club],[data-page=profile]) .head33 i{width:35px;height:34px}
-.pitchPL:is([data-page=club],[data-page=profile]) .head33 svg{width:23px}
-.pitchPL:is([data-page=club],[data-page=profile]) .head33 h2{font-size:clamp(23px,6.6cqw,29px);letter-spacing:.25px}
-.pitchPL:is([data-page=club],[data-page=profile]) .part33:not(#part-kadra) .head33 p{display:none}
-.pitchPL:is([data-page=club],[data-page=profile]) .head33:after{content:'';flex:1;height:2px;opacity:.65;background:linear-gradient(90deg,var(--tone),transparent)}
-.pitchPL #part-kadra .head33:after{display:none}
-.pitchPL .choose61{scroll-margin-top:114px;column-span:all}
-.pitchPL .choose61 .dares43{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.pitchPL .choose61 h2{font-size:23px}
-.pitchPL .part33 :is(.panelPL,.track,.starGoal,.bars47,.shirts48,.image38,.traits20,.card26,.joy39,.titles43,.place33){
-  overflow:hidden;border-radius:12px;border:1px solid #305075;background:linear-gradient(115deg,#10294c,#0b1c38 80%);box-shadow:0 5px 12px #020b201f
+/* v87 · the cards of the club, the profile, the training and the lifestyle.
+   Their colours have names: soft and mute for text, cell and card for grounds, edge and hair for lines. */
+.pitch87{--soft87:#d4e4f7;--mute87:#b1cef0;--card87:linear-gradient(115deg,#10294c,#0b1c38 80%);--cell87:#0e2444;--edge87:#305075;--hair87:#90b4dc40}
+.contrast44 .pitch87{--soft87:#fff;--mute87:#fff}
+.pitch87 .part33{padding-top:18px}
+.pitch87 .head33{margin:0 0 14px;gap:12px}
+.pitch87 .head33 i{width:35px;height:34px}
+.pitch87 .head33 svg{width:23px}
+.pitch87 .head33 h2{font-size:clamp(25px,7.2cqw,32px);letter-spacing:.25px}
+.pitch87 .part33:not(#part-kadra,#part-firmy) .head33 p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pitch87 .head33:after{content:'';flex:1;height:2px;opacity:.65;background:linear-gradient(90deg,var(--tone),transparent)}
+.pitch87 .choose61{scroll-margin-top:114px;column-span:all}
+.pitch87 .choose61 .dares43{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.pitch87 .choose61 h2{font-size:23px}
+.pitch87 .part33 :is(.panel87,.track,.starGoal,.bars47,.shirts48,.image38,.traits20,.card26,.joy39,.titles43,.place33){
+  overflow:hidden;border-radius:12px;border:1px solid var(--edge87);background:var(--card87);box-shadow:0 5px 12px #020b201f
 }
-.pitchPL .part33 .panelPL{padding:0;min-width:0}
-.pitchPL .part33 :is(.panelPL,.shirts48)>.pano{margin:0;border-radius:0}
-.pitchPL .part33 :is(.panelPL,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26)>:is(.pano,.friendly):first-child{
-  padding:15px 16px;min-height:96px;border-bottom:1px solid #456183;box-shadow:none
+.pitch87 .part33 .panel87{padding:0;min-width:0}
+.pitch87 .part33 :is(.panel87,.shirts48)>.pano{margin:0;border-radius:0}
+.pitch87 .part33 :is(.panel87,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26,.place33,.sense50,.joy39,.titles43)>:is(.pano,.friendly):first-child{
+  padding:15px 16px;min-height:96px;border-bottom:1px solid var(--edge87);box-shadow:none
 }
-.pitchPL .part33 :is(.panelPL,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26)>:is(.pano,.friendly):first-child strong{font:clamp(23px,6.5cqw,28px)/1.06 B;color:white;letter-spacing:.2px;text-wrap:balance}
-.pitchPL .part33 :is(.panelPL,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26)>:is(.pano,.friendly):first-child small{font:16px/1.1 B;letter-spacing:.4px}
-.pitchPL .part33 .bodyPL{padding:6px 15px 9px}
-.pitchPL .bodyPL p{font-size:14px;color:#c1d6ef;line-height:1.45;margin:6px 0}
-.pitchPL .bodyPL meter{margin:0 0 6px}
-.pitchPL .linePL,.pitchPL .countPL,.pitchPL .limitsPL,.pitchPL .factsPL>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 14px/1.28 system-ui;min-height:38px;padding:5px 0;color:#d4e4f7;font-variant-numeric:tabular-nums}
-.pitchPL .linePL+.linePL,.pitchPL .countPL+.linePL,.pitchPL .factsPL>div+div{border-top:1px solid #a2c6ff20}
-.pitchPL .linePL b,.pitchPL .countPL b,.pitchPL .factsPL b{color:#fff;text-align:right;font-weight:750}
-.pitchPL .countPL{font:20px/1.2 B;text-transform:uppercase;color:#fff}
-.pitchPL .countPL b{font:21px B;color:var(--tone)}
-.pitchPL .linePL em{color:#b5cbe6;font-weight:500;font-style:normal}
-.pitchPL .linePL small{display:block;color:#a6c1df;font-size:12px}
-.pitchPL .testPL>i{flex:none;width:18px;height:18px;border:2px solid #7c9bc2;border-radius:50%;display:grid;place-items:center}
-.pitchPL .testPL>span{flex:1}
-.pitchPL .testPL b{white-space:nowrap}
-.pitchPL .testPL.met i{background:var(--lime);border-color:var(--lime)}
-.pitchPL .testPL.met i:after{content:'';width:8px;height:4px;transform:translateY(-1px) rotate(-45deg);border:solid #071832;border-width:0 0 2px 2px}
-.pitchPL .limitsPL{font-size:13px;min-height:26px}
-.pitchPL .limitsPL b{color:var(--tone)}
-.pitchPL .objectivePL{display:flex;align-items:center;gap:15px;padding:6px 0}
-.pitchPL .objectivePL span,.pitchPL .objectivePL b{font:600 13px/1.25 system-ui;color:#c1d7f0}
-.pitchPL .objectivePL strong{display:block;font:32px/1.15 B;color:var(--lime)}
-.pitchPL .ringPL{position:relative;display:grid;place-items:center;width:82px;height:82px;flex:none}
-.pitchPL .ringPL svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#375578;stroke-width:6}
-.pitchPL .ringPL circle+circle{stroke:var(--tone)}
-.pitchPL .ringPL b{font:26px/1 B;color:#fff}
-.pitchPL .ringPL em{font:18px B;color:#bdd2ed}
-main.pitchPL .part33 :is(.panelPL,.starGoal,.track,.bars47,.image38,.traits20,.place33,.briefPL,.year)>.guide{
-  background:none;border:0;border-radius:0;border-top:1px solid #90b4dc40;padding:0;margin:6px 0 0
-}
-main.pitchPL .part33 :is(.panelPL,.briefPL)>.guide{margin:0 15px}
-main.pitchPL .part33 .guide>summary{color:#cee5ff;min-height:46px;font-size:14px}
-main.pitchPL .part33 .guide>summary:before{border-radius:50%;background:none;color:#b9dafb;border:1.5px solid currentColor;width:18px;height:18px;font:700 13px system-ui;transform:none}
-main.pitchPL .part33 .guide>summary:after{color:var(--tone)}
-main.pitchPL .part33 .guide[open]>p{font:400 14px/1.5 system-ui;color:#c7daee;margin:0 0 14px}
-.pitchPL .part33 .recordsPL>.marks55{margin:0;padding:4px 15px 16px;background:none;border:0}
-.pitchPL .bars47>.guide{grid-column:1/-1}
-.pitchPL .part33 .shirts48{padding:0}
-.pitchPL .part33 .shirts48>.pano{display:flex}
-.pitchPL .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pitch87 .part33 :is(.panel87,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26,.place33,.sense50,.joy39,.titles43)>:is(.pano,.friendly):first-child strong{font:clamp(23px,6.5cqw,28px)/1.06 B;color:white;letter-spacing:.2px;text-wrap:balance}
+.pitch87 .part33 :is(.panel87,.starGoal,.track,.traits20,.image38,.bars47,.shirts48,.card26,.place33,.sense50,.joy39,.titles43)>:is(.pano,.friendly):first-child small{font:16px/1.1 B;letter-spacing:.4px}
+.pitch87 .part33 .track>.friendly:first-child{display:flex;flex-direction:column;justify-content:flex-end}
+.pitch87 .part33>.pano{min-height:96px;border:1px solid var(--edge87);border-radius:12px}
+.pitch87 .part33 .people21>details>summary .cast24{min-height:96px;border:1px solid var(--edge87)}
+.pitch87 .part33 .people21>details>summary .cast24 strong{font:clamp(23px,6.5cqw,28px)/1.06 B}
+.pitch87 .part33 .ledger{border-color:var(--edge87)}
+.pitch87 .part33 .body87{padding:6px 15px 9px}
+.pitch87 .body87 p{font-size:14px;color:var(--soft87);line-height:1.45;margin:6px 0}
+.pitch87 .body87 meter{margin:0 0 6px}
+.pitch87 .line87,.pitch87 .count87,.pitch87 .limits87,.pitch87 .facts87>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 14px/1.28 system-ui;min-height:38px;padding:5px 0;color:var(--soft87);font-variant-numeric:tabular-nums}
+.pitch87 .line87+.line87,.pitch87 .count87+.line87,.pitch87 .facts87>div+div{border-top:1px solid var(--hair87)}
+.pitch87 .line87 b,.pitch87 .count87 b,.pitch87 .facts87 b{color:#fff;text-align:right;font-weight:750}
+.pitch87 .count87{font:20px/1.2 B;text-transform:uppercase;color:#fff}
+.pitch87 .count87 b{font:21px B;color:var(--tone)}
+.pitch87 .prize87 b{font:23px/1.05 B;color:var(--lime)}
+.pitch87 .count87.yes87{color:var(--lime)}
+.pitch87 .line87 em{color:var(--mute87);font-weight:500;font-style:normal}
+.pitch87 .line87 small{display:block;color:var(--mute87);font-size:12px}
+.pitch87 .test87>i{flex:none;width:18px;height:18px;border:2px solid var(--mute87);border-radius:50%;display:grid;place-items:center}
+.pitch87 .test87>span{flex:1}
+.pitch87 .test87 b{white-space:nowrap}
+.pitch87 .test87.met i{background:var(--lime);border-color:var(--lime)}
+.pitch87 .test87.met i:after{content:'';width:8px;height:4px;transform:translateY(-1px) rotate(-45deg);border:solid #071832;border-width:0 0 2px 2px}
+.pitch87 .limits87{font-size:13px;min-height:26px}
+.pitch87 .limits87 b{color:var(--tone)}
+.pitch87 .objective87{display:flex;align-items:center;gap:15px;padding:6px 0}
+.pitch87 .objective87 span,.pitch87 .objective87 b{font:600 13px/1.25 system-ui;color:var(--soft87)}
+.pitch87 .objective87 strong{display:block;font:32px/1.15 B;color:var(--lime)}
+.pitch87 .ring87{position:relative;display:grid;place-items:center;width:82px;height:82px;flex:none}
+.pitch87 .ring87 svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:var(--edge87);stroke-width:6}
+.pitch87 .ring87 circle+circle{stroke:var(--tone)}
+.pitch87 .ring87 b{font:26px/1 B;color:#fff}
+.pitch87 .ring87 em{font:18px B;color:var(--mute87)}
+main.pitch87 .guide{background:none;border:0;border-radius:0;border-top:1px solid var(--hair87);padding:0;margin:6px 0 0}
+main.pitch87 .part33 :is(.panel87,.brief87)>.guide{margin:0 15px}
+/* Outside a card the help has a frame of its own. */
+main.pitch87 :is(section,.part33,.life37)>.guide:not(.panel87>*,.track>*,.starGoal>*,.traits20>*,.image38>*,.bars47>*,.sense50>*){border:1px solid var(--edge87);border-radius:12px;background:var(--card87);padding:0 15px;margin:0 0 14px}
+main.pitch87 .guide>summary{color:var(--soft87);min-height:46px;font:600 14px/1.3 system-ui;text-transform:none;letter-spacing:0}
+main.pitch87 .guide>summary:before{border-radius:50%;background:none;color:var(--mute87);border:1.5px solid currentColor;width:18px;height:18px;font:700 13px system-ui;transform:none}
+main.pitch87 .guide[open]>p{font:400 14px/1.5 system-ui;color:var(--soft87);margin:0 0 14px}
+/* No second line and no empty strip around the last row of a card. */
+.pitch87 .part33 :is(.starGoal,.traits20,.image38,.place33,.track):has(>.guide:last-child){padding-bottom:0}
+.pitch87 .part33 :is(.starGoal,.traits20)>.row:has(+.guide){border-bottom:0}
+.pitch87 .part33 .place33>.pano+.cup83{border-top:0;padding-top:0}
+/* A row of the older cards looks like a row of the new ones. */
+.pitch87 .part33 .trackLine:not(.cup83){align-items:center;font:500 14px/1.28 system-ui;color:var(--soft87)}
+.pitch87 .part33 .trackLine:not(.cup83) b{color:#fff;font-weight:750;font-variant-numeric:tabular-nums}
+.pitch87 .part33 .track meter,.pitch87 .part33 .track meter::-webkit-meter-bar{height:10px}
+.pitch87 .part33 .records87>.marks55{margin:0;padding:4px 15px 16px;background:none;border:0}
+.pitch87 .bars47>.guide{grid-column:1/-1}
+.pitch87 .part33 .shirts48{padding:0}
+.pitch87 .part33 .shirts48>.pano{display:flex}
+.pitch87 .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:640px) and (min-height:560px){
-  .pitchPL .shirts48>div:not(.pano){grid-template-columns:repeat(auto-fit,minmax(min(143px,100%),1fr))}
+  .pitch87 .shirts48>div:not(.pano){grid-template-columns:repeat(auto-fit,minmax(min(143px,100%),1fr))}
 }
-.pitchPL .shirts48 figure{padding:4px 6px 12px;background:radial-gradient(ellipse at top,#325881,#122e50 56%,#06142d);border-radius:9px;border:1px solid #345477;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center}
-.pitchPL .shirts48 figcaption{font:650 14px/1.26 system-ui;color:#f5f9ff;margin-bottom:auto}
-.pitchPL .shirts48 figure svg{width:min(136px,100%);height:auto;margin:0 auto 3px;filter:drop-shadow(0 5px 5px #0007)}
-.pitchPL .briefPL .product:has(.factsPL) .offerPic{flex:0 0 auto;min-height:100px;padding-right:28%}
-.pitchPL .briefPL .product:has(.factsPL) strong{font-size:23px;line-height:1.05}
-.pitchPL .factsPL{padding:5px 12px 9px;flex:1;background:#0e2444}
-.pitchPL .factsPL>div{min-height:29px;font-size:13px}
-.pitchPL .factsPL b{color:var(--lime);flex:none}
-.pitchPL .briefPL .product>.primary:disabled{font-size:17px}
+.pitch87 .shirts48 figure{padding:4px 6px 12px;background:radial-gradient(ellipse at top,#325881,#122e50 56%,#06142d);border-radius:9px;border:1px solid var(--edge87);overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center}
+.pitch87 .shirts48 figcaption{font:650 14px/1.26 system-ui;color:#f5f9ff;margin-bottom:auto}
+.pitch87 .shirts48 figure svg{width:min(136px,100%);height:auto;margin:0 auto 3px;filter:drop-shadow(0 5px 5px #0007)}
+.pitch87 .brief87 .product:has(.facts87) .offerPic{flex:1 0 auto;min-height:124px;padding-right:28%}
+.pitch87 .brief87 .product:has(.facts87) strong{font-size:23px;line-height:1.05}
+/* The people of the staff keep their heads in the picture. */
+.pitch87 .shelf:has(>.shot5) .offerPic{--high:0%}
+.pitch87 .facts87{padding:3px 12px 5px;flex:none;background:var(--cell87)}
+.pitch87 .facts87>div{min-height:24px;padding:3px 0;font-size:13px}
+.pitch87 .facts87 b{color:var(--lime);flex:none}
+.pitch87 .brief87 .product>.primary:disabled{font-size:17px}
 @media(min-width:640px) and (min-height:560px){
-  .pitchPL .choose61 .dares43{grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
-  .pitchPL .part33>.panelPL{margin:0 0 14px}
+  .pitch87 .choose61 .dares43{grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
+  .pitch87 .part33>.panel87{margin:0 0 14px}
 }
-.pitchPL .pano.major:has(.crestPL){padding-right:clamp(86px,24vw,128px)}
-.pitchPL .pano.major:has(.crestPL) strong{max-width:none;line-height:1.04;text-wrap:balance}
-.pitchPL .crestPL{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(5deg);width:clamp(55px,16vw,82px);filter:drop-shadow(0 6px 9px #020916)}
-.pitchPL .part33 .bars47>.styleHeadPL{grid-column:1/-1;margin:-14px -14px 0}
-.pitchPL .bars47>.styleHeadPL>.pano{margin:0;border-radius:0}
-.pitchPL .part33 .place33>.pano{margin:-4px -15px 10px;border-radius:0}
-.pitchPL .shirts48 figure small{display:block;color:#b1cef0;margin-top:3px;font-size:12px}
-/* The longest offer sets the row height. Distribute that space within the other
-   cards so the buttons stay on one baseline at every horizontal scroll position. */
-.pitchPL .briefPL .rail{align-items:stretch;margin-bottom:10px}
-.pitchPL .briefPL .rail .product{margin-bottom:0}
-.pitchPL .briefPL .rail .product>.primary{flex-shrink:0}
-.pitchPL .briefPL .factsPL{display:flex;flex-direction:column;flex:1 0 auto}
-.pitchPL .briefPL .factsPL>div{flex:1 0 auto}
-.pitchPL .briefPL .factsPL>div>span{min-width:0;overflow-wrap:anywhere}
-.pitchPL .briefPL .factsPL>div>b{max-width:60%;overflow-wrap:anywhere}
-.pitchPL:is([data-page=club],[data-page=profile],[data-page=shop]) :is(button,summary,.rail):focus-visible{outline:3px solid #efff8d;outline-offset:-3px}
-.pitchPL .part33 :is(button,summary,.rail){scroll-margin-block:calc(var(--head) + 60px) calc(96px + env(safe-area-inset-bottom))}
-.pitchPL .jump33{background:#071430}
-.pitchPL .part33 .step:disabled{opacity:.62}
-.pitchPL .part33 .briefPL .product .primary:focus-visible{outline-color:#03132c}
-.pitchPL .part33 .steps{background:#04122bf5}
-.pitchPL .part33 .briefPL .primary:disabled{color:#d9e8ff}
+.pitch87 .pano.major:has(.crest87){padding-right:clamp(86px,24vw,128px)}
+.pitch87 .pano.major:has(.crest87) strong{max-width:none;line-height:1.04;text-wrap:balance}
+.pitch87 .crest87{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(5deg);width:clamp(55px,16vw,82px);filter:drop-shadow(0 6px 9px #020916)}
+.pitch87 .part33 .bars47>.pano{grid-column:1/-1;margin:-14px -14px 0;border-radius:0}
+.pitch87 .part33 .place33>.pano{margin:-4px -15px 10px;border-radius:0}
+.pitch87 .shirts48 figure small{display:block;color:var(--mute87);margin-top:3px;font-size:12px}
+/* The longest offer sets the height of the row. In the shorter ones the photo
+   takes the space, so rows and buttons stay on one line in every card. */
+.pitch87 .brief87 .rail{align-items:stretch;margin-bottom:10px}
+.pitch87 .brief87 .rail .product{margin-bottom:0}
+.pitch87 .brief87 .rail .product>.primary{flex-shrink:0}
+.pitch87 .brief87 .facts87>div>span{min-width:0;overflow-wrap:anywhere}
+.pitch87 .brief87 .facts87>div>b{max-width:60%;overflow-wrap:anywhere}
+.pitch87 :is(button,summary,.rail):focus-visible{outline:3px solid #efff8d;outline-offset:-3px;box-shadow:inset 0 0 0 6px #03132c}
+.pitch87 .part33 :is(button,summary,.rail){scroll-margin-block:calc(var(--head) + 60px) calc(96px + env(safe-area-inset-bottom))}
+.pitch87 .jump33{background:#071430}
+.pitch87 .part33 .step:disabled{opacity:.62}
+.pitch87 .part33 .brief87 .product .primary:focus-visible{outline-color:#03132c}
+.pitch87 .part33 .steps{background:#04122bf5}
+.pitch87 .part33 .brief87 .primary:disabled{color:var(--soft87)}
+.pitch87 .firm35 .primary:disabled{opacity:1;color:#c2d2ec;background:#162d50}
 @media(max-width:360px){
- main.pitchPL[data-page=profile] .jump33 button{min-width:44px}
- .pitchPL[data-page=club] .jump33{padding-inline:1px}
- .pitchPL[data-page=club] .jump33 button{min-width:44px;padding-inline:0;font-size:13px;letter-spacing:0}
+ main.pitch87[data-page=profile] .jump33 button{min-width:44px}
+ .pitch87[data-page=club] .jump33{padding-inline:1px}
+ .pitch87[data-page=club] .jump33 button{min-width:44px;padding-inline:0;font-size:13px;letter-spacing:0}
+ html:not([lang=pl]) .pitch87[data-page=club] .jump33 button{min-width:0;font-size:12px}
 }
-.pitchPL .briefPL .rail .product:has(.factsPL){background:#0e2444}
-.pitchPL .part33 .sense50{overflow:hidden;border:1px solid #305075;border-radius:12px;background:#0b1c38}
-.pitchPL .sense50>.pano{margin:0;border-radius:0}
-.pitchPL .sense50>details{margin:0 15px;padding:0;border:0;border-radius:0;background:none;border-top:1px solid #90b4dc40}
-.pitchPL .sense50>details>summary{min-height:50px}
-.pitchPL .part33 .bars47>.styleHeadPL{padding:0}
-.pitchPL .briefPL .product:has(.factsPL) small{color:#c6def9;font-weight:650;font-size:13px}
+.pitch87 .brief87 .rail .product:has(.facts87){background:var(--cell87)}
+.pitch87 .part33 .sense50{overflow:hidden;border:1px solid var(--edge87);border-radius:12px;background:var(--card87)}
+.pitch87 .sense50>.pano{margin:0;border-radius:0}
+.pitch87 .sense50>details{margin:0 15px;padding:0;border:0;border-radius:0;background:none;border-top:1px solid var(--hair87)}
+.pitch87 .sense50>details>summary{min-height:50px}
+.pitch87 .brief87 .product:has(.facts87) small{color:var(--soft87);font-weight:650;font-size:13px}
 @media(max-height:700px) and (max-width:639px){
- .pitchPL .pano.major:has(.crestPL){min-height:104px;padding-block:12px}
- .pitchPL .pano.major:has(.crestPL) strong{font-size:26px}
- .pitchPL .pano.major:has(.crestPL) .meta28{font-size:13px;line-height:1.28;padding-block:5px}
- .pitchPL .level62{padding-block:6px;margin-bottom:0}
- .pitchPL .level62 .versus361 b{font-size:26px}
- .pitchPL .level62 .scale361{height:7px;margin:2px 3px 4px}
+ .pitch87 .pano.major:has(.crest87){min-height:104px;padding-block:12px}
+ .pitch87 .pano.major:has(.crest87) strong{font-size:26px}
+ .pitch87 .pano.major:has(.crest87) .meta28{font-size:13px;line-height:1.28;padding-block:5px}
+ .pitch87 .level62{padding-block:6px;margin-bottom:0}
+ .pitch87 .level62 .versus361 b{font-size:26px}
+ .pitch87 .level62 .scale361{height:7px;margin:2px 3px 4px}
 }
 </style>
 <main></main><iframe id="arena" title="Mecz" hidden></iframe>

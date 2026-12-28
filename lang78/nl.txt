@@ -6529,3 +6529,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|De eerste t
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|De eerste twee van elke groep en de twee beste nummers drie gaan naar de kwartfinales.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|De vier hoogst geplaatste landen wachten in de kwartfinales. De eerste twee van elke groep komen erbij.
 Zwycięzcy grup awansują do wyższej ligi.|De groepswinnaars promoveren naar de hogere divisie.
+Postęp|Voortgang
+Co daje trzecie zadanie?|Wat levert de derde opdracht op?
+Zdobyte gwiazdy|Behaalde sterren
+Do 20 ostatnich meczów|Hoogstens je laatste 20 duels
+Spełnione|Gehaald
+Nowości|Nieuw binnen
+Nowa|Nieuw
+Nowy|Nieuw
+Twój tytuł|Je titel
+Klub i dom|Club en thuis
+Średnia relacji|Relaties gemiddeld
+Najsłabsza relacja|Zwakste relatie
+Jak rozwija się zawodnik?|Hoe groeit een speler?
+Kalendarz kadry|Interlandkalender
+Rotacja od|Rotatie vanaf
+Pierwszy skład od|Basiself vanaf
+Jak wywalczyć miejsce?|Hoe verover je een plek?
+Umiejętności meczowe|Vaardigheden op het veld
+Jak rozwijać styl gry?|Hoe ontwikkel je je speelstijl?
+Fryzura, zarost i tatuaże|Kapsel, baard en tatoeages
+Pensja, gole i umowy|Salaris, goals en contracten
+Minimum|Minimaal
+wynik od 2/3|score vanaf 2/3
+Ostrzega przed spadkiem umiejętności.|Waarschuwt voordat een vaardigheid zakt.
+Limit morale|Moraal hoogstens
+Atrakcyjność|Uitstraling
+Do końca umowy|Contract loopt nog
+Aktywne umowy|Lopende deals
+Stawka za mecz|Bedrag per duel
+Czas umowy|Looptijd
+Utrzymanie|Onderhoud
+Poziomy i czas umowy|Niveaus en looptijd
+Bonusy i kolejne sezony|Bonussen en volgende seizoenen
+Zaufanie idzie za średnią pięciu ostatnich ocen.|Het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
+Bonusy|Bonussen
+Droga do|Op weg naar
+w pakiecie. Płatne tylko mecze w tej parze.|inbegrepen. Alleen wedstrijden op dit paar worden betaald.
+Trzecie zadanie w tygodniu daje dodatkowo|De derde taak van de week levert extra op:

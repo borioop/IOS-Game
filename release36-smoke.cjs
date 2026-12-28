@@ -40,7 +40,7 @@ const fs=require('node:fs')
   }
   const seen=new Map()
   // One photo may come back only with the same person or thing. Those pairs are listed here.
-  const same=[/^Agent/,/Kapitan|Opaska/,/^Profesjonalista/]
+  const same=[/^Agent/,/Kapitan|Opaska/,/^Profesjonalista/,/gwiazdy$|^★/]
   const look=async name=>{
    await p.evaluate(()=>document.querySelectorAll('main details').forEach(d=>d.open=!d.querySelector('.milestone')));await p.waitForTimeout(120)
    const all=await p.evaluate(async()=>{

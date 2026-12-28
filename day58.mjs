@@ -64,11 +64,13 @@ export function dayStrip58(c,btn,now){
  const d=day58(c,now)
  return d?btn('day58','<span><small>Zadanie dnia'+(d.done?' · jutro nowe':d.need>1?' · '+d.have+' z '+d.need:'')+'</small><strong>'+d.goal+'</strong></span><em>'+(d.done?'Zrobione':'+'+cashLabel(d.cash))+'</em>','day58'+(d.done?' done58':'')):''
 }
-export function dayPanel58(c,now){
+// v87: the card of the goals chapter. What to do and what it pays stand open, the weekly extra is the help.
+export function dayPanel58(c,{card87,line87,meter,guide},now){
  const d=day58(c,now)
- return d?'<div class="dayCard58">'+panorama('zadanie-dnia',d.goal,'Zadanie dnia','cast24','<span>'+(d.done?'Zrobione':d.need>1?d.have+' z '+d.need:'')+'</span>')+
-  '<div>'+(d.done?'<p><b>Nowe zadanie czeka jutro.</b></p>':'<p><b>Nagroda</b><strong>'+d.reward+'</strong></p><p>'+d.task.how+'</p>')+
-  '<p>'+(d.week<3?'Zadania w tym tygodniu: '+d.week+' z 3. Trzecie daje dodatkowo '+cashLabel(bonus62(c))+' i izotonik do torby.':'Premia za trzy zadania w tym tygodniu jest już u ciebie.')+'</p></div></div>':''
+ return !d?'':'<div id="dzien87">'+card87('zadanie-dnia','Zadanie dnia',d.goal,
+  (d.done?'<div class="count87">Zrobione</div><p>Nowe zadanie czeka jutro.</p>':line87('Postęp',d.have+' / '+d.need)+meter(100*d.have/d.need)+line87('Nagroda',d.reward).replace('line87','line87 prize87')+'<p>'+d.task.how+'</p>')+
+  line87('Zadania w tym tygodniu',Math.min(d.week,3)+' / 3'),
+  guide('Co daje trzecie zadanie?',d.week<3?'Trzecie zadanie w tygodniu daje dodatkowo '+cashLabel(bonus62(c))+' i izotonik do torby.':'Premia za trzy zadania w tym tygodniu jest już u ciebie.'))+'</div>'
 }
 export const dayResult58=x=>x?'<div class="brief43 told58 '+(x.done?'':'lost')+'"><small>Zadanie dnia</small><strong>'+x.goal+'</strong><b>'+(x.done?x.reward:x.have+' z '+x.need)+'</b>'+(x.drink?'<span>Trzecie zadanie w tym tygodniu: '+cashLabel(x.bonus||0)+' i izotonik do torby</span>':'')+'</div>':''
 

@@ -28,6 +28,8 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   // The ladder of places and the bars of the country.
   await open(rotation);await p.tap('[data-id=club]')
   assert.equal(await p.locator('.ladder50 li').count(),5);assert.equal(await p.locator('.ladder50 li.on').count(),1)
+  // v87: the ladder stands behind the question of its card.
+  await p.locator('details:has(.ladder50)>summary').evaluate(e=>e.click())
   assert.match(await p.locator('.ladder50 li.on').innerText(),lang==='en'?/Rotation/i:/Rotacja/i)
   for(const part of ['rola','kadra']){const tab=p.locator('[data-part='+part+']');if(await tab.count()){await tab.first().tap();await p.waitForTimeout(250)}await shot(part,part==='kadra'?'text=/Relacje w kadrze|Relationships in the national/i':'.ladder50')}
   // Left out: training stays, the match goes by from the stands.

@@ -59,7 +59,7 @@ const row=(c,id)=>catalog(c).flatMap(g=>g.rows).find(r=>r.id===id)
 const r=(o={})=>({score:[1,0],goals:0,assists:0,rating:6,...o})
 test('v77: a sponsor signs for twenty matches, with twice the target and twice the bonus',()=>{
  const c=player();assert.equal(span77,20)
- assert.match(row(c,'buyDeal0').detail,/Występy 0\/16/);assert.ok(shopAction(c,'buyDeal0'));assert.equal(c.shop.deals[0],20);assert.equal(row(c,'buyDeal0').lock,'Mecze: 20')
+ assert.match(row(c,'buyDeal0').detail,/Występy 0\/16/);assert.ok(shopAction(c,'buyDeal0'));assert.equal(c.shop.deals[0],20);assert.equal(row(c,'buyDeal0').lock,'Do końca umowy · 20 meczów')
  let bonus=[]
  for(let k=0;k<19;k++){c.ties[4]=70;const m=r();shopRound(c,m);if(m.campaigns)bonus.push([k+1,m.campaigns[0][1],c.report?.sponsorPay])}
  assert.equal(bonus.length,1);assert.equal(bonus[0][0],16);assert.equal(c.shop.deals[0],1);c.ties[4]=70;shopRound(c,r());assert.equal(c.shop.deals[0],undefined);assert.equal(c.shop.span77[0],undefined)

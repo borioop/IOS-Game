@@ -6430,6 +6430,44 @@ Pasan a cuartos de final las dos primeras de cada grupo.
 Pasan a cuartos de final las dos primeras de cada grupo y las dos mejores terceras.
 Las cuatro mejor clasificadas del ranking esperan en cuartos de final. Se les unen las dos primeras de cada grupo.
 Las ganadoras de grupo ascienden a la liga superior.
+Progreso
+¿Qué da el tercer reto?
+Estrellas conseguidas
+Tus últimos 20 partidos como máximo
+Cumplido
+Novedades
+Nueva
+Nuevo
+Tu título
+Club y casa
+Media de relaciones
+Relación más floja
+¿Cómo crece un jugador?
+Calendario de la selección
+Rotación desde
+Once inicial desde
+¿Cómo ganarte el puesto?
+Habilidades en el campo
+¿Cómo mejorar tu estilo de juego?
+Peinado, barba y tatuajes
+Sueldo, goles y contratos
+Mínimo
+resultado desde 2/3
+Avisa antes de que baje una habilidad.
+Tope de moral
+Atractivo
+Contrato restante
+Contratos activos
+Pago por partido
+Duración
+Mantenimiento
+Niveles y duración
+Bonus y próximas temporadas
+La confianza sigue la media de tus cinco últimas notas.
+Bonus
+Camino a
+incluidas. Solo se pagan los partidos con este par.
+La tercera tarea de la semana da además
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -6487,6 +6525,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|puesto {1} o mejor
 regeneracja {#}%|recup. {1}%
 Poziom {#} z {#}|Nivel {1} de {2}
+Droga do {#}. gwiazdy|Camino a la {1a} estrella
+Do celu brakuje {#}|{1?Falta:Faltan} {1} para el objetivo
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|El tercer reto de la semana da además {1} y un isotónico para la bolsa.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Botas „{1}” incluidas. Solo se pagan los partidos con este par.
 Derby|Derbi
 Rzut wolny dla nas, {#} metrów od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
 Rzut wolny dla nas, {#} metry od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
@@ -12955,6 +12997,44 @@ Vão às quartas de final as duas primeiras de cada grupo.
 Vão às quartas de final as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
 As quatro mais bem ranqueadas esperam nas quartas de final. As duas primeiras de cada grupo se juntam a elas.
 As líderes dos grupos sobem para a liga de cima.
+Progresso
+O que a terceira missão rende?
+Estrelas conquistadas
+Até os últimos 20 jogos
+Cumprido
+Novidades
+Nova
+Novo
+Seu título
+Clube e casa
+Média das relações
+Relação mais fraca
+Como um jogador evolui?
+Calendário da seleção
+Rodízio a partir de
+Titular a partir de
+Como conquistar a vaga?
+Habilidades em campo
+Como evoluir seu estilo de jogo?
+Corte, barba e tatuagens
+Salário, gols e contratos
+Mínimo
+resultado a partir de 2/3
+Avisa antes que uma habilidade caia.
+Limite de moral
+Apelo
+Contrato restante
+Contratos ativos
+Valor por jogo
+Duração
+Manutenção
+Níveis e duração
+Bônus e próximas temporadas
+A confiança segue a média das últimas cinco notas.
+Bônus
+Rumo a
+incluídas. Só são pagos os jogos com este par.
+A terceira tarefa da semana dá ainda
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -13012,6 +13092,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1o} lugar ou melhor
 regeneracja {#}%|recup. {1}%
 Poziom {#} z {#}|Nível {1} de {2}
+Droga do {#}. gwiazdy|Rumo à {1a} estrela
+Do celu brakuje {#}|{1?Falta:Faltam} {1} para a meta
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|A terceira missão da semana dá mais {1} e um isotônico para a bolsa.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Chuteiras „{1}” incluídas. Só são pagos os jogos com este par.
 Derby|Dérbi
 Piłka trafia do ciebie {#} {} od bramki.|A bola vem para você a {1} metros do gol.
 Rywale doskakują, a piłka trafia do ciebie {#} {} od bramki.|Eles chegam na marcação, e a bola vem para você a {1} metros do gol.
@@ -19475,6 +19559,44 @@ Ins Viertelfinale kommen die ersten zwei jeder Gruppe.
 Ins Viertelfinale kommen die ersten zwei jeder Gruppe und die zwei besten Gruppendritten.
 Die vier Bestplatzierten der Rangliste warten im Viertelfinale. Dazu kommen die ersten zwei jeder Gruppe.
 Die Gruppensieger steigen in die höhere Liga auf.
+Fortschritt
+Was bringt die dritte Aufgabe?
+Erreichte Sterne
+Höchstens die letzten 20 Spiele
+Erfüllt
+Neuheiten
+Neu
+Neu
+Dein Titel
+Klub und Zuhause
+Beziehungen im Schnitt
+Schwächste Beziehung
+Wie entwickelt sich ein Spieler?
+Kalender der Nationalelf
+Rotation ab
+Startelf ab
+Wie erkämpfst du dir einen Platz?
+Fähigkeiten im Spiel
+Wie entwickelst du deinen Spielstil?
+Frisur, Bart und Tattoos
+Gehalt, Tore und Verträge
+Mindestens
+Ergebnis ab 2/3
+Warnt, bevor eine Fähigkeit nachlässt.
+Moral höchstens
+Werbewert
+Vertrag läuft noch
+Laufende Verträge
+Geld pro Spiel
+Vertragsdauer
+Unterhalt
+Stufen und Vertragsdauer
+Boni und nächste Saisons
+Das Vertrauen folgt dem Schnitt deiner letzten fünf Bewertungen.
+Boni
+Weg zum
+inklusive. Bezahlt werden nur Spiele in diesem Paar.
+Die dritte Aufgabe der Woche bringt zusätzlich
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -19532,6 +19654,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|Platz {1} oder besser
 regeneracja {#}%|Erholung {1}%
 Poziom {#} z {#}|Stufe {1} von {2}
+Droga do {#}. gwiazdy|Weg zum {1}. Stern
+Do celu brakuje {#}|Noch {1} bis zum Ziel
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Die dritte Aufgabe der Woche bringt zusätzlich {1} und einen Iso-Drink für die Tasche.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Schuhe „{1}” inklusive. Bezahlt werden nur Spiele in diesem Paar.
 Wpadasz w pole karne {}. Ostry kąt, bramkarz pilnuje krótkiego słupka.|Du ziehst {1} in den Strafraum. Spitzer Winkel, der Torwart deckt das kurze Eck.
 Dochodzisz do linii końcowej {}. Partnerzy wbiegają na jedenasty metr!|Du gehst {1} bis zur Grundlinie durch. Die Mitspieler stürmen Richtung Elfmeterpunkt!
 {#} gol w sezonie|{1} Tor in einer Saison
@@ -26008,6 +26134,44 @@ Les deux premiers de chaque groupe vont en quarts de finale.
 Les deux premiers de chaque groupe et les deux meilleurs troisièmes vont en quarts de finale.
 Les quatre mieux classés attendent en quarts de finale. Les deux premiers de chaque groupe les rejoignent.
 Les vainqueurs de groupe montent dans la ligue supérieure.
+Progression
+Que rapporte le troisième défi ?
+Étoiles gagnées
+Tes 20 derniers matchs au plus
+Rempli
+Nouveautés
+Nouvelle
+Nouveau
+Ton titre
+Club et maison
+Moyenne des relations
+Relation la plus faible
+Comment progresse un joueur ?
+Calendrier de la sélection
+Rotation dès
+Onze de départ dès
+Comment gagner ta place ?
+Qualités en match
+Comment développer ton style de jeu ?
+Coiffure, barbe et tatouages
+Salaire, buts et contrats
+Au moins
+résultat dès 2/3
+Prévient avant qu’une qualité baisse.
+Moral au plus
+Attrait
+Contrat restant
+Contrats en cours
+Somme par match
+Durée du contrat
+Entretien
+Niveaux et durée
+Bonus et prochaines saisons
+La confiance suit la moyenne de tes cinq dernières notes.
+Bonus
+En route vers
+incluses. Seuls les matchs avec cette paire sont payés.
+La troisième tâche de la semaine rapporte en plus
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -26065,6 +26229,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1a} place ou mieux
 regeneracja {#}%|récup. {1}%
 Poziom {#} z {#}|Niveau {1} sur {2}
+Droga do {#}. gwiazdy|En route vers la {1a} étoile
+Do celu brakuje {#}|Encore {1} pour l’objectif
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Le troisième défi de la semaine rapporte en plus {1} et une boisson iso pour ton sac.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Chaussures „{1}” incluses. Seuls les matchs avec cette paire sont payés.
 Siła +{#}, {}|Force +{1}, {2}
 Siła −{#}|Force −{1}
 Nierozstrzygnięte {}|Défi à égalité
@@ -32548,6 +32716,44 @@ Vanno ai quarti di finale le prime due di ogni girone.
 Vanno ai quarti di finale le prime due di ogni girone e le due migliori terze.
 Le quattro nazionali più alte nel ranking aspettano ai quarti di finale. Le raggiungono le prime due di ogni girone.
 Le vincitrici dei gironi salgono nella lega superiore.
+Progressi
+Cosa dà la terza sfida?
+Stelle conquistate
+Al massimo le ultime 20 partite
+Raggiunto
+Novità
+Nuova
+Nuovo
+Il tuo titolo
+Club e casa
+Media dei rapporti
+Rapporto più debole
+Come cresce un giocatore?
+Calendario della nazionale
+Turnover da
+Undici titolare da
+Come ti conquisti il posto?
+Abilità in partita
+Come migliori il tuo stile di gioco?
+Capelli, barba e tatuaggi
+Stipendio, gol e contratti
+Minimo
+risultato da 2/3
+Avvisa prima che un’abilità cali.
+Tetto del morale
+Appeal
+Contratto residuo
+Contratti attivi
+Compenso a partita
+Durata
+Spese
+Livelli e durata
+Bonus e prossime stagioni
+La fiducia segue la media degli ultimi cinque voti.
+Bonus
+Verso
+incluse. Si pagano solo le partite con questo paio.
+Il terzo compito della settimana dà in più
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -32605,6 +32811,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1o} posto o meglio
 regeneracja {#}%|recupero {1}%
 Poziom {#} z {#}|Livello {1} di {2}
+Droga do {#}. gwiazdy|Verso la {1a} stella
+Do celu brakuje {#}|{1?Manca:Mancano} {1} all’obiettivo
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|La terza sfida della settimana dà in più {1} e un integratore per il borsone.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Scarpe „{1}” incluse. Si pagano solo le partite con questo paio.
 Piłka trafia do ciebie {#} metrów od bramki.|La palla ti arriva a {1} metri dalla porta.
 Piłka trafia do ciebie {#} metry od bramki.|La palla ti arriva a {1} metri dalla porta.
 Rywale doskakują, a piłka trafia do ciebie {#} metrów od bramki.|Gli avversari stringono e la palla ti arriva a {1} metri dalla porta.
@@ -39069,6 +39279,44 @@ De eerste twee van elke groep gaan naar de kwartfinales.
 De eerste twee van elke groep en de twee beste nummers drie gaan naar de kwartfinales.
 De vier hoogst geplaatste landen wachten in de kwartfinales. De eerste twee van elke groep komen erbij.
 De groepswinnaars promoveren naar de hogere divisie.
+Voortgang
+Wat levert de derde opdracht op?
+Behaalde sterren
+Hoogstens je laatste 20 duels
+Gehaald
+Nieuw binnen
+Nieuw
+Nieuw
+Je titel
+Club en thuis
+Relaties gemiddeld
+Zwakste relatie
+Hoe groeit een speler?
+Interlandkalender
+Rotatie vanaf
+Basiself vanaf
+Hoe verover je een plek?
+Vaardigheden op het veld
+Hoe ontwikkel je je speelstijl?
+Kapsel, baard en tatoeages
+Salaris, goals en contracten
+Minimaal
+score vanaf 2/3
+Waarschuwt voordat een vaardigheid zakt.
+Moraal hoogstens
+Uitstraling
+Contract loopt nog
+Lopende deals
+Bedrag per duel
+Looptijd
+Onderhoud
+Niveaus en looptijd
+Bonussen en volgende seizoenen
+Het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
+Bonussen
+Op weg naar
+inbegrepen. Alleen wedstrijden op dit paar worden betaald.
+De derde taak van de week levert extra op:
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -39126,6 +39374,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1o} plaats of hoger
 regeneracja {#}%|herstel {1}%
 Poziom {#} z {#}|Niveau {1} van {2}
+Droga do {#}. gwiazdy|Op weg naar ster {1}
+Do celu brakuje {#}|Nog {1} tot het doel
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|De derde opdracht van de week levert extra {1} en een sportdrank voor je tas op.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Schoenen „{1}” inbegrepen. Alleen wedstrijden op dit paar worden betaald.
 Morale {#} po meczu, do poziomu {#}|Moraal {1} na de wedstrijd, tot niveau {2}
 {#}/8 finału|Achtste finale
 Awans do {#}/8 finału|Door naar de achtste finales
@@ -45662,6 +45914,44 @@ Her takım grupta dört maç oynar, ilk dört çeyrek finale çıkar.
 Çeyrek finale her grubun ilk ikisi ve en iyi iki grup üçüncüsü çıkar.
 Sıralamadaki en iyi dört takım çeyrek finalde bekler. Her grubun ilk ikisi onlara katılır.
 Grup birincileri bir üst lige çıkar.
+İlerleme
+Üçüncü görev ne kazandırır?
+Kazanılan yıldızlar
+En fazla son 20 maç
+Tamam
+Yeni ürünler
+Yeni
+Yeni
+Unvanın
+Kulüp ve ev
+İlişki ortalaması
+En zayıf ilişki
+Oyuncu nasıl gelişir?
+Milli takım takvimi
+Rotasyon sınırı
+İlk 11 sınırı
+Kadroya nasıl girersin?
+Maç yetenekleri
+Oyun stilin nasıl gelişir?
+Saç, sakal ve dövmeler
+Maaş, gol ve sözleşmeler
+En az
+en az 2/3 sonuç
+Bir yetenek düşmeden uyarır.
+Moral sınırı
+Cazibe
+Anlaşma bitimine
+Aktif anlaşmalar
+Maç başı ücret
+Anlaşma süresi
+Giderler
+Seviyeler ve süre
+Bonuslar ve sonraki sezonlar
+Güven, son beş reytingin ortalamasını izler.
+Bonuslar
+Yolda:
+dahil. Yalnız bu çiftle oynanan maçlar ödenir.
+Haftanın üçüncü görevi ayrıca kazandırır:
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -45719,6 +46009,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|{1}. sıra veya üstü
 regeneracja {#}%|yenilenme {1}%
 Poziom {#} z {#}|Seviye {1}/{2}
+Droga do {#}. gwiazdy|{1}. yıldıza doğru
+Do celu brakuje {#}|Hedefe {1} kaldı
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Haftanın üçüncü görevi ek olarak {1} ve çantana bir izotonik kazandırır.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|„{1}” krampon dahil. Yalnız bu çiftle oynanan maçlar ödenir.
 Morale {#} po meczu, do poziomu {#}|Maç sonunda moral {1}, en çok {2} seviyesine kadar
 {#}/8 finału|Son 16 turu
 Awans do {#}/8 finału|Son 16 turunda
@@ -52353,6 +52647,44 @@ Dua teratas tiap grup lolos ke perempat final.
 Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos ke perempat final.
 Empat tim dengan peringkat tertinggi menunggu di perempat final. Dua teratas tiap grup menyusul mereka.
 Juara grup naik ke liga yang lebih tinggi.
+Progres
+Apa hadiah tugas ketiga?
+Bintang diraih
+Maksimal 20 laga terakhir
+Terpenuhi
+Barang baru
+Baru
+Baru
+Gelarmu
+Klub dan rumah
+Rata-rata hubungan
+Hubungan terlemah
+Bagaimana pemain berkembang?
+Kalender timnas
+Rotasi mulai
+Starting XI mulai
+Bagaimana merebut tempat?
+Kemampuan di lapangan
+Bagaimana mengembangkan gaya main?
+Rambut, janggut, dan tato
+Gaji, gol, dan kontrak
+Minimal
+hasil minimal 2/3
+Memperingatkan sebelum kemampuan turun.
+Batas semangat
+Daya tarik
+Sisa kontrak
+Kontrak aktif
+Bayaran per laga
+Masa kontrak
+Perawatan
+Level dan masa kontrak
+Bonus dan musim berikutnya
+Kepercayaan mengikuti rata-rata lima rating terakhir.
+Bonus
+Menuju
+termasuk. Hanya laga dengan sepatu ini yang dibayar.
+Tugas ketiga dalam sepekan juga memberi
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -52410,6 +52742,10 @@ Następny mecz będzie twoim {#}. w karierze. Klub szykuje opaskę i bardzo duż
 miejsce {#} lub wyżej|peringkat {1} atau lebih baik
 regeneracja {#}%|pemulihan {1}%
 Poziom {#} z {#}|Level {1} dari {2}
+Droga do {#}. gwiazdy|Menuju bintang ke-{1}
+Do celu brakuje {#}|Kurang {1} lagi
+Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Tugas ketiga pekan ini memberi tambahan {1} dan satu isotonik untuk tasmu.
+Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Sepatu „{1}” termasuk. Hanya laga dengan sepatu ini yang dibayar.
 Morale {#} po meczu, do poziomu {#}|Semangat {1} setelah laga, sampai level {2}
 {#}/8 finału|16 besar
 Awans do {#}/8 finału|Lolos ke 16 besar

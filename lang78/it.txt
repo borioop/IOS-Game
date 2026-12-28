@@ -6459,3 +6459,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Vanno ai qu
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Vanno ai quarti di finale le prime due di ogni girone e le due migliori terze.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Le quattro nazionali più alte nel ranking aspettano ai quarti di finale. Le raggiungono le prime due di ogni girone.
 Zwycięzcy grup awansują do wyższej ligi.|Le vincitrici dei gironi salgono nella lega superiore.
+Postęp|Progressi
+Co daje trzecie zadanie?|Cosa dà la terza sfida?
+Zdobyte gwiazdy|Stelle conquistate
+Do 20 ostatnich meczów|Al massimo le ultime 20 partite
+Spełnione|Raggiunto
+Nowości|Novità
+Nowa|Nuova
+Nowy|Nuovo
+Twój tytuł|Il tuo titolo
+Klub i dom|Club e casa
+Średnia relacji|Media dei rapporti
+Najsłabsza relacja|Rapporto più debole
+Jak rozwija się zawodnik?|Come cresce un giocatore?
+Kalendarz kadry|Calendario della nazionale
+Rotacja od|Turnover da
+Pierwszy skład od|Undici titolare da
+Jak wywalczyć miejsce?|Come ti conquisti il posto?
+Umiejętności meczowe|Abilità in partita
+Jak rozwijać styl gry?|Come migliori il tuo stile di gioco?
+Fryzura, zarost i tatuaże|Capelli, barba e tatuaggi
+Pensja, gole i umowy|Stipendio, gol e contratti
+Minimum|Minimo
+wynik od 2/3|risultato da 2/3
+Ostrzega przed spadkiem umiejętności.|Avvisa prima che un’abilità cali.
+Limit morale|Tetto del morale
+Atrakcyjność|Appeal
+Do końca umowy|Contratto residuo
+Aktywne umowy|Contratti attivi
+Stawka za mecz|Compenso a partita
+Czas umowy|Durata
+Utrzymanie|Spese
+Poziomy i czas umowy|Livelli e durata
+Bonusy i kolejne sezony|Bonus e prossime stagioni
+Zaufanie idzie za średnią pięciu ostatnich ocen.|La fiducia segue la media degli ultimi cinque voti.
+Bonusy|Bonus
+Droga do|Verso
+w pakiecie. Płatne tylko mecze w tej parze.|incluse. Si pagano solo le partite con questo paio.
+Trzecie zadanie w tygodniu daje dodatkowo|Il terzo compito della settimana dà in più

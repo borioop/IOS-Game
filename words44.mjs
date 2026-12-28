@@ -6431,4 +6431,42 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|The top two
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|The top two of every group and the two best third-placed teams go to the quarter-finals.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|The four highest-ranked teams wait in the quarter-finals. The top two of every group join them.
 Zwycięzcy grup awansują do wyższej ligi.|The group winners go up to the higher league.
+Postęp|Progress
+Co daje trzecie zadanie?|What does the third task give you?
+Zdobyte gwiazdy|Stars earned
+Do 20 ostatnich meczów|Up to your last 20 matches
+Spełnione|Met
+Nowości|New items
+Nowa|New
+Nowy|New
+Twój tytuł|Your title
+Klub i dom|Club and home
+Średnia relacji|Average relationship
+Najsłabsza relacja|Weakest relationship
+Jak rozwija się zawodnik?|How does a player grow?
+Kalendarz kadry|National team calendar
+Rotacja od|Rotation from
+Pierwszy skład od|Starting eleven from
+Jak wywalczyć miejsce?|How do you win a place?
+Umiejętności meczowe|Match skills
+Jak rozwijać styl gry?|How do you develop your playing style?
+Fryzura, zarost i tatuaże|Hairstyle, beard and tattoos
+Pensja, gole i umowy|Wages, goals and deals
+Minimum|At least
+wynik od 2/3|score of 2/3 or more
+Ostrzega przed spadkiem umiejętności.|Warns you before a skill drops.
+Limit morale|Morale limit
+Atrakcyjność|Appeal
+Do końca umowy|Left on the deal
+Aktywne umowy|Active deals
+Stawka za mecz|Pay per match
+Czas umowy|Deal length
+Utrzymanie|Upkeep
+Poziomy i czas umowy|Levels and deal length
+Bonusy i kolejne sezony|Bonuses and coming seasons
+Zaufanie idzie za średnią pięciu ostatnich ocen.|Trust follows the average of your last five ratings.
+Bonusy|Bonuses
+Droga do|Road to
+w pakiecie. Płatne tylko mecze w tej parze.|included. Only matches in this pair are paid.
+Trzecie zadanie w tygodniu daje dodatkowo|The third task of the week also gives
 `

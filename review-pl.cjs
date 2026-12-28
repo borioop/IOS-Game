@@ -17,7 +17,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
  await p.goto('http://game.test/')
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),c);await p.reload()
  await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
- for(const page of ['club','profile','shop']){
+ for(const page of ['club','profile','shop','train']){
   await p.click('nav [data-id='+page+']')
   await p.evaluate(()=>document.fonts.ready)
   await p.waitForTimeout(260)
@@ -56,7 +56,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
   assert.match(await p.locator('meta[name=viewport]').getAttribute('content'),/user-scalable=no/)
   await p.evaluate(()=>{localStorage['ot.big']='true';localStorage['ot.contrast']='true'})
   await p.reload()
-  for(const page of ['club','profile','shop']){
+  for(const page of ['club','profile','shop','train']){
    await p.click('nav [data-id='+page+']')
    await p.evaluate(()=>document.fonts.ready)
    assert.ok(await p.evaluate(()=>document.body.classList.contains('contrast44')&&document.documentElement.scrollWidth<=innerWidth))

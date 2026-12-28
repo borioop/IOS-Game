@@ -6632,3 +6632,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Çeyrek fin
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Çeyrek finale her grubun ilk ikisi ve en iyi iki grup üçüncüsü çıkar.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Sıralamadaki en iyi dört takım çeyrek finalde bekler. Her grubun ilk ikisi onlara katılır.
 Zwycięzcy grup awansują do wyższej ligi.|Grup birincileri bir üst lige çıkar.
+Postęp|İlerleme
+Co daje trzecie zadanie?|Üçüncü görev ne kazandırır?
+Zdobyte gwiazdy|Kazanılan yıldızlar
+Do 20 ostatnich meczów|En fazla son 20 maç
+Spełnione|Tamam
+Nowości|Yeni ürünler
+Nowa|Yeni
+Nowy|Yeni
+Twój tytuł|Unvanın
+Klub i dom|Kulüp ve ev
+Średnia relacji|İlişki ortalaması
+Najsłabsza relacja|En zayıf ilişki
+Jak rozwija się zawodnik?|Oyuncu nasıl gelişir?
+Kalendarz kadry|Milli takım takvimi
+Rotacja od|Rotasyon sınırı
+Pierwszy skład od|İlk 11 sınırı
+Jak wywalczyć miejsce?|Kadroya nasıl girersin?
+Umiejętności meczowe|Maç yetenekleri
+Jak rozwijać styl gry?|Oyun stilin nasıl gelişir?
+Fryzura, zarost i tatuaże|Saç, sakal ve dövmeler
+Pensja, gole i umowy|Maaş, gol ve sözleşmeler
+Minimum|En az
+wynik od 2/3|en az 2/3 sonuç
+Ostrzega przed spadkiem umiejętności.|Bir yetenek düşmeden uyarır.
+Limit morale|Moral sınırı
+Atrakcyjność|Cazibe
+Do końca umowy|Anlaşma bitimine
+Aktywne umowy|Aktif anlaşmalar
+Stawka za mecz|Maç başı ücret
+Czas umowy|Anlaşma süresi
+Utrzymanie|Giderler
+Poziomy i czas umowy|Seviyeler ve süre
+Bonusy i kolejne sezony|Bonuslar ve sonraki sezonlar
+Zaufanie idzie za średnią pięciu ostatnich ocen.|Güven, son beş reytingin ortalamasını izler.
+Bonusy|Bonuslar
+Droga do|Yolda:
+w pakiecie. Płatne tylko mecze w tej parze.|dahil. Yalnız bu çiftle oynanan maçlar ödenir.
+Trzecie zadanie w tygodniu daje dodatkowo|Haftanın üçüncü görevi ayrıca kazandırır:

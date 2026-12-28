@@ -55,9 +55,9 @@ const fs=require('node:fs')
   await p.$eval('[data-id=summer40]',b=>b.click())
   assert.equal(await p.locator('.locker').count(),1);assert.equal((await saved()).world.saga40.show,undefined)
   // The coach in the chapter about relations.
-  await p.$eval('[data-id=club]',b=>b.click());await p.locator('.coach40').scrollIntoViewIfNeeded();await p.waitForTimeout(250)
-  assert.ok((await p.locator('.coach40').innerText()).toLowerCase().includes(w.coach40.name.toLowerCase()))
-  assert.deepEqual(await fits('.coach40'),good);await snap('coach','.coach40')
+  await p.$eval('[data-id=club]',b=>b.click());await p.locator('#part-relacje .panel87').last().scrollIntoViewIfNeeded();await p.waitForTimeout(250)
+  assert.ok((await p.locator('#part-relacje').innerText()).toLowerCase().includes(w.coach40.name.toLowerCase()))
+  assert.deepEqual(await fits('#part-relacje .panel87'),good);await snap('coach','#part-relacje .panel87')
   // The chronicle under the history of the world.
   await p.locator('[data-id=league]').first().evaluate(b=>b.click())
   const history=await p.locator('#boards select option').evaluateAll(a=>a.findIndex(o=>o.textContent==='Historia świata'))

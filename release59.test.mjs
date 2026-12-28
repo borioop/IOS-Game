@@ -18,7 +18,11 @@ test('v59: the app is made for iPhone and iPad and turns with the iPad',()=>{
 
 test('v59: wide pages start only where a phone never gets',()=>{
   const wide='@media(min-width:640px) and (min-height:560px)'
-  for(const name of ['hub.template','index.html'])assert.equal(file(name).split(wide).length,2,name)
+  // v87: a block of rules may follow the part of the page it belongs to, but it asks for the same screen.
+  for(const name of ['hub.template','index.html']){
+    const asked=file(name).match(/@media[^{]*min-width:640px[^{]*min-height[^{]*/g)
+    assert.ok(asked.length>=1,name);for(const query of asked)assert.equal(query.trim(),wide,name)
+  }
   // The widest iPhone lying on its side is 956 by 440 points.
   assert.ok(440<560)
 })

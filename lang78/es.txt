@@ -6467,3 +6467,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Pasan a cua
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Pasan a cuartos de final las dos primeras de cada grupo y las dos mejores terceras.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Las cuatro mejor clasificadas del ranking esperan en cuartos de final. Se les unen las dos primeras de cada grupo.
 Zwycięzcy grup awansują do wyższej ligi.|Las ganadoras de grupo ascienden a la liga superior.
+Postęp|Progreso
+Co daje trzecie zadanie?|¿Qué da el tercer reto?
+Zdobyte gwiazdy|Estrellas conseguidas
+Do 20 ostatnich meczów|Tus últimos 20 partidos como máximo
+Spełnione|Cumplido
+Nowości|Novedades
+Nowa|Nueva
+Nowy|Nuevo
+Twój tytuł|Tu título
+Klub i dom|Club y casa
+Średnia relacji|Media de relaciones
+Najsłabsza relacja|Relación más floja
+Jak rozwija się zawodnik?|¿Cómo crece un jugador?
+Kalendarz kadry|Calendario de la selección
+Rotacja od|Rotación desde
+Pierwszy skład od|Once inicial desde
+Jak wywalczyć miejsce?|¿Cómo ganarte el puesto?
+Umiejętności meczowe|Habilidades en el campo
+Jak rozwijać styl gry?|¿Cómo mejorar tu estilo de juego?
+Fryzura, zarost i tatuaże|Peinado, barba y tatuajes
+Pensja, gole i umowy|Sueldo, goles y contratos
+Minimum|Mínimo
+wynik od 2/3|resultado desde 2/3
+Ostrzega przed spadkiem umiejętności.|Avisa antes de que baje una habilidad.
+Limit morale|Tope de moral
+Atrakcyjność|Atractivo
+Do końca umowy|Contrato restante
+Aktywne umowy|Contratos activos
+Stawka za mecz|Pago por partido
+Czas umowy|Duración
+Utrzymanie|Mantenimiento
+Poziomy i czas umowy|Niveles y duración
+Bonusy i kolejne sezony|Bonus y próximas temporadas
+Zaufanie idzie za średnią pięciu ostatnich ocen.|La confianza sigue la media de tus cinco últimas notas.
+Bonusy|Bonus
+Droga do|Camino a
+w pakiecie. Płatne tylko mecze w tej parze.|incluidas. Solo se pagan los partidos con este par.
+Trzecie zadanie w tygodniu daje dodatkowo|La tercera tarea de la semana da además

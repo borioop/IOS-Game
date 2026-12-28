@@ -6475,3 +6475,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Les deux pr
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Les deux premiers de chaque groupe et les deux meilleurs troisièmes vont en quarts de finale.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Les quatre mieux classés attendent en quarts de finale. Les deux premiers de chaque groupe les rejoignent.
 Zwycięzcy grup awansują do wyższej ligi.|Les vainqueurs de groupe montent dans la ligue supérieure.
+Postęp|Progression
+Co daje trzecie zadanie?|Que rapporte le troisième défi ?
+Zdobyte gwiazdy|Étoiles gagnées
+Do 20 ostatnich meczów|Tes 20 derniers matchs au plus
+Spełnione|Rempli
+Nowości|Nouveautés
+Nowa|Nouvelle
+Nowy|Nouveau
+Twój tytuł|Ton titre
+Klub i dom|Club et maison
+Średnia relacji|Moyenne des relations
+Najsłabsza relacja|Relation la plus faible
+Jak rozwija się zawodnik?|Comment progresse un joueur ?
+Kalendarz kadry|Calendrier de la sélection
+Rotacja od|Rotation dès
+Pierwszy skład od|Onze de départ dès
+Jak wywalczyć miejsce?|Comment gagner ta place ?
+Umiejętności meczowe|Qualités en match
+Jak rozwijać styl gry?|Comment développer ton style de jeu ?
+Fryzura, zarost i tatuaże|Coiffure, barbe et tatouages
+Pensja, gole i umowy|Salaire, buts et contrats
+Minimum|Au moins
+wynik od 2/3|résultat dès 2/3
+Ostrzega przed spadkiem umiejętności.|Prévient avant qu’une qualité baisse.
+Limit morale|Moral au plus
+Atrakcyjność|Attrait
+Do końca umowy|Contrat restant
+Aktywne umowy|Contrats en cours
+Stawka za mecz|Somme par match
+Czas umowy|Durée du contrat
+Utrzymanie|Entretien
+Poziomy i czas umowy|Niveaux et durée
+Bonusy i kolejne sezony|Bonus et prochaines saisons
+Zaufanie idzie za średnią pięciu ostatnich ocen.|La confiance suit la moyenne de tes cinq dernières notes.
+Bonusy|Bonus
+Droga do|En route vers
+w pakiecie. Płatne tylko mecze w tej parze.|incluses. Seuls les matchs avec cette paire sont payés.
+Trzecie zadanie w tygodniu daje dodatkowo|La troisième tâche de la semaine rapporte en plus

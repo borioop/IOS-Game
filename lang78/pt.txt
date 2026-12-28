@@ -6456,3 +6456,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Vão às qu
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Vão às quartas de final as duas primeiras de cada grupo e as duas melhores terceiras colocadas.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|As quatro mais bem ranqueadas esperam nas quartas de final. As duas primeiras de cada grupo se juntam a elas.
 Zwycięzcy grup awansują do wyższej ligi.|As líderes dos grupos sobem para a liga de cima.
+Postęp|Progresso
+Co daje trzecie zadanie?|O que a terceira missão rende?
+Zdobyte gwiazdy|Estrelas conquistadas
+Do 20 ostatnich meczów|Até os últimos 20 jogos
+Spełnione|Cumprido
+Nowości|Novidades
+Nowa|Nova
+Nowy|Novo
+Twój tytuł|Seu título
+Klub i dom|Clube e casa
+Średnia relacji|Média das relações
+Najsłabsza relacja|Relação mais fraca
+Jak rozwija się zawodnik?|Como um jogador evolui?
+Kalendarz kadry|Calendário da seleção
+Rotacja od|Rodízio a partir de
+Pierwszy skład od|Titular a partir de
+Jak wywalczyć miejsce?|Como conquistar a vaga?
+Umiejętności meczowe|Habilidades em campo
+Jak rozwijać styl gry?|Como evoluir seu estilo de jogo?
+Fryzura, zarost i tatuaże|Corte, barba e tatuagens
+Pensja, gole i umowy|Salário, gols e contratos
+Minimum|Mínimo
+wynik od 2/3|resultado a partir de 2/3
+Ostrzega przed spadkiem umiejętności.|Avisa antes que uma habilidade caia.
+Limit morale|Limite de moral
+Atrakcyjność|Apelo
+Do końca umowy|Contrato restante
+Aktywne umowy|Contratos ativos
+Stawka za mecz|Valor por jogo
+Czas umowy|Duração
+Utrzymanie|Manutenção
+Poziomy i czas umowy|Níveis e duração
+Bonusy i kolejne sezony|Bônus e próximas temporadas
+Zaufanie idzie za średnią pięciu ostatnich ocen.|A confiança segue a média das últimas cinco notas.
+Bonusy|Bônus
+Droga do|Rumo a
+w pakiecie. Płatne tylko mecze w tej parze.|incluídas. Só são pagos os jogos com este par.
+Trzecie zadanie w tygodniu daje dodatkowo|A terceira tarefa da semana dá ainda

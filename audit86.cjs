@@ -1,4 +1,4 @@
-// Polish v86 design review. node audit86.cjs /tmp/one-touch 390 844 [original]
+// Review of the look that came with v86, in every language since v87. node audit86.cjs /tmp/one-touch 390 844 [original]
 const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs')
@@ -14,14 +14,15 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
  p.on('pageerror',e=>{errors.push(e.message);console.log(String(e))})
  await p.route('http://game.test/**',r=>r.fulfill({path:process.env.CAREER_HTML||'career.html',contentType:'text/html'}));await p.goto('http://game.test/')
  await p.evaluate(c=>localStorage['ot.szatnia.1.1']=JSON.stringify(c),base);await p.reload()
- for(const page of ['club','profile','shop']){
+ for(const page of ['club','profile','shop','train']){
   await p.click('nav [data-id='+page+']');await p.waitForTimeout(300)
   console.log(page,await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>[e.id,e.offsetHeight,...[...e.children].map(c=>c.className)].join(' ')).join('\n')))
   await p.screenshot({path:dir+'/'+page+'.png'})
-  const overflow=await p.evaluate(()=>[...document.querySelectorAll('.panelPL,.linePL,.briefPL .product,.factsPL>div,.shirts48,.head33,.briefPL .guide,.jump33')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth-e.clientWidth,e.textContent.slice(0,40)]))
+  const overflow=await p.evaluate(()=>[...document.querySelectorAll('.panel87,.line87,.brief87 .product,.facts87>div,.shirts48,.head33,.brief87 .guide,.jump33')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth-e.clientWidth,e.textContent.slice(0,40)]))
   if(!original){
    assert.deepEqual(overflow,[])
-   assert.ok(await p.evaluate(()=>!document.querySelector('meta[name=viewport]').content.includes('user-scalable=no')))
+   // The page keeps its size, so the next one never opens enlarged. Larger letters come from the phone.
+   assert.ok(await p.evaluate(()=>document.querySelector('meta[name=viewport]').content.includes('user-scalable=no')))
    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 button,.step,.guide summary')].filter(e=>e.offsetWidth&&(e.offsetWidth<44||e.offsetHeight<44)).map(e=>[e.textContent,e.offsetWidth,e.offsetHeight])),[])
   }
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -32,10 +33,10 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   if(page==='club'){
     console.log('Jump at',await p.locator('.jump33').evaluate(e=>e.getBoundingClientRect().top))
     if(!original){
-      await p.locator('#part-cele .panelPL .guide summary').first().click()
+      await p.locator('#part-cele .panel87 .guide summary').first().click()
       assert.match(await p.locator('#part-cele .guide[open]').first().innerText(),/2,5 pensji/)
       await p.locator('#part-cele .guide[open] summary').first().click()
-      await snap('#part-rola .panelPL:last-child','wolne')
+      await snap('#part-rola .panel87:last-child','wolne')
     }
   }
   if(page==='profile'&&!original){
@@ -44,6 +45,8 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
     const kits=await p.locator('.shirts48 figure svg').all()
     assert.ok(kits.length>1)
     for(const kit of kits)assert.deepEqual(await kit.locator('text').allTextContents(),['WÓJCIK','10'])
+  }
+  if(page==='train'&&!original){
     await snap('.bars47','styl')
     assert.ok(await p.locator('.bars47 .pano').evaluate(e=>Math.abs(e.getBoundingClientRect().top-e.closest('.bars47').getBoundingClientRect().top)<4))
     const more=p.getByText('Jak rozwija się zawodnik?',{exact:true})
@@ -56,7 +59,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
     await snap('#part-sztab .shelf:nth-child(3)','staff')
     await snap('#part-majatek .shelf:has([aria-label="Pojazdy"])','pojazdy')
     if(!original){
-      const gaps=await p.locator('.briefPL .rail').evaluateAll(rails=>rails.map(r=>{
+      const gaps=await p.locator('.brief87 .rail').evaluateAll(rails=>rails.map(r=>{
         const gap=[...r.children].map(c=>r.parentNode.getBoundingClientRect().bottom-c.lastElementChild.getBoundingClientRect().bottom)
         return [r.ariaLabel,Math.max(...gap),Math.min(...gap)]
       }))
@@ -73,7 +76,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
       }
     }
   }
-  for(const id of ['cele','umowa','rola','kadra','rozwoj','charakter','ludzie','sztab','majatek','relacje','finanse','liczby','rekordy','gablota']){
+  for(const id of ['cele','umowa','rola','kadra','charakter','ludzie','sztab','majatek','relacje','finanse','liczby','rekordy','gablota','rozwoj']){
    const section=p.locator('#part-'+id)
    if(!await section.count())continue
    await section.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-110))
@@ -84,16 +87,16 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
  if(!original){
   await p.evaluate(c=>{c.name='Jan Żółkiewski-Kowalski';c.number=99;c.highStar=10;c.world.caps=24;localStorage['ot.szatnia.1.1']=JSON.stringify(c)},base)
   await p.reload();await p.click('nav [data-id=profile]')
-  assert.match(await p.locator('#part-rozwoj').innerText(),/10 \/ 10/)
   await snapLongName(p,dir)
+  await p.click('nav [data-id=train]');assert.match(await p.locator('#part-rozwoj').innerText(),/10 \/ 10/)
   await p.click('nav [data-id=shop]')
   const expert=p.locator('[data-id=buyHirecoach2]')
   await expert.evaluate(e=>{const el=e.closest('.product');el.scrollIntoView({block:'start',inline:'start'});scrollBy(0,-118)})
   await p.waitForTimeout(250);await p.screenshot({path:dir+'/expert.png'})
   assert.match(await expert.locator('..').innerText(),/150 meczów/)
   await p.evaluate(()=>localStorage['ot.lang']=JSON.stringify('en'));await p.reload();await p.click('nav [data-id=shop]')
-  assert.equal(await p.locator('.pitchPL,.briefPL').count(),0)
-  assert.equal(await p.locator('.shirts48').count(),1)
+  assert.ok(await p.locator('.pitch87 .brief87').count()>2)
+  assert.equal(await p.locator('.shirts48').count(),0)
  }
  assert.deepEqual(errors,[])
  console.log('Design review passed',width,height)

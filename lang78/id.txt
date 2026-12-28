@@ -6529,3 +6529,41 @@ Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy.|Dua teratas
 Do ćwierćfinału wchodzą po dwie najlepsze kadry z każdej grupy i dwie najlepsze z trzecich miejsc.|Dua teratas tiap grup dan dua peringkat ketiga terbaik lolos ke perempat final.
 Cztery najwyżej notowane kadry czekają w ćwierćfinale. Dołączają do nich po dwie najlepsze z każdej grupy.|Empat tim dengan peringkat tertinggi menunggu di perempat final. Dua teratas tiap grup menyusul mereka.
 Zwycięzcy grup awansują do wyższej ligi.|Juara grup naik ke liga yang lebih tinggi.
+Postęp|Progres
+Co daje trzecie zadanie?|Apa hadiah tugas ketiga?
+Zdobyte gwiazdy|Bintang diraih
+Do 20 ostatnich meczów|Maksimal 20 laga terakhir
+Spełnione|Terpenuhi
+Nowości|Barang baru
+Nowa|Baru
+Nowy|Baru
+Twój tytuł|Gelarmu
+Klub i dom|Klub dan rumah
+Średnia relacji|Rata-rata hubungan
+Najsłabsza relacja|Hubungan terlemah
+Jak rozwija się zawodnik?|Bagaimana pemain berkembang?
+Kalendarz kadry|Kalender timnas
+Rotacja od|Rotasi mulai
+Pierwszy skład od|Starting XI mulai
+Jak wywalczyć miejsce?|Bagaimana merebut tempat?
+Umiejętności meczowe|Kemampuan di lapangan
+Jak rozwijać styl gry?|Bagaimana mengembangkan gaya main?
+Fryzura, zarost i tatuaże|Rambut, janggut, dan tato
+Pensja, gole i umowy|Gaji, gol, dan kontrak
+Minimum|Minimal
+wynik od 2/3|hasil minimal 2/3
+Ostrzega przed spadkiem umiejętności.|Memperingatkan sebelum kemampuan turun.
+Limit morale|Batas semangat
+Atrakcyjność|Daya tarik
+Do końca umowy|Sisa kontrak
+Aktywne umowy|Kontrak aktif
+Stawka za mecz|Bayaran per laga
+Czas umowy|Masa kontrak
+Utrzymanie|Perawatan
+Poziomy i czas umowy|Level dan masa kontrak
+Bonusy i kolejne sezony|Bonus dan musim berikutnya
+Zaufanie idzie za średnią pięciu ostatnich ocen.|Kepercayaan mengikuti rata-rata lima rating terakhir.
+Bonusy|Bonus
+Droga do|Menuju
+w pakiecie. Płatne tylko mecze w tej parze.|termasuk. Hanya laga dengan sepatu ini yang dibayar.
+Trzecie zadanie w tygodniu daje dodatkowo|Tugas ketiga dalam sepekan juga memberi
