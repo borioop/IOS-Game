@@ -143,7 +143,7 @@ Kategoria w sklepie: **Gra → Sportowe**. Te odpowiedzi to moja propozycja, pod
 3. TY: wyślij mi zrzut z trzema numerami: aplikacji (z `~`) i obu jednostek (z `/`). JA wpisuję je do `codes.properties`.
 4. TY: **Prywatność i wyświetlanie wiadomości** → wiadomość o zgodzie dla Europy → dodaj do niej aplikację na Androida i opublikuj.
 
-Kroki 1–3 zrobione 28 grudnia 2026. Każda budowa daje teraz dwa pliki: `one-touch.aab` dla testerów (reklamy próbne) i `one-touch-store.aab` dla wszystkich (prawdziwe reklamy, numer wyższy o 1). Nie dawaj testerom drugiego: klikanie znajomych w prawdziwe reklamy może kosztować konto AdMob. Po premierze w AdMob: aplikacja na Androida → **Dodaj sklep**. Plik `app-ads.txt` na stronie jest wspólny z iPhone'em i już działa.
+Kroki 1–4 zrobione 28 grudnia 2026 (wiadomość o zgodzie według właściciela opublikowana także dla Androida; samo okienko zgody jeszcze niesprawdzone w grze, zrobić to przed premierą na `one-touch-store.aab`). Każda budowa daje teraz dwa pliki: `one-touch.aab` dla testerów (reklamy próbne) i `one-touch-store.aab` dla wszystkich (prawdziwe reklamy, numer wyższy o 1). Nie dawaj testerom drugiego: klikanie znajomych w prawdziwe reklamy może kosztować konto AdMob. Po premierze w AdMob: aplikacja na Androida → **Dodaj sklep**. Plik `app-ads.txt` na stronie jest wspólny z iPhone'em i już działa.
 
 ### Prowizja 15%
 
