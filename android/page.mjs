@@ -40,10 +40,15 @@ const phones={
   id:['IPHONE DAN IPAD','PONSEL DAN TABLET\nKariermu berpindah antarperangkat lewat Google Play Game. Di sana juga menanti 44 pencapaian dan empat papan peringkat. Di tablet dan ponsel lipat yang terbuka, game ini memakai seluruh layar.']
 }
 phones['en-US']=phones.en
+// The first package here already has the national teams of the whole world. The App Store says it with its first update.
+const world={en:['the national team','210 national teams'],pl:['reprezentacja','210 reprezentacji'],'de-DE':['Nationalmannschaft','210 Nationalmannschaften'],'fr-FR':['équipe nationale','210 équipes nationales'],'es-ES':['selección','210 selecciones'],'es-MX':['selección','210 selecciones'],it:['nazionale','210 nazionali'],'pt-BR':['seleção','210 seleções'],'nl-NL':['de nationale ploeg','210 nationale ploegen'],tr:['milli takım','210 milli takım'],id:['timnas','210 timnas']}
+world['en-US']=world.en
 export function full(lang){
   const text=languages.find(l=>l.locale===lang)?.description||read('../ios/APP_STORE.md').split('**Opis**')[1].split(/\n(?=[^>\n])/)[0].split(/\n\n/).filter(x=>x.startsWith('>')).map(x=>x.replace(/^> ?/gm,'').trim()).find(x=>x.includes(phones[lang][0]))
   if(!text?.includes(phones[lang][0]))throw Error('Brak opisu: '+lang)
-  return text.split(/\n\n/).map(p=>p.startsWith(phones[lang][0])?phones[lang][1]:p).join('\n\n')
+  const [one,all]=world[lang],told=text.replace(', '+one+', ',', '+all+', ')
+  if(!text.includes(all)&&told===text)throw Error('Brak reprezentacji w opisie: '+lang)
+  return told.split(/\n\n/).map(p=>p.startsWith(phones[lang][0])?phones[lang][1]:p).join('\n\n')
 }
 // The policy, the site and the address everyone may see.
 export const details={defaultLanguage:'en-US',contactEmail:'contact@one-touch-game.pl',contactWebsite:'https://one-touch-game.pl'}

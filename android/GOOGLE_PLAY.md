@@ -76,7 +76,7 @@ node android/play.mjs <folder z google.json> goods
 
 Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty w 12 językach (`android/page.mjs`) i grafiki w dziesięciu językach (`appstore/play`), a czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
 
-Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce. Pierwsza wysyłka: 8701, z 210 reprezentacjami do wyboru. W opisie wpisać wtedy „210 reprezentacji” zamiast „reprezentacja”.
+Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce. Pierwsza wysyłka: 8701, z 210 reprezentacjami do wyboru. Opisy w `android/page.mjs` już o nich mówią.
 
 ## 6. Pytania o zawartość (TY)
 
