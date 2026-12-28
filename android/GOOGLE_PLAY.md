@@ -18,6 +18,21 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 
 **Ustawienia → Profil płatności**: utwórz profil sprzedawcy i podaj konto bankowe, to samo co u Apple. Bez tego nie da się dodać zakupów. Przy okazji zapisz się do programu z niższą prowizją, jeśli Play Console go zaproponuje.
 
+Publiczny profil sprzedawcy, gdy nie ma się firmy:
+
+| Pole | Odpowiedź |
+|---|---|
+| Użyj informacji prawnych o firmie | nie zaznaczać |
+| Imię i nazwisko, adres | swoje, razem z numerem mieszkania |
+| Numer telefonu | puste, pole jest opcjonalne |
+| Nazwa firmy | swoje imię i nazwisko, tak jak nazwa dewelopera |
+| Witryna | `https://one-touch-game.pl` |
+| Co sprzedaje Twoja firma | gry, a jeśli nie ma takiej opcji: oprogramowanie albo towary cyfrowe |
+| Adres e-mail obsługi klienta | `contact@one-touch-game.pl` |
+| Nazwa na wyciągu z karty | `ONE TOUCH` |
+
+Przy zakupach w grze Google [pokazuje graczom pełny adres](https://support.google.com/googleplay/android-developer/answer/13634081?hl=en) z profilu płatności. [Status przedsiębiorcy](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en) trzeba zadeklarować do 1 lutego 2027.
+
 ## 3. Aplikacja (TY)
 
 **Utwórz aplikację**:
