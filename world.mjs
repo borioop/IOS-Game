@@ -138,7 +138,8 @@ function tie27(t){
 function order(t,ids=t.ids){
   const criteria=t.kind==='world'?tie27(t):null
   return ids.slice().sort((i,j)=>{
-    const a=t.table[i],b=t.table[j]
+    // v88: a play-off is drawn before it is played, so nobody has a row yet.
+    const a=t.table[i]||[0,0,0],b=t.table[j]||[0,0,0]
     const base=b[0]-a[0]||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
     if(base||!criteria)return base
     const x=criteria.get(i),y=criteria.get(j)

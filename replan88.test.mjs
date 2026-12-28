@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rookie,sign,setup,settle,resume,skip,absent} from './career.mjs'
-import {upcoming,nations,team,replan88} from './world.mjs'
+import {upcoming,nations,team,replan88,standings} from './world.mjs'
 import {chooseStory} from './stories.mjs'
 import {script49} from './script49.mjs'
 const story=7000+script49.findIndex(e=>e.key==='druga-ojczyzna')
@@ -33,4 +33,9 @@ test('a career already stuck this way is mended when it opens, a healthy one sta
  assert.equal(replan88(c),false);assert.equal(JSON.stringify(c),healthy)
  c.world.nation=called(1).world.nation
  const f=upcoming(c);if(f.opponent==null){assert.equal(replan88(c),true);assert.notEqual(upcoming(c)?.opponent,undefined)}
+})
+test('a play-off that waits for its first match has a page of its own',()=>{
+ const none={kind:'playoff',ids:[7,3,9],table:{},games:[]}
+ assert.deepEqual(standings(none),[7,3,9])
+ assert.deepEqual(standings({...none,table:{9:[3,2,0]}}),[9,7,3])
 })
