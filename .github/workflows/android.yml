@@ -23,6 +23,19 @@ jobs:
         run: |
           gradle --version | grep -E "^Gradle|Launcher"
           gradle --console=plain :app:assembleDebug :app:assembleRelease :app:bundleRelease :app:lintDebug 2>&1 | tail -80 | cut -c1-400; exit ${PIPESTATUS[0]}
+      # The same game with our own adverts, for everybody. Testers never get it: clicks of friends on real adverts can cost the account.
+      - name: Build for the store
+        working-directory: android
+        run: |
+          out=app/build/outputs; mkdir -p $out/store ../aside; cp $out/bundle/release/app-release.aab $out/mapping/release/mapping.txt ../aside/
+          gradle --console=plain :app:bundleRelease -Padverts=real 2>&1 | tail -30 | cut -c1-300; [ ${PIPESTATUS[0]} = 0 ]
+          mv $out/bundle/release/app-release.aab $out/store/app-store.aab; mv $out/mapping/release/mapping.txt $out/store/mapping-store.txt
+          mv ../aside/app-release.aab $out/bundle/release/; mv ../aside/mapping.txt $out/mapping/release/
+          inside() { unzip -p "$1" base/manifest/AndroidManifest.xml 'base/dex/*.dex' | grep -aoE 'ca-app-pub-[0-9]{16}[~/][0-9]{10}' | grep -v 'pub-0000' | sort -u; }
+          ours() { grep -E "^$1admob\\." codes.properties | cut -d= -f2 | sort -u; }
+          for v in "real. $out/store/app-store.aab" " $out/bundle/release/app-release.aab"; do
+            echo "${v##*/}"; inside "${v#* }"; diff <(inside "${v#* }") <(ours "${v%% *}")
+          done
       - name: What came out
         if: always()
         working-directory: android/app/build
@@ -38,6 +51,7 @@ jobs:
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
             android/app/build/outputs/mapping/release/mapping.txt
+            android/app/build/outputs/store
   play:
     needs: build
     runs-on: ubuntu-latest
@@ -92,7 +106,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: android-build, path: build}
       - run: |
-          cd build && zip -qr0 ../android.zip apk/release bundle mapping && cd ..
+          cd build && zip -qr0 ../android.zip apk/release bundle mapping store && cd ..
           name="android-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
           for try in 1 2 3 4; do
             gh release create "$name" android.zip --draft --target "$GITHUB_SHA" --title "Android $GITHUB_RUN_NUMBER" --notes 'Niepodpisana gra dla android/sign.sh. Nie publikować.' && break

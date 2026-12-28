@@ -100,6 +100,14 @@ test('the closed test gets a draft of a version Google already has',async()=>{
   assert.deepEqual(seen.map(x=>x[0]+' '+x[1]),['POST /edits','PUT /edits/7/tracks/alpha','POST /edits/7:commit'])
   const [r]=seen[1][2].releases;assert.deepEqual([r.versionCodes,r.status,r.releaseNotes.length],[['8701'],'draft',11])
 })
+test('our own adverts are ready for the store and testers keep the demo ones',()=>{
+  const c=Object.fromEntries(readFileSync(here('codes.properties'),'utf8').split('\n').filter(l=>/^[a-z]/.test(l)).map(l=>l.split('='))),pub=readFileSync(here('../docs/app-ads.txt'),'utf8').match(/pub-\d{16}/)[0]
+  assert.match(c['real.admob.app'],new RegExp('^ca-app-'+pub+'~\\d{10}$'))
+  for(const k of ['reward','break']){assert.match(c['real.admob.'+k],new RegExp('^ca-app-'+pub+'/\\d{10}$'));assert.match(c['admob.'+k],/^ca-app-pub-3940256099942544\//)}
+  assert.notEqual(c['real.admob.reward'],c['real.admob.break'])
+  // The iPhone has its own three numbers: none of them may land here.
+  const ios=readFileSync(here('../ios/Szatnia.xcodeproj/project.pbxproj'),'utf8');for(const k of ['app','reward','break'])assert.ok(!ios.includes(c['real.admob.'+k]),k)
+})
 test('a short break at Google is waited out, a refusal is not',async()=>{
   let n=0
   assert.equal(await again(async()=>{if(++n<3)throw Object.assign(Error('x'),{status:503});return n},undefined,0),3)
