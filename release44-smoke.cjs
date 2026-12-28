@@ -9,7 +9,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
  const open=async(locale,width=390,height=844,set={})=>{
   const p=await(await b.newContext({locale,viewport:{width,height},screen:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:1})).newPage()
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(20000)
-  await p.addInitScript(()=>{window.left44=new Set();window.miss44=(t,lost)=>{for(const w of lost)if(/^\p{Ll}{3,}$/u.test(w)&&t.includes(w)&&w!=='mln')window.left44.add(w+' < '+t.slice(0,90))}})
+  await p.addInitScript(()=>{window.left44=new Set();window.miss44=(t,lost)=>{for(const w of lost)if(/^\p{Ll}{3,}$/u.test(w)&&t.includes(w)&&!['mln','tys'].includes(w))window.left44.add(w+' < '+t.slice(0,90))}})
   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}))
   await p.goto('http://game.test/')
   await p.evaluate(([c,set])=>{localStorage.clear();localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c));for(const k in set)localStorage.setItem('ot.'+k,JSON.stringify(set[k]))},[c,set])

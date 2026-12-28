@@ -13307,7 +13307,9 @@ const long='stycznia January lutego February marca March kwietnia April maja May
 const rounds={2:'Semi-final',4:'Quarter-final',8:'Round of 16',16:'Round of 32',32:'Round of 64',64:'Round of 128'}
 const bonds67={Trener:'coach',Drużyna:'team',Kibice:'fans',Sponsorzy:'sponsors',Rodzina:'family',Przyjaciel:'friend',Partnerka:'partner'}
 const rules44=[
+ [/ \(([DW])\)$/,(_,x)=>x==='D'?' (H)':' (A)'],
  [/Poziom (\d+) z (\d+)/u,(_,a,b)=>'Level '+a+' of '+b],
+ [/(?<![\d.,])(\d+) z (\d+)(?![\d.,]*\d)/gu,(_,a,b)=>a+' of '+b],
  [/Po zeszłym sezonie chce forów: (\d+) na start\./u,(_,n)=>'After last season he wants a head start of '+n+'.'],
  [/Średnia relacji w klubie i w domu\. Najsłabsza: (\p{L}+) (\d+)/u,(_,who,n)=>'The average of your bonds at the club and at home. The weakest: '+bonds67[who]+' '+n],
  // A cup round, but not the counter "league phase · 1/8".
@@ -67718,7 +67720,7 @@ const nbsp='\u00a0'
 const amount=(locale,mln)=>v=>v.toLocaleString(locale,{maximumFractionDigits:mln?1:0})
 // before: the sign of the currency stands before the number, tight without a space.
 // dot: 12.500, otherwise 12 500. percent: Turkish writes %50.
-const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,drill,nth,one=n=>n===1,rounds,table,ending})=>({
+const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,open,life,drill,nth,one=n=>n===1,rounds,side,table,ending})=>({
  // The bottom bar has room for one short word where Polish says „styl życia”.
  nth,one,rounds,life,drill,ending,
  money:(v,mln,sign)=>{const n=amount(locale,mln)(v)+(mln?nbsp+million:'');return before?sign+(tight?'':nbsp)+n:n+nbsp+sign},
@@ -67732,7 +67734,7 @@ const make=({locale,names,day,million,before,tight,dot=true,percent,quote,air,op
  // and writes 1.er and 3.er before the word that follows.
  quotes:t=>{if(open)t=t.replace(/(?<!\d)(\d*[13])\.º(?= (?:puesto|partido|gol|título|minuto|trofeo|año|lugar))/giu,(x,n)=>n.endsWith('11')?x:n+'.er');t=t.replace(/„\s?/g,quote[0]).replace(/\s?”/g,quote[1]);if(open)t=t.split(/(?<=[.!?…]»?) /).map(s=>['!¡','?¿'].reduce((s,[z,a])=>s.includes(z)&&!s.includes(a)?s.replace(/^[«\s]*/,x=>x+a):s,s)).join(' ')
   return air?t.replace(/(?<=[\p{L}\d)%€$£.…»])\s?([:;!?]+)(?=\s|$)/gu,(_,x)=>(x===':'?nbsp:'\u202f')+x):t},
- table
+ side,table
 })
 const rounds=(...r)=>Object.fromEntries([2,4,8,16,32,64].map((n,i)=>[n,r[i]]))
 // v82: a Turkish case follows the last vowel that is heard, also in a number: 2026’da,
@@ -67759,42 +67761,42 @@ const grammar78={
   names:months('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre','ene feb mar abr may jun jul ago sep oct nov dic'),
   day:(d,m,y,full)=>full?d+' de '+m+(y?' de '+y:''):d+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinal','Cuartos de final','Octavos de final','Dieciseisavos de final','Treintaidosavos de final','Primera ronda'),
-  table:{M:'PJ',Z:'G',R:'E',P:'P',CK:'PC'}}),
+  side:'CF',table:{M:'PJ',Z:'G',R:'E',P:'P',CK:'PC'}}),
  pt:make({locale:'pt-BR',million:'mi',before:true,quote:['“','”'],life:'Vida',nth:(n,f)=>n+(f?'ª':'º'),one:n=>n<2,
   names:months('janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro','jan fev mar abr mai jun jul ago set out nov dez'),
   day:(d,m,y,full)=>full?d+' de '+m+(y?' de '+y:''):d+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinal','Quartas de final','Oitavas de final','16 avos de final','32 avos de final','Primeira fase'),
-  table:{M:'J',Z:'V',R:'E',P:'D',CK:'JSG'}}),
+  side:'CF',table:{M:'J',Z:'V',R:'E',P:'D',CK:'JSG'}}),
  de:make({locale:'de-DE',million:'Mio.',quote:['„','“'],life:'Lifestyle',nth:n=>n+'.',
   names:months('Januar Februar März April Mai Juni Juli August September Oktober November Dezember','Jan. Feb. März Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez.'),
   day:(d,m,y)=>d+'. '+m+(y?' '+y:''),
   rounds:rounds('Halbfinale','Viertelfinale','Achtelfinale','Sechzehntelfinale','2. Runde','1. Runde'),
-  table:{M:'Sp',Z:'S',R:'U',P:'N',CK:'ZN'}}),
+  side:'HA',table:{M:'Sp',Z:'S',R:'U',P:'N',CK:'ZN'}}),
  fr:make({locale:'fr-FR',million:'M',dot:false,quote:['«'+nbsp,nbsp+'»'],air:true,life:'Vie',nth:(n,f)=>n+(Number(n)===1?f?'re':'er':'e'),one:n=>n<2,
   names:months('janvier février mars avril mai juin juillet août septembre octobre novembre décembre','janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.'),
   day:(d,m,y)=>(d==='1'?'1er':d)+' '+m+(y?' '+y:''),
   rounds:rounds('Demi-finale','Quarts de finale','Huitièmes de finale','Seizièmes de finale','32es de finale','64es de finale'),
-  table:{M:'J',Z:'G',R:'N',P:'P',CK:'CS'}}),
+  side:'DE',table:{M:'J',Z:'G',R:'N',P:'P',CK:'CS'}}),
  it:make({locale:'it-IT',million:'mln',quote:['«','»'],life:'Vita',nth:(n,f)=>n+(f?'ª':'º'),
   names:months('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre','gen feb mar apr mag giu lug ago set ott nov dic'),
   day:(d,m,y)=>(d==='1'?'1º':d)+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinale','Quarti di finale','Ottavi di finale','Sedicesimi di finale','Trentaduesimi di finale','Primo turno'),
-  table:{M:'G',Z:'V',R:'N',P:'P',CK:'PI'}}),
+  side:'CT',table:{M:'G',Z:'V',R:'N',P:'P',CK:'PI'}}),
  nl:make({locale:'nl-NL',million:'mln.',before:true,quote:['“','”'],life:'Leven',nth:n=>n+'e',
   names:months('januari februari maart april mei juni juli augustus september oktober november december','jan feb mrt apr mei jun jul aug sep okt nov dec'),
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Halve finale','Kwartfinale','Achtste finale','Zestiende finale','Tweede ronde','Eerste ronde'),
-  table:{M:'GS',Z:'W',R:'G',P:'V',CK:'CS'}}),
+  side:'TU',table:{M:'GS',Z:'W',R:'G',P:'V',CK:'CS'}}),
  tr:make({locale:'tr-TR',million:'mn',before:true,tight:true,percent:true,quote:['“','”'],life:'Yaşam',drill:'İdman',nth:n=>n+'.',one:()=>true,ending:ending82,
   names:months('Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık','Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'),
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Yarı final','Çeyrek final','Son 16 turu','Son 32 turu','2. tur','1. tur'),
-  table:{M:'O',Z:'G',R:'B',P:'M',CK:'GYM'}}),
+  side:'İD',table:{M:'O',Z:'G',R:'B',P:'M',CK:'GYM'}}),
  id:make({locale:'id-ID',million:'juta',before:true,tight:true,quote:['“','”'],life:'Hidup',nth:n=>'ke-'+n,one:()=>true,
   names:months('Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember','Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'),
   day:(d,m,y)=>d+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinal','Perempat final','16 besar','32 besar','64 besar','Babak pertama'),
-  table:{M:'MN',Z:'M',R:'S',P:'K',CK:'CS'}})
+  side:'KT',table:{M:'MN',Z:'M',R:'S',P:'K',CK:'CS'}})
 }
 
 return {ending82,grammar78}
@@ -67911,6 +67913,8 @@ function say78(t){
  r=g.dates(r,keep)
  r=r.split(/( [·•] |\n)/).map((p,i)=>i%2||!letter.test(p)?p:g.table[p]??p.replace(/\S.*\S|\S/s,x=>part78(x,g,keep))).join('')
  r=g.figures(r)
+ // At home or away, behind the name of the other club.
+ r=r.replace(/ \(([DW])\)$/,(_,x)=>' ('+g.side[x==='D'?0:1]+')')
  // A kept phrase may hold a kept sum.
  for(let i=0;i<3&&r.includes('\ue000');i++)r=r.replace(/\ue000(.)/g,(_,x)=>kept[x.charCodeAt(0)-0xe100])
  return g.quotes(r)

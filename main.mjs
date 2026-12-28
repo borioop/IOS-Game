@@ -931,15 +931,17 @@ function drawField(){
   }
   $('output').textContent=caption||'Piłka w grze'
 }
+// v88: one frame that fails never stops the match, the next one is asked for all the same.
+function tick(now){try{frame(now)}catch(e){requestAnimationFrame(tick);throw e}}
 function frame(now){
   const dt=picking()?0:Math.max(0,Math.min(.1,(now-last)/1000))
   if(state&&!feed)pace?.seen(now-last)
   last=now
-  if(replay(now)){requestAnimationFrame(frame);return}
+  if(replay(now)){requestAnimationFrame(tick);return}
   // The pitch stands still under the picture, so the phone only has to slide it in.
   if(!joyBox.hidden){
     if(now>=joyEnd){joyBox.hidden=true;advance()}
-    requestAnimationFrame(frame)
+    requestAnimationFrame(tick)
     return
   }
   stepFeed(dt)
@@ -947,7 +949,7 @@ function frame(now){
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)
-    requestAnimationFrame(frame)
+    requestAnimationFrame(tick)
     return
   }
   if(contact?.mark){
@@ -956,7 +958,7 @@ function frame(now){
     closeup(ctx,innerWidth,innerHeight,contact.ball,contact.aim,0,contact,dt)
     strikeFlash(ctx,mark,contact.ball)
     if(mark.age<.16){
-      requestAnimationFrame(frame)
+      requestAnimationFrame(tick)
       return
     }
     finishContact(mark.hit)
@@ -1017,6 +1019,6 @@ function frame(now){
     drawField()
     remember(now)
   }
-  requestAnimationFrame(frame)
+  requestAnimationFrame(tick)
 }
-requestAnimationFrame(frame)
+requestAnimationFrame(tick)

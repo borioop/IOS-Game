@@ -109,6 +109,8 @@ function say78(t){
  r=g.dates(r,keep)
  r=r.split(/( [·•] |\n)/).map((p,i)=>i%2||!letter.test(p)?p:g.table[p]??p.replace(/\S.*\S|\S/s,x=>part78(x,g,keep))).join('')
  r=g.figures(r)
+ // At home or away, behind the name of the other club.
+ r=r.replace(/ \(([DW])\)$/,(_,x)=>' ('+g.side[x==='D'?0:1]+')')
  // A kept phrase may hold a kept sum.
  for(let i=0;i<3&&r.includes('\ue000');i++)r=r.replace(/\ue000(.)/g,(_,x)=>kept[x.charCodeAt(0)-0xe100])
  return g.quotes(r)

@@ -80,3 +80,8 @@ test('v82: capitals of the Turkish and the Dutch alphabet',()=>{
 test('long German names in the cabinet break with a hyphen',()=>{
  assert.match(readFileSync(new URL('./hub.template',import.meta.url),'utf8'),/html\[lang=de\] \.tile52 b\{[^}]*hyphens:auto/)
 })
+test('v88: counters and the marks of home and away speak the language of the phone',()=>{
+ const away={en:'(A)',de:'(A)',es:'(F)',fr:'(E)',it:'(T)',pt:'(F)',nl:'(U)',tr:'(D)',id:'(T)'},home={en:'(H)',de:'(H)',es:'(C)',fr:'(D)',it:'(C)',pt:'(C)',nl:'(T)',tr:'(İ)',id:'(K)'}
+ for(const k in away){set44(k,'EUR');assert.equal(say44('1 · Planty Kraków (W)'),'1 · Planty Kraków '+away[k]);assert.equal(say44('34 · Żyrafa Tychy (D)'),'34 · Żyrafa Tychy '+home[k]);assert.doesNotMatch(say44('Zadanie dnia · 0 z 2'),/ z /)}
+ set44('pl','PLN')
+})

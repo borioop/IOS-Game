@@ -124,7 +124,8 @@ function stand(w,h,edge,venue,academy,tifo) {
     const rail=edge*.72
     c.fillStyle=training?'#175749':village?'#607135':'#1f2749'
     c.fillRect(0,rail,w,edge-rail)
-    if(!training){
+    // Nobody is let in: the terraces stay empty, and so do the cards and the flares.
+    if(!training&&tifo!=='pusto'){
       const rows=village?1:5
       for(let j=0;j<rows;j++)for(let x=0;x<w;x+=5){
         if(village&&random()<.63)continue
