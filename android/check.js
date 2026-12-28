@@ -30,7 +30,9 @@ for(const [what,more] of [['cloud.start'],['cloud.write',{key:'career.1',head:'{
  ['nudge.state'],['nudge.allow'],['nudge.clear'],['store.start'],['store.state'],['store.buy',{id:'pl.borioop.Szatnia.pro'}],['store.done',{number:'x'}],['link.open',{url:'https://example.com/'}],['link.open',{url:'javascript:alert(1)'}],['widget.show',{card:''}],['nic']])
  said[what]=await phone(what,more)
 need(!Object.values(said).includes('CISZA'),'Telefon milczy',said)
-need(said['cloud.start'].none===true&&said['cloud.write']==='failed'&&said['center.start']==='off'&&said['center.report']===false,'Gry Google Play',said)
+// Play Games: no service on this phone, or a service with nobody signed in. Never a mix of both.
+const games=said['cloud.start'].none===true?said['center.start']==='off':said['cloud.start'].works===false&&said['center.start']==='login'
+need(games&&said['cloud.write']==='failed'&&said['center.report']===false,'Gry Google Play',said)
 need(said['nudge.state']==='ask'||before,'Przypomnienia',said)
 need(said['nudge.allow']==='on','Zgoda na przypomnienia',said)
 need(said['store.buy']==='none'&&said['store.done']===false&&said['link.open']===false,'Sklep',said)
