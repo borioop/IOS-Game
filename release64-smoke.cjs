@@ -49,8 +49,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await check('life');await shot('styl',true);await p.locator('.jump33 [data-part=firmy]').tap();await p.waitForTimeout(900);await shot('firmy')
   const firm=p.locator('[data-id^=w35-firm]:enabled').first();await firm.tap();now=await saved();assert.equal(Object.keys(now.firms35||{}).length,1);assert.ok(await p.locator('#part-firmy').count(),'still in the lifestyle')
   // 5. The bars: a level and what is missing to the next one.
-  await p.tap('nav [data-id=profile]');await p.locator('.bars47').scrollIntoViewIfNeeded()
-  const bars=await p.locator('.bars47>div').allInnerTexts();assert.equal(bars.length,8);assert.match(bars[3].replace(/\s+/g,' '),lang==='pl'?/Poziom 0.*3 \/ 10 do poziomu 1/i:/Level 0.*3 \/ 10 to level 1/i);assert.match(bars[0].replace(/\s+/g,' '),lang==='pl'?/Poziom 2.*7 \/ 40 do poziomu 3/i:/Level 2.*7 \/ 40 to level 3/i)
+  await p.tap('nav [data-id=train]');await p.locator('.bars47').scrollIntoViewIfNeeded()
+  const bars=await p.locator('.bars47>div:not(.pano)').allInnerTexts();assert.equal(bars.length,8);assert.match(bars[3].replace(/\s+/g,' '),lang==='pl'?/Poziom 0.*3 \/ 10 do poziomu 1/i:/Level 0.*3 \/ 10 to level 1/i);assert.match(bars[0].replace(/\s+/g,' '),lang==='pl'?/Poziom 2.*7 \/ 40 do poziomu 3/i:/Level 2.*7 \/ 40 to level 3/i)
   await check('bars');await shot('paski')
   // 6. The shop is there before the App Store answers and opens by itself.
   await p.locator('button.cash').tap();await p.waitForSelector('.shop63');assert.equal(await p.locator('.pack63').count(),3);assert.equal(await p.locator('[data-id^=buy63x]:enabled').count(),0)

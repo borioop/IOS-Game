@@ -55,7 +55,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await load(c);assert.equal(await p.locator('.why47').count(),0)
   assert.match(await p.locator('.finalScore .pens47').innerText(),/4 : 3/);if(dir){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:dir+'/report-'+name+'.png'})}
   assert.ok(await wide());
-  c.stage='hub';delete c.report;delete c.story;await load(c);await p.tap('nav [data-id=profile]');await p.locator('.bars47').scrollIntoViewIfNeeded();assert.equal(await p.locator('.bars47>div').count(),8);if(dir)await p.screenshot({path:dir+'/bars-'+name+'.png'})
+  c.stage='hub';delete c.report;delete c.story;await load(c);await p.tap('nav [data-id=train]');await p.locator('.bars47').scrollIntoViewIfNeeded();assert.equal(await p.locator('.bars47>div:not(.pano)').count(),8);if(dir)await p.screenshot({path:dir+'/bars-'+name+'.png'})
   assert.ok(await wide());await x.close()
  }
  await Promise.all([...[[390,844,'gol'],[320,568,'pudlo']].map(tie),...[[390,844,'pl'],[320,568,'en']].map(career)])

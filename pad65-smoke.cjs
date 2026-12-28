@@ -56,9 +56,13 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   const on=p.locator('.mood65.on'),now=await on.boundingBox();assert.equal(await on.locator('b').innerText(),title);assert.ok(Math.abs(now.y-box.y)<60,name+' stays '+box.y+' '+now.y);await shot('styl-po')
   assert.ok((await p.locator('.traits20 .pano,.traits20 .friendly,.traits20').first().innerText()).toLowerCase().includes(title.toLowerCase()))
   await p.reload();await p.tap('nav [data-id=profile]');assert.equal(await p.locator('.mood65.on b').innerText(),title,name+' saved')
-  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.mood65 *,.bars47 *')].every(e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth&&r.left>=0})),name+' cut')
-  assert.equal(await p.locator('.bars47 .gives65').count(),8)
-  if(lang==='en')assert.doesNotMatch(await p.locator('.traits20').innerText()+await p.locator('.bars47').innerText(),/[ąćęłńśźż]/i)
+  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.mood65 *')].every(e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth&&r.left>=0})),name+' cut')
+  if(lang==='en')assert.doesNotMatch(await p.locator('.traits20').innerText(),/[ąćęłńśźż]/i)
+  // v87: the styles of play stand under the trainings.
+  await p.tap('nav [data-id=train]');assert.equal(await p.locator('.bars47 .gives65').count(),8)
+  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.bars47 *')].every(e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth&&r.left>=0})),name+' cut bars')
+  if(lang==='en')assert.doesNotMatch(await p.locator('.bars47').innerText(),/[ąćęłńśźż]/i)
+  await p.tap('nav [data-id=profile]')
   // The banners: one place and one size, four looks.
   const seen={}
   for(const [kind,list] of Object.entries({star:['Poziom gwiazdy · 4','Weteran · 15'],medal:['Gole w meczu · 2'],legend:['Gole w karierze · 1000']})){
