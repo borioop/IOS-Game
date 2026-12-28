@@ -475,6 +475,14 @@ function seek(c){
   }
   finish(c)
 }
+// v88: a player who has just chosen another country may have the old one waiting as the next match.
+// Then nobody stands on the other side, so the calendar moves on to the first match he really plays.
+export function replan88(c){
+  const w=c.world
+  if(!w?.calendar?.length||w.market||w.end||upcoming(c).opponent!=null)return false
+  seek(c)
+  return true
+}
 // Player identities survive promotion and transfers. Replacement ids start a new generation.
 const first='Leon Jan Leo Enzo Kai Noa Luis Hugo Alex Sam Omar Tiago Max Adam Eric Marco Emil Ian Luca Kamil Noah Rui'.split(' ')
 const last='Vega Lindahl Serrano Kłos Renner Pintor Arden Wilk Salgado Itoya Falk Nowacki Katori Dembari Cheng Rossetti Kingsley Foxton Cruzado Melis Castell Satori Kimura Nerini Marinov Solis Novotny Alami Royce Bergman Morita Okoro'.split(' ')

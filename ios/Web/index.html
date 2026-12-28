@@ -69321,6 +69321,14 @@ function seek(c){
   }
   finish(c)
 }
+// v88: a player who has just chosen another country may have the old one waiting as the next match.
+// Then nobody stands on the other side, so the calendar moves on to the first match he really plays.
+function replan88(c){
+  const w=c.world
+  if(!w?.calendar?.length||w.market||w.end||upcoming(c).opponent!=null)return false
+  seek(c)
+  return true
+}
 // Player identities survive promotion and transfers. Replacement ids start a new generation.
 const first='Leon Jan Leo Enzo Kai Noa Luis Hugo Alex Sam Omar Tiago Max Adam Eric Marco Emil Ian Luca Kamil Noah Rui'.split(' ')
 const last='Vega Lindahl Serrano Kłos Renner Pintor Arden Wilk Salgado Itoya Falk Nowacki Katori Dembari Cheng Rossetti Kingsley Foxton Cruzado Melis Castell Satori Kimura Nerini Marinov Solis Novotny Alami Royce Bergman Morita Okoro'.split(' ')
@@ -70062,7 +70070,7 @@ function advance(c){
   return true
 }
 
-return {nationalStart,nations,teamData,academy,team,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,draw27,groupPairs83,firstLeg83,camp83,upcoming,stage88,person63,athlete,leaders,major33,ballon33,combined,standings,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
+return {nationalStart,nations,teamData,academy,team,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,draw27,groupPairs83,firstLeg83,camp83,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,combined,standings,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
 })();
 modules.last63=(()=>{
 // v63: the end of a career and what is ahead. The player may announce the last
@@ -73207,7 +73215,7 @@ const {hash31} = modules.transfers31;
 const {leagues} = modules.season26;
 const {lift35,value35,potential35} = modules.growth35;
 const {matchDay31} = modules.weather;
-const {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40} = modules.world;
+const {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40,replan88} = modules.world;
 const {arcPayment} = modules.memory21;
 const {rememberChoice} = modules.character;
 const {derby38,stake38} = modules.stakes38;
@@ -73436,7 +73444,7 @@ function choose49(c,i){
   if(kind==='stay')w.until=(w.until??c.season+1)+1
   if(kind==='raise')c.salary=raise55(c)
   if(kind==='quitnat')w.quit49=true
-  if(kind==='nation'){const n=nations.indexOf(s.ins?.kraj);if(n>=0){w.nation=tools40.nations[n];c.nationality=n}}
+  if(kind==='nation'){const n=nations.indexOf(s.ins?.kraj);if(n>=0){w.nation=tools40.nations[n];c.nationality=n;replan88(c)}}
   if(kind==='window')s.tips.push({kind:x,season:c.season,...(x==='derby'?{id:clubs49().filter(id=>derby38(w.me,id)).sort((a,b)=>w.power[b]-w.power[a])[0]}:{})})
   got.push(told)
  }
@@ -77395,7 +77403,7 @@ const {leaguePanel,transfer} = modules.league;
 const {leagues,countries} = modules.season26;
 const {names42,names80,names84} = modules.names42;
 const {summerPage40,chronicle40,coach40,styles40} = modules.world40;
-const {worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} = modules.world;
+const {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} = modules.world;
 const {terms,eligibility,negotiate} = modules.contracts;
 const {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} = modules.lang44;
 const {contrast44,kit44} = modules.ease44;
@@ -77515,7 +77523,7 @@ function read(key){
         if(a.winners?.[old80])a.winners=Object.fromEntries(Object.entries(a.winners).map(([k,v])=>[k===old80?new80:k,v]))
       }
     }
-    if(p?.world){strength31(p);home63(p);promise80(p)}
+    if(p?.world){strength31(p);home63(p);promise80(p);replan88(p)}
     if(key.startsWith('ot.szatnia.'))closeSavings65(p)
     if(p?.world&&!p.world.starVersion){
       const w=p.world

@@ -62,7 +62,7 @@ import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
+import {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -182,7 +182,7 @@ function read(key){
         if(a.winners?.[old80])a.winners=Object.fromEntries(Object.entries(a.winners).map(([k,v])=>[k===old80?new80:k,v]))
       }
     }
-    if(p?.world){strength31(p);home63(p);promise80(p)}
+    if(p?.world){strength31(p);home63(p);promise80(p);replan88(p)}
     if(key.startsWith('ot.szatnia.'))closeSavings65(p)
     if(p?.world&&!p.world.starVersion){
       const w=p.world

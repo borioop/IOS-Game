@@ -9,7 +9,7 @@ import {hash31} from './transfers31.mjs'
 import {leagues} from './season26.mjs'
 import {lift35,value35,potential35} from './growth35.mjs'
 import {matchDay31} from './weather.mjs'
-import {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40} from './world.mjs'
+import {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40,replan88} from './world.mjs'
 import {arcPayment} from './memory21.mjs'
 import {rememberChoice} from './character.mjs'
 import {derby38,stake38} from './stakes38.mjs'
@@ -238,7 +238,7 @@ export function choose49(c,i){
   if(kind==='stay')w.until=(w.until??c.season+1)+1
   if(kind==='raise')c.salary=raise55(c)
   if(kind==='quitnat')w.quit49=true
-  if(kind==='nation'){const n=nations.indexOf(s.ins?.kraj);if(n>=0){w.nation=tools40.nations[n];c.nationality=n}}
+  if(kind==='nation'){const n=nations.indexOf(s.ins?.kraj);if(n>=0){w.nation=tools40.nations[n];c.nationality=n;replan88(c)}}
   if(kind==='window')s.tips.push({kind:x,season:c.season,...(x==='derby'?{id:clubs49().filter(id=>derby38(w.me,id)).sort((a,b)=>w.power[b]-w.power[a])[0]}:{})})
   got.push(told)
  }
