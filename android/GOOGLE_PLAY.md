@@ -4,7 +4,7 @@ Kto co robi: **TY** to rzeczy, które Google każe zrobić właścicielowi konta
 
 Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 dni bez przerwy**, zanim Google w ogóle pozwoli wydać grę ([zasady Google](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Dlatego konto i lista testerów są pierwsze. Test wewnętrzny z kroku 5 do tych 14 dni się nie liczy, liczy się dopiero test zamknięty.
 
-## 1. Konto (TY)
+## 1. Konto (TY) · gotowe, Google zatwierdził je 28 grudnia 2026
 
 1. Wejdź na https://play.google.com/console i zaloguj się kontem Google, którego używasz do AdMob.
 2. Wybierz konto **osobiste** (Personal). Konto firmowe wymaga zarejestrowanej firmy i numeru D-U-N-S.
