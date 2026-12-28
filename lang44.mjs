@@ -202,13 +202,15 @@ export function watch44(win){
    else if(x.nodeType===1)for(const a of attributes)if(x.hasAttribute(a))attribute(x,a)
   }
  }
- new win.MutationObserver(list=>{
+ const read=list=>{
   for(const m of list){
    if(m.type==='characterData')text(m.target)
    else if(m.type==='attributes')attribute(m.target,m.attributeName)
    else for(const n of m.addedNodes)if(n.isConnected)tree(n)
   }
- }).observe(doc,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes})
+ }
+ const eye=new win.MutationObserver(read)
+ eye.observe(doc,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes})
  const c=win.CanvasRenderingContext2D?.prototype
  if(c&&!c.said44){
   c.said44=true
@@ -225,6 +227,9 @@ export function watch44(win){
   tree(doc)
  }
  all()
+ // v87: a page that was just drawn speaks its language at once, before anyone measures it.
+ // Safari does not hold the place by itself when a text above gets longer.
+ const now=()=>read(eye.takeRecords())
  // The Polish original of a text node, for the code that saves what it shows.
- return {all,origin:n=>shown.get(n)?.[0]??n.data}
+ return {all,now,origin:n=>shown.get(n)?.[0]??n.data}
 }

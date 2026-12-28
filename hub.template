@@ -1194,7 +1194,7 @@ main>section:has(>form){max-width:1040px}main>section>form{display:block;columns
 .pitch87 .head33 h2{font-size:clamp(25px,7.2cqw,32px);letter-spacing:.25px}
 .pitch87 .part33:not(#part-kadra,#part-firmy) .head33 p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pitch87 .head33:after{content:'';flex:1;height:2px;opacity:.65;background:linear-gradient(90deg,var(--tone),transparent)}
-.pitch87 .choose61{scroll-margin-top:114px;column-span:all}
+.pitch87 .choose61{scroll-margin-top:60px;column-span:all}
 .pitch87 .choose61 .dares43{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .pitch87 .choose61 h2{font-size:23px}
 .pitch87 .part33 :is(.panel87,.track,.starGoal,.bars47,.shirts48,.image38,.traits20,.card26,.joy39,.titles43,.place33){
@@ -1303,6 +1303,7 @@ main.pitch87 .guide[open]>p{font:400 14px/1.5 system-ui;color:var(--soft87);marg
  .pitch87[data-page=club] .jump33{padding-inline:1px}
  .pitch87[data-page=club] .jump33 button{min-width:44px;padding-inline:0;font-size:13px;letter-spacing:0}
  html:not([lang=pl]) .pitch87[data-page=club] .jump33 button{min-width:0;font-size:12px}
+ @media(max-width:319px){.pitch87[data-page=club] .jump33 button{min-width:0;font-size:12px}}
 }
 .pitch87 .brief87 .rail .product:has(.facts87){background:var(--cell87)}
 .pitch87 .part33 .sense50{overflow:hidden;border:1px solid var(--edge87);border-radius:12px;background:var(--card87)}

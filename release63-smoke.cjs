@@ -38,9 +38,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const fits=async at=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,at+' '+width)
   const shot=async n=>{await fits(n);if(dir)await p.screenshot({path:dir+'/'+n+width+'.png',fullPage:true})}
   await load(hub)
-  // The profile: six chapters, records before numbers, the bar jumps to a chapter.
+  // The profile: five chapters since growth stands under the trainings, records before numbers, the bar jumps to a chapter.
   await p.tap('nav [data-id=profile]')
-  assert.equal(await p.locator('.jump33 button').count(),6)
+  assert.equal(await p.locator('.jump33 button').count(),5)
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>e.id.slice(5))),['charakter','ludzie','liczby','rekordy','gablota'])
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 button')].map(e=>e.dataset.part)),['charakter','ludzie','liczby','rekordy','gablota'])
   await shot('profil')

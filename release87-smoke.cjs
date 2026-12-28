@@ -45,6 +45,10 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // 7. The cards of a sponsor and of the staff: a photo in every one, no empty strip.
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.product:has(.facts87)')].filter(c=>{const h=e=>c.querySelector(e).getBoundingClientRect().height;return h('.offerPic')<123||Math.abs(c.getBoundingClientRect().height-2-h('.offerPic')-h('.facts87')-h('.primary'))>2}).map(c=>c.innerText)),[],name+' sponsor cards')
   await p.locator('.brief87').first().scrollIntoViewIfNeeded();await shot('sponsorzy')
+  // 8. A choice leaves the page where it was, also without the help of the browser (Safari gives none).
+  await p.addStyleTag({content:'*{overflow-anchor:none!important}'});await go('club');await p.evaluate(()=>document.querySelector('.doors66').scrollIntoView({block:'center'}));await p.waitForTimeout(150)
+  const place=()=>p.evaluate(()=>document.querySelector('.doors66').getBoundingClientRect().top),was=await place()
+  for(const d of ['nauka','druzyna','bliscy']){await p.locator('.doors66 [data-id=eve66'+d+']').evaluate(b=>b.click());await p.waitForTimeout(120);assert.ok(Math.abs(await place()-was)<2,name+' jumps after '+d+': '+was+' '+await place())}
   await x.close()
  }))
  assert.deepEqual(errors,[]);await b.close();console.log('v87 ok')

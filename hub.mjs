@@ -599,8 +599,9 @@ function stay65(){
   const folds=new Map(folds87().map(([key,d])=>[key,d.open]))
   const rails=Array.from(root.querySelectorAll('.rail'),el=>el.scrollLeft),path=[]
   for(let e=from;e&&e!==root;e=parent65(e)){
-    const r=e.getBoundingClientRect()
-    path.unshift({kind:kind65(e),at:e===part?0:kids65(parent65(e)).filter(x=>kind65(x)===kind65(e)).indexOf(e),top:r.top,height:r.height})
+    // A pressed button is drawn a little smaller: its place is measured as if nobody touched it.
+    const r=e.getBoundingClientRect(),less=getComputedStyle(e).transform==='none'?0:(e.offsetHeight-r.height)/2
+    path.unshift({kind:kind65(e),at:e===part?0:kids65(parent65(e)).filter(x=>kind65(x)===kind65(e)).indexOf(e),top:r.top-less,height:r.height+2*less})
     if(e===part)break
   }
   return ()=>{
@@ -618,7 +619,8 @@ function stay65(){
     const r=el.getBoundingClientRect(),edge=Math.max(0,...['header','.jump33'].map(q=>root.querySelector(q)).filter(x=>x&&['sticky','fixed'].includes(getComputedStyle(x).position)).map(x=>x.offsetHeight))+(root.querySelector('.jump33')?root.querySelector('header')?.offsetHeight||0:0)+8
     // The same place on the screen. A card that lost its tiles comes down until it is seen again.
     const seen=Math.min(innerHeight*.7,edge+r.height),place=was.height-r.height>30?Math.max(was.top,seen-r.height):was.top
-    scrollTo(0,Math.max(0,scrollY+r.top-place))
+    // Less than a pixel is only rounding: corrected, the page crept a little at every tap.
+    if(Math.abs(r.top-place)>=1)scrollTo(0,Math.max(0,scrollY+r.top-place))
     // And the chapter still fills most of the screen, so the next one never looks like the answer.
     const end=next&&was.height-r.height>30?innerHeight*.8-next.getBoundingClientRect().bottom:0
     if(end>0)scrollTo(0,Math.max(0,scrollY-end))
@@ -634,7 +636,10 @@ function bar33(){
   const tabs=[...bar.children],parts=tabs.map(b=>root.querySelector('#part-'+b.dataset.part))
   let lock=0
   // The dot of a chapter leads to the new thing itself and goes out there.
-  const mark=i=>tabs.forEach((b,k)=>{if(k===i&&at86&&b.classList.contains('dot86')){b.classList.remove('dot86');at86.part=null}b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
+  // v87: the first chapter is current as soon as the page opens, so its dot waits for a tap
+  // or until the new thing has come into sight.
+  const seen=part=>{const news=[...part.querySelectorAll('mark.tag68')],low=root.querySelector('nav')?.getBoundingClientRect().top||innerHeight;return scrollY>0&&(!news.length||news.some(m=>{const r=m.getBoundingClientRect();return r.height&&r.bottom<=low&&r.top>=bar.getBoundingClientRect().bottom}))}
+  const mark=(i,tap)=>tabs.forEach((b,k)=>{if(k===i&&at86&&b.classList.contains('dot86')&&(tap||seen(parts[k]))){b.classList.remove('dot86');at86.part=null}b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
   const line=()=>bar.getBoundingClientRect().bottom+innerHeight*.18
   spy33=()=>{
     if(performance.now()<lock)return
@@ -646,7 +651,7 @@ function bar33(){
     const still=matchMedia('(prefers-reduced-motion:reduce)').matches
     lock=performance.now()+(still?0:700)
     const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button')
-    mark(i)
+    mark(i,true)
     ;(fresh||parts[i]).scrollIntoView({behavior:still?'auto':'smooth',block:fresh?'center':'start'})
   })
   spy33()
@@ -1762,6 +1767,7 @@ function draw(){
   root.querySelector('.clubNav .current')?.setAttribute('aria-current','page')
   for(const tab of root.querySelectorAll('.jump33 button'))tab.setAttribute('aria-controls','part-'+tab.dataset.part)
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
+  page44?.now()
   columns65(root)
   bar33()
   scrollTo(0,0)
