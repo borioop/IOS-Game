@@ -134,7 +134,8 @@ Kategoria w sklepie: **Gra → Sportowe**. Te odpowiedzi to moja propozycja, pod
 4. TY: edytuj właściwości → włącz **Zapisane gry** (Google włącza je do 24 godzin) i dodaj wszystkie języki gry: pl-PL, es-ES, es-419, pt-BR, de-DE, fr-FR, it-IT, nl-NL, tr-TR, id. Bez nich Google odrzuca nazwy rankingów i osiągnięć (sprawdzone: „The locale pl-PL … is not supported”). Na tym samym ekranie: nazwa, opis po angielsku, kategoria Sportowe, ikona 512×512 i grafika 1024×500 (te same co na stronie gry); bez nich projektu nie da się opublikować. Zapisane gry i te pola: zrobione 29 grudnia 2026. Firebase i Recall niepotrzebne.
 5. TY: osiągnięcia → import → plik ZIP ode mnie → zapisz jako wersję roboczą. Zrobione 29 grudnia 2026: 44 osiągnięcia, 1000 punktów, 11 języków, wszystkie z obrazkiem (sprawdzone na serwerze Google).
 6. JA: `node android/games.mjs link <folder> <numer projektu>` dodaje cztery rankingi i wpisuje numery do gry. Potem nowa wersja gry. Zrobione 29 grudnia 2026, wersja 8803 (dla wszystkich: 8804).
-7. TY: dodaj ścieżkę testu zamkniętego do testerów usług gier, a przed premierą opublikuj projekt w **Konfiguracja i zarządzanie → Publikowanie**.
+7. TY: **Konfiguracja → Sprawdź i opublikuj**. Zrobione 29 grudnia 2026: 44 osiągnięcia i 4 rankingi opublikowane (sprawdzone na serwerze Google), więc testerów nie trzeba osobno dopisywać. Każda późniejsza zmiana osiągnięć wymaga ponownej publikacji.
+8. Do sprawdzenia na prawdziwym telefonie: logowanie, osiągnięcie po meczu i kariera przeniesiona na drugi telefon.
 
 Źródła: https://developer.android.com/games/pgs/console/setup i https://developer.android.com/games/pgs/console/enable-features
 
