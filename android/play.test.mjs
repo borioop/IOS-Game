@@ -7,7 +7,9 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {pass} from './google.mjs'
 import {full,short,title,pictures,tongues,pages} from './page.mjs'
-import {page,sell,send,goods} from './play.mjs'
+import {page,sell,send,goods,closed} from './play.mjs'
+import {again} from './google.mjs'
+import {csv,rows,kinds} from './safety.mjs'
 import {sheets,zip,link} from './games.mjs'
 import {awards57,tables57} from '../center57.mjs'
 const here=p=>new URL(p,import.meta.url)
@@ -91,4 +93,27 @@ test('a new app takes a draft when Google refuses a finished release', async () 
   assert.equal(await send(ask, new Uint8Array(2), 'internal'), 7001)
   assert.deepEqual(seen, ['completed', 'draft'])
   await assert.rejects(send(async url => { if (url.endsWith('/edits')) return {id: 'e'}; throw Error('inny błąd') }, new Uint8Array(2)), /inny błąd/)
+})
+test('the closed test gets a draft of a version Google already has',async()=>{
+  const seen=[]
+  await closed(async(url,method='GET',body)=>{seen.push([method,url.split('/onetouch/')[0].split('applications/pl.borioop.onetouch')[1],body]);return {id:'7'}},'8701')
+  assert.deepEqual(seen.map(x=>x[0]+' '+x[1]),['POST /edits','PUT /edits/7/tracks/alpha','POST /edits/7:commit'])
+  const [r]=seen[1][2].releases;assert.deepEqual([r.versionCodes,r.status,r.releaseNotes.length],[['8701'],'draft',11])
+})
+test('a short break at Google is waited out, a refusal is not',async()=>{
+  let n=0
+  assert.equal(await again(async()=>{if(++n<3)throw Object.assign(Error('x'),{status:503});return n},undefined,0),3)
+  n=0;await assert.rejects(again(async()=>{n++;throw Object.assign(Error('no'),{status:403})},undefined,0),/no/);assert.equal(n,1)
+  n=0;await assert.rejects(again(async()=>{n++;throw Object.assign(Error('x'),{status:503})},undefined,0));assert.equal(n,6)
+})
+test('the data safety table answers every question about every kind of data once',()=>{
+  const all=rows(),lines=csv().trim().split('\n')
+  assert.equal(new Set(all.map(r=>r[0]+r[1])).size,all.length);assert.equal(lines.length,all.length+1);assert.ok(lines.every(l=>l.split(',').length===5))
+  for(const [,kind,collect,share] of kinds){
+    const mine=all.filter(r=>r[0].startsWith('PSL_DATA_USAGE_RESPONSES:'+kind+':')),of=q=>mine.filter(r=>r[0].endsWith(q)).length
+    assert.equal(of('DATA_USAGE_COLLECTION_PURPOSE'),collect.length);assert.equal(of('DATA_USAGE_SHARING_PURPOSE'),share.length)
+    assert.equal(of('DATA_USAGE_USER_CONTROL'),1);assert.equal(of('COLLECTION_AND_SHARING'),share.length?2:1)
+  }
+  // The same kinds of data as in the guide for the owner.
+  assert.match(readFileSync(here('GOOGLE_PLAY.md'),'utf8'),/Przybliżona[^]*Interakcje[^]*Dzienniki awarii, Diagnostyka[^]*Identyfikatory urządzenia[^]*Identyfikatory użytkownika[^]*Inne działania/)
 })

@@ -72,9 +72,11 @@ bash android/sign.sh <folder z kluczem> <rozpakowany android.zip> <folder na wyn
 node android/play.mjs <folder z google.json> send <folder na wynik>/one-touch.aab internal
 node android/play.mjs <folder z google.json> page
 node android/play.mjs <folder z google.json> goods
+node android/play.mjs <folder z google.json> safety
+node android/play.mjs <folder z google.json> closed 8701
 ```
 
-Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty w 12 językach (`android/page.mjs`) i grafiki w dziesięciu językach (`appstore/play`), a czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
+Pierwsza linia podpisuje grę, druga ją wysyła, trzecia wstawia teksty w 12 językach (`android/page.mjs`) i grafiki w dziesięciu językach (`appstore/play`), czwarta tworzy One Touch Pro i trzy paczki z cenami jak w App Store, piąta wysyła formularz „Bezpieczeństwo danych”, a szósta robi z wgranej już paczki szkic testu zamkniętego. Paczkę buduje `.github/workflows/android.yml` i po udanych testach na emulatorach odkłada ją jako `android.zip` w szkicu wydania, którego nikt poza właścicielem nie widzi. Dopóki aplikacja jest nowa, Google przyjmuje od programu tylko szkic wersji, więc ostatni przycisk publikacji naciskasz TY.
 
 Numer wersji (`versionCode` w `app/build.gradle.kts`) musi być wyższy przy każdej wysyłce. Pierwsza wysyłka: 8701, z 210 reprezentacjami do wyboru. Opisy w `android/page.mjs` już o nich mówią.
 
@@ -103,7 +105,7 @@ Play Console → **Zasady i programy → Zawartość aplikacji**.
 | Udostępnianie lokalizacji innym | Nie |
 | Zakupy cyfrowe | Tak |
 
-**Bezpieczeństwo danych**. Gra niczego nie zbiera sama. Wpisujemy to, co robią zestawy Google: [reklamy](https://developers.google.com/admob/android/privacy/play-data-disclosure) i [Gry Google Play](https://developer.android.com/games/pgs/data-collection). Przed zapisaniem porównaj z tymi stronami, bo Google je zmienia.
+**Bezpieczeństwo danych** (wysyła program, `android/safety.mjs`; Google sprawdza odpowiedzi od razu). Gra niczego nie zbiera sama. Wpisujemy to, co robią zestawy Google: [reklamy](https://developers.google.com/admob/android/privacy/play-data-disclosure) i [Gry Google Play](https://developer.android.com/games/pgs/data-collection). Przed kolejną wysyłką porównaj z tymi stronami, bo Google je zmienia.
 
 - Czy aplikacja zbiera lub udostępnia dane: **Tak**. Szyfrowane podczas przesyłania: **Tak**. Zakładanie konta w aplikacji: **Nie**. Dane można usunąć na żądanie: **Nie** (nie mamy serwera ani kopii danych).
 

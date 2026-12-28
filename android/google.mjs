@@ -16,13 +16,21 @@ export async function pass(key,send=fetch,now=Date.now()){
   if(!r.ok)throw Error('Google nie przyjął klucza: '+(j.error_description||j.error||r.status))
   return j.access_token
 }
+// Google is sometimes away for a moment. What may be said twice without harm is said again.
+export const away=e=>[429,500,502,503].includes(e.status)
+export async function again(work,may=away,pause=2000,times=6){
+  for(let n=1;;n++)try{return await work()}catch(e){
+    if(n===times||!may(e))throw e
+    await new Promise(r=>setTimeout(r,pause*n))
+  }
+}
 // ask(address,method,body): a body of bytes goes as it is, everything else as JSON.
-export async function client(dir,send=fetch){
+export async function client(dir,send=fetch,pause){
   const key=JSON.parse(readFileSync(join(dir,'google.json'),'utf8')),token=await pass(key,send)
-  return async(url,method='GET',body,type='application/json')=>{
+  return(url,method='GET',body,type='application/json')=>again(async()=>{
     const raw=body instanceof Uint8Array,r=await send(url,{method,headers:{authorization:'Bearer '+token,...(body?{'content-type':type}:{})},body:body?raw?body:JSON.stringify(body):undefined})
     const text=await r.text(),j=text?JSON.parse(text):{}
     if(!r.ok)throw Object.assign(Error(method+' '+new URL(url).pathname.split('/').slice(-3).join('/')+': '+(j.error?.message||r.status)),{status:r.status})
     return j
-  }
+  },e=>method!=='POST'&&away(e),pause)
 }
