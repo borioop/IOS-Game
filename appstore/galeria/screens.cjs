@@ -9,8 +9,8 @@ const web=process.env.WEB||join(__dirname,'../../ios/Web')
 ;(async()=>{
  const {star,young,spell,rival}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team}=await import('../../world.mjs')
  const {season55}=await import('../../record55.mjs'),{negotiate}=await import('../../contracts.mjs'),{stake38}=await import('../../stakes38.mjs'),{resume}=await import('../../career.mjs'),{moments38}=await import('../../voice38.mjs')
- // Long Dutch names of trophies break at a syllable, with a hyphen.
- const soft=()=>{for(const b of document.querySelectorAll('.tile52 b'))b.textContent=b.textContent.replace('Landencompetitie','Landencompe\u00adtitie').replace('Publiekslieveling','Publieks\u00adlieveling')}
+ // Long names in narrow tiles break at a syllable, with a hyphen.
+ const soft=()=>{const long=[['Landencompetitie','Landencompe\u00adtitie'],['Publiekslieveling','Publieks\u00adlieveling'],['Spelletjesavond','Spelletjes\u00adavond'],['Capocannoniere','Capocanno\u00adniere']];for(const b of document.querySelectorAll('.tile52 b,.ways37 *'))for(const t of b.childNodes)if(t.nodeType===3)for(const [a,z] of long)t.data=t.data.replace(a,z)}
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
@@ -21,17 +21,19 @@ const web=process.env.WEB||join(__dirname,'../../ios/Web')
   const base=star(name),veteran=star(name,8,4,8),kid=young(name,3),still=async()=>{for(let y=-1,n;y!==(n=await p.evaluate(()=>scrollY));y=n)await p.waitForTimeout(350)}
   const shot=async(n,c,act)=>{
    if(only&&!only.test(n))return
-   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));if(lang==='nl')await p.evaluate(soft);await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png'),style:'.primary:before,[data-id=kickoff]:before{display:none!important}'});console.log('ok',lang,n)}
+   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));await p.evaluate(soft);await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png'),style:'.primary:before,[data-id=kickoff]:before{display:none!important}'});console.log('ok',lang,n)}
    catch(e){console.log(lang,n,e.message.split('\n')[0])}
   }
   // A place on the page put under the top edge, or under the bar of the club.
   const to=(s,gap=70)=>p.evaluate(([s,gap])=>{const e=[...document.querySelectorAll(s)][0];if(!e)throw Error('no '+s);scrollTo({top:e.getBoundingClientRect().top+scrollY-gap,behavior:'instant'})},[s,gap])
+  // The first card right under the bar of the club, also when the page has grown in the meantime.
+  const under=async s=>{for(let i=0;i<4;i++){const off=await p.evaluate(s=>{const bar=document.querySelector('[data-part]').parentElement.getBoundingClientRect().bottom,d=Math.round(document.querySelector(s).getBoundingClientRect().top-bar-12);if(Math.abs(d)>2)scrollBy({top:d,behavior:'instant'});return d},s);if(Math.abs(off)<=2)return;await p.waitForTimeout(400)}}
   const part=id=>async()=>{await p.tap('nav [data-id=club]');await p.waitForTimeout(250);await p.tap('[data-part='+id+']');await p.waitForTimeout(500)}
   const page=(id,s,gap)=>async()=>{await p.tap('nav [data-id='+id+']');await p.waitForTimeout(350);if(s)await to(s,gap)}
   await shot('szatnia',base);await shot('start',kid)
   for(const n of ['cele','umowa','rola','kadra','relacje','zycie','finanse'])await shot(n,base,part(n))
   await shot('ludzie',base,async()=>{await part('relacje')();await to('.ties33',150)})
-  await shot('dom',base,async()=>{await part('zycie')();await to('.person37',150)})
+  await shot('dom',base,async()=>{await part('zycie')();await still();await under('.person37')})
   const near=structuredClone(base),{t}=season55(near);t.stats[near.world.me+'.0'][0]=Math.max(t.stats[near.world.me+'.0'][0],24)
   await shot('rekordy',near,async()=>{await part('cele')();await p.evaluate(()=>{const e=document.querySelector('.marks55').previousElementSibling;scrollTo({top:e.getBoundingClientRect().top+scrollY-64,behavior:'instant'})})})
   await shot('trening',base,page('train'));await shot('sklep',base,page('shop'));await shot('profil',base,page('profile'))
