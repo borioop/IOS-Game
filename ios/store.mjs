@@ -48,7 +48,7 @@ export async function pictures(ask,place,locale,send,say){
   return added
 }
 // The draft keeps its page open to changes also once it lies in a submission not yet sent.
-const open=s=>['PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW'].includes(s)
+const open=s=>['PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED'].includes(s)
 export async function fill(ask,app,send=fetch,say=()=>{}){
   const version=(await ask('v1/apps/'+app+'/appStoreVersions?limit=10')).data.find(v=>open(v.attributes.appVersionState))
   const info=(await ask('v1/apps/'+app+'/appInfos')).data.find(v=>open(v.attributes.state))
