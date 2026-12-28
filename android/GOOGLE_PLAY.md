@@ -25,17 +25,18 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 | Pole | Odpowiedź |
 |---|---|
 | Nazwa | One-Touch: Football Career |
+| Nazwa pakietu (jeśli formularz o nią pyta) | `pl.borioop.onetouch`, co do litery. [Nie da się jej potem zmienić](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en) |
 | Język domyślny | English (United States) |
 | Aplikacja czy gra | Gra |
 | Bezpłatna czy płatna | Bezpłatna |
-| Oświadczenia | zaznacz oba |
+| Oświadczenia | zaznacz wszystkie |
 
 ## 4. Klucz dla mnie (TY)
 
 1. Wejdź na https://console.cloud.google.com, u góry **Nowy projekt**, nazwa `One Touch`.
 2. W wyszukiwarce u góry znajdź i włącz (**Enable**) kolejno: `Google Play Android Developer API`, `Google Play Game Services Publishing API`, `Google Play Games Services API`.
 3. **IAM i administracja → Konta usługi → Utwórz konto usługi**, nazwa `wydawca`, dalej, gotowe.
-4. Kliknij utworzone konto → **Klucze → Dodaj klucz → Utwórz nowy klucz → JSON**. Pobierze się plik.
+4. Kliknij utworzone konto → **Klucze → Dodaj klucz → Utwórz nowy klucz → JSON**. Pobierze się plik. Gdyby Google odmówił, bo tworzenie kluczy jest wyłączone, zrób zrzut ekranu i napisz do mnie.
 5. Skopiuj adres konta usługi (kończy się na `gserviceaccount.com`).
 6. Play Console → **Użytkownicy i uprawnienia → Zaproś nowych użytkowników**, wklej ten adres, dodaj aplikację One-Touch i zaznacz wszystkie uprawnienia aplikacji. Zaproś.
 7. Wyślij mi pobrany plik w rozmowie, tak jak wcześniej klucz Apple. Nie wysyłaj go nikomu innemu.
@@ -47,7 +48,7 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 1. Play Console → **Testuj i publikuj → Test wewnętrzny → Utwórz nową wersję**.
 2. Przy pytaniu o podpisywanie zostaw domyślne podpisywanie przez Google.
 3. Przeciągnij plik `one-touch.aab`, który dostałeś ode mnie. **Dalej → Zapisz i opublikuj**.
-4. W zakładce **Testerzy** dodaj swój adres Google i kogoś z Androidem. Te same adresy wpisz od razu w **Testowanie licencji** (krok 8, punkt 3), żeby zakupy były próbne.
+4. W zakładce **Testerzy** wpisz adres na opinie `contact@one-touch-game.pl` i dodaj swój adres Google i kogoś z Androidem. Te same adresy wpisz od razu w **Testowanie licencji** (krok 8, punkt 3), żeby zakupy były próbne.
 
 Resztę robię JA:
 
@@ -127,7 +128,7 @@ Testerzy zawsze widzą reklamy próbne. Prawdziwe włącza dopiero `-Padverts=re
 
 1. **Testuj i publikuj → Test zamknięty**, ścieżka Alpha, kraje: wszystkie.
 2. **Testerzy → Utwórz listę e-mailową**: co najmniej 12 osób z telefonem z Androidem, lepiej 15–20, bo ktoś zawsze wypadnie. Potrzebny jest adres ich konta Google. Muszą to być prawdziwe osoby, które naprawdę grają. Google patrzy, czy testerzy używają gry, i potrafi odmówić, gdy test był tylko na papierze, więc kilka kont założonych przez jedną osobę to za duże ryzyko.
-3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup). Zrób to samo ze swoim adresem przed testem wewnętrznym.
+3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. [Według Google](https://support.google.com/googleplay/android-developer/answer/6062777?hl=en): Zarządzaj kontem → ustawienia aplikacji Play → ustawienia zarabiania → Testowanie licencji. Właściciel konta jest takim testerem zawsze. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup). Zrób to samo ze swoim adresem przed testem wewnętrznym.
 4. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy. Kto wypisze się i wróci, liczy swoje 14 dni od nowa. W dniu wniosku nadal musi być zapisanych co najmniej 12 osób.
    Gotowa wiadomość do wklejenia:
 
