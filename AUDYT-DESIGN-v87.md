@@ -83,3 +83,12 @@ Nowe teksty są przetłumaczone na dziewięć języków. Pasek działów Klubu r
 **Skrót do nowości w szatni · wdrożony.** Kafelek stoi w miejscu dawnej sesji zdjęciowej, na przykład „Cieszynka · Nowa”. Pojawia się tylko wtedy, gdy naprawdę coś doszło, prowadzi wprost do nowej rzeczy i znika po obejrzeniu. Nowe towary pokazuje wskaźnik „Styl życia”, więc nie ma dwóch skrótów do tego samego miejsca.
 
 **Rozwój pod treningami · wdrożony.** Trening odpowiada na pytanie „jak rosnę”: ćwiczenia, następna gwiazda, zdrowie, styl gry. Profil odpowiada „kim jestem”: charakter, historia, liczby, rekordy, medale. Po treningu od razu widać, co się zmieniło, a Profil jest krótszy.
+
+## 7. Co wykryły pełne testy na koniec
+
+| Gdzie | Co było nie tak | Skąd | Teraz |
+|---|---|---|---|
+| Wolny wieczór i inne wybory | Po wyborze strona przesuwała się o 70–160 px w językach innych niż polski | Starsze niż nowy wygląd; dotyczyło przeglądarek, które same nie pilnują miejsca, a tak działa Safari | Strona stoi w miejscu w każdym języku |
+| Wyzwanie sezonu na telefonie 320 px | Skrót z szatni zatrzymywał stronę 54 px za wcześnie, więc pierwszy przycisk uciekał poniżej ekranu | Nowy wygląd | Strona staje tuż pod paskiem działów. Od 375 px przycisk widać od razu, na 320 px trzeba lekko przesunąć, tak jak w paczce 86 |
+| Klub przy bardzo dużych literach | Pasek działów wystawał za ekran o 9 px | Nowy wygląd | Mieści się |
+| Kropka na „Charakter” | Gasła od razu po wejściu na Profil, bo to teraz pierwszy dział | Przeniesienie „Rozwoju” | Świeci, aż zobaczysz nową rzecz albo dotkniesz działu |
