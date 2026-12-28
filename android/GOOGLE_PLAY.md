@@ -63,7 +63,7 @@ Przy zakupach w grze Google [pokazuje graczom pełny adres](https://support.goog
 1. Play Console → **Testuj i publikuj → Test wewnętrzny → Utwórz nową wersję**.
 2. Przy pytaniu o podpisywanie zostaw domyślne podpisywanie przez Google.
 3. Przeciągnij plik `one-touch.aab`, który dostałeś ode mnie. **Dalej → Zapisz i opublikuj**.
-4. W zakładce **Testerzy** wpisz adres na opinie `contact@one-touch-game.pl` i dodaj swój adres Google i kogoś z Androidem. Te same adresy wpisz od razu w **Testowanie licencji** (krok 8, punkt 3), żeby zakupy były próbne.
+4. W zakładce **Testerzy** wpisz adres na opinie `contact@one-touch-game.pl` i dodaj **tylko swój adres Google**, telefon z Androidem nie jest do tego potrzebny. **Znajomych tu nie dodawaj:** kto dołączy do testu wewnętrznego, [nie może być w teście zamkniętym](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en), a tylko zamknięty liczy się do 12 osób i 14 dni.
 
 Resztę robię JA:
 
@@ -143,7 +143,7 @@ Testerzy zawsze widzą reklamy próbne. Prawdziwe włącza dopiero `-Padverts=re
 
 1. **Testuj i publikuj → Test zamknięty**, ścieżka Alpha, kraje: wszystkie.
 2. **Testerzy → Utwórz listę e-mailową**: co najmniej 12 osób z telefonem z Androidem, lepiej 15–20, bo ktoś zawsze wypadnie. Potrzebny jest adres ich konta Google. Muszą to być prawdziwe osoby, które naprawdę grają. Google patrzy, czy testerzy używają gry, i potrafi odmówić, gdy test był tylko na papierze, więc kilka kont założonych przez jedną osobę to za duże ryzyko.
-3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. [Według Google](https://support.google.com/googleplay/android-developer/answer/6062777?hl=en): Zarządzaj kontem → ustawienia aplikacji Play → ustawienia zarabiania → Testowanie licencji. Właściciel konta jest takim testerem zawsze. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup). Zrób to samo ze swoim adresem przed testem wewnętrznym.
+3. **Zanim ktokolwiek zagra:** w ustawieniach Play Console (całe konto, nie aplikacja) znajdź **Testowanie licencji** i dodaj te same adresy. [Według Google](https://support.google.com/googleplay/android-developer/answer/6062777?hl=en): Zarządzaj kontem → ustawienia aplikacji Play → ustawienia zarabiania → Testowanie licencji. Właściciel konta jest takim testerem zawsze. Bez tego zakupy w wersji testowej kosztują testerów [prawdziwe pieniądze](https://developer.android.com/google/play/billing/test/setup).
 4. Wyślij im link **Dołącz przez internet**. Każda osoba klika „Zostań testerem”, instaluje grę z Google Play i zostaje zapisana przez 14 dni bez przerwy. Kto wypisze się i wróci, liczy swoje 14 dni od nowa. W dniu wniosku nadal musi być zapisanych co najmniej 12 osób.
    Gotowa wiadomość do wklejenia:
 
