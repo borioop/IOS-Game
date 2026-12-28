@@ -5,8 +5,9 @@ import {languages} from '../ios/languages.mjs'
 import {texts} from '../ios/store.mjs'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
 // Pictures, purchases and news come in all the languages of the game.
-export const tongues=[['en-US','en'],['pl-PL','pl'],['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it'],['nl-NL','nl'],['tr-TR','tr'],['id','id']]
-// The languages of the page. Google shows the pictures of en-US on the page in en-GB.
+export const tongues=[['en-GB','en'],['en-US','en'],['pl-PL','pl'],['es-ES','es'],['es-419','es'],['pt-BR','pt'],['de-DE','de'],['fr-FR','fr'],['it-IT','it'],['nl-NL','nl'],['tr-TR','tr'],['id','id']]
+// The languages of the page. The main one is en-GB, as in the App Store: whoever has no page
+// in the own language sees "Football Career"; only American English says "Soccer Career".
 export const pages=[['en-US','en-US'],['pl-PL','pl'],['en-GB','en'],['de-DE','de-DE'],['fr-FR','fr-FR'],['es-ES','es-ES'],['es-419','es-MX'],['it-IT','it'],['pt-BR','pt-BR'],['nl-NL','nl-NL'],['tr-TR','tr'],['id','id']]
 // The same names as in the App Store.
 export const title=lang=>languages.find(l=>l.locale===lang)?.name||texts().find(l=>l.locale===({en:'en-GB'}[lang]||lang)).name
@@ -51,7 +52,7 @@ export function full(lang){
   return told.split(/\n\n/).map(p=>p.startsWith(phones[lang][0])?phones[lang][1]:p).join('\n\n')
 }
 // The policy, the site and the address everyone may see.
-export const details={defaultLanguage:'en-US',contactEmail:'contact@one-touch-game.pl',contactWebsite:'https://one-touch-game.pl'}
+export const details={defaultLanguage:'en-GB',contactEmail:'contact@one-touch-game.pl',contactWebsite:'https://one-touch-game.pl'}
 // kind in Google Play → files in appstore/play
 export const pictures=lang=>({
   icon:['ikona.png'],featureGraphic:['baner-'+lang+'.jpg'],

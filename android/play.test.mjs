@@ -98,7 +98,7 @@ test('the closed test gets a draft of a version Google already has',async()=>{
   const seen=[]
   await closed(async(url,method='GET',body)=>{seen.push([method,url.split('/onetouch/')[0].split('applications/pl.borioop.onetouch')[1],body]);return {id:'7'}},'8701')
   assert.deepEqual(seen.map(x=>x[0]+' '+x[1]),['POST /edits','PUT /edits/7/tracks/alpha','POST /edits/7:commit'])
-  const [r]=seen[1][2].releases;assert.deepEqual([r.versionCodes,r.status,r.releaseNotes.length],[['8701'],'draft',11])
+  const [r]=seen[1][2].releases;assert.deepEqual([r.versionCodes,r.status,r.releaseNotes.length],[['8701'],'draft',tongues.length])
 })
 test('our own adverts are ready for the store and testers keep the demo ones',()=>{
   const c=Object.fromEntries(readFileSync(here('codes.properties'),'utf8').split('\n').filter(l=>/^[a-z]/.test(l)).map(l=>l.split('='))),pub=readFileSync(here('../docs/app-ads.txt'),'utf8').match(/pub-\d{16}/)[0]
