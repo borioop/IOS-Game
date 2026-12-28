@@ -16,7 +16,7 @@ Najdłużej trwa krok 8. Nowe konto osobiste musi mieć **12 testerów przez 14 
 
 ## 2. Płatności (TY)
 
-**Ustawienia → Profil płatności**: utwórz profil sprzedawcy i podaj **polskie konto w złotych** (IBAN od `PL`). Konta w euro z IBAN-em od `LT` Google przy polskim profilu nie przyjmuje, inaczej niż Apple. W Revolucie numer jest w szczegółach konta w złotych. Bez tego nie da się dodać zakupów. Przy okazji zapisz się do programu z niższą prowizją, jeśli Play Console go zaproponuje.
+**Ustawienia → Profil płatności**: utwórz profil sprzedawcy i podaj **polskie konto w złotych** (IBAN od `PL`). Konta w euro z IBAN-em od `LT` Google przy polskim profilu nie przyjmuje, inaczej niż Apple. W Revolucie numer jest w szczegółach konta w złotych. Kod SWIFT też musi być polski: jego piąta i szósta litera to kraj, więc `REVOLT21` (`LT`, Litwa) nie przejdzie nawet z polskim numerem. [Zasada Google](https://support.google.com/adsense/answer/6025222?hl=en). Najpewniejsze jest zwykłe konto w polskim banku. Bez tego nie da się dodać zakupów. Przy okazji zapisz się do programu z niższą prowizją, jeśli Play Console go zaproponuje.
 
 Publiczny profil sprzedawcy, gdy nie ma się firmy:
 
