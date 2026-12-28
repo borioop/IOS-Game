@@ -20,7 +20,7 @@ import {round52,missed52} from './gala52.mjs'
 import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {guests83,short83} from './nations83.mjs'
-import {simulateAbsence,camp83,firstLeg83,nations} from './world.mjs'
+import {simulateAbsence,camp83,firstLeg83,nations,stage88} from './world.mjs'
 import {leagues} from './season26.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
@@ -184,7 +184,7 @@ const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA'
 export function place31(c,game){
   const neutral=ground50(game)==='neutral'
   const at=neutral&&game.t.real83?game.t.host83??game.t.ground83:null
-  const country=at!=null?teamData[at][3]:neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
+  const country=game.neutral88?stage88(c,game).country:at!=null?teamData[at][3]:neutral?finals31[(Math.floor(c.season/2)-1+finals31.length)%finals31.length]:teamData[game.home?game.me:game.opponent][3]
   const zone=guests83.find(g=>g.name===country)?.climate
   return {...placeOf31(country,matchDay31(c.season,game.date)),...(zone?{zone}:{})}
 }
@@ -209,7 +209,7 @@ export function setup(c){
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c),place=game&&placeOn50(c,game)
-  const config=shopSetup(c,{away50:!!game&&!game.home&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const config=shopSetup(c,{away50:!!game&&(!game.home||!!game.neutral88)&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][c.origin||0],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,
@@ -225,20 +225,23 @@ export function setup(c){
     config.atHome=!!game.home
     config.neutral50=ground50(game)==='neutral'
     config.place=place
-    config.capacity=(game.home?home:away).capacity
+    config.arena88=config.neutral50?stage88(c,game):null
+    config.capacity=config.arena88?.capacity||(game.home?home:away).capacity
     // One tie left in the bracket: this match decides the trophy.
-    config.final32=['cup','world','national'].includes(t.kind)&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
+    config.final32=!!game.neutral88||t.kind==='national'&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
     const draw=((c.previewSeed??c.seed??0)%997)/997
     // v54: the player's own coach, room and supporters, or those of the country.
     const [trust54,crew,love54]=bars54(c,national)
-    config.attendance=Math.round((config.capacity||0)*Math.min(1,(.31+(home.level+away.level)*.003+draw*.18+(national?.13:0))*(game.home?1+(love54-50)*.0016:1)))
+    config.attendance=Math.round((config.capacity||0)*Math.min(1,(.31+(home.level+away.level)*.003+draw*.18+(national?.13:0))*(game.home&&!config.neutral50?1+(love54-50)*.0016:1)))
     // With something at stake the ground is full and the hosts bring their colours.
     const stake=stake38(c,game)
     if(stake){
-      const host=game.home?home:away
+      const host=game.home||config.neutral50?home:away
       config.stake39={title:stake.title,text:stake.text}
       config.tifo39=[host.color,host.accent]
-      config.attendance=Math.round((config.capacity||0)*(.95+draw*.05))
+      // The capital is far away for a small club: a play-off final fills up with the size of the two.
+      const full=game.neutral88&&t.kind==='playoff'?Math.min(.96,.42+(home.capacity+away.capacity)/145000):.95
+      config.attendance=Math.round((config.capacity||0)*(full+draw*.04))
     }
     config.crowd65=scene65({stake,love:love54,national,neutral:config.neutral50,final:config.final32})
     config.healthEnabled=true
@@ -252,6 +255,7 @@ export function setup(c){
     const host=game.home?me:opponent
     const hostDivision=c.world.divisions.findIndex(ids=>ids.includes(host))
     if(hostDivision>=0)config.venue=['village','town','stadium'][3-leagues[hostDivision][2]]
+    if(game.neutral88)config.venue='stadium'
     config.theme=national?'nations':t.kind==='cup'?'cup':t.kind==='world'?'world':null
     const ovr=c.ability.reduce((x,y)=>x+y,0)/c.ability.length
     const edge=Math.max(-1,Math.min(1,(home.level-level)/28))

@@ -6469,4 +6469,191 @@ Bonusy|Bonuses
 Droga do|Road to
 w pakiecie. Płatne tylko mecze w tej parze.|included. Only matches in this pair are paid.
 Trzecie zadanie w tygodniu daje dodatkowo|The third task of the week also gives
+Usiądź sam w kole środkowym|Sit alone in the centre circle
+Podziękuj trenerowi przed kamerami|Thank the manager on camera
+„To był jego plan, co do minuty”. Trener udaje, że poprawia zegarek.|“It was his plan, down to the minute.” The manager pretends to fix his watch.
+Wróć przed północą|Be home by midnight
+Drużyna świętuje do rana, a ty śpisz osiem godzin. Nogi to docenią.|The lads party till dawn and you sleep eight hours. Your legs will thank you.
+Zadzwoń do Igora|Ring Igor
+Igor krzyczy tak głośno, że słyszy go pół szatni.|Igor shouts so loud that half the dressing room can hear him.
+Zabierz kępkę trawy na pamiątkę|Take a piece of the pitch home
+O drugiej w nocy kucharz dosiada się do was z własnym talerzem.|At two in the morning the chef joins you with a plate of his own.
+Zaśpiewaj w szatni pierwszy|Start the singing yourself
+Znasz tylko refren. Wystarcza na czterdzieści minut.|You only know the chorus. It lasts forty minutes.
+Zabierz trofeum do autobusu|Take the trophy on the bus
+Stoi na siedzeniu obok kierowcy. Zapięte pasem.|It rides up front next to the driver. Seat belt on.
+Zrób zdjęcie całej szatni|Get the whole dressing room in
+W środku stoi magazynier. Bez niego nie byłoby w czym grać.|The kit man is in the middle. Without him you'd have nothing to play in.
+Flaga jest większa niż ty. Wiatr robi resztę.|The flag is bigger than you are. The wind does the rest.
+Poprowadź doping|Lead the singing
+Dwie minuty przy bębnie. Megafonu nikt nie chce od ciebie odebrać.|Two minutes on the drum. Nobody wants the megaphone back.
+Zejdź do kibiców za bramką|Join the fans behind the goal
+Udziel wywiadu na murawie|Give an interview on the pitch
+Miały być dwie minuty, jest siedem. Cytaty krążą cały tydzień.|It was meant to be two minutes and it's seven. The quotes do the rounds all week.
+Podnieś trofeum z kontuzjowanym|Lift it with an injured mate
+Wchodzi na podium o kulach. To jego ręce idą w górę pierwsze.|He climbs up on crutches. His hands go up first.
+Zanieś trofeum pod sektor|Take the trophy to the fans
+Podajesz je przez ogrodzenie. Wraca po dziesięciu minutach, całe w odciskach palców.|You pass it over the fence. Ten minutes later it's back, covered in fingerprints.
+Broni się tylko chwilę. Potem trzyma je najdłużej ze wszystkich.|He protests for a second. Then he holds it longer than anyone.
+Owiń się flagą|Wrap yourself in the flag
+Nie zdejmiesz jej do rana, nawet w autobusie.|It stays on till morning, even on the bus.
+Podziękuj selekcjonerowi|Thank the national coach
+Zrób rywalom szpaler|Give them a guard of honour
+Dwa rzędy, brawa i zaciśnięte zęby. Stadion to widzi.|Two lines, applause and gritted teeth. The whole ground sees it.
+Podejdź do ich bramkarza|Go over to their keeper
+Zostań na ceremonii do końca|Stay for the whole ceremony
+Patrzysz, jak podnoszą puchar. Ten obraz wróci na zimowych treningach.|You watch them lift the cup. That picture will come back in winter training.
+Płacze ci w ramię. Za rok będzie to opowiadał ze śmiechem.|He cries on your shoulder. A year from now he'll laugh about it.
+Zaprowadź drużynę pod sektor|Take the team to the fans
+Trybuny śpiewają głośniej niż po golu. Kilku z was nie podnosi głowy.|They sing louder than after a goal. A few of you can't look up.
+Powieś medal w swojej szafce|Hang the medal in your locker
+Wisi na wysokości oczu. Ma przeszkadzać.|It hangs at eye level. It's meant to hurt.
+Obejrzyj finał jeszcze raz w nocy|Rewatch the final that night
+Igor nie mówi o meczu ani słowa. Właśnie dlatego do niego dzwonisz.|Igor doesn't say a word about the match. That's exactly why you ring him.
+Wskocz na ogrodzenie|Climb the fence
+Z tysiąca gardeł leci twoje nazwisko. Ogrodzenie trzyma, choć ledwo.|A thousand voices sing your name. The fence holds, just about.
+Rzuć koszulkę w trybuny|Throw your shirt to the crowd
+Łapie ją dziewczynka z czwartego rzędu. Za dziesięć lat przyniesie ją do podpisu.|A girl in row four catches it. In ten years she'll bring it to be signed.
+Wsiądź z drużyną do otwartego autobusu|Join the open-top bus parade
+Zamów pizzę do szatni|Order pizza for the lads
+Czterdzieści pudełek i jedna sałatka dla trenera. Dziś diety nikt nie pilnuje.|Forty boxes and one salad for the manager. Nobody's on a diet today.
+Zapytaj trenera o wyższą ligę|Ask the manager what's next
+Trener wyciąga z kieszeni kartkę z planem. Nosił ją od marca.|The manager pulls a folded plan out of his pocket. He's carried it since March.
+Zapytaj zwycięzcę o trening|Ask the winner how he trains
+Kwadrans rozmowy o jednym zwodzie. Kelnerzy omijają was szerokim łukiem.|A quarter of an hour about a single feint. The waiters give you a wide berth.
+Wskaż fotel zwycięzcy|Point at the winner's seat
+„Za rok tam siedzę”. Rano to zdjęcie jest na każdej okładce.|“Next year that's my seat.” By morning the photo is on every front page.
+Zamów na przyszły rok dwa miejsca|Book two seats for next year
+Zostań do ostatniego zdjęcia|Stay for every last photo
+Dłoń boli od uścisków, za to sponsorzy mają kalendarz na cały rok.|Your hand aches from all the handshakes, but the sponsors have a year's worth of photos.
+Podziękuj ojcu za każdy wyjazd|Thank your dad for every trip
+„Tato, tysiące kilometrów starym autem. Dojechaliśmy”.|“Dad, all those miles in that old car. We made it.”
+Zadedykuj nagrodę dziadkowi|Dedicate it to your grandad
+„Pierwszą piłkę dostałem od niego. Do dziś leży u mnie w domu”.|“He gave me my first ball. I've still got it at home.”
+Podziękuj mamie|Thank your mum
+Zabierz rodzinę na scenę|Bring your family on stage
+Wspomnij pierwszego trenera|Mention your first coach
+„Kazał mi grać słabszą nogą, aż przestała być słabsza”.|“He made me use my weaker foot until it stopped being the weaker one.”
+Podziękuj całemu sztabowi|Thank the whole backroom staff
+Wymieniasz nazwiska z pamięci. Masażysta pierwszy raz słyszy swoje w telewizji.|You name them all from memory. The masseur hears his name on TV for the first time.
+Opowiedz o najgorszym treningu|Talk about your worst session
+„Chciałem wtedy odejść. Trener czekał na mnie następnego dnia o siódmej”.|“I wanted to quit. The coach was waiting for me at seven the next morning.”
+Podziękuj akademii|Thank the academy
+„Tam nauczyli mnie patrzeć, zanim dostanę piłkę”.|“They taught me to look before the ball arrives.”
+Zaproś drużynę na kolację|Take the team out for dinner
+Rachunek jest dłuższy niż twoje przemówienie.|The bill is longer than your speech.
+Wymień z nazwiska rezerwowych|Name every sub on the bench
+Oddaj statuetkę do klubowej gabloty|Give the award to the club
+Od jutra stoi przy wejściu. Młodzi z akademii robią sobie przy niej zdjęcia.|From tomorrow it stands in the lobby. The academy kids take photos with it.
+Telefon przy mikrofonie, a w nim dwudziestu ludzi krzyczy naraz.|You hold the phone to the mic and twenty men shout at once.
+Zaproś partnerkę na scenę|Bring your partner on stage
+Sala wstaje. Ona szepcze, że następnym razem chce wiedzieć wcześniej.|The room gets to its feet. She whispers that next time she'd like some warning.
+Oddaj partnerce statuetkę|Hand your partner the award
+Zatańcz z partnerką|Dance with your partner
+Krok jest gorszy niż drybling. Nikt nie ma o to pretensji.|Your footwork was better on the pitch. Nobody holds it against you.
+Zanuć przyśpiewkę z trybun|Hum a song from the stands
+Fałszujesz. Najpierw dołącza jeden głos, potem cała sala.|You're out of tune. One voice joins in, then the whole room.
+Podziękuj tym z wyjazdów|Thank the away fans
+„Widziałem was w deszczu, czterysta kilometrów od domu”.|“I saw you in the rain, four hundred kilometres from home.”
+Pokaż do kamery klubowy szalik|Show the club scarf on camera
+Rano w klubowym sklepie nie ma już ani jednego.|By morning the club shop hasn't got a single one left.
+Kwota transferu|Transfer fee
+Wolny transfer|Free transfer
+dotąd|previously
+Skąd ta kwota?|Why this fee?
+Umiejętności i liczby|Ability and numbers
+Nagrody|Awards
+Pozycja na boisku|Position
+Długość umowy|Contract length
+Klub sprzedający|Selling club
+Klub kupujący|Buying club
+Transfer do rywala|Move to a rival
+Chcesz odejść|You want to leave
+Budżet kupującego|Buyer's budget
+Po przegranym finale|After the lost final
+Po awansie|After promotion
+Po zdobyciu trofeum|After winning the trophy
+Warszawa|Warsaw
+Londyn|London
+Sewilla|Seville
+Rzym|Rome
+Berlin|Berlin
+Paryż|Paris
+Madryt|Madrid
+Monachium|Munich
+Barcelona|Barcelona
+Lizbona|Lisbon
+Stambuł|Istanbul
+Mediolan|Milan
+Budapeszt|Budapest
+Frankfurt|Frankfurt
+Bukareszt|Bucharest
+Belgrad|Belgrade
+Dublin|Dublin
+Bilbao|Bilbao
+Glasgow|Glasgow
+Lyon|Lyon
+Ateny|Athens
+Sztokholm|Stockholm
+Baku|Baku
+Rotterdam|Rotterdam
+Gelsenkirchen|Gelsenkirchen
+Turyn|Turin
+Wrocław|Wroclaw
+Kopenhaga|Copenhagen
+Wiedeń|Vienna
+Praga|Prague
+Oslo|Oslo
+Porto|Porto
+Helsinki|Helsinki
+Zagrzeb|Zagreb
+Lipsk|Leipzig
+Bratysława|Bratislava
+Tbilisi|Tbilisi
+Trybuny są już puste. Przez minutę słychać tylko zraszacze.|The stands are empty. For a minute all you hear is the sprinklers.
+Chowasz ją do kieszeni dresu. W domu trafi do słoika z datą.|You slip it into your tracksuit pocket. At home it goes in a jar with the date on it.
+Zawołaj rezerwowych do zdjęcia|Call the subs into the photo
+Dziś nie podnieśli się z ławki. Na zdjęciu stoją w pierwszym rzędzie.|They never left the bench today. In the photo they're in the front row.
+Zanieś flagę pod sektor|Take the flag to your fans
+Wracasz bez głosu, za to z trzema szalikami.|You come back with no voice and three scarves.
+Przy trzecim narożniku ktoś podaje ci niemowlę do zdjęcia. Oddajesz je przy czwartym.|At the third corner someone hands you a baby for a photo. You give it back at the fourth.
+Oddaj trofeum koledze z obrony|Hand the trophy to your centre-back
+„Ty pierwszy”. Stoper płacze i wcale się z tym nie kryje.|“You first.” The centre-back is in tears and doesn't try to hide it.
+Oddaj trofeum trenerowi|Hand the trophy to the manager
+Podnieś trofeum z debiutantem|Lift it with the new kid
+Pierwszy sezon w seniorach i nie wie, co zrobić z rękami. Już wie.|First season with the seniors and he doesn't know what to do with his hands. He does now.
+Oddaj trofeum selekcjonerowi|Hand the trophy to the national coach
+„Powołał mnie pan, kiedy inni pytali, po co”.|“You called me up when others were asking why.”
+Zaśpiewaj z kibicami|Sing with the fans
+Bez orkiestry i bez mikrofonu. Śpiewa cały wasz sektor.|No band and no microphone. Your whole end is singing.
+Życz powodzenia młodszym|Wish the younger lads luck
+Obaj nominowani mówią, że mieli twój plakat nad łóżkiem.|Both nominees say they had your poster above their bed.
+Pożegnaj się z mikrofonem|Say goodbye at the mic
+Miało być jedno zdanie. Rano wisi na transparencie pod stadionem.|It was meant to be one sentence. By morning it's on a banner outside the ground.
+Zabierz wizytówkę ze stolika|Take your place card home
+Twoje nazwisko na kawałku kartonu. Lepszej pamiątki z tej gali nie będzie.|Your name on a bit of card. You won't get a better souvenir from this gala.
+„Dobra robota”. Zdejmuje rękawicę, zanim poda ci rękę.|“Well played.” He takes his glove off before he shakes your hand.
+Stań przed kamerami za drużynę|Face the cameras for the team
+„Przegraliśmy wszyscy, ja też”. W szatni robi się trochę lżej.|“We all lost it, me included.” The dressing room breathes a little easier.
+Podnieś kolegę z murawy|Pick a teammate up off the grass
+O trzeciej znajdujesz sytuację, której nie zauważył nikt z was. Rano pokazujesz ją trenerowi.|At three in the morning you spot a move none of you had noticed. You show it to the manager at breakfast.
+Z tej wysokości widać cały stadion. Ktoś z dołu mocno trzyma cię za but.|From up here you can see the whole ground. Someone below has a firm grip on your boot.
+Trasa ma trzy kilometry, a przejazd trwa cztery godziny.|The route is three kilometres long and the ride takes four hours.
+Zachowaj bilet z tego meczu|Keep the ticket from this match
+Rząd 3, miejsce 14. W wyższej lidze za tę cenę nie wejdziesz nawet na parking.|Row 3, seat 14. A league up, that price won't even get you into the car park.
+Poproś zwycięzcę o autograf|Ask the winner for an autograph
+Podpisuje program gali. Kartka zawiśnie naprzeciwko twojego łóżka.|He signs the gala programme. It'll hang opposite your bed.
+„Drugie dla statuetki”, mówisz do kamery. Organizator się śmieje, ale zapisuje.|“The other one's for the trophy,” you tell the camera. The organiser laughs, but writes it down.
+Zadzwoń do trenera jeszcze dziś|Ring the manager tonight
+Druga w nocy, a on odbiera od razu. „Za rok lecimy tam razem”.|Two in the morning and he picks up straight away. “Next year we fly there together.”
+„Mamo, tato, to stanie u was na kredensie”.|“Mum, dad, this is going on your sideboard.”
+„Prałaś moje stroje co wieczór. Dziś wyjątkowo przyszedłem czysty”.|“You washed my kit every single night. For once I've turned up clean.”
+Babcia pyta prowadzącego, czy jadł dziś coś ciepłego. Pierwszy raz nie wie, co powiedzieć.|Grandma asks the host if he's had a hot meal today. For the first time he's lost for words.
+Trzeci bramkarz odkłada widelec i rozgląda się, czy na pewno chodzi o niego.|The third-choice keeper puts his fork down and looks round to check you mean him.
+Zadzwoń ze sceny do drużyny|Ring the team from the stage
+„Trzymaj, ja mam dziś dwie lewe ręce”. Do końca wieczoru już ci jej nie oddaje.|“You hold it, I'm all thumbs tonight.” She doesn't give it back all evening.
+Cardiff|Cardiff
+Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|You're a free agent, so your new club pays nothing
+Twój klub nie żąda odstępnego i puszcza cię za darmo|Your club asks for no fee and lets you go for free
+Masz minutę na scenie. Co robisz?|You have one minute on stage. What do you do?
 `

@@ -5,7 +5,8 @@ import {career35,players35} from './bot35.mjs'
 import {settle,resume,setup,absent,skip} from './career.mjs'
 import {accept,starRating} from './world.mjs'
 import {chooseStory} from './stories.mjs'
-import {trophy52,choices52,answer52,open52,close52,due52,votes52,gala52,beauty52,round52,missed52,awards52,year52,scene52,minor52} from './gala52.mjs'
+import {choices52,answer52,close52,all88,lines88} from './laurels88.mjs'
+import {trophy52,open52,due52,votes52,gala52,beauty52,round52,missed52,awards52,year52,scene52,minor52} from './gala52.mjs'
 import {honours52,trophyRoom52} from './scene52.mjs'
 // A strong player plays his season to the end with great results.
 const strong=(seasons,start)=>{
@@ -57,7 +58,7 @@ test('v52: a scene asks once, shows what really changed and leaves before the ne
   const old=[...c.ties,c.morale]
   assert.ok(answer52(c,choices52(c,s).length-1));assert.equal(answer52(c,0),false)
   const now=[...c.ties,c.morale],moved=now.some((v,i)=>v!==old[i])
-  assert.equal(s.fx==='bez zmian',!moved);assert.ok(now.every(v=>v>=0&&v<=100));assert.ok(close52(c))
+  assert.ok(s.fx);assert.ok(moved||s.fx.includes('mecz'));assert.ok(now.every(v=>v>=0&&v<=100));assert.ok(close52(c))
  }
  assert.equal(c.scenes52,undefined);assert.ok(before)
  c.scenes52=[{kind:'cup',name:'Liga Elity'}];resume(c);assert.equal(c.scenes52,undefined)

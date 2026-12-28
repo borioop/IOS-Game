@@ -1,13 +1,14 @@
 // v39: how you celebrate. Nine celebrations, each earned in the career, each with
 // one small effect per match. The one you repeat becomes your signature.
 import {kin37} from './kin37.mjs'
+import {ground50} from './side50.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
 export const joys39=[
  {id:'slizg',name:'Ślizg na kolanach',need:'Od początku kariery',gain:'Kibice +1',open:()=>true,does:()=>({K:1})},
  {id:'choragiewka',name:'Taniec z chorągiewką',need:'10 goli w karierze',gain:'Morale +2',open:c=>c.goals>=10,does:()=>({M:2})},
  {id:'taniec',name:'Taniec z drużyną',need:'Zaufanie drużyny od 65 pkt',gain:'Drużyna +2',open:c=>c.ties[1]>=65,does:()=>({D:2})},
  {id:'serce',name:'Serce dla bliskich',need:'Więź z rodziną od 70 pkt',gain:'Rodzina +2',open:c=>kin37(c).family>=70,does:()=>({R:2})},
- {id:'cisza',name:'Uciszenie trybun',need:'Gol w wygranym meczu na wyjeździe',gain:'Na wyjeździe kibice +3 · u siebie kibice −2',open:(c,r,home)=>!!r&&r.goals>0&&r.score[0]>r.score[1]&&!home,does:home=>({K:home?-2:3})},
+ {id:'cisza',name:'Uciszenie trybun',need:'Gol w wygranym meczu na wyjeździe',gain:'Na wyjeździe kibice +3 · u siebie kibice −2',open:(c,r,at)=>!!r&&r.goals>0&&r.score[0]>r.score[1]&&at==='away',does:at=>({K:at==='home'?-2:3})},
  {id:'skrzyzowane',name:'Skrzyżowane ręce',need:'Hat-trick',gain:'Morale +3 · drużyna −1',open:c=>c.triples>0||c.bestGoals>=3,does:()=>({M:3,D:-1})},
  {id:'skok-w-trybuny',name:'Skok w trybuny',need:'Zaufanie kibiców od 75 pkt',gain:'Kibice +4 · w lidze żółta kartka',card:true,open:c=>c.ties[2]>=75,does:()=>({K:4})},
  {id:'salto',name:'Salto',need:'50 goli w karierze',gain:'Kibice +3 · energia −3',open:c=>c.goals>=50,does:()=>({K:3,E:-3})},
@@ -15,10 +16,10 @@ export const joys39=[
 ]
 export const signature39=15
 const state=c=>c.joy39??={pick:'slizg',open:['slizg'],used:{}}
-export function joy39(c,r,home){
+export function joy39(c,r,at){
  const j=state(c)
  // Once earned, a celebration stays, even if the bond behind it cools down.
- for(const x of joys39)if(!j.open.includes(x.id)&&x.open(c,r,home)){
+ for(const x of joys39)if(!j.open.includes(x.id)&&x.open(c,r,at)){
   j.open.push(x.id)
   if(r)c.log.push('Nowa cieszynka · '+x.name)
  }
@@ -34,7 +35,7 @@ export const chosen39=c=>joys39.find(x=>x.id===joy39(c).pick)||joys39[0]
 export function roundJoy39(c,r,game){
  const x=chosen39(c),j=c.joy39
  if(r.goals){
-  const now={},gains=x.does(!!game.home),signed=(j.used[x.id]||0)>=signature39
+  const now={},gains=x.does(ground50(game)),signed=(j.used[x.id]||0)>=signature39
   if(signed)gains.K=(gains.K||0)+1
   const add=(name,before,after)=>{if(after!==before)now[name]=after-before;return after}
   for(const [code,n] of Object.entries(gains)){
@@ -56,7 +57,7 @@ export function roundJoy39(c,r,game){
    else c.log.push('Żółta kartka za skok w trybuny · '+h.yellow+' z 4')
   }
  }
- joy39(c,r,!!game.home)
+ joy39(c,r,ground50(game))
 }
 export function medalsJoy39(c,family){
  const j=c.joy39||{open:[],used:{}}

@@ -325,7 +325,7 @@ export function plan83(c,h){
   }
   if(s%4===3)ev(world+second(3),'qual',h.seeded(w,w.road83.as2||quick(w,h,'AS',18),6),[...W1,...W2,...W3,...W4],{size:6,phase:10,take83:'as3'})
   if(s%4===0){
-   ev(world+second(4),'qual',h.seeded(w,w.road83.as4||quick(w,h,'AS',12).slice(6),3),[81,88,98],{size:3,phase:3,neutral83:true,take83:'as4'})
+   ev(world+second(4),'qual',h.seeded(w,w.road83.as4||quick(w,h,'AS',12).slice(6),3),[81,88,98],{size:3,phase:3,neutral83:true,host83:nationId83(s%8?'Katar':'Arabia Saudyjska'),take83:'as4'})
    duel(world+second(5),null,W2,'as5')
   }
  }

@@ -31,7 +31,8 @@ const tenOf=c=>c.world.rosters[c.world.me].filter(id=>id).map(id=>athlete(c,id))
 // Everything a condition may ask about: the last match, the next one and the career.
 export function look49(c,r){
  const w=c.world,s=state49(c),[a,b]=r.score||[0,0],nat=!!r.summary?.national
- const f=w.end?undefined:upcoming(c),next=f?.opponent!=null?f:undefined
+ // On neutral ground nobody is at home.
+ const f=w.end?undefined:upcoming(c),next=f?.opponent==null?undefined:f.neutral88?{...f,home:false}:f
  const d=division(w),league=w.events[d],tier=leagues[d][2],round=league?.round||0,rounds=league?2*(league.ids.length-1):0
  const table=league?standings(league):[],place=table.indexOf(w.me)+1
  const actions=r.actions||[],goals=actions.filter(x=>x.goal),last=c.history?.at(-1)
@@ -148,7 +149,7 @@ const goals49={
  pass3:['Zalicz trzy celne podania',r=>(r.completedPasses||0)>=3],duel2:['Zalicz dwa odbiory lub wygrane pojedynki',r=>(r.wonDuels||0)+(r.tackles||0)+(r.guards53||0)>=2]
 }
 const matches=n=>n===1?'następny mecz':'mecze: '+n
-function mod49(m){
+export function mod49(m){
  const on=m.n===1?'W następnym meczu':'Najbliższe mecze: '+m.n
  const list=[]
  if(m.bench)list.push('zaczynasz na ławce')
@@ -181,7 +182,7 @@ export function lock49(c,a){
 // Nobody gets stuck: when every answer is out of reach, the last one is open and costs what is left.
 const locks49=(c,e)=>{const l=e.answers.map(a=>lock49(c,a));if(l.every(Boolean))l[l.length-1]='';return l}
 // When every bar is already full, a good answer protects the mood instead.
-const guarded55='Ochrona morale w następnym meczu'
+export const guarded55='Ochrona morale w następnym meczu'
 const guard55=(c,a)=>!a.risk&&Object.values(a.fx).some(n=>n>0)&&!effects49(c,a.fx).some(t=>t.includes('+'))
 // The lines under an answer: what is sure, what is at stake, what comes later.
 export function lines49(c,a){
@@ -264,7 +265,7 @@ export function mods49(c){
 // After the match: the promise, what has been going on and what comes back.
 export function round49(c,r,game){
  const s=state49(c),news=[]
- r.away49=!game.home
+ r.away49=!game.home&&!game.neutral88
  const returns=(c.well22?.returns||0)+(c.well22?.pending&&!r.injury?1:0)
  if(returns>(s.returns??returns))s.back=c.played
  s.returns=returns
@@ -291,9 +292,9 @@ export function round49(c,r,game){
 export function goalPanel49(c){
  const s=c.ev49
  if(!s)return ''
- const g=s.goal,going=[...s.mods.map(m=>[m.key,mod49(m)]),...s.over.map(o=>[o.key,'Najbliższe mecze: '+o.n+' · '+[...effects49(c,o.each)].join(', ')])].filter(([,t])=>t)
+ const g=s.goal,going=[...s.mods.map(m=>[m.title||script49[byKey[m.key]].title,mod49(m)]),...s.over.map(o=>[script49[byKey[o.key]].title,'Najbliższe mecze: '+o.n+' · '+[...effects49(c,o.each)].join(', ')])].filter(([,t])=>t)
  return (g?'<div class="brief43 '+art36(g.key)+'"><small>Twoja obietnica</small><strong>'+goals49[g.kind][0]+'</strong><span>'+script49[byKey[g.key]].title+'</span><b>'+effects49(c,g.win).join(', ')+'</b></div>':'')+
-  (going.length?'<div class="going49">'+going.slice(0,3).map(([key,t])=>'<p><strong>'+script49[byKey[key]].title+'</strong><span>'+t+'</span></p>').join('')+'</div>':'')
+  (going.length?'<div class="going49">'+going.slice(0,3).map(([title,t])=>'<p><strong>'+title+'</strong><span>'+t+'</span></p>').join('')+'</div>':'')
 }
 export function report49(r){
  const g=r.goal49

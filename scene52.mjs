@@ -2,7 +2,8 @@
 // awards and the trophy room. The rules live in gala52.mjs.
 import {nations} from './world.mjs'
 import {home83} from './tour83.mjs'
-import {choices52,scene52,trophy52,team52} from './gala52.mjs'
+import {scene52,trophy52,team52} from './gala52.mjs'
+import {choices52,lines88} from './laurels88.mjs'
 import {count31} from './transfers31.mjs'
 import {nth82} from './lang44.mjs'
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -15,7 +16,7 @@ const asks={cup:'Medal jest już na szyi. Co robisz?',title:'Trofeum czeka na ś
 function answers(c,s,btn){
  const list=choices52(c,s)
  if(s.said!=null||!list.length)return (s.said?'<div class="said52"><p>'+s.said+'</p><small>'+safe(s.fx)+'</small></div>':'')+btn('scene52x','Dalej','primary')
- return '<h3>'+(s.kind==='gala'?s.place?'Kamera szuka twojej twarzy':'Komu dziękujesz?':asks[s.kind])+'</h3><div class="picks52">'+list.map((x,i)=>btn('answer52x'+i,x.text)).join('')+'</div>'
+ return '<h3>'+(s.kind==='gala'?s.place?'Kamera szuka twojej twarzy':'Masz minutę na scenie. Co robisz?':asks[s.kind])+'</h3><div class="picks52">'+list.map((x,i)=>btn('answer52x'+i,'<b>'+x.text+'</b><small>'+safe(lines88(c,x).join(' · '))+'</small>')).join('')+'</div>'
 }
 function galaPage(c,s,btn,colors,since){
  const mine=s.top[s.place],own=s.place===0&&s.open,crystal=s.label==='Kryształowa Piłka'

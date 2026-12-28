@@ -115,11 +115,23 @@ function say78(t){
 }
 // Numbers of an English text: 7,5 is 7.5 and 12 500 is 12,500.
 const figures=t=>t.replace(/(\d),(\d)(?!\d\d(?!\d))/g,'$1.$2').replace(/(\d)[\u00a0\u202f](?=\d{3})/g,'$1,')
+// v88: fees between clubs are written in euros everywhere, in Poland too. Only pounds and
+// dollars have their own figure.
+function euro88(t,g,keep){
+ const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='GBP'?.8:1
+ return t.replace(/(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ](mln|tys\.)[\u00a0 ]€/g,(_,n,unit)=>{
+  const raw=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate,big=unit==='mln'
+  const v=big?raw>=100?Math.round(raw):Math.round(raw*10)/10:Math.round(raw)
+  if(g)return keep(g.money(big?v:v*1000,big,sign))
+  if(state.lang==='pl')return v.toLocaleString('pl-PL')+'\u00a0'+unit+'\u00a0'+sign
+  return sign+v.toLocaleString('en-GB')+(big?'M':'K')
+ })
+}
 export function coin44(t,keep=x=>x){
  if(state.coin==='PLN'&&state.lang==='pl')return t
  const g=grammar78[state.lang]
  const [sign,rate]=coins44[state.coin]
- return t.replace(/([+−-]?)(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ]?(mln )?zł/g,(_,plus,n,mln)=>{
+ return euro88(t,g,keep).replace(/([+−-]?)(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ]?(mln )?zł/g,(_,plus,n,mln)=>{
   const v=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate
   if(g)return keep(plus+g.money(v,mln,sign))
   const text=v.toLocaleString(state.lang==='pl'?'pl-PL':'en-GB',{maximumFractionDigits:mln?1:0})+(mln?state.lang==='pl'?' mln':'M':'')

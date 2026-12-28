@@ -9,7 +9,9 @@ export const turn50=(pair,away=seat50.away)=>away?[pair[1],pair[0]]:[pair[0],pai
 export const neutral83=t=>!!t.neutral83||t.round>=t.phase&&!t.duel83&&!t.legs83&&!t.homes84
 // v83: the host of a tournament is at home there, everybody else is not.
 // v84: countries that host together are all at home in the groups. After them only the first one is.
-export const atHome84=(t,id,group=t.round<t.phase)=>id===t.host83||group&&!!t.hosts84?.includes(id)
+// v88: `ground83` is a country that only receives the last matches, so it is at home in them.
+export const atHome84=(t,id,group=t.round<t.phase)=>id===t.host83||!group&&t.round>=t.phase&&id===t.ground83||group&&!!t.hosts84?.includes(id)
 const guests83=({t,me,opponent})=>neutral83(t)&&!atHome84(t,me)&&!atHome84(t,opponent)
-export const ground50=f=>(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
+// v88: `neutral88` is set by the calendar for the final of a club cup.
+export const ground50=f=>f?.neutral88||(f?.t?.real83?guests83(f):f?.t?.kind==='national'&&f.t.phase===3)?'neutral':f?.home?'home':'away'
 export const where50={home:'U siebie',away:'Wyjazd',neutral:'Neutralny teren'}

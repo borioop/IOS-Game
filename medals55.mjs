@@ -99,7 +99,7 @@ export function medals55(c,family){
  family('Wygrane negocjacje',c.deals55,[1,5,15])
  family('Jeden sponsor przez lata',s.dealYears,[1,3,5])
  family('Premie za każde dziesięć goli i asyst',s.tens,[1,5,20])
- family('Wartość rynkowa w zł',(s.value||0)*100,[1000000,10000000,50000000])
+ family('Wartość rynkowa'+' w mln €',s.worth||0,[10,50,150])
  family('Sezony bez ani jednej reklamy',c.ads46?0:c.season-1,[1,5,10])
  tab('Fabuła')
  for(const [i,saga] of sagas.entries())family('Historia · '+saga.title,(c.arcs21?.[i]?.path.length||0)>=4)

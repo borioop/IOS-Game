@@ -93,7 +93,9 @@ test('v44: four currencies in both languages, and Polish with zł is untouched',
 test('v44: medals for money show an amount and keep their id',()=>{
  const c=Object.assign(rookie('Jan Lis','Napastnik',9),{})
  const money=badges(c).filter(b=>b.money)
- assert.equal(money.length,17)
+ // v88: the three steps of the market value count in millions of euros now, so three fewer than before.
+ assert.equal(money.length,14)
+ assert.equal(badges(c).filter(b=>/^Wartość rynkowa w mln €-/.test(b.id)).map(b=>b.title.replace(/\u00a0/g,' ')).join(),'Wartość rynkowa · 10 mln €,Wartość rynkowa · 50 mln €,Wartość rynkowa · 150 mln €')
  for(const b of money){assert.match(b.id,/ w zł-\d+$/);assert.match(b.title,/ · [\d\s,]+(mln )?zł$/);assert.doesNotMatch(b.title,/w zł/)}
 })
 test('v44: in the colour-blind mode the teams differ by brightness',()=>{

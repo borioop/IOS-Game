@@ -5,7 +5,7 @@
 import {leagues} from './season26.mjs'
 import {hash31} from './transfers31.mjs'
 import {matchDay31} from './weather.mjs'
-import {leaders,division,team,value} from './world.mjs'
+import {leaders,division,team,worthOf88} from './world.mjs'
 import {cashLabel} from './shop.mjs'
 import {form55} from './count55.mjs'
 const level=id=>leagues.find(l=>l[3].includes(id))?.[2]??1
@@ -85,7 +85,7 @@ export function round55(c,r,game,x){
  s.last=now.slice()
  for(const k of Object.keys(c.shop?.deals||{}))(s.deal??={})[k]??=c.season
  for(const k of Object.keys(s.deal||{}))if(!c.shop?.deals?.[k])delete s.deal[k];else top('dealYears',c.season-s.deal[k])
- top('value',value(c))
+ top('worth',worthOf88(c))
  // ---- The national team ----
  if(game.national){
   once('cap17',w.caps<=1&&c.age<18)

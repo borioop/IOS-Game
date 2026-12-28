@@ -5,6 +5,8 @@ import {hash31} from './transfers31.mjs'
 import {art36 as art63} from './panorama.mjs'
 import {team,info,pairs,upcoming,person63,groupPairs83} from './world.mjs'
 import {friendly83} from './tour83.mjs'
+import {ground50} from './side50.mjs'
+import {final88} from './finals88.mjs'
 const cap=n=>Math.max(0,Math.min(100,n))
 export const from63=34
 export const lastYear63=c=>c.last63?.season===c.season
@@ -27,14 +29,14 @@ export function stay63(c){
 const quiet63=['Gospodarze wręczają ci koszulkę z podpisami obu drużyn.','Spiker rywali czyta twoje liczby. Trybuny słuchają w ciszy, a potem klaszczą.','Kapitan rywali prosi o wspólne zdjęcie przed pierwszym gwizdkiem.','Chłopiec do podawania piłek trzyma kartkę: „Dziękuję, że grałeś”.']
 // The first line of the commentary in the announced season, once per opponent and ground.
 export function goodbye63(c,f=upcoming(c)){
- if(!f||f.national)return ''
+ if(!f||f.national||f.neutral88)return ''
  const name=team(f.opponent),met=(c.history||[]).filter(h=>h.against===name)
  if(!lastYear63(c)){
   const b=c.byes63?.findLast(x=>x.id===f.opponent)
   if(!b||f.home||met.some(h=>h.season>b.season))return ''
   return b.kind==='letter'?'Na trybunie wisi powiększony fragment twojego listu. Dawni kibice biją brawo.':'Dawni kibice pamiętają twoją rundę honorową. Zamiast gwizdów są brawa.'
  }
- if(met.some(h=>h.season===c.season&&!!h.away50===!f.home))return ''
+ if(met.some(h=>h.season===c.season&&h.ground50!=='neutral'&&!!h.away50===!f.home))return ''
  if(f.home){
   const left=c.world.calendar.filter(([,i])=>c.world.events[i]===f.t).length
   return f.t.kind==='league'&&left<=2?'To może być twój ostatni mecz przed własną publicznością. Cały stadion stoi.':''
@@ -104,7 +106,7 @@ export function ahead63(c,n=6){
   const drawn=t.friendly83?friendly83(w,t,k,groupPairs83):t.real83&&k<t.phase?groupPairs83(t,k):null
   const now=t.pairs?.length&&k===t.round?t.pairs:t.kind==='league'?pairs(t.ids,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))
   if(now&&!pair)continue
-  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null})
+  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null,...(pair&&ground50({t,me,opponent:pair.find(id=>id!==me),home:pair[0]===me,neutral88:k===t.round&&final88(t)})==='neutral'?{neutral88:true}:{})})
   if(list.length===n)break
  }
  return list

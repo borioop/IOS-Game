@@ -16,7 +16,8 @@ import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
 import {panorama,eventArt,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {turn50,where50} from './side50.mjs'
-import {due52,answer52,open52,close52} from './gala52.mjs'
+import {due52,open52} from './gala52.mjs'
+import {answer52,close52} from './laurels88.mjs'
 import {scenePage52,honours52,winners52,trophyRoom52} from './scene52.mjs'
 import {start68} from './paper68.mjs'
 import {sides361,cup361,lock361,next361,poster361,card361,save361,shield361} from './poster361.mjs'
@@ -61,11 +62,12 @@ import {leaguePanel,transfer} from './league.mjs'
 import {leagues,countries} from './season26.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,value,requestMove,accept} from './world.mjs'
+import {worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
 import {roles31,asks31,available31,gain31,count31} from './transfers31.mjs'
+import {money88,record88,rank88} from './fees88.mjs'
 const rating=p=>overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1})
 const exercises=['Drybling 1 na 1','Strzał na bramkę','Wolej','Podanie w środku pola','Rzut wolny','Rzut karny']
 let practice=null
@@ -497,7 +499,7 @@ function goal33(){
 function contract33(){
   const w=c.world,locked=w.request||w.loan
   return '<article class="card26 deal85">'+panorama('umowa',cashLabel(c.salary)+' / mecz','Kontrakt · do końca '+seasonLabel((w.until??c.season+1)-1),'cast24')+'<div class="body26"><div class="stats26">'+
-    stat31('Twoja rola',bench(c)?'Ławka rezerwowych':'Pierwszy skład')+stat31('Za gola','+'+cashLabel(c.bonus))+stat31('Wartość rynkowa',cashLabel(value(c)))+'</div>'+btn('contract','Negocjuj','primary')+'</div></article>'+
+    stat31('Twoja rola',bench(c)?'Ławka rezerwowych':'Pierwszy skład')+stat31('Za gola','+'+cashLabel(c.bonus))+stat31('Wartość rynkowa',money88(worthOf88(c)))+'</div>'+btn('contract','Negocjuj','primary')+'</div></article>'+
     scouts31()+lastPanel63(c,btn)+
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
@@ -670,7 +672,7 @@ function route26(id,from,tag,detail){
 }
 function history26(){
  if(!c.moves26?.length)return ''
- return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
+ return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+(o.sum88==null||o.kind==='Wypożyczenie'?'':'<b>'+(o.sum88?money88(o.sum88):'Wolny transfer')+'</b> · ')+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
 }
 // v55: what the club and the league remember, with the distance to it.
 function marksPanel55(){
@@ -704,6 +706,13 @@ function compare26(){
 // Offers saved by an older version have no role, only the bench flag.
 const role=o=>o.role??(o.bench?2:0)
 let talking=null
+// v88: what the clubs pay each other, the record it breaks and every reason for the price.
+function fee88(d,id,mark){
+ if(!d)return ''
+ const marks=record88(c.world,id),top=mark?mark.top||0:rank88(marks,d.fee),was=mark?mark.was88:marks[top-1]
+ return '<div class="fee88 t'+top+'"><small>Kwota transferu</small><strong>'+(d.fee?money88(d.fee):'Wolny transfer')+'</strong><span>'+(!d.fee?d.gift?'Twój klub nie żąda odstępnego i puszcza cię za darmo':'Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci':top?'<b>'+records63[top]+'</b>'+(was?' · dotąd '+money88(was):''):'Rekord klubu · '+money88(marks[0]))+'</span></div>'+
+  (d.parts?.length?'<details class="guide why88"><summary>Skąd ta kwota?</summary><dl>'+d.parts.map(([name,x],i)=>'<div><dt>'+name+'</dt><dd'+(i?' class="'+(x>0?'up':'down')+'"':'')+'>'+(i?(x>0?'+':'−')+Math.abs(x)+'%':money88(x))+'</dd></div>').join('')+'</dl></details>':'')
+}
 const stat31=(name,val,old)=>'<div><small>'+name+'</small><b>'+(old!=null&&old!==val?'<s>'+old+'</s> ':'')+val+'</b></div>'
 function haggle31(o,i){
  const talk=o.talk31||{patience:3,done:[]}
@@ -730,6 +739,7 @@ function offer31(o,i){
  '<div class="role31 r'+role(o)+'"><small>Twoja rola</small><strong>'+r.name+'</strong><span>'+r.short+(r.entry?'. Miejsce w składzie od '+r.need+' pkt zaufania trenera.':'')+'</span></div>'+
  '<div class="power26"><span>Siła '+w.power[o.id]+'</span><meter aria-hidden="true" min="0" max="100" value="'+w.power[o.id]+'"></meter><span>Twój klub '+w.power[w.me]+'</span></div>'+
  '<div class="stats26">'+stat31('Za występ',cashLabel(deal.salary))+stat31('Za gola',cashLabel(o.bonus))+stat31('Za podpis',cashLabel(o.fee))+extra+'</div>'+
+ (o.loan?'':fee88(o.deal88||price88(c,o.id),o.id))+
  '<p>'+(delta===0?'Bez zmiany pensji':(delta>0?'+':'−')+cashLabel(Math.abs(delta))+' za występ')+' · Kibice '+o.reaction+'</p>'+
  forecastRow48(o.id)+(talking===i?haggle31(o,i):'')+
  '<div class="deal31">'+btn('deal'+i,o.loan?'Podpisz wypożyczenie':'Podpisz kontrakt','primary')+btn('haggle'+i,talking===i?'Zamknij rozmowy':'Negocjuj','haggle')+'</div></div></article>'
@@ -768,7 +778,7 @@ function marketPanel(){
     html+=row(g.label+' w lidze',g.progress+' / '+g.target)+row('Cel trenera',cashLabel(g.met?g.reward:0))+(g.prize50?row('Klasyfikacja strzelców i asystentów',cashLabel(g.prize50)):'')+row('Premie na koniec sezonu',cashLabel(g.bonus))+yearRows35(c,row)
   }
   if(!m||w.end&&c.age>=40)return html
-  if(m.signed)return html+route26(m.signed.id,w.me,'Podpisano','Za podpis · '+cashLabel(m.signed.fee)+(m.signed.terms?.loyalty26?' · Premia za 12 występów · '+cashLabel(m.signed.terms.loyalty26):''))+cup27(m.signed.id)+(c.moves26?.at(-1)?.top?row(records63[c.moves26.at(-1).top],cashLabel(value(c))):'')+row('Pensja za mecz',cashLabel(m.signed.salary))+(m.signed.variable?row('Wygrana / asysta',cashLabel(m.signed.terms.win)+' / '+cashLabel(m.signed.terms.assist)):'')+byePanel63(c,{btn,panorama,esc})
+  if(m.signed)return html+route26(m.signed.id,w.me,'Podpisano','Za podpis · '+cashLabel(m.signed.fee)+(m.signed.terms?.loyalty26?' · Premia za 12 występów · '+cashLabel(m.signed.terms.loyalty26):''))+cup27(m.signed.id)+(c.moves26?.at(-1)?.sum88==null||m.signed.loan?'':fee88(m.signed.deal88||{fee:c.moves26.at(-1).sum88},m.signed.id,c.moves26.at(-1)))+row('Pensja za mecz',cashLabel(m.signed.salary))+(m.signed.variable?row('Wygrana / asysta',cashLabel(m.signed.terms.win)+' / '+cashLabel(m.signed.terms.assist)):'')+byePanel63(c,{btn,panorama,esc})
   if(!m.offers.length)return html+panorama('telefon-milczy','Telefon milczy',m.summer?'Letnie okno':'Zimowe okno','minor')+'<p>'+(m.forced?'Klub nie przedłuża umowy, a żaden inny nie złożył oferty. Możesz zawiesić buty na kołku z podniesioną głową.':'W tym oknie nikt o ciebie nie zapytał. Zostajesz w klubie. Dobra jesień może to zmienić.')+'</p>'
   return html+panorama(m.fold?'zamknieta-brama':'okno',m.summer?'Letnie okno':'Zimowe okno',m.fold?'Upadłość klubu':m.forced?'Bez przedłużenia':m.listed?'Lista transferowa':'Oferty','minor')+
     '<p>'+(m.fold?'Klub stracił płynność i zaczyna od nowa. Każdy piłkarz jest wolny, a kibice nie mają do was żalu. Wybierz nowy klub.':m.over54?'Klub dziękuje ci za wspólne lata i nie przedłuża umowy. Wybierz nowy klub.':m.forced?'Wybierz nowy klub.':'Możesz zostać w klubie, przechodząc dalej.')+' Nowi kibice zaczynają z 35 pkt. Tracisz dotychczasowy status.</p>'+
@@ -778,7 +788,7 @@ function marketPanel(){
 // v63: what is ahead. v66: it stands right above the results of the player's team.
 function ahead63Panel(){
   const list=ahead63(c)
-  return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':x.home?'U siebie':'Wyjazd')+'</b></div>').join(''))+'</div>':''
+  return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':where50[x.neutral88?'neutral':x.home?'home':'away'])+'</b></div>').join(''))+'</div>':''
 }
 function boards(){
   const w=c.world,d=division(w)

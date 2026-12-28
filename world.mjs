@@ -6,7 +6,10 @@ import {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,c
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
 import {activeStyle30} from './character.mjs'
 import {turn50,neutral83,atHome84} from './side50.mjs'
-import {review35} from './growth35.mjs'
+import {final88,arena88,seats88} from './finals88.mjs'
+import {deal88,worth88,level88Of,fame88,book88Deal,open88,money88} from './fees88.mjs'
+import {potential35,review35} from './growth35.mjs'
+import {derby88} from './rivals88.mjs'
 import {wage35,homePower35,yearEnd35,places50,prize50} from './money35.mjs'
 import {form40,push40,saga40,sagas40,window40,legends40,trim40,coach40,verdict40} from './world40.mjs'
 import {push52,gala52,votes52,awards52,minor52} from './gala52.mjs'
@@ -181,7 +184,7 @@ function season(c){
   for(let n=0;n<countries.length;n++){
     const ids=w.divisions.flatMap((a,d)=>leagues[d][1]===n?a:[])
     const rounds=Math.ceil(Math.log2(ids.length))
-    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>clear83(14+i*2+Math.floor(43*j/(rounds-1))*10)))
+    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>clear83(14+i*2+Math.floor((i?35:43)*j/(rounds-1))*10)))
   }
   europe.forEach(([name,original],i)=>{
     const phase=i===2?6:8
@@ -364,7 +367,8 @@ function schedule(c,t){
   if(t.kind==='league')return pairs(t.ids,t.round)
   if(t.kind==='playoff'){
     if(t.four){
-      if(t.round)return [t.alive.slice()]
+      // The better place of the season is at home in the final. The English one is in the capital.
+      if(t.round){const table=order(w.events[t.d]);return [t.alive.slice().sort((a,b)=>table.indexOf(a)-table.indexOf(b))]}
       t.ids=order(w.events[t.d]).slice(t.direct,t.direct+4)
       t.alive=t.ids.slice()
       return [[t.ids[0],t.ids[3]],[t.ids[1],t.ids[2]]]
@@ -395,13 +399,13 @@ function schedule(c,t){
   if(t.swap84)settle84(w,t)
   if(t.round<t.phase)return groupPairs83(t,t.round)
   // v84: the beaten semi-finalists meet once more, a day before the final.
-  if(t.losers84)return t.host83!=null?[t.losers84.slice()].map(home83(t)):[t.losers84.slice()]
+  if(t.losers84)return [t.losers84.slice()].map(home83(t))
   if(t.kind==='world'?(t.round-t.phase)%2===1:t.first&&two83(t))return t.first.map(([a,b])=>[b,a])
   if(t.duel83)return range(t.alive.length/2).map(i=>[t.alive[2*i+1],t.alive[2*i]])
   const count=t.paths84?t.alive.length/2:t.alive.length-2**Math.floor(Math.log2(t.alive.length-1))
   const ties=range(count).map(i=>t.alive.slice(2*i,2*i+2))
   // The better side of a two-legged tie hosts the return, the host of a tournament is always at home.
-  return t.legs83>0?ties.map(p=>p.reverse()):t.host83!=null?ties.map(home83(t)):ties
+  return t.legs83>0?ties.map(p=>p.reverse()):ties.map(home83(t))
 }
 // The rounds nobody could watch: the table is ready when the career joins in.
 function quiet84(w,t){
@@ -451,7 +455,14 @@ export function upcoming(c){
   const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
   const stage=t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
   const leg=t.round>=t.phase&&two83(t)?(t.first?' · rewanż':' · pierwszy mecz'):''
-  return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me)}
+  return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me),...(final88(t)?{neutral88:true}:{})}
+}
+// v88: the ground of a match nobody plays at home: a city for the clubs, the country of
+// the hosts for the national teams.
+export function stage88(c,f){
+  const {t}=f,at=t.real83?t.host83??t.ground83:null
+  if(f.neutral88)return arena88(t,c.season,[team(f.me),team(f.opponent)])
+  return at==null?null:{city:team(at),country:teamData[at][3],capacity:info(c.world,at).capacity||seats88[teamData[at][3]]||40000}
 }
 function seek(c){
   const w=c.world
@@ -534,7 +545,7 @@ function resolve(c,r){
   t.scorers=[]
   for(const [a,b] of t.pairs){
     const user=r&&(a===me||b===me)
-    const neutral=t.real83?neutral83(t):t.kind==='national'&&t.phase===3||!group&&!league&&t.pairs.length===1&&t.kind!=='playoff'
+    const neutral=t.real83?neutral83(t):t.kind==='national'&&t.phase===3||final88(t)
     const goals=(i,j)=>poisson84(w,i,j,neutral?atHome84(t,i)-atHome84(t,j):i===a?1:-1)
     const [x,y]=user?(a===me?r.score:[...r.score].reverse()):[goals(a,b),goals(b,a)]
     const best=[]
@@ -601,7 +612,11 @@ function resolve(c,r){
     delete t.losers84
   }else if(!group&&!league){
     if(t.third84&&winners.length===2)t.losers84=t.alive.filter(id=>!winners.includes(id))
-    if(t.letter&&winners.length===4)t.four84=winners.slice()
+    if(t.letter&&winners.length===4){
+      t.four84=winners.slice()
+      // One of the four is the host of the last matches in Europe.
+      if(t.zone83==='EU'&&t.ground83!=null&&!winners.includes(t.ground83))t.ground83=winners.reduce((a,b)=>w.power[b]>w.power[a]?b:a)
+    }
     t.alive=winners.concat(t.alive.slice(t.pairs.length*2))
     if(t.byes){
       t.alive=t.bracket27?winners.flatMap((id,i)=>[id,t.byes[i]]):shuffle(w,t.alive.concat(t.byes))
@@ -818,6 +833,10 @@ function market(c,summer,only){
       ...(tip?{tip49:tip}:{}),
       why:tip?why49[tip]:loan?'Wypożyczymy cię do lata. U nas będziesz grać regularnie.':id===home?'Tu zaczęła się twoja historia. Wróć do domu.':called?'Trener '+call.name+' zna cię z poprzedniego klubu i chce grać z tobą dalej.':reason31(scout,{id},role)}
   })
+  // v88: a club that keeps its player has a new contract with him before the window opens.
+  if(summer&&ends&&!forced){w.until=c.season+(c.age>=32?2:3);w.renew88=true}
+  open88(w)
+  for(const o of offers)if(!o.loan)o.deal88=price88(c,o.id,summer,forced,o.tip49==='far')
   offers.sort((a,b)=>Number(b.loan)-Number(a.loan)||w.power[b.id]-w.power[a.id])
   w.market={summer,listed:listed&&!only,forced,...(over?{over54:true}:{}),...(quiet?{quiet54:true}:{}),...(only?{late49:true}:{}),...(fold?{fold}:{}),scout31:{output,reach,goals:scout.goals,assists:scout.assists,games:scout.games},offers}
 }
@@ -896,14 +915,19 @@ export function split31(c,index,mode){
 export function package31(c,o){
   return o.mode==='loyalty'?loyalty26(c,o):o.mode==='variable'?variable22(o):o
 }
-// v63: does this move break the transfer record of the club, of its league or of the
-// world? Stronger clubs have paid more before.
-const paid63=power=>600*2**((power-45)/13)
-export function record63(c,id){
-  const w=c.world,price=value(c),league=w.divisions.find(ids=>ids.includes(id))||[id]
-  if(price<paid63(w.power[id]))return 0
-  if(price<1.2*paid63(Math.max(...league.map(k=>w.power[k]))))return 1
-  return price<14000?2:3
+// v88: what the market sees in the player, in the words of fees88.mjs.
+export function market88(c,summer=!!c.world.market?.summer){
+  const w=c.world,scout=scouting31(c),past=(c.archive||[]).filter(a=>a.season>=c.season-3).map(a=>[a.season,a.honors||[]])
+  // The season that has just ended is the newest one, otherwise the one before it.
+  const newest=past.at(-1)?.[0]===c.season?c.season:c.season-1,seasons=[0,1,2].map(i=>past.find(([s])=>s===newest-i)?.[1]||[])
+  const crystals=(c.archive||[]).filter(a=>a.season<newest-2&&a.honors?.some(h=>/^Kryształowa Piłka/.test(h))).length
+  return {level:level88Of(scout),age:c.age,room:potential35(c)-overall(c),fame:fame88(seasons,crystals),role:c.role,left:(w.until??c.season+1)-c.season-(summer?1:.5)}
+}
+export const worthOf88=c=>worth88(market88(c))
+// The fee of one offer. A club that lets its player go gets nothing for him.
+export function price88(c,id,summer=!!c.world.market?.summer,free=!!c.world.market?.forced,rich=false){
+  const w=c.world
+  return deal88(w,{...market88(c,summer),from:w.me,to:id,free,winter:!summer,rival:derby88(w.me,id),asked:!!w.request,listed:c.ties[0]<25,rich,clause:!!w.terms?.release})
 }
 export const records63=['','Rekord transferowy klubu','Rekord transferowy ligi','Rekord transferowy świata']
 export function accept(c,index,variable=false){
@@ -912,7 +936,8 @@ export function accept(c,index,variable=false){
   if(c.age>=40&&w.end)return false
   if(o.loan)w.loan={role31:w.role31,terms:w.terms,signedSR:w.signedSR,until:w.until??c.season+1,id:w.me,salary:c.salary,bonus:c.bonus,tenure:w.tenure,ties:c.ties.slice(0,3)}
   m.signed=o
-  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,...(o.loan?{}:{top:record63(c,o.id)}),kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja',...(m.late49?{late55:true}:{})})
+  const sum=o.loan?0:(o.deal88??price88(c,o.id)).fee,mark=book88Deal(w,o.id,sum)
+  ;(c.moves26??=[]).push({from:w.me,to:o.id,season:c.season,summer:m.summer,salary:o.salary,fee:o.fee,...(o.loan?{}:{sum88:sum,top:mark.top,...(mark.top?{was88:mark.was}:{})}),kind:o.loan?'Wypożyczenie':o.variable?'Premie za wyniki':o.terms?.loyalty26?'Lojalność':'Stała pensja',...(m.late49?{late55:true}:{})})
   if(!o.loan)c.moves22=(c.moves22||0)+1
   c.log.unshift('Reakcja kibiców · '+o.reaction)
   c.ties[2]=clamp(c.ties[2]+o.reaction)
@@ -920,7 +945,7 @@ export function accept(c,index,variable=false){
   c.cash+=o.fee
   recordFee(c,o.fee)
   const top=c.moves26.at(-1).top
-  if(top)c.log.unshift(records63[top]+' · '+team(o.id))
+  if(top)c.log.unshift(records63[top]+' · '+team(o.id)+' · '+money88(sum))
   return true
 }
 // Six playable countries. Guest teams retain their original competition.
@@ -1134,6 +1159,7 @@ export function advance(c){
   const o=w.market?.signed||(w.end&&w.loan)
   if(o){
     w.until=o.until??c.season+o.years+(w.end?1:0)
+    delete w.renew88
     w.streak=0
     w.me=o.id;w.tenure=o.tenure||0;c.salary=o.salary;c.bonus=o.bonus
     const role=o.role==null||o.ties?null:roles31[o.role]
@@ -1154,7 +1180,8 @@ export function advance(c){
   const winter=w.market&&!w.market.summer,late=w.market?.late49
   w.market=null
   if(w.end){
-    if(!o&&(w.until??0)<=c.season+1){w.until=c.season+2;renew35(c)}
+    // A player who stays on a contract his club has renewed gets a new wage every summer.
+    if(!o&&(w.renew88||(w.until??0)<=c.season+1)){if(!w.renew88)w.until=c.season+2;renew35(c)}
     delete w.loan
     w.divisions=w.next
     const saga=sagas40(c,tools40)
@@ -1171,7 +1198,8 @@ export function advance(c){
       roster[j]+=generation
     })})
     legends40(c,gone)
-    window40(c,tools40)
+    const mine88=o&&!o.loan&&c.moves26?.at(-1)
+    window40(c,tools40,mine88?.summer&&mine88.to===w.me&&mine88.season===c.season?mine88:null)
     saga.show=1
     c.age++;c.season++
     if(c.age>30){

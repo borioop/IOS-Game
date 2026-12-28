@@ -50,7 +50,8 @@ test('v84: Europe: the real groups of 2028, three leagues of eighteen, thirty-si
   const q=ev(w,road84.EU);assert.equal(q.round,4);const g=groups84(q).map(names)
   assert.deepEqual(g.map(x=>x.length),[4,4,4,4,4,4,5,5,5,5,5,5])
   assert.ok(g[0].includes('Polska')&&g[0].includes('Czechy')&&g[0].includes('Wyspy Owcze'))
-  assert.deepEqual(new Set(g[7]),new Set(['Grecja','Węgry','Ukraina','Kazachstan','Liechtenstein']))
+  // The first of the five comes from the top league: the quarter-finalists of this career change places with the others.
+  assert.deepEqual(['Węgry','Ukraina','Kazachstan','Liechtenstein'].filter(n=>!g[7].includes(n)),[]);assert.ok(names(L[0].ids).includes(g[7].find(n=>!['Węgry','Ukraina','Kazachstan','Liechtenstein'].includes(n))))
   // The four rounds of the spring belong to the groups of five only.
   const five=new Set(groups84(q).slice(6).flat());assert.ok(q.games.every(x=>five.has(x[0])&&five.has(x[1])))
  }

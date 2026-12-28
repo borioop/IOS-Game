@@ -3,6 +3,7 @@ import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,i
 import {rememberChoice,styles30} from './character.mjs'
 import {medals27} from './records27.mjs'
 import {lifestyle,cashLabel} from './shop.mjs'
+import {money88} from './fees88.mjs'
 import {panorama} from './panorama.mjs'
 import {episodes,chapters,nextChapter} from './episodes.mjs'
 import {mate38,medalsRoom38} from './room38.mjs'
@@ -181,6 +182,8 @@ const drawers43=[
 export const tabs43=['Mecz','Sezon','Kariera','Klub','Kadra','Umiejętności','Relacje','Styl życia','Fabuła','Ukryte']
 const tab43=name=>drawers43.find(([,test])=>test.test(name))?.[0]||'Mecz'
 const sum44=v=>v>=1000000?(v/1000000).toLocaleString('pl-PL',{maximumFractionDigits:1})+' mln zł':Math.round(v).toLocaleString('pl-PL')+' zł'
+// The amount on a medal: zł, euros of the transfer market or a plain number.
+const sum88=(b,v)=>b.money?sum44(v):b.euro&&v?money88(v):v
 export function badges(c){
   const list=[]
   function family(name,n,limits=[1]){
@@ -189,9 +192,9 @@ export function badges(c){
       const value=Math.min(goal,Math.max(0,Number(n)||0))
       const won=value===goal||c.badgeBook?.[id]===true
       // Medals for money keep their id and show amounts in the chosen currency.
-      const money=name.endsWith(' w zł')
-      const title=(money?name.slice(0,-5):name)+(limits.length>1?' · '+(money?sum44(goal):goal):'')
-      list.push({id,title,won,value,goal,money,tab:family.secret?'Ukryte':family.tab||tab43(name),secret:!!family.secret,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
+      const money=name.endsWith(' w zł'),euro=name.endsWith(' w mln €')
+      const title=(money?name.slice(0,-5):euro?name.slice(0,-8):name)+(limits.length>1?' · '+(money?sum44(goal):euro?money88(goal):goal):'')
+      list.push({id,title,won,value,goal,money,euro,tab:family.secret?'Ukryte':family.tab||tab43(name),secret:!!family.secret,level:['Brąz','Srebro','Złoto','Platyna','Legenda'][Math.min(i,4)]})
     }
   }
   family('Weteran',(c.archive||[]).length,[15,20])
@@ -396,7 +399,7 @@ export function achievement(b){
  const hidden=b.secret&&!b.won
  return '<div class="milestone '+(b.won?'earned':'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
    '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter aria-hidden="true" min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
-   '<b>'+(b.won?'✓ '+(b.money?sum44(b.goal):b.goal):hidden?'?':b.money?sum44(b.value)+' / '+sum44(b.goal):b.value+' / '+b.goal)+'</b></div>'
+   '<b>'+(b.won?'✓ '+sum88(b,b.goal):hidden?'?':sum88(b,b.value)+' / '+sum88(b,b.goal))+'</b></div>'
 }
 export function trophiesPanel(c){
  const all=badges(c)

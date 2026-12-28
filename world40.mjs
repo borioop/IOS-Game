@@ -5,6 +5,8 @@ import {crown83,golden} from './tour83.mjs'
 import {age55} from './count55.mjs'
 import {teams,leagues} from './season26.mjs'
 import {art36,panorama} from './panorama.mjs'
+import {hash31} from './transfers31.mjs'
+import {deal88,book88Deal,open88,rival88,money88} from './fees88.mjs'
 const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x))
 const clubs40=leagues.flatMap(l=>l[3])
 const home40=new Map(leagues.flatMap(([,n,tier,ids])=>ids.map(id=>[id,[n,tier]])))
@@ -100,7 +102,7 @@ export function sagas40(c,h){
 }
 // Players outgrow their clubs. A better side of the same position group buys
 // them and sends its weakest man the other way.
-export function window40(c,h){
+export function window40(c,h,own=null){
  const w=c.world,s=saga40(w),rnd=()=>h.rand(w)
  const cache=new Map(),look=id=>{let p=cache.get(id);if(!p)cache.set(id,p=h.athlete(c,id));return p}
  const sorted=clubs40.slice().sort((a,b)=>w.power[a]-w.power[b])
@@ -111,6 +113,7 @@ export function window40(c,h){
  })
  for(let i=wanted.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[wanted[i],wanted[k]]=[wanted[k],wanted[i]]}
  const done=[],busy=new Set();let mine=0
+ open88(w)
  for(const [club,id,j,p] of wanted){
   if(done.length>=90)break
   if(busy.has(id)||club===w.me&&mine>=1)continue
@@ -125,11 +128,17 @@ export function window40(c,h){
   w.rosters[to][at]=id;w.rosters[club][j]=out
   busy.add(id);busy.add(out)
   if(club===w.me||to===w.me)mine++
-  done.push({id,out,from:club,to,name:p.name,age:p.age,level:p.level})
+  // v88: the same market as for the player: a price, or nothing when a contract has run out.
+  const luck=n=>hash31(id,c.season,n,88)
+  const {fee}=deal88(w,{from:club,to,level:rival88(p.level),age:p.age,role:p.role,room:p.age<21?6:0,left:1+3*luck(1),noise:1+.3*luck(2),free:luck(3)<(p.age>27?.25:.06)})
+  done.push({id,out,from:club,to,name:p.name,age:p.age,level:p.level,fee,top:book88Deal(w,to,fee).top})
  }
- const top=done.slice().sort((a,b)=>b.level+(gem40(b.id)?4:0)-a.level-(gem40(a.id)?4:0)).slice(0,3)
- for(const d of done.filter(d=>top.includes(d)||[d.from,d.to].includes(w.me)))
-  tell(c,s,'transfer',d.to,d.name+', '+age55(d.age),{from:d.from})
+ // The three biggest deals of the summer and everything the player's own club did.
+ const list=done.slice().sort((a,b)=>b.fee-a.fee||b.level-a.level)
+ for(const d of list.filter((d,i)=>i<3||[d.from,d.to].includes(w.me)))
+  tell(c,s,'transfer',d.to,d.name+', '+age55(d.age),{from:d.from,fee:d.fee,...(d.top>2?{top:3}:{})})
+ // v88: the player's own move of this summer stands first.
+ if(own?.sum88!=null)s.news.unshift({kind:'transfer',id:own.to,text:c.name+', '+age55(c.age),from:own.from,fee:own.sum88,...(own.top>2?{top:3}:{})})
  return done
 }
 // The best scorer among those who stop. His goals come from the record book.
@@ -269,7 +278,7 @@ export function summerPage40(c,h){
  const deals=s.news.filter(x=>x.kind==='transfer'),crest=id=>h.badge?h.badge(id):''
  return '<div class="lato40">'+panorama('lato-w-futbolu','Lato '+(2025+c.season),'Świat futbolu','major')+
   list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><div class="club68">'+crest(x.id)+'<strong>'+esc(h.team(x.id))+'</strong></div><span>'+esc(x.text)+'</span></article>').join('')+
-  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+'</b><span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
+  (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+(x.fee==null?'':'<em>'+(x.fee?money88(x.fee):'Wolny transfer')+'</em>')+'</b>'+(x.top?'<small>Rekord transferowy świata</small>':'')+'<span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
   '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).concat((w.history.at(-1)?.history||[]).filter(x=>crown83(x[0])&&x[1]!=null)).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
 }
 export function chronicle40(c,h){

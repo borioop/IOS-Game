@@ -19,58 +19,7 @@ const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar'
  ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
 export const scene52=name=>scenes.find(([test])=>test.test(name))||scenes[1]
 export const push52=(c,scene)=>{(c.scenes52??=[]).push(scene);if(c.scenes52.length>4)c.scenes52.shift()}
-// What happens on the pitch with the medal already around the neck. One tap.
-export function choices52(c,s){
- if(s.kind==='gala'){
-  if(s.top[s.place]?.me!==true)return []
-  if(s.place===0)return [
-   {text:'Podziękuj rodzinie',said:'„Mamo, tato, to stoi u was na kredensie”.',fx:{M:8,K:2}},
-   {text:'Podziękuj trenerowi',said:'„On uwierzył, kiedy inni patrzyli na zegarek”.',fx:{T:8}},
-   {text:'Zaproś na scenę drużynę',said:'Siedmiu wbiega na scenę. Statuetka wraca bez zadrapania. Prawie.',fx:{D:8,K:1}},
-   ...(c.life?.since?[{text:'Podziękuj partnerce',said:'„Wiesz, ile kolacji zjadłaś beze mnie. Ta nagroda jest też twoja”.',fx:{P:9}}]:[{text:'Podziękuj kibicom',said:'„Śpiewaliście także wtedy, gdy nie było o czym”.',fx:{K:8}}])]
-  return [
-   {text:'Pogratuluj zwycięzcy',said:'Pierwszy wstajesz z fotela. Kamera to widzi.',fx:{K:4,D:2}},
-   {text:'„Za rok wrócę tu po swoje”',said:'Zdanie obiega wszystkie portale. Za rok ktoś je przypomni.',fx:{M:5},vow:true},
-   {text:'Wyjdź przed bankietem',said:'Taksówka czeka od kwadransa. Puste krzesło też ktoś sfotografował.',fx:{M:3,K:-4,S:-3}}]
- }
- if(s.kind==='lost')return [
-  {text:'Podaj rękę każdemu rywalowi',said:'Ich kapitan przytrzymuje dłoń dłużej. „Wrócicie tu”.',fx:{K:4,T:1}},
-  {text:'Zbierz kolegów w kole',said:'Nikt nie mówi nic mądrego. Wystarczy, że stoicie razem.',fx:{D:6}},
-  {text:'Idź prosto do szatni',said:'Medal ląduje na dnie torby. Drzwi zamykasz za sobą sam.',fx:{M:4,K:-3}}]
- if(s.kind==='up')return [
-  {text:'Daj się ponieść na ramionach',said:'Z tej wysokości widać dom, z którego kiedyś biegało się na te mecze.',fx:{K:7}},
-  {text:'Zostań na murawie z drużyną',said:'Ktoś wycina kawałek trawy na pamiątkę. Potem robi to pół składu.',fx:{D:6}},
-  {text:'Zadzwoń do domu',said:'Po drugiej stronie słychać tylko sąsiadów, którzy już wiedzą.',fx:{M:7}}]
- const lift=s.captain&&!s.absent
- const last=lift?{text:'Oddaj trofeum najstarszemu w drużynie',said:'„Ty pierwszy”. Najstarszy w szatni płacze i wcale się z tym nie kryje.',fx:{D:7}}:
-  {text:'Zostań na murawie z drużyną',said:'Światła gasną, a wy dalej siedzicie na środku boiska.',fx:{D:6}}
- return [
-  {text:lift?'Podnieś trofeum pierwszy':'Oddaj medal dziecku z trybun',said:lift?'Metal jest zimny i cięższy, niż wyglądał w telewizji.':'Chłopiec z pierwszego rzędu nie puści tego medalu do matury.',fx:lift?{M:6,K:3}:{K:7}},
-  last,
-  {text:'Zadzwoń do domu',said:'Po drugiej stronie nikt nie może wydusić słowa. Tobie też nie idzie.',fx:{M:7}}]
-}
-const fields={T:[0,'trener'],D:[1,'drużyna'],K:[2,'kibice'],P:[3,'partnerka'],S:[4,'sponsorzy']}
-export function answer52(c,i){
- const s=c.scenes52?.[0],x=s&&s.said==null&&choices52(c,s)[i]
- if(!x||s.kind==='gala'&&!s.open)return false
- const text=[]
- for(const [k,n] of Object.entries(x.fx)){
-  const old=k==='M'?c.morale:c.ties[fields[k][0]]||0,now=cap(old+n)
-  if(k==='M')c.morale=now
-  else c.ties[fields[k][0]]=now
-  if(now!==old)text.push((k==='M'?'morale':fields[k][1])+' '+(now>old?'+':'−')+Math.abs(now-old))
- }
- if(x.vow)c.vow52={season:c.season,place:s.place,label:s.label}
- s.said=x.said;s.fx=text.join(' · ')||'bez zmian'
- return true
-}
 export function open52(c){const s=c.scenes52?.[0];if(s?.kind!=='gala'||s.open)return false;s.open=true;return true}
-export function close52(c){
- const s=c.scenes52?.[0]
- if(!s||s.said==null&&choices52(c,s).length)return false
- c.scenes52.shift();if(!c.scenes52.length)delete c.scenes52
- return true
-}
 // The gala waits for the end of the season, a cup is lifted before the report.
 export const due52=(c,late)=>{const s=c.scenes52?.[0];return s&&(s.kind!=='gala'||late)?s:undefined}
 

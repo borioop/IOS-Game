@@ -8,7 +8,7 @@ import {split63,legacy27} from './records27.mjs'
 import {preparePractice} from './practice.mjs'
 import {generate,seedFor} from './match.mjs'
 import {career35,players35} from './bot35.mjs'
-import {accept,advance,record63,records63,upcoming,academy,startWorld,account,team} from './world.mjs'
+import {accept,advance,upcoming,academy,startWorld,account,team} from './world.mjs'
 import {home63,homePanel35,home35} from './legacy35.mjs'
 import {leagues} from './season26.mjs'
 import {announce63,stay63,goodbye63,lastPanel63,clubBye63,clubs63,honours63,goals63,epilogue63,ahead63} from './last63.mjs'
@@ -167,12 +167,6 @@ test('a proper goodbye to a club: once, only after signing elsewhere, and the cl
  // Coming back: 35 for a stranger, 20 more for somebody who said goodbye.
  c.home35={id:-1};c.world.market.signed={...c.world.market.signed,id:old};c.world.me=to;advance(c)
  assert.equal(c.world.me,old);assert.equal(c.ties[2],55)
-})
-test('transfer records grow with the club, the league and the world',()=>{
- const c=signed(0,5,0),id=c.world.divisions.flat()[0]
- assert.equal(record63(c,id),0)
- c.age=25;c.world.stars=20;c.world.medals=80;c.highStar=10;c.ability.fill(95)
- assert.equal(record63(c,id),3);assert.ok(records63.every((t,i)=>!i||t))
 })
 test('the career on one page: clubs, honours and the longest goals',()=>{
  const c={history:[{team:'A',season:1,score:[1,0],goals:1,assists:0,best:{distance:12,minute:5},against:'X'},{team:'A',season:2,score:[1,0],goals:2,assists:1,best:{distance:31,minute:88},against:'Y'},{team:'B',season:3,score:[0,0],goals:0,assists:2},{team:'PL',kind:'national',season:3,score:[0,0],goals:4}],archive:[{honors:['Awans']},{honors:['Awans','Puchar']}]}

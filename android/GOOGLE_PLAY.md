@@ -145,6 +145,10 @@ Kategoria w sklepie: **Gra → Sportowe**. Te odpowiedzi to moja propozycja, pod
 
 Kroki 1–3 zrobione 28 grudnia 2026. Każda budowa daje teraz dwa pliki: `one-touch.aab` dla testerów (reklamy próbne) i `one-touch-store.aab` dla wszystkich (prawdziwe reklamy, numer wyższy o 1). Nie dawaj testerom drugiego: klikanie znajomych w prawdziwe reklamy może kosztować konto AdMob. Po premierze w AdMob: aplikacja na Androida → **Dodaj sklep**. Plik `app-ads.txt` na stronie jest wspólny z iPhone'em i już działa.
 
+### Prowizja 15%
+
+Google bierze 15% od pierwszego miliona dolarów rocznie, ale trzeba się zapisać: **Zarządzaj kontem → Szczegóły konta → Powiązane konta dewelopera → Utwórz grupę kont** (nazwa dewelopera, bez innych kont), a potem na tej samej stronie zapis do opłaty 15% i zgoda na warunki. Potrzebny jest profil płatności. Od 30 czerwca 2026 w Europie, Wielkiej Brytanii i USA składa się na to 10% opłaty za usługę i 5% za płatność. Źródła: https://support.google.com/googleplay/android-developer/answer/10627869 i https://support.google.com/googleplay/android-developer/answer/16954621
+
 ## 8. Test zamknięty, 14 dni (TY)
 
 1. **Testuj i publikuj → Test zamknięty**, ścieżka Alpha, kraje: wszystkie.
