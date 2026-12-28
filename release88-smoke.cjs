@@ -1,6 +1,7 @@
 // v88: a match without spectators is played on every ground, a frame that fails does not stop
 // the match, finals are on neutral ground, every answer after a trophy brings something,
-// and the fee of a transfer is on the offer and on the summer page.
+// and the fee of a transfer is on the offer and on the summer page. A tablet turned at the very
+// moment of the touch plays on.
 // node release88-smoke.cjs [folder for screenshots]
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
@@ -22,6 +23,18 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   if(fail)await p.evaluate(()=>{const g=document.querySelector('canvas').getContext('2d'),f=g.fillRect;g.fillRect=function(){g.fillRect=f;throw Error('one bad frame')}})
   const painted=await p.evaluate(()=>new Promise(done=>{const g=document.querySelector('canvas').getContext('2d');setTimeout(()=>{const f=g.drawImage;let n=0;g.drawImage=function(...a){n++;return f.apply(this,a)};setTimeout(()=>done(n),900)},300)}))
   assert.ok(painted>3,name+' stands still');assert.deepEqual(seen,fail?['one bad frame']:[],name);await shot(p,'mecz-'+name.replace(' ','-'));await p.context().close()
+ }
+ const turn=async()=>{
+  const x=await b.newContext({...devices['iPad Mini'],locale:'pl-PL'}),p=await x.newPage(),seen=[];p.setDefaultTimeout(20000);p.on('pageerror',e=>seen.push(e.message))
+  await p.addInitScript(config=>{window.otCareer=config},{...base,venue:'town'})
+  await p.route('http://game.test/**',r=>r.fulfill({path:'one-touch.html',contentType:'text/html'}));await p.goto('http://game.test/?debug')
+  for(let i=0;i<8&&!(await p.evaluate(()=>document.querySelector('#feed').hidden));i++){await p.evaluate(()=>{document.querySelector('#feed').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));document.querySelector('#go').click()});await p.waitForTimeout(150)}
+  const {width,height}=p.viewportSize()
+  await p.mouse.move(width/2,height*.6);await p.mouse.down();await p.mouse.move(width/2,height*.6+60,{steps:4});await p.mouse.up()
+  // Inside the page, so that the turn always falls into the sixth of a second after the touch.
+  const marked=await p.evaluate(()=>new Promise(done=>{const t=setInterval(()=>{const o=game.contact?.ball;if(!o||o.x<o.r||o.x>innerWidth-o.r)return;clearInterval(t);document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1,isPrimary:true,clientX:o.x,clientY:o.y}));const m=!!game.contact?.mark;dispatchEvent(new Event('resize'));done(m)},16)}))
+  await p.waitForFunction(()=>!game.contact)
+  assert.ok(marked,'the ball was not touched');assert.deepEqual(seen,[],'a turn at the touch');await x.close()
  }
  // A great career up to the last day of a season with finals.
  const {c}=career35(players35.great,4,1);let final
@@ -54,6 +67,6 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await load(summer);assert.match(await text('main'),lang==='pl'?/\d+(,\d)? mln €/i:/[€£$]\d+(\.\d)?M/);await wide('summer');await shot(p,'lato-'+name)
   await p.context().close()
  }
- const jobs=[...['village','town','stadium'].flatMap(venue=>[()=>match({venue,empty:true}),()=>match({venue})]),()=>match({venue:'town',fail:true}),()=>page([390,844,'pl']),()=>page([320,568,'en'])]
+ const jobs=[...['village','town','stadium'].flatMap(venue=>[()=>match({venue,empty:true}),()=>match({venue})]),()=>match({venue:'town',fail:true}),turn,()=>page([390,844,'pl']),()=>page([320,568,'en'])]
  try{await Promise.all([0,1,2].map(async()=>{while(jobs.length)await jobs.shift()()}));assert.deepEqual(errors,[]);console.log('release88 ok')}finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

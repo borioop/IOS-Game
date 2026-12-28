@@ -85,7 +85,8 @@ function resize(){
   ctx.setTransform(ratio,0,0,ratio,0,0)
   safe45(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top45')))
   drag=project=null
-  if(contact)contact.ball=null
+  // v88: a ball already struck keeps its place for the flash, on the new size of the screen.
+  if(contact)contact.ball=contact.mark?position(contact.path,contact.time,innerWidth,innerHeight):null
 }
 resize()
 addEventListener('resize',resize)
