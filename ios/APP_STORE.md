@@ -82,7 +82,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 
 **Zrzuty ekranu:** `appstore/galeria/pl` i `appstore/galeria/en`, po 43 do wyboru, 1320 × 2868 (iPhone 6,9″). Te same w układzie na iPada: `appstore/galeria/ipad/pl` i `appstore/galeria/ipad/en`, 2064 × 2752 (iPad 13″). Na jeden język wchodzi najwyżej 10, a w wynikach wyszukiwania widać pierwsze trzy. Każda grafika pokazuje prawdziwy ekran gry; tło to zdjęcie z `appstore/art`.
 
-**Pozostałe języki:** ta sama dziesiątka po niemiecku, hiszpańsku, francusku, włosku, portugalsku, niderlandzku, turecku i indonezyjsku leży w `appstore/galeria/<de|es|fr|it|pt|nl|tr|id>`, `appstore/galeria/ipad/…` i `appstore/galeria/duo/…`. Na telefonie z plakatu widać grę w tym samym języku. Hiszpański zestaw służy też stronie dla Meksyku (`es-MX`). `node ios/languages.mjs <folder>` wstawia je razem z tekstami; Apple przyjmie je dopiero przy pierwszej aktualizacji, bo wersja 1.0 czeka na sprawdzenie.
+**Pozostałe języki:** ta sama dziesiątka po niemiecku, hiszpańsku, francusku, włosku, portugalsku, niderlandzku, turecku i indonezyjsku leży w `appstore/galeria/<de|es|fr|it|pt|nl|tr|id>`, `appstore/galeria/ipad/…` i `appstore/galeria/duo/…`. Na telefonie z plakatu widać grę w tym samym języku. Hiszpański zestaw służy też stronie dla Meksyku (`es-MX`). `node ios/languages.mjs <folder>` wstawia je razem z tekstami, a plakat o tej samej nazwie i innej zawartości podmienia. Wszystkie dwanaście wersji językowych strony jest u Apple od 28 grudnia 2026. Dopóki wersja czeka na sprawdzenie, Apple nie przyjmuje zmian grafik i filmów.
 
 Propozycja dziesiątki: `02-dotyk`, `22-najlepszy`, `01-legenda`, `05-okienko`, `06-pogoda`, `21-puchar`, `33-wybory`, `31-rodzina`, `19-derby`, `24-gablota`.
 
@@ -150,7 +150,7 @@ Zostało:
 - Szkice z cenami, opisami i zdjęciem dla recenzenta tworzy `node ios/products.mjs <folder>`. Stan u Apple: gotowe do wysłania.
 - Nikt nie zapłaci, dopóki właściciel nie podpisze umowy na płatne aplikacje i nie poda danych do przelewów i podatków. Do tego czasu sklep w grze jest niewidoczny, bo telefon nie dostaje listy produktów.
 - Pierwsze zakupy trzeba dołączyć do pierwszej wersji: strona wersji 1.0 → **Zakupy w aplikacji i subskrypcje** → zaznacz wszystkie cztery.
-- W notatce dla recenzenta: „Dotknij kwoty na górze ekranu, żeby otworzyć konto z zakupami”.
+- W notatce dla recenzenta: „Dotknij kwoty na górze ekranu, żeby otworzyć konto z zakupami”. Wymienia też trzy reklamy z nagrodą: podwójna wypłata, drugi trening i napój, gdy brakuje energii i pieniędzy.
 
 ## 5a. Nagłówek i obrazek w wyszukiwarce (iOS 27)
 
