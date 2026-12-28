@@ -49,7 +49,7 @@ Przy zakupach w grze Google [pokazuje graczom pełny adres](https://support.goog
 ## 4. Klucz dla mnie (TY)
 
 1. Wejdź na https://console.cloud.google.com, u góry **Nowy projekt**, nazwa `One Touch`.
-2. W wyszukiwarce u góry znajdź i włącz (**Enable**) kolejno: `Google Play Android Developer API`, `Google Play Game Services Publishing API`, `Google Play Games Services API`.
+2. Otwórz kolejno trzy strony i na każdej kliknij **Włącz** (u góry musi być wybrany projekt `One Touch`): [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com), [Google Play Game Services Publishing API](https://console.cloud.google.com/apis/library/gamesconfiguration.googleapis.com), [Google Play Game Services](https://console.cloud.google.com/apis/library/games.googleapis.com). Karta płatnicza nie jest potrzebna.
 3. **IAM i administracja → Konta usługi → Utwórz konto usługi**, nazwa `wydawca`, dalej, gotowe.
 4. Kliknij utworzone konto → **Klucze → Dodaj klucz → Utwórz nowy klucz → JSON**. Pobierze się plik. Gdyby Google odmówił, bo tworzenie kluczy jest wyłączone, zrób zrzut ekranu i napisz do mnie.
 5. Skopiuj adres konta usługi (kończy się na `gserviceaccount.com`).
