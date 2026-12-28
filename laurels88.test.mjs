@@ -44,3 +44,15 @@ test('v88: what was promised works in the next matches and is on the Play page',
  for(let i=0;i<3;i++)round49(c,{score:[1,0]},{home:true})
  assert.equal(mods49(c).skill,0);assert.equal(goalPanel49(c),'')
 })
+test('v88: after a national match nothing is about the club manager, a last season has no next year',()=>{
+ const c=full(),seen=(k,n=14)=>{const out=[];c.turns88={};for(let i=0;i<n;i++){c.scenes52=[scene(k)];if(k.kind==='gala')open52(c);const list=choices52(c,c.scenes52[0]);out.push(...list);answer52(c,i%list.length);close52(c)}return out}
+ for(const captain of [true,false])for(const k of [{kind:'cup',name:'Mistrzostwa świata',captain},{kind:'cup',name:'Mistrzostwa Europy',captain},{kind:'lost',name:'Mistrzostwa świata',captain}]){
+  const list=seen(k);assert.ok(list.length>20)
+  for(const x of list){assert.equal(x.fx.T,undefined,x.text);assert.doesNotMatch(x.text,/trenerowi/)}
+ }
+ assert.ok(seen({kind:'cup',name:'Mistrzostwa świata',captain:true}).some(x=>/selekcjonerowi/.test(x.text)))
+ assert.ok(seen({kind:'cup',name:'Liga Elity',captain:true}).some(x=>x.fx.T))
+ // The gala of the season after which he stops: nobody books a seat for next year.
+ c.last63={season:c.season,age:c.age}
+ for(const x of seen({kind:'gala',place:1}))assert.doesNotMatch(x.text+x.said,/przyszły rok|za rok/i,x.text)
+})

@@ -123,11 +123,12 @@ export const titles88={gala:'Gala sezonu',lost:'Po przegranym finale',up:'Po awa
 const land=/^(Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki))/
 // A tournament belongs to the national coach: he gets the thanks and the trust.
 const nation=list=>list.map(a=>a.text==='Oddaj trofeum trenerowi'?{...a,text:'Oddaj trofeum selekcjonerowi'}:a).filter(a=>a.text!=='Podziękuj trenerowi przed kamerami').map(a=>{if(!a.fx.T)return a;const {T,...fx}=a.fx;return {...a,fx:{...fx,V:T}}})
-const chief=[...nation(captain),...country],men=nation(squad),alone=nation(home)
+const chief=[...nation(captain),...country],men=nation(squad),alone=nation(home),lostAway=beaten.map(nation)
+const goodbye=[podium[0],farewell,podium[2]].map(list=>list.filter(a=>!/(za|przyszły) rok/i.test(a.text+a.said)))
 // The roles of this moment, in the order in which they stand on the screen.
 function roles(c,s){
- if(s.kind==='gala')return s.place===0?[family,bench,mates,c.life?.since?partner:people]:c.last63?.season===c.season||c.age>=40?[podium[0],farewell,podium[2]]:podium
- if(s.kind==='lost')return beaten
+ if(s.kind==='gala')return s.place===0?[family,bench,mates,c.life?.since?partner:people]:c.last63?.season===c.season||c.age>=40?goodbye:podium
+ if(s.kind==='lost')return land.test(s.name||'')?lostAway:beaten
  if(s.kind==='up')return promoted
  const first=s.captain&&!s.absent
  return land.test(s.name||'')?[first?chief:country,men,alone]:[first?captain:stands,squad,home]
