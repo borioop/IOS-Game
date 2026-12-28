@@ -86,7 +86,7 @@ ${live.apple?`<meta name="apple-itunes-app" content="app-id=6852058819">\n`:''}<
   ['trening',t('Trening','Training'),t('Pięć umiejętności i jedna sesja na kolejkę.','Five skills and one session a round.')],
   ['wywiad',t('Media','The media'),t('Jedno zdanie może ucieszyć trybuny albo zdenerwować trenera.','One sentence can please the stands or annoy the coach.')],
   ['sklep',t('Styl życia','Lifestyle'),t('Buty, sztab, auta, domy i firmy. Za to, co zarobisz na boisku.','Boots, staff, cars, homes and businesses. Paid for by what you earn on the pitch.')],
-  ['tabela',t('Liga','The league'),t('Sześć krajów, 21 lig i ponad 500 zmyślonych klubów.','Six countries, 21 leagues and over 500 fictional clubs.')],
+  ['tabela',t('Liga','The league'),t('Sześć krajów, 21 lig i ponad 480 zmyślonych klubów.','Six countries, 21 leagues and over 480 fictional clubs.')],
   ['gablota',t('Gablota','The cabinet'),t('Puchary, nagrody i ponad 1100 medali.','Cups, awards and over 1100 medals.')]
  ]
  const skies=[

@@ -43,6 +43,9 @@ export function star(name,rounds=22,start=4,seasons=3){
  tidy(c,name);Object.assign(c,{energy:92,morale:88});Object.assign(kin37(c),{family:78,friend:71,seen:{family:turn37(c)-1,friend:turn37(c)-2}});c.shop={...c.shop,stock:3}
  return c
 }
+// The other side of a final in the pictures: a club of the same league, never the national
+// team that may stand next in the calendar.
+export const rival=c=>{const ids=c.world.divisions.find(d=>d.includes(c.world.me));return ids.find(id=>team(id)==='Leeds Weavers')??ids.find(id=>id!==c.world.me)}
 export function young(name,rounds=0){
  const c=Object.assign(rookie(name,'Napastnik',9),{trial:4,stage:'offer',nationality:0});sign(c,0);c.event=false;spell(c,rounds,{rate:7.4});if(c.stage==='report'){delete c.story;resume(c)}
  return tidy(c,name)

@@ -31,15 +31,16 @@ export async function pictures(ask,place,locale,send,say){
     if(!set)set=(await ask('v1/appScreenshotSets','POST',{data:{type:'appScreenshotSets',attributes:{screenshotDisplayType:type},relationships:{appStoreVersionLocalization:link('appStoreVersionLocalizations',place)}}})).data.id
     const there=(await ask('v1/appScreenshotSets/'+set+'/appScreenshots?limit=50')).data,order=[]
     for(const n of ten){
-      const file=readdirSync(join(root,folder,lang)).find(f=>f.startsWith(n+'-')),old=there.find(x=>x.attributes.fileName===file)
-      if(old&&['COMPLETE','UPLOAD_COMPLETE'].includes(old.attributes.assetDeliveryState?.state)){order.push(old.id);continue}
+      const file=readdirSync(join(root,folder,lang)).find(f=>f.startsWith(n+'-')),old=there.find(x=>x.attributes.fileName===file),bytes=readFileSync(join(root,folder,lang,file)),sum=createHash('md5').update(bytes).digest('hex')
+      // The same name with another picture inside gives way to the present one.
+      if(old&&['COMPLETE','UPLOAD_COMPLETE'].includes(old.attributes.assetDeliveryState?.state)&&(old.attributes.sourceFileChecksum??sum)===sum){order.push(old.id);continue}
       if(old)await ask('v1/appScreenshots/'+old.id,'DELETE')
-      const bytes=readFileSync(join(root,folder,lang,file)),{data}=await ask('v1/appScreenshots','POST',{data:{type:'appScreenshots',attributes:{fileName:file,fileSize:bytes.length},relationships:{appScreenshotSet:link('appScreenshotSets',set)}}})
+      const {data}=await ask('v1/appScreenshots','POST',{data:{type:'appScreenshots',attributes:{fileName:file,fileSize:bytes.length},relationships:{appScreenshotSet:link('appScreenshotSets',set)}}})
       for(const o of data.attributes.uploadOperations){
         const r=await send(o.url,{method:o.method,headers:Object.fromEntries((o.requestHeaders||[]).map(h=>[h.name,h.value])),body:bytes.subarray(o.offset,o.offset+o.length)})
         if(!r.ok)throw Error('Plakat '+file+': '+r.status+' '+new URL(o.url).host)
       }
-      await ask('v1/appScreenshots/'+data.id,'PATCH',{data:{type:'appScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:createHash('md5').update(bytes).digest('hex')}}})
+      await ask('v1/appScreenshots/'+data.id,'PATCH',{data:{type:'appScreenshots',id:data.id,attributes:{uploaded:true,sourceFileChecksum:sum}}})
       order.push(data.id);added++;say(locale+' '+type+' '+file)
     }
     // Apple refuses even the same order once the version waits in a submission.

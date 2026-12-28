@@ -16,7 +16,7 @@ const pro={pl:'Podwójna wypłata, drugi trening, bez reklam',en:'Double pay, a 
   nl:'Dubbel salaris, extra training, geen reclame',tr:'Çift maaş, ikinci antrenman, reklam yok',id:'Gaji ganda, latihan kedua, tanpa iklan'}
 const cash={pl:'Pieniądze do gry na buty, sztab i styl życia',en:'Game money for boots, staff and lifestyle',es:'Dinero del juego para botas, equipo y vida',pt:'Dinheiro do jogo: chuteiras, equipe e vida',
   de:'Spielgeld für Schuhe, Team und Lebensstil',fr:'Argent du jeu : crampons, staff, style de vie',it:'Denaro di gioco: scarpini, staff, stile vita',
-  nl:'Speelgeld voor schoenen, team en levensstijl',tr:'Krampon, ekip ve yaşam için oyun parası',id:'Uang game untuk sepatu, tim, dan gaya hidup'}
+  nl:'Speelgeld voor schoenen, staf en levensstijl',tr:'Krampon, ekip ve yaşam için oyun parası',id:'Uang game untuk sepatu, tim, dan gaya hidup'}
 const wages={pl:'pensji',en:'match wages',es:'sueldos',pt:'salários',de:'Gehälter',fr:'salaires',it:'stipendi',nl:'salarissen',tr:'maaş'}
 const said=f=>Object.fromEntries(tongues.map(l=>[l,f(l)])),pack=n=>said(l=>[l==='id'?'Gaji '+n+' laga':n+' '+wages[l],cash[l]])
 // Language of the game → its places in App Store Connect.

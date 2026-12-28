@@ -7,7 +7,7 @@ const {chromium,devices}=require('playwright'),{mkdirSync,readFileSync}=require(
 const out=process.argv[2],langs=pick(process.argv[3]),only=process.argv[4]&&new RegExp(process.argv[4]),dpr=Number(process.env.DPR||(pad?2:3))
 const web=process.env.WEB||join(__dirname,'../../ios/Web')
 ;(async()=>{
- const {star,young,spell}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team,upcoming}=await import('../../world.mjs')
+ const {star,young,spell,rival}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team}=await import('../../world.mjs')
  const {season55}=await import('../../record55.mjs'),{negotiate}=await import('../../contracts.mjs'),{stake38}=await import('../../stakes38.mjs'),{resume}=await import('../../career.mjs'),{moments38}=await import('../../voice38.mjs')
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch()
  for(const lang of langs){
@@ -46,7 +46,7 @@ const web=process.env.WEB||join(__dirname,'../../ios/Web')
   const talks=structuredClone(base);talks.world.until=talks.season+1;talks.world.tenure=30;try{negotiate(talks,'open')}catch(e){console.log(e.message)}
   await shot('rozmowa',talks,async()=>{await part('umowa')();await p.locator('[data-id=contract]').first().tap();await p.waitForTimeout(400)})
   // Finals, titles and the gala.
-  const w=base.world,me=team(w.me),other=upcoming(base).opponent,ids=[w.me,other],report={score:[2,1],rating:8.7,goals:2,assists:1,actions:[],skipped:false}
+  const w=base.world,me=team(w.me),other=rival(base),ids=[w.me,other],report={score:[2,1],rating:8.7,goals:2,assists:1,actions:[],skipped:false}
   const scene=(s,end)=>{const c=structuredClone(base);c.stage='report';c.report={...report,...(end?{skipped:true}:{})};if(end)c.world.end=true;c.scenes52=[s];return c}
   const cup=(title,o={})=>({kind:'cup',name:title,season:c5,teams:ids.map(team),ids,mine:0,score:[2,1],goals:2,assists:1,rating:8.7,...o}),c5=base.season
   const top=[{me:true,name,team:me,g:41,a:19,r:8.4,votes:66,club:w.me},{name:'Tomás Arrieta',team:team(83),g:38,a:12,r:8.1,votes:52,club:83},{name:'Emil Strand',team:team(263),g:30,a:22,r:7.9,votes:40,club:263}]

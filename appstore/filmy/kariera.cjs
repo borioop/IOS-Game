@@ -6,14 +6,14 @@ const {locale,player,coin}=require('../galeria/tongues.cjs')
 const two=v=>v.split('x').map(Number),[W,H]=two(process.env.SIZE||'443x960'),[VW,VH]=two(process.env.VIDEO||'886x1920'),lang=process.env.JEZYK||'en',out=process.argv[2],FPS=30
 const root=join(__dirname,'../..'),web=(process.env.WEB||join(root,'ios/Web')),R=root+'/'
 ;(async()=>{
- const {star,spell}=await import('../galeria/career.mjs'),{script49}=await import(R+'script49.mjs'),{ask49}=await import(R+'events49.mjs'),{negotiate}=await import(R+'contracts.mjs'),{team,upcoming}=await import(R+'world.mjs')
+ const {star,spell,rival}=await import('../galeria/career.mjs'),{script49}=await import(R+'script49.mjs'),{ask49}=await import(R+'events49.mjs'),{negotiate}=await import(R+'contracts.mjs'),{team}=await import(R+'world.mjs')
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch(),name=player(lang)
  const x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:VW/W,locale:locale[lang]}),p=await x.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log(e.message))
  await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):f?r.fulfill({path:join(web,f)}):r.fulfill({body:app,contentType:'text/html'})})
  const base=star(name),veteran=star(name,8,4,8),w=base.world
  const asked=structuredClone(base);spell(asked,1);delete asked.story;asked.stage='report';asked.story=ask49(asked,asked.report,script49.findIndex(e=>e.key==='trzeci-gol'));asked.reportStep='decision'
  const talks=structuredClone(base);talks.world.until=talks.season+1;talks.world.tenure=30;negotiate(talks,'open')
- const cup=structuredClone(base);cup.stage='report';cup.report={score:[2,1],rating:8.7,goals:2,assists:1,actions:[],skipped:false};const ids=[w.me,upcoming(base).opponent];cup.scenes52=[{kind:'cup',name:'Puchar kraju · Anglia',season:base.season,teams:ids.map(team),ids,mine:0,score:[2,1],goals:2,assists:1,rating:8.7}]
+ const cup=structuredClone(base);cup.stage='report';cup.report={score:[2,1],rating:8.7,goals:2,assists:1,actions:[],skipped:false};const ids=[w.me,rival(base)];cup.scenes52=[{kind:'cup',name:'Puchar kraju · Anglia',season:base.season,teams:ids.map(team),ids,mine:0,score:[2,1],goals:2,assists:1,rating:8.7}]
  const tmp=out.replace('.mp4','.part.mp4'),enc=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',String(FPS),'-i','-','-vf','scale='+VW+':'+VH+':flags=lanczos,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','14',tmp],{stdio:['pipe','inherit','inherit']}),closed=once(enc,'close')
  const cdp=await x.newCDPSession(p);let frames=0
  const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang,coin])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(lang);localStorage['ot.coin']=JSON.stringify(coin);localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang,coin(lang)]);await p.goto('http://game.test/')}

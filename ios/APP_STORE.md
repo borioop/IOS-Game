@@ -37,7 +37,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Setki pytań z szatni, mediów i domu. Odpowiedzi mają skutki, a niektóre wracają po latach.
 >
 > KARIERA
-> Sześć krajów, 21 lig i ponad 500 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest ponad 1100 medali.
+> Sześć krajów, 21 lig i ponad 480 zmyślonych klubów. Awanse, spadki, puchary, reprezentacja, transfery, negocjacje, kontuzje, inwestycje i mecz pożegnalny. Do zdobycia jest ponad 1100 medali.
 >
 > CODZIENNIE COŚ NOWEGO
 > Jedno zadanie na dzień, wykonywane w zwykłych meczach kariery. Opuszczony dzień niczego nie zabiera.
@@ -46,7 +46,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Kariera wędruje między urządzeniami przez iCloud, a 44 osiągnięcia i cztery rankingi czekają w Game Center. Na iPadzie gra wykorzystuje cały ekran, w pionie i w poziomie.
 >
 > UCZCIWIE
-> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku, angielsku, hiszpańsku, portugalsku, niemiecku, francusku, włosku, niderlandzku, turecku i indonezyjsku.
+> Nie kupisz tu zwycięstwa. Reklama może podwoić twoją wypłatę, jeśli o nią poprosisz. Od drugiego sezonu krótka reklama pojawia się też co pięć meczów, a One Touch Pro, jednorazowy zakup, usuwa wszystkie. Gra działa bez internetu i bez konta, po polsku, angielsku, hiszpańsku, portugalsku, niemiecku, francusku, włosku, niderlandzku, turecku i indonezyjsku.
 >
 > Kluby, rozgrywki i zawodnicy są zmyśleni.
 
@@ -65,7 +65,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Hundreds of questions from the dressing room, the media and home. Your answers have a price, and some of them come back years later.
 >
 > CAREER
-> Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
+> Six countries, 21 leagues and over 480 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
 >
 > SOMETHING NEW EVERY DAY
 > One task a day, done in the ordinary matches of your career. A day you miss takes nothing away.
@@ -74,7 +74,7 @@ Kategoria: Gry → Sport, druga: Symulacje. Cena: bezpłatna. Zakupy w aplikacji
 > Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 >
 > FAIR PLAY
-> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
+> You cannot buy a win here. An advert can double your pay if you ask for one. From the second season a short advert also appears once in five matches, and One Touch Pro, a one-time purchase, removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
 >
 > Clubs, competitions and players are fictional.
 

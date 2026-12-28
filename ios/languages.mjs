@@ -29,7 +29,7 @@ DECISIONS
 Hundreds of questions from the locker room, the media and home. Your answers have a price, and some of them come back years later.
 
 CAREER
-Six countries, 21 leagues and over 500 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
+Six countries, 21 leagues and over 480 fictional clubs. Promotion, relegation, cups, the national team, transfers, negotiations, injuries, investments and a farewell match. There are over 1100 medals to win.
 
 SOMETHING NEW EVERY DAY
 One task a day, done in the ordinary matches of your career. A day you miss takes nothing away.
@@ -38,7 +38,7 @@ IPHONE AND IPAD
 Your career moves between devices through iCloud, and 44 achievements and four leaderboards wait in Game Center. On an iPad the game uses the whole screen, upright and on its side.
 
 FAIR PLAY
-You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
+You cannot buy a win here. An ad can double your pay if you ask for one. From the second season a short ad also appears once in five matches, and One Touch Pro, a one-time purchase, removes them all. The game works offline and without an account, in English, Spanish, Portuguese, German, French, Italian, Dutch, Turkish, Indonesian and Polish.
 
 Clubs, competitions and players are fictional.`},
 {locale:'de-DE',name:'One-Touch: Fußball-Karriere',subtitle:'Simulator: Leben als Fußballer',
@@ -61,13 +61,13 @@ ENTSCHEIDUNGEN
 Hunderte Fragen aus Kabine, Medien und Familie. Antworten haben Folgen, und manche kommen Jahre später zurück.
 
 KARRIERE
-Sechs Länder, 21 Ligen und über 500 erfundene Vereine. Aufstieg, Abstieg, Pokale, Nationalmannschaft, Wechsel, Verhandlungen, Verletzungen und ein Abschiedsspiel. Über 1100 Medaillen warten.
+Sechs Länder, 21 Ligen und über 480 erfundene Vereine. Aufstieg, Abstieg, Pokale, Nationalmannschaft, Wechsel, Verhandlungen, Verletzungen und ein Abschiedsspiel. Über 1100 Medaillen warten.
 
 IPHONE UND IPAD
 Deine Karriere wandert über iCloud von Gerät zu Gerät. In Game Center gibt es 44 Erfolge und vier Bestenlisten.
 
 FAIR
-Siege kann man hier nicht kaufen. Werbung kann deinen Lohn verdoppeln, wenn du es willst. Ab der zweiten Saison erscheint außerdem alle fünf Spiele eine kurze Werbung, und One Touch Pro entfernt sie ganz. Das Spiel läuft offline und ohne Konto.
+Siege kann man hier nicht kaufen. Werbung kann deinen Lohn verdoppeln, wenn du es willst. Ab der zweiten Saison erscheint außerdem alle fünf Spiele eine kurze Werbung, und One Touch Pro, ein einmaliger Kauf, entfernt sie ganz. Das Spiel läuft offline und ohne Konto.
 
 Vereine, Wettbewerbe und Spieler sind erfunden.`},
 {locale:'fr-FR',name:'One-Touch: Carrière de Foot',subtitle:'Simulateur de footballeur',
@@ -78,7 +78,7 @@ description:`Tu commences à seize ans, à l'essai dans un centre de formation. 
 Tout le jeu est en français. Il existe aussi en anglais, espagnol, portugais, allemand, italien, néerlandais, turc, indonésien et polonais.
 
 LE TERRAIN
-Tu ne joues que tes propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Tire la flèche, choisis la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et ton défenseur comptent. Un match dure environ une minute et demie.
+Tu ne joues que tes propres actions : tirs, passes, dribbles, tacles, coups francs et penalties. Étire la flèche, choisis la direction et la puissance, puis l'endroit où frapper le ballon. Le vent, la pluie, la neige, la fatigue et ton défenseur comptent. Un match dure environ une minute et demie.
 
 LES RELATIONS
 L'entraîneur, le vestiaire, les supporters et les sponsors se souviennent de ce que tu fais. La confiance de l'entraîneur te donne une place dans l'équipe. Sans elle, c'est le banc.
@@ -90,19 +90,19 @@ LES CHOIX
 Des centaines de questions venues du vestiaire, des médias et de la maison. Tes réponses ont un prix, et certaines reviennent des années plus tard.
 
 LA CARRIÈRE
-Six pays, 21 championnats et plus de 500 clubs imaginaires. Montées, descentes, coupes, équipe nationale, transferts, négociations, blessures et un match d'adieu. Plus de 1100 médailles à gagner.
+Six pays, 21 championnats et plus de 480 clubs imaginaires. Montées, descentes, coupes, équipe nationale, transferts, négociations, blessures et un match d'adieu. Plus de 1100 médailles à gagner.
 
 IPHONE ET IPAD
 Ta carrière passe d'un appareil à l'autre avec iCloud. 44 succès et quatre classements t'attendent dans Game Center.
 
 FRANC JEU
-On n'achète pas la victoire ici. Une publicité peut doubler ton salaire si tu le demandes. À partir de la deuxième saison, une courte publicité apparaît aussi tous les cinq matchs, et One Touch Pro les supprime toutes. Le jeu fonctionne hors ligne et sans compte.
+On n'achète pas la victoire ici. Une publicité peut doubler ton salaire si tu le demandes. À partir de la deuxième saison, une courte publicité apparaît aussi tous les cinq matchs, et One Touch Pro, un achat unique, les supprime toutes. Le jeu fonctionne hors ligne et sans compte.
 
 Les clubs, les compétitions et les joueurs sont imaginaires.`},
 {locale:'es-ES',name:'One-Touch: Carrera de Fútbol',subtitle:'Simulador: vida de futbolista',
 keywords:'futbol,jugador,delantero,gol,penalti,tiro libre,liga,copa,fichajes,entrenador,cantera,offline',
-promotionalText:'Tienes dieciséis años y una sola prueba en una academia. El resto depende de lo que hagas en el campo y fuera de él.',
-description:`Empiezas con dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
+promotionalText:'Tienes dieciséis años y una sola prueba en la cantera de un club. El resto depende de lo que hagas en el campo y fuera de él.',
+description:`Empiezas con dieciséis años, a prueba en la cantera de un club. Terminas como leyenda o como alguien que pudo haberlo sido.
 
 Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán, neerlandés, turco, indonesio y polaco.
 
@@ -113,25 +113,25 @@ RELACIONES
 El entrenador, el vestuario, la afición y los patrocinadores recuerdan lo que haces. La confianza del entrenador te da un sitio en el equipo; sin ella, te quedas en el banquillo.
 
 VIDA PRIVADA
-La familia, un amigo del barrio, una novia, una casa y los estudios. Tienes una tarde libre entre partidos y decides a quién se la das.
+La familia, un amigo del barrio, una novia, una casa y los estudios. Tienes una noche libre entre partidos y decides a quién se la das.
 
 DECISIONES
 Cientos de preguntas del vestuario, de la prensa y de casa. Tus respuestas tienen un precio, y algunas vuelven años después.
 
 CARRERA
-Seis países, 21 ligas y más de 500 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
+Seis países, 21 ligas y más de 480 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
 
 IPHONE Y IPAD
 Tu carrera pasa de un dispositivo a otro con iCloud. En Game Center te esperan 44 logros y cuatro clasificaciones.
 
 JUEGO LIMPIO
-Aquí no se compran victorias. Un anuncio puede doblar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
+Aquí no se compran victorias. Un anuncio puede doblar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro, una compra única, los quita todos. El juego funciona sin conexión y sin cuenta.
 
 Los clubes, las competiciones y los jugadores son ficticios.`},
 {locale:'es-MX',name:'One-Touch: Carrera de Fútbol',subtitle:'Simulador: vida de futbolista',
 keywords:'futbol,jugador,delantero,gol,penal,tiro libre,liga,copa,fichajes,entrenador,soccer,offline',
-promotionalText:'Tienes dieciséis años y una sola prueba en una academia. Lo demás depende de lo que hagas en la cancha y fuera de ella.',
-description:`Empiezas a los dieciséis años, a prueba en una academia. Terminas como leyenda o como alguien que pudo haberlo sido.
+promotionalText:'Tienes dieciséis años y una sola prueba en la academia de un club. Lo demás depende de lo que hagas en la cancha y fuera de ella.',
+description:`Empiezas a los dieciséis años, a prueba en la academia de un club. Terminas como leyenda o como alguien que pudo haberlo sido.
 
 Todo el juego está en español. También está en inglés, portugués, francés, italiano, alemán, neerlandés, turco, indonesio y polaco.
 
@@ -148,24 +148,24 @@ DECISIONES
 Cientos de preguntas del vestidor, de la prensa y de tu casa. Tus respuestas tienen un precio, y algunas regresan años después.
 
 CARRERA
-Seis países, 21 ligas y más de 500 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
+Seis países, 21 ligas y más de 480 clubes ficticios. Ascensos, descensos, copas, selección, fichajes, negociaciones, lesiones y un partido de despedida. Hay más de 1100 medallas.
 
 IPHONE Y IPAD
 Tu carrera pasa de un dispositivo a otro con iCloud. En Game Center te esperan 44 logros y cuatro tablas de posiciones.
 
 JUEGO LIMPIO
-Aquí no se compran victorias. Un anuncio puede duplicar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro los quita todos. El juego funciona sin conexión y sin cuenta.
+Aquí no se compran victorias. Un anuncio puede duplicar tu sueldo si tú lo pides. Desde la segunda temporada también aparece un anuncio corto cada cinco partidos, y One Touch Pro, una compra única, los quita todos. El juego funciona sin conexión y sin cuenta.
 
 Los clubes, las competencias y los jugadores son ficticios.`},
 {locale:'it',name:'One-Touch: Carriera nel Calcio',subtitle:'Simulatore: vita da calciatore',
 keywords:'giocatore,attaccante,gol,rigore,punizione,campionato,coppa,mercato,allenatore,bomber,offline',
-promotionalText:'Hai sedici anni e un solo provino in un’accademia. Il resto dipende da quello che farai in campo e fuori.',
-description:`Cominci a sedici anni, in prova in un'accademia. Finisci da leggenda, o da chi avrebbe potuto diventarlo.
+promotionalText:'Hai sedici anni e un solo provino nel vivaio di un club. Il resto dipende da quello che farai in campo e fuori.',
+description:`Cominci a sedici anni, in prova nel vivaio di un club. Finisci da leggenda, o da chi avrebbe potuto diventarlo.
 
 Tutto il gioco è in italiano. C'è anche in inglese, spagnolo, portoghese, francese, tedesco, olandese, turco, indonesiano e polacco.
 
 IL CAMPO
-Giochi solo le tue azioni: tiri, passaggi, dribbling, contrasti, punizioni e rigori. Tiri la freccia, scegli la direzione e la potenza, poi il punto del pallone. Contano il vento, la pioggia, la neve, la stanchezza e chi ti marca. Una partita dura circa un minuto e mezzo.
+Giochi solo le tue azioni: tiri, passaggi, dribbling, contrasti, punizioni e rigori. Trascini la freccia, scegli la direzione e la potenza, poi il punto del pallone. Contano il vento, la pioggia, la neve, la stanchezza e chi ti marca. Una partita dura circa un minuto e mezzo.
 
 I RAPPORTI
 L'allenatore, lo spogliatoio, i tifosi e gli sponsor ricordano quello che fai. La fiducia dell'allenatore ti dà un posto in squadra; senza, resti in panchina.
@@ -177,19 +177,19 @@ LE SCELTE
 Centinaia di domande dallo spogliatoio, dai giornalisti e da casa. Le risposte hanno un prezzo, e alcune tornano dopo anni.
 
 LA CARRIERA
-Sei paesi, 21 campionati e oltre 500 club inventati. Promozioni, retrocessioni, coppe, nazionale, trasferimenti, trattative, infortuni e una partita d'addio. Ci sono oltre 1100 medaglie da vincere.
+Sei paesi, 21 campionati e oltre 480 club inventati. Promozioni, retrocessioni, coppe, nazionale, trasferimenti, trattative, infortuni e una partita d'addio. Ci sono oltre 1100 medaglie da vincere.
 
 IPHONE E IPAD
 La carriera passa da un dispositivo all'altro con iCloud. In Game Center ti aspettano 44 obiettivi e quattro classifiche.
 
 GIOCO PULITO
-Qui le vittorie non si comprano. Una pubblicità può raddoppiare lo stipendio, se lo chiedi tu. Dalla seconda stagione compare anche una breve pubblicità ogni cinque partite, e One Touch Pro le toglie tutte. Il gioco funziona senza connessione e senza account.
+Qui le vittorie non si comprano. Una pubblicità può raddoppiare lo stipendio, se lo chiedi tu. Dalla seconda stagione compare anche una breve pubblicità ogni cinque partite, e One Touch Pro, un acquisto una tantum, le toglie tutte. Il gioco funziona senza connessione e senza account.
 
 Club, competizioni e giocatori sono inventati.`},
 {locale:'pt-BR',name:'One-Touch: Carreira no Futebol',subtitle:'Simulador de vida de jogador',
 keywords:'atacante,gol,pênalti,falta,liga,copa,transferência,técnico,craque,boleiro,offline',
-promotionalText:'Você tem dezesseis anos e um único teste na academia. O resto depende do que você fizer dentro e fora de campo.',
-description:`Você começa aos dezesseis anos, em teste numa academia. Termina como lenda, ou como alguém que poderia ter sido uma.
+promotionalText:'Você tem dezesseis anos e uma única chance na peneira de um clube. O resto depende do que você fizer dentro e fora de campo.',
+description:`Você começa aos dezesseis anos, na peneira da base de um clube. Termina como lenda, ou como alguém que poderia ter sido uma.
 
 O jogo inteiro está em português do Brasil. Também está em inglês, espanhol, francês, italiano, alemão, holandês, turco, indonésio e polonês.
 
@@ -206,13 +206,13 @@ DECISÕES
 Centenas de perguntas do vestiário, da imprensa e de casa. As respostas têm um preço, e algumas voltam anos depois.
 
 CARREIRA
-Seis países, 21 ligas e mais de 500 clubes fictícios. Acessos, rebaixamentos, copas, seleção, transferências, negociações, lesões e um jogo de despedida. São mais de 1100 medalhas.
+Seis países, 21 ligas e mais de 480 clubes fictícios. Acessos, rebaixamentos, copas, seleção, transferências, negociações, lesões e um jogo de despedida. São mais de 1100 medalhas.
 
 IPHONE E IPAD
 Sua carreira passa de um aparelho para outro pelo iCloud. No Game Center esperam 44 conquistas e quatro rankings.
 
 JOGO LIMPO
-Aqui não se compram vitórias. Um anúncio pode dobrar seu salário, se você pedir. A partir da segunda temporada, um anúncio curto também aparece a cada cinco partidas, e o One Touch Pro remove todos. O jogo funciona sem internet e sem conta.
+Aqui não se compram vitórias. Um anúncio pode dobrar seu salário, se você pedir. A partir da segunda temporada, um anúncio curto também aparece a cada cinco partidas, e o One Touch Pro, uma compra única, remove todos. O jogo funciona sem internet e sem conta.
 
 Os clubes, as competições e os jogadores são fictícios.`},
 {locale:'nl-NL',name:'One-Touch: Voetbalcarrière',subtitle:'Simulator: leven als prof',
@@ -235,13 +235,13 @@ KEUZES
 Honderden vragen uit de kleedkamer, van de media en van thuis. Je antwoorden hebben een prijs, en sommige komen jaren later terug.
 
 CARRIÈRE
-Zes landen, 21 competities en meer dan 500 fictieve clubs. Promotie, degradatie, bekers, de nationale ploeg, transfers, onderhandelingen, blessures en een afscheidswedstrijd. Er zijn meer dan 1100 medailles te winnen.
+Zes landen, 21 competities en meer dan 480 fictieve clubs. Promotie, degradatie, bekers, de nationale ploeg, transfers, onderhandelingen, blessures en een afscheidswedstrijd. Er zijn meer dan 1100 medailles te winnen.
 
 IPHONE EN IPAD
 Je carrière gaat via iCloud mee van het ene naar het andere apparaat. In Game Center wachten 44 prestaties en vier ranglijsten.
 
 EERLIJK SPEL
-Een overwinning kun je hier niet kopen. Een advertentie kan je salaris verdubbelen, als jij dat wilt. Vanaf het tweede seizoen verschijnt er ook één keer per vijf wedstrijden een korte advertentie, en One Touch Pro haalt ze allemaal weg. Het spel werkt offline en zonder account.
+Een overwinning kun je hier niet kopen. Een advertentie kan je salaris verdubbelen, als jij dat wilt. Vanaf het tweede seizoen verschijnt er ook één keer per vijf wedstrijden een korte advertentie, en One Touch Pro, een eenmalige aankoop, haalt ze allemaal weg. Het spel werkt offline en zonder account.
 
 Clubs, competities en spelers zijn fictief.`},
 {locale:'tr',name:'One-Touch: Futbol Kariyeri',subtitle:'Futbolcu hayatı simülasyonu',
@@ -264,13 +264,13 @@ KARARLAR
 Soyunma odasından, basından ve evden gelen yüzlerce soru. Verdiğin cevapların bir bedeli var, bazıları yıllar sonra karşına çıkıyor.
 
 KARİYER
-Altı ülke, 21 lig ve 500’den fazla kurgusal kulüp. Yükselme, küme düşme, kupalar, milli takım, transferler, pazarlıklar, sakatlıklar ve bir veda maçı. Kazanılacak 1100’den fazla madalya var.
+Altı ülke, 21 lig ve 480’den fazla kurgusal kulüp. Yükselme, küme düşme, kupalar, milli takım, transferler, pazarlıklar, sakatlıklar ve bir veda maçı. Kazanılacak 1100’den fazla madalya var.
 
 IPHONE VE IPAD
 Kariyerin iCloud ile bir cihazdan diğerine geçiyor. Game Center’da 44 başarı ve dört sıralama seni bekliyor.
 
 ADİL OYUN
-Burada galibiyet satın alınmaz. İstersen bir reklam maaşını ikiye katlayabilir. İkinci sezondan itibaren her beş maçta bir kısa bir reklam da çıkıyor, One Touch Pro bunların hepsini kaldırıyor. Oyun internetsiz ve hesap açmadan çalışıyor.
+Burada galibiyet satın alınmaz. İstersen bir reklam maaşını ikiye katlayabilir. İkinci sezondan itibaren her beş maçta bir kısa bir reklam da çıkıyor; tek seferlik bir satın alma olan One Touch Pro bunların hepsini kaldırıyor. Oyun internetsiz ve hesap açmadan çalışıyor.
 
 Kulüpler, turnuvalar ve oyuncular kurgusaldır.`},
 {locale:'id',name:'One-Touch: Karier Sepak Bola',subtitle:'Simulator hidup pemain bola',
@@ -293,13 +293,13 @@ KEPUTUSAN
 Ratusan pertanyaan dari ruang ganti, media, dan rumah. Setiap jawaban ada harganya, dan sebagian kembali bertahun-tahun kemudian.
 
 KARIER
-Enam negara, 21 liga, dan lebih dari 500 klub fiktif. Promosi, degradasi, piala, timnas, transfer, negosiasi, cedera, dan laga perpisahan. Ada lebih dari 1100 medali untuk diraih.
+Enam negara, 21 liga, dan lebih dari 480 klub fiktif. Promosi, degradasi, piala, timnas, transfer, negosiasi, cedera, dan laga perpisahan. Ada lebih dari 1100 medali untuk diraih.
 
 IPHONE DAN IPAD
 Kariermu berpindah antarperangkat lewat iCloud. Di Game Center menanti 44 pencapaian dan empat papan peringkat.
 
 MAIN BERSIH
-Kemenangan tidak dijual di sini. Satu iklan bisa menggandakan gajimu kalau kamu mau. Mulai musim kedua, iklan singkat juga muncul setiap lima laga, dan One Touch Pro menghapus semuanya. Game ini bisa dimainkan offline dan tanpa akun.
+Kemenangan tidak dijual di sini. Satu iklan bisa menggandakan gajimu kalau kamu mau. Mulai musim kedua, iklan singkat juga muncul setiap lima laga, dan One Touch Pro, pembelian sekali saja, menghapus semuanya. Game ini bisa dimainkan offline dan tanpa akun.
 
 Klub, kompetisi, dan pemain di game ini fiktif.`}
 ]

@@ -1,7 +1,7 @@
 // The header, the search picture and the three films of the App Store page in every language
 // (APP_STORE.md, 5a and 5b): node ios/media.mjs <directory with key.json> <directory with films>
 // Apple takes them only into a version that can still be changed. What already lies there stays:
-// a film is known by its file name, a header by the picture it shows.
+// a film is known by its file name and what is inside, a header by the picture it shows.
 import {readFileSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -56,10 +56,12 @@ export async function previews(ask,{places},folder,send=fetch,say=()=>{}){
     if(!set)set=(await ask('v1/appPreviewSets','POST',{data:{type:'appPreviewSets',attributes:{previewType:type},relationships:{appStoreVersionLocalization:link('appStoreVersionLocalizations',p.id)}}})).data.id
     const there=(await ask('v1/appPreviewSets/'+set+'/appPreviews')).data
     for(const [file,at] of files){
-      if(there.some(x=>x.attributes.fileName===file))continue
-      const bytes=readFileSync(join(folder,file)),{data}=await ask('v1/appPreviews','POST',{data:{type:'appPreviews',attributes:{fileName:file,fileSize:bytes.length,mimeType:'video/mp4',previewFrameTimeCode:at},relationships:{appPreviewSet:link('appPreviewSets',set)}}})
+      const bytes=readFileSync(join(folder,file)),sum=createHash('md5').update(bytes).digest('hex'),old=there.find(x=>x.attributes.fileName===file)
+      if(old&&(old.attributes.sourceFileChecksum??sum)===sum)continue
+      if(old)await ask('v1/appPreviews/'+old.id,'DELETE')
+      const {data}=await ask('v1/appPreviews','POST',{data:{type:'appPreviews',attributes:{fileName:file,fileSize:bytes.length,mimeType:'video/mp4',previewFrameTimeCode:at},relationships:{appPreviewSet:link('appPreviewSets',set)}}})
       await put(send,data,bytes,file)
-      await ask('v1/appPreviews/'+data.id,'PATCH',{data:{type:'appPreviews',id:data.id,attributes:{uploaded:true,sourceFileChecksum:createHash('md5').update(bytes).digest('hex')}}})
+      await ask('v1/appPreviews/'+data.id,'PATCH',{data:{type:'appPreviews',id:data.id,attributes:{uploaded:true,sourceFileChecksum:sum}}})
       added++;say(locale+' '+file)
     }
   }
