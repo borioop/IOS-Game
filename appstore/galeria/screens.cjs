@@ -9,6 +9,8 @@ const web=process.env.WEB||join(__dirname,'../../ios/Web')
 ;(async()=>{
  const {star,young,spell,rival}=await import('./career.mjs'),{script49}=await import('../../script49.mjs'),{ask49}=await import('../../events49.mjs'),{team}=await import('../../world.mjs')
  const {season55}=await import('../../record55.mjs'),{negotiate}=await import('../../contracts.mjs'),{stake38}=await import('../../stakes38.mjs'),{resume}=await import('../../career.mjs'),{moments38}=await import('../../voice38.mjs')
+ // Long Dutch names of trophies break at a syllable, with a hyphen.
+ const soft=()=>{for(const b of document.querySelectorAll('.tile52 b'))b.textContent=b.textContent.replace('Landencompetitie','Landencompe\u00adtitie').replace('Publiekslieveling','Publieks\u00adlieveling')}
  const app=readFileSync(join(web,'index.html'),'utf8'),b=await chromium.launch()
  for(const lang of langs){
   mkdirSync(join(out,lang),{recursive:true})
@@ -19,7 +21,7 @@ const web=process.env.WEB||join(__dirname,'../../ios/Web')
   const base=star(name),veteran=star(name,8,4,8),kid=young(name,3),still=async()=>{for(let y=-1,n;y!==(n=await p.evaluate(()=>scrollY));y=n)await p.waitForTimeout(350)}
   const shot=async(n,c,act)=>{
    if(only&&!only.test(n))return
-   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png'),style:'.primary:before,[data-id=kickoff]:before{display:none!important}'});console.log('ok',lang,n)}
+   try{await load(structuredClone(c));await act?.();await still();await p.evaluate(()=>document.querySelectorAll('.rewardToast').forEach(e=>e.remove()));if(lang==='nl')await p.evaluate(soft);await p.waitForTimeout(250);await p.screenshot({path:join(out,lang,n+'.png'),style:'.primary:before,[data-id=kickoff]:before{display:none!important}'});console.log('ok',lang,n)}
    catch(e){console.log(lang,n,e.message.split('\n')[0])}
   }
   // A place on the page put under the top edge, or under the bar of the club.
