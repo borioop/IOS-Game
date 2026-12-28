@@ -1523,15 +1523,22 @@ function salon48(){
     '<div class="tint48" role="group" aria-label="Kolor włosów">'+hairColors.map((h,i)=>'<button type="button" data-id="style48hair'+i+'" aria-label="Kolor '+(i+1)+'" aria-pressed="'+((c.hair||hairColors[0])===h)+'"><i style="background:'+h+'"></i></button>').join('')+'</div>'+
     '<div class="card48 '+art36('tatuaz')+'"><strong>Tatuażysta</strong><b>'+cashLabel(tattoo48(c))+'</b></div>'+chips('ink',inks48,i=>l.ink.includes(i))+'<p>Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.</p></section>'
 }
-// Match the four kit patterns of the locker. The archive only stores today's number,
-// so the back of a historical shirt shows the club colours without a guessed number.
+// The name and squad number belong to the career. Use the same surname as the locker.
+// Read a historical number if a future save records one per appearance.
 function shirtPL(n,i){
   const id=teamData.findIndex(t=>t[0]===n)
   const [,base,trim]=teamData[id]||[n,'#2f5c9c','#fff']
   const shape='M35 10Q50 17 65 10L84 18L97 43L79 52L75 43L77 98Q50 103 23 98L25 43L21 52L3 43L16 18Z'
   const pattern=['M36 8h8v95h-8zM56 8h8v95h-8z','M21 45h58v17H21z','M20 74L80 20V40L20 94Z','M50 8H80V103H50Z'][id%4]||''
   const matches=(c.history||[]).filter(m=>m.team===n&&m.minutes!==0)
-  return `<figure><svg viewBox="0 0 100 108" aria-hidden="true">
+  const surname=c.name.trim().split(/\s+/).at(-1).toLocaleUpperCase('pl-PL')
+  const number=matches.at(-1)?.number??c.number
+  const label=esc(surname)
+  // Two lines for long double names. Keep the contrast on both halves of a striped shirt.
+  const parts=surname.split('-')
+  const lines=parts.length===2&&surname.length>10?[parts[0]+'-',parts[1]]:[surname]
+  const lettering=lines.map((part,k)=>`<text x="50" y="${lines.length===1?35:29+9*k}" font-size="${lines.length===1?10:8.5}" textLength="${Math.min(46,part.length*5.5)}" lengthAdjust="spacingAndGlyphs">${esc(part)}</text>`).join('')
+  return `<figure><svg viewBox="0 0 100 108" role="img"><title>${label}, numer ${esc(number)}</title>
     <defs><clipPath id="jerseyPL${i}"><path d="${shape}"/></clipPath>
     <linearGradient id="lightPL${i}"><stop stop-opacity=".4"/><stop offset=".23" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-opacity=".24"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-opacity=".16"/><stop offset=".8" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-opacity=".42"/></linearGradient></defs>
     <g clip-path="url(#jerseyPL${i})"><path d="${shape}" fill="${base}"/>
@@ -1539,7 +1546,12 @@ function shirtPL(n,i){
     <path d="M33 10Q50 25 67 10" stroke="${trim}" fill="none" stroke-width="6"/>
     <path d="M3 39L23 49M97 39L77 49" stroke="${base}" stroke-width="3"/>
     <path d="${shape}" fill="url(#lightPL${i})"/></g>
-    <path d="${shape}" fill="none" stroke="#fff" opacity=".28"/></svg>
+    <path d="${shape}" fill="none" stroke="#fff" opacity=".32"/>
+    <path d="M17 18L31 12M69 12L83 18M26 92Q50 96 74 92" fill="none" stroke="#fff" stroke-dasharray="1 1" opacity=".45"/>
+    <rect x="25.5" y="${lines.length===1?25:20}" width="49" height="${lines.length===1?13:21}" rx="2" fill="#04112d" opacity=".88"/>
+    <g fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="850">${lettering}
+      <text x="50" y="81" font-size="46" textLength="${String(number).length===1?21:40}" lengthAdjust="spacingAndGlyphs" stroke="#04112d" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${esc(number)}</text>
+    </g></svg>
     <figcaption>${esc(n)}</figcaption>${matches.length?'<small>'+matches.length+' '+form55(matches.length,'występ','występy','występów')+'</small>':''}</figure>`
 }
 function shirtsPanel48(){
@@ -1727,7 +1739,16 @@ function draw(){
       next.disabled=index()>=rail.children.length-1
       el.querySelector('output').textContent=(index()+1)+' / '+rail.children.length
     }
-    for(const button of [prev,next])button.onclick=()=>rail.scrollTo({left:stride()*(index()+(button===prev?-1:1)),behavior:'smooth'})
+    if(designPL()&&page==='shop'){
+      const category=rail.getAttribute('aria-label')
+      for(const button of [prev,next])button.setAttribute('aria-label',button.getAttribute('aria-label')+' · '+category)
+      for(const product of rail.children){
+        const action=product.querySelector('button')
+        const name=product.querySelector('.offerPic strong')?.textContent
+        if(action&&name)action.setAttribute('aria-label',action.textContent+' · '+name)
+      }
+    }
+    for(const button of [prev,next])button.onclick=()=>rail.scrollTo({left:stride()*(index()+(button===prev?-1:1)),behavior:designPL()&&matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
@@ -1759,6 +1780,13 @@ function draw(){
   shown60=place60
   root.dataset.page=page
   root.classList.toggle('pitchPL',designPL())
+  const review=reviewPagePL()
+  if(review!==zoomPL)viewportPL()
+  if(review){
+    root.querySelector('nav .active')?.setAttribute('aria-current','page')
+    root.querySelector('.clubNav .current')?.setAttribute('aria-current','page')
+    for(const tab of root.querySelectorAll('.jump33 button'))tab.setAttribute('aria-controls','part-'+tab.dataset.part)
+  }
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
   columns65(root)
   bar33()
@@ -2156,11 +2184,18 @@ function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.con
 let window60=window.outerWidth
 let wait84;addEventListener('resize',()=>{clearTimeout(wait84);wait84=setTimeout(fit84,60)});document.fonts?.ready?.then(fit84)
 addEventListener('resize',()=>{if(window60===window.outerWidth)return;window60=window.outerWidth;if(wants60('ot.big'))ease44()})
-function ease44(){
+let zoomPL=false
+function reviewPagePL(){return designPL()&&['club','profile','shop'].includes(page)}
+function viewportPL(){
+  zoomPL=reviewPagePL()
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const room=window.outerWidth>=320?Math.min(side,window.outerWidth):side,w=wants60('ot.big')&&Math.max(320,Math.round(room/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1,maximum-scale=1')+',user-scalable=no,viewport-fit=cover'
+  const size=w?'width='+w:'width=device-width,initial-scale=1'
+  document.querySelector('meta[name=viewport]').content=size+(zoomPL?'':(w?'':',maximum-scale=1')+',user-scalable=no')+',viewport-fit=cover'
+}
+function ease44(){
+  viewportPL()
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!wants60('ot.contrast'))
 }

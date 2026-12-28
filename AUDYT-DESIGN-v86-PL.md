@@ -1,5 +1,6 @@
 # ONE TOUCH · Przegląd interfejsu v86
 
+> To opis pierwszej propozycji PL. [Drugi audyt i aktualne zdjęcia](design-v86/przeglad/README.md) obejmują poprawione oferty, dostępność i koszulki z nazwiskiem.
 **Rekomendacja** · W Klubie i Profilu warto przyjąć wzór z karty Wizerunku. Fotografia otwiera temat, liczby pokazują pozycję zawodnika, a zasady czekają pod ostatnim wierszem. Po kilku wejściach do Klubu gracz powinien już wiedzieć, gdzie szukać premii albo powodu, dla którego wciąż siedzi na ławce.
 
 To grywalna propozycja na bazie [v86](https://github.com/borioop/IOS-Game/commit/4e2a6bb3ae1a29e724d589b5f916b3ad813973e2). Uruchom `career.html` i wybierz język polski. W każdym porównaniu **po lewej jest v86, po prawej projekt PL**. Zrzuty przedstawiają ten sam zapis kariery na ekranie 390 × 844.

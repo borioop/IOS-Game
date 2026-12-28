@@ -1241,10 +1241,14 @@ main.pitchPL .part33 .guide[open]>p{font:400 14px/1.5 system-ui;color:#c7daee;ma
 .pitchPL .bars47>.guide{grid-column:1/-1}
 .pitchPL .part33 .shirts48{padding:0}
 .pitchPL .part33 .shirts48>.pano{display:flex}
-.pitchPL .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(auto-fill,minmax(min(94px,100%),1fr))}
-.pitchPL .shirts48 figure{padding:10px 4px;background:linear-gradient(155deg,#264971,#09182f);border-radius:8px;border-top:1px solid #4d719a;overflow-wrap:anywhere}
-.pitchPL .shirts48 figure svg{width:68px;filter:drop-shadow(0 5px 5px #0007)}
-.pitchPL .briefPL .product:has(.factsPL) .offerPic{flex:none;min-height:94px;padding-right:28%}
+.pitchPL .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px) and (min-height:560px){
+  .pitchPL .shirts48>div:not(.pano){grid-template-columns:repeat(auto-fit,minmax(min(143px,100%),1fr))}
+}
+.pitchPL .shirts48 figure{padding:4px 6px 12px;background:radial-gradient(ellipse at top,#325881,#122e50 56%,#06142d);border-radius:9px;border:1px solid #345477;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center}
+.pitchPL .shirts48 figcaption{font:650 14px/1.26 system-ui;color:#f5f9ff;margin-bottom:auto}
+.pitchPL .shirts48 figure svg{width:min(136px,100%);height:auto;margin:0 auto 3px;filter:drop-shadow(0 5px 5px #0007)}
+.pitchPL .briefPL .product:has(.factsPL) .offerPic{flex:0 0 auto;min-height:100px;padding-right:28%}
 .pitchPL .briefPL .product:has(.factsPL) strong{font-size:23px;line-height:1.05}
 .pitchPL .factsPL{padding:5px 12px 9px;flex:1;background:#0e2444}
 .pitchPL .factsPL>div{min-height:29px;font-size:13px}
@@ -1261,10 +1265,28 @@ main.pitchPL .part33 .guide[open]>p{font:400 14px/1.5 system-ui;color:#c7daee;ma
 .pitchPL .bars47>.styleHeadPL>.pano{margin:0;border-radius:0}
 .pitchPL .part33 .place33>.pano{margin:-4px -15px 10px;border-radius:0}
 .pitchPL .shirts48 figure small{display:block;color:#b1cef0;margin-top:3px;font-size:12px}
-.pitchPL .briefPL .rail{align-items:flex-start}
+/* The longest offer sets the row height. Distribute that space within the other
+   cards so the buttons stay on one baseline at every horizontal scroll position. */
+.pitchPL .briefPL .rail{align-items:stretch;margin-bottom:10px}
+.pitchPL .briefPL .rail .product{margin-bottom:0}
+.pitchPL .briefPL .rail .product>.primary{flex-shrink:0}
+.pitchPL .briefPL .factsPL{display:flex;flex-direction:column;flex:1 0 auto}
+.pitchPL .briefPL .factsPL>div{flex:1 0 auto}
+.pitchPL .briefPL .factsPL>div>span{min-width:0;overflow-wrap:anywhere}
+.pitchPL .briefPL .factsPL>div>b{max-width:60%;overflow-wrap:anywhere}
+.pitchPL:is([data-page=club],[data-page=profile],[data-page=shop]) :is(button,summary,.rail):focus-visible{outline:3px solid #efff8d;outline-offset:-3px}
+.pitchPL .part33 :is(button,summary,.rail){scroll-margin-block:calc(var(--head) + 60px) calc(96px + env(safe-area-inset-bottom))}
+.pitchPL .jump33{background:#071430}
+.pitchPL .part33 .step:disabled{opacity:.62}
+.pitchPL .part33 .briefPL .product .primary:focus-visible{outline-color:#03132c}
+.pitchPL .part33 .steps{background:#04122bf5}
+.pitchPL .part33 .briefPL .primary:disabled{color:#d9e8ff}
+@media(max-width:360px){
+ main.pitchPL[data-page=profile] .jump33 button{min-width:44px}
+ .pitchPL[data-page=club] .jump33{padding-inline:1px}
+ .pitchPL[data-page=club] .jump33 button{min-width:44px;padding-inline:0;font-size:13px;letter-spacing:0}
+}
 .pitchPL .briefPL .rail .product:has(.factsPL){background:#0e2444}
-.pitchPL .briefPL .product:has(.factsPL) .offerPic{min-height:100px}
-.pitchPL .briefPL .product:has(.factsPL) .factsPL{flex:none}
 .pitchPL .part33 .sense50{overflow:hidden;border:1px solid #305075;border-radius:12px;background:#0b1c38}
 .pitchPL .sense50>.pano{margin:0;border-radius:0}
 .pitchPL .sense50>details{margin:0 15px;padding:0;border:0;border-radius:0;background:none;border-top:1px solid #90b4dc40}

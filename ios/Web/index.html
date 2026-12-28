@@ -2324,10 +2324,14 @@ main.pitchPL .part33 .guide[open]>p{font:400 14px/1.5 system-ui;color:#c7daee;ma
 .pitchPL .bars47>.guide{grid-column:1/-1}
 .pitchPL .part33 .shirts48{padding:0}
 .pitchPL .part33 .shirts48>.pano{display:flex}
-.pitchPL .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(auto-fill,minmax(min(94px,100%),1fr))}
-.pitchPL .shirts48 figure{padding:10px 4px;background:linear-gradient(155deg,#264971,#09182f);border-radius:8px;border-top:1px solid #4d719a;overflow-wrap:anywhere}
-.pitchPL .shirts48 figure svg{width:68px;filter:drop-shadow(0 5px 5px #0007)}
-.pitchPL .briefPL .product:has(.factsPL) .offerPic{flex:none;min-height:94px;padding-right:28%}
+.pitchPL .shirts48>div:not(.pano){padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px) and (min-height:560px){
+  .pitchPL .shirts48>div:not(.pano){grid-template-columns:repeat(auto-fit,minmax(min(143px,100%),1fr))}
+}
+.pitchPL .shirts48 figure{padding:4px 6px 12px;background:radial-gradient(ellipse at top,#325881,#122e50 56%,#06142d);border-radius:9px;border:1px solid #345477;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center}
+.pitchPL .shirts48 figcaption{font:650 14px/1.26 system-ui;color:#f5f9ff;margin-bottom:auto}
+.pitchPL .shirts48 figure svg{width:min(136px,100%);height:auto;margin:0 auto 3px;filter:drop-shadow(0 5px 5px #0007)}
+.pitchPL .briefPL .product:has(.factsPL) .offerPic{flex:0 0 auto;min-height:100px;padding-right:28%}
 .pitchPL .briefPL .product:has(.factsPL) strong{font-size:23px;line-height:1.05}
 .pitchPL .factsPL{padding:5px 12px 9px;flex:1;background:#0e2444}
 .pitchPL .factsPL>div{min-height:29px;font-size:13px}
@@ -2344,10 +2348,28 @@ main.pitchPL .part33 .guide[open]>p{font:400 14px/1.5 system-ui;color:#c7daee;ma
 .pitchPL .bars47>.styleHeadPL>.pano{margin:0;border-radius:0}
 .pitchPL .part33 .place33>.pano{margin:-4px -15px 10px;border-radius:0}
 .pitchPL .shirts48 figure small{display:block;color:#b1cef0;margin-top:3px;font-size:12px}
-.pitchPL .briefPL .rail{align-items:flex-start}
+/* The longest offer sets the row height. Distribute that space within the other
+   cards so the buttons stay on one baseline at every horizontal scroll position. */
+.pitchPL .briefPL .rail{align-items:stretch;margin-bottom:10px}
+.pitchPL .briefPL .rail .product{margin-bottom:0}
+.pitchPL .briefPL .rail .product>.primary{flex-shrink:0}
+.pitchPL .briefPL .factsPL{display:flex;flex-direction:column;flex:1 0 auto}
+.pitchPL .briefPL .factsPL>div{flex:1 0 auto}
+.pitchPL .briefPL .factsPL>div>span{min-width:0;overflow-wrap:anywhere}
+.pitchPL .briefPL .factsPL>div>b{max-width:60%;overflow-wrap:anywhere}
+.pitchPL:is([data-page=club],[data-page=profile],[data-page=shop]) :is(button,summary,.rail):focus-visible{outline:3px solid #efff8d;outline-offset:-3px}
+.pitchPL .part33 :is(button,summary,.rail){scroll-margin-block:calc(var(--head) + 60px) calc(96px + env(safe-area-inset-bottom))}
+.pitchPL .jump33{background:#071430}
+.pitchPL .part33 .step:disabled{opacity:.62}
+.pitchPL .part33 .briefPL .product .primary:focus-visible{outline-color:#03132c}
+.pitchPL .part33 .steps{background:#04122bf5}
+.pitchPL .part33 .briefPL .primary:disabled{color:#d9e8ff}
+@media(max-width:360px){
+ main.pitchPL[data-page=profile] .jump33 button{min-width:44px}
+ .pitchPL[data-page=club] .jump33{padding-inline:1px}
+ .pitchPL[data-page=club] .jump33 button{min-width:44px;padding-inline:0;font-size:13px;letter-spacing:0}
+}
 .pitchPL .briefPL .rail .product:has(.factsPL){background:#0e2444}
-.pitchPL .briefPL .product:has(.factsPL) .offerPic{min-height:100px}
-.pitchPL .briefPL .product:has(.factsPL) .factsPL{flex:none}
 .pitchPL .part33 .sense50{overflow:hidden;border:1px solid #305075;border-radius:12px;background:#0b1c38}
 .pitchPL .sense50>.pano{margin:0;border-radius:0}
 .pitchPL .sense50>details{margin:0 15px;padding:0;border:0;border-radius:0;background:none;border-top:1px solid #90b4dc40}
@@ -4363,6 +4385,7 @@ function give68(c,does){
 return {goods68,text68,has68,sum68,most74,gain74,give68}
 })();
 modules.shop=(()=>{
+const {form55} = modules.count55;
 const {activeStyle30} = modules.character;
 const {art36} = modules.panorama;
 const {comfort54,joy54} = modules.risk54;
@@ -4543,7 +4566,9 @@ const bag85=c=>{c.shop??=blank();return bag(c)}
 
 // The panel and the transaction handler use the same availability checks.
 // Rebuild at purchase time so an old button cannot bypass the current price.
+const gamesPL=n=>n+' '+form55(n,'mecz','mecze','meczów')
 function catalog(c,compact=false){
+  const remaining=n=>compact?'Do końca umowy · '+gamesPL(n):'Mecze: '+n
   const s=bag(c),groups=[]
   let rows
   function group(title,help){
@@ -4615,7 +4640,7 @@ function catalog(c,compact=false){
     const rate=sponsorFee(c,pay*(1+tier*.3))
     const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
-      s.deals[i]?'Mecze: '+s.deals[i]:s.block54?.[i]>c.played?(compact?'Przerwa w rozmowach · '+(s.block54[i]-c.played)+' spotk.':'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.'):appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
+      s.deals[i]?remaining(s.deals[i]):s.block54?.[i]>c.played?(compact?'Przerwa w rozmowach · '+gamesPL(s.block54[i]-c.played):'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.'):appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
         s.deals[i]=span77
@@ -4638,15 +4663,15 @@ function catalog(c,compact=false){
     const hired=s.staff[key],mine=hired&&(s.rank48?.[key]||0)===q
     if((c.highStar||0)<from48[q]&&!mine)return
     item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
-      mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
+      mine?remaining(hired):hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
     if(compact){
       const benefits={
         agent:[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
-        coach:[['Trening od 2/3 prób','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
+        coach:[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
         physio:[['Energia po meczu','+'+(4+q*2)]],
         psy:[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]]
       }
-      rows.at(-1).facts=[['Umowa',terms48[q]+' meczów'],...benefits[key]]
+      rows.at(-1).facts=[['Czas umowy',gamesPL(terms48[q])],...benefits[key]]
     }
   })
   // v68: bought once, in any order. What opened this season stands first, then the rest
@@ -76389,15 +76414,22 @@ function salon48(){
     '<div class="tint48" role="group" aria-label="Kolor włosów">'+hairColors.map((h,i)=>'<button type="button" data-id="style48hair'+i+'" aria-label="Kolor '+(i+1)+'" aria-pressed="'+((c.hair||hairColors[0])===h)+'"><i style="background:'+h+'"></i></button>').join('')+'</div>'+
     '<div class="card48 '+art36('tatuaz')+'"><strong>Tatuażysta</strong><b>'+cashLabel(tattoo48(c))+'</b></div>'+chips('ink',inks48,i=>l.ink.includes(i))+'<p>Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.</p></section>'
 }
-// Match the four kit patterns of the locker. The archive only stores today's number,
-// so the back of a historical shirt shows the club colours without a guessed number.
+// The name and squad number belong to the career. Use the same surname as the locker.
+// Read a historical number if a future save records one per appearance.
 function shirtPL(n,i){
   const id=teamData.findIndex(t=>t[0]===n)
   const [,base,trim]=teamData[id]||[n,'#2f5c9c','#fff']
   const shape='M35 10Q50 17 65 10L84 18L97 43L79 52L75 43L77 98Q50 103 23 98L25 43L21 52L3 43L16 18Z'
   const pattern=['M36 8h8v95h-8zM56 8h8v95h-8z','M21 45h58v17H21z','M20 74L80 20V40L20 94Z','M50 8H80V103H50Z'][id%4]||''
   const matches=(c.history||[]).filter(m=>m.team===n&&m.minutes!==0)
-  return `<figure><svg viewBox="0 0 100 108" aria-hidden="true">
+  const surname=c.name.trim().split(/\s+/).at(-1).toLocaleUpperCase('pl-PL')
+  const number=matches.at(-1)?.number??c.number
+  const label=esc(surname)
+  // Two lines for long double names. Keep the contrast on both halves of a striped shirt.
+  const parts=surname.split('-')
+  const lines=parts.length===2&&surname.length>10?[parts[0]+'-',parts[1]]:[surname]
+  const lettering=lines.map((part,k)=>`<text x="50" y="${lines.length===1?35:29+9*k}" font-size="${lines.length===1?10:8.5}" textLength="${Math.min(46,part.length*5.5)}" lengthAdjust="spacingAndGlyphs">${esc(part)}</text>`).join('')
+  return `<figure><svg viewBox="0 0 100 108" role="img"><title>${label}, numer ${esc(number)}</title>
     <defs><clipPath id="jerseyPL${i}"><path d="${shape}"/></clipPath>
     <linearGradient id="lightPL${i}"><stop stop-opacity=".4"/><stop offset=".23" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-opacity=".24"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-opacity=".16"/><stop offset=".8" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-opacity=".42"/></linearGradient></defs>
     <g clip-path="url(#jerseyPL${i})"><path d="${shape}" fill="${base}"/>
@@ -76405,7 +76437,12 @@ function shirtPL(n,i){
     <path d="M33 10Q50 25 67 10" stroke="${trim}" fill="none" stroke-width="6"/>
     <path d="M3 39L23 49M97 39L77 49" stroke="${base}" stroke-width="3"/>
     <path d="${shape}" fill="url(#lightPL${i})"/></g>
-    <path d="${shape}" fill="none" stroke="#fff" opacity=".28"/></svg>
+    <path d="${shape}" fill="none" stroke="#fff" opacity=".32"/>
+    <path d="M17 18L31 12M69 12L83 18M26 92Q50 96 74 92" fill="none" stroke="#fff" stroke-dasharray="1 1" opacity=".45"/>
+    <rect x="25.5" y="${lines.length===1?25:20}" width="49" height="${lines.length===1?13:21}" rx="2" fill="#04112d" opacity=".88"/>
+    <g fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="850">${lettering}
+      <text x="50" y="81" font-size="46" textLength="${String(number).length===1?21:40}" lengthAdjust="spacingAndGlyphs" stroke="#04112d" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${esc(number)}</text>
+    </g></svg>
     <figcaption>${esc(n)}</figcaption>${matches.length?'<small>'+matches.length+' '+form55(matches.length,'występ','występy','występów')+'</small>':''}</figure>`
 }
 function shirtsPanel48(){
@@ -76593,7 +76630,16 @@ function draw(){
       next.disabled=index()>=rail.children.length-1
       el.querySelector('output').textContent=(index()+1)+' / '+rail.children.length
     }
-    for(const button of [prev,next])button.onclick=()=>rail.scrollTo({left:stride()*(index()+(button===prev?-1:1)),behavior:'smooth'})
+    if(designPL()&&page==='shop'){
+      const category=rail.getAttribute('aria-label')
+      for(const button of [prev,next])button.setAttribute('aria-label',button.getAttribute('aria-label')+' · '+category)
+      for(const product of rail.children){
+        const action=product.querySelector('button')
+        const name=product.querySelector('.offerPic strong')?.textContent
+        if(action&&name)action.setAttribute('aria-label',action.textContent+' · '+name)
+      }
+    }
+    for(const button of [prev,next])button.onclick=()=>rail.scrollTo({left:stride()*(index()+(button===prev?-1:1)),behavior:designPL()&&matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
@@ -76625,6 +76671,13 @@ function draw(){
   shown60=place60
   root.dataset.page=page
   root.classList.toggle('pitchPL',designPL())
+  const review=reviewPagePL()
+  if(review!==zoomPL)viewportPL()
+  if(review){
+    root.querySelector('nav .active')?.setAttribute('aria-current','page')
+    root.querySelector('.clubNav .current')?.setAttribute('aria-current','page')
+    for(const tab of root.querySelectorAll('.jump33 button'))tab.setAttribute('aria-controls','part-'+tab.dataset.part)
+  }
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
   columns65(root)
   bar33()
@@ -77022,11 +77075,18 @@ function wants60(key){return read(key)??(key==='ot.big'?bigPhone60:key==='ot.con
 let window60=window.outerWidth
 let wait84;addEventListener('resize',()=>{clearTimeout(wait84);wait84=setTimeout(fit84,60)});document.fonts?.ready?.then(fit84)
 addEventListener('resize',()=>{if(window60===window.outerWidth)return;window60=window.outerWidth;if(wants60('ot.big'))ease44()})
-function ease44(){
+let zoomPL=false
+function reviewPagePL(){return designPL()&&['club','profile','shop'].includes(page)}
+function viewportPL(){
+  zoomPL=reviewPagePL()
   // A narrower page on the same glass makes every letter a fifth larger.
   const side=wide44.matches?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)
   const room=window.outerWidth>=320?Math.min(side,window.outerWidth):side,w=wants60('ot.big')&&Math.max(320,Math.round(room/1.2))
-  document.querySelector('meta[name=viewport]').content=(w?'width='+w:'width=device-width,initial-scale=1,maximum-scale=1')+',user-scalable=no,viewport-fit=cover'
+  const size=w?'width='+w:'width=device-width,initial-scale=1'
+  document.querySelector('meta[name=viewport]').content=size+(zoomPL?'':(w?'':',maximum-scale=1')+',user-scalable=no')+',viewport-fit=cover'
+}
+function ease44(){
+  viewportPL()
   document.body.classList.toggle('colors44',!!read('ot.colors'))
   contrast44(document,!!wants60('ot.contrast'))
 }

@@ -1,3 +1,4 @@
+import {form55} from './count55.mjs'
 import {activeStyle30} from './character.mjs'
 import {art36} from './panorama.mjs'
 import {comfort54,joy54} from './risk54.mjs'
@@ -178,7 +179,9 @@ export const bag85=c=>{c.shop??=blank();return bag(c)}
 
 // The panel and the transaction handler use the same availability checks.
 // Rebuild at purchase time so an old button cannot bypass the current price.
+const gamesPL=n=>n+' '+form55(n,'mecz','mecze','meczów')
 export function catalog(c,compact=false){
+  const remaining=n=>compact?'Do końca umowy · '+gamesPL(n):'Mecze: '+n
   const s=bag(c),groups=[]
   let rows
   function group(title,help){
@@ -250,7 +253,7 @@ export function catalog(c,compact=false){
     const rate=sponsorFee(c,pay*(1+tier*.3))
     const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
-      s.deals[i]?'Mecze: '+s.deals[i]:s.block54?.[i]>c.played?(compact?'Przerwa w rozmowach · '+(s.block54[i]-c.played)+' spotk.':'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.'):appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
+      s.deals[i]?remaining(s.deals[i]):s.block54?.[i]>c.played?(compact?'Przerwa w rozmowach · '+gamesPL(s.block54[i]-c.played):'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.'):appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
         s.deals[i]=span77
@@ -273,15 +276,15 @@ export function catalog(c,compact=false){
     const hired=s.staff[key],mine=hired&&(s.rank48?.[key]||0)===q
     if((c.highStar||0)<from48[q]&&!mine)return
     item('Hire'+key+(q||''),(who62[key]?.[q]||name)+(rank?' • '+rank:''),work48[key](q),money(Math.max(Math.min(75,25+5*c.salary),c.salary*(key==='agent'?5:4))*[1,3.4,7][q]),'Zatrudnij',
-      mine?'Mecze: '+hired:hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
+      mine?remaining(hired):hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
     if(compact){
       const benefits={
         agent:[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
-        coach:[['Trening od 2/3 prób','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
+        coach:[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
         physio:[['Energia po meczu','+'+(4+q*2)]],
         psy:[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]]
       }
-      rows.at(-1).facts=[['Umowa',terms48[q]+' meczów'],...benefits[key]]
+      rows.at(-1).facts=[['Czas umowy',gamesPL(terms48[q])],...benefits[key]]
     }
   })
   // v68: bought once, in any order. What opened this season stands first, then the rest
