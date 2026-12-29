@@ -83,7 +83,11 @@ test('v61: after a failed write the game learns about it and nothing false is sh
   // The disk still holds the old save and the game does not pretend otherwise.
   assert.equal(game.getItem('slot1'),'stary')
   assert.throws(()=>game.setItem('slot1','nowy'),/niedostępny/)
+  assert.throws(()=>game.sureItem('slot2','pewny'),/niedostępny/)
   full = false
+  assert.equal(game.getItem('slot2'),null)
+  game.sureItem('slot2','pewny')
+  assert.deepEqual([store.get('slot2'),game.getItem('slot2')],['pewny','pewny'])
   game.setItem('slot1','nowy')
   assert.equal(store.get('slot1'),'nowy')
   assert.equal(game.getItem('slot1'),'nowy')

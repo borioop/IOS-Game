@@ -1,7 +1,7 @@
 // v57: a phone with iCloud, Game Center and reminders, played by a small double.
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
- const {rookie,sign}=await import('./career.mjs')
+ const {rookie,sign,setup,settle}=await import('./career.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  const make=(name,played,goals)=>{const c=Object.assign(rookie(name,'Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;return Object.assign(c,{played,goals})}
@@ -61,6 +61,22 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const names=await p.evaluate(()=>[1,2].map(i=>JSON.parse(localStorage.getItem('ot.szatnia.1.'+i)).name));assert.deepEqual(names,['Jan Lis','Adam Nowak']);await done(p)
   p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'test.cells':cells});await p.locator('.copy57').first().waitFor();await p.tap('[data-id=copy57cloud]');await p.locator('.identity').waitFor()
   assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await done(p)
+
+  // v88: a slow network never holds the answer up, and the player stays where they have gone.
+  p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'test.cells':cells});await p.locator('.copy57').first().waitFor()
+  await p.evaluate(()=>{const phone=window.webkit.messageHandlers.phone,ask=phone.postMessage;phone.postMessage=async o=>{if(o.do==='cloud.write')await new Promise(r=>setTimeout(r,1500));return ask(o)}})
+  await p.tap('[data-id=copy57mine]');await p.locator('.identity').waitFor({timeout:900});await p.tap('[data-id=train]');await p.waitForTimeout(2200)
+  assert.equal(await p.locator('.identity').count(),0,name+': pulled back to the locker room');assert.match(await p.evaluate(()=>JSON.parse(localStorage.getItem('test.cells'))['career.1'].text),/Jan Lis/);await done(p)
+
+  // A phone left on the result page, or on the page before a match, takes the newer copy without a question.
+  for(const at of ['report','preview']){
+   const c=make('Jan Lis',12,7);if(at==='report'){c.seed=7;setup(c);settle(c,{seed:7,score:[1,0],goals:1,assists:0,success:4,rating:7,completedPasses:4,passes:5,shots:2,energyUsed:30,red:false,yellows:0,actions:[],minutes:90,timeline:[]});assert.equal(c.stage,'report')}
+   p=await open({'ot.szatnia.1.1':c});await p.waitForFunction(()=>localStorage.getItem('test.cells')?.includes('career.1'))
+   if(at==='preview'){await p.tap('[data-id=play]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).previewSeed!=null)}else assert.equal(await p.locator('.identity').count(),0)
+   const later=make('Jan Lis',14,9),text=JSON.stringify(later)
+   await p.evaluate(([text,sum])=>{const cells=JSON.parse(localStorage.getItem('test.cells')),old=JSON.parse(cells['career.1'].head);cells['career.1']={text,head:JSON.stringify({...old,sum,at:old.at+9,device:'iPad',played:14,goals:9,seen:{...old.seen,ipad:old.at+9}})};localStorage.setItem('test.cells',JSON.stringify(cells));dispatchEvent(new CustomEvent('ot-cloud',{detail:'new'}))},[text,sum57(text)])
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await p.locator('.identity').waitFor();await p.locator('aside').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
+  }
 
   // 3. A new phone: the career comes by itself. Without Game Center no button promises it.
   p=await open({'test.cells':cells},{nudge:'off',center:'off'});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await p.locator('aside').waitFor()

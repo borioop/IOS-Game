@@ -10,8 +10,9 @@ import java.util.concurrent.Executors
 import java.util.concurrent.Future
 
 // One file per key: a checkpoint of the match does not rewrite three careers. The game
-// keeps its own copy of every career under the key with ".bak". The folder is the only
-// thing the backup of Android takes (res/xml/backup.xml).
+// keeps its own copy of every career under the key with ".bak". AtomicFile uses that ending
+// for itself and would take the copy away, so on the disk it ends with ".copy". The folder is
+// the only thing the backup of Android takes (res/xml/backup.xml).
 class Saves(context: Context) {
     private val folder = File(context.filesDir, "saves")
 
@@ -30,13 +31,14 @@ class Saves(context: Context) {
     private fun transfer(parts: List<String>): String? {
         val key = parts[1]
         if (!name.matches(key)) throw IOException("key")
-        val file = AtomicFile(File(folder, key))
+        val path = File(folder, if (key.endsWith(".bak")) key.dropLast(4) + ".copy" else key)
+        val file = AtomicFile(path)
         when (parts[0]) {
             "read" -> return try {
                 file.readFully().toString(Charsets.UTF_8)
             } catch (_: FileNotFoundException) {
                 // Only a file that is not there is an empty place. Any other trouble is an error.
-                if (File(folder, key).exists()) throw IOException("read") else null
+                if (path.exists()) throw IOException("read") else null
             }
             "write" -> {
                 kept = false

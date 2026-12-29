@@ -104,7 +104,11 @@ test('v71: the game learns that a phone without space saves nothing', async () =
   s.setItem('a', '2')
   await calm()
   assert.throws(() => s.setItem('a', '3'))
+  assert.throws(() => s.sureItem('b', '1'))
   one.broken.now = false
+  assert.equal(s.getItem('b'), null)
+  s.sureItem('b', '2')
+  assert.deepEqual([one.store.get('b'), s.getItem('b')], ['2', '2'], 'a sure write is on the disk at once')
   assert.equal(s.getItem('a'), '1')
   s.setItem('a', '4')
   assert.equal(one.store.get('a'), '4')

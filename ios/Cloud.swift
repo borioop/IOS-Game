@@ -33,7 +33,9 @@ final class Cloud {
         for (key, value) in store.dictionaryRepresentation {
             if let head = (value as? [String: Any])?["head"] as? String { heads[key] = head }
         }
-        return ["works": works, "device": UIDevice.current.model, "heads": heads]
+        // The id stays in the notes of this phone: one set up from the backup of another gets its own.
+        return ["works": works, "device": UIDevice.current.model, "heads": heads,
+                "id": UIDevice.current.identifierForVendor?.uuidString ?? ""]
     }
 
     func read(_ key: String) async -> String? {

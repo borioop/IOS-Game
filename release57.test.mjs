@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {cloud57,plan57,sum57,head57,merge57,slim57} from './cloud57.mjs'
+import {cloud57,plan57,sum57,head57,merge57,slim57,sure57} from './cloud57.mjs'
 import {awards57,tables57,report57} from './center57.mjs'
 import {nudges57} from './nudge57.mjs'
 import {copies57,phonePanel57} from './copies57.mjs'
@@ -148,20 +148,21 @@ test('a gallery that does not fit keeps the first records and is not sent again'
 // takes a while, and a write says 'other' when a different copy than expected lies there.
 function google(){
   const accounts={x:new Map(),y:new Map()}
-  return {accounts,phone(device){
-    const disk=new Map(),store=()=>({getItem:k=>disk.get(k)??null,setItem:(k,v)=>{disk.set(k,v)},removeItem:k=>{disk.delete(k)}}),news=[],me={who:'x',asked:0,writes:0}
+  return {accounts,phone(device,disk=new Map()){
+    // `tight`: only texts shorter than that fit. A plain write learns it too late, a sure one throws.
+    const fits=v=>!me.tight||v.length<me.tight,store=()=>({getItem:k=>disk.get(k)??null,setItem:(k,v)=>{if(fits(v))disk.set(k,v)},sureItem(k,v){if(!fits(v))throw Error('full');disk.set(k,v)},removeItem:k=>{disk.delete(k)}}),news=[],me={who:'x',asked:0,writes:0,skew:0}
     let turn=Promise.resolve(),t=0
     const line=work=>turn=turn.then(async()=>{await new Promise(r=>setTimeout(r,3));return work()})
     const ask=(what,o={})=>line(()=>{
       const cells=accounts[me.who]
-      if(what==='cloud.start'||what==='cloud.heads'){me.asked++;if(me.off)return {works:false,device,heads:{}};return {works:true,device,who:me.who,heads:Object.fromEntries([...cells].map(([k,v])=>[k,v.head]))}}
+      if(what==='cloud.start'||what==='cloud.heads'){me.asked++;if(me.off)return {works:false,device,heads:{}};return {works:true,device,id:me.id,who:me.who,heads:Object.fromEntries([...cells].map(([k,v])=>[k,v.head]))}}
       if(what==='cloud.read'){me.during?.();return cells.get(o.key)?.text}
       me.writes++
       if((cells.has(o.key)?JSON.parse(cells.get(o.key).head).at:0)!==o.over&&!me.odd)return 'other'
       if(me.odd)return 'other'
       cells.set(o.key,{head:o.head,text:o.text});return me.late?'failed':'ok'
     })
-    const cloud=cloud57({ask,store,key:i=>'k'+i,now:()=>++t*10+device.length,told:(...a)=>news.push(a)})
+    const cloud=cloud57({ask,store,key:i=>'k'+i,now:()=>++t*10+device.length+me.skew,told:(...a)=>news.push(a)})
     return {disk,cloud,news,me}
   }}
 }
@@ -264,4 +265,57 @@ test('the gallery keeps a career that ended during the copy, an unread copy, and
   assert.deepEqual(JSON.parse(b.disk.get('ot.gallery')).map(p=>p.name).sort(),['A','B'])
   await a.cloud.news();await b.cloud.news();const n=a.me.writes+b.me.writes;for(let i=0;i<4;i++){await a.cloud.news();await b.cloud.news()}assert.equal(a.me.writes+b.me.writes,n)
   const c=g.phone('new one'),cell=g.accounts.x.get('gallery');g.accounts.x.set('gallery',{head:cell.head,text:''});await c.cloud.start();assert.equal(c.me.writes,0)
+})
+const big=(name,games,x={})=>JSON.stringify({...JSON.parse(save(name,games)),filler:'x'.repeat(900),...x})
+test('a phone with no room never wipes a copy, and nothing ends before it is on the disk',async()=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone'),text=()=>JSON.parse(g.accounts.x.get('career.1').text||'{}')
+  a.disk.set('k1',big('Jan',10));await a.cloud.start();b.me.tight=900
+  // A new phone: the copy does not fit, and stays where it is.
+  await b.cloud.start();await b.cloud.sync();assert.deepEqual([b.disk.has('k1'),b.news,text().played],[false,[],10])
+  // A phone with an older save does not send it over the newer one.
+  b.me.tight=0;await b.cloud.sync();assert.equal(JSON.parse(b.disk.get('k1')).played,10);b.me.tight=900
+  a.disk.set('k1',big('Jan',25));await a.cloud.sync();await b.cloud.news();await b.cloud.sync();assert.deepEqual([JSON.parse(b.disk.get('k1')).played,text().played],[10,25])
+  // 'Both' is refused as long as the second one has no room.
+  b.disk.set('k1',big('Bob',40));b.disk.delete('ot.cloud57');await b.cloud.news();assert.equal(await b.cloud.choose(1,'both'),false)
+  assert.deepEqual([text().name,JSON.parse(b.disk.get('k1')).name,b.disk.has('k2')],['Jan','Bob',false]);assert.equal(b.cloud.state.asks[1].name,'Jan')
+  // A place that got full does not stop the other ones.
+  b.disk.set('k3',save('C',1));await b.cloud.sync();assert.ok(g.accounts.x.has('career.3'))
+  assert.throws(()=>sure57({sureItem(){throw Error('full')}},'ot.gallery','x'));const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8');assert.match(hub,/sure57\(store\(\),'ot\.gallery'[^\n]+\n\s+store\(\)\.removeItem\(key\(slot\)\)/)
+})
+test('a copy without a list, a new phone, a phone from a backup and a wrong clock never roll a career back',async()=>{
+  const put=(g,t,seen)=>g.accounts.x.set('career.1',{head:JSON.stringify({...head57(JSON.parse(t),sum57(t),9e9,'old'),...(seen?{seen}:{})}),text:t}),games=p=>JSON.parse(p.disk.get('k1')).played
+  // An older version of the game writes no list of saves: fewer matches or another player ask, more matches do not.
+  for(const [t,asks] of [[save('Jan',9),true],[save('Tom',30),true],[save('Jan',12),false]]){const {g,b}=await one();put(g,t);await b.cloud.news();assert.equal(!!b.cloud.state.asks[1],asks,t);assert.equal(b.disk.get('k1'),asks?save('Jan',10):t)}
+  // The new phone has written nothing yet: what it took still counts, also against a longer career.
+  for(const n of [11,35]){
+    const {g,a,b}=await one(),old=g.accounts.x.get('career.1');a.disk.set('k1',save('Jan',30));await a.cloud.sync();const c=g.phone('new one');await c.cloud.start();assert.equal(games(c),30)
+    const now=g.accounts.x.get('career.1');g.accounts.x.set('career.1',old);b.disk.set('k1',save('Jan',n));await b.cloud.sync();await c.cloud.news();assert.equal(games(c),30);assert.equal(c.cloud.state.asks[1].played,n);assert.ok(now)
+  }
+  // A phone set up from the backup of another one is a different device.
+  for(const n of [11,25]){
+    const g=google(),a=g.phone('phone');a.me.id='A';a.disk.set('k1',save('Jan',10));await a.cloud.start();const common=g.accounts.x.get('career.1'),b=g.phone('phone',new Map(a.disk));b.me.id='B';b.me.skew=5e3
+    await b.cloud.start();assert.notEqual(JSON.parse(a.disk.get('ot.cloud57')).me,JSON.parse(b.disk.get('ot.cloud57')).me)
+    b.disk.set('k1',save('Jan',20));await b.cloud.sync();g.accounts.x.set('career.1',common);a.me.skew=9e3;a.disk.set('k1',save('Jan',n));await a.cloud.sync();await b.cloud.news();assert.equal(games(b),20);assert.equal(b.cloud.state.asks[1].played,n)
+  }
+  // The clock was ahead when the common copy was made.
+  const g=google(),a=g.phone('phone'),b=g.phone('tablet');a.me.skew=9e5;a.disk.set('k1',save('Jan',10));await a.cloud.start();await b.cloud.start();a.me.skew=0
+  const common=g.accounts.x.get('career.1');a.disk.set('k1',save('Jan',20));await a.cloud.sync();g.accounts.x.set('career.1',common);b.me.skew=5e3;b.disk.set('k1',save('Jan',25));await b.cloud.sync();await a.cloud.news()
+  assert.equal(games(a),20);assert.equal(a.cloud.state.asks[1].played,25)
+})
+test('looking at the next match, or a lost answer, never turns a newer copy into a question',async()=>{
+  const {g,a,b}=await one()
+  a.disk.set('k1',save('Jan',11));await a.cloud.sync()
+  b.disk.set('k1',JSON.stringify({...JSON.parse(save('Jan',10)),previewSeed:77,seen86:{shop:3}}));await b.cloud.news();assert.equal(b.disk.get('k1'),save('Jan',11));assert.deepEqual(b.cloud.state.asks,{})
+  // Something real has changed: the player decides.
+  a.disk.set('k1',save('Jan',12));await a.cloud.sync();b.disk.set('k1',JSON.stringify({...JSON.parse(save('Jan',11)),previewSeed:77,goals:12}));await b.cloud.news();assert.equal(b.cloud.state.asks[1].played,12);await b.cloud.choose(1,'cloud')
+  // The game was closed before the answer came, and the other device has gone on from that copy.
+  b.me.late=true;b.disk.set('k1',save('Jan',13));await b.cloud.sync();await a.cloud.news();assert.equal(a.disk.get('k1'),save('Jan',13));a.disk.set('k1',save('Jan',14));await a.cloud.sync();b.me.late=false
+  await b.cloud.news();assert.deepEqual(b.cloud.state.asks,{});assert.equal(b.disk.get('k1'),save('Jan',14));assert.equal(head1(g).played,14)
+})
+test('the answer opens the career at once, and the gallery returns to an empty cloud',async()=>{
+  const {g,b}=await one(5);b.disk.set('k1',save('B',9));b.disk.delete('ot.cloud57');await b.cloud.start()
+  const order=[],set=g.accounts.x.set.bind(g.accounts.x);g.accounts.x.set=(k,v)=>{order.push(k);return set(k,v)}
+  await b.cloud.choose(1,'mine',undefined,()=>order.push('open'));assert.deepEqual(order,['open','career.1'])
+  b.disk.set('ot.gallery','['+save('Old',300)+']');await b.cloud.sync();assert.ok(g.accounts.x.has('gallery'));g.accounts.x.clear();await b.cloud.news()
+  assert.equal(JSON.parse(g.accounts.x.get('gallery').text)[0].name,'Old');assert.equal(head1(g).name,'B');const n=b.me.writes;await b.cloud.news();assert.equal(b.me.writes,n)
 })

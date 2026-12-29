@@ -43,7 +43,7 @@ import {legal51} from './legal51.mjs'
 import {studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} from './ads46.mjs'
 import {phone57} from './phone57.mjs'
-import {cloud57,head57} from './cloud57.mjs'
+import {cloud57,head57,sure57} from './cloud57.mjs'
 import {nudges57,visited62} from './nudge57.mjs'
 import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
@@ -214,7 +214,8 @@ function save(){
 const phone=phone57(window)
 let center57='off',nudge57='ask',timer57=0,told57=''
 // A career on the screen is replaced only from its own calm hub.
-const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
+// (A result or a decision that has already been copied loses nothing.)
+const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&!ring&&c?.seed==null
 const cloud=phone&&cloud57({ask:phone,store,key,told(what,i){
   // A different account has none of the achievements yet.
   if(what==='who'){store().removeItem('ot.center57');tell57();return}
@@ -242,14 +243,17 @@ async function buy63(id){
   if(word==='closed')return
   sheet(word==='bought'?'Dziękujemy':'Zakup','<p>'+(word==='pending'?names71().pending:word!=='bought'?'Zakup nie doszedł do skutku. Spróbuj ponownie za chwilę.':id===proId63?'Masz One Touch Pro. Od teraz każda wypłata za mecz jest podwójna.':sum?'Na konto trafiło '+cashLabel(sum)+'.':'Pieniądze trafią na konto przy następnym uruchomieniu gry.')+'</p>')
 }
+// After a look that failed the copies are looked for again with the next save.
+const look57=news=>news||cloud.state.works===false&&!cloud.state.none&&cloud.on()?cloud.news(calm57):cloud.sync(calm57)
 async function sync57(news){
   if(!cloud)return
-  await (news?cloud.news(calm57):cloud.sync(calm57))
+  await look57(news)
   if(told57||root.hidden!==true&&page==='home'&&(copies57now()||shown57))draw()
   else if(root.hidden!==true&&page==='settings'){const y=stay65();draw();y()}
 }
 function later57(){
-  if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;sync57()},20000)
+  // Never during a match: the copy waits for its end.
+  if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;root.hidden?later57():sync57()},20000)
 }
 // The time of the copy in the question on the screen.
 let shown57=0
@@ -319,7 +323,7 @@ async function phoneStart57(){
     if(center57==='on'&&cloud.state.works===false&&droid71())cloud.state.works=null
     if(['settings','profile'].includes(page)&&!root.hidden){tap65=null;const y=stay65();draw();y()}})
   document.addEventListener('visibilitychange',async()=>{
-    if(document.hidden){cloud.sync(calm57);plan57now();card68()}
+    if(document.hidden){look57();plan57now();card68()}
     else{phone('nudge.clear');nudge57=await phone('nudge.state')||nudge57;sync57(true);ask64()}
   })
   phone('nudge.clear')
@@ -1960,7 +1964,12 @@ root.onclick=e=>{
   else if(id.startsWith('center57')){phone('center.open',{place:id==='center57scores'?'scores':'awards'});return}
   else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
   else if(id.startsWith('copy57')){
-    cloud.choose(slot,id.slice(6),shown57).then(ok=>{
+    // The career opens at once, the copy goes out in the meantime.
+    const at=slot
+    let open=false
+    cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()}).then(ok=>{
+      if(demo||slot!==at)return
+      if(open){if(page==='home'&&!root.hidden&&(copies57now()||shown57))draw();return}
       if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()
     })
@@ -2073,7 +2082,8 @@ root.onclick=e=>{
   else if(id==='archive'&&page==='retire'&&!demo){
     try{
       const records=read('ot.gallery')||[]
-      store().setItem('ot.gallery',JSON.stringify([c,...records]))
+      // The career leaves its place only when the gallery is on the disk.
+      sure57(store(),'ot.gallery',JSON.stringify([c,...records]))
       store().removeItem(key(slot))
       store().removeItem(key(slot)+'.bak')
       c=null;page='over63'

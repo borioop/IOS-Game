@@ -392,6 +392,13 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
           value = String(value)
           send(key, value, 'write', key, value)
         },
+        // Waits for the disk and throws when the value is not there.
+        sureItem(key, value) {
+          key = String(key)
+          value = String(value)
+          transfer('write', key, value)
+          known.set(key, value)
+        },
         removeItem(key) {
           key = String(key)
           send(key, null, 'remove', key)

@@ -8,6 +8,8 @@ import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import com.google.android.play.core.review.ReviewManagerFactory
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -102,7 +104,7 @@ class Bridge(
     }
 
     private suspend fun phone(order: JSONObject): Any? = when (order.optString("do")) {
-        "cloud.start", "cloud.heads" -> play.heads(name())
+        "cloud.start", "cloud.heads" -> play.heads(name()).put("id", mark())
         "cloud.read" -> play.read(order.getString("key"))
         "cloud.write" -> play.write(order.getString("key"), order.getString("head"), order.getString("text"), order.optLong("over"))
         "center.start" -> play.start(news("ot-center"), news("ot-cloud"))
@@ -147,6 +149,16 @@ class Bridge(
     }
 
     // Tells the player which phone a copy of the career comes from.
+    // A random name of this installation. It stays on the phone and no backup takes it, so a
+    // phone set up from the backup of another one gets its own.
+    private suspend fun mark() = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = File(host.noBackupFilesDir, "mark")
+            if (!file.exists()) file.writeText(UUID.randomUUID().toString())
+            file.readText()
+        }.getOrDefault("")
+    }
+
     private fun name() = Settings.Global.getString(host.contentResolver, "device_name")?.takeIf { it.isNotBlank() } ?: "Android"
 
     fun back() {
