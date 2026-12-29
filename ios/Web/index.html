@@ -79298,13 +79298,13 @@ function play(){
   launch(setup(c))
 }
 function launch(options){
-  const config={...options,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
+  const config={...options,playerName:c?.name,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
   if(read('ot.colors')){config.clear44=true;if(config.kit)config.kit=kit44(config.kit)}
   // The match page has no photos of its own, so it gets the one it needs.
   if(c.world&&options.exercise==null&&!options.trial){
     const joy=chosen39(c),probe=root.appendChild(document.createElement('i'))
     probe.className=art36(joy.id)
-    config.joy39={name:joy.name,goals:c.goals,player:c.name,art:getComputedStyle(probe).getPropertyValue('--art').trim().replace(/^url\((.*)\)$/,'$1').replace(/^["']|["']$/g,'')}
+    config.joy39={id:joy.id,name:joy.name,goals:c.goals,player:c.name,art:getComputedStyle(probe).getPropertyValue('--art').trim().replace(/^url\((.*)\)$/,'$1').replace(/^["']|["']$/g,'')}
     probe.remove()
   }
   // v61: the phone answers this once, here. Asked from the match, it would stop its sound.

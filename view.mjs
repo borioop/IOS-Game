@@ -1,3 +1,4 @@
+import {pose as bodyPose,fieldBody,keeperBody,drawPlayer} from './player2d.mjs'
 import {sceneLight,turf,precipitation} from './weather.mjs'
 import {bank} from './sounds.mjs'
 import {approved} from './approved.mjs'
@@ -21,6 +22,24 @@ let faces=new WeakMap()
 // How fast each player really moves, measured from his position between
 // frames: a body that does not move never shows a running stride.
 let motion=new WeakMap()
+// Only cache stationary supporting players. Keep the hero, keeper and all
+// motion live, and use the same subpixel placement in replays.
+const stationary=new Map()
+function drawStationary(c,body,style,light){
+  const key=[body.yaw.toFixed(2),style.shirt,style.trim,style.pants,style.pattern,style.number,style.compact,light].join('/')
+  let image=stationary.get(key)
+  if(!image){
+    if(stationary.size>=48)stationary.delete(stationary.keys().next().value)
+    image=document.createElement('canvas')
+    image.width=120
+    image.height=264
+    const ctx=image.getContext('2d')
+    ctx.translate(60,248)
+    drawPlayer(ctx,bodyPose('run',0,{speed:0,phase:0,yaw:Number(body.yaw.toFixed(2))}),style,light)
+    stationary.set(key,image)
+  }
+  c.drawImage(image,-60,-248)
+}
 function gradient(c, y, h, ...colors) {
   const g = c.createLinearGradient(0,y,0,y+h)
   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
@@ -338,27 +357,27 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(b.z>.5&&b.y>0) oval(bx,by,r*1.4,r*.67,'#fff9',1)
   }
 
+  const light2d=state.weather?.hour==='Noc'?'night':state.weather?.hour==='Zachód'?'sunset':'day'
   function goalie(p,holding){
-    const scale=scaleAt(p.y)
     const age=state.elapsed||0
     const reach=b.inNet&&!holding?Math.sin(Math.PI*clamp(age/.48,0,1)):0
     const look=b.inNet?clamp(age/.32,0,1):0
-    const parts=pose(p,{reach,look,side:Math.sign(b.x-p.x),lift:clamp(b.z-1,-1,1)})
-    const draw=({from,to,r,color})=>{
-      const a=project(from[0],p.y,from[1]),d=project(to[0],p.y,to[1])
-      const radius=r*scale
-      if(from===to)oval(...a,radius,radius*.94,color)
-      else path([a,d],color,radius*2)
-    }
-    for(const part of parts)if(!part.glove)draw(part)
-    // A caught ball sits between the chest and the gloves.
-    // Drawn a little smaller so the body and arms stay readable around it.
-    if(holding)football()
-    for(const part of parts)if(part.glove){
-      const [x,y]=project(part.from[0],p.y,part.from[1])
-      oval(x,y,part.r*scale,part.r*scale,'#082742',.75)
-      draw(part)
-    }
+    const rig={limbs:[]}
+    pose(p,{reach,look,side:Math.sign(b.x-p.x),lift:clamp(b.z-1,-1,1)},rig)
+    const scale=scaleAt(p.y)*(duel?1:HEIGHT)/122
+    const {base,body}=keeperBody(time,rig,([x,z])=>project(x,p.y,z),scale,p.save?.type)
+    // The ball is drawn in pitch coordinates between the chest and both gloves.
+    const transform=holding&&c.getTransform()
+    c.save()
+    c.translate(...base)
+    c.scale(scale,scale)
+    drawPlayer(c,body,{pants:'#302951',cut:0},light2d,holding?()=>{
+      c.save()
+      c.setTransform(transform)
+      football()
+      c.restore()
+    }:null)
+    c.restore()
   }
 
   // Measured velocity, eased; a jump between highlights counts as standing.
@@ -367,6 +386,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(!m){m={x:p.x,y:p.y,vx:0,vy:0};motion.set(p,m);return m}
     if(dt>0){
       const dx=p.x-m.x,dy=p.y-m.y,jump=Math.hypot(dx,dy)>2.5,k=1-Math.exp(-dt*14)
+      if(!jump)m.phase=(m.phase||0)+Math.hypot(dx,dy)/3
       m.vx+=((jump?0:dx/dt)-m.vx)*k
       m.vy+=((jump?0:dy/dt)-m.vy)*k
       if(Math.hypot(m.vx,m.vy)<.05)m.vx=m.vy=0
@@ -407,242 +427,55 @@ export function render(c,w,h,state,overlay,recorded=null) {
 
   function athlete(p){
     if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
-    const home=p.team==='home', gk=!!p.gk
-    const active=p===hero
-    const shirt=gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749'
-    const trim=gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32'
-    const pants=gk?'#173b2c':home?'#102743':'#7b2037'
-    const ink48=active?state.appearance?.ink:null,cut48=active&&state.appearance?.cut||0
-    // v63: the hero plays in the pair he wears, the others in plain dark ones.
-    const shoe=active&&state.appearance?.boots||null
-    const skin=(active&&state.appearance?.skin)||['#b16846','#ffbd84','#773f2a','#df935f'][Math.abs(p.number||1)%4]
+    const home=p.team==='home',gk=!!p.gk,active=p===hero
     const [x,y]=project(p.x,p.y)
     const s=duel?duelZoom*1.22:clamp(zoom*magnify(p.y)*1.31,12,51)
-    const m=pace(p),speed=Math.hypot(m.vx,m.vy)
-    // Legs follow the real movement only: standing still means standing.
-    const running=clamp((speed-.2)/4,0,1)
-    if(active&&!recorded&&running>.3)footstep(Math.floor((time*16+(p.number||0))/Math.PI+.5),p.x,running,state.weather)
-    const stride=Math.sin(time*16+(p.number||0))*running
-    // One swing per kick, timed from the kick itself: the flight clock
-    // restarts on a goal and would replay it.
-    const since=time-(state.kickTime??-9)
-    const duration=({drive:.31,curl:.36,loft:.29})[state.strike]||.26
-    const kicking=p===state.kicker && since<duration && state.phase!=='aim' && ['shot','pass','dribble','volley'].includes(state.kickKind)
-    const curl=kicking&&state.strike==='curl',drive=kicking&&state.strike==='drive',loft=kicking&&state.strike==='loft'
-    const progress=clamp(since/duration,0,1)
-    const swing=kicking?Math.sin(Math.PI*(1-(1-progress)**1.65)):0
-    const sweep=curl?Math.sin(Math.PI*progress)*Math.sign(state.strikeSpin):0
-    const outside=curl&&state.strikeSpin*(state.leftFoot?-1:1)>0
-    const weight=kicking?Math.sin(progress*Math.PI)**2:0
-    const volley=kicking&&state.kickKind==='volley'
-    const slide=p.slide||0
-    const scorer=state.phase==='end'&&state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
-    const cheer=scorer?1:0
-    const hop=cheer*Math.abs(Math.sin(time*8+(p.number||0)))*.16
-    // On steep camera angles, plant the support foot alongside the ball.
-    const lean=active && b.z<.6 && !duel ? clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86 : 0
-    const breath=Math.sin(time*3+(p.number||0))*.017
+    const m=pace(p),speed=clamp((Math.hypot(m.vx,m.vy)-.2)/4,0,1)
+    const phase=m.phase||0,yaw=Math.PI-facing(p,m)
+    if(active&&!recorded&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
+    if(x < -s*2||x>w+s*2||y < -s||y>h+s*3.4)return
+    const style=active&&state.appearance||{},n=Math.abs(p.number||1)
+    const appearance={
+      shirt:gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
+      trim:gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
+      pants:gk?'#173b2c':home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
+      skin:style.skin||['#b16846','#ffbd84','#773f2a','#df935f'][n%4],
+      hair:style.hair||(n%5===0?'#87421d':'#1f1923'),cut:style.cut??(active?0:n%7),
+      beard:style.beard??(!active&&n%4===0?2:0),ink:style.ink,bands:style.bands,boots:style.boots,
+      number:p.number??1,name:(style.name||'').trim().split(/\s+/).pop().toUpperCase(),
+      captain:active&&state.captain31,compact:!active&&s<40
+    }
+    const age=time-(state.kickTime??-9)
+    const kicking=p===state.kicker&&age>=0&&age<.41&&state.phase!=='aim'
+    const shot=['curl','loft'].includes(state.strike)?state.strike:'drive'
+    const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:'volley',header:'header'})[state.kickKind]
+    const scorer=state.finish&&!state.enemyShot&&home&&(p===state.last||active)
+    let body
+    if(scorer){
+      const seconds=Math.max(0,state.goalTime==null?state.elapsed||0:time-state.goalTime)
+      const id=active&&!state.assist&&style.joy||'taniec'
+      const facingGoal=id==='skok-w-trybuny'?Math.PI:id==='salto'?1.28:0
+      // Hold the initial turn direction even when the ball crosses the centre of the net.
+      const start=m.goalYaw??=yaw
+      const d=facingGoal-start,k=clamp(seconds/.44,0,1)
+      body=bodyPose(id,Math.min(seconds*1.65,3.55),{yaw:start+Math.atan2(Math.sin(d),Math.cos(d))*k*k*(3-2*k)})
+    }else if(p.slide){
+      body=bodyPose('tackle',.16+.68*p.slide,{yaw})
+    }else{
+      body=fieldBody(time,{yaw,phase,speed,power:state.power??.9,leftFoot:active&&state.leftFoot},action,age)
+    }
+    if(gk)for(const arm of body.arms)arm.gesture='glove'
+    const lean=active&&b.z<.6&&!duel?clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86:0
     c.save()
-    c.translate(x,y)
-    c.scale(s,s)
-    c.translate(-lean,-(p.jump||0)-Math.abs(stride)*.075-hop+slide*.32)
-    const side=Math.sign(p.vx||1)
-    // Facing: cosine 1 shows the back, -1 the front, the sine turns him side-on.
-    const yaw=facing(p,m)+sweep*.52
-    const fc=Math.cos(yaw),fs=Math.sin(yaw),ac=Math.abs(fc),as=Math.abs(fs)
-    // He strikes with the leg on the side he faces, so the swing never
-    // crosses behind the standing leg, and leans back away from the strike.
-    const striker=kicking&&active&&ac>.75?(state.leftFoot?-1:1):fs<-.05?-1:1
-    c.translate(-striker*weight*(outside?.19:.115),weight*(.08-.15*progress))
-    c.rotate(slide*-1.15*side-striker*(volley?.42:loft?.29:drive?-.09:.16)*swing+.19*sweep+running*clamp(m.vx*.021,-.17,.17))
-    const segment=(a,b,color,width)=>path([a,b],color,width)
-    const dark='#102036'
-    const W=.42+.58*ac
-    const near=fs>=0?1:-1
-    // A leg that strikes or stretches: the foot goes to its target and the
-    // knee bends so thigh and shin keep their length (no rubber legs). Seen
-    // from behind or in front, a leg along the view only looks shorter.
-    const THIGH=.34,SHIN=.4
-    const reach=(hip,target,leg)=>{
-      let dx=target[0]-hip[0],dy=target[1]-hip[1],d=Math.hypot(dx,dy)||.001
-      const max=(THIGH+SHIN)*.995
-      if(d>max){dx*=max/d;dy*=max/d;d=max}
-      const k=1+(d/(THIGH+SHIN)-1)*ac
-      const a=THIGH*k,along=clamp((a*a-(SHIN*k)**2+d*d)/(2*d),0,a)
-      const off=Math.sqrt(Math.max(0,a*a-along*along))
-      const ux=dx/d,uy=dy/d
-      // The knee leads: forwards (the way he faces) and upwards.
-      let px=-uy,py=ux
-      if(px*(fs+leg*.2*ac)-py*.35<0){px=-px;py=-py}
-      return [[hip[0]+ux*along+px*off,hip[1]+uy*along+py*off],[hip[0]+dx,hip[1]+dy]]
-    }
-    const blend=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
-    for(const leg of [-near,near]){
-      const st=stride*leg
-      const lat=leg*W
-      const hip=[.13*lat,-.78]
-      // Fore and aft stride shows side-on; at an angle the legs barely cross.
-      let knee=[.21*lat+st*(.11*ac+.17*fs*as),-.45]
-      let foot=[.25*lat+st*(.14*ac+.32*fs*as),-.05+st*.14*ac-as*Math.max(0,-st)*.12]
-      let target=null
-      if(leg===striker&&swing)target=volley?[.25*lat+swing*(leg*.55*ac+.7*fs),-.05-.72*swing]
-        :[foot[0]+swing*(leg*.2*ac+.6*fs),foot[1]-swing*(.38+.17*fc)]
-      if(leg===striker&&curl)target=[.25*lat+.38*fs*swing+(outside?.46:-.45)*sweep,-.05-(outside?.35:.46)*swing]
-      if(leg===striker&&drive)target=[.25*lat+swing*(leg*.15+.75*fs),-.05-.64*swing]
-      if(leg===striker&&loft)target=[.25*lat+.36*fs*swing,-.05-.69*swing]
-      if(slide&&leg===side)target=[leg*(.25+.62*slide),-.05-.12*slide]
-      if(target)[knee,foot]=reach(hip,target,leg)
-      segment(knee,foot,dark,.2)
-      segment(knee,foot,gk?'#173b2c':shirt,.14)
-      segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,shoe?.18:.15)
-      if(shoe)segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],shoe,.125)
-      segment(hip,knee,skin,.2)
-      if(ink48?.includes(3)){
-        segment(knee,blend(knee,foot,.36),skin,.168)
-        // The leg rig uses screen sides. Hide the lateral design while
-        // edge-on so it cannot jump to the opposite leg during a turn.
-        if(leg*fc>0){
-          c.save();c.globalAlpha*=Math.min(1,ac*3)
-          segment(blend(knee,foot,.16),blend(knee,foot,.36),'#22344cce',.103)
-          c.restore()
-        }
-      }
-      // The shorts follow the thigh instead of staying behind it.
-      segment(hip,[hip[0]+(knee[0]-hip[0])*.58,hip[1]+(knee[1]-hip[1])*.58],pants,.255)
-    }
-    const shoulder=-1.24+breath
-    const arm=side=>{
-      const sw=side*stride
-      // Arms hang out to the sides seen from the front or the back and
-      // straight down side-on, so a sleeve never lies across the chest.
-      const lateral=side*fc
-      const sx=lateral*.19+side*.035*as
-      let elbow=[sx+lateral*.225-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac]
-      let hand=[sx+lateral*(gk?.57:.31)-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
-      if(swing){
-        // Balance while striking: arms open a little (wide for a volley).
-        const open=Math.max(W,.7),t=Math.min(1,swing*1.5)
-        elbow=blend(elbow,volley?[lateral*.5*open,shoulder+.05]:[elbow[0]+lateral*.08,elbow[1]-.07],t)
-        hand=blend(hand,volley?[lateral*.8*open,shoulder-.12]:[hand[0]+lateral*(curl?.43:drive?.32:.19),hand[1]-(curl?.38:.2)],t)
-      }
-      if(cheer){elbow=[lateral*.38+side*.14*as,shoulder-.32];hand=[lateral*.46+side*.19*as+Math.sin(time*10)*.04,shoulder-.72]}
-      segment(elbow,hand,skin,.137)
-      // Local elbow-to-wrist coordinates keep cuffs perpendicular to the
-      // forearm, including when a player celebrates with hands in the air.
-      if(ink48?.includes(side<0?0:1)||active&&state.appearance?.bands){
-        const dx=hand[0]-elbow[0],dy=hand[1]-elbow[1],length=Math.hypot(dx,dy)
-        c.save();c.translate(...elbow);c.rotate(Math.atan2(dy,dx))
-        if(ink48?.includes(side<0?0:1)){
-          c.fillStyle='#22344cdd'
-          c.fillRect(length*(side<0?.36:0),-.056,length*(side<0?.27:.65),.112)
-          if(side>0)path([[length*.34,-.05],[length*.46,0],[length*.34,.05]],skin,.018)
-        }
-        if(active&&state.appearance?.bands){
-          c.fillStyle='#ff8a1f';c.fillRect(length*.68,-.076,.22*length,.152)
-        }
-        c.restore()
-      }
-      if(gk) oval(...hand,.113,.126,'#e9fff1')
-      segment([sx,shoulder],blend([sx,shoulder],elbow,.76),trim,.2)
-      segment([sx,shoulder],blend([sx,shoulder],elbow,.69),shirt,.165)
-    }
-    // Only truly side-on does the near arm hang in front of the shirt.
-    // Otherwise both arms sit behind it and show at its edges.
-    const profile=as>.85
-    arm(-near)
-    if(!profile)arm(near)
-    path([[-.31*W,shoulder],[-.14*W,shoulder-.1],[.14*W,shoulder-.1],[.31*W,shoulder],[.24*W,-.72],[-.245*W,-.72]],trim)
-    path([[-.31*W,shoulder],[-.12*W,shoulder-.1],[.17*W,shoulder-.1],[.24*W,shoulder],[.17*W,-.8],[-.23*W,-.76]],shirt)
-    if(state.kit&&!gk){
-      const style=state.kit.styles[home?0:1]
-      if(style===0)for(const x of [-.14,.11])path([[x*W,shoulder],[(x+.06)*W,shoulder],[(x+.06)*W,-.81],[x*W,-.81]],trim)
-      if(style===1)path([[-.24*W,shoulder+.15],[.21*W,shoulder+.15],[.19*W,shoulder+.28],[-.24*W,shoulder+.28]],trim)
-      if(style===2)path([[-.23*W,-.95],[.22*W,shoulder],[.22*W,shoulder+.14],[-.23*W,-.81]],trim)
-      if(style===3)path([[0,shoulder-.1],[.21*W,shoulder],[.17*W,-.8],[0,-.8]],trim)
-    }
-    const accent=state.kit?trim:home?'#21d4a0':'#fff'
-    if(fc>.3)path([[-.25*W,shoulder-.025],[-.13*W,shoulder-.087],[.13*W,shoulder-.087],[.23*W,shoulder-.03]],accent,.043)
-    else if(fc<-.3)path([[-.12*W,shoulder-.09],[0,shoulder+.05],[.12*W,shoulder-.09]],accent,.04)
-    c.fillStyle=parseInt(shirt.slice(1,3),16)*.3+parseInt(shirt.slice(3,5),16)*.6+parseInt(shirt.slice(5),16)*.1>155?dark:'#fff'
-    c.textAlign='center'
-    if(fc>.3||fc<-.35){
-      // A big number on the back, a small one on the chest.
-      const back=fc>0
-      c.save()
-      c.scale(.01*W,.01)
-      c.font=back?'900 30px sans-serif':'900 15px sans-serif'
-      c.strokeStyle=c.fillStyle==='#ffffff'?'#102036b0':'#ffffffae'
-      c.lineWidth=back?3:2
-      c.strokeText(String(p.number??''),back?0:-9,(back?-89:-100)+breath*100)
-      c.fillText(String(p.number??''),back?0:-9,(back?-89:-100)+breath*100)
-      c.restore()
-    }
-    if(profile)arm(near)
-    // All facial features use the same visible hemisphere. At the silhouette
-    // the two ends of a feature meet, even as the yaw wraps through ±pi.
-    const turn=fs*.03,hy=shoulder-.305
-    const hair=(active&&state.appearance?.hair)||(p.number%5===0?'#87421d':'#1f1923')
-    const beard=active&&state.appearance?.beard
-    const az=Math.atan2(fs,-fc)
-    const projectFace=(angle,y)=>turn+.214*Math.sqrt(Math.max(0,1-(y/.241)**2))*Math.sin(clamp(az+angle,-Math.PI/2,Math.PI/2))
-    if(cut48===3)oval(turn-fs*.09,hy+.083,.237,.274,hair)
-    segment([turn,hy+.165],[0,shoulder-.052],skin,.156)
-    if(ink48?.includes(2))path([[-.055,shoulder-.074],[0,shoulder-.042],[.055,shoulder-.074]],'#22344c',.024)
-    if(cut48===4)oval(turn-fs*.19,hy-.22+fc*.055,.098,.098,hair)
-    oval(turn,hy,.214,.241,skin)
-    c.save()
-    c.beginPath();c.ellipse(turn,hy,.214,.241,0,0,tau);c.clip()
-    if(cut48!==6){
-      // Project the temple-to-nape meridian. The near side is always skin.
-      c.save()
-      if(cut48===1||cut48===5)c.globalAlpha*=.38
-      c.translate(turn,hy)
-      c.scale(fs<0?-1:1,1)
-      c.beginPath()
-      c.moveTo(-.23,-.25);c.lineTo(0,-.241)
-      c.bezierCurveTo(.118*fc,-.241,.214*fc,-.133,.214*fc,0)
-      c.bezierCurveTo(.214*fc,.133,.118*fc,.241,0,.241)
-      c.lineTo(-.23,.25);c.fillStyle=hair;c.fill()
-      if(cut48!==5)oval(0,-.184,.27,.112,hair)
-      c.restore()
-    }
-    if(beard){
-      c.save()
-      if(beard===1)c.globalAlpha*=.42
-      if(beard===3){
-        for(const dir of [-1,1]){
-          const a=projectFace(0,.108),b=projectFace(dir*.56,.108)
-          if(Math.abs(b-a)>.001)oval((a+b)/2,hy+.108,Math.abs(b-a)/2,.024,hair)
-        }
-      }else{
-        const jaw=[]
-        for(let i=-6;i<=6;i++){
-          const y=(beard===1?.168:.134)-.063*(i/6)**2
-          jaw.push([projectFace(i*.245,y),hy+y])
-        }
-        const edge=jaw[0][1]-hy
-        for(let i=1;i<=10;i++){
-          const y=edge+(.241-edge)*i/10
-          jaw.push([projectFace(1.47,y),hy+y])
-          jaw.unshift([projectFace(-1.47,y),hy+y])
-        }
-        if(Math.abs(az)<Math.PI/2+1.47)path(jaw,hair)
-      }
-      c.restore()
-    }
-    for(const eye of [-.42,.42]){
-      const vis=clamp(Math.cos(az+eye)*2.5,0,1)
-      if(vis>0)oval(projectFace(eye,.024),hy+.024,.022*vis,.026,dark)
-    }
-    c.restore()
-    if(cut48===2)for(let i=-2;i<3;i++)oval(turn+i*.084,hy-.149-(2-Math.abs(i))*.033,.077,.078,hair)
-    else if(cut48===5)for(let i=-1;i<2;i++)oval(turn-fs*i*.09,hy-.232+Math.abs(i)*.03,.055,.091,hair)
-    else if(cut48!==6)oval(turn-.032*ac-fs*.038,hy-.202,.159,.074,hair)
-    // The marker would cover a ball held above the head for a header.
-    if(active && !cheer && !(state.phase==='aim'&&b.z>1)) {
-      const t=shoulder-.84+Math.sin(time*4)*.05
-      path([[-.27,t-.18],[.27,t-.18],[0,t+.09]],dark)
-      path([[-.205,t-.15],[.205,t-.15],[0,t+.044]],'#56ffbe')
+    c.translate(x-lean*s,y-s*(p.jump||0))
+    c.scale(s/122,s/122)
+    if(!active&&!p.slide&&!scorer&&!kicking&&speed===0&&!gk){
+      drawStationary(c,body,appearance,light2d)
+    }else drawPlayer(c,body,appearance,light2d)
+    if(active&&!scorer&&!(state.phase==='aim'&&b.z>1)){
+      const top=body.root[1]+body.face[1]-51+Math.sin(time*4)*4
+      path([[-25,top-18],[25,top-18],[0,top+6]],'#102036')
+      path([[-18,top-15],[18,top-15],[0,top+1]],'#56ffbe')
     }
     c.restore()
   }

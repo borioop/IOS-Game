@@ -133,7 +133,7 @@ function frame(g){
   return joint
 }
 
-export function pose(g,reaction){
+export function pose(g,reaction,rig){
   const joint=frame(g),a=Math.abs(g.dive||0)
   const scoop=g.scoop||0,leap=g.leap||0
   const save=g.save
@@ -164,6 +164,7 @@ export function pose(g,reaction){
         joint[1]+=reaction.lift*reaction.reach*amount
       }
     }
+    if(rig)rig.limbs.push({side,knee,foot,shoulder,elbow,glove})
     link(shoulder,elbow,.116,'#ffaf15')
     link(elbow,glove,.09,'#443451')
     parts.push({from:glove,to:glove,r:.153,color:'#f9ffff',glove:true,side})
@@ -171,6 +172,7 @@ export function pose(g,reaction){
   link(hip,chest,.255,'#ffc32b')
   const head=joint(0,.82)
   if(reaction?.look)head[0]+=reaction.side*reaction.look*.085
+  if(rig)Object.assign(rig,{hip,chest,head})
   link(head,head,.205,'#f1a569')
   link(joint(-.1,.94),joint(.1,.94),.101,'#262132')
   // Paint gloves in front of the shirt when folding the arms over the ball.

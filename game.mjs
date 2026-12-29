@@ -617,6 +617,7 @@ function step(s,dt){
     s.elapsed=0
     const detail=b.frameHit==='bar'?' · od poprzeczki':b.frameHit==='post'?' · od słupka':b.z<.24?' · po ziemi':''
     s.assist=!!s.assistCandidate
+    s.goalTime=s.time
     s.finish=(s.assist?'Asysta!':s.penalty&&s.last===h&&!s.saveTime?'Gol z karnego!':s.kind==='volley'?'Gol z woleja!':'Gol!')+detail
     s.message=s.finish
     if(s.strike24)s.strike24.distance=Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10

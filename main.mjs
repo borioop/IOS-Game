@@ -605,7 +605,7 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
+    s.appearance={name:career.playerName||career.joy39?.player,joy:career.joy39?.id,skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]

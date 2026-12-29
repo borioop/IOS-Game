@@ -3,7 +3,8 @@
 const fs=require('node:fs'),{chromium}=require('playwright')
 const out=process.argv[2]||'/tmp',src=fs.readFileSync(process.argv[3]||'view.mjs','utf8')
 const block=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)))
-const rig=block('  function path(points','  function wornGrass')+block('  function athlete(p)','  function football()')
+const player=fs.readFileSync('player2d.mjs','utf8').replace(/^export /gm,'')
+const rig="const {pose:bodyPose,drawPlayer,fieldBody}=(()=>{"+player+";return {pose,drawPlayer,fieldBody}})();const light2d='night',w=390,h=844;"+block('  function path(points','  function wornGrass')+block('  function athlete(p)','  function football()')
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
  try{
@@ -11,12 +12,47 @@ const rig=block('  function path(points','  function wornGrass')+block('  functi
  page.on('console',m=>console.log(m.text()))
  const hub=fs.readFileSync('hub.mjs','utf8')
  const palette=key=>JSON.parse(hub.split('const '+key+'=')[1].split(']')[0].replaceAll("'",'"')+']')
- await page.evaluate(({rig,skins,hairs})=>{
+ await page.evaluate(({rig,skins,hairs,player})=>{
  const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{willReadFrequently:true})
  const tau=2*Math.PI,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),duel=false,zoom=41,magnify=()=>1,project=()=>[0,0],recorded=true
  let angle,time,hero,state
  const facing=()=>angle,pace=p=>p,b={x:1,y:0,z:1}
  const draw=eval(rig+';athlete')
+ // Compare the visible crest with an identical frame painted without arms.
+ // Sample in the turning shirt's local coordinate space, including chest lean.
+ window.checkShirt=()=>{
+   const {pose,drawPlayer}=eval('(()=>{'+player+';return {pose,drawPlayer}})()')
+   const kit={captain:true,ink:[0,1],number:10,bands:true,hair:'#251d2a'}
+   canvas.width=192;canvas.height=132
+   const frame=p=>{
+     c.resetTransform();c.clearRect(0,0,192,132)
+     c.translate(96,40);c.scale(2,2)
+     c.translate(-p.trunk[0],-p.trunk[1])
+     drawPlayer(c,{...p,root:[0,0]},kit,'night')
+     return c.getImageData(0,0,192,132).data
+   }
+   let total=0,bad=0,worst=0,example
+   for(let deg=-50;deg<=50;deg+=5)for(let i=0;i<32;i++){
+     const yaw=deg*Math.PI/180
+     const p=pose('run',i/60,{yaw,speed:1,phase:i/32})
+     const clean=frame({...p,arms:p.arms.map(a=>({...a,shoulder:[500,0],elbow:[500,24],hand:[500,38]}))})
+     const actual=frame(p)
+     const a=yaw+p.turn,sx=.59+.41*Math.abs(Math.cos(a)),sy=Math.hypot(...p.trunk)/62
+     let n=0
+     for(let v=7;v<=15;v++)for(let u=6;u<=15;u++){
+       const x=(u+5*Math.sin(a))*sx,y=v*sy
+       const col=Math.floor(96+2*(x*Math.cos(p.lean)-y*Math.sin(p.lean)))
+       const row=Math.floor(40+2*(y*Math.cos(p.lean)+x*Math.sin(p.lean)))
+       const k=4*(row*192+col)
+       if(Math.max(...[0,1,2].map(j=>Math.abs(clean[k+j]-actual[k+j])))>8)n++
+     }
+     if(n)bad++
+     if(n>worst){example=[deg,i];worst=n}
+     total++
+   }
+   console.log('Crest: '+total+' frames, '+bad+' occluded'+(worst?' worst '+worst+' at '+example:''))
+   if(bad)throw Error('Arm overlapping the crest')
+ }
  window.sheet=(motion,sweep,detail=false)=>{
  const cols=9,rows=detail?1:motion?5:7
  canvas.width=sweep?96:cols*132;canvas.height=sweep?164:rows*196
@@ -78,7 +114,8 @@ const rig=block('  function path(points','  function wornGrass')+block('  functi
  }
  return canvas.toDataURL().split(',')[1]
  }
- },{rig,skins:palette("complexions"),hairs:palette("hairColors")})
+ },{rig,player,skins:palette("complexions"),hairs:palette("hairColors")})
+ await page.evaluate(()=>checkShirt())
  for(const motion of [false,true])fs.writeFileSync(out+'/'+(motion?'motion':'looks')+'.png',Buffer.from(await page.evaluate(m=>sheet(m,false),motion),'base64'))
  fs.writeFileSync(out+'/detail.png',Buffer.from(await page.evaluate(()=>sheet(false,false,true)),'base64'))
  console.log(await page.evaluate(()=>sheet(false,true)),'frames')
