@@ -476,6 +476,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
       if(px*(fs+leg*.2*ac)-py*.35<0){px=-px;py=-py}
       return [[hip[0]+ux*along+px*off,hip[1]+uy*along+py*off],[hip[0]+dx,hip[1]+dy]]
     }
+    const blend=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
     for(const leg of [-near,near]){
       const st=stride*leg
       const lat=leg*W
@@ -496,33 +497,54 @@ export function render(c,w,h,state,overlay,recorded=null) {
       segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],dark,shoe?.18:.15)
       if(shoe)segment(foot,[foot[0]+leg*.12*ac+fs*.17,foot[1]],shoe,.125)
       segment(hip,knee,skin,.2)
-      if(leg>0&&ink48?.includes(3))segment([hip[0]*.45+knee[0]*.55,hip[1]*.45+knee[1]*.55],knee,'#22344cb0',.15)
+      if(ink48?.includes(3)){
+        segment(knee,blend(knee,foot,.36),skin,.168)
+        // The leg rig uses screen sides. Hide the lateral design while
+        // edge-on so it cannot jump to the opposite leg during a turn.
+        if(leg*fc>0){
+          c.save();c.globalAlpha*=Math.min(1,ac*3)
+          segment(blend(knee,foot,.16),blend(knee,foot,.36),'#22344cce',.103)
+          c.restore()
+        }
+      }
       // The shorts follow the thigh instead of staying behind it.
       segment(hip,[hip[0]+(knee[0]-hip[0])*.58,hip[1]+(knee[1]-hip[1])*.58],pants,.255)
     }
     const shoulder=-1.24+breath
-    const blend=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
     const arm=side=>{
       const sw=side*stride
       // Arms hang out to the sides seen from the front or the back and
       // straight down side-on, so a sleeve never lies across the chest.
-      const sx=side*.19*W
-      let elbow=[sx+side*.225*ac-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac]
-      let hand=[sx+side*(gk?.57:.31)*ac-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
+      const lateral=side*fc
+      const sx=lateral*.19+side*.035*as
+      let elbow=[sx+lateral*.225-sw*.18*fs,shoulder+(gk?.07:.265)+sw*.2*ac]
+      let hand=[sx+lateral*(gk?.57:.31)-sw*.34*fs,elbow[1]+(gk?-.2:.19)]
       if(swing){
         // Balance while striking: arms open a little (wide for a volley).
         const open=Math.max(W,.7),t=Math.min(1,swing*1.5)
-        elbow=blend(elbow,volley?[side*.5*open,shoulder+.05]:[elbow[0]+side*.08,elbow[1]-.07],t)
-        hand=blend(hand,volley?[side*.8*open,shoulder-.12]:[hand[0]+side*(curl?.43:drive?.32:.19),hand[1]-(curl?.38:.2)],t)
+        elbow=blend(elbow,volley?[lateral*.5*open,shoulder+.05]:[elbow[0]+lateral*.08,elbow[1]-.07],t)
+        hand=blend(hand,volley?[lateral*.8*open,shoulder-.12]:[hand[0]+lateral*(curl?.43:drive?.32:.19),hand[1]-(curl?.38:.2)],t)
       }
-      if(cheer){elbow=[side*.38*W,shoulder-.32];hand=[side*.46*W+Math.sin(time*10)*.04,shoulder-.72]}
+      if(cheer){elbow=[lateral*.38+side*.14*as,shoulder-.32];hand=[lateral*.46+side*.19*as+Math.sin(time*10)*.04,shoulder-.72]}
       segment(elbow,hand,skin,.137)
-      // Left forearm, right sleeve: ink under the rolled-up shirt.
-      if(ink48?.includes(side<0?0:1))segment(blend(elbow,hand,side<0?.2:0),blend(elbow,hand,.72),'#22344ccc',.11)
-      if(active&&state.appearance?.bands)segment(blend(elbow,hand,.74),blend(elbow,hand,.88),'#ff8a1f',.15)
+      // Local elbow-to-wrist coordinates keep cuffs perpendicular to the
+      // forearm, including when a player celebrates with hands in the air.
+      if(ink48?.includes(side<0?0:1)||active&&state.appearance?.bands){
+        const dx=hand[0]-elbow[0],dy=hand[1]-elbow[1],length=Math.hypot(dx,dy)
+        c.save();c.translate(...elbow);c.rotate(Math.atan2(dy,dx))
+        if(ink48?.includes(side<0?0:1)){
+          c.fillStyle='#22344cdd'
+          c.fillRect(length*(side<0?.36:0),-.056,length*(side<0?.27:.65),.112)
+          if(side>0)path([[length*.34,-.05],[length*.46,0],[length*.34,.05]],skin,.018)
+        }
+        if(active&&state.appearance?.bands){
+          c.fillStyle='#ff8a1f';c.fillRect(length*.68,-.076,.22*length,.152)
+        }
+        c.restore()
+      }
       if(gk) oval(...hand,.113,.126,'#e9fff1')
-      segment([sx,shoulder],elbow,trim,.2)
-      segment([sx,shoulder],[sx+(elbow[0]-sx)*.91,elbow[1]-.02],shirt,.165)
+      segment([sx,shoulder],blend([sx,shoulder],elbow,.76),trim,.2)
+      segment([sx,shoulder],blend([sx,shoulder],elbow,.69),shirt,.165)
     }
     // Only truly side-on does the near arm hang in front of the shirt.
     // Otherwise both arms sit behind it and show at its edges.
@@ -549,47 +571,76 @@ export function render(c,w,h,state,overlay,recorded=null) {
       c.save()
       c.scale(.01*W,.01)
       c.font=back?'900 30px sans-serif':'900 15px sans-serif'
+      c.strokeStyle=c.fillStyle==='#ffffff'?'#102036b0':'#ffffffae'
+      c.lineWidth=back?3:2
+      c.strokeText(String(p.number??''),back?0:-9,(back?-89:-100)+breath*100)
       c.fillText(String(p.number??''),back?0:-9,(back?-89:-100)+breath*100)
       c.restore()
     }
     if(profile)arm(near)
-    // The head is a ball: hair covers the half turned away from the camera,
-    // the face shows on the half turned towards it.
-    const turn=fs*.03,hy=shoulder-.25
+    // All facial features use the same visible hemisphere. At the silhouette
+    // the two ends of a feature meet, even as the yaw wraps through ±pi.
+    const turn=fs*.03,hy=shoulder-.305
     const hair=(active&&state.appearance?.hair)||(p.number%5===0?'#87421d':'#1f1923')
-    // Long hair falls behind the neck, a bun sits on the back of the head.
-    if(cut48===3)oval(turn-fs*.12,hy+.13,.225,.26,hair)
-    if(cut48===4)oval(turn-fs*.2,hy-.25+Math.max(0,fc)*.03,.1,.1,hair)
+    const beard=active&&state.appearance?.beard
+    const az=Math.atan2(fs,-fc)
+    const projectFace=(angle,y)=>turn+.214*Math.sqrt(Math.max(0,1-(y/.241)**2))*Math.sin(clamp(az+angle,-Math.PI/2,Math.PI/2))
+    if(cut48===3)oval(turn-fs*.09,hy+.083,.237,.274,hair)
+    segment([turn,hy+.165],[0,shoulder-.052],skin,.156)
+    if(ink48?.includes(2))path([[-.055,shoulder-.074],[0,shoulder-.042],[.055,shoulder-.074]],'#22344c',.024)
+    if(cut48===4)oval(turn-fs*.19,hy-.22+fc*.055,.098,.098,hair)
     oval(turn,hy,.214,.241,skin)
-    if(ink48?.includes(2))oval(turn-fs*.06,hy+.225,.09,.03,'#22344c')
     c.save()
     c.beginPath();c.ellipse(turn,hy,.214,.241,0,0,tau);c.clip()
-    const back=clamp((fc+1)/2,0,1)
-    // Hug the back edge of the head, so a turned head never shows a strand
-    // of hair across the face.
-    const hr=.226*back
-    // Shaved sides let the skin through, a bald head shows no hair at all.
-    const faded=cut48===1||cut48===5
-    if(back>.2&&cut48!==6){if(faded)c.globalAlpha=.4;oval(turn-fs*(.226-hr),shoulder-.3,hr,.205,hair);c.globalAlpha=1}
-    if(cut48!==6){if(cut48===5)c.globalAlpha=.4;oval(turn,shoulder-.405,.24,.115,hair);c.globalAlpha=1}
-    const beard=active&&state.appearance?.beard
-    if(beard&&fc<.55){
-      const bx=turn+fs*.12
-      if(beard===3)oval(bx,hy+.075,.085,.024,hair)
-      else{c.globalAlpha=beard===1?.38:1;oval(bx,hy+.19,.2,.12,hair);c.globalAlpha=1}
+    if(cut48!==6){
+      // Project the temple-to-nape meridian. The near side is always skin.
+      c.save()
+      if(cut48===1||cut48===5)c.globalAlpha*=.38
+      c.translate(turn,hy)
+      c.scale(fs<0?-1:1,1)
+      c.beginPath()
+      c.moveTo(-.23,-.25);c.lineTo(0,-.241)
+      c.bezierCurveTo(.118*fc,-.241,.214*fc,-.133,.214*fc,0)
+      c.bezierCurveTo(.214*fc,.133,.118*fc,.241,0,.241)
+      c.lineTo(-.23,.25);c.fillStyle=hair;c.fill()
+      if(cut48!==5)oval(0,-.184,.27,.112,hair)
+      c.restore()
+    }
+    if(beard){
+      c.save()
+      if(beard===1)c.globalAlpha*=.42
+      if(beard===3){
+        for(const dir of [-1,1]){
+          const a=projectFace(0,.108),b=projectFace(dir*.56,.108)
+          if(Math.abs(b-a)>.001)oval((a+b)/2,hy+.108,Math.abs(b-a)/2,.024,hair)
+        }
+      }else{
+        const jaw=[]
+        for(let i=-6;i<=6;i++){
+          const y=(beard===1?.168:.134)-.063*(i/6)**2
+          jaw.push([projectFace(i*.245,y),hy+y])
+        }
+        const edge=jaw[0][1]-hy
+        for(let i=1;i<=10;i++){
+          const y=edge+(.241-edge)*i/10
+          jaw.push([projectFace(1.47,y),hy+y])
+          jaw.unshift([projectFace(-1.47,y),hy+y])
+        }
+        if(Math.abs(az)<Math.PI/2+1.47)path(jaw,hair)
+      }
+      c.restore()
+    }
+    for(const eye of [-.42,.42]){
+      const vis=clamp(Math.cos(az+eye)*2.5,0,1)
+      if(vis>0)oval(projectFace(eye,.024),hy+.024,.022*vis,.026,dark)
     }
     c.restore()
-    if(cut48===2)for(let i=-2;i<3;i++)oval(turn+i*.095,shoulder-.44-(2-Math.abs(i))*.028,.078,.078,hair)
-    else if(cut48===5)for(let i=-1;i<2;i++)oval(turn-fs*i*.09,shoulder-.5+Math.abs(i)*.03,.055,.1,hair)
-    else if(cut48!==6)oval(turn-.05-fs*.05,shoulder-.444,.15,.076,hair)
-    // Eyes sit either side of where he looks; only those facing the camera show.
-    for(const eye of [-.42,.42]){
-      const a=yaw+eye
-      if(Math.cos(a)<-.05)oval(turn+.2*Math.sin(a),shoulder-.207,.024,.026,dark)
-    }
+    if(cut48===2)for(let i=-2;i<3;i++)oval(turn+i*.084,hy-.149-(2-Math.abs(i))*.033,.077,.078,hair)
+    else if(cut48===5)for(let i=-1;i<2;i++)oval(turn-fs*i*.09,hy-.232+Math.abs(i)*.03,.055,.091,hair)
+    else if(cut48!==6)oval(turn-.032*ac-fs*.038,hy-.202,.159,.074,hair)
     // The marker would cover a ball held above the head for a header.
     if(active && !cheer && !(state.phase==='aim'&&b.z>1)) {
-      const t=shoulder-.73+Math.sin(time*4)*.05
+      const t=shoulder-.84+Math.sin(time*4)*.05
       path([[-.27,t-.18],[.27,t-.18],[0,t+.09]],dark)
       path([[-.205,t-.15],[.205,t-.15],[0,t+.044]],'#56ffbe')
     }

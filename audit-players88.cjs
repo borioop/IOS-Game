@@ -1,0 +1,71 @@
+// node audit-players88.cjs [output directory] [view.mjs]
+// Render the production Canvas rig with a controlled camera and heading.
+const fs=require('node:fs'),{chromium}=require('playwright')
+const out=process.argv[2]||'/tmp',src=fs.readFileSync(process.argv[3]||'view.mjs','utf8')
+const block=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)))
+const rig=block('  function path(points','  function wornGrass')+block('  function athlete(p)','  function football()')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+ try{
+ const page=await browser.newPage()
+ page.on('console',m=>console.log(m.text()))
+ await page.evaluate(rig=>{
+ const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{willReadFrequently:true})
+ const tau=2*Math.PI,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),duel=false,zoom=41,magnify=()=>1,project=()=>[0,0],recorded=true
+ let angle,time,hero,state
+ const facing=()=>angle,pace=p=>p,b={x:1,y:0,z:1}
+ const draw=eval(rig+';athlete')
+ window.sheet=(motion,sweep,detail=false)=>{
+ const cols=9,rows=detail?1:motion?5:7
+ canvas.width=sweep?96:cols*132;canvas.height=sweep?164:rows*196
+ c.lineCap=c.lineJoin='round'
+ const pose=(cut,beard,deg,row,x,y,scale)=>{
+   c.save();c.translate(x,y);c.scale(scale,scale)
+   angle=deg*Math.PI/180;time=.105
+   hero={team:'home',number:10,vx:row===1?4:0,vy:0,x:0,y:0,slide:row===4?.65:0}
+   state={phase:row===3?'end':'flight',finish:row===3,kicker:row===2?hero:null,kickTime:0,kickKind:'shot',strike:'drive',
+     kit:{home:'#1b65ca',homeTrim:'#ffd227',styles:[1,0]},
+     appearance:{skin:'#edab76',hair:'#301e23',cut,beard,ink:[0,1,2,3],bands:true,boots:'#dcff44'}}
+   draw(hero);c.restore()
+ }
+ if(sweep){
+   let count=0
+   for(let cut=0;cut<7;cut++)for(let beard=0;beard<4;beard++)for(let deg=0;deg<360;deg++){
+     c.clearRect(0,0,96,164);pose(cut,beard,deg,deg%5,48,140,1.1)
+     if(!c.getImageData(0,0,96,164).data.some(v=>v))throw Error('Blank pose '+[cut,beard,deg])
+     count++
+   }
+   // Compare matching pairs of frames, isolating facial hair from all
+   // other moving parts. A threshold pop changes many pixels in one step.
+   const pixels=(beard,deg)=>{
+     c.clearRect(0,0,96,164);pose(6,beard,deg,0,48,140,1.1)
+     return c.getImageData(32,36,32,34).data
+   }
+   let peak=0
+   for(const beard of [1,2,3]){
+     let last=0
+     for(let deg=0;deg<=360;deg++){
+       const base=pixels(0,deg),styled=pixels(beard,deg)
+       let area=0
+       for(let i=0;i<base.length;i+=4)area+=Math.abs(base[i]-styled[i])/255
+       if((deg===0||deg===360)&&area>0)throw Error('Hair on back of bald head')
+       if(deg===180&&area<4)throw Error('Missing beard '+beard)
+       peak=Math.max(peak,Math.abs(area-last));last=area
+     }
+   }
+   if(peak>8)throw Error('Facial hair jumps by '+peak+' pixels')
+   console.log('Maximum one-degree change (weighted pixels)',peak)
+   return count
+ }
+ for(let r=0;r<rows;r++)for(let j=0;j<cols;j++){
+   c.fillStyle=(j+r)%2?'#1e775f':'#218266';c.fillRect(j*132,r*196,132,196)
+   pose(detail?6:motion?1:r,detail?2:motion?2:[2,1,3,2,0,2,2][r],detail?[0,45,56,57,65,90,120,150,180][j]:180-45*(j-4),motion?r:0,j*132+66+(motion&&r===4?33:0),r*196+179,motion?.99:1.41)
+ }
+ return canvas.toDataURL().split(',')[1]
+ }
+ },rig)
+ for(const motion of [false,true])fs.writeFileSync(out+'/'+(motion?'motion':'looks')+'.png',Buffer.from(await page.evaluate(m=>sheet(m,false),motion),'base64'))
+ fs.writeFileSync(out+'/detail.png',Buffer.from(await page.evaluate(()=>sheet(false,false,true)),'base64'))
+ console.log(await page.evaluate(()=>sheet(false,true)),'frames')
+ }finally{await browser.close()}
+})()
