@@ -76,8 +76,10 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    p=await open({'ot.szatnia.1.1':c});await p.waitForFunction(()=>localStorage.getItem('test.cells')?.includes('career.1'))
    if(at==='preview'){await p.tap('[data-id=play]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).previewSeed!=null)}else if(at==='report')assert.equal(await p.locator('.identity').count(),0)
    const later=make('Jan Lis',14,9),text=JSON.stringify(later)
+   // The note goes away by itself, so the check looks for it from the start.
+   const note=p.locator('aside').waitFor()
    await p.evaluate(([text,sum])=>{const cells=JSON.parse(localStorage.getItem('test.cells')),old=JSON.parse(cells['career.1'].head);cells['career.1']={text,head:JSON.stringify({...old,sum,at:old.at+9,device:'iPad',played:14,goals:9,seen:{...old.seen,ipad:old.at+9}})};localStorage.setItem('test.cells',JSON.stringify(cells));dispatchEvent(new CustomEvent('ot-cloud',{detail:'new'}))},[text,sum57(text)])
-   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await p.locator('.identity').waitFor();await p.locator('aside').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await note;await p.locator('.identity').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
   }
 
   // The button in Settings opens the question of that career, also over a result. A career begun before the copy came is asked about at once.
