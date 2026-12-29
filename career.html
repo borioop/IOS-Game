@@ -76584,7 +76584,7 @@ function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   if(r?.who){const who=sum57(r.who),n=note();if(n.who!==who){if(n.who)for(const k of ['base','seen','bare','tried','gallery','sent'])delete n[k];keep({...n,who});if(n.who)told('who')}}
   for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}
  }
- async function answer(i,what,shown,early=()=>{}){
+ async function answer(i,what,shown,early=()=>{},open=()=>true){
   const head=heads[at+i]
   if(!state.asks[i]||!head)return false
   if(shown!=null&&head.at!==shown){state.asks[i]=head;return true}
@@ -76594,7 +76594,7 @@ function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   else if(head.gone){store().setItem(key(i)+'.bak',local(i));store().removeItem(key(i));base(i,null)}
   else{
    const text=local(i),copy=await fetch(i)
-   if(!copy||local(i)!==text)return false
+   if(!copy||local(i)!==text||!open(i))return false
    if(what==='both'){
     const j=[1,2,3].find(j=>j!==i&&local(j)===copy)||room()
     if(!j)return false
@@ -76605,7 +76605,7 @@ function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   }
   delete state.asks[i]
   // Sends also the copy in its new place, unless another career has appeared there meanwhile.
-  if(behind||what==='both')await sync(j=>j!==i)
+  if(behind||what==='both')await sync(j=>j!==i&&open(j))
   return true
  }
  return {state,
@@ -77631,10 +77631,15 @@ function read(key){
 const key=i=>'ot.szatnia.1.'+i
 let slot=read('ot.slot')||1
 // Up to package 88 a button in Settings opened place 571 to 573 instead of 1 to 3. What was begun there comes back.
-if(slot>3)try{
-  const lost=store().getItem(key(slot)),free=[1,2,3].find(i=>!store().getItem(key(i)))
-  if(!lost)slot=Math.min(3,slot%10)||1
-  else if(free){sure57(store(),key(free),lost);store().removeItem(key(slot));slot=free}
+for(const i of [571,572,573])try{
+  const lost=store().getItem(key(i)),spare=lost&&store().getItem(key(i)+'.bak'),free=[1,2,3].find(j=>!store().getItem(key(j)))
+  if(!lost){if(slot===i)slot=i%10}
+  else if(free){
+    if(spare)sure57(store(),key(free)+'.bak',spare)
+    sure57(store(),key(free),lost)
+    if(slot===i)store().setItem('ot.slot',String(slot=free))
+    store().removeItem(key(i));store().removeItem(key(i)+'.bak')
+  }
 }catch{}
 let c=read(key(slot)),page='home',demo=false
 function save(){
@@ -77690,6 +77695,7 @@ const look57=news=>news||cloud.state.works===false&&!cloud.state.none&&cloud.on(
 async function sync57(news){
   if(!cloud)return
   await look57(news)
+  if(!cloud.state.asks[ask57])ask57=0
   if(told57||root.hidden!==true&&page==='home'&&(copies57now()||shown57))draw()
   else if(root.hidden!==true&&page==='settings'){const y=stay65();draw();y()}
 }
@@ -77700,7 +77706,7 @@ function later57(){
 // The time of the copy in the question on the screen.
 let shown57=0
 // The question waits for the locker room. It comes before the first contract too, and whenever
-// it was opened in Settings.
+// it was opened in Settings, as long as there still is a question.
 let ask57=0
 const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&!practice&&!ring&&(ask57===slot||c.seed==null&&(c.stage==='hub'?!c.event:['trial','offer'].includes(c.stage)))
 // v58: the task of the day and the way back after a longer break. The time of the
@@ -79397,7 +79403,7 @@ root.onclick=e=>{
     const y=stay65()
     ease44();speak44();draw();y();return
   }
-  else if(id==='cloud57'){cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
+  else if(id==='cloud57'){ask57=0;cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
   else if(id==='nudge57'){
     if(nudge57==='on')try{store().setItem('ot.noNudge',JSON.stringify(!quiet57()))}catch{unavailable=true}
     else{allow57().then(()=>{const y=stay65();draw();y()});return}
@@ -79413,8 +79419,8 @@ root.onclick=e=>{
     const at=slot
     let open=false
     ask57=0
-    cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()}).then(ok=>{
-      if(ok===null||demo||slot!==at)return
+    cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()},calm57).then(ok=>{
+      if(ok===null||demo||slot!==at||root.hidden)return
       if(open){if(page==='home'&&!root.hidden&&(copies57now()||shown57))draw();return}
       if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()

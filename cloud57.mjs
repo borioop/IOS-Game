@@ -165,7 +165,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   if(r?.who){const who=sum57(r.who),n=note();if(n.who!==who){if(n.who)for(const k of ['base','seen','bare','tried','gallery','sent'])delete n[k];keep({...n,who});if(n.who)told('who')}}
   for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}
  }
- async function answer(i,what,shown,early=()=>{}){
+ async function answer(i,what,shown,early=()=>{},open=()=>true){
   const head=heads[at+i]
   if(!state.asks[i]||!head)return false
   if(shown!=null&&head.at!==shown){state.asks[i]=head;return true}
@@ -175,7 +175,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   else if(head.gone){store().setItem(key(i)+'.bak',local(i));store().removeItem(key(i));base(i,null)}
   else{
    const text=local(i),copy=await fetch(i)
-   if(!copy||local(i)!==text)return false
+   if(!copy||local(i)!==text||!open(i))return false
    if(what==='both'){
     const j=[1,2,3].find(j=>j!==i&&local(j)===copy)||room()
     if(!j)return false
@@ -186,7 +186,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   }
   delete state.asks[i]
   // Sends also the copy in its new place, unless another career has appeared there meanwhile.
-  if(behind||what==='both')await sync(j=>j!==i)
+  if(behind||what==='both')await sync(j=>j!==i&&open(j))
   return true
  }
  return {state,

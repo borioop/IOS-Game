@@ -91,6 +91,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // A place that never existed: what was begun there moves to a free one.
   p=await open({'ot.slot':572,'ot.szatnia.1.1':make('Jan Lis',12,7),'ot.szatnia.1.572':make('Adam Nowak',2,1)});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i)
   assert.deepEqual(await p.evaluate(()=>[JSON.parse(localStorage.getItem('ot.szatnia.1.2')).name,localStorage.getItem('ot.szatnia.1.572')]),['Adam Nowak',null]);await done(p)
+  // Also when another career was opened after it, with its spare copy.
+  p=await open({'ot.slot':1,'ot.szatnia.1.1':make('Jan Lis',12,7),'ot.szatnia.1.573':'{','ot.szatnia.1.573.bak':make('Adam Nowak',2,1)});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Jan Lis/i)
+  assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('ot.szatnia.1.573'),localStorage.getItem('ot.szatnia.1.573.bak'),JSON.parse(localStorage.getItem('ot.szatnia.1.2.bak')).name]),[null,null,'Adam Nowak']);await p.tap('[data-id=settings]');await p.tap('[data-id=slot2]');await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await done(p)
   p=await open({'ot.slot':571,'ot.szatnia.1.1':make('Jan Lis',12,7)});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Jan Lis/i);await done(p)
 
   // 3. A new phone: the career comes by itself. Without Game Center no button promises it.

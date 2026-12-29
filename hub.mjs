@@ -196,10 +196,15 @@ function read(key){
 const key=i=>'ot.szatnia.1.'+i
 let slot=read('ot.slot')||1
 // Up to package 88 a button in Settings opened place 571 to 573 instead of 1 to 3. What was begun there comes back.
-if(slot>3)try{
-  const lost=store().getItem(key(slot)),free=[1,2,3].find(i=>!store().getItem(key(i)))
-  if(!lost)slot=Math.min(3,slot%10)||1
-  else if(free){sure57(store(),key(free),lost);store().removeItem(key(slot));slot=free}
+for(const i of [571,572,573])try{
+  const lost=store().getItem(key(i)),spare=lost&&store().getItem(key(i)+'.bak'),free=[1,2,3].find(j=>!store().getItem(key(j)))
+  if(!lost){if(slot===i)slot=i%10}
+  else if(free){
+    if(spare)sure57(store(),key(free)+'.bak',spare)
+    sure57(store(),key(free),lost)
+    if(slot===i)store().setItem('ot.slot',String(slot=free))
+    store().removeItem(key(i));store().removeItem(key(i)+'.bak')
+  }
 }catch{}
 let c=read(key(slot)),page='home',demo=false
 function save(){
@@ -255,6 +260,7 @@ const look57=news=>news||cloud.state.works===false&&!cloud.state.none&&cloud.on(
 async function sync57(news){
   if(!cloud)return
   await look57(news)
+  if(!cloud.state.asks[ask57])ask57=0
   if(told57||root.hidden!==true&&page==='home'&&(copies57now()||shown57))draw()
   else if(root.hidden!==true&&page==='settings'){const y=stay65();draw();y()}
 }
@@ -265,7 +271,7 @@ function later57(){
 // The time of the copy in the question on the screen.
 let shown57=0
 // The question waits for the locker room. It comes before the first contract too, and whenever
-// it was opened in Settings.
+// it was opened in Settings, as long as there still is a question.
 let ask57=0
 const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&!practice&&!ring&&(ask57===slot||c.seed==null&&(c.stage==='hub'?!c.event:['trial','offer'].includes(c.stage)))
 // v58: the task of the day and the way back after a longer break. The time of the
@@ -1962,7 +1968,7 @@ root.onclick=e=>{
     const y=stay65()
     ease44();speak44();draw();y();return
   }
-  else if(id==='cloud57'){cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
+  else if(id==='cloud57'){ask57=0;cloud.turn(!cloud.on());draw();if(cloud.on())sync57(true);return}
   else if(id==='nudge57'){
     if(nudge57==='on')try{store().setItem('ot.noNudge',JSON.stringify(!quiet57()))}catch{unavailable=true}
     else{allow57().then(()=>{const y=stay65();draw();y()});return}
@@ -1978,8 +1984,8 @@ root.onclick=e=>{
     const at=slot
     let open=false
     ask57=0
-    cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()}).then(ok=>{
-      if(ok===null||demo||slot!==at)return
+    cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()},calm57).then(ok=>{
+      if(ok===null||demo||slot!==at||root.hidden)return
       if(open){if(page==='home'&&!root.hidden&&(copies57now()||shown57))draw();return}
       if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()

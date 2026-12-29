@@ -326,3 +326,12 @@ test('answers for two careers do not wait for each other',async()=>{
   assert.deepEqual(Object.keys(b.cloud.state.asks),['1','2']);assert.deepEqual(await Promise.all([b.cloud.choose(1,'mine'),b.cloud.choose(2,'cloud')]),[true,true])
   assert.deepEqual([1,2].map(i=>JSON.parse(g.accounts.x.get('career.'+i).text).name),['C','B']);assert.equal(b.disk.get('k2'),save('B',2));await b.cloud.news();assert.deepEqual(b.cloud.state.asks,{})
 })
+test('an answer never writes during a match',async()=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone');let match=false
+  a.disk.set('k1',save('A',1));a.disk.set('k2',save('B',2));await a.cloud.start();b.disk.set('k1',save('C',3));await b.cloud.start(()=>!match)
+  // The match has begun while the copy was on its way: nothing is replaced and the question stays.
+  match=true;assert.equal(await b.cloud.choose(1,'cloud',undefined,undefined,()=>!match),false);assert.equal(b.disk.get('k1'),save('C',3));assert.ok(b.cloud.state.asks[1])
+  // The tablet plays both careers on. The answer goes out, the other career waits for the end of the match.
+  a.disk.set('k2',save('B',5));await a.cloud.sync();await b.cloud.choose(1,'mine',undefined,undefined,()=>!match);assert.equal(b.disk.get('k2'),save('B',2));assert.equal(JSON.parse(g.accounts.x.get('career.1').text).name,'C')
+  match=false;await b.cloud.news();assert.equal(b.disk.get('k2'),save('B',5))
+})
