@@ -239,7 +239,7 @@ test('the answer counts for the copy on the screen, once, and also without a net
   a.disk.set('k1',save('Jan',8));await old.sync();await b.cloud.news()
   assert.equal(await b.cloud.choose(1,'mine',shown),true);assert.equal(b.cloud.state.asks[1].played,8);assert.equal(head1(g).name,'Jan')
   // Two taps are one answer.
-  const at=b.cloud.state.asks[1].at;assert.deepEqual(await Promise.all([b.cloud.choose(1,'both',at),b.cloud.choose(1,'both',at)]),[true,true])
+  const at=b.cloud.state.asks[1].at;assert.deepEqual(await Promise.all([b.cloud.choose(1,'both',at),b.cloud.choose(1,'both',at)]),[true,null])
   assert.deepEqual([1,2,3].map(i=>b.disk.get('k'+i)||''),[save('B',9),save('Jan',8),'']);assert.equal(JSON.parse(g.accounts.x.get('career.2').text).played,8)
   // No connection: no dead buttons, the career opens and the question returns later.
   const w=await one(5);w.b.disk.set('k1',save('B',9));w.b.disk.delete('ot.cloud57');await w.b.cloud.start();w.b.me.off=true;await w.b.cloud.news()
@@ -306,6 +306,8 @@ test('looking at the next match, or a lost answer, never turns a newer copy into
   const {g,a,b}=await one()
   a.disk.set('k1',save('Jan',11));await a.cloud.sync()
   b.disk.set('k1',JSON.stringify({...JSON.parse(save('Jan',10)),previewSeed:77,seen86:{shop:3}}));await b.cloud.news();assert.equal(b.disk.get('k1'),save('Jan',11));assert.deepEqual(b.cloud.state.asks,{})
+  // The marks alone are not sent: the other device would take them for progress.
+  const quiet=b.me.writes;b.disk.set('k1',JSON.stringify({...JSON.parse(save('Jan',11)),previewSeed:5}));await b.cloud.sync();assert.equal(b.me.writes,quiet);assert.equal(head1(g).device,'tablet')
   // Something real has changed: the player decides.
   a.disk.set('k1',save('Jan',12));await a.cloud.sync();b.disk.set('k1',JSON.stringify({...JSON.parse(save('Jan',11)),previewSeed:77,goals:12}));await b.cloud.news();assert.equal(b.cloud.state.asks[1].played,12);await b.cloud.choose(1,'cloud')
   // The game was closed before the answer came, and the other device has gone on from that copy.
@@ -318,4 +320,9 @@ test('the answer opens the career at once, and the gallery returns to an empty c
   await b.cloud.choose(1,'mine',undefined,()=>order.push('open'));assert.deepEqual(order,['open','career.1'])
   b.disk.set('ot.gallery','['+save('Old',300)+']');await b.cloud.sync();assert.ok(g.accounts.x.has('gallery'));g.accounts.x.clear();await b.cloud.news()
   assert.equal(JSON.parse(g.accounts.x.get('gallery').text)[0].name,'Old');assert.equal(head1(g).name,'B');const n=b.me.writes;await b.cloud.news();assert.equal(b.me.writes,n)
+})
+test('answers for two careers do not wait for each other',async()=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone');a.disk.set('k1',save('A',1));a.disk.set('k2',save('B',2));await a.cloud.start();b.disk.set('k1',save('C',3));b.disk.set('k2',save('D',4));await b.cloud.start()
+  assert.deepEqual(Object.keys(b.cloud.state.asks),['1','2']);assert.deepEqual(await Promise.all([b.cloud.choose(1,'mine'),b.cloud.choose(2,'cloud')]),[true,true])
+  assert.deepEqual([1,2].map(i=>JSON.parse(g.accounts.x.get('career.'+i).text).name),['C','B']);assert.equal(b.disk.get('k2'),save('B',2));await b.cloud.news();assert.deepEqual(b.cloud.state.asks,{})
 })

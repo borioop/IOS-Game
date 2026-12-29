@@ -24,8 +24,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const x=await b.newContext({locale:'pl-PL',...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:dir?2:1}),name=lang+width,lost=[]
   const open=async(saves,set={nudge:'ask',center:'on'})=>{const p=await x.newPage();p.on('pageerror',e=>errors.push(name+' '+e.message))
    await p.addInitScript(bridge,set)
-   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/')
-   await p.evaluate(([s,lang])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));for(const [k,v] of Object.entries(s))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))},[saves,lang]);await p.reload();return p}
+   // Written before the game starts: a page that is leaving would still send what it finds.
+   await p.addInitScript(([s,lang])=>{if(sessionStorage.getItem('set'))return;sessionStorage.setItem('set',1);localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));for(const [k,v] of Object.entries(s))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))},[saves,lang])
+   await p.route('http://game.test/**',r=>r.fulfill({path:'career.html',contentType:'text/html'}));await p.goto('http://game.test/');return p}
   const wide=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name)
   // The new texts are English on an English phone; names of people and clubs stay.
   const done=p=>p.close(),english=async p=>{if(lang==='en')lost.push(...await p.evaluate(()=>[...document.querySelectorAll('.line57,.center57,[data-id$="57"],[data-id^=copy57],.copy57 b,.copy57 em,.copy57 small,section>p')].map(e=>e.innerText).filter(t=>/[ąćęłńóśźż]|\b(kopia|mecz|dni|Tak|Nie)\b/i.test(t))))}
@@ -64,19 +65,31 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
 
   // v88: a slow network never holds the answer up, and the player stays where they have gone.
   p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'test.cells':cells});await p.locator('.copy57').first().waitFor()
-  await p.evaluate(()=>{const phone=window.webkit.messageHandlers.phone,ask=phone.postMessage;phone.postMessage=async o=>{if(o.do==='cloud.write')await new Promise(r=>setTimeout(r,1500));return ask(o)}})
-  await p.tap('[data-id=copy57mine]');await p.locator('.identity').waitFor({timeout:900});await p.tap('[data-id=train]');await p.waitForTimeout(2200)
+  await p.evaluate(()=>{const phone=window.webkit.messageHandlers.phone,ask=phone.postMessage;phone.postMessage=async o=>{if(o.do==='cloud.write')await new Promise(r=>setTimeout(r,6000));return ask(o)}})
+  await p.tap('[data-id=copy57mine]');await p.locator('.identity').waitFor({timeout:5000});await p.tap('[data-id=train]');await p.waitForFunction(()=>localStorage.getItem('test.cells').includes('Jan Lis'));await p.waitForTimeout(300)
   assert.equal(await p.locator('.identity').count(),0,name+': pulled back to the locker room');assert.match(await p.evaluate(()=>JSON.parse(localStorage.getItem('test.cells'))['career.1'].text),/Jan Lis/);await done(p)
 
   // A phone left on the result page, or on the page before a match, takes the newer copy without a question.
-  for(const at of ['report','preview']){
+  for(const at of ['report','preview','match']){
    const c=make('Jan Lis',12,7);if(at==='report'){c.seed=7;setup(c);settle(c,{seed:7,score:[1,0],goals:1,assists:0,success:4,rating:7,completedPasses:4,passes:5,shots:2,energyUsed:30,red:false,yellows:0,actions:[],minutes:90,timeline:[]});assert.equal(c.stage,'report')}
+   if(at==='match')c.seed=7
    p=await open({'ot.szatnia.1.1':c});await p.waitForFunction(()=>localStorage.getItem('test.cells')?.includes('career.1'))
-   if(at==='preview'){await p.tap('[data-id=play]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).previewSeed!=null)}else assert.equal(await p.locator('.identity').count(),0)
+   if(at==='preview'){await p.tap('[data-id=play]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).previewSeed!=null)}else if(at==='report')assert.equal(await p.locator('.identity').count(),0)
    const later=make('Jan Lis',14,9),text=JSON.stringify(later)
    await p.evaluate(([text,sum])=>{const cells=JSON.parse(localStorage.getItem('test.cells')),old=JSON.parse(cells['career.1'].head);cells['career.1']={text,head:JSON.stringify({...old,sum,at:old.at+9,device:'iPad',played:14,goals:9,seen:{...old.seen,ipad:old.at+9}})};localStorage.setItem('test.cells',JSON.stringify(cells));dispatchEvent(new CustomEvent('ot-cloud',{detail:'new'}))},[text,sum57(text)])
    await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await p.locator('.identity').waitFor();await p.locator('aside').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
   }
+
+  // The button in Settings opens the question of that career, also over a result. A career begun before the copy came is asked about at once.
+  const two={'career.1':cells['career.1'],'career.2':cells['career.1']},busy=make('Ola Bis',3,1);busy.event=true
+  p=await open({'ot.szatnia.1.1':make('Jan Lis',12,7),'ot.szatnia.1.2':busy,'test.cells':two});await p.locator('.copy57').first().waitFor();await p.tap('[data-id=copy57mine]');await p.locator('.identity').waitFor()
+  await p.tap('[data-id=settings]');await p.tap('[data-id=pick572]');await p.locator('.copy57').nth(1).waitFor();assert.match(await p.locator('.copy57').first().innerText(),/Ola Bis/i);await p.tap('[data-id=copy57cloud]');await p.locator('.identity').waitFor()
+  assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('ot.slot'),JSON.parse(localStorage.getItem('ot.szatnia.1.2')).name]),['2','Adam Nowak']);await done(p)
+  p=await open({'ot.szatnia.1.1':Object.assign(rookie('Jan Nowy','Napastnik',9),{nationality:0,tests:[]}),'test.cells':cells});await p.locator('.copy57').nth(1).waitFor();await wide(p);await shot(p,'trial');await done(p)
+  // A place that never existed: what was begun there moves to a free one.
+  p=await open({'ot.slot':572,'ot.szatnia.1.1':make('Jan Lis',12,7),'ot.szatnia.1.572':make('Adam Nowak',2,1)});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i)
+  assert.deepEqual(await p.evaluate(()=>[JSON.parse(localStorage.getItem('ot.szatnia.1.2')).name,localStorage.getItem('ot.szatnia.1.572')]),['Adam Nowak',null]);await done(p)
+  p=await open({'ot.slot':571,'ot.szatnia.1.1':make('Jan Lis',12,7)});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Jan Lis/i);await done(p)
 
   // 3. A new phone: the career comes by itself. Without Game Center no button promises it.
   p=await open({'test.cells':cells},{nudge:'off',center:'off'});await p.locator('.identity').waitFor();assert.match(await p.locator('.identity').innerText(),/Adam Nowak/i);await p.locator('aside').waitFor()

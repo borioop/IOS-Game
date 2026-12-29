@@ -2,7 +2,8 @@
 name: Android
 on:
   push:
-    paths: ['android/**', '.github/workflows/android.yml']
+    # The app holds the same page as the iPhone, so a change of the game is built here too.
+    paths: ['android/**', 'ios/Web/**', '.github/workflows/android.yml']
 permissions:
   contents: read
 concurrency:

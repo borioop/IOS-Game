@@ -50,7 +50,8 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  const keep=n=>store().setItem('ot.cloud57',JSON.stringify(n))
  const at='career.',state={works:null,none:false,device:names71().device,asks:{},full:false,last:0}
  // behind: another device has written since these heads were read.
- let heads={},busy=false,again=false,behind=false,picking=null
+ let heads={},busy=false,again=false,behind=false
+ const picking={}
  const local=i=>store().getItem(key(i))
  // Every copy lists the last save of each device it contains (`seen`), so a copy that lacks
  // one of those known here is noticed. The device has a random name for that.
@@ -131,9 +132,9 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
     // Sent without an answer, and the other device has already gone on from it.
     else if(there?.seen)for(const [s,t] of lost)if(s===mine&&there.seen[note().me]>=t)base(i,mine,there.seen,read(text))
     const last=note().base?.[i]??null
-    // Only marks have changed here since the common save: nothing would be lost.
-    const calm=text&&there&&last&&last!==mine&&![mine,last].includes(there.sum)&&note().bare?.[i]===bare57(read(text)||{})
-    let plan=plan57(calm?last:mine,last,there)
+    // Only marks have changed here since the common save: nothing would be lost, and nothing is sent.
+    const calm=text&&there&&last&&last!==mine&&mine!==there.sum&&note().bare?.[i]===bare57(read(text)||{})
+    let plan=calm&&there.sum===last?'none':plan57(calm?last:mine,last,there)
     // Two saves made without a network are settled by the store on its own. When something
     // known here did not get into the copy, the player decides.
     if(plan==='take'&&text&&loses(i,read(text),there))plan='ask'
@@ -196,7 +197,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   sync,room,
   // The answer of the player: 'mine' stays, 'cloud' replaces it, 'both' puts the copy in a free place.
   // `shown` is the time of the copy on the screen: when a newer one has come, the player sees that one first.
-  // One answer at a time: a second tap waits for the first.
-  choose(...x){return picking||=answer(...x).finally(()=>{picking=null})}
+  // One answer at a time for a career: a second tap waits for the first and says null, nothing to do.
+  choose(i,...x){return picking[i]?picking[i].then(()=>null):picking[i]=answer(i,...x).finally(()=>{delete picking[i]})}
  }
 }

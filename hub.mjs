@@ -194,7 +194,14 @@ function read(key){
   }catch{unavailable=true;return null}
 }
 const key=i=>'ot.szatnia.1.'+i
-let slot=read('ot.slot')||1,c=read(key(slot)),page='home',demo=false
+let slot=read('ot.slot')||1
+// Up to package 88 a button in Settings opened place 571 to 573 instead of 1 to 3. What was begun there comes back.
+if(slot>3)try{
+  const lost=store().getItem(key(slot)),free=[1,2,3].find(i=>!store().getItem(key(i)))
+  if(!lost)slot=Math.min(3,slot%10)||1
+  else if(free){sure57(store(),key(free),lost);store().removeItem(key(slot));slot=free}
+}catch{}
+let c=read(key(slot)),page='home',demo=false
 function save(){
   if(demo)return
   try{
@@ -213,9 +220,9 @@ function save(){
 // v57: iCloud, Game Center and reminders. Nothing here exists outside the app.
 const phone=phone57(window)
 let center57='off',nudge57='ask',timer57=0,told57=''
-// A career on the screen is replaced only from its own calm hub.
-// (A result or a decision that has already been copied loses nothing.)
-const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&!ring&&c?.seed==null
+// Nothing is written during a match. A career on the screen is replaced only from its own pages.
+// (A result, a decision or a match put off that has already been copied loses nothing.)
+const calm57=i=>!root.hidden&&(i!==slot||demo||page!=='new'&&!practice&&!ring)
 const cloud=phone&&cloud57({ask:phone,store,key,told(what,i){
   // A different account has none of the achievements yet.
   if(what==='who'){store().removeItem('ot.center57');tell57();return}
@@ -257,7 +264,10 @@ function later57(){
 }
 // The time of the copy in the question on the screen.
 let shown57=0
-const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&c.stage==='hub'&&!c.event&&c.seed==null
+// The question waits for the locker room. It comes before the first contract too, and whenever
+// it was opened in Settings.
+let ask57=0
+const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&!practice&&!ring&&(ask57===slot||c.seed==null&&(c.stage==='hub'?!c.event:['trial','offer'].includes(c.stage)))
 // v58: the task of the day and the way back after a longer break. The time of the
 // last visit belongs to the device, not to the career.
 let eve58=null,back58=0
@@ -1962,13 +1972,14 @@ root.onclick=e=>{
     if(id==='invite57yes'){allow57().then(draw);return}
   }
   else if(id.startsWith('center57')){phone('center.open',{place:id==='center57scores'?'scores':'awards'});return}
-  else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
+  else if(id.startsWith('pick57')){demo=false;ask57=slot=Number(id.slice(6));c=read(key(slot));page='home'}
   else if(id.startsWith('copy57')){
     // The career opens at once, the copy goes out in the meantime.
     const at=slot
     let open=false
+    ask57=0
     cloud.choose(slot,id.slice(6),shown57,()=>{open=true;page='home';draw()}).then(ok=>{
-      if(demo||slot!==at)return
+      if(ok===null||demo||slot!==at)return
       if(open){if(page==='home'&&!root.hidden&&(copies57now()||shown57))draw();return}
       if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()
