@@ -82,8 +82,14 @@ adb shell input keyevent BACK; sleep 1; shot back
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch || fail "Wstecz zamknął mecz od razu"
 # The picture took longer than the warning counts, so both presses come again, together:
 # in one call, because on a busy emulator each call alone can outlast the warning.
-sleep 3; adb shell 'input keyevent BACK; sleep 1; input keyevent BACK'; sleep 6
-adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch && fail "drugie Wstecz nie wyszło z gry"
+# Starting `input` twice can still take longer than the 2.5 seconds, then the game rightly
+# warns again: three tries, and the game has to leave in one of them.
+gone=
+for i in 1 2 3; do
+  sleep 3; adb shell 'input keyevent BACK; sleep 0.5; input keyevent BACK'; sleep 6
+  adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2 | grep -q onetouch || { gone=1; break; }
+done
+[ -n "$gone" ] || fail "drugie Wstecz nie wyszło z gry"
 adb shell pidof $app > /dev/null || fail "gra zamknęła się po wyjściu"
 
 # The reminder comes while the game is away.
