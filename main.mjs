@@ -5,7 +5,7 @@ import {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} from
 import {endLines} from './commentary.mjs'
 import {draw47,told47,lines47} from './pens47.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
-import {create, press, act, update, next, intent, facing65, offsideLine31, landing33} from './game.mjs'
+import {reaction88,create, press, act, update, next, intent, facing65, offsideLine31, landing33} from './game.mjs'
 import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact,heading65} from './contact.mjs'
@@ -167,7 +167,7 @@ function restore(){
     return true
   }catch{return false}
 }
-function record(s){
+function record(s,report){
   const events=s.events
   const won=s.beat||events.some(e=>e.kind==='tackle'&&e.number===s.hero.number)
   const log=(kind,ok,points,details={})=>{
@@ -236,7 +236,7 @@ function record(s){
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
-    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows,career.hurt49)
+    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(report),career.physio??false,report.yellows,career.hurt49)
     if(event.foul)report.fouls=(report.fouls||0)+1
     if(event.yellow)report.yellows=(report.yellows||0)+1
     if(event.red||event.injury){
@@ -248,8 +248,8 @@ function record(s){
     }
   }
 }
-function fatigue(){
-  return Math.min(.95,Math.max(0,career.fatigue+report.energyUsed/100-(report.drinkUsed?.2:0)))
+function fatigue(ledger=report){
+  return Math.min(.95,Math.max(0,career.fatigue+ledger.energyUsed/100-(ledger.drinkUsed?.2:0)))
 }
 if(career){
   for(const id of ['menu','pick','reset'])$('#'+id).hidden=true
@@ -652,7 +652,7 @@ function advance(){
   }
   if(training)return start(next(state))
   if(state.pen47)return kicked47()
-  if(career)record(state)
+  if(career)record(state,report)
   const notice=career&&report.incident
   if(notice)delete report.incident
   const n=career&&(report.red||report.injury)?null:proceed(state)
@@ -743,6 +743,7 @@ function readPull(e){
   const limit=Math.min(175,innerHeight*.23,innerWidth*.39)
   const input=pull(dx,dy,limit,state.ball,project)
   const kind=intent(state,input.angle)
+  input.effort=input.power
   if(career){
     input.power=Math.min(input.power,force65(state.attrs.strength,state.fatigue))
     input.angle+=nerves53()
@@ -761,6 +762,7 @@ function nerves53(){
 }
 let bend=0
 function finishContact(hit,reason){
+  const incoming=contact?.path.direction||1
   contact=null
   document.body.classList.remove('contact')
   if(hit){
@@ -772,7 +774,12 @@ function finishContact(hit,reason){
       const error=hit.contact.u*.095*(state.challenge||0)
       hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
     }
-    if(act(state,hit)&&career){
+    if(!act(state,hit))return
+    if(['shot','header','volley','pass'].includes(state.kind)){
+      state.windup88=state.sideVolley?.185:state.kind==='pass'?.085:.12
+      state.origin88={...origin,z:state.ball.z,incoming}
+    }
+    if(career){
       state.events.at(-1).origin=origin
       if(free&&state.kind==='shot')state.events.at(-1).free47=true
       // v53: the kick is taken. Closing the game now does not take it back.
@@ -911,7 +918,8 @@ function drawField(){
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+  if(aim&&(state.volley||state.ball.z>.4&&state.ball.z<=1)&&!state.passOnly)caption='Wolej · naciągnij mocno, by uderzyć bokiem'
+  else if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
@@ -928,7 +936,7 @@ function drawField(){
     ctx.fillRect((innerWidth-width)/2,y,width,7)
     ctx.fillStyle=input.power>.94?'#ffcd58':'#99ffbd'
     ctx.fillRect((innerWidth-width)/2,y,width*input.power,7)
-    caption=(state.pressing?'Pressing · ':'')+LABEL[input.kind]+' · Moc '+Math.round(input.power*100)+'%'
+    caption=(state.pressing?'Pressing · ':'')+(input.kind==='volley'&&input.effort>=.76?'Boczny wolej':LABEL[input.kind])+' · Moc '+Math.round(input.power*100)+'%'
   }
   $('output').textContent=caption||'Piłka w grze'
 }
@@ -958,7 +966,7 @@ function frame(now){
     mark.age+=dt
     closeup(ctx,innerWidth,innerHeight,contact.ball,contact.aim,0,contact,dt)
     strikeFlash(ctx,mark,contact.ball)
-    if(mark.age<.16){
+    if(mark.age<.08){
       requestAnimationFrame(tick)
       return
     }
@@ -976,6 +984,12 @@ function frame(now){
     }
   }
   if(!contact){
+    // Display the swing before the first physics tick. Include the exact
+    // contact frame even on slow phones, and record it for the goal replay.
+    if(state.windup88>0){
+      state.windup88=Math.max(0,state.windup88-dt)
+      drawField();remember(now);requestAnimationFrame(tick);return
+    }
     const closeShot=state.phase==='flight' && (state.focus||0)>.48
     const impactWindow=state.ball.inNet ? state.elapsed<.27 : state.ball.y<5
     if(!feed)elapsed+=dt*(closeShot && impactWindow ? .48 : 1)
@@ -1011,6 +1025,14 @@ function frame(now){
       elapsed-=1/120
     }
     if(state.phase==='end'&&!feed){
+      if(state.reaction88===undefined){
+        // Evaluate the same deterministic incident on a private ledger.
+        // Only advance() can post the result to the career.
+        const preview=career&&!practicing&&!state.pen47?{...report,actions:[]}:null
+        if(preview)record(state,preview)
+        state.reaction88=reaction88(state,preview?.injury,preview?fatigue(preview):state.fatigue)
+        state.whistle88=state.time
+      }
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){

@@ -214,7 +214,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }else{
     lastFrame=now
     if(effectsOwner!==state){liveEffects=createFx();effectsOwner=state}
-    if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state)}
+    if(!state.windup88&&state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state)}
     stepFx(liveEffects,dt)
     if(camOwner!==state){cam=null;camOwner=state}
   }
@@ -308,6 +308,26 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.fillStyle='#05132c';c.textAlign='left';c.textBaseline='middle';c.fillText(text,x+7,y-8)
     c.restore()
   }
+  // Keep the foot, selection ring and shadow in one camera frame. Offset
+  // the whole rig at impact, then ease it back to the running position.
+  function contactAnchor88(x,y,s){
+    const age=time-state.kickTime-(state.windup88||0)
+    const q=state.origin88,base=y-s*(hero.jump||0)
+    if(age>=.32)return [x,base]
+    const action=state.sideVolley?'sideVolley':state.kickKind==='shot'?
+      (['curl','loft'].includes(state.strike)?state.strike:'drive'):state.kickKind
+    const yaw=Math.PI-(faces.get(hero)??Math.atan2(q.x-hero.x,hero.y-q.y))
+    const pose0=fieldBody(time,{yaw,phase:0,speed:0,power:state.power,leftFoot:state.leftFoot},action,0)
+    const side=state.leftFoot?1:-1
+    const part=action==='header'?pose0.face:pose0.legs.find(l=>l.s===side).ankle
+    const toe=action==='sideVolley'?-side*12:0
+    const [bx,by]=project(q.x,q.y,q.z)
+    const k=clamp(1-age/.32,0,1),blend=k*k*(3-2*k)
+    return [x+(bx-x-(pose0.root[0]+part[0]+toe)*s/122)*blend,
+      base+(by-base-(pose0.root[1]+part[1])*s/122)*blend]
+  }
+  const drop=state.windup88&&state.kickKind==='volley'?state.windup88:0
+  const visibleBall=drop?{x:b.x-state.origin88.incoming*drop*9,y:b.y+drop*2,z:b.z+drop*(3.2-4.9*drop)}:b
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
     const [x,y]=project(p.x,p.y)
@@ -317,7 +337,9 @@ export function render(c,w,h,state,overlay,recorded=null) {
       return
     }
     c.save()
-    c.translate(x,y)
+    if(p===hero&&p===state.kicker&&state.origin88&&time-state.kickTime<.32&&state.phase!=='aim'){
+      c.translate(...contactAnchor88(x,y,s))
+    }else c.translate(x,y)
     c.scale(s,s)
     if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)&&noticed50(state,p)){
       oval(0,0,.76,.35,'#081530bb',.19)
@@ -350,7 +372,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }
   function ballShadow(){
     if(state.gone||b.z>14)return
-    const [bx,by]=project(b.x,b.y)
+    const [bx,by]=project(visibleBall.x,visibleBall.y)
     const r=duel?duelZoom*.3:clamp(zoom*magnify(b.y)*.26,5,12)
     const lift=clamp(b.z/3,0,1)
     oval(bx,by,r*(1+lift*.5),r*.44*(1+lift*.5),'rgba(0,22,45,'+(.48*(1-lift*.6))+')')
@@ -445,13 +467,19 @@ export function render(c,w,h,state,overlay,recorded=null) {
       number:p.number??1,name:(style.name||'').trim().split(/\s+/).pop().toUpperCase(),
       captain:active&&state.captain31,compact:!active&&s<40
     }
-    const age=time-(state.kickTime??-9)
-    const kicking=p===state.kicker&&age>=0&&age<.41&&state.phase!=='aim'
+    const age=time-(state.kickTime??-9)-(state.windup88||0)
+    const kicking=p===state.kicker&&age>=-.2&&age<(state.sideVolley?.57:.41)&&state.phase!=='aim'
     const shot=['curl','loft'].includes(state.strike)?state.strike:'drive'
-    const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:'volley',header:'header'})[state.kickKind]
+    const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:state.sideVolley?'sideVolley':'volley',header:'header'})[state.kickKind]
     const scorer=state.finish&&!state.enemyShot&&home&&(p===state.last||active)
     let body
-    if(scorer){
+    const reaction=active&&state.phase==='end'&&state.reaction88
+    if(reaction){
+      const t=time-state.whistle88
+      const angle=m.reactionYaw??=Math.atan2(Math.sin(yaw),Math.cos(yaw))
+      const face=angle+(Math.sign(angle||1)*1.95-angle)*clamp(t/.52,0,1)
+      body=bodyPose(reaction,t,{yaw:face,speed:reaction==='hurt'?.24:0})
+    }else if(scorer){
       const seconds=Math.max(0,state.goalTime==null?state.elapsed||0:time-state.goalTime)
       const id=active&&!state.assist&&style.joy||'taniec'
       const facingGoal=id==='skok-w-trybuny'?Math.PI:id==='salto'?1.28:0
@@ -467,7 +495,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(gk)for(const arm of body.arms)arm.gesture='glove'
     const lean=active&&b.z<.6&&!duel?clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86:0
     c.save()
-    c.translate(x-lean*s,y-s*(p.jump||0))
+    const [px,py]=active&&action&&state.origin88?contactAnchor88(x,y,s):[x-lean*s,y-s*(p.jump||0)]
+    c.translate(px,py)
     c.scale(s/122,s/122)
     if(!active&&!p.slide&&!scorer&&!kicking&&speed===0&&!gk){
       drawStationary(c,body,appearance,light2d)
@@ -482,7 +511,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
 
   function football(){
     if(state.gone)return
-    let [x,y]=project(b.x,b.y,b.z)
+    let [x,y]=project(visibleBall.x,visibleBall.y,visibleBall.z)
     const scale=zoom*magnify(b.y)
     const radius=duel?duelZoom*.29:clamp(scale*.216,4.1,13)
     // Drawn larger than it is, the ball must still sit on top of the mesh.
@@ -629,7 +658,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   const visible=players.filter(p=>p.y>offset-40&&p.y<offset+62)
   offside31()
   for(const p of visible)groundMark(p)
-  if(state.weather&&b.z<.35&&!state.gone){
+  if(!state.windup88&&state.weather&&b.z<.35&&!state.gone){
     const wet=['storm','wet','rain'].includes(state.weather.sky)
     const snow=state.weather.sky==='snow'
     if(wet||snow){

@@ -145,6 +145,9 @@ function launch(s,p,input,skill){
     closest:Math.min(99,...s.defenders.map(q=>dist(q,s.ball))),rivals:s.defenders.map(q=>({x:q.x,y:q.y}))}:null
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
+  s.sideVolley=false
+  delete s.origin88
+  delete s.windup88
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
@@ -204,7 +207,7 @@ function name66(s,kind,angle,power){
   return facing65(s,angle)?'shot':kind
 }
 
-export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
+export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact,effort=power}){
   if(![angle,power,lift,spin,timing].every(Number.isFinite)) return false
   if(s.phase==='flight' && s.kind==='incoming'){
     s.target={x:s.hero.x+4*Math.sin(angle),y:s.hero.y-4*Math.cos(angle)}
@@ -227,13 +230,14 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Fatalne','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
+  s.sideVolley=kind==='volley'&&effort>=.76
   if(contact){
     s.events.at(-1).contact={...contact,power,angle,lift,spin}
     s.quality=''
     s.received=null
   }
   s.fatigue=clamp(s.fatigue+stats.effort)
-  s.message=s.quality||{volley:'Wolej!',header:'Główka!'}[kind]||"Piłka w grze"
+  s.message=s.sideVolley?'Boczny wolej!':s.quality||{volley:'Wolej!',header:'Główka!'}[kind]||"Piłka w grze"
   return true
 }
 
@@ -848,4 +852,15 @@ export function press(s,dt){
       return
     }
   }
+}
+
+// Only react once the result is known. A parry, intercepted pass or a
+// teammate missing the follow-up does not count as the player's miss.
+export function reaction88(s,injury,fatigue){
+  if(s.phase!=='end')return null
+  if(injury)return 'hurt'
+  if(s.finish||s.enemyShot||s.chainNext)return null
+  if(s.missText&&s.kicker===s.hero&&['shot','header','volley'].includes(s.kickKind)&&
+     !s.tipped&&s.saveTime==null&&!s.receiver&&!s.guard53)return 'miss'
+  return fatigue>=.78?'tired':null
 }

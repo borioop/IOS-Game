@@ -2529,6 +2529,9 @@ function launch(s,p,input,skill){
     closest:Math.min(99,...s.defenders.map(q=>dist(q,s.ball))),rivals:s.defenders.map(q=>({x:q.x,y:q.y}))}:null
   kick(s.ball,{...input,corner,skill,fatigue:p===s.hero?s.fatigue:.15})
   s.strike24={x:s.ball.x,y:s.ball.y,speed:Math.round(3.6*Math.hypot(s.ball.vx,s.ball.vy,s.ball.vz))}
+  s.sideVolley=false
+  delete s.origin88
+  delete s.windup88
   s.kicker=p
   s.kickTime=s.time
   s.kickKind=input.kind
@@ -2588,7 +2591,7 @@ function name66(s,kind,angle,power){
   return facing65(s,angle)?'shot':kind
 }
 
-function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
+function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact,effort=power}){
   if(![angle,power,lift,spin,timing].every(Number.isFinite)) return false
   if(s.phase==='flight' && s.kind==='incoming'){
     s.target={x:s.hero.x+4*Math.sin(angle),y:s.hero.y-4*Math.cos(angle)}
@@ -2611,13 +2614,14 @@ function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact}){
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Fatalne','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
+  s.sideVolley=kind==='volley'&&effort>=.76
   if(contact){
     s.events.at(-1).contact={...contact,power,angle,lift,spin}
     s.quality=''
     s.received=null
   }
   s.fatigue=clamp(s.fatigue+stats.effort)
-  s.message=s.quality||{volley:'Wolej!',header:'Główka!'}[kind]||"Piłka w grze"
+  s.message=s.sideVolley?'Boczny wolej!':s.quality||{volley:'Wolej!',header:'Główka!'}[kind]||"Piłka w grze"
   return true
 }
 
@@ -3234,7 +3238,18 @@ function press(s,dt){
   }
 }
 
-return {SCENARIOS,create,next,landing33,act,late53,chaser74,update,miss53,facing65,intent,startRun,offsideLine31,offsideAtKick,press}
+// Only react once the result is known. A parry, intercepted pass or a
+// teammate missing the follow-up does not count as the player's miss.
+function reaction88(s,injury,fatigue){
+  if(s.phase!=='end')return null
+  if(injury)return 'hurt'
+  if(s.finish||s.enemyShot||s.chainNext)return null
+  if(s.missText&&s.kicker===s.hero&&['shot','header','volley'].includes(s.kickKind)&&
+     !s.tipped&&s.saveTime==null&&!s.receiver&&!s.guard53)return 'miss'
+  return fatigue>=.78?'tired':null
+}
+
+return {SCENARIOS,create,next,landing33,act,late53,chaser74,update,miss53,facing65,intent,startRun,offsideLine31,offsideAtKick,press,reaction88}
 })();
 modules.scenarios=(()=>{
 // Highlight catalogue. A setup is a kind of situation plus one value of each
@@ -6185,14 +6200,41 @@ function keeperBody(t,rig,project,scale,save){
   return {base,body:p}
 }
 
+// A side volley opens the hip towards the camera, with the opposite
+// foot planted. Lead with the knee, whip the boot through and recover.
+function sideKick88(p,age,leftFoot){
+  const sign=leftFoot?-1:1,load=step(-.19,-.045,age),hit=step(-.105,.005,age),follow=step(0,.19,age)
+  const leg=p.legs.find(l=>l.s===(leftFoot?1:-1)),plant=p.legs.find(l=>l!==leg)
+  const lean=sign*(-.14-.42*load+.28*follow)
+  for(const key of ['trunk','face','neck'])p[key]=rot(p[key],lean-p.lean)
+  p.lean=lean
+  p.tilt=-lean*.63
+  p.root=[-sign*(12*load-20*follow),-94-9*load+7*follow]
+  const foot=[sign*(32+24*load+38*hit-102*follow),56-52*load-16*hit+5*follow]
+  leg.ankle=foot
+  leg.knee=[sign*(33+18*load-34*follow),18-31*load+7*hit-20*follow]
+  leg.shoeAngle=sign*(1.15*(1-hit)-.31-.7*follow)
+  plant.ankle=[-sign*12-p.root[0],-p.root[1]-10]
+  plant.knee=[-sign*18+sign*11*follow,39]
+  for(const arm of p.arms){
+    const side=-arm.s,raised=side===-sign
+    arm.shoulder=add(p.trunk,rot([side*20,6],lean))
+    arm.elbow=add(arm.shoulder,[side*26,raised?-12:2-15*follow])
+    arm.hand=add(arm.elbow,[side*(raised?19:23),raised?-19:-12-7*follow])
+  }
+}
+
 // Match time starts at impact. Return to the *current* stride after the follow-through.
 function fieldBody(t,options,action,age){
   const run=pose('run',t,options)
-  if(!action||age>=.41)return run
+  const side=action==='sideVolley',end=side?.57:.41
+  if(!action||age>=end)return run
   const head=action==='header'
-  const p=pose(action,(head?1.02:.94)+age,options)
+  const p=pose(side?'volley':action,(head?1.02:.94)+age,side?{...options,yaw:PI+(options.leftFoot?1:-1)*(.51-.83*step(-.12,.21,age))}:options)
+  if(side)sideKick88(p,age,options.leftFoot)
   if(head)p.root[1]+=p.lift // Jump height already belongs to the match engine.
-  const u=step(.13,.41,age)
+  const u=step(side?.19:.13,end,age)
+  if(side)p.yaw+=Math.atan2(sin(run.yaw-p.yaw),cos(run.yaw-p.yaw))*u
   for(const k of ['root','trunk','neck','face'])p[k]=mix(p[k],run[k],u)
   for(const k of ['lean','tilt','turn','look'])p[k]=lerp(p[k],run[k],u)
   for(const group of ['arms','legs'])p[group].forEach((a,i)=>{
@@ -6427,7 +6469,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   }else{
     lastFrame=now
     if(effectsOwner!==state){liveEffects=createFx();effectsOwner=state}
-    if(state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state)}
+    if(!state.windup88&&state.fx?.length)for(const e of state.fx.splice(0)){spawn(liveEffects,e);impactSound(e,state)}
     stepFx(liveEffects,dt)
     if(camOwner!==state){cam=null;camOwner=state}
   }
@@ -6521,6 +6563,26 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.fillStyle='#05132c';c.textAlign='left';c.textBaseline='middle';c.fillText(text,x+7,y-8)
     c.restore()
   }
+  // Keep the foot, selection ring and shadow in one camera frame. Offset
+  // the whole rig at impact, then ease it back to the running position.
+  function contactAnchor88(x,y,s){
+    const age=time-state.kickTime-(state.windup88||0)
+    const q=state.origin88,base=y-s*(hero.jump||0)
+    if(age>=.32)return [x,base]
+    const action=state.sideVolley?'sideVolley':state.kickKind==='shot'?
+      (['curl','loft'].includes(state.strike)?state.strike:'drive'):state.kickKind
+    const yaw=Math.PI-(faces.get(hero)??Math.atan2(q.x-hero.x,hero.y-q.y))
+    const pose0=fieldBody(time,{yaw,phase:0,speed:0,power:state.power,leftFoot:state.leftFoot},action,0)
+    const side=state.leftFoot?1:-1
+    const part=action==='header'?pose0.face:pose0.legs.find(l=>l.s===side).ankle
+    const toe=action==='sideVolley'?-side*12:0
+    const [bx,by]=project(q.x,q.y,q.z)
+    const k=clamp(1-age/.32,0,1),blend=k*k*(3-2*k)
+    return [x+(bx-x-(pose0.root[0]+part[0]+toe)*s/122)*blend,
+      base+(by-base-(pose0.root[1]+part[1])*s/122)*blend]
+  }
+  const drop=state.windup88&&state.kickKind==='volley'?state.windup88:0
+  const visibleBall=drop?{x:b.x-state.origin88.incoming*drop*9,y:b.y+drop*2,z:b.z+drop*(3.2-4.9*drop)}:b
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
     const [x,y]=project(p.x,p.y)
@@ -6530,7 +6592,9 @@ function render(c,w,h,state,overlay,recorded=null) {
       return
     }
     c.save()
-    c.translate(x,y)
+    if(p===hero&&p===state.kicker&&state.origin88&&time-state.kickTime<.32&&state.phase!=='aim'){
+      c.translate(...contactAnchor88(x,y,s))
+    }else c.translate(x,y)
     c.scale(s,s)
     if(state.phase==='aim'&&!state.shotOnly&&p!==hero&&p.team==='home'&&(!p.gk||state.passOnly)&&noticed50(state,p)){
       oval(0,0,.76,.35,'#081530bb',.19)
@@ -6563,7 +6627,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   }
   function ballShadow(){
     if(state.gone||b.z>14)return
-    const [bx,by]=project(b.x,b.y)
+    const [bx,by]=project(visibleBall.x,visibleBall.y)
     const r=duel?duelZoom*.3:clamp(zoom*magnify(b.y)*.26,5,12)
     const lift=clamp(b.z/3,0,1)
     oval(bx,by,r*(1+lift*.5),r*.44*(1+lift*.5),'rgba(0,22,45,'+(.48*(1-lift*.6))+')')
@@ -6658,13 +6722,19 @@ function render(c,w,h,state,overlay,recorded=null) {
       number:p.number??1,name:(style.name||'').trim().split(/\s+/).pop().toUpperCase(),
       captain:active&&state.captain31,compact:!active&&s<40
     }
-    const age=time-(state.kickTime??-9)
-    const kicking=p===state.kicker&&age>=0&&age<.41&&state.phase!=='aim'
+    const age=time-(state.kickTime??-9)-(state.windup88||0)
+    const kicking=p===state.kicker&&age>=-.2&&age<(state.sideVolley?.57:.41)&&state.phase!=='aim'
     const shot=['curl','loft'].includes(state.strike)?state.strike:'drive'
-    const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:'volley',header:'header'})[state.kickKind]
+    const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:state.sideVolley?'sideVolley':'volley',header:'header'})[state.kickKind]
     const scorer=state.finish&&!state.enemyShot&&home&&(p===state.last||active)
     let body
-    if(scorer){
+    const reaction=active&&state.phase==='end'&&state.reaction88
+    if(reaction){
+      const t=time-state.whistle88
+      const angle=m.reactionYaw??=Math.atan2(Math.sin(yaw),Math.cos(yaw))
+      const face=angle+(Math.sign(angle||1)*1.95-angle)*clamp(t/.52,0,1)
+      body=bodyPose(reaction,t,{yaw:face,speed:reaction==='hurt'?.24:0})
+    }else if(scorer){
       const seconds=Math.max(0,state.goalTime==null?state.elapsed||0:time-state.goalTime)
       const id=active&&!state.assist&&style.joy||'taniec'
       const facingGoal=id==='skok-w-trybuny'?Math.PI:id==='salto'?1.28:0
@@ -6680,7 +6750,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     if(gk)for(const arm of body.arms)arm.gesture='glove'
     const lean=active&&b.z<.6&&!duel?clamp(1-Math.hypot(p.x-b.x,p.y-b.y)/1.4,0,1)*clamp(h/w-.8,0,1)*.86:0
     c.save()
-    c.translate(x-lean*s,y-s*(p.jump||0))
+    const [px,py]=active&&action&&state.origin88?contactAnchor88(x,y,s):[x-lean*s,y-s*(p.jump||0)]
+    c.translate(px,py)
     c.scale(s/122,s/122)
     if(!active&&!p.slide&&!scorer&&!kicking&&speed===0&&!gk){
       drawStationary(c,body,appearance,light2d)
@@ -6695,7 +6766,7 @@ function render(c,w,h,state,overlay,recorded=null) {
 
   function football(){
     if(state.gone)return
-    let [x,y]=project(b.x,b.y,b.z)
+    let [x,y]=project(visibleBall.x,visibleBall.y,visibleBall.z)
     const scale=zoom*magnify(b.y)
     const radius=duel?duelZoom*.29:clamp(scale*.216,4.1,13)
     // Drawn larger than it is, the ball must still sit on top of the mesh.
@@ -6842,7 +6913,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   const visible=players.filter(p=>p.y>offset-40&&p.y<offset+62)
   offside31()
   for(const p of visible)groundMark(p)
-  if(state.weather&&b.z<.35&&!state.gone){
+  if(!state.windup88&&state.weather&&b.z<.35&&!state.gone){
     const wet=['storm','wet','rain'].includes(state.weather.sky)
     const snow=state.weather.sky==='snow'
     if(wet||snow){
@@ -7693,7 +7764,7 @@ function effects(c,contact,ball,dt){
 
 // The strike itself: a white core, a hot ring and speed streaks.
 function strikeFlash(c,mark,ball){
-  const t=Math.min(1,mark.age/.16)
+  const t=Math.min(1,mark.age/.08)
   const r=(ball?.r||40)
   c.save()
   c.globalCompositeOperation='lighter'
@@ -7915,7 +7986,7 @@ const {generate,proceed,fullTime,seedFor,extraTime47,over47,rest47,spot47} = mod
 const {endLines} = modules.commentary;
 const {draw47,told47,lines47} = modules.pens47;
 const {clock31,noClock31,at31,tick31,end31,label31} = modules.clock31;
-const {create, press, act, update, next, intent, facing65, offsideLine31, landing33} = modules.game;
+const {reaction88,create, press, act, update, next, intent, facing65, offsideLine31, landing33} = modules.game;
 const {render,captureFrame,duelScale,weatherSound,matchSound} = modules.view;
 const {watch32} = modules.cues32;
 const {pull,approach,position,impact,heading65} = modules.contact;
@@ -8077,7 +8148,7 @@ function restore(){
     return true
   }catch{return false}
 }
-function record(s){
+function record(s,report){
   const events=s.events
   const won=s.beat||events.some(e=>e.kind==='tackle'&&e.number===s.hero.number)
   const log=(kind,ok,points,details={})=>{
@@ -8146,7 +8217,7 @@ function record(s){
   report.energyUsed+=rate*(1.5+Math.max(0,s.minute-(report.lastMinute||0))*.16)*(1.25-.55*s.attrs.stamina)
   report.lastMinute=s.minute
   if(career.healthEnabled){
-    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(),career.physio,report.yellows,career.hurt49)
+    const event=incident(career.seed,report.attempts,false,report.workRate,fatigue(report),career.physio??false,report.yellows,career.hurt49)
     if(event.foul)report.fouls=(report.fouls||0)+1
     if(event.yellow)report.yellows=(report.yellows||0)+1
     if(event.red||event.injury){
@@ -8158,8 +8229,8 @@ function record(s){
     }
   }
 }
-function fatigue(){
-  return Math.min(.95,Math.max(0,career.fatigue+report.energyUsed/100-(report.drinkUsed?.2:0)))
+function fatigue(ledger=report){
+  return Math.min(.95,Math.max(0,career.fatigue+ledger.energyUsed/100-(ledger.drinkUsed?.2:0)))
 }
 if(career){
   for(const id of ['menu','pick','reset'])$('#'+id).hidden=true
@@ -8562,7 +8633,7 @@ function advance(){
   }
   if(training)return start(next(state))
   if(state.pen47)return kicked47()
-  if(career)record(state)
+  if(career)record(state,report)
   const notice=career&&report.incident
   if(notice)delete report.incident
   const n=career&&(report.red||report.injury)?null:proceed(state)
@@ -8653,6 +8724,7 @@ function readPull(e){
   const limit=Math.min(175,innerHeight*.23,innerWidth*.39)
   const input=pull(dx,dy,limit,state.ball,project)
   const kind=intent(state,input.angle)
+  input.effort=input.power
   if(career){
     input.power=Math.min(input.power,force65(state.attrs.strength,state.fatigue))
     input.angle+=nerves53()
@@ -8671,6 +8743,7 @@ function nerves53(){
 }
 let bend=0
 function finishContact(hit,reason){
+  const incoming=contact?.path.direction||1
   contact=null
   document.body.classList.remove('contact')
   if(hit){
@@ -8682,7 +8755,12 @@ function finishContact(hit,reason){
       const error=hit.contact.u*.095*(state.challenge||0)
       hit.angle+=error*(hit.kind==='pass'?1.4-(career.vision??.5):1)
     }
-    if(act(state,hit)&&career){
+    if(!act(state,hit))return
+    if(['shot','header','volley','pass'].includes(state.kind)){
+      state.windup88=state.sideVolley?.185:state.kind==='pass'?.085:.12
+      state.origin88={...origin,z:state.ball.z,incoming}
+    }
+    if(career){
       state.events.at(-1).origin=origin
       if(free&&state.kind==='shot')state.events.at(-1).free47=true
       // v53: the kick is taken. Closing the game now does not take it back.
@@ -8821,7 +8899,8 @@ function drawField(){
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
+  if(aim&&(state.volley||state.ball.z>.4&&state.ball.z<=1)&&!state.passOnly)caption='Wolej · naciągnij mocno, by uderzyć bokiem'
+  else if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
     state.chain?'Pod bramką · strzelaj albo podaj do partnera':state.beat?'Mijasz obrońcę · strzelaj!':'Naciągnij strzałkę w stronę bramki lub partnera'
@@ -8838,7 +8917,7 @@ function drawField(){
     ctx.fillRect((innerWidth-width)/2,y,width,7)
     ctx.fillStyle=input.power>.94?'#ffcd58':'#99ffbd'
     ctx.fillRect((innerWidth-width)/2,y,width*input.power,7)
-    caption=(state.pressing?'Pressing · ':'')+LABEL[input.kind]+' · Moc '+Math.round(input.power*100)+'%'
+    caption=(state.pressing?'Pressing · ':'')+(input.kind==='volley'&&input.effort>=.76?'Boczny wolej':LABEL[input.kind])+' · Moc '+Math.round(input.power*100)+'%'
   }
   $('output').textContent=caption||'Piłka w grze'
 }
@@ -8868,7 +8947,7 @@ function frame(now){
     mark.age+=dt
     closeup(ctx,innerWidth,innerHeight,contact.ball,contact.aim,0,contact,dt)
     strikeFlash(ctx,mark,contact.ball)
-    if(mark.age<.16){
+    if(mark.age<.08){
       requestAnimationFrame(tick)
       return
     }
@@ -8886,6 +8965,12 @@ function frame(now){
     }
   }
   if(!contact){
+    // Display the swing before the first physics tick. Include the exact
+    // contact frame even on slow phones, and record it for the goal replay.
+    if(state.windup88>0){
+      state.windup88=Math.max(0,state.windup88-dt)
+      drawField();remember(now);requestAnimationFrame(tick);return
+    }
     const closeShot=state.phase==='flight' && (state.focus||0)>.48
     const impactWindow=state.ball.inNet ? state.elapsed<.27 : state.ball.y<5
     if(!feed)elapsed+=dt*(closeShot && impactWindow ? .48 : 1)
@@ -8921,6 +9006,14 @@ function frame(now){
       elapsed-=1/120
     }
     if(state.phase==='end'&&!feed){
+      if(state.reaction88===undefined){
+        // Evaluate the same deterministic incident on a private ledger.
+        // Only advance() can post the result to the career.
+        const preview=career&&!practicing&&!state.pen47?{...report,actions:[]}:null
+        if(preview)record(state,preview)
+        state.reaction88=reaction88(state,preview?.injury,preview?fatigue(preview):state.fatigue)
+        state.whistle88=state.time
+      }
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.6:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){

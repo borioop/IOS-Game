@@ -592,14 +592,41 @@ export function keeperBody(t,rig,project,scale,save){
   return {base,body:p}
 }
 
+// A side volley opens the hip towards the camera, with the opposite
+// foot planted. Lead with the knee, whip the boot through and recover.
+function sideKick88(p,age,leftFoot){
+  const sign=leftFoot?-1:1,load=step(-.19,-.045,age),hit=step(-.105,.005,age),follow=step(0,.19,age)
+  const leg=p.legs.find(l=>l.s===(leftFoot?1:-1)),plant=p.legs.find(l=>l!==leg)
+  const lean=sign*(-.14-.42*load+.28*follow)
+  for(const key of ['trunk','face','neck'])p[key]=rot(p[key],lean-p.lean)
+  p.lean=lean
+  p.tilt=-lean*.63
+  p.root=[-sign*(12*load-20*follow),-94-9*load+7*follow]
+  const foot=[sign*(32+24*load+38*hit-102*follow),56-52*load-16*hit+5*follow]
+  leg.ankle=foot
+  leg.knee=[sign*(33+18*load-34*follow),18-31*load+7*hit-20*follow]
+  leg.shoeAngle=sign*(1.15*(1-hit)-.31-.7*follow)
+  plant.ankle=[-sign*12-p.root[0],-p.root[1]-10]
+  plant.knee=[-sign*18+sign*11*follow,39]
+  for(const arm of p.arms){
+    const side=-arm.s,raised=side===-sign
+    arm.shoulder=add(p.trunk,rot([side*20,6],lean))
+    arm.elbow=add(arm.shoulder,[side*26,raised?-12:2-15*follow])
+    arm.hand=add(arm.elbow,[side*(raised?19:23),raised?-19:-12-7*follow])
+  }
+}
+
 // Match time starts at impact. Return to the *current* stride after the follow-through.
 export function fieldBody(t,options,action,age){
   const run=pose('run',t,options)
-  if(!action||age>=.41)return run
+  const side=action==='sideVolley',end=side?.57:.41
+  if(!action||age>=end)return run
   const head=action==='header'
-  const p=pose(action,(head?1.02:.94)+age,options)
+  const p=pose(side?'volley':action,(head?1.02:.94)+age,side?{...options,yaw:PI+(options.leftFoot?1:-1)*(.51-.83*step(-.12,.21,age))}:options)
+  if(side)sideKick88(p,age,options.leftFoot)
   if(head)p.root[1]+=p.lift // Jump height already belongs to the match engine.
-  const u=step(.13,.41,age)
+  const u=step(side?.19:.13,end,age)
+  if(side)p.yaw+=Math.atan2(sin(run.yaw-p.yaw),cos(run.yaw-p.yaw))*u
   for(const k of ['root','trunk','neck','face'])p[k]=mix(p[k],run[k],u)
   for(const k of ['lean','tilt','turn','look'])p[k]=lerp(p[k],run[k],u)
   for(const group of ['arms','legs'])p[group].forEach((a,i)=>{
