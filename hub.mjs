@@ -215,7 +215,7 @@ const phone=phone57(window)
 let center57='off',nudge57='ask',timer57=0,told57=''
 // A career on the screen is replaced only from its own calm hub.
 const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
-const cloud=phone&&cloud57({ask:phone,store,key,free:()=>[1,2,3].find(i=>!store().getItem(key(i))),told(what,i){
+const cloud=phone&&cloud57({ask:phone,store,key,told(what,i){
   // A different account has none of the achievements yet.
   if(what==='who'){store().removeItem('ot.center57');tell57();return}
   if(what!=='take'||i!==slot||demo)return
@@ -245,12 +245,14 @@ async function buy63(id){
 async function sync57(news){
   if(!cloud)return
   await (news?cloud.news(calm57):cloud.sync(calm57))
-  if(told57||root.hidden!==true&&page==='home'&&copies57now())draw()
+  if(told57||root.hidden!==true&&page==='home'&&(copies57now()||shown57))draw()
   else if(root.hidden!==true&&page==='settings'){const y=stay65();draw();y()}
 }
 function later57(){
   if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;sync57()},20000)
 }
+// The time of the copy in the question on the screen.
+let shown57=0
 const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&c.stage==='hub'&&!c.event&&c.seed==null
 // v58: the task of the day and the way back after a longer break. The time of the
 // last visit belongs to the device, not to the career.
@@ -273,7 +275,6 @@ function daily58(from,r){
   if(from==='match')c.report.day58=x
   else if(x.done)told57='Zadanie dnia zrobione · '+x.reward+(x.drink?' · premia tygodnia '+cashLabel(x.bonus)+' i izotonik':'')
 }
-const free57=()=>[1,2,3].some(i=>!read(key(i)))
 // Medals and records travel to Game Center once, the best of every career.
 async function tell57(){
   if(center57!=='on'||demo||!c?.world)return
@@ -316,7 +317,7 @@ async function phoneStart57(){
   addEventListener('ot-center',e=>{if(e.detail===center57)return;center57=e.detail;tell57()
     // On Android the copies are looked for only now.
     if(center57==='on'&&cloud.state.works===false&&droid71())cloud.state.works=null
-    if(['settings','profile'].includes(page)&&!root.hidden){const y=stay65();draw();y()}})
+    if(['settings','profile'].includes(page)&&!root.hidden){tap65=null;const y=stay65();draw();y()}})
   document.addEventListener('visibilitychange',async()=>{
     if(document.hidden){cloud.sync(calm57);plan57now();card68()}
     else{phone('nudge.clear');nudge57=await phone('nudge.state')||nudge57;sync57(true);ask64()}
@@ -326,12 +327,12 @@ async function phoneStart57(){
   nudge57=await phone('nudge.state')||nudge57
   center57=await phone('center.start')||center57
   tell57()
-  const now=()=>{if(['settings','profile'].includes(page)&&!root.hidden&&!document.querySelector('dialog')){const y=stay65();draw();y()}}
-  now()
+  const now=(...on)=>{if(on.includes(page)&&!root.hidden){const y=stay65();draw();y()}}
+  now('settings','profile')
   addEventListener('ot-store',()=>store63.look())
   store63.start()
   await cloud.start(calm57)
-  now()
+  now('settings')
   if(told57||copies57now()||page==='home'&&c?.stage==='hub'&&!root.hidden)draw()
 }
 function example(){
@@ -1579,7 +1580,8 @@ function content(){
     return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
   }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama('galeria','Galeria karier','Archiwum','minor')+gallery()
   if(page==='new')return creator()
-  if(page==='home'&&copies57now())return copies57(slot,head57(c),cloud.state.asks[slot],free57(),Date.now(),{esc,btn})
+  shown57=page==='home'&&copies57now()?cloud.state.asks[slot].at:0
+  if(shown57)return copies57(slot,head57(c),cloud.state.asks[slot],!!cloud.room(),Date.now(),{esc,btn})
   if(page==='home'&&backNow58())return backPage58()
   if(page==='preview')return matchPreview()
   if(c.stage==='trial')return trainingRoom(true)
@@ -1687,6 +1689,8 @@ function pickers(){
         const i=e.target.dataset.index
         if(i==null)return
         field.selectedIndex=Number(i)
+        // Settings may have been drawn again under the open list.
+        if(!field.isConnected&&field.matches('.tongue78'))root.append(field)
         field.dispatchEvent(new Event('change',{bubbles:true}))
         box.close()
       }
@@ -1956,7 +1960,7 @@ root.onclick=e=>{
   else if(id.startsWith('center57')){phone('center.open',{place:id==='center57scores'?'scores':'awards'});return}
   else if(id.startsWith('pick57')){demo=false;slot=n;c=read(key(slot));page='home'}
   else if(id.startsWith('copy57')){
-    cloud.choose(slot,id.slice(6)).then(ok=>{
+    cloud.choose(slot,id.slice(6),shown57).then(ok=>{
       if(!ok)told57=names71().away
       c=read(key(slot));page='home';draw()
     })

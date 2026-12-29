@@ -25,7 +25,7 @@ function world(limit=1e9){
       if(rest+o.text.length>limit)return 'full'
       cells.set(o.key,{head:o.head,text:o.text});return 'ok'
     }
-    const cloud=cloud57({ask,store,key:i=>'k'+i,free:()=>[1,2,3].find(i=>!disk.get('k'+i)),now:()=>1000,told:(...a)=>news.push(a)})
+    const cloud=cloud57({ask,store,key:i=>'k'+i,now:()=>1000,told:(...a)=>news.push(a)})
     return {disk,cloud,news}
   }
   return {cells,phone}
@@ -149,18 +149,19 @@ test('a gallery that does not fit keeps the first records and is not sent again'
 function google(){
   const accounts={x:new Map(),y:new Map()}
   return {accounts,phone(device){
-    const disk=new Map(),store=()=>({getItem:k=>disk.get(k)??null,setItem:(k,v)=>{disk.set(k,v)},removeItem:k=>{disk.delete(k)}}),news=[],me={who:'x',asked:0}
+    const disk=new Map(),store=()=>({getItem:k=>disk.get(k)??null,setItem:(k,v)=>{disk.set(k,v)},removeItem:k=>{disk.delete(k)}}),news=[],me={who:'x',asked:0,writes:0}
     let turn=Promise.resolve(),t=0
     const line=work=>turn=turn.then(async()=>{await new Promise(r=>setTimeout(r,3));return work()})
     const ask=(what,o={})=>line(()=>{
       const cells=accounts[me.who]
-      if(what==='cloud.start'||what==='cloud.heads'){me.asked++;return {works:true,device,who:me.who,heads:Object.fromEntries([...cells].map(([k,v])=>[k,v.head]))}}
-      if(what==='cloud.read')return cells.get(o.key)?.text
+      if(what==='cloud.start'||what==='cloud.heads'){me.asked++;if(me.off)return {works:false,device,heads:{}};return {works:true,device,who:me.who,heads:Object.fromEntries([...cells].map(([k,v])=>[k,v.head]))}}
+      if(what==='cloud.read'){me.during?.();return cells.get(o.key)?.text}
+      me.writes++
       if((cells.has(o.key)?JSON.parse(cells.get(o.key).head).at:0)!==o.over&&!me.odd)return 'other'
       if(me.odd)return 'other'
-      cells.set(o.key,{head:o.head,text:o.text});return 'ok'
+      cells.set(o.key,{head:o.head,text:o.text});return me.late?'failed':'ok'
     })
-    const cloud=cloud57({ask,store,key:i=>'k'+i,free:()=>[1,2,3].find(i=>!disk.get('k'+i)),now:()=>++t*10+device.length,told:(...a)=>news.push(a)})
+    const cloud=cloud57({ask,store,key:i=>'k'+i,now:()=>++t*10+device.length,told:(...a)=>news.push(a)})
     return {disk,cloud,news,me}
   }}
 }
@@ -206,4 +207,61 @@ test('Android: a player who is not signed in is told to sign in, with the button
     assert.match(show(cloud(false,false),'login'),/tylko na tym urządzeniu.*nudge57.*center57login/s);assert.match(show(cloud(false),'on'),/niedostępne/);assert.match(show(cloud(null),'on'),/Sprawdzam kopię…/)
   }finally{delete globalThis.otPhone71}
   assert.match(show(cloud(false),'login'),/iCloud jest teraz niedostępny.*nudge57.*center57login/s)
+})
+const head1=g=>JSON.parse(g.accounts.x.get('career.1').head),one=async(n=10)=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone');a.disk.set('k1',save('Jan',n));await a.cloud.start();await b.cloud.start();return {g,a,b}
+}
+test('matches played without a network are never replaced in silence, whichever copy Google keeps',async()=>{
+  const {g,a,b}=await one(),x=g.accounts.x,common=x.get('career.1')
+  // Both play on from the same copy, one of them without a network: both writes are 'ok'.
+  a.disk.set('k1',save('Jan',18));await a.cloud.sync();const tablet=x.get('career.1')
+  x.set('career.1',common);b.disk.set('k1',save('Jan',13));await b.cloud.sync();const phone=x.get('career.1')
+  // The phone was the last: the tablet keeps its career and asks.
+  await a.cloud.news();assert.equal(a.disk.get('k1'),save('Jan',18));assert.equal(a.cloud.state.asks[1].played,13)
+  // Or the tablet was the last: now the phone asks.
+  x.set('career.1',tablet);await b.cloud.news();assert.equal(b.disk.get('k1'),save('Jan',13));assert.equal(b.cloud.state.asks[1].played,18)
+  // The answer is known to the other device, which does not ask again.
+  await a.cloud.news();assert.deepEqual(a.cloud.state.asks,{})
+  await b.cloud.choose(1,'mine',b.cloud.state.asks[1].at);assert.equal(head1(g).played,13);assert.deepEqual(Object.keys(head1(g).seen).length,2)
+  await a.cloud.news();assert.equal(a.disk.get('k1'),save('Jan',13));assert.deepEqual(a.cloud.state.asks,{})
+  a.disk.set('k1',save('Jan',14));await a.cloud.sync();await b.cloud.news();assert.equal(b.disk.get('k1'),save('Jan',14));assert.deepEqual([a.cloud.state.asks,b.cloud.state.asks],[{},{}]);assert.ok(phone)
+})
+test('a copy that arrived although its answer got lost is known as ours',async()=>{
+  const {g,a}=await one()
+  a.me.late=true;for(const n of [11,12]){a.disk.set('k1',save('Jan',n));await a.cloud.sync()}
+  a.me.late=false;a.disk.set('k1',save('Jan',13));await a.cloud.sync()
+  assert.deepEqual(a.cloud.state.asks,{});assert.equal(head1(g).played,13);assert.equal(JSON.parse(a.disk.get('ot.cloud57')).tried[1],undefined)
+})
+test('the answer counts for the copy on the screen, once, and also without a network',async()=>{
+  const {g,a,b}=await one(5),old=a.cloud
+  b.disk.set('k1',save('B',9));b.disk.delete('ot.cloud57');await b.cloud.start();const shown=b.cloud.state.asks[1].at
+  a.disk.set('k1',save('Jan',8));await old.sync();await b.cloud.news()
+  assert.equal(await b.cloud.choose(1,'mine',shown),true);assert.equal(b.cloud.state.asks[1].played,8);assert.equal(head1(g).name,'Jan')
+  // Two taps are one answer.
+  const at=b.cloud.state.asks[1].at;assert.deepEqual(await Promise.all([b.cloud.choose(1,'both',at),b.cloud.choose(1,'both',at)]),[true,true])
+  assert.deepEqual([1,2,3].map(i=>b.disk.get('k'+i)||''),[save('B',9),save('Jan',8),'']);assert.equal(JSON.parse(g.accounts.x.get('career.2').text).played,8)
+  // No connection: no dead buttons, the career opens and the question returns later.
+  const w=await one(5);w.b.disk.set('k1',save('B',9));w.b.disk.delete('ot.cloud57');await w.b.cloud.start();w.b.me.off=true;await w.b.cloud.news()
+  assert.deepEqual(w.b.cloud.state.asks,{});for(const what of ['mine','cloud','both'])assert.equal(await w.b.cloud.choose(1,what),false)
+  w.b.me.off=false;await w.b.cloud.news();assert.equal(w.b.cloud.state.asks[1].played,5)
+  // 'mine' that could not be sent is not asked about again.
+  w.b.me.odd=false;const real=w.g.accounts.x.get('career.1');w.b.me.late=true;await w.b.cloud.choose(1,'mine');w.g.accounts.x.set('career.1',real);w.b.me.late=false
+  w.b.disk.set('k1',save('B',10));await w.b.cloud.news();assert.deepEqual(w.b.cloud.state.asks,{});assert.equal(head1(w.g).name,'B')
+  // Copies turned off: nothing is asked and nothing is sent.
+  const o=await one(5);o.b.disk.set('k1',save('B',9));o.b.disk.delete('ot.cloud57');await o.b.cloud.start();o.b.cloud.turn(false);const n=o.b.me.writes
+  assert.deepEqual(o.b.cloud.state.asks,{});assert.equal(await o.b.cloud.choose(1,'mine'),false);assert.equal(o.b.me.writes,n)
+})
+test('keeping both never covers a career that has just appeared in the free place',async()=>{
+  const {g,a,b}=await one(5);b.disk.set('k1',save('B',9));b.disk.delete('ot.cloud57');await b.cloud.start()
+  a.disk.set('k2',save('New',2));const jobs=[a.cloud.sync(),b.cloud.choose(1,'both'),b.cloud.news()];await Promise.all(jobs);await b.cloud.news();await a.cloud.news();await b.cloud.news()
+  const all=[...[1,2,3].map(i=>b.disk.get('k'+i)),...[1,2,3].map(i=>g.accounts.x.get('career.'+i)?.text),...[1,2,3].map(i=>a.disk.get('k'+i))]
+  for(const t of [save('B',9),save('Jan',5),save('New',2)])assert.ok(all.includes(t),t)
+  assert.equal(a.disk.get('k2'),save('New',2))
+})
+test('the gallery keeps a career that ended during the copy, an unread copy, and rests afterwards',async()=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone');a.disk.set('ot.gallery','['+save('A',300)+']');await a.cloud.start()
+  b.disk.set('k1',save('B',400));b.me.during=()=>{b.me.during=null;b.disk.delete('k1');b.disk.set('ot.gallery','['+save('B',400)+']')};await b.cloud.start()
+  assert.deepEqual(JSON.parse(b.disk.get('ot.gallery')).map(p=>p.name).sort(),['A','B'])
+  await a.cloud.news();await b.cloud.news();const n=a.me.writes+b.me.writes;for(let i=0;i<4;i++){await a.cloud.news();await b.cloud.news()}assert.equal(a.me.writes+b.me.writes,n)
+  const c=g.phone('new one'),cell=g.accounts.x.get('gallery');g.accounts.x.set('gallery',{head:cell.head,text:''});await c.cloud.start();assert.equal(c.me.writes,0)
 })
