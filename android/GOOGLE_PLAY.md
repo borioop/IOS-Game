@@ -150,6 +150,8 @@ Kroki 1–4 zrobione 28 grudnia 2026 (wiadomość o zgodzie według właściciel
 
 ### Prowizja 15%
 
+**Zrobione 29 grudnia 2026:** grupa kont utworzona, bez innych kont, opłata 15% aktywna. Profil płatności i konto bankowe też są zweryfikowane. Poniżej zostaje opis na przyszłość.
+
 Google bierze 15% od pierwszego miliona dolarów rocznie, ale trzeba się zapisać: **Zarządzaj kontem → Szczegóły konta → Powiązane konta dewelopera → Utwórz grupę kont** (nazwa dewelopera, bez innych kont), a potem na tej samej stronie zapis do opłaty 15% i zgoda na warunki. Potrzebny jest profil płatności. Od 30 czerwca 2026 w Europie, Wielkiej Brytanii i USA składa się na to 10% opłaty za usługę i 5% za płatność. Źródła: https://support.google.com/googleplay/android-developer/answer/10627869 i https://support.google.com/googleplay/android-developer/answer/16954621
 
 ## 8. Test zamknięty, 14 dni (TY)
