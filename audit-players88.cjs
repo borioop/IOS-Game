@@ -9,7 +9,9 @@ const rig=block('  function path(points','  function wornGrass')+block('  functi
  try{
  const page=await browser.newPage()
  page.on('console',m=>console.log(m.text()))
- await page.evaluate(rig=>{
+ const hub=fs.readFileSync('hub.mjs','utf8')
+ const palette=key=>JSON.parse(hub.split('const '+key+'=')[1].split(']')[0].replaceAll("'",'"')+']')
+ await page.evaluate(({rig,skins,hairs})=>{
  const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{willReadFrequently:true})
  const tau=2*Math.PI,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),duel=false,zoom=41,magnify=()=>1,project=()=>[0,0],recorded=true
  let angle,time,hero,state
@@ -19,16 +21,29 @@ const rig=block('  function path(points','  function wornGrass')+block('  functi
  const cols=9,rows=detail?1:motion?5:7
  canvas.width=sweep?96:cols*132;canvas.height=sweep?164:rows*196
  c.lineCap=c.lineJoin='round'
- const pose=(cut,beard,deg,row,x,y,scale)=>{
+ const pose=(cut,beard,deg,row,x,y,scale,custom={})=>{
    c.save();c.translate(x,y);c.scale(scale,scale)
    angle=deg*Math.PI/180;time=.105
    hero={team:'home',number:10,vx:row===1?4:0,vy:0,x:0,y:0,slide:row===4?.65:0}
    state={phase:row===3?'end':'flight',finish:row===3,kicker:row===2?hero:null,kickTime:0,kickKind:'shot',strike:'drive',
      kit:{home:'#1b65ca',homeTrim:'#ffd227',styles:[1,0]},
-     appearance:{skin:'#edab76',hair:'#301e23',cut,beard,ink:[0,1,2,3],bands:true,boots:'#dcff44'}}
+     appearance:{skin:'#edab76',hair:'#301e23',cut,beard,ink:[0,1,2,3],bands:true,boots:'#dcff44',...custom}}
    draw(hero);c.restore()
  }
  if(sweep){
+   // Every toggle must visibly affect a front view, even on dark skin.
+   for(const skin of skins)for(const hair of hairs){
+     const sample=custom=>{
+       c.clearRect(0,0,96,164)
+       pose(0,0,180,0,48,140,1.1,{skin,hair,ink:[],boots:null,bands:false,...custom})
+       return c.getImageData(0,0,96,164).data
+     }
+     const plain=sample({})
+     for(const change of [{bands:true},{boots:'#dcff44'},...[0,1,2,3].map(i=>({ink:[i]})),{beard:1},{beard:2},{beard:3},{cut:6}]){
+       if(!sample(change).some((v,i)=>v!==plain[i]))throw Error('Invisible '+JSON.stringify({skin,hair,change}))
+     }
+   }
+   console.log(skins.length*hairs.length,'palette combinations')
    let count=0
    for(let cut=0;cut<7;cut++)for(let beard=0;beard<4;beard++)for(let deg=0;deg<360;deg++){
      c.clearRect(0,0,96,164);pose(cut,beard,deg,deg%5,48,140,1.1)
@@ -63,7 +78,7 @@ const rig=block('  function path(points','  function wornGrass')+block('  functi
  }
  return canvas.toDataURL().split(',')[1]
  }
- },rig)
+ },{rig,skins:palette("complexions"),hairs:palette("hairColors")})
  for(const motion of [false,true])fs.writeFileSync(out+'/'+(motion?'motion':'looks')+'.png',Buffer.from(await page.evaluate(m=>sheet(m,false),motion),'base64'))
  fs.writeFileSync(out+'/detail.png',Buffer.from(await page.evaluate(()=>sheet(false,false,true)),'base64'))
  console.log(await page.evaluate(()=>sheet(false,true)),'frames')
