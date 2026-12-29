@@ -61,6 +61,8 @@
 
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admob}" />
         <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/games_app" />
+        <!-- Without a profile in Play Games the window of Google waits for a tap in Settings. -->
+        <meta-data android:name="com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION" android:value="true" />
         <!-- The advert library starts with the first advert, not with the game. -->
         <meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION" android:value="true" />
         <meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING" android:value="true" />

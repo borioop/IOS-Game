@@ -104,7 +104,7 @@ class Bridge(
     private suspend fun phone(order: JSONObject): Any? = when (order.optString("do")) {
         "cloud.start", "cloud.heads" -> play.heads(name())
         "cloud.read" -> play.read(order.getString("key"))
-        "cloud.write" -> play.write(order.getString("key"), order.getString("head"), order.getString("text"))
+        "cloud.write" -> play.write(order.getString("key"), order.getString("head"), order.getString("text"), order.optLong("over"))
         "center.start" -> play.start(news("ot-center"), news("ot-cloud"))
         "center.open" -> play.open(order.optString("place"))
         "center.report" -> play.report(order.optJSONObject("achievements"), order.optJSONObject("scores"))

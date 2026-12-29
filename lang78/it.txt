@@ -5971,6 +5971,8 @@ Otwórz|Apri
 Google Play|Google Play
 Gry Google Play|Google Play Giochi
 Zaloguj się w Grach Google Play|Accedi a Google Play Giochi
+Zaloguj się, a kopia twoich karier trafi na twoje konto Google.|Accedi e una copia delle tue carriere verrà salvata nel tuo account Google.
+Sprawdzam kopię…|Controllo della copia…
 Zapis w Google Play|Salva su Google Play
 Gram zapisem z Google Play|Gioca con quello di Google Play
 Wczytano nowszy zapis z Google Play|Caricato un salvataggio più recente da Google Play

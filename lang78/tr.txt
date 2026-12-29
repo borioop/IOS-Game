@@ -5971,6 +5971,8 @@ Otwórz|Aç
 Google Play|Google Play
 Gry Google Play|Google Play Oyunlar
 Zaloguj się w Grach Google Play|Google Play Oyunlar’a giriş yap
+Zaloguj się, a kopia twoich karier trafi na twoje konto Google.|Giriş yap, kariyerlerinin bir kopyası Google hesabına kaydedilsin.
+Sprawdzam kopię…|Kopya kontrol ediliyor…
 Zapis w Google Play|Google Play’e kayıt
 Gram zapisem z Google Play|Google Play kaydıyla oyna
 Wczytano nowszy zapis z Google Play|Google Play’deki daha yeni kayıt yüklendi

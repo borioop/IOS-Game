@@ -5971,6 +5971,8 @@ Otwórz|Öffnen
 Google Play|Google Play
 Gry Google Play|Google Play Spiele
 Zaloguj się w Grach Google Play|Bei Google Play Spiele anmelden
+Zaloguj się, a kopia twoich karier trafi na twoje konto Google.|Melde dich an, dann landet ein Backup deiner Karrieren in deinem Google-Konto.
+Sprawdzam kopię…|Backup wird geprüft…
 Zapis w Google Play|Speichern in Google Play
 Gram zapisem z Google Play|Stand aus Google Play spielen
 Wczytano nowszy zapis z Google Play|Neuerer Spielstand aus Google Play geladen

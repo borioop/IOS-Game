@@ -50,7 +50,7 @@ import {report57} from './center57.mjs'
 import {dot86,fresh86,look86} from './fresh86.mjs'
 import {bonus62,day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
-import {names71,large71} from './phone71.mjs'
+import {names71,large71,droid71} from './phone71.mjs'
 import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
 import {nationId83,zone83,rule83,ahead83,groups84} from './tour83.mjs'
 import {guests83,codes83,zones83,zoneNames83} from './nations83.mjs'
@@ -216,6 +216,8 @@ let center57='off',nudge57='ask',timer57=0,told57=''
 // A career on the screen is replaced only from its own calm hub.
 const calm57=i=>i!==slot||demo||page!=='new'&&!root.hidden&&!practice&&(!c||c.stage==='hub'&&!c.event&&c.seed==null)
 const cloud=phone&&cloud57({ask:phone,store,key,free:()=>[1,2,3].find(i=>!store().getItem(key(i))),told(what,i){
+  // A different account has none of the achievements yet.
+  if(what==='who'){store().removeItem('ot.center57');tell57();return}
   if(what!=='take'||i!==slot||demo)return
   c=read(key(slot));page='home';told57=names71().newer
 }})
@@ -243,7 +245,8 @@ async function buy63(id){
 async function sync57(news){
   if(!cloud)return
   await (news?cloud.news(calm57):cloud.sync(calm57))
-  if(told57||root.hidden!==true&&(page==='settings'||page==='home'&&copies57now()))draw()
+  if(told57||root.hidden!==true&&page==='home'&&copies57now())draw()
+  else if(root.hidden!==true&&page==='settings'){const y=stay65();draw();y()}
 }
 function later57(){
   if(cloud&&!timer57)timer57=setTimeout(()=>{timer57=0;sync57()},20000)
@@ -310,7 +313,10 @@ async function allow57(){
 async function phoneStart57(){
   if(!phone)return
   addEventListener('ot-cloud',()=>sync57(true))
-  addEventListener('ot-center',e=>{if(e.detail===center57)return;center57=e.detail;tell57();if(['settings','profile'].includes(page)&&!root.hidden)draw()})
+  addEventListener('ot-center',e=>{if(e.detail===center57)return;center57=e.detail;tell57()
+    // On Android the copies are looked for only now.
+    if(center57==='on'&&cloud.state.works===false&&droid71())cloud.state.works=null
+    if(['settings','profile'].includes(page)&&!root.hidden){const y=stay65();draw();y()}})
   document.addEventListener('visibilitychange',async()=>{
     if(document.hidden){cloud.sync(calm57);plan57now();card68()}
     else{phone('nudge.clear');nudge57=await phone('nudge.state')||nudge57;sync57(true);ask64()}
@@ -320,9 +326,12 @@ async function phoneStart57(){
   nudge57=await phone('nudge.state')||nudge57
   center57=await phone('center.start')||center57
   tell57()
+  const now=()=>{if(['settings','profile'].includes(page)&&!root.hidden&&!document.querySelector('dialog')){const y=stay65();draw();y()}}
+  now()
   addEventListener('ot-store',()=>store63.look())
   store63.start()
   await cloud.start(calm57)
+  now()
   if(told57||copies57now()||page==='home'&&c?.stage==='hub'&&!root.hidden)draw()
 }
 function example(){

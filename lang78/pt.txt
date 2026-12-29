@@ -5972,6 +5972,8 @@ Otwórz|Abrir
 Google Play|Google Play
 Gry Google Play|Google Play Games
 Zaloguj się w Grach Google Play|Entre no Google Play Games
+Zaloguj się, a kopia twoich karier trafi na twoje konto Google.|Entre e uma cópia das suas carreiras vai para a sua conta Google.
+Sprawdzam kopię…|Verificando a cópia…
 Zapis w Google Play|Salvar no Google Play
 Gram zapisem z Google Play|Jogar com a do Google Play
 Wczytano nowszy zapis z Google Play|Versão mais recente carregada do Google Play

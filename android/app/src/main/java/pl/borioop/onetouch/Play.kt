@@ -7,6 +7,8 @@ import com.google.android.gms.games.PlayGames
 import com.google.android.gms.games.SnapshotsClient
 import com.google.android.gms.games.snapshot.SnapshotMetadataChange
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -37,8 +39,13 @@ class Play(private val host: Activity) {
     suspend fun start(center: (String) -> Unit, cloud: (String) -> Unit): String {
         this.center = center
         this.cloud = cloud
-        if (exists) signed = ask { PlayGames.getGamesSignInClient(host).isAuthenticated.await().isAuthenticated } == true
+        look()
         return state
+    }
+
+    // Google signs the player in on its own and tries again when it did not work.
+    private suspend fun look() {
+        if (exists && !signed && ask { PlayGames.getGamesSignInClient(host).isAuthenticated.await().isAuthenticated } == true) signed = true
     }
 
     suspend fun open(place: String): String {
@@ -81,11 +88,19 @@ class Play(private val host: Activity) {
 
     private var kept = mapOf<String, Pair<String, ByteArray>>()
 
+    // One at a time: a list is never older than a write that already has its answer.
+    private val turn = Mutex()
+
     suspend fun heads(device: String): JSONObject {
         if (!exists) return JSONObject().put("none", true)
-        val found = if (signed) load() else null
-        if (found != null) kept = found
-        return JSONObject().put("works", found != null).put("device", device)
+        // The page asks on every return to the game, so a later sign-in is found here.
+        if (!signed) {
+            look()
+            if (signed) center?.invoke(state)
+        }
+        val found = if (signed) turn.withLock { load()?.also { kept = it } } else null
+        val who = if (found != null) ask { PlayGames.getPlayersClient(host).currentPlayerId.await() } else null
+        return JSONObject().put("works", found != null).put("device", device).putOpt("who", who)
             .put("heads", JSONObject().apply { found?.forEach { (key, one) -> put(key, one.first) } })
     }
 
@@ -96,8 +111,9 @@ class Play(private val host: Activity) {
         }
     }
 
-    // An empty text is a note that the career has ended: only the head stays.
-    suspend fun write(key: String, head: String, text: String): String {
+    // An empty text is a note that the career has ended: only the head stays. `over` is the
+    // time of the copy the page wants to replace, 0 when it knows of none.
+    suspend fun write(key: String, head: String, text: String, over: Long): String {
         if (!signed) return "failed"
         val body = withContext(Dispatchers.Default) {
             if (text.isEmpty()) ByteArray(0)
@@ -105,16 +121,22 @@ class Play(private val host: Activity) {
         }
         val top = head.toByteArray()
         if (body.size + top.size > LIMIT) return "full"
-        val done = ask {
-            val client = PlayGames.getSnapshotsClient(host)
-            val one = client.open(key, true, SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED).await().data ?: return@ask false
-            one.snapshotContents.writeBytes(ByteBuffer.allocate(4 + top.size + body.size).putInt(top.size).put(top).put(body).array())
-            client.commitAndClose(one, SnapshotMetadataChange.Builder().setDescription(title(head)).build()).await()
-            true
+        return turn.withLock {
+            val word = ask {
+                val client = PlayGames.getSnapshotsClient(host)
+                val one = client.open(key, true, SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED).await().data ?: return@ask "failed"
+                // Another device was faster. The page looks again and asks the player.
+                if (time(split(one.snapshotContents.readFully())?.first) != over) {
+                    client.discardAndClose(one).await()
+                    return@ask "other"
+                }
+                one.snapshotContents.writeBytes(ByteBuffer.allocate(4 + top.size + body.size).putInt(top.size).put(top).put(body).array())
+                client.commitAndClose(one, SnapshotMetadataChange.Builder().setDescription(title(head)).build()).await()
+                "ok"
+            }
+            if (word == "ok") kept = kept + (key to (head to body))
+            word ?: "failed"
         }
-        if (done != true) return "failed"
-        kept = kept + (key to (head to body))
-        return "ok"
     }
 
     private suspend fun load(): Map<String, Pair<String, ByteArray>>? = ask {
@@ -125,12 +147,19 @@ class Play(private val host: Activity) {
             val one = client.open(key, false, SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED).await().data
             val all = one?.snapshotContents?.readFully()
             if (one != null) client.discardAndClose(one)
-            if (all == null || all.size < 4) return@mapNotNull null
-            val size = ByteBuffer.wrap(all).int
-            if (size !in 0..all.size - 4) null
-            else key to (String(all, 4, size, Charsets.UTF_8) to all.copyOfRange(4 + size, all.size))
+            split(all)?.let { key to it }
         }.toMap()
     }
+
+    // The head and the career of one saved game, null when it is new or broken.
+    private fun split(all: ByteArray?): Pair<String, ByteArray>? {
+        if (all == null || all.size < 4) return null
+        val size = ByteBuffer.wrap(all).int
+        if (size !in 0..all.size - 4) return null
+        return String(all, 4, size, Charsets.UTF_8) to all.copyOfRange(4 + size, all.size)
+    }
+
+    private fun time(head: String?) = head?.let { runCatching { JSONObject(it).optLong("at") }.getOrNull() } ?: 0L
 
     // What Google shows next to the saved game.
     private fun title(head: String) = runCatching {

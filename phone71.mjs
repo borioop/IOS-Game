@@ -6,7 +6,7 @@ export const droid71=()=>!!now()
 // Has the player set large letters in the settings of Android? Null: ask the page.
 export const large71=()=>now()?.large??null
 export const names71=()=>now()?
- {store:'Google Play',cloud:'Google Play',center:'Gry Google Play',login:'Zaloguj się w Grach Google Play',device:'Android',
+ {store:'Google Play',cloud:'Google Play',center:'Gry Google Play',login:'Zaloguj się w Grach Google Play',signin:'Zaloguj się, a kopia twoich karier trafi na twoje konto Google.',device:'Android',
   save:'Zapis w Google Play',from:'Gram zapisem z Google Play',newer:'Wczytano nowszy zapis z Google Play',away:'Zapis z Google Play jest teraz niedostępny',
   sleeps:'Google Play jest teraz niedostępne. Gra zapisuje się na urządzeniu.',full:'W Google Play zabrakło miejsca na wszystkie kariery.',
   pending:'Zakup czeka na płatność albo zgodę rodzica. Potem dopiszemy go do kariery.',none:'Na tym koncie Google nie ma zakupów do przywrócenia.',lost:'Nie udało się połączyć z Google Play.',

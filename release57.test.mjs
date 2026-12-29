@@ -144,3 +144,66 @@ test('a gallery that does not fit keeps the first records and is not sent again'
   assert.equal(JSON.parse(w.cells.get('gallery').text).length,2);assert.equal(writes,1)
   await a.cloud.sync();await a.cloud.news();assert.equal(writes,1);assert.equal(JSON.parse(a.disk.get('ot.gallery')).length,4)
 })
+// Google Play: nothing tells a phone about a copy from another device, a list of copies
+// takes a while, and a write says 'other' when a different copy than expected lies there.
+function google(){
+  const accounts={x:new Map(),y:new Map()}
+  return {accounts,phone(device){
+    const disk=new Map(),store=()=>({getItem:k=>disk.get(k)??null,setItem:(k,v)=>{disk.set(k,v)},removeItem:k=>{disk.delete(k)}}),news=[],me={who:'x',asked:0}
+    let turn=Promise.resolve(),t=0
+    const line=work=>turn=turn.then(async()=>{await new Promise(r=>setTimeout(r,3));return work()})
+    const ask=(what,o={})=>line(()=>{
+      const cells=accounts[me.who]
+      if(what==='cloud.start'||what==='cloud.heads'){me.asked++;return {works:true,device,who:me.who,heads:Object.fromEntries([...cells].map(([k,v])=>[k,v.head]))}}
+      if(what==='cloud.read')return cells.get(o.key)?.text
+      if((cells.has(o.key)?JSON.parse(cells.get(o.key).head).at:0)!==o.over&&!me.odd)return 'other'
+      if(me.odd)return 'other'
+      cells.set(o.key,{head:o.head,text:o.text});return 'ok'
+    })
+    const cloud=cloud57({ask,store,key:i=>'k'+i,free:()=>[1,2,3].find(i=>!disk.get('k'+i)),now:()=>++t*10+device.length,told:(...a)=>news.push(a)})
+    return {disk,cloud,news,me}
+  }}
+}
+test('Android: a device that has not looked for a while asks instead of covering a newer copy',async()=>{
+  const g=google(),tablet=g.phone('tablet'),phone=g.phone('phone')
+  tablet.disk.set('k1',save('Jan',10));await tablet.cloud.start();await phone.cloud.start();assert.equal(phone.disk.get('k1'),save('Jan',10))
+  phone.disk.set('k1',save('Jan',15));await phone.cloud.sync()
+  tablet.disk.set('k1',save('Jan',11));await tablet.cloud.sync()
+  assert.equal(JSON.parse(g.accounts.x.get('career.1').text).played,15);assert.equal(tablet.cloud.state.asks[1].played,15);assert.equal(tablet.disk.get('k1'),save('Jan',11))
+  await phone.cloud.news();assert.equal(phone.disk.get('k1'),save('Jan',15));assert.deepEqual(phone.cloud.state.asks,{})
+  await tablet.cloud.choose(1,'mine');assert.equal(JSON.parse(g.accounts.x.get('career.1').text).played,11);assert.deepEqual(tablet.cloud.state.asks,{})
+})
+test('Android: the answer of the player meets a copy that is newer again',async()=>{
+  const g=google(),a=g.phone('tablet'),b=g.phone('phone')
+  a.disk.set('k1',save('A',5));await a.cloud.start();b.disk.set('k1',save('B',9));await b.cloud.start();assert.equal(b.cloud.state.asks[1].played,5)
+  a.disk.set('k1',save('A',6));await a.cloud.sync();await b.cloud.choose(1,'mine')
+  assert.equal(b.cloud.state.asks[1].played,6);assert.equal(JSON.parse(g.accounts.x.get('career.1').text).name,'A');assert.equal(b.disk.get('k1'),save('B',9))
+  await b.cloud.choose(1,'mine');assert.equal(JSON.parse(g.accounts.x.get('career.1').text).name,'B')
+})
+test('Android: leaving and coming back at once never brings the previous save back',async()=>{
+  const g=google(),a=g.phone('phone');a.disk.set('k1',save('A',1));a.disk.set('k2',save('B',1));await a.cloud.start()
+  for(let n=2;n<14;n++){
+    a.disk.set('k1',save('A',n));const jobs=n%2?[a.cloud.sync(),a.cloud.news()]:[a.cloud.news(),a.cloud.sync()]
+    if(n%3===0){await new Promise(r=>setTimeout(r,4));a.disk.set('k2',save('B',n));jobs.push(a.cloud.sync())}
+    await Promise.all(jobs);await a.cloud.sync()
+    assert.equal(a.disk.get('k1'),save('A',n));assert.equal(JSON.parse(g.accounts.x.get('career.1').text).played,n);assert.deepEqual(a.cloud.state.asks,{})
+  }
+  assert.deepEqual(a.news,[])
+})
+test('Android: another account asks, and a copy that never fits is not asked about for ever',async()=>{
+  const g=google(),old=g.phone('tablet'),a=g.phone('phone')
+  old.me.who='y';old.disk.set('k1',save('A',4));await old.cloud.start()
+  a.disk.set('k1',save('A',300));await a.cloud.start();assert.deepEqual(a.news,[])
+  a.me.who='y';await a.cloud.start();assert.equal(a.disk.get('k1'),save('A',300));assert.equal(a.cloud.state.asks[1].played,4);assert.deepEqual(a.news,[['who']])
+  a.me.who='x';await a.cloud.start();assert.deepEqual(a.cloud.state.asks,{});assert.equal(a.disk.get('k1'),save('A',300))
+  a.me.odd=true;a.me.asked=0;a.disk.set('k1',save('A',301));await a.cloud.sync();assert.equal(a.me.asked,1);assert.equal(a.disk.get('k1'),save('A',301))
+})
+test('Android: a player who is not signed in is told to sign in, with the button right there',()=>{
+  const btn=(id,t)=>'<b '+id+'>'+t+'</b>',toggle=(id,t,on)=>id+on,cloud=(works,on=true)=>({on:()=>on,state:{works,none:false,asks:{},last:0}}),show=(c,center)=>phonePanel57({cloud:c,center,nudge:'on'},0,{btn,toggle})
+  try{
+    globalThis.otPhone71={large:false}
+    assert.match(show(cloud(false),'login'),/cloud57true.*trafi na twoje konto Google.*center57login.*nudge57/s);assert.equal(show(cloud(false),'login').split('center57login').length,2);assert.ok(!show(cloud(false),'login').includes('niedostępne'))
+    assert.match(show(cloud(false,false),'login'),/tylko na tym urządzeniu.*nudge57.*center57login/s);assert.match(show(cloud(false),'on'),/niedostępne/);assert.match(show(cloud(null),'on'),/Sprawdzam kopię…/)
+  }finally{delete globalThis.otPhone71}
+  assert.match(show(cloud(false),'login'),/iCloud jest teraz niedostępny.*nudge57.*center57login/s)
+})

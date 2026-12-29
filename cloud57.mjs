@@ -41,8 +41,9 @@ export function merge57(mine,theirs){
 export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
  const note=()=>{try{return JSON.parse(store().getItem('ot.cloud57'))||{}}catch{return {}}}
  const keep=n=>store().setItem('ot.cloud57',JSON.stringify(n))
- const at='career.',state={works:false,none:false,device:names71().device,asks:{},full:false,last:0}
- let heads={},busy=false,again=false
+ const at='career.',state={works:null,none:false,device:names71().device,asks:{},full:false,last:0}
+ // behind: another device has written since these heads were read.
+ let heads={},busy=false,again=false,behind=false
  const local=i=>store().getItem(key(i))
  const base=(i,sum)=>{const n=note();n.base={...n.base,[i]:sum};if(sum==null)delete n.base[i];keep(n)}
  const read=text=>{try{const p=JSON.parse(text);return Array.isArray(p?.ability)&&p.stage?p:null}catch{return null}}
@@ -50,8 +51,10 @@ export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
   const sum=text?sum57(text):null,p=text?read(text):null
   if(text&&!p)return
   const head={...head57(p,sum,now(),state.device),...(text?{}:{was:heads[at+i]?.sum})}
-  const r=await ask('cloud.write',{key:at+i,head:JSON.stringify(head),text:text||''})
+  // `over` names the copy this one replaces. Android answers 'other' when a different one lies there.
+  const r=await ask('cloud.write',{key:at+i,head:JSON.stringify(head),text:text||'',over:heads[at+i]?.at||0})
   state.full=r==='full'
+  if(r==='other')behind=true
   if(r!=='ok')return
   heads[at+i]=head;base(i,sum);state.last=now()
  }
@@ -74,11 +77,13 @@ export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
   let some=all.map(slim57),r
   const there=heads.gallery?.ids||[]
   if(there.every((x,i)=>x===same(all[i]))&&(there.length===all.length||note().gallery===all.length))return
-  do{const ids=some.map(same);r=await ask('cloud.write',{key:'gallery',head:JSON.stringify({ids,at:now()}),text:JSON.stringify(some)});if(r==='ok')heads.gallery={ids};some=some.slice(0,Math.floor(some.length/2))}while(r==='full'&&some.length)
+  do{const head={ids:some.map(same),at:now()};r=await ask('cloud.write',{key:'gallery',head:JSON.stringify(head),text:JSON.stringify(some),over:heads.gallery?.at||0});if(r==='ok')heads.gallery=head;some=some.slice(0,Math.floor(some.length/2))}while(r==='full'&&some.length)
+  if(r==='other')behind=true
   if(r==='ok')keep({...note(),gallery:all.length})
  }
  // `open(i)` is false while a match or a scene of this career is on the screen.
- async function sync(open=()=>true){
+ // `fresh`: the heads have just been read again, so one more surprise waits for the next time.
+ async function sync(open=()=>true,fresh=false){
   if(note().off||!state.works)return
   if(busy){again=true;return}
   busy=true
@@ -97,10 +102,18 @@ export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
    }
    await gallery()
   }catch{}
+  const look=behind&&!fresh
+  behind=false
+  if(look)try{learn(await ask('cloud.heads'))}catch{}
   busy=false
-  if(again){again=false;return sync(open)}
+  if(look||again){again=false;return sync(open,look)}
  }
- const learn=r=>{state.works=!!r?.works;state.none=!!r?.none;state.device=r?.device||state.device;heads={};for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}}
+ const learn=r=>{
+  state.works=!!r?.works;state.none=!!r?.none;state.device=r?.device||state.device;heads={}
+  // The copies of another account have nothing in common with what this phone sent before.
+  if(r?.who){const who=sum57(r.who),n=note();if(n.who!==who){if(n.who){delete n.base;delete n.gallery}keep({...n,who});if(n.who)told('who')}}
+  for(const [k,v] of Object.entries(r?.heads||{}))try{heads[k]=JSON.parse(v)}catch{}
+ }
  return {state,
   on:()=>!note().off,
   turn(on){const n=note();if(on)delete n.off;else n.off=true;keep(n)},
@@ -124,6 +137,7 @@ export function cloud57({ask,store,key,free,now=()=>Date.now(),told=()=>{}}){
     }else put(i,copy)
    }
    delete state.asks[i]
+   if(behind)await sync(()=>false)
    return true
   }
  }

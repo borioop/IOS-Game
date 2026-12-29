@@ -18,14 +18,16 @@ export function copies57(i,mine,theirs,free,now,{esc,btn}){
   (free?btn('copy57both','Zachowaj oba'):''))+(free&&!theirs.gone?'<p>Drugi zapis trafi wtedy na wolne miejsce. Znajdziesz go w ustawieniach.</p>':'')
 }
 export function phonePanel57({cloud,center,nudge,quiet},now,{btn,toggle}){
+ // On Android the copies need the same account as the achievements.
+ const signin=center==='login'&&names71().signin,here=signin&&cloud&&!cloud.state.none&&cloud.on()
  let html='<h3>Twój telefon</h3>'
  if(cloud&&!cloud.state.none){
   const s=cloud.state,on=cloud.on(),asks=Object.keys(s.asks)
-  html+=toggle('cloud57',names71().save,on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':!s.works?names71().sleeps:s.full?names71().full:s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+
+  html+=toggle('cloud57',names71().save,on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':signin?signin:s.works===null?'Sprawdzam kopię…':!s.works?names71().sleeps:s.full?names71().full:s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+(here?centerPanel57(center,btn):'')+
    asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')
  }
  html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
- return html+centerPanel57(center,btn)
+ return html+(here?'':centerPanel57(center,btn))
 }
 export const centerPanel57=(center,btn)=>center==='on'?'<div class="center57">'+btn('center57awards','Osiągnięcia<small>'+names71().center+'</small>')+btn('center57scores','Rankingi<small>'+names71().center+'</small>')+'</div>':center==='login'?btn('center57login',names71().login):''
 // Asked once, when there is something worth a reminder.

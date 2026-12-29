@@ -5973,6 +5973,8 @@ Abrir
 Google Play
 Google Play Juegos
 Inicia sesión en Google Play Juegos
+Inicia sesión y una copia de tus carreras se guardará en tu cuenta de Google.
+Comprobando la copia…
 Guardar en Google Play
 Jugar con la de Google Play
 Se ha cargado una partida más reciente de Google Play
@@ -12727,6 +12729,8 @@ Abrir
 Google Play
 Google Play Games
 Entre no Google Play Games
+Entre e uma cópia das suas carreiras vai para a sua conta Google.
+Verificando a cópia…
 Salvar no Google Play
 Jogar com a do Google Play
 Versão mais recente carregada do Google Play
@@ -19476,6 +19480,8 @@ Ansehen
 Google Play
 Google Play Spiele
 Bei Google Play Spiele anmelden
+Melde dich an, dann landet ein Backup deiner Karrieren in deinem Google-Konto.
+Backup wird geprüft…
 Speichern in Google Play
 Stand aus Google Play spielen
 Neuerer Spielstand aus Google Play geladen
@@ -26238,6 +26244,8 @@ Ouvrir
 Google Play
 Google Play Jeux
 Connecte-toi à Google Play Jeux
+Connecte-toi et une copie de tes carrières ira dans ton compte Google.
+Vérification de la copie…
 Sauvegarde Google Play
 Jouer celle de Google Play
 Une sauvegarde Google Play plus récente a été chargée
@@ -33007,6 +33015,8 @@ Apri
 Google Play
 Google Play Giochi
 Accedi a Google Play Giochi
+Accedi e una copia delle tue carriere verrà salvata nel tuo account Google.
+Controllo della copia…
 Salva su Google Play
 Gioca con quello di Google Play
 Caricato un salvataggio più recente da Google Play
@@ -39757,6 +39767,8 @@ Openen
 Google Play
 Google Play Games
 Inloggen bij Google Play Games
+Log in en er komt een kopie van je carrières in je Google-account.
+Kopie wordt gecontroleerd…
 Opslaan in Google Play
 De Google Play-versie spelen
 Nieuwere versie uit Google Play geladen
@@ -46579,6 +46591,8 @@ Aç
 Google Play
 Google Play Oyunlar
 Google Play Oyunlar’a giriş yap
+Giriş yap, kariyerlerinin bir kopyası Google hesabına kaydedilsin.
+Kopya kontrol ediliyor…
 Google Play’e kayıt
 Google Play kaydıyla oyna
 Google Play’deki daha yeni kayıt yüklendi
@@ -53499,6 +53513,8 @@ Buka
 Google Play
 Google Play Games
 Masuk ke Google Play Games
+Masuk, dan salinan kariermu akan tersimpan di akun Google-mu.
+Memeriksa salinan…
 Simpan ke Google Play
 Pakai simpanan Google Play
 Simpanan yang lebih baru dari Google Play telah dimuat

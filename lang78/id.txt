@@ -5971,6 +5971,8 @@ Otwórz|Buka
 Google Play|Google Play
 Gry Google Play|Google Play Games
 Zaloguj się w Grach Google Play|Masuk ke Google Play Games
+Zaloguj się, a kopia twoich karier trafi na twoje konto Google.|Masuk, dan salinan kariermu akan tersimpan di akun Google-mu.
+Sprawdzam kopię…|Memeriksa salinan…
 Zapis w Google Play|Simpan ke Google Play
 Gram zapisem z Google Play|Pakai simpanan Google Play
 Wczytano nowszy zapis z Google Play|Simpanan yang lebih baru dari Google Play telah dimuat
