@@ -40,7 +40,7 @@ import {styles47,steps47,level47} from './form47.mjs'
 import {todo51,wait62} from './todo51.mjs'
 import {gauges67,joy67} from './gauge67.mjs'
 import {legal51} from './legal51.mjs'
-import {studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
+import {shoe63,studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} from './ads46.mjs'
 import {phone57} from './phone57.mjs'
 import {cloud57,head57,sure57} from './cloud57.mjs'
@@ -572,13 +572,14 @@ const growth87=()=>chapter33(['rozwoj','','Rozwój','Poziom gwiazdy, zdrowie i s
 function profile63(){
   enter86()
   const chapters=[
-    ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c,at86.new.titles,tag86)],
+    ['wyglad','Wygląd','Wygląd','Fryzura, zarost i tatuaże',salon48()],
+    ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',card361(c,badge(c),starRating(c))+traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c,at86.new.titles,tag86)],
     ['ludzie','Historia','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()+shirtsPanel48()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
     ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
     ['gablota','Medale','Gablota i medale','Trofea, wyróżnienia i osiągnięcia',trophyRoom28()+panorama('osiagniecia','Osiągnięcia','Kolekcja','minor collection')+centerPanel57(center57,btn)+trophiesPanel(c)]
   ].filter(x=>x[4])
-  return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major',(title43(c)?'<div class="title43">'+title43(c)+'</div>':'')+'<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+card361(c,badge(c),starRating(c))+chapters33('Działy profilu',chapters,at86.part)
+  return chapters33('Działy profilu',chapters,at86.part)
 }
 const fold63=(pic,title,sub,body)=>'<section class="people21"><details><summary>'+panorama(pic,title,sub,'cast24')+'</summary>'+body+'</details></section>'
 const sign33=Object.fromEntries(Object.entries({
@@ -1537,16 +1538,30 @@ function life64(){
     ['sztab','Sztab','Sztab i sponsorzy','Ludzie, którzy pracują na twoją karierę',shelf('Sponsorzy','Sztab')],
     ['majatek','Majątek','Majątek','Rzeczy, auta i domy, które zostają z tobą',(news.length?'<p class="fresh68"><b>Nowe w sezonie '+c.season+'</b> '+news.slice(0,4).join(' · ')+(news.length>4?' · i jeszcze '+(news.length-4):'')+'</p>':'')+shelf('Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo')],
     ['firmy','Firmy','Twoje firmy','Zarabiają co sezon, także po końcu kariery',c.world?firmsPanel35(c):''],
-    ['wyglad','Wygląd','Wygląd','Fryzura, zarost i tatuaże',salon48()],
     ['sklep','Sklep','Sklep','One Touch Pro i pieniądze do gry',store63&&!demo?shopPage63(c,store63,{art:art36,esc,polish:lang()==='pl'}):'']
   ].filter(x=>x[4])
 }
 function salon48(){
-  const l=look48(c),chips=(kind,names,on)=>'<div class="seg47 plan48" role="group">'+names.map((s,i)=>'<button type="button" data-id="style48'+kind+i+'" aria-pressed="'+on(i)+'">'+s+'</button>').join('')+'</div>'
-  return '<section class="salon48"><div class="head48" style="--skin:'+(c.skin||complexions[1])+';--hair:'+(c.hair||hairColors[0])+'">'+face48(l)+'<div><small>Wygląd</small><strong>'+cuts48[l.cut]+'</strong><span>'+beards48[l.beard]+(l.ink.length?' · Tatuaże: '+l.ink.length:'')+'</span></div></div>'+
-    '<div class="card48 '+art36('fryzjer')+'"><strong>Fryzjer</strong><b>'+cashLabel(barber48(c))+'</b></div>'+chips('cut',cuts48,i=>l.cut===i)+chips('beard',beards48,i=>l.beard===i)+
-    '<div class="tint48" role="group" aria-label="Kolor włosów">'+hairColors.map((h,i)=>'<button type="button" data-id="style48hair'+i+'" aria-label="Kolor '+(i+1)+'" aria-pressed="'+((c.hair||hairColors[0])===h)+'"><i style="background:'+h+'"></i></button>').join('')+'</div>'+
-    '<div class="card48 '+art36('tatuaz')+'"><strong>Tatuażysta</strong><b>'+cashLabel(tattoo48(c))+'</b></div>'+chips('ink',inks48,i=>l.ink.includes(i))+'<p>Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.</p></section>'
+  return '<section class="studio88" data-studio88><div class="identity88"><strong translate="no">'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
+}
+let stopStudio88
+function setupStudio88(el){
+  const me=c.world?.me??0,[,home,homeTrim]=teamData[me]||['','#286be5','#fff']
+  const kit={home,homeTrim,styles:[me%4,1],away:'#ebefff',awayTrim:'#304060'}
+  const k=read('ot.colors')?kit44(kit):kit
+  return otStudio88.mount(el,{
+    player:{...look48(c),name:c.name.trim().split(/\s+/).pop().toUpperCase(),number:c.number,
+      skin:c.skin||complexions[1],hair:c.hair||hairColors[0],shirt:k.home,trim:k.homeTrim,pattern:k.styles[0],
+      pants:'#102743',boots:shoe63[c.shop?.wear||0],bands:c.shop?.bands63?.on,captain:c.world&&duties(c,false).captain},
+    choices:{cut:cuts48,hair:hairColors,beard:beards48,ink:inks48},
+    price:key=>key==='ink'?tattoo48(c):barber48(c),cashLabel,
+    available:()=>c.stage==='hub'&&c.seed==null&&!c.event,balance:()=>c.cash,
+    apply:changes=>{
+      for(const [key,value] of changes)style48(c,key,value)
+      collect(c);save()
+      const y=stay65();draw();y()
+    }
+  })
 }
 // v87: the shirts of the career. The surname and the number are printed on the shirt like in the
 // locker room, white with a dark edge, so they stay readable on every colour and pattern.
@@ -1734,6 +1749,7 @@ function fit84(){
   }
 }
 function draw(){
+  stopStudio88?.();stopStudio88=null
   if(at86&&at86.page!==page)at86=null
   keep44(c?.name)
   if(eve58===c&&c&&used37(c)){daily58('evening');save()}
@@ -1809,6 +1825,8 @@ function draw(){
   root.querySelector('nav .active')?.setAttribute('aria-current','page')
   root.querySelector('.clubNav .current')?.setAttribute('aria-current','page')
   for(const tab of root.querySelectorAll('.jump33 button'))tab.setAttribute('aria-controls','part-'+tab.dataset.part)
+  const studio=root.querySelector('[data-studio88]')
+  if(studio)stopStudio88=setupStudio88(studio)
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
   page44?.now()
   columns65(root)
@@ -1956,11 +1974,6 @@ root.onclick=e=>{
     box.querySelector('.primary').onclick=()=>{position48(c,n);save();box.close();const y=stay65();draw();y()}
     box.lastElementChild.onclick=()=>box.close()
     return
-  }
-  else if(id.startsWith('style48')){
-    const kind=id.slice(7).replace(/\d+$/,''),y=stay65()
-    if(style48(c,kind,kind==='hair'?hairColors[n]:n)){collect(c);save()}
-    draw();y();return
   }
   else if(/^(coin|big|contrast|colors)44/.test(id)){
     const [,k,v]=/^(\w+?)44(\w*)$/.exec(id)

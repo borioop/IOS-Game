@@ -4718,6 +4718,7 @@ function spawn(sys,e){
     case 'kick':
       flash(sys,e,e.volley?.55:.3+.2*p,.14,'#ffffff')
       if(e.volley)wave(sys,e,.9,.3,'#ffffffbb')
+      else if(e.contactKind==='shot'&&p>=.86&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)wave(sys,e,.78*p,.19,'#fff6ced9')
       if(on){
         blades(sys,e,Math.round(2+6*p),1+2*p)
         if(p>.6)dust(sys,{...e,z:.1},.3,.45)
@@ -4967,7 +4968,64 @@ function drawAir(sys,c,project){
   c.restore()
 }
 
-return {createFx,spawn,stepFx,frameWobble,drawGround,drawBadge33,drawAir}
+// A ribbon follows the sampled arc. Taper along its length, rather than a
+// screen-space axis, so the wake stays attached when the camera swings.
+function wake88(c,state,tip,project,radius,quiet){
+ const {power,kind,phase,trail,strike,strikeSpin}=state
+ if(!(power>=.74)||state.gone||state.ball.inNet||!(trail?.length>1)||
+    !['shot','header','volley'].includes(kind)||!['flight','out'].includes(phase))return
+ const points=trail.map(p=>project(p.x,p.y,p.z))
+ points.push(tip)
+ const n=points.length-1,spin=strike==='curl'?(Math.sign(strikeSpin)||1):0
+ const [fire,core]=spin?['#00a4ff','#79fff1']:kind==='volley'?['#ff3158','#ffbb81']:
+   strike==='loft'?['#7758ff','#bde3ff']:['#ff630c','#ffe384']
+ const force=Math.min(1,(power-.74)/.26),width=radius*(.68+.46*force)
+ const [x,y]=tip,span=Math.hypot(x-points[0][0],y-points[0][1])
+ if(span<radius*.8)return
+ const normals=points.map(([a,b],i)=>{
+   const [u,v]=points[Math.max(0,i-1)],[l,h]=points[Math.min(n,i+1)]
+   const k=width/(Math.hypot(h-v,l-u)||1)
+   return [(h-v)*k,(u-l)*k]
+ })
+ function edge(i,offset){
+   const [a,b]=points[i],[u,v]=normals[i]
+   c.lineTo(a+offset*u,b+offset*v)
+ }
+ function ribbon(size,color,opacity,side=0,start=0,end=n){
+   c.beginPath()
+   for(const sign of [1,-1])for(let j=start;j<=end;j++){
+     const i=sign>0?j:end+start-j,t=i/n
+     const w=side?Math.sin(Math.PI*(i-start)/(end-start)):t
+     edge(i,side*(1.48-.83*t)+spin*.38*Math.sin(t*Math.PI)+size*w*sign)
+   }
+   c.globalAlpha=opacity*alpha
+   c.fillStyle=color;c.fill()
+ }
+ const alpha=c.globalAlpha*Math.min(1,span/(radius*4))*(.48+.52*force)
+ c.save()
+ ribbon(1.05,fire,quiet?.42:.8)
+ ribbon(.59,core,.88)
+ if(!quiet){
+   c.globalCompositeOperation='lighter'
+   ribbon(1.52,fire,.23)
+   ribbon(.23,'#fffceb',.87)
+   const r=width*2.35,g=c.createRadialGradient(x,y,0,x,y,r)
+   g.addColorStop(0,core+'ba');g.addColorStop(1,fire+'00')
+   c.fillStyle=g;c.globalAlpha=alpha;c.fillRect(x-r,y-r,2*r,2*r)
+   if(n>=6&&span>radius*3){
+     // No frame counter or RNG. Live and replay share the same simulation clock.
+     const t=(state.time-state.kickTime)||0
+     for(const s of [-1,1]){
+       const f=Math.floor((.5+.5*Math.sin(t*35+s))*n*.22)
+       ribbon(.082,core,.77,s,1+f,n-1)
+       if(force>.4)ribbon(.067,fire,.94,1.4*s,f,f+3)
+     }
+   }
+ }
+ c.restore()
+}
+
+return {createFx,spawn,stepFx,frameWobble,drawGround,drawBadge33,drawAir,wake88}
 })();
 modules.sounds=(()=>{
 const bank={"kick": ["./sounds/sounds-kick-0.pcm", "./sounds/sounds-kick-1.pcm", "./sounds/sounds-kick-2.pcm"], "soft": ["./sounds/sounds-soft-0.pcm", "./sounds/sounds-soft-1.pcm", "./sounds/sounds-soft-2.pcm"], "ground": ["./sounds/sounds-ground-0.pcm", "./sounds/sounds-ground-1.pcm", "./sounds/sounds-ground-2.pcm"], "glove": ["./sounds/sounds-glove-0.pcm", "./sounds/sounds-glove-1.pcm", "./sounds/sounds-glove-2.pcm"], "catch": ["./sounds/sounds-catch-0.pcm", "./sounds/sounds-catch-1.pcm", "./sounds/sounds-catch-2.pcm"], "net": ["./sounds/sounds-net-0.pcm", "./sounds/sounds-net-1.pcm", "./sounds/sounds-net-2.pcm"], "roofNet": ["./sounds/sounds-roofNet-0.pcm", "./sounds/sounds-roofNet-1.pcm", "./sounds/sounds-roofNet-2.pcm"], "sideNet": ["./sounds/sounds-sideNet-0.pcm", "./sounds/sounds-sideNet-1.pcm", "./sounds/sounds-sideNet-2.pcm"], "post": ["./sounds/sounds-post-0.pcm", "./sounds/sounds-post-1.pcm", "./sounds/sounds-post-2.pcm"], "bar": ["./sounds/sounds-bar-0.pcm", "./sounds/sounds-bar-1.pcm", "./sounds/sounds-bar-2.pcm"]}
@@ -5690,7 +5748,7 @@ function pose(id,t,opt={}){
      knee=blend(knee,local(lerp(s*26,-37+13*s,tuck),lerp(49,s===1?10:29,tuck)),load)
    }
    legs.push({s,hip:project(hip),knee:project(knee),ankle:project(ankle),shoeAngle:shoeAngle*dir-(dive?roll*ground:0)})
-   const shoulder=plus(chest,[s*21*cos(turn),2+s*bank*16,-s*21*sin(turn)])
+   const shoulder=plus(chest,[s*21*cos(turn),5+s*bank*16,-s*21*sin(turn)])
    let elbow=plus(shoulder,[s*9,29,-5]),hand=plus(elbow,[s*3,24+sin(3*t+s),10]),gesture='open'
    function reach(x,y,z,k=f,kind='open',pole=[s*.68,.56,-1]){
       const target=[x,y,z]
@@ -5760,7 +5818,7 @@ function pose(id,t,opt={}){
      // The wrist describes an arc inside the elbow at mid-swing.
      const arc=speed*(1-swing*swing)
      const handX=jointX+9-4*speed-2.4*swing+spread*(4+.55*swing)-3.4*arc
-     arm.shoulder=mix(arm.shoulder,offset(jointX,3),weight)
+     arm.shoulder=mix(arm.shoulder,offset(jointX,7.5),weight)
      arm.elbow=mix(arm.elbow,offset(elbowX,31-5*speed+3*forward),weight)
      arm.hand=mix(arm.hand,offset(handX,55-26*speed-14*swing),weight)
    }
@@ -5772,7 +5830,7 @@ function pose(id,t,opt={}){
      const offset=(x,y)=>add(trunk,rot([-s*x,y*size],lean))
      const jointX=21*width
      const pump=-cos(cycle*T+.56)*speed
-     arm.shoulder=mix(arm.shoulder,offset(jointX,3),weight)
+     arm.shoulder=mix(arm.shoulder,offset(jointX,7.5),weight)
      arm.elbow=mix(arm.elbow,offset(jointX+8-2*pump,31-speed*6+5*pump),weight)
      arm.hand=mix(arm.hand,offset(jointX+10-speed*7-3*pump,55-28*speed-15*pump),weight)
    }
@@ -6165,7 +6223,7 @@ const {ARENA} = modules.duel;
 const {camera31,layout31,lens31} = modules.frame31;
 const {offsideLine31} = modules.game;
 const {noticed50,keen50} = modules.choice47;
-const {createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
+const {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -6665,34 +6723,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     oval(0,0,radius*.34,radius*.34,'#102038')
     c.restore()
   }
-  // Taper a luminous wake along actual simulation samples. Width and
-  // brightness follow launch power. No prediction is used in this layer.
   function trail(){
-    if(state.gone || !(state.trail?.length>1) || state.power<.74 ||
-      !['shot','header','volley'].includes(state.kind) || !['flight','out'].includes(state.phase) || b.inNet)return
-    const points=state.trail.map(q=>project(q.x,q.y,q.z))
-    points.push(project(b.x,b.y,b.z))
-    const width=clamp(zoom*magnify(b.y)*.45,7,18)*state.power
-    const side=(q,i,k)=>{
-      const [x,y]=q,[a,d]=points[i-1]||q,[e,f]=points[i+1]||q
-      const factor=k*width*i/(points.length-1)/(Math.hypot(e-a,f-d)||1)
-      return [x+(f-d)*factor,y-(e-a)*factor]
-    }
-    const [tipX,tipY]=points.at(-1)
-    c.save()
-    c.globalCompositeOperation='lighter'
-    const glow=c.createLinearGradient(...points[0],tipX,tipY)
-    glow.addColorStop(0,'#ff5a1000')
-    glow.addColorStop(.64,'#ff701335')
-    glow.addColorStop(1,'#ffcb55ba')
-    for(const k of [.95,.45,.17]){
-      path([...points.map((q,i)=>side(q,i,k)),...points.map((q,i)=>side(q,i,-k)).reverse()],glow)
-    }
-    const halo=c.createRadialGradient(tipX,tipY,0,tipX,tipY,width*2.35)
-    halo.addColorStop(0,'#ffd559ae')
-    halo.addColorStop(1,'#ff8b1800')
-    oval(tipX,tipY,width*2.35,width*2.35,halo)
-    c.restore()
+    if(state.trail?.length>1)wake88(c,state,project(b.x,b.y,b.z),project,clamp(zoom*magnify(b.y)*.26,5,12),calm33())
   }
 
   c.save()

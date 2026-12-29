@@ -45,7 +45,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('[data-id=ring50x1]');await p.waitForSelector('.ringField50');assert.equal((await saved()).energy,now.energy-15)
   // 4. The companies live in the lifestyle and a purchase stays on the page.
   await load({...base,season:6});await p.tap('nav [data-id=club]');assert.equal(await p.locator('.firm35,[data-id^=w35-firm]').count(),0)
-  await p.tap('nav [data-id=shop]');assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>e.id.slice(5))),['mecz','sztab','majatek','firmy','wyglad','sklep'])
+  await p.tap('nav [data-id=shop]');assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.part33')].map(e=>e.id.slice(5))),['mecz','sztab','majatek','firmy','sklep'])
   await check('life');await shot('styl',true);await p.locator('.jump33 [data-part=firmy]').tap();await p.waitForTimeout(900);await shot('firmy')
   const firm=p.locator('[data-id^=w35-firm]:enabled').first();await firm.tap();now=await saved();assert.equal(Object.keys(now.firms35||{}).length,1);assert.ok(await p.locator('#part-firmy').count(),'still in the lifestyle')
   // 5. The bars: a level and what is missing to the next one.

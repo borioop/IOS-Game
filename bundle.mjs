@@ -24,7 +24,11 @@ const low=['finanse','wygrana','kanadyjska','lojalnosc','oferta','medale','umowa
 const right=['agent','kolec','dres','projektant','sala-trofeow']
 const plain52=()=>readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^([st]52-[\w-]+)\.webp$/.exec(f)?.[1]??[]).sort().map(n=>'.'+n+'{--art:url(data:image/webp;base64,ASSET('+n+'.webp))}')
 const photos=()=>[...plain52(),...photoNames().map(n=>'.a-'+n+'{--art:url(data:image/webp;base64,ASSET(a36-'+n+'.webp))'+(low.includes(n)?';--high:62%':'')+(right.includes(n)?';--side:88%':'')+(n.startsWith('k-')?';--high:50%'+(n.startsWith('k-rzecz')?'':';--side:100%'):'')+(n.slice(2) in side74&&n.startsWith('m-')?';--side:'+side74[n.slice(2)]*10+'%':'')+'}')].join('\n')
+// The profile and match use the same rig. Keep it outside the main app page in the WebView.
+export const studioScript=()=> 'const otStudio88=(()=>{const modules={};\n'+bundle(['player2d','studio88'])+'\nreturn modules.studio88})();'
 export const careerPage=engine=>read('hub.template')
+  .replace('</style>',()=>read('studio88.css')+'\n</style>')
+  .replace('<script type="module">const engine=',()=>(engine==='null'?'<script src="studio88.js"></script>':'<script>'+studioScript()+'</script>')+'<script type="module">const engine=')
   .replace('/* FONT */',()=>read('assets/LICENSE'))
   .replace('/* ART36 */',photos)
   .replace('/* ENGINE */',()=>engine)

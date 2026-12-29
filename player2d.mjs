@@ -155,7 +155,7 @@ export function pose(id,t,opt={}){
      knee=blend(knee,local(lerp(s*26,-37+13*s,tuck),lerp(49,s===1?10:29,tuck)),load)
    }
    legs.push({s,hip:project(hip),knee:project(knee),ankle:project(ankle),shoeAngle:shoeAngle*dir-(dive?roll*ground:0)})
-   const shoulder=plus(chest,[s*21*cos(turn),2+s*bank*16,-s*21*sin(turn)])
+   const shoulder=plus(chest,[s*21*cos(turn),5+s*bank*16,-s*21*sin(turn)])
    let elbow=plus(shoulder,[s*9,29,-5]),hand=plus(elbow,[s*3,24+sin(3*t+s),10]),gesture='open'
    function reach(x,y,z,k=f,kind='open',pole=[s*.68,.56,-1]){
       const target=[x,y,z]
@@ -225,7 +225,7 @@ export function pose(id,t,opt={}){
      // The wrist describes an arc inside the elbow at mid-swing.
      const arc=speed*(1-swing*swing)
      const handX=jointX+9-4*speed-2.4*swing+spread*(4+.55*swing)-3.4*arc
-     arm.shoulder=mix(arm.shoulder,offset(jointX,3),weight)
+     arm.shoulder=mix(arm.shoulder,offset(jointX,7.5),weight)
      arm.elbow=mix(arm.elbow,offset(elbowX,31-5*speed+3*forward),weight)
      arm.hand=mix(arm.hand,offset(handX,55-26*speed-14*swing),weight)
    }
@@ -237,7 +237,7 @@ export function pose(id,t,opt={}){
      const offset=(x,y)=>add(trunk,rot([-s*x,y*size],lean))
      const jointX=21*width
      const pump=-cos(cycle*T+.56)*speed
-     arm.shoulder=mix(arm.shoulder,offset(jointX,3),weight)
+     arm.shoulder=mix(arm.shoulder,offset(jointX,7.5),weight)
      arm.elbow=mix(arm.elbow,offset(jointX+8-2*pump,31-speed*6+5*pump),weight)
      arm.hand=mix(arm.hand,offset(jointX+10-speed*7-3*pump,55-28*speed-15*pump),weight)
    }

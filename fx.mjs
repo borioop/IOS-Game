@@ -82,6 +82,7 @@ export function spawn(sys,e){
     case 'kick':
       flash(sys,e,e.volley?.55:.3+.2*p,.14,'#ffffff')
       if(e.volley)wave(sys,e,.9,.3,'#ffffffbb')
+      else if(e.contactKind==='shot'&&p>=.86&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)wave(sys,e,.78*p,.19,'#fff6ced9')
       if(on){
         blades(sys,e,Math.round(2+6*p),1+2*p)
         if(p>.6)dust(sys,{...e,z:.1},.3,.45)
@@ -329,4 +330,61 @@ export function drawAir(sys,c,project){
     }
   }
   c.restore()
+}
+
+// A ribbon follows the sampled arc. Taper along its length, rather than a
+// screen-space axis, so the wake stays attached when the camera swings.
+export function wake88(c,state,tip,project,radius,quiet){
+ const {power,kind,phase,trail,strike,strikeSpin}=state
+ if(!(power>=.74)||state.gone||state.ball.inNet||!(trail?.length>1)||
+    !['shot','header','volley'].includes(kind)||!['flight','out'].includes(phase))return
+ const points=trail.map(p=>project(p.x,p.y,p.z))
+ points.push(tip)
+ const n=points.length-1,spin=strike==='curl'?(Math.sign(strikeSpin)||1):0
+ const [fire,core]=spin?['#00a4ff','#79fff1']:kind==='volley'?['#ff3158','#ffbb81']:
+   strike==='loft'?['#7758ff','#bde3ff']:['#ff630c','#ffe384']
+ const force=Math.min(1,(power-.74)/.26),width=radius*(.68+.46*force)
+ const [x,y]=tip,span=Math.hypot(x-points[0][0],y-points[0][1])
+ if(span<radius*.8)return
+ const normals=points.map(([a,b],i)=>{
+   const [u,v]=points[Math.max(0,i-1)],[l,h]=points[Math.min(n,i+1)]
+   const k=width/(Math.hypot(h-v,l-u)||1)
+   return [(h-v)*k,(u-l)*k]
+ })
+ function edge(i,offset){
+   const [a,b]=points[i],[u,v]=normals[i]
+   c.lineTo(a+offset*u,b+offset*v)
+ }
+ function ribbon(size,color,opacity,side=0,start=0,end=n){
+   c.beginPath()
+   for(const sign of [1,-1])for(let j=start;j<=end;j++){
+     const i=sign>0?j:end+start-j,t=i/n
+     const w=side?Math.sin(Math.PI*(i-start)/(end-start)):t
+     edge(i,side*(1.48-.83*t)+spin*.38*Math.sin(t*Math.PI)+size*w*sign)
+   }
+   c.globalAlpha=opacity*alpha
+   c.fillStyle=color;c.fill()
+ }
+ const alpha=c.globalAlpha*Math.min(1,span/(radius*4))*(.48+.52*force)
+ c.save()
+ ribbon(1.05,fire,quiet?.42:.8)
+ ribbon(.59,core,.88)
+ if(!quiet){
+   c.globalCompositeOperation='lighter'
+   ribbon(1.52,fire,.23)
+   ribbon(.23,'#fffceb',.87)
+   const r=width*2.35,g=c.createRadialGradient(x,y,0,x,y,r)
+   g.addColorStop(0,core+'ba');g.addColorStop(1,fire+'00')
+   c.fillStyle=g;c.globalAlpha=alpha;c.fillRect(x-r,y-r,2*r,2*r)
+   if(n>=6&&span>radius*3){
+     // No frame counter or RNG. Live and replay share the same simulation clock.
+     const t=(state.time-state.kickTime)||0
+     for(const s of [-1,1]){
+       const f=Math.floor((.5+.5*Math.sin(t*35+s))*n*.22)
+       ribbon(.082,core,.77,s,1+f,n-1)
+       if(force>.4)ribbon(.067,fire,.94,1.4*s,f,f+3)
+     }
+   }
+ }
+ c.restore()
 }

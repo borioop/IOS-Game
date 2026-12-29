@@ -36,11 +36,14 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   assert.equal(await p.locator('[data-id^=focus48],.plan48').count(),0)
   // The owner took the friendly session out in v60: training has one meaning only.
   assert.equal(await p.locator('main[data-page=train] .boots47,[data-id^=loose48],[data-id^=try48x]').count(),0)
-  // The shop: the salon, the wardrobe, the staff.
-  await p.tap('nav [data-id=shop]');const cash=(await state()).cash
-  await p.locator('[data-id=style48cut5]').tap();await p.locator('[data-id=style48beard2]').tap();await p.locator('[data-id=style48ink2]').tap()
+  // Fitting is free until confirmed in the profile.
+  await p.tap('nav [data-id=profile]');const cash=(await state()).cash
+  await p.tap('[data-id=style48cut5]');await p.tap('[data-kind=beard]');await p.tap('[data-id=style48beard2]')
+  await p.tap('[data-kind=ink]');await p.tap('[data-id=style48ink2]')
+  assert.equal((await state()).cash,cash)
+  await p.tap('[data-tool=apply]')
   const s=await state();assert.deepEqual([s.look48.cut,s.look48.beard,s.look48.ink],[5,2,[2]]);assert.ok(s.cash<cash)
-  await see('.salon48','salon')
+  await see('.studio88','salon')
   await p.tap('nav [data-id=profile]');assert.equal(await p.locator('.display20,[data-id^=pinMedal]').count(),0)
   await see('#part-ludzie .shirts48','koszulki')
   await x.close()

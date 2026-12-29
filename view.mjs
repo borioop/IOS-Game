@@ -10,7 +10,7 @@ import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
 import {noticed50,keen50} from './choice47.mjs'
-import {createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
+import {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
 // Broadcast camera. Pitch coordinates are metres; HUD coordinates are CSS pixels.
 const tau = 2 * Math.PI
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -510,34 +510,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     oval(0,0,radius*.34,radius*.34,'#102038')
     c.restore()
   }
-  // Taper a luminous wake along actual simulation samples. Width and
-  // brightness follow launch power. No prediction is used in this layer.
   function trail(){
-    if(state.gone || !(state.trail?.length>1) || state.power<.74 ||
-      !['shot','header','volley'].includes(state.kind) || !['flight','out'].includes(state.phase) || b.inNet)return
-    const points=state.trail.map(q=>project(q.x,q.y,q.z))
-    points.push(project(b.x,b.y,b.z))
-    const width=clamp(zoom*magnify(b.y)*.45,7,18)*state.power
-    const side=(q,i,k)=>{
-      const [x,y]=q,[a,d]=points[i-1]||q,[e,f]=points[i+1]||q
-      const factor=k*width*i/(points.length-1)/(Math.hypot(e-a,f-d)||1)
-      return [x+(f-d)*factor,y-(e-a)*factor]
-    }
-    const [tipX,tipY]=points.at(-1)
-    c.save()
-    c.globalCompositeOperation='lighter'
-    const glow=c.createLinearGradient(...points[0],tipX,tipY)
-    glow.addColorStop(0,'#ff5a1000')
-    glow.addColorStop(.64,'#ff701335')
-    glow.addColorStop(1,'#ffcb55ba')
-    for(const k of [.95,.45,.17]){
-      path([...points.map((q,i)=>side(q,i,k)),...points.map((q,i)=>side(q,i,-k)).reverse()],glow)
-    }
-    const halo=c.createRadialGradient(tipX,tipY,0,tipX,tipY,width*2.35)
-    halo.addColorStop(0,'#ffd559ae')
-    halo.addColorStop(1,'#ff8b1800')
-    oval(tipX,tipY,width*2.35,width*2.35,halo)
-    c.restore()
+    if(state.trail?.length>1)wake88(c,state,project(b.x,b.y,b.z),project,clamp(zoom*magnify(b.y)*.26,5,12),calm33())
   }
 
   c.save()

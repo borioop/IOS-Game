@@ -3,7 +3,7 @@
 import {mkdirSync,rmSync,writeFileSync,copyFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {matchPage,careerPage} from './bundle.mjs'
+import {matchPage,careerPage,studioScript} from './bundle.mjs'
 const out=process.argv[2]||fileURLToPath(new URL('ios/Web',import.meta.url))
 rmSync(out,{recursive:true,force:true})
 for(const d of ['assets','sounds'])mkdirSync(join(out,d),{recursive:true})
@@ -19,6 +19,7 @@ function unpack(name,text){
     })+']'
   })
 }
+writeFileSync(join(out,'studio88.js'),studioScript())
 const pages={
   'match.html':matchPage(unpack).replace('<body>','<body><script>window.otCareer=parent.otMatch34</script>'),
   'index.html':careerPage('null').replace(/(?:data:[\w/]+;base64,)ASSET\((.*?)\)/g,'assets/$1')
