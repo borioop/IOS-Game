@@ -37,9 +37,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const on=()=>p.evaluate(()=>({tab:document.querySelector('.tabs88 [aria-pressed=true]').dataset.kind,tiles:[...document.querySelectorAll('.picks88 [aria-pressed=true]')].map(e=>+e.dataset.pick),apply:!document.querySelector('[data-tool=apply]').disabled,reset:!document.querySelector('[data-tool=reset]').hidden}))
   const tab=k=>p.tap('.tabs88 [data-kind='+k+']'),pick=i=>p.tap('.picks88 [data-pick="'+i+'"]')
 
-  // 1. The name of the player is the main heading and takes the focus of a new page.
+  // 1. The name of the player stands under the heading of the chapter and takes the focus of a new page.
   await go('profile')
-  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('h1,[aria-level="1"]')].map(e=>e.textContent)),['Jan Lato']);assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Jan Lato')
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.identity88 [role=heading]')].map(e=>e.textContent+' '+e.ariaLevel)),['Jan Lato 3']);assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Jan Lato')
   assert.deepEqual((await p.locator('.tabs88 button').allInnerTexts()).map(t=>t.toLowerCase()),text[lang].tabs)
   // A phone is small: the haircut he has (the sixth) is in sight, and a cut tile shows that the row slides.
   const row=await p.evaluate(()=>{const box=document.querySelector('.picks88'),r=box.getBoundingClientRect(),all=[...box.children].map(e=>e.getBoundingClientRect()),own=box.querySelector('[aria-pressed=true]').getBoundingClientRect();return {slides:box.scrollWidth>box.clientWidth+1,own:own.left>=r.left-1&&own.right<=r.right+1,part:all.some(t=>t.left<r.left-6&&t.right>r.left+6||t.left<r.right-6&&t.right>r.right+6)}})

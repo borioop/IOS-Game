@@ -684,7 +684,8 @@ picker.onclick=e=>{
 }
 
 function advance(){
-  if(feed||state.phase!=='end'||state.submitted)return
+  // Nothing goes on under the picture of a celebration.
+  if(feed||!joyBox.hidden||state.phase!=='end'||state.submitted)return
   // The picture always comes before the commentary, also after a quick tap.
   if(joyDue39())return showJoy39()
   if(practicing){

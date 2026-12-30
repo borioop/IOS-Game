@@ -45,6 +45,8 @@ const fs=require('node:fs')
  assert.equal(goals[0].phase,'flight')
  assert.equal(goals[0].replayAt,0)
  assert.ok(goals[0].shot.speed>0&&goals[0].shot.distance>=16)
+ // v90: the finger that has just taken the shot does not skip the replay, a later one does.
+ await p.waitForTimeout(450)
  await p.mouse.click(190,310)
  assert.equal(await p.evaluate(()=>live24().replayAt),0)
  assert.deepEqual(errors,[])
