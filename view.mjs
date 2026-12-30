@@ -556,7 +556,9 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(active&&!recorded&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
     if(x < -s*2||x>w+s*2||y < -s||y>h+s*3.4)return
     // Close to one player the others outside the picture are not drawn at all.
-    if(scene&&(lift89.x+push88*(x+s*2)<0||lift89.x+push88*(x-s*2)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
+    // Someone who only stands or runs needs far less room than a dive or a dance.
+    const room=s*(active||p.slide||goalFor(p)?2:1)
+    if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
     const style=active&&state.appearance||{},n=Math.abs(p.number||1)
     const appearance={
       shirt:gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
