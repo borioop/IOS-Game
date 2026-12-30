@@ -2,7 +2,7 @@
 // years. node bot35.mjs [seasons] prints one table per kind of player.
 import {rookie,sign,settle,resume,activity,absent,skip,setup} from './career.mjs'
 import {overall,upcoming,division,accept,starRating,team} from './world.mjs'
-import {leagues} from './season26.mjs'
+import {leagues} from './lands90.mjs'
 import {hash31} from './transfers31.mjs'
 import {shopAction} from './shop.mjs'
 import {incident} from './health.mjs'

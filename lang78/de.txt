@@ -6713,3 +6713,49 @@ Zmiana|Pro Änderung
 Zmiany poza meczem|Nur zwischen den Spielen
 Tatuaż na stałe|Tattoo für immer
 Zmiany|Änderungen
+Liga Holenderska|Niederländische Liga
+Liga Szkocka|Schottische Liga
+Utrecht|Utrecht
+Edynburg|Edinburgh
+Pierwsza runda baraży|Erste Play-off-Runde
+Ćwierćfinał baraży|Play-off-Viertelfinale
+Półfinał baraży|Play-off-Halbfinale
+Finał baraży|Play-off-Finale
+Od tego dwumeczu zależy, w której lidze zagracie za rok|Hin- und Rückspiel entscheiden, in welcher Liga ihr nächstes Jahr spielt
+Górna szóstka|Obere Hälfte
+Dolna szóstka|Untere Hälfte
+Podział tabeli|Teilung der Tabelle
+po podziale tabeli|nach der Teilung
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|Nach 33 Spieltagen wird die Tabelle in zwei Hälften geteilt.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|Die Punkte bleiben erhalten, und jeder Verein hat noch fünf Spiele gegen die Gegner aus seiner Hälfte.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|Ein Verein aus der unteren Hälfte kann die obere nicht mehr überholen, auch nicht mit mehr Punkten.
+Gracie w górnej szóstce. Zostało pięć kolejek.|Ihr seid in der oberen Hälfte. Noch fünf Spieltage.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|Ihr seid in der unteren Hälfte. Noch fünf Spieltage.
+Dwa ostatnie kluby spadają.|Die letzten beiden steigen ab.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|Die ersten beiden steigen auf, die letzten beiden ab.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|Die Plätze 3–6 spielen Play-offs, der Sieger trifft auf den 16. der ersten Liga.
+Każda para gra mecz i rewanż.|Jedes Duell geht über Hin- und Rückspiel.
+Dwa pierwsze kluby awansują.|Die ersten beiden steigen auf.
+Z tej ligi nikt nie spada.|Aus dieser Liga steigt niemand ab.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|Zweite Mannschaften steigen nicht auf und spielen keine Play-offs. Ihren Platz bekommt der nächste Verein.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|Der Letzte steigt ab, der Vorletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Pierwszy klub awansuje, ostatni spada.|Der Erste steigt auf, der Letzte ab.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Die Plätze 2–4 spielen Play-offs, der Sieger trifft auf den Vorletzten der ersten Liga.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|Der Vorletzte kämpft in den Play-offs mit den Plätzen 2–4 der dritten Liga um den Klassenerhalt.
+Pierwszy klub awansuje.|Der Erste steigt auf.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|Die Plätze 2–4 spielen Play-offs mit dem Vorletzten der zweiten Liga.
+Stadion finału|Finalstadion
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|Der Landespokalsieger hat Vorrang im Kontinentalpokal, wenn er nicht in der Elite-Liga spielt.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|Dieses Land hat jede Saison gleich viele Plätze in den europäischen Pokalen.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Vier Vereine steigen im Landespokal im Achtelfinale ein, im Ligapokal im Viertelfinale: die Europapokal-Teilnehmer und die besten der Vorsaison.
+Zaczynacie od 1/8 finału|Ihr steigt im Achtelfinale ein
+Zaczynacie od ćwierćfinału|Ihr steigt im Viertelfinale ein
+Wolny los|Freilos
+Wolny los. Gracie od następnej rundy.|Freilos. Ihr steigt in der nächsten Runde ein.
+Drużyny rezerw nie grają w pucharze kraju.|Zweite Mannschaften spielen nicht im Landespokal.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Dieser Spielstand stammt aus einer neueren Version des Spiels. Aktualisiere das Spiel.
+Zaktualizuj grę|Spiel aktualisieren
+Zapis z nowszej wersji gry|Spielstand aus neuerer Version
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In den Niederlanden und in Schottland zählen diese Werte weniger, weil die Ligen dort schwächer sind.

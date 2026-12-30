@@ -21,7 +21,7 @@ import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {guests83,short83} from './nations83.mjs'
 import {simulateAbsence,camp83,firstLeg83,nations,stage88} from './world.mjs'
-import {leagues} from './season26.mjs'
+import {leagues,lands} from './lands90.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
@@ -204,13 +204,28 @@ export function placeOn50(c,game){
 }
 // Is the grass wet in any part of the match?
 export const wetDay50=(c,place)=>[1,40,80].some(min=>wet50(climate(c.seed??c.previewSeed,min,place).sky))
+// v90: two clubs of one town on the scoreboard. In the new countries the first word that is
+// not the same gives the letters: CRA and RIV, not GLA twice. The second team of a club: HAV, HA2.
+export function codes90(a,b){
+  const cut=s=>s.slice(0,3).toUpperCase(),x=a.split(' '),y=b.split(' '),i=x.findIndex((s,j)=>y[j]&&cut(s)!==cut(y[j]))
+  if(i>=0)return [cut(x[i]),cut(y[i])]
+  return [x,y].map(s=>{const code=cut(s[1]);return s.at(-1)==='II'?code.slice(0,2)+'2':code})
+}
+// The visitors change their shirts when the colours are too close. v90: with the same second
+// colour the main ones must differ a little more, and halves of the same two colours become hoops.
+export function kit90(home,away,me,opponent){
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),apart=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]))
+  const near=apart(away.color,home.color),swap=near<(away.accent===home.accent?100:96)&&apart(away.accent,home.color)>near
+  const [main,trim]=swap?[away.accent,away.color]:[away.color,away.accent],twins=me%4===3&&opponent%4===3&&apart(main,home.accent)<96&&apart(trim,home.color)<96
+  return {home:home.color,homeTrim:home.accent,away:main,awayTrim:trim,styles:[me%4,twins?1:opponent%4]}
+}
 const gloveman90=(c,id)=>team(id)+'/'+Math.floor((c.season+id%6)/6)
 export function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c),place=game&&placeOn50(c,game)
-  const config=shopSetup(c,{away50:!!game&&(!game.home||!!game.neutral88)&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'][trial||!c.world?c.origin||0:leagues[division(c.world)][1]],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const config=shopSetup(c,{away50:!!game&&(!game.home||!!game.neutral88)&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE','ACADEMIE','ACADEMY'][trial||!c.world?c.origin||0:leagues[division(c.world)][1]],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,
@@ -222,16 +237,13 @@ export function setup(c){
   if(game){
     const {me,opponent,t,national}=game,level=c.world.power[opponent]
     const home=info(c.world,me),away=info(c.world,opponent)
-    const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
-    const distance=hex=>Math.hypot(...rgb(hex).map((v,i)=>v-rgb(home.color)[i]))
-    const swap=distance(away.color)<96&&distance(away.accent)>distance(away.color)
     config.atHome=!!game.home
     config.neutral50=ground50(game)==='neutral'
     config.place=place
     config.arena88=config.neutral50?stage88(c,game):null
     config.capacity=config.arena88?.capacity||(game.home?home:away).capacity
     // One tie left in the bracket: this match decides the trophy.
-    config.final32=!!game.neutral88||t.kind==='national'&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
+    config.final32=!!game.neutral88||!!game.hosted90||t.kind==='national'&&t.round>=t.phase&&t.pairs?.length===1&&!t.losers84
     const draw=((c.previewSeed??c.seed??0)%997)/997
     // v54: the player's own coach, room and supporters, or those of the country.
     const [trust54,crew,love54]=bars54(c,national)
@@ -249,18 +261,18 @@ export function setup(c){
     config.crowd65=scene65({stake,love:love54,national,neutral:config.neutral50,final:config.final32})
     config.healthEnabled=true
     config.physio=!!c.shop?.staff.physio
-    config.kit={home:home.color,homeTrim:home.accent,away:swap?away.accent:away.color,awayTrim:swap?away.color:away.accent,styles:[me%4,opponent%4]}
+    config.kit=kit90(home,away,me,opponent)
     config.clubs28=[me,opponent].map(id=>({name:team(id),colors:[info(c.world,id).color,info(c.world,id).accent]}))
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
     if(national){config.teams=[me,opponent].map(id=>short83[nations.indexOf(team(id))]);config.letters83=true}
-    if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
+    if(config.teams[0]===config.teams[1])config.teams=lands.indexOf(teamData[me][3])>5&&!national?codes90(team(me),team(opponent)):[config.teams[0],team(opponent).slice(-3).toUpperCase()]
     // v90: every club has its own keeper and changes him every few seasons.
     config.gloves90=[me,opponent].map(id=>gloveman90(c,id))
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]
     const host=game.home?me:opponent
     const hostDivision=c.world.divisions.findIndex(ids=>ids.includes(host))
     if(hostDivision>=0)config.venue=['village','town','stadium'][3-leagues[hostDivision][2]]
-    if(game.neutral88)config.venue='stadium'
+    if(game.neutral88||game.hosted90)config.venue='stadium'
     config.theme=national?'nations':t.kind==='cup'?'cup':t.kind==='world'?'world':null
     const ovr=c.ability.reduce((x,y)=>x+y,0)/c.ability.length
     const edge=Math.max(-1,Math.min(1,(home.level-level)/28))

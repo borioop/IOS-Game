@@ -1,6 +1,7 @@
 // What the next match is about. Derbies are fixed pairs of clubs (rivals88.mjs), the rest
 // follows the calendar and the table.
-import {upcoming,standings} from './world.mjs'
+import {upcoming,standings,moves90} from './world.mjs'
+import {rounds90,reserve90} from './lands90.mjs'
 import {classic88,derby88} from './rivals88.mjs'
 export const derby38=derby88
 const kinds={
@@ -21,6 +22,9 @@ export const stakes38=Object.keys(kinds)
 export function stake38(c,f=c.world&&upcoming(c)){
  if(!f||f.opponent==null)return
  const {t,me,opponent}=f,w=c.world
+ // v90: over two legs. The club from above can lose its league in every tie, the others win
+ // theirs only in the last one.
+ if(t.bar90)return {...pack('baraz'),text:me===t.ids[0]||t.alive.length===2?'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
  if(t.kind==='playoff')return pack('baraz')
  if(t.real83&&t.kind==='qual'&&!t.friendly83&&t.round>=t.phase)return pack('kadra')
  if(t.kind!=='league'){
@@ -32,18 +36,17 @@ export function stake38(c,f=c.world&&upcoming(c)){
  }
  if(derby38(me,opponent))return pack(classic88(me,opponent)?'klasyk':'derby')
  const order=standings(t),n=order.length,place=order.indexOf(me),rival=order.indexOf(opponent)
- const left=2*(n-1)-t.round,pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
- const d=w.events.indexOf(t),offs=w.events.filter(e=>e.kind==='playoff')
- const up=offs.find(e=>e.d===d),down=offs.filter(e=>e.upper===d)
+ const left=rounds90(t)-t.round,pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
+ const {top,up,drop:danger}=moves90(w,w.events.indexOf(t))
  if(left<=6){
   const reach=left*2
-  if(!up){
+  if(top){
    if(place<3&&(place?pts(0)-mine<=reach:mine-pts(1)<=3*left))return pack('mistrz')
   }else{
-   const spots=up.direct
-   if(place<spots?mine-pts(spots)<=3*left:pts(spots-1)-mine<=reach&&place<spots+4)return pack('awans')
+   // v90: a reserve side does not go up, so it takes nobody's place.
+   const able=order.filter(id=>!reserve90(id)),at=able.indexOf(me),of=i=>t.table[able[i]]?.[0]??0
+   if(at<up?mine-of(up)<=3*left:of(up-1)-mine<=reach&&at<up+4)return pack('awans')
   }
-  const danger=down.reduce((s,e)=>s+e.direct,0)
   if(danger){
    const safe=n-danger-1
    if(place>safe?pts(safe)-mine<=reach:place>safe-4&&mine-pts(safe+1)<=reach)return pack('utrzymanie')

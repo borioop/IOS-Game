@@ -3,7 +3,8 @@
 const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
- const {career35,players35}=await import('./bot35.mjs'),{c:base}=career35(players35.good,1,1),report=structuredClone(base.report)
+ // The second career: since the new countries the first one watches this match from the stands.
+ const {career35,players35}=await import('./bot35.mjs'),{c:base}=career35(players35.good,2,1),report=structuredClone(base.report)
  Object.assign(base,{event:false,energy:80,stage:'hub'});delete base.report;delete base.seed;delete base.badgeNotice;delete base.scenes52
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  // Two tablets side by side: with four matches at once a slow machine missed the match centre.

@@ -6,10 +6,10 @@ import {script49} from './script49.mjs'
 import {contextArt} from './episodes.mjs'
 import {art36,panorama} from './panorama.mjs'
 import {hash31} from './transfers31.mjs'
-import {leagues} from './season26.mjs'
+import {leagues,rounds90} from './lands90.mjs'
 import {lift35,value35,potential35} from './growth35.mjs'
 import {matchDay31} from './weather.mjs'
-import {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40,replan88} from './world.mjs'
+import {upcoming,standings,leaders,division,team,athlete,selection,starRating,nations,tools40,replan88,moves90} from './world.mjs'
 import {arcPayment} from './memory21.mjs'
 import {rememberChoice} from './character.mjs'
 import {derby38,stake38} from './stakes38.mjs'
@@ -33,7 +33,7 @@ export function look49(c,r){
  const w=c.world,s=state49(c),[a,b]=r.score||[0,0],nat=!!r.summary?.national
  // On neutral ground nobody is at home.
  const f=w.end?undefined:upcoming(c),next=f?.opponent==null?undefined:f.neutral88?{...f,home:false}:f
- const d=division(w),league=w.events[d],tier=leagues[d][2],round=league?.round||0,rounds=league?2*(league.ids.length-1):0
+ const d=division(w),league=w.events[d],tier=leagues[d][2],round=league?.round||0,rounds=league?rounds90(league):0
  const table=league?standings(league):[],place=table.indexOf(w.me)+1
  const actions=r.actions||[],goals=actions.filter(x=>x.goal),last=c.history?.at(-1)
  const day=f&&matchDay31(c.season,f.date),stake=next&&stake38(c,next),power=id=>w.power[id]
@@ -50,7 +50,7 @@ export function look49(c,r){
   nextGK:!!next&&!next.national&&units41(c,next.opponent).keeper>=power(next.opponent)+3,cupNext:!!next?.national&&/^Mistrzostwa/.test(next.t.name),
   stake:!!stake,stakeKind:stake?.kind,wasDerby:!nat&&r.unitOpponent!=null&&derby38(w.me,r.unitOpponent),hasDerby:clubs49().some(id=>derby38(w.me,id)),
   oldClub:!!next&&!next.national&&!!c.moves26?.some(m=>m.from===next.opponent&&m.kind!=='Wypożyczenie'),
-  star:starRating(c),place,down:tier<3&&round>0&&place>table.length-3,bad:round>0&&place>table.length*.7,
+  star:starRating(c),place,down:tier<3&&round>0&&place>table.length-(league?.rule90?moves90(w,d).risk:3),bad:round>0&&place>table.length*.7,
   moved:!!c.moves26?.length,tenure:w.tenure,caps:w.caps,left:!w.quit49&&!!selection(c),quit:!!w.quit49,other,
   love:!!c.life?.since,life:{personal:0,road:0,estate:0,...c.shop?.life,boots:!!c.shop?.deals?.[4]},deals:Object.keys(c.shop?.deals||{}).length,agent:!!c.shop?.staff?.agent,
   cash:c.cash,loan:!!w.loan,release:!!w.terms?.release,captain:w.tenure>=20&&c.ties[0]>=80&&c.ties[1]>=80,
@@ -60,7 +60,7 @@ export function look49(c,r){
   crownMate:!!mate&&mate.g>=3&&top.filter(p=>p.g>mate.g).length<3&&!(me?.g>=mate.g),crownMe:!!me&&me.g>=3&&top[0].g-me.g<=3&&top.indexOf(me)<4&&top.length>1,
   mate,lider:top.find(p=>p.id),
   // v55: what the table and the record books say right after this match.
-  scored:a,led:(r.timeline||[]).some(l=>l.score?.[0]>l.score?.[1]),leak:actions.some(x=>x.own&&!x.ok),halfway:!!league&&!w.end&&round===league.ids.length-1,
+  scored:a,led:(r.timeline||[]).some(l=>l.score?.[0]>l.score?.[1]),leak:actions.some(x=>x.own&&!x.ok),halfway:!!league&&!w.end&&round===Math.ceil(rounds/2),
   fate:!nat&&f55.fate?.season===c.season&&f55.fate.at===c.played?f55.fate.now:'',topNew:!nat&&f55.rank?.season===c.season&&f55.rank.at===c.played,leagueNew:!!r.league55,
   markLeft:mark?mark.mark+1-mark.goals:0,mark:mark?.mark,idol:tenOf(c),
   deal:w.saga40?.news.find(n=>n.kind==='transfer'&&n.id!==w.me&&league?.ids.includes(n.id))}

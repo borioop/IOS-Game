@@ -6698,3 +6698,49 @@ Zmiana|Por mudança
 Zmiany poza meczem|Só entre os jogos
 Tatuaż na stałe|Tatuagem para sempre
 Zmiany|Mudanças
+Liga Holenderska|Liga Holandesa
+Liga Szkocka|Liga Escocesa
+Utrecht|Utrecht
+Edynburg|Edimburgo
+Pierwsza runda baraży|Primeira fase da repescagem
+Ćwierćfinał baraży|Quartas da repescagem
+Półfinał baraży|Semifinal da repescagem
+Finał baraży|Final da repescagem
+Od tego dwumeczu zależy, w której lidze zagracie za rok|Estes dois jogos decidem em que divisão vocês jogam no ano que vem
+Górna szóstka|Os seis primeiros
+Dolna szóstka|Os seis últimos
+Podział tabeli|Divisão da tabela
+po podziale tabeli|após a divisão
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|Após 33 rodadas, a tabela se divide em dois grupos de seis.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|Os pontos são mantidos, e cada clube faz mais cinco jogos contra os rivais do seu grupo.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|Um clube dos seis últimos não pode mais passar os seis primeiros, nem com mais pontos.
+Gracie w górnej szóstce. Zostało pięć kolejek.|Seu time está entre os seis primeiros. Faltam cinco rodadas.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|Seu time está entre os seis últimos. Faltam cinco rodadas.
+Dwa ostatnie kluby spadają.|Os dois últimos são rebaixados.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|O antepenúltimo decide a permanência em ida e volta contra o vencedor da repescagem da segunda divisão.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|Os dois primeiros sobem, e os dois últimos caem.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|Do 3º ao 6º jogam a repescagem, e o vencedor enfrenta o 16º da primeira divisão.
+Każda para gra mecz i rewanż.|Cada confronto tem ida e volta.
+Dwa pierwsze kluby awansują.|Os dois primeiros sobem.
+Z tej ligi nikt nie spada.|Ninguém é rebaixado nesta divisão.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|Os times B não sobem nem jogam a repescagem. A vaga passa para o clube seguinte.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|O último cai, e o penúltimo decide a permanência em ida e volta contra o vencedor da repescagem da segunda divisão.
+Pierwszy klub awansuje, ostatni spada.|O primeiro sobe, e o último cai.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Do 2º ao 4º jogam a repescagem, e o vencedor enfrenta o penúltimo da primeira divisão.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|O penúltimo decide a permanência na repescagem com os times do 2º ao 4º lugar da terceira divisão.
+Pierwszy klub awansuje.|O primeiro sobe.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|Do 2º ao 4º jogam a repescagem com o penúltimo da segunda divisão.
+Stadion finału|Palco da final
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|O campeão da copa nacional tem prioridade na Copa Continental, se não estiver na Liga de Elite.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|Este país tem o mesmo número de vagas europeias em toda temporada.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Quatro clubes entram na copa nacional nas oitavas e na copa da liga nas quartas: os que jogam na Europa e os melhores da temporada passada.
+Zaczynacie od 1/8 finału|Seu time entra nas oitavas de final
+Zaczynacie od ćwierćfinału|Seu time entra nas quartas de final
+Wolny los|Avanço direto
+Wolny los. Gracie od następnej rundy.|Avanço direto. Seu time entra na próxima fase.
+Drużyny rezerw nie grają w pucharze kraju.|Os times B não jogam a copa nacional.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Este jogo salvo é de uma versão mais nova. Atualize o jogo.
+Zaktualizuj grę|Atualize o jogo
+Zapis z nowszej wersji gry|Jogo salvo em versão mais nova
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Na Holanda e na Escócia, esses números pesam menos, porque as ligas são mais fracas.

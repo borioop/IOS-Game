@@ -35,7 +35,9 @@ const heard82=v=>{
  return zeros>5?'milyon':zeros>2?'bin':zeros===2?'yüz':zeros?tens82[n.at(-2)]:digits82[n.at(-1)]
 }
 export function ending82(v,kind){
- const w=(/\d\D*$/.test(v)&&!/\p{L}/u.test(v)?heard82(v):v).toLocaleLowerCase('tr').replace(/[^\p{L}]+$/u,'')
+ // v90: a second team is read as well: II is iki, B is be, U23 is yirmi üç.
+ const second=/ (?:(II)|(B)|U(\d+))$/.exec(v)
+ const w=(second?second[1]?'iki':second[2]?'be':heard82(second[3]):/\d\D*$/.test(v)&&!/\p{L}/u.test(v)?heard82(v):v).toLocaleLowerCase('tr').replace(/[^\p{L}]+$/u,'')
  // Letters of foreign names sound like the Turkish ones next to them.
  const plain=[...w].map(x=>'aeıioöuü'.includes(x)?x:{â:'a',î:'i',û:'u',y:'y'}[x]||x.normalize('NFD')[0]).join('')
  const vowels=plain.replace(/y$/,'i').replace(/[^aeıioöuü]/g,''),last=vowels.at(-1)||'e',open=/[aeıioöuü]$/.test(plain.replace(/(?<=[^aeıioöuü])y$/,'i'))

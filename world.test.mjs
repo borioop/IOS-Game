@@ -87,8 +87,14 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   season(c)
   assert.equal(c.archive.at(-1).tier,3)
   assert.ok(!c.archive.at(-1).honors.some(h=>['Gracz świata','Kryształowa Piłka','Kryształowy But'].includes(h)))
-  const playoffs=w.events.filter(t=>t.kind==='playoff')
+  // v90: three more for the Netherlands and Scotland, with a club from above and two-legged ties.
+  const all=w.events.filter(t=>t.kind==='playoff'),playoffs=all.filter(t=>!t.bar90)
+  assert.equal(all.length,18)
   assert.equal(playoffs.length,15)
+  for(const t of all.filter(t=>t.bar90)){
+    assert.equal(t.games.length,t.bar90.legs*t.bar90.play.reduce((n,k)=>n+k/2,0))
+    assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner))
+  }
   assert.equal(playoffs.filter(t=>t.four).length,6)
   for(const p of playoffs){
     assert.equal(p.games.length,p.four?3:1)
@@ -98,7 +104,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7+3)
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)
@@ -109,7 +115,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   }
   assert.equal(c.archive[0].xi.length,11)
   assert.equal(standings(w.events[0])[0],396)
-  assert.equal(new Set(w.next.flat()).size,414)
+  assert.equal(new Set(w.next.flat()).size,502)
   for(const t of w.events.slice(0,leagues.length)){
     for(const p of leaders(c,t)){
       if(p.role==='Bramkarz')assert.equal(p.g,0)

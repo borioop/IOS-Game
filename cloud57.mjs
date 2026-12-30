@@ -3,15 +3,23 @@
 // the player sees both and decides.
 import {team} from './world.mjs'
 import {names71} from './phone71.mjs'
+import {newer90,version90,world90} from './lands90.mjs'
+import {read90,pack90,unpack90} from './save90.mjs'
 // The fingerprint of a saved text.
 export function sum57(text){
  let a=2166136261,b=5381
  for(let i=0;i<text.length;i++){const x=text.charCodeAt(i);a=Math.imul(a^x,16777619);b=Math.imul(b,33)^x}
  return (a>>>0).toString(36)+(b>>>0).toString(36)+text.length.toString(36)
 }
+// v90: a career with more countries than package 88 knows travels with its version in front
+// of the text. Package 88 finds no career in such a copy: it does not open it, and it puts
+// nothing in its place before the player has chosen that. The fingerprint is the one of the save
+// on the phone. The text itself is the small one of save90.mjs.
+export const seal90=(text,v)=>v>2?'v'+v+'|'+text:text
+export const open90=text=>{const m=/^v(\d+)\|/.exec(text||'');return m?[+m[1],text.slice(m[0].length)]:[2,text]}
 // What the other phone needs to know before it opens the whole career.
 export function head57(p,sum,now,device){
- return {sum,at:now,device,...(p?{name:p.name,number:p.number,season:p.season,played:p.played,goals:p.goals,club:p.world?team(p.world.me):''}:{gone:true})}
+ return {sum,at:now,device,...(p?{name:p.name,number:p.number,season:p.season,played:p.played,goals:p.goals,club:p.world?team(p.world.me):'',...(version90(p)>2?{v:version90(p)}:{})}:{gone:true})}
 }
 // local: the fingerprint of the save on this phone, or null. base: the last common
 // one, or null. cloud: the head of the copy, or null.
@@ -48,7 +56,7 @@ export const sure57=(store,k,text)=>store.sureItem?store.sureItem(k,text):store.
 export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  const note=()=>{try{return JSON.parse(store().getItem('ot.cloud57'))||{}}catch{return {}}}
  const keep=n=>store().setItem('ot.cloud57',JSON.stringify(n))
- const at='career.',state={works:null,none:false,device:names71().device,asks:{},full:false,last:0}
+ const at='career.',state={works:null,none:false,device:names71().device,asks:{},newer:{},full:false,last:0}
  // behind: another device has written since these heads were read.
  let heads={},busy=false,again=false,behind=false
  const picking={}
@@ -66,10 +74,24 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  const tried=(i,list)=>{const n=note();keep({...n,tried:{...n.tried,[i]:list}})}
  // A place for another career: empty here and in the cloud.
  const room=()=>[1,2,3].find(j=>!local(j)&&(!heads[at+j]||heads[at+j].gone))
- const read=text=>{try{const p=JSON.parse(text);return Array.isArray(p?.ability)&&p.stage?p:null}catch{return null}}
+ // The same text is asked about several times in a row, so it is opened once. Nobody changes what this gives.
+ let opened={}
+ const read=text=>{
+  if(opened.text!==text){opened={text,p:null};try{const p=read90(text);if(Array.isArray(p?.ability)&&p.stage)opened.p=p}catch{}}
+  return opened.p
+ }
+ // Packing takes a while, so it is done in pieces with room for a finger in between. When the
+ // player leaves the game the timers of the page stand still, but the copy has to go out now:
+ // then there are no breaks, and the next look (`wake`) ends the one that has begun.
+ let wake=()=>{}
+ const rest=()=>globalThis.document?.hidden?null:new Promise(go=>{wake=go;setTimeout(go)})
  async function send(i,text){
   const sum=text?sum57(text):null,p=text?read(text):null
-  if(text&&!p)return
+  if(text&&!p||newer90(p))return
+  const there=heads[at+i]?.at,small=version90(p)>2?await pack90(text,rest,p):text
+  // The player may have turned the copies off meanwhile, or another copy has come. It is looked at first.
+  if(!live())return
+  if(heads[at+i]?.at!==there){behind=true;return}
   // The time of this device never goes back in the list, whatever happens to its clock.
   const time=now(),id=me(),seen=all57(note().seen?.[i],heads[at+i]?.seen),mark=seen[id]=Math.max(time,(seen[id]||0)+1)
   const head={...head57(p,sum,time,state.device),...(text?{}:{was:heads[at+i]?.sum}),seen}
@@ -77,7 +99,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   const before=note().tried?.[i]||[]
   if(sum)tried(i,[...before,[sum,mark]].slice(-9))
   // `over` names the copy this one replaces. Android answers 'other' when a different one lies there.
-  const r=await ask('cloud.write',{key:at+i,head:JSON.stringify(head),text:text||'',over:heads[at+i]?.at||0})
+  const r=await ask('cloud.write',{key:at+i,head:JSON.stringify(head),text:text?seal90(small,version90(p)):'',over:heads[at+i]?.at||0})
   state.full=r==='full'
   if(r==='other')behind=true
   if(sum&&(r==='other'||r==='full'))tried(i,before)
@@ -85,8 +107,10 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   heads[at+i]=head;base(i,sum,seen,p);state.last=now()
  }
  async function fetch(i){
-  const text=await ask('cloud.read',{key:at+i}),head=heads[at+i]
-  return text&&sum57(text)===head?.sum&&read(text)?text:null
+  const [v,small]=open90(await ask('cloud.read',{key:at+i})),head=heads[at+i]
+  // A text that does not open to the save it was made of is no copy.
+  const text=v<=world90&&small&&await unpack90(small,rest).catch(()=>null),p=text&&sum57(text)===head?.sum&&read(text)
+  return p&&!newer90(p)&&heads[at+i]?.at===head.at?text:null
  }
  function put(i,text){
   const old=local(i)
@@ -96,7 +120,9 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  // Would this copy lose matches of this phone? It has to contain every save known here. An
  // older version of the game, or a phone set up from the backup of another one, gives no
  // exact answer: then it has to be the same player with no fewer matches.
+ // A copy without the countries this career already plays in comes from an older game.
  const loses=(i,p,there)=>{
+  if(version90(p)>(there.v||2))return true
   const {me,seen}=note(),had=seen?.[i]||{},got=there.seen,ids=Object.keys(had)
   if(got&&ids.some(d=>!(got[d]>=had[d])))return true
   if(got&&ids.length&&got[me]===had[me])return false
@@ -104,7 +130,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  }
  async function gallery(){
   let theirs=[]
-  if(heads.gallery)try{const text=await ask('cloud.read',{key:'gallery'});if(!text)return;theirs=JSON.parse(text)}catch{return}
+  if(heads.gallery)try{const text=await ask('cloud.read',{key:'gallery'});if(!text)return;const [v,list]=open90(text);if(v>world90)return;theirs=JSON.parse(list)}catch{return}
   // Read only now: a career may have ended while the copy was on its way.
   const mine=JSON.parse(store().getItem('ot.gallery')||'[]'),all=merge57(mine,theirs),have=new Set(all.map(same))
   if(all.length>mine.length){store().setItem('ot.gallery',JSON.stringify(all));told('gallery')}
@@ -112,7 +138,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   let some=all.map(slim57),r,sent=0
   const there=heads.gallery?.ids||[]
   if(there.every(x=>have.has(x))&&(there.length===all.length||note().gallery===all.length&&there.length>=(note().sent||1)))return
-  do{const head={ids:some.map(same),at:now()};r=await ask('cloud.write',{key:'gallery',head:JSON.stringify(head),text:JSON.stringify(some),over:heads.gallery?.at||0});if(r==='ok'){heads.gallery=head;sent=some.length}some=some.slice(0,Math.floor(some.length/2))}while(r==='full'&&some.length)
+  do{const head={ids:some.map(same),at:now()};r=await ask('cloud.write',{key:'gallery',head:JSON.stringify(head),text:seal90(JSON.stringify(some),Math.max(0,...some.map(version90))),over:heads.gallery?.at||0});if(r==='ok'){heads.gallery=head;sent=some.length}some=some.slice(0,Math.floor(some.length/2))}while(r==='full'&&some.length)
   if(r==='other')behind=true
   if(r==='ok')keep({...note(),gallery:all.length,sent})
  }
@@ -121,12 +147,15 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
  // `fresh`: the heads have just been read again, so one more surprise waits for the next time.
  async function sync(open=()=>true,fresh=false){
   if(!live())return
-  if(busy){again=true;return}
+  if(busy){again=true;wake();return}
   busy=true
   try{
    for(const i of [1,2,3]){
     if(!live())break
     const text=local(i),mine=text?sum57(text):null,there=heads[at+i]||null
+    // v90: a career of a newer game, here or in the copy, waits for the update of this one.
+    delete state.newer[i]
+    if(there?.v>world90||text&&newer90(read(text))){state.newer[i]=true;delete state.asks[i];continue}
     const lost=note().tried?.[i]||[]
     if(there?.sum&&lost.some(([s])=>s===there.sum))base(i,there.sum,there.seen,there.sum===mine?read(text):null)
     // Sent without an answer, and the other device has already gone on from it.
@@ -153,7 +182,7 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   const look=behind&&!fresh
   behind=false
   if(look)try{learn(await ask('cloud.heads'))}catch{}
-  busy=false
+  busy=false;opened={}
   if(look||again){again=false;return sync(open,look)}
  }
  const learn=r=>{
@@ -198,6 +227,6 @@ export function cloud57({ask,store,key,now=()=>Date.now(),told=()=>{}}){
   // The answer of the player: 'mine' stays, 'cloud' replaces it, 'both' puts the copy in a free place.
   // `shown` is the time of the copy on the screen: when a newer one has come, the player sees that one first.
   // One answer at a time for a career: a second tap waits for the first and says null, nothing to do.
-  choose(i,...x){return picking[i]?picking[i].then(()=>null):picking[i]=answer(i,...x).finally(()=>{delete picking[i]})}
+  choose(i,...x){return picking[i]?picking[i].then(()=>null):picking[i]=answer(i,...x).finally(()=>{delete picking[i];opened={}})}
  }
 }

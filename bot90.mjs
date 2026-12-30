@@ -1,0 +1,174 @@
+// Dev tool of v90, never on a page: a career played without pictures and a look at every rule
+// of the leagues on the way. The modules come from any copy of the game, so an old package
+// and the new one can play the same career.
+//   const g=await load(dir); const {c}=play(g,{seed,origin,seasons,style},checker(g,fail))
+// Math.random is replaced, so the same seed always gives the same career.
+// style: 'climb' takes the best offer, 'stay' only when forced, 'roam' a random one (also loans).
+import {pathToFileURL} from 'node:url'
+import {join,resolve} from 'node:path'
+import {existsSync} from 'node:fs'
+let dice=1
+Math.random=()=>((dice=(Math.imul(dice,1664525)+1013904223)>>>0)/4294967296)
+export async function load(dir){
+  const at=resolve(dir),get=f=>import(pathToFileURL(join(at,f)).href)
+  const names=['career','world','season26','transfers31','shop','health','stories','growth35','dare43','stakes38','contracts','last63',...(existsSync(join(at,'lands90.mjs'))?['lands90']:[])]
+  const mods=await Promise.all(names.map(n=>get(n+'.mjs')))
+  return {dir:at,...Object.assign({},...mods),hub:Object.fromEntries(names.map((n,i)=>[n,mods[i]]))}
+}
+const roles=['Napastnik','Skrzydłowy','Pomocnik','Obrońca']
+export function begin(g,{seed=1,origin=0,nationality=origin,role=roles[seed%4],trial=[0,4,9,15][seed%4],pick}={}){
+  dice=seed*7919+13
+  const c=Object.assign(g.rookie('Bot '+seed,role,2+seed%30),{stage:'offer',trial,nationality,origin,report:{seed:1000+seed*37}})
+  const open=g.offers(c)
+  g.sign(c,open[(pick??seed)%open.length]);c.event=false
+  return c
+}
+// One step: a match (or an absence), the market, the next day. `at` is told about every moment.
+export function step(g,c,o,at=()=>{}){
+  const {rand,skill,style}=o,w=c.world,say=(name,x)=>at(name,c,x)
+  if(g.absent(c))g.skip(c)
+  else{
+    if(c.energy>=58)g.activity(c,c.ability.indexOf(Math.min(...c.ability)),1+skill)
+    if(c.energy<48)g.shopAction(c,'buyDrink0')
+    for(let i=0;i<4;i++)if(!c.shop?.deals[i])g.shopAction(c,'buyDeal'+i)
+    for(const key of ['agent','physio','coach'])if(!c.shop?.staff[key])g.shopAction(c,'buyHire'+key)
+    if(!c.shop?.wear)g.shopAction(c,'buyBoot3')
+    c.seed=1+Math.floor(rand()*1e9)
+    say('match')
+    const f=g.upcoming(c),cfg=g.setup(c),chance=.15+.12*skill+.002*(g.overall(c)-w.power[f.opponent]),actions=[]
+    let goals=0,assists=0,success=0,yellows=0,used=0,red=false,injury
+    for(let i=0;i<cfg.limit;i++){
+      used+=3.1
+      const ok=rand()<chance,h=g.hash31(c.seed,i*7+3),kind=['pass','pass','shot','shot','shot','header','dribble','tackle'][Math.floor(h*8)],was=goals
+      if(ok){success++;if(rand()<.3)goals++;else if(rand()<.2)assists++}
+      const goal=goals>was,shot=goal&&!['shot','header'].includes(kind)?'shot':kind
+      actions.push({kind:shot,ok,goal,minute:Math.max(cfg.entry||1,Math.round((i+1)*90/(cfg.limit+1))),...(['shot','header'].includes(shot)?{distance:shot==='header'?7:Math.round(9+g.hash31(c.seed,i*7+5)*19)}:{})})
+      const e=g.incident(c.seed,i,!ok&&rand()<.16,'medium',Math.min(1,cfg.fatigue+used/100),cfg.physio,yellows,cfg.hurt49)
+      if(e.yellow)yellows++
+      if(e.red||e.injury){red=e.red;injury=e.injury;break}
+    }
+    const mine=goals+assists+Number(rand()<.55),theirs=Math.floor(rand()*3)
+    g.settle(c,{seed:c.seed,score:[mine,theirs],goals,assists,success,rating:Math.min(10,5+success*.4+goals*.5+assists*.3),completedPasses:success,passes:success+1,shots:goals+1,
+      energyUsed:Math.round(used),red,injury,yellows,actions,minutes:90,timeline:[]})
+    if(c.story!=null&&!g.chooseStory(c,0))g.chooseStory(c,1)
+  }
+  if(w.market){
+    say('market')
+    const pool=w.next||w.divisions,level=x=>g.leagues[pool.findIndex(ids=>ids.includes(x.id))]?.[2]??9
+    const tier=g.leagues[g.division(w)][2],list=w.market.offers
+    let take=-1
+    if(style==='climb'){
+      const best=list.map((x,i)=>[i,level(x),w.power[x.id]]).sort((a,b)=>a[1]-b[1]||b[2]-a[2])[0]
+      if(best&&(best[1]<tier||w.market.forced||best[2]>w.power[w.me]+3))take=best[0]
+    }else if(style==='roam'){if(list.length&&(w.market.forced||rand()<.7))take=Math.floor(rand()*list.length)}
+    else if(w.market.forced)take=0
+    // Another country first, when the test wants one.
+    if(o.want){const i=list.findIndex(x=>o.want(x.id));if(i>=0)take=i}
+    if(take>=0)g.accept(c,take)
+  }
+  if(w.end){say('end');if(c.age>=40)return false}
+  const was=c.season
+  g.resume(c)
+  if(c.stage==='report'&&w.market?.forced&&!w.market.signed){g.accept(c,0);g.resume(c)}
+  if(c.season!==was)say('season')
+  if(g.offers43(c).length)g.takeDare43(c,(o.seed+c.season)%g.offers43(c).length)
+  if(style==='roam'&&rand()<.02)g.requestMove(c)
+  if(!Number.isFinite(c.cash)||c.cash<0)throw Error('wallet '+c.cash)
+  return true
+}
+export function options({seed=1,skill=seed%3,style=['climb','roam','stay'][(seed>>2)%3],...o}={}){
+  let s=119+skill*7+seed*1009
+  return {...o,seed,skill,style,rand:()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)}
+}
+export function play(g,o={},at){
+  const c=o.career||begin(g,o),run=options(o),last=c.season+(o.seasons||12)
+  for(let i=0;c.season<last;i++){
+    if(i>4000)throw Error('the calendar does not move')
+    if(!step(g,c,run,at))break
+  }
+  return {c}
+}
+// Checks every rule of the leagues, cups, play-offs, Europe and the calendar while the bot plays.
+// Only for a copy with the countries of v90. fail(text) hears about everything that is wrong.
+export function checker(g,fail,o={}){
+  const {leagues,rules90,reserve90,cups90,rounds90,upper90,places90,isClub90,world90}=g.hub.lands90,{team,standings,divisions}=g
+  const days=new Map();let season=0,full=false,before=null,seasons=0,kept=null,sizes=[],opened=0
+  const open=c=>{days.clear();season=c.season;for(const [d,i] of c.world.calendar)(days.get(i)||days.set(i,[]).get(i)).push(d)}
+  const see=(name,c)=>{
+    const w=c.world,say=text=>fail('season '+c.season+' '+text)
+    if(season!==c.season&&name!=='end'){
+      const first=!season;open(c)
+      // Once a new season has begun every league is there.
+      if(!first){full=true;if(w.divisions.length!==leagues.length||w.version!==world90)say('leagues '+w.divisions.length+' version '+w.version)}
+      else full=w.divisions.length===leagues.length
+      const n=w.divisions.length
+      w.divisions.forEach((ids,d)=>{if(ids.length!==leagues[d][3].length||new Set(ids).size!==ids.length)say('size '+leagues[d][0])
+        if(ids.some(id=>g.teamData[id][3]!==(g.lands90||g.hub.lands90.lands)[leagues[d][1]]))say('a foreign club in '+leagues[d][0])})
+      const all=w.divisions.flat();if(new Set(all).size!==all.length)say('a club twice')
+      w.divisions.forEach((ids,d)=>{if(leagues[d][2]===1&&ids.some(reserve90))say('reserve on top')})
+      if(!first&&before&&before.length===n)w.divisions.forEach((ids,d)=>{
+        // Exactly as many clubs move as the rule says.
+        const up=upper90(d);if(up<0||d<21)return
+        // A bankrupt club changes places with one from the level below, on top of the rule, even one that has just gone down.
+        if(Object.entries(w.saga40?.clubs||{}).some(([id,x])=>x.kind==='upadlosc'&&x.since===c.season&&g.teamData[id][3]===g.teamData[ids[0]][3]))return
+        const moved=before[d].filter(id=>ids.indexOf(id)<0&&w.divisions[up].includes(id)).length,down=before[up].filter(id=>w.divisions[d].includes(id)).length
+        if(moved!==down||moved<rules90[d].up||moved>rules90[d].up+(rules90[d].bar?1:0))say('moves '+leagues[d][0]+' '+moved+' '+down)
+      })
+      if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==(full?g.hub.lands90.lands.length:6))say('coeff '+w.coeff)
+      for(const [d,ids] of w.divisions.entries())for(const id of ids)if(!(w.power[id]>0)||w.rosters[id]?.length!==11&&w.rosters[id]?.length!==(w.rosters[0]||[]).length)say('power or roster '+team(id)+' '+w.power[id]+' '+w.rosters[id]?.length)
+      const own=w.divisions.flatMap(ids=>ids.flatMap(id=>w.rosters[id]));if(new Set(own).size!==own.length)say('a player in two clubs')
+      seasons++
+    }
+    if(name==='match'){
+      // The list of the next matches begins with the match that is played now.
+      const f=g.upcoming(c),a=g.ahead63(c)[0]
+      if(f?.opponent!=null&&f.t.kind!=='qual'&&f.t.kind!=='national'&&(!a||a.name!==f.t.name||a.opponent!=null&&a.opponent!==f.opponent))say('ahead '+f.t.name+' '+team(f.opponent)+' / '+a?.name+' '+(a?.opponent==null?'-':team(a.opponent)))
+    }
+    if(name!=='end')return
+    before=w.divisions.map(x=>x.slice())
+    const day=new Map(),put=(id,d,t)=>{if(d==null)return;const k=id+'@'+d;if(day.has(k))say('two matches '+team(id)+' day '+d+' '+t.name+' / '+day.get(k));day.set(k,t.name)}
+    w.events.forEach((e,i)=>{
+      const known=days.get(i)||[],all=e.kind==='league'?rounds90(e):e.play90?e.play90.length:known.length,dates=[...Array(Math.max(0,all-known.length)).fill(null),...known]
+      if(e.kind==='league'){
+        const n=e.ids.length/2,half=rounds90(e)/2,split=e.rule90?.split
+        if(e.games.length!==n*rounds90(e))say('rounds '+e.name+' '+e.games.length)
+        if(known.length===all&&dates[Math.ceil(half)-1]!==230)say('first half '+e.name+' '+dates[Math.ceil(half)-1])
+        const home={},meet={}
+        e.games.forEach(([a,b],k)=>{put(a,dates[Math.floor(k/n)],e);put(b,dates[Math.floor(k/n)],e);home[a]=(home[a]||0)+1;const m=meet[[a,b].sort((x,y)=>x-y).join('-')]??={n:0,h:{}};m.n++;m.h[a]=(m.h[a]||0)+1})
+        for(let k=0;k<e.games.length;k+=n)if(new Set(e.games.slice(k,k+n).flatMap(x=>x.slice(0,2))).size!==2*n)say('a club twice in a round '+e.name)
+        const off=e.ids.map(id=>Math.abs((home[id]||0)-half));if(Math.max(...off)>(split?1:0))say('home '+e.name+' '+off.join(' '))
+        const times=rounds90(e)/(e.ids.length-1)
+        if(!split)for(const [k,m] of Object.entries(meet))if(m.n!==times||Object.values(m.h).some(x=>x!==times/2))say('meetings '+e.name+' '+k)
+        if(split){
+          const top=standings(e).slice(0,split.parts[0]),bad=Object.entries(meet).filter(([k,m])=>{const [a,b]=k.split('-').map(Number),same=top.includes(a)===top.includes(b);return m.n!==(same?4:3)})
+          if(bad.length)say('meetings after the split '+bad.length)
+          if(JSON.stringify([...e.parts90[0]].sort())!==JSON.stringify([...top].sort()))say('the lower part overtook')
+          o.split?.(e,off.filter(x=>x).length,Object.values(meet).filter(m=>m.n===4&&Object.values(m.h).includes(3)).length)
+        }
+      }
+      if(e.play90){
+        let k=0;const seen=new Set()
+        e.play90.forEach((n,r)=>{for(let j=0;j<n/2;j++){const x=e.games[k++];if(!x)return say('cup short '+e.name);for(const id of x.slice(0,2)){put(id,dates[r],e);if(j>=0&&seen.has(id+'/'+r))say('twice in a round '+e.name);seen.add(id+'/'+r)}}})
+        if(k!==e.games.length||e.winner==null)say('ladder '+e.name)
+        if(e.ids.some(reserve90))say('reserve in a cup')
+        const last=e.games.at(-1);if(!last.slice(0,2).includes(e.winner))say('winner '+e.name)
+      }else if(e.kind==='cup'){}
+      if(e.bar90){
+        if(e.winner==null)say('no winner '+e.name)
+        if(e.ids.some(reserve90))say('reserve in play-offs')
+        const n=e.bar90.play.reduce((a,b)=>a+b,0)/2*e.bar90.legs;if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
+        const rival=standings(w.events[e.upper])[e.bar90.rival-1];if(!e.games.some(x=>x.includes(rival)))say('the club from above did not play')
+      }
+      if(e.kind==='playoff'&&e.winner==null)say('no winner '+e.name)
+    })
+    if(w.entries.some(x=>x.length!==36||new Set(x).size!==36||x.some(id=>id==null))||new Set(w.entries.flat()).size!==108)say('entries')
+    if(kept&&full)g.hub.lands90.lands.slice(6).forEach((land,i)=>{
+      // Who won a European cup goes up to the better one, as before: his country then has a place moved.
+      if(w.events.some(e=>e.kind==='world'&&g.teamData[e.winner]?.[3]===land))return
+      w.entries.forEach((x,k)=>{const n=x.filter(id=>g.teamData[id][3]===land).length;if(n!==places90(6+i)[k])say('European places '+land+' '+n)})
+    })
+    kept=true
+    const text=JSON.stringify(c);if(/NaN|undefined/.test(text))say('NaN');sizes.push(text.length)
+  }
+  return Object.assign(see,{sizes,get seasons(){return seasons}})
+}

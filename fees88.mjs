@@ -2,7 +2,8 @@
 // game stay as they are; the fee follows the real market: how good a player is and what
 // he shows, his age and what he can still become, his prizes, his contract, and both
 // clubs, the one that must sell and the one that can pay.
-import {leagues,teams} from './season26.mjs'
+import {teams} from './season26.mjs'
+import {leagues,money90} from './lands90.mjs'
 import {hash31} from './transfers31.mjs'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 // Between two points of a table the value grows evenly in percent.
@@ -20,12 +21,13 @@ const left88=[[.01,.66],[.5,.72],[1,.85],[1.5,.91],[2,.97],[2.5,1],[3,1.05],[4,1
 const roles88={Napastnik:1.08,Skrzydłowy:1.06,Pomocnik:1,Obrońca:.88,Bramkarz:.6}
 // The most a club of this strength has ever put on the table, before its country counts.
 const purse88=[[30,.03],[40,.15],[50,.7],[60,3.5],[65,7],[70,13],[74,23],[78,45],[82,88],[86,145],[90,230],[94,330],[99,430]]
-// Poland, England, Spain, Italy, Germany, France.
-const rich88=[.13,1.3,1,.9,1,.45],keen88=[.8,1.15,1,.96,1,.96],firm88=[.68,1.06,1,1,1,.97]
+// Poland, England, Spain, Italy, Germany, France, then the countries of v90 with numbers of their own.
+const more90=key=>money90.map(m=>m[key])
+const rich88=[.13,1.3,1,.9,1,.45].concat(more90('rich')),keen88=[.8,1.15,1,.96,1,.96].concat(more90('keen')),firm88=[.68,1.06,1,1,1,.97].concat(more90('firm'))
 // Below the first league there is less television money: Poland, everybody else.
-const tier88=(n,tier)=>(n?[1,.4,.15]:[1,.75,.5])[tier-1]??1
+const tier88=(n,tier)=>(money90[n-6]?.share||(n?[1,.4,.15]:[1,.75,.5]))[tier-1]??1
 // The records of the summer of 2026, by country and level. The one of the world is from 2017.
-const book88=[[6,1.2,.3],[145,35,18],[135,14,1],[117,12,1],[100,14,1.5],[222,12,1]]
+const book88=[[6,1.2,.3],[145,35,18],[135,14,1],[117,12,1],[100,14,1.5],[222,12,1]].concat(more90('book'))
 export const world88=222
 export const round88=m=>m>=100?Math.round(m):m>=10?Math.round(m*2)/2:m>=1?Math.round(m*10)/10:m>=.1?Math.round(m*40)/40:Math.max(.005,Math.round(m*200)/200)
 export const money88=m=>m>=1?m.toLocaleString('pl-PL',{maximumFractionDigits:1})+'\u00a0mln\u00a0€':Math.round(m*1000).toLocaleString('pl-PL')+'\u00a0tys.\u00a0€'
@@ -83,7 +85,7 @@ const most88=(w,id)=>{const [n,tier]=seat88(w,id);return curve(purse88,w.power[i
 // ---- Records ----------------------------------------------------------------
 // The most a club has paid before this career began. It is written down once: a record
 // of a club that gets weaker or goes down stays where it was.
-const first88=(w,id)=>{const [n,tier]=seat88(w,id);return round88(Math.max((n?[2,.3,.1]:[.3,.05,.02])[tier-1]??.1,Math.min((book88[n]?.[tier-1]??1)*.96,most88(w,id)*(.55+.25*hash31(id,88)))))}
+const first88=(w,id)=>{const [n,tier]=seat88(w,id);return round88(Math.max((money90[n-6]?.least||(n?[2,.3,.1]:[.3,.05,.02]))[tier-1]??.1,Math.min((book88[n]?.[tier-1]??1)*.96,most88(w,id)*(.55+.25*hash31(id,88)))))}
 export function open88(w){
  const b=w.fees88??={l:{},c:{}}
  for(const ids of w.next||w.divisions)for(const id of ids)b.c[id]??=first88(w,id)

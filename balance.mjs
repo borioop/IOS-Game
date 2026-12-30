@@ -1,6 +1,6 @@
 import {rookie,sign,settle,resume,activity,absent,skip,setup} from './career.mjs'
 import {overall,upcoming,division,accept,starRating} from './world.mjs'
-import {leagues} from './season26.mjs'
+import {leagues} from './lands90.mjs'
 import {shopAction} from './shop.mjs'
 import {incident} from './health.mjs'
 import {chooseStory} from './stories.mjs'

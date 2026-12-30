@@ -37,7 +37,7 @@ const day=(date,short)=>date.toLocaleDateString('pl-PL',{day:'numeric',month:sho
 export function next361(f,date,stake){
   if(!f||f.opponent==null)return ''
   const pair=turn50([f.me,f.opponent],!f.home)
-  return '<div class="next361'+(stake?' stake39':'')+(f.t.real83?' kadra83':'')+'"><i class="pair50" role="img" aria-label="'+esc(pair.map(team).join(' – '))+'">'+pair.map(id=>shield361(id,id===f.me?'own50':'')).join('')+'</i><div><small>'+(stake?'<em>'+stake.title+'</em>':'')+esc(f.t.name)+' · '+esc(f.stage)+'</small><strong>'+esc(team(f.opponent))+'</strong></div><span><b>'+where50[ground50(f)]+'</b>'+day(date,true)+'</span></div>'
+  return '<div class="next361'+(stake?' stake39':'')+(f.t.real83||f.t.bar90?' kadra83':'')+'"><i class="pair50" role="img" aria-label="'+esc(pair.map(team).join(' – '))+'">'+pair.map(id=>shield361(id,id===f.me?'own50':'')).join('')+'</i><div><small>'+(stake&&!f.t.bar90?'<em>'+stake.title+'</em>':'')+(f.t.bar90?'':esc(f.t.name)+' · ')+esc(f.stage)+'</small><strong style="--n:'+team(f.opponent).length+'">'+esc(team(f.opponent))+'</strong></div><span><b'+(ground50(f)==='neutral'?' class="far90"':'')+'>'+where50[ground50(f)]+'</b>'+day(date,true)+'</span></div>'
 }
 
 // Two halves in club colours, the way television opens a match.
@@ -59,15 +59,15 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
   const venue=info(c.world,a)
   const tile=(pic,title,text,more='')=>'<div>'+pic+'<p><small>'+title+'</small><strong>'+text+'</strong>'+more+'</p></div>'
   const wind=weather.wind?Math.abs(weather.wind)+' m/s '+(weather.wind<0?'←':'→'):'bez wiatru'
-  return '<div class="poster361">'+(stake?'<div class="sky361 big39 '+art+'"><small>'+day(date)+' · '+esc(f.t.name)+' · '+esc(f.stage)+'</small><h1>'+stake.title+'</h1><span>'+stake.text+'</span></div>':
-    '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+'</span></div>')+
+  return '<div class="poster361">'+(stake?'<div class="sky361 big39 '+art+'"><small>'+day(date)+' · '+(f.t.bar90?'':esc(f.t.name)+' · ')+esc(f.stage)+'</small><h1>'+stake.title+'</h1><span>'+stake.text+'</span></div>':
+    '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+(f.t.parts90?' · po podziale tabeli':'')+'</span></div>')+
     '<div class="clash361">'+side(a,left,'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
     '<div class="tale361'+(leg?' leg77':'')+'">'+(leg?versus(leg[0],'Wynik pierwszego meczu',leg[1]):'')+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(nth82(order.indexOf(a)+1),'Miejsce',nth82(order.indexOf(b)+1))+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     fit63(c)+brief+'<div class="facts361">'+
       tile(gloveIcon,'Bramkarz rywali · '+cfg.units41.keeper,esc(cfg.units41.name.split(' ').at(-1)||'Siła '+cfg.units41.keeper),'<span>'+keeperWord41(cfg.units41.keeper)+'</span>')+
         tile(backIcon,'Obrona i atak rywali',cfg.units41.defence+' / '+(cfg.units41.attack??cfg.units41.defence),'<span>'+(c.role==='Obrońca'?attackWord53(cfg.units41.attack??50):defenceWord41(cfg.units41.defence))+'</span>')+
-      tile(venueIcon,cfg.arena88?'Neutralny teren':'Stadion',esc(cfg.arena88?cfg.arena88.city:venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+
+      tile(venueIcon,cfg.arena88?'Neutralny teren':f.hosted90?'Stadion finału':'Stadion',esc(cfg.arena88?cfg.arena88.city:venue.stadium.replace(/^Stadion · /,'')),cfg.capacity?'<span>'+cfg.attendance.toLocaleString('pl-PL')+' widzów</span>':'')+
       tile(skyIcon361(weather),weather.hour,weather.label+(weather.temp==null?'':' · '+String(weather.temp).replace('-','−')+'°C'),'<span>'+wind+'</span>')+
     '</div></div>'
 }
@@ -80,8 +80,9 @@ export function card361(c,badge,full){
 }
 
 // A save on the shelf: the shirt of the club with the number of its owner.
-export function save361(i,p,active,color){
+// `shut`: a save of a newer game, which cannot be opened here.
+export function save361(i,p,active,color,shut){
   const shirt='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="'+(p?color:'none')+'" stroke="'+(p?'#ffffffb0':'#6f93c4')+'" stroke-width="1.6" '+(p?'':'stroke-dasharray="3 3"')+' d="M16 5Q24 11 32 5L44 12L39 22L35 20V44H13V20L9 22L4 12Z"/>'+(p?'<text x="24" y="33" text-anchor="middle" font-size="17" fill="#fff" stroke="#061124" stroke-width="3" paint-order="stroke">'+esc(p.number)+'</text>':'<path stroke="#dbff41" stroke-width="2.4" stroke-linecap="round" d="M24 21V33M18 27H30"/>')+'</svg>'
   const club=p?.world?team(p.world.me):null
-  return shirt+'<span><small>Kariera '+i+(p?' · sezon '+p.season:'')+'</small><strong>'+(p?esc(p.name):'Nowa kariera')+'</strong><em>'+(p?(club?esc(club):age55(p.age))+' · OVR '+overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1}):'Wolne miejsce na zapis')+'</em></span>'+(active?'<b>Grasz</b>':'')
+  return shirt+'<span><small>Kariera '+i+(p?' · sezon '+p.season:'')+'</small><strong>'+(p?esc(p.name):shut?'Zapis z nowszej wersji gry':'Nowa kariera')+'</strong><em>'+(p?(club?esc(club):age55(p.age))+' · OVR '+overall(p).toLocaleString('pl-PL',{minimumFractionDigits:1}):shut?'Zaktualizuj grę':'Wolne miejsce na zapis')+'</em></span>'+(active?'<b>Grasz</b>':'')
 }

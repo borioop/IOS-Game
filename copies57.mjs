@@ -24,7 +24,8 @@ export function phonePanel57({cloud,center,nudge,quiet},now,{btn,toggle}){
  if(cloud&&!cloud.state.none){
   const s=cloud.state,on=cloud.on(),asks=Object.keys(s.asks)
   html+=toggle('cloud57',names71().save,on)+'<p class="line57" role="status">'+(!on?'Kariery zostają tylko na tym urządzeniu.':signin?signin:s.works===null?'Sprawdzam kopię…':!s.works?names71().sleeps:s.full?names71().full:s.last?'Ostatnia kopia · '+when(s.last,now):'Kopia jest aktualna.')+'</p>'+(here?centerPanel57(center,btn):'')+
-   asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')
+   asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')+
+   Object.keys(s.newer||{}).map(i=>'<p class="line57">Kariera '+i+' · '+names71().cloud+'<br>Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.</p>').join('')
  }
  html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
  return html+(here?'':centerPanel57(center,btn))

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rookie,sign,settle,rehab22,resume} from './career.mjs'
 import {places22,europe22,objective22,accept,account,upcoming,division,variable22} from './world.mjs'
-import {countries,leagues} from './season26.mjs'
+import {lands,leagues} from './lands90.mjs'
 import {check22,offer22,status22} from './promises22.mjs'
 import {chooseStory} from './stories.mjs'
 import {timeTogether} from './life.mjs'
@@ -14,7 +14,8 @@ function player(){
 }
 test('domestic cup winners have priority once and the six countries split 40 berths',()=>{
  const {world:w}=player()
- const top=countries.map((n,i)=>w.divisions[leagues.findIndex(l=>l[1]===i&&l[2]===1)])
+ // v90: a table of every country that has a league.
+ const top=lands.map((n,i)=>w.divisions[leagues.findIndex(l=>l[1]===i&&l[2]===1)])
  const cup=w.events.find(e=>e.name==='Puchar kraju · Polska')
  cup.winner=w.me
  assert.deepEqual(places22(w)[0],[1,2,0])

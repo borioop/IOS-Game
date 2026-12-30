@@ -6701,3 +6701,49 @@ Zmiana|Per modifica
 Zmiany poza meczem|Solo tra una partita e l’altra
 Tatuaż na stałe|Tatuaggio per sempre
 Zmiany|Modifiche
+Liga Holenderska|Lega Olandese
+Liga Szkocka|Lega Scozzese
+Utrecht|Utrecht
+Edynburg|Edimburgo
+Pierwsza runda baraży|Primo turno degli spareggi
+Ćwierćfinał baraży|Quarti degli spareggi
+Półfinał baraży|Semifinale degli spareggi
+Finał baraży|Finale degli spareggi
+Od tego dwumeczu zależy, w której lidze zagracie za rok|Questa doppia sfida decide in che serie giocherete l’anno prossimo
+Górna szóstka|Prime sei
+Dolna szóstka|Ultime sei
+Podział tabeli|Divisione della classifica
+po podziale tabeli|dopo la divisione
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|Dopo 33 giornate la classifica si divide in due gruppi da sei.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|I punti restano e ogni club gioca altre cinque partite contro le squadre del suo gruppo.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|Chi è tra le ultime sei non può più superare le prime sei, nemmeno con più punti.
+Gracie w górnej szóstce. Zostało pięć kolejek.|Siete tra le prime sei. Mancano cinque giornate.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|Siete tra le ultime sei. Mancano cinque giornate.
+Dwa ostatnie kluby spadają.|Le ultime due retrocedono.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|La terzultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della seconda serie.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|Le prime due salgono, le ultime due retrocedono.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|I posti 3–6 giocano gli spareggi e chi vince sfida la 16ª della massima serie.
+Każda para gra mecz i rewanż.|Ogni sfida si gioca in andata e ritorno.
+Dwa pierwsze kluby awansują.|Le prime due salgono.
+Z tej ligi nikt nie spada.|Da questa serie non retrocede nessuno.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|Le seconde squadre non salgono e non giocano gli spareggi. Il loro posto va al club successivo.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|L’ultima retrocede, la penultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della seconda serie.
+Pierwszy klub awansuje, ostatni spada.|La prima sale, l’ultima retrocede.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|I posti 2–4 giocano gli spareggi e chi vince sfida la penultima della massima serie.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|La penultima si gioca la salvezza agli spareggi con i posti 2–4 della terza serie.
+Pierwszy klub awansuje.|La prima sale.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|I posti 2–4 giocano gli spareggi con la penultima della seconda serie.
+Stadion finału|Stadio della finale
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|Chi vince la coppa nazionale ha la precedenza per la Coppa Continentale, se non gioca in Lega Élite.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|Questo Paese ha ogni stagione lo stesso numero di posti nelle coppe europee.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Quattro squadre entrano in coppa nazionale dagli ottavi e in coppa di lega dai quarti: chi gioca in Europa e le migliori della scorsa stagione.
+Zaczynacie od 1/8 finału|Entrate in gioco agli ottavi di finale
+Zaczynacie od ćwierćfinału|Entrate in gioco ai quarti di finale
+Wolny los|Avanza d’ufficio
+Wolny los. Gracie od następnej rundy.|Avanzate d’ufficio. Giocate dal prossimo turno.
+Drużyny rezerw nie grają w pucharze kraju.|Le seconde squadre non giocano la coppa nazionale.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Questo salvataggio viene da una versione più recente del gioco. Aggiorna il gioco.
+Zaktualizuj grę|Aggiorna il gioco
+Zapis z nowszej wersji gry|Salvataggio di una versione più recente
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In Olanda e in Scozia questi numeri pesano meno, perché i campionati sono più deboli.

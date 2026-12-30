@@ -6673,4 +6673,50 @@ Zmiana|Per change
 Zmiany poza meczem|Only between matches
 Tatuaż na stałe|Tattoos are forever
 Zmiany|Changes
+Liga Holenderska|Dutch League
+Liga Szkocka|Scottish League
+Utrecht|Utrecht
+Edynburg|Edinburgh
+Pierwsza runda baraży|Play-off first round
+Ćwierćfinał baraży|Play-off quarter-final
+Półfinał baraży|Play-off semi-final
+Finał baraży|Play-off final
+Od tego dwumeczu zależy, w której lidze zagracie za rok|These two legs decide which league you play in next year
+Górna szóstka|Top six
+Dolna szóstka|Bottom six
+Podział tabeli|The split
+po podziale tabeli|after the split
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|After 33 rounds the table splits into a top six and a bottom six.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|Points carry over, and every club plays five more matches against the rivals in its own six.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|A club in the bottom six can no longer finish above the top six, even with more points.
+Gracie w górnej szóstce. Zostało pięć kolejek.|You are in the top six. Five rounds left.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|You are in the bottom six. Five rounds left.
+Dwa ostatnie kluby spadają.|The bottom two go down.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|The club third from bottom plays the second-tier play-off winner over two legs to stay up.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|The top two go up, the bottom two go down.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|Places 3–6 enter the play-offs, and the winner faces the 16th club in the top flight.
+Każda para gra mecz i rewanż.|Every tie is played home and away.
+Dwa pierwsze kluby awansują.|The top two go up.
+Z tej ligi nikt nie spada.|Nobody goes down from this league.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|Reserve teams cannot go up or enter the play-offs. The next club takes their place.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|The bottom club goes down. The one above plays the second-tier play-off winner over two legs to stay up.
+Pierwszy klub awansuje, ostatni spada.|The top club goes up, the bottom club goes down.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Places 2–4 enter the play-offs, and the winner faces the second-bottom club in the top flight.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|The second-bottom club fights to stay up in the play-offs with places 2–4 of the third tier.
+Pierwszy klub awansuje.|The top club goes up.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|Places 2–4 enter the play-offs with the second-bottom club of the second tier.
+Stadion finału|Final venue
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|The national cup winner has priority for the Continental Cup unless they play in the Elite League.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|This country gets the same number of European places every season.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Four clubs enter the national cup in the Round of 16 and the league cup in the quarter-finals: those playing in Europe and the best of last season.
+Zaczynacie od 1/8 finału|You enter in the Round of 16
+Zaczynacie od ćwierćfinału|You enter in the quarter-finals
+Wolny los|Bye
+Wolny los. Gracie od następnej rundy.|Bye. You enter in the next round.
+Drużyny rezerw nie grają w pucharze kraju.|Reserve teams do not play in the national cup.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|This save comes from a newer version of the game. Update the game.
+Zaktualizuj grę|Update the game
+Zapis z nowszej wersji gry|Save from a newer version
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|The best player across the leagues of the same level in every country. Goals, assists, ratings and star level count, and clean sheets for goalkeepers.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In the Netherlands and Scotland these numbers count for less, because the leagues there are weaker.
 `

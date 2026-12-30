@@ -3,6 +3,7 @@
 // real numbers of another footballer. The medals and titles come from both.
 import {crown83,title83} from './tour83.mjs'
 import {athlete,upcoming,teamData,team,division,title,standings,tools40} from './world.mjs'
+import {rounds90} from './lands90.mjs'
 import {coach40} from './world40.mjs'
 import {units41} from './rival41.mjs'
 import {derby38} from './stakes38.mjs'
@@ -82,7 +83,7 @@ function rivals(c){
 function usual(c,p){
  let points=0,games=0
  for(const [key,x] of Object.entries(c.world.records))if(Number(key.split('.')[1])===p.id){points+=x[0]+x[1];games+=x[2]}
- return games>9?points/games*2*(league(c).ids.length-1):p.level>c.world.power[p.club]?14:9
+ return games>9?points/games*rounds90(league(c)):p.level>c.world.power[p.club]?14:9
 }
 function expected(c){
  const w=c.world,t=league(c)
@@ -93,7 +94,7 @@ export function offers43(c){
  const w=c.world
  if(!w||w.end||w.loan||c.dare43||c.dareSeason43===c.season)return []
  const t=league(c)
- if(t?.kind!=='league'||t.round>.35*2*(t.ids.length-1))return []
+ if(t?.kind!=='league'||t.round>.35*2*(rounds90(t)/2))return []
  const {mate,star}=rivals(c),turn=c.season+c.number,v=vows[turn%vows.length],place=expected(c),n=t.ids.length
  const derby=t.ids.find(id=>derby38(w.me,id)),goal=place>3?place-1:place
  const year=c.archive?.at(-1),mine=year?.season===c.season-1?year.goals+year.assists:0

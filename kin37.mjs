@@ -2,7 +2,7 @@
 // a name, children, a dog, school and languages. One free evening between matches.
 import {contextArt} from './episodes.mjs'
 import {teamData,upcoming} from './world.mjs'
-import {countries} from './season26.mjs'
+import {lands,tongue90} from './lands90.mjs'
 import {matchDay31} from './weather.mjs'
 import {character} from './character.mjs'
 import {perk50,lifestyle} from './shop.mjs'
@@ -16,7 +16,10 @@ export function kin37(c){
  if(c.life?.since&&!k.partner)k.partner={...people37[0],...(c.arcs21?.[8]?.name?{name:c.arcs21[8].name}:{})}
  return k
 }
-export const foreign37=c=>!!c.world&&teamData[c.world.me][3]!==countries[c.origin??0]
+export const foreign37=c=>!!c.world&&teamData[c.world.me][3]!==lands[c.origin??0]
+// v90: a language learnt in one country is good in every country that speaks it.
+const speaks37=c=>[lands[c.origin??0],...(kin37(c).langs||[])].some(x=>tongue90(x)===tongue90(teamData[c.world.me][3]))
+const stranger37=c=>foreign37(c)&&!speaks37(c)
 export const stage37=c=>c.age<18?0:c.age<23?1:c.age<30?2:3
 export const stages37=['Dom rodzinny','Pierwsze lata na swoim','Pełnia kariery','Po trzydziestce']
 
@@ -57,7 +60,7 @@ const friendTime=[
  [['Pizza z widokiem','pizza',0,6,4,0],['Wypad pod namiot','namiot',2,10,6,3]],
  [['Stary skład na orliku','orlik',0,8,5,-3],['Pizza z widokiem','pizza',0,6,4,0]]]
 export const courses37=[
- {id:'jezyk',name:'Nauka języka',pic:'kurs-jezyka',need:5,cost:1,energy:3,gain:'Koniec tęsknoty · drużyna +8, kibice +6',when:c=>foreign37(c)&&!kin37(c).langs?.includes(teamData[c.world.me][3])},
+ {id:'jezyk',name:'Nauka języka',pic:'kurs-jezyka',need:5,cost:1,energy:3,gain:'Koniec tęsknoty · drużyna +8, kibice +6',when:stranger37},
  {id:'prawko',name:'Prawo jazdy',pic:'prawo-jazdy',need:3,cost:3,energy:2,gain:'Energia +1 po każdym meczu',when:c=>c.age>=18},
  {id:'matura',name:'Nauka do matury',pic:'nauka',need:6,cost:0,energy:4,gain:'Matura i droga na studia',when:c=>c.age<=21},
  {id:'studia',name:'Studia zaoczne',pic:'studia',need:10,cost:2,energy:4,gain:'Mocniejsza pozycja w negocjacjach',when:c=>kin37(c).done.matura&&c.age>=19},
@@ -136,7 +139,7 @@ export const rest37=c=>{
 export const nights37=c=>!!c.kin37?.kid&&c.played-c.kin37.kid.played<8
 export function lonely37(c){
  const k=c.kin37
- return !!k&&foreign37(c)&&k.land?.name===teamData[c.world.me][3]&&c.played-k.land.played<30&&!k.langs?.includes(k.land.name)&&
+ return !!k&&stranger37(c)&&k.land?.name===teamData[c.world.me][3]&&c.played-k.land.played<30&&
   !(turn37(c)-(k.visit??-99)<=8)&&c.ties[1]<70&&!(c.life?.home&&!k.apart)
 }
 // After every appearance: support, neglect and what is waiting at home.
@@ -272,7 +275,7 @@ export const chains37={
   ['nowa-praca','{partner} wraca z pierwszego dnia w nowej pracy i zna już trzy słowa, których nie ma w żadnym słowniku.','Zapiszcie się na wspólny kurs',{P:6,PLN:-1},'Zaproście nowych znajomych',{P:5,M:4}],
   ['dystans','Obraz w telefonie zamarza w pół słowa. Od tygodni widujecie się tylko na ekranie.','Poproś o wolne i leć',{P:14,E:-4,T:-2},'Ustalcie stałą godzinę rozmów',{P:7,M:2}]],
   acts:{'0.1':['apart','Związek na odległość · relacja −1 po meczu'],'1.0':['lang','Nauka języka +2'],'2.0':['near','Koniec rozłąki'],'2.1':['near','Relacja przestaje słabnąć']}},
- tesknota:{title:'Obcy język',when:c=>foreign37(c)&&c.world.tenure>=4&&!kin37(c).langs?.includes(teamData[c.world.me][3]),again:c=>teamData[c.world.me][3],lines:[
+ tesknota:{title:'Obcy język',when:c=>c.world.tenure>=4&&stranger37(c),again:c=>teamData[c.world.me][3],lines:[
   ['tesknota','Przy kolacji cała drużyna śmieje się z żartu, którego nie rozumiesz. W hotelu jest potem bardzo cicho.','Zapisz się na kurs języka',{D:5,E:-2},'Kup rodzinie bilety na weekend',{R:9,M:6,PLN:-12},[1,14],[1,14]],
   ['przyspiewka','Pierwszy raz rozumiesz przyśpiewkę z trybun. Jest o tobie i nie do końca nadaje się do telewizji.','Zanuć ją w wywiadzie',{K:9},'Naucz się drugiej zwrotki z drużyną',{D:7,M:3}]],
   acts:{'0.0':['lang','Nauka języka +2'],'0.1':['visit','Tęsknota znika na 8 meczów']}},

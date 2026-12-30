@@ -2,7 +2,7 @@
 // the companies in the lifestyle.
 import {panorama} from './panorama.mjs'
 import {account,standings,team} from './world.mjs'
-import {leagues} from './season26.mjs'
+import {leagues,leagueEvents90} from './lands90.mjs'
 import {base31} from './ratings31.mjs'
 import {cashLabel} from './shop.mjs'
 import {firms35,homePower35,plans35,profit35,top35,work35} from './money35.mjs'
@@ -24,7 +24,7 @@ export function home63(c){
 export function home35(c){
   const w=c.world,id=c.home35?.id
   if(id==null)return null
-  const d=w.events.slice(0,leagues.length).findIndex(t=>t.ids.includes(id))
+  const d=leagueEvents90(w).findIndex(t=>t.ids.includes(id))
   return {id,name:team(id),league:leagues[d]?.[0]||'',place:d<0?0:standings(w.events[d]).indexOf(id)+1,playing:w.me===id}
 }
 function homeLock(c){

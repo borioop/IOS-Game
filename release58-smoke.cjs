@@ -4,7 +4,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
 ;(async()=>{
  const {career35,players35}=await import('./bot35.mjs'),{day58,days58,note58}=await import('./day58.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
- const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[],base=career35(players35.good,1,1).c
+ // The second career: since the new countries the first one watches this match from the stands.
+ const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[],base=career35(players35.good,2,1).c
  Object.assign(base,{event:false,energy:80});delete base.report;base.stage='hub';delete base.seed;delete base.world.saga40?.show
  // A clock for every task: the date decides which one is on.
  const when=id=>{for(let d=4;d<40;d++){const t=new Date(2027,0,d,12);if(day58(base,t).id===id)return t}}

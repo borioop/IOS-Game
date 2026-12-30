@@ -1,7 +1,5 @@
 const otStudio88=(()=>{const modules={};
 modules.player2d=(()=>{
-// ONE TOUCH • match players, Canvas 2D. Coordinates in local design units.
-// Ground anchor (0,0), standing height ~234. Angles in radians, time in seconds.
 const {sin,cos,abs,min,max,PI,hypot}=Math,T=2*PI,D='#08162e',W='#fcffff',Y='#dfff36',S=[-1,1]
 const sat=x=>max(0,min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>sat(x)**2*(3-2*sat(x)),step=(a,b,t)=>ease((t-a)/(b-a)),mix=(a,b,k)=>a.map((x,i)=>lerp(x,b[i],k))
 const rot=([x,y],a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]
@@ -9,11 +7,8 @@ const add=([x,y],[u,v])=>[x+u,y+v]
 const cache=new Map(),fades90=new Map()
 const shades=new Map()
 function shade(hex,k){let own=shades.get(k);if(!own)shades.set(k,own=new Map());const seen=own.get(hex);if(seen)return seen;const v=parseInt(hex.slice(1),16);const color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp(v>>n&255,k>0?[255,251,228][i]:[5,12,39][i],abs(k))))+')';if(own.size>=200)own.clear();own.set(hex,color);return color}
-// Outline in a deep tone of the material: far away the kit keeps its colour.
 const edges88=new Map()
 function outline(hex,q){if(!q)return D;const tag=hex+q;let color=edges88.get(tag);if(color)return color;const v=parseInt(hex.slice(1),16);color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp([11,23,46][i],(v>>n&255)*.42,q)))+')';if(edges88.size>=400)edges88.clear();edges88.set(tag,color);return color}
-// A canvas that keeps only one side of a straight edge: nx*x+ny*y>=d. It cuts the shapes
-// themselves, so the sleeve can come out from behind the shirt without a mask.
 class Knife{
  constructor(c,nx,ny,d){this.c=c;this.edge=[nx,ny,d];this.held=[];this.runs=[]}
  save(){this.held.push(this.edge);this.c.save()}
@@ -51,17 +46,13 @@ class Knife{
  strokeText(t,x,y,m){if(this.out([x,y])>0)this.c.strokeText(t,x,y,m)}
  fillText(t,x,y,m){if(this.out([x,y])>0)this.c.fillText(t,x,y,m)}
 }
-// On an iPhone a shape filled with a colour transition costs as much as fifty plain ones. In a
-// match the same shading is laid there in plain strips, too thin for the eye to tell them apart.
 const thin90=globalThis.strips90??/^Apple/.test(globalThis.navigator?.vendor||''),strips=new Map(),tones=new Map()
 const rgb90=v=>v[0]==='#'?[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)):v.slice(4,-1).split(',').map(Number)
 function tones90(cols,n){const tag=cols+'|'+n;let l=tones.get(tag);if(l)return l
  const stops=cols.map(rgb90);l=Array.from({length:n},(_,i)=>{const t=(i+.5)/n*(stops.length-1),k=min(stops.length-2,Math.floor(t));return 'rgb('+mix(stops[k],stops[k+1],t-k).map(Math.round)+')'})
  if(tones.size>=400)tones.clear();tones.set(tag,l);return l}
-// The strip number i of a transition: everything past its start, the next one covers the rest.
 function edge90([x,y,u,v],i,n){const a=u-x,b=v-y,l=hypot(a,b);return [a/l,b/l,(a*x+b*y)/l+l*i/n]}
 function read90(d,k){for(const m of d.matchAll(/([MLQZ])([^MLQZ]*)/g)){const n=(m[2].match(/-?[\d.]+/g)||[]).map(Number);if(m[1]==='Z')k.closePath();for(let i=0;i<n.length;)m[1]==='Q'?(k.quadraticCurveTo(n[i],n[i+1],n[i+2],n[i+3]),i+=4):(k[m[1]==='M'&&!i?'moveTo':'lineTo'](n[i],n[i+1]),i+=2)}}
-// Remembers the shape of a limb as plain numbers and cuts strips from it without making new lists.
 const trace={x:[],y:[],
  beginPath(){this.x.length=this.y.length=0},closePath(){},
  moveTo(x,y){this.x.push(x);this.y.push(y)},lineTo(x,y){this.x.push(x);this.y.push(y)},
@@ -118,7 +109,6 @@ function stride(u){
  return lerp(a[j],b[j],ease(x))+h*x*(1-x)*((1-x)*m-x*n)
  })
 }
-// The chin and jaw as straight edges: a full beard is cut to them.
 const chin90=[-1,1].map(m=>{
  const pts=[[24,-4],[22,12]],arc=(a,b,e)=>{for(let i=1;i<6;i++){const t=i/5;pts.push(mix(mix(a,b,t),mix(b,e,t),t))}}
  arc([22,12],[20,23],[6,27]);arc([6,27],[0,29],[-6,27]);arc([-6,27],[-22,23],[-23,10]);pts.push([-24,-4])
@@ -136,8 +126,6 @@ function onFace(pts,m){
 const star89=[...Array(10)].map((_,i)=>[cos(i*PI/5-PI/2)*(i%2?1.5:3.5),sin(i*PI/5-PI/2)*(i%2?1.5:3.5)])
 const looks={skin:'#d58e58',hair:'#251d2a',cut:1,beard:0,ink:[],shirt:'#1258d9',trim:'#ffce20',pants:'#102659',number:1,name:'',build:1}
 const kicks=['pass','drive','curl','loft','volley'],saves=['catch','parry','tip','punch','foot']
-// Coordinates are anatomical lateral / vertical / forward. Project once per joint.
-// Body-local coordinates keep the joints anchored during a change of heading.
 function plus(a,b){return a.map((n,i)=>n+b[i])}
 function blend(a,b,w){return a.map((n,i)=>lerp(n,b[i],w))}
 function solve(a,b,pole,len=31){
@@ -357,16 +345,12 @@ function pose(id,t,opt={}){
  return {id,t,height:size,root,roll,lean,neck,face,trunk,legs,arms,yaw,turn,look,tilt:tilt*dir-.52*bank*front,mood,lift,gk,speed,phase,distance,contact,impact,exert,f,save,ground}
 }
 function anchor(p,pt){return add(p.root,rot(pt,p.roll))}
-// Layer ownership depends on the camera heading, never the gait or
-// shoulder twist. Only the near sleeve wraps around the shirt in profile.
 function armFront(yaw,side,sleeve=false){
  const near=-side*sin(yaw)
  if(cos(yaw)<0)return step(.56,.96,near)
  if(sleeve)return step(.71,.99,near)
  return max(step(.12,.62,cos(yaw)),step(.6,.97,near))
 }
-// Is a forearm in front of the shirt? Compare it with the surface of the
-// chest (an ellipse 22 wide, 12 deep) along the same line of sight.
 function forearmOver(chest,elbow,hand,angle){
  const a=cos(angle),b=sin(angle),A=b*b/484+a*a/144
  let over=0
@@ -377,11 +361,6 @@ function forearmOver(chest,elbow,hand,angle){
  }
  return over
 }
-// The hair turns with the head. From the front every cut keeps its own shape;
-// only the lower edge travels: temple, sideburn, round the ear, nape.
-// top: the silhouette from the left end to the right end, one curve per row.
-// front, side, back: the lower edge from right to left (a player facing right),
-// [end point] or [control, end point]. The seven steps of an edge match.
 const Q=(...n)=>n.length===2?[n]:[[n[0],n[1]],[n[2],n[3]]]
 const napes=[Q(24.6,-2),Q(24.5,0),Q(24.3,2),Q(24,5),Q(23,8),Q(21,12,15,13),Q(0,17,-15,13),Q(-23,12,-24,5)]
 const cuts=[
@@ -405,7 +384,6 @@ const cuts=[
   back:[Q(24.2,-4),Q(24.2,-2),Q(24.2,0),Q(24,2),Q(23,5),Q(20,9,14,9),Q(0,12,-14,9),Q(-22,9,-24,2)]}]
 const full=e=>{const r=[...e];while(r.length<8)r.push([r[r.length-1].at(-1)]);return r}
 const twin=(r,flip=false)=>r.map(q=>q.map(([x,y])=>[flip?-x:x,y]))
-// The same edge walked from the other end, in mirrored coordinates.
 function turned(e){const pts=e.map(q=>q.at(-1)).reverse(),r=[[pts[0]]];for(let i=1;i<pts.length;i++){const q=e[e.length-i];r.push(q.length>1?[q[0],pts[i]]:[pts[i]])}return twin(r,true)}
 const edges=cuts.map(k=>({top:k.top,right:full(k.front),left:full(turned(k.front)),side:full(k.side),back:full(k.back)}))
 function hairEdge(cut,az){
@@ -425,8 +403,6 @@ function hairShape(z,cut,az){
  else for(let i=1;i<e.length;i++)z.quadraticCurveTo(...e[i])
  z.closePath()
 }
-// The mohawk: one outline, five headings (0, 45, 90, 135, 180 degrees, facing
-// right), the same eighteen corners from the forehead over the crown to the nape.
 const crown=n=>{const [r,l]=n?[[[10,-16],[12,-33],[5,-30],[1,-40],[-4,-32],[-11,-35]],[-9,-16]]:[[[9,-16],[11,-35],[4,-32],[-1,-40],[-5,-30],[-12,-33]],[-10,-16]]
  return [...r,...Array.from({length:10},(_,i)=>mix(r[5],l,(i+1)/10)),[l[0]+1,-16],[0,-16]]}
 const pairs=t=>t.split(' ').map(q=>q.split(',').map(Number))
@@ -798,8 +774,6 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
  restore()
 }
 
-// Invert the dive transform once. Glove centres, knees and feet come from the
-// very same landmarks used by keeper.touches(), including the landing.
 function keeperBody(t,rig,project,scale,save){
   const p=pose('parry',0,{yaw:0})
   const base=project(rig.hip),chest=project(rig.chest)
@@ -820,8 +794,6 @@ function keeperBody(t,rig,project,scale,save){
   return {base,body:p}
 }
 
-// A side volley opens the hip towards the camera, with the opposite
-// foot planted. Lead with the knee, whip the boot through and recover.
 function sideKick88(p,age,leftFoot){
   const sign=leftFoot?-1:1,load=step(-.19,-.045,age),hit=step(-.105,.005,age),follow=step(0,.19,age)
   const leg=p.legs.find(l=>l.s===(leftFoot?1:-1)),plant=p.legs.find(l=>l!==leg)
@@ -844,7 +816,6 @@ function sideKick88(p,age,leftFoot){
   }
 }
 
-// Match time starts at impact. Return to the *current* stride after the follow-through.
 function fieldBody(t,options,action,age){
   const run=pose('run',t,options)
   const side=action==='sideVolley',end=side?.57:.41
@@ -876,7 +847,6 @@ return {moves,pose,anchor,armFront,hairEdge,drawPlayer,keeperBody,fieldBody}
 modules.studio88=(()=>{
 const {pose,drawPlayer} = modules.player2d;
 
-// Work on a private fitting. Pricing and ownership remain in look48.
 function fitting88(player,choices,price){
  const draft={...player,ink:[...player.ink]}
  const changes=()=>Object.keys(choices).flatMap(k=>k==='ink'
@@ -896,15 +866,9 @@ const colors=['Czarne','Brązowe','Rude','Jasnobrązowe','Blond','Platynowe']
 const icon=path=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
 const tools=(k,name,path)=>'<button type="button" aria-label="'+name+'" data-tool="'+k+'">'+icon(path)+'</button>'
 const zoomed=close=>'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L21 21M7 10H13'+(close?'':'M10 7V13')
-// He blinks every 3.25 s, each shirt number at its own moment. A picture that stands still
-// is taken with open eyes.
 const shut=(t,number)=>Math.abs((t+number*.042)%3.25-2.57)<.1
 const still89=(t,number)=>shut(t,number)?t+.2:t
-// A shirt without a print. The rig puts the number, the crest and the name of the game on the
-// front one after another, so from the first letter on the paint is clear, until the rig gives
-// the canvas back after the shirt.
 function plain89(g){g.fillText=g.strokeText=()=>{g.globalAlpha=0};return g}
-// The portrait of the creator: head and shoulders in a plain grey training top.
 function portrait(cv,look){
  const k=Math.min(cv.clientWidth/90,cv.clientHeight/114)*Math.min(3,devicePixelRatio)||3
  cv.width=Math.round(90*k);cv.height=Math.round(114*k)
@@ -914,8 +878,6 @@ function portrait(cv,look){
  g.translate(45,58);g.scale(1.2,1.2);g.translate(0,190)
  drawPlayer(g,pose('idle',0,{yaw:.19}),{...look,ink:[],number:0,shirt:'#66768d',trim:'#a9b7ca'},'day')
 }
-// memo keeps what must outlive a redraw of the page: the draft, the tab, the turn, the zoom
-// and the place of the row.
 function mount(el,{player,choices,price,cashLabel,apply,balance,available,memo={}}){
  const fit=fitting88(player,choices,price),model=fit.draft
  for(const [k,v] of memo.changes||[])fit.choose(k,k==='hair'?choices.hair.indexOf(v):v)

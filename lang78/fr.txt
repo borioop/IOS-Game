@@ -6231,6 +6231,7 @@ Potrzebujesz {#}% energii|Il te faut {1}% d’énergie
 {#}% energii|{1}% d’énergie
 Dom i pojazdy razem dają najwyżej {#} energii po meczu.|Maison et véhicules donnent ensemble au maximum {1} d’énergie après le match.
 {#} goli|{1} {1?but:buts}
+{}, Wygrane różnicą min. 3 goli|{1}, Victoires par 3 buts ou plus
 {#} asyst|{1} {1?passe D:passes D}
 {#} meczów|{1} {1?match:matchs}
 {#} {}, {#} {} w lidze, {#} {}.|{1} {1?but:buts}, {3} {3?passe D:passes D} en championnat, {5} {5?match:matchs}.
@@ -6717,3 +6718,49 @@ Zmiana|Par changement
 Zmiany poza meczem|Seulement entre les matchs
 Tatuaż na stałe|Tatouage à vie
 Zmiany|Changements
+Liga Holenderska|Ligue néerlandaise
+Liga Szkocka|Ligue écossaise
+Utrecht|Utrecht
+Edynburg|Édimbourg
+Pierwsza runda baraży|Premier tour des barrages
+Ćwierćfinał baraży|Quart de finale des barrages
+Półfinał baraży|Demi-finale des barrages
+Finał baraży|Finale des barrages
+Od tego dwumeczu zależy, w której lidze zagracie za rok|Ces deux matchs décident de votre division pour l’an prochain
+Górna szóstka|Les six premiers
+Dolna szóstka|Les six derniers
+Podział tabeli|Scission du classement
+po podziale tabeli|après la scission
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|Après 33 journées, le classement est coupé en deux groupes de six.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|Les points sont conservés, et chaque club joue encore cinq matchs contre les équipes de son groupe.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|Un club des six derniers ne peut plus passer devant les six premiers, même avec plus de points.
+Gracie w górnej szóstce. Zostało pięć kolejek.|Vous êtes dans les six premiers. Il reste cinq journées.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|Vous êtes dans les six derniers. Il reste cinq journées.
+Dwa ostatnie kluby spadają.|Les deux derniers descendent.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|L’antépénultième joue son maintien en aller-retour contre le vainqueur des barrages de deuxième division.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|Les deux premiers montent, les deux derniers descendent.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|Les places 3–6 jouent les barrages, et le vainqueur affronte le 16e de première division.
+Każda para gra mecz i rewanż.|Chaque duel se joue en aller-retour.
+Dwa pierwsze kluby awansują.|Les deux premiers montent.
+Z tej ligi nikt nie spada.|Personne ne descend de cette division.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|Les équipes réserves ne montent pas et ne jouent pas les barrages. Leur place va au club suivant.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|Le dernier descend et l’avant-dernier joue son maintien en aller-retour contre le vainqueur des barrages de deuxième division.
+Pierwszy klub awansuje, ostatni spada.|Le premier monte, le dernier descend.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Les places 2–4 jouent les barrages, et le vainqueur affronte l’avant-dernier de première division.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|L’avant-dernier joue son maintien en barrages avec les places 2–4 de troisième division.
+Pierwszy klub awansuje.|Le premier monte.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|Les places 2–4 jouent les barrages avec l’avant-dernier de deuxième division.
+Stadion finału|Stade de la finale
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|Le vainqueur de la coupe nationale est prioritaire pour la Coupe Continentale, sauf s’il joue la Ligue Élite.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|Ce pays a le même nombre de places en coupes d’Europe chaque saison.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Quatre clubs entrent en 8es de finale de la coupe nationale et en quarts de la coupe de la ligue : les clubs européens et les meilleurs de la saison passée.
+Zaczynacie od 1/8 finału|Vous entrez en lice en 8es de finale
+Zaczynacie od ćwierćfinału|Vous entrez en lice en quarts de finale
+Wolny los|Exempt
+Wolny los. Gracie od następnej rundy.|Exempt. Vous entrez en lice au tour suivant.
+Drużyny rezerw nie grają w pucharze kraju.|Les équipes réserves ne jouent pas la coupe nationale.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Cette sauvegarde vient d’une version plus récente du jeu. Mets le jeu à jour.
+Zaktualizuj grę|Mets le jeu à jour
+Zapis z nowszej wersji gry|Sauvegarde d’une version plus récente
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Le meilleur des championnats du même niveau, tous pays confondus. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Aux Pays-Bas et en Écosse, ces chiffres comptent moins, car les championnats y sont plus faibles.

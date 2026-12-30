@@ -1,8 +1,9 @@
 import {account,division} from './world.mjs'
+import {yearRounds90} from './lands90.mjs'
 import {kin37,candidates37,trait37,traits37,split37,used37,turn37} from './kin37.mjs'
 export function careerMonth(c){
  const size=c.world?.divisions?.[division(c.world)]?.length||18
- return (2025+c.season)*12+6+Math.min(11,Math.floor((c.week||0)*12/(2*size-2)))
+ return (2025+c.season)*12+6+Math.min(11,Math.floor((c.week||0)*12/yearRounds90(c.world?.divisions?division(c.world):-1,size)))
 }
 // Every way to spend time together has its own photo.
 export const privateArt36={'Spotkanie w kawiarni':'kawiarnia','Powrót do kawiarni':'rocznica','Wspólna podróż':'podroz','Kameralny ślub':'maly-slub',Wesele:'wesele',Zaręczyny:'zareczyny','Jeszcze nie teraz':'jeszcze-nie',

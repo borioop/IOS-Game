@@ -59,10 +59,11 @@ import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
-import {leagues,countries} from './season26.mjs'
+import {leagues,lands,rounds90,newer90,ruleText90,reserve90,cups90} from './lands90.mjs'
+import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,pairs,academy,nationalStart,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
+import {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -148,19 +149,23 @@ const store=()=>window.szatniaStorage||localStorage
 const lang=()=>read('ot.lang')||'en'
 const coin=()=>read('ot.coin')||(lang()==='pl'?'PLN':/-GB$/i.test(navigator.language)?'GBP':/-(US|CA|AU|NZ)$/i.test(navigator.language)?'USD':'EUR')
 let unavailable=false
+// v90: the places of careers that come from a newer game. They stay closed and untouched.
+const shut90=new Set(),late90='Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.'
 function read(key){
+  shut90.delete(key)
   try{
     const raw=store().getItem(key)
     let p
     try{
-      p=JSON.parse(raw)
+      p=read90(raw)
       if(p&&key.startsWith('ot.szatnia.')&&(!Array.isArray(p.ability)||!p.stage))throw Error()
     }catch{
       const copy=store().getItem(key+'.bak')
       if(!copy)throw Error()
-      p=JSON.parse(copy)
+      p=read90(copy)
       store().setItem(key,copy)
     }
+    if(newer90(p)){if(key.startsWith('ot.szatnia.'))shut90.add(key);return null}
     if(p?.world){
       names42(p);names80(p);names84(p)
       for(const a of p.archive||[]){
@@ -208,14 +213,25 @@ for(const i of [571,572,573])try{
   }
 }catch{}
 let c=read(key(slot)),page='home',demo=false
+// The career of this place needs a newer game: another place opens, one with a career first.
+const wait90=shut90.has(key(slot))?late90:''
+if(wait90){
+  const others=[1,2,3].filter(i=>i!==slot).map(i=>[i,read(key(i))]).filter(([i])=>!shut90.has(key(i)))
+  const [free,p]=others.find(([,p])=>p)||others[0]||[slot,null]
+  slot=free;c=p
+}
+// v90: the text written last. It is known to be a whole career, so the copy needs no check.
+let last90=''
 function save(){
   if(demo)return
   try{
+    // The career of a newer game is never written over, even when no other place is left.
+    if(c&&shut90.has(key(slot)))throw Error()
     if(c){
-      const k=key(slot),old=store().getItem(k),data=JSON.stringify(c)
+      const k=key(slot),old=store().getItem(k),data=disk90(c)
       if(data!==old){
-        if(old)try{if(JSON.parse(old)?.stage)store().setItem(k+'.bak',old)}catch{}
-        store().setItem(k,data)
+        if(old)try{if(old===last90||JSON.parse(old)?.stage)store().setItem(k+'.bak',old)}catch{}
+        store().setItem(k,last90=data)
       }
     }
     if(store().getItem('ot.slot')!==JSON.stringify(slot))store().setItem('ot.slot',JSON.stringify(slot))
@@ -696,7 +712,7 @@ function bar33(){
 
 function offerHeading(id,d=leagues.findIndex(l=>l[3].includes(id))){
   const [name,country,tier]=leagues[d]
-  return '<div>'+team(id)+'</div><div class="offerLeague">'+name.replace(' · ',' · grupa ')+'<small>'+countries[country]+' · '+tier+'. poziom rozgrywkowy</small></div>'
+  return '<div>'+team(id)+'</div><div class="offerLeague">'+name.replace(' · ',' · grupa ')+'<small>'+lands[country]+' · '+tier+'. poziom rozgrywkowy</small></div>'
 }
 function badge26(id){
  return crest(0,'',id)
@@ -769,7 +785,7 @@ function offer31(o,i){
  const w=c.world,d=(w.next||w.divisions).findIndex(ids=>ids.includes(o.id)),deal=package31(c,o),r=roles31[role(o)]
  const delta=deal.salary-c.salary,t=deal.terms||{}
  const extra=[t.win&&stat31('Wygrana',cashLabel(t.win)),t.assist&&stat31('Asysta',cashLabel(t.assist)),t.loyalty26&&stat31('Po 12 występach',cashLabel(t.loyalty26))].filter(Boolean).join('')
- return '<article class="box offer card26" id="offer26x'+i+'">'+route26(o.id,w.me,leagues[d][0],countries[leagues[d][1]]+' · '+leagues[d][2]+'. poziom · '+(o.loan?'Wypożyczenie do lata':'Umowa na '+o.years+' sez.'))+
+ return '<article class="box offer card26" id="offer26x'+i+'">'+route26(o.id,w.me,leagues[d][0],lands[leagues[d][1]]+' · '+leagues[d][2]+'. poziom · '+(o.loan?'Wypożyczenie do lata':'Umowa na '+o.years+' sez.'))+
  cup27(o.id)+'<div class="body26">'+(o.why?'<blockquote>„'+esc(o.why)+'”</blockquote>':'')+
  '<div class="role31 r'+role(o)+'"><small>Twoja rola</small><strong>'+r.name+'</strong><span>'+r.short+(r.entry?'. Miejsce w składzie od '+r.need+' pkt zaufania trenera.':'')+'</span></div>'+
  '<div class="power26"><span>Siła '+w.power[o.id]+'</span><meter aria-hidden="true" min="0" max="100" value="'+w.power[o.id]+'"></meter><span>Twój klub '+w.power[w.me]+'</span></div>'+
@@ -823,24 +839,36 @@ function marketPanel(){
 // v63: what is ahead. v66: it stands right above the results of the player's team.
 function ahead63Panel(){
   const list=ahead63(c)
-  return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':where50[x.neutral88?'neutral':x.home?'home':'away'])+'</b></div>').join(''))+'</div>':''
+  return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?x.wait90||'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':where50[x.neutral88?'neutral':x.home?'home':'away'])+'</b></div>').join(''))+'</div>':''
 }
 function boards(){
   const w=c.world,d=division(w)
   const select=(name,labels,active=0)=>'<select aria-label="'+name+'">'+labels.map((s,i)=>'<option value="'+i+'" '+(active===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+  // v90: one country after another.
+  const groups={}
+  w.events.forEach((e,i)=>{
+    const land=lands[leagues[e.kind==='league'?i:e.d]?.[1]]
+    ;(groups[land||(e.kind==='cup'?e.name.split(' · ')[1]:e.kind==='world'?'Europa':'Reprezentacja')]??=[]).push([i,e.name])
+  })
+  groups['Klasyfikacje']=['Świat · Kryształowy But','Historia świata','Historia klubu','Historia kadry'].map((s,i)=>[w.events.length+i,s])
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
   return '<div id="competitionArt"></div>'+clubTabs()+
-    '<div id="boards">'+select('Rozgrywki',[...w.events.map(e=>e.name),'Świat · Kryształowy But','Historia świata','Historia klubu','Historia kadry'],d)+
+    '<div id="boards">'+'<select aria-label="Rozgrywki">'+Object.entries(groups).map(([s,list])=>'<optgroup label="'+s+'">'+list.map(([i,s])=>'<option value="'+i+'" '+(i===d?'selected':'')+'>'+s+'</option>').join('')+'</optgroup>').join('')+'</select>'+
     '<div id="results"></div><div id="rankingArt"></div><div class="rankTabs">'+['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP'].map((x,i)=>btn('rank'+(i+1),x)).join('')+'</div>'+select('Filtr klasyfikacji',filters)+
     '<div id="rankings"></div><div id="archive"></div></div>'+
     '<p class="leagueHelp27">Dwa miejsca dają bezpośredni awans, trzecie oznacza baraż. W grupach trzeciej ligi Hiszpanii i Włoch awansuje zwycięzca, a wicelider gra baraż. Współczynnik kraju decyduje o liczbie miejsc w Lidze Elity.</p>'
 }
+// The matches of a round. first: the first legs of the same pairs.
+function ties27(w,pairs,results,first){
+ return pairs.map(([a,b],j)=>{
+   const game=results[j],home=game&&first?.find(g=>g[0]===b&&g[1]===a)
+   const note=[home?'Dwumecz · '+(game[2]+home[3])+' : '+(game[3]+home[2]):'',game?.[4]!=null?'Rzuty karne · '+esc(team(game[4])):''].filter(Boolean).join(' · ')
+   return '<div class="tie27 '+([a,b].includes(w.me)?'mine27':'')+'">'+crest(0,esc(team(a)),a)+'<b>'+(game?game[2]+' : '+game[3]:'VS')+'</b>'+crest(0,esc(team(b)),b)+(note?'<small>'+note+'</small>':'')+'</div>'
+ }).join('')
+}
 function rounds27(e,w){
  const names=['Baraż','1/8 finału','Ćwierćfinał','Półfinał','Finał']
- const fixtures=(pairs,results)=>pairs.map(([a,b],j)=>{
-   const game=results[j]
-   return '<div class="tie27 '+([a,b].includes(w.me)?'mine27':'')+'">'+crest(0,esc(team(a)),a)+'<b>'+(game?game[2]+' : '+game[3]:'VS')+'</b>'+crest(0,esc(team(b)),b)+'</div>'
- }).join('')
+ const fixtures=(pairs,results)=>ties27(w,pairs,results)
  let html='<div class="zones"><b>1–8 · 1/8 finału</b> <i>9–24 · Baraż</i> <em>25–36 · Koniec</em></div>'
  if(e.draw27){
    html+='<details><summary>Terminarz fazy ligowej</summary>'+e.draw27.map((pairs,k)=>'<details><summary>Kolejka '+(k+1)+'</summary>'+fixtures(pairs,e.games.slice(k*18,(k+1)*18))+'</details>').join('')+'</details>'
@@ -863,10 +891,10 @@ function refreshBoards(){
   const extra=i-w.events.length,e=w.events[i]
   const k=metric+1
   const help=root.querySelector('.leagueHelp27')
-  if(help)help.hidden=e?.kind!=='league'
+  if(help)help.hidden=e?.kind!=='league'||!!ruleText90[i]
   const cover=root.querySelector('#competitionArt')
-  const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?({2:71,3:19}[leagues[i]?.[2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
-  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+(2*e.ids.length-2):''),'major')
+  const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[i][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
+  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   let html=''
   const rule=rule83(e,c.season)
   if(rule)html+='<p>'+rule.text+'</p>'
@@ -877,49 +905,64 @@ function refreshBoards(){
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
-      html+=visual(team(mine),title,'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
+      html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
+    // v90: every round of a cup or of play-offs.
+    const knock=['cup','playoff'].includes(e.kind)
+    if(knock){
+      const cup=cups90.find(x=>x.name===e.name),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
+        cup?.late?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',e.bar90?ruleText90[e.d][1]+' Każda para gra mecz i rewanż.':''].filter(Boolean)
+      html+=note.map(s=>'<p>'+s+'</p>').join('')
+    }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
     if(e.winner!=null)html+=row('Zwycięzca',team(e.winner))
+    if(knock)html+=ladder90(e).map(([name,pairs,games,first],j)=>'<details'+(!j&&pairs.length<9?' open':'')+'><summary>'+name+'</summary>'+ties27(w,pairs,games,first)+'</details>').join('')
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
-      const marks=rule?.marks(ids,g)
+      const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,i,ids):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       ids.map((id,j)=>{
         // A saved career gives null for a column nobody filled yet.
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
-        const up=w.events.find(t=>t.kind==='playoff'&&t.d===i),down=w.events.filter(t=>t.kind==='playoff'&&t.upper===i)
-        const drop=down.reduce((n,t)=>n+t.direct+Number(!!t.four),0)
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):rule?marks[j]:e.kind!=='league'?'':up&&j<up.direct?'promote':j>=ids.length-drop?'drop':up&&j<up.direct+(up.four?4:1)||j>=ids.length-drop-down.filter(t=>!t.four).length?'playoff':''
-        return '<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[j]||''
+        const part=e.parts90&&j%6===0?'<tr class="part90"><th colspan="9">'+(j?'Dolna szóstka':'Górna szóstka')+'</th></tr>':''
+        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
+      const text=ruleText90[i],old=leagues[i][1]<6
       if(leagues[i][2]===1){
         const [cl,el,co]=places22(w)[leagues[i][1]]
-        html+='<div class="paper">'+row('Liga Elity','TOP '+cl)+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.</p></div>'
+        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>'+(old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.')+'</p></div>'
       }
       const four=w.events.some(t=>t.four&&t.d===i)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'
-      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(leagues[i][2]<3?'<em>Spadek</em>':'')+'</p>'+guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.')
-      html+='<details><summary>Terminarz · '+(2*e.ids.length-2)+' kolejki</summary>'+Array.from({length:2*(e.ids.length-1)},(_,k)=>{
+      if(text){
+        html+='<p>'+text.join(' ')+(text[1]&&leagues[i][2]>1?' Każda para gra mecz i rewanż.':'')+'</p>'
+        if(e.ids.some(reserve90))html+='<p>Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.</p>'
+        if(e.rule90?.split)html+='<p>'+(e.parts90?'Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.':'Po 33 kolejkach tabela dzieli się na dwie szóstki. Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.')+'</p>'
+      }
+      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,i).drop?'<em>Spadek</em>':'')+'</p>'+(old?guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
+      html+='<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
         const size=e.ids.length/2
         const games=e.games.slice(size*k,size*(k+1))
-        const round=pairs(e.ids,k)
+        const round=leaguePairs90(e,k)
+        // The opponents after the split are not known before it.
+        if(!round)return k===e.rule90.split.after?'<p>'+(k+1)+'–'+rounds90(e)+' · Podział tabeli</p>':''
         const mine=round.find(p=>p.includes(w.me))
         const preview=mine?' · '+team(mine.find(id=>id!==w.me))+(mine[0]===w.me?' (D)':' (W)'):''
         return '<details><summary>'+(k+1)+preview+'</summary>'+round.map(([a,b],j)=>row(team(a)+' – '+team(b),games[j]?games[j][2]+' : '+games[j][3]:'—')).join('')+'</details>'
       }).join('')+'</details>'
     }
-    if(e.games.length)html+='<details><summary>Ostatnie wyniki</summary>'+e.games.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y)).join('')+'</details>'
+    if(e.games.length&&!knock)html+='<details><summary>Ostatnie wyniki</summary>'+e.games.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y)).join('')+'</details>'
     if(!e.games.length)html+='<p>Rozgrywki jeszcze się nie rozpoczęły.</p>'
   }
   if(el.dataset.event!==String(i)){
@@ -939,7 +982,7 @@ function refreshBoards(){
       t={stats}
     }
     const key=['g','g','a','points','r','star'][k]
-    let list=leaders(c,t).filter(p=>(extra!==2||p.club===w.me)&&(extra!==3||p.club===w.nation)&&(extra!==1||p.club<nationalStart))
+    let list=leaders(c,t).filter(p=>(extra!==2||p.club===w.me)&&(extra!==3||p.club===w.nation)&&(extra!==1||!country90(p.club)))
     if(extra===1){
       const totals=new Map()
       for(const p of list){
@@ -1039,7 +1082,7 @@ const land67=()=>{
   const code=region||spoken[tongue.toLowerCase()],nation={PL:'Polska',ES:'Hiszpania',IT:'Włochy',DE:'Niemcy',FR:'Francja',AT:'Austria',BE:'Belgia',BG:'Bułgaria',HR:'Chorwacja',CY:'Cypr',CZ:'Czechy',DK:'Dania',EE:'Estonia',FI:'Finlandia',GR:'Grecja',NL:'Holandia',IE:'Irlandia',IS:'Islandia',LT:'Litwa',LU:'Luksemburg',LV:'Łotwa',MT:'Malta',NO:'Norwegia',PT:'Portugalia',RO:'Rumunia',RS:'Serbia',SK:'Słowacja',SI:'Słowenia',CH:'Szwajcaria',SE:'Szwecja',TR:'Turcja',UA:'Ukraina',HU:'Węgry',GE:'Gruzja',AM:'Armenia',AZ:'Azerbejdżan',KZ:'Kazachstan',IL:'Izrael',AL:'Albania',BA:'Bośnia i Hercegowina',ME:'Czarnogóra',MK:'Macedonia Północna',MD:'Mołdawia',BY:'Białoruś',XK:'Kosowo',AD:'Andora',LI:'Liechtenstein',SM:'San Marino',GI:'Gibraltar',FO:'Wyspy Owcze',...codes83}[code]||'Anglia'
   // Young players of other continents come to the leagues that speak their language.
   const pool=guests83.find(g=>g.name===nation)?.names,school=/^(latino|brazil|luso)/.test(pool)?'Hiszpania':/^(sahel|central|maghreb|haiti|malagasy|kanak)/.test(pool)?'Francja':/^(japan|korea)/.test(pool)?'Niemcy':'Anglia'
-  return {nation,origin:countries.includes(nation)?nation:({AT:'Niemcy',CH:'Niemcy',PT:'Hiszpania',BE:'Francja'})[code]||school}
+  return {nation,origin:lands.includes(nation)?nation:({AT:'Niemcy',CH:'Niemcy',PT:'Hiszpania',BE:'Francja'})[code]||school}
 }
 // v83: every country of the world, by continent, in the alphabet of the chosen language.
 function nations83(chosen){
@@ -1051,7 +1094,7 @@ function creator(){
   const land=land67()
   const select=(title,name,items,chosen)=>'<label>'+title+'<select name="'+name+'">'+items.map(s=>'<option'+(s===chosen?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'
   return photo(2,'Twój debiut','16 lat · 2026/27 · bez klubu','debut')+'<form novalidate>'+appearance()+'<label>Imię i nazwisko<input name="name" maxlength="24" required value="'+'Alex '+({pl:'Nowak',es:'Vega',pt:'Rocha',de:'Brandt',fr:'Marchand',it:'Conti',nl:'Vos',tr:'Demir',id:'Pratama'}[lang()]||'Carter')+'" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="done"></label><label>Numer<input name="number" type="number" inputmode="numeric" required min="1" max="99" value="10"></label>'+
-  select('Kraj akademii','origin',countries,land.origin)+nations83(land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
+  select('Kraj akademii','origin',lands,land.origin)+nations83(land.nation)+select('Pozycja','role',['Napastnik','Skrzydłowy','Pomocnik','Obrońca'])+'<small>Pozycja decyduje o tym, co robisz na boisku. Napastnik głównie strzela, skrzydłowy dośrodkowuje i drybluje, pomocnik podaje, a obrońca odbiera piłkę i gra głową.</small>'+select('Lepsza noga','foot',['Prawa','Lewa'])+'<small>Trudniej uderzyć pod kątem po stronie słabszej nogi. Główki są niezależne od tego wyboru.</small>'+
   '<p>Sześć ćwiczeń i krótki sparing zdecydują, które kluby zaproponują ci kontrakt.</p>'+btn('create','Idę na testy','primary')+'</form>'
 }
 function clubTabs(){
@@ -1523,7 +1566,7 @@ function armband28(){
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
 const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
-  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik wszystkich lig tego samego poziomu w sześciu krajach. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.')
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta. W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''
@@ -1627,7 +1670,7 @@ function content(){
   if(page==='settings')return panorama('ustawienia','Ustawienia','Język, waluta i zapisy','major')+'<label class="pick44"><span>Język</span>'+tongue78()+'</label>'+pick44('Waluta','coin44',Object.entries(coins44).map(([k,v])=>[k,v[0]]),coin())+(window.webkit?.messageHandlers?.impact?toggle361('haptic','Wibracje',!read('ot.noHaptics')):'')+toggle361('sound','Dźwięki meczu',!read('ot.muted'))+toggle361('big44','Większe litery',!!wants60('ot.big'))+toggle361('contrast44','Wyższy kontrast',!!wants60('ot.contrast'))+toggle361('colors44','Kolory dla daltonistów',!!read('ot.colors'))+(sell63()?btn('account63','Sklep'):'')+(options46?btn('privacy46','Zgody reklamowe'):'')+(phone?phonePanel57({cloud,center:center57,nudge:nudge57,quiet:quiet57()},Date.now(),{btn,toggle:toggle361})+panel70(names70,read('ot.fans70'),Date.now(),{btn}):'')+btn('legal','Prywatność i licencje')+'<h3>Kariery</h3>'+[1,2,3].map(i=>{
     const p=read(key(i))
     const mine=i===slot&&!demo
-    return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c'),'save361'+(mine?' on':''))
+    return btn('slot'+i,save361(i,p,mine&&p,p?.world?info(p.world,p.world.me).color:colors[p?.club]||'#2f5c9c',shut90.has(key(i))),'save361'+(mine?' on':''))
   }).join('')+btn('demo','Wypróbuj Szatnię bez zapisu')+panorama('galeria','Galeria karier','Archiwum','minor')+gallery()
   if(page==='new')return creator()
   shown57=page==='home'&&copies57now()?cloud.state.asks[slot].at:0
@@ -1752,6 +1795,7 @@ function pickers(){
 // The button of the match never lies on the energy or the drink. When the week is full (many
 // things to do, a long name of the competition, a language with long words), the locker room
 // first gets tighter, then the shirt gives way. Screens with enough room stay as they were.
+// v90: the bar at the bottom covers nothing of the button either.
 function fit84(){
   const h=root.matches('.home')?root:null,go=h?.querySelector(':scope>.primary'),energy=h?.querySelector('.energy67')
   if(!go||!energy)return
@@ -1759,7 +1803,7 @@ function fit84(){
   if(innerWidth>599||innerWidth>innerHeight)return
   for(const step of ['snug84','tight84']){
     const low=Math.max(...[...energy.children].map(e=>e.getBoundingClientRect().bottom))
-    if(low+3<=go.getBoundingClientRect().top&&document.documentElement.scrollHeight<=innerHeight+1&&h.querySelector('.locker').offsetHeight>95)return
+    if(low+3<=go.getBoundingClientRect().top&&go.getBoundingClientRect().bottom<=(h.querySelector(':scope>nav')?.getBoundingClientRect().top||innerHeight)&&document.documentElement.scrollHeight<=innerHeight+1&&h.querySelector('.locker').offsetHeight>95)return
     h.classList.add(step)
   }
 }
@@ -1877,7 +1921,7 @@ function createPlayer(){
   }
   const data=Object.fromEntries(new FormData(form))
   c=rookie(data.name.trim()||'Alex Nowak',data.role,Number(data.number))
-  Object.assign(c,{look48:{cut:Number(data.cut)||0,beard:Number(data.beard)||0,ink:[]},skin:data.skin,hair:data.hair,origin:countries.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[],past49:past49(read('ot.gallery')||[])})
+  Object.assign(c,{look48:{cut:Number(data.cut)||0,beard:Number(data.beard)||0,ink:[]},skin:data.skin,hair:data.hair,origin:lands.indexOf(data.origin),nationality:nations.indexOf(data.nation),foot:data.foot,tests:[],past49:past49(read('ot.gallery')||[])})
   page='home';save();draw()
 }
 root.onsubmit=e=>{
@@ -2024,6 +2068,7 @@ root.onclick=e=>{
   else if(id==='haptic'){try{store().setItem('ot.noHaptics',JSON.stringify(!read('ot.noHaptics')))}catch{unavailable=true}}
   else if(id==='sound'){try{store().setItem('ot.muted',JSON.stringify(!read('ot.muted')))}catch{unavailable=true}}
   else if(id==='demo'){demo=true;c=example();page='home'}
+  else if(id.startsWith('slot')&&read(key(n))===null&&shut90.has(key(n))){sheet('Zapis z nowszej wersji gry','<p>'+late90+'</p>',e.target);return}
   else if(id.startsWith('slot')){demo=false;slot=n;c=read(key(slot));page=c?'home':'new'}
   else if(!c)page='new'
   else if(id.startsWith('rank')){
@@ -2282,6 +2327,8 @@ page44=watch44(window)
 ease44()
 visit58()
 draw()
+// Stays until it is closed, or a player would think that the career is gone.
+if(wait90)sheet('Zapis z nowszej wersji gry','<p>'+late90+'</p>')
 ask46()
 phoneStart57()
 document.addEventListener('visibilitychange',()=>{

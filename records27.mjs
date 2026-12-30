@@ -100,7 +100,8 @@ export function medals27(c,family){
 }
 // v63: the whole career by competition, from the matches kept in the save.
 export function split63(c){
- const names={league:'Liga',cup:'Puchary krajowe',world:'Europa'},rows=new Map()
+ // v90: a play-off decides about the league, so its matches stand in that row. They were missing before.
+ const names={league:'Liga',playoff:'Liga',cup:'Puchary krajowe',world:'Europa'},rows=new Map()
  for(const h of c.history||[]){
   if(!h.score||h.minutes===0)continue
   const name=['national','qual'].includes(h.kind)?'Kadra':names[h.kind]

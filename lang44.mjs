@@ -6,6 +6,7 @@ import {rules44,nth44} from './rules44.mjs'
 import {words78} from './words78.mjs'
 import {grammar78} from './grammar78.mjs'
 import {teams} from './season26.mjs'
+import {teams90} from './lands90.mjs'
 // Fixed rates of the game: 100 zł is 25 €, 29 $ or 22 £.
 // What one złoty buys. For one euro there are 1.16 dollars and 0.88 pounds, as at a bank.
 export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
@@ -32,10 +33,11 @@ function build(lang){
   if(!frames.has(k))frames.set(k,[])
   frames.get(k).push(one)
  }
- for(const t of teams)if(!all.has(t[0]))all.set(t[0],t[0])
+ const clubs=teams.concat(teams90)
+ for(const t of clubs)if(!all.has(t[0]))all.set(t[0],t[0])
  for(const [a,b] of [...all])if(/[^.]\.$/.test(a)&&/\.$/.test(b)&&!all.has(a.slice(0,-1)))all.set(a.slice(0,-1),b.slice(0,-1))
  for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b,lang))
- names=new Set(teams.flatMap(t=>t[0].split(/\s+/)))
+ names=new Set(clubs.flatMap(t=>t[0].split(/\s+/)))
  built=lang;digits78=!!other;exact=all
  index=shelf(all)
  upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toLocaleUpperCase(lang)]))

@@ -1,7 +1,7 @@
 import {panorama} from './panorama.mjs'
 import {scripts21} from './arcs21.mjs'
 import {team,athlete,teamData,account} from './world.mjs'
-import {countries} from './season26.mjs'
+import {lands,tongue90} from './lands90.mjs'
 import {contextArt} from './episodes.mjs'
 
 // A season offset is measured from the first encounter, not from career start.
@@ -63,7 +63,7 @@ export function flagMoments(c,r){
 export function pickArc(c,r){
  if(!c.world||!r.summary||c.played<2)return
  const w=c.world,flags=c.flags21||{},book=c.arcs21??={}
- const foreign=teamData[w.me][3]!==countries[c.origin??0]
+ const foreign=tongue90(teamData[w.me][3])!==tongue90(lands[c.origin??0])
  const late=c.age>=40||c.last63?.season===c.season
  const allowed=[c.played>=4,flags.penalty,c.age>=18&&c.cash>=8,c.season>=2,
   !r.summary.national&&(r.goals||c.pressRival),true,c.played>=8,flags.injury,!!c.life?.since,

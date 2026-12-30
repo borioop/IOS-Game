@@ -1,11 +1,13 @@
 // v88: a final is played on neutral ground. The cup of a country has one stadium for
 // ever, a European final another city every spring, the way the federations plan it.
 // No venue has a name here: a city and its seats say enough.
-import {leagues} from './season26.mjs'
-// The domestic cups, in the order of the six countries: city, country, seats.
+import {leagues,cups90} from './lands90.mjs'
+// The domestic cups, in the order of the six countries: city, country, seats. The cups of
+// v90 have their final in the plan of the country, under the full name of the cup.
 const home88={
  Polska:['Warszawa','Polska',58580],Anglia:['Londyn','Anglia',90000],Hiszpania:['Sewilla','Hiszpania',70000],
- Włochy:['Rzym','Włochy',70634],Niemcy:['Berlin','Niemcy',74475],Francja:['Paryż','Francja',81338]
+ Włochy:['Rzym','Włochy',70634],Niemcy:['Berlin','Niemcy',74475],Francja:['Paryż','Francja',81338],
+ ...Object.fromEntries(cups90.map(c=>[c.name,c.final]))
 }
 // The three European finals. The first three springs are the ones already awarded for 2027 to 2029.
 const europe88=[
@@ -32,11 +34,15 @@ export function final88(t){
  if(t.kind==='playoff')return !!t.four&&t.round>0&&leagues[t.d]?.[1]===1
  return (t.kind==='cup'||t.kind==='world')&&t.alive?.length===2&&t.round>=(t.phase||0)
 }
+// v90: the stadium of a final can be the ground of a club. When that club plays in it,
+// it is at home, and only the other side is a guest.
+export const hosted90=t=>final88(t)&&t.kind==='cup'&&cups90.some(c=>c.name===t.name&&t.pairs[0].includes(c.final[3]))
+export const nobody90=t=>final88(t)&&!hosted90(t)
 const place=([city,country,capacity])=>({city,country,capacity})
 // The city of a club final. The European one is never the city of a finalist.
 export function arena88(t,season,names=[]){
  const cup=cups88.indexOf(t.name)
- if(t.kind!=='world'||cup<0)return place(home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
+ if(t.kind!=='world'||cup<0)return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
  const list=europe88[cup],free=v=>!names.some(n=>local88[v[0]]?.test(n))
  const from=season<=3?season-1:3+(season-4)%(list.length-3)
  // The substitute comes from the other half of the list, so no city has two finals in a row.

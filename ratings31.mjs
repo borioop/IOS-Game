@@ -1,4 +1,5 @@
-import {teams,leagues} from './season26.mjs'
+import {teams} from './season26.mjs'
+import {leagues,newClubs90,firstClub90} from './lands90.mjs'
 import {guests83} from './nations83.mjs'
 // One strength scale for clubs and national teams, 1 to 99. A gap of ten points is a clear favourite.
 const clubs=`
@@ -30,9 +31,12 @@ const table=new Map((clubs+national).trim().split(/[|\n]/).map(text=>{
   const cut=text.lastIndexOf(' ')
   return [text.slice(0,cut),Number(text.slice(cut+1))]
 }))
+for(const [name,,,,power] of newClubs90)table.set(name,power)
 const guests=new Map(guests83.map(g=>[g.name,g.power]))
 export function rating31(name){return table.get(name)??guests.get(name)}
 export const base31=teams.map(([name])=>rating31(name))
+// v90: the clubs that came later. The numbers between are countries, they have no place here.
+newClubs90.forEach(([,,,,power],i)=>base31[firstClub90+i]=power)
 const bound=(x,a,b)=>Math.min(b,Math.max(a,x))
 // Lowest, average and highest starting strength of one country's division level.
 export function band31(country,tier){
@@ -50,7 +54,7 @@ export function anchor31(id,tier){
 }
 // Strength for a save created before the shared scale existed.
 export function calibrate31(power,divisions){
-  for(let id=0;id<base31.length;id++)power[id]=base31[id]
+  base31.forEach((base,id)=>power[id]=base)
   divisions.forEach((ids,d)=>{for(const id of ids)power[id]=settle31(id,leagues[d][1],leagues[d][2],anchor31(id,leagues[d][2]))})
   return power
 }

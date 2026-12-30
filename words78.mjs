@@ -6672,6 +6672,52 @@ Por cambio
 Solo entre partidos
 Tatuaje para siempre
 Cambios
+Liga Neerlandesa
+Liga Escocesa
+Utrecht
+Edimburgo
+Primera ronda del playoff
+Cuartos de final del playoff
+Semifinal del playoff
+Final del playoff
+Esta eliminatoria decide en qué liga toca jugar el año que viene
+Los seis primeros
+Los seis últimos
+División de la tabla
+tras la división
+Tras 33 jornadas, la tabla se divide en dos grupos de seis.
+Los puntos se conservan y cada club juega cinco partidos más contra los rivales de su grupo.
+Un club de los seis últimos ya no puede adelantar a los seis primeros, ni siquiera con más puntos.
+Tu equipo está entre los seis primeros. Quedan cinco jornadas.
+Tu equipo está entre los seis últimos. Quedan cinco jornadas.
+Los dos últimos descienden.
+El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del playoff de segunda.
+Ascienden los dos primeros y descienden los dos últimos.
+Los puestos 3–6 juegan el playoff y el ganador se mide al 16.º de primera.
+Cada cruce se juega a ida y vuelta.
+Ascienden los dos primeros.
+De esta liga no desciende nadie.
+Los filiales no ascienden ni juegan el playoff. Su plaza pasa al siguiente club.
+El último desciende y el penúltimo se juega la permanencia a ida y vuelta contra el ganador del playoff de segunda.
+Asciende el primero y desciende el último.
+Los puestos 2–4 juegan el playoff y el ganador se mide al penúltimo de primera.
+El penúltimo se juega la permanencia en el playoff con los puestos 2–4 de tercera.
+Asciende el primero.
+Los puestos 2–4 juegan el playoff con el penúltimo de segunda.
+Sede de la final
+El campeón de la copa nacional tiene prioridad para la Copa Continental si no juega la Liga Élite.
+Este país tiene cada temporada las mismas plazas europeas.
+Cuatro clubes entran en la copa nacional en octavos y en la copa de la liga en cuartos: los que juegan en Europa y los mejores de la temporada pasada.
+Tu equipo entra en octavos de final
+Tu equipo entra en cuartos de final
+Exento
+Exento. Tu equipo entra en la próxima ronda.
+Los filiales no juegan la copa nacional.
+Esta partida es de una versión más nueva del juego. Actualiza el juego.
+Actualiza el juego
+Partida de una versión más nueva
+El mejor de todas las ligas del mismo nivel en todos los países. Cuentan los goles, las asistencias, las notas y el nivel de estrella y, en los porteros, las porterías a cero.
+En Países Bajos y Escocia estos números pesan menos, porque sus ligas son más flojas.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13443,6 +13489,52 @@ Por mudança
 Só entre os jogos
 Tatuagem para sempre
 Mudanças
+Liga Holandesa
+Liga Escocesa
+Utrecht
+Edimburgo
+Primeira fase da repescagem
+Quartas da repescagem
+Semifinal da repescagem
+Final da repescagem
+Estes dois jogos decidem em que divisão vocês jogam no ano que vem
+Os seis primeiros
+Os seis últimos
+Divisão da tabela
+após a divisão
+Após 33 rodadas, a tabela se divide em dois grupos de seis.
+Os pontos são mantidos, e cada clube faz mais cinco jogos contra os rivais do seu grupo.
+Um clube dos seis últimos não pode mais passar os seis primeiros, nem com mais pontos.
+Seu time está entre os seis primeiros. Faltam cinco rodadas.
+Seu time está entre os seis últimos. Faltam cinco rodadas.
+Os dois últimos são rebaixados.
+O antepenúltimo decide a permanência em ida e volta contra o vencedor da repescagem da segunda divisão.
+Os dois primeiros sobem, e os dois últimos caem.
+Do 3º ao 6º jogam a repescagem, e o vencedor enfrenta o 16º da primeira divisão.
+Cada confronto tem ida e volta.
+Os dois primeiros sobem.
+Ninguém é rebaixado nesta divisão.
+Os times B não sobem nem jogam a repescagem. A vaga passa para o clube seguinte.
+O último cai, e o penúltimo decide a permanência em ida e volta contra o vencedor da repescagem da segunda divisão.
+O primeiro sobe, e o último cai.
+Do 2º ao 4º jogam a repescagem, e o vencedor enfrenta o penúltimo da primeira divisão.
+O penúltimo decide a permanência na repescagem com os times do 2º ao 4º lugar da terceira divisão.
+O primeiro sobe.
+Do 2º ao 4º jogam a repescagem com o penúltimo da segunda divisão.
+Palco da final
+O campeão da copa nacional tem prioridade na Copa Continental, se não estiver na Liga de Elite.
+Este país tem o mesmo número de vagas europeias em toda temporada.
+Quatro clubes entram na copa nacional nas oitavas e na copa da liga nas quartas: os que jogam na Europa e os melhores da temporada passada.
+Seu time entra nas oitavas de final
+Seu time entra nas quartas de final
+Avanço direto
+Avanço direto. Seu time entra na próxima fase.
+Os times B não jogam a copa nacional.
+Este jogo salvo é de uma versão mais nova. Atualize o jogo.
+Atualize o jogo
+Jogo salvo em versão mais nova
+O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
+Na Holanda e na Escócia, esses números pesam menos, porque as ligas são mais fracas.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -20209,6 +20301,52 @@ Pro Änderung
 Nur zwischen den Spielen
 Tattoo für immer
 Änderungen
+Niederländische Liga
+Schottische Liga
+Utrecht
+Edinburgh
+Erste Play-off-Runde
+Play-off-Viertelfinale
+Play-off-Halbfinale
+Play-off-Finale
+Hin- und Rückspiel entscheiden, in welcher Liga ihr nächstes Jahr spielt
+Obere Hälfte
+Untere Hälfte
+Teilung der Tabelle
+nach der Teilung
+Nach 33 Spieltagen wird die Tabelle in zwei Hälften geteilt.
+Die Punkte bleiben erhalten, und jeder Verein hat noch fünf Spiele gegen die Gegner aus seiner Hälfte.
+Ein Verein aus der unteren Hälfte kann die obere nicht mehr überholen, auch nicht mit mehr Punkten.
+Ihr seid in der oberen Hälfte. Noch fünf Spieltage.
+Ihr seid in der unteren Hälfte. Noch fünf Spieltage.
+Die letzten beiden steigen ab.
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Die ersten beiden steigen auf, die letzten beiden ab.
+Die Plätze 3–6 spielen Play-offs, der Sieger trifft auf den 16. der ersten Liga.
+Jedes Duell geht über Hin- und Rückspiel.
+Die ersten beiden steigen auf.
+Aus dieser Liga steigt niemand ab.
+Zweite Mannschaften steigen nicht auf und spielen keine Play-offs. Ihren Platz bekommt der nächste Verein.
+Der Letzte steigt ab, der Vorletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Der Erste steigt auf, der Letzte ab.
+Die Plätze 2–4 spielen Play-offs, der Sieger trifft auf den Vorletzten der ersten Liga.
+Der Vorletzte kämpft in den Play-offs mit den Plätzen 2–4 der dritten Liga um den Klassenerhalt.
+Der Erste steigt auf.
+Die Plätze 2–4 spielen Play-offs mit dem Vorletzten der zweiten Liga.
+Finalstadion
+Der Landespokalsieger hat Vorrang im Kontinentalpokal, wenn er nicht in der Elite-Liga spielt.
+Dieses Land hat jede Saison gleich viele Plätze in den europäischen Pokalen.
+Vier Vereine steigen im Landespokal im Achtelfinale ein, im Ligapokal im Viertelfinale: die Europapokal-Teilnehmer und die besten der Vorsaison.
+Ihr steigt im Achtelfinale ein
+Ihr steigt im Viertelfinale ein
+Freilos
+Freilos. Ihr steigt in der nächsten Runde ein.
+Zweite Mannschaften spielen nicht im Landespokal.
+Dieser Spielstand stammt aus einer neueren Version des Spiels. Aktualisiere das Spiel.
+Spiel aktualisieren
+Spielstand aus neuerer Version
+Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
+In den Niederlanden und in Schottland zählen diese Werte weniger, weil die Ligen dort schwächer sind.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -26988,6 +27126,52 @@ Par changement
 Seulement entre les matchs
 Tatouage à vie
 Changements
+Ligue néerlandaise
+Ligue écossaise
+Utrecht
+Édimbourg
+Premier tour des barrages
+Quart de finale des barrages
+Demi-finale des barrages
+Finale des barrages
+Ces deux matchs décident de votre division pour l’an prochain
+Les six premiers
+Les six derniers
+Scission du classement
+après la scission
+Après 33 journées, le classement est coupé en deux groupes de six.
+Les points sont conservés, et chaque club joue encore cinq matchs contre les équipes de son groupe.
+Un club des six derniers ne peut plus passer devant les six premiers, même avec plus de points.
+Vous êtes dans les six premiers. Il reste cinq journées.
+Vous êtes dans les six derniers. Il reste cinq journées.
+Les deux derniers descendent.
+L’antépénultième joue son maintien en aller-retour contre le vainqueur des barrages de deuxième division.
+Les deux premiers montent, les deux derniers descendent.
+Les places 3–6 jouent les barrages, et le vainqueur affronte le 16e de première division.
+Chaque duel se joue en aller-retour.
+Les deux premiers montent.
+Personne ne descend de cette division.
+Les équipes réserves ne montent pas et ne jouent pas les barrages. Leur place va au club suivant.
+Le dernier descend et l’avant-dernier joue son maintien en aller-retour contre le vainqueur des barrages de deuxième division.
+Le premier monte, le dernier descend.
+Les places 2–4 jouent les barrages, et le vainqueur affronte l’avant-dernier de première division.
+L’avant-dernier joue son maintien en barrages avec les places 2–4 de troisième division.
+Le premier monte.
+Les places 2–4 jouent les barrages avec l’avant-dernier de deuxième division.
+Stade de la finale
+Le vainqueur de la coupe nationale est prioritaire pour la Coupe Continentale, sauf s’il joue la Ligue Élite.
+Ce pays a le même nombre de places en coupes d’Europe chaque saison.
+Quatre clubs entrent en 8es de finale de la coupe nationale et en quarts de la coupe de la ligue : les clubs européens et les meilleurs de la saison passée.
+Vous entrez en lice en 8es de finale
+Vous entrez en lice en quarts de finale
+Exempt
+Exempt. Vous entrez en lice au tour suivant.
+Les équipes réserves ne jouent pas la coupe nationale.
+Cette sauvegarde vient d’une version plus récente du jeu. Mets le jeu à jour.
+Mets le jeu à jour
+Sauvegarde d’une version plus récente
+Le meilleur des championnats du même niveau, tous pays confondus. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
+Aux Pays-Bas et en Écosse, ces chiffres comptent moins, car les championnats y sont plus faibles.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -27057,6 +27241,7 @@ Potrzebujesz {#}% energii|Il te faut {1}% d’énergie
 {#}% energii|{1}% d’énergie
 Dom i pojazdy razem dają najwyżej {#} energii po meczu.|Maison et véhicules donnent ensemble au maximum {1} d’énergie après le match.
 {#} goli|{1} {1?but:buts}
+{}, Wygrane różnicą min. 3 goli|{1}, Victoires par 3 buts ou plus
 {#} asyst|{1} {1?passe D:passes D}
 {#} meczów|{1} {1?match:matchs}
 {#} {}, {#} {} w lidze, {#} {}.|{1} {1?but:buts}, {3} {3?passe D:passes D} en championnat, {5} {5?match:matchs}.
@@ -33774,6 +33959,52 @@ Per modifica
 Solo tra una partita e l’altra
 Tatuaggio per sempre
 Modifiche
+Lega Olandese
+Lega Scozzese
+Utrecht
+Edimburgo
+Primo turno degli spareggi
+Quarti degli spareggi
+Semifinale degli spareggi
+Finale degli spareggi
+Questa doppia sfida decide in che serie giocherete l’anno prossimo
+Prime sei
+Ultime sei
+Divisione della classifica
+dopo la divisione
+Dopo 33 giornate la classifica si divide in due gruppi da sei.
+I punti restano e ogni club gioca altre cinque partite contro le squadre del suo gruppo.
+Chi è tra le ultime sei non può più superare le prime sei, nemmeno con più punti.
+Siete tra le prime sei. Mancano cinque giornate.
+Siete tra le ultime sei. Mancano cinque giornate.
+Le ultime due retrocedono.
+La terzultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della seconda serie.
+Le prime due salgono, le ultime due retrocedono.
+I posti 3–6 giocano gli spareggi e chi vince sfida la 16ª della massima serie.
+Ogni sfida si gioca in andata e ritorno.
+Le prime due salgono.
+Da questa serie non retrocede nessuno.
+Le seconde squadre non salgono e non giocano gli spareggi. Il loro posto va al club successivo.
+L’ultima retrocede, la penultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della seconda serie.
+La prima sale, l’ultima retrocede.
+I posti 2–4 giocano gli spareggi e chi vince sfida la penultima della massima serie.
+La penultima si gioca la salvezza agli spareggi con i posti 2–4 della terza serie.
+La prima sale.
+I posti 2–4 giocano gli spareggi con la penultima della seconda serie.
+Stadio della finale
+Chi vince la coppa nazionale ha la precedenza per la Coppa Continentale, se non gioca in Lega Élite.
+Questo Paese ha ogni stagione lo stesso numero di posti nelle coppe europee.
+Quattro squadre entrano in coppa nazionale dagli ottavi e in coppa di lega dai quarti: chi gioca in Europa e le migliori della scorsa stagione.
+Entrate in gioco agli ottavi di finale
+Entrate in gioco ai quarti di finale
+Avanza d’ufficio
+Avanzate d’ufficio. Giocate dal prossimo turno.
+Le seconde squadre non giocano la coppa nazionale.
+Questo salvataggio viene da una versione più recente del gioco. Aggiorna il gioco.
+Aggiorna il gioco
+Salvataggio di una versione più recente
+Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
+In Olanda e in Scozia questi numeri pesano meno, perché i campionati sono più deboli.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -40541,6 +40772,52 @@ Per wijziging
 Alleen tussen wedstrijden
 Tatoeage voor altijd
 Wijzigingen
+Nederlandse Liga
+Schotse Liga
+Utrecht
+Edinburgh
+Eerste ronde play-offs
+Kwartfinale play-offs
+Halve finale play-offs
+Finale play-offs
+Deze twee duels beslissen in welke competitie jullie volgend jaar spelen
+Bovenste zes
+Onderste zes
+Splitsing van de competitie
+na de splitsing
+Na 33 speelronden wordt de competitie gesplitst in twee groepen van zes.
+De punten blijven staan en elke club speelt nog vijf duels tegen de ploegen uit de eigen groep.
+Een club uit de onderste zes kan de bovenste zes niet meer inhalen, ook niet met meer punten.
+Jullie zitten bij de bovenste zes. Nog vijf speelronden te gaan.
+Jullie zitten bij de onderste zes. Nog vijf speelronden te gaan.
+De onderste twee degraderen.
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de winnaar van de play-offs van het tweede niveau.
+De bovenste twee promoveren, de onderste twee degraderen.
+De nummers 3–6 spelen play-offs en de winnaar treft de nummer 16 van het hoogste niveau.
+Elk duel gaat over een uit- en een thuiswedstrijd.
+De bovenste twee promoveren.
+Uit deze competitie degradeert niemand.
+Beloftenteams promoveren niet en spelen geen play-offs. Hun plek gaat naar de volgende club.
+De hekkensluiter degradeert, de voorlaatste speelt over twee duels om lijfsbehoud tegen de winnaar van de play-offs van het tweede niveau.
+De nummer één promoveert, de hekkensluiter degradeert.
+De nummers 2–4 spelen play-offs en de winnaar treft de voorlaatste van het hoogste niveau.
+De voorlaatste vecht voor lijfsbehoud in de play-offs met de nummers 2–4 van het derde niveau.
+De nummer één promoveert.
+De nummers 2–4 spelen play-offs met de voorlaatste van het tweede niveau.
+Finalestadion
+De winnaar van de nationale beker heeft voorrang in de Continentale Beker als hij niet in de Eliteliga speelt.
+Dit land krijgt elk seizoen evenveel plaatsen in de Europese bekers.
+Vier clubs stromen in de nationale beker in bij de achtste finales en in de ligabeker bij de kwartfinales: de clubs die Europees spelen en de beste van vorig seizoen.
+Jullie stromen in bij de achtste finales
+Jullie stromen in bij de kwartfinales
+Vrijgeloot
+Vrijgeloot. Jullie stromen in de volgende ronde in.
+Beloftenteams doen niet mee aan de nationale beker.
+Dit opgeslagen spel komt uit een nieuwere versie van de game. Werk de game bij.
+Game bijwerken
+Spel uit een nieuwere versie
+De beste speler uit de competities van hetzelfde niveau in alle landen. Goals, assists, cijfers en sterniveau tellen mee, en voor keepers ook clean sheets.
+In Nederland en Schotland tellen deze cijfers minder zwaar, omdat de competities daar zwakker zijn.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -47380,6 +47657,52 @@ Değişiklik başına
 Sadece maç aralarında
 Dövme kalıcıdır
 Değişiklik
+Hollanda Ligi
+İskoçya Ligi
+Utrecht
+Edinburgh
+Play-off ilk turu
+Play-off çeyrek finali
+Play-off yarı finali
+Play-off finali
+Seneye hangi ligde oynayacağınızı bu iki maç belirler
+İlk altı
+Son altı
+Ligin bölünmesi
+lig bölündükten sonra
+33 haftadan sonra lig, altışar takımlık iki gruba bölünür.
+Puanlar silinmez, her takım kendi grubundaki rakipleriyle beş maç daha oynar.
+Son altıdaki bir takım, puanı daha fazla olsa bile artık ilk altıyı geçemez.
+İlk altıdasınız. Beş hafta kaldı.
+Son altıdasınız. Beş hafta kaldı.
+Son iki takım küme düşer.
+Sondan üçüncü, kümede kalmak için ikinci ligin play-off galibiyle iki maç oynar.
+İlk iki takım yükselir, son iki takım küme düşer.
+3–6. sıralar play-off oynar, kazanan en üst ligin 16. sırasındaki takımla karşılaşır.
+Her eşleşme iki maç üzerinden oynanır.
+İlk iki takım yükselir.
+Bu ligden kimse küme düşmez.
+B takımları yükselemez ve play-off oynayamaz. Yerlerine sıradaki kulüp geçer.
+Sonuncu küme düşer. Sondan ikinci, kümede kalmak için ikinci ligin play-off galibiyle iki maç oynar.
+Birinci yükselir, sonuncu küme düşer.
+2–4. sıralar play-off oynar, kazanan en üst ligin sondan ikincisiyle karşılaşır.
+Sondan ikinci, kümede kalmak için üçüncü ligin 2–4. sıralarıyla play-off oynar.
+Birinci yükselir.
+2–4. sıralar, ikinci ligin sondan ikincisiyle birlikte play-off oynar.
+Final stadı
+Ulusal kupayı kazanan, Elit Lig’de oynamıyorsa Kıta Kupası’nda önceliklidir.
+Bu ülkenin Avrupa kupalarındaki yer sayısı her sezon aynıdır.
+Dört takım ulusal kupaya son 16 turunda, lig kupasına çeyrek finalde girer: Avrupa’da oynayanlar ve geçen sezonun en iyileri.
+Kupaya son 16 turunda giriyorsunuz
+Kupaya çeyrek finalde giriyorsunuz
+Bay
+Bay geçtiniz. Kupaya bir sonraki turda giriyorsunuz.
+B takımları ulusal kupada oynamaz.
+Bu kayıt, oyunun daha yeni bir sürümünden. Oyunu güncelle.
+Oyunu güncelle
+Daha yeni bir sürümün kaydı
+Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
+Hollanda ve İskoçya’da ligler daha zayıf olduğu için bu rakamlar daha az sayılır.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -54318,6 +54641,52 @@ Per perubahan
 Hanya di antara laga
 Tato permanen
 Perubahan
+Liga Belanda
+Liga Skotlandia
+Utrecht
+Edinburgh
+Babak pertama play-off
+Perempat final play-off
+Semifinal play-off
+Final play-off
+Dua leg ini menentukan di liga mana kalian bermain tahun depan
+Enam besar
+Enam terbawah
+Pembagian klasemen
+setelah klasemen dibagi
+Setelah 33 pekan, klasemen dibagi menjadi dua grup berisi enam tim.
+Poin tetap dihitung, dan setiap klub menjalani lima laga lagi melawan tim di grupnya.
+Klub dari enam terbawah tidak bisa lagi menyalip enam besar, meski poinnya lebih banyak.
+Kalian masuk enam besar. Tersisa lima pekan.
+Kalian masuk enam terbawah. Tersisa lima pekan.
+Dua klub terbawah terdegradasi.
+Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off kasta kedua demi bertahan.
+Dua klub teratas promosi, dua klub terbawah terdegradasi.
+Peringkat 3–6 masuk play-off, dan pemenangnya menghadapi peringkat ke-16 liga teratas.
+Setiap pasangan bermain kandang dan tandang.
+Dua klub teratas promosi.
+Tidak ada klub yang terdegradasi dari liga ini.
+Tim cadangan tidak bisa promosi atau ikut play-off. Jatahnya jatuh ke klub berikutnya.
+Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani dua leg melawan pemenang play-off kasta kedua demi bertahan.
+Peringkat teratas promosi, juru kunci terdegradasi.
+Peringkat 2–4 masuk play-off, dan pemenangnya menghadapi peringkat kedua dari bawah liga teratas.
+Peringkat kedua dari bawah berjuang bertahan di play-off bersama peringkat 2–4 kasta ketiga.
+Peringkat teratas promosi.
+Peringkat 2–4 masuk play-off bersama peringkat kedua dari bawah kasta kedua.
+Stadion final
+Juara piala nasional diprioritaskan masuk Piala Kontinental jika tidak bermain di Liga Elite.
+Jatah negara ini di kompetisi Eropa sama setiap musim.
+Empat klub masuk piala nasional mulai 1/8 final dan piala liga mulai perempat final: yang bermain di Eropa dan yang terbaik musim lalu.
+Kalian mulai dari 1/8 final
+Kalian mulai dari perempat final
+Bye
+Bye. Kalian mulai dari babak berikutnya.
+Tim cadangan tidak ikut piala nasional.
+Simpanan ini berasal dari versi game yang lebih baru. Perbarui game ini.
+Perbarui game
+Simpanan dari versi lebih baru
+Pemain terbaik dari liga selevel di semua negara. Yang dihitung: gol, assist, rating, dan level bintang, sedangkan untuk kiper clean sheet.
+Di Belanda dan Skotlandia, angka-angka ini bernilai lebih kecil karena liganya lebih lemah.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

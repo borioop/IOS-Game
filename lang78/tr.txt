@@ -6875,3 +6875,49 @@ Zmiana|Değişiklik başına
 Zmiany poza meczem|Sadece maç aralarında
 Tatuaż na stałe|Dövme kalıcıdır
 Zmiany|Değişiklik
+Liga Holenderska|Hollanda Ligi
+Liga Szkocka|İskoçya Ligi
+Utrecht|Utrecht
+Edynburg|Edinburgh
+Pierwsza runda baraży|Play-off ilk turu
+Ćwierćfinał baraży|Play-off çeyrek finali
+Półfinał baraży|Play-off yarı finali
+Finał baraży|Play-off finali
+Od tego dwumeczu zależy, w której lidze zagracie za rok|Seneye hangi ligde oynayacağınızı bu iki maç belirler
+Górna szóstka|İlk altı
+Dolna szóstka|Son altı
+Podział tabeli|Ligin bölünmesi
+po podziale tabeli|lig bölündükten sonra
+Po 33 kolejkach tabela dzieli się na dwie szóstki.|33 haftadan sonra lig, altışar takımlık iki gruba bölünür.
+Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.|Puanlar silinmez, her takım kendi grubundaki rakipleriyle beş maç daha oynar.
+Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.|Son altıdaki bir takım, puanı daha fazla olsa bile artık ilk altıyı geçemez.
+Gracie w górnej szóstce. Zostało pięć kolejek.|İlk altıdasınız. Beş hafta kaldı.
+Gracie w dolnej szóstce. Zostało pięć kolejek.|Son altıdasınız. Beş hafta kaldı.
+Dwa ostatnie kluby spadają.|Son iki takım küme düşer.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|Sondan üçüncü, kümede kalmak için ikinci ligin play-off galibiyle iki maç oynar.
+Dwa pierwsze kluby awansują, dwa ostatnie spadają.|İlk iki takım yükselir, son iki takım küme düşer.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.|3–6. sıralar play-off oynar, kazanan en üst ligin 16. sırasındaki takımla karşılaşır.
+Każda para gra mecz i rewanż.|Her eşleşme iki maç üzerinden oynanır.
+Dwa pierwsze kluby awansują.|İlk iki takım yükselir.
+Z tej ligi nikt nie spada.|Bu ligden kimse küme düşmez.
+Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.|B takımları yükselemez ve play-off oynayamaz. Yerlerine sıradaki kulüp geçer.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.|Sonuncu küme düşer. Sondan ikinci, kümede kalmak için ikinci ligin play-off galibiyle iki maç oynar.
+Pierwszy klub awansuje, ostatni spada.|Birinci yükselir, sonuncu küme düşer.
+Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|2–4. sıralar play-off oynar, kazanan en üst ligin sondan ikincisiyle karşılaşır.
+Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.|Sondan ikinci, kümede kalmak için üçüncü ligin 2–4. sıralarıyla play-off oynar.
+Pierwszy klub awansuje.|Birinci yükselir.
+Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.|2–4. sıralar, ikinci ligin sondan ikincisiyle birlikte play-off oynar.
+Stadion finału|Final stadı
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.|Ulusal kupayı kazanan, Elit Lig’de oynamıyorsa Kıta Kupası’nda önceliklidir.
+Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.|Bu ülkenin Avrupa kupalarındaki yer sayısı her sezon aynıdır.
+Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.|Dört takım ulusal kupaya son 16 turunda, lig kupasına çeyrek finalde girer: Avrupa’da oynayanlar ve geçen sezonun en iyileri.
+Zaczynacie od 1/8 finału|Kupaya son 16 turunda giriyorsunuz
+Zaczynacie od ćwierćfinału|Kupaya çeyrek finalde giriyorsunuz
+Wolny los|Bay
+Wolny los. Gracie od następnej rundy.|Bay geçtiniz. Kupaya bir sonraki turda giriyorsunuz.
+Drużyny rezerw nie grają w pucharze kraju.|B takımları ulusal kupada oynamaz.
+Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Bu kayıt, oyunun daha yeni bir sürümünden. Oyunu güncelle.
+Zaktualizuj grę|Oyunu güncelle
+Zapis z nowszej wersji gry|Daha yeni bir sürümün kaydı
+Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
+W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Hollanda ve İskoçya’da ligler daha zayıf olduğu için bu rakamlar daha az sayılır.

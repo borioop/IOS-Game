@@ -3,13 +3,15 @@
 // and every summer leaves one page of news.
 import {crown83,golden} from './tour83.mjs'
 import {age55} from './count55.mjs'
-import {teams,leagues} from './season26.mjs'
+import {leagues,clubsOf90,leagueEvents90,homeLeague90,reserve90,player90} from './lands90.mjs'
 import {art36,panorama} from './panorama.mjs'
 import {hash31} from './transfers31.mjs'
+import {short90,tidy90} from './save90.mjs'
 import {deal88,book88Deal,open88,rival88,money88} from './fees88.mjs'
 const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x))
-const clubs40=leagues.flatMap(l=>l[3])
-const home40=new Map(leagues.flatMap(([,n,tier,ids])=>ids.map(id=>[id,[n,tier]])))
+// Country and level of the league a club began in. Which clubs take part is asked from the
+// career: one from before v90 plays with fewer leagues until its next season.
+const home40=id=>{const l=leagues[homeLeague90(id)];return l?[l[1],l[2]]:[]}
 const pool40=nation=>leagues.map((l,d)=>[l,d]).filter(([l])=>l[1]===nation)
 // What pulls a club away from its usual level: points of strength and seasons.
 export const kinds40={
@@ -48,16 +50,17 @@ function begin(c,s,kind,id,text){
  tell(c,s,kind,id,text||kinds40[kind].text)
 }
 export function sagas40(c,h){
- const w=c.world,s=saga40(w),rnd=()=>h.rand(w),me=w.me
+ const w=c.world,s=saga40(w),rnd=()=>h.rand(w),me=w.me,clubs40=clubsOf90(w)
  s.news=[]
  const tier=new Map(w.divisions.flatMap((ids,d)=>ids.map(id=>[id,leagues[d][2]])))
  const free=id=>!s.clubs[id]&&id!==w.loan?.id
  const pick=list=>list[Math.floor(rnd()*list.length)]
  // Results move the long drift a little: titles attract, relegation hurts.
- const last=w.events.slice(0,leagues.length)
+ // v90: the champions are looked up once, not again for every club.
+ const best=new Set(leagueEvents90(w).map(t=>h.first(t)))
  for(const id of clubs40){
-  const [,was]=home40.get(id)||[]
-  const won=last.some(t=>h.first(t)===id)
+  const [,was]=home40(id)
+  const won=best.has(id)
   s.drift[id]=Math.round(clamp((s.drift[id]||0)*.94+(rnd()-.5)*3.6+(won?.5:0)+(tier.get(id)>was?-.3:0),-9,9)*10)/10||0
  }
  for(const [id,x] of Object.entries(s.clubs))if(x.until<=c.season){
@@ -85,12 +88,12 @@ export function sagas40(c,h){
  // Bankruptcy happens below the top level. The club swaps places with the
  // strongest side of the level below, unless there is no level below.
  const euro=new Set((w.entries||[]).flat())
- const poor=clubs40.filter(id=>id!==w.me&&id!==c.home35?.id&&id!==w.loan?.id&&!euro.has(id)&&tier.get(id)===2)
+ const poor=clubs40.filter(id=>id!==w.me&&id!==c.home35?.id&&id!==w.loan?.id&&!euro.has(id)&&tier.get(id)===2&&!reserve90(id))
  const fold=w.fold40
  if(fold!=null||rnd()<.22){
-  const id=fold??pick(poor),level=tier.get(id),[n]=home40.get(id)||[]
+  const id=fold??pick(poor),level=tier.get(id),[n]=home40(id)
   const from=w.divisions.find(ids=>ids.includes(id))
-  const below=pool40(n).filter(([l])=>l[2]===level+1).flatMap(([,d])=>w.divisions[d]).filter(k=>k!==me)
+  const below=pool40(n).filter(([l])=>l[2]===level+1).flatMap(([,d])=>w.divisions[d]).filter(k=>k!==me&&!reserve90(k))
   if(below.length){
    const up=below.reduce((a,b)=>w.power[b]>w.power[a]?b:a),to=w.divisions.find(ids=>ids.includes(up))
    from[from.indexOf(id)]=up;to[to.indexOf(up)]=id
@@ -103,7 +106,7 @@ export function sagas40(c,h){
 // Players outgrow their clubs. A better side of the same position group buys
 // them and sends its weakest man the other way.
 export function window40(c,h,own=null){
- const w=c.world,s=saga40(w),rnd=()=>h.rand(w)
+ const w=c.world,s=saga40(w),rnd=()=>h.rand(w),clubs40=clubsOf90(w)
  const cache=new Map(),look=id=>{let p=cache.get(id);if(!p)cache.set(id,p=h.athlete(c,id));return p}
  const sorted=clubs40.slice().sort((a,b)=>w.power[a]-w.power[b])
  const wanted=[]
@@ -112,10 +115,11 @@ export function window40(c,h,own=null){
   if(p.age>=18&&p.age<=31&&p.level>=w.power[club]+4)wanted.push([club,id,j,p])
  })
  for(let i=wanted.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[wanted[i],wanted[k]]=[wanted[k],wanted[i]]}
- const done=[],busy=new Set();let mine=0
+ // v90: ninety deals for the first 414 clubs, and as many more as there are more clubs.
+ const done=[],busy=new Set(),most=90*clubs40.length/414;let mine=0
  open88(w)
  for(const [club,id,j,p] of wanted){
-  if(done.length>=90)break
+  if(done.length>=most)break
   if(busy.has(id)||club===w.me&&mine>=1)continue
   const local=rnd()<.6,nation=h.country(club)
   const buyers=sorted.filter(k=>k!==club&&w.power[k]>=w.power[club]+3&&w.power[k]<=p.level+3&&(!local||h.country(k)===nation))
@@ -151,26 +155,31 @@ export function legends40(c,gone){
  const best=[...sum].sort((a,b)=>b[1]-a[1])[0]
  if(best&&best[1]>=40)tell(c,s,'legenda',gone.get(best[0]).club,gone.get(best[0]).name+' kończy karierę. Gole · '+best[1])
 }
-// The record book keeps everyone who plays and the best of those who stopped.
-export function trim40(c,h){
+// The record book keeps everyone who plays and the best of those who stopped. `lean`: men who
+// stopped far away and are among the best nowhere leave it too. A name once gone never comes
+// back, so this waits until there are more leagues than the clouds could hold otherwise.
+export function trim40(c,h,lean=leagues.length>64){
  const w=c.world,total=new Map(),shelf=new Map()
- const old=Object.entries(w.records).filter(([key])=>{const id=Number(key.split('.')[1]);return id>0&&id<1000001&&h.athlete(c,id).retired})
+ const old=Object.entries(w.records).filter(([key])=>{const id=Number(key.split('.')[1]);return id>0&&(id<1000001||id>=player90)&&h.athlete(c,id).retired})
  for(const [key,line] of old){
   const [club,id]=key.split('.')
   const t=total.get(id)||[0,0,0];t[0]+=line[0];t[1]+=line[1];t[2]+=line[5];total.set(id,t)
   shelf.set(club,[...(shelf.get(club)||[]),[key,line]])
  }
- const keep=new Set()
+ const keep=new Set(),short=short90(c,h)
  for(const rows of shelf.values())for(const [i,n,least] of [[0,2,25],[1,1,20],[5,1,25]])
   rows.sort((a,b)=>b[1][i]-a[1][i]).slice(0,n).forEach(([key,line])=>line[i]>=least&&keep.add(key))
+ // v90: far away a man stays with all his lines or not at all, so his sums never change.
+ const known=new Set([...keep].map(key=>key.split('.')[1]))
  for(const [key] of old){
-  const [g,a,clean]=total.get(key.split('.')[1])
-  if(!keep.has(key)&&g<100&&a<70&&clean<80)delete w.records[key]
+  const id=key.split('.')[1],[g,a,clean]=total.get(id)
+  if(!keep.has(key)&&(g<100&&a<70&&clean<80||lean&&short.gone.has(key)&&!known.has(id)))delete w.records[key]
  }
  // A short spell at a former club without numbers does not need a line.
  const now=new Set(w.rosters.flatMap((ids,club)=>(ids||[]).map(id=>club+'.'+id)))
  for(const [key,line] of Object.entries(w.records))
   if(!key.endsWith('.0')&&!now.has(key)&&line[0]+line[1]+line[5]<8)delete w.records[key]
+ tidy90(c,h,short.exact)
 }
 // Coaches. Each has one habit that changes how his trust grows.
 export const styles40=[
@@ -205,7 +214,8 @@ export function verdict40(c,h,winter){
  if(!e)return
  const place=h.table(e).indexOf(w.me)+1
  const expected=e.ids.filter(id=>w.power[id]>w.power[w.me]).length+1
- const roll=h.rand(w),bad=place-expected
+ // v90: three places are a lot in a league of ten clubs, so the places count by its size.
+ const roll=h.rand(w),bad=Math.round((place-expected)*(e.rule90?Math.max(1,18/e.ids.length):1))
  const fate=bad>=(winter?7:5)?roll<(winter?.6:.7)?'zwolniony':'' :winter?'':bad<=-4&&roll<.35?'awans':roll<.13?'koniec':''
  if(!fate)return
  const old={...t},trust=c.ties[0]
@@ -217,7 +227,7 @@ export function verdict40(c,h,winter){
  c.log.unshift('Nowy trener · '+w.coach40.name+' · zaufanie '+trust+' → '+c.ties[0])
  // He remembers who played for him.
  if(fate==='awans'&&trust>=80){
-  const better=clubs40.filter(id=>id!==w.me&&w.power[id]>=w.power[w.me]+4&&w.power[id]<=w.power[w.me]+14)
+  const better=clubsOf90(w).filter(id=>id!==w.me&&!reserve90(id)&&w.power[id]>=w.power[w.me]+4&&w.power[id]<=w.power[w.me]+14)
   if(better.length)w.call40={club:better[Math.floor(h.rand(w)*better.length)],name:old.name,style:old.style,season:c.season+1,trust}
  }
  return fate
@@ -268,7 +278,9 @@ export function text40(c,text){
 }
 // The page of news shown once, between two seasons.
 export function summerPage40(c,h){
- const w=c.world,s=w.saga40,esc=h.esc,champions=(w.history.at(-1)?.history||[]).slice(0,leagues.length)
+ const w=c.world,s=w.saga40,esc=h.esc,past=w.history.at(-1)?.history||[]
+ // The season that has just ended may have had fewer leagues than the new one.
+ const champions=past.filter(([name],d)=>leagues[d]?.[0]===name&&leagues[d][2]===1)
  const order=['upadlosc','trener','wlasciciel','kadra','pokolenie','kryzys','legenda']
  const mine=x=>x.id===w.me||x.from===w.me||x.kind==='kadra'&&x.id===w.nation
  // A title of the player's own country is the first news of the summer.
@@ -279,7 +291,7 @@ export function summerPage40(c,h){
  return '<div class="lato40">'+panorama('lato-w-futbolu','Lato '+(2025+c.season),'Świat futbolu','major')+
   list.map(x=>'<article class="news40 '+art36(pics[x.kind]||kinds40[x.kind].pic)+(mine(x)?' mine40':'')+'"><small>'+(titles[x.kind]||kinds40[x.kind].title)+'</small><div class="club68">'+crest(x.id)+'<strong>'+esc(h.team(x.id))+'</strong></div><span>'+esc(x.text)+'</span></article>').join('')+
   (deals.length?'<div class="deals40">'+panorama('hit-lata','Transfery lata','Rynek','minor')+deals.map(x=>'<div class="'+(mine(x)?'mine40':'')+'"><b>'+esc(x.text)+(x.fee==null?'':'<em>'+(x.fee?money88(x.fee):'Wolny transfer')+'</em>')+'</b>'+(x.top?'<small>Rekord transferowy świata</small>':'')+'<span class="move68">'+crest(x.from)+'<span>'+esc(h.team(x.from))+'</span><i>→</i>'+crest(x.id)+'<span>'+esc(h.team(x.id))+'</span></span></div>').join('')+'</div>':'')+
-  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.filter((x,d)=>leagues[d][2]===1).concat((w.history.at(-1)?.history||[]).filter(x=>crown83(x[0])&&x[1]!=null)).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
+  '<div class="champs40"><h3>Mistrzowie</h3>'+champions.concat(past.filter(x=>crown83(x[0])&&x[1]!=null)).map(x=>'<div>'+crest(x[1])+'<span>'+esc(x[0])+'</span><b>'+esc(h.team(x[1]))+'</b></div>').join('')+'</div></div>'
 }
 export function chronicle40(c,h){
  const s=c.world?.saga40

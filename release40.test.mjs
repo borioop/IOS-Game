@@ -5,7 +5,7 @@ import {accept,athlete,team,tools40,upcoming} from './world.mjs'
 import {chooseStory} from './stories.mjs'
 import {kin37,pick37,scene37,chains37,text37} from './kin37.mjs'
 import {coach40,verdict40,roundCoach40,form40,styles40,chains40,kinds40,summerPage40,chronicle40,saga40} from './world40.mjs'
-import {leagues} from './season26.mjs'
+import {leagues} from './lands90.mjs'
 import {photoNames} from './bundle.mjs'
 const files=photoNames(),lore={...tools40,esc:s=>String(s)}
 const clubs=leagues.flatMap(l=>l[3])
@@ -55,7 +55,8 @@ test('ten seasons: every player has one club, levels hold, news make sense',()=>
  assert.equal(pages,10)
  levels(c).forEach((n,i)=>assert.ok(Math.abs(n-start[i])<4,'level '+(i+1)+' '+start[i]+' → '+n))
  for(const kind of ['wlasciciel','kryzys','pokolenie','kadra','legenda','transfer'])assert.ok(seen.has(kind),kind)
- assert.ok(JSON.stringify(c.world.records).length<330000,'records '+JSON.stringify(c.world.records).length)
+ // v90: 502 clubs with a league instead of 414. Measured after ten seasons: 289 thousand before, 331 now.
+ assert.ok(JSON.stringify(c.world.records).length<380000,'records '+JSON.stringify(c.world.records).length)
  assert.ok(chronicle40(c,lore).includes('Nowy właściciel'))
  assert.ok(c.world.saga40.moments.length<=60)
  // The hierarchy moves, the giants stay near the top.

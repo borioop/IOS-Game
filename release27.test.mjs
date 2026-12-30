@@ -35,7 +35,8 @@ test('older histories populate medals, records and permanent locker awards',()=>
  assert.match(lockerSeal27(c),/svg/)
 })
 import {draw27,europeStatus27,europe22,standings} from './world.mjs'
-import {europe,teams,countries} from './season26.mjs'
+import {europe,teams} from './season26.mjs'
+import {lands,leagues as all90} from './lands90.mjs'
 test('national groups play in the real windows of the countries, no international fixtures for third tier',()=>{
  const c=player(),w=c.world
  for(const t of w.events.filter(t=>t.letter)){
@@ -77,7 +78,8 @@ test('winter status follows elimination and byes, summer status reads upcoming e
 test('title holders qualify across relegation, with unique European fields',()=>{
  const c=player(),w=c.world
  const cups=w.events.filter(t=>t.kind==='world')
- const top=countries.map((n,i)=>w.divisions[leagues.findIndex(l=>l[1]===i&&l[2]===1)])
+ // v90: a table of every country that has a league.
+ const top=lands.map((n,i)=>w.divisions[all90.findIndex(l=>l[1]===i&&l[2]===1)])
  cups[0].winner=w.me;cups[1].winner=europe[1][1][1];cups[2].winner=europe[2][1][1]
  const pools=europe22(w,top)
  assert.equal(new Set(pools.flat()).size,108)

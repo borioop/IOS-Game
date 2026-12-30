@@ -32,7 +32,7 @@ const assert=require('node:assert/strict')
    await p.locator('#boards .picker').nth(i).click()
    await p.locator('dialog [data-index="'+j+'"]').click()
  }
- await pick(0,'5');await snap('england');assert.equal(await p.locator('.shirtGrid').count(),0);await pick(0,'36')
+ await pick(0,'8');await snap('england');assert.equal(await p.locator('.shirtGrid').count(),0);await pick(0,'63')
  await click('rank4')
  await click('rank5');assert.equal(await p.locator('#boards .picker').count(),2)
  const {rookie,sign,settle,resume}=await import('./career.mjs')

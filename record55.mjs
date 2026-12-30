@@ -2,10 +2,10 @@
 // decided, and the small facts of a match that no other module kept. The medals
 // of medals55.mjs and some events of script49.mjs read them. Nothing here is
 // guessed: every number comes from a match that was played.
-import {leagues} from './season26.mjs'
+import {leagues,rounds90,reserve90} from './lands90.mjs'
 import {hash31} from './transfers31.mjs'
 import {matchDay31} from './weather.mjs'
-import {leaders,division,team,worthOf88} from './world.mjs'
+import {leaders,division,team,worthOf88,moves90} from './world.mjs'
 import {cashLabel} from './shop.mjs'
 import {form55} from './count55.mjs'
 const level=id=>leagues.find(l=>l[3].includes(id))?.[2]??1
@@ -26,12 +26,14 @@ export function season55(c){
 export function fate55(w){
  const d=division(w),t=w.events[d]
  if(!t?.round)return {now:'',left:0,zone:false}
- const n=t.ids.length,left=2*(n-1)-t.round,mine=t.table[w.me][0],others=t.ids.filter(id=>id!==w.me).map(id=>t.table[id][0])
- const up=w.events.find(e=>e.kind==='playoff'&&e.d===d),feed=w.events.filter(e=>e.kind==='playoff'&&e.upper===d)
- const reach=others.filter(p=>p+3*left>=mine).length,gone=others.filter(p=>p>mine+3*left).length
- const sure=feed.reduce((s,e)=>s+e.direct+(e.four?1:0),0),risk=feed.reduce((s,e)=>s+e.direct+1,0)
- const place=1+others.filter(p=>p>mine).length
- const now=!reach?leagues[d][2]===1?'mistrzostwo':'awans':up&&reach<up.direct?'awans':
+ const n=t.ids.length,left=rounds90(t)-t.round,mine=t.table[w.me][0],{top,up,sure,risk}=moves90(w,d)
+ // v90: after the split of a table nobody passes a club of the other part, whatever it wins.
+ const part=id=>t.parts90?.findIndex(ids=>ids.includes(id))??0,here=part(w.me)
+ const others=t.ids.filter(id=>id!==w.me).map(id=>({id,p:t.table[id][0]+(here-part(id))*999}))
+ const reach=others.filter(({p})=>p+3*left>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
+ const place=1+others.filter(({p})=>p>mine).length
+ // Reserve sides never go up, so they are not in the way.
+ const now=!reach?top?'mistrzostwo':'awans':others.filter(({id,p})=>!reserve90(id)&&p+3*left>=mine).length<up?'awans':
   risk&&n-1-reach>=risk?'utrzymanie':sure&&gone>=n-sure?'spadek':''
  return {now,left,zone:risk>0&&place>n-risk,place,n}
 }
@@ -124,7 +126,7 @@ export function round55(c,r,game,x){
   s.fate={season:c.season,now:f.now,at:c.played,zone:f.zone,left:f.left}
  }else s.fate={...old,season:c.season,zone:f.zone,left:f.left}
  // ---- The scorers ----
- const {t,goals:mine,mark,league,d}=season55(c),half=t.ids.length-1
+ const {t,goals:mine,mark,league,d}=season55(c),half=Math.ceil(rounds90(t)/2)
  if(t.round>=6&&mine>0){
   const board=leaders(c,t),i=board.findIndex(p=>!p.id),before=s.rank?.season===c.season?s.rank:null
   once('top10',i<10);once('top3',i<3);once('autumn',i===0&&t.round===half)
