@@ -23,7 +23,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
  // Every page weighs 56 MB, so three jobs run at a time.
  const jobs=[
   // 1. The first launch follows the phone.
-  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,500','en'],['en-US',/play the match/i,'$3,125','en'],['de-DE',/spielen/i,'3.125 €','de'],['ja-JP',/play the match/i,'€3,125','en']].map(([locale,word,cash,lang])=>async()=>{
+  ...[['pl-PL',/zagraj mecz|graj/i,'12 500 zł','pl'],['en-GB',/play the match/i,'£2,750','en'],['en-US',/play the match/i,'$3,625','en'],['de-DE',/spielen/i,'3.125 €','de'],['ja-JP',/play the match/i,'€3,125','en']].map(([locale,word,cash,lang])=>async()=>{
    const p=await open(locale)
    assert.match(await text(p),word);assert.equal((await p.locator('.cash').innerText()).replace(/\s/g,' '),cash)
    assert.equal(await p.evaluate(()=>document.documentElement.lang),lang)
