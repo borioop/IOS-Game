@@ -46,7 +46,6 @@ export function mount(el,{player,choices,price,cashLabel,apply,balance,available
  let key=memo.key||'cut',yaw=memo.yaw??.12,target=yaw,close=!!memo.close,drag,frame=0,visible=true,last=0,clock=0,awake=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const get=s=>el.querySelector(s)
- const identity=el.firstElementChild
  el.innerHTML='<div class="field88 a-pusty-stadion"><b aria-hidden="true">#'+Number(player.number)+'</b>'+
  '<canvas role="img" aria-label="Podgląd zawodnika"></canvas>'+
  tools('prev','Obróć w lewo','M15 5L8 12L15 19')+tools('next','Obróć w prawo','M9 5L16 12L9 19')+
@@ -55,7 +54,6 @@ export function mount(el,{player,choices,price,cashLabel,apply,balance,available
  '<div class="picks88" role="group"></div><div class="bill88"><span role="status"></span>'+
  tools('reset','Cofnij zmiany','M3 5V11H9M3 11A9 9 0 1 1 6 19')+'<button type="button" data-tool="apply"></button></div>'+
  '<small>Zmiany widać na boisku. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze.</small></div>'
- get('.field88').prepend(identity)
  const cv=get('canvas'),ctx=cv.getContext('2d'),picks=get('.picks88'),ok=get('[data-tool=apply]'),reset=get('[data-tool=reset]')
  function render(){
    const w=cv.width,h=cv.height

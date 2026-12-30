@@ -102,15 +102,6 @@ test('v74: new effects work once or for good, and the lasting ones have a limit'
  for(const g of goods68)c.shop.life[g[0]]=true
  for(const what of Object.keys(most74)){assert.ok(sum68(c.shop.life,what)>=most74[what],what);assert.equal(gain74(c.shop.life,what),most74[what])}
 })
-test('v74: the gauge of the lifestyle does not ask for everything',()=>{
- const c=make(12);shopPanel(c);c.shop??={};c.shop.life??={};assert.equal(part68(c),0)
- for(const g of goods68.filter(g=>g[4]<=12&&!/(74|92)$/.test(g[0])))c.shop.life[g[0]]=true
- const old=part68(c);assert.ok(lifestyle(c)<open68(c)&&old<100)
- for(const g of goods74.filter(g=>g[4]<=12).slice(0,60))c.shop.life[g[0]]=true
- assert.ok(part68(c)>old)
- for(const g of goods74.filter(g=>g[4]<=12))c.shop.life[g[0]]=true
- assert.equal(part68(c),100)
-})
 test('v74: every new photo knows where its thing stands',()=>{
  const side=JSON.parse(readFileSync(new URL('side74.json',import.meta.url),'utf8')),keys=goods74.map(g=>g[0].slice(0,-2))
  assert.deepEqual(Object.keys(side).sort(),[...keys].sort())

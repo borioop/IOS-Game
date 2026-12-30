@@ -37,7 +37,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   assert.ok(await p.locator('.shirts48 figure').count()>=1);assert.equal(await p.locator('.shirts48 svg rect').count(),0);assert.equal(await p.locator('.shirts48 svg:not([aria-hidden=true])').count(),0)
   assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.shirts48 svg')].every(s=>{const r=s.getBoundingClientRect();return [...s.querySelectorAll('text')].every(t=>{const q=t.getBoundingClientRect();return q.width&&q.left>=r.left&&q.right<=r.right})})),name+' the name fits the shirt')
   // 4. The task of the day leads to its card.
-  await go('home');const day=p.locator('[data-id=day58]');if(await day.count()){await day.first().tap();await p.waitForTimeout(300);assert.ok(await seen('#dzien87'),name+' the task is in sight')}
+  await go('home');assert.equal(await p.locator('[data-id=day58],#dzien87').count(),0)
   // 5. Titles: a chapter is a second level, a card in it a third.
   await go('club');assert.equal(await p.locator('.part33 .pano [aria-level="2"]').count(),0);assert.ok(await p.locator('.part33 .pano [aria-level="3"]').count()>5)
   // 6. An open explanation stays open, and only that one, in every language.

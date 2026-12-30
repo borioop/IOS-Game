@@ -5373,7 +5373,7 @@ przed każdym meczem|sebelum setiap laga
 Sponsor napojów daje ci 20% zniżki.|Sponsor minumanmu memberi diskon 20%.
 Zgrzewka izotoników|Satu pak isotonik
 Pięć sztuk w cenie czterech|Lima seharga empat
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45. Mulai musim ke-2, merek baru datang setiap musim.
 Marka obrażona|Merek tersinggung
 wróci za|kembali dalam
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Setiap barang menambah efek kecilnya sendiri. Semangat dari barang naik paling tinggi sampai
@@ -7027,7 +7027,4 @@ galerie sztuki|galeri seni
 Twoja rola w kadrze|Peranmu di tim nasional
 Przed debiutem|Sebelum debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Mulai musim ke-2, merek baru datang setiap musim.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Tempat di skuad: kepercayaan mengikuti rata-rata lima nilai terakhirmu.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Ban kapten: capai ketiga target untuk memimpin tim.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Ban kapten: kamu mulai dengan 45 dari 100 poin kepercayaan.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.

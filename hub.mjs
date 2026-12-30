@@ -1256,10 +1256,10 @@ function nationalPanel(w){
       (w.caps?part93('Relacje w kadrze',zones50[zone50(coach,45)].name,[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>line87(t,n+' / 100')+meter(n)).join('')):'')+
       band93('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]])+
       setPieces(duties(c,true),true),
-      guide('Jak to działa?',[w.caps?'Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.':'','Opaska: zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks,piecesRules33].filter(Boolean).join('</p><p>')))
+      guide('Jak to działa?',[w.caps?'<b>Relacje w kadrze</b><br>Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.':'','<b>Opaska kadry</b><br>Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks,'<b>Stałe fragmenty w kadrze</b><br>'+piecesRules33].filter(Boolean).join('</p><p>')))
 }
 // v93: a heading inside a card that joins several goals.
-const part93=(title,status,body)=>'<section class="part93"><div class="count87"><span>'+title+'</span>'+(status?'<b>'+status+'</b>':'')+'</div>'+body+'</section>'
+const part93=(title,status,body)=>'<div class="part93"><div class="count87"><span>'+title+'</span>'+(status?'<b>'+status+'</b>':'')+'</div>'+body+'</div>'
 const band93=(title,captain,goals)=>part93(title,captain||'Droga do opaski',goals.map(([label,v,target])=>line87(label,v+' / '+target)+meter(Math.min(100,100*v/target))).join(''))
 function rolePanel(){
   const d=duties(c,false),need=trustNeeded31(c),out=bench(c)
@@ -1274,7 +1274,7 @@ function rolePanel(){
       (left54(c)?'<p>Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.</p>':'<p>'+zone.rule+'.</p>'))+
     band93('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]])+
     setPieces(d),
-    '<details class="guide"><summary>Jak to działa?</summary><p>Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'<p>Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks+'</p><p>'+piecesRules33+'</p></details>')
+    '<details class="guide"><summary>Jak to działa?</summary><p><b>Miejsce w składzie</b><br>Zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'<p><b>Opaska klubowa</b><br>Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks+'</p><p><b>Stałe fragmenty w klubie</b><br>'+piecesRules33+'</p></details>')
 }
 // Free kicks and penalties are the last part of the card of the role.
 const piecesRules33='Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.'

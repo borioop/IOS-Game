@@ -1,5 +1,5 @@
 // v93: new brands arrive every season. Each row: name, photo, how attractive the player has
-// to be, pay and the season it comes in. A brand keeps its offer for eight seasons, a signed
+// to be, pay and the season it comes in. A brand keeps its offer for four seasons, a signed
 // contract runs to its end. The places 0 to 7 of a save belong to the first eight brands of
 // shop.mjs, these follow from 8 on, so new ones may only be added at the end.
 export const sponsors93=[
@@ -44,7 +44,7 @@ export const sponsors93=[
   ['Grawitacja • loty w kosmos','s-grawitacja',113,3.6,16],
   ['Pawilon • galerie sztuki','s-pawilon',117,3.7,16]
 ]
-export const stay93=8
+export const stay93=4
 export const first93=8
 export const goals93=[
   ['Gole',4,r=>r.goals||0],

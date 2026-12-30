@@ -4,7 +4,6 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {rookie,sign} from './career.mjs'
 import {catalog} from './shop.mjs'
-import {dayPanel58} from './day58.mjs'
 import {set44,say44,langs78} from './lang44.mjs'
 const file=n=>readFileSync(new URL(n,import.meta.url),'utf8'),hub=file('hub.mjs'),css=file('hub.template')
 const part=(from,to)=>{const i=hub.indexOf(from);assert.ok(i>=0,from);return hub.slice(i,hub.indexOf(to,i))}
@@ -22,12 +21,6 @@ test('v87: the surname lies on the shirt itself, without a plate',()=>{
 })
 test('v87: growth stands under the trainings and nowhere else',()=>{
  assert.match(part('function trainingRoom','\nfunction '),/growth87\(\)/);assert.doesNotMatch(part('function profile63','\n}'),/growth87|starPanel|healthPanel|bars47/)
-})
-test('v87: the task of the day tells how to do it and can be found',()=>{
- const c=player(),tools={card87:(a,b,t,body,faq)=>t+body+faq,line87:(a,b)=>'<div class="line87"><span>'+a+'</span><b>'+b+'</b></div>',meter:()=>'',guide:(q,t)=>'<details>'+q+t+'</details>'}
- const html=dayPanel58(c,tools,new Date(2026,11,28,12))
- if(html){assert.match(html,/id="dzien87"/);assert.match(html.replace(/<details>[\s\S]*?<\/details>/g,''),/<p>[^<]{8,}<\/p>/);assert.match(html,/prize87/)}
- assert.match(hub,/querySelector\('#dzien87'\)/);assert.doesNotMatch(hub,/dayCard58/)
 })
 test('v87: an open fold is known by its Polish title, its shelf and its order',()=>{
  const fold=part('const plain87','function stay65');assert.match(fold,/page44\.origin/);assert.match(fold,/\.shelf/);assert.match(fold,/seen\[key\]/)

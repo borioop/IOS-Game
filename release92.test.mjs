@@ -19,10 +19,12 @@ test('v92: eighteen more things on every shelf, most of them open in the first s
  // A rich fourth season has far more to buy than the 45 000 credits in the bank.
  assert.ok(goods92.filter(g=>g[4]<=4).reduce((n,g)=>n+g[3],0)>200000)
 })
-test('v92: the dear things are a matter of taste, the gauge of the lifestyle does not ask for them',()=>{
- const c=make(8);catalog(c);c.shop??={pairs:{},life:{},staff:{},deals:{}};for(const g of goods68.filter(g=>g[4]<=8&&!g[0].endsWith('92')))c.shop.life[g[0]]=true
- const before=part68(c);assert.ok(before>50);for(const g of goods92.filter(g=>g[4]<=8))c.shop.life[g[0]]=true
- assert.ok(part68(c)>=before&&part68(c)<=100);assert.ok(open68(c)>goods92.length/2)
+test('v93: the gauge of the lifestyle is full only when everything that is open is bought',()=>{
+ const c=make(8);catalog(c);c.shop??={pairs:{},life:{},staff:{},deals:{}};assert.equal(part68(c),0)
+ for(const g of goods68.filter(g=>g[4]<=8&&!g[0].endsWith('92')))c.shop.life[g[0]]=true
+ const half=part68(c);assert.ok(half>20&&half<80,half)
+ for(const g of goods92.filter(g=>g[4]<=8).slice(1))c.shop.life[g[0]]=true
+ assert.ok(part68(c)>half&&part68(c)<100);assert.ok(open68(c)>goods92.length/2)
  assert.ok(news68(make(4)).includes('Kino pod gwiazdami'))
 })
 test('v92: a cook, a media manager, new boots, a shake and four projects can be bought and work',()=>{

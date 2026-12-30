@@ -5374,7 +5374,7 @@ antes de cada partido
 Tu sponsor de bebidas te hace un 20% de descuento.
 Pack de isotónicos
 Cinco por el precio de cuatro
-Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45.
+Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45. Desde la 2.ª temporada llegan marcas nuevas cada temporada.
 Marca ofendida
 vuelve en
 Cada cosa suma su pequeño efecto. Con tus cosas la moral sube como máximo hasta
@@ -6927,9 +6927,6 @@ galerías de arte
 Tu papel en la selección
 Antes del debut
 Desde la 2.ª temporada llegan marcas nuevas cada temporada.
-Puesto en el equipo: la confianza sigue la media de tus cinco últimas notas.
-Brazalete: cumple los tres objetivos para liderar al equipo.
-Brazalete: empiezas con 45 puntos de confianza sobre 100.
 Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
@@ -12407,7 +12404,7 @@ antes de cada jogo
 Seu patrocinador de bebidas dá 20% de desconto.
 Fardo de isotônicos
 Leve cinco, pague quatro
-O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45.
+O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45. A partir da 2ª temporada, novas marcas aparecem a cada temporada.
 Marca ofendida
 volta em
 Cada item soma um pequeno efeito próprio. Com os itens, o moral sobe no máximo até
@@ -13960,9 +13957,6 @@ galerias de arte
 Seu papel na seleção
 Antes da estreia
 A partir da 2ª temporada, novas marcas aparecem a cada temporada.
-Lugar no time: a confiança segue a média das suas cinco últimas notas.
-Braçadeira: atinja os três objetivos para liderar o time.
-Braçadeira: você começa com 45 pontos de confiança em 100.
 No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
@@ -19435,7 +19429,7 @@ vor jedem Spiel
 Dein Getränkesponsor gibt dir 20% Rabatt.
 Packung Iso-Drinks
 Fünf zum Preis von vier
-Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45.
+Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45. Ab der 2. Saison melden sich in jeder Saison neue Marken.
 Marke beleidigt
 zurück in
 Jedes Teil bringt einen eigenen kleinen Effekt. Sachen heben die Moral höchstens auf
@@ -20985,12 +20979,9 @@ Schwerkraft
 Raumflüge
 Pavillon
 Kunstgalerien
-Deine Rolle im Nationalteam
+Deine Rolle in der Nationalelf
 Vor dem Debüt
 Ab der 2. Saison melden sich in jeder Saison neue Marken.
-Platz im Kader: Das Vertrauen folgt dem Schnitt deiner letzten fünf Noten.
-Binde: Erreiche alle drei Ziele, um das Team anzuführen.
-Binde: Du beginnst mit 45 von 100 Vertrauenspunkten.
 Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
@@ -26476,7 +26467,7 @@ avant chaque match
 Ton sponsor de boissons te fait 20% de remise.
 Pack de boissons iso
 Cinq pour le prix de quatre
-Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins.
+Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins. Dès la 2e saison, de nouvelles marques se présentent chaque saison.
 Marque vexée
 de retour dans
 Chaque objet ajoute son propre petit effet. Le moral tiré des objets monte au maximum à
@@ -28029,9 +28020,6 @@ galeries d’art
 Ton rôle en sélection
 Avant ta première sélection
 Dès la 2e saison, de nouvelles marques se présentent chaque saison.
-Place dans l’équipe : la confiance suit la moyenne de tes cinq dernières notes.
-Brassard : atteins les trois objectifs pour mener l’équipe.
-Brassard : tu commences avec 45 points de confiance sur 100.
 Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.
 `,
 more:String.raw`{#}. miejsce|{1a} place
@@ -33525,7 +33513,7 @@ prima di ogni partita
 Il tuo sponsor di bevande ti fa il 20% di sconto.
 Cassa di integratori
 Cinque al prezzo di quattro
-L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45.
+L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45. Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
 Marchio offeso
 torna tra
 Ogni oggetto aggiunge un suo piccolo effetto. Con gli oggetti il morale sale al massimo fino a
@@ -35078,9 +35066,6 @@ gallerie d’arte
 Il tuo ruolo in nazionale
 Prima dell’esordio
 Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
-Posto in squadra: la fiducia segue la media degli ultimi cinque voti.
-Fascia: raggiungi tutti e tre gli obiettivi per guidare la squadra.
-Fascia: parti con 45 punti fiducia su 100.
 Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
@@ -40554,7 +40539,7 @@ voor elke wedstrijd
 Je drankensponsor geeft je 20% korting.
 Tray sportdrank
 Vijf voor de prijs van vier
-Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
+Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45. Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
 Merk beledigd
 terug over
 Elk item heeft een eigen klein effect. Moraal door items stijgt tot hoogstens
@@ -42107,9 +42092,6 @@ kunstgalerieën
 Jouw rol in de nationale ploeg
 Voor je debuut
 Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
-Plek in de selectie: het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
-Band: haal alle drie de doelen om het team te leiden.
-Band: je begint met 45 van de 100 vertrouwenspunten.
 Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
@@ -47655,7 +47637,7 @@ her maçtan önce
 İçecek sponsorun sana 20% indirim yapıyor.
 İzotonik kolisi
 Dört fiyatına beş tane
-Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar.
+Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar. 2. sezondan itibaren her sezon yeni markalar gelir.
 Marka küstü
 dönüşüne
 Her eşyanın kendi küçük etkisi var. Eşyaların çıkarabileceği en yüksek moral
@@ -49208,9 +49190,6 @@ sanat galerileri
 Millî takımdaki rolün
 İlk maçından önce
 2. sezondan itibaren her sezon yeni markalar gelir.
-Kadrodaki yerin: güven, son beş notunun ortalamasını izler.
-Pazubent: takıma liderlik etmek için üç hedefe de ulaş.
-Pazubent: 100 üzerinden 45 güven puanıyla başlarsın.
 Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
@@ -54855,7 +54834,7 @@ sebelum setiap laga
 Sponsor minumanmu memberi diskon 20%.
 Satu pak isotonik
 Lima seharga empat
-Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45.
+Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45. Mulai musim ke-2, merek baru datang setiap musim.
 Merek tersinggung
 kembali dalam
 Setiap barang menambah efek kecilnya sendiri. Semangat dari barang naik paling tinggi sampai
@@ -56408,9 +56387,6 @@ galeri seni
 Peranmu di tim nasional
 Sebelum debut
 Mulai musim ke-2, merek baru datang setiap musim.
-Tempat di skuad: kepercayaan mengikuti rata-rata lima nilai terakhirmu.
-Ban kapten: capai ketiga target untuk memimpin tim.
-Ban kapten: kamu mulai dengan 45 dari 100 poin kepercayaan.
 Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}

@@ -5373,7 +5373,7 @@ przed każdym meczem|antes de cada jogo
 Sponsor napojów daje ci 20% zniżki.|Seu patrocinador de bebidas dá 20% de desconto.
 Zgrzewka izotoników|Fardo de isotônicos
 Pięć sztuk w cenie czterech|Leve cinco, pague quatro
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45. A partir da 2ª temporada, novas marcas aparecem a cada temporada.
 Marka obrażona|Marca ofendida
 wróci za|volta em
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Cada item soma um pequeno efeito próprio. Com os itens, o moral sobe no máximo até
@@ -6953,7 +6953,4 @@ galerie sztuki|galerias de arte
 Twoja rola w kadrze|Seu papel na seleção
 Przed debiutem|Antes da estreia
 Od 2. sezonu co sezon zgłaszają się nowe marki.|A partir da 2ª temporada, novas marcas aparecem a cada temporada.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Lugar no time: a confiança segue a média das suas cinco últimas notas.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Braçadeira: atinja os três objetivos para liderar o time.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Braçadeira: você começa com 45 pontos de confiança em 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.

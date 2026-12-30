@@ -5372,7 +5372,7 @@ przed każdym meczem|voor elke wedstrijd
 Sponsor napojów daje ci 20% zniżki.|Je drankensponsor geeft je 20% korting.
 Zgrzewka izotoników|Tray sportdrank
 Pięć sztuk w cenie czterech|Vijf voor de prijs van vier
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45. Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
 Marka obrażona|Merk beledigd
 wróci za|terug over
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Elk item heeft een eigen klein effect. Moraal door items stijgt tot hoogstens
@@ -7026,7 +7026,4 @@ galerie sztuki|kunstgalerieën
 Twoja rola w kadrze|Jouw rol in de nationale ploeg
 Przed debiutem|Voor je debuut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Plek in de selectie: het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Band: haal alle drie de doelen om het team te leiden.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Band: je begint met 45 van de 100 vertrouwenspunten.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {rookie,sign} from './career.mjs'
 import {kin37} from './kin37.mjs'
+import {newDeals93} from './sponsors93.mjs'
 import {catalog,shopAction,shopPanel,shopRound,news68,open68,part68,lifestyle,base68,upkeep35,homeRest54,picture} from './shop.mjs'
 import {goods68,text68} from './goods68.mjs'
 import {set44,say44} from './lang44.mjs'
@@ -53,6 +54,6 @@ test('v68: the new things stand first, what the player has at the end',()=>{
  for(const g of catalog(c).filter(g=>['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze'].includes(g.title))){
   const order=g.rows.map(r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:String(r.lock).startsWith('Od sezonu')?2:!r.lock&&news68(c).includes(r.name)?0:1);assert.deepEqual(order,[...order].sort(),g.title)
  }
- const html=shopPanel(c);assert.equal(html.split('class="tag68"').length-1,news68(c).length);assert.ok(!news68(c).includes('Sygnet'))
+ const html=shopPanel(c);assert.equal(html.split('class="tag68"').length-1,news68(c).length+newDeals93(c).length);assert.ok(!news68(c).includes('Sygnet'))
  const shown=catalog(c).flatMap(g=>g.rows).filter(r=>!(Number(String(r.lock).slice(9))>c.season+2));assert.equal(html.split('<div class="product">').length-1,shown.length)
 })

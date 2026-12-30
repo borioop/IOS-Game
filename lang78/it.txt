@@ -5372,7 +5372,7 @@ przed każdym meczem|prima di ogni partita
 Sponsor napojów daje ci 20% zniżki.|Il tuo sponsor di bevande ti fa il 20% di sconto.
 Zgrzewka izotoników|Cassa di integratori
 Pięć sztuk w cenie czterech|Cinque al prezzo di quattro
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45. Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
 Marka obrażona|Marchio offeso
 wróci za|torna tra
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Ogni oggetto aggiunge un suo piccolo effetto. Con gli oggetti il morale sale al massimo fino a
@@ -6956,7 +6956,4 @@ galerie sztuki|gallerie d’arte
 Twoja rola w kadrze|Il tuo ruolo in nazionale
 Przed debiutem|Prima dell’esordio
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Posto in squadra: la fiducia segue la media degli ultimi cinque voti.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Fascia: raggiungi tutti e tre gli obiettivi per guidare la squadra.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Fascia: parti con 45 punti fiducia su 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.

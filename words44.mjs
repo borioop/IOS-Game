@@ -5375,7 +5375,7 @@ przed każdym meczem|before every match
 Sponsor napojów daje ci 20% zniżki.|Your drinks sponsor gives you 20% off.
 Zgrzewka izotoników|Pack of sports drinks
 Pięć sztuk w cenie czterech|Five for the price of four
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on your fans, phone, lifestyle and foundation. You can have up to four deals at once, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 a brand walks away and only comes back after 15 matches. A new deal lifts the relationship to at least 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Your appeal to brands depends on your fans, phone, lifestyle and foundation. You can have up to four deals at once, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 a brand walks away and only comes back after 15 matches. A new deal lifts the relationship to at least 45. From the 2nd season on, new brands come forward every season.
 Marka obrażona|The brand is offended
 wróci za|back in
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Every item adds its own small effect. Items lift morale to at most
@@ -6928,8 +6928,5 @@ galerie sztuki|art galleries
 Twoja rola w kadrze|Your role in the national team
 Przed debiutem|Before your debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|From the 2nd season on, new brands come forward every season.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Place in the squad: trust follows the average of your last five ratings.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Armband: reach all three goals to lead the team.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Armband: you start with 45 trust points out of 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match, an open matter and one invitation. Then silence.
 `

@@ -5373,7 +5373,7 @@ przed każdym meczem|antes de cada partido
 Sponsor napojów daje ci 20% zniżki.|Tu sponsor de bebidas te hace un 20% de descuento.
 Zgrzewka izotoników|Pack de isotónicos
 Pięć sztuk w cenie czterech|Cinco por el precio de cuatro
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45. Desde la 2.ª temporada llegan marcas nuevas cada temporada.
 Marka obrażona|Marca ofendida
 wróci za|vuelve en
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Cada cosa suma su pequeño efecto. Con tus cosas la moral sube como máximo hasta
@@ -6964,7 +6964,4 @@ galerie sztuki|galerías de arte
 Twoja rola w kadrze|Tu papel en la selección
 Przed debiutem|Antes del debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Desde la 2.ª temporada llegan marcas nuevas cada temporada.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Puesto en el equipo: la confianza sigue la media de tus cinco últimas notas.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Brazalete: cumple los tres objetivos para liderar al equipo.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Brazalete: empiezas con 45 puntos de confianza sobre 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.

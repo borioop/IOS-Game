@@ -39,7 +39,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
 
   // 1. The name of the player stands under the heading of the chapter and takes the focus of a new page.
   await go('profile')
-  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.identity88 [role=heading]')].map(e=>e.textContent+' '+e.ariaLevel)),['Jan Lato 3']);assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Jan Lato')
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.pano.major [role=heading]')].map(e=>e.textContent+' '+e.ariaLevel)),['Jan Lato 1']);assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Jan Lato')
   assert.deepEqual((await p.locator('.tabs88 button').allInnerTexts()).map(t=>t.toLowerCase()),text[lang].tabs)
   // A phone is small: the haircut he has (the sixth) is in sight, and a cut tile shows that the row slides.
   const row=await p.evaluate(()=>{const box=document.querySelector('.picks88'),r=box.getBoundingClientRect(),all=[...box.children].map(e=>e.getBoundingClientRect()),own=box.querySelector('[aria-pressed=true]').getBoundingClientRect();return {slides:box.scrollWidth>box.clientWidth+1,own:own.left>=r.left-1&&own.right<=r.right+1,part:all.some(t=>t.left<r.left-6&&t.right>r.left+6||t.left<r.right-6&&t.right>r.right+6)}})
@@ -108,7 +108,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
 
   // 8. Without the file of the studio the pages still stand.
   missing='studio88.js';await p.reload();await p.tap('[data-id=new]');await p.waitForSelector('.appearance')
-  await p.tap('[data-id=settings]');await p.locator('[data-id=slot1]').tap();await p.waitForSelector('.home');await go('profile');assert.equal(await p.locator('.identity88 strong').innerText().then(t=>t.toLowerCase()),'jan lato')
+  await p.tap('[data-id=settings]');await p.locator('[data-id=slot1]').tap();await p.waitForSelector('.home');await go('profile');assert.equal(await p.locator('.pano.major [role=heading]').first().innerText().then(t=>t.toLowerCase()),'jan lato')
   await p.tap('.jump33 [data-part=gablota]');await p.waitForTimeout(900);assert.ok(await p.evaluate(()=>scrollY)>500,'the chapters work')
   await x.close()
  }))

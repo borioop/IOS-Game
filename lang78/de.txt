@@ -5372,7 +5372,7 @@ przed każdym meczem|vor jedem Spiel
 Sponsor napojów daje ci 20% zniżki.|Dein Getränkesponsor gibt dir 20% Rabatt.
 Zgrzewka izotoników|Packung Iso-Drinks
 Pięć sztuk w cenie czterech|Fünf zum Preis von vier
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45. Ab der 2. Saison melden sich in jeder Saison neue Marken.
 Marka obrażona|Marke beleidigt
 wróci za|zurück in
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Jedes Teil bringt einen eigenen kleinen Effekt. Sachen heben die Moral höchstens auf
@@ -6965,10 +6965,7 @@ Grawitacja|Schwerkraft
 loty w kosmos|Raumflüge
 Pawilon|Pavillon
 galerie sztuki|Kunstgalerien
-Twoja rola w kadrze|Deine Rolle im Nationalteam
+Twoja rola w kadrze|Deine Rolle in der Nationalelf
 Przed debiutem|Vor dem Debüt
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Ab der 2. Saison melden sich in jeder Saison neue Marken.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Platz im Kader: Das Vertrauen folgt dem Schnitt deiner letzten fünf Noten.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Binde: Erreiche alle drei Ziele, um das Team anzuführen.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Binde: Du beginnst mit 45 von 100 Vertrauenspunkten.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.

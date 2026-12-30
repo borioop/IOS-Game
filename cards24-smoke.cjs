@@ -43,8 +43,8 @@ const assert=require('node:assert/strict')
    if(id==='club'&&width===390)await snap('pledge','.pledge24')
   }
   await p.locator('.people21 summary').first().click()
-  const widths=await p.locator('.people21 .cast24').evaluateAll(nodes=>nodes.map(el=>el.clientWidth))
-  assert.ok(widths.every(n=>n>=width-70))
+  const widths=await p.locator('.people21 .face93').evaluateAll(nodes=>nodes.map(el=>el.clientWidth))
+  assert.ok(widths.every(n=>n>=(width-60)/2))
   if(width===390)await snap('cast','.people21')
  }
  assert.deepEqual(errors,[])

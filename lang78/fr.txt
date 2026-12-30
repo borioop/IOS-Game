@@ -5372,7 +5372,7 @@ przed każdym meczem|avant chaque match
 Sponsor napojów daje ci 20% zniżki.|Ton sponsor de boissons te fait 20% de remise.
 Zgrzewka izotoników|Pack de boissons iso
 Pięć sztuk w cenie czterech|Cinq pour le prix de quatre
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins. Dès la 2e saison, de nouvelles marques se présentent chaque saison.
 Marka obrażona|Marque vexée
 wróci za|de retour dans
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Chaque objet ajoute son propre petit effet. Le moral tiré des objets monte au maximum à
@@ -6973,7 +6973,4 @@ galerie sztuki|galeries d’art
 Twoja rola w kadrze|Ton rôle en sélection
 Przed debiutem|Avant ta première sélection
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Dès la 2e saison, de nouvelles marques se présentent chaque saison.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Place dans l’équipe : la confiance suit la moyenne de tes cinq dernières notes.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Brassard : atteins les trois objectifs pour mener l’équipe.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Brassard : tu commences avec 45 points de confiance sur 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.

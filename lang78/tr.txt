@@ -5373,7 +5373,7 @@ przed każdym meczem|her maçtan önce
 Sponsor napojów daje ci 20% zniżki.|İçecek sponsorun sana 20% indirim yapıyor.
 Zgrzewka izotoników|İzotonik kolisi
 Pięć sztuk w cenie czterech|Dört fiyatına beş tane
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar. 2. sezondan itibaren her sezon yeni markalar gelir.
 Marka obrażona|Marka küstü
 wróci za|dönüşüne
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Her eşyanın kendi küçük etkisi var. Eşyaların çıkarabileceği en yüksek moral
@@ -7130,7 +7130,4 @@ galerie sztuki|sanat galerileri
 Twoja rola w kadrze|Millî takımdaki rolün
 Przed debiutem|İlk maçından önce
 Od 2. sezonu co sezon zgłaszają się nowe marki.|2. sezondan itibaren her sezon yeni markalar gelir.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Kadrodaki yerin: güven, son beş notunun ortalamasını izler.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Pazubent: takıma liderlik etmek için üç hedefe de ulaş.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Pazubent: 100 üzerinden 45 güven puanıyla başlarsın.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.

@@ -17,7 +17,7 @@ export function cards68(){
   if(f?.opponent!=null){
    const big=stake38(c),english=!!big
    set44(english?'en':'pl',english?'USD':'PLN')
-   const x=JSON.parse(JSON.stringify(widget68(c,say44,now)))
+   const x=JSON.parse(JSON.stringify(widget68(c,say44)))
    if(big)seen.big||=x
    else{seen.first||=x;if(!seen.long||long(x)>long(seen.long))seen.long=x}
   }

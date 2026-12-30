@@ -104,7 +104,7 @@ Play Console → **Zasady i programy → Zawartość aplikacji**.
 | Gracze rozmawiają ze sobą albo wymieniają treści | Nie |
 | Udostępnianie lokalizacji innym | Nie |
 | Zakupy cyfrowe | Tak |
-| Codzienne zadania lub nagrody (jeśli zapyta) | Tak: „Zadanie dnia”. Za opuszczony dzień nie ma żadnej kary |
+| Codzienne zadania lub nagrody (jeśli zapyta) | Nie. Od paczki 93 w grze nie ma zadania dnia |
 | Oferty ograniczone czasem, płatne losowe przedmioty | Nie |
 
 Znaczek wieku, który widzą gracze, wynika z tej ankiety, a nie z grupy docelowej. W Europie skala to 3, 7, 12, 16 i 18, więc nie ma tam 9. Od czerwca 2026 [codzienne zadania mogą dać PEGI 7](https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories). Grupa docelowa mówi tylko, dla kogo robimy grę. Zaznaczenie 9–12 lat włącza [zasady dla rodzin](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en): pytanie o wiek na starcie i reklamy dla dzieci bez personalizacji, a tego gra dziś nie ma.

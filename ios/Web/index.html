@@ -2114,7 +2114,6 @@ main .steps .step{width:44px;height:44px}
 .a-z-pierwszego-rzedu{--art:url(assets/a36-z-pierwszego-rzedu.webp)}
 .a-za-miasto{--art:url(assets/a36-za-miasto.webp)}
 .a-zabieg{--art:url(assets/a36-zabieg.webp)}
-.a-zadanie-dnia{--art:url(assets/a36-zadanie-dnia.webp)}
 .a-zadanie-wykonane{--art:url(assets/a36-zadanie-wykonane.webp)}
 .a-zaglowka{--art:url(assets/a36-zaglowka.webp)}
 .a-zagranica{--art:url(assets/a36-zagranica.webp)}
@@ -2432,12 +2431,12 @@ main>section:has(>form){max-width:1040px}main>section>form{display:block;columns
 .pitch87 .part33 .people21>details>summary .cast24{min-height:96px;border:1px solid var(--edge87)}
 .pitch87 .part33 .people21>details>summary .cast24 strong{font:clamp(23px,6.5cqw,28px)/1.06 B}
 .crowdHead93{margin:2px 0 10px}.crowdHead93 strong{display:block;font:clamp(23px,6.5cqw,28px)/1.06 B;text-transform:uppercase;color:#fff}.crowdHead93 span{display:block;margin-top:3px;font:500 14px/1.3 system-ui;color:var(--soft87)}
-.crowd93{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(142px,100%),1fr));gap:10px;margin:0 0 14px}
+.crowd93{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(142px,100%),1fr));gap:10px;margin:0 0 14px;grid-auto-flow:dense}
 .people21 .crowd93 details{margin:0;overflow:hidden;border:1px solid var(--edge87);border-radius:12px;background:var(--card87)}
 .crowd93 details[open]{grid-column:1/-1;border-color:var(--lime)}
 .crowd93 .pano.face93{margin:0;border:0;border-radius:0;height:138px;min-height:0;padding:0;display:flex;align-items:flex-end}
-.crowd93 .face93>i.strip{position:absolute;right:0;left:auto;top:0;height:100%;width:auto}
-.crowd93 .face93:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07142b00 30%,#07142be6 72%,#07142bfa)}
+.crowd93 .face93>i.strip{position:absolute;right:-30px;left:auto;top:0;height:100%;width:auto}
+.crowd93 .face93:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07142b00 34%,#07142bb8 66%,#07142bf2)}
 .crowd93 .face93>div{position:relative;z-index:1;width:100%;max-width:none;padding:0 11px 9px}
 .crowd93 .face93 small{font:15px/1.1 B;color:var(--tone,var(--lime));letter-spacing:.2px}
 .crowd93 .face93 strong{font:20px/1.05 B;color:#fff;overflow-wrap:break-word;max-width:none}
@@ -2573,13 +2572,8 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 @supports not (height:1svh){.studio88 .field88{min-height:250px}}
 .field88>canvas{display:block;width:100%;height:0;min-height:120px;flex:auto;cursor:grab;touch-action:pan-y}
 .field88>canvas:active{cursor:grabbing}
-.field88>b,.identity88{position:absolute;top:12px;pointer-events:none;text-shadow:0 2px 6px #000b}
+.field88>b{position:absolute;top:12px;pointer-events:none;text-shadow:0 2px 6px #000b}
 .field88>b{right:14px;color:var(--lime);font:26px/1 B}
-.identity88{position:static;padding:11px 62px 0 14px;display:grid;gap:4px}
-.identity88 strong{font:clamp(21px,6.8vw,30px)/1 B;text-transform:uppercase;overflow-wrap:anywhere}
-.identity88 strong.long{font-size:clamp(16px,5.3vw,24px)}
-.identity88 span,.identity88 em{font:600 12px/1.2 system-ui;color:#d4e4ff}
-.identity88 em{color:var(--lime)}
 .studio88 button{margin:0;width:auto;min-width:0;min-height:44px;padding:0 4px;display:grid;align-content:center;justify-items:center;border:0;border-radius:9px;color:white;background:#193257;font:17px/1.1 B;text-transform:uppercase;letter-spacing:0}
 .studio88 button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .studio88 button:disabled{opacity:1}
@@ -2622,7 +2616,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 }
 /* Phones just above that height with a notch: a two-line name must not push Apply under the menu. */
 @media(min-height:766px) and (max-height:820px) and (max-width:739px){.studio88{--rest:calc(23svh + 359px)}.studio88 .field88{min-height:clamp(202px,calc(100svh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),410px)}}
-@media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
+@media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.tabs88 button{font-size:15px}}
 @media(max-width:380px){.picks88 span{letter-spacing:-.2px}}
 @media(max-width:372px){
 .picks88{gap:3px}
@@ -4226,7 +4220,7 @@ const sponsors93=[
   ['Grawitacja • loty w kosmos','s-grawitacja',113,3.6,16],
   ['Pawilon • galerie sztuki','s-pawilon',117,3.7,16]
 ]
-const stay93=8
+const stay93=4
 const first93=8
 const goals93=[
   ['Gole',4,r=>r.goals||0],
@@ -4895,7 +4889,7 @@ function catalog(c){
   item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
-  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Od 2. sezonu co sezon zgłaszają się nowe marki. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
+  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
   const news93=newDeals93(c)
@@ -12882,7 +12876,7 @@ przed każdym meczem|before every match
 Sponsor napojów daje ci 20% zniżki.|Your drinks sponsor gives you 20% off.
 Zgrzewka izotoników|Pack of sports drinks
 Pięć sztuk w cenie czterech|Five for the price of four
-Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.|Your appeal to brands depends on your fans, phone, lifestyle and foundation. You can have up to four deals at once, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 a brand walks away and only comes back after 15 matches. A new deal lifts the relationship to at least 45.
+Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.|Your appeal to brands depends on your fans, phone, lifestyle and foundation. You can have up to four deals at once, each for 20 matches. The rate depends on your wage, the brand and the relationship. A win gives +3 to the relationship, a defeat −6. Each target pays once during a deal. Below 33 a brand walks away and only comes back after 15 matches. A new deal lifts the relationship to at least 45. From the 2nd season on, new brands come forward every season.
 Marka obrażona|The brand is offended
 wróci za|back in
 Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do|Every item adds its own small effect. Items lift morale to at most
@@ -14435,9 +14429,6 @@ galerie sztuki|art galleries
 Twoja rola w kadrze|Your role in the national team
 Przed debiutem|Before your debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|From the 2nd season on, new brands come forward every season.
-Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Place in the squad: trust follows the average of your last five ratings.
-Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Armband: reach all three goals to lead the team.
-Opaska: zaczynasz z 45 punktami zaufania na 100.|Armband: you start with 45 trust points out of 100.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match, an open matter and one invitation. Then silence.
 `
 
@@ -19877,7 +19868,7 @@ antes de cada partido
 Tu sponsor de bebidas te hace un 20% de descuento.
 Pack de isotónicos
 Cinco por el precio de cuatro
-Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45.
+Tu atractivo para las marcas depende de la afición, el teléfono, el estilo de vida y la fundación. Como máximo cuatro contratos a la vez, cada uno de 20 partidos. La tarifa depende del sueldo, la marca y la relación. Ganar da +3 a la relación, perder −6. Cada objetivo se paga una vez por contrato. Por debajo de 33 las marcas se van y no vuelven hasta pasados 15 partidos. Un contrato nuevo sube la relación al menos hasta 45. Desde la 2.ª temporada llegan marcas nuevas cada temporada.
 Marca ofendida
 vuelve en
 Cada cosa suma su pequeño efecto. Con tus cosas la moral sube como máximo hasta
@@ -21430,9 +21421,6 @@ galerías de arte
 Tu papel en la selección
 Antes del debut
 Desde la 2.ª temporada llegan marcas nuevas cada temporada.
-Puesto en el equipo: la confianza sigue la media de tus cinco últimas notas.
-Brazalete: cumple los tres objetivos para liderar al equipo.
-Brazalete: empiezas con 45 puntos de confianza sobre 100.
 Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
@@ -26910,7 +26898,7 @@ antes de cada jogo
 Seu patrocinador de bebidas dá 20% de desconto.
 Fardo de isotônicos
 Leve cinco, pague quatro
-O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45.
+O apelo para as marcas considera torcida, celular, estilo de vida e fundação. No máximo quatro contratos ao mesmo tempo, cada um de 20 jogos. O valor depende do salário, da marca e da relação. Vitória dá +3 na relação, derrota −6. Cada meta paga uma vez por contrato. Abaixo de 33, as marcas vão embora e só voltam depois de 15 jogos. Um novo contrato sobe a relação para pelo menos 45. A partir da 2ª temporada, novas marcas aparecem a cada temporada.
 Marca ofendida
 volta em
 Cada item soma um pequeno efeito próprio. Com os itens, o moral sobe no máximo até
@@ -28463,9 +28451,6 @@ galerias de arte
 Seu papel na seleção
 Antes da estreia
 A partir da 2ª temporada, novas marcas aparecem a cada temporada.
-Lugar no time: a confiança segue a média das suas cinco últimas notas.
-Braçadeira: atinja os três objetivos para liderar o time.
-Braçadeira: você começa com 45 pontos de confiança em 100.
 No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
@@ -33938,7 +33923,7 @@ vor jedem Spiel
 Dein Getränkesponsor gibt dir 20% Rabatt.
 Packung Iso-Drinks
 Fünf zum Preis von vier
-Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45.
+Dein Werbewert hängt von Fans, Handy, Lifestyle und Stiftung ab. Höchstens vier Verträge gleichzeitig, jeder für 20 Spiele. Der Betrag hängt von Gehalt, Marke und Beziehung ab. Ein Sieg gibt +3 für die Beziehung, eine Niederlage −6. Jedes Ziel zahlt einmal pro Vertrag. Unter 33 gehen die Marken und kommen erst nach 15 Spielen zurück. Ein neuer Vertrag hebt die Beziehung auf mindestens 45. Ab der 2. Saison melden sich in jeder Saison neue Marken.
 Marke beleidigt
 zurück in
 Jedes Teil bringt einen eigenen kleinen Effekt. Sachen heben die Moral höchstens auf
@@ -35488,12 +35473,9 @@ Schwerkraft
 Raumflüge
 Pavillon
 Kunstgalerien
-Deine Rolle im Nationalteam
+Deine Rolle in der Nationalelf
 Vor dem Debüt
 Ab der 2. Saison melden sich in jeder Saison neue Marken.
-Platz im Kader: Das Vertrauen folgt dem Schnitt deiner letzten fünf Noten.
-Binde: Erreiche alle drei Ziele, um das Team anzuführen.
-Binde: Du beginnst mit 45 von 100 Vertrauenspunkten.
 Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
@@ -40979,7 +40961,7 @@ avant chaque match
 Ton sponsor de boissons te fait 20% de remise.
 Pack de boissons iso
 Cinq pour le prix de quatre
-Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins.
+Ton attrait pour les marques dépend des supporters, du téléphone, du style de vie et de la fondation. Quatre contrats à la fois au maximum, chacun pour 20 matchs. Le tarif dépend du salaire, de la marque et de la relation. Une victoire donne +3 à la relation, une défaite −6. Chaque objectif paie une fois par contrat. Sous 33, les marques partent et ne reviennent qu’après 15 matchs. Un nouveau contrat remonte la relation à 45 au moins. Dès la 2e saison, de nouvelles marques se présentent chaque saison.
 Marque vexée
 de retour dans
 Chaque objet ajoute son propre petit effet. Le moral tiré des objets monte au maximum à
@@ -42532,9 +42514,6 @@ galeries d’art
 Ton rôle en sélection
 Avant ta première sélection
 Dès la 2e saison, de nouvelles marques se présentent chaque saison.
-Place dans l’équipe : la confiance suit la moyenne de tes cinq dernières notes.
-Brassard : atteins les trois objectifs pour mener l’équipe.
-Brassard : tu commences avec 45 points de confiance sur 100.
 Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.
 `,
 more:String.raw`{#}. miejsce|{1a} place
@@ -48028,7 +48007,7 @@ prima di ogni partita
 Il tuo sponsor di bevande ti fa il 20% di sconto.
 Cassa di integratori
 Cinque al prezzo di quattro
-L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45.
+L’appeal per i marchi tiene conto di tifosi, telefono, stile di vita e fondazione. Al massimo quattro contratti insieme, ognuno per 20 partite. La cifra dipende da stipendio, marchio e rapporto. Una vittoria dà +3 al rapporto, una sconfitta −6. Ogni obiettivo paga una volta durante il contratto. Sotto 33 i marchi se ne vanno e tornano solo dopo 15 partite. Un nuovo contratto riporta il rapporto almeno a 45. Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
 Marchio offeso
 torna tra
 Ogni oggetto aggiunge un suo piccolo effetto. Con gli oggetti il morale sale al massimo fino a
@@ -49581,9 +49560,6 @@ gallerie d’arte
 Il tuo ruolo in nazionale
 Prima dell’esordio
 Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
-Posto in squadra: la fiducia segue la media degli ultimi cinque voti.
-Fascia: raggiungi tutti e tre gli obiettivi per guidare la squadra.
-Fascia: parti con 45 punti fiducia su 100.
 Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
@@ -55057,7 +55033,7 @@ voor elke wedstrijd
 Je drankensponsor geeft je 20% korting.
 Tray sportdrank
 Vijf voor de prijs van vier
-Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45.
+Je uitstraling op merken hangt af van je fans, telefoon, levensstijl en stichting. Je hebt maximaal vier deals tegelijk, elk voor 20 wedstrijden. Het bedrag hangt af van je salaris, het merk en de relatie. Een zege geeft +3 op de relatie, een nederlaag −6. Elk doel betaalt één keer per deal. Onder de 33 stapt een merk op en komt het pas na 15 wedstrijden terug. Een nieuwe deal tilt de relatie naar minstens 45. Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
 Merk beledigd
 terug over
 Elk item heeft een eigen klein effect. Moraal door items stijgt tot hoogstens
@@ -56610,9 +56586,6 @@ kunstgalerieën
 Jouw rol in de nationale ploeg
 Voor je debuut
 Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
-Plek in de selectie: het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
-Band: haal alle drie de doelen om het team te leiden.
-Band: je begint met 45 van de 100 vertrouwenspunten.
 Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
@@ -62158,7 +62131,7 @@ her maçtan önce
 İçecek sponsorun sana 20% indirim yapıyor.
 İzotonik kolisi
 Dört fiyatına beş tane
-Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar.
+Markaların gözündeki değerin taraftara, telefona, yaşam tarzına ve vakfa bağlıdır. Aynı anda en fazla dört anlaşma olur, her biri 20 maçlıktır. Ücret maaşına, markaya ve ilişkinize göre değişir. Galibiyet ilişkiye +3 katar, yenilgi −6 götürür. Her hedef anlaşma boyunca bir kez ödenir. 33 altında marka gider ve ancak 15 maç sonra döner. Yeni anlaşma ilişkiyi en az 45 yapar. 2. sezondan itibaren her sezon yeni markalar gelir.
 Marka küstü
 dönüşüne
 Her eşyanın kendi küçük etkisi var. Eşyaların çıkarabileceği en yüksek moral
@@ -63711,9 +63684,6 @@ sanat galerileri
 Millî takımdaki rolün
 İlk maçından önce
 2. sezondan itibaren her sezon yeni markalar gelir.
-Kadrodaki yerin: güven, son beş notunun ortalamasını izler.
-Pazubent: takıma liderlik etmek için üç hedefe de ulaş.
-Pazubent: 100 üzerinden 45 güven puanıyla başlarsın.
 Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
@@ -69358,7 +69328,7 @@ sebelum setiap laga
 Sponsor minumanmu memberi diskon 20%.
 Satu pak isotonik
 Lima seharga empat
-Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45.
+Daya tarikmu di mata merek ditentukan suporter, ponsel, gaya hidup, dan yayasan. Paling banyak empat kontrak sekaligus, masing-masing untuk 20 laga. Bayarannya tergantung gaji, merek, dan hubungan. Menang memberi +3 ke hubungan, kalah −6. Setiap target dibayar sekali selama kontrak. Di bawah 33 merek pergi dan baru kembali setelah 15 laga. Kontrak baru menaikkan hubungan minimal ke 45. Mulai musim ke-2, merek baru datang setiap musim.
 Merek tersinggung
 kembali dalam
 Setiap barang menambah efek kecilnya sendiri. Semangat dari barang naik paling tinggi sampai
@@ -70911,9 +70881,6 @@ galeri seni
 Peranmu di tim nasional
 Sebelum debut
 Mulai musim ke-2, merek baru datang setiap musim.
-Tempat di skuad: kepercayaan mengikuti rata-rata lima nilai terakhirmu.
-Ban kapten: capai ketiga target untuk memimpin tim.
-Ban kapten: kamu mulai dengan 45 dari 100 poin kepercayaan.
 Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
@@ -81636,9 +81603,9 @@ function nationalPanel(w){
       (w.caps?part93('Relacje w kadrze',zones50[zone50(coach,45)].name,[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>line87(t,n+' / 100')+meter(n)).join('')):'')+
       band93('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]])+
       setPieces(duties(c,true),true),
-      guide('Jak to działa?',[w.caps?'Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.':'','Opaska: zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks,piecesRules33].filter(Boolean).join('</p><p>')))
+      guide('Jak to działa?',[w.caps?'<b>Relacje w kadrze</b><br>Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.':'','<b>Opaska kadry</b><br>Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks,'<b>Stałe fragmenty w kadrze</b><br>'+piecesRules33].filter(Boolean).join('</p><p>')))
 }
-const part93=(title,status,body)=>'<section class="part93"><div class="count87"><span>'+title+'</span>'+(status?'<b>'+status+'</b>':'')+'</div>'+body+'</section>'
+const part93=(title,status,body)=>'<div class="part93"><div class="count87"><span>'+title+'</span>'+(status?'<b>'+status+'</b>':'')+'</div>'+body+'</div>'
 const band93=(title,captain,goals)=>part93(title,captain||'Droga do opaski',goals.map(([label,v,target])=>line87(label,v+' / '+target)+meter(Math.min(100,100*v/target))).join(''))
 function rolePanel(){
   const d=duties(c,false),need=trustNeeded31(c),out=bench(c)
@@ -81653,7 +81620,7 @@ function rolePanel(){
       (left54(c)?'<p>Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.</p>':'<p>'+zone.rule+'.</p>'))+
     band93('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]])+
     setPieces(d),
-    '<details class="guide"><summary>Jak to działa?</summary><p>Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'<p>Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks+'</p><p>'+piecesRules33+'</p></details>')
+    '<details class="guide"><summary>Jak to działa?</summary><p><b>Miejsce w składzie</b><br>Zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'<p><b>Opaska klubowa</b><br>Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks+'</p><p><b>Stałe fragmenty w klubie</b><br>'+piecesRules33+'</p></details>')
 }
 const piecesRules33='Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.'
 function setPieces(d,national){
