@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
-import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete} from './world.mjs'
+import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete,book91} from './world.mjs'
 import {shopPanel,shopAction} from './shop.mjs'
 function player(nationality=0){
   const c=Object.assign(rookie('Jan Lis','Napastnik',9),{nationality,trial:4,stage:'offer'})
@@ -252,4 +252,12 @@ test('coach credit is applied, housing is gated and purchased cards wait at the 
    const html=shopPanel({...JSON.parse(JSON.stringify(c)),season}),at=name=>html.indexOf('<strong>'+name+'</strong>')
    assert.ok(at(a)>0&&at(a)<at(b),a+' '+b)
  }
+})
+test('v91: the list of all time holds every match once, also between the last match and the next season',()=>{
+  const c=player(),key=()=>c.world.me+'.0'
+  match(c);assert.deepEqual(c.world.records,{});const first=book91(c)[key()];assert.equal(first[2]>0||first[0]>0,true);assert.equal(first[0],2)
+  season(c)
+  const sums=Object.values(c.world.records).reduce((n,l)=>n+l[0],0)
+  assert.ok(sums>0);assert.deepEqual(book91(c),c.world.records)
+  assert.equal(Object.values(book91(c)).reduce((n,l)=>n+l[0],0),sums)
 })

@@ -861,6 +861,17 @@ export function ballon33(c){
   })
   return [...found.values()].sort((a,b)=>b.score33-a.score33)
 }
+// The book of all time with the season being played. After its last match the season is in the
+// book already (`finish` below) and does not count twice.
+export function book91(c){
+  const w=c.world,stats=Object.fromEntries(Object.entries(w.records).map(([key,line])=>[key,line.slice()]))
+  if(w.history?.at(-1)?.season!==c.season)for(const e of w.events)for(const [key,line] of Object.entries(e.stats)){
+    const totals=stats[key]??=[0,0,0,0,0,0,0]
+    line.forEach((v,i)=>totals[i]+=v)
+    if(e.kind==='league')totals[6]=Math.max(totals[6],line[0])
+  }
+  return stats
+}
 export function combined(w,top=true){
   return {weighted:top,stats:Object.assign({},...leagueEvents90(w).filter((_,i)=>!top||leagues[i][2]===1).map(t=>t.stats))}
 }

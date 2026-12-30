@@ -63,7 +63,7 @@ import {leagues,lands,rounds90,newer90,ruleText90,reserve90,cups90} from './land
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
+import {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -972,15 +972,7 @@ function refreshBoards(){
   {
 
     let t=e||(!extra?combined(w):{stats:w.records})
-    if(extra>0){
-      const stats=Object.fromEntries(Object.entries(w.records).map(([id,line])=>[id,line.slice()]))
-      for(const event of w.events)for(const [id,line] of Object.entries(event.stats)){
-        const totals=stats[id]??=[0,0,0,0,0,0,0]
-        line.forEach((v,j)=>totals[j]+=v)
-        if(event.kind==='league')totals[6]=Math.max(totals[6],line[0])
-      }
-      t={stats}
-    }
+    if(extra>0)t={stats:book91(c)}
     const key=['g','g','a','points','r','star'][k]
     let list=leaders(c,t).filter(p=>(extra!==2||p.club===w.me)&&(extra!==3||p.club===w.nation)&&(extra!==1||!country90(p.club)))
     if(extra===1){
