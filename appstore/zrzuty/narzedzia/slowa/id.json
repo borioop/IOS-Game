@@ -1,0 +1,12 @@
+{
+ "01":["Karier sepak bola", "Satu sentuhan.|Satu karier penuh", ["Titik sentuh"]],
+ "02":["Sepak bola satu jari", "Bidik. Sentuh.|Gol!", ["1", "2", "3"]],
+ "03":["Tendangan bebas", "Lewati pagar betis.|Ke pojok atas", []],
+ "04":["Hujan atau panas", "Cuaca mengubah|jalannya laga", ["Cerah", "Salju", "Senja", "Hujan"]],
+ "05":["Satu laga penuh", "Bukan cuma|cetak gol", ["Sundulan", "Dribel", "Tekel"]],
+ "06":["Karier sejak usia 16", "Dari kampung|ke timnas", ["Klub kecil", "Timnas"]],
+ "07":["Editor pemain", "Pemainmu.|Gayamu", []],
+ "08":["Liga · piala · timnas", "Derbi|milik kita!", ["90 menit kemudian"]],
+ "09":["Bursa transfer", "Klub baru,|jersey baru", []],
+ "10":["Kisah ruang ganti", "Penaltimu direbut.|Apa reaksimu?", []]
+}

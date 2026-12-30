@@ -1,0 +1,12 @@
+{
+ "01":["Carrière de foot", "En une touche,|toute une carrière", ["Touche ici"]],
+ "02":["Se joue d’un seul doigt", "Vise. Touche.|But !", ["1", "2", "3"]],
+ "03":["Coups francs", "Contourne le mur.|En pleine lucarne", []],
+ "04":["Par tous les temps", "La météo|change la donne", ["Soleil", "Neige", "Couchant", "Pluie"]],
+ "05":["Tout le match", "Tirer|ne suffit pas", ["Tête", "Dribble", "Tacle"]],
+ "06":["Tu débutes à 16 ans", "Du quartier|à la sélection", ["Petit club", "Sélection"]],
+ "07":["Personnalisation", "Ton joueur.|Ton style", []],
+ "08":["Ligue · coupes · sélection", "Le derby|est à nous !", ["90 minutes plus tard"]],
+ "09":["Mercato", "Nouveau club,|nouveau maillot", []],
+ "10":["Vie de vestiaire", "Il t’a piqué le péno.|Tu fais quoi ?", []]
+}

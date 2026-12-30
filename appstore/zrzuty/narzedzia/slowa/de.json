@@ -1,0 +1,12 @@
+{
+ "01":["Fußball-Karriere", "Ein Ballkontakt.|Eine ganze Karriere", ["Hier tippen"]],
+ "02":["Fußball mit einem Finger", "Zielen. Antippen.|Tor!", ["1", "2", "3"]],
+ "03":["Freistöße", "Um die Mauer.|In den Winkel", []],
+ "04":["Bei Wind und Wetter", "Wetter verändert|das Spiel", ["Sonne", "Schnee", "Abendsonne", "Regen"]],
+ "05":["Das ganze Spiel", "Nicht nur|Tore schießen", ["Kopfball", "Dribbling", "Ballgewinn"]],
+ "06":["Karrierestart mit 16", "Vom Bolzplatz|in die Nationalelf", ["Dorfverein", "Nationalelf"]],
+ "07":["Spieler-Editor", "Dein Spieler.|Dein Stil", []],
+ "08":["Liga · Pokal · Nationalelf", "Das Derby|gehört uns!", ["90 Minuten später"]],
+ "09":["Transfers", "Neuer Verein,|neues Trikot", []],
+ "10":["Kabinenalltag", "Elfer geklaut.|Und jetzt?", []]
+}

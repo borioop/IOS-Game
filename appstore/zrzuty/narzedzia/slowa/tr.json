@@ -1,0 +1,12 @@
+{
+ "01":["Futbol kariyeri", "Tek dokunuş.|Koca bir kariyer", ["Buraya dokun"]],
+ "02":["Tek parmakla futbol", "Nişan al. Dokun.|Gol!", ["1", "2", "3"]],
+ "03":["Frikikler", "Barajı aş.|Doksana tak", []],
+ "04":["Yağmur çamur demeden", "Hava değişir,|maç değişir", ["Güneş", "Kar", "Gün batımı", "Yağmur"]],
+ "05":["Maçın her anında", "Sadece şut|yetmez", ["Kafa", "Çalım", "Top kapma"]],
+ "06":["16 yaşında başla", "Mahalleden|milli takıma", ["Küçük kulüp", "Milli takım"]],
+ "07":["Oyuncu editörü", "Senin futbolcun.|Senin tarzın", []],
+ "08":["Lig · kupa · milli takım", "Derbi|bizim!", ["90 dakika sonra"]],
+ "09":["Transferler", "Yeni kulüp,|yeni forma", []],
+ "10":["Soyunma odası hâlleri", "Penaltını kaptı.|Ne yapacaksın?", []]
+}

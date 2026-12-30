@@ -1,0 +1,12 @@
+{
+ "01":["Carriera nel calcio", "Un tocco.|Un’intera carriera", ["Tocca qui"]],
+ "02":["Si gioca con un dito", "Mira. Tocca.|Gol!", ["1", "2", "3"]],
+ "03":["Punizioni", "Supera la barriera.|Mettila nel sette", []],
+ "04":["Sole, pioggia o neve", "Il meteo|cambia la partita", ["Sole", "Neve", "Tramonto", "Pioggia"]],
+ "05":["Tutta la partita", "Non si vive|di soli gol", ["Di testa", "Dribbling", "Contrasto"]],
+ "06":["Inizi a 16 anni", "Dal campetto|alla Nazionale", ["Piccolo club", "Nazionale"]],
+ "07":["Editor del giocatore", "Il tuo giocatore.|Il tuo stile", []],
+ "08":["Club · coppe · Nazionale", "Il derby|è nostro!", ["90 minuti dopo"]],
+ "09":["Calciomercato", "Nuovo club,|nuova maglia", []],
+ "10":["Vita di spogliatoio", "Ti soffia il rigore.|E tu che fai?", []]
+}

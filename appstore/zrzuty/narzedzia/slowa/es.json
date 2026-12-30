@@ -1,0 +1,12 @@
+{
+ "01":["Carrera de fútbol", "Un toque.|Toda una carrera", ["Toca aquí"]],
+ "02":["Fútbol con un solo dedo", "Apunta. Toca.|¡Gol!", ["1", "2", "3"]],
+ "03":["Tiros libres", "Supera la barrera.|Por la escuadra", []],
+ "04":["Llueva o nieve", "El clima|cambia el partido", ["Sol", "Nieve", "Atardecer", "Lluvia"]],
+ "05":["El partido entero", "No todo|son goles", ["Cabezazo", "Regate", "Robo"]],
+ "06":["Empiezas a los 16 años", "Del barrio|a la selección", ["Club modesto", "Selección"]],
+ "07":["Editor de jugador", "Tu jugador.|Tu estilo", []],
+ "08":["Liga · copas · selección", "¡El derbi|es nuestro!", ["90 minutos después"]],
+ "09":["Fichajes", "Nuevo club,|nueva camiseta", []],
+ "10":["Vida de vestuario", "Te quitó el penalti.|¿Y ahora qué?", []]
+}

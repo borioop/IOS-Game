@@ -1,0 +1,12 @@
+{
+ "01":["Carreira no futebol", "Um toque.|Toda uma carreira", ["Toque aqui"]],
+ "02":["Futebol com um dedo só", "Mirou, tocou,|é gol!", ["1", "2", "3"]],
+ "03":["Cobranças de falta", "Tire da barreira.|Direto na gaveta", []],
+ "04":["Faça chuva ou sol", "O clima|muda o jogo", ["Sol", "Neve", "Pôr do sol", "Chuva"]],
+ "05":["O jogo inteiro", "Não é só|fazer gol", ["Cabeceio", "Drible", "Desarme"]],
+ "06":["Comece aos 16 anos", "Da várzea|à Seleção", ["Time pequeno", "Seleção"]],
+ "07":["Editor de jogador", "Seu jogador.|Seu estilo", []],
+ "08":["Liga · copas · Seleção", "O clássico|é nosso!", ["90 minutos depois"]],
+ "09":["Mercado da bola", "Clube novo,|camisa nova", []],
+ "10":["Dia a dia no vestiário", "O pênalti era seu.|E agora?", []]
+}
