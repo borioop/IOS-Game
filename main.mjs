@@ -14,7 +14,7 @@ import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
 import {seat50,turn50} from './side50.mjs'
-import {near89} from './stage89.mjs'
+import {banner90,netTime90,lead90,reel90} from './stage89.mjs'
 import {pace71} from './pace71.mjs'
 import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} from './real53.mjs'
 
@@ -26,26 +26,42 @@ let replayAt=0,recordAt=0,replayed=false
 // v89: the swing before the first recorded frame, in milliseconds of the match.
 let swing=null
 const SWING=360
-// v39: after the replay of your goal the picture of your celebration.
+// The recorded goal, with every moment between two recorded frames.
+let reel=null
+// v39: the picture of your celebration. v90: it comes with the camera, right after the goal,
+// over a match that goes on. The replay follows, and after the replay the match.
 let joyShown=false,joyEnd=0
 const joyBox=$('#joy')
-function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=null;recordAt=replayAt=0}
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=0}
 function remember(now){
- if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>netTime90)||now-recordAt<15)return
  recordAt=now
  clips.push(captureFrame(state))
  while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
+// The goal once more, from the camera of the match and to the ball in the net. The scorer
+// has already celebrated: `told90` keeps the dance, the board and the close-up out of it.
+function startReplay(now){
+ document.body.classList.add('replaying')
+ replayed=true;replayAt=now
+ swing=swing89(clips[0]);reel=reel90(clips)
+ for(const s of [state,swing?.state,...clips.map(f=>f.state)])if(s)s.told90=true
+ matchSound('replay')
+}
+function endReplay(){
+ document.body.classList.remove('replaying')
+ replayAt=0
+ advance()
+}
 function replay(now){
  if(!replayAt)return false
- const from=clips[0].now-(swing?SWING:0),time=from+(now-replayAt)*.65
- if(time>clips.at(-1).now+32){document.body.classList.remove("replaying");replayAt=0;after=2.1;return false}
- const early=swing&&time<clips[0].now
- if(early){swing.now=time;swing.state.windup88=(clips[0].now-time)/1000}
- const frame=early?swing:clips.findLast(f=>f.now<=time)||clips[0]
- frame.near=swing?near89(time,clips[0].now):0
+ const from=reel.from-(swing?SWING:0),time=from+(now-replayAt)*.65
+ if(time>reel.to+32){endReplay();return false}
+ const early=swing&&time<reel.from
+ if(early){swing.now=time;swing.state.windup88=(reel.from-time)/1000}
+ const frame=early?swing:reel.at(time)
  render(ctx,innerWidth,innerHeight,frame.state,null,frame)
- const progress=Math.min(1,(time-from)/Math.max(1,clips.at(-1).now-from))
+ const progress=Math.min(1,(time-from)/Math.max(1,reel.to-from))
  const shot=state.strike24
  const width=Math.min(294,innerWidth-32)
  ctx.save()
@@ -67,7 +83,7 @@ function replay(now){
 window.addEventListener('pointerdown',e=>{
  if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
- document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
+ e.stopImmediatePropagation();e.preventDefault();endReplay()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
 const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
@@ -80,8 +96,8 @@ function showJoy39(){
  joyBox.classList.toggle('long',player.length>16||player.split(' ').some(p=>p.length>9))
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
- // The board of the goal leaves with the banner: they would lie on each other.
- state.joy89=true;joyBox.hidden=false;drawField()
+ // The banner stands where the board of a goal would: only one of them comes.
+ state.joy89=true;joyBox.hidden=false
  $('#next').hidden=true
 }
 let last=performance.now(),elapsed=0,winded=false
@@ -97,7 +113,7 @@ function resize(){
   drag=project=null
   // v88: a ball already struck keeps its place for the flash, on the new size of the screen.
   if(contact)contact.ball=contact.mark?position(contact.path,contact.time,innerWidth,innerHeight):null
-  if(state&&!joyBox.hidden)drawField()
+  if(state?.told90&&state.submitted)drawField()
 }
 resize()
 addEventListener('resize',resize)
@@ -588,6 +604,7 @@ function listen32(){
 function begin(s){
   if(career){
     if(!practicing)s.kit=career.kit
+    s.gloves90=career.gloves90||career.clubs28?.map(c=>c.name)
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
@@ -961,14 +978,16 @@ function frame(now){
   if(state&&!feed)pace?.seen(now-last)
   last=now
   if(replay(now)){requestAnimationFrame(tick);return}
-  // The pitch stands still under the picture, so the phone only has to slide it in.
-  if(!joyBox.hidden){
-    if(now>=joyEnd){joyBox.hidden=true;advance()}
-    requestAnimationFrame(tick)
-    return
+  // Under the banner he goes on celebrating. A tap takes the player to the replay at once:
+  // what is left of the ball in the net is then counted in one go.
+  if(!joyBox.hidden&&now>=joyEnd){
+    joyBox.hidden=true
+    if(state.phase==='flight')elapsed+=1.2
   }
   stepFeed(dt)
   listen32()
+  // The last picture of the replay stays until the career takes over.
+  if(state?.told90&&state.submitted){requestAnimationFrame(tick);return}
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)
@@ -1045,11 +1064,15 @@ function frame(now){
       }
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.6:state.reaction88==='hurt'?2.4:1.7
-      if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
-        document.body.classList.add('replaying');replayed=true;replayAt=now;swing=swing89(clips[0]);matchSound('replay')
-      }else if(after>=(joyDue39()?replayed?2.1:1.15:wait))advance()
-    }
-    drawField()
+      if(joyDue39())showJoy39()
+      else if(joyBox.hidden){
+        if(state.finish&&!replayed&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
+        else if(joyShown||after>=wait)advance()
+      }
+    }else if(!feed&&state.phase==='flight'&&joyDue39()&&state.time-state.goalTime>=banner90)showJoy39()
+    lead90.time=elapsed
+    if(replayAt)replay(now)
+    else drawField()
     remember(now)
   }
   requestAnimationFrame(tick)

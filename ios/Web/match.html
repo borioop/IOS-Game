@@ -120,7 +120,7 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 #feed li.event28 span{color:#dbff41}
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
-/* 39: the picture of your celebration after the replay. */
+/* 39: the picture of your celebration. 90: right after the goal, over the match that goes on. */
 #joy{position:fixed;z-index:8;left:0;right:0;top:calc(104px + var(--top45,0px));min-height:clamp(118px,min(23svh,40svh - 104px - var(--top45,0px)),330px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
 #joy img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:60% 22%}#joy:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%)}
 #joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
@@ -6485,58 +6485,112 @@ modules.stage89=(()=>{
 // head after a miss, gets his breath back or stays down hurt, and the picture glides to
 // him from the place where the ball ended. The match itself knows nothing about it: the
 // scene only reads the state, so the ball, the time and the result are never touched.
+// v90: a goal is told in one order: the ball in the net, at once the scorer with his
+// banner, then the goal once more from the camera of the match, and the match goes on.
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
-const glide=x=>{x=clamp(x,0,1);return x*x*x*(x*(6*x-15)+10)}
+const glide=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
 // start: seconds after the goal or the whistle, time: how long the camera travels,
 // size: the figure as a part of the screen height, feet: where his boots stand.
 const shots={
-  joy:{start:.5,time:.72,size:.35,feet:.77},
+  joy:{start:.3,time:.8,size:.35,feet:.77},
   miss:{start:.12,time:.52,size:.38,feet:.78},
   tired:{start:.12,time:.7,size:.34,feet:.77},
   hurt:{start:.08,time:.55,size:.36,feet:.77}
 }
 // The dance begins when the camera sets off, so nobody misses its first step.
-const joyStart89=shots.joy.start-.08
+const joyStart89=.4
 // A reaction has only a moment before the next scene: it plays a little faster.
 const pace89={miss:1.45,tired:1,hurt:1.1}
-// The opening of a replay: the whole swing from close by, then out after the ball.
-const replay89={kind:'swing',size:.3,feet:.7,after:0}
-const near89=(time,contact)=>1-glide((time-contact-40)/430)
-// Who is in the picture: the scorer. After an assist you: the board above praises your pass.
-function stage89(state){
-  if(state.practice!=null)return null
-  const {hero,time=0}=state
+// Seconds after the goal: the banner of the celebration (or the board) comes in while the
+// camera is on its way. The replay ends a moment earlier, with the ball in the net.
+const banner90=shots.joy.start+.06
+const netTime90=.26
+// The match moves in steps of 1/120 s, a screen asks for a picture when it likes: once one
+// step fits between two pictures, once three. What is left over is told here, so the camera
+// and the dance move evenly.
+const lead90={time:0}
+// Who is in the picture: whoever scored. After your pass too: the camera flying past him
+// to you, at the other end of the attack, looked as if it had lost its way.
+function stage89(state,time=state.time||0){
+  if(state.practice!=null||state.told90)return null
+  const {hero}=state
   if(state.finish&&!state.enemyShot){
     if(state.goalTime==null)return null
     const t=time-state.goalTime-shots.joy.start
     if(t<=0)return null
     const mate=state.last&&state.last!==hero&&state.last.team==='home'?state.last:null
-    return {...shots.joy,kind:'joy',who:mate&&!state.assist?mate:hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
+    return {...shots.joy,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
   }
   const shot=state.phase==='end'&&shots[state.reaction88]
   if(!shot||state.whistle88==null)return null
   const t=time-state.whistle88-shot.start
   return t<=0?null:{...shot,kind:state.reaction88,who:hero,ease:glide(t/shot.time),after:Math.max(0,t-shot.time)}
 }
-// From the camera of the match (a scale and a shift) to the player and nothing outside
-// the drawn pitch: feet is where he stands on the flat picture, tall his height there.
-function frame89(scene,from,feet,tall,w,h){
-  const [x,y]=feet
-  const want=clamp(h*scene.size/Math.max(1,tall),1,4)*(1+.03*Math.min(1.6,scene.after))
+// The player leads the camera: from the place where he stood on the screen when it set off
+// he moves in a straight line to the middle and grows evenly, whatever the camera of the
+// match does meanwhile. `start` is his place and height on the screen at that moment and how
+// far the picture was let down, `now` his place and height on the flat picture.
+function frame89(scene,start,now,w,h){
+  const e=scene.ease,mix=(a,b)=>a+(b-a)*e,tall=Math.max(1,now.tall)
+  const want=tall*clamp(h*scene.size/tall,1,4)*(1+.03*Math.min(1.6,scene.after))
   const low=Math.min(h*scene.feet,h-118) // the caption keeps its place under his boots
-  const aim={scale:want,x:clamp(w/2-want*x,w-want*w,0),y:clamp(low-want*y,h-want*h,0)}
-  const e=scene.ease,mix=(a,b)=>a+(b-a)*e
-  return {scale:mix(from.scale,aim.scale),x:mix(from.x,aim.x),y:mix(from.y,aim.y)}
+  const scale=Math.max(1,start.tall**(1-e)*want**e/tall)
+  // Nothing outside the drawn pitch comes into the picture.
+  return {scale,x:clamp(mix(start.x,w/2)-scale*now.x,w-scale*w,0),y:clamp(mix(start.y,low)-scale*now.y,h-scale*h,Math.max(0,start.down)*(1-e))}
 }
-// Where a player is drawn. Whoever stands in front of the hero of the picture steps
-// aside while the camera travels, so nobody covers a celebration.
+// Where a player is drawn. Whoever stands right in front of the hero of the picture steps
+// aside while the camera travels, so nobody covers a celebration. He goes to one side and
+// keeps to it, also when his last steps carry him across. Everybody else stays where the
+// match left him, behind the scorer too: that is how a real picture looks.
+const sides=new WeakMap()
 function aside89(scene,p,at=scene?.who){
   if(!scene||p===scene.who||p.team==='keeper')return 0
   const dx=p.x-at.x,dy=p.y-at.y
-  return dy>-.6&&dy<7&&Math.abs(dx)<2.6?(dx<0?-1:1)*(2.6-Math.abs(dx))*scene.ease:0
+  let side=sides.get(p)
+  if(side?.who!==scene.who||scene.ease<side.ease)sides.set(p,side={who:scene.who,way:dx<0?-1:1})
+  side.ease=scene.ease
+  const near=clamp((dy+.8)/.4,0,1)*clamp(7.5-dy,0,1)
+  return side.way*Math.max(0,2.6-side.way*dx)*near*scene.ease||0
+}
+// The replay is slower than the match, so most of its pictures fall between two recorded
+// ones. Every number that changed is set where it was at that moment: without it the ball
+// and the players stood for one picture and jumped in the next.
+function gaps(a,b,out,deep=2){
+  for(const k in a){
+    const p=a[k],q=b[k]
+    if(typeof p==='number'){if(typeof q==='number'&&p!==q&&Number.isFinite(p)&&Number.isFinite(q))out.push([a,k,p,q-p])}
+    else if(deep&&p&&q&&typeof p==='object'&&typeof q==='object'&&!Array.isArray(p))gaps(p,q,out,deep-1)
+  }
+  return out
+}
+const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a))
+function between(a,b){
+  const out=gaps(a.state.ball,b.state.ball,[]),{time,elapsed}=a.state
+  // A player may keep a word about another one: only his own numbers.
+  a.state.players.forEach((p,i)=>{
+    gaps(p,b.state.players[i],out,p.team==='keeper'?1:0)
+    const [face,pace]=a.poses[i],[later,next]=b.poses[i]
+    if(face!=null&&later!=null)out.push([a.poses[i],0,face,turn(face,later)])
+    if(pace&&next)gaps(pace,next,out,0)
+  })
+  out.push([a.state,'time',time,b.state.time-time],[a.state,'elapsed',elapsed,b.state.elapsed-elapsed])
+  if(a.camera&&b.camera)gaps(a.camera,b.camera,out,0)
+  return out
+}
+function reel90(frames){
+  const times=frames.map(f=>f.now);let at=-1,list=[]
+  return {from:times[0],to:times.at(-1),at(time){
+    let i=Math.max(0,at);while(i<frames.length-1&&times[i+1]<=time)i++
+    const a=frames[i],b=frames[i+1]
+    if(i!==at){at=i;list=b?between(a,b):[]}
+    const k=b?clamp((time-times[i])/(times[i+1]-times[i]),0,1):0
+    for(const [o,key,v,d] of list)o[key]=v+d*k
+    a.now=time
+    return a
+  }}
 }
 
-return {joyStart89,pace89,replay89,near89,stage89,frame89,aside89}
+return {joyStart89,pace89,banner90,netTime90,lead90,stage89,frame89,aside89,reel90}
 })();
 modules.view=(()=>{
 const {pose:bodyPose,fieldBody,keeperBody,drawPlayer} = modules.player2d;
@@ -6550,7 +6604,7 @@ const {pose} = modules.keeper;
 const {ARENA} = modules.duel;
 const {camera31,layout31,lens31} = modules.frame31;
 const {offsideLine31} = modules.game;
-const {stage89,frame89,aside89,replay89,joyStart89,pace89} = modules.stage89;
+const {stage89,frame89,aside89,joyStart89,pace89,banner90,lead90} = modules.stage89;
 const {turn50} = modules.side50;
 const {noticed50,keen50} = modules.choice47;
 const {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
@@ -6601,16 +6655,33 @@ function drawStationary(c,p,body,style,light){
   c.drawImage(old.image,left,top)
   c.restore()
 }
-// The rival keeper wears the first shirt that no team on the pitch wears.
-const keeperKits=new Map()
-function keeperKit(kit){
-  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],key=pair.join('')
-  if(!keeperKits.has(key)){
-    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
-    const apart=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]))>100
-    keeperKits.set(key,['#ffc32b','#ff7339','#b86bff'].find(c=>pair.every(k=>apart(c,k)))||'#b86bff')
+// v90: every club has a keeper of its own: skin, hair, beard and the colour of his shirt come
+// from the club, so the return match is played against the same man. His shirt is one that no
+// team on the pitch wears, and the two keepers never wear the same.
+const gloveShirts=['#ffc32b','#ff7339','#b86bff','#ff6aa8','#41c8ff','#e6ecf5','#ff5252']
+const gloveSkins=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
+// Light hair goes with light skin only.
+const gloveHairs=[['#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78','#f4ce78'],['#1b1721','#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78'],
+  ['#1b1721','#1b1721','#563326','#91441e'],['#1b1721','#1b1721','#563326'],['#1b1721'],['#1b1721']]
+const gloveCuts=[0,1,0,2,6,1,0,5,0,3,1,4,6,0,1,2,0,1,0]
+const goalkeepers=new Map()
+const rgb90=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+const apart90=(a,b)=>Math.hypot(...rgb90(a).map((v,i)=>v-rgb90(b)[i]))>100
+function gloves90(club='',kit,other){
+  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair,key=club+taken.join('')
+  if(!goalkeepers.has(key)){
+    let h=2166136261
+    for(let i=0;i<club.length;i++)h=Math.imul(h^club.charCodeAt(i),16777619)
+    // Two names that differ by one letter are still two different men.
+    const roll=n=>{h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);h=(h^h>>>16)>>>0;return h%n}
+    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)],hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
+    const free=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
+    if(goalkeepers.size>40)goalkeepers.clear()
+    const cut=gloveCuts[roll(gloveCuts.length)],beard=[0,0,1,0,2,0,1,3,0,2][roll(10)]
+    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard:cut===3?beard||1:beard,
+      gkShirt:free.includes(shirt)?shirt:second||'#b86bff',pants:'#302951'})
   }
-  return keeperKits.get(key)
+  return goalkeepers.get(key)
 }
 // The last drawn pose of every player, by his place in the squad. It works the same live
 // and in the replay, and captureFrame() does not have to copy it.
@@ -6783,13 +6854,31 @@ const calm33=()=>!!quiet33?.matches
 const goalSince361=new WeakMap()
 // Where the scorer stood when the ball went in, and which goal that was.
 const goalSpot89=new WeakMap()
+// How far a scorer slides on his knees, in metres.
+const SLIDE=1.5
+// Where the player of a close-up was on the screen when the camera set off.
+const entry90=new WeakMap()
+// The darker edges of a close-up, painted once: a gradient over the whole screen in every
+// picture is dear on a phone, a small image stretched over it is nearly free.
+let edges90=null
+function dark90(c,w,h,ease){
+  if(!edges90){
+    edges90=document.createElement('canvas');edges90.width=64;edges90.height=128
+    const g=edges90.getContext('2d'),q=w/64,k=h/128
+    g.scale(1/q,1/k)
+    const light=g.createRadialGradient(w/2,h*.6,h*.2,w/2,h*.6,h*.72)
+    light.addColorStop(0,'#04122a00');light.addColorStop(1,'#04122ab0')
+    g.fillStyle=light;g.fillRect(0,0,w,h);edges90.size90=w+'x'+h
+  }else if(edges90.size90!==w+'x'+h){edges90=null;return dark90(c,w,h,ease)}
+  c.save();c.globalAlpha=ease;c.imageSmoothingEnabled=true;c.drawImage(edges90,0,0,w,h);c.restore()
+}
 
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 function captureFrame(state){
  const poses=state.players.map(p=>[faces.get(p),motion.get(p)])
  return structuredClone({state,poses,camera:cam,effects:liveEffects,now:lastFrame})
 }
-// The replay opens with the whole swing. Live the ball leaves at once, as it always did, so
+// The replay opens with the swing. Live the ball leaves at once, as it always did, so
 // the picture before the contact is made here: the first frame with the ball still waiting
 // at the boot. `windup88` (seconds to the contact) then runs down to zero.
 function swing89(frame){
@@ -6802,7 +6891,9 @@ function swing89(frame){
  return f
 }
 function render(c,w,h,state,overlay,recorded=null) {
-  const {hero,ball:b,players,time=0}=state
+  const {hero,ball:b,players}=state
+  // After the goal and after the whistle the picture may stand between two steps of the match.
+  const time=(state.time||0)+(!recorded&&(state.goalTime!=null||state.phase==='end')?lead90.time:0)
   const now=recorded?.now??performance.now()
   const dt=recorded?0:Math.min(.05,Math.max(0,(now-lastFrame)/1000))
   if(recorded){
@@ -6832,17 +6923,22 @@ function render(c,w,h,state,overlay,recorded=null) {
   // A ball on the roof of the net is worth a look before the camera pulls out.
   if(state.roof33&&!state.gone&&(state.phase==='out'||state.phase==='end'))focusTarget=.62
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
-  // The replay starts close to the boot and pulls out after the ball (`near` from 1 to 0).
-  const scene=duel||calm33()?null:recorded?recorded.near>0?{...replay89,who:hero,ease:recorded.near}:null:stage89(state)
+  // A replay is the goal once more from the camera of the match, without any close-up.
+  const scene=duel||calm33()||recorded?null:stage89(state,time)
   if(scene)focusTarget=0
-  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
-  // After the whistle the match still lets the players run out their last steps. A dance
-  // is on the spot: without this the whole pitch would slide under his boots.
+  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  // After the whistle the match lets the players run out their last steps, two metres and
+  // more. A dance, a head in the hands and a breath are on the spot: the camera going after
+  // the runner pulled the whole pitch back under his boots. A scorer stays where the goal
+  // found him, the others are drawn stopping softly within half a metre.
+  const told=recorded?null:state.finish?state.goalTime:state.whistle88
   const spot=p=>{
-    if(recorded||!goalFor(p))return p
+    if(told==null||!goalFor(p)&&p!==scene?.who&&!(p===hero&&state.phase==='end'&&state.reaction88))return p
     let at=goalSpot89.get(p)
-    if(!at||at.goal!==state.goalTime)goalSpot89.set(p,at={goal:state.goalTime,x:p.x,y:p.y})
-    return at
+    if(!at||at.told!==told)goalSpot89.set(p,at={told,x:p.x,y:p.y})
+    if(state.finish)return at
+    const dx=p.x-at.x,dy=p.y-at.y,far=Math.hypot(dx,dy),k=far>1e-6?.5*(1-Math.exp(-far/.5))/far:0
+    return {x:at.x+dx*k,y:at.y+dy*k}
   }
   const {wing,...aim31}=camera31(state,w,h)
   if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
@@ -6853,8 +6949,12 @@ function render(c,w,h,state,overlay,recorded=null) {
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
-  const placeX=p=>spot(p).x+(recorded||!scene?0:aside89(scene,p,spot(scene.who)))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
-  const pan=scene?lens.pan+(placeX(scene.who)-lens.pan)*scene.ease:lens.pan
+  // The camera waits near the end of the slide and lets him come into the picture: going with
+  // him it showed a man who does not move and a pitch that runs away.
+  const slides=p=>goalFor(p)&&danceOf(p)==='slizg'
+  const placeX=p=>spot(p).x+(scene?aside89(scene,p,spot(scene.who)):0)+(slides(p)?SLIDE*(1-(1-clamp(danced()/1.9,0,1))**2):0)
+  const aimX=p=>spot(p).x+(slides(p)?SLIDE*.72:0)
+  const pan=scene?lens.pan+(aimX(scene.who)-lens.pan)*scene.ease:lens.pan
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
@@ -6872,9 +6972,12 @@ function render(c,w,h,state,overlay,recorded=null) {
     Object.assign(lift89,{scale,x:w/2*(1-scale),y:h*.47*focus+top*(1-focus)-scale*top})
   }
   if(scene){
-    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(placeX(p),at.y)
-    // In a replay the camera waits where he strikes: the ball leaving his boot never moves it.
-    Object.assign(lift89,frame89(scene,lift89,[x-(recorded?0:leanOf(p)*s),y],1.95*s,w,h))
+    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(aimX(p),at.y)
+    const now90={x:x-leanOf(p)*s,y,tall:1.95*s},shift=lift89.scale
+    let start=entry90.get(state)
+    if(start?.who!==p||start.kind!==scene.kind||start.size!==w+'x'+h)entry90.set(state,start={who:p,kind:scene.kind,size:w+'x'+h,
+      x:lift89.x+shift*now90.x,y:lift89.y+shift*now90.y,tall:shift*now90.tall,down:lift89.y})
+    Object.assign(lift89,frame89(scene,start,now90,w,h))
   }
   const push88=lift89.scale
   function path(points,color,width=0){
@@ -7042,7 +7145,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(...base)
     c.scale(scale,scale)
-    drawPlayer(c,body,{gkShirt:keeperKit(state.kit),pants:'#302951',cut:0,compact:far88(scale*122)},light2d,holding?()=>{
+    drawPlayer(c,body,{...gloves90(state.gloves90?.[1],state.kit),compact:far88(scale*122)},light2d,holding?()=>{
       c.save()
       c.setTransform(transform)
       football()
@@ -7109,12 +7212,13 @@ function render(c,w,h,state,overlay,recorded=null) {
     // Someone who only stands or runs needs far less room than a dive or a dance.
     const room=s*(active||p.slide||goalFor(p)?2:1)
     if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
-    const style=active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
+    const own=gk&&gloves90(state.gloves90?.[0],state.kit,gloves90(state.gloves90?.[1],state.kit).gkShirt)
+    const style=own||active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
     // Brown hair goes with the two lighter skins only.
     const appearance={
-      shirt:gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
-      trim:gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
-      pants:gk?'#173b2c':home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
+      shirt:own?own.gkShirt:home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
+      trim:own?'#302951':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
+      pants:own?own.pants:home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
       skin:style.skin||['#b16846','#ffbd84','#773f2a','#df935f'][n%4],
       hair:style.hair||(other?.brown&&n%2?'#87421d':'#1f1923'),cut:style.cut??(other?.cut||0),
       beard:style.beard??(other?.beard||0),ink:style.ink,bands:style.bands,boots:style.boots,
@@ -7370,12 +7474,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.fillRect(-w,-h,w*3,h*3)
   }
   c.restore()
-  if(scene){
-    // The edges get darker, the light stays on him.
-    const light=c.createRadialGradient(w/2,h*.6,h*.2,w/2,h*.6,h*.72)
-    light.addColorStop(0,'#04122a00');light.addColorStop(1,'#04122ab0')
-    c.globalAlpha=scene.ease;c.fillStyle=light;c.fillRect(0,0,w,h);c.globalAlpha=1
-  }
+  // The edges get darker, the light stays on him.
+  if(scene)dark90(c,w,h,scene.ease)
   precipitation(c,w,h,state.weather,false,now)
   drawBadge33(effects,c,w,h,calm33())
 
@@ -7511,20 +7611,23 @@ function render(c,w,h,state,overlay,recorded=null) {
     drawAir(effects,c,project)
   }
 
-  if(state.phase==='end' && state.finish && !state.joy89){
+  // The board of the goal comes in with the camera; under the banner of the celebration
+  // only the confetti falls.
+  const cheer=scene?.kind==='joy'&&time-state.goalTime>=banner90
+  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&!scene)){
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
     // Between the score of the match (lower on a phone with a cutout) and the head of the player.
     const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
-    if(!recorded&&!goalSince361.has(state))goalSince361.set(state,now)
-    const age=recorded||calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
+    if(!goalSince361.has(state))goalSince361.set(state,now)
+    const age=calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
     const slam=1-(1-age)**3,over=Math.sin(Math.PI*age)*.09
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,under+size*.2):h*.49)
+    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),scene?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){
@@ -7538,19 +7641,21 @@ function render(c,w,h,state,overlay,recorded=null) {
         c.restore()
       }
     }
-    path([[-180,-78],[208,-78],[180,78],[-208,78]],accent)
-    path([[-191,-82],[202,-82],[169,72],[-224,72]],'#06172df7')
-    path([[-191,-82],[-132,-82],[-154,72],[-224,72]],'#0c2838')
-    c.textAlign='center'
-    c.fillStyle=accent
-    c.font='22px B, system-ui'
-    c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
-    c.fillStyle='#fff'
-    c.font='98px B, system-ui'
-    c.fillText(title,-4,30,350)
-    c.fillStyle=accent
-    c.font='34px B, system-ui'
-    c.fillText(state.practice!=null?'TRENING':turn50(state.pen47?[state.pen47.tally[0]+1,state.pen47.tally[1]]:state.score).join('  –  '),0,63)
+    if(!state.joy89){
+      path([[-180,-78],[208,-78],[180,78],[-208,78]],accent)
+      path([[-191,-82],[202,-82],[169,72],[-224,72]],'#06172df7')
+      path([[-191,-82],[-132,-82],[-154,72],[-224,72]],'#0c2838')
+      c.textAlign='center'
+      c.fillStyle=accent
+      c.font='22px B, system-ui'
+      c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
+      c.fillStyle='#fff'
+      c.font='98px B, system-ui'
+      c.fillText(title,-4,30,350)
+      c.fillStyle=accent
+      c.font='34px B, system-ui'
+      c.fillText(state.practice!=null?'TRENING':turn50(state.pen47?[state.pen47.tally[0]+1,state.pen47.tally[1]]:state.score).join('  –  '),0,63)
+    }
     c.restore()
   }
   return project
@@ -7709,7 +7814,7 @@ function weatherSound(env,score,cue,info){
  ambience[1].setTargetAtTime(({rain:.031,storm:.062,wet:.006})[env.sky]||0,audio.currentTime,.42)
 }
 
-return {look90,duelScale,captureFrame,swing89,render,matchSound,weatherSound}
+return {look90,gloves90,duelScale,captureFrame,swing89,render,matchSound,weatherSound}
 })();
 modules.contact=(()=>{
 const {stepBall,CHIP67,UNDER67,WIDE67} = modules.physics;
@@ -8422,7 +8527,7 @@ const {ARENA} = modules.duel;
 const {briefHalf43} = modules.brief43;
 const {open47,curl47,bends47} = modules.choice47;
 const {seat50,turn50} = modules.side50;
-const {near89} = modules.stage89;
+const {banner90,netTime90,lead90,reel90} = modules.stage89;
 const {pace71} = modules.pace71;
 const {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} = modules.real53;
 
@@ -8434,26 +8539,42 @@ let replayAt=0,recordAt=0,replayed=false
 // v89: the swing before the first recorded frame, in milliseconds of the match.
 let swing=null
 const SWING=360
-// v39: after the replay of your goal the picture of your celebration.
+// The recorded goal, with every moment between two recorded frames.
+let reel=null
+// v39: the picture of your celebration. v90: it comes with the camera, right after the goal,
+// over a match that goes on. The replay follows, and after the replay the match.
 let joyShown=false,joyEnd=0
 const joyBox=$('#joy')
-function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=null;recordAt=replayAt=0}
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=0}
 function remember(now){
- if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
+ if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>netTime90)||now-recordAt<15)return
  recordAt=now
  clips.push(captureFrame(state))
  while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
+// The goal once more, from the camera of the match and to the ball in the net. The scorer
+// has already celebrated: `told90` keeps the dance, the board and the close-up out of it.
+function startReplay(now){
+ document.body.classList.add('replaying')
+ replayed=true;replayAt=now
+ swing=swing89(clips[0]);reel=reel90(clips)
+ for(const s of [state,swing?.state,...clips.map(f=>f.state)])if(s)s.told90=true
+ matchSound('replay')
+}
+function endReplay(){
+ document.body.classList.remove('replaying')
+ replayAt=0
+ advance()
+}
 function replay(now){
  if(!replayAt)return false
- const from=clips[0].now-(swing?SWING:0),time=from+(now-replayAt)*.65
- if(time>clips.at(-1).now+32){document.body.classList.remove("replaying");replayAt=0;after=2.1;return false}
- const early=swing&&time<clips[0].now
- if(early){swing.now=time;swing.state.windup88=(clips[0].now-time)/1000}
- const frame=early?swing:clips.findLast(f=>f.now<=time)||clips[0]
- frame.near=swing?near89(time,clips[0].now):0
+ const from=reel.from-(swing?SWING:0),time=from+(now-replayAt)*.65
+ if(time>reel.to+32){endReplay();return false}
+ const early=swing&&time<reel.from
+ if(early){swing.now=time;swing.state.windup88=(reel.from-time)/1000}
+ const frame=early?swing:reel.at(time)
  render(ctx,innerWidth,innerHeight,frame.state,null,frame)
- const progress=Math.min(1,(time-from)/Math.max(1,clips.at(-1).now-from))
+ const progress=Math.min(1,(time-from)/Math.max(1,reel.to-from))
  const shot=state.strike24
  const width=Math.min(294,innerWidth-32)
  ctx.save()
@@ -8475,7 +8596,7 @@ function replay(now){
 window.addEventListener('pointerdown',e=>{
  if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
- document.body.classList.remove("replaying");replayAt=0;after=2.1;e.stopImmediatePropagation();e.preventDefault()
+ e.stopImmediatePropagation();e.preventDefault();endReplay()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
 const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
@@ -8488,8 +8609,8 @@ function showJoy39(){
  joyBox.classList.toggle('long',player.length>16||player.split(' ').some(p=>p.length>9))
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
- // The board of the goal leaves with the banner: they would lie on each other.
- state.joy89=true;joyBox.hidden=false;drawField()
+ // The banner stands where the board of a goal would: only one of them comes.
+ state.joy89=true;joyBox.hidden=false
  $('#next').hidden=true
 }
 let last=performance.now(),elapsed=0,winded=false
@@ -8505,7 +8626,7 @@ function resize(){
   drag=project=null
   // v88: a ball already struck keeps its place for the flash, on the new size of the screen.
   if(contact)contact.ball=contact.mark?position(contact.path,contact.time,innerWidth,innerHeight):null
-  if(state&&!joyBox.hidden)drawField()
+  if(state?.told90&&state.submitted)drawField()
 }
 resize()
 addEventListener('resize',resize)
@@ -8996,6 +9117,7 @@ function listen32(){
 function begin(s){
   if(career){
     if(!practicing)s.kit=career.kit
+    s.gloves90=career.gloves90||career.clubs28?.map(c=>c.name)
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
@@ -9369,14 +9491,16 @@ function frame(now){
   if(state&&!feed)pace?.seen(now-last)
   last=now
   if(replay(now)){requestAnimationFrame(tick);return}
-  // The pitch stands still under the picture, so the phone only has to slide it in.
-  if(!joyBox.hidden){
-    if(now>=joyEnd){joyBox.hidden=true;advance()}
-    requestAnimationFrame(tick)
-    return
+  // Under the banner he goes on celebrating. A tap takes the player to the replay at once:
+  // what is left of the ball in the net is then counted in one go.
+  if(!joyBox.hidden&&now>=joyEnd){
+    joyBox.hidden=true
+    if(state.phase==='flight')elapsed+=1.2
   }
   stepFeed(dt)
   listen32()
+  // The last picture of the replay stays until the career takes over.
+  if(state?.told90&&state.submitted){requestAnimationFrame(tick);return}
   if(!state){
     ctx.fillStyle='#071822'
     ctx.fillRect(0,0,innerWidth,innerHeight)
@@ -9453,11 +9577,15 @@ function frame(now){
       }
       after+=dt
       const wait=state.finish?2.6:state.chainNext?1.6:state.reaction88==='hurt'?2.4:1.7
-      if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
-        document.body.classList.add('replaying');replayed=true;replayAt=now;swing=swing89(clips[0]);matchSound('replay')
-      }else if(after>=(joyDue39()?replayed?2.1:1.15:wait))advance()
-    }
-    drawField()
+      if(joyDue39())showJoy39()
+      else if(joyBox.hidden){
+        if(state.finish&&!replayed&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
+        else if(joyShown||after>=wait)advance()
+      }
+    }else if(!feed&&state.phase==='flight'&&joyDue39()&&state.time-state.goalTime>=banner90)showJoy39()
+    lead90.time=elapsed
+    if(replayAt)replay(now)
+    else drawField()
     remember(now)
   }
   requestAnimationFrame(tick)

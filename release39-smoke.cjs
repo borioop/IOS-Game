@@ -69,7 +69,7 @@ const fs=require('node:fs')
   const config=await f.evaluate(()=>window.otCareer)
   assert.equal(config.joy39.name,'Taniec z drużyną');assert.equal(config.tifo39.length,2)
   await f.waitForSelector('#feed li',{state:'attached'});await f.waitForFunction(t=>[...document.querySelectorAll('#feed li')].some(x=>x.innerText.includes(t)),config.stake39.title)
-  // A goal: the replay, then the picture of the celebration, then the match goes on.
+  // A goal: at once the picture of the celebration, then the match goes on.
   await p.goto('http://game.test/match')
   await p.evaluate(g=>{for(const k of Object.keys(localStorage))if(k.startsWith('ot.match'))delete localStorage[k];sessionStorage.game=JSON.stringify(g)},{...config,venue:'stadium'})
   await context.addInitScript(()=>{const g=sessionStorage.game;if(g)window.otCareer=JSON.parse(g)})

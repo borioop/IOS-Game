@@ -60,6 +60,40 @@ test('v89 the pitch does not slide under a player who celebrates',()=>{
   // The match itself did move him: only the picture keeps him where he scored.
   assert.ok(Math.hypot(s.hero.x-spot[0],s.hero.y-spot[1])>.5)
 })
+test('v90 a goal of a partner: the camera goes straight to him, never to a place between the two of you',()=>{
+  for(const [mx,my] of [[-7,16],[8,11],[1,24]]){
+    const s=shot({x:mx,y:my}),mate=s.mates[0],hero=s.hero
+    // The partner shoots, you stand far away.
+    Object.assign(mate,{x:mx,y:my,vx:0,vy:0});Object.assign(hero,{x:mx>0?-9:9,y:27,vx:0,vy:0});Object.assign(s,{kicker:mate,last:mate})
+    const seen=[];let spot,start
+    for(let i=0;i<260&&!(s.goalTime!=null&&s.time-s.goalTime>2);i++){
+      const f=frame(s);if(s.goalTime==null)continue
+      spot??=[mate.x,mate.y];const at=f.project(...spot);start??=at
+      seen.push([...at,f.zoom,s.time-s.goalTime])
+    }
+    assert.ok(s.goalTime!=null&&seen.length>50,'goal')
+    const moving=seen.filter(p=>p[3]>.34&&p[3]<1.05),end=seen.at(-1)
+    assert.ok(Math.abs(end[0]-w/2)<14,'in the middle '+end)
+    for(let i=1;i<moving.length;i++){
+      const was=Math.abs(moving[i-1][0]-end[0]),is=Math.abs(moving[i][0]-end[0])
+      assert.ok(is<=was+1.2,'he never moves away from the middle '+[mx,my,was,is])
+      assert.ok(moving[i][2]>=moving[i-1][2]-.004,'the picture only grows')
+    }
+  }
+})
+test('v90 the pitch stands still in the close-up after a miss, also when his legs still carry him',()=>{
+  const s=shot();let spot,seen=[]
+  Object.assign(s.ball,{vx:16,vy:-22,vz:3})
+  for(let i=0;i<420;i++){
+    // The page decides about the reaction when the action is over.
+    if(s.phase==='end'&&!s.reaction88){s.reaction88='miss';s.whistle88=s.time}
+    const f=frame(s);if(!s.reaction88)continue
+    s.hero.vx=2.2 // the engine still slows him down
+    const age=s.time-s.whistle88;if(age>.9&&age<2.2){spot??=[s.hero.x,s.hero.y];seen.push(f.project(...spot))}
+  }
+  assert.ok(seen.length>40,'a miss was seen '+s.message)
+  for(let i=1;i<seen.length;i++)assert.ok(Math.hypot(seen[i][0]-seen[i-1][0],seen[i][1]-seen[i-1][1])<.8,'frame '+i)
+})
 test('v89 a ball struck in the air never drags the hero across the grass',()=>{
   for(const [kind,z] of [['volley',.95],['pass',.95],['shot',0]]){
     const s=shot({z,kind,dx:.5,dy:-1.2}),f=frame(s,0),[x,y]=f.project(s.hero.x,s.hero.y)

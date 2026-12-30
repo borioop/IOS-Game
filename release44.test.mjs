@@ -84,7 +84,7 @@ test('v44: four currencies in both languages, and Polish with zł is untouched',
  set44('pl','PLN')
  for(const t of ['12 500 zł','Kariera · 7,5','„Tak”'])assert.equal(say44(t),t)
  set44('pl','EUR');assert.equal(say44('Pensja 12 000 zł za mecz').replace(/\s/g,' '),'Pensja 3000 € za mecz')
- set44('pl','GBP');assert.equal(say44('2,5 mln zł').replace(/\s/g,' '),'0,5 mln £')
+ set44('pl','GBP');assert.equal(say44('2,5 mln zł').replace(/\s/g,' '),'0,6 mln £')
  set44('en','PLN');assert.equal(coin44('12 500 zł'),'12,500 zł')
  set44('en','USD');assert.equal(say44('+8 zł za mecz'),'+$2 per match')
  set44('en','XYZ');assert.equal(say44('100 zł'),'100 zł')

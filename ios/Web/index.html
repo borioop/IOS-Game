@@ -2404,14 +2404,14 @@ main.pitch87 .guide[open]>p{font:400 14px/1.5 system-ui;color:var(--soft87);marg
 }
 /* No photo above it: the bar of chapters stands right under the header of the page. */
 main.pitch87[data-page=profile]>section{padding-top:0}
-@media(max-height:730px){main.pitch87[data-page=profile]{--head:46px}}
+@media(max-height:730px){main.pitch87[data-page=profile]{--head:46px}.pitch87 #part-wyglad{padding-top:7px}.pitch87 #part-wyglad .head33{margin-bottom:5px}.pitch87 #part-wyglad .head33 h2{font-size:23px}.pitch87 #part-wyglad .head33 i{width:29px;height:27px}.pitch87 #part-wyglad .head33 svg{width:19px}}
 main.pitch87[data-page=profile] .jump33{overflow-x:auto;scrollbar-width:none}
 main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;width:auto;padding-inline:3px;font-size:clamp(14px,3.8vw,19px)}
-.pitch87 #part-wyglad{padding:10px 0 0}
-#part-wyglad .head33{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+.pitch87 #part-wyglad{padding:12px 0 0}
+.pitch87 #part-wyglad .head33{margin:0 0 9px}
 /* --rest is all that stands on a phone besides the figure, so he takes what is left between the
    two safe areas and the button that pays is never under the menu. */
-.studio88{--rest:calc(23svh + 300px);padding:0;isolation:isolate;overflow:hidden;border:1px solid #264363;border-radius:16px;background:#0a1a36;color:white}
+.studio88{--rest:calc(23svh + 345px);padding:0;isolation:isolate;overflow:hidden;border:1px solid #264363;border-radius:16px;background:#0a1a36;color:white}
 .studio88 .field88{position:relative;display:flex;flex-direction:column;min-height:clamp(210px,calc(100svh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),410px);background:linear-gradient(180deg,#06162ff5,#081d40a6 23%,#06163133 63%,#03163566),var(--art) 50% 50%/cover}
 /* A WebView before 108 does not know the unit. */
 @supports not (height:1svh){.studio88 .field88{min-height:250px}}
@@ -2458,12 +2458,12 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .picks88 span{font-size:clamp(10.5px,1.4vw,13px)}
 }
 @media(max-height:765px) and (max-width:739px),(max-height:559px){
-.studio88{--rest:400px}
+.studio88{--rest:438px}
 .picks88[data-list=ink] canvas{max-height:52px}
 .picks88[data-list=cut]{display:flex;overflow:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
 .picks88[data-list=cut] button{flex:0 0 27%;scroll-snap-align:start}
 }
-@media(max-height:700px){.studio88{--rest:380px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
+@media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
 @media(max-width:380px){.picks88 span{letter-spacing:-.2px}}
 @media(max-width:372px){
 .picks88{gap:3px}
@@ -2474,7 +2474,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 @media(max-height:610px){
 .studio88 .field88 button:not([data-tool=zoom]){top:42%}
 .pitch87 #part-wyglad{padding-top:4px}
-.studio88 .field88{min-height:190px}
+.studio88 .field88{min-height:176px}
 .tabs88{margin-bottom:5px}
 .bill88{margin-top:5px}
 .picks88 canvas{max-height:30px}
@@ -68032,7 +68032,8 @@ const {words78} = modules.words78;
 const {grammar78} = modules.grammar78;
 const {teams} = modules.season26;
 // Fixed rates of the game: 100 zł is 25 €, 25 $ or 20 £.
-const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.25],GBP:['£',.2]}
+// What one złoty buys. For one euro there are 1.16 dollars and 0.88 pounds, as at a bank.
+const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
 const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
 let index,upper,names
@@ -68142,10 +68143,10 @@ function say78(t){
 }
 // Numbers of an English text: 7,5 is 7.5 and 12 500 is 12,500.
 const figures=t=>t.replace(/(\d),(\d)(?!\d\d(?!\d))/g,'$1.$2').replace(/(\d)[\u00a0\u202f](?=\d{3})/g,'$1,')
-// v88: fees between clubs are written in euros everywhere, in Poland too. Only pounds and
-// dollars have their own figure.
+// v88: fees between clubs are written in euros everywhere, in Poland too. Whoever counts
+// in pounds or dollars reads the same fee in his own money.
 function euro88(t,g,keep){
- const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='GBP'?.8:1
+ const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='PLN'?1:coins44[state.coin][1]/coins44.EUR[1]
  return t.replace(/(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ](mln|tys\.)[\u00a0 ]€/g,(_,n,unit)=>{
   const raw=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate,big=unit==='mln'
   const v=big?raw>=100?Math.round(raw):Math.round(raw*10)/10:Math.round(raw)
@@ -75810,6 +75811,7 @@ function placeOn50(c,game){
 }
 // Is the grass wet in any part of the match?
 const wetDay50=(c,place)=>[1,40,80].some(min=>wet50(climate(c.seed??c.previewSeed,min,place).sky))
+const gloveman90=(c,id)=>team(id)+'/'+Math.floor((c.season+id%6)/6)
 function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
@@ -75819,6 +75821,8 @@ function setup(c){
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,
+    // In training you shoot at the keeper of your own club.
+    gloves90:c.world?[c.world.me,c.world.me].map(id=>gloveman90(c,id)):undefined,
     keeper: .10+(trial?.62:.62+.045*(5-rival(c))),
     attrs:{speed:v,acceleration:v,strength:p,technique:t,vision:w,finishing:(t+p)/2+(c.role==='Napastnik'?.06:0),
       passing:(w+t)/2+(c.role==='Pomocnik'?.06:0),dribbling:(v+t)/2,composure:t,stamina:v,heading:p,weakFoot:t,positioning:w+(c.role==='Obrońca'?.06:0)},free:f})
@@ -75857,6 +75861,8 @@ function setup(c){
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
     if(national){config.teams=[me,opponent].map(id=>short83[nations.indexOf(team(id))]);config.letters83=true}
     if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
+    // v90: every club has its own keeper and changes him every few seasons.
+    config.gloves90=[me,opponent].map(id=>gloveman90(c,id))
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]
     const host=game.home?me:opponent
     const hostDivision=c.world.divisions.findIndex(ids=>ids.includes(host))

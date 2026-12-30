@@ -1,13 +1,13 @@
 /* No photo above it: the bar of chapters stands right under the header of the page. */
 main.pitch87[data-page=profile]>section{padding-top:0}
-@media(max-height:730px){main.pitch87[data-page=profile]{--head:46px}}
+@media(max-height:730px){main.pitch87[data-page=profile]{--head:46px}.pitch87 #part-wyglad{padding-top:7px}.pitch87 #part-wyglad .head33{margin-bottom:5px}.pitch87 #part-wyglad .head33 h2{font-size:23px}.pitch87 #part-wyglad .head33 i{width:29px;height:27px}.pitch87 #part-wyglad .head33 svg{width:19px}}
 main.pitch87[data-page=profile] .jump33{overflow-x:auto;scrollbar-width:none}
 main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;width:auto;padding-inline:3px;font-size:clamp(14px,3.8vw,19px)}
-.pitch87 #part-wyglad{padding:10px 0 0}
-#part-wyglad .head33{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+.pitch87 #part-wyglad{padding:12px 0 0}
+.pitch87 #part-wyglad .head33{margin:0 0 9px}
 /* --rest is all that stands on a phone besides the figure, so he takes what is left between the
    two safe areas and the button that pays is never under the menu. */
-.studio88{--rest:calc(23svh + 300px);padding:0;isolation:isolate;overflow:hidden;border:1px solid #264363;border-radius:16px;background:#0a1a36;color:white}
+.studio88{--rest:calc(23svh + 345px);padding:0;isolation:isolate;overflow:hidden;border:1px solid #264363;border-radius:16px;background:#0a1a36;color:white}
 .studio88 .field88{position:relative;display:flex;flex-direction:column;min-height:clamp(210px,calc(100svh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),410px);background:linear-gradient(180deg,#06162ff5,#081d40a6 23%,#06163133 63%,#03163566),var(--art) 50% 50%/cover}
 /* A WebView before 108 does not know the unit. */
 @supports not (height:1svh){.studio88 .field88{min-height:250px}}
@@ -54,12 +54,12 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .picks88 span{font-size:clamp(10.5px,1.4vw,13px)}
 }
 @media(max-height:765px) and (max-width:739px),(max-height:559px){
-.studio88{--rest:400px}
+.studio88{--rest:438px}
 .picks88[data-list=ink] canvas{max-height:52px}
 .picks88[data-list=cut]{display:flex;overflow:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
 .picks88[data-list=cut] button{flex:0 0 27%;scroll-snap-align:start}
 }
-@media(max-height:700px){.studio88{--rest:380px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
+@media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
 @media(max-width:380px){.picks88 span{letter-spacing:-.2px}}
 @media(max-width:372px){
 .picks88{gap:3px}
@@ -70,7 +70,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 @media(max-height:610px){
 .studio88 .field88 button:not([data-tool=zoom]){top:42%}
 .pitch87 #part-wyglad{padding-top:4px}
-.studio88 .field88{min-height:190px}
+.studio88 .field88{min-height:176px}
 .tabs88{margin-bottom:5px}
 .bill88{margin-top:5px}
 .picks88 canvas{max-height:30px}

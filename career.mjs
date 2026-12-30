@@ -204,6 +204,7 @@ export function placeOn50(c,game){
 }
 // Is the grass wet in any part of the match?
 export const wetDay50=(c,place)=>[1,40,80].some(min=>wet50(climate(c.seed??c.previewSeed,min,place).sky))
+const gloveman90=(c,id)=>team(id)+'/'+Math.floor((c.season+id%6)/6)
 export function setup(c){
   const trial=c.stage==='trial'
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
@@ -213,6 +214,8 @@ export function setup(c){
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,
+    // In training you shoot at the keeper of your own club.
+    gloves90:c.world?[c.world.me,c.world.me].map(id=>gloveman90(c,id)):undefined,
     keeper: .10+(trial?.62:.62+.045*(5-rival(c))),
     attrs:{speed:v,acceleration:v,strength:p,technique:t,vision:w,finishing:(t+p)/2+(c.role==='Napastnik'?.06:0),
       passing:(w+t)/2+(c.role==='Pomocnik'?.06:0),dribbling:(v+t)/2,composure:t,stamina:v,heading:p,weakFoot:t,positioning:w+(c.role==='Obrońca'?.06:0)},free:f})
@@ -251,6 +254,8 @@ export function setup(c){
     config.teams=[me,opponent].map(id=>team(id).slice(0,3).toUpperCase())
     if(national){config.teams=[me,opponent].map(id=>short83[nations.indexOf(team(id))]);config.letters83=true}
     if(config.teams[0]===config.teams[1])config.teams[1]=team(opponent).slice(-3).toUpperCase()
+    // v90: every club has its own keeper and changes him every few seasons.
+    config.gloves90=[me,opponent].map(id=>gloveman90(c,id))
     config.venue=national?'stadium':['village','town','stadium'][3-leagues[division(c.world)][2]]
     const host=game.home?me:opponent
     const hostDivision=c.world.divisions.findIndex(ids=>ids.includes(host))

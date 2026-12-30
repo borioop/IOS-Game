@@ -93,8 +93,8 @@ test('v88: a fee is written in the money of the reader',()=>{
  const plain=m=>money88(m).replace(/\u00a0/g,' ')
  assert.equal(plain(266),'266 mln €');assert.equal(plain(13.5),'13,5 mln €');assert.equal(plain(.85),'850 tys. €')
  const say=(lang,coin,t)=>{set44(lang,coin);return say44(t).replace(/[\u00a0\u202f]/g,' ')}
- assert.equal(say('en','GBP','266 mln €'),'£213M');assert.equal(say('en','USD','13,5 mln €'),'$13.5M');assert.equal(say('en','EUR','850 tys. €'),'€850K')
- assert.equal(say('pl','PLN','266 mln €'),'266 mln €');assert.equal(say('pl','GBP','13,5 mln €'),'10,8 mln £')
+ assert.equal(say('en','GBP','266 mln €'),'£234M');assert.equal(say('en','USD','13,5 mln €'),'$15.7M');assert.equal(say('en','EUR','850 tys. €'),'€850K')
+ assert.equal(say('pl','PLN','266 mln €'),'266 mln €');assert.equal(say('pl','GBP','13,5 mln €'),'11,9 mln £')
  assert.match(say('de','EUR','13,5 mln €'),/^13,5 Mio\.? €$/);assert.match(say('de','EUR','850 tys. €'),/^850\.000 €$/)
  set44('pl','PLN')
 })

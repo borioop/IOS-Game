@@ -101,10 +101,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.waitForFunction(()=>document.querySelector('#joy img').naturalWidth>100)
   for(const quick of [true,false]){
    await p.evaluate(()=>{const s=game.state;s.assist=null;s.enemyShot=false;s.finish='Gol!';s.last=s.hero;s.score=[1,0];s.phase='end'})
-   if(quick){await p.waitForSelector('#next:not([hidden])');await p.evaluate(()=>document.querySelector('#next').click())}
+   // The picture comes by itself, before any button; a click that is already on its way changes nothing.
+   if(quick)await p.evaluate(()=>document.querySelector('#next').click())
    await p.waitForSelector('#joy:not([hidden])');assert.equal(await p.evaluate(()=>document.querySelector('#feed').hidden),true,'no commentary under the picture')
    if(quick){assert.match(await p.locator('header b').innerText(),/ 0 – 1 |\u30000 – 1\u3000/);await p.waitForTimeout(420);if(dir)await p.screenshot({path:dir+'/cieszynka-'+name+'.png'})
-    // The picture moves by itself: no frame of the pitch is drawn below it.
+    // The match goes on below the picture and stays smooth.
     const gaps=await p.evaluate(()=>new Promise(done=>{const t=[];const step=n=>{t.push(n);t.length>20?done(t.slice(1).map((v,i)=>v-t[i])):requestAnimationFrame(step)};requestAnimationFrame(step)}))
     assert.ok(gaps.sort((a,b)=>a-b)[10]<60,'frames '+gaps)}
    await p.waitForFunction(()=>document.querySelector('#joy').hidden);await p.waitForFunction(()=>!!game.feed||game.state.phase!=='end')

@@ -9,7 +9,7 @@ import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
-import {stage89,frame89,aside89,replay89,joyStart89,pace89} from './stage89.mjs'
+import {stage89,frame89,aside89,joyStart89,pace89,banner90,lead90} from './stage89.mjs'
 import {turn50} from './side50.mjs'
 import {noticed50,keen50} from './choice47.mjs'
 import {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
@@ -60,16 +60,33 @@ function drawStationary(c,p,body,style,light){
   c.drawImage(old.image,left,top)
   c.restore()
 }
-// The rival keeper wears the first shirt that no team on the pitch wears.
-const keeperKits=new Map()
-function keeperKit(kit){
-  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],key=pair.join('')
-  if(!keeperKits.has(key)){
-    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
-    const apart=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]))>100
-    keeperKits.set(key,['#ffc32b','#ff7339','#b86bff'].find(c=>pair.every(k=>apart(c,k)))||'#b86bff')
+// v90: every club has a keeper of its own: skin, hair, beard and the colour of his shirt come
+// from the club, so the return match is played against the same man. His shirt is one that no
+// team on the pitch wears, and the two keepers never wear the same.
+const gloveShirts=['#ffc32b','#ff7339','#b86bff','#ff6aa8','#41c8ff','#e6ecf5','#ff5252']
+const gloveSkins=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
+// Light hair goes with light skin only.
+const gloveHairs=[['#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78','#f4ce78'],['#1b1721','#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78'],
+  ['#1b1721','#1b1721','#563326','#91441e'],['#1b1721','#1b1721','#563326'],['#1b1721'],['#1b1721']]
+const gloveCuts=[0,1,0,2,6,1,0,5,0,3,1,4,6,0,1,2,0,1,0]
+const goalkeepers=new Map()
+const rgb90=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+const apart90=(a,b)=>Math.hypot(...rgb90(a).map((v,i)=>v-rgb90(b)[i]))>100
+export function gloves90(club='',kit,other){
+  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair,key=club+taken.join('')
+  if(!goalkeepers.has(key)){
+    let h=2166136261
+    for(let i=0;i<club.length;i++)h=Math.imul(h^club.charCodeAt(i),16777619)
+    // Two names that differ by one letter are still two different men.
+    const roll=n=>{h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);h=(h^h>>>16)>>>0;return h%n}
+    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)],hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
+    const free=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
+    if(goalkeepers.size>40)goalkeepers.clear()
+    const cut=gloveCuts[roll(gloveCuts.length)],beard=[0,0,1,0,2,0,1,3,0,2][roll(10)]
+    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard:cut===3?beard||1:beard,
+      gkShirt:free.includes(shirt)?shirt:second||'#b86bff',pants:'#302951'})
   }
-  return keeperKits.get(key)
+  return goalkeepers.get(key)
 }
 // The last drawn pose of every player, by his place in the squad. It works the same live
 // and in the replay, and captureFrame() does not have to copy it.
@@ -242,13 +259,31 @@ const calm33=()=>!!quiet33?.matches
 const goalSince361=new WeakMap()
 // Where the scorer stood when the ball went in, and which goal that was.
 const goalSpot89=new WeakMap()
+// How far a scorer slides on his knees, in metres.
+const SLIDE=1.5
+// Where the player of a close-up was on the screen when the camera set off.
+const entry90=new WeakMap()
+// The darker edges of a close-up, painted once: a gradient over the whole screen in every
+// picture is dear on a phone, a small image stretched over it is nearly free.
+let edges90=null
+function dark90(c,w,h,ease){
+  if(!edges90){
+    edges90=document.createElement('canvas');edges90.width=64;edges90.height=128
+    const g=edges90.getContext('2d'),q=w/64,k=h/128
+    g.scale(1/q,1/k)
+    const light=g.createRadialGradient(w/2,h*.6,h*.2,w/2,h*.6,h*.72)
+    light.addColorStop(0,'#04122a00');light.addColorStop(1,'#04122ab0')
+    g.fillStyle=light;g.fillRect(0,0,w,h);edges90.size90=w+'x'+h
+  }else if(edges90.size90!==w+'x'+h){edges90=null;return dark90(c,w,h,ease)}
+  c.save();c.globalAlpha=ease;c.imageSmoothingEnabled=true;c.drawImage(edges90,0,0,w,h);c.restore()
+}
 
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 export function captureFrame(state){
  const poses=state.players.map(p=>[faces.get(p),motion.get(p)])
  return structuredClone({state,poses,camera:cam,effects:liveEffects,now:lastFrame})
 }
-// The replay opens with the whole swing. Live the ball leaves at once, as it always did, so
+// The replay opens with the swing. Live the ball leaves at once, as it always did, so
 // the picture before the contact is made here: the first frame with the ball still waiting
 // at the boot. `windup88` (seconds to the contact) then runs down to zero.
 export function swing89(frame){
@@ -261,7 +296,9 @@ export function swing89(frame){
  return f
 }
 export function render(c,w,h,state,overlay,recorded=null) {
-  const {hero,ball:b,players,time=0}=state
+  const {hero,ball:b,players}=state
+  // After the goal and after the whistle the picture may stand between two steps of the match.
+  const time=(state.time||0)+(!recorded&&(state.goalTime!=null||state.phase==='end')?lead90.time:0)
   const now=recorded?.now??performance.now()
   const dt=recorded?0:Math.min(.05,Math.max(0,(now-lastFrame)/1000))
   if(recorded){
@@ -291,17 +328,22 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // A ball on the roof of the net is worth a look before the camera pulls out.
   if(state.roof33&&!state.gone&&(state.phase==='out'||state.phase==='end'))focusTarget=.62
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
-  // The replay starts close to the boot and pulls out after the ball (`near` from 1 to 0).
-  const scene=duel||calm33()?null:recorded?recorded.near>0?{...replay89,who:hero,ease:recorded.near}:null:stage89(state)
+  // A replay is the goal once more from the camera of the match, without any close-up.
+  const scene=duel||calm33()||recorded?null:stage89(state,time)
   if(scene)focusTarget=0
-  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
-  // After the whistle the match still lets the players run out their last steps. A dance
-  // is on the spot: without this the whole pitch would slide under his boots.
+  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  // After the whistle the match lets the players run out their last steps, two metres and
+  // more. A dance, a head in the hands and a breath are on the spot: the camera going after
+  // the runner pulled the whole pitch back under his boots. A scorer stays where the goal
+  // found him, the others are drawn stopping softly within half a metre.
+  const told=recorded?null:state.finish?state.goalTime:state.whistle88
   const spot=p=>{
-    if(recorded||!goalFor(p))return p
+    if(told==null||!goalFor(p)&&p!==scene?.who&&!(p===hero&&state.phase==='end'&&state.reaction88))return p
     let at=goalSpot89.get(p)
-    if(!at||at.goal!==state.goalTime)goalSpot89.set(p,at={goal:state.goalTime,x:p.x,y:p.y})
-    return at
+    if(!at||at.told!==told)goalSpot89.set(p,at={told,x:p.x,y:p.y})
+    if(state.finish)return at
+    const dx=p.x-at.x,dy=p.y-at.y,far=Math.hypot(dx,dy),k=far>1e-6?.5*(1-Math.exp(-far/.5))/far:0
+    return {x:at.x+dx*k,y:at.y+dy*k}
   }
   const {wing,...aim31}=camera31(state,w,h)
   if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
@@ -312,8 +354,12 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
-  const placeX=p=>spot(p).x+(recorded||!scene?0:aside89(scene,p,spot(scene.who)))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
-  const pan=scene?lens.pan+(placeX(scene.who)-lens.pan)*scene.ease:lens.pan
+  // The camera waits near the end of the slide and lets him come into the picture: going with
+  // him it showed a man who does not move and a pitch that runs away.
+  const slides=p=>goalFor(p)&&danceOf(p)==='slizg'
+  const placeX=p=>spot(p).x+(scene?aside89(scene,p,spot(scene.who)):0)+(slides(p)?SLIDE*(1-(1-clamp(danced()/1.9,0,1))**2):0)
+  const aimX=p=>spot(p).x+(slides(p)?SLIDE*.72:0)
+  const pan=scene?lens.pan+(aimX(scene.who)-lens.pan)*scene.ease:lens.pan
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
     const perspective=magnify(y)
@@ -331,9 +377,12 @@ export function render(c,w,h,state,overlay,recorded=null) {
     Object.assign(lift89,{scale,x:w/2*(1-scale),y:h*.47*focus+top*(1-focus)-scale*top})
   }
   if(scene){
-    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(placeX(p),at.y)
-    // In a replay the camera waits where he strikes: the ball leaving his boot never moves it.
-    Object.assign(lift89,frame89(scene,lift89,[x-(recorded?0:leanOf(p)*s),y],1.95*s,w,h))
+    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(aimX(p),at.y)
+    const now90={x:x-leanOf(p)*s,y,tall:1.95*s},shift=lift89.scale
+    let start=entry90.get(state)
+    if(start?.who!==p||start.kind!==scene.kind||start.size!==w+'x'+h)entry90.set(state,start={who:p,kind:scene.kind,size:w+'x'+h,
+      x:lift89.x+shift*now90.x,y:lift89.y+shift*now90.y,tall:shift*now90.tall,down:lift89.y})
+    Object.assign(lift89,frame89(scene,start,now90,w,h))
   }
   const push88=lift89.scale
   function path(points,color,width=0){
@@ -501,7 +550,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(...base)
     c.scale(scale,scale)
-    drawPlayer(c,body,{gkShirt:keeperKit(state.kit),pants:'#302951',cut:0,compact:far88(scale*122)},light2d,holding?()=>{
+    drawPlayer(c,body,{...gloves90(state.gloves90?.[1],state.kit),compact:far88(scale*122)},light2d,holding?()=>{
       c.save()
       c.setTransform(transform)
       football()
@@ -568,12 +617,13 @@ export function render(c,w,h,state,overlay,recorded=null) {
     // Someone who only stands or runs needs far less room than a dive or a dance.
     const room=s*(active||p.slide||goalFor(p)?2:1)
     if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
-    const style=active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
+    const own=gk&&gloves90(state.gloves90?.[0],state.kit,gloves90(state.gloves90?.[1],state.kit).gkShirt)
+    const style=own||active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
     // Brown hair goes with the two lighter skins only.
     const appearance={
-      shirt:gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
-      trim:gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
-      pants:gk?'#173b2c':home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
+      shirt:own?own.gkShirt:home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
+      trim:own?'#302951':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
+      pants:own?own.pants:home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
       skin:style.skin||['#b16846','#ffbd84','#773f2a','#df935f'][n%4],
       hair:style.hair||(other?.brown&&n%2?'#87421d':'#1f1923'),cut:style.cut??(other?.cut||0),
       beard:style.beard??(other?.beard||0),ink:style.ink,bands:style.bands,boots:style.boots,
@@ -829,12 +879,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.fillRect(-w,-h,w*3,h*3)
   }
   c.restore()
-  if(scene){
-    // The edges get darker, the light stays on him.
-    const light=c.createRadialGradient(w/2,h*.6,h*.2,w/2,h*.6,h*.72)
-    light.addColorStop(0,'#04122a00');light.addColorStop(1,'#04122ab0')
-    c.globalAlpha=scene.ease;c.fillStyle=light;c.fillRect(0,0,w,h);c.globalAlpha=1
-  }
+  // The edges get darker, the light stays on him.
+  if(scene)dark90(c,w,h,scene.ease)
   precipitation(c,w,h,state.weather,false,now)
   drawBadge33(effects,c,w,h,calm33())
 
@@ -970,20 +1016,23 @@ export function render(c,w,h,state,overlay,recorded=null) {
     drawAir(effects,c,project)
   }
 
-  if(state.phase==='end' && state.finish && !state.joy89){
+  // The board of the goal comes in with the camera; under the banner of the celebration
+  // only the confetti falls.
+  const cheer=scene?.kind==='joy'&&time-state.goalTime>=banner90
+  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&!scene)){
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
     // Between the score of the match (lower on a phone with a cutout) and the head of the player.
     const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
-    if(!recorded&&!goalSince361.has(state))goalSince361.set(state,now)
-    const age=recorded||calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
+    if(!goalSince361.has(state))goalSince361.set(state,now)
+    const age=calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
     const slam=1-(1-age)**3,over=Math.sin(Math.PI*age)*.09
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,under+size*.2):h*.49)
+    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),scene?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){
@@ -997,19 +1046,21 @@ export function render(c,w,h,state,overlay,recorded=null) {
         c.restore()
       }
     }
-    path([[-180,-78],[208,-78],[180,78],[-208,78]],accent)
-    path([[-191,-82],[202,-82],[169,72],[-224,72]],'#06172df7')
-    path([[-191,-82],[-132,-82],[-154,72],[-224,72]],'#0c2838')
-    c.textAlign='center'
-    c.fillStyle=accent
-    c.font='22px B, system-ui'
-    c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
-    c.fillStyle='#fff'
-    c.font='98px B, system-ui'
-    c.fillText(title,-4,30,350)
-    c.fillStyle=accent
-    c.font='34px B, system-ui'
-    c.fillText(state.practice!=null?'TRENING':turn50(state.pen47?[state.pen47.tally[0]+1,state.pen47.tally[1]]:state.score).join('  –  '),0,63)
+    if(!state.joy89){
+      path([[-180,-78],[208,-78],[180,78],[-208,78]],accent)
+      path([[-191,-82],[202,-82],[169,72],[-224,72]],'#06172df7')
+      path([[-191,-82],[-132,-82],[-154,72],[-224,72]],'#0c2838')
+      c.textAlign='center'
+      c.fillStyle=accent
+      c.font='22px B, system-ui'
+      c.fillText(state.practice!=null?(state.academy||'AKADEMIA'):state.minute+(state.added?'+'+state.added:'')+'′    /    ONE TOUCH',0,-49)
+      c.fillStyle='#fff'
+      c.font='98px B, system-ui'
+      c.fillText(title,-4,30,350)
+      c.fillStyle=accent
+      c.font='34px B, system-ui'
+      c.fillText(state.practice!=null?'TRENING':turn50(state.pen47?[state.pen47.tally[0]+1,state.pen47.tally[1]]:state.score).join('  –  '),0,63)
+    }
     c.restore()
   }
   return project

@@ -7,7 +7,8 @@ import {words78} from './words78.mjs'
 import {grammar78} from './grammar78.mjs'
 import {teams} from './season26.mjs'
 // Fixed rates of the game: 100 zł is 25 €, 25 $ or 20 £.
-export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.25],GBP:['£',.2]}
+// What one złoty buys. For one euro there are 1.16 dollars and 0.88 pounds, as at a bank.
+export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
 const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
 let index,upper,names
@@ -117,10 +118,10 @@ function say78(t){
 }
 // Numbers of an English text: 7,5 is 7.5 and 12 500 is 12,500.
 const figures=t=>t.replace(/(\d),(\d)(?!\d\d(?!\d))/g,'$1.$2').replace(/(\d)[\u00a0\u202f](?=\d{3})/g,'$1,')
-// v88: fees between clubs are written in euros everywhere, in Poland too. Only pounds and
-// dollars have their own figure.
+// v88: fees between clubs are written in euros everywhere, in Poland too. Whoever counts
+// in pounds or dollars reads the same fee in his own money.
 function euro88(t,g,keep){
- const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='GBP'?.8:1
+ const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='PLN'?1:coins44[state.coin][1]/coins44.EUR[1]
  return t.replace(/(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ](mln|tys\.)[\u00a0 ]€/g,(_,n,unit)=>{
   const raw=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate,big=unit==='mln'
   const v=big?raw>=100?Math.round(raw):Math.round(raw*10)/10:Math.round(raw)
