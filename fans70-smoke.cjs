@@ -23,11 +23,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('[data-id=fans70]');await p.locator('.fans70 article').first().waitFor();assert.equal(await p.locator('.fans70 article').count(),5);await wide(p);await english(p);await shot(p,'zadania')
   for(const h of await p.locator('.fans70 button').evaluateAll(l=>l.map(e=>e.getBoundingClientRect().height)))assert.ok(h>=44)
   await p.evaluate(()=>{window.opens=false});await p.tap('[data-id=fan70instagram]');await p.waitForTimeout(60);assert.equal(await p.locator('.done70').count(),0)
-  await p.evaluate(()=>{window.opens=true});await p.tap('[data-id=fan70instagram]');await p.locator('.done70').waitFor();assert.equal(await p.evaluate(()=>asked.at(-1).url),'https://www.instagram.com/one.touch/')
+  await p.evaluate(()=>{window.opens=true});await p.tap('[data-id=fan70instagram]');await p.locator('.done70').waitFor();assert.equal(await p.evaluate(()=>asked.findLast(o=>o.url).url),'https://www.instagram.com/one.touch/')
   await p.tap('[data-id=fan70week]');await p.waitForFunction(()=>document.querySelectorAll('.done70').length===2);await shot(p,'zrobione')
   await p.tap('[data-id=home]');await p.locator('.identity').waitFor();assert.equal(await p.locator('.invite57').count(),0)
   await p.tap('[data-id=settings]');await p.locator('[data-id=rate70]').scrollIntoViewIfNeeded();await english(p);assert.match(await p.locator('[data-id=fans70]').innerText(),/2 \/ 5/);await shot(p,'ustawienia')
-  await p.tap('[data-id=rate70]');assert.match(await p.evaluate(()=>asked.at(-1).url),/^https:\/\/apps\.apple\.com\/app\/id\d+\?action=write-review$/);await p.close()
+  await p.tap('[data-id=rate70]');assert.match(await p.evaluate(()=>asked.findLast(o=>o.url).url),/^https:\/\/apps\.apple\.com\/app\/id\d+\?action=write-review$/);await p.close()
   // 2. No names yet: nothing about profiles anywhere.
   p=await open(make(16),{},'');await p.locator('.identity').waitFor();assert.equal(await p.locator('[data-id=fans70]').count(),0);await p.tap('[data-id=settings]');assert.equal(await p.locator('[data-id=fans70]').count(),0);assert.equal(await p.locator('[data-id=rate70]').count(),1);await p.close()
   // 3. The rating: after a good match, never after a bad one, never twice.

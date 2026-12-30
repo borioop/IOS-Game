@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:B;src:url(assets/barlow-condensed-latin-800-italic.woff2)}body{margin:0;font-family:B}canvas{position:fixed;inset:0}</style><body>x<canvas id=cv></canvas>
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>@font-face{font-family:B;src:url(assets/barlow-condensed-latin-800-italic.woff2)}body{margin:0;font-family:B}canvas{position:fixed;inset:0}</style><body>x<canvas id=cv></canvas>
 <script type=module>
 const real=performance.now.bind(performance);let virt=1000;performance.now=()=>virt
 window.realNow=real
@@ -88,7 +88,7 @@ if(query.has('go')){try{
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja'])out['tempo '+s]=await pace(s,'night',100)
  await say(out)
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
- for(const s of ['rozny','gra'])for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:s,[k]:await cost(s,'night',24,1)})}
+ for(const s of ['gra'])for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:s,[k]:await cost(s,'night',24,1)})}
  heal()
 }catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}
  const list=query.get('go').split(','),i=list.indexOf(location.pathname.split('/')[1])

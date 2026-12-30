@@ -4,7 +4,7 @@ const {sin,cos,abs,min,max,PI,hypot}=Math,T=2*PI,D='#08162e',W='#fcffff',Y='#dff
 const sat=x=>max(0,min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>sat(x)**2*(3-2*sat(x)),step=(a,b,t)=>ease((t-a)/(b-a)),mix=(a,b,k)=>a.map((x,i)=>lerp(x,b[i],k))
 const rot=([x,y],a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]
 const add=([x,y],[u,v])=>[x+u,y+v]
-const cache=new Map()
+const cache=new Map(),fades90=new Map()
 const shades=new Map()
 function shade(hex,k){let own=shades.get(k);if(!own)shades.set(k,own=new Map());const seen=own.get(hex);if(seen)return seen;const v=parseInt(hex.slice(1),16);const color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp(v>>n&255,k>0?[255,251,228][i]:[5,12,39][i],abs(k))))+')';if(own.size>=200)own.clear();own.set(hex,color);return color}
 // Outline in a deep tone of the material: far away the kit keeps its colour.
@@ -19,11 +19,10 @@ function tools(c){
  function line(pts,s,w=1,f){c.beginPath();for(const [x,y] of pts)c.lineTo(x,y);if(f)c.closePath();inked(f,s,w)}
  // A surname is never a word to translate: raw44 tells the dictionary to leave it alone.
  function text(t,x,y,size,color,stroke,weight=2,font='B,Impact,sans-serif',limit=45){c.raw44=true;c.textAlign='center';c.font='900 '+size+'px '+font;if(stroke){c.lineWidth=weight;c.strokeStyle=stroke;c.strokeText(t,x,y,limit)}c.fillStyle=color;c.fillText(t,x,y,limit);c.raw44=false}
- function grad(x,y,u,v,...cols){let g=c.createLinearGradient(x,y,u,v);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));return g}
+ function grad(x,y,u,v,...cols){const tag=x+'|'+y+'|'+u+'|'+v+cols;let g=fades90.get(tag);if(!g){if(fades90.size>=600)fades90.clear();g=c.createLinearGradient(x,y,u,v);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));fades90.set(tag,g)}return g}
  function at(x,y,r=0,s=1,t=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,t)}
  function restore(){c.restore()}
- function clip(p){c.save();c.clip(p)}
- return {inked,path,oval,line,text,grad,at,restore,clip}
+ return {inked,path,oval,line,text,grad,at,restore}
 }
 export const moves=[
  ['idle','Gotowość',3.8],['run','Start i sprint',4.4],['dribble','Zwód i prowadzenie',3.2],['pass','Podanie',2.4],['drive','Mocny strzał',2.6],['curl','Strzał z rotacją',2.6],['loft','Podcięcie',2.5],['volley','Wolej',2.55],['header','Główka',2.4],['tackle','Wślizg',2.7],['miss','Po pudle',3.3],['tired','Zmęczenie',3.2],['hurt','Kontuzja',3.7],['catch','Chwyt',2.8],['parry','Parada',3.1],['tip','Nad poprzeczką',3.1],['punch','Piąstkowanie',2.8],['foot','Obrona nogą',2.55],
@@ -38,6 +37,21 @@ function stride(u){
  const m=i===2?(j===1?-43/.22:0):(b[j]-l[j])/(b[0]-l[0]),n=i===7?(j===1?-43/.22:0):(r[j]-a[j])/(r[0]-a[0])
  return lerp(a[j],b[j],ease(x))+h*x*(1-x)*((1-x)*m-x*n)
  })
+}
+// The chin and jaw as straight edges: a full beard is cut to them.
+const chin90=[-1,1].map(m=>{
+ const pts=[[24,-4],[22,12]],arc=(a,b,e)=>{for(let i=1;i<6;i++){const t=i/5;pts.push(mix(mix(a,b,t),mix(b,e,t),t))}}
+ arc([22,12],[20,23],[6,27]);arc([6,27],[0,29],[-6,27]);arc([-6,27],[-22,23],[-23,10]);pts.push([-24,-4])
+ return pts.map(([x,y])=>[x*m,y])
+})
+function onFace(pts,m){
+ const edge=chin90[m<0?0:1]
+ for(let i=1;i<edge.length&&pts.length;i++){
+  const [ax,ay]=edge[i-1],[bx,by]=edge[i],side=([x,y])=>m*((bx-ax)*(y-ay)-(by-ay)*(x-ax)),out=[]
+  pts.forEach((p,j)=>{const o=pts[(j||pts.length)-1],u=side(o),v=side(p);if(u*v<0)out.push(mix(o,p,u/(u-v)));if(v>=0)out.push(p)})
+  pts=out
+ }
+ return pts
 }
 const star89=[...Array(10)].map((_,i)=>[cos(i*PI/5-PI/2)*(i%2?1.5:3.5),sin(i*PI/5-PI/2)*(i%2?1.5:3.5)])
 const looks={skin:'#d58e58',hair:'#251d2a',cut:1,beard:0,ink:[],shirt:'#1258d9',trim:'#ffce20',pants:'#102659',number:1,name:'',build:1}
@@ -349,7 +363,7 @@ function crestShape(z,az){
  z.closePath()
 }
 export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
- const o={...looks,...appearance}, {inked,path,oval,line,grad,text,at,restore,clip}=tools(c)
+ const o={...looks,...appearance}, {inked,path,oval,line,grad,text,at,restore}=tools(c)
  const {yaw,turn,neck,trunk,face,lean,roll,root,t,gk,mood}=p
  const fc=cos(yaw+turn),dir=sin(yaw+turn),sx=.59+.41*abs(fc),a=yaw+p.look,fx=sin(a),fz=cos(a)
  const shirt=gk?o.gkShirt||'#ff7339':o.shirt,trim=gk?'#302951':o.trim,kitDark=shade(shirt,-.55),pants=o.pants,skin=o.skin,shadow=shade(skin,-.34),highlight=shade(skin,.33),hair=o.hair
@@ -377,18 +391,43 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    }
    at(...A,-Math.atan2(x,y))
    c.scale(thick,1)
+   limb=[l,r,R];whole()
+   const tone=bright?base:shade(base,-.2)
+   inked(grad(-r,0,r,0,shade(base,.19),tone,shade(base,-.26)),dark,1.9)
+   // The shaded side keeps to the edge of the limb. No mask: on an iPhone masks cost more than all the rest.
+   const w=.5+.5/R
+   c.beginPath();c.moveTo(r*.39,-min(5,r*.78));c.lineTo(r*.96,-2.4);c.lineTo(r,0);c.quadraticCurveTo(r*1.04,l*.44,R,l)
+   c.quadraticCurveTo(R*(1-w),l+R*1.55*w,-1,l+R*.77);c.lineTo(r*.57,l*.55);inked('#0616383b')
+   line([[-r+.5,.4],[-r+.35,l*.34],[-R+.3,l*.85]],rim,1.1)
+   detail?.(l,r);restore()
+ }
+ // The outline of the limb being drawn, and a stripe across it that ends exactly at its edges.
+ let limb
+ function whole(){
+   const [l,r,R]=limb
    c.beginPath()
    c.moveTo(-r,0);c.quadraticCurveTo(-r*1.12,-r*1.42,0,-r*.87);c.quadraticCurveTo(r,-r*.85,r,0)
    c.quadraticCurveTo(r*1.04,l*.44,R,l);c.quadraticCurveTo(0,l+R*1.55,-R,l);c.quadraticCurveTo(-r*1.14,l*.43,-r,0)
-   const tone=bright?base:shade(base,-.2)
-   inked(grad(-r,0,r,0,shade(base,.19),tone,shade(base,-.26)),dark,1.9);c.save();c.clip()
-   line([[r*.39,-5],[r*1.3,-1],[r*1.2,l+8],[-1,l+7],[r*.57,l*.55]],null,0,'#0616383b')
-   line([[-r+.3,0],[-r+.35,l*.34],[-R+.3,l*.85]],rim,1.1)
-   detail?.(l,r);restore();restore()
  }
- function tattoo(l,r){
-   c.fillStyle='#18273ad6';c.fillRect(-r*2,-10,r*4,l+19)
-   for(let i=0;i<3;i++){let y=i*10-4;line([[-r,y],[0,y+7],[r,y-1]],shade(skin,-.17),1.6);line([[-r,y+3],[0,y+11],[r,y+3]],skin,.8)}
+ function band(from,to,color){
+   const [l,r,R]=limb,end=min(to,l)
+   const at=(h,y)=>(Math.sqrt(h*h+(1-2*h)*y/l)-h)/(1-2*h)
+   const spot=(k,h,u,v)=>{const m=u+v-2*u*v;return [(1-u)*(1-v)*r+m*k*r+u*v*R,m*h*l+u*v*l]}
+   const u=at(.44,from),v=at(.44,end),m=at(.43,from),n=at(.43,end),left=(a,b)=>{const q=spot(1.14,.43,a,b);return [-q[0],q[1]]}
+   c.beginPath();c.moveTo(...spot(1.04,.44,u,u));c.quadraticCurveTo(...spot(1.04,.44,u,v),...spot(1.04,.44,v,v))
+   if(to>l){
+     const d=min(1,(to-l)/(.775*R)),x=Math.sqrt(1-d),w=(1-x)/2,low=l+.775*R*d,mid=l+1.55*R*w
+     c.quadraticCurveTo(R*(1-w),mid,R*x,low);c.lineTo(-R*x,low);c.quadraticCurveTo(-R*(1-w),mid,-R,l)
+   }else c.lineTo(...left(n,n))
+   c.quadraticCurveTo(...left(m,n),...left(m,m));inked(color)
+ }
+ function tattoo(l,r,from,to){
+   if(to)band(from,to,'#18273ad6');else{whole();inked('#18273ad6')}
+   for(let i=0;i<3;i++){
+     const y=i*10-4,e=r-.8
+     if(to&&i!==1)continue
+     line([[-e,y+.5],[0,y+7],[e,y-.4]],shade(skin,-.17),1.6);line([[-r,y+3],[0,y+11],[r,y+3]],skin,.8)
+   }
    oval(-2,l*.46,3.8,3.8,skin);oval(-1,l*.46,2.7,2.7,dark)
  }
  function leg({s,hip,knee,ankle,shoeAngle}){
@@ -396,14 +435,14 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    if(kneel)shoe()
    tube(knee,ankle,7.5,5.1,skin,(l,r)=>{
      if(s>0&&ink.includes(3))tattoo(l,r)
-     c.fillStyle=shade(shirt,near?-.09:-.29);c.fillRect(-11,l*.31,22,l)
-     for(const [k,v,w]of [[.32,trim,3],[.42,trim,1],[.85,'#08215566',2],[.93,W,2]])line([[-10,l*k],[10,l*k]],v,w)
+     band(l*.31,l*2,shade(shirt,near?-.09:-.29))
+     for(const [k,v,w]of [[.32,trim,3],[.42,trim,1],[.85,'#08215566',2],[.93,W,2]])band(l*k-w/2,l*k+w/2,v)
      line([[-5,l*.47],[-4,l*.77]],'#ffffff4a',2)
    },near)
    tube(hip,knee,10,7.5,skin,(l,r)=>{line([[-9,l*.65],[7,l*.59],[4,l*.69]],null,0,'#3f10222e')},near)
    tube(hip,mix(hip,knee,.54),11.9,11.4,pants,(l,r)=>{
-     line([[s*9,-9],[s*9,l+1]],shirt,4);line([[s*10,-6],[s*10,l-5]],trim,1.6)
-     line([[-11,l-1],[0,l+1],[12,l-1]],shade(shirt,.14),2.6)
+     line([[s*9,-5],[s*9,l-2]],shirt,4);line([[s*10,-5],[s*10,l-5]],trim,1.6)
+     line([[-10.2,l-1],[0,l+1],[10.2,l-1]],shade(shirt,.14),2.6)
      line([[-7,l*.25],[5,l*.5],[-5,l*.47]],null,0,'#91bbff30')
    },near)
    if(!kneel)shoe()
@@ -433,9 +472,9 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      tube(shoulder,elbow,8.6,6.6,skin,null,near)
      tube(shoulder,mix(shoulder,elbow,.62),10.4,8.75,shirt,(l,r)=>{
        line([[s*5,-7],[s*7,5],[s*6,10]],trim,2.7)
-       line([[-11,l],[11,l]],trim,3.2)
+       band(l-1.6,l+1.6,trim)
        if(s===1&&o.captain&&!gk){
-         c.fillStyle=Y;c.fillRect(-14,l-10,28,10);text('C',0,l-1.6,9,D,null,1,'Arial')
+         band(l-10,l,Y);text('C',0,l-1.6,9,D,null,1,'Arial')
        }
      },near,s===1&&o.captain&&!gk)
    return
@@ -443,7 +482,7 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    if(part===1){
    tube(elbow,hand,6.35,4.35,gk?shirt:skin,(l,r)=>{
      if(!gk&&ink.includes(s===1?1:0)){
-       if(s<0){c.beginPath();c.rect(-10,6,20,l*.42);c.clip();tattoo(l,r)}
+       if(s<0)tattoo(l,r,6,6+l*.42)
        else tattoo(l,r)
      }
    },near,!gk&&ink.includes(s===1?1:0)?(s<0?2:1):0)
@@ -477,22 +516,24 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
  function torso(){
    at(...trunk,lean,sx*thick,hypot(...trunk)/62)
    const out='M-10 -6 Q-25 -5 -27 4 L-21 25 L-20 47 L-23 56 Q0 63 23 56 L20 48 L21 25 L27 4 Q23 -5 10 -6Z'
-   clip(path(out,grad(-24,0,29,25,shade(shirt,.24),shirt,shade(shirt,-.37+.25*q)),outline(shirt,q),2.1+.7*q))
+   path(out,grad(-24,0,29,25,shade(shirt,.24),shirt,shade(shirt,-.37+.25*q)),outline(shirt,q),2.1+.7*q)
+   // Every mark is cut to the shape of the shirt, so no mask is needed.
    let fl=sin(12*t)*p.speed*2
-   if(!q)for(let x=-25;x<30;x+=7)line([[x,-9],[x+fl,60]],'#061d5924',2)
-   for(let s of S){
-     line([[s*9,-5],[s*22,0],[s*27,1]],trim,4)
-     if(far)continue
-     line([[s*23,10],[s*15,34],[s*19,55],[s*30,62],[s*28,14]],null,0,'#02143655')
-     line([[s*23,16],[s*18,37],[s*19,51]],trim,1.6)
+   if(!q)for(let x=-25;x<30;x+=7){const e=abs(x+.5)>20;line(e?[[x,1],[x+fl*.1,11]]:[[x,-4.4],[x+fl,56.4]],'#061d5924',2)}
+   path('M8 -6 L10 -6 Q23 -5 27 4 L26.6 3 L21.4 2 L8.3 -3.1 Q7 -4 8 -6Z M-8 -6 L-10 -6 Q-25 -5 -27 4 L-26.6 3 L-21.4 2 L-8.3 -3.1 Q-7 -4 -8 -6Z',trim)
+   if(!far){
+     path('M23 10 L15 34 L19 55 L21.4 56.5 L23 56 L20 48 L21 25 L24.9 11.5Z M-23 10 L-15 34 L-19 55 L-21.4 56.5 L-23 56 L-20 47 L-21 25 L-24.9 11.5Z','#02143655')
+     for(let s of S)line([[s*22.6,16.6],[s*18,37],[s*19,51]],trim,1.6)
    }
-   if(o.pattern===0)for(const x of [-14,0,14])line([[x,-6],[x,60]],trim,6)
-   if(o.pattern===3)line([[0,-6],[29,-6],[29,60],[0,60]],null,0,trim)
-   if(o.pattern===1)line([[-30,27],[30,27]],trim,12)
-   if(o.pattern===2)line([[26,0],[-29,48]],trim,10)
-   if(!far)path('M-28 41 L-9 48 L-23 46 L-23 56 L-7 58 L12 50 L6 49 L27 42 L23 62 L-26 64Z','#06143756')
-   if(!far)path('M-19 31 L2 39 L-15 36Z M-18 25 L-13 9 L-19 13Z M14 41 L-4 49 L10 46Z','#ffffff21')
-   path('M-25 55 Q0 62 25 55',null,trim,2)
+   if(o.pattern===0)path('M11 -6 L17 -4.6 L17 57.6 Q14 58.4 11 58.7Z M-3 -6 L3 -6 L3 59.4 Q0 59.6 -3 59.4Z M-11 -6 L-17 -4.8 L-17 57.6 Q-14 58.4 -11 58.7Z',trim)
+   if(o.pattern===3)path('M0 -6 L10 -6 Q23 -5 27 4 L21 25 L20 48 L23 56 Q11.5 59.5 0 59.5Z',trim)
+   if(o.pattern===1)path('M-22.1 21 L22.1 21 L21 25 L20.65 33 L-20.65 33 L-21 25Z',trim)
+   if(o.pattern===2)path('M21.4 -2.6 Q25.2 -.1 27 4 L26.4 6.3 L-20 46.8 L-20.6 34Z',trim)
+   if(!far){
+     path('M-20.2 43.9 L-9 48 L-20 46.4Z M-23 56 L-7 58 L12 50 L6 49 L20.2 44.3 L20 48 L23 56 Q0 63 -23 56Z','#06143756')
+     path('M-19 31 L2 39 L-15 36Z M-18 25 L-13 9 L-19 13Z M14 41 L-4 49 L10 46Z','#ffffff21')
+   }
+   path('M-21.9 55.8 Q0 61.9 21.9 55.8',null,trim,2)
    if(abs(fc)>.15){
      c.translate((fc>0?5:7)*dir*Math.sign(fc),0)
      c.globalAlpha*=step(.17,.4,abs(fc))
@@ -508,7 +549,7 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
        text('ONE TOUCH',-2*dir,31,9.6,W,D,1.4,undefined,36)
      }
    }
-   restore();restore()
+   restore()
    at(...neck,lean)
    const collar=lerp(4,16,step(-.8,.7,fc))
    line([[-9,-6],[-10,collar*.56],[0,collar],[10,collar*.56],[9,-6]],D,1.8,skin)
@@ -533,7 +574,7 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    for(let s of S){let g=nearEar(s)<1?step(.93,.18,s*fx):0
      if(g>0){oval(s*22,5,6*g,7.6*g,skin,D,1.9);line([[s*24,4],[s*23,6]],D,.98)}
    }
-   clip(path(skull,skin,outline(skin,q*.7),2.6))
+   path(skull,skin,outline(skin,q*.7),2.6)
 
    const blink=far?1:1-.94*step(.065,0,abs((t+o.number*.042)%3.25-2.57))
    if(fz>-.5){
@@ -562,13 +603,10 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
       const edge=lerp(-23,23,across)
       const far=22,span=far-edge
       if(be===2){
-        const jaw=c
-        c.beginPath()
-        jaw.moveTo(edge,12)
-        jaw.bezierCurveTo(edge+span*.23,21,far-span*.19,20,far,12+8*across)
-        jaw.lineTo(24,30);jaw.lineTo(edge+span*.12,32)
-        jaw.quadraticCurveTo(edge-3,20,edge,12)
-        jaw.closePath()
+        const pts=[],from=[edge,12],to=[far,12+8*across],a=[edge+span*.23,21],b=[far-span*.19,20],low=[edge+span*.12,32],in90=[edge-3,20]
+        for(let i=0;i<9;i++){const t=i/8,m=mix(a,b,t);pts.push(mix(mix(mix(from,a,t),m,t),mix(m,mix(b,to,t),t),t))}
+        pts.push([24,30]);for(let i=0;i<5;i++){const t=i/5;pts.push(mix(mix(low,in90,t),mix(in90,from,t),t))}
+        c.beginPath();for(const [x,y]of onFace(pts,fx<0?-1:1))c.lineTo(x,y);c.closePath()
         inked(hair)
       }else{
         for(let i=0;i<14;i++){
@@ -588,7 +626,6 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      restore()
    }
 
-   restore()
    if(cut!==6){
      at(-fx*2,jump*.65)
 
@@ -602,16 +639,18 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
        for(let i=-3;i<=3;i++){let x=i*7.4,y=-29+i*i*1.93;oval(x,y,7.8,8.7,hair);pathRipple(x-2,y-5)}
      }else{
        cut===5?crestShape(c,az):hairShape(c,cut,az)
-       inked(far?hair:grad(0,-36,8,-9,shade(hair,.19),hair,shade(hair,-.25)),D,2);c.save();c.clip()
-       path('M-26 -21 L-4 -32 L-8 -26 L13 -32 Q6 -23 -12 -22 L-9 -26Z','#fff2')
+       inked(far?hair:grad(0,-36,8,-9,shade(hair,.19),hair,shade(hair,-.25)),D,2)
+       if(cut===5){const e=-lerp(9,az<0?15:21,abs(sin(az)));line([[e,-23.6],[-4,-30],[-6.4,-26],[8,-30],[4,-24.4],[-7,-22.4]],null,0,'#fff2')}
+       else path('M-19 -23.5 L-5 -29.8 L-8 -25.7 L11.5 -30.4 Q6 -23 -12 -22 L-9.3 -25.7Z','#fff2')
        if(!far&&cut===3&&abs(az)>.8)for(const v of [2,2.6,3.2,-2,-2.6]){const g=cos(az+v);if(g>.1){const x=23*sin(az+v);line([[x*.8,-18],[x,4],[x*1.05,30]],'#ffffff1c',1.6*g)}}
-       restore()
      }
      restore()
    }
    for(const s of S){const g=nearEar(s);if(g>0){
-     const x=23*sin(az+s*1.62),w=5.6,e=x<0?-1:1
-     c.save();if(g<1){c.beginPath();c.rect(e<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
+     // While it slides out from behind the hair only its outer part is drawn.
+     const x=23*sin(az+s*1.62),w=5.6,m=x<0?PI:0,k=25-15*g-abs(x),part=v=>g<1?Math.acos(max(-1,min(1,k/v))):PI
+     c.beginPath();c.ellipse(x,4,w,7.4,0,m-part(w),m+part(w));inked(skin,outline(skin,q*.7),1.8)
+     if(!far){const v=part(w*.42),u=x<0?T:0,from=max(u-2.3,m-v),to=min(u+1.2,m+v);if(from<to){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,from,to);inked(null,shadow,1.3)}}
    }}
    if(cut===4&&fz<=-.12){oval(-fx*25,-23+jump,12,11,hair,D,2);oval(-fx*25-3,-26+jump,6,4.4,shade(hair,.16))}
 
