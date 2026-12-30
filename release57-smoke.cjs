@@ -8,6 +8,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const bridge=({nudge,center})=>{
   const cells=()=>JSON.parse(localStorage.getItem('test.cells')||'{}'),asked=window.asked=[]
   window.state={nudge,center}
+  // Every note the game shows, also one that is gone before anybody looks.
+  new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeName==='ASIDE')requestAnimationFrame(()=>{const r=n.getBoundingClientRect(),top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(r.width>99&&n.contains(top))sessionStorage.setItem('notes',(sessionStorage.getItem('notes')||'')+n.textContent+'|')})}).observe(document,{childList:true,subtree:true})
   const answer=o=>{
    if(o.do==='cloud.start'||o.do==='cloud.heads')return{works:true,device:'iPhone',heads:Object.fromEntries(Object.entries(cells()).map(([k,v])=>[k,v.head]))}
    if(o.do==='cloud.read')return cells()[o.key]?.text??null
@@ -76,10 +78,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    p=await open({'ot.szatnia.1.1':c});await p.waitForFunction(()=>localStorage.getItem('test.cells')?.includes('career.1'))
    if(at==='preview'){await p.tap('[data-id=play]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).previewSeed!=null)}else if(at==='report')assert.equal(await p.locator('.identity').count(),0)
    const later=make('Jan Lis',14,9),text=JSON.stringify(later)
-   // The note goes away by itself, so the check looks for it from the start.
-   const note=p.locator('aside').waitFor()
+   await p.evaluate(()=>sessionStorage.removeItem('notes'))
    await p.evaluate(([text,sum])=>{const cells=JSON.parse(localStorage.getItem('test.cells')),old=JSON.parse(cells['career.1'].head);cells['career.1']={text,head:JSON.stringify({...old,sum,at:old.at+9,device:'iPad',played:14,goals:9,seen:{...old.seen,ipad:old.at+9}})};localStorage.setItem('test.cells',JSON.stringify(cells));dispatchEvent(new CustomEvent('ot-cloud',{detail:'new'}))},[text,sum57(text)])
-   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await note;await p.locator('.identity').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')).played===14);await p.waitForFunction(()=>sessionStorage.getItem('notes'));await p.locator('.identity').waitFor();assert.equal(await p.locator('.copy57').count(),0,name+' '+at);await done(p)
   }
 
   // The button in Settings opens the question of that career, also over a result. A career begun before the copy came is asked about at once.
