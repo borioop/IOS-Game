@@ -49,7 +49,6 @@ const fs=require('node:fs')
      const box=e.matches('.strip')?e.parentElement:e
      if(!box.offsetParent)continue
      // v92: a thing whose photo the owner has still to make stands on plain navy.
-     if(/ a-n-/.test(e.className)&&!/url\(/.test(getComputedStyle(e,':before').backgroundImage))continue
      const s=getComputedStyle(e,e.matches('.strip')?null:':before'),url=/url\("?([^")]+)/.exec(s.backgroundImage)?.[1]
      out.push({title:(box.querySelector('strong')||box).textContent.trim(),kind:e.className,url,key:url&&url+(e.className.includes('art36')?'':s.backgroundPosition)})
     }

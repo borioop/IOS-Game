@@ -53,3 +53,11 @@ test('v92: the new names are in every language',()=>{
   assert.doesNotMatch(say44('Zawieszenie · czwarta żółta kartka w lidze · pozostało spotkań: 1'),/kartka|spotkań/,l);assert.doesNotMatch(say44('Rzuty karne dostaniesz od 80 pkt'),/dostaniesz/,l)}
  set44('pl','PLN')
 })
+
+test('every new thing in the shop has its own photo',async()=>{
+ const {readFileSync,existsSync}=await import('node:fs'),{createHash}=await import('node:crypto'),file=f=>new URL(f,import.meta.url)
+ const names=[...readFileSync(file('GRAFIKI-SKLEP.md'),'utf8').matchAll(/^\| .+? \| `(n-[a-z0-9-]+)` \|/gm)].map(m=>m[1]),page=readFileSync(file('ios/Web/index.html'),'utf8')
+ assert.equal(names.length,120)
+ for(const n of names){assert.ok(existsSync(file('assets/a36-'+n+'.webp')),n);assert.ok(page.includes('.a-'+n+'{--art:url('),n)}
+ assert.equal(new Set(names.map(n=>createHash('md5').update(readFileSync(file('assets/a36-'+n+'.webp'))).digest('hex'))).size,120)
+})

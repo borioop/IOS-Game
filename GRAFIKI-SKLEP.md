@@ -1,6 +1,6 @@
 # Grafiki do sklepu (paczka 92)
 
-Do zrobienia: **120**. Możesz robić je partiami. Rzecz bez zdjęcia stoi w grze na gładkim, granatowym tle.
+Zrobione: **120 ze 120**. Wszystkie zdjęcia są już w grze (`assets/a36-n-….webp`), oryginały leżą w `grafiki-sklep/`.
 
 ## Jak ma wyglądać zdjęcie
 

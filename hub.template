@@ -1053,7 +1053,7 @@ html:not([lang=pl],[lang=en]) .next361{--top:17px}
 .home .energy67>div{font-size:14px;letter-spacing:-.2px}
 html:not([lang=pl],[lang=en]) .shelf>.friendly strong{font-size:21px;max-width:calc(100% - 118px)}
 html:not([lang=pl],[lang=en]) .todo51 strong{letter-spacing:-.4px}
-html:not([lang=pl],[lang=en]) .product .friendly strong{font-size:22px;overflow-wrap:anywhere}
+html:not([lang=pl],[lang=en]) .product .friendly strong{font-size:22px;overflow-wrap:break-word;min-width:min-content}
 .milestone{flex-wrap:wrap}.milestone>div{flex-basis:88px}
 }
 @media(max-width:350px){.facts361>div{gap:5px}.facts361 svg{width:20px}.poster361 .fit63 span{padding-inline:7px}.effort47 .seg47 button{padding-inline:2px;font-size:19px}.next361{gap:7px;margin-inline:3%;padding-inline:9px}.next361 svg{width:26px}.next361 small{font-size:11px;letter-spacing:-.3px}.next361 b{font-size:15px}.next361{--top:19px;--side:162px}}
