@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir pw && cd pw && npm init -y >/dev/null && npm i --silent playwright@1.63.0
           npx playwright install --with-deps chromium-headless-shell | tail -2
+          # A phone has a narrow, modern font of its own; without Inter the wide DejaVu would stand in for it.
+          sudo apt-get install -y -qq fonts-inter fonts-liberation >/dev/null && sudo cp ../repo/smokes/fonts.conf /etc/fonts/conf.d/56-prefer-inter.conf && fc-cache -f && fc-match system-ui
           node -v; nproc; free -m | sed -n 2p
       - name: Play
         run: cd repo && NODE_PATH=$PWD/../pw/node_modules bash smokes/run.sh ${{ matrix.part }} 14

@@ -1,3 +1,10 @@
 # Pushing a change of this file runs the browser checks on GitHub's computers.
-# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 90, first run.
-all
+# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 90, the eight that failed.
+release24
+release44
+release48
+release50
+release57
+release64
+release71
+release89
