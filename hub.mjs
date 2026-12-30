@@ -1548,7 +1548,7 @@ function life64(){
   ].filter(x=>x[4])
 }
 function salon48(){
-  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="1" translate="no">'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
+  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="3" translate="no"'+(c.name.length>15?' class="long"':'')+'>'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
 }
 let stopStudio88,memo88={}
 function setupStudio88(el){
@@ -2118,7 +2118,7 @@ root.onclick=e=>{
     const seed=c.byeSeed48=crypto.getRandomValues(new Uint32Array(1))[0],me=c.world.me,home=info(c.world,me)
     const day=matchDay31(c.season,490),config=farewell48(c,{...setup({...c,previewSeed:seed}),capacity:home.capacity},seed)
     Object.assign(config,{rights:{captain:true,free:true,penalty:true,edge:.2,role47:c.role},place:placeOf31(teamData[me][3],day),teams:[team(me).slice(0,3).toUpperCase(),'PRZ'],team:{attack:70,support:.6},opponent:{defense:60},vision:c.ability[3]/100,
-      kit:{home:home.color,homeTrim:home.accent,away:'#f3f6ff',awayTrim:'#1d3f7a',styles:[me%4,1]},clubs28:[{name:team(me),colors:[home.color,home.accent]},{name:'Drużyna Przyjaciół',colors:['#f3f6ff','#1d3f7a']}],tifo39:[home.color,home.accent]})
+      kit:{home:home.color,homeTrim:home.accent,away:'#f3f6ff',awayTrim:'#1d3f7a',styles:[me%4,1]},clubs28:[{name:team(me),colors:[home.color,home.accent]},{name:'Drużyna Przyjaciół',colors:['#f3f6ff','#1d3f7a']}],tifo39:[home.color,home.accent],gloves90:[config.training90,'Drużyna Przyjaciół']})
     save();return launch(config)
   }
   else if(id==='archive'&&page==='retire'&&!demo){

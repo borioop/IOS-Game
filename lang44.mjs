@@ -6,7 +6,7 @@ import {rules44,nth44} from './rules44.mjs'
 import {words78} from './words78.mjs'
 import {grammar78} from './grammar78.mjs'
 import {teams} from './season26.mjs'
-// Fixed rates of the game: 100 zł is 25 €, 25 $ or 20 £.
+// Fixed rates of the game: 100 zł is 25 €, 29 $ or 22 £.
 // What one złoty buys. For one euro there are 1.16 dollars and 0.88 pounds, as at a bank.
 export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
 const state={lang:'pl',coin:'PLN',miss:null}
@@ -123,10 +123,11 @@ const figures=t=>t.replace(/(\d),(\d)(?!\d\d(?!\d))/g,'$1.$2').replace(/(\d)[\u0
 function euro88(t,g,keep){
  const sign=state.coin==='PLN'?'€':coins44[state.coin][0],rate=state.coin==='PLN'?1:coins44[state.coin][1]/coins44.EUR[1]
  return t.replace(/(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ](mln|tys\.)[\u00a0 ]€/g,(_,n,unit)=>{
-  const raw=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate,big=unit==='mln'
-  const v=big?raw>=100?Math.round(raw):Math.round(raw*10)/10:Math.round(raw)
+  const raw=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate*(unit==='mln'?1:.001),big=Math.round(raw*1000)>=1000
+  // 900 thousand euros are more than a million dollars: the unit follows the sum.
+  const v=big?raw>=100?Math.round(raw):Math.round(raw*10)/10:Math.round(raw*1000)
   if(g)return keep(g.money(big?v:v*1000,big,sign))
-  if(state.lang==='pl')return v.toLocaleString('pl-PL')+'\u00a0'+unit+'\u00a0'+sign
+  if(state.lang==='pl')return v.toLocaleString('pl-PL')+'\u00a0'+(big?'mln':'tys.')+'\u00a0'+sign
   return sign+v.toLocaleString('en-GB')+(big?'M':'K')
  })
 }

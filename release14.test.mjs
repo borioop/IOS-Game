@@ -14,6 +14,11 @@ const player=()=>{
 test('academy follows origin, independent of nationality',()=>{
  for(const [origin,label] of ['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE'].entries())
  assert.equal(setup({...rookie('Jan','Napastnik',7),origin,nationality:4}).academy,label)
+ // In a club the board speaks the language of its league, wherever the academy was.
+ for(const [origin,label] of [[4,'AKADEMIE'],[1,'ACADEMY'],[3,'ACCADEMIA']]){
+  const c={...rookie('Jan Lis','Napastnik',7),origin,stage:'offer',trial:4,nationality:0}
+  sign(c,0);c.event=false;c.origin=0;assert.equal(setup(c).academy,label)
+ }
 })
 test('one personal meeting per fixture, relationship milestones and expenses',()=>{
  const c=player();c.age=18

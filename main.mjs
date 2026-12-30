@@ -183,6 +183,8 @@ function persist(s,stage){
 }
 // The name on his shirt and the dance after his goal.
 const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
+// The names of the two keepers: ours and theirs, in training twice our own.
+const gloves=()=>!practicing&&career.gloves90||career.training90&&[career.training90,career.training90]||career.clubs28?.map(c=>c.name)
 function restore(){
   if(!career)return false
   try{
@@ -196,6 +198,8 @@ function restore(){
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
     // A match left in package 88 knows neither his name for the shirt nor his own dance.
     if(s.appearance&&!('joy' in s.appearance))Object.assign(s.appearance,signed89())
+    // Nor does one from package 89 know the keepers.
+    s.gloves90??=gloves()
     if(saved.stage==='half')halfTime(s)
     else if(saved.stage==='final')result(s)
     else start(s)
@@ -608,7 +612,7 @@ function listen32(){
 function begin(s){
   if(career){
     if(!practicing)s.kit=career.kit
-    s.gloves90=career.gloves90||career.clubs28?.map(c=>c.name)
+    s.gloves90=gloves()
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue

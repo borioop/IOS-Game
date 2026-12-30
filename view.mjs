@@ -70,20 +70,47 @@ const gloveHairs=[['#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78','
   ['#1b1721','#1b1721','#563326','#91441e'],['#1b1721','#1b1721','#563326'],['#1b1721'],['#1b1721']]
 const gloveCuts=[0,1,0,2,6,1,0,5,0,3,1,4,6,0,1,2,0,1,0]
 const goalkeepers=new Map()
-const rgb90=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
-const apart90=(a,b)=>Math.hypot(...rgb90(a).map((v,i)=>v-rgb90(b)[i]))>100
-export function gloves90(club='',kit,other){
-  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair,key=club+taken.join('')
+// How far apart two colours are for the eye (CIEDE2000), not for the numbers: two reds that
+// differ by a hundred steps are still two reds on the pitch.
+const labs90=new Map()
+function lab90(hex){
+  if(!labs90.has(hex)){
+    const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16)/255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92})
+    const [x,y,z]=[(.4124564*r+.3575761*g+.1804375*b)/.95047,.2126729*r+.7151522*g+.072175*b,(.0193339*r+.119192*g+.9503041*b)/1.08883].map(t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116)
+    labs90.set(hex,[116*y-16,500*(x-y),200*(y-z)])
+  }
+  return labs90.get(hex)
+}
+export function between90(one,two){
+  const [L1,a1,b1]=lab90(one),[L2,a2,b2]=lab90(two),rad=Math.PI/180,seven=x=>Math.sqrt(x**7/(x**7+25**7))
+  const G=.5*(1-seven((Math.hypot(a1,b1)+Math.hypot(a2,b2))/2)),A1=a1*(1+G),A2=a2*(1+G),C1=Math.hypot(A1,b1),C2=Math.hypot(A2,b2)
+  const hue=(b,a)=>a||b?(Math.atan2(b,a)/rad+360)%360:0,h1=hue(b1,A1),h2=hue(b2,A2),grey=!(C1*C2)
+  let d=h2-h1;if(grey)d=0;else if(d>180)d-=360;else if(d<-180)d+=360
+  const L=(L1+L2)/2,C=(C1+C2)/2,H=grey?h1+h2:Math.abs(h1-h2)<=180?(h1+h2)/2:(h1+h2+(h1+h2<360?360:-360))/2
+  const T=1-.17*Math.cos((H-30)*rad)+.24*Math.cos(2*H*rad)+.32*Math.cos((3*H+6)*rad)-.2*Math.cos((4*H-63)*rad)
+  const l=(L2-L1)/(1+.015*(L-50)**2/Math.sqrt(20+(L-50)**2)),c=(C2-C1)/(1+.045*C),h=2*Math.sqrt(C1*C2)*Math.sin(d/2*rad)/(1+.015*C*T)
+  return Math.sqrt(l*l+c*c+h*h-Math.sin(60*Math.exp(-(((H-275)/25)**2))*rad)*2*seven(C)*c*h)
+}
+const apart90=(a,b)=>between90(a,b)>20
+export function gloves90(club='',kit,other,snow=false){
+  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair
+  // Halves and stripes show the second colour too, and white is lost in the snow. When
+  // nothing suits them all, the two main colours and the other keeper decide.
+  const also=[...[kit?.homeTrim,kit?.awayTrim].filter((v,i)=>v&&[0,3].includes(kit.styles?.[i])),...snow?['#e6ecf5']:[]]
+  const key=club+taken.join('')+also.join('')
   if(!goalkeepers.has(key)){
     let h=2166136261
     for(let i=0;i<club.length;i++)h=Math.imul(h^club.charCodeAt(i),16777619)
     // Two names that differ by one letter are still two different men.
     const roll=n=>{h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);h=(h^h>>>16)>>>0;return h%n}
-    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)],hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
-    const free=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
+    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)];let hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
+    const fits=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),best=fits.filter(c=>also.every(k=>apart90(c,k))),free=best.length?best:fits,shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
     if(goalkeepers.size>40)goalkeepers.clear()
-    const cut=gloveCuts[roll(gloveCuts.length)],beard=[0,0,1,0,2,0,1,3,0,2][roll(10)]
-    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard:cut===3?beard||1:beard,
+    const cut=gloveCuts[roll(gloveCuts.length)],some=[0,0,1,0,2,0,1,3,0,2][roll(10)]
+    // Long hair or a bun: dark, and with a beard.
+    const long=cut===3||cut===4,beard=long?2:some
+    if(long&&hair!=='#1b1721')hair='#563326'
+    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard,
       gkShirt:free.includes(shirt)?shirt:second||'#b86bff',pants:'#302951'})
   }
   return goalkeepers.get(key)
@@ -548,6 +575,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   const light2d=state.weather?.hour==='Noc'?'night':state.weather?.hour==='Zachód'?'sunset':'day'
   // 0 close to the camera, 1 far away: how much the figure is simplified.
   const far88=size=>Math.round(10*clamp((46-size*push88)/14,0,1))/10
+  const snow90=state.weather?.sky==='snow',theirs90=()=>gloves90(state.gloves90?.[1],state.kit,undefined,snow90)
   function goalie(p,holding){
     const age=state.elapsed||0
     const reach=b.inNet&&!holding?Math.sin(Math.PI*clamp(age/.48,0,1)):0
@@ -561,7 +589,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(...base)
     c.scale(scale,scale)
-    drawPlayer(c,body,{...gloves90(state.gloves90?.[1],state.kit),compact:far88(scale*122)},light2d,holding?()=>{
+    drawPlayer(c,body,{...theirs90(),compact:far88(scale*122)},light2d,holding?()=>{
       c.save()
       c.setTransform(transform)
       football()
@@ -628,7 +656,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     // Someone who only stands or runs needs far less room than a dive or a dance.
     const room=s*(active||p.slide||goalFor(p)?2:1)
     if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
-    const own=gk&&gloves90(state.gloves90?.[0],state.kit,gloves90(state.gloves90?.[1],state.kit).gkShirt)
+    const own=gk&&gloves90(state.gloves90?.[0],state.kit,theirs90().gkShirt,snow90)
     const style=own||active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
     // Brown hair goes with the two lighter skins only.
     const appearance={
@@ -814,20 +842,23 @@ export function render(c,w,h,state,overlay,recorded=null) {
       pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
     }
   }
-  // When the camera of a close-up has arrived, nothing of it changes any more: it is painted
+  // When the camera of a close-up has arrived, nothing of this changes any more: it is painted
   // once and copied, and the phone has its time for the players.
-  if(!(scene?.ease>=1)||effects.shake>.05)lawn90(true)
-  else{
-    const m=c.getTransform(),{width,height}=c.canvas,tag=[m.a,m.e,m.f,width,height].map(v=>v.toFixed(1)).join()
-    if(rest90.state!==state||rest90.tag!==tag){
-      const picture=rest90.picture||=document.createElement('canvas')
-      if(picture.width!==width||picture.height!==height){picture.width=width;picture.height=height}
-      const screen=c
+  const m90=scene?.ease>=1&&!(effects.shake>.05)?c.getTransform():null,{width:wide90,height:tall90}=c.canvas||{}
+  const tag90=m90&&[m90.a,m90.e,m90.f,wide90,tall90].map(v=>v.toFixed(1)).join()
+  const still=tag90&&rest90.state===state&&rest90.tag===tag90
+  if(!still){
+    Object.assign(rest90,{state:m90?state:null,tag:tag90,painted:false})
+    lawn90(true)
+  }else{
+    if(!rest90.painted){
+      const picture=rest90.picture||=document.createElement('canvas'),screen=c
+      picture.width=wide90;picture.height=tall90
       c=picture.getContext('2d')
-      c.setTransform(m)
+      c.setTransform(m90)
       lawn90(false)
       c=screen
-      Object.assign(rest90,{state,tag})
+      rest90.painted=true
     }
     c.save()
     c.setTransform(1,0,0,1,0,0)

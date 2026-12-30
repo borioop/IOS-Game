@@ -17,6 +17,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .field88>b{right:14px;color:var(--lime);font:26px/1 B}
 .identity88{position:static;padding:11px 62px 0 14px;display:grid;gap:4px}
 .identity88 strong{font:clamp(21px,6.8vw,30px)/1 B;text-transform:uppercase;overflow-wrap:anywhere}
+.identity88 strong.long{font-size:clamp(16px,5.3vw,24px)}
 .identity88 span,.identity88 em{font:600 12px/1.2 system-ui;color:#d4e4ff}
 .identity88 em{color:var(--lime)}
 .studio88 button{margin:0;width:auto;min-width:0;min-height:44px;padding:0 4px;display:grid;align-content:center;justify-items:center;border:0;border-radius:9px;color:white;background:#193257;font:17px/1.1 B;text-transform:uppercase;letter-spacing:0}
@@ -59,6 +60,8 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .picks88[data-list=cut]{display:flex;overflow:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
 .picks88[data-list=cut] button{flex:0 0 27%;scroll-snap-align:start}
 }
+/* Phones just above that height with a notch: a two-line name must not push Apply under the menu. */
+@media(min-height:766px) and (max-height:820px) and (max-width:739px){.studio88{--rest:calc(23svh + 359px)}}
 @media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
 @media(max-width:380px){.picks88 span{letter-spacing:-.2px}}
 @media(max-width:372px){
@@ -71,6 +74,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .studio88 .field88 button:not([data-tool=zoom]){top:42%}
 .pitch87 #part-wyglad{padding-top:4px}
 .studio88 .field88{min-height:176px}
+.field88>canvas{min-height:96px}
 .tabs88{margin-bottom:5px}
 .bill88{margin-top:5px}
 .picks88 canvas{max-height:30px}
