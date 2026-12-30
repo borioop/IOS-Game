@@ -102,7 +102,7 @@ if(query.has('go')){try{
  await say(out)
  await say({wersja:name,scena:'zblizenie',koszt:await cost('radosc','night',40,1,50)})
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
- for(const k of ['bezWypelnien','bezCieni','bezPrzejsc','bezPolprzezroczystych','bezPelnych','samBohater','bezProstokatow']){heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
+ for(const k of ['bezPrzejsc','bezWypelnien']){heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
  heal()
  heal()
 }catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}
