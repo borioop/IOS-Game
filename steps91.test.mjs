@@ -65,6 +65,17 @@ test('v91 whoever has jumped comes down again: after a header, in a wall, after 
     if(who!=='rival')assert.ok(up>.15,'he does not drop like a stone')
   }
 })
+test('v91 the others land while the hero takes aim, he alone waits in the air for a ball at his head',()=>{
+  for(const aiming of [false,true]){
+    const s=create(1),mate=s.mates.find(p=>!p.gk),wall=s.defenders.slice(0,3)
+    Object.assign(s,{phase:'aim',aiming});Object.assign(s.ball,{z:1.95});s.hero.jump=.25;mate.jump=.32
+    for(const d of wall)Object.assign(d,{jump:.45,pressing:aiming})
+    const heights=[]
+    for(let f=0;f<72;f++){update(s,1/120);heights.push(mate.jump)}
+    assert.equal(s.phase,'aim');assert.equal(mate.jump,0);assert.ok(wall.every(d=>d.jump===0));assert.equal(s.hero.jump,.25)
+    assert.ok(heights[12]>.15,'he comes down, he does not drop')
+  }
+})
 test('v91 every partner celebrates in his own way, the same goal always the same',()=>{
   const seen={},hero={number:9,team:'home'}
   for(let seed=1;seed<900;seed++)for(const away of [false,true]){
@@ -77,6 +88,9 @@ test('v91 every partner celebrates in his own way, the same goal always the same
   }
   assert.deepEqual(Object.keys(seen).sort(),joys39.map(x=>x.id).sort())
   for(const [id,n] of Object.entries(seen))assert.ok(n>40&&n<420,id+' '+n)
+  // Partner and minute the same, another goal: another celebration.
+  const other=new Set();for(let k=1;k<61;k++){const mate={number:7,team:'home'};other.add(dance91({hero,last:mate,seed:k*7919,minute:30,appearance:{joy:'serce',away:false}},mate))}
+  assert.ok(other.size>4,[...other].join())
   // The hero keeps the one chosen in the career, also in a match left in an older package.
   assert.equal(dance91({hero,last:hero,appearance:{joy:'kolyska'}},hero),'kolyska')
   assert.equal(dance91({hero,last:hero},hero),'taniec');assert.equal(dance91({hero,last:hero,assist:true,appearance:{joy:'serce'}},hero),'taniec')

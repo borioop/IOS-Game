@@ -118,6 +118,7 @@ export function gloves90(club='',kit,other,snow=false){
 // The last drawn pose of every player, by his place in the squad. It works the same live
 // and in the replay, and captureFrame() does not have to copy it.
 const handover=[]
+export function drawn91(i){return handover[i]?.body}
 function blendBody(to,from,k){
   const mix=(a,b)=>a+(b-a)*k,pair=(a,b)=>[mix(a[0],b[0]),mix(a[1],b[1])]
   for(const key of ['root','trunk','neck','face'])to[key]=pair(from[key],to[key])
@@ -677,6 +678,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:state.sideVolley?'sideVolley':'volley',header:'header'})[state.kickKind]
     // Beside a partner who scored the hero makes room on his legs, not in his dance.
     const scorer=goalFor(p)&&!(scene&&p!==scene.who&&speed>0)
+    // His dance begins when he stands again, from where he looks: it used to flip in one picture.
+    if(goalFor(p)&&!scorer){m.late91=danced();delete m.goalYaw}
     let body
     const reaction=active&&state.phase==='end'&&state.reaction88
     if(reaction){
@@ -686,7 +689,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
       const face=angle+(front-angle)*turn*turn*(3-2*turn)
       body=bodyPose(reaction,t,{yaw:face,speed:reaction==='hurt'?.24:0})
     }else if(scorer){
-      const raw=danced(),id=danceOf(p)
+      const raw=Math.max(0,danced()-(m.late91||0)),id=danceOf(p)
       const goalward=id==='skok-w-trybuny'?Math.PI:id==='salto'?1.28:id==='slizg'?.75:0
       // Hold the initial turn direction even when the ball crosses the centre of the net.
       const start=m.goalYaw??=yaw

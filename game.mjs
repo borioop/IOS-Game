@@ -291,6 +291,8 @@ function brake(p,dt,rate=6){
 function hold(s,dt){
   if(s.real53)wait53(s,dt)
   for(const p of s.players){
+    // v91: the others land while the hero takes aim; he himself may wait in the air for the ball.
+    if(p!==s.hero&&p.team!=='keeper')land(p,dt)
     if(p.team==='keeper'||(s.aiming&&p.pressing))continue
     if(p.vx||p.vy)brake(p,dt,9)
   }
@@ -578,7 +580,7 @@ function step(s,dt){
   // The clock keeps running after the whistle, so celebrations stay alive.
   if(s.phase==='end'){
     s.time+=dt
-    settle(s,dt)
+    settle(s,dt,s.reaction88?5:3.2)
     if(s.roof33&&!s.gone)loose33(s,dt)
     return
   }

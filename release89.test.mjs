@@ -20,10 +20,10 @@ globalThis.Path2D??=class{}
 globalThis.document??={createElement:()=>{const c={width:0,height:0};c.getContext=()=>canvas(c.width,c.height);return c},documentElement:{lang:'pl'}}
 let now=1000
 Object.defineProperty(globalThis,'performance',{value:{now:()=>now},configurable:true})
-const {render,captureFrame}=await import('./view.mjs')
+const {render,captureFrame,drawn91}=await import('./view.mjs')
 const {drawPlayer,fieldBody}=await import('./player2d.mjs')
 const {safe45}=await import('./weather.mjs')
-const {stage89}=await import('./stage89.mjs')
+const {stage89,dance91}=await import('./stage89.mjs')
 const {create,update}=await import('./game.mjs')
 
 const [w,h]=[390,844]
@@ -185,5 +185,44 @@ test('v91 beside a partner who scored the hero makes room on his legs, not glidi
   const {way,top}=legs(s,hero)
   assert.ok(s.finish&&s.last===mate)
   assert.ok(way>1.2&&top>2,'his legs have run '+way.toFixed(2)+' m')
-  assert.match(fs.readFileSync(new URL('./view.mjs',import.meta.url),'utf8'),/const scorer=goalFor\(p\)&&!\(scene&&p!==scene\.who&&speed>0\)/,'drawn running, not dancing')
+})
+test('v91 the picture shows the celebration drawn for the partner: on his knees he slides, dancing he stays',()=>{
+  const seen={},first=create(1),nr=first.mates.find(p=>!p.gk).number
+  const seedOf=id=>{for(let k=1;;k++){const mate={number:nr,team:'home'};if(dance91({hero:first.hero,last:mate,seed:k*7919,minute:first.minute,appearance:{joy:'serce'}},mate)===id)return k*7919}}
+  for(const id of ['slizg','taniec']){
+    const s=shot(),mate=s.mates.find(p=>!p.gk),i=s.players.indexOf(mate)
+    Object.assign(mate,{x:6,y:15,vx:0,vy:0});Object.assign(s.hero,{x:-9,y:24,vx:0,vy:0});Object.assign(s,{last:mate,kicker:mate,seed:seedOf(id)})
+    for(const p of s.defenders)p.x=30
+    intoNet(s);for(let f=0;f<150;f++)frame(s)
+    assert.equal(dance91(s,mate),id);seen[id]=captureFrame(s).poses[i][1].x-mate.x
+  }
+  assert.ok(seen.slizg>1.2,'slides '+seen.slizg);assert.ok(Math.abs(seen.taniec)<.05,'stays '+seen.taniec)
+})
+test('v91 beside a partner on his knees the hero begins his dance anew after making room, turning from where he looks',()=>{
+  const s=shot(),mate=s.mates.find(p=>!p.gk),i=s.players.indexOf(s.hero)
+  Object.assign(mate,{x:6,y:15,vx:0,vy:0});Object.assign(s.hero,{x:6.4,y:17,vx:0,vy:0});s.last=mate;s.kicker=mate
+  for(const p of s.defenders)p.x=30
+  intoNet(s)
+  let was=null,worst=0,danced=0
+  for(let f=0;f<150;f++){
+    frame(s);const body=drawn91(i)
+    // How far the shoulders swing in one picture: a flip from back to face is a jump of the whole width.
+    const now=body.arms.map(a=>a.shoulder[0]-body.trunk[0]);if(was)worst=Math.max(worst,...now.map((v,k)=>Math.abs(v-was[k])));was=now;danced++
+  }
+  assert.ok(danced>100);assert.ok(worst<4.5,'the shoulders jump by '+worst.toFixed(1))
+})
+test('v91 a neighbour of the hero who missed has made room before the camera stands, on his legs, not in one jump',()=>{
+  for(const kind of ['miss','tired','hurt']){
+    const s=shot(),d=s.defenders[0],i=s.players.indexOf(d)
+    Object.assign(s,{phase:'end',message:'Obok bramki',reaction88:kind,whistle88:s.time});Object.assign(s.hero,{vx:0,vy:0})
+    Object.assign(d,{x:s.hero.x+.3,y:s.hero.y+2,vx:0,vy:0});for(const p of s.defenders.slice(1))p.x=30
+    let was=null,step=0,last=0,arrived=null,way=0
+    for(let f=0;f<140;f++){
+      frame(s);const x=captureFrame(s).poses[i][1].x,t=s.time-s.whistle88
+      if(was!=null){const dx=Math.abs(x-was);way+=dx;step=Math.max(step,dx);if(dx>.004)last=t}
+      was=x;if(arrived==null&&stage89(s)?.ease>=1)arrived=t
+    }
+    assert.ok(arrived>.4&&way>1,kind+' '+arrived+' '+way);assert.ok(step<.35,kind+' at most '+step.toFixed(2)+' m in one picture')
+    assert.ok(last<arrived-.08,kind+': last step '+last.toFixed(2)+' s, the camera '+arrived.toFixed(2)+' s')
+  }
 })
