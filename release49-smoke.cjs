@@ -2,6 +2,8 @@
 // the ban in the dressing room and 1167 medals. node release49-smoke.cjs [folder]
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
+ // The save on the phone keeps its past seasons shut (save90.mjs).
+ const {read90:open90}=await import('./save90.mjs')
  const {rookie,sign,settle,resume}=await import('./career.mjs'),{script49}=await import('./script49.mjs'),{ask49,state49}=await import('./events49.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
@@ -18,7 +20,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(name+' '+e.message))
   await p.route('http://game.test/**',r=>{const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1);return f==='empty'?r.fulfill({body:'<title>0</title>',contentType:'text/html'}):r.fulfill({path:'ios/Web/'+(f||'index.html')})})
   const load=async c=>{await p.goto('http://game.test/empty');await p.evaluate(([c,lang])=>{localStorage.clear();localStorage.setItem('ot.lang',JSON.stringify(lang));localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c))},[c,lang]);await p.goto('http://game.test/')}
-  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
+  const state=()=>p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1')).then(open90)
   const check=async(file,sel)=>{
    if(sel)await p.locator(sel).first().scrollIntoViewIfNeeded()
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+file+' scrolls sideways')

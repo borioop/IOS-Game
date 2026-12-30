@@ -1,3 +1,6 @@
 # Pushing a change of this file runs the browser checks on GitHub's computers.
-# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: the Netherlands and Scotland join the game.
-all
+# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: the save with its past seasons shut.
+release22
+release35
+release43
+release49

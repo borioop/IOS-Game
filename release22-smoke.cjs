@@ -1,6 +1,8 @@
 const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 ;(async()=>{
+ // The save on the phone keeps its past seasons shut (save90.mjs).
+ const {read90:open90}=await import('./save90.mjs')
  const b=await chromium.launch({executablePath:'/usr/bin/chromium'})
  try{
  const p=await b.newPage({locale:'pl-PL',viewport:{width:Number(process.argv[2]||390),height:844},hasTouch:true,isMobile:true})
@@ -37,7 +39,7 @@ const assert=require('node:assert/strict')
  await click('continue')
  await click('club')
  await snap('progress','.promise22')
- const saved=await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
+ const saved=await p.evaluate(()=>localStorage['ot.szatnia.1.1']).then(open90)
  assert.equal(saved.pledge22.remaining,3)
  saved.health={injury:'Uraz mięśnia',until:saved.world.calendar[0][0]+31,bans:{}}
  saved.cash=40
@@ -46,7 +48,7 @@ const assert=require('node:assert/strict')
  await click('train')
  await click('rehab')
  await snap('rehab')
- {const now=await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1'])),{badges}=await import('./stories.mjs'),{prize49}=await import('./medals49.mjs')
+ {const now=await p.evaluate(()=>localStorage['ot.szatnia.1.1']).then(open90),{badges}=await import('./stories.mjs'),{prize49}=await import('./medals49.mjs')
   const prize=badges(now).filter(b=>now.badgeBook[b.id]&&!saved.badgeBook[b.id]).reduce((n,b)=>n+prize49[b.level],0)
   assert.equal(now.cash,39+prize)}
  delete c.story

@@ -4,6 +4,8 @@ const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 ;(async()=>{
+ // The save on the phone keeps its past seasons shut (save90.mjs).
+ const {read90:open90}=await import('./save90.mjs')
  const shots=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const {rookie,sign,settle,resume,absent,skip}=await import('./career.mjs')
  const player=()=>{
@@ -38,7 +40,7 @@ const fs=require('node:fs')
   }
   // v52: the scenes after a final or a gala come before the summary of the season.
   const scenes=async()=>{while(await p.locator('.scene52').count())for(const id of ['open52','answer52x0','scene52x']){const b=p.locator('[data-id='+id+']');if(await b.count())await b.tap()}}
-  const saved=()=>p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']))
+  const saved=()=>p.evaluate(()=>localStorage['ot.szatnia.1.1']).then(open90)
   const snap=async(name,target)=>shots&&(target?p.locator(target).first():p).screenshot({path:shots+'/'+name+'-'+width+'.png'})
   const fits=()=>p.evaluate(()=>({wide:document.body.scrollWidth-document.documentElement.clientWidth,
    small:[...document.querySelectorAll('.pick35')].filter(e=>e.getBoundingClientRect().height<44).length,

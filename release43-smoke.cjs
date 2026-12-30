@@ -1,6 +1,8 @@
 // v43: a task before the match, a challenge for the season, titles and drawers of medals.
 const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
+ // The save on the phone keeps its past seasons shut (save90.mjs).
+ const {read90:open90}=await import('./save90.mjs')
  const {rookie,sign,settle,setup}=await import('./career.mjs')
  const {upcoming}=await import('./world.mjs')
  const {offers43}=await import('./dare43.mjs')
@@ -38,7 +40,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   assert.equal(await p.locator('.dares43').count(),0)
   assert.equal(await p.locator('nav .dot43').count(),0)
   await shot('running')
-  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
+  const saved=await p.evaluate(()=>localStorage.getItem('ot.szatnia.1.1')).then(open90)
   assert.equal(saved.dare43.season,1)
 
   // 3. The report: the task done, then missed, and the state of the challenge.
