@@ -79,8 +79,7 @@ function showJoy39(){
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
  // The board of the goal leaves with the banner: they would lie on each other.
- state.joy89=true;drawField()
- joyBox.hidden=false
+ state.joy89=true;joyBox.hidden=false;drawField()
  $('#next').hidden=true
 }
 let last=performance.now(),elapsed=0,winded=false
@@ -614,7 +613,7 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={name:career.playerName||career.joy39?.player,joy:career.joy39?.id,skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
+    s.appearance={name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toUpperCase(),joy:career.joy39?.id,skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
@@ -893,7 +892,7 @@ const LABEL={shot:'Strzał',pass:'Podanie',header:'Główka',volley:'Wolej'}
 function updateClock28(){
   if(career?.tie47?.legs&&!practicing&&!$('#leg77').firstChild)$('#leg77').append(...leg77().childNodes)
   const [home,away]=turn50(codes31)
-  const label=state.pen47?home+'　'+turn50(state.pen47.tally).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
+  const label=state.pen47?home+'　'+turn50([state.pen47.tally[0]+(state.finish?1:0),state.pen47.tally[1]]).join(' – ')+'　'+away+'　Karne':practicing?'Próba '+(attempts+1)+'/3 · '+passed+' pkt'+(state.range?' · '+state.range+' m':''):home+'　'+turn50(state.score).join(' – ')+'　'+away+'　'+label31(state)
   if($('header b').textContent!==label)$('header b').textContent=label
 }
 function drawField(){
@@ -923,7 +922,7 @@ function drawField(){
   $('#liveSky').textContent=practicing?(state.wind?'Wiatr '+(state.wind<0?'←':'→')+' '+dec63(Math.abs(state.wind))+' m/s':''):state.weather?windText(state.weather):''
   const end=state.phase==='end',aim=state.phase==='aim'
   updateClock28()
-  $('#next').hidden=!end||!!feed
+  $('#next').hidden=!end||!!feed||!joyBox.hidden
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
   if(aim&&(state.volley||state.ball.z>.4&&state.ball.z<=1)&&!state.passOnly&&!state.shotOnly&&!state.rebound)caption='Wolej · naciągnij mocno, by uderzyć bokiem'

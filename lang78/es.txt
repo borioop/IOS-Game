@@ -6694,3 +6694,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Eres agente libre: tu nuevo club no paga nada
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Tu club no pide nada y te deja salir gratis
 Masz minutę na scenie. Co robisz?|Tienes un minuto en el escenario. ¿Qué haces?
+Boczny wolej!|¡Media tijera!
+Boczny wolej|Media tijera
+naciągnij mocno, by uderzyć bokiem|tira a tope para la media tijera
+Zarost|Barba
+Podgląd zawodnika|Tu jugador
+Obróć w lewo|Girar a la izquierda
+Obróć w prawo|Girar a la derecha
+Zbliżenie|Primer plano
+Cała sylwetka|Cuerpo entero
+Cofnij zmiany|Deshacer cambios
+Zastosuj|Aplicar
+Zmiana|Por cambio
+Zmiany poza meczem|Solo entre partidos
+Tatuaż na stałe|Tatuaje para siempre
+Zmiany|Cambios

@@ -103,7 +103,7 @@ private final class GameFiles: NSObject, WKURLSchemeHandler {
 
     private let root = Bundle.main.bundleURL.appendingPathComponent("Web", isDirectory: true).standardizedFileURL
     private let types = [
-        "html": "text/html; charset=utf-8", "webp": "image/webp", "svg": "image/svg+xml", "woff2": "font/woff2", "txt": "text/plain",
+        "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "webp": "image/webp", "svg": "image/svg+xml", "woff2": "font/woff2", "txt": "text/plain",
         "mp3": "audio/mpeg", "pcm": "application/octet-stream"
     ]
 

@@ -6756,3 +6756,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Je bent transfervrij, dus je nieuwe club betaalt niets
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Je club vraagt geen transfersom en laat je gratis gaan
 Masz minutę na scenie. Co robisz?|Je hebt één minuut op het podium. Wat doe je?
+Boczny wolej!|Halve omhaal!
+Boczny wolej|Halve omhaal
+naciągnij mocno, by uderzyć bokiem|trek ver door voor een halve omhaal
+Zarost|Baard
+Podgląd zawodnika|Je speler
+Obróć w lewo|Naar links draaien
+Obróć w prawo|Naar rechts draaien
+Zbliżenie|Close-up
+Cała sylwetka|Hele lichaam
+Cofnij zmiany|Wijzigingen wissen
+Zastosuj|Toepassen
+Zmiana|Per wijziging
+Zmiany poza meczem|Alleen tussen wedstrijden
+Tatuaż na stałe|Tatoeage voor altijd
+Zmiany|Wijzigingen

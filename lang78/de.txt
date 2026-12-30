@@ -6698,3 +6698,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Du bist vereinslos, also zahlt der neue Verein keine Ablöse
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Dein Verein verzichtet auf eine Ablöse und lässt dich ziehen
 Masz minutę na scenie. Co robisz?|Du hast eine Minute auf der Bühne. Was machst du?
+Boczny wolej!|Seitfallzieher!
+Boczny wolej|Seitfallzieher
+naciągnij mocno, by uderzyć bokiem|zieh voll auf für einen Seitfallzieher
+Zarost|Bart
+Podgląd zawodnika|Dein Spieler
+Obróć w lewo|Nach links drehen
+Obróć w prawo|Nach rechts drehen
+Zbliżenie|Nahaufnahme
+Cała sylwetka|Ganze Figur
+Cofnij zmiany|Änderungen verwerfen
+Zastosuj|Übernehmen
+Zmiana|Pro Änderung
+Zmiany poza meczem|Nur zwischen den Spielen
+Tatuaż na stałe|Tattoo für immer
+Zmiany|Änderungen

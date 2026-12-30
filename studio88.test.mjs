@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitting88} from './studio88.mjs'
-import {pose} from './player2d.mjs'
+import {readFileSync} from 'node:fs'
+import {fitting88,portrait,plain89,still89} from './studio88.mjs'
+import {pose,drawPlayer} from './player2d.mjs'
 import {wake88,spawn,createFx} from './fx.mjs'
 import {cuts48,beards48,inks48,barber48,tattoo48,style48} from './look48.mjs'
+import {set44,watch44} from './lang44.mjs'
 
 test('Existing looks only, private draft, permanent ink and exact cost including rounding',()=>{
  const player={cut:2,beard:1,hair:'#111111',ink:[1]}
@@ -49,4 +51,63 @@ test('Shot wake is deterministic, follows the arc and stops on possession or in 
  assert.ok(!fx.parts.some(p=>p.type==='wave'))
  spawn(fx,{kind:'kick',contactKind:'shot',power:.98,z:0})
  assert.equal(fx.parts.filter(p=>p.type==='wave').length,1)
+})
+
+// A canvas that writes down what it is asked to draw. A clip or a print under clear paint is not seen.
+function sheet(){
+ const log=[],state=()=>({globalAlpha:1,fillStyle:'',font:''}),stack=[],g=state()
+ const gradient={addColorStop(){}}
+ const ctx=new Proxy(g,{get(o,k){
+   if(k in o)return o[k]
+   if(k==='save')return ()=>stack.push({...o})
+   if(k==='restore')return ()=>Object.assign(o,stack.pop())
+   if(k==='measureText')return t=>({width:6*String(t).length})
+   if(/Gradient|Pattern/.test(k))return ()=>gradient
+   if(typeof k!=='string')return undefined
+   return (...a)=>{for(const n of a)if(typeof n==='number')assert.ok(Number.isFinite(n),k+' '+a);if(o.globalAlpha>0)log.push(k+'|'+(/^fill/.test(k)?String(o.fillStyle):'')+'|'+a.map(n=>typeof n==='number'?n.toFixed(2):typeof n).join())}
+ },set(o,k,v){o[k]=v;return true}})
+ return {ctx,log}
+}
+test('v89: the portrait of the creator draws every haircut and beard, in a top without a print',()=>{
+ globalThis.devicePixelRatio=3;globalThis.Path2D=class{constructor(d){this.d=d}}
+ const seen=new Set()
+ for(let cut=0;cut<cuts48.length;cut++)for(let beard=0;beard<beards48.length;beard++)for(const [skin,hair] of [['#ffdfc0','#1b1721'],['#4a2618','#f5d27a']]){
+   const {ctx,log}=sheet(),cv={clientWidth:81,clientHeight:102,getContext:()=>ctx}
+   portrait(cv,{cut,beard,skin,hair})
+   assert.deepEqual([cv.width,cv.height],[242,306],'sharp on a phone with three pixels a point')
+   assert.ok(log.length>40);assert.ok(!log.some(l=>/undefined|NaN/.test(l)));assert.ok(!log.some(l=>/^(fill|stroke)Text/.test(l)),'no number, crest or name')
+   seen.add(log.join())
+ }
+ assert.equal(seen.size,cuts48.length*beards48.length*2,'every choice changes the picture')
+ // The same shirt in a match does carry them.
+ const shirt=sheet();drawPlayer(shirt.ctx,pose('idle',0,{yaw:.19}),{cut:0,beard:0,skin:'#ffdfc0',hair:'#1b1721',ink:[],number:8,shirt:'#66768d',trim:'#a9b7ca'},'day')
+ assert.ok(shirt.log.some(l=>/^fillText/.test(l)))
+ // From the first letter on the paint is clear, so the crest beside the number is not seen either.
+ const {ctx}=sheet();plain89(ctx);ctx.save();ctx.fillText('10',0,0);assert.equal(ctx.globalAlpha,0);ctx.restore();assert.equal(ctx.globalAlpha,1)
+})
+test('v89: a figure that stands still has open eyes with every number and at every moment',()=>{
+ const shut=(t,n)=>Math.abs((t+n*.042)%3.25-2.57)<.1
+ assert.match(readFileSync(new URL('player2d.mjs',import.meta.url),'utf8'),/step\(\.0\d+,0,abs\(\(t\+o\.number\*\.042\)%3\.25-2\.57\)\)/,'the blink of the rig')
+ let blinked=0
+ for(let n=1;n<100;n++)for(let t=0;t<9;t+=.03){blinked+=shut(t,n);const calm=still89(t,n);assert.ok(!shut(calm,n));assert.ok(calm-t<.21)}
+ assert.ok(blinked)
+})
+test('v89: the page stands without the file of the studio, and the shirt carries the surname',()=>{
+ const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8')
+ const at=hub.indexOf('otStudio88');assert.match(hub.slice(at-40,at+60),/typeof otStudio88/)
+ assert.doesNotMatch(hub,/otStudio88\./,'nobody asks the studio without the guard')
+ const surname=Function('lang','return '+/const surname89=(.+)/.exec(hub)[1])
+ assert.equal(surname(()=>'pl')({name:' Jan  Lato '}),'LATO');assert.equal(surname(()=>'tr')({name:'Emir Demirci'}),'DEMİRCİ');assert.equal(surname(()=>'de')({name:'Emir Demirci'}),'DEMIRCI');assert.equal(surname(()=>'en')({name:'Lato'}),'LATO')
+ assert.match(hub,/playerName:c&&surname89\(c\)/)
+})
+test('v89: a surname or a number on a shirt is not translated, any other text of a canvas is',()=>{
+ const drawn=[],proto={fillText(t){drawn.push(t)},strokeText(t){drawn.push(t)},measureText(t){drawn.push(t);return {width:1}}}
+ class Watch{observe(){}takeRecords(){return []}}
+ const root={nodeType:9,hasAttribute:()=>false,documentElement:{style:{setProperty(){}}},createTreeWalker:()=>({nextNode:()=>null})}
+ set44('en');watch44({document:root,MutationObserver:Watch,CanvasRenderingContext2D:{prototype:proto}})
+ const c=Object.create(proto)
+ for(const k of ['fillText','strokeText','measureText'])c[k]('Profil',0,0)
+ c.raw44=true;for(const k of ['fillText','strokeText','measureText'])c[k]('Profil',0,0)
+ c.raw44=false;c.fillText('Profil',0,0);set44('pl')
+ assert.deepEqual(drawn,['Profile','Profile','Profile','Profil','Profil','Profil','Profile'])
 })

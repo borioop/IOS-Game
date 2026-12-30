@@ -230,7 +230,8 @@ export function watch44(win){
   c.said44=true
   for(const k of ['fillText','strokeText','measureText']){
    const draw=c[k]
-   c[k]=function(t,...rest){return draw.call(this,say44(t),...rest)}
+   // A surname or a number on a shirt is not a word: the drawing sets raw44 around it.
+   c[k]=function(t,...rest){return draw.call(this,this.raw44===true?t:say44(t),...rest)}
   }
  }
  const all=()=>{

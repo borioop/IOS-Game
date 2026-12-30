@@ -975,7 +975,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.fillText(title,-4,30,350)
     c.fillStyle=accent
     c.font='34px B, system-ui'
-    c.fillText(state.practice!=null?'TRENING':turn50(state.score).join('  –  '),0,63)
+    c.fillText(state.practice!=null?'TRENING':turn50(state.pen47?[state.pen47.tally[0]+1,state.pen47.tally[1]]:state.score).join('  –  '),0,63)
     c.restore()
   }
   return project

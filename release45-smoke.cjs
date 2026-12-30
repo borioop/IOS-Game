@@ -2,7 +2,7 @@
 // the home bar, on any page and through a whole match. node release45-smoke.cjs [directory]
 const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const dir=process.argv[2],web=path.join(__dirname,'ios/Web/')
-const types={html:'text/html',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',mp3:'audio/mpeg',pcm:'application/octet-stream'}
+const types={html:'text/html',js:'text/javascript',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',mp3:'audio/mpeg',pcm:'application/octet-stream'}
 // name, width, height, cutout, home bar
 const phones=[['iPhone 17',402,874,62,34],['iPhone 13 mini',375,812,50,34],['iPhone SE',375,667,0,0]]
 ;(async()=>{

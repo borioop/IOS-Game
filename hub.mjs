@@ -1,6 +1,6 @@
 import {form55,age55} from './count55.mjs'
 import {legacy27} from './records27.mjs'
-import {look48,cuts48,beards48,inks48,barber48,tattoo48,style48,face48,sight48} from './look48.mjs'
+import {look48,cuts48,beards48,inks48,barber48,tattoo48,style48,sight48} from './look48.mjs'
 import {warn48,roles48,moveBlock48,position48,farewell48,bye48,compare48,forecast48,shirts48} from './career48.mjs'
 import {closeSavings65} from './savings65.mjs'
 import {firmsPanel35,home63,homePanel35,legacyAction35,yearRows35} from './legacy35.mjs'
@@ -995,7 +995,7 @@ function lockerScene(align='xMidYMid'){
 const shade361='<defs><linearGradient id="wall361" x2="0" y2="1"><stop stop-color="#050d22"/><stop offset=".72" stop-color="#050d22"/><stop offset="1" stop-color="#050d22" stop-opacity="0"/></linearGradient></defs><rect x="-600" y="-375" width="1500" height="470" fill="url(#wall361)"/>'
 function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
-  const last=esc(p.name.split(' ').at(-1).toUpperCase())
+  const last=esc(surname89(p))
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br><i class="dot84"> · </i>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
   (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Zagraj mecz'):'Rozpocznij karierę','primary')
@@ -1006,7 +1006,7 @@ function appearance(){
   const swatches=(key,title,palette,names,index)=>'<fieldset><legend>'+title+'</legend>'+palette.map((hex,i)=>
     '<label title="'+names[i]+'"><input type="radio" name="'+key+'" value="'+hex+'" aria-label="'+names[i]+'" '+(index===i?'checked':'')+'><span style="background:'+hex+'"></span></label>').join('')+'</fieldset>'
   const chips=(key,title,names)=>'<fieldset class="chips48"><legend>'+title+'</legend>'+names.map((name,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+(i?'':'checked')+'><span>'+name+'</span></label>').join('')+'</fieldset>'
-  return '<div class="appearance">'+face48({cut:0,beard:0})+'<div>'+
+  return '<div class="appearance"><canvas aria-hidden="true"></canvas><div>'+
     swatches('skin','Karnacja',complexions,['Jasna','Brzoskwiniowa','Złocista','Miedziana','Brązowa','Ciemna'],1)+
     swatches('hair','Kolor włosów',hairColors,['Czarne','Brązowe','Rude','Jasnobrązowe','Blond','Platynowe'],0)+'</div></div>'+chips('cut','Fryzura',cuts48)+chips('beard','Broda i wąsy',beards48)
 }
@@ -1017,9 +1017,15 @@ root.addEventListener('change',e=>{
     speak44();draw();y();root.querySelector('.picker:has(+.tongue78)')?.focus({preventScroll:true});return
   }
   const form=e.target.form
-  if(form&&/^(cut|beard)$/.test(e.target.name))form.querySelector('.appearance svg').outerHTML=face48({cut:Number(form.elements.cut.value),beard:Number(form.elements.beard.value)})
-  else if(e.target.closest('.appearance'))e.target.closest('.appearance').style.setProperty('--'+e.target.name,e.target.value)
+  if(form&&/^(skin|hair|cut|beard)$/.test(e.target.name))bust89(form)
 })
+// v89: the debut portrait is the same player as on the pitch, in a plain training top.
+// The studio script stands in a file of its own; without it the page still works.
+const studio89=()=>typeof otStudio88==='undefined'?null:otStudio88
+function bust89(form){
+  const {skin,hair,cut,beard}=form.elements
+  studio89()?.portrait(form.querySelector('.appearance canvas'),{skin:skin.value,hair:hair.value,cut:+cut.value,beard:+beard.value})
+}
 
 // v67: the academy and the national team start with the country of the phone.
 const land67=()=>{
@@ -1542,27 +1548,32 @@ function life64(){
   ].filter(x=>x[4])
 }
 function salon48(){
-  return '<section class="studio88" data-studio88><div class="identity88"><strong translate="no">'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
+  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="1" translate="no">'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
 }
-let stopStudio88
+let stopStudio88,memo88={}
 function setupStudio88(el){
+  // The look that was tried on waits for this career until it is paid for or taken back.
+  if(memo88.c!==c)memo88={c}
   const me=c.world?.me??0,[,home,homeTrim]=teamData[me]||['','#286be5','#fff']
   const kit={home,homeTrim,styles:[me%4,1],away:'#ebefff',awayTrim:'#304060'}
   const k=read('ot.colors')?kit44(kit):kit
-  return otStudio88.mount(el,{
-    player:{...look48(c),name:c.name.trim().split(/\s+/).pop().toUpperCase(),number:c.number,
+  return studio89()?.mount(el,{
+    player:{...look48(c),name:surname89(c),number:c.number,
       skin:c.skin||complexions[1],hair:c.hair||hairColors[0],shirt:k.home,trim:k.homeTrim,pattern:k.styles[0],
       pants:'#102743',boots:shoe63[c.shop?.wear||0],bands:c.shop?.bands63?.on,captain:c.world&&duties(c,false).captain},
     choices:{cut:cuts48,hair:hairColors,beard:beards48,ink:inks48},
     price:key=>key==='ink'?tattoo48(c):barber48(c),cashLabel,
-    available:()=>c.stage==='hub'&&c.seed==null&&!c.event,balance:()=>c.cash,
+    memo:memo88,available:()=>c.stage==='hub'&&c.seed==null&&!c.event,balance:()=>c.cash,
     apply:changes=>{
       for(const [key,value] of changes)style48(c,key,value)
       collect(c);save()
       const y=stay65();draw();y()
+      root.querySelector('.tabs88 [aria-pressed=true]')?.focus({preventScroll:true})
     }
   })
 }
+// The surname as it is printed on a shirt: the last word, in the capitals of the chosen language.
+const surname89=p=>p.name.trim().split(/\s+/).at(-1).toLocaleUpperCase(lang())
 // v87: the shirts of the career. The surname and the number are printed on the shirt like in the
 // locker room, white with a dark edge, so they stay readable on every colour and pattern.
 function shirt87(n,i){
@@ -1812,21 +1823,22 @@ function draw(){
     note.setAttribute('role','status');note.textContent=told57;told57=''
     root.append(note);setTimeout(()=>note.remove(),2600)
   }
+  root.dataset.page=page
+  root.classList.add('pitch87')
+  const studio=root.querySelector('[data-studio88]'),debut=root.querySelector('form:has(.appearance)')
+  if(studio)stopStudio88=setupStudio88(studio)
+  if(debut)bust89(debut)
   // VoiceOver goes to the title of a new page instead of losing its place.
   const place60=page+'|'+(c?.stage||'')
   if(shown60!=null&&shown60!==place60){
-    const title=root.querySelector('section h1,section [role=heading],section h2,.identity h1')
+    const title=root.querySelector('.identity88 [role=heading]')||root.querySelector('section h1,section [role=heading],section h2,.identity h1')
     if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
   }
   else if(held87)Array.from(root.querySelectorAll('[data-id]')).find(b=>b.dataset.id===held87&&!b.disabled)?.focus({preventScroll:true})
   shown60=place60
-  root.dataset.page=page
-  root.classList.add('pitch87')
   root.querySelector('nav .active')?.setAttribute('aria-current','page')
   root.querySelector('.clubNav .current')?.setAttribute('aria-current','page')
   for(const tab of root.querySelectorAll('.jump33 button'))tab.setAttribute('aria-controls','part-'+tab.dataset.part)
-  const studio=root.querySelector('[data-studio88]')
-  if(studio)stopStudio88=setupStudio88(studio)
   root.classList.toggle('trials',c?.stage==='trial'&&page==='home')
   page44?.now()
   columns65(root)
@@ -1881,7 +1893,7 @@ function play(){
   launch(setup(c))
 }
 function launch(options){
-  const config={...options,playerName:c?.name,noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
+  const config={...options,playerName:c&&surname89(c),noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
   if(read('ot.colors')){config.clear44=true;if(config.kit)config.kit=kit44(config.kit)}
   // The match page has no photos of its own, so it gets the one it needs.
   if(c.world&&options.exercise==null&&!options.trial){

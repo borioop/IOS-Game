@@ -22,7 +22,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const check=async(file,sel)=>{
    if(sel)await p.locator(sel).first().scrollIntoViewIfNeeded()
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+file+' scrolls sideways')
-   for(const el of await p.locator('main button:visible:not(.tabs43 *)').all()){const r=await el.boundingBox();assert.ok(r.height>=43.5&&r.x>=0&&r.x+r.width<=width+1,name+' '+file+' '+await el.innerText()+JSON.stringify(r))}
+   for(const el of await p.locator('main button:visible:not(.tabs43 *)').all()){const r=await el.boundingBox(),slides=await el.evaluate(e=>!!e.closest('[data-list=cut]'));assert.ok(r.height>=43.5&&(slides||r.x>=0&&r.x+r.width<=width+1),name+' '+file+' '+await el.innerText()+JSON.stringify(r))}
    if(lang==='en'&&sel)assert.doesNotMatch(await p.locator(sel).first().innerText(),/[ąćęłńśźż]/i,file)
    if(dir)await p.screenshot({path:dir+'/'+file+'-'+name+'.png'})}
   for(const [file,key] of [['ryzyko',risky],['blokada',locked]]){

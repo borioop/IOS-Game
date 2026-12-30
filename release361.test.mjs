@@ -52,7 +52,10 @@ test('every kind of weather has its own sign and the screens hold no emoji',()=>
 })
 test('the app knows the type of every file it serves',()=>{
  const swift=readFileSync(new URL('ios/SzatniaApp.swift',import.meta.url),'utf8')
- const kinds=new Set(['assets','sounds'].flatMap(d=>readdirSync(new URL('ios/Web/'+d,import.meta.url))).map(f=>f.split('.').pop()))
- assert.ok(kinds.has('svg'))
- for(const kind of kinds)assert.ok(swift.includes('"'+kind+'": "'),kind)
+ const kotlin=readFileSync(new URL('android/app/src/main/java/pl/borioop/onetouch/MainActivity.kt',import.meta.url),'utf8')
+ // The whole folder: a script beside the page is served by the same handler as a photo.
+ const kinds=new Set(readdirSync(new URL('ios/Web',import.meta.url),{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>f.name.split('.').pop()))
+ for(const kind of ['svg','html','js'])assert.ok(kinds.has(kind),kind)
+ const ios=/let types = \[([^\]]+)\]/.exec(swift)[1],android=/val types = mapOf\(([^)]+)\)/.exec(kotlin)[1]
+ for(const kind of kinds){assert.match(ios,new RegExp('"'+kind+'": "\\w+/'),'iPhone '+kind);assert.match(android,new RegExp('"'+kind+'" to "\\w+/'),'Android '+kind)}
 })

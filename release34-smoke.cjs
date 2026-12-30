@@ -4,7 +4,7 @@
 const {chromium}=require('./polish67.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http')
-const types={'.svg':'image/svg+xml','.html':'text/html','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.pcm':'application/octet-stream'}
+const types={'.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.pcm':'application/octet-stream'}
 ;(async()=>{
  const shots=process.argv[2],web=path.join(__dirname,'ios/Web')
  const server=http.createServer((q,r)=>{

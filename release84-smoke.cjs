@@ -30,6 +30,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    if(t.pen){
     assert.match(await p.locator('header b').textContent(),/Karne/);if(dir){await p.waitForTimeout(300);await p.screenshot({path:dir+'/kick-'+name+'.png'})}
     await p.evaluate(ok=>{const s=game.state;s.phase='end';s.message=ok?'Gol z karnego!':'Obok bramki';s.last=s.hero;if(ok){s.finish='Gol z karnego!';s.score[0]++}},kick==='gol')
+    // v89: the board of a scored kick and the bar above it count the shoot-out, not the match.
+    if(kick==='gol'){const [ours,theirs]=await p.evaluate(()=>game.state.pen47.tally);await p.waitForFunction(t=>document.querySelector('header b').textContent.includes(t),(ours+1)+' – '+theirs)}
    }else await p.evaluate(()=>{const s=game.state;s.score=[1,1];s.phase='end';s.message='Obok bramki';s.chainNext=false;s.followUp=null;s.tick=Math.max(s.tick||0,s.extra47?s.clock.first+s.clock.second+119:s.clock.first+s.clock.second+89)})
    await p.evaluate(()=>document.querySelector('#next').click())
   }

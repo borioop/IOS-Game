@@ -6702,3 +6702,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Tu es libre de tout contrat, ton nouveau club ne paie rien
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Ton club ne demande pas d’indemnité et te laisse partir libre
 Masz minutę na scenie. Co robisz?|Tu as une minute sur scène. Tu fais quoi ?
+Boczny wolej!|Volée en ciseau !
+Boczny wolej|Volée en ciseau
+naciągnij mocno, by uderzyć bokiem|étire à fond pour une volée en ciseau
+Zarost|Barbe
+Podgląd zawodnika|Ton joueur
+Obróć w lewo|Tourner à gauche
+Obróć w prawo|Tourner à droite
+Zbliżenie|Gros plan
+Cała sylwetka|En pied
+Cofnij zmiany|Annuler les changements
+Zastosuj|Appliquer
+Zmiana|Par changement
+Zmiany poza meczem|Seulement entre les matchs
+Tatuaż na stałe|Tatouage à vie
+Zmiany|Changements

@@ -19,12 +19,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.szatnia.1.1')))
   const see=async(sel,file)=>{const l=p.locator(sel).first();await l.waitFor();await l.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-90))
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' '+file+' scrolls sideways')
-   for(const el of await l.locator('button:visible').all()){const box=await el.boundingBox();assert.ok(box.height>=43.5&&box.x>=0&&box.x+box.width<=width+1,name+' '+file+' '+await el.innerText()+JSON.stringify(box))}
+   for(const el of await l.locator('button:visible').all()){const box=await el.boundingBox(),slides=await el.evaluate(e=>!!e.closest('[data-list=cut]'));assert.ok(box.height>=43.5&&(slides||box.x>=0&&box.x+box.width<=width+1),name+' '+file+' '+await el.innerText()+JSON.stringify(box))}
    if(lang==='en'&&file!=='koszulki')assert.doesNotMatch(await l.innerText(),/[ąćęłńśźż]/i,file)
    if(dir)await p.screenshot({path:dir+'/'+file+'-'+name+'.png'})}
   // The creator draws every haircut and beard at once.
   await load(null);await p.tap('[data-id=new]')
-  const face=()=>p.locator('.appearance svg').evaluate(e=>e.outerHTML),first=await face()
+  const face=()=>p.locator('.appearance canvas').evaluate(e=>e.toDataURL()),first=await face()
   await p.locator('.chips48 label').nth(5).tap();await p.locator('.chips48').nth(1).locator('label').nth(2).tap()
   assert.notEqual(await face(),first);await see('.appearance','kreator')
   for(const el of await p.locator('.chips48 label').all())assert.ok((await el.boundingBox()).height>=43.5)

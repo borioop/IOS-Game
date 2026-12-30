@@ -6686,3 +6686,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Sei svincolato, quindi il nuovo club non paga niente
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Il tuo club non chiede soldi per il cartellino e ti libera gratis
 Masz minutę na scenie. Co robisz?|Hai un minuto sul palco. Cosa fai?
+Boczny wolej!|Semirovesciata!
+Boczny wolej|Semirovesciata
+naciągnij mocno, by uderzyć bokiem|trascina forte per la semirovesciata
+Zarost|Barba
+Podgląd zawodnika|Il tuo giocatore
+Obróć w lewo|Ruota a sinistra
+Obróć w prawo|Ruota a destra
+Zbliżenie|Primo piano
+Cała sylwetka|Figura intera
+Cofnij zmiany|Annulla modifiche
+Zastosuj|Applica
+Zmiana|Per modifica
+Zmiany poza meczem|Solo tra una partita e l’altra
+Tatuaż na stałe|Tatuaggio per sempre
+Zmiany|Modifiche

@@ -47,6 +47,9 @@ for(const page of ['club','train','shop','profile']){
  await click(page);await wait(400)
  need(document.documentElement.scrollWidth<=innerWidth,'Szerokość '+page,document.documentElement.scrollWidth)
 }
+// The player of the Profile is drawn by a script of its own: he and every haircut are there.
+const painted=c=>{const d=c.width&&c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;if(d)for(let i=3;i<d.length;i+=40)n+=d[i]>200;return n}
+out.studio=(await until('postać w Profilu',()=>{const l=[...document.querySelectorAll('.studio88 canvas')];return l.length>1&&l.every(c=>painted(c)>40)&&l})).length
 const words=document.body.innerText;need(!/iCloud|Game Center|App Store|iPhone|iPad|Apple/.test(words),'Nazwa Apple',words.match(/.{0,30}(iCloud|Game Center|App Store|iPhone|iPad|Apple).{0,30}/)?.[0])
 await click('home');await click('play');await wait(300);t=performance.now();await click('kickoff')
 const frame=document.querySelector('iframe')

@@ -6859,3 +6859,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Bonservisin elinde, yeni kulübün bedel ödemiyor
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Kulübün bonservis istemiyor, seni bedelsiz bırakıyor
 Masz minutę na scenie. Co robisz?|Sahnede bir dakikan var. Ne yapıyorsun?
+Boczny wolej!|Yarım röveşata!
+Boczny wolej|Yarım röveşata
+naciągnij mocno, by uderzyć bokiem|yarım röveşata için sonuna kadar çek
+Zarost|Sakal
+Podgląd zawodnika|Oyuncun
+Obróć w lewo|Sola döndür
+Obróć w prawo|Sağa döndür
+Zbliżenie|Yakın plan
+Cała sylwetka|Boydan görünüm
+Cofnij zmiany|Değişiklikleri geri al
+Zastosuj|Uygula
+Zmiana|Değişiklik başına
+Zmiany poza meczem|Sadece maç aralarında
+Tatuaż na stałe|Dövme kalıcıdır
+Zmiany|Değişiklik

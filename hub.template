@@ -229,8 +229,8 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .versus svg{width:52px}
 .banner.debut{aspect-ratio:2.35}
 .debut small{display:block;max-width:65%}
-.appearance{--skin:#f2b27e;--hair:#1b1721;display:grid;grid-template-columns:24% 1fr;align-items:end;gap:12px;background:linear-gradient(115deg,#183967,#081933);border-radius:12px;padding:8px 10px 0;margin:14px 0 18px;border:1px solid #335378}
-.appearance svg{width:100%;max-height:140px}
+.appearance{display:grid;grid-template-columns:24% 1fr;align-items:end;gap:12px;background:linear-gradient(115deg,#183967,#081933);border-radius:12px;padding:8px 10px 0;margin:14px 0 18px;border:1px solid #335378}
+.appearance canvas{display:block;width:100%;aspect-ratio:90/114;max-height:140px;object-fit:contain}
 .appearance fieldset{margin:0 0 6px;padding:0;border:none;min-width:0;display:grid;grid-template-columns:repeat(6,1fr)}
 .appearance legend{font:18px B;text-transform:uppercase;color:white}
 .appearance label{position:relative;display:grid;place-items:center;cursor:pointer;margin:0;height:40px}

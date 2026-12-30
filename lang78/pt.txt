@@ -6683,3 +6683,18 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|Você está livre no mercado, então o novo clube não paga nada
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Seu clube abre mão do valor e libera você de graça
 Masz minutę na scenie. Co robisz?|Você tem um minuto no palco. O que você faz?
+Boczny wolej!|Meia-bicicleta!
+Boczny wolej|Meia-bicicleta
+naciągnij mocno, by uderzyć bokiem|puxe com força para a meia-bicicleta
+Zarost|Barba
+Podgląd zawodnika|Seu jogador
+Obróć w lewo|Girar para a esquerda
+Obróć w prawo|Girar para a direita
+Zbliżenie|Ver de perto
+Cała sylwetka|Corpo inteiro
+Cofnij zmiany|Desfazer mudanças
+Zastosuj|Aplicar
+Zmiana|Por mudança
+Zmiany poza meczem|Só entre os jogos
+Tatuaż na stałe|Tatuagem para sempre
+Zmiany|Mudanças

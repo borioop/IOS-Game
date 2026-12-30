@@ -6657,6 +6657,21 @@ Cardiff
 Eres agente libre: tu nuevo club no paga nada
 Tu club no pide nada y te deja salir gratis
 Tienes un minuto en el escenario. ¿Qué haces?
+¡Media tijera!
+Media tijera
+tira a tope para la media tijera
+Barba
+Tu jugador
+Girar a la izquierda
+Girar a la derecha
+Primer plano
+Cuerpo entero
+Deshacer cambios
+Aplicar
+Por cambio
+Solo entre partidos
+Tatuaje para siempre
+Cambios
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13413,6 +13428,21 @@ Cardiff
 Você está livre no mercado, então o novo clube não paga nada
 Seu clube abre mão do valor e libera você de graça
 Você tem um minuto no palco. O que você faz?
+Meia-bicicleta!
+Meia-bicicleta
+puxe com força para a meia-bicicleta
+Barba
+Seu jogador
+Girar para a esquerda
+Girar para a direita
+Ver de perto
+Corpo inteiro
+Desfazer mudanças
+Aplicar
+Por mudança
+Só entre os jogos
+Tatuagem para sempre
+Mudanças
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -20164,6 +20194,21 @@ Cardiff
 Du bist vereinslos, also zahlt der neue Verein keine Ablöse
 Dein Verein verzichtet auf eine Ablöse und lässt dich ziehen
 Du hast eine Minute auf der Bühne. Was machst du?
+Seitfallzieher!
+Seitfallzieher
+zieh voll auf für einen Seitfallzieher
+Bart
+Dein Spieler
+Nach links drehen
+Nach rechts drehen
+Nahaufnahme
+Ganze Figur
+Änderungen verwerfen
+Übernehmen
+Pro Änderung
+Nur zwischen den Spielen
+Tattoo für immer
+Änderungen
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -26928,6 +26973,21 @@ Cardiff
 Tu es libre de tout contrat, ton nouveau club ne paie rien
 Ton club ne demande pas d’indemnité et te laisse partir libre
 Tu as une minute sur scène. Tu fais quoi ?
+Volée en ciseau !
+Volée en ciseau
+étire à fond pour une volée en ciseau
+Barbe
+Ton joueur
+Tourner à gauche
+Tourner à droite
+Gros plan
+En pied
+Annuler les changements
+Appliquer
+Par changement
+Seulement entre les matchs
+Tatouage à vie
+Changements
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -33699,6 +33759,21 @@ Cardiff
 Sei svincolato, quindi il nuovo club non paga niente
 Il tuo club non chiede soldi per il cartellino e ti libera gratis
 Hai un minuto sul palco. Cosa fai?
+Semirovesciata!
+Semirovesciata
+trascina forte per la semirovesciata
+Barba
+Il tuo giocatore
+Ruota a sinistra
+Ruota a destra
+Primo piano
+Figura intera
+Annulla modifiche
+Applica
+Per modifica
+Solo tra una partita e l’altra
+Tatuaggio per sempre
+Modifiche
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -40451,6 +40526,21 @@ Cardiff
 Je bent transfervrij, dus je nieuwe club betaalt niets
 Je club vraagt geen transfersom en laat je gratis gaan
 Je hebt één minuut op het podium. Wat doe je?
+Halve omhaal!
+Halve omhaal
+trek ver door voor een halve omhaal
+Baard
+Je speler
+Naar links draaien
+Naar rechts draaien
+Close-up
+Hele lichaam
+Wijzigingen wissen
+Toepassen
+Per wijziging
+Alleen tussen wedstrijden
+Tatoeage voor altijd
+Wijzigingen
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -47275,6 +47365,21 @@ Cardiff
 Bonservisin elinde, yeni kulübün bedel ödemiyor
 Kulübün bonservis istemiyor, seni bedelsiz bırakıyor
 Sahnede bir dakikan var. Ne yapıyorsun?
+Yarım röveşata!
+Yarım röveşata
+yarım röveşata için sonuna kadar çek
+Sakal
+Oyuncun
+Sola döndür
+Sağa döndür
+Yakın plan
+Boydan görünüm
+Değişiklikleri geri al
+Uygula
+Değişiklik başına
+Sadece maç aralarında
+Dövme kalıcıdır
+Değişiklik
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -53991,7 +54096,7 @@ Starting XI mulai
 Bagaimana merebut tempat?
 Kemampuan di lapangan
 Bagaimana mengembangkan gaya main?
-Rambut, janggut, dan tato
+Rambut, jenggot, dan tato
 Gaji, gol, dan kontrak
 Minimal
 hasil minimal 2/3
@@ -54197,6 +54302,21 @@ Cardiff
 Kamu berstatus bebas transfer, jadi klub barumu tak membayar apa-apa
 Klubmu tidak meminta biaya transfer dan melepasmu gratis
 Kamu punya satu menit di panggung. Apa yang kamu lakukan?
+Voli samping!
+Voli samping
+tarik kuat untuk voli samping
+Jenggot
+Pemainmu
+Putar ke kiri
+Putar ke kanan
+Perbesar
+Seluruh badan
+Batalkan perubahan
+Terapkan
+Per perubahan
+Hanya di antara laga
+Tato permanen
+Perubahan
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

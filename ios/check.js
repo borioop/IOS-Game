@@ -20,7 +20,14 @@ const ask=(...parts)=>JSON.parse(prompt('szatnia.storage.v1',JSON.stringify(part
 if(ask('read','check.big')!==big)throw Error('Zapis nie trafił na dysk')
 s.removeItem('check.big');out.removed=s.getItem('check.big')===null
 const click=async id=>(await until(id,()=>document.querySelector('[data-id="'+id+'"]'))).click()
-await click('settings');await click('demo');await click('play')
+await click('settings');await click('demo')
+// The player of the Profile is drawn by a script of its own: he stands there in full
+// colour, and every haircut of the list has its picture.
+await click('profile')
+const painted=c=>{const d=c.width&&c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;if(d)for(let i=3;i<d.length;i+=40)n+=d[i]>200;return n}
+const studio=await until('postać w Profilu',()=>{const l=[...document.querySelectorAll('.studio88 canvas')];return l.length>1&&l.every(c=>painted(c)>40)&&l})
+out.studio=studio.length
+await click('home');await click('play')
 await wait(300);t=performance.now();await click('kickoff')
 const frame=document.querySelector('iframe')
 await until('match',()=>frame.contentDocument?.querySelector('#feed .team28'))

@@ -6658,4 +6658,19 @@ Cardiff|Cardiff
 Jesteś wolnym zawodnikiem, więc nowy klub nic nie płaci|You're a free agent, so your new club pays nothing
 Twój klub nie żąda odstępnego i puszcza cię za darmo|Your club asks for no fee and lets you go for free
 Masz minutę na scenie. Co robisz?|You have one minute on stage. What do you do?
+Boczny wolej!|Side volley!
+Boczny wolej|Side volley
+naciągnij mocno, by uderzyć bokiem|drag hard for a side volley
+Zarost|Facial hair
+Podgląd zawodnika|Your player
+Obróć w lewo|Turn left
+Obróć w prawo|Turn right
+Zbliżenie|Close-up
+Cała sylwetka|Full body
+Cofnij zmiany|Undo changes
+Zastosuj|Apply
+Zmiana|Per change
+Zmiany poza meczem|Only between matches
+Tatuaż na stałe|Tattoos are forever
+Zmiany|Changes
 `

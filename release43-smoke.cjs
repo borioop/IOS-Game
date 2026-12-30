@@ -61,7 +61,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // v86: a title won just now waits with its list open and is marked as new.
   assert.equal(await p.locator('.titles43 details[open] [data-id=title43x1] mark').count(),1)
   await p.locator('[data-id=title43x1]').tap()
-  assert.equal(await p.locator('.title43').innerText().then(t=>t.toLowerCase()),'prawa ręka trenera')
+  assert.equal(await p.locator('.identity88 em').innerText().then(t=>t.toLowerCase()),'prawa ręka trenera')
   assert.ok(await p.isDisabled('[data-id=title43x14]'))
   await p.evaluate(()=>scrollTo(0,0));await shot('title');await p.locator('.titles43').scrollIntoViewIfNeeded();await shot('titles')
   const all=await p.locator('.trophyCase .row b').innerText()
