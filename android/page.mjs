@@ -53,10 +53,13 @@ export function full(lang){
 }
 // The policy, the site and the address everyone may see.
 export const details={defaultLanguage:'en-GB',contactEmail:'contact@one-touch-game.pl',contactWebsite:'https://one-touch-game.pl'}
+// Google asks which pictures a computer painted. The page shows screens the game draws itself;
+// only the icon and the shirt of the best man in picture 8 began as painted ones.
+export const painted=f=>/^ikona|\/8\.jpg$/.test(f)
 // kind in Google Play → files in appstore/play
 export const pictures=lang=>({
   icon:['ikona.png'],featureGraphic:['baner-'+lang+'.jpg'],
   phoneScreenshots:[1,2,3,4,5,6,7,8].map(n=>lang+'/'+n+'.jpg'),
-  sevenInchScreenshots:[1,2,3,4,5,6].map(n=>'tablet-'+lang+'/'+n+'.jpg'),
-  tenInchScreenshots:[1,2,3,4,5,6].map(n=>'tablet-'+lang+'/'+n+'.jpg')
+  sevenInchScreenshots:[1,2,3,4,5,6,7,8].map(n=>'tablet-'+lang+'/'+n+'.jpg'),
+  tenInchScreenshots:[1,2,3,4,5,6,7,8].map(n=>'tablet-'+lang+'/'+n+'.jpg')
 })

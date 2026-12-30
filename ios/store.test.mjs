@@ -19,6 +19,7 @@ test('App Store page: ten pictures a set in the agreed order, and a second run a
     if(method==='GET')return{data:(db[p[2]]||[]).filter(x=>!x.home||x.home===p[1])}
     if(p[2]==='relationships'){db.order={...db.order,[p[1]]:d.map(x=>db.appScreenshots.find(s=>s.id===x.id).attributes.fileName.slice(0,2))};return{}}
     if(method==='POST'){const x=put(p[0],{id:'N'+id++,home:Object.values(d.relationships)[0].data.id,attributes:{...d.attributes}});return{data:p[0]==='appScreenshots'?{id:x.id,attributes:{uploadOperations:[{url:'https://x.test/',method:'PUT',offset:0,length:d.attributes.fileSize}]}}:x}}
+    if(method==='DELETE'){db[p[0]]=db[p[0]].filter(x=>x.id!==p[1]);return{}}
     const x=db[p[0]].find(x=>x.id===p[1]);Object.assign(x.attributes,d.attributes);if(d.attributes?.uploaded)x.attributes.assetDeliveryState={state:'UPLOAD_COMPLETE'};return{data:x}
   }
   const send=async(u,o)=>{sent+=o.body.length;return{ok:true}}
@@ -26,6 +27,9 @@ test('App Store page: ten pictures a set in the agreed order, and a second run a
   assert.equal(db.appStoreVersionLocalizations.length,2);assert.equal(Object.keys(db.order).length,6)
   for(const o of Object.values(db.order))assert.deepEqual(o,ten)
   assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:0})
+  // The pictures of an earlier choice make room: a set holds ten.
+  const set=db.appScreenshots[0].home;put('appScreenshots',{id:'OLD',home:set,attributes:{fileName:'22-najlepszy.jpg',assetDeliveryState:{state:'COMPLETE'}}})
+  assert.deepEqual(await fill(ask,'A',send),{version:'1.0',pictures:0});assert.ok(!db.appScreenshots.some(x=>x.id==='OLD'));assert.equal(db.appScreenshots.filter(x=>x.home===set).length,10)
 })
 test('App Store page in more languages: within the limits, no word paid for twice, honest about the language of the game',()=>{
   assert.deepEqual(languages.map(l=>l.locale),['en-US','de-DE','fr-FR','es-ES','es-MX','it','pt-BR','nl-NL','tr','id'])

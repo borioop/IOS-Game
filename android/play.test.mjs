@@ -42,7 +42,7 @@ const robot=answers=>{const calls=[];return [calls,async(url,method='GET',body)=
 test('the page goes out as one change, and nothing stays behind after a mistake',async()=>{
   const [calls,ask]=robot((m,u)=>u==='/edits'?{id:'7'}:{});await page(ask,()=>{},()=>new Uint8Array(1))
   assert.deepEqual(calls[0].slice(0,2),['POST','/edits']);assert.deepEqual(calls.at(-1).slice(0,2),['POST','/edits/7:commit'])
-  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,tongues.length*(2+8+6+6));assert.deepEqual(calls.filter(c=>c[0]==='PUT'&&c[2].fullDescription).map(c=>c[2].language),pages.map(p=>p[0]))
+  assert.equal(calls.filter(c=>c[1].startsWith('UP')).length,tongues.length*(2+8+8+8));assert.equal(calls.filter(c=>/aiGeneratedStateAiGeneratedDeveloperAttested$/.test(c[1])).length,tongues.length*4);assert.deepEqual(calls.filter(c=>c[0]==='PUT'&&c[2].fullDescription).map(c=>c[2].language),pages.map(p=>p[0]))
   const [bad,worse]=robot((m,u)=>u==='/edits'?{id:'7'}:u.endsWith('/details')?Error('no'):{})
   await assert.rejects(page(worse,()=>{},()=>new Uint8Array(1)),/no/);assert.deepEqual(bad.at(-1).slice(0,2),['DELETE','/edits/7'])
 })

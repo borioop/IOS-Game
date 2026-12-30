@@ -1,5 +1,5 @@
 // Fills the draft of the App Store page: node ios/store.mjs <directory with key.json>
-// Texts come from APP_STORE.md, pictures from appstore/galeria. Nothing is sent for
+// Texts come from APP_STORE.md, pictures from appstore/zrzuty. Nothing is sent for
 // review. It can be run again: texts are set anew, pictures already there stay.
 import {createHash} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
@@ -8,9 +8,9 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client} from './send.mjs'
 import {bundle,pem} from './testflight.mjs'
 const link=(type,id)=>({data:{type,id}}),root=join(dirname(fileURLToPath(import.meta.url)),'..')
-// The first ten in the order proposed to the owner.
-export const ten=['02','22','01','05','06','21','33','31','19','24']
-export const sizes=[['APP_IPHONE_67','appstore/galeria/'],['APP_IPAD_PRO_3GEN_129','appstore/galeria/ipad/'],['APP_IPHONE_DUO','appstore/galeria/duo/']]
+// Ten real screens in the order the owner chose on 30 December 2026.
+export const ten=['01','02','03','04','05','06','07','08','09','10']
+export const sizes=[['APP_IPHONE_67','appstore/zrzuty/telefon/'],['APP_IPAD_PRO_3GEN_129','appstore/zrzuty/ipad/'],['APP_IPHONE_DUO','appstore/zrzuty/duo/']]
 export function texts(md=readFileSync(join(root,'ios/APP_STORE.md'),'utf8')){
   const row=n=>md.match(new RegExp('^\\| '+n+' [^|]*\\|([^|]+)\\|([^|]+)\\|','m')).slice(1).map(x=>x.trim())
   // A title in bold, then the Polish quote and the English one.
@@ -29,7 +29,9 @@ export async function pictures(ask,place,locale,send,say){
   for(const [type,folder] of sizes){
     let set=sets.find(x=>x.attributes.screenshotDisplayType===type)?.id
     if(!set)set=(await ask('v1/appScreenshotSets','POST',{data:{type:'appScreenshotSets',attributes:{screenshotDisplayType:type},relationships:{appStoreVersionLocalization:link('appStoreVersionLocalizations',place)}}})).data.id
-    const there=(await ask('v1/appScreenshotSets/'+set+'/appScreenshots?limit=50')).data,order=[]
+    const all=(await ask('v1/appScreenshotSets/'+set+'/appScreenshots?limit=50')).data,ours=new Set(readdirSync(join(root,folder,lang))),order=[]
+    // A set holds ten at the most: the pictures of an earlier choice leave first.
+    const there=[];for(const x of all)if(ours.has(x.attributes.fileName))there.push(x);else await ask('v1/appScreenshots/'+x.id,'DELETE')
     for(const n of ten){
       const file=readdirSync(join(root,folder,lang)).find(f=>f.startsWith(n+'-')),old=there.find(x=>x.attributes.fileName===file),bytes=readFileSync(join(root,folder,lang,file)),sum=createHash('md5').update(bytes).digest('hex')
       // The same name with another picture inside gives way to the present one.

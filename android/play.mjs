@@ -10,7 +10,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {client,app,play,again} from './google.mjs'
-import {tongues,pages,title,short,full,details,pictures} from './page.mjs'
+import {tongues,pages,title,short,full,details,pictures,painted} from './page.mjs'
 import {products} from '../ios/products.mjs'
 import {declare} from './safety.mjs'
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),api=play+'androidpublisher/v3/applications/'+app,up=play+'upload/androidpublisher/v3/applications/'+app
@@ -40,8 +40,7 @@ export const page=(ask,say=()=>{},file=f=>readFileSync(join(root,'appstore/play'
   for(const [language,lang] of tongues){
     for(const [kind,files] of Object.entries(pictures(lang)))await again(async()=>{
       await ask(api+'/edits/'+id+'/listings/'+language+'/'+kind,'DELETE')
-      // The photographs behind the screens of the game were painted by a computer, and Google asks about that.
-      for(const f of files)await ask(up+'/edits/'+id+'/listings/'+language+'/'+kind+'?uploadType=media&aiGeneratedState=aiGeneratedStateAiGeneratedDeveloperAttested','POST',file(f),f.endsWith('png')?'image/png':'image/jpeg')
+      for(const f of files)await ask(up+'/edits/'+id+'/listings/'+language+'/'+kind+'?uploadType=media&aiGeneratedState=aiGeneratedState'+(painted(f)?'AiGeneratedDeveloperAttested':'NotAiGenerated'),'POST',file(f),f.endsWith('png')?'image/png':'image/jpeg')
       say(language+' '+kind+' '+files.length)
     })
   }
