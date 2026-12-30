@@ -58,7 +58,7 @@ window.ready=true
 // ---- the measurement itself: a phone runs it alone and sends the numbers back
 const say=o=>fetch('/result',{method:'POST',body:JSON.stringify(o)})
 const P=CanvasRenderingContext2D.prototype,own={}
-for(const k of ['clip','stroke','fill','fillText','strokeText','createLinearGradient','createRadialGradient','drawImage'])own[k]=P[k]
+for(const k of ['clip','stroke','fill','fillText','strokeText','createLinearGradient','createRadialGradient','drawImage','fillRect'])own[k]=P[k]
 const fs=Object.getOwnPropertyDescriptor(P,'fillStyle'),flat=()=>({c:null,addColorStop(o,c){this.c??=c}})
 const cuts={
  wszystko(){},
@@ -68,18 +68,21 @@ const cuts={
  bezWypelnien(){P.fill=()=>{}},
  bezNapisow(){P.fillText=P.strokeText=()=>{}},
  bezObrazkow(){P.drawImage=()=>{}},
+ bezProstokatow(){P.fillRect=()=>{}},
  bezZawodnikow(){window.nobody=true}
 }
 const heal=()=>{Object.assign(P,own);Object.defineProperty(P,'fillStyle',fs);window.nobody=false}
 const next=()=>new Promise(r=>requestAnimationFrame(r))
 // The time from asking for a picture to having its first dot: the drawing of the graphics process is in it.
-async function cost(scene,w,n,times){
+async function cost(scene,w,n,times,from=0){
  const q=scenes[scene](w),l=[],js=[]
+ for(let i=0;i<from;i++){await next();virt+=1000/60;step(q,i);draw(q,i)}
  for(let i=0;i<n;i++){await next();virt+=1000/60;step(q,i);const a=real();for(let k=0;k<times;k++)draw(q,i);const b=real();x.getImageData(0,0,1,1);l.push(real()-a);js.push(b-a)}
  l.sort((a,b)=>a-b);js.sort((a,b)=>a-b);return [l[l.length>>1]/times,l[Math.floor(l.length*.9)]/times,js[js.length>>1]/times].map(v=>+v.toFixed(2))}
 // The pace the player sees: one picture for every refresh of the screen.
-async function pace(scene,w,n){
+async function pace(scene,w,n,from=0){
  const q=scenes[scene](w),l=[];let last=0
+ for(let i=0;i<from;i++){await next();virt+=1000/60;step(q,i);draw(q,i)}
  for(let i=0;i<n;i++){const t=await next();if(last)l.push(t-last);last=t;virt+=1000/60;step(q,i);draw(q,i)}
  l.sort((a,b)=>a-b);return [l[l.length>>1],l[Math.floor(l.length*.9)]].map(v=>+v.toFixed(1))}
 const query=new URLSearchParams(location.search)
@@ -87,8 +90,12 @@ if(query.has('go')){try{
  size(innerWidth,innerHeight,2)
  const name=location.pathname.split('/')[1],out={wersja:name,ekran:[innerWidth,innerHeight]}
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja'])out['tempo '+s]=await pace(s,'night',100)
+ out['tempo zblizenie']=await pace('radosc','night',60,50)
  await say(out)
+ await say({wersja:name,scena:'zblizenie',koszt:await cost('radosc','night',40,1,50)})
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
+ for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
+ heal()
  for(const s of ['gra'])for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:s,[k]:await cost(s,'night',24,1)})}
  heal()
 }catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}
