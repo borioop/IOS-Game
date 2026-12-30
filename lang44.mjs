@@ -12,7 +12,7 @@ import {teams90} from './lands90.mjs'
 export const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
 const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
-let index,upper,names
+let index,upper,names,proper
 const cache=new Map()
 // v78: more languages. English is the pattern and keeps its own rules.
 export const langs78=[['en','English'],['es','Español'],['pt','Português (Brasil)'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['nl','Nederlands'],['tr','Türkçe'],['id','Bahasa Indonesia'],['pl','Polski']]
@@ -38,9 +38,12 @@ function build(lang){
  for(const [a,b] of [...all])if(/[^.]\.$/.test(a)&&/\.$/.test(b)&&!all.has(a.slice(0,-1)))all.set(a.slice(0,-1),b.slice(0,-1))
  for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b,lang))
  names=new Set(clubs.flatMap(t=>t[0].split(/\s+/)))
+ // v91: a club that keeps its name keeps its letters: BRIGHTON is no BRİGHTON in Turkish. Only
+ // the clubs of Turkey follow the Turkish rule.
+ proper=new Set(clubs.filter(t=>all.get(t[0])===t[0]&&t[3]!=='Turcja').map(t=>t[0]))
  built=lang;digits78=!!other;exact=all
  index=shelf(all)
- upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toLocaleUpperCase(lang)]))
+ upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),proper.has(a)?a.toUpperCase():b.toLocaleUpperCase(lang)]))
 }
 // Entries by their first word, the longest first.
 function shelf(all){
@@ -199,12 +202,16 @@ export const code44=name=>loud44(name,t=>t.slice(0,3))
 const attributes=['aria-label','placeholder','title']
 // A page keeps the original of every text it shows, so nothing is translated twice.
 export function watch44(win){
- const doc=win.document,shown=new WeakMap()
+ const doc=win.document,shown=new WeakMap(),plain=new WeakSet()
  const text=n=>{
   if(n.parentNode?.closest?.('select,script,style,text,[translate=no]'))return
   const old=shown.get(n),from=old&&old[1]===n.data?old[0]:n.data,to=say44(from)
   if(to!==n.data)n.data=to
   shown.set(n,[from,to])
+  // v91: a style sheet makes capitals by the language of the element.
+  const p=n.parentElement
+  if(state.lang==='tr'&&to===from&&proper?.has(from.trim())){if(p&&!p.lang){p.lang='en';plain.add(p)}}
+  else if(p&&plain.has(p)&&from.trim()){plain.delete(p);p.removeAttribute('lang')}
  }
  const attribute=(e,name)=>{
   const now=e.getAttribute(name)

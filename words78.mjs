@@ -11489,7 +11489,7 @@ Visite-o no hospital
 Mande uma mensagem
 Diga à imprensa que não foi falta
 Dois gols e o pênalti de outro
-Você fez dois gols, mas quem pegou o pênalti no fim foi
+Você fez dois gols, mas quem bateu o pênalti no fim foi
 No vestiário, ele pergunta se você ficou bravo.
 Abrace o colega
 Diga que o próximo é seu
@@ -47883,7 +47883,7 @@ Najmocniejszy strzał i podanie to {#}% skali|En sert şutun ve pasın: ölçeğ
 Zaczniesz mecz ze zmęczeniem {#}%. Biegasz wolniej o {#}%|Maça {1}% yorgunlukla başlarsın. {2}% daha yavaş koşarsın
 Sesja kosztuje {#}%. Masz {#}%.|Antrenman {1}% enerji ister. Sende {2}% var.
 Trener drużyny {} stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|{1:in} hocası maçınızdan hemen sonra koltuğundan oldu. Koltuğunun altında bir koliyle yanından geçiyor.
-Masz dwa gole, ale karnego w końcówce wziął {}.|İki golün var ama sondaki penaltıyı {1} kullandı.
+Masz dwa gole, ale karnego w końcówce wziął {}. W szatni pyta, czy się gniewasz.|İki golün var ama sondaki penaltıyı {1} kullandı. Soyunma odasında, bana kızdın mı diye soruyor.
 Rzut rożny dla nas z lewej.|Soldan korner kazandık.
 Rzut rożny dla nas z prawej.|Sağdan korner kazandık.
 Dośrodkowanie z lewej w pole karne!|Soldan ceza sahasına orta geliyor!

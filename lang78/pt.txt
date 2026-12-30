@@ -4671,7 +4671,7 @@ Odwiedź go w szpitalu|Visite-o no hospital
 Wyślij mu wiadomość|Mande uma mensagem
 Powiedz prasie, że faulu nie było|Diga à imprensa que não foi falta
 Dwa gole i cudzy karny|Dois gols e o pênalti de outro
-Masz dwa gole, ale karnego w końcówce wziął|Você fez dois gols, mas quem pegou o pênalti no fim foi
+Masz dwa gole, ale karnego w końcówce wziął|Você fez dois gols, mas quem bateu o pênalti no fim foi
 W szatni pyta, czy się gniewasz.|No vestiário, ele pergunta se você ficou bravo.
 Uściskaj go|Abrace o colega
 Powiedz, że następny jest twój|Diga que o próximo é seu

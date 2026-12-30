@@ -6346,7 +6346,7 @@ Zaczniesz mecz ze zmęczeniem {#}%. Biegasz wolniej o {#}%|Maça {1}% yorgunlukl
 Sesja kosztuje {#}%. Masz {#}%.|Antrenman {1}% enerji ister. Sende {2}% var.
 {#} dni temu|{1} gün önce
 Trener drużyny {} stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|{1:in} hocası maçınızdan hemen sonra koltuğundan oldu. Koltuğunun altında bir koliyle yanından geçiyor.
-Masz dwa gole, ale karnego w końcówce wziął {}.|İki golün var ama sondaki penaltıyı {1} kullandı.
+Masz dwa gole, ale karnego w końcówce wziął {}. W szatni pyta, czy się gniewasz.|İki golün var ama sondaki penaltıyı {1} kullandı. Soyunma odasında, bana kızdın mı diye soruyor.
 Rzut rożny dla nas z lewej.|Soldan korner kazandık.
 Rzut rożny dla nas z prawej.|Sağdan korner kazandık.
 Dośrodkowanie z lewej w pole karne!|Soldan ceza sahasına orta geliyor!

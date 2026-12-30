@@ -25439,7 +25439,7 @@ Visite-o no hospital
 Mande uma mensagem
 Diga à imprensa que não foi falta
 Dois gols e o pênalti de outro
-Você fez dois gols, mas quem pegou o pênalti no fim foi
+Você fez dois gols, mas quem bateu o pênalti no fim foi
 No vestiário, ele pergunta se você ficou bravo.
 Abrace o colega
 Diga que o próximo é seu
@@ -61833,7 +61833,7 @@ Najmocniejszy strzał i podanie to {#}% skali|En sert şutun ve pasın: ölçeğ
 Zaczniesz mecz ze zmęczeniem {#}%. Biegasz wolniej o {#}%|Maça {1}% yorgunlukla başlarsın. {2}% daha yavaş koşarsın
 Sesja kosztuje {#}%. Masz {#}%.|Antrenman {1}% enerji ister. Sende {2}% var.
 Trener drużyny {} stracił posadę zaraz po waszym meczu. Mija cię z kartonem pod pachą.|{1:in} hocası maçınızdan hemen sonra koltuğundan oldu. Koltuğunun altında bir koliyle yanından geçiyor.
-Masz dwa gole, ale karnego w końcówce wziął {}.|İki golün var ama sondaki penaltıyı {1} kullandı.
+Masz dwa gole, ale karnego w końcówce wziął {}. W szatni pyta, czy się gniewasz.|İki golün var ama sondaki penaltıyı {1} kullandı. Soyunma odasında, bana kızdın mı diye soruyor.
 Rzut rożny dla nas z lewej.|Soldan korner kazandık.
 Rzut rożny dla nas z prawej.|Sağdan korner kazandık.
 Dośrodkowanie z lewej w pole karne!|Soldan ceza sahasına orta geliyor!
@@ -68906,7 +68906,7 @@ const {teams90} = modules.lands90;
 const coins44={PLN:['zł',1],EUR:['€',.25],USD:['$',.29],GBP:['£',.22]}
 const state={lang:'pl',coin:'PLN',miss:null}
 const letter=/\p{L}/u,start=/^„?[\p{L}\d]+/u
-let index,upper,names
+let index,upper,names,proper
 const cache=new Map()
 const langs78=[['en','English'],['es','Español'],['pt','Português (Brasil)'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['nl','Nederlands'],['tr','Türkçe'],['id','Bahasa Indonesia'],['pl','Polski']]
 const flip=(t,l='pl')=>{const n=l==='nl'&&/^(ij|IJ)/.test(t)?2:1,a=t.slice(0,n);return (a===a.toLocaleLowerCase(l)?a.toLocaleUpperCase(l):a.toLocaleLowerCase(l))+t.slice(n)}
@@ -68930,9 +68930,12 @@ function build(lang){
  for(const [a,b] of [...all])if(/[^.]\.$/.test(a)&&/\.$/.test(b)&&!all.has(a.slice(0,-1)))all.set(a.slice(0,-1),b.slice(0,-1))
  for(const [a,b] of [...all])if(b&&letter.test(a[0])&&!all.has(flip(a)))all.set(flip(a),/^I\b/.test(b)||a[0]===a[0].toLowerCase()&&a.length<3?b:flip(b,lang))
  names=new Set(clubs.flatMap(t=>t[0].split(/\s+/)))
+ // v91: a club that keeps its name keeps its letters: BRIGHTON is no BRİGHTON in Turkish. Only
+ // the clubs of Turkey follow the Turkish rule.
+ proper=new Set(clubs.filter(t=>all.get(t[0])===t[0]&&t[3]!=='Turcja').map(t=>t[0]))
  built=lang;digits78=!!other;exact=all
  index=shelf(all)
- upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),b.toLocaleUpperCase(lang)]))
+ upper=shelf([...all].map(([a,b])=>[a.toUpperCase(),proper.has(a)?a.toUpperCase():b.toLocaleUpperCase(lang)]))
 }
 function shelf(all){
  const map=new Map()
@@ -69077,12 +69080,16 @@ const crest44=name=>loud44(name,t=>t.split(/[ -]/).filter(s=>s&&!/^(and|i|y|e|un
 const code44=name=>loud44(name,t=>t.slice(0,3))
 const attributes=['aria-label','placeholder','title']
 function watch44(win){
- const doc=win.document,shown=new WeakMap()
+ const doc=win.document,shown=new WeakMap(),plain=new WeakSet()
  const text=n=>{
   if(n.parentNode?.closest?.('select,script,style,text,[translate=no]'))return
   const old=shown.get(n),from=old&&old[1]===n.data?old[0]:n.data,to=say44(from)
   if(to!==n.data)n.data=to
   shown.set(n,[from,to])
+  // v91: a style sheet makes capitals by the language of the element.
+  const p=n.parentElement
+  if(state.lang==='tr'&&to===from&&proper?.has(from.trim())){if(p&&!p.lang){p.lang='en';plain.add(p)}}
+  else if(p&&plain.has(p)&&from.trim()){plain.delete(p);p.removeAttribute('lang')}
  }
  const attribute=(e,name)=>{
   const now=e.getAttribute(name)

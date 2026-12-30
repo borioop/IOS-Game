@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs'
 import {matchFiles44,careerFiles44,texts44,read44} from './extract44.mjs'
 import {words44} from './words44.mjs'
 import {nth44} from './rules44.mjs'
-import {set44,say44,coin44,keep44} from './lang44.mjs'
+import {set44,say44,coin44,keep44,watch44} from './lang44.mjs'
 import {ratio44,kit44} from './ease44.mjs'
 import {teams,countries} from './season26.mjs'
 import {rookie} from './career.mjs'
@@ -111,4 +111,13 @@ test('v44: both pages carry the module, only the career carries the dictionary',
  const career=readFileSync(new URL('career.html',import.meta.url),'utf8'),match=readFileSync(new URL('one-touch.html',import.meta.url),'utf8')
  assert.ok(career.includes('Odprawa|')&&career.includes('ot44'))
  assert.ok(!match.includes('Odprawa|')&&match.includes('ot44'))
+})
+test('v91: a club that keeps its name keeps its letters in Turkish capitals',()=>{
+ const p={lang:'',removeAttribute(){this.lang=''}},n={nodeType:3,data:'',parentNode:p,parentElement:p},root={nodeType:9,documentElement:{style:{setProperty(){}}},createTreeWalker:()=>({nextNode:()=>null})}
+ let tell;class Eye{constructor(f){tell=f}observe(){}takeRecords(){return[]}}
+ const show=(lang,text)=>{set44(lang);n.data=text;tell([{type:'characterData',target:n}]);return p.lang}
+ set44('tr');watch44({document:root,MutationObserver:Eye})
+ assert.equal(show('tr','Brighton Breakers'),'en');assert.equal(show('tr','Liga angielska 1'),'');assert.equal(show('tr','Leicester Hosiers'),'en');assert.equal(show('de','Leicester Hosiers'),'')
+ set44('tr');assert.equal(say44('BRIGHTON BREAKERS'),'BRIGHTON BREAKERS');assert.match(say44('LIGA ANGIELSKA 1'),/^İNGİLTERE/)
+ set44('pl')
 })
