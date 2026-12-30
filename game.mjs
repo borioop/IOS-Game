@@ -361,9 +361,11 @@ function under66(s,dt){
   return true
 }
 
-// After the whistle players slow down instead of freezing mid-stride.
-function settle(s,dt){
-  for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,3.2)
+// After the whistle players slow down instead of freezing mid-stride. v91: after a goal they
+// begin at once and stand before the camera has reached the scorer. They used to freeze with
+// the ball in the net and take their last steps a second later, in the middle of the close-up.
+function settle(s,dt,rate=3.2){
+  for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,rate)
 }
 
 // v74: of all partners near enough to a pass or a rebound only one runs: the one who
@@ -603,6 +605,7 @@ function step(s,dt){
   }
   if(b.inNet){
     stepBall(b,dt,s.wind)
+    settle(s,dt,4)
     if(s.elapsed>1.15)end(s,s.finish)
     return
   }
@@ -624,6 +627,8 @@ function step(s,dt){
     s.goalTime=s.time
     s.finish=(s.assist?'Asysta!':s.penalty&&s.last===h&&!s.saveTime?'Gol z karnego!':s.kind==='volley'?'Gol z woleja!':'Gol!')+detail
     s.message=s.finish
+    // The scorer and you celebrate on the spot. The others run out their last steps.
+    if(!s.enemyShot)for(const p of [h,s.last])if(p?.team==='home')p.vx=p.vy=0
     if(s.strike24)s.strike24.distance=Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10
     fx(s,'goal',b,{score:s.score.slice(),power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
     return

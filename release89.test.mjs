@@ -57,8 +57,8 @@ test('v89 the pitch does not slide under a player who celebrates',()=>{
   }
   assert.equal(s.phase,'end');assert.ok(s.finish&&seen.length>60)
   for(let i=1;i<seen.length;i++)assert.ok(Math.hypot(seen[i][0]-seen[i-1][0],seen[i][1]-seen[i-1][1])<.4,'frame '+i+' '+seen[i]+' '+seen[i-1])
-  // The match itself did move him: only the picture keeps him where he scored.
-  assert.ok(Math.hypot(s.hero.x-spot[0],s.hero.y-spot[1])>.5)
+  // v91: the match leaves him where he scored as well.
+  assert.deepEqual([s.hero.x,s.hero.y],spot)
 })
 test('v90 a goal of a partner: the camera goes straight to him, never to a place between the two of you',()=>{
   for(const [mx,my] of [[-7,16],[8,11],[1,24]]){

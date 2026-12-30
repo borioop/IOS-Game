@@ -598,18 +598,20 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.restore()
   }
 
-  // Measured velocity, eased; a jump between highlights counts as standing.
+  // Measured velocity, eased; a jump between highlights counts as standing. v91: measured
+  // where he is drawn, so whoever steps out of the picture of a scorer uses his legs.
   function pace(p){
+    const x=placeX(p),{y}=spot(p)
     let m=motion.get(p)
-    if(!m){m={x:p.x,y:p.y,vx:0,vy:0};motion.set(p,m);return m}
+    if(!m){m={x,y,vx:0,vy:0};motion.set(p,m);return m}
     if(dt>0){
-      const dx=p.x-m.x,dy=p.y-m.y,jump=Math.hypot(dx,dy)>2.5,k=1-Math.exp(-dt*14)
+      const dx=x-m.x,dy=y-m.y,jump=Math.hypot(dx,dy)>2.5,k=1-Math.exp(-dt*14)
       if(!jump)m.phase=(m.phase||0)+Math.hypot(dx,dy)/3
       m.vx+=((jump?0:dx/dt)-m.vx)*k
       m.vy+=((jump?0:dy/dt)-m.vy)*k
       if(Math.hypot(m.vx,m.vy)<.05)m.vx=m.vy=0
     }
-    m.x=p.x;m.y=p.y
+    m.x=x;m.y=y
     return m
   }
 
@@ -650,7 +652,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const s=sizeAt(at.y)
     const m=pace(p),speed=clamp((Math.hypot(m.vx,m.vy)-.2)/4,0,1)
     const phase=m.phase||0,yaw=Math.PI-facing(p,m)
-    if(active&&!recorded&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
+    if(active&&!recorded&&!goalFor(p)&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
     if(x < -s*2||x>w+s*2||y < -s||y>h+s*3.4)return
     // Close to one player the others outside the picture are not drawn at all.
     // Someone who only stands or runs needs far less room than a dive or a dance.
