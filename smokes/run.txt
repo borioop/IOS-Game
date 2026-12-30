@@ -1,3 +1,4 @@
 # Pushing a change of this file runs the browser checks on GitHub's computers.
-# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 93, sponsors every season and no daily task, before the photos of the brands.
-all
+# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: the two corrected checks of package 93.
+release57
+release68
