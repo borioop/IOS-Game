@@ -356,7 +356,7 @@ function effects(c,contact,ball,dt){
 
 // The strike itself: a white core, a hot ring and speed streaks.
 export function strikeFlash(c,mark,ball){
-  const t=Math.min(1,mark.age/.08)
+  const t=Math.min(1,mark.age/.16)
   const r=(ball?.r||40)
   c.save()
   c.globalCompositeOperation='lighter'

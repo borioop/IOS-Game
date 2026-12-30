@@ -230,7 +230,7 @@ export function act(s,{kind,angle,power,lift=0,spin=0,timing=1,contact,effort=po
   const precision=clamp(.65*s.timing+.35*stats.skill-s.pressure*.13)
   s.quality=['Fatalne','Nieudane','Przeciętne','Dobre','Bardzo dobre','Perfekcyjne'][Math.min(5,Math.floor(precision*5.5))]
   launch(s,s.hero,{kind,air:airborne,angle,power:clamp(power),lift:clamp(lift),spin:clamp(spin,-1,1)},stats.skill)
-  s.sideVolley=kind==='volley'&&effort>=.76
+  s.sideVolley=kind==='volley'&&effort>=.76&&!s.loft33
   if(contact){
     s.events.at(-1).contact={...contact,power,angle,lift,spin}
     s.quality=''

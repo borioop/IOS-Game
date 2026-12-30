@@ -6,7 +6,7 @@ import {endLines} from './commentary.mjs'
 import {draw47,told47,lines47} from './pens47.mjs'
 import {clock31,noClock31,at31,tick31,end31,label31} from './clock31.mjs'
 import {reaction88,create, press, act, update, next, intent, facing65, offsideLine31, landing33} from './game.mjs'
-import {render,captureFrame,duelScale,weatherSound,matchSound} from './view.mjs'
+import {render,captureFrame,swing89,duelScale,weatherSound,matchSound} from './view.mjs'
 import {watch32} from './cues32.mjs'
 import {pull,approach,position,impact,heading65} from './contact.mjs'
 import {arrow,closeup,lawn61,strikeFlash,runs33,target33,read53} from './strikeView.mjs'
@@ -14,6 +14,7 @@ import {ARENA} from './duel.mjs'
 import {briefHalf43} from './brief43.mjs'
 import {open47,curl47,bends47} from './choice47.mjs'
 import {seat50,turn50} from './side50.mjs'
+import {near89} from './stage89.mjs'
 import {pace71} from './pace71.mjs'
 import {outfit53,pace53,rating53,clear53,spin53,stakes53,calm53,shake53,tremble53,force65} from './real53.mjs'
 
@@ -22,10 +23,13 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d')
 // A short rolling timeline, independent of pixel density and frame rate.
 const clips=[]
 let replayAt=0,recordAt=0,replayed=false
+// v89: the swing before the first recorded frame, in milliseconds of the match.
+let swing=null
+const SWING=360
 // v39: after the replay of your goal the picture of your celebration.
 let joyShown=false,joyEnd=0
 const joyBox=$('#joy')
-function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;recordAt=replayAt=0}
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=null;recordAt=replayAt=0}
 function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>.35)||now-recordAt<15)return
  recordAt=now
@@ -34,11 +38,14 @@ function remember(now){
 }
 function replay(now){
  if(!replayAt)return false
- const time=clips[0].now+(now-replayAt)*.65
+ const from=clips[0].now-(swing?SWING:0),time=from+(now-replayAt)*.65
  if(time>clips.at(-1).now+32){document.body.classList.remove("replaying");replayAt=0;after=2.1;return false}
- const frame=clips.findLast(f=>f.now<=time)||clips[0]
+ const early=swing&&time<clips[0].now
+ if(early){swing.now=time;swing.state.windup88=(clips[0].now-time)/1000}
+ const frame=early?swing:clips.findLast(f=>f.now<=time)||clips[0]
+ frame.near=swing?near89(time,clips[0].now):0
  render(ctx,innerWidth,innerHeight,frame.state,null,frame)
- const progress=Math.min(1,(time-clips[0].now)/Math.max(1,clips.at(-1).now-clips[0].now))
+ const progress=Math.min(1,(time-from)/Math.max(1,clips.at(-1).now-from))
  const shot=state.strike24
  const width=Math.min(294,innerWidth-32)
  ctx.save()
@@ -71,10 +78,12 @@ function showJoy39(){
  joyBox.querySelector('strong').textContent=player
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
+ // The board of the goal leaves with the banner: they would lie on each other.
+ state.joy89=true;drawField()
  joyBox.hidden=false
  $('#next').hidden=true
 }
-let last=performance.now(),elapsed=0
+let last=performance.now(),elapsed=0,winded=false
 // Only in the Android app. The page of the career remembers it for the next match.
 let pace=null
 try{if(parent.otPhone71)pace=pace71(parent.otPace71||={})}catch{}
@@ -776,7 +785,6 @@ function finishContact(hit,reason){
     }
     if(!act(state,hit))return
     if(['shot','header','volley','pass'].includes(state.kind)){
-      state.windup88=state.sideVolley?.185:state.kind==='pass'?.085:.12
       state.origin88={...origin,z:state.ball.z,incoming}
     }
     if(career){
@@ -918,7 +926,7 @@ function drawField(){
   $('#next').hidden=!end||!!feed
   $('#next').textContent=practicing?(attempts===2?'Wynik →':'Kolejna próba →'):training?'Kolejna akcja →':state.pen47?'Dalej →':state.chainNext?'Dalej · ta sama minuta →':state.final&&!state.followUp?'Koniec meczu →':'Dalej →'
   let caption=state.message
-  if(aim&&(state.volley||state.ball.z>.4&&state.ball.z<=1)&&!state.passOnly)caption='Wolej · naciągnij mocno, by uderzyć bokiem'
+  if(aim&&(state.volley||state.ball.z>.4&&state.ball.z<=1)&&!state.passOnly&&!state.shotOnly&&!state.rebound)caption='Wolej · naciągnij mocno, by uderzyć bokiem'
   else if(aim)caption=state.shotOnly?(exercise===5?'Rzut karny · 11 metrów':exercise===4?'Rzut wolny · omiń mur':exercise===2?'Wolej · uderz z powietrza':'Strzał · pokonaj bramkarza'):state.passOnly?state.message+(state.guard53?'':' · tylko podanie'):state.rebound?'Dobitka · reaguj szybko':state.ball.z>1?'Dośrodkowanie · wyceluj główkę':
     state.restart==='corner'?'Rzut rożny · dośrodkuj w pole karne':state.restart==='free'?'Rzut wolny · naciągnij strzałkę':
     state.restart==='penalty'?'Rzut karny · naciągnij strzałkę':state.volley?'Piłka w powietrzu · uderz z woleja':
@@ -966,7 +974,7 @@ function frame(now){
     mark.age+=dt
     closeup(ctx,innerWidth,innerHeight,contact.ball,contact.aim,0,contact,dt)
     strikeFlash(ctx,mark,contact.ball)
-    if(mark.age<.08){
+    if(mark.age<.16){
       requestAnimationFrame(tick)
       return
     }
@@ -984,12 +992,6 @@ function frame(now){
     }
   }
   if(!contact){
-    // Display the swing before the first physics tick. Include the exact
-    // contact frame even on slow phones, and record it for the goal replay.
-    if(state.windup88>0){
-      state.windup88=Math.max(0,state.windup88-dt)
-      drawField();remember(now);requestAnimationFrame(tick);return
-    }
     const closeShot=state.phase==='flight' && (state.focus||0)>.48
     const impactWindow=state.ball.inNet ? state.elapsed<.27 : state.ball.y<5
     if(!feed)elapsed+=dt*(closeShot && impactWindow ? .48 : 1)
@@ -1031,12 +1033,14 @@ function frame(now){
         const preview=career&&!practicing&&!state.pen47?{...report,actions:[]}:null
         if(preview)record(state,preview)
         state.reaction88=reaction88(state,preview?.injury,preview?fatigue(preview):state.fatigue)
+        // Out of breath once in a match: after that the bar of energy says it.
+        if(state.reaction88==='tired'){if(winded)state.reaction88=null;winded=true}
         state.whistle88=state.time
       }
       after+=dt
-      const wait=state.finish?2.6:state.chainNext?1.6:1.7
+      const wait=state.finish?2.6:state.chainNext?1.6:state.reaction88==='hurt'?2.4:1.7
       if(state.finish&&!replayed&&clips.length>=3&&after>=1.15){
-        document.body.classList.add('replaying');replayed=true;replayAt=now;matchSound('replay')
+        document.body.classList.add('replaying');replayed=true;replayAt=now;swing=swing89(clips[0]);matchSound('replay')
       }else if(after>=(joyDue39()?replayed?2.1:1.15:wait))advance()
     }
     drawField()
