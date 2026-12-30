@@ -77,3 +77,29 @@ test('Frontal sleeves stay behind the chest while the forearms can swing forward
     }
   }
 })
+test('On an iPhone a player in a match is shaded without a single colour transition, and the editor keeps them',async()=>{
+  const before=[globalThis.strips90,globalThis.Path2D]
+  globalThis.strips90=true
+  globalThis.Path2D=class{moveTo(){}lineTo(){}closePath(){}}
+  try{
+    const phone=await import('./player2d.mjs?iphone')
+    const count=(id,look)=>{
+      const n={fades:0,fills:0,bad:0}
+      const c=new Proxy({fills:0},{get:(o,k)=>k in o?o[k]:(...a)=>{
+        if(k==='createLinearGradient'){n.fades++;return {addColorStop(){}}}
+        if(k==='fill')n.fills++
+        if(['moveTo','lineTo','quadraticCurveTo','translate','scale','ellipse'].includes(k)&&!a.every(Number.isFinite))n.bad++
+      },set:(o,k,v)=>{if(k==='fillStyle'&&/NaN|undefined/.test(v))n.bad++;o[k]=v;return true}})
+      const {duration}=moves.find(m=>m.id===id)
+      for(let i=0;i<12;i++)phone.drawPlayer(c,phone.pose(id,duration*i/12,{yaw:i*Math.PI/6}),{shirt:'#286be5',trim:'#ffffff',pants:'#102743',skin:'#b16846',hair:'#1f1923',boots:'#ff3158',...look},'night')
+      return n
+    }
+    for(const id of ['run','drive','slizg','kolyska','hurt','catch'])for(const compact of [0,.5,1])for(const cut of [0,2,3]){
+      const n=count(id,{compact,cut})
+      assert.equal(n.fades,0,id+' '+compact+' '+cut)
+      assert.equal(n.bad,0,id+' '+compact+' '+cut)
+      assert.ok(n.fills>200)
+    }
+    assert.ok(count('idle',{cut:0}).fades>0)
+  }finally{[globalThis.strips90,globalThis.Path2D]=before}
+})
