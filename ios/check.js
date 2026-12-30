@@ -24,7 +24,8 @@ await click('settings');await click('demo')
 // The player of the Profile is drawn by a script of its own: he stands there in full
 // colour, and every haircut of the list has its picture.
 await click('profile')
-const painted=c=>{const d=c.width&&c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;if(d)for(let i=3;i<d.length;i+=40)n+=d[i]>200;return n}
+// An overloaded simulator may not hand a picture back in time: until() asks again.
+const painted=c=>{let d;try{d=c.width&&c.getContext('2d').getImageData(0,0,c.width,c.height).data}catch{}let n=0;if(d)for(let i=3;i<d.length;i+=40)n+=d[i]>200;return n}
 const studio=await until('postać w Profilu',()=>{const l=[...document.querySelectorAll('.studio88 canvas')];return l.length>1&&l.every(c=>painted(c)>40)&&l})
 out.studio=studio.length
 await click('home');await click('play')
