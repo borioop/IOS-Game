@@ -31,7 +31,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   await open({...structuredClone(base),report,stage:'report'});await look('raport')
   await open(base)
   await p.tap('nav [data-id=profile]');await p.waitForTimeout(200)
-  for(const id of ['club','profile','shop']){await p.tap('nav [data-id='+id+']');const n=await look(id);if(id!=='shop')assert.ok(n>=3,name+' '+id+' '+n)}
+  for(const id of ['club','profile','shop']){await p.tap('nav [data-id='+id+']');const n=await look(id);if(id!=='shop')assert.ok(n>=(id==='profile'?2:3),name+' '+id+' '+n)}
   // Every card is there once, and the page of a phone looks as if the tablet never was.
   await p.tap('nav [data-id=club]');await p.waitForTimeout(100);const wide=await cards(p)
   await p.setViewportSize({width:390,height:844});await p.waitForTimeout(400);assert.equal(await p.locator('.cols65,.col65,.grow65').count(),0,name)

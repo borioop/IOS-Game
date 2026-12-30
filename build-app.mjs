@@ -30,7 +30,11 @@ if(parent.otWarm92&&!parent.otMatch34){
   const {w,h,venue}=parent.otWarm92
   window.otStart92=()=>{delete window.otStart92;window.otCareer=parent.otMatch34;dispatchEvent(new Event('otstart92'));go92()}
   setTimeout(()=>{if(window.otStart92)modules.strikeView.lawn61(document.createElement('canvas').getContext('2d'),w,h,venue)},80)
-}else go92()
+}else{
+  // The match began while this page was still being read: the settings came after its first line.
+  if(!window.otCareer&&parent.otMatch34){window.otCareer=parent.otMatch34;dispatchEvent(new Event('otstart92'))}
+  go92()
+}
 `+html.slice(to)
 }
 const pages={

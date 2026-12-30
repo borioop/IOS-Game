@@ -829,7 +829,7 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex}main .tongue67
 .clash361>i{top:50%;width:40px;height:32px;margin:-16px 0 0 -21px;font-size:23px;padding-right:3px}
 .pick92{display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 14px 12px;border-top:1px solid #29446a;font:21px/1 B;text-transform:uppercase}.pick92 b{color:var(--lime)}
 .joy39 .joys39 button{min-height:138px}.joy39 .joys39 button:last-child:nth-child(odd){grid-column:1/-1}
-.moods92 span{font-weight:600}.moods92 .on{margin:0 -8px;padding:7px 8px;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--say) 24%,#0b1e40),#0b1e40);box-shadow:inset 4px 0 var(--say)}.moods92 .on span{color:#fff}
+.moods92 div{grid-template-columns:118px 1fr 116px}.moods92 span{font-weight:600;min-width:0}@media(max-width:359px){.moods92 div{grid-template-columns:114px 1fr 86px;gap:8px;font-size:13px}.moods92 b{font-size:15px}}.moods92 .on{margin:0 -8px;padding:7px 8px;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--say) 24%,#0b1e40),#0b1e40);box-shadow:inset 4px 0 var(--say)}.moods92 .on span{color:#fff}
 details.next63>summary{cursor:pointer}
 /* A thing without its photo yet. */
 :where([class*=" a-n-"]){--art:linear-gradient(#0000,#0000)}

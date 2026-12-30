@@ -1929,12 +1929,13 @@ function play(){
 }
 // v92: the page of the match is read before it is needed, on the poster and among the
 // drills: its program, the sounds of the ball and the grass. The tap only starts it.
-let warm=false
+let warm=0,wait92
 function warm92(){
   if(engine||warm||!arena.hidden||!c||!(page==='preview'||page==='train'||c.stage==='trial'))return
-  warm=true
-  setTimeout(()=>{
-    if(!warm||!arena.hidden)return
+  warm=1
+  wait92=setTimeout(()=>{
+    if(!arena.hidden||warm!==1)return
+    warm=2
     delete window.otMatch34
     window.otWarm92={w:innerWidth,h:innerHeight,venue:page==='preview'?setup(c).venue:'training'}
     arena.src='match.html'
@@ -1956,14 +1957,16 @@ function launch(options){
   if(engine)arena.srcdoc=engine.replace('<body>',()=>'<body><script>window.otCareer='+JSON.stringify(config).replaceAll('<','\\u003c')+'<\/script>')
   else{
     window.otMatch34=JSON.parse(JSON.stringify(config))
-    if(!warm)arena.src='match.html'
+    // Tapped before the reading began: the page opens the usual way.
+    clearTimeout(wait92)
+    if(warm<2)arena.src='match.html'
   }
   root.querySelector('nav')?.remove()
   root.hidden=true
   arena.hidden=false
   // A page that is still loading finds the settings by itself.
-  if(warm)arena.contentWindow?.otStart92?.()
-  warm=false
+  if(warm===2)arena.contentWindow?.otStart92?.()
+  warm=0
   stage45(true)
 }
 function drilled63(n,r){
