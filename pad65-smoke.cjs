@@ -30,17 +30,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   }
   await open({...structuredClone(base),report,stage:'report'});await look('raport')
   await open(base)
-  // v91: the title and the celebration stand side by side; a list opened in one moves nothing in the other, nor its own button.
   await p.tap('nav [data-id=profile]');await p.waitForTimeout(200)
-  if(await p.locator('#part-wyglad .joy39').count()){
-   const pair=()=>p.evaluate(()=>['.titles43','.joy39'].map(q=>{const e=document.querySelector('#part-wyglad '+q),y=e.getBoundingClientRect().top;return {y,row:e.querySelector('summary').getBoundingClientRect().top-y,photo:e.querySelector('.pano').getBoundingClientRect().height,all:e.getBoundingClientRect().height}}))
-   const shut=await pair();assert.ok(Math.abs(shut[0].y-shut[1].y)<2,name+' side by side')
-   for(const i of [0,1]){
-    const flip=v=>p.evaluate(([i,v])=>{document.querySelectorAll('#part-wyglad :is(.titles43,.joy39)>details')[i].open=v},[i,v])
-    await flip(true);const now=await pair();for(const k of [0,1]){assert.ok(Math.abs(now[k].row-shut[k].row)<2&&Math.abs(now[k].photo-shut[k].photo)<2,name+' moves '+JSON.stringify([shut[k],now[k]]))}
-    assert.ok(Math.abs(now[1-i].all-shut[1-i].all)<2,name+' an empty card '+now[1-i].all);await flip(false)
-   }
-  }
   for(const id of ['club','profile','shop']){await p.tap('nav [data-id='+id+']');const n=await look(id);if(id!=='shop')assert.ok(n>=3,name+' '+id+' '+n)}
   // Every card is there once, and the page of a phone looks as if the tablet never was.
   await p.tap('nav [data-id=club]');await p.waitForTimeout(100);const wide=await cards(p)
@@ -60,14 +50,10 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   const {x,p,name,open,shot}=await make(w,h,lang),c=structuredClone(base)
   c.character20={...c.character20,games:Array.from({length:10},()=>[4,0,3,1,0,1,3,1]),decisions:[0,0,0,0,0,0,0,0]};delete c.character20.pick65
   await open(c);await p.tap('nav [data-id=profile]')
-  // All eight styles in sight, three of them strong: one works, two can be picked.
-  assert.equal(await p.locator('.mood65').count(),8);assert.equal(await p.locator('.mood65.on').count(),1);assert.equal(await p.locator('button.mood65').count(),2)
-  const last=p.locator('button.mood65').last();await last.evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(60)
-  const title=await last.locator('b').innerText(),box=await last.boundingBox();assert.ok(box.height>=44&&box.x>=0&&box.x+box.width<=w);await shot('styl-przed');await last.tap();await p.waitForTimeout(80)
-  const on=p.locator('.mood65.on'),now=await on.boundingBox();assert.equal(await on.locator('b').innerText(),title);assert.ok(Math.abs(now.y-box.y)<60,name+' stays '+box.y+' '+now.y);await shot('styl-po')
-  assert.ok((await p.locator('.traits20 .pano,.traits20 .friendly,.traits20').first().innerText()).toLowerCase().includes(title.toLowerCase()))
-  await p.reload();await p.tap('nav [data-id=profile]');assert.equal(await p.locator('.mood65.on b').innerText(),title,name+' saved')
-  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.mood65 *')].every(e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth&&r.left>=0})),name+' cut')
+  // v92: all eight styles in sight as rows, the strongest one marked, nothing to pick.
+  assert.equal(await p.locator('.moods92>div').count(),8);assert.equal(await p.locator('.moods92 .on').count(),1);assert.equal(await p.locator('.moods92 button').count(),0)
+  await p.locator('.moods92').evaluate(e=>e.scrollIntoView({block:'center'}));await shot('styl')
+  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.moods92 *')].every(e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth&&r.left>=0})),name+' cut')
   if(lang==='en')assert.doesNotMatch(await p.locator('.traits20').innerText(),/[ąćęłńśźż]/i)
   // v87: the styles of play stand under the trainings.
   await p.tap('nav [data-id=train]');assert.equal(await p.locator('.bars47 .gives65').count(),8)

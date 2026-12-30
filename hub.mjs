@@ -9,7 +9,7 @@ import {status22,journal25} from './promises22.mjs'
 import {raise22,cost54} from './contracts.mjs'
 import {marks54,bars54,names54,left54,top54,fee54,force54,label54,odds54} from './risk54.mjs'
 import {people21} from './memory21.mjs'
-import {pick65,character,chemistry,styles30} from './character.mjs'
+import {character,chemistry,styles30} from './character.mjs'
 import {notice65,fit82} from './notice65.mjs'
 import {columns65,kids65,parent65,wide65} from './cols65.mjs'
 import {climate,skyCell,matchDay31,placeOf31} from './weather.mjs'
@@ -57,7 +57,7 @@ import {guests83,codes83,zones83,zoneNames83} from './nations83.mjs'
 import {byePanel63,clubBye63,announce63,stay63,lastYear63,lastPanel63,epilogue63,ahead63,boss63,agent63} from './last63.mjs'
 import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
-import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43,titlePanel43,title43,pickTitle43} from './dare43.mjs'
+import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
 import {leagues,lands,rounds90,newer90,ruleText90,reserve90,cups90} from './lands90.mjs'
 import {read90,disk90} from './save90.mjs'
@@ -124,11 +124,11 @@ function star63(){
 const say86='<small class="say86">Nowe</small>',tag86='<mark class="tag68">Nowe</mark>'
 let at86=null
 function enter86(){
-  const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys','titles','styles']
+  const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys']
   const more=page==='shop'?now.shop:lists.some(k=>now[k].length)
   if(was){for(const k of lists)now[k]=[...new Set([...was.new[k],...now[k]])];now.shop||=was.new.shop}
-  // v91: a title and a celebration are chosen under the look, a style under the character.
-  at86={page,c,new:now,part:!more?was?.part||[]:page==='shop'?['majatek']:[...(now.joys.length+now.titles.length?['wyglad']:[]),...(now.styles.length?['charakter']:[])]}
+  // v91: a celebration is chosen under the look.
+  at86={page,c,new:now,part:!more?was?.part||[]:page==='shop'?['majatek']:now.joys.length?['wyglad']:[]}
   if(more||!was)save()
 }
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
@@ -411,7 +411,7 @@ function free85(p){
 // strip goes away when nothing is left, so the shirt gets its place back.
 const bolt51='<svg viewBox="0 0 12 16" aria-hidden="true"><path fill="currentColor" d="M7 0L1 9H5L4 16L11 6H7Z"/></svg>'
 // v91: the news the tile names is the news it leads to.
-const news91=[['joys','Cieszynka','Nowa','.joy39'],['styles','Charakter','Nowy','.traits20'],['titles','Twój tytuł','Nowy','.titles43']]
+const news91=[['joys','Cieszynka','Nowa','.joy39']]
 const firstNews91=p=>{const news=fresh86(p);return news91.find(([k])=>news[k].length)||[]}
 function todoStrip51(p){
   // v64: every matter has its own field in rows, nothing hides behind the edge.
@@ -455,7 +455,7 @@ function joyPanel39(){
  const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0,news=at86?.new.joys||[]
  return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','cast24','<span>'+now.gain+' · raz na mecz</span>')+
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
-  '<details'+(news.length?' open':'')+'><summary>Zmień cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
+  '<h4 class="pick92">Wybierz cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></h4><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></section>'
 }
 // v47: how hard to run and which boots to wear, chosen in the briefing.
 const efforts47=[['low','Niskie','Mniej okazji i wolniejszy bieg, energia −35%'],['medium','Średnie','Zwykła liczba okazji i zwykły wysiłek'],['high','Wysokie','Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%']]
@@ -574,7 +574,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',joyPanel67()+ties33()+coachPanel40()+roomLink66()+trust64()],
+    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',joyPanel67()+ties33()+coachPanel40()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -592,14 +592,14 @@ const growth87=()=>chapter33(['rozwoj','','Rozwój','Poziom gwiazdy, zdrowie i s
 function profile63(){
   enter86()
   const chapters=[
-    ['wyglad','Wygląd','Wygląd','Postać, tytuł i cieszynka',salon48()+titlePanel43(c,at86.new.titles,tag86)+joyPanel39()],
+    ['wyglad','Wygląd','Wygląd','Postać i cieszynka',salon48()+joyPanel39()],
     ['charakter','Charakter','Charakter','Osobowość i wizerunek',card361(c,badge(c),starRating(c))+traitsPanel()+imagePanel38()],
     ['ludzie','Historia','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()+shirtsPanel48()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
     ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
     ['gablota','Medale','Gablota i medale','Trofea, wyróżnienia i osiągnięcia',trophyRoom28()+panorama('osiagniecia','Osiągnięcia','Kolekcja','minor collection')+centerPanel57(center57,btn)+trophiesPanel(c)]
   ].filter(x=>x[4])
-  return chapters33('Działy profilu',chapters,at86.part)
+  return panorama(62,esc(c.name),'Profil　/　#'+c.number,'major','<div class="meta28">'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</div>')+chapters33('Działy profilu',chapters,at86.part)
 }
 const fold63=(pic,title,sub,body)=>'<section class="people21"><details><summary>'+panorama(pic,title,sub,'cast24')+'</summary>'+body+'</details></section>'
 const sign33=Object.fromEntries(Object.entries({
@@ -723,7 +723,7 @@ function route26(id,from,tag,detail){
 }
 function history26(){
  if(!c.moves26?.length)return ''
- return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+(o.sum88==null||o.kind==='Wypożyczenie'?'':'<b>'+(o.sum88?money88(o.sum88):'Wolny transfer')+'</b> · ')+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
+ return '<section class="people21"><details><summary>'+panorama('moje-transfery','Moje transfery','Podpisane umowy · '+c.moves26.length,'cast24')+'</summary>'+c.moves26.slice().reverse().map(o=>route26(o.to,o.from,seasonLabel(o.season)+' · '+o.kind,esc(team(o.from))+' → '+(o.kind==='Wypożyczenie'?'':'<b>'+(o.sum88==null?'Kwota nieujawniona':o.sum88?money88(o.sum88):'Wolny transfer')+'</b> · ')+cashLabel(o.salary)+' / mecz · podpis '+cashLabel(o.fee))).join('')+'</details></section>'
 }
 // v55: what the club and the league remember, with the distance to it.
 function marksPanel55(){
@@ -839,7 +839,7 @@ function marketPanel(){
 // v63: what is ahead. v66: it stands right above the results of the player's team.
 function ahead63Panel(){
   const list=ahead63(c)
-  return list.length?'<div class="next63">'+fold63('tablica-sezonu','Twój terminarz','Najbliższe mecze',list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?x.wait90||'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':where50[x.neutral88?'neutral':x.home?'home':'away'])+'</b></div>').join(''))+'</div>':''
+  return list.length?'<details class="next63"><summary>Najbliższe mecze</summary>'+list.map(x=>'<div class="ahead63"><small>'+matchDay31(c.season,x.date).toLocaleDateString('pl-PL',{day:'numeric',month:'short',timeZone:'UTC'})+'</small><p><strong>'+(x.opponent==null?x.wait90||'Rywal po losowaniu':esc(team(x.opponent)))+'</strong><span>'+esc(x.name)+'</span></p><b>'+(x.home==null?'':where50[x.neutral88?'neutral':x.home?'home':'away'])+'</b></div>').join('')+'</details>':''
 }
 function boards(){
   const w=c.world,d=division(w)
@@ -895,7 +895,8 @@ function refreshBoards(){
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[i][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
-  let html=''
+  // v92: the matches ahead stand under the table, then the last results.
+  let html='',ours=''
   const rule=rule83(e,c.season)
   if(rule)html+='<p>'+rule.text+'</p>'
   else if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
@@ -905,7 +906,8 @@ function refreshBoards(){
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
-      html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))+ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
+      html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))
+      ours=ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
@@ -935,6 +937,7 @@ function refreshBoards(){
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
+    html+=ours
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
       const text=ruleText90[i],old=leagues[i][1]<6
@@ -1135,7 +1138,7 @@ function trainingRoom(trial){
   const n=c.tests?.length||0
   const done=c.trainingKey===trainingKey(c)&&c.sessionResult,left63=!trial&&leftDrill63(c)
   const drill=done?.exercise??done?.n
-  const result=done?'<div class="station friendly skill'+drill+' ready"><span><small>'+(done.interrupted?'Trening przerwany':'Trening ukończony · '+done.score+'/3')+'</small><strong>'+exercises[drill]+'</strong></span></div>'+(left63?btn('drill'+left63.n,'Dokończ trening · '+(left63.tries<3?'próba '+(left63.tries+1)+' z 3':'odbierz wynik'),'primary'):'')+
+  const result=done?'<div class="station friendly skill'+drill+' ready done92"><span><small>'+(done.interrupted?'Trening przerwany':'Trening ukończony · '+done.score+'/3')+'</small><strong>'+exercises[drill]+'</strong></span></div>'+(left63?btn('drill'+left63.n,'Dokończ trening · '+(left63.tries<3?'próba '+(left63.tries+1)+' z 3':'odbierz wynik'),'primary'):'')+
     (done.interrupted||done.before==null?'':row(skills[done.n],point35(done.before)+' → '+point35(done.after)+' (+'+point35(done.points)+')'))+(done.coach?row('W tym trener osobisty','+'+(25+10*(c.shop?.rank48?.coach||0))+'%'):'')+row('Zużyta energia','18%')+(left63?'':second62()||'<p>Kolejny trening po następnej kolejce ligowej.</p>'):''
   const head=trial?photo(n===6?1:0,n===6?'Sparing klubowy':'Testy klubowe','Akademia　/　'+n+' z 7'):panorama(16,'Trening','Energia '+c.energy+'%　/　Koszt 18%','major')
   return head+(trial?(n===6?'<p>Testy zakończone. Zagraj sparing, żeby otrzymać oferty klubów.</p>'+btn('play','Rozpocznij sparing','primary'):'<p>Trzy próby na każdą umiejętność. Na koniec zagrasz sparing.</p>'):card361(c,badge(c))+(result||(c.extra62===trainingKey(c)?'<p><b>Druga sesja czeka.</b> Wybierz ćwiczenie. Koszt pobieramy na starcie.</p>':'<p>Jedna sesja na kolejkę. Koszt pobieramy na starcie. Potencjał rośnie po dobrych sezonach.</p>'))+alarm48())+
@@ -1274,10 +1277,10 @@ function rolePanel(){
 }
 // Free kicks and penalties are two rows of one card: the photo belongs to the
 // main goal of a chapter only.
-const piecesRules33='Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.'
+const piecesRules33='Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.'
 function setPieces(d,national){
   return card87(national?'buty-poprzeczka':'symulka',national?'Stałe fragmenty w kadrze':'Stałe fragmenty w klubie','Rzuty wolne i karne',
-    '<div class="count87'+(d.free?' yes87':'')+'">'+(d.free?'Ty wykonujesz':'Brakuje '+(d.best-c.ability[4])+' pkt')+'</div>'+line87('Rzuty wolne · twój wynik / próg',c.ability[4]+' / '+d.best)+meter(Math.min(100,100*c.ability[4]/Math.max(1,d.best))),
+    [['Rzuty karne','Technika',2,d.penalty],['Rzuty wolne','Rzuty wolne',4,d.free]].map(([name,skill,i,on])=>'<div class="count87'+(on?' yes87':'')+'">'+name+' <b>'+(on?'Ty wykonujesz':'Brakuje '+(d.best-c.ability[i])+' pkt')+'</b></div>'+line87(skill+' · twój wynik / próg',c.ability[i]+' / '+d.best)+meter(Math.min(100,100*c.ability[i]/Math.max(1,d.best)))).join(''),
     guide('Jak to działa?',piecesRules33))
 }
 // v37: people first. Each person has a photo, a bond and two ways to spend the
@@ -1351,11 +1354,6 @@ function roomPanel38(){
     guide('Jak działa szatnia?','To prawdziwi zawodnicy twojego klubu. Po transferze poznajesz nową szatnię, a przyjaźnie od 70 pkt zostają z tobą na zawsze. Twój gol to dla rywala o miejsce kolejny mecz na ławce, dlatego jego sympatię trudno utrzymać. Więź stygnie po 14 meczach bez kontaktu.')+'</div>'
 }
 // The way from the relations of the club to the evening with a teammate.
-function roomLink66(){
-  if(!c.world)return ''
-  const m=room38(c),used=used37(c)
-  return btn('room66','<small>Twoja szatnia</small><strong>Wieczór z kolegą z drużyny</strong><span>'+keys38.map(k=>esc(m.people[k].name)+' '+m.people[k].tie).join(' · ')+'</span><em'+(used?' class="off66">Wolny wieczór już za tobą':'>Wybierz kolegę')+' →</em>','link66 '+art36('szatnia'))
-}
 function imagePanel38(){
   const v=c.voice38,now=image38(c)
   if(!c.world)return ''
@@ -1522,20 +1520,16 @@ function bars47(){
 const says65=['#dbff41','#ff7d52','#6fb4ff','#ff9fc4','#ffb469','#ff5c5c','#b7a4ff','#55f2ad']
 function traitsPanel(){
  if(!c.world)return ''
- const {lead,values,strong}=character(c),active=styles30.find(x=>x.name===lead)
+ const {lead,values}=character(c),active=styles30.find(x=>x.name===lead)
  const games=c.character20?.games?.length||0,medals=styles30.map(s=>[s,c.style30?.[s.name]||0]),goals=[1,5,20]
- const news=at86?.new.styles||[]
  const extra=s=>s.argument?'<br>Argument w negocjacjach · '+s.argument+' pkt':s.appeal?'<br>Atrakcyjność dla sponsorów +'+s.appeal:''
+ // v92: like the image below it: a bar without a number, the style that works now is lit.
  return '<section class="traits20">'+panorama(active?.art??'osobowosc',lead,'Osobowość · ostatnie 10 występów','',active?'<span>'+active.reward+extra(active)+'</span>':'')+
  (active?'':'<p>Rozegraj trzy mecze i osiągnij 20 pkt w jednej cesze. Prowadzący styl daje premię od następnego spotkania.</p>'+meter(Math.min(100,games/3*100)))+
- '<div class="who65">'+values.map((v,i)=>{
-  const s=styles30[i],on=v.title===lead,free=!on&&strong.includes(v.title),tag=free?'button':'div'
-  return '<'+tag+(free?' type="button" data-id="mood65x'+i+'"':'')+' class="mood65'+(on?' on':'')+'" style="--say:'+says65[i]+'">'+(free&&news.includes(v.title)?tag86:'')+'<b>'+v.title+'</b>'+(on||free?'<em>'+(on?'Aktywna':'Wybierz')+'</em>':'')+'<u>'+v.value+'</u><i style="--n:'+v.value+'%"></i><small><strong>'+s.reward+'</strong><span>'+s.rule+'</span></small></'+tag+'>'
- }).join('')+'</div>'+
- '<p class="tip65">'+(strong.length?'Kilka stylów ma już co najmniej 70 pkt. Wybierz ten, który działa w następnym meczu.':'Działa styl z największą liczbą punktów. Gdy co najmniej dwa mają po 70 pkt, wybierasz sam.')+'</p>'+
+ '<div class="tones38 moods92">'+values.map((v,i)=>'<div style="--say:'+says65[i]+'"'+(v.title===lead?' class="on" aria-current="true"':'')+'><span>'+v.title+'</span><i style="--n:'+v.value+'%"></i><b>'+styles30[i].reward+'</b></div>').join('')+'</div>'+
  row('Zgranie w klubie',chemistry(c,false).score+' / 100')+row('Zgranie w kadrze',chemistry(c,true).score+' / 100')+
  '<details class="guide medals65"><summary>Medale za osobowość · '+medals.reduce((n,[,k])=>n+goals.filter(g=>k>=g).length,0)+' / 24</summary>'+medals.map(([s,k])=>'<div class="row"><span>'+s.name+'</span><b>'+goals.map((g,i)=>'<i class="'+(k>=g?'won':'')+' m'+i+'" aria-hidden="true">★</i>').join('')+' '+Math.min(k,20)+' / '+(goals.find(g=>k<g)||20)+'</b></div>').join('')+'<p>Medal dostajesz za 1, 5 i 20 meczów z premią danego stylu.</p></details>'+
- '<details class="guide"><summary>Jak kształtuje się mój styl?</summary><p>Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach.</p>'+values.map(v=>'<b>'+v.title+'</b> · '+v.hint).join('<br>')+'<p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
+ '<details class="guide"><summary>Jak kształtuje się mój styl?</summary><p>Twój styl wynika z występów i decyzji poza boiskiem. Pierwszą ocenę otrzymasz po trzech występach. Działa zawsze najmocniejszy.</p>'+values.map((v,i)=>'<b>'+v.title+'</b> · '+v.hint+'<br><small>'+styles30[i].rule+' · '+styles30[i].reward+'</small>').join('<br>')+'<p>W meczu działa tylko styl z chwili rozpoczęcia. Premię możesz zdobyć raz na mecz, do limitu 100 pkt.</p>'+
  '<p>Dominująca cecha otwiera dodatkowe wątki fabularne. Inne cechy też je odblokowują od 40 pkt, a Buntownik od 10. Sam styl nie zwiększa OVR.</p>'+
  '<p>Na zgranie pracują celne podania, asysty i odbiory z ostatnich sześciu spotkań oraz zaufanie w zespole. Zmienia ono ruch partnerów i celność ich strzałów.</p></details></section>'
 }
@@ -1587,7 +1581,7 @@ function life64(){
   ].filter(x=>x[4])
 }
 function salon48(){
-  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="3" translate="no"'+(c.name.length>15?' class="long"':'')+'>'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+(title43(c)?'<em>'+title43(c)+'</em>':'')+'</div></section>'
+  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="3" translate="no"'+(c.name.length>15?' class="long"':'')+'>'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+'</div></section>'
 }
 let stopStudio88,memo88={}
 function setupStudio88(el){
@@ -1864,6 +1858,7 @@ function draw(){
     root.append(note);setTimeout(()=>note.remove(),2600)
   }
   root.dataset.page=page
+  warm92()
   root.classList.add('pitch87')
   const studio=root.querySelector('[data-studio88]'),debut=root.querySelector('.appearance')?.closest('form')
   if(studio)stopStudio88=setupStudio88(studio)
@@ -1932,6 +1927,19 @@ function play(){
   save()
   launch(setup(c))
 }
+// v92: the page of the match is read before it is needed, on the poster and among the
+// drills: its program, the sounds of the ball and the grass. The tap only starts it.
+let warm=false
+function warm92(){
+  if(engine||warm||!arena.hidden||!c||!(page==='preview'||page==='train'||c.stage==='trial'))return
+  warm=true
+  setTimeout(()=>{
+    if(!warm||!arena.hidden)return
+    delete window.otMatch34
+    window.otWarm92={w:innerWidth,h:innerHeight,venue:page==='preview'?setup(c).venue:'training'}
+    arena.src='match.html'
+  },300)
+}
 function launch(options){
   const config={...options,playerName:c&&surname89(c),noHaptics:read('ot.noHaptics')===true,muted:read('ot.muted')===true}
   if(read('ot.colors')){config.clear44=true;if(config.kit)config.kit=kit44(config.kit)}
@@ -1948,11 +1956,14 @@ function launch(options){
   if(engine)arena.srcdoc=engine.replace('<body>',()=>'<body><script>window.otCareer='+JSON.stringify(config).replaceAll('<','\\u003c')+'<\/script>')
   else{
     window.otMatch34=JSON.parse(JSON.stringify(config))
-    arena.src='match.html'
+    if(!warm)arena.src='match.html'
   }
   root.querySelector('nav')?.remove()
   root.hidden=true
   arena.hidden=false
+  // A page that is still loading finds the settings by itself.
+  if(warm)arena.contentWindow?.otStart92?.()
+  warm=false
   stage45(true)
 }
 function drilled63(n,r){
@@ -2096,13 +2107,11 @@ root.onclick=e=>{
     if(pool.length)c.arrival=pool[Math.floor(Math.random()*pool.length)]
     try{store().setItem('ot.arrivals',JSON.stringify([...used,c.arrival].slice(1-arrivals.length)))}catch{}
   }
-  else if(id.startsWith('mood65x')){const y=stay65();pick65(c,n);save();draw();y();return}
   else if(/^joy\d$/.test(id)){const y=stay65();pickJoy39(c,n);save();draw();y();return}
   else if(/^speech\d$/.test(id)){const y=stay65();speak39(c,n);save();draw();y();return}
   else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
   else if(id==='nodare61'){const y=stay65();if(passDare61(c)){save();draw();y()}return}
   else if(/^dare\d$/.test(id)){if(takeDare43(c,n)){save();draw();root.querySelector('.dare43')?.scrollIntoView({block:'center'})}return}
-  else if(id.startsWith('title43x')){const y=stay65();pickTitle43(c,n);save();draw();root.querySelector('.titles43 details').open=true;y();return}
   else if(id.startsWith('join'))joinTeam(c,n)
   else if(id.startsWith('answer52x'))answer52(c,n)
   else if(id==='open52')open52(c)
@@ -2226,7 +2235,6 @@ root.onclick=e=>{
   else if(id==='sip')drinkFromBag(c)
   else if(/^kin(family|friend|study|room)\d$/.test(id)){const y=stay65();spend37(c,id.slice(3,-1),n);collect(c);save();draw();y();return}
   else if(id.startsWith('eve66')){const y=stay65();eve66=id.slice(5);draw();y();root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});return}
-  else if(id==='room66'){eve66='druzyna';draw();root.querySelector('#part-zycie')?.scrollIntoView({block:'start'});return}
   else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
   else if(id.startsWith('gauge67')){
     const g=gauges67(c).find(g=>'gauge67'+g.id===id);if(!g)return

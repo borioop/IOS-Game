@@ -5139,7 +5139,7 @@ Twoja kolej|Jouw beurt
 Podania do zapamiętania|Passes om te onthouden
 Co to zmienia?|Wat verandert dit?
 Twoje liczby i ich działanie|Jouw cijfers en wat ze doen
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|De sterkte van het team bepaalt de drempel. Haal die, of word aanvoerder. Vanaf 85 punten vertrouwen verlaagt de trainer de drempel bij de club met 10 punten. Voor vrije trappen en penalty’s telt de vaardigheid Vrije trappen, die je op de training oefent.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|De sterkte van het team bepaalt de drempel. Haal die, of word aanvoerder. Vanaf 85 punten vertrouwen verlaagt de trainer de drempel bij de club met 10 punten. Bij strafschoppen telt Techniek, bij vrije trappen de vaardigheid Vrije trappen. Beide oefen je op de training.
 Rozmowa z trenerem|Gesprek met de trainer
 Wkręty|Schroefnoppen
 W deszczu i na śniegu technika +8, szybkość|In regen en sneeuw techniek +8, snelheid
@@ -6818,3 +6818,129 @@ Zapis z nowszej wersji gry|Spel uit een nieuwere versie
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|De beste speler uit de competities van hetzelfde niveau in alle landen. Goals, assists, cijfers en sterniveau tellen mee, en voor keepers ook clean sheets.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In Nederland en Schotland tellen deze cijfers iets minder zwaar, omdat een paar sterke clubs daar tegen veel zwakkere spelen.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|De kampioen speelt in de Continentale Beker en de winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker.
+Ekran na całą ścianę|Wandvullend scherm
+Studio podcastów|Podcaststudio
+Kolekcja piłek z finałów|Verzameling finaleballen
+Gitara gwiazdy rocka|Gitaar van een rockster
+Kolekcja gier retro|Verzameling retrogames
+Wielka makieta kolejowa|Enorme modelspoorbaan
+Kino pod gwiazdami|Bioscoop onder de sterren
+Kolekcja rowerów mistrzów|Verzameling fietsen van kampioenen
+Ściana z rafą koralową|Koraalrifwand
+Drużyna e-sportowa|E-sportteam
+Rękopis wielkiego pisarza|Manuscript van een groot schrijver
+Skrzypce dawnego lutnika|Viool van een oude meester
+Park rzeźb|Beeldenpark
+Jajko wysadzane klejnotami|Met juwelen bezet ei
+Własna wytwórnia muzyczna|Je eigen platenlabel
+Zespół wyścigowy|Raceteam
+Wystawa o tobie w muzeum|Museumtentoonstelling over jou
+Satelita z twoim imieniem|Satelliet met jouw naam
+Roadster|Roadster
+Luksusowy van|Luxe busje
+Luksusowy SUV|Luxe SUV
+Klasyk z lat sześćdziesiątych|Klassieker uit de jaren zestig
+Łódź wyścigowa|Raceboot
+Awionetka|Sportvliegtuig
+Auto na zamówienie|Auto op maat
+Ciężarówka rajdowa|Rallytruck
+Trimaran|Trimaran
+Przedwojenna limuzyna|Vooroorlogse limousine
+Samolot akrobacyjny|Stuntvliegtuig
+Bolid z toru|Formulewagen
+Luksusowy śmigłowiec|Luxe helikopter
+Kolekcja motocykli|Motorverzameling
+Statek badawczy|Onderzoeksschip
+Kolekcja hiperaut|Hypercarverzameling
+Samolot dla całej drużyny|Vliegtuig voor het hele team
+Statek wycieczkowy|Cruiseschip
+Działka nad morzem|Stuk grond aan zee
+Dom z bali|Blokhut
+Mieszkanie dla gości|Gastenappartement
+Leśniczówka|Boswachterswoning
+Dom z widokiem na port|Huis met uitzicht op de haven
+Dom z pasieką|Huis met bijenkasten
+Dom słynnego architekta|Huis van een beroemde architect
+Dawna remiza strażacka|Oude brandweerkazerne
+Apartament z ogrodem na dachu|Appartement met daktuin
+Pensjonat w górach|Pension in de bergen
+Dom ze szkła|Glazen huis
+Stary dworzec kolejowy|Oud treinstation
+Ranczo|Ranch
+Galeria handlowa|Winkelcentrum
+Uzdrowisko|Kuuroord
+Wioska wakacyjna|Vakantiepark
+Własna dolina|Je eigen vallei
+Wieża z twoim nazwiskiem|Toren met jouw naam
+Kolekcja okularów|Brillenverzameling
+Kaszmirowy płaszcz|Kasjmieren jas
+Jedwabny garnitur|Zijden pak
+Zegarek dla nurków|Duikhorloge
+Kolekcja eleganckich butów|Verzameling nette schoenen
+Kurtka z podpisami mistrzów|Jas met handtekeningen van kampioenen
+Łańcuch z diamentami|Diamanten ketting
+Bransoleta z szafirami|Saffieren armband
+Zegarek z fazami Księżyca|Maanfasehorloge
+Kolekcja kapeluszy|Hoedenverzameling
+Smoking z kryształami|Smoking met kristallen
+Kolekcja rzadkich zapachów|Verzameling zeldzame geuren
+Zegarek z białego złota|Witgouden horloge
+Płaszcz od królewskiego krawca|Jas van de koninklijke kleermaker
+Pierścień z różowym diamentem|Ring met roze diamant
+Kolekcja prosto z wybiegu|Collectie rechtstreeks van de catwalk
+Własna marka odzieżowa|Je eigen kledingmerk
+Muzeum mody|Modemuseum
+Wycieczka dla klasy Zuzy|Uitje voor Zuza’s klas
+Psy przewodnicy|Blindengeleidehonden
+Auto dla mamy|Auto voor mama
+Wakacje na wyspie we dwoje|Eilandvakantie voor twee
+Remont domu kultury|Renovatie van het buurthuis
+Kamper dla rodziców|Camper voor je ouders
+Warsztat Igora|Igors werkplaats
+Pracownia komputerowa w szkole|Computerlokaal voor de school
+Diadem|Diadeem
+Park na osiedlu|Park voor de buurt
+Dom dla Igora|Huis voor Igor
+Dom seniora|Seniorenhuis
+Basen dla miasta|Zwembad voor de stad
+Dom nad morzem dla rodziców|Huis aan zee voor je ouders
+Wyspa z imieniem partnerki|Eiland met de naam van je partner
+Oddział szpitala dziecięcego|Afdeling van het kinderziekenhuis
+Uczelnia sportowa|Sportuniversiteit
+Nowy szpital dla miasta|Nieuw ziekenhuis voor de stad
+Rowery treningowe dla drużyny|Trainingsfietsen voor het team
+Maszyny siłowe|Krachttoestellen
+Bramka z czujnikami|Doel met sensoren
+Sztuczny deszcz nad boiskiem|Kunstregen boven het veld
+Kuchnia dietetyka|Keuken van de diëtist
+Pracownia analizy ruchu|Lab voor bewegingsanalyse
+Basen regeneracyjny|Herstelbad
+Sala drzemek|Slaapzaal voor powernaps
+Podgrzewana murawa|Verwarmd veld
+Pracownia wzroku i refleksu|Lab voor zicht en reactie
+Kort do siatkonogi|Voetvolleybalveld
+Domowa klinika sportowa|Sportkliniek aan huis
+Oświetlenie stadionowe|Stadionverlichting
+Trybuna przy boisku|Tribune langs het veld
+Kryta bieżnia|Overdekte atletiekbaan
+Symulator meczu|Wedstrijdsimulator
+Instytut sportu|Sportinstituut
+Ośrodek treningowy nad morzem|Trainingscentrum aan zee
+Centrum młodych talentów|Jeugdtalentencentrum
+Szkółki w całym kraju|Voetbalscholen in het hele land
+Fundusz dla szpitali|Ziekenhuisfonds
+Stadion dla rodzinnego miasta|Stadion voor je geboortestad
+Kucharz|Kok
+Menedżerka mediów|Mediamanager
+Snajper|Scherpschutter
+Shake mistrza|Kampioensshake
+druga żółta kartka w meczu|tweede gele kaart in een wedstrijd
+czerwona kartka|rode kaart
+czwarta żółta kartka w lidze|vierde gele kaart in de competitie
+sprawa poza boiskiem|een kwestie buiten het veld
+Kwota nieujawniona|Bedrag niet bekendgemaakt
+Wybierz cieszynkę|Kies je viering
+Postać i cieszynka|Je speler en zijn viering
+Wykonujesz rzuty karne|Jij neemt de strafschoppen
+Wykonujesz rzuty wolne|Jij neemt de vrije trappen
+Działa zawsze najmocniejszy.|De sterkste is altijd actief.

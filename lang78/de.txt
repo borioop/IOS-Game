@@ -5139,7 +5139,7 @@ Twoja kolej|Du bist dran
 Podania do zapamiętania|Pässe zum Merken
 Co to zmienia?|Was ändert das?
 Twoje liczby i ich działanie|Deine Werte und was sie bewirken
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|Die Teamstärke bestimmt die Schwelle. Es reicht, sie zu erreichen oder Kapitän zu werden. Ab 85 Vertrauenspunkten senkt der Trainer die Schwelle im Verein um 10 Punkte. Über Freistöße und Elfmeter entscheidet die Fähigkeit Freistöße, die du im Training übst.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|Die Teamstärke bestimmt die Schwelle. Es reicht, sie zu erreichen oder Kapitän zu werden. Ab 85 Vertrauenspunkten senkt der Trainer die Schwelle im Verein um 10 Punkte. Bei Elfmetern zählt die Technik, bei Freistößen der Wert Freistöße. Beides übst du im Training.
 Rozmowa z trenerem|Gespräch mit dem Trainer
 Wkręty|Langstollen
 W deszczu i na śniegu technika +8, szybkość|Bei Regen und Schnee Technik +8, Tempo
@@ -6760,3 +6760,129 @@ Zapis z nowszej wersji gry|Spielstand aus neuerer Version
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In den Niederlanden und in Schottland zählen diese Werte etwas weniger, weil dort wenige starke Vereine auf deutlich schwächere treffen.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Der Meister spielt im Kontinentalpokal, der Landespokalsieger hat Vorrang im Entdeckerpokal.
+Ekran na całą ścianę|Wandfüllender Bildschirm
+Studio podcastów|Podcast-Studio
+Kolekcja piłek z finałów|Sammlung von Finalbällen
+Gitara gwiazdy rocka|Gitarre eines Rockstars
+Kolekcja gier retro|Retro-Spielesammlung
+Wielka makieta kolejowa|Riesige Modelleisenbahn
+Kino pod gwiazdami|Kino unter den Sternen
+Kolekcja rowerów mistrzów|Fahrräder der Champions
+Ściana z rafą koralową|Korallenriff-Wand
+Drużyna e-sportowa|E-Sport-Team
+Rękopis wielkiego pisarza|Manuskript eines großen Schriftstellers
+Skrzypce dawnego lutnika|Violine eines alten Meisters
+Park rzeźb|Skulpturenpark
+Jajko wysadzane klejnotami|Juwelenbesetztes Ei
+Własna wytwórnia muzyczna|Eigenes Plattenlabel
+Zespół wyścigowy|Rennstall
+Wystawa o tobie w muzeum|Museumsausstellung über dich
+Satelita z twoim imieniem|Satellit mit deinem Namen
+Roadster|Roadster
+Luksusowy van|Luxus-Van
+Luksusowy SUV|Luxus-SUV
+Klasyk z lat sześćdziesiątych|Klassiker aus den Sechzigern
+Łódź wyścigowa|Rennboot
+Awionetka|Kleinflugzeug
+Auto na zamówienie|Auto nach Maß
+Ciężarówka rajdowa|Rallye-Truck
+Trimaran|Trimaran
+Przedwojenna limuzyna|Vorkriegslimousine
+Samolot akrobacyjny|Kunstflugzeug
+Bolid z toru|Formelwagen
+Luksusowy śmigłowiec|Luxushubschrauber
+Kolekcja motocykli|Motorradsammlung
+Statek badawczy|Forschungsschiff
+Kolekcja hiperaut|Hypercar-Sammlung
+Samolot dla całej drużyny|Flugzeug für die ganze Mannschaft
+Statek wycieczkowy|Kreuzfahrtschiff
+Działka nad morzem|Grundstück am Meer
+Dom z bali|Blockhaus
+Mieszkanie dla gości|Gästewohnung
+Leśniczówka|Forsthaus
+Dom z widokiem na port|Haus mit Hafenblick
+Dom z pasieką|Haus mit Bienenstöcken
+Dom słynnego architekta|Haus eines Stararchitekten
+Dawna remiza strażacka|Alte Feuerwache
+Apartament z ogrodem na dachu|Wohnung mit Dachgarten
+Pensjonat w górach|Pension in den Bergen
+Dom ze szkła|Glashaus
+Stary dworzec kolejowy|Alter Bahnhof
+Ranczo|Ranch
+Galeria handlowa|Einkaufszentrum
+Uzdrowisko|Kurhotel
+Wioska wakacyjna|Feriendorf
+Własna dolina|Eigenes Tal
+Wieża z twoim nazwiskiem|Hochhaus mit deinem Namen
+Kolekcja okularów|Brillensammlung
+Kaszmirowy płaszcz|Kaschmirmantel
+Jedwabny garnitur|Seidenanzug
+Zegarek dla nurków|Taucheruhr
+Kolekcja eleganckich butów|Sammlung eleganter Schuhe
+Kurtka z podpisami mistrzów|Jacke mit Unterschriften der Meister
+Łańcuch z diamentami|Diamantkette
+Bransoleta z szafirami|Saphirarmband
+Zegarek z fazami Księżyca|Mondphasenuhr
+Kolekcja kapeluszy|Hutsammlung
+Smoking z kryształami|Smoking mit Kristallen
+Kolekcja rzadkich zapachów|Sammlung seltener Düfte
+Zegarek z białego złota|Weißgolduhr
+Płaszcz od królewskiego krawca|Mantel vom Hofschneider
+Pierścień z różowym diamentem|Ring mit rosa Diamant
+Kolekcja prosto z wybiegu|Kollektion direkt vom Laufsteg
+Własna marka odzieżowa|Eigene Modemarke
+Muzeum mody|Modemuseum
+Wycieczka dla klasy Zuzy|Ausflug für Zuzas Klasse
+Psy przewodnicy|Blindenführhunde
+Auto dla mamy|Auto für Mama
+Wakacje na wyspie we dwoje|Inselurlaub zu zweit
+Remont domu kultury|Renovierung des Kulturhauses
+Kamper dla rodziców|Wohnmobil für die Eltern
+Warsztat Igora|Igors Werkstatt
+Pracownia komputerowa w szkole|Computerraum für die Schule
+Diadem|Diadem
+Park na osiedlu|Park im Viertel
+Dom dla Igora|Haus für Igor
+Dom seniora|Seniorenheim
+Basen dla miasta|Schwimmbad für die Stadt
+Dom nad morzem dla rodziców|Haus am Meer für die Eltern
+Wyspa z imieniem partnerki|Insel mit dem Namen deiner Partnerin
+Oddział szpitala dziecięcego|Station im Kinderkrankenhaus
+Uczelnia sportowa|Sporthochschule
+Nowy szpital dla miasta|Neues Krankenhaus für die Stadt
+Rowery treningowe dla drużyny|Trainingsräder für die Mannschaft
+Maszyny siłowe|Kraftgeräte
+Bramka z czujnikami|Tor mit Sensoren
+Sztuczny deszcz nad boiskiem|Kunstregen über dem Platz
+Kuchnia dietetyka|Küche des Ernährungsberaters
+Pracownia analizy ruchu|Labor für Bewegungsanalyse
+Basen regeneracyjny|Regenerationsbecken
+Sala drzemek|Ruheraum für Nickerchen
+Podgrzewana murawa|Rasenheizung
+Pracownia wzroku i refleksu|Labor für Sehen und Reaktion
+Kort do siatkonogi|Fußballtennis-Platz
+Domowa klinika sportowa|Sportklinik zu Hause
+Oświetlenie stadionowe|Stadionflutlicht
+Trybuna przy boisku|Tribüne am Platz
+Kryta bieżnia|Hallenlaufbahn
+Symulator meczu|Spielsimulator
+Instytut sportu|Sportinstitut
+Ośrodek treningowy nad morzem|Trainingszentrum am Meer
+Centrum młodych talentów|Zentrum für junge Talente
+Szkółki w całym kraju|Fußballschulen im ganzen Land
+Fundusz dla szpitali|Fonds für Krankenhäuser
+Stadion dla rodzinnego miasta|Stadion für die Heimatstadt
+Kucharz|Koch
+Menedżerka mediów|Medienmanagerin
+Snajper|Scharfschütze
+Shake mistrza|Champion-Shake
+druga żółta kartka w meczu|zweite Gelbe Karte im Spiel
+czerwona kartka|Rote Karte
+czwarta żółta kartka w lidze|vierte Gelbe Karte in der Liga
+sprawa poza boiskiem|Vorfall abseits des Platzes
+Kwota nieujawniona|Ablöse nicht bekannt
+Wybierz cieszynkę|Wähle deinen Torjubel
+Postać i cieszynka|Spieler und Torjubel
+Wykonujesz rzuty karne|Du schießt die Elfmeter
+Wykonujesz rzuty wolne|Du schießt die Freistöße
+Działa zawsze najmocniejszy.|Es wirkt immer der stärkste.

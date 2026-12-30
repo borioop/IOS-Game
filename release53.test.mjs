@@ -104,8 +104,9 @@ test('v53: technique, tiredness and the crowd are felt on the ball',()=>{
  assert.equal(R.tired53(.3),0);assert.equal(R.tired53(.4),0);assert.ok(R.tired53(.8)>.55)
  const c=make('Napastnik',{form:8}),d=make('Napastnik',{form:-8}),a=setup(c),b=setup(d)
  assert.ok(a.attrs.finishing>b.attrs.finishing*1.08);assert.equal(a.calm53.form,8);assert.equal(a.attrs.speed,b.attrs.speed)
- assert.equal(duties(make('Napastnik',{ability:[10,10,99,10,10]})).penalty,false)
- const best=duties(make());assert.equal(duties(make('Napastnik',{ability:[10,10,10,10,best.best]})).penalty,true)
+ assert.equal(duties(make('Napastnik',{ability:[10,10,10,10,99]})).penalty,false)
+ assert.equal(duties(make('Napastnik',{ability:[10,10,99,10,10]})).free,false)
+ const best=duties(make());assert.equal(duties(make('Napastnik',{ability:[10,10,best.best,10,10]})).penalty,true);assert.equal(duties(make('Napastnik',{ability:[10,10,10,10,best.best]})).free,true)
 })
 test('v53: defensive work counts where tackles counted',()=>{
  const style=styles30.find(p=>String(p.hit).includes('guards53'))

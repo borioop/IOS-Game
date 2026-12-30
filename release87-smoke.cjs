@@ -7,11 +7,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const base=career35(players35.good,3,1).c
  Object.assign(base,{event:false,stage:'hub',energy:90,badgeNotice:[],cash:5e6,goals:15})
  for(const k of ['report','seed','story','rondo50','trainingKey','sessionResult','seen86'])delete base[k];delete base.world.saga40?.show;delete base.world.talk;delete base.world.retry;base.world.signedSR=0
- base.joy39={pick:'slizg',open:['slizg','choragiewka'],used:{}}
+ base.joy39={pick:'slizg',open:['slizg','taniec'],used:{}}
  for(const k of Object.keys(base.ties))base.ties[k]=50
  // Whatever is open at the start has been seen.
  dot86(base,'profile');base.seen86.shop=base.season
- const news=structuredClone(base);news.joy39.open.push('salto');news.kept22=5;news.seen86.titles=news.seen86.titles.filter(t=>t!=='Człowiek słowa');news.seen86.shop=base.season-1
+ const news=structuredClone(base);news.joy39.open.push('salto');news.seen86.shop=base.season-1
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  await Promise.all([[390,844,'pl'],[320,568,'tr'],[375,667,'de'],[820,1180,'en']].map(async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
@@ -27,7 +27,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await load(base);assert.equal(await p.locator('[data-id=todo51xnews87]').count(),0,'nothing new, no tile');assert.equal(await p.locator('.gauges67 .dot43').count(),0)
   await load(news);const tile=p.locator('[data-id=todo51xnews87]');assert.equal(await tile.count(),1);assert.equal(await p.locator('.gauges67 .dot43').count(),1);await tile.scrollIntoViewIfNeeded();await shot('szatnia')
   if(lang!=='pl')assert.doesNotMatch(await tile.innerText(),/Cieszynka|Nowa|Twój/i)
-  await tile.tap();await p.waitForTimeout(900);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#part-wyglad :is(.studio88,.titles43,.joy39)')].map(e=>e.className.split(' ')[0])),['studio88','titles43','joy39'],'the title and the celebration under the look');assert.ok(await p.locator('mark.tag68').count()>=2);assert.ok(await marked('.joy39'),name+' the celebration the tile names is in sight, not the title');await shot('nowosc')
+  await tile.tap();await p.waitForTimeout(900);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#part-wyglad :is(.studio88,.joy39)')].map(e=>e.className.split(' ')[0])),['studio88','joy39'],'the celebration under the look');assert.ok(await p.locator('mark.tag68').count()>=1);assert.ok(await marked('.joy39'),name+' the celebration the tile names is in sight, not the title');await shot('nowosc')
   await go('home');assert.equal(await p.locator('[data-id=todo51xnews87]').count(),0,'seen, so gone')
   // 2. Growth under the trainings, not in the profile.
   await go('train');assert.equal(await p.locator('#part-rozwoj').count(),1);assert.equal(await p.locator('#part-rozwoj .bars47').count(),1);await p.locator('#part-rozwoj').scrollIntoViewIfNeeded();await shot('rozwoj')

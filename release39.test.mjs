@@ -16,20 +16,23 @@ const player=(o={})=>{
 }
 const league={home:true,t:{kind:'league'}},away={...league,home:false}
 const goal={score:[2,0],goals:1,assists:0},none={score:[0,0],goals:0,assists:0}
-test('nine celebrations, each with a photo and its own way to earn it',()=>{
- assert.equal(joys39.length,9)
- assert.equal(new Set(joys39.map(x=>x.need)).size,9)
+test('eight celebrations, each with a photo and its own way to earn it',()=>{
+ assert.equal(joys39.length,8)
+ assert.equal(new Set(joys39.map(x=>x.need)).size,8)
  for(const x of joys39)assert.ok(files.includes(x.id),x.id)
  const c=player();c.ties=[50,50,50,0,0];kin37(c).family=50
  assert.deepEqual(joy39(c).open,['slizg'])
  assert.equal(pickJoy39(c,1),false)
- const rows=[['choragiewka',()=>c.goals=10],['taniec',()=>c.ties[1]=65],['serce',()=>kin37(c).family=70],['skrzyzowane',()=>c.bestGoals=3],['skok-w-trybuny',()=>c.ties[2]=75],['salto',()=>c.goals=50],['kolyska',()=>kin37(c).kid={name:'Zosia'}]]
+ const rows=[['taniec',()=>c.ties[1]=65],['serce',()=>kin37(c).family=70],['skrzyzowane',()=>c.bestGoals=3],['skok-w-trybuny',()=>c.ties[2]=75],['salto',()=>c.goals=50],['kolyska',()=>kin37(c).kid={name:'Zosia'}]]
  for(const [id,earn] of rows){assert.ok(!joy39(c).open.includes(id),id);earn();assert.ok(joy39(c).open.includes(id),id)}
  roundJoy39(c,goal,league);assert.ok(!c.joy39.open.includes('cisza'))
  roundJoy39(c,goal,away);assert.ok(c.joy39.open.includes('cisza'))
  // Earned once, kept for good.
- c.ties=[0,0,0,0,0];assert.equal(joy39(c).open.length,9)
- assert.ok(pickJoy39(c,4));assert.equal(chosen39(c).id,'cisza')
+ c.ties=[0,0,0,0,0];assert.equal(joy39(c).open.length,8)
+ assert.ok(pickJoy39(c,joys39.findIndex(x=>x.id==='cisza')));assert.equal(chosen39(c).id,'cisza')
+ // v92: the dance with a corner flag became the dance with the team, also in an old save.
+ const old=player();old.joy39={pick:'choragiewka',open:['slizg','choragiewka'],used:{choragiewka:7}}
+ assert.equal(joy39(old).pick,'taniec');assert.deepEqual(old.joy39.open,['slizg','taniec']);assert.equal(old.joy39.used.taniec,7);assert.equal(old.joy39.used.choragiewka,undefined)
  c.seed=5;assert.equal(pickJoy39(c,0),false)
 })
 test('the effect comes once per match and only after a goal',()=>{

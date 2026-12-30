@@ -61,7 +61,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief=''){
   const wind=weather.wind?Math.abs(weather.wind)+' m/s '+(weather.wind<0?'←':'→'):'bez wiatru'
   return '<div class="poster361">'+(stake?'<div class="sky361 big39 '+art+'"><small>'+day(date)+' · '+(f.t.bar90?'':esc(f.t.name)+' · ')+esc(f.stage)+'</small><h1>'+stake.title+'</h1><span>'+stake.text+'</span></div>':
     '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+(f.t.parts90?' · po podziale tabeli':'')+'</span></div>')+
-    '<div class="clash361">'+side(a,left,'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
+    '<div class="clash361">'+side(a,left,f.t.host83!=null?'Gospodarz turnieju':'Gospodarze')+'<i aria-hidden="true">VS</i>'+side(b,right,'Goście')+'</div>'+
     '<div class="tale361'+(leg?' leg77':'')+'">'+(leg?versus(leg[0],'Wynik pierwszego meczu',leg[1]):'')+versus(power[a],'Siła',power[b])+'<div class="scale361" style="--share:'+strong.toFixed(1)+'%;--a:'+left+';--b:'+right+'"></div>'+
       (played?versus(nth82(order.indexOf(a)+1),'Miejsce',nth82(order.indexOf(b)+1))+versus(pips(a),'Forma',pips(b)):'')+'</div>'+
     fit63(c)+brief+'<div class="facts361">'+

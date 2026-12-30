@@ -25,7 +25,7 @@ test('an evening with a teammate or with books counts for the task of the day, a
 })
 test('the three ways stand behind one question in the club',()=>{
  const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8')
- assert.match(hub,/ties33\(\)\+coachPanel40\(\)\+roomLink66\(\)\+trust64\(\)/);assert.match(hub,/eve66==='druzyna'\?roomPanel38\(\):eve66==='nauka'\?study:/)
+ assert.match(hub,/ties33\(\)\+coachPanel40\(\)\+trust64\(\)/);assert.match(hub,/eve66==='druzyna'\?roomPanel38\(\):eve66==='nauka'\?study:/)
  assert.equal(keys38.length,5)
 })
 

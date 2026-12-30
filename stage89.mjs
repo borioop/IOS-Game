@@ -49,14 +49,18 @@ export function stage89(state,time=state.time||0){
 // his own ways and takes one of them, so two goals of a match seldom look the same; the
 // match keeps nothing, the same goal always gets the same dance. A finger on the lips is
 // for a goal away from home. The hero is glad beside a partner who scored: never the same way.
-const mates91=['taniec','slizg','choragiewka','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+const mates91=['taniec','slizg','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+const roll91=(state,p,n)=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+// v92: the dance with the team is one: most of his team-mates dance where they stand.
+export const crew92=(state,p)=>p!==state.hero&&p.team==='home'&&!p.gk&&state.last===state.hero&&!state.assist&&!state.pen47&&state.appearance?.joy==='taniec'&&roll91(state,p,4)<.75
 export function dance91(state,p){
   const {hero,last,assist,appearance}=state,mate=last&&last!==hero?last:null
-  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'choragiewka':'taniec'
-  const roll=n=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+  if(p!==hero&&last===hero&&appearance?.joy==='taniec')return 'taniec'
+  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'skrzyzowane':'taniec'
+  const roll=n=>roll91(state,p,n)
   const id=mates91[Math.floor(roll(1)*mates91.length)]
   // Two of them come half as often.
-  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*6)]:id
+  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*5)]:id
 }
 // The player leads the camera: from the place where he stood on the screen when it set off
 // he moves in a straight line to the middle and grows evenly, whatever the camera of the

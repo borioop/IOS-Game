@@ -20,8 +20,21 @@ function unpack(name,text){
   })
 }
 writeFileSync(join(out,'studio88.js'),studioScript())
+// v92: the career reads this page ahead of a match and starts it with a tap. Only the last
+// module needs to know the match, so it waits; the grass is drawn meanwhile.
+function ahead92(html){
+  const from=html.indexOf('modules.main=(()=>{'),to=html.lastIndexOf('</script></body>')
+  if(from<0||to<from)throw Error('match.html: the last module is not where it was')
+  return html.slice(0,from)+'const go92=()=>{'+html.slice(from,to)+`}
+if(parent.otWarm92&&!parent.otMatch34){
+  const {w,h,venue}=parent.otWarm92
+  window.otStart92=()=>{delete window.otStart92;window.otCareer=parent.otMatch34;dispatchEvent(new Event('otstart92'));go92()}
+  setTimeout(()=>{if(window.otStart92)modules.strikeView.lawn61(document.createElement('canvas').getContext('2d'),w,h,venue)},80)
+}else go92()
+`+html.slice(to)
+}
 const pages={
-  'match.html':matchPage(unpack).replace('<body>','<body><script>window.otCareer=parent.otMatch34</script>'),
+  'match.html':ahead92(matchPage(unpack).replace('<body>','<body><script>window.otCareer=parent.otMatch34</script>')),
   'index.html':careerPage('null').replace(/(?:data:[\w/]+;base64,)ASSET\((.*?)\)/g,'assets/$1')
 }
 copyFileSync(new URL('assets/OFL.txt',import.meta.url),join(out,'assets','OFL.txt')) // the licence of the font travels with it

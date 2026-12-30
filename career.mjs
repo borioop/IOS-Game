@@ -71,6 +71,8 @@ export function ranking(c){
 }
 // Injured, banned or resting: nobody can change that. Left out: the coach can.
 export const sick54=c=>unavailableFor(c,upcoming(c))
+// v92: a ban or a rest stops nobody from training, only an injury does.
+export const hurt92=c=>!!c.health?.injury&&sick54(c).startsWith(c.health.injury)
 export function absent(c){
   const f=upcoming(c),reason=unavailableFor(c,f)
   return reason||(f&&!f.national&&c.seed==null?camp83(c,f)||(mods49(c).start?'':left54(c)):'')
@@ -119,7 +121,7 @@ export function trainingKey(c){
  return c.season+'-'+c.week
 }
 export function reserveTraining(c,n){
- if(c.stage!=='hub'||c.event||c.seed!=null||sick54(c)||c.energy<costs.train||full35(c,n)||c.trainingKey===trainingKey(c))return false
+ if(c.stage!=='hub'||c.event||c.seed!=null||hurt92(c)||c.energy<costs.train||full35(c,n)||c.trainingKey===trainingKey(c))return false
  c.trainingKey=trainingKey(c)
  c.energy-=costs.train
  c.sessionResult={n,score:0,points:0,interrupted:true}
@@ -143,7 +145,7 @@ export function leftDrill63(c){
 }
 export function activity(c,n,gain=2,reserved=false){
   if(!skills[n])return
-  if(c.health?.injury&&sick54(c).startsWith(c.health.injury))return
+  if(hurt92(c))return
   if(c.stage!=='hub'||c.seed!=null)return
   if(!reserved&&!reserveTraining(c,n))return
   if(!c.sessionResult?.interrupted||c.sessionResult.n!==n||c.trainingKey!==trainingKey(c)||full35(c,n))return
@@ -174,10 +176,11 @@ export function duties(c,national=upcoming(c)?.national){
   const w=c.world
   const captain=national?w.caps>=20&&w.trust>=75:(w?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80
   const peers=c.league?.season===c.season?c.league.players.filter(p=>p.club===c.club&&!p.hero):[]
+  // v92: a free kick asks for its own skill, a penalty for the one its drill trains.
   // The coach's own man gets the ball a little earlier than the numbers say.
   const ease=!national&&w&&c.ties[0]>=85?ease50:0
   const best=w?w.power[national?w.nation:w.me]-ease:Math.max(0,...peers.map(p=>p.level),...(peers.length?[]:[76-2*(c.club??0)]))
-  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[4]>=best}
+  return {captain,best,free:captain||c.ability[4]>=best,penalty:captain||c.ability[2]>=best}
 }
 // Finals are played on neutral ground, everything else at the host's home.
 const finals31=['Anglia','Hiszpania','Włochy','Arabia Saudyjska','Niemcy','USA','Francja','Argentyna']

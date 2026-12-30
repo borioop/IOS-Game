@@ -5140,7 +5140,7 @@ Twoja kolej|Giliranmu
 Podania do zapamiętania|Umpan untuk diingat
 Co to zmienia?|Apa dampaknya?
 Twoje liczby i ich działanie|Angka-angkamu dan pengaruhnya
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|Syaratnya ditentukan kekuatan tim. Cukup samakan atau jadilah kapten. Mulai 85 poin kepercayaan, pelatih menurunkan syarat di klub sebesar 10 poin. Soal tendangan bebas dan penalti, penentunya kemampuan Tendangan bebas yang kamu asah di latihan.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|Syaratnya ditentukan kekuatan tim. Cukup samakan atau jadilah kapten. Mulai 85 poin kepercayaan, pelatih menurunkan syarat di klub sebesar 10 poin. Penalti ditentukan oleh Teknik, tendangan bebas oleh kemampuan Tendangan bebas. Keduanya dilatih saat latihan.
 Rozmowa z trenerem|Bicara dengan pelatih
 Wkręty|Pul panjang
 W deszczu i na śniegu technika +8, szybkość|Saat hujan dan bersalju teknik +8, kecepatan
@@ -6819,3 +6819,129 @@ Zapis z nowszej wersji gry|Simpanan dari versi lebih baru
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Pemain terbaik dari liga selevel di semua negara. Yang dihitung: gol, assist, rating, dan level bintang, sedangkan untuk kiper clean sheet.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Di Belanda dan Skotlandia, angka-angka ini bernilai sedikit lebih kecil karena beberapa klub kuat di sana melawan klub yang jauh lebih lemah.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Juara liga bermain di Piala Kontinental, sedangkan juara piala nasional diprioritaskan masuk Piala Penjelajah.
+Ekran na całą ścianę|Layar selebar dinding
+Studio podcastów|Studio podcast
+Kolekcja piłek z finałów|Koleksi bola final
+Gitara gwiazdy rocka|Gitar bintang rock
+Kolekcja gier retro|Koleksi gim retro
+Wielka makieta kolejowa|Miniatur kereta api raksasa
+Kino pod gwiazdami|Bioskop di bawah bintang
+Kolekcja rowerów mistrzów|Koleksi sepeda para juara
+Ściana z rafą koralową|Dinding terumbu karang
+Drużyna e-sportowa|Tim esports
+Rękopis wielkiego pisarza|Naskah penulis besar
+Skrzypce dawnego lutnika|Biola buatan maestro kuno
+Park rzeźb|Taman patung
+Jajko wysadzane klejnotami|Telur bertatahkan permata
+Własna wytwórnia muzyczna|Label musik milikmu
+Zespół wyścigowy|Tim balap
+Wystawa o tobie w muzeum|Pameran museum tentangmu
+Satelita z twoim imieniem|Satelit dengan namamu
+Roadster|Roadster
+Luksusowy van|Van mewah
+Luksusowy SUV|SUV mewah
+Klasyk z lat sześćdziesiątych|Mobil klasik era enam puluhan
+Łódź wyścigowa|Perahu motor balap
+Awionetka|Pesawat ringan
+Auto na zamówienie|Mobil pesanan khusus
+Ciężarówka rajdowa|Truk reli
+Trimaran|Trimaran
+Przedwojenna limuzyna|Limusin era tiga puluhan
+Samolot akrobacyjny|Pesawat akrobatik
+Bolid z toru|Mobil balap sirkuit
+Luksusowy śmigłowiec|Helikopter mewah
+Kolekcja motocykli|Koleksi sepeda motor
+Statek badawczy|Kapal riset
+Kolekcja hiperaut|Koleksi hypercar
+Samolot dla całej drużyny|Pesawat untuk seluruh tim
+Statek wycieczkowy|Kapal pesiar
+Działka nad morzem|Tanah di tepi laut
+Dom z bali|Rumah kayu gelondong
+Mieszkanie dla gości|Apartemen tamu
+Leśniczówka|Rumah penjaga hutan
+Dom z widokiem na port|Rumah dengan pemandangan pelabuhan
+Dom z pasieką|Rumah dengan peternakan lebah
+Dom słynnego architekta|Rumah karya arsitek ternama
+Dawna remiza strażacka|Bekas pos pemadam kebakaran
+Apartament z ogrodem na dachu|Apartemen dengan taman atap
+Pensjonat w górach|Wisma di pegunungan
+Dom ze szkła|Rumah kaca
+Stary dworzec kolejowy|Stasiun kereta tua
+Ranczo|Ranch
+Galeria handlowa|Pusat perbelanjaan
+Uzdrowisko|Resor spa
+Wioska wakacyjna|Desa wisata
+Własna dolina|Lembah milikmu
+Wieża z twoim nazwiskiem|Menara dengan nama belakangmu
+Kolekcja okularów|Koleksi kacamata
+Kaszmirowy płaszcz|Mantel kasmir
+Jedwabny garnitur|Setelan sutra
+Zegarek dla nurków|Jam tangan selam
+Kolekcja eleganckich butów|Koleksi sepatu formal
+Kurtka z podpisami mistrzów|Jaket bertanda tangan para juara
+Łańcuch z diamentami|Kalung rantai berlian
+Bransoleta z szafirami|Gelang safir
+Zegarek z fazami Księżyca|Jam tangan fase bulan
+Kolekcja kapeluszy|Koleksi topi
+Smoking z kryształami|Tuksedo bertabur kristal
+Kolekcja rzadkich zapachów|Koleksi parfum langka
+Zegarek z białego złota|Jam tangan emas putih
+Płaszcz od królewskiego krawca|Mantel dari penjahit kerajaan
+Pierścień z różowym diamentem|Cincin berlian merah muda
+Kolekcja prosto z wybiegu|Koleksi langsung dari catwalk
+Własna marka odzieżowa|Merek pakaian milikmu
+Muzeum mody|Museum mode
+Wycieczka dla klasy Zuzy|Wisata untuk kelas Zuza
+Psy przewodnicy|Anjing pemandu
+Auto dla mamy|Mobil untuk Ibu
+Wakacje na wyspie we dwoje|Liburan berdua di pulau
+Remont domu kultury|Renovasi pusat kebudayaan
+Kamper dla rodziców|Mobil kemah untuk orang tua
+Warsztat Igora|Bengkel Igor
+Pracownia komputerowa w szkole|Lab komputer untuk sekolah
+Diadem|Tiara
+Park na osiedlu|Taman untuk lingkungan
+Dom dla Igora|Rumah untuk Igor
+Dom seniora|Panti lansia
+Basen dla miasta|Kolam renang untuk kota
+Dom nad morzem dla rodziców|Rumah tepi laut untuk orang tua
+Wyspa z imieniem partnerki|Pulau dengan nama pasanganmu
+Oddział szpitala dziecięcego|Bangsal rumah sakit anak
+Uczelnia sportowa|Universitas olahraga
+Nowy szpital dla miasta|Rumah sakit baru untuk kota
+Rowery treningowe dla drużyny|Sepeda latihan untuk tim
+Maszyny siłowe|Mesin beban
+Bramka z czujnikami|Gawang bersensor
+Sztuczny deszcz nad boiskiem|Hujan buatan di atas lapangan
+Kuchnia dietetyka|Dapur ahli gizi
+Pracownia analizy ruchu|Lab analisis gerak
+Basen regeneracyjny|Kolam pemulihan
+Sala drzemek|Ruang tidur siang
+Podgrzewana murawa|Rumput berpemanas
+Pracownia wzroku i refleksu|Lab penglihatan dan refleks
+Kort do siatkonogi|Lapangan tenis sepak bola
+Domowa klinika sportowa|Klinik olahraga di rumah
+Oświetlenie stadionowe|Lampu sorot stadion
+Trybuna przy boisku|Tribun di tepi lapangan
+Kryta bieżnia|Lintasan lari dalam ruangan
+Symulator meczu|Simulator pertandingan
+Instytut sportu|Institut olahraga
+Ośrodek treningowy nad morzem|Pusat latihan tepi laut
+Centrum młodych talentów|Pusat bakat muda
+Szkółki w całym kraju|Sekolah sepak bola di seluruh negeri
+Fundusz dla szpitali|Dana rumah sakit
+Stadion dla rodzinnego miasta|Stadion untuk kota asalmu
+Kucharz|Koki
+Menedżerka mediów|Manajer media
+Snajper|Penembak jitu
+Shake mistrza|Shake sang juara
+druga żółta kartka w meczu|kartu kuning kedua dalam satu laga
+czerwona kartka|kartu merah
+czwarta żółta kartka w lidze|kartu kuning keempat di liga
+sprawa poza boiskiem|masalah di luar lapangan
+Kwota nieujawniona|Nilai tidak diungkap
+Wybierz cieszynkę|Pilih selebrasimu
+Postać i cieszynka|Pemain dan selebrasinya
+Wykonujesz rzuty karne|Kamu eksekutor penalti
+Wykonujesz rzuty wolne|Kamu eksekutor tendangan bebas
+Działa zawsze najmocniejszy.|Yang terkuat selalu berlaku.

@@ -56,7 +56,7 @@ test('v76: every shop card keeps its own height and its photo fills it',()=>{
  for(const season of [1,8,20])for(const star of [0,5,8]){
   const c=make(season);c.highStar=star;c.shop??={};c.shop.pairs={1:{left:1}};c.ties[2]=100
   const cards=[...shopPanel(c).matchAll(/<div class="friendly offerPic ([^>]+)">/g)].map(m=>m[1]);assert.ok(cards.length>60)
-  for(const card of cards){const [,photo]=/^art36 a-([\w-]+)/.exec(card)||[];assert.ok(photo,'a shared sheet leaves black bands: '+card);assert.ok(existsSync(new URL('assets/a36-'+photo+'.webp',import.meta.url)),photo);shown.add(photo)}
+  for(const card of cards){const [,photo]=/^art36 a-([\w-]+)/.exec(card)||[];assert.ok(photo,'a shared sheet leaves black bands: '+card);if(!photo.startsWith('n-'))assert.ok(existsSync(new URL('assets/a36-'+photo+'.webp',import.meta.url)),photo);shown.add(photo)}
  }
  // Every photo cut from a sheet is on some card.
  assert.deepEqual(readdirSync(new URL('assets',import.meta.url)).flatMap(f=>/^a36-(k-\w+)\.webp$/.exec(f)?.[1]??[]).filter(n=>!shown.has(n)),[])
@@ -104,7 +104,7 @@ test('v74: new effects work once or for good, and the lasting ones have a limit'
 })
 test('v74: the gauge of the lifestyle does not ask for everything',()=>{
  const c=make(12);shopPanel(c);c.shop??={};c.shop.life??={};assert.equal(part68(c),0)
- for(const g of goods68.filter(g=>g[4]<=12&&!g[0].endsWith('74')))c.shop.life[g[0]]=true
+ for(const g of goods68.filter(g=>g[4]<=12&&!/(74|92)$/.test(g[0])))c.shop.life[g[0]]=true
  const old=part68(c);assert.ok(lifestyle(c)<open68(c)&&old<100)
  for(const g of goods74.filter(g=>g[4]<=12).slice(0,60))c.shop.life[g[0]]=true
  assert.ok(part68(c)>old)

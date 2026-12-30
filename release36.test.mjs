@@ -17,7 +17,7 @@ const player=()=>{
 const files=photoNames(),source=readdirSync(new URL('.',import.meta.url)).filter(f=>f.endsWith('.mjs')&&!f.endsWith('.test.mjs')).map(f=>readFileSync(new URL(f,import.meta.url),'utf8')).join('\n')
 test('every photo is used and every name in the code has a photo',()=>{
  for(const n of files)assert.ok(/^((z|temat|dzien|obietnica)-|k-(rzecz|but|napoj|sztab))\d+$/.test(n)||source.includes("'"+n+"'"),n+' is never shown')
- for(const [,n] of source.matchAll(/(?:panorama|art36)\('([\w-]+)'\)?/g))if(!n.endsWith('-'))assert.ok(files.includes(n)||/^k-(rzecz|but|napoj|sztab)$/.test(n)&&files.includes(n+'0'),n)
+ for(const [,n] of source.matchAll(/(?:panorama|art36)\('([\w-]+)'\)?/g))if(!n.endsWith('-')&&!n.startsWith('n-'))assert.ok(files.includes(n)||/^k-(rzecz|but|napoj|sztab)$/.test(n)&&files.includes(n+'0'),n)
  const page=careerPage('null')
  for(const n of files)assert.ok(page.includes('.a-'+n+'{'),n)
  // Names in the list of low subjects must exist too.

@@ -79,7 +79,7 @@ test('v79: a bad shake is a missed match, never a ban, and no text speaks of ban
 })
 test('v49: rest, bans, benches and later news run out',()=>{
  const c=make();play(c);state49(c).off={n:2,ban:true}
- assert.match(absent(c),/Zawieszenie · pozostało spotkań: 2/);assert.ok(absent(c))
+ assert.match(absent(c),/Zawieszenie · sprawa poza boiskiem · pozostało spotkań: 2/);assert.ok(absent(c))
  for(let k=2;k;k--){assert.ok(absent(c));skip(c);if(c.stage==='report'){delete c.story;resume(c)};c.event=false}
  assert.equal(c.ev49.off,undefined);assert.ok(!absent(c))
  const d=make();state49(d).mods=[{key:'kara',n:1,skill:.05,limit:1}];const plain=make()

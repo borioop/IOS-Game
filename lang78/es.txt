@@ -5140,7 +5140,7 @@ Twoja kolej|Te toca
 Podania do zapamiętania|Pases que memorizar
 Co to zmienia?|¿Qué cambia?
 Twoje liczby i ich działanie|Tus números y para qué sirven
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|El nivel del equipo marca el mínimo. Basta con igualarlo o ser capitán. Desde 85 pts de confianza, el míster baja el mínimo del club en 10 pts. Los tiros libres y los penaltis dependen de la habilidad Tiros libres, que practicas en los entrenos.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|El nivel del equipo marca el mínimo. Basta con igualarlo o ser capitán. Desde 85 pts de confianza, el míster baja el mínimo del club en 10 pts. Para los penaltis cuenta la Técnica y para los tiros libres, la habilidad Tiros libres. Ambas se practican en el entrenamiento.
 Rozmowa z trenerem|Charla con el míster
 Wkręty|Tacos altos
 W deszczu i na śniegu technika +8, szybkość|Con lluvia y nieve, técnica +8, velocidad
@@ -6756,3 +6756,129 @@ Zapis z nowszej wersji gry|Partida de una versión más nueva
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|El mejor de todas las ligas del mismo nivel en todos los países. Cuentan los goles, las asistencias, las notas y el nivel de estrella y, en los porteros, las porterías a cero.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|En Países Bajos y Escocia estos números pesan algo menos, porque allí unos pocos clubes fuertes juegan contra otros mucho más flojos.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|El campeón de liga juega la Copa Continental y el campeón de la copa nacional tiene prioridad para la Copa de los Descubridores.
+Ekran na całą ścianę|Pantalla de pared a pared
+Studio podcastów|Estudio de pódcast
+Kolekcja piłek z finałów|Colección de balones de finales
+Gitara gwiazdy rocka|Guitarra de una estrella del rock
+Kolekcja gier retro|Colección de juegos retro
+Wielka makieta kolejowa|Gran maqueta de trenes
+Kino pod gwiazdami|Cine bajo las estrellas
+Kolekcja rowerów mistrzów|Colección de bicicletas de campeones
+Ściana z rafą koralową|Pared de arrecife de coral
+Drużyna e-sportowa|Equipo de esports
+Rękopis wielkiego pisarza|Manuscrito de un gran escritor
+Skrzypce dawnego lutnika|Violín de un antiguo maestro
+Park rzeźb|Parque de esculturas
+Jajko wysadzane klejnotami|Huevo de joyas
+Własna wytwórnia muzyczna|Tu propio sello discográfico
+Zespół wyścigowy|Escudería de carreras
+Wystawa o tobie w muzeum|Exposición sobre ti en un museo
+Satelita z twoim imieniem|Satélite con tu nombre
+Roadster|Roadster
+Luksusowy van|Furgoneta de lujo
+Luksusowy SUV|SUV de lujo
+Klasyk z lat sześćdziesiątych|Clásico de los años sesenta
+Łódź wyścigowa|Lancha de carreras
+Awionetka|Avioneta
+Auto na zamówienie|Coche hecho a medida
+Ciężarówka rajdowa|Camión de rally
+Trimaran|Trimarán
+Przedwojenna limuzyna|Limusina de los años treinta
+Samolot akrobacyjny|Avión acrobático
+Bolid z toru|Monoplaza de circuito
+Luksusowy śmigłowiec|Helicóptero de lujo
+Kolekcja motocykli|Colección de motos
+Statek badawczy|Barco de investigación
+Kolekcja hiperaut|Colección de hiperdeportivos
+Samolot dla całej drużyny|Avión para todo el equipo
+Statek wycieczkowy|Crucero propio
+Działka nad morzem|Parcela junto al mar
+Dom z bali|Casa de troncos
+Mieszkanie dla gości|Apartamento de invitados
+Leśniczówka|Casa del guardabosques
+Dom z widokiem na port|Casa con vistas al puerto
+Dom z pasieką|Casa con colmenas
+Dom słynnego architekta|Casa de un arquitecto famoso
+Dawna remiza strażacka|Antiguo parque de bomberos
+Apartament z ogrodem na dachu|Ático con jardín
+Pensjonat w górach|Hostal de montaña
+Dom ze szkła|Casa de cristal
+Stary dworzec kolejowy|Antigua estación de tren
+Ranczo|Rancho
+Galeria handlowa|Centro comercial
+Uzdrowisko|Balneario
+Wioska wakacyjna|Pueblo vacacional
+Własna dolina|Tu propio valle
+Wieża z twoim nazwiskiem|Torre con tu apellido
+Kolekcja okularów|Colección de gafas
+Kaszmirowy płaszcz|Abrigo de cachemira
+Jedwabny garnitur|Traje de seda
+Zegarek dla nurków|Reloj de buceo
+Kolekcja eleganckich butów|Colección de zapatos elegantes
+Kurtka z podpisami mistrzów|Chaqueta firmada por campeones
+Łańcuch z diamentami|Cadena de diamantes
+Bransoleta z szafirami|Pulsera de zafiros
+Zegarek z fazami Księżyca|Reloj de fases lunares
+Kolekcja kapeluszy|Colección de sombreros
+Smoking z kryształami|Esmoquin con cristales
+Kolekcja rzadkich zapachów|Colección de fragancias raras
+Zegarek z białego złota|Reloj de oro blanco
+Płaszcz od królewskiego krawca|Abrigo del sastre real
+Pierścień z różowym diamentem|Anillo de diamante rosa
+Kolekcja prosto z wybiegu|Colección recién salida de la pasarela
+Własna marka odzieżowa|Tu propia marca de ropa
+Muzeum mody|Museo de la moda
+Wycieczka dla klasy Zuzy|Excursión para la clase de Zuza
+Psy przewodnicy|Perros guía
+Auto dla mamy|Coche para mamá
+Wakacje na wyspie we dwoje|Vacaciones en una isla para dos
+Remont domu kultury|Reforma del centro cultural
+Kamper dla rodziców|Autocaravana para tus padres
+Warsztat Igora|El taller de Igor
+Pracownia komputerowa w szkole|Aula de informática para la escuela
+Diadem|Diadema
+Park na osiedlu|Parque para el barrio
+Dom dla Igora|Casa para Igor
+Dom seniora|Residencia de mayores
+Basen dla miasta|Piscina para la ciudad
+Dom nad morzem dla rodziców|Casa junto al mar para tus padres
+Wyspa z imieniem partnerki|Isla con el nombre de tu pareja
+Oddział szpitala dziecięcego|Planta de un hospital infantil
+Uczelnia sportowa|Universidad del deporte
+Nowy szpital dla miasta|Nuevo hospital para la ciudad
+Rowery treningowe dla drużyny|Bicicletas de entrenamiento para el equipo
+Maszyny siłowe|Máquinas de musculación
+Bramka z czujnikami|Portería con sensores
+Sztuczny deszcz nad boiskiem|Lluvia artificial sobre el campo
+Kuchnia dietetyka|Cocina del dietista
+Pracownia analizy ruchu|Laboratorio de análisis del movimiento
+Basen regeneracyjny|Piscina de recuperación
+Sala drzemek|Sala de siestas
+Podgrzewana murawa|Césped con calefacción
+Pracownia wzroku i refleksu|Laboratorio de visión y reflejos
+Kort do siatkonogi|Pista de futvóley
+Domowa klinika sportowa|Clínica deportiva en casa
+Oświetlenie stadionowe|Focos de estadio
+Trybuna przy boisku|Grada junto al campo
+Kryta bieżnia|Pista de atletismo cubierta
+Symulator meczu|Simulador de partidos
+Instytut sportu|Instituto del deporte
+Ośrodek treningowy nad morzem|Centro de entrenamiento junto al mar
+Centrum młodych talentów|Centro de jóvenes talentos
+Szkółki w całym kraju|Escuelas de fútbol en todo el país
+Fundusz dla szpitali|Fondo para hospitales
+Stadion dla rodzinnego miasta|Estadio para tu ciudad natal
+Kucharz|Cocinero
+Menedżerka mediów|Responsable de medios
+Snajper|Francotirador
+Shake mistrza|Batido del campeón
+druga żółta kartka w meczu|segunda amarilla en un partido
+czerwona kartka|tarjeta roja
+czwarta żółta kartka w lidze|cuarta amarilla en la liga
+sprawa poza boiskiem|un asunto fuera del campo
+Kwota nieujawniona|Cifra no revelada
+Wybierz cieszynkę|Elige tu celebración
+Postać i cieszynka|Tu jugador y su celebración
+Wykonujesz rzuty karne|Lanzas los penaltis
+Wykonujesz rzuty wolne|Lanzas los tiros libres
+Działa zawsze najmocniejszy.|Siempre actúa el más fuerte.

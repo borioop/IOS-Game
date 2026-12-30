@@ -80,7 +80,7 @@ test('v80: a career saved with the old names keeps every award, medal and title'
  p.titles43={open:['Król strzelców','Kryształowy'],pick:'Kryształowy'};p.badgeNotice=['Pasek · Playmaker · 1'];p.log=['Odznaki · Gracz klubu · 1, Awans · 1']
  assert.notDeepEqual(p.archive,c.archive)
  names80(p);assert.deepEqual(p.archive,c.archive);assert.deepEqual(p.badgeBook,c.badgeBook);assert.deepEqual(won(p),won(c))
- assert.equal(p.titles43.pick,'Zdobywca Kryształowej Piłki');assert.ok(p.titles43.open.includes(p.titles43.pick))
+ assert.equal(p.titles43,undefined)
  assert.deepEqual(p.badgeNotice,['Styl gry · Playmaker · 1']);assert.deepEqual(p.log,['Odznaki · Najlepszy w klubie · 1, Awans · 1'])
  // The shoe and other names that only begin alike stay, and the second reading changes nothing.
  for(const t of ['Kryształowy But','Po latach juniorzy pytają','Gracz ligi mistrzów'])assert.equal(name80(t),t)

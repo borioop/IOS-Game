@@ -5140,7 +5140,7 @@ Twoja kolej|Sıra sende
 Podania do zapamiętania|Aklında tutacağın paslar
 Co to zmienia?|Bu neyi değiştirir?
 Twoje liczby i ich działanie|Değerlerin ve ne işe yaradıkları
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|Eşiği takımın gücü belirler. Ona ulaşman ya da kaptan olman yeter. 85 güven puanından itibaren hoca kulüpteki eşiği 10 puan indirir. Frikik ve penaltıda, antrenmanda çalıştığın Frikik yeteneği belirleyicidir.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|Eşiği takımın gücü belirler. Ona ulaşman ya da kaptan olman yeter. 85 güven puanından itibaren hoca kulüpteki eşiği 10 puan indirir. Penaltılarda Teknik, serbest vuruşlarda Serbest vuruş becerisi belirleyicidir. İkisini de antrenmanda çalışırsın.
 Rozmowa z trenerem|Hocayla görüşme
 Wkręty|Vidalı
 W deszczu i na śniegu technika +8, szybkość|Yağmurda ve karda teknik +8, hız
@@ -6922,3 +6922,129 @@ Zapis z nowszej wersji gry|Daha yeni bir sürümün kaydı
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Hollanda ve İskoçya’da birkaç güçlü kulüp çok daha zayıf rakiplerle oynadığı için bu rakamlar biraz daha az sayılır.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Lig şampiyonu Kıta Kupası’nda oynar, ulusal kupayı kazanan ise Kâşifler Kupası’nda önceliklidir.
+Ekran na całą ścianę|Duvar boyu ekran
+Studio podcastów|Podcast stüdyosu
+Kolekcja piłek z finałów|Final topları koleksiyonu
+Gitara gwiazdy rocka|Rock yıldızının gitarı
+Kolekcja gier retro|Retro oyun koleksiyonu
+Wielka makieta kolejowa|Dev model tren yolu
+Kino pod gwiazdami|Yıldızların altında sinema
+Kolekcja rowerów mistrzów|Şampiyonların bisikletleri
+Ściana z rafą koralową|Mercan resifi duvarı
+Drużyna e-sportowa|E-spor takımı
+Rękopis wielkiego pisarza|Büyük bir yazarın el yazması
+Skrzypce dawnego lutnika|Eski ustanın kemanı
+Park rzeźb|Heykel parkı
+Jajko wysadzane klejnotami|Mücevherli yumurta
+Własna wytwórnia muzyczna|Kendi plak şirketin
+Zespół wyścigowy|Yarış takımı
+Wystawa o tobie w muzeum|Müzede senin sergin
+Satelita z twoim imieniem|Adını taşıyan uydu
+Roadster|Roadster
+Luksusowy van|Lüks minibüs
+Luksusowy SUV|Lüks SUV
+Klasyk z lat sześćdziesiątych|Altmışlardan klasik araba
+Łódź wyścigowa|Yarış teknesi
+Awionetka|Küçük uçak
+Auto na zamówienie|Özel yapım araba
+Ciężarówka rajdowa|Ralli kamyonu
+Trimaran|Trimaran
+Przedwojenna limuzyna|Otuzlu yıllardan limuzin
+Samolot akrobacyjny|Akrobasi uçağı
+Bolid z toru|Pist arabası
+Luksusowy śmigłowiec|Lüks helikopter
+Kolekcja motocykli|Motosiklet koleksiyonu
+Statek badawczy|Araştırma gemisi
+Kolekcja hiperaut|Hiper otomobil koleksiyonu
+Samolot dla całej drużyny|Tüm takım için uçak
+Statek wycieczkowy|Yolcu gemisi
+Działka nad morzem|Deniz kenarında arsa
+Dom z bali|Kütük ev
+Mieszkanie dla gości|Misafir dairesi
+Leśniczówka|Orman bekçisinin evi
+Dom z widokiem na port|Liman manzaralı ev
+Dom z pasieką|Arılıklı ev
+Dom słynnego architekta|Ünlü mimarın evi
+Dawna remiza strażacka|Eski itfaiye binası
+Apartament z ogrodem na dachu|Çatı bahçeli daire
+Pensjonat w górach|Dağ pansiyonu
+Dom ze szkła|Cam ev
+Stary dworzec kolejowy|Eski tren istasyonu
+Ranczo|Çiftlik evi ve otlaklar
+Galeria handlowa|Alışveriş merkezi
+Uzdrowisko|Kaplıca tesisi
+Wioska wakacyjna|Tatil köyü
+Własna dolina|Kendi vadin
+Wieża z twoim nazwiskiem|Soyadını taşıyan kule
+Kolekcja okularów|Gözlük koleksiyonu
+Kaszmirowy płaszcz|Kaşmir palto
+Jedwabny garnitur|İpek takım elbise
+Zegarek dla nurków|Dalgıç saati
+Kolekcja eleganckich butów|Klasik ayakkabı koleksiyonu
+Kurtka z podpisami mistrzów|Şampiyonların imzaladığı ceket
+Łańcuch z diamentami|Elmas zincir
+Bransoleta z szafirami|Safir bilezik
+Zegarek z fazami Księżyca|Ay evreli saat
+Kolekcja kapeluszy|Şapka koleksiyonu
+Smoking z kryształami|Kristal işlemeli smokin
+Kolekcja rzadkich zapachów|Nadir koku koleksiyonu
+Zegarek z białego złota|Beyaz altın saat
+Płaszcz od królewskiego krawca|Kraliyet terzisinden palto
+Pierścień z różowym diamentem|Pembe elmas yüzük
+Kolekcja prosto z wybiegu|Podyumdan gelen koleksiyon
+Własna marka odzieżowa|Kendi giyim markan
+Muzeum mody|Moda müzesi
+Wycieczka dla klasy Zuzy|Zuza’nın sınıfı için gezi
+Psy przewodnicy|Rehber köpekler
+Auto dla mamy|Anneme araba
+Wakacje na wyspie we dwoje|İki kişilik ada tatili
+Remont domu kultury|Kültür merkezinin yenilenmesi
+Kamper dla rodziców|Anne babana karavan
+Warsztat Igora|Igor’un atölyesi
+Pracownia komputerowa w szkole|Okula bilgisayar sınıfı
+Diadem|Taç
+Park na osiedlu|Mahalleye park
+Dom dla Igora|Igor’a ev
+Dom seniora|Huzurevi
+Basen dla miasta|Şehre yüzme havuzu
+Dom nad morzem dla rodziców|Anne babana deniz kenarında ev
+Wyspa z imieniem partnerki|Sevgilinin adını taşıyan ada
+Oddział szpitala dziecięcego|Çocuk hastanesi servisi
+Uczelnia sportowa|Spor üniversitesi
+Nowy szpital dla miasta|Şehre yeni hastane
+Rowery treningowe dla drużyny|Takıma antrenman bisikletleri
+Maszyny siłowe|Ağırlık makineleri
+Bramka z czujnikami|Sensörlü kale
+Sztuczny deszcz nad boiskiem|Saha üstünde yapay yağmur
+Kuchnia dietetyka|Diyetisyenin mutfağı
+Pracownia analizy ruchu|Hareket analizi laboratuvarı
+Basen regeneracyjny|Toparlanma havuzu
+Sala drzemek|Şekerleme odası
+Podgrzewana murawa|Isıtmalı çim
+Pracownia wzroku i refleksu|Görme ve refleks laboratuvarı
+Kort do siatkonogi|Ayak tenisi kortu
+Domowa klinika sportowa|Evde spor kliniği
+Oświetlenie stadionowe|Stadyum ışıkları
+Trybuna przy boisku|Saha kenarında tribün
+Kryta bieżnia|Kapalı koşu pisti
+Symulator meczu|Maç simülatörü
+Instytut sportu|Spor enstitüsü
+Ośrodek treningowy nad morzem|Deniz kenarında antrenman tesisi
+Centrum młodych talentów|Genç yetenekler merkezi
+Szkółki w całym kraju|Ülke genelinde futbol okulları
+Fundusz dla szpitali|Hastaneler fonu
+Stadion dla rodzinnego miasta|Memleketine stadyum
+Kucharz|Aşçı
+Menedżerka mediów|Medya yöneticisi
+Snajper|Keskin nişancı
+Shake mistrza|Şampiyon içeceği
+druga żółta kartka w meczu|maçta ikinci sarı kart
+czerwona kartka|kırmızı kart
+czwarta żółta kartka w lidze|ligde dördüncü sarı kart
+sprawa poza boiskiem|saha dışı bir olay
+Kwota nieujawniona|Bonservis açıklanmadı
+Wybierz cieszynkę|Gol sevincini seç
+Postać i cieszynka|Oyuncun ve gol sevinci
+Wykonujesz rzuty karne|Penaltıları sen atıyorsun
+Wykonujesz rzuty wolne|Serbest vuruşları sen kullanıyorsun
+Działa zawsze najmocniejszy.|Her zaman en güçlüsü geçerlidir.

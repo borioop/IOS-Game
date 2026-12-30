@@ -24,7 +24,7 @@ const fs=require('node:fs')
  }
  assert.ok(decider);delete decider.badgeNotice;decider.energy=90;decider.cash=500;decider.ties=[90,90,60,0,0]
  ;(await import('./kin37.mjs')).kin37(decider).family=50;decider.ties[2]=60 // four celebrations open, no more
- decider.joy39={pick:'slizg',open:['slizg','choragiewka','taniec','cisza'],used:{slizg:6}}
+ decider.joy39={pick:'slizg',open:['slizg','taniec','cisza'],used:{slizg:6}}
  const report=JSON.parse(JSON.stringify(decider));report.speech39={i:1,at:report.played};report.seed=5
  settle(report,{seed:5,success:3,goals:1,assists:0,score:[2,1],rating:8.1,energyUsed:20,shots:4,minutes:90,timeline:[],actions:[]});delete report.badgeNotice
  const b=await chromium.launch(exe?{executablePath:exe}:{})
@@ -54,7 +54,7 @@ const fs=require('node:fs')
   await snap('joys','.joy39')
   assert.deepEqual(await fits('.joy39'),good)
   assert.equal(await p.locator('.joys39 button:disabled').count(),5)
-  await p.$eval('[data-id=joy2]',b=>b.click())
+  await p.$eval('[data-id=joy1]',b=>b.click())
   assert.equal((await saved()).joy39.pick,'taniec')
   // The poster of a decider, the speech and the match itself.
   await p.evaluate(()=>scrollTo(0,0));await p.tap('[data-id=home]');await p.$eval('[data-id=play]',b=>b.click());await p.waitForSelector('.big39')

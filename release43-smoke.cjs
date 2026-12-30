@@ -57,15 +57,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    await shot('report'+(ok?'Win':'Lost'));assert.ok(await wide()<=0)
   }
 
-  // 4. A title under the name and the drawers of medals.
+  // 4. The profile and the drawers of medals.
   const s=structuredClone(saved);s.briefs43={done:44,run:1,best:5,last:[]};s.stage='hub'
   await load(s);await tap('profile')
-  // v86: a title won just now waits with its list open and is marked as new.
-  assert.equal(await p.locator('.titles43 details[open] [data-id=title43x1] mark').count(),1)
-  await p.locator('[data-id=title43x1]').tap()
-  assert.equal(await p.locator('.identity88 em').innerText().then(t=>t.toLowerCase()),'prawa ręka trenera')
-  assert.ok(await p.isDisabled('[data-id=title43x14]'))
-  await p.evaluate(()=>scrollTo(0,0));await shot('title');await p.locator('.titles43').scrollIntoViewIfNeeded();await shot('titles')
+  // v92: titles are gone, the banner with the name is back on top of the page.
+  assert.equal(await p.locator('.titles43,[data-id^=title43]').count(),0);assert.ok(await p.locator('main .pano.major').first().isVisible());await p.evaluate(()=>scrollTo(0,0));await shot('title')
   const all=await p.locator('.trophyCase .row b').innerText()
   assert.match(all,/ \/ 1167$/)
   await p.locator('.trophyCase').scrollIntoViewIfNeeded()
@@ -75,7 +71,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await shot('secret')
   await p.locator('.tabs43 button').nth(4).tap();await shot('drawer')
   assert.ok(await wide()<=0)
-  const small=await p.evaluate(()=>[...document.querySelectorAll('.tabs43 button,.titles43 button,.titles43 summary')].filter(e=>e.offsetHeight&&e.offsetHeight<44).length)
+  const small=await p.evaluate(()=>[...document.querySelectorAll('.tabs43 button')].filter(e=>e.offsetHeight&&e.offsetHeight<44).length)
   assert.equal(small,0)
   await x.close()
  }))

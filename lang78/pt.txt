@@ -5140,7 +5140,7 @@ Twoja kolej|Sua vez
 Podania do zapamiętania|Passes para memorizar
 Co to zmienia?|O que isso muda?
 Twoje liczby i ich działanie|Seus números e o que eles fazem
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|A força do time define o mínimo. Basta igualá-lo ou virar capitão. A partir de 85 pts de confiança, o técnico baixa o mínimo no clube em 10 pts. Faltas e pênaltis dependem da habilidade Bola parada, que você treina.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|A força do time define o mínimo. Basta igualá-lo ou virar capitão. A partir de 85 pts de confiança, o técnico baixa o mínimo no clube em 10 pts. Nos pênaltis conta a Técnica e nas faltas, a habilidade Faltas. As duas são treinadas nos treinos.
 Rozmowa z trenerem|Conversa com o técnico
 Wkręty|Travas altas
 W deszczu i na śniegu technika +8, szybkość|Na chuva e na neve: técnica +8, velocidade
@@ -6745,3 +6745,129 @@ Zapis z nowszej wersji gry|Jogo salvo em versão mais nova
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Na Holanda e na Escócia, esses números pesam um pouco menos, porque lá poucos clubes fortes enfrentam times bem mais fracos.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|O campeão da liga joga a Copa Continental, e o campeão da copa nacional tem prioridade na Copa dos Descobridores.
+Ekran na całą ścianę|Telão de parede inteira
+Studio podcastów|Estúdio de podcast
+Kolekcja piłek z finałów|Coleção de bolas de finais
+Gitara gwiazdy rocka|Guitarra de um astro do rock
+Kolekcja gier retro|Coleção de jogos retrô
+Wielka makieta kolejowa|Grande ferrorama
+Kino pod gwiazdami|Cinema sob as estrelas
+Kolekcja rowerów mistrzów|Coleção de bicicletas de campeões
+Ściana z rafą koralową|Parede de recife de coral
+Drużyna e-sportowa|Time de e-sports
+Rękopis wielkiego pisarza|Manuscrito de um grande escritor
+Skrzypce dawnego lutnika|Violino de um antigo mestre
+Park rzeźb|Parque de esculturas ao ar livre
+Jajko wysadzane klejnotami|Ovo cravejado de joias
+Własna wytwórnia muzyczna|Sua própria gravadora
+Zespół wyścigowy|Equipe de corrida
+Wystawa o tobie w muzeum|Exposição sobre você no museu
+Satelita z twoim imieniem|Satélite com o seu nome
+Roadster|Roadster
+Luksusowy van|Van de luxo
+Luksusowy SUV|SUV de luxo
+Klasyk z lat sześćdziesiątych|Clássico dos anos sessenta
+Łódź wyścigowa|Lancha de corrida
+Awionetka|Avião monomotor
+Auto na zamówienie|Carro sob medida
+Ciężarówka rajdowa|Caminhão de rali
+Trimaran|Trimarã
+Przedwojenna limuzyna|Limusine dos anos trinta
+Samolot akrobacyjny|Avião acrobático
+Bolid z toru|Monoposto de pista
+Luksusowy śmigłowiec|Helicóptero de luxo
+Kolekcja motocykli|Coleção de motos
+Statek badawczy|Navio de pesquisa
+Kolekcja hiperaut|Coleção de hipercarros
+Samolot dla całej drużyny|Avião para o time inteiro
+Statek wycieczkowy|Navio de cruzeiro
+Działka nad morzem|Terreno à beira-mar
+Dom z bali|Casa de toras
+Mieszkanie dla gości|Apartamento de hóspedes
+Leśniczówka|Casa do guarda-florestal
+Dom z widokiem na port|Casa com vista para o porto
+Dom z pasieką|Casa com apiário
+Dom słynnego architekta|Casa de um arquiteto famoso
+Dawna remiza strażacka|Antigo quartel de bombeiros
+Apartament z ogrodem na dachu|Apartamento com jardim na cobertura
+Pensjonat w górach|Pousada na serra
+Dom ze szkła|Casa de vidro
+Stary dworzec kolejowy|Antiga estação de trem
+Ranczo|Rancho
+Galeria handlowa|Shopping center
+Uzdrowisko|Estância termal
+Wioska wakacyjna|Vila de férias
+Własna dolina|Seu próprio vale
+Wieża z twoim nazwiskiem|Torre com o seu sobrenome
+Kolekcja okularów|Coleção de óculos
+Kaszmirowy płaszcz|Casaco de caxemira
+Jedwabny garnitur|Terno de seda
+Zegarek dla nurków|Relógio de mergulho
+Kolekcja eleganckich butów|Coleção de sapatos sociais
+Kurtka z podpisami mistrzów|Jaqueta assinada por campeões
+Łańcuch z diamentami|Corrente de diamantes
+Bransoleta z szafirami|Pulseira de safiras
+Zegarek z fazami Księżyca|Relógio de fases da lua
+Kolekcja kapeluszy|Coleção de chapéus
+Smoking z kryształami|Smoking com cristais
+Kolekcja rzadkich zapachów|Coleção de fragrâncias raras
+Zegarek z białego złota|Relógio de ouro branco
+Płaszcz od królewskiego krawca|Casaco do alfaiate real
+Pierścień z różowym diamentem|Anel de diamante rosa
+Kolekcja prosto z wybiegu|Coleção direto da passarela
+Własna marka odzieżowa|Sua própria marca de roupas
+Muzeum mody|Museu da moda
+Wycieczka dla klasy Zuzy|Excursão para a turma da Zuza
+Psy przewodnicy|Cães-guia
+Auto dla mamy|Carro para a mãe
+Wakacje na wyspie we dwoje|Férias a dois numa ilha
+Remont domu kultury|Reforma do centro cultural
+Kamper dla rodziców|Motorhome para os pais
+Warsztat Igora|A oficina do Igor
+Pracownia komputerowa w szkole|Sala de informática para a escola
+Diadem|Tiara
+Park na osiedlu|Parque para o bairro
+Dom dla Igora|Casa para o Igor
+Dom seniora|Lar de idosos
+Basen dla miasta|Piscina para a cidade
+Dom nad morzem dla rodziców|Casa na praia para os pais
+Wyspa z imieniem partnerki|Ilha com o nome da sua companheira
+Oddział szpitala dziecięcego|Ala do hospital infantil
+Uczelnia sportowa|Universidade do esporte
+Nowy szpital dla miasta|Novo hospital para a cidade
+Rowery treningowe dla drużyny|Bicicletas de treino para o time
+Maszyny siłowe|Aparelhos de musculação
+Bramka z czujnikami|Gol com sensores
+Sztuczny deszcz nad boiskiem|Chuva artificial sobre o campo
+Kuchnia dietetyka|Cozinha do nutricionista
+Pracownia analizy ruchu|Laboratório de análise de movimento
+Basen regeneracyjny|Piscina de recuperação
+Sala drzemek|Sala de cochilo
+Podgrzewana murawa|Gramado aquecido
+Pracownia wzroku i refleksu|Laboratório de visão e reflexo
+Kort do siatkonogi|Quadra de futevôlei
+Domowa klinika sportowa|Clínica esportiva em casa
+Oświetlenie stadionowe|Refletores de estádio
+Trybuna przy boisku|Arquibancada ao lado do campo
+Kryta bieżnia|Pista de corrida coberta
+Symulator meczu|Simulador de partidas
+Instytut sportu|Instituto do esporte
+Ośrodek treningowy nad morzem|Centro de treinamento à beira-mar
+Centrum młodych talentów|Centro de jovens talentos
+Szkółki w całym kraju|Escolinhas em todo o país
+Fundusz dla szpitali|Fundo para hospitais
+Stadion dla rodzinnego miasta|Estádio para a sua cidade natal
+Kucharz|Cozinheiro
+Menedżerka mediów|Gerente de mídia
+Snajper|Artilheiro
+Shake mistrza|Shake do campeão
+druga żółta kartka w meczu|segundo amarelo no jogo
+czerwona kartka|cartão vermelho
+czwarta żółta kartka w lidze|quarto amarelo na liga
+sprawa poza boiskiem|um assunto fora de campo
+Kwota nieujawniona|Valor não divulgado
+Wybierz cieszynkę|Escolha sua comemoração
+Postać i cieszynka|Seu jogador e a comemoração
+Wykonujesz rzuty karne|Você bate os pênaltis
+Wykonujesz rzuty wolne|Você bate as faltas
+Działa zawsze najmocniejszy.|Vale sempre o mais forte.

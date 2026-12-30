@@ -220,14 +220,6 @@ export function report43(r){
  return (b?b.ok?panorama('zadanie-wykonane',b.goal,'Zadanie trenera wykonane','cast24','<span>'+b.gain+'</span>'):'<div class="brief43 lost"><small>Zadanie trenera</small><strong>'+b.goal+'</strong><b>'+(b.need>1?b.got+' / '+b.need:'Tym razem nie')+'</b></div>':'')+
   (d?d.moved?'':panorama(d.pic,d.over?d.score+' · '+(d.won?'Wyzwanie wygrane':d.won==null?'Remis':'Wyzwanie przegrane'):dareLine43(d),d.title,'cast24',d.over?'<span>'+d.gain+'</span>':d.theirs!=null?'<span>Gole i asysty w lidze</span>':''):'')
 }
-export function titlePanel43(c,news=[],tag=''){
- const s=openTitles43(c),now=title43(c)
- return '<section class="titles43">'+panorama('tytul',now||'Bez tytułu','Tytuł pod nazwiskiem','cast24')+
-  '<details'+(news.length?' open':'')+'><summary>Wybierz tytuł <b>'+s.open.length+' / '+titles43.length+'</b></summary>'+titles43.map((t,i)=>{
-   const open=s.open.includes(t.name)
-   return '<button type="button" data-id="title43x'+i+'" aria-pressed="'+(t.name===now)+'" '+(open?'':'disabled')+'>'+(news.includes(t.name)&&t.name!==now?tag:'')+'<strong>'+t.name+'</strong><span>'+t.need+'</span></button>'
-  }).join('')+'</details></section>'
-}
 export function dareLine43(p){
  return p.theirs!=null?p.mine+' : '+p.theirs:p.goal?(p.place?p.place+'. miejsce':'Przed startem')+' · cel '+p.goal+'.':p.value+' / '+p.need
 }
@@ -305,36 +297,3 @@ export function medals43(c,family){
  family.secret=false
 }
 
-// ---- A title under the name ----
-export const titles43=[
- ['Nadzieja podwórka','Od początku kariery',()=>true],
- ['Prawa ręka trenera','40 zadań z odprawy',c=>c.briefs43?.done>=40],
- ['Człowiek z charakterem','3 wygrane wyzwania sezonu',c=>c.dares43?.won>=3],
- ['Zwycięzca pojedynków','3 wygrane pojedynki sezonu',c=>c.dares43?.duels>=3],
- ['Kat derbów','5 wygranych derbów lub klasyków',c=>(c.stakes39?.derby?.won||0)+(c.stakes39?.klasyk?.won||0)>=5],
- ['Człowiek ostatniej minuty','5 goli w końcówce',c=>c.feats43?.koncowka>=5],
- ['Mistrz stałych fragmentów','15 goli z rzutów wolnych',c=>c.feats43?.wolne>=15],
- ['Król powietrza','20 goli głową',c=>c.feats43?.glowa>=20],
- ['Człowiek słowa','5 dotrzymanych obietnic',c=>c.kept22>=5],
- ['Reprezentant','25 meczów w kadrze',c=>c.world?.caps>=25],
- ['Obieżyświat','Występy w 5 klubach',c=>new Set((c.history||[]).filter(h=>h.team&&!['national','qual'].includes(h.kind)).map(h=>h.team)).size>=5],
- ['Legenda klubu','250 meczów w jednym klubie',c=>c.world?.tenure>=250||c.badgeBook?.['Wierność klubowi-250']],
- ['Mistrz kraju','Mistrzostwo najwyższej ligi',c=>honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier===1)>0],
- ['Król strzelców','Korona króla strzelców',c=>honors(c,h=>h.startsWith('Król strzelców'))>0],
- ['Zdobywca Kryształowej Piłki','Kryształowa Piłka',c=>honors(c,h=>h==='Kryształowa Piłka')>0]
-].map(([name,need,open])=>({name,need,open}))
-export function openTitles43(c){
- const s=c.titles43??={open:[]}
- for(const t of titles43)if(!s.open.includes(t.name)&&t.open(c))s.open.push(t.name)
- return s
-}
-export function title43(c){
- const s=openTitles43(c)
- return s.open.includes(s.pick)?s.pick:''
-}
-export function pickTitle43(c,i){
- const s=openTitles43(c),t=titles43[i]
- if(!t||!s.open.includes(t.name))return false
- s.pick=s.pick===t.name?undefined:t.name
- return true
-}

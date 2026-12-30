@@ -16,10 +16,11 @@ export const boots=[
   ['Kontrola',10,33,'Technika +4, opanowanie +6',{technique:4,composure:6}],
   ['Podkręcenie',13.5,38,'Technika +4, wolne +8, siła −2',{technique:4,free:8,strength:-2}],
   ['Mistrzowskie',28,60,'Siła +9, technika +7, opanowanie +5',{strength:9,technique:7,composure:5}],
-  ['Wkręty',7,28,'W deszczu i na śniegu technika +8, szybkość +6 • na suchym bez premii',{technique:8,speed:6,acceleration:6}]
+  ['Wkręty',7,28,'W deszczu i na śniegu technika +8, szybkość +6 • na suchym bez premii',{technique:8,speed:6,acceleration:6}],
+  ['Snajper',18,42,'Siła +5, opanowanie +8',{strength:5,composure:8}]
 ]
 // v63: the colour of each pair on the pitch, the same as in its photo.
-export const shoe63=['','#92e41c','#e0212a','#21cfc6','#e2e7f2','#8a30dd','#fb6e14','#edbd2b','#c6e86a']
+export const shoe63=['','#92e41c','#e0212a','#21cfc6','#e2e7f2','#8a30dd','#fb6e14','#edbd2b','#c6e86a','#1f6bff']
 // v50: long studs hold on a wet pitch and do nothing on a dry one.
 export const studs50=8
 export const wet50=sky=>['rain','storm','snow','wet'].includes(sky)
@@ -38,7 +39,8 @@ const drinks=[
   ['Koncentracja',.7,20,' • opanowanie +6, jedna umiejętność nie osłabnie'],
   ['Charyzma',.7,20,' • trener, drużyna i kibice +2 po meczu'],
   ['Komplet',1.2,25,' • efekty Koncentracji i Charyzmy'],
-  ['Koktajl',1.5,35,' • +5 energii po trzech meczach, uraz krótszy o tydzień']
+  ['Koktajl',1.5,35,' • +5 energii po trzech meczach, uraz krótszy o tydzień'],
+  ['Shake mistrza',2.4,45,' • morale +5 po meczu']
 ]
 const life=[
   ['phone','Telefon',5,'Oferty sponsorów jak przy +10 do relacji z kibicami'],
@@ -88,7 +90,8 @@ export const allStyle48=allBase68+goods68.length
 export const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
   collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
 // v74: nobody has to own everything. A third of the things of v74 makes the full measure.
-const full74=c=>open68(c)-Math.floor(goods68.filter(g=>g[0].endsWith('74')&&c.season>=g[4]).length*2/3)
+// The dear things of v92 are a matter of taste and do not count in the measure at all.
+const full74=c=>open68(c)-goods68.filter(g=>g[0].endsWith('92')&&c.season>=g[4]).length-Math.floor(goods68.filter(g=>g[0].endsWith('74')&&c.season>=g[4]).length*2/3)
 export const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,full74(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
@@ -99,16 +102,20 @@ const gains87={
   agent:q=>[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
   coach:q=>[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
   physio:q=>[['Energia po meczu','+'+(4+q*2)]],
-  psy:q=>[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]]
+  psy:q=>[['Morale po meczu','+'+(3+q)],['Limit morale',joy54]],
+  cook92:q=>[['Energia po meczu','+'+(2+q)]],
+  media92:q=>[['Kibice po wygranej','+'+(1+q)]]
 }
 export const rank48=(c,key)=>c.shop?.staff?.[key]?c.shop.rank48?.[key]||0:-1
 const work48={agent:q=>'+'+(q+1)*10+'% wypłaty z pensji, goli i umów, min. '+cashLabel(1),coach:q=>'Punkty z treningu +'+(25+q*10)+'% przy wyniku co najmniej 2/3 • energia +'+(1+q)+' przed każdym meczem • ostrzega, zanim umiejętność osłabnie',
-  physio:q=>'Energia +'+(4+q*2)+' po meczu',psy:q=>'Morale +'+(3+q)+' po meczu, do poziomu '+joy54}
+  physio:q=>'Energia +'+(4+q*2)+' po meczu',psy:q=>'Morale +'+(3+q)+' po meczu, do poziomu '+joy54,cook92:q=>'Energia +'+(2+q)+' po meczu',media92:q=>'Kibice +'+(1+q)+' po wygranej'}
 const staff=[
   ['agent','Agent'],
   ['coach','Trener osobisty'],
   ['physio','Fizjoterapeutka'],
-  ['psy','Psycholog']
+  ['psy','Psycholog'],
+  ['cook92','Kucharz'],
+  ['media92','Menedżerka mediów']
 ]
 // The person changes with the rank, so the name of the job follows the photo.
 const who62={coach:{2:'Trenerka osobista'},physio:{1:'Fizjoterapeuta'}}
@@ -337,14 +344,15 @@ export function catalog(c){
   }
   if(c.world&&c.season>=3){
     group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
-    for(const [key,name,cost] of [['academy','Akademia juniorów',80],['foundation','Fundacja sportowa',40]]){
+    for(const [key,name,cost] of [['academy','Akademia juniorów',80],['foundation','Fundacja sportowa',40],['talent92','Centrum młodych talentów',600],['schools92','Szkółki w całym kraju',1200],['hospital92','Fundusz dla szpitali',2000],['arena92','Stadion dla rodzinnego miasta',4000]]){
       // v83: the card says how far it goes. A career from before the limit keeps what it has built.
       const level=s.life[key]||0
-      item('Legacy'+key,name,'Poziom '+Math.min(level,top83)+' z '+top83+(key==='academy'?' • morale +4, po asyście drużyna +1 za poziom, najwyżej +3':' • kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej +10'),cost*(level+1),'Wesprzyj',level>=top83?'Najwyższy poziom':'',()=>{
+      item('Legacy'+key,name,'Poziom '+Math.min(level,top83)+' z '+top83+(key==='academy'?' • morale +4, po asyście drużyna +1 za poziom, najwyżej +3':key==='foundation'?' • kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej +10':' • kibice +3, morale +4'),cost*(level+1),'Wesprzyj',level>=top83?'Najwyższy poziom':'',()=>{
         s.life[key]=level+1
         if(c.pledge22?.i===3)c.pledge22.count++
         if(key==='academy')c.morale=cap(c.morale+4)
         else c.ties[2]=cap(c.ties[2]+3)
+        if(key.endsWith('92'))c.morale=cap(c.morale+4)
       })
     }
   }
@@ -373,10 +381,11 @@ export function drinkFromBag(c){
 }
 // Items outside the photo sheet of the shop have photos of their own.
 const photos36={...Object.fromEntries(goods68.map(g=>[g[2],g[6]])),Ochraniacze:'ochraniacze','Opaski na nadgarstki':'opaski-reka','Zgrzewka izotoników':'zgrzewka','Studio muzyczne':'studio','Kolekcja aut':'kolekcja-aut',Galeria:'obrazy','Siłownia domowa':'silownia','Gabinet odnowy':'odnowa','Boisko treningowe':'boisko','Analityk wideo':'analityk','Bursa klubowa':'bursa',Mieszkanie:'mieszkanie',
+  Kucharz:'n-kucharz','Menedżerka mediów':'n-media','Centrum młodych talentów':'n-talenty','Szkółki w całym kraju':'n-szkolki','Fundusz dla szpitali':'n-fundusz','Stadion dla rodzinnego miasta':'n-stadion-miasta','Shake mistrza':'n-szejk',
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
-const hired62={agent:['agent-pro','agent-ekspert'],coach:['trener-pro','trener-ekspert'],physio:['fizjo-pro','fizjo-ekspert'],psy:['psycholog-pro','psycholog-ekspert']}
+const hired62={agent:['agent-pro','agent-ekspert'],coach:['trener-pro','trener-ekspert'],physio:['fizjo-pro','fizjo-ekspert'],psy:['psycholog-pro','psycholog-ekspert'],cook92:['n-kucharz-pro','n-kucharz-ekspert'],media92:['n-media-pro','n-media-ekspert']}
 const slots=['Telefon','Laptop','Słuchawki','Konsola','Aparat','Chronograf','Studio gamingowe','Sala kinowa','Rower','Skuter','Motocykl','Auto miejskie','Limuzyna','Auto sportowe','Jacht','Odrzutowiec',
   ...collections[2][2].map(([name])=>name)]
 // The picture of one thing as the header of a question about it.
@@ -386,10 +395,10 @@ export function picture(id,name){
   const slot=slots.indexOf(name),n=Number(id.at(-1))
   // v76: a file of its own for every photo, so it fills a card of any height.
   if(slot>=0)return art36('k-rzecz'+slot)
-  if(id.startsWith('buyBoot'))return n===studs50?art36('korki-deszcz'):art36('k-but'+n)
+  if(id.startsWith('buyBoot'))return n===9?art36('n-snajper'):n===studs50?art36('korki-deszcz'):art36('k-but'+n)
   if(id.startsWith('buyDrink'))return art36('k-napoj'+n)
   // v62: a photo of its own for every rank of the staff.
-  const hired=/^buyHire([a-z]+)([12])$/.exec(id)
+  const hired=/^buyHire([a-z]+(?:92)?)([12])$/.exec(id)
   if(hired)return art36(hired62[hired[1]][hired[2]-1])
   if(id.startsWith('buyDeal'))return art36('k-sztab'+(3+n))
   if(id.startsWith('buyHireagent'))return art36('agent')
@@ -502,6 +511,7 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     for(let i=0;i<3;i++)c.ties[i]=cap(c.ties[i]+2)
     log('Charyzma • trener, drużyna i kibice +2')
   }
+  if(s.drink===5)c.morale=cheer54(c.morale,5)
   if(s.life.durability){
     c.morale=cheer54(c.morale,s.life.personal+(perk50(c,7)&&r.score[0]<r.score[1]?2:0))
     if(perk50(c,3)&&r.goals)c.ties[2]=cap(c.ties[2]+1)
@@ -511,8 +521,8 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   }
   const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win'):lost68?gain74(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
-  if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer'))
-  const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.tonic54?5:0)
+  if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink
   if(recovery){

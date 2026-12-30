@@ -5139,7 +5139,7 @@ Twoja kolej|Tocca a te
 Podania do zapamiętania|Passaggi da ricordare
 Co to zmienia?|Cosa cambia?
 Twoje liczby i ich działanie|I tuoi numeri e a cosa servono
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|La soglia dipende dalla forza della squadra. Basta eguagliarla o diventare capitano. Da 85 pt di fiducia il mister abbassa la soglia nel club di 10 pt. Per punizioni e rigori conta l’abilità Punizioni, che migliori in allenamento.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|La soglia dipende dalla forza della squadra. Basta eguagliarla o diventare capitano. Da 85 pt di fiducia il mister abbassa la soglia nel club di 10 pt. Per i rigori conta la Tecnica, per le punizioni l’abilità Punizioni. Entrambe si allenano in allenamento.
 Rozmowa z trenerem|A colloquio col mister
 Wkręty|Tacchetti
 W deszczu i na śniegu technika +8, szybkość|Con pioggia e neve tecnica +8, velocità
@@ -6748,3 +6748,129 @@ Zapis z nowszej wersji gry|Salvataggio di una versione più recente
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In Olanda e in Scozia questi numeri pesano un po’ meno, perché lì poche squadre forti affrontano avversarie molto più deboli.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Chi vince il campionato gioca la Coppa Continentale, chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori.
+Ekran na całą ścianę|Schermo a tutta parete
+Studio podcastów|Studio podcast
+Kolekcja piłek z finałów|Collezione di palloni delle finali
+Gitara gwiazdy rocka|Chitarra di una rockstar
+Kolekcja gier retro|Collezione di giochi retrò
+Wielka makieta kolejowa|Grande plastico ferroviario
+Kino pod gwiazdami|Cinema sotto le stelle
+Kolekcja rowerów mistrzów|Collezione di bici dei campioni
+Ściana z rafą koralową|Parete con barriera corallina
+Drużyna e-sportowa|Squadra di e-sport
+Rękopis wielkiego pisarza|Manoscritto di un grande scrittore
+Skrzypce dawnego lutnika|Violino di un antico liutaio
+Park rzeźb|Parco delle sculture
+Jajko wysadzane klejnotami|Uovo tempestato di gioielli
+Własna wytwórnia muzyczna|La tua etichetta discografica
+Zespół wyścigowy|Scuderia da corsa
+Wystawa o tobie w muzeum|Mostra su di te al museo
+Satelita z twoim imieniem|Satellite con il tuo nome
+Roadster|Roadster
+Luksusowy van|Van di lusso
+Luksusowy SUV|SUV di lusso
+Klasyk z lat sześćdziesiątych|Auto d’epoca anni Sessanta
+Łódź wyścigowa|Motoscafo da corsa
+Awionetka|Aereo da turismo
+Auto na zamówienie|Auto su misura
+Ciężarówka rajdowa|Camion da rally
+Trimaran|Trimarano
+Przedwojenna limuzyna|Limousine d’anteguerra
+Samolot akrobacyjny|Aereo acrobatico
+Bolid z toru|Monoposto da pista
+Luksusowy śmigłowiec|Elicottero di lusso
+Kolekcja motocykli|Collezione di moto
+Statek badawczy|Nave da ricerca
+Kolekcja hiperaut|Collezione di hypercar
+Samolot dla całej drużyny|Aereo per tutta la squadra
+Statek wycieczkowy|Nave da crociera
+Działka nad morzem|Terreno sul mare
+Dom z bali|Casa di tronchi
+Mieszkanie dla gości|Appartamento per gli ospiti
+Leśniczówka|Casa del guardaboschi
+Dom z widokiem na port|Casa con vista sul porto
+Dom z pasieką|Casa con le arnie
+Dom słynnego architekta|Casa di un celebre architetto
+Dawna remiza strażacka|Vecchia caserma dei pompieri
+Apartament z ogrodem na dachu|Attico con giardino pensile
+Pensjonat w górach|Pensione in montagna
+Dom ze szkła|Casa di vetro
+Stary dworzec kolejowy|Vecchia stazione ferroviaria
+Ranczo|Ranch
+Galeria handlowa|Centro commerciale
+Uzdrowisko|Stabilimento termale
+Wioska wakacyjna|Villaggio turistico
+Własna dolina|La tua valle
+Wieża z twoim nazwiskiem|Torre con il tuo nome
+Kolekcja okularów|Collezione di occhiali
+Kaszmirowy płaszcz|Cappotto di cashmere
+Jedwabny garnitur|Abito di seta
+Zegarek dla nurków|Orologio da sub
+Kolekcja eleganckich butów|Collezione di scarpe eleganti
+Kurtka z podpisami mistrzów|Giacca firmata dai campioni
+Łańcuch z diamentami|Catena di diamanti
+Bransoleta z szafirami|Bracciale di zaffiri
+Zegarek z fazami Księżyca|Orologio con fasi lunari
+Kolekcja kapeluszy|Collezione di cappelli
+Smoking z kryształami|Smoking con cristalli
+Kolekcja rzadkich zapachów|Collezione di fragranze rare
+Zegarek z białego złota|Orologio in oro bianco
+Płaszcz od królewskiego krawca|Cappotto del sarto reale
+Pierścień z różowym diamentem|Anello con diamante rosa
+Kolekcja prosto z wybiegu|Collezione direttamente dalla passerella
+Własna marka odzieżowa|Il tuo marchio di abbigliamento
+Muzeum mody|Museo della moda
+Wycieczka dla klasy Zuzy|Gita per la classe di Zuza
+Psy przewodnicy|Cani guida
+Auto dla mamy|Auto per la mamma
+Wakacje na wyspie we dwoje|Vacanza su un’isola per due
+Remont domu kultury|Ristrutturazione del centro culturale
+Kamper dla rodziców|Camper per i genitori
+Warsztat Igora|L’officina di Igor
+Pracownia komputerowa w szkole|Aula informatica per la scuola
+Diadem|Diadema
+Park na osiedlu|Parco per il quartiere
+Dom dla Igora|Casa per Igor
+Dom seniora|Casa di riposo
+Basen dla miasta|Piscina per la città
+Dom nad morzem dla rodziców|Casa al mare per i genitori
+Wyspa z imieniem partnerki|Isola con il nome della tua compagna
+Oddział szpitala dziecięcego|Reparto dell’ospedale pediatrico
+Uczelnia sportowa|Università dello sport
+Nowy szpital dla miasta|Nuovo ospedale per la città
+Rowery treningowe dla drużyny|Bici da allenamento per la squadra
+Maszyny siłowe|Macchine per i pesi
+Bramka z czujnikami|Porta con sensori
+Sztuczny deszcz nad boiskiem|Pioggia artificiale sul campo
+Kuchnia dietetyka|Cucina del dietista
+Pracownia analizy ruchu|Laboratorio di analisi del movimento
+Basen regeneracyjny|Piscina di recupero
+Sala drzemek|Sala per i sonnellini
+Podgrzewana murawa|Campo riscaldato
+Pracownia wzroku i refleksu|Laboratorio di vista e riflessi
+Kort do siatkonogi|Campo da calcio-tennis
+Domowa klinika sportowa|Clinica sportiva in casa
+Oświetlenie stadionowe|Riflettori da stadio
+Trybuna przy boisku|Tribuna a bordo campo
+Kryta bieżnia|Pista di atletica coperta
+Symulator meczu|Simulatore di partite
+Instytut sportu|Istituto dello sport
+Ośrodek treningowy nad morzem|Centro di allenamento sul mare
+Centrum młodych talentów|Centro giovani talenti
+Szkółki w całym kraju|Scuole calcio in tutto il paese
+Fundusz dla szpitali|Fondo per gli ospedali
+Stadion dla rodzinnego miasta|Uno stadio per la tua città natale
+Kucharz|Cuoco
+Menedżerka mediów|Responsabile media
+Snajper|Bomber
+Shake mistrza|Frullato del campione
+druga żółta kartka w meczu|seconda ammonizione in una partita
+czerwona kartka|cartellino rosso
+czwarta żółta kartka w lidze|quarta ammonizione in campionato
+sprawa poza boiskiem|una questione fuori dal campo
+Kwota nieujawniona|Cifra non rivelata
+Wybierz cieszynkę|Scegli la tua esultanza
+Postać i cieszynka|Il tuo giocatore e la sua esultanza
+Wykonujesz rzuty karne|Tiri tu i rigori
+Wykonujesz rzuty wolne|Tiri tu le punizioni
+Działa zawsze najmocniejszy.|È sempre attivo il più forte.

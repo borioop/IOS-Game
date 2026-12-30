@@ -5142,7 +5142,7 @@ Twoja kolej|Your turn
 Podania do zapamiętania|Passes to remember
 Co to zmienia?|What does it change?
 Twoje liczby i ich działanie|Your numbers and what they do
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. Free kicks and penalties depend on the Free kicks skill, which you practise in training.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|The strength of the team sets the bar. Match it or become captain. From 85 pts of trust the coach lowers the bar at the club by 10 pts. Technique decides who takes penalties, and the Free kicks skill decides who takes free kicks. You practise both in training.
 Rozmowa z trenerem|A talk with the coach
 Wkręty|Long studs
 W deszczu i na śniegu technika +8, szybkość|In rain and on snow technique +8, speed
@@ -6720,4 +6720,130 @@ Zapis z nowszej wersji gry|Save from a newer version
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|The best player across the leagues of the same level in every country. Goals, assists, ratings and star level count, and clean sheets for goalkeepers.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In the Netherlands and Scotland these numbers count for a little less, because a few strong clubs there play much weaker ones.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|The champions play in the Continental Cup, and the national cup winner has priority for the Discoverers Cup.
+Ekran na całą ścianę|Wall-to-wall screen
+Studio podcastów|Podcast studio
+Kolekcja piłek z finałów|Final match ball collection
+Gitara gwiazdy rocka|Rock star's guitar
+Kolekcja gier retro|Retro game collection
+Wielka makieta kolejowa|Giant model railway
+Kino pod gwiazdami|Cinema under the stars
+Kolekcja rowerów mistrzów|Champions' bicycle collection
+Ściana z rafą koralową|Coral reef wall
+Drużyna e-sportowa|Esports team
+Rękopis wielkiego pisarza|Great writer's manuscript
+Skrzypce dawnego lutnika|Old master violin
+Park rzeźb|Sculpture park
+Jajko wysadzane klejnotami|Jewelled egg
+Własna wytwórnia muzyczna|Your own record label
+Zespół wyścigowy|Racing team
+Wystawa o tobie w muzeum|Museum exhibition about you
+Satelita z twoim imieniem|Satellite named after you
+Roadster|Roadster
+Luksusowy van|Luxury van
+Luksusowy SUV|Luxury SUV
+Klasyk z lat sześćdziesiątych|Sixties classic car
+Łódź wyścigowa|Racing powerboat
+Awionetka|Light aircraft
+Auto na zamówienie|Custom-built car
+Ciężarówka rajdowa|Rally truck
+Trimaran|Trimaran
+Przedwojenna limuzyna|Pre-war limousine
+Samolot akrobacyjny|Aerobatic plane
+Bolid z toru|Track-only race car
+Luksusowy śmigłowiec|Luxury helicopter
+Kolekcja motocykli|Motorcycle collection
+Statek badawczy|Research vessel
+Kolekcja hiperaut|Hypercar collection
+Samolot dla całej drużyny|Plane for the whole team
+Statek wycieczkowy|Cruise ship
+Działka nad morzem|Plot by the sea
+Dom z bali|Log house
+Mieszkanie dla gości|Guest apartment
+Leśniczówka|Forest ranger's house
+Dom z widokiem na port|House overlooking the harbour
+Dom z pasieką|House with an apiary
+Dom słynnego architekta|Famous architect's house
+Dawna remiza strażacka|Old fire station
+Apartament z ogrodem na dachu|Rooftop garden apartment
+Pensjonat w górach|Mountain guesthouse
+Dom ze szkła|Glass house
+Stary dworzec kolejowy|Old railway station
+Ranczo|Ranch
+Galeria handlowa|Shopping centre
+Uzdrowisko|Spa resort
+Wioska wakacyjna|Holiday village
+Własna dolina|Your own valley
+Wieża z twoim nazwiskiem|Tower bearing your name
+Kolekcja okularów|Eyewear collection
+Kaszmirowy płaszcz|Cashmere coat
+Jedwabny garnitur|Silk suit
+Zegarek dla nurków|Diver's watch
+Kolekcja eleganckich butów|Dress shoe collection
+Kurtka z podpisami mistrzów|Jacket signed by champions
+Łańcuch z diamentami|Diamond chain
+Bransoleta z szafirami|Sapphire bracelet
+Zegarek z fazami Księżyca|Moon phase watch
+Kolekcja kapeluszy|Hat collection
+Smoking z kryształami|Crystal-studded tuxedo
+Kolekcja rzadkich zapachów|Rare fragrance collection
+Zegarek z białego złota|White gold watch
+Płaszcz od królewskiego krawca|Royal tailor's coat
+Pierścień z różowym diamentem|Pink diamond ring
+Kolekcja prosto z wybiegu|Straight-off-the-catwalk collection
+Własna marka odzieżowa|Your own clothing brand
+Muzeum mody|Fashion museum
+Wycieczka dla klasy Zuzy|Trip for Zuza's class
+Psy przewodnicy|Guide dogs
+Auto dla mamy|Car for Mum
+Wakacje na wyspie we dwoje|Island holiday for two
+Remont domu kultury|Community centre renovation
+Kamper dla rodziców|Camper van for your parents
+Warsztat Igora|Igor's workshop
+Pracownia komputerowa w szkole|School computer lab
+Diadem|Tiara
+Park na osiedlu|Neighbourhood park
+Dom dla Igora|House for Igor
+Dom seniora|Retirement home
+Basen dla miasta|Swimming pool for the town
+Dom nad morzem dla rodziców|Seaside house for your parents
+Wyspa z imieniem partnerki|Island named after your partner
+Oddział szpitala dziecięcego|Children's hospital ward
+Uczelnia sportowa|Sports university
+Nowy szpital dla miasta|New hospital for the town
+Rowery treningowe dla drużyny|Training bikes for the team
+Maszyny siłowe|Weight machines
+Bramka z czujnikami|Sensor goal
+Sztuczny deszcz nad boiskiem|Artificial rain over the pitch
+Kuchnia dietetyka|Dietitian's kitchen
+Pracownia analizy ruchu|Motion analysis lab
+Basen regeneracyjny|Recovery pool
+Sala drzemek|Nap room
+Podgrzewana murawa|Heated pitch
+Pracownia wzroku i refleksu|Vision and reaction lab
+Kort do siatkonogi|Football tennis court
+Domowa klinika sportowa|Sports clinic at home
+Oświetlenie stadionowe|Stadium floodlights
+Trybuna przy boisku|Stand beside the pitch
+Kryta bieżnia|Indoor running track
+Symulator meczu|Match simulator
+Instytut sportu|Sports institute
+Ośrodek treningowy nad morzem|Seaside training centre
+Centrum młodych talentów|Young talent centre
+Szkółki w całym kraju|Football schools nationwide
+Fundusz dla szpitali|Hospital fund
+Stadion dla rodzinnego miasta|Stadium for your home town
+Kucharz|Chef
+Menedżerka mediów|Media manager
+Snajper|Marksman
+Shake mistrza|Champion's shake
+druga żółta kartka w meczu|second yellow card in a match
+czerwona kartka|red card
+czwarta żółta kartka w lidze|fourth yellow card in the league
+sprawa poza boiskiem|an off-pitch matter
+Kwota nieujawniona|Undisclosed fee
+Wybierz cieszynkę|Choose your celebration
+Postać i cieszynka|Your player and celebration
+Wykonujesz rzuty karne|You take the penalties
+Wykonujesz rzuty wolne|You take the free kicks
+Działa zawsze najmocniejszy.|The strongest one is always active.
 `

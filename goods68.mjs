@@ -3,6 +3,7 @@
 // money to have somewhere to go. Each is bought once, in any order, and has a photo.
 // [key, shelf, name, price in club credits, season, what it does, photo]
 import {goods74} from './goods74.mjs'
+import {goods92} from './goods92.mjs'
 const first68=[
  ['ekspres','personal','Ekspres do kawy',60,2,{rest:1},'ekspres'],
  ['rowerIgora','gift','Rower dla Igora',90,2,{friend:10},'rower-igora'],
@@ -54,7 +55,7 @@ const first68=[
  ['kosmos','personal','Lot w kosmos',150000,20,{fans:12,mood:20},'lot-kosmos'],
  ['stadion','estate','Własny stadion',200000,20,{fans:20},'stadion']
 ]
-export const goods68=[...first68,...goods74]
+export const goods68=[...first68,...goods74,...goods92]
 // Lasting effects say when they work, a gesture says what it gives at once.
 const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
  ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]

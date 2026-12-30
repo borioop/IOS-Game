@@ -9,7 +9,6 @@ const traits=[
  ['Ulubieniec trybun','Bramki i kontakt z kibicami'],
  ['Pracoholik','Regularne treningi i walka o piłkę']
 ]
-export const strong65=70
 const cap=x=>Math.max(0,Math.min(100,Math.round(x)))
 export function character(c){
  const m=c.character20||{},games=m.games||[]
@@ -18,17 +17,9 @@ export function character(c){
   return {title,hint,value:cap((sum*100)/(Math.max(4,games.length)*4)+(m.decisions?.[i]||0))}
  })
  const top=values.reduce((a,b)=>a.value>=b.value?a:b)
- // v65: with several strong styles the player says which one goes to the next match.
- const strong=values.filter(v=>v.value>=strong65).map(v=>v.title)
- const picked=strong.length>1&&strong.includes(m.pick65)?m.pick65:null
- const lead=games.length>=3&&top.value>=20?picked||top.title:'Szukasz swojego stylu'
- return {values,lead,strong:strong.length>1?strong:[]}
-}
-export function pick65(c,i){
- const name=traits[i]?.[0]
- if(!character(c).strong.includes(name))return false
- c.character20.pick65=name
- return true
+ // v92: nobody picks a style: the matches decide, the strongest one works.
+ const lead=games.length>=3&&top.value>=20?top.title:'Szukasz swojego stylu'
+ return {values,lead}
 }
 export function rememberChoice(c,e){
  if(!c.world)return

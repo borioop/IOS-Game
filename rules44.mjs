@@ -51,4 +51,6 @@ export const rules44=[
  [/^Do celu brakuje (\d+)$/,'$1 to go'],
  [/^Trzecie zadanie w tygodniu daje dodatkowo (.+) i izotonik do torby\.$/,'The third task of the week adds $1 and a sports drink for your bag.'],
  [/^Buty „(.+)” w pakiecie\. Płatne tylko mecze w tej parze\.$/,'“$1” boots included. Only matches in this pair are paid.'],
+ [/Rzuty karne dostaniesz od (\d+) pkt/,'You take the penalties from $1 pts'],
+ [/Rzuty wolne dostaniesz od (\d+) pkt/,'You take the free kicks from $1 pts'],
 ]

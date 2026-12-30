@@ -1,11 +1,11 @@
-// v39: how you celebrate. Nine celebrations, each earned in the career, each with
+// v39: how you celebrate. Eight celebrations, each earned in the career, each with
 // one small effect per match. The one you repeat becomes your signature.
 import {kin37} from './kin37.mjs'
 import {ground50} from './side50.mjs'
+import {why92} from './health.mjs'
 const cap=(n,max=100)=>Math.max(0,Math.min(max,Math.round(n)))
 export const joys39=[
  {id:'slizg',name:'Ślizg na kolanach',need:'Od początku kariery',gain:'Kibice +1',open:()=>true,does:()=>({K:1})},
- {id:'choragiewka',name:'Taniec z chorągiewką',need:'10 goli w karierze',gain:'Morale +2',open:c=>c.goals>=10,does:()=>({M:2})},
  {id:'taniec',name:'Taniec z drużyną',need:'Zaufanie drużyny od 65 pkt',gain:'Drużyna +2',open:c=>c.ties[1]>=65,does:()=>({D:2})},
  {id:'serce',name:'Serce dla bliskich',need:'Więź z rodziną od 70 pkt',gain:'Rodzina +2',open:c=>kin37(c).family>=70,does:()=>({R:2})},
  {id:'cisza',name:'Uciszenie trybun',need:'Gol w wygranym meczu na wyjeździe',gain:'Na wyjeździe kibice +3 · u siebie kibice −2',open:(c,r,at)=>!!r&&r.goals>0&&r.score[0]>r.score[1]&&at==='away',does:at=>({K:at==='home'?-2:3})},
@@ -15,7 +15,18 @@ export const joys39=[
  {id:'kolyska',name:'Kołyska',need:'Narodziny dziecka',gain:'Partnerka +2 · morale +1',open:c=>!!kin37(c).kid,does:()=>({P:2,M:1})}
 ]
 export const signature39=15
-const state=c=>c.joy39??={pick:'slizg',open:['slizg'],used:{}}
+// v92: the dance by the corner flag was the same dance, so it became the one with the team.
+function state(c){
+ const j=c.joy39??={pick:'slizg',open:['slizg'],used:{}}
+ if(j.open.includes('choragiewka')){
+  j.open=j.open.filter(id=>id!=='choragiewka')
+  if((j.pick==='choragiewka'||j.used.choragiewka)&&!j.open.includes('taniec'))j.open.push('taniec')
+  if(j.used.choragiewka)j.used.taniec=(j.used.taniec||0)+j.used.choragiewka
+  delete j.used.choragiewka
+ }
+ if(j.pick==='choragiewka')j.pick='taniec'
+ return j
+}
 export function joy39(c,r,at){
  const j=state(c)
  // Once earned, a celebration stays, even if the bond behind it cools down.
@@ -53,7 +64,7 @@ export function roundJoy39(c,r,game){
   if(x.card&&game.t.kind==='league'&&!r.red&&!r.yellows){
    const h=c.health??={bans:{},yellow:0}
    h.yellow=(h.yellow||0)+1
-   if(h.yellow>=4){h.yellow=0;h.bans.league=Math.max(h.bans.league||0,1);c.log.push('Czwarta żółta kartka · mecz pauzy')}
+   if(h.yellow>=4){h.yellow=0;h.bans.league=Math.max(h.bans.league||0,1);why92(h,'league','czwarta żółta kartka w lidze');c.log.push('Czwarta żółta kartka · mecz pauzy')}
    else c.log.push('Żółta kartka za skok w trybuny · '+h.yellow+' z 4')
   }
  }
@@ -61,6 +72,6 @@ export function roundJoy39(c,r,game){
 }
 export function medalsJoy39(c,family){
  const j=c.joy39||{open:[],used:{}}
- family('Repertuar cieszynek',j.open.length,[3,6,9])
+ family('Repertuar cieszynek',j.open.length,[3,6,8])
  family('Znak firmowy',Math.max(0,...Object.values(j.used)),[15,50,150])
 }

@@ -33,7 +33,7 @@ test('overall uses all five permanent attributes and shop items have individual 
   c.energy=1;c.form=9;c.morale=100
   assert.equal(overall(c),17)
   // v74: the first season shows what is open and the next two; the last one shows everything.
-  for(const [season,cards] of [[1,77],[20,348]]){
+  for(const [season,cards] of [[1,105],[20,464]]){
     c.season=season
     const art=shopPanel(c).match(/offerPic (?:art36 a-[\w-]+|\w+ shot\d|goods" style="--slot:[^"]+)/g)
     assert.equal(art.length,cards)

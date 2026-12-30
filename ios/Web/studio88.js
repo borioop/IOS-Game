@@ -97,7 +97,7 @@ function tools(c,thin){
 }
 const moves=[
  ['idle','Gotowość',3.8],['run','Start i sprint',4.4],['dribble','Zwód i prowadzenie',3.2],['pass','Podanie',2.4],['drive','Mocny strzał',2.6],['curl','Strzał z rotacją',2.6],['loft','Podcięcie',2.5],['volley','Wolej',2.55],['header','Główka',2.4],['tackle','Wślizg',2.7],['miss','Po pudle',3.3],['tired','Zmęczenie',3.2],['hurt','Kontuzja',3.7],['catch','Chwyt',2.8],['parry','Parada',3.1],['tip','Nad poprzeczką',3.1],['punch','Piąstkowanie',2.8],['foot','Obrona nogą',2.55],
- ['slizg','Ślizg na kolanach'],['choragiewka','Taniec z chorągiewką'],['taniec','Taniec z drużyną'],['serce','Serce dla bliskich'],['cisza','Uciszenie trybun'],['skrzyzowane','Skrzyżowane ręce'],['skok-w-trybuny','Skok w trybuny'],['salto','Salto'],['kolyska','Kołyska']
+ ['slizg','Ślizg na kolanach'],['taniec','Taniec z drużyną'],['serce','Serce dla bliskich'],['cisza','Uciszenie trybun'],['skrzyzowane','Skrzyżowane ręce'],['skok-w-trybuny','Skok w trybuny'],['salto','Salto'],['kolyska','Kołyska']
 ].map(([id,name,duration=3.6],i)=>({id,name,duration,group:i<10?0:i<13?1:i<18?2:3}))
 const strideKeys=[[0,21,0,0],[.22,-22,0,0],[.34,-52,-27,.79],[.47,-39,-53,1.29],[.59,-8,-57,1.06],[.72,31,-44,.35],[.86,45,-17,-.12],[1,21,0,0]]
 function stride(u){
@@ -135,7 +135,7 @@ function solve(a,b,pole,len=31){
  return a.map((x,i)=>x+v[i]*.5+k*h[i])
 }
 function pose(id,t,opt={}){
- const run=id==='run',dr=id==='dribble',hurt=id==='hurt',running=run||dr||hurt,kick=kicks.includes(id),gk=saves.includes(id),dive=id==='parry'||id==='tip',tip=id==='tip',slide=id==='tackle',dance=id==='taniec'||id==='choragiewka'
+ const run=id==='run',dr=id==='dribble',hurt=id==='hurt',running=run||dr||hurt,kick=kicks.includes(id),gk=saves.includes(id),dive=id==='parry'||id==='tip',tip=id==='tip',slide=id==='tackle',dance=id==='taniec'
  const left=opt.leftFoot?1:-1,style=opt.style||0,size=opt.height??1,power=opt.power??.9
  const env=(a,b,c,d)=>step(a,b,t)*(1-step(c,d,t))
  const f=slide?env(.16,.84,1.48,2.52):env(.1,.83,2.65,3.24),save=env(.55,1.07,1.58,2.39),ground=dive?env(1.11,1.61,1.94,2.72):0
@@ -273,10 +273,13 @@ function pose(id,t,opt={}){
    if(slide)reach(s*48,s===1?-30:22,s===1?19:-58)
    if(dance){
      reach(s*50+13*b,-61+s*beat*29,23+7*s*b,f,'fist')
-     if(s>0&&id==='choragiewka')reach(58-shift,-47+8*beat,8,f,'fist')
    }
    if(id==='serce')reach(s*13,-57,37)
-   if(id==='cisza'){if(s===1)reach(0,face3[1]+24,face3[2]+30,f,'finger');else reach(-51,-32,7)}
+   if(id==='cisza'){
+     if(s===1)reach(0,face3[1]+24,face3[2]+30,f,'finger')
+     // The elbow stands out to the side, below the shoulder: the forearm is seen all the way up.
+     if(s===1)elbow=blend(elbow,[47,-42,11],f)
+     else reach(-51,-32,7)}
    if(id==='skrzyzowane'){
      // Folded arms: both forearms lie flat across the chest, one above the other.
      reach(-s*13,-37+s*5,25-s*3)
@@ -743,7 +746,8 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      // Running keeps the rule of the heading at the full front and back, where its arms are drawn
      // beside the shirt. Everywhere else the arm's own depth decides.
      const gait=['run','dribble','idle'].includes(p.id)||p.back>.5
-     const palm=gait&&(reverse||cos(yaw)>.8)||!l.over?armFront(yaw,l.s):l.over>0?1:0
+     // v92: the finger on the lips: the whole forearm stands in front of the shirt.
+     const palm=p.id==='cisza'&&l.s===1&&fc>-.2?p.f>.35?1:0:gait&&(reverse||cos(yaw)>.8)||!l.over?armFront(yaw,l.s):l.over>0?1:0
      const upper=()=>arm(l,0)
      const lower=()=>{arm(l,1);arm(l,2)}
      if(!over){

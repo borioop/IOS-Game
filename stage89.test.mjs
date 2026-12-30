@@ -107,7 +107,7 @@ test('v89 a goal is celebrated even when the action ended with an injury',()=>{
   assert.equal(reaction88({phase:'end'},true,.2),'hurt')
 })
 test('v89 every celebration starts and ends on the ground, without a jump to the side',()=>{
-  for(const id of ['slizg','taniec','serce','cisza','skrzyzowane','skok-w-trybuny','salto','kolyska','choragiewka']){
+  for(const id of ['slizg','taniec','serce','cisza','skrzyzowane','skok-w-trybuny','salto','kolyska']){
     let last
     for(let t=0;t<=2.6;t+=1/60){
       const b=bodyPose(id,t,{yaw:0}),x=b.root[0]

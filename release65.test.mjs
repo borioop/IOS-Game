@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,offers} from './career.mjs'
 import {academy} from './world.mjs'
 import {badges} from './stories.mjs'
-import {character,pick65} from './character.mjs'
+import {character} from './character.mjs'
 import {create,intent,facing65} from './game.mjs'
 import {pull,heading65} from './contact.mjs'
 import {force65} from './real53.mjs'
@@ -120,14 +120,9 @@ test('in a whole derby the songs change, answer each other and never pile up',()
 })
 
 // ---- personality, achievements, play styles ----
-test('one strong style works by itself, with several the player picks one of them',()=>{
- const c={character20:{games:Array.from({length:10},()=>[4,0,3,1,0,0,0,0])}}
- let x=character(c);assert.equal(x.lead,'Lider');assert.deepEqual(x.strong,['Lider','Profesjonalista'])
- assert.ok(pick65(c,2));assert.equal(character(c).lead,'Profesjonalista');assert.ok(!pick65(c,3),'a weak style cannot be picked');assert.ok(!pick65(c,99))
- // The choice lasts as long as the style stays strong, and comes back with it.
- const games=c.character20.games;c.character20.games=games.map(()=>[4,0,1,1,0,0,0,0]);x=character(c);assert.equal(x.lead,'Lider');assert.deepEqual(x.strong,[])
- c.character20.games=games;assert.equal(character(c).lead,'Profesjonalista')
- // A new player has no style yet and nothing to pick.
+test('v92: the style comes from the matches alone, the strongest one works',()=>{
+ const c={style65:'Profesjonalista',character20:{games:Array.from({length:10},()=>[4,0,3,1,0,0,0,0])}}
+ assert.equal(character(c).lead,'Lider');c.character20.games=c.character20.games.map(()=>[1,0,4,1,0,0,0,0]);assert.equal(character(c).lead,'Profesjonalista')
  const young={character20:{games:[[4,4,4,4,4,4,4,4]]}};assert.equal(character(young).lead,'Szukasz swojego stylu')
 })
 test('the banner of an achievement shows its kind: a star first, then the rarest metal',()=>{

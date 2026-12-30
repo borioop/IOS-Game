@@ -5141,7 +5141,7 @@ Te toca
 Pases que memorizar
 ¿Qué cambia?
 Tus números y para qué sirven
-El nivel del equipo marca el mínimo. Basta con igualarlo o ser capitán. Desde 85 pts de confianza, el míster baja el mínimo del club en 10 pts. Los tiros libres y los penaltis dependen de la habilidad Tiros libres, que practicas en los entrenos.
+El nivel del equipo marca el mínimo. Basta con igualarlo o ser capitán. Desde 85 pts de confianza, el míster baja el mínimo del club en 10 pts. Para los penaltis cuenta la Técnica y para los tiros libres, la habilidad Tiros libres. Ambas se practican en el entrenamiento.
 Charla con el míster
 Tacos altos
 Con lluvia y nieve, técnica +8, velocidad
@@ -6719,6 +6719,132 @@ Partida de una versión más nueva
 El mejor de todas las ligas del mismo nivel en todos los países. Cuentan los goles, las asistencias, las notas y el nivel de estrella y, en los porteros, las porterías a cero.
 En Países Bajos y Escocia estos números pesan algo menos, porque allí unos pocos clubes fuertes juegan contra otros mucho más flojos.
 El campeón de liga juega la Copa Continental y el campeón de la copa nacional tiene prioridad para la Copa de los Descubridores.
+Pantalla de pared a pared
+Estudio de pódcast
+Colección de balones de finales
+Guitarra de una estrella del rock
+Colección de juegos retro
+Gran maqueta de trenes
+Cine bajo las estrellas
+Colección de bicicletas de campeones
+Pared de arrecife de coral
+Equipo de esports
+Manuscrito de un gran escritor
+Violín de un antiguo maestro
+Parque de esculturas
+Huevo de joyas
+Tu propio sello discográfico
+Escudería de carreras
+Exposición sobre ti en un museo
+Satélite con tu nombre
+Roadster
+Furgoneta de lujo
+SUV de lujo
+Clásico de los años sesenta
+Lancha de carreras
+Avioneta
+Coche hecho a medida
+Camión de rally
+Trimarán
+Limusina de los años treinta
+Avión acrobático
+Monoplaza de circuito
+Helicóptero de lujo
+Colección de motos
+Barco de investigación
+Colección de hiperdeportivos
+Avión para todo el equipo
+Crucero propio
+Parcela junto al mar
+Casa de troncos
+Apartamento de invitados
+Casa del guardabosques
+Casa con vistas al puerto
+Casa con colmenas
+Casa de un arquitecto famoso
+Antiguo parque de bomberos
+Ático con jardín
+Hostal de montaña
+Casa de cristal
+Antigua estación de tren
+Rancho
+Centro comercial
+Balneario
+Pueblo vacacional
+Tu propio valle
+Torre con tu apellido
+Colección de gafas
+Abrigo de cachemira
+Traje de seda
+Reloj de buceo
+Colección de zapatos elegantes
+Chaqueta firmada por campeones
+Cadena de diamantes
+Pulsera de zafiros
+Reloj de fases lunares
+Colección de sombreros
+Esmoquin con cristales
+Colección de fragancias raras
+Reloj de oro blanco
+Abrigo del sastre real
+Anillo de diamante rosa
+Colección recién salida de la pasarela
+Tu propia marca de ropa
+Museo de la moda
+Excursión para la clase de Zuza
+Perros guía
+Coche para mamá
+Vacaciones en una isla para dos
+Reforma del centro cultural
+Autocaravana para tus padres
+El taller de Igor
+Aula de informática para la escuela
+Diadema
+Parque para el barrio
+Casa para Igor
+Residencia de mayores
+Piscina para la ciudad
+Casa junto al mar para tus padres
+Isla con el nombre de tu pareja
+Planta de un hospital infantil
+Universidad del deporte
+Nuevo hospital para la ciudad
+Bicicletas de entrenamiento para el equipo
+Máquinas de musculación
+Portería con sensores
+Lluvia artificial sobre el campo
+Cocina del dietista
+Laboratorio de análisis del movimiento
+Piscina de recuperación
+Sala de siestas
+Césped con calefacción
+Laboratorio de visión y reflejos
+Pista de futvóley
+Clínica deportiva en casa
+Focos de estadio
+Grada junto al campo
+Pista de atletismo cubierta
+Simulador de partidos
+Instituto del deporte
+Centro de entrenamiento junto al mar
+Centro de jóvenes talentos
+Escuelas de fútbol en todo el país
+Fondo para hospitales
+Estadio para tu ciudad natal
+Cocinero
+Responsable de medios
+Francotirador
+Batido del campeón
+segunda amarilla en un partido
+tarjeta roja
+cuarta amarilla en la liga
+un asunto fuera del campo
+Cifra no revelada
+Elige tu celebración
+Tu jugador y su celebración
+Lanzas los penaltis
+Lanzas los tiros libres
+Siempre actúa el más fuerte.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -6781,6 +6907,8 @@ Droga do {#}. gwiazdy|Camino a la {1a} estrella
 Do celu brakuje {#}|{1?Falta:Faltan} {1} para el objetivo
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|El tercer reto de la semana da además {1} y un isotónico para la bolsa.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Botas „{1}” incluidas. Solo se pagan los partidos con este par.
+Rzuty karne dostaniesz od {#} pkt|Lanzarás los penaltis desde {1} puntos
+Rzuty wolne dostaniesz od {#} pkt|Lanzarás los tiros libres desde {1} puntos
 Derby|Derbi
 Rzut wolny dla nas, {#} metrów od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
 Rzut wolny dla nas, {#} metry od bramki. W murze {#} rywali.|Falta a favor, a {1} metros de la portería. En la barrera, {2} rivales.
@@ -11960,7 +12088,7 @@ Sua vez
 Passes para memorizar
 O que isso muda?
 Seus números e o que eles fazem
-A força do time define o mínimo. Basta igualá-lo ou virar capitão. A partir de 85 pts de confiança, o técnico baixa o mínimo no clube em 10 pts. Faltas e pênaltis dependem da habilidade Bola parada, que você treina.
+A força do time define o mínimo. Basta igualá-lo ou virar capitão. A partir de 85 pts de confiança, o técnico baixa o mínimo no clube em 10 pts. Nos pênaltis conta a Técnica e nas faltas, a habilidade Faltas. As duas são treinadas nos treinos.
 Conversa com o técnico
 Travas altas
 Na chuva e na neve: técnica +8, velocidade
@@ -13538,6 +13666,132 @@ Jogo salvo em versão mais nova
 O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
 Na Holanda e na Escócia, esses números pesam um pouco menos, porque lá poucos clubes fortes enfrentam times bem mais fracos.
 O campeão da liga joga a Copa Continental, e o campeão da copa nacional tem prioridade na Copa dos Descobridores.
+Telão de parede inteira
+Estúdio de podcast
+Coleção de bolas de finais
+Guitarra de um astro do rock
+Coleção de jogos retrô
+Grande ferrorama
+Cinema sob as estrelas
+Coleção de bicicletas de campeões
+Parede de recife de coral
+Time de e-sports
+Manuscrito de um grande escritor
+Violino de um antigo mestre
+Parque de esculturas ao ar livre
+Ovo cravejado de joias
+Sua própria gravadora
+Equipe de corrida
+Exposição sobre você no museu
+Satélite com o seu nome
+Roadster
+Van de luxo
+SUV de luxo
+Clássico dos anos sessenta
+Lancha de corrida
+Avião monomotor
+Carro sob medida
+Caminhão de rali
+Trimarã
+Limusine dos anos trinta
+Avião acrobático
+Monoposto de pista
+Helicóptero de luxo
+Coleção de motos
+Navio de pesquisa
+Coleção de hipercarros
+Avião para o time inteiro
+Navio de cruzeiro
+Terreno à beira-mar
+Casa de toras
+Apartamento de hóspedes
+Casa do guarda-florestal
+Casa com vista para o porto
+Casa com apiário
+Casa de um arquiteto famoso
+Antigo quartel de bombeiros
+Apartamento com jardim na cobertura
+Pousada na serra
+Casa de vidro
+Antiga estação de trem
+Rancho
+Shopping center
+Estância termal
+Vila de férias
+Seu próprio vale
+Torre com o seu sobrenome
+Coleção de óculos
+Casaco de caxemira
+Terno de seda
+Relógio de mergulho
+Coleção de sapatos sociais
+Jaqueta assinada por campeões
+Corrente de diamantes
+Pulseira de safiras
+Relógio de fases da lua
+Coleção de chapéus
+Smoking com cristais
+Coleção de fragrâncias raras
+Relógio de ouro branco
+Casaco do alfaiate real
+Anel de diamante rosa
+Coleção direto da passarela
+Sua própria marca de roupas
+Museu da moda
+Excursão para a turma da Zuza
+Cães-guia
+Carro para a mãe
+Férias a dois numa ilha
+Reforma do centro cultural
+Motorhome para os pais
+A oficina do Igor
+Sala de informática para a escola
+Tiara
+Parque para o bairro
+Casa para o Igor
+Lar de idosos
+Piscina para a cidade
+Casa na praia para os pais
+Ilha com o nome da sua companheira
+Ala do hospital infantil
+Universidade do esporte
+Novo hospital para a cidade
+Bicicletas de treino para o time
+Aparelhos de musculação
+Gol com sensores
+Chuva artificial sobre o campo
+Cozinha do nutricionista
+Laboratório de análise de movimento
+Piscina de recuperação
+Sala de cochilo
+Gramado aquecido
+Laboratório de visão e reflexo
+Quadra de futevôlei
+Clínica esportiva em casa
+Refletores de estádio
+Arquibancada ao lado do campo
+Pista de corrida coberta
+Simulador de partidas
+Instituto do esporte
+Centro de treinamento à beira-mar
+Centro de jovens talentos
+Escolinhas em todo o país
+Fundo para hospitais
+Estádio para a sua cidade natal
+Cozinheiro
+Gerente de mídia
+Artilheiro
+Shake do campeão
+segundo amarelo no jogo
+cartão vermelho
+quarto amarelo na liga
+um assunto fora de campo
+Valor não divulgado
+Escolha sua comemoração
+Seu jogador e a comemoração
+Você bate os pênaltis
+Você bate as faltas
+Vale sempre o mais forte.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -13600,6 +13854,8 @@ Droga do {#}. gwiazdy|Rumo à {1a} estrela
 Do celu brakuje {#}|{1?Falta:Faltam} {1} para a meta
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|A terceira missão da semana dá mais {1} e um isotônico para a bolsa.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Chuteiras „{1}” incluídas. Só são pagos os jogos com este par.
+Rzuty karne dostaniesz od {#} pkt|Os pênaltis são seus a partir de {1} pontos
+Rzuty wolne dostaniesz od {#} pkt|As faltas são suas a partir de {1} pontos
 Derby|Dérbi
 Piłka trafia do ciebie {#} {} od bramki.|A bola vem para você a {1} metros do gol.
 Rywale doskakują, a piłka trafia do ciebie {#} {} od bramki.|Eles chegam na marcação, e a bola vem para você a {1} metros do gol.
@@ -18774,7 +19030,7 @@ Du bist dran
 Pässe zum Merken
 Was ändert das?
 Deine Werte und was sie bewirken
-Die Teamstärke bestimmt die Schwelle. Es reicht, sie zu erreichen oder Kapitän zu werden. Ab 85 Vertrauenspunkten senkt der Trainer die Schwelle im Verein um 10 Punkte. Über Freistöße und Elfmeter entscheidet die Fähigkeit Freistöße, die du im Training übst.
+Die Teamstärke bestimmt die Schwelle. Es reicht, sie zu erreichen oder Kapitän zu werden. Ab 85 Vertrauenspunkten senkt der Trainer die Schwelle im Verein um 10 Punkte. Bei Elfmetern zählt die Technik, bei Freistößen der Wert Freistöße. Beides übst du im Training.
 Gespräch mit dem Trainer
 Langstollen
 Bei Regen und Schnee Technik +8, Tempo
@@ -20352,6 +20608,132 @@ Spielstand aus neuerer Version
 Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
 In den Niederlanden und in Schottland zählen diese Werte etwas weniger, weil dort wenige starke Vereine auf deutlich schwächere treffen.
 Der Meister spielt im Kontinentalpokal, der Landespokalsieger hat Vorrang im Entdeckerpokal.
+Wandfüllender Bildschirm
+Podcast-Studio
+Sammlung von Finalbällen
+Gitarre eines Rockstars
+Retro-Spielesammlung
+Riesige Modelleisenbahn
+Kino unter den Sternen
+Fahrräder der Champions
+Korallenriff-Wand
+E-Sport-Team
+Manuskript eines großen Schriftstellers
+Violine eines alten Meisters
+Skulpturenpark
+Juwelenbesetztes Ei
+Eigenes Plattenlabel
+Rennstall
+Museumsausstellung über dich
+Satellit mit deinem Namen
+Roadster
+Luxus-Van
+Luxus-SUV
+Klassiker aus den Sechzigern
+Rennboot
+Kleinflugzeug
+Auto nach Maß
+Rallye-Truck
+Trimaran
+Vorkriegslimousine
+Kunstflugzeug
+Formelwagen
+Luxushubschrauber
+Motorradsammlung
+Forschungsschiff
+Hypercar-Sammlung
+Flugzeug für die ganze Mannschaft
+Kreuzfahrtschiff
+Grundstück am Meer
+Blockhaus
+Gästewohnung
+Forsthaus
+Haus mit Hafenblick
+Haus mit Bienenstöcken
+Haus eines Stararchitekten
+Alte Feuerwache
+Wohnung mit Dachgarten
+Pension in den Bergen
+Glashaus
+Alter Bahnhof
+Ranch
+Einkaufszentrum
+Kurhotel
+Feriendorf
+Eigenes Tal
+Hochhaus mit deinem Namen
+Brillensammlung
+Kaschmirmantel
+Seidenanzug
+Taucheruhr
+Sammlung eleganter Schuhe
+Jacke mit Unterschriften der Meister
+Diamantkette
+Saphirarmband
+Mondphasenuhr
+Hutsammlung
+Smoking mit Kristallen
+Sammlung seltener Düfte
+Weißgolduhr
+Mantel vom Hofschneider
+Ring mit rosa Diamant
+Kollektion direkt vom Laufsteg
+Eigene Modemarke
+Modemuseum
+Ausflug für Zuzas Klasse
+Blindenführhunde
+Auto für Mama
+Inselurlaub zu zweit
+Renovierung des Kulturhauses
+Wohnmobil für die Eltern
+Igors Werkstatt
+Computerraum für die Schule
+Diadem
+Park im Viertel
+Haus für Igor
+Seniorenheim
+Schwimmbad für die Stadt
+Haus am Meer für die Eltern
+Insel mit dem Namen deiner Partnerin
+Station im Kinderkrankenhaus
+Sporthochschule
+Neues Krankenhaus für die Stadt
+Trainingsräder für die Mannschaft
+Kraftgeräte
+Tor mit Sensoren
+Kunstregen über dem Platz
+Küche des Ernährungsberaters
+Labor für Bewegungsanalyse
+Regenerationsbecken
+Ruheraum für Nickerchen
+Rasenheizung
+Labor für Sehen und Reaktion
+Fußballtennis-Platz
+Sportklinik zu Hause
+Stadionflutlicht
+Tribüne am Platz
+Hallenlaufbahn
+Spielsimulator
+Sportinstitut
+Trainingszentrum am Meer
+Zentrum für junge Talente
+Fußballschulen im ganzen Land
+Fonds für Krankenhäuser
+Stadion für die Heimatstadt
+Koch
+Medienmanagerin
+Scharfschütze
+Champion-Shake
+zweite Gelbe Karte im Spiel
+Rote Karte
+vierte Gelbe Karte in der Liga
+Vorfall abseits des Platzes
+Ablöse nicht bekannt
+Wähle deinen Torjubel
+Spieler und Torjubel
+Du schießt die Elfmeter
+Du schießt die Freistöße
+Es wirkt immer der stärkste.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -20414,6 +20796,8 @@ Droga do {#}. gwiazdy|Weg zum {1}. Stern
 Do celu brakuje {#}|Noch {1} bis zum Ziel
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Die dritte Aufgabe der Woche bringt zusätzlich {1} und einen Iso-Drink für die Tasche.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Schuhe „{1}” inklusive. Bezahlt werden nur Spiele in diesem Paar.
+Rzuty karne dostaniesz od {#} pkt|Elfmeter bekommst du ab {1} Punkten
+Rzuty wolne dostaniesz od {#} pkt|Freistöße bekommst du ab {1} Punkten
 Wpadasz w pole karne {}. Ostry kąt, bramkarz pilnuje krótkiego słupka.|Du ziehst {1} in den Strafraum. Spitzer Winkel, der Torwart deckt das kurze Eck.
 Dochodzisz do linii końcowej {}. Partnerzy wbiegają na jedenasty metr!|Du gehst {1} bis zur Grundlinie durch. Die Mitspieler stürmen Richtung Elfmeterpunkt!
 {#} gol w sezonie|{1} Tor in einer Saison
@@ -25601,7 +25985,7 @@ Regarde
 Passes à retenir
 Ça change quoi ?
 Tes chiffres et leur effet
-Le niveau de l’équipe fixe le seuil. Il suffit de l’égaler ou de devenir capitaine. Dès 85 pts de confiance, le coach abaisse le seuil au club de 10 pts. Les coups francs et les penalties dépendent de la qualité Coups francs, que tu travailles à l’entraînement.
+Le niveau de l’équipe fixe le seuil. Il suffit de l’égaler ou de devenir capitaine. Dès 85 pts de confiance, le coach abaisse le seuil au club de 10 pts. Les penalties dépendent de la Technique, les coups francs de la qualité Coups francs. Les deux se travaillent à l’entraînement.
 Discussion avec le coach
 Vissés
 Sous la pluie et la neige, technique +8, vitesse
@@ -27179,6 +27563,132 @@ Sauvegarde d’une version plus récente
 Le meilleur des championnats du même niveau, tous pays confondus. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
 Aux Pays-Bas et en Écosse, ces chiffres comptent un peu moins, car quelques gros clubs y affrontent des équipes bien plus faibles.
 Le champion joue la Coupe Continentale et le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs.
+Écran mural géant
+Studio de podcast
+Collection de ballons de finales
+Guitare d’une rock star
+Collection de jeux rétro
+Grand réseau de trains miniatures
+Cinéma sous les étoiles
+Collection de vélos de champions
+Mur de récif corallien
+Équipe d’e-sport
+Manuscrit d’un grand écrivain
+Violon d’un maître luthier
+Parc de sculptures
+Œuf serti de joyaux
+Ton propre label musical
+Écurie de course
+Exposition sur toi au musée
+Satellite à ton nom
+Roadster
+Van de luxe
+SUV de luxe
+Voiture des années soixante
+Bateau de course
+Avion de tourisme
+Voiture sur mesure
+Camion de rallye
+Trimaran
+Limousine d’avant-guerre
+Avion de voltige
+Monoplace de circuit
+Hélicoptère de luxe
+Collection de motos
+Navire de recherche
+Collection d’hypercars
+Avion pour toute l’équipe
+Paquebot de croisière
+Terrain au bord de la mer
+Maison en rondins
+Appartement d’amis
+Maison forestière
+Maison avec vue sur le port
+Maison avec des ruches
+Maison d’architecte célèbre
+Ancienne caserne de pompiers
+Appartement avec jardin sur le toit
+Auberge de montagne
+Maison de verre
+Ancienne gare
+Ranch
+Centre commercial
+Station thermale
+Village de vacances
+Ta propre vallée
+Tour à ton nom
+Collection de lunettes
+Manteau en cachemire
+Costume en soie
+Montre de plongée
+Collection de souliers
+Veste signée par des champions
+Chaîne en diamants
+Bracelet de saphirs
+Montre à phases de lune
+Collection de chapeaux
+Smoking orné de cristaux
+Collection de parfums rares
+Montre en or blanc
+Manteau du tailleur royal
+Bague en diamant rose
+Collection tout droit des podiums
+Ta propre marque de vêtements
+Musée de la mode
+Voyage pour la classe de Zuza
+Chiens guides
+Voiture pour maman
+Vacances sur une île à deux
+Rénovation de la maison de la culture
+Camping-car pour tes parents
+L’atelier d’Igor
+Salle informatique pour l’école
+Diadème
+Parc pour le quartier
+Maison pour Igor
+Maison de retraite
+Piscine pour la ville
+Maison en bord de mer pour tes parents
+Île au nom de ta compagne
+Service d’hôpital pour enfants
+Université du sport
+Nouvel hôpital pour la ville
+Vélos d’entraînement pour l’équipe
+Machines de musculation
+But à capteurs
+Pluie artificielle sur le terrain
+Cuisine du diététicien
+Laboratoire d’analyse du mouvement
+Bassin de récupération
+Salle de sieste
+Pelouse chauffée
+Laboratoire de vision et de réflexes
+Terrain de tennis-ballon
+Clinique du sport à domicile
+Projecteurs de stade
+Tribune au bord du terrain
+Piste d’athlétisme couverte
+Simulateur de match
+Institut du sport
+Centre d’entraînement en bord de mer
+Centre des jeunes talents
+Écoles de foot dans tout le pays
+Fonds pour les hôpitaux
+Un stade pour ta ville natale
+Cuisinier
+Responsable médias
+Buteur
+Shake du champion
+deuxième carton jaune dans un match
+carton rouge
+quatrième carton jaune en championnat
+une affaire hors du terrain
+Montant non dévoilé
+Choisis ta célébration
+Ton joueur et sa célébration
+Tu tires les penalties
+Tu tires les coups francs
+C’est toujours le plus fort qui agit.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -27241,6 +27751,8 @@ Droga do {#}. gwiazdy|En route vers la {1a} étoile
 Do celu brakuje {#}|Encore {1} pour l’objectif
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Le troisième défi de la semaine rapporte en plus {1} et une boisson iso pour ton sac.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Chaussures „{1}” incluses. Seuls les matchs avec cette paire sont payés.
+Rzuty karne dostaniesz od {#} pkt|Tu tireras les penalties à partir de {1} points
+Rzuty wolne dostaniesz od {#} pkt|Tu tireras les coups francs à partir de {1} points
 Siła +{#}, {}|Force +{1}, {2}
 Siła −{#}|Force −{1}
 Nierozstrzygnięte {}|Défi à égalité
@@ -32436,7 +32948,7 @@ Tocca a te
 Passaggi da ricordare
 Cosa cambia?
 I tuoi numeri e a cosa servono
-La soglia dipende dalla forza della squadra. Basta eguagliarla o diventare capitano. Da 85 pt di fiducia il mister abbassa la soglia nel club di 10 pt. Per punizioni e rigori conta l’abilità Punizioni, che migliori in allenamento.
+La soglia dipende dalla forza della squadra. Basta eguagliarla o diventare capitano. Da 85 pt di fiducia il mister abbassa la soglia nel club di 10 pt. Per i rigori conta la Tecnica, per le punizioni l’abilità Punizioni. Entrambe si allenano in allenamento.
 A colloquio col mister
 Tacchetti
 Con pioggia e neve tecnica +8, velocità
@@ -34014,6 +34526,132 @@ Salvataggio di una versione più recente
 Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
 In Olanda e in Scozia questi numeri pesano un po’ meno, perché lì poche squadre forti affrontano avversarie molto più deboli.
 Chi vince il campionato gioca la Coppa Continentale, chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori.
+Schermo a tutta parete
+Studio podcast
+Collezione di palloni delle finali
+Chitarra di una rockstar
+Collezione di giochi retrò
+Grande plastico ferroviario
+Cinema sotto le stelle
+Collezione di bici dei campioni
+Parete con barriera corallina
+Squadra di e-sport
+Manoscritto di un grande scrittore
+Violino di un antico liutaio
+Parco delle sculture
+Uovo tempestato di gioielli
+La tua etichetta discografica
+Scuderia da corsa
+Mostra su di te al museo
+Satellite con il tuo nome
+Roadster
+Van di lusso
+SUV di lusso
+Auto d’epoca anni Sessanta
+Motoscafo da corsa
+Aereo da turismo
+Auto su misura
+Camion da rally
+Trimarano
+Limousine d’anteguerra
+Aereo acrobatico
+Monoposto da pista
+Elicottero di lusso
+Collezione di moto
+Nave da ricerca
+Collezione di hypercar
+Aereo per tutta la squadra
+Nave da crociera
+Terreno sul mare
+Casa di tronchi
+Appartamento per gli ospiti
+Casa del guardaboschi
+Casa con vista sul porto
+Casa con le arnie
+Casa di un celebre architetto
+Vecchia caserma dei pompieri
+Attico con giardino pensile
+Pensione in montagna
+Casa di vetro
+Vecchia stazione ferroviaria
+Ranch
+Centro commerciale
+Stabilimento termale
+Villaggio turistico
+La tua valle
+Torre con il tuo nome
+Collezione di occhiali
+Cappotto di cashmere
+Abito di seta
+Orologio da sub
+Collezione di scarpe eleganti
+Giacca firmata dai campioni
+Catena di diamanti
+Bracciale di zaffiri
+Orologio con fasi lunari
+Collezione di cappelli
+Smoking con cristalli
+Collezione di fragranze rare
+Orologio in oro bianco
+Cappotto del sarto reale
+Anello con diamante rosa
+Collezione direttamente dalla passerella
+Il tuo marchio di abbigliamento
+Museo della moda
+Gita per la classe di Zuza
+Cani guida
+Auto per la mamma
+Vacanza su un’isola per due
+Ristrutturazione del centro culturale
+Camper per i genitori
+L’officina di Igor
+Aula informatica per la scuola
+Diadema
+Parco per il quartiere
+Casa per Igor
+Casa di riposo
+Piscina per la città
+Casa al mare per i genitori
+Isola con il nome della tua compagna
+Reparto dell’ospedale pediatrico
+Università dello sport
+Nuovo ospedale per la città
+Bici da allenamento per la squadra
+Macchine per i pesi
+Porta con sensori
+Pioggia artificiale sul campo
+Cucina del dietista
+Laboratorio di analisi del movimento
+Piscina di recupero
+Sala per i sonnellini
+Campo riscaldato
+Laboratorio di vista e riflessi
+Campo da calcio-tennis
+Clinica sportiva in casa
+Riflettori da stadio
+Tribuna a bordo campo
+Pista di atletica coperta
+Simulatore di partite
+Istituto dello sport
+Centro di allenamento sul mare
+Centro giovani talenti
+Scuole calcio in tutto il paese
+Fondo per gli ospedali
+Uno stadio per la tua città natale
+Cuoco
+Responsabile media
+Bomber
+Frullato del campione
+seconda ammonizione in una partita
+cartellino rosso
+quarta ammonizione in campionato
+una questione fuori dal campo
+Cifra non rivelata
+Scegli la tua esultanza
+Il tuo giocatore e la sua esultanza
+Tiri tu i rigori
+Tiri tu le punizioni
+È sempre attivo il più forte.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -34076,6 +34714,8 @@ Droga do {#}. gwiazdy|Verso la {1a} stella
 Do celu brakuje {#}|{1?Manca:Mancano} {1} all’obiettivo
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|La terza sfida della settimana dà in più {1} e un integratore per il borsone.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Scarpe „{1}” incluse. Si pagano solo le partite con questo paio.
+Rzuty karne dostaniesz od {#} pkt|I rigori saranno tuoi da {1} punti
+Rzuty wolne dostaniesz od {#} pkt|Le punizioni saranno tue da {1} punti
 Piłka trafia do ciebie {#} metrów od bramki.|La palla ti arriva a {1} metri dalla porta.
 Piłka trafia do ciebie {#} metry od bramki.|La palla ti arriva a {1} metri dalla porta.
 Rywale doskakują, a piłka trafia do ciebie {#} metrów od bramki.|Gli avversari stringono e la palla ti arriva a {1} metri dalla porta.
@@ -39251,7 +39891,7 @@ Jouw beurt
 Passes om te onthouden
 Wat verandert dit?
 Jouw cijfers en wat ze doen
-De sterkte van het team bepaalt de drempel. Haal die, of word aanvoerder. Vanaf 85 punten vertrouwen verlaagt de trainer de drempel bij de club met 10 punten. Voor vrije trappen en penalty’s telt de vaardigheid Vrije trappen, die je op de training oefent.
+De sterkte van het team bepaalt de drempel. Haal die, of word aanvoerder. Vanaf 85 punten vertrouwen verlaagt de trainer de drempel bij de club met 10 punten. Bij strafschoppen telt Techniek, bij vrije trappen de vaardigheid Vrije trappen. Beide oefen je op de training.
 Gesprek met de trainer
 Schroefnoppen
 In regen en sneeuw techniek +8, snelheid
@@ -40829,6 +41469,132 @@ Spel uit een nieuwere versie
 De beste speler uit de competities van hetzelfde niveau in alle landen. Goals, assists, cijfers en sterniveau tellen mee, en voor keepers ook clean sheets.
 In Nederland en Schotland tellen deze cijfers iets minder zwaar, omdat een paar sterke clubs daar tegen veel zwakkere spelen.
 De kampioen speelt in de Continentale Beker en de winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker.
+Wandvullend scherm
+Podcaststudio
+Verzameling finaleballen
+Gitaar van een rockster
+Verzameling retrogames
+Enorme modelspoorbaan
+Bioscoop onder de sterren
+Verzameling fietsen van kampioenen
+Koraalrifwand
+E-sportteam
+Manuscript van een groot schrijver
+Viool van een oude meester
+Beeldenpark
+Met juwelen bezet ei
+Je eigen platenlabel
+Raceteam
+Museumtentoonstelling over jou
+Satelliet met jouw naam
+Roadster
+Luxe busje
+Luxe SUV
+Klassieker uit de jaren zestig
+Raceboot
+Sportvliegtuig
+Auto op maat
+Rallytruck
+Trimaran
+Vooroorlogse limousine
+Stuntvliegtuig
+Formulewagen
+Luxe helikopter
+Motorverzameling
+Onderzoeksschip
+Hypercarverzameling
+Vliegtuig voor het hele team
+Cruiseschip
+Stuk grond aan zee
+Blokhut
+Gastenappartement
+Boswachterswoning
+Huis met uitzicht op de haven
+Huis met bijenkasten
+Huis van een beroemde architect
+Oude brandweerkazerne
+Appartement met daktuin
+Pension in de bergen
+Glazen huis
+Oud treinstation
+Ranch
+Winkelcentrum
+Kuuroord
+Vakantiepark
+Je eigen vallei
+Toren met jouw naam
+Brillenverzameling
+Kasjmieren jas
+Zijden pak
+Duikhorloge
+Verzameling nette schoenen
+Jas met handtekeningen van kampioenen
+Diamanten ketting
+Saffieren armband
+Maanfasehorloge
+Hoedenverzameling
+Smoking met kristallen
+Verzameling zeldzame geuren
+Witgouden horloge
+Jas van de koninklijke kleermaker
+Ring met roze diamant
+Collectie rechtstreeks van de catwalk
+Je eigen kledingmerk
+Modemuseum
+Uitje voor Zuza’s klas
+Blindengeleidehonden
+Auto voor mama
+Eilandvakantie voor twee
+Renovatie van het buurthuis
+Camper voor je ouders
+Igors werkplaats
+Computerlokaal voor de school
+Diadeem
+Park voor de buurt
+Huis voor Igor
+Seniorenhuis
+Zwembad voor de stad
+Huis aan zee voor je ouders
+Eiland met de naam van je partner
+Afdeling van het kinderziekenhuis
+Sportuniversiteit
+Nieuw ziekenhuis voor de stad
+Trainingsfietsen voor het team
+Krachttoestellen
+Doel met sensoren
+Kunstregen boven het veld
+Keuken van de diëtist
+Lab voor bewegingsanalyse
+Herstelbad
+Slaapzaal voor powernaps
+Verwarmd veld
+Lab voor zicht en reactie
+Voetvolleybalveld
+Sportkliniek aan huis
+Stadionverlichting
+Tribune langs het veld
+Overdekte atletiekbaan
+Wedstrijdsimulator
+Sportinstituut
+Trainingscentrum aan zee
+Jeugdtalentencentrum
+Voetbalscholen in het hele land
+Ziekenhuisfonds
+Stadion voor je geboortestad
+Kok
+Mediamanager
+Scherpschutter
+Kampioensshake
+tweede gele kaart in een wedstrijd
+rode kaart
+vierde gele kaart in de competitie
+een kwestie buiten het veld
+Bedrag niet bekendgemaakt
+Kies je viering
+Je speler en zijn viering
+Jij neemt de strafschoppen
+Jij neemt de vrije trappen
+De sterkste is altijd actief.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -40891,6 +41657,8 @@ Droga do {#}. gwiazdy|Op weg naar ster {1}
 Do celu brakuje {#}|Nog {1} tot het doel
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|De derde opdracht van de week levert extra {1} en een sportdrank voor je tas op.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Schoenen „{1}” inbegrepen. Alleen wedstrijden op dit paar worden betaald.
+Rzuty karne dostaniesz od {#} pkt|Strafschoppen krijg je vanaf {1} punten
+Rzuty wolne dostaniesz od {#} pkt|Vrije trappen krijg je vanaf {1} punten
 Morale {#} po meczu, do poziomu {#}|Moraal {1} na de wedstrijd, tot niveau {2}
 {#}/8 finału|Achtste finale
 Awans do {#}/8 finału|Door naar de achtste finales
@@ -46138,7 +46906,7 @@ Sıra sende
 Aklında tutacağın paslar
 Bu neyi değiştirir?
 Değerlerin ve ne işe yaradıkları
-Eşiği takımın gücü belirler. Ona ulaşman ya da kaptan olman yeter. 85 güven puanından itibaren hoca kulüpteki eşiği 10 puan indirir. Frikik ve penaltıda, antrenmanda çalıştığın Frikik yeteneği belirleyicidir.
+Eşiği takımın gücü belirler. Ona ulaşman ya da kaptan olman yeter. 85 güven puanından itibaren hoca kulüpteki eşiği 10 puan indirir. Penaltılarda Teknik, serbest vuruşlarda Serbest vuruş becerisi belirleyicidir. İkisini de antrenmanda çalışırsın.
 Hocayla görüşme
 Vidalı
 Yağmurda ve karda teknik +8, hız
@@ -47716,6 +48484,132 @@ Daha yeni bir sürümün kaydı
 Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
 Hollanda ve İskoçya’da birkaç güçlü kulüp çok daha zayıf rakiplerle oynadığı için bu rakamlar biraz daha az sayılır.
 Lig şampiyonu Kıta Kupası’nda oynar, ulusal kupayı kazanan ise Kâşifler Kupası’nda önceliklidir.
+Duvar boyu ekran
+Podcast stüdyosu
+Final topları koleksiyonu
+Rock yıldızının gitarı
+Retro oyun koleksiyonu
+Dev model tren yolu
+Yıldızların altında sinema
+Şampiyonların bisikletleri
+Mercan resifi duvarı
+E-spor takımı
+Büyük bir yazarın el yazması
+Eski ustanın kemanı
+Heykel parkı
+Mücevherli yumurta
+Kendi plak şirketin
+Yarış takımı
+Müzede senin sergin
+Adını taşıyan uydu
+Roadster
+Lüks minibüs
+Lüks SUV
+Altmışlardan klasik araba
+Yarış teknesi
+Küçük uçak
+Özel yapım araba
+Ralli kamyonu
+Trimaran
+Otuzlu yıllardan limuzin
+Akrobasi uçağı
+Pist arabası
+Lüks helikopter
+Motosiklet koleksiyonu
+Araştırma gemisi
+Hiper otomobil koleksiyonu
+Tüm takım için uçak
+Yolcu gemisi
+Deniz kenarında arsa
+Kütük ev
+Misafir dairesi
+Orman bekçisinin evi
+Liman manzaralı ev
+Arılıklı ev
+Ünlü mimarın evi
+Eski itfaiye binası
+Çatı bahçeli daire
+Dağ pansiyonu
+Cam ev
+Eski tren istasyonu
+Çiftlik evi ve otlaklar
+Alışveriş merkezi
+Kaplıca tesisi
+Tatil köyü
+Kendi vadin
+Soyadını taşıyan kule
+Gözlük koleksiyonu
+Kaşmir palto
+İpek takım elbise
+Dalgıç saati
+Klasik ayakkabı koleksiyonu
+Şampiyonların imzaladığı ceket
+Elmas zincir
+Safir bilezik
+Ay evreli saat
+Şapka koleksiyonu
+Kristal işlemeli smokin
+Nadir koku koleksiyonu
+Beyaz altın saat
+Kraliyet terzisinden palto
+Pembe elmas yüzük
+Podyumdan gelen koleksiyon
+Kendi giyim markan
+Moda müzesi
+Zuza’nın sınıfı için gezi
+Rehber köpekler
+Anneme araba
+İki kişilik ada tatili
+Kültür merkezinin yenilenmesi
+Anne babana karavan
+Igor’un atölyesi
+Okula bilgisayar sınıfı
+Taç
+Mahalleye park
+Igor’a ev
+Huzurevi
+Şehre yüzme havuzu
+Anne babana deniz kenarında ev
+Sevgilinin adını taşıyan ada
+Çocuk hastanesi servisi
+Spor üniversitesi
+Şehre yeni hastane
+Takıma antrenman bisikletleri
+Ağırlık makineleri
+Sensörlü kale
+Saha üstünde yapay yağmur
+Diyetisyenin mutfağı
+Hareket analizi laboratuvarı
+Toparlanma havuzu
+Şekerleme odası
+Isıtmalı çim
+Görme ve refleks laboratuvarı
+Ayak tenisi kortu
+Evde spor kliniği
+Stadyum ışıkları
+Saha kenarında tribün
+Kapalı koşu pisti
+Maç simülatörü
+Spor enstitüsü
+Deniz kenarında antrenman tesisi
+Genç yetenekler merkezi
+Ülke genelinde futbol okulları
+Hastaneler fonu
+Memleketine stadyum
+Aşçı
+Medya yöneticisi
+Keskin nişancı
+Şampiyon içeceği
+maçta ikinci sarı kart
+kırmızı kart
+ligde dördüncü sarı kart
+saha dışı bir olay
+Bonservis açıklanmadı
+Gol sevincini seç
+Oyuncun ve gol sevinci
+Penaltıları sen atıyorsun
+Serbest vuruşları sen kullanıyorsun
+Her zaman en güçlüsü geçerlidir.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -47778,6 +48672,8 @@ Droga do {#}. gwiazdy|{1}. yıldıza doğru
 Do celu brakuje {#}|Hedefe {1} kaldı
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Haftanın üçüncü görevi ek olarak {1} ve çantana bir izotonik kazandırır.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|„{1}” krampon dahil. Yalnız bu çiftle oynanan maçlar ödenir.
+Rzuty karne dostaniesz od {#} pkt|Penaltılar {1} puandan itibaren senin
+Rzuty wolne dostaniesz od {#} pkt|Serbest vuruşlar {1} puandan itibaren senin
 Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Maç sonunda moral {1}, en çok {2} seviyesine kadar
 {#}/8 finału|Son 16 turu
@@ -53124,7 +54020,7 @@ Giliranmu
 Umpan untuk diingat
 Apa dampaknya?
 Angka-angkamu dan pengaruhnya
-Syaratnya ditentukan kekuatan tim. Cukup samakan atau jadilah kapten. Mulai 85 poin kepercayaan, pelatih menurunkan syarat di klub sebesar 10 poin. Soal tendangan bebas dan penalti, penentunya kemampuan Tendangan bebas yang kamu asah di latihan.
+Syaratnya ditentukan kekuatan tim. Cukup samakan atau jadilah kapten. Mulai 85 poin kepercayaan, pelatih menurunkan syarat di klub sebesar 10 poin. Penalti ditentukan oleh Teknik, tendangan bebas oleh kemampuan Tendangan bebas. Keduanya dilatih saat latihan.
 Bicara dengan pelatih
 Pul panjang
 Saat hujan dan bersalju teknik +8, kecepatan
@@ -54702,6 +55598,132 @@ Simpanan dari versi lebih baru
 Pemain terbaik dari liga selevel di semua negara. Yang dihitung: gol, assist, rating, dan level bintang, sedangkan untuk kiper clean sheet.
 Di Belanda dan Skotlandia, angka-angka ini bernilai sedikit lebih kecil karena beberapa klub kuat di sana melawan klub yang jauh lebih lemah.
 Juara liga bermain di Piala Kontinental, sedangkan juara piala nasional diprioritaskan masuk Piala Penjelajah.
+Layar selebar dinding
+Studio podcast
+Koleksi bola final
+Gitar bintang rock
+Koleksi gim retro
+Miniatur kereta api raksasa
+Bioskop di bawah bintang
+Koleksi sepeda para juara
+Dinding terumbu karang
+Tim esports
+Naskah penulis besar
+Biola buatan maestro kuno
+Taman patung
+Telur bertatahkan permata
+Label musik milikmu
+Tim balap
+Pameran museum tentangmu
+Satelit dengan namamu
+Roadster
+Van mewah
+SUV mewah
+Mobil klasik era enam puluhan
+Perahu motor balap
+Pesawat ringan
+Mobil pesanan khusus
+Truk reli
+Trimaran
+Limusin era tiga puluhan
+Pesawat akrobatik
+Mobil balap sirkuit
+Helikopter mewah
+Koleksi sepeda motor
+Kapal riset
+Koleksi hypercar
+Pesawat untuk seluruh tim
+Kapal pesiar
+Tanah di tepi laut
+Rumah kayu gelondong
+Apartemen tamu
+Rumah penjaga hutan
+Rumah dengan pemandangan pelabuhan
+Rumah dengan peternakan lebah
+Rumah karya arsitek ternama
+Bekas pos pemadam kebakaran
+Apartemen dengan taman atap
+Wisma di pegunungan
+Rumah kaca
+Stasiun kereta tua
+Ranch
+Pusat perbelanjaan
+Resor spa
+Desa wisata
+Lembah milikmu
+Menara dengan nama belakangmu
+Koleksi kacamata
+Mantel kasmir
+Setelan sutra
+Jam tangan selam
+Koleksi sepatu formal
+Jaket bertanda tangan para juara
+Kalung rantai berlian
+Gelang safir
+Jam tangan fase bulan
+Koleksi topi
+Tuksedo bertabur kristal
+Koleksi parfum langka
+Jam tangan emas putih
+Mantel dari penjahit kerajaan
+Cincin berlian merah muda
+Koleksi langsung dari catwalk
+Merek pakaian milikmu
+Museum mode
+Wisata untuk kelas Zuza
+Anjing pemandu
+Mobil untuk Ibu
+Liburan berdua di pulau
+Renovasi pusat kebudayaan
+Mobil kemah untuk orang tua
+Bengkel Igor
+Lab komputer untuk sekolah
+Tiara
+Taman untuk lingkungan
+Rumah untuk Igor
+Panti lansia
+Kolam renang untuk kota
+Rumah tepi laut untuk orang tua
+Pulau dengan nama pasanganmu
+Bangsal rumah sakit anak
+Universitas olahraga
+Rumah sakit baru untuk kota
+Sepeda latihan untuk tim
+Mesin beban
+Gawang bersensor
+Hujan buatan di atas lapangan
+Dapur ahli gizi
+Lab analisis gerak
+Kolam pemulihan
+Ruang tidur siang
+Rumput berpemanas
+Lab penglihatan dan refleks
+Lapangan tenis sepak bola
+Klinik olahraga di rumah
+Lampu sorot stadion
+Tribun di tepi lapangan
+Lintasan lari dalam ruangan
+Simulator pertandingan
+Institut olahraga
+Pusat latihan tepi laut
+Pusat bakat muda
+Sekolah sepak bola di seluruh negeri
+Dana rumah sakit
+Stadion untuk kota asalmu
+Koki
+Manajer media
+Penembak jitu
+Shake sang juara
+kartu kuning kedua dalam satu laga
+kartu merah
+kartu kuning keempat di liga
+masalah di luar lapangan
+Nilai tidak diungkap
+Pilih selebrasimu
+Pemain dan selebrasinya
+Kamu eksekutor penalti
+Kamu eksekutor tendangan bebas
+Yang terkuat selalu berlaku.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -54764,6 +55786,8 @@ Droga do {#}. gwiazdy|Menuju bintang ke-{1}
 Do celu brakuje {#}|Kurang {1} lagi
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Tugas ketiga pekan ini memberi tambahan {1} dan satu isotonik untuk tasmu.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Sepatu „{1}” termasuk. Hanya laga dengan sepatu ini yang dibayar.
+Rzuty karne dostaniesz od {#} pkt|Penalti jadi milikmu mulai {1} poin
+Rzuty wolne dostaniesz od {#} pkt|Tendangan bebas jadi milikmu mulai {1} poin
 Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Semangat {1} setelah laga, sampai level {2}
 {#}/8 finału|16 besar

@@ -4,7 +4,9 @@ import {rookie,sign,setup,settle,resume,skip} from './career.mjs'
 import {upcoming,leaders,division,teamData} from './world.mjs'
 import {badges,nearest,tabs43,trophiesPanel} from './stories.mjs'
 import {briefs43,briefText43,briefDone43,briefHalf43} from './brief43.mjs'
-import {brief43,offers43,takeDare43,progress43,closeDare43,titles43,pickTitle43,title43,darePanel43,chooser61} from './dare43.mjs'
+import {brief43,offers43,takeDare43,progress43,closeDare43,darePanel43,chooser61} from './dare43.mjs'
+import {names80} from './names42.mjs'
+import {readFileSync} from 'node:fs'
 import {career35,players35} from './bot35.mjs'
 const esc=s=>String(s),btn=(id,t)=>'<button data-id="'+id+'">'+t+'</button>'
 const make=(role='Napastnik',number=9,club=0)=>{const c=Object.assign(rookie('Jan Lis',role,number),{trial:4,stage:'offer',nationality:0});sign(c,club);c.event=false;c.ties[0]=60;return c}
@@ -80,11 +82,9 @@ test('1167 medals lie in ten drawers and the hidden ones keep their secret',()=>
  assert.ok(badges(c).find(b=>b.title==='Gol w debiucie').won);assert.ok(nearest(c).every(b=>!b.secret))
  assert.equal(c.feats43.poczatek,1)
 })
-test('a title is earned, chosen and stays for good',()=>{
- const c=make();assert.equal(titles43.length,15);assert.equal(title43(c),'')
- const i=titles43.findIndex(t=>t.name==='Kat derbów');assert.equal(pickTitle43(c,i),false)
- c.stakes39={derby:{played:6,won:5}};assert.ok(pickTitle43(c,i));assert.equal(title43(c),'Kat derbów')
- delete c.stakes39;assert.equal(title43(c),'Kat derbów');pickTitle43(c,i);assert.equal(title43(c),'')
+test('v92: titles under the name are gone, also from an old save',()=>{
+ const c=make();c.titles43={open:['Kat derbów'],pick:'Kat derbów'};names80(c);assert.equal(c.titles43,undefined)
+ for(const f of ['hub.mjs','dare43.mjs','fresh86.mjs','hub.template'])assert.doesNotMatch(readFileSync(new URL(f,import.meta.url),'utf8'),/titles43|title43|titlePanel/,f)
 })
 test('an old save without any of this plays on',()=>{
  const c=make();for(const k of ['brief43','briefs43','dare43','dares43','feats43','titles43'])delete c[k]

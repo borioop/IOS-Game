@@ -3,7 +3,7 @@
 // neither the energy nor the money for one. All wait for a tap, a refusal takes nothing
 // away. The drink of every day was withdrawn by the owner in v65 and stays withdrawn.
 import {account} from './world.mjs'
-import {trainingKey,sick54} from './career.mjs'
+import {trainingKey,hurt92} from './career.mjs'
 import {full35} from './growth35.mjs'
 import {drink85,bag85} from './shop.mjs'
 const cents=n=>Math.round(n*100)/100
@@ -29,7 +29,7 @@ export function double46(c,seed){
 // v62: the training of this round is done. One more is possible, for the same
 // energy. The key of the round is kept, so it can be opened once.
 export function extra62(c){
-  return c.stage==='hub'&&!c.event&&c.seed==null&&!sick54(c)&&c.trainingKey===trainingKey(c)&&c.extra62!==trainingKey(c)&&[0,1,2,3,4].some(i=>!full35(c,i))
+  return c.stage==='hub'&&!c.event&&c.seed==null&&!hurt92(c)&&c.trainingKey===trainingKey(c)&&c.extra62!==trainingKey(c)&&[0,1,2,3,4].some(i=>!full35(c,i))
 }
 export function open62(c){
   if(!extra62(c))return false

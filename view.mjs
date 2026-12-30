@@ -9,7 +9,7 @@ import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
-import {stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} from './stage89.mjs'
+import {crew92,stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} from './stage89.mjs'
 import {turn50} from './side50.mjs'
 import {noticed50,keen50} from './choice47.mjs'
 import {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
@@ -362,7 +362,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
   // A replay is the goal once more from the camera of the match, without any close-up.
   const scene=duel||calm33()||recorded?null:stage89(state,time)
-  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero||crew92(state,p))
   // After the whistle the match lets the players run out their last steps, two metres and
   // more. A dance, a head in the hands and a breath are on the spot: the camera going after
   // the runner pulled the whole pitch back under his boots. A scorer stays where the goal
@@ -1176,6 +1176,8 @@ if(typeof window!=='undefined'){
  window.addEventListener('pointerup',wake)
  // A career match opens from a tap in the hub, so the teams may walk out with sound.
  if(window.otCareer)wake()
+ // v92: a page that was read ahead starts here, still inside the tap.
+ else window.addEventListener('otstart92',wake)
  // Contacts with the ball cannot wait for a file.
  if(!window.otCareer?.muted)for(const take of [...Object.values(impacts),bank.post,bank.bar].flat())request34(take)
 }

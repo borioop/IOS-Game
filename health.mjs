@@ -22,20 +22,23 @@ export function unavailableFor(c,f){
   const h=c.health
   if(h?.injury&&(h.until===null||f.date<h.until))return h.injury+' · '+(h.until===null?'do końca sezonu':Math.max(1,Math.ceil((h.until-f.date-1)/10))+' tyg.')
   const ban=h?.bans[scope(f)]
-  if(ban)return 'Zawieszenie · pozostało spotkań: '+ban
+  if(ban)return 'Zawieszenie · '+(h.why92?.[scope(f)]?h.why92[scope(f)]+' · ':'')+'pozostało spotkań: '+ban
   // v49: a rest agreed with the coach, or a ban for something off the pitch.
   const off=c.ev49?.off
-  return off?.n>0?(off.ban?'Zawieszenie · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
+  return off?.n>0?(off.ban?'Zawieszenie · sprawa poza boiskiem · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
 }
+// v92: a ban remembers where it came from.
+export const why92=(h,key,why)=>{(h.why92??={})[key]=why}
 export function register(c,f,r){
   const h=c.health??={bans:{},yellow:0}
   const key=scope(f)
   if(r.fouls)c.log.push('Faule · '+r.fouls)
   if(r.red){
     h.bans[key]=r.yellows===2?1:2
+    why92(h,key,r.yellows===2?'druga żółta kartka w meczu':'czerwona kartka')
     c.log.push('Czerwona kartka · pauza na '+h.bans[key]+' spotk.')
   }else if(r.yellows){
-    if(key==='league'&&++h.yellow===4){h.yellow=0;h.bans[key]=1;c.log.push('Czwarta żółta kartka · mecz pauzy')}
+    if(key==='league'&&++h.yellow===4){h.yellow=0;h.bans[key]=1;why92(h,key,'czwarta żółta kartka w lidze');c.log.push('Czwarta żółta kartka · mecz pauzy')}
     else c.log.push('Żółta kartka'+(key==='league'?' · liga '+h.yellow+'/4':''))
   }
   if(r.injury){

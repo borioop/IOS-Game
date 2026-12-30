@@ -292,20 +292,23 @@ function unavailableFor(c,f){
   const h=c.health
   if(h?.injury&&(h.until===null||f.date<h.until))return h.injury+' · '+(h.until===null?'do końca sezonu':Math.max(1,Math.ceil((h.until-f.date-1)/10))+' tyg.')
   const ban=h?.bans[scope(f)]
-  if(ban)return 'Zawieszenie · pozostało spotkań: '+ban
+  if(ban)return 'Zawieszenie · '+(h.why92?.[scope(f)]?h.why92[scope(f)]+' · ':'')+'pozostało spotkań: '+ban
   // v49: a rest agreed with the coach, or a ban for something off the pitch.
   const off=c.ev49?.off
-  return off?.n>0?(off.ban?'Zawieszenie · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
+  return off?.n>0?(off.ban?'Zawieszenie · sprawa poza boiskiem · pozostało spotkań: ':'Odpoczynek · pozostało meczów: ')+off.n:''
 }
+// v92: a ban remembers where it came from.
+const why92=(h,key,why)=>{(h.why92??={})[key]=why}
 function register(c,f,r){
   const h=c.health??={bans:{},yellow:0}
   const key=scope(f)
   if(r.fouls)c.log.push('Faule · '+r.fouls)
   if(r.red){
     h.bans[key]=r.yellows===2?1:2
+    why92(h,key,r.yellows===2?'druga żółta kartka w meczu':'czerwona kartka')
     c.log.push('Czerwona kartka · pauza na '+h.bans[key]+' spotk.')
   }else if(r.yellows){
-    if(key==='league'&&++h.yellow===4){h.yellow=0;h.bans[key]=1;c.log.push('Czwarta żółta kartka · mecz pauzy')}
+    if(key==='league'&&++h.yellow===4){h.yellow=0;h.bans[key]=1;why92(h,key,'czwarta żółta kartka w lidze');c.log.push('Czwarta żółta kartka · mecz pauzy')}
     else c.log.push('Żółta kartka'+(key==='league'?' · liga '+h.yellow+'/4':''))
   }
   if(r.injury){
@@ -317,7 +320,7 @@ function register(c,f,r){
   if(r.red||r.injury)c.morale=Math.max(0,c.morale-5)
 }
 
-return {incident,scope,unavailableFor,register}
+return {incident,scope,unavailableFor,why92,register}
 })();
 modules.weather=(()=>{
 // Fixed match fronts. A sub-action in the same minute always shares the surface.
@@ -5740,7 +5743,7 @@ function tools(c,thin){
 }
 const moves=[
  ['idle','Gotowość',3.8],['run','Start i sprint',4.4],['dribble','Zwód i prowadzenie',3.2],['pass','Podanie',2.4],['drive','Mocny strzał',2.6],['curl','Strzał z rotacją',2.6],['loft','Podcięcie',2.5],['volley','Wolej',2.55],['header','Główka',2.4],['tackle','Wślizg',2.7],['miss','Po pudle',3.3],['tired','Zmęczenie',3.2],['hurt','Kontuzja',3.7],['catch','Chwyt',2.8],['parry','Parada',3.1],['tip','Nad poprzeczką',3.1],['punch','Piąstkowanie',2.8],['foot','Obrona nogą',2.55],
- ['slizg','Ślizg na kolanach'],['choragiewka','Taniec z chorągiewką'],['taniec','Taniec z drużyną'],['serce','Serce dla bliskich'],['cisza','Uciszenie trybun'],['skrzyzowane','Skrzyżowane ręce'],['skok-w-trybuny','Skok w trybuny'],['salto','Salto'],['kolyska','Kołyska']
+ ['slizg','Ślizg na kolanach'],['taniec','Taniec z drużyną'],['serce','Serce dla bliskich'],['cisza','Uciszenie trybun'],['skrzyzowane','Skrzyżowane ręce'],['skok-w-trybuny','Skok w trybuny'],['salto','Salto'],['kolyska','Kołyska']
 ].map(([id,name,duration=3.6],i)=>({id,name,duration,group:i<10?0:i<13?1:i<18?2:3}))
 const strideKeys=[[0,21,0,0],[.22,-22,0,0],[.34,-52,-27,.79],[.47,-39,-53,1.29],[.59,-8,-57,1.06],[.72,31,-44,.35],[.86,45,-17,-.12],[1,21,0,0]]
 function stride(u){
@@ -5781,7 +5784,7 @@ function solve(a,b,pole,len=31){
  return a.map((x,i)=>x+v[i]*.5+k*h[i])
 }
 function pose(id,t,opt={}){
- const run=id==='run',dr=id==='dribble',hurt=id==='hurt',running=run||dr||hurt,kick=kicks.includes(id),gk=saves.includes(id),dive=id==='parry'||id==='tip',tip=id==='tip',slide=id==='tackle',dance=id==='taniec'||id==='choragiewka'
+ const run=id==='run',dr=id==='dribble',hurt=id==='hurt',running=run||dr||hurt,kick=kicks.includes(id),gk=saves.includes(id),dive=id==='parry'||id==='tip',tip=id==='tip',slide=id==='tackle',dance=id==='taniec'
  const left=opt.leftFoot?1:-1,style=opt.style||0,size=opt.height??1,power=opt.power??.9
  const env=(a,b,c,d)=>step(a,b,t)*(1-step(c,d,t))
  const f=slide?env(.16,.84,1.48,2.52):env(.1,.83,2.65,3.24),save=env(.55,1.07,1.58,2.39),ground=dive?env(1.11,1.61,1.94,2.72):0
@@ -5919,10 +5922,13 @@ function pose(id,t,opt={}){
    if(slide)reach(s*48,s===1?-30:22,s===1?19:-58)
    if(dance){
      reach(s*50+13*b,-61+s*beat*29,23+7*s*b,f,'fist')
-     if(s>0&&id==='choragiewka')reach(58-shift,-47+8*beat,8,f,'fist')
    }
    if(id==='serce')reach(s*13,-57,37)
-   if(id==='cisza'){if(s===1)reach(0,face3[1]+24,face3[2]+30,f,'finger');else reach(-51,-32,7)}
+   if(id==='cisza'){
+     if(s===1)reach(0,face3[1]+24,face3[2]+30,f,'finger')
+     // The elbow stands out to the side, below the shoulder: the forearm is seen all the way up.
+     if(s===1)elbow=blend(elbow,[47,-42,11],f)
+     else reach(-51,-32,7)}
    if(id==='skrzyzowane'){
      // Folded arms: both forearms lie flat across the chest, one above the other.
      reach(-s*13,-37+s*5,25-s*3)
@@ -6401,7 +6407,8 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      // Running keeps the rule of the heading at the full front and back, where its arms are drawn
      // beside the shirt. Everywhere else the arm's own depth decides.
      const gait=['run','dribble','idle'].includes(p.id)||p.back>.5
-     const palm=gait&&(reverse||cos(yaw)>.8)||!l.over?armFront(yaw,l.s):l.over>0?1:0
+     // v92: the finger on the lips: the whole forearm stands in front of the shirt.
+     const palm=p.id==='cisza'&&l.s===1&&fc>-.2?p.f>.35?1:0:gait&&(reverse||cos(yaw)>.8)||!l.over?armFront(yaw,l.s):l.over>0?1:0
      const upper=()=>arm(l,0)
      const lower=()=>{arm(l,1);arm(l,2)}
      if(!over){
@@ -6559,14 +6566,18 @@ function stage89(state,time=state.time||0){
 // his own ways and takes one of them, so two goals of a match seldom look the same; the
 // match keeps nothing, the same goal always gets the same dance. A finger on the lips is
 // for a goal away from home. The hero is glad beside a partner who scored: never the same way.
-const mates91=['taniec','slizg','choragiewka','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+const mates91=['taniec','slizg','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+const roll91=(state,p,n)=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+// v92: the dance with the team is one: most of his team-mates dance where they stand.
+const crew92=(state,p)=>p!==state.hero&&p.team==='home'&&!p.gk&&state.last===state.hero&&!state.assist&&!state.pen47&&state.appearance?.joy==='taniec'&&roll91(state,p,4)<.75
 function dance91(state,p){
   const {hero,last,assist,appearance}=state,mate=last&&last!==hero?last:null
-  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'choragiewka':'taniec'
-  const roll=n=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+  if(p!==hero&&last===hero&&appearance?.joy==='taniec')return 'taniec'
+  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'skrzyzowane':'taniec'
+  const roll=n=>roll91(state,p,n)
   const id=mates91[Math.floor(roll(1)*mates91.length)]
   // Two of them come half as often.
-  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*6)]:id
+  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*5)]:id
 }
 // The player leads the camera: from the place where he stood on the screen when it set off
 // he moves in a straight line to the middle and grows evenly, whatever the camera of the
@@ -6633,7 +6644,7 @@ function reel90(frames){
   }}
 }
 
-return {joyStart89,pace89,banner90,netTime90,lead90,stage89,dance91,frame89,aside89,reel90}
+return {joyStart89,pace89,banner90,netTime90,lead90,stage89,crew92,dance91,frame89,aside89,reel90}
 })();
 modules.view=(()=>{
 const {pose:bodyPose,fieldBody,keeperBody,drawPlayer} = modules.player2d;
@@ -6647,7 +6658,7 @@ const {pose} = modules.keeper;
 const {ARENA} = modules.duel;
 const {camera31,layout31,lens31} = modules.frame31;
 const {offsideLine31} = modules.game;
-const {stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} = modules.stage89;
+const {crew92,stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} = modules.stage89;
 const {turn50} = modules.side50;
 const {noticed50,keen50} = modules.choice47;
 const {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
@@ -7000,7 +7011,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
   // A replay is the goal once more from the camera of the match, without any close-up.
   const scene=duel||calm33()||recorded?null:stage89(state,time)
-  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero||crew92(state,p))
   // After the whistle the match lets the players run out their last steps, two metres and
   // more. A dance, a head in the hands and a breath are on the spot: the camera going after
   // the runner pulled the whole pitch back under his boots. A scorer stays where the goal
@@ -7814,6 +7825,8 @@ if(typeof window!=='undefined'){
  window.addEventListener('pointerup',wake)
  // A career match opens from a tap in the hub, so the teams may walk out with sound.
  if(window.otCareer)wake()
+ // v92: a page that was read ahead starts here, still inside the tap.
+ else window.addEventListener('otstart92',wake)
  // Contacts with the ball cannot wait for a file.
  if(!window.otCareer?.muted)for(const take of [...Object.values(impacts),bank.post,bank.bar].flat())request34(take)
 }
@@ -8630,7 +8643,7 @@ function briefHalf43(b,r){
 
 return {briefs43,briefText43,briefDone43,briefHalf43}
 })();
-modules.main=(()=>{
+const go92=()=>{modules.main=(()=>{
 const {climate,windText,skyCell,skyIcon361,safe45} = modules.weather;
 const {incident} = modules.health;
 const {preparePractice} = modules.practice;
@@ -9727,4 +9740,10 @@ function frame(now){
 requestAnimationFrame(tick)
 
 return {}
-})();</script></body></html>
+})();}
+if(parent.otWarm92&&!parent.otMatch34){
+  const {w,h,venue}=parent.otWarm92
+  window.otStart92=()=>{delete window.otStart92;window.otCareer=parent.otMatch34;dispatchEvent(new Event('otstart92'));go92()}
+  setTimeout(()=>{if(window.otStart92)modules.strikeView.lawn61(document.createElement('canvas').getContext('2d'),w,h,venue)},80)
+}else go92()
+</script></body></html>

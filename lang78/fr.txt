@@ -5139,7 +5139,7 @@ Twoja kolej|À toi de jouer
 Podania do zapamiętania|Passes à retenir
 Co to zmienia?|Ça change quoi ?
 Twoje liczby i ich działanie|Tes chiffres et leur effet
-Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O wolnych i karnych decyduje umiejętność Rzuty wolne, którą ćwiczysz na treningu.|Le niveau de l’équipe fixe le seuil. Il suffit de l’égaler ou de devenir capitaine. Dès 85 pts de confiance, le coach abaisse le seuil au club de 10 pts. Les coups francs et les penalties dépendent de la qualité Coups francs, que tu travailles à l’entraînement.
+Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.|Le niveau de l’équipe fixe le seuil. Il suffit de l’égaler ou de devenir capitaine. Dès 85 pts de confiance, le coach abaisse le seuil au club de 10 pts. Les penalties dépendent de la Technique, les coups francs de la qualité Coups francs. Les deux se travaillent à l’entraînement.
 Rozmowa z trenerem|Discussion avec le coach
 Wkręty|Vissés
 W deszczu i na śniegu technika +8, szybkość|Sous la pluie et la neige, technique +8, vitesse
@@ -6765,3 +6765,129 @@ Zapis z nowszej wersji gry|Sauvegarde d’une version plus récente
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Le meilleur des championnats du même niveau, tous pays confondus. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
 W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Aux Pays-Bas et en Écosse, ces chiffres comptent un peu moins, car quelques gros clubs y affrontent des équipes bien plus faibles.
 Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Le champion joue la Coupe Continentale et le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs.
+Ekran na całą ścianę|Écran mural géant
+Studio podcastów|Studio de podcast
+Kolekcja piłek z finałów|Collection de ballons de finales
+Gitara gwiazdy rocka|Guitare d’une rock star
+Kolekcja gier retro|Collection de jeux rétro
+Wielka makieta kolejowa|Grand réseau de trains miniatures
+Kino pod gwiazdami|Cinéma sous les étoiles
+Kolekcja rowerów mistrzów|Collection de vélos de champions
+Ściana z rafą koralową|Mur de récif corallien
+Drużyna e-sportowa|Équipe d’e-sport
+Rękopis wielkiego pisarza|Manuscrit d’un grand écrivain
+Skrzypce dawnego lutnika|Violon d’un maître luthier
+Park rzeźb|Parc de sculptures
+Jajko wysadzane klejnotami|Œuf serti de joyaux
+Własna wytwórnia muzyczna|Ton propre label musical
+Zespół wyścigowy|Écurie de course
+Wystawa o tobie w muzeum|Exposition sur toi au musée
+Satelita z twoim imieniem|Satellite à ton nom
+Roadster|Roadster
+Luksusowy van|Van de luxe
+Luksusowy SUV|SUV de luxe
+Klasyk z lat sześćdziesiątych|Voiture des années soixante
+Łódź wyścigowa|Bateau de course
+Awionetka|Avion de tourisme
+Auto na zamówienie|Voiture sur mesure
+Ciężarówka rajdowa|Camion de rallye
+Trimaran|Trimaran
+Przedwojenna limuzyna|Limousine d’avant-guerre
+Samolot akrobacyjny|Avion de voltige
+Bolid z toru|Monoplace de circuit
+Luksusowy śmigłowiec|Hélicoptère de luxe
+Kolekcja motocykli|Collection de motos
+Statek badawczy|Navire de recherche
+Kolekcja hiperaut|Collection d’hypercars
+Samolot dla całej drużyny|Avion pour toute l’équipe
+Statek wycieczkowy|Paquebot de croisière
+Działka nad morzem|Terrain au bord de la mer
+Dom z bali|Maison en rondins
+Mieszkanie dla gości|Appartement d’amis
+Leśniczówka|Maison forestière
+Dom z widokiem na port|Maison avec vue sur le port
+Dom z pasieką|Maison avec des ruches
+Dom słynnego architekta|Maison d’architecte célèbre
+Dawna remiza strażacka|Ancienne caserne de pompiers
+Apartament z ogrodem na dachu|Appartement avec jardin sur le toit
+Pensjonat w górach|Auberge de montagne
+Dom ze szkła|Maison de verre
+Stary dworzec kolejowy|Ancienne gare
+Ranczo|Ranch
+Galeria handlowa|Centre commercial
+Uzdrowisko|Station thermale
+Wioska wakacyjna|Village de vacances
+Własna dolina|Ta propre vallée
+Wieża z twoim nazwiskiem|Tour à ton nom
+Kolekcja okularów|Collection de lunettes
+Kaszmirowy płaszcz|Manteau en cachemire
+Jedwabny garnitur|Costume en soie
+Zegarek dla nurków|Montre de plongée
+Kolekcja eleganckich butów|Collection de souliers
+Kurtka z podpisami mistrzów|Veste signée par des champions
+Łańcuch z diamentami|Chaîne en diamants
+Bransoleta z szafirami|Bracelet de saphirs
+Zegarek z fazami Księżyca|Montre à phases de lune
+Kolekcja kapeluszy|Collection de chapeaux
+Smoking z kryształami|Smoking orné de cristaux
+Kolekcja rzadkich zapachów|Collection de parfums rares
+Zegarek z białego złota|Montre en or blanc
+Płaszcz od królewskiego krawca|Manteau du tailleur royal
+Pierścień z różowym diamentem|Bague en diamant rose
+Kolekcja prosto z wybiegu|Collection tout droit des podiums
+Własna marka odzieżowa|Ta propre marque de vêtements
+Muzeum mody|Musée de la mode
+Wycieczka dla klasy Zuzy|Voyage pour la classe de Zuza
+Psy przewodnicy|Chiens guides
+Auto dla mamy|Voiture pour maman
+Wakacje na wyspie we dwoje|Vacances sur une île à deux
+Remont domu kultury|Rénovation de la maison de la culture
+Kamper dla rodziców|Camping-car pour tes parents
+Warsztat Igora|L’atelier d’Igor
+Pracownia komputerowa w szkole|Salle informatique pour l’école
+Diadem|Diadème
+Park na osiedlu|Parc pour le quartier
+Dom dla Igora|Maison pour Igor
+Dom seniora|Maison de retraite
+Basen dla miasta|Piscine pour la ville
+Dom nad morzem dla rodziców|Maison en bord de mer pour tes parents
+Wyspa z imieniem partnerki|Île au nom de ta compagne
+Oddział szpitala dziecięcego|Service d’hôpital pour enfants
+Uczelnia sportowa|Université du sport
+Nowy szpital dla miasta|Nouvel hôpital pour la ville
+Rowery treningowe dla drużyny|Vélos d’entraînement pour l’équipe
+Maszyny siłowe|Machines de musculation
+Bramka z czujnikami|But à capteurs
+Sztuczny deszcz nad boiskiem|Pluie artificielle sur le terrain
+Kuchnia dietetyka|Cuisine du diététicien
+Pracownia analizy ruchu|Laboratoire d’analyse du mouvement
+Basen regeneracyjny|Bassin de récupération
+Sala drzemek|Salle de sieste
+Podgrzewana murawa|Pelouse chauffée
+Pracownia wzroku i refleksu|Laboratoire de vision et de réflexes
+Kort do siatkonogi|Terrain de tennis-ballon
+Domowa klinika sportowa|Clinique du sport à domicile
+Oświetlenie stadionowe|Projecteurs de stade
+Trybuna przy boisku|Tribune au bord du terrain
+Kryta bieżnia|Piste d’athlétisme couverte
+Symulator meczu|Simulateur de match
+Instytut sportu|Institut du sport
+Ośrodek treningowy nad morzem|Centre d’entraînement en bord de mer
+Centrum młodych talentów|Centre des jeunes talents
+Szkółki w całym kraju|Écoles de foot dans tout le pays
+Fundusz dla szpitali|Fonds pour les hôpitaux
+Stadion dla rodzinnego miasta|Un stade pour ta ville natale
+Kucharz|Cuisinier
+Menedżerka mediów|Responsable médias
+Snajper|Buteur
+Shake mistrza|Shake du champion
+druga żółta kartka w meczu|deuxième carton jaune dans un match
+czerwona kartka|carton rouge
+czwarta żółta kartka w lidze|quatrième carton jaune en championnat
+sprawa poza boiskiem|une affaire hors du terrain
+Kwota nieujawniona|Montant non dévoilé
+Wybierz cieszynkę|Choisis ta célébration
+Postać i cieszynka|Ton joueur et sa célébration
+Wykonujesz rzuty karne|Tu tires les penalties
+Wykonujesz rzuty wolne|Tu tires les coups francs
+Działa zawsze najmocniejszy.|C’est toujours le plus fort qui agit.

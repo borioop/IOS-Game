@@ -75,10 +75,8 @@ export function names80(p){
   if(p.badgeNotice)p.badgeNotice=p.badgeNotice.map(name80)
   if(p.report?.earned)p.report.earned=p.report.earned.map(name80)
   if(p.log)p.log=p.log.map(l=>typeof l==='string'&&l.startsWith('Odznaki · ')?'Odznaki · '+l.slice(10).split(', ').map(name80).join(', '):l)
-  if(p.titles43){
-    p.titles43.open=(p.titles43.open||[]).map(name80)
-    if(p.titles43.pick)p.titles43.pick=name80(p.titles43.pick)
-  }
+  // v92: there are no titles under the name any more.
+  delete p.titles43
   if(p.vow52?.label)p.vow52.label=name80(p.vow52.label)
   p.names80=1
   return p
