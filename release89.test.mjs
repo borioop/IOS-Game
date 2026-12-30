@@ -2,6 +2,7 @@
 // remembers where things were put. Each test is a fault found in the review of the match.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 
 function canvas(width,height){
   const stack=[],mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]]
@@ -19,9 +20,10 @@ globalThis.Path2D??=class{}
 globalThis.document??={createElement:()=>{const c={width:0,height:0};c.getContext=()=>canvas(c.width,c.height);return c},documentElement:{lang:'pl'}}
 let now=1000
 Object.defineProperty(globalThis,'performance',{value:{now:()=>now},configurable:true})
-const {render}=await import('./view.mjs')
+const {render,captureFrame}=await import('./view.mjs')
 const {drawPlayer,fieldBody}=await import('./player2d.mjs')
 const {safe45}=await import('./weather.mjs')
+const {stage89}=await import('./stage89.mjs')
 const {create,update}=await import('./game.mjs')
 
 const [w,h]=[390,844]
@@ -150,4 +152,38 @@ test('The other players of a team look like a men\'s team: long hair, a bun or a
  assert.ok(teams.size>250,'clubs look alike: '+teams.size)
  assert.ok(count[3]<300*11*.1&&count[4]<300*11*.1&&count[5]<300*11*.1,JSON.stringify(count))
  assert.ok(count[0]+count[1]>300*11*.45,JSON.stringify(count))
+})
+// ---- v91: who steps aside for the picture of a scorer ----
+// The legs of one player from the goal on: how far they have run, how fast, when they stood.
+function legs(s,i,frames=150){
+  let way=0,was=null,top=0,last=0,arrived=null
+  for(let f=0;f<frames;f++){
+    const {zoom}=frame(s),m=captureFrame(s).poses[i][1],t=s.goalTime==null?0:s.time-s.goalTime
+    if(was!=null){way+=((m.phase||0)-was)*3;if((m.phase||0)-was>1e-4)last=t}
+    was=m.phase||0;top=Math.max(top,Math.hypot(m.vx,m.vy))
+    if(arrived==null&&stage89(s)?.ease>=1)arrived=t
+    assert.ok(zoom>0)
+  }
+  return {way,top,last,arrived}
+}
+const intoNet=s=>{Object.assign(s,{elapsed:1,cooldown:9,phase:'flight',kind:'shot'});s.keeper.x=-9;Object.assign(s.ball,{x:0,y:.4,z:.6,vx:0,vy:-24,vz:0,spin:0})}
+test('v91 whoever steps aside in front of a scorer uses his legs and stands before the camera does',()=>{
+  const s=shot(),d=s.defenders[0],i=s.players.indexOf(d)
+  Object.assign(d,{x:6.6,y:19,vx:0,vy:0});for(const p of s.defenders.slice(1))p.x=30
+  Object.assign(s.hero,{vx:0,vy:0});intoNet(s)
+  const {way,top,last,arrived}=legs(s,i)
+  assert.ok(s.finish&&arrived>1,'a goal, and the camera has come')
+  assert.ok(Math.hypot(d.x-6.6,d.y-19)<.3,'the match itself leaves him there')
+  assert.ok(way>1.5&&top>2.5,'his legs have run '+way.toFixed(2)+' m, at most '+top.toFixed(1)+' m/s')
+  assert.ok(last<arrived,'his last step at '+last.toFixed(2)+' s, the camera stops at '+arrived.toFixed(2)+' s')
+})
+test('v91 beside a partner who scored the hero makes room on his legs, not gliding in his dance',()=>{
+  const s=shot(),mate=s.mates.find(p=>!p.gk),hero=s.players.indexOf(s.hero)
+  Object.assign(mate,{x:6,y:15,vx:0,vy:0});Object.assign(s.hero,{x:6.4,y:17,vx:0,vy:0});s.last=mate;s.kicker=mate
+  for(const p of s.defenders)p.x=30
+  intoNet(s)
+  const {way,top}=legs(s,hero)
+  assert.ok(s.finish&&s.last===mate)
+  assert.ok(way>1.2&&top>2,'his legs have run '+way.toFixed(2)+' m')
+  assert.match(fs.readFileSync(new URL('./view.mjs',import.meta.url),'utf8'),/const scorer=goalFor\(p\)&&!\(scene&&p!==scene\.who&&speed>0\)/,'drawn running, not dancing')
 })

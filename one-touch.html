@@ -2760,7 +2760,15 @@ function under66(s,dt){
 // begin at once and stand before the camera has reached the scorer. They used to freeze with
 // the ball in the net and take their last steps a second later, in the middle of the close-up.
 function settle(s,dt,rate=3.2){
-  for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,rate)
+  for(const p of s.players)if(p.team!=='keeper'){
+    if(p.vx||p.vy)brake(p,dt,rate)
+    land(p,dt)
+  }
+}
+// v91: whoever went up for a header or stood in a jumping wall comes down again, whatever
+// happens to the ball meanwhile. A partner who had scored with his head celebrated in the air.
+function land(p,dt){
+  if(p.jump)p.jump=Math.max(0,p.jump-dt*(p.team==='away'?2.4:1))
 }
 
 // v74: of all partners near enough to a pass or a rebound only one runs: the one who
@@ -2802,7 +2810,7 @@ function aside74(p,b,dt){
 function move(s,dt){
   const {ball:b,hero:h,keeper:g,elapsed:t,kind:k}=s
   const stats=profile(s,["incoming","rebound"].includes(k)?"dribble":k)
-  h.jump=Math.max(0,h.jump-dt)
+  land(h,dt)
   const guard=s.guard53&&k==='incoming'
   const aim=guard?s.target?cut53to(s,stats):h:s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
   if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
@@ -2813,6 +2821,7 @@ function move(s,dt){
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*(s.guard53?.2:.06),-2.5,2.5),s.guard53?HOME53-1.6:101.8,2,6,dt)
   const goes=k==='dribble'||k==='incoming'?null:chaser74(s)
   for(const p of s.mates){
+    land(p,dt)
     if(beside74(s,p)){aside74(p,b,dt);continue}
     // Under a lofted pass the partner nearest to the drop attacks it.
     if(s.loft33&&k==='pass'&&p!==s.last&&(b.vz>0||b.z>2.3)){
@@ -6536,13 +6545,26 @@ function stage89(state,time=state.time||0){
     if(t<=0)return null
     const mate=state.last&&state.last!==hero&&state.last.team==='home'?state.last:null
     // In a jump he needs room above his head: the banner stands there.
-    const high=!mate&&!state.assist&&['salto','skok-w-trybuny'].includes(state.appearance?.joy)?{size:.27,feet:.82}:null
-    return {...shots.joy,...high,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
+    const who=mate||hero,high=['salto','skok-w-trybuny'].includes(dance91(state,who))?{size:.27,feet:.82}:null
+    return {...shots.joy,...high,kind:'joy',who,ease:glide(t/shots.joy.time),step:glide(t/shots.joy.time/.7),after:Math.max(0,t-shots.joy.time)}
   }
   const shot=state.phase==='end'&&shots[state.reaction88]
   if(!shot||state.whistle88==null)return null
   const t=time-state.whistle88-shot.start
-  return t<=0?null:{...shot,kind:state.reaction88,who:hero,ease:glide(t/shot.time),after:Math.max(0,t-shot.time)}
+  return t<=0?null:{...shot,kind:state.reaction88,who:hero,ease:glide(t/shot.time),step:glide(t/shot.time/.6),after:Math.max(0,t-shot.time)}
+}
+// v91: how a scorer celebrates. The hero in the way chosen in the career. Every partner has
+// his own ways and takes one of them, so two goals of a match seldom look the same; the
+// match keeps nothing, the same goal always gets the same dance. A finger on the lips is
+// for a goal away from home. The hero is glad beside a partner who scored: never the same way.
+const mates91=['taniec','slizg','choragiewka','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+function dance91(state,p){
+  const {hero,last,assist,appearance}=state,mate=last&&last!==hero?last:null
+  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'choragiewka':'taniec'
+  const roll=n=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+  const id=mates91[Math.floor(roll(1)*mates91.length)]
+  // Two of them come half as often.
+  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*6)]:id
 }
 // The player leads the camera: from the place where he stood on the screen when it set off
 // he moves in a straight line to the middle and grows evenly, whatever the camera of the
@@ -6568,7 +6590,8 @@ function aside89(scene,p,at=scene?.who){
   if(side?.who!==scene.who||scene.ease<side.ease)sides.set(p,side={who:scene.who,way:dx<0?-1:1})
   side.ease=scene.ease
   const near=clamp((dy+.8)/.4,0,1)*clamp(7.5-dy,0,1)
-  return side.way*Math.max(0,2.6-side.way*dx)*near*scene.ease||0
+  // v91: he is there before the camera, so his last step is over when the picture stands.
+  return side.way*Math.max(0,2.6-side.way*dx)*near*(scene.step??scene.ease)||0
 }
 // The replay is slower than the match, so most of its pictures fall between two recorded
 // ones. Every number that changed is set where it was at that moment: without it the ball
@@ -6608,7 +6631,7 @@ function reel90(frames){
   }}
 }
 
-return {joyStart89,pace89,banner90,netTime90,lead90,stage89,frame89,aside89,reel90}
+return {joyStart89,pace89,banner90,netTime90,lead90,stage89,dance91,frame89,aside89,reel90}
 })();
 modules.view=(()=>{
 const {pose:bodyPose,fieldBody,keeperBody,drawPlayer} = modules.player2d;
@@ -6622,7 +6645,7 @@ const {pose} = modules.keeper;
 const {ARENA} = modules.duel;
 const {camera31,layout31,lens31} = modules.frame31;
 const {offsideLine31} = modules.game;
-const {stage89,frame89,aside89,joyStart89,pace89,banner90,lead90} = modules.stage89;
+const {stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} = modules.stage89;
 const {turn50} = modules.side50;
 const {noticed50,keen50} = modules.choice47;
 const {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} = modules.fx;
@@ -7001,7 +7024,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   }else camera??=follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
-  const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
+  const danceOf=p=>dance91(state,p)
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
@@ -7288,7 +7311,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     const kicking=p===state.kicker&&age>=-.45&&age<(state.sideVolley?.57:.41)&&state.phase!=='aim'
     const shot=['curl','loft'].includes(state.strike)?state.strike:'drive'
     const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:state.sideVolley?'sideVolley':'volley',header:'header'})[state.kickKind]
-    const scorer=goalFor(p)
+    // Beside a partner who scored the hero makes room on his legs, not in his dance.
+    const scorer=goalFor(p)&&!(scene&&p!==scene.who&&speed>0)
     let body
     const reaction=active&&state.phase==='end'&&state.reaction88
     if(reaction){
@@ -7339,7 +7363,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     if(!active&&!p.slide&&!scorer&&!kicking&&speed===0&&!gk){
       drawStationary(c,p,body,appearance,light2d)
     }else drawPlayer(c,body,appearance,light2d)
-    if(active&&!scorer&&!reaction&&!(state.phase==='aim'&&b.z>1)&&!(scene?.ease>=1)){
+    if(active&&!goalFor(p)&&!reaction&&!(state.phase==='aim'&&b.z>1)&&!(scene?.ease>=1)){
       if(scene)c.globalAlpha=1-scene.ease
       const top=body.root[1]+body.face[1]-51+Math.sin(time*4)*4
       path([[-25,top-18],[25,top-18],[0,top+6]],'#102036')
@@ -8789,8 +8813,9 @@ function persist(s,stage){
     ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
   }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
 }
-// The name on his shirt and the dance after his goal.
-const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
+// The name on his shirt and the dance after his goal. v91: where the match is played, for
+// a partner who may hush the crowd only away from home.
+const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id,away:career.atHome===false})
 // The names of the two keepers: ours and theirs, in training twice our own.
 const gloves=()=>!practicing&&career.gloves90||career.training90&&[career.training90,career.training90]||career.clubs28?.map(c=>c.name)
 function restore(){

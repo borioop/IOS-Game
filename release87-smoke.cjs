@@ -26,7 +26,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await load(base);assert.equal(await p.locator('[data-id=todo51xnews87]').count(),0,'nothing new, no tile');assert.equal(await p.locator('.gauges67 .dot43').count(),0)
   await load(news);const tile=p.locator('[data-id=todo51xnews87]');assert.equal(await tile.count(),1);assert.equal(await p.locator('.gauges67 .dot43').count(),1);await tile.scrollIntoViewIfNeeded();await shot('szatnia')
   if(lang!=='pl')assert.doesNotMatch(await tile.innerText(),/Cieszynka|Nowa|Twój/i)
-  await tile.tap();await p.waitForTimeout(900);assert.ok(await p.locator('#part-charakter').count());assert.ok(await p.locator('mark.tag68').count()>=2);assert.ok(await p.evaluate(()=>[...document.querySelectorAll('mark.tag68')].some(m=>{const r=m.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight})),name+' the new thing is in sight');await shot('nowosc')
+  await tile.tap();await p.waitForTimeout(900);assert.ok(await p.locator('#part-wyglad .titles43+.joy39').count());assert.ok(await p.locator('mark.tag68').count()>=2);assert.ok(await p.evaluate(()=>[...document.querySelectorAll('mark.tag68')].some(m=>{const r=m.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight})),name+' the new thing is in sight');await shot('nowosc')
   await go('home');assert.equal(await p.locator('[data-id=todo51xnews87]').count(),0,'seen, so gone')
   // 2. Growth under the trainings, not in the profile.
   await go('train');assert.equal(await p.locator('#part-rozwoj').count(),1);assert.equal(await p.locator('#part-rozwoj .bars47').count(),1);await p.locator('#part-rozwoj').scrollIntoViewIfNeeded();await shot('rozwoj')

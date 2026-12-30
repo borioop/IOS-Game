@@ -2102,7 +2102,7 @@ Pierwsze wpisy pojawią się po debiucie.|Les premières lignes apparaîtront ap
 Cała kariera|Toute la carrière
 Poziom gwiazdy, zdrowie i styl gry|Niveau de star, santé et style de jeu
 Charakter|Caractère
-Osobowość, wizerunek i znaki rozpoznawcze|Personnalité, image et signes distinctifs
+Osobowość i wizerunek|Personnalité et image
 Ludzie|Entourage
 Ludzie i historia|Entourage et histoire
 Poznane osoby, obietnice i transfery|Personnes croisées, promesses et transferts
@@ -6496,7 +6496,7 @@ Pierwszy skład od|Onze de départ dès
 Jak wywalczyć miejsce?|Comment gagner ta place ?
 Umiejętności meczowe|Qualités en match
 Jak rozwijać styl gry?|Comment développer ton style de jeu ?
-Fryzura, zarost i tatuaże|Coiffure, barbe et tatouages
+Postać, tytuł i cieszynka|Joueur, titre et célébration
 Pensja, gole i umowy|Salaire, buts et contrats
 Minimum|Au moins
 wynik od 2/3|résultat dès 2/3

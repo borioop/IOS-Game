@@ -2104,7 +2104,7 @@ Los primeros registros llegarán tras el debut.
 Toda la carrera
 Nivel de estrella, salud y estilo de juego
 Carácter
-Personalidad, imagen y señas de identidad
+Personalidad e imagen
 Gente
 Gente e historia
 Gente que conociste, promesas y traspasos
@@ -6451,7 +6451,7 @@ Once inicial desde
 ¿Cómo ganarte el puesto?
 Habilidades en el campo
 ¿Cómo mejorar tu estilo de juego?
-Peinado, barba y tatuajes
+Jugador, título y celebración
 Sueldo, goles y contratos
 Mínimo
 resultado desde 2/3
@@ -8875,7 +8875,7 @@ Os primeiros registros aparecem depois da estreia.
 Carreira inteira
 Nível da estrela, saúde e estilo de jogo
 Caráter
-Personalidade, imagem e marcas pessoais
+Personalidade e imagem
 Pessoas
 Pessoas e história
 Quem você conheceu, promessas e transferências
@@ -13222,7 +13222,7 @@ Titular a partir de
 Como conquistar a vaga?
 Habilidades em campo
 Como evoluir seu estilo de jogo?
-Corte, barba e tatuagens
+Jogador, título e comemoração
 Salário, gols e contratos
 Mínimo
 resultado a partir de 2/3
@@ -15641,7 +15641,7 @@ Die ersten Einträge gibt es nach dem Debüt.
 Ganze Karriere
 Star-Level, Gesundheit und Spielstil
 Charakter
-Persönlichkeit, Image und Markenzeichen
+Persönlichkeit und Image
 Menschen
 Menschen und Geschichte
 Bekannte, Versprechen und Wechsel
@@ -19988,7 +19988,7 @@ Startelf ab
 Wie erkämpfst du dir einen Platz?
 Fähigkeiten im Spiel
 Wie entwickelst du deinen Spielstil?
-Frisur, Bart und Tattoos
+Figur, Titel und Torjubel
 Gehalt, Tore und Verträge
 Mindestens
 Ergebnis ab 2/3
@@ -22420,7 +22420,7 @@ Les premières lignes apparaîtront après tes débuts.
 Toute la carrière
 Niveau de star, santé et style de jeu
 Caractère
-Personnalité, image et signes distinctifs
+Personnalité et image
 Entourage
 Entourage et histoire
 Personnes croisées, promesses et transferts
@@ -26767,7 +26767,7 @@ Onze de départ dès
 Comment gagner ta place ?
 Qualités en match
 Comment développer ton style de jeu ?
-Coiffure, barbe et tatouages
+Joueur, titre et célébration
 Salaire, buts et contrats
 Au moins
 résultat dès 2/3
@@ -29206,7 +29206,7 @@ Le prime voci arrivano dopo l’esordio.
 Tutta la carriera
 Livello stella, salute e stile di gioco
 Carattere
-Personalità, immagine e marchi di fabbrica
+Personalità e immagine
 Persone
 Persone e storia
 Persone conosciute, promesse e trasferimenti
@@ -33553,7 +33553,7 @@ Undici titolare da
 Come ti conquisti il posto?
 Abilità in partita
 Come migliori il tuo stile di gioco?
-Capelli, barba e tatuaggi
+Giocatore, titolo ed esultanza
 Stipendio, gol e contratti
 Minimo
 risultato da 2/3
@@ -35973,7 +35973,7 @@ De eerste gegevens verschijnen na je debuut.
 Hele carrière
 Sterniveau, gezondheid en speelstijl
 Karakter
-Persoonlijkheid, imago en handelsmerken
+Persoonlijkheid en imago
 Mensen
 Mensen en historie
 Mensen die je kent, beloften en transfers
@@ -40320,7 +40320,7 @@ Basiself vanaf
 Hoe verover je een plek?
 Vaardigheden op het veld
 Hoe ontwikkel je je speelstijl?
-Kapsel, baard en tatoeages
+Speler, titel en juichmoment
 Salaris, goals en contracten
 Minimaal
 score vanaf 2/3
@@ -42812,7 +42812,7 @@ Son beş maç
 Tüm kariyer
 Yıldız seviyesi, sağlık ve oyun stili
 Karakter
-Kişilik, imaj ve imza hareketler
+Kişilik ve imaj
 İnsanlar
 İnsanlar ve geçmiş
 Tanıştığın insanlar, sözler ve transferler
@@ -47159,7 +47159,7 @@ Rotasyon sınırı
 Kadroya nasıl girersin?
 Maç yetenekleri
 Oyun stilin nasıl gelişir?
-Saç, sakal ve dövmeler
+Oyuncu, unvan ve gol sevinci
 Maaş, gol ve sözleşmeler
 En az
 en az 2/3 sonuç
@@ -49750,7 +49750,7 @@ Catatan pertama muncul setelah debutmu.
 Seluruh karier
 Level bintang, kesehatan, dan gaya main
 Karakter
-Kepribadian, citra, dan ciri khas
+Kepribadian dan citra
 Tokoh
 Tokoh dan cerita
 Orang yang kamu kenal, janji, dan transfer
@@ -54097,7 +54097,7 @@ Starting XI mulai
 Bagaimana merebut tempat?
 Kemampuan di lapangan
 Bagaimana mengembangkan gaya main?
-Rambut, jenggot, dan tato
+Pemain, gelar, dan selebrasi
 Gaji, gol, dan kontrak
 Minimal
 hasil minimal 2/3

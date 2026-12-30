@@ -185,8 +185,9 @@ function persist(s,stage){
     ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
   }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
 }
-// The name on his shirt and the dance after his goal.
-const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
+// The name on his shirt and the dance after his goal. v91: where the match is played, for
+// a partner who may hush the crowd only away from home.
+const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id,away:career.atHome===false})
 // The names of the two keepers: ours and theirs, in training twice our own.
 const gloves=()=>!practicing&&career.gloves90||career.training90&&[career.training90,career.training90]||career.clubs28?.map(c=>c.name)
 function restore(){

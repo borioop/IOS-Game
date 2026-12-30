@@ -2103,7 +2103,7 @@ Pierwsze wpisy pojawią się po debiucie.|Los primeros registros llegarán tras 
 Cała kariera|Toda la carrera
 Poziom gwiazdy, zdrowie i styl gry|Nivel de estrella, salud y estilo de juego
 Charakter|Carácter
-Osobowość, wizerunek i znaki rozpoznawcze|Personalidad, imagen y señas de identidad
+Osobowość i wizerunek|Personalidad e imagen
 Ludzie|Gente
 Ludzie i historia|Gente e historia
 Poznane osoby, obietnice i transfery|Gente que conociste, promesas y traspasos
@@ -6488,7 +6488,7 @@ Pierwszy skład od|Once inicial desde
 Jak wywalczyć miejsce?|¿Cómo ganarte el puesto?
 Umiejętności meczowe|Habilidades en el campo
 Jak rozwijać styl gry?|¿Cómo mejorar tu estilo de juego?
-Fryzura, zarost i tatuaże|Peinado, barba y tatuajes
+Postać, tytuł i cieszynka|Jugador, título y celebración
 Pensja, gole i umowy|Sueldo, goles y contratos
 Minimum|Mínimo
 wynik od 2/3|resultado desde 2/3

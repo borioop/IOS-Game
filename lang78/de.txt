@@ -2102,7 +2102,7 @@ Pierwsze wpisy pojawią się po debiucie.|Die ersten Einträge gibt es nach dem 
 Cała kariera|Ganze Karriere
 Poziom gwiazdy, zdrowie i styl gry|Star-Level, Gesundheit und Spielstil
 Charakter|Charakter
-Osobowość, wizerunek i znaki rozpoznawcze|Persönlichkeit, Image und Markenzeichen
+Osobowość i wizerunek|Persönlichkeit und Image
 Ludzie|Menschen
 Ludzie i historia|Menschen und Geschichte
 Poznane osoby, obietnice i transfery|Bekannte, Versprechen und Wechsel
@@ -6492,7 +6492,7 @@ Pierwszy skład od|Startelf ab
 Jak wywalczyć miejsce?|Wie erkämpfst du dir einen Platz?
 Umiejętności meczowe|Fähigkeiten im Spiel
 Jak rozwijać styl gry?|Wie entwickelst du deinen Spielstil?
-Fryzura, zarost i tatuaże|Frisur, Bart und Tattoos
+Postać, tytuł i cieszynka|Figur, Titel und Torjubel
 Pensja, gole i umowy|Gehalt, Tore und Verträge
 Minimum|Mindestens
 wynik od 2/3|Ergebnis ab 2/3

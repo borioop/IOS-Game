@@ -2102,7 +2102,7 @@ Pierwsze wpisy pojawią się po debiucie.|De eerste gegevens verschijnen na je d
 Cała kariera|Hele carrière
 Poziom gwiazdy, zdrowie i styl gry|Sterniveau, gezondheid en speelstijl
 Charakter|Karakter
-Osobowość, wizerunek i znaki rozpoznawcze|Persoonlijkheid, imago en handelsmerken
+Osobowość i wizerunek|Persoonlijkheid en imago
 Ludzie|Mensen
 Ludzie i historia|Mensen en historie
 Poznane osoby, obietnice i transfery|Mensen die je kent, beloften en transfers
@@ -6550,7 +6550,7 @@ Pierwszy skład od|Basiself vanaf
 Jak wywalczyć miejsce?|Hoe verover je een plek?
 Umiejętności meczowe|Vaardigheden op het veld
 Jak rozwijać styl gry?|Hoe ontwikkel je je speelstijl?
-Fryzura, zarost i tatuaże|Kapsel, baard en tatoeages
+Postać, tytuł i cieszynka|Speler, titel en juichmoment
 Pensja, gole i umowy|Salaris, goals en contracten
 Minimum|Minimaal
 wynik od 2/3|score vanaf 2/3

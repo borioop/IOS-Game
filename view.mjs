@@ -9,7 +9,7 @@ import {pose} from './keeper.mjs'
 import {ARENA} from './duel.mjs'
 import {camera31,layout31,lens31} from './frame31.mjs'
 import {offsideLine31} from './game.mjs'
-import {stage89,frame89,aside89,joyStart89,pace89,banner90,lead90} from './stage89.mjs'
+import {stage89,frame89,aside89,dance91,joyStart89,pace89,banner90,lead90} from './stage89.mjs'
 import {turn50} from './side50.mjs'
 import {noticed50,keen50} from './choice47.mjs'
 import {wake88,createFx,spawn,stepFx,drawGround,drawAir,drawBadge33,frameWobble} from './fx.mjs'
@@ -388,7 +388,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   }else camera??=follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
-  const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
+  const danceOf=p=>dance91(state,p)
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
@@ -675,7 +675,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const kicking=p===state.kicker&&age>=-.45&&age<(state.sideVolley?.57:.41)&&state.phase!=='aim'
     const shot=['curl','loft'].includes(state.strike)?state.strike:'drive'
     const action=kicking&&({shot,pass:'pass',dribble:'pass',volley:state.sideVolley?'sideVolley':'volley',header:'header'})[state.kickKind]
-    const scorer=goalFor(p)
+    // Beside a partner who scored the hero makes room on his legs, not in his dance.
+    const scorer=goalFor(p)&&!(scene&&p!==scene.who&&speed>0)
     let body
     const reaction=active&&state.phase==='end'&&state.reaction88
     if(reaction){
@@ -726,7 +727,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(!active&&!p.slide&&!scorer&&!kicking&&speed===0&&!gk){
       drawStationary(c,p,body,appearance,light2d)
     }else drawPlayer(c,body,appearance,light2d)
-    if(active&&!scorer&&!reaction&&!(state.phase==='aim'&&b.z>1)&&!(scene?.ease>=1)){
+    if(active&&!goalFor(p)&&!reaction&&!(state.phase==='aim'&&b.z>1)&&!(scene?.ease>=1)){
       if(scene)c.globalAlpha=1-scene.ease
       const top=body.root[1]+body.face[1]-51+Math.sin(time*4)*4
       path([[-25,top-18],[25,top-18],[0,top+6]],'#102036')

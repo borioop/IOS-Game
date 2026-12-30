@@ -2105,7 +2105,7 @@ Pierwsze wpisy pojawią się po debiucie.|The first entries appear after your de
 Cała kariera|Whole career
 Poziom gwiazdy, zdrowie i styl gry|Star level, health and playing style
 Charakter|Character
-Osobowość, wizerunek i znaki rozpoznawcze|Personality, image and trademarks
+Osobowość i wizerunek|Personality and image
 Ludzie|People
 Ludzie i historia|People and history
 Poznane osoby, obietnice i transfery|People you met, promises and transfers
@@ -6452,7 +6452,7 @@ Pierwszy skład od|Starting eleven from
 Jak wywalczyć miejsce?|How do you win a place?
 Umiejętności meczowe|Match skills
 Jak rozwijać styl gry?|How do you develop your playing style?
-Fryzura, zarost i tatuaże|Hairstyle, beard and tattoos
+Postać, tytuł i cieszynka|Player, title and celebration
 Pensja, gole i umowy|Wages, goals and deals
 Minimum|At least
 wynik od 2/3|score of 2/3 or more

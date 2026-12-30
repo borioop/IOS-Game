@@ -2103,7 +2103,7 @@ Pierwsze wpisy pojawią się po debiucie.|Catatan pertama muncul setelah debutmu
 Cała kariera|Seluruh karier
 Poziom gwiazdy, zdrowie i styl gry|Level bintang, kesehatan, dan gaya main
 Charakter|Karakter
-Osobowość, wizerunek i znaki rozpoznawcze|Kepribadian, citra, dan ciri khas
+Osobowość i wizerunek|Kepribadian dan citra
 Ludzie|Tokoh
 Ludzie i historia|Tokoh dan cerita
 Poznane osoby, obietnice i transfery|Orang yang kamu kenal, janji, dan transfer
@@ -6551,7 +6551,7 @@ Pierwszy skład od|Starting XI mulai
 Jak wywalczyć miejsce?|Bagaimana merebut tempat?
 Umiejętności meczowe|Kemampuan di lapangan
 Jak rozwijać styl gry?|Bagaimana mengembangkan gaya main?
-Fryzura, zarost i tatuaże|Rambut, jenggot, dan tato
+Postać, tytuł i cieszynka|Pemain, gelar, dan selebrasi
 Pensja, gole i umowy|Gaji, gol, dan kontrak
 Minimum|Minimal
 wynik od 2/3|hasil minimal 2/3

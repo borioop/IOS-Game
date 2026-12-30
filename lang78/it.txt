@@ -2102,7 +2102,7 @@ Pierwsze wpisy pojawią się po debiucie.|Le prime voci arrivano dopo l’esordi
 Cała kariera|Tutta la carriera
 Poziom gwiazdy, zdrowie i styl gry|Livello stella, salute e stile di gioco
 Charakter|Carattere
-Osobowość, wizerunek i znaki rozpoznawcze|Personalità, immagine e marchi di fabbrica
+Osobowość i wizerunek|Personalità e immagine
 Ludzie|Persone
 Ludzie i historia|Persone e storia
 Poznane osoby, obietnice i transfery|Persone conosciute, promesse e trasferimenti
@@ -6480,7 +6480,7 @@ Pierwszy skład od|Undici titolare da
 Jak wywalczyć miejsce?|Come ti conquisti il posto?
 Umiejętności meczowe|Abilità in partita
 Jak rozwijać styl gry?|Come migliori il tuo stile di gioco?
-Fryzura, zarost i tatuaże|Capelli, barba e tatuaggi
+Postać, tytuł i cieszynka|Giocatore, titolo ed esultanza
 Pensja, gole i umowy|Stipendio, gol e contratti
 Minimum|Minimo
 wynik od 2/3|risultato da 2/3

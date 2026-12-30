@@ -31,11 +31,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('nav [data-id=home]');assert.deepEqual(await lit(),[]);await p.reload();await p.waitForSelector('.home');assert.deepEqual(await lit(),[],'out after a new start too')
   // 2. A celebration, a title and a style: one dot, the chapter leads to the new thing.
   await load(news);assert.deepEqual(await lit(),['profile']);await shot('nowosc')
-  await p.tap('nav [data-id=profile]');assert.deepEqual(await lit(),[]);assert.equal(await p.locator('.jump33 .dot86[data-part=charakter]').count(),1);await check('profile');await shot('profil')
+  await p.tap('nav [data-id=profile]');assert.deepEqual(await lit(),[]);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 .dot86')].map(e=>e.dataset.part)),['wyglad','charakter'],'v91: a title and a celebration stand under the look');await check('profile');await shot('profil')
   assert.equal(await p.locator('mark.tag68').count(),3);assert.equal(await p.locator('.joy39 details[open]').count(),1);assert.equal(await p.locator('.titles43 details[open]').count(),1)
-  await p.tap('.jump33 [data-part=charakter]');await p.waitForTimeout(900);assert.equal(await p.locator('.jump33 .dot86').count(),0);await shot('charakter')
+  await p.tap('.jump33 [data-part=wyglad]');await p.waitForTimeout(900);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 .dot86')].map(e=>e.dataset.part)),['charakter']);await shot('wyglad')
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('mark.tag68').closest('button').getBoundingClientRect(),b=document.querySelector('.jump33').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return r.top>=b.bottom&&r.bottom<=n.top}),name+' the new thing is in sight')
   await p.locator('.joy39 mark').scrollIntoViewIfNeeded();await check('joys');await shot('cieszynka');await p.locator('.titles43 mark').scrollIntoViewIfNeeded();await check('titles');await shot('tytul')
+  await p.tap('.jump33 [data-part=charakter]');await p.waitForTimeout(900);assert.equal(await p.locator('.jump33 .dot86').count(),0);await shot('charakter')
   // 3. Chosen: the mark goes away from it, the two others wait until the page is left.
   await p.locator('.joy39 button:has(mark)').tap();await p.waitForTimeout(150);assert.equal(await p.locator('.joy39 mark').count(),0);assert.equal(await p.locator('mark.tag68').count(),2);assert.equal(await p.locator('.jump33 .dot86').count(),0)
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']).joy39.pick),'salto')
@@ -43,7 +44,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('nav [data-id=home]');await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),0);assert.equal(await p.locator('.joy39 details[open]').count(),0);assert.deepEqual(await lit(),[])
   // 4. Only a title, far down its list: the chapter leads to that very title.
   const one=structuredClone(news);one.seen86.joys.push('salto');one.seen86.styles=['Lider','Indywidualista'];one.titles43.open.push('Król strzelców');one.seen86.titles.push('Człowiek słowa')
-  await load(one);assert.deepEqual(await lit(),['profile']);await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),1);await p.tap('.jump33 [data-part=charakter]');await p.waitForTimeout(1100);await shot('daleki')
+  await load(one);assert.deepEqual(await lit(),['profile']);await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),1);await p.tap('.jump33 [data-part=wyglad]');await p.waitForTimeout(1100);await shot('daleki')
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('.titles43 mark').closest('button').getBoundingClientRect(),b=document.querySelector('.jump33').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return r.top>=b.bottom&&r.bottom<=n.top}),name+' the far title is in sight')
   await x.close()
  }))

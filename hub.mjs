@@ -126,7 +126,8 @@ function enter86(){
   const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys','titles','styles']
   const more=page==='shop'?now.shop:lists.some(k=>now[k].length)
   if(was){for(const k of lists)now[k]=[...new Set([...was.new[k],...now[k]])];now.shop||=was.new.shop}
-  at86={page,c,new:now,part:more?page==='shop'?'majatek':'charakter':was?.part}
+  // v91: a title and a celebration are chosen under the look, a style under the character.
+  at86={page,c,new:now,part:!more?was?.part||[]:page==='shop'?['majatek']:[...(now.joys.length+now.titles.length?['wyglad']:[]),...(now.styles.length?['charakter']:[])]}
   if(more||!was)save()
 }
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
@@ -559,11 +560,11 @@ function clubPage33(){
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
   const hero=panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())
-  return hero+clubTabs()+level62()+chapters33('Działy klubu',chapters,challenge?'cele':null)
+  return hero+clubTabs()+level62()+chapters33('Działy klubu',chapters,challenge?['cele']:null)
 }
 // VoiceOver jumps from chapter to chapter: a card inside one is a heading of the next level.
 const chapter33=([id,,name,text,body])=>'<div class="part33 tone-'+id+'" id="part-'+id+'"><div class="head33">'+sign33[id]+'<div><h2>'+name+'</h2><p>'+text+'</p></div></div>'+body.replaceAll('role="heading" aria-level="2"','role="heading" aria-level="3"')+'</div>'
-const chapters33=(label,list,hot)=>'<div class="jump33" role="navigation" aria-label="'+label+'">'+list.map(([id,name],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+(id===hot?' dot86':'')+'">'+name+(id===hot?say86:'')+'</button>').join('')+'</div>'+
+const chapters33=(label,list,hot)=>'<div class="jump33" role="navigation" aria-label="'+label+'">'+list.map(([id,name],i)=>'<button type="button" data-part="'+id+'" class="tone-'+id+(i?'':' current')+(hot?.includes(id)?' dot86':'')+'">'+name+(hot?.includes(id)?say86:'')+'</button>').join('')+'</div>'+
   list.map(chapter33).join('')
 // v63: the profile is built the same way: who the player is, the people and what every
 // number does. v87: what grows stands under the training, where it is worked on. v67: the records stand beside the
@@ -572,8 +573,8 @@ const growth87=()=>chapter33(['rozwoj','','Rozwój','Poziom gwiazdy, zdrowie i s
 function profile63(){
   enter86()
   const chapters=[
-    ['wyglad','Wygląd','Wygląd','Fryzura, zarost i tatuaże',salon48()],
-    ['charakter','Charakter','Charakter','Osobowość, wizerunek i znaki rozpoznawcze',card361(c,badge(c),starRating(c))+traitsPanel()+imagePanel38()+joyPanel39()+titlePanel43(c,at86.new.titles,tag86)],
+    ['wyglad','Wygląd','Wygląd','Postać, tytuł i cieszynka',salon48()+titlePanel43(c,at86.new.titles,tag86)+joyPanel39()],
+    ['charakter','Charakter','Charakter','Osobowość i wizerunek',card361(c,badge(c),starRating(c))+traitsPanel()+imagePanel38()],
     ['ludzie','Historia','Ludzie i historia','Poznane osoby, obietnice i transfery',people21(c)+journal25(c)+history26()+shirtsPanel48()],
     ['liczby','Liczby','Twoje liczby','Co dokładnie zmieniają w meczu i w karierze',sensePanel50()],
     ['rekordy','Rekordy','Rekordy i statystyki','Najlepsze mecze i sezony całej kariery',c.played?legacy27(c)+fold63('historia','Historia występów','Pięć ostatnich meczów',history(c)):c.world?'<p class="note63">Pierwsze wpisy pojawią się po debiucie.</p>':''],
@@ -672,7 +673,7 @@ function bar33(){
   // v87: the first chapter is current as soon as the page opens, so its dot waits for a tap
   // or until the new thing has come into sight.
   const seen=part=>{const news=[...part.querySelectorAll('mark.tag68')],low=root.querySelector('nav')?.getBoundingClientRect().top||innerHeight;return scrollY>0&&(!news.length||news.some(m=>{const r=m.getBoundingClientRect();return r.height&&r.bottom<=low&&r.top>=bar.getBoundingClientRect().bottom}))}
-  const mark=(i,tap)=>tabs.forEach((b,k)=>{if(k===i&&at86&&b.classList.contains('dot86')&&(tap||seen(parts[k]))){b.classList.remove('dot86');at86.part=null}b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
+  const mark=(i,tap)=>tabs.forEach((b,k)=>{if(k===i&&at86&&b.classList.contains('dot86')&&(tap||seen(parts[k]))){b.classList.remove('dot86');at86.part=at86.part.filter(id=>id!==b.dataset.part)}b.classList.toggle('current',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
   const line=()=>bar.getBoundingClientRect().bottom+innerHeight*.18
   spy33=()=>{
     if(performance.now()<lock)return
@@ -2194,7 +2195,7 @@ root.onclick=e=>{
   }
   else if(id==='todo51xnews87'){
     page='profile';draw()
-    const at=root.querySelector('#part-charakter mark.tag68')?.closest('button')||root.querySelector('#part-charakter')
+    const at=root.querySelector('.part33 mark.tag68')?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
     at?.scrollIntoView({block:at.id?'start':'center'});return
   }
   else if(id.startsWith('todo51x')){

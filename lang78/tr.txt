@@ -2103,7 +2103,7 @@ Pierwsze wpisy pojawią się po debiucie.|İlk kayıtlar ilk maçından sonra g�
 Cała kariera|Tüm kariyer
 Poziom gwiazdy, zdrowie i styl gry|Yıldız seviyesi, sağlık ve oyun stili
 Charakter|Karakter
-Osobowość, wizerunek i znaki rozpoznawcze|Kişilik, imaj ve imza hareketler
+Osobowość i wizerunek|Kişilik ve imaj
 Ludzie|İnsanlar
 Ludzie i historia|İnsanlar ve geçmiş
 Poznane osoby, obietnice i transfery|Tanıştığın insanlar, sözler ve transferler
@@ -6654,7 +6654,7 @@ Pierwszy skład od|İlk 11 sınırı
 Jak wywalczyć miejsce?|Kadroya nasıl girersin?
 Umiejętności meczowe|Maç yetenekleri
 Jak rozwijać styl gry?|Oyun stilin nasıl gelişir?
-Fryzura, zarost i tatuaże|Saç, sakal ve dövmeler
+Postać, tytuł i cieszynka|Oyuncu, unvan ve gol sevinci
 Pensja, gole i umowy|Maaş, gol ve sözleşmeler
 Minimum|En az
 wynik od 2/3|en az 2/3 sonuç

@@ -365,7 +365,15 @@ function under66(s,dt){
 // begin at once and stand before the camera has reached the scorer. They used to freeze with
 // the ball in the net and take their last steps a second later, in the middle of the close-up.
 function settle(s,dt,rate=3.2){
-  for(const p of s.players)if(p.team!=='keeper'&&(p.vx||p.vy))brake(p,dt,rate)
+  for(const p of s.players)if(p.team!=='keeper'){
+    if(p.vx||p.vy)brake(p,dt,rate)
+    land(p,dt)
+  }
+}
+// v91: whoever went up for a header or stood in a jumping wall comes down again, whatever
+// happens to the ball meanwhile. A partner who had scored with his head celebrated in the air.
+function land(p,dt){
+  if(p.jump)p.jump=Math.max(0,p.jump-dt*(p.team==='away'?2.4:1))
 }
 
 // v74: of all partners near enough to a pass or a rebound only one runs: the one who
@@ -407,7 +415,7 @@ function aside74(p,b,dt){
 function move(s,dt){
   const {ball:b,hero:h,keeper:g,elapsed:t,kind:k}=s
   const stats=profile(s,["incoming","rebound"].includes(k)?"dribble":k)
-  h.jump=Math.max(0,h.jump-dt)
+  land(h,dt)
   const guard=s.guard53&&k==='incoming'
   const aim=guard?s.target?cut53to(s,stats):h:s.target&&k==='incoming'?s.target:predict(h,b,.32+.43*stats.vision)
   if(s.scenario===6 && h.y<2 && Math.abs(h.x)>20)run(h,h.x*.84,3,4,stats.acceleration,dt)
@@ -418,6 +426,7 @@ function move(s,dt){
   if(s.homeKeeper)run(s.homeKeeper,clamp(b.x*(s.guard53?.2:.06),-2.5,2.5),s.guard53?HOME53-1.6:101.8,2,6,dt)
   const goes=k==='dribble'||k==='incoming'?null:chaser74(s)
   for(const p of s.mates){
+    land(p,dt)
     if(beside74(s,p)){aside74(p,b,dt);continue}
     // Under a lofted pass the partner nearest to the drop attacks it.
     if(s.loft33&&k==='pass'&&p!==s.last&&(b.vz>0||b.z>2.3)){

@@ -37,13 +37,26 @@ export function stage89(state,time=state.time||0){
     if(t<=0)return null
     const mate=state.last&&state.last!==hero&&state.last.team==='home'?state.last:null
     // In a jump he needs room above his head: the banner stands there.
-    const high=!mate&&!state.assist&&['salto','skok-w-trybuny'].includes(state.appearance?.joy)?{size:.27,feet:.82}:null
-    return {...shots.joy,...high,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
+    const who=mate||hero,high=['salto','skok-w-trybuny'].includes(dance91(state,who))?{size:.27,feet:.82}:null
+    return {...shots.joy,...high,kind:'joy',who,ease:glide(t/shots.joy.time),step:glide(t/shots.joy.time/.7),after:Math.max(0,t-shots.joy.time)}
   }
   const shot=state.phase==='end'&&shots[state.reaction88]
   if(!shot||state.whistle88==null)return null
   const t=time-state.whistle88-shot.start
-  return t<=0?null:{...shot,kind:state.reaction88,who:hero,ease:glide(t/shot.time),after:Math.max(0,t-shot.time)}
+  return t<=0?null:{...shot,kind:state.reaction88,who:hero,ease:glide(t/shot.time),step:glide(t/shot.time/.6),after:Math.max(0,t-shot.time)}
+}
+// v91: how a scorer celebrates. The hero in the way chosen in the career. Every partner has
+// his own ways and takes one of them, so two goals of a match seldom look the same; the
+// match keeps nothing, the same goal always gets the same dance. A finger on the lips is
+// for a goal away from home. The hero is glad beside a partner who scored: never the same way.
+const mates91=['taniec','slizg','choragiewka','serce','skrzyzowane','salto','skok-w-trybuny','cisza','kolyska']
+export function dance91(state,p){
+  const {hero,last,assist,appearance}=state,mate=last&&last!==hero?last:null
+  if(p===hero)return !mate&&!assist?appearance?.joy||'taniec':mate&&dance91(state,mate)==='taniec'?'choragiewka':'taniec'
+  const roll=n=>{const v=Math.sin(((state.seed||0)>>>0)*1.7e-4+(p?.number||0)*12.9898+(state.minute||0)*3.17+n*78.233)*43758.5453;return v-Math.floor(v)}
+  const id=mates91[Math.floor(roll(1)*mates91.length)]
+  // Two of them come half as often.
+  return id==='cisza'&&!appearance?.away||['kolyska','skok-w-trybuny'].includes(id)&&roll(2)<.5?mates91[Math.floor(roll(3)*6)]:id
 }
 // The player leads the camera: from the place where he stood on the screen when it set off
 // he moves in a straight line to the middle and grows evenly, whatever the camera of the
@@ -69,7 +82,8 @@ export function aside89(scene,p,at=scene?.who){
   if(side?.who!==scene.who||scene.ease<side.ease)sides.set(p,side={who:scene.who,way:dx<0?-1:1})
   side.ease=scene.ease
   const near=clamp((dy+.8)/.4,0,1)*clamp(7.5-dy,0,1)
-  return side.way*Math.max(0,2.6-side.way*dx)*near*scene.ease||0
+  // v91: he is there before the camera, so his last step is over when the picture stands.
+  return side.way*Math.max(0,2.6-side.way*dx)*near*(scene.step??scene.ease)||0
 }
 // The replay is slower than the match, so most of its pictures fall between two recorded
 // ones. Every number that changed is set where it was at that moment: without it the ball
