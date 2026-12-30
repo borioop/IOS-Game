@@ -31,7 +31,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // 2. A celebration: one dot, the chapter leads to the new thing.
   await load(news);assert.deepEqual(await lit(),['profile']);await shot('nowosc')
   await p.tap('nav [data-id=profile]');assert.deepEqual(await lit(),[]);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 .dot86')].map(e=>e.dataset.part)),['wyglad'],'a celebration stands under the look');await check('profile');await shot('profil')
-  assert.equal(await p.locator('mark.tag68').count(),1);assert.equal(await p.locator('.joy39 .joys39 button').count(),8);assert.ok(await p.locator('.joy39 .joys39 button').first().isVisible(),'v92: the choice needs no opening')
+  assert.equal(await p.locator('mark.tag68').count(),1);assert.equal(await p.locator('.joy39 .joys39 button').count(),8);assert.equal(await p.locator('.joy39 details[open]').count(),1,'a new celebration opens its list')
   await p.tap('.jump33 [data-part=wyglad]');await p.waitForTimeout(900);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.jump33 .dot86')].map(e=>e.dataset.part)),[]);await shot('wyglad')
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('mark.tag68').closest('button').getBoundingClientRect(),b=document.querySelector('.jump33').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return r.top>=b.bottom&&r.bottom<=n.top}),name+' the new thing is in sight')
   await p.locator('.joy39 mark').scrollIntoViewIfNeeded();await check('joys');await shot('cieszynka')
@@ -40,7 +40,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.locator('.joy39 button:has(mark)').tap();await p.waitForTimeout(150);assert.equal(await p.locator('.joy39 mark').count(),0);assert.equal(await p.locator('mark.tag68').count(),0);assert.equal(await p.locator('.jump33 .dot86').count(),0)
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1']).joy39.pick),'salto')
   if(lang!=='pl')assert.doesNotMatch(await p.locator('nav').textContent()+await p.locator('.jump33').textContent()+(await p.locator('mark').allTextContents()).join(),/Nowe/)
-  await p.tap('nav [data-id=home]');await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),0);assert.deepEqual(await lit(),[])
+  await p.tap('nav [data-id=home]');await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),0);assert.equal(await p.locator('.joy39 details[open]').count(),0);assert.deepEqual(await lit(),[])
   // 4. The tile of the locker room leads to the new celebration.
   await load(news);await p.locator('[data-id=todo51xnews87]').tap();await p.waitForTimeout(900)
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('.joy39 mark.tag68').getBoundingClientRect();return r.top>0&&r.bottom<innerHeight}),name+' the tile leads to it');await shot('kafel')

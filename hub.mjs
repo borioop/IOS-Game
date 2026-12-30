@@ -455,7 +455,7 @@ function joyPanel39(){
  const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0,news=at86?.new.joys||[]
  return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','cast24','<span>'+now.gain+' · raz na mecz</span>')+
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
-  '<h4 class="pick92">Wybierz cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></h4><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></section>'
+  '<details'+(news.length?' open':'')+'><summary class="pick92">Wybierz cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
 }
 // v47: how hard to run and which boots to wear, chosen in the briefing.
 const efforts47=[['low','Niskie','Mniej okazji i wolniejszy bieg, energia −35%'],['medium','Średnie','Zwykła liczba okazji i zwykły wysiłek'],['high','Wysokie','Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%']]

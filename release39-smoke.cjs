@@ -50,7 +50,7 @@ const fs=require('node:fs')
   await snap('home')
   if(height>width)assert.ok(await p.evaluate(()=>innerWidth<341&&!!document.querySelector('.n5x64')||document.documentElement.scrollHeight<=innerHeight+1),'home fits')
   // Celebrations: choose one of the earned, the rest say how to earn them.
-  await p.tap('[data-id=profile]');await p.locator('.joy39').scrollIntoViewIfNeeded();await p.waitForTimeout(300)
+  await p.tap('[data-id=profile]');assert.equal(await p.locator('.joy39 details[open]').count(),0);await p.locator('.joy39 summary').tap();await p.locator('.joy39').scrollIntoViewIfNeeded();await p.waitForTimeout(300)
   await snap('joys','.joy39')
   assert.deepEqual(await fits('.joy39'),good)
   assert.equal(await p.locator('.joys39 button:disabled').count(),5)
