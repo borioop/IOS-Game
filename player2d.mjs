@@ -39,6 +39,7 @@ function stride(u){
  return lerp(a[j],b[j],ease(x))+h*x*(1-x)*((1-x)*m-x*n)
  })
 }
+const star89=[...Array(10)].map((_,i)=>[cos(i*PI/5-PI/2)*(i%2?1.5:3.5),sin(i*PI/5-PI/2)*(i%2?1.5:3.5)])
 const looks={skin:'#d58e58',hair:'#251d2a',cut:1,beard:0,ink:[],shirt:'#1258d9',trim:'#ffce20',pants:'#102659',number:1,name:'',build:1}
 const kicks=['pass','drive','curl','loft','volley'],saves=['catch','parry','tip','punch','foot']
 // Coordinates are anatomical lateral / vertical / forward. Project once per joint.
@@ -511,7 +512,12 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    at(...neck,lean)
    const collar=lerp(4,16,step(-.8,.7,fc))
    line([[-9,-6],[-10,collar*.56],[0,collar],[10,collar*.56],[9,-6]],D,1.8,skin)
-   if(ink.includes(2))line([[-7,collar-12],[0,collar-8],[7,collar-12],[0,collar-4]],null,0,D)
+   // A star on one side and three short strokes on the other: a V in the middle read as a collar.
+   if(ink.includes(2)){
+     const x=lerp(-1,-5.4,fc),y=collar-9.4
+     line(star89.map(([a,b])=>[x+a,y+b]),null,0,D)
+     for(let i=0;i<3;i++)line([[3+i*2.1,collar-7-i*.9],[4.4+i*2.1,collar-11.4-i*.6]],D,1.1)
+   }
    line([[-12,collar*.5],[0,collar],[12,collar*.5]],trim,4)
    restore()
  }
