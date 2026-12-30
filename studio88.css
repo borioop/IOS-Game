@@ -61,7 +61,7 @@ main.pitch87[data-page=profile] .jump33 button{min-width:44px;flex:1 0 auto;widt
 .picks88[data-list=cut] button{flex:0 0 27%;scroll-snap-align:start}
 }
 /* Phones just above that height with a notch: a two-line name must not push Apply under the menu. */
-@media(min-height:766px) and (max-height:820px) and (max-width:739px){.studio88{--rest:calc(23svh + 359px)}}
+@media(min-height:766px) and (max-height:820px) and (max-width:739px){.studio88{--rest:calc(23svh + 359px)}.studio88 .field88{min-height:clamp(202px,calc(100svh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),410px)}}
 @media(max-height:700px){.studio88{--rest:418px}.picks88 canvas{max-height:34px}.picks88[data-list=ink] canvas{max-height:44px}.identity88{padding-top:6px;gap:1px}.tabs88 button{font-size:15px}}
 @media(max-width:380px){.picks88 span{letter-spacing:-.2px}}
 @media(max-width:372px){
