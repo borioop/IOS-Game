@@ -1,0 +1,53 @@
+# How long a frame of the match takes in the WebKit of an iPhone, several versions side by side.
+# No build of the app: Safari of the simulator opens the drawing code itself.
+name: Pace
+on:
+  push:
+    paths: ['pace/**', '.github/workflows/pace.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pace-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [xcode-27, macos-26]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 25
+    steps:
+      - name: Versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q repo && cd repo
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}"
+          git sparse-checkout set --no-cone '/*.mjs' '/pace/' '/assets/*.woff2'
+          git fetch -q --depth 1 --filter=blob:none origin ${{ github.sha }} && git checkout -q FETCH_HEAD
+          mkdir ../web
+          while read -r name sha; do
+            [ "$sha" = HEAD ] && sha=${{ github.sha }}
+            git fetch -q --depth 1 --filter=blob:none origin "$sha"; git worktree add -q --no-checkout "../web/$name" "$sha"
+            (cd "../web/$name" && git sparse-checkout set --no-cone '/*.mjs' '/assets/*.woff2' && git checkout -q)
+            # A version may bring files of its own that replace those of the commit.
+            [ -d "pace/$name" ] && cp pace/$name/* "../web/$name/"
+            cp pace/bench.html "../web/$name/"
+          done < pace/versions.txt
+          ls ../web
+      - name: Measure
+        run: |
+          phone="$(xcrun simctl list devices available | grep -E '^ +iPhone 17 \(' | tail -1 | grep -oE '[0-9A-F-]{36}' || true)"
+          [ -n "$phone" ] || phone="$(xcrun simctl list devices available | grep -E '^ +iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}')"
+          xcrun simctl boot "$phone" 2>/dev/null || true; xcrun simctl bootstatus "$phone" | tail -1
+          sleep 20
+          python3 repo/pace/server.py web & sleep 1
+          order=$(cut -d' ' -f1 repo/pace/versions.txt | paste -sd, -); first=${order%%,*}
+          for round in 1 2; do
+            : > web/result.txt
+            xcrun simctl openurl booted "http://127.0.0.1:8000/$first/bench.html?go=$order"
+            for i in $(seq 420); do grep -q koniec web/result.txt && break; sleep 1; done
+            echo "== runda $round"; cat web/result.txt
+          done
+          grep -q koniec web/result.txt

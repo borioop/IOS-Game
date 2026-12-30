@@ -1,0 +1,97 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:B;src:url(assets/barlow-condensed-latin-800-italic.woff2)}body{margin:0;font-family:B}canvas{position:fixed;inset:0}</style><body>x<canvas id=cv></canvas>
+<script type=module>
+const real=performance.now.bind(performance);let virt=1000;performance.now=()=>virt
+window.realNow=real
+const v=await import('./view.mjs'),g=await import('./game.mjs'),m=await import('./match.mjs')
+await document.fonts.load('13px B')
+window.lib={v,g,m,real,set(t){virt=t},get(){return virt}}
+const W={rain:{sky:'rain',hour:'Zachód',wind:4,label:'Deszcz'},snow:{sky:'snow',hour:'Rano',wind:3,label:'Śnieg'},night:{sky:'clear',hour:'Noc',wind:1,label:'Noc'},day:{sky:'clear',hour:'Rano',wind:1,label:'Pogodnie'}}
+window.kit={home:'#286be5',homeTrim:'#ffffff',away:'#ebefff',awayTrim:'#304060',styles:[0,1]}
+window.make=(kind,weather='day',from=5)=>{
+ const s=m.generate(m.seedFor(kind,from));s.kit=window.kit;s.weather=W[weather];s.wind=0;s.ball.surface=s.weather;s.feed=[];s.vision50=.7
+ s.appearance={name:'Kowalski',joy:window.joy||'slizg',skin:'#b16846',hair:'#1f1923',cut:1,beard:2,ink:[0,1,2,3],boots:'#ff3158',bands:true}
+ return s}
+// scenes: returns {state, step()} ; step advances 1/60 s
+window.scenes={
+ stoja(w){const s=make('corner',w);return {s}},                      // corner before the kick
+ rozny(w){const s=make('corner',w);g.act(s,{kind:'pass',angle:Math.atan2(33,0)*.98,power:.8,lift:.6,timing:1});return {s}},
+ wolny(w){const s=make('free',w);return {s}},
+ wolnyStrzal(w){const s=make('free',w);g.act(s,{kind:'shot',angle:Math.atan2(-s.ball.x,s.ball.y),power:.95,lift:.5,spin:.5,timing:1});return {s}},
+ gra(w){const s=make('shot',w,9);s.players.forEach((p,i)=>{p.rx=p.x;p.ry=p.y;p.i=i});return {s,run:true}},
+ radosc(w){const s=make('corner',w);s.phase='end';s.finish='Gol!';s.last=s.mates[0];s.goalTime=0;s.elapsed=.2;s.score=[1,0];s.ball.inNet=true;s.ball.y=-1;s.ball.x=1;s.ball.z=.3;s.gone=false;s.players.forEach((p,i)=>{p.rx=p.x;p.ry=p.y;p.i=i});s.hero.rx=3;s.hero.ry=7;return {s,run:true,slow:.35}},
+ powtorka(w){const q=scenes.rozny(w),s=q.s,l=[];for(let i=0;i<70;i++){virt+=1000/60;g.update(s,1/120);g.update(s,1/120);v.render(x,VW,VH,s,()=>{});l.push(v.captureFrame(s))}return {s,clips:l}},
+ drybling(w){const s=make('dribble',w);s.playing=true;return {s,duel:true,name:'drybling',w}},
+}
+let cv=document.querySelector('#cv'),x
+window.size=(w,h,r)=>{cv.width=w*r;cv.height=h*r;cv.style.width=w+'px';cv.style.height=h+'px';x=cv.getContext('2d',{willReadFrequently:!!window.soft});x.setTransform(r,0,0,r,0,0);window.VW=w;window.R=r;window.VH=h}
+window.step=step;function step(q,i){if(q.clips)return
+ const s=q.s
+ if(q.run){s.time+=1/60;const t=i/60;for(const p of s.players){if(p===s.keeper)continue;const k=(q.slow||1)*5;const a=t*1.1+p.i*1.7;p.x=p.rx+k*.9*Math.sin(a);p.y=Math.max(1.5,p.ry+k*.9*Math.cos(a))}}
+ else{
+  if(q.duel){s.target={x:3*Math.sin(i/25),y:17+3*Math.cos(i/31)};if(s.phase!=='run'){Object.assign(q,scenes[q.name](q.w))}}
+  for(let k=0;k<2;k++)if(!q.duel||q.s.phase==='run')g.update(q.s,1/120)}}
+window.draw=draw;function draw(q,i){if(q.clips){const f=q.clips[Math.min(q.clips.length-1,Math.floor(i*.65))];v.render(x,VW,VH,f.state,null,f)}else v.render(x,VW,VH,q.s,()=>{})}
+window.run=(name,w,n=90,{mode='js',reps=4,skip=8}={})=>{
+ const R=window.R,best=[]
+ let phase,spare=0
+ for(let k=0;k<reps;k++){const q=scenes[name](w)
+ for(let i=0;i<n;i++){
+  virt+=1000/60;step(q,i)
+  const a=real();draw(q,i);if(mode==='all')x.getImageData(0,0,1,1);const b=real()
+  if(mode==='js'){cv.width=cv.width;x.setTransform(R,0,0,R,0,0)}
+  if(i>=skip)best[i-skip]=Math.min(best[i-skip]??1e9,b-a)}
+ phase=q.s.phase}
+ const l=best.slice().sort((a,b)=>a-b)
+ return {med:+l[l.length>>1].toFixed(2),p95:+l[Math.floor(l.length*.95)].toFixed(2),max:+l.at(-1).toFixed(2),phase}}
+window.ops=(name,w,n=60,only)=>{
+ const P=CanvasRenderingContext2D.prototype,cnt={},own={},keep={}
+ for(const k of ['save','restore','clip','fill','stroke','fillText','strokeText','createLinearGradient','createRadialGradient','drawImage','fillRect','translate','rotate','scale']){own[k]=P[k];P[k]=function(...a){cnt[k]=(cnt[k]||0)+1;return own[k].apply(this,a)}}
+ const Q=Path2D;window.Path2D=class extends Q{constructor(...a){super(...a);cnt.Path2D=(cnt.Path2D||0)+1}}
+ const ce=document.createElement;document.createElement=function(t){if(t==='canvas')cnt.newCanvas=(cnt.newCanvas||0)+1;return ce.call(document,t)}
+ const q=scenes[name](w)
+ for(let i=0;i<n;i++){virt+=1000/60;step(q,i);if(i===8)for(const k in cnt)delete cnt[k];draw(q,i)}
+ for(const k in own)P[k]=own[k];window.Path2D=Q;document.createElement=ce
+ for(const k in cnt)cnt[k]=Math.round(cnt[k]/(n-8)*10)/10
+ return cnt}
+window.shot=(name,w,n)=>{const q=scenes[name](w);for(let i=0;i<n;i++){virt+=1000/60;step(q,i);v.render(x,VW,VH,q.s,()=>{})}return cv.toDataURL('image/png')}
+window.ready=true
+// ---- the measurement itself: a phone runs it alone and sends the numbers back
+const say=o=>fetch('/result',{method:'POST',body:JSON.stringify(o)})
+const P=CanvasRenderingContext2D.prototype,own={}
+for(const k of ['clip','stroke','fill','fillText','strokeText','createLinearGradient','createRadialGradient','drawImage'])own[k]=P[k]
+const fs=Object.getOwnPropertyDescriptor(P,'fillStyle'),flat=()=>({c:null,addColorStop(o,c){this.c??=c}})
+const cuts={
+ wszystko(){},
+ bezClip(){P.clip=()=>{}},
+ bezGradientow(){P.createLinearGradient=flat;Object.defineProperty(P,'fillStyle',{...fs,set(v){fs.set.call(this,v?.addColorStop&&v.c?v.c:v)}})},
+ bezObrysow(){P.stroke=()=>{}},
+ bezNapisow(){P.fillText=P.strokeText=()=>{}},
+ bezObrazkow(){P.drawImage=()=>{}},
+ bezZawodnikow(){window.nobody=true}
+}
+const heal=()=>{Object.assign(P,own);Object.defineProperty(P,'fillStyle',fs);window.nobody=false}
+const next=()=>new Promise(r=>requestAnimationFrame(r))
+// The time from asking for a picture to having its first dot: the drawing of the graphics process is in it.
+async function cost(scene,w,n,times){
+ const q=scenes[scene](w),l=[],js=[]
+ for(let i=0;i<n;i++){await next();virt+=1000/60;step(q,i);const a=real();for(let k=0;k<times;k++)draw(q,i);const b=real();x.getImageData(0,0,1,1);l.push(real()-a);js.push(b-a)}
+ l.sort((a,b)=>a-b);js.sort((a,b)=>a-b);return [l[l.length>>1]/times,l[Math.floor(l.length*.9)]/times,js[js.length>>1]/times].map(v=>+v.toFixed(2))}
+// The pace the player sees: one picture for every refresh of the screen.
+async function pace(scene,w,n){
+ const q=scenes[scene](w),l=[];let last=0
+ for(let i=0;i<n;i++){const t=await next();if(last)l.push(t-last);last=t;virt+=1000/60;step(q,i);draw(q,i)}
+ l.sort((a,b)=>a-b);return [l[l.length>>1],l[Math.floor(l.length*.9)]].map(v=>+v.toFixed(1))}
+const query=new URLSearchParams(location.search)
+if(query.has('go')){try{
+ size(innerWidth,innerHeight,2)
+ const name=location.pathname.split('/')[1],out={wersja:name,ekran:[innerWidth,innerHeight]}
+ for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja'])out['tempo '+s]=await pace(s,'night',100)
+ await say(out)
+ for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
+ for(const s of ['rozny','gra'])for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:s,[k]:await cost(s,'night',24,1)})}
+ heal()
+}catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}
+ const list=query.get('go').split(','),i=list.indexOf(location.pathname.split('/')[1])
+ if(list[i+1])location.href='/'+list[i+1]+'/bench.html?go='+query.get('go');else await say({koniec:true})
+}
+</script>
