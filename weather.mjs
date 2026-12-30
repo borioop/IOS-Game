@@ -173,9 +173,9 @@ function snowCover(){
  }
  return frost
 }
-export function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
+export function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now(),rings=true){
  if(!env)return
- const {sky,hour}=env,t=stamp/1000
+ const {sky,hour}=env
  const snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
  c.save()
  c.beginPath();c.rect(-w,horizon,3*w,2*h);c.clip()
@@ -211,12 +211,23 @@ export function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now(
        const r=(.2+b)*(3+4*Math.sin(i+k)+5)
        c.fillRect(x-r+4*Math.cos(k+i),y+k*1.6,2*r,.9)
      }
-     if(sky!=='wet'){
-       const age=(t*(sky==='storm'?2.4:1.55)+i*.473)%1
-       c.strokeStyle='rgba(195,236,255,'+(.45*(1-age))+')'
-       c.lineWidth=.85;c.beginPath();c.ellipse(x,y,age*(4+7*b),age*(1+3*b),0,0,Math.PI*2);c.stroke()
-     }
    }
+ }
+ c.restore()
+ if(rings)splashes90(c,w,h,env,horizon,project,duel,stamp)
+}
+// Rings of the rain on the grass. They live on when the pitch under them is a copied picture.
+export function splashes90(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
+ const sky=env?.sky
+ if(sky!=='rain'&&sky!=='storm')return
+ c.save();c.lineWidth=.85
+ for(let i=1;i<=(duel?44:430);i++){
+   const a=(i*.618034)%1,b=(i*i*.41721)%1
+   const [x,y]=project?project((a-.5)*(duel?12:68),duel?6+b*20:b*105):[w*a,horizon+(h-horizon)*b]
+   if(y<horizon||y>h||x<0||x>w)continue
+   const age=(stamp/1000*(sky==='storm'?2.4:1.55)+i*.473)%1
+   c.strokeStyle='rgba(195,236,255,'+(.45*(1-age))+')'
+   c.beginPath();c.ellipse(x,y,age*(4+7*b),age*(1+3*b),0,0,Math.PI*2);c.stroke()
  }
  c.restore()
 }

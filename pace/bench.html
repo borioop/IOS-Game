@@ -99,13 +99,14 @@ if(query.has('go')){try{
  const name=location.pathname.split('/')[1],out={wersja:name,ekran:[innerWidth,innerHeight]}
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','powtorka'])out['tempo '+s]=await pace(s,'night',100)
  out['tempo zblizenie']=await pace('radosc','night',60,50)
+ out['tempo stoi']=await pace('radosc','night',60,72)
  await say(out)
- await say({wersja:name,scena:'zblizenie',koszt:await cost('radosc','night',40,1,50)})
+ for(const [n,w,f] of [['zblizenie','night',50],['droga','night',22],['stoi','night',72],['droga deszcz','rain',22],['stoi deszcz','rain',72]])await say({wersja:name,scena:n,koszt:await cost('radosc',w,36,1,f)})
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','powtorka','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
  // What it looks like there: the close-up, small enough for the log.
  if(name==='gra'){const q=scenes.radosc('night');for(let i=0;i<72;i++){virt+=1000/60;step(q,i);draw(q,i)}
   const z=document.createElement('canvas');z.width=z.height=560;z.getContext('2d').drawImage(cv,cv.width-620,cv.height*.4,620,620,0,0,560,560);await say({wersja:name,obraz:z.toDataURL('image/jpeg',.72)})}
- for(const k of ['bezWypelnien','samBohater']){heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
+ for(const k of ['bezWypelnien','samBohater']){heal();cuts[k]();await say({wersja:name,scena:'stoi',[k]:await cost('radosc','night',30,1,72)})}
  heal()
  heal()
 }catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}

@@ -1,5 +1,5 @@
 import {pose as bodyPose,fieldBody,keeperBody,drawPlayer} from './player2d.mjs'
-import {sceneLight,turf,precipitation,safe45} from './weather.mjs'
+import {sceneLight,turf,splashes90,precipitation,safe45} from './weather.mjs'
 import {bank} from './sounds.mjs'
 import {approved} from './approved.mjs'
 import {stadiumMix,recordings,impacts,impactKey} from './stadiumAudio.mjs'
@@ -263,6 +263,10 @@ const goalSpot89=new WeakMap()
 const SLIDE=1.5
 // Where the player of a close-up was on the screen when the camera set off.
 const entry90=new WeakMap()
+// Where the camera of the match stood at that moment.
+const held90=new WeakMap()
+// The pitch under a close-up that stands still.
+const rest90={}
 // The darker edges of a close-up, painted once: a gradient over the whole screen in every
 // picture is dear on a phone, a small image stretched over it is nearly free.
 let edges90=null
@@ -330,7 +334,6 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
   // A replay is the goal once more from the camera of the match, without any close-up.
   const scene=duel||calm33()||recorded?null:stage89(state,time)
-  if(scene)focusTarget=0
   const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
   // After the whistle the match lets the players run out their last steps, two metres and
   // more. A dance, a head in the hands and a breath are on the spot: the camera going after
@@ -346,8 +349,16 @@ export function render(c,w,h,state,overlay,recorded=null) {
     return {x:at.x+dx*k,y:at.y+dy*k}
   }
   const {wing,...aim31}=camera31(state,w,h)
-  if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
-  const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
+  // While the picture glides to one player the camera of the match stands still: only its
+  // place along the pitch goes with the glide. Going on after the ball and a runner nobody
+  // sees any more, it pulled the grass under a man who stands.
+  let camera=recorded?.camera
+  if(!camera&&scene&&cam){
+    let from=held90.get(state)
+    if(from?.kind!==scene.kind)held90.set(state,from={kind:scene.kind,offset:cam.offset})
+    cam.offset=from.offset+(clamp(spot(scene.who).y-19,0,80)-from.offset)*scene.ease
+    camera=cam
+  }else camera??=follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
   const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
@@ -411,7 +422,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     for(let i=1;i<= (duel?44:760);i++){
       const ax=((i*.618034)%1-.5)*(duel?12:68),ay=duel?6+i*i*.413%20:i*i*.41721%105
       const [x,y]=project(ax,ay)
-      if(y<-25||y>h+25||x<-25||x>w+25)continue
+      if(y<-25||y>h+25||x<-25||x>w+25||unseen([[x,y]],20))continue
       const r=Math.abs(project(ax+.25+i%7*.072,ay)[0]-x)
       for(let k=0;k<14;k++){
         const j=i*47+k*13
@@ -744,60 +755,87 @@ export function render(c,w,h,state,overlay,recorded=null) {
     c.scale(push88,push88)
   }
   const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
-  // Continue the horizon beyond the transformed layer, including camera shake.
-  c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
-  c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
-  c.drawImage(stadium,w*2-1,0,1,h*2,w,0,w,h)
-  if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
-  else c.drawImage(stadium,0,0,w,h)
-  c.fillStyle='#0b624e'
-  c.fillRect(-w,h,w*3,h)
-  c.lineCap=c.lineJoin='round'
-  for(let i=0;i<110;i+=9){
-    if(i<offset-40||i>offset+60)continue
-    pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
-  }
-  c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
-  c.fillRect(0,edge-scroll,w,top-edge)
-  sceneLight(c,w,h,state.weather,false,now)
-  wornGrass()
-  turf(c,w,h,state.weather,edge-scroll,project,false,now)
-  // Keep the luminous fascia legible even when the stand is in mist.
-  const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
-  if(edge-scroll>=fascia){
-    c.globalAlpha=.88
-    c.drawImage(stadium,0,(edge-fascia)*2,w*2,fascia*2,0,(edge-fascia-scroll)*h/(h-scroll),w,fascia*h/(h-scroll))
-    c.globalAlpha=1
-  }
   const chalk=state.weather?.sky==='snow'?'#305870bf':'#eeffefc9',lw=clamp(zoom*.095,1.3,3)
-  pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
-  if(offset>0){
-    pitch([[-34,52.5],[34,52.5]],chalk,lw)
-    pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
-    oval(...project(0,52.5),lw*1.6,lw,chalk)
-  }
-  if(offset>40){
+  // Far marks on the grass are looked for only where the close-up shows them.
+  const seen90=scene?(x,y)=>{const q=project(x,y);return unseen([q],20)?[-1e4,-1e4]:q}:project
+  // Everything that lies still under the players: the stand, the light, the grass and the lines.
+  function lawn90(rings){
+    const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
+    // Continue the horizon beyond the transformed layer, including camera shake.
+    c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
+    c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
+    c.drawImage(stadium,w*2-1,0,1,h*2,w,0,w,h)
+    if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
+    else c.drawImage(stadium,0,0,w,h)
+    c.fillStyle='#0b624e'
+    c.fillRect(-w,h,w*3,h)
+    c.lineCap=c.lineJoin='round'
+    for(let i=0;i<110;i+=9){
+      if(i<offset-40||i>offset+60)continue
+      pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
+    }
+    c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
+    c.fillRect(0,edge-scroll,w,top-edge)
+    sceneLight(c,w,h,state.weather,false,now)
+    wornGrass()
+    turf(c,w,h,state.weather,edge-scroll,seen90,false,now,rings)
+    // Keep the luminous fascia legible even when the stand is in mist.
+    const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
+    if(edge-scroll>=fascia){
+      c.globalAlpha=.88
+      c.drawImage(stadium,0,(edge-fascia)*2,w*2,fascia*2,0,(edge-fascia-scroll)*h/(h-scroll),w,fascia*h/(h-scroll))
+      c.globalAlpha=1
+    }
+    pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
+    if(offset>0){
+      pitch([[-34,52.5],[34,52.5]],chalk,lw)
+      pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
+      oval(...project(0,52.5),lw*1.6,lw,chalk)
+    }
+    if(offset>40){
+      for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
+        pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
+      oval(...project(0,94),lw*1.6,lw,chalk)
+      const limit=Math.acos(5.5/9.15)
+      pitch(Array.from({length:45},(_,i)=>{
+        const a=limit*(i/22-1)
+        return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
+      }),chalk,lw)
+    }
     for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-      pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
-    oval(...project(0,94),lw*1.6,lw,chalk)
-    const limit=Math.acos(5.5/9.15)
+      pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
+    oval(...project(0,11),lw*1.6,lw,chalk)
+    const angle=Math.acos(5.5/9.15)
     pitch(Array.from({length:45},(_,i)=>{
-      const a=limit*(i/22-1)
-      return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
+      const a=angle*(i/22-1)
+      return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
     }),chalk,lw)
+    for(const side of [-1,1]){
+      pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
+    }
   }
-  for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-    pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
-  oval(...project(0,11),lw*1.6,lw,chalk)
-  const angle=Math.acos(5.5/9.15)
-  pitch(Array.from({length:45},(_,i)=>{
-    const a=angle*(i/22-1)
-    return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
-  }),chalk,lw)
-  for(const side of [-1,1]){
-    pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
+  // When the camera of a close-up has arrived, nothing of it changes any more: it is painted
+  // once and copied, and the phone has its time for the players.
+  if(!(scene?.ease>=1)||effects.shake>.05)lawn90(true)
+  else{
+    const m=c.getTransform(),{width,height}=c.canvas,tag=[m.a,m.e,m.f,width,height].map(v=>v.toFixed(1)).join()
+    if(rest90.state!==state||rest90.tag!==tag){
+      const picture=rest90.picture||=document.createElement('canvas')
+      if(picture.width!==width||picture.height!==height){picture.width=width;picture.height=height}
+      const screen=c
+      c=picture.getContext('2d')
+      c.setTransform(m)
+      lawn90(false)
+      c=screen
+      Object.assign(rest90,{state,tag})
+    }
+    c.save()
+    c.setTransform(1,0,0,1,0,0)
+    c.drawImage(rest90.picture,0,0)
+    c.restore()
+    splashes90(c,w,h,state.weather,edge-scroll,seen90,false,now)
   }
+  c.lineCap=c.lineJoin='round'
   // A ball that has gone behind the goal is seen through the net.
   const behind33=!b.inNet&&!state.gone&&b.y< -1.68&&b.z<2.5&&Math.abs(b.x)<4.4
   if(behind33){ballShadow();football()}

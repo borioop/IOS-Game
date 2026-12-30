@@ -37,6 +37,10 @@ function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>netTime90)||now-recordAt<15)return
  recordAt=now
  clips.push(captureFrame(state))
+ // The match has got to a moment between two pictures: the replay runs evenly only when it
+ // knows which one, at 60 and at 120 pictures a second.
+ const slow=(state.focus||0)>.48&&(state.ball.inNet?state.elapsed<.27:state.ball.y<5)
+ clips.at(-1).now=now-1000*elapsed/(slow?.48:1)
  while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
 // The goal once more, from the camera of the match and to the ball in the net. The scorer

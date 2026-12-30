@@ -36,7 +36,9 @@ export function stage89(state,time=state.time||0){
     const t=time-state.goalTime-shots.joy.start
     if(t<=0)return null
     const mate=state.last&&state.last!==hero&&state.last.team==='home'?state.last:null
-    return {...shots.joy,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
+    // In a jump he needs room above his head: the banner stands there.
+    const high=!mate&&!state.assist&&['salto','skok-w-trybuny'].includes(state.appearance?.joy)?{size:.27,feet:.82}:null
+    return {...shots.joy,...high,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
   }
   const shot=state.phase==='end'&&shots[state.reaction88]
   if(!shot||state.whistle88==null)return null
@@ -49,7 +51,7 @@ export function stage89(state,time=state.time||0){
 // far the picture was let down, `now` his place and height on the flat picture.
 export function frame89(scene,start,now,w,h){
   const e=scene.ease,mix=(a,b)=>a+(b-a)*e,tall=Math.max(1,now.tall)
-  const want=tall*clamp(h*scene.size/tall,1,4)*(1+.03*Math.min(1.6,scene.after))
+  const want=tall*clamp(h*scene.size/tall,1,4)
   const low=Math.min(h*scene.feet,h-118) // the caption keeps its place under his boots
   const scale=Math.max(1,start.tall**(1-e)*want**e/tall)
   // Nothing outside the drawn pitch comes into the picture.
