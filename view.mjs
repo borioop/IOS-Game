@@ -1088,12 +1088,14 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // The board of the goal comes in with the camera; under the banner of the celebration
   // only the confetti falls.
   const cheer=scene?.kind==='joy'&&time-state.goalTime>=banner90
-  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&!scene)){
+  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&(!scene||state.enemyShot))){
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
+    // An injury in the same action: the board is above the player before the camera sets off.
+    const above=scene||state.reaction88==='hurt'
     // Between the score of the match (lower on a phone with a cutout) and the head of the player.
-    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
+    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,above?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
     if(!goalSince361.has(state))goalSince361.set(state,now)
     const age=calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
@@ -1101,7 +1103,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),scene?Math.max(h*.2,under+size*.2):h*.49)
+    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),above?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 function canvas(width,height){
   const stack=[],mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]]
   let m=[1,0,0,1,0,0]
-  const own={canvas:{width,height},globalAlpha:1,fillStyle:'',strokeStyle:'',texts:[],rects:[],fills:[],strokes:0,lift:null,ring:null,ellipse(x,y,rx){if(rx===.81)own.ring=[m[4],m[5]]},stroke(){own.strokes++},
+  const own={canvas:{width,height},globalAlpha:1,fillStyle:'',strokeStyle:'',texts:[],rects:[],fills:[],strokes:0,copies:[],drawImage(p,...a){own.copies.push([p,...a])},lift:null,ring:null,ellipse(x,y,rx){if(rx===.81)own.ring=[m[4],m[5]]},stroke(){own.strokes++},
     save(){stack.push([m,own.globalAlpha])},restore(){const s=stack.pop();if(s)[m,own.globalAlpha]=s},
     translate(x,y){m=mul(m,[1,0,0,1,x,y])},scale(x,y){m=mul(m,[x,0,0,y,0,0]);if(!own.lift&&stack.length===1&&x===y)own.lift=m},rotate(a){m=mul(m,[Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0])},
     transform(...a){m=mul(m,a)},setTransform(...a){m=a.length>1?a:[1,0,0,1,0,0]},getTransform:()=>({a:m[0],b:m[1],c:m[2],d:m[3],e:m[4],f:m[5]}),
@@ -32,7 +32,7 @@ function frame(s,steps=2){
   // The whole pitch is painted through one more enlargement: the camera close to a player.
   const c=canvas(w,h),flat=render(c,w,h,s,null),[a,,,,x0,y0]=c.lift||[1,0,0,1,0,0]
   const project=(...p)=>{const [x,y]=flat(...p);return [a*x+x0,a*y+y0]}
-  return {project,zoom:a,texts:c.texts,ring:c.ring}
+  return {project,zoom:a,texts:c.texts,ring:c.ring,c}
 }
 function shot({x=6,y=17,z=0,kind='shot',dx=.35,dy=-.5}={}){
   const s=create(1),b=s.ball,p=s.hero
@@ -93,6 +93,22 @@ test('v90 the pitch stands still in the close-up after a miss, also when his leg
   }
   assert.ok(seen.length>40,'a miss was seen '+s.message)
   for(let i=1;i<seen.length;i++)assert.ok(Math.hypot(seen[i][0]-seen[i-1][0],seen[i][1]-seen[i-1][1])<.8,'frame '+i)
+})
+test('v90 when the camera has arrived it does not move at all, and the pitch is painted only once',()=>{
+  for(const joy of ['serce','salto','slizg']){
+    const s=shot(),rest=[],before=[];s.appearance.joy=joy
+    let spot
+    for(let i=0;i<300&&!(s.goalTime!=null&&s.time-s.goalTime>2.2);i++){
+      const f=frame(s);if(s.goalTime==null){before.push(f.c.strokes);continue}
+      spot??=[s.hero.x,s.hero.y];if(s.time-s.goalTime>1.6)rest.push([...f.project(...spot),f])
+    }
+    assert.ok(rest.length>15,joy)
+    for(const [x,y] of rest)assert.ok(Math.hypot(x-rest[0][0],y-rest[0][1])<.1,joy+' '+[x-rest[0][0],y-rest[0][1]])
+    // The same picture is copied in every frame, in its own size and at the corner of the screen.
+    const pictures=rest.slice(2).map(r=>r[2].c.copies.filter(q=>q.length===3&&q[0].width===w&&q[0].height===h&&!q[1]&&!q[2])[0]?.[0])
+    assert.ok(pictures[0]&&pictures.every(p=>p===pictures[0]),joy)
+    assert.ok(rest.at(-1)[2].c.strokes<Math.min(...before)*.8,'fewer lines to draw '+[rest.at(-1)[2].c.strokes,Math.min(...before)])
+  }
 })
 test('v89 a ball struck in the air never drags the hero across the grass',()=>{
   for(const [kind,z] of [['volley',.95],['pass',.95],['shot',0]]){

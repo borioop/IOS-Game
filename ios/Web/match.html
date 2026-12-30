@@ -495,9 +495,9 @@ function snowCover(){
  }
  return frost
 }
-function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
+function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now(),rings=true){
  if(!env)return
- const {sky,hour}=env,t=stamp/1000
+ const {sky,hour}=env
  const snow=sky==='snow',wet=['rain','storm','wet'].includes(sky)
  c.save()
  c.beginPath();c.rect(-w,horizon,3*w,2*h);c.clip()
@@ -533,12 +533,23 @@ function turf(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
        const r=(.2+b)*(3+4*Math.sin(i+k)+5)
        c.fillRect(x-r+4*Math.cos(k+i),y+k*1.6,2*r,.9)
      }
-     if(sky!=='wet'){
-       const age=(t*(sky==='storm'?2.4:1.55)+i*.473)%1
-       c.strokeStyle='rgba(195,236,255,'+(.45*(1-age))+')'
-       c.lineWidth=.85;c.beginPath();c.ellipse(x,y,age*(4+7*b),age*(1+3*b),0,0,Math.PI*2);c.stroke()
-     }
    }
+ }
+ c.restore()
+ if(rings)splashes90(c,w,h,env,horizon,project,duel,stamp)
+}
+// Rings of the rain on the grass. They live on when the pitch under them is a copied picture.
+function splashes90(c,w,h,env,horizon,project,duel=false,stamp=performance.now()){
+ const sky=env?.sky
+ if(sky!=='rain'&&sky!=='storm')return
+ c.save();c.lineWidth=.85
+ for(let i=1;i<=(duel?44:430);i++){
+   const a=(i*.618034)%1,b=(i*i*.41721)%1
+   const [x,y]=project?project((a-.5)*(duel?12:68),duel?6+b*20:b*105):[w*a,horizon+(h-horizon)*b]
+   if(y<horizon||y>h||x<0||x>w)continue
+   const age=(stamp/1000*(sky==='storm'?2.4:1.55)+i*.473)%1
+   c.strokeStyle='rgba(195,236,255,'+(.45*(1-age))+')'
+   c.beginPath();c.ellipse(x,y,age*(4+7*b),age*(1+3*b),0,0,Math.PI*2);c.stroke()
  }
  c.restore()
 }
@@ -578,7 +589,7 @@ function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  c.restore()
 }
 
-return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,safe45,precipitation}
+return {matchDay31,placeOf31,average31,climate,skyCell,windText,skyIcon361,sceneLight,turf,splashes90,safe45,precipitation}
 })();
 modules.physics=(()=>{
 // Metres, seconds, radians. The attack axis points towards -y.
@@ -6519,7 +6530,9 @@ function stage89(state,time=state.time||0){
     const t=time-state.goalTime-shots.joy.start
     if(t<=0)return null
     const mate=state.last&&state.last!==hero&&state.last.team==='home'?state.last:null
-    return {...shots.joy,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
+    // In a jump he needs room above his head: the banner stands there.
+    const high=!mate&&!state.assist&&['salto','skok-w-trybuny'].includes(state.appearance?.joy)?{size:.27,feet:.82}:null
+    return {...shots.joy,...high,kind:'joy',who:mate||hero,ease:glide(t/shots.joy.time),after:Math.max(0,t-shots.joy.time)}
   }
   const shot=state.phase==='end'&&shots[state.reaction88]
   if(!shot||state.whistle88==null)return null
@@ -6532,7 +6545,7 @@ function stage89(state,time=state.time||0){
 // far the picture was let down, `now` his place and height on the flat picture.
 function frame89(scene,start,now,w,h){
   const e=scene.ease,mix=(a,b)=>a+(b-a)*e,tall=Math.max(1,now.tall)
-  const want=tall*clamp(h*scene.size/tall,1,4)*(1+.03*Math.min(1.6,scene.after))
+  const want=tall*clamp(h*scene.size/tall,1,4)
   const low=Math.min(h*scene.feet,h-118) // the caption keeps its place under his boots
   const scale=Math.max(1,start.tall**(1-e)*want**e/tall)
   // Nothing outside the drawn pitch comes into the picture.
@@ -6594,7 +6607,7 @@ return {joyStart89,pace89,banner90,netTime90,lead90,stage89,frame89,aside89,reel
 })();
 modules.view=(()=>{
 const {pose:bodyPose,fieldBody,keeperBody,drawPlayer} = modules.player2d;
-const {sceneLight,turf,precipitation,safe45} = modules.weather;
+const {sceneLight,turf,splashes90,precipitation,safe45} = modules.weather;
 const {bank} = modules.sounds;
 const {approved} = modules.approved;
 const {stadiumMix,recordings,impacts,impactKey} = modules.stadiumAudio;
@@ -6665,20 +6678,47 @@ const gloveHairs=[['#1b1721','#563326','#563326','#91441e','#b57c44','#f4ce78','
   ['#1b1721','#1b1721','#563326','#91441e'],['#1b1721','#1b1721','#563326'],['#1b1721'],['#1b1721']]
 const gloveCuts=[0,1,0,2,6,1,0,5,0,3,1,4,6,0,1,2,0,1,0]
 const goalkeepers=new Map()
-const rgb90=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
-const apart90=(a,b)=>Math.hypot(...rgb90(a).map((v,i)=>v-rgb90(b)[i]))>100
-function gloves90(club='',kit,other){
-  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair,key=club+taken.join('')
+// How far apart two colours are for the eye (CIEDE2000), not for the numbers: two reds that
+// differ by a hundred steps are still two reds on the pitch.
+const labs90=new Map()
+function lab90(hex){
+  if(!labs90.has(hex)){
+    const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16)/255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92})
+    const [x,y,z]=[(.4124564*r+.3575761*g+.1804375*b)/.95047,.2126729*r+.7151522*g+.072175*b,(.0193339*r+.119192*g+.9503041*b)/1.08883].map(t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116)
+    labs90.set(hex,[116*y-16,500*(x-y),200*(y-z)])
+  }
+  return labs90.get(hex)
+}
+function between90(one,two){
+  const [L1,a1,b1]=lab90(one),[L2,a2,b2]=lab90(two),rad=Math.PI/180,seven=x=>Math.sqrt(x**7/(x**7+25**7))
+  const G=.5*(1-seven((Math.hypot(a1,b1)+Math.hypot(a2,b2))/2)),A1=a1*(1+G),A2=a2*(1+G),C1=Math.hypot(A1,b1),C2=Math.hypot(A2,b2)
+  const hue=(b,a)=>a||b?(Math.atan2(b,a)/rad+360)%360:0,h1=hue(b1,A1),h2=hue(b2,A2),grey=!(C1*C2)
+  let d=h2-h1;if(grey)d=0;else if(d>180)d-=360;else if(d<-180)d+=360
+  const L=(L1+L2)/2,C=(C1+C2)/2,H=grey?h1+h2:Math.abs(h1-h2)<=180?(h1+h2)/2:(h1+h2+(h1+h2<360?360:-360))/2
+  const T=1-.17*Math.cos((H-30)*rad)+.24*Math.cos(2*H*rad)+.32*Math.cos((3*H+6)*rad)-.2*Math.cos((4*H-63)*rad)
+  const l=(L2-L1)/(1+.015*(L-50)**2/Math.sqrt(20+(L-50)**2)),c=(C2-C1)/(1+.045*C),h=2*Math.sqrt(C1*C2)*Math.sin(d/2*rad)/(1+.015*C*T)
+  return Math.sqrt(l*l+c*c+h*h-Math.sin(60*Math.exp(-(((H-275)/25)**2))*rad)*2*seven(C)*c*h)
+}
+const apart90=(a,b)=>between90(a,b)>20
+function gloves90(club='',kit,other,snow=false){
+  const pair=[kit?.home||'#f7ffff',kit?.away||'#ff5749'],taken=other?[...pair,other]:pair
+  // Halves and stripes show the second colour too, and white is lost in the snow. When
+  // nothing suits them all, the two main colours and the other keeper decide.
+  const also=[...[kit?.homeTrim,kit?.awayTrim].filter((v,i)=>v&&[0,3].includes(kit.styles?.[i])),...snow?['#e6ecf5']:[]]
+  const key=club+taken.join('')+also.join('')
   if(!goalkeepers.has(key)){
     let h=2166136261
     for(let i=0;i<club.length;i++)h=Math.imul(h^club.charCodeAt(i),16777619)
     // Two names that differ by one letter are still two different men.
     const roll=n=>{h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);h=(h^h>>>16)>>>0;return h%n}
-    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)],hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
-    const free=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
+    const skin=[0,1,2,3,1,2,0,4,3,5][roll(10)];let hair=gloveHairs[skin][roll(gloveHairs[skin].length)]
+    const fits=gloveShirts.filter(c=>taken.every(k=>apart90(c,k))),best=fits.filter(c=>also.every(k=>apart90(c,k))),free=best.length?best:fits,shirt=gloveShirts[roll(gloveShirts.length)],second=free[roll(free.length||1)]
     if(goalkeepers.size>40)goalkeepers.clear()
-    const cut=gloveCuts[roll(gloveCuts.length)],beard=[0,0,1,0,2,0,1,3,0,2][roll(10)]
-    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard:cut===3?beard||1:beard,
+    const cut=gloveCuts[roll(gloveCuts.length)],some=[0,0,1,0,2,0,1,3,0,2][roll(10)]
+    // Long hair or a bun: dark, and with a beard.
+    const long=cut===3||cut===4,beard=long?2:some
+    if(long&&hair!=='#1b1721')hair='#563326'
+    goalkeepers.set(key,{skin:gloveSkins[skin],hair,cut,beard,
       gkShirt:free.includes(shirt)?shirt:second||'#b86bff',pants:'#302951'})
   }
   return goalkeepers.get(key)
@@ -6858,6 +6898,10 @@ const goalSpot89=new WeakMap()
 const SLIDE=1.5
 // Where the player of a close-up was on the screen when the camera set off.
 const entry90=new WeakMap()
+// Where the camera of the match stood at that moment.
+const held90=new WeakMap()
+// The pitch under a close-up that stands still.
+const rest90={}
 // The darker edges of a close-up, painted once: a gradient over the whole screen in every
 // picture is dear on a phone, a small image stretched over it is nearly free.
 let edges90=null
@@ -6925,7 +6969,6 @@ function render(c,w,h,state,overlay,recorded=null) {
   // After the whistle the camera goes to the player. Reduced motion keeps the wide picture.
   // A replay is the goal once more from the camera of the match, without any close-up.
   const scene=duel||calm33()||recorded?null:stage89(state,time)
-  if(scene)focusTarget=0
   const goalFor=p=>state.finish&&!state.told90&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
   // After the whistle the match lets the players run out their last steps, two metres and
   // more. A dance, a head in the hands and a breath are on the spot: the camera going after
@@ -6941,8 +6984,16 @@ function render(c,w,h,state,overlay,recorded=null) {
     return {x:at.x+dx*k,y:at.y+dy*k}
   }
   const {wing,...aim31}=camera31(state,w,h)
-  if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
-  const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
+  // While the picture glides to one player the camera of the match stands still: only its
+  // place along the pitch goes with the glide. Going on after the ball and a runner nobody
+  // sees any more, it pulled the grass under a man who stands.
+  let camera=recorded?.camera
+  if(!camera&&scene&&cam){
+    let from=held90.get(state)
+    if(from?.kind!==scene.kind)held90.set(state,from={kind:scene.kind,offset:cam.offset})
+    cam.offset=from.offset+(clamp(spot(scene.who).y-19,0,80)-from.offset)*scene.ease
+    camera=cam
+  }else camera??=follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
   const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
@@ -7006,7 +7057,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     for(let i=1;i<= (duel?44:760);i++){
       const ax=((i*.618034)%1-.5)*(duel?12:68),ay=duel?6+i*i*.413%20:i*i*.41721%105
       const [x,y]=project(ax,ay)
-      if(y<-25||y>h+25||x<-25||x>w+25)continue
+      if(y<-25||y>h+25||x<-25||x>w+25||unseen([[x,y]],20))continue
       const r=Math.abs(project(ax+.25+i%7*.072,ay)[0]-x)
       for(let k=0;k<14;k++){
         const j=i*47+k*13
@@ -7132,6 +7183,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   const light2d=state.weather?.hour==='Noc'?'night':state.weather?.hour==='Zachód'?'sunset':'day'
   // 0 close to the camera, 1 far away: how much the figure is simplified.
   const far88=size=>Math.round(10*clamp((46-size*push88)/14,0,1))/10
+  const snow90=state.weather?.sky==='snow',theirs90=()=>gloves90(state.gloves90?.[1],state.kit,undefined,snow90)
   function goalie(p,holding){
     const age=state.elapsed||0
     const reach=b.inNet&&!holding?Math.sin(Math.PI*clamp(age/.48,0,1)):0
@@ -7145,7 +7197,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.save()
     c.translate(...base)
     c.scale(scale,scale)
-    drawPlayer(c,body,{...gloves90(state.gloves90?.[1],state.kit),compact:far88(scale*122)},light2d,holding?()=>{
+    drawPlayer(c,body,{...theirs90(),compact:far88(scale*122)},light2d,holding?()=>{
       c.save()
       c.setTransform(transform)
       football()
@@ -7212,7 +7264,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     // Someone who only stands or runs needs far less room than a dive or a dance.
     const room=s*(active||p.slide||goalFor(p)?2:1)
     if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
-    const own=gk&&gloves90(state.gloves90?.[0],state.kit,gloves90(state.gloves90?.[1],state.kit).gkShirt)
+    const own=gk&&gloves90(state.gloves90?.[0],state.kit,theirs90().gkShirt,snow90)
     const style=own||active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
     // Brown hair goes with the two lighter skins only.
     const appearance={
@@ -7339,60 +7391,90 @@ function render(c,w,h,state,overlay,recorded=null) {
     c.scale(push88,push88)
   }
   const scroll=Math.min(edge,Math.max(0,top-project(0,0)[1]))
-  const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
-  // Continue the horizon beyond the transformed layer, including camera shake.
-  c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
-  c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
-  c.drawImage(stadium,w*2-1,0,1,h*2,w,0,w,h)
-  if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
-  else c.drawImage(stadium,0,0,w,h)
-  c.fillStyle='#0b624e'
-  c.fillRect(-w,h,w*3,h)
-  c.lineCap=c.lineJoin='round'
-  for(let i=0;i<110;i+=9){
-    if(i<offset-40||i>offset+60)continue
-    pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
-  }
-  c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
-  c.fillRect(0,edge-scroll,w,top-edge)
-  sceneLight(c,w,h,state.weather,false,now)
-  wornGrass()
-  turf(c,w,h,state.weather,edge-scroll,project,false,now)
-  // Keep the luminous fascia legible even when the stand is in mist.
-  const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
-  if(edge-scroll>=fascia){
-    c.globalAlpha=.88
-    c.drawImage(stadium,0,(edge-fascia)*2,w*2,fascia*2,0,(edge-fascia-scroll)*h/(h-scroll),w,fascia*h/(h-scroll))
-    c.globalAlpha=1
-  }
   const chalk=state.weather?.sky==='snow'?'#305870bf':'#eeffefc9',lw=clamp(zoom*.095,1.3,3)
-  pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
-  if(offset>0){
-    pitch([[-34,52.5],[34,52.5]],chalk,lw)
-    pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
-    oval(...project(0,52.5),lw*1.6,lw,chalk)
-  }
-  if(offset>40){
+  // Far marks on the grass are looked for only where the close-up shows them.
+  const seen90=scene?(x,y)=>{const q=project(x,y);return unseen([q],20)?[-1e4,-1e4]:q}:project
+  // Everything that lies still under the players: the stand, the light, the grass and the lines.
+  function lawn90(rings){
+    const stadium=stand(w,h,edge,state.venue,state.academy||'AKADEMIA',state.tifo39)
+    // Continue the horizon beyond the transformed layer, including camera shake.
+    c.drawImage(stadium,0,0,w*2,1,-w,-2*h,3*w,2*h+1)
+    c.drawImage(stadium,0,0,1,h*2,-w,0,w,h)
+    c.drawImage(stadium,w*2-1,0,1,h*2,w,0,w,h)
+    if(scroll>0)c.drawImage(stadium,0,scroll*2,w*2,(h-scroll)*2,0,0,w,h)
+    else c.drawImage(stadium,0,0,w,h)
+    c.fillStyle='#0b624e'
+    c.fillRect(-w,h,w*3,h)
+    c.lineCap=c.lineJoin='round'
+    for(let i=0;i<110;i+=9){
+      if(i<offset-40||i>offset+60)continue
+      pitch([[-120,i],[120,i],[120,i+4.5],[-120,i+4.5]],'#d5ffbc10')
+    }
+    c.fillStyle=gradient(c,edge-scroll,top-edge,'#042334aa','#00212b00')
+    c.fillRect(0,edge-scroll,w,top-edge)
+    sceneLight(c,w,h,state.weather,false,now)
+    wornGrass()
+    turf(c,w,h,state.weather,edge-scroll,seen90,false,now,rings)
+    // Keep the luminous fascia legible even when the stand is in mist.
+    const fascia=state.venue&&state.venue!=='stadium'?16:clamp(edge*.155,14,26)
+    if(edge-scroll>=fascia){
+      c.globalAlpha=.88
+      c.drawImage(stadium,0,(edge-fascia)*2,w*2,fascia*2,0,(edge-fascia-scroll)*h/(h-scroll),w,fascia*h/(h-scroll))
+      c.globalAlpha=1
+    }
+    pitch([[-34,105],[-34,0],[34,0],[34,105],[-34,105]],chalk,lw)
+    if(offset>0){
+      pitch([[-34,52.5],[34,52.5]],chalk,lw)
+      pitch(Array.from({length:97},(_,i)=>[9.15*Math.sin(tau*i/96),52.5+9.15*Math.cos(tau*i/96)]),chalk,lw)
+      oval(...project(0,52.5),lw*1.6,lw,chalk)
+    }
+    if(offset>40){
+      for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
+        pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
+      oval(...project(0,94),lw*1.6,lw,chalk)
+      const limit=Math.acos(5.5/9.15)
+      pitch(Array.from({length:45},(_,i)=>{
+        const a=limit*(i/22-1)
+        return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
+      }),chalk,lw)
+    }
     for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-      pitch([[-x,105],[-x,105-y],[x,105-y],[x,105]],chalk,lw)
-    oval(...project(0,94),lw*1.6,lw,chalk)
-    const limit=Math.acos(5.5/9.15)
+      pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
+    oval(...project(0,11),lw*1.6,lw,chalk)
+    const angle=Math.acos(5.5/9.15)
     pitch(Array.from({length:45},(_,i)=>{
-      const a=limit*(i/22-1)
-      return [9.15*Math.sin(a),94-9.15*Math.cos(a)]
+      const a=angle*(i/22-1)
+      return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
     }),chalk,lw)
+    for(const side of [-1,1]){
+      pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
+    }
   }
-  for(const [x,y] of [[20.16,16.5],[9.16,5.5]])
-    pitch([[-x,0],[-x,y],[x,y],[x,0]],chalk,lw)
-  oval(...project(0,11),lw*1.6,lw,chalk)
-  const angle=Math.acos(5.5/9.15)
-  pitch(Array.from({length:45},(_,i)=>{
-    const a=angle*(i/22-1)
-    return [9.15*Math.sin(a),11+9.15*Math.cos(a)]
-  }),chalk,lw)
-  for(const side of [-1,1]){
-    pitch(Array.from({length:17},(_,i)=>[side*(34-Math.cos(i*Math.PI/32)),Math.sin(i*Math.PI/32)]),chalk,lw)
+  // When the camera of a close-up has arrived, nothing of this changes any more: it is painted
+  // once and copied, and the phone has its time for the players.
+  const m90=scene?.ease>=1&&!(effects.shake>.05)?c.getTransform():null,{width:wide90,height:tall90}=c.canvas||{}
+  const tag90=m90&&[m90.a,m90.e,m90.f,wide90,tall90].map(v=>v.toFixed(1)).join()
+  const still=tag90&&rest90.state===state&&rest90.tag===tag90
+  if(!still){
+    Object.assign(rest90,{state:m90?state:null,tag:tag90,painted:false})
+    lawn90(true)
+  }else{
+    if(!rest90.painted){
+      const picture=rest90.picture||=document.createElement('canvas'),screen=c
+      picture.width=wide90;picture.height=tall90
+      c=picture.getContext('2d')
+      c.setTransform(m90)
+      lawn90(false)
+      c=screen
+      rest90.painted=true
+    }
+    c.save()
+    c.setTransform(1,0,0,1,0,0)
+    c.drawImage(rest90.picture,0,0)
+    c.restore()
+    splashes90(c,w,h,state.weather,edge-scroll,seen90,false,now)
   }
+  c.lineCap=c.lineJoin='round'
   // A ball that has gone behind the goal is seen through the net.
   const behind33=!b.inNet&&!state.gone&&b.y< -1.68&&b.z<2.5&&Math.abs(b.x)<4.4
   if(behind33){ballShadow();football()}
@@ -7614,12 +7696,14 @@ function render(c,w,h,state,overlay,recorded=null) {
   // The board of the goal comes in with the camera; under the banner of the celebration
   // only the confetti falls.
   const cheer=scene?.kind==='joy'&&time-state.goalTime>=banner90
-  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&!scene)){
+  if(state.finish&&!state.told90&&(cheer||state.phase==='end'&&!recorded&&(!scene||state.enemyShot))){
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
+    // An injury in the same action: the board is above the player before the camera sets off.
+    const above=scene||state.reaction88==='hurt'
     // Between the score of the match (lower on a phone with a cutout) and the head of the player.
-    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
+    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,above?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
     if(!goalSince361.has(state))goalSince361.set(state,now)
     const age=calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
@@ -7627,7 +7711,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),scene?Math.max(h*.2,under+size*.2):h*.49)
+    c.translate(w*.5-(state.joy89?0:(1-slam)*w*1.1),above?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){
@@ -7814,7 +7898,7 @@ function weatherSound(env,score,cue,info){
  ambience[1].setTargetAtTime(({rain:.031,storm:.062,wet:.006})[env.sky]||0,audio.currentTime,.42)
 }
 
-return {look90,gloves90,duelScale,captureFrame,swing89,render,matchSound,weatherSound}
+return {look90,between90,gloves90,duelScale,captureFrame,swing89,render,matchSound,weatherSound}
 })();
 modules.contact=(()=>{
 const {stepBall,CHIP67,UNDER67,WIDE67} = modules.physics;
@@ -8543,13 +8627,19 @@ const SWING=360
 let reel=null
 // v39: the picture of your celebration. v90: it comes with the camera, right after the goal,
 // over a match that goes on. The replay follows, and after the replay the match.
-let joyShown=false,joyEnd=0
+let joyShown=false,joyEnd=0,late=0
 const joyBox=$('#joy')
-function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=0}
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=late=0}
 function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>netTime90)||now-recordAt<15)return
+ // While the phone stood still the match did too, so the replay does not wait there either.
+ if(clips.length&&now-recordAt>100)late+=now-recordAt-34
  recordAt=now
  clips.push(captureFrame(state))
+ // The match has got to a moment between two pictures: the replay runs evenly only when it
+ // knows which one, at 60 and at 120 pictures a second.
+ const slow=(state.focus||0)>.48&&(state.ball.inNet?state.elapsed<.27:state.ball.y<5)
+ clips.at(-1).now=now-late-1000*elapsed/(slow?.48:1)
  while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
 // The goal once more, from the camera of the match and to the ball in the net. The scorer
@@ -8593,13 +8683,15 @@ function replay(now){
  $('#next').hidden=true
  return true
 }
+// A finger that is still tapping after the shot must not take the celebration away before
+// it has been seen: the banner and the replay can be passed over after a moment.
 window.addEventListener('pointerdown',e=>{
- if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
+ if(!joyBox.hidden){if(performance.now()>joyEnd-1700)joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
- e.stopImmediatePropagation();e.preventDefault();endReplay()
+ e.stopImmediatePropagation();e.preventDefault();if(performance.now()-replayAt>400)endReplay()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
-const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
+const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.submitted&&!state.enemyShot&&!state.assist&&state.last===state.hero
 function showJoy39(){
  const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
  joyShown=true;joyEnd=performance.now()+2300
@@ -8692,6 +8784,8 @@ function persist(s,stage){
 }
 // The name on his shirt and the dance after his goal.
 const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
+// The names of the two keepers: ours and theirs, in training twice our own.
+const gloves=()=>!practicing&&career.gloves90||career.training90&&[career.training90,career.training90]||career.clubs28?.map(c=>c.name)
 function restore(){
   if(!career)return false
   try{
@@ -8699,12 +8793,14 @@ function restore(){
     if(!saved||saved.report.seed!==career.seed)return false
     const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
     s.players=saved.players
-    if(s.pen47&&saved.stage==='final')state=s
+    if(s.pen47&&saved.stage==='final'){state=s;delete s.told90}
     Object.assign(report,saved.report)
     marks31.push(...report.timeline.filter(scored31))
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
     // A match left in package 88 knows neither his name for the shirt nor his own dance.
     if(s.appearance&&!('joy' in s.appearance))Object.assign(s.appearance,signed89())
+    // Nor does one from package 89 know the keepers.
+    s.gloves90??=gloves()
     if(saved.stage==='half')halfTime(s)
     else if(saved.stage==='final')result(s)
     else start(s)
@@ -9117,7 +9213,7 @@ function listen32(){
 function begin(s){
   if(career){
     if(!practicing)s.kit=career.kit
-    s.gloves90=career.gloves90||career.clubs28?.map(c=>c.name)
+    s.gloves90=gloves()
     s.clear44=career.clear44
     s.academy=career.academy
     s.venue=practicing?'training':career.venue
@@ -9579,7 +9675,7 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:state.reaction88==='hurt'?2.4:1.7
       if(joyDue39())showJoy39()
       else if(joyBox.hidden){
-        if(state.finish&&!replayed&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
+        if(state.finish&&!replayed&&!state.submitted&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
         else if(joyShown||after>=wait)advance()
       }
     }else if(!feed&&state.phase==='flight'&&joyDue39()&&state.time-state.goalTime>=banner90)showJoy39()

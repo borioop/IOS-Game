@@ -30,17 +30,19 @@ const SWING=360
 let reel=null
 // v39: the picture of your celebration. v90: it comes with the camera, right after the goal,
 // over a match that goes on. The replay follows, and after the replay the match.
-let joyShown=false,joyEnd=0
+let joyShown=false,joyEnd=0,late=0
 const joyBox=$('#joy')
-function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=0}
+function resetReplay(){joyShown=false;joyBox.hidden=true;document.body.classList.remove("replaying");clips.length=0;replayed=false;swing=reel=null;recordAt=replayAt=late=0}
 function remember(now){
  if(practicing||feed||state.phase!=='flight'||(state.ball.inNet&&state.elapsed>netTime90)||now-recordAt<15)return
+ // While the phone stood still the match did too, so the replay does not wait there either.
+ if(clips.length&&now-recordAt>100)late+=now-recordAt-34
  recordAt=now
  clips.push(captureFrame(state))
  // The match has got to a moment between two pictures: the replay runs evenly only when it
  // knows which one, at 60 and at 120 pictures a second.
  const slow=(state.focus||0)>.48&&(state.ball.inNet?state.elapsed<.27:state.ball.y<5)
- clips.at(-1).now=now-1000*elapsed/(slow?.48:1)
+ clips.at(-1).now=now-late-1000*elapsed/(slow?.48:1)
  while(clips.length>144||clips[0].now<clips.at(-1).now-2250)clips.shift()
 }
 // The goal once more, from the camera of the match and to the ball in the net. The scorer
@@ -84,13 +86,15 @@ function replay(now){
  $('#next').hidden=true
  return true
 }
+// A finger that is still tapping after the shot must not take the celebration away before
+// it has been seen: the banner and the replay can be passed over after a moment.
 window.addEventListener('pointerdown',e=>{
- if(!joyBox.hidden){joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
+ if(!joyBox.hidden){if(performance.now()>joyEnd-1700)joyEnd=0;e.stopImmediatePropagation();e.preventDefault();return}
  if(!replayAt)return
- e.stopImmediatePropagation();e.preventDefault();endReplay()
+ e.stopImmediatePropagation();e.preventDefault();if(performance.now()-replayAt>400)endReplay()
 },true)
 let state,after,checkpoint,project,drag,contact,feed=null
-const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.enemyShot&&!state.assist&&state.last===state.hero
+const joyDue39=()=>!joyShown&&!!career?.joy39&&!practicing&&!!state.finish&&!state.submitted&&!state.enemyShot&&!state.assist&&state.last===state.hero
 function showJoy39(){
  const {name,goals,player}=career.joy39,n=goals+report.goals+1,mine=report.goals+1
  joyShown=true;joyEnd=performance.now()+2300
@@ -192,7 +196,7 @@ function restore(){
     if(!saved||saved.report.seed!==career.seed)return false
     const s=JSON.parse(saved.snapshot,(_,v)=>v?.playerRef===undefined?v:saved.players[v.playerRef])
     s.players=saved.players
-    if(s.pen47&&saved.stage==='final')state=s
+    if(s.pen47&&saved.stage==='final'){state=s;delete s.told90}
     Object.assign(report,saved.report)
     marks31.push(...report.timeline.filter(scored31))
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
@@ -1074,7 +1078,7 @@ function frame(now){
       const wait=state.finish?2.6:state.chainNext?1.6:state.reaction88==='hurt'?2.4:1.7
       if(joyDue39())showJoy39()
       else if(joyBox.hidden){
-        if(state.finish&&!replayed&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
+        if(state.finish&&!replayed&&!state.submitted&&clips.length>=3&&(joyShown||after>=(state.enemyShot?1.15:1.5)))startReplay(now)
         else if(joyShown||after>=wait)advance()
       }
     }else if(!feed&&state.phase==='flight'&&joyDue39()&&state.time-state.goalTime>=banner90)showJoy39()

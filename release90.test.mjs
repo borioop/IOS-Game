@@ -80,3 +80,15 @@ test('v90 the editor of the player in the profile has its heading',()=>{
   const css=fs.readFileSync(new URL('./studio88.css',import.meta.url),'utf8')
   assert.doesNotMatch(css,/#part-wyglad[^{}]*\.head33[^{}]*\{[^}]*(display:\s*none|clip-path|visibility|position:\s*absolute|height:\s*[01](px)?\b)/)
 })
+
+test('v90 a finger still tapping after the shot does not take the celebration or the replay away',()=>{
+  const main=fs.readFileSync(new URL('./main.mjs',import.meta.url),'utf8')
+  const body=/window\.addEventListener\('pointerdown',e=>\{\n( if\(!joyBox\.hidden\)[^]*?)\n\},true\)/.exec(main)[1]
+  const run=(t,hidden,joyEnd,replayAt)=>{let ended=false,stopped=0;const r=new Function('performance','joyBox','joyEnd','replayAt','endReplay','e',body.replace(/return\}/,'return joyEnd}'))({now:()=>t},{hidden},joyEnd,replayAt,()=>ended=true,{stopImmediatePropagation(){stopped++},preventDefault(){}});return {joyEnd:r,ended,stopped}}
+  // The banner stands for 2.3 seconds: a tap counts after the first 0.6.
+  assert.deepEqual(run(1300,false,3300,0),{joyEnd:3300,ended:false,stopped:1});assert.equal(run(1700,false,3300,0).joyEnd,0)
+  assert.deepEqual(run(1200,true,0,1000),{joyEnd:undefined,ended:false,stopped:1});assert.equal(run(1500,true,0,1000).ended,true)
+  // Without a banner and a replay the tap belongs to the match.
+  assert.equal(run(1500,true,0,0).stopped,0)
+  assert.match(main,/!replayed&&!state\.submitted&&clips/)
+})

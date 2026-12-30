@@ -57,7 +57,7 @@ android {
         targetSdk = 36
         // The version for the testers has demo adverts. The one for everybody has our own and the next number,
         // because Google Play takes every number only once.
-        versionCode = 8901 + (if (real) 1 else 0)
+        versionCode = 9001 + (if (real) 1 else 0)
         versionName = "1.0.0"
         manifestPlaceholders["admob"] = code("admob.app")
         buildConfigField("String", "REWARD", "\"${code("admob.reward")}\"")
