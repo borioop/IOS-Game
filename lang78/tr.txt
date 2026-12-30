@@ -6920,4 +6920,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Bu kayıt, oyunun dah
 Zaktualizuj grę|Oyunu güncelle
 Zapis z nowszej wersji gry|Daha yeni bir sürümün kaydı
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Hollanda ve İskoçya’da ligler daha zayıf olduğu için bu rakamlar daha az sayılır.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Hollanda ve İskoçya’da birkaç güçlü kulüp çok daha zayıf rakiplerle oynadığı için bu rakamlar biraz daha az sayılır.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Lig şampiyonu Kıta Kupası’nda oynar, ulusal kupayı kazanan ise Kâşifler Kupası’nda önceliklidir.

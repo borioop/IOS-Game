@@ -6817,4 +6817,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Simpanan ini berasal 
 Zaktualizuj grę|Perbarui game
 Zapis z nowszej wersji gry|Simpanan dari versi lebih baru
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Pemain terbaik dari liga selevel di semua negara. Yang dihitung: gol, assist, rating, dan level bintang, sedangkan untuk kiper clean sheet.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Di Belanda dan Skotlandia, angka-angka ini bernilai lebih kecil karena liganya lebih lemah.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Di Belanda dan Skotlandia, angka-angka ini bernilai sedikit lebih kecil karena beberapa klub kuat di sana melawan klub yang jauh lebih lemah.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Juara liga bermain di Piala Kontinental, sedangkan juara piala nasional diprioritaskan masuk Piala Penjelajah.

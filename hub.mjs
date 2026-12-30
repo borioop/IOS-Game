@@ -924,7 +924,7 @@ function refreshBoards(){
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
       const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,i,ids):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
-      '<div class="tableScroll"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
+      '<div class="tableScroll'+(ids.length<13?' whole91':'')+'"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       ids.map((id,j)=>{
         // A saved career gives null for a column nobody filled yet.
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
@@ -940,7 +940,7 @@ function refreshBoards(){
       const text=ruleText90[i],old=leagues[i][1]<6
       if(leagues[i][2]===1){
         const [cl,el,co]=places22(w)[leagues[i][1]]
-        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>'+(old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.')+'</p></div>'
+        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>'+(old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
       const four=w.events.some(t=>t.four&&t.d===i)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
@@ -1558,7 +1558,7 @@ function armband28(){
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
 const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
-  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta. W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.')
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta. W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.')
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''

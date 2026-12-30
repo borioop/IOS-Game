@@ -6743,4 +6743,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Este jogo salvo é de
 Zaktualizuj grę|Atualize o jogo
 Zapis z nowszej wersji gry|Jogo salvo em versão mais nova
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|Na Holanda e na Escócia, esses números pesam menos, porque as ligas são mais fracas.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|Na Holanda e na Escócia, esses números pesam um pouco menos, porque lá poucos clubes fortes enfrentam times bem mais fracos.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|O campeão da liga joga a Copa Continental, e o campeão da copa nacional tem prioridade na Copa dos Descobridores.

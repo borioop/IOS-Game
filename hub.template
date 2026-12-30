@@ -213,6 +213,7 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 #results .row>span>small{margin-top:3px}
 #results .row b{white-space:normal;min-width:72px}#boards .row{overflow-wrap:anywhere}.rankTabs button{flex:1;min-width:0}
 #boards .tableScroll{overflow:auto;max-height:62dvh;border-radius:8px;margin:10px 0;overscroll-behavior:contain}
+#boards .whole91{max-height:none}
 #boards .full{font-size:13px;width:max-content;min-width:100%;border-spacing:0;border-collapse:separate}
 .full td,.full th{padding:7px 6px;background:#0d2143;text-align:center;border-bottom:1px solid #ffffff12;white-space:nowrap}
 .full th{position:sticky;left:0;z-index:1;text-align:left}

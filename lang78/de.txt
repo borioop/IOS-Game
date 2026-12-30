@@ -6758,4 +6758,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Dieser Spielstand sta
 Zaktualizuj grę|Spiel aktualisieren
 Zapis z nowszej wersji gry|Spielstand aus neuerer Version
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In den Niederlanden und in Schottland zählen diese Werte weniger, weil die Ligen dort schwächer sind.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In den Niederlanden und in Schottland zählen diese Werte etwas weniger, weil dort wenige starke Vereine auf deutlich schwächere treffen.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Der Meister spielt im Kontinentalpokal, der Landespokalsieger hat Vorrang im Entdeckerpokal.

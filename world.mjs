@@ -1178,7 +1178,10 @@ export function europe22(w,top){
    const ids=original.filter(id=>!isClub90(id,w))
    for(const [n,pool] of top.entries()){
      const winner=w.events.find(e=>e.kind==='cup'&&e.name==='Puchar kraju · '+lands[n])?.winner
-     const order=i===1&&winner!=null?[winner,...pool]:pool
+     // v91: a country with nothing above the Continental Cup sends its champion there, and the
+     // cup winner to the Discoverers Cup: nobody passes the champion.
+     const seat=n>=countries.length&&!places[n][0]&&places[n][1]===1?2:1
+     const order=i===seat&&winner!=null?[winner,...pool]:pool
      for(let j=0;j<places[n][i];j++){
        const id=order.find(k=>!taken.has(k))
        taken.add(id);ids.push(id)

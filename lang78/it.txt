@@ -6746,4 +6746,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Questo salvataggio vi
 Zaktualizuj grę|Aggiorna il gioco
 Zapis z nowszej wersji gry|Salvataggio di una versione più recente
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In Olanda e in Scozia questi numeri pesano meno, perché i campionati sono più deboli.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In Olanda e in Scozia questi numeri pesano un po’ meno, perché lì poche squadre forti affrontano avversarie molto più deboli.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|Chi vince il campionato gioca la Coppa Continentale, chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori.

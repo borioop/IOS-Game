@@ -375,8 +375,9 @@ test('v90: two teams never look like one on the pitch',()=>{
  for(const [,,,ids] of leagues)for(const a of ids)for(const b of ids)if(a!==b){
   const k=kit90(of(a),of(b),a,b);assert.deepEqual([k.away,k.awayTrim].sort(),[of(b).color,of(b).accent].sort());assert.equal(k.styles[0],a%4)
   // Halves of the same two colours, the other way round.
-  if(k.styles[0]===3&&k.styles[1]===3)assert.ok(far(k.away,k.homeTrim)>=96||far(k.awayTrim,k.home)>=96,team(a)+' '+team(b))
-  else if(a%4===3&&b%4===3)assert.equal(k.styles[1],1)
+  // v91: stripes, hoops and sashes too.
+  if(k.styles[0]===k.styles[1])assert.ok(far(k.away,k.homeTrim)>=96||far(k.awayTrim,k.home)>=96,team(a)+' '+team(b))
+  else if(a%4===b%4)assert.equal(k.styles[1],a%4===1?0:1)
  }
  assert.deepEqual([[731,739],[715,707],[711,723]].map(([a,b])=>kit90(of(a),of(b),a,b).styles),[[3,1],[3,1],[3,1]])
  // Royal blue and navy, both with red: the visitors change.
@@ -412,4 +413,15 @@ test('v90: a comment taken out of the page is never a line of a text',()=>{
   let open=0;for(const line of text.split('\n'))if(line.startsWith('// ')){lines++;assert.ok(open%2===0,name+': '+line)}else open+=line.split('`').length-1
  }
  assert.ok(lines>1000);assert.doesNotMatch(bundle(['lands90']),/^\/\/ /m)
+})
+test('v91: a champion never plays in a lower European cup than the winner of the national cup',()=>{
+ const {c}=play(g,{seed:141,origin:7,nationality:g.nations.indexOf('Szkocja'),seasons:1,style:'stay'}),w=structuredClone(c.world),land=lands.indexOf('Szkocja')
+ const top=lands.map((n,i)=>w.divisions[leagues.findIndex(l=>l[1]===i&&l[2]===1)]),[first,second,,fourth]=top[land]
+ let cup=w.events.find(e=>e.name==='Puchar kraju · Szkocja');if(!cup)w.events.push(cup={kind:'cup',name:'Puchar kraju · Szkocja'})
+ const seats=winner=>{cup.winner=winner;const e=g.europe22(w,top).map(ids=>ids.filter(id=>top[land].includes(id)));return e}
+ assert.deepEqual(places90(land),[0,1,1])
+ assert.deepEqual(seats(fourth),[[],[first],[fourth]]);assert.deepEqual(seats(first),[[],[first],[second]]);assert.deepEqual(seats(undefined),[[],[first],[second]])
+ // The Netherlands have places above: there the cup winner keeps the way into the second cup.
+ const n=lands.indexOf('Holandia'),dutch=w.events.find(e=>e.name==='Puchar kraju · Holandia')
+ if(dutch){dutch.winner=top[n][7];assert.ok(g.europe22(w,top)[1].includes(top[n][7]))}
 })

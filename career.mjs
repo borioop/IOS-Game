@@ -212,12 +212,13 @@ export function codes90(a,b){
   return [x,y].map(s=>{const code=cut(s[1]);return s.at(-1)==='II'?code.slice(0,2)+'2':code})
 }
 // The visitors change their shirts when the colours are too close. v90: with the same second
-// colour the main ones must differ a little more, and halves of the same two colours become hoops.
+// colour the main ones must differ a little more. v91: the same pattern in the same two colours
+// the other way round is one shirt to the eye, so the visitors play in hoops, or in stripes.
 export function kit90(home,away,me,opponent){
   const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),apart=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]))
   const near=apart(away.color,home.color),swap=near<(away.accent===home.accent?100:96)&&apart(away.accent,home.color)>near
-  const [main,trim]=swap?[away.accent,away.color]:[away.color,away.accent],twins=me%4===3&&opponent%4===3&&apart(main,home.accent)<96&&apart(trim,home.color)<96
-  return {home:home.color,homeTrim:home.accent,away:main,awayTrim:trim,styles:[me%4,twins?1:opponent%4]}
+  const [main,trim]=swap?[away.accent,away.color]:[away.color,away.accent],twins=me%4===opponent%4&&apart(main,home.accent)<96&&apart(trim,home.color)<96
+  return {home:home.color,homeTrim:home.accent,away:main,awayTrim:trim,styles:[me%4,twins?me%4===1?0:1:opponent%4]}
 }
 const gloveman90=(c,id)=>team(id)+'/'+Math.floor((c.season+id%6)/6)
 export function setup(c){

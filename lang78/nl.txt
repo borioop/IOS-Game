@@ -6816,4 +6816,5 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|Dit opgeslagen spel k
 Zaktualizuj grę|Game bijwerken
 Zapis z nowszej wersji gry|Spel uit een nieuwere versie
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|De beste speler uit de competities van hetzelfde niveau in alle landen. Goals, assists, cijfers en sterniveau tellen mee, en voor keepers ook clean sheets.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In Nederland en Schotland tellen deze cijfers minder zwaar, omdat de competities daar zwakker zijn.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In Nederland en Schotland tellen deze cijfers iets minder zwaar, omdat een paar sterke clubs daar tegen veel zwakkere spelen.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|De kampioen speelt in de Continentale Beker en de winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker.

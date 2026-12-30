@@ -6718,5 +6718,6 @@ Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.|This save comes from 
 Zaktualizuj grę|Update the game
 Zapis z nowszej wersji gry|Save from a newer version
 Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.|The best player across the leagues of the same level in every country. Goals, assists, ratings and star level count, and clean sheets for goalkeepers.
-W Holandii i Szkocji te liczby ważą mniej, bo tamtejsze ligi są słabsze.|In the Netherlands and Scotland these numbers count for less, because the leagues there are weaker.
+W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.|In the Netherlands and Scotland these numbers count for a little less, because a few strong clubs there play much weaker ones.
+Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.|The champions play in the Continental Cup, and the national cup winner has priority for the Discoverers Cup.
 `

@@ -6717,7 +6717,8 @@ Esta partida es de una versión más nueva del juego. Actualiza el juego.
 Actualiza el juego
 Partida de una versión más nueva
 El mejor de todas las ligas del mismo nivel en todos los países. Cuentan los goles, las asistencias, las notas y el nivel de estrella y, en los porteros, las porterías a cero.
-En Países Bajos y Escocia estos números pesan menos, porque sus ligas son más flojas.
+En Países Bajos y Escocia estos números pesan algo menos, porque allí unos pocos clubes fuertes juegan contra otros mucho más flojos.
+El campeón de liga juega la Copa Continental y el campeón de la copa nacional tiene prioridad para la Copa de los Descubridores.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -6755,6 +6756,7 @@ Do kolejnej gwiazdki brakuje: {}|Para la próxima estrella te falta: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Tras la temporada pasada pide ventaja: {1} de salida.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Media de tus relaciones en el club y en casa. La más floja: {1} {2}
 {#} z {#}|{1} de {2}
+Akademia　/　{#} z {#}|Cantera　/　{1} de {2}
 poziom {#} z {#}|nivel {1} de {2}
 Ukończ testy na trzy gwiazdki|Completa la prueba con tres estrellas
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisión {1} de {2} pts, entrenamiento {3}%, descanso {4}% de energía
@@ -13534,7 +13536,8 @@ Este jogo salvo é de uma versão mais nova. Atualize o jogo.
 Atualize o jogo
 Jogo salvo em versão mais nova
 O melhor das ligas do mesmo nível em todos os países. Contam gols, assistências, notas e nível de estrela e, para os goleiros, os jogos sem sofrer gol.
-Na Holanda e na Escócia, esses números pesam menos, porque as ligas são mais fracas.
+Na Holanda e na Escócia, esses números pesam um pouco menos, porque lá poucos clubes fortes enfrentam times bem mais fracos.
+O campeão da liga joga a Copa Continental, e o campeão da copa nacional tem prioridade na Copa dos Descobridores.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -13572,6 +13575,7 @@ Do kolejnej gwiazdki brakuje: {}|Para a próxima estrela falta: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Depois da última temporada, quer {1} de vantagem na largada.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Média das relações no clube e em casa. A mais fraca: {1} {2}
 {#} z {#}|{1} de {2}
+Akademia　/　{#} z {#}|Base　/　{1} de {2}
 poziom {#} z {#}|nível {1} de {2}
 Ukończ testy na trzy gwiazdki|Passe na peneira com três estrelas
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisão {1} de {2} pts, treino {3}%, descanso {4}% de energia
@@ -20346,7 +20350,8 @@ Dieser Spielstand stammt aus einer neueren Version des Spiels. Aktualisiere das 
 Spiel aktualisieren
 Spielstand aus neuerer Version
 Der beste Spieler der Ligen derselben Spielklasse in allen Ländern. Es zählen Tore, Vorlagen, Noten und das Star-Level, bei Torhütern auch Spiele zu null.
-In den Niederlanden und in Schottland zählen diese Werte weniger, weil die Ligen dort schwächer sind.
+In den Niederlanden und in Schottland zählen diese Werte etwas weniger, weil dort wenige starke Vereine auf deutlich schwächere treffen.
+Der Meister spielt im Kontinentalpokal, der Landespokalsieger hat Vorrang im Entdeckerpokal.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -20384,6 +20389,7 @@ Do kolejnej gwiazdki brakuje: {}|Für den nächsten Stern noch nötig: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Nach der letzten Saison will er einen Vorsprung: {1} zum Start.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Schnitt deiner Beziehungen im Verein und zu Hause. Die schwächste: {1} {2}
 {#} z {#}|{1} von {2}
+Akademia　/　{#} z {#}|Akademie　/　{1} von {2}
 poziom {#} z {#}|Stufe {1} von {2}
 Ukończ testy na trzy gwiazdki|Schließe das Probetraining mit drei Sternen ab
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Genauigkeit {1} von {2} Pkt, Training {3}%, Erholung {4}% Energie
@@ -27171,7 +27177,8 @@ Cette sauvegarde vient d’une version plus récente du jeu. Mets le jeu à jour
 Mets le jeu à jour
 Sauvegarde d’une version plus récente
 Le meilleur des championnats du même niveau, tous pays confondus. Comptent les buts, les passes décisives, les notes et le niveau de star, et les clean sheets pour les gardiens.
-Aux Pays-Bas et en Écosse, ces chiffres comptent moins, car les championnats y sont plus faibles.
+Aux Pays-Bas et en Écosse, ces chiffres comptent un peu moins, car quelques gros clubs y affrontent des équipes bien plus faibles.
+Le champion joue la Coupe Continentale et le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -27209,6 +27216,7 @@ Do kolejnej gwiazdki brakuje: {}|Pour la prochaine étoile, il te manque : {1}
 Po zeszłym sezonie chce forów: {#} na start.|Après la saison passée, il veut de l’avance : {1} au départ.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Moyenne de tes relations au club et à la maison. La plus faible : {1} {2}
 {#} z {#}|{1} sur {2}
+Akademia　/　{#} z {#}|Académie　/　{1} sur {2}
 poziom {#} z {#}|niveau {1} sur {2}
 Ukończ testy na trzy gwiazdki|Réussis l’essai avec trois étoiles
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Précision {1} sur {2} pts, entraînement {3}%, repos {4}% d’énergie
@@ -34004,7 +34012,8 @@ Questo salvataggio viene da una versione più recente del gioco. Aggiorna il gio
 Aggiorna il gioco
 Salvataggio di una versione più recente
 Il migliore dei campionati dello stesso livello in tutti i Paesi. Contano gol, assist, voti e livello stella e, per i portieri, le partite a porta inviolata.
-In Olanda e in Scozia questi numeri pesano meno, perché i campionati sono più deboli.
+In Olanda e in Scozia questi numeri pesano un po’ meno, perché lì poche squadre forti affrontano avversarie molto più deboli.
+Chi vince il campionato gioca la Coppa Continentale, chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -34042,6 +34051,7 @@ Do kolejnej gwiazdki brakuje: {}|Cosa manca per la prossima stella: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Dopo la scorsa stagione vuole un vantaggio: {1} in partenza.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Media dei rapporti nel club e a casa. Il più debole: {1} {2}
 {#} z {#}|{1} su {2}
+Akademia　/　{#} z {#}|Vivaio　/　{1} su {2}
 poziom {#} z {#}|livello {1} su {2}
 Ukończ testy na trzy gwiazdki|Supera il provino con tre stelle
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisione {1} su {2} pt, allenamento {3}%, riposo {4}% di energia
@@ -40817,7 +40827,8 @@ Dit opgeslagen spel komt uit een nieuwere versie van de game. Werk de game bij.
 Game bijwerken
 Spel uit een nieuwere versie
 De beste speler uit de competities van hetzelfde niveau in alle landen. Goals, assists, cijfers en sterniveau tellen mee, en voor keepers ook clean sheets.
-In Nederland en Schotland tellen deze cijfers minder zwaar, omdat de competities daar zwakker zijn.
+In Nederland en Schotland tellen deze cijfers iets minder zwaar, omdat een paar sterke clubs daar tegen veel zwakkere spelen.
+De kampioen speelt in de Continentale Beker en de winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -40855,6 +40866,7 @@ Do kolejnej gwiazdki brakuje: {}|Nog nodig voor de volgende ster: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Na vorig seizoen wil hij een voorsprong: {1} vooraf.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Gemiddelde van je relaties bij de club en thuis. De zwakste: {1} {2}
 {#} z {#}|{1} van {2}
+Akademia　/　{#} z {#}|Academie　/　{1} van {2}
 poziom {#} z {#}|niveau {1} van {2}
 Ukończ testy na trzy gwiazdki|Rond de proeftraining af met drie sterren
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Precisie {1} van {2} punten, training {3}%, herstel {4}% energie
@@ -47702,7 +47714,8 @@ Bu kayıt, oyunun daha yeni bir sürümünden. Oyunu güncelle.
 Oyunu güncelle
 Daha yeni bir sürümün kaydı
 Bütün ülkelerde aynı seviyedeki liglerin en iyi oyuncusu. Gole, asiste, reytinge ve yıldız seviyesine bakılır, kalecilerde de gol yenmeyen maçlara.
-Hollanda ve İskoçya’da ligler daha zayıf olduğu için bu rakamlar daha az sayılır.
+Hollanda ve İskoçya’da birkaç güçlü kulüp çok daha zayıf rakiplerle oynadığı için bu rakamlar biraz daha az sayılır.
+Lig şampiyonu Kıta Kupası’nda oynar, ulusal kupayı kazanan ise Kâşifler Kupası’nda önceliklidir.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -47740,6 +47753,7 @@ Do kolejnej gwiazdki brakuje: {}|Sonraki yıldız için eksik: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Geçen sezondan sonra avans istiyor: baştan {1}.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Kulüpteki ve evdeki ilişkilerinin ortalaması. En zayıfı: {1} {2}
 {#} z {#}|{1}/{2}
+Akademia　/　{#} z {#}|Akademi　/　{1}/{2}
 poziom {#} z {#}|seviye {1}/{2}
 Ukończ testy na trzy gwiazdki|Seçmeleri üç yıldızla tamamla
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Vuruş isabeti: {2} üzerinden {1} puan, antrenman {3}%, dinlenme {4}% enerji
@@ -54686,7 +54700,8 @@ Simpanan ini berasal dari versi game yang lebih baru. Perbarui game ini.
 Perbarui game
 Simpanan dari versi lebih baru
 Pemain terbaik dari liga selevel di semua negara. Yang dihitung: gol, assist, rating, dan level bintang, sedangkan untuk kiper clean sheet.
-Di Belanda dan Skotlandia, angka-angka ini bernilai lebih kecil karena liganya lebih lemah.
+Di Belanda dan Skotlandia, angka-angka ini bernilai sedikit lebih kecil karena beberapa klub kuat di sana melawan klub yang jauh lebih lemah.
+Juara liga bermain di Piala Kontinental, sedangkan juara piala nasional diprioritaskan masuk Piala Penjelajah.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -54724,6 +54739,7 @@ Do kolejnej gwiazdki brakuje: {}|Kurang untuk bintang berikutnya: {1}
 Po zeszłym sezonie chce forów: {#} na start.|Setelah musim lalu dia minta keunggulan awal: {1}.
 Średnia relacji w klubie i w domu. Najsłabsza: {} {#}|Rata-rata hubungan di klub dan di rumah. Yang terlemah: {1} {2}
 {#} z {#}|{1} dari {2}
+Akademia　/　{#} z {#}|Akademi　/　{1} dari {2}
 poziom {#} z {#}|level {1} dari {2}
 Ukończ testy na trzy gwiazdki|Tuntaskan seleksi dengan tiga bintang
 Celność zagrań {#} z {#} pkt, trening {#}%, odpoczynek {#}% energii|Akurasi {1} dari {2} poin, latihan {3}%, istirahat {4}% energi
