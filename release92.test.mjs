@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {rookie,sign,duties,reserveTraining,hurt92,sick54} from './career.mjs'
 import {upcoming} from './world.mjs'
-import {catalog,shopAction,shopRound,part68,open68,news68} from './shop.mjs'
+import {catalog,shopAction,shopRound,part68,news68} from './shop.mjs'
 import {goods68,text68} from './goods68.mjs'
 import {goods92} from './goods92.mjs'
 import {crew92,dance91} from './stage89.mjs'
@@ -19,14 +19,7 @@ test('v92: eighteen more things on every shelf, most of them open in the first s
  // A rich fourth season has far more to buy than the 45 000 credits in the bank.
  assert.ok(goods92.filter(g=>g[4]<=4).reduce((n,g)=>n+g[3],0)>200000)
 })
-test('v93: the gauge of the lifestyle is full only when everything that is open is bought',()=>{
- const c=make(8);catalog(c);c.shop??={pairs:{},life:{},staff:{},deals:{}};assert.equal(part68(c),0)
- for(const g of goods68.filter(g=>g[4]<=8&&!g[0].endsWith('92')))c.shop.life[g[0]]=true
- const half=part68(c);assert.ok(half>20&&half<80,half)
- for(const g of goods92.filter(g=>g[4]<=8).slice(1))c.shop.life[g[0]]=true
- assert.ok(part68(c)>half&&part68(c)<100);assert.ok(open68(c)>goods92.length/2)
- assert.ok(news68(make(4)).includes('Kino pod gwiazdami'))
-})
+test('v92: a dear new thing is among the news of its season',()=>{assert.ok(news68(make(4)).includes('Kino pod gwiazdami'))})
 test('v92: a cook, a media manager, new boots, a shake and four projects can be bought and work',()=>{
  const c=make(4);c.cash=1e6;c.energy=40;c.morale=50
  for(const id of ['buyHirecook92','buyHiremedia92','buyBoot9','buyDrink5','buyLegacytalent92'])assert.ok(shopAction(c,id),id)

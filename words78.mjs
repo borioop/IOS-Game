@@ -2125,6 +2125,7 @@ Para la próxima estrella te falta
 Terminar entreno
 recoge el resultado
 Puedes completar toda la carrera sin pagar. Esto solo son atajos.
+Comprado
 Comprado para siempre
 Una sola compra, para siempre
 Paga doble tras cada partido
@@ -9155,6 +9156,7 @@ Para a próxima estrela, falta
 Terminar treino
 ver resultado
 Dá para fazer a carreira inteira sem pagar. Isto são só atalhos.
+Comprados
 Comprado para sempre
 Uma compra, para sempre
 Pagamento em dobro depois de cada jogo
@@ -16180,6 +16182,7 @@ Zum nächsten Stern fehlt noch
 Training beenden
 Ergebnis abholen
 Du kannst die ganze Karriere spielen, ohne zu bezahlen. Das hier sind nur Abkürzungen.
+Gekauft
 Für immer gekauft
 Einmal kaufen, für immer
 Doppelte Auszahlung nach jedem Spiel
@@ -23218,6 +23221,7 @@ Pour l’étoile suivante, il manque
 Finir la séance
 prends le résultat
 Tu peux faire toute la carrière sans payer. Ce ne sont que des raccourcis.
+Achetés
 Acheté pour toujours
 Un seul achat, pour toujours
 Paie doublée après chaque match
@@ -30264,6 +30268,7 @@ Per la prossima stella mancano
 Finisci l’allenamento
 vedi il risultato
 Tutta la carriera si gioca senza pagare. Queste sono solo scorciatoie.
+Acquistati
 Tuo per sempre
 Un solo acquisto, per sempre
 Compenso doppio dopo ogni partita
@@ -37290,6 +37295,7 @@ Voor de volgende ster heb je nog nodig
 Training afmaken
 resultaat ophalen
 De hele carrière speel je zonder te betalen. Dit zijn alleen kortere wegen.
+Gekocht
 Voor altijd van jou
 Eén aankoop, voor altijd
 Dubbele uitbetaling na elke wedstrijd
@@ -44388,6 +44394,7 @@ Sonraki yıldız için eksik
 Antrenmanı tamamla
 sonucu al
 Bütün kariyeri para vermeden oynarsın. Bunlar sadece kestirme.
+Satın alınan
 Kalıcı satın alındı
 Tek alım, kalıcı
 Her maçtan sonra çift ödeme
@@ -51585,6 +51592,7 @@ Untuk bintang berikutnya kamu masih butuh
 Selesaikan latihan
 ambil hasil
 Seluruh karier bisa kamu jalani tanpa membayar. Ini cuma jalan pintas.
+Dibeli
 Dibeli untuk selamanya
 Sekali beli, untuk selamanya
 Bayaran ganda setiap usai laga

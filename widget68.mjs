@@ -14,7 +14,7 @@ export function widget68(c,say=x=>x){
   place:t.round&&at?say(at+'. miejsce'):'',league:say(title(division(w)))
  }
  // The score of the scoreboard: the home team first.
- if(l?.against)card.last={score:(l.away50?[l.score[1],l.score[0]]:l.score).join(':'),rival:l.against,note:[l.goals?say('Gole')+' '+l.goals:'',l.assists?say('Asysty')+' '+l.assists:'',l.rating?say('Ocena')+' '+say(l.rating.toFixed(1).replace('.',',')):''].filter(Boolean).join(' · ')}
+ if(l?.against)card.last={score:(l.away50?[l.score[1],l.score[0]]:l.score).join(':'),rival:l.against,note:[say(l.score[0]>l.score[1]?'Wygrana':l.score[0]<l.score[1]?'Porażka':'Remis'),l.goals?say('Gole')+' '+l.goals:'',l.assists?say('Asysty')+' '+l.assists:'',l.rating?say('Ocena')+' '+say(l.rating.toFixed(1).replace('.',',')):''].filter(Boolean).join(' · ')}
  if(f?.opponent!=null){
   const stake=stake38(c)
   card.match={

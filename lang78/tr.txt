@@ -2124,6 +2124,7 @@ Do kolejnej gwiazdki brakuje|Sonraki yıldız için eksik
 Dokończ trening|Antrenmanı tamamla
 odbierz wynik|sonucu al
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Bütün kariyeri para vermeden oynarsın. Bunlar sadece kestirme.
+Kupione|Satın alınan
 Kupione na zawsze|Kalıcı satın alındı
 Jeden zakup, na zawsze|Tek alım, kalıcı
 Podwójna wypłata po każdym meczu|Her maçtan sonra çift ödeme

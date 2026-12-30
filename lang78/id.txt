@@ -2124,6 +2124,7 @@ Do kolejnej gwiazdki brakuje|Untuk bintang berikutnya kamu masih butuh
 Dokończ trening|Selesaikan latihan
 odbierz wynik|ambil hasil
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Seluruh karier bisa kamu jalani tanpa membayar. Ini cuma jalan pintas.
+Kupione|Dibeli
 Kupione na zawsze|Dibeli untuk selamanya
 Jeden zakup, na zawsze|Sekali beli, untuk selamanya
 Podwójna wypłata po każdym meczu|Bayaran ganda setiap usai laga

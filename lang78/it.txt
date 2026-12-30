@@ -2123,6 +2123,7 @@ Do kolejnej gwiazdki brakuje|Per la prossima stella mancano
 Dokończ trening|Finisci l’allenamento
 odbierz wynik|vedi il risultato
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Tutta la carriera si gioca senza pagare. Queste sono solo scorciatoie.
+Kupione|Acquistati
 Kupione na zawsze|Tuo per sempre
 Jeden zakup, na zawsze|Un solo acquisto, per sempre
 Podwójna wypłata po każdym meczu|Compenso doppio dopo ogni partita

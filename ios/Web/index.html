@@ -471,6 +471,8 @@ main>section{min-width:0;width:100%}
 .starGoal{padding:14px}.starGoal strong,.steps{font:20px B;color:var(--lime)}
 .shelf>.friendly{border:none;margin:0;border-radius:0;display:flex;align-items:end;justify-content:space-between;padding:12px;min-height:110px;text-shadow:0 2px 6px black}
 .shelf>.friendly:before{top:50%}
+.own93{position:relative;display:flex;align-items:baseline;gap:6px;padding:10px 12px 14px;background:#081a35;font-size:14px;color:#c6daef}.own93 b{color:#fff}.own93 strong{margin-left:auto;font:20px B;color:var(--lime)}
+.own93 i{position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--lime) var(--n),#24406b 0)}
 .shelf p{margin:12px;font-size:14px;color:#c6daef}
 .steps{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#031330db;border-radius:8px}
 .steps .step{margin:0;width:40px;height:42px;font:26px B;padding:0;background:transparent}
@@ -1866,6 +1868,46 @@ main .steps .step{width:44px;height:44px}
 .a-rysunek{--art:url(assets/a36-rysunek.webp)}
 .a-rytm{--art:url(assets/a36-rytm.webp)}
 .a-rywal{--art:url(assets/a36-rywal.webp)}
+.a-s-aksamit{--art:url(assets/a36-s-aksamit.webp);--side:87%}
+.a-s-albatros{--art:url(assets/a36-s-albatros.webp);--side:87%}
+.a-s-bocian{--art:url(assets/a36-s-bocian.webp);--side:87%}
+.a-s-bursztyn{--art:url(assets/a36-s-bursztyn.webp);--side:87%}
+.a-s-cegla{--art:url(assets/a36-s-cegla.webp);--side:87%}
+.a-s-drzemka{--art:url(assets/a36-s-drzemka.webp);--side:87%}
+.a-s-grawitacja{--art:url(assets/a36-s-grawitacja.webp);--side:87%}
+.a-s-grom{--art:url(assets/a36-s-grom.webp);--side:87%}
+.a-s-grzebien{--art:url(assets/a36-s-grzebien.webp);--side:87%}
+.a-s-igla{--art:url(assets/a36-s-igla.webp);--side:87%}
+.a-s-impuls{--art:url(assets/a36-s-impuls.webp);--side:87%}
+.a-s-kamerton{--art:url(assets/a36-s-kamerton.webp);--side:87%}
+.a-s-kasztan{--art:url(assets/a36-s-kasztan.webp);--side:87%}
+.a-s-kladka{--art:url(assets/a36-s-kladka.webp);--side:87%}
+.a-s-klucz{--art:url(assets/a36-s-klucz.webp);--side:87%}
+.a-s-kometa{--art:url(assets/a36-s-kometa.webp);--side:87%}
+.a-s-koszyk{--art:url(assets/a36-s-koszyk.webp);--side:87%}
+.a-s-kotwica{--art:url(assets/a36-s-kotwica.webp);--side:87%}
+.a-s-labirynt{--art:url(assets/a36-s-labirynt.webp);--side:87%}
+.a-s-latawiec{--art:url(assets/a36-s-latawiec.webp);--side:87%}
+.a-s-listek{--art:url(assets/a36-s-listek.webp);--side:87%}
+.a-s-marmur{--art:url(assets/a36-s-marmur.webp);--side:87%}
+.a-s-most{--art:url(assets/a36-s-most.webp);--side:87%}
+.a-s-muszla{--art:url(assets/a36-s-muszla.webp);--side:87%}
+.a-s-paproc{--art:url(assets/a36-s-paproc.webp);--side:87%}
+.a-s-parasol{--art:url(assets/a36-s-parasol.webp);--side:87%}
+.a-s-pawilon{--art:url(assets/a36-s-pawilon.webp);--side:87%}
+.a-s-plomyk{--art:url(assets/a36-s-plomyk.webp);--side:87%}
+.a-s-skarbonka{--art:url(assets/a36-s-skarbonka.webp);--side:87%}
+.a-s-smok{--art:url(assets/a36-s-smok.webp);--side:87%}
+.a-s-soczewka{--art:url(assets/a36-s-soczewka.webp);--side:87%}
+.a-s-sowa{--art:url(assets/a36-s-sowa.webp);--side:87%}
+.a-s-szept{--art:url(assets/a36-s-szept.webp);--side:87%}
+.a-s-szprycha{--art:url(assets/a36-s-szprycha.webp);--side:87%}
+.a-s-szron{--art:url(assets/a36-s-szron.webp);--side:87%}
+.a-s-turbina{--art:url(assets/a36-s-turbina.webp);--side:87%}
+.a-s-wiatrak{--art:url(assets/a36-s-wiatrak.webp);--side:87%}
+.a-s-zagiel{--art:url(assets/a36-s-zagiel.webp);--side:87%}
+.a-s-zmierzch{--art:url(assets/a36-s-zmierzch.webp);--side:87%}
+.a-s-zorza{--art:url(assets/a36-s-zorza.webp);--side:87%}
 .a-sala{--art:url(assets/a36-sala.webp)}
 .a-sala-trofeow{--art:url(assets/a36-sala-trofeow.webp);--side:88%}
 .a-salto{--art:url(assets/a36-salto.webp)}
@@ -4736,9 +4778,25 @@ function base68(c){
 const lifestyle=c=>base68(c)+has68(c.shop?.life).length
 const allBase68=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
 const allStyle48=allBase68+goods68.length
-const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
-  collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
-const part68=c=>Math.min(100,Math.floor(100*lifestyle(c)/Math.max(1,open68(c))))
+const legacy93=['academy','foundation','talent92','schools92','hospital92','arena92']
+const all93=c=>allStyle48+base35.length+legacy93.length*top83
+function have93(c){
+  const l=c.shop?.life||{}
+  return lifestyle(c)+base35.filter(([key])=>l[key]).length+legacy93.reduce((n,key)=>n+Math.min(l[key]||0,top83),0)
+}
+const share93=(have,all)=>have?Math.max(1,Math.floor(100*have/all)):0
+const part68=c=>share93(have93(c),all93(c))
+const shelves93=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo']
+function shelf93(c,title,rows){
+  if(!shelves93.includes(title))return null
+  if(title==='Dziedzictwo')return [have93({shop:{life:Object.fromEntries(legacy93.map(k=>[k,c.shop?.life?.[k]]))}}),legacy93.length*top83]
+  return [rows.filter(r=>r.id==='buyMaintain'||/^(Posiadasz|Podarowane)$/.test(r.lock)).length,rows.length]
+}
+const own93=x=>{
+  if(!x)return ''
+  const n=share93(...x)
+  return '<div class="own93"><span>Kupione</span> <b>'+x[0]+' / '+x[1]+'</b><strong>'+n+'%</strong><i style="--n:'+n+'%"></i></div>'
+}
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 const top83=10
 const gains87={
@@ -5062,7 +5120,7 @@ function shopPanel(c,only,swap={}){
     const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p></details>':'<p>'+rules+'</p>'
     return (
     '<div class="shelf'+(brief?' brief87':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
-    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+intro+
+    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+own93(shelf93(c,title,all))+intro+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock,facts,duration})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong>'+
@@ -5204,7 +5262,7 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key];s.gone62={...s.gone62,[key]:1}}
 }
 
-return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,open68,part68,top83,rank48,drink85,pair63,span77,sponsorFee,upkeep35,bag85,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
+return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,all93,have93,share93,part68,shelf93,top83,rank48,drink85,pair63,span77,sponsorFee,upkeep35,bag85,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
 })();
 modules.league=(()=>{
 const {cashLabel} = modules.shop;
@@ -9627,6 +9685,7 @@ Do kolejnej gwiazdki brakuje|To reach the next star you need
 Dokończ trening|Finish the session
 odbierz wynik|take the result
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|You can play the whole career without paying. These are only shortcuts.
+Kupione|Bought
 Kupione na zawsze|Bought for good
 Jeden zakup, na zawsze|One purchase, for good
 Podwójna wypłata po każdym meczu|Double pay after every match
@@ -16619,6 +16678,7 @@ Para la próxima estrella te falta
 Terminar entreno
 recoge el resultado
 Puedes completar toda la carrera sin pagar. Esto solo son atajos.
+Comprado
 Comprado para siempre
 Una sola compra, para siempre
 Paga doble tras cada partido
@@ -23649,6 +23709,7 @@ Para a próxima estrela, falta
 Terminar treino
 ver resultado
 Dá para fazer a carreira inteira sem pagar. Isto são só atalhos.
+Comprados
 Comprado para sempre
 Uma compra, para sempre
 Pagamento em dobro depois de cada jogo
@@ -30674,6 +30735,7 @@ Zum nächsten Stern fehlt noch
 Training beenden
 Ergebnis abholen
 Du kannst die ganze Karriere spielen, ohne zu bezahlen. Das hier sind nur Abkürzungen.
+Gekauft
 Für immer gekauft
 Einmal kaufen, für immer
 Doppelte Auszahlung nach jedem Spiel
@@ -37712,6 +37774,7 @@ Pour l’étoile suivante, il manque
 Finir la séance
 prends le résultat
 Tu peux faire toute la carrière sans payer. Ce ne sont que des raccourcis.
+Achetés
 Acheté pour toujours
 Un seul achat, pour toujours
 Paie doublée après chaque match
@@ -44758,6 +44821,7 @@ Per la prossima stella mancano
 Finisci l’allenamento
 vedi il risultato
 Tutta la carriera si gioca senza pagare. Queste sono solo scorciatoie.
+Acquistati
 Tuo per sempre
 Un solo acquisto, per sempre
 Compenso doppio dopo ogni partita
@@ -51784,6 +51848,7 @@ Voor de volgende ster heb je nog nodig
 Training afmaken
 resultaat ophalen
 De hele carrière speel je zonder te betalen. Dit zijn alleen kortere wegen.
+Gekocht
 Voor altijd van jou
 Eén aankoop, voor altijd
 Dubbele uitbetaling na elke wedstrijd
@@ -58882,6 +58947,7 @@ Sonraki yıldız için eksik
 Antrenmanı tamamla
 sonucu al
 Bütün kariyeri para vermeden oynarsın. Bunlar sadece kestirme.
+Satın alınan
 Kalıcı satın alındı
 Tek alım, kalıcı
 Her maçtan sonra çift ödeme
@@ -66079,6 +66145,7 @@ Untuk bintang berikutnya kamu masih butuh
 Selesaikan latihan
 ambil hasil
 Seluruh karier bisa kamu jalani tanpa membayar. Ini cuma jalan pintas.
+Dibeli
 Dibeli untuk selamanya
 Sekali beli, untuk selamanya
 Bayaran ganda setiap usai laga
@@ -79743,7 +79810,7 @@ function widget68(c,say=x=>x){
   place:t.round&&at?say(at+'. miejsce'):'',league:say(title(division(w)))
  }
  // The score of the scoreboard: the home team first.
- if(l?.against)card.last={score:(l.away50?[l.score[1],l.score[0]]:l.score).join(':'),rival:l.against,note:[l.goals?say('Gole')+' '+l.goals:'',l.assists?say('Asysty')+' '+l.assists:'',l.rating?say('Ocena')+' '+say(l.rating.toFixed(1).replace('.',',')):''].filter(Boolean).join(' · ')}
+ if(l?.against)card.last={score:(l.away50?[l.score[1],l.score[0]]:l.score).join(':'),rival:l.against,note:[say(l.score[0]>l.score[1]?'Wygrana':l.score[0]<l.score[1]?'Porażka':'Remis'),l.goals?say('Gole')+' '+l.goals:'',l.assists?say('Asysty')+' '+l.assists:'',l.rating?say('Ocena')+' '+say(l.rating.toFixed(1).replace('.',',')):''].filter(Boolean).join(' · ')}
  if(f?.opponent!=null){
   const stake=stake38(c)
   card.match={
@@ -80457,7 +80524,7 @@ const {styles47,steps47,level47} = modules.form47;
 const {todo51,wait62} = modules.todo51;
 const {gauges67,joy67} = modules.gauge67;
 const {legal51} = modules.legal51;
-const {shoe63,studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
+const {shoe63,studs50,boots,boot48,news68,have93,all93,part68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
 const {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} = modules.ads46;
 const {phone57} = modules.phone57;
 const {cloud57,head57,sure57} = modules.cloud57;
@@ -81990,7 +82057,7 @@ function content(){
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
   if(page==='shop')enter86()
-  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+lifestyle(c)+' / '+open68(c)+' · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64(),at86.part)
+  if(page==='shop')return panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)

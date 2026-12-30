@@ -40,7 +40,7 @@ import {styles47,steps47,level47} from './form47.mjs'
 import {todo51,wait62} from './todo51.mjs'
 import {gauges67,joy67} from './gauge67.mjs'
 import {legal51} from './legal51.mjs'
-import {shoe63,studs50,boots,boot48,news68,open68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
+import {shoe63,studs50,boots,boot48,news68,have93,all93,part68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} from './ads46.mjs'
 import {phone57} from './phone57.mjs'
 import {cloud57,head57,sure57} from './cloud57.mjs'
@@ -1671,7 +1671,7 @@ function content(){
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
   if(page==='shop')enter86()
-  if(page==='shop')return panorama(37,'Styl życia','Kolekcja '+lifestyle(c)+' / '+open68(c)+' · '+cashLabel(c.cash),'major')+chapters33('Działy stylu życia',life64(),at86.part)
+  if(page==='shop')return panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)

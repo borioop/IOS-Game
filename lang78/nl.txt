@@ -2123,6 +2123,7 @@ Do kolejnej gwiazdki brakuje|Voor de volgende ster heb je nog nodig
 Dokończ trening|Training afmaken
 odbierz wynik|resultaat ophalen
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|De hele carrière speel je zonder te betalen. Dit zijn alleen kortere wegen.
+Kupione|Gekocht
 Kupione na zawsze|Voor altijd van jou
 Jeden zakup, na zawsze|Eén aankoop, voor altijd
 Podwójna wypłata po każdym meczu|Dubbele uitbetaling na elke wedstrijd

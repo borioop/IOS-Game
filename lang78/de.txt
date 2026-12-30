@@ -2123,6 +2123,7 @@ Do kolejnej gwiazdki brakuje|Zum nächsten Stern fehlt noch
 Dokończ trening|Training beenden
 odbierz wynik|Ergebnis abholen
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Du kannst die ganze Karriere spielen, ohne zu bezahlen. Das hier sind nur Abkürzungen.
+Kupione|Gekauft
 Kupione na zawsze|Für immer gekauft
 Jeden zakup, na zawsze|Einmal kaufen, für immer
 Podwójna wypłata po każdym meczu|Doppelte Auszahlung nach jedem Spiel

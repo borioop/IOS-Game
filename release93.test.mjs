@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {rookie,sign} from './career.mjs'
-import {catalog,shopAction,shopRound,shopPanel} from './shop.mjs'
+import {catalog,shopAction,shopRound,shopPanel,shelf93,have93,all93,part68} from './shop.mjs'
 import {sponsors93,goals93,first93,stay93,newDeals93} from './sponsors93.mjs'
 import {fresh86} from './fresh86.mjs'
 import {gauges67} from './gauge67.mjs'
@@ -59,4 +59,13 @@ test('v93: one card for the role in the club, one for the country, next matches 
 test('v93: the people of the career are tiles, not a fold with folds of the same look',()=>{
  const c={arcs21:{6:{name:'Artur <b>',trust:70,path:[{j:0,index:0,season:1,played:4}],season:1,club:'Klub'},1:{name:'Ola',trust:80,path:[0,1,3,5].map(j=>({j,index:0,season:1,played:9})),season:1,club:'Klub'}}}
  const html=people21(c);assert.equal(html.split('<details').length-1,2);assert.ok(html.startsWith('<section class="people21"><div'));assert.ok(html.includes('Artur &lt;b&gt;'));assert.ok(html.includes('Bliska relacja')&&html.includes('Rozdziały 1 / 4'));assert.equal(people21({}),'')
+})
+test('v93: every shelf says how much of it is bought, the page and the dressing room the sum of it',()=>{
+ const c=make(20);c.cash=1e12;c.life={since:1,name:'Ola'}
+ const sum=()=>catalog(c).map(g=>shelf93(c,g.title,g.rows)).filter(Boolean).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
+ assert.deepEqual(sum(),[have93(c),all93(c)]);assert.ok(part68(c)<5)
+ const html=shopPanel(c);assert.equal(html.split('class="own93"').length-1,7);assert.equal(shopPanel(c,['Napoje','Buty','Sponsorzy','Sztab']).split('own93').length,1)
+ // Buy all there is: every shelf and the whole end at 100%, and not a thing before.
+ for(let n=0;n<900;n++){const r=catalog(c).filter(g=>shelf93(c,g.title,g.rows)).flatMap(g=>g.rows).find(r=>!r.lock&&r.id!=='buyMaintain');if(!r)break;assert.ok(part68(c)<100);c.cash=1e12;assert.ok(shopAction(c,r.id),r.id)}
+ assert.deepEqual(sum(),[all93(c),all93(c)]);assert.equal(part68(c),100);assert.equal([...shopPanel(c).matchAll(/<strong>100%<\/strong><i/g)].length,7)
 })

@@ -2123,6 +2123,7 @@ Do kolejnej gwiazdki brakuje|Pour l’étoile suivante, il manque
 Dokończ trening|Finir la séance
 odbierz wynik|prends le résultat
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Tu peux faire toute la carrière sans payer. Ce ne sont que des raccourcis.
+Kupione|Achetés
 Kupione na zawsze|Acheté pour toujours
 Jeden zakup, na zawsze|Un seul achat, pour toujours
 Podwójna wypłata po każdym meczu|Paie doublée après chaque match

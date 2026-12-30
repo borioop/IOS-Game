@@ -2126,6 +2126,7 @@ Do kolejnej gwiazdki brakuje|To reach the next star you need
 Dokończ trening|Finish the session
 odbierz wynik|take the result
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|You can play the whole career without paying. These are only shortcuts.
+Kupione|Bought
 Kupione na zawsze|Bought for good
 Jeden zakup, na zawsze|One purchase, for good
 Podwójna wypłata po każdym meczu|Double pay after every match

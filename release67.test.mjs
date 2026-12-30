@@ -62,7 +62,7 @@ test('v67: in the open field the ring on the grass is where the chip drops',()=>
 import {rookie,sign,bench,trustNeeded31} from './career.mjs'
 import {kin37} from './kin37.mjs'
 import {top54} from './risk54.mjs'
-import {lifestyle,open68,part68} from './shop.mjs'
+import {lifestyle,part68} from './shop.mjs'
 import {gauges67,joy67,bonds67,spot67} from './gauge67.mjs'
 const make=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.energy=100;return c}
 test('v67: the gauges sum up what the career already knows',()=>{
@@ -73,7 +73,7 @@ test('v67: the gauges sum up what the career already knows',()=>{
  c.life={...c.life,since:1};c.ties[3]=10;assert.equal(bonds67(c).length,7);assert.equal(joy67(c).weak,'Partnerka')
  // The place in the squad says the same as the button that starts the match.
  for(const trust of [12,30,44,58,70,90]){c.ties[0]=trust;const s=spot67(c);if(s.word!=='Trybuny')assert.equal(s.word==='Ławka',!!bench(c),trust+' '+s.word);assert.equal(s.value,Math.min(100,Math.round(100*trust/top54(trustNeeded31(c)))))}
- const [joy,spot,style]=gauges67(c);assert.deepEqual([joy.id,spot.id,style.id],['joy','spot','style']);assert.equal(style.value,part68(c));assert.ok(open68(c)<15,'only what the shop has opened counts')
+ const [joy,spot,style]=gauges67(c);assert.deepEqual([joy.id,spot.id,style.id],['joy','spot','style']);assert.equal(style.value,part68(c))
  assert.deepEqual(gauges67({ties:[0,0,0,0,0]}),[],'the academy has no gauges')
  // Neither the form nor the morale came back, and nothing leads to the shop of money.
  const hub=file('hub.mjs'),row=hub.slice(hub.indexOf('function readiness('),hub.indexOf('function lockerArt('))

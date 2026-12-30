@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {rookie,sign} from './career.mjs'
 import {kin37} from './kin37.mjs'
 import {newDeals93} from './sponsors93.mjs'
-import {catalog,shopAction,shopPanel,shopRound,news68,open68,part68,lifestyle,base68,upkeep35,homeRest54,picture} from './shop.mjs'
+import {catalog,shopAction,shopPanel,shopRound,news68,part68,lifestyle,base68,upkeep35,homeRest54,picture} from './shop.mjs'
 import {goods68,text68} from './goods68.mjs'
 import {set44,say44} from './lang44.mjs'
 const make=(season=1)=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.energy=100;c.season=season;kin37(c);return c}
@@ -21,7 +21,7 @@ test('v68: at least three new things open in every season after the first',()=>{
   if(season===2)money=fresh.reduce((n,name)=>n+now.find(r=>r.name===name).price,0)
  }
  assert.deepEqual(news68(make(1)),[]);assert.ok(money*100>80000,'the second season has something to save for: '+money*100+' zł')
- assert.ok(open68(make(3))>open68(make(2)));assert.ok(part68(make(9))<=100)
+ assert.ok(part68(make(9))<=100)
 })
 test('v68: every thing has its own photo, an effect and words in both languages',()=>{
  const photos=goods68.map(g=>g[6]),names=goods68.map(g=>g[2]);assert.equal(new Set(photos).size,photos.length);assert.equal(new Set(names).size,names.length);assert.equal(new Set(goods68.map(g=>g[0])).size,goods68.length)

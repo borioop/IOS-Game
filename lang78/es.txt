@@ -2124,6 +2124,7 @@ Do kolejnej gwiazdki brakuje|Para la próxima estrella te falta
 Dokończ trening|Terminar entreno
 odbierz wynik|recoge el resultado
 Całą karierę przejdziesz bez płacenia. To tylko skróty.|Puedes completar toda la carrera sin pagar. Esto solo son atajos.
+Kupione|Comprado
 Kupione na zawsze|Comprado para siempre
 Jeden zakup, na zawsze|Una sola compra, para siempre
 Podwójna wypłata po każdym meczu|Paga doble tras cada partido

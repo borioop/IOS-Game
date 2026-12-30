@@ -86,12 +86,28 @@ export function base68(c){
 export const lifestyle=c=>base68(c)+has68(c.shop?.life).length
 export const allBase68=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
 export const allStyle48=allBase68+goods68.length
-// How many of them the shop has opened so far: the measure of the lifestyle grows
-// with the seasons, so a new season always brings something to look at.
-export const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
-  collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
-// v93: 100% means everything the shop has opened so far, so it is never reached early.
-export const part68=c=>Math.min(100,Math.floor(100*lifestyle(c)/Math.max(1,open68(c))))
+// v93: one measure of the lifestyle, the same on the shelves, on top of the page and in the
+// dressing room: everything the shop will ever sell. The projects of the legacy count level by level.
+const legacy93=['academy','foundation','talent92','schools92','hospital92','arena92']
+export const all93=c=>allStyle48+base35.length+legacy93.length*top83
+export function have93(c){
+  const l=c.shop?.life||{}
+  return lifestyle(c)+base35.filter(([key])=>l[key]).length+legacy93.reduce((n,key)=>n+Math.min(l[key]||0,top83),0)
+}
+export const share93=(have,all)=>have?Math.max(1,Math.floor(100*have/all)):0
+export const part68=c=>share93(have93(c),all93(c))
+const shelves93=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo']
+// What the player has of one shelf: [bought, of all].
+export function shelf93(c,title,rows){
+  if(!shelves93.includes(title))return null
+  if(title==='Dziedzictwo')return [have93({shop:{life:Object.fromEntries(legacy93.map(k=>[k,c.shop?.life?.[k]]))}}),legacy93.length*top83]
+  return [rows.filter(r=>r.id==='buyMaintain'||/^(Posiadasz|Podarowane)$/.test(r.lock)).length,rows.length]
+}
+const own93=x=>{
+  if(!x)return ''
+  const n=share93(...x)
+  return '<div class="own93"><span>Kupione</span> <b>'+x[0]+' / '+x[1]+'</b><strong>'+n+'%</strong><i style="--n:'+n+'%"></i></div>'
+}
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 // The highest level of the academy and of the foundation.
@@ -438,7 +454,7 @@ export function shopPanel(c,only,swap={}){
     const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p></details>':'<p>'+rules+'</p>'
     return (
     '<div class="shelf'+(brief?' brief87':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
-    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+intro+
+    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+own93(shelf93(c,title,all))+intro+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
     rows.map(({id,name,detail,price,action,lock,facts,duration})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong>'+
