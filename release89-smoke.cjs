@@ -45,9 +45,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const row=await p.evaluate(()=>{const box=document.querySelector('.picks88'),r=box.getBoundingClientRect(),all=[...box.children].map(e=>e.getBoundingClientRect()),own=box.querySelector('[aria-pressed=true]').getBoundingClientRect();return {slides:box.scrollWidth>box.clientWidth+1,own:own.left>=r.left-1&&own.right<=r.right+1,part:all.some(t=>t.left<r.left-6&&t.right>r.left+6||t.left<r.right-6&&t.right>r.right+6)}})
   assert.ok(row.own,name+' the owned haircut is in sight');assert.equal(row.slides,height<740);if(row.slides)assert.ok(row.part,name+' a part of a tile shows that the row goes on')
   await shot('profil')
+  // v92: the banner with his name is back on top of the page, so the editor is judged where it starts under the bar.
+  const near=()=>p.evaluate(()=>{for(let i=0;i<3;i++)scrollBy(0,document.querySelector('.studio88').getBoundingClientRect().top-document.querySelector('.jump33').getBoundingClientRect().bottom-4)})
   // Nothing lies on anything else, nothing is too small for a finger, no word is torn.
   for(const k of ['cut','hair','beard','ink']){
-   await tab(k)
+   await tab(k);await near()
    assert.deepEqual(await p.evaluate(()=>{const out=[],box=e=>document.querySelector(e).getBoundingClientRect(),[next,zoom,card,bar,apply,nav]=['[data-tool=next]','[data-tool=zoom]','.studio88','.jump33','[data-tool=apply]','nav'].map(box)
     if(next.bottom>zoom.top)out.push('round buttons');if(card.top<bar.bottom)out.push('card under the bar');if(apply.bottom>nav.top)out.push('apply under the menu')
     if(document.documentElement.scrollWidth>innerWidth)out.push('wide page');const jump=document.querySelector('.jump33');if(jump.scrollWidth>jump.clientWidth)out.push('wide bar')
@@ -58,7 +60,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // What he tried on has to be paid for, so the button stands above the menu on every phone.
   for(const [w,h,t,b] of height>800?[[375,812,50,34],[393,852,59,34],[402,874,62,34],[430,932,59,34],[440,956,62,34],[360,800,32,0],[width,height,top,bottom]]:[[375,667,20,0],[360,740,24,0],[412,732,24,0],[width,height,top,bottom]]){
    await glass(w,h,t,b)
-   for(const k of ['cut','ink']){await tab(k);await pick(0);const free=await p.evaluate(()=>{scrollTo(0,0);const [a,n]=['[data-tool=apply]','nav'].map(e=>document.querySelector(e).getBoundingClientRect());return n.top-a.bottom});assert.ok(free>=8,name+' '+w+'x'+h+' '+k+' '+free);await p.tap('[data-tool=reset]')}
+   for(const k of ['cut','ink']){await tab(k);await pick(0);await near();const free=await p.evaluate(()=>{const [a,n]=['[data-tool=apply]','nav'].map(e=>document.querySelector(e).getBoundingClientRect());return n.top-a.bottom});assert.ok(free>=8,name+' '+w+'x'+h+' '+k+' '+free);await p.tap('[data-tool=reset]')}
   }
   // 2. The sentence about looks and tattoos, in the language of the player; no Polish name of a button.
   assert.match((await p.locator('.controls88 small').innerText()).trim(),text[lang].note)

@@ -41,9 +41,10 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   await p.setViewportSize({width:z,height:a});await p.waitForTimeout(300);await p.tap('nav [data-id=home]');await p.locator('.home .primary').first().tap();await p.waitForSelector('.poster361')
   const inside=()=>p.evaluate(()=>[document.querySelectorAll('.poster361 .brief43').length,document.querySelectorAll('.brief43').length])
   const play=()=>p.evaluate(()=>{const e=[...document.querySelectorAll('main .primary')].find(e=>e.offsetParent).getBoundingClientRect(),n=document.querySelector('main>nav').getBoundingClientRect();return e.bottom<=n.top+1&&e.top>0})
+  // v92: the match is being read ahead just now, so a turned tablet may answer a moment later.
   if((await inside())[1]){assert.deepEqual(await inside(),[0,1],name+' lying');assert.ok(await play(),name+' button in reach');await shot('plakat')
-   await p.setViewportSize({width:a,height:z});await p.waitForTimeout(300);assert.deepEqual(await inside(),[1,1],name+' standing');assert.ok(await play(),name+' button in reach, standing')
-   await p.setViewportSize({width:z,height:a});await p.waitForTimeout(300);assert.deepEqual(await inside(),[0,1],name+' lying again')}
+   await p.setViewportSize({width:a,height:z});await p.waitForFunction(()=>document.querySelector('.poster361 .brief43'),null,{timeout:8000}).catch(()=>{});assert.deepEqual(await inside(),[1,1],name+' standing');assert.ok(await play(),name+' button in reach, standing')
+   await p.setViewportSize({width:z,height:a});await p.waitForFunction(()=>!document.querySelector('.poster361 .brief43'),null,{timeout:8000}).catch(()=>{});assert.deepEqual(await inside(),[0,1],name+' lying again')}
   await x.close()
  }
  const phone=async(w,h,lang)=>{

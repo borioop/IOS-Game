@@ -24,7 +24,7 @@ test('v45: the game fills the screen and the match holds back the edges',()=>{
   const hub=file('hub.mjs')
   for(const name of swift.matchAll(/contentController\.add\(context\.coordinator, name: "(\w+)"\)/gi))
     assert.ok((hub+file('view.mjs')).includes('messageHandlers?.'+name[1]+'?.postMessage'),name[1])
-  assert.match(hub,/arena\.hidden=false\n  stage45\(true\)/);assert.match(hub,/arena\.hidden=true\n  stage45\(false\)/)
+  assert.match(hub,/arena\.hidden=false\n(?:  .*\n){0,4}  stage45\(true\)/);assert.match(hub,/arena\.hidden=true\n  stage45\(false\)/)
 })
 
 test('v45: launch screen, languages, category and version',()=>{

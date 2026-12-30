@@ -33,8 +33,11 @@ test('rookies have no free kicks or penalties across successive match moments',(
      if(i!==11)s=advanceMatch(s)
    }
  }
+ // v92: each has its own skill.
  c.ability[4]=100
- assert.ok(duties(c).free&&duties(c).penalty,'one skill decides both')
+ assert.ok(duties(c).free&&!duties(c).penalty)
+ c.ability[2]=100
+ assert.ok(duties(c).free&&duties(c).penalty)
  c.played=20;c.ties[0]=c.ties[1]=80
  assert.ok(duties(c).captain&&duties(c).penalty)
  c.ties[0]=30

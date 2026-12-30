@@ -1,3 +1,7 @@
 # Pushing a change of this file runs the browser checks on GitHub's computers.
-# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 92, everything, the celebrations in a dropdown.
-all
+# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 92, the checks that still expected the old rules.
+pad65
+release30
+release36
+release88
+release89
