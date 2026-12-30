@@ -1,5 +1,5 @@
 import {pose as bodyPose,fieldBody,keeperBody,drawPlayer} from './player2d.mjs'
-import {sceneLight,turf,precipitation} from './weather.mjs'
+import {sceneLight,turf,precipitation,safe45} from './weather.mjs'
 import {bank} from './sounds.mjs'
 import {approved} from './approved.mjs'
 import {stadiumMix,recordings,impacts,impactKey} from './stadiumAudio.mjs'
@@ -231,6 +231,8 @@ const quiet33=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)')
 const calm33=()=>!!quiet33?.matches
 // When each goal board appeared, for its entrance.
 const goalSince361=new WeakMap()
+// Where the scorer stood when the ball went in, and which goal that was.
+const goalSpot89=new WeakMap()
 
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 export function captureFrame(state){
@@ -283,17 +285,25 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // The replay starts close to the boot and pulls out after the ball (`near` from 1 to 0).
   const scene=duel||calm33()?null:recorded?recorded.near>0?{...replay89,who:hero,ease:recorded.near}:null:stage89(state)
   if(scene)focusTarget=0
+  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  // After the whistle the match still lets the players run out their last steps. A dance
+  // is on the spot: without this the whole pitch would slide under his boots.
+  const spot=p=>{
+    if(recorded||!goalFor(p))return p
+    let at=goalSpot89.get(p)
+    if(!at||at.goal!==state.goalTime)goalSpot89.set(p,at={goal:state.goalTime,x:p.x,y:p.y})
+    return at
+  }
   const {wing,...aim31}=camera31(state,w,h)
-  if(scene)aim31.offset=clamp(scene.who.y-19,0,80)
+  if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
   const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
-  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
   const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
-  const placeX=p=>p.x+(recorded?0:aside89(scene,p))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
+  const placeX=p=>spot(p).x+(recorded||!scene?0:aside89(scene,p,spot(scene.who)))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
   const pan=scene?lens.pan+(placeX(scene.who)-lens.pan)*scene.ease:lens.pan
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
@@ -312,8 +322,9 @@ export function render(c,w,h,state,overlay,recorded=null) {
     Object.assign(lift89,{scale,x:w/2*(1-scale),y:h*.47*focus+top*(1-focus)-scale*top})
   }
   if(scene){
-    const p=scene.who,s=sizeAt(p.y),[x,y]=project(placeX(p),p.y)
-    Object.assign(lift89,frame89(scene,lift89,[x-leanOf(p)*s,y],1.95*s,w,h))
+    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(placeX(p),at.y)
+    // In a replay the camera waits where he strikes: the ball leaving his boot never moves it.
+    Object.assign(lift89,frame89(scene,lift89,[x-(recorded?0:leanOf(p)*s),y],1.95*s,w,h))
   }
   const push88=lift89.scale
   function path(points,color,width=0){
@@ -397,15 +408,17 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const crown=action==='header',toe=action==='sideVolley'?-side*12:crown?30*Math.sin(yaw):0
     const [bx,by]=project(q.x,q.y,q.z)
     const k=clamp(1-age/.32,0,1),blend=k*k*(3-2*k)
-    return [x+(bx-x-(pose0.root[0]+part[0]+toe)*s/122)*blend,
-      base+(by-base-(pose0.root[1]+part[1]-(crown?30:0))*s/122)*blend]
+    const dx=bx-x-(pose0.root[0]+part[0]+toe)*s/122,dy=by-base-(pose0.root[1]+part[1]-(crown?30:0))*s/122
+    // Live, a ball in the air is met up to 1.3 m ahead: a step towards it, no slide back across the grass.
+    const near=recorded?blend:blend*Math.min(1,.62*s/Math.max(1,Math.hypot(dx,dy)))
+    return [x+dx*near,base+dy*near]
   }
   const drop=state.windup88&&['volley','header'].includes(state.kickKind)?state.windup88:0
   const visibleBall=drop?{x:b.x-state.origin88.incoming*drop*9,y:b.y+drop*2,z:b.z+drop*(3.2-4.9*drop)}:b
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
-    const [x,y]=project(placeX(p),p.y)
-    const s=p.team==='keeper'?scaleAt(p.y):sizeAt(p.y)
+    const at=spot(p),[x,y]=project(placeX(p),at.y)
+    const s=p.team==='keeper'?scaleAt(p.y):sizeAt(at.y)
     if(p.team==='keeper'){
       oval(x,y,s*(.78+Math.abs(p.dive||0)),s*.18,'#00142972')
       return
@@ -528,8 +541,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
   function athlete(p){
     if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
     const home=p.team==='home',gk=!!p.gk,active=p===hero
-    const [x,y]=project(placeX(p),p.y)
-    const s=sizeAt(p.y)
+    const at=spot(p),[x,y]=project(placeX(p),at.y)
+    const s=sizeAt(at.y)
     const m=pace(p),speed=clamp((Math.hypot(m.vx,m.vy)-.2)/4,0,1)
     const phase=m.phase||0,yaw=Math.PI-facing(p,m)
     if(active&&!recorded&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
@@ -781,7 +794,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   // Depth-sorted layer: far (small y) first. The goal frame sits at y=0, the
   // own goal at y=105, so a player in front of a post is never covered by it.
   const holding=state.keeper.save?.type==='catch'&&!state.gone
-  const items=visible.map(p=>({y:p.y,draw:()=>athlete(p)}))
+  const items=visible.map(p=>({y:spot(p).y,draw:()=>athlete(p)}))
   // A high ball is drawn over the players just behind it: seen from above,
   // it is above their heads, never hidden inside a body.
   if(!holding&&!behind33)items.push({y:above33?-.001:b.y+(b.y>0&&b.y<.4?.4:0)+(b.z>1.1&&b.y>.5?1.6:0),draw:()=>{trail();football()}})
@@ -941,7 +954,8 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
-    const size=Math.min(w*.86,h*.74,490)
+    // Between the score of the match (lower on a phone with a cutout) and the head of the player.
+    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
     if(!recorded&&!goalSince361.has(state))goalSince361.set(state,now)
     const age=recorded||calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
@@ -949,7 +963,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,95+size*.2):h*.49)
+    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){

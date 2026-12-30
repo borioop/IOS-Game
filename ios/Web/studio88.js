@@ -371,7 +371,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
          c.lineCap='butt';line([mix(A,B,.32),mix(A,B,.5)],shirt,wide);line([mix(A,B,.32),mix(A,B,.42)],trim,wide);c.lineCap='round'
       }else{
          line([A,B],bright?base:shade(base,-.12),wide)
-         if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);c.lineCap='round'}
+         if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);if(mark)line([mix(A,B,.45),B],Y,wide);c.lineCap='round'}
          if(r===6.35&&mark){c.lineCap='butt';line([mix(A,B,mark<2?.1:0),mix(A,B,.62)],'#22344c',wide*.86);c.lineCap='round'}
       }
       return
@@ -412,12 +412,13 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    const side=sin(yaw)+s*.39*cos(yaw),boot=o.boots||'#192944'
    at(...ankle,shoeAngle,side<0?-1:1,1)
    const profile=step(0,.64,abs(side))
-   if(profile<1){
+   // One boot, never two half-seen on each other: the sock and the grass showed through.
+   if(profile<.5){
       oval(0,3,7.4,6.35,grad(0,-4,0,9,boot,shade(boot,-.32)),D,1.55)
       line([[-4,6],[4,6]],D,1.4)
       if(!far)for(let y of [0,2])line([[-3,y],[3,y]],D,.9)
+      restore();return
    }
-   c.globalAlpha*=profile
    c.scale(.49+.51*min(1,abs(side)),1)
    if(!far)for(let x of [-4,1,11,16])oval(x,8.1,1.65,1.75,D)
    path('M-6 -4 Q-1 -1 5 -4 L10 0 Q22 1 21 6 Q19 10 -6 8 Q-9 5 -6 -4Z',grad(0,-4,0,9,shade(boot,.34),boot,shade(boot,-.32)),dark,1.8)
@@ -437,7 +438,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
        if(s===1&&o.captain&&!gk){
          c.fillStyle=Y;c.fillRect(-14,l-10,28,10);text('C',0,l-1.6,9,D,null,1,'Arial')
        }
-     },near)
+     },near,s===1&&o.captain&&!gk)
    return
    }
    if(part===1){
@@ -452,7 +453,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      if(len>8){
        at(...mix(elbow,hand,1-7.5/len),Math.atan2(elbow[0]-hand[0],hand[1]-elbow[1]))
        c.globalAlpha*=step(8,15,len)
-       c.fillStyle=W;c.fillRect(-4.9,-2.5,9.8,5)
+       c.fillStyle=gk?W:'#ff8a1f';c.fillRect(-4.9,-2.5,9.8,5)
        restore()
      }
    }
@@ -605,8 +606,8 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      restore()
    }
    for(const s of S){const g=nearEar(s);if(g>0){
-     const x=23*sin(az+s*1.62),w=5.6,q=x<0?-1:1
-     c.save();if(g<1){c.beginPath();c.rect(q<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
+     const x=23*sin(az+s*1.62),w=5.6,e=x<0?-1:1
+     c.save();if(g<1){c.beginPath();c.rect(e<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
    }}
    if(cut===4&&fz<=-.12){oval(-fx*25,-23+jump,12,11,hair,D,2);oval(-fx*25-3,-26+jump,6,4.4,shade(hair,.16))}
 

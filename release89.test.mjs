@@ -1,0 +1,91 @@
+// v89: the picture of the match with the new players, drawn on a canvas that only
+// remembers where things were put. Each test is a fault found in the review of the match.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+function canvas(width,height){
+  const stack=[],mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]]
+  let m=[1,0,0,1,0,0]
+  const own={canvas:{width,height},globalAlpha:1,fillStyle:'',strokeStyle:'',texts:[],rects:[],fills:[],strokes:0,lift:null,ring:null,ellipse(x,y,rx){if(rx===.81)own.ring=[m[4],m[5]]},stroke(){own.strokes++},
+    save(){stack.push([m,own.globalAlpha])},restore(){const s=stack.pop();if(s)[m,own.globalAlpha]=s},
+    translate(x,y){m=mul(m,[1,0,0,1,x,y])},scale(x,y){m=mul(m,[x,0,0,y,0,0]);if(!own.lift&&stack.length===1&&x===y)own.lift=m},rotate(a){m=mul(m,[Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0])},
+    transform(...a){m=mul(m,a)},setTransform(...a){m=a.length>1?a:[1,0,0,1,0,0]},getTransform:()=>({a:m[0],b:m[1],c:m[2],d:m[3],e:m[4],f:m[5]}),
+    createLinearGradient:()=>({stops:[],addColorStop(at,color){this.stops.push(color)}}),createRadialGradient:()=>({addColorStop(){}}),createPattern:()=>({}),measureText:t=>({width:String(t).length*8}),
+    fill(){own.fills.push([own.fillStyle.stops||[],own.globalAlpha])},fillRect(x,y,w,h){own.rects.push([own.fillStyle,w,h])},
+    fillText(t,x=0,y=0){own.texts.push({t:String(t),x:m[0]*x+m[2]*y+m[4],y:m[1]*x+m[3]*y+m[5]})}}
+  return new Proxy(own,{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>{t[k]=v;return true}})
+}
+globalThis.Path2D??=class{}
+globalThis.document??={createElement:()=>{const c={width:0,height:0};c.getContext=()=>canvas(c.width,c.height);return c},documentElement:{lang:'pl'}}
+let now=1000
+Object.defineProperty(globalThis,'performance',{value:{now:()=>now},configurable:true})
+const {render}=await import('./view.mjs')
+const {drawPlayer,fieldBody}=await import('./player2d.mjs')
+const {safe45}=await import('./weather.mjs')
+const {create,update}=await import('./game.mjs')
+
+const [w,h]=[390,844]
+// One frame: two steps of the match and the picture. The ring lies on the grass under the hero.
+function frame(s,steps=2){
+  for(let i=0;i<steps;i++)update(s,1/120)
+  now+=1000/60
+  // The whole pitch is painted through one more enlargement: the camera close to a player.
+  const c=canvas(w,h),flat=render(c,w,h,s,null),[a,,,,x0,y0]=c.lift||[1,0,0,1,0,0]
+  const project=(...p)=>{const [x,y]=flat(...p);return [a*x+x0,a*y+y0]}
+  return {project,zoom:a,texts:c.texts,ring:c.ring}
+}
+function shot({x=6,y=17,z=0,kind='shot',dx=.35,dy=-.5}={}){
+  const s=create(1),b=s.ball,p=s.hero
+  s.appearance={joy:'serce',skin:'#d58e58',hair:'#3a2418'}
+  Object.assign(p,{x,y,vx:2.4,vy:-3.1});Object.assign(b,{x:x+dx,y:y+dy,z,spin:0})
+  for(const d of s.defenders)Object.assign(d,{x:d.x<0?-20:20,y:30})
+  Object.assign(s.keeper,{x:3,y:1});s.cooldown=9
+  frame(s,0)
+  Object.assign(s,{kicker:p,last:p,kickKind:kind,kind,kickTime:s.time,phase:'flight',elapsed:0,power:.8,strike:'drive',origin88:{x:b.x,y:b.y,z:b.z,incoming:1},passOnly:false,chain:undefined,penalty:undefined})
+  const t=Math.hypot(b.x+2.6,b.y)/24
+  Object.assign(b,{vx:(-2.6-b.x)/t,vy:-b.y/t,vz:4.9*t+(.9-z)/t})
+  return s
+}
+
+test('v89 the pitch does not slide under a player who celebrates',()=>{
+  const s=shot(),seen=[]
+  let spot
+  for(let i=0;i<260;i++){
+    const f=frame(s)
+    if(s.goalTime!=null)spot??=[s.hero.x,s.hero.y]
+    if(s.goalTime!=null&&s.time-s.goalTime>1.42)seen.push(f.project(...spot))
+  }
+  assert.equal(s.phase,'end');assert.ok(s.finish&&seen.length>60)
+  for(let i=1;i<seen.length;i++)assert.ok(Math.hypot(seen[i][0]-seen[i-1][0],seen[i][1]-seen[i-1][1])<.4,'frame '+i+' '+seen[i]+' '+seen[i-1])
+  // The match itself did move him: only the picture keeps him where he scored.
+  assert.ok(Math.hypot(s.hero.x-spot[0],s.hero.y-spot[1])>.5)
+})
+test('v89 a ball struck in the air never drags the hero across the grass',()=>{
+  for(const [kind,z] of [['volley',.95],['pass',.95],['shot',0]]){
+    const s=shot({z,kind,dx:.5,dy:-1.2}),f=frame(s,0),[x,y]=f.project(s.hero.x,s.hero.y)
+    const size=Math.min(51,Math.max(12,(f.project(s.hero.x+1,s.hero.y)[0]-x)/f.zoom*1.31))
+    const slide=Math.hypot(f.ring[0]-x,f.ring[1]-y)/f.zoom/size
+    assert.ok(slide<.7,kind+' '+slide.toFixed(2)+' of his own size')
+  }
+})
+test('v89 the board of a goal stands below the score on a phone with a cutout',()=>{
+  for(const cut of [0,47,59,62]){
+    safe45(cut)
+    const s=shot();let f
+    while(s.goalTime==null||s.time-s.goalTime<2)f=frame(s)
+    const top=f.texts.find(q=>q.t.includes('ONE TOUCH')&&q.t.includes('/'))
+    assert.ok(top.y>112+Math.max(0,cut-9),cut+' '+top.y)
+  }
+  safe45(0)
+})
+test('v89 one whole boot, orange wristbands from the shop, the armband also from far away',()=>{
+  const draw=(look,yaw=0,gk=false)=>{const c=canvas(200,200);drawPlayer(c,{...fieldBody(0,{yaw,phase:0,speed:0}),gk},look);return c}
+  for(let yaw=-3.1;yaw<3.2;yaw+=.1){
+    const boots=draw({boots:'#12ab34'},yaw).fills.filter(f=>f[0].includes('#12ab34'))
+    assert.deepEqual(boots.map(f=>f[1]),[1,1],'boots at '+yaw.toFixed(1))
+  }
+  const band=c=>c.rects.filter(r=>r[1]===9.8&&r[2]===5).map(r=>r[0])
+  assert.deepEqual(band(draw({bands:true})),['#ff8a1f','#ff8a1f'])
+  const arm=look=>draw({compact:1,...look},Math.PI).strokes
+  assert.ok(arm({captain:true})>arm({}),'the armband from far away')
+})

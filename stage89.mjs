@@ -47,8 +47,8 @@ export function frame89(scene,from,feet,tall,w,h){
 }
 // Where a player is drawn. Whoever stands in front of the hero of the picture steps
 // aside while the camera travels, so nobody covers a celebration.
-export function aside89(scene,p){
+export function aside89(scene,p,at=scene?.who){
   if(!scene||p===scene.who||p.team==='keeper')return 0
-  const dx=p.x-scene.who.x,dy=p.y-scene.who.y
+  const dx=p.x-at.x,dy=p.y-at.y
   return dy>-.6&&dy<7&&Math.abs(dx)<2.6?(dx<0?-1:1)*(2.6-Math.abs(dx))*scene.ease:0
 }

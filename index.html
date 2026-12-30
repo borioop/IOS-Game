@@ -121,11 +121,11 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
 /* 39: the picture of your celebration after the replay. */
-#joy{position:fixed;z-index:8;left:0;right:0;top:calc(96px + var(--top45,0px));min-height:clamp(124px,23svh,330px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
+#joy{position:fixed;z-index:8;left:0;right:0;top:calc(104px + var(--top45,0px));min-height:clamp(118px,min(23svh,40svh - 104px - var(--top45,0px)),330px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
 #joy img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:60% 22%}#joy:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%)}
 #joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
 #joy small{font:20px/1 B,system-ui;text-transform:uppercase;color:#dbff41}#joy.big small{color:#ffc24a}
-#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}
+#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}#joy.long strong{font-size:clamp(25px,7.4vw,44px)}
 #joy span{font:600 15px/1.2 system-ui;color:#dcebff}
 @keyframes joy{from{transform:translate3d(-100%,0,0)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){#joy{animation:none}}

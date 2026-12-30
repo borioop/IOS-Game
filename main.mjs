@@ -76,6 +76,8 @@ function showJoy39(){
  joyShown=true;joyEnd=performance.now()+2300
  joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat-trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
+ // A long name takes smaller letters: whole, in two lines, above the head of the player.
+ joyBox.classList.toggle('long',player.length>16||player.split(' ').some(p=>p.length>9))
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
  // The board of the goal leaves with the banner: they would lie on each other.
@@ -95,6 +97,7 @@ function resize(){
   drag=project=null
   // v88: a ball already struck keeps its place for the flash, on the new size of the screen.
   if(contact)contact.ball=contact.mark?position(contact.path,contact.time,innerWidth,innerHeight):null
+  if(state&&!joyBox.hidden)drawField()
 }
 resize()
 addEventListener('resize',resize)
@@ -158,6 +161,8 @@ function persist(s,stage){
     ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
   }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
 }
+// The name on his shirt and the dance after his goal.
+const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
 function restore(){
   if(!career)return false
   try{
@@ -169,6 +174,8 @@ function restore(){
     Object.assign(report,saved.report)
     marks31.push(...report.timeline.filter(scored31))
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
+    // A match left in package 88 knows neither his name for the shirt nor his own dance.
+    if(s.appearance&&!('joy' in s.appearance))Object.assign(s.appearance,signed89())
     if(saved.stage==='half')halfTime(s)
     else if(saved.stage==='final')result(s)
     else start(s)
@@ -613,7 +620,7 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id,skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
+    s.appearance={...signed89(),skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]

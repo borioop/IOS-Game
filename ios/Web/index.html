@@ -2774,7 +2774,7 @@ const drops=Array.from({length:326},(_,i)=>{
 })
 // v45: the height of the cutout of the phone, drawn letters keep below it.
 let top45=0
-function safe45(px){top45=px||0}
+function safe45(px){if(px!==undefined)top45=px||0;return top45}
 function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()

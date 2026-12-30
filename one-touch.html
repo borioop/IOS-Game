@@ -121,11 +121,11 @@ footer output{font:650 15px/1.35 system-ui;color:#fff;padding:11px 22px;backgrou
 @media(max-height:600px){#feed .clock:has(.team28){padding:3px} .team28 i{width:26px;height:28px}#feed:has(.team28) ol{max-height:34dvh}}
 body.replaying #reset,body.replaying #menu{display:none}
 /* 39: the picture of your celebration after the replay. */
-#joy{position:fixed;z-index:8;left:0;right:0;top:calc(96px + var(--top45,0px));min-height:clamp(124px,23svh,330px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
+#joy{position:fixed;z-index:8;left:0;right:0;top:calc(104px + var(--top45,0px));min-height:clamp(118px,min(23svh,40svh - 104px - var(--top45,0px)),330px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 16px;color:#fff;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%) #071630;border-block:4px solid #dbff41;overflow:hidden;will-change:transform;animation:joy .34s cubic-bezier(.16,.84,.3,1) both}
 #joy img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:60% 22%}#joy:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040f20e0,#040f2070 45%,transparent 75%)}
 #joy[hidden]{display:none}#joy.big{border-color:#ffc24a}
 #joy small{font:20px/1 B,system-ui;text-transform:uppercase;color:#dbff41}#joy.big small{color:#ffc24a}
-#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}
+#joy strong{font:clamp(34px,10vw,58px)/.95 B,system-ui;text-transform:uppercase;max-width:62%;margin:4px 0 5px;overflow-wrap:anywhere}#joy.long strong{font-size:clamp(25px,7.4vw,44px)}
 #joy span{font:600 15px/1.2 system-ui;color:#dcebff}
 @keyframes joy{from{transform:translate3d(-100%,0,0)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){#joy{animation:none}}
@@ -548,7 +548,7 @@ const drops=Array.from({length:326},(_,i)=>{
 })
 // v45: the height of the cutout of the phone, drawn letters keep below it.
 let top45=0
-function safe45(px){top45=px||0}
+function safe45(px){if(px!==undefined)top45=px||0;return top45}
 function precipitation(c,w,h,env,close=false,stamp=performance.now()){
  if(!env)return
  c.save()
@@ -5978,7 +5978,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
          c.lineCap='butt';line([mix(A,B,.32),mix(A,B,.5)],shirt,wide);line([mix(A,B,.32),mix(A,B,.42)],trim,wide);c.lineCap='round'
       }else{
          line([A,B],bright?base:shade(base,-.12),wide)
-         if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);c.lineCap='round'}
+         if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);if(mark)line([mix(A,B,.45),B],Y,wide);c.lineCap='round'}
          if(r===6.35&&mark){c.lineCap='butt';line([mix(A,B,mark<2?.1:0),mix(A,B,.62)],'#22344c',wide*.86);c.lineCap='round'}
       }
       return
@@ -6019,12 +6019,13 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    const side=sin(yaw)+s*.39*cos(yaw),boot=o.boots||'#192944'
    at(...ankle,shoeAngle,side<0?-1:1,1)
    const profile=step(0,.64,abs(side))
-   if(profile<1){
+   // One boot, never two half-seen on each other: the sock and the grass showed through.
+   if(profile<.5){
       oval(0,3,7.4,6.35,grad(0,-4,0,9,boot,shade(boot,-.32)),D,1.55)
       line([[-4,6],[4,6]],D,1.4)
       if(!far)for(let y of [0,2])line([[-3,y],[3,y]],D,.9)
+      restore();return
    }
-   c.globalAlpha*=profile
    c.scale(.49+.51*min(1,abs(side)),1)
    if(!far)for(let x of [-4,1,11,16])oval(x,8.1,1.65,1.75,D)
    path('M-6 -4 Q-1 -1 5 -4 L10 0 Q22 1 21 6 Q19 10 -6 8 Q-9 5 -6 -4Z',grad(0,-4,0,9,shade(boot,.34),boot,shade(boot,-.32)),dark,1.8)
@@ -6044,7 +6045,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
        if(s===1&&o.captain&&!gk){
          c.fillStyle=Y;c.fillRect(-14,l-10,28,10);text('C',0,l-1.6,9,D,null,1,'Arial')
        }
-     },near)
+     },near,s===1&&o.captain&&!gk)
    return
    }
    if(part===1){
@@ -6059,7 +6060,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      if(len>8){
        at(...mix(elbow,hand,1-7.5/len),Math.atan2(elbow[0]-hand[0],hand[1]-elbow[1]))
        c.globalAlpha*=step(8,15,len)
-       c.fillStyle=W;c.fillRect(-4.9,-2.5,9.8,5)
+       c.fillStyle=gk?W:'#ff8a1f';c.fillRect(-4.9,-2.5,9.8,5)
        restore()
      }
    }
@@ -6212,8 +6213,8 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      restore()
    }
    for(const s of S){const g=nearEar(s);if(g>0){
-     const x=23*sin(az+s*1.62),w=5.6,q=x<0?-1:1
-     c.save();if(g<1){c.beginPath();c.rect(q<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
+     const x=23*sin(az+s*1.62),w=5.6,e=x<0?-1:1
+     c.save();if(g<1){c.beginPath();c.rect(e<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
    }}
    if(cut===4&&fz<=-.12){oval(-fx*25,-23+jump,12,11,hair,D,2);oval(-fx*25-3,-26+jump,6,4.4,shade(hair,.16))}
 
@@ -6416,9 +6417,9 @@ function frame89(scene,from,feet,tall,w,h){
 }
 // Where a player is drawn. Whoever stands in front of the hero of the picture steps
 // aside while the camera travels, so nobody covers a celebration.
-function aside89(scene,p){
+function aside89(scene,p,at=scene?.who){
   if(!scene||p===scene.who||p.team==='keeper')return 0
-  const dx=p.x-scene.who.x,dy=p.y-scene.who.y
+  const dx=p.x-at.x,dy=p.y-at.y
   return dy>-.6&&dy<7&&Math.abs(dx)<2.6?(dx<0?-1:1)*(2.6-Math.abs(dx))*scene.ease:0
 }
 
@@ -6426,7 +6427,7 @@ return {joyStart89,pace89,replay89,near89,stage89,frame89,aside89}
 })();
 modules.view=(()=>{
 const {pose:bodyPose,fieldBody,keeperBody,drawPlayer} = modules.player2d;
-const {sceneLight,turf,precipitation} = modules.weather;
+const {sceneLight,turf,precipitation,safe45} = modules.weather;
 const {bank} = modules.sounds;
 const {approved} = modules.approved;
 const {stadiumMix,recordings,impacts,impactKey} = modules.stadiumAudio;
@@ -6658,6 +6659,8 @@ const quiet33=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)')
 const calm33=()=>!!quiet33?.matches
 // When each goal board appeared, for its entrance.
 const goalSince361=new WeakMap()
+// Where the scorer stood when the ball went in, and which goal that was.
+const goalSpot89=new WeakMap()
 
 // Save presentation state as well as coordinates, so replay uses the same camera and poses.
 function captureFrame(state){
@@ -6710,17 +6713,25 @@ function render(c,w,h,state,overlay,recorded=null) {
   // The replay starts close to the boot and pulls out after the ball (`near` from 1 to 0).
   const scene=duel||calm33()?null:recorded?recorded.near>0?{...replay89,who:hero,ease:recorded.near}:null:stage89(state)
   if(scene)focusTarget=0
+  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
+  // After the whistle the match still lets the players run out their last steps. A dance
+  // is on the spot: without this the whole pitch would slide under his boots.
+  const spot=p=>{
+    if(recorded||!goalFor(p))return p
+    let at=goalSpot89.get(p)
+    if(!at||at.goal!==state.goalTime)goalSpot89.set(p,at={goal:state.goalTime,x:p.x,y:p.y})
+    return at
+  }
   const {wing,...aim31}=camera31(state,w,h)
-  if(scene)aim31.offset=clamp(scene.who.y-19,0,80)
+  if(scene)aim31.offset=clamp(spot(scene.who).y-19,0,80)
   const camera=recorded?.camera??follow({...aim31,focus:focusTarget},dt)
   const {offset,depth,focus,tilt}=camera
   const {magnify,zoom,...lens}=lens31(camera,b,w,h,wing)
-  const goalFor=p=>state.finish&&!state.enemyShot&&p.team==='home'&&(p===state.last||p===hero)
   const danceOf=p=>p===hero&&p===state.last&&!state.assist&&state.appearance?.joy||'taniec'
   // The clock of the dance runs a little faster than the match and starts with the camera.
   const danced=()=>1.65*Math.max(0,(state.goalTime==null?state.elapsed||0:time-state.goalTime)-(calm33()?0:joyStart89))
   // Where a player is drawn: on his knees he slides on, in front of the hero he steps aside.
-  const placeX=p=>p.x+(recorded?0:aside89(scene,p))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
+  const placeX=p=>spot(p).x+(recorded||!scene?0:aside89(scene,p,spot(scene.who)))+(goalFor(p)&&danceOf(p)==='slizg'?2.4*(1-(1-clamp(danced()/1.9,0,1))**2):0)
   const pan=scene?lens.pan+(placeX(scene.who)-lens.pan)*scene.ease:lens.pan
   function project(x,y,z=0){
     if(duel)return [w/2+x*duelZoom,h*.71+(y-19)*h*.052-z*duelZoom]
@@ -6739,8 +6750,9 @@ function render(c,w,h,state,overlay,recorded=null) {
     Object.assign(lift89,{scale,x:w/2*(1-scale),y:h*.47*focus+top*(1-focus)-scale*top})
   }
   if(scene){
-    const p=scene.who,s=sizeAt(p.y),[x,y]=project(placeX(p),p.y)
-    Object.assign(lift89,frame89(scene,lift89,[x-leanOf(p)*s,y],1.95*s,w,h))
+    const p=scene.who,at=spot(p),s=sizeAt(at.y),[x,y]=project(placeX(p),at.y)
+    // In a replay the camera waits where he strikes: the ball leaving his boot never moves it.
+    Object.assign(lift89,frame89(scene,lift89,[x-(recorded?0:leanOf(p)*s),y],1.95*s,w,h))
   }
   const push88=lift89.scale
   function path(points,color,width=0){
@@ -6824,15 +6836,17 @@ function render(c,w,h,state,overlay,recorded=null) {
     const crown=action==='header',toe=action==='sideVolley'?-side*12:crown?30*Math.sin(yaw):0
     const [bx,by]=project(q.x,q.y,q.z)
     const k=clamp(1-age/.32,0,1),blend=k*k*(3-2*k)
-    return [x+(bx-x-(pose0.root[0]+part[0]+toe)*s/122)*blend,
-      base+(by-base-(pose0.root[1]+part[1]-(crown?30:0))*s/122)*blend]
+    const dx=bx-x-(pose0.root[0]+part[0]+toe)*s/122,dy=by-base-(pose0.root[1]+part[1]-(crown?30:0))*s/122
+    // Live, a ball in the air is met up to 1.3 m ahead: a step towards it, no slide back across the grass.
+    const near=recorded?blend:blend*Math.min(1,.62*s/Math.max(1,Math.hypot(dx,dy)))
+    return [x+dx*near,base+dy*near]
   }
   const drop=state.windup88&&['volley','header'].includes(state.kickKind)?state.windup88:0
   const visibleBall=drop?{x:b.x-state.origin88.incoming*drop*9,y:b.y+drop*2,z:b.z+drop*(3.2-4.9*drop)}:b
   // Ground marks: shadows and the hero ring always sit under bodies and ball.
   function groundMark(p){
-    const [x,y]=project(placeX(p),p.y)
-    const s=p.team==='keeper'?scaleAt(p.y):sizeAt(p.y)
+    const at=spot(p),[x,y]=project(placeX(p),at.y)
+    const s=p.team==='keeper'?scaleAt(p.y):sizeAt(at.y)
     if(p.team==='keeper'){
       oval(x,y,s*(.78+Math.abs(p.dive||0)),s*.18,'#00142972')
       return
@@ -6955,8 +6969,8 @@ function render(c,w,h,state,overlay,recorded=null) {
   function athlete(p){
     if(p.team==='keeper')return goalie(p,state.keeper.save?.type==='catch'&&!state.gone)
     const home=p.team==='home',gk=!!p.gk,active=p===hero
-    const [x,y]=project(placeX(p),p.y)
-    const s=sizeAt(p.y)
+    const at=spot(p),[x,y]=project(placeX(p),at.y)
+    const s=sizeAt(at.y)
     const m=pace(p),speed=clamp((Math.hypot(m.vx,m.vy)-.2)/4,0,1)
     const phase=m.phase||0,yaw=Math.PI-facing(p,m)
     if(active&&!recorded&&speed>.3)footstep(Math.floor(phase*2),p.x,speed,state.weather)
@@ -7208,7 +7222,7 @@ function render(c,w,h,state,overlay,recorded=null) {
   // Depth-sorted layer: far (small y) first. The goal frame sits at y=0, the
   // own goal at y=105, so a player in front of a post is never covered by it.
   const holding=state.keeper.save?.type==='catch'&&!state.gone
-  const items=visible.map(p=>({y:p.y,draw:()=>athlete(p)}))
+  const items=visible.map(p=>({y:spot(p).y,draw:()=>athlete(p)}))
   // A high ball is drawn over the players just behind it: seen from above,
   // it is above their heads, never hidden inside a body.
   if(!holding&&!behind33)items.push({y:above33?-.001:b.y+(b.y>0&&b.y<.4?.4:0)+(b.z>1.1&&b.y>.5?1.6:0),draw:()=>{trail();football()}})
@@ -7368,7 +7382,8 @@ function render(c,w,h,state,overlay,recorded=null) {
     const good=!state.enemyShot
     const title=!good?'GOL RYWALI':state.assist?'ASYSTA!':/woleja/.test(state.finish)?'WOLEJ!':'GOL!'
     const accent=good?'#dcff40':'#ff6638'
-    const size=Math.min(w*.86,h*.74,490)
+    // Between the score of the match (lower on a phone with a cutout) and the head of the player.
+    const under=104+Math.max(0,safe45()-9),size=Math.min(w*.86,h*.74,490,scene?2.53*(h*.37-under):490)
     // The board slams in from the side, the confetti wears the club colours.
     if(!recorded&&!goalSince361.has(state))goalSince361.set(state,now)
     const age=recorded||calm33()?1:clamp((now-goalSince361.get(state))/360,0,1)
@@ -7376,7 +7391,7 @@ function render(c,w,h,state,overlay,recorded=null) {
     const party=[state.kit?.home||'#7bffc7',state.kit?.homeTrim||'#ffa746','#ffffff','#dcff40']
     c.save()
     // Above the player who celebrates, below the score of the match.
-    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,95+size*.2):h*.49)
+    c.translate(w*.5-(1-slam)*w*1.1,scene?Math.max(h*.2,under+size*.2):h*.49)
     c.scale(1+over,1+over)
     c.scale(size/400,size/400)
     if(good){
@@ -8336,6 +8351,8 @@ function showJoy39(){
  joyShown=true;joyEnd=performance.now()+2300
  joyBox.querySelector('small').textContent=state.pen47?'Karny wykorzystany':mine===3?'Hat-trick':mine===2?'Drugi gol w meczu':'Gol nr '+n+' w karierze'
  joyBox.querySelector('strong').textContent=player
+ // A long name takes smaller letters: whole, in two lines, above the head of the player.
+ joyBox.classList.toggle('long',player.length>16||player.split(' ').some(p=>p.length>9))
  joyBox.querySelector('span').textContent=name
  joyBox.classList.toggle('big',!state.pen47&&(mine>=3||n%50===0))
  // The board of the goal leaves with the banner: they would lie on each other.
@@ -8355,6 +8372,7 @@ function resize(){
   drag=project=null
   // v88: a ball already struck keeps its place for the flash, on the new size of the screen.
   if(contact)contact.ball=contact.mark?position(contact.path,contact.time,innerWidth,innerHeight):null
+  if(state&&!joyBox.hidden)drawField()
 }
 resize()
 addEventListener('resize',resize)
@@ -8418,6 +8436,8 @@ function persist(s,stage){
     ;(window.szatniaStorage||localStorage).setItem(storageKey,JSON.stringify({players,snapshot,report,stage}))
   }catch{ console.warn('Nie udało się zapisać przebiegu meczu') }
 }
+// The name on his shirt and the dance after his goal.
+const signed89=()=>({name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id})
 function restore(){
   if(!career)return false
   try{
@@ -8429,6 +8449,8 @@ function restore(){
     Object.assign(report,saved.report)
     marks31.push(...report.timeline.filter(scored31))
     shown31=(saved.stage==='final'?report.score:s.halfScore&&saved.stage==='half'?s.halfScore:s.score)?.slice()
+    // A match left in package 88 knows neither his name for the shirt nor his own dance.
+    if(s.appearance&&!('joy' in s.appearance))Object.assign(s.appearance,signed89())
     if(saved.stage==='half')halfTime(s)
     else if(saved.stage==='final')result(s)
     else start(s)
@@ -8873,7 +8895,7 @@ function begin(s){
     const twin=s.players.find(p=>p!==s.hero&&p.team==='home'&&p.number===career.number)
     if(twin)twin.number=former
     s.hero.number=career.number
-    s.appearance={name:career.playerName||career.joy39?.player?.trim().split(/\s+/).at(-1).toLocaleUpperCase(document.documentElement.lang||'pl'),joy:career.joy39?.id,skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
+    s.appearance={...signed89(),skin:career.skin,hair:career.hair,cut:career.cut48||0,beard:career.beard48||0,ink:career.ink48||[],boots:career.boots63,bands:career.bands63}
     if(!practicing&&career.rivalStar&&!report.timeline.length){
       const star=career.rivalStar
       s.feed=[{minute:1,score:[0,0],tone:'neutral',text:star.name+(star.goals===1?' ma już jednego gola. Dziś gra przeciwko nam.':' ma już '+star.goals+(star.goals%10>1&&star.goals%10<5&&(star.goals%100<12||star.goals%100>14)?' gole. Dziś gra przeciwko nam.':' goli. Dziś gra przeciwko nam.'))},...(s.feed||[])]
