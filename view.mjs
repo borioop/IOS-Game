@@ -333,7 +333,14 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(width){c.strokeStyle=color;c.lineWidth=width;c.stroke()}
     else {c.fillStyle=color;c.fill()}
   }
-  const pitch=(pts,color,width)=>path(pts.map(p=>project(...p)),color,width)
+  // Close to one player most of the pitch is outside the picture: what nobody sees is not drawn.
+  const unseen=(pts,gap=4)=>{
+    if(!scene)return false
+    let l=1e9,r=-1e9,u=1e9,d=-1e9
+    for(const [x,y] of pts){l=Math.min(l,x);r=Math.max(r,x);u=Math.min(u,y);d=Math.max(d,y)}
+    return lift89.x+push88*(r+gap)<0||lift89.x+push88*(l-gap)>w||lift89.y+push88*(d+gap)<0||lift89.y+push88*(u-gap)>h
+  }
+  const pitch=(pts,color,width)=>{const seen=pts.map(p=>project(...p));if(!unseen(seen))path(seen,color,width)}
   function oval(x,y,rx,ry,col,width=0){
     c.beginPath();c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,tau)
     if(width){c.strokeStyle=col;c.lineWidth=width;c.stroke()}
@@ -419,6 +426,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   function groundMark(p){
     const at=spot(p),[x,y]=project(placeX(p),at.y)
     const s=p.team==='keeper'?scaleAt(p.y):sizeAt(at.y)
+    if(unseen([[x-3*s,y-1.7*s],[x+3*s,y+1.7*s]]))return
     if(p.team==='keeper'){
       oval(x,y,s*(.78+Math.abs(p.dive||0)),s*.18,'#00142972')
       return

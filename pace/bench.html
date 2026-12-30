@@ -69,13 +69,21 @@ const cuts={
  bezNapisow(){P.fillText=P.strokeText=()=>{}},
  bezObrazkow(){P.drawImage=()=>{}},
  bezProstokatow(){P.fillRect=()=>{}},
- bezZawodnikow(){window.nobody=true}
+ bezZawodnikow(){window.nobody=true},
+ // What kind of fills cost the time in a close-up.
+ bezCieni(){skip(v=>/^#(03132c4d|04233452|05203957|001d38a8)$/.test(v))},
+ bezPrzejsc(){skip(v=>typeof v!=='string')},
+ bezPolprzezroczystych(){skip(v=>typeof v==='string'&&v.length===9)},
+ bezPelnych(){skip(v=>typeof v==='string'&&v.length===7)},
+ samBohater(){window.alone=true}
 }
-const heal=()=>{Object.assign(P,own);Object.defineProperty(P,'fillStyle',fs);window.nobody=false}
+const skip=test=>{let off=false;Object.defineProperty(P,'fillStyle',{...fs,set(v){off=test(v);fs.set.call(this,v)}});P.fill=function(...a){if(!off)own.fill.apply(this,a)}}
+const heal=()=>{window.alone=false;Object.assign(P,own);Object.defineProperty(P,'fillStyle',fs);window.nobody=false}
 const next=()=>new Promise(r=>requestAnimationFrame(r))
 // The time from asking for a picture to having its first dot: the drawing of the graphics process is in it.
 async function cost(scene,w,n,times,from=0){
  const q=scenes[scene](w),l=[],js=[]
+ if(window.alone){const who=q.s.last||q.s.hero;q.s.players=q.s.players.filter(p=>p===who||p===q.s.hero||p===q.s.keeper)}
  for(let i=0;i<from;i++){await next();virt+=1000/60;step(q,i);draw(q,i)}
  for(let i=0;i<n;i++){await next();virt+=1000/60;step(q,i);const a=real();for(let k=0;k<times;k++)draw(q,i);const b=real();x.getImageData(0,0,1,1);l.push(real()-a);js.push(b-a)}
  l.sort((a,b)=>a-b);js.sort((a,b)=>a-b);return [l[l.length>>1]/times,l[Math.floor(l.length*.9)]/times,js[js.length>>1]/times].map(v=>+v.toFixed(2))}
@@ -94,9 +102,8 @@ if(query.has('go')){try{
  await say(out)
  await say({wersja:name,scena:'zblizenie',koszt:await cost('radosc','night',40,1,50)})
  for(const s of ['rozny','gra','wolnyStrzal','radosc','stoja','drybling'])await say({wersja:name,scena:s,koszt:await cost(s,'night',36,1)})
- for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
+ for(const k of ['bezWypelnien','bezCieni','bezPrzejsc','bezPolprzezroczystych','bezPelnych','samBohater','bezProstokatow']){heal();cuts[k]();await say({wersja:name,scena:'zblizenie',[k]:await cost('radosc','night',30,1,50)})}
  heal()
- for(const s of ['gra'])for(const k in cuts){if(k==='bezZawodnikow'||k==='wszystko')continue;heal();cuts[k]();await say({wersja:name,scena:s,[k]:await cost(s,'night',24,1)})}
  heal()
 }catch(e){await say({blad:e.message,stos:String(e.stack).slice(0,400)})}
  const list=query.get('go').split(','),i=list.indexOf(location.pathname.split('/')[1])
