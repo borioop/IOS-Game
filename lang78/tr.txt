@@ -7048,3 +7048,89 @@ Postać i cieszynka|Oyuncun ve gol sevinci
 Wykonujesz rzuty karne|Penaltıları sen atıyorsun
 Wykonujesz rzuty wolne|Serbest vuruşları sen kullanıyorsun
 Działa zawsze najmocniejszy.|Her zaman en güçlüsü geçerlidir.
+Latawiec|Uçurtma
+zabawki|oyuncak
+Koszyk|Sepet
+markety|marketler
+Muszla|Deniz kabuğu
+lody|dondurma
+Sowa|Baykuş
+książki|kitap
+Szprycha|Jant teli
+rowery|bisiklet
+Listek|Yaprakçık
+herbata|çay
+Szept|Fısıltı
+słuchawki|kulaklık
+Igła|İğne
+koszulki|tişört
+Kładka|Yaya köprüsü
+aplikacje|uygulamalar
+Grzebień|Tarak
+fryzjerzy|berberler
+Kasztan|Kestane
+kawa|kahve
+Paproć|Eğrelti otu
+kosmetyki naturalne|doğal kozmetik
+Bocian|Leylek
+kurierzy|kargo
+Płomyk|Küçük alev
+grille|mangal
+Soczewka|Mercek
+aparaty|fotoğraf makinesi
+Kotwica|Çapa
+rejsy|gemi turları
+Szron|Kırağı
+lodówki|buzdolabı
+Zmierzch|Alacakaranlık
+okulary|güneş gözlüğü
+Most|Köprü
+telefonia|telefon hattı
+Cegła|Tuğla
+budownictwo|inşaat
+Drzemka|Şekerleme
+materace|yatak
+Skarbonka|Kumbara
+bank|banka
+Parasol|Şemsiye
+ubezpieczenia|sigorta
+Klucz|Anahtar
+hotele|oteller
+Kamerton|Diyapazon
+sprzęt muzyczny|müzik ekipmanı
+Smok|Ejderha
+filmy|filmler
+Grom|Gök gürültüsü
+motocykle|motosiklet
+zielona energia|yeşil enerji
+Aksamit|Kadife
+garnitury|takım elbise
+Kometa|Kuyruklu yıldız
+telewizja|televizyon
+Bursztyn|Kehribar
+perfumy|parfüm
+Labirynt|Labirent
+komputery|bilgisayar
+Turbina|Türbin
+silniki|motorlar
+Marmur|Mermer
+nieruchomości|gayrimenkul
+Żagiel|Yelken
+jachty|yatlar
+Impuls|İtici güç
+auta elektryczne|elektrikli otomobil
+Zorza|Kutup ışığı
+roboty|robotlar
+Albatros|Albatros
+linie lotnicze|hava yolu
+Grawitacja|Yer çekimi
+loty w kosmos|uzay uçuşları
+Pawilon|Köşk
+galerie sztuki|sanat galerileri
+Twoja rola w kadrze|Millî takımdaki rolün
+Przed debiutem|İlk maçından önce
+Od 2. sezonu co sezon zgłaszają się nowe marki.|2. sezondan itibaren her sezon yeni markalar gelir.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Kadrodaki yerin: güven, son beş notunun ortalamasını izler.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Pazubent: takıma liderlik etmek için üç hedefe de ulaş.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Pazubent: 100 üzerinden 45 güven puanıyla başlarsın.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.

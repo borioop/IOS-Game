@@ -9,22 +9,17 @@ struct Moment: TimelineEntry {
 }
 
 struct Diary: TimelineProvider {
-    func placeholder(in context: Context) -> Moment { Moment(date: .now, card: .sample(on: .now)) }
+    func placeholder(in context: Context) -> Moment { Moment(date: .now, card: .sample()) }
 
     func getSnapshot(in context: Context, completion: @escaping (Moment) -> Void) {
-        completion(Moment(date: .now, card: CardBox.read() ?? (context.isPreview ? .sample(on: .now) : nil)))
+        completion(Moment(date: .now, card: CardBox.read() ?? (context.isPreview ? .sample() : nil)))
     }
 
-    // The game writes a new card every time the player leaves it. In between only the
-    // task of the day changes, at midnight.
+    // The game writes a new card and calls the widget every time the player leaves it.
     func getTimeline(in context: Context, completion: @escaping (Timeline<Moment>) -> Void) {
-        let card = CardBox.read(), today = Calendar.current.startOfDay(for: .now)
-        let mornings = (1...6).compactMap { Calendar.current.date(byAdding: .day, value: $0, to: today) }
+        let card = CardBox.read()
         // Before the first unlock the phone keeps the card closed: look again soon.
-        guard card != nil else {
-            return completion(Timeline(entries: [Moment(date: .now, card: nil)], policy: .after(Date.now.addingTimeInterval(3600))))
-        }
-        completion(Timeline(entries: ([Date.now] + mornings).map { Moment(date: $0, card: card) }, policy: .atEnd))
+        completion(Timeline(entries: [Moment(date: .now, card: card)], policy: card == nil ? .after(Date.now.addingTimeInterval(3600)) : .never))
     }
 }
 
@@ -36,7 +31,7 @@ struct CareerView: View {
         if family == .accessoryRectangular {
             LockFace(card: moment.card).stage { Color.clear }
         } else {
-            CardFace(card: moment.card, date: moment.date, wide: family == .systemMedium).stage { Backdrop() }
+            CardFace(card: moment.card, wide: family == .systemMedium).stage { Backdrop() }
         }
     }
 }
@@ -58,7 +53,7 @@ struct CareerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "career", provider: Diary()) { CareerView(moment: $0) }
             .configurationDisplayName(Look.say("Twoja kariera", "Your career", "Tu carrera", "Sua carreira", "Deine Karriere", "Ta carrière", "La tua carriera", "Jouw carrière", "Kariyerin", "Kariermu"))
-            .description(Look.say("Następny mecz, energia i zadanie dnia.", "Next match, energy and the task of the day.", "Próximo partido, energía y reto del día.", "Próximo jogo, energia e desafio do dia.", "Nächstes Spiel, Energie und Tagesaufgabe.", "Prochain match, énergie et défi du jour.", "Prossima partita, energia e sfida del giorno.", "Volgende wedstrijd, energie en de dagopdracht.", "Sıradaki maç, enerji ve günün görevi.", "Laga berikutnya, energi, dan tugas harian."))
+            .description(Look.say("Następny mecz, energia i ostatni wynik.", "Next match, energy and the last result.", "Próximo partido, energía y último resultado.", "Próximo jogo, energia e último resultado.", "Nächstes Spiel, Energie und letztes Ergebnis.", "Prochain match, énergie et dernier résultat.", "Prossima partita, energia e ultimo risultato.", "Volgende wedstrijd, energie en laatste uitslag.", "Sıradaki maç, enerji ve son sonuç.", "Laga berikutnya, energi, dan hasil terakhir."))
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }

@@ -6945,3 +6945,89 @@ Postać i cieszynka|Pemain dan selebrasinya
 Wykonujesz rzuty karne|Kamu eksekutor penalti
 Wykonujesz rzuty wolne|Kamu eksekutor tendangan bebas
 Działa zawsze najmocniejszy.|Yang terkuat selalu berlaku.
+Latawiec|Layangan
+zabawki|mainan
+Koszyk|Keranjang
+markety|supermarket
+Muszla|Kerang
+lody|es krim
+Sowa|Burung hantu
+książki|buku
+Szprycha|Jari-jari
+rowery|sepeda
+Listek|Daun kecil
+herbata|teh
+Szept|Bisikan
+słuchawki|headphone
+Igła|Jarum
+koszulki|kaus
+Kładka|Titian
+aplikacje|aplikasi
+Grzebień|Sisir
+fryzjerzy|tukang cukur
+Kasztan|Kastanye
+kawa|kopi
+Paproć|Pakis
+kosmetyki naturalne|kosmetik alami
+Bocian|Bangau
+kurierzy|kurir
+Płomyk|Api kecil
+grille|panggangan
+Soczewka|Lensa
+aparaty|kamera
+Kotwica|Jangkar
+rejsy|kapal pesiar
+Szron|Embun beku
+lodówki|kulkas
+Zmierzch|Senja
+okulary|kacamata hitam
+Most|Jembatan
+telefonia|telekomunikasi
+Cegła|Batu bata
+budownictwo|konstruksi
+Drzemka|Tidur siang
+materace|kasur
+Skarbonka|Celengan
+bank|bank
+Parasol|Payung
+ubezpieczenia|asuransi
+Klucz|Kunci
+hotele|hotel
+Kamerton|Garpu tala
+sprzęt muzyczny|perangkat musik
+Smok|Naga
+filmy|film
+Grom|Guntur
+motocykle|sepeda motor
+zielona energia|energi hijau
+Aksamit|Beludru
+garnitury|setelan jas
+Kometa|Komet
+telewizja|televisi
+Bursztyn|Ambar
+perfumy|parfum
+Labirynt|Labirin
+komputery|komputer
+Turbina|Turbin
+silniki|mesin
+Marmur|Marmer
+nieruchomości|properti
+Żagiel|Layar
+jachty|kapal pesiar pribadi
+Impuls|Impuls
+auta elektryczne|mobil listrik
+Zorza|Aurora
+roboty|robot
+Albatros|Albatros
+linie lotnicze|maskapai
+Grawitacja|Gravitasi
+loty w kosmos|penerbangan antariksa
+Pawilon|Paviliun
+galerie sztuki|galeri seni
+Twoja rola w kadrze|Peranmu di tim nasional
+Przed debiutem|Sebelum debut
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Mulai musim ke-2, merek baru datang setiap musim.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Tempat di skuad: kepercayaan mengikuti rata-rata lima nilai terakhirmu.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Ban kapten: capai ketiga target untuk memimpin tim.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Ban kapten: kamu mulai dengan 45 dari 100 poin kepercayaan.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.

@@ -6846,4 +6846,90 @@ Postać i cieszynka|Your player and celebration
 Wykonujesz rzuty karne|You take the penalties
 Wykonujesz rzuty wolne|You take the free kicks
 Działa zawsze najmocniejszy.|The strongest one is always active.
+Latawiec|Kite
+zabawki|toys
+Koszyk|Basket
+markety|supermarkets
+Muszla|Seashell
+lody|ice cream
+Sowa|Owl
+książki|books
+Szprycha|Spoke
+rowery|bicycles
+Listek|Little leaf
+herbata|tea
+Szept|Whisper
+słuchawki|headphones
+Igła|Needle
+koszulki|T-shirts
+Kładka|Footbridge
+aplikacje|apps
+Grzebień|Comb
+fryzjerzy|barbers
+Kasztan|Chestnut
+kawa|coffee
+Paproć|Fern
+kosmetyki naturalne|natural cosmetics
+Bocian|Stork
+kurierzy|couriers
+Płomyk|Little flame
+grille|grills
+Soczewka|Lens
+aparaty|cameras
+Kotwica|Anchor
+rejsy|cruises
+Szron|Frost
+lodówki|fridges
+Zmierzch|Dusk
+okulary|sunglasses
+Most|Bridge
+telefonia|phone network
+Cegła|Brick
+budownictwo|construction
+Drzemka|Nap
+materace|mattresses
+Skarbonka|Piggy bank
+bank|banking
+Parasol|Umbrella
+ubezpieczenia|insurance
+Klucz|Key
+hotele|hotels
+Kamerton|Tuning fork
+sprzęt muzyczny|music gear
+Smok|Dragon
+filmy|films
+Grom|Thunder
+motocykle|motorcycles
+zielona energia|green energy
+Aksamit|Velvet
+garnitury|suits
+Kometa|Comet
+telewizja|television
+Bursztyn|Amber
+perfumy|perfume
+Labirynt|Labyrinth
+komputery|computers
+Turbina|Turbine
+silniki|engines
+Marmur|Marble
+nieruchomości|real estate
+Żagiel|Sail
+jachty|yachts
+Impuls|Impulse
+auta elektryczne|electric cars
+Zorza|Aurora
+roboty|robots
+Albatros|Albatross
+linie lotnicze|airline
+Grawitacja|Gravity
+loty w kosmos|space flights
+Pawilon|Pavilion
+galerie sztuki|art galleries
+Twoja rola w kadrze|Your role in the national team
+Przed debiutem|Before your debut
+Od 2. sezonu co sezon zgłaszają się nowe marki.|From the 2nd season on, new brands come forward every season.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Place in the squad: trust follows the average of your last five ratings.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Armband: reach all three goals to lead the team.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Armband: you start with 45 trust points out of 100.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match, an open matter and one invitation. Then silence.
 `

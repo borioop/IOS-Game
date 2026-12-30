@@ -6891,3 +6891,89 @@ Postać i cieszynka|Ton joueur et sa célébration
 Wykonujesz rzuty karne|Tu tires les penalties
 Wykonujesz rzuty wolne|Tu tires les coups francs
 Działa zawsze najmocniejszy.|C’est toujours le plus fort qui agit.
+Latawiec|Cerf-volant
+zabawki|jouets
+Koszyk|Panier
+markety|supermarchés
+Muszla|Coquillage
+lody|glaces
+Sowa|Hibou
+książki|livres
+Szprycha|Rayon
+rowery|vélos
+Listek|Petite feuille
+herbata|thé
+Szept|Murmure
+słuchawki|casques audio
+Igła|Aiguille
+koszulki|tee-shirts
+Kładka|Passerelle
+aplikacje|applis
+Grzebień|Peigne
+fryzjerzy|barbiers
+Kasztan|Marron
+kawa|café
+Paproć|Fougère
+kosmetyki naturalne|cosmétiques naturels
+Bocian|Cigogne
+kurierzy|livraison
+Płomyk|Petite flamme
+grille|barbecues
+Soczewka|Lentille
+aparaty|appareils photo
+Kotwica|Ancre
+rejsy|croisières
+Szron|Givre
+lodówki|réfrigérateurs
+Zmierzch|Crépuscule
+okulary|lunettes de soleil
+Most|Pont
+telefonia|téléphonie
+Cegła|Brique
+budownictwo|construction
+Drzemka|Sieste
+materace|matelas
+Skarbonka|Tirelire
+bank|banque
+Parasol|Parapluie
+ubezpieczenia|assurances
+Klucz|Clé
+hotele|hôtels
+Kamerton|Diapason
+sprzęt muzyczny|matériel audio
+Smok|Dragon
+filmy|films
+Grom|Tonnerre
+motocykle|motos
+zielona energia|énergie verte
+Aksamit|Velours
+garnitury|costumes
+Kometa|Comète
+telewizja|télévision
+Bursztyn|Ambre
+perfumy|parfums
+Labirynt|Labyrinthe
+komputery|ordinateurs
+Turbina|Turbine
+silniki|moteurs
+Marmur|Marbre
+nieruchomości|immobilier
+Żagiel|Voile
+jachty|yachts
+Impuls|Impulsion
+auta elektryczne|voitures électriques
+Zorza|Aurore boréale
+roboty|robots
+Albatros|Albatros
+linie lotnicze|compagnie aérienne
+Grawitacja|Gravité
+loty w kosmos|vols spatiaux
+Pawilon|Pavillon
+galerie sztuki|galeries d’art
+Twoja rola w kadrze|Ton rôle en sélection
+Przed debiutem|Avant ta première sélection
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Dès la 2e saison, de nouvelles marques se présentent chaque saison.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Place dans l’équipe : la confiance suit la moyenne de tes cinq dernières notes.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Brassard : atteins les trois objectifs pour mener l’équipe.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Brassard : tu commences avec 45 points de confiance sur 100.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.

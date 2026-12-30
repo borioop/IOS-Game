@@ -6944,3 +6944,89 @@ Postać i cieszynka|Je speler en zijn viering
 Wykonujesz rzuty karne|Jij neemt de strafschoppen
 Wykonujesz rzuty wolne|Jij neemt de vrije trappen
 Działa zawsze najmocniejszy.|De sterkste is altijd actief.
+Latawiec|Vlieger
+zabawki|speelgoed
+Koszyk|Mandje
+markety|supermarkten
+Muszla|Schelp
+lody|ijs
+Sowa|Uil
+książki|boeken
+Szprycha|Spaak
+rowery|fietsen
+Listek|Blaadje
+herbata|thee
+Szept|Fluister
+słuchawki|koptelefoons
+Igła|Naald
+koszulki|T-shirts
+Kładka|Loopbrug
+aplikacje|apps
+Grzebień|Kam
+fryzjerzy|kappers
+Kasztan|Kastanje
+kawa|koffie
+Paproć|Varen
+kosmetyki naturalne|natuurlijke cosmetica
+Bocian|Ooievaar
+kurierzy|koeriers
+Płomyk|Vlammetje
+grille|barbecues
+Soczewka|Lens
+aparaty|camera’s
+Kotwica|Anker
+rejsy|cruises
+Szron|Rijp
+lodówki|koelkasten
+Zmierzch|Schemer
+okulary|zonnebrillen
+Most|Brug
+telefonia|telefonie
+Cegła|Baksteen
+budownictwo|bouw
+Drzemka|Dutje
+materace|matrassen
+Skarbonka|Spaarvarken
+bank|bank
+Parasol|Paraplu
+ubezpieczenia|verzekeringen
+Klucz|Sleutel
+hotele|hotels
+Kamerton|Stemvork
+sprzęt muzyczny|muziekapparatuur
+Smok|Draak
+filmy|films
+Grom|Donder
+motocykle|motorfietsen
+zielona energia|groene energie
+Aksamit|Fluweel
+garnitury|pakken
+Kometa|Komeet
+telewizja|televisie
+Bursztyn|Barnsteen
+perfumy|parfum
+Labirynt|Labyrint
+komputery|computers
+Turbina|Turbine
+silniki|motoren
+Marmur|Marmer
+nieruchomości|vastgoed
+Żagiel|Zeil
+jachty|jachten
+Impuls|Impuls
+auta elektryczne|elektrische auto’s
+Zorza|Noorderlicht
+roboty|robots
+Albatros|Albatros
+linie lotnicze|luchtvaartmaatschappij
+Grawitacja|Zwaartekracht
+loty w kosmos|ruimtevluchten
+Pawilon|Paviljoen
+galerie sztuki|kunstgalerieën
+Twoja rola w kadrze|Jouw rol in de nationale ploeg
+Przed debiutem|Voor je debuut
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Plek in de selectie: het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Band: haal alle drie de doelen om het team te leiden.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Band: je begint met 45 van de 100 vertrouwenspunten.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.

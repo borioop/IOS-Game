@@ -6882,3 +6882,89 @@ Postać i cieszynka|Tu jugador y su celebración
 Wykonujesz rzuty karne|Lanzas los penaltis
 Wykonujesz rzuty wolne|Lanzas los tiros libres
 Działa zawsze najmocniejszy.|Siempre actúa el más fuerte.
+Latawiec|Cometa
+zabawki|juguetes
+Koszyk|Cesta
+markety|supermercados
+Muszla|Caracola
+lody|helados
+Sowa|Búho
+książki|libros
+Szprycha|Radio
+rowery|bicicletas
+Listek|Hojita
+herbata|té
+Szept|Susurro
+słuchawki|auriculares
+Igła|Aguja
+koszulki|camisetas
+Kładka|Pasarela
+aplikacje|aplicaciones
+Grzebień|Peine
+fryzjerzy|barberías
+Kasztan|Castaña
+kawa|café
+Paproć|Helecho
+kosmetyki naturalne|cosmética natural
+Bocian|Cigüeña
+kurierzy|mensajería
+Płomyk|Llamita
+grille|parrillas
+Soczewka|Lente
+aparaty|cámaras
+Kotwica|Ancla
+rejsy|cruceros
+Szron|Escarcha
+lodówki|frigoríficos
+Zmierzch|Ocaso
+okulary|gafas de sol
+Most|Puente
+telefonia|telefonía
+Cegła|Ladrillo
+budownictwo|construcción
+Drzemka|Siesta
+materace|colchones
+Skarbonka|Hucha
+bank|banca
+Parasol|Paraguas
+ubezpieczenia|seguros
+Klucz|Llave
+hotele|hoteles
+Kamerton|Diapasón
+sprzęt muzyczny|equipos de música
+Smok|Dragón
+filmy|películas
+Grom|Trueno
+motocykle|motocicletas
+zielona energia|energía verde
+Aksamit|Terciopelo
+garnitury|trajes
+Kometa|Cometa
+telewizja|televisión
+Bursztyn|Ámbar
+perfumy|perfumes
+Labirynt|Laberinto
+komputery|ordenadores
+Turbina|Turbina
+silniki|motores
+Marmur|Mármol
+nieruchomości|inmobiliaria
+Żagiel|Vela
+jachty|yates
+Impuls|Impulso
+auta elektryczne|coches eléctricos
+Zorza|Aurora boreal
+roboty|robots
+Albatros|Albatros
+linie lotnicze|aerolínea
+Grawitacja|Gravedad
+loty w kosmos|vuelos al espacio
+Pawilon|Pabellón
+galerie sztuki|galerías de arte
+Twoja rola w kadrze|Tu papel en la selección
+Przed debiutem|Antes del debut
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Desde la 2.ª temporada llegan marcas nuevas cada temporada.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Puesto en el equipo: la confianza sigue la media de tus cinco últimas notas.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Brazalete: cumple los tres objetivos para liderar al equipo.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Brazalete: empiezas con 45 puntos de confianza sobre 100.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.

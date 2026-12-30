@@ -1,12 +1,9 @@
 package pl.borioop.onetouch
 
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapShader
@@ -28,30 +25,22 @@ import android.text.TextUtils
 import android.widget.RemoteViews
 import androidx.core.content.edit
 import org.json.JSONObject
-import java.time.LocalDate
-import java.time.ZoneId
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.min
 
 // The widget of the Home Screen, the same as on the iPhone (ios/CareerCard.swift). The
 // page writes one card (widget68.mjs) when the player leaves the game; every word on it
-// is ready. A narrow widget shows the next match, a wide one the task of the day too.
+// is ready. A narrow widget shows the next match, a wide one the last match too.
 open class CareerWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, desk: AppWidgetManager, ids: IntArray) {
         ids.forEach { draw(context, desk, it) }
-        morning(context)
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, desk: AppWidgetManager, id: Int, options: Bundle) = draw(context, desk, id)
 
-    override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == MORNING) refresh(context) else super.onReceive(context, intent)
-    }
-
     companion object {
         private const val KEY = "card"
-        private const val MORNING = "pl.borioop.onetouch.MORNING"
 
         // An empty text: there is no career, the widget goes back to its first picture.
         fun show(context: Context, card: String): Boolean {
@@ -62,17 +51,8 @@ open class CareerWidget : AppWidgetProvider() {
 
         fun refresh(context: Context) {
             val desk = AppWidgetManager.getInstance(context) ?: return
-            var some = false
             for (kind in listOf(CareerWidget::class.java, CareerWideWidget::class.java))
-                for (id in desk.getAppWidgetIds(ComponentName(context, kind))) { draw(context, desk, id); some = true }
-            if (some) morning(context)
-        }
-
-        // The task belongs to a real day, so the card changes just after midnight.
-        private fun morning(context: Context) {
-            val at = LocalDate.now().plusDays(1).atTime(0, 1).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-            context.getSystemService(AlarmManager::class.java).set(AlarmManager.RTC, at, PendingIntent.getBroadcast(
-                context, 9, Intent(context, CareerWidget::class.java).setAction(MORNING), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+                for (id in desk.getAppWidgetIds(ComponentName(context, kind))) draw(context, desk, id)
         }
 
         private fun draw(context: Context, desk: AppWidgetManager, id: Int) {
@@ -102,10 +82,7 @@ class CardPicture(private val context: Context, private val card: JSONObject?) {
     private val plain: Typeface = if (Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.DEFAULT, 600, false) else Typeface.DEFAULT_BOLD
     private val match = card?.optJSONObject("match")
     private val words = card?.optJSONObject("words")
-    private val task = card?.optJSONArray("tasks")?.let { all ->
-        val today = LocalDate.now().toString()
-        (0 until all.length()).map(all::getJSONObject).find { it.optString("date") == today }
-    }
+    private val last = card?.optJSONObject("last")
     private val place = card?.optString("place").orEmpty()
     private val league = card?.optString("league").orEmpty()
     private val energy = card?.optInt("energy") ?: 0
@@ -116,7 +93,7 @@ class CardPicture(private val context: Context, private val card: JSONObject?) {
         if (card == null) return context.getString(R.string.empty_title)
         val teams = match?.optJSONArray("teams")?.let { t -> (0 until t.length()).joinToString(" – ") { t.getJSONObject(it).optString("name") } }
         return listOfNotNull(match?.optString("title") ?: words?.optString("next"), match?.optString("where"), teams, "${words?.optString("energy")} $energy%",
-            task?.let { "${words?.optString("task")}: ${it.optString("goal")}" }, place.ifEmpty { null }, league).joinToString(". ")
+            last?.let { "${words?.optString("last")}: ${it.optString("score")}, ${it.optString("rival")}" }, place.ifEmpty { null }, league).joinToString(". ")
     }
 
     // The sizes below are the ones of the iPhone, 158 points high, and grow with the widget.
@@ -138,7 +115,7 @@ class CardPicture(private val context: Context, private val card: JSONObject?) {
                 val half = (room.width() - 33) / 2
                 match(RectF(room.left, room.top, room.left + half, room.bottom))
                 on.drawRect(room.left + half + 16, room.top, room.left + half + 17, room.bottom, Paint().apply { color = Color.argb(46, 255, 255, 255) })
-                task(RectF(room.right - half, room.top, room.right, room.bottom))
+                last(RectF(room.right - half, room.top, room.right, room.bottom))
             }
             else -> match(room)
         }
@@ -203,29 +180,14 @@ class CardPicture(private val context: Context, private val card: JSONObject?) {
         if (energy > 0) on.drawRoundRect(bar, 2.5f, 2.5f, paint)
     }
 
-    // The task of the day and the place in the table.
-    private fun task(room: RectF) {
+    // The last match and the place in the table.
+    private fun last(room: RectF) {
         var top = room.top
-        if (task != null) {
-            top += 2 + text(big(words?.optString("task")), room.left, top, room.width(), 15f, ORANGE, display)
-            val goal = block(big(task.optString("goal")), room.width(), 21f, 3, Color.WHITE)
-            put(goal, room.left, top)
-            top += goal.height + 5
-            val done = task.optBoolean("done")
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = LIME }
-            if (done) {
-                on.drawCircle(room.left + 5.5f, top + 6.5f, 5.5f, paint)
-                on.drawPath(Path().apply { moveTo(room.left + 3, top + 6.6f); lineTo(room.left + 4.9f, top + 8.5f); lineTo(room.left + 8.2f, top + 4.6f) },
-                    Paint(Paint.ANTI_ALIAS_FLAG).apply { color = INK; style = Paint.Style.STROKE; strokeWidth = 1.5f })
-            } else {
-                on.drawRect(room.left, top + 3.5f, room.left + 11, top + 6, paint)
-                on.drawRect(room.left + 1, top + 6.8f, room.left + 4.9f, top + 12, paint)
-                on.drawRect(room.left + 6.1f, top + 6.8f, room.left + 10, top + 12, paint)
-                val bow = Paint(paint).apply { style = Paint.Style.STROKE; strokeWidth = 1.2f }
-                on.drawCircle(room.left + 3.9f, top + 1.9f, 1.5f, bow)
-                on.drawCircle(room.left + 7.1f, top + 1.9f, 1.5f, bow)
-            }
-            put(block(if (done) words?.optString("done").orEmpty() else task.optString("reward"), room.width() - 16, 11f, 2, LIME, face = plain), room.left + 16, top)
+        if (last != null) {
+            top += text(big(words?.optString("last")), room.left, top, room.width(), 15f, ORANGE, display)
+            top += text(last.optString("score"), room.left, top, room.width(), 34f, Color.WHITE, display)
+            top += 3 + text(last.optString("rival"), room.left, top, room.width(), 12f, Color.WHITE, plain)
+            put(block(last.optString("note"), room.width(), 11f, 2, LIME, face = plain), room.left, top)
         }
         val low = text(league, room.left, room.bottom - 14, room.width(), 11f, SOFT, plain)
         if (place.isNotEmpty()) text(big(place), room.left, room.bottom - 14 - 20 + (14 - low), room.width(), 19f, Color.WHITE, display)

@@ -3,8 +3,8 @@
     <string name="name" translatable="false">One-Touch</string>
     <string name="reminders">Career reminders</string>
     <string name="widget">Next match</string>
-    <string name="widget_wide">Next match and task of the day</string>
-    <string name="widget_text">Your next match, energy and task of the day</string>
+    <string name="widget_wide">Next match and last result</string>
+    <string name="widget_text">Your next match, energy and last result</string>
     <string name="empty_title">Your career awaits</string>
     <string name="empty_text">Open the game</string>
     <string name="old_title">One update is missing</string>

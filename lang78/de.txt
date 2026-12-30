@@ -6886,3 +6886,89 @@ Postać i cieszynka|Spieler und Torjubel
 Wykonujesz rzuty karne|Du schießt die Elfmeter
 Wykonujesz rzuty wolne|Du schießt die Freistöße
 Działa zawsze najmocniejszy.|Es wirkt immer der stärkste.
+Latawiec|Drachen
+zabawki|Spielwaren
+Koszyk|Körbchen
+markety|Supermärkte
+Muszla|Muschel
+lody|Eis
+Sowa|Eule
+książki|Bücher
+Szprycha|Speiche
+rowery|Fahrräder
+Listek|Blättchen
+herbata|Tee
+Szept|Flüstern
+słuchawki|Kopfhörer
+Igła|Nadel
+koszulki|T-Shirts
+Kładka|Steg
+aplikacje|Apps
+Grzebień|Kamm
+fryzjerzy|Friseure
+Kasztan|Kastanie
+kawa|Kaffee
+Paproć|Farn
+kosmetyki naturalne|Naturkosmetik
+Bocian|Storch
+kurierzy|Kurierdienst
+Płomyk|Flämmchen
+grille|Grills
+Soczewka|Linse
+aparaty|Kameras
+Kotwica|Anker
+rejsy|Kreuzfahrten
+Szron|Raureif
+lodówki|Kühlschränke
+Zmierzch|Dämmerung
+okulary|Sonnenbrillen
+Most|Brücke
+telefonia|Mobilfunk
+Cegła|Ziegel
+budownictwo|Bauwesen
+Drzemka|Nickerchen
+materace|Matratzen
+Skarbonka|Sparschwein
+bank|Bank
+Parasol|Regenschirm
+ubezpieczenia|Versicherungen
+Klucz|Schlüssel
+hotele|Hotels
+Kamerton|Stimmgabel
+sprzęt muzyczny|Musikanlagen
+Smok|Drache
+filmy|Filme
+Grom|Donner
+motocykle|Motorräder
+zielona energia|Ökostrom
+Aksamit|Samt
+garnitury|Anzüge
+Kometa|Komet
+telewizja|Fernsehen
+Bursztyn|Bernstein
+perfumy|Parfüm
+Labirynt|Labyrinth
+komputery|Computer
+Turbina|Turbine
+silniki|Motoren
+Marmur|Marmor
+nieruchomości|Immobilien
+Żagiel|Segel
+jachty|Jachten
+Impuls|Impuls
+auta elektryczne|Elektroautos
+Zorza|Polarlicht
+roboty|Roboter
+Albatros|Albatros
+linie lotnicze|Fluggesellschaft
+Grawitacja|Schwerkraft
+loty w kosmos|Raumflüge
+Pawilon|Pavillon
+galerie sztuki|Kunstgalerien
+Twoja rola w kadrze|Deine Rolle im Nationalteam
+Przed debiutem|Vor dem Debüt
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Ab der 2. Saison melden sich in jeder Saison neue Marken.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Platz im Kader: Das Vertrauen folgt dem Schnitt deiner letzten fünf Noten.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Binde: Erreiche alle drei Ziele, um das Team anzuführen.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Binde: Du beginnst mit 45 von 100 Vertrauenspunkten.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.

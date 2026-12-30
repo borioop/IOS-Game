@@ -316,7 +316,7 @@ private final class Platform: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
                 ForEach(cards.indices, id: \.self) { i in
                     HStack(spacing: 12) {
                         ForEach([158.0, 338.0], id: \.self) { width in
-                            CardFace(card: cards[i], date: .now, wide: width > 200).padding(16).frame(width: width, height: 158)
+                            CardFace(card: cards[i], wide: width > 200).padding(16).frame(width: width, height: 158)
                                 .background(Backdrop()).clipShape(RoundedRectangle(cornerRadius: 22))
                         }
                         LockFace(card: cards[i]).frame(width: 172, height: 76).foregroundColor(.white)

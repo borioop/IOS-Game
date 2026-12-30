@@ -6845,6 +6845,92 @@ Tu jugador y su celebración
 Lanzas los penaltis
 Lanzas los tiros libres
 Siempre actúa el más fuerte.
+Cometa
+juguetes
+Cesta
+supermercados
+Caracola
+helados
+Búho
+libros
+Radio
+bicicletas
+Hojita
+té
+Susurro
+auriculares
+Aguja
+camisetas
+Pasarela
+aplicaciones
+Peine
+barberías
+Castaña
+café
+Helecho
+cosmética natural
+Cigüeña
+mensajería
+Llamita
+parrillas
+Lente
+cámaras
+Ancla
+cruceros
+Escarcha
+frigoríficos
+Ocaso
+gafas de sol
+Puente
+telefonía
+Ladrillo
+construcción
+Siesta
+colchones
+Hucha
+banca
+Paraguas
+seguros
+Llave
+hoteles
+Diapasón
+equipos de música
+Dragón
+películas
+Trueno
+motocicletas
+energía verde
+Terciopelo
+trajes
+Cometa
+televisión
+Ámbar
+perfumes
+Laberinto
+ordenadores
+Turbina
+motores
+Mármol
+inmobiliaria
+Vela
+yates
+Impulso
+coches eléctricos
+Aurora boreal
+robots
+Albatros
+aerolínea
+Gravedad
+vuelos al espacio
+Pabellón
+galerías de arte
+Tu papel en la selección
+Antes del debut
+Desde la 2.ª temporada llegan marcas nuevas cada temporada.
+Puesto en el equipo: la confianza sigue la media de tus cinco últimas notas.
+Brazalete: cumple los tres objetivos para liderar al equipo.
+Brazalete: empiezas con 45 puntos de confianza sobre 100.
+Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13792,6 +13878,92 @@ Seu jogador e a comemoração
 Você bate os pênaltis
 Você bate as faltas
 Vale sempre o mais forte.
+Pipa
+brinquedos
+Cesta
+supermercados
+Concha
+sorvetes
+Coruja
+livros
+Raio
+bicicletas
+Folhinha
+chá
+Sussurro
+fones de ouvido
+Agulha
+camisetas
+Passarela
+aplicativos
+Pente
+barbearias
+Castanha
+café
+Samambaia
+cosméticos naturais
+Cegonha
+entregas
+Chaminha
+churrasqueiras
+Lente
+câmeras
+Âncora
+cruzeiros
+Geada
+geladeiras
+Crepúsculo
+óculos de sol
+Ponte
+telefonia
+Tijolo
+construção
+Soneca
+colchões
+Cofrinho
+banco
+Guarda-chuva
+seguros
+Chave
+hotéis
+Diapasão
+equipamentos de som
+Dragão
+filmes
+Trovão
+motos
+energia verde
+Veludo
+ternos
+Cometa
+televisão
+Âmbar
+perfumes
+Labirinto
+computadores
+Turbina
+motores
+Mármore
+imóveis
+Vela
+iates
+Impulso
+carros elétricos
+Aurora boreal
+robôs
+Albatroz
+companhia aérea
+Gravidade
+voos espaciais
+Pavilhão
+galerias de arte
+Seu papel na seleção
+Antes da estreia
+A partir da 2ª temporada, novas marcas aparecem a cada temporada.
+Lugar no time: a confiança segue a média das suas cinco últimas notas.
+Braçadeira: atinja os três objetivos para liderar o time.
+Braçadeira: você começa com 45 pontos de confiança em 100.
+No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -20734,6 +20906,92 @@ Spieler und Torjubel
 Du schießt die Elfmeter
 Du schießt die Freistöße
 Es wirkt immer der stärkste.
+Drachen
+Spielwaren
+Körbchen
+Supermärkte
+Muschel
+Eis
+Eule
+Bücher
+Speiche
+Fahrräder
+Blättchen
+Tee
+Flüstern
+Kopfhörer
+Nadel
+T-Shirts
+Steg
+Apps
+Kamm
+Friseure
+Kastanie
+Kaffee
+Farn
+Naturkosmetik
+Storch
+Kurierdienst
+Flämmchen
+Grills
+Linse
+Kameras
+Anker
+Kreuzfahrten
+Raureif
+Kühlschränke
+Dämmerung
+Sonnenbrillen
+Brücke
+Mobilfunk
+Ziegel
+Bauwesen
+Nickerchen
+Matratzen
+Sparschwein
+Bank
+Regenschirm
+Versicherungen
+Schlüssel
+Hotels
+Stimmgabel
+Musikanlagen
+Drache
+Filme
+Donner
+Motorräder
+Ökostrom
+Samt
+Anzüge
+Komet
+Fernsehen
+Bernstein
+Parfüm
+Labyrinth
+Computer
+Turbine
+Motoren
+Marmor
+Immobilien
+Segel
+Jachten
+Impuls
+Elektroautos
+Polarlicht
+Roboter
+Albatros
+Fluggesellschaft
+Schwerkraft
+Raumflüge
+Pavillon
+Kunstgalerien
+Deine Rolle im Nationalteam
+Vor dem Debüt
+Ab der 2. Saison melden sich in jeder Saison neue Marken.
+Platz im Kader: Das Vertrauen folgt dem Schnitt deiner letzten fünf Noten.
+Binde: Erreiche alle drei Ziele, um das Team anzuführen.
+Binde: Du beginnst mit 45 von 100 Vertrauenspunkten.
+Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -27689,6 +27947,92 @@ Ton joueur et sa célébration
 Tu tires les penalties
 Tu tires les coups francs
 C’est toujours le plus fort qui agit.
+Cerf-volant
+jouets
+Panier
+supermarchés
+Coquillage
+glaces
+Hibou
+livres
+Rayon
+vélos
+Petite feuille
+thé
+Murmure
+casques audio
+Aiguille
+tee-shirts
+Passerelle
+applis
+Peigne
+barbiers
+Marron
+café
+Fougère
+cosmétiques naturels
+Cigogne
+livraison
+Petite flamme
+barbecues
+Lentille
+appareils photo
+Ancre
+croisières
+Givre
+réfrigérateurs
+Crépuscule
+lunettes de soleil
+Pont
+téléphonie
+Brique
+construction
+Sieste
+matelas
+Tirelire
+banque
+Parapluie
+assurances
+Clé
+hôtels
+Diapason
+matériel audio
+Dragon
+films
+Tonnerre
+motos
+énergie verte
+Velours
+costumes
+Comète
+télévision
+Ambre
+parfums
+Labyrinthe
+ordinateurs
+Turbine
+moteurs
+Marbre
+immobilier
+Voile
+yachts
+Impulsion
+voitures électriques
+Aurore boréale
+robots
+Albatros
+compagnie aérienne
+Gravité
+vols spatiaux
+Pavillon
+galeries d’art
+Ton rôle en sélection
+Avant ta première sélection
+Dès la 2e saison, de nouvelles marques se présentent chaque saison.
+Place dans l’équipe : la confiance suit la moyenne de tes cinq dernières notes.
+Brassard : atteins les trois objectifs pour mener l’équipe.
+Brassard : tu commences avec 45 points de confiance sur 100.
+Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -34652,6 +34996,92 @@ Il tuo giocatore e la sua esultanza
 Tiri tu i rigori
 Tiri tu le punizioni
 È sempre attivo il più forte.
+Aquilone
+giocattoli
+Cestino
+supermercati
+Conchiglia
+gelati
+Gufo
+libri
+Raggio
+biciclette
+Fogliolina
+tè
+Sussurro
+cuffie
+Ago
+magliette
+Passerella
+app
+Pettine
+barbieri
+Castagna
+caffè
+Felce
+cosmetici naturali
+Cicogna
+corrieri
+Fiammella
+barbecue
+Lente
+fotocamere
+Ancora
+crociere
+Brina
+frigoriferi
+Crepuscolo
+occhiali da sole
+Ponte
+telefonia
+Mattone
+edilizia
+Pisolino
+materassi
+Salvadanaio
+banca
+Ombrello
+assicurazioni
+Chiave
+hotel
+Corista
+impianti musicali
+Drago
+film
+Tuono
+moto
+energia verde
+Velluto
+abiti
+Cometa
+televisione
+Ambra
+profumi
+Labirinto
+computer
+Turbina
+motori
+Marmo
+immobili
+Vela
+yacht
+Impulso
+auto elettriche
+Aurora boreale
+robot
+Albatros
+compagnia aerea
+Gravità
+voli spaziali
+Padiglione
+gallerie d’arte
+Il tuo ruolo in nazionale
+Prima dell’esordio
+Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
+Posto in squadra: la fiducia segue la media degli ultimi cinque voti.
+Fascia: raggiungi tutti e tre gli obiettivi per guidare la squadra.
+Fascia: parti con 45 punti fiducia su 100.
+Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -41595,6 +42025,92 @@ Je speler en zijn viering
 Jij neemt de strafschoppen
 Jij neemt de vrije trappen
 De sterkste is altijd actief.
+Vlieger
+speelgoed
+Mandje
+supermarkten
+Schelp
+ijs
+Uil
+boeken
+Spaak
+fietsen
+Blaadje
+thee
+Fluister
+koptelefoons
+Naald
+T-shirts
+Loopbrug
+apps
+Kam
+kappers
+Kastanje
+koffie
+Varen
+natuurlijke cosmetica
+Ooievaar
+koeriers
+Vlammetje
+barbecues
+Lens
+camera’s
+Anker
+cruises
+Rijp
+koelkasten
+Schemer
+zonnebrillen
+Brug
+telefonie
+Baksteen
+bouw
+Dutje
+matrassen
+Spaarvarken
+bank
+Paraplu
+verzekeringen
+Sleutel
+hotels
+Stemvork
+muziekapparatuur
+Draak
+films
+Donder
+motorfietsen
+groene energie
+Fluweel
+pakken
+Komeet
+televisie
+Barnsteen
+parfum
+Labyrint
+computers
+Turbine
+motoren
+Marmer
+vastgoed
+Zeil
+jachten
+Impuls
+elektrische auto’s
+Noorderlicht
+robots
+Albatros
+luchtvaartmaatschappij
+Zwaartekracht
+ruimtevluchten
+Paviljoen
+kunstgalerieën
+Jouw rol in de nationale ploeg
+Voor je debuut
+Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
+Plek in de selectie: het vertrouwen volgt het gemiddelde van je laatste vijf cijfers.
+Band: haal alle drie de doelen om het team te leiden.
+Band: je begint met 45 van de 100 vertrouwenspunten.
+Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -48610,6 +49126,92 @@ Oyuncun ve gol sevinci
 Penaltıları sen atıyorsun
 Serbest vuruşları sen kullanıyorsun
 Her zaman en güçlüsü geçerlidir.
+Uçurtma
+oyuncak
+Sepet
+marketler
+Deniz kabuğu
+dondurma
+Baykuş
+kitap
+Jant teli
+bisiklet
+Yaprakçık
+çay
+Fısıltı
+kulaklık
+İğne
+tişört
+Yaya köprüsü
+uygulamalar
+Tarak
+berberler
+Kestane
+kahve
+Eğrelti otu
+doğal kozmetik
+Leylek
+kargo
+Küçük alev
+mangal
+Mercek
+fotoğraf makinesi
+Çapa
+gemi turları
+Kırağı
+buzdolabı
+Alacakaranlık
+güneş gözlüğü
+Köprü
+telefon hattı
+Tuğla
+inşaat
+Şekerleme
+yatak
+Kumbara
+banka
+Şemsiye
+sigorta
+Anahtar
+oteller
+Diyapazon
+müzik ekipmanı
+Ejderha
+filmler
+Gök gürültüsü
+motosiklet
+yeşil enerji
+Kadife
+takım elbise
+Kuyruklu yıldız
+televizyon
+Kehribar
+parfüm
+Labirent
+bilgisayar
+Türbin
+motorlar
+Mermer
+gayrimenkul
+Yelken
+yatlar
+İtici güç
+elektrikli otomobil
+Kutup ışığı
+robotlar
+Albatros
+hava yolu
+Yer çekimi
+uzay uçuşları
+Köşk
+sanat galerileri
+Millî takımdaki rolün
+İlk maçından önce
+2. sezondan itibaren her sezon yeni markalar gelir.
+Kadrodaki yerin: güven, son beş notunun ortalamasını izler.
+Pazubent: takıma liderlik etmek için üç hedefe de ulaş.
+Pazubent: 100 üzerinden 45 güven puanıyla başlarsın.
+Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -55724,6 +56326,92 @@ Pemain dan selebrasinya
 Kamu eksekutor penalti
 Kamu eksekutor tendangan bebas
 Yang terkuat selalu berlaku.
+Layangan
+mainan
+Keranjang
+supermarket
+Kerang
+es krim
+Burung hantu
+buku
+Jari-jari
+sepeda
+Daun kecil
+teh
+Bisikan
+headphone
+Jarum
+kaus
+Titian
+aplikasi
+Sisir
+tukang cukur
+Kastanye
+kopi
+Pakis
+kosmetik alami
+Bangau
+kurir
+Api kecil
+panggangan
+Lensa
+kamera
+Jangkar
+kapal pesiar
+Embun beku
+kulkas
+Senja
+kacamata hitam
+Jembatan
+telekomunikasi
+Batu bata
+konstruksi
+Tidur siang
+kasur
+Celengan
+bank
+Payung
+asuransi
+Kunci
+hotel
+Garpu tala
+perangkat musik
+Naga
+film
+Guntur
+sepeda motor
+energi hijau
+Beludru
+setelan jas
+Komet
+televisi
+Ambar
+parfum
+Labirin
+komputer
+Turbin
+mesin
+Marmer
+properti
+Layar
+kapal pesiar pribadi
+Impuls
+mobil listrik
+Aurora
+robot
+Albatros
+maskapai
+Gravitasi
+penerbangan antariksa
+Paviliun
+galeri seni
+Peranmu di tim nasional
+Sebelum debut
+Mulai musim ke-2, merek baru datang setiap musim.
+Tempat di skuad: kepercayaan mengikuti rata-rata lima nilai terakhirmu.
+Ban kapten: capai ketiga target untuk memimpin tim.
+Ban kapten: kamu mulai dengan 45 dari 100 poin kepercayaan.
+Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

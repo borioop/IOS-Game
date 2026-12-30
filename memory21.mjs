@@ -135,15 +135,14 @@ export function intro21(c,text){
 export function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))
  if(!items.length)return ''
- return '<section class="people21"><details><summary>'+panorama('ludzie','Ludzie mojej kariery',items.length+' / '+sagas.length+' · Poznane osoby','cast24')+'</summary>'+items.map(([i,x])=>{
+ // v93: every person is a tile with a photo. The one that is tapped opens across the whole width.
+ return '<section class="people21"><div class="crowdHead93"><strong role="heading" aria-level="2">Ludzie mojej kariery</strong><span>Poznane osoby · '+items.length+' / '+sagas.length+'</span></div><div class="crowd93">'+items.map(([i,x])=>{
   const arc=sagas[i],done=x.path.length===4
-  const track=Array.from({length:4},(_,j)=>'<i class="'+(j<x.path.length?'lit':'')+'"></i>').join('')
-  const dial='<span class="dial24" style="--pct:'+x.trust+'%"><b>'+x.trust+'</b>WIĘŹ</span>'
-  return '<details><summary>'+panorama(72+Number(i),safe(x.name),arc.role,'cast24',dial+'<span class="track24">'+track+'</span>')+'</summary><div class="person21"><small>'+arc.title+' · '+profiles[i]+'</small><p>'+safe(x.club)+' · od sezonu '+x.season+'</p>'+
+  const state=x.ended&&!done?'Po rozstaniu':done?(x.trust>=75?'Bliska relacja':'Wspólna historia'):'Rozdziały '+x.path.length+' / 4'
+  return '<details name="crowd93"><summary>'+panorama(72+Number(i),safe(x.name),arc.role,'face93','<span class="bond93"><i style="--now:'+x.trust+'%"></i><b>'+x.trust+'</b></span>')+'</summary><div class="person21"><small>'+arc.title+' · '+profiles[i]+'</small><p>'+safe(x.club)+' · od sezonu '+x.season+'</p><p class="state93"><span>Więź <b>'+x.trust+' / 100</b></span><span>'+state+'</span></p>'+
    '<ol class="path24">'+x.path.map(p=>'<li><small>SEZON '+p.season+' · MECZ '+p.played+'</small>'+arc.lines[p.j][1+p.index]+'</li>').join('')+'</ol>'+
-   (+i===6?'<p>Od 60 pkt więzi mentor poleci cię trenerowi przy debiucie w nowym klubie (+3).</p>':'')+
-   (x.ended&&!done?'<small>Po rozstaniu</small>':done?'<strong>'+(x.trust>=75?'Bliska relacja':'Wspólna historia')+'</strong>':'<small>Rozdziały '+x.path.length+' / 4</small>')+'</div></details>'
- }).join('')+'</details></section>'
+   (+i===6?'<p>Od 60 pkt więzi mentor poleci cię trenerowi przy debiucie w nowym klubie (+3).</p>':'')+'</div></details>'
+ }).join('')+'</div></section>'
 }
 
 export function mentorReferral(c,national){

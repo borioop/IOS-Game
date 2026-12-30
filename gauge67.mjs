@@ -26,7 +26,7 @@ export function gauges67(c){
  if(!c.world)return []
  const joy=joy67(c),spot=spot67(c),style=part68(c)
  return [
-  {id:'joy',name:'Szczęście',value:joy.value,text:joy.value+'%',low:joy.value<40,part:joy.part},
+  {id:'joy',name:'Relacje',value:joy.value,text:joy.value+'%',low:joy.value<40,part:joy.part},
   {id:'spot',name:spot.name,value:spot.value,text:spot.word,low:['Trybuny','Ławka'].includes(spot.word),part:spot.part},
   {id:'style',name:'Styl życia',value:style,text:style+'%',low:false,part:'majatek'}
  ]

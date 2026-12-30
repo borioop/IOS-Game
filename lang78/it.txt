@@ -6874,3 +6874,89 @@ Postać i cieszynka|Il tuo giocatore e la sua esultanza
 Wykonujesz rzuty karne|Tiri tu i rigori
 Wykonujesz rzuty wolne|Tiri tu le punizioni
 Działa zawsze najmocniejszy.|È sempre attivo il più forte.
+Latawiec|Aquilone
+zabawki|giocattoli
+Koszyk|Cestino
+markety|supermercati
+Muszla|Conchiglia
+lody|gelati
+Sowa|Gufo
+książki|libri
+Szprycha|Raggio
+rowery|biciclette
+Listek|Fogliolina
+herbata|tè
+Szept|Sussurro
+słuchawki|cuffie
+Igła|Ago
+koszulki|magliette
+Kładka|Passerella
+aplikacje|app
+Grzebień|Pettine
+fryzjerzy|barbieri
+Kasztan|Castagna
+kawa|caffè
+Paproć|Felce
+kosmetyki naturalne|cosmetici naturali
+Bocian|Cicogna
+kurierzy|corrieri
+Płomyk|Fiammella
+grille|barbecue
+Soczewka|Lente
+aparaty|fotocamere
+Kotwica|Ancora
+rejsy|crociere
+Szron|Brina
+lodówki|frigoriferi
+Zmierzch|Crepuscolo
+okulary|occhiali da sole
+Most|Ponte
+telefonia|telefonia
+Cegła|Mattone
+budownictwo|edilizia
+Drzemka|Pisolino
+materace|materassi
+Skarbonka|Salvadanaio
+bank|banca
+Parasol|Ombrello
+ubezpieczenia|assicurazioni
+Klucz|Chiave
+hotele|hotel
+Kamerton|Corista
+sprzęt muzyczny|impianti musicali
+Smok|Drago
+filmy|film
+Grom|Tuono
+motocykle|moto
+zielona energia|energia verde
+Aksamit|Velluto
+garnitury|abiti
+Kometa|Cometa
+telewizja|televisione
+Bursztyn|Ambra
+perfumy|profumi
+Labirynt|Labirinto
+komputery|computer
+Turbina|Turbina
+silniki|motori
+Marmur|Marmo
+nieruchomości|immobili
+Żagiel|Vela
+jachty|yacht
+Impuls|Impulso
+auta elektryczne|auto elettriche
+Zorza|Aurora boreale
+roboty|robot
+Albatros|Albatros
+linie lotnicze|compagnia aerea
+Grawitacja|Gravità
+loty w kosmos|voli spaziali
+Pawilon|Padiglione
+galerie sztuki|gallerie d’arte
+Twoja rola w kadrze|Il tuo ruolo in nazionale
+Przed debiutem|Prima dell’esordio
+Od 2. sezonu co sezon zgłaszają się nowe marki.|Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Posto in squadra: la fiducia segue la media degli ultimi cinque voti.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Fascia: raggiungi tutti e tre gli obiettivi per guidare la squadra.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Fascia: parti con 45 punti fiducia su 100.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.

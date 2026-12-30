@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Pengingat karier</string>
     <string name="widget">Laga berikutnya</string>
-    <string name="widget_wide">Laga berikutnya dan tugas harian</string>
-    <string name="widget_text">Laga berikutnya, energi, dan tugas harian</string>
+    <string name="widget_wide">Laga berikutnya dan hasil terakhir</string>
+    <string name="widget_text">Laga berikutnya, energi, dan hasil terakhir</string>
     <string name="empty_title">Kariermu menanti</string>
     <string name="empty_text">Buka game</string>
     <string name="old_title">Satu pembaruan belum terpasang</string>

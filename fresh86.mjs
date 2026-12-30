@@ -3,6 +3,7 @@
 // page puts it out. Medals never light it, there are more than five hundred of them.
 import {joy39} from './joy39.mjs'
 import {news68} from './shop.mjs'
+import {newDeals93} from './sponsors93.mjs'
 
 // What was open before this version, or at the start of a career, is not news.
 function seen86(c){
@@ -13,7 +14,7 @@ export function fresh86(c){
  const s=seen86(c),after=(list,old)=>list.filter(x=>!old.includes(x))
  return {
   joys:after(joy39(c).open,s.joys),
-  shop:s.shop!==c.season&&news68(c).length>0
+  shop:s.shop!==c.season&&(news68(c).length>0||newDeals93(c).length>0)
  }
 }
 // The bar asks for the two pages that can be lit.

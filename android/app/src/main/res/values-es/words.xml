@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Avisos de la carrera</string>
     <string name="widget">Próximo partido</string>
-    <string name="widget_wide">Próximo partido y reto del día</string>
-    <string name="widget_text">Tu próximo partido, la energía y el reto del día</string>
+    <string name="widget_wide">Próximo partido y último resultado</string>
+    <string name="widget_text">Tu próximo partido, la energía y el último resultado</string>
     <string name="empty_title">Tu carrera te espera</string>
     <string name="empty_text">Abre el juego</string>
     <string name="old_title">Falta una actualización</string>

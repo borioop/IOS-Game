@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Promemoria della carriera</string>
     <string name="widget">Prossima partita</string>
-    <string name="widget_wide">Prossima partita e sfida del giorno</string>
-    <string name="widget_text">La prossima partita, l’energia e la sfida del giorno</string>
+    <string name="widget_wide">Prossima partita e ultimo risultato</string>
+    <string name="widget_text">La prossima partita, l’energia e l’ultimo risultato</string>
     <string name="empty_title">La tua carriera ti aspetta</string>
     <string name="empty_text">Apri il gioco</string>
     <string name="old_title">Manca un aggiornamento</string>

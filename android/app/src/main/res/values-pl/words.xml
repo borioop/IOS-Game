@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Przypomnienia o karierze</string>
     <string name="widget">Następny mecz</string>
-    <string name="widget_wide">Następny mecz i zadanie dnia</string>
-    <string name="widget_text">Następny mecz, energia i zadanie dnia</string>
+    <string name="widget_wide">Następny mecz i ostatni wynik</string>
+    <string name="widget_text">Następny mecz, energia i ostatni wynik</string>
     <string name="empty_title">Twoja kariera czeka</string>
     <string name="empty_text">Otwórz grę</string>
     <string name="old_title">Brakuje jednej aktualizacji</string>

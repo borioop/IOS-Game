@@ -7,7 +7,8 @@ import Security
 // which keeps the card, and to the widget, which draws it.
 struct CareerCard: Codable, Equatable {
     struct Words: Codable, Equatable {
-        var next, energy, task, done: String
+        var next, energy: String
+        var last: String?
     }
     struct Team: Codable, Equatable {
         var name, short, base, trim: String
@@ -17,22 +18,15 @@ struct CareerCard: Codable, Equatable {
         var title, league, `where`: String
         var teams: [Team]
     }
-    struct Chore: Codable, Equatable {
-        var date, goal, reward: String
-        var done: Bool
+    // The score as the scoreboard showed it, the home team first.
+    struct Last: Codable, Equatable {
+        var score, rival, note: String
     }
     var words: Words
     var energy: Int
     var place, league: String
-    var tasks: [Chore]
+    var last: Last?
     var match: Match?
-
-    // The task belongs to a real day of the player's own calendar.
-    func task(on date: Date) -> Chore? {
-        let day = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
-        let key = String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
-        return tasks.first { $0.date == key }
-    }
 }
 
 // One entry of the phone's keychain, in the group both the app and the widget may
@@ -184,22 +178,19 @@ struct MatchFace: View {
     }
 }
 
-// The task of the day and the place in the table.
-struct TaskFace: View {
+// The last match and the place in the table.
+struct LastFace: View {
     let card: CareerCard
-    let date: Date
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let task = card.task(on: date) {
-                Text(card.words.task.uppercased())
-                    .font(Look.font(15)).foregroundColor(Look.orange).lineLimit(1)
-                Text(task.goal.uppercased())
-                    .font(Look.font(21)).foregroundColor(.white).lineLimit(3).minimumScaleFactor(0.7)
-                    .padding(.top, 2)
-                Label(task.done ? card.words.done : task.reward, systemImage: task.done ? "checkmark.circle.fill" : "gift.fill")
-                    .font(.system(size: 11, weight: .semibold)).foregroundColor(Look.lime)
-                    .lineLimit(2).minimumScaleFactor(0.8).padding(.top, 5)
+            if let last = card.last {
+                Text((card.words.last ?? "").uppercased())
+                    .font(Look.font(15)).foregroundColor(Look.orange).lineLimit(1).minimumScaleFactor(0.7)
+                Text(last.score).font(Look.font(34)).foregroundColor(.white).lineLimit(1)
+                Text(last.rival).font(.system(size: 12, weight: .semibold)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
+                Text(last.note).font(.system(size: 11, weight: .semibold)).foregroundColor(Look.lime)
+                    .lineLimit(2).minimumScaleFactor(0.8).padding(.top, 3)
             }
             Spacer(minLength: 4)
             if !card.place.isEmpty {
@@ -246,7 +237,6 @@ struct LockFace: View {
 
 struct CardFace: View {
     let card: CareerCard?
-    let date: Date
     let wide: Bool
 
     var body: some View {
@@ -255,7 +245,7 @@ struct CardFace: View {
                 MatchFace(card: card).frame(maxWidth: .infinity)
                 if wide {
                     Rectangle().fill(.white.opacity(0.18)).frame(width: 1)
-                    TaskFace(card: card, date: date)
+                    LastFace(card: card)
                 }
             }
         } else {
@@ -266,16 +256,11 @@ struct CardFace: View {
 
 extension CareerCard {
     // The picture in the gallery of widgets, before there is a career to show.
-    static func sample(on date: Date) -> CareerCard {
-        let day = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
+    static func sample() -> CareerCard {
         return CareerCard(
-            words: Words(next: Look.say("Następny mecz", "Next match", "Próximo partido", "Próximo jogo", "Nächstes Spiel", "Prochain match", "Prossima partita", "Volgende wedstrijd", "Sıradaki maç", "Laga berikutnya"), energy: Look.say("Energia", "Energy", "Energía", "Energia", "Energie", "Énergie", "Energia", "Energie", "Enerji", "Energi"), task: Look.say("Zadanie dnia", "Task of the day", "Reto del día", "Desafio do dia", "Tagesaufgabe", "Défi du jour", "Sfida del giorno", "Dagopdracht", "Günün görevi", "Tugas harian"), done: Look.say("Zrobione", "Done", "Hecho", "Feito", "Geschafft", "Fait", "Fatto", "Klaar", "Tamam", "Selesai")),
+            words: Words(next: Look.say("Następny mecz", "Next match", "Próximo partido", "Próximo jogo", "Nächstes Spiel", "Prochain match", "Prossima partita", "Volgende wedstrijd", "Sıradaki maç", "Laga berikutnya"), energy: Look.say("Energia", "Energy", "Energía", "Energia", "Energie", "Énergie", "Energia", "Energie", "Enerji", "Energi"), last: Look.say("Ostatni mecz", "Last match", "Último partido", "Último jogo", "Letztes Spiel", "Dernier match", "Ultima partita", "Laatste wedstrijd", "Son maç", "Laga terakhir")),
             energy: 82, place: Look.say("3. miejsce", "3rd place", "3.º puesto", "3º lugar", "Platz 3", "3e place", "3º posto", "3e plaats", "3. sıra", "Peringkat 3"), league: Look.say("Liga Polska 1", "Polish League 1", "Liga Polaca 1", "Liga Polonesa 1", "Polnische Liga 1", "Ligue polonaise 1", "Lega Polacca 1", "Poolse Liga 1", "Polonya Ligi 1", "Liga Polandia 1"),
-            tasks: [Chore(
-                date: String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0),
-                goal: Look.say("Podaj celnie 3 razy", "Complete 3 passes", "Completa 3 pases", "Acerte 3 passes", "3 Pässe anbringen", "Réussis 3 passes", "Completa 3 passaggi", "Geef 3 goede passes", "3 isabetli pas ver", "Lepaskan 3 umpan akurat"),
-                reward: Look.say("Pieniądze i drużyna +2", "Money and team +2", "Dinero y equipo +2", "Dinheiro e time +2", "Geld und Team +2", "Argent et équipe +2", "Soldi e squadra +2", "Geld en team +2", "Para ve takım +2", "Uang dan tim +2"), done: false
-            )],
+            last: Last(score: "2:1", rival: "Baszta Lublin", note: Look.say("Gole 1", "Goals 1", "Goles 1", "Gols 1", "Tore 1", "Buts 1", "Gol 1", "Goals 1", "Gol 1", "Gol 1")),
             match: Match(title: Look.say("Kolejka 12", "Round 12", "Jornada 12", "Rodada 12", "12. Spieltag", "12e journée", "12ª giornata", "Speelronde 12", "12. hafta", "Pekan 12"), league: Look.say("Liga Polska 1", "Polish League 1", "Liga Polaca 1", "Liga Polonesa 1", "Polnische Liga 1", "Ligue polonaise 1", "Lega Polacca 1", "Poolse Liga 1", "Polonya Ligi 1", "Liga Polandia 1"), where: Look.say("U siebie", "Home", "En casa", "Em casa", "Heimspiel", "À domicile", "In casa", "Thuis", "İç saha", "Kandang"), teams: [
                 Team(name: "Syrena Warszawa", short: "SW", base: "#00703C", trim: "#FFFFFF", mine: true),
                 Team(name: "Jura Częstochowa", short: "JC", base: "#D71920", trim: "#0A4DA2", mine: false)

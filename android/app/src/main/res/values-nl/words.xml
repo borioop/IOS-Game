@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Meldingen over je carrière</string>
     <string name="widget">Volgende wedstrijd</string>
-    <string name="widget_wide">Volgende wedstrijd en dagopdracht</string>
-    <string name="widget_text">Je volgende wedstrijd, je energie en de dagopdracht</string>
+    <string name="widget_wide">Volgende wedstrijd en laatste uitslag</string>
+    <string name="widget_text">Je volgende wedstrijd, je energie en de laatste uitslag</string>
     <string name="empty_title">Je carrière wacht</string>
     <string name="empty_text">Open het spel</string>
     <string name="old_title">Er ontbreekt een update</string>

@@ -6871,3 +6871,89 @@ Postać i cieszynka|Seu jogador e a comemoração
 Wykonujesz rzuty karne|Você bate os pênaltis
 Wykonujesz rzuty wolne|Você bate as faltas
 Działa zawsze najmocniejszy.|Vale sempre o mais forte.
+Latawiec|Pipa
+zabawki|brinquedos
+Koszyk|Cesta
+markety|supermercados
+Muszla|Concha
+lody|sorvetes
+Sowa|Coruja
+książki|livros
+Szprycha|Raio
+rowery|bicicletas
+Listek|Folhinha
+herbata|chá
+Szept|Sussurro
+słuchawki|fones de ouvido
+Igła|Agulha
+koszulki|camisetas
+Kładka|Passarela
+aplikacje|aplicativos
+Grzebień|Pente
+fryzjerzy|barbearias
+Kasztan|Castanha
+kawa|café
+Paproć|Samambaia
+kosmetyki naturalne|cosméticos naturais
+Bocian|Cegonha
+kurierzy|entregas
+Płomyk|Chaminha
+grille|churrasqueiras
+Soczewka|Lente
+aparaty|câmeras
+Kotwica|Âncora
+rejsy|cruzeiros
+Szron|Geada
+lodówki|geladeiras
+Zmierzch|Crepúsculo
+okulary|óculos de sol
+Most|Ponte
+telefonia|telefonia
+Cegła|Tijolo
+budownictwo|construção
+Drzemka|Soneca
+materace|colchões
+Skarbonka|Cofrinho
+bank|banco
+Parasol|Guarda-chuva
+ubezpieczenia|seguros
+Klucz|Chave
+hotele|hotéis
+Kamerton|Diapasão
+sprzęt muzyczny|equipamentos de som
+Smok|Dragão
+filmy|filmes
+Grom|Trovão
+motocykle|motos
+zielona energia|energia verde
+Aksamit|Veludo
+garnitury|ternos
+Kometa|Cometa
+telewizja|televisão
+Bursztyn|Âmbar
+perfumy|perfumes
+Labirynt|Labirinto
+komputery|computadores
+Turbina|Turbina
+silniki|motores
+Marmur|Mármore
+nieruchomości|imóveis
+Żagiel|Vela
+jachty|iates
+Impuls|Impulso
+auta elektryczne|carros elétricos
+Zorza|Aurora boreal
+roboty|robôs
+Albatros|Albatroz
+linie lotnicze|companhia aérea
+Grawitacja|Gravidade
+loty w kosmos|voos espaciais
+Pawilon|Pavilhão
+galerie sztuki|galerias de arte
+Twoja rola w kadrze|Seu papel na seleção
+Przed debiutem|Antes da estreia
+Od 2. sezonu co sezon zgłaszają się nowe marki.|A partir da 2ª temporada, novas marcas aparecem a cada temporada.
+Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.|Lugar no time: a confiança segue a média das suas cinco últimas notas.
+Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.|Braçadeira: atinja os três objetivos para liderar o time.
+Opaska: zaczynasz z 45 punktami zaufania na 100.|Braçadeira: você começa com 45 pontos de confiança em 100.
+Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.

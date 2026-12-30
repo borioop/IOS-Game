@@ -27,7 +27,7 @@ export function phonePanel57({cloud,center,nudge,quiet},now,{btn,toggle}){
    asks.map(i=>btn('pick57'+i,'Kariera '+i+' · wybierz zapis','primary')).join('')+
    Object.keys(s.newer||{}).map(i=>'<p class="line57">Kariera '+i+' · '+names71().cloud+'<br>Ten zapis pochodzi z nowszej wersji gry. Zaktualizuj grę.</p>').join('')
  }
- html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz lub zadanie dnia, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
+ html+=toggle('nudge57','Przypomnienia o karierze',nudge==='on'&&!quiet)+'<p class="line57">'+(nudge==='off'?'Powiadomienia są wyłączone w ustawieniach telefonu.':'Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.')+'</p>'
  return html+(here?'':centerPanel57(center,btn))
 }
 export const centerPanel57=(center,btn)=>center==='on'?'<div class="center57">'+btn('center57awards','Osiągnięcia<small>'+names71().center+'</small>')+btn('center57scores','Rankingi<small>'+names71().center+'</small>')+'</div>':center==='login'?btn('center57login',names71().login):''

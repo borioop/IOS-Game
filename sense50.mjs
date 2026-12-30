@@ -19,7 +19,7 @@ export function sense50(c){
  const next=w&&c.seed==null&&c.stage==='hub'?setup(c):null
  return [
   ['Relacje',[
-   ...(w?[['Szczęście',joy67(c).value+'%','Średnia relacji w klubie i w domu. Najsłabsza: '+joy67(c).weak+' '+joy67(c).low]]:[]),
+   ...(w?[['Średnia relacji',joy67(c).value+'%','Średnia relacji w klubie i w domu. Najsłabsza: '+joy67(c).weak+' '+joy67(c).low]]:[]),
    ['Trener',c.ties[0],zone.name+'. '+zone.rule],
    ['Drużyna',c.ties[1],'Daje '+dec(c.ties[1]*.03)+' z 3 akcji w meczu. Zgranie i ostatnie wyniki zmieniają celność partnerów o '+signed(w?chemistry(c,false).support*8:0)+' pkt'],
    ['Kibice',c.ties[2],'Przyciągają kluby i lepszych sponsorów. U siebie zmieniają frekwencję o '+signed((c.ties[2]-50)*.16,0)+'%'],

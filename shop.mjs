@@ -2,6 +2,7 @@ import {form55} from './count55.mjs'
 import {activeStyle30} from './character.mjs'
 import {art36} from './panorama.mjs'
 import {comfort54,joy54} from './risk54.mjs'
+import {sponsors93,goals93,season93,first93,stay93,newDeals93} from './sponsors93.mjs'
 import {goods68,text68,has68,sum68,give68,gain74,most74} from './goods68.mjs'
 export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
@@ -89,10 +90,8 @@ export const allStyle48=allBase68+goods68.length
 // with the seasons, so a new season always brings something to look at.
 export const open68=c=>life.filter(([id])=>c.season>=(id==='flat'?4:id==='art'?14:1)).length+goods68.filter(g=>c.season>=g[4]).length+
   collections.reduce((n,[key,,items])=>n+items.filter((_,j)=>c.season>=(seasons50[key]||seasons50.other)[j]).length,0)
-// v74: nobody has to own everything. A third of the things of v74 makes the full measure.
-// The dear things of v92 are a matter of taste and do not count in the measure at all.
-const full74=c=>open68(c)-goods68.filter(g=>g[0].endsWith('92')&&c.season>=g[4]).length-Math.floor(goods68.filter(g=>g[0].endsWith('74')&&c.season>=g[4]).length*2/3)
-export const part68=c=>Math.min(100,Math.round(100*lifestyle(c)/Math.max(1,full74(c))))
+// v93: 100% means everything the shop has opened so far, so it is never reached early.
+export const part68=c=>Math.min(100,Math.floor(100*lifestyle(c)/Math.max(1,open68(c))))
 // v48: three contracts for everyone who works with the player.
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
 // The highest level of the academy and of the foundation.
@@ -127,7 +126,8 @@ const sponsors=[
   ['Kolec • buty',50,1],
   ['Szyk • moda',60,1],
   ['Rosa • kosmetyki',70,1.25],
-  ['Klejnot • biżuteria',80,1.5]
+  ['Klejnot • biżuteria',80,1.5],
+  ...sponsors93.map(([name,,min,pay])=>[name,min,pay])
 ]
 const deals48=4
 // v54: the partner from the drinks industry sells his own goods cheaper.
@@ -152,7 +152,8 @@ const campaigns=[
   ['Celne strzały',12,r=>r.onTarget||0],
   ['Oceny od 7,0',5,r=>Number(r.rating>=7)],
   ['Celne podania',25,r=>r.completedPasses||0],
-  ['Oceny od 8,5',2,r=>Number(r.rating>=8.5)]
+  ['Oceny od 8,5',2,r=>Number(r.rating>=8.5)],
+  ...sponsors93.map((_,j)=>goals93[j%goals93.length])
 ]
 const target77=(s,i)=>{const [name,limit,score]=campaigns[i],times=s.deals[i]&&!s.span77?.[i]?1:2;return [name,limit*times,score,times]}
 const money=n=>Math.round(n*100)/100
@@ -257,17 +258,20 @@ export function catalog(c){
   item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
   const style=activeStyle30(c)
-  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
+  group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Od 2. sezonu co sezon zgłaszają się nowe marki. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45.')
   const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
+  const news93=newDeals93(c)
   sponsors.forEach(([name,min,pay],i)=>{
-    const tier=s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
+    const from=season93(i)
+    if(i>=first93&&!s.deals[i]&&(!c.world||c.season>=from+stay93))return
+    const tier=i>=first93?0:s.brands?.[i]??Math.min(2,Math.floor((c.highStar||0)/3))
     if(tier)name=[[],['Rytm • audio','Puls • sport','Biegun • turystyka','Piksel • gry'],['Aero • lotnictwo','Prąd • motoryzacja','Horyzont • podróże','Zenit • zegarki']][tier][i]||name
     const [goal,limit,,times]=target77(s,i),done=s.targets?.[i]||0
     const rate=sponsorFee(c,pay*(1+tier*.3))
     const details=c.world?' · '+(done>=limit?'Cel wykonany':goal+' '+done+'/'+limit+' · premia '+cashLabel(money(rate*times))):''
     item('Deal'+i,name,'+'+cashLabel(rate)+' za mecz'+(s.deals[i]?'':' • atrakcyjność '+appeal+'/'+min)+(i===4?' • daje parę „'+boots[pair63][0]+'” i płaci tylko za mecze w niej':'')+details,0,'Podpisz',
-      s.deals[i]?left87(s.deals[i]):s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
+      s.deals[i]?left87(s.deals[i]):c.season<from?'Od sezonu '+from:s.block54?.[i]>c.played?'Marka obrażona · wróci za '+(s.block54[i]-c.played)+' spotk.':appeal<min?'Brak oferty':Object.keys(s.deals).length>=deals48?'Limit 4 umów':'',()=>{
         ;(s.brands??={})[i]=tier
         ;(s.names??={})[i]=name
         s.deals[i]=span77
@@ -277,6 +281,8 @@ export function catalog(c){
         c.ties[4]=Math.max(45,c.ties[4])
       })
     rows.at(-1).duration=s.deals[i]?0:span77
+    rows.at(-1).order93=s.deals[i]?0:c.season<from?4:news93.includes(name)?1:rows.at(-1).lock?3:2
+    rows.at(-1).rate93=rate
     rows.at(-1).facts=[
       ['Stawka za mecz','+'+cashLabel(rate)],
       !s.deals[i]&&['Atrakcyjność',appeal+' / '+min],
@@ -285,6 +291,8 @@ export function catalog(c){
       i===4&&['Buty „'+boots[pair63][0]+'” w pakiecie. Płatne tylko mecze w tej parze.']
     ]
   })
+  // Contracts first, then the new brands, then the best pay.
+  rows.sort((a,b)=>a.order93-b.order93||b.rate93-a.rate93)
   group('Sztab','Umowa na 50 meczów. Od 4. gwiazdy dostępny jest poziom Pro na 100 meczów, od 7. Ekspert na 150. Ceny rosną razem z pensją.')
   for(const [key,name] of staff)ranks48.forEach((rank,q)=>{
     const hired=s.staff[key],mine=hired&&(s.rank48?.[key]||0)===q
@@ -384,6 +392,7 @@ const photos36={...Object.fromEntries(goods68.map(g=>[g[2],g[6]])),Ochraniacze:'
   Kucharz:'n-kucharz','Menedżerka mediów':'n-media','Centrum młodych talentów':'n-talenty','Szkółki w całym kraju':'n-szkolki','Fundusz dla szpitali':'n-fundusz','Stadion dla rodzinnego miasta':'n-stadion-miasta','Shake mistrza':'n-szejk',
   Agent:'agent','Akademia juniorów':'akademia','Fundacja sportowa':'fundacja','Zaległe utrzymanie':'naprawa',
   'Rytm • audio':'rytm','Puls • sport':'puls','Biegun • turystyka':'biegun','Piksel • gry':'piksel','Aero • lotnictwo':'aero','Prąd • motoryzacja':'prad','Horyzont • podróże':'horyzont','Zenit • zegarki':'zenit','Kolec • buty':'kolec','Szyk • moda':'szyk','Rosa • kosmetyki':'rosa','Klejnot • biżuteria':'klejnot',
+  ...Object.fromEntries(sponsors93.map(b=>[b[0],b[1]])),
   Dres:'dres','Dżinsy i bluza':'bluza','Zimowy płaszcz':'plaszcz',Garnitur:'garnitur',Smoking:'smoking','Kolekcja projektanta':'projektant'}
 const hired62={agent:['agent-pro','agent-ekspert'],coach:['trener-pro','trener-ekspert'],physio:['fizjo-pro','fizjo-ekspert'],psy:['psycholog-pro','psycholog-ekspert'],cook92:['n-kucharz-pro','n-kucharz-ekspert'],media92:['n-media-pro','n-media-ekspert']}
 const slots=['Telefon','Laptop','Słuchawki','Konsola','Aparat','Chronograf','Studio gamingowe','Sala kinowa','Rower','Skuter','Motocykl','Auto miejskie','Limuzyna','Auto sportowe','Jacht','Odrzutowiec',
@@ -419,7 +428,7 @@ function facts87(facts){
   return '<div class="facts87">'+facts.filter(Boolean).map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span>'+(value==null?'':'<b>'+escapeHtml(String(value))+'</b>')+'</div>').join('')+'</div>'
 }
 export function shopPanel(c,only,swap={}){
-  const fresh=news68(c)
+  const fresh=[...news68(c),...newDeals93(c)]
   // v74: a shelf shows what the player can have now and what opens within two seasons.
   const later=r=>Number(/^Od sezonu (\d+)$/.exec(r.lock)?.[1]||0)>c.season+2
   return catalog(c).filter(g=>!only||only.includes(g.title)).map(({title,help,summary,rows:all})=>{

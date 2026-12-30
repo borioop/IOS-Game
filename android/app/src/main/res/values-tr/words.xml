@@ -2,8 +2,8 @@
 <resources>
     <string name="reminders">Kariyer hatırlatmaları</string>
     <string name="widget">Sıradaki maç</string>
-    <string name="widget_wide">Sıradaki maç ve günün görevi</string>
-    <string name="widget_text">Sıradaki maçın, enerjin ve günün görevi</string>
+    <string name="widget_wide">Sıradaki maç ve son sonuç</string>
+    <string name="widget_text">Sıradaki maçın, enerjin ve son sonuç</string>
     <string name="empty_title">Kariyerin seni bekliyor</string>
     <string name="empty_text">Oyunu aç</string>
     <string name="old_title">Bir güncelleme eksik</string>

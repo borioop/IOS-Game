@@ -48,7 +48,7 @@ import {nudges57,visited62} from './nudge57.mjs'
 import {widget68} from './widget68.mjs'
 import {report57} from './center57.mjs'
 import {dot86,fresh86,look86} from './fresh86.mjs'
-import {bonus62,day58,note58,dayStrip58,dayPanel58,dayResult58,away58,backPanel58} from './day58.mjs'
+import {away58,backPanel58} from './day58.mjs'
 import {copies57,phonePanel57,centerPanel57,invite57} from './copies57.mjs'
 import {names71,large71,droid71} from './phone71.mjs'
 import {names70,review70,proud70,ask70,tasks70,done70,strip70,seen70,refuse70,invite70,panel70,page70} from './fans70.mjs'
@@ -293,7 +293,7 @@ let ask57=0
 const copies57now=()=>!demo&&c&&cloud?.state.asks[slot]&&!practice&&!ring&&(ask57===slot||c.seed==null&&(c.stage==='hub'?!c.event:['trial','offer'].includes(c.stage)))
 // v58: the task of the day and the way back after a longer break. The time of the
 // last visit belongs to the device, not to the career.
-let eve58=null,back58=0
+let back58=0
 function visit58(){
   // The hours of the last ten visits, only for the reminders and only on this phone.
   if(!demo)try{store().setItem('ot.visits62',JSON.stringify(visited62(read('ot.visits62'))))}catch{}
@@ -303,14 +303,8 @@ function visit58(){
 }
 const backNow58=()=>back58&&c?.stage==='hub'&&!c.event&&c.seed==null&&!news40()&&!copies57now()
 function backPage58(){
-  const w=c.world,at=standings(w.events[division(w)]).indexOf(w.me)+1,open=[...todo51(c),...wait62(c)].filter(x=>x.state==='open').map(x=>x.name),d=day58(c)
-  return backPanel58(c,back58,{esc,place:at?at+'. miejsce · '+title(division(w)):'',waits:[...(d&&!d.done?['Zadanie dnia']:[]),...open]})+btn('back58','Wracam do szatni','primary')
-}
-function daily58(from,r){
-  const x=note58(c,from,r)
-  if(!x)return
-  if(from==='match')c.report.day58=x
-  else if(x.done)told57='Zadanie dnia zrobione · '+x.reward+(x.drink?' · premia tygodnia '+cashLabel(x.bonus)+' i izotonik':'')
+  const w=c.world,at=standings(w.events[division(w)]).indexOf(w.me)+1,open=[...todo51(c),...wait62(c)].filter(x=>x.state==='open').map(x=>x.name)
+  return backPanel58(c,back58,{esc,place:at?at+'. miejsce · '+title(division(w)):'',waits:open})+btn('back58','Wracam do szatni','primary')
 }
 // Medals and records travel to Game Center once, the best of every career.
 async function tell57(){
@@ -468,7 +462,7 @@ function effort47(wet){
 function matchPreview(){
  const f=upcoming(c),cfg=setup(c),weather=climate(c.previewSeed,1,cfg.place)
  const stake=stake38(c,f)
- return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc)+goalPanel49(c))+speechPanel39(stake)+effort47(wetDay50(c,cfg.place))+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
+ return poster361(c,f,cfg,weather,matchDay31(c.season,f.date),skyCell(weather,cfg),stake,stake&&art36(stake.pic),briefPanel43(c,esc)+goalPanel49(c),speechPanel39(stake))+effort47(wetDay50(c,cfg.place))+'<div class="go43">'+btn('kickoff','Rozpocznij mecz','primary')+'</div>'+btn('home','Wróć do szatni')
 }
 // v85, decided by the owner: one photo on top and everything below it written. The terms
 // are numbers in tiles, the talks are short rows. How hard a term is and how strong an
@@ -556,7 +550,7 @@ function contract33(){
 function joyPanel67(){
   if(!c.world)return ''
   const j=joy67(c)
-  return card87('glos-szatni','Klub i dom','Szczęście',
+  return card87('glos-szatni','Klub i dom','Relacje',
     line87('Średnia relacji',j.value+'%')+meter(j.value)+line87('Najsłabsza relacja',j.weak+' · '+j.low))
 }
 function ties33(){
@@ -570,7 +564,7 @@ function clubPage33(){
   // The choice of the season stands first in the first chapter, right under the bar.
   const challenge=w?chooser61(c,esc,btn):''
   const chapters=[
-    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?challenge+status22(c)+goal33()+dayPanel58(c,{card87,line87,meter,guide})+darePanel43(c,esc,btn)+'<section class="panel87 records87">'+marksPanel55()+'</section>'+progress26():status22(c)],
+    ['cele','Cele','Cele i premie','Za co klub zapłaci ci w tym sezonie',w?challenge+status22(c)+goal33()+darePanel43(c,esc,btn)+'<section class="panel87 records87">'+marksPanel55()+'</section>'+progress26():status22(c)],
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
@@ -896,7 +890,7 @@ function refreshBoards(){
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[i][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   // v92: the matches ahead stand under the table, then the last results.
-  let html='',ours=''
+  let html='',ours='',ahead93=''
   const rule=rule83(e,c.season)
   if(rule)html+='<p>'+rule.text+'</p>'
   else if(e?.kind==='qual')html+='<p>'+(e.name.includes('świata')?'Do turnieju awansują po dwie najlepsze kadry z grupy. Dołączy do nich 14 drużyn spoza Europy.':'Awansują trzy najlepsze kadry z grupy i pięć najlepszych z czwartych miejsc.')+'</p>'
@@ -907,7 +901,8 @@ function refreshBoards(){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
       html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))
-      ours=ahead63Panel()+(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
+      ahead93=ahead63Panel()
+      ours=(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     if(e.kind==='world')html+=rounds27(e,w)
@@ -937,7 +932,6 @@ function refreshBoards(){
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
-    html+=ours
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
       const text=ruleText90[i],old=leagues[i][1]<6
@@ -954,7 +948,7 @@ function refreshBoards(){
         if(e.rule90?.split)html+='<p>'+(e.parts90?'Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.':'Po 33 kolejkach tabela dzieli się na dwie szóstki. Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.')+'</p>'
       }
       html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,i).drop?'<em>Spadek</em>':'')+'</p>'+(old?guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
-      html+='<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
+      html+=ahead93+'<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
         const size=e.ids.length/2
         const games=e.games.slice(size*k,size*(k+1))
         const round=leaguePairs90(e,k)
@@ -965,6 +959,8 @@ function refreshBoards(){
         return '<details><summary>'+(k+1)+preview+'</summary>'+round.map(([a,b],j)=>row(team(a)+' – '+team(b),games[j]?games[j][2]+' : '+games[j][3]:'—')).join('')+'</details>'
       }).join('')+'</details>'
     }
+    else html+=ahead93
+    html+=ours
     if(e.games.length&&!knock)html+='<details><summary>Ostatnie wyniki</summary>'+e.games.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y)).join('')+'</details>'
     if(!e.games.length)html+='<p>Rozgrywki jeszcze się nie rozpoczęły.</p>'
   }
@@ -1039,7 +1035,7 @@ function locker(p){
   if(!p)return '<div class="locker debut">'+lockerScene('xMidYMax')+shade361+'</svg><div class="title361"><strong>One Touch</strong><span>Jeden dotyk decyduje o karierze</span></div></div>'+btn('new','Rozpocznij karierę','primary')
   const last=esc(surname89(p))
   return '<div class="locker">'+lockerScene()+lockerArt(p)+(p.world&&duties(p,false).captain?armband28():'')+'<g text-anchor="middle" transform="rotate(-1 150 190)" fill="#f3f6ff" opacity=".98" stroke="#061124" stroke-width="2.5" paint-order="stroke"><text x="150" y="146" lengthAdjust="spacingAndGlyphs" textLength="'+Math.min(103,last.length*15)+'">'+last+'</text><text x="150" y="233" font-size="94" lengthAdjust="spacingAndGlyphs" textLength="'+(p.number<10?51:101)+'">'+p.number+'</text></g></svg><div class="identity"><h1>'+esc(p.name)+'</h1>'+p.role+'<br><i class="dot84"> · </i>'+age55(p.age)+(p.world&&duties(p,false).captain?'<small>Kapitan klubu</small>':'')+'</div>'+badge(p)+'</div>'+
-  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn)||dayStrip58(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
+  (c?.world?next361(upcoming(c),matchDay31(c.season,upcoming(c)?.date||0),stake38(c)):'')+(phone&&c?.world&&nudge57==='ask'&&!read('ot.asked57')&&c.played>5&&stake38(c)?invite57(btn):fans70()?invite70(btn):'')+(c?readiness(p)+todoStrip51(p)+(p.stage==='hub'?dareStrip61(p,btn):''):'')+energy67(p)+(absent(p)?'<div class="pause">'+absent(p)+'</div>':'')+
   btn(c?absent(p)?'skip':'play':'new',c?(absent(p)?'Symuluj mecz':p.seed!=null?'Wznów mecz':bench(c)?'Graj · rezerwa':'Zagraj mecz'):'Rozpocznij karierę','primary')
 }
 const complexions=['#ffdbbd','#f2b27e','#d58e58','#b16846','#80452f','#49281f']
@@ -1256,32 +1252,35 @@ function nationalPanel(w){
   const upcoming=panorama('mundial','Najbliższe turnieje','Kalendarz kadry','cast24')
   return progressCard('Powołanie',selection(c)||(recent.excellent?'Reprezentacyjna forma':'Warunki spełnione'),[['Twój OVR',Math.round(10*overall(c))/10,call62],['Średnia ostatnich ocen',Number(avg.toFixed(1)),c.age>=34?7.2:6.5],['Zaufanie selekcjonera',w.trust,15]],art36('powolanie'),'Musisz grać na pierwszym lub drugim poziomie rozgrywek. Zamiast OVR wystarczy średnia 8,0 z pięciu ostatnich występów ligowych, dziś '+recent.mean.toFixed(1).replace('.',',')+'. Trzy słabe mecze w kadrze z rzędu oznaczają przerwę na osiem spotkań klubu. Od 34. roku życia selekcjoner wymaga średniej 7,2.')+
     '<div class="box place33">'+upcoming+ahead83(c).map(x=>'<div class="trackLine cup83"><span>'+x.name+'<small>'+(x.hosts.length>1?'Gospodarze turnieju':'Gospodarz turnieju')+' · '+esc(x.hosts.map(team).join(' · '))+'</small></span><b translate="no">'+matchDay31(x.season,x.date).toLocaleDateString(lang()==='pl'?'pl-PL':lang(),{month:'long',year:'numeric',timeZone:'UTC'})+'</b></div>').join('')+'</div>'+
-    (w.caps?'<div class="box place33">'+panorama('pokolenie-kadry',zones50[zone50(coach,45)].name,'Relacje w kadrze','cast24')+[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>'<div class="trackLine"><span>'+t+'</span><b>'+n+' / 100</b></div>'+meter(n)).join('')+guide('Czemu osobno?','Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.')+'</div>':'')+
-    progressCard('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'Droga do opaski',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]],art36('opaska-kadry'),'Zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks)+
-    setPieces(duties(c,true),true)
+    card87('pokolenie-kadry','Twoja rola w kadrze',w.caps?zones50[zone50(coach,45)].name:'Przed debiutem',
+      (w.caps?part93('Relacje w kadrze',zones50[zone50(coach,45)].name,[[names54[0],coach],[names54[1],crew],[names54[2],love]].map(([t,n])=>line87(t,n+' / 100')+meter(n)).join('')):'')+
+      band93('Opaska kadry',w.caps>=20&&w.trust>=75?'Kapitan kadry':'',[['Występy w kadrze',w.caps,20],['Zaufanie selekcjonera',w.trust,75]])+
+      setPieces(duties(c,true),true),
+      guide('Jak to działa?',[w.caps?'Mecz w kadrze zmienia tylko te trzy relacje. W klubie nikt nie traci do ciebie zaufania za słaby wieczór w reprezentacji.':'','Opaska: zaczynasz z 45 punktami zaufania na 100. Rośnie po dobrych meczach w kadrze i spada po słabych. Musisz spełnić oba warunki.'+perks,piecesRules33].filter(Boolean).join('</p><p>')))
 }
+// v93: a heading inside a card that joins several goals.
+const part93=(title,status,body)=>'<section class="part93"><div class="count87"><span>'+title+'</span>'+(status?'<b>'+status+'</b>':'')+'</div>'+body+'</section>'
+const band93=(title,captain,goals)=>part93(title,captain||'Droga do opaski',goals.map(([label,v,target])=>line87(label,v+' / '+target)+meter(Math.min(100,100*v/target))).join(''))
 function rolePanel(){
   const d=duties(c,false),need=trustNeeded31(c),out=bench(c)
   const status=left54(c)?'Poza kadrą':out?'Ławka rezerwowych':'Pierwszy skład'
   const ladder='<ol class="ladder50">'+zones50.map((z,i)=>'<li class="'+(i===zone50(c.ties[0],need)?'on':'')+'"><b>'+z.name+'</b><span>'+z.rule+'</span></li>').reverse().join('')+'</ol>'
   const trust=c.ties[0]
   const target=top54(need),zone=zones50[zone50(trust,need)]
-  const place=card87('jak-zaczac','Miejsce w składzie',status,
-    line87('Zaufanie trenera',trust+' / 100')+meter(trust)+
-    '<div class="limits87"><span>Rotacja od <b>'+need+'</b></span><span>Pierwszy skład od <b>'+target+'</b></span></div>'+
-    (left54(c)?'<p>Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.</p>':'<p>'+(zone.name===status?'':zone.name+'. ')+zone.rule+'.</p>'),
-    '<details class="guide"><summary>Jak wywalczyć miejsce?</summary><p>Zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'</details>')
-  return place+
-    progressCard('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'Droga do opaski',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]],'clubArt shot6','Osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks)+
-    setPieces(d)
+  return card87('jak-zaczac','Twoja rola w klubie',status,
+    part93('Miejsce w składzie',zone.name===status?'':zone.name,
+      line87('Zaufanie trenera',trust+' / 100')+meter(trust)+
+      '<div class="limits87"><span>Rotacja od <b>'+need+'</b></span><span>Pierwszy skład od <b>'+target+'</b></span></div>'+
+      (left54(c)?'<p>Ten mecz oglądasz z trybun. Trening i spotkania z trenerem przywracają zaufanie.</p>':'<p>'+zone.rule+'.</p>'))+
+    band93('Opaska klubowa',(c.world?.tenure??c.played)>=20&&c.ties[0]>=80&&c.ties[1]>=80?'Kapitan klubu':'',[['Mecze w klubie',c.world?.tenure??c.played,20],['Trener',c.ties[0],80],['Drużyna',c.ties[1],80]])+
+    setPieces(d),
+    '<details class="guide"><summary>Jak to działa?</summary><p>Miejsce w składzie: zaufanie idzie za średnią pięciu ostatnich ocen.</p>'+ladder+'<p>Opaska: osiągnij wszystkie trzy cele, żeby prowadzić drużynę.'+perks+'</p><p>'+piecesRules33+'</p></details>')
 }
-// Free kicks and penalties are two rows of one card: the photo belongs to the
-// main goal of a chapter only.
+// Free kicks and penalties are the last part of the card of the role.
 const piecesRules33='Próg wyznacza siła zespołu. Wystarczy go wyrównać lub zostać kapitanem. Od 85 pkt zaufania trener obniża próg w klubie o 10 pkt. O rzutach karnych decyduje Technika, a o rzutach wolnych umiejętność Rzuty wolne. Obie ćwiczysz na treningu.'
 function setPieces(d,national){
-  return card87(national?'buty-poprzeczka':'symulka',national?'Stałe fragmenty w kadrze':'Stałe fragmenty w klubie','Rzuty wolne i karne',
-    [['Rzuty karne','Technika',2,d.penalty],['Rzuty wolne','Rzuty wolne',4,d.free]].map(([name,skill,i,on])=>'<div class="count87'+(on?' yes87':'')+'">'+name+' <b>'+(on?'Ty wykonujesz':'Brakuje '+(d.best-c.ability[i])+' pkt')+'</b></div>'+line87(skill+' · twój wynik / próg',c.ability[i]+' / '+d.best)+meter(Math.min(100,100*c.ability[i]/Math.max(1,d.best)))).join(''),
-    guide('Jak to działa?',piecesRules33))
+  return part93(national?'Stałe fragmenty w kadrze':'Stałe fragmenty w klubie','',
+    [['Rzuty karne','Technika',2,d.penalty],['Rzuty wolne','Rzuty wolne',4,d.free]].map(([name,skill,i,on])=>line87(name+(skill===name?'':' · '+skill)+(on?'':' <small>Brakuje '+(d.best-c.ability[i])+' pkt</small>'),on?'<span class="yes93">Ty wykonujesz</span>':c.ability[i]+' / '+d.best)+meter(Math.min(100,100*c.ability[i]/Math.max(1,d.best)))).join(''))
 }
 // v37: people first. Each person has a photo, a bond and two ways to spend the
 // one free evening before the next match.
@@ -1479,7 +1478,7 @@ function outcome(){
   const extras=c.log.filter(s=>!/^(Wypłata|Trener |Drużyna |Sponsorzy |Agent |Opaska ·|Odznaki|Strzelcy|Zawodnik meczu|Wyścig o koronę)/.test(s))
   const action=pay62()?wages62():'<div class="postAction">'+(c.story!=null||market||end?btn('resultOK',c.story!=null?'OK · Przejdź do decyzji':end?'Podsumowanie sezonu':'Zobacz oferty','primary'):next)+'</div>'
   return score+(r.stake39?panorama(r.stake39.pic,r.stake39.verdict,r.stake39.title,'cast24'):'')+
-    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mark55(r)+report43(r)+dayResult58(r.day58)+report49(r)+mvp+
+    '<div class="performance"><b style="--pct:'+10*r.rating+'%"><i>'+Number(r.rating).toFixed(1).replace('.',',')+'</i></b><span>Ocena<br><small>'+r.minutes+' min</small></span><span><strong>'+r.goals+'</strong>Gole</span><span><strong>'+r.assists+'</strong>Asysty</span></div>'+mark55(r)+report43(r)+report49(r)+mvp+
     zoneReport50(r)+
     (r.promiseResult?panorama(r.promiseArt??10,r.promiseResult.split(' · ').slice(1).join(' · '),r.promiseResult.split(' · ')[0],'cast24'):status22(c))+
     statement(r)+
@@ -1581,7 +1580,7 @@ function life64(){
   ].filter(x=>x[4])
 }
 function salon48(){
-  return '<section class="studio88" data-studio88><div class="identity88"><strong role="heading" aria-level="3" translate="no"'+(c.name.length>15?' class="long"':'')+'>'+esc(c.name)+'</strong><span>'+c.role+' · '+age55(c.age)+' · Noga '+(c.foot||'Prawa').toLowerCase()+'</span>'+'</div></section>'
+  return '<section class="studio88" data-studio88></section>'
 }
 let stopStudio88,memo88={}
 function setupStudio88(el){
@@ -1797,8 +1796,6 @@ function draw(){
   stopStudio88?.();stopStudio88=null
   if(at86&&at86.page!==page)at86=null
   keep44(c?.name)
-  if(eve58===c&&c&&used37(c)){daily58('evening');save()}
-  eve58=null
   // Closed in the middle of a ring: what was done counts, the energy is gone.
   if(c?.rondo50?.open!=null&&!ring){close50(c);save()}
   if(c?.club!=null&&!c.world&&!c.week&&c.stage==='hub'&&c.seed==null)startWorld(c)
@@ -1866,7 +1863,7 @@ function draw(){
   // VoiceOver goes to the title of a new page instead of losing its place.
   const place60=page+'|'+(c?.stage||'')
   if(shown60!=null&&shown60!==place60){
-    const title=root.querySelector('.identity88 [role=heading]')||root.querySelector('section h1,section [role=heading],section h2,.identity h1')
+    const title=root.querySelector('section h1,section [role=heading],section h2,.identity h1')
     if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
   }
   else if(held87)Array.from(root.querySelectorAll('[data-id]')).find(b=>b.dataset.id===held87&&!b.disabled)?.focus({preventScroll:true})
@@ -1982,7 +1979,6 @@ function drilled63(n,r){
   else sessions.streak=0
   activity(c,n===5?2:n,r.score,true)
   c.log.unshift(exercises[n]+' · '+r.score+'/3')
-  daily58('training',r)
 }
 addEventListener('message',e=>{
   const tried=e.data?.otTry
@@ -1996,7 +1992,6 @@ addEventListener('message',e=>{
     drilled63(practice.index,r)
     practice=null
   }else if(!settle(c,r))return
-  else daily58('match',r)
   save()
   if(!training&&!unavailable)try{store().removeItem('ot.match.'+r.seed)}catch{}
   tell57()
@@ -2012,7 +2007,6 @@ root.onclick=e=>{
   const id=e.target.closest('button')?.dataset.id
   if(!id)return
   tap65=e.target.closest('button')
-  eve58=c&&!used37(c)?c:null
   if(id==='create')return createPlayer()
   const n=Number(id.match(/\d+$/)?.[0])
   if(id.startsWith('drawer43x'))return drawer43(e.target.closest('.trophyCase'),n)
@@ -2186,7 +2180,6 @@ root.onclick=e=>{
   }
   else if(id==='last63'){if(!announce63(c))return}
   else if(id==='back58')back58=0
-  else if(id==='day58'){page='club';save();draw();root.querySelector('#dzien87')?.scrollIntoView({block:'center'});return}
   else if(id==='summer40'){delete c.world.saga40.show;page='home'}
   else if(id==='privacy46'){adverts?.privacy();return}
   else if(id==='rate70'){phone?.('link.open',{url:review70()});return}
