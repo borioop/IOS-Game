@@ -7,7 +7,7 @@ const lang=process.env.L||'pl',only=process.argv[2]&&new RegExp(process.argv[2])
 const HOME=require('./derby.cjs')(lang),KRAJ=require('./derby.cjs').kraj(lang)             // the club of the hero has a derby in its league
 const popraw=require('./poprawki-gry.cjs')                                                         // the few words that the game itself still has to get right
 ;(async()=>{
- const imp=f=>import(join(GRA,f)),{star,spell}=await import(join(__dirname,'kariera.mjs')),{stake38}=await imp('stakes38.mjs'),{resume,settle,setup}=await imp('career.mjs'),{script49}=await imp('script49.mjs'),{ask49}=await imp('events49.mjs'),{team}=await imp('world.mjs'),{brief43}=await imp('dare43.mjs')
+ const imp=f=>import(join(GRA,f)),{star,spell}=await import(join(__dirname,'kariera.mjs')),{stake38}=await imp('stakes38.mjs'),{resume,settle,setup}=await imp('career.mjs'),{script49}=await imp('script49.mjs'),{ask49}=await imp('events49.mjs'),{team,teamData}=await imp('world.mjs'),{brief43}=await imp('dare43.mjs')
  fs.mkdirSync(out,{recursive:true})
  const b=await chromium.launch(),x=await b.newContext({...devices['iPhone 13'],viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DPR||4),locale:T.locale[lang]}),p=await x.newPage(),app=popraw(fs.readFileSync(join(web,'index.html'),'utf8'),lang)
  p.setDefaultTimeout(20000);p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)))
@@ -19,6 +19,8 @@ const popraw=require('./poprawki-gry.cjs')                                      
  const shot=async(n,c,act)=>{if(only&&!only.test(n))return;try{await load(c&&structuredClone(c));if(await act?.()!==false)await snap(n)}catch(e){console.log(n,e.message.split('\n')[0])}}
  const to=(s,gap=70)=>p.evaluate(([s,gap])=>{const e=document.querySelector(s);if(!e)throw Error('no '+s);scrollTo({top:e.getBoundingClientRect().top+scrollY-gap,behavior:'instant'})},[s,gap])
  const tab=(page,i)=>async()=>{await p.tap('nav [data-id='+page+']');await p.waitForTimeout(300);await p.locator('[data-part]').nth(i).tap();await p.waitForTimeout(450)}
+ // KLUBY="Śmigło Świdnik:34,…,Polska:38": the shirts of a chosen career, in this order and with these numbers of matches
+ const kluby=(c,list)=>{const one=c.history.find(m=>m.minutes!==0);const kraj=teamData.findIndex(t=>t[0]===list.split(',').at(-1).split(':')[0]);c.world.nation=kraj;c.nationality=0;c.history=list.split(',').flatMap(x=>{const [team,n]=x.split(':');return Array.from({length:+n},()=>({...structuredClone(one),team,kind:team==='Polska'?'national':'league'}))})}
  const name=T.player(lang),want=n=>!only||only.test(n)
  // 06 the page of a new career: the editor of the player
  await shot('edytor',null,async()=>{await p.locator('[data-id=new]').first().tap();await p.waitForTimeout(500);await p.evaluate(()=>{for(const q of ['hair"][value="#91441e','beard"][value="1']){const e=document.querySelector('input[name="'+q+'"]');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}});await to('.appearance',90)})
@@ -42,6 +44,6 @@ const popraw=require('./poprawki-gry.cjs')                                      
   for(const k of (process.env.DECYZJE||'trzeci-gol').split(',')){const c=structuredClone(base);spell(c,1);delete c.story;c.stage='report';c.story=ask49(c,c.report,script49.findIndex(e=>e.key===k));c.reportStep='decision';await shot('decyzja-'+k,c)}
  }
  // 09 the shirts of a long career
- for(const [n,a] of Object.entries({koszulki:[8,KRAJ[0],5,HOME,KRAJ[1]]}))if(want(n)){const vet=man(star(name,...a));await shot(n,vet,async()=>{await tab('profile',2)();for(let i=0;i<3;i++){await to('.shirts48 > div',+(process.env.GAP||78));await p.waitForTimeout(700)}})}
+ for(const [n,a] of Object.entries({koszulki:[8,KRAJ[0],5,HOME,KRAJ[1]]}))if(want(n)){const vet=man(star(name,...a));if(process.env.KLUBY)kluby(vet,process.env.KLUBY);await shot(n,vet,async()=>{await tab('profile',2)();for(let i=0;i<3;i++){await to('.shirts48 > div',+(process.env.GAP||78));await p.waitForTimeout(700)}})}
  await b.close()
 })().catch(e=>{console.error(e);process.exit(1)})
