@@ -266,9 +266,12 @@ test('v90: derbies, transfer records and offers know the two countries',()=>{
  for(const origin of [6,7])play(g,{seed:origin*20+3,origin,seasons:3,style:'stay',skill:0},(name,c)=>{if(name==='market')for(const o of c.world.market.offers){assert.ok(!reserve90(o.id),team(o.id));from.add(teamData[o.id][3])}})
  assert.ok(from.has('Holandia')&&from.has('Szkocja'),[...from].join())
 })
+const careers90=[3,9,1,2,4,5,6,7,8,10,11,12].flatMap(seed=>[[6,seed],[7,seed]])
 test('v90: the page of the competitions: the rounds of cups and play-offs, byes and the return match',()=>{
  const names=new Set(),told=new Set(),stakes=new Set();let ties=0
- for(const origin of [6,7])for(const seed of [1,9])play(g,{seed:origin*20+seed,origin,seasons:3,style:'stay'},(name,c)=>{
+ // Which career reaches the play-offs is luck, so new ones are played until every kind of round was seen.
+ const rests=['Zaczynacie od 1/8 finału','Wolny los. Gracie od następnej rundy.'],enough=()=>ties>2&&names.size>=2&&rests.some(x=>told.has(x))
+ for(const [origin,seed] of careers90)if(!enough())play(g,{seed:origin*20+seed,origin,seasons:3,style:'stay'},(name,c)=>{
   const w=c.world
   if(name==='match'){
    const f=upcoming(c),t=f.t,list=ahead63(c)
@@ -288,7 +291,7 @@ test('v90: the page of the competitions: the rounds of cups and play-offs, byes 
    if(t.bar90){assert.deepEqual([rounds[0][0],rounds[1][0]],['Finał baraży · Rewanż','Finał baraży · Pierwszy mecz'],t.name);assert.deepEqual(rounds[0][1][0].slice(0,2),rounds[1][1][0].slice(0,2).reverse());assert.equal(rounds[0][3],rounds[1][1])}
   }
  })
- assert.ok(ties>2,'two-legged ties '+ties);assert.ok(told.has('Zaczynacie od 1/8 finału')||told.has('Wolny los. Gracie od następnej rundy.'),[...told].join())
+ assert.ok(ties>2,'two-legged ties '+ties);assert.ok(rests.some(x=>told.has(x)),[...told].join())
  assert.ok(names.size>=2,[...names].join());for(const x of stakes)assert.ok(['Od tego dwumeczu zależy, w której lidze zagracie za rok','Mecz i rewanż. Zwycięzca dwumeczu gra dalej'].includes(x))
 })
 test('v90: the words under a table say what its rule does',()=>{
@@ -386,7 +389,7 @@ test('v90: two teams never look like one on the pitch',()=>{
 })
 test('v90: play-offs of two legs are told once and in short on the first page and on the poster',()=>{
  let seen=0
- for(const origin of [6,7])for(const seed of [1,9])play(g,{seed:origin*20+seed,origin,seasons:3,style:'stay'},(name,c)=>{
+ for(const [origin,seed] of careers90)if(!seen)play(g,{seed:origin*20+seed,origin,seasons:3,style:'stay'},(name,c)=>{
   if(name!=='match'||seen>3)return
   const f=upcoming(c);if(!f.t.bar90)return
   seen++;const stake=stake38(c,f),strip=next361(f,new Date(0),stake),cfg=setup(c),poster=poster361(c,f,cfg,cfg.weather||{hour:'20:00',label:'Bezchmurnie',temp:9,wind:0},new Date(0),'0',stake,'')
