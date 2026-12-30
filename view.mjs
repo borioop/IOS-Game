@@ -28,6 +28,15 @@ let motion=new WeakMap()
 // dots of the screen, and then copied. While he turns after the ball, runs, or the
 // camera moves, he is drawn live: a picture used once costs more than the drawing.
 const still88=new WeakMap()
+// The other players: mostly short hair, now and then someone with long hair, a bun or a mohawk.
+// The same man looks the same in every match of his club, and the same number differs between clubs.
+const cuts90=[0,1,2,1,0,1,5,0,2,1,0,6,1,0,2,0,1,3,0,1,4,2,0]
+export function look90(n,tint=''){
+  let h=n*7919+17
+  for(let i=0;i<tint.length;i++)h=Math.imul(h^tint.charCodeAt(i),16777619)>>>0
+  h=(h^h>>>13)>>>0
+  return {cut:cuts90[h%23],beard:(h>>>9)%4?0:2,brown:(h>>>13)%3===0}
+}
 function drawStationary(c,p,body,style,light){
   const m=c.getTransform(),old=still88.get(p)
   const same=old&&old.light===light&&old.shirt===style.shirt&&old.compact===style.compact&&
@@ -559,14 +568,15 @@ export function render(c,w,h,state,overlay,recorded=null) {
     // Someone who only stands or runs needs far less room than a dive or a dance.
     const room=s*(active||p.slide||goalFor(p)?2:1)
     if(scene&&(lift89.x+push88*(x+room)<0||lift89.x+push88*(x-room)>w||lift89.y+push88*(y+s)<0||lift89.y+push88*(y-s*3.4)>h))return
-    const style=active&&state.appearance||{},n=Math.abs(p.number||1)
+    const style=active&&state.appearance||{},n=Math.abs(p.number||1),other=active?null:look90(n,home?state.kit?.home:state.kit?.away)
+    // Brown hair goes with the two lighter skins only.
     const appearance={
       shirt:gk?'#5be38c':home?state.kit?.home||'#f7ffff':state.kit?.away||'#ff5749',
       trim:gk?'#1d8a4f':home?state.kit?.homeTrim||'#a0c9d4':state.kit?.awayTrim||'#b42a32',
       pants:gk?'#173b2c':home?'#102743':'#7b2037',pattern:gk?undefined:state.kit?.styles?.[home?0:1],
       skin:style.skin||['#b16846','#ffbd84','#773f2a','#df935f'][n%4],
-      hair:style.hair||(n%5===0?'#87421d':'#1f1923'),cut:style.cut??(active?0:n%7),
-      beard:style.beard??(!active&&n%4===0?2:0),ink:style.ink,bands:style.bands,boots:style.boots,
+      hair:style.hair||(other?.brown&&n%2?'#87421d':'#1f1923'),cut:style.cut??(other?.cut||0),
+      beard:style.beard??(other?.beard||0),ink:style.ink,bands:style.bands,boots:style.boots,
       number:p.number??1,name:style.name||'',
       captain:active&&state.captain31,compact:far88(s)
     }

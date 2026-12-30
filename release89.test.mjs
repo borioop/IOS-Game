@@ -89,3 +89,15 @@ test('v89 one whole boot, orange wristbands from the shop, the armband also from
   const arm=look=>draw({compact:1,...look},Math.PI).strokes
   assert.ok(arm({captain:true})>arm({}),'the armband from far away')
 })
+
+test('The other players of a team look like a men\'s team: long hair, a bun or a mohawk stay rare, and clubs differ',async()=>{
+ const {look90}=await import('./view.mjs'),count={},teams=new Set()
+ for(let i=0;i<300;i++){
+  const tint='#'+(i*7919%16777216).toString(16).padStart(6,'0'),team=Array.from({length:11},(_,k)=>look90(k+1,tint).cut)
+  assert.deepEqual(team,Array.from({length:11},(_,k)=>look90(k+1,tint).cut),'the same man looks the same in the next match')
+  teams.add(team.join());for(const c of team)count[c]=(count[c]||0)+1
+ }
+ assert.ok(teams.size>250,'clubs look alike: '+teams.size)
+ assert.ok(count[3]<300*11*.1&&count[4]<300*11*.1&&count[5]<300*11*.1,JSON.stringify(count))
+ assert.ok(count[0]+count[1]>300*11*.45,JSON.stringify(count))
+})
