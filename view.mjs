@@ -579,7 +579,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     // Ease from the previous pose. A strike keeps its own timing.
     const tag=reaction||(scorer?'joy':p.slide?'tackle':action||'run')
     const place=handover[players.indexOf(p)]??={}
-    if(place.tag!==tag){place.from=!action&&Math.abs(time-place.seen)<.1?place.body:null;place.since=time;place.tag=tag}
+    if(place.tag!==tag){place.from=(!action||reaction||scorer||p.slide)&&Math.abs(time-place.seen)<.1?place.body:null;place.since=time;place.tag=tag}
     if(place.from){
       const k=clamp((time-place.since)/.16,0,1)
       if(k<1&&time>=place.since)blendBody(body,place.from,k*k*(3-2*k))

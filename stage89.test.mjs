@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {reaction88} from './game.mjs'
+import {pose as bodyPose} from './player2d.mjs'
 import {stage89,frame89,aside89,near89,joyStart89} from './stage89.mjs'
 const hero={x:4,y:17,team:'home'},mate={x:-9,y:9,team:'home'},rival={x:4.4,y:18.5,team:'away'},keeper={x:4.1,y:18,team:'keeper'}
 const scene=more=>({hero,last:hero,time:10,phase:'flight',players:[hero,mate,rival],...more})
@@ -47,6 +49,24 @@ test('v89 whoever stands in front steps aside, the keeper and the hero do not',(
 })
 test('v89 the replay is close until the contact and wide soon after it',()=>{
   assert.equal(near89(900,1000),1);assert.equal(near89(1000,1000),1);assert.equal(near89(1480,1000),0)
+})
+test('v89 a goal is celebrated even when the action ended with an injury',()=>{
+  const s={phase:'end',finish:'Gol!'}
+  assert.equal(reaction88(s,true,.9),null)
+  assert.equal(reaction88({...s,enemyShot:true},true,.9),'hurt')
+  assert.equal(reaction88({phase:'end'},true,.2),'hurt')
+})
+test('v89 every celebration starts and ends on the ground, without a jump to the side',()=>{
+  for(const id of ['slizg','taniec','serce','cisza','skrzyzowane','skok-w-trybuny','salto','kolyska','choragiewka']){
+    let last
+    for(let t=0;t<=2.6;t+=1/60){
+      const b=bodyPose(id,t,{yaw:0}),x=b.root[0]
+      if(last!=null)assert.ok(Math.abs(x-last)<9,id+' '+t.toFixed(2)+' '+(x-last))
+      last=x
+    }
+    const low=t=>Math.max(...bodyPose(id,t,{yaw:0}).legs.map(l=>bodyPose(id,t,{yaw:0}).root[1]+l.ankle[1]))
+    assert.ok(Math.abs(low(2.6)-low(0))<14,id+' lands '+low(2.6)+' '+low(0))
+  }
 })
 // The owner of the game asked for it in these words: the feel of the strike may not change.
 test('v89 live the ball leaves in the frame of the contact, as in package 88',()=>{

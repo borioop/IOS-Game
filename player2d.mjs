@@ -101,7 +101,7 @@ export function pose(id,t,opt={}){
     lift=air*(jump?94:126)
     squat=26*(env(.14,.55,.55,.78)+env(1.45,1.72,1.72,2.13))
     pitch=squat*.016
-    if(flip){roll=-T*ease(u);if(u>=1)mood='cheer'}else{dx=45*(step(.56,1.78,t)-.5);mood='cheer'}
+    if(flip){roll=-T*ease(u);if(u>=1)mood='cheer'}else mood='cheer'
  }else if(dance){shift=13*beat*f;squat=(8+6*b)*f;bank=.14*beat*f;turn=.3*b*f;tilt=-.13*beat*f;mood='cheer'}
  else if(id==='kolyska'){bank=.19*sin(4*t)*f;tilt=.16*f;look=-.21*f;shift=8*sin(4*t)*f;mood='happy'}
  else if(id==='cisza'||id==='serce'){pitch=-.05*f;if(id==='serce')mood='happy'}

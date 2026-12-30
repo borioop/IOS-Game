@@ -8,18 +8,24 @@ const rot=([x,y],a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]
 const add=([x,y],[u,v])=>[x+u,y+v]
 const cache=new Map()
 const shades=new Map()
-function shade(hex,k){const tag=hex+k;if(shades.has(tag))return shades.get(tag);const v=parseInt(hex.slice(1),16);const color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp(v>>n&255,k>0?[255,251,228][i]:[5,12,39][i],abs(k))))+')';if(shades.size>=1500)shades.clear();shades.set(tag,color);return color}
+function shade(hex,k){let own=shades.get(k);if(!own)shades.set(k,own=new Map());const seen=own.get(hex);if(seen)return seen;const v=parseInt(hex.slice(1),16);const color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp(v>>n&255,k>0?[255,251,228][i]:[5,12,39][i],abs(k))))+')';if(own.size>=200)own.clear();own.set(hex,color);return color}
+// Outline in a deep tone of the material: far away the kit keeps its colour.
+const edges88=new Map()
+function outline(hex,q){if(!q)return D;const tag=hex+q;let color=edges88.get(tag);if(color)return color;const v=parseInt(hex.slice(1),16);color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp([11,23,46][i],(v>>n&255)*.42,q)))+')';if(edges88.size>=400)edges88.clear();edges88.set(tag,color);return color}
 function tools(c){
  function path(d,f,s,w=1){let p=d;if(typeof d==='string'){if(!cache.has(d))cache.set(d,new Path2D(d));p=cache.get(d)}
  if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}return p}
- function oval(x,y,a,b,f,s,w=1,r=0){let p=new Path2D;p.ellipse(x,y,a,b,r,0,T);return path(p,f,s,w)}
- function line(pts,s,w=1,f){let p=new Path2D;pts.forEach(q=>p.lineTo(...q));if(f)p.closePath();path(p,f,s,w);return p}
- function text(t,x,y,size,color,stroke,weight=2,font='B,Impact,sans-serif'){c.textAlign='center';c.font='900 '+size+'px '+font;if(stroke){c.lineWidth=weight;c.strokeStyle=stroke;c.strokeText(t,x,y,45)}c.fillStyle=color;c.fillText(t,x,y,45)}
+ // Paints the path that has just been drawn on the canvas itself.
+ function inked(f,s,w){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+ function oval(x,y,a,b,f,s,w=1,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,T);inked(f,s,w)}
+ function line(pts,s,w=1,f){c.beginPath();for(const [x,y] of pts)c.lineTo(x,y);if(f)c.closePath();inked(f,s,w)}
+ // A surname is never a word to translate: raw44 tells the dictionary to leave it alone.
+ function text(t,x,y,size,color,stroke,weight=2,font='B,Impact,sans-serif',limit=45){c.raw44=true;c.textAlign='center';c.font='900 '+size+'px '+font;if(stroke){c.lineWidth=weight;c.strokeStyle=stroke;c.strokeText(t,x,y,limit)}c.fillStyle=color;c.fillText(t,x,y,limit);c.raw44=false}
  function grad(x,y,u,v,...cols){let g=c.createLinearGradient(x,y,u,v);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));return g}
  function at(x,y,r=0,s=1,t=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,t)}
  function restore(){c.restore()}
  function clip(p){c.save();c.clip(p)}
- return {path,oval,line,text,grad,at,restore,clip}
+ return {inked,path,oval,line,text,grad,at,restore,clip}
 }
 const moves=[
  ['idle','Gotowość',3.8],['run','Start i sprint',4.4],['dribble','Zwód i prowadzenie',3.2],['pass','Podanie',2.4],['drive','Mocny strzał',2.6],['curl','Strzał z rotacją',2.6],['loft','Podcięcie',2.5],['volley','Wolej',2.55],['header','Główka',2.4],['tackle','Wślizg',2.7],['miss','Po pudle',3.3],['tired','Zmęczenie',3.2],['hurt','Kontuzja',3.7],['catch','Chwyt',2.8],['parry','Parada',3.1],['tip','Nad poprzeczką',3.1],['punch','Piąstkowanie',2.8],['foot','Obrona nogą',2.55],
@@ -94,10 +100,10 @@ function pose(id,t,opt={}){
  }else if(id==='tired'){pitch=.56;tilt=.21;lung=3*sin(6*t);squat=16+.7*lung;mood='pain';exert=1}
  else if(id==='miss'){tilt=-.34*f;pitch=-.11*f;look=.19*beat*f;mood='pain'}
  else if(jump||flip){
-    lift=air*(jump?94:126)+(jump?47*step(1.1,1.66,t):0)
+    lift=air*(jump?94:126)
     squat=26*(env(.14,.55,.55,.78)+env(1.45,1.72,1.72,2.13))
     pitch=squat*.016
-    if(flip)roll=-T*ease(u);else{dx=45*(step(.56,1.78,t)-.5);mood='cheer'}
+    if(flip){roll=-T*ease(u);if(u>=1)mood='cheer'}else mood='cheer'
  }else if(dance){shift=13*beat*f;squat=(8+6*b)*f;bank=.14*beat*f;turn=.3*b*f;tilt=-.13*beat*f;mood='cheer'}
  else if(id==='kolyska'){bank=.19*sin(4*t)*f;tilt=.16*f;look=-.21*f;shift=8*sin(4*t)*f;mood='happy'}
  else if(id==='cisza'||id==='serce'){pitch=-.05*f;if(id==='serce')mood='happy'}
@@ -122,12 +128,12 @@ function pose(id,t,opt={}){
          const vol=id==='volley',follow=env(contact,contact+.21,contact+.25,contact+.84)
          ankle[2]=lerp(lerp(s*6,-60,wind),42,env(contact-.29,contact,contact+.31,contact+.98))+(id==='curl'?14:23)*env(contact,contact+.18,contact+.24,contact+.74)
          ankle[1]-=wind*40*power+(vol?52*env(contact-.23,contact,contact,contact+.29):0)+({pass:19,drive:55,curl:46,loft:36,volley:89}[id])*(.62+.38*power)*follow
-         ankle[0]=s*(18-12*impact-(id==='curl'?18*follow:0))
+         ankle[0]=s*(18-12*impact-(id==='curl'?18*follow:0))+s*abs(front)*(34*wind+(id==='pass'?16:id==='curl'?46:34)*follow)
          shoeAngle=.95*wind-.42*impact
       }
    }else if(id==='header'){ankle[1]-=lift*(s>0?.3:.12);ankle[2]-=lift*.43}
    else if(slide){ankle=blend(ankle,[s*18,19,s>0?84:15],f);shoeAngle=-.64*f}
-   else if(id==='slizg'){ankle=blend(ankle,[s*19,42,-42],f);shoeAngle=1.5*f}
+   else if(id==='slizg'){ankle=blend(ankle,[s*17,44,-42],f);shoeAngle=1.5*f}
    else if(dance){ankle[1]-=22*max(0,-s*beat)*f;ankle[0]+=s*10*b*f}
    else if(flip||jump){ankle[1]-=air*(flip?70:31+s*10);ankle[2]+=air*(flip?20:s*17);shoeAngle=.47*air}
    else if(gk){
@@ -190,15 +196,25 @@ function pose(id,t,opt={}){
    }
    if(id==='serce')reach(s*13,-57,37)
    if(id==='cisza'){if(s===1)reach(0,face3[1]+24,face3[2]+30,f,'finger');else reach(-51,-32,7)}
-   if(id==='skrzyzowane')reach(-s*19,-49+s*6,27+s*4)
-   if(id==='kolyska')reach(-s*18+11*sin(t*4),-25+s*8+s*10*sin(t*4),32+s*4)
+   if(id==='skrzyzowane'){
+     // Folded arms: both forearms lie flat across the chest, one above the other.
+     reach(-s*13,-37+s*5,25-s*3)
+     elbow=blend(elbow,[s*27,-32+s*3,13],f)
+   }
+   if(id==='kolyska'){
+     // A cradle: elbows at the ribs, the forearms lie one over the other below
+     // the lettering and rock as one piece with the trunk.
+     const sway=sin(t*4),rock=x=>x*.2*sway,x=-s*12+4*sway
+     reach(x,-18+s*4+rock(x),29-s*3)
+     elbow=blend(elbow,[s*28+3*sway,-24+rock(s*28),12],f)
+   }
    if(jump||flip){reach(s*48,-108,10,f,'fist');if(flip)reach(s*21,-12,38,air*air,'fist')}
    if(gk){
      reach(s*48,-21,23,1)
      if(id==='catch'){
         reach(s*12,-51,45,save)
         elbow=blend(elbow,[s*32,-31,22],save)
-     }else if(id==='punch')reach(s*12,-114,37,save,'glove',[s,0,.2])
+     }else if(id==='punch')reach(s*13,-128,30,save,'glove',[s,0,.2])
      else if(id==='foot')reach(s*70,-59,19,save)
      else{
         reach(s*29-(tip?10:0),-112+s*8,32,save,'glove',[s,0,.35])
@@ -211,12 +227,12 @@ function pose(id,t,opt={}){
      }
      gesture='glove'
    }
-   const arm={s,shoulder:project(shoulder),elbow:project(elbow),hand:project(hand),gesture}
+   const arm={s,shoulder:project(shoulder),elbow:project(elbow),hand:project(hand),gesture,over:forearmOver(chest,elbow,hand,yaw+turn)}
    // A straight projection collapses the forearm to a point as it passes
    // the camera. Shape the frontal stroke in the moving chest frame, then
    // release it into the side view. Preserve reaches, saves and celebrations.
    if((run||dr||id==='idle')&&front>0){
-     const weight=step(.06,.64,front)
+     const weight=step(.3,.63,front) // near a profile the real swing is clearer than the frontal arc
      const forward=-cos(cycle*T+.56)*speed
      const swing=-cos(cycle*T+.35)*speed
      const width=.59+.41*abs(cos(yaw+turn))
@@ -256,34 +272,117 @@ function armFront(yaw,side,sleeve=false){
  if(sleeve)return step(.71,.99,near)
  return max(step(.12,.62,cos(yaw)),step(.6,.97,near))
 }
+// Is a forearm in front of the shirt? Compare it with the surface of the
+// chest (an ellipse 22 wide, 12 deep) along the same line of sight.
+function forearmOver(chest,elbow,hand,angle){
+ const a=cos(angle),b=sin(angle),A=b*b/484+a*a/144
+ let over=0
+ for(const k of [.15,.35,.55,.75,1]){
+   const x=lerp(elbow[0],hand[0],k)-chest[0],z=lerp(elbow[2],hand[2],k)-chest[2]
+   const X=x*a+z*b,B=2*X*a*b*(1/144-1/484),C=X*X*(a*a/484+b*b/144)-1,D=B*B-4*A*C
+   if(D>0)over+=(z*a-x*b)>(Math.sqrt(D)-B)/(2*A)?1:-1
+ }
+ return over
+}
+// The hair turns with the head. From the front every cut keeps its own shape;
+// only the lower edge travels: temple, sideburn, round the ear, nape.
+// top: the silhouette from the left end to the right end, one curve per row.
+// front, side, back: the lower edge from right to left (a player facing right),
+// [end point] or [control, end point]. The seven steps of an edge match.
+const Q=(...n)=>n.length===2?[n]:[[n[0],n[1]],[n[2],n[3]]]
+const napes=[Q(24.6,-2),Q(24.5,0),Q(24.3,2),Q(24,5),Q(23,8),Q(21,12,15,13),Q(0,17,-15,13),Q(-23,12,-24,5)]
+const cuts=[
+ {top:[Q(-30,-18,-23,-25),Q(-29,-27),Q(-17,-33,-9,-33),Q(-13,-38),Q(4,-36,10,-31),Q(28,-31,25,-11)],
+  front:[Q(22,-2),Q(16,-15),Q(3,-9,-16,-14),Q(-23,-3)],
+  side:[Q(25,-9),Q(23,-15),Q(17,-11,10,-13),Q(9,-6,8,4),Q(2,4),Q(-2,-8,-8,3),Q(-8,12,-14,13),Q(-19,14,-24.5,12)],back:napes},
+ {top:[Q(-25,-24),Q(-19,-23),Q(-22,-31),Q(-12,-29),Q(-12,-35),Q(-1,-32),Q(22,-38,25,-19)],
+  front:[Q(21,-12),Q(13,-16),Q(-2,-11,-22,-13),Q(-22,-13)],
+  side:[Q(24,-14),Q(20,-16),Q(15,-13,9,-14),Q(5,-11),Q(0,-9),Q(-6,-8,-10,-3),Q(-14,5,-19,6),Q(-22,7,-24.2,5)],
+  back:[Q(24.6,-9),Q(24.6,-7),Q(24.5,-5),Q(24.4,-2),Q(24,1),Q(21,5,15,6),Q(0,10,-15,6),Q(-22,5,-24.4,-2)]},
+ {top:[],front:[Q(20,-14),Q(16,-15),Q(0,-13,-16,-15),Q(-20,-14)],
+  side:[Q(23,-14),Q(20,-14),Q(15,-12,10,-13),Q(9,-6,8,3),Q(2,3),Q(-2,-8,-8,3),Q(-8,10,-14,12),Q(-19,14,-25.5,9)],
+  back:[Q(26,-3),Q(26,-1),Q(26,1),Q(26,4),Q(25,8),Q(21,12,15,12),Q(0,15,-15,12),Q(-25,12,-26,4)]},
+ {top:[Q(-35,-22,-19,-29),Q(5,-41,22,-24)],
+  front:[Q(25,10),Q(15,-14),Q(7,-19,-10,-10),Q(-17,-4),Q(-23,16)],
+  side:[Q(26,-6),Q(22,-14),Q(17,-15,12,-13),Q(5,-3,6,12),Q(5,24,-1,34),Q(-5,38,-9,37),Q(-17,40,-22,37),Q(-26,36,-28,30)],
+  back:[Q(27,4),Q(27.4,10),Q(28,18),Q(28,24),Q(27,32),Q(25,38,17,38),Q(0,42,-17,38),Q(-27,38,-28,24)]},
+ {top:[Q(-28,-29,0,-30),Q(26,-29,23.6,-9)],
+  front:[Q(23,-4),Q(14,-15),Q(0,-22,-15,-15),Q(-23,-4)],
+  side:[Q(24,-12),Q(20,-17),Q(16,-17,11,-15),Q(8,-8,7,1),Q(3,1),Q(-1,-9,-8,0),Q(-9,8,-15,9),Q(-20,10,-24,7)],
+  back:[Q(24.2,-4),Q(24.2,-2),Q(24.2,0),Q(24,2),Q(23,5),Q(20,9,14,9),Q(0,12,-14,9),Q(-22,9,-24,2)]}]
+const full=e=>{const r=[...e];while(r.length<8)r.push([r[r.length-1].at(-1)]);return r}
+const twin=(r,flip=false)=>r.map(q=>q.map(([x,y])=>[flip?-x:x,y]))
+// The same edge walked from the other end, in mirrored coordinates.
+function turned(e){const pts=e.map(q=>q.at(-1)).reverse(),r=[[pts[0]]];for(let i=1;i<pts.length;i++){const q=e[e.length-i];r.push(q.length>1?[q[0],pts[i]]:[pts[i]])}return twin(r,true)}
+const edges=cuts.map(k=>({top:k.top,right:full(k.front),left:full(turned(k.front)),side:full(k.side),back:full(k.back)}))
+function hairEdge(cut,az){
+ const k=edges[cut],m=az<0?-1:1,u=min(2,abs(az)/(PI/2)),a=u<1?(m<0?k.left:k.right):k.side,b=u<1?k.side:k.back,w=u<1?u:u-1
+ return a.map((q,i)=>{const r=b[i],from=i?a[i-1].at(-1):q.at(-1),to=i?b[i-1].at(-1):r.at(-1),end=mix(q.at(-1),r.at(-1),w)
+  const c=mix(q.length>1?q[0]:mix(from,q.at(-1),.5),r.length>1?r[0]:mix(to,r.at(-1),.5),w)
+  return [c[0]*m,c[1],end[0]*m,end[1]]})
+}
+function hairShape(z,cut,az){
+ const e=hairEdge(cut,az),last=e[e.length-1],m=az<0
+ const leftEnd=m?e[0].slice(2):last.slice(2),rightEnd=m?last.slice(2):e[0].slice(2)
+ z.beginPath();z.moveTo(...leftEnd)
+ if(cut===2)z.lineTo(m?-22:-23,-24),z.lineTo(m?23:22,-24)
+ else for(const q of edges[cut].top)q.length>1?z.quadraticCurveTo(...q[0],...q[1]):z.lineTo(...q[0])
+ z.lineTo(...rightEnd)
+ if(m)for(let i=e.length-1;i>0;i--)z.quadraticCurveTo(e[i][0],e[i][1],e[i-1][2],e[i-1][3])
+ else for(let i=1;i<e.length;i++)z.quadraticCurveTo(...e[i])
+ z.closePath()
+}
+// The mohawk: one outline, five headings (0, 45, 90, 135, 180 degrees, facing
+// right), the same eighteen corners from the forehead over the crown to the nape.
+const crown=n=>{const [r,l]=n?[[[10,-16],[12,-33],[5,-30],[1,-40],[-4,-32],[-11,-35]],[-9,-16]]:[[[9,-16],[11,-35],[4,-32],[-1,-40],[-5,-30],[-12,-33]],[-10,-16]]
+ return [...r,...Array.from({length:10},(_,i)=>mix(r[5],l,(i+1)/10)),[l[0]+1,-16],[0,-16]]}
+const pairs=t=>t.split(' ').map(q=>q.split(',').map(Number))
+const crest=[null,
+ pairs('13,-16 17,-34 9,-32 5,-41 -1,-34 -9,-40 -12,-32 -22,-32 -20,-24 -30,-19 -24,-13 -29,-6 -24.5,-5 -24.5,-6 -24,-10 -21,-20 -11,-26 -4,-16'),
+ pairs('14,-17 21,-31 12,-32 9,-41 0,-35 -8,-41 -12,-32 -24,-33 -21,-23 -34,-18 -26,-11 -35,-2 -25,1 -26,10 -17,5 -17,-10 -9,-19 2,-21'),
+ pairs('10,-26 14,-34 7,-33 4,-41 -2,-35 -9,-41 -12,-33 -21,-34 -20,-24 -30,-19 -25,-11 -30,-3 -23,0 -20,11 -14,5 -7,8 -5,-14 2,-25'),
+ pairs('10,-18 12,-33 5,-31 0,-40 -5,-31 -12,-33 -10,-18 -9.5,-12 -9.5,-6 -9,-2 -9,2 -9,5 -5,2 0,10 5,2 9,5 9.5,-6 10,-12')]
+const crowns=[crown(0),crown(1)]
+function crestShape(z,az){
+ const m=az<0?-1:1,u=min(3.999,abs(az)/(PI/4)),i=Math.floor(u),a=i?crest[i]:crowns[m<0?1:0]
+ z.beginPath()
+ a.forEach((q,j)=>{const [x,y]=mix(q,crest[i+1][j],u-i);z.lineTo(x*m,y)})
+ z.closePath()
+}
 function drawPlayer(c,p,appearance={},light='day',heldBall=null){
- const o={...looks,...appearance}, {path,oval,line,grad,text,at,restore,clip}=tools(c)
+ const o={...looks,...appearance}, {inked,path,oval,line,grad,text,at,restore,clip}=tools(c)
  const {yaw,turn,neck,trunk,face,lean,roll,root,t,gk,mood}=p
  const fc=cos(yaw+turn),dir=sin(yaw+turn),sx=.59+.41*abs(fc),a=yaw+p.look,fx=sin(a),fz=cos(a)
- const shirt=gk?'#ff7339':o.shirt,trim=gk?'#302951':o.trim,kitDark=shade(shirt,-.55),pants=o.pants,skin=o.skin,shadow=shade(skin,-.34),highlight=shade(skin,.33),hair=o.hair
+ const shirt=gk?o.gkShirt||'#ff7339':o.shirt,trim=gk?'#302951':o.trim,kitDark=shade(shirt,-.55),pants=o.pants,skin=o.skin,shadow=shade(skin,-.34),highlight=shade(skin,.33),hair=o.hair
  const rim=light==='sunset'?'#ffcf70':light==='night'?'#78e9ff':'#ffedab',dark='#0b172e'
- const thick=o.build,ink=o.ink||[]
- at(...root,roll);c.lineJoin='round';c.lineCap='round';c.textBaseline='alphabetic'
- function tube(A,B,r,R,base,detail,bright=true){
+ // q: 0 close to the camera, 1 far away. Far players are fuller, keep the colour of
+ // the kit in their outlines and leave out marks thinner than a dot of the screen.
+ const ink=o.ink||[],q=+o.compact||0,far=q>.5,thick=o.build*(1+(gk?.34:.12)*q)
+ at(...root,roll);if(!gk)c.scale(1+.18*q,1);c.lineJoin='round';c.lineCap='round';c.textBaseline='alphabetic'
+ function tube(A,B,r,R,base,detail,bright=true,mark=0){
    const x=B[0]-A[0],y=B[1]-A[1],l=hypot(x,y)
    if(l<1)return
-   if(o.compact&&r<8&&l>1&&!ink.length){
-      line([A,B],dark,r+R+1.6)
-      const shin=r===7.5
-      if(shin){
-         line([A,B],skin,r+R)
-         line([mix(A,B,.39),B],shirt,r+R)
-         line([mix(A,B,.37),mix(A,B,.47)],trim,r+R)
-      }else line([A,B],base,r+R)
+   if(far){
+      const wide=(r+R)*thick
+      line([A,B],outline(base,q),wide+2.6)
+      if(r===7.5){
+         line([A,B],skin,wide)
+         line([mix(A,B,.5),B],shirt,wide)
+         c.lineCap='butt';line([mix(A,B,.32),mix(A,B,.5)],shirt,wide);line([mix(A,B,.32),mix(A,B,.42)],trim,wide);c.lineCap='round'
+      }else{
+         line([A,B],bright?base:shade(base,-.12),wide)
+         if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);c.lineCap='round'}
+         if(r===6.35&&mark){c.lineCap='butt';line([mix(A,B,mark<2?.1:0),mix(A,B,.62)],'#22344c',wide*.86);c.lineCap='round'}
+      }
       return
    }
    at(...A,-Math.atan2(x,y))
    c.scale(thick,1)
-   const z=new Path2D()
-   z.moveTo(-r,0);z.quadraticCurveTo(-r*1.12,-r*1.42,0,-r*.87);z.quadraticCurveTo(r,-r*.85,r,0)
-   z.quadraticCurveTo(r*1.04,l*.44,R,l);z.quadraticCurveTo(0,l+R*1.55,-R,l);z.quadraticCurveTo(-r*1.14,l*.43,-r,0)
+   c.beginPath()
+   c.moveTo(-r,0);c.quadraticCurveTo(-r*1.12,-r*1.42,0,-r*.87);c.quadraticCurveTo(r,-r*.85,r,0)
+   c.quadraticCurveTo(r*1.04,l*.44,R,l);c.quadraticCurveTo(0,l+R*1.55,-R,l);c.quadraticCurveTo(-r*1.14,l*.43,-r,0)
    const tone=bright?base:shade(base,-.2)
-   path(z,grad(-r,0,r,0,shade(base,.19),tone,shade(base,-.26)),dark,1.9);clip(z)
+   inked(grad(-r,0,r,0,shade(base,.19),tone,shade(base,-.26)),dark,1.9);c.save();c.clip()
    line([[r*.39,-5],[r*1.3,-1],[r*1.2,l+8],[-1,l+7],[r*.57,l*.55]],null,0,'#0616383b')
    line([[-r+.3,0],[-r+.35,l*.34],[-R+.3,l*.85]],rim,1.1)
    detail?.(l,r);restore();restore()
@@ -294,7 +393,8 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    oval(-2,l*.46,3.8,3.8,skin);oval(-1,l*.46,2.7,2.7,dark)
  }
  function leg({s,hip,knee,ankle,shoeAngle}){
-   const near=s*sin(yaw)<.45
+   const near=s*sin(yaw)<.45,kneel=p.id==='slizg'&&cos(yaw)>.35&&ankle[1]-knee[1]<14
+   if(kneel)shoe()
    tube(knee,ankle,7.5,5.1,skin,(l,r)=>{
      if(s>0&&ink.includes(3))tattoo(l,r)
      c.fillStyle=shade(shirt,near?-.09:-.29);c.fillRect(-11,l*.31,22,l)
@@ -307,22 +407,25 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      line([[-11,l-1],[0,l+1],[12,l-1]],shade(shirt,.14),2.6)
      line([[-7,l*.25],[5,l*.5],[-5,l*.47]],null,0,'#91bbff30')
    },near)
+   if(!kneel)shoe()
+   function shoe(){
    const side=sin(yaw)+s*.39*cos(yaw),boot=o.boots||'#192944'
    at(...ankle,shoeAngle,side<0?-1:1,1)
    const profile=step(0,.64,abs(side))
    if(profile<1){
       oval(0,3,7.4,6.35,grad(0,-4,0,9,boot,shade(boot,-.32)),D,1.55)
       line([[-4,6],[4,6]],D,1.4)
-      for(let y of [0,2])line([[-3,y],[3,y]],D,.9)
+      if(!far)for(let y of [0,2])line([[-3,y],[3,y]],D,.9)
    }
    c.globalAlpha*=profile
    c.scale(.49+.51*min(1,abs(side)),1)
-   for(let x of [-4,1,11,16])oval(x,8.1,1.65,1.75,D)
+   if(!far)for(let x of [-4,1,11,16])oval(x,8.1,1.65,1.75,D)
    path('M-6 -4 Q-1 -1 5 -4 L10 0 Q22 1 21 6 Q19 10 -6 8 Q-9 5 -6 -4Z',grad(0,-4,0,9,shade(boot,.34),boot,shade(boot,-.32)),dark,1.8)
    path('M-7 4 Q2 7 21 5 L20 8 L-6 8Z',D)
-   path('M-5 -2 L-2 -1 L-3 3 L-6 3Z',kitDark)
-   for(let x=5;x<12;x+=3)line([[x,-2+(x-5)*.49],[x-3,2+(x-5)*.23]],D,1)
+   if(!far)path('M-5 -2 L-2 -1 L-3 3 L-6 3Z',kitDark)
+   if(!far)for(let x=5;x<12;x+=3)line([[x,-2+(x-5)*.49],[x-3,2+(x-5)*.23]],D,1)
    restore()
+   }
  }
  function arm({s,shoulder,elbow,hand,gesture},part){
    const near=gk||-s*sin(yaw)>-.45
@@ -343,7 +446,7 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
        if(s<0){c.beginPath();c.rect(-10,6,20,l*.42);c.clip();tattoo(l,r)}
        else tattoo(l,r)
      }
-   },near)
+   },near,!gk&&ink.includes(s===1?1:0)?(s<0?2:1):0)
    if(o.bands||gk){
      const len=hypot(hand[0]-elbow[0],hand[1]-elbow[1])
      if(len>8){
@@ -366,20 +469,20 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      line([[-6,4],[6,4]],dark,3)
    }else{
      if(gesture==='finger') {line([[0,1],[0,-17]],dark,6.6);line([[0,1],[0,-17]],skin,4)}
-     oval(0,0,6.1,gesture==='open'?8:6.4,grad(-4,-4,4,4,highlight,skin,shadow),D,1.55)
-     oval(-4,1,2.4,3.45,skin,shadow,.8,-.4)
-     line([[0,3],[0,6]],shadow,.95);line([[3,2],[3,5]],shadow,.9)
+     oval(0,0,6.1,gesture==='open'?8:6.4,far?skin:grad(-4,-4,4,4,highlight,skin,shadow),outline(skin,q),1.55+q)
+     if(!far){oval(-4,1,2.4,3.45,skin,shadow,.8,-.4);line([[0,3],[0,6]],shadow,.95);line([[3,2],[3,5]],shadow,.9)}
    }
    restore()
  }
  function torso(){
    at(...trunk,lean,sx*thick,hypot(...trunk)/62)
    const out='M-10 -6 Q-25 -5 -27 4 L-21 25 L-20 47 L-23 56 Q0 63 23 56 L20 48 L21 25 L27 4 Q23 -5 10 -6Z'
-   clip(path(out,grad(-24,0,29,25,shade(shirt,.24),shirt,shade(shirt,-.37)),D,2.1))
+   clip(path(out,grad(-24,0,29,25,shade(shirt,.24),shirt,shade(shirt,-.37+.25*q)),outline(shirt,q),2.1+.7*q))
    let fl=sin(12*t)*p.speed*2
-   if(!o.compact)for(let x=-25;x<30;x+=7)line([[x,-9],[x+fl,60]],'#061d5924',2)
+   if(!q)for(let x=-25;x<30;x+=7)line([[x,-9],[x+fl,60]],'#061d5924',2)
    for(let s of S){
      line([[s*9,-5],[s*22,0],[s*27,1]],trim,4)
+     if(far)continue
      line([[s*23,10],[s*15,34],[s*19,55],[s*30,62],[s*28,14]],null,0,'#02143655')
      line([[s*23,16],[s*18,37],[s*19,51]],trim,1.6)
    }
@@ -387,18 +490,22 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    if(o.pattern===3)line([[0,-6],[29,-6],[29,60],[0,60]],null,0,trim)
    if(o.pattern===1)line([[-30,27],[30,27]],trim,12)
    if(o.pattern===2)line([[26,0],[-29,48]],trim,10)
-   path('M-28 41 L-9 48 L-23 46 L-23 56 L-7 58 L12 50 L6 49 L27 42 L23 62 L-26 64Z','#06143756')
-   path('M-19 31 L2 39 L-15 36Z M-18 25 L-13 9 L-19 13Z M14 41 L-4 49 L10 46Z','#ffffff21')
+   if(!far)path('M-28 41 L-9 48 L-23 46 L-23 56 L-7 58 L12 50 L6 49 L27 42 L23 62 L-26 64Z','#06143756')
+   if(!far)path('M-19 31 L2 39 L-15 36Z M-18 25 L-13 9 L-19 13Z M14 41 L-4 49 L10 46Z','#ffffff21')
    path('M-25 55 Q0 62 25 55',null,trim,2)
    if(abs(fc)>.15){
-     c.translate((fc>0?5:10)*dir*Math.sign(fc),0)
-     c.globalAlpha*=step(.15,.55,abs(fc))
-     if(fc<0){if(o.name)text(o.name.slice(0,12),0,13,min(8,44/o.name.length*1.5),W,D,1.6);text(o.number,0,48,41,W,D,2.3)}
-     else{
+     c.translate((fc>0?5:7)*dir*Math.sign(fc),0)
+     c.globalAlpha*=step(.17,.4,abs(fc))
+     c.scale(min(1,abs(fc)/sx),1) // the print turns with the cloth
+     if(fc<0){
+       if(o.name&&q<.8)text(o.name,0,13,min(8,64/o.name.length),W,D,1.5,undefined,40)
+       text(o.number,0,48,41+5*q,W,D,2.3+2*q)
+     }else if(q<.8){
+       c.globalAlpha*=1-step(.3,.8,q)
        text(o.number,-10,15,12,W,D,1.6)
        path('M5 6 L16 6 L15 14 L10.5 17 L6 14Z',trim,D,.9)
        path('M8 8 L13 8 L10 12 L13 12 L9 15 L10 11 L8 11Z',D)
-       text('ONE TOUCH',0,31,11.5,W,D,1.5)
+       text('ONE TOUCH',-2*dir,31,9.6,W,D,1.4,undefined,36)
      }
    }
    restore();restore()
@@ -412,30 +519,18 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
  function head(){
    const cut=o.cut,be=o.beard,jump=p.speed*1.6*sin(p.phase*2*T)
    at(...face,lean+p.tilt)
-   if(cut===3)oval(-fx*9,8,27,34+jump,hair,D,2.2)
-   if(cut===4)oval(-fx*22,-24+jump,12,11,shade(hair,.12),D,2)
-   const outline='M-24 -4 Q-25 -28 0 -28 Q26 -27 24 -4 L22 12 Q20 23 6 27 Q0 29 -6 27 Q-22 23 -23 10Z'
-   for(let s of S){let g=step(.93,.18,s*fx)
+   // Long hair falls on both shoulders; under the chin the neck stays open.
+   if(cut===3&&fz>-.3){at(-fx*4,jump*.8,0,1-.12*abs(fx),1-.2*abs(fx));path('M-26 -10 Q-32 18 -26 35 Q-18 38 -13 21 L13 21 Q18 38 26 35 Q32 18 26 -10Z',grad(0,-10,0,34,hair,shade(hair,-.25)),D,2.2);restore()}
+   if(cut===4&&fz>-.12)oval(-fx*25,-23+jump,12,11,hair,D,2)
+   const skull='M-24 -4 Q-25 -28 0 -28 Q26 -27 24 -4 L22 12 Q20 23 6 27 Q0 29 -6 27 Q-22 23 -23 10Z'
+   const az=Math.atan2(fx,fz),proj=(v,r=23)=>r*sin(max(-PI/2,min(PI/2,az+v)))
+   const nearEar=s=>cut===3?0:step(.1,.36,cos(az+s*1.62)) // it slides from the edge onto the side of the head
+   for(let s of S){let g=nearEar(s)<1?step(.93,.18,s*fx):0
      if(g>0){oval(s*22,5,6*g,7.6*g,skin,D,1.9);line([[s*24,4],[s*23,6]],D,.98)}
    }
-   clip(path(outline,skin,D,2.6))
+   clip(path(skull,skin,outline(skin,q*.7),2.6))
 
-   const az=Math.atan2(fx,fz),proj=(v,r=23)=>r*sin(max(-PI/2,min(PI/2,az+v)))
-   // The hairline is a solid contour. Shaved temples share the base skin colour.
-   if(cut!==6&&cut!==5){
-      const cropped=cut===1,back=step(.02,-.88,fz)
-      at(0,0,0,fx<0?-1:1,1)
-      const hairline=new Path2D()
-      hairline.moveTo(-26,-32);hairline.lineTo(26,-32);hairline.lineTo(26,-16)
-      const temple=cropped?-27:lerp(-26,22,step(.88,-.96,fz))
-      const hem=cropped?-14+7*back:cut===3?19:11
-      hairline.lineTo(temple+2,-15)
-      hairline.quadraticCurveTo(temple,-7,temple,hem)
-      hairline.quadraticCurveTo(-3,hem+back*6,-27,hem)
-      hairline.closePath();path(hairline,hair)
-      restore()
-   }
-   const blink=1-.94*step(.065,0,abs((t+o.number*.042)%3.25-2.57))
+   const blink=far?1:1-.94*step(.065,0,abs((t+o.number*.042)%3.25-2.57))
    if(fz>-.5){
      for(let s of S){
        let v=cos(az+s*.44);if(v<=0)continue
@@ -462,13 +557,14 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
       const edge=lerp(-23,23,across)
       const far=22,span=far-edge
       if(be===2){
-        let jaw=new Path2D()
+        const jaw=c
+        c.beginPath()
         jaw.moveTo(edge,12)
         jaw.bezierCurveTo(edge+span*.23,21,far-span*.19,20,far,12+8*across)
         jaw.lineTo(24,30);jaw.lineTo(edge+span*.12,32)
         jaw.quadraticCurveTo(edge-3,20,edge,12)
         jaw.closePath()
-        path(jaw,hair)
+        inked(hair)
       }else{
         for(let i=0;i<14;i++){
           let x=-21+i*3.2,y=21-(x*x)*.015+i%2*2
@@ -491,31 +587,44 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    if(cut!==6){
      at(-fx*2,jump*.65)
 
-     const tuft=['M-23 -3 Q-30 -18 -23 -25 L-29 -27 Q-17 -33 -9 -33 L-13 -38 Q4 -36 10 -31 Q28 -31 25 -11 L22 -2 L16 -15 Q3 -9 -16 -14Z','M-22 -13 L-25 -24 L-19 -23 L-22 -31 L-12 -29 L-12 -35 L-1 -32 Q22 -38 25 -19 L21 -12 L13 -16 Q-2 -11 -22 -13Z','','M-23 16 Q-35 -22 -19 -29 Q5 -41 22 -24 L25 10 L15 -14 Q7 -19 -10 -10 L-17 -4Z','M-23 -4 Q-28 -29 0 -30 Q26 -29 23 -4 L14 -15 Q0 -22 -15 -15Z','M-10 -16 L-12 -33 L-5 -30 L-1 -40 L4 -32 L11 -35 L9 -16Z'][cut]
      if(cut===2){
+       if(abs(az)>.05){hairShape(c,2,az);inked(hair)}
+       // curls round the back of the head, hidden behind it from the front
+       if(abs(az)>.3)for(const [v,y,r]of [[1.95,-5,7],[2.45,-6,7.4],[3.14,-6,7.4],[2.05,4,6.4],[2.4,8,6.2],[2.85,9,6.2],[3.43,9,6.2]])for(const s of S){
+         const g=step(-.12,.35,cos(az+s*v));if(g>0){const x=24*sin(az+s*v);oval(x,y,r*g,r*g,hair);if(g>.9)pathRipple(x-1,y-2)}
+       }
        oval(0,-22,24,12,hair)
        for(let i=-3;i<=3;i++){let x=i*7.4,y=-29+i*i*1.93;oval(x,y,7.8,8.7,hair);pathRipple(x-2,y-5)}
      }else{
-       clip(path(tuft,grad(0,-36,8,-9,shade(hair,.19),hair,shade(hair,-.25)),D,2))
+       cut===5?crestShape(c,az):hairShape(c,cut,az)
+       inked(far?hair:grad(0,-36,8,-9,shade(hair,.19),hair,shade(hair,-.25)),D,2);c.save();c.clip()
        path('M-26 -21 L-4 -32 L-8 -26 L13 -32 Q6 -23 -12 -22 L-9 -26Z','#fff2')
+       if(!far&&cut===3&&abs(az)>.8)for(const v of [2,2.6,3.2,-2,-2.6]){const g=cos(az+v);if(g>.1){const x=23*sin(az+v);line([[x*.8,-18],[x,4],[x*1.05,30]],'#ffffff1c',1.6*g)}}
        restore()
      }
      restore()
    }
-   if(cut===4&&fz<0){c.save();c.globalAlpha*=step(0,-.55,fz);oval(-fx*22,-24+jump,13,12,shade(hair,-.21),D,1.9);oval(-fx*22-3,-26+jump,8,6,hair);restore()}
+   for(const s of S){const g=nearEar(s);if(g>0){
+     const x=23*sin(az+s*1.62),w=5.6,q=x<0?-1:1
+     c.save();if(g<1){c.beginPath();c.rect(q<0?-40:25-15*g,-12,15+15*g,32);c.clip()}oval(x,4,w,7.4,skin,outline(skin,q*.7),1.8);if(!far){c.beginPath();c.ellipse(x,4,w*.42,3.3,0,-2.3,1.2);inked(null,shadow,1.3)}restore()
+   }}
+   if(cut===4&&fz<=-.12){oval(-fx*25,-23+jump,12,11,hair,D,2);oval(-fx*25-3,-26+jump,6,4.4,shade(hair,.16))}
 
    if(p.exert){oval(18,9+wobble(),1.7,3,'#b3f4ff');oval(-20,5,1.1,2,'#b3f4ff')}
    function wobble(){return sin(t*5)*3}
-   function pathRipple(x,y){oval(x,y,3,1.3,'#ffffff26',null,0,-.43)}
+   function pathRipple(x,y){if(!far)oval(x,y,3,1.3,'#ffffff26',null,0,-.43)}
    restore()
  }
  const order=sin(yaw)>0?[1,0]:[0,1]
  for(const i of order)leg(p.legs[i])
  if(gk){
+   for(const l of p.arms)arm(l,0) // sleeves start behind the seam: the number and the crest stay visible
    torso()
-   for(const l of p.arms)arm(l,0)
+   // Gloves above the eyes: the forearms rise behind the head, so the face stays visible.
+   const high=l=>l.hand[1]<face[1]-6
+   for(const l of p.arms)if(high(l))arm(l,1)
    head()
-   for(const l of p.arms)arm(l,1)
+   for(const l of p.arms)if(!high(l))arm(l,1)
    heldBall?.()
    for(const l of p.arms)arm(l,2)
  }else{
@@ -541,7 +650,10 @@ function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    }
    function paint(l,over){
      const cuff=armFront(yaw,l.s,true)
-     const palm=armFront(yaw,l.s)
+     // Running keeps the rule of the heading at the full front and back, where its arms are drawn
+     // beside the shirt. Everywhere else the arm's own depth decides.
+     const gait=['run','dribble','idle'].includes(p.id)||p.back>.5
+     const palm=gait&&(reverse||cos(yaw)>.8)||!l.over?armFront(yaw,l.s):l.over>0?1:0
      const upper=()=>arm(l,0)
      const lower=()=>{arm(l,1);arm(l,2)}
      if(!over){
@@ -639,12 +751,13 @@ function fieldBody(t,options,action,age){
     }
   })
   p.t=t
+  p.back=u
   p.speed=run.speed*u
   p.phase=run.phase
   return p
 }
 
-return {moves,pose,anchor,armFront,drawPlayer,keeperBody,fieldBody}
+return {moves,pose,anchor,armFront,hairEdge,drawPlayer,keeperBody,fieldBody}
 })();
 modules.studio88=(()=>{
 const {pose,drawPlayer} = modules.player2d;

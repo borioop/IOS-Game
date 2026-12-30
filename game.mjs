@@ -858,7 +858,8 @@ export function press(s,dt){
 // teammate missing the follow-up does not count as the player's miss.
 export function reaction88(s,injury,fatigue){
   if(s.phase!=='end')return null
-  if(injury)return 'hurt'
+  // A goal is celebrated first; the report of the injury follows it anyway.
+  if(injury&&!(s.finish&&!s.enemyShot))return 'hurt'
   if(s.finish||s.enemyShot||s.chainNext)return null
   if(s.missText&&s.kicker===s.hero&&['shot','header','volley'].includes(s.kickKind)&&
      !s.tipped&&s.saveTime==null&&!s.receiver&&!s.guard53)return 'miss'
