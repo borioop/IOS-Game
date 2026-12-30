@@ -839,7 +839,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .joys39{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#29446a;border-top:1px solid #29446a}.joys39 button:last-child:nth-child(odd){grid-column:1/-1}
 .joys39 button{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:11px 12px 10px;min-height:124px;border:0;border-radius:0;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;text-shadow:0 1px 5px #000,0 0 2px #000}
 .joys39 button:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,#071330b0 58%,#061129f5 92%),var(--art) 80% var(--high,14%)/cover;filter:brightness(1.18)}
-.joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--lime)}.joys39 [aria-pressed=true] strong{color:var(--lime)}.joys39 button:disabled{opacity:1;color:#b9c8dd}.joys39 button:disabled:before{filter:grayscale(.85) brightness(.5)}
+.joys39 [aria-pressed=true]:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--lime);pointer-events:none}.joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 [aria-pressed=true] strong{color:var(--lime)}.joys39 button:disabled{opacity:1;color:#b9c8dd}.joys39 button:disabled:before{filter:grayscale(.85) brightness(.5)}
 /* v38: the dressing room, interviews and the public image */
 /* v66: whom the free evening goes to */
 .doors66{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.doors66.n2x66{grid-template-columns:1fr 1fr}
@@ -2206,9 +2206,11 @@ main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}main nav button,main
 .part33{container-type:normal}.head33 h2{font-size:34px}.head33 p{font-size:16px}
 /* Headings and wide things go across, everything else is a card of a column. */
 main>section>:is(.pano.major,.pano.minor,.banner,.clubNav,.jump33,.part33,.finalScore,.postAction,.shelf,.shelf52,.trophyCase,.titles43,h3,.primary),.part33>:is(.head33,.sub33,.shelf,.shop63,.studio88,.shirts48,#ufnosc64,.rail,.ties33,.room38,.life37,.primary){column-span:all}
-.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,.titles43,h3,.dares43,.paper,.traits20),.part33>.bars47,main>section>:is(.movement,.star63),.life37>:is(h3,.pano,.free37,.primary,.doors66,.room38,.solo37),main[data-page=contract]>section>:is(p,.row,.guide,button){column-span:all}
+.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,h3,.dares43,.paper,.traits20),.part33>.bars47,main>section>:is(.movement,.star63),.life37>:is(h3,.pano,.free37,.primary,.doors66,.room38,.solo37),main[data-page=contract]>section>:is(p,.row,.guide,button){column-span:all}
 .cols65{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px;margin-bottom:14px}.cols65.trial65{align-items:start}.col65{display:flex;flex-direction:column;gap:14px;min-width:0}.col65>*{margin-block:0!important;flex:none}.col65>.grow65{flex:1 0 auto}.col65>.sub33+*{margin-top:-2px!important}
 .col65>.pano.grow65 .strip.art36{background-size:cover}
+/* v91: the title and the celebration side by side; opening one list moves nothing beside it */
+.pitch87 .part33 .col65>.titles43>.pano.cast24:first-child{min-height:153px}.cols65:has(:is(.titles43,.joy39)>details[open]){align-items:start}
 .col65>.grow65:has(>.pano:first-child){display:flex;flex-direction:column}.col65>.grow65>.pano:first-child{flex:1 0 auto;max-height:240px}
 .room38{display:grid;grid-template-columns:repeat(6,1fr)}.room38>*{grid-column:1/-1}.room38>.mate38{grid-column:span 3}.room38>.mate38:nth-of-type(5):last-of-type{grid-column:1/-1}
 .bars47{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}
@@ -34505,7 +34507,7 @@ Startelf ab
 Wie erkämpfst du dir einen Platz?
 Fähigkeiten im Spiel
 Wie entwickelst du deinen Spielstil?
-Figur, Titel und Torjubel
+Spieler, Titel und Torjubel
 Gehalt, Tore und Verträge
 Mindestens
 Ergebnis ab 2/3
@@ -79118,17 +79120,20 @@ function free85(p){
 // v51: the optional things of this round, one tap away from the first screen. The
 // strip goes away when nothing is left, so the shirt gets its place back.
 const bolt51='<svg viewBox="0 0 12 16" aria-hidden="true"><path fill="currentColor" d="M7 0L1 9H5L4 16L11 6H7Z"/></svg>'
+// v91: the news the tile names is the news it leads to.
+const news91=[['joys','Cieszynka','Nowa','.joy39'],['styles','Charakter','Nowy','.traits20'],['titles','Twój tytuł','Nowy','.titles43']]
+const firstNews91=p=>{const news=fresh86(p);return news91.find(([k])=>news[k].length)||[]}
 function todoStrip51(p){
   // v64: every matter has its own field in rows, nothing hides behind the edge.
   // What an advert or One Touch Pro opens again counts as well.
   // v87: a new celebration, style or title waits in the profile until the player has seen it.
-  const news=fresh86(p),[thing,name87,word87]=[['joys','Cieszynka','Nowa'],['styles','Charakter','Nowy'],['titles','Twój tytuł','Nowy']].find(([k])=>news[k].length)||[]
+  const [thing,name87,word87]=firstNews91(p)
   const now=todo51(p),order=['open','tired','done'],all=[...now,...wait62(p),...(thing?[{id:'news87',name:name87,note:word87,cost:[0],state:'open'}]:[])]
   const second=now.find(x=>x.id==='train'),free=free63()
   if(second?.state==='done'&&second62()&&p.energy>=18&&(free||!short46&&adverts.online()))Object.assign(second,{state:'open',note:free?'Drugi raz':'Za reklamę'})
   const list=all.length>3?order.flatMap(s=>all.filter(x=>x.state===s)):all
   if(!all.some(x=>x.state==='open'))return ''
-  const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa}
+  const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa,news87:thing==='styles'?sign33.charakter:sign33.wyglad}
   const note=x=>x.note||(x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.id==='ties'?(x.cost.length>1?'2 okazje':'1 okazja'):x.cost[0]?bolt51+'−'+x.cost[0]+'%':'Dom / drużyna')
   return '<div class="todo51 '+(all.length>4?'n5x64'+(Math.ceil(all.length/4)<Math.ceil(all.length/3)?' wide64':''):'n'+all.length+'x64')+'"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+(pic[x.id]||sign62[x.id]||sign33.charakter)+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
 }
@@ -79158,7 +79163,7 @@ function speechPanel39(stake){
 function joyPanel39(){
  if(!c.world)return ''
  const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0,news=at86?.new.joys||[]
- return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','','<span>'+now.gain+' · raz na mecz</span>')+
+ return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','cast24','<span>'+now.gain+' · raz na mecz</span>')+
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
   '<details'+(news.length?' open':'')+'><summary>Zmień cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
 }
@@ -80918,8 +80923,8 @@ root.onclick=e=>{
     return
   }
   else if(id==='todo51xnews87'){
-    page='profile';draw()
-    const at=root.querySelector('.part33 mark.tag68')?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
+    const where=firstNews91(c)[3];page='profile';draw()
+    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
     at?.scrollIntoView({block:at.id?'start':'center'});return
   }
   else if(id.startsWith('todo51x')){

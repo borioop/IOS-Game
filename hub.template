@@ -746,7 +746,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .joys39{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#29446a;border-top:1px solid #29446a}.joys39 button:last-child:nth-child(odd){grid-column:1/-1}
 .joys39 button{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:11px 12px 10px;min-height:124px;border:0;border-radius:0;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;text-shadow:0 1px 5px #000,0 0 2px #000}
 .joys39 button:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,#071330b0 58%,#061129f5 92%),var(--art) 80% var(--high,14%)/cover;filter:brightness(1.18)}
-.joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--lime)}.joys39 [aria-pressed=true] strong{color:var(--lime)}.joys39 button:disabled{opacity:1;color:#b9c8dd}.joys39 button:disabled:before{filter:grayscale(.85) brightness(.5)}
+.joys39 [aria-pressed=true]:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--lime);pointer-events:none}.joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 [aria-pressed=true] strong{color:var(--lime)}.joys39 button:disabled{opacity:1;color:#b9c8dd}.joys39 button:disabled:before{filter:grayscale(.85) brightness(.5)}
 /* v38: the dressing room, interviews and the public image */
 /* v66: whom the free evening goes to */
 .doors66{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.doors66.n2x66{grid-template-columns:1fr 1fr}
@@ -1123,9 +1123,11 @@ main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}main nav button,main
 .part33{container-type:normal}.head33 h2{font-size:34px}.head33 p{font-size:16px}
 /* Headings and wide things go across, everything else is a card of a column. */
 main>section>:is(.pano.major,.pano.minor,.banner,.clubNav,.jump33,.part33,.finalScore,.postAction,.shelf,.shelf52,.trophyCase,.titles43,h3,.primary),.part33>:is(.head33,.sub33,.shelf,.shop63,.studio88,.shirts48,#ufnosc64,.rail,.ties33,.room38,.life37,.primary){column-span:all}
-.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,.titles43,h3,.dares43,.paper,.traits20),.part33>.bars47,main>section>:is(.movement,.star63),.life37>:is(h3,.pano,.free37,.primary,.doors66,.room38,.solo37),main[data-page=contract]>section>:is(p,.row,.guide,button){column-span:all}
+.part33>:is(.legacy27,.sense50,.shelf52,.trophyCase,h3,.dares43,.paper,.traits20),.part33>.bars47,main>section>:is(.movement,.star63),.life37>:is(h3,.pano,.free37,.primary,.doors66,.room38,.solo37),main[data-page=contract]>section>:is(p,.row,.guide,button){column-span:all}
 .cols65{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0 16px;margin-bottom:14px}.cols65.trial65{align-items:start}.col65{display:flex;flex-direction:column;gap:14px;min-width:0}.col65>*{margin-block:0!important;flex:none}.col65>.grow65{flex:1 0 auto}.col65>.sub33+*{margin-top:-2px!important}
 .col65>.pano.grow65 .strip.art36{background-size:cover}
+/* v91: the title and the celebration side by side; opening one list moves nothing beside it */
+.pitch87 .part33 .col65>.titles43>.pano.cast24:first-child{min-height:153px}.cols65:has(:is(.titles43,.joy39)>details[open]){align-items:start}
 .col65>.grow65:has(>.pano:first-child){display:flex;flex-direction:column}.col65>.grow65>.pano:first-child{flex:1 0 auto;max-height:240px}
 .room38{display:grid;grid-template-columns:repeat(6,1fr)}.room38>*{grid-column:1/-1}.room38>.mate38{grid-column:span 3}.room38>.mate38:nth-of-type(5):last-of-type{grid-column:1/-1}
 .bars47{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}

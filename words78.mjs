@@ -19988,7 +19988,7 @@ Startelf ab
 Wie erkämpfst du dir einen Platz?
 Fähigkeiten im Spiel
 Wie entwickelst du deinen Spielstil?
-Figur, Titel und Torjubel
+Spieler, Titel und Torjubel
 Gehalt, Tore und Verträge
 Mindestens
 Ergebnis ab 2/3

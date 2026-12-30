@@ -30,6 +30,17 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   }
   await open({...structuredClone(base),report,stage:'report'});await look('raport')
   await open(base)
+  // v91: the title and the celebration stand side by side; a list opened in one moves nothing in the other, nor its own button.
+  await p.tap('nav [data-id=profile]');await p.waitForTimeout(200)
+  if(await p.locator('#part-wyglad .joy39').count()){
+   const pair=()=>p.evaluate(()=>['.titles43','.joy39'].map(q=>{const e=document.querySelector('#part-wyglad '+q),y=e.getBoundingClientRect().top;return {y,row:e.querySelector('summary').getBoundingClientRect().top-y,photo:e.querySelector('.pano').getBoundingClientRect().height,all:e.getBoundingClientRect().height}}))
+   const shut=await pair();assert.ok(Math.abs(shut[0].y-shut[1].y)<2,name+' side by side')
+   for(const i of [0,1]){
+    const flip=v=>p.evaluate(([i,v])=>{document.querySelectorAll('#part-wyglad :is(.titles43,.joy39)>details')[i].open=v},[i,v])
+    await flip(true);const now=await pair();for(const k of [0,1]){assert.ok(Math.abs(now[k].row-shut[k].row)<2&&Math.abs(now[k].photo-shut[k].photo)<2,name+' moves '+JSON.stringify([shut[k],now[k]]))}
+    assert.ok(Math.abs(now[1-i].all-shut[1-i].all)<2,name+' an empty card '+now[1-i].all);await flip(false)
+   }
+  }
   for(const id of ['club','profile','shop']){await p.tap('nav [data-id='+id+']');const n=await look(id);if(id!=='shop')assert.ok(n>=3,name+' '+id+' '+n)}
   // Every card is there once, and the page of a phone looks as if the tablet never was.
   await p.tap('nav [data-id=club]');await p.waitForTimeout(100);const wide=await cards(p)

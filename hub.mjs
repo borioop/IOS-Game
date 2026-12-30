@@ -394,17 +394,20 @@ function free85(p){
 // v51: the optional things of this round, one tap away from the first screen. The
 // strip goes away when nothing is left, so the shirt gets its place back.
 const bolt51='<svg viewBox="0 0 12 16" aria-hidden="true"><path fill="currentColor" d="M7 0L1 9H5L4 16L11 6H7Z"/></svg>'
+// v91: the news the tile names is the news it leads to.
+const news91=[['joys','Cieszynka','Nowa','.joy39'],['styles','Charakter','Nowy','.traits20'],['titles','Twój tytuł','Nowy','.titles43']]
+const firstNews91=p=>{const news=fresh86(p);return news91.find(([k])=>news[k].length)||[]}
 function todoStrip51(p){
   // v64: every matter has its own field in rows, nothing hides behind the edge.
   // What an advert or One Touch Pro opens again counts as well.
   // v87: a new celebration, style or title waits in the profile until the player has seen it.
-  const news=fresh86(p),[thing,name87,word87]=[['joys','Cieszynka','Nowa'],['styles','Charakter','Nowy'],['titles','Twój tytuł','Nowy']].find(([k])=>news[k].length)||[]
+  const [thing,name87,word87]=firstNews91(p)
   const now=todo51(p),order=['open','tired','done'],all=[...now,...wait62(p),...(thing?[{id:'news87',name:name87,note:word87,cost:[0],state:'open'}]:[])]
   const second=now.find(x=>x.id==='train'),free=free63()
   if(second?.state==='done'&&second62()&&p.energy>=18&&(free||!short46&&adverts.online()))Object.assign(second,{state:'open',note:free?'Drugi raz':'Za reklamę'})
   const list=all.length>3?order.flatMap(s=>all.filter(x=>x.state===s)):all
   if(!all.some(x=>x.state==='open'))return ''
-  const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa}
+  const pic={train:icon(1),ties:sign33.relacje,life:sign33.zycie,contract:sign33.umowa,news87:thing==='styles'?sign33.charakter:sign33.wyglad}
   const note=x=>x.note||(x.state==='done'?'Zrobione':x.state==='tired'?'Mało sił':x.id==='contract'?'Negocjuj':x.id==='ties'?(x.cost.length>1?'2 okazje':'1 okazja'):x.cost[0]?bolt51+'−'+x.cost[0]+'%':'Dom / drużyna')
   return '<div class="todo51 '+(all.length>4?'n5x64'+(Math.ceil(all.length/4)<Math.ceil(all.length/3)?' wide64':''):'n'+all.length+'x64')+'"><p><b>Przed meczem</b> · opcjonalnie</p><div>'+list.map(x=>btn('todo51x'+x.id,'<i aria-hidden="true">'+(pic[x.id]||sign62[x.id]||sign33.charakter)+'</i><strong>'+x.name+'</strong><small>'+note(x)+'</small>',x.state+'51')).join('')+'</div></div>'
 }
@@ -434,7 +437,7 @@ function speechPanel39(stake){
 function joyPanel39(){
  if(!c.world)return ''
  const j=joy39(c),now=chosen39(c),used=j.used[now.id]||0,news=at86?.new.joys||[]
- return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','','<span>'+now.gain+' · raz na mecz</span>')+
+ return '<section class="joy39">'+panorama(now.id,now.name,'Twoja cieszynka','cast24','<span>'+now.gain+' · raz na mecz</span>')+
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
   '<details'+(news.length?' open':'')+'><summary>Zmień cieszynkę <b>'+j.open.length+' / '+joys39.length+'</b></summary><div class="joys39">'+joys39.map((x,i)=>{const open=j.open.includes(x.id);return '<button type="button" data-id="joy'+i+'" class="'+art36(x.id)+'" aria-pressed="'+(x===now)+'" '+(open?'':'disabled')+'>'+(news.includes(x.id)&&x!==now?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span></button>'}).join('')+'</div></details></section>'
 }
@@ -2194,8 +2197,8 @@ root.onclick=e=>{
     return
   }
   else if(id==='todo51xnews87'){
-    page='profile';draw()
-    const at=root.querySelector('.part33 mark.tag68')?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
+    const where=firstNews91(c)[3];page='profile';draw()
+    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
     at?.scrollIntoView({block:at.id?'start':'center'});return
   }
   else if(id.startsWith('todo51x')){

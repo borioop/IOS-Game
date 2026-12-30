@@ -46,6 +46,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const one=structuredClone(news);one.seen86.joys.push('salto');one.seen86.styles=['Lider','Indywidualista'];one.titles43.open.push('Król strzelców');one.seen86.titles.push('Człowiek słowa')
   await load(one);assert.deepEqual(await lit(),['profile']);await p.tap('nav [data-id=profile]');assert.equal(await p.locator('mark.tag68').count(),1);await p.tap('.jump33 [data-part=wyglad]');await p.waitForTimeout(1100);await shot('daleki')
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('.titles43 mark').closest('button').getBoundingClientRect(),b=document.querySelector('.jump33').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return r.top>=b.bottom&&r.bottom<=n.top}),name+' the far title is in sight')
+  // 5. v91: two kinds of news at once. The tile of the locker room leads to the one it names.
+  for(const [q,change] of [['.joy39',c=>{c.seen86.styles=['Lider','Indywidualista']}],['.traits20',c=>{c.seen86.joys.push('salto')}]]){
+   const two=structuredClone(news);change(two);await load(two);await p.locator('[data-id=todo51xnews87]').tap();await p.waitForTimeout(900)
+   assert.ok(await p.locator('.titles43 mark').count(),name+' a title is new as well')
+   assert.ok(await p.evaluate(q=>{const r=document.querySelector(q+' mark.tag68').getBoundingClientRect();return r.top>0&&r.bottom<innerHeight},q),name+' the tile leads to '+q);await shot('kafel'+q.slice(1))
+  }
   await x.close()
  }))
  assert.deepEqual(errors,[]);await b.close();console.log('v86 ok')

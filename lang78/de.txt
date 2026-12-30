@@ -6492,7 +6492,7 @@ Pierwszy skład od|Startelf ab
 Jak wywalczyć miejsce?|Wie erkämpfst du dir einen Platz?
 Umiejętności meczowe|Fähigkeiten im Spiel
 Jak rozwijać styl gry?|Wie entwickelst du deinen Spielstil?
-Postać, tytuł i cieszynka|Figur, Titel und Torjubel
+Postać, tytuł i cieszynka|Spieler, Titel und Torjubel
 Pensja, gole i umowy|Gehalt, Tore und Verträge
 Minimum|Mindestens
 wynik od 2/3|Ergebnis ab 2/3
