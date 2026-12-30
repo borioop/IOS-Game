@@ -1,0 +1,33 @@
+# The whole game played in a real browser, every script *-smoke.cjs, spread over several computers.
+name: Browser checks
+on:
+  push:
+    paths: ['smokes/**', '.github/workflows/smokes.yml']
+permissions:
+  contents: read
+concurrency:
+  group: smokes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: The game
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q repo && cd repo
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin ${{ github.sha }} && git checkout -q FETCH_HEAD
+      - name: The browser
+        run: |
+          mkdir pw && cd pw && npm init -y >/dev/null && npm i --silent playwright@1.63.0
+          npx playwright install --with-deps chromium-headless-shell | tail -2
+          node -v; nproc; free -m | sed -n 2p
+      - name: Play
+        run: cd repo && NODE_PATH=$PWD/../pw/node_modules bash smokes/run.sh ${{ matrix.part }} 14
