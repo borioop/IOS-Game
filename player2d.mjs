@@ -10,7 +10,47 @@ function shade(hex,k){let own=shades.get(k);if(!own)shades.set(k,own=new Map());
 // Outline in a deep tone of the material: far away the kit keeps its colour.
 const edges88=new Map()
 function outline(hex,q){if(!q)return D;const tag=hex+q;let color=edges88.get(tag);if(color)return color;const v=parseInt(hex.slice(1),16);color='rgb('+[16,8,0].map((n,i)=>Math.round(lerp([11,23,46][i],(v>>n&255)*.42,q)))+')';if(edges88.size>=400)edges88.clear();edges88.set(tag,color);return color}
+// A canvas that keeps only one side of a straight edge: nx*x+ny*y>=d. It cuts the shapes
+// themselves, so the sleeve can come out from behind the shirt without a mask.
+class Knife{
+ constructor(c,nx,ny,d){this.c=c;this.edge=[nx,ny,d];this.held=[];this.runs=[]}
+ save(){this.held.push(this.edge);this.c.save()}
+ restore(){this.edge=this.held.pop();this.c.restore()}
+ translate(x,y){const [a,b,d]=this.edge;this.edge=[a,b,d-a*x-b*y];this.c.translate(x,y)}
+ rotate(r){const [a,b,d]=this.edge;this.edge=[a*cos(r)+b*sin(r),b*cos(r)-a*sin(r),d];this.c.rotate(r)}
+ scale(x,y){const [a,b,d]=this.edge;this.edge=[a*x,b*y,d];this.c.scale(x,y)}
+ set fillStyle(v){this.c.fillStyle=v}
+ set strokeStyle(v){this.c.strokeStyle=this.ink=v}
+ set lineWidth(v){this.c.lineWidth=this.wide=v}
+ set lineCap(v){this.c.lineCap=v}get lineCap(){return this.c.lineCap}
+ set globalAlpha(v){this.c.globalAlpha=v}get globalAlpha(){return this.c.globalAlpha}
+ set font(v){this.c.font=v}set textAlign(v){this.c.textAlign=v}set raw44(v){this.c.raw44=v}
+ createLinearGradient(...a){return this.c.createLinearGradient(...a)}
+ out([x,y]){const [a,b,d]=this.edge;return a*x+b*y-d}
+ beginPath(){this.runs=[]}
+ moveTo(x,y){this.runs.push([[x,y]])}
+ lineTo(x,y){this.runs.length?this.runs.at(-1).push([x,y]):this.moveTo(x,y)}
+ quadraticCurveTo(a,b,x,y){const from=this.runs.at(-1).at(-1);for(let i=1;i<6;i++){const t=i/5;this.lineTo(...mix(mix(from,[a,b],t),mix([a,b],[x,y],t),t))}}
+ ellipse(x,y,a,b,r,from,to){for(let i=0;i<=18;i++){const t=lerp(from,to,i/18),q=rot([a*cos(t),b*sin(t)],r);this.lineTo(x+q[0],y+q[1])}}
+ closePath(){const l=this.runs.at(-1);if(l)l.push(l[0])}
+ area(pts){const l=[];pts.forEach((p,i)=>{const o=pts[(i||pts.length)-1],u=this.out(o),v=this.out(p);if(u*v<0)l.push(mix(o,p,u/(u-v)));if(v>=0)l.push(p)});if(l.length>2){l.forEach(([x,y],i)=>i?this.c.lineTo(x,y):this.c.moveTo(x,y));this.c.closePath()}}
+ fill(){this.c.beginPath();for(const l of this.runs)this.area(l);this.c.fill()}
+ fillRect(x,y,w,h){this.c.beginPath();this.area([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);this.c.fill()}
+ stroke(){const c=this.c,w=this.wide/2;c.beginPath()
+  // A thick straight stroke is a body of its own: it is cut along the edge, not across the line.
+  if(w>2&&this.runs.length===1&&this.runs[0].length===2){
+   const [A,B]=this.runs[0],l=hypot(B[0]-A[0],B[1]-A[1]);if(l<.01)return
+   const u=[(B[0]-A[0])/l*w,(B[1]-A[1])/l*w],round=c.lineCap==='round',end=([x,y],k)=>round?Array.from({length:9},(_,i)=>{const t=i/8*PI,m=cos(t),n=sin(t);return [x+k*(u[1]*m+u[0]*n),y+k*(-u[0]*m+u[1]*n)]}):[[x+k*u[1],y-k*u[0]],[x-k*u[1],y+k*u[0]]]
+   this.area([...end(B,1),...end(A,-1)]);c.fillStyle=this.ink;c.fill();return
+  }
+  for(const l of this.runs)l.forEach((p,i)=>{const v=this.out(p);if(!i){if(v>=0)c.moveTo(...p);return}
+   const o=l[i-1],u=this.out(o);if(u<0&&v<0)return;const q=u*v<0?mix(o,p,u/(u-v)):null;if(u<0)c.moveTo(...q);c.lineTo(...(v<0?q:p))})
+  c.stroke()}
+ strokeText(t,x,y,m){if(this.out([x,y])>0)this.c.strokeText(t,x,y,m)}
+ fillText(t,x,y,m){if(this.out([x,y])>0)this.c.fillText(t,x,y,m)}
+}
 function tools(c){
+ function onto(other){c=other}
  function path(d,f,s,w=1){let p=d;if(typeof d==='string'){if(!cache.has(d))cache.set(d,new Path2D(d));p=cache.get(d)}
  if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}return p}
  // Paints the path that has just been drawn on the canvas itself.
@@ -19,10 +59,12 @@ function tools(c){
  function line(pts,s,w=1,f){c.beginPath();for(const [x,y] of pts)c.lineTo(x,y);if(f)c.closePath();inked(f,s,w)}
  // A surname is never a word to translate: raw44 tells the dictionary to leave it alone.
  function text(t,x,y,size,color,stroke,weight=2,font='B,Impact,sans-serif',limit=45){c.raw44=true;c.textAlign='center';c.font='900 '+size+'px '+font;if(stroke){c.lineWidth=weight;c.strokeStyle=stroke;c.strokeText(t,x,y,limit)}c.fillStyle=color;c.fillText(t,x,y,limit);c.raw44=false}
+ // Several strokes of one colour in one go.
+ function lines(list,s,w){c.beginPath();for(const l of list)l.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));inked(null,s,w)}
  function grad(x,y,u,v,...cols){const tag=x+'|'+y+'|'+u+'|'+v+cols;let g=fades90.get(tag);if(!g){if(fades90.size>=600)fades90.clear();g=c.createLinearGradient(x,y,u,v);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));fades90.set(tag,g)}return g}
  function at(x,y,r=0,s=1,t=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,t)}
  function restore(){c.restore()}
- return {inked,path,oval,line,text,grad,at,restore}
+ return {inked,path,oval,line,lines,text,grad,at,restore,onto}
 }
 export const moves=[
  ['idle','Gotowość',3.8],['run','Start i sprint',4.4],['dribble','Zwód i prowadzenie',3.2],['pass','Podanie',2.4],['drive','Mocny strzał',2.6],['curl','Strzał z rotacją',2.6],['loft','Podcięcie',2.5],['volley','Wolej',2.55],['header','Główka',2.4],['tackle','Wślizg',2.7],['miss','Po pudle',3.3],['tired','Zmęczenie',3.2],['hurt','Kontuzja',3.7],['catch','Chwyt',2.8],['parry','Parada',3.1],['tip','Nad poprzeczką',3.1],['punch','Piąstkowanie',2.8],['foot','Obrona nogą',2.55],
@@ -363,7 +405,7 @@ function crestShape(z,az){
  z.closePath()
 }
 export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
- const o={...looks,...appearance}, {inked,path,oval,line,grad,text,at,restore}=tools(c)
+ const o={...looks,...appearance}, {inked,path,oval,line,lines,grad,text,at,restore,onto}=tools(c)
  const {yaw,turn,neck,trunk,face,lean,roll,root,t,gk,mood}=p
  const fc=cos(yaw+turn),dir=sin(yaw+turn),sx=.59+.41*abs(fc),a=yaw+p.look,fx=sin(a),fz=cos(a)
  const shirt=gk?o.gkShirt||'#ff7339':o.shirt,trim=gk?'#302951':o.trim,kitDark=shade(shirt,-.55),pants=o.pants,skin=o.skin,shadow=shade(skin,-.34),highlight=shade(skin,.33),hair=o.hair
@@ -379,9 +421,9 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
       const wide=(r+R)*thick
       line([A,B],outline(base,q),wide+2.6)
       if(r===7.5){
-         line([A,B],skin,wide)
-         line([mix(A,B,.5),B],shirt,wide)
-         c.lineCap='butt';line([mix(A,B,.32),mix(A,B,.5)],shirt,wide);line([mix(A,B,.32),mix(A,B,.42)],trim,wide);c.lineCap='round'
+         // The thigh comes over the knee, so the skin needs no round end.
+         line([mix(A,B,.32),B],shirt,wide)
+         c.lineCap='butt';line([A,mix(A,B,.32)],skin,wide);line([mix(A,B,.32),mix(A,B,.42)],trim,wide);c.lineCap='round'
       }else{
          line([A,B],bright?base:shade(base,-.12),wide)
          if(r===10.4){c.lineCap='butt';line([B,mix(A,B,1.32)],trim,wide);if(mark)line([mix(A,B,.45),B],Y,wide);c.lineCap='round'}
@@ -454,15 +496,15 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    if(profile<.5){
       oval(0,3,7.4,6.35,grad(0,-4,0,9,boot,shade(boot,-.32)),D,1.55)
       line([[-4,6],[4,6]],D,1.4)
-      if(!far)for(let y of [0,2])line([[-3,y],[3,y]],D,.9)
+      if(!far)lines([0,2].map(y=>[[-3,y],[3,y]]),D,.9)
       restore();return
    }
    c.scale(.49+.51*min(1,abs(side)),1)
-   if(!far)for(let x of [-4,1,11,16])oval(x,8.1,1.65,1.75,D)
+   if(!far){c.beginPath();for(const x of [-4,1,11,16]){c.moveTo(x+1.65,8.1);c.ellipse(x,8.1,1.65,1.75,0,0,T)}inked(D)}
    path('M-6 -4 Q-1 -1 5 -4 L10 0 Q22 1 21 6 Q19 10 -6 8 Q-9 5 -6 -4Z',grad(0,-4,0,9,shade(boot,.34),boot,shade(boot,-.32)),dark,1.8)
    path('M-7 4 Q2 7 21 5 L20 8 L-6 8Z',D)
    if(!far)path('M-5 -2 L-2 -1 L-3 3 L-6 3Z',kitDark)
-   if(!far)for(let x=5;x<12;x+=3)line([[x,-2+(x-5)*.49],[x-3,2+(x-5)*.23]],D,1)
+   if(!far)lines([5,8,11].map(x=>[[x,-2+(x-5)*.49],[x-3,2+(x-5)*.23]]),D,1)
    restore()
    }
  }
@@ -504,12 +546,12 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
      c.translate(0,4)
      path('M-7 4 L-12 -4 Q-12 -9 -7 -6 L-6 -12 Q-6 -15 -3 -13 Q-1 -18 2 -14 Q5 -16 6 -12 Q10 -12 9 -7 L8 2 Q5 8 -7 4Z',W,D,1.9)
      path('M-5 -4 L5 -6 L4 1 L-3 2Z',Y)
-     for(let i of [-3,1,5])line([[i,-12],[i,-8]],'#71879f',.78)
+     lines([-3,1,5].map(i=>[[i,-12],[i,-8]]),'#71879f',.78)
      line([[-6,4],[6,4]],dark,3)
    }else{
      if(gesture==='finger') {line([[0,1],[0,-17]],dark,6.6);line([[0,1],[0,-17]],skin,4)}
      oval(0,0,6.1,gesture==='open'?8:6.4,far?skin:grad(-4,-4,4,4,highlight,skin,shadow),outline(skin,q),1.55+q)
-     if(!far){oval(-4,1,2.4,3.45,skin,shadow,.8,-.4);line([[0,3],[0,6]],shadow,.95);line([[3,2],[3,5]],shadow,.9)}
+     if(!far){oval(-4,1,2.4,3.45,skin,shadow,.8,-.4);lines([[[0,3],[0,6]],[[3,2],[3,5]]],shadow,.93)}
    }
    restore()
  }
@@ -519,11 +561,11 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    path(out,grad(-24,0,29,25,shade(shirt,.24),shirt,shade(shirt,-.37+.25*q)),outline(shirt,q),2.1+.7*q)
    // Every mark is cut to the shape of the shirt, so no mask is needed.
    let fl=sin(12*t)*p.speed*2
-   if(!q)for(let x=-25;x<30;x+=7){const e=abs(x+.5)>20;line(e?[[x,1],[x+fl*.1,11]]:[[x,-4.4],[x+fl,56.4]],'#061d5924',2)}
+   if(!q)lines([-25,-18,-11,-4,3,10,17,24].map(x=>abs(x+.5)>20?[[x,1],[x+fl*.1,11]]:[[x,-4.4],[x+fl,56.4]]),'#061d5924',2)
    path('M8 -6 L10 -6 Q23 -5 27 4 L26.6 3 L21.4 2 L8.3 -3.1 Q7 -4 8 -6Z M-8 -6 L-10 -6 Q-25 -5 -27 4 L-26.6 3 L-21.4 2 L-8.3 -3.1 Q-7 -4 -8 -6Z',trim)
    if(!far){
      path('M23 10 L15 34 L19 55 L21.4 56.5 L23 56 L20 48 L21 25 L24.9 11.5Z M-23 10 L-15 34 L-19 55 L-21.4 56.5 L-23 56 L-20 47 L-21 25 L-24.9 11.5Z','#02143655')
-     for(let s of S)line([[s*22.6,16.6],[s*18,37],[s*19,51]],trim,1.6)
+     lines(S.map(s=>[[s*22.6,16.6],[s*18,37],[s*19,51]]),trim,1.6)
    }
    if(o.pattern===0)path('M11 -6 L17 -4.6 L17 57.6 Q14 58.4 11 58.7Z M-3 -6 L3 -6 L3 59.4 Q0 59.6 -3 59.4Z M-11 -6 L-17 -4.8 L-17 57.6 Q-14 58.4 -11 58.7Z',trim)
    if(o.pattern===3)path('M0 -6 L10 -6 Q23 -5 27 4 L21 25 L20 48 L23 56 Q11.5 59.5 0 59.5Z',trim)
@@ -572,7 +614,7 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    const az=Math.atan2(fx,fz),proj=(v,r=23)=>r*sin(max(-PI/2,min(PI/2,az+v)))
    const nearEar=s=>cut===3?0:step(.1,.36,cos(az+s*1.62)) // it slides from the edge onto the side of the head
    for(let s of S){let g=nearEar(s)<1?step(.93,.18,s*fx):0
-     if(g>0){oval(s*22,5,6*g,7.6*g,skin,D,1.9);line([[s*24,4],[s*23,6]],D,.98)}
+     if(g>0){oval(s*22,5,6*g,7.6*g,skin,D,1.9);if(!far)line([[s*24,4],[s*23,6]],D,.98)}
    }
    path(skull,skin,outline(skin,q*.7),2.6)
 
@@ -678,19 +720,10 @@ export function drawPlayer(c,p,appearance={},light='day',heldBall=null){
    function reveal(coverage,draw){
      if(coverage<=0)return
      if(coverage>=1)return draw()
-     const sign=sin(yaw)>0?-1:1
-     const edge=trunk[0]+sign*(26*sx-75*coverage)
-     c.save()
-     c.beginPath()
-     c.moveTo(edge+sign*9,-178)
-     c.quadraticCurveTo(edge-sign*6,trunk[1]+4,edge,trunk[1]+22)
-     c.lineTo(edge-sign*5,130)
-     c.lineTo(sign*250,130)
-     c.lineTo(sign*250,-178)
-     c.closePath()
-     c.clip()
+     const sign=sin(yaw)>0?-1:1,edge=trunk[0]+sign*(26*sx-75*coverage),sheet=c
+     c=new Knife(sheet,sign,.03,sign*edge+.03*(trunk[1]+22));onto(c)
      draw()
-     restore()
+     onto(c=sheet)
    }
    function paint(l,over){
      const cuff=armFront(yaw,l.s,true)

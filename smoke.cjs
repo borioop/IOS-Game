@@ -149,7 +149,7 @@ const assert=require('node:assert/strict')
  // The keeper dives blind: a save can leave a rebound to finish.
  await settle()
  await next()
- await caption('uderz z woleja')
+ await caption('by uderzyć bokiem')
  await page.screenshot({path:'/tmp/volley.png'})
  await pull()
  assert.match(await page.innerText('body'),/./)

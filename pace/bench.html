@@ -65,6 +65,7 @@ const cuts={
  bezClip(){P.clip=()=>{}},
  bezGradientow(){P.createLinearGradient=flat;Object.defineProperty(P,'fillStyle',{...fs,set(v){fs.set.call(this,v?.addColorStop&&v.c?v.c:v)}})},
  bezObrysow(){P.stroke=()=>{}},
+ bezWypelnien(){P.fill=()=>{}},
  bezNapisow(){P.fillText=P.strokeText=()=>{}},
  bezObrazkow(){P.drawImage=()=>{}},
  bezZawodnikow(){window.nobody=true}
