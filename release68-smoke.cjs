@@ -3,7 +3,7 @@
 const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),fs=require('node:fs')
 ;(async()=>{
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
- const {career35,players35}=await import('./bot35.mjs'),{settle,resume,setup,absent,skip}=await import('./career.mjs'),{accept}=await import('./world.mjs'),{chooseStory}=await import('./stories.mjs'),{news68}=await import('./shop.mjs')
+ const {career35,players35}=await import('./bot35.mjs'),{settle,resume,setup,absent,skip}=await import('./career.mjs'),{accept}=await import('./world.mjs'),{chooseStory}=await import('./stories.mjs'),{news68}=await import('./shop.mjs'),{newDeals93}=await import('./sponsors93.mjs')
  const {c}=career35(players35.great,2,1)
  const shop=JSON.parse(JSON.stringify(c));Object.assign(shop,{stage:'hub',season:3,cash:9000,event:false});for(const k of ['report','scenes52','badgeNotice','story'])delete shop[k];delete shop.world.saga40.show
  const lato=JSON.parse(JSON.stringify(shop));lato.world.saga40.show=true
@@ -22,7 +22,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage['ot.szatnia.1.1'])),shot=n=>dir&&p.screenshot({path:dir+'/v68-'+n+'-'+lang+w+'.png'}),wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
   // 1. The shop names what opened this season and puts it first; a gift works at once.
   await load(shop);await p.locator('nav [data-id=shop]').first().tap();await p.waitForSelector('.fresh68');assert.ok(await wide())
-  const fresh=news68(shop).length;assert.ok(fresh>=3);assert.equal(await p.locator('.tag68').count(),fresh)
+  const fresh=news68(shop).length+newDeals93(shop).length;assert.ok(fresh>=3);assert.equal(await p.locator('.tag68').count(),fresh)
   if(lang==='en')assert.doesNotMatch(await p.locator('.fresh68').innerText(),/[ąćęłńśźż]/i)
   const gift=p.locator('[data-id=buyown68kuchnia]');await gift.scrollIntoViewIfNeeded();await shot('sklep');await gift.tap()
   assert.equal((await saved()).shop.life.kuchnia,true);const left=(await saved()).cash;assert.ok(left>=8550&&left<8600,'the price is taken, a medal may add a little: '+left);assert.ok(await gift.isDisabled());assert.equal(await p.locator('.tag68').count(),fresh-1)
