@@ -2172,7 +2172,7 @@ main.stage52{padding:0;background:#030819}.stage52>header,.stage52>nav,.stage52>
 .statue52{display:block;background:var(--art) center/cover}
 .shelf52{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin:10px 0 16px}.tile52{position:relative;margin:0;background:#081a3a;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.tile52 .statue52{width:100%;aspect-ratio:1}
 .tile52 figcaption{padding:8px 9px 10px;display:grid;gap:3px}.tile52 b{font:18px/1 B;text-transform:uppercase;overflow-wrap:anywhere}.tile52 span{font-size:13px;line-height:1.25;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}.tile52 small{font-size:13px;line-height:1.25;color:#b9c9e6}.tile52 em{position:absolute;right:0;top:0;font:21px/1 B;background:var(--lime);color:var(--ink);padding:5px 9px 4px 12px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
-html[lang=de] .tile52 b{font-size:17px;letter-spacing:-.25px;-webkit-hyphens:auto;hyphens:auto}html[lang=de] .tile52 figcaption{padding-inline:7px}
+html[lang=de] .tile52 b{font-size:17px;letter-spacing:-.25px;-webkit-hyphens:auto;hyphens:auto}html:is([lang=nl],[lang=it]) .tile52 b{-webkit-hyphens:auto;hyphens:auto}html[lang=de] .tile52 figcaption{padding-inline:7px}
 .dark52 .statue52{filter:grayscale(1) brightness(.32)}.dark52 b{color:#b9c9e6}.down52{border-left:4px solid var(--orange);padding-left:11px;font-weight:650}
 .names52{display:grid;margin:4px 0 14px}.names52>div{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #2a4675}.names52 .statue52{width:54px;height:54px;border-radius:8px;flex-shrink:0}.names52 small{display:block;font-size:14px;color:#b9c9e6}.names52 b{font-size:17px}.names52 .me52 b{color:var(--lime)}.vote52 b{color:var(--lime)}
 @media(max-height:700px){.scene52{padding-top:calc(env(safe-area-inset-top) + 16px);gap:10px}.head52 h1{font-size:42px}.score52>b{font-size:44px}.score52 svg{width:32px;height:35px}.foot52 h3{font-size:21px;margin:11px 0 7px}.picks52{gap:6px}.picks52 button{min-height:46px;padding:8px 12px;font-size:16px}.podium52 li{padding:6px 11px}.podium52 li:has(em) .club52,.podium52 li:has(em) .mark52{display:none}.podium52 em{font-size:29px}.podium52 strong{font-size:25px}.podium52{gap:5px}.gala52 .head52 h1{font-size:36px}}
@@ -60871,6 +60871,7 @@ Droga do {#}. gwiazdy|{1}. yıldıza doğru
 Do celu brakuje {#}|Hedefe {1} kaldı
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Haftanın üçüncü görevi ek olarak {1} ve çantana bir izotonik kazandırır.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|„{1}” krampon dahil. Yalnız bu çiftle oynanan maçlar ödenir.
+Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Maç sonunda moral {1}, en çok {2} seviyesine kadar
 {#}/8 finału|Son 16 turu
 Awans do {#}/8 finału|Son 16 turunda
@@ -67808,6 +67809,7 @@ Droga do {#}. gwiazdy|Menuju bintang ke-{1}
 Do celu brakuje {#}|Kurang {1} lagi
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Tugas ketiga pekan ini memberi tambahan {1} dan satu isotonik untuk tasmu.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Sepatu „{1}” termasuk. Hanya laga dengan sepatu ini yang dibayar.
+Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Semangat {1} setelah laga, sampai level {2}
 {#}/8 finału|16 besar
 Awans do {#}/8 finału|Lolos ke 16 besar
@@ -77409,7 +77411,7 @@ const winners52=(winners,name)=>'<div class="names52">'+Object.entries(winners).
 const greats=c=>[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],[home83(c),RegExp('^'+home83(c))],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
 function trophyRoom52(c,season){
  // v83: a cup won with the country belongs to the country, not to the club of that season.
- const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa /.test(h)?land:a.team)])))
+ const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa |Liga Reprezentacji|Liga Ameryki Północnej/.test(h)?land:a.team)])))
  const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label)
  const missing=greats(c).filter(([,test])=>!all.some(([h])=>test.test(h)))
  const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)

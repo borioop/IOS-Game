@@ -63,7 +63,7 @@ export const winners52=(winners,name)=>'<div class="names52">'+Object.entries(wi
 const greats=c=>[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],[home83(c),RegExp('^'+home83(c))],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
 export function trophyRoom52(c,season){
  // v83: a cup won with the country belongs to the country, not to the club of that season.
- const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa /.test(h)?land:a.team)])))
+ const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa |Liga Reprezentacji|Liga Ameryki Północnej/.test(h)?land:a.team)])))
  const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label)
  const missing=greats(c).filter(([,test])=>!all.some(([h])=>test.test(h)))
  const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)

@@ -121,6 +121,8 @@ test('v83: the score bar shows the letters known from television, no two countri
 test('v83: a cup won with the country shows the country, a cup of the club shows the club',()=>{
  const c=make('Senegal');c.archive=[{season:2,team:'Koziołki Poznań',honors:['Mistrzostwa Afryki','Puchar kraju · Polska']}]
  const room=trophyRoom52(c,s=>'Sezon '+s);assert.match(room,/Mistrzostwa Afryki<\/b><small>Sezon 2 · Senegal</);assert.match(room,/Sezon 2 · Koziołki Poznań</)
+ // v89: so do the leagues of the national teams, and the awards won in them.
+ for(const h of ['Liga Reprezentacji · A','Liga Ameryki Północnej · A','Król strzelców · Liga Reprezentacji']){c.archive=[{season:3,team:'Koziołki Poznań',honors:[h]}];const r=trophyRoom52(c,s=>'Sezon '+s);assert.match(r,/Sezon 3 · Senegal</,h);assert.doesNotMatch(r,/Koziołki/)}
 })
 test('v83: a Polish phone starts in Polish, every other unknown one in English',()=>{
  const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8')

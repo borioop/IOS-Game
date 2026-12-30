@@ -679,6 +679,7 @@ fory|keunggulan
 Drużyna +7, morale|Tim +7, semangat
 Bez kary|Tanpa hukuman
 Trybuna|Tribun
+Derby|Derbi
 Derby są nasze|Derbi milik kita
 Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|Penabuh drum di barisan depan cuma minta satu hal: tahun ini kota memakai warna kalian.
 Gol lub asysta w wygranych derbach|Gol atau assist di derbi yang dimenangi

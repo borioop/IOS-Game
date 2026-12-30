@@ -679,6 +679,7 @@ fory|avans
 Drużyna +7, morale|Takım +7, moral
 Bez kary|Ceza yok
 Trybuna|Tribün
+Derby|Derbi
 Derby są nasze|Derbi bizim
 Bębniarz z pierwszego rzędu prosi tylko o jedno: żeby w tym roku miasto nosiło wasze kolory.|Ön sıradaki davulcunun tek isteği var: bu yıl şehir sizin renklerinizi giysin.
 Gol lub asysta w wygranych derbach|Kazanılan derbilerde gol veya asist

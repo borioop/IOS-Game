@@ -47441,6 +47441,7 @@ Droga do {#}. gwiazdy|{1}. yıldıza doğru
 Do celu brakuje {#}|Hedefe {1} kaldı
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Haftanın üçüncü görevi ek olarak {1} ve çantana bir izotonik kazandırır.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|„{1}” krampon dahil. Yalnız bu çiftle oynanan maçlar ödenir.
+Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Maç sonunda moral {1}, en çok {2} seviyesine kadar
 {#}/8 finału|Son 16 turu
 Awans do {#}/8 finału|Son 16 turunda
@@ -54378,6 +54379,7 @@ Droga do {#}. gwiazdy|Menuju bintang ke-{1}
 Do celu brakuje {#}|Kurang {1} lagi
 Trzecie zadanie w tygodniu daje dodatkowo {} i izotonik do torby.|Tugas ketiga pekan ini memberi tambahan {1} dan satu isotonik untuk tasmu.
 Buty „{}” w pakiecie. Płatne tylko mecze w tej parze.|Sepatu „{1}” termasuk. Hanya laga dengan sepatu ini yang dibayar.
+Derby|Derbi
 Morale {#} po meczu, do poziomu {#}|Semangat {1} setelah laga, sampai level {2}
 {#}/8 finału|16 besar
 Awans do {#}/8 finału|Lolos ke 16 besar
