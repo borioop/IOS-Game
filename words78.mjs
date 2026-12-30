@@ -37760,7 +37760,7 @@ Knot
 Hanenkam
 Kaal
 Geen baard
-Stoppelbaard
+Stoppels
 Baard en snor
 Baard
 Snor

@@ -14,9 +14,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const other=structuredClone(base);other.name='Adam Demir';other.look48={cut:0,beard:1,ink:[]}
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  const text={pl:{note:/^Zmiany widać na boisku\. Wygląd nie daje przewagi, a tatuaż zostaje na zawsze\.$/,tabs:['fryzura','kolor','zarost','tatuaże']},de:{note:/^Die Änderungen siehst du auf dem Platz\..+für immer\.$/,tabs:['frisur','farbe','bart','tattoos']}}
- await Promise.all([[390,844,'pl'],[320,568,'de'],[320,568,'pl'],[390,844,'de']].map(async([width,height,lang])=>{
+ await Promise.all([[390,844,'pl',47,34],[320,568,'de',20,0],[320,568,'pl',20,0],[390,844,'de',47,34]].map(async([width,height,lang,top,bottom])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?2:1}),p=await x.newPage(),name=lang+width
   p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(name+' '+e.message))
+  // The strips that a phone without a button keeps free at the top and at the bottom.
+  const cdp=await x.newCDPSession(p),glass=async(w,h,top,bottom)=>{await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top,bottom,left:0,right:0}});await p.setViewportSize({width:w,height:h});await p.waitForTimeout(120)}
+  await glass(width,height,top,bottom)
   let missing=''
   await p.route('http://game.test/**',r=>{
    const f=decodeURIComponent(new URL(r.request().url()).pathname).slice(1)||'index.html',type=types[f.split('.').pop()],file=path.join(__dirname,'ios/Web',f)
@@ -52,6 +55,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
     for(const e of document.querySelectorAll('.picks88 span'))for(const m of e.firstChild.data.matchAll(/\S+/g)){const r=document.createRange();r.setStart(e.firstChild,m.index);r.setEnd(e.firstChild,m.index+m[0].length);if(new Set([...r.getClientRects()].map(q=>Math.round(q.top))).size>1)out.push('torn '+m[0])}
     return out}),[],name+' '+k)
   }
+  // What he tried on has to be paid for, so the button stands above the menu on every phone.
+  for(const [w,h,t,b] of height>800?[[375,812,50,34],[393,852,59,34],[402,874,62,34],[430,932,59,34],[440,956,62,34],[360,800,32,0],[width,height,top,bottom]]:[[375,667,20,0],[360,740,24,0],[412,732,24,0],[width,height,top,bottom]]){
+   await glass(w,h,t,b)
+   for(const k of ['cut','ink']){await tab(k);await pick(0);const free=await p.evaluate(()=>{scrollTo(0,0);const [a,n]=['[data-tool=apply]','nav'].map(e=>document.querySelector(e).getBoundingClientRect());return n.top-a.bottom});assert.ok(free>=8,name+' '+w+'x'+h+' '+k+' '+free);await p.tap('[data-tool=reset]')}
+  }
   // 2. The sentence about looks and tattoos, in the language of the player; no Polish name of a button.
   assert.match((await p.locator('.controls88 small').innerText()).trim(),text[lang].note)
   if(lang!=='pl')assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.studio88 [aria-label],.studio88 button')].map(e=>e.ariaLabel||e.innerText).filter(t=>/Obróć|Zbliż|Cofnij|Podgląd|Kolor|Zarost|Zmian|Zastosuj|Tatua|[ąęłńśźż]/i.test(t))),[])
@@ -59,7 +67,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const zoom=p.locator('[data-tool=zoom]'),far=await zoom.getAttribute('aria-label');await zoom.tap();assert.notEqual(await zoom.getAttribute('aria-label'),far);assert.equal(await zoom.getAttribute('aria-pressed'),null);await shot('zblizenie');await zoom.tap();assert.equal(await zoom.getAttribute('aria-label'),far)
 
   // 3. A look that was only tried on stays through another tab and a message of Game Center.
-  await tab('cut');await pick(2);await tab('ink');await pick(2);await shot('tatuaz')
+  const word=()=>p.locator('.studio88 [role=status]').innerText()
+  await tab('ink');const forever=await word();await tab('cut');await pick(2);await tab('ink');assert.notEqual(await word(),forever,'only a haircut is to be paid for');await pick(2);assert.equal(await word(),forever);await shot('tatuaz')
   const cash=(await saved()).cash,cost=barber48(base)+tattoo48(base),draft=await on()
   assert.deepEqual(draft,{tab:'ink',tiles:[2],apply:true,reset:true})
   await go('club');await go('profile');assert.deepEqual(await on(),draft,name+' after another tab')
@@ -91,6 +100,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.tap('[data-id=settings]');await p.locator('[data-id=slot3]').tap();await p.waitForSelector('.appearance')
   const face=()=>p.evaluate(()=>{const c=document.querySelector('.appearance canvas'),r=c.getBoundingClientRect();return {picture:c.toDataURL(),place:[r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()}}),faces=[await face()]
   await p.evaluate(()=>{printed.length=0})
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.appearance label,.chips48 label')].map(e=>e.getBoundingClientRect()).filter(r=>r.width<43.9||r.height<43.9).length),0,name+' every colour fits a finger')
   for(const [k,i] of [['cut',4],['beard',2],['hair',3],['skin',4],['cut',5]]){await p.locator('[name='+k+']').nth(i).evaluate(e=>e.click());faces.push(await face())}
   assert.equal(new Set(faces.map(f=>f.picture)).size,6,name+' every choice is seen');assert.equal(new Set(faces.map(f=>f.place)).size,1,'the portrait keeps its place');assert.deepEqual(await p.evaluate(()=>printed),[]);await shot('kreator')
 

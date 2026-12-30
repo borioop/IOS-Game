@@ -3889,7 +3889,7 @@ Kok|Knot
 Irokez|Hanenkam
 Na łyso|Kaal
 Gładko|Geen baard
-Kilkudniowy|Stoppelbaard
+Kilkudniowy|Stoppels
 Broda i wąsy|Baard en snor
 Broda|Baard
 Wąsy|Snor

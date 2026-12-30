@@ -1014,7 +1014,7 @@ root.addEventListener('change',e=>{
   if(e.target.matches('.tongue78')){
     try{store().setItem('ot.lang',JSON.stringify(e.target.value))}catch{unavailable=true}
     const y=stay65()
-    speak44();draw();y();root.querySelector('.picker:has(+.tongue78)')?.focus({preventScroll:true});return
+    speak44();draw();y();root.querySelector('.tongue78')?.previousElementSibling?.focus({preventScroll:true});return
   }
   const form=e.target.form
   if(form&&/^(skin|hair|cut|beard)$/.test(e.target.name))bust89(form)
@@ -1825,7 +1825,7 @@ function draw(){
   }
   root.dataset.page=page
   root.classList.add('pitch87')
-  const studio=root.querySelector('[data-studio88]'),debut=root.querySelector('form:has(.appearance)')
+  const studio=root.querySelector('[data-studio88]'),debut=root.querySelector('.appearance')?.closest('form')
   if(studio)stopStudio88=setupStudio88(studio)
   if(debut)bust89(debut)
   // VoiceOver goes to the title of a new page instead of losing its place.

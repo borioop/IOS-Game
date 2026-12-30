@@ -233,11 +233,13 @@ summary[class^=shot]~.row:last-child{padding-bottom:14px}
 .appearance canvas{display:block;width:100%;aspect-ratio:90/114;max-height:140px;object-fit:contain}
 .appearance fieldset{margin:0 0 6px;padding:0;border:none;min-width:0;display:grid;grid-template-columns:repeat(6,1fr)}
 .appearance legend{font:18px B;text-transform:uppercase;color:white}
-.appearance label{position:relative;display:grid;place-items:center;cursor:pointer;margin:0;height:40px}
+.appearance label{position:relative;display:grid;place-items:center;cursor:pointer;margin:0;height:44px}
 .appearance input{position:absolute;inset:0;opacity:0;margin:0;min-height:0;height:100%;padding:0}
 .appearance span{width:min(6.6vw,29px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #ffffff50,inset 0 2px 4px #ffffff26}
 .appearance input:checked+span{outline:3px solid var(--lime);outline-offset:2px}
 .appearance input:focus-visible+span{border:3px solid white}
+/* Six colours in one line are too narrow for a finger here: two lines, and a larger portrait. */
+@media(max-width:419px),(min-width:900px) and (min-height:560px) and (orientation:landscape){.appearance{grid-template-columns:42% 1fr}.appearance canvas{max-height:180px}.appearance fieldset{grid-template-columns:repeat(3,1fr)}.appearance legend{grid-column:1/-1}.appearance span{width:32px}}
 .offerLeague{margin:6px 0 8px;padding-left:10px;border-left:3px solid var(--lime);font-weight:700;color:var(--lime)}.offerLeague small{display:block;font-weight:500;margin-top:3px}.offer svg{flex-shrink:0}
 .banner.photo.debut{aspect-ratio:2.35;margin-inline:-16px}
 .banner.photo.debut:before{inset:0;transform:none;aspect-ratio:auto;background:url(data:image/webp;base64,ASSET(academy.webp)) 0% 99.8%/201% 302%}

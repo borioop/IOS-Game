@@ -133,8 +133,10 @@ export function coin44(t,keep=x=>x){
  if(state.coin==='PLN'&&state.lang==='pl')return t
  const g=grammar78[state.lang]
  const [sign,rate]=coins44[state.coin]
- return euro88(t,g,keep).replace(/([+−-]?)(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ]?(mln )?zł/g,(_,plus,n,mln)=>{
-  const v=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate
+ return euro88(t,g,keep).replace(/([+−-]?)(\d[\d\u00a0\u202f ]*(?:,\d+)?)[\u00a0\u202f ]?(mln )?zł/g,(_,plus,n,mln,at,all)=>{
+  let v=Number(n.replace(/[\u00a0\u202f ]/g,'').replace(',','.'))*rate
+  // What is missing is never nothing: 1 zł short is 1 €, not 0 €.
+  if(/(Brakuje|Need) $/.test(all.slice(0,at)))v=Math.max(1,v)
   if(g)return keep(plus+g.money(v,mln,sign))
   const text=v.toLocaleString(state.lang==='pl'?'pl-PL':'en-GB',{maximumFractionDigits:mln?1:0})+(mln?state.lang==='pl'?' mln':'M':'')
   return plus+(state.lang==='pl'||sign==='zł'?text+' '+sign:sign+text)

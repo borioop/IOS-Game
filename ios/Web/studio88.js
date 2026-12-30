@@ -885,8 +885,8 @@ function mount(el,{player,choices,price,cashLabel,apply,balance,available,memo={
    for(const [i,tile] of [...picks.children].entries()){
      if(key==='hair')break
      const g=plain89(tile.querySelector('canvas').getContext('2d')),ink=key==='ink'
-     const [x,y,size]=ink?[[-33,117,43],[33,118,46],[0,166,43],[15,45,54]][i]:[0,197,72]
-     const opt=ink?{...model,ink:[i]}:{...model,[key]:i}
+     const [x,y,size]=ink?[[-33,117,43],[33,118,46],[0,161,30],[3,45,54]][i]:[0,199,78]
+     const opt=ink?{...model,ink:[i]}:{...model,[key]:i,shirt:'#66768d',trim:'#66768d',pattern:0}
      g.translate(96,72);g.scale(144/size,144/size);g.translate(-x,y)
      drawPlayer(g,pose('idle',still89(0,model.number),{yaw:ink?0:.19}),opt,'night')
    }
@@ -906,7 +906,7 @@ function mount(el,{player,choices,price,cashLabel,apply,balance,available,memo={
    ok.disabled=!changes.length||due||!available()
    reset.hidden=!changes.length
    ok.textContent=changes.length?'Zastosuj · '+cashLabel(cost):'Zmiana · '+cashLabel(price(key))
-   get('[role=status]').textContent=!available()?'Zmiany poza meczem':due?'Brakuje '+cashLabel(cost-balance()):newInk||key==='ink'?'Tatuaż na stałe':changes.length?'Zmiany · '+changes.length:key==='hair'?colors[choices.hair.indexOf(model.hair)]||'Kolor włosów':choices[key][model[key]]
+   get('[role=status]').textContent=!available()?'Zmiany poza meczem':due?'Brakuje '+cashLabel(cost-balance()):newInk||key==='ink'&&!changes.length?'Tatuaż na stałe':changes.length?'Zmiany · '+changes.length:key==='hair'?colors[choices.hair.indexOf(model.hair)]||'Kolor włosów':choices[key][model[key]]
    refresh()
  }
  picks.onscroll=()=>{memo.at=picks.scrollLeft}

@@ -26,9 +26,10 @@ const assert=require('node:assert/strict')
  for(let i=0;i<3;i++){
   await p.mouse.move(195,600);await p.mouse.down()
   await p.mouse.move(195,140,{steps:10});await p.mouse.up()
-  // The game also moves on by itself, so do not chase the button.
+  // A finger on the button. The next swipe waits until this attempt is over: an early one was lost.
   const next=duel.locator('#next')
-  await next.waitFor({timeout:30000});await next.evaluate(b=>b.click(),null,{timeout:3000}).catch(()=>{})
+  await next.waitFor({timeout:30000});const box=await next.boundingBox();if(box)await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+  await next.waitFor({state:'hidden',timeout:30000})
  }
  await p.waitForSelector('[data-id="drill1"]')
  await p.evaluate(()=>{

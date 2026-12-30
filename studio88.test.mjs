@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import {fitting88,portrait,plain89,still89} from './studio88.mjs'
 import {pose,drawPlayer} from './player2d.mjs'
 import {wake88,spawn,createFx} from './fx.mjs'
 import {cuts48,beards48,inks48,barber48,tattoo48,style48} from './look48.mjs'
-import {set44,watch44} from './lang44.mjs'
+import {set44,watch44,say44} from './lang44.mjs'
 
 test('Existing looks only, private draft, permanent ink and exact cost including rounding',()=>{
  const player={cut:2,beard:1,hair:'#111111',ink:[1]}
@@ -110,4 +110,14 @@ test('v89: a surname or a number on a shirt is not translated, any other text of
  c.raw44=true;for(const k of ['fillText','strokeText','measureText'])c[k]('Profil',0,0)
  c.raw44=false;c.fillText('Profil',0,0);set44('pl')
  assert.deepEqual(drawn,['Profile','Profile','Profile','Profil','Profil','Profil','Profile'])
+})
+test('v89: a script never asks for :has(), an Android phone with an older WebView (100 to 104) stops there',()=>{
+ for(const f of readdirSync(new URL('.',import.meta.url)))if(/^\w+\.mjs$/.test(f))assert.doesNotMatch(readFileSync(new URL(f,import.meta.url),'utf8'),/(querySelector(All)?|closest|matches)\([^)]*:has\(/,f)
+})
+test('v89: what is missing is never nothing, also in a coin that is worth more',()=>{
+ for(const [lang,coin,text] of [['pl','PLN','Brakuje 1 zł'],['pl','EUR','Brakuje 1 €'],['en','GBP','£1'],['de','EUR','Fehlt noch: 1 €'],['tr','USD','1']]){
+  set44(lang,coin);const t=say44('Brakuje 1 zł').replace(/[\u00a0\u202f]/g,' ');assert.ok(t.includes(text),lang+' '+t);assert.doesNotMatch(t,/(^|\D)0(\D|$)/)
+ }
+ // A real price is not rounded up, and a larger sum stays exact.
+ set44('de','EUR');assert.match(say44('Zastosuj · 1750 zł'),/438/);assert.match(say44('Brakuje 1750 zł'),/438/);set44('pl')
 })
