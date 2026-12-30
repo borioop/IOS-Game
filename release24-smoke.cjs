@@ -11,7 +11,7 @@ const fs=require('node:fs')
  window.live24=()=>({replayAt,score:state.score.slice(),shot:{...state.strike24},phase:state.phase})
  window.test24=()=>{
    feed=null;feedBox.hidden=true;document.body.classList.remove('feeding')
-   const s=create(0)
+   const s=Object.assign(create(0),{matchSeed:123,index:0,limit:12,entry:0})
    s.weather=climate(123,1)
    s.venue='village'
    s.defenders=[];s.mates=[];s.players=[s.hero,s.keeper]
