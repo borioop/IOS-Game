@@ -20,6 +20,10 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const open=async c=>{await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(l);localStorage['ot.asked57']='1';localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang]);await p.reload();await p.waitForSelector('nav [data-id=club]')}
   const t=p.locator('.rewardToast'),page=id=>p.locator('nav [data-id='+id+']').tap()
   await p.goto('http://game.test/')
+  // v96: morale has the middle tile of the dressing room and leads to its card.
+  await open({...c,morale:34});const tiles=p.locator('.gauges67 button');assert.deepEqual(await tiles.evaluateAll(l=>l.map(e=>e.dataset.id)),['gauge67joy','gauge67morale','gauge67style']);assert.equal(await tiles.nth(1).locator('small.low67').count(),1)
+  assert.match(await tiles.nth(1).innerText(),/34/);assert.ok(await tiles.evaluateAll(l=>l.every(e=>[...e.children].every(x=>x.scrollWidth<=x.clientWidth+1))),name+' tile cut');await shot('dom')
+  await tiles.nth(1).tap();const mood=p.locator('.mood95');await mood.waitFor();assert.match(await mood.innerText(),/34/)
   // The notice goes with the player from page to page and leads to its medal.
   await open({...c,badgeNotice:[medal.title]});await t.waitFor();await p.waitForTimeout(450);const box=await t.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.height>=44,name+JSON.stringify(box))
   // The tap and the look are one step: a busy computer may need longer between two of them than the notice stays.

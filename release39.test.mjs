@@ -49,12 +49,13 @@ test('the effect comes once per match and only after a goal',()=>{
  const c=fresh('cisza');roundJoy39(c,goal,away);assert.equal(c.ties[2],53)
  roundJoy39(c,goal,league);assert.equal(c.ties[2],51)
 })
-test('a jump into the stands costs a card, the fourth one a match',()=>{
- const c=player();c.ties=[50,50,50,0,0];c.joy39={pick:'skok-w-trybuny',open:['skok-w-trybuny'],used:{}};c.health={bans:{},yellow:0};c.log=[]
- for(let i=0;i<3;i++)roundJoy39(c,goal,league)
- assert.equal(c.health.yellow,3)
- roundJoy39(c,goal,{home:true,t:{kind:'cup'}});assert.equal(c.health.yellow,3)
- roundJoy39(c,goal,league);assert.equal(c.health.yellow,0);assert.equal(c.health.bans.league,1)
+test('v96: no celebration brings a card, also after many jumps into the stands',()=>{
+ for(const x of joys39){
+  const c=player();c.ties=[50,50,50,0,0];c.joy39={pick:x.id,open:joys39.map(x=>x.id),used:{}};c.health={bans:{},yellow:2};c.log=[]
+  for(let i=0;i<9;i++)roundJoy39(c,goal,league)
+  assert.equal(c.health.yellow,2,x.id);assert.deepEqual(c.health.bans,{});assert.ok(!c.log.some(s=>/kartk/i.test(s)));assert.doesNotMatch(x.gain,/kartk/i)
+ }
+ const c=player();c.ties=[50,50,50,0,0];c.joy39={pick:'skok-w-trybuny',open:['skok-w-trybuny'],used:{}};c.log=[];roundJoy39(c,goal,league);assert.equal(c.ties[2],54)
 })
 test('a repeated celebration becomes a signature',()=>{
  const c=player();c.ties=[50,50,50,0,0];c.log=[];c.joy39={pick:'slizg',open:['slizg'],used:{slizg:signature39-1}}

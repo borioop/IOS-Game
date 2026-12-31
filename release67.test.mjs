@@ -59,11 +59,10 @@ test('v67: in the open field the ring on the grass is where the chip drops',()=>
 })
 
 // ---- the dressing room and the profile
-import {rookie,sign,bench,trustNeeded31} from './career.mjs'
+import {rookie,sign} from './career.mjs'
 import {kin37} from './kin37.mjs'
-import {top54} from './risk54.mjs'
 import {lifestyle,part68} from './shop.mjs'
-import {gauges67,joy67,bonds67,spot67} from './gauge67.mjs'
+import {gauges67,joy67,bonds67} from './gauge67.mjs'
 const make=()=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:0,tests:[]});sign(c,0);c.event=false;c.energy=100;return c}
 test('v67: the gauges sum up what the career already knows',()=>{
  const c=make();c.ties=[30,60,50,0,40];Object.assign(kin37(c),{family:70,friend:20})
@@ -71,11 +70,10 @@ test('v67: the gauges sum up what the career already knows',()=>{
  kin37(c).friend=90;assert.equal(joy67(c).weak,'Trener');assert.equal(joy67(c).part,'relacje')
  // The partner counts from the day she is there.
  c.life={...c.life,since:1};c.ties[3]=10;assert.equal(bonds67(c).length,7);assert.equal(joy67(c).weak,'Partnerka')
- // The place in the squad says the same as the button that starts the match.
- for(const trust of [12,30,44,58,70,90]){c.ties[0]=trust;const s=spot67(c);if(s.word!=='Trybuny')assert.equal(s.word==='Ławka',!!bench(c),trust+' '+s.word);assert.equal(s.value,Math.min(100,Math.round(100*trust/top54(trustNeeded31(c)))))}
- const [joy,spot,style]=gauges67(c);assert.deepEqual([joy.id,spot.id,style.id],['joy','spot','style']);assert.equal(style.value,part68(c))
+ // v96: morale has the middle tile, the place in the squad stands before the match.
+ for(const m of [0,39,40,100]){c.morale=m;const g=gauges67(c);assert.deepEqual(g.map(x=>x.id),['joy','morale','style']);assert.equal(g[1].value,m);assert.equal(g[1].text,m+'%');assert.equal(g[1].low,m<40);assert.equal(g[1].part,'relacje');assert.equal(g[2].value,part68(c))}
  assert.deepEqual(gauges67({ties:[0,0,0,0,0]}),[],'the academy has no gauges')
- // Neither the form nor the morale came back, and nothing leads to the shop of money.
+ // The form did not come back, and nothing leads to the shop of money.
  const hub=file('hub.mjs'),row=hub.slice(hub.indexOf('function readiness('),hub.indexOf('function lockerArt('))
- assert.doesNotMatch(row,/morale|form\b|account63/);assert.match(hub,/function energy67\(p\)\{[\s\S]{0,400}btn\('sip'/)
+ assert.doesNotMatch(row,/form\b|account63/);assert.match(hub,/function energy67\(p\)\{[\s\S]{0,400}btn\('sip'/)
 })
