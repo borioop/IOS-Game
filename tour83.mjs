@@ -29,6 +29,13 @@ export function weeks83(n,later){
  const free=all.concat(more).sort((a,b)=>a-b)
  return Array.from({length:n},(_,i)=>free[Math.round(i*(free.length-1)/(n-1))])
 }
+// v95: the weeks of a league with a rule of its own: so many matches before the winter, the last
+// day of autumn, the first of spring, days in midweek that help and days that stay free.
+const even90=(list,n)=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/Math.max(1,n-1))])
+export function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,extra=[],skip=[]}={}){
+ const half=(later,n)=>even90(Array.from({length:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n)
+ return [...half(0,autumn),...half(1,total-autumn)]
+}
 export const cups83={world:'Mistrzostwa świata',EU:'Mistrzostwa Europy',SA:'Mistrzostwa Ameryki Południowej',NA:'Mistrzostwa Ameryki Północnej',AF:'Mistrzostwa Afryki',AS:'Mistrzostwa Azji',OC:'Mistrzostwa Oceanii'}
 // The first match of every championship in the calendar of a season.
 export const opens83={world:506,EU:508,SA:508,NA:520,AF:524,AS:234,OC:548}

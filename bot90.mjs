@@ -91,7 +91,7 @@ export function play(g,o={},at){
 // Checks every rule of the leagues, cups, play-offs, Europe and the calendar while the bot plays.
 // Only for a copy with the countries of v90. fail(text) hears about everything that is wrong.
 export function checker(g,fail,o={}){
-  const {leagues,rules90,reserve90,cups90,rounds90,upper90,places90,isClub90,world90}=g.hub.lands90,{team,standings,divisions}=g
+  const {leagues,rules90,reserve90,apart90,rounds90,places90,slice90,seats90,wide90,world90}=g.hub.lands90,{team,standings,places95}=g
   const days=new Map();let season=0,full=false,before=null,seasons=0,kept=null,sizes=[],opened=0
   const open=c=>{days.clear();season=c.season;for(const [d,i] of c.world.calendar)(days.get(i)||days.set(i,[]).get(i)).push(d)}
   const see=(name,c)=>{
@@ -106,13 +106,16 @@ export function checker(g,fail,o={}){
         if(ids.some(id=>g.teamData[id][3]!==(g.lands90||g.hub.lands90.lands)[leagues[d][1]]))say('a foreign club in '+leagues[d][0])})
       const all=w.divisions.flat();if(new Set(all).size!==all.length)say('a club twice')
       w.divisions.forEach((ids,d)=>{if(leagues[d][2]===1&&ids.some(reserve90))say('reserve on top')})
-      if(!first&&before&&before.length===n)w.divisions.forEach((ids,d)=>{
-        // Exactly as many clubs move as the rule says.
-        const up=upper90(d);if(up<0||d<21)return
+      if(!first&&before&&before.length===n)leagues.forEach(([,land,level],d)=>{
+        // Exactly as many clubs move as the rules say, over every border of a country.
+        const lows=leagues.flatMap((l,i)=>l[1]===land&&l[2]===level?[i]:[])
+        if(d<21||level===1||lows[0]!==d)return
         // A bankrupt club changes places with one from the level below, on top of the rule, even one that has just gone down.
-        if(Object.entries(w.saga40?.clubs||{}).some(([id,x])=>x.kind==='upadlosc'&&x.since===c.season&&g.teamData[id][3]===g.teamData[ids[0]][3]))return
-        const moved=before[d].filter(id=>ids.indexOf(id)<0&&w.divisions[up].includes(id)).length,down=before[up].filter(id=>w.divisions[d].includes(id)).length
-        if(moved!==down||moved<rules90[d].up||moved>rules90[d].up+(rules90[d].bar?1:0))say('moves '+leagues[d][0]+' '+moved+' '+down)
+        if(Object.entries(w.saga40?.clubs||{}).some(([id,x])=>x.kind==='upadlosc'&&x.since===c.season&&g.teamData[id][3]===g.teamData[w.divisions[d][0]][3]))return
+        const up=leagues.findIndex(l=>l[1]===land&&l[2]===level-1),low=lows.flatMap(i=>w.divisions[i])
+        const moved=lows.flatMap(i=>before[i]).filter(id=>w.divisions[up].includes(id)).length,down=before[up].filter(id=>low.includes(id)).length
+        const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&b.prize!=='down'||b.d===up&&b.prize==='down').length
+        if(moved!==down||moved<sure||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
       })
       if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==(full?g.hub.lands90.lands.length:6))say('coeff '+w.coeff)
       for(const [d,ids] of w.divisions.entries())for(const id of ids)if(!(w.power[id]>0)||w.rosters[id]?.length!==11&&w.rosters[id]?.length!==(w.rosters[0]||[]).length)say('power or roster '+team(id)+' '+w.power[id]+' '+w.rosters[id]?.length)
@@ -130,39 +133,44 @@ export function checker(g,fail,o={}){
     w.events.forEach((e,i)=>{
       const known=days.get(i)||[],all=e.kind==='league'?rounds90(e):e.play90?e.play90.length:known.length,dates=[...Array(Math.max(0,all-known.length)).fill(null),...known]
       if(e.kind==='league'){
-        const n=e.ids.length/2,half=rounds90(e)/2,split=e.rule90?.split
-        if(e.games.length!==n*rounds90(e))say('rounds '+e.name+' '+e.games.length)
-        if(known.length===all&&dates[Math.ceil(half)-1]!==230)say('first half '+e.name+' '+dates[Math.ceil(half)-1])
-        const home={},meet={}
-        e.games.forEach(([a,b],k)=>{put(a,dates[Math.floor(k/n)],e);put(b,dates[Math.floor(k/n)],e);home[a]=(home[a]||0)+1;const m=meet[[a,b].sort((x,y)=>x-y).join('-')]??={n:0,h:{}};m.n++;m.h[a]=(m.h[a]||0)+1})
-        for(let k=0;k<e.games.length;k+=n)if(new Set(e.games.slice(k,k+n).flatMap(x=>x.slice(0,2))).size!==2*n)say('a club twice in a round '+e.name)
-        const off=e.ids.map(id=>Math.abs((home[id]||0)-half));if(Math.max(...off)>(split?1:0))say('home '+e.name+' '+off.join(' '))
-        const times=rounds90(e)/(e.ids.length-1)
+        const weeks=rounds90(e),split=e.rule90?.split,rounds=Array.from({length:weeks},(_,k)=>slice90(e,k))
+        if(rounds.flat().length!==e.games.length)say('rounds '+e.name+' '+e.games.length)
+        if(known.length===weeks&&known.filter(d=>d<=230).length!==(e.rule90?.weeks?.autumn??Math.ceil(weeks/2)))say('autumn '+e.name)
+        const home={},all={},meet={}
+        rounds.forEach((list,k)=>{
+          if(new Set(list.flatMap(x=>x.slice(0,2))).size!==2*list.length)say('a club twice in a round '+e.name)
+          for(const [a,b] of list){put(a,dates[k],e);put(b,dates[k],e);home[a]=(home[a]||0)+1;for(const id of [a,b])all[id]=(all[id]||0)+1;const m=meet[[a,b].sort((x,y)=>x-y).join('-')]??={n:0,h:{}};m.n++;m.h[a]=(m.h[a]||0)+1}
+        })
+        if(rounds.at(-1).length!==rounds[0].length&&!split?.merge)say('last day '+e.name)
+        const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split?1:.5))say('home '+e.name+' '+off.join(' '))
+        const times=weeks/(e.ids.length-1+e.ids.length%2)
         if(!split)for(const [k,m] of Object.entries(meet))if(m.n!==times||Object.values(m.h).some(x=>x!==times/2))say('meetings '+e.name+' '+k)
-        if(split){
-          const top=standings(e).slice(0,split.parts[0]),bad=Object.entries(meet).filter(([k,m])=>{const [a,b]=k.split('-').map(Number),same=top.includes(a)===top.includes(b);return m.n!==(same?4:3)})
-          if(bad.length)say('meetings after the split '+bad.length)
-          if(JSON.stringify([...e.parts90[0]].sort())!==JSON.stringify([...top].sort()))say('the lower part overtook')
-          o.split?.(e,off.filter(x=>x).length,Object.values(meet).filter(m=>m.n===4&&Object.values(m.h).includes(3)).length)
+        if(split&&!split.merge){
+          const [first,...low]=e.parts90,table=standings(e),part=id=>e.parts90.findIndex(ids=>ids.includes(Number(id)))
+          if(first.some(id=>table.indexOf(id)>=first.length))say('the lower part overtook '+e.name)
+          const want=Object.entries(all).filter(([id,n])=>n!==split.after+(split.parts[part(id)][1]??weeks-split.after));if(want.length)say('matches '+e.name)
+          o.split?.(e,off.filter(x=>x>=1).length,Object.values(meet).filter(m=>m.n===4&&Object.values(m.h).includes(3)).length)
         }
+        if(split?.merge&&e.parts90?.length===2&&(e.ids.length!==14||e.parts90[0].some(id=>standings(e).indexOf(id)>7)))say('joint group '+e.name)
       }
       if(e.play90){
         let k=0;const seen=new Set()
         e.play90.forEach((n,r)=>{for(let j=0;j<n/2;j++){const x=e.games[k++];if(!x)return say('cup short '+e.name);for(const id of x.slice(0,2)){put(id,dates[r],e);if(j>=0&&seen.has(id+'/'+r))say('twice in a round '+e.name);seen.add(id+'/'+r)}}})
         if(k!==e.games.length||e.winner==null)say('ladder '+e.name)
-        if(e.ids.some(reserve90))say('reserve in a cup')
+        if(e.ids.some(id=>reserve90(id)||apart90(id)))say('reserve in a cup')
         const last=e.games.at(-1);if(!last.slice(0,2).includes(e.winner))say('winner '+e.name)
       }else if(e.kind==='cup'){}
       if(e.bar90){
         if(e.winner==null)say('no winner '+e.name)
-        if(e.ids.some(reserve90))say('reserve in play-offs')
-        const n=e.bar90.play.reduce((a,b)=>a+b,0)/2*e.bar90.legs;if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
-        const rival=standings(w.events[e.upper])[e.bar90.rival-1];if(!e.games.some(x=>x.includes(rival)))say('the club from above did not play')
+        if(e.bar90.prize!=='down'&&e.ids.some((id,i)=>e.bar90.seats[i][0]!==e.upper&&reserve90(id)))say('reserve in play-offs')
+        const n=e.bar90.play.reduce((a,n,i)=>a+n/2*e.bar90.legs[i],0);if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
+        if(new Set(e.ids).size!==e.bar90.seats.length||e.ids.some(id=>id==null||!e.games.some(x=>x.includes(id))))say('a seat did not play '+e.name)
       }
       if(e.kind==='playoff'&&e.winner==null)say('no winner '+e.name)
     })
     if(w.entries.some(x=>x.length!==36||new Set(x).size!==36||x.some(id=>id==null))||new Set(w.entries.flat()).size!==108)say('entries')
-    if(kept&&full)g.hub.lands90.lands.slice(6).forEach((land,i)=>{
+    if(wide90(w)){if(w.entries.flat().some(apart90)||w.entries.flat().some(reserve90))say('who may not play in Europe')}
+    else if(kept&&full)g.hub.lands90.lands.slice(6).forEach((land,i)=>{
       // Who won a European cup goes up to the better one, as before: his country then has a place moved.
       if(w.events.some(e=>e.kind==='world'&&g.teamData[e.winner]?.[3]===land))return
       w.entries.forEach((x,k)=>{const n=x.filter(id=>g.teamData[id][3]===land).length;if(n!==places90(6+i)[k])say('European places '+land+' '+n)})

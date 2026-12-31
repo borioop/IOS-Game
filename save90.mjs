@@ -138,7 +138,7 @@ function named(r,cache,rosters,season,clubOf){
 function* fixtures(e){
  const {ids,rule90,late90,draw27}=e
  if(e.kind==='league'){
-  const a=ids.length%2?[...ids,-1]:ids,half=a.length-1,after=late90?rule90.split.after:Infinity
+  const a=ids.length%2?[-1,...ids]:ids,half=a.length-1,after=late90?rule90.split.after:Infinity
   for(let k=0;half>0;k++){
    if(k>=after){
     if(!late90[k-after])return

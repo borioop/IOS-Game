@@ -1,7 +1,8 @@
 // v88: a final is played on neutral ground. The cup of a country has one stadium for
 // ever, a European final another city every spring, the way the federations plan it.
 // No venue has a name here: a city and its seats say enough.
-import {leagues,cups90} from './lands90.mjs'
+import {teams} from './season26.mjs'
+import {leagues,cups90,step90,teams90,firstClub90} from './lands90.mjs'
 // The domestic cups, in the order of the six countries: city, country, seats. The cups of
 // v90 have their final in the plan of the country, under the full name of the cup.
 const home88={
@@ -20,7 +21,7 @@ const local88={
  Madryt:/^Madrid/,Monachium:/^München/,Barcelona:/^Barcelona/,Londyn:/^(North |South |West )?London|^(Putney|Lea Valley|Greenwich|Bromley)/,Rzym:/^Roma/,Lizbona:/^Lisboa/,
  Paryż:/^Paris/,Stambuł:/^İstanbul/,Mediolan:/^Milano/,Berlin:/^Berlin/,Cardiff:/^Cardiff/,Budapeszt:/^Budapest/,Frankfurt:/^Frankfurt/,Belgrad:/^Beograd/,Bilbao:/^Bilbao/,
  Warszawa:/Warszawa/,Glasgow:/^Glasgow/,Lyon:/^Lyon/,Ateny:/^(Athina|Pireas)/,Baku:/^Baku/,Rotterdam:/^Rotterdam/,Gelsenkirchen:/^Gelsenkirchen/,Turyn:/^Torino/,Wrocław:/Wrocław/,
- Kopenhaga:/^(København|Farum)/,Praga:/^Praha/,Porto:/^Porto/,Zagrzeb:/^Zagreb/,Lipsk:/^Leipzig/,Bratysława:/^Bratislava/,Tbilisi:/^Tbilisi/
+ Kopenhaga:/^(København|Farum)/,Praga:/^Praha/,Porto:/^Porto/,Zagrzeb:/^Zagreb/,Lipsk:/^Leipzig/,Bratysława:/^Bratislava/,Tbilisi:/^Tbilisi/,Bukareszt:/^(București|Voluntari|Popești|Chiajna)/,Dublin:/^(Dublin|Inchicore|Tallaght|Dún Laoghaire)/,Sztokholm:/^(Stockholm|Solna|Bromma)/,Wiedeń:/^(Wien|Floridsdorf|Favoriten)/,Oslo:/^Oslo/
 }
 export const cities88=[...new Set([...Object.values(home88),...europe88.flat()].map(v=>v[0]))]
 // The biggest ground of the countries that host a tournament outside Europe.
@@ -30,19 +31,34 @@ export const seats88={'Arabia Saudyjska':92000,USA:82500,Argentyna:85018,Austral
 const cups88=['Liga Elity','Puchar Kontynentu','Puchar Odkrywców']
 // One tie left, and it settles the trophy. English play-offs end in the capital as well.
 export function final88(t){
- if(!t||t.pairs?.length!==1)return false
- if(t.kind==='playoff')return !!t.four&&t.round>0&&leagues[t.d]?.[1]===1
- return (t.kind==='cup'||t.kind==='world')&&t.alive?.length===2&&t.round>=(t.phase||0)
+ if(!t?.pairs?.length)return false
+ // v95: the last match of some play-offs is a single one on neutral ground.
+ if(t.bar90)return !!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
+ if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // The league cup of Portugal ends in one town: the semi-finals and the final.
+ const town=t.kind==='cup'&&cups90.find(c=>c.name===t.name)?.neutral
+ if(town&&t.alive?.length<=town)return true
+ return (t.kind==='cup'||t.kind==='world')&&t.pairs.length===1&&t.alive?.length===2&&t.round>=(t.phase||0)
 }
 // v90: the stadium of a final can be the ground of a club. When that club plays in it,
 // it is at home, and only the other side is a guest.
 export const hosted90=t=>final88(t)&&t.kind==='cup'&&cups90.some(c=>c.name===t.name&&t.pairs[0].includes(c.final[3]))
 export const nobody90=t=>final88(t)&&!hosted90(t)
+const name88=id=>(teams[id]||teams90[id-firstClub90])[0]
 const place=([city,country,capacity])=>({city,country,capacity})
+const spares=cup=>cup.spare?.map(x=>({...x,for:x.for.map(name88),local:x.local.map(name88)}))
 // The city of a club final. The European one is never the city of a finalist.
 export function arena88(t,season,names=[]){
- const cup=cups88.indexOf(t.name)
- if(t.kind!=='world'||cup<0)return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
+ const cup=t.name==='Superpuchar Elity'?2:cups88.indexOf(t.name)
+ // v95: another town when a finalist would be at home, unless its opponent lives in the spare one.
+ const spare=(row,list)=>place(list?.find(x=>names.some(n=>x.for.includes(n))&&!names.some(n=>x.local.includes(n)))?.at||row)
+ if(t.bar90){
+  const {arena}=t.bar90,own=cups90.find(c=>c.land===leagues[t.d][1])
+  return arena?place(names.some(n=>new RegExp(arena[1].when).test(n))?arena[1].at:arena[0]):spare(own.final,spares(own))
+ }
+ const own=cups90.find(c=>c.name===t.name)
+ if(own)return spare(own.final,spares(own))
+ if(cup<0||t.kind!=='world'&&t.name!=='Superpuchar Elity')return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
  const list=europe88[cup],free=v=>!names.some(n=>local88[v[0]]?.test(n))
  const from=season<=3?season-1:3+(season-4)%(list.length-3)
  // The substitute comes from the other half of the list, so no city has two finals in a row.

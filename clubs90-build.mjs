@@ -13,68 +13,170 @@ const plan=process.argv[2],json=f=>JSON.parse(readFileSync(plan+'/'+f,'utf8')),c
 //  coeff: strength of the country in Europe, on the scale of world.coeff (England 19, Poland 7)
 //  money: how rich the clubs are, how keen to buy, how firm to sell, share of the lower levels,
 //         record fee of every level in millions of euros, smallest record of a club of every level
-//  steps: how many clubs play in every round of the play-offs, seed: the order in which they
-//         come in. 0 is the club from above, 1 the first of the places that play.
+//  board: the word on the board of an academy, pay: how wages compare with the first six countries
+//  rules: up and down of every level, rounds before a split, the parts [clubs, rounds] of a split.
+//         zip: the lower parts take every second place. halve: points are halved. merge: the best of
+//         both groups play on together, zero: from nothing.
+//  bars:  the play-offs. A seat is [level, group, place], in the order in which clubs come in.
+//         play: how many clubs play in every step, legs: over how many matches.
+//         prize: tie - the winner plays above and the loser below, up - the winner takes a free
+//         place, down - the loser goes down. turn: the clubs from above change places every second year.
+//  weeks: matches before the winter, the last day of autumn, the first of spring, days in midweek.
+//  axis:  towns in the order in which the third level is cut into two groups.
 //  dates: the days of a cup. Not on a day of a league, of Europe or of the national teams.
 // The names of the footballers are in names90.mjs.
+// Nine of the old guests: the game has had another number so far. p and s are the new ones.
+const changes={'Salzburg Festspiel':{p:75},'Linz Donauhafen':{p:74},'Graz Uhrturm':{p:72},'Lugano Riva':{p:74},'Craiova Olteni':{p:74},
+ 'Bodø Nordlys':{more:1},'Stavanger Fjord':{more:1},'Bergen Brygge':{more:1},'Lillestrøm Sag':{more:1},'Mjällby Fyr':{s:6000},'Saint-Gilles Tram':{s:9400}}
+const cities={Berno:'Bern'}
+const tie=(above,below,more)=>({seats:[above,below],play:[2],legs:[2],prize:'tie',...more})
+const sixes={rounds:22,split:{after:22,parts:[[6,10],[6,10]]}}
+const north={autumn:15,to:190,from:360,extra:[145,405,425,445,455]},danish={autumn:17,to:205,from:320,extra:[45,145]},alpine={autumn:16,to:220,from:280,skip:[440]},jan={from:260}
 const own=[
- {code:'NL',coeff:12,money:{rich:.3,keen:.92,firm:.95,share:[1,.4,.15],book:[31,2.5,.1],least:[.8,.1,.01]},
-  steps:{2:{play:[4,2,2],seed:[1,4,2,3,0]}},
+ {code:'NL',coeff:11,money:{rich:.3,keen:.92,firm:.95,share:[1,.4,.15],book:[31,2.5,.1],least:[.8,.1,.01]},
+  rules:{1:{down:2},2:{up:2,down:2},3:{up:2}},
+  bars:[{seats:[[2,0,3],[2,0,6],[2,0,4],[2,0,5],[1,0,16]],play:[4,2,2],legs:[2,2,2],prize:'tie'}],
   dates:[[136,216,266,296,346,416]]},
- {code:'SC',coeff:8,money:{rich:.28,keen:.85,firm:.85,share:[1,.4,.15],book:[13,1,.1],least:[.3,.05,.01]},
+ {code:'SC',coeff:6,money:{rich:.28,keen:.85,firm:.85,share:[1,.4,.15],book:[13,1,.1],least:[.3,.05,.01]},
   // 2: the third meets the fourth, the winner the second, then the club from above.
   // 3: the club from above plays from the first round, against the fourth.
-  steps:{2:{play:[2,2,2],seed:[2,3,1,0]},3:{play:[4,2],seed:[0,3,1,2]}},
-  dates:[[46,186,266,346,416,464],[16,36,56,126,156,216]]}
+  rules:{1:{down:1,rounds:33,split:{after:33,parts:[[6,5],[6,5]]}},2:{up:1,down:1,rounds:36},3:{up:1,rounds:36}},
+  bars:[{seats:[[2,0,9],[3,0,4],[3,0,2],[3,0,3]],play:[4,2],legs:[2,2],prize:'tie'},{seats:[[2,0,3],[2,0,4],[2,0,2],[1,0,11]],play:[2,2,2],legs:[2,2,2],prize:'tie'}],
+  dates:[[46,186,266,346,416,464],[16,36,56,126,156,216]]},
+ {code:'TR',coeff:9,board:'AKADEMİ',money:{rich:.7,keen:1.05,firm:.8,share:[1,.4,.15],book:[75,4,.4],least:[1.2,.15,.02]},
+  rules:{1:{down:3,weeks:jan},2:{up:2,down:4,weeks:{...jan,autumn:18}},3:{up:1,weeks:jan}},
+  bars:[...[0,1].map(g=>({seats:[[3,g,2],[3,g,5],[3,g,3],[3,g,4]],play:[4,2],legs:[2,1],neutral:1,prize:'up'})),
+   {seats:[[2,0,4],[2,0,7],[2,0,5],[2,0,6],[2,0,3]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'up'}],
+  dates:[[15,45,135,195,285,405,465]]},
+ {code:'PT',coeff:12,pay:.7,board:'ACADEMIA',money:{rich:.22,keen:.9,firm:1.02,share:[1,.4,.15],book:[32,1.5,.1],least:[.5,.08,.01]},
+  rules:{1:{down:2},2:{up:2,down:2},3:{up:[2,0],rounds:18,split:{after:18,merge:4,zero:1,parts:[[8,14],[6,10]]},weeks:{autumn:18,from:300}}},
+  bars:[tie([2,0,16],[3,0,3]),tie([1,0,16],[2,0,3])],
+  dates:[[25,145,225,305,405,465],[15,45,55,135,205,265,285]],
+  axis:'Viana,Chaves,Braga,Barcelos,Fafe,Guimarães,Famalicão,Póvoa,Vizela,Moreira,Vila das Aves,Felgueiras,Vila do Conde,Trofa,Paços,Amarante,Penafiel,Paredes,Leça,Matosinhos,Marco,Porto,Lourosa,São João,Feira,Arouca,Azeméis,Viseu,Tondela,Covilhã,Coimbra,Cernache,Leiria,Caldas,Santarém,Torres,Mafra,Alverca,Amadora,Lisboa,Estoril,Évora,Loulé,Portimão,Faro,Ponta,Funchal'},
+ {code:'BE',coeff:10,board:'ACADEMY',money:{rich:.24,keen:.92,firm:.95,share:[1,.4,.12],book:[17,1.2,.05],least:[.5,.08,.01]},
+  rules:{1:{down:2,weeks:jan},2:{up:1,down:2,rounds:30,weeks:jan},3:{up:1,weeks:jan}},
+  bars:[{seats:[[2,0,2],[2,0,5],[2,0,3],[2,0,4]],play:[4,2],legs:[2,2],prize:'up'}],
+  dates:[[45,145,205,265,305,465]],
+  axis:'Roeselare,Izegem,Harelbeke,Kortrijk,Waregem,Knokke,Brugge,Zelzate,Gent,Merelbeke,Lokeren,Beveren,Antwerpen,Hoogstraten,Houtvenne,Westerlo,Heist,Lier,Mechelen,Dessel,Lommel,Tessenderlo,Genk,Hasselt,Bilzen,Maasmechelen,Sint-Truiden,Tienen,Leuven,Denderleeuw,Bruxelles,Molenbeek,Saint-Gilles,Tubize,Eupen,Liège,Seraing,Meux,Charleroi,La Louvière,Boussu,Mons,Flénu,Onhaye,Rochefort,Habay,Virton'},
+ {code:'AT',coeff:6,board:'AKADEMIE',money:{rich:.42,keen:.88,firm:.92,share:[1,.3,.08],book:[15,.6,.03],least:[.3,.05,.005]},
+  rules:{1:{down:1,...sixes,weeks:alpine},2:{up:1,down:2,weeks:alpine},3:{up:1,weeks:alpine}},bars:[],
+  dates:[[25,55,135,285,405,438]],
+  axis:'Floridsdorf,Wien,Favoriten,Marchfeld,Leobendorf,Mödling,Traiskirchen,Parndorf,Mattersburg,Gloggnitz,Oberwart,Krems,Horn,St. Pölten,Hartberg,Lafnitz,Gleisdorf,Graz,Kapfenberg,Voitsberg,Deutschlandsberg,Wolfsberg,Klagenfurt,Amstetten,Steyr,Linz,Bad Leonfelden,Wels,Bad Schallerbach,Gurten,Ried,Seekirchen,Salzburg,Hallein,Saalfelden,Velden,Kitzbühel,Kufstein,Zillertal,Schwaz,Wattens,Innsbruck,Imst,Dornbirn,Hohenems,Lustenau,Altach,Wolfurt,Bregenz'},
+ {code:'CH',coeff:6,board:'ACADEMY',money:{rich:.27,keen:.85,firm:.88,share:[1,.35,.1],book:[8,.5,.03],least:[.3,.05,.005]},
+  rules:{1:{down:1,rounds:33,split:{after:33,parts:[[6,5],[6,5]]},weeks:{autumn:18,from:270}},2:{up:1,down:1,rounds:36,weeks:{autumn:18,from:290}},3:{up:1,weeks:{autumn:18,from:310}}},
+  bars:[tie([1,0,11],[2,0,2])],
+  dates:[[25,55,145,305,405,465]]},
+ {code:'DK',coeff:7,board:'AKADEMI',money:{rich:.2,keen:.88,firm:.92,share:[1,.35,.1],book:[9,.6,.03],least:[.25,.05,.005]},
+  rules:{1:{down:2,...sixes,weeks:danish},2:{up:2,down:2,...sixes,weeks:danish},3:{up:2,...sixes,weeks:danish}},bars:[],
+  dates:[[25,55,135,195,405,445]]},
+ {code:'SE',coeff:6,board:'AKADEMI',money:{rich:.14,keen:.82,firm:.8,share:[1,.4,.12],book:[3.4,.4,.02],least:[.15,.03,.005]},
+  rules:{1:{down:2,weeks:north},2:{up:2,down:2,weeks:north},3:{up:1,weeks:north}},
+  bars:[tie([2,0,13],[3,0,2],{turn:1}),tie([2,0,14],[3,1,2],{turn:1}),{seats:[[2,0,3],[2,0,4],[1,0,14]],play:[2,2],legs:[2,2],prize:'tie'}],
+  dates:[[25,45,135,345,355,465]],
+  axis:'Piteå,Umeå,Östersund,Sundsvall,Gävle,Sandviken,Borlänge,Uppsala,Enköping,Märsta,Västerås,Järfälla,Sollentuna,Stocksund,Bromma,Solna,Stockholm,Karlstad,Eskilstuna,Örebro,Degerfors,Södertälje,Norrköping,Skövde,Uddevalla,Trollhättan,Ljungskile,Åtvidaberg,Jönköping,Borås,Göteborg,Värnamo,Varberg,Tvååker,Falkenberg,Växjö,Halmstad,Kalmar,Laholm,Ängelholm,Hässleholm,Helsingborg,Kristianstad,Mjällby,Landskrona,Lund,Malmö,Trelleborg'},
+ {code:'NO',coeff:7,board:'AKADEMI',money:{rich:.08,keen:.84,firm:.85,share:[1,.4,.12],book:[5,.3,.02],least:[.1,.02,.005]},
+  rules:{1:{down:2,weeks:north},2:{up:2,down:2,weeks:north},3:{up:1,weeks:{...north,autumn:13,extra:[405,445]}}},
+  bars:[{seats:[[3,0,2],[3,1,2],[2,0,14]],play:[2,2],legs:[2,2],prize:'tie',name:'Baraż · Liga Norweska 3'},
+   {seats:[[2,0,3],[2,0,6],[2,0,4],[2,0,5],[1,0,14]],play:[4,2,2],legs:[2,2,2],prize:'tie'}],
+  dates:[[25,45,135,345,355,465]],
+  axis:'Grimstad,Arendal,Kristiansand,Egersund,Bryne,Sandnes,Stavanger,Haugesund,Straume,Bergen,Osøyro,Sogndal,Ulsteinvik,Brattvåg,Ålesund,Molde,Kristiansund,Porsgrunn,Skien,Notodden,Sandefjord,Tønsberg,Halden,Fredrikstad,Sarpsborg,Mjøndalen,Drammen,Moss,Hønefoss,Ski ,Bærum,Oslo,Lørenskog,Strømmen,Lillestrøm,Jessheim,Eidsvoll,Kongsvinger,Hamar,Raufoss,Trondheim,Ranheim,Stjørdal,Levanger,Mo i Rana,Bodø,Tromsø'},
+ {code:'RO',coeff:5,board:'ACADEMIE',money:{rich:.15,keen:.78,firm:.68,share:[1,.3,.08],book:[3,.3,.02],least:[.1,.02,.005]},
+  rules:{1:{down:2,rounds:30,split:{after:30,parts:[[6,10],[10,9]],halve:1},weeks:{autumn:20,extra:[45,145],from:270}},
+   2:{up:2,down:4,rounds:21,split:{after:21,parts:[[6,10],[8,7],[8,7]],zip:1},weeks:{autumn:18,from:340}},3:{up:2,weeks:{from:300}}},
+  bars:[{seats:[[3,0,3],[3,1,3]],play:[2],legs:[2],prize:'up',name:'Baraż · Liga Rumuńska 3'},
+   tie([1,0,14],[2,0,3]),tie([1,0,13],[2,0,4],{name:'Baraż 2 · Liga Rumuńska 2'}),{seats:[[2,0,17],[2,0,18]],play:[2],legs:[2],prize:'down',name:'Baraż o utrzymanie · Liga Rumuńska 2'}],
+  dates:[[15,55,135,205,345,425,455]],
+  axis:'Suceava,Botoșani,Iași,Piatra,Vaslui,Bacău,Onești,Adjud,Galați,Constanța,Cernavodă,Călărași,Slobozia,Buzău,București,Voluntari,Afumați,Ștefănești,Popești,Chiajna,Mogoșoaia,Clinceni,Giurgiu,Alexandria,Ploiești,Breaza,Moreni,Târgoviște,Pitești,Slatina,Craiova,Râmnicu,Târgu Jiu,Severin,Zărnești,Brașov,Covasna,Harghita,Gheorgheni,Sibiu,Șelimbăr,Mediaș,Blaj,Alba,Târgu Mureș,Petroșani,Hunedoara,Reșița,Timișoara,Dumbrăvița,Arad,Pecica,Cluj,Dej,Bistrița,Zalău,Baia,Satu,Oradea,Beiuș'},
+ {code:'IE',coeff:2,pay:.8,board:'ACADEMY',money:{rich:.06,keen:.7,firm:.6,share:[1,.4,.15],book:[.4,.05,.01],least:[.03,.01,.005]},
+  rules:{1:{down:1,rounds:36},2:{up:1,down:0,rounds:36},3:{up:0}},
+  // The last match is played in Dublin, or in Cork when a club from Dublin is in it.
+  bars:[tie([2,0,10],[3,0,1]),{seats:[[2,0,2],[2,0,5],[2,0,3],[2,0,4],[1,0,9]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'tie',arena:[['Dublin','Irlandia',9400],{when:'^(Dublin|Inchicore)',at:['Cork','Irlandia',7485]}]}],
+  dates:[[25,55,145,285,405,465]]}
 ]
 const first=692,clubs=[],lands=[]
 const fail=text=>{throw Error(text)}
+// A club that was a guest before its country had leagues, and is a little different in the plan.
+const now={},ground90={}
+let next=leagues.length
+const side=n=>/ (U\d+|II|III|B)$/.test(n)
 for(const x of own){
- const k=json('kraje/'+x.code+'.json'),land=countries.length+lands.length,ids=new Map(),d0=leagues.length+3*lands.length
+ const k=json('kraje/'+x.code+'.json'),land=countries.length+lands.length,ids=new Map()
  for(const c of k.clubs){
   const at=teams.findIndex(t=>t[0]===c.n)
   if(!!c.old!==at>=0)fail('Old club? '+c.n)
   if(at>=0){
-   if(teams[at][3]!==k.country||base31[at]!==c.p||Math.abs(seats42[at])!==c.s||teams[at][1]!==c.a||teams[at][2]!==c.b)fail('Differs from the game: '+c.n)
+   if(teams[at][3]!==k.country||teams[at][1]!==c.a||teams[at][2]!==c.b)fail('Differs from the game: '+c.n)
+   const s=changes[c.n]
+   if(base31[at]!==c.p||Math.abs(seats42[at])!==c.s)fail('Strength or seats: '+c.n+' '+base31[at]+' '+c.p+' '+seats42[at]+' '+c.s)
+   if(s?.p||s?.more)now[at]=s.p||c.p+s.more
+   if(s?.s)ground90[at]=s.s
    ids.set(c.n,at)
-  }else{ids.set(c.n,first+clubs.length);clubs.push([c.n,c.a,c.b,land,c.p,c.s])}
+  }else ids.set(c.n,null)
  }
+ // New numbers by level, the order in which the plan lists them.
+ for(const c of k.clubs)if(ids.get(c.n)==null){ids.set(c.n,first+clubs.length);clubs.push([c.n,c.a,c.b,land,c.p,c.s])}
  if(ids.size!==k.clubs.length)fail('A name twice in '+x.code)
- const id=n=>ids.get(n)??fail('No club '+n),reserves=[...new Set([...k.cup.out,...k.noEurope])].map(id)
+ const id=n=>ids.get(n)??fail('No club '+n),reserves=k.clubs.map(c=>c.n).filter(side).map(id)
+ for(const n of k.noEurope)if(!side(n)&&!k.cup.out.includes(n))fail('Out of Europe only: '+n)
+ for(const n of k.cup.out)if(!side(n)&&!k.noEurope.includes(n))fail('Out of the cup only: '+n)
+ if(reserves.some(r=>!k.cup.out.map(id).includes(r)))fail('A second team in the cup '+x.code)
+ // Clubs that may go up, but play neither in the cup nor in Europe.
+ const apart=k.noEurope.filter(n=>!side(n)).map(id)
+ const axis=x.axis?.split(','),along=n=>{const i=axis.findIndex(a=>n.startsWith(a));return i<0?fail('No place on the map: '+n):i}
  // Level 3 first and level 1 last, as in the leagues the game has had from the start.
- const rows=[3,2,1].map((level,i)=>{
-  const l=k.levels.find(l=>l.level===level),list=k.clubs.filter(c=>c.l===level).map(c=>id(c.n)),n=list.length
-  if(l.teams!==n||l.groups!==1)fail(x.code+' '+level)
-  const total=l.rounds+(l.split?.rounds||0),step=x.steps[level],bar=l.barrage
-  if(l.rounds%(n-1))fail('Rounds '+l.name)
-  if(!!step!==!!bar?.up.length||step&&(bar.up.some((p,j)=>p!==l.up+1+j)||step.seed.length!==bar.up.length+bar.challenge))fail('Play-offs '+l.name)
-  const above=k.levels.find(l=>l.level===level-1)
-  if(above&&(above.down!==l.up||(above.barrage?.down.length||0)!==(bar?.challenge||0)))fail('Up and down '+l.name)
-  // The engine knows none of these yet: other challenges, halved points, parts of more than six.
-  if(step&&bar.challenge!==1||l.split&&(l.split.halve||l.split.parts.some(n=>n>6)))fail('Not built yet: '+l.name)
-  return {name:l.name,level,ids:list,rule:{...(total===2*(n-1)&&!l.split?{}:{rounds:total}),...(l.split?{split:{after:l.split.after,parts:l.split.parts}}:{}),
-   up:l.up,down:l.down,...(step?{bar:{places:bar.up,rival:above.barrage.down[0],legs:bar.legs,...step}}:{})}}
+ const at={},rows=[3,2,1].flatMap(level=>{
+  const l=k.levels.find(l=>l.level===level),r=x.rules[level]
+  return Array.from({length:l.groups},(_,g)=>{
+   const list=k.clubs.filter(c=>c.l===level&&(l.groups===1||c.g===g+1)),n=list.length,want=l.perGroup?.[g]||l,up=[r.up].flat()
+   if(want.teams!==n)fail(x.code+' '+level+' has '+n)
+   const all=r.rounds??2*(n-1);if(all!==want.rounds)fail('Rounds '+l.name+' '+all+' '+want.rounds)
+   at[level+'.'+g]=next+rowsOf(x,k,level)+g
+   return {name:l.name+(l.groups>1?' · '+(g+1):''),level,ids:list.map(c=>id(c.n)),rule:{...(all===2*(n-1)?{}:{rounds:all}),...(r.split?{split:r.split}:{}),up:up[g]??up[0]??0,down:r.down||0,...(r.weeks?{weeks:r.weeks}:{})}}
+  })
  })
- // final.neutral false: the stadium of the final belongs to a club, which is at home in it.
- const ground=c=>c.final.neutral===false&&k.clubs.find(q=>q.n.startsWith(c.final.city)&&q.s===c.final.seats)
- const c=cups.domestic.find(c=>c.code===x.code),list=[['Puchar kraju',c],...(c.secondGame?[[c.secondGame.name,c.secondGame]]:[])]
- const cupRows=list.map(([name,c],i)=>{
-  const n=c.clubs,all=k.clubs.length-k.cup.out.length,late=c.entry?.[0]
-  if(n!==all)fail('Clubs in the cup '+x.code)
+ if(axis){
+  const low=k.clubs.filter(c=>c.l===3).slice().sort((a,b)=>along(a.n)-along(b.n)),n=low.filter(c=>c.g===1).length
+  k.clubs.forEach(c=>along(c.n))
+  if(low.some((c,i)=>c.g!==(i<n?1:2)))fail('Groups '+x.code+' '+low.filter((c,i)=>c.g!==(i<n?1:2)).map(c=>c.n))
+ }
+ const bars=x.bars.map(b=>{
+  const lows=b.seats.map(s=>s[0]),low=Math.max(...lows),high=b.prize==='tie'?low-1:low,g=b.seats.find(s=>s[0]===low)[1]
+  const d=at[low+'.'+g],upper=b.prize==='down'?at[low+1+'.0']:at[low-1+'.0'],{seats,name,arena,...rest}=b
+  if(new Set(lows).size>2||lows.some(v=>v!==low&&v!==high))fail('Seats '+x.code)
+  // The ladder has to close with one club.
+  let left=seats.length;b.play.forEach((n,i)=>{left-=n/2;if(b.play[i+1]>left)fail('Ladder '+x.code)});if(left!==1)fail('Ladder '+x.code)
+  return {name:name||'Baraż · '+rows[d-next].name,d,upper,seats:seats.map(([v,g,p])=>[at[v+'.'+g],p]),...rest,...(arena?{arena}:{})}
+ })
+ // What goes up has to come down, at every border.
+ for(const level of [1,2]){
+  const down=rows.filter(r=>r.level===level).reduce((n,r)=>n+r.rule.down,0)+bars.filter(b=>b.prize==='down'&&rows[b.d-next].level===level).length
+  const up=rows.filter(r=>r.level===level+1).reduce((n,r)=>n+r.rule.up,0)+bars.filter(b=>b.prize==='up'&&rows[b.d-next].level===level+1).length
+  if(up!==down)fail('Up '+up+' and down '+down+' '+x.code+' '+level)
+ }
+ const cups90=[],c=cups.domestic.find(c=>c.code===x.code),list=[['Puchar kraju',c,k.cup.out.length],...(c.secondGame?[[c.secondGame.name,c.secondGame,0]]:[])]
+ list.forEach(([name,q],i)=>{
+  const levels=q.levels||[1,2,3],n=q.clubs,all=k.clubs.filter(c=>levels.includes(c.l)&&!k.cup.out.includes(c.n)).length,late=q.entry?.[0]
+  if(n!==all)fail('Clubs in the cup '+x.code+' '+n+' '+all)
   // Without a ladder in the plan: byes in the first round, then a power of two.
-  const whole=2**(c.rounds-1),play=c.play||[2*(n-whole),...Array.from({length:c.rounds-1},(_,j)=>whole>>j)],dates=x.dates[i]
-  if(play.length!==c.rounds||dates.length!==c.rounds)fail('Rounds of the cup '+x.code)
+  const whole=2**(q.rounds-1),play=q.play||[2*(n-whole),...Array.from({length:q.rounds-1},(_,j)=>whole>>j)],dates=x.dates[i]
+  if(play.length!==q.rounds||dates.length!==q.rounds)fail('Rounds of the cup '+x.code)
   const enter=late?play.length-({'Ćwierćfinał':3,'1/8 finału':4}[late.from]??fail(late.from)):0
   // The ladder has to close: who is left after a round, the byes and the late ones.
   let left=n-play[0]
   play.forEach((m,j)=>{if(m%2)fail('Odd');left+=m/2;if(j<play.length-1)left-=play[j+1]})
   if(left!==1)fail('The ladder does not close '+x.code)
-  return {name,dates,play,...(late?{late:{clubs:late.clubs,from:enter}}:{}),final:[c.final.city,k.country,c.final.seats,...(ground(c)?[id(ground(c).n)]:[])]}
+  // final.neutral false: the stadium of the final belongs to a club, which is at home in it.
+  const host=q.final.neutral===false&&(k.clubs.find(z=>z.s===q.final.seats&&(z.n.startsWith(q.final.city)||z.n.startsWith(cities[q.final.city]||'?')))||fail('Host '+x.code))
+  // Another city when the owner of the ground plays, unless its rival lives there.
+  const r=q.reserve,spare=r?.for?.length?[{for:r.for.map(id),local:(r.local||[]).map(id),at:[r.city,k.country,r.seats]},...(q.reserve2?[{for:r.for.map(id),local:[],at:[q.reserve2.city,k.country,q.reserve2.seats]}]:[])]:null
+  cups90.push({name,dates,play,...(q.levels?{levels}:{}),...(late?{late:{clubs:late.clubs,from:enter}}:{}),final:[q.final.city,k.country,q.final.seats,...(host?[id(host.n)]:[])],...(spare?{spare}:{}),...(q.secondGame===undefined&&q.levels?{neutral:4}:{})})
  })
  const e=cups.europe.etap1.miejsca[x.code]
- lands.push({name:k.country,code:x.code,coeff:x.coeff,europe:[e.liga,e.kontynent,e.odkrywcy],reserves,leagues:rows,cups:cupRows,money:x.money,
+ lands.push({name:k.country,code:x.code,coeff:x.coeff,...(e?{europe:[e.liga,e.kontynent,e.odkrywcy]}:{}),reserves,...(apart.length?{apart}:{}),...(x.pay?{pay:x.pay}:{}),...(x.board?{board:x.board}:{}),goal:k.rank??2,...(axis?{axis:rows.flatMap(r=>r.ids).map(i=>[i,along([...ids].find(([,v])=>v===i)[0])])}:{}),leagues:rows,bars,cups:cups90,money:x.money,
   derbies:k.derby.map(([a,b,kind])=>[id(a),id(b),...(kind==='klasyk'?[1]:[])])})
+ next+=rows.length
 }
+function rowsOf(x,k,level){return [3,2,1].filter(v=>v>level).reduce((n,v)=>n+k.levels.find(l=>l.level===v).groups,0)}
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.
@@ -82,9 +184,12 @@ writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-buil
 export const clubs90=[
 ${clubs.map(c=>' '+line(c)).join(',\n')}
 ]
+// Old guests that begin in their own league with another strength or other seats.
+export const fix90=${JSON.stringify(now)}
+export const ground90=${JSON.stringify(ground90)}
 // The countries after the first six. Leagues from the third level to the first.
 export const plan90=[
-${lands.map(l=>' {'+Object.entries(l).filter(([k])=>!['leagues','cups'].includes(k)).map(([k,v])=>k+':'+line(v)).join(',\n  ')+',\n  leagues:[\n'+l.leagues.map(r=>'   '+line(r)).join(',\n')+'\n  ],\n  cups:[\n'+l.cups.map(r=>'   '+line(r)).join(',\n')+'\n  ]}').join(',\n')}
+${lands.map(l=>' {'+Object.entries(l).filter(([k])=>!['leagues','cups','bars'].includes(k)).map(([k,v])=>k+':'+line(v)).join(',\n  ')+',\n  leagues:[\n'+l.leagues.map(r=>'   '+line(r)).join(',\n')+'\n  ],\n  bars:[\n'+l.bars.map(r=>'   '+line(r)).join(',\n')+'\n  ],\n  cups:[\n'+l.cups.map(r=>'   '+line(r)).join(',\n')+'\n  ]}').join(',\n')}
 ]
 `)
-console.log(clubs.length+' new clubs, '+lands.length+' countries')
+console.log(clubs.length+' new clubs, '+lands.length+' countries, '+(next-leagues.length)+' leagues, '+lands.reduce((n,l)=>n+l.bars.length,0)+' play-offs')
