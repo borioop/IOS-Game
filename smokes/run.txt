@@ -1,3 +1,8 @@
 # Pushing a change of this file runs the browser checks on GitHub's computers.
-# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: package 95, the notice check once more.
+# "all", or the names of the checks without "-smoke.cjs", one in a line. Last: v96, morale in the dressing room and celebrations without a card.
+release39
+release50
+release78
+release86
+release87
 release95
