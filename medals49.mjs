@@ -2,7 +2,7 @@
 // what a match or a decision really records. None needs luck in a game of
 // chance, a purchase or an advert.
 import {styles47,level47} from './form47.mjs'
-import {base68,allBase68,rank48} from './shop.mjs'
+import {owned94,have93,all93,rank48} from './shop.mjs'
 const clubGame=h=>h.team&&!['national','qual'].includes(h.kind)
 // What the count starts from. A career older than this version cannot prove
 // that it never drank or never changed boots.
@@ -92,7 +92,7 @@ export function feats49(c,r,game,stake,before,star,where){
   if(p.left>0&&p.q)top('quality',p.q)
  }
  if(c.shop?.wear&&c.shop.pairs[c.shop.wear]?.left===1)add('pairs')
- for(const key of ['agent','coach','physio','psy'])if(rank48(c,key)===2)(s.experts??={})[key]=1
+ for(const key of ['agent','coach','physio','psy','cook92','media92'])if(rank48(c,key)===2)(s.experts??={})[key]=1
  ;(s.roles??={})[c.role]=1
  if(['rain','snow','heat'].includes(where.sky))(set.sky??={})[where.sky]=1
  top('skies',Object.keys(set.sky||{}).length)
@@ -185,14 +185,15 @@ export function medals49(c,family){
  family('Kapitan kadry',s.capCaptain,[1,10,25])
  family('Zawodnik turnieju',honors(c,h=>h.startsWith('Zawodnik turnieju')).length,[1,3])
  tab('Styl życia')
- family('Garderoba',c.shop?.life?.wear,[1,3,6])
+ family('Garderoba',owned94(c,'wear'),[1,3,6,20,40])
+ family('Dla bliskich',owned94(c,'gift'),[1,5,15,40])
  family('Różne modele butów',size(s.lines),[1,3,5,7])
  family('Zużyte pary butów',s.pairs,[1,10,25,50])
  family('Jakość butów',s.quality,[1,2])
- family('Eksperci w sztabie',size(s.experts),[1,2,4])
+ family('Eksperci w sztabie',size(s.experts),[1,2,4,6])
  family('Wizyty u fryzjera i tatuażysty',c.visits48,[1,5,15])
  family('Tatuaże',c.look48?.ink?.length,[1,3,4])
- family('Cały styl życia',base68(c),[allBase68])
+ family('Cały styl życia',have93(c),[all93(c)])
  tab('Fabuła')
  family('Przeżyte wydarzenia',ev.seen,[10,50,100,250,500])
  family('Różne wydarzenia',size(ev.book),[25,50,100,150])

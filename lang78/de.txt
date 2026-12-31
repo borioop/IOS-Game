@@ -6970,3 +6970,9 @@ Twoja rola w kadrze|Deine Rolle in der Nationalelf
 Przed debiutem|Vor dem Debüt
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Ab der 2. Saison melden sich in jeder Saison neue Marken.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.
+Na stałe|Dauerhaft
+Od razu|Sofort
+Morale po wygranej|Moral nach Sieg
+Morale po porażce|Moral nach Niederlage
+Kibice po wygranej|Fans nach Sieg
+Drużyna po wygranej|Team nach Sieg

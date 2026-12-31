@@ -6930,4 +6930,10 @@ Twoja rola w kadrze|Your role in the national team
 Przed debiutem|Before your debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|From the 2nd season on, new brands come forward every season.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Three at most after you leave: a match, an open matter and one invitation. Then silence.
+Na stałe|For good
+Od razu|At once
+Morale po wygranej|Morale after a win
+Morale po porażce|Morale after a defeat
+Kibice po wygranej|Fans after a win
+Drużyna po wygranej|Team after a win
 `

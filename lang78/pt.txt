@@ -6955,3 +6955,9 @@ Twoja rola w kadrze|Seu papel na seleção
 Przed debiutem|Antes da estreia
 Od 2. sezonu co sezon zgłaszają się nowe marki.|A partir da 2ª temporada, novas marcas aparecem a cada temporada.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.
+Na stałe|Permanente
+Od razu|Na hora
+Morale po wygranej|Moral após vitória
+Morale po porażce|Moral após derrota
+Kibice po wygranej|Torcida após vitória
+Drużyna po wygranej|Time após vitória

@@ -6929,6 +6929,12 @@ Tu papel en la selección
 Antes del debut
 Desde la 2.ª temporada llegan marcas nuevas cada temporada.
 Como mucho tres al salir del juego: un partido, un asunto pendiente y una invitación. Después, silencio.
+Permanente
+Al instante
+Moral tras ganar
+Moral tras perder
+Afición tras ganar
+Equipo tras ganar
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13960,6 +13966,12 @@ Seu papel na seleção
 Antes da estreia
 A partir da 2ª temporada, novas marcas aparecem a cada temporada.
 No máximo três ao sair do jogo: um jogo, um assunto pendente e um convite. Depois, silêncio.
+Permanente
+Na hora
+Moral após vitória
+Moral após derrota
+Torcida após vitória
+Time após vitória
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -20986,6 +20998,12 @@ Deine Rolle in der Nationalelf
 Vor dem Debüt
 Ab der 2. Saison melden sich in jeder Saison neue Marken.
 Höchstens drei nach dem Verlassen: ein Spiel, eine offene Sache und eine Einladung. Danach Ruhe.
+Dauerhaft
+Sofort
+Moral nach Sieg
+Moral nach Niederlage
+Fans nach Sieg
+Team nach Sieg
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28025,6 +28043,12 @@ Ton rôle en sélection
 Avant ta première sélection
 Dès la 2e saison, de nouvelles marques se présentent chaque saison.
 Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.
+Permanent
+Immédiat
+Moral après une victoire
+Moral après une défaite
+Supporters après une victoire
+Équipe après une victoire
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35072,6 +35096,12 @@ Il tuo ruolo in nazionale
 Prima dell’esordio
 Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
 Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.
+Permanente
+Subito
+Morale dopo una vittoria
+Morale dopo un ko
+Tifosi dopo una vittoria
+Squadra dopo una vittoria
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -42099,6 +42129,12 @@ Jouw rol in de nationale ploeg
 Voor je debuut
 Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
 Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.
+Blijvend
+Meteen
+Moraal na een zege
+Moraal na verlies
+Fans na een zege
+Team na een zege
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -49198,6 +49234,12 @@ Millî takımdaki rolün
 İlk maçından önce
 2. sezondan itibaren her sezon yeni markalar gelir.
 Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.
+Kalıcı
+Hemen
+Kazanınca moral
+Kaybedince moral
+Kazanınca taraftar
+Kazanınca takım
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -56396,6 +56438,12 @@ Peranmu di tim nasional
 Sebelum debut
 Mulai musim ke-2, merek baru datang setiap musim.
 Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.
+Permanen
+Langsung
+Semangat setelah menang
+Semangat setelah kalah
+Suporter setelah menang
+Tim setelah menang
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

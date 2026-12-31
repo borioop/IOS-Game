@@ -640,7 +640,8 @@ function step(s,dt){
     s.message=s.finish
     // The scorer and you celebrate on the spot. The others run out their last steps.
     if(!s.enemyShot)for(const p of [h,s.last])if(p?.team==='home')p.vx=p.vy=0
-    if(s.strike24)s.strike24.distance=Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10
+    // A penalty is taken from eleven metres, whatever corner it goes into.
+    if(s.strike24)s.strike24.distance=s.penalty&&Math.hypot(s.strike24.x,s.strike24.y-11)<.6?11:Math.round(Math.hypot(b.x-s.strike24.x,b.y-s.strike24.y)*10)/10
     fx(s,'goal',b,{score:s.score.slice(),power:Math.min(1,Math.hypot(b.vx,b.vy,b.vz)/26)})
     return
   }

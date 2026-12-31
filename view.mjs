@@ -567,7 +567,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
   function ballShadow(){
     if(state.gone||b.z>14)return
     const [bx,by]=project(visibleBall.x,visibleBall.y)
-    const r=duel?duelZoom*.3:clamp(zoom*magnify(b.y)*.26,5,12)
+    const r=duel?duelZoom*.21:clamp(zoom*magnify(b.y)*.26,5,12)
     const lift=clamp(b.z/3,0,1)
     oval(bx,by,r*(1+lift*.5),r*.44*(1+lift*.5),'rgba(0,22,45,'+(.48*(1-lift*.6))+')')
     if(b.z>.5&&b.y>0) oval(bx,by,r*1.4,r*.67,'#fff9',1)
@@ -743,7 +743,7 @@ export function render(c,w,h,state,overlay,recorded=null) {
     if(state.gone)return
     let [x,y]=project(visibleBall.x,visibleBall.y,visibleBall.z)
     const scale=zoom*magnify(b.y)
-    const radius=duel?duelZoom*.29:clamp(scale*.216,4.1,13)
+    const radius=duel?duelZoom*.2:clamp(scale*.216,4.1,13)
     // Drawn larger than it is, the ball must still sit on top of the mesh.
     if(!b.inNet&&b.roofTop?.on)y-=Math.max(0,radius-scale*.14)
     c.save()

@@ -7029,3 +7029,9 @@ Twoja rola w kadrze|Peranmu di tim nasional
 Przed debiutem|Sebelum debut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Mulai musim ke-2, merek baru datang setiap musim.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Paling banyak tiga setelah keluar: laga, urusan tertunda, dan satu undangan. Lalu sunyi.
+Na stałe|Permanen
+Od razu|Langsung
+Morale po wygranej|Semangat setelah menang
+Morale po porażce|Semangat setelah kalah
+Kibice po wygranej|Suporter setelah menang
+Drużyna po wygranej|Tim setelah menang

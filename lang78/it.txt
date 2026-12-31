@@ -6958,3 +6958,9 @@ Twoja rola w kadrze|Il tuo ruolo in nazionale
 Przed debiutem|Prima dell’esordio
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Dalla 2ª stagione arrivano nuovi marchi ogni stagione.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Al massimo tre dopo l’uscita: una partita, una questione aperta e un invito. Poi silenzio.
+Na stałe|Permanente
+Od razu|Subito
+Morale po wygranej|Morale dopo una vittoria
+Morale po porażce|Morale dopo un ko
+Kibice po wygranej|Tifosi dopo una vittoria
+Drużyna po wygranej|Squadra dopo una vittoria

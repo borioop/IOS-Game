@@ -2,7 +2,7 @@ import {due25,follow25,echoes25,promises22,offer22,terms22,promise22} from './pr
 import {scenes21,arcInfo,flagMoments,pickArc,trustChange,resolveArc,arcPayment,intro21} from './memory21.mjs'
 import {rememberChoice,styles30} from './character.mjs'
 import {medals27} from './records27.mjs'
-import {lifestyle,cashLabel} from './shop.mjs'
+import {owned94,lifestyle,cashLabel} from './shop.mjs'
 import {money88} from './fees88.mjs'
 import {panorama} from './panorama.mjs'
 import {episodes,chapters,nextChapter} from './episodes.mjs'
@@ -239,8 +239,8 @@ export function badges(c){
   family('Zawodnik meczu',c.world?.stars,[1,5,25,100])
   family('Sponsorzy jednocześnie',Object.keys(shop?.deals||{}).length,[1,2,3,4])
   family('Cele sponsorów',career.campaigns,[1,5,20,50])
-  family('Pełny sztab',Object.keys(shop?.staff||{}).length,[4])
-  family('Poziom stylu życia',lifestyle(c),[5,10,15,20,35,50,65])
+  family('Pełny sztab',Object.keys(shop?.staff||{}).length,[4,6])
+  family('Poziom stylu życia',lifestyle(c),[5,10,15,20,35,50,65,150,300])
   family('Akademia juniorów',life.academy,[1,3,5])
   family('Fundacja sportowa',life.foundation,[1,3,5])
   family('Pierwsza randka',!!c.life?.since)
@@ -262,7 +262,7 @@ export function badges(c){
   family('Klub z dzieciństwa',c.home35?.level,[1,4,8])
   family('Powrót do domu',!!c.home35?.back)
   family('Własne firmy',Object.keys(c.firms35||{}).length,[1,2,3])
-  family('Własne zaplecze',['gym35','spa35','pitch35','video35'].filter(k=>life[k]).length,[1,2,4])
+  family('Własne zaplecze',owned94(c,'base'),[1,2,4,15,40])
   family('Gole dla kadry',c.stats22?.international,[1,5,15,30,50,75,100])
   family('Pucharowe zwycięstwa',c.stats22?.cups,[1,5,10,25,50])
   family('Wielkie europejskie noce',c.stats22?.europe,[1,5,10,20,40])

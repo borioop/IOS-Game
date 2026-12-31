@@ -7028,3 +7028,9 @@ Twoja rola w kadrze|Jouw rol in de nationale ploeg
 Przed debiutem|Voor je debuut
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Vanaf het 2e seizoen melden zich elk seizoen nieuwe merken.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Hoogstens drie na het afsluiten: een wedstrijd, een open zaak en één uitnodiging. Daarna stilte.
+Na stałe|Blijvend
+Od razu|Meteen
+Morale po wygranej|Moraal na een zege
+Morale po porażce|Moraal na verlies
+Kibice po wygranej|Fans na een zege
+Drużyna po wygranej|Team na een zege

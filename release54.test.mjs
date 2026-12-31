@@ -110,7 +110,7 @@ test('age: value, pay, reach and the ceiling come down, and one day the phone is
 })
 test('things help, but they do not play for anyone',()=>{
  const c=make();c.shop={wear:0,pairs:{},life:{road:4,estate:3,home:true,flat:true,bike:true,spa35:true,durability:90},staff:{},deals:{}}
- assert.equal(homeRest54(c),8)
+ assert.equal(homeRest54(c),16)
  const base={attrs:{speed:.5,technique:.5,composure:.5,strength:.5,acceleration:.5},free:.5}
  c.shop.wear=1;c.shop.pairs={1:{left:9,q:0}};const s=shopSetup(c,structuredClone(base)).attrs;assert.ok(s.speed>.54&&s.speed<.56,s.speed+'')
  const plain=make(),coach=make();coach.shop={wear:0,pairs:{},life:{},staff:{coach:5},deals:{}};assert.equal(recovery(coach),recovery(plain)+1)

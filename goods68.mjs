@@ -55,15 +55,30 @@ const first68=[
  ['kosmos','personal','Lot w kosmos',150000,20,{fans:12,mood:20},'lot-kosmos'],
  ['stadion','estate','Własny stadion',200000,20,{fans:20},'stadion']
 ]
-export const goods68=[...first68,...goods74,...goods92]
+// v94: a house or a car gives something for good, not only on the day it is bought, and so
+// does every dearer thing of the other shelves. What it gives follows from its gesture, how
+// much from its price. Computed from the list, so things bought earlier work as well.
+export const lasting94=['rest','appeal','win','loss','cheer','squad','drill']
+const home94={mood:'rest',family:'rest',friend:'rest',love:'rest',fans:'cheer',team:'squad',brand:'appeal',coach:'drill'}
+const other94={...home94,mood:'win',family:'loss',friend:'loss',love:'loss'}
+export function keep94([,shelf,,price,,does]){
+ const home=shelf==='estate'||shelf==='road'
+ if(shelf==='gift'||!home&&price<1000||lasting94.some(k=>does[k]))return does
+ const what=(home?home94:other94)[Object.keys(does)[0]],n=price<15000?1:price<100000?2:3
+ return {[what]:what==='appeal'?n+1:n,...does}
+}
+export const goods68=[...first68,...goods74,...goods92].map(g=>[...g.slice(0,5),keep94(g),...g.slice(6)])
 // Lasting effects say when they work, a gesture says what it gives at once.
-const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
+const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['squad',n=>'Drużyna +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
  ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]
-export const text68=does=>words.filter(([k])=>does[k]).map(([k,say])=>say(does[k])).join(' • ')
+const say94=(does,on)=>words.filter(([k])=>does[k]&&on(k)).map(([k,say])=>say(does[k])).join(' • ')
+export const text68=does=>say94(does,()=>true)
+// The same in two parts: for good and at once.
+export const parts94=does=>[['Na stałe',say94(does,k=>lasting94.includes(k))],['Od razu',say94(does,k=>!lasting94.includes(k))]].filter(([,text])=>text)
 export const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]===shelf))
 export const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
 // v74: with so many things the lasting ones stop adding up at some point.
-export const most74={appeal:20,win:3,loss:3}
+export const most74={appeal:30,win:8,loss:8,cheer:5,squad:4,drill:15}
 export const gain74=(life,what)=>Math.min(most74[what],sum68(life,what))
 // What a gesture changes on the day it is bought.
 export function give68(c,does){

@@ -108,7 +108,7 @@ export const names54=['Selekcjoner','Drużyna narodowa','Kibice kadry']
 export const armband54=salary=>Math.max(1,Math.round(salary*.1))
 export const caps54=salary=>Math.max(3,Math.round(salary*.25))
 // ---- Things and people around -----------------------------------------------
-export const comfort54=8
+export const comfort54=16
 export const joy54=70
 // ---- Age --------------------------------------------------------------------
 const worth=[[27,1],[28,.96],[29,.9],[30,.8],[31,.68],[32,.55],[33,.43],[34,.32],[35,.22],[36,.15],[37,.1],[99,.06]]

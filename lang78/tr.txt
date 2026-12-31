@@ -7132,3 +7132,9 @@ Twoja rola w kadrze|Millî takımdaki rolün
 Przed debiutem|İlk maçından önce
 Od 2. sezonu co sezon zgłaszają się nowe marki.|2. sezondan itibaren her sezon yeni markalar gelir.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Oyundan çıktıktan sonra en fazla üç: bir maç, bekleyen bir iş ve bir davet. Sonra sessizlik.
+Na stałe|Kalıcı
+Od razu|Hemen
+Morale po wygranej|Kazanınca moral
+Morale po porażce|Kaybedince moral
+Kibice po wygranej|Kazanınca taraftar
+Drużyna po wygranej|Kazanınca takım

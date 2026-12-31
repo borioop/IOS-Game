@@ -3,7 +3,7 @@ import {activeStyle30} from './character.mjs'
 import {art36} from './panorama.mjs'
 import {comfort54,joy54} from './risk54.mjs'
 import {sponsors93,goals93,season93,first93,stay93,newDeals93} from './sponsors93.mjs'
-import {goods68,text68,has68,sum68,give68,gain74,most74} from './goods68.mjs'
+import {goods68,text68,parts94,has68,sum68,give68,gain74,most74} from './goods68.mjs'
 export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -96,12 +96,32 @@ export function have93(c){
 }
 export const share93=(have,all)=>have?Math.max(1,Math.floor(100*have/all)):0
 export const part68=c=>share93(have93(c),all93(c))
+// v94: how many things of one shelf the player has, for the medals: the first series,
+// the things sold one by one and what came later.
+const early94={estate:['home','flat'],road:['bike'],personal:['phone','art']}
+export function owned94(c,shelf){
+  const l=c.shop?.life||{}
+  return (shelf==='base'?base35.filter(([key])=>l[key]).length:l[shelf]||0)+(early94[shelf]||[]).filter(key=>l[key]).length+has68(l,shelf).length
+}
 const shelves93=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo']
 // What the player has of one shelf: [bought, of all].
 export function shelf93(c,title,rows){
   if(!shelves93.includes(title))return null
   if(title==='Dziedzictwo')return [have93({shop:{life:Object.fromEntries(legacy93.map(k=>[k,c.shop?.life?.[k]]))}}),legacy93.length*top83]
   return [rows.filter(r=>r.id==='buyMaintain'||/^(Posiadasz|Podarowane)$/.test(r.lock)).length,rows.length]
+}
+// What the shelf gives now, next to the most it can give.
+const main94={Nieruchomości:'rest',Pojazdy:'rest','Styl życia':'win',Garderoba:'appeal',Zaplecze:'drill'}
+const gains94=[['rest','Energia po meczu'],['appeal','Atrakcyjność dla sponsorów'],['win','Morale po wygranej'],['loss','Morale po porażce'],['cheer','Kibice po wygranej'],['squad','Drużyna po wygranej'],['drill','Punkty z treningu']]
+const gain94=(c,key)=>{
+  const now=key==='rest'?homeRest54(c):gain74(c.shop?.life,key),all=key==='rest'?comfort54:most74[key],sign=key==='drill'?'%':''
+  return ['+'+now+sign,'+'+all+sign]
+}
+const uses94=(c,title)=>{
+  const row=gains94.find(([key])=>key===main94[title])
+  if(!row)return ''
+  const [now,all]=gain94(c,row[0])
+  return '<div class="use94"><span>'+row[1]+'</span> <b>'+now+' / '+all+'</b></div>'
 }
 const own93=x=>{
   if(!x)return ''
@@ -321,9 +341,11 @@ export function catalog(c){
   // that is for sale, what waits for a later season and what the player already owns.
   const fresh68=news68(c)
   const goods=shelf=>{
-    if(c.world)for(const [key,where,name,price,season,does] of goods68)if(where===shelf)
+    if(c.world)for(const [key,where,name,price,season,does] of goods68)if(where===shelf){
       item('own68'+key,name,text68(does),price,shelf==='gift'?'Podaruj':'Kup',
         s.life[key]?shelf==='gift'?'Podarowane':'Posiadasz':c.season<season?'Od sezonu '+season:does.love&&!c.life?.since?'Wymaga związku':'',()=>{s.life[key]=true;give68(c,does)})
+      rows.at(-1).parts=parts94(does)
+    }
   }
   const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:!r.lock&&fresh68.includes(r.name)?0:1
   for(const [key,title,items] of collections){
@@ -335,11 +357,12 @@ export function catalog(c){
       if((id==='bike'?'road':['home','flat'].includes(id)?'estate':'personal')!==key)continue
       const season=id==='flat'?4:id==='art'?14:1
       item('Life'+id,name,detail,price,'Kup',s.life[id]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[id]=true})
+      rows.at(-1).parts=[['Na stałe',detail]]
     }
     const lvl=s.life[key]||0
     if(c.world)items.forEach(([name,price],j)=>{
       const season=(seasons50[key]||seasons50.other)[j]
-      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='road'?'Energia po meczu +'+(j+1):key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Regeneracja po meczu +'+(j+1)
+      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Energia po meczu +'+(j+1)
       if(key==='personal'&&j===lvl-1&&!s.life.durability){
         item('Maintain',name,'Posiadasz · odnów na 50 spotkań',money(price*.2),'Odnów','',()=>{s.life.durability=50})
         return
@@ -349,6 +372,7 @@ export function catalog(c){
         s.life[key]=j+1
         if(key==='personal')s.life.durability=50
       })
+      if(key!=='personal')rows.at(-1).parts=[['Na stałe',detail]]
     })
     const cost=r=>r.id==='buyMaintain'?items[lvl-1][1]:r.price
     goods(key)
@@ -361,8 +385,10 @@ export function catalog(c){
   }
   if(c.world){
     group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
-    for(const [key,name,price,season,detail] of base35)
+    for(const [key,name,price,season,detail] of base35){
       item('Base'+key,name,detail,price,'Kup',s.life[key]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[key]=true})
+      rows.at(-1).parts=[['Na stałe',detail]]
+    }
     goods('base')
     rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
   }
@@ -451,15 +477,15 @@ export function shopPanel(c,only,swap={}){
     const rows=all.filter(r=>!later(r)),more=all.length-rows.length
     const brief=!['Napoje','Buty'].includes(title)
     const rules=help+(more?' <b>Kolejne sezony: jeszcze '+more+'.</b>':'')
-    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p></details>':'<p>'+rules+'</p>'
+    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p>'+(main94[title]?facts87(gains94.map(([key,label])=>[label,gain94(c,key).join(' / ')])):'')+'</details>':'<p>'+rules+'</p>'
     return (
     '<div class="shelf'+(brief?' brief87':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
-    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+own93(shelf93(c,title,all))+intro+
+    '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+own93(shelf93(c,title,all))+uses94(c,title)+intro+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
-    rows.map(({id,name,detail,price,action,lock,facts,duration})=>
+    rows.map(({id,name,detail,price,action,lock,facts,parts,duration})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong>'+
       (duration?'<small>'+duration+' meczów</small>':'')+
-      (facts?'</div>'+facts87(facts):'<small>'+escapeHtml(detail)+'</small></div>')+
+      (facts?'</div>'+facts87(facts):parts?parts.map(([when,what],i)=>'<small class="part94'+(when==='Na stałe'?' on':'')+'"><b>'+when+'</b> <span>'+escapeHtml(what)+'</span></small>').join('')+'</div>':'<small>'+escapeHtml(detail)+'</small></div>')+
       (swap[id]||'<button class="primary'+(waits81.test(lock)?' wait81':'')+'" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
       (price&&waits81.test(lock)?cashLabel(price).replaceAll(' ','\u00a0')+' · '+escapeHtml(lock):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button>')+'</div>').join('')+'</div></div>')}).join('')
 }
@@ -546,7 +572,8 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
   }
   const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win'):lost68?gain74(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
-  if(won68)c.ties[2]=cap(c.ties[2]+sum68(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  if(won68)c.ties[2]=cap(c.ties[2]+gain74(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  if(won68)c.ties[1]=cap(c.ties[1]+gain74(s.life,'squad'))
   const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink

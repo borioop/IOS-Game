@@ -1,6 +1,6 @@
 import {form55} from './count55.mjs'
 import {panorama} from './panorama.mjs'
-import {cashLabel} from './shop.mjs'
+import {cashLabel,owned94} from './shop.mjs'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
 // v50: the longest goal and the longest completed pass, with the match they fell in.
@@ -94,7 +94,7 @@ export function medals27(c,family){
  family('Pensje i premie w zł',sum('wages'),[10000,50000,250000,1000000,10000000])
  family('Premie za podpis w zł',sum('fees'),[100,1000,10000,50000,100000])
  for(const [key,name] of [['road','Pojazdy'],['personal','Kolekcja osobista'],['estate','Nieruchomości']])
-   family(name,c.shop?.life?.[key],[1,2,4,6,8])
+   family(name,owned94(c,key),[1,2,4,6,8,20,40])
  family('Decyzje po obietnicach',c.journal25?.filter(e=>e.choice&&e.choice!=='Koniec związku').length,[1,2,4,6,9])
  family('Sezony na podium',c.archive?.filter(y=>y.place>0&&y.place<=3).length,[1,3,5,10,15])
 }

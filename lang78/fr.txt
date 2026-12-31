@@ -6975,3 +6975,9 @@ Twoja rola w kadrze|Ton rôle en sélection
 Przed debiutem|Avant ta première sélection
 Od 2. sezonu co sezon zgłaszają się nowe marki.|Dès la 2e saison, de nouvelles marques se présentent chaque saison.
 Najwyżej trzy po wyjściu z gry: mecz, sprawa do załatwienia i jedno zaproszenie. Potem cisza.|Trois au plus après ton départ : un match, une affaire en attente et une invitation. Puis le silence.
+Na stałe|Permanent
+Od razu|Immédiat
+Morale po wygranej|Moral après une victoire
+Morale po porażce|Moral après une défaite
+Kibice po wygranej|Supporters après une victoire
+Drużyna po wygranej|Équipe après une victoire

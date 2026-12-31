@@ -3,6 +3,7 @@
 // or a signature proves it.
 import {crown83,both83} from './tour83.mjs'
 import {sagas} from './memory21.mjs'
+import {have93} from './shop.mjs'
 const honour=(a,start)=>a.honors.some(h=>h.startsWith(start))
 export function medals55(c,family){
  const s=c.feats55||{},f=c.feats49||{},years=c.archive||[],games=c.history||[],tab=name=>{family.tab=name}
@@ -93,7 +94,7 @@ export function medals55(c,family){
  family('Mentor młodego kolegi',(c.kin37?.book?.nastepca?.path.length||0)>=2||!!s.mentor)
  family('Sezony singla w dobrym humorze',whole(y=>!y.love&&!y.sad).length,[1,3])
  tab('Styl życia')
- family('Pierwszy zakup',!!shop&&(life.personal||0)+(life.road||0)+(life.estate||0)+(life.wear||0)+size(shop.pairs)>0)
+ family('Pierwszy zakup',!!shop&&have93(c)+size(shop.pairs)>0)
  family('Pierwszy agent',!!s.agent)
  family('Pierwsza podwyżka',(f.raise||0)>1)
  family('Wygrane negocjacje',c.deals55,[1,5,15])

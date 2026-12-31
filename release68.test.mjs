@@ -43,7 +43,7 @@ test('v68: a gift works at once, a thing for good, and a second purchase is not 
  // Energy after a match, within the old limit, and the upkeep of what stands in the garage.
  const rest=homeRest54(c);assert.ok(shopAction(c,'buyown68ekspres'));assert.equal(homeRest54(c),rest+1)
  const bill=upkeep35(c);assert.ok(shopAction(c,'buyown68kamper'));assert.equal(upkeep35(c),bill+54);assert.equal(homeRest54(c),rest+2)
- c.shop.life.road=8;assert.equal(homeRest54(c),8)
+ c.shop.life.road=16;assert.equal(homeRest54(c),16)
  // An aquarium after a defeat, never past seventy.
  assert.ok(shopAction(c,'buyown68akwarium'));const r={score:[0,1],goals:0,assists:0};c.morale=50;c.log=[];shopRound(c,r);assert.equal(c.morale,51);c.morale=80;shopRound(c,r);assert.equal(c.morale,80)
  // The old collections and their medal count as they did.
