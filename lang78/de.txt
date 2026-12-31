@@ -7077,3 +7077,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Um den Aufstieg
 O utrzymanie|Um den Klassenerhalt
 Eliminacje do Ligi Elity|Qualifikation zur Elite-Liga
+Premia od wychowanków|Anteil an Eigengewächsen
+Wypłaty sponsorów|Zahlungen der Sponsoren
+Ryzyko kontuzji|Verletzungsrisiko
+Spadek umiejętności z wiekiem|Leistungsabfall im Alter
+Drużyna po asyście|Team nach einer Vorlage
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Du förderst den Fußball vor Ort, und jede Stufe bringt dir einen dauerhaften Bonus. Die Stufen 5 und 10 bringen einen zweiten dazu. Die Boni gelten bis zum Karriereende bei jedem Verein und zählen nicht zu den Grenzen der anderen Regale.
+Rozbuduj|Ausbauen
+Zbuduj|Bauen
+Wychowankowie|Eigengewächse
+Znakomite|Hervorragend
+Stabilne|Stabil
+Słabe|Schwach
+Odpoczynek między meczami|Erholung zwischen den Spielen
+Twoja głowa|Deine Verfassung
+Co ostatnio zmieniło morale|Was deine Moral zuletzt verändert hat
+Jak działa morale?|Wie wirkt die Moral?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Moral ist dein Selbstvertrauen. Je höher sie ist, desto genauer spielst du. Über 70 Punkten lernst du schneller und erholst dich besser, unter 40 Punkten langsamer und schlechter. Sie steigt nach einem Sieg, einem gehaltenen Versprechen, einem freien Abend und durch Dinge aus dem Shop. Sie sinkt nach einer Niederlage, einer Verletzung und einer Roten Karte. Dein Team und Dinge aus dem Shop heben sie nach einem Spiel höchstens auf 70 Punkte. Höher geht es mit Siegen und guten Entscheidungen.
+Jak się czujesz i kto w ciebie wierzy|Wie es dir geht und wer an dich glaubt
+Morale i relacje|Moral und Beziehungen
+Pokaż w Profilu|Im Profil zeigen
+Masz / limit|Du hast / Grenze
+od poziomu 5|ab Stufe 5
+Bardzo słabe|Am Boden

@@ -7136,3 +7136,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Demi promosi
 O utrzymanie|Demi bertahan
 Eliminacje do Ligi Elity|Kualifikasi Liga Elite
+Premia od wychowanków|Bagian dari lulusan akademi
+Wypłaty sponsorów|Bayaran sponsor
+Ryzyko kontuzji|Risiko cedera
+Spadek umiejętności z wiekiem|Penurunan kemampuan karena usia
+Drużyna po asyście|Tim setelah assist
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Kamu membangun sepak bola lokal, dan setiap level memberi bonus permanen. Level 5 dan 10 menambah bonus kedua. Bonus berlaku sampai akhir karier di klub mana pun dan tidak dihitung ke batas rak lain.
+Rozbuduj|Kembangkan
+Zbuduj|Bangun
+Wychowankowie|Lulusan akademi
+Znakomite|Luar biasa
+Stabilne|Stabil
+Słabe|Rendah
+Odpoczynek między meczami|Istirahat antarlaga
+Twoja głowa|Mentalmu
+Co ostatnio zmieniło morale|Yang baru mengubah semangatmu
+Jak działa morale?|Bagaimana cara kerja semangat?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Semangat adalah kepercayaan dirimu. Makin tinggi, makin akurat permainanmu. Di atas 70 poin kamu belajar lebih cepat dan beristirahat lebih baik, di bawah 40 poin lebih lambat dan lebih buruk. Semangat naik setelah menang, menepati janji, malam bebas, dan berkat barang dari toko. Semangat turun setelah kalah, cedera, dan kartu merah. Staf dan barang dari toko menaikkannya setelah laga paling tinggi ke 70 poin. Kemenangan dan keputusan yang baik membawanya lebih tinggi.
+Jak się czujesz i kto w ciebie wierzy|Bagaimana perasaanmu dan siapa yang percaya padamu
+Morale i relacje|Semangat dan hubungan
+Pokaż w Profilu|Lihat di Profil
+Masz / limit|Punyamu / batas
+od poziomu 5|mulai level 5
+Bardzo słabe|Sangat rendah

@@ -7239,3 +7239,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Yükselme için
 O utrzymanie|Ligde kalmak için
 Eliminacje do Ligi Elity|Elit Lig Elemeleri
+Premia od wychowanków|Altyapıdan yetişenlerin payı
+Wypłaty sponsorów|Sponsor ödemeleri
+Ryzyko kontuzji|Sakatlık riski
+Spadek umiejętności z wiekiem|Yaşla gelen yetenek kaybı
+Drużyna po asyście|Asist sonrası takım
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Yerel futbolu geliştiriyorsun ve her seviye sana kalıcı bir bonus veriyor. 5. ve 10. seviyeler ikinci bir bonus ekliyor. Bonuslar her kulüpte kariyerinin sonuna kadar geçerli ve diğer rafların sınırlarına sayılmıyor.
+Rozbuduj|Geliştir
+Zbuduj|Kur
+Wychowankowie|Altyapıdan yetişenler
+Znakomite|Mükemmel
+Stabilne|Dengeli
+Słabe|Düşük
+Odpoczynek między meczami|Maçlar arası dinlenme
+Twoja głowa|Zihnin
+Co ostatnio zmieniło morale|Moralini son değiştirenler
+Jak działa morale?|Moral nasıl işler?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Moral, özgüvenindir. Ne kadar yüksekse o kadar isabetli oynarsın. 70 puanın üstünde daha hızlı öğrenir ve daha iyi dinlenirsin, 40 puanın altında daha yavaş ve daha kötü. Galibiyet, tutulan söz, boş bir akşam ve mağazadaki eşyalarla yükselir. Mağlubiyet, sakatlık ve kırmızı kartla düşer. Ekibin ve mağazadaki eşyalar maçtan sonra onu en fazla 70 puana çıkarır. Daha yukarısı galibiyetler ve doğru kararlarla gelir.
+Jak się czujesz i kto w ciebie wierzy|Nasıl hissediyorsun ve sana kim inanıyor
+Morale i relacje|Moral ve ilişkiler
+Pokaż w Profilu|Profilde göster
+Masz / limit|Sende / sınır
+od poziomu 5|5. seviyeden itibaren
+Bardzo słabe|Çok düşük

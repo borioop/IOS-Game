@@ -10,7 +10,8 @@ import {matchDay31} from './weather.mjs'
 import {ahead63} from './last63.mjs'
 import {scene52,trophy52} from './gala52.mjs'
 import {set44,say44,crest44,langs78} from './lang44.mjs'
-import {catalog,top83,shopAction} from './shop.mjs'
+import {catalog,shopAction} from './shop.mjs'
+import {top83} from './legacy95.mjs'
 import {trophyRoom52} from './scene52.mjs'
 const make=name=>{const c=Object.assign(rookie('Jan Lis','Napastnik',9),{trial:4,stage:'offer',nationality:nations.indexOf(name),tests:[]});sign(c,0);return c}
 const languages=langs78.map(l=>l[0])
@@ -108,11 +109,11 @@ test('v83: a European plays the divisions one year and the qualifiers the next',
 test('v83: the legacy says how high it goes, and stops there',()=>{
  const c=make('Polska'),row=n=>catalog(c).flatMap(g=>g.rows).find(r=>r.name===n)
  Object.assign(c,{season:20,cash:1e9})
- for(const [n,end] of [['Akademia juniorów','najwyżej +3'],['Fundacja sportowa','najwyżej +10']]){
-  assert.equal(top83,10);assert.match(row(n).detail,/^Poziom \d+ z 10 • /);assert.ok(row(n).detail.endsWith(end))
+ for(const [n,end] of [['Akademia juniorów','Punkty z treningu +1%'],['Fundacja sportowa','Atrakcyjność dla sponsorów +2']]){
+  assert.equal(top83,10);assert.match(row(n).detail,/^Poziom 0 \/ 10 • /);assert.ok(row(n).detail.includes(end))
  }
  for(let i=0;i<12;i++)shopAction(c,'buyLegacyacademy')
- assert.equal(c.shop.life.academy,10);assert.match(row('Akademia juniorów').detail,/^Poziom 10 z 10/)
+ assert.equal(c.shop.life.academy,10);assert.match(row('Akademia juniorów').detail,/^Poziom 10 \/ 10 • Punkty z treningu \+10%/);assert.equal(row('Akademia juniorów').lock,'Najwyższy poziom')
 })
 test('v83: the score bar shows the letters known from television, no two countries share them',()=>{
  assert.equal(short83.length,nations.length);assert.equal(new Set(short83).size,210);assert.ok(short83.every(x=>/^[A-Z]{3}$/.test(x)))

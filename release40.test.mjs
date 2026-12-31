@@ -55,8 +55,9 @@ test('ten seasons: every player has one club, levels hold, news make sense',()=>
  assert.equal(pages,10)
  levels(c).forEach((n,i)=>assert.ok(Math.abs(n-start[i])<4,'level '+(i+1)+' '+start[i]+' → '+n))
  for(const kind of ['wlasciciel','kryzys','pokolenie','kadra','legenda','transfer'])assert.ok(seen.has(kind),kind)
- // v90: 502 clubs with a league instead of 414. Measured after ten seasons: 289 thousand before, 331 now.
- assert.ok(JSON.stringify(c.world.records).length<380000,'records '+JSON.stringify(c.world.records).length)
+ // v95: 1059 clubs with a league instead of 502. Measured after ten seasons: 331 thousand before, 656 now;
+ // a whole career of twenty seasons is 0.28 MB in iCloud, where 1 MB fits.
+ assert.ok(JSON.stringify(c.world.records).length<720000,'records '+JSON.stringify(c.world.records).length)
  assert.ok(chronicle40(c,lore).includes('Nowy właściciel'))
  assert.ok(c.world.saga40.moments.length<=60)
  // The hierarchy moves, the giants stay near the top.

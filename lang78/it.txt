@@ -7065,3 +7065,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Per la promozione
 O utrzymanie|Per la salvezza
 Eliminacje do Ligi Elity|Qualificazioni alla Lega Élite
+Premia od wychowanków|Quota sui talenti cresciuti
+Wypłaty sponsorów|Pagamenti degli sponsor
+Ryzyko kontuzji|Rischio infortuni
+Spadek umiejętności z wiekiem|Calo delle abilità con l’età
+Drużyna po asyście|Squadra dopo un assist
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Fai crescere il calcio locale e ogni livello ti dà un bonus permanente. I livelli 5 e 10 ne aggiungono un secondo. I bonus valgono fino a fine carriera in qualsiasi club e non contano per i limiti degli altri reparti.
+Rozbuduj|Amplia
+Zbuduj|Costruisci
+Wychowankowie|Talenti cresciuti
+Znakomite|Eccellente
+Stabilne|Stabile
+Słabe|Basso
+Odpoczynek między meczami|Riposo tra le partite
+Twoja głowa|La tua testa
+Co ostatnio zmieniło morale|Cosa ha cambiato il morale di recente
+Jak działa morale?|Come funziona il morale?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Il morale è la tua fiducia. Più è alto, più sei preciso. Sopra i 70 punti impari più in fretta e recuperi meglio, sotto i 40 più lentamente e peggio. Sale dopo una vittoria, una promessa mantenuta, una serata libera e grazie agli oggetti del negozio. Scende dopo una sconfitta, un infortunio e un cartellino rosso. Lo staff e gli oggetti del negozio lo alzano dopo una partita fino a 70 punti al massimo. Più su ti portano le vittorie e le buone decisioni.
+Jak się czujesz i kto w ciebie wierzy|Come stai e chi crede in te
+Morale i relacje|Morale e rapporti
+Pokaż w Profilu|Mostra nel Profilo
+Masz / limit|Hai / limite
+od poziomu 5|dal livello 5
+Bardzo słabe|A terra

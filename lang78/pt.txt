@@ -7062,3 +7062,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Pelo acesso
 O utrzymanie|Pela permanência
 Eliminacje do Ligi Elity|Eliminatórias da Liga de Elite
+Premia od wychowanków|Parte das crias da base
+Wypłaty sponsorów|Pagamentos dos patrocinadores
+Ryzyko kontuzji|Risco de lesão
+Spadek umiejętności z wiekiem|Queda de nível com a idade
+Drużyna po asyście|Time após assistência
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Você desenvolve o futebol local, e cada nível dá um bônus permanente. Os níveis 5 e 10 acrescentam outro. Os bônus valem até o fim da carreira em qualquer clube e não contam para os limites das outras seções.
+Rozbuduj|Ampliar
+Zbuduj|Construir
+Wychowankowie|Crias da base
+Znakomite|Excelente
+Stabilne|Estável
+Słabe|Baixa
+Odpoczynek między meczami|Descanso entre os jogos
+Twoja głowa|Sua cabeça
+Co ostatnio zmieniło morale|O que mudou sua moral recentemente
+Jak działa morale?|Como funciona a moral?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|A moral é a sua confiança. Quanto mais alta, mais preciso você é. Acima de 70 pontos você aprende mais rápido e descansa melhor; abaixo de 40, mais devagar e pior. Ela sobe após uma vitória, uma promessa cumprida, uma noite livre e graças a itens da loja. Cai após uma derrota, uma lesão e um cartão vermelho. Sua equipe pessoal e os itens da loja a levam após o jogo a no máximo 70 pontos. Vitórias e boas decisões levam mais longe.
+Jak się czujesz i kto w ciebie wierzy|Como você se sente e quem acredita em você
+Morale i relacje|Moral e relações
+Pokaż w Profilu|Ver no Perfil
+Masz / limit|Você tem / limite
+od poziomu 5|a partir do nível 5
+Bardzo słabe|No chão

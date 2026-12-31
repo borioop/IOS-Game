@@ -35,6 +35,7 @@ import {spirit63,second62,train35,full35,experience35,fade35} from './growth35.m
 import {premiums} from './contracts.mjs'
 import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
+import {gain95} from './legacy95.mjs'
 import {level54,good65,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} from './risk54.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 export const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -321,6 +322,8 @@ export function setup(c){
     config.limit=Math.max(2,config.limit+m.limit)
     if(m.hurt!==1)config.hurt49=m.hurt
     if(c.shop?.pads63)config.hurt49=(config.hurt49??1)*.8
+    const safe95=gain95(c.shop?.life,'safe')
+    if(safe95)config.hurt49=(config.hurt49??1)*(1+safe95/100)
     if(m.full)config.attendance=config.capacity||config.attendance
     if(m.empty){config.empty49=true;config.attendance=0;delete config.tifo39}
   }
@@ -504,7 +507,7 @@ export function settle(c,r){
     year.awards+=c.cash-balance
     const sponsor=r.sponsorPay||0
     const campaigns=r.campaigns||[],campaignPay=campaigns.reduce((sum,[,n])=>sum+n,0)
-    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
+    benefits.push(['Sponsorzy',sponsor],['Premia od wychowanków',c.report?.grads95||0],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-(c.report?.grads95||0)-campaignPay-reward-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national);note('Polecenie mentora',!!land54)
     r.unitOpponent=game.opponent
     r.summary={before,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,

@@ -14,9 +14,9 @@ export function notice65(list,titles){
   const best=won.reduce((a,b)=>!a||rank(b)>rank(a)?b:a,null)
   const more=titles.length>1?titles.length:0
   if(!best)return {kind:'plain',title:titles[0],label:'Osiągnięcie zdobyte',art:'osiagniecia',sign:'gablota',tone:tones65['Złoto'],more}
-  if(star.test(best.id))return {kind:'star',title:'★ '+star.exec(best.id)[1]+' / 10',label:'Nowy poziom gwiazdy',art:'gwiazda',sign:'rozwoj',tone:'#ffd24a',more}
+  if(star.test(best.id))return {kind:'star',id:best.id,title:'★ '+star.exec(best.id)[1]+' / 10',label:'Nowy poziom gwiazdy',art:'gwiazda',sign:'rozwoj',tone:'#ffd24a',more}
   const [art,sign]=looks65[best.tab]||['osiagniecia','gablota']
-  return {kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
+  return {id:best.id,kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
 }
 // A long medal name keeps its last word and its number: first the letters get a little
 // smaller, and only a very long name takes a second line. The strip never grows, because

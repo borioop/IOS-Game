@@ -7036,6 +7036,29 @@ En caso de empate a puntos, queda por delante el club al que no se le redondearo
 Por el ascenso
 Por la permanencia
 Clasificación para la Liga Élite
+Ingresos por canteranos
+Pagos de patrocinadores
+Riesgo de lesión
+Pérdida de nivel con la edad
+Equipo tras una asistencia
+Impulsas el fútbol local y cada nivel te da una bonificación permanente. Los niveles 5 y 10 añaden otra. Las bonificaciones duran hasta el final de tu carrera en cualquier club y no cuentan para los límites de las demás secciones.
+Ampliar
+Construir
+Canteranos
+Excelente
+Estable
+Baja
+Descanso entre partidos
+Tu cabeza
+Qué ha cambiado tu moral últimamente
+¿Cómo funciona la moral?
+La moral es tu confianza. Cuanto más alta, más preciso eres. Por encima de 70 puntos aprendes más rápido y descansas mejor; por debajo de 40, más lento y peor. Sube tras una victoria, una promesa cumplida, una tarde libre y gracias a cosas de la tienda. Baja tras una derrota, una lesión y una tarjeta roja. Tu equipo personal y las cosas de la tienda la suben tras un partido hasta 70 puntos como máximo. Más arriba te llevan las victorias y las buenas decisiones.
+Cómo te sientes y quién cree en ti
+Moral y relaciones
+Ver en el Perfil
+Tienes / límite
+desde el nivel 5
+Por los suelos
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14174,6 +14197,29 @@ Em caso de empate em pontos, fica à frente o clube que não teve os pontos arre
 Pelo acesso
 Pela permanência
 Eliminatórias da Liga de Elite
+Parte das crias da base
+Pagamentos dos patrocinadores
+Risco de lesão
+Queda de nível com a idade
+Time após assistência
+Você desenvolve o futebol local, e cada nível dá um bônus permanente. Os níveis 5 e 10 acrescentam outro. Os bônus valem até o fim da carreira em qualquer clube e não contam para os limites das outras seções.
+Ampliar
+Construir
+Crias da base
+Excelente
+Estável
+Baixa
+Descanso entre os jogos
+Sua cabeça
+O que mudou sua moral recentemente
+Como funciona a moral?
+A moral é a sua confiança. Quanto mais alta, mais preciso você é. Acima de 70 pontos você aprende mais rápido e descansa melhor; abaixo de 40, mais devagar e pior. Ela sobe após uma vitória, uma promessa cumprida, uma noite livre e graças a itens da loja. Cai após uma derrota, uma lesão e um cartão vermelho. Sua equipe pessoal e os itens da loja a levam após o jogo a no máximo 70 pontos. Vitórias e boas decisões levam mais longe.
+Como você se sente e quem acredita em você
+Moral e relações
+Ver no Perfil
+Você tem / limite
+a partir do nível 5
+No chão
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21307,6 +21353,29 @@ Bei Punktgleichheit steht der Verein vorn, dessen Punkte nicht aufgerundet wurde
 Um den Aufstieg
 Um den Klassenerhalt
 Qualifikation zur Elite-Liga
+Anteil an Eigengewächsen
+Zahlungen der Sponsoren
+Verletzungsrisiko
+Leistungsabfall im Alter
+Team nach einer Vorlage
+Du förderst den Fußball vor Ort, und jede Stufe bringt dir einen dauerhaften Bonus. Die Stufen 5 und 10 bringen einen zweiten dazu. Die Boni gelten bis zum Karriereende bei jedem Verein und zählen nicht zu den Grenzen der anderen Regale.
+Ausbauen
+Bauen
+Eigengewächse
+Hervorragend
+Stabil
+Schwach
+Erholung zwischen den Spielen
+Deine Verfassung
+Was deine Moral zuletzt verändert hat
+Wie wirkt die Moral?
+Moral ist dein Selbstvertrauen. Je höher sie ist, desto genauer spielst du. Über 70 Punkten lernst du schneller und erholst dich besser, unter 40 Punkten langsamer und schlechter. Sie steigt nach einem Sieg, einem gehaltenen Versprechen, einem freien Abend und durch Dinge aus dem Shop. Sie sinkt nach einer Niederlage, einer Verletzung und einer Roten Karte. Dein Team und Dinge aus dem Shop heben sie nach einem Spiel höchstens auf 70 Punkte. Höher geht es mit Siegen und guten Entscheidungen.
+Wie es dir geht und wer an dich glaubt
+Moral und Beziehungen
+Im Profil zeigen
+Du hast / Grenze
+ab Stufe 5
+Am Boden
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28453,6 +28522,29 @@ En cas d’égalité de points, le club dont le total n’a pas été arrondi pa
 Pour la montée
 Pour le maintien
 Éliminatoires de la Ligue Élite
+Part sur les jeunes formés
+Versements des sponsors
+Risque de blessure
+Baisse de niveau avec l’âge
+Équipe après une passe décisive
+Tu développes le football local et chaque niveau te donne un bonus permanent. Les niveaux 5 et 10 en ajoutent un second. Les bonus durent jusqu’à la fin de ta carrière dans tous les clubs et ne comptent pas dans les limites des autres rayons.
+Agrandir
+Construire
+Jeunes formés
+Excellent
+Stable
+Faible
+Repos entre les matchs
+Ton mental
+Ce qui a changé ton moral récemment
+Comment fonctionne le moral ?
+Le moral, c’est ta confiance. Plus il est haut, plus tu es précis. Au-dessus de 70 points, tu progresses plus vite et tu récupères mieux ; sous 40 points, c’est l’inverse. Il monte après une victoire, une promesse tenue, une soirée libre et grâce aux objets de la boutique. Il baisse après une défaite, une blessure ou un carton rouge. Ton staff et les objets de la boutique le remontent après un match jusqu’à 70 points au maximum. Les victoires et les bonnes décisions le mènent plus haut.
+Comment tu te sens et qui croit en toi
+Moral et relations
+Voir dans le Profil
+Tu as / limite
+dès le niveau 5
+Au plus bas
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35607,6 +35699,29 @@ A parità di punti sta davanti la squadra che non ha avuto l’arrotondamento.
 Per la promozione
 Per la salvezza
 Qualificazioni alla Lega Élite
+Quota sui talenti cresciuti
+Pagamenti degli sponsor
+Rischio infortuni
+Calo delle abilità con l’età
+Squadra dopo un assist
+Fai crescere il calcio locale e ogni livello ti dà un bonus permanente. I livelli 5 e 10 ne aggiungono un secondo. I bonus valgono fino a fine carriera in qualsiasi club e non contano per i limiti degli altri reparti.
+Amplia
+Costruisci
+Talenti cresciuti
+Eccellente
+Stabile
+Basso
+Riposo tra le partite
+La tua testa
+Cosa ha cambiato il morale di recente
+Come funziona il morale?
+Il morale è la tua fiducia. Più è alto, più sei preciso. Sopra i 70 punti impari più in fretta e recuperi meglio, sotto i 40 più lentamente e peggio. Sale dopo una vittoria, una promessa mantenuta, una serata libera e grazie agli oggetti del negozio. Scende dopo una sconfitta, un infortunio e un cartellino rosso. Lo staff e gli oggetti del negozio lo alzano dopo una partita fino a 70 punti al massimo. Più su ti portano le vittorie e le buone decisioni.
+Come stai e chi crede in te
+Morale e rapporti
+Mostra nel Profilo
+Hai / limite
+dal livello 5
+A terra
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -42741,6 +42856,29 @@ Bij een gelijk aantal punten staat de club hoger waarvan de punten niet naar bov
 Om promotie
 Tegen degradatie
 Kwalificatie voor de Eliteliga
+Aandeel van jeugdspelers
+Betalingen van sponsors
+Blessurerisico
+Vaardigheidsverlies door leeftijd
+Team na een assist
+Je bouwt het lokale voetbal op en elk niveau geeft je een blijvende bonus. Niveau 5 en 10 voegen een tweede toe. De bonussen gelden tot het einde van je carrière bij elke club en tellen niet mee voor de limieten van de andere afdelingen.
+Uitbreiden
+Bouwen
+Jeugdspelers
+Uitstekend
+Stabiel
+Laag
+Rust tussen wedstrijden
+Je gemoed
+Wat je moraal onlangs veranderde
+Hoe werkt moraal?
+Moraal is je zelfvertrouwen. Hoe hoger, hoe preciezer je speelt. Boven 70 punten leer je sneller en rust je beter, onder 40 punten langzamer en slechter. Het stijgt na een overwinning, een nagekomen belofte, een vrije avond en dankzij dingen uit de winkel. Het daalt na een nederlaag, een blessure en een rode kaart. Je staf en dingen uit de winkel tillen het na een wedstrijd tot hoogstens 70 punten. Overwinningen en goede keuzes brengen je hoger.
+Hoe je je voelt en wie in je gelooft
+Moraal en relaties
+Toon in Profiel
+Je hebt / limiet
+vanaf niveau 5
+Heel laag
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -49947,6 +50085,29 @@ Puan eşitliğinde, puanı yukarı yuvarlanmayan takım üstte yer alır.
 Yükselme için
 Ligde kalmak için
 Elit Lig Elemeleri
+Altyapıdan yetişenlerin payı
+Sponsor ödemeleri
+Sakatlık riski
+Yaşla gelen yetenek kaybı
+Asist sonrası takım
+Yerel futbolu geliştiriyorsun ve her seviye sana kalıcı bir bonus veriyor. 5. ve 10. seviyeler ikinci bir bonus ekliyor. Bonuslar her kulüpte kariyerinin sonuna kadar geçerli ve diğer rafların sınırlarına sayılmıyor.
+Geliştir
+Kur
+Altyapıdan yetişenler
+Mükemmel
+Dengeli
+Düşük
+Maçlar arası dinlenme
+Zihnin
+Moralini son değiştirenler
+Moral nasıl işler?
+Moral, özgüvenindir. Ne kadar yüksekse o kadar isabetli oynarsın. 70 puanın üstünde daha hızlı öğrenir ve daha iyi dinlenirsin, 40 puanın altında daha yavaş ve daha kötü. Galibiyet, tutulan söz, boş bir akşam ve mağazadaki eşyalarla yükselir. Mağlubiyet, sakatlık ve kırmızı kartla düşer. Ekibin ve mağazadaki eşyalar maçtan sonra onu en fazla 70 puana çıkarır. Daha yukarısı galibiyetler ve doğru kararlarla gelir.
+Nasıl hissediyorsun ve sana kim inanıyor
+Moral ve ilişkiler
+Profilde göster
+Sende / sınır
+5. seviyeden itibaren
+Çok düşük
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57252,6 +57413,29 @@ Jika poin sama, klub yang poinnya tidak dibulatkan ke atas berada di posisi lebi
 Demi promosi
 Demi bertahan
 Kualifikasi Liga Elite
+Bagian dari lulusan akademi
+Bayaran sponsor
+Risiko cedera
+Penurunan kemampuan karena usia
+Tim setelah assist
+Kamu membangun sepak bola lokal, dan setiap level memberi bonus permanen. Level 5 dan 10 menambah bonus kedua. Bonus berlaku sampai akhir karier di klub mana pun dan tidak dihitung ke batas rak lain.
+Kembangkan
+Bangun
+Lulusan akademi
+Luar biasa
+Stabil
+Rendah
+Istirahat antarlaga
+Mentalmu
+Yang baru mengubah semangatmu
+Bagaimana cara kerja semangat?
+Semangat adalah kepercayaan dirimu. Makin tinggi, makin akurat permainanmu. Di atas 70 poin kamu belajar lebih cepat dan beristirahat lebih baik, di bawah 40 poin lebih lambat dan lebih buruk. Semangat naik setelah menang, menepati janji, malam bebas, dan berkat barang dari toko. Semangat turun setelah kalah, cedera, dan kartu merah. Staf dan barang dari toko menaikkannya setelah laga paling tinggi ke 70 poin. Kemenangan dan keputusan yang baik membawanya lebih tinggi.
+Bagaimana perasaanmu dan siapa yang percaya padamu
+Semangat dan hubungan
+Lihat di Profil
+Punyamu / batas
+mulai level 5
+Sangat rendah
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

@@ -7082,3 +7082,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Pour la montée
 O utrzymanie|Pour le maintien
 Eliminacje do Ligi Elity|Éliminatoires de la Ligue Élite
+Premia od wychowanków|Part sur les jeunes formés
+Wypłaty sponsorów|Versements des sponsors
+Ryzyko kontuzji|Risque de blessure
+Spadek umiejętności z wiekiem|Baisse de niveau avec l’âge
+Drużyna po asyście|Équipe après une passe décisive
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Tu développes le football local et chaque niveau te donne un bonus permanent. Les niveaux 5 et 10 en ajoutent un second. Les bonus durent jusqu’à la fin de ta carrière dans tous les clubs et ne comptent pas dans les limites des autres rayons.
+Rozbuduj|Agrandir
+Zbuduj|Construire
+Wychowankowie|Jeunes formés
+Znakomite|Excellent
+Stabilne|Stable
+Słabe|Faible
+Odpoczynek między meczami|Repos entre les matchs
+Twoja głowa|Ton mental
+Co ostatnio zmieniło morale|Ce qui a changé ton moral récemment
+Jak działa morale?|Comment fonctionne le moral ?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Le moral, c’est ta confiance. Plus il est haut, plus tu es précis. Au-dessus de 70 points, tu progresses plus vite et tu récupères mieux ; sous 40 points, c’est l’inverse. Il monte après une victoire, une promesse tenue, une soirée libre et grâce aux objets de la boutique. Il baisse après une défaite, une blessure ou un carton rouge. Ton staff et les objets de la boutique le remontent après un match jusqu’à 70 points au maximum. Les victoires et les bonnes décisions le mènent plus haut.
+Jak się czujesz i kto w ciebie wierzy|Comment tu te sens et qui croit en toi
+Morale i relacje|Moral et relations
+Pokaż w Profilu|Voir dans le Profil
+Masz / limit|Tu as / limite
+od poziomu 5|dès le niveau 5
+Bardzo słabe|Au plus bas

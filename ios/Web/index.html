@@ -458,7 +458,7 @@ main nav button:active svg{transform:scale(.88)}
 @media(max-width:355px){main nav button{font-size:14px}.runner{font-size:14px}.paper .row{font-size:14px}}
 @media(max-height:520px){main nav{height:57px}main nav button[data-id=home] svg{width:42px;height:42px}main nav button[data-id=home]{padding-top:25px}}
 
-.rewardToast{position:fixed;pointer-events:none;z-index:23;top:max(env(safe-area-inset-top),8px);width:min(92vw,410px);left:50%;transform:translateX(-50%);animation:trophy15 3s both;filter:drop-shadow(0 10px 24px #000b)}
+.rewardToast{position:fixed;z-index:23;top:max(env(safe-area-inset-top),8px);width:min(92vw,410px);left:50%;transform:translate(-50%,var(--drag,0px));animation:in95 .32s cubic-bezier(.2,.9,.3,1.1);filter:drop-shadow(0 10px 24px #000b)}.rewardToast.out95{transform:translate(-50%,-130%);transition:transform .25s ease-in}
 .rewardToast .reward{margin:0;border-left:5px solid var(--lime);padding:12px 25% 12px 15px;min-height:77px}
 .rewardToast .reward strong{font-size:22px}
 @keyframes trophy15{0%{opacity:0;transform:translate(-50%,-110%)}12%,84%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-100%)}}
@@ -475,6 +475,16 @@ main>section{min-width:0;width:100%}
 .use94{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:#0b2344;font-size:13px;color:#c6daef}.use94 b{color:var(--lime);white-space:nowrap}
 .part94 b{display:block;font:14px B;color:#c6daef;text-transform:uppercase}.part94.on b{color:var(--lime)}
 .own93 i{position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--lime) var(--n),#24406b 0)}
+/* v95: every lasting benefit of a shelf, the levels of the legacy, morale and notices */
+.uses95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#1b3a63;padding-top:1px}.uses95>small{grid-column:1/-1;background:#0b2344;padding:7px 12px 3px;font:14px B;text-transform:uppercase;color:#9fb9d8}
+.uses95 .use94{flex-direction:column;justify-content:center;gap:1px;padding:6px 12px 7px;line-height:1.2;min-width:0}.uses95 .use94 b{font-size:15px}.uses95 .use94:nth-child(2):nth-last-child(odd){grid-column:1/-1}.uses95 .full95 b:after{content:' ✓'}
+.level95{display:flex;gap:3px;margin-top:7px;max-width:190px}.level95 b{flex:1;height:7px;border-radius:2px;background:#ffffff3d}.level95 b.on{background:var(--lime)}
+.mood95{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 8px}.mood95 strong{font:34px/1 B;color:#fff}.mood95 strong small{font-size:16px;color:#c6daef}.mood95 b{font:22px/1 B;color:#fff}.mood95 .high,.move95 b{color:var(--lime)!important}.mood95 .low,.down95 b{color:#ff9d8a!important}
+.scale95{position:relative;height:10px;border-radius:5px;margin-bottom:8px;background:linear-gradient(90deg,#8a3b36 0 40%,#2d568c 40% 70%,#5d7d1f 70%)}.scale95 i{position:absolute;top:-4px;left:clamp(3px,var(--n),calc(100% - 3px));width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #07142b}
+.last95{margin:12px 0 2px;font:15px B;text-transform:uppercase;color:#9fb9d8}
+.rewardToast[hidden]{display:none}.rewardToast>button{all:unset;display:block;width:100%;cursor:pointer;touch-action:none}.rewardToast>button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+.go95{position:absolute;right:12px;top:50%;width:11px;height:11px;margin-top:-7px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(45deg);filter:drop-shadow(0 1px 3px #000)}
+@keyframes in95{from{transform:translate(-50%,-130%)}}@keyframes found95{0%,60%{box-shadow:0 0 0 3px var(--lime)}}.found95{animation:found95 2.6s;border-radius:8px}
 .shelf p{margin:12px;font-size:14px;color:#c6daef}
 .steps{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#031330db;border-radius:8px}
 .steps .step{margin:0;width:40px;height:42px;font:26px B;padding:0;background:transparent}
@@ -4712,12 +4722,56 @@ function give68(c,does){
 
 return {lasting94,keep94,goods68,text68,parts94,has68,sum68,most74,gain74,give68}
 })();
+modules.legacy95=(()=>{
+const top83=10
+const legacy95=[
+  ['academy','Akademia juniorów',80,['drill',1,'%'],null,{mood:4}],
+  ['foundation','Fundacja sportowa',40,['appeal',2,''],['cheer',1,2],{fans:3}],
+  ['talent92','Centrum młodych talentów',600,['grads',2,'%'],['squad',1,2],{fans:3,mood:4}],
+  ['schools92','Szkółki w całym kraju',1200,['brands',3,'%'],['win',1,2],{fans:3,mood:4}],
+  ['hospital92','Fundusz dla szpitali',2000,['safe',-3,'%'],['rest',2,4],{fans:3,mood:4}],
+  ['arena92','Stadion dla rodzinnego miasta',4000,['young',-4,'%'],['loss',2,4],{fans:3,mood:4}]
+]
+const names95={drill:'Punkty z treningu',appeal:'Atrakcyjność dla sponsorów',grads:'Premia od wychowanków',brands:'Wypłaty sponsorów',safe:'Ryzyko kontuzji',young:'Spadek umiejętności z wiekiem',
+  cheer:'Kibice po wygranej',squad:'Drużyna po wygranej',win:'Morale po wygranej',loss:'Morale po porażce',rest:'Energia po meczu'}
+const level95=(life,key)=>Math.min(top83,life?.[key]||0)
+const step95=([,five,ten],n)=>n>=10?ten:n>=5?five:0
+function gain95(life,what){
+  let n=0
+  if(life)for(const [key,,,[main,each],extra] of legacy95){
+    const level=level95(life,key)
+    if(main===what)n+=level*each
+    if(extra?.[0]===what)n+=step95(extra,level)
+  }
+  return n
+}
+const sign=(n,unit)=>(n<0?'−':'+')+Math.abs(n)+unit
+function rows95(life,key){
+  const [,,,[main,each,unit],extra,gift]=legacy95.find(x=>x[0]===key),n=level95(life,key),full=n>=top83
+  const move=(a,b,u)=>full||a===b?sign(a,u):a?sign(a,u)+' → '+sign(b,u):sign(b,u)
+  const rows=[['Poziom',n+' / '+top83],[names95[main],move(n*each,(n+1)*each,unit)]]
+  if(key==='academy')rows.push(['Drużyna po asyście',move(Math.min(3,n),Math.min(3,n+1),'')])
+  if(extra){
+    const a=step95(extra,n),b=step95(extra,n+1)
+    rows.push([names95[extra[0]],a||b?move(a,b,''):'od poziomu 5'])
+  }
+  if(!full)rows.push(['Od razu',[gift.mood&&'Morale +'+gift.mood,gift.fans&&'Kibice +'+gift.fans].filter(Boolean).join(' · ')])
+  return rows
+}
+const uses95=life=>[...new Set(legacy95.flatMap(([,,,[main],extra])=>[main,extra?.[0]]))].filter(Boolean).map(what=>{
+  const full=Object.fromEntries(legacy95.map(([key])=>[key,top83])),unit=legacy95.find(x=>x[3][0]===what)?.[3][2]||'',now=gain95(life,what)
+  return [names95[what],now?sign(now,unit):'0'+unit,sign(gain95(full,what),unit)]
+})
+
+return {top83,legacy95,names95,level95,gain95,rows95,uses95}
+})();
 modules.shop=(()=>{
 const {form55} = modules.count55;
 const {activeStyle30} = modules.character;
 const {art36} = modules.panorama;
 const {comfort54,joy54} = modules.risk54;
 const {sponsors93,goals93,season93,first93,stay93,newDeals93} = modules.sponsors93;
+const {legacy95,top83,gain95,rows95,uses95} = modules.legacy95;
 const {goods68,text68,parts94,has68,sum68,give68,gain74,most74} = modules.goods68;
 function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
@@ -4791,7 +4845,7 @@ function base68(c){
 const lifestyle=c=>base68(c)+has68(c.shop?.life).length
 const allBase68=life.length+collections.reduce((n,[,,items])=>n+items.length,0)
 const allStyle48=allBase68+goods68.length
-const legacy93=['academy','foundation','talent92','schools92','hospital92','arena92']
+const legacy93=legacy95.map(x=>x[0])
 const all93=c=>allStyle48+base35.length+legacy93.length*top83
 function have93(c){
   const l=c.shop?.life||{}
@@ -4810,17 +4864,17 @@ function shelf93(c,title,rows){
   if(title==='Dziedzictwo')return [have93({shop:{life:Object.fromEntries(legacy93.map(k=>[k,c.shop?.life?.[k]]))}}),legacy93.length*top83]
   return [rows.filter(r=>r.id==='buyMaintain'||/^(Posiadasz|Podarowane)$/.test(r.lock)).length,rows.length]
 }
-const main94={Nieruchomości:'rest',Pojazdy:'rest','Styl życia':'win',Garderoba:'appeal',Zaplecze:'drill'}
+const shelf95={Nieruchomości:'estate',Pojazdy:'road','Styl życia':'personal',Garderoba:'wear',Zaplecze:'base'}
+const main94={estate:'rest',road:'rest',personal:'win',wear:'appeal',base:'drill'}
 const gains94=[['rest','Energia po meczu'],['appeal','Atrakcyjność dla sponsorów'],['win','Morale po wygranej'],['loss','Morale po porażce'],['cheer','Kibice po wygranej'],['squad','Drużyna po wygranej'],['drill','Punkty z treningu']]
+const sold95=Object.fromEntries(Object.values(shelf95).map(key=>[key,gains94.filter(([what])=>what===main94[key]||goods68.some(g=>g[1]===key&&g[5][what])).sort((a,b)=>(b[0]===main94[key])-(a[0]===main94[key]))]))
 const gain94=(c,key)=>{
   const now=key==='rest'?homeRest54(c):gain74(c.shop?.life,key),all=key==='rest'?comfort54:most74[key],sign=key==='drill'?'%':''
   return ['+'+now+sign,'+'+all+sign]
 }
 const uses94=(c,title)=>{
-  const row=gains94.find(([key])=>key===main94[title])
-  if(!row)return ''
-  const [now,all]=gain94(c,row[0])
-  return '<div class="use94"><span>'+row[1]+'</span> <b>'+now+' / '+all+'</b></div>'
+  const list=sold95[shelf95[title]]?.map(([key,label])=>[label,...gain94(c,key)])
+  return list?'<div class="uses95"><small>Masz / limit</small>'+list.map(([label,now,all])=>'<div class="use94'+(now===all?' full95':'')+'"><span>'+label+'</span> <b>'+now+' / '+all+'</b></div>').join('')+'</div>':''
 }
 const own93=x=>{
   if(!x)return ''
@@ -4828,7 +4882,6 @@ const own93=x=>{
   return '<div class="own93"><span>Kupione</span> <b>'+x[0]+' / '+x[1]+'</b><strong>'+n+'%</strong><i style="--n:'+n+'%"></i></div>'
 }
 const ranks48=['','Pro','Ekspert'],terms48=[50,100,150],from48=[0,4,7]
-const top83=10
 const gains87={
   agent:q=>[['Pensja, gole i umowy','+'+(q+1)*10+'%'],['Minimum',cashLabel(1)]],
   coach:q=>[['Trening · wynik od 2/3','+'+(25+q*10)+'% pkt'],['Energia przed meczem','+'+(1+q)],['Ostrzega przed spadkiem umiejętności.']],
@@ -4887,7 +4940,7 @@ function sponsorFee(c,base){
   if(!c.world)return base
   const indexed=base*(1+.13*(c.salary-1))
   // v54: a happy partner pays a fifth more, a cool one a tenth less.
-  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200))
+  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200)*(1+gain95(c.shop?.life,'brands')/100))
 }
 const base35=[
   ['gym35','Siłownia domowa',600,3,'Umiejętności słabną dopiero po 18 meczach bez treningu, nie po 12'],
@@ -4947,6 +5000,7 @@ function catalog(c){
   item('Pack','Zgrzewka izotoników','Pięć sztuk w cenie czterech',money(c.salary*1.4*promo),'Do torby','',()=>{
     s.stock=(s.stock||0)+5
   })
+  rows.sort((a,b)=>a.price-b.price)
   group('Buty','Ceny rosną wraz z umiejętnościami i pensją. Lepsze wersje otwierają się od 4. i 7. gwiazdy. Przez ostatnie 3 mecze premia maleje. Każdą parę można naprawić raz.')
   boots.forEach((_,i)=>{
     const p=s.pairs[i]
@@ -4976,9 +5030,12 @@ function catalog(c){
   // v63: shin pads protect, wristbands are only for the look.
   item('Pads63','Ochraniacze',s.pads63?'Mecze: '+s.pads63+'/40':'Ryzyko kontuzji −20% przez 40 meczów',money(Math.max(12,c.salary*1.5)),'Kup',s.pads63>10?'W torbie':'',()=>{s.pads63=40})
   item('Bands63','Opaski na nadgarstki',s.bands63?'Widać je na boisku'+(s.bands63.on?' · na rękach':''):'Tylko dla wyglądu, widać je na boisku',s.bands63?0:15,s.bands63?s.bands63.on?'Zdejmij':'Załóż':'Kup','',()=>{s.bands63={on:!s.bands63?.on}})
+  // v95: his own pairs first, each with its repair, then what is for sale, the cheapest first.
+  const pair95=r=>/^buyFix/.test(r.id)||r.action==='Załóż'?0:r.lock?2:1
+  rows.sort((a,b)=>pair95(a)-pair95(b)||(pair95(a)?a.price-b.price:0))
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.')
-  const appeal=appeal54(c)+(style?.appeal||0)+Math.min(10,(s.life.foundation||0)*2)+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
+  const appeal=appeal54(c)+(style?.appeal||0)+gain95(s.life,'appeal')+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
   groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
   const news93=newDeals93(c)
   sponsors.forEach(([name,min,pay],i)=>{
@@ -5020,9 +5077,10 @@ function catalog(c){
       mine?left87(hired):hired?'Masz umowę':'',()=>{s.staff[key]=terms48[q];if(s.gone62)delete s.gone62[key];if(q)(s.rank48??={})[key]=q;else if(s.rank48)delete s.rank48[key]})
     rows.at(-1).facts=[['Czas umowy',games87(terms48[q])],...gains87[key](q)]
   })
+  const staff95=r=>!r.lock?1:r.lock==='Masz umowę'?2:0
+  rows.sort((a,b)=>staff95(a)-staff95(b)||a.price-b.price)
   // v68: bought once, in any order. What opened this season stands first, then the rest
   // that is for sale, what waits for a later season and what the player already owns.
-  const fresh68=news68(c)
   const goods=shelf=>{
     if(c.world)for(const [key,where,name,price,season,does] of goods68)if(where===shelf){
       item('own68'+key,name,text68(does),price,shelf==='gift'?'Podaruj':'Kup',
@@ -5030,7 +5088,9 @@ function catalog(c){
       rows.at(-1).parts=parts94(does)
     }
   }
-  const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:!r.lock&&fresh68.includes(r.name)?0:1
+  // v95: what can be bought now stands first, from the cheapest, then what waits, then what he owns.
+  const done=r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:r.lock?.startsWith('Od sezonu')?2:r.lock?1:0
+  const byPrice95=(a,b)=>done(a)-done(b)||a.price-b.price
   for(const [key,title,items] of collections){
     const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
     group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' Atrakcyjność z rzeczy rośnie najwyżej o '+most74.appeal+'.':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
@@ -5057,14 +5117,13 @@ function catalog(c){
       })
       if(key!=='personal')rows.at(-1).parts=[['Na stałe',detail]]
     })
-    const cost=r=>r.id==='buyMaintain'?items[lvl-1][1]:r.price
     goods(key)
-    rows.sort((a,b)=>done(a)-done(b)||cost(a)-cost(b))
+    rows.sort(byPrice95)
   }
   if(c.world){
     group('Dla bliskich','Prezenty działają od razu i zbliżają do ludzi, którzy są z tobą poza boiskiem.')
     goods('gift')
-    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
+    rows.sort(byPrice95)
   }
   if(c.world){
     group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
@@ -5073,21 +5132,23 @@ function catalog(c){
       rows.at(-1).parts=[['Na stałe',detail]]
     }
     goods('base')
-    rows.sort((a,b)=>done(a)-done(b)||a.price-b.price)
+    rows.sort(byPrice95)
   }
   if(c.world&&c.season>=3){
-    group('Dziedzictwo','Rozwijaj lokalny futbol. Każdy poziom to kolejny projekt. Wydatki nie zwiększają OVR.')
-    for(const [key,name,cost] of [['academy','Akademia juniorów',80],['foundation','Fundacja sportowa',40],['talent92','Centrum młodych talentów',600],['schools92','Szkółki w całym kraju',1200],['hospital92','Fundusz dla szpitali',2000],['arena92','Stadion dla rodzinnego miasta',4000]]){
+    group('Dziedzictwo','Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.')
+    for(const [key,name,cost,,,gift] of legacy95){
       // v83: the card says how far it goes. A career from before the limit keeps what it has built.
-      const level=s.life[key]||0
-      item('Legacy'+key,name,'Poziom '+Math.min(level,top83)+' z '+top83+(key==='academy'?' • morale +4, po asyście drużyna +1 za poziom, najwyżej +3':key==='foundation'?' • kibice +3, atrakcyjność dla sponsorów +2 za poziom, najwyżej +10':' • kibice +3, morale +4'),cost*(level+1),'Wesprzyj',level>=top83?'Najwyższy poziom':'',()=>{
+      const level=s.life[key]||0,facts=rows95(s.life,key)
+      item('Legacy'+key,name,facts.map(f=>f.join(' ')).join(' • '),cost*(Math.min(level,top83-1)+1),level?'Rozbuduj':'Zbuduj',level>=top83?'Najwyższy poziom':'',()=>{
         s.life[key]=level+1
         if(c.pledge22?.i===3)c.pledge22.count++
-        if(key==='academy')c.morale=cap(c.morale+4)
-        else c.ties[2]=cap(c.ties[2]+3)
-        if(key.endsWith('92'))c.morale=cap(c.morale+4)
+        c.morale=cap(c.morale+(gift.mood||0))
+        c.ties[2]=cap(c.ties[2]+(gift.fans||0))
       })
+      rows.at(-1).facts=facts
+      rows.at(-1).level95=level
     }
+    rows.sort((a,b)=>(a.lock?1:0)-(b.lock?1:0)||a.price-b.price)
   }
   return groups
 }
@@ -5153,14 +5214,14 @@ function shopPanel(c,only,swap={}){
     const rows=all.filter(r=>!later(r)),more=all.length-rows.length
     const brief=!['Napoje','Buty'].includes(title)
     const rules=help+(more?' <b>Kolejne sezony: jeszcze '+more+'.</b>':'')
-    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p>'+(main94[title]?facts87(gains94.map(([key,label])=>[label,gain94(c,key).join(' / ')])):'')+'</details>':'<p>'+rules+'</p>'
+    const intro=brief?'<details class="guide"><summary>'+(summary||(title==='Sztab'?'Poziomy i czas umowy':title==='Dziedzictwo'?'Jak to działa?':more?'Bonusy i kolejne sezony':'Bonusy'))+'</summary><p>'+rules+'</p>'+(title==='Dziedzictwo'?facts87(uses95(c.shop?.life).map(([label,now,all])=>[label,now+' / '+all])):'')+'</details>':'<p>'+rules+'</p>'
     return (
     '<div class="shelf'+(brief?' brief87':'')+'"><div class="friendly '+shelves[title]+'"><strong>'+title+'</strong>'+
     '<div class="steps"><button class="step" aria-label="Poprzednia oferta">‹</button><output></output><button class="step" aria-label="Następna oferta">›</button></div></div>'+own93(shelf93(c,title,all))+uses94(c,title)+intro+
     '<div class="rail" tabindex="0" role="region" aria-label="'+title+'">'+
-    rows.map(({id,name,detail,price,action,lock,facts,parts,duration})=>
+    rows.map(({id,name,detail,price,action,lock,facts,parts,duration,level95})=>
       '<div class="product"><div class="friendly offerPic '+picture(id,name)+'">'+(!/^(Posiadasz|Podarowane)$/.test(lock)&&fresh.includes(name)?'<i class="tag68">Nowe</i>':'')+'<strong>'+name+'</strong>'+
-      (duration?'<small>'+duration+' meczów</small>':'')+
+      (duration?'<small>'+duration+' meczów</small>':'')+(level95==null?'':'<i class="level95" aria-hidden="true">'+Array.from({length:top83},(_,i)=>'<b'+(i<level95?' class="on"':'')+'></b>').join('')+'</i>')+
       (facts?'</div>'+facts87(facts):parts?parts.map(([when,what],i)=>'<small class="part94'+(when==='Na stałe'?' on':'')+'"><b>'+when+'</b> <span>'+escapeHtml(what)+'</span></small>').join('')+'</div>':'<small>'+escapeHtml(detail)+'</small></div>')+
       (swap[id]||'<button class="primary'+(waits81.test(lock)?' wait81':'')+'" data-id="'+id+'" '+(lock||price>c.cash?'disabled':'')+'>'+
       (price&&waits81.test(lock)?cashLabel(price).replaceAll(' ','\u00a0')+' · '+escapeHtml(lock):escapeHtml(lock)||action+(price?' · '+cashLabel(price):''))+'</button>')+'</div>').join('')+'</div></div>')}).join('')
@@ -5243,11 +5304,11 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
-  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win'):lost68?gain74(s.life,'loss'):0
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win')+gain95(s.life,'win'):lost68?gain74(s.life,'loss')+gain95(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
-  if(won68)c.ties[2]=cap(c.ties[2]+gain74(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
-  if(won68)c.ties[1]=cap(c.ties[1]+gain74(s.life,'squad'))
-  const recovery=homeRest54(c)+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
+  if(won68)c.ties[2]=cap(c.ties[2]+gain74(s.life,'cheer')+gain95(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  if(won68)c.ties[1]=cap(c.ties[1]+gain74(s.life,'squad')+gain95(s.life,'squad'))
+  const recovery=homeRest54(c)+gain95(s.life,'rest')+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink
   if(recovery){
@@ -5290,16 +5351,20 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     log('Sponsorzy +'+cashLabel(income)+' • relacja '+c.ties[4])
   }
   if(c.report)c.report.sponsorPay=income
+  // v95: clubs share what they pay for the graduates of the centre.
+  const grads95=money(pay*gain95(s.life,'grads')/100)
+  if(grads95)log('Wychowankowie • premia +'+cashLabel(grads95))
+  if(grads95&&c.report)c.report.grads95=grads95
   if(s.staff.agent){
     const fee=Math.ceil((pay+income)*(1+rank48(c,'agent'))/10)
     income+=fee
     log('Agent • premia +'+cashLabel(fee))
   }
-  c.cash=money(c.cash+income+bonus)
+  c.cash=money(c.cash+income+grads95+bonus)
   for(const key of Object.keys(s.staff))if(--s.staff[key]===0){delete s.staff[key];if(s.rank48)delete s.rank48[key];s.gone62={...s.gone62,[key]:1}}
 }
 
-return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,all93,have93,share93,part68,owned94,shelf93,top83,rank48,drink85,pair63,span77,sponsorFee,upkeep35,bag85,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
+return {cashLabel,boots,shoe63,studs50,wet50,quality48,boot48,perk50,shelf50,own50,base68,lifestyle,allBase68,allStyle48,all93,have93,share93,part68,owned94,shelf93,rank48,drink85,pair63,span77,sponsorFee,upkeep35,bag85,catalog,news68,drinkFromBag,scene50,picture,giftDrink46,shopPanel,shopAction,shopSetup,homeRest54,shopRound}
 })();
 modules.league=(()=>{
 const {cashLabel} = modules.shop;
@@ -15587,6 +15652,29 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|For promotion
 O utrzymanie|To stay up
 Eliminacje do Ligi Elity|Elite League qualifiers
+Premia od wychowanków|Academy graduates’ share
+Wypłaty sponsorów|Sponsor payments
+Ryzyko kontuzji|Injury risk
+Spadek umiejętności z wiekiem|Skill loss with age
+Drużyna po asyście|Team after an assist
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|You build up local football, and every level gives you a permanent bonus. Levels 5 and 10 add a second one. The bonuses last until the end of your career at any club and do not count towards the limits of the other shelves.
+Rozbuduj|Expand
+Zbuduj|Build
+Wychowankowie|Academy graduates
+Znakomite|Excellent
+Stabilne|Steady
+Słabe|Low
+Odpoczynek między meczami|Rest between matches
+Twoja głowa|Your mindset
+Co ostatnio zmieniło morale|What changed your morale lately
+Jak działa morale?|How does morale work?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Morale is your confidence. The higher it is, the more accurate you are. Above 70 points you learn faster and rest better, below 40 points slower and worse. It rises after a win, a promise kept, a free evening and thanks to things from the shop. It falls after a defeat, an injury or a red card. Staff and things from the shop lift it after a match to 70 points at most. Wins and good decisions take it higher.
+Jak się czujesz i kto w ciebie wierzy|How you feel and who believes in you
+Morale i relacje|Morale and relationships
+Pokaż w Profilu|Show in Profile
+Masz / limit|You have / limit
+od poziomu 5|from level 5
+Bardzo słabe|Very low
 `
 
 return {words44}
@@ -22687,6 +22775,29 @@ En caso de empate a puntos, queda por delante el club al que no se le redondearo
 Por el ascenso
 Por la permanencia
 Clasificación para la Liga Élite
+Ingresos por canteranos
+Pagos de patrocinadores
+Riesgo de lesión
+Pérdida de nivel con la edad
+Equipo tras una asistencia
+Impulsas el fútbol local y cada nivel te da una bonificación permanente. Los niveles 5 y 10 añaden otra. Las bonificaciones duran hasta el final de tu carrera en cualquier club y no cuentan para los límites de las demás secciones.
+Ampliar
+Construir
+Canteranos
+Excelente
+Estable
+Baja
+Descanso entre partidos
+Tu cabeza
+Qué ha cambiado tu moral últimamente
+¿Cómo funciona la moral?
+La moral es tu confianza. Cuanto más alta, más preciso eres. Por encima de 70 puntos aprendes más rápido y descansas mejor; por debajo de 40, más lento y peor. Sube tras una victoria, una promesa cumplida, una tarde libre y gracias a cosas de la tienda. Baja tras una derrota, una lesión y una tarjeta roja. Tu equipo personal y las cosas de la tienda la suben tras un partido hasta 70 puntos como máximo. Más arriba te llevan las victorias y las buenas decisiones.
+Cómo te sientes y quién cree en ti
+Moral y relaciones
+Ver en el Perfil
+Tienes / límite
+desde el nivel 5
+Por los suelos
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -29825,6 +29936,29 @@ Em caso de empate em pontos, fica à frente o clube que não teve os pontos arre
 Pelo acesso
 Pela permanência
 Eliminatórias da Liga de Elite
+Parte das crias da base
+Pagamentos dos patrocinadores
+Risco de lesão
+Queda de nível com a idade
+Time após assistência
+Você desenvolve o futebol local, e cada nível dá um bônus permanente. Os níveis 5 e 10 acrescentam outro. Os bônus valem até o fim da carreira em qualquer clube e não contam para os limites das outras seções.
+Ampliar
+Construir
+Crias da base
+Excelente
+Estável
+Baixa
+Descanso entre os jogos
+Sua cabeça
+O que mudou sua moral recentemente
+Como funciona a moral?
+A moral é a sua confiança. Quanto mais alta, mais preciso você é. Acima de 70 pontos você aprende mais rápido e descansa melhor; abaixo de 40, mais devagar e pior. Ela sobe após uma vitória, uma promessa cumprida, uma noite livre e graças a itens da loja. Cai após uma derrota, uma lesão e um cartão vermelho. Sua equipe pessoal e os itens da loja a levam após o jogo a no máximo 70 pontos. Vitórias e boas decisões levam mais longe.
+Como você se sente e quem acredita em você
+Moral e relações
+Ver no Perfil
+Você tem / limite
+a partir do nível 5
+No chão
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -36958,6 +37092,29 @@ Bei Punktgleichheit steht der Verein vorn, dessen Punkte nicht aufgerundet wurde
 Um den Aufstieg
 Um den Klassenerhalt
 Qualifikation zur Elite-Liga
+Anteil an Eigengewächsen
+Zahlungen der Sponsoren
+Verletzungsrisiko
+Leistungsabfall im Alter
+Team nach einer Vorlage
+Du förderst den Fußball vor Ort, und jede Stufe bringt dir einen dauerhaften Bonus. Die Stufen 5 und 10 bringen einen zweiten dazu. Die Boni gelten bis zum Karriereende bei jedem Verein und zählen nicht zu den Grenzen der anderen Regale.
+Ausbauen
+Bauen
+Eigengewächse
+Hervorragend
+Stabil
+Schwach
+Erholung zwischen den Spielen
+Deine Verfassung
+Was deine Moral zuletzt verändert hat
+Wie wirkt die Moral?
+Moral ist dein Selbstvertrauen. Je höher sie ist, desto genauer spielst du. Über 70 Punkten lernst du schneller und erholst dich besser, unter 40 Punkten langsamer und schlechter. Sie steigt nach einem Sieg, einem gehaltenen Versprechen, einem freien Abend und durch Dinge aus dem Shop. Sie sinkt nach einer Niederlage, einer Verletzung und einer Roten Karte. Dein Team und Dinge aus dem Shop heben sie nach einem Spiel höchstens auf 70 Punkte. Höher geht es mit Siegen und guten Entscheidungen.
+Wie es dir geht und wer an dich glaubt
+Moral und Beziehungen
+Im Profil zeigen
+Du hast / Grenze
+ab Stufe 5
+Am Boden
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -44104,6 +44261,29 @@ En cas d’égalité de points, le club dont le total n’a pas été arrondi pa
 Pour la montée
 Pour le maintien
 Éliminatoires de la Ligue Élite
+Part sur les jeunes formés
+Versements des sponsors
+Risque de blessure
+Baisse de niveau avec l’âge
+Équipe après une passe décisive
+Tu développes le football local et chaque niveau te donne un bonus permanent. Les niveaux 5 et 10 en ajoutent un second. Les bonus durent jusqu’à la fin de ta carrière dans tous les clubs et ne comptent pas dans les limites des autres rayons.
+Agrandir
+Construire
+Jeunes formés
+Excellent
+Stable
+Faible
+Repos entre les matchs
+Ton mental
+Ce qui a changé ton moral récemment
+Comment fonctionne le moral ?
+Le moral, c’est ta confiance. Plus il est haut, plus tu es précis. Au-dessus de 70 points, tu progresses plus vite et tu récupères mieux ; sous 40 points, c’est l’inverse. Il monte après une victoire, une promesse tenue, une soirée libre et grâce aux objets de la boutique. Il baisse après une défaite, une blessure ou un carton rouge. Ton staff et les objets de la boutique le remontent après un match jusqu’à 70 points au maximum. Les victoires et les bonnes décisions le mènent plus haut.
+Comment tu te sens et qui croit en toi
+Moral et relations
+Voir dans le Profil
+Tu as / limite
+dès le niveau 5
+Au plus bas
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -51258,6 +51438,29 @@ A parità di punti sta davanti la squadra che non ha avuto l’arrotondamento.
 Per la promozione
 Per la salvezza
 Qualificazioni alla Lega Élite
+Quota sui talenti cresciuti
+Pagamenti degli sponsor
+Rischio infortuni
+Calo delle abilità con l’età
+Squadra dopo un assist
+Fai crescere il calcio locale e ogni livello ti dà un bonus permanente. I livelli 5 e 10 ne aggiungono un secondo. I bonus valgono fino a fine carriera in qualsiasi club e non contano per i limiti degli altri reparti.
+Amplia
+Costruisci
+Talenti cresciuti
+Eccellente
+Stabile
+Basso
+Riposo tra le partite
+La tua testa
+Cosa ha cambiato il morale di recente
+Come funziona il morale?
+Il morale è la tua fiducia. Più è alto, più sei preciso. Sopra i 70 punti impari più in fretta e recuperi meglio, sotto i 40 più lentamente e peggio. Sale dopo una vittoria, una promessa mantenuta, una serata libera e grazie agli oggetti del negozio. Scende dopo una sconfitta, un infortunio e un cartellino rosso. Lo staff e gli oggetti del negozio lo alzano dopo una partita fino a 70 punti al massimo. Più su ti portano le vittorie e le buone decisioni.
+Come stai e chi crede in te
+Morale e rapporti
+Mostra nel Profilo
+Hai / limite
+dal livello 5
+A terra
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -58392,6 +58595,29 @@ Bij een gelijk aantal punten staat de club hoger waarvan de punten niet naar bov
 Om promotie
 Tegen degradatie
 Kwalificatie voor de Eliteliga
+Aandeel van jeugdspelers
+Betalingen van sponsors
+Blessurerisico
+Vaardigheidsverlies door leeftijd
+Team na een assist
+Je bouwt het lokale voetbal op en elk niveau geeft je een blijvende bonus. Niveau 5 en 10 voegen een tweede toe. De bonussen gelden tot het einde van je carrière bij elke club en tellen niet mee voor de limieten van de andere afdelingen.
+Uitbreiden
+Bouwen
+Jeugdspelers
+Uitstekend
+Stabiel
+Laag
+Rust tussen wedstrijden
+Je gemoed
+Wat je moraal onlangs veranderde
+Hoe werkt moraal?
+Moraal is je zelfvertrouwen. Hoe hoger, hoe preciezer je speelt. Boven 70 punten leer je sneller en rust je beter, onder 40 punten langzamer en slechter. Het stijgt na een overwinning, een nagekomen belofte, een vrije avond en dankzij dingen uit de winkel. Het daalt na een nederlaag, een blessure en een rode kaart. Je staf en dingen uit de winkel tillen het na een wedstrijd tot hoogstens 70 punten. Overwinningen en goede keuzes brengen je hoger.
+Hoe je je voelt en wie in je gelooft
+Moraal en relaties
+Toon in Profiel
+Je hebt / limiet
+vanaf niveau 5
+Heel laag
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -65598,6 +65824,29 @@ Puan eşitliğinde, puanı yukarı yuvarlanmayan takım üstte yer alır.
 Yükselme için
 Ligde kalmak için
 Elit Lig Elemeleri
+Altyapıdan yetişenlerin payı
+Sponsor ödemeleri
+Sakatlık riski
+Yaşla gelen yetenek kaybı
+Asist sonrası takım
+Yerel futbolu geliştiriyorsun ve her seviye sana kalıcı bir bonus veriyor. 5. ve 10. seviyeler ikinci bir bonus ekliyor. Bonuslar her kulüpte kariyerinin sonuna kadar geçerli ve diğer rafların sınırlarına sayılmıyor.
+Geliştir
+Kur
+Altyapıdan yetişenler
+Mükemmel
+Dengeli
+Düşük
+Maçlar arası dinlenme
+Zihnin
+Moralini son değiştirenler
+Moral nasıl işler?
+Moral, özgüvenindir. Ne kadar yüksekse o kadar isabetli oynarsın. 70 puanın üstünde daha hızlı öğrenir ve daha iyi dinlenirsin, 40 puanın altında daha yavaş ve daha kötü. Galibiyet, tutulan söz, boş bir akşam ve mağazadaki eşyalarla yükselir. Mağlubiyet, sakatlık ve kırmızı kartla düşer. Ekibin ve mağazadaki eşyalar maçtan sonra onu en fazla 70 puana çıkarır. Daha yukarısı galibiyetler ve doğru kararlarla gelir.
+Nasıl hissediyorsun ve sana kim inanıyor
+Moral ve ilişkiler
+Profilde göster
+Sende / sınır
+5. seviyeden itibaren
+Çok düşük
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -72903,6 +73152,29 @@ Jika poin sama, klub yang poinnya tidak dibulatkan ke atas berada di posisi lebi
 Demi promosi
 Demi bertahan
 Kualifikasi Liga Elite
+Bagian dari lulusan akademi
+Bayaran sponsor
+Risiko cedera
+Penurunan kemampuan karena usia
+Tim setelah assist
+Kamu membangun sepak bola lokal, dan setiap level memberi bonus permanen. Level 5 dan 10 menambah bonus kedua. Bonus berlaku sampai akhir karier di klub mana pun dan tidak dihitung ke batas rak lain.
+Kembangkan
+Bangun
+Lulusan akademi
+Luar biasa
+Stabil
+Rendah
+Istirahat antarlaga
+Mentalmu
+Yang baru mengubah semangatmu
+Bagaimana cara kerja semangat?
+Semangat adalah kepercayaan dirimu. Makin tinggi, makin akurat permainanmu. Di atas 70 poin kamu belajar lebih cepat dan beristirahat lebih baik, di bawah 40 poin lebih lambat dan lebih buruk. Semangat naik setelah menang, menepati janji, malam bebas, dan berkat barang dari toko. Semangat turun setelah kalah, cedera, dan kartu merah. Staf dan barang dari toko menaikkannya setelah laga paling tinggi ke 70 poin. Kemenangan dan keputusan yang baik membawanya lebih tinggi.
+Bagaimana perasaanmu dan siapa yang percaya padamu
+Semangat dan hubungan
+Lihat di Profil
+Punyamu / batas
+mulai level 5
+Sangat rendah
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -73590,6 +73862,7 @@ modules.growth35=(()=>{
 const {hash31} = modules.transfers31;
 const {fall54} = modules.risk54;
 const {gain74} = modules.goods68;
+const {gain95} = modules.legacy95;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const round=x=>Math.round(x*100)/100
 const pace=[[35,.66],[50,.52],[65,.42],[78,.34],[88,.24],[999,.08]]
@@ -73630,7 +73903,7 @@ const mood63=c=>1+.1*spirit63(c)
 function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+gain74(c.shop?.life,'drill')/100
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+(gain74(c.shop?.life,'drill')+gain95(c.shop?.life,'drill'))/100
   add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}
@@ -73649,7 +73922,7 @@ function fade35(c){
   return c.ability.map((v,n)=>{
     const idle=c.played-(c.lastTraining?.[n]??0)
     if(idle<wait||(idle-wait)%5)return 0
-    const loss=c.age<30?.5:n<2?1+Math.floor((c.age-28)/3)*.5:.75
+    const loss=c.age<30?.5:(n<2?1+Math.floor((c.age-28)/3)*.5:.75)*(1+gain95(c.shop?.life,'young')/100)
     return -add35(c,n,-Math.min(loss,Math.max(0,value35(c,n)-c.peaks[n]*.8)))
   })
 }
@@ -73661,6 +73934,34 @@ function review35(c,games,average,trophies){
 }
 
 return {seasons35,potential35,peak54,value35,lift35,full35,drill54,second62,step63,spirit63,mood63,train35,experience35,fade35,review35}
+})();
+modules.morale95=(()=>{
+const {spirit63} = modules.growth35;
+const word95=m=>m>=85?'Znakomite':m>=70?'Dobre':m>=40?'Stabilne':m>=20?'Słabe':'Bardzo słabe'
+const signed=(n,d=0)=>(n<0?'−':'+')+Math.abs(n).toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})
+function gives95(c){
+  const s=spirit63(c),drill=Math.round(10*s),rest=Math.round(2*s)
+  return [['Celność zagrań',signed(c.morale*.1,1)+' / 10 pkt'],['Punkty z treningu',drill?signed(drill)+'%':'bez zmian'],['Odpoczynek między meczami',rest?signed(rest)+'% energii':'bez zmian']]
+}
+const keep=4
+function track95(c){
+  if(!c?.world)return
+  const m=c.mood95??={v:c.morale,list:[]},match=c.stage==='report'&&c.report?.why47&&m.at!==c.report.seed
+  // The line that names morale, or the first one that is not only a number or a medal.
+  const at=c.log.indexOf(m.line),fresh=c.log.slice(0,at<0?8:at),line=fresh.find(t=>/morale/i.test(t))||fresh.find(t=>!/^(Odznaki|Wypłata|Sponsorzy|Agent)|^\S+ [+−]\d/.test(t))
+  let left=Math.round((c.morale-m.v)*10)/10
+  if(match){
+    m.at=c.report.seed
+    const i=c.ties.length+1
+    for(const x of c.report.why47)if(x.i===i){m.list.unshift([x.d,x.t]);left=Math.round((left-x.d)*10)/10}
+  }
+  if(left&&!match)m.list.unshift([left,line?line.split(/ [·•] /)[0]:'Twoja decyzja'])
+  m.list.length=Math.min(keep,m.list.length)
+  m.v=c.morale;m.line=c.log[0]||''
+}
+const moves95=c=>(c.mood95?.list||[]).map(([d,text])=>[text,signed(d,Number.isInteger(d)?0:1)])
+
+return {word95,gives95,track95,moves95}
 })();
 modules.money35=(()=>{
 const {upkeep35} = modules.shop;
@@ -75923,9 +76224,9 @@ function notice65(list,titles){
   const best=won.reduce((a,b)=>!a||rank(b)>rank(a)?b:a,null)
   const more=titles.length>1?titles.length:0
   if(!best)return {kind:'plain',title:titles[0],label:'Osiągnięcie zdobyte',art:'osiagniecia',sign:'gablota',tone:tones65['Złoto'],more}
-  if(star.test(best.id))return {kind:'star',title:'★ '+star.exec(best.id)[1]+' / 10',label:'Nowy poziom gwiazdy',art:'gwiazda',sign:'rozwoj',tone:'#ffd24a',more}
+  if(star.test(best.id))return {kind:'star',id:best.id,title:'★ '+star.exec(best.id)[1]+' / 10',label:'Nowy poziom gwiazdy',art:'gwiazda',sign:'rozwoj',tone:'#ffd24a',more}
   const [art,sign]=looks65[best.tab]||['osiagniecia','gablota']
-  return {kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
+  return {id:best.id,kind:best.level==='Legenda'?'legend':'medal',title:best.title,label:best.level+' · '+best.tab,art,sign,tone:tones65[best.level]||'#dbff41',more}
 }
 function fit82(el){
   if(!el||el.scrollWidth<=el.clientWidth)return
@@ -80579,7 +80880,7 @@ function medal(level,title=''){
 }
 function achievement(b){
  const hidden=b.secret&&!b.won
- return '<div class="milestone '+(b.won?'earned':'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
+ return '<div class="milestone '+(b.won?'earned':'')+'" data-medal="'+(b.won?String(b.id).replace(/"/g,'&quot;'):'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
    '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter aria-hidden="true" min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
    '<b>'+(b.won?'✓ '+sum88(b,b.goal):hidden?'?':sum88(b,b.value)+' / '+sum88(b,b.goal))+'</b></div>'
 }
@@ -80896,6 +81197,7 @@ const {spirit63,second62,train35,full35,experience35,fade35} = modules.growth35;
 const {premiums} = modules.contracts;
 const {why47,wave47,run47,roundRun47,count47,bonus47,level47} = modules.form47;
 const {art36} = modules.panorama;
+const {gain95} = modules.legacy95;
 const {level54,good65,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} = modules.risk54;
 const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
 const clubs=['Port Gdynia','Sokół Brzeg','Fala Hel','Iskra Piła','Bór Puck','Świt Toruń']
@@ -81166,6 +81468,8 @@ function setup(c){
     config.limit=Math.max(2,config.limit+m.limit)
     if(m.hurt!==1)config.hurt49=m.hurt
     if(c.shop?.pads63)config.hurt49=(config.hurt49??1)*.8
+    const safe95=gain95(c.shop?.life,'safe')
+    if(safe95)config.hurt49=(config.hurt49??1)*(1+safe95/100)
     if(m.full)config.attendance=config.capacity||config.attendance
     if(m.empty){config.empty49=true;config.attendance=0;delete config.tifo39}
   }
@@ -81349,7 +81653,7 @@ function settle(c,r){
     year.awards+=c.cash-balance
     const sponsor=r.sponsorPay||0
     const campaigns=r.campaigns||[],campaignPay=campaigns.reduce((sum,[,n])=>sum+n,0)
-    benefits.push(['Sponsorzy',sponsor],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-campaignPay-reward-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
+    benefits.push(['Sponsorzy',sponsor],['Premia od wychowanków',c.report?.grads95||0],...campaigns,['Agent',Math.round((balance-preSponsor-sponsor-(c.report?.grads95||0)-campaignPay-reward-tens)*100)/100],['Nagrody i stypendia',Math.round((c.cash-balance)*100)/100])
     mentorReferral(c,game.national);note('Polecenie mentora',!!land54)
     r.unitOpponent=game.opponent
     r.summary={before,benefits:benefits.filter(([,v])=>v>0),total:Math.round((c.cash-before.cash)*100)/100,
@@ -82717,6 +83021,7 @@ const {past49} = modules.medals49;
 const {ask50} = modules.gear50;
 const {zones50,zone50,who50,rounds50,gains50,cost50,ring50,shut50,open50,calls50,close50} = modules.bond50;
 const {sense50} = modules.sense50;
+const {word95,gives95,track95,moves95} = modules.morale95;
 const {podium50} = modules.money35;
 const {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37,alone54} = modules.kin37;
 const {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,startDrill63,tryDrill63,leftDrill63,arrivals,joinTeam,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} = modules.career;
@@ -82902,6 +83207,8 @@ function save(){
     // The career of a newer game is never written over, even when no other place is left.
     if(c&&shut90.has(key(slot)))throw Error()
     if(c){
+      // Only a line for a card: it can never stand in the way of the save.
+      try{track95(c)}catch{}
       const k=key(slot),old=store().getItem(k),data=disk90(c)
       if(data!==old){
         if(old)try{if(old===last90||JSON.parse(old)?.stage)store().setItem(k+'.bak',old)}catch{}
@@ -83200,6 +83507,15 @@ function joyPanel67(){
   return card87('glos-szatni','Klub i dom','Relacje',
     line87('Średnia relacji',j.value+'%')+meter(j.value)+line87('Najsłabsza relacja',j.weak+' · '+j.low))
 }
+function moralePanel95(){
+  if(!c.world)return ''
+  const list=moves95(c)
+  return card87('przemowa','Twoja głowa','Morale',
+    '<div class="mood95"><strong>'+c.morale+'<small> / 100</small></strong><b class="'+(c.morale>=70?'high':c.morale<40?'low':'')+'">'+word95(c.morale)+'</b></div><div class="scale95" aria-hidden="true"><i style="--n:'+c.morale+'%"></i></div>'+
+    gives95(c).map(([label,value])=>line87(label,value)).join('')+
+    (list.length?'<h4 class="last95">Co ostatnio zmieniło morale</h4>'+list.map(([text,value])=>'<div class="line87 move95'+(value[0]==='−'?' down95':'')+'"><span>'+esc(text)+'</span><b>'+value+'</b></div>').join(''):''),
+    guide('Jak działa morale?','Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.'))
+}
 function ties33(){
   return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
 }
@@ -83213,7 +83529,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',joyPanel67()+ties33()+coachPanel40()+trust64()],
+    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+joyPanel67()+ties33()+coachPanel40()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -84419,20 +84735,12 @@ function draw(){
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
-  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event&&!scene52()){
-    const n=notice65(badges(c),c.badgeNotice),toast=document.createElement('div')
-    toast.className='rewardToast'
-    toast.dataset.kind=n.kind
-    toast.style.setProperty('--metal',n.tone)
-    toast.setAttribute('role','status')
-    toast.innerHTML=panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>')
-    root.append(toast)
-    // The other language is written before the next picture, so the name is measured then.
-    requestAnimationFrame(()=>fit82(toast.querySelector('strong')))
+  if(c?.badgeNotice?.length){
+    if(!demo)news95.push({titles:c.badgeNotice,slot})
     delete c.badgeNotice
     save()
-    setTimeout(()=>toast.remove(),3100)
   }
+  toast95()
   if(told57){
     const note=document.createElement('aside')
     note.setAttribute('role','status');note.textContent=told57;told57=''
@@ -84460,6 +84768,58 @@ function draw(){
   columns65(root)
   bar33()
   scrollTo(0,0)
+}
+const news95=[],stay95=6000
+let now95=null
+const quiet95=()=>root.hidden||!c||page==='settings'||c.event||!!scene52()||!!practice||!!ring
+function toast95(){
+  if(now95&&now95.slot!==slot)gone95(true)
+  for(let i=news95.length;i--;)if(news95[i].slot!==slot)news95.splice(i,1)
+  const quiet=quiet95()
+  if(now95){
+    now95.el.hidden=quiet
+    clearTimeout(now95.timer)
+    if(quiet){if(now95.since)now95.left=Math.max(2000,now95.left-(performance.now()-now95.since));now95.since=0}
+    else{if(now95.since)now95.left-=performance.now()-now95.since;now95.since=performance.now();now95.timer=setTimeout(()=>gone95(),Math.max(0,now95.left))}
+    return
+  }
+  if(quiet||!news95.length)return
+  // What was won at one moment is one notice.
+  const titles=news95.splice(0).flatMap(x=>x.titles),n=notice65(badges(c),titles),el=document.createElement('div')
+  el.className='rewardToast'
+  el.dataset.kind=n.kind
+  el.style.setProperty('--metal',n.tone)
+  el.setAttribute('role','status')
+  el.innerHTML='<button type="button" aria-label="'+esc(n.title)+' · Pokaż w Profilu">'+panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>').replace('role="heading" aria-level="2"','')+'<i class="go95" aria-hidden="true"></i></button>'
+  document.body.append(el)
+  requestAnimationFrame(()=>fit82(el.querySelector('strong')))
+  now95={el,slot,left:stay95,since:performance.now(),timer:setTimeout(()=>gone95(),stay95)}
+  let from=null
+  el.onpointerdown=e=>{from=e.clientY;try{el.setPointerCapture(e.pointerId)}catch{}}
+  el.onpointermove=e=>{if(from!=null)el.style.setProperty('--drag',Math.min(6,e.clientY-from)+'px')}
+  el.onpointercancel=()=>{from=null;el.style.removeProperty('--drag')}
+  el.onpointerup=e=>{
+    if(from==null)return
+    const move=e.clientY-from;from=null
+    if(move<-18){el.dataset.swiped='1';gone95()}else el.style.removeProperty('--drag')
+  }
+  el.onclick=()=>{if(el.dataset.swiped)return;gone95(true);medal95(n.id)}
+}
+function gone95(at){
+  if(!now95)return
+  const {el,timer}=now95
+  clearTimeout(timer);now95=null
+  if(at||matchMedia('(prefers-reduced-motion:reduce)').matches)el.remove()
+  else{el.classList.add('out95');setTimeout(()=>el.remove(),260)}
+  if(!at)setTimeout(toast95,320)
+}
+function medal95(id){
+  page='profile';save();draw()
+  const row=id&&[...root.querySelectorAll('.trophyCase .milestone')].find(e=>e.dataset.medal===id)
+  if(!row){root.querySelector('#part-gablota')?.scrollIntoView({block:'start'});return}
+  for(let e=row.parentElement;e&&e!==root;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true
+  row.scrollIntoView({block:'center'});row.classList.add('found95');row.tabIndex=-1;row.focus({preventScroll:true})
+  setTimeout(()=>row.classList.remove('found95'),2600)
 }
 let shown60=null
 let shownCash39=null
@@ -84541,6 +84901,7 @@ function launch(options){
   }
   root.querySelector('nav')?.remove()
   root.hidden=true
+  toast95()
   arena.hidden=false
   // A page that is still loading finds the settings by itself.
   if(warm===2)arena.contentWindow?.otStart92?.()

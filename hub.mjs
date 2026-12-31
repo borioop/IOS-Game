@@ -33,6 +33,7 @@ import {past49} from './medals49.mjs'
 import {ask50} from './gear50.mjs'
 import {zones50,zone50,who50,rounds50,gains50,cost50,ring50,shut50,open50,calls50,close50} from './bond50.mjs'
 import {sense50} from './sense50.mjs'
+import {word95,gives95,track95,moves95} from './morale95.mjs'
 import {podium50} from './money35.mjs'
 import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,lonely37,nights37,scene37,farewell37,alone54} from './kin37.mjs'
 import {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,startDrill63,tryDrill63,leftDrill63,arrivals,joinTeam,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
@@ -229,6 +230,8 @@ function save(){
     // The career of a newer game is never written over, even when no other place is left.
     if(c&&shut90.has(key(slot)))throw Error()
     if(c){
+      // Only a line for a card: it can never stand in the way of the save.
+      try{track95(c)}catch{}
       const k=key(slot),old=store().getItem(k),data=disk90(c)
       if(data!==old){
         if(old)try{if(old===last90||JSON.parse(old)?.stage)store().setItem(k+'.bak',old)}catch{}
@@ -554,6 +557,16 @@ function joyPanel67(){
   return card87('glos-szatni','Klub i dom','Relacje',
     line87('Średnia relacji',j.value+'%')+meter(j.value)+line87('Najsłabsza relacja',j.weak+' · '+j.low))
 }
+// v95: morale has a card of its own: how much, what it does now and what moved it.
+function moralePanel95(){
+  if(!c.world)return ''
+  const list=moves95(c)
+  return card87('przemowa','Twoja głowa','Morale',
+    '<div class="mood95"><strong>'+c.morale+'<small> / 100</small></strong><b class="'+(c.morale>=70?'high':c.morale<40?'low':'')+'">'+word95(c.morale)+'</b></div><div class="scale95" aria-hidden="true"><i style="--n:'+c.morale+'%"></i></div>'+
+    gives95(c).map(([label,value])=>line87(label,value)).join('')+
+    (list.length?'<h4 class="last95">Co ostatnio zmieniło morale</h4>'+list.map(([text,value])=>'<div class="line87 move95'+(value[0]==='−'?' down95':'')+'"><span>'+esc(text)+'</span><b>'+value+'</b></div>').join(''):''),
+    guide('Jak działa morale?','Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.'))
+}
 function ties33(){
   return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
 }
@@ -569,7 +582,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Relacje w klubie','Kto w ciebie wierzy i jak zbudować zaufanie',joyPanel67()+ties33()+coachPanel40()+trust64()],
+    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+joyPanel67()+ties33()+coachPanel40()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -1838,20 +1851,12 @@ function draw(){
     rail.onscroll()
   })
   root.classList.toggle('afterMatch',(c?.stage==='report'||news40())&&page!=='settings'&&page!=='retire')
-  if(c?.badgeNotice?.length&&page!=='settings'&&!c.event&&!scene52()){
-    const n=notice65(badges(c),c.badgeNotice),toast=document.createElement('div')
-    toast.className='rewardToast'
-    toast.dataset.kind=n.kind
-    toast.style.setProperty('--metal',n.tone)
-    toast.setAttribute('role','status')
-    toast.innerHTML=panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>')
-    root.append(toast)
-    // The other language is written before the next picture, so the name is measured then.
-    requestAnimationFrame(()=>fit82(toast.querySelector('strong')))
+  if(c?.badgeNotice?.length){
+    if(!demo)news95.push({titles:c.badgeNotice,slot})
     delete c.badgeNotice
     save()
-    setTimeout(()=>toast.remove(),3100)
   }
+  toast95()
   if(told57){
     const note=document.createElement('aside')
     note.setAttribute('role','status');note.textContent=told57;told57=''
@@ -1879,6 +1884,61 @@ function draw(){
   columns65(root)
   bar33()
   scrollTo(0,0)
+}
+// v95: a notice of an achievement lives outside the page, as on a phone: it stays when the page
+// changes, waits during a match or a decision, and leads to its medal. A swipe up puts it away.
+const news95=[],stay95=6000
+let now95=null
+const quiet95=()=>root.hidden||!c||page==='settings'||c.event||!!scene52()||!!practice||!!ring
+function toast95(){
+  if(now95&&now95.slot!==slot)gone95(true)
+  for(let i=news95.length;i--;)if(news95[i].slot!==slot)news95.splice(i,1)
+  const quiet=quiet95()
+  if(now95){
+    now95.el.hidden=quiet
+    clearTimeout(now95.timer)
+    if(quiet){if(now95.since)now95.left=Math.max(2000,now95.left-(performance.now()-now95.since));now95.since=0}
+    else{if(now95.since)now95.left-=performance.now()-now95.since;now95.since=performance.now();now95.timer=setTimeout(()=>gone95(),Math.max(0,now95.left))}
+    return
+  }
+  if(quiet||!news95.length)return
+  // What was won at one moment is one notice.
+  const titles=news95.splice(0).flatMap(x=>x.titles),n=notice65(badges(c),titles),el=document.createElement('div')
+  el.className='rewardToast'
+  el.dataset.kind=n.kind
+  el.style.setProperty('--metal',n.tone)
+  el.setAttribute('role','status')
+  el.innerHTML='<button type="button" aria-label="'+esc(n.title)+' · Pokaż w Profilu">'+panorama(n.art,esc(n.title),n.label+(n.more?' · +'+(n.more-1):''),'reward').replace('<div><small>',sign33[n.sign].replace('<i ','<i class="mark65" ')+'<div><small>').replace('role="heading" aria-level="2"','')+'<i class="go95" aria-hidden="true"></i></button>'
+  document.body.append(el)
+  requestAnimationFrame(()=>fit82(el.querySelector('strong')))
+  now95={el,slot,left:stay95,since:performance.now(),timer:setTimeout(()=>gone95(),stay95)}
+  let from=null
+  el.onpointerdown=e=>{from=e.clientY;try{el.setPointerCapture(e.pointerId)}catch{}}
+  el.onpointermove=e=>{if(from!=null)el.style.setProperty('--drag',Math.min(6,e.clientY-from)+'px')}
+  el.onpointercancel=()=>{from=null;el.style.removeProperty('--drag')}
+  el.onpointerup=e=>{
+    if(from==null)return
+    const move=e.clientY-from;from=null
+    if(move<-18){el.dataset.swiped='1';gone95()}else el.style.removeProperty('--drag')
+  }
+  el.onclick=()=>{if(el.dataset.swiped)return;gone95(true);medal95(n.id)}
+}
+function gone95(at){
+  if(!now95)return
+  const {el,timer}=now95
+  clearTimeout(timer);now95=null
+  if(at||matchMedia('(prefers-reduced-motion:reduce)').matches)el.remove()
+  else{el.classList.add('out95');setTimeout(()=>el.remove(),260)}
+  if(!at)setTimeout(toast95,320)
+}
+// The medal of a notice, open in the Profile and marked for a moment.
+function medal95(id){
+  page='profile';save();draw()
+  const row=id&&[...root.querySelectorAll('.trophyCase .milestone')].find(e=>e.dataset.medal===id)
+  if(!row){root.querySelector('#part-gablota')?.scrollIntoView({block:'start'});return}
+  for(let e=row.parentElement;e&&e!==root;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true
+  row.scrollIntoView({block:'center'});row.classList.add('found95');row.tabIndex=-1;row.focus({preventScroll:true})
+  setTimeout(()=>row.classList.remove('found95'),2600)
 }
 let shown60=null
 // The balance runs to its new value, so a purchase or a payday is visible.
@@ -1963,6 +2023,7 @@ function launch(options){
   }
   root.querySelector('nav')?.remove()
   root.hidden=true
+  toast95()
   arena.hidden=false
   // A page that is still loading finds the settings by itself.
   if(warm===2)arena.contentWindow?.otStart92?.()

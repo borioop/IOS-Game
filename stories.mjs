@@ -397,7 +397,7 @@ function medal(level,title=''){
 }
 export function achievement(b){
  const hidden=b.secret&&!b.won
- return '<div class="milestone '+(b.won?'earned':'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
+ return '<div class="milestone '+(b.won?'earned':'')+'" data-medal="'+(b.won?String(b.id).replace(/"/g,'&quot;'):'')+'" data-tab="'+b.tab+'" style="--metal:'+metals[b.level]+'">'+medal(b.level,b.title)+
    '<div><small>'+b.level+'</small><strong>'+(hidden?'Ukryty medal':b.title.split(' · ')[0])+'</strong><meter aria-hidden="true" min="0" max="'+b.goal+'" value="'+(b.won?b.goal:b.value)+'"></meter></div>'+
    '<b>'+(b.won?'✓ '+sum88(b,b.goal):hidden?'?':sum88(b,b.value)+' / '+sum88(b,b.goal))+'</b></div>'
 }

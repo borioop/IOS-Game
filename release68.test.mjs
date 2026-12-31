@@ -49,10 +49,11 @@ test('v68: a gift works at once, a thing for good, and a second purchase is not 
  // The old collections and their medal count as they did.
  assert.equal(lifestyle(c)-base68(c),6)
 })
-test('v68: the new things stand first, what the player has at the end',()=>{
+test('v68, v95: what can be bought stands first from the cheapest, what the player has at the end',()=>{
  const c=make(3);c.cash=1e6;for(const id of ['buyLifephone','buyown68sygnet','buyTierwear0'])assert.ok(shopAction(c,id),id)
  for(const g of catalog(c).filter(g=>['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze'].includes(g.title))){
-  const order=g.rows.map(r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:String(r.lock).startsWith('Od sezonu')?2:!r.lock&&news68(c).includes(r.name)?0:1);assert.deepEqual(order,[...order].sort(),g.title)
+  const order=g.rows.map(r=>/^(Posiadasz|Podarowane)$/.test(r.lock)?3:String(r.lock).startsWith('Od sezonu')?2:r.lock?1:0);assert.deepEqual(order,[...order].sort(),g.title)
+  const free=g.rows.filter(r=>!r.lock).map(r=>r.price);assert.deepEqual(free,[...free].sort((a,b)=>a-b),g.title)
  }
  const html=shopPanel(c);assert.equal(html.split('class="tag68"').length-1,news68(c).length+newDeals93(c).length);assert.ok(!news68(c).includes('Sygnet'))
  const shown=catalog(c).flatMap(g=>g.rows).filter(r=>!(Number(String(r.lock).slice(9))>c.season+2));assert.equal(html.split('<div class="product">').length-1,shown.length)

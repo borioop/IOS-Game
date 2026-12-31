@@ -7135,3 +7135,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Om promotie
 O utrzymanie|Tegen degradatie
 Eliminacje do Ligi Elity|Kwalificatie voor de Eliteliga
+Premia od wychowanków|Aandeel van jeugdspelers
+Wypłaty sponsorów|Betalingen van sponsors
+Ryzyko kontuzji|Blessurerisico
+Spadek umiejętności z wiekiem|Vaardigheidsverlies door leeftijd
+Drużyna po asyście|Team na een assist
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Je bouwt het lokale voetbal op en elk niveau geeft je een blijvende bonus. Niveau 5 en 10 voegen een tweede toe. De bonussen gelden tot het einde van je carrière bij elke club en tellen niet mee voor de limieten van de andere afdelingen.
+Rozbuduj|Uitbreiden
+Zbuduj|Bouwen
+Wychowankowie|Jeugdspelers
+Znakomite|Uitstekend
+Stabilne|Stabiel
+Słabe|Laag
+Odpoczynek między meczami|Rust tussen wedstrijden
+Twoja głowa|Je gemoed
+Co ostatnio zmieniło morale|Wat je moraal onlangs veranderde
+Jak działa morale?|Hoe werkt moraal?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Moraal is je zelfvertrouwen. Hoe hoger, hoe preciezer je speelt. Boven 70 punten leer je sneller en rust je beter, onder 40 punten langzamer en slechter. Het stijgt na een overwinning, een nagekomen belofte, een vrije avond en dankzij dingen uit de winkel. Het daalt na een nederlaag, een blessure en een rode kaart. Je staf en dingen uit de winkel tillen het na een wedstrijd tot hoogstens 70 punten. Overwinningen en goede keuzes brengen je hoger.
+Jak się czujesz i kto w ciebie wierzy|Hoe je je voelt en wie in je gelooft
+Morale i relacje|Moraal en relaties
+Pokaż w Profilu|Toon in Profiel
+Masz / limit|Je hebt / limiet
+od poziomu 5|vanaf niveau 5
+Bardzo słabe|Heel laag

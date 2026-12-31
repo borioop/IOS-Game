@@ -7037,4 +7037,27 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|For promotion
 O utrzymanie|To stay up
 Eliminacje do Ligi Elity|Elite League qualifiers
+Premia od wychowanków|Academy graduates’ share
+Wypłaty sponsorów|Sponsor payments
+Ryzyko kontuzji|Injury risk
+Spadek umiejętności z wiekiem|Skill loss with age
+Drużyna po asyście|Team after an assist
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|You build up local football, and every level gives you a permanent bonus. Levels 5 and 10 add a second one. The bonuses last until the end of your career at any club and do not count towards the limits of the other shelves.
+Rozbuduj|Expand
+Zbuduj|Build
+Wychowankowie|Academy graduates
+Znakomite|Excellent
+Stabilne|Steady
+Słabe|Low
+Odpoczynek między meczami|Rest between matches
+Twoja głowa|Your mindset
+Co ostatnio zmieniło morale|What changed your morale lately
+Jak działa morale?|How does morale work?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|Morale is your confidence. The higher it is, the more accurate you are. Above 70 points you learn faster and rest better, below 40 points slower and worse. It rises after a win, a promise kept, a free evening and thanks to things from the shop. It falls after a defeat, an injury or a red card. Staff and things from the shop lift it after a match to 70 points at most. Wins and good decisions take it higher.
+Jak się czujesz i kto w ciebie wierzy|How you feel and who believes in you
+Morale i relacje|Morale and relationships
+Pokaż w Profilu|Show in Profile
+Masz / limit|You have / limit
+od poziomu 5|from level 5
+Bardzo słabe|Very low
 `

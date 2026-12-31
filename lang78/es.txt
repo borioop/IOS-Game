@@ -7073,3 +7073,26 @@ Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w 
 O awans|Por el ascenso
 O utrzymanie|Por la permanencia
 Eliminacje do Ligi Elity|Clasificación para la Liga Élite
+Premia od wychowanków|Ingresos por canteranos
+Wypłaty sponsorów|Pagos de patrocinadores
+Ryzyko kontuzji|Riesgo de lesión
+Spadek umiejętności z wiekiem|Pérdida de nivel con la edad
+Drużyna po asyście|Equipo tras una asistencia
+Rozwijasz lokalny futbol, a każdy poziom daje ci premię na stałe. Poziomy 5 i 10 dokładają drugą. Premie działają do końca kariery w każdym klubie i nie wliczają się do limitów innych półek.|Impulsas el fútbol local y cada nivel te da una bonificación permanente. Los niveles 5 y 10 añaden otra. Las bonificaciones duran hasta el final de tu carrera en cualquier club y no cuentan para los límites de las demás secciones.
+Rozbuduj|Ampliar
+Zbuduj|Construir
+Wychowankowie|Canteranos
+Znakomite|Excelente
+Stabilne|Estable
+Słabe|Baja
+Odpoczynek między meczami|Descanso entre partidos
+Twoja głowa|Tu cabeza
+Co ostatnio zmieniło morale|Qué ha cambiado tu moral últimamente
+Jak działa morale?|¿Cómo funciona la moral?
+Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.|La moral es tu confianza. Cuanto más alta, más preciso eres. Por encima de 70 puntos aprendes más rápido y descansas mejor; por debajo de 40, más lento y peor. Sube tras una victoria, una promesa cumplida, una tarde libre y gracias a cosas de la tienda. Baja tras una derrota, una lesión y una tarjeta roja. Tu equipo personal y las cosas de la tienda la suben tras un partido hasta 70 puntos como máximo. Más arriba te llevan las victorias y las buenas decisiones.
+Jak się czujesz i kto w ciebie wierzy|Cómo te sientes y quién cree en ti
+Morale i relacje|Moral y relaciones
+Pokaż w Profilu|Ver en el Perfil
+Masz / limit|Tienes / límite
+od poziomu 5|desde el nivel 5
+Bardzo słabe|Por los suelos

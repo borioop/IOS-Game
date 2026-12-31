@@ -78,8 +78,9 @@ test('winter status follows elimination and byes, summer status reads upcoming e
 test('title holders qualify across relegation, with unique European fields',()=>{
  const c=player(),w=c.world
  const cups=w.events.filter(t=>t.kind==='world')
- // v90: a table of every country that has a league.
- const top=lands.map((n,i)=>w.divisions[all90.findIndex(l=>l[1]===i&&l[2]===1)])
+ // v95: a career of package 94 in its last summer; the places of eighteen countries are in lands95.test.mjs.
+ w.divisions.length=27;w.coeff.length=8
+ const top=lands.slice(0,8).map((n,i)=>w.divisions[all90.findIndex(l=>l[1]===i&&l[2]===1)])
  cups[0].winner=w.me;cups[1].winner=europe[1][1][1];cups[2].winner=europe[2][1][1]
  const pools=europe22(w,top)
  assert.equal(new Set(pools.flat()).size,108)

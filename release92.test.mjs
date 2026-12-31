@@ -23,7 +23,7 @@ test('v92: a dear new thing is among the news of its season',()=>{assert.ok(news
 test('v92: a cook, a media manager, new boots, a shake and four projects can be bought and work',()=>{
  const c=make(4);c.cash=1e6;c.energy=40;c.morale=50
  for(const id of ['buyHirecook92','buyHiremedia92','buyBoot9','buyDrink5','buyLegacytalent92'])assert.ok(shopAction(c,id),id)
- assert.equal(c.energy,85);assert.equal(c.shop.wear,9);assert.equal(c.shop.life.talent92,1);assert.match(row(c,'buyLegacytalent92').detail,/Poziom 1 z 10/)
+ assert.equal(c.energy,85);assert.equal(c.shop.wear,9);assert.equal(c.shop.life.talent92,1);assert.match(row(c,'buyLegacytalent92').detail,/Poziom 1 \/ 10/)
  const fans=c.ties[2],morale=c.morale;c.log=[];c.energy=50;shopRound(c,{score:[2,0],goals:0,assists:0})
  assert.equal(c.ties[2],fans+1);assert.equal(c.energy,52);assert.ok(c.morale>=Math.min(70,morale));assert.equal(c.shop.staff.cook92,49)
 })
