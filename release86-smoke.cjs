@@ -7,9 +7,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const base=career35(players35.good,2,1).c
  Object.assign(base,{event:false,stage:'hub',energy:90,badgeNotice:[]})
  for(const k of ['report','seed','story','rondo50','trainingKey','sessionResult','seen86'])delete base[k];delete base.world.saga40?.show;delete base.world.talk;delete base.world.retry;base.world.signedSR=0;base.goals=15
- base.joy39={pick:'slizg',open:['slizg','taniec'],used:{}}
+ base.joy39={pick:'slizg',open:['slizg','taniec','serce'],used:{}}
  for(const k of Object.keys(base.ties))base.ties[k]=50
- const news=structuredClone(base);news.seen86={joys:['slizg','taniec'],shop:3}
+ const news=structuredClone(base);news.seen86={joys:[...base.joy39.open],shop:3}
  news.joy39.open.push('salto')
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  await Promise.all([[390,844,'pl'],[320,568,'de'],[375,667,'tr'],[820,1180,'en']].map(async([width,height,lang])=>{

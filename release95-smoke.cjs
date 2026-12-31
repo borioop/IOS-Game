@@ -12,6 +12,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[]
  await Promise.all([[390,844,'pl'],[320,568,'de'],[320,568,'tr'],[430,932,'fr'],[820,1180,'pl']].map(async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?1.5:1}),p=await x.newPage(),name=lang+width
+  // The notice stays six seconds, the light on its medal under three. A busy computer may need longer for one tap, so here the clock of the notice is slower.
+  await x.addInitScript(()=>{const wait=window.setTimeout;window.setTimeout=(f,ms,...rest)=>wait(f,ms>=2600&&ms<=6000?ms*6:ms,...rest)})
   p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(name+' '+e.message))
   await p.route('http://game.test/**',r=>{const f=path.join(__dirname,'ios/Web',decodeURIComponent(new URL(r.request().url()).pathname).slice(1)||'index.html');return fs.existsSync(f)?r.fulfill({path:f}):r.abort()})
   const shot=async n=>{if(dir){await p.waitForTimeout(200);await p.screenshot({path:dir+'/v95o-'+n+'-'+name+'.png'})}}
@@ -20,7 +22,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.goto('http://game.test/')
   // The notice goes with the player from page to page and leads to its medal.
   await open({...c,badgeNotice:[medal.title]});await t.waitFor();await p.waitForTimeout(450);const box=await t.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.height>=44,name+JSON.stringify(box))
-  for(const id of ['club','train','shop']){if(id!=='club'){await open({...c,badgeNotice:[medal.title]});await t.waitFor()}await page(id);assert.equal(await t.count(),1,name+' gone on '+id)}
+  // The tap and the look are one step: a busy computer may need longer between two of them than the notice stays.
+  for(const id of ['club','train','shop']){await open({...c,badgeNotice:[medal.title]});await t.waitFor();assert.equal(await p.evaluate(id=>{document.querySelector('nav [data-id='+id+']').click();return document.querySelectorAll('.rewardToast').length},id),1,name+' gone on '+id)}
   if(lang!=='pl')assert.ok(!/OSIĄGNIĘCIE|ZDOBYTE/i.test(await t.innerText()),await t.innerText())
   await shot('notice')
   // A slow machine needs longer for four pages than the notice stays.

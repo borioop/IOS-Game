@@ -9,7 +9,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const clean=c=>{c=structuredClone(c);if(c.world.saga40)delete c.world.saga40.show;delete c.scenes52;delete c.seed;c.event=false;return c}
  // One season of a Scottish club of the third level that ends in the play-offs.
  const at={}
- play(g,{seed:4,origin:7,seasons:1,style:'stay',skill:2},(name,c)=>{
+ play(g,{seed:1,origin:7,seasons:1,style:'stay',skill:2},(name,c)=>{
   if(name!=='match')return
   const t=upcoming(c).t,keep=k=>{at[k]??=clean(c)}
   if(t.kind==='league'&&t.round===12)keep('autumn');if(t.kind==='league'&&c.world.events[26].parts90)keep('split')

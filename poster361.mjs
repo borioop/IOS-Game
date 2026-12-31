@@ -50,14 +50,16 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief='',speech=''
   const played=league&&[a,b].some(id=>form(id))
   const [left,right]=sides361(a,b)
   const neutral=ground50(f)==='neutral'
-  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong style="--w:'+Math.max(4,...team(id).split(' ').map(x=>x.length))+'">'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
+  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong'+(f.national?' class="land95"':'')+' style="--w:'+Math.max(4,...team(id).split(' ').map(x=>x.length))+'">'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
   // v77: the first leg, each number on the side of today's crest, the way the scoreboard shows it.
   const leg=cfg.tie47?.legs&&(f.home?cfg.tie47.first:[...cfg.tie47.first].reverse())
   const venue=info(c.world,a)
-  const tile=(pic,title,text,more='')=>'<div>'+pic+'<p><small>'+title+'</small><strong>'+text+'</strong>'+more+'</p></div>'
+  // A long word takes smaller letters: it stays whole on a small phone.
+  const long=text=>Math.max(...String(text).split(/[\s-]+/).map(x=>x.length))
+  const tile=(pic,title,text,more='')=>'<div>'+pic+'<p><small>'+title+'</small><strong'+(long(text)>10?' class="long95" style="--w:'+long(text)+'"':'')+'>'+text+'</strong>'+more+'</p></div>'
   const wind=weather.wind?Math.abs(weather.wind)+' m/s '+(weather.wind<0?'←':'→'):'bez wiatru'
   return '<div class="poster361">'+(stake?'<div class="sky361 big39 '+art+'"><small>'+day(date)+' · '+(f.t.bar90?'':esc(f.t.name)+' · ')+esc(f.stage)+'</small><h1>'+stake.title+'</h1><span>'+stake.text+'</span></div>':
     '<div class="sky361" data-hour="'+weather.hour+'" style="--pos:'+cell+'"><small>'+day(date)+'</small><h1>'+esc(f.t.name)+'</h1><span>'+esc(f.stage)+(f.t.parts90?' · po podziale tabeli':'')+'</span></div>')+
