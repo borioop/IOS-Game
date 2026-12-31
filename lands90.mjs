@@ -115,7 +115,7 @@ export const code90=n=>plan[n-countries.length]?.code
 export const reserve90=id=>reserves.has(id)
 // v95: the clubs of league d that may go up, in the order of the table. In some countries a
 // second team can climb from the third level to the second, when its first team plays at the
-// top. Austria lets three of them play there.
+// top. Austria and Portugal let three of them play there.
 export const climbs90=d=>leagues[d][2]===3&&plan[leagues[d][1]-countries.length]?.climb||0
 export function able95(w,d,table){
  const most=climbs90(d)

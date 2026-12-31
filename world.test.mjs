@@ -97,7 +97,8 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   for(const t of all.filter(t=>t.bar90)){
     assert.equal(t.games.length,t.bar90.play.reduce((n,k,i)=>n+t.bar90.legs[i]*k/2,0))
     // The loser of a tie against the drop goes down, every other winner plays above.
-    if(t.bar90.prize!=='down')assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner),t.name)
+    if(t.bar90.prize==='euro')assert.ok(w.entries.flat().includes(t.winner),t.name)
+    else if(t.bar90.prize!=='down')assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner),t.name)
   }
   assert.equal(playoffs.filter(t=>t.four).length,6)
   for(const p of playoffs){
@@ -108,7 +109,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7+cups90.length)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.length)
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)
@@ -119,7 +120,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   }
   assert.equal(c.archive[0].xi.length,11)
   assert.equal(standings(w.events[0])[0],396)
-  assert.equal(new Set(w.next.flat()).size,1059)
+  assert.equal(new Set(w.next.flat()).size,1058)
   for(const t of w.events.slice(0,leagues.length)){
     for(const p of leaders(c,t)){
       if(p.role==='Bramkarz')assert.equal(p.g,0)
@@ -262,6 +263,8 @@ test('v91: the list of all time holds every match once, also between the last ma
   match(c);assert.deepEqual(c.world.records,{});const first=book91(c)[key()];assert.equal(first[2]>0||first[0]>0,true);assert.equal(first[0],2)
   season(c)
   const sums=Object.values(c.world.records).reduce((n,l)=>n+l[0],0)
-  assert.ok(sums>0);assert.deepEqual(book91(c),c.world.records)
-  assert.equal(Object.values(book91(c)).reduce((n,l)=>n+l[0],0),sums)
+  // v95: the leagues that play from spring to autumn go on, so their matches wait for the winter.
+  const on=c.world.events.filter(e=>e.year95&&e.closed95==null).reduce((n,e)=>n+Object.values(e.stats).reduce((n,l)=>n+l[0],0),0),book=book91(c)
+  assert.ok(sums>0&&on>0);assert.equal(Object.values(book).reduce((n,l)=>n+l[0],0),sums+on)
+  assert.ok(Object.entries(c.world.records).every(([k,l])=>book[k][0]>=l[0]&&book[k][2]>=l[2]));assert.deepEqual(book[key()],c.world.records[key()])
 })

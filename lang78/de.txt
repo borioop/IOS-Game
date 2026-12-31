@@ -7101,7 +7101,7 @@ Masz / limit|Du hast / Grenze
 od poziomu 5|ab Stufe 5
 Bardzo słabe|Am Boden
 Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Diese Liga spielt vom Frühjahr bis zum Herbst. Im August läuft die zweite Saisonhälfte, und vor dem Winter steht die Abschlusstabelle.
-Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Der Siebte und der Achte bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Die Vereine auf den Plätzen 7 und 8 bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
 W grupie o awans każdy klub zaczyna od zera.|In der Aufstiegsgruppe beginnen alle Vereine bei null.
 W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|In den anderen Gruppen starten die Vereine mit Bonuspunkten für ihren Platz und ihre bisherigen Punkte.
 Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, und nur, wenn die erste Mannschaft in der höchsten spielt.

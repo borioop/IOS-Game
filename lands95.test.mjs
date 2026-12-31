@@ -238,7 +238,7 @@ test('v95: Portugal gives a head start in the lower groups, Romania plays for th
  assert.ok(bonus>0);assert.equal(euro,3)
 })
 test('v95: second teams climb where the rules let them',()=>{
- assert.deepEqual(plan90.map((p,i)=>climbs90(leagues.findIndex(l=>l[1]===6+i&&l[2]===3))),[0,0,0,99,99,3,0,0,0,0,0,0])
+ assert.deepEqual(plan90.map((p,i)=>climbs90(leagues.findIndex(l=>l[1]===6+i&&l[2]===3))),[0,0,0,3,99,3,0,0,0,0,0,0])
  const w=begin(g,{seed:5,origin:10,nationality:3}).world,be=at('BE',3),side=w.divisions[be].find(id=>reserve90(id)&&w.divisions[at('BE',1)].includes(parent90(id)))
  const table=[side,...w.divisions[be].filter(id=>id!==side)];assert.equal(able95(w,be,table)[0],side)
  // Its first team in the second league keeps it where it is.

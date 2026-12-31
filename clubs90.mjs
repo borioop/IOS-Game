@@ -681,7 +681,7 @@ export const plan90=[
   code:'PT',
   coeff:12,
   reserves:[860,863,867,881],
-  climb:99,
+  climb:3,
   pay:0.7,
   board:'ACADEMIA',
   goal:2,

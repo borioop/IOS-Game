@@ -7263,7 +7263,7 @@ Masz / limit|Sende / sınır
 od poziomu 5|5. seviyeden itibaren
 Bardzo słabe|Çok düşük
 Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Bu lig ilkbahardan sonbahara kadar oynanır. Ağustosta sezonun ikinci yarısı sürer, puan durumu kıştan önce kesinleşir.
-Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Yedinci ile sekizinci tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|7. ve 8. sıradaki takımlar tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
 W grupie o awans każdy klub zaczyna od zera.|Yükselme grubunda tüm takımlar sıfırdan başlar.
 W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Diğer gruplarda takımlar, sıralarına ve topladıkları puanlara göre bonus puanla başlar.
 Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|B takımları en fazla ikinci lige yükselebilir, o da yalnız A takımı en üst ligdeyse.

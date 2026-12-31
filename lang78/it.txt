@@ -7089,7 +7089,7 @@ Masz / limit|Hai / limite
 od poziomu 5|dal livello 5
 Bardzo słabe|A terra
 Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Questo campionato si gioca dalla primavera all’autunno. Ad agosto è in corso la seconda metà della stagione e la classifica si chiude prima dell’inverno.
-Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|La settima e l’ottava giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Le squadre ai posti 7 e 8 giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
 W grupie o awans każdy klub zaczyna od zera.|Nel girone promozione tutti ripartono da zero.
 W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Negli altri gironi si parte con un bonus per la posizione e per i punti conquistati.
 Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Le seconde squadre possono salire al massimo nella seconda serie, e solo se la prima squadra gioca nella massima.

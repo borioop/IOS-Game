@@ -6744,7 +6744,7 @@ const plan90=[
   code:'PT',
   coeff:12,
   reserves:[860,863,867,881],
-  climb:99,
+  climb:3,
   pay:0.7,
   board:'ACADEMIA',
   goal:2,
@@ -22841,7 +22841,7 @@ Tienes / límite
 desde el nivel 5
 Por los suelos
 Esta liga se juega de primavera a otoño. En agosto va por la segunda mitad y la clasificación se cierra antes del invierno.
-El séptimo y el octavo juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
+Los clubes de los puestos 7 y 8 juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
 En el grupo de ascenso todos empiezan de cero.
 En los demás grupos los clubes empiezan con una bonificación por su puesto y por los puntos logrados.
 Los filiales solo pueden subir hasta la segunda categoría, y siempre que su primer equipo juegue en la máxima.
@@ -30018,7 +30018,7 @@ Você tem / limite
 a partir do nível 5
 No chão
 Esta liga vai da primavera ao outono. Em agosto a temporada está na segunda metade, e a tabela fecha antes do inverno.
-O sétimo e o oitavo fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
+Os clubes nas posições 7 e 8 fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
 No grupo do acesso todos começam do zero.
 Nos outros grupos os clubes começam com bônus pela posição e pelos pontos conquistados.
 Os times B só podem subir até a segunda divisão, e apenas se o time principal estiver na primeira.
@@ -37190,7 +37190,7 @@ Du hast / Grenze
 ab Stufe 5
 Am Boden
 Diese Liga spielt vom Frühjahr bis zum Herbst. Im August läuft die zweite Saisonhälfte, und vor dem Winter steht die Abschlusstabelle.
-Der Siebte und der Achte bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
+Die Vereine auf den Plätzen 7 und 8 bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
 In der Aufstiegsgruppe beginnen alle Vereine bei null.
 In den anderen Gruppen starten die Vereine mit Bonuspunkten für ihren Platz und ihre bisherigen Punkte.
 Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, und nur, wenn die erste Mannschaft in der höchsten spielt.
@@ -44375,7 +44375,7 @@ Tu as / limite
 dès le niveau 5
 Au plus bas
 Ce championnat se joue du printemps à l’automne. En août, la seconde moitié de la saison est en cours et le classement est figé avant l’hiver.
-Le septième et le huitième jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
+Les clubs aux places 7 et 8 jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
 Dans le groupe d’accession, tous les clubs repartent de zéro.
 Dans les autres groupes, les clubs démarrent avec un bonus selon leur place et les points obtenus.
 Les équipes réserves ne peuvent monter que jusqu’en deuxième division, et seulement si l’équipe première joue dans l’élite.
@@ -51568,7 +51568,7 @@ Hai / limite
 dal livello 5
 A terra
 Questo campionato si gioca dalla primavera all’autunno. Ad agosto è in corso la seconda metà della stagione e la classifica si chiude prima dell’inverno.
-La settima e l’ottava giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
+Le squadre ai posti 7 e 8 giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
 Nel girone promozione tutti ripartono da zero.
 Negli altri gironi si parte con un bonus per la posizione e per i punti conquistati.
 Le seconde squadre possono salire al massimo nella seconda serie, e solo se la prima squadra gioca nella massima.
@@ -65986,7 +65986,7 @@ Sende / sınır
 5. seviyeden itibaren
 Çok düşük
 Bu lig ilkbahardan sonbahara kadar oynanır. Ağustosta sezonun ikinci yarısı sürer, puan durumu kıştan önce kesinleşir.
-Yedinci ile sekizinci tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
+7. ve 8. sıradaki takımlar tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
 Yükselme grubunda tüm takımlar sıfırdan başlar.
 Diğer gruplarda takımlar, sıralarına ve topladıkları puanlara göre bonus puanla başlar.
 B takımları en fazla ikinci lige yükselebilir, o da yalnız A takımı en üst ligdeyse.
@@ -84091,7 +84091,7 @@ function refreshBoards(){
   if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
-  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
+  cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   // v92: the matches ahead stand under the table, then the last results.
   let html='',ours='',ahead93=''
   const rule=rule83(e,c.season)
@@ -84114,7 +84114,7 @@ function refreshBoards(){
     if(knock){
       const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
-        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?e.bar90.prize==='down'?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
+        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
@@ -84314,6 +84314,7 @@ function versus48(){
   return '<div class="versus48"><h3>Porównanie karier</h3><table><thead><tr><th></th>'+table.names.map((n,i)=>'<th>'+esc(n)+(i===0&&now.length?'<small>Obecna</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     table.rows.map(r=>'<tr><th>'+r.name+'</th>'+r.values.map((v,i)=>'<td class="'+(r.best[i]?'best48':'')+'">'+(r.name==='Majątek'?cashLabel(v):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+const past95=c=>c.world?{...c,world:{...c.world,events:[],calendar:[],records:{},rosters:[]}}:c
 function gallery(){
   return versus48()+((read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
     row('Stan konta',cashLabel(p.cash||0))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.half95?'Liga gra dalej':a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
@@ -85376,7 +85377,7 @@ root.onclick=e=>{
     try{
       const records=read('ot.gallery')||[]
       // The career leaves its place only when the gallery is on the disk.
-      sure57(store(),'ot.gallery',JSON.stringify([c,...records]))
+      sure57(store(),'ot.gallery',JSON.stringify([past95(c),...records]))
       store().removeItem(key(slot))
       store().removeItem(key(slot)+'.bak')
       c=null;page='over63'

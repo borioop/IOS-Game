@@ -12,7 +12,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
  // The list of languages opens as a sheet, like every list of the game.
  const names={en:'English',pl:'Polski'},speak=async(p,k)=>{await p.tap('.picker:has(+.tongue78)');await p.tap('.choices button:text-is("'+names[k]+'")')}
  // 1. The language of the phone or English, Polish from the list, the academy in the country of the phone.
- await Promise.all([['pl-PL','Polska'],['de-CH','Niemcy','Szwajcaria'],['en-US','Anglia','USA'],['uk-UA','Anglia','Ukraina'],['ja-JP','Niemcy','Japonia']].map(async([locale,origin,nation=origin],i)=>{
+ await Promise.all([['pl-PL','Polska'],['de-CH','Szwajcaria'],['en-US','Anglia','USA'],['uk-UA','Anglia','Ukraina'],['ja-JP','Niemcy','Japonia']].map(async([locale,origin,nation=origin],i)=>{
   const p=await open({locale,viewport:{width:i%2?320:390,height:i%2?568:844}})
   const own=['de','pl'].find(l=>locale.startsWith(l))||'en';assert.match(await p.locator('main').innerText(),{de:/Karriere/i,pl:/Rozpocznij karierę/i,en:/Start your career/i}[own]);assert.equal(await p.evaluate(()=>document.documentElement.lang),own)
   assert.ok((await p.locator('.tongue67 .picker').boundingBox()).height>=44)
@@ -22,7 +22,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.equal(await p.locator('.tongue67').count(),0);assert.equal(v.name.split(' ')[1],{de:'Brandt',pl:'Nowak',en:'Carter'}[own])
   // The value of a country of the academy is its translated text and the game reads its index; a national team keeps its Polish name (v83).
   const words=await p.evaluate(()=>[document.querySelector('[name=origin]').selectedIndex,document.querySelector('[name=nation]').value])
-  const {countries}=await import('./season26.mjs');assert.deepEqual(words,[countries.indexOf(origin),nation],locale)
+  const {lands:countries}=await import('./lands90.mjs');assert.deepEqual(words,[countries.indexOf(origin),nation],locale)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.context().close()
  }))
 

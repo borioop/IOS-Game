@@ -7097,7 +7097,7 @@ Masz / limit|Tienes / límite
 od poziomu 5|desde el nivel 5
 Bardzo słabe|Por los suelos
 Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Esta liga se juega de primavera a otoño. En agosto va por la segunda mitad y la clasificación se cierra antes del invierno.
-Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|El séptimo y el octavo juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Los clubes de los puestos 7 y 8 juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
 W grupie o awans każdy klub zaczyna od zera.|En el grupo de ascenso todos empiezan de cero.
 W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|En los demás grupos los clubes empiezan con una bonificación por su puesto y por los puntos logrados.
 Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Los filiales solo pueden subir hasta la segunda categoría, y siempre que su primer equipo juegue en la máxima.

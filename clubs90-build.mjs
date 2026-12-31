@@ -25,6 +25,7 @@ const plan=process.argv[2],json=f=>JSON.parse(readFileSync(plan+'/'+f,'utf8')),c
 //  weeks: matches before the winter, the last day of autumn, the first of spring, days in midweek.
 //  year:  the league plays from spring to autumn: its season ends before the winter window.
 //  climb: second teams may go up to the second level, at most so many of them (99: no limit).
+//         In Portugal the league cup has 33 seats for the first teams, so three second teams fit in.
 //  legs:  matches of every round of the cup, where a round has two of them; dates has a day for each.
 //  early: the form of the second cup in the season 2026/27, before its reform.
 //  axis:  towns in the order in which the third level is cut into two groups.
@@ -54,7 +55,7 @@ const own=[
    {seats:[[2,0,4],[2,0,7],[2,0,5],[2,0,6],[2,0,3]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'up'}],
   dates:[[15,45,135,195,285,365,425,465]],legs:[1,1,1,1,1,2,1]},
  {code:'PT',coeff:12,pay:.7,board:'ACADEMIA',money:{rich:.22,keen:.9,firm:1.02,share:[1,.4,.15],book:[32,1.5,.1],least:[.5,.08,.01]},
-  climb:99,rules:{1:{down:2},2:{up:2,down:2},3:{up:[2,0],rounds:18,split:{after:18,merge:4,zero:1,bonus:1,parts:[[8,14],[6,10]]},weeks:{autumn:18,from:300}}},
+  climb:3,rules:{1:{down:2},2:{up:2,down:2},3:{up:[2,0],rounds:18,split:{after:18,merge:4,zero:1,bonus:1,parts:[[8,14],[6,10]]},weeks:{autumn:18,from:300}}},
   bars:[tie([2,0,16],[3,0,3]),tie([1,0,16],[2,0,3])],
   dates:[[25,145,225,305,405,465],[15,45,55,135,205,265,285]],early:{dates:[135,245,255],play:[8,4,2],best:[[1,6],[2,2]]},
   axis:'Viana,Chaves,Braga,Barcelos,Fafe,Guimarães,Famalicão,Póvoa,Vizela,Moreira,Vila das Aves,Felgueiras,Vila do Conde,Trofa,Paços,Amarante,Penafiel,Paredes,Leça,Matosinhos,Marco,Porto,Lourosa,São João,Feira,Arouca,Azeméis,Viseu,Tondela,Covilhã,Coimbra,Cernache,Leiria,Caldas,Santarém,Torres,Mafra,Alverca,Amadora,Lisboa,Estoril,Évora,Loulé,Portimão,Faro,Ponta,Funchal'},

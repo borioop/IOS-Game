@@ -49,8 +49,8 @@ const fs=require('node:fs')
   await open(summer);await snap('summer');await snap('summer-full',null,true)
   assert.equal(await p.locator('nav').count(),0)
   assert.ok(await p.locator('.news40').count()>=4);assert.equal(await p.locator('.news40.mine40').count()>=1,true)
-  // Six leagues, and since v83 the champions of the continents and of the world of that summer.
-  const kings=await p.locator('.champs40 div').count();assert.ok(kings>=6&&kings<=12,String(kings))
+  // A champion of every country (18 since v95), and since v83 the champions of the continents and of the world of that summer.
+  const kings=await p.locator('.champs40 div').count();assert.ok(kings>=18&&kings<=24,String(kings))
   assert.deepEqual(await fits('.lato40'),good)
   await p.$eval('[data-id=summer40]',b=>b.click())
   assert.equal(await p.locator('.locker').count(),1);assert.equal((await saved()).world.saga40.show,undefined)

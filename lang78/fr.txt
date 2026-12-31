@@ -7106,7 +7106,7 @@ Masz / limit|Tu as / limite
 od poziomu 5|dès le niveau 5
 Bardzo słabe|Au plus bas
 Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Ce championnat se joue du printemps à l’automne. En août, la seconde moitié de la saison est en cours et le classement est figé avant l’hiver.
-Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Le septième et le huitième jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Les clubs aux places 7 et 8 jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
 W grupie o awans każdy klub zaczyna od zera.|Dans le groupe d’accession, tous les clubs repartent de zéro.
 W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Dans les autres groupes, les clubs démarrent avec un bonus selon leur place et les points obtenus.
 Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Les équipes réserves ne peuvent monter que jusqu’en deuxième division, et seulement si l’équipe première joue dans l’élite.

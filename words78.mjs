@@ -7060,7 +7060,7 @@ Tienes / límite
 desde el nivel 5
 Por los suelos
 Esta liga se juega de primavera a otoño. En agosto va por la segunda mitad y la clasificación se cierra antes del invierno.
-El séptimo y el octavo juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
+Los clubes de los puestos 7 y 8 juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
 En el grupo de ascenso todos empiezan de cero.
 En los demás grupos los clubes empiezan con una bonificación por su puesto y por los puntos logrados.
 Los filiales solo pueden subir hasta la segunda categoría, y siempre que su primer equipo juegue en la máxima.
@@ -14237,7 +14237,7 @@ Você tem / limite
 a partir do nível 5
 No chão
 Esta liga vai da primavera ao outono. Em agosto a temporada está na segunda metade, e a tabela fecha antes do inverno.
-O sétimo e o oitavo fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
+Os clubes nas posições 7 e 8 fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
 No grupo do acesso todos começam do zero.
 Nos outros grupos os clubes começam com bônus pela posição e pelos pontos conquistados.
 Os times B só podem subir até a segunda divisão, e apenas se o time principal estiver na primeira.
@@ -21409,7 +21409,7 @@ Du hast / Grenze
 ab Stufe 5
 Am Boden
 Diese Liga spielt vom Frühjahr bis zum Herbst. Im August läuft die zweite Saisonhälfte, und vor dem Winter steht die Abschlusstabelle.
-Der Siebte und der Achte bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
+Die Vereine auf den Plätzen 7 und 8 bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
 In der Aufstiegsgruppe beginnen alle Vereine bei null.
 In den anderen Gruppen starten die Vereine mit Bonuspunkten für ihren Platz und ihre bisherigen Punkte.
 Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, und nur, wenn die erste Mannschaft in der höchsten spielt.
@@ -28594,7 +28594,7 @@ Tu as / limite
 dès le niveau 5
 Au plus bas
 Ce championnat se joue du printemps à l’automne. En août, la seconde moitié de la saison est en cours et le classement est figé avant l’hiver.
-Le septième et le huitième jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
+Les clubs aux places 7 et 8 jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
 Dans le groupe d’accession, tous les clubs repartent de zéro.
 Dans les autres groupes, les clubs démarrent avec un bonus selon leur place et les points obtenus.
 Les équipes réserves ne peuvent monter que jusqu’en deuxième division, et seulement si l’équipe première joue dans l’élite.
@@ -35787,7 +35787,7 @@ Hai / limite
 dal livello 5
 A terra
 Questo campionato si gioca dalla primavera all’autunno. Ad agosto è in corso la seconda metà della stagione e la classifica si chiude prima dell’inverno.
-La settima e l’ottava giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
+Le squadre ai posti 7 e 8 giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
 Nel girone promozione tutti ripartono da zero.
 Negli altri gironi si parte con un bonus per la posizione e per i punti conquistati.
 Le seconde squadre possono salire al massimo nella seconda serie, e solo se la prima squadra gioca nella massima.
@@ -50205,7 +50205,7 @@ Sende / sınır
 5. seviyeden itibaren
 Çok düşük
 Bu lig ilkbahardan sonbahara kadar oynanır. Ağustosta sezonun ikinci yarısı sürer, puan durumu kıştan önce kesinleşir.
-Yedinci ile sekizinci tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
+7. ve 8. sıradaki takımlar tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
 Yükselme grubunda tüm takımlar sıfırdan başlar.
 Diğer gruplarda takımlar, sıralarına ve topladıkları puanlara göre bonus puanla başlar.
 B takımları en fazla ikinci lige yükselebilir, o da yalnız A takımı en üst ligdeyse.

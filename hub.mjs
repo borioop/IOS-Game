@@ -902,7 +902,7 @@ function refreshBoards(){
   if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
-  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
+  cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   // v92: the matches ahead stand under the table, then the last results.
   let html='',ours='',ahead93=''
   const rule=rule83(e,c.season)
@@ -925,7 +925,7 @@ function refreshBoards(){
     if(knock){
       const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
-        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?e.bar90.prize==='down'?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
+        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
@@ -1131,6 +1131,9 @@ function versus48(){
   return '<div class="versus48"><h3>Porównanie karier</h3><table><thead><tr><th></th>'+table.names.map((n,i)=>'<th>'+esc(n)+(i===0&&now.length?'<small>Obecna</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     table.rows.map(r=>'<tr><th>'+r.name+'</th>'+r.values.map((v,i)=>'<td class="'+(r.best[i]?'best48':'')+'">'+(r.name==='Majątek'?cashLabel(v):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+// v95: with sixty-four leagues the world of a career takes megabytes. A finished career needs
+// its own numbers, not the tables and the players of every club.
+const past95=c=>c.world?{...c,world:{...c.world,events:[],calendar:[],records:{},rosters:[]}}:c
 function gallery(){
   return versus48()+((read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
     row('Stan konta',cashLabel(p.cash||0))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.half95?'Liga gra dalej':a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
@@ -2236,7 +2239,7 @@ root.onclick=e=>{
     try{
       const records=read('ot.gallery')||[]
       // The career leaves its place only when the gallery is on the disk.
-      sure57(store(),'ot.gallery',JSON.stringify([c,...records]))
+      sure57(store(),'ot.gallery',JSON.stringify([past95(c),...records]))
       store().removeItem(key(slot))
       store().removeItem(key(slot)+'.bak')
       c=null;page='over63'
