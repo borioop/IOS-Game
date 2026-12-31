@@ -1,9 +1,9 @@
 import {call54,worth54,cut54,release54,silence54,fee54,years54} from './risk54.mjs'
 import {seats42} from './venues.mjs'
 import {countries,teams,europe,nationGroups} from './season26.mjs'
-import {lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90} from './lands90.mjs'
+import {own95,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90} from './lands90.mjs'
 import {names90} from './names90.mjs'
-import {parted90} from './rules95.mjs'
+import {parted90,wait95} from './rules95.mjs'
 import {guests83,names83} from './nations83.mjs'
 import {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83,weeks90,groups84,fixtures84,byes84,settle84,ladder84} from './tour83.mjs'
 import {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} from './ratings31.mjs'
@@ -242,7 +242,7 @@ function season(c){
     }
   })
   // v95: the winners of the two best cups of Europe open the season. Nobody plays in both.
-  if(wide90(w)&&w.super95)add(w,'Superpuchar Elity','cup',w.super95.slice(),[6])
+  if(wide90(w)&&w.super95)add(w,'Superpuchar Elity','cup',w.super95.slice(),[6]).play90=[2]
   plan83(c,tools83)
   // One play-off per feeder group. Never draw the same upper-division team twice.
   leagues.slice(0,first90).forEach(([,,level],d)=>{
@@ -670,6 +670,11 @@ export function camp83(c,f=upcoming(c)){
   return t?.ids.length&&t.winner==null&&t.alive.includes(w.nation)&&!selection(c)?'Zgrupowanie kadry · '+t.name:''
 }
 // v90: the steps of the play-offs that have more than one, named from the last one back.
+// v95: the part of a table a club stands in, and its place as the page shows it.
+export const part95=(t,id)=>t.parts90?.findIndex(ids=>ids.includes(id))??0
+export const place95=(t,id)=>{const at=part95(t,id);return (own95(t,at)?order(t,t.parts90[at]):order(t)).indexOf(id)+1}
+// The longest time without a match in league d this season, in days.
+export const pause95=(w,d)=>{const days=(w.calendar||[]).filter(([,i])=>i===d).map(x=>x[0]);return days.reduce((max,day,i)=>i?Math.max(max,day-days[i-1]):0,0)}
 export const bar90=(t,step=step90(t).step)=>{
   const {play}=t.bar90
   if(play.length===1)return t.bar90.prize==='tie'?'O utrzymanie lub awans':t.bar90.prize==='up'?'O awans':'O utrzymanie'
@@ -695,6 +700,8 @@ export function ladder90(t){
 }
 // What the page tells a club that rests or joins a cup later, or nothing.
 export function bye90(t,id){
+  // v95: the third club of Turkey goes straight to the last match of the play-offs.
+  if(t.bar90)return t.winner==null&&t.alive.includes(id)&&enter90(t,id)>t.round&&t.bar90.seats[t.ids.indexOf(id)][0]!==t.upper?wait95(t.d):''
   if(t.kind!=='cup'||t.winner!=null||!t.alive.includes(id))return ''
   if(!t.play90)return !t.round&&t.pairs&&!t.pairs.some(p=>p.includes(id))?'Wolny los. Gracie od następnej rundy.':''
   const k=enter90(t,id)
@@ -1298,7 +1305,7 @@ export function places22(w){
    const queue=weights.flatMap((n,j)=>Array(n).fill(ranking[j]))
    for(let j=0;j<slots;j++)places[queue[j]??ranking[j%ranking.length]][i]++
  }
- for(let n=countries.length;n<w.coeff.length;n++)places[n]=places90(n).slice()
+ for(let n=countries.length;n<w.coeff.length;n++)places[n]=(places90(n)||[0,0,0]).slice()
  return places
 }
 export function europe22(w,top){

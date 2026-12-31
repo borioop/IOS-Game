@@ -6972,3 +6972,104 @@ Morale po wygranej|Moral tras ganar
 Morale po porażce|Moral tras perder
 Kibice po wygranej|Afición tras ganar
 Drużyna po wygranej|Equipo tras ganar
+Liga Turecka|Liga Turca
+Liga Portugalska|Liga Portuguesa
+Liga Belgijska|Liga Belga
+Liga Austriacka|Liga Austriaca
+Liga Szwajcarska|Liga Suiza
+Liga Duńska|Liga Danesa
+Liga Szwedzka|Liga Sueca
+Liga Norweska|Liga Noruega
+Liga Rumuńska|Liga Rumana
+Liga Irlandzka|Liga Irlandesa
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras, cerca de Lisboa
+Leiria|Leiria
+Bruksela|Bruselas
+Klagenfurt|Klagenfurt
+Berno|Berna
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Gotemburgo
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Los tres últimos descienden.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|Ascienden los dos primeros y descienden los cuatro últimos.
+Pierwszy klub awansuje, dwa ostatnie spadają.|Asciende el primero y descienden los dos últimos.
+Ostatni klub spada.|El último desciende.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Los puestos 3–7 juegan el playoff y el ganador también asciende. El tercero va directo a la final.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Los puestos 2–5 juegan el playoff y el ganador también asciende.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Los cruces se juegan a ida y vuelta, y la final, a partido único en campo neutral.
+Zaczynacie od finału baraży|Tu equipo entra en la final del playoff
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|El antepenúltimo se juega la permanencia a ida y vuelta contra el tercero de la categoría inferior.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|El tercero se juega el ascenso a ida y vuelta contra el 16.º de primera.
+Awansują dwa pierwsze kluby grupy o awans.|Ascienden los dos primeros del grupo de ascenso.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|El tercero del grupo de ascenso juega a ida y vuelta contra el 16.º de segunda.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Tras 18 jornadas, los cuatro primeros de cada grupo forman el grupo de ascenso y juegan otras 14 jornadas.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Los demás juegan otras 10 jornadas en su grupo.
+Punkty zostają.|Los puntos se conservan.
+Grupa o awans|Grupo de ascenso
+Gracie w grupie o awans. Zostało czternaście kolejek.|Tu equipo está en el grupo de ascenso. Quedan catorce jornadas.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Tu equipo sigue en su grupo. Quedan diez jornadas.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|En la copa de la liga solo juegan los clubes de primera y segunda.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Seis clubes entran en la copa de la liga en cuartos. Tienen prioridad los que juegan en Europa.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Las semifinales y la final de la copa de la liga se juegan en enero en Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|En la liga hay 15 equipos, así que en cada jornada descansa uno.
+W tej kolejce macie wolne.|Tu equipo descansa en esta jornada.
+Wolna kolejka|Jornada de descanso
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|El primer grupo reúne sobre todo a clubes de Flandes y el segundo, a los de Valonia y Bruselas.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Tras 22 jornadas, la tabla se divide en dos grupos de seis.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Los puntos se conservan y cada club juega diez partidos más contra los rivales de su grupo.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Tu equipo está entre los seis primeros. Quedan diez jornadas.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Tu equipo está entre los seis últimos. Quedan diez jornadas.
+Przerwa zimowa|Parón invernal
+Zimą ta liga ma długą przerwę.|Esta liga tiene un parón largo en invierno.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|El último desciende y el penúltimo se juega la permanencia a ida y vuelta contra el segundo de la categoría inferior.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|El segundo se juega el ascenso a ida y vuelta contra el penúltimo de primera.
+Klub z Liechtensteinu nie gra w pucharze kraju.|El club de Liechtenstein no juega la copa nacional.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|El club de Liechtenstein no puede ocupar plaza europea. La plaza pasa al siguiente club.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|El tercero y el cuarto juegan el playoff y el ganador se mide al 14.º de primera.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|Los puestos 13–14 se juegan la permanencia a ida y vuelta contra los segundos de los dos grupos de tercera.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|El segundo se juega el ascenso a ida y vuelta contra el 13.º o el 14.º de segunda.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Los puestos 3–6 juegan el playoff y el ganador se mide al 14.º de primera.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del playoff de tercera.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|Los segundos de los dos grupos juegan el playoff y el ganador se mide al 14.º de segunda.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|El 13.º se juega la permanencia a ida y vuelta contra el cuarto de segunda, y el 14.º, contra el tercero.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Tras 30 jornadas, cada club conserva la mitad de sus puntos, redondeada hacia arriba.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|Los seis primeros juegan otras 10 jornadas por el título y los puestos 7–16, otras 9 por la permanencia.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Los demás clubes ya no pueden adelantar a los seis primeros, ni siquiera con más puntos.
+Grupa o utrzymanie|Grupo de permanencia
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Tu equipo está en el grupo de permanencia. Quedan nueve jornadas.
+Każdy klub gra z każdym tylko raz.|Todos se enfrentan entre sí una sola vez.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Tras 21 jornadas, la tabla se divide. Los seis primeros juegan otras 10 jornadas y los demás, otras 7 en dos grupos de permanencia.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Descienden los dos últimos de cada grupo de permanencia.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|El tercero se juega el ascenso a ida y vuelta contra el 14.º de primera, y el cuarto, contra el 13.º.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|Los sextos de los dos grupos de permanencia se enfrentan a ida y vuelta, y el perdedor también desciende.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Tu equipo está en el grupo de permanencia. Quedan siete jornadas.
+Baraż o utrzymanie|Playoff por la permanencia
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|Los terceros de los dos grupos se enfrentan a ida y vuelta, y el ganador también asciende.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Los clubes que juegan en Europa entran en la copa nacional en octavos.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|El último desciende y el penúltimo se juega la permanencia a partido único contra el ganador del playoff de segunda.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Los puestos 2–5 juegan el playoff y el ganador se mide al penúltimo de primera.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Los cruces se juegan a ida y vuelta, y el último, a partido único.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|El último se juega la permanencia a ida y vuelta contra el campeón de tercera.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|El campeón se juega el ascenso a ida y vuelta contra el último de segunda.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|El campeón de la copa nacional tiene prioridad para la Copa de los Descubridores si no juega la Liga Élite.
+Prognoza według bieżącego rankingu.|Previsión según el ranking actual.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|El campeón de liga lucha en verano por una plaza en la Liga Élite.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|El mejor club sin plaza segura lucha en verano por entrar en la Liga Élite.
+Jeśli przegra, zagra w niższym pucharze.|Si pierde, jugará una copa inferior.
+Twój klub wszedł do Ligi Elity|Tu club ha entrado en la Liga Élite
+Zagracie w Pucharze Kontynentu|Tu equipo jugará la Copa Continental
+Zagracie w Pucharze Odkrywców|Tu equipo jugará la Copa de los Descubridores
+W słabszych ligach te liczby ważą mniej.|En las ligas más flojas estos números pesan menos.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Si un primer equipo baja a la liga de su filial, el filial también desciende y se salva el mejor de los descendidos.
+Superpuchar Elity|Supercopa Élite
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|El campeón de la Liga Élite juega un partido contra el campeón de la Copa Continental.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|En el grupo de ascenso todos empiezan de cero, y en los demás grupos se conservan los puntos.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|En caso de empate a puntos, queda por delante el club al que no se le redondearon hacia arriba.
+O awans|Por el ascenso
+O utrzymanie|Por la permanencia
+Eliminacje do Ligi Elity|Clasificación para la Liga Élite

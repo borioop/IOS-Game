@@ -7034,3 +7034,104 @@ Morale po wygranej|Moraal na een zege
 Morale po porażce|Moraal na verlies
 Kibice po wygranej|Fans na een zege
 Drużyna po wygranej|Team na een zege
+Liga Turecka|Turkse Liga
+Liga Portugalska|Portugese Liga
+Liga Belgijska|Belgische Liga
+Liga Austriacka|Oostenrijkse Liga
+Liga Szwajcarska|Zwitserse Liga
+Liga Duńska|Deense Liga
+Liga Szwedzka|Zweedse Liga
+Liga Norweska|Noorse Liga
+Liga Rumuńska|Roemeense Liga
+Liga Irlandzka|Ierse Liga
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras bij Lissabon
+Leiria|Leiria
+Bruksela|Brussel
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|De onderste drie degraderen.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|De bovenste twee promoveren, de onderste vier degraderen.
+Pierwszy klub awansuje, dwa ostatnie spadają.|De nummer één promoveert, de onderste twee degraderen.
+Ostatni klub spada.|De hekkensluiter degradeert.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|De nummers 3–7 spelen play-offs en de winnaar promoveert ook. De nummer drie staat direct in de finale.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|De nummers 2–5 spelen play-offs en de winnaar promoveert ook.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Elk duel gaat over een uit- en een thuiswedstrijd, maar de finale is één wedstrijd op neutraal terrein.
+Zaczynacie od finału baraży|Jullie stromen in bij de finale van de play-offs
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de nummer drie van het niveau eronder.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het hoogste niveau.
+Awansują dwa pierwsze kluby grupy o awans.|De bovenste twee van de promotiegroep promoveren.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|De nummer drie van de promotiegroep speelt over twee duels tegen de nummer 16 van het tweede niveau.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Na 18 speelronden vormen de bovenste vier van elke groep de promotiegroep, die nog 14 speelronden speelt.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|De andere clubs spelen nog 10 speelronden in hun eigen groep.
+Punkty zostają.|De punten blijven staan.
+Grupa o awans|Promotiegroep
+Gracie w grupie o awans. Zostało czternaście kolejek.|Jullie zitten in de promotiegroep. Nog veertien speelronden te gaan.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Jullie spelen verder in de eigen groep. Nog tien speelronden te gaan.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Aan de ligabeker doen alleen clubs van de twee hoogste niveaus mee.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Zes clubs stromen in de ligabeker in bij de kwartfinales. Clubs die Europees spelen, hebben voorrang.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|De halve finales en de finale van de ligabeker zijn in januari in Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|De competitie telt 15 clubs, dus elke speelronde is er één vrij.
+W tej kolejce macie wolne.|Jullie zijn deze speelronde vrij.
+Wolna kolejka|Vrij
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|De eerste groep telt vooral clubs uit Vlaanderen, de tweede vooral uit Wallonië en Brussel.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Na 22 speelronden wordt de competitie gesplitst in twee groepen van zes.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|De punten blijven staan en elke club speelt nog tien duels tegen de ploegen uit de eigen groep.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Jullie zitten bij de bovenste zes. Nog tien speelronden te gaan.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Jullie zitten bij de onderste zes. Nog tien speelronden te gaan.
+Przerwa zimowa|Winterstop
+Zimą ta liga ma długą przerwę.|Deze competitie ligt in de winter lang stil.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|De hekkensluiter degradeert, de voorlaatste speelt over twee duels om lijfsbehoud tegen de nummer twee van het niveau eronder.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|De nummer twee speelt over twee duels om promotie tegen de voorlaatste van het hoogste niveau.
+Klub z Liechtensteinu nie gra w pucharze kraju.|De club uit Liechtenstein doet niet mee aan de nationale beker.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|De club uit Liechtenstein krijgt geen plaats in de Europese bekers. Die gaat naar de volgende club.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|De nummers drie en vier spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|De nummers 13–14 spelen over twee duels om lijfsbehoud tegen de nummers twee van beide groepen op het derde niveau.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|De nummer twee speelt over twee duels om promotie tegen de nummer 13 of 14 van het tweede niveau.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|De nummers 3–6 spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de winnaar van de play-offs van het derde niveau.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|De nummers twee van beide groepen spelen play-offs en de winnaar treft de nummer 14 van het tweede niveau.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|Om lijfsbehoud speelt de nummer 13 over twee duels tegen de nummer vier van het tweede niveau en de nummer 14 tegen de nummer drie.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Na 30 speelronden houdt elke club de helft van de punten over, naar boven afgerond.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|De bovenste zes spelen nog 10 speelronden om de titel, de nummers 7–16 nog 9 om lijfsbehoud.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Clubs buiten de bovenste zes kunnen die niet meer inhalen, ook niet met meer punten.
+Grupa o utrzymanie|Degradatiegroep
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Jullie zitten in de degradatiegroep. Nog negen speelronden te gaan.
+Każdy klub gra z każdym tylko raz.|Elke club speelt maar één keer tegen elke andere club.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Na 21 speelronden wordt de competitie gesplitst. De bovenste zes spelen nog 10 speelronden, de andere clubs nog 7 in twee degradatiegroepen.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Uit elke degradatiegroep degraderen de onderste twee.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|Om promotie speelt de nummer drie over twee duels tegen de nummer 14 van het hoogste niveau en de nummer vier tegen de nummer 13.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|De nummers zes van beide degradatiegroepen spelen twee duels tegen elkaar en de verliezer degradeert ook.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Jullie zitten in de degradatiegroep. Nog zeven speelronden te gaan.
+Baraż o utrzymanie|Degradatieplay-off
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|De nummers drie van beide groepen spelen twee duels tegen elkaar en de winnaar promoveert ook.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Clubs die Europees spelen, stromen in de nationale beker in bij de achtste finales.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|De hekkensluiter degradeert, de voorlaatste speelt in één wedstrijd om lijfsbehoud tegen de winnaar van de play-offs van het tweede niveau.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|De nummers 2–5 spelen play-offs en de winnaar treft de voorlaatste van het hoogste niveau.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Elk duel gaat over een uit- en een thuiswedstrijd, maar op het eind beslist één wedstrijd.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|De hekkensluiter speelt over twee duels om lijfsbehoud tegen de nummer één van het derde niveau.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|De nummer één speelt over twee duels om promotie tegen de hekkensluiter van het tweede niveau.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|De winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker als hij niet in de Eliteliga speelt.
+Prognoza według bieżącego rankingu.|Prognose op basis van de huidige ranglijst.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|De landskampioen strijdt in de zomer om een plaats in de Eliteliga.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|De beste club zonder zekere plaats strijdt in de zomer om een ticket voor de Eliteliga.
+Jeśli przegra, zagra w niższym pucharze.|Bij verlies speelt de club in een lagere Europese beker.
+Twój klub wszedł do Ligi Elity|Jouw club heeft de Eliteliga bereikt
+Zagracie w Pucharze Kontynentu|Jullie spelen in de Continentale Beker
+Zagracie w Pucharze Odkrywców|Jullie spelen in de Ontdekkersbeker
+W słabszych ligach te liczby ważą mniej.|In zwakkere competities tellen deze cijfers minder zwaar.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Zakt een eerste elftal naar de divisie van zijn beloftenteam, dan degradeert dat team ook en blijft de beste degradant erin.
+Superpuchar Elity|Elite Supercup
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|De winnaar van de Eliteliga speelt één wedstrijd tegen de winnaar van de Continentale Beker.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|In de promotiegroep begint elke club op nul, in de andere groepen blijven de punten staan.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|Bij een gelijk aantal punten staat de club hoger waarvan de punten niet naar boven zijn afgerond.
+O awans|Om promotie
+O utrzymanie|Tegen degradatie
+Eliminacje do Ligi Elity|Kwalificatie voor de Eliteliga

@@ -7138,3 +7138,104 @@ Morale po wygranej|Kazanınca moral
 Morale po porażce|Kaybedince moral
 Kibice po wygranej|Kazanınca taraftar
 Drużyna po wygranej|Kazanınca takım
+Liga Turecka|Türkiye Ligi
+Liga Portugalska|Portekiz Ligi
+Liga Belgijska|Belçika Ligi
+Liga Austriacka|Avusturya Ligi
+Liga Szwajcarska|İsviçre Ligi
+Liga Duńska|Danimarka Ligi
+Liga Szwedzka|İsveç Ligi
+Liga Norweska|Norveç Ligi
+Liga Rumuńska|Romanya Ligi
+Liga Irlandzka|İrlanda Ligi
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras (Lizbon)
+Leiria|Leiria
+Bruksela|Brüksel
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Son üç takım küme düşer.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|İlk iki takım yükselir, son dört takım küme düşer.
+Pierwszy klub awansuje, dwa ostatnie spadają.|Birinci yükselir, son iki takım küme düşer.
+Ostatni klub spada.|Sonuncu küme düşer.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|3–7. sıralar play-off oynar, kazanan da yükselir. Üçüncü doğrudan finalde oynar.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|2–5. sıralar play-off oynar, kazanan da yükselir.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Eşleşmeler iki maç üzerinden oynanır, final ise tarafsız sahada tek maçtır.
+Zaczynacie od finału baraży|Play-off’a finalde giriyorsunuz
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|Sondan üçüncü, kümede kalmak için bir alt ligin üçüncüsüyle iki maç oynar.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|Üçüncü, yükselmek için en üst ligin 16. sırasındaki takımla iki maç oynar.
+Awansują dwa pierwsze kluby grupy o awans.|Yükselme grubunun ilk ikisi üst lige çıkar.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|Yükselme grubunun üçüncüsü, ikinci ligin 16. sırasındaki takımla iki maç oynar.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|18 haftadan sonra her grubun ilk dördü yükselme grubunu oluşturur ve 14 hafta daha oynar.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Diğer takımlar kendi gruplarında 10 hafta daha oynar.
+Punkty zostają.|Puanlar silinmez.
+Grupa o awans|Yükselme grubu
+Gracie w grupie o awans. Zostało czternaście kolejek.|Yükselme grubundasınız. On dört hafta kaldı.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Kendi grubunuzda devam ediyorsunuz. On hafta kaldı.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Lig kupasında yalnızca en üst iki ligin takımları oynar.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Altı takım lig kupasına çeyrek finalde girer. Öncelik, Avrupa’da oynayan takımlarındır.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Lig kupasının yarı finalleri ve finali ocak ayında Leiria’da oynanır.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|Ligde 15 takım var, bu yüzden her hafta bir takım bay geçer.
+W tej kolejce macie wolne.|Bu hafta bay geçiyorsunuz.
+Wolna kolejka|Bay
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Birinci grupta çoğunlukla Flandre, ikinci grupta Valonya ve Brüksel takımları var.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|22 haftadan sonra lig, altışar takımlık iki gruba bölünür.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Puanlar silinmez, her takım kendi grubundaki rakipleriyle on maç daha oynar.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|İlk altıdasınız. On hafta kaldı.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Son altıdasınız. On hafta kaldı.
+Przerwa zimowa|Kış arası
+Zimą ta liga ma długą przerwę.|Bu lige kışın uzun bir ara verilir.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|Sonuncu küme düşer. Sondan ikinci, kümede kalmak için bir alt ligin ikincisiyle iki maç oynar.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|İkinci, yükselmek için en üst ligin sondan ikincisiyle iki maç oynar.
+Klub z Liechtensteinu nie gra w pucharze kraju.|Liechtenstein takımı ulusal kupada oynamaz.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|Liechtenstein takımına Avrupa kupalarında yer verilmez. Bu yer sıradaki kulübe geçer.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Üçüncü ile dördüncü play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|13–14. sıralar, kümede kalmak için üçüncü ligdeki iki grubun ikincileriyle ikişer maç oynar.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|İkinci, yükselmek için ikinci ligin 13. ya da 14. sırasındaki takımla iki maç oynar.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|3–6. sıralar play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|Sondan üçüncü, kümede kalmak için üçüncü ligin play-off galibiyle iki maç oynar.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|İki grubun ikincileri play-off oynar, kazanan ikinci ligin 14. sırasındaki takımla karşılaşır.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|Kümede kalmak için 13. sıradaki takım ikinci ligin dördüncüsüyle, 14. sıradaki ise üçüncüsüyle iki maç oynar.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|30 haftadan sonra her takımın puanı yarıya iner, küsurat yukarı yuvarlanır.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|İlk altı şampiyonluk için 10 hafta, 7–16. sıralar kümede kalmak için 9 hafta daha oynar.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|İlk altının dışında kalan takımlar, puanları daha fazla olsa bile artık ilk altıyı geçemez.
+Grupa o utrzymanie|Düşme grubu
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Düşme grubundasınız. Dokuz hafta kaldı.
+Każdy klub gra z każdym tylko raz.|Takımlar birbirleriyle yalnızca bir kez oynar.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|21 haftadan sonra lig bölünür. İlk altı 10 hafta, diğer takımlar iki düşme grubunda 7 hafta daha oynar.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Her düşme grubunun son iki takımı küme düşer.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|Yükselmek için üçüncü, en üst ligin 14. sırasındaki takımla, dördüncü ise 13. sırasındaki takımla iki maç oynar.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|İki düşme grubunun altıncıları birbirleriyle iki maç oynar, kaybeden de küme düşer.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Düşme grubundasınız. Yedi hafta kaldı.
+Baraż o utrzymanie|Kümede kalma play-off’u
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|İki grubun üçüncüleri birbirleriyle iki maç oynar, kazanan da yükselir.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Avrupa’da oynayan takımlar ulusal kupaya son 16 turunda girer.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|Sonuncu küme düşer. Sondan ikinci, kümede kalmak için ikinci ligin play-off galibiyle tek maç oynar.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|2–5. sıralar play-off oynar, kazanan en üst ligin sondan ikincisiyle karşılaşır.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Eşleşmeler iki maç üzerinden oynanır, en sonda ise tek maç belirleyici olur.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|Sonuncu, kümede kalmak için üçüncü ligin birincisiyle iki maç oynar.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|Birinci, yükselmek için ikinci ligin sonuncusuyla iki maç oynar.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|Ulusal kupayı kazanan, Elit Lig’de oynamıyorsa Kâşifler Kupası’nda önceliklidir.
+Prognoza według bieżącego rankingu.|Tahmin güncel sıralamaya göredir.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|Lig şampiyonu yazın Elit Lig’e kalmak için mücadele eder.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|Yeri garanti olmayan en iyi takım, yazın Elit Lig’e kalmak için mücadele eder.
+Jeśli przegra, zagra w niższym pucharze.|Kaybederse bir alt kupada oynar.
+Twój klub wszedł do Ligi Elity|Kulübün Elit Lig’e kaldı
+Zagracie w Pucharze Kontynentu|Kıta Kupası’nda oynayacaksınız
+Zagracie w Pucharze Odkrywców|Kâşifler Kupası’nda oynayacaksınız
+W słabszych ligach te liczby ważą mniej.|Daha zayıf liglerde bu rakamlar daha az sayılır.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Bir A takım kendi B takımının ligine düşerse B takımı da düşer, düşenlerin en iyisi ligde kalır.
+Superpuchar Elity|Elit Süper Kupa
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|Elit Lig şampiyonu, Kıta Kupası şampiyonuyla tek maç oynar.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|Yükselme grubunda tüm takımlar sıfırdan başlar, diğer gruplarda puanlar silinmez.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|Puan eşitliğinde, puanı yukarı yuvarlanmayan takım üstte yer alır.
+O awans|Yükselme için
+O utrzymanie|Ligde kalmak için
+Eliminacje do Ligi Elity|Elit Lig Elemeleri

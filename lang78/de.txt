@@ -6976,3 +6976,104 @@ Morale po wygranej|Moral nach Sieg
 Morale po porażce|Moral nach Niederlage
 Kibice po wygranej|Fans nach Sieg
 Drużyna po wygranej|Team nach Sieg
+Liga Turecka|Türkische Liga
+Liga Portugalska|Portugiesische Liga
+Liga Belgijska|Belgische Liga
+Liga Austriacka|Österreichische Liga
+Liga Szwajcarska|Schweizer Liga
+Liga Duńska|Dänische Liga
+Liga Szwedzka|Schwedische Liga
+Liga Norweska|Norwegische Liga
+Liga Rumuńska|Rumänische Liga
+Liga Irlandzka|Irische Liga
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras bei Lissabon
+Leiria|Leiria
+Bruksela|Brüssel
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Die letzten drei steigen ab.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|Die ersten beiden steigen auf, die letzten vier ab.
+Pierwszy klub awansuje, dwa ostatnie spadają.|Der Erste steigt auf, die letzten beiden steigen ab.
+Ostatni klub spada.|Der Letzte steigt ab.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Die Plätze 3–7 spielen Play-offs, der Sieger steigt ebenfalls auf. Der Dritte steht direkt im Finale.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Die Plätze 2–5 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Die Duelle gehen über Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Zaczynacie od finału baraży|Ihr steigt im Play-off-Finale ein
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|Der Drittletzte spielt in Hin- und Rückspiel gegen den Dritten der nächsttieferen Liga um den Klassenerhalt.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|Der Dritte spielt in Hin- und Rückspiel gegen den 16. der ersten Liga um den Aufstieg.
+Awansują dwa pierwsze kluby grupy o awans.|Die ersten beiden der Aufstiegsgruppe steigen auf.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|Der Dritte der Aufstiegsgruppe spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Nach 18 Spieltagen bilden die ersten vier jeder Gruppe die Aufstiegsgruppe und spielen noch 14 Spieltage.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Die übrigen Vereine spielen in ihrer Gruppe noch 10 Spieltage.
+Punkty zostają.|Die Punkte bleiben erhalten.
+Grupa o awans|Aufstiegsgruppe
+Gracie w grupie o awans. Zostało czternaście kolejek.|Ihr seid in der Aufstiegsgruppe. Noch vierzehn Spieltage.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Ihr bleibt in eurer Gruppe. Noch zehn Spieltage.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Im Ligapokal spielen nur Vereine aus den beiden höchsten Ligen.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Sechs Vereine steigen im Ligapokal erst im Viertelfinale ein. Vorrang haben die Europapokal-Teilnehmer.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Die Halbfinals und das Finale des Ligapokals finden im Januar in Leiria statt.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|In der Liga spielen 15 Mannschaften, deshalb ist an jedem Spieltag eine spielfrei.
+W tej kolejce macie wolne.|An diesem Spieltag seid ihr spielfrei.
+Wolna kolejka|Spielfrei
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|In der ersten Gruppe spielen vor allem Vereine aus Flandern, in der zweiten aus der Wallonie und Brüssel.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Nach 22 Spieltagen wird die Tabelle in zwei Hälften geteilt.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Die Punkte bleiben erhalten, und jeder Verein hat noch zehn Spiele gegen die Gegner aus seiner Hälfte.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Ihr seid unter den ersten sechs. Noch zehn Spieltage.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Ihr seid in der unteren Hälfte. Noch zehn Spieltage.
+Przerwa zimowa|Winterpause
+Zimą ta liga ma długą przerwę.|Im Winter macht diese Liga eine lange Pause.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|Der Letzte steigt ab, der Vorletzte spielt in Hin- und Rückspiel gegen den Zweiten der nächsttieferen Liga um den Klassenerhalt.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|Der Zweite spielt in Hin- und Rückspiel gegen den Vorletzten der ersten Liga um den Aufstieg.
+Klub z Liechtensteinu nie gra w pucharze kraju.|Der Verein aus Liechtenstein spielt nicht im Landespokal.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|Der Verein aus Liechtenstein bekommt keinen Europapokalplatz. Den erhält der nächste Verein.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Der Dritte und der Vierte spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|Die Plätze 13–14 spielen in Hin- und Rückspiel gegen die Zweiten der beiden Drittligagruppen um den Klassenerhalt.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|Der Zweite spielt in Hin- und Rückspiel gegen den 13. oder 14. der zweiten Liga um den Aufstieg.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Die Plätze 3–6 spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der dritten Liga um den Klassenerhalt.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|Die Zweiten beider Gruppen spielen Play-offs, der Sieger trifft auf den 14. der zweiten Liga.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|Um den Klassenerhalt spielt der 13. in Hin- und Rückspiel gegen den Vierten der zweiten Liga, der 14. gegen den Dritten.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Nach 30 Spieltagen behält jeder Verein die Hälfte seiner Punkte, aufgerundet.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|Die ersten sechs spielen noch 10 Spieltage um den Titel, die Plätze 7–16 noch 9 Spieltage um den Klassenerhalt.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Wer nicht zu den ersten sechs gehört, kann sie nicht mehr überholen, auch nicht mit mehr Punkten.
+Grupa o utrzymanie|Abstiegsgruppe
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Ihr seid in der Abstiegsgruppe. Noch neun Spieltage.
+Każdy klub gra z każdym tylko raz.|Jeder spielt nur einmal gegen jeden.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Nach 21 Spieltagen wird die Tabelle geteilt. Die ersten sechs spielen noch 10 Spieltage, die übrigen Vereine in zwei Abstiegsgruppen noch 7.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Aus jeder Abstiegsgruppe steigen die letzten beiden ab.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|Um den Aufstieg spielt der Dritte in Hin- und Rückspiel gegen den 14. der ersten Liga, der Vierte gegen den 13.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|Die Sechsten beider Abstiegsgruppen spielen in Hin- und Rückspiel gegeneinander, der Verlierer steigt ebenfalls ab.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Ihr seid in der Abstiegsgruppe. Noch sieben Spieltage.
+Baraż o utrzymanie|Abstiegs-Play-off
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|Die Dritten beider Gruppen spielen in Hin- und Rückspiel gegeneinander, der Sieger steigt ebenfalls auf.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Europapokal-Teilnehmer steigen im Landespokal im Achtelfinale ein.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|Der Letzte steigt ab, der Vorletzte spielt in einem einzigen Spiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Die Plätze 2–5 spielen Play-offs, der Sieger trifft auf den Vorletzten der ersten Liga.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Die Duelle gehen über Hin- und Rückspiel, am Ende entscheidet ein einziges Spiel.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|Der Letzte spielt in Hin- und Rückspiel gegen den Ersten der dritten Liga um den Klassenerhalt.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|Der Erste spielt in Hin- und Rückspiel gegen den Letzten der zweiten Liga um den Aufstieg.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|Der Landespokalsieger hat Vorrang im Entdeckerpokal, wenn er nicht in der Elite-Liga spielt.
+Prognoza według bieżącego rankingu.|Prognose nach aktuellem Ranking.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|Der Meister kämpft im Sommer um einen Platz in der Elite-Liga.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|Der beste Verein ohne sicheren Platz kämpft im Sommer um die Elite-Liga.
+Jeśli przegra, zagra w niższym pucharze.|Verliert er, spielt er in einem kleineren Europapokal.
+Twój klub wszedł do Ligi Elity|Dein Verein steht in der Elite-Liga
+Zagracie w Pucharze Kontynentu|Ihr spielt im Kontinentalpokal
+Zagracie w Pucharze Odkrywców|Ihr spielt im Entdeckerpokal
+W słabszych ligach te liczby ważą mniej.|In schwächeren Ligen zählen diese Werte weniger.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Steigt eine erste Mannschaft in die Liga ihrer zweiten ab, muss auch die zweite runter, und der beste Absteiger bleibt drin.
+Superpuchar Elity|Elite-Supercup
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|Der Sieger der Elite-Liga trifft in einem Spiel auf den Sieger des Kontinentalpokals.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|In der Aufstiegsgruppe beginnen alle Vereine bei null, in den anderen Gruppen bleiben die Punkte erhalten.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|Bei Punktgleichheit steht der Verein vorn, dessen Punkte nicht aufgerundet wurden.
+O awans|Um den Aufstieg
+O utrzymanie|Um den Klassenerhalt
+Eliminacje do Ligi Elity|Qualifikation zur Elite-Liga

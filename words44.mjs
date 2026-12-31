@@ -6936,4 +6936,105 @@ Morale po wygranej|Morale after a win
 Morale po porażce|Morale after a defeat
 Kibice po wygranej|Fans after a win
 Drużyna po wygranej|Team after a win
+Liga Turecka|Turkish League
+Liga Portugalska|Portuguese League
+Liga Belgijska|Belgian League
+Liga Austriacka|Austrian League
+Liga Szwajcarska|Swiss League
+Liga Duńska|Danish League
+Liga Szwedzka|Swedish League
+Liga Norweska|Norwegian League
+Liga Rumuńska|Romanian League
+Liga Irlandzka|Irish League
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras, near Lisbon
+Leiria|Leiria
+Bruksela|Brussels
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Gothenburg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|The bottom three go down.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|The top two go up, the bottom four go down.
+Pierwszy klub awansuje, dwa ostatnie spadają.|The top club goes up, the bottom two go down.
+Ostatni klub spada.|The bottom club goes down.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Places 3–7 enter the play-offs, and the winner goes up too. The third-placed club goes straight into the final.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Places 2–5 enter the play-offs, and the winner goes up too.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Ties are played home and away, but the final is a single match at a neutral ground.
+Zaczynacie od finału baraży|You enter in the play-off final
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|The club third from bottom plays the third-placed club of the league below over two legs to stay up.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|The third-placed club plays the 16th club in the top flight over two legs to go up.
+Awansują dwa pierwsze kluby grupy o awans.|The top two in the promotion group go up.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|The third-placed club in the promotion group plays the 16th club of the second tier over two legs.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|After 18 rounds the top four of each group form the promotion group and play 14 more rounds.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|The other clubs play 10 more rounds in their own group.
+Punkty zostają.|Points carry over.
+Grupa o awans|Promotion group
+Gracie w grupie o awans. Zostało czternaście kolejek.|You are in the promotion group. Fourteen rounds left.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|You stay in your own group. Ten rounds left.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Only clubs from the top two leagues play in the league cup.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Six clubs enter the league cup in the quarter-finals. Those playing in Europe have priority.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|The league cup semi-finals and final are played in January in Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|There are 15 teams in the league, so one of them has no match in each round.
+W tej kolejce macie wolne.|You have no match in this round.
+Wolna kolejka|No match
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Most clubs in the first group come from Flanders, in the second from Wallonia and Brussels.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|After 22 rounds the table splits into a top six and a bottom six.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Points carry over, and every club plays ten more matches against the rivals in its own six.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|You are in the top six. Ten rounds left.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|You are in the bottom six. Ten rounds left.
+Przerwa zimowa|Winter break
+Zimą ta liga ma długą przerwę.|This league takes a long break in winter.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|The bottom club goes down. The one above plays the runners-up of the league below over two legs to stay up.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|The runners-up play the second-bottom club in the top flight over two legs to go up.
+Klub z Liechtensteinu nie gra w pucharze kraju.|The club from Liechtenstein does not play in the national cup.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|The club from Liechtenstein cannot take a European place. The next club gets it.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Third place meets fourth in the play-offs, and the winner faces the 14th club in the top flight.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|The clubs in places 13–14 play the runners-up of the two third-tier groups over two legs to stay up.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|The runners-up play the 13th or 14th club of the second tier over two legs to go up.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Places 3–6 enter the play-offs, and the winner faces the 14th club in the top flight.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|The club third from bottom plays the third-tier play-off winner over two legs to stay up.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|The runners-up of the two groups meet in the play-offs, and the winner faces the 14th club of the second tier.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|To stay up, the 13th club plays the fourth-placed club of the second tier over two legs, and the 14th plays the third-placed one.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|After 30 rounds every club keeps half of its points, rounded up.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|The top six play 10 more rounds for the title, and places 7–16 play 9 more rounds to stay up.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Clubs outside the top six can no longer finish above it, even with more points.
+Grupa o utrzymanie|Relegation group
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|You are in the relegation group. Nine rounds left.
+Każdy klub gra z każdym tylko raz.|Every club meets every other club only once.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|After 21 rounds the table splits. The top six play 10 more rounds, and the other clubs play 7 more in two relegation groups.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|The bottom two of each relegation group go down.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|To go up, the third-placed club plays the 14th club in the top flight over two legs, and the fourth plays the 13th.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|The sixth-placed clubs of the two relegation groups play each other over two legs, and the loser goes down too.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|You are in the relegation group. Seven rounds left.
+Baraż o utrzymanie|Relegation play-off
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|The third-placed clubs of the two groups play each other over two legs, and the winner goes up too.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Clubs playing in Europe enter the national cup in the Round of 16.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|The bottom club goes down. The one above plays the second-tier play-off winner in a single match to stay up.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Places 2–5 enter the play-offs, and the winner faces the second-bottom club in the top flight.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Ties are played home and away, but the last one is a single match.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|The bottom club plays the third-tier champions over two legs to stay up.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|The champions play the bottom club of the second tier over two legs to go up.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|The national cup winner has priority for the Discoverers Cup unless they play in the Elite League.
+Prognoza według bieżącego rankingu.|Forecast based on the current ranking.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|The national champions play for a place in the Elite League in summer.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|The best club without a sure place plays for one in the Elite League in summer.
+Jeśli przegra, zagra w niższym pucharze.|If they lose, they play in a lower cup.
+Twój klub wszedł do Ligi Elity|Your club is in the Elite League
+Zagracie w Pucharze Kontynentu|You will play in the Continental Cup
+Zagracie w Pucharze Odkrywców|You will play in the Discoverers Cup
+W słabszych ligach te liczby ważą mniej.|In weaker leagues these numbers count for less.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|When a first team goes down to the league of its reserve team, the reserves go down as well and the best of the relegated clubs stays up.
+Superpuchar Elity|Elite Super Cup
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|The Elite League winners play one match against the Continental Cup winners.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|In the promotion group every club starts from zero, while in the other groups points carry over.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|When clubs are level on points, the one whose points were not rounded up ranks higher.
+O awans|For promotion
+O utrzymanie|To stay up
+Eliminacje do Ligi Elity|Elite League qualifiers
 `

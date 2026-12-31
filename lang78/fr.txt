@@ -6981,3 +6981,104 @@ Morale po wygranej|Moral après une victoire
 Morale po porażce|Moral après une défaite
 Kibice po wygranej|Supporters après une victoire
 Drużyna po wygranej|Équipe après une victoire
+Liga Turecka|Ligue turque
+Liga Portugalska|Ligue portugaise
+Liga Belgijska|Ligue belge
+Liga Austriacka|Ligue autrichienne
+Liga Szwajcarska|Ligue suisse
+Liga Duńska|Ligue danoise
+Liga Szwedzka|Ligue suédoise
+Liga Norweska|Ligue norvégienne
+Liga Rumuńska|Ligue roumaine
+Liga Irlandzka|Ligue irlandaise
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras, près de Lisbonne
+Leiria|Leiria
+Bruksela|Bruxelles
+Klagenfurt|Klagenfurt
+Berno|Berne
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Les trois derniers descendent.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|Les deux premiers montent, les quatre derniers descendent.
+Pierwszy klub awansuje, dwa ostatnie spadają.|Le premier monte, les deux derniers descendent.
+Ostatni klub spada.|Le dernier descend.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Les places 3–7 jouent les barrages, et le vainqueur monte aussi. Le troisième va directement en finale.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Les places 2–5 jouent les barrages, et le vainqueur monte aussi.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Les duels se jouent en aller-retour, la finale en un seul match sur terrain neutre.
+Zaczynacie od finału baraży|Vous entrez en lice en finale des barrages
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|L’antépénultième joue son maintien en aller-retour contre le troisième de la division inférieure.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|Le troisième joue la montée en aller-retour contre le 16e de première division.
+Awansują dwa pierwsze kluby grupy o awans.|Les deux premiers du groupe d’accession montent.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|Le troisième du groupe d’accession affronte en aller-retour le 16e de deuxième division.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Après 18 journées, les quatre premiers de chaque groupe forment le groupe d’accession et jouent encore 14 journées.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Les autres clubs jouent encore 10 journées dans leur groupe.
+Punkty zostają.|Les points sont conservés.
+Grupa o awans|Groupe d’accession
+Gracie w grupie o awans. Zostało czternaście kolejek.|Vous êtes dans le groupe d’accession. Il reste quatorze journées.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Vous continuez dans votre groupe. Il reste dix journées.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Seuls les clubs des deux premières divisions jouent la coupe de la ligue.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Six clubs entrent en quarts de la coupe de la ligue. Priorité à ceux qui jouent en Europe.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Les demi-finales et la finale de la coupe de la ligue se jouent en janvier à Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|Le championnat compte 15 équipes, donc l’une d’elles est exempte à chaque journée.
+W tej kolejce macie wolne.|Vous êtes exempts pour cette journée.
+Wolna kolejka|Exempt
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Le premier groupe réunit surtout des clubs de Flandre, le second des clubs de Wallonie et de Bruxelles.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Après 22 journées, le classement est coupé en deux groupes de six.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Les points sont conservés, et chaque club joue encore dix matchs contre les équipes de son groupe.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Vous êtes dans les six premiers. Il reste dix journées.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Vous êtes dans les six derniers. Il reste dix journées.
+Przerwa zimowa|Trêve hivernale
+Zimą ta liga ma długą przerwę.|Ce championnat fait une longue trêve en hiver.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|Le dernier descend et l’avant-dernier joue son maintien en aller-retour contre le deuxième de la division inférieure.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|Le deuxième joue la montée en aller-retour contre l’avant-dernier de première division.
+Klub z Liechtensteinu nie gra w pucharze kraju.|Le club du Liechtenstein ne joue pas la coupe nationale.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|Le club du Liechtenstein ne peut pas prendre de place européenne. Elle va au club suivant.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Le troisième et le quatrième jouent un barrage, et le vainqueur affronte le 14e de première division.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|Les places 13–14 jouent leur maintien en aller-retour contre les deuxièmes des deux groupes de troisième division.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|Le deuxième joue la montée en aller-retour contre le 13e ou le 14e de deuxième division.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Les places 3–6 jouent les barrages, et le vainqueur affronte le 14e de première division.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|L’antépénultième joue son maintien en aller-retour contre le vainqueur des barrages de troisième division.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|Les deuxièmes des deux groupes jouent un barrage, et le vainqueur affronte le 14e de deuxième division.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|Le 13e joue son maintien en aller-retour contre le quatrième de deuxième division, et le 14e contre le troisième.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Après 30 journées, chaque club garde la moitié de ses points, arrondie au point supérieur.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|Les six premiers jouent encore 10 journées pour le titre, et les places 7–16 encore 9 pour le maintien.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Les autres clubs ne peuvent plus passer devant les six premiers, même avec plus de points.
+Grupa o utrzymanie|Groupe de maintien
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Vous êtes dans le groupe de maintien. Il reste neuf journées.
+Każdy klub gra z każdym tylko raz.|Chaque club ne rencontre les autres qu’une seule fois.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Après 21 journées, le classement est scindé. Les six premiers jouent encore 10 journées, les autres encore 7 dans deux groupes de maintien.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Les deux derniers de chaque groupe de maintien descendent.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|Le troisième joue la montée en aller-retour contre le 14e de première division, et le quatrième contre le 13e.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|Les sixièmes des deux groupes de maintien s’affrontent en aller-retour, et le perdant descend aussi.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Vous êtes dans le groupe de maintien. Il reste sept journées.
+Baraż o utrzymanie|Barrage pour le maintien
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|Les troisièmes des deux groupes s’affrontent en aller-retour, et le vainqueur monte aussi.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Les clubs engagés en Europe entrent en 8es de finale de la coupe nationale.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|Le dernier descend et l’avant-dernier joue son maintien sur un seul match contre le vainqueur des barrages de deuxième division.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Les places 2–5 jouent les barrages, et le vainqueur affronte l’avant-dernier de première division.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Les duels se jouent en aller-retour, le dernier en un seul match.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|Le dernier joue son maintien en aller-retour contre le premier de troisième division.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|Le premier joue la montée en aller-retour contre le dernier de deuxième division.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|Le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs, sauf s’il joue la Ligue Élite.
+Prognoza według bieżącego rankingu.|Prévision selon le classement actuel.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|En été, le champion national joue une place en Ligue Élite.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|En été, le meilleur club non qualifié d’office joue une place en Ligue Élite.
+Jeśli przegra, zagra w niższym pucharze.|S’il perd, il est reversé dans une coupe inférieure.
+Twój klub wszedł do Ligi Elity|Ton club est qualifié pour la Ligue Élite
+Zagracie w Pucharze Kontynentu|Vous jouerez la Coupe Continentale
+Zagracie w Pucharze Odkrywców|Vous jouerez la Coupe des Découvreurs
+W słabszych ligach te liczby ważą mniej.|Dans les championnats plus faibles, ces chiffres comptent moins.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Quand une équipe première descend dans la ligue de sa réserve, la réserve descend aussi et le meilleur des relégués se maintient.
+Superpuchar Elity|Supercoupe Élite
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|Le vainqueur de la Ligue Élite affronte celui de la Coupe Continentale en un seul match.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|Dans le groupe d’accession, tous les clubs repartent de zéro, et dans les autres groupes, les points sont conservés.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|En cas d’égalité de points, le club dont le total n’a pas été arrondi passe devant.
+O awans|Pour la montée
+O utrzymanie|Pour le maintien
+Eliminacje do Ligi Elity|Éliminatoires de la Ligue Élite

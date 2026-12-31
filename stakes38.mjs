@@ -1,7 +1,7 @@
 // What the next match is about. Derbies are fixed pairs of clubs (rivals88.mjs), the rest
 // follows the calendar and the table.
 import {upcoming,standings,moves90} from './world.mjs'
-import {rounds90,reserve90} from './lands90.mjs'
+import {left90,reserve90,step90} from './lands90.mjs'
 import {classic88,derby88} from './rivals88.mjs'
 export const derby38=derby88
 const kinds={
@@ -23,8 +23,11 @@ export function stake38(c,f=c.world&&upcoming(c)){
  if(!f||f.opponent==null)return
  const {t,me,opponent}=f,w=c.world
  // v90: over two legs. The club from above can lose its league in every tie, the others win
- // theirs only in the last one.
- if(t.bar90)return {...pack('baraz'),text:me===t.ids[0]||t.alive.length===2?'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
+ // theirs only in the last one. v95: some last ones are a single match.
+ if(t.bar90){
+  const {step,legs}=step90(t),above=t.bar90.seats[t.ids.indexOf(me)]?.[0]===t.upper
+  return {...pack('baraz'),text:above||t.alive.length===2?legs<2?'Ten mecz decyduje, w której lidze zagracie za rok':'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
+ }
  if(t.kind==='playoff')return pack('baraz')
  if(t.real83&&t.kind==='qual'&&!t.friendly83&&t.round>=t.phase)return pack('kadra')
  if(t.kind!=='league'){
@@ -36,7 +39,7 @@ export function stake38(c,f=c.world&&upcoming(c)){
  }
  if(derby38(me,opponent))return pack(classic88(me,opponent)?'klasyk':'derby')
  const order=standings(t),n=order.length,place=order.indexOf(me),rival=order.indexOf(opponent)
- const left=rounds90(t)-t.round,pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
+ const left=left90(t,me),pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
  const {top,up,drop:danger}=moves90(w,w.events.indexOf(t))
  if(left<=6){
   const reach=left*2

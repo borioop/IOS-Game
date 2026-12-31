@@ -115,23 +115,23 @@ const notes={
  CH:{1:['Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.']}
 }
 // The own club has no match in a round (BE 2): the next match, and the row in the list of rounds.
-export const rest={next:'W tej kolejce macie wolne.',row:'Wolna kolejka'}
+export const rest95={next:'W tej kolejce macie wolne.',row:'Wolna kolejka'}
 // The own club waits for the last tie of the play-offs (the third club of TR 2).
-export const waits={TR:{2:'Zaczynacie od finału baraży'}}
+export const waits95={TR:{2:'Zaczynacie od finału baraży'}}
 // The name of the tie in which the loser goes down: 'Baraż o utrzymanie · Liga Rumuńska 2'.
-export const stay={RO:{2:'Baraż o utrzymanie'}}
+export const stay95={RO:{2:'Baraż o utrzymanie'}}
 // codes: the countries with a pause in the plan. The sentence is shown wherever the calendar of the league
 // leaves more than `days` days free, so also in RO 2-3, PT 3 and CH 2-3, whose spring starts late.
-export const winter={codes:['AT','DK','SE','NO'],days:40,head:'Przerwa zimowa',text:'Zimą ta liga ma długą przerwę.'}
+export const winter95={codes:['AT','DK','SE','NO'],days:40,head:'Przerwa zimowa',text:'Zimą ta liga ma długą przerwę.'}
 // The page of a cup. The sentence about reserve teams (stage 1) is shown to a reserve club only.
-export const cups={
+export const cups95={
  PT:{'Puchar ligi':['W pucharze ligi grają tylko kluby z dwóch najwyższych lig.','Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']},
  CH:{'Puchar kraju':['Klub z Liechtensteinu nie gra w pucharze kraju.']},
  RO:{'Puchar kraju':['Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.']}
 }
 // Places in Europe go by the ranking, not by the country (europe.table), so these belong to
 // places of the ranking. 'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach.' stops being true.
-export const europe={
+export const europe95={
  forecast:'Prognoza według bieżącego rankingu.',
  cup:'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.',
  // Place 18, today IE: there is no place in the Continental Cup.
@@ -153,3 +153,8 @@ export const notes95=d=>of(notes,d)||[]
 const words=(e,d,at)=>{const list=split95(d),k=e.lower90?2:at;return [list?.heads[k],list?.news[k]]}
 export const head95=(e,d,at)=>words(e,d,at)[0]
 export const parted90=(e,d,at)=>words(e,d,at)[1]
+// The sentences of a cup, and what the club that waits for the last tie of the play-offs reads.
+export const cupText95=(land,name)=>cups95[code90(land)]?.[name.split(' · ')[0]]||[]
+export const wait95=d=>of(waits95,d)||''
+// Player of the year: the leagues do not weigh the same.
+export const weaker95='W słabszych ligach te liczby ważą mniej.'

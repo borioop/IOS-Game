@@ -7035,3 +7035,104 @@ Morale po wygranej|Semangat setelah menang
 Morale po porażce|Semangat setelah kalah
 Kibice po wygranej|Suporter setelah menang
 Drużyna po wygranej|Tim setelah menang
+Liga Turecka|Liga Turki
+Liga Portugalska|Liga Portugis
+Liga Belgijska|Liga Belgia
+Liga Austriacka|Liga Austria
+Liga Szwajcarska|Liga Swiss
+Liga Duńska|Liga Denmark
+Liga Szwedzka|Liga Swedia
+Liga Norweska|Liga Norwegia
+Liga Rumuńska|Liga Rumania
+Liga Irlandzka|Liga Irlandia
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras dekat Lisbon
+Leiria|Leiria
+Bruksela|Brussel
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Tiga klub terbawah terdegradasi.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|Dua klub teratas promosi, empat klub terbawah terdegradasi.
+Pierwszy klub awansuje, dwa ostatnie spadają.|Peringkat teratas promosi, dua klub terbawah terdegradasi.
+Ostatni klub spada.|Juru kunci terdegradasi.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Peringkat 3–7 masuk play-off, dan pemenangnya juga promosi. Peringkat ketiga langsung tampil di final.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Peringkat 2–5 masuk play-off, dan pemenangnya juga promosi.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Setiap pasangan bermain kandang dan tandang, sedangkan final hanya satu laga di tempat netral.
+Zaczynacie od finału baraży|Kalian mulai dari final play-off
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|Peringkat ketiga dari bawah menjalani dua leg melawan peringkat ketiga dari kasta di bawahnya demi bertahan.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga teratas demi promosi.
+Awansują dwa pierwsze kluby grupy o awans.|Dua klub teratas grup promosi naik kasta.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|Peringkat ketiga grup promosi menjalani dua leg melawan peringkat ke-16 kasta kedua.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Setelah 18 pekan, empat klub teratas tiap grup membentuk grup promosi dan bermain 14 pekan lagi.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Klub lainnya bermain 10 pekan lagi di grupnya masing-masing.
+Punkty zostają.|Poin tetap dihitung.
+Grupa o awans|Grup promosi
+Gracie w grupie o awans. Zostało czternaście kolejek.|Kalian masuk grup promosi. Tersisa empat belas pekan.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Kalian tetap di grup semula. Tersisa sepuluh pekan.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Piala liga hanya diikuti klub dari dua kasta teratas.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Enam klub masuk piala liga mulai perempat final. Klub yang bermain di Eropa diprioritaskan.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Semifinal dan final piala liga digelar pada bulan Januari di Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|Liga ini diikuti 15 tim, jadi tiap pekan ada satu tim yang libur.
+W tej kolejce macie wolne.|Pekan ini kalian libur.
+Wolna kolejka|Libur
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Sebagian besar klub di grup pertama berasal dari Flandria, di grup kedua dari Wallonia dan Brussel.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Setelah 22 pekan, klasemen dibagi menjadi dua grup berisi enam tim.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Poin tetap dihitung, dan setiap klub menjalani sepuluh laga lagi melawan tim di grupnya.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Kalian masuk enam besar. Tersisa sepuluh pekan.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Kalian masuk enam terbawah. Tersisa sepuluh pekan.
+Przerwa zimowa|Jeda musim dingin
+Zimą ta liga ma długą przerwę.|Liga ini libur panjang selama musim dingin.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani dua leg melawan peringkat kedua dari kasta di bawahnya demi bertahan.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|Peringkat kedua menjalani dua leg melawan peringkat kedua dari bawah liga teratas demi promosi.
+Klub z Liechtensteinu nie gra w pucharze kraju.|Klub dari Liechtenstein tidak ikut piala nasional.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|Klub dari Liechtenstein tidak mendapat jatah di kompetisi Eropa. Jatahnya jatuh ke klub berikutnya.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Peringkat ketiga dan keempat bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|Peringkat 13–14 menjalani dua leg melawan runner-up dari kedua grup kasta ketiga demi bertahan.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|Peringkat kedua menjalani dua leg melawan peringkat ke-13 atau ke-14 kasta kedua demi promosi.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Peringkat 3–6 masuk play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off kasta ketiga demi bertahan.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|Runner-up dari kedua grup bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 kasta kedua.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|Demi bertahan, peringkat ke-13 menjalani dua leg melawan peringkat keempat kasta kedua, sedangkan peringkat ke-14 melawan peringkat ketiga.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Setelah 30 pekan, poin setiap klub dipotong separuh dan dibulatkan ke atas.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|Enam besar bermain 10 pekan lagi demi gelar, sedangkan peringkat 7–16 bermain 9 pekan lagi demi bertahan.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Klub di luar enam besar tidak bisa lagi menyalipnya, meski poinnya lebih banyak.
+Grupa o utrzymanie|Grup degradasi
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Kalian masuk grup degradasi. Tersisa sembilan pekan.
+Każdy klub gra z każdym tylko raz.|Setiap klub hanya bertemu satu kali dengan klub lain.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Setelah 21 pekan, klasemen dibagi. Enam besar bermain 10 pekan lagi, sedangkan klub lainnya bermain 7 pekan lagi dalam dua grup degradasi.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Dua klub terbawah dari tiap grup degradasi turun kasta.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|Demi promosi, peringkat ketiga menjalani dua leg melawan peringkat ke-14 liga teratas, sedangkan peringkat keempat melawan peringkat ke-13.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|Peringkat keenam dari kedua grup degradasi bertemu dalam dua leg, dan yang kalah juga terdegradasi.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Kalian masuk grup degradasi. Tersisa tujuh pekan.
+Baraż o utrzymanie|Play-off degradasi
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|Peringkat ketiga dari kedua grup bertemu dalam dua leg, dan pemenangnya juga promosi.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Klub yang bermain di Eropa masuk piala nasional mulai 1/8 final.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani satu laga melawan pemenang play-off kasta kedua demi bertahan.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Peringkat 2–5 masuk play-off, dan pemenangnya menghadapi peringkat kedua dari bawah liga teratas.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Setiap pasangan bermain kandang dan tandang, tetapi penentuan akhirnya hanya satu laga.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|Juru kunci menjalani dua leg melawan peringkat teratas kasta ketiga demi bertahan.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|Peringkat teratas menjalani dua leg melawan juru kunci kasta kedua demi promosi.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|Juara piala nasional diprioritaskan masuk Piala Penjelajah jika tidak bermain di Liga Elite.
+Prognoza według bieżącego rankingu.|Perkiraan berdasarkan ranking saat ini.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|Juara nasional berebut tempat di Liga Elite pada musim panas.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|Klub terbaik yang belum punya tempat pasti berjuang masuk Liga Elite pada musim panas.
+Jeśli przegra, zagra w niższym pucharze.|Jika kalah, klub itu turun ke kompetisi Eropa yang lebih rendah.
+Twój klub wszedł do Ligi Elity|Klubmu lolos ke Liga Elite
+Zagracie w Pucharze Kontynentu|Kalian akan tampil di Piala Kontinental
+Zagracie w Pucharze Odkrywców|Kalian akan tampil di Piala Penjelajah
+W słabszych ligach te liczby ważą mniej.|Di liga yang lebih lemah, angka-angka ini bernilai lebih kecil.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Jika tim utama turun ke liga tim cadangannya, tim cadangan juga terdegradasi dan klub terbaik di antara yang terdegradasi bertahan.
+Superpuchar Elity|Piala Super Elite
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|Juara Liga Elite melawan juara Piala Kontinental dalam satu pertandingan.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|Di grup promosi semua klub mulai dari nol, sedangkan di grup lain poin tetap dihitung.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|Jika poin sama, klub yang poinnya tidak dibulatkan ke atas berada di posisi lebih tinggi.
+O awans|Demi promosi
+O utrzymanie|Demi bertahan
+Eliminacje do Ligi Elity|Kualifikasi Liga Elite

@@ -42,10 +42,11 @@ test('the pages of the app are light and every image they name is there',()=>{
  // v90: 33 thousand letters more for the leagues of the Netherlands and Scotland: 80 clubs, the rules
  // read from data and their texts. Measured in turns with package 88 on a busy machine, median of
  // five starts with a career of twenty seasons: 4.70 s before, 4.51 s now, so nothing to see.
+ // v95: 66 thousand letters more for ten countries: 528 clubs, their rules, names and texts.
  const words=readFileSync(new URL('words78.mjs',import.meta.url),'utf8').length
  for(const f of ['index.html','match.html']){
   const html=text(f)
-  assert.ok(html.length-(f==='index.html'?words:0)<1.75e6,f+' '+html.length)
+  assert.ok(html.length-(f==='index.html'?words:0)<1.85e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

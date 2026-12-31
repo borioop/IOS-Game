@@ -117,7 +117,7 @@ export function checker(g,fail,o={}){
         const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&b.prize!=='down'||b.d===up&&b.prize==='down').length
         if(moved!==down||moved<sure||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
       })
-      if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==(full?g.hub.lands90.lands.length:6))say('coeff '+w.coeff)
+      if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==({21:6,27:8}[n]||g.hub.lands90.lands.length))say('coeff '+w.coeff)
       for(const [d,ids] of w.divisions.entries())for(const id of ids)if(!(w.power[id]>0)||w.rosters[id]?.length!==11&&w.rosters[id]?.length!==(w.rosters[0]||[]).length)say('power or roster '+team(id)+' '+w.power[id]+' '+w.rosters[id]?.length)
       const own=w.divisions.flatMap(ids=>ids.flatMap(id=>w.rosters[id]));if(new Set(own).size!==own.length)say('a player in two clubs')
       seasons++

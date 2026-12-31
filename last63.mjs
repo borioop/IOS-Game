@@ -4,7 +4,7 @@
 import {hash31} from './transfers31.mjs'
 import {art36 as art63} from './panorama.mjs'
 import {team,info,leaguePairs90,upcoming,person63,groupPairs83,firstLeg83,bar90} from './world.mjs'
-import {enter90} from './lands90.mjs'
+import {enter90,step90} from './lands90.mjs'
 import {friendly83} from './tour83.mjs'
 import {ground50} from './side50.mjs'
 import {nobody90} from './finals88.mjs'
@@ -111,7 +111,7 @@ export function ahead63(c,n=6){
   const back=k===t.round?t.first:k===t.round+1&&t.pairs?.length&&firstLeg83(t)?t.pairs:null
   const now=t.pairs?.length&&k===t.round?t.pairs:back?back.map(([a,b])=>[b,a]):t.kind==='league'?leaguePairs90(t,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))
   if(now&&!pair)continue
-  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null,...(pair?{}:t.kind==='league'?{wait90:'Podział tabeli'}:t.bar90?{wait90:bar90(t,Math.floor(k/t.bar90.legs))}:{}),...(pair&&ground50({t,me,opponent:pair.find(id=>id!==me),home:pair[0]===me,neutral88:k===t.round&&nobody90(t)})==='neutral'?{neutral88:true}:{})})
+  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null,...(pair?{}:t.kind==='league'?{wait90:'Podział tabeli'}:t.bar90?{wait90:bar90(t,step90(t,k).step)}:{}),...(pair&&ground50({t,me,opponent:pair.find(id=>id!==me),home:pair[0]===me,neutral88:k===t.round&&nobody90(t)})==='neutral'?{neutral88:true}:{})})
   if(list.length===n)break
  }
  return list

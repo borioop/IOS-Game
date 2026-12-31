@@ -916,11 +916,11 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex}main .tongue67
 .clash361>i{position:absolute;z-index:1;left:50%;top:44px;display:grid;place-items:center;width:58px;height:46px;margin-left:-31px;font:33px/1 B;color:#fff;background:var(--orange);clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);padding-right:4px}
 /* v92: the two clubs in one low strip: the crest beside the name, not above it. */
 .side361{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-content:center;align-items:center;gap:3px 9px;padding:9px 27px 9px 14px;text-align:left}
-.side361:last-child{grid-template-columns:minmax(0,1fr) auto;justify-items:end;padding:9px 14px 9px 27px;text-align:right}
+.side361:last-child{grid-template-columns:minmax(0,1fr) auto;justify-items:end;padding:9px 14px 9px 46px;text-align:right}
 .side361 svg{grid-row:1/span 3;grid-column:1;width:42px;height:auto;filter:drop-shadow(0 4px 7px #0009)}.side361:last-child svg{grid-column:2}
 .side361 :is(small,strong,em){grid-column:2;min-width:0}.side361:last-child :is(small,strong,em){grid-column:1}
 .side361 small{margin:0;padding:3px 7px;font:600 12px/1.1 system-ui}
-.side361 strong{font-size:clamp(16px,4.7vw,21px);overflow-wrap:break-word;hyphens:auto}
+.side361 strong{font-size:min(clamp(16px,4.7vw,21px),max(11px,calc((50vw - 92px)/var(--w)/.46)));overflow-wrap:break-word;hyphens:auto}
 .side361 em{padding:4px 7px;font-size:11px}
 .clash361>i{top:50%;width:40px;height:32px;margin:-16px 0 0 -21px;font-size:23px;padding-right:3px}
 .pick92{display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 14px 12px;border-top:1px solid #29446a;font:21px/1 B;text-transform:uppercase}.pick92 b{color:var(--lime);margin-left:auto;padding-right:12px}.pick92:after{margin-left:0}
@@ -6081,53 +6081,810 @@ const clubs90=[
  ['Peterhead Herring','#1565C0','#FFFFFF',7,34,3150],
  ['Alloa Glassworks','#F5B800','#111111',7,33,3100],
  ['East Kilbride Turbines','#FFB81C','#123A7A',7,32,700],
- ['Methil Seacoal','#111111','#F0B323',7,31,1980]
+ ['Methil Seacoal','#111111','#F0B323',7,31,1980],
+ ['İstanbul Vapur','#F26522','#14284B',8,77,17067],
+ ['Samsun İskele','#D2122E','#FFFFFF',8,76,34346],
+ ['İzmir Kordon','#FFD400','#D2122E',8,75,23376],
+ ['Gaziantep Baklava','#D2122E','#111111',8,72,30320],
+ ['İzmit Çınar','#00843D','#111111',8,71,34829],
+ ['Konya Kaşık','#00843D','#FFFFFF',8,71,41135],
+ ['Alanya Turunç','#F26522','#00843D',8,70,9785],
+ ['Rize Yayla','#00854A','#1C4FA0',8,70,14879],
+ ['İstanbul Tersane','#1D2F6F','#FFFFFF',8,69,13797],
+ ['Ankara Tiftik','#D2122E','#111111',8,68,20000],
+ ['İstanbul Lale','#5E2A84','#FFD400',8,67,4274],
+ ['Erzurum Kardelen','#1B5FB8','#FFFFFF',8,67,21374],
+ ['Diyarbakır Bazalt','#00843D','#FFFFFF',8,66,30480],
+ ['Çorum Leblebi','#D2122E','#111111',8,65,13119],
+ ['Antalya Falez','#D2122E','#FFFFFF',8,61,32539],
+ ['Kayseri Mantı','#FFD400','#D2122E',8,60,32864],
+ ['Sivas Kilim','#D2122E','#FFFFFF',8,59,27734],
+ ['Bursa Kestane','#00843D','#FFFFFF',8,59,43361],
+ ['İstanbul Sarnıç','#111111','#D2122E',8,58,12000],
+ ['Bodrum Gulet','#00843D','#FFFFFF',8,58,3925],
+ ['Esenler Dokuma','#00843D','#FFD400',8,57,5296],
+ ['Pendik Rıhtım','#D2122E','#FFFFFF',8,57,2500],
+ ['Iğdır Kayısı','#00843D','#FFFFFF',8,56,2700],
+ ['Keçiören Teleferik','#5E2A84','#FFFFFF',8,56,4883],
+ ['Bandırma Pelikan','#7A1230','#FFFFFF',8,55,12725],
+ ['Manisa Mesir','#111111','#FFFFFF',8,54,16597],
+ ['Van Savat','#111111','#D2122E',8,54,5885],
+ ['Bolu Aşçılar','#D2122E','#FFFFFF',8,54,8456],
+ ['İstanbul Simit','#FFD400','#111111',8,53,4488],
+ ['Batman Malabadi','#D2122E','#FFFFFF',8,53,15000],
+ ['Sarıyer Yalı','#14284B','#FFFFFF',8,52,4100],
+ ['Ümraniye Ihlamur','#D2122E','#FFFFFF',8,52,3513],
+ ['Mardin Telkâri','#D2122E','#14284B',8,51,3500],
+ ['Muğla Arasta','#00843D','#FFFFFF',8,50,3250],
+ ['Elazığ Orcik','#7A1230','#FFFFFF',8,45,18423],
+ ['Şanlıurfa İsot','#FFD400','#00843D',8,44,28965],
+ ['Hatay Künefe','#7A1230','#FFFFFF',8,43,9800],
+ ['Aliağa Rafineri','#FFD400','#111111',8,43,2500],
+ ['Adana Büyüksaat','#5BB5E6','#14284B',8,42,30960],
+ ['Muş Turna','#E8A800','#FFFFFF',8,42,3000],
+ ['Kastamonu Kanyon','#D2122E','#111111',8,41,4033],
+ ['Isparta Lavanta','#E0609E','#0B5D33',8,41,5500],
+ ['Menemen Çömlek','#FFD400','#14284B',8,41,2500],
+ ['Ankara Çiğdem','#1B5FB8','#FFFFFF',8,40,18029],
+ ['Aksaray Kervansaray','#1B5FB8','#FFFFFF',8,40,4500],
+ ['Gebze Kervan','#5E2A84','#FFFFFF',8,39,2000],
+ ['İnegöl Oylat','#111111','#FFFFFF',8,39,3950],
+ ['Erbaa Yaprak','#1B5FB8','#FFFFFF',8,38,2500],
+ ['Arnavutköy Kaymak','#00843D','#FFFFFF',8,38,2500],
+ ['Soma Zeytin','#111111','#FFFFFF',8,37,3000],
+ ['Akçaabat Horon','#D2122E','#FFFFFF',8,36,6200],
+ ['Çorlu Ayçiçeği','#D2122E','#FFD400',8,36,3500],
+ ['Ankara Bozkır','#FFD400','#14284B',8,45,20000],
+ ['Sakarya Vagon','#00843D','#111111',8,44,28154],
+ ['Serik Aspendos','#D2122E','#FFFFFF',8,43,4000],
+ ['Erzincan Girlevik','#D2122E','#111111',8,42,12000],
+ ['İskenderun Palmiye','#F26522','#14284B',8,42,9800],
+ ['Fethiye Kelebek','#1B5FB8','#FFFFFF',8,41,8372],
+ ['Ordu Yason','#5E2A84','#FFFFFF',8,41,11024],
+ ['Adana Pamuk','#F26522','#FFFFFF',8,40,3000],
+ ['Maraş Dondurma','#D2122E','#FFFFFF',8,40,13000],
+ ['İnegöl Köfte','#7A1230','#FFFFFF',8,40,3950],
+ ['İstanbul Tramvay','#1B5FB8','#FFFFFF',8,39,2500],
+ ['Trabzon Kemençe','#7A1230','#5BB5E6',8,39,2500],
+ ['Ankara Kuğu','#14284B','#5BB5E6',8,38,2500],
+ ['Kütahya Frigya','#5BB5E6','#14284B',8,38,11495],
+ ['Kırklareli Istranca','#00843D','#FFFFFF',8,37,4000],
+ ['Karacabey Longoz','#00843D','#FFFFFF',8,37,4000],
+ ['Bingöl Petek','#00843D','#FFFFFF',8,36,3000],
+ ['İzmir Boyoz','#D2122E','#14284B',8,35,15000],
+ ['Guimarães Couros','#FFFFFF','#111111',9,75,30029],
+ ['Famalicão Relojoeiros','#1D3C8F','#FFFFFF',9,75,5186],
+ ['Barcelos Oleiros','#D71920','#1D3C8F',9,74,12046],
+ ['Arouca Passadiços','#F2C200','#1D3C8F',9,72,5000],
+ ['Ponta Delgada Ananás','#D71920','#FFFFFF',9,72,12500],
+ ['Moreira Teares','#00693E','#FFFFFF',9,70,6150],
+ ['Alverca Hélice','#D71920','#1D3C8F',9,69,6932],
+ ['Funchal Levadas','#FFFFFF','#111111',9,68,5200],
+ ['Estoril Veleiros','#F2C200','#1D3C8F',9,67,5094],
+ ['Vila do Conde Bilros','#00693E','#FFFFFF',9,67,5300],
+ ['Amadora Aqueduto','#D71920','#00693E',9,67,9288],
+ ['Funchal Carreiros','#007A3D','#D71920',9,66,10600],
+ ['Lisboa Calçada','#111111','#FFFFFF',9,64,7000],
+ ['Viseu Tílias','#111111','#FFFFFF',9,63,6912],
+ ['Tondela Caramulo','#00693E','#F2C200',9,60,5000],
+ ['Leiria Pinhal','#FFFFFF','#D71920',9,59,23888],
+ ['Vila das Aves Fiação','#D71920','#FFFFFF',9,58,6230],
+ ['Lourosa Tucanos','#F2C200','#111111',9,58,5000],
+ ['Lisboa Colinas B','#E30613','#FFFFFF',9,57,2720],
+ ['Penafiel Granito','#D71920','#111111',9,57,5230],
+ ['Portimão Sardinhas','#111111','#FFFFFF',9,56,4961],
+ ['Lisboa Azulejo B','#008057','#FFFFFF',9,56,1180],
+ ['Coimbra Guitarras','#111111','#FFFFFF',9,56,29622],
+ ['Vizela Termas','#2C7FC4','#FFFFFF',9,55,6000],
+ ['Faro Cegonhas','#FFFFFF','#111111',9,55,7000],
+ ['Porto Ribeira B','#00428C','#FFFFFF',9,55,3800],
+ ['Chaves Folar','#1D3C8F','#D71920',9,54,8400],
+ ['Matosinhos Conserveiras','#D71920','#FFFFFF',9,54,9821],
+ ['Feira Papeleiros','#1D3C8F','#FFFFFF',9,52,5401],
+ ['Felgueiras Calçado','#1D3C8F','#D71920',9,52,7540],
+ ['Amarante Tâmega','#FFFFFF','#111111',9,51,5000],
+ ['Paredes Castromil','#D71920','#FFFFFF',9,44,3000],
+ ['Paços Marceneiros','#F2C200','#00693E',9,43,9077],
+ ['Póvoa de Varzim Siglas','#FFFFFF','#111111',9,42,7280],
+ ['Leça Marés','#00693E','#FFFFFF',9,41,4700],
+ ['Viana Filigrana','#1D3C8F','#FFFFFF',9,41,3000],
+ ['Fafe Penedo','#F2C200','#111111',9,40,4000],
+ ['Marco Tongobriga','#2C7FC4','#FFFFFF',9,40,6000],
+ ['Trofa Azenhas','#D71920','#1D3C8F',9,39,5017],
+ ['Guimarães Couros B','#FFFFFF','#111111',9,38,2500],
+ ['São João de Ver Sobreiros','#00693E','#F2C200',9,36,5000],
+ ['Lisboa Tejo','#1D3C8F','#FFFFFF',9,45,19856],
+ ['Azeméis Vidraria','#D71920','#1D3C8F',9,44,2830],
+ ['Lisboa Docas','#1D3C8F','#F2C200',9,43,4000],
+ ['Mafra Padeiras','#00693E','#F2C200',9,42,1257],
+ ['Santarém Lezíria','#D71920','#FFFFFF',9,42,3500],
+ ['Covilhã Lanifícios','#00693E','#FFFFFF',9,40,3500],
+ ['Caldas Andorinhas','#111111','#FFFFFF',9,40,5800],
+ ['Évora Planície','#00693E','#FFFFFF',9,38,3000],
+ ['Loulé Amendoeiras','#D71920','#FFFFFF',9,37,5000],
+ ['Cernache Zêzere','#00693E','#FFFFFF',9,35,2500],
+ ['Genk Heideschilders','#1D4E9E','#FFFFFF',10,78,24956],
+ ['Antwerpen Drukpers','#D71920','#FFFFFF',10,74,16649],
+ ['Liège Batte','#C8102E','#FFFFFF',10,73,27670],
+ ['Mechelen Beiaard','#FFD200','#D71920',10,72,16672],
+ ['Charleroi Verrerie','#111111','#FFFFFF',10,71,15000],
+ ['Westerlo Nete','#FFD200','#1D4E9E',10,71,8035],
+ ['Leuven Bibliotheek','#FFFFFF','#00843D',10,70,10020],
+ ['Waregem Galop','#C8102E','#00843D',10,69,12500],
+ ['Brugge Belfort','#00843D','#111111',10,68,29062],
+ ['Beveren Cortewalle','#FFE100','#1D4E9E',10,67,8190],
+ ['Lommel Zilverzand','#00843D','#FFFFFF',10,66,8000],
+ ['La Louvière Faïence','#0F7A3D','#FFFFFF',10,65,8050],
+ ['Kortrijk Vlas','#FFFFFF','#D71920',10,64,9399],
+ ['Antwerpen Boerentoren','#5B2D8E','#FFFFFF',10,60,12771],
+ ['Denderleeuw Spoorknoop','#1B4FA0','#111111',10,59,6429],
+ ['Eupen Talsperre','#111111','#FFFFFF',10,58,8363],
+ ['Maasmechelen Tuinwijk','#5B2D8E','#FFFFFF',10,57,5000],
+ ['Lokeren Durme','#FFFFFF','#111111',10,56,12000],
+ ['Liège Bueren','#D71920','#1D3F8F',10,55,5500],
+ ['Lier Zimmertoren','#FFD200','#111111',10,55,14538],
+ ['Brugge Kant II','#0067B1','#111111',10,54,29062],
+ ['Bruxelles Écluse II','#5B2D8E','#FFFFFF',10,54,21500],
+ ['Genk Heideschilders II','#1D4E9E','#FFFFFF',10,53,24956],
+ ['Boussu Grand-Hornu','#00843D','#FFFFFF',10,52,6000],
+ ['Hasselt Speculaas','#00843D','#FFFFFF',10,52,8500],
+ ['Gent Gravensteen II','#004794','#FFFFFF',10,51,6500],
+ ['Virton Forges','#0F7A3D','#FFFFFF',10,50,3015],
+ ['Seraing Cristallerie','#D71920','#111111',10,49,8207],
+ ['Roeselare Koersfiets','#FFFFFF','#111111',10,43,9536],
+ ['Izegem Borstels','#D71920','#111111',10,42,5000],
+ ['Bilzen Waterburcht','#5BB4E5','#FFFFFF',10,41,2000],
+ ['Tessenderlo Boswachters','#FFD200','#1D4E9E',10,40,3000],
+ ['Hoogstraten Klokkentoren','#D71920','#FFFFFF',10,40,4500],
+ ['Houtvenne Hooiland','#C8102E','#FFFFFF',10,39,1500],
+ ['Dessel Sluizen','#00843D','#FFFFFF',10,39,4284],
+ ['Merelbeke Azalea','#FFD200','#111111',10,38,1200],
+ ['Heist Heuveltop','#1D5BA8','#FFFFFF',10,38,7000],
+ ['Lier Vlaaikes','#D2001F','#FFFFFF',10,37,2000],
+ ['Tienen Drie Tommen','#1D4E9E','#FFFFFF',10,37,4000],
+ ['Zelzate Tunnel','#0F7A3D','#FFFFFF',10,36,2000],
+ ['Knokke Zwin','#1D5BA8','#FFFFFF',10,36,3000],
+ ['Leuven Bibliotheek II','#FFFFFF','#00843D',10,36,1000],
+ ['Brugge Belfort II','#00843D','#111111',10,35,1500],
+ ['Harelbeke Leiemolens','#5B2D8E','#FFFFFF',10,34,2500],
+ ['Meux Hesbaye','#00843D','#FFFFFF',10,42,1200],
+ ['Molenbeek Raffinerie','#D71920','#111111',10,42,9000],
+ ['Tubize Locomotives','#FFFFFF','#FFC72C',10,41,8100],
+ ['Rochefort Grottes','#1D5BA8','#FFFFFF',10,41,1500],
+ ['Mons Beffroi','#D71920','#FFFFFF',10,40,12662],
+ ['Charleroi Sambre','#FFFFFF','#111111',10,40,8000],
+ ['Saint-Gilles Tram II','#FFE500','#1D4E9E',10,38,2000],
+ ['Liège Batte II','#C8102E','#FFFFFF',10,37,1500],
+ ['Habay Forestiers','#D71920','#111111',10,36,1500],
+ ['Charleroi Verrerie II','#111111','#FFFFFF',10,35,1000],
+ ['Onhaye Haute-Meuse','#1D5BA8','#FFFFFF',10,34,1500],
+ ['Flénu Gaillettes','#D71920','#FFFFFF',10,33,500],
+ ['Wien Stadtbahn','#00843D','#FFFFFF',11,74,28345],
+ ['Wien Walzer','#5E2A84','#FFFFFF',11,70,17500],
+ ['Wolfsberg Apfelblüte','#FFFFFF','#111111',11,68,7300],
+ ['Hartberg Ringwarte','#1B5FB8','#FFFFFF',11,67,5100],
+ ['Ried Holzschnitzer','#00843D','#111111',11,65,7680],
+ ['Altach Riebelmais','#111111','#FFD400',11,65,8500],
+ ['Graz Murinsel','#D2122E','#FFFFFF',11,64,16364],
+ ['Wattens Papiermühle','#00843D','#FFFFFF',11,63,16008],
+ ['Lustenau Stickerei','#0B5D33','#FFFFFF',11,61,5500],
+ ['Linz Torte','#1B5FB8','#FFFFFF',11,56,5595],
+ ['Innsbruck Nordkette','#00843D','#111111',11,55,16008],
+ ['St. Pölten Klangturm','#1B5FB8','#FFD400',11,54,8000],
+ ['Salzburg Festspiel II','#FFFFFF','#D11241',11,53,4128],
+ ['Mödling Föhrenberge','#D2122E','#111111',11,52,10600],
+ ['Amstetten Vierkanthof','#1B5FB8','#111111',11,52,3000],
+ ['Floridsdorf Lokfabrik','#5BB5E6','#FFFFFF',11,51,3000],
+ ['Wien Kahlenberg','#FFD400','#1B5FB8',11,50,4500],
+ ['Wels Ledererturm','#00843D','#1B5FB8',11,50,3000],
+ ['Graz Uhrturm II','#111111','#FFFFFF',11,49,3000],
+ ['Wien Stadtbahn II','#00843D','#FFFFFF',11,49,3000],
+ ['Bregenz Seebühne','#FFFFFF','#111111',11,48,12000],
+ ['Kapfenberg Schmiede','#D2122E','#FFFFFF',11,48,9640],
+ ['Wien Walzer II','#5E2A84','#FFFFFF',11,47,2500],
+ ['Salzburg Nockerl','#5E2A84','#FFFFFF',11,47,3000],
+ ['Voitsberg Glashütte','#FFFFFF','#111111',11,45,2000],
+ ['Marchfeld Spargel','#D2122E','#FFFFFF',11,39,2000],
+ ['Wien Fiaker','#111111','#FFFFFF',11,39,5000],
+ ['Lafnitz Auwald','#1B5FB8','#FFD400',11,39,3000],
+ ['Horn Granit','#1B5FB8','#FFFFFF',11,38,4000],
+ ['Oberwart Pinka','#1B5FB8','#FFFFFF',11,38,3000],
+ ['Krems Marille','#111111','#FFFFFF',11,37,10000],
+ ['Traiskirchen Kammgarn','#1B5FB8','#FFFFFF',11,37,3000],
+ ['Klagenfurt Lendkanal','#5E2A84','#FFFFFF',11,37,32000],
+ ['Parndorf Windrad','#D2122E','#FFFFFF',11,36,5000],
+ ['Mattersburg Erdbeere','#0B5D33','#FFFFFF',11,36,15700],
+ ['Gleisdorf Solarbaum','#00843D','#FFFFFF',11,36,3000],
+ ['Leobendorf Kreuzenstein','#D2122E','#FFFFFF',11,35,1500],
+ ['Wien Naschmarkt','#D2122E','#FFFFFF',11,35,1500],
+ ['Deutschlandsberg Klause','#1B5FB8','#FFD400',11,35,2500],
+ ['Favoriten Ziegelofen','#D2122E','#111111',11,33,1500],
+ ['Gloggnitz Viadukt','#1B5FB8','#FFFFFF',11,32,2000],
+ ['Steyr Zwischenbrücken','#D2122E','#FFFFFF',11,39,6000],
+ ['Hohenems Palast','#1B5FB8','#FFD400',11,39,3000],
+ ['Dornbirn Rappenloch','#D2122E','#FFFFFF',11,39,7500],
+ ['Schwaz Majolika','#1B5FB8','#FFFFFF',11,38,2000],
+ ['Imst Rosengarten','#D2122E','#111111',11,38,2000],
+ ['Kufstein Kaiserlift','#1B5FB8','#111111',11,37,3000],
+ ['Gurten Surspeck','#D2122E','#111111',11,36,1500],
+ ['Saalfelden Jazz','#5BB5E6','#111111',11,36,2000],
+ ['Seekirchen Wallersee','#1B5FB8','#FFFFFF',11,35,2000],
+ ['Bad Schallerbach Quelle','#1B5FB8','#FFD400',11,34,1500],
+ ['Velden Seepromenade','#1B5FB8','#FFD400',11,34,1500],
+ ['Kitzbühel Pulverschnee','#FFD400','#00843D',11,34,1500],
+ ['Bad Leonfelden Lebzelter','#111111','#1B5FB8',11,33,1500],
+ ['Zillertal Dampfbahn','#00843D','#111111',11,33,1500],
+ ['Wolfurt Seilbahner','#FFD400','#1B5FB8',11,32,1500],
+ ['Hallein Salinen','#1B5FB8','#D2122E',11,32,2000],
+ ['Bern Zytglogge','#FFD200','#111111',12,76,31783],
+ ['St. Gallen Stickerei','#00843D','#FFFFFF',12,74,18026],
+ ['Basel Rheinfähre','#D71920','#1D3F8F',12,72,38512],
+ ['Sion Raclette','#FFFFFF','#D71920',12,72,14283],
+ ['Genève Jet d\'Eau','#8A1538','#FFFFFF',12,71,30084],
+ ['Luzern Kapellbrücke','#1D5BA8','#FFFFFF',12,69,17500],
+ ['Lausanne Guet','#1D4E9E','#FFFFFF',12,67,12544],
+ ['Zürich Limmat','#FFFFFF','#1D5BA8',12,66,26600],
+ ['Zürich Zünfte','#2A6EBB','#FFFFFF',12,63,26600],
+ ['Vaduz Briefmarke','#D2001F','#FFFFFF',12,61,7584],
+ ['Aarau Dachhimmel','#FFFFFF','#111111',12,56,9249],
+ ['Winterthur Giesserei','#D71920','#FFFFFF',12,55,8500],
+ ['Yverdon Menhirs','#00843D','#FFFFFF',12,54,6600],
+ ['Lausanne Débarcadère','#C8102E','#FFFFFF',12,53,15700],
+ ['Neuchâtel Automates','#D71920','#111111',12,52,11997],
+ ['Carouge Céramique','#1D4E9E','#FFFFFF',12,51,7200],
+ ['Rapperswil Holzsteg','#D2001F','#FFFFFF',12,50,2500],
+ ['Wil Stadtweiher','#111111','#FFFFFF',12,49,6048],
+ ['Kriens Gondelbahn','#0F7A3D','#FFFFFF',12,47,5360],
+ ['Nyon Porcelaine','#FFD200','#111111',12,46,7200],
+ ['Schaffhausen Rheinfall','#FFD200','#111111',12,40,8200],
+ ['Bellinzona Murata','#7B1E3A','#FFFFFF',12,39,5000],
+ ['Biel Uhrmacher','#1D5BA8','#FFFFFF',12,39,5200],
+ ['Cham Papieri','#1D4E9E','#D71920',12,38,3000],
+ ['Basel Rheinfähre II','#D71920','#1D3F8F',12,38,7000],
+ ['Zürich Limmat II','#FFFFFF','#1D5BA8',12,37,1100],
+ ['Bern Zytglogge II','#FFD200','#111111',12,37,2000],
+ ['St. Gallen Drei Weieren','#FFD200','#00843D',12,36,4200],
+ ['Luzern Kapellbrücke II','#1D5BA8','#FFFFFF',12,36,2000],
+ ['Paradiso Funicolare','#0F7A3D','#FFFFFF',12,36,1000],
+ ['Bulle Armaillis','#D71920','#FFFFFF',12,35,5150],
+ ['Bern Lauben','#FFFFFF','#D71920',12,35,1450],
+ ['Lugano Riva II','#111111','#FFFFFF',12,34,6330],
+ ['Kreuzlingen Obstgarten','#00843D','#FFFFFF',12,34,1200],
+ ['Zürich Polybahn','#111111','#FFFFFF',12,33,2850],
+ ['Bavois Maraîchers','#D71920','#FFFFFF',12,33,1000],
+ ['Grand-Saconnex Envol','#FFFFFF','#1D4E9E',12,32,1000],
+ ['Saint-Prex Verriers','#1D4E9E','#FFFFFF',12,31,1000],
+ ['Brøndby Haveby','#FFE100','#1D3F94',13,75,28000],
+ ['Odense Papirklip','#1E4FA3','#FFFFFF',13,71,15633],
+ ['Viborg Kalkgruber','#007A3D','#FFFFFF',13,70,10000],
+ ['Silkeborg Papirmølle','#D71920','#FFFFFF',13,69,10000],
+ ['Haderslev Dam','#5BA4E6','#FFFFFF',13,68,10100],
+ ['Randers Handskemagere','#0B5FB0','#FFFFFF',13,67,11801],
+ ['Lyngby Mølleå','#1D3F94','#FFFFFF',13,65,10100],
+ ['Horsens Bygholm','#FFD200','#111111',13,63,10400],
+ ['Hvidovre Filmby','#D71920','#1D3F94',13,57,12000],
+ ['Vejle Spinderi','#D71920','#FFFFFF',13,56,11060],
+ ['Aalborg Limfjord','#D71920','#FFFFFF',13,55,13310],
+ ['Fredericia Lillebælt','#D71920','#FFFFFF',13,54,4000],
+ ['Esbjerg Vesterhav','#0A4EA2','#FFFFFF',13,53,17442],
+ ['Hillerød Barokhave','#F58220','#111111',13,52,5000],
+ ['Kolding Slotssø','#0A4EA2','#FFFFFF',13,51,10000],
+ ['Gladsaxe Sendemast','#007A3D','#FFFFFF',13,50,13507],
+ ['Hobro Skonnert','#FFD200','#1D3F94',13,49,10700],
+ ['Aarhus Latinerkvarter','#111111','#FFD200',13,48,5000],
+ ['Hjørring Klitter','#FFFFFF','#12264F',13,47,7500],
+ ['Køge Bindingsværk','#0A5EB8','#111111',13,46,4000],
+ ['Nykøbing Sukkerroer','#0A4EA2','#D71920',13,41,10000],
+ ['Roskilde Maglekilde','#6CB4EE','#FFFFFF',13,40,6000],
+ ['København Rundetårn','#FFFFFF','#0A4EA2',13,39,7000],
+ ['Skive Havørreder','#FFD200','#0A4EA2',13,39,10000],
+ ['Næstved Keramik','#007A3D','#FFFFFF',13,38,10000],
+ ['Aarhus Bugt','#0A4EA2','#FFD200',13,37,5000],
+ ['Amager Strandpark','#0A4EA2','#FFFFFF',13,37,7200],
+ ['Middelfart Snævringen','#12264F','#FFFFFF',13,36,2000],
+ ['Brabrand Rørskov','#D71920','#FFFFFF',13,35,1000],
+ ['Hellerup Strandvej','#FFFFFF','#1D3F94',13,34,15000],
+ ['Frederiksberg Hejrer','#111111','#FFFFFF',13,33,5000],
+ ['Thisted Klithede','#6CB4EE','#FFFFFF',13,32,3000],
+ ['Uppsala Fyrisån','#0B4DA2','#111111',14,75,10522],
+ ['Malmö Öresund','#6CB4EE','#FFFFFF',14,74,22500],
+ ['Stockholm Slussen','#007A3D','#FFFFFF',14,74,30000],
+ ['Stockholm Skärgård','#0B2A5B','#6CB4EE',14,73,30000],
+ ['Solna Koppartälten','#111111','#FFD200',14,71,50000],
+ ['Göteborg Bockkranen','#FFD200','#111111',14,71,6316],
+ ['Borås Knallar','#FFDD00','#111111',14,70,16200],
+ ['Göteborg Spårvagn','#0A4EA2','#FFFFFF',14,69,18454],
+ ['Göteborg Kronhuset','#007A3D','#111111',14,68,18454],
+ ['Bromma Flygfält','#111111','#D71920',14,65,5000],
+ ['Kalmar Ölandsbron','#D71920','#FFFFFF',14,64,12150],
+ ['Västerås Ångkraft','#007A3D','#FFFFFF',14,63,8900],
+ ['Halmstad Tylösand','#0A4EA2','#FFFFFF',14,61,10873],
+ ['Göteborg Delsjön','#D71920','#1D3F94',14,60,18454],
+ ['Degerfors Valsverk','#D71920','#FFFFFF',14,58,5880],
+ ['Norrköping Strykjärnet','#FFFFFF','#0A4EA2',14,56,16000],
+ ['Falkenberg Tullbron','#FFD200','#FFFFFF',14,55,5500],
+ ['Varberg Kallbadhus','#007A3D','#111111',14,54,4575],
+ ['Östersund Storsjön','#111111','#D71920',14,53,8466],
+ ['Landskrona Stjärneborg','#111111','#FFFFFF',14,53,10000],
+ ['Uddevalla Skalbankar','#0A4EA2','#FFFFFF',14,52,4000],
+ ['Helsingborg Färjeläge','#D71920','#1D3F94',14,51,16000],
+ ['Växjö Glasriket','#D71920','#0A4EA2',14,50,12000],
+ ['Sandviken Masugn','#D71920','#FFFFFF',14,50,7000],
+ ['Värnamo Stolmakare','#0A4EA2','#FFFFFF',14,49,5000],
+ ['Södertälje Kringlor','#D71920','#111111',14,48,6400],
+ ['Ljungskile Ostron','#007A3D','#FFFFFF',14,48,8000],
+ ['Örebro Svartån','#FFFFFF','#111111',14,47,12645],
+ ['Borås Viskan','#0A4EA2','#FFFFFF',14,47,16200],
+ ['Borlänge Pappersbruk','#007A3D','#FFFFFF',14,46,6500],
+ ['Sundsvall Stenstaden','#0A4EA2','#FFFFFF',14,45,8000],
+ ['Stockholm Gamla Stan','#111111','#0A5EB8',14,40,2000],
+ ['Umeå Holmön','#0A4EA2','#FFFFFF',14,39,6000],
+ ['Solna Ulriksdal','#D71920','#111111',14,38,3000],
+ ['Gävle Halmbock','#6CB4EE','#FFFFFF',14,38,6243],
+ ['Eskilstuna Saxar','#0A4EA2','#FFFFFF',14,37,7114],
+ ['Stockholm Slussen II','#007A3D','#FFFFFF',14,37,3700],
+ ['Sollentuna Edsviken','#111111','#FFFFFF',14,36,4000],
+ ['Karlstad Klarälven','#0A4EA2','#111111',14,36,5000],
+ ['Södertälje Kanal','#FFFFFF','#D71920',14,35,6400],
+ ['Enköping Pepparrot','#007A3D','#111111',14,35,3000],
+ ['Karlstad Stenbron','#D71920','#FFFFFF',14,34,1000],
+ ['Stockholm Stadshus','#D71920','#FFFFFF',14,34,2000],
+ ['Piteå Palt','#D71920','#FFFFFF',14,33,3000],
+ ['Märsta Runsten','#007A3D','#FFFFFF',14,33,2500],
+ ['Järfälla Görväln','#7B1E3A','#FFFFFF',14,32,1500],
+ ['Stocksund Villastad','#FFFFFF','#0A4EA2',14,31,1500],
+ ['Trelleborg Palmer','#0A4EA2','#FFFFFF',14,40,5000],
+ ['Hässleholm Järnväg','#111111','#FFFFFF',14,39,3000],
+ ['Jönköping Tändstickor','#007A3D','#FFFFFF',14,38,6200],
+ ['Skövde Billingen','#D71920','#FFFFFF',14,38,4500],
+ ['Malmö Slottsmöllan','#111111','#FFFFFF',14,37,1500],
+ ['Ängelholm Lergök','#FFD200','#0A4EA2',14,37,2600],
+ ['Lund Botaniska','#FFD200','#111111',14,36,3650],
+ ['Åtvidaberg Räknesnurra','#0A4EA2','#FFFFFF',14,36,8000],
+ ['Helsingborg Landborgen','#FFD200','#1D3F94',14,35,2500],
+ ['Göteborg Feskekôrka','#12264F','#FFFFFF',14,35,6316],
+ ['Kristianstad Vattenriket','#F58220','#111111',14,34,5000],
+ ['Trollhättan Slussvakter','#111111','#D71920',14,34,5100],
+ ['Malmö Varvskranen','#12264F','#D71920',14,33,2500],
+ ['Malmö Pildammsparken','#007A3D','#FFFFFF',14,33,1000],
+ ['Tvååker Galtabäck','#D71920','#0A4EA2',14,32,2000],
+ ['Laholm Laxfiske','#FFFFFF','#111111',14,31,2000],
+ ['Tromsø Polarnatt','#D71920','#FFFFFF',15,72,6691],
+ ['Molde Panorama','#0A4EA2','#FFFFFF',15,72,11249],
+ ['Trondheim Bybro','#FFFFFF','#111111',15,71,21423],
+ ['Oslo Akerselva','#1D3F94','#D71920',15,70,16556],
+ ['Fredrikstad Gamlebyen','#FFFFFF','#D71920',15,68,12560],
+ ['Sarpsborg Fossen','#0A4EA2','#FFFFFF',15,67,8022],
+ ['Hamar Mjøsa','#007A3D','#FFFFFF',15,66,8068],
+ ['Sandefjord Kurbad','#0A4EA2','#FFFFFF',15,65,6582],
+ ['Oslo Trikken','#D71920','#FFFFFF',15,64,3300],
+ ['Kristiansund Klippfisk','#12264F','#FFFFFF',15,62,4444],
+ ['Kristiansand Posebyen','#FFD200','#111111',15,61,14448],
+ ['Ålesund Brosundet','#F58220','#1D3F94',15,59,10778],
+ ['Haugesund Sild','#FFFFFF','#0A4EA2',15,55,8754],
+ ['Drammen Spiralen','#12264F','#FFFFFF',15,54,8935],
+ ['Bryne Mølle','#D71920','#FFFFFF',15,53,5000],
+ ['Kongsvinger Finnskogen','#D71920','#FFFFFF',15,53,5824],
+ ['Bærum Kolsåstoppen','#1F57B8','#111111',15,52,4938],
+ ['Egersund Fajanse','#FFD200','#111111',15,51,4000],
+ ['Oslo Slottsparken','#D71920','#FFFFFF',15,50,15400],
+ ['Skien Ibsen','#111111','#FFFFFF',15,50,11767],
+ ['Ranheim Fjæra','#0A4EA2','#FFFFFF',15,49,3000],
+ ['Sogndal Sognefjorden','#FFFFFF','#111111',15,48,5622],
+ ['Moss Jernverk','#FFD200','#111111',15,48,4000],
+ ['Sandnes Sykkelby','#5BA4E6','#FFFFFF',15,47,6043],
+ ['Ulsteinvik Skipsverft','#0A4EA2','#FFFFFF',15,46,4081],
+ ['Raufoss Hunnselva','#FFD200','#111111',15,46,1800],
+ ['Bergen Rundemanen','#F58220','#111111',15,45,3300],
+ ['Strømmen Støperi','#D71920','#FFFFFF',15,44,1800],
+ ['Grimstad Skjærgård','#FFD200','#0A4EA2',15,40,3300],
+ ['Mjøndalen Elvebredd','#6B3A1E','#FFFFFF',15,39,4200],
+ ['Arendal Seilskuter','#FFFFFF','#1D3F94',15,38,5000],
+ ['Halden Granitt','#D71920','#1D3F94',15,37,4200],
+ ['Bergen Sjøboder','#FFFFFF','#111111',15,36,1500],
+ ['Straume Sotrabrua','#0A4EA2','#FFFFFF',15,36,1500],
+ ['Porsgrunn Frierfjord','#0A4EA2','#FFFFFF',15,35,3700],
+ ['Notodden Blåtoner','#0A4EA2','#FFFFFF',15,35,4000],
+ ['Bergen Paraply','#0A4EA2','#FFFFFF',15,34,1500],
+ ['Molde Varden','#FFFFFF','#007A3D',15,34,1500],
+ ['Brattvåg Ankervinsj','#FFD200','#0A4EA2',15,33,2000],
+ ['Stavanger Hermetikk','#D71920','#FFFFFF',15,33,2000],
+ ['Osøyro Oselvar','#FFFFFF','#0A4EA2',15,32,1500],
+ ['Tønsberg Slottsfjell','#FFFFFF','#111111',15,31,5500],
+ ['Eidsvoll Gullgruve','#D71920','#FFFFFF',15,40,3000],
+ ['Oslo Nordmarka','#0A4EA2','#FFFFFF',15,39,2000],
+ ['Levanger Trebyen','#D71920','#FFFFFF',15,38,2200],
+ ['Hønefoss Tømmerfløtere','#FFFFFF','#007A3D',15,38,4120],
+ ['Oslo Steinhoggere','#FFD200','#0A4EA2',15,37,1741],
+ ['Tromsø Storsteinen','#1D3F94','#D71920',15,36,3000],
+ ['Lørenskog Elvåga','#1D3F94','#D71920',15,35,2000],
+ ['Stjørdal Helleristninger','#D71920','#111111',15,35,2000],
+ ['Bodø Malstrøm','#FFFFFF','#0A4EA2',15,34,2600],
+ ['Mo i Rana Svartisen','#12264F','#FFFFFF',15,34,2000],
+ ['Oslo Operaen','#D71920','#1D3F94',15,33,2500],
+ ['Ski Stasjonsby','#5BA4E6','#FFFFFF',15,32,2100],
+ ['Jessheim Raknehaugen','#FFD200','#007A3D',15,32,4500],
+ ['Trondheim Ringve','#FFFFFF','#D71920',15,31,1200],
+ ['București Dâmbovița','#7A1230','#FFFFFF',16,71,14047],
+ ['București Cișmigiu','#D2122E','#FFFFFF',16,71,8207],
+ ['București Ateneu','#D2122E','#0A3A8C',16,70,55634],
+ ['Cluj Hoia','#FFFFFF','#111111',16,70,30201],
+ ['Cluj Cetățuia','#7A1230','#FFFFFF',16,69,22198],
+ ['Hunedoara Cinciș','#1B5FB8','#FFFFFF',16,67,15500],
+ ['Pitești Lalele','#5E2A84','#FFFFFF',16,66,11000],
+ ['Constanța Pescari','#1B5FB8','#FFFFFF',16,66,4554],
+ ['Botoșani Țesători','#14284B','#D2122E',16,65,7782],
+ ['Arad Ceasornicari','#D2122E','#FFFFFF',16,64,11500],
+ ['Galați Faleza','#FFFFFF','#D2122E',16,63,13500],
+ ['Covasna Izvoare','#D2122E','#FFFFFF',16,63,8400],
+ ['Ploiești Halele','#FFD400','#1B5FB8',16,62,15073],
+ ['Voluntari Salcâmi','#5BB5E6','#FFFFFF',16,60,4518],
+ ['Harghita Brazi','#D2122E','#111111',16,58,2480],
+ ['Oradea Vitralii','#1B5FB8','#D2122E',16,53,11155],
+ ['Târgoviște Tiparnița','#D2122E','#0A3A8C',16,52,8400],
+ ['Târgu Mureș Trandafiri','#1B5FB8','#D2122E',16,52,8200],
+ ['Reșița Turbine','#D2122E','#111111',16,51,12500],
+ ['Timișoara Felinare','#5E2A84','#FFFFFF',16,51,5000],
+ ['București Herăstrău','#D2122E','#0A3A8C',16,51,31254],
+ ['Bacău Observator','#FFD400','#1B5FB8',16,50,1500],
+ ['Slobozia Ciulini','#FFD400','#1B5FB8',16,50,6000],
+ ['Slatina Covrigi','#1B5FB8','#FFFFFF',16,49,10000],
+ ['Chiajna Lunca','#00843D','#FFFFFF',16,49,5123],
+ ['București Strungari','#1B5FB8','#FFD400',16,49,4500],
+ ['Bistrița Argintari','#D2122E','#111111',16,48,7800],
+ ['Buzău Vulcani','#D2122E','#1B5FB8',16,48,1573],
+ ['Șelimbăr Livezi','#D2122E','#FFFFFF',16,48,1200],
+ ['București Anticari','#D2122E','#FFFFFF',16,47,1600],
+ ['Suceava Cioplitori','#1B5FB8','#FFFFFF',16,47,7000],
+ ['Afumați Grădinari','#FFD400','#1B5FB8',16,46,3000],
+ ['Râmnicu Vâlcea Olari','#1B5FB8','#FFFFFF',16,46,12000],
+ ['Satu Mare Pompieri','#FFD400','#1B5FB8',16,45,18000],
+ ['Dumbrăvița Ghinde','#00843D','#FFFFFF',16,45,500],
+ ['Ștefănești Sălcii','#00843D','#FFD400',16,44,1000],
+ ['Popești Lanuri','#1B5FB8','#FFD400',16,43,1000],
+ ['Vaslui Cireși','#FFD400','#00843D',16,39,9240],
+ ['Iași Șapte Coline','#1B5FB8','#FFFFFF',16,39,11390],
+ ['Piatra Neamț Plutași','#FFD400','#111111',16,38,18000],
+ ['Constanța Macarale','#F26522','#14284B',16,37,3000],
+ ['București Mărțișor','#14284B','#5BB5E6',16,37,1000],
+ ['Călărași Sturioni','#FFD400','#1B5FB8',16,36,6000],
+ ['Giurgiu Vapoare','#1B5FB8','#FFFFFF',16,36,8500],
+ ['București Ateneu II','#D2122E','#0A3A8C',16,35,2500],
+ ['Alexandria Grâne','#FFD400','#14284B',16,35,5000],
+ ['Clinceni Planoare','#1B5FB8','#111111',16,35,4500],
+ ['Adjud Macaz','#D2122E','#111111',16,34,3000],
+ ['Mogoșoaia Palat','#7A1230','#FFFFFF',16,34,1000],
+ ['Onești Plopi','#D2122E','#FFFFFF',16,33,8583],
+ ['Moreni Nuci','#D2122E','#FFD400',16,32,5000],
+ ['Cernavodă Podari','#1B5FB8','#FFFFFF',16,32,2500],
+ ['Breaza Broderii','#D2122E','#FFFFFF',16,31,2000],
+ ['Baia Mare Castane','#FFD400','#1B5FB8',16,39,15500],
+ ['Brașov Postăvari','#FFD400','#111111',16,38,5000],
+ ['Târgu Jiu Sculptori','#FFFFFF','#1B5FB8',16,37,12518],
+ ['Alba Iulia Bastioane','#111111','#FFFFFF',16,37,18000],
+ ['Zalău Castru','#D2122E','#FFD400',16,36,3500],
+ ['Mediaș Trompete','#FFFFFF','#111111',16,36,7814],
+ ['Severin Cazane','#7A1230','#FFFFFF',16,36,20054],
+ ['Craiova Olteni II','#0D5CAB','#FFFFFF',16,35,3000],
+ ['Petroșani Schiori','#111111','#FFFFFF',16,35,15500],
+ ['Sibiu Breslași','#D2122E','#111111',16,35,12363],
+ ['Dej Saline','#1B5FB8','#FFFFFF',16,34,4000],
+ ['Pecica Brutari','#FFD400','#D2122E',16,33,1500],
+ ['Blaj Tâmplari','#00843D','#FFFFFF',16,33,2000],
+ ['Beiuș Peșteri','#00843D','#111111',16,32,2000],
+ ['Zărnești Urși','#1B5FB8','#FFFFFF',16,32,1500],
+ ['Gheorgheni Lacul Roșu','#D2122E','#00843D',16,31,1500],
+ ['Dublin Ha\'penny','#00843D','#FFFFFF',17,65,10547],
+ ['Dublin Georgians','#D2122E','#111111',17,63,4500],
+ ['Inchicore Steam','#D71920','#1B2A57',17,62,5340],
+ ['Foyle Shirtmakers','#FFFFFF','#D2122E',17,61,6242],
+ ['Dublin Poolbeg','#C8102E','#FFFFFF',17,60,5700],
+ ['Dundalk Táin','#FFFFFF','#111111',17,58,4500],
+ ['Galway Oysters','#7B1734','#FFFFFF',17,57,5000],
+ ['Waterford Greenway','#1D5FB4','#FFFFFF',17,56,5160],
+ ['Drogheda Viaduct','#7A1F3D','#7FC4EA',17,54,3500],
+ ['Sligo Innisfree','#E31B23','#FFFFFF',17,52,3873],
+ ['Cork Shandon','#0B7A3B','#FFFFFF',17,49,7485],
+ ['Dublin Scribes','#6FB7E6','#0B1F4B',17,48,3000],
+ ['Bray Bandstand','#1C8A48','#FFFFFF',17,46,3185],
+ ['Tralee Windmill','#0B7A3B','#F2B90C',17,45,1200],
+ ['Longford Trackway','#D2122E','#111111',17,44,5097],
+ ['Athlone Wireless','#1C3F94','#111111',17,43,5000],
+ ['Wexford Strawberries','#E5447A','#111111',17,43,2609],
+ ['Cobh Quayside','#7A1F3D','#8CCBEF',17,42,3000],
+ ['Limerick Lacemakers','#D71920','#14306B',17,41,4500],
+ ['Ballybofey Tweed','#1E5FB4','#FFFFFF',17,40,4200],
+ ['Buncrana Swilly','#0F8A46','#FFFFFF',17,38,1500],
+ ['Cork Buttermarket','#111111','#D2122E',17,37,1500],
+ ['Lucan Weir','#F2C500','#1B2A57',17,37,1500],
+ ['Glasnevin Botanics','#1F5FBF','#FFFFFF',17,36,1500],
+ ['Castlebar Linenhall','#0B7A3B','#D2122E',17,36,2000],
+ ['Galway Buskers','#7A1F3D','#8CCBEF',17,35,1000],
+ ['Killarney Jarveys','#0F8A46','#F2B90C',17,35,1000],
+ ['Kilkenny Marble','#111111','#F5A800',17,34,1500],
+ ['Letterkenny Errigal','#FFFFFF','#111111',17,34,1000],
+ ['Newbridge Ropeworks','#FFFFFF','#1C8A48',17,33,1000],
+ ['Salthill Prom','#14306B','#FFFFFF',17,33,1000],
+ ['Monaghan Drumlins','#1E5FB4','#FFFFFF',17,32,3000],
+ ['Donegal Fiddlers','#8CCBEF','#0B1F4B',17,32,800],
+ ['Clondalkin Papermill','#1B2A57','#F2C500',17,31,1000],
+ ['Waterford Copper Coast','#7A1F3D','#8CCBEF',17,31,1000],
+ ['Smithfield Cobbles','#0E8C8C','#FFFFFF',17,30,500]
 ]
+const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}
+const ground90={"434":9400,"479":6000}
 const plan90=[
  {name:'Holandia',
   code:'NL',
-  coeff:12,
+  coeff:11,
   europe:[2,2,2],
   reserves:[708,711,717,723,733,737],
+  goal:2,
   money:{rich:0.3,keen:0.92,firm:0.95,share:[1,0.4,0.15],book:[31,2.5,0.1],least:[0.8,0.1,0.01]},
   derbies:[[452,418,1],[418,696],[694,701],[693,694],[695,699],[461,704],[446,715],[727,736]],
   leagues:[
    {name:'Liga Holenderska 3',level:3,ids:[724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,741],rule:{up:2,down:0}},
-   {name:'Liga Holenderska 2',level:2,ids:[704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723],rule:{up:2,down:2,bar:{places:[3,4,5,6],rival:16,legs:2,play:[4,2,2],seed:[1,4,2,3,0]}}},
+   {name:'Liga Holenderska 2',level:2,ids:[704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723],rule:{up:2,down:2}},
    {name:'Liga Holenderska 1',level:1,ids:[417,418,452,430,461,692,446,693,694,695,696,697,698,699,700,701,702,703],rule:{up:0,down:2}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Holenderska 2',d:22,upper:23,seats:[[22,3],[22,6],[22,4],[22,5],[23,16]],play:[4,2,2],legs:[2,2,2],prize:'tie'}
   ],
   cups:[
    {name:'Puchar kraju',dates:[136,216,266,296,346,416],play:[36,32,16,8,4,2],final:['Rotterdam','Holandia',47500,418]}
   ]},
  {name:'Szkocja',
   code:'SC',
-  coeff:8,
+  coeff:6,
   europe:[0,1,1],
   reserves:[],
+  goal:4,
   money:{rich:0.28,keen:0.85,firm:0.85,share:[1,0.4,0.15],book:[13,1,0.1],least:[0.3,0.05,0.01]},
   derbies:[[437,742,1],[466,743],[746,748],[749,757],[750,759],[744,764],[754,756],[755,762]],
   leagues:[
-   {name:'Liga Szkocka 3',level:3,ids:[762,763,764,765,766,767,768,769,770,771],rule:{rounds:36,up:1,down:0,bar:{places:[2,3,4],rival:9,legs:2,play:[4,2],seed:[0,3,1,2]}}},
-   {name:'Liga Szkocka 2',level:2,ids:[752,753,754,755,756,757,758,759,760,761],rule:{rounds:36,up:1,down:1,bar:{places:[2,3,4],rival:11,legs:2,play:[2,2,2],seed:[2,3,1,0]}}},
-   {name:'Liga Szkocka 1',level:1,ids:[437,742,466,743,744,745,746,747,748,749,750,751],rule:{rounds:38,split:{after:33,parts:[6,6]},up:0,down:1}}
+   {name:'Liga Szkocka 3',level:3,ids:[762,763,764,765,766,767,768,769,770,771],rule:{rounds:36,up:1,down:0}},
+   {name:'Liga Szkocka 2',level:2,ids:[752,753,754,755,756,757,758,759,760,761],rule:{rounds:36,up:1,down:1}},
+   {name:'Liga Szkocka 1',level:1,ids:[437,742,466,743,744,745,746,747,748,749,750,751],rule:{rounds:33,split:{after:33,parts:[[6,5],[6,5]]},up:0,down:1}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Szkocka 3',d:24,upper:25,seats:[[25,9],[24,4],[24,2],[24,3]],play:[4,2],legs:[2,2],prize:'tie'},
+   {name:'Baraż · Liga Szkocka 2',d:25,upper:26,seats:[[25,3],[25,4],[25,2],[26,11]],play:[2,2,2],legs:[2,2,2],prize:'tie'}
   ],
   cups:[
    {name:'Puchar kraju',dates:[46,186,266,346,416,464],play:[8,24,16,8,4,2],late:{clubs:4,from:2},final:['Glasgow','Szkocja',51866]},
    {name:'Puchar ligi',dates:[16,36,56,126,156,216],play:[24,16,8,8,4,2],late:{clubs:4,from:3},final:['Glasgow','Szkocja',51866]}
+  ]},
+ {name:'Turcja',
+  code:'TR',
+  coeff:9,
+  reserves:[],
+  board:'AKADEMİ',
+  goal:2,
+  money:{rich:0.7,keen:1.05,firm:0.8,share:[1,0.4,0.15],book:[75,4,0.4],least:[1.2,0.15,0.02]},
+  derbies:[[422,420,1],[422,443],[420,443],[468,779],[776,825],[778,786],[781,824],[810,831]],
+  leagues:[
+   {name:'Liga Turecka 3 · 1',level:3,ids:[806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822,823],rule:{up:1,down:0,weeks:{from:260}}},
+   {name:'Liga Turecka 3 · 2',level:3,ids:[824,825,826,827,828,829,830,831,832,833,834,835,836,837,838,839,840,841],rule:{up:1,down:0,weeks:{from:260}}},
+   {name:'Liga Turecka 2',level:2,ids:[786,787,788,789,790,791,792,793,794,795,796,797,798,799,800,801,802,803,804,805],rule:{up:2,down:4,weeks:{from:260,autumn:18}}},
+   {name:'Liga Turecka 1',level:1,ids:[422,420,443,468,772,773,774,775,776,777,778,779,780,781,782,783,784,785],rule:{up:0,down:3,weeks:{from:260}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Turecka 3 · 1',d:27,upper:29,seats:[[27,2],[27,5],[27,3],[27,4]],play:[4,2],legs:[2,1],neutral:1,prize:'up'},
+   {name:'Baraż · Liga Turecka 3 · 2',d:28,upper:29,seats:[[28,2],[28,5],[28,3],[28,4]],play:[4,2],legs:[2,1],neutral:1,prize:'up'},
+   {name:'Baraż · Liga Turecka 2',d:29,upper:30,seats:[[29,4],[29,7],[29,5],[29,6],[29,3]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'up'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[15,45,135,195,285,405,465],play:[20,64,32,16,8,4,2],final:['Antalya','Turcja',32539],spare:[{for:[786],local:[775],at:['Gaziantep','Turcja',30320]}]}
+  ]},
+ {name:'Portugalia',
+  code:'PT',
+  coeff:12,
+  reserves:[860,863,867,881],
+  pay:0.7,
+  board:'ACADEMIA',
+  goal:2,
+  axis:[[873,17],[874,14],[875,7],[876,18],[877,0],[878,4],[879,20],[880,13],[881,5],[882,23],[883,39],[884,26],[885,39],[886,36],[887,34],[888,29],[889,33],[890,41],[891,42],[892,31],[444,35],[856,28],[857,32],[858,10],[859,22],[860,39],[861,16],[862,43],[863,39],[864,30],[865,8],[866,44],[867,21],[868,1],[869,19],[870,24],[871,11],[872,15],[414,39],[415,21],[429,39],[451,2],[842,5],[843,6],[844,3],[845,25],[846,45],[847,9],[848,37],[849,46],[850,40],[851,12],[852,38],[853,46],[854,39],[855,27]],
+  money:{rich:0.22,keen:0.9,firm:1.02,share:[1,0.4,0.15],book:[32,1.5,0.1],least:[0.5,0.08,0.01]},
+  derbies:[[429,415,1],[429,414],[451,842],[853,849],[851,875],[856,855],[866,862],[883,885]],
+  leagues:[
+   {name:'Liga Portugalska 3 · 1',level:3,ids:[873,874,875,876,877,878,879,880,881,882],rule:{split:{after:18,merge:4,zero:1,parts:[[8,14],[6,10]]},up:2,down:0,weeks:{autumn:18,from:300}}},
+   {name:'Liga Portugalska 3 · 2',level:3,ids:[883,884,885,886,887,888,889,890,891,892],rule:{split:{after:18,merge:4,zero:1,parts:[[8,14],[6,10]]},up:0,down:0,weeks:{autumn:18,from:300}}},
+   {name:'Liga Portugalska 2',level:2,ids:[444,856,857,858,859,860,861,862,863,864,865,866,867,868,869,870,871,872],rule:{up:2,down:2}},
+   {name:'Liga Portugalska 1',level:1,ids:[414,415,429,451,842,843,844,845,846,847,848,849,850,851,852,853,854,855],rule:{up:0,down:2}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Portugalska 3 · 1',d:31,upper:33,seats:[[33,16],[31,3]],play:[2],legs:[2],prize:'tie'},
+   {name:'Baraż · Liga Portugalska 2',d:33,upper:34,seats:[[34,16],[33,3]],play:[2],legs:[2],prize:'tie'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,145,225,305,405,465],play:[40,32,16,8,4,2],final:['Oeiras pod Lizboną','Portugalia',37593]},
+   {name:'Puchar ligi',dates:[15,45,55,135,205,265,285],play:[22,16,8,4,8,4,2],levels:[1,2],late:{clubs:6,from:4},final:['Leiria','Portugalia',23888],neutral:4}
+  ]},
+ {name:'Belgia',
+  code:'BE',
+  coeff:10,
+  reserves:[913,914,915,918,934,935,943,944,946],
+  board:'ACADEMY',
+  goal:2,
+  axis:[[921,0],[922,1],[923,24],[924,21],[925,13],[926,14],[927,19],[928,9],[929,16],[930,17],[931,27],[932,7],[933,5],[934,28],[935,6],[936,2],[937,37],[938,31],[939,33],[940,44],[941,41],[942,38],[943,32],[944,35],[945,45],[946,38],[947,43],[948,42],[906,12],[907,29],[908,34],[909,25],[910,10],[911,35],[912,17],[913,6],[914,30],[915,22],[916,40],[917,23],[918,8],[919,46],[920,36],[416,6],[434,32],[893,22],[439,30],[456,8],[464,26],[894,12],[895,35],[896,18],[897,38],[898,15],[899,28],[900,4],[901,6],[902,11],[903,20],[904,39],[905,3]],
+  money:{rich:0.24,keen:0.92,firm:0.95,share:[1,0.4,0.12],book:[17,1.2,0.05],least:[0.5,0.08,0.01]},
+  derbies:[[416,439,1],[416,901],[439,434],[894,906],[893,464],[895,897],[456,416],[905,900]],
+  leagues:[
+   {name:'Liga Belgijska 3 · 1',level:3,ids:[921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936],rule:{up:1,down:0,weeks:{from:260}}},
+   {name:'Liga Belgijska 3 · 2',level:3,ids:[937,938,939,940,941,942,943,944,945,946,947,948],rule:{up:1,down:0,weeks:{from:260}}},
+   {name:'Liga Belgijska 2',level:2,ids:[906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],rule:{rounds:30,up:1,down:2,weeks:{from:260}}},
+   {name:'Liga Belgijska 1',level:1,ids:[416,434,893,439,456,464,894,895,896,897,898,899,900,901,902,903,904,905],rule:{up:0,down:2,weeks:{from:260}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Belgijska 2',d:37,upper:38,seats:[[37,2],[37,5],[37,3],[37,4]],play:[4,2],legs:[2,2],prize:'up'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[45,145,205,265,305,465],play:[40,32,16,8,4,2],final:['Bruksela','Belgia',50093]}
+  ]},
+ {name:'Austria',
+  code:'AT',
+  coeff:6,
+  reserves:[961,967,968,971],
+  board:'AKADEMIE',
+  goal:3,
+  axis:[[974,3],[975,1],[976,15],[977,12],[978,10],[979,11],[980,6],[981,22],[982,7],[983,8],[984,16],[985,4],[986,1],[987,20],[988,2],[989,9],[990,24],[991,44],[992,43],[993,39],[994,42],[995,37],[996,29],[997,34],[998,31],[999,28],[1000,35],[1001,36],[1002,26],[1003,38],[1004,47],[1005,33],[958,25],[959,41],[960,13],[961,32],[962,5],[963,23],[964,0],[965,1],[966,27],[967,17],[968,1],[969,48],[970,18],[971,1],[972,32],[973,19],[436,32],[949,1],[440,17],[426,25],[950,1],[951,21],[952,14],[953,30],[954,46],[955,17],[956,40],[957,45]],
+  money:{rich:0.42,keen:0.88,firm:0.92,share:[1,0.3,0.08],book:[15,0.6,0.03],least:[0.3,0.05,0.005]},
+  derbies:[[949,950,1],[440,955],[426,958],[436,972],[965,975],[954,957],[956,959],[426,953]],
+  leagues:[
+   {name:'Liga Austriacka 3 · 1',level:3,ids:[974,975,976,977,978,979,980,981,982,983,984,985,986,987,988,989],rule:{up:1,down:0,weeks:{autumn:16,to:220,from:280,skip:[440]}}},
+   {name:'Liga Austriacka 3 · 2',level:3,ids:[990,991,992,993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005],rule:{up:1,down:0,weeks:{autumn:16,to:220,from:280,skip:[440]}}},
+   {name:'Liga Austriacka 2',level:2,ids:[958,959,960,961,962,963,964,965,966,967,968,969,970,971,972,973],rule:{up:1,down:2,weeks:{autumn:16,to:220,from:280,skip:[440]}}},
+   {name:'Liga Austriacka 1',level:1,ids:[436,949,440,426,950,951,952,953,954,955,956,957],rule:{split:{after:22,parts:[[6,10],[6,10]]},up:0,down:1,weeks:{autumn:16,to:220,from:280,skip:[440]}}}
+  ],
+  bars:[
+
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,55,135,285,405,438],play:[48,32,16,8,4,2],final:['Klagenfurt','Austria',32000],spare:[{for:[981],local:[949,950,965,975,986],at:['Wiedeń','Austria',50865]}]}
+  ]},
+ {name:'Szwajcaria',
+  code:'CH',
+  coeff:6,
+  reserves:[1030,1031,1032,1034,1038],
+  apart:[1015],
+  board:'ACADEMY',
+  goal:3,
+  money:{rich:0.27,keen:0.85,firm:0.88,share:[1,0.35,0.1],book:[8,0.5,0.03],least:[0.3,0.05,0.005]},
+  derbies:[[1008,1013,1],[1013,1014],[1006,476],[1010,1012],[1012,1019],[1010,1021],[459,1027],[1011,1024]],
+  leagues:[
+   {name:'Liga Szwajcarska 3',level:3,ids:[1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043],rule:{up:1,down:0,weeks:{autumn:18,from:310}}},
+   {name:'Liga Szwajcarska 2',level:2,ids:[1016,1017,1018,1019,1020,1021,1022,1023,1024,1025],rule:{rounds:36,up:1,down:1,weeks:{autumn:18,from:290}}},
+   {name:'Liga Szwajcarska 1',level:1,ids:[1006,1007,476,1008,459,1009,1010,1011,1012,1013,1014,1015],rule:{rounds:33,split:{after:33,parts:[[6,5],[6,5]]},up:0,down:1,weeks:{autumn:18,from:270}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Szwajcarska 2',d:44,upper:45,seats:[[45,11],[44,2]],play:[2],legs:[2],prize:'tie'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,55,145,305,405,465],play:[4,32,16,8,4,2],final:['Berno','Szwajcaria',31783,1006]}
+  ]},
+ {name:'Dania',
+  code:'DK',
+  coeff:7,
+  reserves:[],
+  board:'AKADEMI',
+  goal:2,
+  money:{rich:0.2,keen:0.88,firm:0.92,share:[1,0.35,0.1],book:[9,0.6,0.03],least:[0.25,0.05,0.005]},
+  derbies:[[453,1044,1],[474,1049],[454,1046],[473,1050],[1053,1051],[1058,1055],[1061,1069],[1066,1073]],
+  leagues:[
+   {name:'Liga Duńska 3',level:3,ids:[1064,1065,1066,1067,1068,1069,1070,1071,1072,1073,1074,1075],rule:{split:{after:22,parts:[[6,10],[6,10]]},up:2,down:0,weeks:{autumn:17,to:205,from:320,extra:[45,145]}}},
+   {name:'Liga Duńska 2',level:2,ids:[1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1063],rule:{split:{after:22,parts:[[6,10],[6,10]]},up:2,down:2,weeks:{autumn:17,to:205,from:320,extra:[45,145]}}},
+   {name:'Liga Duńska 1',level:1,ids:[454,453,1044,474,473,1045,1046,1047,1048,1049,1050,1051],rule:{split:{after:22,parts:[[6,10],[6,10]]},up:0,down:2,weeks:{autumn:17,to:205,from:320,extra:[45,145]}}}
+  ],
+  bars:[
+
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,55,135,195,405,445],play:[8,32,16,8,4,2],final:['Kopenhaga','Dania',38065],spare:[{for:[453],local:[1044],at:['Brøndby','Dania',28000]},{for:[453],local:[],at:['Esbjerg','Dania',17442]}]}
+  ]},
+ {name:'Szwecja',
+  code:'SE',
+  coeff:6,
+  reserves:[1112],
+  board:'AKADEMI',
+  goal:3,
+  axis:[[1107,16],[1108,1],[1109,15],[1110,4],[1111,18],[1112,16],[1113,12],[1114,17],[1115,21],[1116,8],[1117,17],[1118,16],[1119,0],[1120,9],[1121,11],[1122,13],[1123,47],[1124,40],[1125,28],[1126,23],[1127,46],[1128,39],[1129,45],[1130,27],[1131,41],[1132,30],[1133,42],[1134,25],[1135,46],[1136,46],[1137,33],[1138,38],[1091,22],[1092,34],[1093,32],[1094,2],[1095,44],[1096,24],[1097,41],[1098,35],[1099,5],[1100,31],[1101,21],[1102,26],[1103,19],[1104,29],[1105,6],[1106,3],[1076,7],[1077,46],[1078,16],[1079,16],[479,43],[1080,15],[1081,30],[1082,29],[1083,30],[1084,30],[1085,14],[1086,37],[1087,10],[1088,36],[1089,30],[1090,20]],
+  money:{rich:0.14,keen:0.82,firm:0.8,share:[1,0.4,0.12],book:[3.4,0.4,0.02],least:[0.15,0.03,0.005]},
+  derbies:[[1080,1079,1],[1080,1078],[1078,1079],[1083,1084],[1083,1089],[1077,1097],[1086,1098],[1088,1092]],
+  leagues:[
+   {name:'Liga Szwedzka 3 · 1',level:3,ids:[1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
+   {name:'Liga Szwedzka 3 · 2',level:3,ids:[1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
+   {name:'Liga Szwedzka 2',level:2,ids:[1091,1092,1093,1094,1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
+   {name:'Liga Szwedzka 1',level:1,ids:[1076,1077,1078,1079,479,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Szwedzka 3 · 1',d:49,upper:51,seats:[[51,13],[49,2]],play:[2],legs:[2],prize:'tie',turn:1},
+   {name:'Baraż · Liga Szwedzka 3 · 2',d:50,upper:51,seats:[[51,14],[50,2]],play:[2],legs:[2],prize:'tie',turn:1},
+   {name:'Baraż · Liga Szwedzka 2',d:51,upper:52,seats:[[51,3],[51,4],[52,14]],play:[2,2],legs:[2,2],prize:'tie'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,45,135,345,355,465],play:[62,32,16,8,4,2],final:['Sztokholm','Szwecja',50653],spare:[{for:[1080],local:[1081,1083,1084,1089,1132],at:['Göteborg','Szwecja',18454]}]}
+  ]},
+ {name:'Norwegia',
+  code:'NO',
+  coeff:7,
+  reserves:[],
+  board:'AKADEMI',
+  goal:3,
+  axis:[[1167,0],[1168,25],[1169,1],[1170,22],[1171,9],[1172,8],[1173,17],[1174,19],[1175,9],[1176,15],[1177,13],[1178,6],[1179,10],[1180,21],[1181,36],[1182,31],[1183,43],[1184,28],[1185,31],[1186,46],[1187,32],[1188,42],[1189,45],[1190,44],[1191,31],[1192,29],[1193,35],[1194,40],[1151,7],[1152,26],[1153,4],[1154,37],[1155,30],[1156,3],[1157,31],[1158,18],[1159,41],[1160,11],[1161,27],[1162,5],[1163,12],[1164,39],[1165,9],[1166,33],[419,45],[427,6],[465,9],[1139,46],[1140,15],[1141,40],[1142,31],[448,34],[1143,23],[1144,24],[1145,38],[1146,20],[1147,31],[1148,16],[1149,2],[1150,14]],
+  money:{rich:0.08,keen:0.84,firm:0.85,share:[1,0.4,0.12],book:[5,0.3,0.02],least:[0.1,0.02,0.005]},
+  derbies:[[1142,448,1],[419,1139],[1141,1140],[465,427],[1143,1144],[1140,1150],[427,1153],[1142,1157]],
+  leagues:[
+   {name:'Liga Norweska 3 · 1',level:3,ids:[1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]}}},
+   {name:'Liga Norweska 3 · 2',level:3,ids:[1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]}}},
+   {name:'Liga Norweska 2',level:2,ids:[1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
+   {name:'Liga Norweska 1',level:1,ids:[419,427,465,1139,1140,1141,1142,448,1143,1144,1145,1146,1147,1148,1149,1150],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Norweska 3',d:53,upper:55,seats:[[53,2],[54,2],[55,14]],play:[2,2],legs:[2,2],prize:'tie'},
+   {name:'Baraż · Liga Norweska 2',d:55,upper:56,seats:[[55,3],[55,6],[55,4],[55,5],[56,14]],play:[4,2,2],legs:[2,2,2],prize:'tie'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,45,135,345,355,465],play:[56,32,16,8,4,2],final:['Oslo','Norwegia',27182]}
+  ]},
+ {name:'Rumunia',
+  code:'RO',
+  coeff:5,
+  reserves:[1239,1255],
+  board:'ACADEMIE',
+  goal:4,
+  axis:[[1232,4],[1233,2],[1234,3],[1235,9],[1236,14],[1237,11],[1238,22],[1239,14],[1240,23],[1241,21],[1242,7],[1243,20],[1244,6],[1245,26],[1246,10],[1247,25],[1248,56],[1249,35],[1250,32],[1251,43],[1252,55],[1253,41],[1254,33],[1255,30],[1256,45],[1257,39],[1258,53],[1259,51],[1260,42],[1261,59],[1262,34],[1263,38],[1210,58],[1211,27],[1212,44],[1213,47],[1214,48],[1215,14],[1216,5],[1217,12],[1218,29],[1219,19],[1220,14],[1221,54],[1222,13],[1223,40],[1224,14],[1225,0],[1226,16],[1227,31],[1228,57],[1229,49],[1230,17],[1231,18],[469,30],[1195,14],[1196,14],[1197,14],[1198,52],[1199,52],[1200,46],[1201,28],[1202,9],[1203,1],[1204,50],[1205,8],[1206,36],[1207,24],[1208,15],[1209,37]],
+  money:{rich:0.15,keen:0.78,firm:0.68,share:[1,0.3,0.08],book:[3,0.3,0.02],least:[0.1,0.02,0.005]},
+  derbies:[[1197,1196,1],[1197,1195],[1195,1196],[1197,1215],[1198,1199],[1207,1195],[1214,1204],[1206,1209]],
+  leagues:[
+   {name:'Liga Rumuńska 3 · 1',level:3,ids:[1232,1233,1234,1235,1236,1237,1238,1239,1240,1241,1242,1243,1244,1245,1246,1247],rule:{up:2,down:0,weeks:{from:300}}},
+   {name:'Liga Rumuńska 3 · 2',level:3,ids:[1248,1249,1250,1251,1252,1253,1254,1255,1256,1257,1258,1259,1260,1261,1262,1263],rule:{up:2,down:0,weeks:{from:300}}},
+   {name:'Liga Rumuńska 2',level:2,ids:[1210,1211,1212,1213,1214,1215,1216,1217,1218,1219,1220,1221,1222,1223,1224,1225,1226,1227,1228,1229,1230,1231],rule:{rounds:21,split:{after:21,parts:[[6,10],[8,7],[8,7]],zip:1},up:2,down:4,weeks:{autumn:18,from:340}}},
+   {name:'Liga Rumuńska 1',level:1,ids:[469,1195,1196,1197,1198,1199,1200,1201,1202,1203,1204,1205,1206,1207,1208,1209],rule:{split:{after:30,parts:[[6,10],[10,9]],halve:1},up:0,down:2,weeks:{autumn:20,extra:[45,145],from:270}}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Rumuńska 3',d:57,upper:59,seats:[[57,3],[58,3]],play:[2],legs:[2],prize:'up'},
+   {name:'Baraż · Liga Rumuńska 2',d:59,upper:60,seats:[[60,14],[59,3]],play:[2],legs:[2],prize:'tie'},
+   {name:'Baraż 2 · Liga Rumuńska 2',d:59,upper:60,seats:[[60,13],[59,4]],play:[2],legs:[2],prize:'tie'},
+   {name:'Baraż o utrzymanie · Liga Rumuńska 2',d:59,upper:57,seats:[[59,17],[59,18]],play:[2],legs:[2],prize:'down'}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[15,55,135,205,345,425,455],play:[32,48,24,16,8,4,2],late:{clubs:4,from:3},final:['Bukareszt','Rumunia',55634],spare:[{for:[1195,1196,1197,1215,1220,1224,1236],local:[1198,1199],at:['Cluj','Rumunia',30201]}]}
+  ]},
+ {name:'Irlandia',
+  code:'IE',
+  coeff:2,
+  reserves:[],
+  pay:0.8,
+  board:'ACADEMY',
+  goal:5,
+  money:{rich:0.06,keen:0.7,firm:0.6,share:[1,0.4,0.15],book:[0.4,0.05,0.01],least:[0.03,0.01,0.005]},
+  derbies:[[1264,1265,1],[1265,1268],[1264,1266],[1269,1272],[1267,1283],[1270,1273],[1274,1281],[1278,1279]],
+  leagues:[
+   {name:'Liga Irlandzka 3',level:3,ids:[1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299],rule:{up:0,down:0}},
+   {name:'Liga Irlandzka 2',level:2,ids:[1274,1275,1276,1277,1278,1279,1280,1281,1282,1283],rule:{rounds:36,up:1,down:0}},
+   {name:'Liga Irlandzka 1',level:1,ids:[1264,1265,1266,1267,1268,1269,1270,1271,1272,1273],rule:{rounds:36,up:0,down:1}}
+  ],
+  bars:[
+   {name:'Baraż · Liga Irlandzka 3',d:61,upper:62,seats:[[62,10],[61,1]],play:[2],legs:[2],prize:'tie'},
+   {name:'Baraż · Liga Irlandzka 2',d:62,upper:63,seats:[[62,2],[62,5],[62,3],[62,4],[63,9]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'tie',arena:[['Dublin','Irlandia',9400],{when:'^(Dublin|Inchicore)',at:['Cork','Irlandia',7485]}]}
+  ],
+  cups:[
+   {name:'Puchar kraju',dates:[25,55,145,285,405,465],play:[8,32,16,8,4,2],final:['Dublin','Irlandia',51711]}
   ]}
 ]
 
-return {clubs90,plan90}
+return {clubs90,fix90,ground90,plan90}
 })();
 modules.lands90=(()=>{
 //
 //
 const {teams,countries,leagues:first} = modules.season26;
-const {clubs90,plan90} = modules.clubs90;
-const on90=globalThis.LANDS90!==0
-const plan=on90?plan90:[]
+const {clubs90,plan90,fix90,ground90} = modules.clubs90;
+const stage90=globalThis.LANDS90??2
+const on90=stage90>0
+const plan=on90?plan90.slice(0,stage90>1?plan90.length:2):[]
 const firstClub90=692
-const newClubs90=on90?clubs90:[]
+const newClubs90=clubs90.filter(club=>club[3]<countries.length+plan.length)
 const lands=countries.concat(plan.map(p=>p.name))
 const leagues=first.concat(plan.flatMap((p,i)=>p.leagues.map(l=>[l.name,countries.length+i,l.level,l.ids])))
 const teams90=newClubs90.map(([name,a,b,n])=>[name,a,b,lands[n]])
@@ -6138,6 +6895,14 @@ const old=([,n,level],d)=>{
  return {up:level===1?0:groups.length>1?1:2,down:below?below>1?below:2:0,...(level>1?{four:groups.length===1&&four.includes(countries[n]),offset:groups.indexOf(d),count:groups.length}:{})}
 }
 const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule)))
+const bars90=plan.flatMap(p=>p.bars)
+function step90(t,round=t.round){
+ const {legs}=t.bar90;let step=0
+ for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
+ return {step,leg:round,legs:legs[step]}
+}
+const start90=(t,step)=>t.bar90.legs.slice(0,step).reduce((a,b)=>a+b,0)
+const seats90=(w,d)=>w.events.filter(e=>e.bar90).flatMap(e=>e.bar90.seats.filter(([l])=>l===d).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
 const upper90=d=>leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1)
 const top90=n=>leagues.findIndex(l=>l[1]===n&&l[2]===1)
 const home=new Map(leagues.flatMap(([,,,ids],d)=>ids.map(id=>[id,d])))
@@ -6148,21 +6913,30 @@ const lists=[]
 const clubsOf90=w=>{const n=w?.divisions?.length??leagues.length;return lists[n]??=leagues.slice(0,n).flatMap(l=>l[3])}
 const isClub90=(id,w)=>{const d=home.get(id);return d!=null&&d<(w?.divisions?.length??leagues.length)}
 const leagueEvents90=w=>w.events.slice(0,w.divisions.length)
-const reserves=new Set(plan.flatMap(p=>p.reserves))
-const ruleText90={
- 21:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.'],
- 22:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.'],
- 23:['Dwa ostatnie kluby spadają.','Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.'],
- 24:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.'],
- 25:['Pierwszy klub awansuje, ostatni spada.','Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.','Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.'],
- 26:['Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.']
-}
+const reserves=new Set(plan.flatMap(p=>p.reserves)),apart=new Set(plan.flatMap(p=>p.apart||[]))
+const parents=new Map([...reserves].map(id=>{
+ const name=(teams[id]||teams90[id-firstClub90])[0].replace(/ (U\d+|II|III|B)$/,''),at=teams.findIndex(t=>t[0]===name)
+ return [id,at>=0?at:firstClub90+teams90.findIndex(t=>t[0]===name)]
+}))
+const parent90=id=>parents.get(id)
+const apart90=id=>apart.has(id)
+const axis=new Map(plan.flatMap(p=>p.axis||[]))
+const axis90=id=>axis.get(id)
+const level90=(n,level)=>leagues.flatMap((l,d)=>l[1]===n&&l[2]===level?[d]:[])
+const wide90=w=>stage90>1&&w.divisions.length===leagues.length
+const fixes90=stage90>1?fix90:{}
+const newSeats90=stage90>1?ground90:{}
+const code90=n=>plan[n-countries.length]?.code
 const reserve90=id=>reserves.has(id)
-const tongues90={Szkocja:'Anglia'}
+const tongues90={Szkocja:'Anglia',Irlandia:'Anglia',Austria:'Niemcy'}
 const tongue90=land=>tongues90[land]||land
 const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]})))
 const places90=n=>plan[n-countries.length]?.europe
-const coeff90=n=>plan[n-countries.length].coeff
+const coeff90=n=>stage90>1?plan[n-countries.length].coeff:[12,8][n-countries.length]
+const pay90=n=>plan[n-countries.length]?.pay??1
+const board90=n=>plan[n-countries.length]?.board
+const ranks=[2,1,1,1,1,1]
+const rank90=n=>ranks[n]??plan[n-countries.length]?.goal??3
 const money90=plan.map(p=>p.money)
 const derbies90=plan.flatMap(p=>p.derbies)
 const player90=2000001
@@ -6171,20 +6945,179 @@ const person90=(id,j,season)=>{
  const index=(id-firstClub90)*11+j
  return player90+index+generation90*Math.floor((index*13%20+season-1)/20)
 }
-const rounds90=t=>t.rule90?.rounds??2*(t.ids.length-1)
-const yearRounds90=(d,size)=>rules90[d]?.rounds??2*size-2
+const longest=split=>Math.max(...split.parts.map(p=>p[1]??0))
+const all90=(rule,size)=>rule?.split?rule.split.after+longest(rule.split):rule?.rounds??2*(size+size%2-1)
+const rounds90=t=>all90(t.rule90,t.ids.length)
+const yearRounds90=(d,size)=>all90(rules90[d],size)
+function slice90(t,k){
+ const n=Math.floor(t.ids.length/2),list=t.count90
+ if(!list)return t.games.slice(k*n,k*n+n)
+ const from=list.slice(0,k).reduce((a,b)=>a+b,0)
+ return t.games.slice(from,from+(list[k]||0))
+}
+function left90(t,id){
+ const {split}=t.rule90||{},all=rounds90(t)
+ if(t.late90)return t.late90.slice(Math.max(0,t.round-split.after)).filter(list=>list.some(p=>p.includes(id))).length+Math.max(0,split.after-t.round)
+ const n=t.ids.length,free=n%2?n-1-t.ids.indexOf(id):-1
+ let left=0
+ for(let k=t.round;k<all;k++)left+=k%n!==free
+ return left
+}
+const own95=(t,at)=>!!t.parts90&&(!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge)
 function enter90(t,id){
- const play=t.play90||t.bar90?.play,legs=t.bar90?.legs||1
- let at=t.alive.indexOf(id),step=Math.floor(t.round/legs)
+ const play=t.play90||t.bar90?.play
+ let at=t.alive.indexOf(id),step=t.bar90?step90(t).step:t.round
  if(!play||at<play[step])return t.round
  for(;at>=play[step];step++)at-=play[step]/2
- return step*legs
+ return t.bar90?start90(t,step):step
 }
-const world90=4
+const world90=5
 const version90=p=>p?.world?.version||0
 const newer90=p=>version90(p)>world90
 
-return {on90,firstClub90,newClubs90,lands,leagues,teams90,seatsOf90,rules90,upper90,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,ruleText90,reserve90,tongue90,cups90,places90,coeff90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,enter90,world90,version90,newer90}
+return {on90,firstClub90,newClubs90,lands,leagues,teams90,seatsOf90,rules90,bars90,step90,start90,seats90,upper90,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,parent90,apart90,axis90,level90,wide90,fixes90,newSeats90,code90,reserve90,tongue90,cups90,places90,coeff90,pay90,board90,rank90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,slice90,left90,own95,enter90,world90,version90,newer90}
+})();
+modules.rules95=(()=>{
+const {leagues,code90} = modules.lands90;
+const of=(list,d)=>list[code90(leagues[d]?.[1])]?.[leagues[d]?.[2]]
+const rules={
+ NL:{
+  3:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.'],
+  2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 16. drużyną najwyższej ligi.'],
+  1:['Dwa ostatnie kluby spadają.','Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.']
+ },
+ SC:{
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Miejsca 2–4 grają baraże razem z przedostatnią drużyną drugiej ligi.'],
+  2:['Pierwszy klub awansuje, ostatni spada.','Miejsca 2–4 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.','Przedostatni klub broni się przed spadkiem w barażach z miejscami 2–4 trzeciej ligi.'],
+  1:['Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.']
+ },
+ TR:{
+  1:['Trzy ostatnie kluby spadają.'],
+  2:['Dwa pierwsze kluby awansują, cztery ostatnie spadają.','Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.']
+ },
+ PT:{
+  1:['Dwa ostatnie kluby spadają.','Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.'],
+  2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.','Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.'],
+  3:['Awansują dwa pierwsze kluby grupy o awans. Z tej ligi nikt nie spada.','Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.']
+ },
+ BE:{
+  1:['Dwa ostatnie kluby spadają.'],
+  2:['Pierwszy klub awansuje, dwa ostatnie spadają.','Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.']
+ },
+ AT:{
+  1:['Ostatni klub spada.'],
+  2:['Pierwszy klub awansuje, dwa ostatnie spadają.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.']
+ },
+ CH:{
+  1:['Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.'],
+  2:['Pierwszy klub awansuje, ostatni spada.','Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.']
+ },
+ DK:{
+  1:['Dwa ostatnie kluby spadają.'],
+  2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.'],
+  3:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.']
+ },
+ SE:{
+  1:['Dwa ostatnie kluby spadają.','Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.'],
+  2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.','Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.']
+ },
+ NO:{
+  1:['Dwa ostatnie kluby spadają.','Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży drugiej ligi.'],
+  2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.','Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.'],
+  3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.']
+ },
+ RO:{
+  1:['Dwa ostatnie kluby spadają.','Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.'],
+  2:['Dwa pierwsze kluby awansują. Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.','Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.','Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.'],
+  3:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.','Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.']
+ },
+ IE:{
+  1:['Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.'],
+  2:['Pierwszy klub awansuje.','Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.','Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.'],
+  3:['Z tej ligi nikt nie spada.','Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.']
+ }
+}
+const both='Każda para gra mecz i rewanż.',neutral='Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'
+const legs={
+ NL:{2:both},
+ SC:{2:both,3:both},
+ TR:{2:neutral,3:neutral},
+ BE:{2:both},
+ SE:{2:both},
+ NO:{2:both,3:both},
+ IE:{2:'Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.'}
+}
+const sixes=[['Po 22 kolejkach tabela dzieli się na dwie szóstki.','Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.'],
+ ['Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.'],['Górna szóstka','Dolna szóstka'],
+ ['Gracie w górnej szóstce. Zostało dziesięć kolejek.','Gracie w dolnej szóstce. Zostało dziesięć kolejek.']]
+const part=([before,after,heads,news])=>({before,after,heads,news})
+const late=part([['Po 33 kolejkach tabela dzieli się na dwie szóstki.','Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.'],sixes[1],sixes[2],
+ ['Gracie w górnej szóstce. Zostało pięć kolejek.','Gracie w dolnej szóstce. Zostało pięć kolejek.']])
+const split={
+ AT:{1:part(sixes)},
+ DK:{1:part(sixes),2:part(sixes),3:part(sixes)},
+ CH:{1:late},SC:{1:late},
+ // The parts are the eight, then the rest of group 1 and of group 2 ("Grupa 1" needs no new word).
+ PT:{3:part([['Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.','Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.','W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.'],[],
+  ['Grupa o awans','Grupa 1','Grupa 2'],
+  ['Gracie w grupie o awans. Zostało czternaście kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.']])},
+ RO:{
+  1:part([['Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.','Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.'],
+   ['Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.','Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.'],['Górna szóstka','Grupa o utrzymanie'],
+   ['Gracie w górnej szóstce. Zostało dziesięć kolejek.','Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.']]),
+  2:part([['Każdy klub gra z każdym tylko raz.','Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.','Punkty zostają.'],
+   ['Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.'],['Górna szóstka','Grupa o utrzymanie 1','Grupa o utrzymanie 2'],
+   ['Gracie w górnej szóstce. Zostało dziesięć kolejek.','Gracie w grupie o utrzymanie. Zostało siedem kolejek.','Gracie w grupie o utrzymanie. Zostało siedem kolejek.']])
+ }
+}
+const under='Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.'
+const notes={
+ PT:{2:[under]},
+ AT:{2:[under]},
+ BE:{2:['W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.',under],3:['Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.']},
+ // On every level: only where the club of Liechtenstein plays (e.ids).
+ CH:{1:['Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.']}
+}
+const rest95={next:'W tej kolejce macie wolne.',row:'Wolna kolejka'}
+const waits95={TR:{2:'Zaczynacie od finału baraży'}}
+const stay95={RO:{2:'Baraż o utrzymanie'}}
+const winter95={codes:['AT','DK','SE','NO'],days:40,head:'Przerwa zimowa',text:'Zimą ta liga ma długą przerwę.'}
+const cups95={
+ PT:{'Puchar ligi':['W pucharze ligi grają tylko kluby z dwóch najwyższych lig.','Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']},
+ CH:{'Puchar kraju':['Klub z Liechtensteinu nie gra w pucharze kraju.']},
+ RO:{'Puchar kraju':['Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.']}
+}
+const europe95={
+ forecast:'Prognoza według bieżącego rankingu.',
+ cup:'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.',
+ // Place 18, today IE: there is no place in the Continental Cup.
+ last:'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.',
+ // Places 10-18: the champion. Places 5-9: the first club without a sure place. Then the third sentence.
+ champion:'Mistrz kraju walczy latem o miejsce w Lidze Elity.',
+ next:'Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.',
+ lost:'Jeśli przegra, zagra w niższym pucharze.',
+ // The match in August, from the second season: the name of the event and the line on its page.
+ super:['Superpuchar Elity','Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.'],
+ news:['Twój klub wszedł do Ligi Elity','Zagracie w Pucharze Kontynentu','Zagracie w Pucharze Odkrywców']
+}
+
+const ruleText90=d=>of(rules,d)
+const legText95=d=>of(legs,d)||''
+const split95=d=>of(split,d)
+const notes95=d=>of(notes,d)||[]
+const words=(e,d,at)=>{const list=split95(d),k=e.lower90?2:at;return [list?.heads[k],list?.news[k]]}
+const head95=(e,d,at)=>words(e,d,at)[0]
+const parted90=(e,d,at)=>words(e,d,at)[1]
+const cupText95=(land,name)=>cups95[code90(land)]?.[name.split(' · ')[0]]||[]
+const wait95=d=>of(waits95,d)||''
+const weaker95='W słabszych ligach te liczby ważą mniej.'
+
+return {rest95,waits95,stay95,winter95,cups95,europe95,ruleText90,legText95,split95,notes95,head95,parted90,cupText95,wait95,weaker95}
 })();
 modules.save90=(()=>{
 //
@@ -6302,7 +7235,7 @@ function named(r,cache,rosters,season,clubOf){
 function* fixtures(e){
  const {ids,rule90,late90,draw27}=e
  if(e.kind==='league'){
-  const a=ids.length%2?[...ids,-1]:ids,half=a.length-1,after=late90?rule90.split.after:Infinity
+  const a=ids.length%2?[-1,...ids]:ids,half=a.length-1,after=late90?rule90.split.after:Infinity
   for(let k=0;half>0;k++){
    if(k>=after){
     if(!late90[k-after])return
@@ -6728,7 +7661,8 @@ function light90(c,h){
 return {disk90,write90,read90,pack90,unpack90,short90,tidy90,light90}
 })();
 modules.finals88=(()=>{
-const {leagues,cups90} = modules.lands90;
+const {teams} = modules.season26;
+const {leagues,cups90,step90,teams90,firstClub90} = modules.lands90;
 const home88={
  Polska:['Warszawa','Polska',58580],Anglia:['Londyn','Anglia',90000],Hiszpania:['Sewilla','Hiszpania',70000],
  Włochy:['Rzym','Włochy',70634],Niemcy:['Berlin','Niemcy',74475],Francja:['Paryż','Francja',81338],
@@ -6743,7 +7677,7 @@ const local88={
  Madryt:/^Madrid/,Monachium:/^München/,Barcelona:/^Barcelona/,Londyn:/^(North |South |West )?London|^(Putney|Lea Valley|Greenwich|Bromley)/,Rzym:/^Roma/,Lizbona:/^Lisboa/,
  Paryż:/^Paris/,Stambuł:/^İstanbul/,Mediolan:/^Milano/,Berlin:/^Berlin/,Cardiff:/^Cardiff/,Budapeszt:/^Budapest/,Frankfurt:/^Frankfurt/,Belgrad:/^Beograd/,Bilbao:/^Bilbao/,
  Warszawa:/Warszawa/,Glasgow:/^Glasgow/,Lyon:/^Lyon/,Ateny:/^(Athina|Pireas)/,Baku:/^Baku/,Rotterdam:/^Rotterdam/,Gelsenkirchen:/^Gelsenkirchen/,Turyn:/^Torino/,Wrocław:/Wrocław/,
- Kopenhaga:/^(København|Farum)/,Praga:/^Praha/,Porto:/^Porto/,Zagrzeb:/^Zagreb/,Lipsk:/^Leipzig/,Bratysława:/^Bratislava/,Tbilisi:/^Tbilisi/
+ Kopenhaga:/^(København|Farum)/,Praga:/^Praha/,Porto:/^Porto/,Zagrzeb:/^Zagreb/,Lipsk:/^Leipzig/,Bratysława:/^Bratislava/,Tbilisi:/^Tbilisi/,Bukareszt:/^(București|Voluntari|Popești|Chiajna)/,Dublin:/^(Dublin|Inchicore|Tallaght|Dún Laoghaire)/,Sztokholm:/^(Stockholm|Solna|Bromma)/,Wiedeń:/^(Wien|Floridsdorf|Favoriten)/,Oslo:/^Oslo/
 }
 const cities88=[...new Set([...Object.values(home88),...europe88.flat()].map(v=>v[0]))]
 const seats88={'Arabia Saudyjska':92000,USA:82500,Argentyna:85018,Australia:83500,Ekwador:59283,Kolumbia:46788,Chile:48665,Brazylia:78838,Peru:80093,Meksyk:87523,Kanada:54500,Kostaryka:35062,
@@ -6751,16 +7685,31 @@ const seats88={'Arabia Saudyjska':92000,USA:82500,Argentyna:85018,Australia:8350
  'Nowa Zelandia':50000,Fidżi:15000,'Papua-Nowa Gwinea':14800,'Wyspy Salomona':10000,'Nowa Kaledonia':16000,Samoa:12000}
 const cups88=['Liga Elity','Puchar Kontynentu','Puchar Odkrywców']
 function final88(t){
- if(!t||t.pairs?.length!==1)return false
- if(t.kind==='playoff')return !!t.four&&t.round>0&&leagues[t.d]?.[1]===1
- return (t.kind==='cup'||t.kind==='world')&&t.alive?.length===2&&t.round>=(t.phase||0)
+ if(!t?.pairs?.length)return false
+ // v95: the last match of some play-offs is a single one on neutral ground.
+ if(t.bar90)return !!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
+ if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // The league cup of Portugal ends in one town: the semi-finals and the final.
+ const town=t.kind==='cup'&&cups90.find(c=>c.name===t.name)?.neutral
+ if(town&&t.alive?.length<=town)return true
+ return (t.kind==='cup'||t.kind==='world')&&t.pairs.length===1&&t.alive?.length===2&&t.round>=(t.phase||0)
 }
 const hosted90=t=>final88(t)&&t.kind==='cup'&&cups90.some(c=>c.name===t.name&&t.pairs[0].includes(c.final[3]))
 const nobody90=t=>final88(t)&&!hosted90(t)
+const name88=id=>(teams[id]||teams90[id-firstClub90])[0]
 const place=([city,country,capacity])=>({city,country,capacity})
+const spares=cup=>cup.spare?.map(x=>({...x,for:x.for.map(name88),local:x.local.map(name88)}))
 function arena88(t,season,names=[]){
- const cup=cups88.indexOf(t.name)
- if(t.kind!=='world'||cup<0)return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
+ const cup=t.name==='Superpuchar Elity'?2:cups88.indexOf(t.name)
+ // v95: another town when a finalist would be at home, unless its opponent lives in the spare one.
+ const spare=(row,list)=>place(list?.find(x=>names.some(n=>x.for.includes(n))&&!names.some(n=>x.local.includes(n)))?.at||row)
+ if(t.bar90){
+  const {arena}=t.bar90,own=cups90.find(c=>c.land===leagues[t.d][1])
+  return arena?place(names.some(n=>new RegExp(arena[1].when).test(n))?arena[1].at:arena[0]):spare(own.final,spares(own))
+ }
+ const own=cups90.find(c=>c.name===t.name)
+ if(own)return spare(own.final,spares(own))
+ if(cup<0||t.kind!=='world'&&t.name!=='Superpuchar Elity')return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
  const list=europe88[cup],free=v=>!names.some(n=>local88[v[0]]?.test(n))
  const from=season<=3?season-1:3+(season-4)%(list.length-3)
  // The substitute comes from the other half of the list, so no city has two finals in a row.
@@ -7108,6 +8057,11 @@ function weeks83(n,later){
  const all=Array.from({length:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d),more=(later?[405,305,355]:[115,185,35,145,205]).slice(0,Math.max(0,n-all.length))
  const free=all.concat(more).sort((a,b)=>a-b)
  return Array.from({length:n},(_,i)=>free[Math.round(i*(free.length-1)/(n-1))])
+}
+const even90=(list,n)=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/Math.max(1,n-1))])
+function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,extra=[],skip=[]}={}){
+ const half=(later,n)=>even90(Array.from({length:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n)
+ return [...half(0,autumn),...half(1,total-autumn)]
 }
 const cups83={world:'Mistrzostwa świata',EU:'Mistrzostwa Europy',SA:'Mistrzostwa Ameryki Południowej',NA:'Mistrzostwa Ameryki Północnej',AF:'Mistrzostwa Afryki',AS:'Mistrzostwa Azji',OC:'Mistrzostwa Oceanii'}
 const opens83={world:506,EU:508,SA:508,NA:520,AF:524,AS:234,OC:548}
@@ -7594,7 +8548,7 @@ function others83(c,h){
  return out
 }
 
-return {nationId83,zone83,sides83,clear83,weeks83,cups83,opens83,groups84,fixtures84,byes84,settle84,ladder84,title83,both83,home83,champs83,golden,crown83,plays83,host83,hosts84,ahead83,seat83,road84,nations84,plan83,friendly83,field83,rule83,news83,end83,close83,others83}
+return {nationId83,zone83,sides83,clear83,weeks83,weeks90,cups83,opens83,groups84,fixtures84,byes84,settle84,ladder84,title83,both83,home83,champs83,golden,crown83,plays83,host83,hosts84,ahead83,seat83,road84,nations84,plan83,friendly83,field83,rule83,news83,end83,close83,others83}
 })();
 modules.words44=(()=>{
 const words44=`
@@ -14532,6 +15486,107 @@ Morale po wygranej|Morale after a win
 Morale po porażce|Morale after a defeat
 Kibice po wygranej|Fans after a win
 Drużyna po wygranej|Team after a win
+Liga Turecka|Turkish League
+Liga Portugalska|Portuguese League
+Liga Belgijska|Belgian League
+Liga Austriacka|Austrian League
+Liga Szwajcarska|Swiss League
+Liga Duńska|Danish League
+Liga Szwedzka|Swedish League
+Liga Norweska|Norwegian League
+Liga Rumuńska|Romanian League
+Liga Irlandzka|Irish League
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras, near Lisbon
+Leiria|Leiria
+Bruksela|Brussels
+Klagenfurt|Klagenfurt
+Berno|Bern
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Gothenburg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|The bottom three go down.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|The top two go up, the bottom four go down.
+Pierwszy klub awansuje, dwa ostatnie spadają.|The top club goes up, the bottom two go down.
+Ostatni klub spada.|The bottom club goes down.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|Places 3–7 enter the play-offs, and the winner goes up too. The third-placed club goes straight into the final.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|Places 2–5 enter the play-offs, and the winner goes up too.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Ties are played home and away, but the final is a single match at a neutral ground.
+Zaczynacie od finału baraży|You enter in the play-off final
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|The club third from bottom plays the third-placed club of the league below over two legs to stay up.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|The third-placed club plays the 16th club in the top flight over two legs to go up.
+Awansują dwa pierwsze kluby grupy o awans.|The top two in the promotion group go up.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|The third-placed club in the promotion group plays the 16th club of the second tier over two legs.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|After 18 rounds the top four of each group form the promotion group and play 14 more rounds.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|The other clubs play 10 more rounds in their own group.
+Punkty zostają.|Points carry over.
+Grupa o awans|Promotion group
+Gracie w grupie o awans. Zostało czternaście kolejek.|You are in the promotion group. Fourteen rounds left.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|You stay in your own group. Ten rounds left.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|Only clubs from the top two leagues play in the league cup.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Six clubs enter the league cup in the quarter-finals. Those playing in Europe have priority.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|The league cup semi-finals and final are played in January in Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|There are 15 teams in the league, so one of them has no match in each round.
+W tej kolejce macie wolne.|You have no match in this round.
+Wolna kolejka|No match
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Most clubs in the first group come from Flanders, in the second from Wallonia and Brussels.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|After 22 rounds the table splits into a top six and a bottom six.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|Points carry over, and every club plays ten more matches against the rivals in its own six.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|You are in the top six. Ten rounds left.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|You are in the bottom six. Ten rounds left.
+Przerwa zimowa|Winter break
+Zimą ta liga ma długą przerwę.|This league takes a long break in winter.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|The bottom club goes down. The one above plays the runners-up of the league below over two legs to stay up.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|The runners-up play the second-bottom club in the top flight over two legs to go up.
+Klub z Liechtensteinu nie gra w pucharze kraju.|The club from Liechtenstein does not play in the national cup.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|The club from Liechtenstein cannot take a European place. The next club gets it.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Third place meets fourth in the play-offs, and the winner faces the 14th club in the top flight.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|The clubs in places 13–14 play the runners-up of the two third-tier groups over two legs to stay up.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|The runners-up play the 13th or 14th club of the second tier over two legs to go up.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Places 3–6 enter the play-offs, and the winner faces the 14th club in the top flight.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|The club third from bottom plays the third-tier play-off winner over two legs to stay up.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|The runners-up of the two groups meet in the play-offs, and the winner faces the 14th club of the second tier.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|To stay up, the 13th club plays the fourth-placed club of the second tier over two legs, and the 14th plays the third-placed one.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|After 30 rounds every club keeps half of its points, rounded up.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|The top six play 10 more rounds for the title, and places 7–16 play 9 more rounds to stay up.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Clubs outside the top six can no longer finish above it, even with more points.
+Grupa o utrzymanie|Relegation group
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|You are in the relegation group. Nine rounds left.
+Każdy klub gra z każdym tylko raz.|Every club meets every other club only once.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|After 21 rounds the table splits. The top six play 10 more rounds, and the other clubs play 7 more in two relegation groups.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|The bottom two of each relegation group go down.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|To go up, the third-placed club plays the 14th club in the top flight over two legs, and the fourth plays the 13th.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|The sixth-placed clubs of the two relegation groups play each other over two legs, and the loser goes down too.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|You are in the relegation group. Seven rounds left.
+Baraż o utrzymanie|Relegation play-off
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|The third-placed clubs of the two groups play each other over two legs, and the winner goes up too.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Clubs playing in Europe enter the national cup in the Round of 16.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|The bottom club goes down. The one above plays the second-tier play-off winner in a single match to stay up.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|Places 2–5 enter the play-offs, and the winner faces the second-bottom club in the top flight.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Ties are played home and away, but the last one is a single match.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|The bottom club plays the third-tier champions over two legs to stay up.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|The champions play the bottom club of the second tier over two legs to go up.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|The national cup winner has priority for the Discoverers Cup unless they play in the Elite League.
+Prognoza według bieżącego rankingu.|Forecast based on the current ranking.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|The national champions play for a place in the Elite League in summer.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|The best club without a sure place plays for one in the Elite League in summer.
+Jeśli przegra, zagra w niższym pucharze.|If they lose, they play in a lower cup.
+Twój klub wszedł do Ligi Elity|Your club is in the Elite League
+Zagracie w Pucharze Kontynentu|You will play in the Continental Cup
+Zagracie w Pucharze Odkrywców|You will play in the Discoverers Cup
+W słabszych ligach te liczby ważą mniej.|In weaker leagues these numbers count for less.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|When a first team goes down to the league of its reserve team, the reserves go down as well and the best of the relegated clubs stays up.
+Superpuchar Elity|Elite Super Cup
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|The Elite League winners play one match against the Continental Cup winners.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|In the promotion group every club starts from zero, while in the other groups points carry over.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|When clubs are level on points, the one whose points were not rounded up ranks higher.
+O awans|For promotion
+O utrzymanie|To stay up
+Eliminacje do Ligi Elity|Elite League qualifiers
 `
 
 return {words44}
@@ -21531,6 +22586,107 @@ Moral tras ganar
 Moral tras perder
 Afición tras ganar
 Equipo tras ganar
+Liga Turca
+Liga Portuguesa
+Liga Belga
+Liga Austriaca
+Liga Suiza
+Liga Danesa
+Liga Sueca
+Liga Noruega
+Liga Rumana
+Liga Irlandesa
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, cerca de Lisboa
+Leiria
+Bruselas
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Gotemburgo
+Cluj
+Los tres últimos descienden.
+Ascienden los dos primeros y descienden los cuatro últimos.
+Asciende el primero y descienden los dos últimos.
+El último desciende.
+Los puestos 3–7 juegan el playoff y el ganador también asciende. El tercero va directo a la final.
+Los puestos 2–5 juegan el playoff y el ganador también asciende.
+Los cruces se juegan a ida y vuelta, y la final, a partido único en campo neutral.
+Tu equipo entra en la final del playoff
+El antepenúltimo se juega la permanencia a ida y vuelta contra el tercero de la categoría inferior.
+El tercero se juega el ascenso a ida y vuelta contra el 16.º de primera.
+Ascienden los dos primeros del grupo de ascenso.
+El tercero del grupo de ascenso juega a ida y vuelta contra el 16.º de segunda.
+Tras 18 jornadas, los cuatro primeros de cada grupo forman el grupo de ascenso y juegan otras 14 jornadas.
+Los demás juegan otras 10 jornadas en su grupo.
+Los puntos se conservan.
+Grupo de ascenso
+Tu equipo está en el grupo de ascenso. Quedan catorce jornadas.
+Tu equipo sigue en su grupo. Quedan diez jornadas.
+En la copa de la liga solo juegan los clubes de primera y segunda.
+Seis clubes entran en la copa de la liga en cuartos. Tienen prioridad los que juegan en Europa.
+Las semifinales y la final de la copa de la liga se juegan en enero en Leiria.
+En la liga hay 15 equipos, así que en cada jornada descansa uno.
+Tu equipo descansa en esta jornada.
+Jornada de descanso
+El primer grupo reúne sobre todo a clubes de Flandes y el segundo, a los de Valonia y Bruselas.
+Tras 22 jornadas, la tabla se divide en dos grupos de seis.
+Los puntos se conservan y cada club juega diez partidos más contra los rivales de su grupo.
+Tu equipo está entre los seis primeros. Quedan diez jornadas.
+Tu equipo está entre los seis últimos. Quedan diez jornadas.
+Parón invernal
+Esta liga tiene un parón largo en invierno.
+El último desciende y el penúltimo se juega la permanencia a ida y vuelta contra el segundo de la categoría inferior.
+El segundo se juega el ascenso a ida y vuelta contra el penúltimo de primera.
+El club de Liechtenstein no juega la copa nacional.
+El club de Liechtenstein no puede ocupar plaza europea. La plaza pasa al siguiente club.
+El tercero y el cuarto juegan el playoff y el ganador se mide al 14.º de primera.
+Los puestos 13–14 se juegan la permanencia a ida y vuelta contra los segundos de los dos grupos de tercera.
+El segundo se juega el ascenso a ida y vuelta contra el 13.º o el 14.º de segunda.
+Los puestos 3–6 juegan el playoff y el ganador se mide al 14.º de primera.
+El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del playoff de tercera.
+Los segundos de los dos grupos juegan el playoff y el ganador se mide al 14.º de segunda.
+El 13.º se juega la permanencia a ida y vuelta contra el cuarto de segunda, y el 14.º, contra el tercero.
+Tras 30 jornadas, cada club conserva la mitad de sus puntos, redondeada hacia arriba.
+Los seis primeros juegan otras 10 jornadas por el título y los puestos 7–16, otras 9 por la permanencia.
+Los demás clubes ya no pueden adelantar a los seis primeros, ni siquiera con más puntos.
+Grupo de permanencia
+Tu equipo está en el grupo de permanencia. Quedan nueve jornadas.
+Todos se enfrentan entre sí una sola vez.
+Tras 21 jornadas, la tabla se divide. Los seis primeros juegan otras 10 jornadas y los demás, otras 7 en dos grupos de permanencia.
+Descienden los dos últimos de cada grupo de permanencia.
+El tercero se juega el ascenso a ida y vuelta contra el 14.º de primera, y el cuarto, contra el 13.º.
+Los sextos de los dos grupos de permanencia se enfrentan a ida y vuelta, y el perdedor también desciende.
+Tu equipo está en el grupo de permanencia. Quedan siete jornadas.
+Playoff por la permanencia
+Los terceros de los dos grupos se enfrentan a ida y vuelta, y el ganador también asciende.
+Los clubes que juegan en Europa entran en la copa nacional en octavos.
+El último desciende y el penúltimo se juega la permanencia a partido único contra el ganador del playoff de segunda.
+Los puestos 2–5 juegan el playoff y el ganador se mide al penúltimo de primera.
+Los cruces se juegan a ida y vuelta, y el último, a partido único.
+El último se juega la permanencia a ida y vuelta contra el campeón de tercera.
+El campeón se juega el ascenso a ida y vuelta contra el último de segunda.
+El campeón de la copa nacional tiene prioridad para la Copa de los Descubridores si no juega la Liga Élite.
+Previsión según el ranking actual.
+El campeón de liga lucha en verano por una plaza en la Liga Élite.
+El mejor club sin plaza segura lucha en verano por entrar en la Liga Élite.
+Si pierde, jugará una copa inferior.
+Tu club ha entrado en la Liga Élite
+Tu equipo jugará la Copa Continental
+Tu equipo jugará la Copa de los Descubridores
+En las ligas más flojas estos números pesan menos.
+Si un primer equipo baja a la liga de su filial, el filial también desciende y se salva el mejor de los descendidos.
+Supercopa Élite
+El campeón de la Liga Élite juega un partido contra el campeón de la Copa Continental.
+En el grupo de ascenso todos empiezan de cero, y en los demás grupos se conservan los puntos.
+En caso de empate a puntos, queda por delante el club al que no se le redondearon hacia arriba.
+Por el ascenso
+Por la permanencia
+Clasificación para la Liga Élite
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -28568,6 +29724,107 @@ Moral após vitória
 Moral após derrota
 Torcida após vitória
 Time após vitória
+Liga Turca
+Liga Portuguesa
+Liga Belga
+Liga Austríaca
+Liga Suíça
+Liga Dinamarquesa
+Liga Sueca
+Liga Norueguesa
+Liga Romena
+Liga Irlandesa
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, perto de Lisboa
+Leiria
+Bruxelas
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Gotemburgo
+Cluj
+Os três últimos são rebaixados.
+Os dois primeiros sobem, e os quatro últimos caem.
+O primeiro sobe, e os dois últimos caem.
+O último é rebaixado.
+Do 3º ao 7º jogam a repescagem, e o vencedor também sobe. O terceiro vai direto para a final.
+Do 2º ao 5º jogam a repescagem, e o vencedor também sobe.
+Os confrontos têm ida e volta, e a final é em jogo único, em campo neutro.
+Seu time entra na final da repescagem
+O antepenúltimo decide a permanência em ida e volta contra o terceiro da divisão de baixo.
+O terceiro decide o acesso em ida e volta contra o 16º da primeira divisão.
+Os dois primeiros do grupo do acesso sobem.
+O terceiro do grupo do acesso enfrenta em ida e volta o 16º da segunda divisão.
+Após 18 rodadas, os quatro primeiros de cada grupo formam o grupo do acesso e jogam mais 14 rodadas.
+Os demais clubes jogam mais 10 rodadas no próprio grupo.
+Os pontos são mantidos.
+Grupo do acesso
+Seu time está no grupo do acesso. Faltam catorze rodadas.
+Seu time segue no mesmo grupo. Faltam dez rodadas.
+Só os clubes das duas primeiras divisões jogam a copa da liga.
+Seis clubes entram na copa da liga nas quartas. Quem joga na Europa tem prioridade.
+As semifinais e a final da copa da liga são em janeiro, em Leiria.
+A liga tem 15 times, então um folga em cada rodada.
+Seu time folga nesta rodada.
+Rodada de folga
+O primeiro grupo tem principalmente clubes de Flandres, e o segundo, da Valônia e de Bruxelas.
+Após 22 rodadas, a tabela se divide em dois grupos de seis.
+Os pontos são mantidos, e cada clube faz mais dez jogos contra os rivais do seu grupo.
+Seu time está entre os seis primeiros. Faltam dez rodadas.
+Seu time está entre os seis últimos. Faltam dez rodadas.
+Pausa de inverno
+Esta liga faz uma longa pausa no inverno.
+O último cai, e o penúltimo decide a permanência em ida e volta contra o vice da divisão de baixo.
+O vice decide o acesso em ida e volta contra o penúltimo da primeira divisão.
+O clube de Liechtenstein não joga a copa nacional.
+O clube de Liechtenstein não pode ocupar vaga europeia. Ela passa para o clube seguinte.
+O terceiro e o quarto jogam a repescagem, e o vencedor enfrenta o 14º da primeira divisão.
+O 13º e o 14º decidem a permanência em ida e volta contra os vices dos dois grupos da terceira divisão.
+O vice decide o acesso em ida e volta contra o 13º ou o 14º da segunda divisão.
+Do 3º ao 6º jogam a repescagem, e o vencedor enfrenta o 14º da primeira divisão.
+O antepenúltimo decide a permanência em ida e volta contra o vencedor da repescagem da terceira divisão.
+Os vices dos dois grupos jogam a repescagem, e o vencedor enfrenta o 14º da segunda divisão.
+O 13º decide a permanência em ida e volta contra o quarto da segunda divisão, e o 14º, contra o terceiro.
+Após 30 rodadas, cada clube fica com metade dos pontos, arredondada para cima.
+Os seis primeiros jogam mais 10 rodadas pelo título, e os times do 7º ao 16º, mais 9 pela permanência.
+Os demais clubes não podem mais passar os seis primeiros, nem com mais pontos.
+Grupo da permanência
+Seu time está no grupo da permanência. Faltam nove rodadas.
+Todos jogam contra todos em turno único.
+Após 21 rodadas, a tabela se divide. Os seis primeiros jogam mais 10 rodadas, e os demais, mais 7 em dois grupos da permanência.
+Os dois últimos de cada grupo da permanência são rebaixados.
+O terceiro decide o acesso em ida e volta contra o 14º da primeira divisão, e o quarto, contra o 13º.
+Os sextos dos dois grupos da permanência se enfrentam em ida e volta, e quem perder também cai.
+Seu time está no grupo da permanência. Faltam sete rodadas.
+Repescagem contra a queda
+Os terceiros dos dois grupos se enfrentam em ida e volta, e o vencedor também sobe.
+Os clubes que jogam na Europa entram na copa nacional nas oitavas.
+O último cai, e o penúltimo decide a permanência em jogo único contra o vencedor da repescagem da segunda divisão.
+Do 2º ao 5º jogam a repescagem, e o vencedor enfrenta o penúltimo da primeira divisão.
+Os confrontos têm ida e volta, e o último é em jogo único.
+O último decide a permanência em ida e volta contra o campeão da terceira divisão.
+O campeão decide o acesso em ida e volta contra o último da segunda divisão.
+O campeão da copa nacional tem prioridade na Copa dos Descobridores, se não estiver na Liga de Elite.
+Previsão pelo ranking atual.
+O campeão nacional briga no verão por uma vaga na Liga de Elite.
+O melhor clube sem vaga garantida briga no verão por um lugar na Liga de Elite.
+Se perder, vai para uma copa inferior.
+Seu clube entrou na Liga de Elite
+Seu time vai jogar a Copa Continental
+Seu time vai jogar a Copa dos Descobridores
+Em ligas mais fracas, esses números pesam menos.
+Quando um time principal cai para a liga do seu time B, o time B também cai, e o melhor dos rebaixados se salva.
+Supercopa de Elite
+O campeão da Liga de Elite faz um jogo único contra o campeão da Copa Continental.
+No grupo do acesso todos começam do zero, e nos outros grupos os pontos são mantidos.
+Em caso de empate em pontos, fica à frente o clube que não teve os pontos arredondados.
+Pelo acesso
+Pela permanência
+Eliminatórias da Liga de Elite
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -35600,6 +36857,107 @@ Moral nach Sieg
 Moral nach Niederlage
 Fans nach Sieg
 Team nach Sieg
+Türkische Liga
+Portugiesische Liga
+Belgische Liga
+Österreichische Liga
+Schweizer Liga
+Dänische Liga
+Schwedische Liga
+Norwegische Liga
+Rumänische Liga
+Irische Liga
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras bei Lissabon
+Leiria
+Brüssel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Die letzten drei steigen ab.
+Die ersten beiden steigen auf, die letzten vier ab.
+Der Erste steigt auf, die letzten beiden steigen ab.
+Der Letzte steigt ab.
+Die Plätze 3–7 spielen Play-offs, der Sieger steigt ebenfalls auf. Der Dritte steht direkt im Finale.
+Die Plätze 2–5 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Die Duelle gehen über Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Ihr steigt im Play-off-Finale ein
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Dritten der nächsttieferen Liga um den Klassenerhalt.
+Der Dritte spielt in Hin- und Rückspiel gegen den 16. der ersten Liga um den Aufstieg.
+Die ersten beiden der Aufstiegsgruppe steigen auf.
+Der Dritte der Aufstiegsgruppe spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga.
+Nach 18 Spieltagen bilden die ersten vier jeder Gruppe die Aufstiegsgruppe und spielen noch 14 Spieltage.
+Die übrigen Vereine spielen in ihrer Gruppe noch 10 Spieltage.
+Die Punkte bleiben erhalten.
+Aufstiegsgruppe
+Ihr seid in der Aufstiegsgruppe. Noch vierzehn Spieltage.
+Ihr bleibt in eurer Gruppe. Noch zehn Spieltage.
+Im Ligapokal spielen nur Vereine aus den beiden höchsten Ligen.
+Sechs Vereine steigen im Ligapokal erst im Viertelfinale ein. Vorrang haben die Europapokal-Teilnehmer.
+Die Halbfinals und das Finale des Ligapokals finden im Januar in Leiria statt.
+In der Liga spielen 15 Mannschaften, deshalb ist an jedem Spieltag eine spielfrei.
+An diesem Spieltag seid ihr spielfrei.
+Spielfrei
+In der ersten Gruppe spielen vor allem Vereine aus Flandern, in der zweiten aus der Wallonie und Brüssel.
+Nach 22 Spieltagen wird die Tabelle in zwei Hälften geteilt.
+Die Punkte bleiben erhalten, und jeder Verein hat noch zehn Spiele gegen die Gegner aus seiner Hälfte.
+Ihr seid unter den ersten sechs. Noch zehn Spieltage.
+Ihr seid in der unteren Hälfte. Noch zehn Spieltage.
+Winterpause
+Im Winter macht diese Liga eine lange Pause.
+Der Letzte steigt ab, der Vorletzte spielt in Hin- und Rückspiel gegen den Zweiten der nächsttieferen Liga um den Klassenerhalt.
+Der Zweite spielt in Hin- und Rückspiel gegen den Vorletzten der ersten Liga um den Aufstieg.
+Der Verein aus Liechtenstein spielt nicht im Landespokal.
+Der Verein aus Liechtenstein bekommt keinen Europapokalplatz. Den erhält der nächste Verein.
+Der Dritte und der Vierte spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Die Plätze 13–14 spielen in Hin- und Rückspiel gegen die Zweiten der beiden Drittligagruppen um den Klassenerhalt.
+Der Zweite spielt in Hin- und Rückspiel gegen den 13. oder 14. der zweiten Liga um den Aufstieg.
+Die Plätze 3–6 spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der dritten Liga um den Klassenerhalt.
+Die Zweiten beider Gruppen spielen Play-offs, der Sieger trifft auf den 14. der zweiten Liga.
+Um den Klassenerhalt spielt der 13. in Hin- und Rückspiel gegen den Vierten der zweiten Liga, der 14. gegen den Dritten.
+Nach 30 Spieltagen behält jeder Verein die Hälfte seiner Punkte, aufgerundet.
+Die ersten sechs spielen noch 10 Spieltage um den Titel, die Plätze 7–16 noch 9 Spieltage um den Klassenerhalt.
+Wer nicht zu den ersten sechs gehört, kann sie nicht mehr überholen, auch nicht mit mehr Punkten.
+Abstiegsgruppe
+Ihr seid in der Abstiegsgruppe. Noch neun Spieltage.
+Jeder spielt nur einmal gegen jeden.
+Nach 21 Spieltagen wird die Tabelle geteilt. Die ersten sechs spielen noch 10 Spieltage, die übrigen Vereine in zwei Abstiegsgruppen noch 7.
+Aus jeder Abstiegsgruppe steigen die letzten beiden ab.
+Um den Aufstieg spielt der Dritte in Hin- und Rückspiel gegen den 14. der ersten Liga, der Vierte gegen den 13.
+Die Sechsten beider Abstiegsgruppen spielen in Hin- und Rückspiel gegeneinander, der Verlierer steigt ebenfalls ab.
+Ihr seid in der Abstiegsgruppe. Noch sieben Spieltage.
+Abstiegs-Play-off
+Die Dritten beider Gruppen spielen in Hin- und Rückspiel gegeneinander, der Sieger steigt ebenfalls auf.
+Europapokal-Teilnehmer steigen im Landespokal im Achtelfinale ein.
+Der Letzte steigt ab, der Vorletzte spielt in einem einzigen Spiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Die Plätze 2–5 spielen Play-offs, der Sieger trifft auf den Vorletzten der ersten Liga.
+Die Duelle gehen über Hin- und Rückspiel, am Ende entscheidet ein einziges Spiel.
+Der Letzte spielt in Hin- und Rückspiel gegen den Ersten der dritten Liga um den Klassenerhalt.
+Der Erste spielt in Hin- und Rückspiel gegen den Letzten der zweiten Liga um den Aufstieg.
+Der Landespokalsieger hat Vorrang im Entdeckerpokal, wenn er nicht in der Elite-Liga spielt.
+Prognose nach aktuellem Ranking.
+Der Meister kämpft im Sommer um einen Platz in der Elite-Liga.
+Der beste Verein ohne sicheren Platz kämpft im Sommer um die Elite-Liga.
+Verliert er, spielt er in einem kleineren Europapokal.
+Dein Verein steht in der Elite-Liga
+Ihr spielt im Kontinentalpokal
+Ihr spielt im Entdeckerpokal
+In schwächeren Ligen zählen diese Werte weniger.
+Steigt eine erste Mannschaft in die Liga ihrer zweiten ab, muss auch die zweite runter, und der beste Absteiger bleibt drin.
+Elite-Supercup
+Der Sieger der Elite-Liga trifft in einem Spiel auf den Sieger des Kontinentalpokals.
+In der Aufstiegsgruppe beginnen alle Vereine bei null, in den anderen Gruppen bleiben die Punkte erhalten.
+Bei Punktgleichheit steht der Verein vorn, dessen Punkte nicht aufgerundet wurden.
+Um den Aufstieg
+Um den Klassenerhalt
+Qualifikation zur Elite-Liga
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -42645,6 +44003,107 @@ Moral après une victoire
 Moral après une défaite
 Supporters après une victoire
 Équipe après une victoire
+Ligue turque
+Ligue portugaise
+Ligue belge
+Ligue autrichienne
+Ligue suisse
+Ligue danoise
+Ligue suédoise
+Ligue norvégienne
+Ligue roumaine
+Ligue irlandaise
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, près de Lisbonne
+Leiria
+Bruxelles
+Klagenfurt
+Berne
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Les trois derniers descendent.
+Les deux premiers montent, les quatre derniers descendent.
+Le premier monte, les deux derniers descendent.
+Le dernier descend.
+Les places 3–7 jouent les barrages, et le vainqueur monte aussi. Le troisième va directement en finale.
+Les places 2–5 jouent les barrages, et le vainqueur monte aussi.
+Les duels se jouent en aller-retour, la finale en un seul match sur terrain neutre.
+Vous entrez en lice en finale des barrages
+L’antépénultième joue son maintien en aller-retour contre le troisième de la division inférieure.
+Le troisième joue la montée en aller-retour contre le 16e de première division.
+Les deux premiers du groupe d’accession montent.
+Le troisième du groupe d’accession affronte en aller-retour le 16e de deuxième division.
+Après 18 journées, les quatre premiers de chaque groupe forment le groupe d’accession et jouent encore 14 journées.
+Les autres clubs jouent encore 10 journées dans leur groupe.
+Les points sont conservés.
+Groupe d’accession
+Vous êtes dans le groupe d’accession. Il reste quatorze journées.
+Vous continuez dans votre groupe. Il reste dix journées.
+Seuls les clubs des deux premières divisions jouent la coupe de la ligue.
+Six clubs entrent en quarts de la coupe de la ligue. Priorité à ceux qui jouent en Europe.
+Les demi-finales et la finale de la coupe de la ligue se jouent en janvier à Leiria.
+Le championnat compte 15 équipes, donc l’une d’elles est exempte à chaque journée.
+Vous êtes exempts pour cette journée.
+Exempt
+Le premier groupe réunit surtout des clubs de Flandre, le second des clubs de Wallonie et de Bruxelles.
+Après 22 journées, le classement est coupé en deux groupes de six.
+Les points sont conservés, et chaque club joue encore dix matchs contre les équipes de son groupe.
+Vous êtes dans les six premiers. Il reste dix journées.
+Vous êtes dans les six derniers. Il reste dix journées.
+Trêve hivernale
+Ce championnat fait une longue trêve en hiver.
+Le dernier descend et l’avant-dernier joue son maintien en aller-retour contre le deuxième de la division inférieure.
+Le deuxième joue la montée en aller-retour contre l’avant-dernier de première division.
+Le club du Liechtenstein ne joue pas la coupe nationale.
+Le club du Liechtenstein ne peut pas prendre de place européenne. Elle va au club suivant.
+Le troisième et le quatrième jouent un barrage, et le vainqueur affronte le 14e de première division.
+Les places 13–14 jouent leur maintien en aller-retour contre les deuxièmes des deux groupes de troisième division.
+Le deuxième joue la montée en aller-retour contre le 13e ou le 14e de deuxième division.
+Les places 3–6 jouent les barrages, et le vainqueur affronte le 14e de première division.
+L’antépénultième joue son maintien en aller-retour contre le vainqueur des barrages de troisième division.
+Les deuxièmes des deux groupes jouent un barrage, et le vainqueur affronte le 14e de deuxième division.
+Le 13e joue son maintien en aller-retour contre le quatrième de deuxième division, et le 14e contre le troisième.
+Après 30 journées, chaque club garde la moitié de ses points, arrondie au point supérieur.
+Les six premiers jouent encore 10 journées pour le titre, et les places 7–16 encore 9 pour le maintien.
+Les autres clubs ne peuvent plus passer devant les six premiers, même avec plus de points.
+Groupe de maintien
+Vous êtes dans le groupe de maintien. Il reste neuf journées.
+Chaque club ne rencontre les autres qu’une seule fois.
+Après 21 journées, le classement est scindé. Les six premiers jouent encore 10 journées, les autres encore 7 dans deux groupes de maintien.
+Les deux derniers de chaque groupe de maintien descendent.
+Le troisième joue la montée en aller-retour contre le 14e de première division, et le quatrième contre le 13e.
+Les sixièmes des deux groupes de maintien s’affrontent en aller-retour, et le perdant descend aussi.
+Vous êtes dans le groupe de maintien. Il reste sept journées.
+Barrage pour le maintien
+Les troisièmes des deux groupes s’affrontent en aller-retour, et le vainqueur monte aussi.
+Les clubs engagés en Europe entrent en 8es de finale de la coupe nationale.
+Le dernier descend et l’avant-dernier joue son maintien sur un seul match contre le vainqueur des barrages de deuxième division.
+Les places 2–5 jouent les barrages, et le vainqueur affronte l’avant-dernier de première division.
+Les duels se jouent en aller-retour, le dernier en un seul match.
+Le dernier joue son maintien en aller-retour contre le premier de troisième division.
+Le premier joue la montée en aller-retour contre le dernier de deuxième division.
+Le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs, sauf s’il joue la Ligue Élite.
+Prévision selon le classement actuel.
+En été, le champion national joue une place en Ligue Élite.
+En été, le meilleur club non qualifié d’office joue une place en Ligue Élite.
+S’il perd, il est reversé dans une coupe inférieure.
+Ton club est qualifié pour la Ligue Élite
+Vous jouerez la Coupe Continentale
+Vous jouerez la Coupe des Découvreurs
+Dans les championnats plus faibles, ces chiffres comptent moins.
+Quand une équipe première descend dans la ligue de sa réserve, la réserve descend aussi et le meilleur des relégués se maintient.
+Supercoupe Élite
+Le vainqueur de la Ligue Élite affronte celui de la Coupe Continentale en un seul match.
+Dans le groupe d’accession, tous les clubs repartent de zéro, et dans les autres groupes, les points sont conservés.
+En cas d’égalité de points, le club dont le total n’a pas été arrondi passe devant.
+Pour la montée
+Pour le maintien
+Éliminatoires de la Ligue Élite
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -49698,6 +51157,107 @@ Morale dopo una vittoria
 Morale dopo un ko
 Tifosi dopo una vittoria
 Squadra dopo una vittoria
+Lega Turca
+Lega Portoghese
+Lega Belga
+Lega Austriaca
+Lega Svizzera
+Lega Danese
+Lega Svedese
+Lega Norvegese
+Lega Rumena
+Lega Irlandese
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, vicino a Lisbona
+Leiria
+Bruxelles
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Le ultime tre retrocedono.
+Le prime due salgono, le ultime quattro retrocedono.
+La prima sale, le ultime due retrocedono.
+L’ultima retrocede.
+I posti 3–7 giocano gli spareggi e sale anche chi li vince. La terza va direttamente in finale.
+I posti 2–5 giocano gli spareggi e sale anche chi li vince.
+Le sfide si giocano in andata e ritorno, la finale in gara secca e in campo neutro.
+Entrate in gioco nella finale degli spareggi
+La terzultima si gioca la salvezza in andata e ritorno contro la terza della serie inferiore.
+La terza si gioca la promozione in andata e ritorno contro la 16ª della massima serie.
+Salgono le prime due del girone promozione.
+La terza del girone promozione sfida in andata e ritorno la 16ª della seconda serie.
+Dopo 18 giornate le prime quattro di ogni girone formano il girone promozione e giocano altre 14 giornate.
+Le altre giocano ancora 10 giornate nel loro girone.
+I punti restano.
+Girone promozione
+Siete nel girone promozione. Mancano quattordici giornate.
+Restate nel vostro girone. Mancano dieci giornate.
+In coppa di lega giocano solo i club delle prime due serie.
+Sei club entrano in coppa di lega dai quarti. Ha la precedenza chi gioca in Europa.
+Semifinali e finale di coppa di lega si giocano a gennaio a Leiria.
+Le squadre sono 15, quindi a ogni giornata una riposa.
+In questa giornata riposate.
+Turno di riposo
+Nel primo girone giocano soprattutto club delle Fiandre, nel secondo club di Vallonia e Bruxelles.
+Dopo 22 giornate la classifica si divide in due gruppi da sei.
+I punti restano e ogni club gioca altre dieci partite contro le squadre del suo gruppo.
+Siete tra le prime sei. Mancano dieci giornate.
+Siete tra le ultime sei. Mancano dieci giornate.
+Sosta invernale
+In inverno questo campionato fa una lunga sosta.
+L’ultima retrocede, la penultima si gioca la salvezza in andata e ritorno contro la seconda della serie inferiore.
+La seconda si gioca la promozione in andata e ritorno contro la penultima della massima serie.
+Il club del Liechtenstein non gioca la coppa nazionale.
+Il club del Liechtenstein non può occupare un posto in Europa. Il posto va al club successivo.
+Terza e quarta giocano lo spareggio e chi vince sfida la 14ª della massima serie.
+I posti 13–14 si giocano la salvezza in andata e ritorno contro le seconde dei due gironi della terza serie.
+La seconda si gioca la promozione in andata e ritorno contro la 13ª o la 14ª della seconda serie.
+I posti 3–6 giocano gli spareggi e chi vince sfida la 14ª della massima serie.
+La terzultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della terza serie.
+Le seconde dei due gironi giocano lo spareggio e chi vince sfida la 14ª della seconda serie.
+La 13ª si gioca la salvezza in andata e ritorno contro la quarta della seconda serie, la 14ª contro la terza.
+Dopo 30 giornate ogni club conserva metà dei punti, arrotondata per eccesso.
+Le prime sei giocano altre 10 giornate per il titolo, i posti 7–16 altre 9 per la salvezza.
+Le altre non possono più superare le prime sei, nemmeno con più punti.
+Girone salvezza
+Siete nel girone salvezza. Mancano nove giornate.
+Ogni club affronta gli altri una volta sola.
+Dopo 21 giornate la classifica si divide. Le prime sei giocano altre 10 giornate, le altre ancora 7 in due gironi salvezza.
+Retrocedono le ultime due di ogni girone salvezza.
+La terza si gioca la promozione in andata e ritorno contro la 14ª della massima serie, la quarta contro la 13ª.
+Le seste dei due gironi salvezza si sfidano in andata e ritorno e retrocede anche chi perde.
+Siete nel girone salvezza. Mancano sette giornate.
+Spareggio salvezza
+Le terze dei due gironi si sfidano in andata e ritorno e sale anche chi vince.
+Chi gioca in Europa entra in coppa nazionale dagli ottavi.
+L’ultima retrocede, la penultima si gioca la salvezza in gara secca contro chi vince gli spareggi della seconda serie.
+I posti 2–5 giocano gli spareggi e chi vince sfida la penultima della massima serie.
+Le sfide si giocano in andata e ritorno, l’ultima in gara secca.
+L’ultima si gioca la salvezza in andata e ritorno contro la prima della terza serie.
+La prima si gioca la promozione in andata e ritorno contro l’ultima della seconda serie.
+Chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori, se non gioca in Lega Élite.
+Previsione in base al ranking attuale.
+In estate chi ha vinto il campionato si gioca un posto in Lega Élite.
+In estate il miglior club senza posto sicuro si gioca l’accesso alla Lega Élite.
+Se perde, va in una coppa inferiore.
+Il tuo club è entrato in Lega Élite
+Giocherete in Coppa Continentale
+Giocherete in Coppa degli Esploratori
+Nei campionati più deboli questi numeri pesano meno.
+Se una prima squadra retrocede nella lega della sua seconda squadra, anche questa retrocede e la migliore delle retrocesse si salva.
+Supercoppa Élite
+Chi vince la Lega Élite affronta in gara unica chi vince la Coppa Continentale.
+Nel girone promozione tutti ripartono da zero, negli altri gironi i punti restano.
+A parità di punti sta davanti la squadra che non ha avuto l’arrotondamento.
+Per la promozione
+Per la salvezza
+Qualificazioni alla Lega Élite
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -56731,6 +58291,107 @@ Moraal na een zege
 Moraal na verlies
 Fans na een zege
 Team na een zege
+Turkse Liga
+Portugese Liga
+Belgische Liga
+Oostenrijkse Liga
+Zwitserse Liga
+Deense Liga
+Zweedse Liga
+Noorse Liga
+Roemeense Liga
+Ierse Liga
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras bij Lissabon
+Leiria
+Brussel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+De onderste drie degraderen.
+De bovenste twee promoveren, de onderste vier degraderen.
+De nummer één promoveert, de onderste twee degraderen.
+De hekkensluiter degradeert.
+De nummers 3–7 spelen play-offs en de winnaar promoveert ook. De nummer drie staat direct in de finale.
+De nummers 2–5 spelen play-offs en de winnaar promoveert ook.
+Elk duel gaat over een uit- en een thuiswedstrijd, maar de finale is één wedstrijd op neutraal terrein.
+Jullie stromen in bij de finale van de play-offs
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de nummer drie van het niveau eronder.
+De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het hoogste niveau.
+De bovenste twee van de promotiegroep promoveren.
+De nummer drie van de promotiegroep speelt over twee duels tegen de nummer 16 van het tweede niveau.
+Na 18 speelronden vormen de bovenste vier van elke groep de promotiegroep, die nog 14 speelronden speelt.
+De andere clubs spelen nog 10 speelronden in hun eigen groep.
+De punten blijven staan.
+Promotiegroep
+Jullie zitten in de promotiegroep. Nog veertien speelronden te gaan.
+Jullie spelen verder in de eigen groep. Nog tien speelronden te gaan.
+Aan de ligabeker doen alleen clubs van de twee hoogste niveaus mee.
+Zes clubs stromen in de ligabeker in bij de kwartfinales. Clubs die Europees spelen, hebben voorrang.
+De halve finales en de finale van de ligabeker zijn in januari in Leiria.
+De competitie telt 15 clubs, dus elke speelronde is er één vrij.
+Jullie zijn deze speelronde vrij.
+Vrij
+De eerste groep telt vooral clubs uit Vlaanderen, de tweede vooral uit Wallonië en Brussel.
+Na 22 speelronden wordt de competitie gesplitst in twee groepen van zes.
+De punten blijven staan en elke club speelt nog tien duels tegen de ploegen uit de eigen groep.
+Jullie zitten bij de bovenste zes. Nog tien speelronden te gaan.
+Jullie zitten bij de onderste zes. Nog tien speelronden te gaan.
+Winterstop
+Deze competitie ligt in de winter lang stil.
+De hekkensluiter degradeert, de voorlaatste speelt over twee duels om lijfsbehoud tegen de nummer twee van het niveau eronder.
+De nummer twee speelt over twee duels om promotie tegen de voorlaatste van het hoogste niveau.
+De club uit Liechtenstein doet niet mee aan de nationale beker.
+De club uit Liechtenstein krijgt geen plaats in de Europese bekers. Die gaat naar de volgende club.
+De nummers drie en vier spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+De nummers 13–14 spelen over twee duels om lijfsbehoud tegen de nummers twee van beide groepen op het derde niveau.
+De nummer twee speelt over twee duels om promotie tegen de nummer 13 of 14 van het tweede niveau.
+De nummers 3–6 spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de winnaar van de play-offs van het derde niveau.
+De nummers twee van beide groepen spelen play-offs en de winnaar treft de nummer 14 van het tweede niveau.
+Om lijfsbehoud speelt de nummer 13 over twee duels tegen de nummer vier van het tweede niveau en de nummer 14 tegen de nummer drie.
+Na 30 speelronden houdt elke club de helft van de punten over, naar boven afgerond.
+De bovenste zes spelen nog 10 speelronden om de titel, de nummers 7–16 nog 9 om lijfsbehoud.
+Clubs buiten de bovenste zes kunnen die niet meer inhalen, ook niet met meer punten.
+Degradatiegroep
+Jullie zitten in de degradatiegroep. Nog negen speelronden te gaan.
+Elke club speelt maar één keer tegen elke andere club.
+Na 21 speelronden wordt de competitie gesplitst. De bovenste zes spelen nog 10 speelronden, de andere clubs nog 7 in twee degradatiegroepen.
+Uit elke degradatiegroep degraderen de onderste twee.
+Om promotie speelt de nummer drie over twee duels tegen de nummer 14 van het hoogste niveau en de nummer vier tegen de nummer 13.
+De nummers zes van beide degradatiegroepen spelen twee duels tegen elkaar en de verliezer degradeert ook.
+Jullie zitten in de degradatiegroep. Nog zeven speelronden te gaan.
+Degradatieplay-off
+De nummers drie van beide groepen spelen twee duels tegen elkaar en de winnaar promoveert ook.
+Clubs die Europees spelen, stromen in de nationale beker in bij de achtste finales.
+De hekkensluiter degradeert, de voorlaatste speelt in één wedstrijd om lijfsbehoud tegen de winnaar van de play-offs van het tweede niveau.
+De nummers 2–5 spelen play-offs en de winnaar treft de voorlaatste van het hoogste niveau.
+Elk duel gaat over een uit- en een thuiswedstrijd, maar op het eind beslist één wedstrijd.
+De hekkensluiter speelt over twee duels om lijfsbehoud tegen de nummer één van het derde niveau.
+De nummer één speelt over twee duels om promotie tegen de hekkensluiter van het tweede niveau.
+De winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker als hij niet in de Eliteliga speelt.
+Prognose op basis van de huidige ranglijst.
+De landskampioen strijdt in de zomer om een plaats in de Eliteliga.
+De beste club zonder zekere plaats strijdt in de zomer om een ticket voor de Eliteliga.
+Bij verlies speelt de club in een lagere Europese beker.
+Jouw club heeft de Eliteliga bereikt
+Jullie spelen in de Continentale Beker
+Jullie spelen in de Ontdekkersbeker
+In zwakkere competities tellen deze cijfers minder zwaar.
+Zakt een eerste elftal naar de divisie van zijn beloftenteam, dan degradeert dat team ook en blijft de beste degradant erin.
+Elite Supercup
+De winnaar van de Eliteliga speelt één wedstrijd tegen de winnaar van de Continentale Beker.
+In de promotiegroep begint elke club op nul, in de andere groepen blijven de punten staan.
+Bij een gelijk aantal punten staat de club hoger waarvan de punten niet naar boven zijn afgerond.
+Om promotie
+Tegen degradatie
+Kwalificatie voor de Eliteliga
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -63836,6 +65497,107 @@ Kazanınca moral
 Kaybedince moral
 Kazanınca taraftar
 Kazanınca takım
+Türkiye Ligi
+Portekiz Ligi
+Belçika Ligi
+Avusturya Ligi
+İsviçre Ligi
+Danimarka Ligi
+İsveç Ligi
+Norveç Ligi
+Romanya Ligi
+İrlanda Ligi
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras (Lizbon)
+Leiria
+Brüksel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Son üç takım küme düşer.
+İlk iki takım yükselir, son dört takım küme düşer.
+Birinci yükselir, son iki takım küme düşer.
+Sonuncu küme düşer.
+3–7. sıralar play-off oynar, kazanan da yükselir. Üçüncü doğrudan finalde oynar.
+2–5. sıralar play-off oynar, kazanan da yükselir.
+Eşleşmeler iki maç üzerinden oynanır, final ise tarafsız sahada tek maçtır.
+Play-off’a finalde giriyorsunuz
+Sondan üçüncü, kümede kalmak için bir alt ligin üçüncüsüyle iki maç oynar.
+Üçüncü, yükselmek için en üst ligin 16. sırasındaki takımla iki maç oynar.
+Yükselme grubunun ilk ikisi üst lige çıkar.
+Yükselme grubunun üçüncüsü, ikinci ligin 16. sırasındaki takımla iki maç oynar.
+18 haftadan sonra her grubun ilk dördü yükselme grubunu oluşturur ve 14 hafta daha oynar.
+Diğer takımlar kendi gruplarında 10 hafta daha oynar.
+Puanlar silinmez.
+Yükselme grubu
+Yükselme grubundasınız. On dört hafta kaldı.
+Kendi grubunuzda devam ediyorsunuz. On hafta kaldı.
+Lig kupasında yalnızca en üst iki ligin takımları oynar.
+Altı takım lig kupasına çeyrek finalde girer. Öncelik, Avrupa’da oynayan takımlarındır.
+Lig kupasının yarı finalleri ve finali ocak ayında Leiria’da oynanır.
+Ligde 15 takım var, bu yüzden her hafta bir takım bay geçer.
+Bu hafta bay geçiyorsunuz.
+Bay
+Birinci grupta çoğunlukla Flandre, ikinci grupta Valonya ve Brüksel takımları var.
+22 haftadan sonra lig, altışar takımlık iki gruba bölünür.
+Puanlar silinmez, her takım kendi grubundaki rakipleriyle on maç daha oynar.
+İlk altıdasınız. On hafta kaldı.
+Son altıdasınız. On hafta kaldı.
+Kış arası
+Bu lige kışın uzun bir ara verilir.
+Sonuncu küme düşer. Sondan ikinci, kümede kalmak için bir alt ligin ikincisiyle iki maç oynar.
+İkinci, yükselmek için en üst ligin sondan ikincisiyle iki maç oynar.
+Liechtenstein takımı ulusal kupada oynamaz.
+Liechtenstein takımına Avrupa kupalarında yer verilmez. Bu yer sıradaki kulübe geçer.
+Üçüncü ile dördüncü play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+13–14. sıralar, kümede kalmak için üçüncü ligdeki iki grubun ikincileriyle ikişer maç oynar.
+İkinci, yükselmek için ikinci ligin 13. ya da 14. sırasındaki takımla iki maç oynar.
+3–6. sıralar play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+Sondan üçüncü, kümede kalmak için üçüncü ligin play-off galibiyle iki maç oynar.
+İki grubun ikincileri play-off oynar, kazanan ikinci ligin 14. sırasındaki takımla karşılaşır.
+Kümede kalmak için 13. sıradaki takım ikinci ligin dördüncüsüyle, 14. sıradaki ise üçüncüsüyle iki maç oynar.
+30 haftadan sonra her takımın puanı yarıya iner, küsurat yukarı yuvarlanır.
+İlk altı şampiyonluk için 10 hafta, 7–16. sıralar kümede kalmak için 9 hafta daha oynar.
+İlk altının dışında kalan takımlar, puanları daha fazla olsa bile artık ilk altıyı geçemez.
+Düşme grubu
+Düşme grubundasınız. Dokuz hafta kaldı.
+Takımlar birbirleriyle yalnızca bir kez oynar.
+21 haftadan sonra lig bölünür. İlk altı 10 hafta, diğer takımlar iki düşme grubunda 7 hafta daha oynar.
+Her düşme grubunun son iki takımı küme düşer.
+Yükselmek için üçüncü, en üst ligin 14. sırasındaki takımla, dördüncü ise 13. sırasındaki takımla iki maç oynar.
+İki düşme grubunun altıncıları birbirleriyle iki maç oynar, kaybeden de küme düşer.
+Düşme grubundasınız. Yedi hafta kaldı.
+Kümede kalma play-off’u
+İki grubun üçüncüleri birbirleriyle iki maç oynar, kazanan da yükselir.
+Avrupa’da oynayan takımlar ulusal kupaya son 16 turunda girer.
+Sonuncu küme düşer. Sondan ikinci, kümede kalmak için ikinci ligin play-off galibiyle tek maç oynar.
+2–5. sıralar play-off oynar, kazanan en üst ligin sondan ikincisiyle karşılaşır.
+Eşleşmeler iki maç üzerinden oynanır, en sonda ise tek maç belirleyici olur.
+Sonuncu, kümede kalmak için üçüncü ligin birincisiyle iki maç oynar.
+Birinci, yükselmek için ikinci ligin sonuncusuyla iki maç oynar.
+Ulusal kupayı kazanan, Elit Lig’de oynamıyorsa Kâşifler Kupası’nda önceliklidir.
+Tahmin güncel sıralamaya göredir.
+Lig şampiyonu yazın Elit Lig’e kalmak için mücadele eder.
+Yeri garanti olmayan en iyi takım, yazın Elit Lig’e kalmak için mücadele eder.
+Kaybederse bir alt kupada oynar.
+Kulübün Elit Lig’e kaldı
+Kıta Kupası’nda oynayacaksınız
+Kâşifler Kupası’nda oynayacaksınız
+Daha zayıf liglerde bu rakamlar daha az sayılır.
+Bir A takım kendi B takımının ligine düşerse B takımı da düşer, düşenlerin en iyisi ligde kalır.
+Elit Süper Kupa
+Elit Lig şampiyonu, Kıta Kupası şampiyonuyla tek maç oynar.
+Yükselme grubunda tüm takımlar sıfırdan başlar, diğer gruplarda puanlar silinmez.
+Puan eşitliğinde, puanı yukarı yuvarlanmayan takım üstte yer alır.
+Yükselme için
+Ligde kalmak için
+Elit Lig Elemeleri
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -71040,6 +72802,107 @@ Semangat setelah menang
 Semangat setelah kalah
 Suporter setelah menang
 Tim setelah menang
+Liga Turki
+Liga Portugis
+Liga Belgia
+Liga Austria
+Liga Swiss
+Liga Denmark
+Liga Swedia
+Liga Norwegia
+Liga Rumania
+Liga Irlandia
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras dekat Lisbon
+Leiria
+Brussel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Tiga klub terbawah terdegradasi.
+Dua klub teratas promosi, empat klub terbawah terdegradasi.
+Peringkat teratas promosi, dua klub terbawah terdegradasi.
+Juru kunci terdegradasi.
+Peringkat 3–7 masuk play-off, dan pemenangnya juga promosi. Peringkat ketiga langsung tampil di final.
+Peringkat 2–5 masuk play-off, dan pemenangnya juga promosi.
+Setiap pasangan bermain kandang dan tandang, sedangkan final hanya satu laga di tempat netral.
+Kalian mulai dari final play-off
+Peringkat ketiga dari bawah menjalani dua leg melawan peringkat ketiga dari kasta di bawahnya demi bertahan.
+Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga teratas demi promosi.
+Dua klub teratas grup promosi naik kasta.
+Peringkat ketiga grup promosi menjalani dua leg melawan peringkat ke-16 kasta kedua.
+Setelah 18 pekan, empat klub teratas tiap grup membentuk grup promosi dan bermain 14 pekan lagi.
+Klub lainnya bermain 10 pekan lagi di grupnya masing-masing.
+Poin tetap dihitung.
+Grup promosi
+Kalian masuk grup promosi. Tersisa empat belas pekan.
+Kalian tetap di grup semula. Tersisa sepuluh pekan.
+Piala liga hanya diikuti klub dari dua kasta teratas.
+Enam klub masuk piala liga mulai perempat final. Klub yang bermain di Eropa diprioritaskan.
+Semifinal dan final piala liga digelar pada bulan Januari di Leiria.
+Liga ini diikuti 15 tim, jadi tiap pekan ada satu tim yang libur.
+Pekan ini kalian libur.
+Libur
+Sebagian besar klub di grup pertama berasal dari Flandria, di grup kedua dari Wallonia dan Brussel.
+Setelah 22 pekan, klasemen dibagi menjadi dua grup berisi enam tim.
+Poin tetap dihitung, dan setiap klub menjalani sepuluh laga lagi melawan tim di grupnya.
+Kalian masuk enam besar. Tersisa sepuluh pekan.
+Kalian masuk enam terbawah. Tersisa sepuluh pekan.
+Jeda musim dingin
+Liga ini libur panjang selama musim dingin.
+Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani dua leg melawan peringkat kedua dari kasta di bawahnya demi bertahan.
+Peringkat kedua menjalani dua leg melawan peringkat kedua dari bawah liga teratas demi promosi.
+Klub dari Liechtenstein tidak ikut piala nasional.
+Klub dari Liechtenstein tidak mendapat jatah di kompetisi Eropa. Jatahnya jatuh ke klub berikutnya.
+Peringkat ketiga dan keempat bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Peringkat 13–14 menjalani dua leg melawan runner-up dari kedua grup kasta ketiga demi bertahan.
+Peringkat kedua menjalani dua leg melawan peringkat ke-13 atau ke-14 kasta kedua demi promosi.
+Peringkat 3–6 masuk play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off kasta ketiga demi bertahan.
+Runner-up dari kedua grup bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 kasta kedua.
+Demi bertahan, peringkat ke-13 menjalani dua leg melawan peringkat keempat kasta kedua, sedangkan peringkat ke-14 melawan peringkat ketiga.
+Setelah 30 pekan, poin setiap klub dipotong separuh dan dibulatkan ke atas.
+Enam besar bermain 10 pekan lagi demi gelar, sedangkan peringkat 7–16 bermain 9 pekan lagi demi bertahan.
+Klub di luar enam besar tidak bisa lagi menyalipnya, meski poinnya lebih banyak.
+Grup degradasi
+Kalian masuk grup degradasi. Tersisa sembilan pekan.
+Setiap klub hanya bertemu satu kali dengan klub lain.
+Setelah 21 pekan, klasemen dibagi. Enam besar bermain 10 pekan lagi, sedangkan klub lainnya bermain 7 pekan lagi dalam dua grup degradasi.
+Dua klub terbawah dari tiap grup degradasi turun kasta.
+Demi promosi, peringkat ketiga menjalani dua leg melawan peringkat ke-14 liga teratas, sedangkan peringkat keempat melawan peringkat ke-13.
+Peringkat keenam dari kedua grup degradasi bertemu dalam dua leg, dan yang kalah juga terdegradasi.
+Kalian masuk grup degradasi. Tersisa tujuh pekan.
+Play-off degradasi
+Peringkat ketiga dari kedua grup bertemu dalam dua leg, dan pemenangnya juga promosi.
+Klub yang bermain di Eropa masuk piala nasional mulai 1/8 final.
+Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani satu laga melawan pemenang play-off kasta kedua demi bertahan.
+Peringkat 2–5 masuk play-off, dan pemenangnya menghadapi peringkat kedua dari bawah liga teratas.
+Setiap pasangan bermain kandang dan tandang, tetapi penentuan akhirnya hanya satu laga.
+Juru kunci menjalani dua leg melawan peringkat teratas kasta ketiga demi bertahan.
+Peringkat teratas menjalani dua leg melawan juru kunci kasta kedua demi promosi.
+Juara piala nasional diprioritaskan masuk Piala Penjelajah jika tidak bermain di Liga Elite.
+Perkiraan berdasarkan ranking saat ini.
+Juara nasional berebut tempat di Liga Elite pada musim panas.
+Klub terbaik yang belum punya tempat pasti berjuang masuk Liga Elite pada musim panas.
+Jika kalah, klub itu turun ke kompetisi Eropa yang lebih rendah.
+Klubmu lolos ke Liga Elite
+Kalian akan tampil di Piala Kontinental
+Kalian akan tampil di Piala Penjelajah
+Di liga yang lebih lemah, angka-angka ini bernilai lebih kecil.
+Jika tim utama turun ke liga tim cadangannya, tim cadangan juga terdegradasi dan klub terbaik di antara yang terdegradasi bertahan.
+Piala Super Elite
+Juara Liga Elite melawan juara Piala Kontinental dalam satu pertandingan.
+Di grup promosi semua klub mulai dari nol, sedangkan di grup lain poin tetap dihitung.
+Jika poin sama, klub yang poinnya tidak dibulatkan ke atas berada di posisi lebih tinggi.
+Demi promosi
+Demi bertahan
+Kualifikasi Liga Elite
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -72278,6 +74141,16 @@ modules.names90=(()=>{
 const names90={
  Holandia:['Daan Sem Bram Thijs Joost Niels Stijn Jelle Wout Floris Gijs Pim Teun Hidde Wessel Sjoerd Jurre Koen','Hagedoorn Kloosterman Oosterhuis Middelkoop Tuinstra Zandstra Overwater Blokland Slagter Wolbers Spijkerman Haverkamp Kortekaas Nagtegaal Brandsma Elzinga Reitsma Winkelman Eggink Noordhoek Rijksen Buitenhuis Tamminga Ruitenberg Kastelein Lankhorst Grootveld van\u00a0Laar de\u00a0Waard van\u00a0Delden ter\u00a0Braak de\u00a0Kruif de\u00a0Regt van\u00a0Meurs'],
  Szkocja:['Callum Euan Fraser Ross Cameron Finlay Rory Blair Struan Gregor Murdo Keir Duncan Greig Kyle Craig Connor Ryan','McCrindle McKendrick McKerrow McRobbie McGlashan McClymont McKechnie McInally McWhinnie MacNab MacKellar Arbuckle Braidwood Cairncross Kinloch Moncrieff Pitcairn Struthers Wardlaw Girdwood Learmonth Wedderburn Dalgarno Fairgrieve Raeburn Tweedie Lochhead Rattray Smeaton Dinwoodie Bannerman Haddow'],
+ Turcja:['Emre Mert Burak Kaan Efe Berkay Furkan Batuhan Onur Eren Umut Semih Yiğit Doruk Tolga Alperen Anıl Utku Görkem Melih Taha Deniz Enes Berat','Karagöz Tokgöz Kalaycı Kocabaş Yalçınkaya Semerci Çağlayan Kepenek Sertkaya Kandemir Kuzucu Taşkıran Gürbüz Pamukçu Akbıyık Sungur Kocatürk Yazgan Karabacak Akkoyun Çubukçu Ekinci Aksakal Hancıoğlu Soysal Çakmakçı Kurtoğlu Ustaoğlu Çilingir Kabakçı Arpacı Yeşilyurt Ersöz Tütüncü'],
+ Portugalia:['Tomás Afonso Duarte Martim Rodrigo Gonçalo Vasco Simão Miguel Diogo Tiago André Henrique Lourenço Dinis Bernardo Salvador Rafael Telmo','Azenha Quental Boavida Borralho Farinha Frazão Ladeira Marujo Formosinho Taborda Damásio Lampreia Alcobia Bacelar Catarino Craveiro Cotrim Espadinha Fialho Landeiro Lousada Casaleiro Murteira Gaudêncio Rodeia Carapinha Carvalhosa Nabais Cordovil Roseiro Lamego Soeiro Barbedo'],
+ Belgia:['Arthur Louis Thomas Simon Victor Lucas Nathan Robin Maxime Jules Martin Gilles Axel Emile Nicolas Julien Loïc Jonas Elias Tristan Florian','Bogaerts Callens Haesaerts Lauwers Lievens Roels Steyaert Vervoort Wuyts Vandersteen Moerman Hellemans Dierickx Swinnen Geeraerts De\u00a0Wachter Van\u00a0Loock De\u00a0Graeve Collignon Philippart Poncelet Halleux Gustin Lambotte Jadot Wathelet Henrotte Massart Pirotte Rigaux Docquier Hanquet Dethier'],
+ Austria:['Florian Tobias Fabian Dominik Manuel Philipp Raphael Simon Jakob Moritz Valentin Matthias Clemens Severin Niklas Elias Johannes Kilian Bernhard Leonhard','Berghofer Edlinger Haidinger Hochreiter Holzinger Kirchmair Lindinger Neureiter Obermayr Oberhauser Pointner Pühringer Raffeiner Salcher Schachinger Ploner Stadlbauer Steinlechner Mairhofer Thurner Traxler Unterberger Weidinger Wolfsgruber Zehetner Köberl Mitterer Kronberger Ennemoser Lugmayr Fürlinger Weissenböck Zöchling'],
+ Szwajcaria:['Luca Nico Simon Loris Yannick Robin Dario Elia Samuel Joel Nils Livio Adrian Fabio Noah Kevin','Bärtschi Allenspach Gisler Haldimann Imboden Inderbitzin Infanger Kneubühler Nydegger Nyffenegger Oberholzer Ruckstuhl Rüegsegger Dällenbach Zumstein von\u00a0Moos von\u00a0Gunten von\u00a0Känel Chevalley Cuendet Girardin Jaccard Pahud Pittet Ruffieux Savary Vuilleumier Crausaz Bernasconi Cereghetti Lepori Martinoli Pedrazzini Rezzonico'],
+ Dania:['Magnus Emil Mikkel Rasmus Kasper Jeppe Silas Malthe Tobias Lasse Frederik Oliver Nikolaj Villads Mathias Jonas','Kjeldsen Bertelsen Henningsen Terkelsen Gormsen Laugesen Esbensen Klemmensen Ottosen Vilhelmsen Bendixen Sejersen Overgaard Dalgaard Ørskov Paaske Meldgaard Kaalund Balslev Ringgaard Agerskov Birkedal Brøndum Nymand Staugaard Skouboe Kjærulff Lysgaard Hovgaard Thorhauge Thulstrup Ladegaard Tolstrup Dahlerup'],
+ Szwecja:['Viktor Emil Oscar Filip Anton Axel Gustav Albin Simon Linus Hampus Jesper Robin Ludvig Elias Joel Pontus Melker Arvid Edvin Casper','Ingvarsson Mattisson Sigfridsson Evertsson Tobiasson Adamsson Algotsson Germundsson Esbjörnsson Dahlbom Brännström Sjöqvist Fagerberg Flodin Hallgren Hammarberg Hedenström Åkerlund Kihlström Kjellström Nordenberg Liljeqvist Lindbom Ljungqvist Ekvall Qvarnström Rönnberg Sundelin Stenqvist Rehnberg Törnqvist Widegren Wikander Åkerblom'],
+ Norwegia:['Sander Kristian Markus Tobias Mathias Henrik Eirik Sondre Sivert Vetle Håkon Erlend Vegard Simen Herman Halvor Aksel Sigurd Eivind Trym','Aslaksen Didriksen Syvertsen Olaussen Espeland Fagerheim Fjeldstad Gjerstad Hjelmeland Husebø Kjeldsberg Klungland Kvalheim Lillehaug Midthun Myrseth Nedrebø Oppedal Rønnestad Skjeggestad Skogstad Smedsrud Steinsland Thorsrud Tveiten Vestrheim Øksnes Vikanes Eikeland Nordhaug Strømme Flatebø Storhaug Grimstad'],
+ Rumunia:['Andrei Mihai Ionuț Cristian Răzvan Ștefan Darius Vlad Denis Marius Cosmin Bogdan Claudiu Octavian Eduard Ovidiu Tudor Dragoș Cătălin Rareș Matei Silviu Alin','Albulescu Apostolescu Bălănescu Brătescu Buzatu Comănescu Crăciunescu Davidescu Enăchescu Gavrilescu Lăzărescu Iftimie Mărculescu Negrescu Pavelescu Săvulescu Tăbăcaru Medrea Butnaru Bejenaru Cernătescu Ciocârlan Corbeanu Cuciureanu Hurezeanu Măgureanu Podeanu Pădureanu Secăreanu Slăvescu Obreja Vizitiu Zărnescu Prelipceanu'],
+ Irlandia:['Conor Cian Oisín Darragh Eoin Cathal Ciarán Shane Killian Fionn Tadhg Ronan Cormac Eoghan Aaron Dylan',"O'Herlihy O'Meara Hassett O'Halloran O'Gorman O'Hora O'Hanrahan O'Dowd McAuliffe McPartland McElligott McAndrew McCullagh McCaffrey McQuaid McTiernan Carmody Considine Condon Cullinane Dineen Cuddihy Kinnane Guiney Hanafin Mangan Mulhern Rattigan Tansey Twomey Hartnett Prendiville Sugrue Woulfe"]
 }
 
 return {names90}
@@ -72286,10 +74159,11 @@ modules.world=(()=>{
 const {call54,worth54,cut54,release54,silence54,fee54,years54} = modules.risk54;
 const {seats42} = modules.venues;
 const {countries,teams,europe,nationGroups} = modules.season26;
-const {lands,leagues,rules90,upper90,top90,firstClub90,teams90,seatsOf90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,cups90,places90,coeff90,player90,generation90,person90,rounds90,enter90,world90,on90} = modules.lands90;
+const {own95,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90} = modules.lands90;
 const {names90} = modules.names90;
+const {parted90,wait95} = modules.rules95;
 const {guests83,names83} = modules.nations83;
-const {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83,groups84,fixtures84,byes84,settle84,ladder84} = modules.tour83;
+const {crown83,plan83,seat83,field83,friendly83,end83,close83,others83,news83,clear83,weeks83,weeks90,groups84,fixtures84,byes84,settle84,ladder84} = modules.tour83;
 const {base31,rating31,calibrate31,season31,nation31,goals31,penalties31} = modules.ratings31;
 const {activeStyle30} = modules.character;
 const {turn50,neutral83,atHome84} = modules.side50;
@@ -72384,6 +74258,11 @@ function join90(c){
       w.rosters[id]=range(11).map(j=>person90(id,j,c.season))
     }
   }
+  // A guest that gets a league begins in it with the strength of the plan, plus what it has gained.
+  if(wide90(w))for(const [id,p] of Object.entries(fixes90))if(!w.fixed95)w.power[id]+=p-base31[id]
+  if(wide90(w))w.fixed95=1
+  // The two countries that were there before the others get their place in the full ranking.
+  if(wide90(w)&&w.coeff.length===countries.length+2){w.coeff[countries.length]--;w.coeff[countries.length+1]-=2}
   // A running career notes the season, so nobody who already played gets another name.
   for(let n=w.coeff.length;n<lands.length;n++){w.coeff[n]=coeff90(n);if(c.season>1)(w.since90??={})[n]=c.season}
   if(on90)w.version=world90
@@ -72401,7 +74280,7 @@ function division(w){return w.divisions.findIndex(a=>a.includes(w.me))}
 function title(d){return leagues[d][0]}
 function info(w,i){
   const level=w.power[i]
-  const seats=seats42[i]??seatsOf90(i),capacity=seats?Math.abs(seats):null,provisional=!(seats>0)
+  const seats=newSeats90[i]??seats42[i]??seatsOf90(i),capacity=seats?Math.abs(seats):null,provisional=!(seats>0)
   return {level,capacity,stadium:'Stadion · '+team(i),provisional,budget:level*level*8,color:teamData[i][1],accent:teamData[i][2]}
 }
 function pairs(ids,k){
@@ -72430,11 +74309,18 @@ function tie27(t){
 function order(t,ids=t.ids){
   const criteria=t.kind==='world'?tie27(t):null
   // v90: after the split nobody passes a club of the part above.
-  if(t.parts90&&ids===t.ids)return t.parts90.flatMap(part=>order(t,part))
+  if(t.parts90&&ids===t.ids){
+    const parts=t.parts90.map(part=>order(t,part))
+    // Two lower parts of equal rank are read row by row: the better of the two winners first.
+    if(!t.rule90?.split?.zip)return parts.flat()
+    const [top,...low]=parts
+    return top.concat(low[0].flatMap((_,i)=>order(t,low.map(part=>part[i]))))
+  }
   return ids.slice().sort((i,j)=>{
     // v88: a play-off is drawn before it is played, so nobody has a row yet.
     const a=t.table[i]||[0,0,0],b=t.table[j]||[0,0,0]
-    const base=b[0]-a[0]||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
+    // After halving a club that got no half point extra stands first, then the one that had more.
+    const cut=t.half90,base=b[0]-a[0]||cut&&(cut[i]%2-cut[j]%2||cut[j]-cut[i])||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
     if(base||!criteria)return base
     const x=criteria.get(i),y=criteria.get(j)
     for(let n=0;n<x.length;n++)if(y[n]!==x[n])return y[n]-x[n]
@@ -72475,8 +74361,8 @@ function season(c){
   for(const [n,pool] of pools)w.rosters[nationalIds[n]]=pool.map(group=>group.sort((a,b)=>b.level-a.level)[0].id)
   // All first legs end on the same calendar day. No country plays during the transfer break.
   w.divisions.forEach((ids,d)=>{
-    const rule=rules90[d],total=rule.rounds??2*(ids.length-1),half=Math.ceil(total/2)
-    const t=add(w,title(d),'league',ids,[...weeks83(half,0),...weeks83(total-half,1)])
+    const rule=rules90[d],total=yearRounds90(d,ids.length),half=Math.ceil(total/2)
+    const t=add(w,title(d),'league',ids,rule.weeks?weeks90(total,rule.weeks):[...weeks83(half,0),...weeks83(total-half,1)])
     // The rules of this season stay with it, whatever a later version of the game changes.
     if(d>=first90)t.rule90=rule
   })
@@ -72497,46 +74383,79 @@ function season(c){
       t.draw27=draw27(pots,w.seed,t)
     }
   })
+  // v95: the winners of the two best cups of Europe open the season. Nobody plays in both.
+  if(wide90(w)&&w.super95)add(w,'Superpuchar Elity','cup',w.super95.slice(),[6]).play90=[2]
   plan83(c,tools83)
   // One play-off per feeder group. Never draw the same upper-division team twice.
-  leagues.forEach(([,n,level],d)=>{
+  leagues.slice(0,first90).forEach(([,,level],d)=>{
     if(level===1)return
-    const upper=upper90(d),rule=rules90[d],name='Baraż · '+title(d)
-    if(d<first90){
-      const {four,offset,count,up}=rule
-      Object.assign(add(w,name,'playoff',[],four?[474,486]:[478]),{four,d,upper,offset,count,direct:up})
-    }else if(rule.bar){
-      // A match every three days, and all of them are over before the countries meet.
-      const {legs,play}=rule.bar
-      Object.assign(add(w,name,'playoff',[],legs>1?[474,480,486,490,496,502].slice(0,2*play.length):[474,484,494].slice(0,play.length)),{d,upper,direct:rule.up,phase:0,bar90:rule.bar,...(legs>1?{legs83:play.length}:{})})
-    }
+    const {four,offset,count,up}=rules90[d]
+    Object.assign(add(w,'Baraż · '+title(d),'playoff',[],four?[474,486]:[478]),{four,d,upper:upper90(d),offset,count,direct:up})
   })
+  for(const {name,d,upper,seats,turn,...bar} of bars90){
+    // A match every few days, and all of them are over before the countries meet.
+    const dates=bar.legs.flatMap((n,i)=>[[474,480],[486,490],[496,502]][i].slice(0,n))
+    // Two clubs from above in two ties: they change opponents every second year.
+    const own=turn&&c.season%2===0?seats.map(([l,place])=>l===upper?[l,bars90.flatMap(b=>b.turn&&b.upper===upper?b.seats:[]).find(([m,p])=>m===l&&p!==place)[1]]:[l,place]):seats
+    const two=bar.legs.filter(n=>n>1).length
+    Object.assign(add(w,name,'playoff',[],dates),{d,upper,direct:rules90[d].up,phase:0,bar90:{seats:own,...bar},...(two?{legs83:two}:{})})
+  }
   w.calendar.sort((a,b)=>a[0]-b[0])
   sync(c)
   seek(c)
 }
-function cup90(w,{name,land,dates,play,late}){
+function cup90(w,{name,land,dates,play,late,levels}){
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
-  const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id))
+  const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id))
+  // A cup without the third level has a fixed number of seats. When a second team goes down,
+  // one more club stands on these levels, and the weakest of them stays outside.
+  if(levels){
+    const seats=play.reduce((sum,n,i)=>sum+(i?n-play[i-1]/2:n),0),out=clubs.slice().sort((a,b)=>w.power[a]-w.power[b]).slice(0,Math.max(0,clubs.length-seats))
+    clubs.splice(0,clubs.length,...clubs.filter(id=>!out.includes(id)))
+  }
   const last=late?clubs.filter(id=>abroad.has(id)).concat(clubs.filter(id=>!abroad.has(id))).slice(0,late.clubs):[]
   const rest=clubs.filter(id=>!last.includes(id)).sort((a,b)=>abroad.has(a)-abroad.has(b)||w.power[a]-w.power[b])
   Object.assign(add(w,name,'cup',rest.concat(last),dates.map(clear83)),{play90:play})
 }
 function split90(t){
-  const {after,parts}=t.rule90.split,table=order(t),half=t.rule90.rounds/2
-  let at=0
-  t.parts90=parts.map(n=>table.slice(at,at+=n))
-  const hosts=new Map(t.ids.map(id=>[id,0])),met=new Map(),venue=new Map(t.ids.map(id=>[id,0]))
-  for(const [a,b] of t.games){
-    hosts.set(a,hosts.get(a)+1)
-    met.set(a+'.'+b,(met.get(a+'.'+b)||0)+1)
-    venue.set(a,Math.max(1,venue.get(a)+1));venue.set(b,Math.min(-1,venue.get(b)-1))
+  const {split}=t.rule90,{after}=split,table=order(t)
+  const sizes=split.parts.map(p=>p[0]??p),more=split.parts.map(p=>p[1]??t.rule90.rounds-after)
+  if(split.zip){
+    const low=table.slice(sizes[0]),n=sizes.length-1
+    t.parts90=[table.slice(0,sizes[0]),...range(n).map(k=>low.filter((_,i)=>i%n===k))]
+  }else{
+    let at=0
+    t.parts90=sizes.map(n=>table.slice(at,at+=n))
   }
-  t.late90=range(t.rule90.rounds-after).map(()=>[])
-  for(const part of t.parts90){
-    const edges=range(part.length-1).flatMap(k=>pairs(part,k).map(([a,b])=>({k,a:part.indexOf(a),b:part.indexOf(b),tilt:(met.get(a+'.'+b)||0)-(met.get(b+'.'+a)||0)})))
-    const hosted=part.map(id=>hosts.get(id)),before=part.map(id=>venue.get(id)),home=[],run=[]
-    let best=null,low=Infinity
+  late90(t,more,Math.max(...more))
+  if(split.halve){
+    t.half90={}
+    for(const id of t.ids){t.half90[id]=t.table[id][0];t.table[id][0]=Math.ceil(t.table[id][0]/2)}
+  }
+}
+function late90(t,more,weeks,games=t.games){
+  const {after}=t.rule90.split,before=Math.floor(t.ids.length/2)
+  const hosts=new Map(),met=new Map(),venue=new Map()
+  for(const [a,b] of games){
+    hosts.set(a,(hosts.get(a)||0)+1)
+    met.set(a+'.'+b,(met.get(a+'.'+b)||0)+1)
+    venue.set(a,Math.max(1,(venue.get(a)||0)+1));venue.set(b,Math.min(-1,(venue.get(b)||0)-1))
+  }
+  t.late90=range(weeks).map(()=>[])
+  t.parts90.forEach((part,i)=>{
+    const rest=weeks-more[i],free=range(rest).map(j=>Math.floor((j+1)*weeks/(rest+1))),days=range(weeks).filter(k=>!free.includes(k))
+    const list=more[i]===2*(part.length-1)?days.map((_,k)=>pairs(part,k)):once90(part,(after+more[i])/2,hosts,met,venue)
+    days.forEach((k,j)=>t.late90[k].push(...list[j]))
+  })
+  if(t.late90.some(list=>list.length!==before)||t.games.length!==after*before)t.count90=[...Array(after).fill(t.games.length/after),...t.late90.map(list=>list.length)]
+}
+function once90(part,half,hosts,met,venue){
+  const list=range(part.length-1).map(()=>[])
+  const edges=range(part.length-1).flatMap(k=>pairs(part,k).map(([a,b])=>({k,a:part.indexOf(a),b:part.indexOf(b),tilt:(met.get(a+'.'+b)||0)-(met.get(b+'.'+a)||0)})))
+  const hosted=part.map(id=>hosts.get(id)||0),before=part.map(id=>venue.get(id)||0),home=[],run=[],turns=edges.map(()=>0)
+  if(part.length<=6){
+    // All ways are tried.
+    let best=0,low=Infinity
     for(let mask=0;mask<1<<edges.length;mask++){
       // The matches at home weigh most. A way that costs too much is left at once.
       let cost=0
@@ -72554,12 +74473,64 @@ function split90(t){
       }
       if(cost<low){low=cost;best=mask}
     }
-    edges.forEach(({k,a,b},i)=>t.late90[k].push(best>>i&1?[part[b],part[a]]:[part[a],part[b]]))
+    edges.forEach((_,i)=>turns[i]=best>>i&1)
+  }else{
+    // Too many ways: one match, two of one club or three in a ring are turned while it helps.
+    edges.forEach((e,i)=>turns[i]=e.tilt>0?1:0)
+    const cost=()=>{
+      let sum=0
+      for(let j=0;j<part.length;j++){home[j]=hosted[j];run[j]=before[j]}
+      for(let i=0;i<edges.length;i++){
+        const e=edges[i],x=turns[i]?e.b:e.a,y=turns[i]?e.a:e.b,tilt=turns[i]?-e.tilt:e.tilt
+        home[x]++
+        if(tilt>0)sum+=20*tilt
+        run[x]=run[x]>0?run[x]+1:1;run[y]=run[y]<0?run[y]-1:-1
+        if(run[x]>2)sum+=8*(run[x]-2)
+        if(run[y]<-2)sum-=8*(run[y]+2)
+      }
+      for(let j=0;j<part.length;j++)sum+=1000*(home[j]-half)**2
+      return sum
+    }
+    const ends=i=>[edges[i].a,edges[i].b]
+    let low=cost(),better=true
+    const go=(...list)=>{
+      for(const i of list)turns[i]^=1
+      const now=cost()
+      if(now<low){low=now;better=true}else for(const i of list)turns[i]^=1
+    }
+    while(better){
+      better=false
+      for(let i=0;i<edges.length;i++){
+        go(i)
+        for(let j=i+1;j<edges.length;j++){
+          const left=ends(i).filter(x=>!ends(j).includes(x)).concat(ends(j).filter(x=>!ends(i).includes(x)))
+          if(left.length!==2)continue
+          go(i,j)
+          const k=edges.findIndex((_,k)=>k>j&&ends(k).every(x=>left.includes(x)))
+          if(k>=0)go(i,j,k)
+        }
+      }
+    }
   }
+  edges.forEach(({k,a,b},i)=>list[k].push(turns[i]?[part[b],part[a]]:[part[a],part[b]]))
+  return list
+}
+function merge90(c,a,b){
+  const w=c.world,{merge,zero,parts}=a.rule90.split,[north,south]=[a,b].map(t=>order(t)),games=a.games.concat(b.games)
+  const move=south.slice(0,merge),weeks=Math.max(...parts.map(p=>p[1])),da=w.events.indexOf(a),db=w.events.indexOf(b)
+  a.parts90=[north.slice(0,merge).concat(move),north.slice(merge)];b.parts90=[south.slice(merge)]
+  late90(a,[parts[0][1],parts[1][1]],weeks,games);late90(b,[parts[1][1]],weeks,games)
+  a.ids=a.parts90.flat();b.ids=b.parts90[0].slice()
+  for(const id of move){a.table[id]=b.table[id];delete b.table[id]}
+  for(const key of Object.keys(b.stats))if(move.includes(Number(key.split('.')[0]))){a.stats[key]=b.stats[key];delete b.stats[key]}
+  if(zero)for(const id of a.parts90[0])a.table[id]=[0,0,0,a.table[id][3]]
+  a.alive=a.ids;b.alive=b.ids;b.lower90=true
+  w.divisions[da]=a.ids.slice();w.divisions[db]=b.ids.slice()
+  sync(c)
 }
 function leaguePairs90(t,k){
   const after=t.rule90?.split?.after
-  return after&&k>=after?t.late90?.[k-after].map(p=>p.slice()):pairs(t.ids,k)
+  return after&&k>=after?t.late90?.[k-after].map(p=>p.slice()):pairs(t.ids.length%2?[-1,...t.ids]:t.ids,k)
 }
 function seeded31(w,ids,size,hosts=[]){
   const count=ids.length/size
@@ -72713,17 +74684,14 @@ function schedule(c,t){
     return host===pairs[0][1]?[pairs[0].reverse()]:pairs
   }
   if(t.bar90){
-    const {places,rival,legs,play,seed}=t.bar90
-    if(!t.ids.length){
-      // The club from above first, then the places in the order of the table.
-      const low=order(w.events[t.d]).filter(id=>!reserve90(id)).slice(t.direct,t.direct+places.length)
-      t.ids=[order(w.events[t.upper])[rival-1],...low]
-      t.alive=seed.map(i=>t.ids[i])
-    }
-    if(t.first)return t.first.map(([a,b])=>[b,a])
-    // The better side of a tie is at home in the return, or in the only match.
-    const better=legs>1?-1:1,rank=id=>t.ids.indexOf(id)*better
-    return range(play[Math.floor(t.round/legs)]/2).map(i=>t.alive.slice(2*i,2*i+2).sort((a,b)=>rank(a)-rank(b)))
+    const {seats,play}=t.bar90,{step,leg,legs}=step90(t)
+    if(!t.ids.length)t.alive=t.ids=seats.map(seat=>seat90(w,t,seat))
+    if(leg)return t.first.map(([a,b])=>[b,a])
+    // The better side of a tie is at home in the return, or in the only match: the club from the
+    // league above, then the better place, then the one with more points.
+    const rank=id=>{const [l,place]=seats[t.ids.indexOf(id)];return [l===t.upper?0:1,place,-(w.events[l].table[id]?.[0]??0)]}
+    const better=(a,b)=>{const x=rank(a),y=rank(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:(x[i]-y[i])*(legs>1?-1:1)}
+    return range(play[step]/2).map(i=>t.alive.slice(2*i,2*i+2).sort(better))
   }
   if(t.kind==='playoff'){
     if(t.four){
@@ -72767,6 +74735,18 @@ function schedule(c,t){
   // The better side of a two-legged tie hosts the return, the host of a tournament is always at home.
   return t.legs83>0?ties.map(p=>p.reverse()):ties.map(home83(t))
 }
+function seat90(w,t,[l,place]){
+  const table=order(w.events[l])
+  return (l===t.upper||t.bar90.prize==='down'?table:table.filter(id=>!reserve90(id)))[place-1]
+}
+function bars95(c){
+  for(const t of c?.world?.events||[]){
+    const old=t.bar90
+    if(!old?.places)continue
+    t.bar90={seats:old.seed.map(i=>i?[t.d,old.places[i-1]]:[t.upper,old.rival]),play:old.play,legs:old.play.map(()=>old.legs),prize:'tie'}
+    if(t.ids.length)t.ids=old.seed.map(i=>t.ids[i])
+  }
+}
 function quiet84(w,t){
   for(;t.round<t.quiet84;t.round++)for(const [a,b] of groupPairs83(t,t.round)){
     const x=poisson84(w,a,b,1),y=poisson84(w,b,a,-1)
@@ -72802,19 +74782,24 @@ function camp83(c,f=upcoming(c)){
   const t=w.events.find(e=>e.winter83)
   return t?.ids.length&&t.winner==null&&t.alive.includes(w.nation)&&!selection(c)?'Zgrupowanie kadry · '+t.name:''
 }
-const bar90=(t,step=Math.floor(t.round/t.bar90.legs))=>{
+const part95=(t,id)=>t.parts90?.findIndex(ids=>ids.includes(id))??0
+const place95=(t,id)=>{const at=part95(t,id);return (own95(t,at)?order(t,t.parts90[at]):order(t)).indexOf(id)+1}
+const pause95=(w,d)=>{const days=(w.calendar||[]).filter(([,i])=>i===d).map(x=>x[0]);return days.reduce((max,day,i)=>i?Math.max(max,day-days[i-1]):0,0)}
+const bar90=(t,step=step90(t).step)=>{
   const {play}=t.bar90
+  if(play.length===1)return t.bar90.prize==='tie'?'O utrzymanie lub awans':t.bar90.prize==='up'?'O awans':'O utrzymanie'
   return ['Finał baraży','Półfinał baraży',play[step]===2?'Pierwsza runda baraży':'Ćwierćfinał baraży'][play.length-1-step]||'Pierwsza runda baraży'
 }
 function ladder90(t){
-  const legs=t.bar90?.legs||1,play=t.bar90?.play||t.play90||(t.kind==='playoff'?t.four?[4,2]:[2]:[]),list=[]
+  const play=t.bar90?.play||t.play90||(t.kind==='playoff'?t.four?[4,2]:[2]:[]),list=[]
   let at=0,left=t.ids.length
   if(!play.length)for(let n=left;n>1;n-=play.at(-1)/2)play.push(2*(n-2**Math.floor(Math.log2(n-1))))
   play.forEach((n,step)=>{
     const name=t.bar90?bar90(t,step):t.kind==='playoff'?t.four?['Półfinał o awans','Finał o awans'][step]:'O utrzymanie lub awans':
       n<left?step?'Runda '+(step+1):'Runda wstępna':{2:'Finał',4:'Półfinał',8:'Ćwierćfinał'}[n]||'1/'+n/2+' finału'
+    const legs=t.bar90?.legs[step]||1,first=t.bar90?start90(t,step):step
     for(let leg=0;leg<legs;leg++){
-      const games=t.games.slice(at,at+=n/2),pairs=games.length?games:step*legs+leg===t.round&&t.pairs||[]
+      const games=t.games.slice(at,at+=n/2),pairs=games.length?games:first+leg===t.round&&t.pairs||[]
       if(pairs.length)list.unshift([name+(legs>1?leg?' · Rewanż':' · Pierwszy mecz':''),pairs,games,leg?list[0]?.[1]:undefined])
     }
     left-=n/2
@@ -72822,6 +74807,8 @@ function ladder90(t){
   return list
 }
 function bye90(t,id){
+  // v95: the third club of Turkey goes straight to the last match of the play-offs.
+  if(t.bar90)return t.winner==null&&t.alive.includes(id)&&enter90(t,id)>t.round&&t.bar90.seats[t.ids.indexOf(id)][0]!==t.upper?wait95(t.d):''
   if(t.kind!=='cup'||t.winner!=null||!t.alive.includes(id))return ''
   if(!t.play90)return !t.round&&t.pairs&&!t.pairs.some(p=>p.includes(id))?'Wolny los. Gracie od następnej rundy.':''
   const k=enter90(t,id)
@@ -72850,6 +74837,8 @@ function seek(c){
     const f=upcoming(c)
     if(f.opponent!=null&&(!f.national||!selection(c)))return
     resolve(c)
+    // v95: a league with a long winter break has no match on the last day before the window.
+    if(f.date<=230&&w.calendar[0]?.[0]>230){market(c,false);if(w.market)return}
   }
   finish(c)
 }
@@ -73029,18 +75018,23 @@ function resolve(c,r){
     delete t.first
     if(t.alive.length===1&&t.kind!=='qual'){
       t.winner=t.alive[0]
-      if(t.kind==='world'&&w.coeff[country(t.winner)]!=null)w.coeff[country(t.winner)]+=2
+      if(t.kind==='world'&&!wide90(w)&&w.coeff[country(t.winner)]!=null)w.coeff[country(t.winner)]+=2
       final52(c,t,me,r)
       if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Trofeum zdobyte: '+t.name+' · +'+Math.round(prize*100)+' zł')}
     }
   }
   if(league&&t.round===t.rule90?.split?.after){
-    split90(t)
-    const part=t.parts90.findIndex(ids=>ids.includes(w.me))
-    if(part>=0)c.log.push('Podział tabeli · '+['Gracie w górnej szóstce. Zostało pięć kolejek.','Gracie w dolnej szóstce. Zostało pięć kolejek.'][part])
+    const d=w.events.indexOf(t),sister=t.rule90.split.merge?leagueEvents90(w).filter((e,i)=>leagues[i][1]===leagues[d][1]&&leagues[i][2]===leagues[d][2]):null
+    if(!sister)split90(t)
+    else if(sister.every(e=>e.round===e.rule90.split.after))merge90(c,...sister)
+    // Two groups that go on together are announced by the one the player stands in now.
+    for(const e of sister||[t]){
+      const part=e.parts90?.findIndex(ids=>ids.includes(w.me))??-1
+      if(part>=0)c.log.push('Podział tabeli · '+parted90(e,w.events.indexOf(e),part))
+    }
   }
   if(league&&t.round===rounds90(t)){
-    const table=order(t);t.winner=table[0]
+    const table=order(t);t.winner=t.lower90?null:table[0]
     const line=t.stats[w.me+'.0'],tier=leagues[w.events.indexOf(t)]?.[2]
     if(t.winner===w.me&&line)push52(c,{kind:'title',name:'Mistrzostwo · '+t.name,season:c.season,team:team(w.me),points:t.table[w.me][0],ahead:t.table[w.me][0]-t.table[table[1]][0],games:line[2],goals:line[0],assists:line[1],captain:!!r?.captain52,...(tier>1?{up:true}:{})})
   }
@@ -73066,7 +75060,7 @@ function resolve(c,r){
 function leaders(c,t){
   return Object.entries(t.stats).map(([key,[g,a,m,r,star,clean]])=>{
     const [club,id]=key.split('.').map(Number)
-    const weight=t.weighted?1+c.world.coeff[country(club)]/50:1
+    const weight=!t.weighted?1:wide90(c.world)?{1:2,5:1}[rank90(country(club))]??1.5:1+c.world.coeff[country(club)]/50
     return {...athlete(c,id),record:t.stats[key][6]??g,id,club,g:g*weight,a:a*weight,points:(g+a)*weight,m,r:r/m/10,star,clean}
   }).sort((a,b)=>b.g-a.g||b.a-a.a)
 }
@@ -73107,9 +75101,10 @@ function weights90(w){
   return level.map((v,d)=>leagues[d][1]<countries.length?1:Math.min(1,v/mean(level.filter((_,i)=>leagues[i][1]<countries.length&&leagues[i][2]===leagues[d][2]))))
 }
 function standings(t){return order(t)}
+const up95=(w,d)=>{const e=w.events[d];return e.rule90.split?.merge&&!e.parts90?0:Array.isArray(e.rule90.up)?0:e.rule90.up}
 function moves90(w,d){
   const feed=w.events.filter(e=>e.kind==='playoff'&&e.upper===d),rule=w.events[d]?.rule90,top=leagues[d][2]===1
-  if(rule)return {top,up:rule.up,drop:rule.down,sure:rule.down,risk:rule.down+feed.length}
+  if(rule)return {top,up:up95(w,d),drop:rule.down,sure:rule.down,risk:rule.down+seats90(w,d).filter(([,,danger])=>danger).length}
   const drop=feed.reduce((n,e)=>n+e.direct,0)
   return {top,up:w.events.find(e=>e.kind==='playoff'&&e.d===d)?.direct||0,drop,sure:drop+feed.filter(e=>e.four).length,risk:drop+feed.length}
 }
@@ -73119,10 +75114,12 @@ function zones90(w,d,table=standings(w.events[d])){
     const more=own?up+(own.four?4:1):0,edge=n-sure-feed.filter(e=>!e.four).length
     return table.map((_,i)=>i<up?'promote':i>=n-sure?'drop':i<more||i>=edge?'playoff':'')
   }
-  const able=table.filter(id=>!reserve90(id)),more=up+(own?.bar90?.places.length||0),rival=feed[0]?.bar90?.rival
+  const able=table.filter(id=>!reserve90(id)),{split}=w.events[d].rule90,seats=seats90(w,d)
+  if(split?.merge&&!w.events[d].parts90)return table.map((_,i)=>i<split.merge?'playoff':'')
+  const low=new Set(seats.filter(s=>!s[2]).map(s=>s[1])),high=new Set(seats.filter(s=>s[2]).map(s=>s[1]))
   return table.map((id,i)=>{
     const k=able.indexOf(id)
-    return k>=0&&k<up?'promote':i>=n-sure?'drop':k>=0&&k<more||i+1===rival?'playoff':''
+    return k>=0&&k<up?'promote':i>=n-sure?'drop':high.has(i+1)||low.has(k+1)?'playoff':''
   })
 }
 function scouting31(c){
@@ -73156,8 +75153,10 @@ function scouting31(c){
 function bidders31(c,scout){
   const w=c.world,clubs=[]
   ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me&&!reserve90(id))clubs.push({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]})})
+  // v95: the weakest league is a small shop window. Only a great prize takes a man further.
+  const small=wide90(w)&&rank90(country(w.me))===5&&scout.fame<2?clubs.filter(x=>x.power<=w.power[w.me]+12):clubs
   // v49: talks behind the scenes make bigger clubs look, never more than five points up.
-  return shortlist31(clubs,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me],fame:scout.fame})
+  return shortlist31(small,{reach:scout.reach+Math.min(5,(c.ev49?.pull||0)*.45),country:country(w.me),salt:c.season,ability:scout.ability,output:scout.output,own:w.power[w.me],fame:scout.fame})
 }
 function watchers31(c){
   if(!c.world||c.world.loan)return {scout:null,clubs:[]}
@@ -73167,7 +75166,7 @@ function watchers31(c){
 function renew35(c){
   const w=c.world
   if(w.loan)return
-  const now=Math.round(wage35({interest:reputation(c),power:w.power[w.me],star:starRating(c),age:c.age+1})*(w.role31?roles31[2].pay:1))
+  const now=Math.round(wage35({interest:reputation(c),power:w.power[w.me],star:starRating(c),age:c.age+1})*(w.role31?roles31[2].pay:1)*pay90(country(w.me)))
   if(now<=c.salary){
     // v54: from 32 on a new deal may be a smaller one.
     const less=cut54(now,c.salary,c.age+1)
@@ -73245,7 +75244,7 @@ function market(c,summer,only){
     const called=!loan&&id===call?.club,role=loan||id===home?0:Math.max(0,role31(power,ability,output,scout.fame)-Number(called))
     // The best player in the world is not paid like a junior any more.
     const deal={interest,power,star:starRating(c),age:scout.fame===3?Math.max(23,c.age):c.age}
-    const rate=wage35(deal)*roles31[role].pay
+    const rate=wage35(deal)*roles31[role].pay*pay90(country(id))
     const raise=!loan&&power>w.power[w.me]&&output>=45?Math.min(c.salary*(1.1+output*.002),rate*1.3):0
     const tip=loan?undefined:tipped.get(id),more={derby:1.35,far:3,sell:1.1}[tip]||1
     const years=1+Math.floor(rand(w)*3),salary=Math.max(2,Math.round(Math.max(rate,raise,tip==='far'?c.salary:0)*more))
@@ -73374,7 +75373,7 @@ function places22(w){
    const queue=weights.flatMap((n,j)=>Array(n).fill(ranking[j]))
    for(let j=0;j<slots;j++)places[queue[j]??ranking[j%ranking.length]][i]++
  }
- for(let n=countries.length;n<w.coeff.length;n++)places[n]=places90(n).slice()
+ for(let n=countries.length;n<w.coeff.length;n++)places[n]=(places90(n)||[0,0,0]).slice()
  return places
 }
 function europe22(w,top){
@@ -73394,17 +75393,82 @@ function europe22(w,top){
    }
    return ids
  })
+ return holders95(w,pools)
+}
+function holders95(w,pools){
  // Champions League and Europa League holders enter the top competition.
  // Exchange guest slots so the 108 entries stay unique even across relegation.
  const holders=w.events.filter(t=>t.kind==='world').map(t=>t.winner)
  for(const [club,target] of [[holders[0],0],[holders[1],0],[holders[2],1]]){
    if(club==null||pools.slice(0,target+1).some(ids=>ids.includes(club)))continue
-   const dest=pools[target],slot=dest.findLastIndex(id=>!isClub90(id,w)&&!holders.includes(id))
-   const source=pools.find(ids=>ids.includes(club))
-   if(source)source[source.indexOf(club)]=dest[slot]
-   dest[slot]=club
+   const source=pools.find(ids=>ids.includes(club)),guest=ids=>ids.findLastIndex(id=>!isClub90(id,w)&&!holders.includes(id))
+   // Without a guest the last one in moves over, and a league club goes on to the next cup.
+   const put=(id,k)=>{
+     const dest=pools[k],free=guest(dest),slot=free<0?dest.findLastIndex(x=>!holders.includes(x)):free,out=dest[slot]
+     if(source)source[source.indexOf(club)]=out
+     else if(free<0&&k<2)put(out,k+1)
+     dest[slot]=id
+   }
+   put(club,target)
  }
  return pools
+}
+const level95=[1,2,3,4,5,9,6,10,8,0,13,15,11,7,12,14,16,17]
+const ranking95=w=>range(lands.length).sort((a,b)=>w.coeff[b]-w.coeff[a]||level95.indexOf(a)-level95.indexOf(b))
+function year95(w){
+  const sum=lands.map(()=>0),clubs=lands.map(()=>new Set())
+  w.events.filter(t=>t.kind==='world').forEach((t,i)=>{
+    for(const id of t.ids){const n=country(id);if(n>=0)clubs[n].add(id)}
+    for(const [a,b,x,y] of t.games)for(const [id,g,h] of [[a,x,y],[b,y,x]]){const n=country(id);if(n>=0)sum[n]+=(g>h?2:g===h?1:0)*[1.6,1.2,1][i]}
+  })
+  w.year95=sum.map((v,n)=>Math.round(100*v/(clubs[n].size||1))/100)
+  // The ranking follows the last years: a country moves by one point at most.
+  const now=range(lands.length).sort((a,b)=>w.year95[b]-w.year95[a]||level95.indexOf(a)-level95.indexOf(b)),scale=w.coeff.slice().sort((a,b)=>b-a)
+  w.coeff=w.coeff.map((v,n)=>{const want=scale[now.indexOf(n)];return want>v+2?v+1:want<v-2?v-1:v})
+}
+function places95(w){
+  const list=ranking95(w),places=[]
+  list.forEach((n,k)=>places[n]=[k<4?4:k<5?3:k<6?2:k<9?1:0,k<6?2:k<17?1:0,k<6?1:k<9?2:1,k<4?0:1])
+  list.slice(0,9).sort((a,b)=>(w.year95?.[b]??0)-(w.year95?.[a]??0)||list.indexOf(a)-list.indexOf(b)).slice(0,2).forEach(n=>places[n][0]++)
+  return places
+}
+function europe95(w,top){
+  const places=places95(w),list=ranking95(w),taken=new Set(),pools=[[],[],[]]
+  const table=top.map(ids=>ids.filter(id=>!apart90(id)&&!reserve90(id))),put=(k,id)=>{pools[k].push(id);taken.add(id)}
+  const cup=n=>w.events.find(e=>e.kind==='cup'&&e.name==='Puchar kraju · '+lands[n])?.winner
+  const from=(ids,n)=>[...new Set(ids)].filter(id=>id!=null&&!taken.has(id)).slice(0,n)
+  // The clubs of countries without a league, in the order of this summer.
+  const abroad=europe.flatMap(([,ids])=>ids).filter(id=>!isClub90(id,w)).map(id=>[id,w.power[id]+rand(w)*8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
+  for(const n of list)for(const id of from(table[n],places[n][0]))put(0,id)
+  for(const id of from(abroad,3))put(0,id)
+  const seats=[[],[]]
+  for(const n of list)if(places[n][3]){const id=from(table[n],1)[0];seats[list.indexOf(n)>8?0:1].push(id);taken.add(id)}
+  for(const id of from(abroad,99)){
+    if(seats[0].length<12&&!seats[0].some(x=>teamData[x][3]===teamData[id][3]))seats[0].push(id)
+    else if(seats[1].length<6)seats[1].push(id)
+    else continue
+    taken.add(id)
+  }
+  // Two matches at each other's ground. The strongest meets the weakest.
+  const play=ids=>{
+    const sorted=ids.slice().sort((a,b)=>w.power[b]-w.power[a]||a-b),won=[],lost=[]
+    for(let i=0;i<sorted.length/2;i++){
+      const a=sorted[i],b=sorted[sorted.length-1-i],diff=poisson84(w,a,b,1)+poisson84(w,a,b,-1)-poisson84(w,b,a,1)-poisson84(w,b,a,-1)
+      const first=diff>0||!diff&&rand(w)<penalties31(strength(w,a),strength(w,b))
+      won.push(first?a:b);lost.push(first?b:a)
+    }
+    return [won,lost]
+  }
+  w.quali95=seats.flat()
+  const strong=seats[0].slice().sort((a,b)=>w.power[b]-w.power[a]||a-b),[through,out]=play(strong.slice(4))
+  out.forEach(id=>put(2,id))
+  for(const ids of [strong.slice(0,4).concat(through),seats[1]]){const [won,lost]=play(ids);won.forEach(id=>put(0,id));lost.forEach(id=>put(1,id))}
+  for(const n of list)for(const id of from([cup(n),...table[n]],places[n][1]))put(1,id)
+  for(const id of from(abroad,6))put(1,id)
+  // The last country of the ranking has its cup winner in the third cup.
+  for(const n of list)for(const id of from(places[n][1]?table[n]:[cup(n),...table[n]],places[n][2]))put(2,id)
+  for(const id of from(abroad,11))put(2,id)
+  return holders95(w,pools)
 }
 function europeStatus27(c,id){
  const w=c.world,summer=!!w.market?.summer
@@ -73426,23 +75490,55 @@ function objective22(c){
  return {label,progress,target:w.target22??Math.ceil(w.goal*ratio),reward:Math.max(5,Math.round(c.salary*2.5))}
 }
 function climb90(w,next){
-  leagueEvents90(w).forEach((e,d)=>{
-    if(!e.rule90||leagues[d][2]===1)return
-    const upper=upper90(d),n=e.rule90.up,high=order(w.events[upper]),bar=w.events.find(t=>t.bar90&&t.d===d)
-    const up=order(e).filter(id=>!reserve90(id)).slice(0,n),down=high.slice(high.length-n).reverse()
-    if(bar&&bar.winner!==bar.ids[0]){up.push(bar.winner);down.push(bar.ids[0])}
-    up.forEach((id,i)=>{
-      const a=next[d].indexOf(id),b=next[upper].indexOf(down[i])
-      next[d][a]=down[i];next[upper][b]=id
-    })
+  const swap=(up,down)=>up.forEach((id,i)=>{
+    const from=next.findIndex(ids=>ids.includes(id)),to=next.findIndex(ids=>ids.includes(down[i])),a=next[from].indexOf(id),b=next[to].indexOf(down[i])
+    next[from][a]=down[i];next[to][b]=id
+  })
+  const events=leagueEvents90(w),wide=wide90(w)
+  events.forEach((e,d)=>{
+    const [,n,level]=leagues[d]
+    // Every border once, from its first league below.
+    if(!e.rule90||level===1||leagues.findIndex(l=>l[1]===n&&l[2]===level)!==d)return
+    const lows=events.map((_,i)=>i).filter(i=>leagues[i][1]===n&&leagues[i][2]===level),upper=upper90(d),high=order(events[upper])
+    const up=lows.flatMap(i=>order(events[i]).filter(id=>!reserve90(id)).slice(0,events[i].rule90.up)),count=events[upper].rule90.down
+    const down=high.slice(high.length-count).reverse()
+    for(const t of w.events.filter(t=>t.bar90&&t.winner!=null)){
+      const {prize,seats}=t.bar90,above=t.ids[seats.findIndex(([l])=>l===upper)]
+      if(prize==='down'){if(t.d===upper)down.push(t.ids.find(id=>id!==t.winner))}
+      else if(lows.includes(t.d)){
+        if(prize==='up')up.push(t.winner)
+        else if(t.winner!==above){up.push(t.winner);down.push(above)}
+      }
+    }
+    swap(up,down)
+    // A first team that comes down into the league of its second team pushes it one level lower,
+    // and the best of those who went down stays.
+    if(wide&&level===3)for(const side of next[upper].filter(id=>next[upper].includes(parent90(id)))){
+      const stays=high.find(id=>down.includes(id)&&!next[upper].includes(id)&&!reserve90(id)&&id!==parent90(side))
+      if(stays!=null)swap([stays],[side])
+    }
+  })
+  if(wide)groups90(next)
+}
+function groups90(next){
+  leagues.forEach(([,n,level,first],d)=>{
+    if(level!==3||leagues[d+1]?.[1]!==n||leagues[d+1][2]!==3||axis90(first[0])==null)return
+    const all=next[d].concat(next[d+1]),west=new Set(all.slice().sort((a,b)=>axis90(a)-axis90(b)||a-b).slice(0,first.length))
+    next[d]=all.filter(id=>west.has(id));next[d+1]=all.filter(id=>!west.has(id))
   })
 }
 function finish(c){
   const w=c.world,d=division(w),t=w.events[d],place=order(t).indexOf(w.me)+1
   w.end=true
+  if(wide90(w))year95(w)
   const next=leagueEvents90(w).map(e=>order(e))
   const top=w.coeff.map((_,n)=>next[top90(n)].slice())
-  w.entries=europe22(w,top)
+  w.entries=wide90(w)?europe95(w,top):europe22(w,top)
+  if(wide90(w)){
+    const own=w.quali95.indexOf(w.me)
+    if(own>=0)c.log.push('Eliminacje do Ligi Elity · '+['Twój klub wszedł do Ligi Elity','Zagracie w Pucharze Kontynentu','Zagracie w Pucharze Odkrywców'][w.entries.findIndex(ids=>ids.includes(w.me))])
+    w.super95=w.events.filter(t=>t.kind==='world').slice(0,2).map(t=>t.winner)
+  }
   // The leagues of nations play every second year, so a season without them changes nothing.
   ladder84(w,tools83)
   for(const e of w.events.filter(e=>e.kind==='playoff'&&!e.bar90)){
@@ -73619,6 +75715,8 @@ function advance(c){
     delete w.loan
     w.divisions=w.next
     const saga=sagas40(c,tools40)
+    // A club that goes under may come from another part of the country.
+    if(wide90(w))groups90(w.divisions)
     if(!o)verdict40(c,tools40,false)
     if(w.call40&&w.call40.season<=c.season)delete w.call40
     for(const [d,ids] of w.divisions.entries())for(const id of ids)w.power[id]=homePower35(c,id,season31(id,w.power[id],leagues[d][1],leagues[d][2],rand(w),push40(w,id)))
@@ -73650,13 +75748,13 @@ function advance(c){
   return true
 }
 
-return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,leaguePairs90,draw27,groupPairs83,firstLeg83,camp83,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,europeStatus27,objective22,tools40,simulateAbsence,complete,advance}
+return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,target22,leaguePairs90,draw27,groupPairs83,firstLeg83,bars95,camp83,part95,place95,pause95,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,ranking95,places95,europeStatus27,objective22,groups90,tools40,simulateAbsence,complete,advance}
 })();
 modules.last63=(()=>{
 const {hash31} = modules.transfers31;
 const {art36:art63} = modules.panorama;
 const {team,info,leaguePairs90,upcoming,person63,groupPairs83,firstLeg83,bar90} = modules.world;
-const {enter90} = modules.lands90;
+const {enter90,step90} = modules.lands90;
 const {friendly83} = modules.tour83;
 const {ground50} = modules.side50;
 const {nobody90} = modules.finals88;
@@ -73754,7 +75852,7 @@ function ahead63(c,n=6){
   const back=k===t.round?t.first:k===t.round+1&&t.pairs?.length&&firstLeg83(t)?t.pairs:null
   const now=t.pairs?.length&&k===t.round?t.pairs:back?back.map(([a,b])=>[b,a]):t.kind==='league'?leaguePairs90(t,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))
   if(now&&!pair)continue
-  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null,...(pair?{}:t.kind==='league'?{wait90:'Podział tabeli'}:t.bar90?{wait90:bar90(t,Math.floor(k/t.bar90.legs))}:{}),...(pair&&ground50({t,me,opponent:pair.find(id=>id!==me),home:pair[0]===me,neutral88:k===t.round&&nobody90(t)})==='neutral'?{neutral88:true}:{})})
+  list.push({date,name:t.name,opponent:pair?.find(id=>id!==me),home:pair?pair[0]===me:null,...(pair?{}:t.kind==='league'?{wait90:'Podział tabeli'}:t.bar90?{wait90:bar90(t,step90(t,k).step)}:{}),...(pair&&ground50({t,me,opponent:pair.find(id=>id!==me),home:pair[0]===me,neutral88:k===t.round&&nobody90(t)})==='neutral'?{neutral88:true}:{})})
   if(list.length===n)break
  }
  return list
@@ -74584,7 +76682,7 @@ return {longest50,farGoal50,farPass50,far50,records27,medals27,split63,legacy27,
 })();
 modules.stakes38=(()=>{
 const {upcoming,standings,moves90} = modules.world;
-const {rounds90,reserve90} = modules.lands90;
+const {left90,reserve90,step90} = modules.lands90;
 const {classic88,derby88} = modules.rivals88;
 const derby38=derby88
 const kinds={
@@ -74606,8 +76704,11 @@ function stake38(c,f=c.world&&upcoming(c)){
  if(!f||f.opponent==null)return
  const {t,me,opponent}=f,w=c.world
  // v90: over two legs. The club from above can lose its league in every tie, the others win
- // theirs only in the last one.
- if(t.bar90)return {...pack('baraz'),text:me===t.ids[0]||t.alive.length===2?'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
+ // theirs only in the last one. v95: some last ones are a single match.
+ if(t.bar90){
+  const {step,legs}=step90(t),above=t.bar90.seats[t.ids.indexOf(me)]?.[0]===t.upper
+  return {...pack('baraz'),text:above||t.alive.length===2?legs<2?'Ten mecz decyduje, w której lidze zagracie za rok':'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
+ }
  if(t.kind==='playoff')return pack('baraz')
  if(t.real83&&t.kind==='qual'&&!t.friendly83&&t.round>=t.phase)return pack('kadra')
  if(t.kind!=='league'){
@@ -74619,7 +76720,7 @@ function stake38(c,f=c.world&&upcoming(c)){
  }
  if(derby38(me,opponent))return pack(classic88(me,opponent)?'klasyk':'derby')
  const order=standings(t),n=order.length,place=order.indexOf(me),rival=order.indexOf(opponent)
- const left=rounds90(t)-t.round,pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
+ const left=left90(t,me),pts=i=>t.table[order[i]]?.[0]??0,mine=pts(place)
  const {top,up,drop:danger}=moves90(w,w.events.indexOf(t))
  if(left<=6){
   const reach=left*2
@@ -75356,7 +77457,7 @@ function medals37(c,family){
 return {turn37,kin37,foreign37,stage37,stages37,traits37,people37,alone54,candidates37,trait37,courses37,times37,used37,pay37,spend37,rest37,nights37,lonely37,round37,split37,chains37,scenes37,id37,scene37,text37,act37,pick37,resolve37,farewell37,recall37,medals37}
 })();
 modules.record55=(()=>{
-const {leagues,rounds90,reserve90} = modules.lands90;
+const {leagues,rounds90,reserve90,left90,own95} = modules.lands90;
 const {hash31} = modules.transfers31;
 const {matchDay31} = modules.weather;
 const {leaders,division,team,worthOf88,moves90} = modules.world;
@@ -75377,14 +77478,20 @@ function season55(c){
 function fate55(w){
  const d=division(w),t=w.events[d]
  if(!t?.round)return {now:'',left:0,zone:false}
- const n=t.ids.length,left=rounds90(t)-t.round,mine=t.table[w.me][0],{top,up,sure,risk}=moves90(w,d)
+ const {split}=t.rule90||{},mine=t.table[w.me][0],left=left90(t,w.me)
+ // v95: nothing is certain while the points still wait to be halved, or two groups to meet.
+ if((split?.halve||split?.merge)&&!t.parts90)return {now:'',left,zone:false}
  // v90: after the split of a table nobody passes a club of the other part, whatever it wins.
- const part=id=>t.parts90?.findIndex(ids=>ids.includes(id))??0,here=part(w.me)
- const others=t.ids.filter(id=>id!==w.me).map(id=>({id,p:t.table[id][0]+(here-part(id))*999}))
- const reach=others.filter(({p})=>p+3*left>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
+ const part=id=>t.parts90?.findIndex(ids=>ids.includes(id))??0,here=part(w.me),beside=own95(t,here)&&here>0
+ let {top,up,sure,risk}=moves90(w,d)
+ // Groups side by side share the places at the bottom.
+ const ids=beside?t.parts90[here]:t.ids,n=ids.length
+ if(beside){const low=t.parts90.length-1;up=0;sure=Math.ceil(sure/low);risk=Math.ceil(risk/low)}
+ const others=ids.filter(id=>id!==w.me).map(id=>({id,p:t.table[id][0]+(here-part(id))*999}))
+ const reach=others.filter(({id,p})=>p+3*left90(t,id)>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
  const place=1+others.filter(({p})=>p>mine).length
  // Reserve sides never go up, so they are not in the way.
- const now=!reach?top?'mistrzostwo':'awans':others.filter(({id,p})=>!reserve90(id)&&p+3*left>=mine).length<up?'awans':
+ const now=!reach&&(top||up)?top?'mistrzostwo':'awans':up&&others.filter(({id,p})=>!reserve90(id)&&p+3*left90(t,id)>=mine).length<up?'awans':
   risk&&n-1-reach>=risk?'utrzymanie':sure&&gone>=n-sure?'spadek':''
  return {now,left,zone:risk>0&&place>n-risk,place,n}
 }
@@ -78775,7 +80882,7 @@ const {rest37,round37} = modules.kin37;
 const {register,scope,unavailableFor} = modules.health;
 const {guests83,short83} = modules.nations83;
 const {simulateAbsence,camp83,firstLeg83,nations,stage88} = modules.world;
-const {leagues,lands} = modules.lands90;
+const {board90,leagues,lands} = modules.lands90;
 const {matchDay31,placeOf31,climate} = modules.weather;
 const {recordRound,seasonEnd} = modules.league;
 const {storyRound,collect} = modules.stories;
@@ -78967,7 +81074,7 @@ function setup(c){
   const [v,p,t,w,f]=c.ability.map(x=>.38+x*.006)
   const codes=['POR','SOK','FAL','ISK','BÓR','ŚWI']
   const game=upcoming(c),place=game&&placeOn50(c,game)
-  const config=shopSetup(c,{away50:!!game&&(!game.home||!!game.neutral88)&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE','ACADEMIE','ACADEMY'][trial||!c.world?c.origin||0:leagues[division(c.world)][1]],skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
+  const config=shopSetup(c,{away50:!!game&&(!game.home||!!game.neutral88)&&!trial,wet50:!!place&&wetDay50(c,place),academy:['AKADEMIA','ACADEMY','ACADEMIA','ACCADEMIA','AKADEMIE','ACADÉMIE','ACADEMIE','ACADEMY'][trial||!c.world?c.origin||0:leagues[division(c.world)][1]]||board90(leagues[division(c.world)][1]),skin:c.skin,hair:c.hair,...sight48(c),round:c.week,season:c.season,rights:duties(c),teams:trial?['TEST','RYW']:[codes[c.club],codes[rival(c)]],
     brief43:!trial&&c.world?brief43(c):undefined,venue:trial?'training':c.season>=3&&c.archive?.some(a=>a.place===1)?'stadium':c.season>1||c.week%3===2?'town':'village',
     entry:!trial&&bench(c)?c.world?entry31(c):46:0,leftFoot:c.foot==='Lewa',workRate:c.rate||'medium',opponent:{defense:85},seed:c.seed,number:c.number,trial,limit:trial?4:bench(c)?2+Math.floor(c.ties[1]/20):Math.min(12,7+Math.floor(c.ties[1]/20)),
     fatigue:1-Math.min(100,c.energy+recovery(c))/100,skill:c.world?.59+c.form*.006+c.morale*.001:.54+c.form*.012+c.morale*.002,
@@ -80507,7 +82614,7 @@ function poster361(c,f,cfg,weather,date,cell,stake,art,brief='',speech=''){
   const played=league&&[a,b].some(id=>form(id))
   const [left,right]=sides361(a,b)
   const neutral=ground50(f)==='neutral'
-  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
+  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong style="--w:'+Math.max(4,...team(id).split(' ').map(x=>x.length))+'">'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'
@@ -80636,11 +82743,12 @@ const {packs63,proId63,shop63,shopPage63} = modules.shop63;
 const {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} = modules.stories;
 const {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} = modules.dare43;
 const {leaguePanel,transfer} = modules.league;
-const {leagues,lands,rounds90,newer90,ruleText90,reserve90,cups90} = modules.lands90;
+const {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90} = modules.lands90;
+const {ruleText90,legText95,split95,notes95,head95,rest95,winter95,cupText95,europe95,weaker95} = modules.rules95;
 const {read90,disk90} = modules.save90;
 const {names42,names80,names84} = modules.names42;
 const {summerPage40,chronicle40,coach40,styles40} = modules.world40;
-const {replan88,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} = modules.world;
+const {replan88,places95,ranking95,place95,part95,pause95,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} = modules.world;
 const {terms,eligibility,negotiate} = modules.contracts;
 const {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} = modules.lang44;
 const {contrast44,kit44} = modules.ease44;
@@ -81402,7 +83510,7 @@ function refreshBoards(){
   const extra=i-w.events.length,e=w.events[i]
   const k=metric+1
   const help=root.querySelector('.leagueHelp27')
-  if(help)help.hidden=e?.kind!=='league'||!!ruleText90[i]
+  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(i)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[i][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
@@ -81416,7 +83524,7 @@ function refreshBoards(){
     const mine=['national','qual'].includes(e.kind)?w.nation:w.me
     if(e.ids.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
-      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?(order.indexOf(mine)+1)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
+      const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?place95(e,mine)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
       html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))
       ahead93=ahead63Panel()
       ours=(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
@@ -81426,8 +83534,9 @@ function refreshBoards(){
     // v90: every round of a cup or of play-offs.
     const knock=['cup','playoff'].includes(e.kind)
     if(knock){
-      const cup=cups90.find(x=>x.name===e.name),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
-        cup?.late?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',e.bar90?ruleText90[e.d][1]+' Każda para gra mecz i rewanż.':''].filter(Boolean)
+      const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
+        cup?.late&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
+        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?e.bar90.prize==='down'?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
@@ -81436,43 +83545,44 @@ function refreshBoards(){
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
-      const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,i,ids):[]
+      const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,i,order):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll'+(ids.length<13?' whole91':'')+'"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
-      ids.map((id,j)=>{
+      (e.parts90?ids.slice().sort((a,b)=>part95(e,a)-part95(e,b)):ids).map((id,j,ids)=>{
         // A saved career gives null for a column nobody filled yet.
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[j]||''
-        const part=e.parts90&&j%6===0?'<tr class="part90"><th colspan="9">'+(j?'Dolna szóstka':'Górna szóstka')+'</th></tr>':''
-        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[e.parts90?order.indexOf(id):j]||''
+        const at=e.parts90?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(e.parts90.findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+head95(e,i,at)+'</th></tr>':''
+        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(e.parts90?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
-      const text=ruleText90[i],old=leagues[i][1]<6
+      const text=ruleText90(i),old=leagues[i][1]<6,wide=wide90(w)
       if(leagues[i][2]===1){
-        const [cl,el,co]=places22(w)[leagues[i][1]]
-        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc'))+row('Puchar Odkrywców',String(co))+'<p>'+(old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
+        const n=leagues[i][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
+        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
       const four=w.events.some(t=>t.four&&t.d===i)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'
       if(text){
-        html+='<p>'+text.join(' ')+(text[1]&&leagues[i][2]>1?' Każda para gra mecz i rewanż.':'')+'</p>'
+        html+='<p>'+[...text,legText95(i)].filter(Boolean).join(' ')+'</p>'+notes95(i).filter(s=>!s.includes('Liechtenstein')||e.ids.some(apart90)).map(s=>'<p>'+s+'</p>').join('')
         if(e.ids.some(reserve90))html+='<p>Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.</p>'
-        if(e.rule90?.split)html+='<p>'+(e.parts90?'Klub z dolnej szóstki nie wyprzedzi już górnej, nawet gdy zdobędzie więcej punktów.':'Po 33 kolejkach tabela dzieli się na dwie szóstki. Punkty zostają, a każdy klub gra jeszcze pięć meczów z rywalami ze swojej szóstki.')+'</p>'
+        if(e.rule90?.split){const list=split95(i)[e.parts90?'after':'before'];if(list.length)html+='<p>'+list.join(' ')+'</p>'}
+        if(winter95.codes.includes(code90(leagues[i][1]))&&pause95(w,i)>winter95.days)html+='<p>'+winter95.text+'</p>'
       }
-      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,i).drop?'<em>Spadek</em>':'')+'</p>'+(old?guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
+      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,i).drop?'<em>Spadek</em>':'')+'</p>'+(old||wide?guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
       html+=ahead93+'<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
-        const size=e.ids.length/2
-        const games=e.games.slice(size*k,size*(k+1))
-        const round=leaguePairs90(e,k)
+        const games=slice90(e,k)
+        // Two groups that met have other clubs than their first rounds.
+        const round=games.length?games.map(g=>g.slice(0,2)):leaguePairs90(e,k)
         // The opponents after the split are not known before it.
         if(!round)return k===e.rule90.split.after?'<p>'+(k+1)+'–'+rounds90(e)+' · Podział tabeli</p>':''
         const mine=round.find(p=>p.includes(w.me))
-        const preview=mine?' · '+team(mine.find(id=>id!==w.me))+(mine[0]===w.me?' (D)':' (W)'):''
+        const preview=mine?' · '+team(mine.find(id=>id!==w.me))+(mine[0]===w.me?' (D)':' (W)'):e.ids.includes(w.me)?' · '+rest95.row:''
         return '<details><summary>'+(k+1)+preview+'</summary>'+round.map(([a,b],j)=>row(team(a)+' – '+team(b),games[j]?games[j][2]+' : '+games[j][3]:'—')).join('')+'</details>'
       }).join('')+'</details>'
     }
@@ -82037,7 +84147,7 @@ function armband28(){
  <ellipse cx="22" cy="36" rx="23" ry="5" opacity=".42"/><ellipse cx="22.5" cy="4" rx="22.5" ry="4" fill="#573e0b" stroke="#ddad40"/><use href="#band" fill="url(#weave)"/><use href="#band" fill="url(#rib)"/><path d="M1 7Q20 14 44 7M2 31Q22 39 43 31" fill="none" stroke="#453314" stroke-width="1" stroke-dasharray="1.4 .6"/><path d="M29 17C19 7 11 28 22 29Q27 30 29 26" stroke="#121d2b" stroke-width="4" fill="none"/></g>`
 }
 const ballon33=()=>guide('Kto zdobywa Kryształową Piłkę?','Tylko ktoś, kto w tym sezonie wygrał Ligę Elity, mistrzostwa świata albo mistrzostwa swojego kontynentu. Spośród zwycięzców liczą się gole, asysty, oceny i siła ligi. Samo mistrzostwo kraju nie wystarczy.')+
-  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.'+(c.world?.divisions?.length<=21?'':' W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.'))
+  guide('Kto zostaje Piłkarzem roku?','Najlepszy zawodnik lig tego samego poziomu ze wszystkich krajów. Liczą się gole, asysty, oceny i poziom gwiazdy, a u bramkarzy czyste konta.'+(c.world?.divisions?.length<=21?'':' '+(wide90(c.world)?weaker95:'W Holandii i Szkocji te liczby ważą trochę mniej, bo kilka silnych klubów gra tam ze znacznie słabszymi.')))
 function trophyRoom28(){
  const w=c.world
  if(!w)return ''

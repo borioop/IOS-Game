@@ -6964,3 +6964,104 @@ Morale po wygranej|Morale dopo una vittoria
 Morale po porażce|Morale dopo un ko
 Kibice po wygranej|Tifosi dopo una vittoria
 Drużyna po wygranej|Squadra dopo una vittoria
+Liga Turecka|Lega Turca
+Liga Portugalska|Lega Portoghese
+Liga Belgijska|Lega Belga
+Liga Austriacka|Lega Austriaca
+Liga Szwajcarska|Lega Svizzera
+Liga Duńska|Lega Danese
+Liga Szwedzka|Lega Svedese
+Liga Norweska|Lega Norvegese
+Liga Rumuńska|Lega Rumena
+Liga Irlandzka|Lega Irlandese
+AKADEMİ|AKADEMİ
+AKADEMI|AKADEMI
+Antalya|Antalya
+Gaziantep|Gaziantep
+Oeiras pod Lizboną|Oeiras, vicino a Lisbona
+Leiria|Leiria
+Bruksela|Bruxelles
+Klagenfurt|Klagenfurt
+Berno|Berna
+Brøndby|Brøndby
+Esbjerg|Esbjerg
+Göteborg|Göteborg
+Cluj|Cluj
+Trzy ostatnie kluby spadają.|Le ultime tre retrocedono.
+Dwa pierwsze kluby awansują, cztery ostatnie spadają.|Le prime due salgono, le ultime quattro retrocedono.
+Pierwszy klub awansuje, dwa ostatnie spadają.|La prima sale, le ultime due retrocedono.
+Ostatni klub spada.|L’ultima retrocede.
+Miejsca 3–7 grają baraże, a ich zwycięzca też awansuje. Trzeci klub gra od razu w finale.|I posti 3–7 giocano gli spareggi e sale anche chi li vince. La terza va direttamente in finale.
+Miejsca 2–5 grają baraże, a ich zwycięzca też awansuje.|I posti 2–5 giocano gli spareggi e sale anche chi li vince.
+Pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Le sfide si giocano in andata e ritorno, la finale in gara secca e in campo neutro.
+Zaczynacie od finału baraży|Entrate in gioco nella finale degli spareggi
+Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.|La terzultima si gioca la salvezza in andata e ritorno contro la terza della serie inferiore.
+Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.|La terza si gioca la promozione in andata e ritorno contro la 16ª della massima serie.
+Awansują dwa pierwsze kluby grupy o awans.|Salgono le prime due del girone promozione.
+Trzeci klub grupy o awans gra dwumecz z 16. drużyną drugiej ligi.|La terza del girone promozione sfida in andata e ritorno la 16ª della seconda serie.
+Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.|Dopo 18 giornate le prime quattro di ogni girone formano il girone promozione e giocano altre 14 giornate.
+Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.|Le altre giocano ancora 10 giornate nel loro girone.
+Punkty zostają.|I punti restano.
+Grupa o awans|Girone promozione
+Gracie w grupie o awans. Zostało czternaście kolejek.|Siete nel girone promozione. Mancano quattordici giornate.
+Gracie dalej w swojej grupie. Zostało dziesięć kolejek.|Restate nel vostro girone. Mancano dieci giornate.
+W pucharze ligi grają tylko kluby z dwóch najwyższych lig.|In coppa di lega giocano solo i club delle prime due serie.
+Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.|Sei club entrano in coppa di lega dai quarti. Ha la precedenza chi gioca in Europa.
+Półfinały i finał pucharu ligi są w styczniu w Leirii.|Semifinali e finale di coppa di lega si giocano a gennaio a Leiria.
+W lidze gra 15 drużyn, więc w każdej kolejce jedna ma wolne.|Le squadre sono 15, quindi a ogni giornata una riposa.
+W tej kolejce macie wolne.|In questa giornata riposate.
+Wolna kolejka|Turno di riposo
+Pierwsza grupa to głównie kluby z Flandrii, druga z Walonii i Brukseli.|Nel primo girone giocano soprattutto club delle Fiandre, nel secondo club di Vallonia e Bruxelles.
+Po 22 kolejkach tabela dzieli się na dwie szóstki.|Dopo 22 giornate la classifica si divide in due gruppi da sei.
+Punkty zostają, a każdy klub gra jeszcze dziesięć meczów z rywalami ze swojej szóstki.|I punti restano e ogni club gioca altre dieci partite contro le squadre del suo gruppo.
+Gracie w górnej szóstce. Zostało dziesięć kolejek.|Siete tra le prime sei. Mancano dieci giornate.
+Gracie w dolnej szóstce. Zostało dziesięć kolejek.|Siete tra le ultime sei. Mancano dieci giornate.
+Przerwa zimowa|Sosta invernale
+Zimą ta liga ma długą przerwę.|In inverno questo campionato fa una lunga sosta.
+Ostatni klub spada, a przedostatni gra o utrzymanie dwumecz z drugim klubem niższej ligi.|L’ultima retrocede, la penultima si gioca la salvezza in andata e ritorno contro la seconda della serie inferiore.
+Drugi klub gra o awans dwumecz z przedostatnią drużyną najwyższej ligi.|La seconda si gioca la promozione in andata e ritorno contro la penultima della massima serie.
+Klub z Liechtensteinu nie gra w pucharze kraju.|Il club del Liechtenstein non gioca la coppa nazionale.
+Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.|Il club del Liechtenstein non può occupare un posto in Europa. Il posto va al club successivo.
+Trzeci i czwarty klub grają baraż, a zwycięzca mierzy się z 14. drużyną najwyższej ligi.|Terza e quarta giocano lo spareggio e chi vince sfida la 14ª della massima serie.
+Kluby z miejsc 13–14 grają o utrzymanie dwumecze z drugimi klubami obu grup trzeciej ligi.|I posti 13–14 si giocano la salvezza in andata e ritorno contro le seconde dei due gironi della terza serie.
+Drugi klub gra o awans dwumecz z 13. albo 14. drużyną drugiej ligi.|La seconda si gioca la promozione in andata e ritorno contro la 13ª o la 14ª della seconda serie.
+Miejsca 3–6 grają baraże, a ich zwycięzca mierzy się z 14. drużyną najwyższej ligi.|I posti 3–6 giocano gli spareggi e chi vince sfida la 14ª della massima serie.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży trzeciej ligi.|La terzultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della terza serie.
+Drugie kluby obu grup grają baraż, a zwycięzca mierzy się z 14. drużyną drugiej ligi.|Le seconde dei due gironi giocano lo spareggio e chi vince sfida la 14ª della seconda serie.
+Klub z miejsca 13 gra o utrzymanie dwumecz z czwartym klubem drugiej ligi, a klub z miejsca 14 z trzecim.|La 13ª si gioca la salvezza in andata e ritorno contro la quarta della seconda serie, la 14ª contro la terza.
+Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.|Dopo 30 giornate ogni club conserva metà dei punti, arrotondata per eccesso.
+Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.|Le prime sei giocano altre 10 giornate per il titolo, i posti 7–16 altre 9 per la salvezza.
+Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.|Le altre non possono più superare le prime sei, nemmeno con più punti.
+Grupa o utrzymanie|Girone salvezza
+Gracie w grupie o utrzymanie. Zostało dziewięć kolejek.|Siete nel girone salvezza. Mancano nove giornate.
+Każdy klub gra z każdym tylko raz.|Ogni club affronta gli altri una volta sola.
+Po 21 kolejkach tabela się dzieli. Pierwsza szóstka gra jeszcze 10 kolejek, a pozostałe kluby grają w dwóch grupach o utrzymanie jeszcze 7 kolejek.|Dopo 21 giornate la classifica si divide. Le prime sei giocano altre 10 giornate, le altre ancora 7 in due gironi salvezza.
+Z każdej grupy o utrzymanie spadają dwa ostatnie kluby.|Retrocedono le ultime due di ogni girone salvezza.
+Trzeci klub gra o awans dwumecz z 14. drużyną najwyższej ligi, a czwarty klub z 13. drużyną.|La terza si gioca la promozione in andata e ritorno contro la 14ª della massima serie, la quarta contro la 13ª.
+Szóste drużyny obu grup o utrzymanie grają dwumecz, a przegrany też spada.|Le seste dei due gironi salvezza si sfidano in andata e ritorno e retrocede anche chi perde.
+Gracie w grupie o utrzymanie. Zostało siedem kolejek.|Siete nel girone salvezza. Mancano sette giornate.
+Baraż o utrzymanie|Spareggio salvezza
+Trzecie kluby obu grup grają dwumecz, a zwycięzca też awansuje.|Le terze dei due gironi si sfidano in andata e ritorno e sale anche chi vince.
+Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.|Chi gioca in Europa entra in coppa nazionale dagli ottavi.
+Ostatni klub spada, a przedostatni gra o utrzymanie jeden mecz ze zwycięzcą baraży drugiej ligi.|L’ultima retrocede, la penultima si gioca la salvezza in gara secca contro chi vince gli spareggi della seconda serie.
+Miejsca 2–5 grają baraże, a ich zwycięzca mierzy się z przedostatnią drużyną najwyższej ligi.|I posti 2–5 giocano gli spareggi e chi vince sfida la penultima della massima serie.
+Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.|Le sfide si giocano in andata e ritorno, l’ultima in gara secca.
+Ostatni klub gra o utrzymanie dwumecz z pierwszym klubem trzeciej ligi.|L’ultima si gioca la salvezza in andata e ritorno contro la prima della terza serie.
+Pierwszy klub gra o awans dwumecz z ostatnią drużyną drugiej ligi.|La prima si gioca la promozione in andata e ritorno contro l’ultima della seconda serie.
+Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców, jeśli nie gra w Lidze Elity.|Chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori, se non gioca in Lega Élite.
+Prognoza według bieżącego rankingu.|Previsione in base al ranking attuale.
+Mistrz kraju walczy latem o miejsce w Lidze Elity.|In estate chi ha vinto il campionato si gioca un posto in Lega Élite.
+Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.|In estate il miglior club senza posto sicuro si gioca l’accesso alla Lega Élite.
+Jeśli przegra, zagra w niższym pucharze.|Se perde, va in una coppa inferiore.
+Twój klub wszedł do Ligi Elity|Il tuo club è entrato in Lega Élite
+Zagracie w Pucharze Kontynentu|Giocherete in Coppa Continentale
+Zagracie w Pucharze Odkrywców|Giocherete in Coppa degli Esploratori
+W słabszych ligach te liczby ważą mniej.|Nei campionati più deboli questi numeri pesano meno.
+Gdy pierwszy zespół spada do ligi swoich rezerw, rezerwy spadają niżej, a najlepszy ze spadających klubów zostaje.|Se una prima squadra retrocede nella lega della sua seconda squadra, anche questa retrocede e la migliore delle retrocesse si salva.
+Superpuchar Elity|Supercoppa Élite
+Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.|Chi vince la Lega Élite affronta in gara unica chi vince la Coppa Continentale.
+W grupie o awans każdy klub zaczyna od zera, a w pozostałych grupach punkty zostają.|Nel girone promozione tutti ripartono da zero, negli altri gironi i punti restano.
+Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.|A parità di punti sta davanti la squadra che non ha avuto l’arrotondamento.
+O awans|Per la promozione
+O utrzymanie|Per la salvezza
+Eliminacje do Ligi Elity|Qualificazioni alla Lega Élite

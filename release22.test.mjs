@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rookie,sign,settle,rehab22,resume} from './career.mjs'
 import {places22,europe22,objective22,accept,account,upcoming,division,variable22} from './world.mjs'
-import {lands,leagues} from './lands90.mjs'
+import {lands as lands18,leagues} from './lands90.mjs'
 import {check22,offer22,status22} from './promises22.mjs'
 import {chooseStory} from './stories.mjs'
 import {timeTogether} from './life.mjs'
@@ -14,6 +14,8 @@ function player(){
 }
 test('domestic cup winners have priority once and the six countries split 40 berths',()=>{
  const {world:w}=player()
+ // v95: a career of package 94 in its last summer: twenty-seven leagues, eight countries.
+ w.divisions.length=27;w.coeff.length=8;const lands=lands18.slice(0,8)
  // v90: a table of every country that has a league.
  const top=lands.map((n,i)=>w.divisions[leagues.findIndex(l=>l[1]===i&&l[2]===1)])
  const cup=w.events.find(e=>e.name==='Puchar kraju · Polska')

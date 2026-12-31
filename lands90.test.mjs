@@ -1,5 +1,6 @@
 // v90: leagues of the Netherlands and Scotland, and an engine that reads its rules from data.
 // node --test lands90.test.mjs
+import './lands90-one.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
@@ -7,7 +8,8 @@ import {readFileSync} from 'node:fs'
 import {load,play,begin,checker} from './bot90.mjs'
 import {teams,leagues as first21} from './season26.mjs'
 import {clubs90,plan90} from './clubs90.mjs'
-import {derbies90,leagues,lands,rules90,cups90,reserve90,isClub90,clubsOf90,leagueEvents90,places90,person90,player90,firstClub90,seatsOf90,enter90,rounds90,world90,newer90,tongue90,ruleText90} from './lands90.mjs'
+import {derbies90,leagues,lands,rules90,cups90,reserve90,isClub90,clubsOf90,leagueEvents90,places90,person90,player90,firstClub90,seatsOf90,enter90,rounds90,world90,newer90,tongue90,bars90} from './lands90.mjs'
+import {ruleText90} from './rules95.mjs'
 import {teamData,pairs,leaguePairs90,standings,athlete,team,academy,weights90,selection,upcoming,info,moves90,ladder90,bye90,firstLeg83} from './world.mjs'
 import {final88,hosted90,nobody90,arena88} from './finals88.mjs'
 import {courses37,foreign37,lonely37,times37,spend37} from './kin37.mjs'
@@ -53,15 +55,15 @@ test('v90: no two clubs of a country share their names, and no team has a surnam
  }
 })
 test('v90: the clubs fit the plan and every ladder closes',()=>{
- for(const p of plan90){
+ for(const p of plan90.slice(0,2)){
   const size=l=>l.ids.length,[three,two,one]=p.leagues
   assert.equal(new Set(p.leagues.flatMap(l=>l.ids)).size,p.leagues.reduce((n,l)=>n+size(l),0))
   for(const l of p.leagues)assert.equal((l.rule.split?l.rule.split.after:l.rule.rounds??2*(size(l)-1))%(size(l)-1),0,l.name)
   assert.equal(three.rule.up,two.rule.down);assert.equal(two.rule.up,one.rule.down)
-  for(const [low,high] of [[three,two],[two,one]])if(low.rule.bar){
-   const b=low.rule.bar;assert.equal(b.places[0],low.rule.up+1);assert.equal(b.rival,size(high)-high.rule.down);assert.equal(b.seed.length,b.places.length+1)
+  for(const [low,high] of [[three,two],[two,one]])for(const b of bars90.filter(b=>leagues[b.d][0]===low.name)){
+   const own=b.seats.filter(([l])=>l===b.d).map(s=>s[1]).sort((x,y)=>x-y);assert.equal(own[0],low.rule.up+1);assert.deepEqual(b.seats.filter(([l])=>l===b.upper).map(s=>s[1]),[size(high)-high.rule.down])
    // Every step takes out half of those who play.
-   let left=b.seed.length;for(const [i,n] of b.play.entries()){assert.ok(n<=left);left-=n/2}assert.equal(left,1)
+   let left=b.seats.length;for(const [i,n] of b.play.entries()){assert.ok(n<=left);left-=n/2}assert.equal(left,1)
   }
   assert.ok(p.reserves.every(id=>/ II$/.test(teamData[id][0])));assert.ok(!one.ids.some(reserve90))
  }
@@ -151,7 +153,7 @@ test('v90: a running career ends its season as begun and gets the two countries 
 })
 test('v90: a save of a newer game stays closed, on the phone and in the cloud',async()=>{
  const c=structuredClone(old);assert.equal(newer90(c),false);c.world.version=3;assert.equal(newer90(c),false)
- const future=structuredClone(old);future.world.version=5;assert.equal(newer90(future),true)
+ const future=structuredClone(old);future.world.version=6;assert.equal(newer90(future),true)
  assert.match(save361(2,null,false,'#fff',true),/Zapis z nowszej wersji gry.*Zaktualizuj grę/);assert.doesNotMatch(save361(2,null,false,'#fff'),/nowszej/)
  // One cloud, phones with this game, and what package 88 does with a text it gets.
  const cells=new Map(),phone=device=>{
@@ -169,9 +171,9 @@ test('v90: a save of a newer game stays closed, on the phone and in the cloud',a
  const two=JSON.stringify(old);cells.set('career.1',{head:JSON.stringify({sum:sum57(two),at:9e15,name:old.name,number:old.number,season:9,played:9999,goals:1}),text:two})
  await b.cloud.news();assert.equal(b.disk.get('k1'),three);assert.ok(b.cloud.state.asks[1])
  // A game of the future has been here: this one leaves the copy and its own save alone.
- const later=JSON.stringify(future);cells.set('career.1',{head:JSON.stringify({sum:sum57(later),at:9e15,v:5,name:'X',number:1,season:9,played:9999,goals:1}),text:seal90(later,5)})
+ const later=JSON.stringify(future);cells.set('career.1',{head:JSON.stringify({sum:sum57(later),at:9e15,v:6,name:'X',number:1,season:9,played:9999,goals:1}),text:seal90(later,6)})
  a.disk.set('k1',JSON.stringify({...c,cash:c.cash+1}));await a.cloud.news()
- assert.equal(cells.get('career.1').text,seal90(later,5));assert.equal(JSON.parse(a.disk.get('k1')).cash,c.cash+1);assert.deepEqual([a.cloud.state.newer,a.cloud.state.asks],[{1:true},{}])
+ assert.equal(cells.get('career.1').text,seal90(later,6));assert.equal(JSON.parse(a.disk.get('k1')).cash,c.cash+1);assert.deepEqual([a.cloud.state.newer,a.cloud.state.asks],[{1:true},{}])
  const empty=phone('new');await empty.cloud.start();assert.equal(empty.disk.get('k1'),undefined)
  // A newer save on the disk is neither sent nor replaced.
  const d=phone('back');d.disk.set('k2',later);await d.cloud.start();assert.equal(cells.has('career.2'),false);assert.equal(d.disk.get('k2'),later)
@@ -243,7 +245,7 @@ test('v90: small leagues: the red zone, the coach and the national team follow t
  const fate=(d,off)=>{
   const ids=leagues[d][3],me=ids[4],order=ids.filter(id=>id!==me);order.splice(4+off,0,me)
   const power=[];ids.forEach((id,i)=>{power[id]=90-i})
-  const k={season:2,ties:[50,50,50],log:[],world:{me,power,divisions:leagues.map(l=>l[3]),coach40:{club:me,name:'X',style:0,since:1},events:[{kind:'league',ids,...(rules90[d].bar||d>20?{rule90:rules90[d]}:{})}]}}
+  const k={season:2,ties:[50,50,50],log:[],world:{me,power,divisions:leagues.map(l=>l[3]),coach40:{club:me,name:'X',style:0,since:1},events:[{kind:'league',ids,...(d>20?{rule90:rules90[d]}:{})}]}}
   return verdict40(k,{table:()=>order,rand:()=>.5,person:()=>'Y',team})
  }
  assert.deepEqual([[25,3],[26,3],[22,3],[5,3],[22,5],[5,5]].map(x=>fate(...x)),['zwolniony','zwolniony',undefined,undefined,'zwolniony','zwolniony'])
@@ -295,14 +297,14 @@ test('v90: the page of the competitions: the rounds of cups and play-offs, byes 
  assert.ok(names.size>=2,[...names].join());for(const x of stakes)assert.ok(['Od tego dwumeczu zależy, w której lidze zagracie za rok','Mecz i rewanż. Zwycięzca dwumeczu gra dalej'].includes(x))
 })
 test('v90: the words under a table say what its rule does',()=>{
- assert.deepEqual(Object.keys(ruleText90).map(Number),[21,22,23,24,25,26])
+ assert.equal(ruleText90(20),undefined)
  for(const d of [21,22,23,24,25,26]){
-  const r=rules90[d],[plain,bar='',extra='']=ruleText90[d],all=[plain,bar,extra].join(' '),above=leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1),below=leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]+1),size=leagues[d][3].length
+  const r=rules90[d],[plain,bar='',extra='']=ruleText90(d),ties=bars90.find(b=>b.d===d),all=[plain,bar,extra].join(' '),above=leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1),below=leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]+1),size=leagues[d][3].length
   assert.equal(/Dwa pierwsze kluby awansują/.test(plain),r.up===2,leagues[d][0]);assert.equal(/Pierwszy klub awansuje/.test(plain),r.up===1)
   assert.equal(/ostatnie spadają|Dwa ostatnie kluby spadają/.test(plain),r.down===2);assert.equal(/ostatni spada|Ostatni klub spada/.test(plain),r.down===1);assert.equal(/nikt nie spada/.test(plain),!r.down)
-  if(r.bar){assert.ok(bar.includes('Miejsca '+r.bar.places[0]+'–'+r.bar.places.at(-1)),bar);assert.equal(r.bar.rival,leagues[above][3].length-rules90[above].down,'the club above the relegated ones')}
+  if(ties){const own=ties.seats.filter(([l])=>l===d).map(s=>s[1]).sort((x,y)=>x-y);assert.ok(bar.includes('Miejsca '+own[0]+'–'+own.at(-1)),bar);assert.equal(ties.seats.find(([l])=>l===above)[1],leagues[above][3].length-rules90[above].down,'the club above the relegated ones')}
   // The league above tells the same story from the other side.
-  if(below>=0&&rules90[below].bar)assert.ok(/przedostatni|Trzeci klub od końca|Przedostatni/.test(all),all);assert.ok(size-r.down>0)
+  if(below>=0&&bars90.some(b=>b.d===below))assert.ok(/przedostatni|Trzeci klub od końca|Przedostatni/.test(all),all);assert.ok(size-r.down>0)
  }
 })
 test('v90: two clubs of one city have different letters on the scoreboard',()=>{

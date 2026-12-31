@@ -6935,6 +6935,107 @@ Moral tras ganar
 Moral tras perder
 Afición tras ganar
 Equipo tras ganar
+Liga Turca
+Liga Portuguesa
+Liga Belga
+Liga Austriaca
+Liga Suiza
+Liga Danesa
+Liga Sueca
+Liga Noruega
+Liga Rumana
+Liga Irlandesa
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, cerca de Lisboa
+Leiria
+Bruselas
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Gotemburgo
+Cluj
+Los tres últimos descienden.
+Ascienden los dos primeros y descienden los cuatro últimos.
+Asciende el primero y descienden los dos últimos.
+El último desciende.
+Los puestos 3–7 juegan el playoff y el ganador también asciende. El tercero va directo a la final.
+Los puestos 2–5 juegan el playoff y el ganador también asciende.
+Los cruces se juegan a ida y vuelta, y la final, a partido único en campo neutral.
+Tu equipo entra en la final del playoff
+El antepenúltimo se juega la permanencia a ida y vuelta contra el tercero de la categoría inferior.
+El tercero se juega el ascenso a ida y vuelta contra el 16.º de primera.
+Ascienden los dos primeros del grupo de ascenso.
+El tercero del grupo de ascenso juega a ida y vuelta contra el 16.º de segunda.
+Tras 18 jornadas, los cuatro primeros de cada grupo forman el grupo de ascenso y juegan otras 14 jornadas.
+Los demás juegan otras 10 jornadas en su grupo.
+Los puntos se conservan.
+Grupo de ascenso
+Tu equipo está en el grupo de ascenso. Quedan catorce jornadas.
+Tu equipo sigue en su grupo. Quedan diez jornadas.
+En la copa de la liga solo juegan los clubes de primera y segunda.
+Seis clubes entran en la copa de la liga en cuartos. Tienen prioridad los que juegan en Europa.
+Las semifinales y la final de la copa de la liga se juegan en enero en Leiria.
+En la liga hay 15 equipos, así que en cada jornada descansa uno.
+Tu equipo descansa en esta jornada.
+Jornada de descanso
+El primer grupo reúne sobre todo a clubes de Flandes y el segundo, a los de Valonia y Bruselas.
+Tras 22 jornadas, la tabla se divide en dos grupos de seis.
+Los puntos se conservan y cada club juega diez partidos más contra los rivales de su grupo.
+Tu equipo está entre los seis primeros. Quedan diez jornadas.
+Tu equipo está entre los seis últimos. Quedan diez jornadas.
+Parón invernal
+Esta liga tiene un parón largo en invierno.
+El último desciende y el penúltimo se juega la permanencia a ida y vuelta contra el segundo de la categoría inferior.
+El segundo se juega el ascenso a ida y vuelta contra el penúltimo de primera.
+El club de Liechtenstein no juega la copa nacional.
+El club de Liechtenstein no puede ocupar plaza europea. La plaza pasa al siguiente club.
+El tercero y el cuarto juegan el playoff y el ganador se mide al 14.º de primera.
+Los puestos 13–14 se juegan la permanencia a ida y vuelta contra los segundos de los dos grupos de tercera.
+El segundo se juega el ascenso a ida y vuelta contra el 13.º o el 14.º de segunda.
+Los puestos 3–6 juegan el playoff y el ganador se mide al 14.º de primera.
+El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del playoff de tercera.
+Los segundos de los dos grupos juegan el playoff y el ganador se mide al 14.º de segunda.
+El 13.º se juega la permanencia a ida y vuelta contra el cuarto de segunda, y el 14.º, contra el tercero.
+Tras 30 jornadas, cada club conserva la mitad de sus puntos, redondeada hacia arriba.
+Los seis primeros juegan otras 10 jornadas por el título y los puestos 7–16, otras 9 por la permanencia.
+Los demás clubes ya no pueden adelantar a los seis primeros, ni siquiera con más puntos.
+Grupo de permanencia
+Tu equipo está en el grupo de permanencia. Quedan nueve jornadas.
+Todos se enfrentan entre sí una sola vez.
+Tras 21 jornadas, la tabla se divide. Los seis primeros juegan otras 10 jornadas y los demás, otras 7 en dos grupos de permanencia.
+Descienden los dos últimos de cada grupo de permanencia.
+El tercero se juega el ascenso a ida y vuelta contra el 14.º de primera, y el cuarto, contra el 13.º.
+Los sextos de los dos grupos de permanencia se enfrentan a ida y vuelta, y el perdedor también desciende.
+Tu equipo está en el grupo de permanencia. Quedan siete jornadas.
+Playoff por la permanencia
+Los terceros de los dos grupos se enfrentan a ida y vuelta, y el ganador también asciende.
+Los clubes que juegan en Europa entran en la copa nacional en octavos.
+El último desciende y el penúltimo se juega la permanencia a partido único contra el ganador del playoff de segunda.
+Los puestos 2–5 juegan el playoff y el ganador se mide al penúltimo de primera.
+Los cruces se juegan a ida y vuelta, y el último, a partido único.
+El último se juega la permanencia a ida y vuelta contra el campeón de tercera.
+El campeón se juega el ascenso a ida y vuelta contra el último de segunda.
+El campeón de la copa nacional tiene prioridad para la Copa de los Descubridores si no juega la Liga Élite.
+Previsión según el ranking actual.
+El campeón de liga lucha en verano por una plaza en la Liga Élite.
+El mejor club sin plaza segura lucha en verano por entrar en la Liga Élite.
+Si pierde, jugará una copa inferior.
+Tu club ha entrado en la Liga Élite
+Tu equipo jugará la Copa Continental
+Tu equipo jugará la Copa de los Descubridores
+En las ligas más flojas estos números pesan menos.
+Si un primer equipo baja a la liga de su filial, el filial también desciende y se salva el mejor de los descendidos.
+Supercopa Élite
+El campeón de la Liga Élite juega un partido contra el campeón de la Copa Continental.
+En el grupo de ascenso todos empiezan de cero, y en los demás grupos se conservan los puntos.
+En caso de empate a puntos, queda por delante el club al que no se le redondearon hacia arriba.
+Por el ascenso
+Por la permanencia
+Clasificación para la Liga Élite
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13972,6 +14073,107 @@ Moral após vitória
 Moral após derrota
 Torcida após vitória
 Time após vitória
+Liga Turca
+Liga Portuguesa
+Liga Belga
+Liga Austríaca
+Liga Suíça
+Liga Dinamarquesa
+Liga Sueca
+Liga Norueguesa
+Liga Romena
+Liga Irlandesa
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, perto de Lisboa
+Leiria
+Bruxelas
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Gotemburgo
+Cluj
+Os três últimos são rebaixados.
+Os dois primeiros sobem, e os quatro últimos caem.
+O primeiro sobe, e os dois últimos caem.
+O último é rebaixado.
+Do 3º ao 7º jogam a repescagem, e o vencedor também sobe. O terceiro vai direto para a final.
+Do 2º ao 5º jogam a repescagem, e o vencedor também sobe.
+Os confrontos têm ida e volta, e a final é em jogo único, em campo neutro.
+Seu time entra na final da repescagem
+O antepenúltimo decide a permanência em ida e volta contra o terceiro da divisão de baixo.
+O terceiro decide o acesso em ida e volta contra o 16º da primeira divisão.
+Os dois primeiros do grupo do acesso sobem.
+O terceiro do grupo do acesso enfrenta em ida e volta o 16º da segunda divisão.
+Após 18 rodadas, os quatro primeiros de cada grupo formam o grupo do acesso e jogam mais 14 rodadas.
+Os demais clubes jogam mais 10 rodadas no próprio grupo.
+Os pontos são mantidos.
+Grupo do acesso
+Seu time está no grupo do acesso. Faltam catorze rodadas.
+Seu time segue no mesmo grupo. Faltam dez rodadas.
+Só os clubes das duas primeiras divisões jogam a copa da liga.
+Seis clubes entram na copa da liga nas quartas. Quem joga na Europa tem prioridade.
+As semifinais e a final da copa da liga são em janeiro, em Leiria.
+A liga tem 15 times, então um folga em cada rodada.
+Seu time folga nesta rodada.
+Rodada de folga
+O primeiro grupo tem principalmente clubes de Flandres, e o segundo, da Valônia e de Bruxelas.
+Após 22 rodadas, a tabela se divide em dois grupos de seis.
+Os pontos são mantidos, e cada clube faz mais dez jogos contra os rivais do seu grupo.
+Seu time está entre os seis primeiros. Faltam dez rodadas.
+Seu time está entre os seis últimos. Faltam dez rodadas.
+Pausa de inverno
+Esta liga faz uma longa pausa no inverno.
+O último cai, e o penúltimo decide a permanência em ida e volta contra o vice da divisão de baixo.
+O vice decide o acesso em ida e volta contra o penúltimo da primeira divisão.
+O clube de Liechtenstein não joga a copa nacional.
+O clube de Liechtenstein não pode ocupar vaga europeia. Ela passa para o clube seguinte.
+O terceiro e o quarto jogam a repescagem, e o vencedor enfrenta o 14º da primeira divisão.
+O 13º e o 14º decidem a permanência em ida e volta contra os vices dos dois grupos da terceira divisão.
+O vice decide o acesso em ida e volta contra o 13º ou o 14º da segunda divisão.
+Do 3º ao 6º jogam a repescagem, e o vencedor enfrenta o 14º da primeira divisão.
+O antepenúltimo decide a permanência em ida e volta contra o vencedor da repescagem da terceira divisão.
+Os vices dos dois grupos jogam a repescagem, e o vencedor enfrenta o 14º da segunda divisão.
+O 13º decide a permanência em ida e volta contra o quarto da segunda divisão, e o 14º, contra o terceiro.
+Após 30 rodadas, cada clube fica com metade dos pontos, arredondada para cima.
+Os seis primeiros jogam mais 10 rodadas pelo título, e os times do 7º ao 16º, mais 9 pela permanência.
+Os demais clubes não podem mais passar os seis primeiros, nem com mais pontos.
+Grupo da permanência
+Seu time está no grupo da permanência. Faltam nove rodadas.
+Todos jogam contra todos em turno único.
+Após 21 rodadas, a tabela se divide. Os seis primeiros jogam mais 10 rodadas, e os demais, mais 7 em dois grupos da permanência.
+Os dois últimos de cada grupo da permanência são rebaixados.
+O terceiro decide o acesso em ida e volta contra o 14º da primeira divisão, e o quarto, contra o 13º.
+Os sextos dos dois grupos da permanência se enfrentam em ida e volta, e quem perder também cai.
+Seu time está no grupo da permanência. Faltam sete rodadas.
+Repescagem contra a queda
+Os terceiros dos dois grupos se enfrentam em ida e volta, e o vencedor também sobe.
+Os clubes que jogam na Europa entram na copa nacional nas oitavas.
+O último cai, e o penúltimo decide a permanência em jogo único contra o vencedor da repescagem da segunda divisão.
+Do 2º ao 5º jogam a repescagem, e o vencedor enfrenta o penúltimo da primeira divisão.
+Os confrontos têm ida e volta, e o último é em jogo único.
+O último decide a permanência em ida e volta contra o campeão da terceira divisão.
+O campeão decide o acesso em ida e volta contra o último da segunda divisão.
+O campeão da copa nacional tem prioridade na Copa dos Descobridores, se não estiver na Liga de Elite.
+Previsão pelo ranking atual.
+O campeão nacional briga no verão por uma vaga na Liga de Elite.
+O melhor clube sem vaga garantida briga no verão por um lugar na Liga de Elite.
+Se perder, vai para uma copa inferior.
+Seu clube entrou na Liga de Elite
+Seu time vai jogar a Copa Continental
+Seu time vai jogar a Copa dos Descobridores
+Em ligas mais fracas, esses números pesam menos.
+Quando um time principal cai para a liga do seu time B, o time B também cai, e o melhor dos rebaixados se salva.
+Supercopa de Elite
+O campeão da Liga de Elite faz um jogo único contra o campeão da Copa Continental.
+No grupo do acesso todos começam do zero, e nos outros grupos os pontos são mantidos.
+Em caso de empate em pontos, fica à frente o clube que não teve os pontos arredondados.
+Pelo acesso
+Pela permanência
+Eliminatórias da Liga de Elite
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21004,6 +21206,107 @@ Moral nach Sieg
 Moral nach Niederlage
 Fans nach Sieg
 Team nach Sieg
+Türkische Liga
+Portugiesische Liga
+Belgische Liga
+Österreichische Liga
+Schweizer Liga
+Dänische Liga
+Schwedische Liga
+Norwegische Liga
+Rumänische Liga
+Irische Liga
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras bei Lissabon
+Leiria
+Brüssel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Die letzten drei steigen ab.
+Die ersten beiden steigen auf, die letzten vier ab.
+Der Erste steigt auf, die letzten beiden steigen ab.
+Der Letzte steigt ab.
+Die Plätze 3–7 spielen Play-offs, der Sieger steigt ebenfalls auf. Der Dritte steht direkt im Finale.
+Die Plätze 2–5 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Die Duelle gehen über Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Ihr steigt im Play-off-Finale ein
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Dritten der nächsttieferen Liga um den Klassenerhalt.
+Der Dritte spielt in Hin- und Rückspiel gegen den 16. der ersten Liga um den Aufstieg.
+Die ersten beiden der Aufstiegsgruppe steigen auf.
+Der Dritte der Aufstiegsgruppe spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga.
+Nach 18 Spieltagen bilden die ersten vier jeder Gruppe die Aufstiegsgruppe und spielen noch 14 Spieltage.
+Die übrigen Vereine spielen in ihrer Gruppe noch 10 Spieltage.
+Die Punkte bleiben erhalten.
+Aufstiegsgruppe
+Ihr seid in der Aufstiegsgruppe. Noch vierzehn Spieltage.
+Ihr bleibt in eurer Gruppe. Noch zehn Spieltage.
+Im Ligapokal spielen nur Vereine aus den beiden höchsten Ligen.
+Sechs Vereine steigen im Ligapokal erst im Viertelfinale ein. Vorrang haben die Europapokal-Teilnehmer.
+Die Halbfinals und das Finale des Ligapokals finden im Januar in Leiria statt.
+In der Liga spielen 15 Mannschaften, deshalb ist an jedem Spieltag eine spielfrei.
+An diesem Spieltag seid ihr spielfrei.
+Spielfrei
+In der ersten Gruppe spielen vor allem Vereine aus Flandern, in der zweiten aus der Wallonie und Brüssel.
+Nach 22 Spieltagen wird die Tabelle in zwei Hälften geteilt.
+Die Punkte bleiben erhalten, und jeder Verein hat noch zehn Spiele gegen die Gegner aus seiner Hälfte.
+Ihr seid unter den ersten sechs. Noch zehn Spieltage.
+Ihr seid in der unteren Hälfte. Noch zehn Spieltage.
+Winterpause
+Im Winter macht diese Liga eine lange Pause.
+Der Letzte steigt ab, der Vorletzte spielt in Hin- und Rückspiel gegen den Zweiten der nächsttieferen Liga um den Klassenerhalt.
+Der Zweite spielt in Hin- und Rückspiel gegen den Vorletzten der ersten Liga um den Aufstieg.
+Der Verein aus Liechtenstein spielt nicht im Landespokal.
+Der Verein aus Liechtenstein bekommt keinen Europapokalplatz. Den erhält der nächste Verein.
+Der Dritte und der Vierte spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Die Plätze 13–14 spielen in Hin- und Rückspiel gegen die Zweiten der beiden Drittligagruppen um den Klassenerhalt.
+Der Zweite spielt in Hin- und Rückspiel gegen den 13. oder 14. der zweiten Liga um den Aufstieg.
+Die Plätze 3–6 spielen Play-offs, der Sieger trifft auf den 14. der ersten Liga.
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der dritten Liga um den Klassenerhalt.
+Die Zweiten beider Gruppen spielen Play-offs, der Sieger trifft auf den 14. der zweiten Liga.
+Um den Klassenerhalt spielt der 13. in Hin- und Rückspiel gegen den Vierten der zweiten Liga, der 14. gegen den Dritten.
+Nach 30 Spieltagen behält jeder Verein die Hälfte seiner Punkte, aufgerundet.
+Die ersten sechs spielen noch 10 Spieltage um den Titel, die Plätze 7–16 noch 9 Spieltage um den Klassenerhalt.
+Wer nicht zu den ersten sechs gehört, kann sie nicht mehr überholen, auch nicht mit mehr Punkten.
+Abstiegsgruppe
+Ihr seid in der Abstiegsgruppe. Noch neun Spieltage.
+Jeder spielt nur einmal gegen jeden.
+Nach 21 Spieltagen wird die Tabelle geteilt. Die ersten sechs spielen noch 10 Spieltage, die übrigen Vereine in zwei Abstiegsgruppen noch 7.
+Aus jeder Abstiegsgruppe steigen die letzten beiden ab.
+Um den Aufstieg spielt der Dritte in Hin- und Rückspiel gegen den 14. der ersten Liga, der Vierte gegen den 13.
+Die Sechsten beider Abstiegsgruppen spielen in Hin- und Rückspiel gegeneinander, der Verlierer steigt ebenfalls ab.
+Ihr seid in der Abstiegsgruppe. Noch sieben Spieltage.
+Abstiegs-Play-off
+Die Dritten beider Gruppen spielen in Hin- und Rückspiel gegeneinander, der Sieger steigt ebenfalls auf.
+Europapokal-Teilnehmer steigen im Landespokal im Achtelfinale ein.
+Der Letzte steigt ab, der Vorletzte spielt in einem einzigen Spiel gegen den Play-off-Sieger der zweiten Liga um den Klassenerhalt.
+Die Plätze 2–5 spielen Play-offs, der Sieger trifft auf den Vorletzten der ersten Liga.
+Die Duelle gehen über Hin- und Rückspiel, am Ende entscheidet ein einziges Spiel.
+Der Letzte spielt in Hin- und Rückspiel gegen den Ersten der dritten Liga um den Klassenerhalt.
+Der Erste spielt in Hin- und Rückspiel gegen den Letzten der zweiten Liga um den Aufstieg.
+Der Landespokalsieger hat Vorrang im Entdeckerpokal, wenn er nicht in der Elite-Liga spielt.
+Prognose nach aktuellem Ranking.
+Der Meister kämpft im Sommer um einen Platz in der Elite-Liga.
+Der beste Verein ohne sicheren Platz kämpft im Sommer um die Elite-Liga.
+Verliert er, spielt er in einem kleineren Europapokal.
+Dein Verein steht in der Elite-Liga
+Ihr spielt im Kontinentalpokal
+Ihr spielt im Entdeckerpokal
+In schwächeren Ligen zählen diese Werte weniger.
+Steigt eine erste Mannschaft in die Liga ihrer zweiten ab, muss auch die zweite runter, und der beste Absteiger bleibt drin.
+Elite-Supercup
+Der Sieger der Elite-Liga trifft in einem Spiel auf den Sieger des Kontinentalpokals.
+In der Aufstiegsgruppe beginnen alle Vereine bei null, in den anderen Gruppen bleiben die Punkte erhalten.
+Bei Punktgleichheit steht der Verein vorn, dessen Punkte nicht aufgerundet wurden.
+Um den Aufstieg
+Um den Klassenerhalt
+Qualifikation zur Elite-Liga
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28049,6 +28352,107 @@ Moral après une victoire
 Moral après une défaite
 Supporters après une victoire
 Équipe après une victoire
+Ligue turque
+Ligue portugaise
+Ligue belge
+Ligue autrichienne
+Ligue suisse
+Ligue danoise
+Ligue suédoise
+Ligue norvégienne
+Ligue roumaine
+Ligue irlandaise
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, près de Lisbonne
+Leiria
+Bruxelles
+Klagenfurt
+Berne
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Les trois derniers descendent.
+Les deux premiers montent, les quatre derniers descendent.
+Le premier monte, les deux derniers descendent.
+Le dernier descend.
+Les places 3–7 jouent les barrages, et le vainqueur monte aussi. Le troisième va directement en finale.
+Les places 2–5 jouent les barrages, et le vainqueur monte aussi.
+Les duels se jouent en aller-retour, la finale en un seul match sur terrain neutre.
+Vous entrez en lice en finale des barrages
+L’antépénultième joue son maintien en aller-retour contre le troisième de la division inférieure.
+Le troisième joue la montée en aller-retour contre le 16e de première division.
+Les deux premiers du groupe d’accession montent.
+Le troisième du groupe d’accession affronte en aller-retour le 16e de deuxième division.
+Après 18 journées, les quatre premiers de chaque groupe forment le groupe d’accession et jouent encore 14 journées.
+Les autres clubs jouent encore 10 journées dans leur groupe.
+Les points sont conservés.
+Groupe d’accession
+Vous êtes dans le groupe d’accession. Il reste quatorze journées.
+Vous continuez dans votre groupe. Il reste dix journées.
+Seuls les clubs des deux premières divisions jouent la coupe de la ligue.
+Six clubs entrent en quarts de la coupe de la ligue. Priorité à ceux qui jouent en Europe.
+Les demi-finales et la finale de la coupe de la ligue se jouent en janvier à Leiria.
+Le championnat compte 15 équipes, donc l’une d’elles est exempte à chaque journée.
+Vous êtes exempts pour cette journée.
+Exempt
+Le premier groupe réunit surtout des clubs de Flandre, le second des clubs de Wallonie et de Bruxelles.
+Après 22 journées, le classement est coupé en deux groupes de six.
+Les points sont conservés, et chaque club joue encore dix matchs contre les équipes de son groupe.
+Vous êtes dans les six premiers. Il reste dix journées.
+Vous êtes dans les six derniers. Il reste dix journées.
+Trêve hivernale
+Ce championnat fait une longue trêve en hiver.
+Le dernier descend et l’avant-dernier joue son maintien en aller-retour contre le deuxième de la division inférieure.
+Le deuxième joue la montée en aller-retour contre l’avant-dernier de première division.
+Le club du Liechtenstein ne joue pas la coupe nationale.
+Le club du Liechtenstein ne peut pas prendre de place européenne. Elle va au club suivant.
+Le troisième et le quatrième jouent un barrage, et le vainqueur affronte le 14e de première division.
+Les places 13–14 jouent leur maintien en aller-retour contre les deuxièmes des deux groupes de troisième division.
+Le deuxième joue la montée en aller-retour contre le 13e ou le 14e de deuxième division.
+Les places 3–6 jouent les barrages, et le vainqueur affronte le 14e de première division.
+L’antépénultième joue son maintien en aller-retour contre le vainqueur des barrages de troisième division.
+Les deuxièmes des deux groupes jouent un barrage, et le vainqueur affronte le 14e de deuxième division.
+Le 13e joue son maintien en aller-retour contre le quatrième de deuxième division, et le 14e contre le troisième.
+Après 30 journées, chaque club garde la moitié de ses points, arrondie au point supérieur.
+Les six premiers jouent encore 10 journées pour le titre, et les places 7–16 encore 9 pour le maintien.
+Les autres clubs ne peuvent plus passer devant les six premiers, même avec plus de points.
+Groupe de maintien
+Vous êtes dans le groupe de maintien. Il reste neuf journées.
+Chaque club ne rencontre les autres qu’une seule fois.
+Après 21 journées, le classement est scindé. Les six premiers jouent encore 10 journées, les autres encore 7 dans deux groupes de maintien.
+Les deux derniers de chaque groupe de maintien descendent.
+Le troisième joue la montée en aller-retour contre le 14e de première division, et le quatrième contre le 13e.
+Les sixièmes des deux groupes de maintien s’affrontent en aller-retour, et le perdant descend aussi.
+Vous êtes dans le groupe de maintien. Il reste sept journées.
+Barrage pour le maintien
+Les troisièmes des deux groupes s’affrontent en aller-retour, et le vainqueur monte aussi.
+Les clubs engagés en Europe entrent en 8es de finale de la coupe nationale.
+Le dernier descend et l’avant-dernier joue son maintien sur un seul match contre le vainqueur des barrages de deuxième division.
+Les places 2–5 jouent les barrages, et le vainqueur affronte l’avant-dernier de première division.
+Les duels se jouent en aller-retour, le dernier en un seul match.
+Le dernier joue son maintien en aller-retour contre le premier de troisième division.
+Le premier joue la montée en aller-retour contre le dernier de deuxième division.
+Le vainqueur de la coupe nationale est prioritaire pour la Coupe des Découvreurs, sauf s’il joue la Ligue Élite.
+Prévision selon le classement actuel.
+En été, le champion national joue une place en Ligue Élite.
+En été, le meilleur club non qualifié d’office joue une place en Ligue Élite.
+S’il perd, il est reversé dans une coupe inférieure.
+Ton club est qualifié pour la Ligue Élite
+Vous jouerez la Coupe Continentale
+Vous jouerez la Coupe des Découvreurs
+Dans les championnats plus faibles, ces chiffres comptent moins.
+Quand une équipe première descend dans la ligue de sa réserve, la réserve descend aussi et le meilleur des relégués se maintient.
+Supercoupe Élite
+Le vainqueur de la Ligue Élite affronte celui de la Coupe Continentale en un seul match.
+Dans le groupe d’accession, tous les clubs repartent de zéro, et dans les autres groupes, les points sont conservés.
+En cas d’égalité de points, le club dont le total n’a pas été arrondi passe devant.
+Pour la montée
+Pour le maintien
+Éliminatoires de la Ligue Élite
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35102,6 +35506,107 @@ Morale dopo una vittoria
 Morale dopo un ko
 Tifosi dopo una vittoria
 Squadra dopo una vittoria
+Lega Turca
+Lega Portoghese
+Lega Belga
+Lega Austriaca
+Lega Svizzera
+Lega Danese
+Lega Svedese
+Lega Norvegese
+Lega Rumena
+Lega Irlandese
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras, vicino a Lisbona
+Leiria
+Bruxelles
+Klagenfurt
+Berna
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Le ultime tre retrocedono.
+Le prime due salgono, le ultime quattro retrocedono.
+La prima sale, le ultime due retrocedono.
+L’ultima retrocede.
+I posti 3–7 giocano gli spareggi e sale anche chi li vince. La terza va direttamente in finale.
+I posti 2–5 giocano gli spareggi e sale anche chi li vince.
+Le sfide si giocano in andata e ritorno, la finale in gara secca e in campo neutro.
+Entrate in gioco nella finale degli spareggi
+La terzultima si gioca la salvezza in andata e ritorno contro la terza della serie inferiore.
+La terza si gioca la promozione in andata e ritorno contro la 16ª della massima serie.
+Salgono le prime due del girone promozione.
+La terza del girone promozione sfida in andata e ritorno la 16ª della seconda serie.
+Dopo 18 giornate le prime quattro di ogni girone formano il girone promozione e giocano altre 14 giornate.
+Le altre giocano ancora 10 giornate nel loro girone.
+I punti restano.
+Girone promozione
+Siete nel girone promozione. Mancano quattordici giornate.
+Restate nel vostro girone. Mancano dieci giornate.
+In coppa di lega giocano solo i club delle prime due serie.
+Sei club entrano in coppa di lega dai quarti. Ha la precedenza chi gioca in Europa.
+Semifinali e finale di coppa di lega si giocano a gennaio a Leiria.
+Le squadre sono 15, quindi a ogni giornata una riposa.
+In questa giornata riposate.
+Turno di riposo
+Nel primo girone giocano soprattutto club delle Fiandre, nel secondo club di Vallonia e Bruxelles.
+Dopo 22 giornate la classifica si divide in due gruppi da sei.
+I punti restano e ogni club gioca altre dieci partite contro le squadre del suo gruppo.
+Siete tra le prime sei. Mancano dieci giornate.
+Siete tra le ultime sei. Mancano dieci giornate.
+Sosta invernale
+In inverno questo campionato fa una lunga sosta.
+L’ultima retrocede, la penultima si gioca la salvezza in andata e ritorno contro la seconda della serie inferiore.
+La seconda si gioca la promozione in andata e ritorno contro la penultima della massima serie.
+Il club del Liechtenstein non gioca la coppa nazionale.
+Il club del Liechtenstein non può occupare un posto in Europa. Il posto va al club successivo.
+Terza e quarta giocano lo spareggio e chi vince sfida la 14ª della massima serie.
+I posti 13–14 si giocano la salvezza in andata e ritorno contro le seconde dei due gironi della terza serie.
+La seconda si gioca la promozione in andata e ritorno contro la 13ª o la 14ª della seconda serie.
+I posti 3–6 giocano gli spareggi e chi vince sfida la 14ª della massima serie.
+La terzultima si gioca la salvezza in andata e ritorno contro chi vince gli spareggi della terza serie.
+Le seconde dei due gironi giocano lo spareggio e chi vince sfida la 14ª della seconda serie.
+La 13ª si gioca la salvezza in andata e ritorno contro la quarta della seconda serie, la 14ª contro la terza.
+Dopo 30 giornate ogni club conserva metà dei punti, arrotondata per eccesso.
+Le prime sei giocano altre 10 giornate per il titolo, i posti 7–16 altre 9 per la salvezza.
+Le altre non possono più superare le prime sei, nemmeno con più punti.
+Girone salvezza
+Siete nel girone salvezza. Mancano nove giornate.
+Ogni club affronta gli altri una volta sola.
+Dopo 21 giornate la classifica si divide. Le prime sei giocano altre 10 giornate, le altre ancora 7 in due gironi salvezza.
+Retrocedono le ultime due di ogni girone salvezza.
+La terza si gioca la promozione in andata e ritorno contro la 14ª della massima serie, la quarta contro la 13ª.
+Le seste dei due gironi salvezza si sfidano in andata e ritorno e retrocede anche chi perde.
+Siete nel girone salvezza. Mancano sette giornate.
+Spareggio salvezza
+Le terze dei due gironi si sfidano in andata e ritorno e sale anche chi vince.
+Chi gioca in Europa entra in coppa nazionale dagli ottavi.
+L’ultima retrocede, la penultima si gioca la salvezza in gara secca contro chi vince gli spareggi della seconda serie.
+I posti 2–5 giocano gli spareggi e chi vince sfida la penultima della massima serie.
+Le sfide si giocano in andata e ritorno, l’ultima in gara secca.
+L’ultima si gioca la salvezza in andata e ritorno contro la prima della terza serie.
+La prima si gioca la promozione in andata e ritorno contro l’ultima della seconda serie.
+Chi vince la coppa nazionale ha la precedenza per la Coppa degli Esploratori, se non gioca in Lega Élite.
+Previsione in base al ranking attuale.
+In estate chi ha vinto il campionato si gioca un posto in Lega Élite.
+In estate il miglior club senza posto sicuro si gioca l’accesso alla Lega Élite.
+Se perde, va in una coppa inferiore.
+Il tuo club è entrato in Lega Élite
+Giocherete in Coppa Continentale
+Giocherete in Coppa degli Esploratori
+Nei campionati più deboli questi numeri pesano meno.
+Se una prima squadra retrocede nella lega della sua seconda squadra, anche questa retrocede e la migliore delle retrocesse si salva.
+Supercoppa Élite
+Chi vince la Lega Élite affronta in gara unica chi vince la Coppa Continentale.
+Nel girone promozione tutti ripartono da zero, negli altri gironi i punti restano.
+A parità di punti sta davanti la squadra che non ha avuto l’arrotondamento.
+Per la promozione
+Per la salvezza
+Qualificazioni alla Lega Élite
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -42135,6 +42640,107 @@ Moraal na een zege
 Moraal na verlies
 Fans na een zege
 Team na een zege
+Turkse Liga
+Portugese Liga
+Belgische Liga
+Oostenrijkse Liga
+Zwitserse Liga
+Deense Liga
+Zweedse Liga
+Noorse Liga
+Roemeense Liga
+Ierse Liga
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras bij Lissabon
+Leiria
+Brussel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+De onderste drie degraderen.
+De bovenste twee promoveren, de onderste vier degraderen.
+De nummer één promoveert, de onderste twee degraderen.
+De hekkensluiter degradeert.
+De nummers 3–7 spelen play-offs en de winnaar promoveert ook. De nummer drie staat direct in de finale.
+De nummers 2–5 spelen play-offs en de winnaar promoveert ook.
+Elk duel gaat over een uit- en een thuiswedstrijd, maar de finale is één wedstrijd op neutraal terrein.
+Jullie stromen in bij de finale van de play-offs
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de nummer drie van het niveau eronder.
+De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het hoogste niveau.
+De bovenste twee van de promotiegroep promoveren.
+De nummer drie van de promotiegroep speelt over twee duels tegen de nummer 16 van het tweede niveau.
+Na 18 speelronden vormen de bovenste vier van elke groep de promotiegroep, die nog 14 speelronden speelt.
+De andere clubs spelen nog 10 speelronden in hun eigen groep.
+De punten blijven staan.
+Promotiegroep
+Jullie zitten in de promotiegroep. Nog veertien speelronden te gaan.
+Jullie spelen verder in de eigen groep. Nog tien speelronden te gaan.
+Aan de ligabeker doen alleen clubs van de twee hoogste niveaus mee.
+Zes clubs stromen in de ligabeker in bij de kwartfinales. Clubs die Europees spelen, hebben voorrang.
+De halve finales en de finale van de ligabeker zijn in januari in Leiria.
+De competitie telt 15 clubs, dus elke speelronde is er één vrij.
+Jullie zijn deze speelronde vrij.
+Vrij
+De eerste groep telt vooral clubs uit Vlaanderen, de tweede vooral uit Wallonië en Brussel.
+Na 22 speelronden wordt de competitie gesplitst in twee groepen van zes.
+De punten blijven staan en elke club speelt nog tien duels tegen de ploegen uit de eigen groep.
+Jullie zitten bij de bovenste zes. Nog tien speelronden te gaan.
+Jullie zitten bij de onderste zes. Nog tien speelronden te gaan.
+Winterstop
+Deze competitie ligt in de winter lang stil.
+De hekkensluiter degradeert, de voorlaatste speelt over twee duels om lijfsbehoud tegen de nummer twee van het niveau eronder.
+De nummer twee speelt over twee duels om promotie tegen de voorlaatste van het hoogste niveau.
+De club uit Liechtenstein doet niet mee aan de nationale beker.
+De club uit Liechtenstein krijgt geen plaats in de Europese bekers. Die gaat naar de volgende club.
+De nummers drie en vier spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+De nummers 13–14 spelen over twee duels om lijfsbehoud tegen de nummers twee van beide groepen op het derde niveau.
+De nummer twee speelt over twee duels om promotie tegen de nummer 13 of 14 van het tweede niveau.
+De nummers 3–6 spelen play-offs en de winnaar treft de nummer 14 van het hoogste niveau.
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de winnaar van de play-offs van het derde niveau.
+De nummers twee van beide groepen spelen play-offs en de winnaar treft de nummer 14 van het tweede niveau.
+Om lijfsbehoud speelt de nummer 13 over twee duels tegen de nummer vier van het tweede niveau en de nummer 14 tegen de nummer drie.
+Na 30 speelronden houdt elke club de helft van de punten over, naar boven afgerond.
+De bovenste zes spelen nog 10 speelronden om de titel, de nummers 7–16 nog 9 om lijfsbehoud.
+Clubs buiten de bovenste zes kunnen die niet meer inhalen, ook niet met meer punten.
+Degradatiegroep
+Jullie zitten in de degradatiegroep. Nog negen speelronden te gaan.
+Elke club speelt maar één keer tegen elke andere club.
+Na 21 speelronden wordt de competitie gesplitst. De bovenste zes spelen nog 10 speelronden, de andere clubs nog 7 in twee degradatiegroepen.
+Uit elke degradatiegroep degraderen de onderste twee.
+Om promotie speelt de nummer drie over twee duels tegen de nummer 14 van het hoogste niveau en de nummer vier tegen de nummer 13.
+De nummers zes van beide degradatiegroepen spelen twee duels tegen elkaar en de verliezer degradeert ook.
+Jullie zitten in de degradatiegroep. Nog zeven speelronden te gaan.
+Degradatieplay-off
+De nummers drie van beide groepen spelen twee duels tegen elkaar en de winnaar promoveert ook.
+Clubs die Europees spelen, stromen in de nationale beker in bij de achtste finales.
+De hekkensluiter degradeert, de voorlaatste speelt in één wedstrijd om lijfsbehoud tegen de winnaar van de play-offs van het tweede niveau.
+De nummers 2–5 spelen play-offs en de winnaar treft de voorlaatste van het hoogste niveau.
+Elk duel gaat over een uit- en een thuiswedstrijd, maar op het eind beslist één wedstrijd.
+De hekkensluiter speelt over twee duels om lijfsbehoud tegen de nummer één van het derde niveau.
+De nummer één speelt over twee duels om promotie tegen de hekkensluiter van het tweede niveau.
+De winnaar van de nationale beker heeft voorrang in de Ontdekkersbeker als hij niet in de Eliteliga speelt.
+Prognose op basis van de huidige ranglijst.
+De landskampioen strijdt in de zomer om een plaats in de Eliteliga.
+De beste club zonder zekere plaats strijdt in de zomer om een ticket voor de Eliteliga.
+Bij verlies speelt de club in een lagere Europese beker.
+Jouw club heeft de Eliteliga bereikt
+Jullie spelen in de Continentale Beker
+Jullie spelen in de Ontdekkersbeker
+In zwakkere competities tellen deze cijfers minder zwaar.
+Zakt een eerste elftal naar de divisie van zijn beloftenteam, dan degradeert dat team ook en blijft de beste degradant erin.
+Elite Supercup
+De winnaar van de Eliteliga speelt één wedstrijd tegen de winnaar van de Continentale Beker.
+In de promotiegroep begint elke club op nul, in de andere groepen blijven de punten staan.
+Bij een gelijk aantal punten staat de club hoger waarvan de punten niet naar boven zijn afgerond.
+Om promotie
+Tegen degradatie
+Kwalificatie voor de Eliteliga
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -49240,6 +49846,107 @@ Kazanınca moral
 Kaybedince moral
 Kazanınca taraftar
 Kazanınca takım
+Türkiye Ligi
+Portekiz Ligi
+Belçika Ligi
+Avusturya Ligi
+İsviçre Ligi
+Danimarka Ligi
+İsveç Ligi
+Norveç Ligi
+Romanya Ligi
+İrlanda Ligi
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras (Lizbon)
+Leiria
+Brüksel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Son üç takım küme düşer.
+İlk iki takım yükselir, son dört takım küme düşer.
+Birinci yükselir, son iki takım küme düşer.
+Sonuncu küme düşer.
+3–7. sıralar play-off oynar, kazanan da yükselir. Üçüncü doğrudan finalde oynar.
+2–5. sıralar play-off oynar, kazanan da yükselir.
+Eşleşmeler iki maç üzerinden oynanır, final ise tarafsız sahada tek maçtır.
+Play-off’a finalde giriyorsunuz
+Sondan üçüncü, kümede kalmak için bir alt ligin üçüncüsüyle iki maç oynar.
+Üçüncü, yükselmek için en üst ligin 16. sırasındaki takımla iki maç oynar.
+Yükselme grubunun ilk ikisi üst lige çıkar.
+Yükselme grubunun üçüncüsü, ikinci ligin 16. sırasındaki takımla iki maç oynar.
+18 haftadan sonra her grubun ilk dördü yükselme grubunu oluşturur ve 14 hafta daha oynar.
+Diğer takımlar kendi gruplarında 10 hafta daha oynar.
+Puanlar silinmez.
+Yükselme grubu
+Yükselme grubundasınız. On dört hafta kaldı.
+Kendi grubunuzda devam ediyorsunuz. On hafta kaldı.
+Lig kupasında yalnızca en üst iki ligin takımları oynar.
+Altı takım lig kupasına çeyrek finalde girer. Öncelik, Avrupa’da oynayan takımlarındır.
+Lig kupasının yarı finalleri ve finali ocak ayında Leiria’da oynanır.
+Ligde 15 takım var, bu yüzden her hafta bir takım bay geçer.
+Bu hafta bay geçiyorsunuz.
+Bay
+Birinci grupta çoğunlukla Flandre, ikinci grupta Valonya ve Brüksel takımları var.
+22 haftadan sonra lig, altışar takımlık iki gruba bölünür.
+Puanlar silinmez, her takım kendi grubundaki rakipleriyle on maç daha oynar.
+İlk altıdasınız. On hafta kaldı.
+Son altıdasınız. On hafta kaldı.
+Kış arası
+Bu lige kışın uzun bir ara verilir.
+Sonuncu küme düşer. Sondan ikinci, kümede kalmak için bir alt ligin ikincisiyle iki maç oynar.
+İkinci, yükselmek için en üst ligin sondan ikincisiyle iki maç oynar.
+Liechtenstein takımı ulusal kupada oynamaz.
+Liechtenstein takımına Avrupa kupalarında yer verilmez. Bu yer sıradaki kulübe geçer.
+Üçüncü ile dördüncü play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+13–14. sıralar, kümede kalmak için üçüncü ligdeki iki grubun ikincileriyle ikişer maç oynar.
+İkinci, yükselmek için ikinci ligin 13. ya da 14. sırasındaki takımla iki maç oynar.
+3–6. sıralar play-off oynar, kazanan en üst ligin 14. sırasındaki takımla karşılaşır.
+Sondan üçüncü, kümede kalmak için üçüncü ligin play-off galibiyle iki maç oynar.
+İki grubun ikincileri play-off oynar, kazanan ikinci ligin 14. sırasındaki takımla karşılaşır.
+Kümede kalmak için 13. sıradaki takım ikinci ligin dördüncüsüyle, 14. sıradaki ise üçüncüsüyle iki maç oynar.
+30 haftadan sonra her takımın puanı yarıya iner, küsurat yukarı yuvarlanır.
+İlk altı şampiyonluk için 10 hafta, 7–16. sıralar kümede kalmak için 9 hafta daha oynar.
+İlk altının dışında kalan takımlar, puanları daha fazla olsa bile artık ilk altıyı geçemez.
+Düşme grubu
+Düşme grubundasınız. Dokuz hafta kaldı.
+Takımlar birbirleriyle yalnızca bir kez oynar.
+21 haftadan sonra lig bölünür. İlk altı 10 hafta, diğer takımlar iki düşme grubunda 7 hafta daha oynar.
+Her düşme grubunun son iki takımı küme düşer.
+Yükselmek için üçüncü, en üst ligin 14. sırasındaki takımla, dördüncü ise 13. sırasındaki takımla iki maç oynar.
+İki düşme grubunun altıncıları birbirleriyle iki maç oynar, kaybeden de küme düşer.
+Düşme grubundasınız. Yedi hafta kaldı.
+Kümede kalma play-off’u
+İki grubun üçüncüleri birbirleriyle iki maç oynar, kazanan da yükselir.
+Avrupa’da oynayan takımlar ulusal kupaya son 16 turunda girer.
+Sonuncu küme düşer. Sondan ikinci, kümede kalmak için ikinci ligin play-off galibiyle tek maç oynar.
+2–5. sıralar play-off oynar, kazanan en üst ligin sondan ikincisiyle karşılaşır.
+Eşleşmeler iki maç üzerinden oynanır, en sonda ise tek maç belirleyici olur.
+Sonuncu, kümede kalmak için üçüncü ligin birincisiyle iki maç oynar.
+Birinci, yükselmek için ikinci ligin sonuncusuyla iki maç oynar.
+Ulusal kupayı kazanan, Elit Lig’de oynamıyorsa Kâşifler Kupası’nda önceliklidir.
+Tahmin güncel sıralamaya göredir.
+Lig şampiyonu yazın Elit Lig’e kalmak için mücadele eder.
+Yeri garanti olmayan en iyi takım, yazın Elit Lig’e kalmak için mücadele eder.
+Kaybederse bir alt kupada oynar.
+Kulübün Elit Lig’e kaldı
+Kıta Kupası’nda oynayacaksınız
+Kâşifler Kupası’nda oynayacaksınız
+Daha zayıf liglerde bu rakamlar daha az sayılır.
+Bir A takım kendi B takımının ligine düşerse B takımı da düşer, düşenlerin en iyisi ligde kalır.
+Elit Süper Kupa
+Elit Lig şampiyonu, Kıta Kupası şampiyonuyla tek maç oynar.
+Yükselme grubunda tüm takımlar sıfırdan başlar, diğer gruplarda puanlar silinmez.
+Puan eşitliğinde, puanı yukarı yuvarlanmayan takım üstte yer alır.
+Yükselme için
+Ligde kalmak için
+Elit Lig Elemeleri
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -56444,6 +57151,107 @@ Semangat setelah menang
 Semangat setelah kalah
 Suporter setelah menang
 Tim setelah menang
+Liga Turki
+Liga Portugis
+Liga Belgia
+Liga Austria
+Liga Swiss
+Liga Denmark
+Liga Swedia
+Liga Norwegia
+Liga Rumania
+Liga Irlandia
+AKADEMİ
+AKADEMI
+Antalya
+Gaziantep
+Oeiras dekat Lisbon
+Leiria
+Brussel
+Klagenfurt
+Bern
+Brøndby
+Esbjerg
+Göteborg
+Cluj
+Tiga klub terbawah terdegradasi.
+Dua klub teratas promosi, empat klub terbawah terdegradasi.
+Peringkat teratas promosi, dua klub terbawah terdegradasi.
+Juru kunci terdegradasi.
+Peringkat 3–7 masuk play-off, dan pemenangnya juga promosi. Peringkat ketiga langsung tampil di final.
+Peringkat 2–5 masuk play-off, dan pemenangnya juga promosi.
+Setiap pasangan bermain kandang dan tandang, sedangkan final hanya satu laga di tempat netral.
+Kalian mulai dari final play-off
+Peringkat ketiga dari bawah menjalani dua leg melawan peringkat ketiga dari kasta di bawahnya demi bertahan.
+Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga teratas demi promosi.
+Dua klub teratas grup promosi naik kasta.
+Peringkat ketiga grup promosi menjalani dua leg melawan peringkat ke-16 kasta kedua.
+Setelah 18 pekan, empat klub teratas tiap grup membentuk grup promosi dan bermain 14 pekan lagi.
+Klub lainnya bermain 10 pekan lagi di grupnya masing-masing.
+Poin tetap dihitung.
+Grup promosi
+Kalian masuk grup promosi. Tersisa empat belas pekan.
+Kalian tetap di grup semula. Tersisa sepuluh pekan.
+Piala liga hanya diikuti klub dari dua kasta teratas.
+Enam klub masuk piala liga mulai perempat final. Klub yang bermain di Eropa diprioritaskan.
+Semifinal dan final piala liga digelar pada bulan Januari di Leiria.
+Liga ini diikuti 15 tim, jadi tiap pekan ada satu tim yang libur.
+Pekan ini kalian libur.
+Libur
+Sebagian besar klub di grup pertama berasal dari Flandria, di grup kedua dari Wallonia dan Brussel.
+Setelah 22 pekan, klasemen dibagi menjadi dua grup berisi enam tim.
+Poin tetap dihitung, dan setiap klub menjalani sepuluh laga lagi melawan tim di grupnya.
+Kalian masuk enam besar. Tersisa sepuluh pekan.
+Kalian masuk enam terbawah. Tersisa sepuluh pekan.
+Jeda musim dingin
+Liga ini libur panjang selama musim dingin.
+Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani dua leg melawan peringkat kedua dari kasta di bawahnya demi bertahan.
+Peringkat kedua menjalani dua leg melawan peringkat kedua dari bawah liga teratas demi promosi.
+Klub dari Liechtenstein tidak ikut piala nasional.
+Klub dari Liechtenstein tidak mendapat jatah di kompetisi Eropa. Jatahnya jatuh ke klub berikutnya.
+Peringkat ketiga dan keempat bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Peringkat 13–14 menjalani dua leg melawan runner-up dari kedua grup kasta ketiga demi bertahan.
+Peringkat kedua menjalani dua leg melawan peringkat ke-13 atau ke-14 kasta kedua demi promosi.
+Peringkat 3–6 masuk play-off, dan pemenangnya menghadapi peringkat ke-14 liga teratas.
+Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off kasta ketiga demi bertahan.
+Runner-up dari kedua grup bertemu di play-off, dan pemenangnya menghadapi peringkat ke-14 kasta kedua.
+Demi bertahan, peringkat ke-13 menjalani dua leg melawan peringkat keempat kasta kedua, sedangkan peringkat ke-14 melawan peringkat ketiga.
+Setelah 30 pekan, poin setiap klub dipotong separuh dan dibulatkan ke atas.
+Enam besar bermain 10 pekan lagi demi gelar, sedangkan peringkat 7–16 bermain 9 pekan lagi demi bertahan.
+Klub di luar enam besar tidak bisa lagi menyalipnya, meski poinnya lebih banyak.
+Grup degradasi
+Kalian masuk grup degradasi. Tersisa sembilan pekan.
+Setiap klub hanya bertemu satu kali dengan klub lain.
+Setelah 21 pekan, klasemen dibagi. Enam besar bermain 10 pekan lagi, sedangkan klub lainnya bermain 7 pekan lagi dalam dua grup degradasi.
+Dua klub terbawah dari tiap grup degradasi turun kasta.
+Demi promosi, peringkat ketiga menjalani dua leg melawan peringkat ke-14 liga teratas, sedangkan peringkat keempat melawan peringkat ke-13.
+Peringkat keenam dari kedua grup degradasi bertemu dalam dua leg, dan yang kalah juga terdegradasi.
+Kalian masuk grup degradasi. Tersisa tujuh pekan.
+Play-off degradasi
+Peringkat ketiga dari kedua grup bertemu dalam dua leg, dan pemenangnya juga promosi.
+Klub yang bermain di Eropa masuk piala nasional mulai 1/8 final.
+Juru kunci terdegradasi. Peringkat kedua dari bawah menjalani satu laga melawan pemenang play-off kasta kedua demi bertahan.
+Peringkat 2–5 masuk play-off, dan pemenangnya menghadapi peringkat kedua dari bawah liga teratas.
+Setiap pasangan bermain kandang dan tandang, tetapi penentuan akhirnya hanya satu laga.
+Juru kunci menjalani dua leg melawan peringkat teratas kasta ketiga demi bertahan.
+Peringkat teratas menjalani dua leg melawan juru kunci kasta kedua demi promosi.
+Juara piala nasional diprioritaskan masuk Piala Penjelajah jika tidak bermain di Liga Elite.
+Perkiraan berdasarkan ranking saat ini.
+Juara nasional berebut tempat di Liga Elite pada musim panas.
+Klub terbaik yang belum punya tempat pasti berjuang masuk Liga Elite pada musim panas.
+Jika kalah, klub itu turun ke kompetisi Eropa yang lebih rendah.
+Klubmu lolos ke Liga Elite
+Kalian akan tampil di Piala Kontinental
+Kalian akan tampil di Piala Penjelajah
+Di liga yang lebih lemah, angka-angka ini bernilai lebih kecil.
+Jika tim utama turun ke liga tim cadangannya, tim cadangan juga terdegradasi dan klub terbaik di antara yang terdegradasi bertahan.
+Piala Super Elite
+Juara Liga Elite melawan juara Piala Kontinental dalam satu pertandingan.
+Di grup promosi semua klub mulai dari nol, sedangkan di grup lain poin tetap dihitung.
+Jika poin sama, klub yang poinnya tidak dibulatkan ke atas berada di posisi lebih tinggi.
+Demi promosi
+Demi bertahan
+Kualifikasi Liga Elite
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

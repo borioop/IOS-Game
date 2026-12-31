@@ -50,7 +50,7 @@ export function poster361(c,f,cfg,weather,date,cell,stake,art,brief='',speech=''
   const played=league&&[a,b].some(id=>form(id))
   const [left,right]=sides361(a,b)
   const neutral=ground50(f)==='neutral'
-  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong>'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
+  const side=(id,color,where)=>'<div class="side361" style="--club:'+color+'">'+(neutral?'':'<small>'+where+'</small>')+shield361(id)+'<strong style="--w:'+Math.max(4,...team(id).split(' ').map(x=>x.length))+'">'+esc(team(id))+'</strong>'+(id===f.me?'<em>'+(cfg.entry?'Wchodzisz w '+cfg.entry+'′':'W składzie')+'</em>':'')+'</div>'
   const pips=id=>'<span class="pips361" role="img" aria-label="Ostatnie mecze: '+(form(id)||'brak')+'">'+[...form(id)].map(r=>'<i class="'+({Z:'won',R:'drew',P:'lost'}[r]||'')+'">'+r+'</i>').join('')+'</span>'
   const strong=100*power[a]/(power[a]+power[b])
   const versus=(x,label,y)=>'<div class="versus361"><b>'+x+'</b><small>'+label+'</small><b>'+y+'</b></div>'

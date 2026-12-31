@@ -2,7 +2,7 @@
 // decided, and the small facts of a match that no other module kept. The medals
 // of medals55.mjs and some events of script49.mjs read them. Nothing here is
 // guessed: every number comes from a match that was played.
-import {leagues,rounds90,reserve90} from './lands90.mjs'
+import {leagues,rounds90,reserve90,left90,own95} from './lands90.mjs'
 import {hash31} from './transfers31.mjs'
 import {matchDay31} from './weather.mjs'
 import {leaders,division,team,worthOf88,moves90} from './world.mjs'
@@ -26,14 +26,20 @@ export function season55(c){
 export function fate55(w){
  const d=division(w),t=w.events[d]
  if(!t?.round)return {now:'',left:0,zone:false}
- const n=t.ids.length,left=rounds90(t)-t.round,mine=t.table[w.me][0],{top,up,sure,risk}=moves90(w,d)
+ const {split}=t.rule90||{},mine=t.table[w.me][0],left=left90(t,w.me)
+ // v95: nothing is certain while the points still wait to be halved, or two groups to meet.
+ if((split?.halve||split?.merge)&&!t.parts90)return {now:'',left,zone:false}
  // v90: after the split of a table nobody passes a club of the other part, whatever it wins.
- const part=id=>t.parts90?.findIndex(ids=>ids.includes(id))??0,here=part(w.me)
- const others=t.ids.filter(id=>id!==w.me).map(id=>({id,p:t.table[id][0]+(here-part(id))*999}))
- const reach=others.filter(({p})=>p+3*left>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
+ const part=id=>t.parts90?.findIndex(ids=>ids.includes(id))??0,here=part(w.me),beside=own95(t,here)&&here>0
+ let {top,up,sure,risk}=moves90(w,d)
+ // Groups side by side share the places at the bottom.
+ const ids=beside?t.parts90[here]:t.ids,n=ids.length
+ if(beside){const low=t.parts90.length-1;up=0;sure=Math.ceil(sure/low);risk=Math.ceil(risk/low)}
+ const others=ids.filter(id=>id!==w.me).map(id=>({id,p:t.table[id][0]+(here-part(id))*999}))
+ const reach=others.filter(({id,p})=>p+3*left90(t,id)>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
  const place=1+others.filter(({p})=>p>mine).length
  // Reserve sides never go up, so they are not in the way.
- const now=!reach?top?'mistrzostwo':'awans':others.filter(({id,p})=>!reserve90(id)&&p+3*left>=mine).length<up?'awans':
+ const now=!reach&&(top||up)?top?'mistrzostwo':'awans':up&&others.filter(({id,p})=>!reserve90(id)&&p+3*left90(t,id)>=mine).length<up?'awans':
   risk&&n-1-reach>=risk?'utrzymanie':sure&&gone>=n-sure?'spadek':''
  return {now,left,zone:risk>0&&place>n-risk,place,n}
 }

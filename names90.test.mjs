@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {names90} from './names90.mjs'
+import {known2} from './names95-known.mjs'
 import {words44} from './words44.mjs'
 import {pairs78,tongues78} from './lang78.mjs'
 import {set44,say44} from './lang44.mjs'
@@ -10,14 +11,14 @@ const read=f=>readFileSync(new URL(f,import.meta.url),'utf8'),plain=t=>t.normali
 const pools=Object.entries(names90).map(([country,p])=>[country,...p.map(t=>t.split(' '))])
 const all=pools.flatMap(([,first,last])=>first.flatMap(a=>last.map(b=>a+' '+b)))
 test('v90: two pools in the format of localNames, long enough and typical',()=>{
- assert.deepEqual(Object.keys(names90),['Holandia','Szkocja'])
+ assert.deepEqual(Object.keys(names90),['Holandia','Szkocja','Turcja','Portugalia','Belgia','Austria','Szwajcaria','Dania','Szwecja','Norwegia','Rumunia','Irlandia'])
  for(const [country,first,last] of pools){
   assert.equal(names90[country].length,2)
   assert.ok(first.length>=16&&last.length>=24,country)
   assert.equal(new Set(first).size,first.length);assert.equal(new Set(last).size,last.length)
   // One word for split(' '): „van Laar” holds a space that never breaks.
   for(const n of first)assert.match(n,/^\p{Lu}\p{Ll}{2,7}$/u)
-  for(const n of last){assert.match(n,/^(?:(?:van|de|ter)\u00a0)?(?:Mac|Mc)?\p{Lu}\p{Ll}+$/u);assert.ok(n.length<=12,n)}
+  for(const n of last){assert.match(n,/^(?:(?:van|de|ter|Van|De|von|Da|Mc)\u00a0)?(?:Mac|Mc|O[’'])?\p{Lu}\p{Ll}+$/u);assert.ok(n.length<=12,n)}
  }
  assert.ok(pools[0][2].filter(n=>n.includes('\u00a0')).length>=5)
  assert.ok(pools[1][2].filter(n=>/^Ma?c/.test(n)).length>=8)
@@ -58,7 +59,7 @@ const near=(a,b)=>{ // one letter more, less or different
  return x-i<1&&y-i<1
 }
 test('v90: no first name with any surname makes a known person, not even with one letter changed',()=>{
- const real=[...new Set(known)]
+ const real=[...new Set([...known,...Object.values(known2).flatMap(t=>t.split(/[|\n]/)).filter(Boolean)].map(plain))]
  assert.ok(near('ross kemp','ross kemps')&&near('ross kemp','ross kamp')&&!near('ross kemp','rory kemp'))
  assert.ok(all.length>1100&&real.length>800)
  for(const n of all){const p=plain(n);assert.equal(real.find(r=>near(r,p)),undefined,n)}

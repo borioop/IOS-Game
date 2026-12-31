@@ -16,7 +16,7 @@ import {teams,countries,leagues as first} from './season26.mjs'
 import {clubs90,plan90,fix90,ground90} from './clubs90.mjs'
 // The switch: LANDS90 = 0 before the game loads gives the world as it was before v90,
 // 1 the one with the Netherlands and Scotland, 2 all countries of the plan.
-const stage90=globalThis.LANDS90??1
+const stage90=globalThis.LANDS90??2
 export const on90=stage90>0
 const plan=on90?plan90.slice(0,stage90>1?plan90.length:2):[]
 export const firstClub90=692
@@ -158,6 +158,9 @@ export function left90(t,id){
  for(let k=t.round;k<all;k++)left+=k%n!==free
  return left
 }
+// The parts of a table that stand side by side: each counts its places from one. The first of
+// them is the part above, if there is one.
+export const own95=(t,at)=>!!t.parts90&&(!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge)
 // The next round in which a club of a cup or of play-offs is on the pitch. The clubs of
 // round k stand first in t.alive, the ones that rest or join later stand behind them.
 export function enter90(t,id){
@@ -168,8 +171,8 @@ export function enter90(t,id){
  return t.bar90?start90(t,step):step
 }
 // The version of the world inside a save: 2 up to package 90, 4 with these countries and the
-// texts of save90.mjs. (3 had the countries in plain text and never left the workshop.)
+// texts of save90.mjs, 5 with all the countries of Europe. (3 had the countries in plain text and never left the workshop.)
 // A save with a higher number comes from a newer game and stays closed.
-export const world90=4
+export const world90=5
 export const version90=p=>p?.world?.version||0
 export const newer90=p=>version90(p)>world90

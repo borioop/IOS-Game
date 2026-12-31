@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete,book91} from './world.mjs'
+import {bars90,cups90,homeLeague90,rounds90,rules90} from './lands90.mjs'
+import {teamData} from './world.mjs'
 import {shopPanel,shopAction} from './shop.mjs'
 function player(nationality=0){
   const c=Object.assign(rookie('Jan Lis','Napastnik',9),{nationality,trial:4,stage:'offer'})
@@ -61,16 +63,17 @@ test('winter transfer cannot replay the first half, even after reloading',()=>{
   assert.equal(c.ties[0],44)
   while(!c.world.market){match(c);if(!c.world.market)resume(c)}
   const w=c.world
-  assert.ok(w.events.slice(0,leagues.length).every(t=>t.round===t.ids.length-1))
-  assert.ok(teams[w.market.offers[0].id][3]!=='Polska')
+  assert.ok(w.events.slice(0,21).every(t=>t.round===t.ids.length-1))
+  assert.ok(teamData[w.market.offers[0].id][3]!=='Polska')
   assert.ok(accept(c,0));assert.equal(accept(c,1),false)
   c=JSON.parse(JSON.stringify(c));resume(c)
   assert.equal(c.world.me,w.market.signed.id)
-  const half=c.world.divisions[division(c.world)].length-1
+  // v95: some countries play more or fewer rounds before the winter.
+  const d=division(c.world),all=rounds90(c.world.events[d]),half=rules90[d]?.weeks?.autumn??Math.ceil(all/2)
   assert.equal(c.week,half)
   assert.ok(upcoming(c).date>230)
   season(c)
-  assert.equal(c.history.filter(h=>h.kind==='league').length,17+half)
+  assert.equal(c.history.filter(h=>h.kind==='league').length,17+all-half)
 })
 test('loan returns after summer and preserves parent club',()=>{
   const c=player()
@@ -89,11 +92,12 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   assert.ok(!c.archive.at(-1).honors.some(h=>['Gracz świata','Kryształowa Piłka','Kryształowy But'].includes(h)))
   // v90: three more for the Netherlands and Scotland, with a club from above and two-legged ties.
   const all=w.events.filter(t=>t.kind==='playoff'),playoffs=all.filter(t=>!t.bar90)
-  assert.equal(all.length,18)
+  assert.equal(all.length,15+bars90.length)
   assert.equal(playoffs.length,15)
   for(const t of all.filter(t=>t.bar90)){
-    assert.equal(t.games.length,t.bar90.legs*t.bar90.play.reduce((n,k)=>n+k/2,0))
-    assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner))
+    assert.equal(t.games.length,t.bar90.play.reduce((n,k,i)=>n+t.bar90.legs[i]*k/2,0))
+    // The loser of a tie against the drop goes down, every other winner plays above.
+    if(t.bar90.prize!=='down')assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner),t.name)
   }
   assert.equal(playoffs.filter(t=>t.four).length,6)
   for(const p of playoffs){
@@ -104,7 +108,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7+3)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1).length,7+cups90.length)
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)
