@@ -61,7 +61,7 @@ export function look49(c,r){
   mate,lider:top.find(p=>p.id),
   // v55: what the table and the record books say right after this match.
   scored:a,led:(r.timeline||[]).some(l=>l.score?.[0]>l.score?.[1]),leak:actions.some(x=>x.own&&!x.ok),halfway:!!league&&!w.end&&round===Math.ceil(rounds/2),
-  fate:!nat&&f55.fate?.season===c.season&&f55.fate.at===c.played?f55.fate.now:'',topNew:!nat&&f55.rank?.season===c.season&&f55.rank.at===c.played,leagueNew:!!r.league55,
+  fate:!nat&&f55.fate?.at===c.played?f55.fate.now:'',topNew:!nat&&f55.rank?.at===c.played,leagueNew:!!r.league55,
   markLeft:mark?mark.mark+1-mark.goals:0,mark:mark?.mark,idol:tenOf(c),
   deal:w.saga40?.news.find(n=>n.kind==='transfer'&&n.id!==w.me&&league?.ids.includes(n.id))}
 }

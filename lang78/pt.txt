@@ -7085,3 +7085,19 @@ Pokaż w Profilu|Ver no Perfil
 Masz / limit|Você tem / limite
 od poziomu 5|a partir do nível 5
 Bardzo słabe|No chão
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Esta liga vai da primavera ao outono. Em agosto a temporada está na segunda metade, e a tabela fecha antes do inverno.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|O sétimo e o oitavo fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
+W grupie o awans każdy klub zaczyna od zera.|No grupo do acesso todos começam do zero.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Nos outros grupos os clubes começam com bônus pela posição e pelos pontos conquistados.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Os times B só podem subir até a segunda divisão, e apenas se o time principal estiver na primeira.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Os times B só podem subir até a segunda divisão, que aceita no máximo três deles.
+Półfinały pucharu kraju to mecz i rewanż.|As semifinais da copa nacional são em ida e volta.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|As quartas e as semifinais da copa nacional são em ida e volta.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Nesta temporada a copa da liga tem oito clubes: seis da primeira divisão e dois da segunda.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|A partir da próxima temporada, quase todos os clubes das duas divisões vão jogar.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Este jogo decide uma vaga na Copa dos Descobridores
+Zwycięzca gra dalej o miejsce w Europie|O vencedor segue na briga por uma vaga na Europa
+O Puchar Odkrywców|Pela Copa dos Descobridores
+Baraż o puchary|Repescagem europeia
+Koniec sezonu ligi|Fim da temporada da liga
+Liga gra dalej|Liga em andamento

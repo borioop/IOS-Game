@@ -7159,3 +7159,19 @@ Pokaż w Profilu|Lihat di Profil
 Masz / limit|Punyamu / batas
 od poziomu 5|mulai level 5
 Bardzo słabe|Sangat rendah
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Liga ini bergulir dari musim semi hingga musim gugur. Agustus masuk paruh kedua musim, dan klasemen ditutup sebelum musim dingin.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Peringkat 7 dan 8 bertemu dalam satu laga, lalu pemenangnya melawan peringkat ketiga demi tiket Piala Penjelajah.
+W grupie o awans każdy klub zaczyna od zera.|Di grup promosi semua klub mulai dari nol.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Di grup lain klub memulai dengan poin bonus dari posisi dan poin yang sudah diraih.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Tim cadangan paling tinggi bisa promosi ke kasta kedua, dan hanya jika tim utamanya bermain di kasta tertinggi.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Tim cadangan paling tinggi bisa promosi ke kasta kedua, dan di sana maksimal hanya tiga yang boleh bermain.
+Półfinały pucharu kraju to mecz i rewanż.|Semifinal piala nasional dimainkan dalam dua leg.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Perempat final dan semifinal piala nasional dimainkan dalam dua leg.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Musim ini piala liga diikuti delapan klub: enam dari kasta tertinggi dan dua dari kasta kedua.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Mulai musim depan hampir semua klub dari kedua kasta akan ikut.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Laga ini menentukan satu tiket Piala Penjelajah
+Zwycięzca gra dalej o miejsce w Europie|Pemenangnya tetap berpeluang ke Eropa
+O Puchar Odkrywców|Demi Piala Penjelajah
+Baraż o puchary|Play-off Eropa
+Koniec sezonu ligi|Akhir musim liga
+Liga gra dalej|Liga masih berjalan

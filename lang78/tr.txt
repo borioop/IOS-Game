@@ -7262,3 +7262,19 @@ Pokaż w Profilu|Profilde göster
 Masz / limit|Sende / sınır
 od poziomu 5|5. seviyeden itibaren
 Bardzo słabe|Çok düşük
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Bu lig ilkbahardan sonbahara kadar oynanır. Ağustosta sezonun ikinci yarısı sürer, puan durumu kıştan önce kesinleşir.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Yedinci ile sekizinci tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
+W grupie o awans każdy klub zaczyna od zera.|Yükselme grubunda tüm takımlar sıfırdan başlar.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Diğer gruplarda takımlar, sıralarına ve topladıkları puanlara göre bonus puanla başlar.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|B takımları en fazla ikinci lige yükselebilir, o da yalnız A takımı en üst ligdeyse.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|B takımları en fazla ikinci lige yükselebilir ve orada en çok üçü oynayabilir.
+Półfinały pucharu kraju to mecz i rewanż.|Ulusal kupada yarı finaller iki maç üzerinden oynanır.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Ulusal kupada çeyrek ve yarı finaller iki maç üzerinden oynanır.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Bu sezon lig kupasında sekiz takım var: altısı en üst ligden, ikisi ikinci ligden.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Gelecek sezondan itibaren iki ligin neredeyse tüm takımları katılacak.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Bu maç Kâşifler Kupası biletini belirleyecek
+Zwycięzca gra dalej o miejsce w Europie|Kazanan Avrupa yarışını sürdürür
+O Puchar Odkrywców|Kâşifler Kupası için
+Baraż o puchary|Avrupa play-off’u
+Koniec sezonu ligi|Lig sezonu sona erdi
+Liga gra dalej|Lig devam ediyor

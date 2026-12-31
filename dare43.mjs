@@ -68,6 +68,11 @@ const league=c=>c.world.events[division(c.world)]
 const line=(t,id)=>Object.entries(t.stats).reduce((s,[key,x])=>Number(key.split('.')[1])===id?[s[0]+x[0],s[1]+x[1]]:s,[0,0])
 const points=(t,id)=>{const [g,a]=line(t,id);return g+a}
 const many={2:'dwa razy',3:'trzy razy',4:'cztery razy'}
+// v95: a league from spring to autumn ends in the winter, and the season of the career goes on.
+// So a duel counts what both bring from the day it began, and the place is the one of the season that ends.
+const past=(c,d)=>d.base&&c.world.events.find(e=>e.closed95!=null&&e.ids.includes(c.world.me))
+const both=(c,d,id)=>points(league(c),id)+(d.base?(past(c,d)?points(past(c,d),id):0)-d.base[id?1:0]:0)
+const over=(c,d)=>c.world.end||d.kind==='trener'&&!!past(c,d)
 const spot=(c,t)=>standings(t).indexOf(c.world.me)+1
 function rivals(c){
  const w=c.world,t=league(c),seat=Math.max(0,['Napastnik','Pomocnik','Obrońca'].indexOf(c.role))*3+2,role=c.role==='Skrzydłowy'?'Napastnik':c.role
@@ -94,7 +99,7 @@ export function offers43(c){
  const w=c.world
  if(!w||w.end||w.loan||c.dare43||c.dareSeason43===c.season)return []
  const t=league(c)
- if(t?.kind!=='league'||t.round>.35*2*(rounds90(t)/2))return []
+ if(t?.kind!=='league'||(t.year95?c.week:t.round)>.35*2*(rounds90(t)/2))return []
  const {mate,star}=rivals(c),turn=c.season+c.number,v=vows[turn%vows.length],place=expected(c),n=t.ids.length
  const derby=t.ids.find(id=>derby38(w.me,id)),goal=place>3?place-1:place
  const year=c.archive?.at(-1),mine=year?.season===c.season-1?year.goals+year.assists:0
@@ -118,7 +123,7 @@ const bonus=c=>cashLabel(prize(c))
 export function takeDare43(c,i){
  const x=offers43(c)[i]
  if(!x||c.stage!=='hub'||c.seed!=null)return false
- c.dare43={...x,season:c.season,at:c.played,value:0}
+ const t=league(c);c.dare43={...x,season:c.season,at:c.played,value:0,...(t.year95?{base:[points(t,0),x.rival?points(t,x.rival):0]}:{})}
  c.dareSeason43=c.season
  c.log.unshift('Wyzwanie sezonu · '+x.title)
  return true
@@ -126,8 +131,8 @@ export function takeDare43(c,i){
 // Two numbers for a duel, one number and a target for the rest.
 export function progress43(c,d=c.dare43){
  if(!d)return
- if(d.rival){const t=league(c);return {mine:points(t,0),theirs:points(t,d.rival)*(d.times||1)+(d.start||0)}}
- if(d.kind==='trener'){const t=league(c);return {place:t.round?spot(c,t):0,goal:d.goal}}
+ if(d.rival)return {mine:both(c,d,0),theirs:both(c,d,d.rival)*(d.times||1)+(d.start||0)}
+ if(d.kind==='trener'){const t=past(c,d)||league(c);return {place:t.round?spot(c,t):0,goal:d.goal}}
  return {value:Math.min(d.need,d.value),need:d.need}
 }
 // A drawn duel costs nobody anything.
@@ -179,8 +184,8 @@ export function closeDare43(c,r){
   return
  }
  const p=progress43(c)
- const won=d.rival?w.end&&p.mine>p.theirs:d.kind==='trener'?w.end&&p.place>0&&p.place<=p.goal:p.value>=p.need
- if(won||w.end){
+ const won=d.rival?w.end&&p.mine>p.theirs:d.kind==='trener'?over(c,d)&&p.place>0&&p.place<=p.goal:p.value>=p.need
+ if(won||over(c,d)){
   const end=settleDare(c,d.rival&&p.mine===p.theirs?null:!!won)
   if(r)r.dare43={...end,pic:won?'wyzwanie-wygrane':end.won==null?d.pic:'wyzwanie-przegrane',over:true}
  }else if(r)r.dare43={title:d.title,who:d.who,pic:d.pic,...p}

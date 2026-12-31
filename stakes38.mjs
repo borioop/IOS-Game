@@ -1,7 +1,7 @@
 // What the next match is about. Derbies are fixed pairs of clubs (rivals88.mjs), the rest
 // follows the calendar and the table.
 import {upcoming,standings,moves90} from './world.mjs'
-import {left90,reserve90,step90} from './lands90.mjs'
+import {left90,reserve90,step90,climbs90} from './lands90.mjs'
 import {classic88,derby88} from './rivals88.mjs'
 export const derby38=derby88
 const kinds={
@@ -25,6 +25,7 @@ export function stake38(c,f=c.world&&upcoming(c)){
  // v90: over two legs. The club from above can lose its league in every tie, the others win
  // theirs only in the last one. v95: some last ones are a single match.
  if(t.bar90){
+  if(t.bar90.prize==='euro')return {...pack('baraz'),text:t.alive.length===2?'Ten mecz decyduje o miejscu w Pucharze Odkrywców':'Zwycięzca gra dalej o miejsce w Europie'}
   const {step,legs}=step90(t),above=t.bar90.seats[t.ids.indexOf(me)]?.[0]===t.upper
   return {...pack('baraz'),text:above||t.alive.length===2?legs<2?'Ten mecz decyduje, w której lidze zagracie za rok':'Od tego dwumeczu zależy, w której lidze zagracie za rok':'Mecz i rewanż. Zwycięzca dwumeczu gra dalej'}
  }
@@ -47,7 +48,7 @@ export function stake38(c,f=c.world&&upcoming(c)){
    if(place<3&&(place?pts(0)-mine<=reach:mine-pts(1)<=3*left))return pack('mistrz')
   }else{
    // v90: a reserve side does not go up, so it takes nobody's place.
-   const able=order.filter(id=>!reserve90(id)),at=able.indexOf(me),of=i=>t.table[able[i]]?.[0]??0
+   const able=order.filter(id=>!reserve90(id)||climbs90(w.events.indexOf(t))),at=able.indexOf(me),of=i=>t.table[able[i]]?.[0]??0
    if(at<up?mine-of(up)<=3*left:of(up-1)-mine<=reach&&at<up+4)return pack('awans')
   }
   if(danger){

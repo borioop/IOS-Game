@@ -7096,3 +7096,19 @@ Pokaż w Profilu|Ver en el Perfil
 Masz / limit|Tienes / límite
 od poziomu 5|desde el nivel 5
 Bardzo słabe|Por los suelos
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Esta liga se juega de primavera a otoño. En agosto va por la segunda mitad y la clasificación se cierra antes del invierno.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|El séptimo y el octavo juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
+W grupie o awans każdy klub zaczyna od zera.|En el grupo de ascenso todos empiezan de cero.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|En los demás grupos los clubes empiezan con una bonificación por su puesto y por los puntos logrados.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Los filiales solo pueden subir hasta la segunda categoría, y siempre que su primer equipo juegue en la máxima.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Los filiales solo pueden subir hasta la segunda categoría, donde caben tres como máximo.
+Półfinały pucharu kraju to mecz i rewanż.|Las semifinales de la copa nacional son a ida y vuelta.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Los cuartos y las semifinales de la copa nacional son a ida y vuelta.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Esta temporada juegan la copa de la liga ocho clubes: seis de la máxima categoría y dos de la segunda.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Desde la próxima temporada la jugarán casi todos los clubes de ambas categorías.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Este partido decide una plaza en la Copa de los Descubridores
+Zwycięzca gra dalej o miejsce w Europie|El ganador sigue luchando por una plaza en Europa
+O Puchar Odkrywców|Por la Copa de los Descubridores
+Baraż o puchary|Playoff europeo
+Koniec sezonu ligi|Fin de la temporada de liga
+Liga gra dalej|Liga en curso

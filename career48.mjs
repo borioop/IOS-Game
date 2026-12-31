@@ -34,7 +34,7 @@ export const roles48=['Napastnik','Skrzydłowy','Pomocnik','Obrońca']
 // The position can change before the season gets going, with the coach's blessing.
 export function moveBlock48(c){
  const w=c.world,league=w?.events?.find(e=>e.kind==='league'&&e.ids.includes(w.me))
- return !w?'Dostępne w świecie rozgrywek':c.moved48===c.season?'Pozycję zmienisz raz w sezonie':c.ties[0]<60?'Trener oczekuje 60 punktów zaufania':(league?.round||0)>8&&!w.end?'Zmiana jest możliwa do ósmej kolejki':''
+ return !w?'Dostępne w świecie rozgrywek':c.moved48===c.season?'Pozycję zmienisz raz w sezonie':c.ties[0]<60?'Trener oczekuje 60 punktów zaufania':(league?.year95?c.week:league?.round||0)>8&&!w.end?'Zmiana jest możliwa do ósmej kolejki':''
 }
 export function position48(c,i){
  const to=roles48[i]

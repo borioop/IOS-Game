@@ -7158,3 +7158,19 @@ Pokaż w Profilu|Toon in Profiel
 Masz / limit|Je hebt / limiet
 od poziomu 5|vanaf niveau 5
 Bardzo słabe|Heel laag
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Deze competitie loopt van de lente tot de herfst. In augustus is de tweede seizoenshelft bezig en voor de winter staat de eindstand vast.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|De nummers 7 en 8 spelen één wedstrijd en de winnaar speelt tegen de nummer drie om een plek in de Ontdekkersbeker.
+W grupie o awans każdy klub zaczyna od zera.|In de promotiegroep begint elke club op nul.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|In de andere groepen beginnen clubs met bonuspunten voor hun plek en hun behaalde punten.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Beloftenteams kunnen hooguit naar het tweede niveau promoveren, en alleen als het eerste elftal op het hoogste niveau speelt.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Beloftenteams kunnen hooguit naar het tweede niveau promoveren, waar er maximaal drie mogen spelen.
+Półfinały pucharu kraju to mecz i rewanż.|De halve finales van de nationale beker gaan over twee duels.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|De kwartfinales en halve finales van de nationale beker gaan over twee duels.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Dit seizoen spelen acht clubs in de ligabeker: zes van het hoogste niveau en twee van het tweede.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Vanaf volgend seizoen doen bijna alle clubs van beide niveaus mee.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Deze wedstrijd beslist over een plek in de Ontdekkersbeker
+Zwycięzca gra dalej o miejsce w Europie|De winnaar blijft in de race voor Europa
+O Puchar Odkrywców|Om de Ontdekkersbeker
+Baraż o puchary|Europese play-off
+Koniec sezonu ligi|Einde van het competitieseizoen
+Liga gra dalej|Competitie loopt nog

@@ -44,6 +44,9 @@ const old=([,n,level],d)=>{
 //               A season begun before package 95 has parts of plain numbers, and there
 //               rounds counts everything.
 //  weeks        the days of the league, for weeks90 in tour83.mjs
+//               bonus: the lower groups begin with points for the place and the points before.
+//  year         from spring to autumn: the season that ends is closed before the winter window
+//               (turn95 in world.mjs), and the next one begins in the spring
 //  four, offset, count   the play-offs of the first 21 leagues
 export const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule)))
 // The play-offs of the countries after the sixth: {name, d, upper, seats, play, legs, prize}.
@@ -51,17 +54,27 @@ export const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.ru
 // every step, legs: over how many matches. prize: tie - the winner plays in the upper league
 // and the loser below it, up - the winner takes a free place, down - the loser goes down.
 export const bars90=plan.flatMap(p=>p.bars)
-// The step of the play-offs that is played now, and which of its matches.
+//          euro - the winner gets a place in Europe. days: the dates, when they are not in June.
+// The step of the play-offs or of a cup that is played now, and which of its matches. A cup with
+// ties over two legs has legs95, in every other one a round is a step.
+const legs95=t=>t.bar90?.legs||t.legs95
 export function step90(t,round=t.round){
- const {legs}=t.bar90;let step=0
+ const legs=legs95(t);let step=0
+ if(!legs)return {step:round,leg:0,legs:1}
  for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
  return {step,leg:round,legs:legs[step]}
 }
 // The round in which a step begins.
-export const start90=(t,step)=>t.bar90.legs.slice(0,step).reduce((a,b)=>a+b,0)
+export const start90=(t,step)=>legs95(t)?.slice(0,step).reduce((a,b)=>a+b,0)??step
 // The seats of play-offs that belong to league d this season, as [event, place, danger].
-export const seats90=(w,d)=>w.events.filter(e=>e.bar90).flatMap(e=>e.bar90.seats.filter(([l])=>l===d).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
+export const seats90=(w,d)=>w.events.filter(e=>e.bar90&&e.bar90.prize!=='euro').flatMap(e=>e.bar90.seats.filter(([l])=>l===d).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
 export const upper90=d=>leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1)
+// v95: the leagues that play from spring to autumn.
+export const year90=d=>!!rules90[d]?.year
+// The league that has just been closed, while the next season of it is running already.
+export const closed95=(w,d)=>w.events.find(e=>e.closed95===d)
+// Every league with its last full season: what awards, places in Europe and the history count.
+export const done95=w=>leagueEvents90(w).map((e,d)=>year90(d)&&closed95(w,d)||e)
 export const top90=n=>leagues.findIndex(l=>l[1]===n&&l[2]===1)
 // ---- Clubs -------------------------------------------------------------------
 const home=new Map(leagues.flatMap(([,,,ids],d)=>ids.map(id=>[id,d])))
@@ -100,13 +113,26 @@ export const code90=n=>plan[n-countries.length]?.code
 // A second team: it never goes up, plays no play-offs and no cup. The B sides of the
 // first six countries keep the rules they have always had.
 export const reserve90=id=>reserves.has(id)
+// v95: the clubs of league d that may go up, in the order of the table. In some countries a
+// second team can climb from the third level to the second, when its first team plays at the
+// top. Austria lets three of them play there.
+export const climbs90=d=>leagues[d][2]===3&&plan[leagues[d][1]-countries.length]?.climb||0
+export function able95(w,d,table){
+ const most=climbs90(d)
+ if(!most)return table.filter(id=>!reserve90(id))
+ const n=leagues[d][1],groups=level90(n,3).filter(i=>rules90[i].up),at=groups.indexOf(d),top=w.divisions[top90(n)]
+ const room=most-w.divisions[upper90(d)].filter(reserve90).length
+ let left=at<0?0:Math.floor((room+groups.length-1-at)/groups.length)
+ return table.filter(id=>!reserve90(id)||left>0&&top.includes(parent90(id))&&left-->0)
+}
 // ---- Languages -----------------------------------------------------------------
 // The language of a country, under the name of the country it comes from. England and
 // Scotland share one, so a move between them needs no course and nobody feels a stranger.
 const tongues90={Szkocja:'Anglia',Irlandia:'Anglia',Austria:'Niemcy'}
 export const tongue90=land=>tongues90[land]||land
 // ---- Cups --------------------------------------------------------------------
-// {name, land, dates, play, late, final}: play is how many clubs play in every round,
+// {name, land, dates, play, legs, late, final}: play is how many clubs play in every round,
+// legs over how many matches, early the form a cup had in the first season,
 // late {clubs, from} are the ones that come in later, final [city, country, seats, club]:
 // the club is there when the stadium of the final is its own ground.
 // main is the cup whose winner plays in Europe.
@@ -165,10 +191,10 @@ export const own95=(t,at)=>!!t.parts90&&(!!t.rule90.split.zip&&at>0||!!t.rule90.
 // round k stand first in t.alive, the ones that rest or join later stand behind them.
 export function enter90(t,id){
  const play=t.play90||t.bar90?.play
- let at=t.alive.indexOf(id),step=t.bar90?step90(t).step:t.round
+ let at=t.alive.indexOf(id),{step}=step90(t)
  if(!play||at<play[step])return t.round
  for(;at>=play[step];step++)at-=play[step]/2
- return t.bar90?start90(t,step):step
+ return start90(t,step)
 }
 // The version of the world inside a save: 2 up to package 90, 4 with these countries and the
 // texts of save90.mjs, 5 with all the countries of Europe. (3 had the countries in plain text and never left the workshop.)

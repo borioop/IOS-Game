@@ -4,7 +4,7 @@
 import {hash31} from './transfers31.mjs'
 import {art36 as art63} from './panorama.mjs'
 import {team,info,leaguePairs90,upcoming,person63,groupPairs83,firstLeg83,bar90} from './world.mjs'
-import {enter90,step90} from './lands90.mjs'
+import {enter90,step90,rounds90} from './lands90.mjs'
 import {friendly83} from './tour83.mjs'
 import {ground50} from './side50.mjs'
 import {nobody90} from './finals88.mjs'
@@ -101,6 +101,8 @@ export function ahead63(c,n=6){
  for(const [date,i] of w?.calendar||[]){
   const t=w.events[i],k=round.get(i)??t.round
   round.set(i,k+1)
+  // v95: the next season of a league from spring to autumn has no clubs yet.
+  if(t.year95&&k>=rounds90(t))continue
   const national=['national','qual'].includes(t.kind),me=national?w.nation:w.me
   if(national&&!t.real83?!t.ids.includes(me):!(t.losers84&&k===t.round?t.losers84:t.alive?.length?t.alive:t.ids).includes(me))continue
   // v90: a club that rests or joins later has no match on this day.

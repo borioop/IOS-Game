@@ -7060,4 +7060,20 @@ Pokaż w Profilu|Show in Profile
 Masz / limit|You have / limit
 od poziomu 5|from level 5
 Bardzo słabe|Very low
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|This league plays from spring to autumn. August falls in the second half of the season, and the table closes before winter.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|The clubs in 7th and 8th play a single match, and the winner faces the third-placed club for a place in the Discoverers Cup.
+W grupie o awans każdy klub zaczyna od zera.|In the promotion group every club starts from zero.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|In the other groups clubs start with bonus points for their position and for the points they won.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Reserve teams can go up no higher than the second tier, and only while their first team plays in the top one.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Reserve teams can go up no higher than the second tier, where at most three of them may play.
+Półfinały pucharu kraju to mecz i rewanż.|The national cup semi-finals are played over two legs.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|The national cup quarter-finals and semi-finals are played over two legs.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|This season eight clubs play in the league cup: six from the top tier and two from the second.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|From next season almost every club from both leagues will take part.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|This match decides a place in the Discoverers Cup
+Zwycięzca gra dalej o miejsce w Europie|The winner stays in the race for Europe
+O Puchar Odkrywców|For the Discoverers Cup
+Baraż o puchary|European play-off
+Koniec sezonu ligi|End of the league season
+Liga gra dalej|League still in progress
 `

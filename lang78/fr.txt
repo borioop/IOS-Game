@@ -7105,3 +7105,19 @@ Pokaż w Profilu|Voir dans le Profil
 Masz / limit|Tu as / limite
 od poziomu 5|dès le niveau 5
 Bardzo słabe|Au plus bas
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Ce championnat se joue du printemps à l’automne. En août, la seconde moitié de la saison est en cours et le classement est figé avant l’hiver.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Le septième et le huitième jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
+W grupie o awans każdy klub zaczyna od zera.|Dans le groupe d’accession, tous les clubs repartent de zéro.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Dans les autres groupes, les clubs démarrent avec un bonus selon leur place et les points obtenus.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Les équipes réserves ne peuvent monter que jusqu’en deuxième division, et seulement si l’équipe première joue dans l’élite.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Les équipes réserves ne peuvent monter que jusqu’en deuxième division, où trois au maximum sont admises.
+Półfinały pucharu kraju to mecz i rewanż.|Les demi-finales de la coupe nationale se jouent en aller-retour.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Les quarts et les demi-finales de la coupe nationale se jouent en aller-retour.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|Cette saison, huit clubs jouent la coupe de la ligue : six de l’élite et deux de la deuxième division.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Dès la saison prochaine, presque tous les clubs des deux divisions y participeront.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Ce match décide d’une place en Coupe des Découvreurs
+Zwycięzca gra dalej o miejsce w Europie|Le vainqueur reste en course pour l’Europe
+O Puchar Odkrywców|Pour la Coupe des Découvreurs
+Baraż o puchary|Barrage européen
+Koniec sezonu ligi|Fin de la saison de championnat
+Liga gra dalej|Championnat en cours

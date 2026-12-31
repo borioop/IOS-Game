@@ -7088,3 +7088,19 @@ Pokaż w Profilu|Mostra nel Profilo
 Masz / limit|Hai / limite
 od poziomu 5|dal livello 5
 Bardzo słabe|A terra
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Questo campionato si gioca dalla primavera all’autunno. Ad agosto è in corso la seconda metà della stagione e la classifica si chiude prima dell’inverno.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|La settima e l’ottava giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
+W grupie o awans każdy klub zaczyna od zera.|Nel girone promozione tutti ripartono da zero.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|Negli altri gironi si parte con un bonus per la posizione e per i punti conquistati.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Le seconde squadre possono salire al massimo nella seconda serie, e solo se la prima squadra gioca nella massima.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Le seconde squadre possono salire al massimo nella seconda serie, dove ne sono ammesse non più di tre.
+Półfinały pucharu kraju to mecz i rewanż.|Le semifinali di coppa nazionale si giocano con andata e ritorno.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Quarti e semifinali di coppa nazionale si giocano con andata e ritorno.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|In questa stagione la coppa di lega ha otto squadre: sei della massima serie e due della seconda.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Dalla prossima stagione ci saranno quasi tutte le squadre delle due serie.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|Questa partita vale un posto in Coppa degli Esploratori
+Zwycięzca gra dalej o miejsce w Europie|Chi vince resta in corsa per l’Europa
+O Puchar Odkrywców|Per la Coppa degli Esploratori
+Baraż o puchary|Spareggio europeo
+Koniec sezonu ligi|Fine del campionato
+Liga gra dalej|Campionato in corso

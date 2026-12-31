@@ -96,7 +96,7 @@ export function medals27(c,family){
  for(const [key,name] of [['road','Pojazdy'],['personal','Kolekcja osobista'],['estate','Nieruchomości']])
    family(name,owned94(c,key),[1,2,4,6,8,20,40])
  family('Decyzje po obietnicach',c.journal25?.filter(e=>e.choice&&e.choice!=='Koniec związku').length,[1,2,4,6,9])
- family('Sezony na podium',c.archive?.filter(y=>y.place>0&&y.place<=3).length,[1,3,5,10,15])
+ family('Sezony na podium',c.archive?.filter(y=>y.place>0&&y.place<=3&&!y.half95).length,[1,3,5,10,15])
 }
 // v63: the whole career by competition, from the matches kept in the save.
 export function split63(c){

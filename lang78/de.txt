@@ -7100,3 +7100,19 @@ Pokaż w Profilu|Im Profil zeigen
 Masz / limit|Du hast / Grenze
 od poziomu 5|ab Stufe 5
 Bardzo słabe|Am Boden
+Ta liga gra od wiosny do jesieni. W sierpniu trwa druga połowa sezonu, a tabela zamyka się przed zimą.|Diese Liga spielt vom Frühjahr bis zum Herbst. Im August läuft die zweite Saisonhälfte, und vor dem Winter steht die Abschlusstabelle.
+Kluby z miejsc 7 i 8 grają jeden mecz, a zwycięzca walczy z trzecim klubem ligi o Puchar Odkrywców.|Der Siebte und der Achte bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
+W grupie o awans każdy klub zaczyna od zera.|In der Aufstiegsgruppe beginnen alle Vereine bei null.
+W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.|In den anderen Gruppen starten die Vereine mit Bonuspunkten für ihren Platz und ihre bisherigen Punkte.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi i tylko wtedy, gdy pierwszy zespół gra w najwyższej.|Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, und nur, wenn die erste Mannschaft in der höchsten spielt.
+Drużyny rezerw mogą awansować najwyżej do drugiej ligi, a grają w niej co najwyżej trzy.|Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, dort dürfen maximal drei von ihnen spielen.
+Półfinały pucharu kraju to mecz i rewanż.|Die Halbfinals im Landespokal werden mit Hin- und Rückspiel ausgetragen.
+Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.|Viertel- und Halbfinals im Landespokal werden mit Hin- und Rückspiel ausgetragen.
+W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.|In dieser Saison spielen acht Vereine im Ligapokal: sechs aus der höchsten Liga und zwei aus der zweiten.
+Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.|Ab der nächsten Saison sind fast alle Vereine beider Ligen dabei.
+Ten mecz decyduje o miejscu w Pucharze Odkrywców|In diesem Spiel geht es um einen Platz im Entdeckerpokal
+Zwycięzca gra dalej o miejsce w Europie|Der Sieger spielt weiter um einen Platz in Europa
+O Puchar Odkrywców|Um den Entdeckerpokal
+Baraż o puchary|Europapokal-Play-off
+Koniec sezonu ligi|Ende der Ligasaison
+Liga gra dalej|Liga läuft noch

@@ -7059,6 +7059,22 @@ Ver en el Perfil
 Tienes / límite
 desde el nivel 5
 Por los suelos
+Esta liga se juega de primavera a otoño. En agosto va por la segunda mitad y la clasificación se cierra antes del invierno.
+El séptimo y el octavo juegan un solo partido, y el ganador se mide al tercero por una plaza en la Copa de los Descubridores.
+En el grupo de ascenso todos empiezan de cero.
+En los demás grupos los clubes empiezan con una bonificación por su puesto y por los puntos logrados.
+Los filiales solo pueden subir hasta la segunda categoría, y siempre que su primer equipo juegue en la máxima.
+Los filiales solo pueden subir hasta la segunda categoría, donde caben tres como máximo.
+Las semifinales de la copa nacional son a ida y vuelta.
+Los cuartos y las semifinales de la copa nacional son a ida y vuelta.
+Esta temporada juegan la copa de la liga ocho clubes: seis de la máxima categoría y dos de la segunda.
+Desde la próxima temporada la jugarán casi todos los clubes de ambas categorías.
+Este partido decide una plaza en la Copa de los Descubridores
+El ganador sigue luchando por una plaza en Europa
+Por la Copa de los Descubridores
+Playoff europeo
+Fin de la temporada de liga
+Liga en curso
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14220,6 +14236,22 @@ Ver no Perfil
 Você tem / limite
 a partir do nível 5
 No chão
+Esta liga vai da primavera ao outono. Em agosto a temporada está na segunda metade, e a tabela fecha antes do inverno.
+O sétimo e o oitavo fazem jogo único, e o vencedor enfrenta o terceiro por uma vaga na Copa dos Descobridores.
+No grupo do acesso todos começam do zero.
+Nos outros grupos os clubes começam com bônus pela posição e pelos pontos conquistados.
+Os times B só podem subir até a segunda divisão, e apenas se o time principal estiver na primeira.
+Os times B só podem subir até a segunda divisão, que aceita no máximo três deles.
+As semifinais da copa nacional são em ida e volta.
+As quartas e as semifinais da copa nacional são em ida e volta.
+Nesta temporada a copa da liga tem oito clubes: seis da primeira divisão e dois da segunda.
+A partir da próxima temporada, quase todos os clubes das duas divisões vão jogar.
+Este jogo decide uma vaga na Copa dos Descobridores
+O vencedor segue na briga por uma vaga na Europa
+Pela Copa dos Descobridores
+Repescagem europeia
+Fim da temporada da liga
+Liga em andamento
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21376,6 +21408,22 @@ Im Profil zeigen
 Du hast / Grenze
 ab Stufe 5
 Am Boden
+Diese Liga spielt vom Frühjahr bis zum Herbst. Im August läuft die zweite Saisonhälfte, und vor dem Winter steht die Abschlusstabelle.
+Der Siebte und der Achte bestreiten ein einziges Spiel, der Sieger spielt gegen den Tabellendritten um den Entdeckerpokal.
+In der Aufstiegsgruppe beginnen alle Vereine bei null.
+In den anderen Gruppen starten die Vereine mit Bonuspunkten für ihren Platz und ihre bisherigen Punkte.
+Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, und nur, wenn die erste Mannschaft in der höchsten spielt.
+Zweite Mannschaften können höchstens in die zweite Liga aufsteigen, dort dürfen maximal drei von ihnen spielen.
+Die Halbfinals im Landespokal werden mit Hin- und Rückspiel ausgetragen.
+Viertel- und Halbfinals im Landespokal werden mit Hin- und Rückspiel ausgetragen.
+In dieser Saison spielen acht Vereine im Ligapokal: sechs aus der höchsten Liga und zwei aus der zweiten.
+Ab der nächsten Saison sind fast alle Vereine beider Ligen dabei.
+In diesem Spiel geht es um einen Platz im Entdeckerpokal
+Der Sieger spielt weiter um einen Platz in Europa
+Um den Entdeckerpokal
+Europapokal-Play-off
+Ende der Ligasaison
+Liga läuft noch
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28545,6 +28593,22 @@ Voir dans le Profil
 Tu as / limite
 dès le niveau 5
 Au plus bas
+Ce championnat se joue du printemps à l’automne. En août, la seconde moitié de la saison est en cours et le classement est figé avant l’hiver.
+Le septième et le huitième jouent un match unique, et le vainqueur affronte le troisième pour une place en Coupe des Découvreurs.
+Dans le groupe d’accession, tous les clubs repartent de zéro.
+Dans les autres groupes, les clubs démarrent avec un bonus selon leur place et les points obtenus.
+Les équipes réserves ne peuvent monter que jusqu’en deuxième division, et seulement si l’équipe première joue dans l’élite.
+Les équipes réserves ne peuvent monter que jusqu’en deuxième division, où trois au maximum sont admises.
+Les demi-finales de la coupe nationale se jouent en aller-retour.
+Les quarts et les demi-finales de la coupe nationale se jouent en aller-retour.
+Cette saison, huit clubs jouent la coupe de la ligue : six de l’élite et deux de la deuxième division.
+Dès la saison prochaine, presque tous les clubs des deux divisions y participeront.
+Ce match décide d’une place en Coupe des Découvreurs
+Le vainqueur reste en course pour l’Europe
+Pour la Coupe des Découvreurs
+Barrage européen
+Fin de la saison de championnat
+Championnat en cours
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35722,6 +35786,22 @@ Mostra nel Profilo
 Hai / limite
 dal livello 5
 A terra
+Questo campionato si gioca dalla primavera all’autunno. Ad agosto è in corso la seconda metà della stagione e la classifica si chiude prima dell’inverno.
+La settima e l’ottava giocano una gara secca, e la vincente sfida la terza per un posto in Coppa degli Esploratori.
+Nel girone promozione tutti ripartono da zero.
+Negli altri gironi si parte con un bonus per la posizione e per i punti conquistati.
+Le seconde squadre possono salire al massimo nella seconda serie, e solo se la prima squadra gioca nella massima.
+Le seconde squadre possono salire al massimo nella seconda serie, dove ne sono ammesse non più di tre.
+Le semifinali di coppa nazionale si giocano con andata e ritorno.
+Quarti e semifinali di coppa nazionale si giocano con andata e ritorno.
+In questa stagione la coppa di lega ha otto squadre: sei della massima serie e due della seconda.
+Dalla prossima stagione ci saranno quasi tutte le squadre delle due serie.
+Questa partita vale un posto in Coppa degli Esploratori
+Chi vince resta in corsa per l’Europa
+Per la Coppa degli Esploratori
+Spareggio europeo
+Fine del campionato
+Campionato in corso
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -42879,6 +42959,22 @@ Toon in Profiel
 Je hebt / limiet
 vanaf niveau 5
 Heel laag
+Deze competitie loopt van de lente tot de herfst. In augustus is de tweede seizoenshelft bezig en voor de winter staat de eindstand vast.
+De nummers 7 en 8 spelen één wedstrijd en de winnaar speelt tegen de nummer drie om een plek in de Ontdekkersbeker.
+In de promotiegroep begint elke club op nul.
+In de andere groepen beginnen clubs met bonuspunten voor hun plek en hun behaalde punten.
+Beloftenteams kunnen hooguit naar het tweede niveau promoveren, en alleen als het eerste elftal op het hoogste niveau speelt.
+Beloftenteams kunnen hooguit naar het tweede niveau promoveren, waar er maximaal drie mogen spelen.
+De halve finales van de nationale beker gaan over twee duels.
+De kwartfinales en halve finales van de nationale beker gaan over twee duels.
+Dit seizoen spelen acht clubs in de ligabeker: zes van het hoogste niveau en twee van het tweede.
+Vanaf volgend seizoen doen bijna alle clubs van beide niveaus mee.
+Deze wedstrijd beslist over een plek in de Ontdekkersbeker
+De winnaar blijft in de race voor Europa
+Om de Ontdekkersbeker
+Europese play-off
+Einde van het competitieseizoen
+Competitie loopt nog
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50108,6 +50204,22 @@ Profilde göster
 Sende / sınır
 5. seviyeden itibaren
 Çok düşük
+Bu lig ilkbahardan sonbahara kadar oynanır. Ağustosta sezonun ikinci yarısı sürer, puan durumu kıştan önce kesinleşir.
+Yedinci ile sekizinci tek maç oynar, kazanan Kâşifler Kupası bileti için lig üçüncüsüyle karşılaşır.
+Yükselme grubunda tüm takımlar sıfırdan başlar.
+Diğer gruplarda takımlar, sıralarına ve topladıkları puanlara göre bonus puanla başlar.
+B takımları en fazla ikinci lige yükselebilir, o da yalnız A takımı en üst ligdeyse.
+B takımları en fazla ikinci lige yükselebilir ve orada en çok üçü oynayabilir.
+Ulusal kupada yarı finaller iki maç üzerinden oynanır.
+Ulusal kupada çeyrek ve yarı finaller iki maç üzerinden oynanır.
+Bu sezon lig kupasında sekiz takım var: altısı en üst ligden, ikisi ikinci ligden.
+Gelecek sezondan itibaren iki ligin neredeyse tüm takımları katılacak.
+Bu maç Kâşifler Kupası biletini belirleyecek
+Kazanan Avrupa yarışını sürdürür
+Kâşifler Kupası için
+Avrupa play-off’u
+Lig sezonu sona erdi
+Lig devam ediyor
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57436,6 +57548,22 @@ Lihat di Profil
 Punyamu / batas
 mulai level 5
 Sangat rendah
+Liga ini bergulir dari musim semi hingga musim gugur. Agustus masuk paruh kedua musim, dan klasemen ditutup sebelum musim dingin.
+Peringkat 7 dan 8 bertemu dalam satu laga, lalu pemenangnya melawan peringkat ketiga demi tiket Piala Penjelajah.
+Di grup promosi semua klub mulai dari nol.
+Di grup lain klub memulai dengan poin bonus dari posisi dan poin yang sudah diraih.
+Tim cadangan paling tinggi bisa promosi ke kasta kedua, dan hanya jika tim utamanya bermain di kasta tertinggi.
+Tim cadangan paling tinggi bisa promosi ke kasta kedua, dan di sana maksimal hanya tiga yang boleh bermain.
+Semifinal piala nasional dimainkan dalam dua leg.
+Perempat final dan semifinal piala nasional dimainkan dalam dua leg.
+Musim ini piala liga diikuti delapan klub: enam dari kasta tertinggi dan dua dari kasta kedua.
+Mulai musim depan hampir semua klub dari kedua kasta akan ikut.
+Laga ini menentukan satu tiket Piala Penjelajah
+Pemenangnya tetap berpeluang ke Eropa
+Demi Piala Penjelajah
+Play-off Eropa
+Akhir musim liga
+Liga masih berjalan
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

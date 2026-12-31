@@ -2,7 +2,7 @@
 // decided, and the small facts of a match that no other module kept. The medals
 // of medals55.mjs and some events of script49.mjs read them. Nothing here is
 // guessed: every number comes from a match that was played.
-import {leagues,rounds90,reserve90,left90,own95} from './lands90.mjs'
+import {leagues,rounds90,reserve90,left90,own95,climbs90} from './lands90.mjs'
 import {hash31} from './transfers31.mjs'
 import {matchDay31} from './weather.mjs'
 import {leaders,division,team,worthOf88,moves90} from './world.mjs'
@@ -39,7 +39,7 @@ export function fate55(w){
  const reach=others.filter(({id,p})=>p+3*left90(t,id)>=mine).length,gone=others.filter(({p})=>p>mine+3*left).length
  const place=1+others.filter(({p})=>p>mine).length
  // Reserve sides never go up, so they are not in the way.
- const now=!reach&&(top||up)?top?'mistrzostwo':'awans':up&&others.filter(({id,p})=>!reserve90(id)&&p+3*left90(t,id)>=mine).length<up?'awans':
+ const now=!reach&&(top||up)?top?'mistrzostwo':'awans':up&&others.filter(({id,p})=>(!reserve90(id)||climbs90(d))&&p+3*left90(t,id)>=mine).length<up?'awans':
   risk&&n-1-reach>=risk?'utrzymanie':sure&&gone>=n-sure?'spadek':''
  return {now,left,zone:risk>0&&place>n-risk,place,n}
 }
@@ -123,24 +123,26 @@ export function round55(c,r,game,x){
  q.n++;q.sum+=r.rating;if(!r.goals)q.all=false
  if(r.rating>=8.5){add('week');c.log.push('Jedenastka kolejki')}
  // ---- The table ----
- const f=fate55(w),old=s.fate?.season===c.season?s.fate:{now:'',zone:false}
+ // v95: a league from spring to autumn has seasons of its own.
+ const year=game.t.year95||c.season
+ const f=fate55(w),old=s.fate?.season===year?s.fate:{now:'',zone:false}
  // Safety is news only for a side that had something to fear.
  if(f.now==='utrzymanie'&&f.place<=f.n*.6)f.now=old.now==='utrzymanie'?'utrzymanie':''
  if(f.now!==old.now){
   if(f.now==='mistrzostwo'&&r.goals)add('titleGoal')
   if(f.now==='utrzymanie'&&!f.left&&old.zone)add('escape')
-  s.fate={season:c.season,now:f.now,at:c.played,zone:f.zone,left:f.left}
- }else s.fate={...old,season:c.season,zone:f.zone,left:f.left}
+  s.fate={season:year,now:f.now,at:c.played,zone:f.zone,left:f.left}
+ }else s.fate={...old,season:year,zone:f.zone,left:f.left}
  // ---- The scorers ----
  const {t,goals:mine,mark,league,d}=season55(c),half=Math.ceil(rounds90(t)/2)
  if(t.round>=6&&mine>0){
-  const board=leaders(c,t),i=board.findIndex(p=>!p.id),before=s.rank?.season===c.season?s.rank:null
+  const board=leaders(c,t),i=board.findIndex(p=>!p.id),before=s.rank?.season===year?s.rank:null
   once('top10',i<10);once('top3',i<3);once('autumn',i===0&&t.round===half)
   if(!f.left&&i===0){once('lastRound',before?.now>1);once('ten',mine-(board[1]?.g||0)>=10)}
-  s.rank={season:c.season,now:i+1,at:i<3&&!(before?.best<=3)?c.played:before?.at,best:Math.min(before?.best??99,i+1)}
+  s.rank={season:year,now:i+1,at:i<3&&!(before?.best<=3)?c.played:before?.at,best:Math.min(before?.best??99,i+1)}
  }
  // ---- Records ----
- const broken=s.broken?.season===c.season&&s.broken.club===w.me?s.broken:s.broken={season:c.season,club:w.me}
+ const broken=s.broken?.season===year&&s.broken.club===w.me?s.broken:s.broken={season:year,club:w.me}
  if(mine>mark){
   ;(c.marks55??={})[w.me]=mine
   if(!broken.mark){

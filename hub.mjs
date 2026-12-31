@@ -60,8 +60,8 @@ import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
-import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90} from './lands90.mjs'
-import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,cupText95,europe95,weaker95} from './rules95.mjs'
+import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90} from './lands90.mjs'
+import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupText95,europe95,weaker95} from './rules95.mjs'
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
@@ -427,7 +427,7 @@ function todoStrip51(p){
 }
 function lockerArt(p){
   const color=p.world?info(p.world,p.world.me).color:colors[p.club]
-  const wins=(p.archive||[]).filter(a=>a.place===1).length
+  const wins=(p.archive||[]).filter(a=>a.place===1&&!a.half95).length
   const tier=wins?2:p.season>1?1:0
   // Recolour the textile only. Preserve front lighting, fabric texture and surrounding props.
   const jersey='M121 66 Q150 78 179 66 L191 76 Q221 86 225 96 Q244 128 254 163 L217 185 L210 172 Q208 235 218 307 Q150 325 79 305 Q92 232 89 171 L83 185 L45 163 Q56 130 74 96 Q79 87 109 76Z'
@@ -828,7 +828,7 @@ function marketPanel(){
   let html=''
   if(w.end){
     const a=c.archive.at(-1)
-    html=panorama('sezon','Sezon '+seasonLabel(c.season),a.team+' · '+a.place+'. miejsce','minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
+    html=panorama('sezon','Sezon '+seasonLabel(c.season),a.team+' · '+(a.half95?'Liga gra dalej':a.place+'. miejsce'),'minor')+row('Gole / asysty w lidze',a.goals+' / '+a.assists)+
       honours52(a.honors)+winners52(a.winners,c.name)+ballon33()+
       '<details><summary>Jedenastka sezonu</summary>'+esc(a.xi.join(' · '))+'</details>'
   }
@@ -855,8 +855,8 @@ function boards(){
   // v90: one country after another.
   const groups={}
   w.events.forEach((e,i)=>{
-    const land=lands[leagues[e.kind==='league'?i:e.d]?.[1]]
-    ;(groups[land||(e.kind==='cup'?e.name.split(' · ')[1]:e.kind==='world'?'Europa':'Reprezentacja')]??=[]).push([i,e.name])
+    const land=lands[leagues[e.closed95??(e.kind==='league'?i:e.d)]?.[1]]
+    ;(groups[land||(e.kind==='cup'?e.name.split(' · ')[1]:e.kind==='world'?'Europa':'Reprezentacja')]??=[]).push([i,e.name+(e.year95?' · '+e.year95:'')])
   })
   groups['Klasyfikacje']=['Świat · Kryształowy But','Historia świata','Historia klubu','Historia kadry'].map((s,i)=>[w.events.length+i,s])
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
@@ -896,13 +896,13 @@ function refreshBoards(){
   const el=root.querySelector('#boards')
   if(!el)return
   const w=c.world,i=Number(el.querySelector('select').value),metric=Number(el.dataset.metric||0)
-  const extra=i-w.events.length,e=w.events[i]
+  const extra=i-w.events.length,e=w.events[i],d=e?.closed95??i
   const k=metric+1
   const help=root.querySelector('.leagueHelp27')
-  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(i)
+  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
   const cover=root.querySelector('#competitionArt')
-  const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[i][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
-  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+seasonLabel(c.season)+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
+  const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
+  cover.innerHTML=panorama(theme,esc(el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   // v92: the matches ahead stand under the table, then the last results.
   let html='',ours='',ahead93=''
   const rule=rule83(e,c.season)
@@ -923,7 +923,7 @@ function refreshBoards(){
     // v90: every round of a cup or of play-offs.
     const knock=['cup','playoff'].includes(e.kind)
     if(knock){
-      const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
+      const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
         e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?e.bar90.prize==='down'?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
@@ -934,7 +934,7 @@ function refreshBoards(){
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
-      const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,i,order):[]
+      const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,d,order):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll'+(ids.length<13?' whole91':'')+'"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
       (e.parts90?ids.slice().sort((a,b)=>part95(e,a)-part95(e,b)):ids).map((id,j,ids)=>{
@@ -942,28 +942,28 @@ function refreshBoards(){
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
         const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[e.parts90?order.indexOf(id):j]||''
-        const at=e.parts90?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(e.parts90.findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+head95(e,i,at)+'</th></tr>':''
+        const at=e.parts90?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(e.parts90.findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+head95(e,d,at)+'</th></tr>':''
         return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(e.parts90?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
-      const text=ruleText90(i),old=leagues[i][1]<6,wide=wide90(w)
-      if(leagues[i][2]===1){
-        const n=leagues[i][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
+      const text=ruleText90(d),old=leagues[d][1]<6,wide=wide90(w)
+      if(leagues[d][2]===1){
+        const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
         html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
-      const four=w.events.some(t=>t.four&&t.d===i)
-      const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===i||t.upper===i&&!t.four))
+      const four=w.events.some(t=>t.four&&t.d===d)
+      const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===d||t.upper===d&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'
       if(text){
-        html+='<p>'+[...text,legText95(i)].filter(Boolean).join(' ')+'</p>'+notes95(i).filter(s=>!s.includes('Liechtenstein')||e.ids.some(apart90)).map(s=>'<p>'+s+'</p>').join('')
-        if(e.ids.some(reserve90))html+='<p>Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.</p>'
-        if(e.rule90?.split){const list=split95(i)[e.parts90?'after':'before'];if(list.length)html+='<p>'+list.join(' ')+'</p>'}
-        if(winter95.codes.includes(code90(leagues[i][1]))&&pause95(w,i)>winter95.days)html+='<p>'+winter95.text+'</p>'
+        html+='<p>'+[...text,legText95(d)].filter(Boolean).join(' ')+'</p>'+notes95(d).filter(s=>!s.includes('Liechtenstein')||e.ids.some(apart90)).map(s=>'<p>'+s+'</p>').join('')
+        if(e.ids.some(reserve90))html+='<p>'+(climbs90(d)?climb95[climbs90(d)<9?1:0]:'Drużyny rezerw nie awansują i nie grają w barażach. Ich miejsce zajmuje następny klub.')+'</p>'
+        if(e.rule90?.split){const list=split95(d)[e.parts90?'after':'before'];if(list.length)html+='<p>'+list.join(' ')+'</p>'}
+        if(winter95.codes.includes(code90(leagues[d][1]))&&pause95(w,d)>winter95.days)html+='<p>'+winter95.text+'</p>'
       }
-      html+='<p class="zones">'+(leagues[i][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,i).drop?'<em>Spadek</em>':'')+'</p>'+(old||wide?guide('Ranking krajów · '+w.coeff[leagues[i][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
+      html+='<p class="zones">'+(leagues[d][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,d).drop?'<em>Spadek</em>':'')+'</p>'+(old||wide?guide('Ranking krajów · '+w.coeff[leagues[d][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
       html+=ahead93+'<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
         const games=slice90(e,k)
         // Two groups that met have other clubs than their first rounds.
@@ -1019,7 +1019,7 @@ function refreshBoards(){
   }
   html=(extra===1?chronicle40(c,{...tools40,esc}):'')+panorama('archiwum','Archiwum sezonów','Historia','minor')+w.history.slice().reverse().map(s=>{
     const a=s.history.find(x=>x[0]===(e?.name||'Świat'))
-    return !a?'':'<details><summary>Sezon '+seasonLabel(s.season)+' · '+(a[1]!=null?team(a[1]):a[0])+'</summary>'+a.slice(2).map((v,j)=>row(['Gole','Asysty','G+A'][j],v?esc(athlete(c,v[0]).name)+' · '+Number(v[1].toFixed(2)):'—')).join('')+'</details>'
+    return !a?'':'<details><summary>Sezon '+(e?.year95?2025+s.season:seasonLabel(s.season))+' · '+(a[1]!=null?team(a[1]):a[0])+'</summary>'+a.slice(2).map((v,j)=>row(['Gole','Asysty','G+A'][j],v?esc(athlete(c,v[0]).name)+' · '+Number(v[1].toFixed(2)):'—')).join('')+'</details>'
   }).join('')
   el.querySelector('#archive').innerHTML=w.history.length?html:''
   el.onchange=refreshBoards
@@ -1133,7 +1133,7 @@ function versus48(){
 }
 function gallery(){
   return versus48()+((read('ot.gallery')||[]).map(p=>'<details><summary>'+esc(p.name)+' · '+p.played+' meczów · '+p.goals+' G / '+p.assists+' A</summary>'+
-    row('Stan konta',cashLabel(p.cash||0))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
+    row('Stan konta',cashLabel(p.cash||0))+legacy27(p)+(p.archive||[]).map(a=>row((a.team||clubs[a.club])+' · sezon '+a.season,a.half95?'Liga gra dalej':a.place+'. miejsce')+esc(a.honors.join(' · '))).join('')+trophiesPanel(p)+history(p)+'</details>').join('')||'<p>Tu zobaczysz zakończone kariery.</p>')
 }
 const art=i=>'<span aria-hidden="true" class="pic atlas'+Math.floor(i/18)+'" style="background-position:'+((i%6)*19.84+.4)+'% '+(Math.floor(i%18/6)*49.3+.7)+'%"></span>'
 const photo=(i,title,tag,group='')=>'<div class="banner photo shot'+i+' '+group+'"><div><small>'+tag+'</small><h1>'+title+'</h1></div></div>'

@@ -3,7 +3,7 @@
 // and every summer leaves one page of news.
 import {crown83,golden} from './tour83.mjs'
 import {age55} from './count55.mjs'
-import {leagues,clubsOf90,leagueEvents90,homeLeague90,reserve90,player90} from './lands90.mjs'
+import {leagues,clubsOf90,leagueEvents90,homeLeague90,reserve90,player90,year90,closed95,done95} from './lands90.mjs'
 import {art36,panorama} from './panorama.mjs'
 import {hash31} from './transfers31.mjs'
 import {short90,tidy90} from './save90.mjs'
@@ -57,7 +57,7 @@ export function sagas40(c,h){
  const pick=list=>list[Math.floor(rnd()*list.length)]
  // Results move the long drift a little: titles attract, relegation hurts.
  // v90: the champions are looked up once, not again for every club.
- const best=new Set(leagueEvents90(w).map(t=>h.first(t)))
+ const best=new Set(done95(w).map(t=>h.first(t)))
  for(const id of clubs40){
   const [,was]=home40(id)
   const won=best.has(id)
@@ -88,7 +88,7 @@ export function sagas40(c,h){
  // Bankruptcy happens below the top level. The club swaps places with the
  // strongest side of the level below, unless there is no level below.
  const euro=new Set((w.entries||[]).flat())
- const poor=clubs40.filter(id=>id!==w.me&&id!==c.home35?.id&&id!==w.loan?.id&&!euro.has(id)&&tier.get(id)===2&&!reserve90(id))
+ const poor=clubs40.filter(id=>id!==w.me&&id!==c.home35?.id&&id!==w.loan?.id&&!euro.has(id)&&tier.get(id)===2&&!reserve90(id)&&!year90(w.divisions.findIndex(ids=>ids.includes(id))))
  const fold=w.fold40
  if(fold!=null||rnd()<.22){
   const id=fold??pick(poor),level=tier.get(id),[n]=home40(id)
@@ -210,13 +210,16 @@ function s40met(c,t){
 export function verdict40(c,h,winter){
  const w=c.world,t=coach40(c,h),s=saga40(w)
  if(!t||w.loan)return
- const d=w.divisions.findIndex(ids=>ids.includes(w.me)),e=winter?w.events[d]:w.events.find(x=>x.kind==='league'&&x.ids.includes(w.me))
+ const d=w.divisions.findIndex(ids=>ids.includes(w.me)),year=year90(d)
+ // v95: from spring to autumn the season ends in the winter, and the summer is its middle.
+ const e=winter&&year?w.events.find(x=>x.closed95!=null&&x.ids.includes(w.me)):winter?w.events[d]:w.events.find(x=>x.kind==='league'&&x.ids.includes(w.me))
  if(!e)return
+ const half=year?!winter:winter
  const place=h.table(e).indexOf(w.me)+1
  const expected=e.ids.filter(id=>w.power[id]>w.power[w.me]).length+1
  // v90: three places are a lot in a league of ten clubs, so the places count by its size.
  const roll=h.rand(w),bad=Math.round((place-expected)*(e.rule90?Math.max(1,18/e.ids.length):1))
- const fate=bad>=(winter?7:5)?roll<(winter?.6:.7)?'zwolniony':'' :winter?'':bad<=-4&&roll<.35?'awans':roll<.13?'koniec':''
+ const fate=bad>=(half?7:5)?roll<(half?.6:.7)?'zwolniony':'' :half?'':bad<=-4&&roll<.35?'awans':roll<.13?'koniec':''
  if(!fate)return
  const old={...t},trust=c.ties[0]
  s40met(c,{...t,trust})

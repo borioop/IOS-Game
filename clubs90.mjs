@@ -605,7 +605,6 @@ export const clubs90=[
  ['Letterkenny Errigal','#FFFFFF','#111111',17,34,1000],
  ['Newbridge Ropeworks','#FFFFFF','#1C8A48',17,33,1000],
  ['Salthill Prom','#14306B','#FFFFFF',17,33,1000],
- ['Monaghan Drumlins','#1E5FB4','#FFFFFF',17,32,3000],
  ['Donegal Fiddlers','#8CCBEF','#0B1F4B',17,32,800],
  ['Clondalkin Papermill','#1B2A57','#F2C500',17,31,1000],
  ['Waterford Copper Coast','#7A1F3D','#8CCBEF',17,31,1000],
@@ -676,12 +675,13 @@ export const plan90=[
    {name:'Baraż · Liga Turecka 2',d:29,upper:30,seats:[[29,4],[29,7],[29,5],[29,6],[29,3]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'up'}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[15,45,135,195,285,405,465],play:[20,64,32,16,8,4,2],final:['Antalya','Turcja',32539],spare:[{for:[786],local:[775],at:['Gaziantep','Turcja',30320]}]}
+   {name:'Puchar kraju',dates:[15,45,135,195,285,365,425,465],play:[20,64,32,16,8,4,2],legs:[1,1,1,1,1,2,1],final:['Antalya','Turcja',32539],spare:[{for:[786],local:[775],at:['Gaziantep','Turcja',30320]}]}
   ]},
  {name:'Portugalia',
   code:'PT',
   coeff:12,
   reserves:[860,863,867,881],
+  climb:99,
   pay:0.7,
   board:'ACADEMIA',
   goal:2,
@@ -689,8 +689,8 @@ export const plan90=[
   money:{rich:0.22,keen:0.9,firm:1.02,share:[1,0.4,0.15],book:[32,1.5,0.1],least:[0.5,0.08,0.01]},
   derbies:[[429,415,1],[429,414],[451,842],[853,849],[851,875],[856,855],[866,862],[883,885]],
   leagues:[
-   {name:'Liga Portugalska 3 · 1',level:3,ids:[873,874,875,876,877,878,879,880,881,882],rule:{split:{after:18,merge:4,zero:1,parts:[[8,14],[6,10]]},up:2,down:0,weeks:{autumn:18,from:300}}},
-   {name:'Liga Portugalska 3 · 2',level:3,ids:[883,884,885,886,887,888,889,890,891,892],rule:{split:{after:18,merge:4,zero:1,parts:[[8,14],[6,10]]},up:0,down:0,weeks:{autumn:18,from:300}}},
+   {name:'Liga Portugalska 3 · 1',level:3,ids:[873,874,875,876,877,878,879,880,881,882],rule:{split:{after:18,merge:4,zero:1,bonus:1,parts:[[8,14],[6,10]]},up:2,down:0,weeks:{autumn:18,from:300}}},
+   {name:'Liga Portugalska 3 · 2',level:3,ids:[883,884,885,886,887,888,889,890,891,892],rule:{split:{after:18,merge:4,zero:1,bonus:1,parts:[[8,14],[6,10]]},up:0,down:0,weeks:{autumn:18,from:300}}},
    {name:'Liga Portugalska 2',level:2,ids:[444,856,857,858,859,860,861,862,863,864,865,866,867,868,869,870,871,872],rule:{up:2,down:2}},
    {name:'Liga Portugalska 1',level:1,ids:[414,415,429,451,842,843,844,845,846,847,848,849,850,851,852,853,854,855],rule:{up:0,down:2}}
   ],
@@ -700,12 +700,13 @@ export const plan90=[
   ],
   cups:[
    {name:'Puchar kraju',dates:[25,145,225,305,405,465],play:[40,32,16,8,4,2],final:['Oeiras pod Lizboną','Portugalia',37593]},
-   {name:'Puchar ligi',dates:[15,45,55,135,205,265,285],play:[22,16,8,4,8,4,2],levels:[1,2],late:{clubs:6,from:4},final:['Leiria','Portugalia',23888],neutral:4}
+   {name:'Puchar ligi',dates:[15,45,55,135,205,265,285],play:[22,16,8,4,8,4,2],early:{dates:[135,245,255],play:[8,4,2],best:[[1,6],[2,2]]},levels:[1,2],late:{clubs:6,from:4},final:['Leiria','Portugalia',23888],neutral:4}
   ]},
  {name:'Belgia',
   code:'BE',
   coeff:10,
   reserves:[913,914,915,918,934,935,943,944,946],
+  climb:99,
   board:'ACADEMY',
   goal:2,
   axis:[[921,0],[922,1],[923,24],[924,21],[925,13],[926,14],[927,19],[928,9],[929,16],[930,17],[931,27],[932,7],[933,5],[934,28],[935,6],[936,2],[937,37],[938,31],[939,33],[940,44],[941,41],[942,38],[943,32],[944,35],[945,45],[946,38],[947,43],[948,42],[906,12],[907,29],[908,34],[909,25],[910,10],[911,35],[912,17],[913,6],[914,30],[915,22],[916,40],[917,23],[918,8],[919,46],[920,36],[416,6],[434,32],[893,22],[439,30],[456,8],[464,26],[894,12],[895,35],[896,18],[897,38],[898,15],[899,28],[900,4],[901,6],[902,11],[903,20],[904,39],[905,3]],
@@ -721,12 +722,13 @@ export const plan90=[
    {name:'Baraż · Liga Belgijska 2',d:37,upper:38,seats:[[37,2],[37,5],[37,3],[37,4]],play:[4,2],legs:[2,2],prize:'up'}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[45,145,205,265,305,465],play:[40,32,16,8,4,2],final:['Bruksela','Belgia',50093]}
+   {name:'Puchar kraju',dates:[45,145,205,265,305,345,465],play:[40,32,16,8,4,2],legs:[1,1,1,1,2,1],final:['Bruksela','Belgia',50093]}
   ]},
  {name:'Austria',
   code:'AT',
   coeff:6,
   reserves:[961,967,968,971],
+  climb:3,
   board:'AKADEMIE',
   goal:3,
   axis:[[974,3],[975,1],[976,15],[977,12],[978,10],[979,11],[980,6],[981,22],[982,7],[983,8],[984,16],[985,4],[986,1],[987,20],[988,2],[989,9],[990,24],[991,44],[992,43],[993,39],[994,42],[995,37],[996,29],[997,34],[998,31],[999,28],[1000,35],[1001,36],[1002,26],[1003,38],[1004,47],[1005,33],[958,25],[959,41],[960,13],[961,32],[962,5],[963,23],[964,0],[965,1],[966,27],[967,17],[968,1],[969,48],[970,18],[971,1],[972,32],[973,19],[436,32],[949,1],[440,17],[426,25],[950,1],[951,21],[952,14],[953,30],[954,46],[955,17],[956,40],[957,45]],
@@ -751,7 +753,7 @@ export const plan90=[
   apart:[1015],
   board:'ACADEMY',
   goal:3,
-  money:{rich:0.27,keen:0.85,firm:0.88,share:[1,0.35,0.1],book:[8,0.5,0.03],least:[0.3,0.05,0.005]},
+  money:{rich:0.27,keen:0.85,firm:0.88,share:[1,0.35,0.1],book:[10.2,0.5,0.03],least:[0.3,0.05,0.005]},
   derbies:[[1008,1013,1],[1013,1014],[1006,476],[1010,1012],[1012,1019],[1010,1021],[459,1027],[1011,1024]],
   leagues:[
    {name:'Liga Szwajcarska 3',level:3,ids:[1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043],rule:{up:1,down:0,weeks:{autumn:18,from:310}}},
@@ -770,7 +772,7 @@ export const plan90=[
   reserves:[],
   board:'AKADEMI',
   goal:2,
-  money:{rich:0.2,keen:0.88,firm:0.92,share:[1,0.35,0.1],book:[9,0.6,0.03],least:[0.25,0.05,0.005]},
+  money:{rich:0.2,keen:0.88,firm:0.92,share:[1,0.35,0.1],book:[7.3,0.5,0.03],least:[0.25,0.05,0.005]},
   derbies:[[453,1044,1],[474,1049],[454,1046],[473,1050],[1053,1051],[1058,1055],[1061,1069],[1066,1073]],
   leagues:[
    {name:'Liga Duńska 3',level:3,ids:[1064,1065,1066,1067,1068,1069,1070,1071,1072,1073,1074,1075],rule:{split:{after:22,parts:[[6,10],[6,10]]},up:2,down:0,weeks:{autumn:17,to:205,from:320,extra:[45,145]}}},
@@ -781,7 +783,7 @@ export const plan90=[
 
   ],
   cups:[
-   {name:'Puchar kraju',dates:[25,55,135,195,405,445],play:[8,32,16,8,4,2],final:['Kopenhaga','Dania',38065],spare:[{for:[453],local:[1044],at:['Brøndby','Dania',28000]},{for:[453],local:[],at:['Esbjerg','Dania',17442]}]}
+   {name:'Puchar kraju',dates:[25,55,135,195,215,365,405,445],play:[8,32,16,8,4,2],legs:[1,1,1,2,2,1],final:['Kopenhaga','Dania',38065],spare:[{for:[453],local:[1044],at:['Brøndby','Dania',28000]},{for:[453],local:[],at:['Esbjerg','Dania',17442]}]}
   ]},
  {name:'Szwecja',
   code:'SE',
@@ -793,15 +795,15 @@ export const plan90=[
   money:{rich:0.14,keen:0.82,firm:0.8,share:[1,0.4,0.12],book:[3.4,0.4,0.02],least:[0.15,0.03,0.005]},
   derbies:[[1080,1079,1],[1080,1078],[1078,1079],[1083,1084],[1083,1089],[1077,1097],[1086,1098],[1088,1092]],
   leagues:[
-   {name:'Liga Szwedzka 3 · 1',level:3,ids:[1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
-   {name:'Liga Szwedzka 3 · 2',level:3,ids:[1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
-   {name:'Liga Szwedzka 2',level:2,ids:[1091,1092,1093,1094,1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
-   {name:'Liga Szwedzka 1',level:1,ids:[1076,1077,1078,1079,479,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}}
+   {name:'Liga Szwedzka 3 · 1',level:3,ids:[1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}},
+   {name:'Liga Szwedzka 3 · 2',level:3,ids:[1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138],rule:{up:1,down:0,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}},
+   {name:'Liga Szwedzka 2',level:2,ids:[1091,1092,1093,1094,1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}},
+   {name:'Liga Szwedzka 1',level:1,ids:[1076,1077,1078,1079,479,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}}
   ],
   bars:[
-   {name:'Baraż · Liga Szwedzka 3 · 1',d:49,upper:51,seats:[[51,13],[49,2]],play:[2],legs:[2],prize:'tie',turn:1},
-   {name:'Baraż · Liga Szwedzka 3 · 2',d:50,upper:51,seats:[[51,14],[50,2]],play:[2],legs:[2],prize:'tie',turn:1},
-   {name:'Baraż · Liga Szwedzka 2',d:51,upper:52,seats:[[51,3],[51,4],[52,14]],play:[2,2],legs:[2,2],prize:'tie'}
+   {name:'Baraż · Liga Szwedzka 3 · 1',d:49,upper:51,seats:[[51,13],[49,2]],play:[2],legs:[2],prize:'tie',turn:1,days:[[196,200],[206,210],[218,224]]},
+   {name:'Baraż · Liga Szwedzka 3 · 2',d:50,upper:51,seats:[[51,14],[50,2]],play:[2],legs:[2],prize:'tie',turn:1,days:[[196,200],[206,210],[218,224]]},
+   {name:'Baraż · Liga Szwedzka 2',d:51,upper:52,seats:[[51,3],[51,4],[52,14]],play:[2,2],legs:[2,2],prize:'tie',days:[[196,200],[206,210],[218,224]]}
   ],
   cups:[
    {name:'Puchar kraju',dates:[25,45,135,345,355,465],play:[62,32,16,8,4,2],final:['Sztokholm','Szwecja',50653],spare:[{for:[1080],local:[1081,1083,1084,1089,1132],at:['Göteborg','Szwecja',18454]}]}
@@ -813,17 +815,17 @@ export const plan90=[
   board:'AKADEMI',
   goal:3,
   axis:[[1167,0],[1168,25],[1169,1],[1170,22],[1171,9],[1172,8],[1173,17],[1174,19],[1175,9],[1176,15],[1177,13],[1178,6],[1179,10],[1180,21],[1181,36],[1182,31],[1183,43],[1184,28],[1185,31],[1186,46],[1187,32],[1188,42],[1189,45],[1190,44],[1191,31],[1192,29],[1193,35],[1194,40],[1151,7],[1152,26],[1153,4],[1154,37],[1155,30],[1156,3],[1157,31],[1158,18],[1159,41],[1160,11],[1161,27],[1162,5],[1163,12],[1164,39],[1165,9],[1166,33],[419,45],[427,6],[465,9],[1139,46],[1140,15],[1141,40],[1142,31],[448,34],[1143,23],[1144,24],[1145,38],[1146,20],[1147,31],[1148,16],[1149,2],[1150,14]],
-  money:{rich:0.08,keen:0.84,firm:0.85,share:[1,0.4,0.12],book:[5,0.3,0.02],least:[0.1,0.02,0.005]},
+  money:{rich:0.08,keen:0.84,firm:0.85,share:[1,0.4,0.12],book:[4.7,0.3,0.02],least:[0.1,0.02,0.005]},
   derbies:[[1142,448,1],[419,1139],[1141,1140],[465,427],[1143,1144],[1140,1150],[427,1153],[1142,1157]],
   leagues:[
-   {name:'Liga Norweska 3 · 1',level:3,ids:[1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]}}},
-   {name:'Liga Norweska 3 · 2',level:3,ids:[1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]}}},
-   {name:'Liga Norweska 2',level:2,ids:[1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}},
-   {name:'Liga Norweska 1',level:1,ids:[419,427,465,1139,1140,1141,1142,448,1143,1144,1145,1146,1147,1148,1149,1150],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]}}}
+   {name:'Liga Norweska 3 · 1',level:3,ids:[1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]},year:1}},
+   {name:'Liga Norweska 3 · 2',level:3,ids:[1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:360,extra:[405,445]},year:1}},
+   {name:'Liga Norweska 2',level:2,ids:[1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166],rule:{up:2,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}},
+   {name:'Liga Norweska 1',level:1,ids:[419,427,465,1139,1140,1141,1142,448,1143,1144,1145,1146,1147,1148,1149,1150],rule:{up:0,down:2,weeks:{autumn:15,to:190,from:360,extra:[145,405,425,445,455]},year:1}}
   ],
   bars:[
-   {name:'Baraż · Liga Norweska 3',d:53,upper:55,seats:[[53,2],[54,2],[55,14]],play:[2,2],legs:[2,2],prize:'tie'},
-   {name:'Baraż · Liga Norweska 2',d:55,upper:56,seats:[[55,3],[55,6],[55,4],[55,5],[56,14]],play:[4,2,2],legs:[2,2,2],prize:'tie'}
+   {name:'Baraż · Liga Norweska 3',d:53,upper:55,seats:[[53,2],[54,2],[55,14]],play:[2,2],legs:[2,2],prize:'tie',days:[[196,200],[206,210],[218,224]]},
+   {name:'Baraż · Liga Norweska 2',d:55,upper:56,seats:[[55,3],[55,6],[55,4],[55,5],[56,14]],play:[4,2,2],legs:[2,2,2],prize:'tie',days:[[196,200],[206,210],[218,224]]}
   ],
   cups:[
    {name:'Puchar kraju',dates:[25,45,135,345,355,465],play:[56,32,16,8,4,2],final:['Oslo','Norwegia',27182]}
@@ -835,7 +837,7 @@ export const plan90=[
   board:'ACADEMIE',
   goal:4,
   axis:[[1232,4],[1233,2],[1234,3],[1235,9],[1236,14],[1237,11],[1238,22],[1239,14],[1240,23],[1241,21],[1242,7],[1243,20],[1244,6],[1245,26],[1246,10],[1247,25],[1248,56],[1249,35],[1250,32],[1251,43],[1252,55],[1253,41],[1254,33],[1255,30],[1256,45],[1257,39],[1258,53],[1259,51],[1260,42],[1261,59],[1262,34],[1263,38],[1210,58],[1211,27],[1212,44],[1213,47],[1214,48],[1215,14],[1216,5],[1217,12],[1218,29],[1219,19],[1220,14],[1221,54],[1222,13],[1223,40],[1224,14],[1225,0],[1226,16],[1227,31],[1228,57],[1229,49],[1230,17],[1231,18],[469,30],[1195,14],[1196,14],[1197,14],[1198,52],[1199,52],[1200,46],[1201,28],[1202,9],[1203,1],[1204,50],[1205,8],[1206,36],[1207,24],[1208,15],[1209,37]],
-  money:{rich:0.15,keen:0.78,firm:0.68,share:[1,0.3,0.08],book:[3,0.3,0.02],least:[0.1,0.02,0.005]},
+  money:{rich:0.15,keen:0.78,firm:0.68,share:[1,0.3,0.08],book:[2.5,0.3,0.02],least:[0.1,0.02,0.005]},
   derbies:[[1197,1196,1],[1197,1195],[1195,1196],[1197,1215],[1198,1199],[1207,1195],[1214,1204],[1206,1209]],
   leagues:[
    {name:'Liga Rumuńska 3 · 1',level:3,ids:[1232,1233,1234,1235,1236,1237,1238,1239,1240,1241,1242,1243,1244,1245,1246,1247],rule:{up:2,down:0,weeks:{from:300}}},
@@ -847,7 +849,8 @@ export const plan90=[
    {name:'Baraż · Liga Rumuńska 3',d:57,upper:59,seats:[[57,3],[58,3]],play:[2],legs:[2],prize:'up'},
    {name:'Baraż · Liga Rumuńska 2',d:59,upper:60,seats:[[60,14],[59,3]],play:[2],legs:[2],prize:'tie'},
    {name:'Baraż 2 · Liga Rumuńska 2',d:59,upper:60,seats:[[60,13],[59,4]],play:[2],legs:[2],prize:'tie'},
-   {name:'Baraż o utrzymanie · Liga Rumuńska 2',d:59,upper:57,seats:[[59,17],[59,18]],play:[2],legs:[2],prize:'down'}
+   {name:'Baraż o utrzymanie · Liga Rumuńska 2',d:59,upper:57,seats:[[59,17],[59,18]],play:[2],legs:[2],prize:'down'},
+   {name:'Baraż o puchary · Liga Rumuńska 1',d:60,upper:60,seats:[[60,7],[60,8],[60,3]],play:[2,2],legs:[1,1],prize:'euro'}
   ],
   cups:[
    {name:'Puchar kraju',dates:[15,55,135,205,345,425,455],play:[32,48,24,16,8,4,2],late:{clubs:4,from:3},final:['Bukareszt','Rumunia',55634],spare:[{for:[1195,1196,1197,1215,1220,1224,1236],local:[1198,1199],at:['Cluj','Rumunia',30201]}]}
@@ -859,18 +862,18 @@ export const plan90=[
   pay:0.8,
   board:'ACADEMY',
   goal:5,
-  money:{rich:0.06,keen:0.7,firm:0.6,share:[1,0.4,0.15],book:[0.4,0.05,0.01],least:[0.03,0.01,0.005]},
+  money:{rich:0.06,keen:0.7,firm:0.6,share:[1,0.4,0.15],book:[0.1,0.03,0.01],least:[0.03,0.01,0.005]},
   derbies:[[1264,1265,1],[1265,1268],[1264,1266],[1269,1272],[1267,1283],[1270,1273],[1274,1281],[1278,1279]],
   leagues:[
-   {name:'Liga Irlandzka 3',level:3,ids:[1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299],rule:{up:0,down:0}},
-   {name:'Liga Irlandzka 2',level:2,ids:[1274,1275,1276,1277,1278,1279,1280,1281,1282,1283],rule:{rounds:36,up:1,down:0}},
-   {name:'Liga Irlandzka 1',level:1,ids:[1264,1265,1266,1267,1268,1269,1270,1271,1272,1273],rule:{rounds:36,up:0,down:1}}
+   {name:'Liga Irlandzka 3',level:3,ids:[1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298],rule:{rounds:30,up:0,down:0,weeks:{autumn:12,to:130,from:310,extra:[35,55,115,125,325,345,365,395,425,445]},year:1}},
+   {name:'Liga Irlandzka 2',level:2,ids:[1274,1275,1276,1277,1278,1279,1280,1281,1282,1283],rule:{rounds:36,up:1,down:0,weeks:{autumn:14,to:130,from:310,extra:[35,55,115,125,325,345,365,395,425,445]},year:1}},
+   {name:'Liga Irlandzka 1',level:1,ids:[1264,1265,1266,1267,1268,1269,1270,1271,1272,1273],rule:{rounds:36,up:0,down:1,weeks:{autumn:14,to:130,from:310,extra:[35,55,115,125,325,345,365,395,425,445]},year:1}}
   ],
   bars:[
-   {name:'Baraż · Liga Irlandzka 3',d:61,upper:62,seats:[[62,10],[61,1]],play:[2],legs:[2],prize:'tie'},
-   {name:'Baraż · Liga Irlandzka 2',d:62,upper:63,seats:[[62,2],[62,5],[62,3],[62,4],[63,9]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'tie',arena:[['Dublin','Irlandia',9400],{when:'^(Dublin|Inchicore)',at:['Cork','Irlandia',7485]}]}
+   {name:'Baraż · Liga Irlandzka 3',d:61,upper:62,seats:[[62,10],[61,1]],play:[2],legs:[2],prize:'tie',days:[[134,138],[144,148],[154]]},
+   {name:'Baraż · Liga Irlandzka 2',d:62,upper:63,seats:[[62,2],[62,5],[62,3],[62,4],[63,9]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'tie',days:[[134,138],[144,148],[154]],arena:[['Dublin','Irlandia',9400],{when:'^(Dublin|Inchicore)',at:['Cork','Irlandia',7485]}]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[25,55,145,285,405,465],play:[8,32,16,8,4,2],final:['Dublin','Irlandia',51711]}
+   {name:'Puchar kraju',dates:[5,25,45,68,106,157],play:[6,32,16,8,4,2],final:['Dublin','Irlandia',51711]}
   ]}
 ]
