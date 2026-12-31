@@ -23,8 +23,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // The notice goes with the player from page to page and leads to its medal.
   await open({...c,badgeNotice:[medal.title]});await t.waitFor();await p.waitForTimeout(450);const box=await t.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.height>=44,name+JSON.stringify(box))
   // The tap and the look are one step: a busy computer may need longer between two of them than the notice stays.
-  for(const id of ['club','train','shop']){await open({...c,badgeNotice:[medal.title]});await t.waitFor();assert.equal(await p.evaluate(id=>{document.querySelector('nav [data-id='+id+']').click();return document.querySelectorAll('.rewardToast').length},id),1,name+' gone on '+id)}
-  if(lang!=='pl')assert.ok(!/OSIĄGNIĘCIE|ZDOBYTE/i.test(await t.innerText()),await t.innerText())
+  let told='';for(const id of ['club','train','shop']){await open({...c,badgeNotice:[medal.title]});await t.waitFor();const seen=await p.evaluate(id=>{document.querySelector('nav [data-id='+id+']').click();return [...document.querySelectorAll('.rewardToast')].map(e=>e.innerText)},id);assert.equal(seen.length,1,name+' gone on '+id);told=seen[0]}
+  if(lang!=='pl')assert.ok(told&&!/OSIĄGNIĘCIE|ZDOBYTE/i.test(told),told)
   await shot('notice')
   // A slow machine needs longer for four pages than the notice stays.
   await open({...c,badgeNotice:[medal.title]});await t.waitFor();await t.tap();await p.waitForSelector('.found95');assert.equal(await t.count(),0)
