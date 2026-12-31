@@ -63,7 +63,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // v92: titles are gone, the banner with the name is back on top of the page.
   assert.equal(await p.locator('.titles43,[data-id^=title43]').count(),0);assert.ok(await p.locator('main .pano.major').first().isVisible());await p.evaluate(()=>scrollTo(0,0));await shot('title')
   const all=await p.locator('.trophyCase .row b').innerText()
-  assert.match(all,/ \/ 1167$/)
+  assert.match(all,/ \/ 1185$/)
   await p.locator('.trophyCase').scrollIntoViewIfNeeded()
   await p.locator('.tabs43 button').last().tap()
   assert.match(await p.locator('.trophyCase .row b').innerText(),/^0 \/ 38$/)
