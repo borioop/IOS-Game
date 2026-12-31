@@ -119,7 +119,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   }
   assert.equal(c.archive[0].xi.length,11)
   assert.equal(standings(w.events[0])[0],396)
-  assert.equal(new Set(w.next.flat()).size,502)
+  assert.equal(new Set(w.next.flat()).size,1059)
   for(const t of w.events.slice(0,leagues.length)){
     for(const p of leaders(c,t)){
       if(p.role==='Bramkarz')assert.equal(p.g,0)

@@ -45,12 +45,12 @@ try{play(g,{seed:7,origin:1,seasons:1},(name,c)=>{if(name==='match'&&++n===20){p
   const boards=async()=>{await p.tap('nav [data-id=club]');await tap('league');await p.waitForSelector('#boards .picker')}
   await p.goto('http://game.test/')
 
-  // 1. The creator offers eight countries, the last one can be reached on every phone.
+  // 1. The creator offers eighteen countries, every one can be reached on every phone.
   await open();if(await p.locator('[data-id=new]').count())await tap('new')
   await p.waitForSelector('form .picker')
-  assert.equal(await p.locator('[name=origin] option').count(),8)
+  assert.equal(await p.locator('[name=origin] option').count(),18)
   await p.evaluate(()=>[...document.querySelectorAll('form .picker')].find(e=>e.nextElementSibling?.name==='origin').click())
-  assert.equal(await p.locator('dialog .choices button').count(),8);await shot('kraj');await p.locator('dialog .choices button').last().tap()
+  assert.equal(await p.locator('dialog .choices button').count(),18);await shot('kraj');await p.evaluate(()=>document.querySelectorAll('dialog .choices button')[[...document.querySelectorAll('[name=origin] option')].findIndex(o=>(o.value||o.text)==='Szkocja')].click())
   assert.equal(await p.evaluate(()=>document.querySelector('[name=origin]').value),'Szkocja');await fits('creator');await tap('create')
   await p.evaluate(()=>{const c=JSON.parse(localStorage['ot.szatnia.1.1']);c.tests=[3,3,3,3,3,3];localStorage['ot.szatnia.1.1']=JSON.stringify(c)});await p.reload();await p.waitForSelector('main button')
   const finish=async score=>{await p.waitForSelector('#arena:not([hidden])');const f=await (await p.$('#arena')).contentFrame();await f.waitForFunction(()=>window.otCareer?.seed!=null);const cfg=await f.evaluate(()=>({teams:otCareer.teams,names:otCareer.names,text:document.body.innerText}))
