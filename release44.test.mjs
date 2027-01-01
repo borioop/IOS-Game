@@ -54,7 +54,7 @@ test('v44: the dictionary is clean',()=>{
  }
  // A figure must survive the translation.
  const digits=t=>(t.match(/\d+/g)||[]).sort().join()
- assert.deepEqual(entries.filter(e=>digits(e[0])!==digits(e[1])&&!/1\/8|lub 2\./.test(e[0])),[])
+ assert.deepEqual(entries.filter(e=>digits(e[0])!==digits(e[1])&&!/1\/8|1\/16|lub 2\./.test(e[0])),[])
 })
 test('v44: he plays, she is his partner',()=>{
  for(const [pl,en] of entries){

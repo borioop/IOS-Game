@@ -48,8 +48,9 @@ test('adverts bring comfort, not results',()=>{
   const factor=1+extra/income(paid);assert.ok(factor>1.6&&factor<=2.01,'income × '+factor)
   const top=x=>x.years.find(y=>y.tier===1)?.season||7
   // One career is luck (the same player goes up in season 4 or 6), so several careers are weighed together:
-  // over seeds 2–13 the first top league came in season 4.33 with adverts and 4.33 without.
-  const pairs=[[free,paid],...[3,4,5].map(n=>[run(false,n),run(true,n)])].map(p=>p.map(top)),mean=i=>pairs.reduce((n,p)=>n+p[i],0)/pairs.length
+  // over seeds 2–25 the first top league came in season 3.83 with adverts and 3.96 without (v96, with the cups
+  // of the Americas; four careers alone can differ by a whole season either way, so six spread ones are weighed).
+  const pairs=[[free,paid],...[5,8,11,14,17].map(n=>[run(false,n),run(true,n)])].map(p=>p.map(top)),mean=i=>pairs.reduce((n,p)=>n+p[i],0)/pairs.length
   assert.ok(Math.abs(mean(0)-mean(1))<=.75,pairs.join(' | '))
 })
 test('the app: a rewarded advert asked for by the player, a short one between matches, no tracking',()=>{

@@ -7,13 +7,15 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 globalThis.LANDS90=0
 const {load,play}=await import('./bot90.mjs'),g=await load(new URL('.',import.meta.url).pathname)
+// v96: recorded once more after the player of the match was fixed (nobody is rated above ten, so the count of
+// such awards changed); with that one change undone the saves were equal to the earlier ones in every field.
 const kept=[
- ['3d9ad7305b42','204c204acebe','fd9d263c133e','32a3c78278f2'],
- ['79bfefa722e3','48abfcf82f95','01b0179c9947','5954d5d9357c'],
- ['27ff6b8f6860','0f785bca3b0a','390652e09493','a8a4dc379023'],
- ['209c943d18d8','08d0a0b54f06','4a5980ab6863','c91fcaf97c00'],
- ['fe9c331af19d','fe05b69f630e','bb79d135f326','db9242d79bc0'],
- ['09791cff0bdc','4fdcfb1210e6','371924f3a2c4','996c2590bc98']
+ ['4175d67d9da3','66c8fa7f8b4f','d691c2aa8220','978daa5edb4e'],
+ ['7a55f6430272','61093e5974a5','e113495bbc4e','81113e2a073a'],
+ ['29a1f55616c1','c9da5525ce2a','3fa7837065c2','7e25786a7540'],
+ ['3ff44c9e4ca9','2fad8bf6a051','32093666b0dd','dcae176b5055'],
+ ['8569625e4b9f','500f2d5859c2','378401574d3e','c5d7d3257ca3'],
+ ['5e0aca8bd856','fce86d136d7a','a8b73643179b','6fdc80743733']
 ]
 test('v90: the same careers as before when the new countries are switched off',()=>{
  assert.equal(g.hub.lands90?.on90??false,false)

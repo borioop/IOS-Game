@@ -48,7 +48,8 @@ test('the pages of the app are light and every image they name is there',()=>{
  const words=readFileSync(new URL('words78.mjs',import.meta.url),'utf8').length
  for(const f of ['index.html','match.html']){
   const html=text(f)
-  assert.ok(html.length-(f==='index.html'?words:0)<1.9e6,f+' '+html.length)
+  // Stage 3 C1: 3 thousand letters more for cups by calendar year and cups with groups.
+  assert.ok(html.length-(f==='index.html'?words:0)<1.91e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

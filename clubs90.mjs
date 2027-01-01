@@ -1305,7 +1305,7 @@ export const plan90=[
    {name:'Baraż 2 · Liga Brazylijska 2',d:65,upper:66,seats:[[65,4],[65,5]],play:[2],legs:[2],prize:'up',days:[[206,210]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[66,136,216,276,346,436],play:[64,32,16,8,4,2],final:['Brasília','Brazylia',72788]}
+   {name:'Puchar kraju',dates:[246,266,296,316,346,366,16,36,116,136,216],play:[40,24,32,16,8,4,2],legs:[1,1,2,2,2,2,1],late:{clubs:20,from:2},year:1,final:['Brasília','Brazylia',72788]}
   ]},
  {name:'Argentyna',
   code:'AR',
@@ -1333,7 +1333,7 @@ export const plan90=[
    {name:'Baraż · Liga Argentyńska 3 · 2',d:68,upper:69,seats:[[68,2],[68,9],[68,5],[68,6],[68,3],[68,8],[68,4],[68,7]],play:[8,4,2],legs:[1,1,1],prize:'up',days:[[196,200],[206,210],[218,224]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[26,66,136,216,276,346,436],play:[92,64,32,16,8,4,2],final:['Santiago del Estero','Argentyna',30000],spare:[{for:[1384],local:[1371,1372,1385,1406],at:['Córdoba','Argentyna',57000]}]}
+   {name:'Puchar kraju',dates:[246,266,316,396,36,136,216],play:[92,64,32,16,8,4,2],year:1,final:['Santiago del Estero','Argentyna',30000],spare:[{for:[1384],local:[1371,1372,1385,1406],at:['Córdoba','Argentyna',57000]}]}
   ]},
  {name:'USA',
   code:'US',
@@ -1355,7 +1355,7 @@ export const plan90=[
    {name:'Faza finałowa · Liga Amerykańska 3',d:72,upper:72,seats:[[72,1],[72,8],[72,4],[72,5],[72,2],[72,7],[72,3],[72,6]],play:[8,4,2],legs:[1,1,1],prize:'title',days:[[154],[178],[184]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[26,66,136,216,276,346,436],play:[16,64,32,16,8,4,2],final:['Nowy Jork','USA',82500],spare:[{for:[1489,1493,1540,1537],local:[],at:['Baltimore','USA',70745]}]}
+   {name:'Puchar kraju',dates:[256,276,306,336,366,36,66,106],play:[20,32,22,32,16,8,4,2],late:{clubs:27,from:2,weak:1},year:1,home:1,out:[1474,1498,1502],final:['Nowy Jork','USA',82500],spare:[{for:[1489,1493,1540,1537],local:[],at:['Baltimore','USA',70745]}]}
   ]},
  {name:'Meksyk',
   code:'MX',
@@ -1379,7 +1379,7 @@ export const plan90=[
    {name:'Faza finałowa · Liga Meksykańska 3',d:75,upper:75,seats:[[75,1],[75,8],[75,4],[75,5],[75,2],[75,7],[75,3],[75,6]],play:[8,4,2],legs:[2,2,2],edge:[1,1,0],seed:1,prize:'title',days:[[456,460],[466,472],[480,486]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[66,136,216,276,346,436],play:[38,32,16,8,4,2],from:2,final:['Meksyk','Meksyk',87523],spare:[{for:[1545,1546,1562],local:[1560],at:['Puebla','Meksyk',51726]}]}
+
   ]},
  {name:'Kolumbia',
   code:'CO',
@@ -1406,7 +1406,7 @@ export const plan90=[
    {name:'Baraż · Liga Kolumbijska 2',d:80,upper:81,seats:[[80,2,'l','Finał o awans · Liga Kolumbijska 2'],[80,1,'y','Finał o awans · Liga Kolumbijska 2']],play:[2],legs:[2],prize:'up',days:[[208,214]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[26,66,136,216,276,346,436],play:[36,40,20,16,8,4,2],late:{clubs:6,from:3},final:['Barranquilla','Kolumbia',65000],spare:[{for:[1598],local:[1608],at:['Pereira','Kolumbia',30297]}]}
+   {name:'Puchar kraju',dates:[256,296,346,396,36,66,135,155],play:[8,32,16,8,4,2],legs:[1,1,1,1,2,2],levels:[1,2],year:1,home:1,final:['Barranquilla','Kolumbia',65000],spare:[{for:[1598],local:[1608],at:['Pereira','Kolumbia',30297]}]}
   ]},
  {name:'Chile',
   code:'CL',
@@ -1427,7 +1427,7 @@ export const plan90=[
    {name:'Baraż · Liga Chilijska 2',d:83,upper:84,seats:[[83,3],[83,8],[83,4],[83,7],[83,5],[83,6],[83,2]],play:[6,4,2],legs:[2,2,2],prize:'up',days:[[194,198],[204,208],[218,224]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[136,216,276,346,436],play:[32,16,8,4,2],levels:[1,2],final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]},
-   {name:'Puchar ligi',dates:[46,116,306,406],play:[16,8,4,2],levels:[1],final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}],neutral:4}
+   {name:'Puchar kraju',dates:[256,276,296,326,346,396,416,36,66,216],play:[16,8,4,2],legs:[2,2,2,1],levels:[1,2],year:1,pool:{groups:8,size:4,rounds:3,take:2},final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]},
+   {name:'Puchar ligi',dates:[266,286,316,336,366,406,116,136,176],play:[4,2],legs:[2,1],levels:[1],year:1,pool:{groups:4,size:4,rounds:6,take:1},final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]}
   ]}
 ]

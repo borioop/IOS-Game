@@ -7095,4 +7095,6 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Your league season 
 Dolna grupa|Lower group
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|You are in the promotion group. Every club plays twelve more matches.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|You are in the lower group. Every club plays twelve more matches.
+Zaczynacie od 1/16 finału|You enter in the Round of 32
+Gracie od następnej rundy.|You enter in the next round.
 `

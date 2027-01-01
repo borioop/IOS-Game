@@ -64,10 +64,12 @@ test('stage 3: as many go down as come up, and closed leagues move nobody',()=>{
   if(b.prize!=='title')assert.ok(year90(b.d)&&b.days.flat().every(x=>x>150&&x<230),b.name)
  }
 })
-test('stage 3: a cup for every country, and Mexico waits a season for its own',()=>{
+// Phase C1: Mexico has no cup of the country (the real one has not been played since 2020), the other cups run by
+// calendar year, and the two of Chile begin in groups. Their form is tested in lands96d.test.mjs.
+test('stage 3: a cup for every country but Mexico',()=>{
  const mine=cups90.filter(c=>c.land>=first)
- assert.deepEqual(mine.map(c=>c.name),['Puchar kraju · Brazylia','Puchar kraju · Argentyna','Puchar kraju · USA','Puchar kraju · Meksyk','Puchar kraju · Kolumbia','Puchar kraju · Chile','Puchar ligi · Chile'])
- for(const c of mine){assert.equal(c.dates.length,(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);assert.equal(c.from,c.name==='Puchar kraju · Meksyk'?2:undefined)}
+ assert.deepEqual(mine.map(c=>c.name),['Puchar kraju · Brazylia','Puchar kraju · Argentyna','Puchar kraju · USA','Puchar kraju · Kolumbia','Puchar kraju · Chile','Puchar ligi · Chile'])
+ for(const c of mine){assert.equal(c.dates.length,(c.pool?.rounds||0)+(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);assert.equal(c.from,undefined);assert.equal(c.year,1)}
 })
 test('stage 3: every new name is said in ten languages',()=>{
  const texts=new Set([...leagues.slice(64).map(l=>l[0]),...bars90.filter(b=>b.d>=64).map(b=>b.name),...cups90.filter(c=>c.land>=first).map(c=>c.name),...lands.slice(first)])
@@ -103,7 +105,8 @@ for(const c of codes)if(codes.indexOf(c)%parts===part-1)test('stage 3: three sea
  assert.equal(w.version,world90);assert.equal(w.divisions.length,85);assert.ok(all96(w)&&wide90(w));assert.equal(w.coeff.length,24)
  // Leagues of the calendar year turn in the winter: a new year in every season.
  for(const [d,years] of turns)assert.equal(years.size,3,leagues[d][0])
- assert.ok(cupSeen>=(c==='MX'?2:3),'cups '+cupSeen);assert.ok(bars>0)
+ // Stage 3 C1: Mexico has no cup (the real one has not been played since 2020).
+ assert.ok(c==='MX'?cupSeen===0:cupSeen>=3,'cups '+cupSeen);assert.ok(bars>0)
  // The small text of the cloud gives the same career, letter for letter.
  assert.equal(JSON.stringify(read90(write90(career))),JSON.stringify(career))
 })

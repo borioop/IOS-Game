@@ -7131,3 +7131,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Vuestra temporada d
 Dolna grupa|Grupo inferior
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Jugáis en el grupo de ascenso. Cada club disputa doce partidos más.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Jugáis en el grupo inferior. Cada club disputa doce partidos más.
+Zaczynacie od 1/16 finału|Tu equipo entra en dieciseisavos de final
+Gracie od następnej rundy.|Tu equipo entra en la próxima ronda.

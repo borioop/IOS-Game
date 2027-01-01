@@ -36,7 +36,9 @@ export function final88(t){
  if(t.bar90)return !!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
  if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
  // The league cup of Portugal ends in one town: the semi-finals and the final.
- const town=t.kind==='cup'&&cups90.find(c=>c.name===t.name)?.neutral
+ const own=t.kind==='cup'&&cups90.find(c=>c.name===t.name),town=own?.neutral
+ // Stage 3: some cups end at the ground of a finalist (one match, or two legs).
+ if(own?.home)return false
  if(town&&t.alive?.length<=town)return true
  return (t.kind==='cup'||t.kind==='world')&&t.pairs.length===1&&t.alive?.length===2&&t.round>=(t.phase||0)
 }
@@ -54,7 +56,7 @@ export function arena88(t,season,names=[]){
  const spare=(row,list)=>place(list?.find(x=>names.some(n=>x.for.includes(n))&&!names.some(n=>x.local.includes(n)))?.at||row)
  if(t.bar90){
   const {arena}=t.bar90,own=cups90.find(c=>c.land===leagues[t.d][1])
-  return arena?place(names.some(n=>new RegExp(arena[1].when).test(n))?arena[1].at:arena[0]):spare(own.final,spares(own))
+  return arena?place(names.some(n=>new RegExp(arena[1].when).test(n))?arena[1].at:arena[0]):own?spare(own.final,spares(own)):place(home88.Anglia)
  }
  const own=cups90.find(c=>c.name===t.name)
  if(own)return spare(own.final,spares(own))

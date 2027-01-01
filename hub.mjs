@@ -856,7 +856,7 @@ function boards(){
   const groups={}
   w.events.forEach((e,i)=>{
     const land=lands[leagues[e.closed95??(e.kind==='league'?i:e.d)]?.[1]]
-    ;(groups[land||(e.kind==='cup'?e.name.split(' · ')[1]:e.kind==='world'?'Europa':'Reprezentacja')]??=[]).push([i,e.name+(e.year95?' · '+e.year95:'')])
+    ;(groups[land||(e.kind==='cup'?e.name.split(' · ')[1]:e.kind==='world'?'Europa':'Reprezentacja')]??=[]).push([i,e.name+(e.year95||e.year96?' · '+(e.year95||e.year96):'')])
   })
   groups['Klasyfikacje']=['Świat · Kryształowy But','Historia świata','Historia klubu','Historia kadry'].map((s,i)=>[w.events.length+i,s])
   const filters=['Wszyscy zawodnicy','Mój klub','Mój kraj','Moja pozycja','Mój rocznik']
@@ -902,7 +902,7 @@ function refreshBoards(){
   if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
-  cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
+  cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||e?.year96||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
   // v92: the matches ahead stand under the table, then the last results.
   let html='',ours='',ahead93=''
   const rule=rule83(e,c.season)
@@ -924,7 +924,7 @@ function refreshBoards(){
     const knock=['cup','playoff'].includes(e.kind)
     if(knock){
       const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
-        cup?.late&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
+        cup?.late&&!cup.year&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
         e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }

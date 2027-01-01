@@ -61,12 +61,14 @@ export const bars90=plan.flatMap(p=>p.bars)
 const legs95=t=>t.bar90?.legs||t.legs95
 export function step90(t,round=t.round){
  const legs=legs95(t);let step=0
+ // Stage 3: a cup that begins in groups has its ladder after them.
+ if(t.pool96)round=Math.max(0,round-t.phase)
  if(!legs)return {step:round,leg:0,legs:1}
  for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
  return {step,leg:round,legs:legs[step]}
 }
 // The round in which a step begins.
-export const start90=(t,step)=>legs95(t)?.slice(0,step).reduce((a,b)=>a+b,0)??step
+export const start90=(t,step)=>(t.pool96?t.phase:0)+(legs95(t)?.slice(0,step).reduce((a,b)=>a+b,0)??step)
 // The seats of play-offs that belong to league d this season, as [event, place, danger].
 export const seats90=(w,d)=>w.events.filter(e=>e.bar90&&e.bar90.prize!=='euro').flatMap(e=>e.bar90.seats.filter(([l,,kind])=>l===d&&!kind).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
 export const upper90=d=>leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1)
@@ -217,7 +219,7 @@ export const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.gro
 export function enter90(t,id){
  const play=t.play90||t.bar90?.play
  let at=t.alive.indexOf(id),{step}=step90(t)
- if(!play||at<play[step])return t.round
+ if(!play||at<play[step]||t.pool96&&t.round<t.phase)return t.round
  for(;at>=play[step];step++)at-=play[step]/2
  return start90(t,step)
 }

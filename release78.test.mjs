@@ -25,7 +25,8 @@ for(const k of tongues78)test('v78: '+k+' is complete and clean',()=>{
   // „1/8 finału” is a word in every language: Achtelfinale, oitavas de final.
   const plain=s=>digits(s.replace(/1\/8/g,'').replace(/8es de finale/g,'').replace(/(?:[İi]lk|Haftanın|Sezonun|Dünyanın) 11|[Ss]on 16/g,''))
   // Whoever starts „od 1. minuty” is „titular” in Spanish and Portuguese.
-  if(!/\{/.test(pl)&&!(pl==='Od 1. minuty'&&/titular/i.test(t)))assert.equal(plain(t),plain(pl),pl+' → '+t)
+  // Stage 3 C1: the round of 32 is '1/16 finału' in Polish and a word of its own, with or without figures, elsewhere.
+  if(!/\{/.test(pl)&&!(pl==='Od 1. minuty'&&/titular/i.test(t))&&pl!=='Zaczynacie od 1/16 finału')assert.equal(plain(t),plain(pl),pl+' → '+t)
   assert.equal((t.match(money)||[]).length,(pl.match(money)||[]).length,pl+' → '+t)
   assert.equal((t.match(/„/g)||[]).length,(t.match(/”/g)||[]).length+((pl.match(/„/g)||[]).length-(pl.match(/”/g)||[]).length),pl+' → '+t)
  }

@@ -37,7 +37,8 @@ test('v95: every ladder closes and every cup has a seat for each of its clubs',(
   // Stage 3: a seat may also be a champion, a place in a zone or the loser of another play-off (lands96b.test.mjs).
   for(const [l,place,kind] of b.seats)assert.ok(kind||place>=1&&place<=leagues[l][3].length)
  }
- for(const c of cups90){assert.equal(c.dates.length,(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);if(c.early)assert.equal(c.early.dates.length,c.early.play.length)}
+ // Stage 3 C1: a cup that begins in groups has the days of the groups before its ladder (lands96d.test.mjs).
+ for(const c of cups90){assert.equal(c.dates.length,(c.pool?.rounds||0)+(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);if(c.early)assert.equal(c.early.dates.length,c.early.play.length)}
  for(let d=21;d<64;d++){
   const [name,n,level]=leagues[d],below=leagues.map((l,i)=>i).filter(i=>leagues[i][1]===n&&leagues[i][2]===level+1),ups=below.reduce((s,i)=>s+rules90[i].up,0)+bars90.filter(b=>b.prize==='up'&&below.includes(b.d)).length
   // As many go down as come up. A tie moves one each way, the others are counted in the rule.

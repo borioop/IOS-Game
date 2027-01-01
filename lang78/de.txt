@@ -7135,3 +7135,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Eure Ligasaison ist
 Dolna grupa|Untere Gruppe
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spielt in der Aufstiegsgruppe. Jeder Klub bestreitet noch zwölf Spiele.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.
+Zaczynacie od 1/16 finału|Ihr steigt im Sechzehntelfinale ein
+Gracie od następnej rundy.|Ihr steigt in der nächsten Runde ein.

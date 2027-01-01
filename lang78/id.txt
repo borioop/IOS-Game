@@ -7194,3 +7194,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Musim liga kalian s
 Dolna grupa|Grup bawah
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Kalian bermain di grup promosi. Setiap klub memainkan dua belas laga lagi.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.
+Zaczynacie od 1/16 finału|Kalian mulai dari 1/16 final
+Gracie od następnej rundy.|Kalian mulai dari babak berikutnya.

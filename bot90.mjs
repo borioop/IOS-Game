@@ -170,11 +170,21 @@ export function checker(g,fail,o={}){
         if(split?.merge&&e.parts90?.length===2&&(e.ids.length!==14||e.parts90[0].some(id=>standings(e).indexOf(id)>7)))say('joint group '+e.name)
       }
       if(e.play90){
-        let k=0;const seen=new Set()
-        e.play90.flatMap((n,step)=>Array(legs[step]).fill(n)).forEach((n,r)=>{for(let j=0;j<n/2;j++){const x=e.games[k++];if(!x)return say('cup short '+e.name);for(const id of x.slice(0,2)){put(id,dates[r],e);if(j>=0&&seen.has(id+'/'+r))say('twice in a round '+e.name);seen.add(id+'/'+r)}}})
-        if(k!==e.games.length||e.winner==null)say('ladder '+e.name)
+        // Stage 3: a cup of the calendar year has its own days. The one that ended this season had its autumn in
+        // it, the one that runs its spring. Groups come before the ladder.
+        let k=0;const seen=new Set(),open=!!e.year96&&e.winner==null,pool=e.pool96?e.phase:0
+        const when=r=>!e.year96?dates[r]:open||e.days96[r]<=230?e.days96[r]:null
+        const one=(r,n)=>{for(let j=0;j<n/2;j++){const x=e.games[k++];if(!x)return open||say('cup short '+e.name);for(const id of x.slice(0,2)){put(id,when(r),e);if(seen.has(id+'/'+r))say('twice in a round '+e.name);seen.add(id+'/'+r)}}}
+        for(let r=0;r<pool;r++)one(r,e.ids.length)
+        if(pool&&e.round>=pool){
+          if(e.games96!==pool*e.ids.length/2)say('groups '+e.name)
+          const rows=Object.values(e.table).map(l=>(l[4]||0)+(l[5]||0)+(l[6]||0));if(rows.some(n=>n!==pool))say('group matches '+e.name)
+        }
+        e.play90.flatMap((n,step)=>Array(legs[step]).fill(n)).forEach((n,r)=>one(pool+r,n))
+        if(e.year96&&(e.days96.length!==pool+legs.reduce((a,b)=>a+b,0)||open&&e.round!==e.days96.filter(d=>d>230).length))say('days '+e.name+' '+e.round)
+        if(!open&&(k!==e.games.length||e.winner==null))say('ladder '+e.name)
         if(e.ids.some(id=>reserve90(id)||apart90(id)))say('reserve in a cup')
-        const last=e.games.at(-1);if(!last.slice(0,2).includes(e.winner))say('winner '+e.name)
+        const last=e.games.at(-1);if(!open&&!last.slice(0,2).includes(e.winner))say('winner '+e.name)
       }else if(e.kind==='cup'){}
       if(e.bar90){
         if(e.winner==null)say('no winner '+e.name)

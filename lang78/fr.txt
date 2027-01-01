@@ -7140,3 +7140,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Votre saison de cha
 Dolna grupa|Groupe du bas
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Vous jouez dans le groupe de montée. Chaque club dispute encore douze matchs.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Vous jouez dans le groupe du bas. Chaque club dispute encore douze matchs.
+Zaczynacie od 1/16 finału|Vous entrez en lice en 16es de finale
+Gracie od następnej rundy.|Vous entrez en lice au tour suivant.

@@ -7123,3 +7123,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Il vostro campionat
 Dolna grupa|Girone inferiore
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Giocate nel girone promozione. Ogni club gioca altre dodici partite.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Giocate nel girone inferiore. Ogni club gioca altre dodici partite.
+Zaczynacie od 1/16 finału|Entrate in gioco ai sedicesimi di finale
+Gracie od następnej rundy.|Giocate dal prossimo turno.

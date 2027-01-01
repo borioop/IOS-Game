@@ -62,6 +62,12 @@ test('v53: the player of the match is the best of twenty-two',()=>{
  const quiet=play(6,0,[3,0]);assert.equal(quiet.report.manOfMatch,false);assert.ok(quiet.report.mvp.name!=='Jan Lis');assert.ok(!quiet.world.stars)
  const hero=play(9.8,3,[3,0]);assert.equal(hero.report.manOfMatch,true);assert.equal(hero.report.mvp.name,'Jan Lis');assert.equal(hero.world.stars,1)
  assert.ok(hero.log.includes('Zawodnik meczu'))
+ // v96: eight goals and the full mark. A team-mate with a goal and many assists went above ten before.
+ for(let seed=1;seed<=60;seed++){
+  const c=make('Napastnik',{seed}),cfg=setup(c);assert.ok(cfg.units41)
+  settle(c,{seed,score:[12,1],rating:10,goals:8,assists:2,minutes:90,attempts:12,success:10,shots:9,onTarget:9,passes:6,completedPasses:6,wonDuels:0,duels:0,tackles:0,energyUsed:20,timeline:[],actions:[],workRate:'medium',fair53:true,manOfMatch:false})
+  assert.equal(c.report.manOfMatch,true,'seed '+seed);assert.equal(c.report.mvp.name,'Jan Lis')
+ }
 })
 test('v53: a defender works in front of his own goal, a striker does not',()=>{
  const count=(role)=>{const c=make(role),cfg=setup(c),own={};let n=0

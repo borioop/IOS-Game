@@ -26,7 +26,9 @@ const strong=(seasons,start,years,look)=>{
 }
 test('v88: every club final is on neutral ground, no other club match is',()=>{
  const finals=[];let seen=0
- strong(3,4,2,(c,f,g)=>{
+ // Stage 3 C1: with the cups of the Americas the fourth career moves to Mexico, which has no cup and whose title
+ // final has two legs. The ninth one plays in England: two cup finals and the final of Liga Elity.
+ strong(3,9,2,(c,f,g)=>{
   if(f.national){
    if(!f.t.real83||!g.neutral50)return
    // A tournament abroad: the ground is in the country of the hosts, never one of the two teams.

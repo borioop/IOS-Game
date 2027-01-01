@@ -7193,3 +7193,5 @@ Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Jullie competitiese
 Dolna grupa|Onderste groep
 Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Jullie spelen in de promotiegroep. Elke club speelt nog twaalf wedstrijden.
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.
+Zaczynacie od 1/16 finału|Jullie stromen in bij de zestiende finales
+Gracie od następnej rundy.|Jullie stromen in de volgende ronde in.

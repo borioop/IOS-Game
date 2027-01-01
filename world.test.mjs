@@ -117,7 +117,12 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!(x.from>1)).length) // stage 3: Mexico's cup starts in the second season
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!x.pool).length)
+  // Stage 3 C1: the cups of the calendar year end in the autumn (a new career finds their spring played); the two
+  // of Chile have groups before the ladder, and the cups of the next year wait, begun, for the summer.
+  const year=w.events.filter(t=>t.year96)
+  assert.equal(year.filter(t=>t.winner!=null).length,6);assert.equal(year.filter(t=>t.winner==null&&t.round>0).length,6)
+  assert.equal(year.filter(t=>t.pool96&&t.winner!=null&&t.games.length>t.ids.length-1).length,2)
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)
@@ -271,8 +276,9 @@ test('v91: the list of all time holds every match once, also between the last ma
   match(c);assert.deepEqual(c.world.records,{});const first=book91(c)[key()];assert.equal(first[2]>0||first[0]>0,true);assert.equal(first[0],2)
   season(c)
   const sums=Object.values(c.world.records).reduce((n,l)=>n+l[0],0)
-  // v95: the leagues that play from spring to autumn go on, so their matches wait for the winter.
-  const on=c.world.events.filter(e=>e.year95&&e.closed95==null).reduce((n,e)=>n+Object.values(e.stats).reduce((n,l)=>n+l[0],0),0),book=book91(c)
+  // v95: the leagues that play from spring to autumn go on, so their matches wait for the winter
+  // (stage 3 C1: and so do the cups of the calendar year, begun in the spring).
+  const on=c.world.events.filter(e=>e.year95&&e.closed95==null||e.year96&&e.winner==null).reduce((n,e)=>n+Object.values(e.stats).reduce((n,l)=>n+l[0],0),0),book=book91(c)
   assert.ok(sums>0&&on>0);assert.equal(Object.values(book).reduce((n,l)=>n+l[0],0),sums+on)
   assert.ok(Object.entries(c.world.records).every(([k,l])=>book[k][0]>=l[0]&&book[k][2]>=l[2]));assert.deepEqual(book[key()],c.world.records[key()])
 })
