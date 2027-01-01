@@ -7162,7 +7162,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Los ocho mejores de 
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Hasta la final se juega a partido único en la cancha del mejor clasificado, y la final es en cancha neutral.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|El año tiene dos torneos, Apertura y Clausura, y cada uno consagra a su campeón.
 W sierpniu trwa Clausura.|En agosto se juega el Clausura.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|El torneo tiene 16 fechas: todos contra todos a una rueda dentro de la zona, más el clásico y un partido interzonal más.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|La liga tiene una sola tabla y 30 jornadas al año: todos juegan contra todos una vez y una jornada es solo de clásicos.
+O tytuł gra 16 najlepszych klubów turnieju.|Los 16 mejores del torneo juegan por el título.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|Si la eliminatoria acaba igualada, asciende el club mejor clasificado.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|Los clubes de primera y los cinco mejores de segunda entran en la copa en la ronda de 64.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|En la copa juegan 64 clubes: toda la primera división y los mejores de las ligas inferiores del año anterior.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Cada ronda se decide a partido único en campo neutral, y el cuadro se sortea una sola vez, antes de la primera ronda.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Cada torneo tiene 20 jornadas: todos juegan contra todos una vez y la jornada 10 es solo de clásicos.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Los ocho mejores del torneo juegan en dos grupos de cuatro, a ida y vuelta contra cada rival y desde cero.
+Zwycięzcy grup grają dwumecz o tytuł.|Los ganadores de los grupos juegan la final por el título a ida y vuelta.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|La liga se juega de verano a primavera, con un parón invernal de mediados de diciembre a mediados de febrero.
 Strefa A|Zona A
 Strefa B|Zona B
 Z tej ligi nikt nie awansuje i nikt nie spada.|En esta liga no hay ascensos ni descensos.
@@ -7200,8 +7209,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Los puestos 2–8 
 Drugi klub zaczyna od półfinału.|El segundo entra directamente en semifinales.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Los clubes de primera entran en la copa nacional en 1/16 de final.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|De 1/16 de final a semifinales se juega a ida y vuelta, y la final es a partido único en cancha neutral.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|En la copa nacional todas las rondas son a partido único.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Los clubes de primera entran en la copa nacional, como muy tarde, en 1/16 de final.
 Kluby z Kanady nie grają w pucharze kraju.|Los clubes de Canadá no juegan la copa nacional.
 Finał jest na stadionie jednego z finalistów.|La final se juega en el estadio de uno de los finalistas.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|En la copa nacional juegan los clubes de las dos primeras divisiones.

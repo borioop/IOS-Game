@@ -46,7 +46,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
     if(cups.length>1)assert.ok(s.marks[1]>0,where+' marks of the second cup')
    }else assert.deepEqual(s.marks,[0,0],where)
    if(lang==='pl'){
-    if(code==='Liga Argentyńska 1'){assert.deepEqual(s.heads,['Strefa A','Strefa B']);assert.ok(s.details.includes('Tabela średniej z trzech lat')&&s.details.includes('Tabela całego roku'),where+' '+s.details);assert.match(s.legend,/Gra o tytuł.*Spadek.*Wielki Puchar Południa.*Puchar Dwóch Oceanów/)}
+    /* Audit A1: one table, no zones. */if(code==='Liga Argentyńska 1'){assert.deepEqual(s.heads,[]);assert.ok(s.details.includes('Tabela średniej z trzech lat')&&s.details.includes('Tabela całego roku'),where+' '+s.details);assert.match(s.legend,/Gra o tytuł.*Spadek.*Wielki Puchar Południa.*Puchar Dwóch Oceanów/)}
     if(code==='Liga Amerykańska 2')assert.deepEqual(s.heads,['Konferencja Wschodnia','Konferencja Zachodnia'])
     if(code==='Liga Amerykańska 1'){assert.ok(s.details.includes('Dywizje'),where);assert.match(s.text,/Dywizja 5/);assert.match(s.legend,/Gra o tytuł.*Wielki Puchar Północy/);assert.doesNotMatch(s.legend,/Awans|Spadek/)}
     if(code==='Liga Kolumbijska 1')assert.ok(s.details.includes('Tabela średniej z trzech lat'),where)

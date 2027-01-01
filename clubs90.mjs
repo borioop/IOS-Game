@@ -629,50 +629,50 @@ export const clubs90=[
  ['Fortaleza Rendeiras','#1D3C8F','#D71920',18,72,57876],
  ['Caxias do Sul Parreirais','#00693E','#FFFFFF',18,71,19924],
  ['Goiânia Viola','#D71920','#FFFFFF',18,70,11788],
- ['Rio Calçadão','#FFFFFF','#111111',18,69,44661],
- ['Porto Alegre Guaíba','#D71920','#FFFFFF',18,69,50128],
- ['Belém Ver-o-Peso','#14284B','#FFFFFF',18,67,53645],
- ['Chapecó Erval','#00693E','#FFFFFF',18,66,20089],
- ['Recife Frevo','#D71920','#111111',18,66,26418],
- ['Criciúma Ladrilhos','#F2C200','#111111',18,66,19300],
- ['Goiânia Pequi','#00693E','#FFFFFF',18,65,14450],
- ['Goiânia Coreto','#D71920','#111111',18,65,12500],
- ['Maceió Coqueiral','#D71920','#FFFFFF',18,64,17126],
- ['Fortaleza Cordel','#111111','#FFFFFF',18,63,57876],
- ['Ponta Grossa Arenitos','#111111','#FFFFFF',18,63,10632],
- ['São Bernardo Motores','#F2C200','#111111',18,62,12578],
- ['Cuiabá Tuiuiú','#00693E','#F2C200',18,61,42788],
- ['São João del-Rei Sinos','#111111','#FFFFFF',18,61,6000],
- ['Ribeirão Preto Terra Roxa','#D71920','#FFFFFF',18,61,28312],
- ['Recife Pontes','#D71920','#FFFFFF',18,60,22856],
- ['Maringá Canção','#111111','#D71920',18,59,16226],
- ['Recife Capibaribe','#D71920','#111111',18,59,55582],
- ['Araraquara Laranjais','#7A1F3D','#FFFFFF',18,58,20000],
- ['Limeira Ourives','#FFFFFF','#111111',18,58,18000],
- ['Florianópolis Tainhas','#2C7FC4','#FFFFFF',18,53,17800],
- ['Belo Horizonte Ipês','#00693E','#FFFFFF',18,52,23018],
- ['Londrina Igapó','#2C7FC4','#FFFFFF',18,52,31000],
- ['Campinas Maria-Fumaça','#FFFFFF','#111111',18,51,17728],
- ['João Pessoa Alvorada','#FFFFFF','#111111',18,51,19000],
- ['Belém Carimbó','#4FA3DC','#FFFFFF',18,50,16200],
- ['Brusque Tecelões','#F2C200','#D71920',18,50,5000],
- ['Erechim Trigais','#F2C200','#00693E',18,49,22000],
- ['Fortaleza Cajueiros','#00693E','#FFFFFF',18,49,20262],
- ['Campinas Jequitibás','#00693E','#FFFFFF',18,48,29130],
- ['Volta Redonda Meandro','#F2C200','#111111',18,48,20255],
- ['Manaus Igarapé','#F2C200','#111111',18,47,42924],
- ['São Luís Casarões','#D71920','#1D3C8F',18,47,40149],
- ['Uberlândia Buritis','#00693E','#FFFFFF',18,47,40000],
- ['Florianópolis Ostras','#111111','#FFFFFF',18,46,19584],
- ['Caxias do Sul Basalto','#7A1F3D','#2C7FC4',18,46,22132],
- ['Itu Orelhão','#D71920','#111111',18,46,18560],
- ['Natal Jangadas','#111111','#FFFFFF',18,46,18000],
- ['Anápolis Cerrado','#D71920','#1D3C8F',18,45,14000],
- ['Arapiraca Feirantes','#111111','#FFFFFF',18,45,17000],
- ['Gama Candangos','#00693E','#FFFFFF',18,45,20310],
- ['Itajaí Estaleiros','#1D3C8F','#FFFFFF',18,44,5500],
- ['Manaus Cupuaçu','#1D3C8F','#FFFFFF',18,43,10400],
- ['Goiatuba Goiabeiras','#1D3C8F','#FFFFFF',18,42,10000],
+ ['Rio Calçadão','#FFFFFF','#111111',18,66,44661],
+ ['Porto Alegre Guaíba','#D71920','#FFFFFF',18,66,50128],
+ ['Belém Ver-o-Peso','#14284B','#FFFFFF',18,64,53645],
+ ['Chapecó Erval','#00693E','#FFFFFF',18,63,20089],
+ ['Recife Frevo','#D71920','#111111',18,63,26418],
+ ['Criciúma Ladrilhos','#F2C200','#111111',18,63,19300],
+ ['Goiânia Pequi','#00693E','#FFFFFF',18,62,14450],
+ ['Goiânia Coreto','#D71920','#111111',18,62,12500],
+ ['Maceió Coqueiral','#D71920','#FFFFFF',18,61,17126],
+ ['Fortaleza Cordel','#111111','#FFFFFF',18,60,57876],
+ ['Ponta Grossa Arenitos','#111111','#FFFFFF',18,60,10632],
+ ['São Bernardo Motores','#F2C200','#111111',18,59,12578],
+ ['Cuiabá Tuiuiú','#00693E','#F2C200',18,58,42788],
+ ['São João del-Rei Sinos','#111111','#FFFFFF',18,58,6000],
+ ['Ribeirão Preto Terra Roxa','#D71920','#FFFFFF',18,58,28312],
+ ['Recife Pontes','#D71920','#FFFFFF',18,57,22856],
+ ['Maringá Canção','#111111','#D71920',18,56,16226],
+ ['Recife Capibaribe','#D71920','#111111',18,56,55582],
+ ['Araraquara Laranjais','#7A1F3D','#FFFFFF',18,55,20000],
+ ['Limeira Ourives','#FFFFFF','#111111',18,55,18000],
+ ['Florianópolis Tainhas','#2C7FC4','#FFFFFF',18,48,17800],
+ ['Belo Horizonte Ipês','#00693E','#FFFFFF',18,47,23018],
+ ['Londrina Igapó','#2C7FC4','#FFFFFF',18,47,31000],
+ ['Campinas Maria-Fumaça','#FFFFFF','#111111',18,46,17728],
+ ['João Pessoa Alvorada','#FFFFFF','#111111',18,46,19000],
+ ['Belém Carimbó','#4FA3DC','#FFFFFF',18,45,16200],
+ ['Brusque Tecelões','#F2C200','#D71920',18,45,5000],
+ ['Erechim Trigais','#F2C200','#00693E',18,44,22000],
+ ['Fortaleza Cajueiros','#00693E','#FFFFFF',18,44,20262],
+ ['Campinas Jequitibás','#00693E','#FFFFFF',18,43,29130],
+ ['Volta Redonda Meandro','#F2C200','#111111',18,43,20255],
+ ['Manaus Igarapé','#F2C200','#111111',18,42,42924],
+ ['São Luís Casarões','#D71920','#1D3C8F',18,42,40149],
+ ['Uberlândia Buritis','#00693E','#FFFFFF',18,42,40000],
+ ['Florianópolis Ostras','#111111','#FFFFFF',18,41,19584],
+ ['Caxias do Sul Basalto','#7A1F3D','#2C7FC4',18,41,22132],
+ ['Itu Orelhão','#D71920','#111111',18,41,18560],
+ ['Natal Jangadas','#111111','#FFFFFF',18,41,18000],
+ ['Anápolis Cerrado','#D71920','#1D3C8F',18,40,14000],
+ ['Arapiraca Feirantes','#111111','#FFFFFF',18,40,17000],
+ ['Gama Candangos','#00693E','#FFFFFF',18,40,20310],
+ ['Itajaí Estaleiros','#1D3C8F','#FFFFFF',18,39,5500],
+ ['Manaus Cupuaçu','#1D3C8F','#FFFFFF',18,38,10400],
+ ['Goiatuba Goiabeiras','#1D3C8F','#FFFFFF',18,37,10000],
  ['Buenos Aires Obelisco','#FFFFFF','#D71920',19,83,85018],
  ['Buenos Aires Caminito','#003DA5','#FFCC00',19,82,54000],
  ['Avellaneda Transbordador','#75AADB','#FFFFFF',19,81,51389],
@@ -908,7 +908,7 @@ export const clubs90=[
  ['Oaxaca Tlayudas','#8F1532','#F1C21E',21,34,6000],
  ['Puerto Vallarta Malecón','#117D9A','#F16C25',21,33,1000],
  ['Medellín Silleteros','#00693E','#FFFFFF',22,76,44826],
- ['Barranquilla Cumbiamba','#D71920','#FFFFFF',22,75,65000],
+ ['Barranquilla Cumbiamba','#D71920','#FFFFFF',22,75,46788],
  ['Bogotá Funicular','#1D3C8F','#FFFFFF',22,74,39512],
  ['Bogotá Planetario','#D71920','#FFFFFF',22,74,39512],
  ['Cali Salsa','#D71920','#FFFFFF',22,73,38588],
@@ -1347,11 +1347,11 @@ export const plan90=[
   ],
   bars:[
    {name:'Finał · Liga Brazylijska 3',d:64,upper:64,seats:[[64,1],[64,2]],play:[2],legs:[2],prize:'title',days:[[206,212]]},
-   {name:'Baraż · Liga Brazylijska 2',d:65,upper:66,seats:[[65,3],[65,6]],play:[2],legs:[2],prize:'up',days:[[206,210]]},
-   {name:'Baraż 2 · Liga Brazylijska 2',d:65,upper:66,seats:[[65,4],[65,5]],play:[2],legs:[2],prize:'up',days:[[206,210]]}
+   {name:'Baraż · Liga Brazylijska 2',d:65,upper:66,seats:[[65,3],[65,6]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]]},
+   {name:'Baraż 2 · Liga Brazylijska 2',d:65,upper:66,seats:[[65,4],[65,5]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[246,266,296,316,346,366,16,36,116,136,216],play:[40,24,32,16,8,4,2],legs:[1,1,2,2,2,2,1],late:{clubs:20,from:2},year:1,final:['Brasília','Brazylia',72788]}
+   {name:'Puchar kraju',dates:[296,336,426,446,16,36,66,116,136,186,202],play:[40,24,32,16,8,4,2],legs:[1,1,2,2,2,2,1],late:{clubs:20,from:2},year:1,final:['Brasília','Brazylia',72788]}
   ]},
  {name:'Argentyna',
   code:'AR',
@@ -1368,18 +1368,18 @@ export const plan90=[
    {name:'Liga Argentyńska 3 · 2',level:3,ids:[1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1469,1470,1471,1472],rule:{up:1,down:0,weeks:{autumn:21,to:190,from:290,extra:[25,45,55,65,115,125,145,185,305,335,405,425,445]},year:1}},
    {name:'Liga Argentyńska 2 · 1',level:2,ids:[1393,1394,1395,1396,1397,1398,1399,1400,1401,1402,1403,1404,1405,1406,1407,1408,1409,1410],rule:{up:0,down:2,weeks:{autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]},year:1}},
    {name:'Liga Argentyńska 2 · 2',level:2,ids:[1411,1412,1413,1414,1415,1416,1417,1418,1419,1420,1421,1422,1423,1424,1425,1426,1427,1428],rule:{up:0,down:2,weeks:{autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]},year:1}},
-   {name:'Liga Argentyńska 1',level:1,ids:[1363,1364,1365,1366,1367,1368,1369,1370,1371,1372,1373,1374,1375,1376,1377,1378,1379,1380,1381,1382,1383,1384,1385,1386,1387,1388,1389,1390,1391,1392],rule:{rounds:32,zones:[15,15],halves:16,mix:{derby:8,shift:7},zoneIds:[[1364,1374,1377,1366,1368,1371,1387,1373,1370,1378,1386,1391,1380,1382,1389],[1363,1365,1375,1383,1381,1372,1367,1390,1376,1369,1384,1392,1385,1388,1379]],avg:1,up:0,down:2,weeks:{autumn:16,to:180,from:275,until:440,extra:[25,45,125]},year:1,crown:1}}
+   {name:'Liga Argentyńska 1',level:1,ids:[1363,1364,1365,1366,1367,1368,1369,1370,1371,1372,1373,1374,1375,1376,1377,1378,1379,1380,1381,1382,1383,1384,1385,1386,1387,1388,1389,1390,1391,1392],rule:{rounds:30,halves:15,derby:{first:7,extra:22,pairs:[[1364,1363],[1374,1365],[1377,1375],[1366,1383],[1368,1381],[1371,1372],[1387,1367],[1373,1390],[1370,1376],[1378,1369],[1386,1384],[1391,1392],[1380,1385],[1382,1388],[1389,1379]]},avg:1,up:0,down:2,weeks:{autumn:15,to:180,from:275,until:440,extra:[25,45,125]},year:1,crown:1}}
   ],
   bars:[
-   {name:'Apertura · Liga Argentyńska 1',d:71,upper:71,seats:[[71,1,'z',0],[71,8,'z',1],[71,4,'z',1],[71,5,'z',0],[71,2,'z',1],[71,7,'z',0],[71,3,'z',0],[71,6,'z',1],[71,1,'z',1],[71,8,'z',0],[71,4,'z',0],[71,5,'z',1],[71,2,'z',0],[71,7,'z',1],[71,3,'z',1],[71,6,'z',0]],play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half:0,days:[[448],[456],[466],[478]],arena:[['Córdoba','Argentyna',57000],{when:'^Córdoba',at:['La Plata','Argentyna',53000]}]},
-   {name:'Clausura · Liga Argentyńska 1',d:71,upper:71,seats:[[71,1,'z',0],[71,8,'z',1],[71,4,'z',1],[71,5,'z',0],[71,2,'z',1],[71,7,'z',0],[71,3,'z',0],[71,6,'z',1],[71,1,'z',1],[71,8,'z',0],[71,4,'z',0],[71,5,'z',1],[71,2,'z',0],[71,7,'z',1],[71,3,'z',1],[71,6,'z',0]],play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half:1,days:[[186],[192],[200],[210]],arena:[['La Plata','Argentyna',53000],{when:'^La Plata',at:['Córdoba','Argentyna',57000]}]},
+   {name:'Apertura · Liga Argentyńska 1',d:71,upper:71,seats:[[71,1],[71,16],[71,8],[71,9],[71,4],[71,13],[71,5],[71,12],[71,2],[71,15],[71,7],[71,10],[71,3],[71,14],[71,6],[71,11]],play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half:0,days:[[448],[456],[466],[478]],arena:[['Córdoba','Argentyna',57000],{when:'^Córdoba',at:['La Plata','Argentyna',53000]}]},
+   {name:'Clausura · Liga Argentyńska 1',d:71,upper:71,seats:[[71,1],[71,16],[71,8],[71,9],[71,4],[71,13],[71,5],[71,12],[71,2],[71,15],[71,7],[71,10],[71,3],[71,14],[71,6],[71,11]],play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half:1,days:[[186],[192],[200],[210]],arena:[['La Plata','Argentyna',53000],{when:'^La Plata',at:['Córdoba','Argentyna',57000]}]},
    {name:'Finał o awans · Liga Argentyńska 2',d:69,upper:71,seats:[[69,1],[70,1]],play:[2],legs:[1],neutral:1,prize:'up',days:[[154]]},
    {name:'Baraż · Liga Argentyńska 2',d:69,upper:71,seats:[[69,2],[70,8],[70,2],[69,8],[69,3],[70,7],[70,3],[69,7],[69,4],[70,6],[70,4],[69,6],[69,5],[70,5],[69,0,'l','Finał o awans · Liga Argentyńska 2']],play:[14,8,4,2],legs:[1,2,2,2],edge:[1,0,0,0],seed:1,prize:'up',days:[[156],[178,182],[188,194],[202,208]]},
    {name:'Baraż · Liga Argentyńska 3 · 1',d:67,upper:69,seats:[[67,2],[67,9],[67,5],[67,6],[67,3],[67,8],[67,4],[67,7]],play:[8,4,2],legs:[1,1,1],prize:'up',days:[[196,200],[206,210],[218,224]]},
    {name:'Baraż · Liga Argentyńska 3 · 2',d:68,upper:69,seats:[[68,2],[68,9],[68,5],[68,6],[68,3],[68,8],[68,4],[68,7]],play:[8,4,2],legs:[1,1,1],prize:'up',days:[[196,200],[206,210],[218,224]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[246,266,316,396,36,136,216],play:[92,64,32,16,8,4,2],year:1,final:['Santiago del Estero','Argentyna',30000],spare:[{for:[1384],local:[1371,1372,1385,1406],at:['Córdoba','Argentyna',57000]}]}
+   {name:'Puchar kraju',dates:[276,346,426,36,136,216],play:[64,32,16,8,4,2],year:1,pick:[30,8,7,7,12],fixed:1,grounds:[['San Nicolás','Argentyna',25000],['Santa Fe','Argentyna',40000],['San Luis','Argentyna',15000],['Salta','Argentyna',20408],['Mendoza','Argentyna',42500],['San Juan','Argentyna',25286],['Resistencia','Argentyna',25000],['La Rioja','Argentyna',15000],['Catamarca','Argentyna',30000],['Rosario','Argentyna',42000]],final:['Santiago del Estero','Argentyna',30000],spare:[{for:[1384],local:[1371,1372,1385,1406],at:['Córdoba','Argentyna',57000]}],neutral:64}
   ]},
  {name:'USA',
   code:'US',
@@ -1393,7 +1393,7 @@ export const plan90=[
   leagues:[
    {name:'Liga Amerykańska 3',level:3,ids:[1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544],rule:{up:0,down:0,weeks:{autumn:17,to:150,from:340,extra:[25,45,55,115,125,145,355,395,405,425,445,455]},year:1,crown:1}},
    {name:'Liga Amerykańska 2',level:2,ids:[1503,1504,1505,1506,1507,1508,1509,1510,1511,1512,1513,1514,1515,1516,1517,1518,1519,1520,1521,1522,1523,1524,1525,1526],rule:{rounds:30,zones:[12,12],mix:{rounds:[2,6,9,13,17,20,24,27]},up:0,down:0,weeks:{autumn:15,to:150,from:340,extra:[25,45,55,125,405,425,445]},year:1,crown:1}},
-   {name:'Liga Amerykańska 1',level:1,ids:[1473,1474,1475,1476,1477,1478,1479,1480,1481,1482,1483,1484,1485,1486,1487,1488,1489,1490,1491,1492,1493,1494,1495,1496,1497,1498,1499,1500,1501,1502],rule:{rounds:34,divs:[[1502,1477,1489,1493,1483,1498],[1496,1479,1500,1475,1473,1488],[1486,1482,1485,1501,1492,1481],[1497,1491,1495,1480,1484,1474],[1499,1478,1487,1476,1494,1490]],up:0,down:0,weeks:{until:430},crown:1}}
+   {name:'Liga Amerykańska 1',level:1,ids:[1473,1474,1475,1476,1477,1478,1479,1480,1481,1482,1483,1484,1485,1486,1487,1488,1489,1490,1491,1492,1493,1494,1495,1496,1497,1498,1499,1500,1501,1502],rule:{rounds:34,divs:[[1502,1477,1489,1493,1483,1498],[1496,1479,1500,1475,1473,1488],[1486,1482,1485,1501,1492,1481],[1497,1491,1495,1480,1484,1474],[1499,1478,1487,1476,1494,1490]],up:0,down:0,weeks:{autumn:20,to:215,from:310,until:430,extra:[25,45,55,125,145,335,355,405]},crown:1}}
   ],
   bars:[
    {name:'Faza finałowa · Liga Amerykańska 1',d:74,upper:74,seats:[[74,1,'q'],[74,16,'q'],[74,8,'q'],[74,9,'q'],[74,4,'q'],[74,13,'q'],[74,5,'q'],[74,12,'q'],[74,2,'q'],[74,15,'q'],[74,7,'q'],[74,10,'q'],[74,3,'q'],[74,14,'q'],[74,6,'q'],[74,11,'q']],play:[16,8,4,2],legs:[2,2,1,1],prize:'title',days:[[438,442],[448,452],[462],[474]]},
@@ -1401,7 +1401,7 @@ export const plan90=[
    {name:'Faza finałowa · Liga Amerykańska 3',d:72,upper:72,seats:[[72,1],[72,8],[72,4],[72,5],[72,2],[72,7],[72,3],[72,6]],play:[8,4,2],legs:[1,1,1],prize:'title',days:[[154],[178],[184]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[256,276,306,336,366,36,66,106],play:[20,32,22,32,16,8,4,2],late:{clubs:27,from:2,weak:1},year:1,home:1,out:[1474,1498,1502],final:['Nowy Jork','USA',82500],spare:[{for:[1489,1493,1540,1537],local:[],at:['Baltimore','USA',70745]}]}
+   {name:'Puchar kraju',dates:[416,16,66,136,186,196,216],play:[10,64,32,16,8,4,2],late:{clubs:32,from:1},year:1,home:1,out:[1474,1498,1502],final:['Nowy Jork','USA',82500],spare:[{for:[1489,1493,1540,1537],local:[],at:['Baltimore','USA',70745]}]}
   ]},
  {name:'Meksyk',
   code:'MX',
@@ -1441,18 +1441,18 @@ export const plan90=[
    {name:'Liga Kolumbijska 3 · 1',level:3,ids:[1633,1634,1635,1636,1637,1638,1639,1640,1641,1642,1643,1644,1645,1646],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:300},year:1}},
    {name:'Liga Kolumbijska 3 · 2',level:3,ids:[1647,1648,1649,1650,1651,1652,1653,1654,1655,1656,1657,1658,1659,1660],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:300},year:1}},
    {name:'Liga Kolumbijska 2',level:2,ids:[1617,1618,1619,1620,1621,1622,1623,1624,1625,1626,1627,1628,1629,1630,1631,1632],rule:{halves:15,up:0,down:2,weeks:{autumn:15,to:150,from:300,until:435,extra:[45,55,125,335,405]},year:1,crown:1}},
-   {name:'Liga Kolumbijska 1',level:1,ids:[1597,1598,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616],rule:{halves:19,avg:2,up:0,down:2,weeks:{autumn:19,to:190,from:270,until:435,extra:[25,45,55,125,145,305,335,405]},year:1,crown:1}}
+   {name:'Liga Kolumbijska 1',level:1,ids:[1597,1598,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616],rule:{rounds:40,halves:20,derby:{first:19,extra:9,pairs:[[1597,1602],[1599,1600],[1601,1605],[1608,1604],[1606,1612],[1598,1616],[1603,1607],[1609,1610],[1611,1613],[1614,1615]]},avg:2,up:0,down:2,weeks:{autumn:20,to:150,from:270,until:430,extra:[15,25,45,55,65,115,125,145,285,305,335,405]},year:1,crown:1}}
   ],
   bars:[
-   {name:'Apertura · Liga Kolumbijska 1',d:81,upper:81,seats:[[81,1],[81,8],[81,4],[81,5],[81,2],[81,7],[81,3],[81,6]],play:[8,4,2],legs:[2,2,2],prize:'title',half:0,days:[[442,448],[456,462],[472,480]]},
-   {name:'Finalización · Liga Kolumbijska 1',d:81,upper:81,seats:[[81,1],[81,8],[81,4],[81,5],[81,2],[81,7],[81,3],[81,6]],play:[8,4,2],legs:[2,2,2],prize:'title',half:1,days:[[196,200],[206,210],[218,224]]},
-   {name:'Apertura · Liga Kolumbijska 2',d:80,upper:80,seats:[[80,1],[80,8],[80,4],[80,5],[80,2],[80,7],[80,3],[80,6]],play:[8,4,2],legs:[2,2,2],prize:'title',half:0,days:[[442,448],[456,462],[472,480]]},
-   {name:'Finalización · Liga Kolumbijska 2',d:80,upper:80,seats:[[80,1],[80,8],[80,4],[80,5],[80,2],[80,7],[80,3],[80,6]],play:[8,4,2],legs:[2,2,2],prize:'title',half:1,days:[[152,156],[176,180],[186,190]]},
-   {name:'Finał o awans · Liga Kolumbijska 2',d:80,upper:81,seats:[[80,0,'c'],[80,1,'c']],play:[2],legs:[2],prize:'up',days:[[196,200]]},
-   {name:'Baraż · Liga Kolumbijska 2',d:80,upper:81,seats:[[80,2,'l','Finał o awans · Liga Kolumbijska 2'],[80,1,'y','Finał o awans · Liga Kolumbijska 2']],play:[2],legs:[2],prize:'up',days:[[208,214]]}
+   {name:'Apertura · Liga Kolumbijska 1',d:81,upper:81,seats:[[81,1],[81,3],[81,5],[81,7],[81,2],[81,4],[81,6],[81,8]],pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:[436,442,448,454,460,466]},play:[2],legs:[2],prize:'title',half:0,days:[[472,480]]},
+   {name:'Finalización · Liga Kolumbijska 1',d:81,upper:81,seats:[[81,1],[81,3],[81,5],[81,7],[81,2],[81,4],[81,6],[81,8]],pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:[180,184,190,194,200,206]},play:[2],legs:[2],prize:'title',half:1,days:[[212,220]]},
+   {name:'Apertura · Liga Kolumbijska 2',d:80,upper:80,seats:[[80,1],[80,3],[80,5],[80,7],[80,2],[80,4],[80,6],[80,8]],pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:[436,442,448,454,460,466]},play:[2],legs:[2],prize:'title',half:0,days:[[472,480]]},
+   {name:'Finalización · Liga Kolumbijska 2',d:80,upper:80,seats:[[80,1],[80,3],[80,5],[80,7],[80,2],[80,4],[80,6],[80,8]],pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:[152,156,176,180,184,188]},play:[2],legs:[2],prize:'title',half:1,days:[[192,196]]},
+   {name:'Finał o awans · Liga Kolumbijska 2',d:80,upper:81,seats:[[80,0,'c'],[80,1,'c']],play:[2],legs:[2],prize:'up',days:[[200,204]]},
+   {name:'Baraż · Liga Kolumbijska 2',d:80,upper:81,seats:[[80,2,'l','Finał o awans · Liga Kolumbijska 2'],[80,1,'y','Finał o awans · Liga Kolumbijska 2']],play:[2],legs:[2],prize:'up',days:[[210,216]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[256,296,346,396,36,66,135,155],play:[8,32,16,8,4,2],legs:[1,1,1,1,2,2],levels:[1,2],year:1,home:1,final:['Barranquilla','Kolumbia',65000],spare:[{for:[1598],local:[1608],at:['Pereira','Kolumbia',30297]}]}
+   {name:'Puchar kraju',dates:[256,296,346,396,36,66,135,155],play:[8,32,16,8,4,2],legs:[1,1,1,1,2,2],levels:[1,2],year:1,home:1,final:['Barranquilla','Kolumbia',46788],spare:[{for:[1598],local:[1608],at:['Pereira','Kolumbia',30297]}]}
   ]},
  {name:'Chile',
   code:'CL',
@@ -1467,13 +1467,13 @@ export const plan90=[
   leagues:[
    {name:'Liga Chilijska 3',level:3,ids:[1693,1694,1695,1696,1697,1698,1699,1700,1701,1702,1703,1704,1705,1706],rule:{rounds:14,split:{after:14,parts:[[7,14],[7,14]],zero:1},zones:[7,7],zoneIds:[[1694,1696,1697,1698,1701,1705,1706],[1693,1695,1699,1700,1702,1703,1704]],up:1,down:0,weeks:{autumn:14,to:200,from:300},year:1}},
    {name:'Liga Chilijska 2',level:2,ids:[1677,1678,1679,1680,1681,1682,1683,1684,1685,1686,1687,1688,1689,1690,1691,1692],rule:{up:1,down:1,weeks:{autumn:15,to:190,from:300,extra:[55,125]},year:1}},
-   {name:'Liga Chilijska 1',level:1,ids:[1661,1662,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,1674,1675,1676],rule:{up:0,down:2,weeks:{autumn:15,to:200,from:300},year:1}}
+   {name:'Liga Chilijska 1',level:1,ids:[1661,1662,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,1674,1675,1676],rule:{up:0,down:2,weeks:{autumn:15,to:200,from:280},year:1}}
   ],
   bars:[
    {name:'Baraż · Liga Chilijska 2',d:83,upper:84,seats:[[83,3],[83,8],[83,4],[83,7],[83,5],[83,6],[83,2]],play:[6,4,2],legs:[2,2,2],prize:'up',days:[[194,198],[204,208],[218,224]]}
   ],
   cups:[
-   {name:'Puchar kraju',dates:[256,276,296,326,346,396,416,36,66,216],play:[16,8,4,2],legs:[2,2,2,1],levels:[1,2],year:1,pool:{groups:8,size:4,rounds:3,take:2},final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]},
+   {name:'Puchar kraju',dates:[256,276,296,326,346,396,416,36,66,156],play:[16,8,4,2],legs:[2,2,2,1],levels:[1,2],year:1,pool:{groups:8,size:4,rounds:3,take:2},final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]},
    {name:'Puchar ligi',dates:[266,286,316,336,366,406,116,136,176],play:[4,2],legs:[2,1],levels:[1],year:1,pool:{groups:4,size:4,rounds:6,take:1},final:['Santiago','Chile',48665],spare:[{for:[1662],local:[1673,1677],at:['Concepción','Chile',30448]}]}
   ]}
 ]

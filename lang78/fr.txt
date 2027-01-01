@@ -7171,7 +7171,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Les huit meilleurs d
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Jusqu’à la finale, tout se joue sur un match chez le mieux classé ; la finale a lieu sur terrain neutre.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|L’année compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
 W sierpniu trwa Clausura.|En août, la Clausura est en cours.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Un tournoi compte 16 journées : chacun affronte une fois chaque club de sa zone, plus le derby et un autre match contre un club de l’autre zone.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|Le championnat a un seul classement et 30 journées par an : chacun affronte tous les autres une fois, et une journée ne compte que des derbys.
+O tytuł gra 16 najlepszych klubów turnieju.|Les 16 meilleurs clubs du tournoi jouent le titre.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|En cas d'égalité sur les deux matchs, le club le mieux classé monte.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|Les clubs de l'élite et les cinq meilleurs de deuxième division entrent en coupe au tour des 64.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|La coupe réunit 64 clubs : toute l'élite et les meilleurs clubs des divisions inférieures de l'année précédente.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Chaque tour se joue sur un seul match sur terrain neutre, et le tableau est tiré au sort une seule fois, avant le premier tour.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Chaque tournoi compte 20 journées : chacun affronte tous les autres une fois, et la journée 10 ne compte que des derbys.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Les huit meilleurs du tournoi jouent en deux groupes de quatre, en aller-retour contre chaque adversaire et en repartant de zéro.
+Zwycięzcy grup grają dwumecz o tytuł.|Les vainqueurs des groupes se disputent le titre en aller-retour.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|Le championnat se joue de l'été au printemps, avec une trêve hivernale de la mi-décembre à la mi-février.
 Strefa A|Zone A
 Strefa B|Zone B
 Z tej ligi nikt nie awansuje i nikt nie spada.|Dans ce championnat, il n’y a ni montée ni descente.
@@ -7209,8 +7218,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Les places 2–8 d
 Drugi klub zaczyna od półfinału.|Le deuxième entre en lice en demi-finales.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Les clubs de l’élite entrent en coupe nationale en 1/16 de finale.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Des 1/16 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|En coupe nationale, chaque tour se joue sur un seul match.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Les clubs de l’élite entrent en coupe nationale au plus tard en 1/16 de finale.
 Kluby z Kanady nie grają w pucharze kraju.|Les clubs du Canada ne disputent pas la coupe nationale.
 Finał jest na stadionie jednego z finalistów.|La finale se joue dans le stade de l’un des finalistes.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|La coupe nationale réunit les clubs des deux premières divisions.

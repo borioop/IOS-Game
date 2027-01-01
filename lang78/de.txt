@@ -7166,7 +7166,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Die besten acht jede
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Bis zum Finale entscheidet ein Spiel beim besser platzierten Klub, das Finale steigt auf neutralem Platz.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Ein Jahr besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
 W sierpniu trwa Clausura.|Im August läuft die Clausura.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Ein Turnier hat 16 Spieltage: Jeder spielt einmal gegen jeden Klub seiner Zone, dazu kommen das Derby und ein weiteres Spiel gegen einen Klub der anderen Zone.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|Die Liga hat eine Tabelle und 30 Spieltage im Jahr: Jeder spielt einmal gegen jeden, und ein Spieltag besteht nur aus Derbys.
+O tytuł gra 16 najlepszych klubów turnieju.|Die besten 16 Klubs des Turniers spielen um den Titel.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|Bei Gleichstand nach Hin- und Rückspiel steigt der besser platzierte Klub auf.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|Die Erstligisten und die fünf besten Zweitligisten steigen in der Runde der letzten 64 in den Pokal ein.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|Im Pokal spielen 64 Klubs: die gesamte erste Liga und die besten Klubs der unteren Ligen aus dem Vorjahr.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|In jeder Runde entscheidet ein Spiel auf neutralem Platz, und der Turnierbaum wird einmal ausgelost, vor der ersten Runde.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Jedes Turnier hat 20 Spieltage: Jeder spielt einmal gegen jeden, und Spieltag 10 besteht nur aus Derbys.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Die besten acht des Turniers spielen in zwei Vierergruppen, zweimal gegen jeden Gegner und bei null beginnend.
+Zwycięzcy grup grają dwumecz o tytuł.|Die Gruppensieger spielen in Hin- und Rückspiel um den Titel.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|Die Liga läuft vom Sommer bis zum Frühjahr, mit einer Winterpause von Mitte Dezember bis Mitte Februar.
 Strefa A|Zone A
 Strefa B|Zone B
 Z tej ligi nikt nie awansuje i nikt nie spada.|Aus dieser Liga steigt niemand auf oder ab.
@@ -7204,8 +7213,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Die Plätze 2–8 
 Drugi klub zaczyna od półfinału.|Der Zweite steigt im Halbfinale ein.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Die Erstligisten steigen im 1/16-Finale in den Landespokal ein.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Vom 1/16-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|Im Landespokal wird jede Runde in einem Spiel entschieden.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Die Erstligisten steigen spätestens im 1/16-Finale in den Landespokal ein.
 Kluby z Kanady nie grają w pucharze kraju.|Klubs aus Kanada nehmen am Landespokal nicht teil.
 Finał jest na stadionie jednego z finalistów.|Das Finale findet im Stadion eines der Finalisten statt.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Am Landespokal nehmen die Klubs der beiden höchsten Ligen teil.

@@ -7225,7 +7225,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Delapan klub terbaik
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Hingga final, setiap laga dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi, dan final digelar di tempat netral.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Satu tahun terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
 W sierpniu trwa Clausura.|Pada bulan Agustus Clausura sedang berjalan.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Satu turnamen berisi 16 pekan: setiap klub bertemu sekali dengan semua klub di zonanya, ditambah derbi dan satu laga lagi melawan klub dari zona lain.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|Liga ini memiliki satu klasemen dan 30 pekan setahun: semua tim saling bertemu satu kali, dan satu pekan hanya berisi derbi.
+O tytuł gra 16 najlepszych klubów turnieju.|16 klub terbaik turnamen memperebutkan gelar.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|Jika agregat imbang, klub dengan peringkat lebih tinggi yang promosi.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|Klub kasta tertinggi dan lima klub terbaik kasta kedua masuk piala di babak 64 besar.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|Piala diikuti 64 klub: seluruh kasta tertinggi dan klub terbaik dari liga di bawahnya pada tahun sebelumnya.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Setiap babak ditentukan satu laga di tempat netral, dan bagan diundi satu kali, sebelum babak pertama.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Setiap turnamen memiliki 20 pekan: semua tim saling bertemu satu kali, dan pekan 10 hanya berisi derbi.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Delapan klub terbaik turnamen bermain dalam dua grup berisi empat klub, kandang dan tandang melawan tiap lawan dan mulai dari nol.
+Zwycięzcy grup grają dwumecz o tytuł.|Para juara grup memperebutkan gelar dalam dua leg.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|Liga berlangsung dari musim panas hingga musim semi, dengan jeda musim dingin dari pertengahan Desember hingga pertengahan Februari.
 Strefa A|Zona A
 Strefa B|Zona B
 Z tej ligi nikt nie awansuje i nikt nie spada.|Di liga ini tidak ada promosi maupun degradasi.
@@ -7263,8 +7272,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Peringkat 2–8 me
 Drugi klub zaczyna od półfinału.|Peringkat kedua langsung mulai dari semifinal.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Klub-klub kasta tertinggi masuk piala nasional mulai babak 1/16 final.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dari babak 1/16 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|Di piala nasional setiap babak dimainkan satu laga.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Klub-klub kasta tertinggi masuk piala nasional paling lambat di babak 1/16 final.
 Kluby z Kanady nie grają w pucharze kraju.|Klub-klub dari Kanada tidak ikut piala nasional.
 Finał jest na stadionie jednego z finalistów.|Final digelar di stadion salah satu finalis.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Piala nasional diikuti klub-klub dari dua kasta teratas.

@@ -7328,7 +7328,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Her bölgenin en iyi
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Finale kadar turlar üst sıradaki takımın sahasında tek maçla geçilir, final tarafsız sahada oynanır.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Bir yıl iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
 W sierpniu trwa Clausura.|Ağustosta Clausura oynanır.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Bir turnuva 16 haftadır: herkes kendi bölgesindeki her takımla bir kez oynar, buna derbi ve diğer bölgeden bir takımla bir maç daha eklenir.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|Ligde tek puan tablosu ve yılda 30 hafta var: herkes birbiriyle bir kez oynar, bir hafta ise yalnızca derbilerden oluşur.
+O tytuł gra 16 najlepszych klubów turnieju.|Turnuvanın en iyi 16 takımı şampiyonluk için oynar.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|İki maç sonunda eşitlik olursa üst sırada bitiren takım yükselir.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|En üst lig takımları ve ikinci ligin en iyi beş takımı kupaya son 64 turunda katılır.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|Kupada 64 takım oynar: en üst ligin tamamı ve alt liglerin önceki yıldaki en iyi takımları.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Her tur tarafsız sahada tek maçla belirlenir, eşleşme ağacı ise ilk turdan önce bir kez çekilir.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Her turnuvada 20 hafta var: herkes birbiriyle bir kez oynar, 10. hafta ise yalnızca derbilerden oluşur.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Turnuvanın en iyi sekiz takımı dörder takımlı iki grupta, her rakiple iki kez ve sıfırdan başlayarak oynar.
+Zwycięzcy grup grają dwumecz o tytuł.|Grup birincileri şampiyonluk için iki maçlı finalde karşılaşır.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|Lig yazdan ilkbahara kadar oynanır; aralık ortasından şubat ortasına kadar kış arası verilir.
 Strefa A|A Bölgesi
 Strefa B|B Bölgesi
 Z tej ligi nikt nie awansuje i nikt nie spada.|Bu ligde ne yükselme ne küme düşme vardır.
@@ -7366,8 +7375,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|2–8. sıradakile
 Drugi klub zaczyna od półfinału.|İkinci takım yarı finalden başlar.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|En üst ligin takımları ulusal kupaya 1/16 finalinde katılır.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|1/16 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|Ulusal kupada her tur tek maçtır.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|En üst ligin takımları ulusal kupaya en geç 1/16 finalinde katılır.
 Kluby z Kanady nie grają w pucharze kraju.|Kanada takımları ulusal kupada oynamaz.
 Finał jest na stadionie jednego z finalistów.|Final, finalistlerden birinin stadında oynanır.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Ulusal kupada en üst iki ligin takımları oynar.

@@ -33,7 +33,9 @@ test('v96: ten seasons in Brazil, at the heaviest moment of each season, fit the
  assert.ok(peak[10][0]<.12*google,'gzip '+peak[10][0])
  // iCloud: three such careers at their heaviest take about 72 % of the room (measured: 231 thousand
  // bytes of LZMA each). Before the book was made shorter it was 86 % and the tenth season was the edge.
- assert.ok(3*peak[10][0]*lzma<.75*icloud,'three careers '+Math.round(3*peak[10][0]*lzma))
+ // (Audit of stage 3: the cup of 64 clubs in Argentina, the groups of Colombia and the longer years add about
+ // eleven thousand bytes of LZMA a career: 75 % of the room, so the line is at 78 %.)
+ assert.ok(3*peak[10][0]*lzma<.78*icloud,'three careers '+Math.round(3*peak[10][0]*lzma))
  assert.ok(peak[10][0]<285000,'gzip '+peak[10][0])
  // The plain text of the phone.
  assert.ok(peak[10][2]<3400000,'plain '+peak[10][2])

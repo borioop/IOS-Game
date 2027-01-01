@@ -92,11 +92,19 @@ export function play(g,o={},at){
 // Only for a copy with the countries of v90. fail(text) hears about everything that is wrong.
 export function checker(g,fail,o={}){
   const {leagues,rules90,reserve90,apart90,rounds90,places90,slice90,seats90,wide90,world90}=g.hub.lands90,{team,standings,places95}=g
-  const days=new Map();let season=0,full=false,before=null,start=null,seasons=0,kept=null,sizes=[],opened=0
+  const days=new Map();let turned=false,season=0,full=false,before=null,start=null,seasons=0,kept=null,sizes=[],opened=0
   const open=c=>{days.clear();season=c.season;for(const [d,i] of c.world.calendar)(days.get(i)||days.set(i,[]).get(i)).push(d)}
   const see=(name,c)=>{
     const w=c.world,say=text=>fail('season '+c.season+' '+text)
-    if(season!==c.season&&name!=='end'){
+    // Audit: a save of an older form ends its running year by the old rule and begins the new form at the turn
+    // of the year, with other days in the spring. The days that are still ahead are read again then.
+    if(season===c.season&&w.calendar[0]?.[0]>230&&turned!==w.calendar[0][0]){
+      const now=turned=w.calendar[0][0],next=new Map()
+      for(const [d,i] of w.calendar)if(d>now)(next.get(i)||next.set(i,[]).get(i)).push(d)
+      for(const [i,list] of days)days.set(i,list.filter(d=>d<=now).concat(next.get(i)||[]))
+      for(const [i,list] of next)if(!days.has(i))days.set(i,list)
+    }
+    if(season!==c.season&&name!=='end'){turned=false
       const first=!season;open(c)
       // Once a new season has begun every league is there.
       if(!first){full=true;if(w.divisions.length!==leagues.length||w.version!==world90)say('leagues '+w.divisions.length+' version '+w.version)}
@@ -141,7 +149,7 @@ export function checker(g,fail,o={}){
       // v95: a league from spring to autumn has the end of one season in the autumn and the
       // beginning of the next one in the spring. A cup may have a round over two legs.
       const run=!!e.year95&&e.closed95==null,half=e.year95&&(e.rule90?.weeks?.autumn??rules90[e.closed95??i].weeks.autumn),legs=e.legs95||e.play90?.map(()=>1)
-      const every=days.get(e.closed95??i)||[],known=(e.year95?[...Array(Math.max(0,rounds90(e)-every.length)).fill(null),...every]:every).slice(run?half:0,e.closed95!=null?half:undefined),all=e.kind==='league'&&!run?rounds90(e):e.play90?legs.reduce((a,b)=>a+b):known.length,dates=[...Array(Math.max(0,all-known.length)).fill(null),...known]
+      const every=days.get(e.closed95??i)||[],known=(e.year95?[...Array(Math.max(0,rounds90(e)-every.length)).fill(null),...every]:every).slice(run?half:0,e.closed95!=null?half:undefined).filter(d=>!run||d==null||d>230),all=e.kind==='league'&&!run?rounds90(e):e.play90?legs.reduce((a,b)=>a+b):known.length,dates=[...Array(Math.max(0,all-known.length)).fill(null),...known]
       if(run&&e.round!==known.length)say('spring '+e.name+' '+e.round+' '+known.length)
       if(e.kind==='league'){
         const weeks=run?e.round:rounds90(e),split=e.rule90?.split,rounds=Array.from({length:weeks},(_,k)=>slice90(e,k))
@@ -154,12 +162,19 @@ export function checker(g,fail,o={}){
         })
         if(run)return
         if(rounds.at(-1).length!==rounds[0].length&&!split?.merge&&!split?.groups)say('last day '+e.name)
-        const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split||e.rule90?.divs?1:.5))say('home '+e.name+' '+off.join(' '))
+        const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split||e.rule90?.divs||e.rule90?.derby?1:.5))say('home '+e.name+' '+off.join(' '))
         const times=weeks/(e.ids.length-1+e.ids.length%2)
         // Stage 3: a league that does not play everybody twice (once, or once and a few more) has every pair as often as the rounds allow.
         const even=Number.isInteger(times)&&times%2===0
-        if(!split&&!e.zones96)for(const [k,m] of Object.entries(meet))if(even?m.n!==times||Object.values(m.h).some(x=>x!==times/2):m.n<Math.floor(times)||m.n>Math.ceil(times)||Object.values(m.h).some(x=>x>Math.ceil(Math.ceil(times)/2)))say('meetings '+e.name+' '+k)
-        if(!split&&!e.zones96&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
+        // Audit A1, A2: everybody once a cycle, the rivals of the round of derbies twice, once at each ground.
+        const derby=e.rule90?.derby,cycles=derby?weeks/e.ids.length:0
+        if(derby){
+          const list=Object.values(meet),twice=list.filter(m=>m.n===2*cycles)
+          if(list.length!==e.ids.length*(e.ids.length-1)/2||twice.length!==e.ids.length/2||list.some(m=>m.n!==cycles&&m.n!==2*cycles)||new Set(Object.keys(meet).filter(k=>meet[k].n===2*cycles).flatMap(k=>k.split('-'))).size!==e.ids.length)say('derbies '+e.name)
+          if(twice.some(m=>Object.values(m.h).some(x=>x!==cycles))||list.some(m=>Object.values(m.h).some(x=>x>Math.ceil(m.n/2))))say('derby hosts '+e.name)
+        }
+        if(!derby&&!split&&!e.zones96)for(const [k,m] of Object.entries(meet))if(even?m.n!==times||Object.values(m.h).some(x=>x!==times/2):m.n<Math.floor(times)||m.n>Math.ceil(times)||Object.values(m.h).some(x=>x>Math.ceil(Math.ceil(times)/2)))say('meetings '+e.name+' '+k)
+        if(!derby&&!split&&!e.zones96&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
         if(split&&!split.merge){
           const [first,...low]=e.parts90,table=standings(e),part=id=>e.parts90.findIndex(ids=>ids.includes(Number(id)))
           // Stage 3: groups of the best stand side by side at the top, and their rows alternate.
@@ -194,10 +209,17 @@ export function checker(g,fail,o={}){
         if(e.winner==null)say('no winner '+e.name)
         if(e.bar90.prize!=='down'&&!g.hub.lands90.climbs90(e.bar90.seats.find(([l])=>l!==e.upper)?.[0]??e.d)&&e.ids.some((id,i)=>e.bar90.seats[i][0]!==e.upper&&reserve90(id)))say('reserve in play-offs')
         // Stage 3: one club on both seats has the prize without a match.
-        const n=e.walk96?0:e.bar90.play.reduce((a,n,i)=>a+n/2*e.bar90.legs[i],0);if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
+        const pool=e.bar90.pool,early=pool&&!e.walk96?pool.rounds*e.ids.length/2:0,n=e.walk96?0:early+e.bar90.play.reduce((a,n,i)=>a+n/2*e.bar90.legs[i],0);if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
         if(!e.walk96&&(new Set(e.ids).size!==e.bar90.seats.length||e.ids.some(id=>id==null||!e.games.some(x=>x.includes(id)))))say('a seat did not play '+e.name)
         // Nobody has two matches on a day, and the better side is at home in the only match or in the return.
-        let k=0;e.bar90.play.flatMap((n,step)=>Array(e.bar90.legs[step]).fill(n)).forEach((n,r)=>{for(let j=0;j<n/2&&!e.walk96;j++){const x=e.games[k++];if(x)for(const id of x.slice(0,2))put(id,dates[r],e)}})
+        let k=0;[...Array(pool?pool.rounds:0).fill(e.ids.length),...e.bar90.play.flatMap((n,step)=>Array(e.bar90.legs[step]).fill(n))].forEach((n,r)=>{for(let j=0;j<n/2&&!e.walk96;j++){const x=e.games[k++];if(x)for(const id of x.slice(0,2))put(id,dates[r],e)}})
+        // Audit A2: play-offs with groups: everybody twice in a group of four, and the winners of the groups in the final.
+        if(pool&&!e.walk96){
+          const groups=g.hub.lands90.groups84?.(e)||Array.from({length:pool.groups},(_,i)=>e.ids.slice(i*pool.size,(i+1)*pool.size))
+          const rows=e.ids.map(id=>e.table[id]||[]).map(l=>(l[4]||0)+(l[5]||0)+(l[6]||0));if(rows.some(n=>n!==pool.rounds)||e.games96!==early)say('group matches '+e.name)
+          if(e.games.slice(0,early).some(([a,b])=>groups.findIndex(ids=>ids.includes(a))!==groups.findIndex(ids=>ids.includes(b))))say('groups mixed '+e.name)
+          const last=e.games.at(-1).slice(0,2);if(groups.some(ids=>!ids.some(id=>last.includes(id))))say('final of the groups '+e.name)
+        }
         if(e.bar90.prize==='title'){
           const league=w.events.find((x,j)=>x.kind==='league'&&(x.closed95??j)===e.d&&x.crown96?.includes(e.winner))
           if(!league)say('no crown '+e.name)

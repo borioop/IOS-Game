@@ -7125,7 +7125,16 @@ Los ocho mejores de cada zona juegan por el título.
 Hasta la final se juega a partido único en la cancha del mejor clasificado, y la final es en cancha neutral.
 El año tiene dos torneos, Apertura y Clausura, y cada uno consagra a su campeón.
 En agosto se juega el Clausura.
-El torneo tiene 16 fechas: todos contra todos a una rueda dentro de la zona, más el clásico y un partido interzonal más.
+La liga tiene una sola tabla y 30 jornadas al año: todos juegan contra todos una vez y una jornada es solo de clásicos.
+Los 16 mejores del torneo juegan por el título.
+Si la eliminatoria acaba igualada, asciende el club mejor clasificado.
+Los clubes de primera y los cinco mejores de segunda entran en la copa en la ronda de 64.
+En la copa juegan 64 clubes: toda la primera división y los mejores de las ligas inferiores del año anterior.
+Cada ronda se decide a partido único en campo neutral, y el cuadro se sortea una sola vez, antes de la primera ronda.
+Cada torneo tiene 20 jornadas: todos juegan contra todos una vez y la jornada 10 es solo de clásicos.
+Los ocho mejores del torneo juegan en dos grupos de cuatro, a ida y vuelta contra cada rival y desde cero.
+Los ganadores de los grupos juegan la final por el título a ida y vuelta.
+La liga se juega de verano a primavera, con un parón invernal de mediados de diciembre a mediados de febrero.
 Zona A
 Zona B
 En esta liga no hay ascensos ni descensos.
@@ -7163,8 +7172,6 @@ Los puestos 2–8 juegan la liguilla de ascenso y su ganador también asciende.
 El segundo entra directamente en semifinales.
 Los clubes de primera entran en la copa nacional en 1/16 de final.
 De 1/16 de final a semifinales se juega a ida y vuelta, y la final es a partido único en cancha neutral.
-En la copa nacional todas las rondas son a partido único.
-Los clubes de primera entran en la copa nacional, como muy tarde, en 1/16 de final.
 Los clubes de Canadá no juegan la copa nacional.
 La final se juega en el estadio de uno de los finalistas.
 En la copa nacional juegan los clubes de las dos primeras divisiones.
@@ -14427,7 +14434,16 @@ Os oito melhores de cada zona disputam o título.
 Até a final, os confrontos são em jogo único na casa do time de melhor campanha, e a final é em campo neutro.
 O ano tem dois torneios, Apertura e Clausura, e cada um tem o seu campeão.
 Em agosto rola o Clausura.
-O torneio tem 16 rodadas: todos contra todos em turno único dentro da zona, mais o clássico e outro jogo contra um time da outra zona.
+A liga tem uma tabela única e 30 rodadas por ano: todos se enfrentam uma vez e uma rodada é só de clássicos.
+Os 16 melhores do torneio disputam o título.
+Se o confronto terminar empatado no placar agregado, sobe o clube mais bem colocado.
+Os clubes da primeira divisão e os cinco melhores da segunda entram na copa na fase de 64 clubes.
+A copa tem 64 clubes: toda a primeira divisão e os melhores das divisões inferiores do ano anterior.
+Cada fase é decidida em jogo único em campo neutro, e o chaveamento é sorteado uma só vez, antes da primeira fase.
+Cada torneio tem 20 rodadas: todos se enfrentam uma vez e a rodada 10 é só de clássicos.
+Os oito melhores do torneio jogam em dois grupos de quatro, em ida e volta contra cada rival e começando do zero.
+Os vencedores dos grupos decidem o título em ida e volta.
+A liga vai do verão à primavera, com uma pausa de inverno de meados de dezembro a meados de fevereiro.
 Zona A
 Zona B
 Nesta liga não há acesso nem rebaixamento.
@@ -14465,8 +14481,6 @@ Do 2º ao 8º lugar há mata-mata de acesso, e o vencedor também sobe.
 O segundo colocado entra direto na semifinal.
 Os times da primeira divisão entram na copa nacional a partir da fase de 1/16 de final.
 Da fase de 1/16 de final até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
-Na copa nacional todas as fases são em jogo único.
-Os times da primeira divisão entram na copa nacional, no máximo, na fase de 1/16 de final.
 Os times do Canadá não jogam a copa nacional.
 A final é no estádio de um dos finalistas.
 Na copa nacional jogam os times das duas primeiras divisões.
@@ -21724,7 +21738,16 @@ Die besten acht jeder Zone spielen um den Titel.
 Bis zum Finale entscheidet ein Spiel beim besser platzierten Klub, das Finale steigt auf neutralem Platz.
 Ein Jahr besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
 Im August läuft die Clausura.
-Ein Turnier hat 16 Spieltage: Jeder spielt einmal gegen jeden Klub seiner Zone, dazu kommen das Derby und ein weiteres Spiel gegen einen Klub der anderen Zone.
+Die Liga hat eine Tabelle und 30 Spieltage im Jahr: Jeder spielt einmal gegen jeden, und ein Spieltag besteht nur aus Derbys.
+Die besten 16 Klubs des Turniers spielen um den Titel.
+Bei Gleichstand nach Hin- und Rückspiel steigt der besser platzierte Klub auf.
+Die Erstligisten und die fünf besten Zweitligisten steigen in der Runde der letzten 64 in den Pokal ein.
+Im Pokal spielen 64 Klubs: die gesamte erste Liga und die besten Klubs der unteren Ligen aus dem Vorjahr.
+In jeder Runde entscheidet ein Spiel auf neutralem Platz, und der Turnierbaum wird einmal ausgelost, vor der ersten Runde.
+Jedes Turnier hat 20 Spieltage: Jeder spielt einmal gegen jeden, und Spieltag 10 besteht nur aus Derbys.
+Die besten acht des Turniers spielen in zwei Vierergruppen, zweimal gegen jeden Gegner und bei null beginnend.
+Die Gruppensieger spielen in Hin- und Rückspiel um den Titel.
+Die Liga läuft vom Sommer bis zum Frühjahr, mit einer Winterpause von Mitte Dezember bis Mitte Februar.
 Zone A
 Zone B
 Aus dieser Liga steigt niemand auf oder ab.
@@ -21762,8 +21785,6 @@ Die Plätze 2–8 spielen Play-offs, deren Sieger ebenfalls aufsteigt.
 Der Zweite steigt im Halbfinale ein.
 Die Erstligisten steigen im 1/16-Finale in den Landespokal ein.
 Vom 1/16-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
-Im Landespokal wird jede Runde in einem Spiel entschieden.
-Die Erstligisten steigen spätestens im 1/16-Finale in den Landespokal ein.
 Klubs aus Kanada nehmen am Landespokal nicht teil.
 Das Finale findet im Stadion eines der Finalisten statt.
 Am Landespokal nehmen die Klubs der beiden höchsten Ligen teil.
@@ -29034,7 +29055,16 @@ Les huit meilleurs de chaque zone jouent le titre.
 Jusqu’à la finale, tout se joue sur un match chez le mieux classé ; la finale a lieu sur terrain neutre.
 L’année compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
 En août, la Clausura est en cours.
-Un tournoi compte 16 journées : chacun affronte une fois chaque club de sa zone, plus le derby et un autre match contre un club de l’autre zone.
+Le championnat a un seul classement et 30 journées par an : chacun affronte tous les autres une fois, et une journée ne compte que des derbys.
+Les 16 meilleurs clubs du tournoi jouent le titre.
+En cas d'égalité sur les deux matchs, le club le mieux classé monte.
+Les clubs de l'élite et les cinq meilleurs de deuxième division entrent en coupe au tour des 64.
+La coupe réunit 64 clubs : toute l'élite et les meilleurs clubs des divisions inférieures de l'année précédente.
+Chaque tour se joue sur un seul match sur terrain neutre, et le tableau est tiré au sort une seule fois, avant le premier tour.
+Chaque tournoi compte 20 journées : chacun affronte tous les autres une fois, et la journée 10 ne compte que des derbys.
+Les huit meilleurs du tournoi jouent en deux groupes de quatre, en aller-retour contre chaque adversaire et en repartant de zéro.
+Les vainqueurs des groupes se disputent le titre en aller-retour.
+Le championnat se joue de l'été au printemps, avec une trêve hivernale de la mi-décembre à la mi-février.
 Zone A
 Zone B
 Dans ce championnat, il n’y a ni montée ni descente.
@@ -29072,8 +29102,6 @@ Les places 2–8 disputent les barrages, dont le vainqueur monte aussi.
 Le deuxième entre en lice en demi-finales.
 Les clubs de l’élite entrent en coupe nationale en 1/16 de finale.
 Des 1/16 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
-En coupe nationale, chaque tour se joue sur un seul match.
-Les clubs de l’élite entrent en coupe nationale au plus tard en 1/16 de finale.
 Les clubs du Canada ne disputent pas la coupe nationale.
 La finale se joue dans le stade de l’un des finalistes.
 La coupe nationale réunit les clubs des deux premières divisions.
@@ -36352,7 +36380,16 @@ Le prime otto di ciascuna zona si giocano il titolo.
 Fino alla finale si gioca in gara unica in casa della meglio classificata; la finale è in campo neutro.
 L’anno è fatto di due tornei, Apertura e Clausura, ciascuno con il suo campione.
 Ad agosto è in corso il Clausura.
-Un torneo ha 16 giornate: ognuno affronta una volta le squadre della propria zona, più il derby e un’altra gara contro una squadra dell’altra zona.
+Il campionato ha una sola classifica e 30 giornate l'anno: tutti si affrontano una volta e una giornata è fatta solo di derby.
+Le prime 16 del torneo si giocano il titolo.
+In caso di parità nel doppio confronto sale la squadra meglio classificata.
+Le squadre della massima serie e le cinque migliori della seconda entrano in coppa dal turno a 64.
+In coppa giocano 64 squadre: tutta la massima serie e le migliori delle serie inferiori dell'anno precedente.
+Ogni turno si decide in gara unica in campo neutro, e il tabellone viene sorteggiato una sola volta, prima del primo turno.
+Ogni torneo ha 20 giornate: tutti si affrontano una volta e la giornata 10 è fatta solo di derby.
+Le prime otto del torneo giocano in due gironi da quattro, andata e ritorno contro ogni avversaria e ripartendo da zero.
+Le vincitrici dei gironi si giocano il titolo tra andata e ritorno.
+Il campionato va dall'estate alla primavera, con una sosta invernale da metà dicembre a metà febbraio.
 Zona A
 Zona B
 In questo campionato non ci sono né promozioni né retrocessioni.
@@ -36390,8 +36427,6 @@ I posti 2–8 giocano gli spareggi e chi li vince sale a sua volta.
 La seconda entra in gioco dalle semifinali.
 Le squadre della massima serie entrano in coppa nazionale dai 1/16 di finale.
 Dai 1/16 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
-In coppa nazionale ogni turno è in gara unica.
-Le squadre della massima serie entrano in coppa nazionale al più tardi dai 1/16 di finale.
 Le squadre del Canada non giocano la coppa nazionale.
 La finale si gioca nello stadio di una delle finaliste.
 Alla coppa nazionale partecipano le squadre delle prime due serie.
@@ -43650,7 +43685,16 @@ De beste acht van elke zone spelen om de titel.
 Tot de finale beslist één wedstrijd bij de hoger geëindigde club; de finale is op neutraal terrein.
 Een jaar bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
 In augustus is de Clausura bezig.
-Een toernooi telt 16 speelrondes: iedereen speelt één keer tegen elke club uit de eigen zone, plus de derby en nog één wedstrijd tegen een club uit de andere zone.
+De competitie heeft één ranglijst en 30 speelrondes per jaar: iedereen speelt één keer tegen elkaar en één speelronde bestaat alleen uit derby's.
+De beste 16 clubs van het toernooi spelen om de titel.
+Bij een gelijke stand over twee duels promoveert de hoger geëindigde club.
+De clubs uit de hoogste divisie en de vijf beste uit de tweede stromen in de beker in bij de laatste 64.
+In de beker spelen 64 clubs: de hele hoogste divisie en de beste clubs uit de lagere divisies van het vorige jaar.
+Elke ronde wordt beslist in één wedstrijd op neutraal terrein, en het schema wordt één keer geloot, vóór de eerste ronde.
+Elk toernooi heeft 20 speelrondes: iedereen speelt één keer tegen elkaar en speelronde 10 bestaat alleen uit derby's.
+De beste acht van het toernooi spelen in twee groepen van vier, thuis en uit tegen elke tegenstander en vanaf nul.
+De groepswinnaars spelen over twee duels om de titel.
+De competitie loopt van de zomer tot de lente, met een winterstop van half december tot half februari.
 Zone A
 Zone B
 In deze competitie promoveert of degradeert niemand.
@@ -43688,8 +43732,6 @@ De nummers 2–8 spelen play-offs en de winnaar promoveert ook.
 De nummer twee stroomt in de halve finale in.
 De clubs van het hoogste niveau stromen in de 1/16 finales van de nationale beker in.
 Van de 1/16 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
-In de nationale beker bestaat elke ronde uit één wedstrijd.
-De clubs van het hoogste niveau stromen uiterlijk in de 1/16 finales van de nationale beker in.
 Clubs uit Canada doen niet mee aan de nationale beker.
 De finale is in het stadion van een van de finalisten.
 Aan de nationale beker doen de clubs van de twee hoogste niveaus mee.
@@ -51020,7 +51062,16 @@ Her bölgenin en iyi sekiz takımı şampiyonluk için oynar.
 Finale kadar turlar üst sıradaki takımın sahasında tek maçla geçilir, final tarafsız sahada oynanır.
 Bir yıl iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
 Ağustosta Clausura oynanır.
-Bir turnuva 16 haftadır: herkes kendi bölgesindeki her takımla bir kez oynar, buna derbi ve diğer bölgeden bir takımla bir maç daha eklenir.
+Ligde tek puan tablosu ve yılda 30 hafta var: herkes birbiriyle bir kez oynar, bir hafta ise yalnızca derbilerden oluşur.
+Turnuvanın en iyi 16 takımı şampiyonluk için oynar.
+İki maç sonunda eşitlik olursa üst sırada bitiren takım yükselir.
+En üst lig takımları ve ikinci ligin en iyi beş takımı kupaya son 64 turunda katılır.
+Kupada 64 takım oynar: en üst ligin tamamı ve alt liglerin önceki yıldaki en iyi takımları.
+Her tur tarafsız sahada tek maçla belirlenir, eşleşme ağacı ise ilk turdan önce bir kez çekilir.
+Her turnuvada 20 hafta var: herkes birbiriyle bir kez oynar, 10. hafta ise yalnızca derbilerden oluşur.
+Turnuvanın en iyi sekiz takımı dörder takımlı iki grupta, her rakiple iki kez ve sıfırdan başlayarak oynar.
+Grup birincileri şampiyonluk için iki maçlı finalde karşılaşır.
+Lig yazdan ilkbahara kadar oynanır; aralık ortasından şubat ortasına kadar kış arası verilir.
 A Bölgesi
 B Bölgesi
 Bu ligde ne yükselme ne küme düşme vardır.
@@ -51058,8 +51109,6 @@ Güney
 İkinci takım yarı finalden başlar.
 En üst ligin takımları ulusal kupaya 1/16 finalinde katılır.
 1/16 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
-Ulusal kupada her tur tek maçtır.
-En üst ligin takımları ulusal kupaya en geç 1/16 finalinde katılır.
 Kanada takımları ulusal kupada oynamaz.
 Final, finalistlerden birinin stadında oynanır.
 Ulusal kupada en üst iki ligin takımları oynar.
@@ -58489,7 +58538,16 @@ Delapan klub terbaik dari tiap zona memperebutkan gelar.
 Hingga final, setiap laga dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi, dan final digelar di tempat netral.
 Satu tahun terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
 Pada bulan Agustus Clausura sedang berjalan.
-Satu turnamen berisi 16 pekan: setiap klub bertemu sekali dengan semua klub di zonanya, ditambah derbi dan satu laga lagi melawan klub dari zona lain.
+Liga ini memiliki satu klasemen dan 30 pekan setahun: semua tim saling bertemu satu kali, dan satu pekan hanya berisi derbi.
+16 klub terbaik turnamen memperebutkan gelar.
+Jika agregat imbang, klub dengan peringkat lebih tinggi yang promosi.
+Klub kasta tertinggi dan lima klub terbaik kasta kedua masuk piala di babak 64 besar.
+Piala diikuti 64 klub: seluruh kasta tertinggi dan klub terbaik dari liga di bawahnya pada tahun sebelumnya.
+Setiap babak ditentukan satu laga di tempat netral, dan bagan diundi satu kali, sebelum babak pertama.
+Setiap turnamen memiliki 20 pekan: semua tim saling bertemu satu kali, dan pekan 10 hanya berisi derbi.
+Delapan klub terbaik turnamen bermain dalam dua grup berisi empat klub, kandang dan tandang melawan tiap lawan dan mulai dari nol.
+Para juara grup memperebutkan gelar dalam dua leg.
+Liga berlangsung dari musim panas hingga musim semi, dengan jeda musim dingin dari pertengahan Desember hingga pertengahan Februari.
 Zona A
 Zona B
 Di liga ini tidak ada promosi maupun degradasi.
@@ -58527,8 +58585,6 @@ Peringkat 2–8 memainkan play-off, dan pemenangnya juga naik kasta.
 Peringkat kedua langsung mulai dari semifinal.
 Klub-klub kasta tertinggi masuk piala nasional mulai babak 1/16 final.
 Dari babak 1/16 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
-Di piala nasional setiap babak dimainkan satu laga.
-Klub-klub kasta tertinggi masuk piala nasional paling lambat di babak 1/16 final.
 Klub-klub dari Kanada tidak ikut piala nasional.
 Final digelar di stadion salah satu finalis.
 Piala nasional diikuti klub-klub dari dua kasta teratas.

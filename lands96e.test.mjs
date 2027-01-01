@@ -79,7 +79,7 @@ function look(w,e,at){
  let k=0,after=new Set(e.ids)
  if(pool){
   const groups=groups84(e);assert.equal(groups.length,8,at);for(const ids of groups)assert.equal(ids.length,4)
-  // Pots by strength do not put three clubs of one country together.
+  // Pots by strength do not put three clubs of one country together. (Audit: the draw now repairs itself, world.mjs.)
   for(const ids of groups)assert.ok(Math.max(...Object.values(byLand(ids)))<=2,at+' '+ids.map(team))
   const done=Math.min(e.round,6);k=done*16
   for(let r=0;r<done;r++)for(const [a,b] of e.games.slice(r*16,r*16+16))assert.equal(groups.findIndex(ids=>ids.includes(a)),groups.findIndex(ids=>ids.includes(b)),at)
@@ -92,7 +92,8 @@ function look(w,e,at){
   if(c.tier===1){
    // The first two go on; a winner of a group is away first, against the second of another group.
    after=new Set(tables.flatMap(t=>[t[0][0],t[1][0]]))
-   if(first.length)for(const [a,b] of first){const ga=groups.findIndex(ids=>ids.includes(a)),gb=groups.findIndex(ids=>ids.includes(b));assert.notEqual(ga,gb,at);assert.equal(tables[gb][0][1],e.table[b][0],at+' the winner of a group is at home in the return')}
+   // Audit B1: the last sixteen are drawn, a winner against a second, and two clubs of one group may meet again.
+   if(first.length)for(const [a,b] of first){const ga=groups.findIndex(ids=>ids.includes(a)),gb=groups.findIndex(ids=>ids.includes(b));assert.equal(tables[gb][0][1],e.table[b][0],at+' the winner of a group is at home in the return');assert.equal(tables[ga][1][1],e.table[a][0],at+' against a second')}
   }else{
    // The winners wait for the last sixteen. The seconds meet the thirds of the main cup of that year, who are at home first.
    const main=w.events.find(x=>x.name===MAIN&&x.year96===e.year96);assert.ok(main,at)
@@ -119,6 +120,11 @@ function look(w,e,at){
  }
  // The ladder: every round has the clubs it should, a return has the pairs of the first match turned.
  const from=pool?6:0,alive=after
+ // Audit B1: one draw. After it the winners of neighbouring ties meet, and in the main cup of the south the club
+ // with the better record in its group (a winner before a second, then points, goal difference, goals) is at home in the return.
+ let last=null
+ const heads=pool?new Set(groups84(e).map(ids=>standings(e).filter(id=>ids.includes(id))[0])):null,record=id=>[heads.has(id)?0:1,-e.table[id][0],e.table[id][2]-e.table[id][1],-e.table[id][1]]
+ const better=(a,b)=>{const x=record(a),y=record(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:x[i]-y[i]}
  c.play.forEach((m,s)=>{
   for(let leg=0;leg<c.legs[s];leg++){
    const r=from+c.legs.slice(0,s).reduce((a,b)=>a+b,0)+leg;if(r>=e.round)return
@@ -126,8 +132,11 @@ function look(w,e,at){
    const round=e.games.slice(k,k+m/2);k+=m/2;assert.equal(round.length,m/2,at+' step '+s);assert.equal(new Set(round.flatMap(x=>x.slice(0,2))).size,m,at+' step '+s)
    for(const x of round)for(const id of x.slice(0,2))assert.ok(alive.has(id),at+' out already '+team(id))
    if(leg){const before=e.games.slice(k-m,k-m/2);round.forEach(([a,b],i)=>assert.deepEqual([a,b],[before[i][1],before[i][0]],at+' return'))}
+   if(!leg&&last?.length===m)round.forEach(([a,b],i)=>assert.deepEqual([a,b].sort((x,y)=>x-y),[last[2*i],last[2*i+1]].sort((x,y)=>x-y),at+' the bracket at step '+s))
+   if(!leg&&c.tier===1&&pool&&s&&c.legs[s]===2)for(const [a,b] of round)assert.ok(better(b,a)<=0,at+' the better record is at home in the return: '+team(b)+' / '+team(a))
+   if(leg===c.legs[s]-1)last=[]
    if(leg===c.legs[s]-1)for(const [i,x] of round.entries()){
-    const [a,b,p,q,pens]=x,was=leg?e.games[k-m+i]:null,diff=p-q+(was?was[3]-was[2]:0),winner=pens??(diff>0?a:b)
+    const [a,b,p,q,pens]=x,was=leg?e.games[k-m+i]:null,diff=p-q+(was?was[3]-was[2]:0),winner=pens??(diff>0?a:b);last.push(winner)
     if(pens==null)assert.notEqual(diff,0,at+' level');else assert.equal(diff,0,at+' penalties')
     alive.delete(winner===a?b:a)
    }
@@ -258,12 +267,16 @@ careers.forEach(([code,seed],i)=>{
 // MX 38 no longer meet these cups). The bot is led instead: `want` takes the offer of a club that plays the cup.
 const toNorth=w=>id=>w.events.some(e=>e.cont96&&e.zone96==='N'&&e.ids.includes(id))
 const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.winner===id||e.winner==null&&e.alive?.length<=4&&e.alive.includes(id)))
-const inside=[['BR',16,4,'climb',['group match','played Puchar Dwóch Oceanów']],['US',2,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['AR',7,4,'climb',['played Superpuchar Południa','group match'],toHolder]]
-inside.forEach(([code,seed,seasons,style,want,lead],i)=>{
+// Audit of stage 3: the new forms of Argentina and Colombia moved the courses again. AR 7 (BR 16 before) plays a group of
+// the second cup with a club of Colombia; US 14 (US 2 before) the cup of the north to its final; BR 4 (AR 7 before)
+// joins a holder and plays the two matches of the winners. A holder is one of the best clubs of the continent and
+// asks only for a player who is good enough: that bot plays with the highest skill (of about fifty seeds none met one otherwise).
+const inside=[['AR',7,4,'climb',['group match','played Puchar Dwóch Oceanów']],['US',14,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',4,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
+inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{
   const wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{}),stages=[];let saved=0,now=null
-  play(g,{seed,origin:land(code),nationality:3,seasons,...(style?{style}:{}),...(lead?{want:id=>!!now&&lead(now.world)(id)}:{})},(name,c)=>{
+  play(g,{seed,origin:land(code),nationality:3,seasons,...(skill!=null?{skill}:{}),...(style?{style}:{}),...(lead?{want:id=>!!now&&lead(now.world)(id)}:{})},(name,c)=>{
    now=c;see(name,c);mineToo(name,c)
    if(name!=='match')return
    const f=upcoming(c),t=f.t;if(!t.cont96)return
@@ -274,7 +287,7 @@ inside.forEach(([code,seed,seasons,style,want,lead],i)=>{
    if(saved++)return
    const text=json(c)
    for(const make of [write90,json])assert.ok(json(read90(make(JSON.parse(text))))===text,make.name)
-   const run=t=>{begin(g,{seed:3});const x=read90(t),o=options({seed,...(style?{style}:{})});for(let n=0;n<45&&x.season===c.season;n++)step(g,x,o);return json(x)}
+   const run=t=>{begin(g,{seed:3});const x=read90(t),o=options({seed,...(skill!=null?{skill}:{}),...(style?{style}:{})});for(let n=0;n<45&&x.season===c.season;n++)step(g,x,o);return json(x)}
    const a=run(text),b=run(write90(JSON.parse(text)));assert.ok(a===b,'the same course');assert.notEqual(a,text)
    const after=JSON.parse(a),e=after.world.events.find(x=>x.name===t.name&&x.year96===t.year96);assert.ok(after.season>c.season||e.round>t.round,'the cup went on')
   })

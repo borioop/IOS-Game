@@ -106,7 +106,8 @@ function watch(seen,book){
    if(Object.values(w.saga40?.clubs||{}).some(x=>x.kind==='upadlosc'&&x.since===c.season)){book[d]=Object.fromEntries(Object.entries(w.avg96?.[d]||{}).map(([id,rows])=>[id,rows.map(([p,m])=>[p,0,0,m])]));continue}
    // The average counted by hand: points and matches of the league matches of the last three years of a club on this level.
    const year=count(e.ids,e.games),past=book[d]||{},avg=id=>{const rowsOf=[...(past[id]||[]),year.get(id)];return rowsOf.reduce((n,x)=>n+x[0],0)/rowsOf.reduce((n,x)=>n+x[3],0)}
-   for(const id of e.ids)assert.equal(year.get(id)[3],d===AR1?32:38)
+   // Audit A1, A2: a year of Argentina 1 has 30 league matches, a year of Colombia 1 has 40.
+   for(const id of e.ids)assert.equal(year.get(id)[3],d===AR1?30:40)
    const place=final96(e),low=e.ids.slice().sort((i,j)=>avg(i)-avg(j)||place.indexOf(j)-place.indexOf(i)).slice(0,byAverage)
    const want=low.concat(place.slice().reverse().filter(id=>!low.includes(id)).slice(0,2-byAverage)),gone=e.ids.filter(id=>!w.divisions[d].includes(id))
    assert.deepEqual(gone.slice().sort(),want.slice().sort(),e.name+' '+gone.map(team)+' / '+want.map(team))
@@ -130,7 +131,8 @@ list.forEach(([code,seed,seasons],i)=>{
  })
 })
 if(part===1)test('B2: a player of Chile 3 and of Brazil 3 plays the zones, the groups and the final',()=>{
- for(const [code,d,seed] of [['CL',CL3,5],['BR',BR3,6]]){
+ // (The audit of stage 3 moved the courses: Chile has seed 9 now, 5 before, to find the player in the zones of Chile 3.)
+ for(const [code,d,seed] of [['CL',CL3,9],['BR',BR3,6]]){
   const seen=new Set(),c=career({origin:land(code),seed,seasons:2,want:id=>leagues[d][3].includes(id)},seen)
   assert.ok(seen.has(d===BR3?'BR 3':'CL 3'));assert.ok(!c.log.some(t=>/undefined|NaN/.test(t)))
   if(d===CL3)assert.ok([...seen].some(k=>k.startsWith('left ')),[...seen].join())

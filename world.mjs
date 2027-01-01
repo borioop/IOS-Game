@@ -286,6 +286,22 @@ function divided96(t,k){
   if(k<m)return [[seat[m],seat[k]],...range((m-1)/2).map(i=>[seat[(k+i+1)%m],seat[(k-i-1+m)%m]])].map(([x,y])=>host(x,y)?[x,y]:[y,x])
   return t.rule90.divs.flatMap(div=>pairs(div,k-m).map(([x,y])=>host(x,y)?[y,x]:[x,y]))
 }
+// Audit A1, A2: a league where everybody meets once and the rivals twice (rule.derby). The clubs
+// stand in a ring so that all the derbies fall in one round of the circle: round `first` of a cycle
+// has it, round `extra` has the return and nothing else. A club whose rival is not in the league
+// takes the next club that is free. Every second cycle has the hosts changed.
+const ring96=new WeakMap()
+function derby96(t,k){
+  const {first,extra,pairs:list}=t.rule90.derby,ids=t.ids,n=ids.length,key=ids.join()
+  let ring=ring96.get(ids)
+  if(ring?.key!==key){
+    const on=new Set(ids),own=list.filter(p=>p.every(id=>on.has(id))),used=new Set(own.flat()),free=ids.filter(id=>!used.has(id))
+    const all=own.concat(range(free.length/2).map(i=>[free[2*i],free[2*i+1]]))
+    ring={key,ids:all.map(p=>p[0]).concat(all.map(p=>p[1]).reverse())};ring96.set(ids,ring)
+  }
+  const turn=Math.floor(k/n)%2,r=k%n,round=pairs(ring.ids,r===first||r===extra?0:1+r-(r>first)-(r>extra))
+  return (r===extra)!==!!turn?round.map(([x,y])=>[y,x]):round
+}
 function add(w,name,kind,ids,dates,group=false){
   const t={name,kind,ids,alive:ids,table:{},stats:{},round:0,group,games:[]}
   for(const id of ids)t.table[id]=[0,0,0,'']
@@ -369,7 +385,7 @@ function season(c){
   })
   for(const {name,d,upper,seats,turn,days=[[474,480],[486,490],[496,502]],...bar} of bars90){
     // A match every few days, and all of them are over before the countries meet.
-    const dates=bar.legs.flatMap((n,i)=>days[i].slice(0,n))
+    const dates=(bar.pool?.days||[]).concat(bar.legs.flatMap((n,i)=>days[i].slice(0,n)))
     // Stage 3: a year that began by older rules ends by them: its table alone decides, without these play-offs.
     if(dates[0]<230&&[d,...seats.map(x=>x[0])].some(l=>stale96(w,l)))continue
     // A first tournament that closed before its play-offs were known has its champion now.
@@ -387,7 +403,9 @@ const stale96=(w,d)=>year90(d)&&!!w.events[d]?.rule90&&JSON.stringify(w.events[d
 // The play-offs of a league as an event of the season.
 function bar96(w,{name,d,upper,seats:all,days,turn,...bar},seats,dates){
   const two=bar.legs.filter(n=>n>1).length
-  return Object.assign(add(w,name,'playoff',[],dates),{d,upper,direct:rules90[d].up,phase:0,bar90:{seats,...bar},...(two?{legs83:two}:{})})
+  // Audit A2: play-offs that begin in groups (bar.pool): the winners of the groups go on to the ladder.
+  const pool=bar.pool
+  return Object.assign(add(w,name,'playoff',[],dates),{d,upper,direct:rules90[d].up,phase:pool?pool.rounds:0,bar90:{seats,...bar},...(two?{legs83:two}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{})})
 }
 // Stage 3: play-offs nobody could watch, played to the end in one go. They leave a champion and no event.
 function quiet96(c,bar){
@@ -400,11 +418,16 @@ function quiet96(c,bar){
 // who rest, those who join late. Clubs that play in Europe rest first, then the strongest.
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
-  const {name,land,dates,play,legs,late,levels,best,out,pool,year}=cup
+  const {name,land,dates,play,legs,late,levels,best,out,pool,year,pick}=cup
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
   const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id)&&!out?.includes(id))
+  // Audit A5: so many clubs of every league, the best of last year's tables (pick, in the order of the levels).
+  if(pick){
+    const lists=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2])
+    clubs.splice(0,clubs.length,...lists.flatMap(({ids},i)=>ids.filter(id=>clubs.includes(id)).slice(0,pick[i])))
+  }
   // v95: the league cup of Portugal had eight clubs before its reform.
-  if(best){
+  else if(best){
     const some=best.flatMap(([level,n])=>clubs.filter(id=>w.divisions.some((ids,d)=>leagues[d][2]===level&&ids.includes(id))).sort((a,b)=>w.power[b]-w.power[a]).slice(0,n))
     clubs.splice(0,clubs.length,...some)
   }
@@ -483,6 +506,17 @@ function cont96(w,cup,now,before){
         const free=groups.filter(g=>g.length===p),g=free.find(g=>!g.some(x=>landOf96(x)===landOf96(id)))||free[0]
         g.push(id)
       }
+      // Audit: the last clubs of a pot found only groups with a countryman, and three clubs of one country could share
+      // a group. Two groups now change their clubs of this pot while that leaves fewer pairs of countrymen.
+      const pairs=g=>g.reduce((n,a,i)=>n+g.slice(i+1).filter(b=>landOf96(a)===landOf96(b)).length,0)
+      for(let p=1;p<pool.size;p++)for(let again=true,turn=0;again&&turn<20;turn++){
+        again=false
+        for(const a of groups)for(const b of groups){
+          if(a===b||!pairs(a))continue
+          const before=pairs(a)+pairs(b);[a[p],b[p]]=[b[p],a[p]]
+          if(pairs(a)+pairs(b)<before)again=true;else [a[p],b[p]]=[b[p],a[p]]
+        }
+      }
       ids=groups.flat()
     }else if(cup.byes){
       // The best of each country with leagues and the best guest wait a round.
@@ -537,7 +571,8 @@ function spring95(c,d,running){
   }
   t.from95=t.round
   // An autumn drawn by older rules has as many days as it has rounds left.
-  const left=rounds90(t)-t.round,autumn=days.filter(date=>date<=230)
+  // Audit: a year that runs by an older form (more rounds in its autumn than today's rule has) keeps its own days.
+  const left=rounds90(t)-t.round,now=days.filter(date=>date<=230),own=t.rule90?.weeks?weeks90(rounds90(t),t.rule90.weeks).filter(date=>date<=230):now,autumn=now.length<left&&own.length>=left?own:now
   for(const date of [...autumn.slice(0,left),...days.filter(date=>date>230)])w.calendar.push([date,d])
 }
 const begin95=(t,d,season,old)=>zones96(Object.assign(t,{rule90:rules90[d],year95:2025+season}),old)
@@ -726,6 +761,7 @@ function merge90(c,a,b){
 // The matches of one round of a league, undefined for those after a split that has not come.
 export function leaguePairs90(t,k){
   const after=t.rule90?.split?.after
+  if(t.rule90?.derby)return derby96(t,k)
   if(t.zones96&&t.rule90.mix)return mixed96(t,k)
   if(t.rule90?.divs)return divided96(t,k)
   // Stage 3: zones that never meet (until a split): everybody twice inside the zone.
@@ -883,11 +919,24 @@ export function groupPairs83(t,k){
 const two83=t=>t.kind==='world'?t.pairs?.length>1:t.bar90?step90(t).legs>1:!!(t.duel83||t.legs83>0||t.legs95&&step90(t).legs>1)
 // The first leg settles nothing yet.
 export const firstLeg83=t=>t.kind!=='league'&&t.round>=t.phase&&!t.first&&two83(t)
+// Audit A2: the clubs of play-offs with groups take their seats when the first round is drawn. The seats
+// stand group by group, the best of the table at the head of each; pool.draw: the other pairs of
+// neighbours in the table (3 and 4, 5 and 6, 7 and 8) are drawn, one to each group.
+function seat96(w,t){
+  const {pool}=t.bar90,seats=t.bar90.seats.slice(),n=pool.size
+  if(pool.draw&&pool.groups===2)for(let j=1;j<n;j++)if(rand(w)<.5)[seats[j],seats[n+j]]=[seats[n+j],seats[j]]
+  t.bar90={...t.bar90,seats}
+  t.alive=t.ids=seats.map(seat=>seat90(w,t,seat))
+  if(t.ids.length>1&&new Set(t.ids).size===1){t.winner=t.ids[0];t.walk96=1}
+  for(const id of t.ids)t.table[id]=[0,0,0,'']
+}
 function schedule(c,t){
   const w=c.world
   if(t.draw27&&t.round<t.phase)return t.draw27[t.round]
   if(t.kind==='world'&&t.round<t.phase)return europeanPairs(t.ids,t.round)
   if(t.kind==='league')return leaguePairs90(t,t.round)
+  if(t.bar90?.pool&&!t.ids.length)seat96(w,t)
+  if(t.walk96)return []
   if(t.pool96&&t.round<t.phase)return pool96(t,t.round)
   // v95: the return of a tie in a cup.
   if(t.legs95&&t.first)return t.first.map(([a,b])=>[b,a])
@@ -901,7 +950,25 @@ function schedule(c,t){
       t.alive=through.flatMap((id,i)=>[id,heads[i]]).concat(t.alive.slice(n));t.drawn90=step
     }
     // (The match of the two winners has no draw: the winner of the main cup is at home in the return.)
-    if(t.drawn90!==step){if(t.cont96!==3)t.alive=shuffle(w,t.alive.slice(0,n)).concat(t.alive.slice(n));t.drawn90=step}
+    // Audit B1, A5: the cups of the continents and a cup with one ladder (fixed) are drawn once: after that
+    // the winners of neighbours meet. In the north the clubs that rested are set against winners of the first round.
+    if(t.drawn90!==step){
+      const once=t.cont96||cups90.find(x=>x.name===t.name)?.fixed
+      if(t.cont96===3){}
+      else if(!once||!step)t.alive=shuffle(w,t.alive.slice(0,n)).concat(t.alive.slice(n))
+      else if(t.byes96&&step===1){
+        const m=t.play90[0]/2,won=t.alive.slice(0,m),rest=t.alive.slice(m,n),ties=rest.map((id,i)=>[won[i],id]).concat(range((m-rest.length)/2).map(i=>won.slice(rest.length+2*i,rest.length+2*i+2)))
+        const k=rest.length,seq=range(n/2).sort((a,b)=>(a<k?a*2:(a-k)*2+1)-(b<k?b*2:(b-k)*2+1))
+        t.alive=seq.flatMap(i=>ties[i]).concat(t.alive.slice(n))
+      }
+      // The club with the better record in its group is at home in the return.
+      if(once&&step&&t.pool96&&n>2){
+        const heads=new Set(groups84(t).map(ids=>order(t,ids)[0])),rank=id=>{const l=t.games96&&t.ids.includes(id)&&t.table[id];return l?[heads.has(id)?0:1,-l[0],l[2]-l[1],-l[1]]:[2,0,0,0]}
+        const worse=(a,b)=>{const x=rank(a),y=rank(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:y[i]-x[i]}
+        t.alive=range(n/2).flatMap(i=>t.alive.slice(2*i,2*i+2).sort(worse)).concat(t.alive.slice(n))
+      }
+      t.drawn90=step
+    }
     const pairs=range(n/2).map(i=>t.alive.slice(2*i,2*i+2)),host=n===2&&cups90.find(x=>x.name===t.name)?.final?.[3]
     // The owner of the stadium is the host of the final.
     return host===pairs[0][1]?[pairs[0].reverse()]:pairs
@@ -1088,7 +1155,7 @@ export function upcoming(c){
   const [date,i]=w.calendar[0],t=w.events[i],national=['national','qual'].includes(t.kind)
   const me=national?w.nation:w.me
   const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
-  const stage=t.bar90?bar90(t):t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
+  const stage=t.bar90&&!(t.pool96&&t.round<t.phase)?bar90(t):t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
   const leg=t.round>=t.phase&&two83(t)?(t.first?' · rewanż':' · pierwszy mecz'):''
   return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me),...(nobody90(t)?{neutral88:true}:hosted90(t)?{hosted90:true}:{})}
 }
@@ -1279,6 +1346,8 @@ function resolve(c,r){
       t.alive=t.cross96?groups.map(g=>g[1]).concat(groups.map(g=>g[0])):t.pool96>1?range(groups.length/2).flatMap(i=>[groups[2*i+1][1],groups[2*i][0],groups[2*i][1],groups[2*i+1][0]]):groups.map(g=>g[0])
       if(t.cross96){t.need96=1;cross96(w,t)}
       for(const e of w.events)if(e.cross96===t.name&&e.year96===t.year96)cross96(w,e)
+      // Audit B1: the cups of the continents draw the winners of the groups against the seconds, who are at home first.
+      if(t.cont96&&!t.cross96&&t.pool96>1){const low=shuffle(w,groups.map(g=>g[1])),high=shuffle(w,groups.map(g=>g[0]));t.alive=low.flatMap((id,i)=>[id,high[i]])}
       if(t.pool96>1)t.drawn90=0
     }else if(t.kind==='world'){
       const sorted=groups[0]

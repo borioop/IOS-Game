@@ -5,7 +5,7 @@ import {leagues,code90} from './lands90.mjs'
 const of=(list,d)=>list[code90(leagues[d]?.[1])]?.[leagues[d]?.[2]]
 // rules: who goes up and down straight, then the play-offs of the clubs of this league, then
 // who of them has to defend itself in the play-offs of the league below.
-const closed='Z tej ligi nikt nie awansuje i nikt nie spada.',eight='Osiem najlepszych klubów turnieju gra o tytuł.'
+const closed='Z tej ligi nikt nie awansuje i nikt nie spada.',eight='Osiem najlepszych klubów turnieju gra o tytuł.',groups='Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera. Zwycięzcy grup grają dwumecz o tytuł.'
 const rules={
  NL:{
   3:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.'],
@@ -75,7 +75,7 @@ const rules={
  },
  AR:{
   1:['Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat. Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.',
-   'Po osiem najlepszych klubów z każdej strefy gra o tytuł. Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.'],
+   'O tytuł gra 16 najlepszych klubów turnieju. Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.'],
   2:['Dwa ostatnie kluby spadają.','Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje. Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.'],
   3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.','Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.']
  },
@@ -88,8 +88,8 @@ const rules={
   1:[closed,eight],2:[closed,eight],3:[closed,'Osiem najlepszych klubów gra o tytuł.']
  },
  CO:{
-  1:['Spadają dwa kluby z najniższą średnią punktów z trzech lat.',eight],
-  2:['Dwa ostatnie kluby tabeli całego roku spadają.',eight+' Mistrzowie obu turniejów grają dwumecz o awans. Gdy oba turnieje wygra ten sam klub, awansuje od razu. O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.'],
+  1:['Spadają dwa kluby z najniższą średnią punktów z trzech lat.',groups],
+  2:['Dwa ostatnie kluby tabeli całego roku spadają.',groups+' Mistrzowie obu turniejów grają dwumecz o awans. Gdy oba turnieje wygra ten sam klub, awansuje od razu. O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.'],
   3:['Pierwszy klub awansuje. Z tej ligi nikt nie spada.']
  },
  CL:{
@@ -109,11 +109,10 @@ const legs={
  SE:{2:both},
  NO:{2:both,3:both},
  IE:{2:'Pary grają mecz i rewanż, a na końcu decyduje jeden mecz.'},
- BR:{2:both},
+ BR:{2:both+' Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.'},
  AR:{2:'W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub. Potem każda para gra mecz i rewanż.',3:single},
  US:{2:single,3:single},
  MX:{1:seeded,2:seeded,3:seeded},
- CO:{1:both,2:both},
  CL:{2:both}
 }
 // Leagues that split. before and after: the text of the league page before and after the split.
@@ -162,11 +161,11 @@ const notes={
  CH:{1:['Klub z Liechtensteinu nie zajmuje miejsca w europejskich pucharach. Dostaje je następny klub.']},
  // Stage 3: the calendar year of the south and of the lower levels of the USA, and the two tournaments of a year.
  BR:{1:[south],2:[south],3:[south]},
- AR:{1:['Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza. W sierpniu trwa Clausura.','Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.'],2:[south],3:[south]},
- US:{1:['Liga ma pięć dywizji po sześć klubów. Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.','Mistrzem zostaje zwycięzca fazy finałowej.'],
+ AR:{1:['Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza. W sierpniu trwa Clausura.','Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby. Każdy turniej ma 15 kolejek.'],2:[south],3:[south]},
+ US:{1:['Liga ma pięć dywizji po sześć klubów. Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.','Mistrzem zostaje zwycięzca fazy finałowej.','Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.'],
   2:['Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.','Mistrzem zostaje zwycięzca fazy finałowej.',south],3:['Mistrzem zostaje zwycięzca fazy finałowej.',south]},
  MX:{1:[twice+' Każdy turniej ma 17 kolejek.'],2:[twice+' Każdy turniej ma 15 kolejek.'],3:['Mistrzem zostaje zwycięzca fazy finałowej.']},
- CO:{1:[final+' Każdy turniej ma 19 kolejek.'],2:[final+' Każdy turniej ma 15 kolejek.'],3:[south]},
+ CO:{1:[final+' Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.'],2:[final+' Każdy turniej ma 15 kolejek.'],3:[south]},
  CL:{1:[south],2:[south],3:[south]}
 }
 // The league page of a country whose second teams can climb: without a limit, or up to three.
@@ -192,8 +191,8 @@ export const cups95={
  RO:{'Puchar kraju':['Kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału.']},
  // Stage 3: the cups of the Americas as they are played, and the cups of the two continents by their names.
  BR:{'Puchar kraju':['Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.',late96]},
- AR:{'Puchar kraju':['W pucharze kraju w każdej rundzie decyduje jeden mecz.']},
- US:{'Puchar kraju':['Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.','Kluby z Kanady nie grają w pucharze kraju.','Finał jest na stadionie jednego z finalistów.']},
+ AR:{'Puchar kraju':['W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.','W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.']},
+ US:{'Puchar kraju':['Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.','Kluby z Kanady nie grają w pucharze kraju.','Finał jest na stadionie jednego z finalistów.']},
  CO:{'Puchar kraju':['W pucharze kraju grają kluby z dwóch najwyższych lig.','Półfinały i finał pucharu kraju to mecz i rewanż.']},
  CL:{'Puchar kraju':['W pucharze kraju grają kluby z dwóch najwyższych lig.','Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.','Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'],
   'Puchar ligi':['W pucharze ligi grają tylko kluby z najwyższej ligi.','Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.']}
@@ -214,6 +213,7 @@ export const america95={
  MX:['Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.']
 }
 // The headings of the zones of a table (AR 1, US 2, CL 3 before its groups), the divisions of US 1, the table of averages.
+// (Audit A1: Argentina 1 has one table now. Its two headings stay for a year of an older save that still runs in zones.)
 const zones={AR:{1:['Strefa A','Strefa B']},US:{2:['Konferencja Wschodnia','Konferencja Zachodnia']},CL:{3:['Północ','Południe']}}
 export const zone95=(d,at)=>of(zones,d)?.[at]||'Grupa '+String.fromCharCode(65+at)
 export const more95={divs:'Dywizje',div:['Dywizja 1','Dywizja 2','Dywizja 3','Dywizja 4','Dywizja 5'],avg:'Tabela średniej z trzech lat',avgText:'Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.',year:'Tabela całego roku',season:'Tabela całego sezonu',title:'Gra o tytuł'}

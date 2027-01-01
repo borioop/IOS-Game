@@ -59,7 +59,7 @@ test('stage 3: as many go down as come up, and closed leagues move nobody',()=>{
  }
  assert.deepEqual(codes.map(c=>[1,2].map(l=>at(c,l).reduce((n,d)=>n+rules90[d].down,0))),[[4,4],[2,4],[0,0],[0,0],[2,2],[2,1]])
  for(const b of bars90.filter(b=>b.d>=64)){
-  assert.equal(b.play.length,b.legs.length);let left=b.seats.length;for(const n of b.play){assert.ok(n%2===0&&n<=left,b.name);left-=n/2}assert.equal(left,1,b.name)
+  assert.equal(b.play.length,b.legs.length);/* Audit A2: groups first send so many clubs to the ladder. */let left=b.pool?b.pool.groups*b.pool.take:b.seats.length;for(const n of b.play){assert.ok(n%2===0&&n<=left,b.name);left-=n/2}assert.equal(left,1,b.name)
   // Phase B1: seats by the place in the table, or by a title, a zone or another play-off (lands96b.test.mjs).
   for(const [l,place,kind] of b.seats)assert.ok(l>=64&&(kind||place>=1&&place<=leagues[l][3].length),b.name)
   if(b.prize!=='title')assert.ok(year90(b.d)&&b.days.flat().every(x=>x>150&&x<230),b.name)

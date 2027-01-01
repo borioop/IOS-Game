@@ -159,7 +159,7 @@ const south96=[403,413,423,433,453,473],knock96=[13,23,53,63,123,133]
 const conts96=stage90>2&&plan.some(p=>p.zone)?[
  {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],
   dates:[...south96,...knock96,193],places:{BR:7,AR:6,CO:3,CL:3},guests:13,
-  finals:[['Montevideo','Urugwaj',60235],['Lima','Peru',80093],['Rio de Janeiro','Brazylia',78838],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
+  finals:[['Montevideo','Urugwaj',60235],['Rio de Janeiro','Brazylia',78838],['Lima','Peru',80093],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
  {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],
   dates:[...south96,3,7,...knock96,183],places:{BR:6,AR:6,CO:3,CL:3},guests:14,cross:'Wielki Puchar Południa · Ameryka Południowa',
   finals:[['Barranquilla','Kolumbia',46788],['Santa Cruz de la Sierra','Boliwia',38000],['Asunción','Paragwaj',42354],['Córdoba','Argentyna',57000],['Brasília','Brazylia',72788],['Quito','Ekwador',41575]]},

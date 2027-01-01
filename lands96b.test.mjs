@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import {load,play,checker} from './bot90.mjs'
 import {leagues,lands,rules90,bars90,cups90,yearRounds90,year90,code90} from './lands90.mjs'
 import {team,leaguePairs90,final96,year96,half96,labels96,standings,place95} from './world.mjs'
-import {weeks90,clear83} from './tour83.mjs'
+import {weeks90,clear83,groups84} from './tour83.mjs'
+import {write90,read90} from './save90.mjs'
 import {set44,say44} from './lang44.mjs'
 const here=new URL('.',import.meta.url).pathname,g=await load(here)
 const codes=['BR','AR','US','MX','CO','CL'],land=code=>18+codes.indexOf(code)
@@ -17,7 +18,9 @@ const mix=(ids,seed)=>ids.slice().sort((a,b)=>(a*7919+seed*31)%97-(b*7919+seed*3
 test('B1: the numbers of the leagues as they are played',()=>{
  assert.deepEqual([AR1,US1,US2,MX1,MX2,CO1,CO2].map(d=>leagues[d][0]),['Liga Argentyńska 1','Liga Amerykańska 1','Liga Amerykańska 2','Liga Meksykańska 1','Liga Meksykańska 2','Liga Kolumbijska 1','Liga Kolumbijska 2'])
  // Two tournaments: so many rounds each, and twice that a season.
- for(const [d,n] of [[AR1,16],[MX1,17],[MX2,15],[CO1,19],[CO2,15]]){assert.equal(rules90[d].halves,n);assert.equal(yearRounds90(d,leagues[d][3].length),2*n,leagues[d][0])}
+ // Audit A1, A2: from 2027 Argentina has one table of 30 and 15 rounds a tournament (29 and the round of
+ // derbies, shared by the two tournaments), Colombia 20 rounds a tournament (19 and the round of derbies).
+ for(const [d,n] of [[AR1,15],[MX1,17],[MX2,15],[CO1,20],[CO2,15]]){assert.equal(rules90[d].halves,n);assert.equal(yearRounds90(d,leagues[d][3].length),2*n,leagues[d][0])}
  assert.equal(rules90[MX3].halves,undefined);assert.equal(yearRounds90(MX3,18),34);assert.equal(yearRounds90(US1,30),34);assert.equal(yearRounds90(US2,24),30);assert.equal(yearRounds90(US3,18),34)
  for(const d of [...AR2,...AR3])assert.equal(yearRounds90(d,leagues[d][3].length),2*(leagues[d][3].length-1))
  // A title that is played for: these leagues and no other.
@@ -29,10 +32,14 @@ test('B1: the numbers of the leagues as they are played',()=>{
  for(const d of [AR1,MX1,MX2,CO1,CO2])assert.deepEqual(titles(d).map(b=>b.half),[0,1])
  for(const d of [US1,US2,US3,MX3]){assert.equal(titles(d).length,1);assert.equal(titles(d)[0].half,undefined)}
  // Zones and divisions.
- assert.deepEqual(rules90[AR1].zones,[15,15]);assert.deepEqual(rules90[US2].zones,[12,12])
- const zones=rules90[AR1].zoneIds;assert.equal(new Set(zones.flat()).size,30);assert.deepEqual(zones.flat().slice().sort((a,b)=>a-b),leagues[AR1][3].slice().sort((a,b)=>a-b))
- // The rival of the other zone comes from the same town or is the old enemy.
- assert.equal(team(zones[0][0]).split(' ')[0],team(zones[1][0]).split(' ')[0])
+ // Audit A1: Argentina 1 has no zones any more. Every club has one rival of the round of derbies.
+ assert.equal(rules90[AR1].zones,undefined);assert.deepEqual(rules90[US2].zones,[12,12])
+ for(const [d,first,extra] of [[AR1,7,22],[CO1,19,9]]){
+  const {derby}=rules90[d],n=leagues[d][3].length
+  assert.deepEqual([derby.first,derby.extra],[first,extra]);assert.equal(derby.pairs.length,n/2);assert.deepEqual(derby.pairs.flat().sort((a,b)=>a-b),leagues[d][3].slice().sort((a,b)=>a-b))
+ }
+ // The first pair of Argentina is of one town.
+ assert.equal(team(rules90[AR1].derby.pairs[0][0]).split(' ')[0],team(rules90[AR1].derby.pairs[0][1]).split(' ')[0])
  const divs=rules90[US1].divs;assert.deepEqual(divs.map(x=>x.length),[6,6,6,6,6]);assert.equal(new Set(divs.flat()).size,30)
  // The closed leagues stay closed, and as many go down as come up.
  for(const c of ['US','MX'])for(const l of [1,2,3])for(const d of at(c,l)){assert.equal(rules90[d].up,0);assert.equal(rules90[d].down,0)}
@@ -43,13 +50,18 @@ test('B1: the ladders of every title and every way up',()=>{
  const bar=(d,half)=>titles(d).find(b=>b.half===half)
  // Mexico: eight, three steps over two legs, a level tie goes to the better side except in the final.
  for(const b of [...titles(MX1),...titles(MX2),...titles(MX3)]){assert.deepEqual([b.play,b.legs,b.edge,b.seed],[[8,4,2],[2,2,2],[1,1,0],1]);assert.deepEqual(b.seats.map(s=>s[1]),[1,8,4,5,2,7,3,6])}
- // Colombia: eight over two legs, penalties when level.
- for(const b of [...titles(CO1),...titles(CO2)]){assert.deepEqual([b.play,b.legs,b.edge],[[8,4,2],[2,2,2],undefined])}
- // Argentina: eight of each zone, crossed, one match, the final on neutral ground in another town each time.
+ // Audit A2: Colombia has two groups of four (six rounds, everybody twice, from zero), the heads of the groups
+ // are the first two of the table, and the winners of the groups play the final over two legs.
+ for(const b of [...titles(CO1),...titles(CO2)]){
+  assert.deepEqual([b.play,b.legs,b.edge],[[2],[2],undefined]);assert.deepEqual({...b.pool,days:0},{groups:2,size:4,rounds:6,take:1,draw:1,days:0})
+  assert.equal(b.pool.days.length,6);assert.deepEqual(b.seats.map(s=>s[1]),[1,3,5,7,2,4,6,8])
+ }
+ // Audit A1: Argentina has the first sixteen of the one table, 1 v 16 and so on in a fixed bracket,
+ // one match at the better side, the final on neutral ground in another town each time.
  for(const h of [0,1]){
   const b=bar(AR1,h);assert.deepEqual([b.play,b.legs,b.neutral],[[16,8,4,2],[1,1,1,1],1]);assert.equal(b.seats.length,16)
-  for(let i=0;i<16;i+=2){const [x,y]=[b.seats[i],b.seats[i+1]];assert.equal(x[1]+y[1],9);assert.notEqual(x[3],y[3]);assert.equal(x[2],'z')}
-  for(const z of [0,1])assert.deepEqual(b.seats.filter(s=>s[3]===z).map(s=>s[1]).sort((a,b)=>a-b),[1,2,3,4,5,6,7,8])
+  for(let i=0;i<16;i+=2){const [x,y]=[b.seats[i],b.seats[i+1]];assert.equal(x[1]+y[1],17);assert.equal(x[2],undefined)}
+  assert.deepEqual(b.seats.map(s=>s[1]),[1,16,8,9,4,13,5,12,2,15,7,10,3,14,6,11])
   assert.equal(b.arena[0][0],['Córdoba','La Plata'][h]);assert.equal(b.arena[1].at[0],['La Plata','Córdoba'][h]);assert.ok(new RegExp(b.arena[1].when).test(b.arena[0][0]+' Club'))
  }
  // USA: sixteen at the top, the first two steps over two legs; eight of each conference below; eight at the third level.
@@ -109,18 +121,19 @@ test('B1: the rounds of a league with two zones, with conferences and with divis
     }
    }
    for(const id of ids){
-    assert.equal(all[id],total);assert.ok(Math.abs(home[id]-total/2)<=(rule.divs?1:0),leagues[d][0]+' home '+home[id])
+    assert.equal(all[id],total);assert.ok(Math.abs(home[id]-total/2)<=(rule.divs||rule.derby?1:0),leagues[d][0]+' home '+home[id])
     if(rule.halves)for(const h of [0,1]){assert.equal(inHalf[h][id],per);assert.ok(Math.abs(homeHalf[h][id]-per/2)<=1)}
    }
    // Nobody meets a club more than twice, and a second meeting is at the other ground.
    for(const list of Object.values(meet)){assert.ok(list.length<=2);if(list.length===2)assert.notEqual(list[0][0],list[1][0])}
    if(d===AR1){
-    // A tournament: fourteen in the zone, the rival of the other zone, and one more club of it.
-    for(const id of ids)assert.equal(cross[id],4)
-    const [a,b]=t.zones96;for(const k of [8,24]){const list=leaguePairs90(t,k).map(p=>p.slice().sort((x,y)=>x-y).join());a.forEach((id,i)=>assert.ok(list.includes([id,b[i]].sort((x,y)=>x-y).join())))}
-    assert.equal(Object.values(meet).filter(list=>zone(+list[0][0])===zone(+Object.keys(meet)[0].split('-')[0])).length>0,true)
-    for(const [key,list] of Object.entries(meet)){const [x,y]=key.split('-').map(Number);assert.equal(list.length,2,key);if(zone(x)===zone(y))assert.deepEqual(list.map(m=>Math.floor(m[1]/16)),[0,1])}
-    assert.equal(Object.keys(meet).length,2*105+30)
+    // Audit A1: one table of thirty. Everybody once a year, and the rival of the round of derbies twice:
+    // in round 8 of the Apertura and, with the grounds changed, in round 8 of the Clausura.
+    const {first,extra,pairs}=rule.derby,key=p=>p.slice(0,2).sort((x,y)=>x-y).join('-')
+    for(const k of [first,extra])assert.deepEqual(leaguePairs90(t,k).map(key).sort(),pairs.map(key).sort(),'round '+k)
+    assert.equal(Object.keys(meet).length,435)
+    for(const [k,list] of Object.entries(meet))assert.equal(list.length,pairs.some(p=>key(p)===k)?2:1,k)
+    for(const p of pairs)assert.deepEqual(meet[key(p)].map(m=>m[1]),[first,extra])
    }
    if(d===US2){
     for(const id of ids)assert.equal(cross[id],8)
@@ -128,6 +141,35 @@ test('B1: the rounds of a league with two zones, with conferences and with divis
    }
    if(d===US1)for(const [key,list] of Object.entries(meet)){const [x,y]=key.split('-').map(Number);assert.equal(list.length,div(x)===div(y)?2:1,key)}
   }
+ }
+})
+// Audit A3: the first level of the USA rests from the middle of December to the middle of February (days 210 to 310).
+test('Audit A3: the winter break of the first level of the USA',()=>{
+ const days=weeks90(yearRounds90(US1,30),rules90[US1].weeks),autumn=days.filter(x=>x<=230)
+ assert.equal(days.length,34);assert.equal(autumn.length,20);assert.equal(Math.max(...autumn),210);assert.equal(Math.min(...days.filter(x=>x>230)),310)
+ assert.ok(!days.some(x=>x>210&&x<310));assert.ok(Math.max(...days)<=430)
+ // The play-offs of the title come after the last round, as before.
+ for(const b of titles(US1))assert.ok(b.days.flat().every(x=>x>Math.max(...days)),b.name)
+})
+// Audit A2: Colombia 1 has 20 rounds a tournament: everybody once and the round of derbies (round 10) once more.
+test('Audit A2: the forty rounds of Colombia 1, drawn many times',()=>{
+ for(let seed=0;seed<12;seed++){
+  const rule=rules90[CO1],ids=mix(leagues[CO1][3],seed),t={ids,rule90:rule},{first,extra,pairs}=rule.derby,key=p=>p.slice(0,2).sort((x,y)=>x-y).join('-'),meet={},home={}
+  assert.equal(ids.length,20);assert.equal(extra,9)
+  for(let k=0;k<40;k++){
+   const list=leaguePairs90(t,k);assert.equal(list.length,10);assert.equal(new Set(list.flat()).size,20,'round '+k)
+   for(const [a,b] of list){home[a]=(home[a]||0)+1;(meet[key([a,b])]??=[]).push([a,k])}
+  }
+  // Round 10 of each tournament is the round of derbies, with the grounds changed in the second one.
+  for(const k of [extra,20+extra])assert.deepEqual(leaguePairs90(t,k).map(key).sort(),pairs.map(key).sort(),'round '+k)
+  assert.equal(Object.keys(meet).length,190)
+  for(const [k,list] of Object.entries(meet)){
+   const derby=pairs.some(p=>key(p)===k)
+   // Once a tournament at the other ground; the rivals twice a tournament, once at each ground.
+   assert.deepEqual(list.map(m=>Math.floor(m[1]/20)),derby?[0,0,1,1]:[0,1],k)
+   assert.equal(list.filter(m=>m[0]===list[0][0]).length,list.length/2,k)
+  }
+  for(const id of ids)assert.ok(Math.abs(home[id]-20)<=1,'home '+home[id])
  }
 })
 // ---- Careers -------------------------------------------------------------------------
@@ -170,7 +212,8 @@ function watch(seen){
     // The autumn of this season closed the second tournament, and its play-offs had the eight (sixteen) of that table.
     const bar=own.find(x=>x.bar90.half===(year90(d)?1:1))
     assert.equal(bar.winner,e.crown96[1]);seen.add('crown '+code90(leagues[d][1]))
-    if(!e.zones96)assert.deepEqual(bar.ids.slice().sort((a,b)=>a-b),standings(half96(e,1)).slice(0,8).sort((a,b)=>a-b),bar.name)
+    // Audit A1: sixteen of the one table in Argentina, eight elsewhere.
+    if(!e.zones96)assert.deepEqual(bar.ids.slice().sort((a,b)=>a-b),standings(half96(e,1)).slice(0,bar.bar90.seats.length).sort((a,b)=>a-b),bar.name)
     if(!year90(d)){const first=own.find(x=>x.bar90.half===0);assert.equal(first.winner,e.crown96[0]);assert.deepEqual(first.ids.slice().sort((a,b)=>a-b),standings(half96(e,0)).slice(0,8).sort((a,b)=>a-b))}
     if(e.crown96[0]===e.crown96[1])seen.add('double')
    }else if(rule.crown){
@@ -203,6 +246,31 @@ function watch(seen){
   // The title play-offs of the season: a winner each, on the list of the season's history.
   const rows=new Map(w.history.at(-1).history.map(r=>[r[0],r[1]]))
   for(const x of w.events.filter(x=>x.bar90?.prize==='title')){assert.ok(x.winner!=null,x.name);assert.equal(rows.get(x.name),x.winner,x.name)}
+  // Audit B6: in the play-offs of Brazil 2 a level tie over two legs has no penalties: the higher club goes up.
+  for(const x of w.events.filter(x=>x.d===65&&x.bar90?.prize==='up'&&x.games.length===2)){
+   const [[a,b,p,q],[,,r,s,pens]]=x.games
+   if(p+s===q+r){assert.equal(pens,null,x.name);assert.equal(x.winner,x.ids[0],x.name+' the higher place');seen.add('level BR 2')}
+   else assert.equal(x.winner,p+s>q+r?a:b,x.name)
+  }
+  // Audit A2: two groups of four, the first two of the table apart, everybody twice from zero, and the winners in the final.
+  for(const x of w.events.filter(x=>x.bar90?.pool&&x.winner!=null&&!x.walk96)){
+   const groups=groups84(x),at=x.name+' '+c.season;assert.deepEqual(groups.map(ids=>ids.length),[4,4],at);assert.equal(x.games.length,26,at)
+   const league=w.events.find(e=>e.closed95===x.d)||w.events[x.d],table=standings(half96(league,x.bar90.half))
+   // (In the spring the league is the one of the year that runs; its first tournament is closed.)
+   if(x.bar90.half===1||!year90(x.d)){
+    assert.deepEqual(x.ids.slice().sort((i,j)=>i-j),table.slice(0,8).sort((i,j)=>i-j),at)
+    assert.notEqual(groups.findIndex(ids=>ids.includes(table[0])),groups.findIndex(ids=>ids.includes(table[1])),at+' the heads')
+   }
+   const heads=groups.map(ids=>{
+    const rows=new Map(ids.map(id=>[id,[0,0,0]]))
+    for(const [i,j,p,q] of x.games.slice(0,24)){assert.equal(ids.includes(i),ids.includes(j),at);if(!ids.includes(i))continue;const l=rows.get(i),r=rows.get(j);l[1]+=p-q;r[1]+=q-p;l[2]+=p;r[2]+=q;if(p>q)l[0]+=3;else if(p<q)r[0]+=3;else{l[0]++;r[0]++}}
+    for(const i of ids)for(const j of ids)if(i!==j)assert.equal(x.games.slice(0,24).filter(m=>m[0]===i&&m[1]===j).length,1,at+' home and away')
+    const best=Math.max(...[...rows.values()].map(r=>r[0]));return ids.filter(id=>rows.get(id)[0]===best)
+   })
+   const final=x.games.slice(24);assert.deepEqual(final[1].slice(0,2),[final[0][1],final[0][0]],at)
+   for(const id of final[0].slice(0,2))assert.ok(heads.some(ids=>ids.includes(id)),at+' '+team(id)+' won its group')
+   assert.ok(final[0].slice(0,2).includes(x.winner));seen.add('groups '+code90(leagues[x.d][1]))
+  }
   // Argentina 2: the loser of the final plays on, and two clubs go up.
   const final=w.events.find(x=>x.name==='Finał o awans · Liga Argentyńska 2'),ladder=w.events.find(x=>x.name==='Baraż · Liga Argentyńska 2')
   if(final&&ladder&&ladder.bar90.seats.length===15){
@@ -232,6 +300,7 @@ list.forEach(([code,seed],i)=>{
   const seen=new Set(),c=career({origin:land(code),seed},seen)
   for(const k of ['crown AR','crown MX','crown CO','crown US','zones kept','divisions','down by the year','ladder AR'])assert.ok(seen.has(k),k+' / '+[...seen].join())
   assert.ok(seen.has('ladder CO')||seen.has('walk')||seen.has('walk 2'))
+  assert.ok(seen.has('groups CO'),[...seen].join())
  })
 })
 if(part===1)test('B1: a player who wins the play-offs has the title, the trophy and the medal once',()=>{
@@ -252,7 +321,8 @@ if(part===parts)test('B1: a career from Europe meets the leagues in the middle o
    for(const id of e.ids)assert.equal((e.first96.table[id][4]||0)+(e.first96.table[id][5]||0)+(e.first96.table[id][6]||0),h)
   }
   assert.ok(!w.events.some(e=>e.quiet96));assert.equal(w.events.filter(e=>e.name==='Apertura · Liga Argentyńska 1').length,1)
-  assert.deepEqual(w.events[AR1].zones96,rules90[AR1].zoneIds)
+  // Audit A1: Argentina 1 has no zones.
+  assert.ok(!w.events[AR1].zones96)
  })
  assert.equal(first,false);assert.deepEqual([...new Set(wrong)],[])
 })
@@ -269,7 +339,8 @@ if(part===parts-1||parts===1)test('B1: a year begun by older rules ends by its t
   }
   if(name==='end'&&c.season===1&&!aged){
    aged=true
-   const e=w.events[AR1];assert.equal(e.round,16);for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,16)
+   // Audit A1: fifteen rounds a tournament.
+   const e=w.events[AR1];assert.equal(e.round,15);for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,15)
    // Colombia 2 as it was: one table for the year, one club up and a play-off; Argentina 2 with other weeks.
    const co=w.events[CO2];assert.equal(co.round,15);assert.ok(co.first96)
    co.table=year96(co).table;delete co.first96;delete co.crown96;co.rule90={up:1,down:2,weeks:{autumn:15,to:190,from:300,extra:[55,125]},year:1}
@@ -289,6 +360,17 @@ if(part===parts-1||parts===1)test('B1: a year begun by older rules ends by its t
   if(c.season===3&&name==='match'&&!checked){checked=1;for(const n of gone)assert.ok(w.events.some(e=>e.name===n),n)}
  })
  assert.ok(aged&&cut&&ups&&checked);assert.deepEqual([...new Set(wrong)],[])
+})
+// Audit A2: a career saved in the middle of the groups of a title reads back to the letter and plays on.
+if(part===1)test('Audit A2: a save in the middle of the groups of Colombia',()=>{
+ let found=null
+ try{play(g,{seed:8,origin:land('CO'),nationality:3,seasons:2},(name,c)=>{if(name==='match'&&c.world.events.some(e=>e.bar90?.pool&&e.round>=2&&e.round<=4&&e.winner==null)){found=JSON.stringify(c);throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
+ assert.ok(found,'no groups met')
+ for(const make of [write90,x=>JSON.stringify(x)])assert.ok(JSON.stringify(read90(make(JSON.parse(found))))===found,make.name)
+ const bar=JSON.parse(found).world.events.find(e=>e.bar90?.pool&&e.round>=2&&e.round<=4&&e.winner==null);assert.equal(bar.ids.length,8);assert.equal(bar.games.length,4*bar.round)
+ const wrong=[],see=checker(g,t=>wrong.push(t)),seen=new Set(),more=watch(seen),c=read90(write90(JSON.parse(found))),season=c.season
+ play(g,{seed:8,career:c,seasons:1},(name,c)=>{if(c.season>season)see(name,c);more(name,c)})
+ const done=c.world.events.filter(e=>e.name===bar.name);assert.ok(done.length>=1);assert.ok(seen.has('groups CO'),[...seen].join())
 })
 if(part===parts)test('B1: every new name of play-offs and tournaments is said in ten languages',()=>{
  const names=[...new Set(bars90.filter(b=>b.d>=64).map(b=>b.name))],words=['Apertura','Clausura','Finalización']

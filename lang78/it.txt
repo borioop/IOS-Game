@@ -7154,7 +7154,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Le prime otto di cia
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Fino alla finale si gioca in gara unica in casa della meglio classificata; la finale è in campo neutro.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|L’anno è fatto di due tornei, Apertura e Clausura, ciascuno con il suo campione.
 W sierpniu trwa Clausura.|Ad agosto è in corso il Clausura.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Un torneo ha 16 giornate: ognuno affronta una volta le squadre della propria zona, più il derby e un’altra gara contro una squadra dell’altra zona.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|Il campionato ha una sola classifica e 30 giornate l'anno: tutti si affrontano una volta e una giornata è fatta solo di derby.
+O tytuł gra 16 najlepszych klubów turnieju.|Le prime 16 del torneo si giocano il titolo.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|In caso di parità nel doppio confronto sale la squadra meglio classificata.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|Le squadre della massima serie e le cinque migliori della seconda entrano in coppa dal turno a 64.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|In coppa giocano 64 squadre: tutta la massima serie e le migliori delle serie inferiori dell'anno precedente.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Ogni turno si decide in gara unica in campo neutro, e il tabellone viene sorteggiato una sola volta, prima del primo turno.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Ogni torneo ha 20 giornate: tutti si affrontano una volta e la giornata 10 è fatta solo di derby.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|Le prime otto del torneo giocano in due gironi da quattro, andata e ritorno contro ogni avversaria e ripartendo da zero.
+Zwycięzcy grup grają dwumecz o tytuł.|Le vincitrici dei gironi si giocano il titolo tra andata e ritorno.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|Il campionato va dall'estate alla primavera, con una sosta invernale da metà dicembre a metà febbraio.
 Strefa A|Zona A
 Strefa B|Zona B
 Z tej ligi nikt nie awansuje i nikt nie spada.|In questo campionato non ci sono né promozioni né retrocessioni.
@@ -7192,8 +7201,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|I posti 2–8 gioc
 Drugi klub zaczyna od półfinału.|La seconda entra in gioco dalle semifinali.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Le squadre della massima serie entrano in coppa nazionale dai 1/16 di finale.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dai 1/16 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|In coppa nazionale ogni turno è in gara unica.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Le squadre della massima serie entrano in coppa nazionale al più tardi dai 1/16 di finale.
 Kluby z Kanady nie grają w pucharze kraju.|Le squadre del Canada non giocano la coppa nazionale.
 Finał jest na stadionie jednego z finalistów.|La finale si gioca nello stadio di una delle finaliste.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Alla coppa nazionale partecipano le squadre delle prime due serie.

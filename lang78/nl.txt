@@ -7224,7 +7224,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|De beste acht van el
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Tot de finale beslist één wedstrijd bij de hoger geëindigde club; de finale is op neutraal terrein.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Een jaar bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
 W sierpniu trwa Clausura.|In augustus is de Clausura bezig.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Een toernooi telt 16 speelrondes: iedereen speelt één keer tegen elke club uit de eigen zone, plus de derby en nog één wedstrijd tegen een club uit de andere zone.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|De competitie heeft één ranglijst en 30 speelrondes per jaar: iedereen speelt één keer tegen elkaar en één speelronde bestaat alleen uit derby's.
+O tytuł gra 16 najlepszych klubów turnieju.|De beste 16 clubs van het toernooi spelen om de titel.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|Bij een gelijke stand over twee duels promoveert de hoger geëindigde club.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|De clubs uit de hoogste divisie en de vijf beste uit de tweede stromen in de beker in bij de laatste 64.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|In de beker spelen 64 clubs: de hele hoogste divisie en de beste clubs uit de lagere divisies van het vorige jaar.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Elke ronde wordt beslist in één wedstrijd op neutraal terrein, en het schema wordt één keer geloot, vóór de eerste ronde.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Elk toernooi heeft 20 speelrondes: iedereen speelt één keer tegen elkaar en speelronde 10 bestaat alleen uit derby's.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|De beste acht van het toernooi spelen in twee groepen van vier, thuis en uit tegen elke tegenstander en vanaf nul.
+Zwycięzcy grup grają dwumecz o tytuł.|De groepswinnaars spelen over twee duels om de titel.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|De competitie loopt van de zomer tot de lente, met een winterstop van half december tot half februari.
 Strefa A|Zone A
 Strefa B|Zone B
 Z tej ligi nikt nie awansuje i nikt nie spada.|In deze competitie promoveert of degradeert niemand.
@@ -7262,8 +7271,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|De nummers 2–8 s
 Drugi klub zaczyna od półfinału.|De nummer twee stroomt in de halve finale in.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|De clubs van het hoogste niveau stromen in de 1/16 finales van de nationale beker in.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Van de 1/16 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|In de nationale beker bestaat elke ronde uit één wedstrijd.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|De clubs van het hoogste niveau stromen uiterlijk in de 1/16 finales van de nationale beker in.
 Kluby z Kanady nie grają w pucharze kraju.|Clubs uit Canada doen niet mee aan de nationale beker.
 Finał jest na stadionie jednego z finalistów.|De finale is in het stadion van een van de finalisten.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Aan de nationale beker doen de clubs van de twee hoogste niveaus mee.

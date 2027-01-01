@@ -7126,7 +7126,16 @@ Po osiem najlepszych klubów z każdej strefy gra o tytuł.|The top eight of eac
 Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Up to the final every tie is a single match at the higher-placed club, and the final is on neutral ground.
 Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|A year is two tournaments, the Apertura and the Clausura, each with its own champion.
 W sierpniu trwa Clausura.|In August the Clausura is under way.
-Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|A tournament has 16 rounds: everyone plays each club of their zone once, plus the derby and one more match against a club of the other zone.
+Liga ma jedną tabelę i 30 kolejek w roku: każdy gra z każdym raz, a jedna kolejka to same derby.|The league has one table and 30 rounds a year: everyone plays everyone once, and one round is all derbies.
+O tytuł gra 16 najlepszych klubów turnieju.|The top 16 clubs of the tournament play for the title.
+Przy remisie w dwumeczu awansuje wyżej sklasyfikowany klub.|If the tie is level on aggregate, the higher-placed club goes up.
+Kluby z najwyższej ligi i pięć najlepszych z drugiej wchodzą do pucharu kraju w rundzie 64 drużyn.|The top-flight clubs and the five best of the second tier enter the cup in the round of 64.
+W pucharze kraju grają 64 kluby: cała najwyższa liga i najlepsze kluby niższych lig z poprzedniego roku.|64 clubs play in the cup: the whole top flight and the best clubs of the lower leagues from the previous year.
+W każdej rundzie decyduje jeden mecz na neutralnym stadionie, a drabinka jest losowana raz, przed pierwszą rundą.|Every round is a single match on neutral ground, and the bracket is drawn once, before the first round.
+Każdy turniej ma 20 kolejek: każdy gra z każdym raz, a kolejka numer 10 to same derby.|Each tournament has 20 rounds: everyone plays everyone once, and round 10 is all derbies.
+Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera.|The top eight of the tournament play in two groups of four, home and away against each rival, starting from zero.
+Zwycięzcy grup grają dwumecz o tytuł.|The group winners meet over two legs for the title.
+Liga gra od lata do wiosny, z przerwą zimową od połowy grudnia do połowy lutego.|The league runs from summer to spring, with a winter break from mid-December to mid-February.
 Strefa A|Zone A
 Strefa B|Zone B
 Z tej ligi nikt nie awansuje i nikt nie spada.|Nobody goes up or down from this league.
@@ -7164,8 +7173,6 @@ Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Places 2–8 enter
 Drugi klub zaczyna od półfinału.|The second-placed club starts in the semi-finals.
 Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Top-flight clubs enter the national cup in the Round of 32.
 Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|From the Round of 32 to the semi-finals ties are played home and away, and the final is a single match on neutral ground.
-W pucharze kraju w każdej rundzie decyduje jeden mecz.|In the national cup every round is a single match.
-Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Top-flight clubs enter the national cup in the Round of 32 at the latest.
 Kluby z Kanady nie grają w pucharze kraju.|Clubs from Canada do not play in the national cup.
 Finał jest na stadionie jednego z finalistów.|The final is played at the ground of one of the finalists.
 W pucharze kraju grają kluby z dwóch najwyższych lig.|Clubs from the top two divisions play in the national cup.

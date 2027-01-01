@@ -61,6 +61,8 @@ export function arena88(t,season,names=[]){
  const own=cups90.find(c=>c.name===t.name)
  // Stage 3: the final of a continent moves on every year, and is never the town of a finalist.
  if(own?.finals){const list=own.finals;for(let i=0;i<list.length;i++){const v=list[(season+i)%list.length];if(!names.some(n=>n.startsWith(v[0].split(' ')[0])))return place(v)}}
+ // Audit A5: a cup with every tie on neutral ground: a town that is home to neither club, the final in its own.
+ if(own?.grounds&&t.alive?.length>2){const list=own.grounds.filter(v=>!names.some(n=>n.startsWith(v[0])));return place(list[names.join('').length%list.length])}
  if(own)return spare(own.final,spares(own))
  if(cup<0||t.kind!=='world'&&t.name!=='Superpuchar Elity')return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
  const list=europe88[cup],free=v=>!names.some(n=>local88[v[0]]?.test(n))
