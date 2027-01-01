@@ -21,11 +21,14 @@ const stage90=globalThis.LANDS90??3
 export const on90=stage90>0
 const plan=on90?plan90.slice(0,stage90>2?plan90.length:stage90>1?12:2):[]
 export const firstClub90=692
-export const newClubs90=clubs90.filter(club=>club[3]<countries.length+plan.length)
+// Stage 3: a club with the name of a country instead of its number is a guest of the cups of the Americas.
+export const newClubs90=clubs90.filter(club=>typeof club[3]==='string'?stage90>2:club[3]<countries.length+plan.length)
 export const lands=countries.concat(plan.map(p=>p.name))
 export const leagues=first.concat(plan.flatMap((p,i)=>p.leagues.map(l=>[l.name,countries.length+i,l.level,l.ids])))
 // The same rows as in the list of teams: name, two colours, country.
-export const teams90=newClubs90.map(([name,a,b,n])=>[name,a,b,lands[n]])
+export const teams90=newClubs90.map(([name,a,b,n,,,zone])=>zone?[name,a,b,n,,,zone]:[name,a,b,lands[n]])
+// The guests of a continent as {id, land}, in the order of the list: country by country, the strongest first.
+export const guests96=zone=>newClubs90.flatMap((club,i)=>club[6]===zone?[{id:firstClub90+i,land:club[3]}]:[])
 export const seatsOf90=id=>newClubs90[id-firstClub90]?.[5]
 // ---- The rules of one league -------------------------------------------------
 // The first 21 leagues play twice with everybody. Two go up from every level, or the
@@ -148,7 +151,25 @@ export const tongue90=land=>tongues90[land]||land
 // late {clubs, from} are the ones that come in later, final [city, country, seats, club]:
 // the club is there when the stadium of the final is its own ground.
 // main is the cup whose winner plays in Europe.
-export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]})))
+// Stage 3: the cups of a continent are cups as well: groups or a ladder, a year or a season. zone is the
+// continent, tier 1 the main cup, 2 the second, 3 the match of their winners. need: the last country the
+// career needs for it (not land: no country owns these cups). places: clubs of a country by its code, guests: of the other countries. cross: the
+// cup whose thirds meet the seconds of these groups. finals: the towns of the final, one a year.
+const south96=[403,413,423,433,453,473],knock96=[13,23,53,63,123,133]
+const conts96=stage90>2&&plan.some(p=>p.zone)?[
+ {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],
+  dates:[...south96,...knock96,193],places:{BR:7,AR:6,CO:3,CL:3},guests:13,
+  finals:[['Montevideo','Urugwaj',60235],['Lima','Peru',80093],['Rio de Janeiro','Brazylia',78838],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
+ {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],
+  dates:[...south96,3,7,...knock96,183],places:{BR:6,AR:6,CO:3,CL:3},guests:14,cross:'Wielki Puchar Południa · Ameryka Południowa',
+  finals:[['Barranquilla','Kolumbia',46788],['Santa Cruz de la Sierra','Boliwia',38000],['Asunción','Paragwaj',42354],['Córdoba','Argentyna',57000],['Brasília','Brazylia',72788],['Quito','Ekwador',41575]]},
+ {name:'Superpuchar Południa · Ameryka Południowa',zone:'S',tier:3,year:1,play:[2],legs:[2],dates:[323,333],home:1},
+ {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],dates:[293,303,353,363,393,403,433,443,493],
+  places:{MX:9,US:7},guests:11,byes:5,home:1}
+].map(c=>({...c,need:plan.findLastIndex(p=>p.zone===c.zone)+countries.length,final:c.finals?.[0]})):[]
+export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).concat(conts96)
+// The countries of a continent that have leagues, by their code.
+export const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 // ---- Europe ------------------------------------------------------------------
 // Places in the three European cups of the countries after the sixth. They are the ones
 // their clubs had as guests, so the first season is the same with leagues and without.

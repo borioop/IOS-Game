@@ -911,7 +911,7 @@ function refreshBoards(){
   if(e){
     const order=standings(e)
     const mine=['national','qual'].includes(e.kind)?w.nation:w.me
-    if(e.ids.includes(mine)){
+    if(e.ids.includes(mine)||e.more96?.includes(mine)){
       const matches=e.games.filter(([a,b])=>a===mine||b===mine)
       const title=e.friendly83?'Kadra':e.winner===mine?'Zwycięstwo':e.kind==='league'&&!matches.length?'Przed startem':e.kind==='league'?place95(e,mine)+'. miejsce':e.winner!=null?'Zakończono':e.kind==='playoff'&&!matches.length||e.alive?.includes(mine)||e.losers84?.includes(mine)||e.byes?.includes(mine)?'W grze':'Odpadnięcie'
       html+=visual(team(mine),title,bye90(e,mine)||'Rozegrane mecze · '+matches.length,art36('rozgrywki'))
@@ -923,7 +923,7 @@ function refreshBoards(){
     // v90: every round of a cup or of play-offs.
     const knock=['cup','playoff'].includes(e.kind)
     if(knock){
-      const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
+      const cup=cups90.find(x=>x.name===e.name),own=cup&&!cup.zone?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!cup.year&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
         e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')

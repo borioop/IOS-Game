@@ -1,0 +1,304 @@
+// Stage 3, phase C2: the cups of the two Americas, with guest clubs from the countries that have no league here.
+// The main cup and the second cup of the south run by calendar year, in groups; the second takes the thirds of
+// the main one into a play-off. The cup of the north is a ladder inside one game season.
+// node --test lands96e.test.mjs      PART=1/4 runs a part of the careers.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {load,play,begin,step,options,checker} from './bot90.mjs'
+import {leagues,lands,cups90,newClubs90,firstClub90,guests96,codes96,isClub90,reserve90,top90,step90,world90} from './lands90.mjs'
+import {team,teamData,ladder90,upcoming,final96,crowns96,standings} from './world.mjs'
+import {groups84,clear83} from './tour83.mjs'
+import {final88,arena88,cities88} from './finals88.mjs'
+import {write90,read90} from './save90.mjs'
+import {clubs90} from './clubs90.mjs'
+import {words44} from './words44.mjs'
+const here=new URL('.',import.meta.url).pathname,g=await load(here),json=JSON.stringify
+const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
+const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),landOf=id=>teamData[id][3]
+const MAIN='Wielki Puchar Południa · Ameryka Południowa',SECOND='Puchar Dwóch Oceanów · Ameryka Południowa',SUPER='Superpuchar Południa · Ameryka Południowa',NORTH='Wielki Puchar Północy · Ameryka Północna'
+const cup=name=>cups90.find(c=>c.name===name),conts=cups90.filter(c=>c.zone),count=(ids,f)=>ids.filter(f).length
+const byLand=ids=>{const n={};for(const id of ids)n[landOf(id)]=(n[landOf(id)]||0)+1;return n}
+const south=new Set(guests96('S').map(x=>x.id)),north=new Set(guests96('N').map(x=>x.id))
+
+test('C2: the guests and the cups as they are written',()=>{
+ // 30 clubs of six countries of the south and 16 of seven of the north, after every club with a league.
+ assert.equal(clubs90.length,1061);assert.equal(newClubs90.length,1061);assert.equal(south.size,30);assert.equal(north.size,16)
+ assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1752);assert.equal(teamData.length,1753)
+ assert.deepEqual(Object.values(byLand([...south])),[5,5,5,5,5,5]);assert.deepEqual(byLand([...north]),{Kostaryka:3,Honduras:3,Panama:2,Gwatemala:2,Salwador:2,Jamajka:2,Kanada:2})
+ for(const id of [...south,...north]){
+  assert.ok(!leagues.some(l=>l[3].includes(id)),team(id)+' has no league');assert.ok(!isClub90(id));assert.ok(!lands.includes(landOf(id))||landOf(id)==='Kanada',team(id))
+  const [name,a,b,,power,seats]=clubs90[id-firstClub90];assert.equal(team(id),name);assert.match(a+b,/^#[0-9A-F]{6}#[0-9A-F]{6}$/i);assert.ok(power>=30&&power<=75&&seats>=3000,name)
+ }
+ assert.equal(new Set(teamData.map(t=>t[0])).size,teamData.length,'no name twice')
+ assert.deepEqual(conts.map(c=>c.name),[MAIN,SECOND,SUPER,NORTH]);assert.deepEqual(cups90.slice(-4),conts,'after the cups of the countries')
+ assert.deepEqual(codes96('S'),{BR:18,AR:19,CO:22,CL:23});assert.deepEqual(codes96('N'),{US:20,MX:21})
+ const m=cup(MAIN),s=cup(SECOND),u=cup(SUPER),n=cup(NORTH)
+ assert.deepEqual([m.pool,m.play,m.legs,m.places,m.guests,m.year,m.tier],[{groups:8,size:4,rounds:6,take:2},[16,8,4,2],[2,2,2,1],{BR:7,AR:6,CO:3,CL:3},13,1,1])
+ assert.deepEqual([s.pool,s.play,s.legs,s.places,s.guests,s.year,s.tier,s.cross],[{groups:8,size:4,rounds:6,take:1},[16,16,8,4,2],[2,2,2,2,1],{BR:6,AR:6,CO:3,CL:3},14,1,2,MAIN])
+ assert.deepEqual([u.play,u.legs,u.year,u.tier,u.home],[[2],[2],1,3,1]);assert.deepEqual([n.play,n.legs,n.places,n.guests,n.byes,n.year,n.home],[[22,16,8,4,2],[2,2,2,2,1],{MX:9,US:7},11,5,undefined,1])
+ for(const c of [m,s])assert.equal(Object.values(c.places).reduce((a,b)=>a+b,0)+c.guests,32,c.name)
+ assert.equal(Object.values(n.places).reduce((a,b)=>a+b,0)+n.guests,27)
+ for(const c of conts){
+  const rounds=(c.pool?.rounds||0)+c.legs.reduce((a,b)=>a+b,0);assert.equal(c.dates.length,rounds,c.name);assert.equal(new Set(c.dates).size,rounds)
+  // No day in a window of the national teams, none of a league (0 and 5), of a cup of a country (6) or of play-offs (2, 8).
+  for(const d of c.dates){assert.equal(clear83(d),d,c.name+' '+d);assert.ok([3,7].includes(d%10),c.name+' '+d)}
+  assert.equal(c.land,undefined,'no country owns it');assert.ok(c.need>=18)
+ }
+ // The groups from April to May, the ladder from the end of July, the finals one match in November, a week apart.
+ for(const c of [m,s]){assert.deepEqual(c.dates.slice(0,6),[403,413,423,433,453,473]);assert.ok(c.dates.slice(6).every((d,i,a)=>d<230&&(!i||d>a[i-1])),c.name);assert.equal(c.finals.length,6)}
+ assert.deepEqual([s.dates.slice(6,8),s.dates.at(-1),m.dates.at(-1)],[[3,7],183,193])
+ // Nobody can play in both on one day after the groups: the thirds of the main cup are out of it by then.
+ assert.deepEqual(u.dates,[323,333]);assert.ok(n.dates[0]>290&&n.dates.at(-1)>480&&n.dates.at(-1)<500,'February to the first days of June')
+ // The names are in every language, and none of them is a real one.
+ const text=String(words44)
+ for(const c of conts){const [name,where]=c.name.split(' · ');assert.ok(text.includes('\n'+name+'|'),name);assert.ok(text.includes('\n'+where+'|'));assert.doesNotMatch(c.name,/Libertadores|Sudamericana|Recopa|Champions|CONMEBOL|CONCACAF|Copa/i)}
+ for(const c of [m,s])for(const [city] of c.finals)assert.ok(cities88.includes(city))
+})
+test('C2: an older world has neither the guests nor these cups',()=>{
+ for(const stage of [1,2]){
+  const out=execFileSync(process.execPath,['--input-type=module','-e',`globalThis.LANDS90=${stage}
+const {cups90,newClubs90,guests96}=await import(${json(new URL('lands90.mjs',import.meta.url).href)}),{teamData}=await import(${json(new URL('world.mjs',import.meta.url).href)})
+process.stdout.write(JSON.stringify([cups90.filter(c=>c.zone).length,newClubs90.filter(c=>typeof c[3]==='string').length,guests96('S').length+guests96('N').length,teamData.filter(t=>t[6]).length]))`],{env:{...process.env,NODE_OPTIONS:''}}).toString()
+  assert.equal(out,'[0,0,0,0]','stage '+stage)
+ }
+})
+// The table of a group counted by hand: [id, points, goal difference, goals], the best first.
+function table(ids,games){
+ const t=new Map(ids.map(id=>[id,[id,0,0,0]]))
+ for(const [a,b,x,y] of games){const l=t.get(a),r=t.get(b);if(!l||!r)continue;l[2]+=x-y;r[2]+=y-x;l[3]+=x;r[3]+=y;if(x>y)l[1]+=3;else if(x<y)r[1]+=3;else{l[1]++;r[1]++}}
+ return [...t.values()].sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3])
+}
+// One cup of the south or of the north, whatever its state.
+function look(w,e,at){
+ const c=cup(e.name),pool=c.pool,size=pool?32:c.tier===3?2:27
+ assert.equal(e.kind,'cup',at);assert.equal(e.cont96,c.tier);assert.equal(e.zone96,c.zone);assert.equal(e.ids.length,size,at);assert.equal(new Set(e.ids).size,size,at)
+ assert.ok(!e.ids.some(reserve90),at+' no second team');assert.deepEqual(e.play90,c.play);assert.deepEqual(e.legs95,c.legs)
+ const guests=c.zone==='S'?south:north
+ for(const id of e.ids)assert.ok(guests.has(id)||Object.values(codes96(c.zone)).includes(lands.indexOf(landOf(id))),at+' '+team(id)+' is from this continent')
+ let k=0,after=new Set(e.ids)
+ if(pool){
+  const groups=groups84(e);assert.equal(groups.length,8,at);for(const ids of groups)assert.equal(ids.length,4)
+  // Pots by strength do not put three clubs of one country together.
+  for(const ids of groups)assert.ok(Math.max(...Object.values(byLand(ids)))<=2,at+' '+ids.map(team))
+  const done=Math.min(e.round,6);k=done*16
+  for(let r=0;r<done;r++)for(const [a,b] of e.games.slice(r*16,r*16+16))assert.equal(groups.findIndex(ids=>ids.includes(a)),groups.findIndex(ids=>ids.includes(b)),at)
+  if(e.round<6){assert.equal(ladder90(e).length,0);return}
+  for(const ids of groups)for(const a of ids)for(const b of ids)if(a!==b)assert.equal(count(e.games.slice(0,96),x=>x[0]===a&&x[1]===b),1,at+' home and away')
+  assert.equal(e.games96,96,at)
+  const tables=groups.map(ids=>table(ids,e.games.slice(0,96)))
+  for(const [i,ids] of groups.entries())assert.deepEqual(standings(e).filter(id=>ids.includes(id)).map(id=>e.table[id][0]),tables[i].map(x=>x[1]),at+' points of group '+i)
+  const first=e.games.slice(96,96+c.play[0]/2)
+  if(c.tier===1){
+   // The first two go on; a winner of a group is away first, against the second of another group.
+   after=new Set(tables.flatMap(t=>[t[0][0],t[1][0]]))
+   if(first.length)for(const [a,b] of first){const ga=groups.findIndex(ids=>ids.includes(a)),gb=groups.findIndex(ids=>ids.includes(b));assert.notEqual(ga,gb,at);assert.equal(tables[gb][0][1],e.table[b][0],at+' the winner of a group is at home in the return')}
+  }else{
+   // The winners wait for the last sixteen. The seconds meet the thirds of the main cup of that year, who are at home first.
+   const main=w.events.find(x=>x.name===MAIN&&x.year96===e.year96);assert.ok(main,at)
+   if(main.round>=6){
+    const thirds=groups84(main).map(ids=>standings(main).filter(id=>ids.includes(id))[2])
+    assert.deepEqual([...e.more96].sort(),thirds.slice().sort(),at+' the thirds of the main cup');assert.ok(!e.more96.some(id=>e.ids.includes(id)))
+    const seconds=tables.map(t=>t[1][0]),winners=tables.map(t=>t[0][0])
+    for(const [i,t] of tables.entries()){assert.equal(e.table[seconds[i]][0],t[1][1]);assert.equal(e.table[winners[i]][0],t[0][1])}
+    after=new Set([...e.more96,...tables.flatMap(t=>[t[0][0],t[1][0]])])
+    if(first.length){
+     assert.equal(first.length,8);for(const [a,b] of first){assert.ok(e.more96.includes(a),at+' a third is at home first');assert.ok(!e.more96.includes(b)&&!winners.includes(b)&&e.ids.includes(b),at)}
+     assert.ok(!first.flat().slice(0,2).some(id=>winners.includes(id)))
+    }
+    // The last sixteen: a winner of a group against a club that came through, and at home in the return.
+    const next=e.games.slice(96+16,96+16+8)
+    if(next.length)for(const [a,b] of next){assert.ok(winners.includes(b),at+' '+team(b));assert.ok(!winners.includes(a),at)}
+   }
+  }
+ }else if(c.byes){
+  // Five wait: the best of the countries with leagues and the best guest. The other 22 play the first round.
+  const byes=e.ids.slice(-5),first=e.games.slice(0,11);assert.equal(count(byes,id=>north.has(id)),1,at);assert.ok(byes.some(id=>landOf(id)==='Meksyk')&&byes.some(id=>['USA','Kanada'].includes(landOf(id))),at)
+  for(const x of first)for(const id of x.slice(0,2))assert.ok(!byes.includes(id),at+' '+team(id)+' waits')
+  if(e.round>2)for(const id of byes)assert.ok(e.games.slice(22,30).some(x=>x.includes(id)),at+' '+team(id)+' comes in with the last sixteen')
+ }
+ // The ladder: every round has the clubs it should, a return has the pairs of the first match turned.
+ const from=pool?6:0,alive=after
+ c.play.forEach((m,s)=>{
+  for(let leg=0;leg<c.legs[s];leg++){
+   const r=from+c.legs.slice(0,s).reduce((a,b)=>a+b,0)+leg;if(r>=e.round)return
+   assert.deepEqual(step90(e,r),{step:s,leg,legs:c.legs[s]},at)
+   const round=e.games.slice(k,k+m/2);k+=m/2;assert.equal(round.length,m/2,at+' step '+s);assert.equal(new Set(round.flatMap(x=>x.slice(0,2))).size,m,at+' step '+s)
+   for(const x of round)for(const id of x.slice(0,2))assert.ok(alive.has(id),at+' out already '+team(id))
+   if(leg){const before=e.games.slice(k-m,k-m/2);round.forEach(([a,b],i)=>assert.deepEqual([a,b],[before[i][1],before[i][0]],at+' return'))}
+   if(leg===c.legs[s]-1)for(const [i,x] of round.entries()){
+    const [a,b,p,q,pens]=x,was=leg?e.games[k-m+i]:null,diff=p-q+(was?was[3]-was[2]:0),winner=pens??(diff>0?a:b)
+    if(pens==null)assert.notEqual(diff,0,at+' level');else assert.equal(diff,0,at+' penalties')
+    alive.delete(winner===a?b:a)
+   }
+  }
+ })
+ assert.equal(k,e.games.length,at+' games')
+ if(e.winner!=null){
+  // The main cup ends after 13 rounds and 125 matches, the second after 15 and 141, the north after 9 and 51.
+  assert.deepEqual([e.round,e.games.length],{[MAIN]:[13,125],[SECOND]:[15,141],[SUPER]:[2,2],[NORTH]:[9,51]}[e.name],at)
+  const left=[...alive].filter(id=>pool?e.games.slice(96).some(x=>x.includes(id)):true)
+  assert.ok(left.includes(e.winner),at);assert.ok(e.games.at(-1).slice(0,2).includes(e.winner),at)
+  const list=ladder90(e);assert.match(list[0][0],/^Finał/,at)
+  if(e.name===SECOND)assert.ok(list.some(x=>/^Baraż o 1\/8 finału · Pierwszy mecz$/.test(x[0]))&&list.some(x=>/^1\/8 finału · Rewanż$/.test(x[0])),list.map(x=>x[0]).join())
+  if(e.name===NORTH)assert.ok(list.some(x=>/^Pierwsza runda · Rewanż$/.test(x[0]))&&list.some(x=>/^1\/8 finału/.test(x[0])),list.map(x=>x[0]).join())
+ }
+}
+test('C2: a new career finds the cups of both continents, whatever the seed',()=>{
+ for(let seed=1;seed<=12;seed++){
+  const c=begin(g,{seed,origin:land(['BR','AR','US','MX','CO','CL'][seed%6])}),w=c.world,now=w.events.filter(e=>e.cont96)
+  assert.deepEqual(now.map(e=>e.name),[MAIN,SECOND,NORTH],'seed '+seed)
+  const [m,s,n]=now
+  // The spring of the year that runs was played in silence: the groups are over, the ladder waits for the autumn.
+  for(const e of [m,s]){
+   // (The play-off of the second cup is in the first days of August, before the player's first match.)
+   assert.equal(e.year96,2026);assert.ok(e===m?e.round===6:e.round>=6&&e.round<=8,e.name+' '+e.round);assert.equal(e.winner,undefined);look(w,e,'seed '+seed+' '+e.name)
+   const i=w.events.indexOf(e);assert.deepEqual(w.calendar.filter(x=>x[1]===i).map(x=>x[0]),cup(e.name).dates.slice(e.round),e.name)
+  }
+  assert.equal(n.round,0);assert.deepEqual(w.calendar.filter(x=>x[1]===w.events.indexOf(n)).map(x=>x[0]),cup(NORTH).dates);look(w,n,'seed '+seed+' north')
+  assert.ok(!m.ids.some(id=>s.ids.includes(id)),'nobody in both')
+  // Nothing is known of last year: the strongest clubs of every country, the main cup first.
+  assert.deepEqual(byLand(m.ids.filter(id=>!south.has(id))),{Brazylia:7,Argentyna:6,Kolumbia:3,Chile:3});assert.deepEqual(byLand(s.ids.filter(id=>!south.has(id))),{Brazylia:6,Argentyna:6,Kolumbia:3,Chile:3})
+  assert.equal(count(m.ids,id=>south.has(id)),13);assert.equal(count(s.ids,id=>south.has(id)),14)
+  for(const e of [m,s])for(const n of Object.values(byLand(e.ids.filter(id=>south.has(id)))))assert.ok(n>=2&&n<=4,'every country of the guests has its clubs in')
+  for(const name of ['Brazylia','Argentyna','Kolumbia','Chile']){
+   const d=top90(lands.indexOf(name)),of=e=>e.ids.filter(id=>landOf(id)===name),weak=Math.min(...of(m).map(id=>w.power[id]))
+   assert.ok(of(m).every(id=>w.divisions[d].includes(id)),name+' from the first level');assert.ok(of(s).every(id=>w.power[id]<=weak),name+' the best in the main cup')
+   assert.ok(w.divisions[d].filter(id=>!reserve90(id)&&!m.ids.includes(id)&&!s.ids.includes(id)).every(id=>w.power[id]<=Math.min(...of(s).map(id=>w.power[id]))),name+' the next in the second')
+  }
+  assert.deepEqual(byLand(n.ids.filter(id=>!north.has(id)&&landOf(id)==='Meksyk')),{Meksyk:9});assert.equal(count(n.ids,id=>!north.has(id)&&landOf(id)!=='Meksyk'),7);assert.equal(count(n.ids,id=>north.has(id)),11)
+  assert.ok(n.ids.some(id=>cup('Puchar kraju · USA').out.includes(id)),'a club of Canada from the league of the USA')
+  // Every guest has an eleven and a strength, and the names of its men are of its language.
+  for(const id of [...south,...north]){assert.equal(w.rosters[id].length,11);assert.equal(w.power[id],clubs90[id-firstClub90][4])}
+  // Nothing of the quiet spring is news.
+  assert.ok(!c.log.some(t=>/Puchar/.test(t)),c.log.join())
+ }
+})
+// A game season seen at its end: the cups that closed in it and those that began.
+function watch(seen,state){
+ return (name,c)=>{
+  const w=c.world
+  if(name==='match'){
+   const f=upcoming(c),t=f.t
+   if(t.cont96){
+    seen.add('played '+t.name.split(' · ')[0])
+    if(t.pool96&&t.round<t.phase){assert.match(f.stage,/^Faza grupowa \d$/);seen.add('group match')}
+    if(t.round>=t.phase&&t.pairs.length===1&&t.alive.length===2&&t.cont96<3){
+     // The finals of the south are on neutral ground, in a town of the list; the north ends at a finalist's.
+     assert.equal(final88(t),!cup(t.name).home,t.name);assert.equal(!!f.neutral88,!cup(t.name).home)
+     if(f.neutral88){const a=arena88(t,c.season,[team(f.me),team(f.opponent)]);assert.ok(cup(t.name).finals.some(v=>v[0]===a.city),a.city)}
+     seen.add('final '+t.name.split(' · ')[0])
+    }
+   }
+   return
+  }
+  if(name!=='end')return
+  const find=(x,year)=>w.events.filter(e=>e.name===x&&e.year96===year)
+  for(const x of [MAIN,SECOND]){
+   const all=w.events.filter(e=>e.name===x),[done]=find(x,2025+c.season),[open]=find(x,2026+c.season)
+   assert.equal(all.length,2,x+' '+c.season);assert.ok(done.winner!=null,x+' '+c.season);assert.equal(open.winner,undefined);assert.equal(open.round,6,x)
+   look(w,done,'season '+c.season+' '+x);look(w,open,'season '+c.season+' '+x+' open')
+   const rows=w.history.at(-1).history.filter(r=>r[0]===x);assert.equal(rows.length,1,x);assert.equal(rows[0][1],done.winner,x)
+   // The cup is an honour of the player only when his club won it (and he played in it: the rule of every cup).
+   if(done.winner===w.me)seen.add('won');else assert.ok(!c.archive.at(-1).honors.includes(x),x)
+  }
+  const [m0]=find(MAIN,2025+c.season),[s0]=find(SECOND,2025+c.season),[m1]=find(MAIN,2026+c.season),[s1]=find(SECOND,2026+c.season)
+  assert.ok(!m1.ids.some(id=>s1.ids.includes(id)),'nobody in both')
+  // The winners of both cups play the main one of the next year, whatever their league says.
+  assert.ok(m1.ids.includes(m0.winner)&&m1.ids.includes(s0.winner),'the holders are in')
+  // The two of them meet in February, over two matches, the winner of the second cup at home first.
+  const sup=w.events.find(e=>e.name===SUPER)
+  if(m0.winner===s0.winner)assert.equal(sup,undefined)
+  else{assert.equal(sup.year96,2026+c.season);assert.deepEqual(sup.ids,[s0.winner,m0.winner]);assert.equal(sup.games.length,2);assert.deepEqual(sup.games[0].slice(0,2),[s0.winner,m0.winner]);assert.ok(sup.ids.includes(sup.winner));look(w,sup,'season '+c.season+' super')}
+  // Who plays the cups of the year that began: the champions of the year that ended and the best of its table.
+  for(const [code,n] of Object.entries(codes96('S'))){
+   const d=top90(n),old=w.events.find(e=>e.closed95===d);assert.ok(old,'the closed year of '+code)
+   const order=final96(old),champs=old.rule90?.crown&&crowns96(old).length?crowns96(old):[order[0]],mine=m1.ids.filter(id=>lands.indexOf(landOf(id))===n),theirs=s1.ids.filter(id=>lands.indexOf(landOf(id))===n)
+   for(const id of champs)assert.ok(m1.ids.includes(id),code+' the champion '+team(id))
+      assert.ok(mine.length>=cup(MAIN).places[code]&&mine.length<=cup(MAIN).places[code]+2,code+' '+mine.length);assert.equal(theirs.length,cup(SECOND).places[code],code)
+   // A holder and the winner of a cup of the country can come from a lower level, as in life; nobody else.
+   const cups=cups90.filter(x=>x.land===n).map(x=>w.events.findLast(e=>e.name===x.name&&e.winner!=null)?.winner)
+   for(const id of [...mine,...theirs])assert.ok(old.ids.includes(id)||cups.includes(id)||id===m0.winner||id===s0.winner,code+' '+team(id)+' played the first level last year')
+   // Whoever is in the main cup by the table stands above everybody of the second cup who is there by the table.
+   const byTable=ids=>ids.filter(id=>old.ids.includes(id)&&!champs.includes(id)&&!cups.includes(id)&&id!==m0.winner&&id!==s0.winner)
+   if(byTable(mine).length&&byTable(theirs).length)assert.ok(Math.max(...byTable(mine).map(id=>order.indexOf(id)))<Math.min(...byTable(theirs).map(id=>order.indexOf(id))),code+' the table')
+   // The winner of the cup of Brazil and of Argentina and of the league cup of Chile plays the main cup. The cup of
+   // Colombia and of Chile gives a place in the second one, unless the league gave its winner the main cup.
+   const won=cups[code==='CL'?1:0],low=['CO','CL'].includes(code)&&cups[0]
+   if(code!=='CO'&&won!=null&&!reserve90(won))assert.ok(m1.ids.includes(won),code+' the cup winner '+team(won))
+   if(low!=null&&low!==false&&!reserve90(low))assert.ok(m1.ids.includes(low)||s1.ids.includes(low),code+' the cup winner '+team(low))
+  }
+  assert.equal(count(m1.ids,id=>south.has(id))+count(m1.ids,id=>!south.has(id)),32)
+  // The north: one cup a season, with the clubs of the league year before it.
+  const nc=w.events.filter(e=>e.name===NORTH);assert.equal(nc.length,1);assert.ok(nc[0].winner!=null,'north '+c.season);look(w,nc[0],'season '+c.season+' north')
+  assert.equal(w.history.at(-1).history.filter(r=>r[0]===NORTH)[0][1],nc[0].winner)
+  if(state.mx){
+   const mx=nc[0].ids.filter(id=>landOf(id)==='Meksyk'&&!north.has(id));assert.deepEqual(mx.slice().sort(),state.mx.slice().sort(),'the nine of Mexico: both champions and the table');assert.ok(nc[0].ids.includes(state.us),'the champion of the USA')
+  }
+  const MX=w.events[top90(land('MX'))],US=w.events[top90(land('US'))]
+  state.mx=[...new Set([...crowns96(MX),...final96(MX)])].slice(0,9);state.us=crowns96(US).at(-1)??final96(US)[0]
+  seen.add('year '+c.season)
+ }
+}
+// Four years in a row from every country, with the checker of the whole world.
+const careers=[['BR',61],['AR',62],['US',63],['MX',64],['CO',65],['CL',66]]
+careers.forEach(([code,seed],i)=>{
+ if(i%parts!==part-1)return
+ test('C2: four seasons from '+code+' with seed '+seed,()=>{
+  const wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{})
+  play(g,{seed,origin:land(code),nationality:3,seasons:4},(name,c)=>{see(name,c);mineToo(name,c)})
+  assert.deepEqual([...new Set(wrong)],[]);for(const k of [1,2,3,4])assert.ok(seen.has('year '+k),'year '+k)
+ })
+})
+// The player himself in these cups. Seeds found by trying: the bot's club has to be good enough in the right year.
+// BR 16: four matches of a group of the second cup. BR 32: he moves north and plays its cup from the last sixteen
+// to the final at a finalist's ground. US 32: the cup of the north from the first round on. MX 38: he moves south, plays the two
+// matches of the winners and six of a group of the main cup.
+const inside=[['BR',16,4,'climb',['group match','played Puchar Dwóch Oceanów']],['BR',32,4,'climb',['final Wielki Puchar Północy']],['US',32,3,'climb',['played Wielki Puchar Północy']],['MX',38,3,undefined,['played Superpuchar Południa','group match']]]
+inside.forEach(([code,seed,seasons,style,want],i)=>{
+ if((i+1)%parts!==part-1&&parts>1)return
+ test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{
+  const wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{}),stages=[];let saved=0
+  play(g,{seed,origin:land(code),nationality:3,seasons,...(style?{style}:{})},(name,c)=>{
+   see(name,c);mineToo(name,c)
+   if(name!=='match')return
+   const f=upcoming(c),t=f.t;if(!t.cont96)return
+   stages.push(f.stage)
+   // The hub never takes them for a cup of Europe, and the rival is of this continent.
+   assert.notEqual(t.kind,'world');assert.ok(t.ids.includes(f.opponent)||t.more96?.includes(f.opponent),team(f.opponent))
+   // Saved in the middle of a running cup and read again, the career goes on to the letter, packed or plain.
+   if(saved++)return
+   const text=json(c)
+   for(const make of [write90,json])assert.ok(json(read90(make(JSON.parse(text))))===text,make.name)
+   const run=t=>{begin(g,{seed:3});const x=read90(t),o=options({seed,...(style?{style}:{})});for(let n=0;n<45&&x.season===c.season;n++)step(g,x,o);return json(x)}
+   const a=run(text),b=run(write90(JSON.parse(text)));assert.ok(a===b,'the same course');assert.notEqual(a,text)
+   const after=JSON.parse(a),e=after.world.events.find(x=>x.name===t.name&&x.year96===t.year96);assert.ok(after.season>c.season||e.round>t.round,'the cup went on')
+  })
+  assert.deepEqual([...new Set(wrong)],[]);assert.equal(saved>0,true);for(const k of want)assert.ok(seen.has(k),k+' / '+[...seen].join()+' / '+stages.join())
+ })
+})
+// A career of an older game, begun by the game itself with fewer countries.
+const old=(stage,o)=>JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',`globalThis.LANDS90=${stage}
+const {load,play}=await import(${json(new URL('bot90.mjs',import.meta.url).href)}),g=await load(${json(here)});let n=0
+class Stop extends Error{}
+try{play(g,{seed:7,seasons:3,...${json(o)}},(name,c)=>{if(name==='match'&&c.season===2&&++n===20){process.stdout.write(JSON.stringify(c));throw new Stop()}})}catch(e){if(!(e instanceof Stop))throw e}`],{maxBuffer:1e8,env:{...process.env,NODE_OPTIONS:''}}).toString())
+;[[0,{origin:1},21],[1,{origin:6},27],[2,{origin:14},64]].forEach(([stage,o,size],i)=>{
+ if((i+2)%parts!==part-1&&parts>1)return
+ test('C2: a career with '+size+' leagues ends its season without these cups and finds them in the summer',()=>{
+  const c=old(stage,o),wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{});let joined=0
+  if(stage===2)c.world.version=5
+  assert.equal(c.world.divisions.length,size);assert.ok(!c.world.events.some(e=>e.cont96));assert.equal(c.world.rosters[1707],undefined)
+  play(g,{career:c,seed:7,seasons:3},(name,c)=>{
+   const w=c.world;see(name,c)
+   if(c.season===2){assert.ok(!w.events.some(e=>e.cont96),'not in the season that runs');return}
+   if(name==='season'&&c.season===3){
+    joined++;assert.equal(w.divisions.length,85);assert.equal(w.version,world90)
+    // The year that runs has its groups played, the cup of the north is whole before him.
+    assert.deepEqual(w.events.filter(e=>e.cont96).map(e=>[e.name,e.year96,e.round>=6]),[[MAIN,2028,true],[SECOND,2028,true],[NORTH,undefined,false]])
+    for(const id of [...south,...north]){assert.equal(w.rosters[id].length,11);assert.equal(w.power[id],clubs90[id-firstClub90][4])}
+   }
+   mineToo(name,c)
+  })
+  assert.equal(joined,1);assert.deepEqual([...new Set(wrong)],[]);assert.ok(seen.has('year 3')&&seen.has('year 4'),[...seen].join())
+ })
+})

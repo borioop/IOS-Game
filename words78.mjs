@@ -7096,6 +7096,14 @@ Jugáis en el grupo de ascenso. Cada club disputa doce partidos más.
 Jugáis en el grupo inferior. Cada club disputa doce partidos más.
 Tu equipo entra en dieciseisavos de final
 Tu equipo entra en la próxima ronda.
+Gran Copa del Sur
+Copa de los Dos Océanos
+Supercopa del Sur
+Gran Copa del Norte
+Repesca de octavos de final
+Primera ronda
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14294,6 +14302,14 @@ Vocês estão no grupo do acesso. Cada clube joga mais doze partidas.
 Vocês estão no grupo de baixo. Cada clube joga mais doze partidas.
 Seu time entra nos 16 avos de final
 Seu time entra na próxima fase.
+Grande Copa Austral
+Copa dos Dois Oceanos
+Supercopa Austral
+Grande Copa Boreal
+Repescagem das oitavas de final
+Primeira fase
+Rio de Janeiro
+Brasília
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21487,6 +21503,14 @@ Ihr spielt in der Aufstiegsgruppe. Jeder Klub bestreitet noch zwölf Spiele.
 Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.
 Ihr steigt im Sechzehntelfinale ein
 Ihr steigt in der nächsten Runde ein.
+Großer Südpokal
+Zwei-Ozeane-Pokal
+Südlicher Superpokal
+Großer Nordpokal
+Play-off ums Achtelfinale
+Erste Runde
+Rio de Janeiro
+Brasília
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28693,6 +28717,14 @@ Vous jouez dans le groupe de montée. Chaque club dispute encore douze matchs.
 Vous jouez dans le groupe du bas. Chaque club dispute encore douze matchs.
 Vous entrez en lice en 16es de finale
 Vous entrez en lice au tour suivant.
+Grande Coupe du Sud
+Coupe des Deux Océans
+Supercoupe du Sud
+Grande Coupe du Nord
+Barrage des 8es de finale
+Premier tour
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35907,6 +35939,14 @@ Giocate nel girone promozione. Ogni club gioca altre dodici partite.
 Giocate nel girone inferiore. Ogni club gioca altre dodici partite.
 Entrate in gioco ai sedicesimi di finale
 Giocate dal prossimo turno.
+Grande Coppa del Sud
+Coppa dei Due Oceani
+Supercoppa del Sud
+Grande Coppa del Nord
+Spareggio per gli ottavi di finale
+Primo turno
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43101,6 +43141,14 @@ Jullie spelen in de promotiegroep. Elke club speelt nog twaalf wedstrijden.
 Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.
 Jullie stromen in bij de zestiende finales
 Jullie stromen in de volgende ronde in.
+Grote Zuidbeker
+Twee-Oceanenbeker
+Zuidelijke Supercup
+Grote Noordbeker
+Play-off voor de achtste finales
+Eerste ronde
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50367,6 +50415,14 @@ Yükselme grubundasınız. Her kulüp on iki maç daha oynayacak.
 Alt gruptasınız. Her kulüp on iki maç daha oynayacak.
 Kupaya son 32 turunda giriyorsunuz
 Kupaya bir sonraki turda giriyorsunuz.
+Büyük Güney Kupası
+İki Okyanus Kupası
+Güney Süper Kupası
+Büyük Kuzey Kupası
+Son 16 play-off'u
+Birinci tur
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57732,6 +57788,14 @@ Kalian bermain di grup promosi. Setiap klub memainkan dua belas laga lagi.
 Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.
 Kalian mulai dari 1/16 final
 Kalian mulai dari babak berikutnya.
+Piala Agung Selatan
+Piala Dua Samudra
+Piala Super Selatan
+Piala Agung Utara
+Play-off 1/8 final
+Babak pertama
+Rio de Janeiro
+Brasilia
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

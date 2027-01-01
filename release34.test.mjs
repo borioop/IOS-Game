@@ -49,7 +49,8 @@ test('the pages of the app are light and every image they name is there',()=>{
  for(const f of ['index.html','match.html']){
   const html=text(f)
   // Stage 3 C1: 3 thousand letters more for cups by calendar year and cups with groups.
-  assert.ok(html.length-(f==='index.html'?words:0)<1.91e6,f+' '+html.length)
+  // Stage 3 C2: 13 thousand letters more for 46 guest clubs, four cups of the two continents and their rules.
+  assert.ok(html.length-(f==='index.html'?words:0)<1.92e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

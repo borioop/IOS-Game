@@ -12,7 +12,8 @@ import {write90,read90} from './save90.mjs'
 const here=new URL('.',import.meta.url).pathname,g=await load(here),json=JSON.stringify
 const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),level=(w,id)=>leagues[w.divisions.findIndex(ids=>ids.includes(id))][2]
-const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18),spring=c=>c.dates.filter(d=>d>230).length
+const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18&&!c.zone),spring=c=>c.dates.filter(d=>d>230).length
+// Stage 3C2: the cups of the continents stand in cups90 as well (zone); lands96e.test.mjs looks at them, this file at the cups of the countries.
 const BR='Puchar kraju · Brazylia',AR='Puchar kraju · Argentyna',US='Puchar kraju · USA',CO='Puchar kraju · Kolumbia',CL='Puchar kraju · Chile',CLL='Puchar ligi · Chile'
 // The table of some matches, counted by hand: points, goals, goals against.
 const count=(ids,games)=>{
@@ -109,7 +110,7 @@ function look(w,e,label){
 }
 test('C1: a new career finds the spring of every cup played, whatever the seed',()=>{
  for(let seed=1;seed<=14;seed++){
-  const c=begin(g,{seed,origin:land(['BR','AR','US','MX','CO','CL'][seed%6])}),w=c.world,now=w.events.filter(e=>e.year96)
+  const c=begin(g,{seed,origin:land(['BR','AR','US','MX','CO','CL'][seed%6])}),w=c.world,now=w.events.filter(e=>e.year96&&!e.cont96)
   assert.deepEqual(now.map(e=>e.name),mine.map(c=>c.name),'seed '+seed);assert.ok(!w.events.some(e=>/Meksyk$/.test(e.name)&&e.kind==='cup'))
   for(const e of now){
    const x=cup(e.name);assert.equal(e.year96,2026);assert.equal(e.round,spring(x),e.name);assert.equal(e.winner,undefined)
@@ -158,7 +159,8 @@ function watch(seen){
  }
 }
 // The last column: the player's club is known to play its cup in this career (a bot may leave the country).
-const careers=[['BR',8,1],['AR',9,1],['US',10,1],['CO',11,1],['CL',12],['MX',13],['CL',14],['BR',15]]
+// (Phase C2 moved the courses: Colombia has seed 20 now, 11 before, to see a match of its cup.)
+const careers=[['BR',8,1],['AR',9,1],['US',10,1],['CO',20,1],['CL',12],['MX',13],['CL',14],['BR',15]]
 careers.forEach(([code,seed,plays],i)=>{
  if(i%parts!==part-1)return
  test('C1: three seasons from '+code+' with seed '+seed,()=>{
@@ -169,26 +171,29 @@ careers.forEach(([code,seed,plays],i)=>{
   if(plays){const own=lands[land(code)];assert.ok(seen.has('played '+own+' autumn')||seen.has('played '+own+' spring'),'a match of the cup of '+own+' / '+[...seen].join())}
  })
 })
-// Seed 32 from the USA: in the third summer the player's club is among the last eight of the cup that began in
+// (Phase C2: the cups of the continents take random numbers of their own, so the courses moved. It was seed 32 with a
+// bot that climbs; among 130 such seeds none has its club in that cup now, so the bot is one that stays: seed 2.)
+// Seed 2 from the USA: in the third summer the player's club is among the last eight of the cup that began in
 // the spring. The career is saved before the first match, read again and played on: quarter-final, semi-final, final.
 if(part===1)test('C1: a career saved in the summer with its club in a running cup goes on to the letter',()=>{
  let found=null
- try{play(g,{seed:32,origin:land('US'),nationality:3,seasons:3,style:'climb'},(name,c)=>{if(name==='match'&&c.season===3){found=JSON.parse(json(c));throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
- const text=json(found),open=found.world.events.filter(e=>e.year96&&e.winner==null),me=found.world.me
+ try{play(g,{seed:2,origin:land('US'),nationality:3,seasons:3,style:'stay'},(name,c)=>{if(name==='match'&&c.season===3){found=JSON.parse(json(c));throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
+ const text=json(found),open=found.world.events.filter(e=>e.year96&&e.winner==null&&!e.cont96),me=found.world.me
  assert.deepEqual(open.map(e=>e.name),mine.map(x=>x.name));assert.ok(open.every(e=>e.year96===2028&&e.round===spring(cup(e.name))))
  assert.ok(open.find(e=>e.name===US).alive.includes(me),'the club is still in the cup')
  for(const make of [write90,json])assert.ok(json(read90(make(found)))===text,make.name)
  const left=c=>c.world.events.some(e=>e.year96===2028&&e.winner==null),stages=[]
- const run=(t,note)=>{begin(g,{seed:3});const c=read90(t),o=options({seed:32,style:'climb'});for(let i=0;i<70&&c.season===3&&left(c);i++){const f=upcoming(c);if(note&&f.t.name===US)stages.push(f.t.round+' '+f.stage+(f.t.pairs.length===1?' '+final88(f.t):''));step(g,c,o)}return c}
+ const run=(t,note)=>{begin(g,{seed:3});const c=read90(t),o=options({seed:2,style:'stay'});for(let i=0;i<70&&c.season===3&&left(c);i++){const f=upcoming(c);if(note&&f.t.name===US)stages.push(f.t.round+' '+f.stage+(f.t.pairs.length===1?' '+final88(f.t):''));step(g,c,o)}return c}
  const a=run(text,1),b=run(write90(found));assert.ok(json(a)===json(b));assert.notEqual(json(a),text)
  // The cups went on with the matches of the autumn and found their winners; the player's next cup match was the quarter-final.
  assert.equal(a.season,3);assert.match(stages[0],/^5 /,stages.join());assert.ok(stages.length>=1&&stages.length<=3)
  for(const x of mine){const e=a.world.events.find(e=>e.name===x.name&&e.year96===2028);assert.ok(e.winner!=null,x.name);look(a.world,e,'after the summer')}
 })
-// Seed 53 from Colombia: the player is lent to a club of Chile and plays the groups of its cup.
+// Seed 16 from Chile: the player's club plays the groups of its cup. (Phase C2 moved the courses: before it was
+// seed 53 from Colombia, on loan in Chile.)
 if(part===2)test('C1: the groups of a cup from the inside',()=>{
  const seen=new Set(),stages=[]
- play(g,{seed:53,origin:land('CO'),nationality:3,seasons:1,style:'climb'},(name,c)=>{
+ play(g,{seed:16,origin:land('CL'),nationality:3,seasons:1,style:'climb'},(name,c)=>{
   watch(seen)(name,c)
   if(name==='match'){const f=upcoming(c);if(f.t.name===CL){stages.push(f.stage);assert.ok(groups84(f.t).some(ids=>ids.includes(c.world.me)&&(f.t.round>=3||ids.includes(f.opponent))),'a rival of the own group')}}
  })

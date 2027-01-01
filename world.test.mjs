@@ -117,12 +117,22 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!x.pool).length)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!x.pool&&!x.byes).length)
+  // Stage 3 C2: the cup of the north is no full ladder. Five of its 27 clubs wait in the 1/8, so it has 11 ties in
+  // round one, then 8, 4 and 2 of two legs and a final of one match: 51 matches, which the count above cannot see.
+  const north=w.events.filter(t=>t.byes96);assert.equal(north.length,1);assert.equal(north[0].ids.length,27);assert.equal(north[0].games.length,2*(11+8+4+2)+1);assert.ok(north[0].winner!=null)
   // Stage 3 C1: the cups of the calendar year end in the autumn (a new career finds their spring played); the two
   // of Chile have groups before the ladder, and the cups of the next year wait, begun, for the summer.
   const year=w.events.filter(t=>t.year96)
-  assert.equal(year.filter(t=>t.winner!=null).length,6);assert.equal(year.filter(t=>t.winner==null&&t.round>0).length,6)
-  assert.equal(year.filter(t=>t.pool96&&t.winner!=null&&t.games.length>t.ids.length-1).length,2)
+  // Stage 3 C2: two cups of the south join the six of the countries in both years, and the match of their two
+  // winners (two legs in February) is already played: 8 + 1 with a winner, 8 running, 4 with groups.
+  assert.equal(year.filter(t=>t.winner!=null).length,9);assert.equal(year.filter(t=>t.winner==null&&t.round>0).length,8)
+  assert.equal(year.filter(t=>t.pool96&&t.winner!=null&&t.games.length>t.ids.length-1).length,4)
+  // The main cup: 96 group matches, 16 + 8 + 4 of two legs, one final. The second one has 16 more: its seconds
+  // against the thirds of the main cup. The match of the winners is between exactly those two clubs.
+  const south=year.filter(t=>t.cont96&&t.winner!=null).sort((a,b)=>a.cont96-b.cont96)
+  assert.deepEqual(south.map(t=>t.games.length),[96+16+8+4+1,96+16+16+8+4+1,2]);assert.equal(south[1].more96.length,8)
+  assert.ok(south[1].more96.every(id=>south[0].ids.includes(id)&&!south[1].ids.includes(id)))
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)

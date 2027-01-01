@@ -7195,3 +7195,11 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Jullie sp
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.
 Zaczynacie od 1/16 finału|Jullie stromen in bij de zestiende finales
 Gracie od następnej rundy.|Jullie stromen in de volgende ronde in.
+Wielki Puchar Południa|Grote Zuidbeker
+Puchar Dwóch Oceanów|Twee-Oceanenbeker
+Superpuchar Południa|Zuidelijke Supercup
+Wielki Puchar Północy|Grote Noordbeker
+Baraż o 1/8 finału|Play-off voor de achtste finales
+Pierwsza runda|Eerste ronde
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasilia

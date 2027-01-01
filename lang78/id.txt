@@ -7196,3 +7196,11 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Kalian be
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.
 Zaczynacie od 1/16 finału|Kalian mulai dari 1/16 final
 Gracie od następnej rundy.|Kalian mulai dari babak berikutnya.
+Wielki Puchar Południa|Piala Agung Selatan
+Puchar Dwóch Oceanów|Piala Dua Samudra
+Superpuchar Południa|Piala Super Selatan
+Wielki Puchar Północy|Piala Agung Utara
+Baraż o 1/8 finału|Play-off 1/8 final
+Pierwsza runda|Babak pertama
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasilia

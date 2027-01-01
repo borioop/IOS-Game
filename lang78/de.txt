@@ -7137,3 +7137,11 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spiel
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.
 Zaczynacie od 1/16 finału|Ihr steigt im Sechzehntelfinale ein
 Gracie od następnej rundy.|Ihr steigt in der nächsten Runde ein.
+Wielki Puchar Południa|Großer Südpokal
+Puchar Dwóch Oceanów|Zwei-Ozeane-Pokal
+Superpuchar Południa|Südlicher Superpokal
+Wielki Puchar Północy|Großer Nordpokal
+Baraż o 1/8 finału|Play-off ums Achtelfinale
+Pierwsza runda|Erste Runde
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasília

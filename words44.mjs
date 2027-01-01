@@ -7097,4 +7097,12 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|You are i
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|You are in the lower group. Every club plays twelve more matches.
 Zaczynacie od 1/16 finału|You enter in the Round of 32
 Gracie od następnej rundy.|You enter in the next round.
+Wielki Puchar Południa|Grand Southern Cup
+Puchar Dwóch Oceanów|Twin Oceans Cup
+Superpuchar Południa|Southern Super Cup
+Wielki Puchar Północy|Grand Northern Cup
+Baraż o 1/8 finału|Round of 16 play-off
+Pierwsza runda|Round One
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasília
 `

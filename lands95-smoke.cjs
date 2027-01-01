@@ -31,7 +31,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.evaluate(()=>[...document.querySelectorAll('form .picker')].find(e=>e.nextElementSibling?.name==='origin').click())
   assert.equal(await p.locator('dialog .choices button').count(),lands.length);await shot('kraj');await p.keyboard.press('Escape')
   // Every league and every cup of the ten countries, once in autumn and once after the split.
-  const names=[...leagues.slice(27).map(l=>l[0]),...cups90.slice(2).filter(c=>!(c.from>1)).map(c=>c.name),'Liga Elity','Puchar Odkrywców']
+  // Stage 3 C2: the match of the two winners of the south has nobody to play it before the first finals.
+  const names=[...leagues.slice(27).map(l=>l[0]),...cups90.slice(2).filter(c=>!(c.from>1)&&!(c.zone&&c.tier===3)).map(c=>c.name),'Liga Elity','Puchar Odkrywców']
   for(const [when,c] of Object.entries({autumn:at.autumn,spring:at.spring})){
    await open(c);await p.tap('nav [data-id=club]');await tap('league');await p.waitForSelector('#boards .picker')
    const values=await p.evaluate(()=>[...document.querySelector('#boards select').options].map(o=>o.value)),index=n=>c.world.events.findIndex(e=>e.name===n)

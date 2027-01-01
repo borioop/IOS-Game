@@ -7125,3 +7125,11 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Giocate n
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Giocate nel girone inferiore. Ogni club gioca altre dodici partite.
 Zaczynacie od 1/16 finału|Entrate in gioco ai sedicesimi di finale
 Gracie od następnej rundy.|Giocate dal prossimo turno.
+Wielki Puchar Południa|Grande Coppa del Sud
+Puchar Dwóch Oceanów|Coppa dei Due Oceani
+Superpuchar Południa|Supercoppa del Sud
+Wielki Puchar Północy|Grande Coppa del Nord
+Baraż o 1/8 finału|Spareggio per gli ottavi di finale
+Pierwsza runda|Primo turno
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasilia

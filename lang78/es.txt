@@ -7133,3 +7133,11 @@ Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Jugáis e
 Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Jugáis en el grupo inferior. Cada club disputa doce partidos más.
 Zaczynacie od 1/16 finału|Tu equipo entra en dieciseisavos de final
 Gracie od następnej rundy.|Tu equipo entra en la próxima ronda.
+Wielki Puchar Południa|Gran Copa del Sur
+Puchar Dwóch Oceanów|Copa de los Dos Océanos
+Superpuchar Południa|Supercopa del Sur
+Wielki Puchar Północy|Gran Copa del Norte
+Baraż o 1/8 finału|Repesca de octavos de final
+Pierwsza runda|Primera ronda
+Rio de Janeiro|Rio de Janeiro
+Brasília|Brasilia

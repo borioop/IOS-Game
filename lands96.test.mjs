@@ -18,17 +18,18 @@ const codes=['BR','AR','US','MX','CO','CL'],first=18,land=code=>first+codes.inde
 const at=(code,level)=>leagues.flatMap((l,i)=>l[1]===land(code)&&l[2]===level?[i]:[])
 const run=(o,see2=()=>{})=>{const wrong=[],see=checker(g,t=>wrong.push(t)),{c}=play(g,{nationality:3,...o},(name,c)=>{see(name,c);see2(name,c)});assert.deepEqual([...new Set(wrong)],[],lands[o.origin]);return c}
 test('stage 3: the numbers that stand in every save',()=>{
- assert.equal(leagues.length,85);assert.equal(teamData.length,1707);assert.equal(clubsOf90().length,1466);assert.equal(world90,6)
+ // (Phase C2: 46 guest clubs of the cups of the continents stand after the clubs with a league: 1753, not 1707.)
+ assert.equal(leagues.length,85);assert.equal(teamData.length,1753);assert.equal(clubsOf90().length,1466);assert.equal(world90,6)
  assert.deepEqual(lands.slice(first),['Brazylia','Argentyna','USA','Meksyk','Kolumbia','Chile']);assert.deepEqual(codes.map(land).map(code90),codes)
  assert.deepEqual(steps96,[21,27,64,85])
  // Order inside a country: the third level (its groups), the second, the first.
  assert.deepEqual([64,66,67,71,73,74,77,78,81,82,84].map(d=>leagues[d][0]),['Liga Brazylijska 3','Liga Brazylijska 1','Liga Argentyńska 3 · 1','Liga Argentyńska 1','Liga Amerykańska 2','Liga Amerykańska 1','Liga Meksykańska 1','Liga Kolumbijska 3 · 1','Liga Kolumbijska 1','Liga Chilijska 3','Liga Chilijska 1'])
  assert.deepEqual(codes.map(c=>[1,2,3].map(l=>at(c,l).reduce((n,d)=>n+leagues[d][3].length,0))),[[20,20,24],[30,36,44],[30,24,18],[18,16,18],[20,16,28],[16,16,14]])
- assert.equal(new Set(teamData.map(t=>t[0])).size,1707)
+ assert.equal(new Set(teamData.map(t=>t[0])).size,1753)
  for(let d=64;d<85;d++)for(const id of leagues[d][3]){assert.equal(teamData[id][3],lands[leagues[d][1]]);assert.ok(info({power:[]},id).capacity>=300,team(id));assert.ok(clubs90[id-firstClub90][4]>=20&&clubs90[id-firstClub90][4]<=99)}
  // Every man of the new clubs has a number of his own, in every generation.
- const men=new Set();for(let id=1299;id<1707;id++)for(let j=0;j<11;j++)for(const season of [1,21,41])men.add(person90(id,j,season));assert.equal(men.size,408*11*3)
- assert.ok(Math.min(...men)>person90(1298,10,1));assert.ok(Math.max(...[...Array(408*11)].map((_,i)=>person90(1299+Math.floor(i/11),i%11,1)))<person90(692,0,21))
+ const men=new Set();for(let id=1299;id<1753;id++)for(let j=0;j<11;j++)for(const season of [1,21,41])men.add(person90(id,j,season));assert.equal(men.size,454*11*3)
+ assert.ok(Math.min(...men)>person90(1298,10,1));assert.ok(Math.max(...[...Array(454*11)].map((_,i)=>person90(1299+Math.floor(i/11),i%11,1)))<person90(692,0,21))
 })
 test('stage 3: two zones, and Europe keeps its eighteen countries',()=>{
  assert.deepEqual(codes.map(c=>zone96(land(c))),['S','S','N','N','S','S']);assert.deepEqual(europe90,[...Array(18).keys()])

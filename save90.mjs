@@ -184,10 +184,13 @@ function row([n,won,drawn,g,h,,f]){
  return line
 }
 const zero=[0,0,0,0,0,0,0]
-function tableOf(ids,all){
+// Stage 3 C2: `late` are all games of a cup whose table counts only its groups. A club that came in after them
+// (a third of the main cup of a continent) has an empty line there, as the game gives it one.
+function tableOf(ids,all,late){
  const table={}
  for(const id of ids)table[id]=row(all.get(id)||zero)
  for(const [id,l] of all)if(!table[id])table[id]=row(l)
+ if(late)for(const id of late.keys())if(!table[id])table[id]=row(zero)
  return table
 }
 const sameTable=(a,b)=>{
@@ -222,7 +225,7 @@ function writeEvent(o,e,rosters,season){
  // A table that does not follow from the results stays as it is.
  const all=tally(games,games.length),rows=Object.values(e.table)
  const n=e.group?rows.reduce((sum,l)=>sum+(l?.[4]||0)+(l?.[5]||0)+(l?.[6]||0),0)/2:games.length
- const follows=Number.isInteger(n)&&n<=games.length&&sameTable(tableOf(e.ids,n===games.length?all:tally(games,n)),e.table)
+ const follows=Number.isInteger(n)&&n<=games.length&&sameTable(tableOf(e.ids,n===games.length?all:tally(games,n),n===games.length?null:all),e.table)
  put(o.counted,follows?n+1:0)
  // The lines of the players: the clubs in the order of their first match.
  const order=[...all.keys()],place=new Map(order.map((id,i)=>[id,i])),lines=Object.values(stats)
@@ -268,7 +271,7 @@ function readEvent(r,cache,e,rosters,season){
  }
  e.games=games
  const all=tally(games,count),n=r.counted()-1
- if(n>=0)e.table=tableOf(e.ids,n===count?all:tally(games,n))
+ if(n>=0)e.table=tableOf(e.ids,n===count?all:tally(games,n),n===count?null:all)
  const order=[...all.keys()],stats=e.stats={}
  let next=0
  const [runs,places,keys]=named(r,cache,rosters,season,code=>order[(next=code||next+1)-1])

@@ -119,7 +119,10 @@ export function checker(g,fail,o={}){
         if(old?.length!==n)return
         const moved=lows.flatMap(i=>old[i]).filter(id=>high.includes(id)).length,down=ups.flatMap(i=>old[i]).filter(id=>low.includes(id)).length
         const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&!['down','euro','title'].includes(b.prize)||ups.includes(b.d)&&b.prize==='down').length
-        if(moved!==down||moved<sure||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
+        // A second team that won its way up stays below when its first team comes down into that very league:
+        // one of those who went down stays instead (seen first in phase C2, Belgium, with a new course of chance).
+        const was=ups.flatMap(i=>old[i]),back=lows.flatMap(i=>old[i]).filter(id=>reserve90(id)&&low.includes(id)&&high.includes(g.hub.lands90.parent90(id))&&!was.includes(g.hub.lands90.parent90(id))).length
+        if(moved!==down||moved<sure-back||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
       })
       if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==({21:6,27:8,64:18}[n]||g.hub.lands90.lands.length))say('coeff '+w.coeff)
       for(const [d,ids] of w.divisions.entries())for(const id of ids)if(!(w.power[id]>0)||w.rosters[id]?.length!==11&&w.rosters[id]?.length!==(w.rosters[0]||[]).length)say('power or roster '+team(id)+' '+w.power[id]+' '+w.rosters[id]?.length)
@@ -178,7 +181,8 @@ export function checker(g,fail,o={}){
         for(let r=0;r<pool;r++)one(r,e.ids.length)
         if(pool&&e.round>=pool){
           if(e.games96!==pool*e.ids.length/2)say('groups '+e.name)
-          const rows=Object.values(e.table).map(l=>(l[4]||0)+(l[5]||0)+(l[6]||0));if(rows.some(n=>n!==pool))say('group matches '+e.name)
+          // Stage 3C2: the rows of the clubs of the groups. Thirds of the main cup that come in later have rows of their own.
+          const rows=e.ids.map(id=>e.table[id]||[]).map(l=>(l[4]||0)+(l[5]||0)+(l[6]||0));if(rows.some(n=>n!==pool))say('group matches '+e.name)
         }
         e.play90.flatMap((n,step)=>Array(legs[step]).fill(n)).forEach((n,r)=>one(pool+r,n))
         if(e.year96&&(e.days96.length!==pool+legs.reduce((a,b)=>a+b,0)||open&&e.round!==e.days96.filter(d=>d>230).length))say('days '+e.name+' '+e.round)

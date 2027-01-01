@@ -269,6 +269,10 @@ for(const x of own){
 }
 function groupsOf(x,l){return x.one?.includes(l.level)?1:l.groups}
 function rowsOf(x,k,level){return [3,2,1].filter(v=>v>level).reduce((n,v)=>n+groupsOf(x,k.levels.find(l=>l.level===v)),0)}
+// Stage 3: the guests of the cups of both Americas stand after every club with a league: name, colours,
+// the name of the country, strength, seats, 'S' or 'N'. They have no league, only a number.
+const guests=json('etap3/goscie.json')
+for(const zone of ['south','north'])for(const g of guests[zone])clubs.push([g.n,g.a,g.b,g.c,g.p,g.s,zone[0].toUpperCase()])
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.

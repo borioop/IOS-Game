@@ -2,13 +2,13 @@
 // ever, a European final another city every spring, the way the federations plan it.
 // No venue has a name here: a city and its seats say enough.
 import {teams} from './season26.mjs'
-import {leagues,cups90,step90,teams90,firstClub90} from './lands90.mjs'
+import {leagues,cups90,bars90,step90,teams90,firstClub90} from './lands90.mjs'
 // The domestic cups, in the order of the six countries: city, country, seats. The cups of
 // v90 have their final in the plan of the country, under the full name of the cup.
 const home88={
  Polska:['Warszawa','Polska',58580],Anglia:['Londyn','Anglia',90000],Hiszpania:['Sewilla','Hiszpania',70000],
  Włochy:['Rzym','Włochy',70634],Niemcy:['Berlin','Niemcy',74475],Francja:['Paryż','Francja',81338],
- ...Object.fromEntries(cups90.map(c=>[c.name,c.final]))
+ ...Object.fromEntries(cups90.filter(c=>c.final).map(c=>[c.name,c.final]))
 }
 // The three European finals. The first three springs are the ones already awarded for 2027 to 2029.
 const europe88=[
@@ -23,7 +23,7 @@ const local88={
  Warszawa:/Warszawa/,Glasgow:/^Glasgow/,Lyon:/^Lyon/,Ateny:/^(Athina|Pireas)/,Baku:/^Baku/,Rotterdam:/^Rotterdam/,Gelsenkirchen:/^Gelsenkirchen/,Turyn:/^Torino/,Wrocław:/Wrocław/,
  Kopenhaga:/^(København|Farum)/,Praga:/^Praha/,Porto:/^Porto/,Zagrzeb:/^Zagreb/,Lipsk:/^Leipzig/,Bratysława:/^Bratislava/,Tbilisi:/^Tbilisi/,Bukareszt:/^(București|Voluntari|Popești|Chiajna)/,Dublin:/^(Dublin|Inchicore|Tallaght|Dún Laoghaire)/,Sztokholm:/^(Stockholm|Solna|Bromma)/,Wiedeń:/^(Wien|Floridsdorf|Favoriten)/,Oslo:/^Oslo/
 }
-export const cities88=[...new Set([...Object.values(home88),...europe88.flat()].map(v=>v[0]))]
+export const cities88=[...new Set([...Object.values(home88),...europe88.flat(),...cups90.flatMap(c=>c.finals||[]),...bars90.flatMap(b=>b.arena?[b.arena[0],b.arena[1].at]:[])].map(v=>v[0]))]
 // The biggest ground of the countries that host a tournament outside Europe.
 export const seats88={'Arabia Saudyjska':92000,USA:82500,Argentyna:85018,Australia:83500,Ekwador:59283,Kolumbia:46788,Chile:48665,Brazylia:78838,Peru:80093,Meksyk:87523,Kanada:54500,Kostaryka:35062,
  Kenia:60000,RPA:94736,Egipt:75000,Nigeria:60491,Algieria:75000,Senegal:50000,Ghana:40000,Kamerun:60000,Tunezja:60000,Maroko:75600,Angola:48500,'Zjednoczone Emiraty Arabskie':43206,Japonia:72327,Chiny:72000,Katar:88966,
@@ -44,7 +44,7 @@ export function final88(t){
 }
 // v90: the stadium of a final can be the ground of a club. When that club plays in it,
 // it is at home, and only the other side is a guest.
-export const hosted90=t=>final88(t)&&t.kind==='cup'&&cups90.some(c=>c.name===t.name&&t.pairs[0].includes(c.final[3]))
+export const hosted90=t=>final88(t)&&t.kind==='cup'&&cups90.some(c=>c.name===t.name&&t.pairs[0].includes(c.final?.[3]))
 export const nobody90=t=>final88(t)&&!hosted90(t)
 const name88=id=>(teams[id]||teams90[id-firstClub90])[0]
 const place=([city,country,capacity])=>({city,country,capacity})
@@ -55,10 +55,12 @@ export function arena88(t,season,names=[]){
  // v95: another town when a finalist would be at home, unless its opponent lives in the spare one.
  const spare=(row,list)=>place(list?.find(x=>names.some(n=>x.for.includes(n))&&!names.some(n=>x.local.includes(n)))?.at||row)
  if(t.bar90){
-  const {arena}=t.bar90,own=cups90.find(c=>c.land===leagues[t.d][1])
+  const {arena}=t.bar90,own=cups90.find(c=>c.land===leagues[t.d][1]&&!c.zone)
   return arena?place(names.some(n=>new RegExp(arena[1].when).test(n))?arena[1].at:arena[0]):own?spare(own.final,spares(own)):place(home88.Anglia)
  }
  const own=cups90.find(c=>c.name===t.name)
+ // Stage 3: the final of a continent moves on every year, and is never the town of a finalist.
+ if(own?.finals){const list=own.finals;for(let i=0;i<list.length;i++){const v=list[(season+i)%list.length];if(!names.some(n=>n.startsWith(v[0].split(' ')[0])))return place(v)}}
  if(own)return spare(own.final,spares(own))
  if(cup<0||t.kind!=='world'&&t.name!=='Superpuchar Elity')return place(home88[t.name]||home88[t.kind==='playoff'?'Anglia':String(t.name).split(' · ')[1]]||home88.Anglia)
  const list=europe88[cup],free=v=>!names.some(n=>local88[v[0]]?.test(n))
