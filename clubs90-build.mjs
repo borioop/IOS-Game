@@ -38,6 +38,8 @@ const cities={Berno:'Bern'}
 const tie=(above,below,more)=>({seats:[above,below],play:[2],legs:[2],prize:'tie',...more})
 const sixes={rounds:22,split:{after:22,parts:[[6,10],[6,10]]}}
 const winter=[[196,200],[206,210],[218,224]],north={year:1,autumn:15,to:190,from:360,extra:[145,405,425,445,455]},danish={autumn:17,to:205,from:320,extra:[45,145]},alpine={autumn:16,to:220,from:280,skip:[440]},jan={from:260},irish={year:1,autumn:14,to:130,from:310,extra:[35,55,115,125,325,345,365,395,425,445]}
+// Stage 3: a league by calendar year with everybody twice, and the days of the cups there.
+const south={year:1,autumn:19,to:200,from:290,extra:[25,45,55,125,145,335]},cup7=[26,66,136,216,276,346,436],cup6=cup7.slice(1)
 const own=[
  {code:'NL',coeff:11,money:{rich:.3,keen:.92,firm:.95,share:[1,.4,.15],book:[31,2.5,.1],least:[.8,.1,.01]},
   rules:{1:{down:2},2:{up:2,down:2},3:{up:2}},
@@ -99,7 +101,34 @@ const own=[
   rules:{1:{down:1,rounds:36,weeks:irish},2:{up:1,down:0,rounds:36,weeks:irish},3:{up:0,rounds:30,weeks:{...irish,autumn:12}}},
   // The last match is played in Dublin, or in Cork when a club from Dublin is in it.
   bars:[tie([2,0,10],[3,0,1]),{seats:[[2,0,2],[2,0,5],[2,0,3],[2,0,4],[1,0,9]],play:[4,2,2],legs:[2,2,1],neutral:1,prize:'tie',arena:[['Dublin','Irlandia',9400],{when:'^(Dublin|Inchicore)',at:['Cork','Irlandia',7485]}]}].map(b=>({...b,days:[[134,138],[144,148],[154]]})),
-  dates:[[5,25,45,68,106,157]]}
+  dates:[[5,25,45,68,106,157]]},
+ // ---- Stage 3: both Americas. free: the rounds are ours, not the plan's (real formats come in
+ // phases B and C). one: the groups of that level are one league with zones. zone: the continent.
+ // closed leagues have up 0 and down 0. Cups here still follow the plan: one match a round.
+ {code:'BR',zone:'S',free:1,coeff:10,board:'ACADEMIA',money:{rich:.35,keen:.9,firm:.9,share:[1,.4,.15],book:[35,3,.3],least:[1,.1,.01]},
+  rules:{1:{down:4,weeks:south},2:{up:2,down:4,weeks:{...south,from:310,extra:[25,45,55,125,145,325,355,405]}},3:{up:4,rounds:23,weeks:{year:1,autumn:12,to:140,from:390,extra:[25,45,405,425,445]}}},
+  bars:[{seats:[[2,0,3],[2,0,6]],play:[2],legs:[2],prize:'up',days:winter},{seats:[[2,0,4],[2,0,5]],play:[2],legs:[2],prize:'up',days:winter,name:'Baraż 2 · Liga Brazylijska 2'}],
+  dates:[cup6]},
+ {code:'AR',zone:'S',free:1,coeff:9,board:'ACADEMIA',money:{rich:.15,keen:.8,firm:.8,share:[1,.4,.15],book:[22,2,.2],least:[.5,.05,.01]},
+  rules:{1:{down:2,rounds:30,weeks:{year:1,autumn:15,to:150,from:290,extra:[25,45,55,125]}},2:{up:0,down:2,weeks:{year:1,autumn:17,to:190,from:300,extra:[25,45,55,125,145,335]}},
+   3:{up:1,weeks:{year:1,autumn:21,to:190,from:290,extra:[25,45,55,65,115,125,145,185,305,335,405,425,445]}}},
+  bars:[{seats:[[2,0,1],[2,1,1]],play:[2],legs:[1],neutral:1,prize:'up',name:'Finał o awans · Liga Argentyńska 2'},
+   {seats:[[2,0,3],[2,1,4],[2,1,3],[2,0,4],[2,0,2],[2,1,2]],play:[4,4,2],legs:[1,1,1],prize:'up',name:'Baraż · Liga Argentyńska 2'},
+   ...[0,1].map(g=>({seats:[[3,g,2],[3,g,5],[3,g,3],[3,g,4]],play:[4,2],legs:[1,1],prize:'up'}))].map(b=>({...b,days:winter})),
+  dates:[cup7]},
+ {code:'US',zone:'N',free:1,one:[2],coeff:6,board:'ACADEMY',money:{rich:.45,keen:1,firm:.85,share:[1,.3,.1],book:[30,1.5,.1],least:[1,.1,.01]},
+  rules:{1:{rounds:34},2:{rounds:30,zones:[12,12],weeks:{year:1,autumn:15,to:150,from:340,extra:[25,45,55,125,405,425,445]}},3:{weeks:{year:1,autumn:17,to:150,from:340,extra:[25,45,55,115,125,145,355,395,405,425,445,455]}}},
+  bars:[],dates:[cup7]},
+ {code:'MX',zone:'N',free:1,coeff:7,board:'ACADEMIA',money:{rich:.5,keen:1,firm:.9,share:[1,.3,.1],book:[20,1.5,.1],least:[1,.1,.01]},
+  rules:{1:{},2:{},3:{}},bars:[],dates:[cup6]},
+ {code:'CO',zone:'S',free:1,coeff:5,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
+  rules:{1:{down:2,weeks:south},2:{up:1,down:2,weeks:{year:1,autumn:15,to:190,from:300,extra:[55,125]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
+  bars:[{seats:[[2,0,2],[2,0,5],[2,0,3],[2,0,4]],play:[4,2],legs:[1,1],prize:'up',days:winter}],
+  dates:[cup7]},
+ {code:'CL',zone:'S',free:1,coeff:4,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
+  rules:{1:{down:2,weeks:{year:1,autumn:15,to:200,from:300}},2:{up:1,down:1,weeks:{year:1,autumn:15,to:190,from:300,extra:[55,125]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
+  bars:[{seats:[[2,0,3],[2,0,8],[2,0,4],[2,0,7],[2,0,5],[2,0,6],[2,0,2]],play:[6,4,2],legs:[2,2,2],prize:'up',days:[[194,198],[204,208],[216,222]]}],
+  dates:[[136,216,276,346,436],[46,116,306,406]]}
 ]
 const first=692,clubs=[],lands=[]
 const fail=text=>{throw Error(text)}
@@ -133,13 +162,15 @@ for(const x of own){
  const axis=x.axis?.split(','),along=n=>{const i=axis.findIndex(a=>n.startsWith(a));return i<0?fail('No place on the map: '+n):i}
  // Level 3 first and level 1 last, as in the leagues the game has had from the start.
  const at={},rows=[3,2,1].flatMap(level=>{
-  const l=k.levels.find(l=>l.level===level),r=x.rules[level]
-  return Array.from({length:l.groups},(_,g)=>{
-   const list=k.clubs.filter(c=>c.l===level&&(l.groups===1||c.g===g+1)),n=list.length,want=l.perGroup?.[g]||l,up=[r.up].flat()
-   if(want.teams!==n)fail(x.code+' '+level+' has '+n)
-   const all=r.rounds??2*(n-1);if(all!==want.rounds)fail('Rounds '+l.name+' '+all+' '+want.rounds)
+  const l=k.levels.find(l=>l.level===level),r=x.rules[level],groups=groupsOf(x,l)
+  return Array.from({length:groups},(_,g)=>{
+   // One league of several groups keeps the clubs group by group: the zones follow that order.
+   const list=k.clubs.filter(c=>c.l===level&&(groups===1||c.g===g+1)).sort((a,b)=>groups===1&&l.groups>1?a.g-b.g:0),n=list.length,want=l.perGroup?.[g]||l,up=[r.up].flat()
+   if(want.teams*(groups===1?l.groups:1)!==n)fail(x.code+' '+level+' has '+n)
+   const all=r.rounds??2*(n-1);if(!x.free&&all!==want.rounds)fail('Rounds '+l.name+' '+all+' '+want.rounds)
+   if(r.zones&&r.zones.reduce((a,b)=>a+b,0)!==n)fail('Zones '+l.name)
    at[level+'.'+g]=next+rowsOf(x,k,level)+g
-   return {name:l.name+(l.groups>1?' · '+(g+1):''),level,ids:list.map(c=>id(c.n)),rule:{...(all===2*(n-1)?{}:{rounds:all}),...(r.split?{split:r.split}:{}),up:up[g]??up[0]??0,down:r.down||0,...(r.weeks?{weeks:(({year,...w})=>w)(r.weeks)}:{}),...(r.weeks?.year?{year:1}:{})}}
+   return {name:l.name+(groups>1?' · '+(g+1):''),level,ids:list.map(c=>id(c.n)),rule:{...(all===2*(n-1)?{}:{rounds:all}),...(r.split?{split:r.split}:{}),...(r.zones?{zones:r.zones}:{}),up:up[g]??up[0]??0,down:r.down||0,...(r.weeks?{weeks:(({year,...w})=>w)(r.weeks)}:{}),...(r.weeks?.year?{year:1}:{})}}
   })
  })
  if(axis){
@@ -162,8 +193,10 @@ for(const x of own){
   if(up!==down)fail('Up '+up+' and down '+down+' '+x.code+' '+level)
  }
  const cups90=[],c=cups.domestic.find(c=>c.code===x.code),list=[['Puchar kraju',c,k.cup.out.length],...(c.secondGame?[[c.secondGame.name,c.secondGame,0]]:[])]
- list.forEach(([name,q],i)=>{
-  const levels=q.levels||[1,2,3],n=q.clubs,all=k.clubs.filter(c=>levels.includes(c.l)&&!k.cup.out.includes(c.n)).length,late=q.entry?.[0]
+ list.forEach(([name,q0],i)=>{
+  // A second cup without a ground of its own ends where the first one does.
+  const q=q0.final?q0:{...q0,final:c.final,reserve:c.reserve}
+  const given=q.levels||(!i&&k.cup.levels)||null,levels=given||[1,2,3],n=q.clubs,all=k.clubs.filter(c=>levels.includes(c.l)&&!k.cup.out.includes(c.n)).length,late=q.entry?.[0]
   if(n!==all)fail('Clubs in the cup '+x.code+' '+n+' '+all)
   // Without a ladder in the plan: byes in the first round, then a power of two.
   const whole=2**(q.rounds-1),play=q.play||[2*(n-whole),...Array.from({length:q.rounds-1},(_,j)=>whole>>j)],dates=x.dates[i],legs=!i&&x.legs
@@ -177,14 +210,15 @@ for(const x of own){
   const host=q.final.neutral===false&&(k.clubs.find(z=>z.s===q.final.seats&&(z.n.startsWith(q.final.city)||z.n.startsWith(cities[q.final.city]||'?')))||fail('Host '+x.code))
   // Another city when the owner of the ground plays, unless its rival lives there.
   const r=q.reserve,spare=r?.for?.length?[{for:r.for.map(id),local:(r.local||[]).map(id),at:[r.city,k.country,r.seats]},...(q.reserve2?[{for:r.for.map(id),local:[],at:[q.reserve2.city,k.country,q.reserve2.seats]}]:[])]:null
-  cups90.push({name,dates,play,...(legs?{legs}:{}),...(i&&x.early?{early:x.early}:{}),...(q.levels?{levels}:{}),...(late?{late:{clubs:late.clubs,from:enter}}:{}),final:[q.final.city,k.country,q.final.seats,...(host?[id(host.n)]:[])],...(spare?{spare}:{}),...(q.secondGame===undefined&&q.levels?{neutral:4}:{})})
+  cups90.push({name,dates,play,...(q.fromSeason>1?{from:q.fromSeason}:{}),...(legs?{legs}:{}),...(i&&x.early?{early:x.early}:{}),...(given?{levels}:{}),...(late?{late:{clubs:late.clubs,from:enter}}:{}),final:[q.final.city,k.country,q.final.seats,...(host?[id(host.n)]:[])],...(spare?{spare}:{}),...(q.secondGame===undefined&&q.levels?{neutral:4}:{})})
  })
  const e=cups.europe.etap1.miejsca[x.code]
- lands.push({name:k.country,code:x.code,coeff:x.coeff,...(e?{europe:[e.liga,e.kontynent,e.odkrywcy]}:{}),reserves,...(x.climb?{climb:x.climb}:{}),...(apart.length?{apart}:{}),...(x.pay?{pay:x.pay}:{}),...(x.board?{board:x.board}:{}),goal:k.rank??2,...(axis?{axis:rows.flatMap(r=>r.ids).map(i=>[i,along([...ids].find(([,v])=>v===i)[0])])}:{}),leagues:rows,bars,cups:cups90,money:x.money,
+ lands.push({name:k.country,code:x.code,...(x.zone?{zone:x.zone}:{}),coeff:x.coeff,...(e?{europe:[e.liga,e.kontynent,e.odkrywcy]}:{}),reserves,...(x.climb?{climb:x.climb}:{}),...(apart.length?{apart}:{}),...(x.pay||x.zone&&k.pay!==1?{pay:x.pay||k.pay}:{}),...(x.board?{board:x.board}:{}),goal:k.rank??2,...(axis?{axis:rows.flatMap(r=>r.ids).map(i=>[i,along([...ids].find(([,v])=>v===i)[0])])}:{}),leagues:rows,bars,cups:cups90,money:x.money,
   derbies:k.derby.map(([a,b,kind])=>[id(a),id(b),...(kind==='klasyk'?[1]:[])])})
  next+=rows.length
 }
-function rowsOf(x,k,level){return [3,2,1].filter(v=>v>level).reduce((n,v)=>n+k.levels.find(l=>l.level===v).groups,0)}
+function groupsOf(x,l){return x.one?.includes(l.level)?1:l.groups}
+function rowsOf(x,k,level){return [3,2,1].filter(v=>v>level).reduce((n,v)=>n+groupsOf(x,k.levels.find(l=>l.level===v)),0)}
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.

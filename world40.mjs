@@ -158,7 +158,7 @@ export function legends40(c,gone){
 // The record book keeps everyone who plays and the best of those who stopped. `lean`: men who
 // stopped far away and are among the best nowhere leave it too. A name once gone never comes
 // back, so this waits until there are more leagues than the clouds could hold otherwise.
-export function trim40(c,h,lean=leagues.length>64){
+export function trim40(c,h,lean=(c.world.divisions?.length||0)>64){
  const w=c.world,total=new Map(),shelf=new Map()
  const old=Object.entries(w.records).filter(([key])=>{const id=Number(key.split('.')[1]);return id>0&&(id<1000001||id>=player90)&&h.athlete(c,id).retired})
  for(const [key,line] of old){

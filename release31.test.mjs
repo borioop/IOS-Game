@@ -12,6 +12,7 @@ import {rookie,sign,settle,resume,setup,trustNeeded31,bench} from './career.mjs'
 import {top54} from './risk54.mjs'
 import {teamData,team,division,strength31,watchers31,talk31,split31,package31,accept} from './world.mjs'
 import {leagues} from './season26.mjs'
+import {leagues as leagues90} from './lands90.mjs'
 
 const id=name=>teamData.findIndex(t=>t[0]===name)
 const start=()=>{
@@ -174,7 +175,8 @@ test('old saves get the new strengths once and keep every club playable',()=>{
 test('a prolific scorer from the third tier attracts top divisions, honestly on the bench',()=>{
  const c=start(),market=playTo(c,1.4,8.4)
  const divisions=c.world.next||c.world.divisions
- const tier=o=>leagues[divisions.findIndex(ids=>ids.includes(o.id))][2]
+ // The offer may come from any country of the world, so the whole list of leagues is asked.
+ const tier=o=>leagues90[divisions.findIndex(ids=>ids.includes(o.id))][2]
  assert.ok(market.offers.length>=2)
  const big=market.offers.filter(o=>c.world.power[o.id]>c.world.power[c.world.me]+15)
  assert.ok(big.length,'a much stronger club came')

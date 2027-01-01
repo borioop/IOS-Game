@@ -102,7 +102,8 @@ export function checker(g,fail,o={}){
       if(!first){full=true;if(w.divisions.length!==leagues.length||w.version!==world90)say('leagues '+w.divisions.length+' version '+w.version)}
       else full=w.divisions.length===leagues.length
       const n=w.divisions.length
-      w.divisions.forEach((ids,d)=>{if(ids.length!==leagues[d][3].length||new Set(ids).size!==ids.length)say('size '+leagues[d][0])
+      // A career met in the middle of a season may be past the day when two groups became three.
+      w.divisions.forEach((ids,d)=>{if(ids.length!==leagues[d][3].length&&!(first&&rules90[d].split?.merge)||new Set(ids).size!==ids.length)say('size '+leagues[d][0])
         if(ids.some(id=>g.teamData[id][3]!==(g.lands90||g.hub.lands90.lands)[leagues[d][1]]))say('a foreign club in '+leagues[d][0])})
       const all=w.divisions.flat();if(new Set(all).size!==all.length)say('a club twice')
       w.divisions.forEach((ids,d)=>{if(leagues[d][2]===1&&ids.some(reserve90))say('reserve on top')})
@@ -112,15 +113,15 @@ export function checker(g,fail,o={}){
         if(d<21||level===1||lows[0]!==d)return
         // A bankrupt club changes places with one from the level below, on top of the rule, even one that has just gone down.
         if(Object.entries(w.saga40?.clubs||{}).some(([id,x])=>x.kind==='upadlosc'&&x.since===c.season&&g.teamData[id][3]===g.teamData[w.divisions[d][0]][3]))return
-        const up=leagues.findIndex(l=>l[1]===land&&l[2]===level-1),low=lows.flatMap(i=>w.divisions[i])
+        const ups=leagues.flatMap((l,i)=>l[1]===land&&l[2]===level-1?[i]:[]),up=ups[0],low=lows.flatMap(i=>w.divisions[i]),high=ups.flatMap(i=>w.divisions[i])
         // v95: from spring to autumn the clubs move in the winter.
         const old=rules90[d].year?start:before
         if(old?.length!==n)return
-        const moved=lows.flatMap(i=>old[i]).filter(id=>w.divisions[up].includes(id)).length,down=old[up].filter(id=>low.includes(id)).length
-        const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&!['down','euro'].includes(b.prize)||b.d===up&&b.prize==='down').length
+        const moved=lows.flatMap(i=>old[i]).filter(id=>high.includes(id)).length,down=ups.flatMap(i=>old[i]).filter(id=>low.includes(id)).length
+        const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&!['down','euro'].includes(b.prize)||ups.includes(b.d)&&b.prize==='down').length
         if(moved!==down||moved<sure||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
       })
-      if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==({21:6,27:8}[n]||g.hub.lands90.lands.length))say('coeff '+w.coeff)
+      if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==({21:6,27:8,64:18}[n]||g.hub.lands90.lands.length))say('coeff '+w.coeff)
       for(const [d,ids] of w.divisions.entries())for(const id of ids)if(!(w.power[id]>0)||w.rosters[id]?.length!==11&&w.rosters[id]?.length!==(w.rosters[0]||[]).length)say('power or roster '+team(id)+' '+w.power[id]+' '+w.rosters[id]?.length)
       const own=w.divisions.flatMap(ids=>ids.flatMap(id=>w.rosters[id]));if(new Set(own).size!==own.length)say('a player in two clubs')
       seasons++;start=w.divisions.map(x=>x.slice())
@@ -152,7 +153,10 @@ export function checker(g,fail,o={}){
         if(rounds.at(-1).length!==rounds[0].length&&!split?.merge)say('last day '+e.name)
         const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split?1:.5))say('home '+e.name+' '+off.join(' '))
         const times=weeks/(e.ids.length-1+e.ids.length%2)
-        if(!split)for(const [k,m] of Object.entries(meet))if(m.n!==times||Object.values(m.h).some(x=>x!==times/2))say('meetings '+e.name+' '+k)
+        // Stage 3: a league that does not play everybody twice (once, or once and a few more) has every pair as often as the rounds allow.
+        const even=Number.isInteger(times)&&times%2===0
+        if(!split)for(const [k,m] of Object.entries(meet))if(even?m.n!==times||Object.values(m.h).some(x=>x!==times/2):m.n<Math.floor(times)||m.n>Math.ceil(times)||Object.values(m.h).some(x=>x>Math.ceil(Math.ceil(times)/2)))say('meetings '+e.name+' '+k)
+        if(!split&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
         if(split&&!split.merge){
           const [first,...low]=e.parts90,table=standings(e),part=id=>e.parts90.findIndex(ids=>ids.includes(Number(id)))
           if(first.some(id=>table.indexOf(id)>=first.length))say('the lower part overtook '+e.name)

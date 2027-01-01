@@ -7112,3 +7112,9 @@ O Puchar Odkrywców|Por la Copa de los Descubridores
 Baraż o puchary|Playoff europeo
 Koniec sezonu ligi|Fin de la temporada de liga
 Liga gra dalej|Liga en curso
+Liga Brazylijska|Liga Brasileña
+Liga Argentyńska|Liga Argentina
+Liga Amerykańska|Liga Estadounidense
+Liga Meksykańska|Liga Mexicana
+Liga Kolumbijska|Liga Colombiana
+Liga Chilijska|Liga Chilena

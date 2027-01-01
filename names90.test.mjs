@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {names90} from './names90.mjs'
-import {known2} from './names95-known.mjs'
+import {known2,closed2} from './names95-known.mjs'
 import {words44} from './words44.mjs'
 import {pairs78,tongues78} from './lang78.mjs'
 import {set44,say44} from './lang44.mjs'
@@ -11,7 +11,7 @@ const read=f=>readFileSync(new URL(f,import.meta.url),'utf8'),plain=t=>t.normali
 const pools=Object.entries(names90).map(([country,p])=>[country,...p.map(t=>t.split(' '))])
 const all=pools.flatMap(([,first,last])=>first.flatMap(a=>last.map(b=>a+' '+b)))
 test('v90: two pools in the format of localNames, long enough and typical',()=>{
- assert.deepEqual(Object.keys(names90),['Holandia','Szkocja','Turcja','Portugalia','Belgia','Austria','Szwajcaria','Dania','Szwecja','Norwegia','Rumunia','Irlandia'])
+ assert.deepEqual(Object.keys(names90),['Holandia','Szkocja','Turcja','Portugalia','Belgia','Austria','Szwajcaria','Dania','Szwecja','Norwegia','Rumunia','Irlandia','Brazylia','Argentyna','USA','Meksyk','Kolumbia','Chile'])
  for(const [country,first,last] of pools){
   assert.equal(names90[country].length,2)
   assert.ok(first.length>=16&&last.length>=24,country)
@@ -29,6 +29,25 @@ test('v90: no two players of one team share a surname',()=>{
   const team=Array.from({length:25},(_,id)=>{const n=id*37+base*61;return [first[Math.floor(n/last.length)%first.length],last[n%last.length]]})
   assert.equal(new Set(team.map(t=>t[1])).size,25,country+' '+base)
  }
+})
+test('v96: the six pools of the Americas keep the rules of the twelve and sound different',()=>{
+ const six=pools.slice(12)
+ assert.deepEqual(six.map(p=>p[0]),['Brazylia','Argentyna','USA','Meksyk','Kolumbia','Chile'])
+ for(const [country,first,last] of six){
+  assert.ok(first.length>=18&&first.length<=24,country)
+  assert.ok(last.length>=31&&last.length<=37&&last.length%61&&last.length%37,country)
+  // No particle in these pools: one word, no hyphen, no space of any kind.
+  for(const n of last)assert.match(n,/^\p{Lu}\p{Ll}+$/u,n)
+  // The people of the country are written down, and the surnames left out stay out.
+  assert.ok(known2[country].split(/[|\n]/).length>200,country)
+  for(const a of first)assert.ok(known2[country].split(/[|\n]/).some(r=>r.startsWith(a+' ')),country+' '+a)
+  const shut=new Set(closed2[country].split(' ').map(plain))
+  assert.ok(shut.size>60,country)
+  for(const n of last)assert.ok(!shut.has(plain(n)),country+' '+n)
+ }
+ // A surname is in one pool only, also next to the twelve older pools.
+ const every=pools.flatMap(p=>p[2].map(plain)),mine=six.flatMap(p=>p[2].map(plain))
+ for(const n of mine)assert.equal(every.filter(x=>x===n).length,1,n)
 })
 // Real people the pools were checked against, next to the footballers of release42.test.mjs.
 const known=[...read('release42.test.mjs').match(/const known=`([^`]+)`/)[1].split(/[|\n]/),...`Daan Schuurmans|Daan Roosegaarde|Daan Rots|Daan Heymans|Daan de Groot|Daan Klinkenberg|Daan Huiskamp|Daan Rienstra|Daan Hoole|Daan van Golden|Daan Brandenburg|Daan Theeuwes
@@ -62,6 +81,7 @@ test('v90: no first name with any surname makes a known person, not even with on
  const real=[...new Set([...known,...Object.values(known2).flatMap(t=>t.split(/[|\n]/)).filter(Boolean)].map(plain))]
  assert.ok(near('ross kemp','ross kemps')&&near('ross kemp','ross kamp')&&!near('ross kemp','rory kemp'))
  assert.ok(all.length>1100&&real.length>800)
+ for(const k of Object.keys(names90).slice(2))assert.ok(known2[k],k)
  for(const n of all){const p=plain(n);assert.equal(real.find(r=>near(r,p)),undefined,n)}
 })
 test('v90: a name stays as it is in every language, also in capitals',()=>{

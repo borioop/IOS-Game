@@ -7174,3 +7174,9 @@ O Puchar Odkrywców|Om de Ontdekkersbeker
 Baraż o puchary|Europese play-off
 Koniec sezonu ligi|Einde van het competitieseizoen
 Liga gra dalej|Competitie loopt nog
+Liga Brazylijska|Braziliaanse Liga
+Liga Argentyńska|Argentijnse Liga
+Liga Amerykańska|Amerikaanse Liga
+Liga Meksykańska|Mexicaanse Liga
+Liga Kolumbijska|Colombiaanse Liga
+Liga Chilijska|Chileense Liga

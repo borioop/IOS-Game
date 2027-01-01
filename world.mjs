@@ -1,7 +1,7 @@
 import {call54,worth54,cut54,release54,silence54,fee54,years54} from './risk54.mjs'
 import {seats42} from './venues.mjs'
 import {countries,teams,europe,nationGroups} from './season26.mjs'
-import {own95,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} from './lands90.mjs'
+import {own95,europe90,zone96,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} from './lands90.mjs'
 import {names90} from './names90.mjs'
 import {parted90,wait95} from './rules95.mjs'
 import {guests83,names83} from './nations83.mjs'
@@ -232,7 +232,8 @@ function season(c){
     // v95: the semi-finals over two legs, where they are played that way.
     if(wide90(w))for(const i of two95[countries[n]]||[])double95(w,w.events.at(i),rounds)
   }
-  for(const cup of cups90)cup90(w,c.season===1&&cup.early?{...cup,late:null,...cup.early}:cup)
+  // Stage 3: a cup that comes back later has no edition before that season.
+  for(const cup of cups90)if(!(cup.from>c.season)&&w.divisions.length>top90(cup.land))cup90(w,c.season===1&&cup.early?{...cup,late:null,...cup.early}:cup)
   europe.forEach(([name,original],i)=>{
     const phase=i===2?6:8
     const ids=w.entries?.[i]||original
@@ -834,7 +835,7 @@ const localNames=[
  ['Erik Jonas Leon Karl Tobias Paul Max Lukas Noah Felix Julian Elias Timo Niklas David Lars','Aumann Brenner Dressler Eichhorn Falkner Grunwald Hollmann Imhof Kessler Lindner Mertens Nagel Ostermann Pfeiffer Reuter Sattler Thiele Ulrich Vollmer Wendt Zeller Bachmann Rosner Steinhoff'],
  ['Théo Jules Hugo Lucas Malik Amine Karim Léo Nathan Mathis Paul Enzo Tom Louis Alexandre Maxime','Aubert Bellanger Carpentier Delmas Esnault Fournel Gaillard Hamelin Jourdan Kessous Lemaire Marchal Noël Ollier Pasquier Renaud Sauvage Tessier Vasseur Wallon Colin Briand Chauvin Moulin']
 ].map(pool=>pool.map(text=>text.split(' ')))
-for(const name of lands.slice(countries.length))localNames.push(names90[name].map(text=>text.split(' ')))
+for(const name of lands.slice(countries.length))localNames.push(names90[name]?.map(text=>text.split(' ')))
 function rosterName(c,id,base){
   const n90=country(base),late=id>=player90,n=late?id-player90:id-1,turn=late?generation90:generation,since=c.world.since90?.[n90]
   // v90: the men of a national team and those from before the leagues came keep the names they had.
@@ -1427,7 +1428,7 @@ function holders95(w,pools){
 // ---- Europe with all the countries -------------------------------------------
 // Level countries stand in the order of the first ranking.
 const level95=[1,2,3,4,5,9,6,10,8,0,13,15,11,7,12,14,16,17]
-export const ranking95=w=>range(lands.length).sort((a,b)=>w.coeff[b]-w.coeff[a]||level95.indexOf(a)-level95.indexOf(b))
+export const ranking95=w=>europe90.slice().sort((a,b)=>w.coeff[b]-w.coeff[a]||level95.indexOf(a)-level95.indexOf(b))
 // Two points for a win and one for a draw, shared among the clubs of a country.
 function year95(w){
   const sum=lands.map(()=>0),clubs=lands.map(()=>new Set())
@@ -1437,8 +1438,9 @@ function year95(w){
   })
   w.year95=sum.map((v,n)=>Math.round(100*v/(clubs[n].size||1))/100)
   // The ranking follows the last years: a country moves by one point at most.
-  const now=range(lands.length).sort((a,b)=>w.year95[b]-w.year95[a]||level95.indexOf(a)-level95.indexOf(b)),scale=w.coeff.slice().sort((a,b)=>b-a)
-  w.coeff=w.coeff.map((v,n)=>{const want=scale[now.indexOf(n)];return want>v+2?v+1:want<v-2?v-1:v})
+  // Stage 3: the ranking is Europe's. A country overseas keeps its number.
+  const now=europe90.slice().sort((a,b)=>w.year95[b]-w.year95[a]||level95.indexOf(a)-level95.indexOf(b)),scale=europe90.map(n=>w.coeff[n]).sort((a,b)=>b-a)
+  w.coeff=w.coeff.map((v,n)=>{const at=now.indexOf(n);if(at<0)return v;const want=scale[at];return want>v+2?v+1:want<v-2?v-1:v})
 }
 // Places by the ranking: the Elite League, the Continental Cup, the Discoverers Cup and a club
 // in the summer qualifying. The two best countries of the last season get one more at the top.
@@ -1520,12 +1522,14 @@ function climb90(w,next,own=()=>true){
     const [,n,level]=leagues[d]
     // Every border once, from its first league below.
     if(!e.rule90||!own(d)||level===1||leagues.findIndex(l=>l[1]===n&&l[2]===level)!==d)return
-    const lows=events.map((_,i)=>i).filter(i=>leagues[i][1]===n&&leagues[i][2]===level),upper=upper90(d),high=order(events[upper])
-    const up=lows.flatMap(i=>able95(w,i,order(events[i])).slice(0,events[i].rule90.up)),count=events[upper].rule90.down
-    const down=high.slice(high.length-count).reverse()
+    // Stage 3: the level above may have two groups as well, and each sends its own clubs down.
+    const of=v=>leagues.flatMap((l,i)=>l[1]===n&&l[2]===v&&i<events.length?[i]:[]),lows=of(level),uppers=of(level-1)
+    const up=lows.flatMap(i=>able95(w,i,order(events[i])).slice(0,events[i].rule90.up))
+    const down=uppers.flatMap(u=>{const high=order(events[u]),count=events[u].rule90.down;return high.slice(high.length-count).reverse()})
     for(const t of w.events.filter(t=>t.bar90&&t.winner!=null)){
-      const {prize,seats}=t.bar90,above=t.ids[seats.findIndex(([l])=>l===upper)]
-      if(prize==='down'){if(t.d===upper)down.push(t.ids.find(id=>id!==t.winner))}
+      const {prize,seats}=t.bar90,above=t.ids[seats.findIndex(([l])=>uppers.includes(l))]
+      if(prize==='title')continue
+      if(prize==='down'){if(uppers.includes(t.d))down.push(t.ids.find(id=>id!==t.winner))}
       else if(lows.includes(t.d)){
         if(prize==='up')up.push(t.winner)
         else if(t.winner!==above){up.push(t.winner);down.push(above)}

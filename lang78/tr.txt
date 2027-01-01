@@ -7278,3 +7278,9 @@ O Puchar Odkrywców|Kâşifler Kupası için
 Baraż o puchary|Avrupa play-off’u
 Koniec sezonu ligi|Lig sezonu sona erdi
 Liga gra dalej|Lig devam ediyor
+Liga Brazylijska|Brezilya Ligi
+Liga Argentyńska|Arjantin Ligi
+Liga Amerykańska|Amerika Ligi
+Liga Meksykańska|Meksika Ligi
+Liga Kolumbijska|Kolombiya Ligi
+Liga Chilijska|Şili Ligi

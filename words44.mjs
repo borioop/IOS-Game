@@ -7076,4 +7076,10 @@ O Puchar Odkrywców|For the Discoverers Cup
 Baraż o puchary|European play-off
 Koniec sezonu ligi|End of the league season
 Liga gra dalej|League still in progress
+Liga Brazylijska|Brazilian League
+Liga Argentyńska|Argentine League
+Liga Amerykańska|American League
+Liga Meksykańska|Mexican League
+Liga Kolumbijska|Colombian League
+Liga Chilijska|Chilean League
 `

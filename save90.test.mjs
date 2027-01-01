@@ -143,7 +143,10 @@ test('the shorter book: no page changes, and what is near the player keeps every
  const today=copy(p);today.world.version=2;trim40(today,tools40);assert.ok(Object.keys(today.world.records).length>Object.keys(book).length+500,Object.keys(today.world.records).length+' '+Object.keys(book).length)
  for(const x of [1,2,3])assert.deepEqual(pages(lean,x),pages(today,x),'list '+x)
  // With the leagues of today nobody leaves: the book has every line the rule of package 88 keeps.
- const whole=copy(p);trim40(whole,tools40);assert.deepEqual(Object.keys(whole.world.records).sort(),Object.keys(today.world.records).sort());same(whole,'whole')
+ // Stage 3: a career with more than 64 leagues gets the shorter book by itself. One that has not joined them keeps every line.
+ const keys=x=>Object.keys(x.world.records).sort()
+ const whole=copy(p);trim40(whole,tools40);assert.deepEqual(keys(whole),keys(lean));same(whole,'whole')
+ const small=copy(p);small.world.divisions=small.world.divisions.slice(0,64);trim40(small,tools40);assert.deepEqual(keys(small),keys(today))
  // Numbers never change, only the second place of a rating far away.
  for(const k in book){const a=before[k],b=book[k];assert.ok(a.every((v,i)=>i===3||v===b[i]),k);assert.ok(Math.abs(a[3]-b[3])<=a[2]/20+.5,k);if(played.has(parseInt(k))||parseInt(k)===w.nation||exact.has(+k.split('.')[1]))assert.equal(a[3],b[3])}
  // The best of every club stay, so a club the player joins later still has its legends.

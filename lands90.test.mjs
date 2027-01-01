@@ -153,7 +153,7 @@ test('v90: a running career ends its season as begun and gets the two countries 
 })
 test('v90: a save of a newer game stays closed, on the phone and in the cloud',async()=>{
  const c=structuredClone(old);assert.equal(newer90(c),false);c.world.version=3;assert.equal(newer90(c),false)
- const future=structuredClone(old);future.world.version=6;assert.equal(newer90(future),true)
+ const future=structuredClone(old);future.world.version=world90+1;assert.equal(newer90(future),true)
  assert.match(save361(2,null,false,'#fff',true),/Zapis z nowszej wersji gry.*Zaktualizuj grę/);assert.doesNotMatch(save361(2,null,false,'#fff'),/nowszej/)
  // One cloud, phones with this game, and what package 88 does with a text it gets.
  const cells=new Map(),phone=device=>{
@@ -171,9 +171,9 @@ test('v90: a save of a newer game stays closed, on the phone and in the cloud',a
  const two=JSON.stringify(old);cells.set('career.1',{head:JSON.stringify({sum:sum57(two),at:9e15,name:old.name,number:old.number,season:9,played:9999,goals:1}),text:two})
  await b.cloud.news();assert.equal(b.disk.get('k1'),three);assert.ok(b.cloud.state.asks[1])
  // A game of the future has been here: this one leaves the copy and its own save alone.
- const later=JSON.stringify(future);cells.set('career.1',{head:JSON.stringify({sum:sum57(later),at:9e15,v:6,name:'X',number:1,season:9,played:9999,goals:1}),text:seal90(later,6)})
+ const later=JSON.stringify(future);cells.set('career.1',{head:JSON.stringify({sum:sum57(later),at:9e15,v:world90+1,name:'X',number:1,season:9,played:9999,goals:1}),text:seal90(later,world90+1)})
  a.disk.set('k1',JSON.stringify({...c,cash:c.cash+1}));await a.cloud.news()
- assert.equal(cells.get('career.1').text,seal90(later,6));assert.equal(JSON.parse(a.disk.get('k1')).cash,c.cash+1);assert.deepEqual([a.cloud.state.newer,a.cloud.state.asks],[{1:true},{}])
+ assert.equal(cells.get('career.1').text,seal90(later,world90+1));assert.equal(JSON.parse(a.disk.get('k1')).cash,c.cash+1);assert.deepEqual([a.cloud.state.newer,a.cloud.state.asks],[{1:true},{}])
  const empty=phone('new');await empty.cloud.start();assert.equal(empty.disk.get('k1'),undefined)
  // A newer save on the disk is neither sent nor replaced.
  const d=phone('back');d.disk.set('k2',later);await d.cloud.start();assert.equal(cells.has('career.2'),false);assert.equal(d.disk.get('k2'),later)

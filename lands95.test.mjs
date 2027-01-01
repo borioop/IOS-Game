@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {load,play,begin,checker} from './bot90.mjs'
 import {plan90,clubs90,fix90} from './clubs90.mjs'
-import {leagues,lands,rules90,bars90,cups90,reserve90,apart90,parent90,axis90,isClub90,clubsOf90,leagueEvents90,rounds90,yearRounds90,slice90,left90,person90,seatsOf90,firstClub90,world90,step90,derbies90,board90,pay90,rank90,own95,year90,closed95,done95,able95,climbs90} from './lands90.mjs'
+import {leagues,lands,rules90,bars90,cups90,reserve90,apart90,parent90,axis90,isClub90,clubsOf90,leagueEvents90,rounds90,yearRounds90,slice90,left90,person90,seatsOf90,firstClub90,world90,step90,derbies90,board90,pay90,rank90,own95,year90,steps96,closed95,done95,able95,climbs90} from './lands90.mjs'
 import {ruleText90,legText95,split95,notes95,head95,parted90,cupText95,climb95} from './rules95.mjs'
 import {teamData,team,standings,athlete,moves90,zones90,places95,ranking95,place95,part95,pause95,bye90,academy,info,upcoming,leaguePairs90,groups90} from './world.mjs'
 import {final88,nobody90,arena88} from './finals88.mjs'
@@ -22,10 +22,11 @@ const here=new URL('.',import.meta.url).pathname,g=await load(here)
 const run=(o,at=()=>{})=>{const wrong=[],see=checker(g,t=>wrong.push(t)),{c}=play(g,{nationality:3,...o},(name,c)=>{see(name,c);at(name,c)});assert.deepEqual(wrong,[],lands[o.origin]);return c}
 const at=(code,level)=>leagues.findIndex(l=>l[1]===6+plan90.findIndex(p=>p.code===code)&&l[2]===level)
 test('v95: numbers that stand in every save never move',()=>{
- assert.equal(leagues.length,64);assert.equal(teamData.length,1299);assert.equal(clubsOf90().length,1058);assert.equal(world90,5)
- assert.deepEqual(lands.slice(6),['Holandia','Szkocja','Turcja','Portugalia','Belgia','Austria','Szwajcaria','Dania','Szwecja','Norwegia','Rumunia','Irlandia'])
+ // Stage 3 put six countries of the Americas behind them (lands96.test.mjs); what stood here stands.
+ assert.equal(steps96[2],64);assert.equal(Math.max(...leagues.slice(0,64).flatMap(l=>l[3])),1298);assert.ok(teamData.length>=1299);assert.equal(clubsOf90().filter(id=>id<1299).length,1058);assert.ok(world90>=5)
+ assert.deepEqual(lands.slice(6,18),['Holandia','Szkocja','Turcja','Portugalia','Belgia','Austria','Szwajcaria','Dania','Szwecja','Norwegia','Rumunia','Irlandia'])
  assert.deepEqual([21,26,27,63].map(d=>leagues[d][0]),['Liga Holenderska 3','Liga Szkocka 1','Liga Turecka 3 · 1','Liga Irlandzka 1'])
- assert.equal(new Set(teamData.map(t=>t[0])).size,1299)
+ assert.equal(new Set(teamData.slice(0,1299).map(t=>t[0])).size,1299)
  for(let d=21;d<64;d++)for(const id of leagues[d][3]){assert.equal(teamData[id][3],lands[leagues[d][1]]);assert.ok(info({power:[]},id).capacity>=300)}
  const men=new Set();for(let id=692;id<1299;id++)for(let j=0;j<11;j++)men.add(person90(id,j,1));assert.equal(men.size,607*11)
  for(const [a,b] of derbies90){assert.ok(derby88(a,b)&&derby88(b,a));assert.equal(teamData[a][3],teamData[b][3])}
@@ -71,7 +72,7 @@ test('v95: an academy of every country, in its own words',()=>{
 })
 const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 for(let origin=6;origin<18;origin++)if((origin-6)%parts===part-1)test('v95: three seasons from '+lands[origin]+' keep every rule',()=>{
- const c=run({seed:origin*20+3,origin,seasons:3,style:'stay'}),w=c.world;assert.equal(w.version,5);assert.equal(w.divisions.length,64)
+ const c=run({seed:origin*20+3,origin,seasons:3,style:'stay'}),w=c.world;assert.equal(w.version,world90);assert.equal(w.divisions.length,leagues.length)
  // The small text of the cloud gives the same career, letter for letter.
  assert.equal(JSON.stringify(read90(write90(c))),JSON.stringify(c))
 })
@@ -165,7 +166,7 @@ test('v95: careers of packages 88 and 94 end their season as begun and join with
    const w=c.world;see(name,c)
    if(c.season===2)assert.equal(w.events.map(e=>e.name).join(),names)
    if(name==='season'&&c.season===3){
-    joined++;assert.equal(w.divisions.length,64);assert.equal(w.version,world90);assert.equal(w.coeff.length,18)
+    joined++;assert.equal(w.divisions.length,leagues.length);assert.equal(w.version,world90);assert.equal(w.coeff.length,lands.length)
     for(const id of [772,1298])assert.equal(w.power[id],clubs90[id-firstClub90][4])
     for(const id of Object.keys(fix90).map(Number))assert.ok(w.power[id]>=20&&w.power[id]<=99)
    }
@@ -180,7 +181,7 @@ test('v95: the weakest league pays less, and its scorers count for less',()=>{
 
 // ---- The rules as they really are (v95) ----
 test('v95: Sweden, Norway and Ireland play from spring to autumn',()=>{
- let turns=0,moved=0;const codes=['SE','NO','IE'],list=leagues.map((l,d)=>d).filter(year90)
+ let turns=0,moved=0;const codes=['SE','NO','IE'],list=leagues.map((l,d)=>d).filter(d=>d<64&&year90(d))
  assert.deepEqual([...new Set(list.map(d=>plan90[leagues[d][1]-6].code))],codes)
  let was=null
  run({seed:287,origin:14,seasons:4,style:'stay'},(name,c)=>{
@@ -238,7 +239,7 @@ test('v95: Portugal gives a head start in the lower groups, Romania plays for th
  assert.ok(bonus>0);assert.equal(euro,3)
 })
 test('v95: second teams climb where the rules let them',()=>{
- assert.deepEqual(plan90.map((p,i)=>climbs90(leagues.findIndex(l=>l[1]===6+i&&l[2]===3))),[0,0,0,3,99,3,0,0,0,0,0,0])
+ assert.deepEqual(plan90.slice(0,12).map((p,i)=>climbs90(leagues.findIndex(l=>l[1]===6+i&&l[2]===3))),[0,0,0,3,99,3,0,0,0,0,0,0])
  const w=begin(g,{seed:5,origin:10,nationality:3}).world,be=at('BE',3),side=w.divisions[be].find(id=>reserve90(id)&&w.divisions[at('BE',1)].includes(parent90(id)))
  const table=[side,...w.divisions[be].filter(id=>id!==side)];assert.equal(able95(w,be,table)[0],side)
  // Its first team in the second league keeps it where it is.

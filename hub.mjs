@@ -60,7 +60,7 @@ import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
-import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90} from './lands90.mjs'
+import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90,zone96} from './lands90.mjs'
 import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupText95,europe95,weaker95} from './rules95.mjs'
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
@@ -950,7 +950,8 @@ function refreshBoards(){
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
       const text=ruleText90(d),old=leagues[d][1]<6,wide=wide90(w)
-      if(leagues[d][2]===1){
+      // Stage 3: the cups of Europe are for Europe. The Americas get their own with their continental cups.
+      if(leagues[d][2]===1&&!zone96(leagues[d][1])){
         const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
         html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
@@ -963,7 +964,7 @@ function refreshBoards(){
         if(e.rule90?.split){const list=split95(d)[e.parts90?'after':'before'];if(list.length)html+='<p>'+list.join(' ')+'</p>'}
         if(winter95.codes.includes(code90(leagues[d][1]))&&pause95(w,d)>winter95.days)html+='<p>'+winter95.text+'</p>'
       }
-      html+='<p class="zones">'+(leagues[d][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,d).drop?'<em>Spadek</em>':'')+'</p>'+(old||wide?guide('Ranking krajów · '+w.coeff[leagues[d][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
+      html+='<p class="zones">'+(leagues[d][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,d).drop?'<em>Spadek</em>':'')+'</p>'+((old||wide)&&!zone96(leagues[d][1])?guide('Ranking krajów · '+w.coeff[leagues[d][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
       html+=ahead93+'<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
         const games=slice90(e,k)
         // Two groups that met have other clubs than their first rounds.

@@ -15,10 +15,11 @@
 import {teams,countries,leagues as first} from './season26.mjs'
 import {clubs90,plan90,fix90,ground90} from './clubs90.mjs'
 // The switch: LANDS90 = 0 before the game loads gives the world as it was before v90,
-// 1 the one with the Netherlands and Scotland, 2 all countries of the plan.
-const stage90=globalThis.LANDS90??2
+// 1 the one with the Netherlands and Scotland, 2 all eighteen countries of Europe (package 95),
+// 3 the Americas as well.
+const stage90=globalThis.LANDS90??3
 export const on90=stage90>0
-const plan=on90?plan90.slice(0,stage90>1?plan90.length:2):[]
+const plan=on90?plan90.slice(0,stage90>2?plan90.length:stage90>1?12:2):[]
 export const firstClub90=692
 export const newClubs90=clubs90.filter(club=>club[3]<countries.length+plan.length)
 export const lands=countries.concat(plan.map(p=>p.name))
@@ -103,8 +104,17 @@ const axis=new Map(plan.flatMap(p=>p.axis||[]))
 export const axis90=id=>axis.get(id)
 // The leagues of one level of a country.
 export const level90=(n,level)=>leagues.flatMap((l,d)=>l[1]===n&&l[2]===level?[d]:[])
-// A career that has every country of the plan.
-export const wide90=w=>stage90>1&&w.divisions.length===leagues.length
+// A career that has every country of Europe: its 64 leagues, with or without the ones overseas.
+const europe96=first.length+plan.slice(0,12).reduce((n,p)=>n+p.leagues.length,0)
+export const wide90=w=>stage90>1&&w.divisions.length>=europe96
+// Stage 3: a career that has every league of the game.
+export const all96=w=>stage90>2&&w.divisions.length===leagues.length
+// The continent of a country overseas: 'S' or 'N'. Europe has none.
+export const zone96=n=>plan[n-countries.length]?.zone
+// The countries of Europe, the only ones with a place in its ranking and its cups.
+export const europe90=lands.flatMap((_,n)=>zone96(n)?[]:[n])
+// The leagues a career has at every step of the game's history: 21, 27, 64, all.
+export const steps96=[first.length,...[2,12,plan90.length].filter(n=>n<=plan.length).map(n=>first.length+plan.slice(0,n).reduce((a,p)=>a+p.leagues.length,0))]
 // Old guests that begin in their league with another strength or other seats.
 export const fixes90=stage90>1?fix90:{}
 export const newSeats90=stage90>1?ground90:{}
@@ -128,7 +138,7 @@ export function able95(w,d,table){
 // ---- Languages -----------------------------------------------------------------
 // The language of a country, under the name of the country it comes from. England and
 // Scotland share one, so a move between them needs no course and nobody feels a stranger.
-const tongues90={Szkocja:'Anglia',Irlandia:'Anglia',Austria:'Niemcy'}
+const tongues90={Szkocja:'Anglia',Irlandia:'Anglia',Austria:'Niemcy',Argentyna:'Hiszpania',Meksyk:'Hiszpania',Kolumbia:'Hiszpania',Chile:'Hiszpania',Brazylia:'Portugalia',USA:'Anglia'}
 export const tongue90=land=>tongues90[land]||land
 // ---- Cups --------------------------------------------------------------------
 // {name, land, dates, play, legs, late, final}: play is how many clubs play in every round,
@@ -197,8 +207,8 @@ export function enter90(t,id){
  return start90(t,step)
 }
 // The version of the world inside a save: 2 up to package 90, 4 with these countries and the
-// texts of save90.mjs, 5 with all the countries of Europe. (3 had the countries in plain text and never left the workshop.)
+// texts of save90.mjs, 5 with all the countries of Europe, 6 with the Americas. (3 had the countries in plain text and never left the workshop.)
 // A save with a higher number comes from a newer game and stays closed.
-export const world90=5
+export const world90=6
 export const version90=p=>p?.world?.version||0
 export const newer90=p=>version90(p)>world90

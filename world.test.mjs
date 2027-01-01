@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete,book91} from './world.mjs'
-import {bars90,cups90,homeLeague90,rounds90,rules90} from './lands90.mjs'
+import {leagues as leagues90,bars90,cups90,homeLeague90,rounds90,rules90} from './lands90.mjs'
 import {teamData} from './world.mjs'
 import {shopPanel,shopAction} from './shop.mjs'
 function player(nationality=0){
@@ -98,7 +98,11 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
     assert.equal(t.games.length,t.bar90.play.reduce((n,k,i)=>n+t.bar90.legs[i]*k/2,0))
     // The loser of a tie against the drop goes down, every other winner plays above.
     if(t.bar90.prize==='euro')assert.ok(w.entries.flat().includes(t.winner),t.name)
-    else if(t.bar90.prize!=='down')assert.ok(w.next[t.upper].includes(t.winner)&&!w.next[t.d].includes(t.winner),t.name)
+    // Stage 3: the level above may have two groups (Argentina); the winner plays in one of them.
+    else if(t.bar90.prize!=='down'){
+      const [,land,level]=leagues90[t.upper],above=leagues90.flatMap((l,d)=>l[1]===land&&l[2]===level?[d]:[])
+      assert.ok(above.filter(d=>w.next[d].includes(t.winner)).length===1&&!w.next[t.d].includes(t.winner),t.name)
+    }
   }
   assert.equal(playoffs.filter(t=>t.four).length,6)
   for(const p of playoffs){
@@ -109,7 +113,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.length)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!(x.from>1)).length) // stage 3: Mexico's cup starts in the second season
   assert.equal(w.events.filter(t=>t.kind==='world'&&t.games.length===18*t.phase+45).length,3)
   for(const cup of w.events.filter(t=>t.kind==='world')){
     const games=cup.games.slice(0,18*cup.phase)
@@ -120,7 +124,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   }
   assert.equal(c.archive[0].xi.length,11)
   assert.equal(standings(w.events[0])[0],396)
-  assert.equal(new Set(w.next.flat()).size,1058)
+  assert.equal(new Set(w.next.flat()).size,new Set(leagues90.flatMap(l=>l[3])).size);assert.equal(new Set(w.next.slice(0,64).flat()).size,1058)
   for(const t of w.events.slice(0,leagues.length)){
     for(const p of leaders(c,t)){
       if(p.role==='Bramkarz')assert.equal(p.g,0)

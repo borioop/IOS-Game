@@ -7104,3 +7104,9 @@ O Puchar Odkrywców|Per la Coppa degli Esploratori
 Baraż o puchary|Spareggio europeo
 Koniec sezonu ligi|Fine del campionato
 Liga gra dalej|Campionato in corso
+Liga Brazylijska|Lega Brasiliana
+Liga Argentyńska|Lega Argentina
+Liga Amerykańska|Lega Americana
+Liga Meksykańska|Lega Messicana
+Liga Kolumbijska|Lega Colombiana
+Liga Chilijska|Lega Cilena

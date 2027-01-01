@@ -7075,6 +7075,12 @@ Por la Copa de los Descubridores
 Playoff europeo
 Fin de la temporada de liga
 Liga en curso
+Liga Brasileña
+Liga Argentina
+Liga Estadounidense
+Liga Mexicana
+Liga Colombiana
+Liga Chilena
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14252,6 +14258,12 @@ Pela Copa dos Descobridores
 Repescagem europeia
 Fim da temporada da liga
 Liga em andamento
+Liga Brasileira
+Liga Argentina
+Liga Americana
+Liga Mexicana
+Liga Colombiana
+Liga Chilena
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21424,6 +21436,12 @@ Um den Entdeckerpokal
 Europapokal-Play-off
 Ende der Ligasaison
 Liga läuft noch
+Brasilianische Liga
+Argentinische Liga
+Amerikanische Liga
+Mexikanische Liga
+Kolumbianische Liga
+Chilenische Liga
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28609,6 +28627,12 @@ Pour la Coupe des Découvreurs
 Barrage européen
 Fin de la saison de championnat
 Championnat en cours
+Ligue brésilienne
+Ligue argentine
+Ligue américaine
+Ligue mexicaine
+Ligue colombienne
+Ligue chilienne
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35802,6 +35826,12 @@ Per la Coppa degli Esploratori
 Spareggio europeo
 Fine del campionato
 Campionato in corso
+Lega Brasiliana
+Lega Argentina
+Lega Americana
+Lega Messicana
+Lega Colombiana
+Lega Cilena
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -42975,6 +43005,12 @@ Om de Ontdekkersbeker
 Europese play-off
 Einde van het competitieseizoen
 Competitie loopt nog
+Braziliaanse Liga
+Argentijnse Liga
+Amerikaanse Liga
+Mexicaanse Liga
+Colombiaanse Liga
+Chileense Liga
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50220,6 +50256,12 @@ Kâşifler Kupası için
 Avrupa play-off’u
 Lig sezonu sona erdi
 Lig devam ediyor
+Brezilya Ligi
+Arjantin Ligi
+Amerika Ligi
+Meksika Ligi
+Kolombiya Ligi
+Şili Ligi
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57564,6 +57606,12 @@ Demi Piala Penjelajah
 Play-off Eropa
 Akhir musim liga
 Liga masih berjalan
+Liga Brasil
+Liga Argentina
+Liga Amerika
+Liga Meksiko
+Liga Kolombia
+Liga Cile
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

@@ -7175,3 +7175,9 @@ O Puchar Odkrywców|Demi Piala Penjelajah
 Baraż o puchary|Play-off Eropa
 Koniec sezonu ligi|Akhir musim liga
 Liga gra dalej|Liga masih berjalan
+Liga Brazylijska|Liga Brasil
+Liga Argentyńska|Liga Argentina
+Liga Amerykańska|Liga Amerika
+Liga Meksykańska|Liga Meksiko
+Liga Kolumbijska|Liga Kolombia
+Liga Chilijska|Liga Cile
