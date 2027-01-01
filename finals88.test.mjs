@@ -30,7 +30,8 @@ test('v88: every club final is on neutral ground, no other club match is',()=>{
  // final has two legs. The ninth one plays in England: two cup finals and the final of Liga Elity.
  // Stage 3 C2: with the cups of the continent the ninth career moves to Argentina (its finals are neutral too, and
  // cities88 now holds the towns of the title finals). The fifth one is in England: league cup, cup, Liga Elity.
- strong(3,5,2,(c,f,g)=>{
+ // Stage 3 audit (calendar of the year leagues, cups of 2027): the courses moved; the sixth career has all of it now.
+ strong(3,6,2,(c,f,g)=>{
   if(f.national){
    if(!f.t.real83||!g.neutral50)return
    // A tournament abroad: the ground is in the country of the hosts, never one of the two teams.

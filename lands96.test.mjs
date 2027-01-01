@@ -62,7 +62,7 @@ test('stage 3: as many go down as come up, and closed leagues move nobody',()=>{
   assert.equal(b.play.length,b.legs.length);/* Audit A2: groups first send so many clubs to the ladder. */let left=b.pool?b.pool.groups*b.pool.take:b.seats.length;for(const n of b.play){assert.ok(n%2===0&&n<=left,b.name);left-=n/2}assert.equal(left,1,b.name)
   // Phase B1: seats by the place in the table, or by a title, a zone or another play-off (lands96b.test.mjs).
   for(const [l,place,kind] of b.seats)assert.ok(l>=64&&(kind||place>=1&&place<=leagues[l][3].length),b.name)
-  if(b.prize!=='title')assert.ok(year90(b.d)&&b.days.flat().every(x=>x>150&&x<230),b.name)
+  if(b.prize!=='title')assert.ok(year90(b.d)&&b.days.flat().every(x=>x>/* Audit B8: Argentina 2 ends in October now */100&&x<230),b.name)
  }
 })
 // Phase C1: Mexico has no cup of the country (the real one has not been played since 2020), the other cups run by

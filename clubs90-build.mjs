@@ -42,7 +42,9 @@ const winter=[[196,200],[206,210],[218,224]],north={year:1,autumn:15,to:190,from
 // Stage 3: the eight of a table in the order of the ladder, the days of play-offs over two legs, and Mexico's.
 const eight=[1,8,4,5,2,7,3,6],four=[1,3,5,7,2,4,6,8],autumn8=[[186,190],[196,200],[208,214]],spring8=[[456,460],[466,472],[480,486]]
 const liguilla=v=>({seats:eight.map(p=>[v,0,p]),play:[8,4,2],legs:[2,2,2],edge:[1,1,0],seed:1,prize:'title'})
-const south={year:1,autumn:19,to:200,from:290,extra:[25,45,55,125,145,335]},cup7=[26,66,136,216,276,346,436],cup6=cup7.slice(1)
+// Stage 3 audit (B8): the leagues of the calendar year play in June and July as the real ones do.
+const tens=(a,b)=>Array.from({length:(b-a)/10+1},(_,i)=>a+10*i)
+const south={year:1,autumn:17,to:200,from:290,until:570,extra:[25,45,125,145]},cup7=[26,66,136,216,276,346,436],cup6=cup7.slice(1)
 const own=[
  {code:'NL',coeff:11,money:{rich:.3,keen:.92,firm:.95,share:[1,.4,.15],book:[31,2.5,.1],least:[.8,.1,.01]},
   rules:{1:{down:2},2:{up:2,down:2},3:{up:2}},
@@ -109,37 +111,37 @@ const own=[
  // phases B and C). one: the groups of that level are one league with zones. zone: the continent.
  // closed leagues have up 0 and down 0. Cups here still follow the plan: one match a round.
  {code:'BR',zone:'S',free:1,coeff:10,board:'ACADEMIA',money:{rich:.35,keen:.9,firm:.9,share:[1,.4,.15],book:[35,3,.3],least:[1,.1,.01]},
-  rules:{1:{down:4,weeks:south},2:{up:2,down:4,weeks:{...south,from:310,extra:[25,45,55,125,145,325,355,405]}},
+  rules:{1:{down:4,weeks:south},2:{up:2,down:4,weeks:{year:1,autumn:18,to:190,from:370,until:570,extra:[25,45,55,125,145]}},
    // Once against everybody, then the best eight in two groups of four (1, 4, 5, 8 and 2, 3, 6, 7) from nothing:
    // two of each go up, and the winners of the groups play for the title.
-   3:{up:4,rounds:23,split:{after:23,groups:[[0,3,4,7],[1,2,5,6]],parts:[[4,6],[4,6],[16,0]],zero:1},weeks:{year:1,autumn:17,to:200,from:390,extra:[25,45,405,425,445]}}},
-  bars:[{seats:[[3,0,1],[3,0,2]],play:[2],legs:[2],prize:'title',days:[[206,212]],name:'Finał · Liga Brazylijska 3'},{seats:[[2,0,3],[2,0,6]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]]},{seats:[[2,0,4],[2,0,5]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]],name:'Baraż 2 · Liga Brazylijska 2'}],
+   3:{up:4,rounds:23,split:{after:23,groups:[[0,3,4,7],[1,2,5,6]],parts:[[4,6],[4,6],[16,0]],zero:1},weeks:{year:1,autumn:12,to:130,from:390,until:570,extra:[25,45]}}},
+  bars:[{seats:[[3,0,1],[3,0,2]],play:[2],legs:[2],prize:'title',days:[[138,146]],name:'Finał · Liga Brazylijska 3'},{seats:[[2,0,3],[2,0,6]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]]},{seats:[[2,0,4],[2,0,5]],play:[2],legs:[2],edge:[1],prize:'up',days:[[206,210]],name:'Baraż 2 · Liga Brazylijska 2'}],
   // The cup of the calendar year: the lower clubs play down to twelve, the first level comes in at the round of 32,
   // two legs from there to the semi-finals, and one final in the capital in December.
   cup:[{play:[40,24,32,16,8,4,2],legs:[1,1,2,2,2,2,1],late:{clubs:20,from:2},year:1}],
   dates:[[296,336,426,446,16,36,66,116,136,186,202]]},
  {code:'AR',zone:'S',free:1,coeff:9,board:'ACADEMIA',money:{rich:.15,keen:.8,firm:.8,share:[1,.4,.15],book:[22,2,.2],least:[.5,.05,.01]},
-  rules:{1:{down:2,avg:1,rounds:30,halves:15,derby:{first:7,extra:22},weeks:{year:1,autumn:15,to:180,from:275,until:440,extra:[25,45,125]}},2:{up:0,down:2,weeks:{year:1,autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]}},
-   3:{up:1,weeks:{year:1,autumn:21,to:190,from:290,extra:[25,45,55,65,115,125,145,185,305,335,405,425,445]}}},
+  rules:{1:{down:2,avg:1,rounds:30,halves:15,derby:{first:7,extra:22},weeks:{year:1,autumn:12,to:180,from:275,until:570,skip:tens(460,540)}},2:{up:0,down:2,weeks:{year:1,autumn:10,to:110,from:300,until:570,extra:[25,45]}},
+   3:{up:1,weeks:{year:1,autumn:16,to:190,from:290,until:570,extra:[25,45]}}},
   // Two tournaments: eight of each zone, crossed, one match at the better side, the final on neutral ground.
-  bars:[...[['Apertura',[[448],[456],[466],[478]],['Córdoba',57000],['La Plata',53000]],['Clausura',[[186],[192],[200],[210]],['La Plata',53000],['Córdoba',57000]]].map(([name,days,[city,seats],[other,fewer]],half)=>
+  bars:[...[['Apertura',[[462],[470],[482],[494]],['Córdoba',57000],['La Plata',53000]],['Clausura',[[186],[192],[200],[210]],['La Plata',53000],['Córdoba',57000]]].map(([name,days,[city,seats],[other,fewer]],half)=>
     ({seats:[1,16,8,9,4,13,5,12,2,15,7,10,3,14,6,11].map(p=>[1,0,p]),play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half,days,name:name+' · Liga Argentyńska 1',
      arena:[[city,'Argentyna',seats],{when:'^'+city,at:[other,'Argentyna',fewer]}]})),
    // The winners of the zones play for the first place above. The loser joins the seven winners of the first round.
-   {seats:[[2,0,1],[2,1,1]],play:[2],legs:[1],neutral:1,prize:'up',name:'Finał o awans · Liga Argentyńska 2',days:[[154]]},
-   {seats:[...[[2,8],[3,7],[4,6]].flatMap(([a,b])=>[[2,0,a],[2,1,b],[2,1,a],[2,0,b]]),[2,0,5],[2,1,5],[2,0,0,'l','Finał o awans · Liga Argentyńska 2']],play:[14,8,4,2],legs:[1,2,2,2],edge:[1,0,0,0],seed:1,prize:'up',name:'Baraż · Liga Argentyńska 2',days:[[156],[178,182],[188,194],[202,208]]},
+   {seats:[[2,0,1],[2,1,1]],play:[2],legs:[1],neutral:1,prize:'up',name:'Finał o awans · Liga Argentyńska 2',days:[[116]]},
+   {seats:[...[[2,8],[3,7],[4,6]].flatMap(([a,b])=>[[2,0,a],[2,1,b],[2,1,a],[2,0,b]]),[2,0,5],[2,1,5],[2,0,0,'l','Finał o awans · Liga Argentyńska 2']],play:[14,8,4,2],legs:[1,2,2,2],edge:[1,0,0,0],seed:1,prize:'up',name:'Baraż · Liga Argentyńska 2',days:[[124],[132,138],[144,150],[178,184]]},
    ...[0,1].map(g=>({seats:[[2,9],[5,6],[3,8],[4,7]].flatMap(([a,b])=>[[3,g,a],[3,g,b]]),play:[8,4,2],legs:[1,1,1],prize:'up',days:winter}))],
   // One match a round from January to December.
   cup:[{clubs:64,pick:[30,8,7,7,12],play:[64,32,16,8,4,2],late:null,fixed:1,neutral:64,year:1,
    grounds:[['San Nicolás',25000],['Santa Fe',40000],['San Luis',15000],['Salta',20408],['Mendoza',42500],['San Juan',25286],['Resistencia',25000],['La Rioja',15000],['Catamarca',30000],['Rosario',42000]]}],
   dates:[[276,346,426,36,136,216]]},
  {code:'US',zone:'N',free:1,one:[2],coeff:6,board:'ACADEMY',money:{rich:.45,keen:1,firm:.85,share:[1,.3,.1],book:[30,1.5,.1],least:[1,.1,.01]},
-  rules:{1:{rounds:34,divs:1,weeks:{autumn:20,to:215,from:310,until:430,extra:[25,45,55,125,145,335,355,405]}},2:{rounds:30,zones:[12,12],mix:{rounds:[2,6,9,13,17,20,24,27]},weeks:{year:1,autumn:15,to:150,from:340,extra:[25,45,55,125,405,425,445]}},3:{weeks:{year:1,autumn:17,to:150,from:340,extra:[25,45,55,115,125,145,355,395,405,425,445,455]}}},
+  rules:{1:{rounds:34,divs:1,weeks:{autumn:20,to:215,from:310,until:430,extra:[25,45,55,125,145,335,355,405]}},2:{rounds:30,zones:[12,12],mix:{rounds:[2,6,9,13,17,20,24,27]},weeks:{year:1,autumn:10,to:130,from:340,until:570}},3:{weeks:{year:1,autumn:12,to:130,from:340,until:570,extra:[25,45]}}},
   // The title at every level is played for: sixteen at the top (the winners of the divisions and the best eleven),
   // eight of each conference below it, eight at the third level.
   bars:[{seats:[1,16,8,9,4,13,5,12,2,15,7,10,3,14,6,11].map(p=>[1,0,p,'q']),play:[16,8,4,2],legs:[2,2,1,1],prize:'title',days:[[438,442],[448,452],[462],[474]],name:'Faza finałowa · Liga Amerykańska 1'},
-   {seats:[0,1].flatMap(z=>eight.map(p=>[2,0,p,'z',z])),play:[16,8,4,2],legs:[1,1,1,1],prize:'title',days:[[154],[178],[184],[192]],name:'Faza finałowa · Liga Amerykańska 2'},
-   {seats:eight.map(p=>[3,0,p]),play:[8,4,2],legs:[1,1,1],prize:'title',days:[[154],[178],[184]],name:'Faza finałowa · Liga Amerykańska 3'}],
+   {seats:[0,1].flatMap(z=>eight.map(p=>[2,0,p,'z',z])),play:[16,8,4,2],legs:[1,1,1,1],prize:'title',days:[[140],[146],[152],[178]],name:'Faza finałowa · Liga Amerykańska 2'},
+   {seats:eight.map(p=>[3,0,p]),play:[8,4,2],legs:[1,1,1],prize:'title',days:[[146],[152],[178]],name:'Faza finałowa · Liga Amerykańska 3'}],
   // The open cup of the calendar year, without the clubs from Canada: the lower levels begin, the first level comes
   // in later (its six weakest clubs a round before the others), and the final is at the ground of a finalist.
   cup:[{clubs:69,out:['Vancouver Seawall','Toronto Streetcars','Montréal Escaliers'],play:[10,64,32,16,8,4,2],late:{clubs:32,from:1},year:1,home:1}],
@@ -152,10 +154,10 @@ const own=[
   // No cup of the country: the real one has not been played since 2020.
   cup:[],dates:[]},
  {code:'CO',zone:'S',free:1,coeff:5,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
-  rules:{1:{down:2,avg:2,rounds:40,halves:20,derby:{first:19,extra:9},weeks:{year:1,autumn:20,to:150,from:270,until:430,extra:[15,25,45,55,65,115,125,145,285,305,335,405]}},2:{up:0,down:2,halves:15,weeks:{year:1,autumn:15,to:150,from:300,until:435,extra:[45,55,125,335,405]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
+  rules:{1:{down:2,avg:2,rounds:40,halves:20,derby:{first:19,extra:9},weeks:{year:1,autumn:18,to:150,from:270,until:570,skip:tens(470,550),extra:[15,25,45,55,65,115,125,145,335]}},2:{up:0,down:2,halves:15,weeks:{year:1,autumn:13,to:150,from:300,until:570,skip:tens(440,550),extra:[45,55,125,335,405]}},3:{up:1,weeks:{year:1,autumn:11,to:190,from:300,until:570,skip:tens(480,550)}}},
   // Two tournaments a year, eight play on over two legs. Below, the two champions meet for the first place above
   // (one club with both titles has it), and the loser meets the best of the year for the second.
-  bars:[...[['Apertura',[436,442,448,454,460,466],[[472,480]]],['Finalización',[180,184,190,194,200,206],[[212,220]]]].map(([name,pool,days],half)=>({seats:four.map(p=>[1,0,p]),pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:pool},play:[2],legs:[2],prize:'title',half,days,name:name+' · Liga Kolumbijska 1'})),
+  bars:[...[['Apertura',[464,468,474,478,484,488],[[494,502]]],['Finalización',[180,184,190,194,200,206],[[212,220]]]].map(([name,pool,days],half)=>({seats:four.map(p=>[1,0,p]),pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:pool},play:[2],legs:[2],prize:'title',half,days,name:name+' · Liga Kolumbijska 1'})),
    ...[['Apertura',[436,442,448,454,460,466],[[472,480]]],['Finalización',[152,156,176,180,184,188],[[192,196]]]].map(([name,pool,days],half)=>({seats:four.map(p=>[2,0,p]),pool:{groups:2,size:4,rounds:6,take:1,draw:1,days:pool},play:[2],legs:[2],prize:'title',half,days,name:name+' · Liga Kolumbijska 2'})),
    {seats:[[2,0,0,'c'],[2,0,1,'c']],play:[2],legs:[2],prize:'up',name:'Finał o awans · Liga Kolumbijska 2',days:[[200,204]]},
    {seats:[[2,0,2,'l','Finał o awans · Liga Kolumbijska 2'],[2,0,1,'y','Finał o awans · Liga Kolumbijska 2']],play:[2],legs:[2],prize:'up',name:'Baraż · Liga Kolumbijska 2',days:[[210,216]]}],
@@ -163,16 +165,16 @@ const own=[
   cup:[{clubs:36,levels:[1,2],play:[8,32,16,8,4,2],legs:[1,1,1,1,2,2],late:null,year:1,home:1}],
   dates:[[256,296,346,396,36,66,135,155]]},
  {code:'CL',zone:'S',free:1,coeff:4,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
-  rules:{1:{down:2,weeks:{year:1,autumn:15,to:200,from:280}},2:{up:1,down:1,weeks:{year:1,autumn:15,to:190,from:300,extra:[55,125]}},
+  rules:{1:{down:2,weeks:{year:1,autumn:15,to:200,from:280}},2:{up:1,down:1,weeks:{year:1,autumn:12,to:190,from:300,until:570,extra:[55,125]}},
    // North and south, twice inside the zone; then the best three of each and the better fourth play for the
    // one place above, the other seven among themselves, all from nothing.
-   3:{up:1,rounds:14,zones:[7,7],north:['Ovalle','Salamanca','Concón','Colina','Lo Barnechea','Santiago','San Joaquín'],split:{after:14,parts:[[7,14],[7,14]],zero:1},weeks:{year:1,autumn:14,to:200,from:300}}},
+   3:{up:1,rounds:14,zones:[7,7],north:['Ovalle','Salamanca','Concón','Colina','Lo Barnechea','Santiago','San Joaquín'],split:{after:14,parts:[[7,14],[7,14]],zero:1},weeks:{year:1,autumn:12,to:200,from:330,until:570}}},
   bars:[{seats:[[2,0,3],[2,0,8],[2,0,4],[2,0,7],[2,0,5],[2,0,6],[2,0,2]],play:[6,4,2],legs:[2,2,2],prize:'up',days:[[194,198],[204,208],[218,224]]}],
   // Both cups of the calendar year begin in groups of four: the cup of the country with two clubs of each level in
   // a group (once against everybody, two go on, two legs up to the semi-finals), the league cup of the first level
   // twice against everybody (the winner goes on, the semi-finals over two legs). One final each, on neutral ground.
   cup:[{pool:{groups:8,size:4,rounds:3,take:2},play:[16,8,4,2],legs:[2,2,2,1],year:1},{pool:{groups:4,size:4,rounds:6,take:1},play:[4,2],legs:[2,1],year:1,neutral:0}],
-  dates:[[256,276,296,326,346,396,416,36,66,156],[266,286,316,336,366,406,116,136,176]]}
+  dates:[[256,276,296,326,346,396,416,36,66,156],[476,484,492,502,512,522,536,546,566]]}
 ]
 const first=692,clubs=[],lands=[]
 const fail=text=>{throw Error(text)}
@@ -261,7 +263,8 @@ for(const x of own){
   const count=o.play?o.play.length:q.rounds,whole=2**(count-1),play=o.play||q.play||[2*(n-whole),...Array.from({length:count-1},(_,j)=>whole>>j)],dates=x.dates[i],legs=o.legs||!i&&x.legs
   if(play.length!==count||dates.length!==(pool?pool.rounds:0)+(legs||play).reduce((a,b)=>a+(legs?b:1),0))fail('Rounds of the cup '+x.code)
   // A cup of the calendar year: the spring first, the final before the winter turn.
-  if(o.year&&(dates.some((d,j)=>j&&(d>230)!==(dates[j-1]>230)&&d>230)||dates[0]<=230||dates.at(-1)>230||dates.some((d,j)=>j&&d<=dates[j-1]&&!(d<=230&&dates[j-1]>230))))fail('Days of the cup '+x.code)
+  // (Stage 3 audit: a cup of the middle of the year, like Chile's league cup, ends before the summer.)
+  if(o.year&&dates.some(d=>d<=230)&&(dates.some((d,j)=>j&&(d>230)!==(dates[j-1]>230)&&d>230)||dates[0]<=230||dates.at(-1)>230||dates.some((d,j)=>j&&d<=dates[j-1]&&!(d<=230&&dates[j-1]>230))))fail('Days of the cup '+x.code)
   const enter=late?late.clubs&&Number.isInteger(late.from)?late.from:play.length-({'Ćwierćfinał':3,'1/8 finału':4}[late.from]??fail(late.from)):0
   // The ladder has to close: who is left after a round, the byes and the late ones.
   let left=(pool?play[0]:n)-play[0]

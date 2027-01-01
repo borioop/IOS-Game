@@ -7235,6 +7235,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Danach entscheidet die Jahrestabelle.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Im Großen Südpokal spielen der Meister, der Vizemeister und der Ligapokalsieger, der Landespokalsieger hat Vorrang im Zwei-Ozeane-Pokal.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Einer dieser Plätze gehört dem besten Klub aus Kanada.
+Najlepszy klub z Kanady ma osobne miejsce.|Der beste Klub aus Kanada hat einen eigenen Platz.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|Die weiteren Plätze gehen an die stärksten übrigen Klubs beider Ligen.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Vorrang haben die Meister beider Turniere, danach entscheidet die Gesamttabelle der Saison.
 Dywizje|Divisionen
 Dywizja 1|Division 1

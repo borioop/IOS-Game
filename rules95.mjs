@@ -205,12 +205,14 @@ export const cont95={
 }
 // The places of a country in the cups of its continent, on the page of its first league: who has the right first.
 const first96='Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.',holders96='Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.'
+// Audit B2: the cup of the north of 2027: Canada has seats of its own, three more go to clubs of both leagues.
+const more96='Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.'
 export const america95={
  BR:[first96,holders96],AR:[first96,holders96],
  CO:['Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju. Potem decyduje tabela roku.',holders96],
  CL:['W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.',holders96],
- US:[first96,'Jedno z tych miejsc należy do najlepszego klubu z Kanady.'],
- MX:['Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.']
+ US:[first96,'Najlepszy klub z Kanady ma osobne miejsce.',more96],
+ MX:['Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.',more96]
 }
 // The headings of the zones of a table (AR 1, US 2, CL 3 before its groups), the divisions of US 1, the table of averages.
 // (Audit A1: Argentina 1 has one table now. Its two headings stay for a year of an older save that still runs in zones.)

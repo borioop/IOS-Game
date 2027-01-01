@@ -86,6 +86,8 @@ test('v52: one award won many times is one statue with a counter',()=>{
  const html=honours52(['Król strzelców · Liga Elity','Król strzelców · Puchar ligi · Anglia','Puchar ligi · Anglia','Spadek'])
  assert.equal(html.match(/<figure/g).length,2);assert.match(html,/× 2/);assert.match(html,/Spadek do niższej ligi/);assert.ok(html.indexOf('t52-misa')<html.indexOf('t52-siatka'))
  const {c}=strong(4,1),room=trophyRoom52(c,s=>String(s))
- const statues=room.match(/t52-[\w-]+/g);assert.equal(new Set(statues).size,statues.length-(c.world.loyalty.length>1?c.world.loyalty.length-1:0))
+ // Stage 3 audit: honours without a picture of their own (a play-off, the match of two cup winners) share the key,
+ // so two of them in one career are two statues that look alike. Every other statue stands once.
+ const statues=room.match(/t52-[\w-]+/g).filter(x=>x!=='t52-klucz');assert.equal(new Set(statues).size,statues.length-(c.world.loyalty.length>1?c.world.loyalty.length-1:0))
  assert.match(room,/Do zdobycia/)
 })

@@ -7397,6 +7397,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Sonra yıllık puan durumu belirler.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Büyük Güney Kupası’nda şampiyon, ikinci ve lig kupası şampiyonu oynar; ulusal kupa şampiyonunun İki Okyanus Kupası’nda önceliği vardır.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Bu kontenjanlardan biri Kanada’nın en iyi takımına aittir.
+Najlepszy klub z Kanady ma osobne miejsce.|Kanada'nın en iyi kulübünün ayrı bir kontenjanı var.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|Kalan kontenjanlar iki ligin diğer kulüplerinin en güçlülerine gider.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Öncelik iki turnuvanın şampiyonlarındadır, sonra sezonun genel puan durumu belirler.
 Dywizje|Gruplar
 Dywizja 1|Grup 1

@@ -7195,6 +7195,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|After that the full-year table decides.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|The champion, the runner-up and the league cup winner play in the Grand Southern Cup, and the national cup winner comes first in the Twin Oceans Cup.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|One of these places belongs to the best club from Canada.
+Najlepszy klub z Kanady ma osobne miejsce.|The best club from Canada has a place of its own.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|The remaining places go to the strongest of the other clubs from both leagues.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|The champions of both tournaments come first, then the full-season table decides.
 Dywizje|Divisions
 Dywizja 1|Division 1

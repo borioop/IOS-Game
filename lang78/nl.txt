@@ -7293,6 +7293,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Daarna beslist de jaarstand.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|In de Grote Zuidbeker spelen de kampioen, de nummer twee en de winnaar van de ligabeker; de winnaar van de nationale beker heeft voorrang in de Twee-Oceanenbeker.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Een van die plaatsen is voor de beste club uit Canada.
+Najlepszy klub z Kanady ma osobne miejsce.|De beste club uit Canada heeft een eigen plaats.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|De overige plaatsen gaan naar de sterkste van de andere clubs uit beide competities.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Voorrang hebben de kampioenen van beide toernooien, daarna beslist de totaalstand van het seizoen.
 Dywizje|Divisies
 Dywizja 1|Divisie 1

@@ -36,9 +36,9 @@ test('C2: the guests and the cups as they are written',()=>{
  const m=cup(MAIN),s=cup(SECOND),u=cup(SUPER),n=cup(NORTH)
  assert.deepEqual([m.pool,m.play,m.legs,m.places,m.guests,m.year,m.tier],[{groups:8,size:4,rounds:6,take:2},[16,8,4,2],[2,2,2,1],{BR:7,AR:6,CO:3,CL:3},13,1,1])
  assert.deepEqual([s.pool,s.play,s.legs,s.places,s.guests,s.year,s.tier,s.cross],[{groups:8,size:4,rounds:6,take:1},[16,16,8,4,2],[2,2,2,2,1],{BR:6,AR:6,CO:3,CL:3},14,1,2,MAIN])
- assert.deepEqual([u.play,u.legs,u.year,u.tier,u.home],[[2],[2],1,3,1]);assert.deepEqual([n.play,n.legs,n.places,n.guests,n.byes,n.year,n.home],[[22,16,8,4,2],[2,2,2,2,1],{MX:9,US:7},11,5,undefined,1])
+ assert.deepEqual([u.play,u.legs,u.year,u.tier,u.home],[[2],[2],1,3,1]);assert.deepEqual([n.play,n.legs,n.places,n.guests,n.byes,n.year,n.home],[[22,16,8,4,2],[2,2,2,2,1],{MX:6,US:6},11,5,undefined,1]);assert.deepEqual([n.canada,n.centre,n.isles,n.summer],[3,6,3,3])
  for(const c of [m,s])assert.equal(Object.values(c.places).reduce((a,b)=>a+b,0)+c.guests,32,c.name)
- assert.equal(Object.values(n.places).reduce((a,b)=>a+b,0)+n.guests,27)
+ assert.equal(n.places.MX+n.places.US+n.canada+n.centre+n.isles+n.summer,27);assert.equal(n.guests,n.centre+n.isles+n.canada-1)
  for(const c of conts){
   const rounds=(c.pool?.rounds||0)+c.legs.reduce((a,b)=>a+b,0);assert.equal(c.dates.length,rounds,c.name);assert.equal(new Set(c.dates).size,rounds)
   // No day in a window of the national teams, none of a league (0 and 5), of a cup of a country (6) or of play-offs (2, 8).
@@ -114,7 +114,9 @@ function look(w,e,at){
   }
  }else if(c.byes){
   // Five wait: the best of the countries with leagues and the best guest. The other 22 play the first round.
-  const byes=e.ids.slice(-5),first=e.games.slice(0,11);assert.equal(count(byes,id=>north.has(id)),1,at);assert.ok(byes.some(id=>landOf(id)==='Meksyk')&&byes.some(id=>['USA','Kanada'].includes(landOf(id))),at)
+  const byes=e.ids.slice(-5),first=e.games.slice(0,11);// Audit B2: who waits by the rules of 2027: a champion of Mexico, the play-off winner of the USA, the best of Central America, the best of the Caribbean and one more of the two leagues.
+  assert.equal(count(byes,id=>north.has(id)),2,at);assert.ok(byes.some(id=>landOf(id)==='Meksyk')&&byes.some(id=>['USA','Kanada'].includes(landOf(id)))&&byes.some(id=>landOf(id)==='Jamajka'),at)
+  assert.equal(count(e.ids,id=>landOf(id)==='Meksyk')+count(e.ids,id=>['USA'].includes(landOf(id)))+count(e.ids,id=>landOf(id)==='Kanada'),18,at);assert.equal(count(e.ids,id=>landOf(id)==='Kanada'&&north.has(id)),2,at);assert.equal(count(e.ids,id=>landOf(id)==='Jamajka'),2,at);assert.equal(count(e.ids,id=>north.has(id)),11,at)
   for(const x of first)for(const id of x.slice(0,2))assert.ok(!byes.includes(id),at+' '+team(id)+' waits')
   if(e.round>2)for(const id of byes)assert.ok(e.games.slice(22,30).some(x=>x.includes(id)),at+' '+team(id)+' comes in with the last sixteen')
  }
@@ -175,7 +177,8 @@ test('C2: a new career finds the cups of both continents, whatever the seed',()=
    assert.ok(of(m).every(id=>w.divisions[d].includes(id)),name+' from the first level');assert.ok(of(s).every(id=>w.power[id]<=weak),name+' the best in the main cup')
    assert.ok(w.divisions[d].filter(id=>!reserve90(id)&&!m.ids.includes(id)&&!s.ids.includes(id)).every(id=>w.power[id]<=Math.min(...of(s).map(id=>w.power[id]))),name+' the next in the second')
   }
-  assert.deepEqual(byLand(n.ids.filter(id=>!north.has(id)&&landOf(id)==='Meksyk')),{Meksyk:9});assert.equal(count(n.ids,id=>!north.has(id)&&landOf(id)!=='Meksyk'),7);assert.equal(count(n.ids,id=>north.has(id)),11)
+  // Audit B2: six of Mexico and six of the USA, one of Canada and three more of the two leagues; eleven guests.
+  {const mx=count(n.ids,id=>!north.has(id)&&landOf(id)==='Meksyk');assert.ok(mx>=6&&mx<=9,'Mexico '+mx);assert.equal(count(n.ids,id=>!north.has(id)),16);assert.equal(count(n.ids,id=>north.has(id)),11)}
   assert.ok(n.ids.some(id=>cup('Puchar kraju · USA').out.includes(id)),'a club of Canada from the league of the USA')
   // Every guest has an eleven and a strength, and the names of its men are of its language.
   for(const id of [...south,...north]){assert.equal(w.rosters[id].length,11);assert.equal(w.power[id],clubs90[id-firstClub90][4])}
@@ -226,7 +229,10 @@ function watch(seen,state){
    for(const id of champs)assert.ok(m1.ids.includes(id),code+' the champion '+team(id))
       assert.ok(mine.length>=cup(MAIN).places[code]&&mine.length<=cup(MAIN).places[code]+2,code+' '+mine.length);assert.equal(theirs.length,cup(SECOND).places[code],code)
    // A holder and the winner of a cup of the country can come from a lower level, as in life; nobody else.
-   const cups=cups90.filter(x=>x.land===n).map(x=>w.events.findLast(e=>e.name===x.name&&e.winner!=null)?.winner)
+   // (Audit B13: Chile's league cup ends in July now, after the cups of the continent were filled in January:
+   // its winner of the year before is the one with a place; that cup is kept among the events to be looked at.)
+   const past=x=>x.dates.every(d=>d>230)?w.events.find(e=>e.name===x.name&&e.kept96)?.winner:w.events.findLast(e=>e.name===x.name&&e.winner!=null)?.winner
+   const cups=cups90.filter(x=>x.land===n).map(past)
    for(const id of [...mine,...theirs])assert.ok(old.ids.includes(id)||cups.includes(id)||id===m0.winner||id===s0.winner,code+' '+team(id)+' played the first level last year')
    // Whoever is in the main cup by the table stands above everybody of the second cup who is there by the table.
    const byTable=ids=>ids.filter(id=>old.ids.includes(id)&&!champs.includes(id)&&!cups.includes(id)&&id!==m0.winner&&id!==s0.winner)
@@ -242,10 +248,10 @@ function watch(seen,state){
   const nc=w.events.filter(e=>e.name===NORTH);assert.equal(nc.length,1);assert.ok(nc[0].winner!=null,'north '+c.season);look(w,nc[0],'season '+c.season+' north')
   assert.equal(w.history.at(-1).history.filter(r=>r[0]===NORTH)[0][1],nc[0].winner)
   if(state.mx){
-   const mx=nc[0].ids.filter(id=>landOf(id)==='Meksyk'&&!north.has(id));assert.deepEqual(mx.slice().sort(),state.mx.slice().sort(),'the nine of Mexico: both champions and the table');assert.ok(nc[0].ids.includes(state.us),'the champion of the USA')
+   const mx=nc[0].ids.filter(id=>landOf(id)==='Meksyk'&&!north.has(id));for(const id of state.mx)assert.ok(mx.includes(id),'the six of Mexico: both champions and the table '+team(id));assert.ok(mx.length>=6&&mx.length<=9);assert.ok(nc[0].ids.includes(state.us),'the champion of the USA')
   }
   const MX=w.events[top90(land('MX'))],US=w.events[top90(land('US'))]
-  state.mx=[...new Set([...crowns96(MX),...final96(MX)])].slice(0,9);state.us=crowns96(US).at(-1)??final96(US)[0]
+  state.mx=[...new Set([...crowns96(MX),...final96(MX)])].slice(0,6);state.us=crowns96(US).at(-1)??final96(US)[0]
   seen.add('year '+c.season)
  }
 }
@@ -271,7 +277,11 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // the second cup with a club of Colombia; US 14 (US 2 before) the cup of the north to its final; BR 4 (AR 7 before)
 // joins a holder and plays the two matches of the winners. A holder is one of the best clubs of the continent and
 // asks only for a player who is good enough: that bot plays with the highest skill (of about fifty seeds none met one otherwise).
-const inside=[['AR',7,4,'climb',['group match','played Puchar Dwóch Oceanów']],['US',14,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',4,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
+// Audit B8, B2, B13, B16: the leagues play in June and July, the north has its seats of 2027, Chile's league cup is
+// played mid-year and the final of the north has its host by record: the courses moved again. US 14 (led north)
+// plays a group of the second cup; US 2 plays the cup of the north to its final; BR 18 with the highest skill joins
+// a holder and plays the two matches of the winners and a group of the main cup.
+const inside=[['US',14,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',2,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',18,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{

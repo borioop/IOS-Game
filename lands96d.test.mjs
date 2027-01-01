@@ -13,6 +13,9 @@ const here=new URL('.',import.meta.url).pathname,g=await load(here),json=JSON.st
 const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),level=(w,id)=>leagues[w.divisions.findIndex(ids=>ids.includes(id))][2]
 const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18&&!c.zone),spring=c=>c.dates.filter(d=>d>230).length
+// Audit B13: Chile's league cup is played from the end of May to July, as in life, so it begins and ends in one
+// spring of the game and never crosses the summer: 'over' are the cups that do.
+const short=c=>c.dates.every(d=>d>230),over=mine.filter(c=>!short(c))
 // Stage 3C2: the cups of the continents stand in cups90 as well (zone); lands96e.test.mjs looks at them, this file at the cups of the countries.
 const BR='Puchar kraju · Brazylia',AR='Puchar kraju · Argentyna',US='Puchar kraju · USA',CO='Puchar kraju · Kolumbia',CL='Puchar kraju · Chile',CLL='Puchar ligi · Chile'
 // The table of some matches, counted by hand: points, goals, goals against.
@@ -29,7 +32,7 @@ test('C1: the cups as they are written',()=>{
   const rounds=(c.pool?.rounds||0)+(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b,0)
   assert.equal(c.dates.length,rounds,c.name);assert.equal(new Set(c.dates).size,rounds)
   // The spring first, then the autumn, each in the order of its days; the final before the winter turn.
-  const at=spring(c);assert.ok(at>0&&at<rounds,c.name)
+  const at=spring(c);assert.ok(at>0&&(at<rounds||short(c)),c.name)
   for(let k=1;k<rounds;k++)if(k!==at)assert.ok(c.dates[k]>c.dates[k-1],c.name+' '+k)
   assert.ok(c.dates.slice(at).every(d=>d<230)&&c.dates.slice(0,at).every(d=>d>240),c.name)
   // No day in a window of the national teams, none on a league Saturday.
@@ -119,8 +122,10 @@ function look(w,e,label){
 }
 test('C1: a new career finds the spring of every cup played, whatever the seed',()=>{
  for(let seed=1;seed<=14;seed++){
-  const c=begin(g,{seed,origin:land(['BR','AR','US','MX','CO','CL'][seed%6])}),w=c.world,now=w.events.filter(e=>e.year96&&!e.cont96)
-  assert.deepEqual(now.map(e=>e.name),mine.map(c=>c.name),'seed '+seed);assert.ok(!w.events.some(e=>/Meksyk$/.test(e.name)&&e.kind==='cup'))
+  const c=begin(g,{seed,origin:land(['BR','AR','US','MX','CO','CL'][seed%6])}),w=c.world,now=w.events.filter(e=>e.year96&&!e.cont96&&!e.kept96)
+  // Audit B13: the cup that ended in July is there to be looked at, with its winner.
+  for(const x of mine.filter(short)){const e=w.events.filter(e=>e.name===x.name);assert.equal(e.length,1,x.name);assert.ok(e[0].kept96&&e[0].winner!=null&&e[0].year96===2026,x.name)}
+  assert.deepEqual(now.map(e=>e.name),over.map(c=>c.name),'seed '+seed);assert.ok(!w.events.some(e=>/Meksyk$/.test(e.name)&&e.kind==='cup'))
   for(const e of now){
    const x=cup(e.name);assert.equal(e.year96,2026);assert.equal(e.round,spring(x),e.name);assert.equal(e.winner,undefined)
    // The rest of its days are in the calendar of this season, in their order.
@@ -131,7 +136,6 @@ test('C1: a new career finds the spring of every cup played, whatever the seed',
   assert.equal(us.ids.slice(37).filter(id=>level(w,id)===1).length,27);assert.equal(us.ids.slice(37).filter(id=>level(w,id)===2).length,5)
   assert.ok(us.ids.slice(0,37).every(id=>level(w,id)>1))
   const co=now.find(e=>e.name===CO);assert.ok(co.ids.every(id=>level(w,id)<3));assert.equal(co.ids.length,36)
-  const cll=now.find(e=>e.name===CLL);assert.ok(cll.ids.every(id=>level(w,id)===1))
   // Audit A5: thirty of the first level, fifteen of the second (eight and seven), nineteen of the third (seven and twelve).
   const ar=now.find(e=>e.name===AR);assert.equal(ar.ids.length,64);assert.deepEqual([1,2,3].map(l=>ar.ids.filter(id=>level(w,id)===l).length),[30,15,19]);assert.equal(now.find(e=>e.name===BR).ids.length,64)
   // Nothing of the quiet spring is news.
@@ -156,8 +160,16 @@ function watch(seen){
   }
   if(name!=='end')return
   for(const x of mine){
-   const all=w.events.filter(e=>e.name===x.name),[done,open]=all
-   assert.equal(all.length,2,x.name+' '+c.season);assert.ok(all.every(e=>e.kind==='cup'&&e.play90===x.play||json(e.play90)===json(x.play)))
+   const all=w.events.filter(e=>e.name===x.name)
+   if(short(x)){
+    // The one of the year before was kept to be looked at; the one of this year ended in July.
+    assert.equal(all.length,2,x.name+' '+c.season);assert.ok(all[0].kept96&&all[0].year96===2025+c.season&&all[0].winner!=null,x.name);const done=all[1]
+    assert.ok(!done.kept96);assert.equal(done.year96,2026+c.season,x.name);assert.ok(done.winner!=null,x.name+' '+c.season);look(w,done,'season '+c.season)
+    assert.ok(done.ids.every(id=>level(w,id)===1)||c.season>0,x.name)
+    const rows=w.history.at(-1).history.filter(r=>r[0]===x.name);assert.equal(rows.length,1,x.name);assert.equal(rows[0][1],done.winner,x.name)
+    seen.add('year '+x.name.split(' · ')[1]);continue
+   }
+   const [done,open]=all;assert.equal(all.length,2,x.name+' '+c.season);assert.ok(all.every(e=>e.kind==='cup'&&e.play90===x.play||json(e.play90)===json(x.play)))
    assert.equal(done.year96,2025+c.season,x.name);assert.ok(done.winner!=null,x.name+' '+c.season);assert.equal(open.year96,2026+c.season);assert.equal(open.winner,undefined);assert.equal(open.round,spring(x),x.name)
    look(w,done,'season '+c.season);look(w,open,'season '+c.season)
    // The closed cup is in the book of this season with its winner, the running one is not there yet.
@@ -173,7 +185,8 @@ function watch(seen){
 // The last column: the player's club is known to play its cup in this career (a bot may leave the country).
 // (Phase C2 moved the courses: Colombia has seed 20 now, 11 before, to see a match of its cup.)
 // (Audit A5, A2: Argentina's cup has 64 clubs and the courses moved again: Argentina has seed 24 now (9 before), Colombia 22 (20 before).)
-const careers=[['BR',8,1],['AR',24,1],['US',10,1],['CO',22,1],['CL',12],['MX',13],['CL',14],['BR',15]]
+// (Audit B8: the leagues play in June and July and the courses moved once more: Argentina has seed 29, Colombia 23.)
+const careers=[['BR',8,1],['AR',29,1],['US',10,1],['CO',23,1],['CL',12],['MX',13],['CL',14],['BR',15]]
 careers.forEach(([code,seed,plays],i)=>{
  if(i%parts!==part-1)return
  test('C1: three seasons from '+code+' with seed '+seed,()=>{
@@ -193,7 +206,7 @@ if(part===1)test('C1: a career saved in the summer with its club in a running cu
  let found=null
  try{play(g,{seed:2,origin:land('US'),nationality:3,seasons:3,style:'stay'},(name,c)=>{if(name==='match'&&c.season===3){found=JSON.parse(json(c));throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
  const text=json(found),open=found.world.events.filter(e=>e.year96&&e.winner==null&&!e.cont96),me=found.world.me
- assert.deepEqual(open.map(e=>e.name),mine.map(x=>x.name));assert.ok(open.every(e=>e.year96===2028&&e.round===spring(cup(e.name))))
+ assert.deepEqual(open.map(e=>e.name),over.map(x=>x.name));assert.ok(open.every(e=>e.year96===2028&&e.round===spring(cup(e.name))))
  assert.ok(open.find(e=>e.name===US).alive.includes(me),'the club is still in the cup')
  for(const make of [write90,json])assert.ok(json(read90(make(found)))===text,make.name)
  const left=c=>c.world.events.some(e=>e.year96===2028&&e.winner==null),stages=[]
@@ -203,7 +216,7 @@ if(part===1)test('C1: a career saved in the summer with its club in a running cu
  // Audit A4: in the form of 2027 only the first round is in the spring, so the next cup match of a club of the
  // first level is the round of 64, right after the summer.
  assert.equal(a.season,3);assert.match(stages[0],/^1 /,stages.join());assert.ok(stages.length>=1&&stages.length<=6)
- for(const x of mine){const e=a.world.events.find(e=>e.name===x.name&&e.year96===2028);assert.ok(e.winner!=null,x.name);look(a.world,e,'after the summer')}
+ for(const x of over){const e=a.world.events.find(e=>e.name===x.name&&e.year96===2028);assert.ok(e.winner!=null,x.name);look(a.world,e,'after the summer')}
 })
 // Seed 16 from Chile: the player's club plays the groups of its cup. (Phase C2 moved the courses: before it was
 // seed 53 from Colombia, on loan in Chile.)

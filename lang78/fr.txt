@@ -7240,6 +7240,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Ensuite, le classement annuel départage.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Le champion, son dauphin et le vainqueur de la coupe de la ligue disputent la Grande Coupe du Sud ; le vainqueur de la coupe nationale a la priorité en Coupe des Deux Océans.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|L’une de ces places revient au meilleur club du Canada.
+Najlepszy klub z Kanady ma osobne miejsce.|Le meilleur club du Canada a sa propre place.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|Les places restantes reviennent aux plus forts des autres clubs des deux championnats.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|La priorité va aux champions des deux tournois, puis le classement général de la saison départage.
 Dywizje|Divisions
 Dywizja 1|Division 1

@@ -11,11 +11,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const at={},CL='Puchar kraju · Chile'
  play(g,{seed:12,origin:23,nationality:3,seasons:2},(name,c)=>{if(name!=='match')return
   const w=c.world,day=w.calendar[0]?.[0],open=w.events.find(e=>e.name===CL&&e.winner==null)
-  if(c.season===1&&!at.autumn&&day>150&&day<215)at.autumn=clean(c)
+  if(c.season===1&&!at.autumn&&day>110&&day<225)at.autumn=clean(c)
   if(c.season===1&&!at.groups&&day>230&&w.events.some(e=>e.pool96&&e.winner==null&&e.round>=1&&e.round<e.phase))at.groups=clean(c)
   if(c.season===1&&!at.ladder&&open?.pool96&&open.round>open.phase&&day>230)at.ladder=clean(c)
   if(c.season===2&&!at.summer)at.summer=clean(c)})
- assert.deepEqual(Object.keys(at),['autumn','groups','ladder','summer'])
+ // (Audit B13: with the league cup in mid-year, which of the two spring pictures comes first depends on the course.)
+ assert.deepEqual(Object.keys(at).sort(),['autumn','groups','ladder','summer'])
  const b=await chromium.launch(exe?{executablePath:exe}:{}),errors=[],wide=[]
  await Promise.all([[390,844,'pl'],[320,568,'de'],[820,1180,'es']].map(async([width,height,lang])=>{
   const x=await b.newContext({...devices['iPhone 13'],locale:'pl-PL',viewport:{width,height},deviceScaleFactor:dir?1.5:1}),p=await x.newPage(),name=lang+width

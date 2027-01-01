@@ -7194,6 +7194,8 @@ En la Gran Copa del Sur tienen prioridad los campeones de los dos torneos, y en 
 Después decide la tabla anual.
 En la Gran Copa del Sur juegan el campeón, el subcampeón y el campeón de la copa de la liga, y el campeón de la copa nacional tiene prioridad en la Copa de los Dos Océanos.
 Uno de esos cupos es para el mejor club de Canadá.
+El mejor club de Canadá tiene una plaza propia.
+Las plazas restantes son para los más fuertes de los demás clubes de ambas ligas.
 Tienen prioridad los campeones de los dos torneos; después decide la tabla general de la temporada.
 Divisiones
 División 1
@@ -14503,6 +14505,8 @@ Na Grande Copa Austral têm prioridade os campeões dos dois torneios, e na Copa
 Depois vale a tabela anual.
 Na Grande Copa Austral jogam o campeão, o vice e o campeão da copa da liga, e o campeão da copa nacional tem prioridade na Copa dos Dois Oceanos.
 Uma dessas vagas é do melhor time do Canadá.
+O melhor clube do Canadá tem uma vaga própria.
+As vagas restantes ficam com os mais fortes dos outros clubes das duas ligas.
 Têm prioridade os campeões dos dois torneios; depois vale a tabela geral da temporada.
 Divisões
 Divisão 1
@@ -21807,6 +21811,8 @@ Im Großen Südpokal haben die Meister beider Turniere Vorrang, im Zwei-Ozeane-P
 Danach entscheidet die Jahrestabelle.
 Im Großen Südpokal spielen der Meister, der Vizemeister und der Ligapokalsieger, der Landespokalsieger hat Vorrang im Zwei-Ozeane-Pokal.
 Einer dieser Plätze gehört dem besten Klub aus Kanada.
+Der beste Klub aus Kanada hat einen eigenen Platz.
+Die weiteren Plätze gehen an die stärksten übrigen Klubs beider Ligen.
 Vorrang haben die Meister beider Turniere, danach entscheidet die Gesamttabelle der Saison.
 Divisionen
 Division 1
@@ -29124,6 +29130,8 @@ En Grande Coupe du Sud, la priorité va aux champions des deux tournois ; en Cou
 Ensuite, le classement annuel départage.
 Le champion, son dauphin et le vainqueur de la coupe de la ligue disputent la Grande Coupe du Sud ; le vainqueur de la coupe nationale a la priorité en Coupe des Deux Océans.
 L’une de ces places revient au meilleur club du Canada.
+Le meilleur club du Canada a sa propre place.
+Les places restantes reviennent aux plus forts des autres clubs des deux championnats.
 La priorité va aux champions des deux tournois, puis le classement général de la saison départage.
 Divisions
 Division 1
@@ -36449,6 +36457,8 @@ Nella Grande Coppa del Sud hanno la precedenza le campionesse dei due tornei, ne
 Poi decide la classifica annuale.
 Nella Grande Coppa del Sud giocano la campionessa, la seconda e la vincitrice della coppa di lega; la vincitrice della coppa nazionale ha la precedenza nella Coppa dei Due Oceani.
 Uno di questi posti spetta alla migliore squadra del Canada.
+Il miglior club del Canada ha un posto tutto suo.
+I posti restanti vanno ai più forti tra gli altri club dei due campionati.
 Hanno la precedenza le campionesse dei due tornei, poi decide la classifica generale della stagione.
 Division
 Division 1
@@ -43754,6 +43764,8 @@ In de Grote Zuidbeker hebben de kampioenen van beide toernooien voorrang, in de 
 Daarna beslist de jaarstand.
 In de Grote Zuidbeker spelen de kampioen, de nummer twee en de winnaar van de ligabeker; de winnaar van de nationale beker heeft voorrang in de Twee-Oceanenbeker.
 Een van die plaatsen is voor de beste club uit Canada.
+De beste club uit Canada heeft een eigen plaats.
+De overige plaatsen gaan naar de sterkste van de andere clubs uit beide competities.
 Voorrang hebben de kampioenen van beide toernooien, daarna beslist de totaalstand van het seizoen.
 Divisies
 Divisie 1
@@ -51131,6 +51143,8 @@ Büyük Güney Kupası’nda öncelik iki turnuvanın şampiyonlarında, İki Ok
 Sonra yıllık puan durumu belirler.
 Büyük Güney Kupası’nda şampiyon, ikinci ve lig kupası şampiyonu oynar; ulusal kupa şampiyonunun İki Okyanus Kupası’nda önceliği vardır.
 Bu kontenjanlardan biri Kanada’nın en iyi takımına aittir.
+Kanada'nın en iyi kulübünün ayrı bir kontenjanı var.
+Kalan kontenjanlar iki ligin diğer kulüplerinin en güçlülerine gider.
 Öncelik iki turnuvanın şampiyonlarındadır, sonra sezonun genel puan durumu belirler.
 Gruplar
 Grup 1
@@ -58607,6 +58621,8 @@ Di Piala Agung Selatan prioritas diberikan kepada juara kedua turnamen, sedangka
 Setelah itu ditentukan klasemen tahunan.
 Di Piala Agung Selatan tampil sang juara, runner-up, dan juara piala liga, sedangkan juara piala nasional mendapat prioritas di Piala Dua Samudra.
 Salah satu jatah itu menjadi milik klub terbaik dari Kanada.
+Klub terbaik dari Kanada punya satu tempat sendiri.
+Tempat yang tersisa diberikan kepada klub terkuat lainnya dari kedua liga.
 Prioritas diberikan kepada juara kedua turnamen, lalu ditentukan klasemen keseluruhan musim.
 Divisi
 Divisi 1

@@ -7220,6 +7220,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Depois vale a tabela anual.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Na Grande Copa Austral jogam o campeão, o vice e o campeão da copa da liga, e o campeão da copa nacional tem prioridade na Copa dos Dois Oceanos.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Uma dessas vagas é do melhor time do Canadá.
+Najlepszy klub z Kanady ma osobne miejsce.|O melhor clube do Canadá tem uma vaga própria.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|As vagas restantes ficam com os mais fortes dos outros clubes das duas ligas.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Têm prioridade os campeões dos dois torneios; depois vale a tabela geral da temporada.
 Dywizje|Divisões
 Dywizja 1|Divisão 1

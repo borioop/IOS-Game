@@ -7294,6 +7294,8 @@ Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w
 Potem decyduje tabela roku.|Setelah itu ditentukan klasemen tahunan.
 W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Di Piala Agung Selatan tampil sang juara, runner-up, dan juara piala liga, sedangkan juara piala nasional mendapat prioritas di Piala Dua Samudra.
 Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Salah satu jatah itu menjadi milik klub terbaik dari Kanada.
+Najlepszy klub z Kanady ma osobne miejsce.|Klub terbaik dari Kanada punya satu tempat sendiri.
+Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.|Tempat yang tersisa diberikan kepada klub terkuat lainnya dari kedua liga.
 Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Prioritas diberikan kepada juara kedua turnamen, lalu ditentukan klasemen keseluruhan musim.
 Dywizje|Divisi
 Dywizja 1|Divisi 1

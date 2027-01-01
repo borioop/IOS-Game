@@ -81,17 +81,22 @@ test('B1: the ladders of every title and every way up',()=>{
  const [up1,up2]=bars90.filter(b=>b.d===CO2&&b.prize==='up')
  assert.deepEqual(up1.seats,[[CO2,0,'c'],[CO2,1,'c']]);assert.deepEqual(up2.seats.map(s=>s.slice(2)),[['l',up1.name],['y',up1.name]]);assert.deepEqual([up1.legs,up2.legs],[[2],[2]])
 })
+// Audit B8: the rounds of a league that lie before the summer of the game (the days after the winter turn).
+const springOf=d=>weeks90(yearRounds90(d,leagues[d][3].length),rules90[d].weeks||{}).filter(x=>x>230).length
 test('B1: a day for every match: tournaments, their play-offs and the cups never meet',()=>{
  for(let d=64;d<85;d++){
   const r=rules90[d],n=leagues[d][3].length,total=yearRounds90(d,n),days=weeks90(total,r.weeks||{}),mine=bars90.filter(b=>b.d===d||b.seats.some(s=>s[0]===d))
   assert.equal(new Set(days).size,total,leagues[d][0]);assert.ok(days.every(x=>clear83(x)===x))
   const autumn=days.filter(x=>x<=230),spring=days.filter(x=>x>230),cup=cups90.filter(c=>c.land===leagues[d][1]).flatMap(c=>c.dates)
-  if(r.halves)assert.deepEqual([autumn.length,spring.length],[r.halves,r.halves],leagues[d][0])
+  // Audit B8: a league of the calendar year plays in June and July, so the second tournament begins before the summer of the game.
+  if(r.halves&&year90(d))assert.ok(spring.length>=r.halves&&autumn.length+spring.length===2*r.halves&&spring[r.halves-1]<470,leagues[d][0])
+  else if(r.halves)assert.deepEqual([autumn.length,spring.length],[r.halves,r.halves],leagues[d][0])
   for(const b of mine){
    const own=b.legs.flatMap((k,i)=>b.days[i].slice(0,k))
    assert.equal(new Set(own).size,own.length);assert.deepEqual(own,own.slice().sort((a,b)=>a-b));assert.ok(own.every(x=>clear83(x)===x&&!days.includes(x)&&!cup.includes(x)),b.name+' '+own)
    // After the last round of what they close, before the winter turn or the summer of the national teams.
-   const late=own[0]>230,last=Math.max(...(late?spring:autumn))
+   // (Audit B8: the play-offs of the first tournament of a year league follow its last round, not the last round before the summer.)
+   const late=own[0]>230,last=late&&r.halves&&year90(d)?spring[r.halves-1]:Math.max(...(late?spring:autumn))
    assert.ok(own[0]>last,b.name);assert.ok(late?own.at(-1)<508:own.at(-1)<230,b.name)
    // A year league ends in the autumn, so only the first tournament of the next year has its play-offs in spring.
    if(year90(d))assert.equal(late,b.half===0,b.name)
@@ -317,7 +322,7 @@ if(part===parts)test('B1: a career from Europe meets the leagues in the middle o
   for(const d of [AR1,CO1,CO2]){
    // The first tournament is played and has its champion, the second begins from nothing.
    const e=w.events[d],h=rules90[d].halves
-   assert.equal(e.from95,h);assert.ok(e.first96);assert.ok(e.ids.includes(e.crown96[0]),e.name);assert.equal(e.crown96.length,1)
+   assert.equal(e.from95,springOf(d));assert.ok(e.from95>=h);assert.ok(e.first96);assert.ok(e.ids.includes(e.crown96[0]),e.name);assert.equal(e.crown96.length,1)
    for(const id of e.ids)assert.equal((e.first96.table[id][4]||0)+(e.first96.table[id][5]||0)+(e.first96.table[id][6]||0),h)
   }
   assert.ok(!w.events.some(e=>e.quiet96));assert.equal(w.events.filter(e=>e.name==='Apertura · Liga Argentyńska 1').length,1)
@@ -340,9 +345,9 @@ if(part===parts-1||parts===1)test('B1: a year begun by older rules ends by its t
   if(name==='end'&&c.season===1&&!aged){
    aged=true
    // Audit A1: fifteen rounds a tournament.
-   const e=w.events[AR1];assert.equal(e.round,15);for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,15)
+   const e=w.events[AR1];assert.equal(e.round,springOf(AR1));for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,springOf(AR1))
    // Colombia 2 as it was: one table for the year, one club up and a play-off; Argentina 2 with other weeks.
-   const co=w.events[CO2];assert.equal(co.round,15);assert.ok(co.first96)
+   const co=w.events[CO2];assert.equal(co.round,springOf(CO2));assert.ok(co.first96)
    co.table=year96(co).table;delete co.first96;delete co.crown96;co.rule90={up:1,down:2,weeks:{autumn:15,to:190,from:300,extra:[55,125]},year:1}
    for(const d of AR2)w.events[d].rule90={...JSON.parse(JSON.stringify(rules90[d])),weeks:{...rules90[d].weeks,to:190}}
   }
