@@ -7127,3 +7127,10 @@ Liga Amerykańska|Ligue américaine
 Liga Meksykańska|Ligue mexicaine
 Liga Kolumbijska|Ligue colombienne
 Liga Chilijska|Ligue chilienne
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Phase finale
+Remis daje awans wyżej rozstawionym|Égalité : le mieux classé se qualifie
+Grupa A|Groupe A
+Grupa B|Groupe B

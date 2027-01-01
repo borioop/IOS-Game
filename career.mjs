@@ -21,7 +21,7 @@ import {rest37,round37} from './kin37.mjs'
 import {register,scope,unavailableFor} from './health.mjs'
 import {guests83,short83} from './nations83.mjs'
 import {simulateAbsence,camp83,firstLeg83,nations,stage88} from './world.mjs'
-import {board90,leagues,lands} from './lands90.mjs'
+import {board90,leagues,lands,step90} from './lands90.mjs'
 import {matchDay31,placeOf31,climate} from './weather.mjs'
 import {recordRound,seasonEnd} from './league.mjs'
 import {storyRound,collect} from './stories.mjs'
@@ -199,7 +199,9 @@ export function tie47(c,game){
   const before=t.first?.find(([i,j])=>i===opponent&&j===me||i===me&&j===opponent)
   // v84: both Americas go straight to penalties before the final, matches for the third place as well.
   const short=t.losers84?!/świata/.test(t.name):!!t.short84&&t.pairs?.length>1
-  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{})}
+  // Stage 3: a level tie that goes to the better side of the season has no extra time and no penalties.
+  const edge=t.bar90?.edge?.[step90(t).step]?game.home?1:-1:0
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{}),...(edge?{edge96:edge}:{})}
 }
 // The ground and its weather, with what an agreement off the pitch has changed.
 export function placeOn50(c,game){

@@ -7082,4 +7082,11 @@ Liga Amerykańska|American League
 Liga Meksykańska|Mexican League
 Liga Kolumbijska|Colombian League
 Liga Chilijska|Chilean League
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Play-offs
+Remis daje awans wyżej rozstawionym|Level on aggregate, the higher seed goes through
+Grupa A|Group A
+Grupa B|Group B
 `

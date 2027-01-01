@@ -7284,3 +7284,10 @@ Liga Amerykańska|Amerika Ligi
 Liga Meksykańska|Meksika Ligi
 Liga Kolumbijska|Kolombiya Ligi
 Liga Chilijska|Şili Ligi
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Play-off
+Remis daje awans wyżej rozstawionym|Eşitlik: üst sıradaki takım tur atlar
+Grupa A|A Grubu
+Grupa B|B Grubu

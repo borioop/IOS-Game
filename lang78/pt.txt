@@ -7107,3 +7107,10 @@ Liga Amerykańska|Liga Americana
 Liga Meksykańska|Liga Mexicana
 Liga Kolumbijska|Liga Colombiana
 Liga Chilijska|Liga Chilena
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Fase final
+Remis daje awans wyżej rozstawionym|Empate no agregado: avança o mais bem classificado
+Grupa A|Grupo A
+Grupa B|Grupo B

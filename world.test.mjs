@@ -95,10 +95,14 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   assert.equal(all.length,15+bars90.length)
   assert.equal(playoffs.length,15)
   for(const t of all.filter(t=>t.bar90)){
-    assert.equal(t.games.length,t.bar90.play.reduce((n,k,i)=>n+t.bar90.legs[i]*k/2,0))
+    // Stage 3 B1: the champion of both tournaments has nobody to meet in the final for promotion.
+    if(t.walk96){assert.equal(t.games.length,0);assert.equal(new Set(t.ids).size,1);assert.equal(t.winner,t.ids[0])}
+    else assert.equal(t.games.length,t.bar90.play.reduce((n,k,i)=>n+t.bar90.legs[i]*k/2,0),t.name)
     // The loser of a tie against the drop goes down, every other winner plays above.
     if(t.bar90.prize==='euro')assert.ok(w.entries.flat().includes(t.winner),t.name)
     // Stage 3: the level above may have two groups (Argentina); the winner plays in one of them.
+    // Stage 3 B1: play-offs for the title move nobody.
+    else if(t.bar90.prize==='title')assert.ok(t.winner!=null,t.name)
     else if(t.bar90.prize!=='down'){
       const [,land,level]=leagues90[t.upper],above=leagues90.flatMap((l,d)=>l[1]===land&&l[2]===level?[d]:[])
       assert.ok(above.filter(d=>w.next[d].includes(t.winner)).length===1&&!w.next[t.d].includes(t.winner),t.name)

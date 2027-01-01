@@ -283,7 +283,7 @@ export function text40(c,text){
 export function summerPage40(c,h){
  const w=c.world,s=w.saga40,esc=h.esc,past=w.history.at(-1)?.history||[]
  // The season that has just ended may have had fewer leagues than the new one.
- const champions=past.filter(([name],d)=>leagues[d]?.[0]===name&&leagues[d][2]===1)
+ const champions=past.filter(([name,id],d)=>id!=null&&leagues[d]?.[0]===name&&leagues[d][2]===1)
  const order=['upadlosc','trener','wlasciciel','kadra','pokolenie','kryzys','legenda']
  const mine=x=>x.id===w.me||x.from===w.me||x.kind==='kadra'&&x.id===w.nation
  // A title of the player's own country is the first news of the summer.

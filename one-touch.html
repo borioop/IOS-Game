@@ -8845,7 +8845,7 @@ function advance(){
   if(career){
     // v47: a level knockout tie goes on. Without the player on the pitch the
     // rest is told, with him he gets one more moment and a kick in the shoot-out.
-    if(career.tie47&&level47(score)){
+    if(career.tie47&&!career.tie47.edge96&&level47(score)){
       const absent=report.red||report.injury
       if(!state.extra47&&!career.tie47.short){
         report.extra47=true
@@ -8898,7 +8898,7 @@ function verdict53(kept){
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
-  lines=lines.concat(endLines(score,undefined,{won:a>b,legs:career.tie47.legs,pens,short:career.tie47.short}))
+  lines=lines.concat(endLines(score,undefined,{won:a>b||a===b&&career.tie47.edge96>0,legs:career.tie47.legs,pens,short:career.tie47.short}))
   report.timeline.push(...lines)
   report.score=score
   report.finalLines=lines

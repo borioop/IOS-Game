@@ -34,7 +34,8 @@ test('v95: numbers that stand in every save never move',()=>{
 test('v95: every ladder closes and every cup has a seat for each of its clubs',()=>{
  for(const b of bars90){
   assert.equal(b.play.length,b.legs.length);if(b.prize==='euro'){assert.ok(b.d===b.upper&&leagues[b.d][2]===1);continue}let left=b.seats.length;for(const n of b.play){assert.ok(n%2===0&&n<=left,b.name);left-=n/2}assert.equal(left,1,b.name)
-  for(const [l,place] of b.seats)assert.ok(place>=1&&place<=leagues[l][3].length)
+  // Stage 3: a seat may also be a champion, a place in a zone or the loser of another play-off (lands96b.test.mjs).
+  for(const [l,place,kind] of b.seats)assert.ok(kind||place>=1&&place<=leagues[l][3].length)
  }
  for(const c of cups90){assert.equal(c.dates.length,(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);if(c.early)assert.equal(c.early.dates.length,c.early.play.length)}
  for(let d=21;d<64;d++){

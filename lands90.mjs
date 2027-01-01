@@ -68,7 +68,7 @@ export function step90(t,round=t.round){
 // The round in which a step begins.
 export const start90=(t,step)=>legs95(t)?.slice(0,step).reduce((a,b)=>a+b,0)??step
 // The seats of play-offs that belong to league d this season, as [event, place, danger].
-export const seats90=(w,d)=>w.events.filter(e=>e.bar90&&e.bar90.prize!=='euro').flatMap(e=>e.bar90.seats.filter(([l])=>l===d).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
+export const seats90=(w,d)=>w.events.filter(e=>e.bar90&&e.bar90.prize!=='euro').flatMap(e=>e.bar90.seats.filter(([l,,kind])=>l===d&&!kind).map(([,place])=>[e,place,e.bar90.prize==='down'||e.bar90.prize==='tie'&&d===e.upper]))
 export const upper90=d=>leagues.findIndex(l=>l[1]===leagues[d][1]&&l[2]===leagues[d][2]-1)
 // v95: the leagues that play from spring to autumn.
 export const year90=d=>!!rules90[d]?.year
@@ -196,7 +196,7 @@ export function left90(t,id){
 }
 // The parts of a table that stand side by side: each counts its places from one. The first of
 // them is the part above, if there is one.
-export const own95=(t,at)=>!!t.parts90&&(!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge)
+export const own95=(t,at)=>t.parts90?!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge:!!t.zones96
 // The next round in which a club of a cup or of play-offs is on the pitch. The clubs of
 // round k stand first in t.alive, the ones that rest or join later stand behind them.
 export function enter90(t,id){

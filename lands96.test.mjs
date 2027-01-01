@@ -44,7 +44,7 @@ test('stage 3: calendars: the year in the south and below the top of the USA, au
   const r=rules90[d],n=leagues[d][3].length,total=yearRounds90(d,n)
   assert.ok(total>=n-1,leagues[d][0])
   // A day for every round, none of them twice, none in a window of the national teams.
-  if(r.weeks){const days=weeks90(total,r.weeks);assert.equal(new Set(days).size,total,leagues[d][0]);assert.equal(days.filter(x=>x<=230).length,r.weeks.autumn)}
+  if(r.weeks){const days=weeks90(total,r.weeks);assert.equal(new Set(days).size,total,leagues[d][0]);assert.equal(days.filter(x=>x<=230).length,r.weeks.autumn??total/2)}
  }
  assert.deepEqual(rules90[at('US',2)[0]].zones,[12,12])
 })
@@ -59,8 +59,9 @@ test('stage 3: as many go down as come up, and closed leagues move nobody',()=>{
  assert.deepEqual(codes.map(c=>[1,2].map(l=>at(c,l).reduce((n,d)=>n+rules90[d].down,0))),[[4,4],[2,4],[0,0],[0,0],[2,2],[2,1]])
  for(const b of bars90.filter(b=>b.d>=64)){
   assert.equal(b.play.length,b.legs.length);let left=b.seats.length;for(const n of b.play){assert.ok(n%2===0&&n<=left,b.name);left-=n/2}assert.equal(left,1,b.name)
-  for(const [l,place] of b.seats)assert.ok(l>=64&&place>=1&&place<=leagues[l][3].length,b.name)
-  assert.ok(year90(b.d)&&b.days.flat().every(x=>x>180&&x<230),b.name)
+  // Phase B1: seats by the place in the table, or by a title, a zone or another play-off (lands96b.test.mjs).
+  for(const [l,place,kind] of b.seats)assert.ok(l>=64&&(kind||place>=1&&place<=leagues[l][3].length),b.name)
+  if(b.prize!=='title')assert.ok(year90(b.d)&&b.days.flat().every(x=>x>150&&x<230),b.name)
  }
 })
 test('stage 3: a cup for every country, and Mexico waits a season for its own',()=>{

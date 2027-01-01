@@ -118,7 +118,7 @@ export function checker(g,fail,o={}){
         const old=rules90[d].year?start:before
         if(old?.length!==n)return
         const moved=lows.flatMap(i=>old[i]).filter(id=>high.includes(id)).length,down=ups.flatMap(i=>old[i]).filter(id=>low.includes(id)).length
-        const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&!['down','euro'].includes(b.prize)||ups.includes(b.d)&&b.prize==='down').length
+        const sure=lows.reduce((n,i)=>n+rules90[i].up,0),bars=g.hub.lands90.bars90.filter(b=>lows.includes(b.d)&&!['down','euro','title'].includes(b.prize)||ups.includes(b.d)&&b.prize==='down').length
         if(moved!==down||moved<sure||moved>sure+bars)say('moves '+leagues[d][0]+' '+moved+' '+down)
       })
       if(w.coeff.some(x=>!Number.isFinite(x))||w.coeff.length!==({21:6,27:8,64:18}[n]||g.hub.lands90.lands.length))say('coeff '+w.coeff)
@@ -151,12 +151,12 @@ export function checker(g,fail,o={}){
         })
         if(run)return
         if(rounds.at(-1).length!==rounds[0].length&&!split?.merge)say('last day '+e.name)
-        const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split?1:.5))say('home '+e.name+' '+off.join(' '))
+        const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split||e.rule90?.divs?1:.5))say('home '+e.name+' '+off.join(' '))
         const times=weeks/(e.ids.length-1+e.ids.length%2)
         // Stage 3: a league that does not play everybody twice (once, or once and a few more) has every pair as often as the rounds allow.
         const even=Number.isInteger(times)&&times%2===0
-        if(!split)for(const [k,m] of Object.entries(meet))if(even?m.n!==times||Object.values(m.h).some(x=>x!==times/2):m.n<Math.floor(times)||m.n>Math.ceil(times)||Object.values(m.h).some(x=>x>Math.ceil(Math.ceil(times)/2)))say('meetings '+e.name+' '+k)
-        if(!split&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
+        if(!split&&!e.zones96)for(const [k,m] of Object.entries(meet))if(even?m.n!==times||Object.values(m.h).some(x=>x!==times/2):m.n<Math.floor(times)||m.n>Math.ceil(times)||Object.values(m.h).some(x=>x>Math.ceil(Math.ceil(times)/2)))say('meetings '+e.name+' '+k)
+        if(!split&&!e.zones96&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
         if(split&&!split.merge){
           const [first,...low]=e.parts90,table=standings(e),part=id=>e.parts90.findIndex(ids=>ids.includes(Number(id)))
           if(first.some(id=>table.indexOf(id)>=first.length))say('the lower part overtook '+e.name)
@@ -175,8 +175,15 @@ export function checker(g,fail,o={}){
       if(e.bar90){
         if(e.winner==null)say('no winner '+e.name)
         if(e.bar90.prize!=='down'&&!g.hub.lands90.climbs90(e.bar90.seats.find(([l])=>l!==e.upper)?.[0]??e.d)&&e.ids.some((id,i)=>e.bar90.seats[i][0]!==e.upper&&reserve90(id)))say('reserve in play-offs')
-        const n=e.bar90.play.reduce((a,n,i)=>a+n/2*e.bar90.legs[i],0);if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
-        if(new Set(e.ids).size!==e.bar90.seats.length||e.ids.some(id=>id==null||!e.games.some(x=>x.includes(id))))say('a seat did not play '+e.name)
+        // Stage 3: one club on both seats has the prize without a match.
+        const n=e.walk96?0:e.bar90.play.reduce((a,n,i)=>a+n/2*e.bar90.legs[i],0);if(e.games.length!==n)say('play-off games '+e.games.length+' '+n)
+        if(!e.walk96&&(new Set(e.ids).size!==e.bar90.seats.length||e.ids.some(id=>id==null||!e.games.some(x=>x.includes(id)))))say('a seat did not play '+e.name)
+        // Nobody has two matches on a day, and the better side is at home in the only match or in the return.
+        let k=0;e.bar90.play.flatMap((n,step)=>Array(e.bar90.legs[step]).fill(n)).forEach((n,r)=>{for(let j=0;j<n/2&&!e.walk96;j++){const x=e.games[k++];if(x)for(const id of x.slice(0,2))put(id,dates[r],e)}})
+        if(e.bar90.prize==='title'){
+          const league=w.events.find((x,j)=>x.kind==='league'&&(x.closed95??j)===e.d&&x.crown96?.includes(e.winner))
+          if(!league)say('no crown '+e.name)
+        }
       }
       if(e.kind==='playoff'&&e.winner==null)say('no winner '+e.name)
     })

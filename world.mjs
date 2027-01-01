@@ -174,6 +174,11 @@ function order(t,ids=t.ids){
     const [top,...low]=parts
     return top.concat(low[0].flatMap((_,i)=>order(t,low.map(part=>part[i]))))
   }
+  // Stage 3: zones stand side by side, so one list reads them row by row.
+  if(t.zones96&&ids===t.ids){
+    const zones=t.zones96.map(zone=>order(t,zone))
+    return range(Math.max(...zones.map(z=>z.length))).flatMap(i=>order(t,zones.flatMap(z=>i<z.length?[z[i]]:[])))
+  }
   return ids.slice().sort((i,j)=>{
     // v88: a play-off is drawn before it is played, so nobody has a row yet.
     const a=t.table[i]||[0,0,0],b=t.table[j]||[0,0,0]
@@ -184,6 +189,79 @@ function order(t,ids=t.ids){
     for(let n=0;n<x.length;n++)if(y[n]!==x[n])return y[n]-x[n]
     return 0
   })
+}
+// ---- Stage 3, phase B1: two tournaments a season, zones, divisions, titles by play-off ----
+// A league with two tournaments (rule.halves rounds each) keeps the table of the first one in
+// t.first96 when the second begins from nothing. half96 is tournament h as an event to read,
+// year96 both added up in one table without zones: the year decides who goes up and down.
+const sum96=t=>Object.fromEntries(t.ids.map(id=>{
+  const a=t.first96.table[id]||[0,0,0,''],b=t.table[id]||[0,0,0,'']
+  return [id,[a[0]+b[0],a[1]+b[1],a[2]+b[2],b[3]||a[3],...[4,5,6].map(k=>(a[k]||0)+(b[k]||0))]]
+}))
+export const half96=(t,h)=>h===0&&t.first96?{...t,table:t.first96.table}:t
+export const year96=t=>t.first96?{...t,table:sum96(t),zones96:null}:t.rule90?.halves&&t.zones96?{...t,zones96:null}:t
+export const final96=t=>order(year96(t))
+// The tournament that is being played: 0 or 1. A league with one table has 0.
+export const now96=t=>t.first96?1:0
+// The champions of a league whose title is played for: one of every tournament.
+export const crowns96=t=>(t.crown96||[]).filter(id=>id!=null)
+// The zones of a league for one season (rule.zones): a club that stays keeps its place, a new
+// one takes a free place. The first season has them from the rule.
+function zones96(t,old){
+  const rule=t.rule90
+  if(!rule?.zones)return t
+  const ids=t.ids,base=old?.zones96||rule.zoneIds
+  let zones=base?.map(zone=>zone.map(id=>ids.includes(id)?id:null))
+  if(zones){const fresh=ids.filter(id=>!zones.some(zone=>zone.includes(id)));zones=zones.map(zone=>zone.map(id=>id??fresh.shift()??null))}
+  if(!zones||zones.flat().includes(null)||new Set(zones.flat()).size!==ids.length||zones.some((zone,i)=>zone.length!==rule.zones[i])){let at=0;zones=rule.zones.map(n=>ids.slice(at,at+=n))}
+  t.zones96=zones
+  return t
+}
+// The rounds of a league with zones. derby: every zone plays once, the two clubs that rest meet,
+// and one round has every club against its rival of the other zone; the second tournament
+// is the first with the hosts changed. rounds: in these rounds zone meets zone, one step on each time.
+const memo96=new WeakMap()
+function mixed96(t,k){
+  const {mix,halves}=t.rule90,[a,b]=t.zones96,n=a.length
+  if(mix.derby!=null){
+    const turn=Math.floor(k/halves)%2,r=k%halves,flip=list=>turn?list.map(([x,y])=>[y,x]):list
+    const turned=b.map((_,i)=>b[(i+mix.shift)%n]),rest=(zone,j)=>{const list=pairs(zone,j),on=new Set(list.flat());return [list,zone.find(id=>!on.has(id))]}
+    // Who is at home when zone meets zone: the club with fewer home matches so far.
+    let plan=memo96.get(a)
+    if(!plan||plan.b!==b){
+      const home=new Map(),free=[],host=(x,y,odd)=>{const d=(home.get(x)||0)-(home.get(y)||0),p=d<0||!d&&!odd?[x,y]:[y,x];home.set(p[0],(home.get(p[0])||0)+1);return p}
+      for(let j=0;j<n;j++){
+        const [la,xa]=rest(a,j),[lb,xb]=rest(turned,j)
+        for(const [x] of [...la,...lb])home.set(x,(home.get(x)||0)+1)
+        free.push([xa,xb])
+      }
+      plan={b,free:free.map(([x,y],j)=>host(x,y,j%2)),derby:a.map((id,i)=>host(id,b[i],i%2))}
+      memo96.set(a,plan)
+    }
+    if(r===mix.derby)return flip(plan.derby)
+    const j=r>mix.derby?r-1:r
+    return flip([...rest(a,j)[0],...rest(turned,j)[0],plan.free[j]])
+  }
+  const at=mix.rounds.indexOf(k)
+  if(at>=0)return a.map((id,i)=>at%2?[b[(i+at)%n],id]:[id,b[(i+at)%n]])
+  const m=k-mix.rounds.filter(r=>r<k).length
+  return [...pairs(a,m),...pairs(b,m)]
+}
+// A league with divisions (rule.divs, five of six): everybody once, then the own division
+// again with the hosts changed. The clubs stand on a circle so that the home matches
+// against the division come out two or three of five, and seventeen of the season, one more or less.
+function circle96(t){
+  const {divs}=t.rule90,rank=id=>t.ids.indexOf(id),order=divs.map(div=>div.slice().sort((x,y)=>rank(x)-rank(y))).sort((x,y)=>rank(x[0])-rank(y[0]))
+  const n=t.ids.length,step=divs.length,seat=Array(n)
+  order.forEach((div,d)=>div.forEach((id,s)=>seat[d+step*s]=id))
+  return seat
+}
+function divided96(t,k){
+  const seat=circle96(t),n=seat.length,m=n-1,at=new Map(seat.map((id,i)=>[id,i]))
+  // On the circle the club with the nearer way round is at home; the last club stands in the middle.
+  const host=(x,y)=>{const i=at.get(x),j=at.get(y);return i===m?j%2===0:j===m?i%2===1:(j-i+m)%m<=(m-1)/2}
+  if(k<m)return [[seat[m],seat[k]],...range((m-1)/2).map(i=>[seat[(k+i+1)%m],seat[(k-i-1+m)%m]])].map(([x,y])=>host(x,y)?[x,y]:[y,x])
+  return t.rule90.divs.flatMap(div=>pairs(div,k-m).map(([x,y])=>host(x,y)?[y,x]:[x,y]))
 }
 function add(w,name,kind,ids,dates,group=false){
   const t={name,kind,ids,alive:ids,table:{},stats:{},round:0,group,games:[]}
@@ -223,7 +301,7 @@ function season(c){
     if(rule.year)return spring95(c,d,before[d])
     const t=add(w,title(d),'league',ids,rule.weeks?weeks90(total,rule.weeks):[...weeks83(half,0),...weeks83(total-half,1)])
     // The rules of this season stay with it, whatever a later version of the game changes.
-    if(d>=first90)t.rule90=rule
+    if(d>=first90){t.rule90=rule;zones96(t,before[d])}
   })
   for(let n=0;n<countries.length;n++){
     const ids=w.divisions.flatMap((a,d)=>leagues[d][1]===n?a:[])
@@ -257,14 +335,31 @@ function season(c){
   for(const {name,d,upper,seats,turn,days=[[474,480],[486,490],[496,502]],...bar} of bars90){
     // A match every few days, and all of them are over before the countries meet.
     const dates=bar.legs.flatMap((n,i)=>days[i].slice(0,n))
+    // Stage 3: a year that began by older rules ends by them: its table alone decides, without these play-offs.
+    if(dates[0]<230&&[d,...seats.map(x=>x[0])].some(l=>stale96(w,l)))continue
+    // A first tournament that closed before its play-offs were known has its champion now.
+    if(bar.prize==='title'&&bar.half===0&&year90(d)&&w.events[d]?.first96&&w.events[d].crown96?.[0]==null&&!stale96(w,d))quiet96(c,{name,d,upper,seats,...bar})
     // Two clubs from above in two ties: they change opponents every second year.
     const own=turn&&c.season%2===0?seats.map(([l,place])=>l===upper?[l,bars90.flatMap(b=>b.turn&&b.upper===upper?b.seats:[]).find(([m,p])=>m===l&&p!==place)[1]]:[l,place]):seats
-    const two=bar.legs.filter(n=>n>1).length
-    Object.assign(add(w,name,'playoff',[],dates),{d,upper,direct:rules90[d].up,phase:0,bar90:{seats:own,...bar},...(two?{legs83:two}:{})})
+    bar96(w,{name,d,upper,...bar},own,dates)
   }
   w.calendar.sort((a,b)=>a[0]-b[0])
   sync(c)
   seek(c)
+}
+// Stage 3: a league of the calendar year that began by rules older than today's.
+const stale96=(w,d)=>year90(d)&&!!w.events[d]?.rule90&&JSON.stringify(w.events[d].rule90)!==JSON.stringify(rules90[d])
+// The play-offs of a league as an event of the season.
+function bar96(w,{name,d,upper,seats:all,days,turn,...bar},seats,dates){
+  const two=bar.legs.filter(n=>n>1).length
+  return Object.assign(add(w,name,'playoff',[],dates),{d,upper,direct:rules90[d].up,phase:0,bar90:{seats,...bar},...(two?{legs83:two}:{})})
+}
+// Stage 3: play-offs nobody could watch, played to the end in one go. They leave a champion and no event.
+function quiet96(c,bar){
+  const w=c.world,calendar=w.calendar,t=bar96(w,bar,bar.seats,[]),i=w.events.length-1
+  t.quiet96=1
+  for(let n=0;t.winner==null&&n<20;n++){w.calendar=[[0,i]];t.pairs=schedule(c,t);resolve(c)}
+  w.events.pop();w.calendar=calendar
 }
 // v90: the clubs of a cup in the order they come in: those who play the first round, those
 // who rest, those who join late. Clubs that play in Europe rest first, then the strongest.
@@ -300,22 +395,29 @@ function spring95(c,d,running){
     t=begin95(add(w,title(d),'league',ids,[]),d,c.season)
     for(let k=rule.weeks.autumn;k<total;k++){w.calendar=[[0,d]];t.pairs=schedule(c,t);resolve(c)}
     w.calendar=calendar
+    // Stage 3: the first tournament of the year had its champion before the career came.
+    for(const bar of bars90)if(bar.d===d&&bar.prize==='title'&&bar.half===0&&t.first96)quiet96(c,bar)
   }
   t.from95=t.round
-  for(const date of days)w.calendar.push([date,d])
+  // An autumn drawn by older rules has as many days as it has rounds left.
+  const left=rounds90(t)-t.round,autumn=days.filter(date=>date<=230)
+  for(const date of [...autumn.slice(0,left),...days.filter(date=>date>230)])w.calendar.push([date,d])
 }
-const begin95=(t,d,season)=>Object.assign(t,{rule90:rules90[d],year95:2025+season})
+const begin95=(t,d,season,old)=>zones96(Object.assign(t,{rule90:rules90[d],year95:2025+season}),old)
 // The end of these leagues, right before the winter window: who goes up and down, and an empty
 // table for the spring. The closed season stays among the events until the summer.
 function turn95(c){
   const w=c.world,list=w.divisions.flatMap((_,d)=>year90(d)?[d]:[])
   if(!list.length||w.turn95?.season===c.season)return
-  const next=leagueEvents90(w).map(e=>order(e)),at=division(w),mine=list.includes(at),place=next[at].indexOf(w.me)+1
+  const next=leagueEvents90(w).map(e=>final96(e)),at=division(w),mine=list.includes(at),place=next[at].indexOf(w.me)+1
   climb90(w,next,year90)
   for(const d of list){
     const old=w.events[d],ids=next[d]
     old.closed95=d;w.events.push(old);w.divisions[d]=ids
-    w.events[d]=begin95({name:title(d),kind:'league',ids,alive:ids,table:Object.fromEntries(ids.map(id=>[id,[0,0,0,'']])),stats:{},round:0,group:false,games:[]},d,c.season+1)
+    w.events[d]=begin95({name:title(d),kind:'league',ids,alive:ids,table:Object.fromEntries(ids.map(id=>[id,[0,0,0,'']])),stats:{},round:0,group:false,games:[]},d,c.season+1,old)
+    // Stage 3: a spring planned by older rules gets the days of today's rules.
+    const days=weeks90(yearRounds90(d,ids.length),rules90[d].weeks).filter(day=>day>230),later=([day,i])=>i===d&&day>230
+    if(w.calendar.filter(later).length!==days.length)w.calendar=[...w.calendar.filter(x=>!later(x)),...days.map(day=>[day,d])].sort((a,b)=>a[0]-b[0])
   }
   w.turn95={season:c.season,...(mine?{me:w.me}:{})}
   if(mine){
@@ -467,6 +569,8 @@ function merge90(c,a,b){
 // The matches of one round of a league, undefined for those after a split that has not come.
 export function leaguePairs90(t,k){
   const after=t.rule90?.split?.after
+  if(t.zones96&&t.rule90.mix)return mixed96(t,k)
+  if(t.rule90?.divs)return divided96(t,k)
   return after&&k>=after?t.late90?.[k-after].map(p=>p.slice()):pairs(t.ids.length%2?[-1,...t.ids]:t.ids,k)
 }
 // Pots by strength, one team from each pot in every group.
@@ -617,7 +721,7 @@ export function groupPairs83(t,k){
   return t.host83!=null?all.map(home83(t,true)):all
 }
 // v83: is the next tie played over two legs?
-const two83=t=>t.kind==='world'?t.pairs?.length>1:!!(t.duel83||t.legs83>0||t.legs95&&step90(t).legs>1)
+const two83=t=>t.kind==='world'?t.pairs?.length>1:t.bar90?step90(t).legs>1:!!(t.duel83||t.legs83>0||t.legs95&&step90(t).legs>1)
 // The first leg settles nothing yet.
 export const firstLeg83=t=>t.kind!=='league'&&t.round>=t.phase&&!t.first&&two83(t)
 function schedule(c,t){
@@ -637,12 +741,23 @@ function schedule(c,t){
   }
   if(t.bar90){
     const {seats,play}=t.bar90,{step,leg,legs}=step90(t)
-    if(!t.ids.length)t.alive=t.ids=seats.map(seat=>seat90(w,t,seat))
+    if(!t.ids.length){
+      t.alive=t.ids=seats.map(seat=>seat90(w,t,seat))
+      // Stage 3: one club on both seats has nobody to play, and the prize is his.
+      if(t.ids.length>1&&new Set(t.ids).size===1){t.winner=t.ids[0];t.walk96=1}
+    }
+    if(t.walk96)return []
     if(leg)return t.first.map(([a,b])=>[b,a])
     // The better side of a tie is at home in the return, or in the only match: the club from the
     // league above, then the better place, then the one with more points.
-    const rank=id=>{const [l,place]=seats[t.ids.indexOf(id)];return [l===t.upper?0:1,place,-(w.events[l].table[id]?.[0]??0)]}
-    const better=(a,b)=>{const x=rank(a),y=rank(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:(x[i]-y[i])*(legs>1?-1:1)}
+    const rank=id=>{const [l,place,kind]=seats[t.ids.indexOf(id)],e=w.events[l];return [kind==='l'?0:1,l===t.upper?0:1,kind==='c'?final96(e).indexOf(id):place,-(year96(e).table[id]?.[0]??0)]}
+    const line=(a,b)=>{const x=rank(a),y=rank(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:x[i]-y[i]}
+    const better=(a,b)=>line(a,b)*(legs>1?-1:1)
+    // seed: from the second step on the best club left meets the weakest one.
+    if(t.bar90.seed&&step&&t.seeded96!==step){
+      const n=play[step],best=t.alive.slice(0,n).sort(line)
+      t.alive=range(n/2).flatMap(i=>[best[i],best[n-1-i]]).concat(t.alive.slice(n));t.seeded96=step
+    }
     return range(play[step]/2).map(i=>t.alive.slice(2*i,2*i+2).sort(better))
   }
   if(t.kind==='playoff'){
@@ -689,8 +804,22 @@ function schedule(c,t){
 }
 // The club that takes a seat of the play-offs. A second team never goes up, so in the lower
 // league its place goes to the next club.
-function seat90(w,t,[l,place]){
-  const table=order(w.events[l])
+function seat90(w,t,[l,place,kind,arg]){
+  const e=w.events[l],bar=t.bar90,title=bar.prize==='title',view=title&&bar.half!=null?half96(e,bar.half):e
+  // Stage 3: the champion of a tournament, a club of a zone, one of the sixteen of a league with
+  // divisions (their winners and the best of the rest, in the order of the table), the loser of
+  // other play-offs, or the best of the year who did not win them.
+  if(kind==='c')return e.crown96?.[place]??final96(e)[place]
+  if(kind==='z')return view.zones96?order(view,view.zones96[arg])[place-1]:order(view)[2*(place-1)+arg]
+  if(kind==='q'){
+    const all=order(e),heads=(e.rule90.divs||[]).map(div=>all.find(id=>div.includes(id))),rest=all.filter(id=>!heads.includes(id)).slice(0,bar.seats.length-heads.length)
+    return all.filter(id=>heads.includes(id)||rest.includes(id))[place-1]
+  }
+  if(kind==='l'||kind==='y'){
+    const other=w.events.find(x=>x.bar90&&x.name===arg),year=able95(w,l,final96(e)).filter(id=>id!==other?.winner)
+    return kind==='l'&&other&&!other.walk96?other.ids.find(id=>id!==other.winner):year[place-1]
+  }
+  const table=title?order(view):final96(e)
   // v95: the club that already has its place in Europe from the cup leaves this one to the next.
   if(t.bar90.prize==='euro'&&place===3&&table.slice(0,3).includes(w.events.find(e=>e.name==='Puchar kraju · '+lands[leagues[l][1]])?.winner))return table[3]
   return (l===t.upper||t.bar90.prize==='down'?table:able95(w,l,table))[place-1]
@@ -746,12 +875,14 @@ export function camp83(c,f=upcoming(c)){
 }
 // v90: the steps of the play-offs that have more than one, named from the last one back.
 // v95: the part of a table a club stands in, and its place as the page shows it.
-export const part95=(t,id)=>t.parts90?.findIndex(ids=>ids.includes(id))??0
-export const place95=(t,id)=>{const at=part95(t,id);return (own95(t,at)?order(t,t.parts90[at]):order(t)).indexOf(id)+1}
+export const parts96=t=>t.parts90||t.zones96
+export const part95=(t,id)=>parts96(t)?.findIndex(ids=>ids.includes(id))??0
+export const place95=(t,id)=>{const at=part95(t,id);return (own95(t,at)?order(t,parts96(t)[at]):order(t)).indexOf(id)+1}
 // The longest time without a match in league d this season, in days.
 export const pause95=(w,d)=>{const days=(w.calendar||[]).filter(([,i])=>i===d).map(x=>x[0]);return days.reduce((max,day,i)=>i?Math.max(max,day-days[i-1]):0,0)}
 export const bar90=(t,step=step90(t).step)=>{
   const {play}=t.bar90
+  if(t.bar90.prize==='title')return {2:'Finał',4:'Półfinał',8:'Ćwierćfinał'}[play[step]]||'1/'+play[step]/2+' finału'
   if(t.bar90.prize==='euro')return step?'O Puchar Odkrywców':'Pierwsza runda baraży'
   if(play.length===1)return t.bar90.prize==='tie'?'O utrzymanie lub awans':t.bar90.prize==='up'?'O awans':'O utrzymanie'
   return ['Finał baraży','Półfinał baraży',play[step]===2?'Pierwsza runda baraży':'Ćwierćfinał baraży'][play.length-1-step]||'Pierwsza runda baraży'
@@ -906,6 +1037,8 @@ function score(c,t,id,g,h,r){
 }
 function resolve(c,r){
   const w=c.world,{t,me,national,stage}=upcoming(c)
+  // Stage 3: play-offs with one club on both seats have no match on their days.
+  if(t.walk96){delete t.pairs;w.calendar.shift();return}
   const group=t.round<t.phase,league=t.kind==='league'
   const firstLeg=firstLeg83(t)
   const winners=[]
@@ -946,12 +1079,15 @@ function resolve(c,r){
     const previous=t.first?.find(([i,j])=>i===b&&j===a)
     const diff=x-y+(previous?previous[3]-previous[2]:0)
     if(user&&previous)c.log.push('Dwumecz · '+[x+previous[3],y+previous[2]].join(' : '))
-    const pens=diff===0&&!group&&!league&&!firstLeg
+    const level=diff===0&&!group&&!league&&!firstLeg
+    // Stage 3: in some steps a level tie goes to the better side of the season, which is at home today.
+    const edge=level&&!!t.bar90?.edge?.[step90(t).step],pens=level&&!edge
     // v47: the player's own shoot-out decides his tie.
     const own=user&&pens&&r.pens47?.tally,lot=pens?rand(w):0
-    const winner=diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
+    const winner=edge||diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
     if(!group&&!league)winners.push(winner)
     t.games.push([a,b,x,y,pens?winner:null])
+    if(user&&edge){c.log.push('Remis daje awans wyżej rozstawionym · '+team(winner));r.through47=winner===me}
     if(user&&pens)c.log.push('Rzuty karne'+(own?' '+turn50(own,a!==me).join(' : '):'')+' · wygrywa '+team(winner))
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
@@ -997,6 +1133,7 @@ function resolve(c,r){
     delete t.first
     if(t.alive.length===1&&t.kind!=='qual'){
       t.winner=t.alive[0]
+      if(t.bar90?.prize==='title')crown96(c,t,r)
       if(t.kind==='world'&&!wide90(w)&&w.coeff[country(t.winner)]!=null)w.coeff[country(t.winner)]+=2
       final52(c,t,me,r)
       if(t.winner===me&&r&&t.kind!=='playoff'){w.medals++;const prize=Math.max(10,c.salary*(t.kind==='world'?16:t.kind==='national'?12:5));c.cash+=prize;c.log.push('Trofeum zdobyte: '+t.name+' · +'+Math.round(prize*100)+' zł')}
@@ -1012,8 +1149,14 @@ function resolve(c,r){
       if(part>=0)c.log.push('Podział tabeli · '+parted90(e,w.events.indexOf(e),part))
     }
   }
+  // Stage 3: the first tournament is over: its table is kept, and the second begins from nothing.
+  if(league&&t.rule90?.halves&&t.round===t.rule90.halves&&!t.first96){
+    t.first96={table:Object.fromEntries(t.ids.map(id=>[id,t.table[id].slice()]))}
+    for(const id of t.ids)t.table[id]=[0,0,0,'']
+  }
   if(league&&t.round===rounds90(t)){
-    const table=order(t);t.winner=t.lower90?null:table[0]
+    // A league whose title is played for has no champion by its table.
+    const table=order(t);t.winner=t.lower90||t.rule90?.crown?null:table[0]
     const line=t.stats[w.me+'.0'],tier=leagues[w.events.indexOf(t)]?.[2]
     if(t.winner===w.me&&line)push52(c,{kind:'title',name:'Mistrzostwo · '+t.name,season:c.season,team:team(w.me),points:t.table[w.me][0],ahead:t.table[w.me][0]-t.table[table[1]][0],games:line[2],goals:line[0],assists:line[1],captain:!!r?.captain52,...(tier>1?{up:true}:{})})
   }
@@ -1112,6 +1255,12 @@ export function zones90(w,d,table=standings(w.events[d])){
     return table.map((_,i)=>i<up?'promote':i>=n-sure?'drop':i<more||i>=edge?'playoff':'')
   }
   const able=able95(w,d,table),{split}=w.events[d].rule90,seats=seats90(w,d)
+  // Stage 3: the places of the play-offs for the title in the running tournament; who goes down, the year says.
+  const e96=w.events[d],crown=bars90.find(b=>b.d===d&&b.prize==='title'&&(b.half==null||b.half===now96(e96)))
+  if(crown||e96.rule90.halves){
+    const in96=new Set(crown?crown.seats.map(seat=>seat90(w,{bar90:crown,upper:crown.upper,d},seat)):[]),year=final96(e96),last=new Set(year.slice(year.length-sure)),head=new Set(able95(w,d,year).slice(0,up))
+    return table.map(id=>last.has(id)?'drop':head.has(id)?'promote':in96.has(id)?'playoff':'')
+  }
   if(split?.merge&&!w.events[d].parts90)return table.map((_,i)=>i<split.merge?'playoff':'')
   const low=new Set(seats.filter(s=>!s[2]).map(s=>s[1])),high=new Set(seats.filter(s=>s[2]).map(s=>s[1]))
   return table.map((id,i)=>{
@@ -1524,8 +1673,8 @@ function climb90(w,next,own=()=>true){
     if(!e.rule90||!own(d)||level===1||leagues.findIndex(l=>l[1]===n&&l[2]===level)!==d)return
     // Stage 3: the level above may have two groups as well, and each sends its own clubs down.
     const of=v=>leagues.flatMap((l,i)=>l[1]===n&&l[2]===v&&i<events.length?[i]:[]),lows=of(level),uppers=of(level-1)
-    const up=lows.flatMap(i=>able95(w,i,order(events[i])).slice(0,events[i].rule90.up))
-    const down=uppers.flatMap(u=>{const high=order(events[u]),count=events[u].rule90.down;return high.slice(high.length-count).reverse()})
+    const up=lows.flatMap(i=>able95(w,i,final96(events[i])).slice(0,events[i].rule90.up))
+    const down=uppers.flatMap(u=>{const high=final96(events[u]),count=events[u].rule90.down;return high.slice(high.length-count).reverse()})
     for(const t of w.events.filter(t=>t.bar90&&t.winner!=null)){
       const {prize,seats}=t.bar90,above=t.ids[seats.findIndex(([l])=>uppers.includes(l))]
       if(prize==='title')continue
@@ -1535,7 +1684,10 @@ function climb90(w,next,own=()=>true){
         else if(t.winner!==above){up.push(t.winner);down.push(above)}
       }
     }
-    swap(up,down)
+    // Stage 3: as many go up as come down, whatever a year of older rules left: the next of the table fill in.
+    const sure=[...new Set(up)],rest=lows.flatMap(i=>able95(w,i,final96(events[i])).map((id,place)=>[place,id])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(id=>!sure.includes(id))
+    while(sure.length<down.length&&rest.length)sure.push(rest.shift())
+    swap(sure.slice(0,down.length),down.slice(0,sure.length))
   })
   // A first team that comes down into the league of its second team pushes it one level lower,
   // and the best of those who went down stays.
@@ -1561,10 +1713,10 @@ function finish(c){
   // v95: a league from spring to autumn counts with the season it has closed. Who joined one in
   // the winter stands in a table that goes on: a place, but no title and no awards of the league.
   const w=c.world,done=done95(w),now=division(w),was=w.turn95?.season===c.season&&w.turn95.me===w.me
-  const d=was?done.findIndex((e,i)=>year90(i)&&e.ids.includes(w.me)):now,t=was?done[d]:w.events[d],half=open95(t),place=order(t).indexOf(w.me)+1
+  const d=was?done.findIndex((e,i)=>year90(i)&&e.ids.includes(w.me)):now,t=was?done[d]:w.events[d],half=open95(t),place=final96(t).indexOf(w.me)+1
   w.end=true
   if(wide90(w))year95(w)
-  const next=leagueEvents90(w).map((e,i)=>year90(i)?w.divisions[i].slice():order(e))
+  const next=leagueEvents90(w).map((e,i)=>year90(i)?w.divisions[i].slice():final96(e))
   const top=w.coeff.map((_,n)=>order(done[top90(n)]))
   w.entries=wide90(w)?europe95(w,top):europe22(w,top)
   if(wide90(w)){
@@ -1594,10 +1746,13 @@ function finish(c){
   const change=leagues[d][2]-leagues[next.findIndex(ids=>ids.includes(w.me))][2]
   const honors=[]
   if(change)honors.push(change>0?'Awans':'Spadek')
-  const first=place===1&&!half,all95=[...done,...w.events.slice(w.divisions.length).filter(e=>e.closed95==null)]
-  if(first)honors.push('Mistrzostwo · '+t.name)
+  // Stage 3: a title won in play-offs is on the list already, whichever club the player has now.
+  const crowned=w.crowns96||[];delete w.crowns96
+  const first=t.rule90?.crown?crowned.length>0:place===1&&!half,all95=[...done,...w.events.slice(w.divisions.length).filter(e=>e.closed95==null)]
+  if(first&&!t.rule90?.crown)honors.push('Mistrzostwo · '+t.name)
+  honors.push(...crowned)
   // A title won before a move in the winter stays with the player.
-  for(const e of w.turn95?.season===c.season&&!was?done.filter((e,i)=>year90(i)&&e.winner===w.turn95.me):[])honors.push('Mistrzostwo · '+e.name)
+  for(const e of w.turn95?.season===c.season&&!was?done.filter((e,i)=>year90(i)&&!e.rule90?.crown&&e.winner===w.turn95.me):[])honors.push('Mistrzostwo · '+e.name)
   const all=leaders(c,combined(w,false)),local=half?[]:leaders(c,t)
   const score=p=>p.points+p.r+p.star*2+p.clean
   // v90: the same for the awards that players of several leagues share.
@@ -1634,14 +1789,15 @@ function finish(c){
       const star=best(board.slice())
       if(star&&!star.id)honors.push('Zawodnik turnieju · '+e.name)
     }
-    if((e.winner===w.me&&e.kind!=='league'||e.winner===w.nation)&&board.some(p=>!p.id))honors.push(e.name)
+    if((e.winner===w.me&&e.kind!=='league'&&e.bar90?.prize!=='title'||e.winner===w.nation)&&board.some(p=>!p.id))honors.push(e.name)
     const top=['g','a','points'].map((key,i)=>{
       board.sort((a,b)=>b[key]-a[key])
       if(e.kind!=='playoff'&&!small&&board[0]?.[key]&&board.some(p=>!p.id&&p[key]===board[0][key])&&(e.name||leagues[d][2]===1))
         honors.push(!e.name&&i===0?'Kryształowy But':['Król strzelców','Najlepszy asystent','Lider kanadyjskiej'][i]+' · '+(e.name||'Świat'))
       return board[0]?.[key]?[board[0].id,board[0][key]]:null
     })
-    return [e.name||'Świat',e.winner,...top]
+    // Stage 3: where play-offs give the title, the champion is the last one crowned (two a season in some lands).
+    return [e.name||'Świat',e.rule90?.crown?(e.crown96||[]).findLast(id=>id!=null)??e.winner??null:e.winner,...top]
   })
   for(const e of all95.filter(e=>!open95(e)))for(const [key,line] of Object.entries(e.stats)){
     const totals=w.records[key]??=[0,0,0,0,0,0,0]
@@ -1670,7 +1826,8 @@ function finish(c){
     y.awards=Math.round((y.awards-year.income+year.paid)*100)/100
     w.close22.year35=year
   }
-  if(first)w.medals++
+  // A title won in play-offs was counted on the day of its final.
+  if(first&&!t.rule90?.crown)w.medals++
   if(change>0&&place!==1&&!was)push52(c,{kind:'up',name:'Awans',season:c.season,team:team(w.me),place})
   c.log.push('Premie sezonowe łącznie · '+bonus*100+' zł')
   c.archive??=[]
@@ -1692,12 +1849,28 @@ function final52(c,t,me,r){
   push52(c,{kind:t.winner===me?'cup':'lost',name:t.name,season:c.season,teams:[team(a),team(b)],ids:[a,b],mine:a===me?0:1,score:[x,y],...(pens!=null?{pens:r?.pens47?turn50(r.pens47.tally,a!==me):true}:{}),
     ...(r?{goals:r.goals,assists:r.assists,rating:r.rating,captain:!!r.captain52}:{absent:true})})
 }
+// Stage 3: the winner of the play-offs for the title is the champion of that tournament.
+// The labels of the tournaments of a league, when it has two a year.
+export const labels96=d=>bars90.filter(b=>b.d===d&&b.prize==='title'&&b.half!=null).sort((a,b)=>a.half-b.half).map(b=>b.name.split(' · ')[0])
+function crown96(c,t,r){
+  const w=c.world,e=w.events[t.d],half=t.bar90.half??0,me=w.me
+  ;(e.crown96??=[])[half]=t.winner
+  for(let i=0;i<e.crown96.length;i++)e.crown96[i]??=null
+  if(!e.rule90?.halves)e.winner=t.winner
+  if(t.quiet96||t.winner!==me)return
+  const view=half96(e,half),line=e.stats[me+'.0']||[0,0,0],[a,b,x,y,pens]=t.games.at(-1),label=t.bar90.half!=null?t.name.split(' · ')[0]:null
+  ;(w.crowns96??=[]).push('Mistrzostwo · '+e.name)
+  push52(c,{kind:'cup',name:'Mistrzostwo · '+(label?label+' · ':'')+e.name,season:c.season,teams:[team(a),team(b)],ids:[a,b],mine:a===me?0:1,score:[x,y],...(pens!=null?{pens:r?.pens47?turn50(r.pens47.tally,a!==me):true}:{}),
+    ...(label?{label96:label}:{}),league96:1,place96:order(view).indexOf(me)+1,...(r?{goals:r.goals,assists:r.assists,rating:r.rating,captain:!!r.captain52}:{absent:true})})
+  w.medals++
+  if(r){const prize=Math.max(10,c.salary*6);c.cash+=prize;c.log.push('Trofeum zdobyte: '+t.name+' · +'+Math.round(prize*100)+' zł')}
+}
 function person40(c,base){
   const [given,family]=localNames[country(base)]||[first,last]
   return given[Math.floor(rand(c.world)*given.length)]+' '+family[Math.floor(rand(c.world)*family.length)]
 }
 // What the module of world stories needs from this one.
-export const tools40={rand,athlete,country,team,tier:w=>leagues[division(w)]?.[2],person:person40,table:order,first:t=>order(t)[0],nations:nationalIds}
+export const tools40={rand,athlete,country,team,tier:w=>leagues[division(w)]?.[2],person:person40,table:final96,first:t=>t.rule90?.crown?crowns96(t).at(-1)??order(t)[0]:order(t)[0],nations:nationalIds}
 export function simulateAbsence(c){
   const f=upcoming(c),t=f.t,first=t.games.length
   complete(c)

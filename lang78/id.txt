@@ -7181,3 +7181,10 @@ Liga Amerykańska|Liga Amerika
 Liga Meksykańska|Liga Meksiko
 Liga Kolumbijska|Liga Kolombia
 Liga Chilijska|Liga Cile
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Play-off
+Remis daje awans wyżej rozstawionym|Agregat imbang: tim unggulan yang lolos
+Grupa A|Grup A
+Grupa B|Grup B

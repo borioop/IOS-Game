@@ -7081,6 +7081,13 @@ Liga Estadounidense
 Liga Mexicana
 Liga Colombiana
 Liga Chilena
+Apertura
+Clausura
+Finalización
+Fase final
+Empate global: pasa el mejor clasificado
+Grupo A
+Grupo B
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14264,6 +14271,13 @@ Liga Americana
 Liga Mexicana
 Liga Colombiana
 Liga Chilena
+Apertura
+Clausura
+Finalización
+Fase final
+Empate no agregado: avança o mais bem classificado
+Grupo A
+Grupo B
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21442,6 +21456,13 @@ Amerikanische Liga
 Mexikanische Liga
 Kolumbianische Liga
 Chilenische Liga
+Apertura
+Clausura
+Finalización
+Play-offs
+Gleichstand: Der besser Platzierte kommt weiter
+Gruppe A
+Gruppe B
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28633,6 +28654,13 @@ Ligue américaine
 Ligue mexicaine
 Ligue colombienne
 Ligue chilienne
+Apertura
+Clausura
+Finalización
+Phase finale
+Égalité : le mieux classé se qualifie
+Groupe A
+Groupe B
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35832,6 +35860,13 @@ Lega Americana
 Lega Messicana
 Lega Colombiana
 Lega Cilena
+Apertura
+Clausura
+Finalización
+Fase finale
+Parità: passa la meglio piazzata
+Girone A
+Girone B
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43011,6 +43046,13 @@ Amerikaanse Liga
 Mexicaanse Liga
 Colombiaanse Liga
 Chileense Liga
+Apertura
+Clausura
+Finalización
+Play-offs
+Gelijke stand: de hoogst geplaatste gaat door
+Groep A
+Groep B
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50262,6 +50304,13 @@ Amerika Ligi
 Meksika Ligi
 Kolombiya Ligi
 Şili Ligi
+Apertura
+Clausura
+Finalización
+Play-off
+Eşitlik: üst sıradaki takım tur atlar
+A Grubu
+B Grubu
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57612,6 +57661,13 @@ Liga Amerika
 Liga Meksiko
 Liga Kolombia
 Liga Cile
+Apertura
+Clausura
+Finalización
+Play-off
+Agregat imbang: tim unggulan yang lolos
+Grup A
+Grup B
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

@@ -7180,3 +7180,10 @@ Liga Amerykańska|Amerikaanse Liga
 Liga Meksykańska|Mexicaanse Liga
 Liga Kolumbijska|Colombiaanse Liga
 Liga Chilijska|Chileense Liga
+Apertura|Apertura
+Clausura|Clausura
+Finalización|Finalización
+Faza finałowa|Play-offs
+Remis daje awans wyżej rozstawionym|Gelijke stand: de hoogst geplaatste gaat door
+Grupa A|Groep A
+Grupa B|Groep B

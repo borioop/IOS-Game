@@ -65,7 +65,7 @@ import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupT
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {replan88,places95,ranking95,place95,part95,pause95,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
+import {replan88,places95,ranking95,place95,part95,parts96,labels96,pause95,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -930,6 +930,8 @@ function refreshBoards(){
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
     if(e.winner!=null)html+=row('Zwycięzca',team(e.winner))
+    // Stage 3: the champions of the tournaments of this year.
+    if(e.kind==='league'&&e.rule90?.halves){const names=labels96(d);(e.crown96||[]).forEach((id,h)=>{if(id!=null&&names[h])html+=row(names[h],team(id))})}
     if(knock)html+=ladder90(e).map(([name,pairs,games,first],j)=>'<details'+(!j&&pairs.length<9?' open':'')+'><summary>'+name+'</summary>'+ties27(w,pairs,games,first)+'</details>').join('')
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
     if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
@@ -937,13 +939,13 @@ function refreshBoards(){
       const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,d,order):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
       '<div class="tableScroll'+(ids.length<13?' whole91':'')+'"><table class="full"><thead><tr><th>Drużyna</th><th>M</th><th>Pkt</th><th>+/−</th><th>Z</th><th>R</th><th>P</th><th>Bramki</th><th>Forma</th></tr></thead><tbody>'+
-      (e.parts90?ids.slice().sort((a,b)=>part95(e,a)-part95(e,b)):ids).map((id,j,ids)=>{
+      (parts96(e)?ids.slice().sort((a,b)=>part95(e,a)-part95(e,b)):ids).map((id,j,ids)=>{
         // A saved career gives null for a column nobody filled yet.
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[e.parts90?order.indexOf(id):j]||''
-        const at=e.parts90?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(e.parts90.findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+head95(e,d,at)+'</th></tr>':''
-        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(e.parts90?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
+        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[parts96(e)?order.indexOf(id):j]||''
+        const at=parts96(e)?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(parts96(e).findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+(e.parts90?head95(e,d,at):'Grupa '+String.fromCharCode(65+at))+'</th></tr>':''
+        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(parts96(e)?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
