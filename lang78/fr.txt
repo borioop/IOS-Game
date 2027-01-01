@@ -7150,3 +7150,99 @@ Baraż o 1/8 finału|Barrage des 8es de finale
 Pierwsza runda|Premier tour
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasilia
+Awansują po dwa najlepsze kluby z obu grup o awans.|Les deux premiers de chaque groupe d’accession montent.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Les vainqueurs de groupe se disputent le titre en aller-retour.
+Ta liga gra w roku kalendarzowym.|Ce championnat se joue sur l’année civile.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|En août, la seconde moitié de saison bat son plein et le classement se clôt en fin d’année.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Après 23 journées, les huit meilleurs forment deux groupes de quatre et disputent encore six journées.
+W grupach każdy klub zaczyna od zera.|Dans les groupes, chaque club repart de zéro.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|Les places 3–6 disputent deux barrages : le troisième contre le sixième et le quatrième contre le cinquième.
+Obaj zwycięzcy też awansują.|Les deux vainqueurs montent aussi.
+Cztery ostatnie kluby spadają.|Les quatre derniers descendent.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|Les places 2–9 disputent les barrages, dont le vainqueur monte aussi.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Ces duels se jouent sur un seul match, chez le mieux classé.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|Les vainqueurs des deux groupes s’affrontent sur un match, sur terrain neutre, et le gagnant monte.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|Les places 2–8 des deux groupes jouent les barrages pour la seconde montée, rejointes en quarts par le perdant de ce match.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|Le premier tour des barrages se joue sur un match et, en cas de nul, le mieux classé passe.
+Potem każda para gra mecz i rewanż.|Ensuite, chaque duel se joue en aller-retour.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Deux clubs descendent : le dernier du classement annuel et le dernier du classement à la moyenne sur trois ans.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|S’il s’agit du même club, l’avant-dernier du classement annuel descend aussi.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Les huit meilleurs de chaque zone jouent le titre.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Jusqu’à la finale, tout se joue sur un match chez le mieux classé ; la finale a lieu sur terrain neutre.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|L’année compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
+W sierpniu trwa Clausura.|En août, la Clausura est en cours.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Un tournoi compte 16 journées : chacun affronte une fois chaque club de sa zone, plus le derby et un autre match contre un club de l’autre zone.
+Strefa A|Zone A
+Strefa B|Zone B
+Z tej ligi nikt nie awansuje i nikt nie spada.|Dans ce championnat, il n’y a ni montée ni descente.
+Osiem najlepszych klubów gra w fazie finałowej.|Les huit meilleurs clubs disputent la phase finale.
+Mistrzem zostaje zwycięzca fazy finałowej.|Le vainqueur de la phase finale est sacré champion.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Les huit meilleurs de chaque conférence disputent la phase finale.
+Mistrzowie konferencji spotykają się w finale.|Les champions de conférence se retrouvent en finale.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Chacun affronte deux fois les clubs de sa conférence et joue huit matchs contre des clubs de l’autre.
+Konferencja Wschodnia|Conférence Est
+Konferencja Zachodnia|Conférence Ouest
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|La phase finale réunit 16 clubs : les cinq vainqueurs de division et les onze meilleurs des autres.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|Les deux premiers tours se jouent en aller-retour, les demi-finales et la finale sur un match.
+Liga ma pięć dywizji po sześć klubów.|Le championnat compte cinq divisions de six clubs.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Chacun affronte tout le monde une fois, et une seconde fois les clubs de sa division.
+Osiem najlepszych klubów gra o tytuł.|Les huit meilleurs clubs jouent le titre.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|En cas d’égalité sur les deux matchs, le mieux classé passe ; en finale, place à la prolongation et aux tirs au but.
+Osiem najlepszych klubów turnieju gra o tytuł.|Les huit meilleurs clubs du tournoi jouent le titre.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|La saison compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
+Każdy turniej ma 15 kolejek.|Chaque tournoi compte 15 journées.
+Każdy turniej ma 17 kolejek.|Chaque tournoi compte 17 journées.
+Każdy turniej ma 19 kolejek.|Chaque tournoi compte 19 journées.
+Dwa ostatnie kluby tabeli całego roku spadają.|Les deux derniers du classement annuel descendent.
+Mistrzowie obu turniejów grają dwumecz o awans.|Les champions des deux tournois se disputent la montée en aller-retour.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Si le même club remporte les deux tournois, il monte directement.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|La seconde montée se joue entre le perdant de ce duel et le meilleur club du classement annuel.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|L’année compte deux tournois, l’Apertura et la Finalización, chacun avec son champion.
+W sierpniu trwa Finalización.|En août, la Finalización est en cours.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Les deux clubs à la plus faible moyenne de points sur trois ans descendent.
+Awansuje zwycięzca grupy o awans.|Le vainqueur du groupe d’accession monte.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Les clubs jouent d’abord dans deux zones, nord et sud, deux fois contre chaque adversaire.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Après 14 journées, les trois meilleurs de chaque zone et le meilleur des deux quatrièmes forment le groupe d’accession.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Les deux groupes disputent encore 14 journées et chaque club repart de zéro.
+Południe|Sud
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Les places 2–8 disputent les barrages, dont le vainqueur monte aussi.
+Drugi klub zaczyna od półfinału.|Le deuxième entre en lice en demi-finales.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Les clubs de l’élite entrent en coupe nationale en 1/16 de finale.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Des 1/16 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|En coupe nationale, chaque tour se joue sur un seul match.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Les clubs de l’élite entrent en coupe nationale au plus tard en 1/16 de finale.
+Kluby z Kanady nie grają w pucharze kraju.|Les clubs du Canada ne disputent pas la coupe nationale.
+Finał jest na stadionie jednego z finalistów.|La finale se joue dans le stade de l’un des finalistes.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|La coupe nationale réunit les clubs des deux premières divisions.
+Półfinały i finał pucharu kraju to mecz i rewanż.|Les demi-finales et la finale de la coupe nationale se jouent en aller-retour.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|La coupe nationale débute par huit groupes de quatre clubs, dont deux se qualifient à chaque fois.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Des 1/8 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Seuls les clubs de l’élite disputent la coupe de la ligue.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Les quatre vainqueurs de groupe jouent les demi-finales en aller-retour ; la finale se dispute sur un match.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|La phase de groupes réunit 32 clubs en huit groupes de quatre.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Les deux premiers de chaque groupe accèdent aux 1/8 de finale et les troisièmes sont reversés en Coupe des Deux Océans.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Jusqu’aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Les vainqueurs de groupe accèdent directement aux 1/8 de finale.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Les deuxièmes disputent un barrage aller-retour pour les 1/8 de finale contre les troisièmes de groupe de la Grande Coupe du Sud.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|Le vainqueur de la Grande Coupe du Sud affronte en aller-retour celui de la Coupe des Deux Océans.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Le premier tour réunit 22 clubs et les cinq meilleurs les attendent en 1/8 de finale.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Jusqu’aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, dans le stade de l’un des finalistes.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|La priorité va aux champions et au vainqueur de la coupe nationale, puis le classement annuel départage.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|Les vainqueurs des deux coupes continentales disputent la Grande Coupe du Sud suivante.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|En Grande Coupe du Sud, la priorité va aux champions des deux tournois ; en Coupe des Deux Océans, au vainqueur de la coupe nationale.
+Potem decyduje tabela roku.|Ensuite, le classement annuel départage.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Le champion, son dauphin et le vainqueur de la coupe de la ligue disputent la Grande Coupe du Sud ; le vainqueur de la coupe nationale a la priorité en Coupe des Deux Océans.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|L’une de ces places revient au meilleur club du Canada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|La priorité va aux champions des deux tournois, puis le classement général de la saison départage.
+Dywizje|Divisions
+Dywizja 1|Division 1
+Dywizja 2|Division 2
+Dywizja 3|Division 3
+Dywizja 4|Division 4
+Dywizja 5|Division 5
+Tabela średniej z trzech lat|Classement à la moyenne sur trois ans
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|La moyenne correspond aux points par match des trois dernières années dans ce championnat.
+Tabela całego roku|Classement annuel
+Gra o tytuł|Phase finale pour le titre
+Tabela całego sezonu|Classement général de la saison
+Dywizja|Division

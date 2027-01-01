@@ -574,7 +574,7 @@ function famous(self,men,keep,exact){
 // and are among the best nowhere; trim40 still keeps the best of every club. exact:
 // the men on a list of ratings. Theirs stay as they are.
 export function short90(c,h){
- if(!wide(c))return {gone:new Set(),exact:new Set()}
+ if(!wide(c))return {gone:new Set(),exact:new Set(),low:new Set()}
  const lines=bookOf(c.world),away=abroad(c,h),teams=new Set(h.nations),men=new Map(),keep=new Set(),exact=new Set()
  for(const x of lines)if(x.id){
   x.away=away(x.club)
@@ -587,7 +587,16 @@ export function short90(c,h){
   for(let i=0;i<5;i++)m.s[i]+=x.l[i]
  }
  famous(h.athlete(c,0),[...men.values()],keep,exact)
- return {exact,gone:new Set(lines.filter(x=>x.away&&!keep.has(x.id)&&men.get(x.id).p.retired).map(x=>x.key))}
+ // v96: with the leagues of two more continents the book of three careers would not fit the
+ // cloud. `low`: the lines of a man who has only ever played far away below the first level
+ // (or for a guest club) and stands on no list. They are not carried: his club keeps its best
+ // scorer (25 goals and more), and a man who plays on is written again from the next season
+ // on. Whoever is near the player, famous or has played higher keeps every line, so no list
+ // of a page changes.
+ const low=new Set(),whole=new Map(),far=[],top={}
+ if(h.far96)for(const x of lines)if(x.id){whole.set(x.id,(whole.get(x.id)??true)&&x.away&&!teams.has(x.club)&&(far[x.club]??=h.far96(c,x.club)));if(x.l[0]>=25)top[x.club]=Math.max(top[x.club]||0,x.l[0])}
+ for(const x of lines)if(x.id&&whole.get(x.id)&&!keep.has(x.id)&&(x.id<1000001||x.id>=h.first96)&&x.l[0]!==top[x.club])low.add(x.key)
+ return {exact,low,gone:new Set(lines.filter(x=>x.away&&!keep.has(x.id)&&men.get(x.id).p.retired).map(x=>x.key))}
 }
 // The book in one order, club by club and man by man as they stand in the team: then hardly
 // a name has to be written. The rating of the others far away keeps two places, the pages

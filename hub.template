@@ -478,7 +478,7 @@ main .boots{--sheet:url(data:image/webp;base64,ASSET(boots18.webp))}
 main{--goods:url(data:image/webp;base64,ASSET(store18.webp))}
 main .offerPic.goods:before{aspect-ratio:1.5;top:50%;background:linear-gradient(90deg,#030e1eff,#07152bd9 45%,transparent),var(--goods) var(--slot)/410% 618%}
 .pano .strip.goods50{aspect-ratio:1.5;background:var(--goods) var(--slot)/410% 618%}
-.zones{display:flex;gap:12px}.zones b{color:#84f7aa}.zones i{color:#ffcb60}.zones em{color:#ff816e}
+.zones{display:flex;gap:4px 12px;flex-wrap:wrap}.zones u,.full tr.c1 th b,.full tr.c2 th b{text-decoration:none;box-shadow:inset 0 -3px 0 #6cb8ff}.zones u.c2,.full tr.c2 th b{box-shadow:inset 0 -3px 0 #c9a0ff}.zones u.c3{display:none}.zones b{color:#84f7aa}.zones i{color:#ffcb60}.zones em{color:#ff816e}
 .full tr.promote th{border-left:4px solid #84f7aa}.full tr.drop th{border-left:4px solid #ff816e}.full tr.playoff th{border-left:4px solid #ffcb60}
 .traits20,.image38{padding:16px;margin:16px 0;background:linear-gradient(125deg,#183c64,#08142d);border:1px solid #335478;border-radius:12px}
 .traits20 small{font:bold 12px system-ui;color:var(--lime);letter-spacing:1px}

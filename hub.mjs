@@ -60,12 +60,12 @@ import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
-import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90,zone96} from './lands90.mjs'
-import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupText95,europe95,weaker95} from './rules95.mjs'
+import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90,zone96,bars90} from './lands90.mjs'
+import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupText95,europe95,weaker95,zone95,america95,more95} from './rules95.mjs'
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
 import {summerPage40,chronicle40,coach40,styles40} from './world40.mjs'
-import {replan88,places95,ranking95,place95,part95,parts96,labels96,pause95,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
+import {replan88,places95,ranking95,place95,part95,parts96,labels96,avg96,final96,year96,pause95,worthOf88,price88,prime80,promise80,records63,athlete,firstPower48,tools40,major33,strength31,watchers31,talk31,talkChance31,split31,package31,europeStatus27,form27,loyalty26,variable22,places22,objective22,selection,teamData,leaguePairs90,moves90,zones90,country90,ladder90,bye90,academy,seasonLabel,starProgress,starRating,overall,nations,team,startWorld,upcoming,leaders,book91,combined,standings,division,info,title,call62,requestMove,accept} from './world.mjs'
 import {terms,eligibility,negotiate} from './contracts.mjs'
 import {coins44,langs78,life78,drill82,set44,keep44,watch44,crest44,code44,say44} from './lang44.mjs'
 import {contrast44,kit44} from './ease44.mjs'
@@ -919,11 +919,15 @@ function refreshBoards(){
       ours=(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
     const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
+    // Stage 3D: the places of a country in the cups of its continent go by the table of the whole year.
+    const zone=e.kind==='league'&&leagues[d][2]===1?zone96(leagues[d][1]):null,code=zone&&code90(leagues[d][1])
+    const conts=zone?cups90.filter(x=>x.zone===zone&&x.places?.[code]).sort((a,b)=>a.tier-b.tier):[],cont=new Map()
+    if(zone){const year=final96(e);let at=0;for(const x of conts)for(const id of year.slice(at,at+=x.places[code]))cont.set(id,x.tier)}
     if(e.kind==='world')html+=rounds27(e,w)
     // v90: every round of a cup or of play-offs.
     const knock=['cup','playoff'].includes(e.kind)
     if(knock){
-      const cup=cups90.find(x=>x.name===e.name),own=cup&&!cup.zone?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
+      const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!cup.year&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
         e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
@@ -943,9 +947,9 @@ function refreshBoards(){
         // A saved career gives null for a column nobody filled yet.
         const [pts,gf,ga,form,won,draw,lost]=Array.from({length:7},(_,k)=>e.table[id][k]??0)
         const diff=gf-ga
-        const zone=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[parts96(e)?order.indexOf(id):j]||''
-        const at=parts96(e)?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(parts96(e).findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+(e.parts90?head95(e,d,at):'Grupa '+String.fromCharCode(65+at))+'</th></tr>':''
-        return part+'<tr class="'+zone+' '+([w.me,w.nation].includes(id)?'mine':'')+'"><th><div><b>'+(parts96(e)?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
+        const mark=e.kind==='world'?(j<8?'promote':j<24?'playoff':'drop'):marks[parts96(e)?order.indexOf(id):j]||''
+        const at=parts96(e)?.findIndex(p=>p.includes(id))??-1,first=at>=0&&at!==(parts96(e).findIndex(p=>p.includes(ids[j-1]))),part=first?'<tr class="part90"><th colspan="9">'+(e.parts90?head95(e,d,at):zone95(d,at))+'</th></tr>':''
+        return part+'<tr class="'+mark+' '+([w.me,w.nation].includes(id)?'mine':'')+(cont.has(id)?' c'+cont.get(id):'')+'"><th><div><b>'+(parts96(e)?place95(e,id):j+1)+'</b>'+shield361(id)+'<span>'+team(id)+'</span></div></th>'+
           [won+draw+lost,pts,(diff>0?'+':'')+diff,won,draw,lost,gf+'–'+ga,[...(form||'')].map(x=>'<span>'+x+'</span>').join('')].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
       }).join('')+'</tbody></table></div>'
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
@@ -957,6 +961,7 @@ function refreshBoards(){
         const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
         html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
+      if(zone)html+='<div class="paper">'+conts.map(x=>row(x.name.split(' · ')[0],x.places[code]+' '+form55(x.places[code],'miejsce','miejsca','miejsc'))).join('')+'<p>'+america95[code].join(' ')+'</p></div>'
       const four=w.events.some(t=>t.four&&t.d===d)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===d||t.upper===d&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'
@@ -966,7 +971,14 @@ function refreshBoards(){
         if(e.rule90?.split){const list=split95(d)[e.parts90?'after':'before'];if(list.length)html+='<p>'+list.join(' ')+'</p>'}
         if(winter95.codes.includes(code90(leagues[d][1]))&&pause95(w,d)>winter95.days)html+='<p>'+winter95.text+'</p>'
       }
-      html+='<p class="zones">'+(leagues[d][2]>1?'<b>Awans</b> ':'')+(hasPlayoff?'<i>Baraż</i> ':'')+(moves90(w,d).drop?'<em>Spadek</em>':'')+'</p>'+((old||wide)&&!zone96(leagues[d][1])?guide('Ranking krajów · '+w.coeff[leagues[d][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
+      const rule96=e.rule90||{},play96=rule96.split?.zero?'Grupa o awans':bars90.some(b=>b.d===d&&b.prize==='title')?more95.title:'Baraż'
+      html+='<p class="zones">'+(leagues[d][2]>1&&(d<64||moves90(w,d).up)?'<b>Awans</b> ':'')+(hasPlayoff||zones90(w,d,order).includes('playoff')?'<i>'+play96+'</i> ':'')+(moves90(w,d).drop?'<em>Spadek</em>':'')+conts.map(x=>' <u class="c'+x.tier+'">'+x.name.split(' · ')[0]+'</u>').join('')+'</p>'
+      // Stage 3D: the divisions of a league, the table of a whole year of two tournaments, the averages that send down.
+      const line96=(id,j,text)=>row((j+1)+'. '+team(id),text)
+      if(rule96.divs)html+='<details><summary>'+more95.divs+'</summary>'+rule96.divs.map((div,i)=>'<h3>'+more95.div[i]+'</h3>'+order.filter(id=>div.includes(id)).map((id,j)=>line96(id,j,(e.table[id]?.[0]??0)+' pkt')).join('')).join('')+'</details>'
+      if(rule96.halves){const year=year96(e).table;html+='<details><summary>'+more95[rule96.year?'year':'season']+'</summary>'+final96(e).map((id,j)=>line96(id,j,(year[id]?.[0]??0)+' pkt')).join('')+'</details>'}
+      if(rule96.avg)html+='<details><summary>'+more95.avg+'</summary><p>'+more95.avgText+'</p>'+avg96(w,d).map(([id,avg,points,games],j)=>line96(id,j,avg.toFixed(3)+' · '+points+' pkt / '+games)).join('')+'</details>'
+      html+=''+((old||wide)&&!zone96(leagues[d][1])?guide('Ranking krajów · '+w.coeff[leagues[d][1]]+' pkt','Kluby zdobywają punkty w europejskich pucharach. Wyższe miejsce kraju daje pierwszeństwo przy podziale miejsc w Lidze Elity w kolejnym sezonie.'):'')
       html+=ahead93+'<details><summary>Terminarz · '+rounds90(e)+' '+form55(rounds90(e),'kolejka','kolejki','kolejek')+'</summary>'+Array.from({length:rounds90(e)},(_,k)=>{
         const games=slice90(e,k)
         // Two groups that met have other clubs than their first rounds.
@@ -1022,7 +1034,10 @@ function refreshBoards(){
   }
   html=(extra===1?chronicle40(c,{...tools40,esc}):'')+panorama('archiwum','Archiwum sezonów','Historia','minor')+w.history.slice().reverse().map(s=>{
     const a=s.history.find(x=>x[0]===(e?.name||'Świat'))
-    return !a?'':'<details><summary>Sezon '+(e?.year95?2025+s.season:seasonLabel(s.season))+' · '+(a[1]!=null?team(a[1]):a[0])+'</summary>'+a.slice(2).map((v,j)=>row(['Gole','Asysty','G+A'][j],v?esc(athlete(c,v[0]).name)+' · '+Number(v[1].toFixed(2)):'—')).join('')+'</details>'
+    // Stage 3D: a year of two tournaments has two champions, in the order they were crowned.
+    const two=e?.kind==='league'&&e.rule90?.halves?labels96(d).map(l=>[l,s.history.find(x=>x[0]===l+' · '+e.name)?.[1]]).filter(x=>x[1]!=null):[]
+    if(e?.rule90?.year)two.reverse()
+    return !a?'':'<details><summary>Sezon '+(e?.year95?2025+s.season:seasonLabel(s.season))+' · '+(two.length>1?[...new Set(two.map(x=>team(x[1])))].join(' · '):a[1]!=null?team(a[1]):a[0])+'</summary>'+two.map(([l,id])=>row(l,team(id))).join('')+a.slice(2).map((v,j)=>row(['Gole','Asysty','G+A'][j],v?esc(athlete(c,v[0]).name)+' · '+Number(v[1].toFixed(2)):'—')).join('')+'</details>'
   }).join('')
   el.querySelector('#archive').innerHTML=w.history.length?html:''
   el.onchange=refreshBoards

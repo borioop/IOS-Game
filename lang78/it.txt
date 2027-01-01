@@ -7133,3 +7133,99 @@ Baraż o 1/8 finału|Spareggio per gli ottavi di finale
 Pierwsza runda|Primo turno
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasilia
+Awansują po dwa najlepsze kluby z obu grup o awans.|Salgono le prime due di ciascun girone promozione.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Le vincitrici dei gironi si giocano il titolo in andata e ritorno.
+Ta liga gra w roku kalendarzowym.|Questo campionato si gioca nell’anno solare.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|Ad agosto è in corso la seconda metà della stagione e la classifica si chiude a fine anno.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Dopo 23 giornate le prime otto formano due gironi da quattro e giocano altre sei giornate.
+W grupach każdy klub zaczyna od zera.|Nei gironi ogni squadra riparte da zero.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|I posti 3–6 giocano due spareggi: la terza contro la sesta e la quarta contro la quinta.
+Obaj zwycięzcy też awansują.|Salgono anche le due vincitrici.
+Cztery ostatnie kluby spadają.|Le ultime quattro retrocedono.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|I posti 2–9 giocano gli spareggi e chi li vince sale a sua volta.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Queste sfide sono in gara unica, in casa della meglio classificata.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|Le vincitrici dei due gironi si affrontano in gara unica in campo neutro e chi vince sale.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|I posti 2–8 dei due gironi si giocano la seconda promozione agli spareggi; ai quarti entra la perdente di quella gara.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|Il primo turno degli spareggi è in gara unica e, in caso di parità, passa la meglio classificata.
+Potem każda para gra mecz i rewanż.|Poi ogni sfida si gioca in andata e ritorno.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Retrocedono due squadre: l’ultima della classifica annuale e l’ultima della classifica della media su tre anni.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|Se è la stessa squadra, retrocede anche la penultima della classifica annuale.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Le prime otto di ciascuna zona si giocano il titolo.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Fino alla finale si gioca in gara unica in casa della meglio classificata; la finale è in campo neutro.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|L’anno è fatto di due tornei, Apertura e Clausura, ciascuno con il suo campione.
+W sierpniu trwa Clausura.|Ad agosto è in corso il Clausura.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Un torneo ha 16 giornate: ognuno affronta una volta le squadre della propria zona, più il derby e un’altra gara contro una squadra dell’altra zona.
+Strefa A|Zona A
+Strefa B|Zona B
+Z tej ligi nikt nie awansuje i nikt nie spada.|In questo campionato non ci sono né promozioni né retrocessioni.
+Osiem najlepszych klubów gra w fazie finałowej.|Le prime otto accedono alla fase finale.
+Mistrzem zostaje zwycięzca fazy finałowej.|È campione chi vince la fase finale.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Le prime otto di ogni conference accedono alla fase finale.
+Mistrzowie konferencji spotykają się w finale.|Le campionesse di conference si affrontano in finale.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Ognuno affronta due volte le squadre della propria conference e gioca otto gare contro squadre dell’altra.
+Konferencja Wschodnia|Eastern Conference
+Konferencja Zachodnia|Western Conference
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|Alla fase finale vanno 16 squadre: le cinque vincitrici di division e le undici migliori delle altre.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|I primi due turni sono in andata e ritorno, semifinali e finale in gara unica.
+Liga ma pięć dywizji po sześć klubów.|Il campionato ha cinque division da sei squadre.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Ognuno affronta tutte le altre una volta e una seconda volta le squadre della propria division.
+Osiem najlepszych klubów gra o tytuł.|Le prime otto si giocano il titolo.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|In caso di parità nel doppio confronto passa la meglio classificata; in finale decidono supplementari e rigori.
+Osiem najlepszych klubów turnieju gra o tytuł.|Le prime otto del torneo si giocano il titolo.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|La stagione è fatta di due tornei, Apertura e Clausura, ciascuno con il suo campione.
+Każdy turniej ma 15 kolejek.|Ogni torneo ha 15 giornate.
+Każdy turniej ma 17 kolejek.|Ogni torneo ha 17 giornate.
+Każdy turniej ma 19 kolejek.|Ogni torneo ha 19 giornate.
+Dwa ostatnie kluby tabeli całego roku spadają.|Le ultime due della classifica annuale retrocedono.
+Mistrzowie obu turniejów grają dwumecz o awans.|Le campionesse dei due tornei si giocano la promozione in andata e ritorno.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Se la stessa squadra vince entrambi i tornei, sale direttamente.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|La seconda promozione se la giocano la perdente di quella sfida e la migliore della classifica annuale.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|L’anno è fatto di due tornei, Apertura e Finalización, ciascuno con il suo campione.
+W sierpniu trwa Finalización.|Ad agosto è in corso il Finalización.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Retrocedono le due squadre con la media punti più bassa su tre anni.
+Awansuje zwycięzca grupy o awans.|Sale la vincitrice del girone promozione.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Le squadre giocano prima in due zone, nord e sud, due volte contro ogni avversaria.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Dopo 14 giornate le prime tre di ogni zona e la migliore delle due quarte formano il girone promozione.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|I due gironi giocano altre 14 giornate e ogni squadra riparte da zero.
+Południe|Sud
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|I posti 2–8 giocano gli spareggi e chi li vince sale a sua volta.
+Drugi klub zaczyna od półfinału.|La seconda entra in gioco dalle semifinali.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Le squadre della massima serie entrano in coppa nazionale dai 1/16 di finale.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dai 1/16 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|In coppa nazionale ogni turno è in gara unica.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Le squadre della massima serie entrano in coppa nazionale al più tardi dai 1/16 di finale.
+Kluby z Kanady nie grają w pucharze kraju.|Le squadre del Canada non giocano la coppa nazionale.
+Finał jest na stadionie jednego z finalistów.|La finale si gioca nello stadio di una delle finaliste.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Alla coppa nazionale partecipano le squadre delle prime due serie.
+Półfinały i finał pucharu kraju to mecz i rewanż.|Semifinali e finale della coppa nazionale si giocano in andata e ritorno.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|La coppa nazionale comincia con otto gironi da quattro squadre e da ognuno ne passano due.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dagli 1/8 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Alla coppa di lega partecipano solo le squadre della massima serie.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Le vincitrici dei quattro gironi giocano le semifinali in andata e ritorno; la finale è in gara unica.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|Alla fase a gironi partecipano 32 squadre in otto gironi da quattro.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Le prime due di ogni girone vanno agli 1/8 di finale, le terze passano alla Coppa dei Due Oceani.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Fino alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Le vincitrici dei gironi vanno direttamente agli 1/8 di finale.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Le seconde si giocano gli 1/8 di finale in andata e ritorno contro le terze dei gironi della Grande Coppa del Sud.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|La vincitrice della Grande Coppa del Sud affronta in andata e ritorno quella della Coppa dei Due Oceani.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Al primo turno giocano 22 squadre e le cinque migliori le aspettano agli 1/8 di finale.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Fino alle semifinali si gioca in andata e ritorno; la finale è in gara unica nello stadio di una delle finaliste.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Hanno la precedenza i campioni e la vincitrice della coppa nazionale, poi decide la classifica annuale.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|Le vincitrici delle due coppe continentali giocano la Grande Coppa del Sud successiva.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|Nella Grande Coppa del Sud hanno la precedenza le campionesse dei due tornei, nella Coppa dei Due Oceani la vincitrice della coppa nazionale.
+Potem decyduje tabela roku.|Poi decide la classifica annuale.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Nella Grande Coppa del Sud giocano la campionessa, la seconda e la vincitrice della coppa di lega; la vincitrice della coppa nazionale ha la precedenza nella Coppa dei Due Oceani.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Uno di questi posti spetta alla migliore squadra del Canada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Hanno la precedenza le campionesse dei due tornei, poi decide la classifica generale della stagione.
+Dywizje|Division
+Dywizja 1|Division 1
+Dywizja 2|Division 2
+Dywizja 3|Division 3
+Dywizja 4|Division 4
+Dywizja 5|Division 5
+Tabela średniej z trzech lat|Classifica della media su tre anni
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|La media sono i punti a partita degli ultimi tre anni in questo campionato.
+Tabela całego roku|Classifica annuale
+Gra o tytuł|Fase finale per il titolo
+Tabela całego sezonu|Classifica generale della stagione
+Dywizja|Division

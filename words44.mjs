@@ -7105,4 +7105,100 @@ Baraż o 1/8 finału|Round of 16 play-off
 Pierwsza runda|Round One
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasília
+Awansują po dwa najlepsze kluby z obu grup o awans.|The top two of each promotion group go up.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|The group winners meet over two legs for the league title.
+Ta liga gra w roku kalendarzowym.|This league follows the calendar year.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|August falls in the second half of the season, and the table closes at the end of the year.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|After 23 rounds the top eight form two groups of four and play six more rounds.
+W grupach każdy klub zaczyna od zera.|In the groups every club starts from zero.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|Places 3–6 play two play-offs: third against sixth and fourth against fifth.
+Obaj zwycięzcy też awansują.|Both winners go up as well.
+Cztery ostatnie kluby spadają.|The bottom four go down.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|Places 2–9 enter the play-offs, and the winner goes up as well.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|These ties are single matches at the ground of the higher-placed club.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|The winners of both groups meet in one match on neutral ground, and the winner goes up.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|Places 2–8 of both groups play off for the second promotion place, and the loser of that match joins them in the quarter-finals.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|The first play-off round is a single match, and a draw sends the higher-placed club through.
+Potem każda para gra mecz i rewanż.|After that every tie is played home and away.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Two clubs go down: the last of the full-year table and the last of the three-year average table.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|If that is the same club, the second last of the full-year table goes down too.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|The top eight of each zone play for the title.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Up to the final every tie is a single match at the higher-placed club, and the final is on neutral ground.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|A year is two tournaments, the Apertura and the Clausura, each with its own champion.
+W sierpniu trwa Clausura.|In August the Clausura is under way.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|A tournament has 16 rounds: everyone plays each club of their zone once, plus the derby and one more match against a club of the other zone.
+Strefa A|Zone A
+Strefa B|Zone B
+Z tej ligi nikt nie awansuje i nikt nie spada.|Nobody goes up or down from this league.
+Osiem najlepszych klubów gra w fazie finałowej.|The top eight reach the play-offs.
+Mistrzem zostaje zwycięzca fazy finałowej.|The play-off winner is the champion.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|The top eight of each conference reach the play-offs.
+Mistrzowie konferencji spotykają się w finale.|The conference champions meet in the final.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Everyone plays the clubs of their conference twice and eight matches against clubs of the other one.
+Konferencja Wschodnia|Eastern Conference
+Konferencja Zachodnia|Western Conference
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|The play-offs have 16 clubs: the five division winners and the best eleven of the rest.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|The first two rounds are played home and away, the semi-finals and the final are single matches.
+Liga ma pięć dywizji po sześć klubów.|The league has five divisions of six clubs.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Everyone plays everyone once, and the clubs of their own division a second time.
+Osiem najlepszych klubów gra o tytuł.|The top eight play for the title.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|If a tie is level on aggregate, the higher-placed club goes through; the final goes to extra time and penalties.
+Osiem najlepszych klubów turnieju gra o tytuł.|The top eight of the tournament play for the title.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|A season is two tournaments, the Apertura and the Clausura, each with its own champion.
+Każdy turniej ma 15 kolejek.|Each tournament has 15 rounds.
+Każdy turniej ma 17 kolejek.|Each tournament has 17 rounds.
+Każdy turniej ma 19 kolejek.|Each tournament has 19 rounds.
+Dwa ostatnie kluby tabeli całego roku spadają.|The bottom two of the full-year table go down.
+Mistrzowie obu turniejów grają dwumecz o awans.|The champions of both tournaments meet over two legs for promotion.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|If the same club wins both tournaments, it goes up at once.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|The second promotion place is decided between the loser of that tie and the best club of the full-year table.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|A year is two tournaments, the Apertura and the Finalización, each with its own champion.
+W sierpniu trwa Finalización.|In August the Finalización is under way.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|The two clubs with the lowest points average over three years go down.
+Awansuje zwycięzca grupy o awans.|The winner of the promotion group goes up.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|The clubs first play in two zones, north and south, twice against each rival.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|After 14 rounds the top three of each zone and the better of the two fourths form the promotion group.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Both groups play 14 more rounds, and every club starts from zero.
+Południe|South
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Places 2–8 enter the play-offs, and the winner goes up as well.
+Drugi klub zaczyna od półfinału.|The second-placed club starts in the semi-finals.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Top-flight clubs enter the national cup in the Round of 32.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|From the Round of 32 to the semi-finals ties are played home and away, and the final is a single match on neutral ground.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|In the national cup every round is a single match.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Top-flight clubs enter the national cup in the Round of 32 at the latest.
+Kluby z Kanady nie grają w pucharze kraju.|Clubs from Canada do not play in the national cup.
+Finał jest na stadionie jednego z finalistów.|The final is played at the ground of one of the finalists.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Clubs from the top two divisions play in the national cup.
+Półfinały i finał pucharu kraju to mecz i rewanż.|The semi-finals and the final of the national cup are played home and away.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|The national cup starts with eight groups of four clubs, and two from each go on.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|From the Round of 16 to the semi-finals ties are played home and away, and the final is a single match on neutral ground.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Only top-flight clubs play in the league cup.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|The four group winners play the semi-finals home and away, and the final is a single match.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|The group stage has 32 clubs in eight groups of four.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|The top two of each group reach the Round of 16, and the third-placed clubs move to the Twin Oceans Cup.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Up to the semi-finals ties are played home and away, and the final is a single match on neutral ground.
+Zwycięzcy grup awansują od razu do 1/8 finału.|The group winners go straight to the Round of 16.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|The runners-up play a two-legged tie for the Round of 16 against the third-placed clubs of the Grand Southern Cup groups.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|The Grand Southern Cup winner plays the Twin Oceans Cup winner home and away.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Round one has 22 clubs, and the five best wait for them in the Round of 16.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Up to the semi-finals ties are played home and away, and the final is a single match at the ground of one of the finalists.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|The champions and the national cup winner come first, then the full-year table decides.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|The winners of both continental cups play in the next Grand Southern Cup.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|In the Grand Southern Cup the champions of both tournaments come first, in the Twin Oceans Cup the national cup winner.
+Potem decyduje tabela roku.|After that the full-year table decides.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|The champion, the runner-up and the league cup winner play in the Grand Southern Cup, and the national cup winner comes first in the Twin Oceans Cup.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|One of these places belongs to the best club from Canada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|The champions of both tournaments come first, then the full-season table decides.
+Dywizje|Divisions
+Dywizja 1|Division 1
+Dywizja 2|Division 2
+Dywizja 3|Division 3
+Dywizja 4|Division 4
+Dywizja 5|Division 5
+Tabela średniej z trzech lat|Three-year average table
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|The average is points per match over the last three years in this league.
+Tabela całego roku|Full-year table
+Gra o tytuł|Title play-offs
+Tabela całego sezonu|Full-season table
+Dywizja|Division
 `

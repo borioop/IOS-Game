@@ -179,6 +179,8 @@ export function trim40(c,h,lean=(c.world.divisions?.length||0)>64){
  const now=new Set(w.rosters.flatMap((ids,club)=>(ids||[]).map(id=>club+'.'+id)))
  for(const [key,line] of Object.entries(w.records))
   if(!key.endsWith('.0')&&!now.has(key)&&line[0]+line[1]+line[5]<8)delete w.records[key]
+ // v96: and the men of lower leagues far away who are on no list (see short90).
+ if(lean)for(const key of short.low)delete w.records[key]
  tidy90(c,h,short.exact)
 }
 // Coaches. Each has one habit that changes how his trust grows.

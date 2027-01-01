@@ -7104,6 +7104,102 @@ Repesca de octavos de final
 Primera ronda
 Rio de Janeiro
 Brasilia
+Ascienden los dos mejores de cada grupo de ascenso.
+Los ganadores de los grupos juegan la final por el título a ida y vuelta.
+Esta liga se juega por año calendario.
+En agosto se juega la segunda mitad de la temporada y la tabla se cierra a fin de año.
+Tras 23 jornadas, los ocho mejores forman dos grupos de cuatro y juegan seis jornadas más.
+En los grupos todos los clubes arrancan de cero.
+Los puestos 3–6 juegan dos playoffs: el tercero contra el sexto y el cuarto contra el quinto.
+Los dos ganadores también ascienden.
+Los cuatro últimos descienden.
+Los puestos 2–9 juegan el reducido y su ganador también asciende.
+Estos cruces son a partido único en la cancha del mejor clasificado.
+Los ganadores de las dos zonas juegan una final a partido único en cancha neutral y el ganador asciende.
+Los puestos 2–8 de las dos zonas juegan el reducido por el segundo ascenso y en cuartos se suma el perdedor de esa final.
+La primera ronda del reducido es a partido único y, si hay empate, avanza el mejor clasificado.
+Después, cada cruce se juega a ida y vuelta.
+Descienden dos clubes: el último de la tabla anual y el último de la tabla de promedios de tres años.
+Si es el mismo club, desciende también el penúltimo de la tabla anual.
+Los ocho mejores de cada zona juegan por el título.
+Hasta la final se juega a partido único en la cancha del mejor clasificado, y la final es en cancha neutral.
+El año tiene dos torneos, Apertura y Clausura, y cada uno consagra a su campeón.
+En agosto se juega el Clausura.
+El torneo tiene 16 fechas: todos contra todos a una rueda dentro de la zona, más el clásico y un partido interzonal más.
+Zona A
+Zona B
+En esta liga no hay ascensos ni descensos.
+Los ocho mejores clubes juegan la fase final.
+El campeón es el ganador de la fase final.
+Los ocho mejores de cada conferencia juegan la fase final.
+Los campeones de conferencia se enfrentan en la final.
+Cada club juega dos veces contra los de su conferencia y ocho partidos contra clubes de la otra.
+Conferencia Este
+Conferencia Oeste
+En la fase final juegan 16 clubes: los cinco ganadores de división y los once mejores del resto.
+Las dos primeras rondas son a ida y vuelta; las semifinales y la final, a partido único.
+La liga tiene cinco divisiones de seis clubes.
+Todos juegan contra todos una vez, y una segunda vez contra los de su división.
+Los ocho mejores clubes juegan la liguilla por el título.
+Si el global termina empatado, avanza el mejor clasificado; en la final hay tiempos extra y penales.
+Los ocho mejores del torneo juegan por el título.
+La temporada tiene dos torneos, Apertura y Clausura, y cada uno consagra a su campeón.
+Cada torneo tiene 15 jornadas.
+Cada torneo tiene 17 jornadas.
+Cada torneo tiene 19 fechas.
+Los dos últimos de la tabla anual descienden.
+Los campeones de los dos torneos juegan la gran final por el ascenso a ida y vuelta.
+Si el mismo club gana los dos torneos, asciende directamente.
+El segundo ascenso lo juegan el perdedor de esa final y el mejor de la tabla anual.
+El año tiene dos torneos, Apertura y Finalización, y cada uno consagra a su campeón.
+En agosto se juega el Finalización.
+Descienden los dos clubes con el peor promedio de puntos de tres años.
+Asciende el ganador del grupo de ascenso.
+Los clubes juegan primero en dos zonas, norte y sur, dos veces contra cada rival.
+Tras 14 fechas, los tres mejores de cada zona y el mejor de los cuartos forman el grupo de ascenso.
+Los dos grupos juegan 14 fechas más y todos los clubes arrancan de cero.
+Sur
+Los puestos 2–8 juegan la liguilla de ascenso y su ganador también asciende.
+El segundo entra directamente en semifinales.
+Los clubes de primera entran en la copa nacional en 1/16 de final.
+De 1/16 de final a semifinales se juega a ida y vuelta, y la final es a partido único en cancha neutral.
+En la copa nacional todas las rondas son a partido único.
+Los clubes de primera entran en la copa nacional, como muy tarde, en 1/16 de final.
+Los clubes de Canadá no juegan la copa nacional.
+La final se juega en el estadio de uno de los finalistas.
+En la copa nacional juegan los clubes de las dos primeras divisiones.
+Las semifinales y la final de la copa nacional se juegan a ida y vuelta.
+La copa nacional empieza con ocho grupos de cuatro clubes y avanzan dos de cada uno.
+De octavos (1/8) a semifinales se juega a ida y vuelta, y la final es a partido único en cancha neutral.
+En la copa de la liga solo juegan los clubes de primera.
+Los ganadores de los cuatro grupos juegan las semifinales a ida y vuelta, y la final es a partido único.
+En la fase de grupos juegan 32 clubes en ocho grupos de cuatro.
+Los dos mejores de cada grupo pasan a octavos (1/8) y los terceros van a la Copa de los Dos Océanos.
+Hasta semifinales se juega a ida y vuelta, y la final es a partido único en cancha neutral.
+Los ganadores de grupo pasan directamente a octavos (1/8).
+Los segundos juegan por un lugar en octavos (1/8), a ida y vuelta, contra los terceros de los grupos de la Gran Copa del Sur.
+El campeón de la Gran Copa del Sur juega a ida y vuelta contra el campeón de la Copa de los Dos Océanos.
+En la primera ronda juegan 22 clubes y los cinco mejores los esperan en octavos (1/8).
+Hasta semifinales se juega a ida y vuelta, y la final es a partido único en el estadio de uno de los finalistas.
+Tienen prioridad los campeones y el ganador de la copa nacional; después decide la tabla anual.
+Los campeones de las dos copas continentales juegan la siguiente Gran Copa del Sur.
+En la Gran Copa del Sur tienen prioridad los campeones de los dos torneos, y en la Copa de los Dos Océanos, el campeón de la copa nacional.
+Después decide la tabla anual.
+En la Gran Copa del Sur juegan el campeón, el subcampeón y el campeón de la copa de la liga, y el campeón de la copa nacional tiene prioridad en la Copa de los Dos Océanos.
+Uno de esos cupos es para el mejor club de Canadá.
+Tienen prioridad los campeones de los dos torneos; después decide la tabla general de la temporada.
+Divisiones
+División 1
+División 2
+División 3
+División 4
+División 5
+Tabla de promedios
+El promedio son los puntos por partido de los últimos tres años en esta liga.
+Tabla anual
+Fase final por el título
+Tabla general de la temporada
+División
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14310,6 +14406,102 @@ Repescagem das oitavas de final
 Primeira fase
 Rio de Janeiro
 Brasília
+Sobem os dois melhores de cada grupo do acesso.
+Os campeões dos grupos decidem o título em ida e volta.
+Este campeonato segue o ano-calendário.
+Em agosto rola a segunda metade da temporada, e a tabela fecha no fim do ano.
+Depois de 23 rodadas, os oito melhores formam dois grupos de quatro e jogam mais seis rodadas.
+Nos grupos, todos os times começam do zero.
+Do 3º ao 6º lugar há dois confrontos de acesso: o terceiro contra o sexto e o quarto contra o quinto.
+Os dois vencedores também sobem.
+Os quatro últimos são rebaixados.
+Do 2º ao 9º lugar há mata-mata de acesso, e o vencedor também sobe.
+Esses confrontos são em jogo único, na casa do time de melhor campanha.
+Os campeões dos dois grupos fazem um jogo único em campo neutro, e o vencedor sobe.
+Do 2º ao 8º lugar dos dois grupos há mata-mata pelo segundo acesso, e nas quartas entra o perdedor desse jogo.
+A primeira fase do mata-mata é em jogo único e, em caso de empate, passa o time de melhor campanha.
+Depois, cada confronto tem ida e volta.
+Caem dois times: o último da tabela anual e o último da tabela de médias dos três anos.
+Se for o mesmo time, cai também o penúltimo da tabela anual.
+Os oito melhores de cada zona disputam o título.
+Até a final, os confrontos são em jogo único na casa do time de melhor campanha, e a final é em campo neutro.
+O ano tem dois torneios, Apertura e Clausura, e cada um tem o seu campeão.
+Em agosto rola o Clausura.
+O torneio tem 16 rodadas: todos contra todos em turno único dentro da zona, mais o clássico e outro jogo contra um time da outra zona.
+Zona A
+Zona B
+Nesta liga não há acesso nem rebaixamento.
+Os oito melhores times jogam a fase final.
+O campeão é o vencedor da fase final.
+Os oito melhores de cada conferência jogam a fase final.
+Os campeões de conferência se enfrentam na final.
+Cada time enfrenta duas vezes os da sua conferência e faz oito jogos contra times da outra.
+Conferência Leste
+Conferência Oeste
+A fase final tem 16 times: os cinco campeões de divisão e os onze melhores entre os demais.
+As duas primeiras fases têm ida e volta; as semifinais e a final são em jogo único.
+A liga tem cinco divisões de seis times.
+Todos se enfrentam uma vez, e uma segunda vez os times da própria divisão.
+Os oito melhores times disputam o título.
+Se o placar agregado terminar empatado, passa o time de melhor campanha; na final há prorrogação e pênaltis.
+Os oito melhores do torneio disputam o título.
+A temporada tem dois torneios, Apertura e Clausura, e cada um tem o seu campeão.
+Cada torneio tem 15 rodadas.
+Cada torneio tem 17 rodadas.
+Cada torneio tem 19 rodadas.
+Os dois últimos da tabela anual são rebaixados.
+Os campeões dos dois torneios decidem o acesso em ida e volta.
+Se o mesmo time vencer os dois torneios, sobe direto.
+O segundo acesso é disputado entre o perdedor desse confronto e o melhor da tabela anual.
+O ano tem dois torneios, Apertura e Finalización, e cada um tem o seu campeão.
+Em agosto rola o Finalización.
+Caem os dois times com a pior média de pontos dos três anos.
+Sobe o campeão do grupo do acesso.
+Os times jogam primeiro em duas zonas, norte e sul, duas vezes contra cada adversário.
+Depois de 14 rodadas, os três melhores de cada zona e o melhor dos quartos colocados formam o grupo do acesso.
+Os dois grupos jogam mais 14 rodadas, e todos os times começam do zero.
+Sul
+Do 2º ao 8º lugar há mata-mata de acesso, e o vencedor também sobe.
+O segundo colocado entra direto na semifinal.
+Os times da primeira divisão entram na copa nacional a partir da fase de 1/16 de final.
+Da fase de 1/16 de final até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+Na copa nacional todas as fases são em jogo único.
+Os times da primeira divisão entram na copa nacional, no máximo, na fase de 1/16 de final.
+Os times do Canadá não jogam a copa nacional.
+A final é no estádio de um dos finalistas.
+Na copa nacional jogam os times das duas primeiras divisões.
+As semifinais e a final da copa nacional têm ida e volta.
+A copa nacional começa com oito grupos de quatro times, e dois de cada grupo avançam.
+Das oitavas (1/8) até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+Na copa da liga jogam apenas os times da primeira divisão.
+Os campeões dos quatro grupos jogam as semifinais em ida e volta, e a final é em jogo único.
+Na fase de grupos jogam 32 times em oito grupos de quatro.
+Os dois melhores de cada grupo vão às oitavas (1/8), e os terceiros seguem para a Copa dos Dois Oceanos.
+Até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+Os campeões dos grupos vão direto às oitavas (1/8).
+Os segundos colocados disputam a vaga nas oitavas (1/8), em ida e volta, contra os terceiros dos grupos da Grande Copa Austral.
+O campeão da Grande Copa Austral enfrenta em ida e volta o campeão da Copa dos Dois Oceanos.
+Na primeira fase jogam 22 times, e os cinco melhores esperam nas oitavas (1/8).
+Até as semifinais há ida e volta, e a final é em jogo único no estádio de um dos finalistas.
+Têm prioridade os campeões e o campeão da copa nacional; depois vale a tabela anual.
+Os campeões das duas copas continentais jogam a Grande Copa Austral seguinte.
+Na Grande Copa Austral têm prioridade os campeões dos dois torneios, e na Copa dos Dois Oceanos, o campeão da copa nacional.
+Depois vale a tabela anual.
+Na Grande Copa Austral jogam o campeão, o vice e o campeão da copa da liga, e o campeão da copa nacional tem prioridade na Copa dos Dois Oceanos.
+Uma dessas vagas é do melhor time do Canadá.
+Têm prioridade os campeões dos dois torneios; depois vale a tabela geral da temporada.
+Divisões
+Divisão 1
+Divisão 2
+Divisão 3
+Divisão 4
+Divisão 5
+Tabela de médias dos três anos
+A média são os pontos por jogo dos últimos três anos nesta liga.
+Tabela anual
+Mata-mata pelo título
+Tabela geral da temporada
+Divisão
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21511,6 +21703,102 @@ Play-off ums Achtelfinale
 Erste Runde
 Rio de Janeiro
 Brasília
+Die beiden Besten jeder Aufstiegsgruppe steigen auf.
+Die Gruppensieger spielen in Hin- und Rückspiel um den Ligatitel.
+Diese Liga spielt im Kalenderjahr.
+Im August läuft die zweite Saisonhälfte, die Tabelle schließt am Jahresende.
+Nach 23 Spieltagen bilden die besten acht Klubs zwei Vierergruppen und bestreiten sechs weitere Spieltage.
+In den Gruppen beginnt jeder Klub bei null.
+Die Plätze 3–6 spielen zwei Play-offs: der Dritte gegen den Sechsten und der Vierte gegen den Fünften.
+Beide Sieger steigen ebenfalls auf.
+Die letzten vier steigen ab.
+Die Plätze 2–9 spielen Play-offs, deren Sieger ebenfalls aufsteigt.
+Diese Duelle werden in einem Spiel beim besser platzierten Klub entschieden.
+Die Sieger beider Gruppen bestreiten ein Spiel auf neutralem Platz, der Gewinner steigt auf.
+Die Plätze 2–8 beider Gruppen spielen in Play-offs um den zweiten Aufstiegsplatz, im Viertelfinale stößt der Verlierer dieses Spiels dazu.
+Die erste Play-off-Runde wird in einem Spiel entschieden, bei Unentschieden kommt der besser platzierte Klub weiter.
+Danach geht jedes Duell über Hin- und Rückspiel.
+Zwei Klubs steigen ab: der Letzte der Jahrestabelle und der Letzte der Dreijahresschnitt-Tabelle.
+Ist es derselbe Klub, steigt auch der Vorletzte der Jahrestabelle ab.
+Die besten acht jeder Zone spielen um den Titel.
+Bis zum Finale entscheidet ein Spiel beim besser platzierten Klub, das Finale steigt auf neutralem Platz.
+Ein Jahr besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
+Im August läuft die Clausura.
+Ein Turnier hat 16 Spieltage: Jeder spielt einmal gegen jeden Klub seiner Zone, dazu kommen das Derby und ein weiteres Spiel gegen einen Klub der anderen Zone.
+Zone A
+Zone B
+Aus dieser Liga steigt niemand auf oder ab.
+Die besten acht Klubs erreichen die Play-offs.
+Meister wird der Sieger der Play-offs.
+Die besten acht jeder Conference erreichen die Play-offs.
+Die Conference-Sieger treffen im Finale aufeinander.
+Jeder spielt zweimal gegen die Klubs seiner Conference und acht Spiele gegen Klubs der anderen.
+Eastern Conference
+Western Conference
+In den Play-offs stehen 16 Klubs: die fünf Divisionssieger und die elf besten der übrigen.
+Die ersten beiden Runden gehen über Hin- und Rückspiel, Halbfinals und Finale werden in einem Spiel entschieden.
+Die Liga hat fünf Divisionen mit je sechs Klubs.
+Jeder spielt einmal gegen jeden und ein zweites Mal gegen die Klubs seiner Division.
+Die besten acht Klubs spielen um den Titel.
+Steht es nach beiden Spielen unentschieden, kommt der besser platzierte Klub weiter; im Finale entscheiden Verlängerung und Elfmeterschießen.
+Die besten acht Klubs des Turniers spielen um den Titel.
+Eine Saison besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
+Jedes Turnier hat 15 Spieltage.
+Jedes Turnier hat 17 Spieltage.
+Jedes Turnier hat 19 Spieltage.
+Die letzten beiden der Jahrestabelle steigen ab.
+Die Meister beider Turniere spielen in Hin- und Rückspiel um den Aufstieg.
+Gewinnt derselbe Klub beide Turniere, steigt er direkt auf.
+Um den zweiten Aufstiegsplatz spielt der Verlierer dieses Duells gegen den besten Klub der Jahrestabelle.
+Ein Jahr besteht aus zwei Turnieren, Apertura und Finalización, jedes mit eigenem Meister.
+Im August läuft die Finalización.
+Die beiden Klubs mit dem niedrigsten Punkteschnitt aus drei Jahren steigen ab.
+Der Sieger der Aufstiegsgruppe steigt auf.
+Die Klubs spielen zunächst in zwei Zonen, Nord und Süd, je zweimal gegen jeden Gegner.
+Nach 14 Spieltagen bilden die besten drei jeder Zone und der bessere der beiden Vierten die Aufstiegsgruppe.
+Beide Gruppen bestreiten 14 weitere Spieltage, jeder Klub beginnt bei null.
+Süd
+Die Plätze 2–8 spielen Play-offs, deren Sieger ebenfalls aufsteigt.
+Der Zweite steigt im Halbfinale ein.
+Die Erstligisten steigen im 1/16-Finale in den Landespokal ein.
+Vom 1/16-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+Im Landespokal wird jede Runde in einem Spiel entschieden.
+Die Erstligisten steigen spätestens im 1/16-Finale in den Landespokal ein.
+Klubs aus Kanada nehmen am Landespokal nicht teil.
+Das Finale findet im Stadion eines der Finalisten statt.
+Am Landespokal nehmen die Klubs der beiden höchsten Ligen teil.
+Halbfinals und Finale des Landespokals gehen über Hin- und Rückspiel.
+Der Landespokal beginnt mit acht Vierergruppen, aus jeder kommen zwei Klubs weiter.
+Vom 1/8-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+Am Ligapokal nehmen nur die Erstligisten teil.
+Die vier Gruppensieger bestreiten die Halbfinals in Hin- und Rückspiel, das Finale ist ein Spiel.
+In der Gruppenphase spielen 32 Klubs in acht Vierergruppen.
+Die beiden Besten jeder Gruppe erreichen das 1/8-Finale, die Dritten wechseln in den Zwei-Ozeane-Pokal.
+Bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+Die Gruppensieger ziehen direkt ins 1/8-Finale ein.
+Die Gruppenzweiten spielen in Hin- und Rückspiel um das 1/8-Finale gegen die Gruppendritten des Großen Südpokals.
+Der Sieger des Großen Südpokals spielt in Hin- und Rückspiel gegen den Sieger des Zwei-Ozeane-Pokals.
+In der ersten Runde spielen 22 Klubs, die fünf besten warten im 1/8-Finale.
+Bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel im Stadion eines der Finalisten.
+Vorrang haben die Meister und der Landespokalsieger, danach entscheidet die Jahrestabelle.
+Die Sieger beider Kontinentalpokale spielen im nächsten Großen Südpokal.
+Im Großen Südpokal haben die Meister beider Turniere Vorrang, im Zwei-Ozeane-Pokal der Landespokalsieger.
+Danach entscheidet die Jahrestabelle.
+Im Großen Südpokal spielen der Meister, der Vizemeister und der Ligapokalsieger, der Landespokalsieger hat Vorrang im Zwei-Ozeane-Pokal.
+Einer dieser Plätze gehört dem besten Klub aus Kanada.
+Vorrang haben die Meister beider Turniere, danach entscheidet die Gesamttabelle der Saison.
+Divisionen
+Division 1
+Division 2
+Division 3
+Division 4
+Division 5
+Dreijahresschnitt-Tabelle
+Der Schnitt sind die Punkte pro Spiel aus den letzten drei Jahren in dieser Liga.
+Jahrestabelle
+Titel-Play-offs
+Gesamttabelle der Saison
+Division
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28725,6 +29013,102 @@ Barrage des 8es de finale
 Premier tour
 Rio de Janeiro
 Brasilia
+Les deux premiers de chaque groupe d’accession montent.
+Les vainqueurs de groupe se disputent le titre en aller-retour.
+Ce championnat se joue sur l’année civile.
+En août, la seconde moitié de saison bat son plein et le classement se clôt en fin d’année.
+Après 23 journées, les huit meilleurs forment deux groupes de quatre et disputent encore six journées.
+Dans les groupes, chaque club repart de zéro.
+Les places 3–6 disputent deux barrages : le troisième contre le sixième et le quatrième contre le cinquième.
+Les deux vainqueurs montent aussi.
+Les quatre derniers descendent.
+Les places 2–9 disputent les barrages, dont le vainqueur monte aussi.
+Ces duels se jouent sur un seul match, chez le mieux classé.
+Les vainqueurs des deux groupes s’affrontent sur un match, sur terrain neutre, et le gagnant monte.
+Les places 2–8 des deux groupes jouent les barrages pour la seconde montée, rejointes en quarts par le perdant de ce match.
+Le premier tour des barrages se joue sur un match et, en cas de nul, le mieux classé passe.
+Ensuite, chaque duel se joue en aller-retour.
+Deux clubs descendent : le dernier du classement annuel et le dernier du classement à la moyenne sur trois ans.
+S’il s’agit du même club, l’avant-dernier du classement annuel descend aussi.
+Les huit meilleurs de chaque zone jouent le titre.
+Jusqu’à la finale, tout se joue sur un match chez le mieux classé ; la finale a lieu sur terrain neutre.
+L’année compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
+En août, la Clausura est en cours.
+Un tournoi compte 16 journées : chacun affronte une fois chaque club de sa zone, plus le derby et un autre match contre un club de l’autre zone.
+Zone A
+Zone B
+Dans ce championnat, il n’y a ni montée ni descente.
+Les huit meilleurs clubs disputent la phase finale.
+Le vainqueur de la phase finale est sacré champion.
+Les huit meilleurs de chaque conférence disputent la phase finale.
+Les champions de conférence se retrouvent en finale.
+Chacun affronte deux fois les clubs de sa conférence et joue huit matchs contre des clubs de l’autre.
+Conférence Est
+Conférence Ouest
+La phase finale réunit 16 clubs : les cinq vainqueurs de division et les onze meilleurs des autres.
+Les deux premiers tours se jouent en aller-retour, les demi-finales et la finale sur un match.
+Le championnat compte cinq divisions de six clubs.
+Chacun affronte tout le monde une fois, et une seconde fois les clubs de sa division.
+Les huit meilleurs clubs jouent le titre.
+En cas d’égalité sur les deux matchs, le mieux classé passe ; en finale, place à la prolongation et aux tirs au but.
+Les huit meilleurs clubs du tournoi jouent le titre.
+La saison compte deux tournois, l’Apertura et la Clausura, chacun avec son champion.
+Chaque tournoi compte 15 journées.
+Chaque tournoi compte 17 journées.
+Chaque tournoi compte 19 journées.
+Les deux derniers du classement annuel descendent.
+Les champions des deux tournois se disputent la montée en aller-retour.
+Si le même club remporte les deux tournois, il monte directement.
+La seconde montée se joue entre le perdant de ce duel et le meilleur club du classement annuel.
+L’année compte deux tournois, l’Apertura et la Finalización, chacun avec son champion.
+En août, la Finalización est en cours.
+Les deux clubs à la plus faible moyenne de points sur trois ans descendent.
+Le vainqueur du groupe d’accession monte.
+Les clubs jouent d’abord dans deux zones, nord et sud, deux fois contre chaque adversaire.
+Après 14 journées, les trois meilleurs de chaque zone et le meilleur des deux quatrièmes forment le groupe d’accession.
+Les deux groupes disputent encore 14 journées et chaque club repart de zéro.
+Sud
+Les places 2–8 disputent les barrages, dont le vainqueur monte aussi.
+Le deuxième entre en lice en demi-finales.
+Les clubs de l’élite entrent en coupe nationale en 1/16 de finale.
+Des 1/16 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+En coupe nationale, chaque tour se joue sur un seul match.
+Les clubs de l’élite entrent en coupe nationale au plus tard en 1/16 de finale.
+Les clubs du Canada ne disputent pas la coupe nationale.
+La finale se joue dans le stade de l’un des finalistes.
+La coupe nationale réunit les clubs des deux premières divisions.
+Les demi-finales et la finale de la coupe nationale se jouent en aller-retour.
+La coupe nationale débute par huit groupes de quatre clubs, dont deux se qualifient à chaque fois.
+Des 1/8 de finale aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+Seuls les clubs de l’élite disputent la coupe de la ligue.
+Les quatre vainqueurs de groupe jouent les demi-finales en aller-retour ; la finale se dispute sur un match.
+La phase de groupes réunit 32 clubs en huit groupes de quatre.
+Les deux premiers de chaque groupe accèdent aux 1/8 de finale et les troisièmes sont reversés en Coupe des Deux Océans.
+Jusqu’aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, sur terrain neutre.
+Les vainqueurs de groupe accèdent directement aux 1/8 de finale.
+Les deuxièmes disputent un barrage aller-retour pour les 1/8 de finale contre les troisièmes de groupe de la Grande Coupe du Sud.
+Le vainqueur de la Grande Coupe du Sud affronte en aller-retour celui de la Coupe des Deux Océans.
+Le premier tour réunit 22 clubs et les cinq meilleurs les attendent en 1/8 de finale.
+Jusqu’aux demi-finales, on joue en aller-retour ; la finale se dispute sur un match, dans le stade de l’un des finalistes.
+La priorité va aux champions et au vainqueur de la coupe nationale, puis le classement annuel départage.
+Les vainqueurs des deux coupes continentales disputent la Grande Coupe du Sud suivante.
+En Grande Coupe du Sud, la priorité va aux champions des deux tournois ; en Coupe des Deux Océans, au vainqueur de la coupe nationale.
+Ensuite, le classement annuel départage.
+Le champion, son dauphin et le vainqueur de la coupe de la ligue disputent la Grande Coupe du Sud ; le vainqueur de la coupe nationale a la priorité en Coupe des Deux Océans.
+L’une de ces places revient au meilleur club du Canada.
+La priorité va aux champions des deux tournois, puis le classement général de la saison départage.
+Divisions
+Division 1
+Division 2
+Division 3
+Division 4
+Division 5
+Classement à la moyenne sur trois ans
+La moyenne correspond aux points par match des trois dernières années dans ce championnat.
+Classement annuel
+Phase finale pour le titre
+Classement général de la saison
+Division
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35947,6 +36331,102 @@ Spareggio per gli ottavi di finale
 Primo turno
 Rio de Janeiro
 Brasilia
+Salgono le prime due di ciascun girone promozione.
+Le vincitrici dei gironi si giocano il titolo in andata e ritorno.
+Questo campionato si gioca nell’anno solare.
+Ad agosto è in corso la seconda metà della stagione e la classifica si chiude a fine anno.
+Dopo 23 giornate le prime otto formano due gironi da quattro e giocano altre sei giornate.
+Nei gironi ogni squadra riparte da zero.
+I posti 3–6 giocano due spareggi: la terza contro la sesta e la quarta contro la quinta.
+Salgono anche le due vincitrici.
+Le ultime quattro retrocedono.
+I posti 2–9 giocano gli spareggi e chi li vince sale a sua volta.
+Queste sfide sono in gara unica, in casa della meglio classificata.
+Le vincitrici dei due gironi si affrontano in gara unica in campo neutro e chi vince sale.
+I posti 2–8 dei due gironi si giocano la seconda promozione agli spareggi; ai quarti entra la perdente di quella gara.
+Il primo turno degli spareggi è in gara unica e, in caso di parità, passa la meglio classificata.
+Poi ogni sfida si gioca in andata e ritorno.
+Retrocedono due squadre: l’ultima della classifica annuale e l’ultima della classifica della media su tre anni.
+Se è la stessa squadra, retrocede anche la penultima della classifica annuale.
+Le prime otto di ciascuna zona si giocano il titolo.
+Fino alla finale si gioca in gara unica in casa della meglio classificata; la finale è in campo neutro.
+L’anno è fatto di due tornei, Apertura e Clausura, ciascuno con il suo campione.
+Ad agosto è in corso il Clausura.
+Un torneo ha 16 giornate: ognuno affronta una volta le squadre della propria zona, più il derby e un’altra gara contro una squadra dell’altra zona.
+Zona A
+Zona B
+In questo campionato non ci sono né promozioni né retrocessioni.
+Le prime otto accedono alla fase finale.
+È campione chi vince la fase finale.
+Le prime otto di ogni conference accedono alla fase finale.
+Le campionesse di conference si affrontano in finale.
+Ognuno affronta due volte le squadre della propria conference e gioca otto gare contro squadre dell’altra.
+Eastern Conference
+Western Conference
+Alla fase finale vanno 16 squadre: le cinque vincitrici di division e le undici migliori delle altre.
+I primi due turni sono in andata e ritorno, semifinali e finale in gara unica.
+Il campionato ha cinque division da sei squadre.
+Ognuno affronta tutte le altre una volta e una seconda volta le squadre della propria division.
+Le prime otto si giocano il titolo.
+In caso di parità nel doppio confronto passa la meglio classificata; in finale decidono supplementari e rigori.
+Le prime otto del torneo si giocano il titolo.
+La stagione è fatta di due tornei, Apertura e Clausura, ciascuno con il suo campione.
+Ogni torneo ha 15 giornate.
+Ogni torneo ha 17 giornate.
+Ogni torneo ha 19 giornate.
+Le ultime due della classifica annuale retrocedono.
+Le campionesse dei due tornei si giocano la promozione in andata e ritorno.
+Se la stessa squadra vince entrambi i tornei, sale direttamente.
+La seconda promozione se la giocano la perdente di quella sfida e la migliore della classifica annuale.
+L’anno è fatto di due tornei, Apertura e Finalización, ciascuno con il suo campione.
+Ad agosto è in corso il Finalización.
+Retrocedono le due squadre con la media punti più bassa su tre anni.
+Sale la vincitrice del girone promozione.
+Le squadre giocano prima in due zone, nord e sud, due volte contro ogni avversaria.
+Dopo 14 giornate le prime tre di ogni zona e la migliore delle due quarte formano il girone promozione.
+I due gironi giocano altre 14 giornate e ogni squadra riparte da zero.
+Sud
+I posti 2–8 giocano gli spareggi e chi li vince sale a sua volta.
+La seconda entra in gioco dalle semifinali.
+Le squadre della massima serie entrano in coppa nazionale dai 1/16 di finale.
+Dai 1/16 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+In coppa nazionale ogni turno è in gara unica.
+Le squadre della massima serie entrano in coppa nazionale al più tardi dai 1/16 di finale.
+Le squadre del Canada non giocano la coppa nazionale.
+La finale si gioca nello stadio di una delle finaliste.
+Alla coppa nazionale partecipano le squadre delle prime due serie.
+Semifinali e finale della coppa nazionale si giocano in andata e ritorno.
+La coppa nazionale comincia con otto gironi da quattro squadre e da ognuno ne passano due.
+Dagli 1/8 di finale alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+Alla coppa di lega partecipano solo le squadre della massima serie.
+Le vincitrici dei quattro gironi giocano le semifinali in andata e ritorno; la finale è in gara unica.
+Alla fase a gironi partecipano 32 squadre in otto gironi da quattro.
+Le prime due di ogni girone vanno agli 1/8 di finale, le terze passano alla Coppa dei Due Oceani.
+Fino alle semifinali si gioca in andata e ritorno; la finale è in gara unica in campo neutro.
+Le vincitrici dei gironi vanno direttamente agli 1/8 di finale.
+Le seconde si giocano gli 1/8 di finale in andata e ritorno contro le terze dei gironi della Grande Coppa del Sud.
+La vincitrice della Grande Coppa del Sud affronta in andata e ritorno quella della Coppa dei Due Oceani.
+Al primo turno giocano 22 squadre e le cinque migliori le aspettano agli 1/8 di finale.
+Fino alle semifinali si gioca in andata e ritorno; la finale è in gara unica nello stadio di una delle finaliste.
+Hanno la precedenza i campioni e la vincitrice della coppa nazionale, poi decide la classifica annuale.
+Le vincitrici delle due coppe continentali giocano la Grande Coppa del Sud successiva.
+Nella Grande Coppa del Sud hanno la precedenza le campionesse dei due tornei, nella Coppa dei Due Oceani la vincitrice della coppa nazionale.
+Poi decide la classifica annuale.
+Nella Grande Coppa del Sud giocano la campionessa, la seconda e la vincitrice della coppa di lega; la vincitrice della coppa nazionale ha la precedenza nella Coppa dei Due Oceani.
+Uno di questi posti spetta alla migliore squadra del Canada.
+Hanno la precedenza le campionesse dei due tornei, poi decide la classifica generale della stagione.
+Division
+Division 1
+Division 2
+Division 3
+Division 4
+Division 5
+Classifica della media su tre anni
+La media sono i punti a partita degli ultimi tre anni in questo campionato.
+Classifica annuale
+Fase finale per il titolo
+Classifica generale della stagione
+Division
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43149,6 +43629,102 @@ Play-off voor de achtste finales
 Eerste ronde
 Rio de Janeiro
 Brasilia
+De beste twee van elke promotiegroep promoveren.
+De groepswinnaars spelen over twee wedstrijden om de titel.
+Deze competitie loopt per kalenderjaar.
+In augustus is de tweede seizoenshelft bezig en aan het eind van het jaar is de stand definitief.
+Na 23 speelrondes vormen de beste acht clubs twee groepen van vier en spelen ze nog zes speelrondes.
+In de groepen begint elke club op nul.
+De nummers 3–6 spelen twee play-offs: de nummer drie tegen de nummer zes en de nummer vier tegen de nummer vijf.
+Beide winnaars promoveren ook.
+De onderste vier degraderen.
+De nummers 2–9 spelen play-offs en de winnaar promoveert ook.
+Deze duels bestaan uit één wedstrijd bij de hoger geëindigde club.
+De winnaars van beide groepen spelen één wedstrijd op neutraal terrein en de winnaar promoveert.
+De nummers 2–8 van beide groepen spelen play-offs om de tweede promotieplaats; in de kwartfinale sluit de verliezer van die wedstrijd aan.
+De eerste play-offronde is één wedstrijd en bij een gelijkspel gaat de hoger geëindigde club door.
+Daarna gaat elk duel over een uit- en een thuiswedstrijd.
+Twee clubs degraderen: de laatste van de jaarstand en de laatste van de stand op gemiddelde over drie jaar.
+Is dat dezelfde club, dan degradeert ook de nummer voorlaatst van de jaarstand.
+De beste acht van elke zone spelen om de titel.
+Tot de finale beslist één wedstrijd bij de hoger geëindigde club; de finale is op neutraal terrein.
+Een jaar bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
+In augustus is de Clausura bezig.
+Een toernooi telt 16 speelrondes: iedereen speelt één keer tegen elke club uit de eigen zone, plus de derby en nog één wedstrijd tegen een club uit de andere zone.
+Zone A
+Zone B
+In deze competitie promoveert of degradeert niemand.
+De beste acht clubs spelen de play-offs.
+De winnaar van de play-offs is kampioen.
+De beste acht van elke conference spelen de play-offs.
+De conferencekampioenen treffen elkaar in de finale.
+Iedereen speelt twee keer tegen de clubs uit de eigen conference en acht wedstrijden tegen clubs uit de andere.
+Eastern Conference
+Western Conference
+In de play-offs spelen 16 clubs: de vijf divisiewinnaars en de beste elf van de rest.
+De eerste twee rondes gaan over een uit- en een thuiswedstrijd, de halve finales en de finale over één wedstrijd.
+De competitie heeft vijf divisies van zes clubs.
+Iedereen speelt één keer tegen iedereen en een tweede keer tegen de clubs uit de eigen divisie.
+De beste acht clubs spelen om de titel.
+Staat het na twee wedstrijden gelijk, dan gaat de hoger geëindigde club door; in de finale beslissen verlenging en strafschoppen.
+De beste acht clubs van het toernooi spelen om de titel.
+Een seizoen bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
+Elk toernooi telt 15 speelrondes.
+Elk toernooi telt 17 speelrondes.
+Elk toernooi telt 19 speelrondes.
+De onderste twee van de jaarstand degraderen.
+De kampioenen van beide toernooien spelen over twee wedstrijden om promotie.
+Wint dezelfde club beide toernooien, dan promoveert die rechtstreeks.
+Om de tweede promotieplaats speelt de verliezer van dat duel tegen de beste club van de jaarstand.
+Een jaar bestaat uit twee toernooien, de Apertura en de Finalización, elk met een eigen kampioen.
+In augustus is de Finalización bezig.
+De twee clubs met het laagste puntengemiddelde over drie jaar degraderen.
+De winnaar van de promotiegroep promoveert.
+De clubs spelen eerst in twee zones, noord en zuid, twee keer tegen elke tegenstander.
+Na 14 speelrondes vormen de beste drie van elke zone en de beste van de twee nummers vier de promotiegroep.
+Beide groepen spelen nog 14 speelrondes en elke club begint op nul.
+Zuid
+De nummers 2–8 spelen play-offs en de winnaar promoveert ook.
+De nummer twee stroomt in de halve finale in.
+De clubs van het hoogste niveau stromen in de 1/16 finales van de nationale beker in.
+Van de 1/16 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+In de nationale beker bestaat elke ronde uit één wedstrijd.
+De clubs van het hoogste niveau stromen uiterlijk in de 1/16 finales van de nationale beker in.
+Clubs uit Canada doen niet mee aan de nationale beker.
+De finale is in het stadion van een van de finalisten.
+Aan de nationale beker doen de clubs van de twee hoogste niveaus mee.
+De halve finales en de finale van de nationale beker gaan over een uit- en een thuiswedstrijd.
+De nationale beker begint met acht groepen van vier clubs; uit elke groep gaan er twee door.
+Van de 1/8 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+Aan de ligabeker doen alleen de clubs van het hoogste niveau mee.
+De vier groepswinnaars spelen de halve finales uit en thuis; de finale is één wedstrijd.
+In de groepsfase spelen 32 clubs in acht groepen van vier.
+De beste twee van elke groep gaan naar de 1/8 finales en de nummers drie gaan verder in de Twee-Oceanenbeker.
+Tot en met de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+De groepswinnaars gaan rechtstreeks naar de 1/8 finales.
+De nummers twee spelen over twee wedstrijden om de 1/8 finales tegen de nummers drie van de groepen van de Grote Zuidbeker.
+De winnaar van de Grote Zuidbeker speelt uit en thuis tegen de winnaar van de Twee-Oceanenbeker.
+In de eerste ronde spelen 22 clubs; de beste vijf wachten in de 1/8 finales.
+Tot en met de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd in het stadion van een van de finalisten.
+Voorrang hebben de kampioenen en de winnaar van de nationale beker, daarna beslist de jaarstand.
+De winnaars van beide continentale bekers spelen in de volgende Grote Zuidbeker.
+In de Grote Zuidbeker hebben de kampioenen van beide toernooien voorrang, in de Twee-Oceanenbeker de winnaar van de nationale beker.
+Daarna beslist de jaarstand.
+In de Grote Zuidbeker spelen de kampioen, de nummer twee en de winnaar van de ligabeker; de winnaar van de nationale beker heeft voorrang in de Twee-Oceanenbeker.
+Een van die plaatsen is voor de beste club uit Canada.
+Voorrang hebben de kampioenen van beide toernooien, daarna beslist de totaalstand van het seizoen.
+Divisies
+Divisie 1
+Divisie 2
+Divisie 3
+Divisie 4
+Divisie 5
+Stand op gemiddelde over drie jaar
+Het gemiddelde is het aantal punten per wedstrijd over de laatste drie jaar in deze competitie.
+Jaarstand
+Play-offs om de titel
+Totaalstand van het seizoen
+Divisie
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50423,6 +50999,102 @@ Son 16 play-off'u
 Birinci tur
 Rio de Janeiro
 Brasilia
+Her yükselme grubunun ilk iki takımı üst lige çıkar.
+Grup birincileri lig şampiyonluğu için çift maçlı final oynar.
+Bu lig takvim yılına göre oynanır.
+Ağustosta sezonun ikinci yarısı oynanır, puan durumu yıl sonunda kesinleşir.
+23 haftanın ardından en iyi sekiz takım dörderli iki grup oluşturur ve altı hafta daha oynar.
+Gruplarda her takım sıfırdan başlar.
+3–6. sıradakiler iki play-off oynar: üçüncü altıncıyla, dördüncü beşinciyle.
+İki galip de üst lige çıkar.
+Son dört takım küme düşer.
+2–9. sıradakiler play-off oynar, kazanan da üst lige çıkar.
+Bu eşleşmeler üst sıradaki takımın sahasında tek maçla belirlenir.
+İki grubun birincileri tarafsız sahada tek maç oynar, kazanan üst lige çıkar.
+İki grubun 2–8. sıradakileri ikinci yükselme hakkı için play-off oynar, çeyrek finalde bu maçın kaybedeni de katılır.
+Play-off’un ilk turu tek maçtır, beraberlikte üst sıradaki takım tur atlar.
+Sonrasında her eşleşme iki maç üzerinden oynanır.
+İki takım küme düşer: yıllık puan durumunun sonuncusu ve üç yıllık ortalama tablosunun sonuncusu.
+İkisi aynı takımsa yıllık puan durumunun sondan ikincisi de küme düşer.
+Her bölgenin en iyi sekiz takımı şampiyonluk için oynar.
+Finale kadar turlar üst sıradaki takımın sahasında tek maçla geçilir, final tarafsız sahada oynanır.
+Bir yıl iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
+Ağustosta Clausura oynanır.
+Bir turnuva 16 haftadır: herkes kendi bölgesindeki her takımla bir kez oynar, buna derbi ve diğer bölgeden bir takımla bir maç daha eklenir.
+A Bölgesi
+B Bölgesi
+Bu ligde ne yükselme ne küme düşme vardır.
+En iyi sekiz takım play-off oynar.
+Şampiyon, play-off’u kazanan takımdır.
+Her konferansın en iyi sekiz takımı play-off oynar.
+Konferans şampiyonları finalde karşılaşır.
+Herkes kendi konferansındaki takımlarla ikişer kez, diğer konferansın takımlarıyla sekiz maç oynar.
+Doğu Konferansı
+Batı Konferansı
+Play-off’ta 16 takım oynar: beş grup birincisi ve kalanların en iyi on biri.
+İlk iki tur çift maçlı, yarı finaller ve final tek maçtır.
+Ligde altışar takımlı beş grup vardır.
+Herkes herkesle bir kez, kendi grubundaki takımlarla bir kez daha oynar.
+En iyi sekiz takım şampiyonluk için oynar.
+İki maç sonunda eşitlik varsa üst sıradaki takım tur atlar; finalde uzatma ve penaltılar belirler.
+Turnuvanın en iyi sekiz takımı şampiyonluk için oynar.
+Bir sezon iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
+Her turnuva 15 haftadır.
+Her turnuva 17 haftadır.
+Her turnuva 19 haftadır.
+Yıllık puan durumunun son iki takımı küme düşer.
+İki turnuvanın şampiyonları yükselme için çift maçlı final oynar.
+İki turnuvayı da aynı takım kazanırsa doğrudan üst lige çıkar.
+İkinci yükselme hakkı için bu eşleşmenin kaybedeni, yıllık puan durumunun en iyi takımıyla oynar.
+Bir yıl iki turnuvadan oluşur: Apertura ve Finalización; her birinin kendi şampiyonu vardır.
+Ağustosta Finalización oynanır.
+Üç yıllık puan ortalaması en düşük iki takım küme düşer.
+Yükselme grubunun birincisi üst lige çıkar.
+Takımlar önce kuzey ve güney olmak üzere iki bölgede, her rakiple ikişer kez oynar.
+14 haftanın ardından her bölgenin ilk üç takımı ve dördüncülerin iyisi yükselme grubunu oluşturur.
+İki grup da 14 hafta daha oynar ve her takım sıfırdan başlar.
+Güney
+2–8. sıradakiler play-off oynar, kazanan da üst lige çıkar.
+İkinci takım yarı finalden başlar.
+En üst ligin takımları ulusal kupaya 1/16 finalinde katılır.
+1/16 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+Ulusal kupada her tur tek maçtır.
+En üst ligin takımları ulusal kupaya en geç 1/16 finalinde katılır.
+Kanada takımları ulusal kupada oynamaz.
+Final, finalistlerden birinin stadında oynanır.
+Ulusal kupada en üst iki ligin takımları oynar.
+Ulusal kupanın yarı finalleri ve finali çift maçlıdır.
+Ulusal kupa dörder takımlı sekiz grupla başlar, her gruptan iki takım tur atlar.
+1/8 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+Lig kupasında yalnızca en üst ligin takımları oynar.
+Dört grubun birincileri yarı finalleri çift maçlı oynar, final tek maçtır.
+Grup aşamasında 32 takım dörderli sekiz grupta oynar.
+Her grubun ilk iki takımı 1/8 finaline çıkar, üçüncüler İki Okyanus Kupası’na geçer.
+Yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+Grup birincileri doğrudan 1/8 finaline çıkar.
+Grup ikincileri 1/8 finali için Büyük Güney Kupası’nın grup üçüncüleriyle çift maçlı eleme oynar.
+Büyük Güney Kupası şampiyonu, İki Okyanus Kupası şampiyonuyla çift maçlı karşılaşır.
+İlk turda 22 takım oynar, en iyi beş takım onları 1/8 finalinde bekler.
+Yarı finallere kadar turlar çift maçlıdır, final ise finalistlerden birinin stadında tek maçtır.
+Öncelik şampiyonlarda ve ulusal kupa şampiyonundadır, sonra yıllık puan durumu belirler.
+İki kıta kupasının şampiyonları bir sonraki Büyük Güney Kupası’nda oynar.
+Büyük Güney Kupası’nda öncelik iki turnuvanın şampiyonlarında, İki Okyanus Kupası’nda ise ulusal kupa şampiyonundadır.
+Sonra yıllık puan durumu belirler.
+Büyük Güney Kupası’nda şampiyon, ikinci ve lig kupası şampiyonu oynar; ulusal kupa şampiyonunun İki Okyanus Kupası’nda önceliği vardır.
+Bu kontenjanlardan biri Kanada’nın en iyi takımına aittir.
+Öncelik iki turnuvanın şampiyonlarındadır, sonra sezonun genel puan durumu belirler.
+Gruplar
+Grup 1
+Grup 2
+Grup 3
+Grup 4
+Grup 5
+Üç yıllık ortalama tablosu
+Ortalama, bu ligdeki son üç yılın maç başına puanıdır.
+Yıllık puan durumu
+Şampiyonluk play-off’u
+Sezonun genel puan durumu
+Grup
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57796,6 +58468,102 @@ Play-off 1/8 final
 Babak pertama
 Rio de Janeiro
 Brasilia
+Dua klub terbaik dari tiap grup promosi naik kasta.
+Para juara grup memperebutkan gelar liga dalam dua leg.
+Liga ini mengikuti tahun kalender.
+Pada bulan Agustus paruh kedua musim sedang berjalan, dan klasemen ditutup pada akhir tahun.
+Setelah 23 pekan, delapan klub terbaik membentuk dua grup berisi empat klub dan memainkan enam pekan lagi.
+Di fase grup setiap klub mulai dari nol.
+Peringkat 3–6 memainkan dua play-off: peringkat ketiga melawan keenam dan keempat melawan kelima.
+Kedua pemenangnya juga naik kasta.
+Empat klub terbawah terdegradasi.
+Peringkat 2–9 memainkan play-off, dan pemenangnya juga naik kasta.
+Laga-laga ini dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi.
+Juara kedua grup bertemu dalam satu laga di tempat netral, dan pemenangnya naik kasta.
+Peringkat 2–8 dari kedua grup memainkan play-off untuk tiket promosi kedua, dan tim yang kalah di laga itu bergabung di perempat final.
+Babak pertama play-off dimainkan satu laga, dan jika seri klub berperingkat lebih tinggi yang lolos.
+Setelah itu setiap pasangan bermain kandang dan tandang.
+Dua klub terdegradasi: juru kunci klasemen tahunan dan juru kunci klasemen rata-rata tiga tahun.
+Jika itu klub yang sama, peringkat kedua dari bawah klasemen tahunan juga terdegradasi.
+Delapan klub terbaik dari tiap zona memperebutkan gelar.
+Hingga final, setiap laga dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi, dan final digelar di tempat netral.
+Satu tahun terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
+Pada bulan Agustus Clausura sedang berjalan.
+Satu turnamen berisi 16 pekan: setiap klub bertemu sekali dengan semua klub di zonanya, ditambah derbi dan satu laga lagi melawan klub dari zona lain.
+Zona A
+Zona B
+Di liga ini tidak ada promosi maupun degradasi.
+Delapan klub terbaik tampil di play-off.
+Juaranya adalah pemenang play-off.
+Delapan klub terbaik dari tiap wilayah tampil di play-off.
+Para juara wilayah bertemu di final.
+Setiap klub bertemu dua kali dengan klub di wilayahnya dan memainkan delapan laga melawan klub dari wilayah lain.
+Wilayah Timur
+Wilayah Barat
+Play-off diikuti 16 klub: lima juara divisi dan sebelas klub terbaik lainnya.
+Dua babak pertama dimainkan kandang dan tandang, sedangkan semifinal dan final satu laga.
+Liga ini memiliki lima divisi berisi enam klub.
+Setiap klub bertemu sekali dengan semua klub, dan sekali lagi dengan klub di divisinya.
+Delapan klub terbaik memperebutkan gelar.
+Jika agregat imbang, klub berperingkat lebih tinggi yang lolos; di final ditentukan lewat perpanjangan waktu dan adu penalti.
+Delapan klub terbaik turnamen memperebutkan gelar.
+Satu musim terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
+Setiap turnamen berisi 15 pekan.
+Setiap turnamen berisi 17 pekan.
+Setiap turnamen berisi 19 pekan.
+Dua klub terbawah klasemen tahunan terdegradasi.
+Juara kedua turnamen bertemu dalam dua leg untuk memperebutkan promosi.
+Jika kedua turnamen dimenangi klub yang sama, klub itu langsung naik kasta.
+Tiket promosi kedua diperebutkan tim yang kalah di laga itu dan klub terbaik klasemen tahunan.
+Satu tahun terdiri dari dua turnamen, Apertura dan Finalización, masing-masing dengan juaranya sendiri.
+Pada bulan Agustus Finalización sedang berjalan.
+Dua klub dengan rata-rata poin terendah dalam tiga tahun terdegradasi.
+Juara grup promosi naik kasta.
+Klub-klub lebih dulu bermain di dua zona, utara dan selatan, dua kali melawan tiap lawan.
+Setelah 14 pekan, tiga klub terbaik dari tiap zona dan peringkat keempat terbaik membentuk grup promosi.
+Kedua grup memainkan 14 pekan lagi, dan setiap klub mulai dari nol.
+Selatan
+Peringkat 2–8 memainkan play-off, dan pemenangnya juga naik kasta.
+Peringkat kedua langsung mulai dari semifinal.
+Klub-klub kasta tertinggi masuk piala nasional mulai babak 1/16 final.
+Dari babak 1/16 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+Di piala nasional setiap babak dimainkan satu laga.
+Klub-klub kasta tertinggi masuk piala nasional paling lambat di babak 1/16 final.
+Klub-klub dari Kanada tidak ikut piala nasional.
+Final digelar di stadion salah satu finalis.
+Piala nasional diikuti klub-klub dari dua kasta teratas.
+Semifinal dan final piala nasional dimainkan kandang dan tandang.
+Piala nasional dimulai dengan delapan grup berisi empat klub, dan dua klub dari tiap grup lolos.
+Dari babak 1/8 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+Piala liga hanya diikuti klub-klub kasta tertinggi.
+Empat juara grup memainkan semifinal kandang dan tandang, dan final satu laga.
+Fase grup diikuti 32 klub dalam delapan grup berisi empat klub.
+Dua klub terbaik dari tiap grup lolos ke babak 1/8 final, dan peringkat ketiga pindah ke Piala Dua Samudra.
+Hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+Para juara grup langsung lolos ke babak 1/8 final.
+Para runner-up grup memainkan dua leg demi babak 1/8 final melawan peringkat ketiga grup Piala Agung Selatan.
+Juara Piala Agung Selatan bertemu juara Piala Dua Samudra dalam laga kandang dan tandang.
+Babak pertama diikuti 22 klub, dan lima klub terbaik menunggu di babak 1/8 final.
+Hingga semifinal dimainkan kandang dan tandang, dan final satu laga di stadion salah satu finalis.
+Prioritas diberikan kepada para juara dan juara piala nasional, lalu ditentukan klasemen tahunan.
+Juara kedua piala kontinental tampil di Piala Agung Selatan berikutnya.
+Di Piala Agung Selatan prioritas diberikan kepada juara kedua turnamen, sedangkan di Piala Dua Samudra kepada juara piala nasional.
+Setelah itu ditentukan klasemen tahunan.
+Di Piala Agung Selatan tampil sang juara, runner-up, dan juara piala liga, sedangkan juara piala nasional mendapat prioritas di Piala Dua Samudra.
+Salah satu jatah itu menjadi milik klub terbaik dari Kanada.
+Prioritas diberikan kepada juara kedua turnamen, lalu ditentukan klasemen keseluruhan musim.
+Divisi
+Divisi 1
+Divisi 2
+Divisi 3
+Divisi 4
+Divisi 5
+Klasemen rata-rata tiga tahun
+Rata-rata adalah poin per laga dalam tiga tahun terakhir di liga ini.
+Klasemen tahunan
+Play-off perebutan gelar
+Klasemen keseluruhan musim
+Divisi
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

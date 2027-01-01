@@ -1267,6 +1267,9 @@ function resolve(c,r){
     if(user&&pens)c.log.push('Rzuty karne'+(own?' '+turn50(own,a!==me).join(' : '):'')+' · wygrywa '+team(winner))
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
+  // v96: the names of this round's scorers are read above and never again. A career with the
+  // leagues of the Americas does not carry them through every save (package 95 stays as it was).
+  if(w.divisions.length>64)t.scorers=[]
   t.round++
   if(group&&t.round===t.phase&&!t.friendly83){
     const groups=groups84(t).map(ids=>order(t,ids))
@@ -1482,9 +1485,26 @@ export function scouting31(c){
   const reach=reach31({league,output,previous,honors:points,age:c.age,ability,caps:w.caps})
   return {...now,output,previous,honors,age:c.age,ability,league,reach,fame:fame31(honors,(closed?last:before)?.tier)}
 }
+// Stage 3D: who asks for a player across an ocean. Europe among itself is as it was. Inside the two
+// Americas the first two levels of another country look; Europe looks at the first two levels of
+// the Americas with its first leagues and the second leagues of its five big countries; a club of
+// the Americas takes a man from Europe only into its first league, and only from the first two
+// levels. A world without these leagues (package 95) is not touched.
+export function near96(w,club=w.me){
+  if(w.divisions.length<=64)return ()=>true
+  const d=(w.next||w.divisions).findIndex(ids=>ids.includes(club)),mine=leagues[d]?.[1],level=leagues[d]?.[2]??1,here=zone96(mine)
+  return x=>{
+    if(x.country===mine)return true
+    const there=zone96(x.country)
+    if(!here&&!there)return true
+    if(here&&there)return x.tier<3
+    if(level>2)return false
+    return here?x.tier===1||x.tier===2&&rank90(x.country)===1:x.tier===1
+  }
+}
 function bidders31(c,scout){
-  const w=c.world,clubs=[]
-  ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me&&!reserve90(id))clubs.push({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]})})
+  const w=c.world,clubs=[],near=near96(w)
+  ;(w.next||w.divisions).forEach((ids,d)=>{for(const id of ids)if(id!==w.me&&!reserve90(id)){const x={id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]};if(near(x))clubs.push(x)}})
   // v95: the weakest league is a small shop window. Only a great prize takes a man further.
   const small=wide90(w)&&rank90(country(w.me))===5&&scout.fame<2?clubs.filter(x=>x.power<=w.power[w.me]+12):clubs
   // v49: talks behind the scenes make bigger clubs look, never more than five points up.
@@ -1514,7 +1534,7 @@ function renew35(c){
 // best one that would take him.
 function tip49(c,{kind,id},pool){
   const w=c.world,mine=country(w.me)
-  const list=(w.next||w.divisions).flatMap((ids,d)=>ids.map(id=>({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]}))).filter(x=>x.id!==w.me&&!reserve90(x.id))
+  const near=near96(w),list=(w.next||w.divisions).flatMap((ids,d)=>ids.map(id=>({id,power:w.power[id],country:leagues[d][1],tier:leagues[d][2]}))).filter(x=>x.id!==w.me&&!reserve90(x.id)&&(kind!=='far'||near(x)))
   const top=l=>l.sort((a,b)=>b.power-a.power||a.id-b.id)[0]?.id
   if(kind==='derby')return list.some(x=>x.id===id)?id:undefined
   if(kind==='far')return top(list.filter(x=>x.country!==mine&&x.tier>1&&x.power<w.power[w.me]))
@@ -2062,7 +2082,7 @@ function person40(c,base){
   return given[Math.floor(rand(c.world)*given.length)]+' '+family[Math.floor(rand(c.world)*family.length)]
 }
 // What the module of world stories needs from this one.
-export const tools40={rand,athlete,country,team,tier:w=>leagues[division(w)]?.[2],person:person40,table:final96,first:t=>t.rule90?.crown?crowns96(t).at(-1)??order(t)[0]:order(t)[0],nations:nationalIds}
+export const tools40={rand,athlete,country,team,first96:player90,far96:(c,club)=>{const d=c.world.divisions.findIndex(ids=>ids.includes(club));return d<0||leagues[d][2]>1},tier:w=>leagues[division(w)]?.[2],person:person40,table:final96,first:t=>t.rule90?.crown?crowns96(t).at(-1)??order(t)[0]:order(t)[0],nations:nationalIds}
 export function simulateAbsence(c){
   const f=upcoming(c),t=f.t,first=t.games.length
   complete(c)

@@ -7145,3 +7145,99 @@ Baraż o 1/8 finału|Play-off ums Achtelfinale
 Pierwsza runda|Erste Runde
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasília
+Awansują po dwa najlepsze kluby z obu grup o awans.|Die beiden Besten jeder Aufstiegsgruppe steigen auf.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Die Gruppensieger spielen in Hin- und Rückspiel um den Ligatitel.
+Ta liga gra w roku kalendarzowym.|Diese Liga spielt im Kalenderjahr.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|Im August läuft die zweite Saisonhälfte, die Tabelle schließt am Jahresende.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Nach 23 Spieltagen bilden die besten acht Klubs zwei Vierergruppen und bestreiten sechs weitere Spieltage.
+W grupach każdy klub zaczyna od zera.|In den Gruppen beginnt jeder Klub bei null.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|Die Plätze 3–6 spielen zwei Play-offs: der Dritte gegen den Sechsten und der Vierte gegen den Fünften.
+Obaj zwycięzcy też awansują.|Beide Sieger steigen ebenfalls auf.
+Cztery ostatnie kluby spadają.|Die letzten vier steigen ab.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|Die Plätze 2–9 spielen Play-offs, deren Sieger ebenfalls aufsteigt.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Diese Duelle werden in einem Spiel beim besser platzierten Klub entschieden.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|Die Sieger beider Gruppen bestreiten ein Spiel auf neutralem Platz, der Gewinner steigt auf.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|Die Plätze 2–8 beider Gruppen spielen in Play-offs um den zweiten Aufstiegsplatz, im Viertelfinale stößt der Verlierer dieses Spiels dazu.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|Die erste Play-off-Runde wird in einem Spiel entschieden, bei Unentschieden kommt der besser platzierte Klub weiter.
+Potem każda para gra mecz i rewanż.|Danach geht jedes Duell über Hin- und Rückspiel.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Zwei Klubs steigen ab: der Letzte der Jahrestabelle und der Letzte der Dreijahresschnitt-Tabelle.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|Ist es derselbe Klub, steigt auch der Vorletzte der Jahrestabelle ab.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Die besten acht jeder Zone spielen um den Titel.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Bis zum Finale entscheidet ein Spiel beim besser platzierten Klub, das Finale steigt auf neutralem Platz.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Ein Jahr besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
+W sierpniu trwa Clausura.|Im August läuft die Clausura.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Ein Turnier hat 16 Spieltage: Jeder spielt einmal gegen jeden Klub seiner Zone, dazu kommen das Derby und ein weiteres Spiel gegen einen Klub der anderen Zone.
+Strefa A|Zone A
+Strefa B|Zone B
+Z tej ligi nikt nie awansuje i nikt nie spada.|Aus dieser Liga steigt niemand auf oder ab.
+Osiem najlepszych klubów gra w fazie finałowej.|Die besten acht Klubs erreichen die Play-offs.
+Mistrzem zostaje zwycięzca fazy finałowej.|Meister wird der Sieger der Play-offs.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Die besten acht jeder Conference erreichen die Play-offs.
+Mistrzowie konferencji spotykają się w finale.|Die Conference-Sieger treffen im Finale aufeinander.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Jeder spielt zweimal gegen die Klubs seiner Conference und acht Spiele gegen Klubs der anderen.
+Konferencja Wschodnia|Eastern Conference
+Konferencja Zachodnia|Western Conference
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|In den Play-offs stehen 16 Klubs: die fünf Divisionssieger und die elf besten der übrigen.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|Die ersten beiden Runden gehen über Hin- und Rückspiel, Halbfinals und Finale werden in einem Spiel entschieden.
+Liga ma pięć dywizji po sześć klubów.|Die Liga hat fünf Divisionen mit je sechs Klubs.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Jeder spielt einmal gegen jeden und ein zweites Mal gegen die Klubs seiner Division.
+Osiem najlepszych klubów gra o tytuł.|Die besten acht Klubs spielen um den Titel.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|Steht es nach beiden Spielen unentschieden, kommt der besser platzierte Klub weiter; im Finale entscheiden Verlängerung und Elfmeterschießen.
+Osiem najlepszych klubów turnieju gra o tytuł.|Die besten acht Klubs des Turniers spielen um den Titel.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Eine Saison besteht aus zwei Turnieren, Apertura und Clausura, jedes mit eigenem Meister.
+Każdy turniej ma 15 kolejek.|Jedes Turnier hat 15 Spieltage.
+Każdy turniej ma 17 kolejek.|Jedes Turnier hat 17 Spieltage.
+Każdy turniej ma 19 kolejek.|Jedes Turnier hat 19 Spieltage.
+Dwa ostatnie kluby tabeli całego roku spadają.|Die letzten beiden der Jahrestabelle steigen ab.
+Mistrzowie obu turniejów grają dwumecz o awans.|Die Meister beider Turniere spielen in Hin- und Rückspiel um den Aufstieg.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Gewinnt derselbe Klub beide Turniere, steigt er direkt auf.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|Um den zweiten Aufstiegsplatz spielt der Verlierer dieses Duells gegen den besten Klub der Jahrestabelle.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|Ein Jahr besteht aus zwei Turnieren, Apertura und Finalización, jedes mit eigenem Meister.
+W sierpniu trwa Finalización.|Im August läuft die Finalización.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Die beiden Klubs mit dem niedrigsten Punkteschnitt aus drei Jahren steigen ab.
+Awansuje zwycięzca grupy o awans.|Der Sieger der Aufstiegsgruppe steigt auf.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Die Klubs spielen zunächst in zwei Zonen, Nord und Süd, je zweimal gegen jeden Gegner.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Nach 14 Spieltagen bilden die besten drei jeder Zone und der bessere der beiden Vierten die Aufstiegsgruppe.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Beide Gruppen bestreiten 14 weitere Spieltage, jeder Klub beginnt bei null.
+Południe|Süd
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Die Plätze 2–8 spielen Play-offs, deren Sieger ebenfalls aufsteigt.
+Drugi klub zaczyna od półfinału.|Der Zweite steigt im Halbfinale ein.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Die Erstligisten steigen im 1/16-Finale in den Landespokal ein.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Vom 1/16-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|Im Landespokal wird jede Runde in einem Spiel entschieden.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Die Erstligisten steigen spätestens im 1/16-Finale in den Landespokal ein.
+Kluby z Kanady nie grają w pucharze kraju.|Klubs aus Kanada nehmen am Landespokal nicht teil.
+Finał jest na stadionie jednego z finalistów.|Das Finale findet im Stadion eines der Finalisten statt.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Am Landespokal nehmen die Klubs der beiden höchsten Ligen teil.
+Półfinały i finał pucharu kraju to mecz i rewanż.|Halbfinals und Finale des Landespokals gehen über Hin- und Rückspiel.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|Der Landespokal beginnt mit acht Vierergruppen, aus jeder kommen zwei Klubs weiter.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Vom 1/8-Finale bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Am Ligapokal nehmen nur die Erstligisten teil.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Die vier Gruppensieger bestreiten die Halbfinals in Hin- und Rückspiel, das Finale ist ein Spiel.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|In der Gruppenphase spielen 32 Klubs in acht Vierergruppen.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Die beiden Besten jeder Gruppe erreichen das 1/8-Finale, die Dritten wechseln in den Zwei-Ozeane-Pokal.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel auf neutralem Platz.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Die Gruppensieger ziehen direkt ins 1/8-Finale ein.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Die Gruppenzweiten spielen in Hin- und Rückspiel um das 1/8-Finale gegen die Gruppendritten des Großen Südpokals.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|Der Sieger des Großen Südpokals spielt in Hin- und Rückspiel gegen den Sieger des Zwei-Ozeane-Pokals.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|In der ersten Runde spielen 22 Klubs, die fünf besten warten im 1/8-Finale.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Bis zu den Halbfinals gibt es Hin- und Rückspiel, das Finale ist ein Spiel im Stadion eines der Finalisten.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Vorrang haben die Meister und der Landespokalsieger, danach entscheidet die Jahrestabelle.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|Die Sieger beider Kontinentalpokale spielen im nächsten Großen Südpokal.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|Im Großen Südpokal haben die Meister beider Turniere Vorrang, im Zwei-Ozeane-Pokal der Landespokalsieger.
+Potem decyduje tabela roku.|Danach entscheidet die Jahrestabelle.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Im Großen Südpokal spielen der Meister, der Vizemeister und der Ligapokalsieger, der Landespokalsieger hat Vorrang im Zwei-Ozeane-Pokal.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Einer dieser Plätze gehört dem besten Klub aus Kanada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Vorrang haben die Meister beider Turniere, danach entscheidet die Gesamttabelle der Saison.
+Dywizje|Divisionen
+Dywizja 1|Division 1
+Dywizja 2|Division 2
+Dywizja 3|Division 3
+Dywizja 4|Division 4
+Dywizja 5|Division 5
+Tabela średniej z trzech lat|Dreijahresschnitt-Tabelle
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|Der Schnitt sind die Punkte pro Spiel aus den letzten drei Jahren in dieser Liga.
+Tabela całego roku|Jahrestabelle
+Gra o tytuł|Titel-Play-offs
+Tabela całego sezonu|Gesamttabelle der Saison
+Dywizja|Division

@@ -7130,3 +7130,99 @@ Baraż o 1/8 finału|Repescagem das oitavas de final
 Pierwsza runda|Primeira fase
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasília
+Awansują po dwa najlepsze kluby z obu grup o awans.|Sobem os dois melhores de cada grupo do acesso.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Os campeões dos grupos decidem o título em ida e volta.
+Ta liga gra w roku kalendarzowym.|Este campeonato segue o ano-calendário.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|Em agosto rola a segunda metade da temporada, e a tabela fecha no fim do ano.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Depois de 23 rodadas, os oito melhores formam dois grupos de quatro e jogam mais seis rodadas.
+W grupach każdy klub zaczyna od zera.|Nos grupos, todos os times começam do zero.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|Do 3º ao 6º lugar há dois confrontos de acesso: o terceiro contra o sexto e o quarto contra o quinto.
+Obaj zwycięzcy też awansują.|Os dois vencedores também sobem.
+Cztery ostatnie kluby spadają.|Os quatro últimos são rebaixados.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|Do 2º ao 9º lugar há mata-mata de acesso, e o vencedor também sobe.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Esses confrontos são em jogo único, na casa do time de melhor campanha.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|Os campeões dos dois grupos fazem um jogo único em campo neutro, e o vencedor sobe.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|Do 2º ao 8º lugar dos dois grupos há mata-mata pelo segundo acesso, e nas quartas entra o perdedor desse jogo.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|A primeira fase do mata-mata é em jogo único e, em caso de empate, passa o time de melhor campanha.
+Potem każda para gra mecz i rewanż.|Depois, cada confronto tem ida e volta.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Caem dois times: o último da tabela anual e o último da tabela de médias dos três anos.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|Se for o mesmo time, cai também o penúltimo da tabela anual.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Os oito melhores de cada zona disputam o título.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Até a final, os confrontos são em jogo único na casa do time de melhor campanha, e a final é em campo neutro.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|O ano tem dois torneios, Apertura e Clausura, e cada um tem o seu campeão.
+W sierpniu trwa Clausura.|Em agosto rola o Clausura.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|O torneio tem 16 rodadas: todos contra todos em turno único dentro da zona, mais o clássico e outro jogo contra um time da outra zona.
+Strefa A|Zona A
+Strefa B|Zona B
+Z tej ligi nikt nie awansuje i nikt nie spada.|Nesta liga não há acesso nem rebaixamento.
+Osiem najlepszych klubów gra w fazie finałowej.|Os oito melhores times jogam a fase final.
+Mistrzem zostaje zwycięzca fazy finałowej.|O campeão é o vencedor da fase final.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Os oito melhores de cada conferência jogam a fase final.
+Mistrzowie konferencji spotykają się w finale.|Os campeões de conferência se enfrentam na final.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Cada time enfrenta duas vezes os da sua conferência e faz oito jogos contra times da outra.
+Konferencja Wschodnia|Conferência Leste
+Konferencja Zachodnia|Conferência Oeste
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|A fase final tem 16 times: os cinco campeões de divisão e os onze melhores entre os demais.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|As duas primeiras fases têm ida e volta; as semifinais e a final são em jogo único.
+Liga ma pięć dywizji po sześć klubów.|A liga tem cinco divisões de seis times.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Todos se enfrentam uma vez, e uma segunda vez os times da própria divisão.
+Osiem najlepszych klubów gra o tytuł.|Os oito melhores times disputam o título.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|Se o placar agregado terminar empatado, passa o time de melhor campanha; na final há prorrogação e pênaltis.
+Osiem najlepszych klubów turnieju gra o tytuł.|Os oito melhores do torneio disputam o título.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|A temporada tem dois torneios, Apertura e Clausura, e cada um tem o seu campeão.
+Każdy turniej ma 15 kolejek.|Cada torneio tem 15 rodadas.
+Każdy turniej ma 17 kolejek.|Cada torneio tem 17 rodadas.
+Każdy turniej ma 19 kolejek.|Cada torneio tem 19 rodadas.
+Dwa ostatnie kluby tabeli całego roku spadają.|Os dois últimos da tabela anual são rebaixados.
+Mistrzowie obu turniejów grają dwumecz o awans.|Os campeões dos dois torneios decidem o acesso em ida e volta.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Se o mesmo time vencer os dois torneios, sobe direto.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|O segundo acesso é disputado entre o perdedor desse confronto e o melhor da tabela anual.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|O ano tem dois torneios, Apertura e Finalización, e cada um tem o seu campeão.
+W sierpniu trwa Finalización.|Em agosto rola o Finalización.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Caem os dois times com a pior média de pontos dos três anos.
+Awansuje zwycięzca grupy o awans.|Sobe o campeão do grupo do acesso.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Os times jogam primeiro em duas zonas, norte e sul, duas vezes contra cada adversário.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Depois de 14 rodadas, os três melhores de cada zona e o melhor dos quartos colocados formam o grupo do acesso.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Os dois grupos jogam mais 14 rodadas, e todos os times começam do zero.
+Południe|Sul
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Do 2º ao 8º lugar há mata-mata de acesso, e o vencedor também sobe.
+Drugi klub zaczyna od półfinału.|O segundo colocado entra direto na semifinal.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Os times da primeira divisão entram na copa nacional a partir da fase de 1/16 de final.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Da fase de 1/16 de final até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|Na copa nacional todas as fases são em jogo único.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Os times da primeira divisão entram na copa nacional, no máximo, na fase de 1/16 de final.
+Kluby z Kanady nie grają w pucharze kraju.|Os times do Canadá não jogam a copa nacional.
+Finał jest na stadionie jednego z finalistów.|A final é no estádio de um dos finalistas.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Na copa nacional jogam os times das duas primeiras divisões.
+Półfinały i finał pucharu kraju to mecz i rewanż.|As semifinais e a final da copa nacional têm ida e volta.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|A copa nacional começa com oito grupos de quatro times, e dois de cada grupo avançam.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Das oitavas (1/8) até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Na copa da liga jogam apenas os times da primeira divisão.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Os campeões dos quatro grupos jogam as semifinais em ida e volta, e a final é em jogo único.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|Na fase de grupos jogam 32 times em oito grupos de quatro.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Os dois melhores de cada grupo vão às oitavas (1/8), e os terceiros seguem para a Copa dos Dois Oceanos.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Até as semifinais há ida e volta, e a final é em jogo único em campo neutro.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Os campeões dos grupos vão direto às oitavas (1/8).
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Os segundos colocados disputam a vaga nas oitavas (1/8), em ida e volta, contra os terceiros dos grupos da Grande Copa Austral.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|O campeão da Grande Copa Austral enfrenta em ida e volta o campeão da Copa dos Dois Oceanos.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Na primeira fase jogam 22 times, e os cinco melhores esperam nas oitavas (1/8).
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Até as semifinais há ida e volta, e a final é em jogo único no estádio de um dos finalistas.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Têm prioridade os campeões e o campeão da copa nacional; depois vale a tabela anual.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|Os campeões das duas copas continentais jogam a Grande Copa Austral seguinte.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|Na Grande Copa Austral têm prioridade os campeões dos dois torneios, e na Copa dos Dois Oceanos, o campeão da copa nacional.
+Potem decyduje tabela roku.|Depois vale a tabela anual.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Na Grande Copa Austral jogam o campeão, o vice e o campeão da copa da liga, e o campeão da copa nacional tem prioridade na Copa dos Dois Oceanos.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Uma dessas vagas é do melhor time do Canadá.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Têm prioridade os campeões dos dois torneios; depois vale a tabela geral da temporada.
+Dywizje|Divisões
+Dywizja 1|Divisão 1
+Dywizja 2|Divisão 2
+Dywizja 3|Divisão 3
+Dywizja 4|Divisão 4
+Dywizja 5|Divisão 5
+Tabela średniej z trzech lat|Tabela de médias dos três anos
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|A média são os pontos por jogo dos últimos três anos nesta liga.
+Tabela całego roku|Tabela anual
+Gra o tytuł|Mata-mata pelo título
+Tabela całego sezonu|Tabela geral da temporada
+Dywizja|Divisão

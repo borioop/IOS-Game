@@ -7307,3 +7307,99 @@ Baraż o 1/8 finału|Son 16 play-off'u
 Pierwsza runda|Birinci tur
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasilia
+Awansują po dwa najlepsze kluby z obu grup o awans.|Her yükselme grubunun ilk iki takımı üst lige çıkar.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Grup birincileri lig şampiyonluğu için çift maçlı final oynar.
+Ta liga gra w roku kalendarzowym.|Bu lig takvim yılına göre oynanır.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|Ağustosta sezonun ikinci yarısı oynanır, puan durumu yıl sonunda kesinleşir.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|23 haftanın ardından en iyi sekiz takım dörderli iki grup oluşturur ve altı hafta daha oynar.
+W grupach każdy klub zaczyna od zera.|Gruplarda her takım sıfırdan başlar.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|3–6. sıradakiler iki play-off oynar: üçüncü altıncıyla, dördüncü beşinciyle.
+Obaj zwycięzcy też awansują.|İki galip de üst lige çıkar.
+Cztery ostatnie kluby spadają.|Son dört takım küme düşer.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|2–9. sıradakiler play-off oynar, kazanan da üst lige çıkar.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Bu eşleşmeler üst sıradaki takımın sahasında tek maçla belirlenir.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|İki grubun birincileri tarafsız sahada tek maç oynar, kazanan üst lige çıkar.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|İki grubun 2–8. sıradakileri ikinci yükselme hakkı için play-off oynar, çeyrek finalde bu maçın kaybedeni de katılır.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|Play-off’un ilk turu tek maçtır, beraberlikte üst sıradaki takım tur atlar.
+Potem każda para gra mecz i rewanż.|Sonrasında her eşleşme iki maç üzerinden oynanır.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|İki takım küme düşer: yıllık puan durumunun sonuncusu ve üç yıllık ortalama tablosunun sonuncusu.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|İkisi aynı takımsa yıllık puan durumunun sondan ikincisi de küme düşer.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Her bölgenin en iyi sekiz takımı şampiyonluk için oynar.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Finale kadar turlar üst sıradaki takımın sahasında tek maçla geçilir, final tarafsız sahada oynanır.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Bir yıl iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
+W sierpniu trwa Clausura.|Ağustosta Clausura oynanır.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Bir turnuva 16 haftadır: herkes kendi bölgesindeki her takımla bir kez oynar, buna derbi ve diğer bölgeden bir takımla bir maç daha eklenir.
+Strefa A|A Bölgesi
+Strefa B|B Bölgesi
+Z tej ligi nikt nie awansuje i nikt nie spada.|Bu ligde ne yükselme ne küme düşme vardır.
+Osiem najlepszych klubów gra w fazie finałowej.|En iyi sekiz takım play-off oynar.
+Mistrzem zostaje zwycięzca fazy finałowej.|Şampiyon, play-off’u kazanan takımdır.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Her konferansın en iyi sekiz takımı play-off oynar.
+Mistrzowie konferencji spotykają się w finale.|Konferans şampiyonları finalde karşılaşır.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Herkes kendi konferansındaki takımlarla ikişer kez, diğer konferansın takımlarıyla sekiz maç oynar.
+Konferencja Wschodnia|Doğu Konferansı
+Konferencja Zachodnia|Batı Konferansı
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|Play-off’ta 16 takım oynar: beş grup birincisi ve kalanların en iyi on biri.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|İlk iki tur çift maçlı, yarı finaller ve final tek maçtır.
+Liga ma pięć dywizji po sześć klubów.|Ligde altışar takımlı beş grup vardır.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Herkes herkesle bir kez, kendi grubundaki takımlarla bir kez daha oynar.
+Osiem najlepszych klubów gra o tytuł.|En iyi sekiz takım şampiyonluk için oynar.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|İki maç sonunda eşitlik varsa üst sıradaki takım tur atlar; finalde uzatma ve penaltılar belirler.
+Osiem najlepszych klubów turnieju gra o tytuł.|Turnuvanın en iyi sekiz takımı şampiyonluk için oynar.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Bir sezon iki turnuvadan oluşur: Apertura ve Clausura; her birinin kendi şampiyonu vardır.
+Każdy turniej ma 15 kolejek.|Her turnuva 15 haftadır.
+Każdy turniej ma 17 kolejek.|Her turnuva 17 haftadır.
+Każdy turniej ma 19 kolejek.|Her turnuva 19 haftadır.
+Dwa ostatnie kluby tabeli całego roku spadają.|Yıllık puan durumunun son iki takımı küme düşer.
+Mistrzowie obu turniejów grają dwumecz o awans.|İki turnuvanın şampiyonları yükselme için çift maçlı final oynar.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|İki turnuvayı da aynı takım kazanırsa doğrudan üst lige çıkar.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|İkinci yükselme hakkı için bu eşleşmenin kaybedeni, yıllık puan durumunun en iyi takımıyla oynar.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|Bir yıl iki turnuvadan oluşur: Apertura ve Finalización; her birinin kendi şampiyonu vardır.
+W sierpniu trwa Finalización.|Ağustosta Finalización oynanır.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Üç yıllık puan ortalaması en düşük iki takım küme düşer.
+Awansuje zwycięzca grupy o awans.|Yükselme grubunun birincisi üst lige çıkar.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Takımlar önce kuzey ve güney olmak üzere iki bölgede, her rakiple ikişer kez oynar.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|14 haftanın ardından her bölgenin ilk üç takımı ve dördüncülerin iyisi yükselme grubunu oluşturur.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|İki grup da 14 hafta daha oynar ve her takım sıfırdan başlar.
+Południe|Güney
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|2–8. sıradakiler play-off oynar, kazanan da üst lige çıkar.
+Drugi klub zaczyna od półfinału.|İkinci takım yarı finalden başlar.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|En üst ligin takımları ulusal kupaya 1/16 finalinde katılır.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|1/16 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|Ulusal kupada her tur tek maçtır.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|En üst ligin takımları ulusal kupaya en geç 1/16 finalinde katılır.
+Kluby z Kanady nie grają w pucharze kraju.|Kanada takımları ulusal kupada oynamaz.
+Finał jest na stadionie jednego z finalistów.|Final, finalistlerden birinin stadında oynanır.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Ulusal kupada en üst iki ligin takımları oynar.
+Półfinały i finał pucharu kraju to mecz i rewanż.|Ulusal kupanın yarı finalleri ve finali çift maçlıdır.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|Ulusal kupa dörder takımlı sekiz grupla başlar, her gruptan iki takım tur atlar.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|1/8 finalinden yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Lig kupasında yalnızca en üst ligin takımları oynar.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Dört grubun birincileri yarı finalleri çift maçlı oynar, final tek maçtır.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|Grup aşamasında 32 takım dörderli sekiz grupta oynar.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Her grubun ilk iki takımı 1/8 finaline çıkar, üçüncüler İki Okyanus Kupası’na geçer.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Yarı finallere kadar turlar çift maçlıdır, final ise tarafsız sahada tek maçtır.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Grup birincileri doğrudan 1/8 finaline çıkar.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Grup ikincileri 1/8 finali için Büyük Güney Kupası’nın grup üçüncüleriyle çift maçlı eleme oynar.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|Büyük Güney Kupası şampiyonu, İki Okyanus Kupası şampiyonuyla çift maçlı karşılaşır.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|İlk turda 22 takım oynar, en iyi beş takım onları 1/8 finalinde bekler.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Yarı finallere kadar turlar çift maçlıdır, final ise finalistlerden birinin stadında tek maçtır.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Öncelik şampiyonlarda ve ulusal kupa şampiyonundadır, sonra yıllık puan durumu belirler.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|İki kıta kupasının şampiyonları bir sonraki Büyük Güney Kupası’nda oynar.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|Büyük Güney Kupası’nda öncelik iki turnuvanın şampiyonlarında, İki Okyanus Kupası’nda ise ulusal kupa şampiyonundadır.
+Potem decyduje tabela roku.|Sonra yıllık puan durumu belirler.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Büyük Güney Kupası’nda şampiyon, ikinci ve lig kupası şampiyonu oynar; ulusal kupa şampiyonunun İki Okyanus Kupası’nda önceliği vardır.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Bu kontenjanlardan biri Kanada’nın en iyi takımına aittir.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Öncelik iki turnuvanın şampiyonlarındadır, sonra sezonun genel puan durumu belirler.
+Dywizje|Gruplar
+Dywizja 1|Grup 1
+Dywizja 2|Grup 2
+Dywizja 3|Grup 3
+Dywizja 4|Grup 4
+Dywizja 5|Grup 5
+Tabela średniej z trzech lat|Üç yıllık ortalama tablosu
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|Ortalama, bu ligdeki son üç yılın maç başına puanıdır.
+Tabela całego roku|Yıllık puan durumu
+Gra o tytuł|Şampiyonluk play-off’u
+Tabela całego sezonu|Sezonun genel puan durumu
+Dywizja|Grup

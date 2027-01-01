@@ -7204,3 +7204,99 @@ Baraż o 1/8 finału|Play-off 1/8 final
 Pierwsza runda|Babak pertama
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasilia
+Awansują po dwa najlepsze kluby z obu grup o awans.|Dua klub terbaik dari tiap grup promosi naik kasta.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|Para juara grup memperebutkan gelar liga dalam dua leg.
+Ta liga gra w roku kalendarzowym.|Liga ini mengikuti tahun kalender.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|Pada bulan Agustus paruh kedua musim sedang berjalan, dan klasemen ditutup pada akhir tahun.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Setelah 23 pekan, delapan klub terbaik membentuk dua grup berisi empat klub dan memainkan enam pekan lagi.
+W grupach każdy klub zaczyna od zera.|Di fase grup setiap klub mulai dari nol.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|Peringkat 3–6 memainkan dua play-off: peringkat ketiga melawan keenam dan keempat melawan kelima.
+Obaj zwycięzcy też awansują.|Kedua pemenangnya juga naik kasta.
+Cztery ostatnie kluby spadają.|Empat klub terbawah terdegradasi.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|Peringkat 2–9 memainkan play-off, dan pemenangnya juga naik kasta.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Laga-laga ini dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|Juara kedua grup bertemu dalam satu laga di tempat netral, dan pemenangnya naik kasta.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|Peringkat 2–8 dari kedua grup memainkan play-off untuk tiket promosi kedua, dan tim yang kalah di laga itu bergabung di perempat final.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|Babak pertama play-off dimainkan satu laga, dan jika seri klub berperingkat lebih tinggi yang lolos.
+Potem każda para gra mecz i rewanż.|Setelah itu setiap pasangan bermain kandang dan tandang.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Dua klub terdegradasi: juru kunci klasemen tahunan dan juru kunci klasemen rata-rata tiga tahun.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|Jika itu klub yang sama, peringkat kedua dari bawah klasemen tahunan juga terdegradasi.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|Delapan klub terbaik dari tiap zona memperebutkan gelar.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Hingga final, setiap laga dimainkan satu pertandingan di kandang klub berperingkat lebih tinggi, dan final digelar di tempat netral.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Satu tahun terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
+W sierpniu trwa Clausura.|Pada bulan Agustus Clausura sedang berjalan.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Satu turnamen berisi 16 pekan: setiap klub bertemu sekali dengan semua klub di zonanya, ditambah derbi dan satu laga lagi melawan klub dari zona lain.
+Strefa A|Zona A
+Strefa B|Zona B
+Z tej ligi nikt nie awansuje i nikt nie spada.|Di liga ini tidak ada promosi maupun degradasi.
+Osiem najlepszych klubów gra w fazie finałowej.|Delapan klub terbaik tampil di play-off.
+Mistrzem zostaje zwycięzca fazy finałowej.|Juaranya adalah pemenang play-off.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|Delapan klub terbaik dari tiap wilayah tampil di play-off.
+Mistrzowie konferencji spotykają się w finale.|Para juara wilayah bertemu di final.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Setiap klub bertemu dua kali dengan klub di wilayahnya dan memainkan delapan laga melawan klub dari wilayah lain.
+Konferencja Wschodnia|Wilayah Timur
+Konferencja Zachodnia|Wilayah Barat
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|Play-off diikuti 16 klub: lima juara divisi dan sebelas klub terbaik lainnya.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|Dua babak pertama dimainkan kandang dan tandang, sedangkan semifinal dan final satu laga.
+Liga ma pięć dywizji po sześć klubów.|Liga ini memiliki lima divisi berisi enam klub.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Setiap klub bertemu sekali dengan semua klub, dan sekali lagi dengan klub di divisinya.
+Osiem najlepszych klubów gra o tytuł.|Delapan klub terbaik memperebutkan gelar.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|Jika agregat imbang, klub berperingkat lebih tinggi yang lolos; di final ditentukan lewat perpanjangan waktu dan adu penalti.
+Osiem najlepszych klubów turnieju gra o tytuł.|Delapan klub terbaik turnamen memperebutkan gelar.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Satu musim terdiri dari dua turnamen, Apertura dan Clausura, masing-masing dengan juaranya sendiri.
+Każdy turniej ma 15 kolejek.|Setiap turnamen berisi 15 pekan.
+Każdy turniej ma 17 kolejek.|Setiap turnamen berisi 17 pekan.
+Każdy turniej ma 19 kolejek.|Setiap turnamen berisi 19 pekan.
+Dwa ostatnie kluby tabeli całego roku spadają.|Dua klub terbawah klasemen tahunan terdegradasi.
+Mistrzowie obu turniejów grają dwumecz o awans.|Juara kedua turnamen bertemu dalam dua leg untuk memperebutkan promosi.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Jika kedua turnamen dimenangi klub yang sama, klub itu langsung naik kasta.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|Tiket promosi kedua diperebutkan tim yang kalah di laga itu dan klub terbaik klasemen tahunan.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|Satu tahun terdiri dari dua turnamen, Apertura dan Finalización, masing-masing dengan juaranya sendiri.
+W sierpniu trwa Finalización.|Pada bulan Agustus Finalización sedang berjalan.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|Dua klub dengan rata-rata poin terendah dalam tiga tahun terdegradasi.
+Awansuje zwycięzca grupy o awans.|Juara grup promosi naik kasta.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|Klub-klub lebih dulu bermain di dua zona, utara dan selatan, dua kali melawan tiap lawan.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Setelah 14 pekan, tiga klub terbaik dari tiap zona dan peringkat keempat terbaik membentuk grup promosi.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Kedua grup memainkan 14 pekan lagi, dan setiap klub mulai dari nol.
+Południe|Selatan
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|Peringkat 2–8 memainkan play-off, dan pemenangnya juga naik kasta.
+Drugi klub zaczyna od półfinału.|Peringkat kedua langsung mulai dari semifinal.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|Klub-klub kasta tertinggi masuk piala nasional mulai babak 1/16 final.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dari babak 1/16 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|Di piala nasional setiap babak dimainkan satu laga.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|Klub-klub kasta tertinggi masuk piala nasional paling lambat di babak 1/16 final.
+Kluby z Kanady nie grają w pucharze kraju.|Klub-klub dari Kanada tidak ikut piala nasional.
+Finał jest na stadionie jednego z finalistów.|Final digelar di stadion salah satu finalis.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Piala nasional diikuti klub-klub dari dua kasta teratas.
+Półfinały i finał pucharu kraju to mecz i rewanż.|Semifinal dan final piala nasional dimainkan kandang dan tandang.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|Piala nasional dimulai dengan delapan grup berisi empat klub, dan dua klub dari tiap grup lolos.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Dari babak 1/8 final hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Piala liga hanya diikuti klub-klub kasta tertinggi.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|Empat juara grup memainkan semifinal kandang dan tandang, dan final satu laga.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|Fase grup diikuti 32 klub dalam delapan grup berisi empat klub.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|Dua klub terbaik dari tiap grup lolos ke babak 1/8 final, dan peringkat ketiga pindah ke Piala Dua Samudra.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Hingga semifinal dimainkan kandang dan tandang, dan final satu laga di tempat netral.
+Zwycięzcy grup awansują od razu do 1/8 finału.|Para juara grup langsung lolos ke babak 1/8 final.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|Para runner-up grup memainkan dua leg demi babak 1/8 final melawan peringkat ketiga grup Piala Agung Selatan.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|Juara Piala Agung Selatan bertemu juara Piala Dua Samudra dalam laga kandang dan tandang.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Babak pertama diikuti 22 klub, dan lima klub terbaik menunggu di babak 1/8 final.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Hingga semifinal dimainkan kandang dan tandang, dan final satu laga di stadion salah satu finalis.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Prioritas diberikan kepada para juara dan juara piala nasional, lalu ditentukan klasemen tahunan.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|Juara kedua piala kontinental tampil di Piala Agung Selatan berikutnya.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|Di Piala Agung Selatan prioritas diberikan kepada juara kedua turnamen, sedangkan di Piala Dua Samudra kepada juara piala nasional.
+Potem decyduje tabela roku.|Setelah itu ditentukan klasemen tahunan.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|Di Piala Agung Selatan tampil sang juara, runner-up, dan juara piala liga, sedangkan juara piala nasional mendapat prioritas di Piala Dua Samudra.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Salah satu jatah itu menjadi milik klub terbaik dari Kanada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Prioritas diberikan kepada juara kedua turnamen, lalu ditentukan klasemen keseluruhan musim.
+Dywizje|Divisi
+Dywizja 1|Divisi 1
+Dywizja 2|Divisi 2
+Dywizja 3|Divisi 3
+Dywizja 4|Divisi 4
+Dywizja 5|Divisi 5
+Tabela średniej z trzech lat|Klasemen rata-rata tiga tahun
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|Rata-rata adalah poin per laga dalam tiga tahun terakhir di liga ini.
+Tabela całego roku|Klasemen tahunan
+Gra o tytuł|Play-off perebutan gelar
+Tabela całego sezonu|Klasemen keseluruhan musim
+Dywizja|Divisi

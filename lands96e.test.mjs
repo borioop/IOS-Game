@@ -251,16 +251,20 @@ careers.forEach(([code,seed],i)=>{
  })
 })
 // The player himself in these cups. Seeds found by trying: the bot's club has to be good enough in the right year.
-// BR 16: four matches of a group of the second cup. BR 32: he moves north and plays its cup from the last sixteen
-// to the final at a finalist's ground. US 32: the cup of the north from the first round on. MX 38: he moves south, plays the two
+// BR 16: four matches of a group of the second cup. US 2: he joins a club of the cup of the north and plays it from the
+// first round to the final at a finalist's ground. AR 7: he joins a holder of a cup of the south, plays the two
 // matches of the winners and six of a group of the main cup.
-const inside=[['BR',16,4,'climb',['group match','played Puchar Dwóch Oceanów']],['BR',32,4,'climb',['final Wielki Puchar Północy']],['US',32,3,'climb',['played Wielki Puchar Północy']],['MX',38,3,undefined,['played Superpuchar Południa','group match']]]
-inside.forEach(([code,seed,seasons,style,want],i)=>{
+// Stage 3D: offers across an ocean follow real paths now, so the careers of the seeds changed (BR 32, US 32 and
+// MX 38 no longer meet these cups). The bot is led instead: `want` takes the offer of a club that plays the cup.
+const toNorth=w=>id=>w.events.some(e=>e.cont96&&e.zone96==='N'&&e.ids.includes(id))
+const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.winner===id||e.winner==null&&e.alive?.length<=4&&e.alive.includes(id)))
+const inside=[['BR',16,4,'climb',['group match','played Puchar Dwóch Oceanów']],['US',2,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['AR',7,4,'climb',['played Superpuchar Południa','group match'],toHolder]]
+inside.forEach(([code,seed,seasons,style,want,lead],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{
-  const wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{}),stages=[];let saved=0
-  play(g,{seed,origin:land(code),nationality:3,seasons,...(style?{style}:{})},(name,c)=>{
-   see(name,c);mineToo(name,c)
+  const wrong=[],seen=new Set(),see=checker(g,t=>wrong.push(t)),mineToo=watch(seen,{}),stages=[];let saved=0,now=null
+  play(g,{seed,origin:land(code),nationality:3,seasons,...(style?{style}:{}),...(lead?{want:id=>!!now&&lead(now.world)(id)}:{})},(name,c)=>{
+   now=c;see(name,c);mineToo(name,c)
    if(name!=='match')return
    const f=upcoming(c),t=f.t;if(!t.cont96)return
    stages.push(f.stage)

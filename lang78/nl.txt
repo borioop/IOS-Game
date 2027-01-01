@@ -7203,3 +7203,99 @@ Baraż o 1/8 finału|Play-off voor de achtste finales
 Pierwsza runda|Eerste ronde
 Rio de Janeiro|Rio de Janeiro
 Brasília|Brasilia
+Awansują po dwa najlepsze kluby z obu grup o awans.|De beste twee van elke promotiegroep promoveren.
+Zwycięzcy grup grają dwumecz o mistrzostwo ligi.|De groepswinnaars spelen over twee wedstrijden om de titel.
+Ta liga gra w roku kalendarzowym.|Deze competitie loopt per kalenderjaar.
+W sierpniu trwa druga połowa sezonu, a tabela zamyka się pod koniec roku.|In augustus is de tweede seizoenshelft bezig en aan het eind van het jaar is de stand definitief.
+Po 23 kolejkach osiem najlepszych klubów tworzy dwie grupy po cztery i gra jeszcze sześć kolejek.|Na 23 speelrondes vormen de beste acht clubs twee groepen van vier en spelen ze nog zes speelrondes.
+W grupach każdy klub zaczyna od zera.|In de groepen begint elke club op nul.
+Miejsca 3–6 grają dwa baraże: trzeci klub z szóstym i czwarty z piątym.|De nummers 3–6 spelen twee play-offs: de nummer drie tegen de nummer zes en de nummer vier tegen de nummer vijf.
+Obaj zwycięzcy też awansują.|Beide winnaars promoveren ook.
+Cztery ostatnie kluby spadają.|De onderste vier degraderen.
+Miejsca 2–9 grają baraże, a ich zwycięzca też awansuje.|De nummers 2–9 spelen play-offs en de winnaar promoveert ook.
+W tych meczach decyduje jeden mecz u wyżej sklasyfikowanego klubu.|Deze duels bestaan uit één wedstrijd bij de hoger geëindigde club.
+Zwycięzcy obu grup grają jeden mecz na neutralnym stadionie, a jego zwycięzca awansuje.|De winnaars van beide groepen spelen één wedstrijd op neutraal terrein en de winnaar promoveert.
+Miejsca 2–8 z obu grup grają baraże o drugi awans, a w ćwierćfinale dołącza do nich przegrany tego meczu.|De nummers 2–8 van beide groepen spelen play-offs om de tweede promotieplaats; in de kwartfinale sluit de verliezer van die wedstrijd aan.
+W pierwszej rundzie baraży decyduje jeden mecz, a przy remisie dalej przechodzi wyżej sklasyfikowany klub.|De eerste play-offronde is één wedstrijd en bij een gelijkspel gaat de hoger geëindigde club door.
+Potem każda para gra mecz i rewanż.|Daarna gaat elk duel over een uit- en een thuiswedstrijd.
+Spadają dwa kluby: ostatni w tabeli całego roku i ostatni w tabeli średniej z trzech lat.|Twee clubs degraderen: de laatste van de jaarstand en de laatste van de stand op gemiddelde over drie jaar.
+Gdy to ten sam klub, spada też przedostatni klub tabeli rocznej.|Is dat dezelfde club, dan degradeert ook de nummer voorlaatst van de jaarstand.
+Po osiem najlepszych klubów z każdej strefy gra o tytuł.|De beste acht van elke zone spelen om de titel.
+Do finału decyduje jeden mecz u wyżej sklasyfikowanego klubu, a finał jest na neutralnym stadionie.|Tot de finale beslist één wedstrijd bij de hoger geëindigde club; de finale is op neutraal terrein.
+Rok to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Een jaar bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
+W sierpniu trwa Clausura.|In augustus is de Clausura bezig.
+Turniej ma 16 kolejek: każdy gra raz z każdym klubem swojej strefy, do tego derby i jeszcze jeden mecz z klubem z drugiej strefy.|Een toernooi telt 16 speelrondes: iedereen speelt één keer tegen elke club uit de eigen zone, plus de derby en nog één wedstrijd tegen een club uit de andere zone.
+Strefa A|Zone A
+Strefa B|Zone B
+Z tej ligi nikt nie awansuje i nikt nie spada.|In deze competitie promoveert of degradeert niemand.
+Osiem najlepszych klubów gra w fazie finałowej.|De beste acht clubs spelen de play-offs.
+Mistrzem zostaje zwycięzca fazy finałowej.|De winnaar van de play-offs is kampioen.
+Po osiem najlepszych klubów z każdej konferencji gra w fazie finałowej.|De beste acht van elke conference spelen de play-offs.
+Mistrzowie konferencji spotykają się w finale.|De conferencekampioenen treffen elkaar in de finale.
+Każdy gra dwa razy z klubami swojej konferencji i osiem meczów z klubami drugiej.|Iedereen speelt twee keer tegen de clubs uit de eigen conference en acht wedstrijden tegen clubs uit de andere.
+Konferencja Wschodnia|Eastern Conference
+Konferencja Zachodnia|Western Conference
+W fazie finałowej gra 16 klubów: zwycięzcy pięciu dywizji i jedenaście najlepszych z pozostałych.|In de play-offs spelen 16 clubs: de vijf divisiewinnaars en de beste elf van de rest.
+Dwie pierwsze rundy to mecz i rewanż, a półfinały i finał to jeden mecz.|De eerste twee rondes gaan over een uit- en een thuiswedstrijd, de halve finales en de finale over één wedstrijd.
+Liga ma pięć dywizji po sześć klubów.|De competitie heeft vijf divisies van zes clubs.
+Każdy gra z każdym raz i drugi raz z klubami swojej dywizji.|Iedereen speelt één keer tegen iedereen en een tweede keer tegen de clubs uit de eigen divisie.
+Osiem najlepszych klubów gra o tytuł.|De beste acht clubs spelen om de titel.
+Przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub, a w finale decydują dogrywka i rzuty karne.|Staat het na twee wedstrijden gelijk, dan gaat de hoger geëindigde club door; in de finale beslissen verlenging en strafschoppen.
+Osiem najlepszych klubów turnieju gra o tytuł.|De beste acht clubs van het toernooi spelen om de titel.
+Sezon to dwa turnieje, Apertura i Clausura, a każdy ma własnego mistrza.|Een seizoen bestaat uit twee toernooien, de Apertura en de Clausura, elk met een eigen kampioen.
+Każdy turniej ma 15 kolejek.|Elk toernooi telt 15 speelrondes.
+Każdy turniej ma 17 kolejek.|Elk toernooi telt 17 speelrondes.
+Każdy turniej ma 19 kolejek.|Elk toernooi telt 19 speelrondes.
+Dwa ostatnie kluby tabeli całego roku spadają.|De onderste twee van de jaarstand degraderen.
+Mistrzowie obu turniejów grają dwumecz o awans.|De kampioenen van beide toernooien spelen over twee wedstrijden om promotie.
+Gdy oba turnieje wygra ten sam klub, awansuje od razu.|Wint dezelfde club beide toernooien, dan promoveert die rechtstreeks.
+O drugi awans gra przegrany tego dwumeczu z najlepszym klubem tabeli rocznej.|Om de tweede promotieplaats speelt de verliezer van dat duel tegen de beste club van de jaarstand.
+Rok to dwa turnieje, Apertura i Finalización, a każdy ma własnego mistrza.|Een jaar bestaat uit twee toernooien, de Apertura en de Finalización, elk met een eigen kampioen.
+W sierpniu trwa Finalización.|In augustus is de Finalización bezig.
+Spadają dwa kluby z najniższą średnią punktów z trzech lat.|De twee clubs met het laagste puntengemiddelde over drie jaar degraderen.
+Awansuje zwycięzca grupy o awans.|De winnaar van de promotiegroep promoveert.
+Kluby grają najpierw w dwóch strefach, północnej i południowej, po dwa razy z każdym rywalem.|De clubs spelen eerst in twee zones, noord en zuid, twee keer tegen elke tegenstander.
+Po 14 kolejkach trzy najlepsze kluby z każdej strefy i lepszy z czwartych tworzą grupę o awans.|Na 14 speelrondes vormen de beste drie van elke zone en de beste van de twee nummers vier de promotiegroep.
+Obie grupy grają jeszcze 14 kolejek, a każdy klub zaczyna od zera.|Beide groepen spelen nog 14 speelrondes en elke club begint op nul.
+Południe|Zuid
+Miejsca 2–8 grają baraże, a ich zwycięzca też awansuje.|De nummers 2–8 spelen play-offs en de winnaar promoveert ook.
+Drugi klub zaczyna od półfinału.|De nummer twee stroomt in de halve finale in.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od 1/16 finału.|De clubs van het hoogste niveau stromen in de 1/16 finales van de nationale beker in.
+Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Van de 1/16 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+W pucharze kraju w każdej rundzie decyduje jeden mecz.|In de nationale beker bestaat elke ronde uit één wedstrijd.
+Kluby z najwyższej ligi wchodzą do pucharu kraju najpóźniej w 1/16 finału.|De clubs van het hoogste niveau stromen uiterlijk in de 1/16 finales van de nationale beker in.
+Kluby z Kanady nie grają w pucharze kraju.|Clubs uit Canada doen niet mee aan de nationale beker.
+Finał jest na stadionie jednego z finalistów.|De finale is in het stadion van een van de finalisten.
+W pucharze kraju grają kluby z dwóch najwyższych lig.|Aan de nationale beker doen de clubs van de twee hoogste niveaus mee.
+Półfinały i finał pucharu kraju to mecz i rewanż.|De halve finales en de finale van de nationale beker gaan over een uit- en een thuiswedstrijd.
+Puchar kraju zaczyna się od ośmiu grup po cztery kluby, a z każdej dwa grają dalej.|De nationale beker begint met acht groepen van vier clubs; uit elke groep gaan er twee door.
+Od 1/8 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Van de 1/8 finales tot de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+W pucharze ligi grają tylko kluby z najwyższej ligi.|Aan de ligabeker doen alleen de clubs van het hoogste niveau mee.
+Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.|De vier groepswinnaars spelen de halve finales uit en thuis; de finale is één wedstrijd.
+W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.|In de groepsfase spelen 32 clubs in acht groepen van vier.
+Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.|De beste twee van elke groep gaan naar de 1/8 finales en de nummers drie gaan verder in de Twee-Oceanenbeker.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Tot en met de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd op neutraal terrein.
+Zwycięzcy grup awansują od razu do 1/8 finału.|De groepswinnaars gaan rechtstreeks naar de 1/8 finales.
+Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|De nummers twee spelen over twee wedstrijden om de 1/8 finales tegen de nummers drie van de groepen van de Grote Zuidbeker.
+Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|De winnaar van de Grote Zuidbeker speelt uit en thuis tegen de winnaar van de Twee-Oceanenbeker.
+W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|In de eerste ronde spelen 22 clubs; de beste vijf wachten in de 1/8 finales.
+Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Tot en met de halve finales wordt uit en thuis gespeeld; de finale is één wedstrijd in het stadion van een van de finalisten.
+Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|Voorrang hebben de kampioenen en de winnaar van de nationale beker, daarna beslist de jaarstand.
+Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.|De winnaars van beide continentale bekers spelen in de volgende Grote Zuidbeker.
+Pierwszeństwo w Wielkim Pucharze Południa mają mistrzowie obu turniejów, a w Pucharze Dwóch Oceanów zdobywca pucharu kraju.|In de Grote Zuidbeker hebben de kampioenen van beide toernooien voorrang, in de Twee-Oceanenbeker de winnaar van de nationale beker.
+Potem decyduje tabela roku.|Daarna beslist de jaarstand.
+W Wielkim Pucharze Południa grają mistrz, wicemistrz i zdobywca pucharu ligi, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Dwóch Oceanów.|In de Grote Zuidbeker spelen de kampioen, de nummer twee en de winnaar van de ligabeker; de winnaar van de nationale beker heeft voorrang in de Twee-Oceanenbeker.
+Jedno z tych miejsc należy do najlepszego klubu z Kanady.|Een van die plaatsen is voor de beste club uit Canada.
+Pierwszeństwo mają mistrzowie obu turniejów, potem decyduje tabela całego sezonu.|Voorrang hebben de kampioenen van beide toernooien, daarna beslist de totaalstand van het seizoen.
+Dywizje|Divisies
+Dywizja 1|Divisie 1
+Dywizja 2|Divisie 2
+Dywizja 3|Divisie 3
+Dywizja 4|Divisie 4
+Dywizja 5|Divisie 5
+Tabela średniej z trzech lat|Stand op gemiddelde over drie jaar
+Średnia to punkty na mecz z trzech ostatnich lat w tej lidze.|Het gemiddelde is het aantal punten per wedstrijd over de laatste drie jaar in deze competitie.
+Tabela całego roku|Jaarstand
+Gra o tytuł|Play-offs om de titel
+Tabela całego sezonu|Totaalstand van het seizoen
+Dywizja|Divisie
