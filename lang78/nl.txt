@@ -7187,3 +7187,9 @@ Faza finałowa|Play-offs
 Remis daje awans wyżej rozstawionym|Gelijke stand: de hoogst geplaatste gaat door
 Grupa A|Groep A
 Grupa B|Groep B
+Miejsca 9–24|Plaatsen 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|Jullie spelen in een promotiegroep. Nog zes speelrondes.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Jullie competitieseizoen zit erop. De beste acht spelen om promotie.
+Dolna grupa|Onderste groep
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Jullie spelen in de promotiegroep. Elke club speelt nog twaalf wedstrijden.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.

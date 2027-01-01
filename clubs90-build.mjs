@@ -109,11 +109,14 @@ const own=[
  // phases B and C). one: the groups of that level are one league with zones. zone: the continent.
  // closed leagues have up 0 and down 0. Cups here still follow the plan: one match a round.
  {code:'BR',zone:'S',free:1,coeff:10,board:'ACADEMIA',money:{rich:.35,keen:.9,firm:.9,share:[1,.4,.15],book:[35,3,.3],least:[1,.1,.01]},
-  rules:{1:{down:4,weeks:south},2:{up:2,down:4,weeks:{...south,from:310,extra:[25,45,55,125,145,325,355,405]}},3:{up:4,rounds:23,weeks:{year:1,autumn:12,to:140,from:390,extra:[25,45,405,425,445]}}},
-  bars:[{seats:[[2,0,3],[2,0,6]],play:[2],legs:[2],prize:'up',days:[[206,210]]},{seats:[[2,0,4],[2,0,5]],play:[2],legs:[2],prize:'up',days:[[206,210]],name:'Baraż 2 · Liga Brazylijska 2'}],
+  rules:{1:{down:4,weeks:south},2:{up:2,down:4,weeks:{...south,from:310,extra:[25,45,55,125,145,325,355,405]}},
+   // Once against everybody, then the best eight in two groups of four (1, 4, 5, 8 and 2, 3, 6, 7) from nothing:
+   // two of each go up, and the winners of the groups play for the title.
+   3:{up:4,rounds:23,split:{after:23,groups:[[0,3,4,7],[1,2,5,6]],parts:[[4,6],[4,6],[16,0]],zero:1},weeks:{year:1,autumn:17,to:200,from:390,extra:[25,45,405,425,445]}}},
+  bars:[{seats:[[3,0,1],[3,0,2]],play:[2],legs:[2],prize:'title',days:[[206,212]],name:'Finał · Liga Brazylijska 3'},{seats:[[2,0,3],[2,0,6]],play:[2],legs:[2],prize:'up',days:[[206,210]]},{seats:[[2,0,4],[2,0,5]],play:[2],legs:[2],prize:'up',days:[[206,210]],name:'Baraż 2 · Liga Brazylijska 2'}],
   dates:[cup6]},
  {code:'AR',zone:'S',free:1,coeff:9,board:'ACADEMIA',money:{rich:.15,keen:.8,firm:.8,share:[1,.4,.15],book:[22,2,.2],least:[.5,.05,.01]},
-  rules:{1:{down:2,rounds:32,halves:16,zones:[15,15],pairs:1,mix:{derby:8,shift:7},weeks:{year:1,autumn:16,to:180,from:275,until:440,extra:[25,45,125]}},2:{up:0,down:2,weeks:{year:1,autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]}},
+  rules:{1:{down:2,avg:1,rounds:32,halves:16,zones:[15,15],pairs:1,mix:{derby:8,shift:7},weeks:{year:1,autumn:16,to:180,from:275,until:440,extra:[25,45,125]}},2:{up:0,down:2,weeks:{year:1,autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]}},
    3:{up:1,weeks:{year:1,autumn:21,to:190,from:290,extra:[25,45,55,65,115,125,145,185,305,335,405,425,445]}}},
   // Two tournaments: eight of each zone, crossed, one match at the better side, the final on neutral ground.
   bars:[...[['Apertura',[[448],[456],[466],[478]],['Córdoba',57000],['La Plata',53000]],['Clausura',[[186],[192],[200],[210]],['La Plata',53000],['Córdoba',57000]]].map(([name,days,[city,seats],[other,fewer]],half)=>
@@ -137,7 +140,7 @@ const own=[
   bars:[...[1,2].flatMap(v=>[['Apertura',autumn8],['Clausura',spring8]].map(([name,days],half)=>({...liguilla(v),half,days,name:name+' · Liga Meksykańska '+v}))),
    {...liguilla(3),days:spring8,name:'Faza finałowa · Liga Meksykańska 3'}],dates:[cup6]},
  {code:'CO',zone:'S',free:1,coeff:5,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
-  rules:{1:{down:2,halves:19,weeks:{year:1,autumn:19,to:190,from:270,until:435,extra:[25,45,55,125,145,305,335,405]}},2:{up:0,down:2,halves:15,weeks:{year:1,autumn:15,to:150,from:300,until:435,extra:[45,55,125,335,405]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
+  rules:{1:{down:2,avg:2,halves:19,weeks:{year:1,autumn:19,to:190,from:270,until:435,extra:[25,45,55,125,145,305,335,405]}},2:{up:0,down:2,halves:15,weeks:{year:1,autumn:15,to:150,from:300,until:435,extra:[45,55,125,335,405]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
   // Two tournaments a year, eight play on over two legs. Below, the two champions meet for the first place above
   // (one club with both titles has it), and the loser meets the best of the year for the second.
   bars:[...[['Apertura',[[442,448],[456,462],[472,480]]],['Finalización',winter]].map(([name,days],half)=>({seats:eight.map(p=>[1,0,p]),play:[8,4,2],legs:[2,2,2],prize:'title',half,days,name:name+' · Liga Kolumbijska 1'})),
@@ -146,7 +149,10 @@ const own=[
    {seats:[[2,0,2,'l','Finał o awans · Liga Kolumbijska 2'],[2,0,1,'y','Finał o awans · Liga Kolumbijska 2']],play:[2],legs:[2],prize:'up',name:'Baraż · Liga Kolumbijska 2',days:[[208,214]]}],
   dates:[cup7]},
  {code:'CL',zone:'S',free:1,coeff:4,board:'ACADEMIA',money:{rich:.08,keen:.75,firm:.7,share:[1,.4,.15],book:[5,.5,.05],least:[.2,.03,.005]},
-  rules:{1:{down:2,weeks:{year:1,autumn:15,to:200,from:300}},2:{up:1,down:1,weeks:{year:1,autumn:15,to:190,from:300,extra:[55,125]}},3:{up:1,weeks:{year:1,autumn:13,to:190,from:300}}},
+  rules:{1:{down:2,weeks:{year:1,autumn:15,to:200,from:300}},2:{up:1,down:1,weeks:{year:1,autumn:15,to:190,from:300,extra:[55,125]}},
+   // North and south, twice inside the zone; then the best three of each and the better fourth play for the
+   // one place above, the other seven among themselves, all from nothing.
+   3:{up:1,rounds:14,zones:[7,7],north:['Ovalle','Salamanca','Concón','Colina','Lo Barnechea','Santiago','San Joaquín'],split:{after:14,parts:[[7,14],[7,14]],zero:1},weeks:{year:1,autumn:14,to:200,from:300}}},
   bars:[{seats:[[2,0,3],[2,0,8],[2,0,4],[2,0,7],[2,0,5],[2,0,6],[2,0,2]],play:[6,4,2],legs:[2,2,2],prize:'up',days:[[194,198],[204,208],[218,224]]}],
   dates:[[136,216,276,346,436],[46,116,306,406]]}
 ]
@@ -190,7 +196,7 @@ for(const x of own){
    const all=r.rounds??2*(n-1);if(!x.free&&all!==want.rounds)fail('Rounds '+l.name+' '+all+' '+want.rounds)
    if(r.zones&&r.zones.reduce((a,b)=>a+b,0)!==n)fail('Zones '+l.name)
    at[level+'.'+g]=next+rowsOf(x,k,level)+g
-   return {name:l.name+(groups>1?' · '+(g+1):''),level,ids:list.map(c=>id(c.n)),rule:{...(all===2*(n-1)?{}:{rounds:all}),...(r.split?{split:r.split}:{}),...(r.zones?{zones:r.zones}:{}),...(r.halves?{halves:r.halves}:{}),...(r.mix?{mix:r.mix}:{}),...(r.pairs?{zoneIds:[0,1].map(z=>l.derbyRound.pairs.map(p=>id(p[z])))}:{}),...(r.divs?{divs:l.divisions.map(v=>v.clubs.map(id))}:{}),up:up[g]??up[0]??0,down:r.down||0,...(r.weeks?{weeks:(({year,...w})=>w)(r.weeks)}:{}),...(r.weeks?.year?{year:1}:{})}}
+   return {name:l.name+(groups>1?' · '+(g+1):''),level,ids:list.map(c=>id(c.n)),rule:{...(all===2*(n-1)?{}:{rounds:all}),...(r.split?{split:r.split}:{}),...(r.zones?{zones:r.zones}:{}),...(r.halves?{halves:r.halves}:{}),...(r.mix?{mix:r.mix}:{}),...(r.pairs?{zoneIds:[0,1].map(z=>l.derbyRound.pairs.map(p=>id(p[z])))}:{}),...(r.north?{zoneIds:[list.filter(c=>r.north.some(town=>c.n.startsWith(town))),list.filter(c=>!r.north.some(town=>c.n.startsWith(town)))].map(zone=>zone.map(c=>id(c.n)))}:{}),...(r.avg?{avg:r.avg}:{}),...(r.divs?{divs:l.divisions.map(v=>v.clubs.map(id))}:{}),up:up[g]??up[0]??0,down:r.down||0,...(r.weeks?{weeks:(({year,...w})=>w)(r.weeks)}:{}),...(r.weeks?.year?{year:1}:{})}}
   })
  })
  if(axis){

@@ -22,7 +22,8 @@ test('B1: the numbers of the leagues as they are played',()=>{
  for(const d of [...AR2,...AR3])assert.equal(yearRounds90(d,leagues[d][3].length),2*(leagues[d][3].length-1))
  // A title that is played for: these leagues and no other.
  const crowned=rules90.flatMap((r,d)=>r.crown?[d]:[])
- assert.deepEqual(crowned,[US3,US2,US1,MX3,MX2,MX1,CO2,CO1,AR1].sort((a,b)=>a-b))
+ // Stage 3 B2: Brazil 3 (league 64) has a final of its two group winners.
+ assert.deepEqual(crowned,[64,US3,US2,US1,MX3,MX2,MX1,CO2,CO1,AR1].sort((a,b)=>a-b))
  assert.deepEqual(crowned,[...new Set(bars90.filter(b=>b.prize==='title').map(b=>b.d))].sort((a,b)=>a-b))
  assert.deepEqual([AR1,MX1,MX2,CO1,CO2,US1,MX3].map(labels96),[['Apertura','Clausura'],['Apertura','Clausura'],['Apertura','Clausura'],['Apertura','Finalización'],['Apertura','Finalización'],[],[]])
  for(const d of [AR1,MX1,MX2,CO1,CO2])assert.deepEqual(titles(d).map(b=>b.half),[0,1])
@@ -154,7 +155,8 @@ function watch(seen){
   for(let d=64;d<85;d++){
    const e=done(d),rule=rules90[d];if(!e||e.rule90!==undefined&&JSON.stringify(e.rule90)!==JSON.stringify(rule))continue
    const n=e.ids.length,total=yearRounds90(d,n),own=w.events.filter(x=>x.bar90?.prize==='title'&&x.d===d)
-   assert.equal(e.round,total,e.name);for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,total)
+   // Stage 3 B2: in Brazil 3 only the best eight play on, and Chile 3 rests one club a round (lands96c.test.mjs counts them).
+   assert.equal(e.round,total,e.name);if(!rule.split?.zero)for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,total)
    if(rule.halves){
     const h=rule.halves
     assert.ok(e.first96,e.name)
@@ -175,7 +177,8 @@ function watch(seen){
     assert.equal(own.length,1);assert.equal(own[0].winner,e.winner);assert.deepEqual(e.crown96,[e.winner]);assert.ok(e.ids.includes(e.winner))
     seen.add('crown '+code90(leagues[d][1]))
    }
-   if(rule.zones){
+   // Stage 3 B2: Chile 3 has zones without play-offs and ends in two groups (lands96c.test.mjs).
+   if(rule.zones&&own.length){
     assert.deepEqual(e.zones96.map(z=>z.length),rule.zones);assert.deepEqual(e.zones96.flat().slice().sort((a,b)=>a-b),e.ids.slice().sort((a,b)=>a-b))
     const bar=own.find(x=>x.bar90.half!==0)
     for(const z of [0,1])assert.deepEqual(bar.ids.filter(id=>e.zones96[z].includes(id)).sort((a,b)=>a-b),standings({...half96(e,1),ids:e.zones96[z],zones96:null}).slice(0,8).sort((a,b)=>a-b))
@@ -193,7 +196,8 @@ function watch(seen){
    }
    // Who goes down is what the whole year says.
    if(rule.down&&rule.halves){
-    const last=final96(e).slice(-rule.down),now=w.divisions[d];if(!Object.values(w.saga40?.clubs||{}).some(x=>x.kind==='upadlosc'&&x.since===c.season)){assert.ok(last.every(id=>!now.includes(id)),e.name+' down');seen.add('down by the year')}
+    // Stage 3 B2: with averages (rule.avg clubs go down by them) only the others are sure to be the last of the year.
+    const last=final96(e).slice(-(rule.down-(rule.avg||0))||e.ids.length),now=w.divisions[d];if(!Object.values(w.saga40?.clubs||{}).some(x=>x.kind==='upadlosc'&&x.since===c.season)){assert.ok(last.every(id=>!now.includes(id))||rule.avg&&e.ids.filter(id=>!now.includes(id)).length===rule.down,e.name+' down');seen.add('down by the year')}
    }
   }
   // The title play-offs of the season: a winner each, on the list of the season's history.

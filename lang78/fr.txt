@@ -7134,3 +7134,9 @@ Faza finałowa|Phase finale
 Remis daje awans wyżej rozstawionym|Égalité : le mieux classé se qualifie
 Grupa A|Groupe A
 Grupa B|Groupe B
+Miejsca 9–24|Places 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|Vous jouez dans un groupe de montée. Il reste six journées.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Votre saison de championnat est terminée. Les huit meilleurs jouent la montée.
+Dolna grupa|Groupe du bas
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Vous jouez dans le groupe de montée. Chaque club dispute encore douze matchs.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Vous jouez dans le groupe du bas. Chaque club dispute encore douze matchs.

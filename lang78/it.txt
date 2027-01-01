@@ -7117,3 +7117,9 @@ Faza finałowa|Fase finale
 Remis daje awans wyżej rozstawionym|Parità: passa la meglio piazzata
 Grupa A|Girone A
 Grupa B|Girone B
+Miejsca 9–24|Posizioni 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|Giocate in un girone promozione. Mancano sei giornate.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Il vostro campionato è finito. Le prime otto si giocano la promozione.
+Dolna grupa|Girone inferiore
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Giocate nel girone promozione. Ogni club gioca altre dodici partite.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Giocate nel girone inferiore. Ogni club gioca altre dodici partite.

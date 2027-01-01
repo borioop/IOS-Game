@@ -7291,3 +7291,9 @@ Faza finałowa|Play-off
 Remis daje awans wyżej rozstawionym|Eşitlik: üst sıradaki takım tur atlar
 Grupa A|A Grubu
 Grupa B|B Grubu
+Miejsca 9–24|9–24. sıralar
+Gracie w grupie o awans. Zostało sześć kolejek.|Yükselme grubundasınız. Altı hafta kaldı.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Lig sezonunuz sona erdi. Yükselme için en iyi sekiz takım oynuyor.
+Dolna grupa|Alt grup
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Yükselme grubundasınız. Her kulüp on iki maç daha oynayacak.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Alt gruptasınız. Her kulüp on iki maç daha oynayacak.

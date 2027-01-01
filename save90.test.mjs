@@ -28,7 +28,9 @@ test('every moment of a season comes back to the letter, in all three texts',()=
   assert.ok(core.world.events.every(e=>!e.games),name);
   // Stage 3 B1: the table of a second tournament starts again mid-season, so five leagues of the Americas keep
   // theirs plain (and the year event that waits beside them); packing them is the lighter save of phase D.
-  assert.ok(core.world.events.filter(e=>e.table&&!e.rule90?.halves).length<4,name);assert.ok(core.world.events.filter(e=>e.table).length<12,name)
+  // Stage 3 B2: Brazil 3 and Chile 3 begin their second phase from nothing, as the joint group of Portugal 3 does:
+  // such a table does not follow from all games either, in the running year and in the closed one (phase D again).
+  assert.ok(core.world.events.filter(e=>e.table&&!e.rule90?.halves&&!e.rule90?.split?.zero).length<4,name);assert.ok(core.world.events.filter(e=>e.table).length<16,name)
  }
  // The end of a season is the largest moment.
  const text=json(at.end),small=write90(at.end);assert.ok(small.length<.28*text.length,small.length+' of '+text.length);assert.ok(gzipSync(small).length<.4*gzipSync(text).length)

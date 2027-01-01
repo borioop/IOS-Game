@@ -7089,4 +7089,10 @@ Faza finałowa|Play-offs
 Remis daje awans wyżej rozstawionym|Level on aggregate, the higher seed goes through
 Grupa A|Group A
 Grupa B|Group B
+Miejsca 9–24|Places 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|You are in a promotion group. Six rounds to go.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Your league season is over. The top eight play on for promotion.
+Dolna grupa|Lower group
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|You are in the promotion group. Every club plays twelve more matches.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|You are in the lower group. Every club plays twelve more matches.
 `

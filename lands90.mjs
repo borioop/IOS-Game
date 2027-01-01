@@ -185,10 +185,25 @@ export function slice90(t,k){
  const from=list.slice(0,k).reduce((a,b)=>a+b,0)
  return t.games.slice(from,from+(list[k]||0))
 }
+// The club of an odd list that rests in round k: the one the rounds of world.mjs (pairs) leave alone.
+function rests96(ids,k){
+ const a=[...ids,-1],half=a.length-1
+ for(let i=0;i<k%half;i++)a.splice(1,0,a.pop())
+ return a[half-a.indexOf(-1)]
+}
 // How many matches a club still has in its league.
 export function left90(t,id){
  const {split}=t.rule90||{},all=rounds90(t)
  if(t.late90)return t.late90.slice(Math.max(0,t.round-split.after)).filter(list=>list.some(p=>p.includes(id))).length+Math.max(0,split.after-t.round)
+ // Stage 3: zones that never meet, each of them with a club at rest when it is odd.
+ const zone=!t.rule90?.mix&&t.zones96?.find(ids=>ids.includes(id))
+ if(zone){
+  const m=zone.length,until=split?.after??all
+  if(m%2===0)return Math.max(0,until-t.round)+(split?all-until:0)
+  let left=0
+  for(let k=t.round;k<until;k++)left+=rests96(zone,k)!==id
+  return left+(split?Math.round((all-until)*(m-1)/m):0)
+ }
  const n=t.ids.length,free=n%2?n-1-t.ids.indexOf(id):-1
  let left=0
  for(let k=t.round;k<all;k++)left+=k%n!==free
@@ -196,7 +211,7 @@ export function left90(t,id){
 }
 // The parts of a table that stand side by side: each counts its places from one. The first of
 // them is the part above, if there is one.
-export const own95=(t,at)=>t.parts90?!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge:!!t.zones96
+export const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.groups.length:!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge:!!t.zones96
 // The next round in which a club of a cup or of play-offs is on the pitch. The clubs of
 // round k stand first in t.alive, the ones that rest or join later stand behind them.
 export function enter90(t,id){

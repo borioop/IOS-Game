@@ -7088,6 +7088,12 @@ Fase final
 Empate global: pasa el mejor clasificado
 Grupo A
 Grupo B
+Puestos 9–24
+Jugáis en un grupo de ascenso. Quedan seis jornadas.
+Vuestra temporada de liga ha terminado. Los ocho mejores siguen luchando por el ascenso.
+Grupo inferior
+Jugáis en el grupo de ascenso. Cada club disputa doce partidos más.
+Jugáis en el grupo inferior. Cada club disputa doce partidos más.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14278,6 +14284,12 @@ Fase final
 Empate no agregado: avança o mais bem classificado
 Grupo A
 Grupo B
+9º ao 24º lugar
+Vocês estão em um grupo do acesso. Faltam seis rodadas.
+A temporada de vocês na liga acabou. Os oito melhores disputam o acesso.
+Grupo de baixo
+Vocês estão no grupo do acesso. Cada clube joga mais doze partidas.
+Vocês estão no grupo de baixo. Cada clube joga mais doze partidas.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21463,6 +21475,12 @@ Play-offs
 Gleichstand: Der besser Platzierte kommt weiter
 Gruppe A
 Gruppe B
+Plätze 9–24
+Ihr spielt in einer Aufstiegsgruppe. Noch sechs Spieltage.
+Eure Ligasaison ist zu Ende. Um den Aufstieg spielen die besten acht.
+Untere Gruppe
+Ihr spielt in der Aufstiegsgruppe. Jeder Klub bestreitet noch zwölf Spiele.
+Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28661,6 +28679,12 @@ Phase finale
 Égalité : le mieux classé se qualifie
 Groupe A
 Groupe B
+Places 9–24
+Vous jouez dans un groupe de montée. Il reste six journées.
+Votre saison de championnat est terminée. Les huit meilleurs jouent la montée.
+Groupe du bas
+Vous jouez dans le groupe de montée. Chaque club dispute encore douze matchs.
+Vous jouez dans le groupe du bas. Chaque club dispute encore douze matchs.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35867,6 +35891,12 @@ Fase finale
 Parità: passa la meglio piazzata
 Girone A
 Girone B
+Posizioni 9–24
+Giocate in un girone promozione. Mancano sei giornate.
+Il vostro campionato è finito. Le prime otto si giocano la promozione.
+Girone inferiore
+Giocate nel girone promozione. Ogni club gioca altre dodici partite.
+Giocate nel girone inferiore. Ogni club gioca altre dodici partite.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43053,6 +43083,12 @@ Play-offs
 Gelijke stand: de hoogst geplaatste gaat door
 Groep A
 Groep B
+Plaatsen 9–24
+Jullie spelen in een promotiegroep. Nog zes speelrondes.
+Jullie competitieseizoen zit erop. De beste acht spelen om promotie.
+Onderste groep
+Jullie spelen in de promotiegroep. Elke club speelt nog twaalf wedstrijden.
+Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50311,6 +50347,12 @@ Play-off
 Eşitlik: üst sıradaki takım tur atlar
 A Grubu
 B Grubu
+9–24. sıralar
+Yükselme grubundasınız. Altı hafta kaldı.
+Lig sezonunuz sona erdi. Yükselme için en iyi sekiz takım oynuyor.
+Alt grup
+Yükselme grubundasınız. Her kulüp on iki maç daha oynayacak.
+Alt gruptasınız. Her kulüp on iki maç daha oynayacak.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57668,6 +57710,12 @@ Play-off
 Agregat imbang: tim unggulan yang lolos
 Grup A
 Grup B
+Peringkat 9–24
+Kalian bermain di grup promosi. Tersisa enam pekan.
+Musim liga kalian sudah selesai. Delapan tim terbaik berebut promosi.
+Grup bawah
+Kalian bermain di grup promosi. Setiap klub memainkan dua belas laga lagi.
+Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

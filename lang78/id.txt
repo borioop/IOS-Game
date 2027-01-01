@@ -7188,3 +7188,9 @@ Faza finałowa|Play-off
 Remis daje awans wyżej rozstawionym|Agregat imbang: tim unggulan yang lolos
 Grupa A|Grup A
 Grupa B|Grup B
+Miejsca 9–24|Peringkat 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|Kalian bermain di grup promosi. Tersisa enam pekan.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Musim liga kalian sudah selesai. Delapan tim terbaik berebut promosi.
+Dolna grupa|Grup bawah
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Kalian bermain di grup promosi. Setiap klub memainkan dua belas laga lagi.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.

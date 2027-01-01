@@ -94,6 +94,9 @@ const split={
  PT:{3:part([['Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.','Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.','W grupie o awans każdy klub zaczyna od zera.','W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.'],[],
   ['Grupa o awans','Grupa 1','Grupa 2'],
   ['Gracie w grupie o awans. Zostało czternaście kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.']])},
+ // Stage 3: the two groups of the best eight and the clubs that have finished; north and south become two groups of seven.
+ BR:{3:part([[],[],['Grupa A','Grupa B','Miejsca 9–24'],['Gracie w grupie o awans. Zostało sześć kolejek.','Gracie w grupie o awans. Zostało sześć kolejek.','Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.']])},
+ CL:{3:part([[],[],['Grupa o awans','Dolna grupa'],['Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.','Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.']])},
  RO:{
   1:part([['Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.','Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.'],
    ['Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.','Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.'],['Górna szóstka','Grupa o utrzymanie'],

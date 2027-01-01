@@ -7129,3 +7129,9 @@ Faza finałowa|Play-offs
 Remis daje awans wyżej rozstawionym|Gleichstand: Der besser Platzierte kommt weiter
 Grupa A|Gruppe A
 Grupa B|Gruppe B
+Miejsca 9–24|Plätze 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|Ihr spielt in einer Aufstiegsgruppe. Noch sechs Spieltage.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Eure Ligasaison ist zu Ende. Um den Aufstieg spielen die besten acht.
+Dolna grupa|Untere Gruppe
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spielt in der Aufstiegsgruppe. Jeder Klub bestreitet noch zwölf Spiele.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.

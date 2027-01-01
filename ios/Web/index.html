@@ -7358,11 +7358,12 @@ const plan90=[
   money:{rich:0.35,keen:0.9,firm:0.9,share:[1,0.4,0.15],book:[35,3,0.3],least:[1,0.1,0.01]},
   derbies:[[1299,1302,1],[1300,1304],[1307,1320],[1301,1306],[1299,1311],[1303,1314],[1308,1313],[1328,1316]],
   leagues:[
-   {name:'Liga Brazylijska 3',level:3,ids:[1339,1340,1341,1342,1343,1344,1345,1346,1347,1348,1349,1350,1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362],rule:{rounds:23,up:4,down:0,weeks:{autumn:12,to:140,from:390,extra:[25,45,405,425,445]},year:1}},
+   {name:'Liga Brazylijska 3',level:3,ids:[1339,1340,1341,1342,1343,1344,1345,1346,1347,1348,1349,1350,1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362],rule:{rounds:23,split:{after:23,groups:[[0,3,4,7],[1,2,5,6]],parts:[[4,6],[4,6],[16,0]],zero:1},up:4,down:0,weeks:{autumn:17,to:200,from:390,extra:[25,45,405,425,445]},year:1,crown:1}},
    {name:'Liga Brazylijska 2',level:2,ids:[1319,1320,1321,1322,1323,1324,1325,1326,1327,1328,1329,1330,1331,1332,1333,1334,1335,1336,1337,1338],rule:{up:2,down:4,weeks:{autumn:19,to:200,from:310,extra:[25,45,55,125,145,325,355,405]},year:1}},
    {name:'Liga Brazylijska 1',level:1,ids:[1299,1300,1301,1302,1303,1304,1305,1306,1307,1308,1309,1310,1311,1312,1313,1314,1315,1316,1317,1318],rule:{up:0,down:4,weeks:{autumn:19,to:200,from:290,extra:[25,45,55,125,145,335]},year:1}}
   ],
   bars:[
+   {name:'Finał · Liga Brazylijska 3',d:64,upper:64,seats:[[64,1],[64,2]],play:[2],legs:[2],prize:'title',days:[[206,212]]},
    {name:'Baraż · Liga Brazylijska 2',d:65,upper:66,seats:[[65,3],[65,6]],play:[2],legs:[2],prize:'up',days:[[206,210]]},
    {name:'Baraż 2 · Liga Brazylijska 2',d:65,upper:66,seats:[[65,4],[65,5]],play:[2],legs:[2],prize:'up',days:[[206,210]]}
   ],
@@ -7384,7 +7385,7 @@ const plan90=[
    {name:'Liga Argentyńska 3 · 2',level:3,ids:[1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1469,1470,1471,1472],rule:{up:1,down:0,weeks:{autumn:21,to:190,from:290,extra:[25,45,55,65,115,125,145,185,305,335,405,425,445]},year:1}},
    {name:'Liga Argentyńska 2 · 1',level:2,ids:[1393,1394,1395,1396,1397,1398,1399,1400,1401,1402,1403,1404,1405,1406,1407,1408,1409,1410],rule:{up:0,down:2,weeks:{autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]},year:1}},
    {name:'Liga Argentyńska 2 · 2',level:2,ids:[1411,1412,1413,1414,1415,1416,1417,1418,1419,1420,1421,1422,1423,1424,1425,1426,1427,1428],rule:{up:0,down:2,weeks:{autumn:17,to:150,from:300,extra:[25,45,55,125,145,335]},year:1}},
-   {name:'Liga Argentyńska 1',level:1,ids:[1363,1364,1365,1366,1367,1368,1369,1370,1371,1372,1373,1374,1375,1376,1377,1378,1379,1380,1381,1382,1383,1384,1385,1386,1387,1388,1389,1390,1391,1392],rule:{rounds:32,zones:[15,15],halves:16,mix:{derby:8,shift:7},zoneIds:[[1364,1374,1377,1366,1368,1371,1387,1373,1370,1378,1386,1391,1380,1382,1389],[1363,1365,1375,1383,1381,1372,1367,1390,1376,1369,1384,1392,1385,1388,1379]],up:0,down:2,weeks:{autumn:16,to:180,from:275,until:440,extra:[25,45,125]},year:1,crown:1}}
+   {name:'Liga Argentyńska 1',level:1,ids:[1363,1364,1365,1366,1367,1368,1369,1370,1371,1372,1373,1374,1375,1376,1377,1378,1379,1380,1381,1382,1383,1384,1385,1386,1387,1388,1389,1390,1391,1392],rule:{rounds:32,zones:[15,15],halves:16,mix:{derby:8,shift:7},zoneIds:[[1364,1374,1377,1366,1368,1371,1387,1373,1370,1378,1386,1391,1380,1382,1389],[1363,1365,1375,1383,1381,1372,1367,1390,1376,1369,1384,1392,1385,1388,1379]],avg:1,up:0,down:2,weeks:{autumn:16,to:180,from:275,until:440,extra:[25,45,125]},year:1,crown:1}}
   ],
   bars:[
    {name:'Apertura · Liga Argentyńska 1',d:71,upper:71,seats:[[71,1,'z',0],[71,8,'z',1],[71,4,'z',1],[71,5,'z',0],[71,2,'z',1],[71,7,'z',0],[71,3,'z',0],[71,6,'z',1],[71,1,'z',1],[71,8,'z',0],[71,4,'z',0],[71,5,'z',1],[71,2,'z',0],[71,7,'z',1],[71,3,'z',1],[71,6,'z',0]],play:[16,8,4,2],legs:[1,1,1,1],neutral:1,prize:'title',half:0,days:[[448],[456],[466],[478]],arena:[['Córdoba','Argentyna',57000],{when:'^Córdoba',at:['La Plata','Argentyna',53000]}]},
@@ -7457,7 +7458,7 @@ const plan90=[
    {name:'Liga Kolumbijska 3 · 1',level:3,ids:[1633,1634,1635,1636,1637,1638,1639,1640,1641,1642,1643,1644,1645,1646],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:300},year:1}},
    {name:'Liga Kolumbijska 3 · 2',level:3,ids:[1647,1648,1649,1650,1651,1652,1653,1654,1655,1656,1657,1658,1659,1660],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:300},year:1}},
    {name:'Liga Kolumbijska 2',level:2,ids:[1617,1618,1619,1620,1621,1622,1623,1624,1625,1626,1627,1628,1629,1630,1631,1632],rule:{halves:15,up:0,down:2,weeks:{autumn:15,to:150,from:300,until:435,extra:[45,55,125,335,405]},year:1,crown:1}},
-   {name:'Liga Kolumbijska 1',level:1,ids:[1597,1598,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616],rule:{halves:19,up:0,down:2,weeks:{autumn:19,to:190,from:270,until:435,extra:[25,45,55,125,145,305,335,405]},year:1,crown:1}}
+   {name:'Liga Kolumbijska 1',level:1,ids:[1597,1598,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616],rule:{halves:19,avg:2,up:0,down:2,weeks:{autumn:19,to:190,from:270,until:435,extra:[25,45,55,125,145,305,335,405]},year:1,crown:1}}
   ],
   bars:[
    {name:'Apertura · Liga Kolumbijska 1',d:81,upper:81,seats:[[81,1],[81,8],[81,4],[81,5],[81,2],[81,7],[81,3],[81,6]],play:[8,4,2],legs:[2,2,2],prize:'title',half:0,days:[[442,448],[456,462],[472,480]]},
@@ -7481,7 +7482,7 @@ const plan90=[
   money:{rich:0.08,keen:0.75,firm:0.7,share:[1,0.4,0.15],book:[5,0.5,0.05],least:[0.2,0.03,0.005]},
   derbies:[[1661,1662,1],[1662,1663],[1661,1663],[1664,1671],[1679,1669],[1673,1668],[1676,1678],[1675,1682]],
   leagues:[
-   {name:'Liga Chilijska 3',level:3,ids:[1693,1694,1695,1696,1697,1698,1699,1700,1701,1702,1703,1704,1705,1706],rule:{up:1,down:0,weeks:{autumn:13,to:190,from:300},year:1}},
+   {name:'Liga Chilijska 3',level:3,ids:[1693,1694,1695,1696,1697,1698,1699,1700,1701,1702,1703,1704,1705,1706],rule:{rounds:14,split:{after:14,parts:[[7,14],[7,14]],zero:1},zones:[7,7],zoneIds:[[1694,1696,1697,1698,1701,1705,1706],[1693,1695,1699,1700,1702,1703,1704]],up:1,down:0,weeks:{autumn:14,to:200,from:300},year:1}},
    {name:'Liga Chilijska 2',level:2,ids:[1677,1678,1679,1680,1681,1682,1683,1684,1685,1686,1687,1688,1689,1690,1691,1692],rule:{up:1,down:1,weeks:{autumn:15,to:190,from:300,extra:[55,125]},year:1}},
    {name:'Liga Chilijska 1',level:1,ids:[1661,1662,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,1674,1675,1676],rule:{up:0,down:2,weeks:{autumn:15,to:200,from:300},year:1}}
   ],
@@ -7595,15 +7596,29 @@ function slice90(t,k){
  const from=list.slice(0,k).reduce((a,b)=>a+b,0)
  return t.games.slice(from,from+(list[k]||0))
 }
+function rests96(ids,k){
+ const a=[...ids,-1],half=a.length-1
+ for(let i=0;i<k%half;i++)a.splice(1,0,a.pop())
+ return a[half-a.indexOf(-1)]
+}
 function left90(t,id){
  const {split}=t.rule90||{},all=rounds90(t)
  if(t.late90)return t.late90.slice(Math.max(0,t.round-split.after)).filter(list=>list.some(p=>p.includes(id))).length+Math.max(0,split.after-t.round)
+ // Stage 3: zones that never meet, each of them with a club at rest when it is odd.
+ const zone=!t.rule90?.mix&&t.zones96?.find(ids=>ids.includes(id))
+ if(zone){
+  const m=zone.length,until=split?.after??all
+  if(m%2===0)return Math.max(0,until-t.round)+(split?all-until:0)
+  let left=0
+  for(let k=t.round;k<until;k++)left+=rests96(zone,k)!==id
+  return left+(split?Math.round((all-until)*(m-1)/m):0)
+ }
  const n=t.ids.length,free=n%2?n-1-t.ids.indexOf(id):-1
  let left=0
  for(let k=t.round;k<all;k++)left+=k%n!==free
  return left
 }
-const own95=(t,at)=>t.parts90?!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge:!!t.zones96
+const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.groups.length:!!t.rule90.split.zip&&at>0||!!t.rule90.split.merge:!!t.zones96
 function enter90(t,id){
  const play=t.play90||t.bar90?.play
  let at=t.alive.indexOf(id),{step}=step90(t)
@@ -7706,6 +7721,9 @@ const split={
  PT:{3:part([['Po 18 kolejkach cztery najlepsze kluby z każdej grupy tworzą grupę o awans i grają jeszcze 14 kolejek.','Pozostałe kluby grają w swojej grupie jeszcze 10 kolejek.','W grupie o awans każdy klub zaczyna od zera.','W pozostałych grupach kluby zaczynają z premią za miejsce i za zdobyte punkty.'],[],
   ['Grupa o awans','Grupa 1','Grupa 2'],
   ['Gracie w grupie o awans. Zostało czternaście kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.','Gracie dalej w swojej grupie. Zostało dziesięć kolejek.']])},
+ // Stage 3: the two groups of the best eight and the clubs that have finished; north and south become two groups of seven.
+ BR:{3:part([[],[],['Grupa A','Grupa B','Miejsca 9–24'],['Gracie w grupie o awans. Zostało sześć kolejek.','Gracie w grupie o awans. Zostało sześć kolejek.','Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.']])},
+ CL:{3:part([[],[],['Grupa o awans','Dolna grupa'],['Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.','Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.']])},
  RO:{
   1:part([['Po 30 kolejkach każdemu klubowi zostaje połowa punktów, zaokrąglona w górę.','Pierwsza szóstka gra o tytuł jeszcze 10 kolejek, a miejsca 7–16 grają o utrzymanie jeszcze 9 kolejek.'],
    ['Kluby spoza pierwszej szóstki już jej nie wyprzedzą, nawet gdy zdobędą więcej punktów.','Przy równej liczbie punktów wyżej stoi klub, któremu nie zaokrąglono ich w górę.'],['Górna szóstka','Grupa o utrzymanie'],
@@ -16288,6 +16306,12 @@ Faza finałowa|Play-offs
 Remis daje awans wyżej rozstawionym|Level on aggregate, the higher seed goes through
 Grupa A|Group A
 Grupa B|Group B
+Miejsca 9–24|Places 9–24
+Gracie w grupie o awans. Zostało sześć kolejek.|You are in a promotion group. Six rounds to go.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|Your league season is over. The top eight play on for promotion.
+Dolna grupa|Lower group
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|You are in the promotion group. Every club plays twelve more matches.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|You are in the lower group. Every club plays twelve more matches.
 `
 
 return {words44}
@@ -23440,6 +23464,12 @@ Fase final
 Empate global: pasa el mejor clasificado
 Grupo A
 Grupo B
+Puestos 9–24
+Jugáis en un grupo de ascenso. Quedan seis jornadas.
+Vuestra temporada de liga ha terminado. Los ocho mejores siguen luchando por el ascenso.
+Grupo inferior
+Jugáis en el grupo de ascenso. Cada club disputa doce partidos más.
+Jugáis en el grupo inferior. Cada club disputa doce partidos más.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -30630,6 +30660,12 @@ Fase final
 Empate no agregado: avança o mais bem classificado
 Grupo A
 Grupo B
+9º ao 24º lugar
+Vocês estão em um grupo do acesso. Faltam seis rodadas.
+A temporada de vocês na liga acabou. Os oito melhores disputam o acesso.
+Grupo de baixo
+Vocês estão no grupo do acesso. Cada clube joga mais doze partidas.
+Vocês estão no grupo de baixo. Cada clube joga mais doze partidas.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -37815,6 +37851,12 @@ Play-offs
 Gleichstand: Der besser Platzierte kommt weiter
 Gruppe A
 Gruppe B
+Plätze 9–24
+Ihr spielt in einer Aufstiegsgruppe. Noch sechs Spieltage.
+Eure Ligasaison ist zu Ende. Um den Aufstieg spielen die besten acht.
+Untere Gruppe
+Ihr spielt in der Aufstiegsgruppe. Jeder Klub bestreitet noch zwölf Spiele.
+Ihr spielt in der unteren Gruppe. Jeder Klub bestreitet noch zwölf Spiele.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -45013,6 +45055,12 @@ Phase finale
 Égalité : le mieux classé se qualifie
 Groupe A
 Groupe B
+Places 9–24
+Vous jouez dans un groupe de montée. Il reste six journées.
+Votre saison de championnat est terminée. Les huit meilleurs jouent la montée.
+Groupe du bas
+Vous jouez dans le groupe de montée. Chaque club dispute encore douze matchs.
+Vous jouez dans le groupe du bas. Chaque club dispute encore douze matchs.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -52219,6 +52267,12 @@ Fase finale
 Parità: passa la meglio piazzata
 Girone A
 Girone B
+Posizioni 9–24
+Giocate in un girone promozione. Mancano sei giornate.
+Il vostro campionato è finito. Le prime otto si giocano la promozione.
+Girone inferiore
+Giocate nel girone promozione. Ogni club gioca altre dodici partite.
+Giocate nel girone inferiore. Ogni club gioca altre dodici partite.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -59405,6 +59459,12 @@ Play-offs
 Gelijke stand: de hoogst geplaatste gaat door
 Groep A
 Groep B
+Plaatsen 9–24
+Jullie spelen in een promotiegroep. Nog zes speelrondes.
+Jullie competitieseizoen zit erop. De beste acht spelen om promotie.
+Onderste groep
+Jullie spelen in de promotiegroep. Elke club speelt nog twaalf wedstrijden.
+Jullie spelen in de onderste groep. Elke club speelt nog twaalf wedstrijden.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -66663,6 +66723,12 @@ Play-off
 Eşitlik: üst sıradaki takım tur atlar
 A Grubu
 B Grubu
+9–24. sıralar
+Yükselme grubundasınız. Altı hafta kaldı.
+Lig sezonunuz sona erdi. Yükselme için en iyi sekiz takım oynuyor.
+Alt grup
+Yükselme grubundasınız. Her kulüp on iki maç daha oynayacak.
+Alt gruptasınız. Her kulüp on iki maç daha oynayacak.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -74020,6 +74086,12 @@ Play-off
 Agregat imbang: tim unggulan yang lolos
 Grup A
 Grup B
+Peringkat 9–24
+Kalian bermain di grup promosi. Tersisa enam pekan.
+Musim liga kalian sudah selesai. Delapan tim terbaik berebut promosi.
+Grup bawah
+Kalian bermain di grup promosi. Setiap klub memainkan dua belas laga lagi.
+Kalian bermain di grup bawah. Setiap klub memainkan dua belas laga lagi.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -75467,6 +75539,9 @@ function order(t,ids=t.ids){
   if(t.parts90&&ids===t.ids){
     const parts=t.parts90.map(part=>order(t,part))
     // Two lower parts of equal rank are read row by row: the better of the two winners first.
+    // Stage 3: groups of the best stand side by side and are read row by row, the rest below them.
+    const seeded=t.rule90?.split?.groups
+    if(seeded){const top=parts.slice(0,seeded.length);return range(top[0].length).flatMap(i=>order(t,top.map(part=>part[i]))).concat(parts.slice(seeded.length).flat())}
     if(!t.rule90?.split?.zip)return parts.flat()
     const [top,...low]=parts
     return top.concat(low[0].flatMap((_,i)=>order(t,low.map(part=>part[i]))))
@@ -75494,6 +75569,20 @@ const sum96=t=>Object.fromEntries(t.ids.map(id=>{
 const half96=(t,h)=>h===0&&t.first96?{...t,table:t.first96.table}:t
 const year96=t=>t.first96?{...t,table:sum96(t),zones96:null}:t.rule90?.halves&&t.zones96?{...t,zones96:null}:t
 const final96=t=>order(year96(t))
+function avg96(w,d){
+  const e=w.events[d],year=year96(e),place=final96(e),past=w.avg96?.[d]||{}
+  return e.ids.map(id=>{
+    const row=year.table[id]||[0],old=past[id]||[]
+    const points=row[0]+old.reduce((n,x)=>n+x[0],0),games=(row[4]||0)+(row[5]||0)+(row[6]||0)+old.reduce((n,x)=>n+x[1],0)
+    return [id,games?points/games:0,points,games]
+  }).sort((a,b)=>b[1]-a[1]||place.indexOf(a[0])-place.indexOf(b[0]))
+}
+function down96(w,d){
+  const e=w.events[d],rule=e.rule90,year=final96(e).reverse()
+  if(!rule.avg)return year.slice(0,rule.down)
+  const low=avg96(w,d).slice(-rule.avg).map(x=>x[0]).reverse()
+  return low.concat(year.filter(id=>!low.includes(id)).slice(0,Math.max(0,rule.down-low.length)))
+}
 const now96=t=>t.first96?1:0
 const crowns96=t=>(t.crown96||[]).filter(id=>id!=null)
 function zones96(t,old){
@@ -75504,6 +75593,8 @@ function zones96(t,old){
   if(zones){const fresh=ids.filter(id=>!zones.some(zone=>zone.includes(id)));zones=zones.map(zone=>zone.map(id=>id??fresh.shift()??null))}
   if(!zones||zones.flat().includes(null)||new Set(zones.flat()).size!==ids.length||zones.some((zone,i)=>zone.length!==rule.zones[i])){let at=0;zones=rule.zones.map(n=>ids.slice(at,at+=n))}
   t.zones96=zones
+  // A zone of seven rests one club a round: the rounds are shorter than half the league.
+  if(!rule.mix&&zones.some(zone=>zone.length%2)&&!t.count90)t.count90=Array(rule.split?.after??rounds90(t)).fill(zones.reduce((n,zone)=>n+Math.floor(zone.length/2),0))
   return t
 }
 const memo96=new WeakMap()
@@ -75668,8 +75759,10 @@ function spring95(c,d,running){
   }else{
     const calendar=w.calendar
     t=begin95(add(w,title(d),'league',ids,[]),d,c.season)
+    // What happened before the career came (a table that split) is not news.
+    const said=c.log.length
     for(let k=rule.weeks.autumn;k<total;k++){w.calendar=[[0,d]];t.pairs=schedule(c,t);resolve(c)}
-    w.calendar=calendar
+    w.calendar=calendar;c.log.length=Math.min(c.log.length,said)
     // Stage 3: the first tournament of the year had its champion before the career came.
     for(const bar of bars90)if(bar.d===d&&bar.prize==='title'&&bar.half===0&&t.first96)quiet96(c,bar)
   }
@@ -75687,6 +75780,10 @@ function turn95(c){
   for(const d of list){
     const old=w.events[d],ids=next[d]
     old.closed95=d;w.events.push(old);w.divisions[d]=ids
+    if(old.rule90?.avg){
+      const past=w.avg96?.[d]||{},year=year96(old).table
+      ;(w.avg96??={})[d]=Object.fromEntries(ids.filter(id=>old.ids.includes(id)).map(id=>{const row=year[id]||[0];return [id,[...(past[id]||[]),[row[0],(row[4]||0)+(row[5]||0)+(row[6]||0)]].slice(-2)]}))
+    }
     w.events[d]=begin95({name:title(d),kind:'league',ids,alive:ids,table:Object.fromEntries(ids.map(id=>[id,[0,0,0,'']])),stats:{},round:0,group:false,games:[]},d,c.season+1,old)
     // Stage 3: a spring planned by older rules gets the days of today's rules.
     const days=weeks90(yearRounds90(d,ids.length),rules90[d].weeks).filter(day=>day>230),later=([day,i])=>i===d&&day>230
@@ -75715,7 +75812,11 @@ function double95(w,t,rounds){
 function split90(t){
   const {split}=t.rule90,{after}=split,table=order(t)
   const sizes=split.parts.map(p=>p[0]??p),more=split.parts.map(p=>p[1]??t.rule90.rounds-after)
-  if(split.zip){
+  if(split.groups){
+    // Stage 3: the best in groups by their places (1, 4, 5, 8 and 2, 3, 6, 7), the others have finished.
+    const taken=split.groups.flat().length
+    t.parts90=[...split.groups.map(group=>group.map(i=>table[i])),...(taken<table.length?[table.slice(taken)]:[])]
+  }else if(split.zip){
     const low=table.slice(sizes[0]),n=sizes.length-1
     t.parts90=[table.slice(0,sizes[0]),...range(n).map(k=>low.filter((_,i)=>i%n===k))]
   }else{
@@ -75723,6 +75824,11 @@ function split90(t){
     t.parts90=sizes.map(n=>table.slice(at,at+=n))
   }
   late90(t,more,Math.max(...more))
+  // Stage 3: the second phase begins from nothing. The table of the first is kept for the page.
+  if(split.zero){
+    t.phase96={}
+    t.parts90.forEach((part,i)=>{if(more[i])for(const id of part){t.phase96[id]=t.table[id];t.table[id]=[0,0,0,t.table[id][3]]}})
+  }
   if(split.halve){
     t.half90={}
     for(const id of t.ids){t.half90[id]=t.table[id][0];t.table[id][0]=Math.ceil(t.table[id][0]/2)}
@@ -75739,7 +75845,8 @@ function late90(t,more,weeks,games=t.games){
   t.late90=range(weeks).map(()=>[])
   t.parts90.forEach((part,i)=>{
     const rest=weeks-more[i],free=range(rest).map(j=>Math.floor((j+1)*weeks/(rest+1))),days=range(weeks).filter(k=>!free.includes(k))
-    const list=more[i]===2*(part.length-1)?days.map((_,k)=>pairs(part,k)):once90(part,(after+more[i])/2,hosts,met,venue)
+    // Stage 3: a part that has finished plays nothing; seven clubs meet twice with one of them resting.
+    const list=!more[i]?[]:more[i]===2*(part.length-1)||part.length%2&&more[i]===2*part.length?days.map((_,k)=>pairs(part,k)):once90(part,(after+more[i])/2,hosts,met,venue)
     days.forEach((k,j)=>t.late90[k].push(...list[j]))
   })
   if(t.late90.some(list=>list.length!==before)||t.games.length!==after*before)t.count90=[...Array(after).fill(t.games.length/after),...t.late90.map(list=>list.length)]
@@ -75832,6 +75939,8 @@ function leaguePairs90(t,k){
   const after=t.rule90?.split?.after
   if(t.zones96&&t.rule90.mix)return mixed96(t,k)
   if(t.rule90?.divs)return divided96(t,k)
+  // Stage 3: zones that never meet (until a split): everybody twice inside the zone.
+  if(t.zones96&&!(after&&k>=after))return t.zones96.flatMap(zone=>pairs(zone,k))
   return after&&k>=after?t.late90?.[k-after].map(p=>p.slice()):pairs(t.ids.length%2?[-1,...t.ids]:t.ids,k)
 }
 function seeded31(w,ids,size,hosts=[]){
@@ -76468,8 +76577,10 @@ function zones90(w,d,table=standings(w.events[d])){
   const able=able95(w,d,table),{split}=w.events[d].rule90,seats=seats90(w,d)
   // Stage 3: the places of the play-offs for the title in the running tournament; who goes down, the year says.
   const e96=w.events[d],crown=bars90.find(b=>b.d===d&&b.prize==='title'&&(b.half==null||b.half===now96(e96)))
+  // Stage 3: before the groups of the best are made, their places only lead on.
+  if(split?.zero&&!split.merge&&!w.events[d].parts90)return table.map((_,i)=>i<split.parts.reduce((n,p)=>n+(p[1]?p[0]:0),0)-(split.groups?0:split.parts.at(-1)[0])?'playoff':'')
   if(crown||e96.rule90.halves){
-    const in96=new Set(crown?crown.seats.map(seat=>seat90(w,{bar90:crown,upper:crown.upper,d},seat)):[]),year=final96(e96),last=new Set(year.slice(year.length-sure)),head=new Set(able95(w,d,year).slice(0,up))
+    const in96=new Set(crown?crown.seats.map(seat=>seat90(w,{bar90:crown,upper:crown.upper,d},seat)):[]),year=final96(e96),last=new Set(down96(w,d)),head=new Set(able95(w,d,year).slice(0,up))
     return table.map(id=>last.has(id)?'drop':head.has(id)?'promote':in96.has(id)?'playoff':'')
   }
   if(split?.merge&&!w.events[d].parts90)return table.map((_,i)=>i<split.merge?'playoff':'')
@@ -76863,7 +76974,7 @@ function climb90(w,next,own=()=>true){
     // Stage 3: the level above may have two groups as well, and each sends its own clubs down.
     const of=v=>leagues.flatMap((l,i)=>l[1]===n&&l[2]===v&&i<events.length?[i]:[]),lows=of(level),uppers=of(level-1)
     const up=lows.flatMap(i=>able95(w,i,final96(events[i])).slice(0,events[i].rule90.up))
-    const down=uppers.flatMap(u=>{const high=final96(events[u]),count=events[u].rule90.down;return high.slice(high.length-count).reverse()})
+    const down=uppers.flatMap(u=>down96(w,u))
     for(const t of w.events.filter(t=>t.bar90&&t.winner!=null)){
       const {prize,seats}=t.bar90,above=t.ids[seats.findIndex(([l])=>uppers.includes(l))]
       if(prize==='title')continue
@@ -77142,7 +77253,7 @@ function advance(c){
   return true
 }
 
-return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,half96,year96,final96,now96,crowns96,target22,lines95,leaguePairs90,draw27,groupPairs83,firstLeg83,bars95,camp83,parts96,part95,place95,pause95,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,ranking95,places95,europeStatus27,objective22,groups90,labels96,tools40,simulateAbsence,complete,advance}
+return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,half96,year96,final96,avg96,down96,now96,crowns96,target22,lines95,leaguePairs90,draw27,groupPairs83,firstLeg83,bars95,camp83,parts96,part95,place95,pause95,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,ranking95,places95,europeStatus27,objective22,groups90,labels96,tools40,simulateAbsence,complete,advance}
 })();
 modules.last63=(()=>{
 const {hash31} = modules.transfers31;

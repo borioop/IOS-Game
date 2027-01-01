@@ -33,11 +33,12 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
     await p.evaluate(v=>{const s=document.querySelector('#boards select');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))},v);await p.waitForTimeout(30)
     await fits(when+' '+n)
     const e=w.events[i],seen=await p.evaluate(()=>({heads:[...document.querySelectorAll('#boards tr.part90')].map(r=>r.textContent.trim()),rows:[...document.querySelectorAll('#boards tbody tr:not(.part90)')].map(r=>r.querySelector('b')?.textContent),text:document.querySelector('#boards').textContent}))
-    if(e.zones96){
+    // Stage 3 B2: Chile 3 leaves its zones for two groups, with places from the first to the last (the row below).
+    if(e.zones96&&!e.parts90){
      // Two zones, each with its own places from the first to the last.
      assert.equal(seen.heads.length,2,name+' '+n);assert.notEqual(seen.heads[0],seen.heads[1]);const half=e.ids.length/2
      assert.deepEqual(seen.rows.map(Number),[...Array(half)].map((_,k)=>k+1).concat([...Array(half)].map((_,k)=>k+1)),name+' '+n)
-    }else if(e.kind==='league'&&!e.parts90)assert.deepEqual(seen.rows.map(Number),e.ids.map((_,k)=>k+1),name+' '+n)
+    }else if(e.kind==='league'&&(!e.parts90||e.zones96))assert.deepEqual(seen.rows.map(Number),e.ids.map((_,k)=>k+1),name+' '+n)
     // The table of the running tournament: nobody has more matches than it has had rounds.
     if(e.kind==='league'&&e.rule90?.halves&&e.round>e.rule90.halves){
      const played=await p.evaluate(()=>[...document.querySelectorAll('#boards tbody tr:not(.part90)')].map(r=>+r.children[1]?.textContent||0))

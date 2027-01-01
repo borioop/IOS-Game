@@ -7114,3 +7114,9 @@ Faza finałowa|Fase final
 Remis daje awans wyżej rozstawionym|Empate no agregado: avança o mais bem classificado
 Grupa A|Grupo A
 Grupa B|Grupo B
+Miejsca 9–24|9º ao 24º lugar
+Gracie w grupie o awans. Zostało sześć kolejek.|Vocês estão em um grupo do acesso. Faltam seis rodadas.
+Sezon ligowy dobiegł końca. O awans gra najlepsza ósemka.|A temporada de vocês na liga acabou. Os oito melhores disputam o acesso.
+Dolna grupa|Grupo de baixo
+Gracie w grupie o awans. Każdy klub zagra jeszcze dwanaście meczów.|Vocês estão no grupo do acesso. Cada clube joga mais doze partidas.
+Gracie w dolnej grupie. Każdy klub zagra jeszcze dwanaście meczów.|Vocês estão no grupo de baixo. Cada clube joga mais doze partidas.

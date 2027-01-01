@@ -137,7 +137,7 @@ export function checker(g,fail,o={}){
     w.events.forEach((e,i)=>{
       // v95: a league from spring to autumn has the end of one season in the autumn and the
       // beginning of the next one in the spring. A cup may have a round over two legs.
-      const run=!!e.year95&&e.closed95==null,half=e.year95&&rules90[e.closed95??i].weeks.autumn,legs=e.legs95||e.play90?.map(()=>1)
+      const run=!!e.year95&&e.closed95==null,half=e.year95&&(e.rule90?.weeks?.autumn??rules90[e.closed95??i].weeks.autumn),legs=e.legs95||e.play90?.map(()=>1)
       const every=days.get(e.closed95??i)||[],known=(e.year95?[...Array(Math.max(0,rounds90(e)-every.length)).fill(null),...every]:every).slice(run?half:0,e.closed95!=null?half:undefined),all=e.kind==='league'&&!run?rounds90(e):e.play90?legs.reduce((a,b)=>a+b):known.length,dates=[...Array(Math.max(0,all-known.length)).fill(null),...known]
       if(run&&e.round!==known.length)say('spring '+e.name+' '+e.round+' '+known.length)
       if(e.kind==='league'){
@@ -150,7 +150,7 @@ export function checker(g,fail,o={}){
           for(const [a,b] of list){put(a,dates[k],e);put(b,dates[k],e);home[a]=(home[a]||0)+1;for(const id of [a,b])all[id]=(all[id]||0)+1;const m=meet[[a,b].sort((x,y)=>x-y).join('-')]??={n:0,h:{}};m.n++;m.h[a]=(m.h[a]||0)+1}
         })
         if(run)return
-        if(rounds.at(-1).length!==rounds[0].length&&!split?.merge)say('last day '+e.name)
+        if(rounds.at(-1).length!==rounds[0].length&&!split?.merge&&!split?.groups)say('last day '+e.name)
         const off=Object.keys(all).map(id=>Math.abs((home[id]||0)-all[id]/2));if(Math.max(...off)>(split||e.rule90?.divs?1:.5))say('home '+e.name+' '+off.join(' '))
         const times=weeks/(e.ids.length-1+e.ids.length%2)
         // Stage 3: a league that does not play everybody twice (once, or once and a few more) has every pair as often as the rounds allow.
@@ -159,8 +159,12 @@ export function checker(g,fail,o={}){
         if(!split&&!e.zones96&&!even&&Object.keys(meet).length!==e.ids.length*(e.ids.length-1)/2)say('a pair never met '+e.name)
         if(split&&!split.merge){
           const [first,...low]=e.parts90,table=standings(e),part=id=>e.parts90.findIndex(ids=>ids.includes(Number(id)))
-          if(first.some(id=>table.indexOf(id)>=first.length))say('the lower part overtook '+e.name)
-          const want=Object.entries(all).filter(([id,n])=>n!==split.after+(split.parts[part(id)][1]??weeks-split.after));if(want.length)say('matches '+e.name)
+          // Stage 3: groups of the best stand side by side at the top, and their rows alternate.
+          const high=split.groups?e.parts90.slice(0,split.groups.length).flat():first
+          if(high.some(id=>table.indexOf(id)>=high.length))say('the lower part overtook '+e.name)
+          // Zones of seven and a part of seven rest one club a round.
+          const zone=!e.rule90.mix&&e.zones96?.[0].length,early=zone?2*(zone-1):split.after,later=id=>{const at=part(id),n=split.parts[at][1]??weeks-split.after,m=e.parts90[at].length;return m%2?n*(m-1)/m:n}
+          const want=Object.entries(all).filter(([id,n])=>n!==early+later(id));if(want.length)say('matches '+e.name)
           o.split?.(e,off.filter(x=>x>=1).length,Object.values(meet).filter(m=>m.n===4&&Object.values(m.h).includes(3)).length)
         }
         if(split?.merge&&e.parts90?.length===2&&(e.ids.length!==14||e.parts90[0].some(id=>standings(e).indexOf(id)>7)))say('joint group '+e.name)
