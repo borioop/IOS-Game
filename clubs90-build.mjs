@@ -131,8 +131,10 @@ const own=[
    {seats:[[2,0,1],[2,1,1]],play:[2],legs:[1],neutral:1,prize:'up',name:'Finał o awans · Liga Argentyńska 2',days:[[116]]},
    {seats:[...[[2,8],[3,7],[4,6]].flatMap(([a,b])=>[[2,0,a],[2,1,b],[2,1,a],[2,0,b]]),[2,0,5],[2,1,5],[2,0,0,'l','Finał o awans · Liga Argentyńska 2']],play:[14,8,4,2],legs:[1,2,2,2],edge:[1,0,0,0],seed:1,prize:'up',name:'Baraż · Liga Argentyńska 2',days:[[124],[132,138],[144,150],[178,184]]},
    ...[0,1].map(g=>({seats:[[2,9],[5,6],[3,8],[4,7]].flatMap(([a,b])=>[[3,g,a],[3,g,b]]),play:[8,4,2],legs:[1,1,1],prize:'up',days:winter}))],
-  // One match a round from January to December.
-  cup:[{clubs:64,pick:[30,8,7,7,12],play:[64,32,16,8,4,2],late:null,fixed:1,neutral:64,year:1,
+  // One match a round from January to December. v96: 64 clubs as in 2027: 30 of the first level, 15 of the second
+  // (eight of one zone, seven of the other), 5 of the metropolitan third level and 4 more for its fourth level, which the
+  // game has not (the next of the same group), 10 of the provincial third level.
+  cup:[{clubs:64,pick:[30,8,7,9,10],play:[64,32,16,8,4,2],late:null,fixed:1,neutral:64,year:1,
    grounds:[['San Nicolás',25000],['Santa Fe',40000],['San Luis',15000],['Salta',20408],['Mendoza',42500],['San Juan',25286],['Resistencia',25000],['La Rioja',15000],['Catamarca',30000],['Rosario',42000]]}],
   dates:[[276,346,426,36,136,216]]},
  {code:'US',zone:'N',free:1,one:[2],coeff:6,board:'ACADEMY',money:{rich:.45,keen:1,firm:.85,share:[1,.3,.1],book:[30,1.5,.1],least:[1,.1,.01]},

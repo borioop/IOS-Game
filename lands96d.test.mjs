@@ -45,7 +45,7 @@ test('C1: the cups as they are written',()=>{
  assert.ok(br.dates[2]>=420&&br.dates[4]<40&&br.dates[4]<br.dates[5])
  // Audit A5: 64 clubs (all thirty of the first level, the best of the lower ones), one bracket drawn once,
  // every tie a single match on neutral ground, from the end of January to the first days of December.
- const ar=cup(AR);assert.deepEqual([ar.play,ar.legs,ar.late,ar.fixed,ar.neutral,ar.pick],[[64,32,16,8,4,2],undefined,undefined,1,64,[30,8,7,7,12]]);assert.equal(ar.final[0],'Santiago del Estero');assert.ok(ar.dates.at(-1)>=200)
+ const ar=cup(AR);assert.deepEqual([ar.play,ar.legs,ar.late,ar.fixed,ar.neutral,ar.pick],[[64,32,16,8,4,2],undefined,undefined,1,64,[30,8,7,9,10]]);assert.equal(ar.pick.reduce((a,b)=>a+b),64);assert.equal(ar.final[0],'Santiago del Estero');assert.ok(ar.dates.at(-1)>=200)
  assert.ok(ar.dates[0]>270&&ar.dates[0]<290);assert.equal(ar.grounds.length,10);for(const [town,country,seats] of ar.grounds){assert.equal(country,'Argentyna');assert.ok(town.length>3&&seats>=15000)}
  const us=cup(US);// Audit A4: the form of 2027. Ten lower clubs play first, then the round of 64 takes in all the clubs
  // of the first level and the five best of the second together; the final is in the middle of December.
@@ -138,6 +138,9 @@ test('C1: a new career finds the spring of every cup played, whatever the seed',
   const us=now.find(e=>e.name===US);assert.equal(us.ids.length,67);assert.ok(!us.ids.some(id=>cup(US).out.includes(id)))
   assert.equal(us.ids.slice(35).filter(id=>level(w,id)===1).length,27);assert.equal(us.ids.slice(35).filter(id=>level(w,id)===2).length,5)
   assert.ok(us.ids.slice(0,35).every(id=>level(w,id)>1))
+  // v96: Argentina's cup of 2027: 30 + 15 + 5 and 4 of the metropolitan group (its fourth level is not in the game) + 10 provincial.
+  const arc=now.find(e=>e.name===AR),by=n=>arc.ids.filter(id=>leagues[w.divisions.findIndex(ids=>ids.includes(id))][0]===n).length
+  assert.deepEqual(['Liga Argentyńska 1','Liga Argentyńska 2 · 1','Liga Argentyńska 2 · 2','Liga Argentyńska 3 · 1','Liga Argentyńska 3 · 2'].map(by),[30,8,7,9,10],'seed '+seed)
   const co=now.find(e=>e.name===CO);assert.ok(co.ids.every(id=>level(w,id)<3));assert.equal(co.ids.length,36)
   // Audit A5: thirty of the first level, fifteen of the second (eight and seven), nineteen of the third (seven and twelve).
   const ar=now.find(e=>e.name===AR);assert.equal(ar.ids.length,64);assert.deepEqual([1,2,3].map(l=>ar.ids.filter(id=>level(w,id)===l).length),[30,15,19]);assert.equal(now.find(e=>e.name===BR).ids.length,64)
