@@ -102,3 +102,17 @@ Photorealistic studio photo of a single football trophy standing on a black ston
 | Wielki Puchar Północy · Ameryka Północna | `t52-wielki-puchar-polnocy.webp` | Wielki Puchar Północy: stalowa iglica z pierścieniem jak kompas | Steel spire pierced by a compass ring | `t52-kolumna` |
 
 Razem: **44** zdjęcia, z czego 5 już jest (plus 3 pliki wyżej). Zostaje **39**. Nowe trofea z tego etapu (letni puchar USA i Meksyku, puchar Kanady, mistrzostwa stanowe Brazylii i inne) dopiszę na końcu pracy.
+
+## Stan po v96 (podłączenie)
+
+Wszystkie 47 zdjęć z tego folderu są w grze (assets/, iOS i Android przez budowanie). Gra pokazuje zdjęcie trofeum po jego nazwie; gdy zdjęcia nie ma, zostaje wspólny obraz.
+
+- `t52-gwiezdna-wieza.webp` → letni puchar USA/Kanady–Meksyku (przypisane przez właściciela; trofeum jeszcze nie istnieje w grze, zdjęcie czeka).
+- `t52-zloty-kielich.webp` → Puchar Kanady (jw.).
+- `t52-superpuchar-kraju.webp` → zapasowe dla superpucharu kraju bez własnego zdjęcia.
+
+### Nowe trofea obu Ameryk — jeszcze bez zdjęć (do przygotowania)
+
+- Mistrzostwa stanowe Brazylii (po jednym na stan, gdy wejdą do gry).
+- Krajowe superpuchary Brazylii, Argentyny, Meksyku, Kolumbii i Chile (dziś zapasowe `superpuchar-kraju`).
+- Eliminacje pucharów Południa (jeśli mają mieć osobne trofeum — raczej nie).
