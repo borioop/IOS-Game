@@ -18,13 +18,16 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   if(height>=660)assert.ok(await p.evaluate(()=>{const r=document.querySelector('.doors66').getBoundingClientRect();return r.top>0&&r.bottom<=document.querySelector('main>nav').getBoundingClientRect().top}),name+' doors')
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.doors66 :is(strong,span)')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)),[],name)
   assert.ok(await p.locator('[data-id=kinfamily0]').count());assert.equal(await p.locator('.mate38').count(),0)
+  // v96: the evening opens at the top of the part Prywatne, under the switch; the doors are brought into
+  // full view first, so the tap itself does not scroll the page.
+  await p.evaluate(()=>document.querySelector('.doors66').scrollIntoView({block:'center'}))
   const top=()=>p.evaluate(()=>document.querySelector('.doors66').getBoundingClientRect().top),before=await top()
   await door('nauka').tap();await on('nauka');assert.ok(await p.locator('[data-id^=kinstudy]').count());assert.equal(await p.locator('.person37').count(),0)
   await door('druzyna').tap();await on('druzyna');assert.equal(await p.locator('.mate38').count(),5);assert.ok(Math.abs(await top()-before)<3,name+' jumps');await shot('druzyna')
   if(lang==='en')assert.doesNotMatch(await p.locator('.life37').innerText(),/[ąćęłńśźż]|wiecz|koleg|koledz/i)
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   // v92: the relations have no button to it; the part of the page is where it was.
-  await door('bliscy').tap();await p.tap('[data-part=relacje]');await p.waitForTimeout(500);assert.equal(await p.locator('.link66').count(),0);await shot('relacje');await p.tap('[data-part=zycie]');await p.waitForTimeout(500);await door('druzyna').tap();await on('druzyna')
+  await door('bliscy').tap();await p.tap('[data-life=relacje]');await p.waitForTimeout(500);assert.equal(await p.locator('.link66').count(),0);await shot('relacje');await p.tap('[data-life=zycie]');await p.waitForTimeout(500);await door('druzyna').tap();await on('druzyna')
   assert.ok(await p.evaluate(()=>{const r=document.querySelector('.doors66').getBoundingClientRect();return r.top>0&&r.top<innerHeight}),name+' link')
   // One evening: given to a teammate, it is gone for the family as well.
   const tie=(await saved()).room38?.people.kolega.tie??50;await p.locator('[data-id=kinroom1]').tap();assert.equal((await saved()).room38.people.kolega.tie,tie+8)

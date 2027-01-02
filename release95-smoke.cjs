@@ -37,11 +37,11 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // A swipe up puts it away, a notice of its own accord goes after a few seconds and does not come back.
   await open({...c,badgeNotice:[medal.title]});await t.waitFor();await p.waitForTimeout(450)
   const q=await t.boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height-8);await p.mouse.down();await p.mouse.move(q.x+q.width/2,q.y-10,{steps:4});await p.mouse.up();await t.waitFor({state:'detached',timeout:2000})
-  assert.equal(await p.locator('.found95').count(),0);await page('club');assert.equal(await t.count(),0)
+  assert.equal(await p.locator('.found95').count(),0);await page('club');assert.equal(await t.count(),0);await page('shop');await p.locator('[data-life=relacje]').tap()
   // Morale: a number, a word, what it does and what moved it.
   const m=p.locator('.mood95').first();await p.evaluate(()=>document.querySelector('#part-relacje').scrollIntoView());assert.match(await p.locator('#part-relacje').innerText(),new RegExp('\\b'+Math.round(c.morale)+'\\s*/\\s*100'));assert.ok(await p.locator('.last95 .move95,.move95').count()>0);await shot('morale')
   // The shop: nothing dearer before something cheaper, the limits of all the lasting things.
-  await page('shop');const shelves=await p.evaluate(()=>[...document.querySelectorAll('.shelf')].map(s=>({uses:s.querySelectorAll('.uses95 .use94').length,legacy:!!s.querySelector('[data-id^=buyLegacy]'),levels:s.querySelectorAll('.level95').length,
+  await page('shop');await p.locator('[data-life=styl]').tap();const shelves=await p.evaluate(()=>[...document.querySelectorAll('.shelf')].map(s=>({uses:s.querySelectorAll('.uses95 .use94').length,legacy:!!s.querySelector('[data-id^=buyLegacy]'),levels:s.querySelectorAll('.level95').length,
    wide:[...s.querySelectorAll('.use94,.facts87>*,button')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.trim().slice(0,40))})))
   assert.ok(shelves.filter(s=>s.uses>=5).length>=3,name+JSON.stringify(shelves));const legacy=shelves.find(s=>s.legacy);assert.equal(legacy.levels,6);assert.deepEqual(shelves.flatMap(s=>s.wide),[],name)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

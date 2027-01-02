@@ -7237,7 +7237,7 @@ Con 100 pts
 La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
 Cada relación en el club tiene una prima.
 El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
-Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+Otras dos primas esperan en la sección Privado: por todos los tuyos y por todo el vestuario.
 ¿Cómo funcionan las primas por 100 pts?
 Prima activa. La conservas hasta que alguien baje de 90 pts.
 La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
@@ -7316,6 +7316,7 @@ Clasificado por los goles de visitante
 Copa de Verano de las Dos Ligas
 Copa de Canadá
 Campeonato Estatal
+Privado
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14655,7 +14656,7 @@ Com 100 pts
 Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
 Cada relação no clube tem um prêmio.
 O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
-Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Mais dois prêmios esperam na seção Pessoal: por todos os seus e por todo o vestiário.
 Como funcionam os prêmios por 100 pts?
 Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
@@ -14734,6 +14735,7 @@ Classificado pelos gols fora de casa
 Copa de Verão das Duas Ligas
 Copa do Canadá
 Campeonato Estadual
+Pessoal
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -22068,7 +22070,7 @@ Bei 100 Pkt
 Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
 Jede Beziehung im Verein hat einen Bonus.
 Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
-Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Zwei weitere Boni warten im Bereich Privat: für alle deine Liebsten und für die ganze Kabine.
 Wie funktionieren die Boni für 100 Pkt?
 Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
@@ -22147,6 +22149,7 @@ Weiter dank der Auswärtstore
 Sommerpokal der zwei Ligen
 Kanada-Pokal
 Staatsmeisterschaft
+Privat
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29494,7 +29497,7 @@ Tout le vestiaire
 Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
 Chaque relation au club a une prime.
 L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
-Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Deux autres primes t'attendent dans la partie Privé : pour tous tes proches et pour tout le vestiaire.
 Comment marchent les primes à 100 pts ?
 Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
@@ -29573,6 +29576,7 @@ Qualifié grâce aux buts à l'extérieur
 Coupe d'été des deux ligues
 Coupe du Canada
 Championnat d'État
+Privé
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36928,7 +36932,7 @@ A 100 pt
 Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
 Ogni rapporto nel club ha un premio.
 L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
-Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Altri due premi ti aspettano nella sezione Privato: per tutti i tuoi cari e per tutto lo spogliatoio.
 Come funzionano i premi per 100 pt?
 Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
@@ -37007,6 +37011,7 @@ Passa il turno per i gol in trasferta
 Coppa estiva delle due leghe
 Coppa del Canada
 Campionato statale
+Privato
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -44342,7 +44347,7 @@ Op 100 ptn
 Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
 Elke band bij de club heeft één bonus.
 De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
-Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Nog twee bonussen wachten in het deel Privé: voor al je dierbaren en voor de hele kleedkamer.
 Hoe werken de bonussen voor 100 ptn?
 Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
@@ -44421,6 +44426,7 @@ Door dankzij uitdoelpunten
 Zomerbeker van de twee competities
 Canadese beker
 Staatskampioenschap
+Privé
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51828,7 +51834,7 @@ Bütün soyunma odası
 100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
 Kulüpteki her ilişkinin bir primi var.
 Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
-İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+İki prim daha Özel bölümünde: bütün yakınların ve bütün soyunma odası için.
 100 puan primleri nasıl çalışır?
 Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
@@ -51907,6 +51913,7 @@ Deplasman golleriyle tur atladı
 İki Lig Yaz Kupası
 Kanada Kupası
 Eyalet Şampiyonası
+Özel
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -59413,7 +59420,7 @@ Di 100 poin
 Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
 Setiap hubungan di klub punya satu bonus.
 Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
-Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Dua bonus lagi menunggu di bagian Pribadi: untuk semua orang terdekat dan seluruh ruang ganti.
 Bagaimana cara kerja bonus 100 poin?
 Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
@@ -59492,6 +59499,7 @@ Lolos berkat gol tandang
 Piala Musim Panas Dua Liga
 Piala Kanada
 Kejuaraan Negara Bagian
+Pribadi
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

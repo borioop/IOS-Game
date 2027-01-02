@@ -16,7 +16,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.route('http://game.test/**',r=>{const f=path.join(__dirname,'ios/Web',decodeURIComponent(new URL(r.request().url()).pathname).slice(1)||'index.html');return fs.existsSync(f)?r.fulfill({path:f}):r.abort()})
   await p.goto('http://game.test/')
   await p.evaluate(([c,l])=>{localStorage.clear();localStorage['ot.lang']=JSON.stringify(l);localStorage['ot.asked57']='1';localStorage['ot.szatnia.1.1']=JSON.stringify(c)},[c,lang]);await p.reload()
-  await p.waitForSelector('nav [data-id=club]');await p.locator('nav [data-id=club]').tap();await p.waitForSelector('#part-relacje .ties33')
+  await p.waitForSelector('nav [data-id=club]');await p.locator('nav [data-id=shop]').tap();await p.locator('[data-life=relacje]').tap();await p.waitForSelector('#part-relacje .ties33')
   const cut=sel=>p.evaluate(sel=>[...document.querySelectorAll(sel)].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent.slice(0,40)),sel)
   const tiles=await p.evaluate(()=>[...document.querySelectorAll('#part-relacje .ties33>div')].map(e=>({on:e.classList.contains('on96'),text:e.querySelector('.peak96')?.innerText.replace(/\s+/g,' ')||'',h:Math.round(e.getBoundingClientRect().height)})))
   assert.deepEqual(tiles.map(t=>t.on),[true,false,false,true],name)
@@ -28,7 +28,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   assert.ok([...rel.matchAll(/\+10\s?%|\+%10/g)].length>=2&&/\+3/.test(rel),name)
   if(dir){await p.evaluate(()=>document.querySelector('#part-relacje .ties33').scrollIntoView({block:'center'}));await p.waitForTimeout(250);await p.screenshot({path:dir+'/peak96-ties-'+name+'.png'})}
   // The close ones: two of two at 100, the premium in hand.
-  await p.evaluate(()=>document.querySelector('#part-zycie').scrollIntoView())
+  await p.locator('[data-life=zycie]').tap();await p.evaluate(()=>document.querySelector('#part-zycie').scrollIntoView())
   const sets=()=>p.evaluate(()=>[...document.querySelectorAll('#part-zycie .set96')].map(e=>({on:e.classList.contains('on96'),pips:e.querySelectorAll('.pips96 i').length,full:e.querySelectorAll('.full96').length,count:e.querySelector('.line87 b').textContent,text:e.innerText.replace(/\s+/g,' ')})))
   let s=await sets();assert.equal(s.length,1,name);assert.deepEqual([s[0].on,s[0].pips,s[0].full,s[0].count],[true,2,2,'2 / 2'],name)
   if(lang==='pl')assert.match(s[0].text,/KOMPLET BLISKICH DOM ZA PLECAMI Energia \+3 po każdym meczu Na 100 pkt 2 \/ 2 Premia aktywna\./i,name)

@@ -7263,7 +7263,7 @@ Na 100 pkt|Com 100 pts
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
 Każda relacja w klubie ma jedną premię.|Cada relação no clube tem um prêmio.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Mais dois prêmios esperam na seção Pessoal: por todos os seus e por todo o vestiário.
 Jak działają premie za 100 pkt?|Como funcionam os prêmios por 100 pts?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
@@ -7342,3 +7342,4 @@ Awans dzięki bramkom na wyjeździe|Classificado pelos gols fora de casa
 Letni Puchar Dwóch Lig|Copa de Verão das Duas Ligas
 Puchar Kanady|Copa do Canadá
 Mistrzostwa stanowe|Campeonato Estadual
+Prywatne|Pessoal

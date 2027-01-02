@@ -44,9 +44,9 @@ const fs=require('node:fs')
    blank:[...document.querySelectorAll('[class*=" a-"],[class^="a-"]')].filter(e=>!getComputedStyle(e).getPropertyValue('--art')).length}),root)
   const good={wide:0,small:0,cut:[],blank:0}
   // The dressing room: five people, one evening for one of them.
-  await open(c);await p.tap('[data-id=club]');await p.tap('[data-part=relacje]')
+  await open(c);await p.tap('[data-id=shop]');await p.tap('[data-life=relacje]')
   // v92: no button there any more; the free evening stands in its own part.
-  assert.equal(await p.locator('.link66').count(),0);await p.tap('[data-part=zycie]');await p.waitForTimeout(400);await p.locator('.doors66 [data-id=eve66druzyna]').tap();await p.waitForTimeout(400)
+  assert.equal(await p.locator('.link66').count(),0);await p.tap('[data-life=zycie]');await p.waitForTimeout(400);await p.locator('.doors66 [data-id=eve66druzyna]').tap();await p.waitForTimeout(400)
   assert.equal(await p.locator('.mate38').count(),5)
   await p.locator('.room38').scrollIntoViewIfNeeded();await p.waitForTimeout(350)
   await snap('room','.room38')

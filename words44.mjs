@@ -7238,7 +7238,7 @@ Na 100 pkt|At 100 pts
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|You win it at 100 pts. You keep it until the bond falls below 90 pts.
 Każda relacja w klubie ma jedną premię.|Every bond at the club has one premium.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|The coach gives better training, the team more accurate teammates, the fans morale after a home match and the sponsors higher payments.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Life tab: for all your loved ones and for the whole dressing room.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Private part: for all your loved ones and for the whole dressing room.
 Jak działają premie za 100 pkt?|How do the premiums for 100 pts work?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium active. You keep it until anyone falls below 90 pts.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
@@ -7317,4 +7317,5 @@ Awans dzięki bramkom na wyjeździe|Through on away goals
 Letni Puchar Dwóch Lig|Two Leagues Summer Cup
 Puchar Kanady|Canada Cup
 Mistrzostwa stanowe|State Championship
+Prywatne|Private
 `

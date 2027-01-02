@@ -7440,7 +7440,7 @@ Na 100 pkt|100 puanda
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
 Każda relacja w klubie ma jedną premię.|Kulüpteki her ilişkinin bir primi var.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|İki prim daha Özel bölümünde: bütün yakınların ve bütün soyunma odası için.
 Jak działają premie za 100 pkt?|100 puan primleri nasıl çalışır?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
@@ -7519,3 +7519,4 @@ Awans dzięki bramkom na wyjeździe|Deplasman golleriyle tur atladı
 Letni Puchar Dwóch Lig|İki Lig Yaz Kupası
 Puchar Kanady|Kanada Kupası
 Mistrzostwa stanowe|Eyalet Şampiyonası
+Prywatne|Özel

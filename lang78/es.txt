@@ -7274,7 +7274,7 @@ Na 100 pkt|Con 100 pts
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
 Każda relacja w klubie ma jedną premię.|Cada relación en el club tiene una prima.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Otras dos primas esperan en la sección Privado: por todos los tuyos y por todo el vestuario.
 Jak działają premie za 100 pkt?|¿Cómo funcionan las primas por 100 pts?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prima activa. La conservas hasta que alguien baje de 90 pts.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
@@ -7353,3 +7353,4 @@ Awans dzięki bramkom na wyjeździe|Clasificado por los goles de visitante
 Letni Puchar Dwóch Lig|Copa de Verano de las Dos Ligas
 Puchar Kanady|Copa de Canadá
 Mistrzostwa stanowe|Campeonato Estatal
+Prywatne|Privado

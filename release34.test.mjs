@@ -72,7 +72,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // groups, the beaten of the last round into the second cup, its first stage by country, and 24 more guest clubs.
   // v96, the state championships of Brazil: 7.7 thousand letters more (two fifths of a percent): seven states in their
   // form of 2027, four kinds of first phase, the ladder from the table, and 48 small clubs made from their towns.
-  assert.ok(html.length-(f==='index.html'?words:0)<2.0345e6,f+' '+html.length)
+  // v96, the tab Życie: 4 thousand letters more (a fifth of a percent): the switch of relations, private life and
+  // the lifestyle, its dots and the part that is remembered.
+  assert.ok(html.length-(f==='index.html'?words:0)<2.0385e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

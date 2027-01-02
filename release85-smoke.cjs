@@ -36,10 +36,10 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.evaluate(()=>answers.push('earned'));await p.tap('main [data-id=sip85]');await p.waitForFunction(()=>JSON.parse(localStorage['ot.szatnia.1.1']).energy===32);assert.equal(await p.locator('[data-id=sip85]').count(),0)
   await p.tap('nav [data-id=home]');assert.equal(await p.locator('[data-id=sip85]').count(),0,'one before a match');await check('after')
   // 2. Trust: one card, one button, one chance.
-  await load(base);assert.equal(await p.locator('[data-id^=todo51x][data-id*=shoot]').count(),0);await p.tap('nav [data-id=club]')
+  await load(base);assert.equal(await p.locator('[data-id^=todo51x][data-id*=shoot]').count(),0);await p.tap('nav [data-id=shop]');await p.tap('[data-life=relacje]')
   assert.equal(await p.locator('#ufnosc64 .way64').count(),1);assert.equal(await p.locator('#ufnosc64 button').count(),1);assert.equal(await p.locator('[data-id=social]').count(),0);await p.locator('#ufnosc64').scrollIntoViewIfNeeded();await shot('zaufanie')
   // 3. The contract: one photo, the button to the talks without a scroll on a usual phone.
-  await check('club');await p.tap('.deal85 [data-id=contract]');await p.waitForSelector('.terms85');const photos=()=>p.evaluate(()=>[...document.querySelectorAll('main .pano,main [class*="art36"]')].filter(e=>!e.parentElement.closest('.pano')&&e.getBoundingClientRect().height>30).length)
+  await p.tap('nav [data-id=club]');await check('club');await p.tap('.deal85 [data-id=contract]');await p.waitForSelector('.terms85');const photos=()=>p.evaluate(()=>[...document.querySelectorAll('main .pano,main [class*="art36"]')].filter(e=>!e.parentElement.closest('.pano')&&e.getBoundingClientRect().height>30).length)
   assert.equal(await photos(),1,name+' contract');await check('contract');await shot('umowa')
   if(height>=844)assert.ok(await p.evaluate(()=>document.querySelector('[data-id=talkOpen]').getBoundingClientRect().bottom<innerHeight-60),name+' the talks are in sight')
   await p.tap('[data-id=talkOpen]');await p.waitForSelector('.term85');assert.equal(await photos(),1);await check('terms');await shot('rozmowy1')

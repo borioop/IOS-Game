@@ -46,7 +46,7 @@ const {chromium}=require('./polish67.cjs'),assert=require('node:assert/strict'),
   await open(quiet);await shot('telefon');assert.match(await p.locator('main').innerText(),lang==='en'?/phone is silent/i:/telefon milczy/i)
   assert.equal(await p.locator('[data-id=retire]').count(),1);assert.equal(await p.locator('[data-id=continue]').count(),0)
   // Somebody new appears when there is something to talk about.
-  await open({...stands,ties:[60,60,60,0,0]});await p.tap('[data-id=club]');await p.locator('[data-part=zycie]').tap();await shot('zycie','text=/Najpierw własne życie|A life of your own first/i')
+  await open({...stands,ties:[60,60,60,0,0]});await p.tap('[data-id=shop]');await p.locator('[data-life=zycie]').tap();await shot('zycie','text=/Najpierw własne życie|A life of your own first/i')
   await x.close()
  }
  await Promise.all([[320,568,'pl'],[320,568,'en'],[390,844,'pl'],[430,932,'en']].map(run))

@@ -7266,7 +7266,7 @@ Na 100 pkt|A 100 pt
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
 Każda relacja w klubie ma jedną premię.|Ogni rapporto nel club ha un premio.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Altri due premi ti aspettano nella sezione Privato: per tutti i tuoi cari e per tutto lo spogliatoio.
 Jak działają premie za 100 pkt?|Come funzionano i premi per 100 pt?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
@@ -7345,3 +7345,4 @@ Awans dzięki bramkom na wyjeździe|Passa il turno per i gol in trasferta
 Letni Puchar Dwóch Lig|Coppa estiva delle due leghe
 Puchar Kanady|Coppa del Canada
 Mistrzostwa stanowe|Campionato statale
+Prywatne|Privato

@@ -33,18 +33,20 @@ const fs=require('node:fs')
  await p.reload()
  await p.tap('[data-id=club]')
  const names=await p.locator('.head33 h2').allInnerTexts()
- assert.equal(names.length,7)
- assert.equal(new Set(names).size,7)
- assert.equal(await p.locator('.jump33 button').count(),7)
+ // v96: Relacje and Życie moved to the tab Życie, as parts of their own.
+ assert.equal(names.length,5)
+ assert.equal(new Set(names).size,5)
+ assert.equal(await p.locator('.jump33 button').count(),5)
+ assert.equal(await p.locator('#part-relacje,#part-zycie').count(),0)
  await snap('club')
- for(const id of ['umowa','rola','kadra','relacje','zycie','finanse','cele']){
+ for(const id of ['umowa','rola','kadra','finanse','cele']){
   await p.tap('[data-part='+id+']')
   await p.waitForFunction(id=>{
    const bar=document.querySelector('.jump33').getBoundingClientRect(),head=document.querySelector('#part-'+id+' .head33').getBoundingClientRect()
    const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4
    return document.querySelector('.jump33 .current')?.dataset.part===id&&bar.top>=-1&&bar.top<innerHeight*.8&&head.top>=bar.bottom-6&&(end||head.top<bar.bottom+80)
   },id)
-  if(['rola','relacje'].includes(id))await snap('club-'+id)
+  if(id==='rola')await snap('club-'+id)
  }
  const layout=await p.evaluate(()=>{
   const wide=document.body.scrollWidth-document.documentElement.clientWidth
@@ -59,6 +61,7 @@ const fs=require('node:fs')
  assert.ok(layout.wide<=0);assert.deepEqual(layout.clipped,[])
  assert.ok(layout.tabs>=44&&layout.cards>=8&&layout.between>=45,JSON.stringify(layout))
  // An action keeps the player in the chapter: a card that lost its tiles comes down to him.
+ await p.tap('[data-id=shop]');await p.tap('[data-life=relacje]');await snap('club-relacje');await p.tap('[data-life=zycie]')
  await p.locator('#part-zycie [data-id=kinfamily0]').scrollIntoViewIfNeeded()
  await p.evaluate(()=>document.querySelector('#part-zycie [data-id=kinfamily0]').click())
  assert.ok(await p.evaluate(()=>{const r=document.querySelector('#part-zycie').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.5}))
