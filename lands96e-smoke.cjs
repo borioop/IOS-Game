@@ -7,20 +7,20 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  const {load,play}=await import('./bot90.mjs'),g=await load(__dirname),{upcoming}=await import('./world.mjs')
  const dir=process.argv[2],exe=process.env.CHROMIUM||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
  const clean=c=>{c=structuredClone(c);if(c.world.saga40)delete c.world.saga40.show;delete c.scenes52;delete c.seed;c.event=false;return c}
- // (Audit of stage 3: the courses moved; the seeds are those of lands96e.test: Brazil 18 with the highest skill, USA 2.)
+ // (Audit of stage 3: the courses moved; the seeds are those of lands96e.test: Brazil 18 with the highest skill, USA 2. v96, Europe by the book: Brazil 3 and USA 24, both with the highest skill.)
  // Seed 7 from Argentina: the player joins a holder of a cup of the south and plays the match of the winners and a
  // group of the main cup. Seed 2 from the USA: he joins a club of the cup of the north and plays it to the final.
  // Stage 3D: offers across an ocean follow real paths, so the bot is led to these clubs (`want`), as in lands96e.test.
  const at={};let now=null
  const north=id=>!!now&&now.world.events.some(e=>e.cont96&&e.zone96==='N'&&e.ids.includes(id))
  const holder=id=>!!now&&now.world.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.winner===id||e.winner==null&&e.alive?.length<=4&&e.alive.includes(id)))
- play(g,{seed:18,origin:18,nationality:3,seasons:4,skill:2,style:'climb',want:holder},(name,c)=>{now=c;if(name!=='match')return
+ play(g,{seed:3,origin:18,nationality:3,seasons:4,skill:2,style:'climb',want:holder},(name,c)=>{now=c;if(name!=='match')return
   const f=upcoming(c),t=f.t
   if(t.cont96===3&&!at.winners)at.winners=clean(c)
   if(t.cont96===1&&t.pool96&&t.round>=2&&t.round<t.phase&&!at.group)at.group=clean(c)
 })
  now=null
- play(g,{seed:2,origin:20,nationality:3,seasons:4,style:'climb',want:north},(name,c)=>{now=c;if(name!=='match')return
+ play(g,{seed:24,origin:20,nationality:3,seasons:4,skill:2,style:'climb',want:north},(name,c)=>{now=c;if(name!=='match')return
   const f=upcoming(c),t=f.t
   // An autumn day with the second cup of the south past its play-off.
   if(!at.autumn&&c.world.events.some(e=>e.cont96===2&&e.round>=9&&e.winner==null))at.autumn=clean(c)
