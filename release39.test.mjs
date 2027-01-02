@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,setup,resume} from './career.mjs'
 import {upcoming} from './world.mjs'
 import {stake38,stakes38} from './stakes38.mjs'
-import {joys39,joy39,pickJoy39,chosen39,roundJoy39,signature39} from './joy39.mjs'
+import {joys39,joy39,pickJoy39,chosen39,roundJoy39,signature39,picks96} from './joy39.mjs'
 import {speeches39,speak39,spoken39,decider39,roundStage39} from './stage39.mjs'
 import {kin37} from './kin37.mjs'
 import {chooseStory} from './stories.mjs'
@@ -109,4 +109,25 @@ test('seasons with stakes: full grounds, headlines, decisions and a clean save',
  }
  assert.ok(Object.keys(seen).length>=5,JSON.stringify(seen));assert.ok(spoke>=5);assert.ok(open.size>=6,[...open].join())
  assert.ok(Object.keys(seen).every(k=>stakes38.includes(k)))
+})
+
+test('v96: one celebration for the home ground and one for the road',()=>{
+ const c={seed:null,ties:[50,50,50,50,50],morale:50,energy:50,goals:0,log:[],joy39:{pick:'slizg',open:joys39.map(x=>x.id),used:{}}}
+ const at=id=>joys39.findIndex(x=>x.id===id)
+ // A career from before has one celebration: it is the one for both.
+ assert.deepEqual(picks96(c),{home:'slizg',away:'slizg'});assert.equal(chosen39(c,'away').id,'slizg')
+ assert.ok(pickJoy39(c,at('cisza'),'away'));assert.deepEqual(picks96(c),{home:'slizg',away:'cisza'})
+ assert.ok(pickJoy39(c,at('salto'),'home'));assert.deepEqual(picks96(c),{home:'salto',away:'cisza'},'the road keeps its own')
+ assert.deepEqual(['home','away','neutral',undefined].map(g=>chosen39(c,g).id),['salto','cisza','salto','salto'],'a neutral ground is the home choice')
+ // The match takes the one for its ground and counts it for the signature.
+ const play=game=>{const d=structuredClone(c);roundJoy39(d,{goals:1,score:[1,0]},game);return d}
+ const home=play({home:true}),away=play({home:false}),final=play({home:false,neutral88:true})
+ assert.deepEqual([home.joy39.used,away.joy39.used,final.joy39.used],[{salto:1},{cisza:1},{salto:1}])
+ assert.equal(away.ties[2],53);assert.equal(home.ties[2],53);assert.equal(home.energy,47)
+ // Without a side both change, as the bot and older code expect; a closed one is refused.
+ assert.ok(pickJoy39(c,at('taniec')));assert.deepEqual(picks96(c),{home:'taniec',away:'taniec'})
+ c.joy39.open=['slizg'];assert.equal(pickJoy39(c,at('salto'),'away'),false)
+ // The flag dance of old saves becomes the team dance on the road as well.
+ const old={seed:null,ties:[50,50,50,50,50],log:[],joy39:{pick:'slizg',away:'choragiewka',open:['slizg','choragiewka'],used:{}}}
+ assert.deepEqual(picks96(old),{home:'slizg',away:'taniec'})
 })

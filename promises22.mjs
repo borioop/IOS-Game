@@ -1,4 +1,4 @@
-import {panorama} from './panorama.mjs'
+import {panorama,art36} from './panorama.mjs'
 import {contextArt} from './episodes.mjs'
 import {cashLabel} from './shop.mjs'
 
@@ -117,6 +117,8 @@ export function follow25(c,index){
 export function journal25(c){
  const rows=c.journal25||[]
  if(!rows.length)return ''
- return '<section class="people21"><details><summary>'+panorama('obietnice','Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
- rows.slice().reverse().map(e=>'<article class="pledge24">'+panorama(list[e.i][1],list[e.i][0],'Sezon '+e.season+' · Występ '+e.played,'cast24')+'<div class="person21"><strong>'+e.result+'</strong><p>'+list[e.i][6]+' · '+e.count+' / '+list[e.i][7]+'</p>'+(e.choice?'<small>'+e.choice+'</small>':e.due?'<small>Powrót do rozmowy · występ nr '+e.due+'</small>':'')+'</div></article>').join('')+'</details></section>'
+ // v96: built like the family album: a banner with the count, then rows with a small photo,
+ // an orange line and the outcome.
+ return '<section class="people21"><details class="album37 vows96"><summary>'+panorama('obietnice','Historia obietnic','Dotrzymane · '+(c.kept22||0)+'　 /　 Drugie szanse · '+(c.repaired25||0),'cast24')+'</summary>'+
+ rows.slice().reverse().map(e=>'<div class="memory37"><i aria-hidden="true" class="'+art36(list[e.i][1])+'"></i><div><small>Sezon '+e.season+' · Występ '+e.played+' · '+list[e.i][0]+'</small><strong>'+e.result+'</strong><p>'+list[e.i][6]+' · '+e.count+' / '+list[e.i][7]+'</p>'+(e.choice?'<em>'+e.choice+'</em>':e.due?'<em>Powrót do rozmowy · występ nr '+e.due+'</em>':'')+'</div></div>').join('')+'</details></section>'
 }

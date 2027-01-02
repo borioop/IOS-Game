@@ -24,6 +24,7 @@ function state(c){
   delete j.used.choragiewka
  }
  if(j.pick==='choragiewka')j.pick='taniec'
+ if(j.away==='choragiewka')j.away='taniec'
  return j
 }
 export function joy39(c,r,at){
@@ -35,16 +36,22 @@ export function joy39(c,r,at){
  }
  return j
 }
-export function pickJoy39(c,i){
+// v96: one celebration for the home ground and one for the road. A neutral ground counts as home.
+// A career from before has one: it is the one for both until the player chooses.
+export const side96=at=>at==='away'?'away':'home'
+export const picks96=c=>{const j=joy39(c);return {home:j.pick,away:j.away||j.pick}}
+export function pickJoy39(c,i,side){
  const j=joy39(c),x=joys39[i]
  if(!x||!j.open.includes(x.id)||c.seed!=null)return false
- j.pick=x.id
+ j.away??=j.pick
+ if(side!=='home')j.away=x.id
+ if(side!=='away')j.pick=x.id
  return true
 }
-export const chosen39=c=>joys39.find(x=>x.id===joy39(c).pick)||joys39[0]
+export const chosen39=(c,at)=>joys39.find(x=>x.id===picks96(c)[side96(at)])||joys39[0]
 // v96: no celebration brings a card any more.
 export function roundJoy39(c,r,game){
- const x=chosen39(c),j=c.joy39
+ const x=chosen39(c,ground50(game)),j=c.joy39
  if(r.goals){
   const now={},gains=x.does(ground50(game)),signed=(j.used[x.id]||0)>=signature39
   if(signed)gains.K=(gains.K||0)+1
