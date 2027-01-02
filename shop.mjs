@@ -200,7 +200,7 @@ export function sponsorFee(c,base){
   if(!c.world)return base
   const indexed=base*(1+.13*(c.salary-1))
   // v54: a happy partner pays a fifth more, a cool one a tenth less.
-  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200)*(1+gain95(c.shop?.life,'brands')/100))
+  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200)*(1+gain95(c.shop?.life,'brands')/100)*(c.b96?.brands?1.1:1))
 }
 // Facilities at home. Small, permanent and mostly about keeping the level.
 const base35=[

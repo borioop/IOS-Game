@@ -39,7 +39,8 @@ import {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,
 import {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,startDrill63,tryDrill63,leftDrill63,arrivals,joinTeam,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} from './career.mjs'
 import {styles47,steps47,level47} from './form47.mjs'
 import {todo51,wait62} from './todo51.mjs'
-import {gauges67,joy67} from './gauge67.mjs'
+import {gauges67} from './gauge67.mjs'
+import {view96} from './peak96.mjs'
 import {legal51} from './legal51.mjs'
 import {shoe63,studs50,boots,boot48,news68,have93,all93,part68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} from './shop.mjs'
 import {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} from './ads46.mjs'
@@ -551,12 +552,6 @@ function contract33(){
     scouts31()+lastPanel63(c,btn)+
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
-function joyPanel67(){
-  if(!c.world)return ''
-  const j=joy67(c)
-  return card87('glos-szatni','Klub i dom','Relacje',
-    line87('Średnia relacji',j.value+'%')+meter(j.value)+line87('Najsłabsza relacja',j.weak+' · '+j.low))
-}
 // v95: morale has a card of its own: how much, what it does now and what moved it.
 function moralePanel95(){
   if(!c.world)return ''
@@ -567,8 +562,24 @@ function moralePanel95(){
     (list.length?'<h4 class="last95">Co ostatnio zmieniło morale</h4>'+list.map(([text,value])=>'<div class="line87 move95'+(value[0]==='−'?' down95':'')+'"><span>'+esc(text)+'</span><b>'+value+'</b></div>').join(''):''),
     guide('Jak działa morale?','Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.'))
 }
+// v96: every bond of the club names its premium: won at 100 points, kept from 90.
+const rule96='Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.'
 function ties33(){
-  return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
+  const peaks=c.world?view96(c):[]
+  return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>{
+    const p=peaks.find(x=>x.tie===i)
+    return '<div class="friendly offerPic relations shot'+i+(p?.on?' on96':'')+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+
+      (p?'<span class="peak96"><small>'+(p.on?'Premia aktywna':'Premia przy 100 pkt')+'</small>'+p.gives+'</span>':'')+'</div>'
+  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.'):'')
+}
+// v96: the full set of the close ones or of the dressing room: who stands at 100 and what it gives.
+function set96(id){
+  const p=c.world&&view96(c).find(x=>x.id===id)
+  if(!p||!p.all)return ''
+  return '<div class="set96'+(p.on?' on96':'')+'"><small>'+p.set+'</small><strong>'+p.name+'</strong><b>'+p.gives+'</b>'+
+    '<div class="pips96" aria-hidden="true">'+p.people.map(([,n])=>'<i class="'+(n>=100?'full96':'')+'" style="--n:'+Math.max(0,Math.min(100,n))+'%"></i>').join('')+'</div>'+
+    line87('Na 100 pkt',p.full+' / '+p.all)+
+    '<span>'+(p.on?'Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.':'Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.')+'</span></div>'
 }
 const sub33=text=>'<h3 class="sub33">'+text+'</h3>'
 // v33: the club page is a set of chapters. Each has its own colour, a heading
@@ -582,7 +593,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+joyPanel67()+ties33()+coachPanel40()+trust64()],
+    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -1364,7 +1375,7 @@ function privatePanel(){
   return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],age55(c.age)+' · Wolny czas','minor')+
     '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>Wolny wieczór już za tobą.</b> Następny po meczu.':'<b>Masz jeden wolny wieczór.</b> Z kim go spędzisz?')+'</p>'+
     doors66(k,!!study)+(eve66==='druzyna'?roomPanel38():eve66==='nauka'?study:
-    person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
+    set96('home')+person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
     person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
     love+kid)+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
     (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+(eve66==='bliscy'?album37(k):'')+
@@ -1381,7 +1392,7 @@ function coachPanel40(){
 function roomPanel38(){
   if(!c.world)return ''
   const m=room38(c),used=used37(c),off=c.seed!=null||c.stage!=='hub'
-  return '<div class="room38">'+
+  return '<div class="room38">'+set96('room')+
     keys38.map((key,i)=>{
       const {role,pic,rule,way:[title,bond,mood,energy,coach,squad]}=mates38[key],p=m.people[key]
       const gain=[effect37(bond,mood,energy),coach&&'Trener +'+coach,squad&&'Drużyna +'+squad].filter(Boolean).join(' · ')

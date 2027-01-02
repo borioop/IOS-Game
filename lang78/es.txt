@@ -6479,9 +6479,7 @@ Nowości|Novedades
 Nowa|Nueva
 Nowy|Nuevo
 Twój tytuł|Tu título
-Klub i dom|Club y casa
 Średnia relacji|Media de relaciones
-Najsłabsza relacja|Relación más floja
 Jak rozwija się zawodnik?|¿Cómo crece un jugador?
 Kalendarz kadry|Calendario de la selección
 Rotacja od|Rotación desde
@@ -7254,3 +7252,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|La parte de l
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
 Pasek pokazuje, ile drogi już za tobą.|La barra muestra cuánto camino llevas recorrido.
 Droga do limitu|Camino al límite
+Premia aktywna|Prima activa
+Premia przy 100 pkt|Prima con 100 pts
+Celność partnerów +3 pkt|Precisión de los compañeros +3 pts
+Morale +3 po meczu u siebie|Moral +3 tras cada partido en casa
+Wypłaty sponsorów +10%|Pagos de patrocinadores +10%
+Energia +3 po każdym meczu|Energía +3 tras cada partido
+Jedna akcja więcej w meczu klubu|Una acción más en los partidos del club
+Indywidualny plan|Plan individual
+Grają pod ciebie|Juegan para ti
+Nazwisko na trybunach|Tu nombre en la grada
+Twarz marki|Imagen de la marca
+Dom za plecami|El hogar te respalda
+Szatnia idzie za tobą|El vestuario te sigue
+Komplet bliskich|Todos los tuyos
+Komplet szatni|Todo el vestuario
+Na 100 pkt|Con 100 pts
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
+Każda relacja w klubie ma jedną premię.|Cada relación en el club tiene una prima.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+Jak działają premie za 100 pkt?|¿Cómo funcionan las primas por 100 pts?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prima activa. La conservas hasta que alguien baje de 90 pts.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
+Premia zdobyta|Prima ganada
+Premia utracona|Prima perdida

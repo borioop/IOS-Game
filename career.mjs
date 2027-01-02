@@ -35,6 +35,7 @@ import {spirit63,second62,train35,full35,experience35,fade35} from './growth35.m
 import {premiums} from './contracts.mjs'
 import {why47,wave47,run47,roundRun47,count47,bonus47,level47} from './form47.mjs'
 import {art36} from './panorama.mjs'
+import {held96,turn96} from './peak96.mjs'
 import {gain95} from './legacy95.mjs'
 import {level54,good65,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} from './risk54.mjs'
 export const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
@@ -153,6 +154,7 @@ export function activity(c,n,gain=2,reserved=false){
   // A session without one good rep does not stop the clock.
   c.lastTraining??={}
   if(gain>0)c.lastTraining[n]=c.played
+  held96(c)
   c.sessionResult={n,score:gain,...train35(c,n,gain,c.extra62===trainingKey(c)?second62:1),exercise:c.sessionResult.exercise??n}
   c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
   collect(c)
@@ -297,6 +299,8 @@ export function setup(c){
     // v63: every ground says goodbye in the announced last season.
     config.bye63=goodbye63(c,game)||undefined
     config.limit=Math.max(3,Math.min(rate>0?12:10,minutes54(1.6+crew*.03+ovr*.049+edge*2+(c.age>=19?.6:0)+(config.entry?rate/2:rate+extra54(trust54)),config.entry)))
+    // v96: the whole dressing room behind the player: one action more, above every other limit.
+    if(!national&&held96(c).room)config.limit++
     config.rights.role47=c.role
     config.styles47=bonus47(c)
     config.tie47=tie47(c,game)
@@ -341,6 +345,8 @@ export function settle(c,r){
     c.stage='offer'
     return true
   }
+  // v96: the premiums of the relations as they stood at the kick-off.
+  const had96={...(c.b96||{})}
   const land54=c.world&&upcoming(c)?.national?enter54(c):null
   if(land54)r.bars54=true
   const before={cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world?.trust}
@@ -405,10 +411,13 @@ export function settle(c,r){
   if(promoted31)delete c.world.role31
   c.energy=Math.max(0,Math.min(100,c.energy+recovery(c))-(r.energyUsed||0)+(r.drinkUsed?20:0))
   c.energy=Math.min(100,c.energy)
+  const rest96=had96.home?Math.min(3,100-c.energy):0
+  c.energy+=rest96
   note('Mecz i odpoczynek')
   const early=c.log.filter(x=>x.startsWith('Pierwszy mecz'))
   c.log=['Wypłata +'+cashLabel(pay)+(extra?' · w tym premie dodatkowe '+cashLabel(extra):' · pensja i gole'),'Trener '+(change>=0?'+':'')+change+' · skuteczność akcji','Drużyna +'+(c.ties[1]-before.ties[1])+' · udane zagrania']
   if(debut)c.log.push(...early)
+  if(rest96)c.log.push('Dom za plecami · energia +'+rest96)
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   if(!r.injury){
     fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
@@ -430,6 +439,12 @@ export function settle(c,r){
       c.ties[2]=Math.max(0,c.ties[2]-3+shield)
       if(shield)c.ties[2]=Math.max(c.ties[2],fans-3+shield)
       note('Porażka')
+    }
+    if(had96.fans&&!game.national&&game.home&&!game.neutral88&&c.morale<100){
+      const n=Math.min(3,100-c.morale)
+      c.morale+=n
+      c.log.push('Nazwisko na trybunach · morale +'+n)
+      note('Nazwisko na trybunach')
     }
     duty47(c,r,note)
     count47(c,r)
@@ -493,6 +508,7 @@ export function settle(c,r){
     // The bars of the country go home before anything reads the club's again.
     const bars=c.ties.slice()
     if(land54)leave54(c,land54)
+    c.log.push(...turn96(c,had96))
     complete(c,r);note('Nagrody i tytuły',!!land54)
     // After the awards are given, so that the player of the match counts too.
     feats49(c,r,game,stake,before,c.world.stars>stars,{land,tier,captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})

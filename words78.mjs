@@ -6442,9 +6442,7 @@ Novedades
 Nueva
 Nuevo
 Tu título
-Club y casa
 Media de relaciones
-Relación más floja
 ¿Cómo crece un jugador?
 Calendario de la selección
 Rotación desde
@@ -7217,6 +7215,31 @@ La parte de la tarjeta es el tramo del camino al límite que da el artículo.
 Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
 La barra muestra cuánto camino llevas recorrido.
 Camino al límite
+Prima activa
+Prima con 100 pts
+Precisión de los compañeros +3 pts
+Moral +3 tras cada partido en casa
+Pagos de patrocinadores +10%
+Energía +3 tras cada partido
+Una acción más en los partidos del club
+Plan individual
+Juegan para ti
+Tu nombre en la grada
+Imagen de la marca
+El hogar te respalda
+El vestuario te sigue
+Todos los tuyos
+Todo el vestuario
+Con 100 pts
+La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
+Cada relación en el club tiene una prima.
+El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
+Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+¿Cómo funcionan las primas por 100 pts?
+Prima activa. La conservas hasta que alguien baje de 90 pts.
+La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
+Prima ganada
+Prima perdida
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -13761,9 +13784,7 @@ Novidades
 Nova
 Novo
 Seu título
-Clube e casa
 Média das relações
-Relação mais fraca
 Como um jogador evolui?
 Calendário da seleção
 Rodízio a partir de
@@ -14536,6 +14557,31 @@ A parcela no cartão é o trecho do caminho até o limite que o item dá.
 Você só atinge o limite quando tem tudo o que dá esse efeito.
 A barra mostra quanto do caminho você já percorreu.
 Caminho até o limite
+Prêmio ativo
+Prêmio com 100 pts
+Precisão dos companheiros +3 pts
+Moral +3 após jogo em casa
+Pagamentos de patrocinadores +10%
+Energia +3 após cada jogo
+Uma jogada a mais nos jogos do clube
+Plano individual
+Jogam para você
+Seu nome na arquibancada
+Rosto da marca
+A casa ao seu lado
+O vestiário segue você
+Todos os seus
+Todo o vestiário
+Com 100 pts
+Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
+Cada relação no clube tem um prêmio.
+O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
+Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Como funcionam os prêmios por 100 pts?
+Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
+Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
+Prêmio conquistado
+Prêmio perdido
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21075,9 +21121,7 @@ Neuheiten
 Neu
 Neu
 Dein Titel
-Klub und Zuhause
 Beziehungen im Schnitt
-Schwächste Beziehung
 Wie entwickelt sich ein Spieler?
 Kalender der Nationalelf
 Rotation ab
@@ -21850,6 +21894,31 @@ Der Anteil auf der Karte ist das Stück des Wegs zum Limit, das der Gegenstand b
 Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
 Der Balken zeigt, wie viel Weg schon hinter dir liegt.
 Weg zum Limit
+Bonus aktiv
+Bonus bei 100 Pkt
+Genauigkeit der Mitspieler +3 Pkt
+Moral +3 nach jedem Heimspiel
+Sponsorengeld +10%
+Energie +3 nach jedem Spiel
+Eine Aktion mehr in Vereinsspielen
+Individueller Plan
+Sie spielen für dich
+Dein Name auf den Rängen
+Gesicht der Marke
+Rückhalt von zu Hause
+Die Kabine folgt dir
+Alle deine Liebsten
+Die ganze Kabine
+Bei 100 Pkt
+Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
+Jede Beziehung im Verein hat einen Bonus.
+Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
+Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Wie funktionieren die Boni für 100 Pkt?
+Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Bonus geholt
+Bonus verloren
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -28402,9 +28471,7 @@ Nouveautés
 Nouvelle
 Nouveau
 Ton titre
-Club et maison
 Moyenne des relations
-Relation la plus faible
 Comment progresse un joueur ?
 Calendrier de la sélection
 Rotation dès
@@ -29177,6 +29244,31 @@ La part sur la carte est le bout de chemin vers la limite qu'apporte l'objet.
 Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
 La barre montre le chemin déjà parcouru.
 Chemin vers la limite
+Prime active
+Prime à 100 pts
+Précision des coéquipiers +3 pts
+Moral +3 après un match à domicile
+Versements des sponsors +10%
+Énergie +3 après chaque match
+Une action de plus en match de club
+Plan individuel
+Ils jouent pour toi
+Ton nom dans les tribunes
+Visage de la marque
+Le foyer derrière toi
+Le vestiaire te suit
+Tous tes proches
+Tout le vestiaire
+À 100 pts
+Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
+Chaque relation au club a une prime.
+L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
+Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Comment marchent les primes à 100 pts ?
+Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
+Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
+Prime gagnée
+Prime perdue
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -35737,9 +35829,7 @@ Novità
 Nuova
 Nuovo
 Il tuo titolo
-Club e casa
 Media dei rapporti
-Rapporto più debole
 Come cresce un giocatore?
 Calendario della nazionale
 Turnover da
@@ -36512,6 +36602,31 @@ La quota sulla carta è il tratto di strada verso il limite che l'oggetto dà.
 Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
 La barra mostra quanta strada hai già fatto.
 Strada verso il limite
+Premio attivo
+Premio a 100 pt
+Precisione dei compagni +3 pt
+Morale +3 dopo una gara in casa
+Compensi degli sponsor +10%
+Energia +3 dopo ogni partita
+Un'azione in più nelle gare di club
+Piano individuale
+Giocano per te
+Il tuo nome sugli spalti
+Volto del marchio
+La casa alle spalle
+Lo spogliatoio ti segue
+Tutti i tuoi cari
+Tutto lo spogliatoio
+A 100 pt
+Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
+Ogni rapporto nel club ha un premio.
+L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
+Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Come funzionano i premi per 100 pt?
+Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
+Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
+Premio ottenuto
+Premio perso
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43052,9 +43167,7 @@ Nieuw binnen
 Nieuw
 Nieuw
 Je titel
-Club en thuis
 Relaties gemiddeld
-Zwakste relatie
 Hoe groeit een speler?
 Interlandkalender
 Rotatie vanaf
@@ -43827,6 +43940,31 @@ Het aandeel op de kaart is het stuk van de weg naar de limiet dat het item geeft
 Je haalt de limiet pas als je alles hebt wat dat effect geeft.
 De balk laat zien hoeveel van de weg je al hebt afgelegd.
 Weg naar de limiet
+Bonus actief
+Bonus bij 100 ptn
+Nauwkeurigheid ploeggenoten +3 ptn
+Moraal +3 na een thuiswedstrijd
+Sponsorgeld +10%
+Energie +3 na elke wedstrijd
+Eén actie extra in clubwedstrijden
+Persoonlijk plan
+Ze spelen voor jou
+Jouw naam op de tribunes
+Gezicht van het merk
+Thuis achter je
+De kleedkamer volgt je
+Al je dierbaren
+De hele kleedkamer
+Op 100 ptn
+Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
+Elke band bij de club heeft één bonus.
+De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
+Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Hoe werken de bonussen voor 100 ptn?
+Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
+Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
+Bonus verdiend
+Bonus kwijt
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -50439,9 +50577,7 @@ Yeni ürünler
 Yeni
 Yeni
 Unvanın
-Kulüp ve ev
 İlişki ortalaması
-En zayıf ilişki
 Oyuncu nasıl gelişir?
 Milli takım takvimi
 Rotasyon sınırı
@@ -51214,6 +51350,31 @@ Karttaki pay, eşyanın limite giden yolda kazandırdığı kısımdır.
 Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
 Çubuk, yolun ne kadarını geride bıraktığını gösterir.
 Limite giden yol
+Prim aktif
+100 puanda prim
+Takım arkadaşı isabeti +3 puan
+İç saha maçından sonra moral +3
+Sponsor ödemeleri +%10
+Her maçtan sonra enerji +3
+Kulüp maçlarında bir pozisyon daha
+Kişisel plan
+Senin için oynuyorlar
+Tribünlerde adın
+Markanın yüzü
+Arkanda ailen var
+Soyunma odası arkanda
+Bütün yakınların
+Bütün soyunma odası
+100 puanda
+100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
+Kulüpteki her ilişkinin bir primi var.
+Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
+İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+100 puan primleri nasıl çalışır?
+Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
+Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
+Prim kazanıldı
+Prim kaybedildi
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -57925,9 +58086,7 @@ Barang baru
 Baru
 Baru
 Gelarmu
-Klub dan rumah
 Rata-rata hubungan
-Hubungan terlemah
 Bagaimana pemain berkembang?
 Kalender timnas
 Rotasi mulai
@@ -58700,6 +58859,31 @@ Porsi di kartu adalah bagian jalan menuju batas yang diberikan barang itu.
 Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
 Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
 Jalan menuju batas
+Bonus aktif
+Bonus di 100 poin
+Akurasi rekan setim +3 poin
+Semangat +3 setelah laga kandang
+Bayaran sponsor +10%
+Energi +3 setelah setiap laga
+Satu aksi tambahan di laga klub
+Program pribadi
+Mereka bermain untukmu
+Namamu di tribun
+Wajah merek
+Rumah di belakangmu
+Ruang ganti mengikutimu
+Semua orang terdekat
+Seluruh ruang ganti
+Di 100 poin
+Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
+Setiap hubungan di klub punya satu bonus.
+Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
+Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Bagaimana cara kerja bonus 100 poin?
+Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
+Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
+Bonus diraih
+Bonus hilang
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

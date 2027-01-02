@@ -6541,9 +6541,7 @@ Nowości|Nieuw binnen
 Nowa|Nieuw
 Nowy|Nieuw
 Twój tytuł|Je titel
-Klub i dom|Club en thuis
 Średnia relacji|Relaties gemiddeld
-Najsłabsza relacja|Zwakste relatie
 Jak rozwija się zawodnik?|Hoe groeit een speler?
 Kalendarz kadry|Interlandkalender
 Rotacja od|Rotatie vanaf
@@ -7316,3 +7314,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|Het aandeel o
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Je haalt de limiet pas als je alles hebt wat dat effect geeft.
 Pasek pokazuje, ile drogi już za tobą.|De balk laat zien hoeveel van de weg je al hebt afgelegd.
 Droga do limitu|Weg naar de limiet
+Premia aktywna|Bonus actief
+Premia przy 100 pkt|Bonus bij 100 ptn
+Celność partnerów +3 pkt|Nauwkeurigheid ploeggenoten +3 ptn
+Morale +3 po meczu u siebie|Moraal +3 na een thuiswedstrijd
+Wypłaty sponsorów +10%|Sponsorgeld +10%
+Energia +3 po każdym meczu|Energie +3 na elke wedstrijd
+Jedna akcja więcej w meczu klubu|Eén actie extra in clubwedstrijden
+Indywidualny plan|Persoonlijk plan
+Grają pod ciebie|Ze spelen voor jou
+Nazwisko na trybunach|Jouw naam op de tribunes
+Twarz marki|Gezicht van het merk
+Dom za plecami|Thuis achter je
+Szatnia idzie za tobą|De kleedkamer volgt je
+Komplet bliskich|Al je dierbaren
+Komplet szatni|De hele kleedkamer
+Na 100 pkt|Op 100 ptn
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
+Każda relacja w klubie ma jedną premię.|Elke band bij de club heeft één bonus.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Jak działają premie za 100 pkt?|Hoe werken de bonussen voor 100 ptn?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
+Premia zdobyta|Bonus verdiend
+Premia utracona|Bonus kwijt

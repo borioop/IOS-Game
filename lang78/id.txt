@@ -6542,9 +6542,7 @@ Nowości|Barang baru
 Nowa|Baru
 Nowy|Baru
 Twój tytuł|Gelarmu
-Klub i dom|Klub dan rumah
 Średnia relacji|Rata-rata hubungan
-Najsłabsza relacja|Hubungan terlemah
 Jak rozwija się zawodnik?|Bagaimana pemain berkembang?
 Kalendarz kadry|Kalender timnas
 Rotacja od|Rotasi mulai
@@ -7317,3 +7315,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|Porsi di kart
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
 Pasek pokazuje, ile drogi już za tobą.|Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
 Droga do limitu|Jalan menuju batas
+Premia aktywna|Bonus aktif
+Premia przy 100 pkt|Bonus di 100 poin
+Celność partnerów +3 pkt|Akurasi rekan setim +3 poin
+Morale +3 po meczu u siebie|Semangat +3 setelah laga kandang
+Wypłaty sponsorów +10%|Bayaran sponsor +10%
+Energia +3 po każdym meczu|Energi +3 setelah setiap laga
+Jedna akcja więcej w meczu klubu|Satu aksi tambahan di laga klub
+Indywidualny plan|Program pribadi
+Grają pod ciebie|Mereka bermain untukmu
+Nazwisko na trybunach|Namamu di tribun
+Twarz marki|Wajah merek
+Dom za plecami|Rumah di belakangmu
+Szatnia idzie za tobą|Ruang ganti mengikutimu
+Komplet bliskich|Semua orang terdekat
+Komplet szatni|Seluruh ruang ganti
+Na 100 pkt|Di 100 poin
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
+Każda relacja w klubie ma jedną premię.|Setiap hubungan di klub punya satu bonus.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Jak działają premie za 100 pkt?|Bagaimana cara kerja bonus 100 poin?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
+Premia zdobyta|Bonus diraih
+Premia utracona|Bonus hilang

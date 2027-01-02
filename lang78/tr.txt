@@ -6645,9 +6645,7 @@ Nowości|Yeni ürünler
 Nowa|Yeni
 Nowy|Yeni
 Twój tytuł|Unvanın
-Klub i dom|Kulüp ve ev
 Średnia relacji|İlişki ortalaması
-Najsłabsza relacja|En zayıf ilişki
 Jak rozwija się zawodnik?|Oyuncu nasıl gelişir?
 Kalendarz kadry|Milli takım takvimi
 Rotacja od|Rotasyon sınırı
@@ -7420,3 +7418,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|Karttaki pay,
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
 Pasek pokazuje, ile drogi już za tobą.|Çubuk, yolun ne kadarını geride bıraktığını gösterir.
 Droga do limitu|Limite giden yol
+Premia aktywna|Prim aktif
+Premia przy 100 pkt|100 puanda prim
+Celność partnerów +3 pkt|Takım arkadaşı isabeti +3 puan
+Morale +3 po meczu u siebie|İç saha maçından sonra moral +3
+Wypłaty sponsorów +10%|Sponsor ödemeleri +%10
+Energia +3 po każdym meczu|Her maçtan sonra enerji +3
+Jedna akcja więcej w meczu klubu|Kulüp maçlarında bir pozisyon daha
+Indywidualny plan|Kişisel plan
+Grają pod ciebie|Senin için oynuyorlar
+Nazwisko na trybunach|Tribünlerde adın
+Twarz marki|Markanın yüzü
+Dom za plecami|Arkanda ailen var
+Szatnia idzie za tobą|Soyunma odası arkanda
+Komplet bliskich|Bütün yakınların
+Komplet szatni|Bütün soyunma odası
+Na 100 pkt|100 puanda
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
+Każda relacja w klubie ma jedną premię.|Kulüpteki her ilişkinin bir primi var.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+Jak działają premie za 100 pkt?|100 puan primleri nasıl çalışır?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
+Premia zdobyta|Prim kazanıldı
+Premia utracona|Prim kaybedildi

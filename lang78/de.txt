@@ -6483,9 +6483,7 @@ Nowości|Neuheiten
 Nowa|Neu
 Nowy|Neu
 Twój tytuł|Dein Titel
-Klub i dom|Klub und Zuhause
 Średnia relacji|Beziehungen im Schnitt
-Najsłabsza relacja|Schwächste Beziehung
 Jak rozwija się zawodnik?|Wie entwickelt sich ein Spieler?
 Kalendarz kadry|Kalender der Nationalelf
 Rotacja od|Rotation ab
@@ -7258,3 +7256,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|Der Anteil au
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
 Pasek pokazuje, ile drogi już za tobą.|Der Balken zeigt, wie viel Weg schon hinter dir liegt.
 Droga do limitu|Weg zum Limit
+Premia aktywna|Bonus aktiv
+Premia przy 100 pkt|Bonus bei 100 Pkt
+Celność partnerów +3 pkt|Genauigkeit der Mitspieler +3 Pkt
+Morale +3 po meczu u siebie|Moral +3 nach jedem Heimspiel
+Wypłaty sponsorów +10%|Sponsorengeld +10%
+Energia +3 po każdym meczu|Energie +3 nach jedem Spiel
+Jedna akcja więcej w meczu klubu|Eine Aktion mehr in Vereinsspielen
+Indywidualny plan|Individueller Plan
+Grają pod ciebie|Sie spielen für dich
+Nazwisko na trybunach|Dein Name auf den Rängen
+Twarz marki|Gesicht der Marke
+Dom za plecami|Rückhalt von zu Hause
+Szatnia idzie za tobą|Die Kabine folgt dir
+Komplet bliskich|Alle deine Liebsten
+Komplet szatni|Die ganze Kabine
+Na 100 pkt|Bei 100 Pkt
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
+Każda relacja w klubie ma jedną premię.|Jede Beziehung im Verein hat einen Bonus.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Jak działają premie za 100 pkt?|Wie funktionieren die Boni für 100 Pkt?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Premia zdobyta|Bonus geholt
+Premia utracona|Bonus verloren

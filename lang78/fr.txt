@@ -6488,9 +6488,7 @@ Nowości|Nouveautés
 Nowa|Nouvelle
 Nowy|Nouveau
 Twój tytuł|Ton titre
-Klub i dom|Club et maison
 Średnia relacji|Moyenne des relations
-Najsłabsza relacja|Relation la plus faible
 Jak rozwija się zawodnik?|Comment progresse un joueur ?
 Kalendarz kadry|Calendrier de la sélection
 Rotacja od|Rotation dès
@@ -7263,3 +7261,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|La part sur l
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
 Pasek pokazuje, ile drogi już za tobą.|La barre montre le chemin déjà parcouru.
 Droga do limitu|Chemin vers la limite
+Premia aktywna|Prime active
+Premia przy 100 pkt|Prime à 100 pts
+Celność partnerów +3 pkt|Précision des coéquipiers +3 pts
+Morale +3 po meczu u siebie|Moral +3 après un match à domicile
+Wypłaty sponsorów +10%|Versements des sponsors +10%
+Energia +3 po każdym meczu|Énergie +3 après chaque match
+Jedna akcja więcej w meczu klubu|Une action de plus en match de club
+Indywidualny plan|Plan individuel
+Grają pod ciebie|Ils jouent pour toi
+Nazwisko na trybunach|Ton nom dans les tribunes
+Twarz marki|Visage de la marque
+Dom za plecami|Le foyer derrière toi
+Szatnia idzie za tobą|Le vestiaire te suit
+Komplet bliskich|Tous tes proches
+Komplet szatni|Tout le vestiaire
+Na 100 pkt|À 100 pts
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
+Każda relacja w klubie ma jedną premię.|Chaque relation au club a une prime.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Jak działają premie za 100 pkt?|Comment marchent les primes à 100 pts ?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
+Premia zdobyta|Prime gagnée
+Premia utracona|Prime perdue

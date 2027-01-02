@@ -781,6 +781,17 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .ties33 .friendly strong{font-size:23px;text-shadow:0 2px 6px #000}
 .ties33 .friendly b{color:var(--tone);font-size:15px;text-shadow:0 2px 6px #000}
 .ties33 .friendly meter{margin-bottom:0}
+.peak96{display:block;overflow-wrap:anywhere;margin-top:8px;padding-top:7px;border-top:1px solid #ffffff2e;font-size:12.5px;font-weight:600;line-height:1.3;color:#d3e2f6;text-shadow:0 1px 5px #000}
+.peak96 small{display:block;margin-bottom:2px;font:14px/1 B;text-transform:uppercase;color:#a9bfdd}
+.on96 .peak96{color:#fff}.on96 .peak96 small,.set96.on96>small{color:var(--lime)}
+.ties33 .on96{box-shadow:inset 0 -3px 0 var(--lime)}
+.set96{display:flex;flex-direction:column;margin:0 0 16px;padding:14px 16px 12px;border:1px solid #29446a;border-radius:12px;background:linear-gradient(120deg,#12294f,#0a1b38 70%)}
+.set96.on96{border-color:var(--lime)}.room38>.set96{margin:0;border:0;border-radius:0}
+.set96>small{font:17px/1 B;text-transform:uppercase;color:var(--tone)}
+.set96>strong{font:clamp(24px,6.8vw,30px)/1.02 B;text-transform:uppercase;margin:3px 0 5px}
+.set96>b{font-size:14px;line-height:1.3;color:#dcff94}
+.pips96{display:flex;gap:6px;margin:12px 3px 4px}.pips96 i{flex:1;height:10px;transform:skew(-22deg);background:linear-gradient(90deg,#8fa9cf var(--n),#243867 0)}.pips96 .full96{background:var(--lime)}
+.set96>span{margin-top:4px;font-size:13px;line-height:1.35;color:#bcd0ea}
 .part33 .personal{margin-bottom:0}
 /* v37: people outside the club */
 .bye37{border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38;margin-bottom:14px}.bye37 .cast24{margin:0}.bye37 p{margin:0;padding:12px 15px;border-top:1px solid #213c62;font-size:15px}.bye37 b{display:block;font:18px/1.1 B;color:var(--lime);text-transform:uppercase}
@@ -4604,7 +4615,8 @@ function chemistry(c,national){
  const trust=national?c.world.nation54?.crew??50:c.ties[1]
  const mood=national?0:mates63(c)
  const score=cap(50+(trust-50)*.4+series.reduce((a,b)=>a+b,0)+mood)
- return {id,score,support:(score-50)/50,mood}
+ // v96: a full bond with the team: the partners play three points more accurately.
+ return {id,score,support:(score-50)/50+(!national&&c.b96?.team?3/8:0),mood}
 }
 function rememberGame(c,r,national,captain){
  const m=c.character20??={}
@@ -6001,7 +6013,7 @@ function sponsorFee(c,base){
   if(!c.world)return base
   const indexed=base*(1+.13*(c.salary-1))
   // v54: a happy partner pays a fifth more, a cool one a tenth less.
-  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200)*(1+gain95(c.shop?.life,'brands')/100))
+  return money(Math.min(indexed,base*c.salary*.08)*(.7+Math.max(33,c.ties[4]||0)/200)*(1+gain95(c.shop?.life,'brands')/100)*(c.b96?.brands?1.1:1))
 }
 const base35=[
   ['gym35','Siłownia domowa',600,3,'Umiejętności słabną dopiero po 18 meczach bez treningu, nie po 12'],
@@ -16878,9 +16890,7 @@ Nowości|New items
 Nowa|New
 Nowy|New
 Twój tytuł|Your title
-Klub i dom|Club and home
 Średnia relacji|Average relationship
-Najsłabsza relacja|Weakest relationship
 Jak rozwija się zawodnik?|How does a player grow?
 Kalendarz kadry|National team calendar
 Rotacja od|Rotation from
@@ -17653,6 +17663,31 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|The share on 
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|You reach the limit only when you own everything that gives that effect.
 Pasek pokazuje, ile drogi już za tobą.|The bar shows how much of the road is behind you.
 Droga do limitu|Road to the limit
+Premia aktywna|Premium active
+Premia przy 100 pkt|Premium at 100 pts
+Celność partnerów +3 pkt|Teammates' accuracy +3 pts
+Morale +3 po meczu u siebie|Morale +3 after a home match
+Wypłaty sponsorów +10%|Sponsor payments +10%
+Energia +3 po każdym meczu|Energy +3 after every match
+Jedna akcja więcej w meczu klubu|One more chance in club matches
+Indywidualny plan|Personal plan
+Grają pod ciebie|They play for you
+Nazwisko na trybunach|Your name in the stands
+Twarz marki|Face of the brand
+Dom za plecami|Home behind you
+Szatnia idzie za tobą|The dressing room follows you
+Komplet bliskich|All your loved ones
+Komplet szatni|The whole dressing room
+Na 100 pkt|At 100 pts
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|You win it at 100 pts. You keep it until the bond falls below 90 pts.
+Każda relacja w klubie ma jedną premię.|Every bond at the club has one premium.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|The coach gives better training, the team more accurate teammates, the fans morale after a home match and the sponsors higher payments.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Life tab: for all your loved ones and for the whole dressing room.
+Jak działają premie za 100 pkt?|How do the premiums for 100 pts work?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium active. You keep it until anyone falls below 90 pts.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
+Premia zdobyta|Premium won
+Premia utracona|Premium lost
 `
 
 return {words44}
@@ -24159,9 +24194,7 @@ Novedades
 Nueva
 Nuevo
 Tu título
-Club y casa
 Media de relaciones
-Relación más floja
 ¿Cómo crece un jugador?
 Calendario de la selección
 Rotación desde
@@ -24934,6 +24967,31 @@ La parte de la tarjeta es el tramo del camino al límite que da el artículo.
 Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
 La barra muestra cuánto camino llevas recorrido.
 Camino al límite
+Prima activa
+Prima con 100 pts
+Precisión de los compañeros +3 pts
+Moral +3 tras cada partido en casa
+Pagos de patrocinadores +10%
+Energía +3 tras cada partido
+Una acción más en los partidos del club
+Plan individual
+Juegan para ti
+Tu nombre en la grada
+Imagen de la marca
+El hogar te respalda
+El vestuario te sigue
+Todos los tuyos
+Todo el vestuario
+Con 100 pts
+La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
+Cada relación en el club tiene una prima.
+El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
+Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+¿Cómo funcionan las primas por 100 pts?
+Prima activa. La conservas hasta que alguien baje de 90 pts.
+La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
+Prima ganada
+Prima perdida
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31478,9 +31536,7 @@ Novidades
 Nova
 Novo
 Seu título
-Clube e casa
 Média das relações
-Relação mais fraca
 Como um jogador evolui?
 Calendário da seleção
 Rodízio a partir de
@@ -32253,6 +32309,31 @@ A parcela no cartão é o trecho do caminho até o limite que o item dá.
 Você só atinge o limite quando tem tudo o que dá esse efeito.
 A barra mostra quanto do caminho você já percorreu.
 Caminho até o limite
+Prêmio ativo
+Prêmio com 100 pts
+Precisão dos companheiros +3 pts
+Moral +3 após jogo em casa
+Pagamentos de patrocinadores +10%
+Energia +3 após cada jogo
+Uma jogada a mais nos jogos do clube
+Plano individual
+Jogam para você
+Seu nome na arquibancada
+Rosto da marca
+A casa ao seu lado
+O vestiário segue você
+Todos os seus
+Todo o vestiário
+Com 100 pts
+Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
+Cada relação no clube tem um prêmio.
+O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
+Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Como funcionam os prêmios por 100 pts?
+Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
+Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
+Prêmio conquistado
+Prêmio perdido
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -38792,9 +38873,7 @@ Neuheiten
 Neu
 Neu
 Dein Titel
-Klub und Zuhause
 Beziehungen im Schnitt
-Schwächste Beziehung
 Wie entwickelt sich ein Spieler?
 Kalender der Nationalelf
 Rotation ab
@@ -39567,6 +39646,31 @@ Der Anteil auf der Karte ist das Stück des Wegs zum Limit, das der Gegenstand b
 Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
 Der Balken zeigt, wie viel Weg schon hinter dir liegt.
 Weg zum Limit
+Bonus aktiv
+Bonus bei 100 Pkt
+Genauigkeit der Mitspieler +3 Pkt
+Moral +3 nach jedem Heimspiel
+Sponsorengeld +10%
+Energie +3 nach jedem Spiel
+Eine Aktion mehr in Vereinsspielen
+Individueller Plan
+Sie spielen für dich
+Dein Name auf den Rängen
+Gesicht der Marke
+Rückhalt von zu Hause
+Die Kabine folgt dir
+Alle deine Liebsten
+Die ganze Kabine
+Bei 100 Pkt
+Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
+Jede Beziehung im Verein hat einen Bonus.
+Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
+Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Wie funktionieren die Boni für 100 Pkt?
+Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
+Bonus geholt
+Bonus verloren
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46119,9 +46223,7 @@ Nouveautés
 Nouvelle
 Nouveau
 Ton titre
-Club et maison
 Moyenne des relations
-Relation la plus faible
 Comment progresse un joueur ?
 Calendrier de la sélection
 Rotation dès
@@ -46894,6 +46996,31 @@ La part sur la carte est le bout de chemin vers la limite qu'apporte l'objet.
 Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
 La barre montre le chemin déjà parcouru.
 Chemin vers la limite
+Prime active
+Prime à 100 pts
+Précision des coéquipiers +3 pts
+Moral +3 après un match à domicile
+Versements des sponsors +10%
+Énergie +3 après chaque match
+Une action de plus en match de club
+Plan individuel
+Ils jouent pour toi
+Ton nom dans les tribunes
+Visage de la marque
+Le foyer derrière toi
+Le vestiaire te suit
+Tous tes proches
+Tout le vestiaire
+À 100 pts
+Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
+Chaque relation au club a une prime.
+L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
+Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Comment marchent les primes à 100 pts ?
+Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
+Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
+Prime gagnée
+Prime perdue
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -53454,9 +53581,7 @@ Novità
 Nuova
 Nuovo
 Il tuo titolo
-Club e casa
 Media dei rapporti
-Rapporto più debole
 Come cresce un giocatore?
 Calendario della nazionale
 Turnover da
@@ -54229,6 +54354,31 @@ La quota sulla carta è il tratto di strada verso il limite che l'oggetto dà.
 Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
 La barra mostra quanta strada hai già fatto.
 Strada verso il limite
+Premio attivo
+Premio a 100 pt
+Precisione dei compagni +3 pt
+Morale +3 dopo una gara in casa
+Compensi degli sponsor +10%
+Energia +3 dopo ogni partita
+Un'azione in più nelle gare di club
+Piano individuale
+Giocano per te
+Il tuo nome sugli spalti
+Volto del marchio
+La casa alle spalle
+Lo spogliatoio ti segue
+Tutti i tuoi cari
+Tutto lo spogliatoio
+A 100 pt
+Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
+Ogni rapporto nel club ha un premio.
+L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
+Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Come funzionano i premi per 100 pt?
+Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
+Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
+Premio ottenuto
+Premio perso
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -60769,9 +60919,7 @@ Nieuw binnen
 Nieuw
 Nieuw
 Je titel
-Club en thuis
 Relaties gemiddeld
-Zwakste relatie
 Hoe groeit een speler?
 Interlandkalender
 Rotatie vanaf
@@ -61544,6 +61692,31 @@ Het aandeel op de kaart is het stuk van de weg naar de limiet dat het item geeft
 Je haalt de limiet pas als je alles hebt wat dat effect geeft.
 De balk laat zien hoeveel van de weg je al hebt afgelegd.
 Weg naar de limiet
+Bonus actief
+Bonus bij 100 ptn
+Nauwkeurigheid ploeggenoten +3 ptn
+Moraal +3 na een thuiswedstrijd
+Sponsorgeld +10%
+Energie +3 na elke wedstrijd
+Eén actie extra in clubwedstrijden
+Persoonlijk plan
+Ze spelen voor jou
+Jouw naam op de tribunes
+Gezicht van het merk
+Thuis achter je
+De kleedkamer volgt je
+Al je dierbaren
+De hele kleedkamer
+Op 100 ptn
+Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
+Elke band bij de club heeft één bonus.
+De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
+Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Hoe werken de bonussen voor 100 ptn?
+Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
+Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
+Bonus verdiend
+Bonus kwijt
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68156,9 +68329,7 @@ Yeni ürünler
 Yeni
 Yeni
 Unvanın
-Kulüp ve ev
 İlişki ortalaması
-En zayıf ilişki
 Oyuncu nasıl gelişir?
 Milli takım takvimi
 Rotasyon sınırı
@@ -68931,6 +69102,31 @@ Karttaki pay, eşyanın limite giden yolda kazandırdığı kısımdır.
 Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
 Çubuk, yolun ne kadarını geride bıraktığını gösterir.
 Limite giden yol
+Prim aktif
+100 puanda prim
+Takım arkadaşı isabeti +3 puan
+İç saha maçından sonra moral +3
+Sponsor ödemeleri +%10
+Her maçtan sonra enerji +3
+Kulüp maçlarında bir pozisyon daha
+Kişisel plan
+Senin için oynuyorlar
+Tribünlerde adın
+Markanın yüzü
+Arkanda ailen var
+Soyunma odası arkanda
+Bütün yakınların
+Bütün soyunma odası
+100 puanda
+100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
+Kulüpteki her ilişkinin bir primi var.
+Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
+İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+100 puan primleri nasıl çalışır?
+Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
+Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
+Prim kazanıldı
+Prim kaybedildi
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -75642,9 +75838,7 @@ Barang baru
 Baru
 Baru
 Gelarmu
-Klub dan rumah
 Rata-rata hubungan
-Hubungan terlemah
 Bagaimana pemain berkembang?
 Kalender timnas
 Rotasi mulai
@@ -76417,6 +76611,31 @@ Porsi di kartu adalah bagian jalan menuju batas yang diberikan barang itu.
 Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
 Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
 Jalan menuju batas
+Bonus aktif
+Bonus di 100 poin
+Akurasi rekan setim +3 poin
+Semangat +3 setelah laga kandang
+Bayaran sponsor +10%
+Energi +3 setelah setiap laga
+Satu aksi tambahan di laga klub
+Program pribadi
+Mereka bermain untukmu
+Namamu di tribun
+Wajah merek
+Rumah di belakangmu
+Ruang ganti mengikutimu
+Semua orang terdekat
+Seluruh ruang ganti
+Di 100 poin
+Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
+Setiap hubungan di klub punya satu bonus.
+Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
+Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Bagaimana cara kerja bonus 100 poin?
+Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
+Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
+Bonus diraih
+Bonus hilang
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -77145,7 +77364,7 @@ const mood63=c=>1+.1*spirit63(c)
 function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+(gain74(c.shop?.life,'drill')+gain95(c.shop?.life,'drill'))/100
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+(c.b96?.coach?.1:0)+(gain74(c.shop?.life,'drill')+gain95(c.shop?.life,'drill'))/100
   add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}
@@ -81530,6 +81749,59 @@ function medals37(c,family){
 
 return {turn37,kin37,foreign37,stage37,stages37,traits37,people37,alone54,candidates37,trait37,courses37,times37,used37,pay37,spend37,rest37,nights37,lonely37,round37,split37,chains37,scenes37,id37,scene37,text37,act37,pick37,resolve37,farewell37,recall37,medals37}
 })();
+modules.peak96=(()=>{
+const {kin37} = modules.kin37;
+const {room38,keys38} = modules.room38;
+const top96=100,keep96=90
+const worth96={drill:.1,aim:3,mood:3,pay:.1,rest:3,turn:1}
+const peaks96=[
+ {id:'coach',tie:0,name:'Indywidualny plan',gives:'Punkty z treningu +10%'},
+ {id:'team',tie:1,name:'Grają pod ciebie',gives:'Celność partnerów +3 pkt'},
+ {id:'fans',tie:2,name:'Nazwisko na trybunach',gives:'Morale +3 po meczu u siebie'},
+ {id:'brands',tie:4,name:'Twarz marki',gives:'Wypłaty sponsorów +10%'},
+ {id:'home',set:'Komplet bliskich',name:'Dom za plecami',gives:'Energia +3 po każdym meczu'},
+ {id:'room',set:'Komplet szatni',name:'Szatnia idzie za tobą',gives:'Jedna akcja więcej w meczu klubu'}
+]
+function people96(c,id){
+ if(!c?.world)return []
+ if(id==='home'){
+  const k=kin37(c)
+  return [['Rodzina',k.family],['Igor',k.friend],...(c.life?.since?[[k.partner?.name||'Partnerka',c.ties[3]||0]]:[])]
+ }
+ const m=room38(c)
+ return m?keys38.map(k=>[m.people[k].name,m.people[k].tie]):[]
+}
+const points=(c,p)=>p.set?people96(c,p.id).map(x=>x[1]):[c.ties[p.tie]||0]
+function held96(c){
+ if(!c?.world)return {}
+ const h=c.b96||{}
+ for(const p of peaks96){
+  const v=points(c,p),low=v.length?Math.min(...v):0
+  if(low>=top96)h[p.id]=1
+  else if(low<keep96)delete h[p.id]
+ }
+ if(Object.keys(h).length)c.b96=h
+ else delete c.b96
+ return h
+}
+function view96(c){
+ const h=held96(c)
+ return peaks96.map(p=>{
+  const people=p.set?people96(c,p.id):null,v=points(c,p)
+  return {...p,on:!!h[p.id],low:v.length?Math.min(...v):0,full:v.filter(x=>x>=top96).length,all:v.length,people}
+ })
+}
+function turn96(c,had){
+ const now=held96(c),notes=[]
+ for(const p of peaks96){
+  if(now[p.id]&&!had[p.id])notes.push('Premia zdobyta · '+p.name)
+  if(!now[p.id]&&had[p.id])notes.push('Premia utracona · '+p.name)
+ }
+ return notes
+}
+
+return {top96,worth96,peaks96,people96,held96,view96,turn96}
+})();
 modules.record55=(()=>{
 const {leagues,rounds90,reserve90,left90,own95,climbs90} = modules.lands90;
 const {hash31} = modules.transfers31;
@@ -84967,6 +85239,7 @@ const {spirit63,second62,train35,full35,experience35,fade35} = modules.growth35;
 const {premiums} = modules.contracts;
 const {why47,wave47,run47,roundRun47,count47,bonus47,level47} = modules.form47;
 const {art36} = modules.panorama;
+const {held96,turn96} = modules.peak96;
 const {gain95} = modules.legacy95;
 const {level54,good65,start54,left54,patience54,extra54,minutes54,bars54,enter54,leave54,names54,armband54,caps54} = modules.risk54;
 const skills=['Szybkość','Siła','Technika','Wizja','Wolne']
@@ -85080,6 +85353,7 @@ function activity(c,n,gain=2,reserved=false){
   // A session without one good rep does not stop the clock.
   c.lastTraining??={}
   if(gain>0)c.lastTraining[n]=c.played
+  held96(c)
   c.sessionResult={n,score:gain,...train35(c,n,gain,c.extra62===trainingKey(c)?second62:1),exercise:c.sessionResult.exercise??n}
   c.log.unshift(skills[n]+' +'+String(c.sessionResult.points).replace('.',',')+' · trening')
   collect(c)
@@ -85213,6 +85487,8 @@ function setup(c){
     // v63: every ground says goodbye in the announced last season.
     config.bye63=goodbye63(c,game)||undefined
     config.limit=Math.max(3,Math.min(rate>0?12:10,minutes54(1.6+crew*.03+ovr*.049+edge*2+(c.age>=19?.6:0)+(config.entry?rate/2:rate+extra54(trust54)),config.entry)))
+    // v96: the whole dressing room behind the player: one action more, above every other limit.
+    if(!national&&held96(c).room)config.limit++
     config.rights.role47=c.role
     config.styles47=bonus47(c)
     config.tie47=tie47(c,game)
@@ -85257,6 +85533,8 @@ function settle(c,r){
     c.stage='offer'
     return true
   }
+  // v96: the premiums of the relations as they stood at the kick-off.
+  const had96={...(c.b96||{})}
   const land54=c.world&&upcoming(c)?.national?enter54(c):null
   if(land54)r.bars54=true
   const before={cash:c.cash,ties:c.ties.slice(),energy:c.energy,morale:c.morale,form:c.form,trust:c.world?.trust}
@@ -85321,10 +85599,13 @@ function settle(c,r){
   if(promoted31)delete c.world.role31
   c.energy=Math.max(0,Math.min(100,c.energy+recovery(c))-(r.energyUsed||0)+(r.drinkUsed?20:0))
   c.energy=Math.min(100,c.energy)
+  const rest96=had96.home?Math.min(3,100-c.energy):0
+  c.energy+=rest96
   note('Mecz i odpoczynek')
   const early=c.log.filter(x=>x.startsWith('Pierwszy mecz'))
   c.log=['Wypłata +'+cashLabel(pay)+(extra?' · w tym premie dodatkowe '+cashLabel(extra):' · pensja i gole'),'Trener '+(change>=0?'+':'')+change+' · skuteczność akcji','Drużyna +'+(c.ties[1]-before.ties[1])+' · udane zagrania']
   if(debut)c.log.push(...early)
+  if(rest96)c.log.push('Dom za plecami · energia +'+rest96)
   if(promoted31)c.log.push('Trener stawia na ciebie · wchodzisz do podstawowego składu')
   if(!r.injury){
     fade35(c).forEach((loss,i)=>{if(loss)c.log.push(skills[i]+' −'+loss+' · przerwa w treningu')})
@@ -85346,6 +85627,12 @@ function settle(c,r){
       c.ties[2]=Math.max(0,c.ties[2]-3+shield)
       if(shield)c.ties[2]=Math.max(c.ties[2],fans-3+shield)
       note('Porażka')
+    }
+    if(had96.fans&&!game.national&&game.home&&!game.neutral88&&c.morale<100){
+      const n=Math.min(3,100-c.morale)
+      c.morale+=n
+      c.log.push('Nazwisko na trybunach · morale +'+n)
+      note('Nazwisko na trybunach')
     }
     duty47(c,r,note)
     count47(c,r)
@@ -85409,6 +85696,7 @@ function settle(c,r){
     // The bars of the country go home before anything reads the club's again.
     const bars=c.ties.slice()
     if(land54)leave54(c,land54)
+    c.log.push(...turn96(c,had96))
     complete(c,r);note('Nagrody i tytuły',!!land54)
     // After the awards are given, so that the player of the match counts too.
     feats49(c,r,game,stake,before,c.world.stars>stars,{land,tier,captain:!!captainBonus,sky:sky.sky==='storm'||sky.sky==='wet'?'rain':sky.temp>=28?'heat':sky.sky})
@@ -86794,7 +87082,8 @@ const {kin37,times37,spend37,used37,turn37,stage37,stages37,traits37,foreign37,l
 const {wetDay50,trustNeeded31,rehab22,rehabCost,trainingKey,reserveTraining,startDrill63,tryDrill63,leftDrill63,arrivals,joinTeam,bonds,absent,skip,rookie,skills,clubs,offers,sign,rival,ranking,activity,setup,settle,resume,bench,recovery,duties,fixtures} = modules.career;
 const {styles47,steps47,level47} = modules.form47;
 const {todo51,wait62} = modules.todo51;
-const {gauges67,joy67} = modules.gauge67;
+const {gauges67} = modules.gauge67;
+const {view96} = modules.peak96;
 const {legal51} = modules.legal51;
 const {shoe63,studs50,boots,boot48,news68,have93,all93,part68,lifestyle,shopPanel,shopAction,cashLabel,drinkFromBag} = modules.shop;
 const {offer46,double46,extra62,open62,dry85,sip85,adverts46,due67,count67} = modules.ads46;
@@ -87268,12 +87557,6 @@ function contract33(){
     scouts31()+lastPanel63(c,btn)+
     btn('move','<small>Zmiana klubu</small><strong>'+(w.request?'Prośba wysłana':w.loan?'Wypożyczenie':'Poproś o transfer')+'</strong><span>'+(locked?'':w.terms?.release?'Bez utraty zaufania':'Trener −10 · Kibice −10')+'</span>','friendly stat transfer',!!locked)
 }
-function joyPanel67(){
-  if(!c.world)return ''
-  const j=joy67(c)
-  return card87('glos-szatni','Klub i dom','Relacje',
-    line87('Średnia relacji',j.value+'%')+meter(j.value)+line87('Najsłabsza relacja',j.weak+' · '+j.low))
-}
 function moralePanel95(){
   if(!c.world)return ''
   const list=moves95(c)
@@ -87283,8 +87566,22 @@ function moralePanel95(){
     (list.length?'<h4 class="last95">Co ostatnio zmieniło morale</h4>'+list.map(([text,value])=>'<div class="line87 move95'+(value[0]==='−'?' down95':'')+'"><span>'+esc(text)+'</span><b>'+value+'</b></div>').join(''):''),
     guide('Jak działa morale?','Morale to twoja pewność siebie. Im wyższe, tym celniej grasz. Od 70 pkt szybciej się uczysz i lepiej odpoczywasz, poniżej 40 pkt wolniej i gorzej. Rosną po wygranej, po dotrzymanej obietnicy, w wolny wieczór i dzięki rzeczom ze sklepu. Spadają po porażce, po urazie i po czerwonej kartce. Sztab i rzeczy ze sklepu podnoszą je po meczu najwyżej do 70 pkt. Wyżej prowadzą wygrane i dobre decyzje.'))
 }
+const rule96='Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.'
 function ties33(){
-  return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>'<div class="friendly offerPic relations shot'+i+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+'</div>').join('')+'</div>'
+  const peaks=c.world?view96(c):[]
+  return '<div class="ties33">'+[['Trener',0],['Drużyna',1],['Kibice',2],['Sponsorzy',4]].map(([s,i])=>{
+    const p=peaks.find(x=>x.tie===i)
+    return '<div class="friendly offerPic relations shot'+i+(p?.on?' on96':'')+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+
+      (p?'<span class="peak96"><small>'+(p.on?'Premia aktywna':'Premia przy 100 pkt')+'</small>'+p.gives+'</span>':'')+'</div>'
+  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.'):'')
+}
+function set96(id){
+  const p=c.world&&view96(c).find(x=>x.id===id)
+  if(!p||!p.all)return ''
+  return '<div class="set96'+(p.on?' on96':'')+'"><small>'+p.set+'</small><strong>'+p.name+'</strong><b>'+p.gives+'</b>'+
+    '<div class="pips96" aria-hidden="true">'+p.people.map(([,n])=>'<i class="'+(n>=100?'full96':'')+'" style="--n:'+Math.max(0,Math.min(100,n))+'%"></i>').join('')+'</div>'+
+    line87('Na 100 pkt',p.full+' / '+p.all)+
+    '<span>'+(p.on?'Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.':'Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.')+'</span></div>'
 }
 const sub33=text=>'<h3 class="sub33">'+text+'</h3>'
 function clubPage33(){
@@ -87296,7 +87593,7 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+joyPanel67()+ties33()+coachPanel40()+trust64()],
+    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()],
     ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
@@ -88039,7 +88336,7 @@ function privatePanel(){
   return '<div class="life37">'+panorama(stage===0?'nauka':stage===1?'klucze':stage===2?'za-miasto':'okrazenie',stages37[stage],age55(c.age)+' · Wolny czas','minor')+
     '<p class="free37 '+(used?'':'on')+'">'+(used?'<b>Wolny wieczór już za tobą.</b> Następny po meczu.':'<b>Masz jeden wolny wieczór.</b> Z kim go spędzisz?')+'</p>'+
     doors66(k,!!study)+(eve66==='druzyna'?roomPanel38():eve66==='nauka'?study:
-    person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
+    set96('home')+person37(stage?'rodzina-dorosli':'rodzina-mlody','Rodzina',foreign37(c)?'Mama, tata i Zuza · daleko stąd':'Mama, tata i Zuza',k.family,ago37(n-k.seen.family)+'. Od 70 pkt telefon z domu łagodzi porażki',ways('family'))+
     person37('przyjaciel','Przyjaciel z podwórka','Igor',k.friend,ago37(n-k.seen.friend)+'. Od 70 pkt pomaga utrzymać formę',ways('friend'))+
     love+kid)+(lonely37(c)?'<p class="lonely37">Tęsknisz za domem. Morale −1 po meczu, dopóki nie nauczysz się języka, nie sprowadzisz bliskich albo drużyna nie osiągnie 70 pkt.</p>':'')+
     (home.length?'<div class="tags37">'+home.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+(eve66==='bliscy'?album37(k):'')+
@@ -88055,7 +88352,7 @@ function coachPanel40(){
 function roomPanel38(){
   if(!c.world)return ''
   const m=room38(c),used=used37(c),off=c.seed!=null||c.stage!=='hub'
-  return '<div class="room38">'+
+  return '<div class="room38">'+set96('room')+
     keys38.map((key,i)=>{
       const {role,pic,rule,way:[title,bond,mood,energy,coach,squad]}=mates38[key],p=m.people[key]
       const gain=[effect37(bond,mood,energy),coach&&'Trener +'+coach,squad&&'Drużyna +'+squad].filter(Boolean).join(' · ')

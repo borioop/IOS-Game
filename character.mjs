@@ -40,7 +40,8 @@ export function chemistry(c,national){
  const trust=national?c.world.nation54?.crew??50:c.ties[1]
  const mood=national?0:mates63(c)
  const score=cap(50+(trust-50)*.4+series.reduce((a,b)=>a+b,0)+mood)
- return {id,score,support:(score-50)/50,mood}
+ // v96: a full bond with the team: the partners play three points more accurately.
+ return {id,score,support:(score-50)/50+(!national&&c.b96?.team?3/8:0),mood}
 }
 export function rememberGame(c,r,national,captain){
  const m=c.character20??={}

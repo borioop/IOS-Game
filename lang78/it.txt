@@ -6471,9 +6471,7 @@ Nowości|Novità
 Nowa|Nuova
 Nowy|Nuovo
 Twój tytuł|Il tuo titolo
-Klub i dom|Club e casa
 Średnia relacji|Media dei rapporti
-Najsłabsza relacja|Rapporto più debole
 Jak rozwija się zawodnik?|Come cresce un giocatore?
 Kalendarz kadry|Calendario della nazionale
 Rotacja od|Turnover da
@@ -7246,3 +7244,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|La quota sull
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
 Pasek pokazuje, ile drogi już za tobą.|La barra mostra quanta strada hai già fatto.
 Droga do limitu|Strada verso il limite
+Premia aktywna|Premio attivo
+Premia przy 100 pkt|Premio a 100 pt
+Celność partnerów +3 pkt|Precisione dei compagni +3 pt
+Morale +3 po meczu u siebie|Morale +3 dopo una gara in casa
+Wypłaty sponsorów +10%|Compensi degli sponsor +10%
+Energia +3 po każdym meczu|Energia +3 dopo ogni partita
+Jedna akcja więcej w meczu klubu|Un'azione in più nelle gare di club
+Indywidualny plan|Piano individuale
+Grają pod ciebie|Giocano per te
+Nazwisko na trybunach|Il tuo nome sugli spalti
+Twarz marki|Volto del marchio
+Dom za plecami|La casa alle spalle
+Szatnia idzie za tobą|Lo spogliatoio ti segue
+Komplet bliskich|Tutti i tuoi cari
+Komplet szatni|Tutto lo spogliatoio
+Na 100 pkt|A 100 pt
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
+Każda relacja w klubie ma jedną premię.|Ogni rapporto nel club ha un premio.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Jak działają premie za 100 pkt?|Come funzionano i premi per 100 pt?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
+Premia zdobyta|Premio ottenuto
+Premia utracona|Premio perso

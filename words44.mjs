@@ -6443,9 +6443,7 @@ Nowości|New items
 Nowa|New
 Nowy|New
 Twój tytuł|Your title
-Klub i dom|Club and home
 Średnia relacji|Average relationship
-Najsłabsza relacja|Weakest relationship
 Jak rozwija się zawodnik?|How does a player grow?
 Kalendarz kadry|National team calendar
 Rotacja od|Rotation from
@@ -7218,4 +7216,29 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|The share on 
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|You reach the limit only when you own everything that gives that effect.
 Pasek pokazuje, ile drogi już za tobą.|The bar shows how much of the road is behind you.
 Droga do limitu|Road to the limit
+Premia aktywna|Premium active
+Premia przy 100 pkt|Premium at 100 pts
+Celność partnerów +3 pkt|Teammates' accuracy +3 pts
+Morale +3 po meczu u siebie|Morale +3 after a home match
+Wypłaty sponsorów +10%|Sponsor payments +10%
+Energia +3 po każdym meczu|Energy +3 after every match
+Jedna akcja więcej w meczu klubu|One more chance in club matches
+Indywidualny plan|Personal plan
+Grają pod ciebie|They play for you
+Nazwisko na trybunach|Your name in the stands
+Twarz marki|Face of the brand
+Dom za plecami|Home behind you
+Szatnia idzie za tobą|The dressing room follows you
+Komplet bliskich|All your loved ones
+Komplet szatni|The whole dressing room
+Na 100 pkt|At 100 pts
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|You win it at 100 pts. You keep it until the bond falls below 90 pts.
+Każda relacja w klubie ma jedną premię.|Every bond at the club has one premium.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|The coach gives better training, the team more accurate teammates, the fans morale after a home match and the sponsors higher payments.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Life tab: for all your loved ones and for the whole dressing room.
+Jak działają premie za 100 pkt?|How do the premiums for 100 pts work?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium active. You keep it until anyone falls below 90 pts.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
+Premia zdobyta|Premium won
+Premia utracona|Premium lost
 `

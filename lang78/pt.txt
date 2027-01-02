@@ -6468,9 +6468,7 @@ Nowości|Novidades
 Nowa|Nova
 Nowy|Novo
 Twój tytuł|Seu título
-Klub i dom|Clube e casa
 Średnia relacji|Média das relações
-Najsłabsza relacja|Relação mais fraca
 Jak rozwija się zawodnik?|Como um jogador evolui?
 Kalendarz kadry|Calendário da seleção
 Rotacja od|Rodízio a partir de
@@ -7243,3 +7241,28 @@ Udział na karcie to część drogi do limitu, którą daje rzecz.|A parcela no 
 Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Você só atinge o limite quando tem tudo o que dá esse efeito.
 Pasek pokazuje, ile drogi już za tobą.|A barra mostra quanto do caminho você já percorreu.
 Droga do limitu|Caminho até o limite
+Premia aktywna|Prêmio ativo
+Premia przy 100 pkt|Prêmio com 100 pts
+Celność partnerów +3 pkt|Precisão dos companheiros +3 pts
+Morale +3 po meczu u siebie|Moral +3 após jogo em casa
+Wypłaty sponsorów +10%|Pagamentos de patrocinadores +10%
+Energia +3 po każdym meczu|Energia +3 após cada jogo
+Jedna akcja więcej w meczu klubu|Uma jogada a mais nos jogos do clube
+Indywidualny plan|Plano individual
+Grają pod ciebie|Jogam para você
+Nazwisko na trybunach|Seu nome na arquibancada
+Twarz marki|Rosto da marca
+Dom za plecami|A casa ao seu lado
+Szatnia idzie za tobą|O vestiário segue você
+Komplet bliskich|Todos os seus
+Komplet szatni|Todo o vestiário
+Na 100 pkt|Com 100 pts
+Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
+Każda relacja w klubie ma jedną premię.|Cada relação no clube tem um prêmio.
+Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
+Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Jak działają premie za 100 pkt?|Como funcionam os prêmios por 100 pts?
+Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
+Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
+Premia zdobyta|Prêmio conquistado
+Premia utracona|Prêmio perdido

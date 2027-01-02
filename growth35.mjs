@@ -57,7 +57,7 @@ export const mood63=c=>1+.1*spirit63(c)
 export function train35(c,n,score,part=1){
   const before=value35(c,n)
   const coach=!!c.shop?.staff?.coach&&score>=2
-  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+(gain74(c.shop?.life,'drill')+gain95(c.shop?.life,'drill'))/100
+  const bonus=1+(coach?.25+.1*(c.shop.rank48?.coach||0):0)+(c.shop?.life?.pitch35?.1:0)+(c.b96?.coach?.1:0)+(gain74(c.shop?.life,'drill')+gain95(c.shop?.life,'drill'))/100
   add35(c,n,(drill54[clamp(Math.round(score),0,3)])*byLevel(c.ability[n])*byAge(c.age)*bonus*part*mood63(c))
   const after=value35(c,n)
   return {before:round(before),after:round(after),points:round(after-before),coach}

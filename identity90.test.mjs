@@ -9,13 +9,15 @@ globalThis.LANDS90=0
 const {load,play}=await import('./bot90.mjs'),g=await load(new URL('.',import.meta.url).pathname)
 // v96: recorded once more after the player of the match was fixed (nobody is rated above ten, so the count of
 // such awards changed); with that one change undone the saves were equal to the earlier ones in every field.
+// v96: recorded again after two rule changes, the only ones since the record before: the things of the shop lead
+// to their limits more slowly (shop96) and full relations give premiums that a save keeps in b96 (peak96).
 const kept=[
- ['4175d67d9da3','66c8fa7f8b4f','d691c2aa8220','978daa5edb4e'],
- ['7a55f6430272','61093e5974a5','e113495bbc4e','81113e2a073a'],
- ['29a1f55616c1','c9da5525ce2a','3fa7837065c2','7e25786a7540'],
- ['3ff44c9e4ca9','2fad8bf6a051','32093666b0dd','dcae176b5055'],
- ['8569625e4b9f','500f2d5859c2','378401574d3e','c5d7d3257ca3'],
- ['5e0aca8bd856','fce86d136d7a','a8b73643179b','6fdc80743733']
+ ['8fd5948df35d','61016feddaf0','34175ec075fe','a85ab9669296'],
+ ['cedc2f910585','339b30a51953','eb0ebe4e9c9f','0e3fd78300f0'],
+ ['f0fcf3183225','c8af8fb5de97','00bf74415e1f','af337a83110f'],
+ ['ff2c61393e52','bd52ce93c759','5e8bfbd4bd9d','1515101567cf'],
+ ['1f0adaf88b93','28811de40d46','72ed3fd3b228','12ee12ec05b2'],
+ ['aa7e8cbb72ab','6e7082ee62a9','3cc399e1ffb4','713f96507883']
 ]
 test('v90: the same careers as before when the new countries are switched off',()=>{
  assert.equal(g.hub.lands90?.on90??false,false)
