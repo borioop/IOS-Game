@@ -24,15 +24,15 @@ const south=new Set(guests96('S').map(x=>x.id)),north=new Set(guests96('N').map(
 
 test('C2: the guests and the cups as they are written',()=>{
  // 30 clubs of six countries of the south and 16 of seven of the north, after every club with a league.
- /* v96: and four clubs of Norway of 2027 after them, then eleven of the Americas. *//* v96: and ten of Canada for its cup. */assert.equal(clubs90.length,1086);assert.equal(newClubs90.length,1086);assert.equal(south.size,30);assert.equal(north.size,16)
- assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1752);assert.equal(teamData.length,1778)
- assert.deepEqual(Object.values(byLand([...south])),[5,5,5,5,5,5]);assert.deepEqual(byLand([...north]),{Kostaryka:3,Honduras:3,Panama:2,Gwatemala:2,Salwador:2,Jamajka:2,Kanada:2})
+ /* v96: and four clubs of Norway of 2027 after them, then eleven of the Americas. *//* v96: and ten of Canada for its cup. */assert.equal(clubs90.length,1086);assert.equal(newClubs90.length,1086);assert.equal(south.size,30);assert.equal(north.size,26)
+ assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1777);assert.equal([...north].filter(id=>id>1752).join(),'1768,1769,1770,1771,1772,1773,1774,1775,1776,1777');assert.equal(teamData.length,1778)
+ assert.deepEqual(Object.values(byLand([...south])),[5,5,5,5,5,5]);assert.deepEqual(byLand([...north]),{Kostaryka:3,Honduras:3,Panama:2,Gwatemala:2,Salwador:2,Jamajka:2,/* v96: and ten for Canada's cup */Kanada:12})
  for(const id of [...south,...north]){
   assert.ok(!leagues.some(l=>l[3].includes(id)),team(id)+' has no league');assert.ok(!isClub90(id));assert.ok(!lands.includes(landOf(id))||landOf(id)==='Kanada',team(id))
-  const [name,a,b,,power,seats]=clubs90[id-firstClub90];assert.equal(team(id),name);assert.match(a+b,/^#[0-9A-F]{6}#[0-9A-F]{6}$/i);assert.ok(power>=30&&power<=75&&seats>=3000,name)
+  const [name,a,b,,power,seats]=clubs90[id-firstClub90];assert.equal(team(id),name);assert.match(a+b,/^#[0-9A-F]{6}#[0-9A-F]{6}$/i);/* v96: the four regional champions of Canada's cup have small grounds (2000 to 2500) */assert.ok(power>=30&&power<=75&&seats>=(landOf(id)==='Kanada'?2000:3000),name)
  }
  assert.equal(new Set(teamData.map(t=>t[0])).size,teamData.length,'no name twice')
- assert.deepEqual(conts.map(c=>c.name),[MAIN,SECOND,SUPER,NORTH]);assert.deepEqual(cups90.slice(-4),conts,'after the cups of the countries')
+ assert.deepEqual(conts.map(c=>c.name),[MAIN,SECOND,SUPER,NORTH]);/* v96: and Canada's own cup after them */assert.deepEqual(cups90.slice(-5,-1),conts,'after the cups of the countries');assert.equal(cups90.at(-1).name,'Puchar Kanady')
  assert.deepEqual(codes96('S'),{BR:18,AR:19,CO:22,CL:23});assert.deepEqual(codes96('N'),{US:20,MX:21})
  const m=cup(MAIN),s=cup(SECOND),u=cup(SUPER),n=cup(NORTH)
  assert.deepEqual([m.pool,m.play,m.legs,m.places,m.guests,m.year,m.tier],[{groups:8,size:4,rounds:6,take:2},[16,8,4,2],[2,2,2,1],{BR:7,AR:6,CO:3,CL:3},13,1,1])
@@ -119,7 +119,7 @@ function look(w,e,at){
   // Five wait: the best of the countries with leagues and the best guest. The other 22 play the first round.
   const byes=e.ids.slice(-5),first=e.games.slice(0,11);// Audit B2: who waits by the rules of 2027: a champion of Mexico, the play-off winner of the USA, the best of Central America, the best of the Caribbean and one more of the two leagues.
   assert.equal(count(byes,id=>north.has(id)),2,at);assert.ok(byes.some(id=>landOf(id)==='Meksyk')&&byes.some(id=>['USA','Kanada'].includes(landOf(id)))&&byes.some(id=>landOf(id)==='Jamajka'),at)
-  assert.equal(count(e.ids,id=>landOf(id)==='Meksyk')+count(e.ids,id=>['USA'].includes(landOf(id)))+count(e.ids,id=>landOf(id)==='Kanada'),18,at);assert.equal(count(e.ids,id=>landOf(id)==='Kanada'&&north.has(id)),2,at);assert.equal(count(e.ids,id=>landOf(id)==='Jamajka'),2,at);assert.equal(count(e.ids,id=>north.has(id)),11,at)
+  assert.equal(count(e.ids,id=>landOf(id)==='Meksyk')+count(e.ids,id=>['USA'].includes(landOf(id)))+count(e.ids,id=>landOf(id)==='Kanada'),18,at);/* v96: Canada's three seats: the winner of its cup first, then its own clubs; the winner may be one of them (three) or a club of the league of the USA (two). */assert.ok([2,3].includes(count(e.ids,id=>landOf(id)==='Kanada'&&north.has(id))),at);assert.equal(count(e.ids,id=>landOf(id)==='Jamajka'),2,at);assert.ok([11,12].includes(count(e.ids,id=>north.has(id))),at)
   for(const x of first)for(const id of x.slice(0,2))assert.ok(!byes.includes(id),at+' '+team(id)+' waits')
   if(e.round>2)for(const id of byes)assert.ok(e.games.slice(22,30).some(x=>x.includes(id)),at+' '+team(id)+' comes in with the last sixteen')
  }
@@ -292,7 +292,9 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // The summer cup of both northern leagues and the super cups of the south (v96, group 3) moved them again: US 31, US 9, BR 28.
 // The real eighteen of 2027 in the first summer cup, its knock-out on neutral ground and its winner's bye (v96, group 3
 // fixes) moved the two of the USA: US 1 and US 4.
-const inside=[['US',1,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',4,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',28,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
+// Canada's own cup (its ten clubs and its winner in the cup of the north) and Chile's super cup in one town moved all three:
+// US 2, US 11 and BR 57 (of 58 seeds from Brazil only 57 and 58 still reach a holder).
+const inside=[['US',2,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',11,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',57,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{
