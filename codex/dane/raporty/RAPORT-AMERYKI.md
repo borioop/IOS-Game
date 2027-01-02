@@ -47,7 +47,7 @@ Przy okazji: gablota pokazywała miskę zamiast własnego zdjęcia, gdy puchar l
 
 **Sprawdzenia:** wszystkie testy lig (11 plików, 150 testów) zielone; pełny zestaw 791 testów zielony. Testy w przeglądarce: lands95, 96b, 96d, 96e, 96f, peak96, shop96 przechodzą. release86 i release87 nie otwierają tu strony career.html (79 MB) — tak samo zamyka się stara wersja sprzed tej pracy, więc to ograniczenie tej maszyny; trzeba je puścić na GitHubie. Świat 2 bez zmian (f51272e149f0 / 3ab8754dfb88 / 3c30ded229d9). iCloud: trzy najcięższe kariery zajmują 75,8 % miejsca (limit 78 %). Waga strony: limit w teście bez zmian (+0), index.html urósł o 4 tys. znaków.
 
-Zdjęcie gabloty: (plik roboczy poprzedniej sesji, niedostępny) Trofea zdobyte w jednym kraju mają własne zdjęcia (puchar ligi Chile, Wielki Puchar Południa, Wielki Puchar Północy). Puchar kraju z 5 krajów i superpuchar z 4 mają zdjęcia wspólne. Kafelek „undefined” wziął się z mojej sztucznej kariery, nie z gry.
+Zdjęcie gabloty: (plik roboczy poprzedniej sesji) Trofea zdobyte w jednym kraju mają własne zdjęcia (puchar ligi Chile, Wielki Puchar Południa, Wielki Puchar Północy). Puchar kraju z 5 krajów i superpuchar z 4 mają zdjęcia wspólne. Kafelek „undefined” wziął się z mojej sztucznej kariery, nie z gry.
 
 Przy okazji zauważone (poza zakresem): Chile 3, lista strefy północnej nadal wymienia Lo Barnechea i San Joaquín, choć grupa 1 zastąpiła te kluby przez Buin i Quintero. Przydział do stref trzeba sprawdzić.
 
@@ -59,7 +59,7 @@ Przy okazji zauważone (poza zakresem): Chile 3, lista strefy północnej nadal 
 | Było | Jest | Źródło |
 |---|---|---|
 | W „Do zdobycia” jedna statuetka miała podpis „UNDEFINED”. Powód: kariera bez kadry nie miała strefy kontynentu. | Strefa domyślna to Europa. Test sprawdza, że w żadnym z 10 języków żaden podpis nie jest pusty ani „undefined”. | decyzja właściciela |
-| Puchar kraju zdobyty w pięciu krajach był jedną statuetką ze wspólnym zdjęciem. | Osobna statuetka dla każdego kraju w pucharach kraju, pucharach ligi i superpucharach, każda z własnym zdjęciem, licznikiem „× n” oraz sezonem i klubem. Zrzut: `(plik roboczy poprzedniej sesji, niedostępny)` | decyzja właściciela |
+| Puchar kraju zdobyty w pięciu krajach był jedną statuetką ze wspólnym zdjęciem. | Osobna statuetka dla każdego kraju w pucharach kraju, pucharach ligi i superpucharach, każda z własnym zdjęciem, licznikiem „× n” oraz sezonem i klubem. Zrzut: `(plik roboczy poprzedniej sesji)` | decyzja właściciela |
 
 ### Nowe rozgrywki
 | Było | Jest | Źródło |
@@ -119,3 +119,33 @@ Przy okazji zauważone (poza zakresem): Chile 3, lista strefy północnej nadal 
 3. **Argentyna L2, 36 meczów**: gra ma L2 jako dwie osobne ligi (strefy). Dwa mecze międzystrefowe wymagają połączenia ich w jedną ligę ze strefami, a to zmienia numery lig w zapisach. Potrzebna decyzja: tylko nowe kariery, z mapowaniem starych zapisów.
 4. **Kolumbia L2 (16 kolejek) i Meksyk L3 (2 grupy po 9)**: drugiego źródła nie znalazłem, więc bez zmian.
 5. **iCloud**: nie mierzyłem ponownie. Doszło 10 klubów-gości (ze składami) i jeden puchar na sezon. Ostatni pomiar: 74,6 %.
+
+## Mistrzostwa stanowe Brazylii (commit 2ef830a)
+
+**Zrobione:** siedem stanów w formie z 2027 roku:
+- São Paulo: 16 klubów w koszykach;
+- Rio de Janeiro, Minas Gerais i Paraná: po 6 klubów w grupach krzyżowych;
+- Santa Catarina i Paraíba: po 10 klubów, każdy z każdym;
+- Goiás: 12 klubów w trzech grupach.
+
+Dodałem 48 małych klubów z prawdziwych miast. Ich zawodnicy mają brazylijskie imiona, a siła klubów wynosi od 30 w górę. Finały grają się na stadionie jednego z finalistów. W zapisie zostaje w całości tylko stan gracza. Z pozostałych stanów zostaje tylko finał, a składy gości są usuwane po turnieju.
+
+**Uproszczenia:**
+- półfinały rozgrywane są między grupami;
+- ćwierćfinały w MG i PR grają się wewnątrz grupy;
+- formy finałów w SP i SC oraz dwumecze w półfinałach GO wyprowadziłem z dostępnych informacji, nie z regulaminu;
+- przez lato przechowywany jest tylko stan gracza;
+- listę klubów RJ wziąłem z jednego źródła.
+
+**Otwarte:**
+- pozostałe stany (BA, PE, MA, DF, AL, CE, PA, RS, AM, MT, RN);
+- brakuje grafik `t52-stanowe-*.webp` (7 plików); do czasu ich dodania gra pokazuje zwykły puchar;
+- wygląd bramkarzy skupia się na kilku karnacjach: w jednym sezonie 24 bramkarzy dało tylko 21 różnych twarzy;
+- w teście reklam kariery z reklamami awansowały wcześniej w 5 z 6 par, średnio o 0,83 sezonu. Trzeba to sprawdzić.
+
+**Pomiary:**
+- zapis po 20 sezonach (gzip): Brazylia 347 034 B (wcześniej 344 073), Anglia 344 801 B, Polska 355 163 B;
+- limit iCloud, czyli trzy kariery × 0,85, nie jest przekroczony;
+- strona gry ma 4 202 693 B, z czego ten etap to około 7,7 tys. znaków.
+
+**Następna paczka:** 2. liga Argentyny z 36 kolejkami (przeniesiona przez właściciela).

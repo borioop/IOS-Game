@@ -1,7 +1,7 @@
 # Handover from Claude — map of everything
 
 Written on 2 January 2027 for the next agent (Codex) taking over league stages 4 and 5.
-Rules of work: `../AGENTS.md`. The task: `PROMPT-ETAP-4-5.md`.
+Rules of work: `../AGENTS.md`. The task: `PROMPT.md`.
 
 ## Where the project stands
 
@@ -10,14 +10,13 @@ Rules of work: `../AGENTS.md`. The task: `PROMPT-ETAP-4-5.md`.
 | Stage 0–1 (engine, Netherlands, Scotland) | in the game |
 | Stage 2 (10 more European countries, European cup berths for 18 countries) | in the game |
 | Europe checked against official rules (play-offs, super cups, cup calendars, 2027 line-ups) | in the game, see `dane/raporty/RAPORT-EUROPA.md` |
-| Stage 3 (Brazil, Argentina, USA+Canada, Mexico, Colombia, Chile, continental cups, summer cup, Canada's cup, super cups, southern qualifying) | in the game; last items (Brazil state championships, Argentina L2 36 rounds) being finished by Claude — wait for a commit "stage 3 closed" |
+| Stage 3 (Brazil, Argentina, USA+Canada, Mexico, Colombia, Chile, continental cups, summer cup, Canada's cup, super cups, southern qualifying, 7 Brazilian state championships) | in the game, shipped in package 96 (commit 564467a). Left: Argentina L2 with 36 rounds, 11 more Brazilian states, open items in `dane/raporty/RAPORT-AMERYKI.md` |
 | Stage 4 (Asia + Australia) | researched and verified, NOT built — your task |
 | Stage 5 (world club tournaments, Africa/Oceania clubs) | planned, NOT built — your task |
 | After stages 4–5 | weather/temperature per country and season; transfer review (club budgets, 5 offers per window, one "absurd money" offer from a rich non-European league, no earnings forecasts) — not started |
 
-Also in progress on Claude's side (do not duplicate): a new bottom-bar tab "Życie" (switch
-Relacje | Prywatne | Styl życia), package 96 to TestFlight, moving the iCloud save out of the 1 MB
-key-value store (`dane/raporty/PLAN-ZAPIS.md`).
+Package 96 also brought the bottom-bar tab "Życie" (switch Relacje | Prywatne | Styl życia, code in
+hub.mjs/hub.template, test life96). Claude has finished; everything below is now yours.
 
 ## Files in `codex/`
 

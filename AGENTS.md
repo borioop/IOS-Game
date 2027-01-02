@@ -1,7 +1,7 @@
 # One Touch — instructions for coding agents
 
 This file is read automatically by Codex and other agents. The task for the current agent is in
-`codex/PROMPT-ETAP-4-5.md`. Everything the previous agent (Claude) learned is in `codex/` — read
+`codex/PROMPT.md`. Everything the previous agent (Claude) learned is in `codex/` — read
 `codex/README.md` first.
 
 ## The project in one paragraph
@@ -15,9 +15,9 @@ closed test. The owner is NOT a programmer, writes in Polish, uses Windows (no M
 
 ## Working rules
 
-- Work on your own branch (see the prompt). Never force-push, never rewrite history, never push to
-  `claude/exciting-darwin-yw845j` or `main` unless the owner says so. Merge that branch into yours
-  often (`git fetch origin claude/exciting-darwin-yw845j && git merge --no-edit FETCH_HEAD`).
+- Work on the branch `claude/exciting-darwin-yw845j` (the previous agent has finished and handed it over;
+  package 96 was built from commit 564467a). Never force-push, never rewrite history, never push to `main`.
+  If a push is rejected: `git fetch origin claude/exciting-darwin-yw845j && git merge --no-edit FETCH_HEAD`.
 - Commit after every green step; every commit message ends with `[skip ci]` unless you want the
   GitHub browser checks to run (see "GitHub checks").
 - The repository is PUBLIC. Never commit e-mail addresses, personal data of the owner or testers,
