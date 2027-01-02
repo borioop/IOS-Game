@@ -282,7 +282,7 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // plays a group of the second cup; US 2 plays the cup of the north to its final; BR 18 with the highest skill joins
 // a holder and plays the two matches of the winners and a group of the main cup.
 // Europe by the book (v96) takes other random numbers in its draws, so the courses moved once more: US 5, US 24 and BR 3.
-const inside=[['US',5,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',24,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',3,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
+const inside=[['US',5,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',24,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',3,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {rookie,sign,settle,resume,setup,duties,activity} from './career.mjs'
 import {countries,teams,leagues,europe,nationGroups} from './season26.mjs'
 import {pairs,nations,overall,upcoming,division,accept,standings,requestMove,leaders,team,athlete,book91} from './world.mjs'
-import {leagues as leagues90,bars90,cups90,homeLeague90,rounds90,rules90} from './lands90.mjs'
+import {leagues as leagues90,bars90,cups90,homeLeague90,rounds90,rules90,supers96} from './lands90.mjs'
 import {teamData} from './world.mjs'
 import {shopPanel,shopAction} from './shop.mjs'
 function player(nationality=0){
@@ -63,7 +63,8 @@ test('winter transfer cannot replay the first half, even after reloading',()=>{
   assert.equal(c.ties[0],44)
   while(!c.world.market){match(c);if(!c.world.market)resume(c)}
   const w=c.world
-  assert.ok(w.events.slice(0,21).every(t=>t.round===t.ids.length-1))
+  // v96: England plays through Christmas, so more than half of its rounds are behind it at the winter window.
+  assert.ok(w.events.slice(0,21).every((t,i)=>t.round===(rules90[i]?.weeks?.autumn??t.ids.length-1)))
   assert.ok(teamData[w.market.offers[0].id][3]!=='Polska')
   assert.ok(accept(c,0));assert.equal(accept(c,1),false)
   c=JSON.parse(JSON.stringify(c));resume(c)
@@ -73,7 +74,7 @@ test('winter transfer cannot replay the first half, even after reloading',()=>{
   assert.equal(c.week,half)
   assert.ok(upcoming(c).date>230)
   season(c)
-  assert.equal(c.history.filter(h=>h.kind==='league').length,17+all-half)
+  assert.equal(c.history.filter(h=>h.kind==='league').length,(rules90[0]?.weeks?.autumn??17)+all-half)
 })
 test('loan returns after summer and preserves parent club',()=>{
   const c=player()
@@ -92,8 +93,10 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
   assert.ok(!c.archive.at(-1).honors.some(h=>['Gracz świata','Kryształowa Piłka','Kryształowy But'].includes(h)))
   // v90: three more for the Netherlands and Scotland, with a club from above and two-legged ties.
   const all=w.events.filter(t=>t.kind==='playoff'),playoffs=all.filter(t=>!t.bar90)
-  assert.equal(all.length,15+bars90.length)
-  assert.equal(playoffs.length,15)
+  // v96: the fifteen play-offs of the first six countries are played by their real rules now, as the others
+  // (lands96h.test.mjs has their forms).
+  assert.equal(all.length,bars90.length)
+  assert.equal(playoffs.length,0)
   for(const t of all.filter(t=>t.bar90)){
     // Stage 3 B1: the champion of both tournaments has nobody to meet in the final for promotion.
     if(t.walk96){assert.equal(t.games.length,0);assert.equal(new Set(t.ids).size,1);assert.equal(t.winner,t.ids[0])}
@@ -109,7 +112,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(above.filter(d=>w.next[d].includes(t.winner)).length===1&&!w.next[t.d].includes(t.winner),t.name)
     }
   }
-  assert.equal(playoffs.filter(t=>t.four).length,6)
+  assert.equal(playoffs.filter(t=>t.four).length,0)
   for(const p of playoffs){
     assert.equal(p.games.length,p.four?3:1)
     if(p.four){
@@ -118,7 +121,7 @@ test('promotion, relegation, play-offs, tables, changes to squads and prizes',()
       assert.ok(!w.next[p.d].includes(p.winner))
     }
   }
-  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,7+cups90.filter(x=>!x.pool&&!x.byes).length)
+  assert.equal(w.events.filter(t=>t.kind==='cup'&&t.games.length===t.ids.length-1+(t.legs95||[]).reduce((n,k,i)=>n+(k===2?2**(t.legs95.length-1-i):0),0)).length,/* v96: twelve super cups of the countries and the one of Europe, which the first season has now too. */7+cups90.filter(x=>!x.pool&&!x.byes).length+supers96.length+1)
   // Stage 3 C2: the cup of the north is no full ladder. Five of its 27 clubs wait in the 1/8, so it has 11 ties in
   // round one, then 8, 4 and 2 of two legs and a final of one match: 51 matches, which the count above cannot see.
   const north=w.events.filter(t=>t.byes96);assert.equal(north.length,1);assert.equal(north[0].ids.length,27);assert.equal(north[0].games.length,2*(11+8+4+2)+1);assert.ok(north[0].winner!=null)

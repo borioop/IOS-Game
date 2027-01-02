@@ -7,6 +7,7 @@ import {chooseStory} from './stories.mjs'
 import {final88,arena88,cities88} from './finals88.mjs'
 import {ground50} from './side50.mjs'
 import {seats88} from './finals88.mjs'
+import {cups90,semis96} from './lands90.mjs'
 import {host83} from './tour83.mjs'
 import {roundJoy39,pickJoy39,joys39} from './joy39.mjs'
 import {ahead63} from './last63.mjs'
@@ -31,7 +32,9 @@ test('v88: every club final is on neutral ground, no other club match is',()=>{
  // Stage 3 C2: with the cups of the continent the ninth career moves to Argentina (its finals are neutral too, and
  // cities88 now holds the towns of the title finals). The fifth one is in England: league cup, cup, Liga Elity.
  // Stage 3 audit (calendar of the year leagues, cups of 2027): the courses moved; the sixth career has all of it now.
- strong(3,6,2,(c,f,g)=>{
+ // v96 (Europe by the book): the sixth career is in the USA now, whose finals have a host; the third one plays in
+ // England: super cup, league cup, cup, Liga Elity and the super cup of Europe.
+ strong(3,3,2,(c,f,g)=>{
   if(f.national){
    if(!f.t.real83||!g.neutral50)return
    // A tournament abroad: the ground is in the country of the hosts, never one of the two teams.
@@ -40,7 +43,10 @@ test('v88: every club final is on neutral ground, no other club match is',()=>{
    assert.equal(g.arena88.city,v.city);assert.ok(v.capacity>0);assert.equal(g.capacity,v.capacity)
    return
   }
-  const last=f.stage==='Finał'||f.stage==='Finał o awans'&&/Angielska/.test(f.t.name)
+  // v96: the courses moved to a career with a cup final in the USA, which is played at a finalist's ground (lands96d.test.mjs), as the title final of its league is.
+  const last=(f.stage==='Finał'||f.stage==='Finał o awans'&&/Angielska/.test(f.t.name))&&!cups90.find(x=>x.name===f.t.name)?.home&&!/Amerykańska/.test(f.t.name)
+  // v96: the semi-finals of the cup of England are on neutral ground too.
+  if(f.stage==='1/2'&&semis96.includes(f.t.name)){assert.equal(ground50(f),'neutral');assert.ok(g.arena88&&g.neutral50);return}
   assert.equal(ground50(f)==='neutral',last,f.t.name+' '+f.stage)
   assert.equal(!!g.arena88,last)
   if(!last)return
