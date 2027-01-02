@@ -69,7 +69,9 @@ export function keep94([,shelf,,price,,does]){
 }
 export const goods68=[...first68,...goods74,...goods92].map(g=>[...g.slice(0,5),keep94(g),...g.slice(6)])
 // Lasting effects say when they work, a gesture says what it gives at once.
-const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['squad',n=>'Drużyna +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
+// v96: a lasting effect is a share of the road to its limit, so the card says the share.
+const names96={rest:'Energia po meczu',appeal:'Atrakcyjność dla sponsorów',win:'Morale po wygranej',loss:'Morale po porażce',cheer:'Kibice po wygranej',squad:'Drużyna po wygranej',drill:'Punkty z treningu'}
+const words=[...Object.entries(names96).map(([k,name])=>[k,n=>name+' · udział '+part96(k,n)+'%']),
  ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]
 const say94=(does,on)=>words.filter(([k])=>does[k]&&on(k)).map(([k,say])=>say(does[k])).join(' • ')
 export const text68=does=>say94(does,()=>true)
@@ -79,7 +81,55 @@ export const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]==
 export const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
 // v74: with so many things the lasting ones stop adding up at some point.
 export const most74={appeal:30,win:8,loss:8,cheer:5,squad:4,drill:15}
-export const gain74=(life,what)=>Math.min(most74[what],sum68(life,what))
+// v96: the limit is reached with the last thing that gives the effect, not with the first
+// few. Every thing is a share of the road: its old number against the sum of all of them.
+// Counted in thousandths of a point, so every thing moves the number.
+const step96=(most,have,all)=>have>0?Math.max(1,Math.floor(1000*most*Math.min(have,all)/all)):0
+const sums96=Object.fromEntries(lasting94.map(k=>[k,goods68.reduce((n,g)=>n+(g[5][k]||0),0)]))
+// Rest: a roof and a bike are the base, as they were. The houses and cars of the two series
+// (8 + 8 steps), the spa (3) and every thing with rest share the other points of the limit.
+export const rest96={most:16,roof:10,all:sums96.rest+19}
+export const all96=what=>what==='rest'?rest96.all:sums96[what]
+export const part96=(what,n)=>Math.max(1,Math.round(100*n/all96(what)))
+const roof96=l=>(l.bike?2:0)+(l.flat?8:l.home?6:0)
+// What the player has of the road to the limit of rest. Unpaid upkeep takes houses and cars out.
+export const road96=(l,owes)=>(owes?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)
+const fresh96=(l,what)=>what==='rest'||what==='bare'?1000*roof96(l)+step96(rest96.most-rest96.roof,road96(l,what==='bare'),rest96.all):step96(most74[what],sum68(l,what),sums96[what])
+// A career from before v96 keeps what it had: the old sums are its floor until the new
+// count passes them. `f96` is 0 in a career that never had more, so it is counted once.
+const old96=(l,what)=>what==='rest'||what==='bare'?Math.min(rest96.most,road96(l,what==='bare')+roof96(l)):Math.min(most74[what],sum68(l,what))
+export function floor96(life){
+ if(!life||life.f96!==undefined)return life?.f96||null
+ const f={}
+ for(const what of [...Object.keys(most74),'rest','bare']){const was=old96(life,what);if(1000*was>fresh96(life,what))f[what]=was}
+ return (life.f96=Object.keys(f).length?f:0)||null
+}
+const exact96=(life,what)=>life?Math.max(1000*(floor96(life)?.[what]||0),fresh96(life,what)):0
+export const gain74=(life,what)=>exact96(life,what)/1000
+// Rest at home after a match; `owes`: the upkeep of houses and cars waits.
+export const rest74=(life,owes)=>exact96(life,owes?'bare':'rest')/1000
+// What a match really gives: whole points, and the rest of a point waits in the shop for
+// the next match, so a shelf worth 0,4 of a point gives a point in two matches out of five.
+export function take96(shop,what,owes){
+ const all=exact96(shop.life,what==='rest'&&owes?'bare':what)+(shop.c96?.[what]||0),left=all%1000
+ if(left)(shop.c96??={})[what]=left
+ else if(shop.c96){delete shop.c96[what];if(!Object.keys(shop.c96).length)delete shop.c96}
+ return (all-left)/1000
+}
+// How far the road to a limit is walked, in percent, for the bar of the shelf: exact for the
+// width, and a whole number to read, which is 100 only at the end and 0 only at the start.
+export function walk96(life,what,owes){
+ const road=Math.min(1,(what==='rest'?road96(life||{},owes):sum68(life,what))/all96(what))
+ const n=100*(what==='rest'?road:Math.max(road,gain74(life,what)/most74[what]))
+ return [Math.round(n*100)/100,n>=100?100:n>0?Math.min(99,Math.max(1,Math.round(n))):0]
+}
+// The number on the shelf, with one place after the comma: +10,4 of +16. Never the limit before the end.
+export function show96(n,most=Infinity){
+ let t=Math.round(n*10)
+ if(n>0&&!t)t=1
+ if(n<most&&t>=most*10)t=most*10-1
+ return '+'+String(t/10).replace('.',',')
+}
 // What a gesture changes on the day it is bought.
 export function give68(c,does){
  const cap=n=>Math.min(100,Math.max(0,Math.round(n))),k=c.kin37

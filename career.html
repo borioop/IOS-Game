@@ -477,7 +477,7 @@ main>section{min-width:0;width:100%}
 .own93 i{position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--lime) var(--n),#24406b 0)}
 /* v95: every lasting benefit of a shelf, the levels of the legacy, morale and notices */
 .uses95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#1b3a63;padding-top:1px}.uses95>small{grid-column:1/-1;background:#0b2344;padding:7px 12px 3px;font:14px B;text-transform:uppercase;color:#9fb9d8}
-.uses95 .use94{flex-direction:column;justify-content:center;gap:1px;padding:6px 12px 7px;line-height:1.2;min-width:0}.uses95 .use94 b{font-size:15px}.uses95 .use94:nth-child(2):nth-last-child(odd){grid-column:1/-1}.uses95 .full95 b:after{content:' ✓'}
+.use94{position:relative}.uses95>small{display:flex;justify-content:space-between;gap:8px}.uses95 em{font-style:normal;color:#9fb9d8}.uses95 .use94 b{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.uses95 .use94 b em{font:13px B}.uses95 .full95 b:after{content:none}.uses95 .full95 b em:after{content:' ✓'}.walk96{position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--lime) var(--n),#24406b 0)}.uses95 .use94{flex-direction:column;justify-content:center;gap:1px;padding:6px 12px 9px;line-height:1.2;min-width:0}.uses95 .use94 b{font-size:15px}.uses95 .use94:nth-child(2):nth-last-child(odd){grid-column:1/-1}.uses95 .full95 b:after{content:' ✓'}
 .level95{display:flex;gap:3px;margin-top:7px;max-width:190px}.level95 b{flex:1;height:7px;border-radius:2px;background:#ffffff3d}.level95 b.on{background:var(--lime)}
 .mood95{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 8px}.mood95 strong{font:34px/1 B;color:#fff}.mood95 strong small{font-size:16px;color:#c6daef}.mood95 b{font:22px/1 B;color:#fff}.mood95 .high,.move95 b{color:var(--lime)!important}.mood95 .low,.down95 b{color:#ff9d8a!important}
 .scale95{position:relative;height:10px;border-radius:5px;margin-bottom:8px;background:linear-gradient(90deg,#8a3b36 0 40%,#2d568c 40% 70%,#5d7d1f 70%)}.scale95 i{position:absolute;top:-4px;left:clamp(3px,var(--n),calc(100% - 3px));width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #07142b}
@@ -5729,7 +5729,8 @@ function keep94([,shelf,,price,,does]){
  return {[what]:what==='appeal'?n+1:n,...does}
 }
 const goods68=[...first68,...goods74,...goods92].map(g=>[...g.slice(0,5),keep94(g),...g.slice(6)])
-const words=[['rest',n=>'Energia po meczu +'+n],['appeal',n=>'Atrakcyjność dla sponsorów +'+n],['win',n=>'Morale +'+n+' po wygranej'],['loss',n=>'Morale +'+n+' po porażce'],['cheer',n=>'Kibice +'+n+' po wygranej'],['squad',n=>'Drużyna +'+n+' po wygranej'],['drill',n=>'Punkty z treningu +'+n+'%'],
+const names96={rest:'Energia po meczu',appeal:'Atrakcyjność dla sponsorów',win:'Morale po wygranej',loss:'Morale po porażce',cheer:'Kibice po wygranej',squad:'Drużyna po wygranej',drill:'Punkty z treningu'}
+const words=[...Object.entries(names96).map(([k,name])=>[k,n=>name+' · udział '+part96(k,n)+'%']),
  ['family',n=>'Rodzina +'+n],['friend',n=>'Igor +'+n],['love',n=>'Partnerka +'+n],['team',n=>'Drużyna +'+n],['fans',n=>'Kibice +'+n],['mood',n=>'Morale +'+n],['brand',n=>'Sponsorzy +'+n],['coach',n=>'Trener +'+n]]
 const say94=(does,on)=>words.filter(([k])=>does[k]&&on(k)).map(([k,say])=>say(does[k])).join(' • ')
 const text68=does=>say94(does,()=>true)
@@ -5737,7 +5738,41 @@ const parts94=does=>[['Na stałe',say94(does,k=>lasting94.includes(k))],['Od raz
 const has68=(life,shelf)=>goods68.filter(g=>life?.[g[0]]&&(!shelf||g[1]===shelf))
 const sum68=(life,what,shelves)=>goods68.reduce((n,g)=>n+(life?.[g[0]]&&(!shelves||shelves.includes(g[1]))?g[5][what]||0:0),0)
 const most74={appeal:30,win:8,loss:8,cheer:5,squad:4,drill:15}
-const gain74=(life,what)=>Math.min(most74[what],sum68(life,what))
+const step96=(most,have,all)=>have>0?Math.max(1,Math.floor(1000*most*Math.min(have,all)/all)):0
+const sums96=Object.fromEntries(lasting94.map(k=>[k,goods68.reduce((n,g)=>n+(g[5][k]||0),0)]))
+const rest96={most:16,roof:10,all:sums96.rest+19}
+const all96=what=>what==='rest'?rest96.all:sums96[what]
+const part96=(what,n)=>Math.max(1,Math.round(100*n/all96(what)))
+const roof96=l=>(l.bike?2:0)+(l.flat?8:l.home?6:0)
+const road96=(l,owes)=>(owes?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)
+const fresh96=(l,what)=>what==='rest'||what==='bare'?1000*roof96(l)+step96(rest96.most-rest96.roof,road96(l,what==='bare'),rest96.all):step96(most74[what],sum68(l,what),sums96[what])
+const old96=(l,what)=>what==='rest'||what==='bare'?Math.min(rest96.most,road96(l,what==='bare')+roof96(l)):Math.min(most74[what],sum68(l,what))
+function floor96(life){
+ if(!life||life.f96!==undefined)return life?.f96||null
+ const f={}
+ for(const what of [...Object.keys(most74),'rest','bare']){const was=old96(life,what);if(1000*was>fresh96(life,what))f[what]=was}
+ return (life.f96=Object.keys(f).length?f:0)||null
+}
+const exact96=(life,what)=>life?Math.max(1000*(floor96(life)?.[what]||0),fresh96(life,what)):0
+const gain74=(life,what)=>exact96(life,what)/1000
+const rest74=(life,owes)=>exact96(life,owes?'bare':'rest')/1000
+function take96(shop,what,owes){
+ const all=exact96(shop.life,what==='rest'&&owes?'bare':what)+(shop.c96?.[what]||0),left=all%1000
+ if(left)(shop.c96??={})[what]=left
+ else if(shop.c96){delete shop.c96[what];if(!Object.keys(shop.c96).length)delete shop.c96}
+ return (all-left)/1000
+}
+function walk96(life,what,owes){
+ const road=Math.min(1,(what==='rest'?road96(life||{},owes):sum68(life,what))/all96(what))
+ const n=100*(what==='rest'?road:Math.max(road,gain74(life,what)/most74[what]))
+ return [Math.round(n*100)/100,n>=100?100:n>0?Math.min(99,Math.max(1,Math.round(n))):0]
+}
+function show96(n,most=Infinity){
+ let t=Math.round(n*10)
+ if(n>0&&!t)t=1
+ if(n<most&&t>=most*10)t=most*10-1
+ return '+'+String(t/10).replace('.',',')
+}
 function give68(c,does){
  const cap=n=>Math.min(100,Math.max(0,Math.round(n))),k=c.kin37
  if(does.mood)c.morale=cap(c.morale+does.mood)
@@ -5745,7 +5780,7 @@ function give68(c,does){
  if(k)for(const who of ['family','friend'])if(does[who])k[who]=cap(k[who]+does[who])
 }
 
-return {lasting94,keep94,goods68,text68,parts94,has68,sum68,most74,gain74,give68}
+return {lasting94,keep94,goods68,text68,parts94,has68,sum68,most74,rest96,all96,part96,road96,floor96,gain74,rest74,take96,walk96,show96,give68}
 })();
 modules.legacy95=(()=>{
 const top83=10
@@ -5797,7 +5832,7 @@ const {art36} = modules.panorama;
 const {comfort54,joy54} = modules.risk54;
 const {sponsors93,goals93,season93,first93,stay93,newDeals93} = modules.sponsors93;
 const {legacy95,top83,gain95,rows95,uses95} = modules.legacy95;
-const {goods68,text68,parts94,has68,sum68,give68,gain74,most74} = modules.goods68;
+const {goods68,text68,parts94,has68,give68,gain74,most74,rest74,take96,walk96,show96,part96,floor96} = modules.goods68;
 function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -5883,6 +5918,7 @@ function owned94(c,shelf){
   const l=c.shop?.life||{}
   return (shelf==='base'?base35.filter(([key])=>l[key]).length:l[shelf]||0)+(early94[shelf]||[]).filter(key=>l[key]).length+has68(l,shelf).length
 }
+const share96='Udział na karcie to część drogi do limitu, którą daje rzecz. Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt. Pasek pokazuje, ile drogi już za tobą.'
 const shelves93=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo']
 function shelf93(c,title,rows){
   if(!shelves93.includes(title))return null
@@ -5895,11 +5931,11 @@ const gains94=[['rest','Energia po meczu'],['appeal','Atrakcyjność dla sponsor
 const sold95=Object.fromEntries(Object.values(shelf95).map(key=>[key,gains94.filter(([what])=>what===main94[key]||goods68.some(g=>g[1]===key&&g[5][what])).sort((a,b)=>(b[0]===main94[key])-(a[0]===main94[key]))]))
 const gain94=(c,key)=>{
   const now=key==='rest'?homeRest54(c):gain74(c.shop?.life,key),all=key==='rest'?comfort54:most74[key],sign=key==='drill'?'%':''
-  return ['+'+now+sign,'+'+all+sign]
+  return [show96(now,all)+sign,'+'+all+sign,...(now>=all?[100,100]:walk96(c.shop?.life,key,!!c.shop?.arrears35))]
 }
 const uses94=(c,title)=>{
   const list=sold95[shelf95[title]]?.map(([key,label])=>[label,...gain94(c,key)])
-  return list?'<div class="uses95"><small>Masz / limit</small>'+list.map(([label,now,all])=>'<div class="use94'+(now===all?' full95':'')+'"><span>'+label+'</span> <b>'+now+' / '+all+'</b></div>').join('')+'</div>':''
+  return list?'<div class="uses95"><small>Masz / limit <em>Droga do limitu</em></small>'+list.map(([label,now,all,walk,read])=>'<div class="use94'+(now===all?' full95':'')+'"><span>'+label+'</span> <b>'+now+' / '+all+' <em>'+read+'%</em></b><i class="walk96" style="--n:'+walk+'%" aria-hidden="true"></i></div>').join('')+'</div>':''
 }
 const own93=x=>{
   if(!x)return ''
@@ -5969,7 +6005,7 @@ function sponsorFee(c,base){
 }
 const base35=[
   ['gym35','Siłownia domowa',600,3,'Umiejętności słabną dopiero po 18 meczach bez treningu, nie po 12'],
-  ['spa35','Gabinet odnowy',1500,5,'Energia +3 po meczu'],
+  ['spa35','Gabinet odnowy',1500,5,'Energia po meczu · udział '+part96('rest',3)+'%'],
   ['pitch35','Boisko treningowe',4000,7,'Punkty z treningu +10%'],
   ['video35','Analityk wideo',9000,9,'Doświadczenie z meczów +20%']
 ]
@@ -5982,10 +6018,11 @@ function upkeep35(c){
   return owned.reduce((sum,price)=>sum+keep35(price),0)
 }
 const cap=n=>Math.min(100,Math.max(0,n))
-const blank=()=>({wear:0,pairs:{},life:{},staff:{},deals:{}})
+const blank=()=>({wear:0,pairs:{},life:{f96:0},staff:{},deals:{}})
 const bag=c=>{
   if(!c.shop)return blank()
   for(const [key,empty] of Object.entries(blank()))c.shop[key]??=empty
+  floor96(c.shop.life)
   return c.shop
 }
 
@@ -6060,7 +6097,7 @@ function catalog(c){
   rows.sort((a,b)=>pair95(a)-pair95(b)||(pair95(a)?a.price-b.price:0))
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.')
-  const appeal=appeal54(c)+(style?.appeal||0)+gain95(s.life,'appeal')+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
+  const appeal=appeal54(c)+(style?.appeal||0)+gain95(s.life,'appeal')+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+Math.floor(gain74(s.life,'appeal'))
   groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
   const news93=newDeals93(c)
   sponsors.forEach(([name,min,pay],i)=>{
@@ -6118,7 +6155,7 @@ function catalog(c){
   const byPrice95=(a,b)=>done(a)-done(b)||a.price-b.price
   for(const [key,title,items] of collections){
     const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
-    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' Atrakcyjność z rzeczy rośnie najwyżej o '+most74.appeal+'.':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
+    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji.'+(key==='personal'?' W serii działa najlepszy zdobyty bonus. Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' W serii działa najlepszy zdobyty bonus.':' Rower i dach nad głową dają energię od razu, jak dotąd.')+' '+share96+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if((key==='road'||key==='estate'))groups.at(-1).summary='Utrzymanie · '+cashLabel(cost35)+' / sezon'
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
@@ -6130,7 +6167,7 @@ function catalog(c){
     const lvl=s.life[key]||0
     if(c.world)items.forEach(([name,price],j)=>{
       const season=(seasons50[key]||seasons50.other)[j]
-      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Energia po meczu +'+(j+1)
+      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Energia po meczu · udział '+part96('rest',1)+'%'
       if(key==='personal'&&j===lvl-1&&!s.life.durability){
         item('Maintain',name,'Posiadasz · odnów na 50 spotkań',money(price*.2),'Odnów','',()=>{s.life.durability=50})
         return
@@ -6151,7 +6188,7 @@ function catalog(c){
     rows.sort(byPrice95)
   }
   if(c.world){
-    group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
+    group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery. '+share96)
     for(const [key,name,price,season,detail] of base35){
       item('Base'+key,name,detail,price,'Kup',s.life[key]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[key]=true})
       rows.at(-1).parts=[['Na stałe',detail]]
@@ -6294,7 +6331,7 @@ function shopSetup(c,config){
 
 function homeRest54(c){
   const s=c.shop,l=s?.life
-  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
+  return l?rest74(l,!!s.arrears35):0
 }
 const cheer54=(now,n)=>now>=joy54?now:Math.min(joy54,now+n)
 function refresh54(c){
@@ -6329,11 +6366,11 @@ function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
-  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win')+gain95(s.life,'win'):lost68?gain74(s.life,'loss')+gain95(s.life,'loss'):0
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?take96(s,'win')+gain95(s.life,'win'):lost68?take96(s,'loss')+gain95(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
-  if(won68)c.ties[2]=cap(c.ties[2]+gain74(s.life,'cheer')+gain95(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
-  if(won68)c.ties[1]=cap(c.ties[1]+gain74(s.life,'squad')+gain95(s.life,'squad'))
-  const recovery=homeRest54(c)+gain95(s.life,'rest')+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
+  if(won68)c.ties[2]=cap(c.ties[2]+take96(s,'cheer')+gain95(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  if(won68)c.ties[1]=cap(c.ties[1]+take96(s,'squad')+gain95(s.life,'squad'))
+  const recovery=take96(s,'rest',!!s.arrears35)+gain95(s.life,'rest')+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink
   if(recovery){
@@ -17608,6 +17645,14 @@ Tabela całego roku|Full-year table
 Gra o tytuł|Title play-offs
 Tabela całego sezonu|Full-season table
 Dywizja|Division
+udział|share
+Każdy zakup zostaje w kolekcji.|Every purchase stays in your collection.
+W serii działa najlepszy zdobyty bonus.|In each series the best bonus you own counts.
+Rower i dach nad głową dają energię od razu, jak dotąd.|A bike and a roof over your head give energy straight away, as before.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|The share on a card is the part of the road to the limit that the item gives.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|You reach the limit only when you own everything that gives that effect.
+Pasek pokazuje, ile drogi już za tobą.|The bar shows how much of the road is behind you.
+Droga do limitu|Road to the limit
 `
 
 return {words44}
@@ -24881,6 +24926,14 @@ Tabla anual
 Fase final por el título
 Tabla general de la temporada
 División
+parte
+Cada compra se queda en tu colección.
+En cada serie cuenta la mejor bonificación que tienes.
+La bici y un techo dan energía enseguida, como hasta ahora.
+La parte de la tarjeta es el tramo del camino al límite que da el artículo.
+Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
+La barra muestra cuánto camino llevas recorrido.
+Camino al límite
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -32192,6 +32245,14 @@ Tabela anual
 Mata-mata pelo título
 Tabela geral da temporada
 Divisão
+parcela
+Cada compra fica na sua coleção.
+Em cada série vale o melhor bônus que você tem.
+A bicicleta e um teto dão energia na hora, como antes.
+A parcela no cartão é o trecho do caminho até o limite que o item dá.
+Você só atinge o limite quando tem tudo o que dá esse efeito.
+A barra mostra quanto do caminho você já percorreu.
+Caminho até o limite
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -39498,6 +39559,14 @@ Jahrestabelle
 Titel-Play-offs
 Gesamttabelle der Saison
 Division
+Anteil
+Jeder Kauf bleibt in deiner Sammlung.
+In jeder Reihe zählt der beste Bonus, den du hast.
+Fahrrad und ein Dach über dem Kopf geben wie bisher sofort Energie.
+Der Anteil auf der Karte ist das Stück des Wegs zum Limit, das der Gegenstand bringt.
+Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
+Der Balken zeigt, wie viel Weg schon hinter dir liegt.
+Weg zum Limit
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46817,6 +46886,14 @@ Classement annuel
 Phase finale pour le titre
 Classement général de la saison
 Division
+part
+Chaque achat reste dans ta collection.
+Dans chaque série, c'est ton meilleur bonus qui compte.
+Le vélo et un toit donnent de l'énergie tout de suite, comme avant.
+La part sur la carte est le bout de chemin vers la limite qu'apporte l'objet.
+Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
+La barre montre le chemin déjà parcouru.
+Chemin vers la limite
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -54144,6 +54221,14 @@ Classifica annuale
 Fase finale per il titolo
 Classifica generale della stagione
 Division
+quota
+Ogni acquisto resta nella tua collezione.
+In ogni serie conta il miglior bonus che possiedi.
+La bici e un tetto danno energia subito, come prima.
+La quota sulla carta è il tratto di strada verso il limite che l'oggetto dà.
+Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
+La barra mostra quanta strada hai già fatto.
+Strada verso il limite
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -61451,6 +61536,14 @@ Jaarstand
 Play-offs om de titel
 Totaalstand van het seizoen
 Divisie
+aandeel
+Elke aankoop blijft in je collectie.
+In elke reeks telt de beste bonus die je hebt.
+Een fiets en een dak boven je hoofd geven meteen energie, zoals voorheen.
+Het aandeel op de kaart is het stuk van de weg naar de limiet dat het item geeft.
+Je haalt de limiet pas als je alles hebt wat dat effect geeft.
+De balk laat zien hoeveel van de weg je al hebt afgelegd.
+Weg naar de limiet
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68830,6 +68923,14 @@ Yıllık puan durumu
 Şampiyonluk play-off’u
 Sezonun genel puan durumu
 Grup
+pay
+Her satın alma koleksiyonunda kalır.
+Her seride sahip olduğun en iyi bonus geçerlidir.
+Bisiklet ve başını sokacak bir ev, eskisi gibi hemen enerji verir.
+Karttaki pay, eşyanın limite giden yolda kazandırdığı kısımdır.
+Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
+Çubuk, yolun ne kadarını geride bıraktığını gösterir.
+Limite giden yol
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -76308,6 +76409,14 @@ Klasemen tahunan
 Play-off perebutan gelar
 Klasemen keseluruhan musim
 Divisi
+porsi
+Setiap pembelian tetap ada di koleksimu.
+Di setiap seri, bonus terbaik yang kamu miliki yang berlaku.
+Sepeda dan tempat tinggal langsung memberi energi, seperti sebelumnya.
+Porsi di kartu adalah bagian jalan menuju batas yang diberikan barang itu.
+Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
+Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
+Jalan menuju batas
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

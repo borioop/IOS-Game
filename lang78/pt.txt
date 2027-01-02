@@ -7235,3 +7235,11 @@ Tabela całego roku|Tabela anual
 Gra o tytuł|Mata-mata pelo título
 Tabela całego sezonu|Tabela geral da temporada
 Dywizja|Divisão
+udział|parcela
+Każdy zakup zostaje w kolekcji.|Cada compra fica na sua coleção.
+W serii działa najlepszy zdobyty bonus.|Em cada série vale o melhor bônus que você tem.
+Rower i dach nad głową dają energię od razu, jak dotąd.|A bicicleta e um teto dão energia na hora, como antes.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|A parcela no cartão é o trecho do caminho até o limite que o item dá.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Você só atinge o limite quando tem tudo o que dá esse efeito.
+Pasek pokazuje, ile drogi już za tobą.|A barra mostra quanto do caminho você já percorreu.
+Droga do limitu|Caminho até o limite

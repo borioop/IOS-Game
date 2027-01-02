@@ -4,7 +4,7 @@ import {art36} from './panorama.mjs'
 import {comfort54,joy54} from './risk54.mjs'
 import {sponsors93,goals93,season93,first93,stay93,newDeals93} from './sponsors93.mjs'
 import {legacy95,top83,gain95,rows95,uses95} from './legacy95.mjs'
-import {goods68,text68,parts94,has68,sum68,give68,gain74,most74} from './goods68.mjs'
+import {goods68,text68,parts94,has68,give68,gain74,most74,rest74,take96,walk96,show96,part96,floor96} from './goods68.mjs'
 export function cashLabel(value){
   return Math.round(Number(value)*100).toLocaleString('pl-PL')+' zł'
 }
@@ -104,6 +104,8 @@ export function owned94(c,shelf){
   const l=c.shop?.life||{}
   return (shelf==='base'?base35.filter(([key])=>l[key]).length:l[shelf]||0)+(early94[shelf]||[]).filter(key=>l[key]).length+has68(l,shelf).length
 }
+// v96: one sentence for every shelf with lasting effects.
+const share96='Udział na karcie to część drogi do limitu, którą daje rzecz. Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt. Pasek pokazuje, ile drogi już za tobą.'
 const shelves93=['Styl życia','Pojazdy','Nieruchomości','Garderoba','Dla bliskich','Zaplecze','Dziedzictwo']
 // What the player has of one shelf: [bought, of all].
 export function shelf93(c,title,rows){
@@ -119,11 +121,11 @@ const gains94=[['rest','Energia po meczu'],['appeal','Atrakcyjność dla sponsor
 const sold95=Object.fromEntries(Object.values(shelf95).map(key=>[key,gains94.filter(([what])=>what===main94[key]||goods68.some(g=>g[1]===key&&g[5][what])).sort((a,b)=>(b[0]===main94[key])-(a[0]===main94[key]))]))
 const gain94=(c,key)=>{
   const now=key==='rest'?homeRest54(c):gain74(c.shop?.life,key),all=key==='rest'?comfort54:most74[key],sign=key==='drill'?'%':''
-  return ['+'+now+sign,'+'+all+sign]
+  return [show96(now,all)+sign,'+'+all+sign,...(now>=all?[100,100]:walk96(c.shop?.life,key,!!c.shop?.arrears35))]
 }
 const uses94=(c,title)=>{
   const list=sold95[shelf95[title]]?.map(([key,label])=>[label,...gain94(c,key)])
-  return list?'<div class="uses95"><small>Masz / limit</small>'+list.map(([label,now,all])=>'<div class="use94'+(now===all?' full95':'')+'"><span>'+label+'</span> <b>'+now+' / '+all+'</b></div>').join('')+'</div>':''
+  return list?'<div class="uses95"><small>Masz / limit <em>Droga do limitu</em></small>'+list.map(([label,now,all,walk,read])=>'<div class="use94'+(now===all?' full95':'')+'"><span>'+label+'</span> <b>'+now+' / '+all+' <em>'+read+'%</em></b><i class="walk96" style="--n:'+walk+'%" aria-hidden="true"></i></div>').join('')+'</div>':''
 }
 const own93=x=>{
   if(!x)return ''
@@ -203,7 +205,7 @@ export function sponsorFee(c,base){
 // Facilities at home. Small, permanent and mostly about keeping the level.
 const base35=[
   ['gym35','Siłownia domowa',600,3,'Umiejętności słabną dopiero po 18 meczach bez treningu, nie po 12'],
-  ['spa35','Gabinet odnowy',1500,5,'Energia +3 po meczu'],
+  ['spa35','Gabinet odnowy',1500,5,'Energia po meczu · udział '+part96('rest',3)+'%'],
   ['pitch35','Boisko treningowe',4000,7,'Punkty z treningu +10%'],
   ['video35','Analityk wideo',9000,9,'Doświadczenie z meczów +20%']
 ]
@@ -217,12 +219,14 @@ export function upkeep35(c){
   return owned.reduce((sum,price)=>sum+keep35(price),0)
 }
 const cap=n=>Math.min(100,Math.max(0,n))
-const blank=()=>({wear:0,pairs:{},life:{},staff:{},deals:{}})
+// v96: `f96` marks a career that starts with the new count of the lasting effects.
+const blank=()=>({wear:0,pairs:{},life:{f96:0},staff:{},deals:{}})
 // A save from an older version may lack a drawer of the shop. The first screen looks
 // into all of them, so they are filled in here.
 const bag=c=>{
   if(!c.shop)return blank()
   for(const [key,empty] of Object.entries(blank()))c.shop[key]??=empty
+  floor96(c.shop.life)
   return c.shop
 }
 
@@ -299,7 +303,7 @@ export function catalog(c){
   rows.sort((a,b)=>pair95(a)-pair95(b)||(pair95(a)?a.price-b.price:0))
   const style=activeStyle30(c)
   group('Sponsorzy',(style?.appeal?style.name+' · atrakcyjność +'+style.appeal+'. ':'')+'Atrakcyjność dla marek uwzględnia kibiców, telefon, styl życia i fundację. Najwyżej cztery umowy naraz, każda na 20 meczów. Stawka zależy od pensji, marki i relacji. Wygrana daje +3 do relacji, porażka −6. Każdy cel płaci raz w trakcie umowy. Poniżej 33 marki odchodzą i wracają dopiero po 15 meczach. Nowa umowa podnosi relację co najmniej do 45. Od 2. sezonu co sezon zgłaszają się nowe marki.')
-  const appeal=appeal54(c)+(style?.appeal||0)+gain95(s.life,'appeal')+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+gain74(s.life,'appeal')
+  const appeal=appeal54(c)+(style?.appeal||0)+gain95(s.life,'appeal')+c.ties[2]+(s.life.phone?10:0)+(s.life.wear||0)+Math.floor(base68(c)/2)+Math.floor(gain74(s.life,'appeal'))
   groups.at(-1).summary='Aktywne umowy · '+Object.keys(s.deals).length+' / '+deals48
   const news93=newDeals93(c)
   sponsors.forEach(([name,min,pay],i)=>{
@@ -357,7 +361,7 @@ export function catalog(c){
   const byPrice95=(a,b)=>done(a)-done(b)||a.price-b.price
   for(const [key,title,items] of collections){
     const cost35=has68(s.life,key).reduce((n,g)=>n+(key==='road'||key==='estate'?keep35(g[3]):0),0)+keep35(key==='estate'&&s.life.flat?3500:0)+items.slice(0,key==='personal'||key==='wear'?0:s.life[key]||0).reduce((n,i)=>n+keep35(i[1]),0)
-    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji. W serii działa najlepszy zdobyty bonus.'+(key==='personal'?' Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' Atrakcyjność z rzeczy rośnie najwyżej o '+most74.appeal+'.':' Dom i pojazdy razem dają najwyżej +'+comfort54+' energii po meczu.')+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
+    group(key==='personal'?'Styl życia':title,'Każdy zakup zostaje w kolekcji.'+(key==='personal'?' W serii działa najlepszy zdobyty bonus. Każda rzecz dokłada własny drobny efekt. Morale z rzeczy rośnie najwyżej do '+joy54+'.':key==='wear'?' W serii działa najlepszy zdobyty bonus.':' Rower i dach nad głową dają energię od razu, jak dotąd.')+' '+share96+(key==='personal'||key==='wear'?'':' Utrzymanie to 3% ceny na sezon, na razie '+cashLabel(cost35)+'.'))
     if((key==='road'||key==='estate'))groups.at(-1).summary='Utrzymanie · '+cashLabel(cost35)+' / sezon'
     if(key==='estate'&&s.arrears35)item('Arrears','Zaległe utrzymanie','Domy i pojazdy nie dają regeneracji, dopóki rachunek czeka',s.arrears35,'Zapłać','',()=>{delete s.arrears35})
     for(const [id,name,price,detail] of life){
@@ -369,7 +373,7 @@ export function catalog(c){
     const lvl=s.life[key]||0
     if(c.world)items.forEach(([name,price],j)=>{
       const season=(seasons50[key]||seasons50.other)[j]
-      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Energia po meczu +'+(j+1)
+      const detail=key==='personal'?'Morale po meczu +'+(j+1)+' przez 50 występów • '+perks50[j]:key==='wear'?'Atrakcyjność dla sponsorów +'+(j+1):'Energia po meczu · udział '+part96('rest',1)+'%'
       if(key==='personal'&&j===lvl-1&&!s.life.durability){
         item('Maintain',name,'Posiadasz · odnów na 50 spotkań',money(price*.2),'Odnów','',()=>{s.life.durability=50})
         return
@@ -390,7 +394,7 @@ export function catalog(c){
     rows.sort(byPrice95)
   }
   if(c.world){
-    group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery.')
+    group('Zaplecze','Twoje własne miejsce do pracy. Kupujesz raz, działa do końca kariery. '+share96)
     for(const [key,name,price,season,detail] of base35){
       item('Base'+key,name,detail,price,'Kup',s.life[key]?'Posiadasz':c.season<season?'Od sezonu '+season:'',()=>{s.life[key]=true})
       rows.at(-1).parts=[['Na stałe',detail]]
@@ -541,7 +545,7 @@ export function shopSetup(c,config){
 // Houses, cars, a bike and the spa together: rest at home has a limit.
 export function homeRest54(c){
   const s=c.shop,l=s?.life
-  return l?Math.min(comfort54,(s.arrears35?0:(l.road||0)+(l.estate||0)+sum68(l,'rest',['road','estate']))+sum68(l,'rest',['personal','base'])+(l.spa35?3:0)+(l.bike?2:0)+(l.flat?8:l.home?6:0)):0
+  return l?rest74(l,!!s.arrears35):0
 }
 // Things and a psychologist help when it is bad. They do not make a champion's mood.
 const cheer54=(now,n)=>now>=joy54?now:Math.min(joy54,now+n)
@@ -578,11 +582,11 @@ export function shopRound(c,r,pay=c.salary+c.bonus*r.goals){
     if(perk50(c,5)&&r.score[0]>r.score[1]&&Object.keys(s.deals).length)c.ties[4]=cap(c.ties[4]+1)
     if(--s.life.durability===0)log('Sprzęt osobisty wymaga odnowienia')
   }
-  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?gain74(s.life,'win')+gain95(s.life,'win'):lost68?gain74(s.life,'loss')+gain95(s.life,'loss'):0
+  const won68=r.score[0]>r.score[1],lost68=r.score[0]<r.score[1],lift68=won68?take96(s,'win')+gain95(s.life,'win'):lost68?take96(s,'loss')+gain95(s.life,'loss'):0
   if(lift68)c.morale=cheer54(c.morale,lift68)
-  if(won68)c.ties[2]=cap(c.ties[2]+gain74(s.life,'cheer')+gain95(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
-  if(won68)c.ties[1]=cap(c.ties[1]+gain74(s.life,'squad')+gain95(s.life,'squad'))
-  const recovery=homeRest54(c)+gain95(s.life,'rest')+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
+  if(won68)c.ties[2]=cap(c.ties[2]+take96(s,'cheer')+gain95(s.life,'cheer')+(s.staff.media92?1+rank48(c,'media92'):0))
+  if(won68)c.ties[1]=cap(c.ties[1]+take96(s,'squad')+gain95(s.life,'squad'))
+  const recovery=take96(s,'rest',!!s.arrears35)+gain95(s.life,'rest')+(s.staff.physio?4+2*rank48(c,'physio'):0)+(s.staff.cook92?2+rank48(c,'cook92'):0)+(s.tonic54?5:0)
   if(s.tonic54&&!--s.tonic54)delete s.tonic54
   delete s.drink
   if(recovery){

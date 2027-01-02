@@ -41,11 +41,12 @@ test('v68: a gift works at once, a thing for good, and a second purchase is not 
  assert.equal(row(c,'buyown68naszyjnik').lock,'Wymaga związku');assert.equal(shopAction(c,'buyown68naszyjnik'),false)
  c.life={...c.life,since:1};c.ties[3]=30;assert.ok(shopAction(c,'buyown68naszyjnik'));assert.equal(c.ties[3],42)
  // Energy after a match, within the old limit, and the upkeep of what stands in the garage.
- const rest=homeRest54(c);assert.ok(shopAction(c,'buyown68ekspres'));assert.equal(homeRest54(c),rest+1)
- const bill=upkeep35(c);assert.ok(shopAction(c,'buyown68kamper'));assert.equal(upkeep35(c),bill+54);assert.equal(homeRest54(c),rest+2)
- c.shop.life.road=16;assert.equal(homeRest54(c),16)
+ const rest=homeRest54(c);assert.ok(shopAction(c,'buyown68ekspres'));assert.ok(homeRest54(c)>rest&&homeRest54(c)<rest+.1)
+ const bill=upkeep35(c);assert.ok(shopAction(c,'buyown68kamper'));assert.equal(upkeep35(c),bill+54);assert.ok(homeRest54(c)>rest+.05&&homeRest54(c)<rest+.2)
+ // v96: the limit waits for the last thing with rest.
+ c.shop.life.road=16;assert.ok(homeRest54(c)<11)
  // An aquarium after a defeat, never past seventy.
- assert.ok(shopAction(c,'buyown68akwarium'));const r={score:[0,1],goals:0,assists:0};c.morale=50;c.log=[];shopRound(c,r);assert.equal(c.morale,51);c.morale=80;shopRound(c,r);assert.equal(c.morale,80)
+ assert.ok(shopAction(c,'buyown68akwarium'));const r={score:[0,1],goals:0,assists:0};c.morale=50;c.log=[];shopRound(c,r);shopRound(c,r);assert.equal(c.morale,50);shopRound(c,r);assert.equal(c.morale,51);c.morale=80;for(let i=0;i<4;i++)shopRound(c,r);assert.equal(c.morale,80)
  // The old collections and their medal count as they did.
  assert.equal(lifestyle(c)-base68(c),6)
 })

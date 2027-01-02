@@ -7250,3 +7250,11 @@ Tabela całego roku|Jahrestabelle
 Gra o tytuł|Titel-Play-offs
 Tabela całego sezonu|Gesamttabelle der Saison
 Dywizja|Division
+udział|Anteil
+Każdy zakup zostaje w kolekcji.|Jeder Kauf bleibt in deiner Sammlung.
+W serii działa najlepszy zdobyty bonus.|In jeder Reihe zählt der beste Bonus, den du hast.
+Rower i dach nad głową dają energię od razu, jak dotąd.|Fahrrad und ein Dach über dem Kopf geben wie bisher sofort Energie.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|Der Anteil auf der Karte ist das Stück des Wegs zum Limit, das der Gegenstand bringt.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
+Pasek pokazuje, ile drogi już za tobą.|Der Balken zeigt, wie viel Weg schon hinter dir liegt.
+Droga do limitu|Weg zum Limit

@@ -7255,3 +7255,11 @@ Tabela całego roku|Classement annuel
 Gra o tytuł|Phase finale pour le titre
 Tabela całego sezonu|Classement général de la saison
 Dywizja|Division
+udział|part
+Każdy zakup zostaje w kolekcji.|Chaque achat reste dans ta collection.
+W serii działa najlepszy zdobyty bonus.|Dans chaque série, c'est ton meilleur bonus qui compte.
+Rower i dach nad głową dają energię od razu, jak dotąd.|Le vélo et un toit donnent de l'énergie tout de suite, comme avant.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|La part sur la carte est le bout de chemin vers la limite qu'apporte l'objet.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
+Pasek pokazuje, ile drogi już za tobą.|La barre montre le chemin déjà parcouru.
+Droga do limitu|Chemin vers la limite

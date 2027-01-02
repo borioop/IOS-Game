@@ -7412,3 +7412,11 @@ Tabela całego roku|Yıllık puan durumu
 Gra o tytuł|Şampiyonluk play-off’u
 Tabela całego sezonu|Sezonun genel puan durumu
 Dywizja|Grup
+udział|pay
+Każdy zakup zostaje w kolekcji.|Her satın alma koleksiyonunda kalır.
+W serii działa najlepszy zdobyty bonus.|Her seride sahip olduğun en iyi bonus geçerlidir.
+Rower i dach nad głową dają energię od razu, jak dotąd.|Bisiklet ve başını sokacak bir ev, eskisi gibi hemen enerji verir.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|Karttaki pay, eşyanın limite giden yolda kazandırdığı kısımdır.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
+Pasek pokazuje, ile drogi już za tobą.|Çubuk, yolun ne kadarını geride bıraktığını gösterir.
+Droga do limitu|Limite giden yol

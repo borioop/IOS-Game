@@ -7238,3 +7238,11 @@ Tabela całego roku|Classifica annuale
 Gra o tytuł|Fase finale per il titolo
 Tabela całego sezonu|Classifica generale della stagione
 Dywizja|Division
+udział|quota
+Każdy zakup zostaje w kolekcji.|Ogni acquisto resta nella tua collezione.
+W serii działa najlepszy zdobyty bonus.|In ogni serie conta il miglior bonus che possiedi.
+Rower i dach nad głową dają energię od razu, jak dotąd.|La bici e un tetto danno energia subito, come prima.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|La quota sulla carta è il tratto di strada verso il limite che l'oggetto dà.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
+Pasek pokazuje, ile drogi już za tobą.|La barra mostra quanta strada hai già fatto.
+Droga do limitu|Strada verso il limite

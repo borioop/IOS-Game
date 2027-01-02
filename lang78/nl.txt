@@ -7308,3 +7308,11 @@ Tabela całego roku|Jaarstand
 Gra o tytuł|Play-offs om de titel
 Tabela całego sezonu|Totaalstand van het seizoen
 Dywizja|Divisie
+udział|aandeel
+Każdy zakup zostaje w kolekcji.|Elke aankoop blijft in je collectie.
+W serii działa najlepszy zdobyty bonus.|In elke reeks telt de beste bonus die je hebt.
+Rower i dach nad głową dają energię od razu, jak dotąd.|Een fiets en een dak boven je hoofd geven meteen energie, zoals voorheen.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|Het aandeel op de kaart is het stuk van de weg naar de limiet dat het item geeft.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Je haalt de limiet pas als je alles hebt wat dat effect geeft.
+Pasek pokazuje, ile drogi już za tobą.|De balk laat zien hoeveel van de weg je al hebt afgelegd.
+Droga do limitu|Weg naar de limiet

@@ -7210,4 +7210,12 @@ Tabela całego roku|Full-year table
 Gra o tytuł|Title play-offs
 Tabela całego sezonu|Full-season table
 Dywizja|Division
+udział|share
+Każdy zakup zostaje w kolekcji.|Every purchase stays in your collection.
+W serii działa najlepszy zdobyty bonus.|In each series the best bonus you own counts.
+Rower i dach nad głową dają energię od razu, jak dotąd.|A bike and a roof over your head give energy straight away, as before.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|The share on a card is the part of the road to the limit that the item gives.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|You reach the limit only when you own everything that gives that effect.
+Pasek pokazuje, ile drogi już za tobą.|The bar shows how much of the road is behind you.
+Droga do limitu|Road to the limit
 `

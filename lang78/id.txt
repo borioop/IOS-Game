@@ -7309,3 +7309,11 @@ Tabela całego roku|Klasemen tahunan
 Gra o tytuł|Play-off perebutan gelar
 Tabela całego sezonu|Klasemen keseluruhan musim
 Dywizja|Divisi
+udział|porsi
+Każdy zakup zostaje w kolekcji.|Setiap pembelian tetap ada di koleksimu.
+W serii działa najlepszy zdobyty bonus.|Di setiap seri, bonus terbaik yang kamu miliki yang berlaku.
+Rower i dach nad głową dają energię od razu, jak dotąd.|Sepeda dan tempat tinggal langsung memberi energi, seperti sebelumnya.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|Porsi di kartu adalah bagian jalan menuju batas yang diberikan barang itu.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
+Pasek pokazuje, ile drogi już za tobą.|Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
+Droga do limitu|Jalan menuju batas

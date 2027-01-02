@@ -7209,6 +7209,14 @@ Tabla anual
 Fase final por el título
 Tabla general de la temporada
 División
+parte
+Cada compra se queda en tu colección.
+En cada serie cuenta la mejor bonificación que tienes.
+La bici y un techo dan energía enseguida, como hasta ahora.
+La parte de la tarjeta es el tramo del camino al límite que da el artículo.
+Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
+La barra muestra cuánto camino llevas recorrido.
+Camino al límite
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14520,6 +14528,14 @@ Tabela anual
 Mata-mata pelo título
 Tabela geral da temporada
 Divisão
+parcela
+Cada compra fica na sua coleção.
+Em cada série vale o melhor bônus que você tem.
+A bicicleta e um teto dão energia na hora, como antes.
+A parcela no cartão é o trecho do caminho até o limite que o item dá.
+Você só atinge o limite quando tem tudo o que dá esse efeito.
+A barra mostra quanto do caminho você já percorreu.
+Caminho até o limite
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21826,6 +21842,14 @@ Jahrestabelle
 Titel-Play-offs
 Gesamttabelle der Saison
 Division
+Anteil
+Jeder Kauf bleibt in deiner Sammlung.
+In jeder Reihe zählt der beste Bonus, den du hast.
+Fahrrad und ein Dach über dem Kopf geben wie bisher sofort Energie.
+Der Anteil auf der Karte ist das Stück des Wegs zum Limit, das der Gegenstand bringt.
+Das Limit erreichst du erst, wenn du alles besitzt, was diesen Effekt bringt.
+Der Balken zeigt, wie viel Weg schon hinter dir liegt.
+Weg zum Limit
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29145,6 +29169,14 @@ Classement annuel
 Phase finale pour le titre
 Classement général de la saison
 Division
+part
+Chaque achat reste dans ta collection.
+Dans chaque série, c'est ton meilleur bonus qui compte.
+Le vélo et un toit donnent de l'énergie tout de suite, comme avant.
+La part sur la carte est le bout de chemin vers la limite qu'apporte l'objet.
+Tu n'atteins la limite qu'en possédant tout ce qui donne cet effet.
+La barre montre le chemin déjà parcouru.
+Chemin vers la limite
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36472,6 +36504,14 @@ Classifica annuale
 Fase finale per il titolo
 Classifica generale della stagione
 Division
+quota
+Ogni acquisto resta nella tua collezione.
+In ogni serie conta il miglior bonus che possiedi.
+La bici e un tetto danno energia subito, come prima.
+La quota sulla carta è il tratto di strada verso il limite che l'oggetto dà.
+Raggiungi il limite solo quando possiedi tutto ciò che dà quell'effetto.
+La barra mostra quanta strada hai già fatto.
+Strada verso il limite
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43779,6 +43819,14 @@ Jaarstand
 Play-offs om de titel
 Totaalstand van het seizoen
 Divisie
+aandeel
+Elke aankoop blijft in je collectie.
+In elke reeks telt de beste bonus die je hebt.
+Een fiets en een dak boven je hoofd geven meteen energie, zoals voorheen.
+Het aandeel op de kaart is het stuk van de weg naar de limiet dat het item geeft.
+Je haalt de limiet pas als je alles hebt wat dat effect geeft.
+De balk laat zien hoeveel van de weg je al hebt afgelegd.
+Weg naar de limiet
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51158,6 +51206,14 @@ Yıllık puan durumu
 Şampiyonluk play-off’u
 Sezonun genel puan durumu
 Grup
+pay
+Her satın alma koleksiyonunda kalır.
+Her seride sahip olduğun en iyi bonus geçerlidir.
+Bisiklet ve başını sokacak bir ev, eskisi gibi hemen enerji verir.
+Karttaki pay, eşyanın limite giden yolda kazandırdığı kısımdır.
+Limite ancak o etkiyi veren her şeye sahip olduğunda ulaşırsın.
+Çubuk, yolun ne kadarını geride bıraktığını gösterir.
+Limite giden yol
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -58636,6 +58692,14 @@ Klasemen tahunan
 Play-off perebutan gelar
 Klasemen keseluruhan musim
 Divisi
+porsi
+Setiap pembelian tetap ada di koleksimu.
+Di setiap seri, bonus terbaik yang kamu miliki yang berlaku.
+Sepeda dan tempat tinggal langsung memberi energi, seperti sebelumnya.
+Porsi di kartu adalah bagian jalan menuju batas yang diberikan barang itu.
+Batas baru tercapai saat kamu memiliki semua yang memberi efek itu.
+Bilah menunjukkan seberapa jauh jalan yang sudah kamu tempuh.
+Jalan menuju batas
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

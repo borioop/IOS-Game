@@ -17,10 +17,10 @@ test('v94: every house and car gives something for good, gifts never do',()=>{
   assert.deepEqual(parts94(g[5]).map(p=>p[0]).includes('Na stałe'),lasts(g))
  }
 })
-test('v94: a flat and further houses add up to the new limit',()=>{
+test('v94: a flat and further houses add up towards the limit (v96: the last thing closes it)',()=>{
  const c=styleCareer();c.shop.life={flat:true};assert.equal(homeRest54(c),8)
  for(const g of goods68.filter(g=>g[1]==='estate'&&g[5].rest))c.shop.life[g[0]]=true
- assert.equal(homeRest54(c),comfort54);assert.equal(comfort54,16)
+ assert.ok(homeRest54(c)>9&&homeRest54(c)<comfort54);assert.equal(comfort54,16)
 })
 test('v94: the medals count everything of a shelf, also what was bought earlier',()=>{
  const c=styleCareer(),won=(name,n)=>badges(c).find(b=>b.id===name+'-'+n)?.won

@@ -7246,3 +7246,11 @@ Tabela całego roku|Tabla anual
 Gra o tytuł|Fase final por el título
 Tabela całego sezonu|Tabla general de la temporada
 Dywizja|División
+udział|parte
+Każdy zakup zostaje w kolekcji.|Cada compra se queda en tu colección.
+W serii działa najlepszy zdobyty bonus.|En cada serie cuenta la mejor bonificación que tienes.
+Rower i dach nad głową dają energię od razu, jak dotąd.|La bici y un techo dan energía enseguida, como hasta ahora.
+Udział na karcie to część drogi do limitu, którą daje rzecz.|La parte de la tarjeta es el tramo del camino al límite que da el artículo.
+Limit osiągasz dopiero wtedy, gdy masz wszystko, co daje dany efekt.|Solo alcanzas el límite cuando tienes todo lo que da ese efecto.
+Pasek pokazuje, ile drogi już za tobą.|La barra muestra cuánto camino llevas recorrido.
+Droga do limitu|Camino al límite
