@@ -144,9 +144,10 @@ function keepLife96(id){try{store().setItem('ot.life96',JSON.stringify(id))}catc
 // What waits in each part, by the same rules as the dots of today. Relations and private life
 // have none of their own yet.
 const lifeWaits96=c=>({relacje:false,zycie:false,styl:dot86(c,'shop')})
+const lifeIcon96=id=>id==='styl'?icon(4):'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(id==='relacje'?'<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6"/>':'<path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/>')+'</svg>'
 function lifePage96(){
   const now=lifePart96(),hot=lifeWaits96(c)
-  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'"><span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
+  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'">'+lifeIcon96(id)+'<span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
   let body
   if(now==='styl'){enter86('shop');body=panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)}
   else{enter86('life');body=now==='relacje'?chapter33(['relacje','','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()]):chapter33(['zycie','','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()])}
@@ -1962,7 +1963,7 @@ function draw(){
 function fitLife96(bar){
   if(!bar.isConnected)return
   for(const b of bar.children){
-    const t=b.firstElementChild
+    const t=b.querySelector('span')
     b.classList.remove('two96');b.style.fontSize=''
     let size=parseFloat(getComputedStyle(b).fontSize)
     while(t.scrollWidth>t.clientWidth+.5&&size>12){size-=.5;b.style.fontSize=size+'px'}

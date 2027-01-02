@@ -12,8 +12,19 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  play(g,{seed:1,origin:7,seasons:1,style:'stay',skill:2},(name,c)=>{
   if(name!=='match')return
   const t=upcoming(c).t,keep=k=>{at[k]??=clean(c)}
+  // Fix the table before the last match. Even a defeat leaves the club second.
+  // The game still selects the clubs, schedules both legs and plays the first leg.
+  if(t.kind==='league'&&t.round===35){
+   assert.equal(t.name,'Liga Szkocka 3')
+   const rest=standings(t).filter(id=>id!==c.world.me)
+   ;[rest[0],c.world.me,...rest.slice(1)].forEach((id,i)=>{t.table[id][0]=68-5*i})
+  }
   if(t.kind==='league'&&t.round===12)keep('autumn');if(t.kind==='league'&&c.world.events[26].parts90)keep('split')
-  if(t.bar90)keep(t.first?'back':'first')
+  if(t.bar90){
+   const league=c.world.events[24]
+   assert.equal(standings(league)[1],c.world.me)
+   keep(t.first?'back':'first')
+  }
  })
  assert.deepEqual(Object.keys(at),['autumn','split','first','back'])
  // A career of the time before the two countries.
@@ -45,12 +56,12 @@ try{play(g,{seed:7,origin:1,seasons:1},(name,c)=>{if(name==='match'&&++n===20){p
   const boards=async()=>{await p.tap('nav [data-id=club]');await tap('league');await p.waitForSelector('#boards .picker')}
   await p.goto('http://game.test/')
 
-  // 1. The creator offers eighteen countries, every one can be reached on every phone.
+  // 1. The creator offers every active country, every one can be reached on every phone.
   await open();if(await p.locator('[data-id=new]').count())await tap('new')
   await p.waitForSelector('form .picker')
-  assert.equal(await p.locator('[name=origin] option').count(),18)
+  assert.deepEqual(await p.locator('[name=origin] option').evaluateAll(list=>list.map(o=>o.value)),g.lands)
   await p.evaluate(()=>[...document.querySelectorAll('form .picker')].find(e=>e.nextElementSibling?.name==='origin').click())
-  assert.equal(await p.locator('dialog .choices button').count(),18);await shot('kraj');await p.evaluate(()=>document.querySelectorAll('dialog .choices button')[[...document.querySelectorAll('[name=origin] option')].findIndex(o=>(o.value||o.text)==='Szkocja')].click())
+  assert.equal(await p.locator('dialog .choices button').count(),g.lands.length);await shot('kraj');await p.evaluate(()=>document.querySelectorAll('dialog .choices button')[[...document.querySelectorAll('[name=origin] option')].findIndex(o=>(o.value||o.text)==='Szkocja')].click())
   assert.equal(await p.evaluate(()=>document.querySelector('[name=origin]').value),'Szkocja');await fits('creator');await tap('create')
   await p.evaluate(()=>{const c=JSON.parse(localStorage['ot.szatnia.1.1']);c.tests=[3,3,3,3,3,3];localStorage['ot.szatnia.1.1']=JSON.stringify(c)});await p.reload();await p.waitForSelector('main button')
   const finish=async score=>{await p.waitForSelector('#arena:not([hidden])');const f=await (await p.$('#arena')).contentFrame();await f.waitForFunction(()=>window.otCareer?.seed!=null);const cfg=await f.evaluate(()=>({teams:otCareer.teams,names:otCareer.names,text:document.body.innerText}))

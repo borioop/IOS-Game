@@ -435,9 +435,9 @@ body:has(.sheet[open]){overflow:hidden}.pause{padding:9px 14px;background:#57243
 .impact{padding:18px;font:24px B;color:var(--lime);margin:18px 0}
 .clubNav,.rankTabs{display:flex;align-items:stretch;gap:0}
 .clubNav{margin:0 -16px 16px;background:#081632;border-bottom:1px solid #23406a}
-.clubNav button,.rankTabs button{display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 2px;margin:0;border-radius:0;background:transparent;color:#9eb8d4;border-bottom:3px solid transparent;font:20px B;text-transform:uppercase}
+.clubNav button,.rankTabs button,.life96 button{display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 2px;margin:0;border-radius:0;background:transparent;color:#9eb8d4;border-bottom:3px solid transparent;font:20px B;text-transform:uppercase}
 .clubNav svg{width:21px;height:21px}
-.clubNav .current,.rankTabs .selected{color:var(--lime);border-color:var(--lime);background:linear-gradient(transparent,#dfff4110)}
+.clubNav .current,.rankTabs .selected,.life96 .on96{color:var(--lime);border-color:var(--lime);background:linear-gradient(transparent,#dfff4110)}
 .rankTabs{margin-bottom:10px;background:#0b1c3c}
 .rankTabs button{font-size:clamp(15px,4vw,19px)}
 .runner{display:grid;grid-template-columns:29px 1fr 34px 52px;align-items:center;gap:4px;padding:10px 8px;border-bottom:1px solid #ffffff15;background:#0e2443;font:650 15px/1.2 system-ui}
@@ -750,11 +750,12 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .jump33 button:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
 /* v96: the tab Życie. A switch of three parts at the top, the chosen one in lime. A long word
    first gets smaller letters (life96 in hub.mjs), only then a second line, it is never cut. */
-.life96{container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:-14px -16px 0;padding:10px 10px 12px;background:#071430;border-bottom:1px solid #2a4a78}
-.life96 button{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:52px;margin:0;padding:8px 5px;border:1px solid #35557f;border-radius:10px;background:#0f2751;color:#dbe8f7;font:clamp(14px,5.4cqw,22px)/1.05 B;text-transform:uppercase;letter-spacing:.2px;text-align:center}
+.life96{container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:-14px -16px 0;background:#081632;border-bottom:1px solid #23406a}
+.life96 button{position:relative;min-width:0;min-height:52px;font-size:clamp(16px,5cqw,20px);gap:clamp(4px,1.3cqw,7px)}
+.life96 button svg{flex:none;width:clamp(16px,5cqw,21px);height:21px}
+@container (max-width:359px){.life96 button{flex-direction:column;padding:6px 2px;gap:3px}}
 .life96 button>span{display:block;min-width:0;max-width:100%;white-space:nowrap}.life96 button.two96>span{white-space:normal;overflow-wrap:anywhere}
-.life96 .on96{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.life96 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.life96 button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .life96 .dot86:after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff6238;box-shadow:0 0 0 2px #0f2751}
 .panel96>.pano.major:first-child{margin-top:0}
 .part33{container-type:inline-size;padding:30px 0 6px;scroll-margin-top:48px}
@@ -88478,9 +88479,10 @@ const lifeParts96=[['relacje','Relacje'],['zycie','Prywatne'],['styl','Styl życ
 const lifePart96=()=>{const p=read('ot.life96');return lifeParts96.some(([id])=>id===p)?p:'styl'}
 function keepLife96(id){try{store().setItem('ot.life96',JSON.stringify(id))}catch{unavailable=true}}
 const lifeWaits96=c=>({relacje:false,zycie:false,styl:dot86(c,'shop')})
+const lifeIcon96=id=>id==='styl'?icon(4):'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(id==='relacje'?'<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6"/>':'<path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/>')+'</svg>'
 function lifePage96(){
   const now=lifePart96(),hot=lifeWaits96(c)
-  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'"><span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
+  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'">'+lifeIcon96(id)+'<span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
   let body
   if(now==='styl'){enter86('shop');body=panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)}
   else{enter86('life');body=now==='relacje'?chapter33(['relacje','','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()]):chapter33(['zycie','','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()])}
@@ -90188,7 +90190,7 @@ function draw(){
 function fitLife96(bar){
   if(!bar.isConnected)return
   for(const b of bar.children){
-    const t=b.firstElementChild
+    const t=b.querySelector('span')
     b.classList.remove('two96');b.style.fontSize=''
     let size=parseFloat(getComputedStyle(b).fontSize)
     while(t.scrollWidth>t.clientWidth+.5&&size>12){size-=.5;b.style.fontSize=size+'px'}

@@ -24,8 +24,9 @@ test('v96: the switch is a list of tabs of three parts, in ten languages',()=>{
   assert.match(hub,/const lifeParts96=\[\['relacje','Relacje'\],\['zycie','Prywatne'\],\['styl','Styl życia'\]\]/)
   const page=body('lifePage96')
   for(const bit of ['role="tablist"','aria-label="\'+life78()+\'"','role="tab"','aria-selected="\'+(id===now)+\'"','aria-controls="panel96"','role="tabpanel"','aria-labelledby="tab96\'+now+\'"'])assert.ok(page.includes(bit),bit)
-  // The chosen part is lime, the colour of the game.
-  assert.match(css,/\.life96 \.on96\{background:var\(--lime\);border-color:var\(--lime\);color:var\(--ink\)\}/)
+  // The club and life tabs share the same active colour, underline and gradient.
+  assert.match(css,/\.clubNav \.current,\.rankTabs \.selected,\.life96 \.on96\{color:var\(--lime\);border-color:var\(--lime\);background:linear-gradient/)
+  assert.ok(page.includes('lifeIcon96(id)'))
   // A long word is never cut: smaller letters first, then a second line.
   assert.match(css,/\.life96 button\.two96>span\{white-space:normal;overflow-wrap:anywhere\}/)
   assert.doesNotMatch(css,/\.life96[^{}]*\{[^}]*(text-overflow:\s*ellipsis|overflow:\s*hidden)/)
