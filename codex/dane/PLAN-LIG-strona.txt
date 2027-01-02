@@ -1,0 +1,234 @@
+
+Plan nowych lig
+Plan nowych lig: z 6 krajów do 30
+Biorę kraje, które miały swoje ligi w grach FIFA i EA FC z ostatnich lat. Każdy dostaje trzy poziomy, zmyślone kluby, derby i puchar. Plan jest zatwierdzony i sprawdzony pod kątem realizmu. W grze nic się jeszcze nie zmieniło, wdrożenie zaczyna się od etapu 0.
+30krajów z ligami, dziś 6
+107lig i grup, dziś 21
+1787klubów w ligach, dziś 414
+12pucharów międzynarodowych, dziś 3
+Kraje z serii FIFACo poprawił audytLigi i klubyPucharyCo to zmienia w grzeUproszczeniaEtapy
+Które kraje były w serii FIFA
+Najnowsza część, EA FC 27, ma ligi z 26 krajów. Sześć już mamy, dwadzieścia dodajemy. Dokładam cztery, które wypadły z serii, a kibice je pamiętają.
+ |  | Kraje | Kiedy w serii FIFA / EA FC | W najnowszej EA FC 27 | Nasz plan
+ | Polska, Anglia, Hiszpania, Włochy, Niemcy, Francja | w każdej części z ostatnich lat | tak | już są w naszej grze
+ | Holandia, Portugalia, Turcja, Belgia, Szkocja, Austria, Szwajcaria, Dania, Szwecja, Norwegia, Rumunia, Irlandia, USA i Kanada, Argentyna, Arabia Saudyjska, Korea Południowa, Chiny, Australia | stale, od FIFA 20 do EA FC 27 (Rumunia doszła właśnie w FIFA 20) | tak | dodać, po trzy poziomy
+ | Indie | od FIFA 22; w pierwszej liście FC 26 ich zabrakło | tak, 13 z 14 klubów na licencji | dodać, po trzy poziomy
+ | Meksyk | do FIFA 22, potem przerwa | tak, wrócił | dodać, po trzy poziomy
+ | Brazylia, Japonia | do FIFA 22, od FIFA 23 ich nie ma | nie (z Brazylii jeden klub) | dodać, bo kibice na nie czekają
+ | Kolumbia, Chile | do FIFA 20 (Kolumbia, Chile) | nie (z Kolumbii jeden klub) | dodać, żeby Ameryka Południowa miała pełny puchar
+ | Grecja, Chorwacja, Czechy, Ukraina i inne | tylko pojedyncze kluby | pojedyncze kluby, bez ligi | ewentualnie później; część ich klubów już gra u nas w pucharach
+ | Rosja | usunięta w 2022 roku | nie | pomijamy
+Źródła różnią się w szczegółach, bo EA zmienia listę także po premierze.
+Co poprawił audyt realizmu
+Każdy kraj i każdy puchar porównałem z prawdziwymi zasadami. Z 130 uwag po drugim sprawdzeniu potwierdziło się 111. Oto najważniejsze zmiany.
+Mistrz Polski gra o Ligę ElityW poprzednim planie nie było eliminacji, więc mistrzowie dziewięciu krajów, także Polski, nie mieli drogi do najważniejszego pucharu. Teraz ją mają.
+Podział tabeliW Szkocji, Austrii, Szwajcarii, Danii i Rumunii po części sezonu czołówka gra o tytuł, a reszta o utrzymanie. Wcześniej była tam zwykła tabela.
+Dwa mistrzostwa w sezonieArgentyna, Meksyk i Kolumbia mają mistrza jesieni i mistrza wiosny, a o oba tytuły gra się w fazie pucharowej. Wcześniej był jeden mistrz.
+Ligi bez spadkuW USA, Meksyku i Australii nikt nie spada z najwyższej ligi i nikt do niej nie awansuje. USA dostały pięć dywizji i fazę o tytuł dla 16 drużyn, a Australia i Indie fazę o tytuł dla sześciu.
+Awans, spadek i barażeSprawdzone osobno dla każdej ligi. W Kolumbii spadają dwa kluby z najgorszą średnią punktów z trzech lat, a w Argentynie jeden za średnią i jeden za ostatnie miejsce w sezonie.
+DerbyPoprzedni plan w ogóle ich nie miał. Teraz jest 188 par rywali, w każdym kraju jeden największy mecz, a w Argentynie cała kolejka derbów.
+Puchary Azji i Ameryki PółnocnejWróciły prawdziwe układy: dwumecze bez grup na północy, dwie tabele po 16 i turniej finałowy w Azji. Kolumbia, Chile i Indie nie mają już za dużo miejsc.
+Klubowy Turniej PlanetyGra w nim najwyżej dwóch przedstawicieli jednego kraju, a nie po prostu 32 najsilniejsze kluby. Mistrz Afryki ma szansę na finał Superpucharu Planety.
+Puchary krajoweRezerwy w nich nie grają, a finał ma stałe miasto i miasto zapasowe. Puchar ligi dostało też Chile, a Meksyk ma puchar kraju od drugiego sezonu.
+Zimowa przerwaAustria, Dania, Szwecja, Norwegia i Japonia mają długą przerwę, jak naprawdę. Kluby z gorących, suchych i wysoko położonych miast mają własną pogodę.
+Kluby i ich siłaBrazylia ma 64 kluby zamiast 60. Kraje Ameryki Południowej, Korea i USA mają nowsze składy lig. Siła spadła klubom z Meksyku i słabszym klubom z Arabii Saudyjskiej, a wzrosła w Kolumbii, Argentynie i Norwegii.
+Transfery i pieniądzePrzed 18. urodzinami nie ma transferu za granicę poza Unią, oferty idą prawdziwymi drogami, a płace i trybuny zależą od kraju.
+Ligi i kluby: wybierz kraj
+Każdy klub ma zmyśloną nazwę, barwy, siłę w skali 1–99 (tej samej co dziś w grze), stadion i liczbę miejsc. Herby rysuję tak samo jak w grze.
+Szukaj klubu, miasta albo stadionu
+Wczytuję kluby…
+Puchary
+Kto gra w Brazylii albo Japonii, nie może grać w europejskich pucharach. Dlatego Ameryki i Azja dostają własne, a najlepsi spotykają się w turniejach świata.
+ |  | Puchar | Gdzie | Jak w grze | Kiedy
+ | Liga Elity, Puchar Kontynentu, Puchar Odkrywców | Europa | Zasady zostają bez zmian, zmienia się podział miejsc. Pierwszy sezon ma już dziś prawdziwy podział. Od drugiego sezonu miejsca dostaje 18 krajów, tabela jest niżej. | już w grze, nowy podział w etapie 2
+ | Superpuchar Elity | Europa | Jeden mecz około 12 sierpnia: zwycięzca Ligi Elity ze zdobywcą Pucharu Kontynentu. Od drugiego sezonu. Nazwa robocza. | etap 2
+ | Wielki Puchar Południa | Ameryka Południowa | Najważniejszy puchar kontynentu. 32 kluby w ośmiu grupach, potem dwumecze i jeden finał. Brazylia 7 miejsc, Argentyna 6, Kolumbia i Chile po 3, sześć pozostałych krajów 13. Trzecia drużyna grupy gra dalej w drugim pucharze. Kluby z jednej grupy nie trafiają na siebie w 1/8 finału. Grupy od 28 sierpnia do 22 listopada, dalsze rundy od lutego, finał 26 maja. | etap 3
+ | Puchar Dwóch Oceanów | Ameryka Południowa | Drugi puchar. 32 kluby w ośmiu grupach. Zwycięzcy grup idą prosto do 1/8 finału, a drugie drużyny grają o nią dwumecz z trzecimi drużynami głównego pucharu. Brazylia i Argentyna po 6 miejsc, Kolumbia i Chile po 3, pozostałe kraje 14. Grupy od 28 sierpnia do 22 listopada, baraż na przełomie stycznia i lutego, finał 26 maja. | etap 3
+ | Superpuchar Południa | Ameryka Południowa | Jeden mecz na początku sezonu: zwycięzca głównego pucharu ze zwycięzcą drugiego. Od drugiego sezonu. Nazwa robocza. | etap 3
+ | Wielki Puchar Północy | Ameryka Północna | Najważniejszy puchar regionu. 27 klubów, bez grup, tak jak naprawdę: 22 grają pierwszą rundę, a 5 czeka w następnej. Do półfinału dwumecze, potem jeden finał. Meksyk 9 miejsc, USA z Kanadą 7, w tym zawsze najlepszy klub z Kanady, kluby z Ameryki Środkowej i Karaibów 11. Pierwsza runda 21 stycznia i 2 lutego, finał 26 maja. | etap 3
+ | Letni Puchar Północy | Ameryka Północna | To prawdziwe rozgrywki i jedna z dróg do głównego pucharu. Na razie te trzy miejsca damy z tabeli ligi. | odłożony
+ | Wielki Puchar Wschodu | Azja z Australią | Najważniejszy puchar regionu. Dwie osobne tabele po 16 klubów, zachód i wschód, po 8 kolejek. Po 8 najlepszych gra dwumecze w marcu, a ćwierćfinały, półfinały i finał są w jednym mieście w Arabii Saudyjskiej pod koniec kwietnia. Arabia Saudyjska i Japonia po 5 miejsc, Korea Południowa 3, Chiny 2, Australia 1, inne kraje 16. Ostatnia kolejka jest 6 grudnia. Klub z Indii wchodzi tu dopiero po wygraniu Pucharu Siedmiu Mórz i gra wtedy w tabeli zachodniej. | etap 4
+ | Puchar Siedmiu Mórz | Azja z Australią | Drugi puchar regionu. 32 kluby w ośmiu grupach. Korea Południowa 2 miejsca, pozostałe pięć krajów po jednym, kluby z innych państw Azji 25. Grupy od 28 sierpnia do 22 listopada, 1/8 finału w lutym, finał 26 maja. | etap 4
+ | Superpuchar Planety | Świat | Sześciu mistrzów kontynentów. Azja gra z Oceanią 24 sierpnia, zwycięzca z Afryką 10 września, a obie Ameryki między sobą 30 listopada. Półfinał 12 grudnia, finał z mistrzem Europy 23 grudnia, trzy dni po ostatniej kolejce ligi. Od drugiego sezonu. | etap 5
+ | Klubowy Turniej Planety | Świat | Odpowiednik klubowych mistrzostw świata: 32 kluby, zwycięzcy pucharów kontynentów i najlepsi z rankingu, najwyżej dwa z jednego kraju. Latem 2029, potem co cztery lata, najwyżej 7 meczów. Europa 12 miejsc, Ameryka Południowa 6, Ameryka Północna, Azja i Afryka po 4, Oceania 1, gospodarz 1. Układ jak w 2025 roku; w 2029 prawdziwy turniej ma mieć 48 klubów. | etap 5
+Miejsca w pucharach Europy od drugiego sezonu
+Wiersze należą do miejsca w rankingu krajów, nie do nazwy kraju. Gdy Polska awansuje w rankingu, dostaje miejsca z wyższego wiersza.
+ |  | Kraj | Liga Elity | Eliminacje do Ligi Elity | Puchar Kontynentu | Puchar Odkrywców
+ | 1. Anglia | 5 | – | 2 | 1
+ | 2. Hiszpania | 5 | – | 2 | 1
+ | 3. Włochy | 4 | – | 2 | 1
+ | 4. Niemcy | 4 | – | 2 | 1
+ | 5. Francja | 3 | 1 | 2 | 1
+ | 6. Portugalia | 2 | 1 | 2 | 1
+ | 7. Holandia | 1 | 1 | 1 | 2
+ | 8. Belgia | 1 | 1 | 1 | 2
+ | 9. Turcja | 1 | 1 | 1 | 2
+ | 10. Polska | – | 1 | 1 | 1
+ | 11. Dania | – | 1 | 1 | 1
+ | 12. Norwegia | – | 1 | 1 | 1
+ | 13. Austria | – | 1 | 1 | 1
+ | 14. Szkocja | – | 1 | 1 | 1
+ | 15. Szwajcaria | – | 1 | 1 | 1
+ | 16. Szwecja | – | 1 | 1 | 1
+ | 17. Rumunia | – | 1 | 1 | 1
+ | 18. Irlandia | – | 1 | – | 1
+ | Inne kraje Europy | 3 | 4 | 6 | 11
+ | Z eliminacji | 7 | – | 7 | 4
+ | Razem | 36 | 18 | 36 | 36
+Eliminacje do Ligi Elity
+Gra rozstrzyga je w tle według siły klubów, zanim zacznie się sezon. O Ligę Elity walczy mistrz każdego z dziewięciu krajów bez pewnego miejsca (miejsca 10–18 w rankingu), także Polski. Druga, osobna ścieżka jest dla klubów bez tytułu mistrza: po jednym z krajów z miejsc 5–9, na początku z Francji, Portugalii, Holandii, Belgii i Turcji. Gracz widzi jedną z trzech wiadomości: „Twój klub wszedł do Ligi Elity”, „Zagracie w Pucharze Kontynentu” albo „Zagracie w Pucharze Odkrywców”. Nikt nie traci całej jesieni w Europie.
+To zmiana także dla Polski. Dziś w grze najsłabszy z sześciu krajów, zwykle Polska, ma od drugiego sezonu jedno pewne miejsce w Lidze Elity. Po zmianie musi je wywalczyć, jak naprawdę.
+Kto dostaje miejsca
+Kraje zgłaszają kluby z tabeli, która kończy się w maju. Dotyczy to też Szwecji, Norwegii i Irlandii.
+W Europie zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu (w Irlandii w Pucharze Odkrywców).
+W Amerykach i Azji najpierw wchodzi mistrz albo obaj mistrzowie połów sezonu, potem zdobywca pucharu kraju, potem najlepsi w tabeli całego roku. W Chile miejsce ma też zwycięzca pucharu ligi.
+Wyjątki: w Australii i Indiach miejsce dostaje lider tabeli, a nie zwycięzca fazy o tytuł. W Kolumbii zdobywca pucharu kraju gra w Pucharze Dwóch Oceanów, a nie w głównym. W USA z Kanadą jedno z siedmiu miejsc ma zawsze najlepszy klub z Kanady.
+Gdy jeden klub ma dwa trofea, wolne miejsce przechodzi na następny klub w tabeli całego roku.
+W pierwszym sezonie z nowymi ligami w Amerykach i Azji grają najsilniejsze kluby każdego kraju, bo nie ma jeszcze mistrzów.
+Drużyny rezerw, Vaduz i dwa kluby z Nowej Zelandii nie dostają miejsca. Przechodzi ono na następny klub.
+Co daje wygrana
+Wygrywasz drugi puchar, za rok grasz w głównym. Wygrywasz główny, grasz o Superpuchar Planety i masz miejsce w najbliższym Turnieju Planety. Wygrywasz Puchar Odkrywców, trzeci puchar Europy, za rok grasz w Pucharze Kontynentu. Gra powie to jednym zdaniem zaraz po finale.
+Gdy zwycięzca nie ma tego miejsca ze swojej ligi, wchodzi kosztem jednego klubu z krajów, których lig nie ma w grze. Liczba klubów w pucharze się nie zmienia.
+Puchary krajowe i miasta finałów
+Każdy nowy kraj ma puchar kraju: zawsze jeden mecz w rundzie i finał w stałym mieście. Gdy w finale gra gospodarz stadionu, mecz przenosi się do miasta zapasowego. Jeśli drugi finalista jest akurat z miasta zapasowego, finał zostaje w głównym mieście, a w Danii idzie do trzeciego. Tam, gdzie finał naprawdę zostaje na miejscu, na przykład w Holandii i Szwajcarii, zostaje też w grze. Drużyny rezerw nie grają w pucharach kraju. Szkocja, Portugalia, Japonia i Chile mają też puchar ligi. W Kolumbii finał to naprawdę dwumecz, u nas jeden mecz w Barranquilli.
+HolandiaRotterdam, 47 500 miejsc50 klubów, 6 rund; zawsze w tym mieście
+BelgiaBruksela, 50 093 miejsca52 kluby, 6 rund; zawsze w tym mieście
+SzwajcariaBerno, 31 783 miejsca34 kluby, 6 rund; zawsze w tym mieście
+PortugaliaOeiras pod Lizboną, 37 593 miejsca52 kluby, 6 rund; zawsze w tym mieście
+TurcjaAntalya, 32 539 miejsc74 kluby, 7 rund; zapasowo Gaziantep, 30 320 miejsc
+RumuniaBukareszt, 55 634 miejsca68 klubów, 7 rund; zapasowo Cluj, 30 201 miejsc
+AustriaKlagenfurt, 32 000 miejsc56 klubów, 6 rund; zapasowo Wiedeń, 50 865 miejsc
+SzkocjaGlasgow, 51 866 miejsc32 kluby, 6 rund; zawsze w tym mieście
+IrlandiaDublin, 51 711 miejsc36 klubów, 6 rund; zawsze w tym mieście
+DaniaKopenhaga, 38 065 miejsc36 klubów, 6 rund; zapasowo Brøndby, 28 000 miejsc albo Esbjerg, 17 442 miejsca
+SzwecjaSztokholm, 50 653 miejsca63 kluby, 6 rund; zapasowo Göteborg, 18 454 miejsca
+NorwegiaOslo, 27 182 miejsca60 klubów, 6 rund; zawsze w tym mieście
+USA i KanadaNowy Jork, 82 500 miejsc72 kluby, 7 rund; zapasowo Baltimore, 70 745 miejsc
+MeksykMeksyk, 87 523 miejsca51 klubów, 6 rund; zapasowo Puebla, 51 726 miejsc
+ArgentynaSantiago del Estero, 30 000 miejsc110 klubów, 7 rund; zapasowo Córdoba, 57 000 miejsc
+BrazyliaBrasília, 72 788 miejsc64 kluby, 6 rund; zawsze w tym mieście
+KolumbiaBarranquilla, 65 000 miejsc64 kluby, 7 rund; zapasowo Pereira, 30 297 miejsc
+ChileSantiago, 48 665 miejsc32 kluby, 5 rund; zapasowo Concepción, 30 448 miejsc
+JaponiaTokio, 67 750 miejsc60 klubów, 6 rund; zawsze w tym mieście
+Korea PołudniowaSeul, 66 704 miejsca41 klubów, 6 rund; zapasowo Goyang, 41 311 miejsc
+ChinySuzhou, 40 933 miejsca51 klubów, 6 rund; zapasowo Changsha, 55 000 miejsc
+Arabia SaudyjskaDżudda, 62 345 miejsc32 kluby, 5 rund; zapasowo Taif, 20 000 miejsc
+IndieKalkuta, 68 000 miejsc38 klubów, 6 rund; zapasowo Cuttack, 45 000 miejsc
+AustraliaMelbourne, 30 050 miejsc54 kluby, 6 rund; zapasowo Canberra, 25 011 miejsc
+Co to zmienia w grze
+Sprawdziłem w kodzie gry i na zapisanych karierach, co się uda, a co trzeba najpierw przebudować.
+Co zobaczy gracz
+W kreatorze wybiera kraj akademii z 30, a nie z 6. Start nadal na trzecim poziomie. Tam, gdzie to naprawdę ligi amatorskie, będzie napis „ligi regionalne”.
+Każdy kraj gra po swojemu: podział tabeli, faza o tytuł, dwa mistrzostwa w sezonie albo liga bez spadku.
+Derby w każdym kraju, z jednym największym meczem.
+W Tabelach najpierw wybiera kraj, potem rozgrywki.
+Stare kariery
+Sprawdziłem to na kopii gry. Samo dopisanie lig na końcu listy psuje stare kariery: otwierają się, ale sezonu nie da się dokończyć. Dlatego etap 0 jest konieczny. Po nim stara kariera dostaje nowe ligi od najbliższego lata i nic z niej nie znika.
+Szybkość
+Gracz nie powinien zauważyć różnicy. Cały sezon około 90 dodatkowych lig w trybie skróconym policzył się na moim komputerze w ok. 0,02 sekundy. Pełne szczegóły dla wszystkich lig byłyby odczuwalne na telefonie, więc dostaje je kraj gracza i sześć obecnych.
+Ile meczów w sezonie
+Zawodnik gra każdy mecz, więc celem jest najwyżej około 60 meczów klubu, nawet gdy klub dochodzi do wszystkich finałów. Ponad to wychodzą: Szkocja 62, Rumunia 61, Kolumbia 61. W tych trzech krajach kluby grające w pucharach kontynentu wchodzą do pucharu kraju dopiero od 1/8 finału, a w Szkocji do pucharu ligi od ćwierćfinału. Bez tego byłoby tam od 63 do 65 meczów. Trochę ponad cel zostaje, bo tyle gra tylko klub, który dochodzi do wszystkich finałów. Superpuchary, turniej letni i mecze kadry są poza tą sumą.
+Zasady wspólne dla całego świata
+Ranga ligi
+Każda liga ma rangę od 1 do 5. Bez niej strzelec z Indii zabierałby Kryształowy But strzelcom z Anglii.
+ |  | Ranga | Kraje | Waga gola
+ | 1 | Anglia, Hiszpania, Włochy, Niemcy, Francja | 2
+ | 2 | Polska, Holandia, Portugalia, Turcja, Belgia, Dania, Brazylia, Argentyna | 1,5
+ | 3 | Austria, Szwajcaria, Szwecja, Norwegia, USA i Kanada, Meksyk, Kolumbia, Japonia, Korea Południowa, Arabia Saudyjska | 1,5
+ | 4 | Szkocja, Rumunia, Chile, Chiny, Australia | 1 (Szkocja 1,5, Rumunia 1,5)
+ | 5 | Irlandia, Indie | 1
+W Europie wagi są jak w prawdziwej nagrodzie: pięć najsilniejszych lig razy 2, miejsca 6–22 razy 1,5, reszta razy 1. Dlatego Szkocja i Rumunia mają 1,5. Poza Europą to nasza skala.
+Skąd przychodzą oferty
+Zależy od kraju, w którym zawodnik gra. Najczęściej z krajów, do których naprawdę prowadzi stamtąd droga, potem z krajów o tym samym języku i z sąsiednich (dla Polski są to Niemcy), najrzadziej z pozostałych: w stosunku 3 do 2 do 1. Zawsze zostaje oferta z kraju, w którym zawodnik gra, jeśli ktoś go tam chce.
+ |  | Gdzie grasz | Skąd najczęściej przyjdzie oferta
+ | Brazylia | Portugalia
+ | Argentyna | Brazylia, Hiszpania, Meksyk
+ | Kolumbia, Chile | Argentyna, Brazylia, Meksyk
+ | Irlandia | Szkocja, Anglia (poziomy 2 i 3)
+ | Australia | Szkocja, Dania, Japonia
+ | Japonia | Belgia, Niemcy
+ | Dania, Norwegia | Holandia, Belgia, Niemcy
+ | Każdy kraj, od 30. roku życia | Arabia Saudyjska, USA i Kanada
+Transfery
+Do 18. urodzin tylko do klubu z tego samego kraju. W krajach Unii Europejskiej i w Norwegii także do innych krajów tej grupy. Gracz zobaczy: „Klub z zagranicy poczeka do twoich 18. urodzin.”
+Z najsłabszej ligi nie da się jednym latem wskoczyć do najlepszego klubu świata. Wyjątkiem jest zdobywca wielkiej nagrody.
+W USA, Meksyku i Australii nikt nie awansuje do najwyższej ligi, więc wyróżniający się zawodnik z drugiego poziomu dostaje pewną ofertę z pierwszego.
+Klub z Azji, Australii albo Meksyku bierze zawodnika z zagranicy do pierwszego składu, nie na ławkę.
+Wydarzenie „duże pieniądze daleko stąd” prowadzi do najbogatszych klubów Arabii Saudyjskiej i USA, częściej po 29. roku życia albo po wielkiej nagrodzie. Ceną jest słabsza liga i mniejsza szansa na Kryształową Piłkę.
+Pieniądze i trybuny
+Pensja zależy od siły klubu i od kraju: Portugalia razy 0,7, Irlandia razy 0,8, Brazylia razy 0,85, Argentyna razy 0,45, Kolumbia razy 0,4, Chile razy 0,5, Indie razy 0,8. W pozostałych krajach bez zmian.
+Cztery najbogatsze kluby saudyjskie płacą 2,75 raza tyle, co inne kluby o tej samej sile.
+W Arabii Saudyjskiej i Indiach zwykły mecz ma trybuny zapełnione w połowie. Wielkie derby są pełne wszędzie.
+Każda liga ma swój rekord transferowy, na przykład Arabia Saudyjska 90 mln euro, a USA około 25 mln. 10 krajów trzeba jeszcze sprawdzić.
+Wszystkie te liczby są na start, dobiorę je w próbach.
+Trzy długie kariery w iCloud
+Pomiar na karierze po 24 sezonach, po kompresji, pomnożony przez trzy miejsca na kariery. Biała kreska to 960 KB, tyle Apple daje całej grze. Android ma dużo większy limit.
+Dziś, 6 krajówok. 675 KB
+30 krajów, odległe ligi w skrócieok. 811 KB, mieści się
+30 krajów, wszystko w szczegółachok. 1750 KB, za dużo prawie dwa razy
+Co nadal różni się od rzeczywistości
+Po audycie zostały świadome uproszczenia. Każde zdanie zniknie stąd, gdy dana rzecz trafi do gry.
+Kalendarz
+Wszystkie kraje grają od sierpnia do maja. Naprawdę Brazylia, Argentyna, Kolumbia, Chile, Korea Południowa, Chiny, Szwecja, Norwegia i Irlandia grają od wiosny do jesieni albo od stycznia do grudnia.
+Finały pucharów Ameryki Południowej są w grze wiosną, naprawdę w listopadzie. Finał pucharu kraju jest wiosną także w Brazylii, Argentynie, Kolumbii, Chile, USA, Chinach, Indiach, Australii i Irlandii, choć naprawdę gra się go latem, jesienią albo w grudniu.
+Długą przerwę zimową ma tylko pięć krajów, reszta ma wspólną. W Korei i Chinach gra się więc zimą na mrozie, a w Belgii nie ma meczów między świętami, choć naprawdę są.
+Gdy latem kadra i klub grają jednocześnie, zawodnik jest z kadrą.
+Ligi
+Z najniższego poziomu w grze nikt nie spada, bo niższych lig nie ma. Naprawdę prawie wszędzie się spada.
+W Australii, USA, Kolumbii, Holandii i Irlandii awanse z najniższych lig są naszym dodatkiem. W Meksyku, Korei Południowej i Chinach zmyślona jest część tych zasad.
+Trzeci poziom jest przycięty albo ułożony inaczej w Rumunii, Austrii, Argentynie, Chile, Kolumbii, Meksyku, Australii, Indiach, Irlandii i Chinach. Drugi poziom w Australii to naprawdę krótki turniej, u nas liga na cały rok.
+Faza o tytuł jest krótsza w Kolumbii, w Meksyku i na drugim poziomie w USA.
+Brazylia nie ma mistrzostw stanowych. Argentyna nie ma dodatkowego tytułu za cały rok ani meczów o utrzymanie między ligami.
+Przez pierwsze dwa sezony Argentyna i Kolumbia nie mają jeszcze trzech lat wyników, więc spadają po prostu dwa ostatnie kluby tabeli.
+W Holandii, Austrii, Danii i Rumunii nie ma dodatkowych meczów o ostatnie miejsce w pucharach Europy, decyduje tabela.
+Gra nie odmawia awansu za brak licencji, choć tak bywa na przykład w Rumunii i Korei Południowej.
+Puchary
+Eliminacje do pucharów Europy liczą się w tle. W pozostałych pucharach kontynentów i we wszystkich pucharach krajowych rund wstępnych nie ma wcale.
+Superpucharów krajowych na razie nie ma w żadnym kraju. Dojdą na końcu, od drugiego sezonu.
+Puchary krajowe mają same pojedyncze mecze i żadnych grup. Naprawdę dwumecze są w Belgii, Turcji, Danii, Brazylii, Kolumbii i Chile, a grupy w Rumunii, Szwecji, Kolumbii, Chile i Indiach.
+Finał ma stałe miasto. Naprawdę w Szwecji gospodarza się losuje, w USA i Australii finał jest u finalisty, a w Turcji i Rumunii miasto zmienia się z roku na rok.
+USA i Kanada mają jeden wspólny puchar, naprawdę dwa osobne. Pucharu ligi dla niższych poziomów w USA nie ma. Układ pucharu Meksyku jest nasz, bo prawdziwego jeszcze nie ogłoszono. Portugalia ma duży puchar ligi już od pierwszego sezonu.
+Letni Puchar Północy jest odłożony, a jego trzy miejsca w głównym pucharze dostają kluby z tabeli.
+Klub z Indii ma jedno pewne miejsce w Pucharze Siedmiu Mórz, naprawdę musi przejść eliminacje. Vaduz nie gra w Europie, choć naprawdę wchodzi tam przez puchar Liechtensteinu.
+Klubowy Turniej Planety ma 32 kluby, jak w 2025 roku. W 2029 naprawdę ma ich być 48.
+Kluby i transfery
+Gra nie zna limitów obcokrajowców, limitów płac ani pozwoleń na pracę.
+Zimą nie da się przejść do odległej ligi zapisanej w skrócie. Taka oferta jest ważna od lata.
+Nazwy klubów i stadionów są zmyślone, a siła klubu to nasz szacunek. Barwy i liczba miejsc najmniejszych klubów są przybliżone.
+Kluby, które naprawdę dzielą stadion, mają w grze osobne nazwy obiektów.
+Składy lig są z lat 2026 i 2027, zależnie od kraju. Trzeci poziom w USA, Chile i Korei Południowej trzeba odświeżyć tuż przed budową tych krajów.
+Dokładna lista dla każdego kraju jest wyżej, w części „Ligi i kluby”, pod napisem „Jak jest naprawdę i co upraszczamy”.
+Kolejność prac
+Każdy etap to osobna paczka z pełnymi testami: stare kariery, 20 sezonów w każdym nowym kraju, 10 języków i wygląd na telefonach. Wersji 1.0, która czeka na decyzję Apple, nie ruszamy; nowe ligi wejdą w aktualizacji po niej.
+0. Fundamentgracz widzi tylko poprawioną siłę kilku ligNowe kluby dostają własne numery, a liczba kolejek i zasady awansu przechodzą do danych ligi. Gra uczy się rzeczy, których dziś nie umie: podziału tabeli, trzech i czterech rund oraz różnych baraży. Dochodzą listy derbów, ranga lig, granica skoku w transferach, zasada 18 lat, płace i frekwencja kraju. Gra zaczyna też sprawdzać wersję zapisu, żeby starszy telefon nie otworzył kariery, której nie zna. Tę wersję trzeba wydać przed pierwszym nowym krajem.
+0krajów
+1. PróbaHolandia i SzkocjaMały zakres, który sprawdza najwięcej naraz: starą karierę z nowymi ligami, cztery rundy i podział tabeli w Szkocji, baraże, puchar ligi z finałem w grudniu, nazwiska i teksty w 10 językach. Holandia ma już u nas język i sześć klubów. Do etapu 2 oba kraje mają w pucharach Europy tyle miejsc, ile dziś zajmują ich kluby: Holandia po 2 w każdym z trzech pucharów, Szkocja po 1 w Pucharze Kontynentu i Pucharze Odkrywców. Od drugiego sezonu dostają je najlepsi z ich własnych tabel.
++288 klubów
+2. Reszta EuropyPortugalia, Turcja, Belgia, Austria, Szwajcaria, Dania, Szwecja, Norwegia, Rumunia, IrlandiaNajpierw nowy podział miejsc w europejskich pucharach dla 18 krajów, eliminacje w tle i Superpuchar Elity, potem kraje. Dochodzą długie zimowe przerwy w Austrii, Danii, Szwecji i Norwegii oraz podział tabeli w Austrii, Szwajcarii, Danii i Rumunii. Zacząłbym od Turcji, Portugalii i Belgii.
++10557 klubów
+3. Obie AmerykiBrazylia, Argentyna, USA i Kanada, Meksyk, Kolumbia, ChileOdległe ligi zaczynają działać w skrócie, żeby kariera mieściła się w iCloud. Nowe funkcje: dwa mistrzostwa w sezonie, faza o tytuł, ligi bez spadku, dywizje, spadek za średnią z trzech lat i kolejka derbów. Do tego trzy puchary kontynentu, Superpuchar Południa, pogoda dla miast i 38 wymyślonych klubów z krajów bez lig.
++6408 klubów
+4. Azja z AustraliąJaponia, Korea Południowa, Arabia Saudyjska, Chiny, Australia, IndieDwa puchary regionu, w tym dwie tabele po 16 i turniej finałowy w jednym mieście. Nowe nazwiska, pogoda dla Indii i Chin, płace czterech bogatych klubów saudyjskich i 41 wymyślonych rywali. Jeśli to za dużo, Azja rusza bez Pucharu Siedmiu Mórz.
++6320 klubów
+5. Światturnieje mistrzówSuperpuchar Planety co rok i Klubowy Turniej Planety co cztery lata. Na końcu, bo potrzebują zwycięzców wszystkich pucharów kontynentów. Do tego cztery kluby z Afryki, jeden z Oceanii i superpuchary krajowe tam, gdzie naprawdę istnieją, także w Polsce, Anglii, Hiszpanii, Włoszech, Niemczech i Francji.
+2turnieje
+Źródła i pewność danych
+Skąd to wiem
+Stron nie dało się stąd otworzyć, więc fakty pochodzą ze streszczeń w wyszukiwarce. Przy każdym kraju wyżej są jego źródła, razem 244 adresy. Najpewniejszy jest skład najwyższych lig i pojemność dużych stadionów. Najsłabiej potwierdzone są barwy i trybuny małych klubów z trzeciego poziomu.
+Nazwy klubów
+Po ułożeniu listy inne osoby próbowały znaleźć prawdziwy klub, przydomek albo herb za każdą nazwą. Zmieniły to, co było za blisko prawdy, np. „México Pedregal” i „Bogotá Monserrate”. Podejrzane nazwy sprawdzały w wyszukiwarce, resztę z własnej wiedzy, więc małego klubu amatorskiego o takiej nazwie nie da się wykluczyć.
+Listy lig w serii FIFA i EA FC
+EA FC 27: lista lig
+EA FC 27: ligi według FUTBIN
+EA FC 27: powrót Meksyku
+EA FC 27: Indie
+EA FC 26
+EA FC 24
+FIFA 23: co doszło, co zniknęło
+FIFA 22
+FIFA 22: debiut Indii
+FIFA 21
+FIFA 20: nowe ligi
+Kolumbia poza FIFA 22
+Chile w serii
+Pojedyncze kluby spoza lig w EA FC 27

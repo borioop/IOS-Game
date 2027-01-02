@@ -1,0 +1,467 @@
+{
+ "south": [
+  {
+   "n": "Montevideo Candombe",
+   "a": "#1B1B1B",
+   "b": "#F2C500",
+   "c": "Urugwaj",
+   "p": 75,
+   "s": 40000,
+   "st": "Estadio del Candombe",
+   "why": "candombe = Afro-Uruguayan drum music of Montevideo; know of no real club with this name"
+  },
+  {
+   "n": "Montevideo Murgas",
+   "a": "#F4F4F4",
+   "b": "#1F4E9E",
+   "c": "Urugwaj",
+   "p": 73,
+   "s": 34000,
+   "st": "Estadio de las Murgas",
+   "why": "murga = carnival street-theatre troupe; know of no real club with this name"
+  },
+  {
+   "n": "Montevideo Ombúes",
+   "a": "#6A2C91",
+   "b": "#FFFFFF",
+   "c": "Urugwaj",
+   "p": 69,
+   "s": 18000,
+   "st": "Estadio Los Ombúes",
+   "why": "ombú = big shade tree of the pampa; know of no real club with this name"
+  },
+  {
+   "n": "Maldonado Pinares",
+   "a": "#C8102E",
+   "b": "#0B7A3B",
+   "c": "Urugwaj",
+   "p": 67,
+   "s": 22000,
+   "st": "Estadio Los Pinares",
+   "why": "pinares = coastal pine woods of the Maldonado shore; know of no real club with this name"
+  },
+  {
+   "n": "Colonia Azulejos",
+   "a": "#2F7D4F",
+   "b": "#F5F0E1",
+   "c": "Urugwaj",
+   "p": 66,
+   "s": 6500,
+   "st": "Estadio de los Azulejos",
+   "why": "azulejos = painted tiles, a museum theme of Colonia old town; know of no real club with this name"
+  },
+  {
+   "n": "Asunción Arpas",
+   "a": "#14408C",
+   "b": "#D2202F",
+   "c": "Paragwaj",
+   "p": 73,
+   "s": 45000,
+   "st": "Estadio de las Arpas",
+   "why": "arpa = the Paraguayan harp, national instrument; know of no real club with this name"
+  },
+  {
+   "n": "Asunción Lapachos",
+   "a": "#F7F7F7",
+   "b": "#1A1A1A",
+   "c": "Paragwaj",
+   "p": 72,
+   "s": 22000,
+   "st": "Estadio Los Lapachos",
+   "why": "lapacho = pink-flowering national tree; know of no real club with this name"
+  },
+  {
+   "n": "Asunción Tereré",
+   "a": "#101010",
+   "b": "#E8E8E8",
+   "c": "Paragwaj",
+   "p": 70,
+   "s": 10100,
+   "st": "Estadio del Tereré",
+   "why": "tereré = cold yerba mate infusion (no alcohol); know of no real club with this name"
+  },
+  {
+   "n": "Luque Filigrana",
+   "a": "#F5C400",
+   "b": "#1C3F94",
+   "c": "Paragwaj",
+   "p": 69,
+   "s": 27000,
+   "st": "Estadio de la Filigrana",
+   "why": "filigrana = gold and silver filigree craft of Luque; know of no real club with this name"
+  },
+  {
+   "n": "Ciudad del Este Saltos",
+   "a": "#B5121B",
+   "b": "#FFFFFF",
+   "c": "Paragwaj",
+   "p": 68,
+   "s": 28000,
+   "st": "Estadio de los Saltos",
+   "why": "saltos = the waterfalls of the Monday river by the town; know of no real club with this name"
+  },
+  {
+   "n": "Quito Chagras",
+   "a": "#FAFAFA",
+   "b": "#B3182B",
+   "c": "Ekwador",
+   "p": 75,
+   "s": 41500,
+   "st": "Estadio de los Chagras",
+   "why": "chagra = Andean highland horseman; know of no real club with this name"
+  },
+  {
+   "n": "Guayaquil Estero",
+   "a": "#FFD100",
+   "b": "#12121A",
+   "c": "Ekwador",
+   "p": 74,
+   "s": 57000,
+   "st": "Estadio del Estero",
+   "why": "estero = the tidal inlet that runs through Guayaquil; know of no real club with this name"
+  },
+  {
+   "n": "Guayaquil Amorfino",
+   "a": "#1D55B5",
+   "b": "#C9CED6",
+   "c": "Ekwador",
+   "p": 72,
+   "s": 40000,
+   "st": "Estadio Amorfino",
+   "why": "amorfino = sung folk verse of the Ecuadorian coast; know of no real club with this name"
+  },
+  {
+   "n": "Quito Capulíes",
+   "a": "#161616",
+   "b": "#E4572E",
+   "c": "Ekwador",
+   "p": 71,
+   "s": 12000,
+   "st": "Estadio Los Capulíes",
+   "why": "capulí = Andean wild cherry tree; know of no real club with this name"
+  },
+  {
+   "n": "Cuenca Toquilla",
+   "a": "#C21F2D",
+   "b": "#F3D24A",
+   "c": "Ekwador",
+   "p": 70,
+   "s": 16500,
+   "st": "Estadio de la Toquilla",
+   "why": "paja toquilla = straw of the woven hats made in Cuenca; know of no real club with this name"
+  },
+  {
+   "n": "Lima Garúa",
+   "a": "#F2E6C8",
+   "b": "#7A1E2B",
+   "c": "Peru",
+   "p": 70,
+   "s": 80000,
+   "st": "Estadio de la Garúa",
+   "why": "garúa = the fine winter drizzle of Lima; know of no real club with this name"
+  },
+  {
+   "n": "Lima Acantilados",
+   "a": "#1E2A5A",
+   "b": "#FFFFFF",
+   "c": "Peru",
+   "p": 68,
+   "s": 34000,
+   "st": "Estadio Los Acantilados",
+   "why": "acantilados = the sea cliffs of Lima; know of no real club with this name"
+  },
+  {
+   "n": "Arequipa Sillar",
+   "a": "#D9222A",
+   "b": "#1A1A1A",
+   "c": "Peru",
+   "p": 67,
+   "s": 40000,
+   "st": "Estadio del Sillar",
+   "why": "sillar = white volcanic stone Arequipa is built of; know of no real club with this name"
+  },
+  {
+   "n": "Cusco Andenes",
+   "a": "#B51F2E",
+   "b": "#F4F4F4",
+   "c": "Peru",
+   "p": 66,
+   "s": 42000,
+   "st": "Estadio de los Andenes",
+   "why": "andenes = Inca farming terraces; know of no real club with this name"
+  },
+  {
+   "n": "Trujillo Marinera",
+   "a": "#F28C1E",
+   "b": "#10306B",
+   "c": "Peru",
+   "p": 64,
+   "s": 25000,
+   "st": "Estadio de la Marinera",
+   "why": "marinera = coastal couple dance, festival in Trujillo; know of no real club with this name"
+  },
+  {
+   "n": "La Paz Kantutas",
+   "a": "#6EB5E0",
+   "b": "#FFFFFF",
+   "c": "Boliwia",
+   "p": 67,
+   "s": 41143,
+   "st": "Estadio de las Kantutas",
+   "why": "kantuta = Andean national flower (altitude side); know of no real club with this name"
+  },
+  {
+   "n": "Santa Cruz Tajibos",
+   "a": "#0E8A44",
+   "b": "#FFFFFF",
+   "c": "Boliwia",
+   "p": 64,
+   "s": 38000,
+   "st": "Estadio Los Tajibos",
+   "why": "tajibo = flowering tree of the lowlands; know of no real club with this name"
+  },
+  {
+   "n": "Cochabamba Molles",
+   "a": "#C4202B",
+   "b": "#2451A6",
+   "c": "Boliwia",
+   "p": 63,
+   "s": 32000,
+   "st": "Estadio Los Molles",
+   "why": "molle = pepper tree of the Cochabamba valley; know of no real club with this name"
+  },
+  {
+   "n": "La Paz Salteñas",
+   "a": "#F2C300",
+   "b": "#18181B",
+   "c": "Boliwia",
+   "p": 62,
+   "s": 41143,
+   "st": "Estadio de las Salteñas",
+   "why": "salteña = baked juicy pasty, a La Paz morning snack; know of no real club with this name"
+  },
+  {
+   "n": "Santa Cruz Taquirari",
+   "a": "#3FA7D6",
+   "b": "#1B1B1B",
+   "c": "Boliwia",
+   "p": 60,
+   "s": 38000,
+   "st": "Estadio del Taquirari",
+   "why": "taquirari = folk dance and music of eastern Bolivia; know of no real club with this name"
+  },
+  {
+   "n": "Caracas Guacamayas",
+   "a": "#C1121F",
+   "b": "#FFC300",
+   "c": "Wenezuela",
+   "p": 64,
+   "s": 24000,
+   "st": "Estadio de las Guacamayas",
+   "why": "guacamayas = the macaws that fly over Caracas; know of no real club with this name"
+  },
+  {
+   "n": "San Cristóbal Páramos",
+   "a": "#F6C600",
+   "b": "#20242B",
+   "c": "Wenezuela",
+   "p": 63,
+   "s": 38000,
+   "st": "Estadio de los Páramos",
+   "why": "páramo = high Andean moorland above the town; know of no real club with this name"
+  },
+  {
+   "n": "Valencia Cabriales",
+   "a": "#7B1C2E",
+   "b": "#FFFFFF",
+   "c": "Wenezuela",
+   "p": 60,
+   "s": 10400,
+   "st": "Estadio del Cabriales",
+   "why": "Cabriales = the river of Valencia; know of no real club with this name"
+  },
+  {
+   "n": "Caracas Araguaneyes",
+   "a": "#1F3F8F",
+   "b": "#F7D117",
+   "c": "Wenezuela",
+   "p": 59,
+   "s": 10000,
+   "st": "Estadio Los Araguaneyes",
+   "why": "araguaney = yellow-flowering national tree; know of no real club with this name"
+  },
+  {
+   "n": "Maturín Guácharos",
+   "a": "#14306E",
+   "b": "#9FC5E8",
+   "c": "Wenezuela",
+   "p": 57,
+   "s": 52000,
+   "st": "Estadio de los Guácharos",
+   "why": "guácharo = oilbird of the cave in Monagas state; know of no real club with this name"
+  }
+ ],
+ "north": [
+  {
+   "n": "San José Yigüirros",
+   "a": "#5B2A86",
+   "b": "#FFFFFF",
+   "c": "Kostaryka",
+   "p": 65,
+   "s": 23000,
+   "st": "Estadio de los Yigüirros",
+   "why": "yigüirro = clay-coloured thrush, national bird; know of no real club with this name"
+  },
+  {
+   "n": "Alajuela Mangos",
+   "a": "#D41F26",
+   "b": "#141414",
+   "c": "Kostaryka",
+   "p": 64,
+   "s": 18000,
+   "st": "Estadio de los Mangos",
+   "why": "mangos = the mango trees of Alajuela central park; know of no real club with this name"
+  },
+  {
+   "n": "Heredia Fortín",
+   "a": "#F4C20D",
+   "b": "#C8202C",
+   "c": "Kostaryka",
+   "p": 61,
+   "s": 8700,
+   "st": "Estadio del Fortín",
+   "why": "El Fortín = old round tower, landmark of Heredia; know of no real club with this name"
+  },
+  {
+   "n": "Tegucigalpa Picacho",
+   "a": "#FFFFFF",
+   "b": "#1C4FA0",
+   "c": "Honduras",
+   "p": 61,
+   "s": 35000,
+   "st": "Estadio El Picacho",
+   "why": "El Picacho = the hill above Tegucigalpa; know of no real club with this name"
+  },
+  {
+   "n": "San Pedro Sula Juniana",
+   "a": "#F2B700",
+   "b": "#16171A",
+   "c": "Honduras",
+   "p": 59,
+   "s": 37000,
+   "st": "Estadio de la Juniana",
+   "why": "Feria Juniana = the June fair of San Pedro Sula; know of no real club with this name"
+  },
+  {
+   "n": "La Ceiba Pico Bonito",
+   "a": "#1A7F3C",
+   "b": "#E63329",
+   "c": "Honduras",
+   "p": 56,
+   "s": 17500,
+   "st": "Estadio Pico Bonito",
+   "why": "Pico Bonito = mountain and park behind La Ceiba; know of no real club with this name"
+  },
+  {
+   "n": "Panamá Esclusas",
+   "a": "#101820",
+   "b": "#FFFFFF",
+   "c": "Panama",
+   "p": 58,
+   "s": 32000,
+   "st": "Estadio de las Esclusas",
+   "why": "esclusas = the canal locks; know of no real club with this name"
+  },
+  {
+   "n": "La Chorrera Piñales",
+   "a": "#1F8A4C",
+   "b": "#F2C230",
+   "c": "Panama",
+   "p": 54,
+   "s": 3500,
+   "st": "Estadio Los Piñales",
+   "why": "piñales = pineapple fields around La Chorrera; know of no real club with this name"
+  },
+  {
+   "n": "Guatemala Barriletes",
+   "a": "#C8232C",
+   "b": "#FFFFFF",
+   "c": "Gwatemala",
+   "p": 59,
+   "s": 26000,
+   "st": "Estadio de los Barriletes",
+   "why": "barriletes = giant festival kites; know of no real club with this name"
+  },
+  {
+   "n": "Quetzaltenango Güipiles",
+   "a": "#D62828",
+   "b": "#1D4ED8",
+   "c": "Gwatemala",
+   "p": 56,
+   "s": 11000,
+   "st": "Estadio de los Güipiles",
+   "why": "güipil = woven highland blouse; know of no real club with this name"
+  },
+  {
+   "n": "San Salvador Izotes",
+   "a": "#F8F8F8",
+   "b": "#1B3B8B",
+   "c": "Salwador",
+   "p": 55,
+   "s": 44000,
+   "st": "Estadio de los Izotes",
+   "why": "izote = yucca flower, national flower; know of no real club with this name"
+  },
+  {
+   "n": "Santa Ana Cafetales",
+   "a": "#C21F1F",
+   "b": "#1E3A8A",
+   "c": "Salwador",
+   "p": 52,
+   "s": 17500,
+   "st": "Estadio Los Cafetales",
+   "why": "cafetales = coffee groves around Santa Ana; know of no real club with this name"
+  },
+  {
+   "n": "Kingston Ackee",
+   "a": "#0B3C8C",
+   "b": "#F4C430",
+   "c": "Jamajka",
+   "p": 55,
+   "s": 35000,
+   "st": "Ackee Park",
+   "why": "ackee = national fruit; know of no real club with this name"
+  },
+  {
+   "n": "Montego Bay Hibiscus",
+   "a": "#C8102E",
+   "b": "#FFFFFF",
+   "c": "Jamajka",
+   "p": 52,
+   "s": 7000,
+   "st": "Hibiscus Park",
+   "why": "hibiscus = common garden flower of the island; know of no real club with this name"
+  },
+  {
+   "n": "Hamilton Escarpment",
+   "a": "#E8792B",
+   "b": "#3A3F45",
+   "c": "Kanada",
+   "p": 60,
+   "s": 23000,
+   "st": "Escarpment Field",
+   "why": "the Niagara Escarpment runs through Hamilton; know of no real club with this name"
+  },
+  {
+   "n": "Ottawa Tulips",
+   "a": "#B3122A",
+   "b": "#F5F5F5",
+   "c": "Kanada",
+   "p": 57,
+   "s": 24000,
+   "st": "Tulip Park",
+   "why": "tulips = the spring tulip festival of Ottawa; know of no real club with this name"
+  }
+ ],
+ "notes": "Names invented, checked by check-goscie.js against the six country files (and for full-name clashes against all kraje-2 files). Clubs sharing a real ground keep the same seats (La Paz x2, Santa Cruz x2). Jamaica and Canada have English stadium names (as in US.json) instead of \"Estadio ...\", because Spanish would look wrong there. \"why\" lines rest on memory plus a few generic web searches (no hits for the names tried)."
+}

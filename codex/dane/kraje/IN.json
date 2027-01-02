@@ -1,0 +1,220 @@
+{
+ "country": "Indie",
+ "code": "IN",
+ "real": {
+  "levels": "Poziom 1 w 2026/27: 13 grających klubów, mecz i rewanż. Lider tabeli dostaje osobne trofeum i miejsce w pucharach Azji, a o tytuł gra 6 najlepszych: miejsca 1–2 od razu w półfinale, miejsca 3–6 grają o wejście, finał 8 maja 2027; czternasty klub (mistrz poziomu 2) nie wniósł opłaty, został wpisany na ostatnie miejsce i spada. Poziom 2: 11 zgłoszonych klubów (jeden wycofał się), najlepszy awansuje na poziom 1, ostatni spada. Poziom 3: 9–10 klubów (źródła różnie podają), dwa najlepsze awansują, ostatni spada na czwarty poziom, w którym gra 19 klubów w 4 grupach.",
+  "season": "Poziom 1: październik–maj, poziomy 2 i 3: październik–kwiecień (z przerwami).",
+  "cup": "Letni puchar rozgrywany od XIX wieku, z grupami i fazą pucharową (lipiec–sierpień), oraz superpuchar federacji. Na wiosnę 2027 federacja wstępnie planuje powrót dawnego pucharu krajowego. W grze: jeden puchar krajowy systemem pucharowym.",
+  "sources": [
+   {
+    "title": "ISL 2026-27 to proceed with 13 clubs, AIFF confirms (The Tribune)",
+    "url": "https://www.tribuneindia.com/news/sports/isl-2026-27-to-proceed-with-13-clubs-aiff-confirms/"
+   },
+   {
+    "title": "2026–27 Indian Super League (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Indian_Super_League"
+   },
+   {
+    "title": "ISL 2026-27 guide: clubs, format and schedule (Outlook India)",
+    "url": "https://www.outlookindia.com/sports/football/indian-super-league-2026-27-guide-live-streaming-clubs-format-and-schedule-all-you-need-to-know-about-isl"
+   },
+   {
+    "title": "Indian Football League 2026-27 to begin on October 30 (AIFF)",
+    "url": "https://www.the-aiff.com/article/indian-football-league-2026-27-to-begin-on-october-30"
+   },
+   {
+    "title": "IFL 2026-27: list of all teams and home stadiums (Khel Now)",
+    "url": "https://khelnow.com/football/indian-football-ifl-2026-27-list-of-all-teams-home-stadiums"
+   },
+   {
+    "title": "2026–27 Indian Football League (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Indian_Football_League"
+   },
+   {
+    "title": "2026–27 I-League 2 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_I-League_2"
+   },
+   {
+    "title": "I-League 3 2026-27: 19 clubs, groups, promotion rules (myKhel)",
+    "url": "https://www.mykhel.com/football/i-league-3-2026-27-19-clubs-groups-fixtures-promotion-rules-live-streaming-all-you-need-to-kn-456995.html"
+   },
+   {
+    "title": "AIFF tentative calendar 2026-27 (Khel Now)",
+    "url": "https://khelnow.com/football/indian-football-aiff-tentative-calendar-2026-27"
+   },
+   {
+    "title": "Morung Express: terminarz drugiej części sezonu 2026/27 i faza o tytuł",
+    "url": "https://www.morungexpress.com/isl-202627-announces-phase-2-fixtures-playoffs-to-begin-from-april-24"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Indyjska 1",
+   "groups": 1,
+   "teams": 14,
+   "rounds": 26,
+   "rules": "Jedna tabela, 14 drużyn, mecz i rewanż: 26 kolejek. Potem sześć najlepszych drużyn gra o tytuł: miejsca 1–2 czekają w półfinale, miejsca 3–6 grają o wejście (jeden mecz), półfinały są dwumeczami, a mistrza wyłania jeden finał u wyżej notowanego finalisty. Lider tabeli dostaje osobne trofeum i miejsce w drugim pucharze Azji. Spada ostatnia drużyna, bez barażu.",
+   "up": 0,
+   "down": 1,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": {
+    "teams": 6,
+    "rounds": [
+     {
+      "n": "Ćwierćfinał",
+      "legs": 1
+     },
+     {
+      "n": "Półfinał",
+      "legs": 2
+     },
+     {
+      "n": "Finał",
+      "legs": 1,
+      "neutral": false
+     }
+    ],
+    "bye": 2
+   },
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Indyjska 2",
+   "groups": 1,
+   "teams": 12,
+   "rounds": 33,
+   "rules": "Jedna tabela, 12 drużyn, trzy rundy: 33 kolejki. Awansuje pierwsza drużyna, spadają 2 ostatnie.",
+   "up": 1,
+   "down": 2,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Indyjska 3",
+   "groups": 1,
+   "teams": 12,
+   "rounds": 33,
+   "rules": "Jedna tabela, 12 drużyn, trzy rundy: 33 kolejki. Awansują 2 najlepsze drużyny. Z trzeciego poziomu nikt nie spada, bo to najniższa liga w grze.",
+   "up": 2,
+   "down": 0,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 5,
+ "pay": 0.8,
+ "crowd": 0.5,
+ "pause": null,
+ "cup": {
+  "out": [],
+  "final": {
+   "city": "Kalkuta",
+   "seats": 68000,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Cuttack",
+   "seats": 45000,
+   "for": [
+    "Kolkata Setu",
+    "Kolkata Tram"
+   ],
+   "local": []
+  },
+  "second": null
+ },
+ "noEurope": [],
+ "derby": [
+  [
+   "Kolkata Setu",
+   "Kolkata Tram",
+   "klasyk"
+  ],
+  [
+   "Kolkata Tram",
+   "Kolkata Ghats",
+   "miasto"
+  ],
+  [
+   "Goa Mandovi",
+   "Margao Tiatr",
+   "region"
+  ],
+  [
+   "Bengaluru Lalbagh",
+   "Kochi Backwaters",
+   "region"
+  ],
+  [
+   "Kochi Backwaters",
+   "Chennai Kolam",
+   "region"
+  ],
+  [
+   "Kochi Backwaters",
+   "Kozhikode Uru",
+   "region"
+  ],
+  [
+   "Shillong Umiam",
+   "Aizawl Cheraw",
+   "region"
+  ]
+ ],
+ "uwagi": "Zmyślone lub dopełnione: poziom 1 ma 14 drużyn (13 grających i Jamshedpur, który wycofał się przed tym sezonem, ale wcześniej był stałym klubem tej ligi), poziom 2 ma 12 drużyn zamiast 11, poziom 3 ma 12 zamiast 9–10. Na poziomie 2 pominięty jest klub ze Srinagaru, bo to teren sporny; zamiast niego i dla wyrównania liczby są Diamond Harbour (klub wywalczył awans na poziom 1, ale nie wniósł opłaty) i Delhi (klub wygrał poziom 3 i wywalczył awans, ale przekazał licencję). Na poziomie 3 dodane są Imphal i Tirur (spadły w 2026) oraz Ahmedabad (klub grał ostatnio na czwartym poziomie). Trzy rundy na poziomach 2 i 3 to wersja do gry; z poziomu 2 naprawdę spada jedna drużyna, w grze dwie. Dwumecze w półfinałach i finał u wyżej notowanego finalisty przyjęto jak w poprzednich sezonach, zasad na 2026/27 nie potwierdzono. Jedno pewne miejsce w drugim pucharze Azji to uproszczenie: naprawdę klub z Indii musi najpierw przejść eliminacje. Puchar kraju jest bez grup i bez superpucharu, a finał zawsze w Kalkucie; gdy gra w nim gospodarz stadionu (Kolkata Setu albo Kolkata Tram), gra przenosi mecz do Cuttack; to nasza zasada. Limitów obcokrajowców gra nie pokazuje. W rzeczywistości część klubów gra poza swoim miastem: zespół z Mohali w Delhi, zespół z Varanasi w Bengalu Zachodnim, zespół z Sambalpuru w Rourkeli; miejsca podane są dla obiektów, z których te kluby korzystają teraz lub korzystały ostatnio. Pojemności w Sambalpurze, Baghpacie, Noney, Tirurze, Shillongu, na drugim stadionie w Delhi oraz w Hyderabadzie są szacunkowe. Kluby z tego samego miasta często dzielą stadion (Kalkuta, Goa), w grze każdy ma własną nazwę obiektu.",
+ "clubs": [
+  {"l":1,"g":1,"n":"Kolkata Setu","a":"#0D6C3C","b":"#7B213E","p":62,"s":68000,"st":"Setu Stadium"},
+  {"l":1,"g":1,"n":"Kolkata Tram","a":"#D41C24","b":"#F3C41C","p":61,"s":68000,"st":"Tram Depot Stadium"},
+  {"l":1,"g":1,"n":"Goa Mandovi","a":"#F06C24","b":"#1D2D5C","p":60,"s":19000,"st":"Mandovi Stadium"},
+  {"l":1,"g":1,"n":"Bengaluru Lalbagh","a":"#21429B","b":"#F4F4F4","p":59,"s":25810,"st":"Glasshouse Stadium","wx":"wysoko"},
+  {"l":1,"g":1,"n":"Mumbai Marine Drive","a":"#70B6E4","b":"#162A4D","p":58,"s":7000,"st":"Marine Drive Stadium"},
+  {"l":1,"g":1,"n":"Mohali Phulkari","a":"#F28324","b":"#1B1B1D","p":57,"s":15000,"st":"Phulkari Stadium","wx":"sucho"},
+  {"l":1,"g":1,"n":"Kochi Backwaters","a":"#FBDF1A","b":"#1D50A0","p":55,"s":41000,"st":"Backwaters Stadium","wx":"deszcz"},
+  {"l":1,"g":1,"n":"Guwahati Brahmaputra","a":"#F6F6F6","b":"#151515","p":55,"s":24627,"st":"Brahmaputra Stadium"},
+  {"l":1,"g":1,"n":"Chennai Kolam","a":"#1752A8","b":"#82C9EF","p":54,"s":30000,"st":"Kolam Stadium"},
+  {"l":1,"g":1,"n":"Bhubaneswar Pattachitra","a":"#4D2C7C","b":"#F2A628","p":53,"s":15000,"st":"Pattachitra Stadium"},
+  {"l":1,"g":1,"n":"Delhi Chandni Chowk","a":"#D5252C","b":"#131313","p":52,"s":60254,"st":"Chandni Chowk Stadium","wx":"sucho"},
+  {"l":1,"g":1,"n":"Jamshedpur Dalma","a":"#C5132F","b":"#1F3E79","p":52,"s":24424,"st":"Dalma Stadium"},
+  {"l":1,"g":1,"n":"Varanasi Resham","a":"#7C1532","b":"#EFA133","p":51,"s":20000,"st":"Resham Stadium"},
+  {"l":1,"g":1,"n":"Margao Tiatr","a":"#CF152F","b":"#FFFFFF","p":50,"s":19000,"st":"Tiatr Stadium"},
+  {"l":2,"g":1,"n":"Diamond Harbour Mohona","a":"#107D9A","b":"#FFFFFF","p":47,"s":12000,"st":"Mohona Stadium"},
+  {"l":2,"g":1,"n":"Shillong Umiam","a":"#DC3A3F","b":"#FFFFFF","p":45,"s":5000,"st":"Umiam Lake Stadium","wx":"wysoko"},
+  {"l":2,"g":1,"n":"Kozhikode Uru","a":"#7C203C","b":"#F0C132","p":45,"s":50000,"st":"Uru Stadium","wx":"deszcz"},
+  {"l":2,"g":1,"n":"Hyderabad Pearls","a":"#1E306C","b":"#E7E9EE","p":44,"s":1500,"st":"Pearls Stadium"},
+  {"l":2,"g":1,"n":"Jaipur Johari","a":"#E65E9A","b":"#1E2C57","p":43,"s":3000,"st":"Johari Stadium","wx":"sucho"},
+  {"l":2,"g":1,"n":"Panaji Fontainhas","a":"#205DB1","b":"#FFFFFF","p":42,"s":5000,"st":"Fontainhas Stadium"},
+  {"l":2,"g":1,"n":"Kolkata Ghats","a":"#131313","b":"#FFFFFF","p":42,"s":12000,"st":"Ghats Stadium"},
+  {"l":2,"g":1,"n":"Dimapur Bamboo","a":"#F6F6F6","b":"#C5152F","p":41,"s":5000,"st":"Bamboo Stadium"},
+  {"l":2,"g":1,"n":"Aizawl Cheraw","a":"#1D4195","b":"#FFFFFF","p":41,"s":20000,"st":"Cheraw Stadium","wx":"wysoko"},
+  {"l":2,"g":1,"n":"Bengaluru Kaapi","a":"#D22229","b":"#141414","p":40,"s":8400,"st":"Kaapi Stadium","wx":"wysoko"},
+  {"l":2,"g":1,"n":"Delhi Amaltas","a":"#F4C616","b":"#1F6C3C","p":39,"s":20000,"st":"Amaltas Stadium","wx":"sucho"},
+  {"l":2,"g":1,"n":"Sambalpur Ikat","a":"#7B2121","b":"#F4F1E8","p":38,"s":8000,"st":"Ikat Stadium"},
+  {"l":3,"g":1,"n":"Ludhiana Hosiery","a":"#FFFFFF","b":"#C5152F","p":36,"s":1000,"st":"Hosiery Stadium","wx":"sucho"},
+  {"l":3,"g":1,"n":"Delhi Yamuna","a":"#1D70B4","b":"#F2C51D","p":35,"s":5000,"st":"Yamuna Riverbank Stadium","wx":"sucho"},
+  {"l":3,"g":1,"n":"Goa Dudhsagar","a":"#EE7E12","b":"#0D6C3C","p":35,"s":3000,"st":"Dudhsagar Stadium"},
+  {"l":3,"g":1,"n":"Bengaluru Gulmohar","a":"#D6281F","b":"#F4C71C","p":34,"s":8400,"st":"Gulmohar Stadium","wx":"wysoko"},
+  {"l":3,"g":1,"n":"Kalyani Shiuli","a":"#5D2C86","b":"#FFFFFF","p":34,"s":20000,"st":"Shiuli Stadium"},
+  {"l":3,"g":1,"n":"Diphu Singhason","a":"#C5152F","b":"#F9D01E","p":33,"s":9000,"st":"Singhason Stadium"},
+  {"l":3,"g":1,"n":"Mumbai Mills","a":"#F3F3F3","b":"#C4152D","p":33,"s":5000,"st":"Mills Stadium"},
+  {"l":3,"g":1,"n":"Imphal Phumdi","a":"#117BC2","b":"#F28323","p":32,"s":35285,"st":"Phumdi Stadium","wx":"wysoko"},
+  {"l":3,"g":1,"n":"Baghpat Ganna","a":"#308C40","b":"#FFFFFF","p":32,"s":3000,"st":"Ganna Stadium","wx":"sucho"},
+  {"l":3,"g":1,"n":"Noney Bridge","a":"#141414","b":"#F2A51A","p":31,"s":3000,"st":"Bridge Stadium","wx":"wysoko"},
+  {"l":3,"g":1,"n":"Tirur Nila","a":"#1E50A0","b":"#A1D9EF","p":31,"s":5000,"st":"Nila Stadium","wx":"deszcz"},
+  {"l":3,"g":1,"n":"Ahmedabad Patang","a":"#DF5A22","b":"#FFFFFF","p":30,"s":20000,"st":"Patang Stadium","wx":"sucho"}
+ ]
+}

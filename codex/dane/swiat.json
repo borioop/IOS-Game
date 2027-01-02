@@ -1,0 +1,1074 @@
+{
+ "opis": "Zasady wspólne dla wszystkich krajów. Dane ligi są w kraje/<KOD>.json, puchary w puchary.json. Kody krajów jak w nazwach plików; PL, EN, ES, IT, DE i FR to kraje, które gra już ma.",
+ "rangi": {
+  "opis": "Ranga ligi od 1 (najsilniejsza) do 5. Od rangi zależy, ile waży gol w Kryształowym Bucie i jak daleko sięgają oferty. W Europie trzy stopnie wagi są jak w prawdziwej nagrodzie: pięć najsilniejszych lig razy 2, miejsca 6–22 w rankingu razy 1,5, reszta razy 1. Dlatego Szkocja i Rumunia, choć mają rangę 4, mają wagę 1,5. Poza Europą to nasza skala. Dotyczy najwyższego poziomu ligi.",
+  "kraje": {
+   "1": [
+    "EN",
+    "ES",
+    "IT",
+    "DE",
+    "FR"
+   ],
+   "2": [
+    "PL",
+    "NL",
+    "PT",
+    "TR",
+    "BE",
+    "DK",
+    "BR",
+    "AR"
+   ],
+   "3": [
+    "AT",
+    "CH",
+    "SE",
+    "NO",
+    "US",
+    "MX",
+    "CO",
+    "JP",
+    "KR",
+    "SA"
+   ],
+   "4": [
+    "SC",
+    "RO",
+    "CL",
+    "CN",
+    "AU"
+   ],
+   "5": [
+    "IE",
+    "IN"
+   ]
+  },
+  "wagaGola": {
+   "1": 2,
+   "2": 1.5,
+   "3": 1.5,
+   "4": 1,
+   "5": 1
+  },
+  "wagaGolaWyjatki": {
+   "SC": 1.5,
+   "RO": 1.5
+  }
+ },
+ "kraje": {
+  "opis": "ranga, gol (waga w Kryształowym Bucie), place (mnożnik pensji), frekwencja (jak pełne są stadiony, 1 = jak dziś), sklady (z jakiego sezonu są kluby), mecze (najwięcej w sezonie, gdy klub dochodzi do wszystkich finałów) i rekord transferowy ligi. W polu mecze puchar kraju liczy się bez rundy, w której klub grający na kontynencie ma wolny los.",
+  "NL": {
+   "nazwa": "Holandia",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 34,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 56,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 31,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "źródła podają 30–31,3"
+   }
+  },
+  "PT": {
+   "nazwa": "Portugalia",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 0.7,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 34,
+    "pucharKraju": 5,
+    "pucharLigi": 3,
+    "kontynent": 17,
+    "razem": 59,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 32,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "lato 2026"
+   }
+  },
+  "TR": {
+   "nazwa": "Turcja",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 34,
+    "pucharKraju": 6,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 57,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 75,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "lato 2025"
+   }
+  },
+  "BE": {
+   "nazwa": "Belgia",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 34,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 56,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 17,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "zakup z 2022 roku; lata 2026 nie potwierdziłem"
+   }
+  },
+  "SC": {
+   "nazwa": "Szkocja",
+   "ranga": 4,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 38,
+    "pucharKraju": 4,
+    "pucharLigi": 3,
+    "kontynent": 17,
+    "razem": 62,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 13,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "rekord jednego klubu z 2026 roku; starszy zakup z 2000 roku mógł być droższy"
+   }
+  },
+  "AT": {
+   "nazwa": "Austria",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 32,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 54,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 15,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "kwota z prasy, 13–15"
+   }
+  },
+  "CH": {
+   "nazwa": "Szwajcaria",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 38,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 60,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "DK": {
+   "nazwa": "Dania",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 32,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 54,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "SE": {
+   "nazwa": "Szwecja",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 6,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 53,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 3.4,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "37 mln koron, 2026"
+   }
+  },
+  "NO": {
+   "nazwa": "Norwegia",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 52,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "RO": {
+   "nazwa": "Rumunia",
+   "ranga": 4,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 40,
+    "pucharKraju": 4,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 61,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "IE": {
+   "nazwa": "Irlandia",
+   "ranga": 5,
+   "gol": 1,
+   "place": 0.8,
+   "frekwencja": 1,
+   "sklady": "2026",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 36,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 17,
+    "razem": 58,
+    "pucharKontynentu": "Liga Elity"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "BR": {
+   "nazwa": "Brazylia",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 0.85,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 38,
+    "pucharKraju": 6,
+    "pucharLigi": 0,
+    "kontynent": 15,
+    "razem": 59,
+    "pucharKontynentu": "Puchar Dwóch Oceanów"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 42,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "styczeń 2026"
+   }
+  },
+  "AR": {
+   "nazwa": "Argentyna",
+   "ranga": 2,
+   "gol": 1.5,
+   "place": 0.45,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": "poziom 3 z 2026 z pewnymi spadkami i awansami",
+   "mecze": {
+    "liga": 38,
+    "pucharKraju": 6,
+    "pucharLigi": 0,
+    "kontynent": 15,
+    "razem": 59,
+    "pucharKontynentu": "Puchar Dwóch Oceanów"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 20,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "sierpień 2026; źródła różnią się, czy to cała karta zawodnika"
+   }
+  },
+  "US": {
+   "nazwa": "USA i Kanada",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": "poziom 1 w układzie od lipca 2027, poziom 2 z 2027, poziom 3 głównie z 2026",
+   "mecze": {
+    "liga": 40,
+    "pucharKraju": 6,
+    "pucharLigi": 0,
+    "kontynent": 9,
+    "razem": 55,
+    "pucharKontynentu": "Wielki Puchar Północy"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 25,
+    "zrodlo": "audyt",
+    "uwaga": "około"
+   }
+  },
+  "MX": {
+   "nazwa": "Meksyk",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 44,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 9,
+    "razem": 58,
+    "pucharKontynentu": "Wielki Puchar Północy"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 15,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "źródła podają 15–18 mln dolarów"
+   }
+  },
+  "CO": {
+   "nazwa": "Kolumbia",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 0.4,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 42,
+    "pucharKraju": 4,
+    "pucharLigi": 0,
+    "kontynent": 15,
+    "razem": 61,
+    "pucharKontynentu": "Puchar Dwóch Oceanów"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "CL": {
+   "nazwa": "Chile",
+   "ranga": 4,
+   "gol": 1,
+   "place": 0.5,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": "poziomy 1 i 2 z 2027, na poziomie 3 tylko wymiana z poziomem 2",
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 5,
+    "pucharLigi": 4,
+    "kontynent": 15,
+    "razem": 54,
+    "pucharKontynentu": "Puchar Dwóch Oceanów"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "JP": {
+   "nazwa": "Japonia",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 38,
+    "pucharKraju": 5,
+    "pucharLigi": 4,
+    "kontynent": 13,
+    "razem": 60,
+    "pucharKontynentu": "Wielki Puchar Wschodu"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 11,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "2018, jedno źródło"
+   }
+  },
+  "KR": {
+   "nazwa": "Korea Południowa",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2027",
+   "skladyUwaga": "poziomy 1 i 2 z 2027, poziom 3 z 2026",
+   "mecze": {
+    "liga": 39,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 13,
+    "razem": 57,
+    "pucharKontynentu": "Wielki Puchar Wschodu"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "SA": {
+   "nazwa": "Arabia Saudyjska",
+   "ranga": 3,
+   "gol": 1.5,
+   "place": 1,
+   "frekwencja": 0.5,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 34,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 13,
+    "razem": 52,
+    "pucharKontynentu": "Wielki Puchar Wschodu"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 90,
+    "zrodlo": "audyt",
+    "uwaga": null
+   }
+  },
+  "CN": {
+   "nazwa": "Chiny",
+   "ranga": 4,
+   "gol": 1,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 13,
+    "razem": 48,
+    "pucharKontynentu": "Wielki Puchar Wschodu"
+   },
+   "rekordTransferu": {
+    "mlnEuro": 60,
+    "zrodlo": "wyszukiwarka",
+    "uwaga": "przełom 2016 i 2017; dziś liga tyle nie wydaje"
+   }
+  },
+  "AU": {
+   "nazwa": "Australia",
+   "ranga": 4,
+   "gol": 1,
+   "place": 1,
+   "frekwencja": 1,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 13,
+    "razem": 48,
+    "pucharKontynentu": "Wielki Puchar Wschodu"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  },
+  "IN": {
+   "nazwa": "Indie",
+   "ranga": 5,
+   "gol": 1,
+   "place": 0.8,
+   "frekwencja": 0.5,
+   "sklady": "2026/27",
+   "skladyUwaga": null,
+   "mecze": {
+    "liga": 30,
+    "pucharKraju": 5,
+    "pucharLigi": 0,
+    "kontynent": 13,
+    "razem": 48,
+    "pucharKontynentu": "Puchar Siedmiu Mórz"
+   },
+   "rekordTransferu": {
+    "mlnEuro": null,
+    "zrodlo": "do sprawdzenia przy wdrażaniu",
+    "uwaga": null
+   }
+  }
+ },
+ "place": {
+  "opis": "Pensja z siły klubu razy jedna liczba na kraj. Wartości na start, do sprawdzenia w próbach.",
+  "bogateKluby": {
+   "kraj": "SA",
+   "mnoznik": 2.75,
+   "kluby": [
+    "Riyadh Rimal",
+    "Riyadh Wadi Hanifah",
+    "Jeddah Rawashin",
+    "Khobar Jisr"
+   ],
+   "dlaczego": "Cztery najbogatsze kluby płacą dużo więcej niż inne kluby o tej samej sile, a liga jest słabsza. To ma być prawdziwa pokusa."
+  },
+  "kontraktGwiazdy": {
+   "kraj": "US",
+   "mnoznik": 3,
+   "kiedy": "rzadko: po trzydziestce albo po wielkiej nagrodzie"
+  }
+ },
+ "frekwencja": {
+  "opis": "Jedna liczba na kraj (pole frekwencja). Wielkie derby są zawsze pełne, także tam, gdzie zwykle trybuny są w połowie puste.",
+  "nizsza": [
+   "SA",
+   "IN"
+  ]
+ },
+ "transferyPrzed18": {
+  "opis": "Do 18. urodzin zawodnik może przejść tylko do klubu z kraju, w którym gra. Kraje z listy ueEog mogą też zatrudniać z innych krajów tej listy.",
+  "ueEog": [
+   "PL",
+   "ES",
+   "IT",
+   "DE",
+   "FR",
+   "NL",
+   "PT",
+   "BE",
+   "AT",
+   "DK",
+   "SE",
+   "NO",
+   "RO",
+   "IE"
+  ],
+  "pozaLista": [
+   "EN",
+   "SC",
+   "CH",
+   "TR"
+  ],
+  "wiadomosc": "Klub z zagranicy poczeka do twoich 18. urodzin.",
+  "sprawdzic": "Od 1 stycznia 2027 obowiązują nowe przepisy transferowe. Przed pisaniem kodu sprawdzić, czy te wyjątki zostały."
+ },
+ "skoki": {
+  "opis": "O ile punktów siły klub z ofertą może być lepszy od obecnego w jednym okienku. Im wyższa ranga ligi, tym dalszy skok. Tę zasadę budujemy przed drogami kariery.",
+  "ranga": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": 12
+  },
+  "uwaga": "Audyt podał tylko wartość dla rangi 5 (około 12). Resztę dobrać w próbach.",
+  "wyjatek": "Zdobywca wielkiej nagrody może przeskoczyć granicę."
+ },
+ "drogi": {
+  "opis": "Z jakich lig najczęściej przychodzą oferty, zależnie od kraju, w którym zawodnik gra. W liście pole z to kraj, w którym zawodnik gra, a pole do to kraje, z których przychodzi oferta. Waga mówi, ile razy częściej trafia się klub z danego kraju niż z kraju bez żadnego związku; gdy pasuje kilka wag, liczy się największa. Wartości na start, do sprawdzenia w próbach.",
+  "wagi": {
+   "droga": 3,
+   "wspolnyJezyk": 2,
+   "sasiad": 2,
+   "inny": 1
+  },
+  "lista": [
+   {
+    "z": [
+     "BR"
+    ],
+    "do": [
+     "PT"
+    ]
+   },
+   {
+    "z": [
+     "AR"
+    ],
+    "do": [
+     "BR",
+     "ES",
+     "MX"
+    ]
+   },
+   {
+    "z": [
+     "CO",
+     "CL"
+    ],
+    "do": [
+     "AR",
+     "BR",
+     "MX"
+    ]
+   },
+   {
+    "z": [
+     "IE"
+    ],
+    "do": [
+     "SC",
+     "EN"
+    ],
+    "poziomyEN": [
+     2,
+     3
+    ]
+   },
+   {
+    "z": [
+     "AU"
+    ],
+    "do": [
+     "SC",
+     "DK",
+     "JP"
+    ]
+   },
+   {
+    "z": [
+     "JP"
+    ],
+    "do": [
+     "BE",
+     "DE"
+    ]
+   },
+   {
+    "z": [
+     "DK",
+     "NO"
+    ],
+    "do": [
+     "NL",
+     "BE",
+     "DE"
+    ]
+   },
+   {
+    "z": "każdy, od 30 lat",
+    "do": [
+     "SA",
+     "US"
+    ]
+   }
+  ],
+  "wspolnyJezyk": [
+   [
+    "DE",
+    "AT",
+    "CH"
+   ],
+   [
+    "NL",
+    "BE"
+   ],
+   [
+    "FR",
+    "BE",
+    "CH"
+   ],
+   [
+    "ES",
+    "AR",
+    "MX",
+    "CO",
+    "CL"
+   ],
+   [
+    "PT",
+    "BR"
+   ],
+   [
+    "EN",
+    "SC",
+    "IE",
+    "US",
+    "AU"
+   ],
+   [
+    "DK",
+    "SE",
+    "NO"
+   ]
+  ],
+  "sasiedzi": [
+   [
+    "PL",
+    "DE"
+   ],
+   [
+    "DE",
+    "FR"
+   ],
+   [
+    "DE",
+    "NL"
+   ],
+   [
+    "DE",
+    "BE"
+   ],
+   [
+    "DE",
+    "AT"
+   ],
+   [
+    "DE",
+    "CH"
+   ],
+   [
+    "DE",
+    "DK"
+   ],
+   [
+    "FR",
+    "ES"
+   ],
+   [
+    "FR",
+    "IT"
+   ],
+   [
+    "FR",
+    "BE"
+   ],
+   [
+    "FR",
+    "CH"
+   ],
+   [
+    "IT",
+    "CH"
+   ],
+   [
+    "IT",
+    "AT"
+   ],
+   [
+    "CH",
+    "AT"
+   ],
+   [
+    "NL",
+    "BE"
+   ],
+   [
+    "ES",
+    "PT"
+   ],
+   [
+    "EN",
+    "SC"
+   ],
+   [
+    "DK",
+    "SE"
+   ],
+   [
+    "SE",
+    "NO"
+   ],
+   [
+    "BR",
+    "AR"
+   ],
+   [
+    "BR",
+    "CO"
+   ],
+   [
+    "AR",
+    "CL"
+   ],
+   [
+    "US",
+    "MX"
+   ],
+   [
+    "CN",
+    "IN"
+   ],
+   [
+    "RO",
+    "TR"
+   ],
+   [
+    "JP",
+    "KR"
+   ],
+   [
+    "KR",
+    "CN"
+   ],
+   [
+    "SA",
+    "TR"
+   ]
+  ],
+  "sasiedziOpis": "Kraje ze wspólną granicą albo połączone mostem (Dania i Szwecja). Rumunia, Turcja, Korea Południowa, Japonia i Arabia Saudyjska nie graniczą z żadnym krajem z gry, więc mają najbliższe. Sąsiedztwo działa w obie strony.",
+  "zawsze": "Zostaje oferta z kraju, w którym zawodnik gra, jeśli ktoś go tam chce.",
+  "pierwszySklad": {
+   "kraje": [
+    "JP",
+    "KR",
+    "SA",
+    "CN",
+    "AU",
+    "IN",
+    "MX"
+   ],
+   "opis": "Klub z Azji, Australii albo Meksyku bierze zawodnika z zagranicy do pierwszego składu, a nie na ławkę. Tak gra oddaje limity obcokrajowców, bez pokazywania liczb."
+  },
+  "zamknieteLigi": {
+   "kraje": [
+    "US",
+    "MX",
+    "AU"
+   ],
+   "opis": "Nikt tam nie awansuje, więc wyróżniający się zawodnik z poziomu 2 dostaje pewną ofertę z poziomu 1. W Australii daje ją też wygranie poziomu 2."
+  },
+  "dalekaKasa": {
+   "kraje": [
+    "SA",
+    "US"
+   ],
+   "opis": "Wydarzenie „duże pieniądze daleko stąd” prowadzi do najbogatszych klubów Arabii i USA. Częściej po 29. roku życia albo po wielkiej nagrodzie. Koszt: słabsza liga i mniejsza szansa na Kryształową Piłkę."
+  },
+  "zima": "Zimą nie da się przejść do odległej ligi, którą gra liczy w skrócie. Taka oferta jest ważna od lata."
+ },
+ "rekordyTransferow": {
+  "opis": "Najwyższa kwota, jaką zapłacił klub z danej ligi (kraje.<KOD>.rekordTransferu), w milionach euro. Bez tego pola gra przyjmuje 1 mln i każdy droższy transfer byłby „rekordem ligi”.",
+  "zrodla": {
+   "audyt": "potwierdzone w audycie",
+   "wyszukiwarka": "ze streszczeń wyszukiwarki z 30 grudnia 2026, sprawdzić jeszcze raz przed budową kraju"
+  },
+  "brakuje": [
+   "CH",
+   "DK",
+   "NO",
+   "RO",
+   "IE",
+   "CO",
+   "CL",
+   "KR",
+   "AU",
+   "IN"
+  ],
+  "takzeUstalic": "Dla każdego nowego kraju także zamożność klubów i chęć do wydawania na zagranicznych. Tych dwóch liczb audyt nie podał."
+ },
+ "sklady": {
+  "opis": "W jednym kraju wszystkie poziomy mają pochodzić z jednego sezonu. Tam, gdzie się nie dało, jest uwaga w polu skladyUwaga.",
+  "odswiezyc": [
+   "US",
+   "CL",
+   "KR"
+  ],
+  "kiedy": "Tuż przed budową kraju sprawdzić poziom 3 na 2027 rok."
+ },
+ "rywaleZagraniczni": {
+  "opis": "Kluby z krajów, których lig nie będzie w grze. Trzeba je wymyślić przed etapem z ich pucharem: nazwa, kraj, barwy, siła, stadion.",
+  "razem": 84,
+  "lista": [
+   {
+    "puchar": "Wielki Puchar Południa",
+    "ile": 13,
+    "skad": [
+     "Urugwaj",
+     "Ekwador",
+     "Paragwaj",
+     "Peru",
+     "Boliwia",
+     "Wenezuela"
+    ],
+    "etap": 3
+   },
+   {
+    "puchar": "Puchar Dwóch Oceanów",
+    "ile": 14,
+    "skad": [
+     "Urugwaj",
+     "Ekwador",
+     "Paragwaj",
+     "Peru",
+     "Boliwia",
+     "Wenezuela"
+    ],
+    "etap": 3
+   },
+   {
+    "puchar": "Wielki Puchar Północy",
+    "ile": 11,
+    "skad": [
+     "Kostaryka i inne kraje Ameryki Środkowej",
+     "Karaiby"
+    ],
+    "etap": 3
+   },
+   {
+    "puchar": "Wielki Puchar Wschodu",
+    "ile": 16,
+    "skad": [
+     "Katar, Emiraty, Iran i inne kraje zachodu: 11",
+     "inne kraje wschodu: 5"
+    ],
+    "etap": 4
+   },
+   {
+    "puchar": "Puchar Siedmiu Mórz",
+    "ile": 25,
+    "skad": [
+     "inne kraje Azji"
+    ],
+    "etap": 4
+   },
+   {
+    "puchar": "Superpuchar i Turniej Planety",
+    "ile": 5,
+    "skad": [
+     "Afryka, na przykład Egipt: 4",
+     "Oceania: 1"
+    ],
+    "etap": 5
+   }
+  ],
+  "europa": "Europa potrzebuje 24 miejsc, a gra ma już 31 takich klubów.",
+  "gdyZaDuzo": "Azja rusza bez Pucharu Siedmiu Mórz, bo on potrzebuje ich najwięcej."
+ },
+ "limitMeczow": {
+  "opis": "Zawodnik gra każdy mecz sam, więc w sezonie ma ich być najwyżej około 60. Kadra liczy się osobno. Policzone dla klubu, który dochodzi do wszystkich finałów, z pominięciem rundy, w której ma wolny los. W Ameryce Południowej najdłuższa droga prowadzi przez Puchar Dwóch Oceanów: 15 meczów; superpuchary (po trofeum) i turniej letni są poza tą sumą.",
+  "cel": 60,
+  "zasada": "Najpierw to, co decyduje o tytule, potem ozdoby.",
+  "powyzej": {
+   "RO": 61,
+   "SC": 62,
+   "CO": 61
+  },
+  "jakSkrocic": "Zapisane w drabinkach (pole entry w puchary.json). Szkocja: cztery kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału, razem 62 zamiast 65. Rumunia: cztery kluby od 1/8 finału, razem 61 zamiast 64. Kolumbia: sześć klubów od 1/8 finału, razem 61 zamiast 63. Te trzy kraje zostają trochę ponad celem 60 i tak przyjmujemy: taką sumę osiąga tylko klub, który dochodzi do wszystkich finałów."
+ },
+ "finaly": {
+  "opis": "Miasta finałów i miasta zapasowe są w puchary.json, w domestic[].final i reserve. Finał europejskiego pucharu już dziś omija miasto finalisty. Finał pucharu kraju ma własną zasadę: domesticRules.stadion w puchary.json."
+ },
+ "pogoda": {
+  "opis": "Klimat jest wpisany przy klubie w pliku kraju (pole wx), bo w dużych krajach miasta różnią się pogodą. W Brazylii „zima” to chłodny czerwiec, lipiec i sierpień, bez śniegu.",
+  "noweKlimaty": [
+   "CN",
+   "IN"
+  ]
+ },
+ "dzisiejszaGra": {
+  "opis": "Zmiany w krajach, które gra już ma. Każdą trzeba sprawdzić na trwających karierach.",
+  "lista": [
+   "Anglia, poziom 2: średnia siła 70–71, najlepszy klub najwyżej 75.",
+   "Anglia, poziom 3: wszystkie kluby o 3 punkty wyżej.",
+   "Hiszpania, Niemcy i Włochy, poziom 2: o 2–3 punkty wyżej.",
+   "Polska, poziom 1: tylko dół tabeli o 1–2 punkty wyżej.",
+   "Hiszpania: drużyny rezerw nie grają w pucharze kraju.",
+   "Od drugiego sezonu mistrz Polski gra o Ligę Elity w eliminacjach zamiast pewnego miejsca.",
+   "Finał w Barranquilli: 65 000 miejsc zamiast 46 788.",
+   "Kluby zagraniczne, które staną się klubami ligi: Salzburg Festspiel 75, Linz Donauhafen 74, Graz Uhrturm 72, Lugano Riva 74, Craiova Olteni 74 (razem ze zmianą sił czołówki w kraje/RO.json), Bodø Nordlys, Stavanger Fjord, Bergen Brygge i Lillestrøm Sag po 1 punkcie więcej (i Tromsø w kraje/NO.json).",
+   "Stadiony: Mjällby Fyr 6 000 miejsc zamiast 16 000, Saint-Gilles Tram 9 400 zamiast 10 020."
+  ]
+ },
+ "pola": {
+  "opis": "Pola dodane po drugim sprawdzeniu planu. Uzupełniają ZASADY-2.md.",
+  "levels.up": "Ile klubów awansuje wprost z każdej grupy. Gdy jest upFor = „poziom”, liczba dotyczy całego poziomu, a awans może przypaść dwóm klubom z tej samej grupy.",
+  "levels.barrage.promoted": "Ile klubów z całego poziomu awansuje przez baraże na wolne miejsce.",
+  "levels.barrage.challenge": "O ile miejsc klubów z wyższego poziomu gra się w barażach. Tyle samo miejsc ma tam barrage.down.",
+  "levels.barrage.relegated": "Ile klubów na pewno spada po barażu wewnątrz własnego poziomu.",
+  "levels.perGroup": "Liczba drużyn i kolejek osobno dla każdej grupy. teams i rounds podają wtedy większą grupę.",
+  "levels.split.places": "Miejsca w tabeli, które trafiają do kolejnych części z parts.",
+  "cup.levels": "Poziomy, które grają w pucharze kraju. Bez tego pola grają wszystkie trzy.",
+  "cup.reserve.for": "Kluby, które przenoszą finał do miasta zapasowego. Pusta lista: finał zostaje zawsze.",
+  "cup.reserve.local": "Kluby z miasta zapasowego. Gdy drugim finalistą jest jeden z nich, finał zostaje w głównym mieście, a jeśli jest reserve2, idzie tam.",
+  "puchary.entry i play": "entry: ile klubów i od której rundy wchodzi później. play: ile klubów gra w kolejnych rundach; w pierwszej reszta ma wolny los."
+ }
+}

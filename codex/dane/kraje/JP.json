@@ -1,0 +1,805 @@
+{
+ "country": "Japonia",
+ "code": "JP",
+ "real": {
+  "levels": "2026/27: po 20 klubów na poziomach 1, 2 i 3 (razem 60), każdy sezon to 38 kolejek. Poziom 1: spada 3. Poziom 2: awansuje 2 bezpośrednio, trzeciego wyłaniają baraże drużyn z miejsc 3–6; spada 3. Poziom 3: tak samo awansuje 2 plus zwycięzca baraży z miejsc 3–6; ostatnie miejsca walczą o utrzymanie z czołówką czwartego poziomu (Japońska Liga Piłkarska), który ma licencję.",
+  "season": "od 2026/27 jesień–wiosna: początek sierpnia – początek czerwca (poziomy 2 i 3 do końca maja), przerwa zimowa od 20 grudnia do 12 lutego (ostatnia kolejka 19 grudnia, powrót 13 lutego); wcześniej grano luty–grudzień",
+  "cup": "Puchar Cesarza: 88 drużyn (kluby poziomów 1 i 2 oraz zwycięzcy prefektur), jeden mecz w rundzie, sierpień 2026 – finał 1 stycznia 2027 na stadionie narodowym w Tokio. Drugi puchar: Puchar Ligi dla wszystkich 60 klubów trzech poziomów, ćwierćfinały i półfinały w dwumeczu, finał 8 maja 2027 w Tokio. Z sześciu klubów grających w Azji dwa najwyżej notowane zaczynają od ćwierćfinału, a cztery rundę wcześniej.",
+  "sources": [
+   {
+    "title": "J.League: skład lig na sezon 2026/27 (komunikat)",
+    "url": "https://www.jleague.jp/corporate/pressrelease/article/15809"
+   },
+   {
+    "title": "J.League: terminarz 2026/27",
+    "url": "https://www.jleague.jp/en/news/article/34294/"
+   },
+   {
+    "title": "J.League: zasady poziomu 1",
+    "url": "https://www.jleague.jp/en/outline/j1/"
+   },
+   {
+    "title": "J.League: zasady poziomu 2",
+    "url": "https://www.jleague.jp/en/outline/j2/"
+   },
+   {
+    "title": "J.League: zasady poziomu 3",
+    "url": "https://www.jleague.jp/en/outline/j3/"
+   },
+   {
+    "title": "JFA: Puchar Cesarza, 106. edycja",
+    "url": "https://jfa.jp/match/emperorscup_2026/about.html"
+   },
+   {
+    "title": "J.League: Puchar Ligi 2026/27, faza główna",
+    "url": "https://www.jleague.jp/news/article/35239/"
+   },
+   {
+    "title": "Football Channel: pojemność stadionów (dane po korekcie J.League)",
+    "url": "https://www.footballchannel.jp/2026/06/10/post909174/"
+   },
+   {
+    "title": "Football Channel: tabela poziomu 1, grudzień 2026",
+    "url": "https://www.footballchannel.jp/2026/12/19/post1003398/"
+   },
+   {
+    "title": "J.League: Puchar Ligi 2026/27, kluby w ćwierćfinałach",
+    "url": "https://www.jleague.jp/news/article/35229/"
+   },
+   {
+    "title": "Gekisaka: powrót ligi 13 lutego 2027",
+    "url": "https://web.gekisaka.jp/news/jleague/detail/464953-464953-fl"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Japońska 1",
+   "groups": 1,
+   "teams": 20,
+   "rounds": 38,
+   "rules": "Mecz i rewanż, 38 kolejek. Mistrzem jest pierwsza drużyna tabeli. Trzy ostatnie drużyny spadają. Czołówka gra w pucharach kontynentu.",
+   "up": 0,
+   "down": 3,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Japońska 2",
+   "groups": 1,
+   "teams": 20,
+   "rounds": 38,
+   "rules": "Mecz i rewanż, 38 kolejek. Dwie pierwsze drużyny awansują, miejsca 3–6 grają baraże o trzeci awans. Trzy ostatnie drużyny spadają.",
+   "up": 2,
+   "down": 3,
+   "barrage": {
+    "up": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "down": [],
+    "legs": 1,
+    "promoted": 1,
+    "opis": "Dwa pierwsze kluby awansują wprost. Miejsca 3–6 grają pojedyncze mecze: półfinały i finał. Zwycięzca awansuje jako trzeci."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Japońska 3",
+   "groups": 1,
+   "teams": 20,
+   "rounds": 38,
+   "rules": "Mecz i rewanż, 38 kolejek. Dwie pierwsze drużyny awansują, miejsca 3–6 grają baraże o trzeci awans. W grze nikt nie spada niżej, bo czwartego poziomu nie ma.",
+   "up": 2,
+   "down": 0,
+   "barrage": {
+    "up": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "down": [],
+    "legs": 1,
+    "promoted": 1,
+    "opis": "Dwa pierwsze kluby awansują wprost. Miejsca 3–6 grają pojedyncze mecze: półfinały i finał. Zwycięzca awansuje jako trzeci."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 3,
+ "pay": 1,
+ "crowd": 1,
+ "pause": {
+  "from": "12-20",
+  "to": "02-12",
+  "why": "Zimą liga japońska nie gra przez dwa miesiące. W przerwie jest tylko finał pucharu w Nowy Rok."
+ },
+ "cup": {
+  "out": [],
+  "final": {
+   "city": "Tokio",
+   "seats": 67750,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Jokohama",
+   "seats": 71624,
+   "for": []
+  },
+  "second": "Puchar Ligi: wszystkie 60 klubów, 7 rund, pojedyncze mecze, finał w maju w Tokio. Z sześciu klubów grających w Azji dwa najwyżej notowane zaczynają od ćwierćfinału, a cztery rundę wcześniej."
+ },
+ "noEurope": [],
+ "derby": [
+  [
+   "Kashima Hamanasu",
+   "Saitama Keyaki",
+   "klasyk"
+  ],
+  [
+   "Osaka Umeda",
+   "Osaka Dotonbori",
+   "miasto"
+  ],
+  [
+   "Tokyo Hanabi",
+   "Tokyo Yamanote",
+   "miasto"
+  ],
+  [
+   "Saitama Keyaki",
+   "Omiya Bonsai",
+   "miasto"
+  ],
+  [
+   "Tokyo Hanabi",
+   "Kawasaki Yakei",
+   "region"
+  ],
+  [
+   "Shimizu Matsubara",
+   "Iwata Tonbo",
+   "region"
+  ],
+  [
+   "Kashiwa Teganuma",
+   "Chiba Rakkasei",
+   "region"
+  ],
+  [
+   "Matsumoto Temari",
+   "Nagano Ringo",
+   "region"
+  ]
+ ],
+ "uwagi": "Nic nie przycięto: 60 klubów w tych samych miastach co naprawdę. Zmyślone są nazwy klubów i stadionów. W grze nie ma spadku z poziomu 3 (naprawdę istnieje spadek i baraż z ligą niżej). W pucharze kraju gra wszystkie 60 klubów (naprawdę poziom 3 i amatorzy wchodzą przez eliminacje w prefekturach). Finał jest w Nowy Rok, a w sezonach z mistrzostwami Azji 22 grudnia. Finał zostaje w Tokio także wtedy, gdy gra w nim klub z Tokio, bo na stadionie narodowym żaden klub nie gra na co dzień. W pucharze ligi są same pojedyncze mecze (naprawdę ćwierćfinały i półfinały to dwumecze). Limitów obcokrajowców gra nie pokazuje. Kobe, Osaka, Kyoto itd. zapisane bez kresek nad samogłoskami, tak jak same miasta piszą się alfabetem łacińskim; tak samo zapisano rzeczowniki. Klub z regionu Shiga gra naprawdę w Hikone, klub z miasta Osaka (poziom 3) w Higashiosace, klub z Miyazaki w podmiejskim Shintomi. Siła według wyników 2025 i tabel wszystkich trzech poziomów z grudnia 2026 (po 20–22 kolejkach), przeniesiona na pasma z zasad planu.",
+ "clubs": [
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Kobe Ijinkan",
+   "a": "#8E1230",
+   "b": "#FFFFFF",
+   "p": 78,
+   "s": 28996,
+   "st": "Ijinkan Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Hiroshima Kaki",
+   "a": "#4B2A8C",
+   "b": "#FFFFFF",
+   "p": 77,
+   "s": 28407,
+   "st": "Kaki Ikada Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Tokyo Hanabi",
+   "a": "#1A3C8C",
+   "b": "#D7132A",
+   "p": 77,
+   "s": 47851,
+   "st": "Hanabi Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Kashima Hamanasu",
+   "a": "#B5122B",
+   "b": "#10204A",
+   "p": 76,
+   "s": 39170,
+   "st": "Hamanasu Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Kashiwa Teganuma",
+   "a": "#FFE100",
+   "b": "#111111",
+   "p": 75,
+   "s": 15109,
+   "st": "Teganuma Kohan Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Machida Kinu",
+   "a": "#1C4DA1",
+   "b": "#C9A227",
+   "p": 75,
+   "s": 15489,
+   "st": "Kinu no Michi Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Kawasaki Yakei",
+   "a": "#45B5E6",
+   "b": "#111111",
+   "p": 74,
+   "s": 26827,
+   "st": "Yakei Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Saitama Keyaki",
+   "a": "#E30613",
+   "b": "#FFFFFF",
+   "p": 73,
+   "s": 62010,
+   "st": "Keyaki Namiki Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Kyoto Nishijin",
+   "a": "#6A1B7E",
+   "b": "#FFFFFF",
+   "p": 72,
+   "s": 21623,
+   "st": "Nishijin Ori Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Yokohama Akarenga",
+   "a": "#0F3FA6",
+   "b": "#FFFFFF",
+   "p": 72,
+   "s": 71624,
+   "st": "Akarenga Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Osaka Umeda",
+   "a": "#0A3CA8",
+   "b": "#111111",
+   "p": 71,
+   "s": 39694,
+   "st": "Umeda Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Nagoya Karakuri",
+   "a": "#D81E2C",
+   "b": "#F9C513",
+   "p": 70,
+   "s": 43739,
+   "st": "Karakuri Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Osaka Dotonbori",
+   "a": "#E2629A",
+   "b": "#14234B",
+   "p": 69,
+   "s": 24481,
+   "st": "Dotonbori Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Shimizu Matsubara",
+   "a": "#F58220",
+   "b": "#0B2A63",
+   "p": 68,
+   "s": 19594,
+   "st": "Matsubara Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Okayama Hakuto",
+   "a": "#9A1B40",
+   "b": "#12284C",
+   "p": 67,
+   "s": 15479,
+   "st": "Hakuto Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Tokyo Yamanote",
+   "a": "#00834A",
+   "b": "#FFFFFF",
+   "p": 66,
+   "s": 47851,
+   "st": "Yamanote Kyogijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Nagasaki Meganebashi",
+   "a": "#0B3C78",
+   "b": "#F08300",
+   "p": 66,
+   "s": 20268,
+   "st": "Meganebashi Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Fukuoka Yatai",
+   "a": "#13264D",
+   "b": "#C0C7CE",
+   "p": 65,
+   "s": 21562,
+   "st": "Yatai Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Chiba Rakkasei",
+   "a": "#FFDD00",
+   "b": "#00843D",
+   "p": 65,
+   "s": 19470,
+   "st": "Rakkasei Kyugijo"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Mito Bairin",
+   "a": "#1F3C9B",
+   "b": "#FFFFFF",
+   "p": 64,
+   "s": 10152,
+   "st": "Bairin Kyogijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Niigata Toki",
+   "a": "#F57C00",
+   "b": "#0B4EA2",
+   "p": 62,
+   "s": 41684,
+   "st": "Toki no Hane Kyogijo",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Omiya Bonsai",
+   "a": "#F26A21",
+   "b": "#15254B",
+   "p": 61,
+   "s": 15491,
+   "st": "Bonsai Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Sendai Hirosegawa",
+   "a": "#FDC300",
+   "b": "#123A7C",
+   "p": 61,
+   "s": 19526,
+   "st": "Hirosegawa Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Sapporo Tokeidai",
+   "a": "#C8102E",
+   "b": "#111111",
+   "p": 60,
+   "s": 38794,
+   "st": "Tokeidai Dome",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Iwata Tonbo",
+   "a": "#6CB4E4",
+   "b": "#FFFFFF",
+   "p": 60,
+   "s": 15165,
+   "st": "Tonbo Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Yokohama Bashamichi",
+   "a": "#0093D0",
+   "b": "#FFFFFF",
+   "p": 59,
+   "s": 15442,
+   "st": "Bashamichi Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Tokushima Awaodori",
+   "a": "#0A3D91",
+   "b": "#1FA046",
+   "p": 59,
+   "s": 17924,
+   "st": "Awaodori Kyogijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Shonan Shirasu",
+   "a": "#7AC143",
+   "b": "#0A4DA2",
+   "p": 58,
+   "s": 15380,
+   "st": "Shirasu Kyogijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Tosu Ekiben",
+   "a": "#00A0D8",
+   "b": "#EE6FA8",
+   "p": 58,
+   "s": 20805,
+   "st": "Ekiben Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Kofu Suisho",
+   "a": "#10469B",
+   "b": "#D9222A",
+   "p": 57,
+   "s": 15853,
+   "st": "Suisho Kyogijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Oita Kabosu",
+   "a": "#0050A4",
+   "b": "#FFD500",
+   "p": 57,
+   "s": 31997,
+   "st": "Kabosu Dome"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Toyama Hotaruika",
+   "a": "#1C4FA0",
+   "b": "#E60012",
+   "p": 57,
+   "s": 18588,
+   "st": "Hotaruika Kyogijo",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Yamagata Sakuranbo",
+   "a": "#0A3A8F",
+   "b": "#FFFFFF",
+   "p": 56,
+   "s": 20638,
+   "st": "Sakuranbo Kyogijo",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Imabari Senzanki",
+   "a": "#1A3F94",
+   "b": "#FFE04A",
+   "p": 56,
+   "s": 5316,
+   "st": "Senzanki Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Iwaki Mehikari",
+   "a": "#CC0A2F",
+   "b": "#FFFFFF",
+   "p": 55,
+   "s": 5066,
+   "st": "Mehikari Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Akita Magewappa",
+   "a": "#004EA2",
+   "b": "#FFFFFF",
+   "p": 54,
+   "s": 18560,
+   "st": "Magewappa Kyogijo",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Fujieda Shincha",
+   "a": "#6B2C91",
+   "b": "#2EA84A",
+   "p": 53,
+   "s": 10057,
+   "st": "Shincha Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Tochigi Ichigo",
+   "a": "#16254F",
+   "b": "#D8A63A",
+   "p": 53,
+   "s": 5129,
+   "st": "Ichigo Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Miyazaki Hyuganatsu",
+   "a": "#D7182A",
+   "b": "#FFE100",
+   "p": 53,
+   "s": 5354,
+   "st": "Hyuganatsu Kyugijo"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Hachinohe Senbei",
+   "a": "#0E9A4A",
+   "b": "#F7931E",
+   "p": 52,
+   "s": 5124,
+   "st": "Senbei Kyugijo",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Yamaguchi Fugu",
+   "a": "#F36C21",
+   "b": "#FFFFFF",
+   "p": 48,
+   "s": 15115,
+   "st": "Fugu Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Kagoshima Kiriko",
+   "a": "#17234E",
+   "b": "#FFFFFF",
+   "p": 47,
+   "s": 12606,
+   "st": "Kiriko Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Sagamihara Odako",
+   "a": "#00843D",
+   "b": "#111111",
+   "p": 47,
+   "s": 11808,
+   "st": "Odako Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Kumamoto Igusa",
+   "a": "#D5001C",
+   "b": "#FFFFFF",
+   "p": 46,
+   "s": 30275,
+   "st": "Igusa Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Matsuyama Haiku",
+   "a": "#F7901E",
+   "b": "#0A4EA2",
+   "p": 46,
+   "s": 20919,
+   "st": "Haiku Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Higashiosaka Machikoba",
+   "a": "#6CC5EA",
+   "b": "#132A5E",
+   "p": 46,
+   "s": 26440,
+   "st": "Machikoba Kyugijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Utsunomiya Gyoza",
+   "a": "#FFE600",
+   "b": "#004DA0",
+   "p": 45,
+   "s": 24670,
+   "st": "Gyoza Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Kanazawa Kinpaku",
+   "a": "#B3121D",
+   "b": "#F2C94C",
+   "p": 45,
+   "s": 10728,
+   "st": "Kinpaku Kyugijo",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Matsumoto Temari",
+   "a": "#007A3D",
+   "b": "#FFFFFF",
+   "p": 45,
+   "s": 20000,
+   "st": "Temari Kyugijo",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Kitakyushu Hagane",
+   "a": "#FFD400",
+   "b": "#E2001A",
+   "p": 44,
+   "s": 15300,
+   "st": "Hagane Kyugijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Nara Sumi",
+   "a": "#12306E",
+   "b": "#C8A04B",
+   "p": 43,
+   "s": 30600,
+   "st": "Narazumi Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Maebashi Karakkaze",
+   "a": "#1A2F6E",
+   "b": "#F6D21B",
+   "p": 43,
+   "s": 15190,
+   "st": "Karakkaze Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Gifu Wagasa",
+   "a": "#0B9444",
+   "b": "#FFE14D",
+   "p": 42,
+   "s": 16310,
+   "st": "Wagasa Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Tottori Sakyu",
+   "a": "#5FB336",
+   "b": "#12224A",
+   "p": 42,
+   "s": 11999,
+   "st": "Sakyu Kyugijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Okinawa Sango",
+   "a": "#8E1B3A",
+   "b": "#F0C75E",
+   "p": 42,
+   "s": 10189,
+   "st": "Sango no Umi Kyogijo",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Nagano Ringo",
+   "a": "#EE7623",
+   "b": "#0C2340",
+   "p": 41,
+   "s": 15515,
+   "st": "Ringo Kyugijo",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Kochi Yosakoi",
+   "a": "#C8102E",
+   "b": "#111111",
+   "p": 41,
+   "s": 25000,
+   "st": "Yosakoi Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Marugame Uchiwa",
+   "a": "#5BB8E8",
+   "b": "#FFFFFF",
+   "p": 40,
+   "s": 22338,
+   "st": "Uchiwa Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Fukushima Momo",
+   "a": "#D5001C",
+   "b": "#FFFFFF",
+   "p": 40,
+   "s": 6464,
+   "st": "Momo no Sato Kyogijo"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Shiga Shigaraki",
+   "a": "#0057B8",
+   "b": "#9BD7F2",
+   "p": 39,
+   "s": 15000,
+   "st": "Shigaraki-yaki Kyogijo"
+  }
+ ]
+}

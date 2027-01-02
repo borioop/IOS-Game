@@ -1,0 +1,765 @@
+{
+ "country": "Chiny",
+ "code": "CN",
+ "real": {
+  "levels": "2026: poziom 1 ma 16 klubów, poziom 2 ma 16, poziom 3 ma 24 (strefa północna i południowa po 12). Między poziomem 1 i 2 zamieniają się po 2 drużyny. Na poziomie 3 po 22 kolejkach w strefach po 4 najlepsze grają o awans, reszta o utrzymanie (razem 30 kolejek); w 2026 awansowały dwie pierwsze, a trzecia wygrała dwumecz z 14. drużyną poziomu 2; 4 ostatnie spadły do rozgrywek amatorskich. Rezerwy mogą awansować najwyżej na poziom 2. W 2027 liczby bez zmian, od 2028 poziom 2 ma mieć 18 klubów.",
+  "season": "marzec – listopad 2026, w 2027 od 26 lutego do 23 października (wiosna–jesień w jednym roku)",
+  "cup": "Puchar Chin: 80 drużyn, od marca do początku grudnia 2026, kluby poziomu 2 wchodzą w trzeciej rundzie, a poziomu 1 w czwartej. Drugi puchar: jednomeczowy Superpuchar (mistrz ze zdobywcą pucharu) tuż przed sezonem. Pucharu ligi nie ma.",
+  "sources": [
+   {
+    "title": "China Daily: liga chińska, poziom 2 rośnie do 18 klubów w 2028",
+    "url": "https://cn.chinadaily.com.cn/a/202611/11/WS6af4296ee4b0e14252fca8b0.html"
+   },
+   {
+    "title": "Beijing Daily: zmiany w ligach zawodowych od 2027",
+    "url": "https://news.bjd.com.cn/2026/11/10/12025638.shtml"
+   },
+   {
+    "title": "Wikipedia: 2026 Chinese Super League",
+    "url": "https://en.wikipedia.org/wiki/2026_Chinese_Super_League"
+   },
+   {
+    "title": "Wikipedia: 2026 China League One",
+    "url": "https://en.wikipedia.org/wiki/2026_China_League_One"
+   },
+   {
+    "title": "Wikipedia: 2026 China League Two",
+    "url": "https://en.wikipedia.org/wiki/2026_China_League_Two"
+   },
+   {
+    "title": "CGTN: Dalian mistrzem Chin 2026",
+    "url": "https://news.cgtn.com/news/2026-11-09/Dalian-Yingbo-stages-epic-comeback-to-claim-first-ever-CSL-title-1RVqAuU3M2s/p.html"
+   },
+   {
+    "title": "Sina: poziom 3 po 13 kolejkach, strefy północna i południowa",
+    "url": "https://sports.sina.cn/2026-06-25/detail-iniepvfn6039903.d.html?vt=4"
+   },
+   {
+    "title": "Wikipedia: 2026 Chinese FA Cup",
+    "url": "https://en.wikipedia.org/wiki/2026_Chinese_FA_Cup"
+   },
+   {
+    "title": "Wikipedia: 2026 Chinese FA Super Cup",
+    "url": "https://en.wikipedia.org/wiki/2026_Chinese_FA_Super_Cup"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Chińska 1",
+   "groups": 1,
+   "teams": 16,
+   "rounds": 30,
+   "rules": "Mecz i rewanż, 30 kolejek. Mistrzem jest pierwsza drużyna tabeli. Dwie ostatnie drużyny spadają.",
+   "up": 0,
+   "down": 2,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Chińska 2",
+   "groups": 1,
+   "teams": 16,
+   "rounds": 30,
+   "rules": "Mecz i rewanż, 30 kolejek. Dwie pierwsze drużyny awansują, dwie ostatnie spadają.",
+   "up": 2,
+   "down": 2,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Chińska 3",
+   "groups": 2,
+   "teams": 12,
+   "rounds": 33,
+   "rules": "Dwie grupy (1 to północ, 2 to południe), trzy rundy każdy z każdym, 33 kolejki. Zwycięzcy grup awansują. Rezerwy nie mogą grać na tym samym poziomie co pierwsza drużyna, wtedy wchodzi następna. W grze nikt nie spada niżej.",
+   "up": 1,
+   "down": 0,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 4,
+ "pay": 1,
+ "crowd": 1,
+ "pause": null,
+ "cup": {
+  "out": [
+   "Jinan Quanshui B",
+   "Shanghai Waitan B",
+   "Dalian Xinghai B",
+   "Wuhan Donghu B",
+   "Chengdu Chaguan B"
+  ],
+  "final": {
+   "city": "Suzhou",
+   "seats": 40933,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Changsha",
+   "seats": 55000,
+   "for": [
+    "Suzhou Yuanlin"
+   ],
+   "local": []
+  },
+  "second": null
+ },
+ "noEurope": [
+  "Jinan Quanshui B",
+  "Shanghai Waitan B",
+  "Dalian Xinghai B",
+  "Wuhan Donghu B",
+  "Chengdu Chaguan B"
+ ],
+ "derby": [
+  [
+   "Beijing Hutong",
+   "Shanghai Nongtang",
+   "klasyk"
+  ],
+  [
+   "Shanghai Waitan",
+   "Shanghai Nongtang",
+   "miasto"
+  ],
+  [
+   "Qingdao Jinshatan",
+   "Qingdao Zhanqiao",
+   "miasto"
+  ],
+  [
+   "Beijing Hutong",
+   "Tianjin Xiangsheng",
+   "region"
+  ],
+  [
+   "Chengdu Chaguan",
+   "Chongqing Huoguo",
+   "region"
+  ],
+  [
+   "Dalian Xinghai",
+   "Shenyang Hunhe",
+   "region"
+  ],
+  [
+   "Jinan Quanshui",
+   "Qingdao Zhanqiao",
+   "region"
+  ],
+  [
+   "Guangzhou Zaocha",
+   "Meizhou Youzi",
+   "region"
+  ]
+ ],
+ "uwagi": "Skład według sezonu 2026, liczba klubów bez zmian (56); siła według końcowych tabel 2026. W 2027 układ lig jest ten sam, ale część klubów zmieniła już poziom; w grze zostaje skład z 2026. Naprawdę liga gra od wiosny do jesieni; w grze sezon trwa od sierpnia do maja, jak wszędzie, więc na północy zimą gra się na mrozie. Na poziomie 3 zamiast 22 kolejek i osobnej fazy o awans są 33 kolejki. Zmyślone jest, że awansuje po jednej drużynie z grupy i że z poziomu 3 nikt nie spada. Zmyślone są wszystkie nazwy klubów i stadionów. Pięć drużyn to rezerwy (litera B): naprawdę tyle ich tam gra. Rezerwy nie grają w pucharze kraju (zostaje 51 klubów); to nasza wspólna zasada, przepisu nie znaleziono. Gdy w finale pucharu jest klub z Suzhou, gra przenosi mecz do Changsha; to też nasza zasada. Superpucharu w grze nie ma. Limitów obcokrajowców gra nie pokazuje. Pełnej tabeli poziomu 3 nie udało się otworzyć; skład stref złożono z relacji z meczów. Dwa kluby poziomu 2 grają w Nanning i w Shenzhen; barwa klubu z Nanning to czerwień, druga barwa jest przyjęta. Pojemności na poziomie 3 i kilku stadionów na poziomie 2 to przybliżenia. Zapis pinyin bez znaków tonów, jak w chińskich nazwach miast i stacji.",
+ "clubs": [
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Dalian Xinghai",
+   "a": "#0B4DA2",
+   "b": "#FFFFFF",
+   "p": 70,
+   "s": 63671,
+   "st": "Xinghaiwan Zuqiuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Chengdu Chaguan",
+   "a": "#D7141E",
+   "b": "#FFFFFF",
+   "p": 69,
+   "s": 50695,
+   "st": "Chaguan Zuqiuchang",
+   "wx": "deszcz"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Beijing Hutong",
+   "a": "#00843D",
+   "b": "#FFD100",
+   "p": 69,
+   "s": 68000,
+   "st": "Hutong Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Shanghai Waitan",
+   "a": "#C8102E",
+   "b": "#F2C14E",
+   "p": 68,
+   "s": 37000,
+   "st": "Waitan Zuqiuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Jinan Quanshui",
+   "a": "#F26A21",
+   "b": "#14274E",
+   "p": 67,
+   "s": 56808,
+   "st": "Quanshui Tiyuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Shanghai Nongtang",
+   "a": "#0033A0",
+   "b": "#E4002B",
+   "p": 66,
+   "s": 72436,
+   "st": "Nongtang Tiyuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Yuxi Huadeng",
+   "a": "#D9381E",
+   "b": "#1D3B6B",
+   "p": 64,
+   "s": 22000,
+   "st": "Huadeng Tiyuchang",
+   "wx": "wysoko"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Hangzhou Longjing",
+   "a": "#00A651",
+   "b": "#FFFFFF",
+   "p": 64,
+   "s": 51000,
+   "st": "Longjing Chayuan Tiyuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Tianjin Xiangsheng",
+   "a": "#1457A8",
+   "b": "#FFFFFF",
+   "p": 63,
+   "s": 36390,
+   "st": "Xiangsheng Zuqiuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Chongqing Huoguo",
+   "a": "#D4121A",
+   "b": "#FFC72C",
+   "p": 62,
+   "s": 60000,
+   "st": "Huoguo Zuqiuchang",
+   "wx": "deszcz"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Qingdao Jinshatan",
+   "a": "#12305E",
+   "b": "#37B5E6",
+   "p": 61,
+   "s": 20000,
+   "st": "Jinshatan Haifeng Tiyuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Zhengzhou Huimian",
+   "a": "#C4001A",
+   "b": "#111111",
+   "p": 60,
+   "s": 29860,
+   "st": "Huimian Tiyuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Shenzhen Hongshulin",
+   "a": "#58B5E8",
+   "b": "#14274E",
+   "p": 60,
+   "s": 45000,
+   "st": "Hongshulin Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Shenyang Hunhe",
+   "a": "#B01E2E",
+   "b": "#14274E",
+   "p": 59,
+   "s": 30000,
+   "st": "Hunhe Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Qingdao Zhanqiao",
+   "a": "#F26522",
+   "b": "#0B3D91",
+   "p": 56,
+   "s": 50000,
+   "st": "Zhanqiao Zuqiuchang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Wuhan Donghu",
+   "a": "#1E2F6F",
+   "b": "#D71920",
+   "p": 55,
+   "s": 56201,
+   "st": "Donghu Bibo Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Guangzhou Zaocha",
+   "a": "#F7D116",
+   "b": "#C8102E",
+   "p": 51,
+   "s": 18000,
+   "st": "Zaocha Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Nantong Fengzheng",
+   "a": "#0E5AA7",
+   "b": "#FFFFFF",
+   "p": 50,
+   "s": 15000,
+   "st": "Fengzheng Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Xi'an Qinqiang",
+   "a": "#D7182A",
+   "b": "#FFD23F",
+   "p": 49,
+   "s": 60235,
+   "st": "Qinqiang Zuqiuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Nanning Zhujin",
+   "a": "#C8102E",
+   "b": "#FFFFFF",
+   "p": 48,
+   "s": 60000,
+   "st": "Zhujin Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Yanji Lengmian",
+   "a": "#E4002B",
+   "b": "#FFFFFF",
+   "p": 47,
+   "s": 30000,
+   "st": "Lengmian Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Shenzhen Wutongshan",
+   "a": "#1F5FBF",
+   "b": "#FFFFFF",
+   "p": 47,
+   "s": 40000,
+   "st": "Wutongshan Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Wuxi Taihu",
+   "a": "#1B4F9C",
+   "b": "#F28C28",
+   "p": 46,
+   "s": 28000,
+   "st": "Taihu Fanying Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Shijiazhuang Anjiqiao",
+   "a": "#0B4DA2",
+   "b": "#F5C518",
+   "p": 46,
+   "s": 29000,
+   "st": "Anjiqiao Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Changchun Dianying",
+   "a": "#C8102E",
+   "b": "#111111",
+   "p": 45,
+   "s": 25000,
+   "st": "Dianying Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Dalian Dianche",
+   "a": "#2AA7DF",
+   "b": "#14274E",
+   "p": 44,
+   "s": 30776,
+   "st": "Dianche Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Ningbo Tangyuan",
+   "a": "#1D3F8F",
+   "b": "#FFFFFF",
+   "p": 44,
+   "s": 20000,
+   "st": "Tangyuan Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Nanjing Qinhuai",
+   "a": "#5B2C83",
+   "b": "#F2C94C",
+   "p": 43,
+   "s": 18500,
+   "st": "Qinhuaihe Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Suzhou Yuanlin",
+   "a": "#8E1B3A",
+   "b": "#FFFFFF",
+   "p": 43,
+   "s": 35000,
+   "st": "Yuanlin Tiyuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Dingnan Dongjiang",
+   "a": "#E4572E",
+   "b": "#0E6B3B",
+   "p": 42,
+   "s": 12000,
+   "st": "Dongjiangyuan Zuqiuchang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Meizhou Youzi",
+   "a": "#C4161C",
+   "b": "#1B2A5C",
+   "p": 41,
+   "s": 27000,
+   "st": "Youzi Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Foshan Taoci",
+   "a": "#F58220",
+   "b": "#111111",
+   "p": 41,
+   "s": 20000,
+   "st": "Taoci Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Dalian Yingtao",
+   "a": "#B5122B",
+   "b": "#FFFFFF",
+   "p": 38,
+   "s": 10000,
+   "st": "Yingtao Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Jinan Quanshui B",
+   "a": "#F26A21",
+   "b": "#14274E",
+   "p": 37,
+   "s": 10000,
+   "st": "Quanshui Er Hao Qiuchang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Shanghai Waitan B",
+   "a": "#C8102E",
+   "b": "#F2C14E",
+   "p": 36,
+   "s": 30000,
+   "st": "Waitan Er Hao Qiuchang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Taiyuan Fenhe",
+   "a": "#0F4C9C",
+   "b": "#F2B233",
+   "p": 36,
+   "s": 30000,
+   "st": "Fenhe Wanxia Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Lanzhou Shuiche",
+   "a": "#1F7A4D",
+   "b": "#FFFFFF",
+   "p": 35,
+   "s": 30000,
+   "st": "Shuiche Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Qingdao Fanchuan",
+   "a": "#D7182A",
+   "b": "#12305E",
+   "p": 34,
+   "s": 20525,
+   "st": "Fanchuan Tiyuchang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Haimen Shanyang",
+   "a": "#111111",
+   "b": "#FFFFFF",
+   "p": 34,
+   "s": 5000,
+   "st": "Shanyang Zuqiuchang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Dalian Xinghai B",
+   "a": "#0B4DA2",
+   "b": "#FFFFFF",
+   "p": 33,
+   "s": 30000,
+   "st": "Xinghaiwan Er Hao Qiuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Changchun Qiche",
+   "a": "#E8590C",
+   "b": "#1B2A5C",
+   "p": 33,
+   "s": 7000,
+   "st": "Qiche Zuqiuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Tai'an Piying",
+   "a": "#4B2A8C",
+   "b": "#F2C94C",
+   "p": 32,
+   "s": 2500,
+   "st": "Piying Zuqiuchang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Beijing Zhongguancun",
+   "a": "#00703C",
+   "b": "#FFFFFF",
+   "p": 31,
+   "s": 5000,
+   "st": "Zhongguancun Xuezi Tiyuchang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Shanghai Xiaolongbao",
+   "a": "#F2A33A",
+   "b": "#7A1F1F",
+   "p": 30,
+   "s": 5000,
+   "st": "Xiaolongbao Zuqiuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Guiyang Siwawa",
+   "a": "#0E7C5A",
+   "b": "#F5C518",
+   "p": 38,
+   "s": 51636,
+   "st": "Siwawa Tiyuchang",
+   "wx": "deszcz"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Shenzhen Lizhi",
+   "a": "#D21F3C",
+   "b": "#2E9E5B",
+   "p": 36,
+   "s": 5000,
+   "st": "Lizhi Zuqiuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Ruichang Jianzhi",
+   "a": "#C8102E",
+   "b": "#FFFFFF",
+   "p": 36,
+   "s": 13188,
+   "st": "Jianzhi Tiyuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Linping Yunhe",
+   "a": "#1C75BC",
+   "b": "#FFFFFF",
+   "p": 35,
+   "s": 10200,
+   "st": "Yunhe Matou Tiyuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Guangzhou Mumian",
+   "a": "#E4002B",
+   "b": "#14274E",
+   "p": 34,
+   "s": 15000,
+   "st": "Mumian Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Ganzhou Fuqiao",
+   "a": "#F57C00",
+   "b": "#FFFFFF",
+   "p": 34,
+   "s": 12000,
+   "st": "Fuqiao Tiyuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Xiamen Gulangyu",
+   "a": "#0093D0",
+   "b": "#F7D116",
+   "p": 33,
+   "s": 60592,
+   "st": "Gulangyu Qinyun Tiyuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Wuhan Reganmian",
+   "a": "#F2B233",
+   "b": "#3A2A1D",
+   "p": 33,
+   "s": 1000,
+   "st": "Reganmian Zuqiuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Guangzhou Qilou",
+   "a": "#6CB4E4",
+   "b": "#FFFFFF",
+   "p": 33,
+   "s": 5000,
+   "st": "Qilou Zuqiuchang",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Wuhan Donghu B",
+   "a": "#1E2F6F",
+   "b": "#D71920",
+   "p": 32,
+   "s": 10000,
+   "st": "Donghu Er Hao Qiuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Wenzhou Nanxijiang",
+   "a": "#1D3F8F",
+   "b": "#5FB336",
+   "p": 31,
+   "s": 18000,
+   "st": "Nanxijiang Tiyuchang"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Chengdu Chaguan B",
+   "a": "#D7141E",
+   "b": "#FFFFFF",
+   "p": 30,
+   "s": 26000,
+   "st": "Chaguan Er Hao Qiuchang",
+   "wx": "deszcz"
+  }
+ ]
+}
