@@ -273,7 +273,7 @@ export function medals43(c,family){
  family('Mistrzostwo kraju',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier===1),[1,3,5,10])
  family('Mistrzostwo niższej ligi',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier>1),[1,2])
  family('Awans',honors(c,h=>h==='Awans'),[1,2,4])
- family('Krajowy puchar',honors(c,h=>h.startsWith('Puchar kraju')),[1,3,5,10])
+ family('Krajowy puchar',honors(c,h=>h.startsWith('Puchar kraju')||h==='Puchar Kanady'),[1,3,5,10])
  family('Liga Elity',honors(c,h=>h==='Liga Elity'),[1,3,5])
  family('Puchar Kontynentu',honors(c,h=>h==='Puchar Kontynentu'),[1,2])
  family('Puchar Odkrywców',honors(c,h=>h==='Puchar Odkrywców'),[1])

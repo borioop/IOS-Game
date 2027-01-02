@@ -303,6 +303,12 @@ for(const c of [['Berazategui Vidrieros','#F47B20','#FFFFFF','AR',1443,10000],['
  ['Eugene Timberline','#1B5E20','#0A1F44','US',1530,3500],['Fort Lauderdale Canals','#00843D','#0033A0','US',1537,7000],['Thousand Oaks Chaparral','#7A4A1E','#F2E2C4','US',1539,2000],
  ['Buin Viñedos','#FFD100','#111111','CL',1697,2600],['Quintero Bahía','#6CACE4','#0033A0','CL',1706,2500]])
  clubs.push([c[0],c[1],c[2],countries.length+own.findIndex(x=>x.code===c[3]),clubs[c[4]-first][4],c[5],0])
+// v96: the rest of Canada's cup (numbers 1768–1777), guests of the north: the other six clubs of Canada's own league
+// and four regional champions (Alberta, British Columbia, Ontario, Québec), as the cup of 2026 had them.
+for(const c of [['Langford Arbutus','#2E8B8B','#F2F2F2',53,6000],['Langley Sockeye','#1C1C1C','#D4AF37',50,6500],['Calgary Chinook','#C8102E','#0B6E4F',56,6000],
+ ['Toronto Ravines','#5A2D82','#F5F5F5',50,7000],['Halifax Lighthouse','#1B365D','#8FB8DE',51,7000],['Montréal Mont-Royal','#6C1D45','#E8E8E8',49,5000],
+ ['Edmonton Aurora','#0F4C81','#F2C75C',39,2500],['Langley Orchards','#2F6B2F','#F0E6C8',37,2000],['Milton Harvest','#B5651D','#1E1E1E',38,2000],['Laval Rivière','#00529B','#FFFFFF',38,2500]])
+ clubs.push([c[0],c[1],c[2],'Kanada',c[3],c[4],'N'])
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.

@@ -306,7 +306,13 @@ export const finals96=real96?{Polska:442,Anglia:474,Niemcy:487,Hiszpania:426,Wł
 // v96: Chile's super cup of 2027 plays both semi-finals and the final in one town the federation picks (Coquimbo,
 // 19, 20 and 24 January), so its semi-finals have no home side either.
 export const semis96=real96?['Puchar kraju · Anglia','Superpuchar · Chile']:[]
-export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96)
+// v96: Canada's own cup, in its form of 2026 (that of 2027 is not out yet): the three Canadian clubs of the league of the
+// USA, the eight of Canada's own league and four regional champions. The holder waits: seven single matches in May,
+// the quarter-finals in July and the semi-finals in September over two legs, one final in October at a finalist's ground.
+// Its winner goes to the big cup of the north.
+const usa96=plan.findIndex(p=>p.code==='US')
+const canada96=stage90>2&&real96&&usa96>=0?[{name:'Puchar Kanady',land:countries.length+usa96,need:countries.length+usa96,canada96:1,dates:[416,16,26,56,66,126],play:[14,8,4,2],legs:[1,2,2,1],late:{clubs:1,from:1},year:1,home:1,final:['Toronto','Kanada',45000]}]:[]
+export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96,canada96)
 // The countries of a continent that have leagues, by their code.
 export const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 // ---- Europe ------------------------------------------------------------------

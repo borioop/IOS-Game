@@ -1077,7 +1077,17 @@ export const clubs90=[
  ['Fort Lauderdale Canals','#00843D','#0033A0',20,37,7000,0],
  ['Thousand Oaks Chaparral','#7A4A1E','#F2E2C4',20,35,2000,0],
  ['Buin Viñedos','#FFD100','#111111',23,36,2600,0],
- ['Quintero Bahía','#6CACE4','#0033A0',23,31,2500,0]
+ ['Quintero Bahía','#6CACE4','#0033A0',23,31,2500,0],
+ ['Langford Arbutus','#2E8B8B','#F2F2F2','Kanada',53,6000,'N'],
+ ['Langley Sockeye','#1C1C1C','#D4AF37','Kanada',50,6500,'N'],
+ ['Calgary Chinook','#C8102E','#0B6E4F','Kanada',56,6000,'N'],
+ ['Toronto Ravines','#5A2D82','#F5F5F5','Kanada',50,7000,'N'],
+ ['Halifax Lighthouse','#1B365D','#8FB8DE','Kanada',51,7000,'N'],
+ ['Montréal Mont-Royal','#6C1D45','#E8E8E8','Kanada',49,5000,'N'],
+ ['Edmonton Aurora','#0F4C81','#F2C75C','Kanada',39,2500,'N'],
+ ['Langley Orchards','#2F6B2F','#F0E6C8','Kanada',37,2000,'N'],
+ ['Milton Harvest','#B5651D','#1E1E1E','Kanada',38,2000,'N'],
+ ['Laval Rivière','#00529B','#FFFFFF','Kanada',38,2500,'N']
 ]
 // Old guests that begin in their own league with another strength or other seats.
 export const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}

@@ -475,6 +475,14 @@ function quiet96(c,bar){
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
   let {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
+  // v96: Canada's cup: the Canadian clubs of the league of the USA and the clubs of Canada itself; the holder waits a round.
+  if(cup.canada96){
+    const away=cups90.find(c=>c.land===land&&c.out)?.out||[],home=guests96('N').filter(g=>g.land==='Kanada').map(g=>g.id)
+    for(const id of home)w.power[id]??=base31[id]
+    const all=[...away,...home],won=(before||w.events).findLast(e=>e?.name===name&&e.winner!=null)?.winner
+    const holder=all.includes(won)?won:all.slice().sort((a,b)=>w.power[b]-w.power[a])[0],days=dates.map(clear83)
+    return Object.assign(add(w,name,'cup',shuffle(w,all.filter(id=>id!==holder)).concat(holder),now?days.filter(now):days),{play90:play,legs95:legs,phase:0,days96:days})
+  }
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
   const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id)&&!out?.includes(id))
   // Audit A5: so many clubs of every league, the best of last year's tables (pick, in the order of the levels).
@@ -548,9 +556,11 @@ function visitors96(w,zone,n,taken,sure=[]){
 // Central America, the best of the Caribbean and the first of the three (the winner of the summer cup in life).
 function north96(w,cup,src){
   const codes=codes96('N'),away=cups90.find(c=>c.land===codes.US&&c.out)?.out||[],all=[codes.MX,codes.US].map(n=>merit96(w,n,src))
+  // v96: the winner of Canada's cup has Canada's first seat (in life all three go through Canada: the cup and its own league).
+  const won96=(src||w.events).findLast(e=>e?.name==='Puchar Kanady'&&e.winner!=null)?.winner
   const mx=all[0].slice(0,cup.places.MX),us=all[1].filter(id=>!away.includes(id)).slice(0,cup.places.US),best=all[1].find(id=>away.includes(id))
   const guests=guests96('N').map(g=>({...g,mark:(w.power[g.id]??=base31[g.id])+rand(w)*8})).sort((a,b)=>b.mark-a.mark)
-  const of=name=>guests.filter(g=>g.land===name).map(g=>g.id),isles=of('Jamajka').slice(0,cup.isles),canada=[...(best!=null?[best]:[]),...of('Kanada')].slice(0,cup.canada)
+  const of=name=>guests.filter(g=>g.land===name).map(g=>g.id),isles=of('Jamajka').slice(0,cup.isles),canada=[...new Set([...(won96!=null?[won96]:best!=null?[best]:[]),...of('Kanada')])].slice(0,cup.canada)
   const count={},centre=[]
   for(const g of guests)if(!['Kanada','Jamajka'].includes(g.land)&&centre.length<cup.centre+cup.isles-isles.length&&(count[g.land]||0)<3){count[g.land]=(count[g.land]||0)+1;centre.push(g.id)}
   // v96: the summer cup that counts is last season's when the cup is drawn at the start of a season (src).
@@ -576,7 +586,7 @@ function seats96(w,cup,src){
     let list=merit96(w,n,src,cup.tier===2).filter(id=>!taken.has(id)).slice(0,cup.places[code]||0)
     // One of the places of the league of the USA belongs to the best club of Canada.
     const canada=code==='US'&&cups90.find(c=>c.land===n&&c.out)?.out
-    if(canada&&!list.some(id=>canada.includes(id))){const best=merit96(w,n,src).find(id=>canada.includes(id));if(best!=null)list=[...list.slice(0,-1),best]}
+    if(canada&&!cups90.some(c=>c.canada96)&&!list.some(id=>canada.includes(id))){const best=merit96(w,n,src).find(id=>canada.includes(id));if(best!=null)list=[...list.slice(0,-1),best]}
     clubs.push(...list)
   }
   // A holder without a place of its own comes in for a guest.

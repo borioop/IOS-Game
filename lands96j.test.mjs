@@ -61,7 +61,8 @@ test('the first three of the summer cup play the cup of the north; the winner wa
  const all=seen(21,5,3,e=>e.summer96&&e.winner!=null||e.zone96==='N'&&e.cont96===1),done=all.filter(e=>e.summer96),north=all.filter(e=>!e.summer96)
  let checked=0
  for(const s of done){const last=s.games.at(-1),podium=[s.winner,last[0]===s.winner?last[1]:last[0],s.bronze84]
-  const next=north.find(n=>podium.every(id=>n.ids.includes(id)));if(!next)continue
+  // the first cup of the north drawn after this summer cup (an earlier one can hold the same clubs by chance)
+  const next=all.slice(all.indexOf(s)+1).find(n=>!n.summer96&&podium.every(id=>n.ids.includes(id)));if(!next)continue
   checked++;assert.equal(next.byes96,5);assert.ok(next.ids.slice(-5).includes(s.winner),'the winner rests in round one')}
  assert.ok(checked>=1,'a cup of the north after a summer cup: '+done.length+' / '+north.length)
 })
@@ -78,4 +79,24 @@ test('the save rebuilds the summer cup table from results and penalty winners',a
   const i=c.world.events.findIndex(e=>e.summer96),core=JSON.parse(write90(c)).core.world.events[i]
   assert.equal(core.table,0,'the table follows')
  }
+})
+
+// Canada's cup in its form of 2026: fifteen clubs of Canada, the holder waits, seven single matches, two legs in the
+// quarter- and semi-finals, one final at a finalist's ground; its winner has Canada's first seat in the big cup of the north.
+test("Canada's cup has fifteen clubs of Canada and sends its winner to the cup of the north", ()=>{
+ const canada=['Vancouver Seawall','Toronto Streetcars','Montréal Escaliers'],cups=[],north=[]
+ play(g,{seed:3,origin:20,nationality:3,seasons:3},(name,c)=>{for(const e of c.world?.events||[]){
+  if(e.name==='Puchar Kanady'&&e.winner!=null&&!cups.includes(e))cups.push(e)
+  if(/^Wielki Puchar Północy/.test(e.name)&&!north.includes(e))north.push(e)}})
+ assert.ok(cups.length>=2,'two editions')
+ const names=id=>g.teams90[id-g.firstClub90][0],land=id=>g.teams90[id-g.firstClub90][3]
+ for(const [i,e] of cups.entries()){
+  assert.equal(e.ids.length,15)
+  assert.deepEqual(e.ids.filter(id=>!canada.includes(names(id))).map(land).filter(l=>l!=='Kanada'),[],'only clubs of Canada')
+  assert.deepEqual(e.play90,[14,8,4,2]);assert.deepEqual(e.legs95,[1,2,2,1])
+  if(i)assert.equal(e.ids.at(-1),cups[i-1].winner,'the holder waits for the quarter-finals')
+  assert.equal(final88({...e,round:3}),false,'the final is at the ground of a finalist')
+ }
+ const after=north.find(n=>cups.some(e=>n.ids.includes(e.winner)))
+ assert.ok(after,'the winner plays in the cup of the north')
 })
