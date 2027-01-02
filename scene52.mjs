@@ -49,18 +49,19 @@ const tile=(head,where='',n=1,label='',pic=head)=>'<figure class="tile52">'+stat
 function shelf52(rows){
  const found=new Map()
  for(const [name,label] of rows){
-  const [head,...rest]=name.split(' · '),where=rest.filter(x=>x.length>1).join(' · '),x=found.get(head)||{n:0,where:new Map()}
+  // v96: every country's cup, league cup and super cup has a photo of its own, so each country is a statue of its own.
+  const [head,...rest]=name.split(' · '),where=rest.filter(x=>x.length>1).join(' · '),key=/^(Puchar kraju|Puchar ligi|Superpuchar)$/.test(head)&&rest[0]?head+' · '+rest[0]:head,x=found.get(key)||{n:0,where:new Map(),head}
   x.n++;x.label=label;if(where)x.where.set(where,(x.where.get(where)||0)+1)
-  found.set(head,x)
+  found.set(key,x)
  }
  return [...found].sort((a,b)=>team52(b[0]+' ·')-team52(a[0]+' ·'))
 }
 // v96: every place with its count: a cup won twice in one country and once in another reads
 // "Niemcy ×2, Anglia". Before, the caption named two places and hid the rest behind "and others".
-const one96=(h,x)=>x.where.size===1?h+' · '+[...x.where.keys()][0]:h,places=x=>[...x.where].map(([name,n])=>'<span>'+safe(name)+(n>1?'<i>\u00a0×'+n+'</i>':'')+'</span>').join(', ')
+const one96=(h,x)=>x.where.size===1?h+' · '+[...x.where.keys()][0]:h,places=x=>[...x.where].map(([name,n])=>'<span>'+safe(name)+(n>1&&x.where.size>1?'<i>\u00a0×'+n+'</i>':'')+'</span>').join(', ')
 export function honours52(honors){
  const list=shelf52(honors.filter(h=>h!=='Spadek').map(h=>[h]))
- return (honors.includes('Spadek')?'<p class="down52">Spadek do niższej ligi</p>':'')+(list.length?'<div class="shelf52">'+list.map(([h,x])=>tile(h,places(x),x.n,'',one96(h,x))).join('')+'</div>':honors.length?'':'<p>Sezon bez wyróżnień</p>')
+ return (honors.includes('Spadek')?'<p class="down52">Spadek do niższej ligi</p>':'')+(list.length?'<div class="shelf52">'+list.map(([,x])=>tile(x.head,places(x),x.n,'',one96(x.head,x))).join('')+'</div>':honors.length?'':'<p>Sezon bez wyróżnień</p>')
 }
 export const winners52=(winners,name)=>'<div class="names52">'+Object.entries(winners).map(([k,v])=>'<div class="'+(v===name?'me52':'')+'">'+statue52(k)+'<span><small>'+safe(k)+'</small><b>'+safe(v)+'</b></span></div>').join('')+'</div>'
 // The greatest ones stay on the shelf as shadows until they are won.
@@ -68,8 +69,8 @@ const greats=c=>[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa ś
 export function trophyRoom52(c,season){
  // v83: a cup won with the country belongs to the country, not to the club of that season.
  const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa |Liga Reprezentacji|Liga Ameryki Północnej/.test(h)?land:a.team)])))
- const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label,one96(h,x))
- const missing=greats(c).filter(([,test])=>!all.some(([h])=>test.test(h)))
+ const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([,x])=>tile(x.head,places(x),x.n,x.label,one96(x.head,x))
+ const missing=greats(c).filter(([name,test])=>name&&!all.some(([h])=>test.test(h)))
  const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)
  const shelf=(title,list)=>list.length?'<h3>'+title+'</h3><div class="shelf52">'+list.join('')+'</div>':''
  return shelf('Trofea drużyny',cups.map(row))+

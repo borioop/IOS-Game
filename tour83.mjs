@@ -49,7 +49,8 @@ const titles83={
  AS:['Mistrzostwo Azji','Mistrz świata i Azji','Mistrzowie Azji'],OC:['Mistrzostwo Oceanii','Mistrz świata i Oceanii','Mistrzowie Oceanii']
 }
 // The continent of the player's country, for medals and headlines.
-const mine83=c=>c?.world?zone83(c.world.nation):'EU'
+// v96: a career whose national team is not set yet (undefined id) plays in Europe's cycle, never in an empty one.
+const mine83=c=>c?.world&&zone83(c.world.nation)||'EU'
 // ---- v84: groups of any size ----
 // Five teams, and the first of them is busy elsewhere in the first two rounds.
 const five84=[[[1,2],[3,4]],[[3,1],[4,2]],[[2,0],[1,4]],[[0,3],[2,1]],[[4,0],[3,2]],[[0,1],[2,4]],[[0,2],[1,3]],[[3,0],[4,1]],[[0,4],[2,3]],[[1,0],[4,3]]]

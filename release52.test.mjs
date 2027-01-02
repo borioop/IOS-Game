@@ -98,3 +98,19 @@ test('v52: one award won many times is one statue with a counter',()=>{
  for(const pic in count)assert.ok(count[pic]===1||shared.includes(pic),pic+' × '+count[pic])
  assert.match(room,/Do zdobycia/)
 })
+test('v96: a cup of each country is a statue of its own, and no caption is empty or undefined',()=>{
+ const {c}=strong(2,1)
+ c.archive=(c.archive||[]).concat([{season:9,team:'Test FC',honors:['Puchar kraju · Polska','Puchar kraju · Anglia','Puchar kraju · Polska','Superpuchar · Włochy','Superpuchar · Polska','Puchar ligi · Anglia']}])
+ const room=trophyRoom52(c,s=>String(s)),figs=[...room.matchAll(/<figure[\s\S]*?<\/figure>/g)].map(f=>f[0])
+ for(const [name,n] of [['puchar-kraju-polska',2],['puchar-kraju-anglia',1],['superpuchar-wlochy',1],['superpuchar-polska',1],['puchar-ligi-anglia',1]]){
+  const f=figs.filter(x=>x.includes('t52-'+name+' ')||x.includes('t52-'+name+'"'));assert.equal(f.length,1,name);assert.ok(existsSync('assets/t52-'+name+'.webp'),name)
+  assert.equal(/× (\d+)/.exec(f[0])?.[1]??'1',String(n),name)
+ }
+ // A career without a national team id (an old or broken save) still names its continental title.
+ const caps=[c,{...c,world:{...c.world,nation:undefined}}].flatMap(x=>[...trophyRoom52(x,s=>String(s)).matchAll(/<b>([^<]*)<\/b>/g)].map(m=>m[1]))
+ assert.ok(caps.length&&caps.every(t=>t.trim()&&!/undefined|null|NaN/.test(t)),caps.join('|'))
+ const words=new Set(readFileSync('words44.mjs','utf8').split('\n').map(l=>l.split('|')[0]))
+ for(const lang of ['de','es','fr','it','pt','nl','tr','id']){const have=new Set(readFileSync('lang78/'+lang+'.txt','utf8').split('\n').map(l=>l.split('|')[0]))
+  for(const t of new Set(caps.filter(t=>words.has(t))))assert.ok(have.has(t),lang+': '+t)}
+ for(const t of new Set(caps))assert.ok(words.has(t)||/^[\d×\s·]+$/.test(t),'no English text for '+t)
+})
