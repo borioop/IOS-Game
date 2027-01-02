@@ -262,16 +262,18 @@ export const tongue90=land=>tongues90[land]||land
 // continent, tier 1 the main cup, 2 the second, 3 the match of their winners. need: the last country the
 // career needs for it (not land: no country owns these cups). places: clubs of a country by its code, guests: of the other countries. cross: the
 // cup whose thirds meet the seconds of these groups. finals: the towns of the final, one a year.
+// v96: short: a level two-legged tie goes straight to penalties, only the final has extra time (both continents). away:
+// in the north the goals away decide first (the rules of the cup of 2026).
 const south96=[403,413,423,433,453,473],knock96=[13,23,53,63,123,133]
 const conts96=stage90>2&&plan.some(p=>p.zone)?[
- {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],
+ {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],short:1,
   dates:[...south96,...knock96,193],places:{BR:7,AR:6,CO:3,CL:3},guests:13,
   finals:[['Montevideo','Urugwaj',60235],['Rio de Janeiro','Brazylia',78838],['Lima','Peru',80093],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
- {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],
+ {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],short:1,
   dates:[...south96,3,7,...knock96,183],places:{BR:6,AR:6,CO:3,CL:3},guests:14,cross:'Wielki Puchar Południa · Ameryka Południowa',
   finals:[['Barranquilla','Kolumbia',46788],['Santa Cruz de la Sierra','Boliwia',38000],['Asunción','Paragwaj',42354],['Córdoba','Argentyna',57000],['Brasília','Brazylia',72788],['Quito','Ekwador',41575]]},
  {name:'Superpuchar Południa · Ameryka Południowa',zone:'S',tier:3,year:1,play:[2],legs:[2],dates:[323,333],home:1},
- {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],dates:[293,303,353,363,393,403,433,443,493],
+ {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],short:1,away:1,dates:[293,303,353,363,393,403,433,443,493],
   places:{MX:6,US:6},canada:3,centre:6,isles:3,summer:3,guests:11,byes:5,home:1}
 ].map(c=>({...c,need:plan.findLastIndex(p=>p.zone===c.zone)+countries.length,final:c.finals?.[0]})):[]
 // v96: the cups of Europe by their real calendar and form. last: the day of the final. Sweden: one round, eight groups of

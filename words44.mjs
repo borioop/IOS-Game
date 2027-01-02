@@ -7308,4 +7308,7 @@ Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się
 Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|The other styles reward you only once they become your type. Play the way their condition says.
 Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze for 1 match with the style bonus, silver for 5, gold for 20. Only matches where the bonus added something count.
 Nie tym razem|Not this time
+Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|A level tie goes straight to penalties, with no extra time and no away goals. Only the final has extra time.
+Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|A level tie is decided by away goals, then straight by penalties. Only the final has extra time.
+Awans dzięki bramkom na wyjeździe|Through on away goals
 `

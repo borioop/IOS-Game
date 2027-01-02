@@ -7407,3 +7407,6 @@ Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się
 Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
 Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
 Nie tym razem|Kali ini belum
+Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|Jika agregat imbang, langsung adu penalti tanpa perpanjangan waktu dan tanpa gol tandang. Perpanjangan waktu hanya ada di final.
+Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Perpanjangan waktu hanya ada di final.
+Awans dzięki bramkom na wyjeździe|Lolos berkat gol tandang

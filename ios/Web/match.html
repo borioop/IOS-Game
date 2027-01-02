@@ -9394,7 +9394,9 @@ function advance(){
   showFeed(lines,()=>begin(newMatch()),{label:'Nowy mecz →',auto:false})
 }
 // ---- v47: extra time and penalties of a knockout tie ----
-const level47=score=>score[0]+career.tie47.first[0]===score[1]+career.tie47.first[1]
+// v96: the goals away decide a level tie of the cup of the north before the penalties: +1 for the player's side.
+const goalsAway96=score=>{const t=career.tie47;if(!t?.away96)return 0;const [mine,theirs]=t.home96?[t.first[0],score[1]]:[score[0],t.first[1]];return Math.sign(mine-theirs)}
+const level47=score=>score[0]+career.tie47.first[0]===score[1]+career.tie47.first[1]&&!goalsAway96(score)
 // The kick of the player in the shoot-out is not a goal in the statistics.
 function kicked47(){
   const s=state,ok=!!s.finish&&s.last===s.hero
@@ -9415,7 +9417,7 @@ function verdict53(kept){
 function finish47(lines,score){
   const pens=report.pens47?.tally,[a,b]=pens||[0,1].map(i=>score[i]+career.tie47.first[i])
   state.submitted=true
-  lines=lines.concat(endLines(score,undefined,{won:a>b||a===b&&career.tie47.edge96>0,legs:career.tie47.legs,pens,short:career.tie47.short}))
+  lines=lines.concat(endLines(score,undefined,{won:a>b||a===b&&(career.tie47.edge96>0||goalsAway96(score)>0),legs:career.tie47.legs,pens,short:career.tie47.short}))
   report.timeline.push(...lines)
   report.score=score
   report.finalLines=lines

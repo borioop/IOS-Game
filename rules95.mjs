@@ -186,7 +186,7 @@ export const winter95={codes:['AT','DK'],days:40,head:'Przerwa zimowa',text:'Zim
 // two: a cup with ties over two legs. early: the league cup of Portugal in the first season.
 export const two95={TR:'Półfinały pucharu kraju to mecz i rewanż.',BE:'Półfinały pucharu kraju to mecz i rewanż.',DK:'Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.'}
 const early95=['W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.','Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']
-const late96='Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',ties96='Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'
+const late96='Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',ties96='Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',pensText96='Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.',awayText96='Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.'
 export const cups95={
  PT:{'Puchar ligi':['W pucharze ligi grają tylko kluby z dwóch najwyższych lig.','Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']},
  CH:{'Puchar kraju':['Klub z Liechtensteinu nie gra w pucharze kraju.']},
@@ -200,10 +200,10 @@ export const cups95={
   'Puchar ligi':['W pucharze ligi grają tylko kluby z najwyższej ligi.','Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.']}
 }
 export const cont95={
- 'Wielki Puchar Południa':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.',ties96],
- 'Puchar Dwóch Oceanów':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Zwycięzcy grup awansują od razu do 1/8 finału.','Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.',ties96],
+ 'Wielki Puchar Południa':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.',ties96,pensText96],
+ 'Puchar Dwóch Oceanów':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Zwycięzcy grup awansują od razu do 1/8 finału.','Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.',ties96,pensText96],
  'Superpuchar Południa':['Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.'],
- 'Wielki Puchar Północy':['W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.','Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.']
+ 'Wielki Puchar Północy':['W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.','Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.',awayText96]
 }
 // The places of a country in the cups of its continent, on the page of its first league: who has the right first.
 const first96='Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.',holders96='Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.'

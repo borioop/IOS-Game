@@ -7336,3 +7336,6 @@ Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się
 Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
 Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
 Nie tym razem|Non questa volta
+Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|In caso di parità nel doppio confronto si va subito ai rigori, senza supplementari e senza gol in trasferta. I supplementari ci sono solo in finale.
+Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito i rigori. I supplementari ci sono solo in finale.
+Awans dzięki bramkom na wyjeździe|Passa il turno per i gol in trasferta

@@ -7307,6 +7307,9 @@ Este valor está al máximo. El bonus ahora no suma nada y el partido no cuenta 
 Los demás estilos premian solo cuando se convierten en tu tipo. Juega como dice su condición.
 Bronce por 1 partido con bonus de estilo, plata por 5, oro por 20. Solo cuentan los partidos en los que el bonus sumó algo.
 Esta vez no
+Si la eliminatoria termina igualada, se va directo a los penales, sin prórroga y sin gol de visitante. Solo la final tiene prórroga.
+Si la eliminatoria termina igualada, deciden los goles de visitante y luego directamente los penales. Solo la final tiene prórroga.
+Clasificado por los goles de visitante
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14716,6 +14719,9 @@ Este valor está no máximo. O bônus agora não soma nada, e o jogo não conta 
 Os outros estilos só premiam quando viram o seu tipo. Jogue como diz a condição deles.
 Bronze por 1 jogo com bônus de estilo, prata por 5, ouro por 20. Só contam os jogos em que o bônus somou algo.
 Desta vez não
+Empate no placar agregado vai direto para os pênaltis, sem prorrogação e sem gol fora de casa. Só a final tem prorrogação.
+Empate no placar agregado é decidido pelos gols fora de casa e depois direto nos pênaltis. Só a final tem prorrogação.
+Classificado pelos gols fora de casa
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -22120,6 +22126,9 @@ Dieser Wert ist am Maximum. Der Bonus bringt jetzt nichts, und das Spiel zählt 
 Die anderen Stile belohnen erst, wenn sie dein Typ werden. Spiel so, wie es ihre Bedingung sagt.
 Bronze für 1 Spiel mit Stilbonus, Silber für 5, Gold für 20. Es zählen nur Spiele, in denen der Bonus etwas gebracht hat.
 Diesmal nicht
+Bei Gleichstand nach Hin- und Rückspiel folgt sofort das Elfmeterschießen, ohne Verlängerung und ohne Auswärtstorregel. Verlängerung gibt es nur im Finale.
+Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach sofort das Elfmeterschießen. Verlängerung gibt es nur im Finale.
+Weiter dank der Auswärtstore
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29537,6 +29546,9 @@ Cette valeur est au maximum. Le bonus n'ajoute rien pour l'instant et le match n
 Les autres styles ne récompensent qu'une fois devenus ton type. Joue comme le dit leur condition.
 Bronze pour 1 match avec le bonus de style, argent pour 5, or pour 20. Seuls comptent les matchs où le bonus a ajouté quelque chose.
 Pas cette fois
+En cas d'égalité sur les deux matchs, place directement aux tirs au but, sans prolongation ni buts à l'extérieur. Seule la finale a une prolongation.
+En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, puis directement les tirs au but. Seule la finale a une prolongation.
+Qualifié grâce aux buts à l'extérieur
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36962,6 +36974,9 @@ Questo valore è al massimo. Il bonus ora non aggiunge nulla e la partita non co
 Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
 Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
 Non questa volta
+In caso di parità nel doppio confronto si va subito ai rigori, senza supplementari e senza gol in trasferta. I supplementari ci sono solo in finale.
+In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito i rigori. I supplementari ci sono solo in finale.
+Passa il turno per i gol in trasferta
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -44367,6 +44382,9 @@ Deze waarde staat op het maximum. De bonus voegt nu niets toe en de wedstrijd te
 De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
 Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
 Deze keer niet
+Bij een gelijke stand over twee wedstrijden volgen meteen strafschoppen, zonder verlenging en zonder uitdoelpunten. Alleen de finale heeft een verlenging.
+Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna meteen strafschoppen. Alleen de finale heeft een verlenging.
+Door dankzij uitdoelpunten
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51844,6 +51862,9 @@ Bu değer en üstte. Prim şimdi bir şey eklemez ve maç madalya için sayılma
 Diğer stiller ancak tipin olduklarında ödül verir. Koşullarının söylediği gibi oyna.
 Stil primli 1 maça bronz, 5 maça gümüş, 20 maça altın. Yalnızca primin bir şey eklediği maçlar sayılır.
 Bu sefer olmadı
+İki maç sonunda eşitlik olursa uzatma ve deplasman golü olmadan doğrudan penaltılara gidilir. Uzatma yalnızca finalde oynanır.
+İki maç sonunda eşitlik olursa deplasman golleri, sonra doğrudan penaltılar belirler. Uzatma yalnızca finalde oynanır.
+Deplasman golleriyle tur atladı
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -59420,6 +59441,9 @@ Nilai ini sudah maksimal. Bonus sekarang tidak menambah apa pun dan laga tidak d
 Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
 Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
 Kali ini belum
+Jika agregat imbang, langsung adu penalti tanpa perpanjangan waktu dan tanpa gol tandang. Perpanjangan waktu hanya ada di final.
+Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Perpanjangan waktu hanya ada di final.
+Lolos berkat gol tandang
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

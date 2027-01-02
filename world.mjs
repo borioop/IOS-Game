@@ -594,7 +594,7 @@ function cont96(w,cup,now,before){
     }else ids=clubs
   }
   const t=add(w,name,'cup',ids,now?days.filter(now):days)
-  return Object.assign(t,{play90:play,legs95:legs,phase:pool?pool.rounds:0,cont96:tier,zone96:zone,...(cup.byes?{byes96:cup.byes}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(cup.cross?{cross96:cup.cross}:{}),...(year?{days96:days}:{})})
+  return Object.assign(t,{play90:play,legs95:legs,phase:pool?pool.rounds:0,cont96:tier,zone96:zone,...(cup.byes?{byes96:cup.byes}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(cup.cross?{cross96:cup.cross}:{}),...(cup.short?{short84:1}:{}),...(cup.away?{away96:1}:{}),...(year?{days96:days}:{})})
 }
 // The seconds of the groups of the second cup meet the thirds of the main cup of the same year, who are at
 // home first. As soon as both cups have ended their groups; sure: now, whatever the main cup says.
@@ -1454,13 +1454,16 @@ function resolve(c,r){
     if(user&&previous)c.log.push('Dwumecz · '+[x+previous[3],y+previous[2]].join(' : '))
     const level=diff===0&&!group&&!league&&!firstLeg
     // Stage 3: in some steps a level tie goes to the better side of the season, which is at home today.
-    const edge=level&&!!t.bar90?.edge?.[step90(t).step],pens=level&&!edge
+    const edge=level&&!!t.bar90?.edge?.[step90(t).step]
+    // v96: in the cup of the north the goals away decide a level tie: those of the visitors of the first match, and today's.
+    const away=level&&!edge&&t.away96&&previous?Math.sign(previous[3]-y):0,pens=level&&!edge&&!away
     // v47: the player's own shoot-out decides his tie.
     const own=user&&pens&&r.pens47?.tally,lot=pens?rand(w):0
-    const winner=edge||diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
+    const winner=edge||diff>0||away>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
     if(!group&&!league)winners.push(winner)
     t.games.push([a,b,x,y,pens?winner:null])
     if(user&&edge){c.log.push('Remis daje awans wyżej rozstawionym · '+team(winner));r.through47=winner===me}
+    if(user&&away){c.log.push('Awans dzięki bramkom na wyjeździe · '+team(winner));r.through47=winner===me}
     if(user&&pens)c.log.push('Rzuty karne'+(own?' '+turn50(own,a!==me).join(' : '):'')+' · wygrywa '+team(winner))
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }

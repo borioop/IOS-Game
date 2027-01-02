@@ -203,7 +203,9 @@ export function tie47(c,game){
   const short=t.losers84?!/świata/.test(t.name):!!t.short84&&t.pairs?.length>1
   // Stage 3: a level tie that goes to the better side of the season has no extra time and no penalties.
   const edge=t.bar90?.edge?.[step90(t).step]?game.home?1:-1:0
-  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{}),...(edge?{edge96:edge}:{})}
+  // v96: the goals away of the cup of the north: home96 says who is at home today.
+  const away=t.away96&&before?{away96:1,home96:!!game.home}:{}
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{}),...(edge?{edge96:edge}:{}),...away}
 }
 // The ground and its weather, with what an agreement off the pitch has changed.
 export function placeOn50(c,game){

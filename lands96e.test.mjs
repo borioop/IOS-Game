@@ -13,6 +13,7 @@ import {final88,arena88,cities88} from './finals88.mjs'
 import {write90,read90} from './save90.mjs'
 import {clubs90} from './clubs90.mjs'
 import {words44} from './words44.mjs'
+import {tie47} from './career.mjs'
 const here=new URL('.',import.meta.url).pathname,g=await load(here),json=JSON.stringify
 const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),landOf=id=>teamData[id][3]
@@ -74,6 +75,8 @@ function look(w,e,at){
  const c=cup(e.name),pool=c.pool,size=pool?32:c.tier===3?2:27
  assert.equal(e.kind,'cup',at);assert.equal(e.cont96,c.tier);assert.equal(e.zone96,c.zone);assert.equal(e.ids.length,size,at);assert.equal(new Set(e.ids).size,size,at)
  assert.ok(!e.ids.some(reserve90),at+' no second team');assert.deepEqual(e.play90,c.play);assert.deepEqual(e.legs95,c.legs)
+ // v96: both continents go straight to penalties in a level two-legged tie (extra time only in the final); the north counts the goals away first.
+ assert.deepEqual([!!e.short84,!!e.away96],[c.tier<3,c.zone==='N'],at)
  const guests=c.zone==='S'?south:north
  for(const id of e.ids)assert.ok(guests.has(id)||Object.values(codes96(c.zone)).includes(lands.indexOf(landOf(id))),at+' '+team(id)+' is from this continent')
  let k=0,after=new Set(e.ids)
@@ -138,8 +141,9 @@ function look(w,e,at){
    if(!leg&&c.tier===1&&pool&&s&&c.legs[s]===2)for(const [a,b] of round)assert.ok(better(b,a)<=0,at+' the better record is at home in the return: '+team(b)+' / '+team(a))
    if(leg===c.legs[s]-1)last=[]
    if(leg===c.legs[s]-1)for(const [i,x] of round.entries()){
-    const [a,b,p,q,pens]=x,was=leg?e.games[k-m+i]:null,diff=p-q+(was?was[3]-was[2]:0),winner=pens??(diff>0?a:b);last.push(winner)
-    if(pens==null)assert.notEqual(diff,0,at+' level');else assert.equal(diff,0,at+' penalties')
+    const [a,b,p,q,pens]=x,was=leg?e.games[k-m+i]:null,diff=p-q+(was?was[3]-was[2]:0),away=e.away96&&was?Math.sign(was[3]-q):0,winner=pens??(diff>0||!diff&&away>0?a:b);last.push(winner)
+    // v96: in the north a level tie goes by the goals away first (those of the visitors of each match), then to penalties.
+    if(pens==null)assert.ok(diff!==0||away!==0,at+' level');else assert.ok(diff===0&&!away,at+' penalties')
     alive.delete(winner===a?b:a)
    }
   }
@@ -283,8 +287,9 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // a holder and plays the two matches of the winners and a group of the main cup.
 // Europe by the book (v96) takes other random numbers in its draws, so the courses moved once more: US 5, US 24 and BR 3.
 // The Americas of 2027 (v96: line-ups, grounds, the USA cup sized to its clubs) moved them again: US 13 and BR 13; of 24
-// seeds from Brazil none joined a holder now, so BR 13 plays the main cup of the south and its groups.
-const inside=[['US',13,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',24,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',13,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
+// seeds from Brazil none joined a holder now, so BR 13 plays the main cup of the south and its groups. The real tie-breaks
+// of both continents (v96: straight to penalties, the goals away in the north) moved the two of the USA: US 19 and US 28.
+const inside=[['US',19,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',28,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',13,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{
@@ -331,4 +336,11 @@ try{play(g,{seed:7,seasons:3,...${json(o)}},(name,c)=>{if(name==='match'&&c.seas
   })
   assert.equal(joined,1);assert.deepEqual([...new Set(wrong)],[]);assert.ok(seen.has('year 3')&&seen.has('year 4'),[...seen].join())
  })
+})
+// v96: the match of the player in a return of the north carries the goals away and who is at home; the south does not.
+test('C2: the tie of the player knows the goals away of the north',()=>{
+ const north=cups90.find(c=>c.zone==='N'&&c.tier===1),south=cups90.find(c=>c.zone==='S'&&c.tier===1)
+ const tie=(c,home)=>tie47({},{t:{name:c.name,kind:'cup',cont96:c.tier,phase:0,round:1,play90:c.play,legs95:c.legs,ids:[1,2,3,4],alive:[1,2,3,4],first:[[2,1,2,1]],games:[[2,1,2,1]],pairs:[[1,2],[3,4]],short84:1,...(c.zone==='N'?{away96:1}:{})},me:1,opponent:2,home})
+ assert.deepEqual(tie(north,true),{first:[1,2],legs:true,short:true,away96:1,home96:true})
+ assert.deepEqual(tie(south,false),{first:[1,2],legs:true,short:true})
 })

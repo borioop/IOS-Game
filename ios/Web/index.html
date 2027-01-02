@@ -7853,14 +7853,14 @@ const tongues90={Szkocja:'Anglia',Irlandia:'Anglia',Austria:'Niemcy',Argentyna:'
 const tongue90=land=>tongues90[land]||land
 const south96=[403,413,423,433,453,473],knock96=[13,23,53,63,123,133]
 const conts96=stage90>2&&plan.some(p=>p.zone)?[
- {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],
+ {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],short:1,
   dates:[...south96,...knock96,193],places:{BR:7,AR:6,CO:3,CL:3},guests:13,
   finals:[['Montevideo','Urugwaj',60235],['Rio de Janeiro','Brazylia',78838],['Lima','Peru',80093],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
- {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],
+ {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],short:1,
   dates:[...south96,3,7,...knock96,183],places:{BR:6,AR:6,CO:3,CL:3},guests:14,cross:'Wielki Puchar Południa · Ameryka Południowa',
   finals:[['Barranquilla','Kolumbia',46788],['Santa Cruz de la Sierra','Boliwia',38000],['Asunción','Paragwaj',42354],['Córdoba','Argentyna',57000],['Brasília','Brazylia',72788],['Quito','Ekwador',41575]]},
  {name:'Superpuchar Południa · Ameryka Południowa',zone:'S',tier:3,year:1,play:[2],legs:[2],dates:[323,333],home:1},
- {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],dates:[293,303,353,363,393,403,433,443,493],
+ {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],short:1,away:1,dates:[293,303,353,363,393,403,433,443,493],
   places:{MX:6,US:6},canada:3,centre:6,isles:3,summer:3,guests:11,byes:5,home:1}
 ].map(c=>({...c,need:plan.findLastIndex(p=>p.zone===c.zone)+countries.length,final:c.finals?.[0]})):[]
 const last96=(c,day)=>({dates:[...c.dates.slice(0,-1),day]})
@@ -8103,7 +8103,7 @@ const stay95={RO:{2:'Baraż o utrzymanie'}}
 const winter95={codes:['AT','DK'],days:40,head:'Przerwa zimowa',text:'Zimą ta liga ma długą przerwę.'}
 const two95={TR:'Półfinały pucharu kraju to mecz i rewanż.',BE:'Półfinały pucharu kraju to mecz i rewanż.',DK:'Ćwierćfinały i półfinały pucharu kraju to mecz i rewanż.'}
 const early95=['W tym sezonie w pucharze ligi gra osiem klubów: sześć z najwyższej ligi i dwa z drugiej.','Od następnego sezonu zagrają w nim prawie wszystkie kluby z obu lig.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']
-const late96='Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',ties96='Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'
+const late96='Od 1/16 finału do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',ties96='Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.',pensText96='Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.',awayText96='Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.'
 const cups95={
  PT:{'Puchar ligi':['W pucharze ligi grają tylko kluby z dwóch najwyższych lig.','Sześć klubów wchodzi do pucharu ligi od ćwierćfinału. Pierwszeństwo mają te, które grają w Europie.','Półfinały i finał pucharu ligi są w styczniu w Leirii.']},
  CH:{'Puchar kraju':['Klub z Liechtensteinu nie gra w pucharze kraju.']},
@@ -8117,10 +8117,10 @@ const cups95={
   'Puchar ligi':['W pucharze ligi grają tylko kluby z najwyższej ligi.','Zwycięzcy czterech grup grają w półfinałach mecz i rewanż, a finał to jeden mecz.']}
 }
 const cont95={
- 'Wielki Puchar Południa':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.',ties96],
- 'Puchar Dwóch Oceanów':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Zwycięzcy grup awansują od razu do 1/8 finału.','Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.',ties96],
+ 'Wielki Puchar Południa':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.',ties96,pensText96],
+ 'Puchar Dwóch Oceanów':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Zwycięzcy grup awansują od razu do 1/8 finału.','Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.',ties96,pensText96],
  'Superpuchar Południa':['Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.'],
- 'Wielki Puchar Północy':['W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.','Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.']
+ 'Wielki Puchar Północy':['W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.','Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.',awayText96]
 }
 const first96='Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.',holders96='Zdobywcy obu pucharów kontynentu grają w następnym Wielkim Pucharze Południa.'
 const more96='Kolejne miejsca dostają najmocniejsze z pozostałych klubów obu lig.'
@@ -16966,6 +16966,9 @@ Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się
 Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|The other styles reward you only once they become your type. Play the way their condition says.
 Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze for 1 match with the style bonus, silver for 5, gold for 20. Only matches where the bonus added something count.
 Nie tym razem|Not this time
+Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|A level tie goes straight to penalties, with no extra time and no away goals. Only the final has extra time.
+Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|A level tie is decided by away goals, then straight by penalties. Only the final has extra time.
+Awans dzięki bramkom na wyjeździe|Through on away goals
 `
 
 return {words44}
@@ -24337,6 +24340,9 @@ Este valor está al máximo. El bonus ahora no suma nada y el partido no cuenta 
 Los demás estilos premian solo cuando se convierten en tu tipo. Juega como dice su condición.
 Bronce por 1 partido con bonus de estilo, plata por 5, oro por 20. Solo cuentan los partidos en los que el bonus sumó algo.
 Esta vez no
+Si la eliminatoria termina igualada, se va directo a los penales, sin prórroga y sin gol de visitante. Solo la final tiene prórroga.
+Si la eliminatoria termina igualada, deciden los goles de visitante y luego directamente los penales. Solo la final tiene prórroga.
+Clasificado por los goles de visitante
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31746,6 +31752,9 @@ Este valor está no máximo. O bônus agora não soma nada, e o jogo não conta 
 Os outros estilos só premiam quando viram o seu tipo. Jogue como diz a condição deles.
 Bronze por 1 jogo com bônus de estilo, prata por 5, ouro por 20. Só contam os jogos em que o bônus somou algo.
 Desta vez não
+Empate no placar agregado vai direto para os pênaltis, sem prorrogação e sem gol fora de casa. Só a final tem prorrogação.
+Empate no placar agregado é decidido pelos gols fora de casa e depois direto nos pênaltis. Só a final tem prorrogação.
+Classificado pelos gols fora de casa
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -39150,6 +39159,9 @@ Dieser Wert ist am Maximum. Der Bonus bringt jetzt nichts, und das Spiel zählt 
 Die anderen Stile belohnen erst, wenn sie dein Typ werden. Spiel so, wie es ihre Bedingung sagt.
 Bronze für 1 Spiel mit Stilbonus, Silber für 5, Gold für 20. Es zählen nur Spiele, in denen der Bonus etwas gebracht hat.
 Diesmal nicht
+Bei Gleichstand nach Hin- und Rückspiel folgt sofort das Elfmeterschießen, ohne Verlängerung und ohne Auswärtstorregel. Verlängerung gibt es nur im Finale.
+Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach sofort das Elfmeterschießen. Verlängerung gibt es nur im Finale.
+Weiter dank der Auswärtstore
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46567,6 +46579,9 @@ Cette valeur est au maximum. Le bonus n'ajoute rien pour l'instant et le match n
 Les autres styles ne récompensent qu'une fois devenus ton type. Joue comme le dit leur condition.
 Bronze pour 1 match avec le bonus de style, argent pour 5, or pour 20. Seuls comptent les matchs où le bonus a ajouté quelque chose.
 Pas cette fois
+En cas d'égalité sur les deux matchs, place directement aux tirs au but, sans prolongation ni buts à l'extérieur. Seule la finale a une prolongation.
+En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, puis directement les tirs au but. Seule la finale a une prolongation.
+Qualifié grâce aux buts à l'extérieur
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -53992,6 +54007,9 @@ Questo valore è al massimo. Il bonus ora non aggiunge nulla e la partita non co
 Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
 Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
 Non questa volta
+In caso di parità nel doppio confronto si va subito ai rigori, senza supplementari e senza gol in trasferta. I supplementari ci sono solo in finale.
+In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito i rigori. I supplementari ci sono solo in finale.
+Passa il turno per i gol in trasferta
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -61397,6 +61415,9 @@ Deze waarde staat op het maximum. De bonus voegt nu niets toe en de wedstrijd te
 De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
 Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
 Deze keer niet
+Bij een gelijke stand over twee wedstrijden volgen meteen strafschoppen, zonder verlenging en zonder uitdoelpunten. Alleen de finale heeft een verlenging.
+Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna meteen strafschoppen. Alleen de finale heeft een verlenging.
+Door dankzij uitdoelpunten
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68874,6 +68895,9 @@ Bu değer en üstte. Prim şimdi bir şey eklemez ve maç madalya için sayılma
 Diğer stiller ancak tipin olduklarında ödül verir. Koşullarının söylediği gibi oyna.
 Stil primli 1 maça bronz, 5 maça gümüş, 20 maça altın. Yalnızca primin bir şey eklediği maçlar sayılır.
 Bu sefer olmadı
+İki maç sonunda eşitlik olursa uzatma ve deplasman golü olmadan doğrudan penaltılara gidilir. Uzatma yalnızca finalde oynanır.
+İki maç sonunda eşitlik olursa deplasman golleri, sonra doğrudan penaltılar belirler. Uzatma yalnızca finalde oynanır.
+Deplasman golleriyle tur atladı
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -76450,6 +76474,9 @@ Nilai ini sudah maksimal. Bonus sekarang tidak menambah apa pun dan laga tidak d
 Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
 Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
 Kali ini belum
+Jika agregat imbang, langsung adu penalti tanpa perpanjangan waktu dan tanpa gol tandang. Perpanjangan waktu hanya ada di final.
+Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Perpanjangan waktu hanya ada di final.
+Lolos berkat gol tandang
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -78282,7 +78309,7 @@ function cont96(w,cup,now,before){
     }else ids=clubs
   }
   const t=add(w,name,'cup',ids,now?days.filter(now):days)
-  return Object.assign(t,{play90:play,legs95:legs,phase:pool?pool.rounds:0,cont96:tier,zone96:zone,...(cup.byes?{byes96:cup.byes}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(cup.cross?{cross96:cup.cross}:{}),...(year?{days96:days}:{})})
+  return Object.assign(t,{play90:play,legs95:legs,phase:pool?pool.rounds:0,cont96:tier,zone96:zone,...(cup.byes?{byes96:cup.byes}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(cup.cross?{cross96:cup.cross}:{}),...(cup.short?{short84:1}:{}),...(cup.away?{away96:1}:{}),...(year?{days96:days}:{})})
 }
 function cross96(w,t,sure){
   const main=w.events.find(e=>e.name===t.cross96&&e.year96===t.year96),n=t.play90[0]
@@ -79081,13 +79108,16 @@ function resolve(c,r){
     if(user&&previous)c.log.push('Dwumecz · '+[x+previous[3],y+previous[2]].join(' : '))
     const level=diff===0&&!group&&!league&&!firstLeg
     // Stage 3: in some steps a level tie goes to the better side of the season, which is at home today.
-    const edge=level&&!!t.bar90?.edge?.[step90(t).step],pens=level&&!edge
+    const edge=level&&!!t.bar90?.edge?.[step90(t).step]
+    // v96: in the cup of the north the goals away decide a level tie: those of the visitors of the first match, and today's.
+    const away=level&&!edge&&t.away96&&previous?Math.sign(previous[3]-y):0,pens=level&&!edge&&!away
     // v47: the player's own shoot-out decides his tie.
     const own=user&&pens&&r.pens47?.tally,lot=pens?rand(w):0
-    const winner=edge||diff>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
+    const winner=edge||diff>0||away>0||pens&&(own?own[0]>own[1]===(a===me):lot<penalties31(strength(w,a),strength(w,b)))?a:b
     if(!group&&!league)winners.push(winner)
     t.games.push([a,b,x,y,pens?winner:null])
     if(user&&edge){c.log.push('Remis daje awans wyżej rozstawionym · '+team(winner));r.through47=winner===me}
+    if(user&&away){c.log.push('Awans dzięki bramkom na wyjeździe · '+team(winner));r.through47=winner===me}
     if(user&&pens)c.log.push('Rzuty karne'+(own?' '+turn50(own,a!==me).join(' : '):'')+' · wygrywa '+team(winner))
     if(user&&(pens||t.kind!=='league'&&!group&&!firstLeg))r.through47=winner===me
   }
@@ -85332,7 +85362,9 @@ function tie47(c,game){
   const short=t.losers84?!/świata/.test(t.name):!!t.short84&&t.pairs?.length>1
   // Stage 3: a level tie that goes to the better side of the season has no extra time and no penalties.
   const edge=t.bar90?.edge?.[step90(t).step]?game.home?1:-1:0
-  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{}),...(edge?{edge96:edge}:{})}
+  // v96: the goals away of the cup of the north: home96 says who is at home today.
+  const away=t.away96&&before?{away96:1,home96:!!game.home}:{}
+  return {first:before?before[0]===me?[before[2],before[3]]:[before[3],before[2]]:[0,0],legs:!!before,...(short?{short:true}:{}),...(edge?{edge96:edge}:{}),...away}
 }
 function placeOn50(c,game){
   const m=mods49(c)

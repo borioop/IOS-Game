@@ -7406,3 +7406,6 @@ Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się
 Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
 Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
 Nie tym razem|Deze keer niet
+Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|Bij een gelijke stand over twee wedstrijden volgen meteen strafschoppen, zonder verlenging en zonder uitdoelpunten. Alleen de finale heeft een verlenging.
+Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna meteen strafschoppen. Alleen de finale heeft een verlenging.
+Awans dzięki bramkom na wyjeździe|Door dankzij uitdoelpunten
