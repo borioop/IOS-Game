@@ -7286,3 +7286,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prime ac
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
 Premia zdobyta|Prime gagnée
 Premia utracona|Prime perdue
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Les places 3–6 disputent les barrages sur un match chez le mieux classé, et le vainqueur monte aussi.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|À égalité de points, ce sont d'abord les confrontations directes qui départagent, puis seulement la différence de buts.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Les deux premiers montent, les trois derniers descendent.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Les places 3–6 disputent les barrages, et le vainqueur monte aussi.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Les demi-finales se jouent en aller-retour, la finale sur un match sur terrain neutre.
+W barażach gra sześć klubów.|Six clubs disputent les barrages.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Le cinquième affronte le huitième sur un match, le sixième le septième.
+W półfinałach czekają trzeci i czwarty klub.|Le troisième et le quatrième attendent en demi-finales.
+Zwycięzca finału też awansuje.|Le vainqueur de la finale monte aussi.
+Zwycięzca grupy awansuje.|Le vainqueur du groupe monte.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Les places 2–5 des deux groupes se croisent en barrages, en aller-retour.
+Dwóch zwycięzców też awansuje.|Les deux vainqueurs montent aussi.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Chaque confrontation se joue en aller-retour et, en cas d'égalité, le mieux classé passe.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Au total, 28 clubs des trois groupes se disputent en barrages la quatrième place à l'étage supérieur.
+Zwycięzca baraży też awansuje.|Le vainqueur des barrages monte aussi.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Les demi-finales et la finale se jouent en aller-retour et, en cas d'égalité, le mieux classé passe.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|Le 16e et le 17e jouent le maintien en aller-retour, et le perdant descend aussi.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|Le troisième joue la montée en aller-retour contre le 16e de deuxième division.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Les places 3–6 disputent les barrages sur un match, et le vainqueur affronte en aller-retour le 16e de deuxième division.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Le quatrième affronte le cinquième sur un match, et le vainqueur le troisième sur un match.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Le dernier en lice affronte en aller-retour le 16e de première division.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|L'antépénultième joue le maintien en aller-retour contre le vainqueur des barrages de la division inférieure.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Les places 3–8 disputent les barrages, et le 16e de première division les rejoint en demi-finales.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Le premier tour des barrages se joue sur un match, puis en aller-retour, et la finale sur un match sur terrain neutre.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|À égalité de points, c'est d'abord le nombre de victoires qui départage, puis seulement la différence de buts.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Le cinquième affronte le sixième sur un match, le vainqueur le quatrième puis le troisième.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Le dernier en lice affronte en aller-retour le 14e de première division.
+W półfinałach baraży pary grają mecz i rewanż.|Les demi-finales des barrages se jouent en aller-retour.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|La finale et le match contre le club de première division se jouent sur un match sur terrain neutre.
+Superpuchar|Supercoupe
+Superpuchar jest wasz|La supercoupe est à vous
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|Le champion affronte le vainqueur de la coupe sur un match.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Si un club a remporté les deux trophées, il affronte le vice-champion.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Quatre clubs disputent la supercoupe : le champion, son dauphin, le vainqueur de la coupe et le finaliste.
+Półfinały i finał to pojedyncze mecze.|Les demi-finales et la finale se jouent sur un match.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Les quatre meilleurs clubs sans place européenne disputent des barrages sur un match chez le mieux classé.
+Zwycięzca zagra w Pucharze Odkrywców.|Le vainqueur jouera la Coupe des Découvreurs.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|Le vainqueur du groupe de relégation joue un match contre un club du groupe pour le titre.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|Le vainqueur affronte en aller-retour le meilleur club sans place européenne pour la Coupe des Découvreurs.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|Le meilleur club du groupe pour le titre sans place européenne joue à domicile un match contre le vainqueur du groupe de relégation pour la Coupe des Découvreurs.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|Au premier tour, les clubs de la division inférieure reçoivent ceux des deux premières divisions.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Ensuite, 32 clubs jouent en huit groupes de quatre, et les vainqueurs de groupe vont en quarts de finale.
+Kluby z niższych lig grają trzy rundy wstępne.|Les clubs des divisions inférieures disputent trois tours préliminaires.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Les clubs de première division entrent en coupe en phase de groupes.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|La phase de groupes compte quatre groupes de six clubs, et chaque club joue trois matchs.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Les deux meilleurs clubs de chaque groupe jouent les quarts de finale.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Les demi-finales et la finale de la coupe se jouent dans le même stade à Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|L'antépénultième joue son maintien dans les barrages avec les clubs de deuxième division.
+Wchodzi do nich w półfinale.|Il entre en demi-finales.
+Wicemistrz też walczy latem o Ligę Elity.|Le vice-champion se bat aussi l'été pour la Ligue Élite.

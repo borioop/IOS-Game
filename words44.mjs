@@ -7241,4 +7241,54 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium 
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
 Premia zdobyta|Premium won
 Premia utracona|Premium lost
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Places 3–6 enter the play-offs, single matches at the higher-placed club, and the winner goes up too.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Clubs level on points are separated by their head-to-head record first and only then by goal difference.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|The top two go up, the bottom three go down.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Places 3–6 enter the play-offs, and the winner goes up too.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|The semi-finals are played home and away, the final is a single match on neutral ground.
+W barażach gra sześć klubów.|Six clubs enter the play-offs.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Fifth plays eighth and sixth plays seventh in single matches.
+W półfinałach czekają trzeci i czwarty klub.|Third and fourth wait in the semi-finals.
+Zwycięzca finału też awansuje.|The winner of the final goes up too.
+Zwycięzca grupy awansuje.|The group winner goes up.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Places 2–5 of both groups cross over in the play-offs, home and away.
+Dwóch zwycięzców też awansuje.|The two winners go up too.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Every tie is played home and away, and if it ends level the higher-placed club goes through.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|A field of 28 clubs from the three groups plays off for the fourth place in the league above.
+Zwycięzca baraży też awansuje.|The play-off winner goes up too.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|The semi-finals and the final are played home and away, and if a tie ends level the higher-placed club goes through.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|The clubs in 16th and 17th play each other over two legs to stay up, and the loser goes down too.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|The third-placed club plays the 16th club of the second tier over two legs to go up.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Places 3–6 play off in single matches, and the winner meets the 16th club of the second tier over two legs.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Fourth plays fifth in a single match, and the winner plays third in a single match.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|The last one standing meets the 16th club in the top flight over two legs.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|The club third from bottom plays the play-off winner of the league below over two legs to stay up.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Places 3–8 enter the play-offs, and the 16th club of the top flight joins them in the semi-finals.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|The first play-off round is a single match, then ties are played home and away, and the final is a single match on neutral ground.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Clubs level on points are separated by the number of wins first and only then by goal difference.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Fifth plays sixth in a single match, the winner plays fourth and then third.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|The last one standing meets the 14th club in the top flight over two legs.
+W półfinałach baraży pary grają mecz i rewanż.|The play-off semi-finals are played home and away.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|The final and the match against the top-flight club are single matches on neutral ground.
+Superpuchar|Super cup
+Superpuchar jest wasz|The super cup is yours
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|The champions play the cup winners in a single match.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|If one club won both trophies, it plays the league runners-up.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Four clubs play for the super cup: the champions, the league runners-up, the cup winners and the beaten cup finalists.
+Półfinały i finał to pojedyncze mecze.|The semi-finals and the final are single matches.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|The four best clubs without a European place meet in single-match play-offs at the higher-placed club.
+Zwycięzca zagra w Pucharze Odkrywców.|The winners play in the Discoverers Cup.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|The winners of the relegation group play a single match against a club of the championship group.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|The winners then play the best club without a European place over two legs for the Discoverers Cup.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|The best club of the championship group without a European place plays a single home match against the winners of the relegation group for the Discoverers Cup.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|In the first round the clubs of the lower league are at home to the clubs of the top two leagues.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Then 32 clubs play in eight groups of four, and the group winners go into the quarter-finals.
+Kluby z niższych lig grają trzy rundy wstępne.|The clubs of the lower leagues play three preliminary rounds.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|The clubs of the top league enter the national cup in the group stage.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|The group stage has four groups of six clubs, and every club plays three matches.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|The two best clubs of each group play in the quarter-finals.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|The semi-finals and the final of the national cup are played at the same stadium in Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|The third club from the bottom plays for survival in the play-offs with the clubs of the second league.
+Wchodzi do nich w półfinale.|It comes in at the semi-final.
+Wicemistrz też walczy latem o Ligę Elity.|The runners-up also fight for the Elite League in the summer.
 `

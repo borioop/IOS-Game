@@ -7281,3 +7281,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ak
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Premia zdobyta|Bonus geholt
 Premia utracona|Bonus verloren
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Die Plätze 3–6 spielen Play-offs in je einem Spiel beim besser platzierten Klub, der Sieger steigt ebenfalls auf.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Bei Punktgleichheit entscheidet zuerst der direkte Vergleich und erst danach die Tordifferenz.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Die ersten zwei steigen auf, die letzten drei steigen ab.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Die Plätze 3–6 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Die Halbfinals werden in Hin- und Rückspiel ausgetragen, das Finale ist ein einziges Spiel auf neutralem Platz.
+W barażach gra sześć klubów.|An den Play-offs nehmen sechs Klubs teil.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Der Fünfte spielt in einem Spiel gegen den Achten, der Sechste gegen den Siebten.
+W półfinałach czekają trzeci i czwarty klub.|Im Halbfinale warten der Dritte und der Vierte.
+Zwycięzca finału też awansuje.|Der Sieger des Finales steigt ebenfalls auf.
+Zwycięzca grupy awansuje.|Der Gruppensieger steigt auf.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Die Plätze 2–5 beider Gruppen spielen über Kreuz Play-offs mit Hin- und Rückspiel.
+Dwóch zwycięzców też awansuje.|Die beiden Sieger steigen ebenfalls auf.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Jede Paarung wird in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Um den vierten Platz in der höheren Liga spielen 28 Klubs aus den drei Gruppen Play-offs.
+Zwycięzca baraży też awansuje.|Der Play-off-Sieger steigt ebenfalls auf.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Halbfinals und Finale werden in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|Der 16. und der 17. spielen in Hin- und Rückspiel um den Klassenerhalt, der Verlierer steigt ebenfalls ab.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|Der Dritte spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga um den Aufstieg.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Die Plätze 3–6 spielen Play-offs in je einem Spiel, der Sieger trifft in Hin- und Rückspiel auf den 16. der zweiten Liga.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Der Vierte spielt in einem Spiel gegen den Fünften, der Sieger in einem Spiel gegen den Dritten.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 16. der ersten Liga.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der Liga darunter um den Klassenerhalt.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Die Plätze 3–8 spielen Play-offs, im Halbfinale stößt der 16. der ersten Liga dazu.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Die erste Play-off-Runde ist ein einziges Spiel, danach gibt es Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Bei Punktgleichheit entscheidet zuerst die Zahl der Siege und erst danach die Tordifferenz.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Der Fünfte spielt in einem Spiel gegen den Sechsten, der Sieger gegen den Vierten und dann gegen den Dritten.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 14. der ersten Liga.
+W półfinałach baraży pary grają mecz i rewanż.|Die Play-off-Halbfinals werden in Hin- und Rückspiel ausgetragen.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|Das Finale und das Spiel gegen den Erstligisten sind einzelne Spiele auf neutralem Platz.
+Superpuchar|Supercup
+Superpuchar jest wasz|Der Supercup gehört euch
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|Der Meister spielt in einem einzigen Spiel gegen den Pokalsieger.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Hat ein Klub beide Titel geholt, ist der Vizemeister sein Gegner.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Im Supercup spielen vier Klubs: der Meister, der Vizemeister, der Pokalsieger und der Pokalfinalist.
+Półfinały i finał to pojedyncze mecze.|Halbfinals und Finale sind einzelne Spiele.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Die vier besten Klubs ohne Europapokalplatz spielen Play-offs in je einem Spiel beim besser platzierten Klub.
+Zwycięzca zagra w Pucharze Odkrywców.|Der Sieger spielt im Entdeckerpokal.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|Der Sieger der Abstiegsgruppe spielt ein Spiel gegen einen Klub der Meistergruppe.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|Der Sieger spielt in Hin- und Rückspiel gegen den besten Klub ohne Europapokalplatz um den Entdeckerpokal.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|Der beste Klub der Meistergruppe ohne Europapokalplatz spielt zu Hause ein Spiel gegen den Sieger der Abstiegsgruppe um den Entdeckerpokal.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|In der ersten Runde haben die Klubs der unteren Liga Heimrecht gegen die Klubs der beiden höchsten Ligen.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Danach spielen 32 Klubs in acht Vierergruppen, die Gruppensieger stehen im Viertelfinale.
+Kluby z niższych lig grają trzy rundy wstępne.|Die Klubs der unteren Ligen spielen drei Vorrunden.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Die Klubs der höchsten Liga steigen in der Gruppenphase in den Pokal ein.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|Die Gruppenphase hat vier Gruppen mit je sechs Klubs, und jeder Klub bestreitet drei Spiele.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Die beiden besten Klubs jeder Gruppe spielen im Viertelfinale.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Halbfinals und Finale des Pokals finden im selben Stadion in Glasgow statt.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|Der Drittletzte spielt in den Play-offs mit den Klubs der zweiten Liga um den Klassenerhalt.
+Wchodzi do nich w półfinale.|Er steigt im Halbfinale ein.
+Wicemistrz też walczy latem o Ligę Elity.|Auch der Vizemeister kämpft im Sommer um die Elite-Liga.

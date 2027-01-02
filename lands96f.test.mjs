@@ -36,7 +36,9 @@ test('v96: ten seasons in Brazil, at the heaviest moment of each season, fit the
  // (Audit of stage 3: the cup of 64 clubs in Argentina, the groups of Colombia and the longer years add about
  // eleven thousand bytes of LZMA a career: 75 % of the room, so the line is at 78 %.)
  assert.ok(3*peak[10][0]*lzma<.78*icloud,'three careers '+Math.round(3*peak[10][0]*lzma))
- assert.ok(peak[10][0]<285000,'gzip '+peak[10][0])
+ // (Europe by the book: twelve super cups, cups with groups and the pots of two more draws add about three
+ // thousand bytes: 76 % of the room. The line of 78 % above stays the limit.)
+ assert.ok(peak[10][0]<292000,'gzip '+peak[10][0])
  // The plain text of the phone.
  assert.ok(peak[10][2]<3400000,'plain '+peak[10][2])
  // The book: nobody is left who has only played far away below the first level and stands on no list.

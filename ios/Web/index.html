@@ -7176,7 +7176,11 @@ const clubs90=[
  ['Kingston Ackee','#0B3C8C','#F4C430','Jamajka',55,35000,'N'],
  ['Montego Bay Hibiscus','#C8102E','#FFFFFF','Jamajka',52,7000,'N'],
  ['Hamilton Escarpment','#E8792B','#3A3F45','Kanada',60,23000,'N'],
- ['Ottawa Tulips','#B3122A','#F5F5F5','Kanada',57,24000,'N']
+ ['Ottawa Tulips','#B3122A','#F5F5F5','Kanada',57,24000,'N'],
+ ['Volda Rotsethornet','#111111','#FFFFFF',15,32,2000,0],
+ ['Asker Vardåsen','#083070','#FFFFFF',15,33,2000,0],
+ ['Tromsø Ishavet','#FFFFFF','#111111',15,31,600,0],
+ ['Lillehammer Maihaugen','#0C1B88','#FFFFFF',15,32,2000,0]
 ]
 const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}
 const ground90={"434":9400,"479":6000}
@@ -7598,13 +7602,23 @@ modules.lands90=(()=>{
 const {teams,countries,leagues:first} = modules.season26;
 const {clubs90,plan90,fix90,ground90} = modules.clubs90;
 const stage90=globalThis.LANDS90??3
+const real0=stage90>2&&globalThis.REAL96!==0
 const on90=stage90>0
 const plan=on90?plan90.slice(0,stage90>2?plan90.length:stage90>1?12:2):[]
 const firstClub90=692
-const newClubs90=clubs90.filter(club=>typeof club[3]==='string'?stage90>2:club[3]<countries.length+plan.length)
+const newClubs90=clubs90.filter(club=>typeof club[3]==='string'||club[6]===0?stage90>2:club[3]<countries.length+plan.length)
 const lands=countries.concat(plan.map(p=>p.name))
-const leagues=first.concat(plan.flatMap((p,i)=>p.leagues.map(l=>[l.name,countries.length+i,l.level,l.ids])))
-const teams90=newClubs90.map(([name,a,b,n,,,zone])=>zone?[name,a,b,n,,,zone]:[name,a,b,lands[n]])
+const lineup96=real0?{
+ 'Liga Irlandzka 1':[[1272,1274],[1273,1275]],'Liga Irlandzka 2':[[1274,1272],[1275,1273]],
+ 'Liga Norweska 1':[[1149,1151],[1150,1152]],'Liga Norweska 2':[[1151,1149],[1152,1150],[1164,1181],[1165,1167]],
+ 'Liga Norweska 3 · 1':[[1167,1184],[1170,1165],[1180,1753]],'Liga Norweska 3 · 2':[[1181,1170],[1184,1164],[1192,1754],[1193,1755],[1194,1756]],
+ 'Liga Szwedzka 1':[[1088,1091],[1090,1092]],'Liga Szwedzka 2':[[1091,1088],[1092,1090],[1105,1107],[1106,1123]],
+ 'Liga Szwedzka 3 · 1':[[1107,1105],[1114,1106]],'Liga Szwedzka 3 · 2':[[1123,1114]]
+}:{}
+const ids96=l=>lineup96[l.name]?l.ids.map(id=>lineup96[l.name].find(x=>x[0]===id)?.[1]??id):l.ids
+const leagues=first.concat(plan.flatMap((p,i)=>p.leagues.map(l=>[l.name,countries.length+i,l.level,ids96(l)])))
+const shirts96=real0?{'Osøyro Oselvar':['#FFD200','#111111'],'Eskilstuna Saxar':['#F58220','#111111'],'Brabrand Rørskov':['#0888C8','#FFFFFF']}:{}
+const teams90=newClubs90.map(([name,a,b,n,,,zone])=>zone?[name,a,b,n,,,zone]:[name,...(shirts96[name]||[a,b]),lands[n]])
 const guests96=zone=>newClubs90.flatMap((club,i)=>club[6]===zone?[{id:firstClub90+i,land:club[3]}]:[])
 const seatsOf90=id=>newClubs90[id-firstClub90]?.[5]
 const four=['Polska','Anglia','Hiszpania','Włochy']
@@ -7612,8 +7626,67 @@ const old=([,n,level],d)=>{
  const groups=first.map((l,j)=>[l,j]).filter(([l])=>l[1]===n&&l[2]===level).map(([,j])=>j),below=first.filter(l=>l[1]===n&&l[2]===level+1).length
  return {up:level===1?0:groups.length>1?1:2,down:below?below>1?below:2:0,...(level>1?{four:groups.length===1&&four.includes(countries[n]),offset:groups.indexOf(d),count:groups.length}:{})}
 }
-const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule)))
-const bars90=plan.flatMap(p=>p.bars)
+const real96=real0
+const festive96=[236,240,244],efl96={autumn:22,extra:[25,45,125,145,325,405],must:festive96,until:440}
+const polish96={autumn:18,extra:[35],to:220,from:300,until:480},french96={autumn:17,to:220,must:[244],until:460},scots96={must:[236,244],until:470}
+const europe96r=real96?{
+ Polska:{1:{down:3,weeks:{...polish96,from:290,until:470}},2:{up:2,down:3,weeks:polish96},3:{up:2,weeks:polish96}},
+ Anglia:{1:{down:3,weeks:{autumn:17,must:festive96,until:490}},2:{up:2,down:3,weeks:efl96},3:{up:2,weeks:efl96}},
+ Hiszpania:{1:{down:3,weeks:{autumn:18,must:[245],until:490}},2:{up:2,down:4,weeks:{autumn:21,extra:[25,45,125],must:[245]}},3:{up:1,weeks:{autumn:18,must:[245],until:470}}},
+ Włochy:{1:{down:3,weeks:{autumn:16,must:[244],until:490}},2:{up:2,down:3,weeks:{autumn:17,must:[244],until:450}},3:{up:1,weeks:{autumn:19,extra:[45],must:[244],until:430}}},
+ Niemcy:{1:{down:2},2:{up:2,down:2,weeks:{autumn:17,from:260,until:470}},3:{up:2,weeks:{autumn:19,extra:[45],from:260,until:470}}},
+ Francja:{1:{down:2,weeks:{autumn:16,to:220,must:[244],until:490}},2:{up:2,down:2,weeks:french96},3:{up:2,weeks:french96}},
+ Holandia:{2:{down:0,weeks:{autumn:19,extra:[45],until:450}},3:{up:0}},
+ Szkocja:{1:{weeks:{autumn:19,extra:[45],...scots96}},2:{weeks:scots96},3:{weeks:scots96}},
+ Portugalia:{1:{weeks:{must:[238,246],until:470}},2:{weeks:{must:[238,246],until:470}}},
+ Austria:{2:{weeks:{from:330,extra:[345]}}}
+}:{}
+for(const [land,tie] of real96?[['Polska','h2h'],['Hiszpania','h2h'],['Włochy','h2h'],['Turcja','h2h'],['Portugalia','h2h'],['Belgia','wins']]:[])
+ for(const level of [1,2,3,4])(europe96r[land]??={})[level]={...europe96r[land][level],tie}
+const real=(rule,[,n,level])=>{const more=europe96r[lands[n]]?.[level];return more?{...(n<countries.length?{}:rule),...more,...(rule.weeks&&more.weeks?{weeks:{...rule.weeks,...more.weeks}}:{}),...(n<countries.length?{real96:1}:{})}:rule}
+const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule))).map((rule,d)=>real(rule,leagues[d]))
+const at96=(land,level,g=0)=>leagues.findIndex(l=>lands[l[1]]===land&&l[2]===level)+g
+const bar96=(land,level,bar,g=0)=>{const d=at96(land,level,g),tie=bar.prize==='tie',upper=bar.prize==='down'?at96(land,level+1):bar.prize==='euro'?d:at96(land,level-1)
+ return {name:'Baraż · '+leagues[d][0],...bar,d,upper,seats:bar.seats.map(([v,p,g=0,...more])=>[at96(land,v,g),p,...more])}}
+const four96=(v,more)=>({seats:[[v,3],[v,6],[v,4],[v,5]],play:[4,2],legs:[1,1],prize:'up',...more})
+const six96=(v,more)=>({seats:[[v,5],[v,8],[v,6],[v,7],[v,3],[v,4]],play:[4,4,2],prize:'up',...more})
+const serie96=[2,3,4,5,6,7,8,9,10].flatMap(p=>[0,1,2].map(g=>[3,p,g])).concat([[3,11,0]])
+const own96=real96?[
+ ...[2,3].map(v=>bar96('Polska',v,four96(v,{days:[[490],[502]]}))),
+ bar96('Anglia',2,six96(2,{legs:[1,2,1],seed:1,neutral:1,days:[[446],[452,458],[468]]})),
+ bar96('Anglia',3,four96(3,{legs:[2,1],neutral:1,days:[[448,454],[464]]})),
+ bar96('Niemcy',2,{seats:[[1,16],[2,3]],play:[2],legs:[2],prize:'tie',days:[[484,490]]}),
+ bar96('Niemcy',3,{seats:[[2,16],[3,3]],play:[2],legs:[2],prize:'tie',days:[[476,482]]}),
+ bar96('Hiszpania',2,four96(2,{legs:[2,2],edge:[1,1],days:[[486,490],[496,502]]})),
+ ...[0,1].map(g=>bar96('Hiszpania',3,{seats:[[3,2,g],[3,5,1-g],[3,3,1-g],[3,4,g]],play:[4,2],legs:[2,2],edge:[1,1],prize:'up',days:[[474,480],[488,494]],name:'Baraż '+(g+1)+' · Liga Hiszpańska 3'},g)),
+ bar96('Włochy',2,six96(2,{legs:[1,2,2],order:[null,[1,2,0,3]],edge:[1,1,1],days:[[456],[462,468],[476,482]]})),
+ bar96('Włochy',2,{seats:[[2,16],[2,17]],play:[2],legs:[2],edge:[1],prize:'down',days:[[458,466]],name:'Baraż o utrzymanie · Liga Włoska 2'}),
+ // Italy, level 3: 28 clubs. One match in the groups (the club of the better place goes on after a draw), then two legs.
+ // The fourth of the first group stands in for the winner of the cup of the third level, which the game does not have.
+ bar96('Włochy',3,{seats:serie96,play:[18,12,10,8,4,2],legs:[1,1,2,2,2,2],edge:[1,1,1,1],seed:[0,4,10,8,4,0],prize:'up',name:'Baraż · Liga Włoska 3',
+  order:[[12,27,15,24,18,21,10,25,13,22,16,19,11,26,14,23,17,20],[0,1,2,18,3,4,5,16,6,7,8,17],[0,1,2,3,4,5,9,10,11,12]],
+  days:[[436],[440],[446,452],[458,464],[472,478],[488,496]]}),
+ bar96('Francja',2,{seats:[[2,4],[2,5],[2,3],[1,16]],play:[2,2,2],legs:[1,1,2],prize:'tie',days:[[492],[496],[500,506]]}),
+ // France, level 3: the third with the sixth and the fourth with the fifth in one match, a match of the winners, then two legs with the 16th of level 2.
+ bar96('Francja',3,{seats:[[3,3],[3,6],[3,4],[3,5],[2,16]],play:[4,2,2],legs:[1,1,2],prize:'tie',days:[[480],[484],[490,496]]}),
+ // Norway, level 2: a ladder of single matches (5 v 6, then the fourth, then the third), then two legs with the 14th of the top.
+ bar96('Norwegia',2,{seats:[[2,5],[2,6],[2,4],[2,3],[1,14]],play:[2,2,2,2],legs:[1,1,1,2],prize:'tie',days:[[196],[200],[206],[214,220]]}),
+ // Turkey, level 2: the first round is one match at the better club.
+ bar96('Turcja',2,{seats:[[2,4],[2,7],[2,5],[2,6],[2,3]],play:[4,2,2],legs:[1,2,1],prize:'up',neutral:1}),
+ // Ireland, level 2: semi-finals over two legs, the final and the match with the ninth of the top on neutral ground.
+ bar96('Irlandia',2,{seats:[[2,2],[2,5],[2,3],[2,4],[1,9]],play:[4,2,2],legs:[2,1,1],prize:'tie',neutral:[1,2],days:[[134,138],[144],[154]]}),
+ bar96('Holandia',2,{seats:[[2,3],[2,8],[2,4],[2,7],[2,5],[2,6],[1,16]],play:[6,4,2],legs:[2,2,2],prize:'tie',days:[[474,478],[484,488],[496,502]]}),
+ // The play-offs for the last place in Europe. past: so many of the table have a ticket, and the cup winner has one; a seat
+ // marked p is a place among the clubs without a ticket. The Netherlands: four clubs, single matches at the better one.
+ bar96('Holandia',1,{name:'Baraż o puchary · Liga Holenderska 1',past:3,seats:[[1,1,0,'p'],[1,4,0,'p'],[1,2,0,'p'],[1,3,0,'p']],play:[4,2],legs:[1,1],prize:'euro',days:[[474],[480]]}),
+ // Austria: the winner of the lower group at the fourth, the winner of that with the third over two legs.
+ bar96('Austria',1,{name:'Baraż o puchary · Liga Austriacka 1',past:2,seats:[[1,2,0,'p'],[1,7],[1,1,0,'p']],play:[2,2],legs:[1,2],prize:'euro',days:[[474],[480,486]]}),
+ // Denmark: one match, the fourth at home to the winner of the lower group.
+ bar96('Dania',1,{name:'Baraż o puchary · Liga Duńska 1',past:3,seats:[[1,1,0,'p'],[1,7]],play:[2],legs:[1],prize:'euro',days:[[478]]})
+]:[]
+const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home:1}],['Hiszpania',[292,296],{four:1}],['Włochy',[232]],['Francja',[4]],['Holandia',[2],{home:1}],
+ ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}]]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
+const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 const legs95=t=>t.bar90?.legs||t.legs95
 function step90(t,round=t.round){
  const legs=legs95(t);let step=0
@@ -7630,12 +7703,16 @@ const year90=d=>!!rules90[d]?.year
 const closed95=(w,d)=>w.events.find(e=>e.closed95===d)
 const done95=w=>leagueEvents90(w).map((e,d)=>year90(d)&&closed95(w,d)||e)
 const top90=n=>leagues.findIndex(l=>l[1]===n&&l[2]===1)
-const home=new Map(leagues.flatMap(([,,,ids],d)=>ids.map(id=>[id,d])))
-const row90=new Map(plan.flatMap(p=>p.leagues.flatMap(l=>l.ids).sort((a,b)=>a-b).map((id,i)=>[id,i])))
+const home=new Map([...first.map(l=>l[3]),...plan.flatMap(p=>p.leagues.map(l=>l.ids))].flatMap((ids,d)=>ids.map(id=>[id,d])).concat(leagues.flatMap(([,,,ids],d)=>ids.map(id=>[id,d]))))
+const row90=new Map(plan.flatMap((p,n)=>{const old=p.leagues.flatMap(l=>l.ids).sort((a,b)=>a-b),now=leagues.filter(l=>l[1]===countries.length+n).flatMap(l=>l[3]).filter(id=>!old.includes(id)).sort((a,b)=>a-b);return old.concat(now).map((id,i)=>[id,i])}))
 const place90=id=>row90.get(id)
 const homeLeague90=id=>home.get(id)
 const lists=[]
-const clubsOf90=w=>{const n=w?.divisions?.length??leagues.length;return lists[n]??=leagues.slice(0,n).flatMap(l=>l[3])}
+const gone96=[1180,1192,1193,1194],came96=[1753,1754,1755,1756],before96=[]
+const clubsOf90=w=>{
+ const n=w?.divisions?.length??leagues.length,list=lists[n]??=leagues.slice(0,n).flatMap(l=>l[3])
+ return stage90>2&&w?.divisions?.some(ids=>ids.includes(gone96[0]))?before96[n]??=list.map(id=>gone96[came96.indexOf(id)]??id):list
+}
 const isClub90=(id,w)=>{const d=home.get(id);return d!=null&&d<(w?.divisions?.length??leagues.length)}
 const leagueEvents90=w=>w.events.slice(0,w.divisions.length)
 const reserves=new Set(plan.flatMap(p=>p.reserves)),apart=new Set(plan.flatMap(p=>p.apart||[]))
@@ -7645,7 +7722,7 @@ const parents=new Map([...reserves].map(id=>{
 }))
 const parent90=id=>parents.get(id)
 const apart90=id=>apart.has(id)
-const axis=new Map(plan.flatMap(p=>p.axis||[]))
+const axis=new Map(plan.flatMap(p=>p.axis||[]).concat([[1753,13],[1754,30],[1755,46],[1756,38]]))
 const axis90=id=>axis.get(id)
 const level90=(n,level)=>leagues.flatMap((l,d)=>l[1]===n&&l[2]===level?[d]:[])
 const europe96=first.length+plan.slice(0,12).reduce((n,p)=>n+p.leagues.length,0)
@@ -7655,7 +7732,8 @@ const zone96=n=>plan[n-countries.length]?.zone
 const europe90=lands.flatMap((_,n)=>zone96(n)?[]:[n])
 const steps96=[first.length,...[2,12,plan90.length].filter(n=>n<=plan.length).map(n=>first.length+plan.slice(0,n).reduce((a,p)=>a+p.leagues.length,0))]
 const fixes90=stage90>1?fix90:{}
-const newSeats90=stage90>1?ground90:{}
+const seats96={971:17500,894:21000,919:4572,1024:3500,266:10000,282:15034,1055:6000,1071:4100,334:32900,172:26000,179:39211,183:32420,195:9000,203:9000,736:8500,741:4500,739:6500,1173:7000,1196:55634,790:77563}
+const newSeats90=stage90>1?real0?{...ground90,...seats96}:ground90:{}
 const code90=n=>plan[n-countries.length]?.code
 const reserve90=id=>reserves.has(id)
 const climbs90=d=>leagues[d][2]===3&&plan[leagues[d][1]-countries.length]?.climb||0
@@ -7681,7 +7759,16 @@ const conts96=stage90>2&&plan.some(p=>p.zone)?[
  {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],dates:[293,303,353,363,393,403,433,443,493],
   places:{MX:6,US:6},canada:3,centre:6,isles:3,summer:3,guests:11,byes:5,home:1}
 ].map(c=>({...c,need:plan.findLastIndex(p=>p.zone===c.zone)+countries.length,final:c.finals?.[0]})):[]
-const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).concat(conts96)
+const last96=(c,day)=>({dates:[...c.dates.slice(0,-1),day]})
+const euro96=real96?{'Puchar kraju · Szkocja':c=>({...last96(c,473),neutral:4}),'Puchar kraju · Turcja':c=>last96(c,487),'Puchar kraju · Portugalia':c=>last96(c,489),
+ 'Puchar kraju · Dania':c=>last96(c,447),'Puchar kraju · Norwegia':c=>last96(c,487),
+ 'Puchar kraju · Szwecja':()=>({dates:[25,325,335,345,355,365,465],play:[8,4,2],pre:{play:[62],split:1},pool:{groups:8,size:4,rounds:3,take:1},home:1}),
+ 'Puchar kraju · Rumunia':()=>({dates:[15,35,55,135,205,285,345,425,457],play:[8,4,2],late:null,pre:{play:[40,32,16],direct:16},pool:{groups:4,size:6,rounds:3,take:2}})}:{}
+const ko96=[322,332,352,362,402,412,432,446]
+const europe96d=[[52,112,122,152,182,212,272,282,...ko96,500],[62,112,122,152,182,212,272,282,...ko96,482],[112,122,152,182,212,222,...ko96,494]]
+const finals96=real96?{Polska:442,Anglia:474,Niemcy:487,Hiszpania:426,Włochy:469,Francja:462}:{}
+const semis96=real96?['Puchar kraju · Anglia']:[]
+const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96)
 const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 const places90=n=>plan[n-countries.length]?.europe
 const coeff90=n=>stage90>1?plan[n-countries.length].coeff:[12,8][n-countries.length]
@@ -7741,11 +7828,12 @@ const world90=6
 const version90=p=>p?.world?.version||0
 const newer90=p=>version90(p)>world90
 
-return {on90,firstClub90,newClubs90,lands,leagues,teams90,guests96,seatsOf90,rules90,bars90,step90,start90,seats90,upper90,year90,closed95,done95,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,parent90,apart90,axis90,level90,wide90,all96,zone96,europe90,steps96,fixes90,newSeats90,code90,reserve90,climbs90,able95,tongue90,cups90,codes96,places90,coeff90,pay90,board90,rank90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,slice90,left90,own95,enter90,world90,version90,newer90}
+return {on90,firstClub90,newClubs90,lands,leagues,teams90,guests96,seatsOf90,real96,rules90,supers96,bars90,step90,start90,seats90,upper90,year90,closed95,done95,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,parent90,apart90,axis90,level90,wide90,all96,zone96,europe90,steps96,fixes90,newSeats90,code90,reserve90,climbs90,able95,tongue90,europe96d,finals96,semis96,cups90,codes96,places90,coeff90,pay90,board90,rank90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,slice90,left90,own95,enter90,world90,version90,newer90}
 })();
 modules.rules95=(()=>{
-const {leagues,code90} = modules.lands90;
-const of=(list,d)=>list[code90(leagues[d]?.[1])]?.[leagues[d]?.[2]]
+const {leagues,code90,real96,rules90} = modules.lands90;
+const code=n=>code90(n)||(real96?['PL','EN','ES','IT','DE','FR'][n]:undefined)
+const of=(list,d)=>list[code(leagues[d]?.[1])]?.[leagues[d]?.[2]]
 const closed='Z tej ligi nikt nie awansuje i nikt nie spada.',eight='Osiem najlepszych klubów turnieju gra o tytuł.',groups='Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera. Zwycięzcy grup grają dwumecz o tytuł.'
 const rules={
  NL:{
@@ -7951,15 +8039,49 @@ const europe95={
  champion:'Mistrz kraju walczy latem o miejsce w Lidze Elity.',
  next:'Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.',
  lost:'Jeśli przegra, zagra w niższym pucharze.',
+ // v96: the countries with two clubs in the summer.
+ second:'Wicemistrz też walczy latem o Ligę Elity.',
  // The match in August, from the second season: the name of the event and the line on its page.
  super:['Superpuchar Elity','Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.'],
+ // v96: the super cup of a country, with two clubs and with four.
+ own:['Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju. Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.','W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista. Półfinały i finał to pojedyncze mecze.'],
  news:['Twój klub wszedł do Ligi Elity','Zagracie w Pucharze Kontynentu','Zagracie w Pucharze Odkrywców']
 }
 
-const ruleText90=d=>of(rules,d)
+const three='Trzy ostatnie kluby spadają.',upDown='Dwa pierwsze kluby awansują, trzy ostatnie spadają.',upOnly='Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.',winner='Zwycięzca grupy awansuje. Z tej ligi nikt nie spada.'
+const four='Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.'
+const six='W barażach gra sześć klubów. Piąty klub gra jeden mecz z ósmym, a szósty z siódmym. W półfinałach czekają trzeci i czwarty klub.'
+const stay='Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.',stayBar='Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.'
+if(real96){
+ Object.assign(rules,{
+  PL:{1:[three],2:[upDown,four],3:[upOnly,four]},
+  EN:{1:[three],2:[upDown,six+' Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie. Zwycięzca finału też awansuje.'],
+   3:[upOnly,'Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje. Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.']},
+  ES:{1:[three],2:['Dwa pierwsze kluby awansują, cztery ostatnie spadają.','Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje. Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.'],
+   3:[winner,'Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż. Dwóch zwycięzców też awansuje.']},
+  IT:{1:[three],2:[upDown,six+' Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.','Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.'],
+   3:[winner,'O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup. Zwycięzca baraży też awansuje.']},
+  DE:{1:['Dwa ostatnie kluby spadają.',stay],2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.',stay],3:[upOnly,'Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.']},
+  FR:{1:['Dwa ostatnie kluby spadają.',stayBar],2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim. Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.',stayBar],
+   3:[upOnly,'Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.']}
+ })
+ const euro=['Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu. Zwycięzca zagra w Pucharze Odkrywców.',
+  'Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej. Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.',
+  'Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.']
+ rules.AT={...rules.AT,1:[rules.AT[1][0],'',euro[1]]};rules.DK={...rules.DK,1:[rules.DK[1][0],'',euro[2]]}
+ Object.assign(cups95,{SE:{'Puchar kraju':['W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.','Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.','Finał jest na stadionie jednego z finalistów.']},
+  RO:{'Puchar kraju':['Kluby z niższych lig grają trzy rundy wstępne. Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.','W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze. Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.']},
+  SC:{'Puchar kraju':['Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.']}})
+ rules.NL={...rules.NL,1:[rules.NL[1][0],'Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi. Wchodzi do nich w półfinale.',euro[0]],3:[closed],2:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.','Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.']}
+ rules.NO={...rules.NO,2:[rules.NO[2][0],'Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim. Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.',rules.NO[2][2]]}
+ Object.assign(legs,{NO:{3:legs.NO[3]},TR:{...legs.TR,2:'W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'},
+  IE:{2:'W półfinałach baraży pary grają mecz i rewanż. Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.'}})
+}
+const ties={h2h:'Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.',wins:'Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.'}
+const ruleText90=(d,e)=>e&&!e.rule90&&!code90(leagues[d]?.[1])?undefined:of(rules,d)
 const legText95=d=>of(legs,d)||''
 const split95=d=>of(split,d)
-const notes95=d=>of(notes,d)||[]
+const notes95=d=>[...(of(notes,d)||[]),...(ties[rules90[d]?.tie]?[ties[rules90[d].tie]]:[])]
 const words=(e,d,at)=>{const list=split95(d),k=e.lower90?2:at;return [list?.heads[k],list?.news[k]]}
 const head95=(e,d,at)=>words(e,d,at)[0]
 const parted90=(e,d,at)=>words(e,d,at)[1]
@@ -8140,6 +8262,7 @@ function tableOf(ids,all,late){
  if(late)for(const id of late.keys())if(!table[id])table[id]=row(zero)
  return table
 }
+const before=(e,count)=>Array.isArray(e.pre96)&&e.group?Math.min(count,e.pre96.reduce((sum,n)=>sum+n/2,0)):0
 const sameTable=(a,b)=>{
  const keys=Object.keys(a)
  return keys.length===Object.keys(b).length&&keys.every(k=>Array.isArray(b[k])&&a[k].length===b[k].length&&a[k].every((v,i)=>v===(b[k][i]??null)))
@@ -8170,7 +8293,9 @@ function writeEvent(o,e,rosters,season){
  // A table that does not follow from the results stays as it is.
  const all=tally(games,games.length),rows=Object.values(e.table)
  const n=e.group?rows.reduce((sum,l)=>sum+(l?.[4]||0)+(l?.[5]||0)+(l?.[6]||0),0)/2:games.length
- const follows=Number.isInteger(n)&&n<=games.length&&sameTable(tableOf(e.ids,n===games.length?all:tally(games,n),n===games.length?null:all),e.table)
+ // v96: a cup with rounds before its groups: the table counts the games after them.
+ const skip=before(e,games.length)
+ const follows=Number.isInteger(n)&&skip+n<=games.length&&sameTable(skip?tableOf(e.ids,tally(games.slice(skip),n),all):tableOf(e.ids,n===games.length?all:tally(games,n),n===games.length?null:all),e.table)
  put(o.counted,follows?n+1:0)
  // The lines of the players: the clubs in the order of their first match.
  const order=[...all.keys()],place=new Map(order.map((id,i)=>[id,i])),lines=Object.values(stats)
@@ -8216,7 +8341,8 @@ function readEvent(r,cache,e,rosters,season){
  }
  e.games=games
  const all=tally(games,count),n=r.counted()-1
- if(n>=0)e.table=tableOf(e.ids,n===count?all:tally(games,n),n===count?null:all)
+ const skip=before(e,count)
+ if(n>=0)e.table=skip?tableOf(e.ids,tally(games.slice(skip),n),all):tableOf(e.ids,n===count?all:tally(games,n),n===count?null:all)
  const order=[...all.keys()],stats=e.stats={}
  let next=0
  const [runs,places,keys]=named(r,cache,rosters,season,code=>order[(next=code||next+1)-1])
@@ -8527,7 +8653,7 @@ return {disk90,write90,read90,pack90,unpack90,short90,tidy90,light90}
 })();
 modules.finals88=(()=>{
 const {teams} = modules.season26;
-const {leagues,cups90,bars90,step90,teams90,firstClub90} = modules.lands90;
+const {leagues,cups90,bars90,step90,teams90,firstClub90,semis96} = modules.lands90;
 const home88={
  Polska:['Warszawa','Polska',58580],Anglia:['Londyn','Anglia',90000],Hiszpania:['Sewilla','Hiszpania',70000],
  Włochy:['Rzym','Włochy',70634],Niemcy:['Berlin','Niemcy',74475],Francja:['Paryż','Francja',81338],
@@ -8552,8 +8678,13 @@ const cups88=['Liga Elity','Puchar Kontynentu','Puchar Odkrywców']
 function final88(t){
  if(!t?.pairs?.length)return false
  // v95: the last match of some play-offs is a single one on neutral ground.
- if(t.bar90)return !!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
+ // v96: a list names the steps on neutral ground (Ireland: the final and the last match).
+ if(t.bar90)return Array.isArray(t.bar90.neutral)?t.bar90.neutral.includes(step90(t).step):!!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
  if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // v96: the semi-finals at the ground of the final.
+ if(semis96.includes(t.name)&&t.alive?.length<=4&&t.pairs.length<=2)return true
+ // v96: a super cup at the champion's ground has a host.
+ if(t.super96===2)return false
  // The league cup of Portugal ends in one town: the semi-finals and the final.
  const own=t.kind==='cup'&&cups90.find(c=>c.name===t.name),town=own?.neutral
  // Stage 3: some cups end at the ground of a finalist (one match, or two legs).
@@ -8930,9 +9061,10 @@ function weeks83(n,later){
  return Array.from({length:n},(_,i)=>free[Math.round(i*(free.length-1)/(n-1))])
 }
 const even90=(list,n)=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/Math.max(1,n-1))])
-function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,until=480,extra=[],skip=[]}={}){
+function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,until=480,extra=[],skip=[],must=[]}={}){
  // Stage 3 audit: a league of the calendar year may play in June and July (until above 480).
- const half=(later,n)=>even90(Array.from({length:later&&until>480?Math.ceil(until/10)-24:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from&&d<=until:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n)
+ // v96: must are days that are always played (Christmas and New Year), after the last day of autumn.
+ const half=(later,n)=>{const sure=later?must:[];return even90(Array.from({length:later&&until>480?Math.ceil(until/10)-24:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from&&d<=until:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n-sure.length).concat(sure).sort((a,b)=>a-b)}
  return [...half(0,autumn),...half(1,total-autumn)]
 }
 const cups83={world:'Mistrzostwa świata',EU:'Mistrzostwa Europy',SA:'Mistrzostwa Ameryki Południowej',NA:'Mistrzostwa Ameryki Północnej',AF:'Mistrzostwa Afryki',AS:'Mistrzostwa Azji',OC:'Mistrzostwa Oceanii'}
@@ -16663,6 +16795,56 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium 
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
 Premia zdobyta|Premium won
 Premia utracona|Premium lost
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Places 3–6 enter the play-offs, single matches at the higher-placed club, and the winner goes up too.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Clubs level on points are separated by their head-to-head record first and only then by goal difference.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|The top two go up, the bottom three go down.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Places 3–6 enter the play-offs, and the winner goes up too.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|The semi-finals are played home and away, the final is a single match on neutral ground.
+W barażach gra sześć klubów.|Six clubs enter the play-offs.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Fifth plays eighth and sixth plays seventh in single matches.
+W półfinałach czekają trzeci i czwarty klub.|Third and fourth wait in the semi-finals.
+Zwycięzca finału też awansuje.|The winner of the final goes up too.
+Zwycięzca grupy awansuje.|The group winner goes up.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Places 2–5 of both groups cross over in the play-offs, home and away.
+Dwóch zwycięzców też awansuje.|The two winners go up too.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Every tie is played home and away, and if it ends level the higher-placed club goes through.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|A field of 28 clubs from the three groups plays off for the fourth place in the league above.
+Zwycięzca baraży też awansuje.|The play-off winner goes up too.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|The semi-finals and the final are played home and away, and if a tie ends level the higher-placed club goes through.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|The clubs in 16th and 17th play each other over two legs to stay up, and the loser goes down too.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|The third-placed club plays the 16th club of the second tier over two legs to go up.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Places 3–6 play off in single matches, and the winner meets the 16th club of the second tier over two legs.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Fourth plays fifth in a single match, and the winner plays third in a single match.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|The last one standing meets the 16th club in the top flight over two legs.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|The club third from bottom plays the play-off winner of the league below over two legs to stay up.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Places 3–8 enter the play-offs, and the 16th club of the top flight joins them in the semi-finals.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|The first play-off round is a single match, then ties are played home and away, and the final is a single match on neutral ground.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Clubs level on points are separated by the number of wins first and only then by goal difference.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Fifth plays sixth in a single match, the winner plays fourth and then third.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|The last one standing meets the 14th club in the top flight over two legs.
+W półfinałach baraży pary grają mecz i rewanż.|The play-off semi-finals are played home and away.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|The final and the match against the top-flight club are single matches on neutral ground.
+Superpuchar|Super cup
+Superpuchar jest wasz|The super cup is yours
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|The champions play the cup winners in a single match.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|If one club won both trophies, it plays the league runners-up.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Four clubs play for the super cup: the champions, the league runners-up, the cup winners and the beaten cup finalists.
+Półfinały i finał to pojedyncze mecze.|The semi-finals and the final are single matches.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|The four best clubs without a European place meet in single-match play-offs at the higher-placed club.
+Zwycięzca zagra w Pucharze Odkrywców.|The winners play in the Discoverers Cup.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|The winners of the relegation group play a single match against a club of the championship group.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|The winners then play the best club without a European place over two legs for the Discoverers Cup.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|The best club of the championship group without a European place plays a single home match against the winners of the relegation group for the Discoverers Cup.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|In the first round the clubs of the lower league are at home to the clubs of the top two leagues.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Then 32 clubs play in eight groups of four, and the group winners go into the quarter-finals.
+Kluby z niższych lig grają trzy rundy wstępne.|The clubs of the lower leagues play three preliminary rounds.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|The clubs of the top league enter the national cup in the group stage.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|The group stage has four groups of six clubs, and every club plays three matches.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|The two best clubs of each group play in the quarter-finals.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|The semi-finals and the final of the national cup are played at the same stadium in Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|The third club from the bottom plays for survival in the play-offs with the clubs of the second league.
+Wchodzi do nich w półfinale.|It comes in at the semi-final.
+Wicemistrz też walczy latem o Ligę Elity.|The runners-up also fight for the Elite League in the summer.
 `
 
 return {words44}
@@ -23967,6 +24149,56 @@ Prima activa. La conservas hasta que alguien baje de 90 pts.
 La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
 Prima ganada
 Prima perdida
+Los puestos 3–6 juegan el play-off a partido único en casa del mejor clasificado y el ganador también asciende.
+A igualdad de puntos decide primero el enfrentamiento directo y solo después la diferencia de goles.
+Los dos primeros ascienden y los tres últimos descienden.
+Los puestos 3–6 juegan el play-off y el ganador también asciende.
+Las semifinales son a ida y vuelta y la final, a partido único en campo neutral.
+En el play-off participan seis clubes.
+El quinto juega a partido único contra el octavo y el sexto contra el séptimo.
+En semifinales esperan el tercero y el cuarto.
+El ganador de la final también asciende.
+El campeón de grupo asciende.
+Los puestos 2–5 de ambos grupos se cruzan en el play-off, a ida y vuelta.
+Los dos ganadores también ascienden.
+Cada eliminatoria es a ida y vuelta y, si acaba igualada, pasa el mejor clasificado.
+Un total de 28 clubes de los tres grupos se juega en el play-off la cuarta plaza de ascenso.
+El ganador del play-off también asciende.
+Las semifinales y la final son a ida y vuelta y, si la eliminatoria acaba igualada, pasa el mejor clasificado.
+Los clubes 16.º y 17.º se juegan la permanencia a ida y vuelta, y el perdedor también desciende.
+El tercero se juega el ascenso a ida y vuelta contra el 16.º de segunda.
+Los puestos 3–6 juegan el play-off a partido único y el ganador se mide a ida y vuelta al 16.º de segunda.
+El cuarto juega a partido único contra el quinto y el ganador, a partido único contra el tercero.
+El que sobrevive se mide a ida y vuelta al 16.º de primera.
+El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del play-off de la categoría inferior.
+Los puestos 3–8 juegan el play-off y en semifinales se les une el 16.º de primera.
+La primera ronda del play-off es a partido único, después se juega a ida y vuelta y la final es a partido único en campo neutral.
+A igualdad de puntos decide primero el número de victorias y solo después la diferencia de goles.
+El quinto juega a partido único contra el sexto, el ganador contra el cuarto y después contra el tercero.
+El que sobrevive se mide a ida y vuelta al 14.º de primera.
+Las semifinales del play-off son a ida y vuelta.
+La final y el partido contra el equipo de primera son a partido único en campo neutral.
+Supercopa
+La supercopa es vuestra
+El campeón de liga juega a partido único contra el campeón de copa.
+Si un club ganó los dos títulos, su rival es el subcampeón de liga.
+La supercopa la juegan cuatro clubes: el campeón y el subcampeón de liga, el campeón de copa y el finalista.
+Las semifinales y la final son a partido único.
+Los cuatro mejores clubes sin plaza europea juegan un play-off a partido único en campo del mejor clasificado.
+El ganador jugará la Copa de los Descubridores.
+El ganador del grupo de descenso juega un partido contra un club del grupo por el título.
+El ganador se mide a doble partido con el mejor club sin plaza europea por la Copa de los Descubridores.
+El mejor club del grupo por el título sin plaza europea juega en casa un partido contra el ganador del grupo de descenso por la Copa de los Descubridores.
+En la primera ronda los clubes de la liga inferior reciben a los de las dos primeras ligas.
+Después 32 clubes juegan en ocho grupos de cuatro, y los campeones de grupo pasan a cuartos de final.
+Los clubes de las ligas inferiores juegan tres rondas previas.
+Los clubes de la primera liga entran en la copa en la fase de grupos.
+La fase de grupos tiene cuatro grupos de seis clubes, y cada club juega tres partidos.
+Los dos mejores clubes de cada grupo juegan los cuartos de final.
+Las semifinales y la final de la copa se juegan en el mismo estadio de Glasgow.
+El antepenúltimo se juega la permanencia en el play-off con los clubes de la segunda liga.
+Entra en las semifinales.
+El subcampeón también pelea en verano por la Liga Élite.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31309,6 +31541,56 @@ Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
 Prêmio conquistado
 Prêmio perdido
+Do 3º ao 6º disputam os play-offs em jogo único na casa do mais bem colocado, e o vencedor também sobe.
+Em caso de igualdade de pontos, decide primeiro o confronto direto e só depois o saldo de gols.
+Os dois primeiros sobem, os três últimos caem.
+Do 3º ao 6º disputam os play-offs, e o vencedor também sobe.
+As semifinais são em ida e volta, e a final é em jogo único em campo neutro.
+Seis clubes disputam os play-offs.
+O quinto enfrenta o oitavo em jogo único, e o sexto, o sétimo.
+O terceiro e o quarto esperam nas semifinais.
+O vencedor da final também sobe.
+O campeão do grupo sobe.
+Do 2º ao 5º dos dois grupos se cruzam nos play-offs, em ida e volta.
+Os dois vencedores também sobem.
+Cada confronto é em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+Ao todo, 28 clubes dos três grupos disputam nos play-offs a quarta vaga na divisão de cima.
+O vencedor dos play-offs também sobe.
+As semifinais e a final são em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+O 16º e o 17º decidem a permanência em ida e volta, e o perdedor também cai.
+O terceiro decide o acesso em ida e volta contra o 16º da segunda divisão.
+Do 3º ao 6º disputam os play-offs em jogo único, e o vencedor enfrenta em ida e volta o 16º da segunda divisão.
+O quarto enfrenta o quinto em jogo único, e o vencedor enfrenta o terceiro em jogo único.
+Quem sobrar enfrenta em ida e volta o 16º da primeira divisão.
+O antepenúltimo decide a permanência em ida e volta contra o vencedor dos play-offs da divisão de baixo.
+Do 3º ao 8º disputam os play-offs, e nas semifinais entra o 16º da primeira divisão.
+A primeira fase dos play-offs é em jogo único, depois os confrontos são em ida e volta, e a final é em jogo único em campo neutro.
+Em caso de igualdade de pontos, decide primeiro o número de vitórias e só depois o saldo de gols.
+O quinto enfrenta o sexto em jogo único, o vencedor pega o quarto e depois o terceiro.
+Quem sobrar enfrenta em ida e volta o 14º da primeira divisão.
+As semifinais dos play-offs são em ida e volta.
+A final e o jogo contra o time da primeira divisão são em jogo único em campo neutro.
+Supercopa
+A supercopa é de vocês
+O campeão nacional enfrenta o campeão da copa em jogo único.
+Se um clube ganhou os dois troféus, o adversário é o vice-campeão.
+Quatro clubes disputam a supercopa: o campeão, o vice-campeão, o campeão da copa e o finalista.
+As semifinais e a final são em jogo único.
+Os quatro melhores clubes sem vaga europeia disputam um play-off em jogo único na casa do mais bem classificado.
+O vencedor jogará a Copa dos Descobridores.
+O vencedor do grupo de rebaixamento joga uma partida contra um clube do grupo do título.
+O vencedor enfrenta em ida e volta o melhor clube sem vaga europeia pela Copa dos Descobridores.
+O melhor clube do grupo do título sem vaga europeia joga em casa uma partida contra o vencedor do grupo de rebaixamento pela Copa dos Descobridores.
+Na primeira fase os clubes da liga inferior recebem os clubes das duas principais ligas.
+Depois 32 clubes jogam em oito grupos de quatro, e os vencedores dos grupos vão às quartas de final.
+Os clubes das ligas inferiores disputam três fases preliminares.
+Os clubes da primeira liga entram na copa na fase de grupos.
+A fase de grupos tem quatro grupos de seis clubes, e cada clube faz três jogos.
+Os dois melhores clubes de cada grupo jogam as quartas de final.
+As semifinais e a final da copa são no mesmo estádio em Glasgow.
+O antepenúltimo disputa a permanência no play-off com os clubes da segunda liga.
+Entra nas semifinais.
+O vice-campeão também briga no verão pela Liga de Elite.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -38646,6 +38928,56 @@ Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Bonus geholt
 Bonus verloren
+Die Plätze 3–6 spielen Play-offs in je einem Spiel beim besser platzierten Klub, der Sieger steigt ebenfalls auf.
+Bei Punktgleichheit entscheidet zuerst der direkte Vergleich und erst danach die Tordifferenz.
+Die ersten zwei steigen auf, die letzten drei steigen ab.
+Die Plätze 3–6 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Die Halbfinals werden in Hin- und Rückspiel ausgetragen, das Finale ist ein einziges Spiel auf neutralem Platz.
+An den Play-offs nehmen sechs Klubs teil.
+Der Fünfte spielt in einem Spiel gegen den Achten, der Sechste gegen den Siebten.
+Im Halbfinale warten der Dritte und der Vierte.
+Der Sieger des Finales steigt ebenfalls auf.
+Der Gruppensieger steigt auf.
+Die Plätze 2–5 beider Gruppen spielen über Kreuz Play-offs mit Hin- und Rückspiel.
+Die beiden Sieger steigen ebenfalls auf.
+Jede Paarung wird in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+Um den vierten Platz in der höheren Liga spielen 28 Klubs aus den drei Gruppen Play-offs.
+Der Play-off-Sieger steigt ebenfalls auf.
+Halbfinals und Finale werden in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+Der 16. und der 17. spielen in Hin- und Rückspiel um den Klassenerhalt, der Verlierer steigt ebenfalls ab.
+Der Dritte spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga um den Aufstieg.
+Die Plätze 3–6 spielen Play-offs in je einem Spiel, der Sieger trifft in Hin- und Rückspiel auf den 16. der zweiten Liga.
+Der Vierte spielt in einem Spiel gegen den Fünften, der Sieger in einem Spiel gegen den Dritten.
+Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 16. der ersten Liga.
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der Liga darunter um den Klassenerhalt.
+Die Plätze 3–8 spielen Play-offs, im Halbfinale stößt der 16. der ersten Liga dazu.
+Die erste Play-off-Runde ist ein einziges Spiel, danach gibt es Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Bei Punktgleichheit entscheidet zuerst die Zahl der Siege und erst danach die Tordifferenz.
+Der Fünfte spielt in einem Spiel gegen den Sechsten, der Sieger gegen den Vierten und dann gegen den Dritten.
+Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 14. der ersten Liga.
+Die Play-off-Halbfinals werden in Hin- und Rückspiel ausgetragen.
+Das Finale und das Spiel gegen den Erstligisten sind einzelne Spiele auf neutralem Platz.
+Supercup
+Der Supercup gehört euch
+Der Meister spielt in einem einzigen Spiel gegen den Pokalsieger.
+Hat ein Klub beide Titel geholt, ist der Vizemeister sein Gegner.
+Im Supercup spielen vier Klubs: der Meister, der Vizemeister, der Pokalsieger und der Pokalfinalist.
+Halbfinals und Finale sind einzelne Spiele.
+Die vier besten Klubs ohne Europapokalplatz spielen Play-offs in je einem Spiel beim besser platzierten Klub.
+Der Sieger spielt im Entdeckerpokal.
+Der Sieger der Abstiegsgruppe spielt ein Spiel gegen einen Klub der Meistergruppe.
+Der Sieger spielt in Hin- und Rückspiel gegen den besten Klub ohne Europapokalplatz um den Entdeckerpokal.
+Der beste Klub der Meistergruppe ohne Europapokalplatz spielt zu Hause ein Spiel gegen den Sieger der Abstiegsgruppe um den Entdeckerpokal.
+In der ersten Runde haben die Klubs der unteren Liga Heimrecht gegen die Klubs der beiden höchsten Ligen.
+Danach spielen 32 Klubs in acht Vierergruppen, die Gruppensieger stehen im Viertelfinale.
+Die Klubs der unteren Ligen spielen drei Vorrunden.
+Die Klubs der höchsten Liga steigen in der Gruppenphase in den Pokal ein.
+Die Gruppenphase hat vier Gruppen mit je sechs Klubs, und jeder Klub bestreitet drei Spiele.
+Die beiden besten Klubs jeder Gruppe spielen im Viertelfinale.
+Halbfinals und Finale des Pokals finden im selben Stadion in Glasgow statt.
+Der Drittletzte spielt in den Play-offs mit den Klubs der zweiten Liga um den Klassenerhalt.
+Er steigt im Halbfinale ein.
+Auch der Vizemeister kämpft im Sommer um die Elite-Liga.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -45996,6 +46328,56 @@ Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
 Prime gagnée
 Prime perdue
+Les places 3–6 disputent les barrages sur un match chez le mieux classé, et le vainqueur monte aussi.
+À égalité de points, ce sont d'abord les confrontations directes qui départagent, puis seulement la différence de buts.
+Les deux premiers montent, les trois derniers descendent.
+Les places 3–6 disputent les barrages, et le vainqueur monte aussi.
+Les demi-finales se jouent en aller-retour, la finale sur un match sur terrain neutre.
+Six clubs disputent les barrages.
+Le cinquième affronte le huitième sur un match, le sixième le septième.
+Le troisième et le quatrième attendent en demi-finales.
+Le vainqueur de la finale monte aussi.
+Le vainqueur du groupe monte.
+Les places 2–5 des deux groupes se croisent en barrages, en aller-retour.
+Les deux vainqueurs montent aussi.
+Chaque confrontation se joue en aller-retour et, en cas d'égalité, le mieux classé passe.
+Au total, 28 clubs des trois groupes se disputent en barrages la quatrième place à l'étage supérieur.
+Le vainqueur des barrages monte aussi.
+Les demi-finales et la finale se jouent en aller-retour et, en cas d'égalité, le mieux classé passe.
+Le 16e et le 17e jouent le maintien en aller-retour, et le perdant descend aussi.
+Le troisième joue la montée en aller-retour contre le 16e de deuxième division.
+Les places 3–6 disputent les barrages sur un match, et le vainqueur affronte en aller-retour le 16e de deuxième division.
+Le quatrième affronte le cinquième sur un match, et le vainqueur le troisième sur un match.
+Le dernier en lice affronte en aller-retour le 16e de première division.
+L'antépénultième joue le maintien en aller-retour contre le vainqueur des barrages de la division inférieure.
+Les places 3–8 disputent les barrages, et le 16e de première division les rejoint en demi-finales.
+Le premier tour des barrages se joue sur un match, puis en aller-retour, et la finale sur un match sur terrain neutre.
+À égalité de points, c'est d'abord le nombre de victoires qui départage, puis seulement la différence de buts.
+Le cinquième affronte le sixième sur un match, le vainqueur le quatrième puis le troisième.
+Le dernier en lice affronte en aller-retour le 14e de première division.
+Les demi-finales des barrages se jouent en aller-retour.
+La finale et le match contre le club de première division se jouent sur un match sur terrain neutre.
+Supercoupe
+La supercoupe est à vous
+Le champion affronte le vainqueur de la coupe sur un match.
+Si un club a remporté les deux trophées, il affronte le vice-champion.
+Quatre clubs disputent la supercoupe : le champion, son dauphin, le vainqueur de la coupe et le finaliste.
+Les demi-finales et la finale se jouent sur un match.
+Les quatre meilleurs clubs sans place européenne disputent des barrages sur un match chez le mieux classé.
+Le vainqueur jouera la Coupe des Découvreurs.
+Le vainqueur du groupe de relégation joue un match contre un club du groupe pour le titre.
+Le vainqueur affronte en aller-retour le meilleur club sans place européenne pour la Coupe des Découvreurs.
+Le meilleur club du groupe pour le titre sans place européenne joue à domicile un match contre le vainqueur du groupe de relégation pour la Coupe des Découvreurs.
+Au premier tour, les clubs de la division inférieure reçoivent ceux des deux premières divisions.
+Ensuite, 32 clubs jouent en huit groupes de quatre, et les vainqueurs de groupe vont en quarts de finale.
+Les clubs des divisions inférieures disputent trois tours préliminaires.
+Les clubs de première division entrent en coupe en phase de groupes.
+La phase de groupes compte quatre groupes de six clubs, et chaque club joue trois matchs.
+Les deux meilleurs clubs de chaque groupe jouent les quarts de finale.
+Les demi-finales et la finale de la coupe se jouent dans le même stade à Glasgow.
+L'antépénultième joue son maintien dans les barrages avec les clubs de deuxième division.
+Il entre en demi-finales.
+Le vice-champion se bat aussi l'été pour la Ligue Élite.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -53354,6 +53736,56 @@ Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
 Premio ottenuto
 Premio perso
+Le posizioni 3–6 giocano i play-off in gara unica in casa della meglio piazzata e la vincitrice sale anch'essa.
+A parità di punti decidono prima gli scontri diretti e solo dopo la differenza reti.
+Le prime due salgono, le ultime tre retrocedono.
+Le posizioni 3–6 giocano i play-off e la vincitrice sale anch'essa.
+Le semifinali sono in andata e ritorno, la finale è in gara unica in campo neutro.
+Ai play-off partecipano sei squadre.
+La quinta affronta l'ottava in gara unica, la sesta la settima.
+In semifinale attendono la terza e la quarta.
+La vincitrice della finale sale anch'essa.
+La vincitrice del girone sale.
+Le posizioni 2–5 dei due gironi si incrociano nei play-off, andata e ritorno.
+Le due vincitrici salgono anch'esse.
+Ogni sfida è in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+Per il quarto posto nella serie superiore giocano i play-off 28 squadre dei tre gironi.
+La vincitrice dei play-off sale anch'essa.
+Semifinali e finale sono in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+La 16ª e la 17ª si giocano la salvezza in andata e ritorno e la perdente retrocede anch'essa.
+La terza si gioca la promozione in andata e ritorno contro la 16ª della seconda serie.
+Le posizioni 3–6 giocano i play-off in gara unica e la vincitrice affronta in andata e ritorno la 16ª della seconda serie.
+La quarta affronta la quinta in gara unica e la vincitrice affronta la terza in gara unica.
+Chi resta in corsa affronta in andata e ritorno la 16ª della massima serie.
+La terzultima si gioca la salvezza in andata e ritorno contro la vincitrice dei play-off della serie inferiore.
+Le posizioni 3–8 giocano i play-off e in semifinale si aggiunge la 16ª della massima serie.
+Il primo turno dei play-off è in gara unica, poi si gioca in andata e ritorno e la finale è in gara unica in campo neutro.
+A parità di punti decide prima il numero di vittorie e solo dopo la differenza reti.
+La quinta affronta la sesta in gara unica, la vincitrice la quarta e poi la terza.
+Chi resta in corsa affronta in andata e ritorno la 14ª della massima serie.
+Le semifinali dei play-off sono in andata e ritorno.
+La finale e la gara contro la squadra della massima serie sono in gara unica in campo neutro.
+Supercoppa
+La supercoppa è vostra
+La squadra campione affronta in gara unica la vincitrice della coppa nazionale.
+Se una squadra ha vinto entrambi i trofei, affronta la seconda del campionato.
+La supercoppa si gioca tra quattro squadre: la campione, la seconda del campionato, la vincitrice della coppa e la finalista.
+Semifinali e finale sono in gara unica.
+Le quattro migliori squadre senza posto in Europa giocano i play-off in gara unica in casa della meglio piazzata.
+La vincitrice giocherà la Coppa degli Esploratori.
+La vincitrice del girone retrocessione gioca una gara contro una squadra del girone scudetto.
+La vincitrice affronta in andata e ritorno la migliore squadra senza posto in Europa per la Coppa degli Esploratori.
+La migliore squadra del girone scudetto senza posto in Europa gioca in casa una gara contro la vincitrice del girone retrocessione per la Coppa degli Esploratori.
+Al primo turno le squadre della serie inferiore ospitano quelle delle due serie maggiori.
+Poi 32 squadre giocano in otto gironi da quattro, e le vincitrici dei gironi vanno ai quarti di finale.
+Le squadre delle serie inferiori giocano tre turni preliminari.
+Le squadre della massima serie entrano in coppa dalla fase a gironi.
+La fase a gironi ha quattro gironi da sei squadre, e ogni squadra gioca tre gare.
+Le due migliori squadre di ogni girone giocano i quarti di finale.
+Semifinali e finale della coppa si giocano nello stesso stadio di Glasgow.
+La terzultima si gioca la salvezza nei play-off con le squadre della seconda serie.
+Entra in semifinale.
+Anche la seconda classificata lotta in estate per la Lega Élite.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -60692,6 +61124,56 @@ Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
 Bonus verdiend
 Bonus kwijt
+De nummers 3–6 spelen play-offs over één duel bij de hoogst geëindigde club en de winnaar promoveert ook.
+Bij een gelijk puntenaantal beslist eerst het onderling resultaat en pas daarna het doelsaldo.
+De bovenste twee promoveren, de onderste drie degraderen.
+De nummers 3–6 spelen play-offs en de winnaar promoveert ook.
+De halve finales gaan over twee duels, de finale is één wedstrijd op neutraal terrein.
+Zes clubs spelen de play-offs.
+De nummer vijf speelt één duel tegen de nummer acht, de nummer zes tegen de nummer zeven.
+In de halve finales wachten de nummers drie en vier.
+De winnaar van de finale promoveert ook.
+De groepswinnaar promoveert.
+De nummers 2–5 van beide groepen spelen kruislings play-offs over twee duels.
+De twee winnaars promoveren ook.
+Elk duel gaat over twee wedstrijden en bij een gelijke stand gaat de hoogst geëindigde club door.
+Om de vierde plek op het hogere niveau spelen 28 clubs uit de drie groepen play-offs.
+De winnaar van de play-offs promoveert ook.
+De halve finales en de finale gaan over twee duels en bij een gelijke stand gaat de hoogst geëindigde club door.
+De nummers 16 en 17 spelen over twee duels om lijfsbehoud en de verliezer degradeert ook.
+De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het tweede niveau.
+De nummers 3–6 spelen play-offs over één duel en de winnaar treft over twee duels de nummer 16 van het tweede niveau.
+De nummer vier speelt één duel tegen de nummer vijf en de winnaar één duel tegen de nummer drie.
+Wie overblijft, treft over twee duels de nummer 16 van het hoogste niveau.
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de play-offwinnaar van het lagere niveau.
+De nummers 3–8 spelen play-offs en in de halve finales stroomt de nummer 16 van het hoogste niveau in.
+De eerste play-offronde is één wedstrijd, daarna gaat het over twee duels en de finale is één wedstrijd op neutraal terrein.
+Bij een gelijk puntenaantal beslist eerst het aantal zeges en pas daarna het doelsaldo.
+De nummer vijf speelt één duel tegen de nummer zes, de winnaar tegen de nummer vier en daarna tegen de nummer drie.
+Wie overblijft, treft over twee duels de nummer 14 van het hoogste niveau.
+De halve finales van de play-offs gaan over twee duels.
+De finale en het duel met de club van het hoogste niveau zijn losse wedstrijden op neutraal terrein.
+Supercup
+De supercup is van jullie
+De landskampioen speelt één wedstrijd tegen de bekerwinnaar.
+Won één club beide prijzen, dan is de nummer twee van de competitie de tegenstander.
+Vier clubs spelen om de supercup: de kampioen, de nummer twee, de bekerwinnaar en de verliezend bekerfinalist.
+De halve finales en de finale zijn losse wedstrijden.
+De vier beste clubs zonder Europees ticket spelen play-offs over één wedstrijd bij de hoogst geëindigde club.
+De winnaar speelt in de Ontdekkersbeker.
+De winnaar van de degradatiegroep speelt één wedstrijd tegen een club uit de kampioensgroep.
+De winnaar speelt over twee wedstrijden tegen de beste club zonder Europees ticket om de Ontdekkersbeker.
+De beste club uit de kampioensgroep zonder Europees ticket speelt thuis één wedstrijd tegen de winnaar van de degradatiegroep om de Ontdekkersbeker.
+In de eerste ronde spelen de clubs uit de lagere divisie thuis tegen de clubs uit de twee hoogste divisies.
+Daarna spelen 32 clubs in acht groepen van vier, en de groepswinnaars gaan naar de kwartfinales.
+De clubs uit de lagere divisies spelen drie voorrondes.
+De clubs uit de hoogste divisie stromen in de groepsfase van de beker in.
+De groepsfase telt vier groepen van zes clubs, en elke club speelt drie wedstrijden.
+De twee beste clubs van elke groep spelen in de kwartfinales.
+De halve finales en de finale van de beker worden in hetzelfde stadion in Glasgow gespeeld.
+De nummer drie van onderen speelt in de play-offs met de clubs uit de tweede divisie om lijfsbehoud.
+Hij stroomt in de halve finale in.
+Ook de nummer twee strijdt in de zomer om de Eliteliga.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68102,6 +68584,56 @@ Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
 Prim kazanıldı
 Prim kaybedildi
+3–6. sıradakiler, üst sıradaki takımın sahasında tek maçlı play-off oynar; kazanan da yükselir.
+Puan eşitliğinde önce ikili averaja, ancak ondan sonra genel averaja bakılır.
+İlk iki takım yükselir, son üç takım düşer.
+3–6. sıradakiler play-off oynar; kazanan da yükselir.
+Yarı finaller çift maçlı, final ise tarafsız sahada tek maçtır.
+Play-offlarda altı takım oynar.
+Beşinci sekizinciyle, altıncı yedinciyle tek maç oynar.
+Yarı finalde üçüncü ve dördüncü bekler.
+Finali kazanan da yükselir.
+Grup birincisi yükselir.
+İki grubun 2–5. sıradaki takımları çapraz eşleşerek çift maçlı play-off oynar.
+Kazanan iki takım da yükselir.
+Her eşleşme çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+Üst ligdeki dördüncü yer için üç gruptan 28 takım play-off oynar.
+Play-offu kazanan da yükselir.
+Yarı finaller ve final çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+16. ve 17. sıradaki takımlar ligde kalmak için iki maç oynar; kaybeden de düşer.
+Üçüncü, yükselmek için ikinci ligin 16. sırasındaki takımla iki maç oynar.
+3–6. sıradakiler tek maçlı play-off oynar; kazanan, ikinci ligin 16. sırasındaki takımla iki maç yapar.
+Dördüncü beşinciyle tek maç oynar, kazanan da üçüncüyle tek maç yapar.
+Ayakta kalan takım, en üst ligin 16. sırasındaki takımla iki maç oynar.
+Sondan üçüncü, ligde kalmak için alt ligin play-off galibiyle iki maç oynar.
+3–8. sıradakiler play-off oynar; yarı finalde en üst ligin 16. sırasındaki takım onlara katılır.
+Play-offun ilk turu tek maçtır, sonra çift maç oynanır; final ise tarafsız sahada tek maçtır.
+Puan eşitliğinde önce galibiyet sayısına, ancak ondan sonra averaja bakılır.
+Beşinci altıncıyla tek maç oynar, kazanan önce dördüncüyle, sonra üçüncüyle karşılaşır.
+Ayakta kalan takım, en üst ligin 14. sırasındaki takımla iki maç oynar.
+Play-off yarı finalleri çift maçlıdır.
+Final ve en üst lig takımıyla oynanan maç, tarafsız sahada tek maçtır.
+Süper Kupa
+Süper kupa sizin
+Lig şampiyonu, kupa şampiyonuyla tek maç oynar.
+Bir takım iki kupayı da kazandıysa rakibi lig ikincisi olur.
+Süper kupada dört takım oynar: lig şampiyonu, lig ikincisi, kupa şampiyonu ve kupa finalisti.
+Yarı finaller ve final tek maçtır.
+Avrupa bileti olmayan en iyi dört takım, üst sıradaki takımın sahasında tek maçlı play-off oynar.
+Kazanan, Kâşifler Kupası'nda oynar.
+Düşme grubunun birincisi, şampiyonluk grubundan bir takımla tek maç oynar.
+Kazanan, Avrupa bileti olmayan en iyi takımla Kâşifler Kupası için çift maçlı eşleşme oynar.
+Şampiyonluk grubunda Avrupa bileti olmayan en iyi takım, Kâşifler Kupası için düşme grubunun birincisiyle sahasında tek maç oynar.
+İlk turda alt lig takımları, en üst iki ligin takımlarını kendi sahalarında ağırlar.
+Ardından 32 takım dörder takımlı sekiz grupta oynar ve grup birincileri çeyrek finale çıkar.
+Alt lig takımları üç ön eleme turu oynar.
+En üst lig takımları kupaya grup aşamasında katılır.
+Grup aşamasında altışar takımlı dört grup vardır ve her takım üç maç oynar.
+Her grubun en iyi iki takımı çeyrek finalde oynar.
+Kupanın yarı finalleri ve finali Glasgow'daki aynı stadda oynanır.
+Sondan üçüncü takım, ikinci lig takımlarıyla oynanan play-off'ta ligde kalma mücadelesi verir.
+Play-off'a yarı finalde katılır.
+Lig ikincisi de yazın Elit Lig için mücadele eder.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -75611,6 +76143,56 @@ Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
 Bonus diraih
 Bonus hilang
+Peringkat 3–6 menjalani play-off satu laga di kandang tim berperingkat lebih tinggi, dan pemenangnya ikut promosi.
+Jika poin sama, yang menentukan lebih dulu adalah rekor pertemuan, baru kemudian selisih gol.
+Dua tim teratas promosi, tiga tim terbawah degradasi.
+Peringkat 3–6 menjalani play-off, dan pemenangnya ikut promosi.
+Semifinal dimainkan dua leg, final satu laga di tempat netral.
+Enam klub mengikuti play-off.
+Peringkat kelima menghadapi peringkat kedelapan dalam satu laga, peringkat keenam menghadapi peringkat ketujuh.
+Peringkat ketiga dan keempat menunggu di semifinal.
+Pemenang final ikut promosi.
+Juara grup promosi.
+Peringkat 2–5 dari kedua grup bersilang di play-off dengan sistem dua leg.
+Dua pemenangnya ikut promosi.
+Setiap pertemuan dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+Sebanyak 28 klub dari tiga grup berebut tempat keempat di liga atas lewat play-off.
+Pemenang play-off ikut promosi.
+Semifinal dan final dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+Peringkat 16 dan 17 bertemu dua leg untuk bertahan, dan yang kalah ikut degradasi.
+Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga kedua demi promosi.
+Peringkat 3–6 menjalani play-off satu laga, dan pemenangnya menghadapi peringkat ke-16 liga kedua dalam dua leg.
+Peringkat keempat menghadapi peringkat kelima dalam satu laga, lalu pemenangnya menghadapi peringkat ketiga dalam satu laga.
+Tim yang tersisa menghadapi peringkat ke-16 liga teratas dalam dua leg.
+Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off liga di bawahnya untuk bertahan.
+Peringkat 3–8 menjalani play-off, dan di semifinal peringkat ke-16 liga teratas ikut bergabung.
+Babak pertama play-off satu laga, lalu dimainkan dua leg, dan final satu laga di tempat netral.
+Jika poin sama, yang menentukan lebih dulu adalah jumlah kemenangan, baru kemudian selisih gol.
+Peringkat kelima menghadapi peringkat keenam dalam satu laga, pemenangnya menghadapi peringkat keempat lalu peringkat ketiga.
+Tim yang tersisa menghadapi peringkat ke-14 liga teratas dalam dua leg.
+Semifinal play-off dimainkan dua leg.
+Final dan laga melawan tim liga teratas masing-masing satu laga di tempat netral.
+Piala Super
+Piala super milik kalian
+Juara liga menghadapi juara piala dalam satu laga.
+Jika satu klub meraih kedua trofi, lawannya adalah runner-up liga.
+Empat klub berlaga di piala super: juara liga, runner-up liga, juara piala, dan finalis piala.
+Semifinal dan final masing-masing satu laga.
+Empat klub terbaik tanpa tiket Eropa memainkan play-off satu laga di kandang klub berperingkat lebih tinggi.
+Pemenangnya tampil di Piala Penjelajah.
+Juara grup degradasi memainkan satu laga melawan klub dari grup juara.
+Pemenangnya menghadapi klub terbaik tanpa tiket Eropa dalam dua leg demi Piala Penjelajah.
+Klub terbaik grup juara tanpa tiket Eropa menjamu juara grup degradasi dalam satu laga demi Piala Penjelajah.
+Pada babak pertama klub dari liga bawah menjamu klub dari dua liga teratas.
+Kemudian 32 klub bermain dalam delapan grup berisi empat klub, dan para juara grup melaju ke perempat final.
+Klub dari liga bawah memainkan tiga babak pendahuluan.
+Klub dari liga teratas masuk piala pada fase grup.
+Fase grup terdiri atas empat grup berisi enam klub, dan setiap klub memainkan tiga laga.
+Dua klub terbaik tiap grup tampil di perempat final.
+Semifinal dan final piala dimainkan di stadion yang sama di Glasgow.
+Klub ketiga dari bawah berjuang bertahan di play-off bersama klub-klub liga kedua.
+Ia masuk pada semifinal.
+Runner-up juga berjuang pada musim panas demi Liga Elite.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -76797,16 +77379,16 @@ return {kinds40,saga40,push40,form40,gem40,sagas40,window40,legends40,trim40,sty
 modules.gala52=(()=>{
 const {champs83} = modules.tour83;
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
-const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
+const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Superpuchar ·/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
  [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
  [/^Odkrycie sezonu/,'skala'],[/^Powrót roku/,'kintsugi'],[/^Nagroda za pomoc innym/,'dlonie'],[/^Nagroda fair play/,'gwizdek']]
 const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
-const team52=name=>/^(Mistrzostwo ·|Puchar |Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)
+const team52=name=>/^(Mistrzostwo ·|Puchar |Superpuchar ·|Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)
 const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play','Jedenastka świata']
 
-const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
+const scenes=[[/^Mistrzostwo ·/,'tytul','Mistrzowie'],[/^Puchar kraju/,'puchar','Puchar jest wasz'],[/^Puchar ligi/,'misa','Puchar ligi jest wasz'],[/^Superpuchar ·/,'misa','Superpuchar jest wasz'],[/^Liga Elity/,'elita','Najlepsi w Europie'],
  [/^Puchar Kontynentu/,'zagle','Kontynent jest wasz'],[/^Puchar Odkrywców/,'kompas','Odkryliście drogę na szczyt'],[/^Mistrzostwa świata/,'swiat','Mistrzowie świata'],
  ...champs83.map(([cup,t])=>[RegExp('^'+cup),'gwiazda',t]),[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie','Pierwsi wśród narodów'],[/^Awans/,'awans','Awans']]
 const scene52=name=>scenes.find(([test])=>test.test(name))||scenes[1]
@@ -76907,7 +77489,7 @@ modules.world=(()=>{
 const {call54,worth54,cut54,release54,silence54,fee54,years54} = modules.risk54;
 const {seats42} = modules.venues;
 const {countries,teams,europe,nationGroups} = modules.season26;
-const {own95,europe90,zone96,guests96,codes96,code90,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} = modules.lands90;
+const {supers96,finals96,europe96d,real96,own95,europe90,zone96,guests96,codes96,code90,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} = modules.lands90;
 const {names90} = modules.names90;
 const {parted90,wait95} = modules.rules95;
 const {guests83,names83} = modules.nations83;
@@ -77072,11 +77654,31 @@ function order(t,ids=t.ids){
     const zones=t.zones96.map(zone=>order(t,zone))
     return range(Math.max(...zones.map(z=>z.length))).flatMap(i=>order(t,zones.flatMap(z=>i<z.length?[z[i]]:[])))
   }
+  // v96: clubs level on points are split the way their country does it: by the matches between them
+  // (once all of those are played) or by the number of wins, and only then by the goals of the whole season.
+  const way=t.rule90?.tie,own=way?new Map:null
+  if(way){
+    const level=new Map
+    for(const id of ids){const k=(t.table[id]?.[0]||0)+'.'+(t.half90?.[id]||0);(level.get(k)||level.set(k,[]).get(k)).push(id)}
+    for(const set of level.values()){
+      if(set.length<2)continue
+      const rows=new Map(set.map(id=>[id,[0,0,0]]))
+      for(const [a,b,x,y] of t.games){
+        const home=rows.get(a),away=rows.get(b)
+        if(way==='wins'){if(home&&x>y)home[0]++;if(away&&y>x)away[0]++;continue}
+        if(!home||!away)continue
+        home[0]+=x>y?3:x===y?1:0;away[0]+=y>x?3:x===y?1:0;home[1]+=x-y;away[1]+=y-x;home[2]++;away[2]++
+      }
+      const full=way==='wins'||set.every(id=>rows.get(id)[2]>=2*(set.length-1))
+      if(full)for(const id of set)own.set(id,rows.get(id))
+    }
+  }
   return ids.slice().sort((i,j)=>{
     // v88: a play-off is drawn before it is played, so nobody has a row yet.
     const a=t.table[i]||[0,0,0],b=t.table[j]||[0,0,0]
     // After halving a club that got no half point extra stands first, then the one that had more.
-    const cut=t.half90,base=b[0]-a[0]||cut&&(cut[i]%2-cut[j]%2||cut[j]-cut[i])||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
+    const cut=t.half90,mine=own?.get(i),yours=own?.get(j),between=mine&&yours?yours[0]-mine[0]||yours[1]-mine[1]:0
+    const base=b[0]-a[0]||cut&&(cut[i]%2-cut[j]%2||cut[j]-cut[i])||between||b[1]-b[2]-a[1]+a[2]||b[1]-a[1]
     if(base||!criteria)return base
     const x=criteria.get(i),y=criteria.get(j)
     for(let n=0;n<x.length;n++)if(y[n]!==x[n])return y[n]-x[n]
@@ -77217,12 +77819,12 @@ function season(c){
     if(rule.year)return spring95(c,d,before[d])
     const t=add(w,title(d),'league',ids,rule.weeks?weeks90(total,rule.weeks):[...weeks83(half,0),...weeks83(total-half,1)])
     // The rules of this season stay with it, whatever a later version of the game changes.
-    if(d>=first90){t.rule90=rule;zones96(t,before[d])}
+    if(d>=first90||rule.real96){t.rule90=rule;zones96(t,before[d])}
   })
   for(let n=0;n<countries.length;n++){
     const ids=w.divisions.flatMap((a,d)=>leagues[d][1]===n?a:[])
     const rounds=Math.ceil(Math.log2(ids.length))
-    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>clear83(14+i*2+Math.floor((i?35:43)*j/(rounds-1))*10)))
+    for(let i=0;i<(countries[n]==='Anglia'?2:1);i++)add(w,['Puchar kraju · ','Puchar ligi · '][i]+countries[n],'cup',shuffle(w,ids),range(rounds).map(j=>!i&&j===rounds-1&&finals96[countries[n]]||clear83(14+i*2+Math.floor((i?35:43)*j/(rounds-1))*10)))
     // v95: the semi-finals over two legs, where they are played that way.
     if(wide90(w))for(const i of two95[countries[n]]||[])double95(w,w.events.at(i),rounds)
   }
@@ -77234,20 +77836,25 @@ function season(c){
   europe.forEach(([name,original],i)=>{
     const phase=i===2?6:8
     const ids=w.entries?.[i]||original
-    const dates=[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482]).map(clear83)
+    // v96: the real weeks of each cup and its own day for the final.
+    const dates=real96&&wide90(w)?europe96d[i]:[32,62,92,122,152,182,212,252].slice(0,phase).concat([272,292,312,332,362,382,412,432,482]).map(clear83)
     const t=add(w,name,'world',shuffle(w,ids),dates,true)
     t.phase=phase;t.size=36
-    if(i===0){
+    if(i===0||real96&&wide90(w)){
       const pots=w.entries?ids.slice().sort((a,b)=>w.power[b]-w.power[a]):ids.slice()
-      t.draw27=draw27(pots,w.seed,t)
+      t.draw27=i===2?six96(pots,w.seed+2,t):draw27(pots,w.seed+i,t)
     }
   })
   // v95: the winners of the two best cups of Europe open the season. Nobody plays in both.
-  if(wide90(w)&&w.super95)add(w,'Superpuchar Elity','cup',w.super95.slice(),[6]).play90=[2]
+  // v96: in the first season the strongest clubs of the two cups stand in for last year's winners.
+  const first96=real96&&wide90(w)&&!w.super95?w.events.filter(t=>t.kind==='world').slice(0,2).map(t=>t.ids.slice().sort((a,b)=>w.power[b]-w.power[a])[0]):null
+  if(wide90(w)&&(w.super95||first96))add(w,'Superpuchar Elity','cup',(w.super95||first96).slice(),[6]).play90=[2]
+  // v96: the super cups of the countries: last season's champion and cup winner. In the first season the strongest clubs stand in.
+  if(wide90(w))for(const s of supers96)if(!s.year&&w.divisions.length>top90(s.land))super96(w,s,w.super96?.[s.land]||w.divisions[top90(s.land)].filter(id=>!reserve90(id)).sort((a,b)=>w.power[b]-w.power[a]))
   plan83(c,tools83)
   // One play-off per feeder group. Never draw the same upper-division team twice.
   leagues.slice(0,first90).forEach(([,,level],d)=>{
-    if(level===1)return
+    if(level===1||rules90[d].real96)return
     const {four,offset,count,up}=rules90[d]
     Object.assign(add(w,'Baraż · '+title(d),'playoff',[],four?[474,486]:[478]),{four,d,upper:upper90(d),offset,count,direct:up})
   })
@@ -77266,6 +77873,18 @@ function season(c){
   sync(c)
   seek(c)
 }
+function clubs96(w,n,src){
+  const d=top90(n),e=src.find(e=>e?.closed95===d)||(src[d]?.kind==='league'?src[d]:null)
+  if(!e)return null
+  const table=final96(e).filter(id=>!reserve90(id)),champ=e.rule90?.crown&&crowns96(e).length?crowns96(e)[0]:table[0]
+  const cup=src.findLast(x=>x?.name==='Puchar kraju · '+lands[n]&&x.winner!=null),last=cup?.games.at(-1),lost=last?last[0]===cup.winner?last[1]:last[0]:null
+  return [...new Set([champ,cup?.winner,table[1],lost,table[2],table[3]])].filter(id=>id!=null)
+}
+function super96(w,s,list){
+  if(!list||list.length<(s.four?4:2)||w.events.some(e=>e.name===s.name&&e.winner==null))return null
+  // Four clubs: the champion meets the beaten finalist, the cup winner the second of the league.
+  return Object.assign(add(w,s.name,'cup',s.four?[list[0],list[3],list[1],list[2]]:list.slice(0,2),s.days.map(clear83)),{play90:s.four?[4,2]:[2],super96:s.home?2:1})
+}
 const stale96=(w,d)=>year90(d)&&!!w.events[d]?.rule90&&JSON.stringify(w.events[d].rule90)!==JSON.stringify(rules90[d])
 function bar96(w,{name,d,upper,seats:all,days,turn,...bar},seats,dates){
   const two=bar.legs.filter(n=>n>1).length
@@ -77281,7 +77900,7 @@ function quiet96(c,bar){
 }
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
-  const {name,land,dates,play,legs,late,levels,best,out,pool,year,pick}=cup
+  const {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
   const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id)&&!out?.includes(id))
   // Audit A5: so many clubs of every league, the best of last year's tables (pick, in the order of the levels).
@@ -77304,10 +77923,14 @@ function cup90(w,cup,now,before){
   const last=late?late.weak?clubs.slice(0,late.clubs).sort((a,b)=>w.power[a]-w.power[b]):clubs.filter(id=>abroad.has(id)).concat(clubs.filter(id=>!abroad.has(id))).slice(0,late.clubs):[]
   const rest=clubs.filter(id=>!last.includes(id)).sort((a,b)=>abroad.has(a)-abroad.has(b)||w.power[a]-w.power[b])
   // Stage 3: groups of a cup are drawn from pots: the clubs in the order of their level and of last year's table.
-  const pots=pool?range(pool.size).map(p=>shuffle(w,clubs.slice(p*pool.groups,(p+1)*pool.groups))):null
-  const ids=pool?range(pool.groups).flatMap(g=>pots.map(pot=>pot[g])):rest.concat(last),days=dates.map(clear83)
+  const pots=pool&&!pre?range(pool.size).map(p=>shuffle(w,clubs.slice(p*pool.groups,(p+1)*pool.groups))):null
+  // v96: rounds before the groups. split: every club of the lower half is at home to one of the upper half, and the best
+  // club rests. Else the weakest play first, and the clubs of the first level (direct) wait for the groups.
+  const low=pre&&(pre.split?shuffle(w,clubs.slice(clubs.length-pre.play[0]/2)):clubs.slice(pre.direct).sort((a,b)=>w.power[a]-w.power[b]))
+  const high=pre&&(pre.split?shuffle(w,clubs.slice(1,clubs.length-low.length)):clubs.slice(0,pre.direct))
+  const ids=pre?pre.split?low.flatMap((id,i)=>[id,high[i]]).concat(clubs[0]):low.concat(high):pool?range(pool.groups).flatMap(g=>pots.map(pot=>pot[g])):rest.concat(last),days=dates.map(clear83)
   // A cup of the calendar year keeps its days: only a part of them lies in this season (now).
-  return Object.assign(add(w,name,'cup',ids,now?days.filter(now):days),{play90:play,...(legs||pool?{legs95:legs||play.map(()=>1),phase:pool?pool.rounds:0}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(year?{days96:days}:{})})
+  return Object.assign(add(w,name,'cup',ids,now?days.filter(now):days),{play90:play,...(legs||pool?{legs95:legs||play.map(()=>1),phase:pool?pool.rounds:0}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(pre?{pre96:pre.play,phase:pre.play.length+pool.rounds,...(pre.split?{split96:1}:{})}:{}),...(year?{days96:days}:{})})
 }
 function merit96(w,n,src,second){
   const d=top90(n),e=src===w.events?w.events.find(e=>e.closed95===d):src?.[d]?.kind==='league'&&src[d].round?src[d]:null
@@ -77418,7 +78041,12 @@ function summer96(c,cup,before){
   }
   for(let k=t.round;k<t.days96.length;k++)w.calendar.push([t.days96[k],i])
 }
-const pool96=(t,k)=>groups84(t).flatMap(ids=>pairs(ids,k))
+const pool96=(t,k)=>{const p=t.pre96?.length||0;return t.round<p?[]:groups84(t).flatMap(ids=>pairs(ids,k-p))}
+function pots96(w,t){
+  const level=id=>leagues[w.divisions.findIndex(ids=>ids.includes(id))]?.[2]??9,n=t.alive.length/t.size
+  const line=t.alive.slice().sort((a,b)=>level(a)-level(b)||w.power[b]-w.power[a]),pots=range(t.size).map(p=>shuffle(w,line.slice(p*n,(p+1)*n)))
+  t.all96=t.ids;t.ids=t.alive=range(n).flatMap(g=>pots.map(pot=>pot[g]))
+}
 function spring95(c,d,running){
   const w=c.world,ids=w.divisions[d],rule=rules90[d],total=yearRounds90(d,ids.length),days=weeks90(total,rule.weeks)
   let t=running?.rule90?.year?running:null
@@ -77464,6 +78092,8 @@ function turn95(c){
   // A career saved before the cups of the continents came meets them here.
   if(guests96('S').some(({id})=>!w.rosters[id]))squads96(c)
   for(const cup of cups90)if(cup.year&&w.divisions.length>top90(cup.need??cup.land)&&!w.events.some(e=>e.name===cup.name&&(e.winner==null||!e.year96))){const t=cup90(w,cup,day=>day>230);if(t){t.year96=2026+c.season;cups++}}
+  // v96: the super cup of a country of the calendar year opens its new year.
+  if(wide90(w))for(const s of supers96)if(s.year&&w.divisions.length>top90(s.land)&&super96(w,s,clubs96(w,s.land,w.events)))cups++
   if(cups)w.calendar.sort((a,b)=>a[0]-b[0])
   w.turn95={season:c.season,...(mine?{me:w.me}:{})}
   if(mine){
@@ -77745,6 +78375,27 @@ function draw27(ids,seed,t={}){
  }
  throw new Error('Nie udało się rozlosować koszyków')
 }
+function six96(ids,seed,t={}){
+ const rng={seed},land=id=>teamData[id][3]
+ let best,least=Infinity
+ for(let retry=0;retry<400&&least;retry++){
+  const pots=range(6).map(p=>shuffle(rng,ids.slice(6*p,6*p+6)))
+  let same=0
+  for(let j=0;j<6;j++)for(let p=0;p<6;p++){
+   for(let q=p+1;q<6;q++)if(land(pots[p][j])===land(pots[q][j]))same++
+   if(j<3&&land(pots[p][j])===land(pots[p][j+3]))same++
+  }
+  if(same<least){least=same;best=pots}
+ }
+ // Five rounds of pot against pot, as a league of six, and one inside the pots. Half of the numbers have the grounds turned round.
+ const days=range(5).map(r=>[[5,r],[(r+1)%5,(r+4)%5],[(r+2)%5,(r+3)%5]].flatMap(([a,b])=>{
+  const host=a===5?b>1:(b-a+5)%5<3
+  return range(6).map(j=>(host===j<3?[a,b]:[b,a]).map(p=>best[p][j]))
+ }))
+ days.push(range(6).flatMap(p=>range(3).map(j=>([1,1,0,0,0,1][p]?[j+3,j]:[j,j+3]).map(k=>best[p][k]))))
+ t.pots27=best.map(p=>p.slice())
+ return shuffle(rng,days)
+}
 function bracket27(w,t,sorted){
  // Pair 1/2 faces 15/16 or 17/18, 3/4 faces 13/14 or 19/20, etc.
  const seeds=range(12).flatMap(i=>shuffle(w,sorted.slice(2*i,2*i+2)))
@@ -77775,6 +78426,11 @@ function schedule(c,t){
   if(t.kind==='league')return leaguePairs90(t,t.round)
   if(t.bar90?.pool&&!t.ids.length)seat96(w,t)
   if(t.walk96)return []
+  if(t.pre96?.length>t.round){
+    const n=t.pre96[t.round]
+    if(!t.split96&&t.drawn96!==t.round){t.alive=shuffle(w,t.alive.slice(0,n)).concat(t.alive.slice(n));t.drawn96=t.round}
+    return range(n/2).map(i=>t.alive.slice(2*i,2*i+2))
+  }
   if(t.pool96&&t.round<t.phase)return pool96(t,t.round)
   // v95: the return of a tie in a cup.
   if(t.legs95&&t.first)return t.first.map(([a,b])=>[b,a])
@@ -77791,8 +78447,8 @@ function schedule(c,t){
     // Audit B1, A5: the cups of the continents and a cup with one ladder (fixed) are drawn once: after that
     // the winners of neighbours meet. In the north the clubs that rested are set against winners of the first round.
     if(t.drawn90!==step){
-      const once=t.cont96||cups90.find(x=>x.name===t.name)?.fixed
-      if(t.cont96===3){}
+      const once=t.cont96||t.super96||cups90.find(x=>x.name===t.name)?.fixed
+      if(t.cont96===3||t.super96){}
       else if(!once||!step)t.alive=shuffle(w,t.alive.slice(0,n)).concat(t.alive.slice(n))
       else if(t.byes96&&step===1){
         const m=t.play90[0]/2,won=t.alive.slice(0,m),rest=t.alive.slice(m,n),ties=rest.map((id,i)=>[won[i],id]).concat(range((m-rest.length)/2).map(i=>won.slice(rest.length+2*i,rest.length+2*i+2)))
@@ -77833,9 +78489,13 @@ function schedule(c,t){
     const line=(a,b)=>{const x=rank(a),y=rank(b),i=x.findIndex((v,i)=>v!==y[i]);return i<0?0:x[i]-y[i]}
     const better=(a,b)=>line(a,b)*(legs>1?-1:1)
     // seed: from the second step on the best club left meets the weakest one.
-    if(t.bar90.seed&&step&&t.seeded96!==step){
-      const n=play[step],best=t.alive.slice(0,n).sort(line)
-      t.alive=range(n/2).flatMap(i=>[best[i],best[n-1-i]]).concat(t.alive.slice(n));t.seeded96=step
+    // v96: order puts the clubs of a step in their places of the bracket (winners first, then who comes in);
+    // a number in seed is the size of the groups in which the best meets the weakest.
+    const {seed,order:places}=t.bar90,size=Array.isArray(seed)?seed[step]:seed&&step?play[step]:0
+    if((size||places?.[step])&&t.seeded96!==step){
+      const n=play[step],now=places?.[step]?places[step].map(i=>t.alive[i]):t.alive.slice(0,n)
+      const set=size?range(n/size).flatMap(g=>{const best=now.slice(g*size,g*size+size).sort(line);return range(size/2).flatMap(i=>[best[i],best[size-1-i]])}):now
+      t.alive=set.concat(places?.[step]?t.alive.filter((_,i)=>!places[step].includes(i)):t.alive.slice(n));t.seeded96=step
     }
     return range(play[step]/2).map(i=>t.alive.slice(2*i,2*i+2).sort(better))
   }
@@ -77897,6 +78557,12 @@ function seat90(w,t,[l,place,kind,arg]){
     return kind==='l'&&other&&!other.walk96?other.ids.find(id=>id!==other.winner):year[place-1]
   }
   const table=title?order(view):final96(e)
+  // v96: the clubs with a ticket for Europe (the first of the table and the cup winner) stand aside.
+  if(bar.past!=null){
+    const cup=w.events.find(e=>e.name==='Puchar kraju · '+lands[leagues[l][1]])?.winner,hold=[...new Set([...table.slice(0,bar.past),cup,...table])].filter(id=>id!=null).slice(0,bar.past+1)
+    const rest=table.filter(id=>!hold.includes(id)&&!reserve90(id))
+    return kind==='p'?rest[place-1]:rest.find(id=>table.indexOf(id)>=place-1)
+  }
   // v95: the club that already has its place in Europe from the cup leaves this one to the next.
   if(t.bar90.prize==='euro'&&place===3&&table.slice(0,3).includes(w.events.find(e=>e.name==='Puchar kraju · '+lands[leagues[l][1]])?.winner))return table[3]
   return (l===t.upper||t.bar90.prize==='down'?table:able95(w,l,table))[place-1]
@@ -77951,13 +78617,16 @@ const pause95=(w,d)=>{const days=(w.calendar||[]).filter(([,i])=>i===d).map(x=>x
 const bar90=(t,step=step90(t).step)=>{
   const {play}=t.bar90
   if(t.bar90.prize==='title')return {2:'Finał',4:'Półfinał',8:'Ćwierćfinał'}[play[step]]||'1/'+play[step]/2+' finału'
-  if(t.bar90.prize==='euro')return step?'O Puchar Odkrywców':'Pierwsza runda baraży'
+  if(t.bar90.prize==='euro')return step||play.length===1?'O Puchar Odkrywców':'Pierwsza runda baraży'
   if(play.length===1)return t.bar90.prize==='tie'?'O utrzymanie lub awans':t.bar90.prize==='up'?'O awans':'O utrzymanie'
   return ['Finał baraży','Półfinał baraży',play[step]===2?'Pierwsza runda baraży':'Ćwierćfinał baraży'][play.length-1-step]||'Pierwsza runda baraży'
 }
 function ladder90(t){
   const play=t.bar90?.play||t.play90||(t.kind==='playoff'?t.four?[4,2]:[2]:[]),list=[]
   let at=t.games96||0,left=t.cross96?play[0]*1.5:t.pool96?play[0]:t.ids.length
+  // v96: the rounds before the groups.
+  let before=0
+  t.pre96?.forEach((n,k)=>{const games=t.games.slice(before,before+=n/2),now=games.length?games:k===t.round&&t.pairs||[];if(now.length)list.unshift([k?'Runda '+(k+1):'Runda wstępna',now,games,undefined])})
   if(t.pool96&&t.round<t.phase)return list
   if(!play.length)for(let n=left;n>1;n-=play.at(-1)/2)play.push(2*(n-2**Math.floor(Math.log2(n-1))))
   play.forEach((n,step)=>{
@@ -77986,7 +78655,7 @@ function upcoming(c){
   const [date,i]=w.calendar[0],t=w.events[i],national=['national','qual'].includes(t.kind)
   const me=national?w.nation:w.me
   const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
-  const stage=t.bar90&&!(t.pool96&&t.round<t.phase)?bar90(t):t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
+  const stage=t.bar90&&!(t.pool96&&t.round<t.phase)?bar90(t):t.pre96?.length>t.round?t.round?'Runda '+(t.round+1):'Runda wstępna':t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1-(t.pre96?.length||0)):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
   const leg=t.round>=t.phase&&two83(t)?(t.first?' · rewanż':' · pierwszy mecz'):''
   return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me),...(nobody90(t)?{neutral88:true}:hosted90(t)?{hosted90:true}:{})}
 }
@@ -78104,7 +78773,7 @@ function resolve(c,r){
   const w=c.world,{t,me,national,stage}=upcoming(c)
   // Stage 3: play-offs with one club on both seats have no match on their days.
   if(t.walk96){delete t.pairs;w.calendar.shift();return}
-  const group=t.round<t.phase,league=t.kind==='league'
+  const group=t.round<t.phase&&!(t.pre96?.length>t.round),league=t.kind==='league'
   const firstLeg=firstLeg83(t)
   const winners=[]
   t.scorers=[]
@@ -78208,6 +78877,7 @@ function resolve(c,r){
     }
     if(t.first&&t.legs83)t.legs83--
     delete t.first
+    if(t.pre96?.length===t.round)pots96(w,t)
     if(t.alive.length===1&&t.kind!=='qual'){
       t.winner=t.alive[0]
       if(t.bar90?.prize==='title')crown96(c,t,r)
@@ -78650,7 +79320,8 @@ function year95(w){
 }
 function places95(w){
   const list=ranking95(w),places=[]
-  list.forEach((n,k)=>places[n]=[k<4?4:k<5?3:k<6?2:k<9?1:0,k<6?2:k<17?1:0,k<6?1:k<9?2:1,k<4?0:1])
+  // v96: the real list of 2027: two clubs in the second cup down to the tenth country, two qualifiers from the tenth to the twelfth.
+  list.forEach((n,k)=>places[n]=real96?[k<4?4:k<5?3:k<6?2:k<9?1:0,k<10?2:k<17?1:0,k<10?1:k<17?2:3,k<4?0:k>8&&k<12?2:1]:[k<4?4:k<5?3:k<6?2:k<9?1:0,k<6?2:k<17?1:0,k<6?1:k<9?2:1,k<4?0:1])
   list.slice(0,9).sort((a,b)=>(w.year95?.[b]??0)-(w.year95?.[a]??0)||list.indexOf(a)-list.indexOf(b)).slice(0,2).forEach(n=>places[n][0]++)
   return places
 }
@@ -78662,12 +79333,14 @@ function europe95(w,top){
   // The clubs of countries without a league, in the order of this summer.
   const abroad=europe.flatMap(([,ids])=>ids).filter(id=>!isClub90(id,w)).map(id=>[id,w.power[id]+rand(w)*8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
   for(const n of list)for(const id of from(table[n],places[n][0]))put(0,id)
-  for(const id of from(abroad,3))put(0,id)
+  const real=real96
+  for(const id of from(abroad,real?2:3))put(0,id)
   const seats=[[],[]]
-  for(const n of list)if(places[n][3]){const id=from(table[n],1)[0];seats[list.indexOf(n)>8?0:1].push(id);taken.add(id)}
+  // v96: a second qualifier of a country is its runner-up, on the path of the leagues.
+  for(const n of list)for(let q=0;q<places[n][3];q++){const id=from(table[n],1)[0];seats[list.indexOf(n)>8&&!q?0:1].push(id);taken.add(id)}
   for(const id of from(abroad,99)){
     if(seats[0].length<12&&!seats[0].some(x=>teamData[x][3]===teamData[id][3]))seats[0].push(id)
-    else if(seats[1].length<6)seats[1].push(id)
+    else if(seats[1].length<(real?8:6))seats[1].push(id)
     else continue
     taken.add(id)
   }
@@ -78686,13 +79359,15 @@ function europe95(w,top){
   out.forEach(id=>put(2,id))
   for(const ids of [strong.slice(0,4).concat(through),seats[1]]){const [won,lost]=play(ids);won.forEach(id=>put(0,id));lost.forEach(id=>put(1,id))}
   for(const n of list)for(const id of from([cup(n),...table[n]],places[n][1]))put(1,id)
-  for(const id of from(abroad,6))put(1,id)
+  for(const id of from(abroad,real?1:6))put(1,id)
   // The last country of the ranking has its cup winner in the third cup.
-  for(const n of list)for(const id of from(places[n][1]?table[n]:[cup(n),...table[n]],places[n][2]))put(2,id)
+  // v96: the winner of the play-off for Europe has one of his country's places; in England the winner of the league cup has it.
+  const euro=n=>real?w.events.find(e=>e.bar90?.prize==='euro'&&leagues[e.d][1]===n&&e.winner!=null&&!e.walk96)?.winner??w.events.find(e=>e.kind==='cup'&&e.name==='Puchar ligi · '+lands[n]&&lands[n]==='Anglia')?.winner:null
+  for(const n of list)for(const id of from([euro(n),...(places[n][1]?table[n]:[cup(n),...table[n]])],places[n][2]))put(2,id)
   // v95: the winner of the play-off for Europe, unless the table has given him a place already.
-  const more=w.events.filter(e=>e.bar90?.prize==='euro'&&e.winner!=null&&!taken.has(e.winner))
+  const more=real?[]:w.events.filter(e=>e.bar90?.prize==='euro'&&e.winner!=null&&!taken.has(e.winner))
   for(const e of more)put(2,e.winner)
-  for(const id of from(abroad,11-more.length))put(2,id)
+  for(const id of from(abroad,(real?5:11)-more.length))put(2,id)
   return holders95(w,pools)
 }
 function europeStatus27(c,id){
@@ -78782,6 +79457,7 @@ function finish(c){
     const own=w.quali95.indexOf(w.me)
     if(own>=0)c.log.push('Eliminacje do Ligi Elity · '+['Twój klub wszedł do Ligi Elity','Zagracie w Pucharze Kontynentu','Zagracie w Pucharze Odkrywców'][w.entries.findIndex(ids=>ids.includes(w.me))])
     w.super95=w.events.filter(t=>t.kind==='world').slice(0,2).map(t=>t.winner)
+    if(supers96.length)w.super96=Object.fromEntries(supers96.filter(s=>!s.year&&w.divisions.length>top90(s.land)).map(s=>[s.land,clubs96(w,s.land,w.events)]))
   }
   // The leagues of nations play every second year, so a season without them changes nothing.
   ladder84(w,tools83)
@@ -79013,7 +79689,7 @@ function advance(c){
   return true
 }
 
-return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,half96,year96,final96,avg96,down96,now96,crowns96,target22,pool96,lines95,leaguePairs90,draw27,groupPairs83,firstLeg83,bars95,camp83,parts96,part95,place95,pause95,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,near96,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,ranking95,places95,europeStatus27,objective22,groups90,labels96,tools40,simulateAbsence,complete,advance}
+return {nationalStart,nations,teamData,academy,team,country90,seasonLabel,overall,starProgress,starRating,form27,call62,selection,reputation,value,startWorld,firstPower48,strength31,division,title,info,pairs,half96,year96,final96,avg96,down96,now96,crowns96,target22,pool96,lines95,leaguePairs90,draw27,six96,groupPairs83,firstLeg83,bars95,camp83,parts96,part95,place95,pause95,bar90,ladder90,bye90,upcoming,stage88,replan88,person63,athlete,leaders,major33,ballon33,book91,combined,weights90,standings,moves90,zones90,scouting31,near96,watchers31,openLate49,promise80,prime80,requestMove,account,recordFee,variable22,loyalty26,leverage31,talkChance31,talk31,split31,package31,market88,worthOf88,price88,records63,accept,places22,europe22,ranking95,places95,europeStatus27,objective22,groups90,labels96,tools40,simulateAbsence,complete,advance}
 })();
 modules.last63=(()=>{
 const {hash31} = modules.transfers31;
@@ -86865,7 +87541,7 @@ function refreshBoards(){
   const extra=i-w.events.length,e=w.events[i],d=e?.closed95??i
   const k=metric+1
   const help=root.querySelector('.leagueHelp27')
-  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
+  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d,e)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||e?.year96||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
@@ -86884,7 +87560,7 @@ function refreshBoards(){
       ahead93=ahead63Panel()
       ours=(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
-    const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
+    const groups=e.group&&!(e.pre96?.length>e.round)?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     // Stage 3D: the places of a country in the cups of its continent go by the table of the whole year.
     const zone=e.kind==='league'&&leagues[d][2]===1?zone96(leagues[d][1]):null,code=zone&&code90(leagues[d][1])
     const conts=zone?cups90.filter(x=>x.zone===zone&&x.places?.[code]).sort((a,b)=>a.tier-b.tier):[],cont=new Map()
@@ -86895,7 +87571,7 @@ function refreshBoards(){
     if(knock){
       const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!cup.year&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
-        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
+        e.name==='Superpuchar Elity'?europe95.super[1]:e.super96?europe95.own[e.play90.length-1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
@@ -86904,7 +87580,7 @@ function refreshBoards(){
     if(e.kind==='league'&&e.rule90?.halves){const names=labels96(d);(e.crown96||[]).forEach((id,h)=>{if(id!=null&&names[h])html+=row(names[h],team(id))})}
     if(knock)html+=ladder90(e).map(([name,pairs,games,first],j)=>'<details'+(!j&&pairs.length<9?' open':'')+'><summary>'+name+'</summary>'+ties27(w,pairs,games,first)+'</details>').join('')
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
-    if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
+    if(e.group&&!e.friendly83&&!(e.pre96?.length>e.round)||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
       const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,d,order):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
@@ -86921,11 +87597,11 @@ function refreshBoards(){
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
-      const text=ruleText90(d),old=leagues[d][1]<6,wide=wide90(w)
+      const text=ruleText90(d,e),old=leagues[d][1]<6,wide=wide90(w)
       // Stage 3: the cups of Europe are for Europe. The Americas get their own with their continental cups.
       if(leagues[d][2]===1&&!zone96(leagues[d][1])){
         const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
-        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
+        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,...(way>1?[europe95.second]:[]),europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
       if(zone)html+='<div class="paper">'+conts.map(x=>row(x.name.split(' · ')[0],x.places[code]+' '+form55(x.places[code],'miejsce','miejsca','miejsc'))).join('')+'<p>'+america95[code].join(' ')+'</p></div>'
       const four=w.events.some(t=>t.four&&t.d===d)

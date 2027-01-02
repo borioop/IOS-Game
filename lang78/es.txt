@@ -7277,3 +7277,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prima ac
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
 Premia zdobyta|Prima ganada
 Premia utracona|Prima perdida
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Los puestos 3–6 juegan el play-off a partido único en casa del mejor clasificado y el ganador también asciende.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|A igualdad de puntos decide primero el enfrentamiento directo y solo después la diferencia de goles.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Los dos primeros ascienden y los tres últimos descienden.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Los puestos 3–6 juegan el play-off y el ganador también asciende.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Las semifinales son a ida y vuelta y la final, a partido único en campo neutral.
+W barażach gra sześć klubów.|En el play-off participan seis clubes.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|El quinto juega a partido único contra el octavo y el sexto contra el séptimo.
+W półfinałach czekają trzeci i czwarty klub.|En semifinales esperan el tercero y el cuarto.
+Zwycięzca finału też awansuje.|El ganador de la final también asciende.
+Zwycięzca grupy awansuje.|El campeón de grupo asciende.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Los puestos 2–5 de ambos grupos se cruzan en el play-off, a ida y vuelta.
+Dwóch zwycięzców też awansuje.|Los dos ganadores también ascienden.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Cada eliminatoria es a ida y vuelta y, si acaba igualada, pasa el mejor clasificado.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Un total de 28 clubes de los tres grupos se juega en el play-off la cuarta plaza de ascenso.
+Zwycięzca baraży też awansuje.|El ganador del play-off también asciende.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Las semifinales y la final son a ida y vuelta y, si la eliminatoria acaba igualada, pasa el mejor clasificado.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|Los clubes 16.º y 17.º se juegan la permanencia a ida y vuelta, y el perdedor también desciende.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|El tercero se juega el ascenso a ida y vuelta contra el 16.º de segunda.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Los puestos 3–6 juegan el play-off a partido único y el ganador se mide a ida y vuelta al 16.º de segunda.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|El cuarto juega a partido único contra el quinto y el ganador, a partido único contra el tercero.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|El que sobrevive se mide a ida y vuelta al 16.º de primera.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del play-off de la categoría inferior.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Los puestos 3–8 juegan el play-off y en semifinales se les une el 16.º de primera.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|La primera ronda del play-off es a partido único, después se juega a ida y vuelta y la final es a partido único en campo neutral.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|A igualdad de puntos decide primero el número de victorias y solo después la diferencia de goles.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|El quinto juega a partido único contra el sexto, el ganador contra el cuarto y después contra el tercero.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|El que sobrevive se mide a ida y vuelta al 14.º de primera.
+W półfinałach baraży pary grają mecz i rewanż.|Las semifinales del play-off son a ida y vuelta.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|La final y el partido contra el equipo de primera son a partido único en campo neutral.
+Superpuchar|Supercopa
+Superpuchar jest wasz|La supercopa es vuestra
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|El campeón de liga juega a partido único contra el campeón de copa.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Si un club ganó los dos títulos, su rival es el subcampeón de liga.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|La supercopa la juegan cuatro clubes: el campeón y el subcampeón de liga, el campeón de copa y el finalista.
+Półfinały i finał to pojedyncze mecze.|Las semifinales y la final son a partido único.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Los cuatro mejores clubes sin plaza europea juegan un play-off a partido único en campo del mejor clasificado.
+Zwycięzca zagra w Pucharze Odkrywców.|El ganador jugará la Copa de los Descubridores.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|El ganador del grupo de descenso juega un partido contra un club del grupo por el título.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|El ganador se mide a doble partido con el mejor club sin plaza europea por la Copa de los Descubridores.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|El mejor club del grupo por el título sin plaza europea juega en casa un partido contra el ganador del grupo de descenso por la Copa de los Descubridores.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|En la primera ronda los clubes de la liga inferior reciben a los de las dos primeras ligas.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Después 32 clubes juegan en ocho grupos de cuatro, y los campeones de grupo pasan a cuartos de final.
+Kluby z niższych lig grają trzy rundy wstępne.|Los clubes de las ligas inferiores juegan tres rondas previas.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Los clubes de la primera liga entran en la copa en la fase de grupos.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|La fase de grupos tiene cuatro grupos de seis clubes, y cada club juega tres partidos.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Los dos mejores clubes de cada grupo juegan los cuartos de final.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Las semifinales y la final de la copa se juegan en el mismo estadio de Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|El antepenúltimo se juega la permanencia en el play-off con los clubes de la segunda liga.
+Wchodzi do nich w półfinale.|Entra en las semifinales.
+Wicemistrz też walczy latem o Ligę Elity.|El subcampeón también pelea en verano por la Liga Élite.

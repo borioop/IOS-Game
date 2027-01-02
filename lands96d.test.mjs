@@ -204,7 +204,7 @@ careers.forEach(([code,seed,plays],i)=>{
 // the spring. The career is saved before the first match, read again and played on: quarter-final, semi-final, final.
 if(part===1)test('C1: a career saved in the summer with its club in a running cup goes on to the letter',()=>{
  let found=null
- try{play(g,{seed:2,origin:land('US'),nationality:3,seasons:3,style:'stay'},(name,c)=>{if(name==='match'&&c.season===3){found=JSON.parse(json(c));throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
+ try{play(g,{seed:2,origin:land('US'),nationality:3,seasons:3,style:'stay'},(name,c)=>{if((name==='season'||name==='match')&&c.season===3){found=JSON.parse(json(c));throw new Error('stop')}})}catch(e){if(e.message!=='stop')throw e}
  const text=json(found),open=found.world.events.filter(e=>e.year96&&e.winner==null&&!e.cont96),me=found.world.me
  assert.deepEqual(open.map(e=>e.name),over.map(x=>x.name));assert.ok(open.every(e=>e.year96===2028&&e.round===spring(cup(e.name))))
  assert.ok(open.find(e=>e.name===US).alive.includes(me),'the club is still in the cup')

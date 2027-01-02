@@ -193,6 +193,7 @@ function tableOf(ids,all,late){
  if(late)for(const id of late.keys())if(!table[id])table[id]=row(zero)
  return table
 }
+const before=(e,count)=>Array.isArray(e.pre96)&&e.group?Math.min(count,e.pre96.reduce((sum,n)=>sum+n/2,0)):0
 const sameTable=(a,b)=>{
  const keys=Object.keys(a)
  return keys.length===Object.keys(b).length&&keys.every(k=>Array.isArray(b[k])&&a[k].length===b[k].length&&a[k].every((v,i)=>v===(b[k][i]??null)))
@@ -225,7 +226,9 @@ function writeEvent(o,e,rosters,season){
  // A table that does not follow from the results stays as it is.
  const all=tally(games,games.length),rows=Object.values(e.table)
  const n=e.group?rows.reduce((sum,l)=>sum+(l?.[4]||0)+(l?.[5]||0)+(l?.[6]||0),0)/2:games.length
- const follows=Number.isInteger(n)&&n<=games.length&&sameTable(tableOf(e.ids,n===games.length?all:tally(games,n),n===games.length?null:all),e.table)
+ // v96: a cup with rounds before its groups: the table counts the games after them.
+ const skip=before(e,games.length)
+ const follows=Number.isInteger(n)&&skip+n<=games.length&&sameTable(skip?tableOf(e.ids,tally(games.slice(skip),n),all):tableOf(e.ids,n===games.length?all:tally(games,n),n===games.length?null:all),e.table)
  put(o.counted,follows?n+1:0)
  // The lines of the players: the clubs in the order of their first match.
  const order=[...all.keys()],place=new Map(order.map((id,i)=>[id,i])),lines=Object.values(stats)
@@ -271,7 +274,8 @@ function readEvent(r,cache,e,rosters,season){
  }
  e.games=games
  const all=tally(games,count),n=r.counted()-1
- if(n>=0)e.table=tableOf(e.ids,n===count?all:tally(games,n),n===count?null:all)
+ const skip=before(e,count)
+ if(n>=0)e.table=skip?tableOf(e.ids,tally(games.slice(skip),n),all):tableOf(e.ids,n===count?all:tally(games,n),n===count?null:all)
  const order=[...all.keys()],stats=e.stats={}
  let next=0
  const [runs,places,keys]=named(r,cache,rosters,season,code=>order[(next=code||next+1)-1])

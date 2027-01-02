@@ -7240,6 +7240,56 @@ Prima activa. La conservas hasta que alguien baje de 90 pts.
 La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
 Prima ganada
 Prima perdida
+Los puestos 3–6 juegan el play-off a partido único en casa del mejor clasificado y el ganador también asciende.
+A igualdad de puntos decide primero el enfrentamiento directo y solo después la diferencia de goles.
+Los dos primeros ascienden y los tres últimos descienden.
+Los puestos 3–6 juegan el play-off y el ganador también asciende.
+Las semifinales son a ida y vuelta y la final, a partido único en campo neutral.
+En el play-off participan seis clubes.
+El quinto juega a partido único contra el octavo y el sexto contra el séptimo.
+En semifinales esperan el tercero y el cuarto.
+El ganador de la final también asciende.
+El campeón de grupo asciende.
+Los puestos 2–5 de ambos grupos se cruzan en el play-off, a ida y vuelta.
+Los dos ganadores también ascienden.
+Cada eliminatoria es a ida y vuelta y, si acaba igualada, pasa el mejor clasificado.
+Un total de 28 clubes de los tres grupos se juega en el play-off la cuarta plaza de ascenso.
+El ganador del play-off también asciende.
+Las semifinales y la final son a ida y vuelta y, si la eliminatoria acaba igualada, pasa el mejor clasificado.
+Los clubes 16.º y 17.º se juegan la permanencia a ida y vuelta, y el perdedor también desciende.
+El tercero se juega el ascenso a ida y vuelta contra el 16.º de segunda.
+Los puestos 3–6 juegan el play-off a partido único y el ganador se mide a ida y vuelta al 16.º de segunda.
+El cuarto juega a partido único contra el quinto y el ganador, a partido único contra el tercero.
+El que sobrevive se mide a ida y vuelta al 16.º de primera.
+El antepenúltimo se juega la permanencia a ida y vuelta contra el ganador del play-off de la categoría inferior.
+Los puestos 3–8 juegan el play-off y en semifinales se les une el 16.º de primera.
+La primera ronda del play-off es a partido único, después se juega a ida y vuelta y la final es a partido único en campo neutral.
+A igualdad de puntos decide primero el número de victorias y solo después la diferencia de goles.
+El quinto juega a partido único contra el sexto, el ganador contra el cuarto y después contra el tercero.
+El que sobrevive se mide a ida y vuelta al 14.º de primera.
+Las semifinales del play-off son a ida y vuelta.
+La final y el partido contra el equipo de primera son a partido único en campo neutral.
+Supercopa
+La supercopa es vuestra
+El campeón de liga juega a partido único contra el campeón de copa.
+Si un club ganó los dos títulos, su rival es el subcampeón de liga.
+La supercopa la juegan cuatro clubes: el campeón y el subcampeón de liga, el campeón de copa y el finalista.
+Las semifinales y la final son a partido único.
+Los cuatro mejores clubes sin plaza europea juegan un play-off a partido único en campo del mejor clasificado.
+El ganador jugará la Copa de los Descubridores.
+El ganador del grupo de descenso juega un partido contra un club del grupo por el título.
+El ganador se mide a doble partido con el mejor club sin plaza europea por la Copa de los Descubridores.
+El mejor club del grupo por el título sin plaza europea juega en casa un partido contra el ganador del grupo de descenso por la Copa de los Descubridores.
+En la primera ronda los clubes de la liga inferior reciben a los de las dos primeras ligas.
+Después 32 clubes juegan en ocho grupos de cuatro, y los campeones de grupo pasan a cuartos de final.
+Los clubes de las ligas inferiores juegan tres rondas previas.
+Los clubes de la primera liga entran en la copa en la fase de grupos.
+La fase de grupos tiene cuatro grupos de seis clubes, y cada club juega tres partidos.
+Los dos mejores clubes de cada grupo juegan los cuartos de final.
+Las semifinales y la final de la copa se juegan en el mismo estadio de Glasgow.
+El antepenúltimo se juega la permanencia en el play-off con los clubes de la segunda liga.
+Entra en las semifinales.
+El subcampeón también pelea en verano por la Liga Élite.
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14582,6 +14632,56 @@ Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
 Prêmio conquistado
 Prêmio perdido
+Do 3º ao 6º disputam os play-offs em jogo único na casa do mais bem colocado, e o vencedor também sobe.
+Em caso de igualdade de pontos, decide primeiro o confronto direto e só depois o saldo de gols.
+Os dois primeiros sobem, os três últimos caem.
+Do 3º ao 6º disputam os play-offs, e o vencedor também sobe.
+As semifinais são em ida e volta, e a final é em jogo único em campo neutro.
+Seis clubes disputam os play-offs.
+O quinto enfrenta o oitavo em jogo único, e o sexto, o sétimo.
+O terceiro e o quarto esperam nas semifinais.
+O vencedor da final também sobe.
+O campeão do grupo sobe.
+Do 2º ao 5º dos dois grupos se cruzam nos play-offs, em ida e volta.
+Os dois vencedores também sobem.
+Cada confronto é em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+Ao todo, 28 clubes dos três grupos disputam nos play-offs a quarta vaga na divisão de cima.
+O vencedor dos play-offs também sobe.
+As semifinais e a final são em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+O 16º e o 17º decidem a permanência em ida e volta, e o perdedor também cai.
+O terceiro decide o acesso em ida e volta contra o 16º da segunda divisão.
+Do 3º ao 6º disputam os play-offs em jogo único, e o vencedor enfrenta em ida e volta o 16º da segunda divisão.
+O quarto enfrenta o quinto em jogo único, e o vencedor enfrenta o terceiro em jogo único.
+Quem sobrar enfrenta em ida e volta o 16º da primeira divisão.
+O antepenúltimo decide a permanência em ida e volta contra o vencedor dos play-offs da divisão de baixo.
+Do 3º ao 8º disputam os play-offs, e nas semifinais entra o 16º da primeira divisão.
+A primeira fase dos play-offs é em jogo único, depois os confrontos são em ida e volta, e a final é em jogo único em campo neutro.
+Em caso de igualdade de pontos, decide primeiro o número de vitórias e só depois o saldo de gols.
+O quinto enfrenta o sexto em jogo único, o vencedor pega o quarto e depois o terceiro.
+Quem sobrar enfrenta em ida e volta o 14º da primeira divisão.
+As semifinais dos play-offs são em ida e volta.
+A final e o jogo contra o time da primeira divisão são em jogo único em campo neutro.
+Supercopa
+A supercopa é de vocês
+O campeão nacional enfrenta o campeão da copa em jogo único.
+Se um clube ganhou os dois troféus, o adversário é o vice-campeão.
+Quatro clubes disputam a supercopa: o campeão, o vice-campeão, o campeão da copa e o finalista.
+As semifinais e a final são em jogo único.
+Os quatro melhores clubes sem vaga europeia disputam um play-off em jogo único na casa do mais bem classificado.
+O vencedor jogará a Copa dos Descobridores.
+O vencedor do grupo de rebaixamento joga uma partida contra um clube do grupo do título.
+O vencedor enfrenta em ida e volta o melhor clube sem vaga europeia pela Copa dos Descobridores.
+O melhor clube do grupo do título sem vaga europeia joga em casa uma partida contra o vencedor do grupo de rebaixamento pela Copa dos Descobridores.
+Na primeira fase os clubes da liga inferior recebem os clubes das duas principais ligas.
+Depois 32 clubes jogam em oito grupos de quatro, e os vencedores dos grupos vão às quartas de final.
+Os clubes das ligas inferiores disputam três fases preliminares.
+Os clubes da primeira liga entram na copa na fase de grupos.
+A fase de grupos tem quatro grupos de seis clubes, e cada clube faz três jogos.
+Os dois melhores clubes de cada grupo jogam as quartas de final.
+As semifinais e a final da copa são no mesmo estádio em Glasgow.
+O antepenúltimo disputa a permanência no play-off com os clubes da segunda liga.
+Entra nas semifinais.
+O vice-campeão também briga no verão pela Liga de Elite.
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -21919,6 +22019,56 @@ Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Bonus geholt
 Bonus verloren
+Die Plätze 3–6 spielen Play-offs in je einem Spiel beim besser platzierten Klub, der Sieger steigt ebenfalls auf.
+Bei Punktgleichheit entscheidet zuerst der direkte Vergleich und erst danach die Tordifferenz.
+Die ersten zwei steigen auf, die letzten drei steigen ab.
+Die Plätze 3–6 spielen Play-offs, der Sieger steigt ebenfalls auf.
+Die Halbfinals werden in Hin- und Rückspiel ausgetragen, das Finale ist ein einziges Spiel auf neutralem Platz.
+An den Play-offs nehmen sechs Klubs teil.
+Der Fünfte spielt in einem Spiel gegen den Achten, der Sechste gegen den Siebten.
+Im Halbfinale warten der Dritte und der Vierte.
+Der Sieger des Finales steigt ebenfalls auf.
+Der Gruppensieger steigt auf.
+Die Plätze 2–5 beider Gruppen spielen über Kreuz Play-offs mit Hin- und Rückspiel.
+Die beiden Sieger steigen ebenfalls auf.
+Jede Paarung wird in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+Um den vierten Platz in der höheren Liga spielen 28 Klubs aus den drei Gruppen Play-offs.
+Der Play-off-Sieger steigt ebenfalls auf.
+Halbfinals und Finale werden in Hin- und Rückspiel ausgetragen, bei Gleichstand kommt der besser platzierte Klub weiter.
+Der 16. und der 17. spielen in Hin- und Rückspiel um den Klassenerhalt, der Verlierer steigt ebenfalls ab.
+Der Dritte spielt in Hin- und Rückspiel gegen den 16. der zweiten Liga um den Aufstieg.
+Die Plätze 3–6 spielen Play-offs in je einem Spiel, der Sieger trifft in Hin- und Rückspiel auf den 16. der zweiten Liga.
+Der Vierte spielt in einem Spiel gegen den Fünften, der Sieger in einem Spiel gegen den Dritten.
+Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 16. der ersten Liga.
+Der Drittletzte spielt in Hin- und Rückspiel gegen den Play-off-Sieger der Liga darunter um den Klassenerhalt.
+Die Plätze 3–8 spielen Play-offs, im Halbfinale stößt der 16. der ersten Liga dazu.
+Die erste Play-off-Runde ist ein einziges Spiel, danach gibt es Hin- und Rückspiel, das Finale ist ein einziges Spiel auf neutralem Platz.
+Bei Punktgleichheit entscheidet zuerst die Zahl der Siege und erst danach die Tordifferenz.
+Der Fünfte spielt in einem Spiel gegen den Sechsten, der Sieger gegen den Vierten und dann gegen den Dritten.
+Wer übrig bleibt, trifft in Hin- und Rückspiel auf den 14. der ersten Liga.
+Die Play-off-Halbfinals werden in Hin- und Rückspiel ausgetragen.
+Das Finale und das Spiel gegen den Erstligisten sind einzelne Spiele auf neutralem Platz.
+Supercup
+Der Supercup gehört euch
+Der Meister spielt in einem einzigen Spiel gegen den Pokalsieger.
+Hat ein Klub beide Titel geholt, ist der Vizemeister sein Gegner.
+Im Supercup spielen vier Klubs: der Meister, der Vizemeister, der Pokalsieger und der Pokalfinalist.
+Halbfinals und Finale sind einzelne Spiele.
+Die vier besten Klubs ohne Europapokalplatz spielen Play-offs in je einem Spiel beim besser platzierten Klub.
+Der Sieger spielt im Entdeckerpokal.
+Der Sieger der Abstiegsgruppe spielt ein Spiel gegen einen Klub der Meistergruppe.
+Der Sieger spielt in Hin- und Rückspiel gegen den besten Klub ohne Europapokalplatz um den Entdeckerpokal.
+Der beste Klub der Meistergruppe ohne Europapokalplatz spielt zu Hause ein Spiel gegen den Sieger der Abstiegsgruppe um den Entdeckerpokal.
+In der ersten Runde haben die Klubs der unteren Liga Heimrecht gegen die Klubs der beiden höchsten Ligen.
+Danach spielen 32 Klubs in acht Vierergruppen, die Gruppensieger stehen im Viertelfinale.
+Die Klubs der unteren Ligen spielen drei Vorrunden.
+Die Klubs der höchsten Liga steigen in der Gruppenphase in den Pokal ein.
+Die Gruppenphase hat vier Gruppen mit je sechs Klubs, und jeder Klub bestreitet drei Spiele.
+Die beiden besten Klubs jeder Gruppe spielen im Viertelfinale.
+Halbfinals und Finale des Pokals finden im selben Stadion in Glasgow statt.
+Der Drittletzte spielt in den Play-offs mit den Klubs der zweiten Liga um den Klassenerhalt.
+Er steigt im Halbfinale ein.
+Auch der Vizemeister kämpft im Sommer um die Elite-Liga.
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29269,6 +29419,56 @@ Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
 Prime gagnée
 Prime perdue
+Les places 3–6 disputent les barrages sur un match chez le mieux classé, et le vainqueur monte aussi.
+À égalité de points, ce sont d'abord les confrontations directes qui départagent, puis seulement la différence de buts.
+Les deux premiers montent, les trois derniers descendent.
+Les places 3–6 disputent les barrages, et le vainqueur monte aussi.
+Les demi-finales se jouent en aller-retour, la finale sur un match sur terrain neutre.
+Six clubs disputent les barrages.
+Le cinquième affronte le huitième sur un match, le sixième le septième.
+Le troisième et le quatrième attendent en demi-finales.
+Le vainqueur de la finale monte aussi.
+Le vainqueur du groupe monte.
+Les places 2–5 des deux groupes se croisent en barrages, en aller-retour.
+Les deux vainqueurs montent aussi.
+Chaque confrontation se joue en aller-retour et, en cas d'égalité, le mieux classé passe.
+Au total, 28 clubs des trois groupes se disputent en barrages la quatrième place à l'étage supérieur.
+Le vainqueur des barrages monte aussi.
+Les demi-finales et la finale se jouent en aller-retour et, en cas d'égalité, le mieux classé passe.
+Le 16e et le 17e jouent le maintien en aller-retour, et le perdant descend aussi.
+Le troisième joue la montée en aller-retour contre le 16e de deuxième division.
+Les places 3–6 disputent les barrages sur un match, et le vainqueur affronte en aller-retour le 16e de deuxième division.
+Le quatrième affronte le cinquième sur un match, et le vainqueur le troisième sur un match.
+Le dernier en lice affronte en aller-retour le 16e de première division.
+L'antépénultième joue le maintien en aller-retour contre le vainqueur des barrages de la division inférieure.
+Les places 3–8 disputent les barrages, et le 16e de première division les rejoint en demi-finales.
+Le premier tour des barrages se joue sur un match, puis en aller-retour, et la finale sur un match sur terrain neutre.
+À égalité de points, c'est d'abord le nombre de victoires qui départage, puis seulement la différence de buts.
+Le cinquième affronte le sixième sur un match, le vainqueur le quatrième puis le troisième.
+Le dernier en lice affronte en aller-retour le 14e de première division.
+Les demi-finales des barrages se jouent en aller-retour.
+La finale et le match contre le club de première division se jouent sur un match sur terrain neutre.
+Supercoupe
+La supercoupe est à vous
+Le champion affronte le vainqueur de la coupe sur un match.
+Si un club a remporté les deux trophées, il affronte le vice-champion.
+Quatre clubs disputent la supercoupe : le champion, son dauphin, le vainqueur de la coupe et le finaliste.
+Les demi-finales et la finale se jouent sur un match.
+Les quatre meilleurs clubs sans place européenne disputent des barrages sur un match chez le mieux classé.
+Le vainqueur jouera la Coupe des Découvreurs.
+Le vainqueur du groupe de relégation joue un match contre un club du groupe pour le titre.
+Le vainqueur affronte en aller-retour le meilleur club sans place européenne pour la Coupe des Découvreurs.
+Le meilleur club du groupe pour le titre sans place européenne joue à domicile un match contre le vainqueur du groupe de relégation pour la Coupe des Découvreurs.
+Au premier tour, les clubs de la division inférieure reçoivent ceux des deux premières divisions.
+Ensuite, 32 clubs jouent en huit groupes de quatre, et les vainqueurs de groupe vont en quarts de finale.
+Les clubs des divisions inférieures disputent trois tours préliminaires.
+Les clubs de première division entrent en coupe en phase de groupes.
+La phase de groupes compte quatre groupes de six clubs, et chaque club joue trois matchs.
+Les deux meilleurs clubs de chaque groupe jouent les quarts de finale.
+Les demi-finales et la finale de la coupe se jouent dans le même stade à Glasgow.
+L'antépénultième joue son maintien dans les barrages avec les clubs de deuxième division.
+Il entre en demi-finales.
+Le vice-champion se bat aussi l'été pour la Ligue Élite.
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36627,6 +36827,56 @@ Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
 Premio ottenuto
 Premio perso
+Le posizioni 3–6 giocano i play-off in gara unica in casa della meglio piazzata e la vincitrice sale anch'essa.
+A parità di punti decidono prima gli scontri diretti e solo dopo la differenza reti.
+Le prime due salgono, le ultime tre retrocedono.
+Le posizioni 3–6 giocano i play-off e la vincitrice sale anch'essa.
+Le semifinali sono in andata e ritorno, la finale è in gara unica in campo neutro.
+Ai play-off partecipano sei squadre.
+La quinta affronta l'ottava in gara unica, la sesta la settima.
+In semifinale attendono la terza e la quarta.
+La vincitrice della finale sale anch'essa.
+La vincitrice del girone sale.
+Le posizioni 2–5 dei due gironi si incrociano nei play-off, andata e ritorno.
+Le due vincitrici salgono anch'esse.
+Ogni sfida è in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+Per il quarto posto nella serie superiore giocano i play-off 28 squadre dei tre gironi.
+La vincitrice dei play-off sale anch'essa.
+Semifinali e finale sono in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+La 16ª e la 17ª si giocano la salvezza in andata e ritorno e la perdente retrocede anch'essa.
+La terza si gioca la promozione in andata e ritorno contro la 16ª della seconda serie.
+Le posizioni 3–6 giocano i play-off in gara unica e la vincitrice affronta in andata e ritorno la 16ª della seconda serie.
+La quarta affronta la quinta in gara unica e la vincitrice affronta la terza in gara unica.
+Chi resta in corsa affronta in andata e ritorno la 16ª della massima serie.
+La terzultima si gioca la salvezza in andata e ritorno contro la vincitrice dei play-off della serie inferiore.
+Le posizioni 3–8 giocano i play-off e in semifinale si aggiunge la 16ª della massima serie.
+Il primo turno dei play-off è in gara unica, poi si gioca in andata e ritorno e la finale è in gara unica in campo neutro.
+A parità di punti decide prima il numero di vittorie e solo dopo la differenza reti.
+La quinta affronta la sesta in gara unica, la vincitrice la quarta e poi la terza.
+Chi resta in corsa affronta in andata e ritorno la 14ª della massima serie.
+Le semifinali dei play-off sono in andata e ritorno.
+La finale e la gara contro la squadra della massima serie sono in gara unica in campo neutro.
+Supercoppa
+La supercoppa è vostra
+La squadra campione affronta in gara unica la vincitrice della coppa nazionale.
+Se una squadra ha vinto entrambi i trofei, affronta la seconda del campionato.
+La supercoppa si gioca tra quattro squadre: la campione, la seconda del campionato, la vincitrice della coppa e la finalista.
+Semifinali e finale sono in gara unica.
+Le quattro migliori squadre senza posto in Europa giocano i play-off in gara unica in casa della meglio piazzata.
+La vincitrice giocherà la Coppa degli Esploratori.
+La vincitrice del girone retrocessione gioca una gara contro una squadra del girone scudetto.
+La vincitrice affronta in andata e ritorno la migliore squadra senza posto in Europa per la Coppa degli Esploratori.
+La migliore squadra del girone scudetto senza posto in Europa gioca in casa una gara contro la vincitrice del girone retrocessione per la Coppa degli Esploratori.
+Al primo turno le squadre della serie inferiore ospitano quelle delle due serie maggiori.
+Poi 32 squadre giocano in otto gironi da quattro, e le vincitrici dei gironi vanno ai quarti di finale.
+Le squadre delle serie inferiori giocano tre turni preliminari.
+Le squadre della massima serie entrano in coppa dalla fase a gironi.
+La fase a gironi ha quattro gironi da sei squadre, e ogni squadra gioca tre gare.
+Le due migliori squadre di ogni girone giocano i quarti di finale.
+Semifinali e finale della coppa si giocano nello stesso stadio di Glasgow.
+La terzultima si gioca la salvezza nei play-off con le squadre della seconda serie.
+Entra in semifinale.
+Anche la seconda classificata lotta in estate per la Lega Élite.
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -43965,6 +44215,56 @@ Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
 Bonus verdiend
 Bonus kwijt
+De nummers 3–6 spelen play-offs over één duel bij de hoogst geëindigde club en de winnaar promoveert ook.
+Bij een gelijk puntenaantal beslist eerst het onderling resultaat en pas daarna het doelsaldo.
+De bovenste twee promoveren, de onderste drie degraderen.
+De nummers 3–6 spelen play-offs en de winnaar promoveert ook.
+De halve finales gaan over twee duels, de finale is één wedstrijd op neutraal terrein.
+Zes clubs spelen de play-offs.
+De nummer vijf speelt één duel tegen de nummer acht, de nummer zes tegen de nummer zeven.
+In de halve finales wachten de nummers drie en vier.
+De winnaar van de finale promoveert ook.
+De groepswinnaar promoveert.
+De nummers 2–5 van beide groepen spelen kruislings play-offs over twee duels.
+De twee winnaars promoveren ook.
+Elk duel gaat over twee wedstrijden en bij een gelijke stand gaat de hoogst geëindigde club door.
+Om de vierde plek op het hogere niveau spelen 28 clubs uit de drie groepen play-offs.
+De winnaar van de play-offs promoveert ook.
+De halve finales en de finale gaan over twee duels en bij een gelijke stand gaat de hoogst geëindigde club door.
+De nummers 16 en 17 spelen over twee duels om lijfsbehoud en de verliezer degradeert ook.
+De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het tweede niveau.
+De nummers 3–6 spelen play-offs over één duel en de winnaar treft over twee duels de nummer 16 van het tweede niveau.
+De nummer vier speelt één duel tegen de nummer vijf en de winnaar één duel tegen de nummer drie.
+Wie overblijft, treft over twee duels de nummer 16 van het hoogste niveau.
+De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de play-offwinnaar van het lagere niveau.
+De nummers 3–8 spelen play-offs en in de halve finales stroomt de nummer 16 van het hoogste niveau in.
+De eerste play-offronde is één wedstrijd, daarna gaat het over twee duels en de finale is één wedstrijd op neutraal terrein.
+Bij een gelijk puntenaantal beslist eerst het aantal zeges en pas daarna het doelsaldo.
+De nummer vijf speelt één duel tegen de nummer zes, de winnaar tegen de nummer vier en daarna tegen de nummer drie.
+Wie overblijft, treft over twee duels de nummer 14 van het hoogste niveau.
+De halve finales van de play-offs gaan over twee duels.
+De finale en het duel met de club van het hoogste niveau zijn losse wedstrijden op neutraal terrein.
+Supercup
+De supercup is van jullie
+De landskampioen speelt één wedstrijd tegen de bekerwinnaar.
+Won één club beide prijzen, dan is de nummer twee van de competitie de tegenstander.
+Vier clubs spelen om de supercup: de kampioen, de nummer twee, de bekerwinnaar en de verliezend bekerfinalist.
+De halve finales en de finale zijn losse wedstrijden.
+De vier beste clubs zonder Europees ticket spelen play-offs over één wedstrijd bij de hoogst geëindigde club.
+De winnaar speelt in de Ontdekkersbeker.
+De winnaar van de degradatiegroep speelt één wedstrijd tegen een club uit de kampioensgroep.
+De winnaar speelt over twee wedstrijden tegen de beste club zonder Europees ticket om de Ontdekkersbeker.
+De beste club uit de kampioensgroep zonder Europees ticket speelt thuis één wedstrijd tegen de winnaar van de degradatiegroep om de Ontdekkersbeker.
+In de eerste ronde spelen de clubs uit de lagere divisie thuis tegen de clubs uit de twee hoogste divisies.
+Daarna spelen 32 clubs in acht groepen van vier, en de groepswinnaars gaan naar de kwartfinales.
+De clubs uit de lagere divisies spelen drie voorrondes.
+De clubs uit de hoogste divisie stromen in de groepsfase van de beker in.
+De groepsfase telt vier groepen van zes clubs, en elke club speelt drie wedstrijden.
+De twee beste clubs van elke groep spelen in de kwartfinales.
+De halve finales en de finale van de beker worden in hetzelfde stadion in Glasgow gespeeld.
+De nummer drie van onderen speelt in de play-offs met de clubs uit de tweede divisie om lijfsbehoud.
+Hij stroomt in de halve finale in.
+Ook de nummer twee strijdt in de zomer om de Eliteliga.
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51375,6 +51675,56 @@ Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
 Prim kazanıldı
 Prim kaybedildi
+3–6. sıradakiler, üst sıradaki takımın sahasında tek maçlı play-off oynar; kazanan da yükselir.
+Puan eşitliğinde önce ikili averaja, ancak ondan sonra genel averaja bakılır.
+İlk iki takım yükselir, son üç takım düşer.
+3–6. sıradakiler play-off oynar; kazanan da yükselir.
+Yarı finaller çift maçlı, final ise tarafsız sahada tek maçtır.
+Play-offlarda altı takım oynar.
+Beşinci sekizinciyle, altıncı yedinciyle tek maç oynar.
+Yarı finalde üçüncü ve dördüncü bekler.
+Finali kazanan da yükselir.
+Grup birincisi yükselir.
+İki grubun 2–5. sıradaki takımları çapraz eşleşerek çift maçlı play-off oynar.
+Kazanan iki takım da yükselir.
+Her eşleşme çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+Üst ligdeki dördüncü yer için üç gruptan 28 takım play-off oynar.
+Play-offu kazanan da yükselir.
+Yarı finaller ve final çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+16. ve 17. sıradaki takımlar ligde kalmak için iki maç oynar; kaybeden de düşer.
+Üçüncü, yükselmek için ikinci ligin 16. sırasındaki takımla iki maç oynar.
+3–6. sıradakiler tek maçlı play-off oynar; kazanan, ikinci ligin 16. sırasındaki takımla iki maç yapar.
+Dördüncü beşinciyle tek maç oynar, kazanan da üçüncüyle tek maç yapar.
+Ayakta kalan takım, en üst ligin 16. sırasındaki takımla iki maç oynar.
+Sondan üçüncü, ligde kalmak için alt ligin play-off galibiyle iki maç oynar.
+3–8. sıradakiler play-off oynar; yarı finalde en üst ligin 16. sırasındaki takım onlara katılır.
+Play-offun ilk turu tek maçtır, sonra çift maç oynanır; final ise tarafsız sahada tek maçtır.
+Puan eşitliğinde önce galibiyet sayısına, ancak ondan sonra averaja bakılır.
+Beşinci altıncıyla tek maç oynar, kazanan önce dördüncüyle, sonra üçüncüyle karşılaşır.
+Ayakta kalan takım, en üst ligin 14. sırasındaki takımla iki maç oynar.
+Play-off yarı finalleri çift maçlıdır.
+Final ve en üst lig takımıyla oynanan maç, tarafsız sahada tek maçtır.
+Süper Kupa
+Süper kupa sizin
+Lig şampiyonu, kupa şampiyonuyla tek maç oynar.
+Bir takım iki kupayı da kazandıysa rakibi lig ikincisi olur.
+Süper kupada dört takım oynar: lig şampiyonu, lig ikincisi, kupa şampiyonu ve kupa finalisti.
+Yarı finaller ve final tek maçtır.
+Avrupa bileti olmayan en iyi dört takım, üst sıradaki takımın sahasında tek maçlı play-off oynar.
+Kazanan, Kâşifler Kupası'nda oynar.
+Düşme grubunun birincisi, şampiyonluk grubundan bir takımla tek maç oynar.
+Kazanan, Avrupa bileti olmayan en iyi takımla Kâşifler Kupası için çift maçlı eşleşme oynar.
+Şampiyonluk grubunda Avrupa bileti olmayan en iyi takım, Kâşifler Kupası için düşme grubunun birincisiyle sahasında tek maç oynar.
+İlk turda alt lig takımları, en üst iki ligin takımlarını kendi sahalarında ağırlar.
+Ardından 32 takım dörder takımlı sekiz grupta oynar ve grup birincileri çeyrek finale çıkar.
+Alt lig takımları üç ön eleme turu oynar.
+En üst lig takımları kupaya grup aşamasında katılır.
+Grup aşamasında altışar takımlı dört grup vardır ve her takım üç maç oynar.
+Her grubun en iyi iki takımı çeyrek finalde oynar.
+Kupanın yarı finalleri ve finali Glasgow'daki aynı stadda oynanır.
+Sondan üçüncü takım, ikinci lig takımlarıyla oynanan play-off'ta ligde kalma mücadelesi verir.
+Play-off'a yarı finalde katılır.
+Lig ikincisi de yazın Elit Lig için mücadele eder.
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -58884,6 +59234,56 @@ Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
 Bonus diraih
 Bonus hilang
+Peringkat 3–6 menjalani play-off satu laga di kandang tim berperingkat lebih tinggi, dan pemenangnya ikut promosi.
+Jika poin sama, yang menentukan lebih dulu adalah rekor pertemuan, baru kemudian selisih gol.
+Dua tim teratas promosi, tiga tim terbawah degradasi.
+Peringkat 3–6 menjalani play-off, dan pemenangnya ikut promosi.
+Semifinal dimainkan dua leg, final satu laga di tempat netral.
+Enam klub mengikuti play-off.
+Peringkat kelima menghadapi peringkat kedelapan dalam satu laga, peringkat keenam menghadapi peringkat ketujuh.
+Peringkat ketiga dan keempat menunggu di semifinal.
+Pemenang final ikut promosi.
+Juara grup promosi.
+Peringkat 2–5 dari kedua grup bersilang di play-off dengan sistem dua leg.
+Dua pemenangnya ikut promosi.
+Setiap pertemuan dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+Sebanyak 28 klub dari tiga grup berebut tempat keempat di liga atas lewat play-off.
+Pemenang play-off ikut promosi.
+Semifinal dan final dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+Peringkat 16 dan 17 bertemu dua leg untuk bertahan, dan yang kalah ikut degradasi.
+Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga kedua demi promosi.
+Peringkat 3–6 menjalani play-off satu laga, dan pemenangnya menghadapi peringkat ke-16 liga kedua dalam dua leg.
+Peringkat keempat menghadapi peringkat kelima dalam satu laga, lalu pemenangnya menghadapi peringkat ketiga dalam satu laga.
+Tim yang tersisa menghadapi peringkat ke-16 liga teratas dalam dua leg.
+Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off liga di bawahnya untuk bertahan.
+Peringkat 3–8 menjalani play-off, dan di semifinal peringkat ke-16 liga teratas ikut bergabung.
+Babak pertama play-off satu laga, lalu dimainkan dua leg, dan final satu laga di tempat netral.
+Jika poin sama, yang menentukan lebih dulu adalah jumlah kemenangan, baru kemudian selisih gol.
+Peringkat kelima menghadapi peringkat keenam dalam satu laga, pemenangnya menghadapi peringkat keempat lalu peringkat ketiga.
+Tim yang tersisa menghadapi peringkat ke-14 liga teratas dalam dua leg.
+Semifinal play-off dimainkan dua leg.
+Final dan laga melawan tim liga teratas masing-masing satu laga di tempat netral.
+Piala Super
+Piala super milik kalian
+Juara liga menghadapi juara piala dalam satu laga.
+Jika satu klub meraih kedua trofi, lawannya adalah runner-up liga.
+Empat klub berlaga di piala super: juara liga, runner-up liga, juara piala, dan finalis piala.
+Semifinal dan final masing-masing satu laga.
+Empat klub terbaik tanpa tiket Eropa memainkan play-off satu laga di kandang klub berperingkat lebih tinggi.
+Pemenangnya tampil di Piala Penjelajah.
+Juara grup degradasi memainkan satu laga melawan klub dari grup juara.
+Pemenangnya menghadapi klub terbaik tanpa tiket Eropa dalam dua leg demi Piala Penjelajah.
+Klub terbaik grup juara tanpa tiket Eropa menjamu juara grup degradasi dalam satu laga demi Piala Penjelajah.
+Pada babak pertama klub dari liga bawah menjamu klub dari dua liga teratas.
+Kemudian 32 klub bermain dalam delapan grup berisi empat klub, dan para juara grup melaju ke perempat final.
+Klub dari liga bawah memainkan tiga babak pendahuluan.
+Klub dari liga teratas masuk piala pada fase grup.
+Fase grup terdiri atas empat grup berisi enam klub, dan setiap klub memainkan tiga laga.
+Dua klub terbaik tiap grup tampil di perempat final.
+Semifinal dan final piala dimainkan di stadion yang sama di Glasgow.
+Klub ketiga dari bawah berjuang bertahan di play-off bersama klub-klub liga kedua.
+Ia masuk pada semifinal.
+Runner-up juga berjuang pada musim panas demi Liga Elite.
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

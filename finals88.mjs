@@ -2,7 +2,7 @@
 // ever, a European final another city every spring, the way the federations plan it.
 // No venue has a name here: a city and its seats say enough.
 import {teams} from './season26.mjs'
-import {leagues,cups90,bars90,step90,teams90,firstClub90} from './lands90.mjs'
+import {leagues,cups90,bars90,step90,teams90,firstClub90,semis96} from './lands90.mjs'
 // The domestic cups, in the order of the six countries: city, country, seats. The cups of
 // v90 have their final in the plan of the country, under the full name of the cup.
 const home88={
@@ -33,8 +33,13 @@ const cups88=['Liga Elity','Puchar Kontynentu','Puchar Odkrywców']
 export function final88(t){
  if(!t?.pairs?.length)return false
  // v95: the last match of some play-offs is a single one on neutral ground.
- if(t.bar90)return !!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
+ // v96: a list names the steps on neutral ground (Ireland: the final and the last match).
+ if(t.bar90)return Array.isArray(t.bar90.neutral)?t.bar90.neutral.includes(step90(t).step):!!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
  if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // v96: the semi-finals at the ground of the final.
+ if(semis96.includes(t.name)&&t.alive?.length<=4&&t.pairs.length<=2)return true
+ // v96: a super cup at the champion's ground has a host.
+ if(t.super96===2)return false
  // The league cup of Portugal ends in one town: the semi-finals and the final.
  const own=t.kind==='cup'&&cups90.find(c=>c.name===t.name),town=own?.neutral
  // Stage 3: some cups end at the ground of a finalist (one match, or two legs).

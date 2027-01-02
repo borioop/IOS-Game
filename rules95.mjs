@@ -1,8 +1,10 @@
 // v95: the rules of the leagues of the countries after the sixth in words, by the code of the
 // country and the level. No sentence starts with a number: lang44.mjs finds a line by its first
 // word. The rules themselves stand in clubs90.mjs.
-import {leagues,code90} from './lands90.mjs'
-const of=(list,d)=>list[code90(leagues[d]?.[1])]?.[leagues[d]?.[2]]
+import {leagues,code90,real96,rules90} from './lands90.mjs'
+// v96: with the real rules the first six countries have their words here too.
+const code=n=>code90(n)||(real96?['PL','EN','ES','IT','DE','FR'][n]:undefined)
+const of=(list,d)=>list[code(leagues[d]?.[1])]?.[leagues[d]?.[2]]
 // rules: who goes up and down straight, then the play-offs of the clubs of this league, then
 // who of them has to defend itself in the play-offs of the league below.
 const closed='Z tej ligi nikt nie awansuje i nikt nie spada.',eight='Osiem najlepszych klubów turnieju gra o tytuł.',groups='Osiem najlepszych klubów turnieju gra w dwóch grupach po cztery, dwa razy z każdym rywalem i od zera. Zwycięzcy grup grają dwumecz o tytuł.'
@@ -230,15 +232,50 @@ export const europe95={
  champion:'Mistrz kraju walczy latem o miejsce w Lidze Elity.',
  next:'Najlepszy klub bez pewnego miejsca walczy latem o Ligę Elity.',
  lost:'Jeśli przegra, zagra w niższym pucharze.',
+ // v96: the countries with two clubs in the summer.
+ second:'Wicemistrz też walczy latem o Ligę Elity.',
  // The match in August, from the second season: the name of the event and the line on its page.
  super:['Superpuchar Elity','Zwycięzca Ligi Elity gra jeden mecz ze zdobywcą Pucharu Kontynentu.'],
+ // v96: the super cup of a country, with two clubs and with four.
+ own:['Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju. Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.','W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista. Półfinały i finał to pojedyncze mecze.'],
  news:['Twój klub wszedł do Ligi Elity','Zagracie w Pucharze Kontynentu','Zagracie w Pucharze Odkrywców']
 }
 
-export const ruleText90=d=>of(rules,d)
+// v96: the real rules in words. They take the place of the lines above where the rule itself changed.
+const three='Trzy ostatnie kluby spadają.',upDown='Dwa pierwsze kluby awansują, trzy ostatnie spadają.',upOnly='Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.',winner='Zwycięzca grupy awansuje. Z tej ligi nikt nie spada.'
+const four='Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.'
+const six='W barażach gra sześć klubów. Piąty klub gra jeden mecz z ósmym, a szósty z siódmym. W półfinałach czekają trzeci i czwarty klub.'
+const stay='Trzeci klub od końca gra o utrzymanie dwumecz z trzecim klubem niższej ligi.',stayBar='Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.'
+if(real96){
+ Object.assign(rules,{
+  PL:{1:[three],2:[upDown,four],3:[upOnly,four]},
+  EN:{1:[three],2:[upDown,six+' Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie. Zwycięzca finału też awansuje.'],
+   3:[upOnly,'Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje. Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.']},
+  ES:{1:[three],2:['Dwa pierwsze kluby awansują, cztery ostatnie spadają.','Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje. Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.'],
+   3:[winner,'Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż. Dwóch zwycięzców też awansuje.']},
+  IT:{1:[three],2:[upDown,six+' Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.','Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.'],
+   3:[winner,'O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup. Zwycięzca baraży też awansuje.']},
+  DE:{1:['Dwa ostatnie kluby spadają.',stay],2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Trzeci klub gra o awans dwumecz z 16. drużyną najwyższej ligi.',stay],3:[upOnly,'Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.']},
+  FR:{1:['Dwa ostatnie kluby spadają.',stayBar],2:['Dwa pierwsze kluby awansują, dwa ostatnie spadają.','Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim. Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.',stayBar],
+   3:[upOnly,'Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.']}
+ })
+ const euro=['Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu. Zwycięzca zagra w Pucharze Odkrywców.',
+  'Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej. Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.',
+  'Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.']
+ rules.AT={...rules.AT,1:[rules.AT[1][0],'',euro[1]]};rules.DK={...rules.DK,1:[rules.DK[1][0],'',euro[2]]}
+ Object.assign(cups95,{SE:{'Puchar kraju':['W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.','Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.','Finał jest na stadionie jednego z finalistów.']},
+  RO:{'Puchar kraju':['Kluby z niższych lig grają trzy rundy wstępne. Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.','W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze. Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.']},
+  SC:{'Puchar kraju':['Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.']}})
+ rules.NL={...rules.NL,1:[rules.NL[1][0],'Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi. Wchodzi do nich w półfinale.',euro[0]],3:[closed],2:['Dwa pierwsze kluby awansują. Z tej ligi nikt nie spada.','Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.']}
+ rules.NO={...rules.NO,2:[rules.NO[2][0],'Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim. Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.',rules.NO[2][2]]}
+ Object.assign(legs,{NO:{3:legs.NO[3]},TR:{...legs.TR,2:'W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.'},
+  IE:{2:'W półfinałach baraży pary grają mecz i rewanż. Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.'}})
+}
+const ties={h2h:'Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.',wins:'Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.'}
+export const ruleText90=(d,e)=>e&&!e.rule90&&!code90(leagues[d]?.[1])?undefined:of(rules,d)
 export const legText95=d=>of(legs,d)||''
 export const split95=d=>of(split,d)
-export const notes95=d=>of(notes,d)||[]
+export const notes95=d=>[...(of(notes,d)||[]),...(ties[rules90[d]?.tie]?[ties[rules90[d].tie]]:[])]
 // The heading of a part of the table, and what a club of that part hears on the day of the split.
 const words=(e,d,at)=>{const list=split95(d),k=e.lower90?2:at;return [list?.heads[k],list?.news[k]]}
 export const head95=(e,d,at)=>words(e,d,at)[0]

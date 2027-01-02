@@ -7340,3 +7340,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ak
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
 Premia zdobyta|Bonus diraih
 Premia utracona|Bonus hilang
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Peringkat 3–6 menjalani play-off satu laga di kandang tim berperingkat lebih tinggi, dan pemenangnya ikut promosi.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Jika poin sama, yang menentukan lebih dulu adalah rekor pertemuan, baru kemudian selisih gol.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Dua tim teratas promosi, tiga tim terbawah degradasi.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Peringkat 3–6 menjalani play-off, dan pemenangnya ikut promosi.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Semifinal dimainkan dua leg, final satu laga di tempat netral.
+W barażach gra sześć klubów.|Enam klub mengikuti play-off.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Peringkat kelima menghadapi peringkat kedelapan dalam satu laga, peringkat keenam menghadapi peringkat ketujuh.
+W półfinałach czekają trzeci i czwarty klub.|Peringkat ketiga dan keempat menunggu di semifinal.
+Zwycięzca finału też awansuje.|Pemenang final ikut promosi.
+Zwycięzca grupy awansuje.|Juara grup promosi.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Peringkat 2–5 dari kedua grup bersilang di play-off dengan sistem dua leg.
+Dwóch zwycięzców też awansuje.|Dua pemenangnya ikut promosi.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Setiap pertemuan dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Sebanyak 28 klub dari tiga grup berebut tempat keempat di liga atas lewat play-off.
+Zwycięzca baraży też awansuje.|Pemenang play-off ikut promosi.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Semifinal dan final dimainkan dua leg, dan jika agregat imbang, tim berperingkat lebih tinggi yang lolos.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|Peringkat 16 dan 17 bertemu dua leg untuk bertahan, dan yang kalah ikut degradasi.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|Peringkat ketiga menjalani dua leg melawan peringkat ke-16 liga kedua demi promosi.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Peringkat 3–6 menjalani play-off satu laga, dan pemenangnya menghadapi peringkat ke-16 liga kedua dalam dua leg.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Peringkat keempat menghadapi peringkat kelima dalam satu laga, lalu pemenangnya menghadapi peringkat ketiga dalam satu laga.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Tim yang tersisa menghadapi peringkat ke-16 liga teratas dalam dua leg.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|Peringkat ketiga dari bawah menjalani dua leg melawan pemenang play-off liga di bawahnya untuk bertahan.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Peringkat 3–8 menjalani play-off, dan di semifinal peringkat ke-16 liga teratas ikut bergabung.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Babak pertama play-off satu laga, lalu dimainkan dua leg, dan final satu laga di tempat netral.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Jika poin sama, yang menentukan lebih dulu adalah jumlah kemenangan, baru kemudian selisih gol.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Peringkat kelima menghadapi peringkat keenam dalam satu laga, pemenangnya menghadapi peringkat keempat lalu peringkat ketiga.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Tim yang tersisa menghadapi peringkat ke-14 liga teratas dalam dua leg.
+W półfinałach baraży pary grają mecz i rewanż.|Semifinal play-off dimainkan dua leg.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|Final dan laga melawan tim liga teratas masing-masing satu laga di tempat netral.
+Superpuchar|Piala Super
+Superpuchar jest wasz|Piala super milik kalian
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|Juara liga menghadapi juara piala dalam satu laga.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Jika satu klub meraih kedua trofi, lawannya adalah runner-up liga.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Empat klub berlaga di piala super: juara liga, runner-up liga, juara piala, dan finalis piala.
+Półfinały i finał to pojedyncze mecze.|Semifinal dan final masing-masing satu laga.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Empat klub terbaik tanpa tiket Eropa memainkan play-off satu laga di kandang klub berperingkat lebih tinggi.
+Zwycięzca zagra w Pucharze Odkrywców.|Pemenangnya tampil di Piala Penjelajah.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|Juara grup degradasi memainkan satu laga melawan klub dari grup juara.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|Pemenangnya menghadapi klub terbaik tanpa tiket Eropa dalam dua leg demi Piala Penjelajah.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|Klub terbaik grup juara tanpa tiket Eropa menjamu juara grup degradasi dalam satu laga demi Piala Penjelajah.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|Pada babak pertama klub dari liga bawah menjamu klub dari dua liga teratas.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Kemudian 32 klub bermain dalam delapan grup berisi empat klub, dan para juara grup melaju ke perempat final.
+Kluby z niższych lig grają trzy rundy wstępne.|Klub dari liga bawah memainkan tiga babak pendahuluan.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Klub dari liga teratas masuk piala pada fase grup.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|Fase grup terdiri atas empat grup berisi enam klub, dan setiap klub memainkan tiga laga.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Dua klub terbaik tiap grup tampil di perempat final.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Semifinal dan final piala dimainkan di stadion yang sama di Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|Klub ketiga dari bawah berjuang bertahan di play-off bersama klub-klub liga kedua.
+Wchodzi do nich w półfinale.|Ia masuk pada semifinal.
+Wicemistrz też walczy latem o Ligę Elity.|Runner-up juga berjuang pada musim panas demi Liga Elite.

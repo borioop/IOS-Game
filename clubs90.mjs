@@ -1062,7 +1062,11 @@ export const clubs90=[
  ['Kingston Ackee','#0B3C8C','#F4C430','Jamajka',55,35000,'N'],
  ['Montego Bay Hibiscus','#C8102E','#FFFFFF','Jamajka',52,7000,'N'],
  ['Hamilton Escarpment','#E8792B','#3A3F45','Kanada',60,23000,'N'],
- ['Ottawa Tulips','#B3122A','#F5F5F5','Kanada',57,24000,'N']
+ ['Ottawa Tulips','#B3122A','#F5F5F5','Kanada',57,24000,'N'],
+ ['Volda Rotsethornet','#111111','#FFFFFF',15,32,2000,0],
+ ['Asker Vardåsen','#083070','#FFFFFF',15,33,2000,0],
+ ['Tromsø Ishavet','#FFFFFF','#111111',15,31,600,0],
+ ['Lillehammer Maihaugen','#0C1B88','#FFFFFF',15,32,2000,0]
 ]
 // Old guests that begin in their own league with another strength or other seats.
 export const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}

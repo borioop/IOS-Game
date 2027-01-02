@@ -910,7 +910,7 @@ function refreshBoards(){
   const extra=i-w.events.length,e=w.events[i],d=e?.closed95??i
   const k=metric+1
   const help=root.querySelector('.leagueHelp27')
-  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d)
+  if(help)help.hidden=e?.kind!=='league'||!!ruleText90(d,e)
   const cover=root.querySelector('#competitionArt')
   const theme=!e?[17,70,0,15][extra]:e.kind==='league'||e.kind==='playoff'?(e.kind==='league'&&{2:71,3:19}[leagues[d][2]]||18):e.kind==='cup'?9:e.kind==='world'?'mundial':['national','qual'].includes(e.kind)?66:'europa'
   cover.innerHTML=panorama(theme,esc(e?.year95?e.name:el.querySelector('select').selectedOptions[0].textContent),'Sezon '+(e?.year95||e?.year96||seasonLabel(c.season))+(e?.kind==='league'?' · kolejka '+e.round+' / '+rounds90(e):''),'major')
@@ -929,7 +929,7 @@ function refreshBoards(){
       ahead93=ahead63Panel()
       ours=(matches.length?'<details><summary>Nasze wyniki</summary>'+matches.slice(-5).reverse().map(([a,b,x,y,p])=>row(team(a)+' – '+team(b),x+' : '+y+(p!=null?' · k. '+team(p):''))).join('')+'</details>':'')
     }
-    const groups=e.group?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
+    const groups=e.group&&!(e.pre96?.length>e.round)?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     // Stage 3D: the places of a country in the cups of its continent go by the table of the whole year.
     const zone=e.kind==='league'&&leagues[d][2]===1?zone96(leagues[d][1]):null,code=zone&&code90(leagues[d][1])
     const conts=zone?cups90.filter(x=>x.zone===zone&&x.places?.[code]).sort((a,b)=>a.tier-b.tier):[],cont=new Map()
@@ -940,7 +940,7 @@ function refreshBoards(){
     if(knock){
       const cup=cups90.find(x=>x.name===e.name),own=cup?cupText95(cup.land,e.name,c.season):[],bar=e.bar90&&ruleText90(e.d),note=[cup?.main&&leagues.some(l=>l[1]===cup.land&&l[3].some(reserve90))?'Drużyny rezerw nie grają w pucharze kraju.':'',
         cup?.late&&!cup.year&&!own.length?'Cztery kluby wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału: te, które grają w Europie, i najlepsze z poprzedniego sezonu.':'',...own,
-        e.name==='Superpuchar Elity'?europe95.super[1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
+        e.name==='Superpuchar Elity'?europe95.super[1]:e.super96?europe95.own[e.play90.length-1]:'',bar?['down','euro'].includes(e.bar90.prize)?bar[2]:[bar[1],legText95(e.d)].filter(Boolean).join(' '):''].filter(Boolean)
       html+=note.map(s=>'<p>'+s+'</p>').join('')
     }
     if(e.host83!=null)html+=row(e.hosts84?.length>1?'Gospodarze turnieju':'Gospodarz turnieju',(e.hosts84??[e.host83]).map(team).join(' · '))
@@ -949,7 +949,7 @@ function refreshBoards(){
     if(e.kind==='league'&&e.rule90?.halves){const names=labels96(d);(e.crown96||[]).forEach((id,h)=>{if(id!=null&&names[h])html+=row(names[h],team(id))})}
     if(knock)html+=ladder90(e).map(([name,pairs,games,first],j)=>'<details'+(!j&&pairs.length<9?' open':'')+'><summary>'+name+'</summary>'+ties27(w,pairs,games,first)+'</details>').join('')
     if(e.bronze84!=null)html+=row('Trzecie miejsce',team(e.bronze84))
-    if(e.group&&!e.friendly83||e.kind==='league')html+=groups.map((ids,g)=>{
+    if(e.group&&!e.friendly83&&!(e.pre96?.length>e.round)||e.kind==='league')html+=groups.map((ids,g)=>{
       const tag=e.letter?e.letter+(g+1):String.fromCharCode(65+g)
       const marks=rule?rule.marks(ids,g):e.kind==='league'?zones90(w,d,order):[]
       return (groups.length>1?'<h3>Grupa '+tag+'</h3>':'')+
@@ -966,11 +966,11 @@ function refreshBoards(){
     }).join('')+'<small>Przesuń tabelę w bok, by zobaczyć pełny bilans.</small>'
     if(e.kind==='world')html+='<p>Każdy zespół gra '+e.phase+' meczów. Pierwsza ósemka awansuje do 1/8 finału. Zespoły z miejsc 9–24 grają baraż.</p>'
     if(e.kind==='league'){
-      const text=ruleText90(d),old=leagues[d][1]<6,wide=wide90(w)
+      const text=ruleText90(d,e),old=leagues[d][1]<6,wide=wide90(w)
       // Stage 3: the cups of Europe are for Europe. The Americas get their own with their continental cups.
       if(leagues[d][2]===1&&!zone96(leagues[d][1])){
         const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
-        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
+        html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,...(way>1?[europe95.second]:[]),europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
       if(zone)html+='<div class="paper">'+conts.map(x=>row(x.name.split(' · ')[0],x.places[code]+' '+form55(x.places[code],'miejsce','miejsca','miejsc'))).join('')+'<p>'+america95[code].join(' ')+'</p></div>'
       const four=w.events.some(t=>t.four&&t.d===d)

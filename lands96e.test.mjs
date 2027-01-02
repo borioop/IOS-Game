@@ -23,8 +23,8 @@ const south=new Set(guests96('S').map(x=>x.id)),north=new Set(guests96('N').map(
 
 test('C2: the guests and the cups as they are written',()=>{
  // 30 clubs of six countries of the south and 16 of seven of the north, after every club with a league.
- assert.equal(clubs90.length,1061);assert.equal(newClubs90.length,1061);assert.equal(south.size,30);assert.equal(north.size,16)
- assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1752);assert.equal(teamData.length,1753)
+ /* v96: and four clubs of Norway of 2027 after them. */assert.equal(clubs90.length,1065);assert.equal(newClubs90.length,1065);assert.equal(south.size,30);assert.equal(north.size,16)
+ assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1752);assert.equal(teamData.length,1757)
  assert.deepEqual(Object.values(byLand([...south])),[5,5,5,5,5,5]);assert.deepEqual(byLand([...north]),{Kostaryka:3,Honduras:3,Panama:2,Gwatemala:2,Salwador:2,Jamajka:2,Kanada:2})
  for(const id of [...south,...north]){
   assert.ok(!leagues.some(l=>l[3].includes(id)),team(id)+' has no league');assert.ok(!isClub90(id));assert.ok(!lands.includes(landOf(id))||landOf(id)==='Kanada',team(id))
@@ -281,7 +281,8 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // played mid-year and the final of the north has its host by record: the courses moved again. US 14 (led north)
 // plays a group of the second cup; US 2 plays the cup of the north to its final; BR 18 with the highest skill joins
 // a holder and plays the two matches of the winners and a group of the main cup.
-const inside=[['US',14,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',2,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',18,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
+// Europe by the book (v96) takes other random numbers in its draws, so the courses moved once more: US 5, US 24 and BR 3.
+const inside=[['US',5,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',24,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth],['BR',3,4,'climb',['played Superpuchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{

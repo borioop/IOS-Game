@@ -7443,3 +7443,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prim akt
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
 Premia zdobyta|Prim kazanıldı
 Premia utracona|Prim kaybedildi
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|3–6. sıradakiler, üst sıradaki takımın sahasında tek maçlı play-off oynar; kazanan da yükselir.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Puan eşitliğinde önce ikili averaja, ancak ondan sonra genel averaja bakılır.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|İlk iki takım yükselir, son üç takım düşer.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|3–6. sıradakiler play-off oynar; kazanan da yükselir.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Yarı finaller çift maçlı, final ise tarafsız sahada tek maçtır.
+W barażach gra sześć klubów.|Play-offlarda altı takım oynar.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|Beşinci sekizinciyle, altıncı yedinciyle tek maç oynar.
+W półfinałach czekają trzeci i czwarty klub.|Yarı finalde üçüncü ve dördüncü bekler.
+Zwycięzca finału też awansuje.|Finali kazanan da yükselir.
+Zwycięzca grupy awansuje.|Grup birincisi yükselir.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|İki grubun 2–5. sıradaki takımları çapraz eşleşerek çift maçlı play-off oynar.
+Dwóch zwycięzców też awansuje.|Kazanan iki takım da yükselir.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Her eşleşme çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Üst ligdeki dördüncü yer için üç gruptan 28 takım play-off oynar.
+Zwycięzca baraży też awansuje.|Play-offu kazanan da yükselir.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Yarı finaller ve final çift maçlıdır; eşitlik bozulmazsa üst sıradaki takım tur atlar.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|16. ve 17. sıradaki takımlar ligde kalmak için iki maç oynar; kaybeden de düşer.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|Üçüncü, yükselmek için ikinci ligin 16. sırasındaki takımla iki maç oynar.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|3–6. sıradakiler tek maçlı play-off oynar; kazanan, ikinci ligin 16. sırasındaki takımla iki maç yapar.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|Dördüncü beşinciyle tek maç oynar, kazanan da üçüncüyle tek maç yapar.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Ayakta kalan takım, en üst ligin 16. sırasındaki takımla iki maç oynar.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|Sondan üçüncü, ligde kalmak için alt ligin play-off galibiyle iki maç oynar.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|3–8. sıradakiler play-off oynar; yarı finalde en üst ligin 16. sırasındaki takım onlara katılır.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Play-offun ilk turu tek maçtır, sonra çift maç oynanır; final ise tarafsız sahada tek maçtır.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Puan eşitliğinde önce galibiyet sayısına, ancak ondan sonra averaja bakılır.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|Beşinci altıncıyla tek maç oynar, kazanan önce dördüncüyle, sonra üçüncüyle karşılaşır.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Ayakta kalan takım, en üst ligin 14. sırasındaki takımla iki maç oynar.
+W półfinałach baraży pary grają mecz i rewanż.|Play-off yarı finalleri çift maçlıdır.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|Final ve en üst lig takımıyla oynanan maç, tarafsız sahada tek maçtır.
+Superpuchar|Süper Kupa
+Superpuchar jest wasz|Süper kupa sizin
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|Lig şampiyonu, kupa şampiyonuyla tek maç oynar.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Bir takım iki kupayı da kazandıysa rakibi lig ikincisi olur.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Süper kupada dört takım oynar: lig şampiyonu, lig ikincisi, kupa şampiyonu ve kupa finalisti.
+Półfinały i finał to pojedyncze mecze.|Yarı finaller ve final tek maçtır.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Avrupa bileti olmayan en iyi dört takım, üst sıradaki takımın sahasında tek maçlı play-off oynar.
+Zwycięzca zagra w Pucharze Odkrywców.|Kazanan, Kâşifler Kupası'nda oynar.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|Düşme grubunun birincisi, şampiyonluk grubundan bir takımla tek maç oynar.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|Kazanan, Avrupa bileti olmayan en iyi takımla Kâşifler Kupası için çift maçlı eşleşme oynar.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|Şampiyonluk grubunda Avrupa bileti olmayan en iyi takım, Kâşifler Kupası için düşme grubunun birincisiyle sahasında tek maç oynar.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|İlk turda alt lig takımları, en üst iki ligin takımlarını kendi sahalarında ağırlar.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Ardından 32 takım dörder takımlı sekiz grupta oynar ve grup birincileri çeyrek finale çıkar.
+Kluby z niższych lig grają trzy rundy wstępne.|Alt lig takımları üç ön eleme turu oynar.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|En üst lig takımları kupaya grup aşamasında katılır.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|Grup aşamasında altışar takımlı dört grup vardır ve her takım üç maç oynar.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Her grubun en iyi iki takımı çeyrek finalde oynar.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Kupanın yarı finalleri ve finali Glasgow'daki aynı stadda oynanır.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|Sondan üçüncü takım, ikinci lig takımlarıyla oynanan play-off'ta ligde kalma mücadelesi verir.
+Wchodzi do nich w półfinale.|Play-off'a yarı finalde katılır.
+Wicemistrz też walczy latem o Ligę Elity.|Lig ikincisi de yazın Elit Lig için mücadele eder.

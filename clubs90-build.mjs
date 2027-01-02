@@ -287,6 +287,10 @@ function rowsOf(x,k,level){return [3,2,1].filter(v=>v>level).reduce((n,v)=>n+gro
 // the name of the country, strength, seats, 'S' or 'N'. They have no league, only a number.
 const guests=json('etap3/goscie.json')
 for(const zone of ['south','north'])for(const g of guests[zone])clubs.push([g.n,g.a,g.b,g.c,g.p,g.s,zone[0].toUpperCase()])
+// v96: clubs that came later take the numbers after everybody (the line-ups of 2027: Norway, the third level).
+// The 0 at the end marks them: they stand in the default world only. lands90.mjs puts them into their leagues.
+for(const c of [['Volda Rotsethornet','#111111','#FFFFFF','NO',32,2000],['Asker Vardåsen','#083070','#FFFFFF','NO',33,2000],
+ ['Tromsø Ishavet','#FFFFFF','#111111','NO',31,600],['Lillehammer Maihaugen','#0C1B88','#FFFFFF','NO',32,2000]])clubs.push([c[0],c[1],c[2],countries.length+own.findIndex(x=>x.code===c[3]),c[4],c[5],0])
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.

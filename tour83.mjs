@@ -32,9 +32,10 @@ export function weeks83(n,later){
 // v95: the weeks of a league with a rule of its own: so many matches before the winter, the last
 // day of autumn, the first of spring, days in midweek that help and days that stay free.
 const even90=(list,n)=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/Math.max(1,n-1))])
-export function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,until=480,extra=[],skip=[]}={}){
+export function weeks90(total,{autumn=Math.ceil(total/2),to=230,from=250,until=480,extra=[],skip=[],must=[]}={}){
  // Stage 3 audit: a league of the calendar year may play in June and July (until above 480).
- const half=(later,n)=>even90(Array.from({length:later&&until>480?Math.ceil(until/10)-24:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from&&d<=until:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n)
+ // v96: must are days that are always played (Christmas and New Year), after the last day of autumn.
+ const half=(later,n)=>{const sure=later?must:[];return even90(Array.from({length:later&&until>480?Math.ceil(until/10)-24:23},(_,i)=>10*(i+1+24*later)).filter(d=>clear83(d)===d&&(later?d>=from&&d<=until:d<=to)&&!skip.includes(d)).concat(extra.filter(d=>d>240===!!later)).sort((a,b)=>a-b),n-sure.length).concat(sure).sort((a,b)=>a-b)}
  return [...half(0,autumn),...half(1,total-autumn)]
 }
 export const cups83={world:'Mistrzostwa świata',EU:'Mistrzostwa Europy',SA:'Mistrzostwa Ameryki Południowej',NA:'Mistrzostwa Ameryki Północnej',AF:'Mistrzostwa Afryki',AS:'Mistrzostwa Azji',OC:'Mistrzostwa Oceanii'}

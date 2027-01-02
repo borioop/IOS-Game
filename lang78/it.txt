@@ -7269,3 +7269,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premio a
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
 Premia zdobyta|Premio ottenuto
 Premia utracona|Premio perso
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Le posizioni 3–6 giocano i play-off in gara unica in casa della meglio piazzata e la vincitrice sale anch'essa.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|A parità di punti decidono prima gli scontri diretti e solo dopo la differenza reti.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Le prime due salgono, le ultime tre retrocedono.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Le posizioni 3–6 giocano i play-off e la vincitrice sale anch'essa.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Le semifinali sono in andata e ritorno, la finale è in gara unica in campo neutro.
+W barażach gra sześć klubów.|Ai play-off partecipano sei squadre.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|La quinta affronta l'ottava in gara unica, la sesta la settima.
+W półfinałach czekają trzeci i czwarty klub.|In semifinale attendono la terza e la quarta.
+Zwycięzca finału też awansuje.|La vincitrice della finale sale anch'essa.
+Zwycięzca grupy awansuje.|La vincitrice del girone sale.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Le posizioni 2–5 dei due gironi si incrociano nei play-off, andata e ritorno.
+Dwóch zwycięzców też awansuje.|Le due vincitrici salgono anch'esse.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Ogni sfida è in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Per il quarto posto nella serie superiore giocano i play-off 28 squadre dei tre gironi.
+Zwycięzca baraży też awansuje.|La vincitrice dei play-off sale anch'essa.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Semifinali e finale sono in andata e ritorno e, in caso di parità, passa la meglio piazzata.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|La 16ª e la 17ª si giocano la salvezza in andata e ritorno e la perdente retrocede anch'essa.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|La terza si gioca la promozione in andata e ritorno contro la 16ª della seconda serie.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Le posizioni 3–6 giocano i play-off in gara unica e la vincitrice affronta in andata e ritorno la 16ª della seconda serie.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|La quarta affronta la quinta in gara unica e la vincitrice affronta la terza in gara unica.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Chi resta in corsa affronta in andata e ritorno la 16ª della massima serie.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|La terzultima si gioca la salvezza in andata e ritorno contro la vincitrice dei play-off della serie inferiore.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Le posizioni 3–8 giocano i play-off e in semifinale si aggiunge la 16ª della massima serie.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|Il primo turno dei play-off è in gara unica, poi si gioca in andata e ritorno e la finale è in gara unica in campo neutro.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|A parità di punti decide prima il numero di vittorie e solo dopo la differenza reti.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|La quinta affronta la sesta in gara unica, la vincitrice la quarta e poi la terza.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Chi resta in corsa affronta in andata e ritorno la 14ª della massima serie.
+W półfinałach baraży pary grają mecz i rewanż.|Le semifinali dei play-off sono in andata e ritorno.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|La finale e la gara contro la squadra della massima serie sono in gara unica in campo neutro.
+Superpuchar|Supercoppa
+Superpuchar jest wasz|La supercoppa è vostra
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|La squadra campione affronta in gara unica la vincitrice della coppa nazionale.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Se una squadra ha vinto entrambi i trofei, affronta la seconda del campionato.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|La supercoppa si gioca tra quattro squadre: la campione, la seconda del campionato, la vincitrice della coppa e la finalista.
+Półfinały i finał to pojedyncze mecze.|Semifinali e finale sono in gara unica.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Le quattro migliori squadre senza posto in Europa giocano i play-off in gara unica in casa della meglio piazzata.
+Zwycięzca zagra w Pucharze Odkrywców.|La vincitrice giocherà la Coppa degli Esploratori.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|La vincitrice del girone retrocessione gioca una gara contro una squadra del girone scudetto.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|La vincitrice affronta in andata e ritorno la migliore squadra senza posto in Europa per la Coppa degli Esploratori.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|La migliore squadra del girone scudetto senza posto in Europa gioca in casa una gara contro la vincitrice del girone retrocessione per la Coppa degli Esploratori.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|Al primo turno le squadre della serie inferiore ospitano quelle delle due serie maggiori.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Poi 32 squadre giocano in otto gironi da quattro, e le vincitrici dei gironi vanno ai quarti di finale.
+Kluby z niższych lig grają trzy rundy wstępne.|Le squadre delle serie inferiori giocano tre turni preliminari.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Le squadre della massima serie entrano in coppa dalla fase a gironi.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|La fase a gironi ha quattro gironi da sei squadre, e ogni squadra gioca tre gare.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Le due migliori squadre di ogni girone giocano i quarti di finale.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Semifinali e finale della coppa si giocano nello stesso stadio di Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|La terzultima si gioca la salvezza nei play-off con le squadre della seconda serie.
+Wchodzi do nich w półfinale.|Entra in semifinale.
+Wicemistrz też walczy latem o Ligę Elity.|Anche la seconda classificata lotta in estate per la Lega Élite.

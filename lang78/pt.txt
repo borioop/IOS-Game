@@ -7266,3 +7266,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prêmio 
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
 Premia zdobyta|Prêmio conquistado
 Premia utracona|Prêmio perdido
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|Do 3º ao 6º disputam os play-offs em jogo único na casa do mais bem colocado, e o vencedor também sobe.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Em caso de igualdade de pontos, decide primeiro o confronto direto e só depois o saldo de gols.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|Os dois primeiros sobem, os três últimos caem.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|Do 3º ao 6º disputam os play-offs, e o vencedor também sobe.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|As semifinais são em ida e volta, e a final é em jogo único em campo neutro.
+W barażach gra sześć klubów.|Seis clubes disputam os play-offs.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|O quinto enfrenta o oitavo em jogo único, e o sexto, o sétimo.
+W półfinałach czekają trzeci i czwarty klub.|O terceiro e o quarto esperam nas semifinais.
+Zwycięzca finału też awansuje.|O vencedor da final também sobe.
+Zwycięzca grupy awansuje.|O campeão do grupo sobe.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|Do 2º ao 5º dos dois grupos se cruzam nos play-offs, em ida e volta.
+Dwóch zwycięzców też awansuje.|Os dois vencedores também sobem.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Cada confronto é em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Ao todo, 28 clubes dos três grupos disputam nos play-offs a quarta vaga na divisão de cima.
+Zwycięzca baraży też awansuje.|O vencedor dos play-offs também sobe.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|As semifinais e a final são em ida e volta e, em caso de empate no agregado, avança o mais bem colocado.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|O 16º e o 17º decidem a permanência em ida e volta, e o perdedor também cai.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|O terceiro decide o acesso em ida e volta contra o 16º da segunda divisão.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|Do 3º ao 6º disputam os play-offs em jogo único, e o vencedor enfrenta em ida e volta o 16º da segunda divisão.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|O quarto enfrenta o quinto em jogo único, e o vencedor enfrenta o terceiro em jogo único.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Quem sobrar enfrenta em ida e volta o 16º da primeira divisão.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|O antepenúltimo decide a permanência em ida e volta contra o vencedor dos play-offs da divisão de baixo.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|Do 3º ao 8º disputam os play-offs, e nas semifinais entra o 16º da primeira divisão.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|A primeira fase dos play-offs é em jogo único, depois os confrontos são em ida e volta, e a final é em jogo único em campo neutro.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Em caso de igualdade de pontos, decide primeiro o número de vitórias e só depois o saldo de gols.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|O quinto enfrenta o sexto em jogo único, o vencedor pega o quarto e depois o terceiro.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Quem sobrar enfrenta em ida e volta o 14º da primeira divisão.
+W półfinałach baraży pary grają mecz i rewanż.|As semifinais dos play-offs são em ida e volta.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|A final e o jogo contra o time da primeira divisão são em jogo único em campo neutro.
+Superpuchar|Supercopa
+Superpuchar jest wasz|A supercopa é de vocês
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|O campeão nacional enfrenta o campeão da copa em jogo único.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Se um clube ganhou os dois troféus, o adversário é o vice-campeão.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Quatro clubes disputam a supercopa: o campeão, o vice-campeão, o campeão da copa e o finalista.
+Półfinały i finał to pojedyncze mecze.|As semifinais e a final são em jogo único.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|Os quatro melhores clubes sem vaga europeia disputam um play-off em jogo único na casa do mais bem classificado.
+Zwycięzca zagra w Pucharze Odkrywców.|O vencedor jogará a Copa dos Descobridores.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|O vencedor do grupo de rebaixamento joga uma partida contra um clube do grupo do título.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|O vencedor enfrenta em ida e volta o melhor clube sem vaga europeia pela Copa dos Descobridores.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|O melhor clube do grupo do título sem vaga europeia joga em casa uma partida contra o vencedor do grupo de rebaixamento pela Copa dos Descobridores.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|Na primeira fase os clubes da liga inferior recebem os clubes das duas principais ligas.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Depois 32 clubes jogam em oito grupos de quatro, e os vencedores dos grupos vão às quartas de final.
+Kluby z niższych lig grają trzy rundy wstępne.|Os clubes das ligas inferiores disputam três fases preliminares.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|Os clubes da primeira liga entram na copa na fase de grupos.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|A fase de grupos tem quatro grupos de seis clubes, e cada clube faz três jogos.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|Os dois melhores clubes de cada grupo jogam as quartas de final.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|As semifinais e a final da copa são no mesmo estádio em Glasgow.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|O antepenúltimo disputa a permanência no play-off com os clubes da segunda liga.
+Wchodzi do nich w półfinale.|Entra nas semifinais.
+Wicemistrz też walczy latem o Ligę Elity.|O vice-campeão também briga no verão pela Liga de Elite.

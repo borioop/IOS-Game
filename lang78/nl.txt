@@ -7339,3 +7339,53 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ac
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
 Premia zdobyta|Bonus verdiend
 Premia utracona|Bonus kwijt
+Miejsca 3–6 grają baraże po jednym meczu u wyżej sklasyfikowanego klubu, a ich zwycięzca też awansuje.|De nummers 3–6 spelen play-offs over één duel bij de hoogst geëindigde club en de winnaar promoveert ook.
+Przy równej liczbie punktów o miejscu decydują najpierw mecze bezpośrednie, a dopiero potem bilans bramek.|Bij een gelijk puntenaantal beslist eerst het onderling resultaat en pas daarna het doelsaldo.
+Dwa pierwsze kluby awansują, trzy ostatnie spadają.|De bovenste twee promoveren, de onderste drie degraderen.
+Miejsca 3–6 grają baraże, a ich zwycięzca też awansuje.|De nummers 3–6 spelen play-offs en de winnaar promoveert ook.
+Półfinały to mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|De halve finales gaan over twee duels, de finale is één wedstrijd op neutraal terrein.
+W barażach gra sześć klubów.|Zes clubs spelen de play-offs.
+Piąty klub gra jeden mecz z ósmym, a szósty z siódmym.|De nummer vijf speelt één duel tegen de nummer acht, de nummer zes tegen de nummer zeven.
+W półfinałach czekają trzeci i czwarty klub.|In de halve finales wachten de nummers drie en vier.
+Zwycięzca finału też awansuje.|De winnaar van de finale promoveert ook.
+Zwycięzca grupy awansuje.|De groepswinnaar promoveert.
+Miejsca 2–5 obu grup grają baraże na krzyż, mecz i rewanż.|De nummers 2–5 van beide groepen spelen kruislings play-offs over twee duels.
+Dwóch zwycięzców też awansuje.|De twee winnaars promoveren ook.
+Każda para gra mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|Elk duel gaat over twee wedstrijden en bij een gelijke stand gaat de hoogst geëindigde club door.
+O czwarte miejsce w wyższej lidze gra w barażach 28 klubów z trzech grup.|Om de vierde plek op het hogere niveau spelen 28 clubs uit de drie groepen play-offs.
+Zwycięzca baraży też awansuje.|De winnaar van de play-offs promoveert ook.
+Półfinały i finał to mecz i rewanż, a przy remisie w dwumeczu dalej przechodzi wyżej sklasyfikowany klub.|De halve finales en de finale gaan over twee duels en bij een gelijke stand gaat de hoogst geëindigde club door.
+Kluby z miejsc 16 i 17 grają dwumecz o utrzymanie, a przegrany też spada.|De nummers 16 en 17 spelen over twee duels om lijfsbehoud en de verliezer degradeert ook.
+Trzeci klub gra o awans dwumecz z 16. drużyną drugiej ligi.|De nummer drie speelt over twee duels om promotie tegen de nummer 16 van het tweede niveau.
+Miejsca 3–6 grają baraże po jednym meczu, a ich zwycięzca gra dwumecz z 16. drużyną drugiej ligi.|De nummers 3–6 spelen play-offs over één duel en de winnaar treft over twee duels de nummer 16 van het tweede niveau.
+Czwarty klub gra jeden mecz z piątym, a zwycięzca jeden mecz z trzecim.|De nummer vier speelt één duel tegen de nummer vijf en de winnaar één duel tegen de nummer drie.
+Najlepszy z nich gra dwumecz z 16. drużyną najwyższej ligi.|Wie overblijft, treft over twee duels de nummer 16 van het hoogste niveau.
+Trzeci klub od końca gra o utrzymanie dwumecz ze zwycięzcą baraży niższej ligi.|De nummer drie van onderen speelt over twee duels om lijfsbehoud tegen de play-offwinnaar van het lagere niveau.
+Miejsca 3–8 grają baraże, a w półfinałach dołącza do nich 16. drużyna najwyższej ligi.|De nummers 3–8 spelen play-offs en in de halve finales stroomt de nummer 16 van het hoogste niveau in.
+W pierwszej rundzie baraży decyduje jeden mecz, potem pary grają mecz i rewanż, a finał to jeden mecz na neutralnym stadionie.|De eerste play-offronde is één wedstrijd, daarna gaat het over twee duels en de finale is één wedstrijd op neutraal terrein.
+Przy równej liczbie punktów o miejscu decyduje najpierw liczba zwycięstw, a dopiero potem bilans bramek.|Bij een gelijk puntenaantal beslist eerst het aantal zeges en pas daarna het doelsaldo.
+Piąty klub gra jeden mecz z szóstym, zwycięzca z czwartym, a potem z trzecim.|De nummer vijf speelt één duel tegen de nummer zes, de winnaar tegen de nummer vier en daarna tegen de nummer drie.
+Najlepszy z nich gra dwumecz z 14. drużyną najwyższej ligi.|Wie overblijft, treft over twee duels de nummer 14 van het hoogste niveau.
+W półfinałach baraży pary grają mecz i rewanż.|De halve finales van de play-offs gaan over twee duels.
+Finał i mecz z drużyną najwyższej ligi to pojedyncze mecze na neutralnym stadionie.|De finale en het duel met de club van het hoogste niveau zijn losse wedstrijden op neutraal terrein.
+Superpuchar|Supercup
+Superpuchar jest wasz|De supercup is van jullie
+Mistrz kraju gra jeden mecz ze zdobywcą pucharu kraju.|De landskampioen speelt één wedstrijd tegen de bekerwinnaar.
+Gdy jeden klub zdobył oba trofea, jego rywalem jest wicemistrz.|Won één club beide prijzen, dan is de nummer twee van de competitie de tegenstander.
+W superpucharze grają cztery kluby: mistrz, wicemistrz, zdobywca pucharu kraju i jego finalista.|Vier clubs spelen om de supercup: de kampioen, de nummer twee, de bekerwinnaar en de verliezend bekerfinalist.
+Półfinały i finał to pojedyncze mecze.|De halve finales en de finale zijn losse wedstrijden.
+Cztery najlepsze kluby bez miejsca w Europie grają baraże po jednym meczu u wyżej sklasyfikowanego klubu.|De vier beste clubs zonder Europees ticket spelen play-offs over één wedstrijd bij de hoogst geëindigde club.
+Zwycięzca zagra w Pucharze Odkrywców.|De winnaar speelt in de Ontdekkersbeker.
+Zwycięzca grupy spadkowej gra jeden mecz z klubem grupy mistrzowskiej.|De winnaar van de degradatiegroep speelt één wedstrijd tegen een club uit de kampioensgroep.
+Zwycięzca walczy w dwumeczu z najlepszym klubem bez miejsca w Europie o Puchar Odkrywców.|De winnaar speelt over twee wedstrijden tegen de beste club zonder Europees ticket om de Ontdekkersbeker.
+Najlepszy klub grupy mistrzowskiej bez miejsca w Europie gra u siebie jeden mecz ze zwycięzcą grupy spadkowej o Puchar Odkrywców.|De beste club uit de kampioensgroep zonder Europees ticket speelt thuis één wedstrijd tegen de winnaar van de degradatiegroep om de Ontdekkersbeker.
+W pierwszej rundzie kluby z niższej ligi grają u siebie z klubami z dwóch najwyższych lig.|In de eerste ronde spelen de clubs uit de lagere divisie thuis tegen de clubs uit de twee hoogste divisies.
+Potem 32 kluby grają w ośmiu grupach po cztery, a zwycięzcy grup grają w ćwierćfinałach.|Daarna spelen 32 clubs in acht groepen van vier, en de groepswinnaars gaan naar de kwartfinales.
+Kluby z niższych lig grają trzy rundy wstępne.|De clubs uit de lagere divisies spelen drie voorrondes.
+Kluby z najwyższej ligi wchodzą do pucharu kraju od fazy grupowej.|De clubs uit de hoogste divisie stromen in de groepsfase van de beker in.
+W fazie grupowej są cztery grupy po sześć klubów, a każdy klub gra trzy mecze.|De groepsfase telt vier groepen van zes clubs, en elke club speelt drie wedstrijden.
+Dwa najlepsze kluby każdej grupy grają w ćwierćfinałach.|De twee beste clubs van elke groep spelen in de kwartfinales.
+Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|De halve finales en de finale van de beker worden in hetzelfde stadion in Glasgow gespeeld.
+Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|De nummer drie van onderen speelt in de play-offs met de clubs uit de tweede divisie om lijfsbehoud.
+Wchodzi do nich w półfinale.|Hij stroomt in de halve finale in.
+Wicemistrz też walczy latem o Ligę Elity.|Ook de nummer twee strijdt in de zomer om de Eliteliga.
