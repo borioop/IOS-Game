@@ -12,7 +12,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
  play(g,{seed:12,origin:23,nationality:3,seasons:2},(name,c)=>{if(name!=='match')return
   const w=c.world,day=w.calendar[0]?.[0],open=w.events.find(e=>e.name===CL&&e.winner==null)
   if(c.season===1&&!at.autumn&&day>110&&day<225)at.autumn=clean(c)
-  if(c.season===1&&!at.groups&&day>230&&w.events.some(e=>e.pool96&&e.winner==null&&e.round>=1&&e.round<e.phase))at.groups=clean(c)
+  if(c.season===1&&!at.groups&&day>230&&w.events.some(e=>e.pool96&&e.winner==null&&e.round>(e.pre96?.length||0)&&e.round<e.phase))at.groups=clean(c)
   if(c.season===1&&!at.ladder&&open?.pool96&&open.round>open.phase&&day>230)at.ladder=clean(c)
   if(c.season===2&&!at.summer)at.summer=clean(c)})
  // (Audit B13: with the league cup in mid-year, which of the two spring pictures comes first depends on the course.)
@@ -38,7 +38,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
     await fits(when+' '+e.name+' '+e.year96)
     const seen=await p.evaluate(()=>({heads:document.querySelectorAll('#boards tr.part90').length,tables:document.querySelectorAll('#boards table').length,rows:document.querySelectorAll('#boards tbody tr:not(.part90)').length,text:document.querySelector('#boards').textContent}))
     // A cup in its groups shows every group with its clubs; after them the ladder has the rounds that were played.
-    if(e.pool96&&e.round>0&&e.round<e.phase)assert.ok(seen.rows>=e.ids.length,name+' '+when+' '+e.name+' rows '+seen.rows+' of '+e.ids.length)
+    if(e.pre96?.length>e.round&&e.round>0)assert.equal(seen.rows,0,name+' qualifying has no group table yet')
+    if(e.pool96&&e.round>(e.pre96?.length||0)&&e.round<e.phase)assert.ok(seen.rows>=e.ids.length,name+' '+when+' '+e.name+' rows '+seen.rows+' of '+e.ids.length)
     if(e.winner!=null)assert.ok(seen.text.includes(g.team(e.winner)),name+' '+when+' the winner of '+e.name)
     if(dir&&/Chile/.test(e.name)&&width!==320){await p.evaluate(()=>document.querySelector('#boards')?.scrollIntoView());await p.waitForTimeout(150);await p.screenshot({path:dir+'/c1-'+when+'-'+name+'-'+i+'.png'})}
    }

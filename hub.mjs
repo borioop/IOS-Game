@@ -997,7 +997,7 @@ function refreshBoards(){
         const n=leagues[d][1],[cl,el,co,way]=(wide?places95:places22)(w)[n],rank=wide?ranking95(w).indexOf(n):0
         html+='<div class="paper">'+(cl?row('Liga Elity','TOP '+cl):'')+(wide&&!el?'':row('Puchar Kontynentu',el+' '+form55(el,'miejsce','miejsca','miejsc')))+row('Puchar Odkrywców',String(co))+'<p>'+(wide?[europe95.forecast,el?europe95.cup:europe95.last,...(way?[rank<9?europe95.next:europe95.champion,...(way>1?[europe95.second]:[]),europe95.lost]:[])].join(' '):old?'Prognoza według bieżącego rankingu. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Ten kraj ma co sezon tyle samo miejsc w europejskich pucharach. '+(cl?'Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jeśli nie gra w Lidze Elity.':'Mistrz kraju gra w Pucharze Kontynentu, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Odkrywców.'))+'</p></div>'
       }
-      if(zone)html+='<div class="paper">'+conts.map(x=>row(x.name.split(' · ')[0],x.places[code]+' '+form55(x.places[code],'miejsce','miejsca','miejsc'))).join('')+'<p>'+america95[code].join(' ')+'</p></div>'
+      if(zone)html+='<div class="paper">'+conts.map(x=>row(x.name.split(' · ')[0],seatsIn96(x,code)+' '+form55(seatsIn96(x,code),'miejsce','miejsca','miejsc'))).join('')+'<p>'+america95[code].join(' ')+'</p></div>'
       const four=w.events.some(t=>t.four&&t.d===d)
       const hasPlayoff=w.events.some(t=>t.kind==='playoff'&&(t.d===d||t.upper===d&&!t.four))
       if(four)html+='<p>Awans z miejsc 1–2. W półfinałach grają 3. z 6. i 4. z 5. Zwycięzca finału awansuje.</p>'

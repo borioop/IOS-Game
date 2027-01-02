@@ -26,7 +26,8 @@ const assert=require('node:assert/strict')
    await p.waitForTimeout(600)
    assert.ok(await el.locator('.rail').evaluate(n=>n.scrollLeft>0))
  }
- await click('club');await snap('relations','.relations')
+ await click('life96relacje');await snap('relations','#part-relacje .ties33')
+ await click('club')
  await click('league');await snap('league')
  const pick=async (i,j)=>{
    await p.locator('#boards .picker').nth(i).click()

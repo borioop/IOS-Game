@@ -37,6 +37,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    await open(c);await p.tap('nav [data-id=club]');await tap('league');await p.waitForSelector('#boards .picker')
    const values=await p.evaluate(()=>[...document.querySelector('#boards select').options].map(o=>o.value)),index=n=>c.world.events.findIndex(e=>e.name===n)
    for(const n of names.filter(n=>width===390||/Austriacka 1|Portugalska 3 · 1|Belgijska 2|Duńska 2|Rumuńska [12]|Irlandzka 1|Puchar/.test(n))){
+    // Outside Brazil last spring's finished state cups are omitted until the January draw.
+    const state=cups90.find(cup=>cup.name===n)?.state96
+    if(state&&when==='autumn'&&!state.clubs.includes(c.world.me)){assert.equal(index(n),-1,n);continue}
     const v=values.find(v=>+v===index(n));if(v===undefined){wide.push(name+' no choice '+n);continue}
     await p.evaluate(v=>{const s=document.querySelector('#boards select');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))},v);await p.waitForTimeout(30)
     await fits(when+' '+n);if(dir&&/Austriacka 1|Portugalska 3 · 1|Belgijska 2|Duńska 2|Rumuńska 1|Irlandzka 1|Belgia|Liga Elity/.test(n))await shot(when+'-'+n.replace(/[ ·]+/g,'_'),'#boards')

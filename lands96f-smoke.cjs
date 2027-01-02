@@ -41,9 +41,9 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
    const level=leagues[d][2],code=leagues[d][0]
    if(level===1){
     // The places of the country in the cups of its continent: in a box, in the legend and on the rows.
-    const land=leagues[d][1],cups=cups90.filter(c=>c.zone&&c.places&&Object.keys(c.places).some(k=>leagues[d][0].startsWith({BR:'Liga Braz',AR:'Liga Arg',US:'Liga Amer',MX:'Liga Meks',CO:'Liga Kol',CL:'Liga Chil'}[k])))
-    assert.ok(cups.length,where);assert.equal(s.marks[0],Object.entries(cups.find(c=>c.tier===1).places).find(([k])=>leagues[d][0].startsWith({BR:'Liga Braz',AR:'Liga Arg',US:'Liga Amer',MX:'Liga Meks',CO:'Liga Kol',CL:'Liga Chil'}[k]))[1],where+' marks of the main cup')
-    if(cups.length>1)assert.ok(s.marks[1]>0,where+' marks of the second cup')
+    // Direct places plus the qualifying rounds. Count both cups independently.
+    const expected=[[7,6],[6,6],[6,0],[6,0],[4,4],[4,4]][leagues[d][1]-18]
+    assert.deepEqual(s.marks,expected,where+' direct and qualifying places')
    }else assert.deepEqual(s.marks,[0,0],where)
    if(lang==='pl'){
     /* Audit A1: one table, no zones. */if(code==='Liga Argentyńska 1'){assert.deepEqual(s.heads,[]);assert.ok(s.details.includes('Tabela średniej z trzech lat')&&s.details.includes('Tabela całego roku'),where+' '+s.details);assert.match(s.legend,/Gra o tytuł.*Spadek.*Wielki Puchar Południa.*Puchar Dwóch Oceanów/)}

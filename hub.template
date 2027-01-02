@@ -1104,6 +1104,10 @@ main .mate50{position:absolute;width:86px;min-height:86px;margin:-43px 0 0 -43px
 .dot84{display:none}
 @media(min-width:341px){.snug84 .todo51.wide64>div{grid:auto/repeat(4,minmax(0,1fr))}}.snug84 .todo51.n4x64>div{display:flex}.snug84 .todo51.n4x64 button{flex:1 1 auto;width:auto;padding-inline:3px}.snug84 .todo51:is(.n4x64,.n5x64) button{grid-template-columns:minmax(0,auto);justify-items:center;text-align:center;row-gap:1px}.snug84 .todo51:is(.n4x64,.n5x64) i{display:none}
 @media(max-width:389px){.snug84 .todo51.wide64 small{font-size:11px;letter-spacing:-.25px}}
+/* If the invitation and five tasks cannot fit, keep the match button in
+   normal flow and the optional notification prompt reachable below it. */
+.home.tight84>.invite57{order:1;margin-top:0}
+.home.tight84>.primary{position:relative;bottom:auto}
 .home.tight84 .locker{min-height:66px}.home.tight84 .locker>.ovr{transform:scale(.72);transform-origin:100% 0}.home.tight84 .next361{margin-top:-14px;margin-bottom:3px;padding-block:3px}.home.tight84 .todo51>div{gap:4px}.home.tight84 .next361 small{font-size:11px;line-height:1.08;letter-spacing:-.2px}.home.tight84 .identity br,.home.tight84 .identity small{display:none}.home.tight84 .identity .dot84{display:inline;font-style:normal}
 @media(max-width:389px) and (max-height:700px){.todo51.wide64 small{font-size:11px;letter-spacing:-.25px}}
 @media(max-width:359px){.todo51 button{column-gap:2px}.todo51 small{font-size:11px;letter-spacing:-.25px}}

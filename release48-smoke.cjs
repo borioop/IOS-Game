@@ -62,10 +62,31 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await go('league');assert.deepEqual(await p.locator('.rankTabs button').allTextContents(),lang==='en'?['Scorers','Assists','Goals + assists','Rating','MVP']:['Strzelcy','Asystenci','Kanadyjska','Ocena','MVP']);await p.locator('[data-id=rank5]').tap();await p.locator('.rankTabs').evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-200));await shot('ranking')
   await go('contract');if(await p.locator('[data-id=role48x3]').count()){await p.locator('[data-id=role48x3]').scrollIntoViewIfNeeded();await shot('pozycja');await p.locator('[data-id=role48x3]').tap();await p.locator('dialog .primary, .sheet .primary').last().tap();assert.equal((await state()).role,'Obrońca')}
   // The last match is played for real, on the match page.
+  // The commentary advances automatically. Observe its visible content inside
+  // the match frame from the first paint, even if the driver is still tapping.
+  await p.addInitScript(()=>{
+   if(window===window.top)return
+   const inspect=()=>{
+    const feed=document.querySelector('#feed')
+    if(feed?.offsetHeight&&feed.querySelector('li')?.offsetHeight){
+     window.firstBoard48=feed.innerText
+     if(/Drużyna Przyjaciół|Friends United/i.test(window.firstBoard48))return
+    }
+    requestAnimationFrame(inspect)
+   }
+   requestAnimationFrame(inspect)
+  })
   await go('retire');await p.locator('[data-id=bye48]').scrollIntoViewIfNeeded();await shot('pozegnanie');await p.locator('[data-id=bye48]').tap()
-  const frame=await (await p.waitForSelector('iframe')).contentFrame();await frame.waitForFunction(()=>/Drużyna Przyjaciół|Friends United/i.test(document.body.innerText),null,{timeout:20000});await frame.waitForSelector('#feed li',{timeout:20000});await p.waitForTimeout(400);await shot('mecz')
-  // The first action is drawn with the new look, without a single page error.
-  await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(700);if(await frame.locator('#feed').isVisible())await frame.evaluate(()=>document.querySelector('#go').click());await p.waitForTimeout(500);assert.deepEqual(errors,[]);await shot('akcja')
+  const frame=await (await p.waitForSelector('#arena:not([hidden])')).contentFrame()
+  await frame.waitForFunction(()=>/Drużyna Przyjaciół|Friends United/i.test(window.firstBoard48))
+  await shot('mecz')
+  for(let i=0;i<2&&await frame.locator('#feed').isVisible();i++){
+   await frame.evaluate(()=>document.querySelector('#go').click())
+   await p.waitForTimeout(700)
+  }
+  await frame.waitForSelector('#feed',{state:'hidden'})
+  await frame.locator('canvas:visible').first().waitFor()
+  assert.deepEqual(errors,[]);await shot('akcja')
   const seed=(await state()).byeSeed48;assert.ok(seed!=null)
   await p.evaluate(seed=>{const f=document.querySelector('iframe');window.dispatchEvent(new MessageEvent('message',{source:f.contentWindow,origin:location.origin,data:{otReport:{seed,score:[3,2],goals:2,assists:1,rating:9.1,minutes:90,actions:[],timeline:[]}}}))},seed)
   await p.locator('.bye48').waitFor();const s=await state();assert.deepEqual(s.bye48.score,[3,2]);assert.equal(s.goals,c.goals);assert.equal(s.played,c.played);await shot('po-pozegnaniu')
