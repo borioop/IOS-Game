@@ -203,6 +203,7 @@ export const cont95={
  'Wielki Puchar Południa':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Do 1/8 finału awansują po dwa najlepsze kluby z każdej grupy, a trzecie przechodzą do Pucharu Dwóch Oceanów.',ties96,pensText96],
  'Puchar Dwóch Oceanów':['W fazie grupowej grają 32 kluby w ośmiu grupach po cztery.','Zwycięzcy grup awansują od razu do 1/8 finału.','Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.',ties96,pensText96],
  'Superpuchar Południa':['Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.'],
+ 'Puchar Kanady':['W pucharze gra 15 klubów z Kanady: trzy z ligi USA, osiem z ligi Kanady i czterech mistrzów regionów.', 'Obrońca trofeum czeka w ćwierćfinale. Ćwierćfinały i półfinały to mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.', 'Zdobywca pucharu gra w następnym Wielkim Pucharze Północy.'],
  'Wielki Puchar Północy':['W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.','Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.',awayText96]
 }
 // The places of a country in the cups of its continent, on the page of its first league: who has the right first.

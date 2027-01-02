@@ -7185,6 +7185,9 @@ Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na neutralnym 
 Zwycięzcy grup awansują od razu do 1/8 finału.|The group winners go straight to the Round of 16.
 Kluby z drugich miejsc grają o 1/8 finału dwumecz z trzecimi klubami grup Wielkiego Pucharu Południa.|The runners-up play a two-legged tie for the Round of 16 against the third-placed clubs of the Grand Southern Cup groups.
 Zdobywca Wielkiego Pucharu Południa gra mecz i rewanż ze zdobywcą Pucharu Dwóch Oceanów.|The Grand Southern Cup winner plays the Twin Oceans Cup winner home and away.
+W pucharze gra 15 klubów z Kanady: trzy z ligi USA, osiem z ligi Kanady i czterech mistrzów regionów.|The cup has 15 clubs from Canada: three from the U.S. league, eight from Canada's league and four regional champions.
+Obrońca trofeum czeka w ćwierćfinale. Ćwierćfinały i półfinały to mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|The holder waits in the quarter-finals. Quarter-finals and semi-finals are two legs, and the final is one match at the ground of one of the finalists.
+Zdobywca pucharu gra w następnym Wielkim Pucharze Północy.|The winner plays in the next Grand Northern Cup.
 W pierwszej rundzie grają 22 kluby, a pięć najlepszych czeka na nie w 1/8 finału.|Round one has 22 clubs, and the five best wait for them in the Round of 16.
 Do półfinałów gra się mecz i rewanż, a finał to jeden mecz na stadionie jednego z finalistów.|Up to the semi-finals ties are played home and away, and the final is a single match at the ground of one of the finalists.
 Pierwszeństwo mają mistrzowie i zdobywca pucharu kraju, potem decyduje tabela roku.|The champions and the national cup winner come first, then the full-year table decides.
