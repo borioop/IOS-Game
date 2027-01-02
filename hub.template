@@ -775,6 +775,9 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .joys39{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#29446a;border-top:1px solid #29446a}.joys39 .joy96:last-child:nth-child(even){grid-column:1/-1}
 .joys39 .joy96{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:11px 12px 10px;min-height:124px;border:0;border-radius:0;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;text-shadow:0 1px 5px #000,0 0 2px #000}
 .joys39 .joy96:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,#071330b0 58%,#061129f5 92%),var(--art) 80% var(--high,14%)/cover;filter:brightness(1.18)}
+.joys39 .joy96.a-salto{padding-top:86px}
+.joys39 .joy96.a-salto:before{bottom:auto;height:140px;background:linear-gradient(180deg,transparent 58px,#071330bc 96px,#071530 140px),var(--art) 84% top/cover}
+.joys39 .joy96.a-salto.shut:before{height:100%;background-size:100% 100%,auto 140px;background-repeat:no-repeat;filter:grayscale(.85);opacity:.65}
 .joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 .shut{color:#b9c8dd}.joys39 .shut:before{filter:grayscale(.85) brightness(.5)}
 /* v38: the dressing room, interviews and the public image */
 /* v66: whom the free evening goes to */
