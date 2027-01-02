@@ -27,7 +27,7 @@ const count=(ids,games)=>{
  return t
 }
 test('C1: the cups as they are written',()=>{
- assert.deepEqual(mine.map(c=>c.name),[BR,AR,US,CO,CL,CLL])
+ assert.deepEqual(mine.map(c=>c.name),[BR,AR,US,CO,CL,CLL,/* v96 */'Puchar Kanady'])
  assert.ok(!cups90.some(c=>c.land===land('MX')),'Mexico has no cup')
  for(const c of mine){
   assert.equal(c.year,1,c.name)

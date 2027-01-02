@@ -59,7 +59,7 @@ test('Europe: Christmas football, tie-breaks and the words for them',()=>{
 test('Europe: cups and super cups',()=>{
  // The finals of the first six countries and of the later ones on their real days.
  assert.deepEqual(Object.entries(finals96).map(([n,d])=>n+' '+date(d)),['Polska 05-03','Anglia 05-22','Niemcy 05-29','Hiszpania 04-24','Włochy 05-19','Francja 05-15'])
- assert.deepEqual(semis96,['Puchar kraju · Anglia'])
+ assert.deepEqual(semis96,['Puchar kraju · Anglia',/* v96: the super cup of Chile plays in the town of its final */'Superpuchar · Chile'])
  const cup=n=>cups90.find(c=>c.name==='Puchar kraju · '+n)
  assert.deepEqual([cup('Szwecja').pool,cup('Szwecja').pre.play],[{groups:8,size:4,rounds:3,take:1},[62]])
  assert.deepEqual([cup('Rumunia').pool,cup('Rumunia').pre.play],[{groups:4,size:6,rounds:3,take:2},[40,32,16]])

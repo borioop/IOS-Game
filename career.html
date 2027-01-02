@@ -8297,7 +8297,17 @@ const clubs90=[
  ['Fort Lauderdale Canals','#00843D','#0033A0',20,37,7000,0],
  ['Thousand Oaks Chaparral','#7A4A1E','#F2E2C4',20,35,2000,0],
  ['Buin Viñedos','#FFD100','#111111',23,36,2600,0],
- ['Quintero Bahía','#6CACE4','#0033A0',23,31,2500,0]
+ ['Quintero Bahía','#6CACE4','#0033A0',23,31,2500,0],
+ ['Langford Arbutus','#2E8B8B','#F2F2F2','Kanada',53,6000,'N'],
+ ['Langley Sockeye','#1C1C1C','#D4AF37','Kanada',50,6500,'N'],
+ ['Calgary Chinook','#C8102E','#0B6E4F','Kanada',56,6000,'N'],
+ ['Toronto Ravines','#5A2D82','#F5F5F5','Kanada',50,7000,'N'],
+ ['Halifax Lighthouse','#1B365D','#8FB8DE','Kanada',51,7000,'N'],
+ ['Montréal Mont-Royal','#6C1D45','#E8E8E8','Kanada',49,5000,'N'],
+ ['Edmonton Aurora','#0F4C81','#F2C75C','Kanada',39,2500,'N'],
+ ['Langley Orchards','#2F6B2F','#F0E6C8','Kanada',37,2000,'N'],
+ ['Milton Harvest','#B5651D','#1E1E1E','Kanada',38,2000,'N'],
+ ['Laval Rivière','#00529B','#FFFFFF','Kanada',38,2500,'N']
 ]
 const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}
 const ground90={"434":9400,"479":6000}
@@ -8815,7 +8825,7 @@ const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home:1}],['
  // semi-finals 19-20 Jan and the final on 24 Jan; Colombia the two champions of the year over two legs, 20 and 27 Jan
  // (here the 21st: the game's league of Colombia opens on the 20th).
  ...(stage90>2?[['Brazylia',[276],{year:1}],['Chile',[268,277],{four:1,year:1}],['Kolumbia',[271,281],{year:1,legs:1,crowns:1,home:1}]]:[])]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
-const summerCup96=stage90>2&&real96?{name:'Letni Puchar Dwóch Lig',lands:['Meksyk','USA'],days:[1,3,5,27,37,46,47]}:null
+const summerCup96=stage90>2&&real96?{name:'Letni Puchar Dwóch Lig',lands:['Meksyk','USA'],days:[1,3,5,27,37,46,47],first:[1479,1486,1482,1485,1478,1487,1476,1475,1473,1477,1488,1483,1491,1495,1484,1480,1481,1474]}:null
 const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 const legs95=t=>t.bar90?.legs||t.legs95
 function step90(t,round=t.round){
@@ -8901,8 +8911,10 @@ const euro96=real96?{'Puchar kraju · Szkocja':c=>({...last96(c,473),neutral:4})
 const ko96=[322,332,352,362,402,412,432,446]
 const europe96d=[[52,112,122,152,182,212,272,282,...ko96,500],[62,112,122,152,182,212,272,282,...ko96,482],[112,122,152,182,212,222,...ko96,494]]
 const finals96=real96?{Polska:442,Anglia:474,Niemcy:487,Hiszpania:426,Włochy:469,Francja:462}:{}
-const semis96=real96?['Puchar kraju · Anglia']:[]
-const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96)
+const semis96=real96?['Puchar kraju · Anglia','Superpuchar · Chile']:[]
+const usa96=plan.findIndex(p=>p.code==='US')
+const canada96=stage90>2&&real96&&usa96>=0?[{name:'Puchar Kanady',land:countries.length+usa96,need:countries.length+usa96,canada96:1,dates:[416,16,26,56,66,126],play:[14,8,4,2],legs:[1,2,2,1],late:{clubs:1,from:1},year:1,home:1,final:['Toronto','Kanada',45000]}]:[]
+const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96,canada96)
 const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 const places90=n=>plan[n-countries.length]?.europe
 const coeff90=n=>stage90>1?plan[n-countries.length].coeff:[12,8][n-countries.length]
@@ -9816,6 +9828,9 @@ function final88(t){
  // v96: a list names the steps on neutral ground (Ireland: the final and the last match).
  if(t.bar90)return Array.isArray(t.bar90.neutral)?t.bar90.neutral.includes(step90(t).step):!!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
  if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // v96: the knock-out of the summer cup of the north is played in the USA at grounds the organisers choose (2026:
+ // three of the four quarter-finals away from the U.S. club's own stadium), so no side is at home.
+ if(t.summer96)return t.round>=t.phase
  // v96: the semi-finals at the ground of the final.
  if(semis96.includes(t.name)&&t.alive?.length<=4&&t.pairs.length<=2)return true
  // v96: a super cup at the champion's ground has a host.
@@ -79212,7 +79227,9 @@ function season(c){
   seek(c)
 }
 function summer97(w,before){
-  const [mx,us]=summerCup96.lands.map(n=>merit96(w,lands.indexOf(n),before).slice(0,18))
+  // Before the first table of the U.S. league there is the real list of 2027, in the order of strength.
+  const [mx,us]=summerCup96.lands.map(n=>{const all=merit96(w,lands.indexOf(n),before),d=top90(lands.indexOf(n)),fresh=all.length===w.divisions[d].length&&!hasTable96(w,d,before)
+   return (fresh&&n==='USA'?all.filter(id=>summerCup96.first.includes(id)):all).slice(0,18)})
   if(mx.length<18||us.length<18)return null
   const sets=range(6).map(g=>[mx[g],mx[g+6],mx[g+12],us[g],us[g+6],us[g+12]])
   return Object.assign(add(w,summerCup96.name,"cup",sets.flat(),summerCup96.days),{play90:[8,4,2,2],legs95:[1,1,1,1],phase:3,group:true,size:6,summer96:1,third84:true,sides96:[mx,us]})
@@ -79250,6 +79267,14 @@ function quiet96(c,bar){
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
   let {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
+  // v96: Canada's cup: the Canadian clubs of the league of the USA and the clubs of Canada itself; the holder waits a round.
+  if(cup.canada96){
+    const away=cups90.find(c=>c.land===land&&c.out)?.out||[],home=guests96('N').filter(g=>g.land==='Kanada').map(g=>g.id)
+    for(const id of home)w.power[id]??=base31[id]
+    const all=[...away,...home],won=(before||w.events).findLast(e=>e?.name===name&&e.winner!=null)?.winner
+    const holder=all.includes(won)?won:all.slice().sort((a,b)=>w.power[b]-w.power[a])[0],days=dates.map(clear83)
+    return Object.assign(add(w,name,'cup',shuffle(w,all.filter(id=>id!==holder)).concat(holder),now?days.filter(now):days),{play90:play,legs95:legs,phase:0,days96:days})
+  }
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
   const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id)&&!out?.includes(id))
   // Audit A5: so many clubs of every league, the best of last year's tables (pick, in the order of the levels).
@@ -79287,6 +79312,7 @@ function cup90(w,cup,now,before){
   // A cup of the calendar year keeps its days: only a part of them lies in this season (now).
   return Object.assign(add(w,name,'cup',ids,now?days.filter(now):days),{play90:play,...(legs||pool?{legs95:legs||play.map(()=>1),phase:pool?pool.rounds:0}:{}),...(pool?{pool96:pool.take,group:true,size:pool.size}:{}),...(pre?{pre96:pre.play,phase:pre.play.length+pool.rounds,...(pre.split?{split96:1}:{})}:{}),...(year?{days96:days}:{})})
 }
+const hasTable96=(w,d,src)=>!!(src===w.events?w.events.find(e=>e.closed95===d):src?.[d]?.kind==='league'&&src[d].round)
 function merit96(w,n,src,second){
   const d=top90(n),e=src===w.events?w.events.find(e=>e.closed95===d):src?.[d]?.kind==='league'&&src[d].round?src[d]:null
   const strong=w.divisions[d].slice().sort((a,b)=>w.power[b]-w.power[a])
@@ -79306,17 +79332,23 @@ function visitors96(w,zone,n,taken,sure=[]){
 }
 function north96(w,cup,src){
   const codes=codes96('N'),away=cups90.find(c=>c.land===codes.US&&c.out)?.out||[],all=[codes.MX,codes.US].map(n=>merit96(w,n,src))
+  // v96: the winner of Canada's cup has Canada's first seat (in life all three go through Canada: the cup and its own league).
+  const won96=(src||w.events).findLast(e=>e?.name==='Puchar Kanady'&&e.winner!=null)?.winner
   const mx=all[0].slice(0,cup.places.MX),us=all[1].filter(id=>!away.includes(id)).slice(0,cup.places.US),best=all[1].find(id=>away.includes(id))
   const guests=guests96('N').map(g=>({...g,mark:(w.power[g.id]??=base31[g.id])+rand(w)*8})).sort((a,b)=>b.mark-a.mark)
-  const of=name=>guests.filter(g=>g.land===name).map(g=>g.id),isles=of('Jamajka').slice(0,cup.isles),canada=[...(best!=null?[best]:[]),...of('Kanada')].slice(0,cup.canada)
+  const of=name=>guests.filter(g=>g.land===name).map(g=>g.id),isles=of('Jamajka').slice(0,cup.isles),canada=[...new Set([...(won96!=null?[won96]:best!=null?[best]:[]),...of('Kanada')])].slice(0,cup.canada)
   const count={},centre=[]
   for(const g of guests)if(!['Kanada','Jamajka'].includes(g.land)&&centre.length<cup.centre+cup.isles-isles.length&&(count[g.land]||0)<3){count[g.land]=(count[g.land]||0)+1;centre.push(g.id)}
+  // v96: the summer cup that counts is last season's when the cup is drawn at the start of a season (src).
   // v96: the three seats of the summer cup go to its first three (winner, beaten finalist, third), the winner waits a round.
   // A club already in by its league leaves its seat to the strongest club left, as before the summer cup was built.
-  const sc=w.events.findLast(e=>e.summer96&&e.winner!=null),last=sc?.games.at(-1),podium=sc?[sc.winner,last[0]===sc.winner?last[1]:last[0],sc.bronze84]:[]
+  const sc=(src||w.events).findLast(e=>e?.summer96&&e.winner!=null),last=sc?.games.at(-1),podium=sc?[sc.winner,last[0]===sc.winner?last[1]:last[0],sc.bronze84]:[]
   const taken=new Set([...mx,...us,...canada]),won=podium.filter(id=>id!=null&&!taken.has(id)),rest=all.flat().filter(id=>!taken.has(id)&&!won.includes(id)).map(id=>[id,w.power[id]+rand(w)*8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
   const summer=[...won,...rest].slice(0,cup.summer)
-  const byes=[mx[0],us[0],centre[0],isles[0]??centre[1],summer[0]]
+  // The winner of the summer cup waits a round also when its league put it in already (2027: "the champion earns a
+  // bye to the round of 16"); its seat of the summer cup still goes to the next club.
+  const four=[mx[0],us[0],centre[0],isles[0]??centre[1]],first=podium[0]
+  const byes=[...four,first!=null&&taken.has(first)&&!four.includes(first)?first:summer[0]]
   return [...mx,...us,...canada,...centre,...isles,...summer].filter(id=>!byes.includes(id)).concat(byes)
 }
 function seats96(w,cup,src){
@@ -79330,7 +79362,7 @@ function seats96(w,cup,src){
     let list=merit96(w,n,src,cup.tier===2).filter(id=>!taken.has(id)).slice(0,cup.places[code]||0)
     // One of the places of the league of the USA belongs to the best club of Canada.
     const canada=code==='US'&&cups90.find(c=>c.land===n&&c.out)?.out
-    if(canada&&!list.some(id=>canada.includes(id))){const best=merit96(w,n,src).find(id=>canada.includes(id));if(best!=null)list=[...list.slice(0,-1),best]}
+    if(canada&&!cups90.some(c=>c.canada96)&&!list.some(id=>canada.includes(id))){const best=merit96(w,n,src).find(id=>canada.includes(id));if(best!=null)list=[...list.slice(0,-1),best]}
     clubs.push(...list)
   }
   // A holder without a place of its own comes in for a guest.
@@ -85073,7 +85105,7 @@ function medals43(c,family){
  family('Mistrzostwo kraju',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier===1),[1,3,5,10])
  family('Mistrzostwo niższej ligi',honors(c,(h,a)=>h.startsWith('Mistrzostwo ·')&&a.tier>1),[1,2])
  family('Awans',honors(c,h=>h==='Awans'),[1,2,4])
- family('Krajowy puchar',honors(c,h=>h.startsWith('Puchar kraju')),[1,3,5,10])
+ family('Krajowy puchar',honors(c,h=>h.startsWith('Puchar kraju')||h==='Puchar Kanady'),[1,3,5,10])
  family('Liga Elity',honors(c,h=>h==='Liga Elity'),[1,3,5])
  family('Puchar Kontynentu',honors(c,h=>h==='Puchar Kontynentu'),[1,2])
  family('Puchar Odkrywców',honors(c,h=>h==='Puchar Odkrywców'),[1])
