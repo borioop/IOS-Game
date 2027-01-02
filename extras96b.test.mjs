@@ -53,21 +53,25 @@ test('v96: trophies are counted per place, and every cup and super cup is a trop
   year(4,'Klub C',['Puchar kraju · Brazylia','Wielki Puchar Południa · Ameryka Południowa','Superpuchar Południa · Ameryka Południowa','Puchar Dwóch Oceanów · Ameryka Południowa','Mistrzostwo · Liga Brazylijska 1']),
   year(5,'Klub D',['Wielki Puchar Północy · Ameryka Północna','Puchar kraju · USA','Spadek','Mistrzostwo · Liga Kolumbijska 3 · 1'])]}
  const html=trophyRoom52(c,s=>'Sezon '+s),[cups,own]=html.split('<h3>Wyróżnienia</h3>')
- const tiles=part=>Object.fromEntries([...part.matchAll(/<figure class="tile52">.*?<\/figure>/g)].map(m=>[m[0].match(/<b>(.*?)<\/b>/)[1],{n:+(m[0].match(/<em>× (\d+)<\/em>/)?.[1]||1),where:(m[0].match(/class="where96">(.*?)<\/span><small>|class="where96">(.*?)<\/span><\/figcaption>/)||[]).slice(1).find(Boolean)?.replace(/<[^>]+>/g,'').replaceAll('\u00a0',' ')}]))
+ // v96 (owner): a national cup, league cup or super cup is one statue per country, so its tile is named with its place.
+ const tiles=part=>Object.fromEntries([...part.matchAll(/<figure class="tile52">.*?<\/figure>/g)].map(m=>{
+  const b=m[0].match(/<b>(.*?)<\/b>/)[1],where=(m[0].match(/class="where96">(.*?)<\/span><small>|class="where96">(.*?)<\/span><\/figcaption>/)||[]).slice(1).find(Boolean)?.replace(/<[^>]+>/g,'').replaceAll('\u00a0',' ')
+  return [/^(Puchar kraju|Puchar ligi|Superpuchar)$/.test(b)&&where?b+' · '+where:b,{n:+(m[0].match(/<em>× (\d+)<\/em>/)?.[1]||1),where}]}))
  const t=tiles(cups),o=tiles(own)
  // Nothing is lost: every honour of the archive stands on a shelf, with its number.
  const total=c.archive.flatMap(a=>a.honors).filter(h=>h!=='Spadek').length
  assert.equal([...Object.values(t),...Object.values(o)].reduce((n,x)=>n+x.n,0)-4,total,'all counted (4 are the matches of the career)')
- assert.deepEqual(t['Puchar kraju'],{n:5,where:'Niemcy ×2, Anglia, Brazylia, USA'})
+ for(const [k,n] of [['Niemcy',2],['Anglia',1],['Brazylia',1],['USA',1]])assert.equal(t['Puchar kraju · '+k]?.n,n,k)
  assert.deepEqual(t['Mistrzostwo'],{n:5,where:'Liga Niemiecka 1 ×2, Liga Angielska 1, Liga Brazylijska 1, Liga Kolumbijska 3'})
- assert.equal(t['Puchar ligi'].where,'Anglia');assert.equal(t['Liga Elity'].n,1)
+ assert.ok(t['Puchar ligi · Anglia']);assert.equal(t['Liga Elity'].n,1)
  for(const name of ['Superpuchar Elity','Superpuchar Południa','Wielki Puchar Południa','Wielki Puchar Północy','Puchar Dwóch Oceanów'])assert.ok(t[name],name+' is a trophy of the team')
  assert.equal(t['Wielki Puchar Południa'].where,'Ameryka Południowa')
  assert.deepEqual(o['Król strzelców'],{n:3,where:'Liga Niemiecka 1, Liga Angielska 1, Puchar kraju · Anglia'})
  assert.equal(o['Zawodnik meczu'].n,4)
  assert.doesNotMatch(html,/i inne/);assert.doesNotMatch(file('scene52.mjs'),/' i inne'/)
  // The shelf of one season counts the same way.
- assert.match(honours52(['Puchar kraju · Niemcy','Puchar kraju · Niemcy','Puchar kraju · Anglia']),/Niemcy<i>\u00a0×2<\/i><\/span>, <span>Anglia<\/span>.*<em>× 3<\/em>/)
+ // (One statue per country: Germany twice, England once.)
+ assert.match(honours52(['Puchar kraju · Niemcy','Puchar kraju · Niemcy','Puchar kraju · Anglia']),/<span>Niemcy<\/span>.*<em>× 2<\/em>.*<span>Anglia<\/span>/)
  for(const name of ['Superpuchar Elity','Superpuchar · Niemcy','Wielki Puchar Północy · Ameryka Północna','Letni Puchar · Ameryka Północna','Puchar Dwóch Oceanów · Ameryka Południowa']){assert.ok(team52(name),name);assert.notEqual(trophy52(name),'klucz',name+' has a statue of its own kind')}
  for(const name of ['Król strzelców · Puchar kraju · Anglia','Kryształowa Piłka','Zawodnik turnieju · Puchar kraju · Anglia','Jedenastka sezonu'])assert.ok(!team52(name),name)
  // No word of a caption is cut in the middle any more.

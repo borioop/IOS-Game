@@ -7514,3 +7514,4 @@ Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na
 Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|İki maç sonunda eşitlik olursa deplasman golleri, sonra doğrudan penaltılar belirler. Uzatma yalnızca finalde oynanır.
 Awans dzięki bramkom na wyjeździe|Deplasman golleriyle tur atladı
 Letni Puchar Dwóch Lig|İki Lig Yaz Kupası
+Puchar Kanady|Kanada Kupası

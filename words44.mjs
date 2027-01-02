@@ -7312,4 +7312,5 @@ Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na
 Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|A level tie is decided by away goals, then straight by penalties. Only the final has extra time.
 Awans dzięki bramkom na wyjeździe|Through on away goals
 Letni Puchar Dwóch Lig|Two Leagues Summer Cup
+Puchar Kanady|Canada Cup
 `

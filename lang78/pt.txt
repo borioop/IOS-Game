@@ -7337,3 +7337,4 @@ Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na
 Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|Empate no placar agregado é decidido pelos gols fora de casa e depois direto nos pênaltis. Só a final tem prorrogação.
 Awans dzięki bramkom na wyjeździe|Classificado pelos gols fora de casa
 Letni Puchar Dwóch Lig|Copa de Verão das Duas Ligas
+Puchar Kanady|Copa do Canadá
