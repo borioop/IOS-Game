@@ -8810,7 +8810,10 @@ const own96=real96?[
  bar96('Dania',1,{name:'Baraż o puchary · Liga Duńska 1',past:3,seats:[[1,1,0,'p'],[1,7]],play:[2],legs:[1],prize:'euro',days:[[478]]})
 ]:[]
 const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home:1}],['Hiszpania',[292,296],{four:1}],['Włochy',[232]],['Francja',[4]],['Holandia',[2],{home:1}],
- ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}]]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
+ ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}],
+ // v96, the Americas of 2027 (federations' calendars): Brazil one match in Brasília on 24 Jan; Chile four clubs in one town,
+ // semi-finals 19-20 Jan and the final on 24 Jan; Colombia the two champions of the year over two legs, 20 and 27 Jan.
+ ...(stage90>2?[['Brazylia',[282],{year:1}],['Chile',[274,282],{four:1,year:1}],['Kolumbia',[272,286],{year:1,legs:1,crowns:1,home:1}]]:[])]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
 const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 const legs95=t=>t.bar90?.legs||t.legs95
 function step90(t,round=t.round){
@@ -79185,6 +79188,10 @@ function season(c){
   sync(c)
   seek(c)
 }
+function champs96(w,n){
+  const d=top90(n),e=w.events.find(e=>e?.closed95===d)||(w.events[d]?.kind==='league'?w.events[d]:null),two=e?[...new Set(crowns96(e))]:[]
+  return two.length>=2?two.slice(0,2):clubs96(w,n,w.events)
+}
 function clubs96(w,n,src){
   const d=top90(n),e=src.find(e=>e?.closed95===d)||(src[d]?.kind==='league'?src[d]:null)
   if(!e)return null
@@ -79195,7 +79202,7 @@ function clubs96(w,n,src){
 function super96(w,s,list){
   if(!list||list.length<(s.four?4:2)||w.events.some(e=>e.name===s.name&&e.winner==null))return null
   // Four clubs: the champion meets the beaten finalist, the cup winner the second of the league.
-  return Object.assign(add(w,s.name,'cup',s.four?[list[0],list[3],list[1],list[2]]:list.slice(0,2),s.days.map(clear83)),{play90:s.four?[4,2]:[2],super96:s.home?2:1})
+  return Object.assign(add(w,s.name,'cup',s.four?[list[0],list[3],list[1],list[2]]:list.slice(0,2),s.days.map(clear83)),{play90:s.four?[4,2]:[2],super96:s.home?2:1},s.legs?{legs95:[2],phase:0}:{})
 }
 const stale96=(w,d)=>year90(d)&&!!w.events[d]?.rule90&&JSON.stringify(w.events[d].rule90)!==JSON.stringify(rules90[d])
 function bar96(w,{name,d,upper,seats:all,days,turn,...bar},seats,dates){
@@ -79411,7 +79418,7 @@ function turn95(c){
   if(guests96('S').some(({id})=>!w.rosters[id]))squads96(c)
   for(const cup of cups90)if(cup.year&&w.divisions.length>top90(cup.need??cup.land)&&!w.events.some(e=>e.name===cup.name&&(e.winner==null||!e.year96))){const t=cup90(w,cup,day=>day>230);if(t){t.year96=2026+c.season;cups++}}
   // v96: the super cup of a country of the calendar year opens its new year.
-  if(wide90(w))for(const s of supers96)if(s.year&&w.divisions.length>top90(s.land)&&super96(w,s,clubs96(w,s.land,w.events)))cups++
+  if(wide90(w))for(const s of supers96)if(s.year&&w.divisions.length>top90(s.land)&&super96(w,s,s.crowns?champs96(w,s.land):clubs96(w,s.land,w.events)))cups++
   if(cups)w.calendar.sort((a,b)=>a[0]-b[0])
   w.turn95={season:c.season,...(mine?{me:w.me}:{})}
   if(mine){

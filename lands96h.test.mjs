@@ -65,9 +65,11 @@ test('Europe: cups and super cups',()=>{
  assert.deepEqual([cup('Rumunia').pool,cup('Rumunia').pre.play],[{groups:4,size:6,rounds:3,take:2},[40,32,16]])
  assert.equal(cup('Szkocja').neutral,4)
  // Twelve super cups: four clubs in Spain and Turkey, at the champion's ground in four countries, Ireland in February.
- assert.equal(supers96.length,12);assert.deepEqual(supers96.filter(s=>s.four).map(s=>lands[s.land]),['Hiszpania','Turcja'])
- assert.deepEqual(supers96.filter(s=>s.home).map(s=>lands[s.land]),['Niemcy','Holandia','Belgia','Irlandia'])
- const ie=supers96.find(s=>s.year);assert.equal(lands[ie.land],'Irlandia');assert.equal(date(ie.days[0]).slice(0,2),'02')
+ // (v96, group 3 of the Americas: Brazil, Chile and Colombia follow, lands96j checks them.)
+ const eu=supers96.filter(s=>europe90.includes(s.land))
+ assert.equal(eu.length,12);assert.deepEqual(eu.filter(s=>s.four).map(s=>lands[s.land]),['Hiszpania','Turcja'])
+ assert.deepEqual(eu.filter(s=>s.home).map(s=>lands[s.land]),['Niemcy','Holandia','Belgia','Irlandia'])
+ const ie=eu.find(s=>s.year);assert.equal(lands[ie.land],'Irlandia');assert.equal(date(ie.days[0]).slice(0,2),'02')
  assert.equal(date(supers96.find(s=>lands[s.land]==='Włochy').days[0]).slice(0,2),'12')
 })
 test('Europe: the three cups of the continent',()=>{
@@ -113,7 +115,7 @@ test('Europe: two seasons by the book',()=>{
   if(name!=='end')return
   ends++
   for(const e of w.events){
-   if(e.super96&&e.winner!=null)supers.add(e.name+(e.play90.length>1?' 4':''))
+   if(e.super96&&e.winner!=null&&!/ · (Brazylia|Chile|Kolumbia)$/.test(e.name))supers.add(e.name+(e.play90.length>1?' 4':''))
    if(e.pre96&&e.winner!=null)pools.add(e.name+' '+e.all96.length+' '+e.ids.length)
   }
   const list=ranking95(w),p=places95(w)

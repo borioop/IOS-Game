@@ -149,7 +149,10 @@ const own96=real96?[
 // v96: the super cups of the countries. days: when; four: the champion, the cup winner and both runners-up; home: at the champion's ground;
 // year: a league of the calendar year, so the match opens the new year (Ireland, in February).
 export const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home:1}],['Hiszpania',[292,296],{four:1}],['Włochy',[232]],['Francja',[4]],['Holandia',[2],{home:1}],
- ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}]]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
+ ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}],
+ // v96, the Americas of 2027 (federations' calendars): Brazil one match in Brasília on 24 Jan; Chile four clubs in one town,
+ // semi-finals 19-20 Jan and the final on 24 Jan; Colombia the two champions of the year over two legs, 20 and 27 Jan.
+ ...(stage90>2?[['Brazylia',[282],{year:1}],['Chile',[274,282],{four:1,year:1}],['Kolumbia',[272,286],{year:1,legs:1,crowns:1,home:1}]]:[])]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
 export const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 //          euro - the winner gets a place in Europe. days: the dates, when they are not in June.
 // The step of the play-offs or of a cup that is played now, and which of its matches. A cup with

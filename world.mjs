@@ -424,6 +424,11 @@ function season(c){
   seek(c)
 }
 // v96: who plays a super cup: the champion, the cup winner, then the next of the table and the beaten finalist.
+// v96: Colombia's super cup: the champions of the two tournaments of the year (the cup winner when one club took both).
+function champs96(w,n){
+  const d=top90(n),e=w.events.find(e=>e?.closed95===d)||(w.events[d]?.kind==='league'?w.events[d]:null),two=e?[...new Set(crowns96(e))]:[]
+  return two.length>=2?two.slice(0,2):clubs96(w,n,w.events)
+}
 function clubs96(w,n,src){
   const d=top90(n),e=src.find(e=>e?.closed95===d)||(src[d]?.kind==='league'?src[d]:null)
   if(!e)return null
@@ -434,7 +439,7 @@ function clubs96(w,n,src){
 function super96(w,s,list){
   if(!list||list.length<(s.four?4:2)||w.events.some(e=>e.name===s.name&&e.winner==null))return null
   // Four clubs: the champion meets the beaten finalist, the cup winner the second of the league.
-  return Object.assign(add(w,s.name,'cup',s.four?[list[0],list[3],list[1],list[2]]:list.slice(0,2),s.days.map(clear83)),{play90:s.four?[4,2]:[2],super96:s.home?2:1})
+  return Object.assign(add(w,s.name,'cup',s.four?[list[0],list[3],list[1],list[2]]:list.slice(0,2),s.days.map(clear83)),{play90:s.four?[4,2]:[2],super96:s.home?2:1},s.legs?{legs95:[2],phase:0}:{})
 }
 // Stage 3: a league of the calendar year that began by rules older than today's.
 const stale96=(w,d)=>year90(d)&&!!w.events[d]?.rule90&&JSON.stringify(w.events[d].rule90)!==JSON.stringify(rules90[d])
@@ -681,7 +686,7 @@ function turn95(c){
   if(guests96('S').some(({id})=>!w.rosters[id]))squads96(c)
   for(const cup of cups90)if(cup.year&&w.divisions.length>top90(cup.need??cup.land)&&!w.events.some(e=>e.name===cup.name&&(e.winner==null||!e.year96))){const t=cup90(w,cup,day=>day>230);if(t){t.year96=2026+c.season;cups++}}
   // v96: the super cup of a country of the calendar year opens its new year.
-  if(wide90(w))for(const s of supers96)if(s.year&&w.divisions.length>top90(s.land)&&super96(w,s,clubs96(w,s.land,w.events)))cups++
+  if(wide90(w))for(const s of supers96)if(s.year&&w.divisions.length>top90(s.land)&&super96(w,s,s.crowns?champs96(w,s.land):clubs96(w,s.land,w.events)))cups++
   if(cups)w.calendar.sort((a,b)=>a[0]-b[0])
   w.turn95={season:c.season,...(mine?{me:w.me}:{})}
   if(mine){
