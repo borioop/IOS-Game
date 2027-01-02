@@ -55,3 +55,17 @@ test('the first three of the summer cup play the cup of the north; the winner wa
   checked++;assert.equal(next.byes96,5);assert.ok(next.ids.slice(-5).includes(s.winner)||podium.indexOf(s.winner)>0,'the winner rests in round one')}
  assert.ok(checked>=1,'a cup of the north after a summer cup: '+done.length+' / '+north.length)
 })
+// v96: the save rebuilds the table of the summer cup from its results and the winners of the penalties (pens96),
+// so it is not kept as it is; a career in the middle of the cup comes back to the letter.
+test('the save rebuilds the summer cup table from results and penalty winners',async()=>{
+ const {write90,read90}=await import('./save90.mjs'),json=JSON.stringify
+ let mid=null,done=null
+ play(g,{seed:4,origin:20,nationality:3,seasons:3},(name,c)=>{const e=c.world?.events?.find(e=>e.summer96);if(!e||mid&&done)return
+  if(!mid&&e.pens96?.length&&e.winner==null)mid=structuredClone(c);if(!done&&e.winner!=null&&e.pens96?.length)done=structuredClone(c)})
+ assert.ok(mid&&done,'a summer cup with penalties in its league phase, running and finished')
+ for(const c of [mid,done]){
+  assert.ok(json(read90(write90(c)))===json(c))
+  const i=c.world.events.findIndex(e=>e.summer96),core=JSON.parse(write90(c)).core.world.events[i]
+  assert.equal(core.table,0,'the table follows')
+ }
+})
