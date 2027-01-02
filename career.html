@@ -87817,7 +87817,7 @@ function scenePage52(c,s,{btn,badge,colors,at=0}){
   '<div class="head52"><small>'+safe(s.name.replace(/^Mistrzostwo · /,''))+'</small><h1>'+(lost?'Srebro':s.kind==='title'&&s.up?'Mistrzostwo i awans':title)+'</h1>'+(s.team?'<p>'+safe(s.team)+'</p>':'')+'</div>'+
   '<div class="foot52">'+score+(line?'<p class="line52">'+line+'</p>':'')+answers(c,s,btn)+'</div></div>'
 }
-const tile=(head,where='',n=1,label='')=>'<figure class="tile52">'+statue52(head)+'<figcaption><b>'+safe(head)+'</b>'+(where?'<span class="where96">'+where+'</span>':'')+(label?'<small>'+safe(label)+'</small>':'')+'</figcaption>'+(n>1?'<em>× '+n+'</em>':'')+'</figure>'
+const tile=(head,where='',n=1,label='',pic=head)=>'<figure class="tile52">'+statue52(pic)+'<figcaption><b>'+safe(head)+'</b>'+(where?'<span class="where96">'+where+'</span>':'')+(label?'<small>'+safe(label)+'</small>':'')+'</figcaption>'+(n>1?'<em>× '+n+'</em>':'')+'</figure>'
 function shelf52(rows){
  const found=new Map()
  for(const [name,label] of rows){
@@ -87827,17 +87827,17 @@ function shelf52(rows){
  }
  return [...found].sort((a,b)=>team52(b[0]+' ·')-team52(a[0]+' ·'))
 }
-const places=x=>[...x.where].map(([name,n])=>'<span>'+safe(name)+(n>1?'<i>\u00a0×'+n+'</i>':'')+'</span>').join(', ')
+const one96=(h,x)=>x.where.size===1?h+' · '+[...x.where.keys()][0]:h,places=x=>[...x.where].map(([name,n])=>'<span>'+safe(name)+(n>1?'<i>\u00a0×'+n+'</i>':'')+'</span>').join(', ')
 function honours52(honors){
  const list=shelf52(honors.filter(h=>h!=='Spadek').map(h=>[h]))
- return (honors.includes('Spadek')?'<p class="down52">Spadek do niższej ligi</p>':'')+(list.length?'<div class="shelf52">'+list.map(([h,x])=>tile(h,places(x),x.n)).join('')+'</div>':honors.length?'':'<p>Sezon bez wyróżnień</p>')
+ return (honors.includes('Spadek')?'<p class="down52">Spadek do niższej ligi</p>':'')+(list.length?'<div class="shelf52">'+list.map(([h,x])=>tile(h,places(x),x.n,'',one96(h,x))).join('')+'</div>':honors.length?'':'<p>Sezon bez wyróżnień</p>')
 }
 const winners52=(winners,name)=>'<div class="names52">'+Object.entries(winners).map(([k,v])=>'<div class="'+(v===name?'me52':'')+'">'+statue52(k)+'<span><small>'+safe(k)+'</small><b>'+safe(v)+'</b></span></div>').join('')+'</div>'
 const greats=c=>[['Kryształowa Piłka',/^Kryształowa Piłka/],['Mistrzostwa świata',/^Mistrzostwa świata/],[home83(c),RegExp('^'+home83(c))],['Liga Elity',/^Liga Elity/],['Puchar kraju',/^Puchar kraju/]]
 function trophyRoom52(c,season){
  // v83: a cup won with the country belongs to the country, not to the club of that season.
  const w=c.world,land=nations[c.nationality]||'',all=shelf52((c.archive||[]).flatMap(a=>a.honors.filter(h=>h!=='Spadek').map(h=>[h,season(a.season)+' · '+(/Mistrzostwa |Liga Reprezentacji|Liga Ameryki Północnej/.test(h)?land:a.team)])))
- const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label)
+ const cups=all.filter(([h])=>team52(h+' ·')),own=all.filter(([h])=>!team52(h+' ·')),row=([h,x])=>tile(h,places(x),x.n,x.label,one96(h,x))
  const missing=greats(c).filter(([,test])=>!all.some(([h])=>test.test(h)))
  const votes=(c.archive||[]).filter(a=>a.vote52).map(a=>a.vote52)
  const shelf=(title,list)=>list.length?'<h3>'+title+'</h3><div class="shelf52">'+list.join('')+'</div>':''
