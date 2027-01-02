@@ -25,7 +25,35 @@ export const on90=stage90>0
 const plan=on90?plan90.slice(0,stage90>2?plan90.length:stage90>1?12:2):[]
 export const firstClub90=692
 // Stage 3: a club with the name of a country instead of its number is a guest of the cups of the Americas.
-export const newClubs90=clubs90.filter(club=>typeof club[3]==='string'||club[6]===0?stage90>2:club[3]<countries.length+plan.length)
+// v96: the state championships of Brazil (10 January – 7 March 2027, federation calendar of 9 October 2026) in the seven
+// states whose form, clubs and towns of 2027 are confirmed. The small clubs beside the game's own are made here from the
+// towns of the real 2027 top division of their state: a made-up name, the real town, a ground of 2 000–12 000 and a
+// strength 8–15 below the weakest game club of the state. They stand after every other club (zone 'B') and the save
+// carries nothing of them but their squads, which come from their numbers.
+const nicks96='Jacarandás,Sabiás,Tucanos,Seriemas,Jatobás,Aroeiras,Bem-te-vis,Carnaúbas,Graúnas,Pitangas,Mangabas,Juritis,Cambuís,Angicos,Quaresmeiras,Paineiras,Araras,Tangarás,Saracuras,Corujas,Tamanduás,Jabuticabas,Cajás,Umbus,Bromélias,Orquídeas,Cascatas,Ventanias,Cachoeiras,Neblinas,Brisas,Vaga-lumes,Cigarras,Gralhas,Perdizes,Colibris,Maritacas,Sanhaços,Canelas,Ingás,Embaúbas,Taquaras,Mandacarus,Juazeiros,Xique-xiques,Carcarás,Galos-de-campina,Marimbondos'.split(',')
+const paints96='1B5E20FFFFFF B71C1CFFFFFF 0D47A1FFD600 212121FFFFFF F9A8251B1B1B 4A148CFFFFFF 00695CFFFFFF E65100FFFFFF 1565C0FFFFFF 880E4FF5F5F5 2E7D32FFEB3B 37474FFF7043'.split(' ').map(x=>['#'+x.slice(0,6),'#'+x.slice(6)])
+// [state, game clubs that play it, towns of the others, form, clubs in a group, the days]. Form: pots = one table, three
+// rivals of the own pot and five of the others (São Paulo); cross = two groups of six, each club plays the six of the
+// other group; three = three groups of four, each plays the eight of the other two, one table (Goiás); one = everybody once.
+const states96a=[
+ ['São Paulo',[1300,1304,1305,1309,1310,1312,1315,1330,1333,1337,1342],'São Paulo/São Paulo/Capivari/Indaiatuba/Bauru','pots',16,[266,270,274,279,283,287,293,298,316,326,338,346],[8,4,2],[1,1,2]],
+ ['Rio de Janeiro',[1299,1302,1311,1319,1349],'Rio de Janeiro/Rio de Janeiro/Rio de Janeiro/Nova Iguaçu/Saquarema/Saquarema/Campos dos Goytacazes','cross',6,[270,274,279,283,287,293,316,326,338,346],[8,4,2],[1,2,1]],
+ ['Minas Gerais',[1301,1306,1340,1352],'Pouso Alegre/Montes Claros/Tombos/Betim/Nova Lima/Patos de Minas/Itabirito/Sete Lagoas','cross',6,[258,262,266,270,274,279,298,306,316,326,338,346],[8,4,2],[2,2,2]],
+ ['Paraná',[1308,1313,1329,1335,1341],'Curitiba/Cascavel/Cianorte/Foz do Iguaçu/Pato Branco/Paranavaí/São José dos Pinhais','cross',6,[262,266,270,274,279,283,298,306,316,326,338,346],[8,4,2],[2,2,2]],
+ ['Santa Catarina',[1322,1324,1339,1345,1360],'Balneário Camboriú/Camboriú/Concórdia/Tubarão/Rio do Sul','one',10,[266,270,274,279,283,287,293,298,306,326,342,346],[4,2,2],[1,1,1]],
+ ['Goiás',[1318,1325,1326,1357,1362],'Ouvidor/Rio Verde/Aparecida de Goiânia/Anápolis/Catalão/Goianésia/Jataí','three',12,[258,262,266,270,274,279,283,287,306,316,326,338,346],[8,4,2],[1,2,2]],
+ ['Paraíba',[1343],'Campina Grande/Campina Grande/Sousa/Patos/Patos/Serra Branca/Cajazeiras/Itaporanga/Santa Rita','one',10,[274,279,283,287,293,298,306,316,326,334,342,346],[4,2],[2,1]]]
+const baseClubs96=clubs90.filter(club=>typeof club[3]==='string'||club[6]===0?stage90>2:club[3]<countries.length+plan.length)
+let nick96=0
+const stateRows96=stage90>2&&real0?states96a.flatMap(([,ids,list])=>{const towns=list.split('/')
+ const low=Math.min(...ids.map(id=>baseClubs96[id-firstClub90][4]))
+ return towns.map(town=>{const k=nick96++;return [town+' '+nicks96[k],...paints96[k%12],'Brazylia',Math.max(30,low-8-(k*7)%8),2000+(k*37%11)*1000,'B']})
+}):[]
+export const newClubs90=baseClubs96.concat(stateRows96)
+const firstGuest96=firstClub90+baseClubs96.length
+// The first of them: from here on the save keeps no squads.
+export const stateFrom96=stateRows96.length?firstGuest96:Infinity
+export const stateOf96=states96a.map(([state,clubs,list,form,size,days,play,legs],i)=>{const from=firstGuest96+states96a.slice(0,i).reduce((n,s)=>n+s[2].split('/').length,0);return {state,clubs,guests:list.split('/').map((_,k)=>from+k),form,size,days,play,legs,rounds:{pots:8,cross:6,three:8,one:size-1}[form]}})
 export const lands=countries.concat(plan.map(p=>p.name))
 // v96: the line-ups of 2027 in the three countries that play by the calendar year: [out, in] in each league.
 // A club that left the three levels keeps its number and its old league as its home, for the careers that know it.
@@ -173,7 +201,7 @@ const legs95=t=>t.bar90?.legs||t.legs95
 export function step90(t,round=t.round){
  const legs=legs95(t);let step=0
  // Stage 3: a cup that begins in groups has its ladder after them.
- if(t.pool96||t.summer96)round=Math.max(0,round-t.phase)
+ if(t.pool96||t.summer96||t.state96)round=Math.max(0,round-t.phase)
  if(!legs)return {step:round,leg:0,legs:1}
  for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
  return {step,leg:round,legs:legs[step]}
@@ -320,7 +348,10 @@ export const semis96=real96?['Puchar kraju · Anglia','Superpuchar · Chile']:[]
 // Its winner goes to the big cup of the north.
 const usa96=plan.findIndex(p=>p.code==='US')
 const canada96=stage90>2&&real96&&usa96>=0?[{name:'Puchar Kanady',land:countries.length+usa96,need:countries.length+usa96,canada96:1,dates:[416,16,26,56,66,126],play:[14,8,4,2],legs:[1,2,2,1],late:{clubs:1,from:1},year:1,home:1,final:['Toronto','Kanada',45000]}]:[]
-export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96,canada96)
+// v96: the state championships as cups of the calendar year of Brazil (world.mjs, state96).
+const brazil96=plan.findIndex(p=>p.code==='BR')
+const states96=stateRows96.length&&brazil96>=0?stateOf96.map(s=>({name:'Mistrzostwa stanowe · '+s.state,land:countries.length+brazil96,year:1,fixed:1,state96:s,dates:s.days,play:s.play,legs:s.legs,home:1})):[]
+export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(states96,conts96,canada96)
 // The countries of a continent that have leagues, by their code.
 // v96: the seats of a country in a cup of its continent, with those of the qualifying.
 export const seatsIn96=(cup,code)=>(cup.places?.[code]||0)+(cup.qual?.two?.[code]||0)+(cup.qual?.first?.[code]||0)
@@ -395,7 +426,7 @@ export const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.gro
 export function enter90(t,id){
  const play=t.play90||t.bar90?.play
  let at=t.alive.indexOf(id),{step}=step90(t)
- if(!play||at<play[step]||(t.pool96||t.summer96)&&t.round<t.phase)return t.round
+ if(!play||at<play[step]||(t.pool96||t.summer96||t.state96)&&t.round<t.phase)return t.round
  for(;at>=play[step];step++)at-=play[step]/2
  return start90(t,step)
 }
@@ -405,3 +436,22 @@ export function enter90(t,id){
 export const world90=6
 export const version90=p=>p?.world?.version||0
 export const newer90=p=>version90(p)>world90
+
+// v96: the fixtures of the first phase of a state championship, from its form and the order of its clubs (the save
+// keeps none of them). pots: São Paulo, three rivals of the own pot and five of the others; three: Goiás, the eight of
+// the other two groups; cross: each club the six of the other group; one: everybody once.
+const fix96=s=>s.split(' ').map(r=>r.match(/../g).map(p=>[parseInt(p[0],16),parseInt(p[1],16)]))
+const state16=fix96('0123456789abcdef 20136457a89becdf 30127456b89afcde 045126738cd9aefb 901ab2384de56fc7 0ef1c23d4ab58679 60172453e89facdb 0b81923a4fc5d67e')
+const state12=fix96('041528396a7b 50419283b6a7 06172a3b8495 7061b2a34958 08192637a4b5 908172634b5a 0a1b24358697 b0a152436978')
+// Everybody once: the circle; then the home side goes to whoever has been at home less, or was away last time.
+const once96=n=>{const range=n=>[...Array(n).keys()]
+ 
+  const home=range(n).map(()=>0),last=range(n).map(()=>0)
+  return range(n-1).map(r=>{const a=[0,...range(n-1).map(i=>1+(i+r)%(n-1))];return range(n/2).map(i=>{const x=a[i],y=a[n-1-i],flip=home[x]>home[y]||home[x]===home[y]&&last[x]>0,[h,v]=flip?[y,x]:[x,y];home[h]++;last[h]=1;last[v]=-1;return [h,v]})})
+}
+const drawn96=new Map()
+export function stateDraw96(form,ids){
+ const key=form+ids.length
+ if(!drawn96.has(key)){const range=n=>[...Array(n).keys()];drawn96.set(key,form==='pots'?state16:form==='three'?state12:form==='cross'?range(6).map(r=>range(6).map(i=>(i+r)%2?[6+(i+r)%6,i]:[i,6+(i+r)%6])):once96(ids.length))}
+ return drawn96.get(key).map(r=>r.map(([a,b])=>[ids[a],ids[b]]))
+}

@@ -7344,3 +7344,4 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Passa il turno per i gol in trasferta
 Letni Puchar Dwóch Lig|Coppa estiva delle due leghe
 Puchar Kanady|Coppa del Canada
+Mistrzostwa stanowe|Campionato statale

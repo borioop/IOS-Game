@@ -113,6 +113,17 @@ Wszystkie 47 zdjęć z tego folderu są w grze (assets/, iOS i Android przez bud
 
 ### Nowe trofea obu Ameryk — jeszcze bez zdjęć (do przygotowania)
 
-- Mistrzostwa stanowe Brazylii (po jednym na stan, gdy wejdą do gry).
+- Mistrzostwa stanowe Brazylii — 7 stanów w grze (tabela niżej, brak zdjęć: gra pokazuje `t52-puchar`).
+
+| Trofeum w grze | Plik | Co ma przedstawiać | Opis do generatora | Dziś pokazuje |
+|---|---|---|---|---|
+| Mistrzostwa stanowe · São Paulo | `t52-stanowe-sao-paulo.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: gałązka kawy | Slim silver cup on a dark base, engraved with a stylised coffee branch | `t52-puchar` |
+| Mistrzostwa stanowe · Rio de Janeiro | `t52-stanowe-rio-de-janeiro.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: wzgórze jak Głowa Cukru | Slim silver cup on a dark base, engraved with a sugar-loaf hill | `t52-puchar` |
+| Mistrzostwa stanowe · Minas Gerais | `t52-stanowe-minas-gerais.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: trójkąt górskiego grzbietu | Slim silver cup on a dark base, engraved with a triangle of a mountain ridge | `t52-puchar` |
+| Mistrzostwa stanowe · Paraná | `t52-stanowe-parana.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: araukaria | Slim silver cup on a dark base, engraved with a araucaria pine | `t52-puchar` |
+| Mistrzostwa stanowe · Santa Catarina | `t52-stanowe-santa-catarina.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: żaglówka | Slim silver cup on a dark base, engraved with a sailing boat | `t52-puchar` |
+| Mistrzostwa stanowe · Goiás | `t52-stanowe-goias.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: słońce jak słonecznik | Slim silver cup on a dark base, engraved with a sunflower-like sun | `t52-puchar` |
+| Mistrzostwa stanowe · Paraíba | `t52-stanowe-paraiba.webp` | Mistrzostwa stanowe: smukły srebrny puchar z motywem: kwiat kaktusa | Slim silver cup on a dark base, engraved with a cactus flower | `t52-puchar` |
+
 - Krajowe superpuchary Brazylii, Argentyny, Meksyku, Kolumbii i Chile (dziś zapasowe `superpuchar-kraju`).
 - Eliminacje pucharów Południa (jeśli mają mieć osobne trofeum — raczej nie).

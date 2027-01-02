@@ -7316,4 +7316,5 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Through on away goals
 Letni Puchar Dwóch Lig|Two Leagues Summer Cup
 Puchar Kanady|Canada Cup
+Mistrzostwa stanowe|State Championship
 `

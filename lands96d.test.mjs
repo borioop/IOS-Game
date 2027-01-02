@@ -14,7 +14,7 @@ const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),level=(w,id)=>leagues[w.divisions.findIndex(ids=>ids.includes(id))][2]
 // v96: the first round of the cup of the USA is sized to the clubs there are (fit96): a career reads it from its event.
 const fitTo=(c,e)=>c?.fit96&&e?.play90?{...c,play:e.play90,dates:e.days96}:c
-const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18&&!c.zone),spring=c=>c.dates.filter(d=>d>230).length
+const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18&&!c.zone&&!c.state96)/* v96: the state championships of Brazil have lands96k.test.mjs */,spring=c=>c.dates.filter(d=>d>230).length
 // Audit B13: Chile's league cup is played from the end of May to July, as in life, so it begins and ends in one
 // spring of the game and never crosses the summer: 'over' are the cups that do.
 const short=c=>c.dates.every(d=>d>230),over=mine.filter(c=>!short(c))

@@ -7732,7 +7732,26 @@ const real0=stage90>2&&globalThis.REAL96!==0
 const on90=stage90>0
 const plan=on90?plan90.slice(0,stage90>2?plan90.length:stage90>1?12:2):[]
 const firstClub90=692
-const newClubs90=clubs90.filter(club=>typeof club[3]==='string'||club[6]===0?stage90>2:club[3]<countries.length+plan.length)
+const nicks96='Jacarandás,Sabiás,Tucanos,Seriemas,Jatobás,Aroeiras,Bem-te-vis,Carnaúbas,Graúnas,Pitangas,Mangabas,Juritis,Cambuís,Angicos,Quaresmeiras,Paineiras,Araras,Tangarás,Saracuras,Corujas,Tamanduás,Jabuticabas,Cajás,Umbus,Bromélias,Orquídeas,Cascatas,Ventanias,Cachoeiras,Neblinas,Brisas,Vaga-lumes,Cigarras,Gralhas,Perdizes,Colibris,Maritacas,Sanhaços,Canelas,Ingás,Embaúbas,Taquaras,Mandacarus,Juazeiros,Xique-xiques,Carcarás,Galos-de-campina,Marimbondos'.split(',')
+const paints96='1B5E20FFFFFF B71C1CFFFFFF 0D47A1FFD600 212121FFFFFF F9A8251B1B1B 4A148CFFFFFF 00695CFFFFFF E65100FFFFFF 1565C0FFFFFF 880E4FF5F5F5 2E7D32FFEB3B 37474FFF7043'.split(' ').map(x=>['#'+x.slice(0,6),'#'+x.slice(6)])
+const states96a=[
+ ['São Paulo',[1300,1304,1305,1309,1310,1312,1315,1330,1333,1337,1342],'São Paulo/São Paulo/Capivari/Indaiatuba/Bauru','pots',16,[266,270,274,279,283,287,293,298,316,326,338,346],[8,4,2],[1,1,2]],
+ ['Rio de Janeiro',[1299,1302,1311,1319,1349],'Rio de Janeiro/Rio de Janeiro/Rio de Janeiro/Nova Iguaçu/Saquarema/Saquarema/Campos dos Goytacazes','cross',6,[270,274,279,283,287,293,316,326,338,346],[8,4,2],[1,2,1]],
+ ['Minas Gerais',[1301,1306,1340,1352],'Pouso Alegre/Montes Claros/Tombos/Betim/Nova Lima/Patos de Minas/Itabirito/Sete Lagoas','cross',6,[258,262,266,270,274,279,298,306,316,326,338,346],[8,4,2],[2,2,2]],
+ ['Paraná',[1308,1313,1329,1335,1341],'Curitiba/Cascavel/Cianorte/Foz do Iguaçu/Pato Branco/Paranavaí/São José dos Pinhais','cross',6,[262,266,270,274,279,283,298,306,316,326,338,346],[8,4,2],[2,2,2]],
+ ['Santa Catarina',[1322,1324,1339,1345,1360],'Balneário Camboriú/Camboriú/Concórdia/Tubarão/Rio do Sul','one',10,[266,270,274,279,283,287,293,298,306,326,342,346],[4,2,2],[1,1,1]],
+ ['Goiás',[1318,1325,1326,1357,1362],'Ouvidor/Rio Verde/Aparecida de Goiânia/Anápolis/Catalão/Goianésia/Jataí','three',12,[258,262,266,270,274,279,283,287,306,316,326,338,346],[8,4,2],[1,2,2]],
+ ['Paraíba',[1343],'Campina Grande/Campina Grande/Sousa/Patos/Patos/Serra Branca/Cajazeiras/Itaporanga/Santa Rita','one',10,[274,279,283,287,293,298,306,316,326,334,342,346],[4,2],[2,1]]]
+const baseClubs96=clubs90.filter(club=>typeof club[3]==='string'||club[6]===0?stage90>2:club[3]<countries.length+plan.length)
+let nick96=0
+const stateRows96=stage90>2&&real0?states96a.flatMap(([,ids,list])=>{const towns=list.split('/')
+ const low=Math.min(...ids.map(id=>baseClubs96[id-firstClub90][4]))
+ return towns.map(town=>{const k=nick96++;return [town+' '+nicks96[k],...paints96[k%12],'Brazylia',Math.max(30,low-8-(k*7)%8),2000+(k*37%11)*1000,'B']})
+}):[]
+const newClubs90=baseClubs96.concat(stateRows96)
+const firstGuest96=firstClub90+baseClubs96.length
+const stateFrom96=stateRows96.length?firstGuest96:Infinity
+const stateOf96=states96a.map(([state,clubs,list,form,size,days,play,legs],i)=>{const from=firstGuest96+states96a.slice(0,i).reduce((n,s)=>n+s[2].split('/').length,0);return {state,clubs,guests:list.split('/').map((_,k)=>from+k),form,size,days,play,legs,rounds:{pots:8,cross:6,three:8,one:size-1}[form]}})
 const lands=countries.concat(plan.map(p=>p.name))
 const lineup96=real0?{
  'Liga Irlandzka 1':[[1272,1274],[1273,1275]],'Liga Irlandzka 2':[[1274,1272],[1275,1273]],
@@ -7830,7 +7849,7 @@ const legs95=t=>t.bar90?.legs||t.legs95
 function step90(t,round=t.round){
  const legs=legs95(t);let step=0
  // Stage 3: a cup that begins in groups has its ladder after them.
- if(t.pool96||t.summer96)round=Math.max(0,round-t.phase)
+ if(t.pool96||t.summer96||t.state96)round=Math.max(0,round-t.phase)
  if(!legs)return {step:round,leg:0,legs:1}
  for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
  return {step,leg:round,legs:legs[step]}
@@ -7916,7 +7935,9 @@ const finals96=real96?{Polska:442,Anglia:474,Niemcy:487,Hiszpania:426,Włochy:46
 const semis96=real96?['Puchar kraju · Anglia','Superpuchar · Chile']:[]
 const usa96=plan.findIndex(p=>p.code==='US')
 const canada96=stage90>2&&real96&&usa96>=0?[{name:'Puchar Kanady',land:countries.length+usa96,need:countries.length+usa96,canada96:1,dates:[416,16,26,56,66,126],play:[14,8,4,2],legs:[1,2,2,1],late:{clubs:1,from:1},year:1,home:1,final:['Toronto','Kanada',45000]}]:[]
-const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96,canada96)
+const brazil96=plan.findIndex(p=>p.code==='BR')
+const states96=stateRows96.length&&brazil96>=0?stateOf96.map(s=>({name:'Mistrzostwa stanowe · '+s.state,land:countries.length+brazil96,year:1,fixed:1,state96:s,dates:s.days,play:s.play,legs:s.legs,home:1})):[]
+const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(states96,conts96,canada96)
 const seatsIn96=(cup,code)=>(cup.places?.[code]||0)+(cup.qual?.two?.[code]||0)+(cup.qual?.first?.[code]||0)
 const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 const places90=n=>plan[n-countries.length]?.europe
@@ -7969,7 +7990,7 @@ const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.groups.len
 function enter90(t,id){
  const play=t.play90||t.bar90?.play
  let at=t.alive.indexOf(id),{step}=step90(t)
- if(!play||at<play[step]||(t.pool96||t.summer96)&&t.round<t.phase)return t.round
+ if(!play||at<play[step]||(t.pool96||t.summer96||t.state96)&&t.round<t.phase)return t.round
  for(;at>=play[step];step++)at-=play[step]/2
  return start90(t,step)
 }
@@ -7977,7 +7998,22 @@ const world90=6
 const version90=p=>p?.world?.version||0
 const newer90=p=>version90(p)>world90
 
-return {on90,firstClub90,newClubs90,lands,leagues,teams90,guests96,seatsOf90,real96,rules90,supers96,summerCup96,bars90,step90,start90,seats90,upper90,year90,closed95,done95,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,parent90,apart90,axis90,level90,wide90,all96,zone96,europe90,steps96,fixes90,newSeats90,code90,reserve90,climbs90,able95,tongue90,europe96d,finals96,semis96,cups90,seatsIn96,codes96,places90,coeff90,pay90,board90,rank90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,slice90,left90,own95,enter90,world90,version90,newer90}
+const fix96=s=>s.split(' ').map(r=>r.match(/../g).map(p=>[parseInt(p[0],16),parseInt(p[1],16)]))
+const state16=fix96('0123456789abcdef 20136457a89becdf 30127456b89afcde 045126738cd9aefb 901ab2384de56fc7 0ef1c23d4ab58679 60172453e89facdb 0b81923a4fc5d67e')
+const state12=fix96('041528396a7b 50419283b6a7 06172a3b8495 7061b2a34958 08192637a4b5 908172634b5a 0a1b24358697 b0a152436978')
+const once96=n=>{const range=n=>[...Array(n).keys()]
+ 
+  const home=range(n).map(()=>0),last=range(n).map(()=>0)
+  return range(n-1).map(r=>{const a=[0,...range(n-1).map(i=>1+(i+r)%(n-1))];return range(n/2).map(i=>{const x=a[i],y=a[n-1-i],flip=home[x]>home[y]||home[x]===home[y]&&last[x]>0,[h,v]=flip?[y,x]:[x,y];home[h]++;last[h]=1;last[v]=-1;return [h,v]})})
+}
+const drawn96=new Map()
+function stateDraw96(form,ids){
+ const key=form+ids.length
+ if(!drawn96.has(key)){const range=n=>[...Array(n).keys()];drawn96.set(key,form==='pots'?state16:form==='three'?state12:form==='cross'?range(6).map(r=>range(6).map(i=>(i+r)%2?[6+(i+r)%6,i]:[i,6+(i+r)%6])):once96(ids.length))}
+ return drawn96.get(key).map(r=>r.map(([a,b])=>[ids[a],ids[b]]))
+}
+
+return {on90,firstClub90,newClubs90,stateFrom96,stateOf96,lands,leagues,teams90,guests96,seatsOf90,real96,rules90,supers96,summerCup96,bars90,step90,start90,seats90,upper90,year90,closed95,done95,top90,place90,homeLeague90,clubsOf90,isClub90,leagueEvents90,parent90,apart90,axis90,level90,wide90,all96,zone96,europe90,steps96,fixes90,newSeats90,code90,reserve90,climbs90,able95,tongue90,europe96d,finals96,semis96,cups90,seatsIn96,codes96,places90,coeff90,pay90,board90,rank90,money90,derbies90,player90,generation90,person90,rounds90,yearRounds90,slice90,left90,own95,enter90,world90,version90,newer90,stateDraw96}
 })();
 modules.rules95=(()=>{
 const {leagues,code90,real96,rules90} = modules.lands90;
@@ -8248,7 +8284,7 @@ return {climb95,rest95,waits95,stay95,winter95,two95,cups95,cont95,america95,zon
 })();
 modules.save90=(()=>{
 //
-const {world90,version90,player90} = modules.lands90;
+const {world90,version90,player90,stateDraw96} = modules.lands90;
 
 const base=91,letter=v=>v<57?v+35:v+36,digit=x=>x<92?x-35:x-36
 function put(out,v){
@@ -8373,6 +8409,7 @@ function* fixtures(e){
    }
   }
  }else if(draw27)for(const round of draw27)yield* round
+ else if(e.state96)for(const round of stateDraw96(e.state96,ids))yield* round
  // The highest power of two is counted in whole numbers: a logarithm may differ between phones.
  else if(e.kind==='cup')for(let alive=ids,step=0;alive.length>1;step++){
   const n=e.play90?e.play90[step]:2*(alive.length-2**(31-Math.clz32(alive.length-1))),won=[]
@@ -17024,6 +17061,7 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Through on away goals
 Letni Puchar Dwóch Lig|Two Leagues Summer Cup
 Puchar Kanady|Canada Cup
+Mistrzostwa stanowe|State Championship
 `
 
 return {words44}
@@ -24403,6 +24441,7 @@ Si la eliminatoria termina igualada, deciden los goles de visitante y luego dire
 Clasificado por los goles de visitante
 Copa de Verano de las Dos Ligas
 Copa de Canadá
+Campeonato Estatal
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31820,6 +31859,7 @@ Empate no placar agregado é decidido pelos gols fora de casa e depois direto no
 Classificado pelos gols fora de casa
 Copa de Verão das Duas Ligas
 Copa do Canadá
+Campeonato Estadual
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -39232,6 +39272,7 @@ Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach s
 Weiter dank der Auswärtstore
 Sommerpokal der zwei Ligen
 Kanada-Pokal
+Staatsmeisterschaft
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46657,6 +46698,7 @@ En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, p
 Qualifié grâce aux buts à l'extérieur
 Coupe d'été des deux ligues
 Coupe du Canada
+Championnat d'État
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -54090,6 +54132,7 @@ In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito 
 Passa il turno per i gol in trasferta
 Coppa estiva delle due leghe
 Coppa del Canada
+Campionato statale
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -61503,6 +61546,7 @@ Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna m
 Door dankzij uitdoelpunten
 Zomerbeker van de twee competities
 Canadese beker
+Staatskampioenschap
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68988,6 +69032,7 @@ Bu sefer olmadı
 Deplasman golleriyle tur atladı
 İki Lig Yaz Kupası
 Kanada Kupası
+Eyalet Şampiyonası
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -76572,6 +76617,7 @@ Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Per
 Lolos berkat gol tandang
 Piala Musim Panas Dua Liga
 Piala Kanada
+Kejuaraan Negara Bagian
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -77758,7 +77804,7 @@ return {kinds40,saga40,push40,form40,gem40,sagas40,window40,legends40,trim40,sty
 modules.gala52=(()=>{
 const {champs83} = modules.tour83;
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
-const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],[/^Wielki Puchar/,'kolumna'],[/^Puchar Dwóch Oceanów/,'zagle'],[/^Superpuchar/,'misa'],[/^(\S+ )?Puchar /,'puchar'],
+const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Mistrzostwa stanowe/,'puchar'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],[/^Wielki Puchar/,'kolumna'],[/^Puchar Dwóch Oceanów/,'zagle'],[/^Superpuchar/,'misa'],[/^(\S+ )?Puchar /,'puchar'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
  [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
@@ -77766,7 +77812,7 @@ const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar
 const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
 const plain96=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const named96={'Letni Puchar Dwóch Lig':'gwiezdna-wieza','Puchar Kanady':'zloty-kielich'}
-const own52=name=>named96[name]||['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'')):''
+const own52=name=>named96[name]||['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'').replace(/^Mistrzostwa stanowe · /,'stanowe ')):''
 const mid52=name=>/^Superpuchar · /.test(name)?'superpuchar-kraju':''
 const team52=name=>/^(Mistrzostwo ·|(\S+ )?Puchar |Superpuchar|Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)
 const minor52=['Gol sezonu','Nagroda kibiców','Odkrycie sezonu','Powrót roku','Nagroda za pomoc innym','Nagroda fair play','Jedenastka świata']
@@ -77872,7 +77918,7 @@ modules.world=(()=>{
 const {call54,worth54,cut54,release54,silence54,fee54,years54} = modules.risk54;
 const {seats42} = modules.venues;
 const {countries,teams,europe,nationGroups} = modules.season26;
-const {summerCup96,all96,supers96,finals96,europe96d,real96,own95,europe90,zone96,guests96,codes96,code90,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} = modules.lands90;
+const {stateDraw96,summerCup96,all96,supers96,finals96,europe96d,real96,own95,europe90,zone96,guests96,codes96,code90,lands,leagues,rules90,bars90,seats90,step90,start90,upper90,top90,firstClub90,teams90,seatsOf90,newSeats90,fixes90,clubsOf90,isClub90,homeLeague90,place90,leagueEvents90,reserve90,parent90,apart90,axis90,wide90,pay90,rank90,cups90,places90,coeff90,player90,generation90,person90,rounds90,yearRounds90,slice90,enter90,world90,on90,year90,closed95,done95,able95} = modules.lands90;
 const {names90} = modules.names90;
 const {parted90,wait95} = modules.rules95;
 const {guests83,names83} = modules.nations83;
@@ -78297,6 +78343,7 @@ function quiet96(c,bar){
 }
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
+  if(cup.state96)return state96(w,cup,now)
   let {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
   // v96: Canada's cup: the Canadian clubs of the league of the USA and the clubs of Canada itself; the holder waits a round.
   if(cup.canada96){
@@ -78471,6 +78518,39 @@ function drawn96(w,t){
   const rest=t.alive.filter(id=>!through.includes(id)).sort((a,b)=>sure.includes(b)-sure.includes(a)||w.power[b]-w.power[a])
   t.all96=[...new Set([...t.ids,...t.alive])];t.ids=t.alive=group96(w,[...rest,...through],{groups:t.alive.length/t.size,size:t.size})
 }
+function state96(w,cup,now){
+  const s=cup.state96,by=(a,b)=>w.power[b]-w.power[a]
+  for(const id of s.guests)w.power[id]??=base31[id]
+  const mine=s.clubs.filter(id=>w.divisions.some(ids=>ids.includes(id))).sort(by),guests=s.guests.slice().sort(by)
+  let ids
+  if(s.form==='pots')ids=mine.concat(guests).sort(by)
+  // Goiás 2027: A Vila Nova, Agro, Anápolis, Rio Verde; B Atlético, Aparecidense, Anapolina, Goiatuba; C Goiás, Crac, Goianésia, Jataiense.
+  else if(s.form==='three'){const [g1,g2,g3]=mine.filter(id=>!s.clubs.slice(3).includes(id)),[a,b,c,d,e,f,h]=s.guests;ids=[g1,a,s.clubs[3],b,g2,c,d,s.clubs[4],g3,e,f,h]}
+  else if(s.form==='cross'){
+    // Minas Gerais 2027 by name: the strongest club of the capital with five clubs of the interior, the other two with
+    // Uberlândia and three more. Rio: the four big clubs two and two. Paraná: by strength, one each way.
+    const line=s.state==='Minas Gerais'?[mine[0],...s.guests.slice(0,5),...mine.slice(1),...s.guests.slice(5)]:mine.concat(guests),two=[[],[]]
+    if(s.state==='Minas Gerais')two.splice(0,2,line.slice(0,6),line.slice(6))
+    else line.forEach((id,i)=>two[[0,1,1,0][i%4]].push(id))
+    ids=two.flat()
+  }else ids=mine.concat(guests)
+  const days=cup.dates,t=add(w,cup.name,'cup',ids,now?days.filter(now):days)
+  return Object.assign(t,{play90:cup.play,legs95:cup.legs,phase:s.rounds,group:true,size:s.size,state96:s.form,days96:days,...(cup.play.length===3&&cup.play[2]===2&&cup.play[1]===2?{third84:true}:{})})
+}
+function ladder96(t,groups){
+  const [a,b]=groups
+  if(t.state96==='cross')return [a[0],a[3],b[1],b[2],b[0],b[3],a[1],a[2]]
+  const o=a
+  return t.play90[0]===8?[o[0],o[7],o[3],o[4],o[1],o[6],o[2],o[5]]:[o[0],o[3],o[1],o[2]]
+}
+function rank96(t){
+  const [a,b]=groups84(t).map(ids=>order(t,ids))
+  return t.state96==='cross'?range(6).flatMap(i=>[a[i],b[i]]):a
+}
+function home96(t,n,legs){
+  const rank=rank96(t),at=id=>{const i=rank.indexOf(id);return i<0?99:i}
+  t.alive=range(n/2).flatMap(i=>t.alive.slice(2*i,2*i+2).sort((x,y)=>legs===1?at(x)-at(y):at(y)-at(x))).concat(t.alive.slice(n))
+}
 function cont96(w,cup,now,before){
   const {name,dates,play,legs,pool,year,tier,zone}=cup,days=dates.map(clear83),src=now?w.events:before
   let ids
@@ -78502,6 +78582,8 @@ function summer96(c,cup,before){
   const w=c.world,old=before.find(e=>e.year96&&e.name===cup.name&&e.winner==null)
   // The match of two winners has nobody to play it before a year of the cups has ended.
   if(!old&&cup.tier===3)return
+  // v96: of the state championships that ended in the spring only the player's own stays to be looked at (the save).
+  if(!old&&cup.state96&&!cup.state96.clubs.includes(w.me))return
   // Audit B13: a cup that is over before the summer (all its days in the spring) is not begun in the summer. The one
   // that ended in July stays to be looked at until the next one ends; a new career finds the last one played.
   const spring=cup.dates.every(d=>d>230),done=!old&&spring&&before.findLast(e=>e.year96&&e.name===cup.name&&e.winner!=null)
@@ -78896,13 +78978,17 @@ function seat96(w,t){
 }
 function schedule(c,t){
   const w=c.world
+  // v96: the small clubs of a state championship get their squads when they play, and lose them at its end.
+  if(t.state96)for(const id of t.ids)w.rosters[id]??=range(11).map(j=>person90(id,j,c.season))
   if(t.draw27&&t.round<t.phase)return t.draw27[t.round]
+  if(t.state96&&t.round<t.phase)return stateDraw96(t.state96,t.ids)[t.round]
   if(t.kind==='world'&&t.round<t.phase)return europeanPairs(t.ids,t.round)
   if(t.kind==='league')return leaguePairs90(t,t.round)
   if(t.bar90?.pool&&!t.ids.length)seat96(w,t)
   if(t.walk96)return []
   if(t.summer96&&t.round<t.phase)return summerPairs97(t,t.round)
   if(t.summer96&&t.losers84)return [t.losers84.slice()]
+  if(t.state96&&t.losers84)return [t.losers84.slice()]
   if(t.pre96?.length>t.round){
     if(t.legs96&&t.first)return t.first.map(([a,b])=>[b,a])
     const n=t.pre96[t.round]
@@ -78927,7 +79013,8 @@ function schedule(c,t){
     // the winners of neighbours meet. In the north the clubs that rested are set against winners of the first round.
     if(t.drawn90!==step){
       const once=t.cont96||t.super96||cups90.find(x=>x.name===t.name)?.fixed
-      if(t.cont96===3||t.super96||t.summer96){}
+      if(t.state96)home96(t,n,t.legs95[step])
+      else if(t.cont96===3||t.super96||t.summer96){}
       else if(!once||!step)t.alive=shuffle(w,t.alive.slice(0,n)).concat(t.alive.slice(n))
       else if(t.byes96&&step===1){
         const m=t.play90[0]/2,won=t.alive.slice(0,m),rest=t.alive.slice(m,n),ties=rest.map((id,i)=>[won[i],id]).concat(range((m-rest.length)/2).map(i=>won.slice(rest.length+2*i,rest.length+2*i+2)))
@@ -79102,11 +79189,11 @@ const bar90=(t,step=step90(t).step)=>{
 }
 function ladder90(t){
   const play=t.bar90?.play||t.play90||(t.kind==='playoff'?t.four?[4,2]:[2]:[]),list=[]
-  let at=t.games96||0,left=t.cross96?play[0]*1.5:t.pool96||t.summer96?play[0]:t.ids.length
+  let at=t.games96||0,left=t.cross96?play[0]*1.5:t.pool96||t.summer96||t.state96?play[0]:t.ids.length
   // v96: the rounds before the groups.
   let before=0
   t.pre96?.forEach((n,k)=>{if(t.legs96&&k%2)return;const r=t.legs96?k>>1:k,games=t.games.slice(before,before+=t.legs96?n:n/2),now=games.length?games:(k===t.round||t.legs96&&k+1===t.round)&&t.pairs||[];if(now.length)list.unshift([r?'Runda '+(r+1):'Runda wstępna',now,games,undefined])})
-  if((t.pool96||t.summer96)&&t.round<t.phase)return list
+  if((t.pool96||t.summer96||t.state96)&&t.round<t.phase)return list
   if(!play.length)for(let n=left;n>1;n-=play.at(-1)/2)play.push(2*(n-2**Math.floor(Math.log2(n-1))))
   play.forEach((n,step)=>{
     const name=t.summer96&&step===2?'Mecz o trzecie miejsce':t.bar90?bar90(t,step):t.kind==='playoff'?t.four?['Półfinał o awans','Finał o awans'][step]:'O utrzymanie lub awans':
@@ -79134,7 +79221,7 @@ function upcoming(c){
   const [date,i]=w.calendar[0],t=w.events[i],national=['national','qual'].includes(t.kind)
   const me=national?w.nation:w.me
   const opponent=t.pairs?.find(p=>p.includes(me))?.find(id=>id!==me)
-  const stage=t.bar90&&!(t.pool96&&t.round<t.phase)?bar90(t):t.pre96?.length>t.round?(t.legs96?t.round>>1:t.round)?'Runda '+((t.legs96?t.round>>1:t.round)+1):'Runda wstępna':t.summer96&&t.round<t.phase?'Faza ligowa · '+(t.round+1)+'/'+t.phase:t.summer96&&t.losers84?'Mecz o trzecie miejsce':t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1-(t.pre96?.length||0)):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
+  const stage=t.bar90&&!(t.pool96&&t.round<t.phase)?bar90(t):t.pre96?.length>t.round?(t.legs96?t.round>>1:t.round)?'Runda '+((t.legs96?t.round>>1:t.round)+1):'Runda wstępna':t.state96&&t.round<t.phase?t.state96==='cross'?'Faza grupowa '+(t.round+1):'Faza ligowa · '+(t.round+1)+'/'+t.phase:t.summer96&&t.round<t.phase?'Faza ligowa · '+(t.round+1)+'/'+t.phase:(t.summer96||t.state96)&&t.losers84?'Mecz o trzecie miejsce':t.pool96&&t.round<t.phase?'Faza grupowa '+(t.round+1-(t.pre96?.length||0)):t.cross96&&t.round>=t.phase&&!step90(t).step?'Baraż o 1/8 finału':t.cont96&&t.byes96&&!step90(t).step?'Pierwsza runda':t.play90&&t.pairs?.length*2<t.alive.length?(t.round?'Runda '+(step90(t).step+1):'Runda wstępna'):t.kind==='playoff'?(t.four?(t.round?'Finał o awans':'Półfinał o awans'):'O utrzymanie lub awans'):t.kind==='cup'&&!t.round&&!t.play90?'Runda wstępna':t.kind==='league'?'Kolejka '+(t.round+1):t.round<t.phase?'Faza ligowa '+(t.round+1):t.pairs?.length===1?'Finał':t.kind==='world'&&t.round<t.phase+2?'Baraż':'1/'+t.pairs?.length
   const leg=(t.round>=t.phase||pre96leg(t))&&two83(t)?(t.first?' · rewanż':' · pierwszy mecz'):''
   return {t,date,me,opponent,national,stage:(t.real83?stage83(t):stage)+leg,home:t.pairs?.some(p=>p[0]===me),...(nobody90(t)?{neutral88:true}:hosted90(t)?{hosted90:true}:{})}
 }
@@ -79179,9 +79266,10 @@ function rosterName(c,id,base){
   // v90: the men of a national team and those from before the leagues came keep the names they had.
   const known=n90>=countries.length&&!late&&(place90(base)==null||Math.floor(n/turn)<=Math.floor((n%turn*13%20+since-2)/20))
   // Stage 3: a guest of the Americas takes the names of a neighbour with the same language.
-  const far=n90<0&&late&&c.world.localNames&&teamData[base][6]
+  // v96: and a small club of a Brazilian state takes Brazilian names.
+  const far=(n90<0||teamData[base][6]==='B')&&late&&c.world.localNames&&teamData[base][6]
   if(far){
-    const [given,family]=localNames[lands.indexOf(['Jamajka','Kanada'].includes(teamData[base][3])?'USA':far==='S'?'Kolumbia':'Meksyk')],k=id*37+base*61
+    const [given,family]=localNames[lands.indexOf(far==='B'?'Brazylia':['Jamajka','Kanada'].includes(teamData[base][3])?'USA':far==='S'?'Kolumbia':'Meksyk')],k=id*37+base*61
     return given[Math.floor(k/family.length)%given.length]+' '+family[k%family.length]
   }
   const pool=!known&&c.world.localNames&&n90<c.world.coeff.length&&localNames[n90]
@@ -79225,7 +79313,8 @@ function score(c,t,id,g,h,r){
   const roster=r?w.rosters[id].map((p,j)=>j===replacement?null:p):w.rosters[id]
   // v90: only the strength counts here, so nobody's name is put together for every match.
   const levels=roster.map(i=>level90(c,i))
-  const line=i=>t.stats[id+'.'+i]??=[0,0,0,0,0,0] // goals, assists, games, total rating x10, awards, shutouts
+  // v96: a state championship keeps the lines of the player's own club only (the save stays small).
+  const line=t.state96&&id!==w.me?()=>[0,0,0,0,0,0]:i=>t.stats[id+'.'+i]??=[0,0,0,0,0,0] // goals, assists, games, total rating x10, awards, shutouts
   function pick(weights,except){
     const values=weights.map((x,j)=>roster[j]==null||roster[j]===except?0:x*levels[j])
     let n=rand(w)*values.reduce((a,b)=>a+b,0)
@@ -79316,7 +79405,8 @@ function resolve(c,r){
   if(group&&t.round===t.phase&&!t.friendly83){
     const groups=groups84(t).map(ids=>order(t,ids))
     // v96: the summer cup: the first of each table meets the fourth of the other, the second the third.
-    if(t.summer96){const [mx,us]=t.sides96.map(ids=>order(t,ids));t.alive=[us[0],mx[3],us[1],mx[2],us[2],mx[1],us[3],mx[0]];t.games96=t.games.length;t.drawn90=0}
+    if(t.state96){t.alive=ladder96(t,groups);t.games96=t.games.length}
+    else if(t.summer96){const [mx,us]=t.sides96.map(ids=>order(t,ids));t.alive=[us[0],mx[3],us[1],mx[2],us[2],mx[1],us[3],mx[0]];t.games96=t.games.length;t.drawn90=0}
     else if(t.pool96){
       // Stage 3: two go on from a group: a winner meets the second of the next group, first away. One: a draw.
       t.games96=t.games.length
@@ -79370,6 +79460,12 @@ function resolve(c,r){
     }else if(t.pre96?.length===t.round)pots96(w,t)
     if(t.alive.length===1&&t.kind!=='qual'){
       t.winner=t.alive[0]
+      // v96: the small clubs of a state championship leave the squads when it ends (the save keeps none of them between).
+      if(t.state96){
+        for(const id of t.ids)if(teamData[id][6]==='B')w.rosters[id]=null
+        // A state the player does not play in keeps only its final (the save of a career in Brazil stays in iCloud).
+        if(!t.ids.includes(w.me)&&globalThis.THIN96!==0){t.games=t.games.slice(-1);t.stats={};for(const id of t.ids)t.table[id]=[0,0,0,''];t.thin96=1}
+      }
       if(t.bar90?.prize==='title')crown96(c,t,r)
       if(t.kind==='world'&&!wide90(w)&&w.coeff[country(t.winner)]!=null)w.coeff[country(t.winner)]+=2
       final52(c,t,me,r)

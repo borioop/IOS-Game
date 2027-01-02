@@ -7315,6 +7315,7 @@ Si la eliminatoria termina igualada, deciden los goles de visitante y luego dire
 Clasificado por los goles de visitante
 Copa de Verano de las Dos Ligas
 Copa de Canadá
+Campeonato Estatal
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14732,6 +14733,7 @@ Empate no placar agregado é decidido pelos gols fora de casa e depois direto no
 Classificado pelos gols fora de casa
 Copa de Verão das Duas Ligas
 Copa do Canadá
+Campeonato Estadual
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -22144,6 +22146,7 @@ Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach s
 Weiter dank der Auswärtstore
 Sommerpokal der zwei Ligen
 Kanada-Pokal
+Staatsmeisterschaft
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29569,6 +29572,7 @@ En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, p
 Qualifié grâce aux buts à l'extérieur
 Coupe d'été des deux ligues
 Coupe du Canada
+Championnat d'État
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -37002,6 +37006,7 @@ In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito 
 Passa il turno per i gol in trasferta
 Coppa estiva delle due leghe
 Coppa del Canada
+Campionato statale
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -44415,6 +44420,7 @@ Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna m
 Door dankzij uitdoelpunten
 Zomerbeker van de twee competities
 Canadese beker
+Staatskampioenschap
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51900,6 +51906,7 @@ Bu sefer olmadı
 Deplasman golleriyle tur atladı
 İki Lig Yaz Kupası
 Kanada Kupası
+Eyalet Şampiyonası
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -59484,6 +59491,7 @@ Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Per
 Lolos berkat gol tandang
 Piala Musim Panas Dua Liga
 Piala Kanada
+Kejuaraan Negara Bagian
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

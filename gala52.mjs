@@ -3,7 +3,7 @@
 import {champs83} from './tour83.mjs'
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)))
 // The picture of every honour, a photo of the t52 family.
-const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],[/^Wielki Puchar/,'kolumna'],[/^Puchar Dwóch Oceanów/,'zagle'],[/^Superpuchar/,'misa'],[/^(\S+ )?Puchar /,'puchar'],
+const art=[[/^Mistrzostwo( ·|$)/,'tarcza'],[/^Mistrzostwa stanowe/,'puchar'],[/^Puchar kraju/,'puchar'],[/^Puchar ligi/,'misa'],[/^Liga Elity/,'kolumna'],[/^Puchar Kontynentu/,'zagle'],[/^Puchar Odkrywców/,'kompas'],[/^Wielki Puchar/,'kolumna'],[/^Puchar Dwóch Oceanów/,'zagle'],[/^Superpuchar/,'misa'],[/^(\S+ )?Puchar /,'puchar'],
  [/^Mistrzostwa świata/,'piramida'],[/^Mistrzostwa (Europy|Ameryki|Afryki|Azji|Oceanii)/,'gwiazda'],[/^(Dywizja|Liga (Reprezentacji|Ameryki)) ?/,'pierscienie'],[/^Awans/,'schody'],[/^Kryształowa Piłka/,'krysztal'],[/^Kryształowy But/,'but'],
  [/^Król strzelców/,'siatka'],[/^Najlepszy asystent/,'strzala'],[/^Lider kanadyjskiej/,'strzaly'],[/^Młody zawodnik/,'lisc'],[/^Najlepszy w klubie/,'opaska'],[/^Najlepszy w lidze/,'laur'],[/^Piłkarz roku/,'obelisk'],
  [/^Jedenastka świata/,'globus'],[/^Jedenastka sezonu/,'jedenastka'],[/^Zawodnik turnieju/,'kwiat'],[/^Zawodnik meczu/,'szklana'],[/^Gol sezonu/,'kometa'],[/^Nagroda kibiców/,'szalik'],
@@ -15,7 +15,7 @@ export const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
 const plain96=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 // The two trophies of the north with photos named by the owner (grafiki-trofea/GRAFIKI-TROFEA.md).
 const named96={'Letni Puchar Dwóch Lig':'gwiezdna-wieza','Puchar Kanady':'zloty-kielich'}
-export const own52=name=>named96[name]||['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'')):''
+export const own52=name=>named96[name]||['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'').replace(/^Mistrzostwa stanowe · /,'stanowe ')):''
 export const mid52=name=>/^Superpuchar · /.test(name)?'superpuchar-kraju':''
 // v96: the great cups of both Americas and every super cup are trophies of the team as well.
 export const team52=name=>/^(Mistrzostwo ·|(\S+ )?Puchar |Superpuchar|Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)

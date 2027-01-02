@@ -187,10 +187,10 @@ export function checker(g,fail,o={}){
         }
         if(split?.merge&&e.parts90?.length===2&&(e.ids.length!==14||e.parts90[0].some(id=>standings(e).indexOf(id)>7)))say('joint group '+e.name)
       }
-      if(e.play90){
+      if(e.play90&&!e.thin96){
         // Stage 3: a cup of the calendar year has its own days. The one that ended this season had its autumn in
         // it, the one that runs its spring. Groups come before the ladder.
-        let k=0;const seen=new Set(),open=!!e.year96&&e.winner==null,pre=e.pre96||[],pool=e.pool96||e.summer96?e.phase-pre.length:0
+        let k=0;const seen=new Set(),open=!!e.year96&&e.winner==null,pre=e.pre96||[],pool=e.pool96||e.summer96||e.state96?e.phase-pre.length:0
         const when=r=>!e.year96?dates[r]:open||e.days96[r]<=230?e.days96[r]:null
         const one=(r,n)=>{for(let j=0;j<n/2;j++){const x=e.games[k++];if(!x)return open||say('cup short '+e.name);for(const id of x.slice(0,2)){put(id,when(r),e);if(seen.has(id+'/'+r))say('twice in a round '+e.name);seen.add(id+'/'+r)}}}
         // v96: the rounds before the groups, then the groups of the clubs that came through.

@@ -8,7 +8,7 @@
 // They belong to the FORM of the file and must never change, even when the game does.
 // The writer checks every line against them, so a career that follows other rules, or has
 // a shape nobody expected, is written plainly in that part.
-import {world90,version90,player90} from './lands90.mjs'
+import {world90,version90,player90,stateDraw96} from './lands90.mjs'
 
 // ---- Numbers as letters ------------------------------------------------------
 // 91 letters that JSON leaves alone. The first 78 stand for themselves, the others open
@@ -149,6 +149,7 @@ function* fixtures(e){
    }
   }
  }else if(draw27)for(const round of draw27)yield* round
+ else if(e.state96)for(const round of stateDraw96(e.state96,ids))yield* round
  // The highest power of two is counted in whole numbers: a logarithm may differ between phones.
  else if(e.kind==='cup')for(let alive=ids,step=0;alive.length>1;step++){
   const n=e.play90?e.play90[step]:2*(alive.length-2**(31-Math.clz32(alive.length-1))),won=[]

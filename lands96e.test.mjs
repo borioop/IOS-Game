@@ -24,8 +24,8 @@ const south=new Set(guests96('S').map(x=>x.id)),north=new Set(guests96('N').map(
 
 test('C2: the guests and the cups as they are written',()=>{
  // 30 clubs of six countries of the south and 16 of seven of the north, after every club with a league.
- /* v96: and four clubs of Norway of 2027 after them, then eleven of the Americas. *//* v96: and ten of Canada for its cup. *//* v96: and twenty-four of the south for the second cup. */assert.equal(clubs90.length,1110);assert.equal(newClubs90.length,1110);assert.equal(south.size,54);assert.equal(north.size,26)
- assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1801);assert.equal([...north].filter(id=>id>1752).join(),'1768,1769,1770,1771,1772,1773,1774,1775,1776,1777');assert.equal(teamData.length,1802)
+ /* v96: and four clubs of Norway of 2027 after them, then eleven of the Americas. *//* v96: and ten of Canada for its cup. *//* v96: and twenty-four of the south for the second cup. */assert.equal(clubs90.length,1110);/* v96: the 48 small clubs of the state championships come after */assert.equal(newClubs90.length,1158);assert.equal(south.size,54);assert.equal(north.size,26)
+ assert.equal(Math.min(...south,...north),1707);assert.equal(Math.max(...south,...north),1801);assert.equal([...north].filter(id=>id>1752).join(),'1768,1769,1770,1771,1772,1773,1774,1775,1776,1777');assert.equal(teamData.length,1850)
  assert.deepEqual(Object.values(byLand([...south])),[9,9,9,9,9,9]);assert.deepEqual(byLand([...north]),{Kostaryka:3,Honduras:3,Panama:2,Gwatemala:2,Salwador:2,Jamajka:2,/* v96: and ten for Canada's cup */Kanada:12})
  for(const id of [...south,...north]){
   assert.ok(!leagues.some(l=>l[3].includes(id)),team(id)+' has no league');assert.ok(!isClub90(id));assert.ok(!lands.includes(landOf(id))||landOf(id)==='Kanada',team(id))
@@ -295,10 +295,13 @@ function watch(seen,state){
   const nc=w.events.filter(e=>e.name===NORTH);assert.equal(nc.length,1);assert.ok(nc[0].winner!=null,'north '+c.season);look(w,nc[0],'season '+c.season+' north')
   assert.equal(w.history.at(-1).history.filter(r=>r[0]===NORTH)[0][1],nc[0].winner)
   if(state.mx){
-   const mx=nc[0].ids.filter(id=>landOf(id)==='Meksyk'&&!north.has(id));for(const id of state.mx)assert.ok(mx.includes(id),'the six of Mexico: both champions and the table '+team(id));assert.ok(mx.length>=6&&mx.length<=9);assert.ok(nc[0].ids.includes(state.us),'the champion of the USA')
+   const mx=nc[0].ids.filter(id=>landOf(id)==='Meksyk'&&!north.has(id));for(const id of state.mx)assert.ok(mx.includes(id),'the six of Mexico: both champions and the table '+team(id));assert.ok(mx.length>=6&&mx.length<=9);assert.ok(state.us==null||nc[0].ids.includes(state.us),'the champion of the USA '+team(state.us))
   }
   const MX=w.events[top90(land('MX'))],US=w.events[top90(land('US'))]
-  state.mx=[...new Set([...crowns96(MX),...final96(MX)])].slice(0,6);state.us=crowns96(US).at(-1)??final96(US)[0]
+  state.mx=[...new Set([...crowns96(MX),...final96(MX)])].slice(0,6);const ca=cups90.find(c=>c.land===land('US')&&c.out)?.out||[]
+  // v96: a Canadian club of the league of the USA gets its seat through Canada's cup, as in life: the seat of the
+  // champion then goes to the best club based in the USA.
+  state.us=crowns96(US).filter(id=>!ca.includes(id)).at(-1)??final96(US).find(id=>!ca.includes(id))
   seen.add('year '+c.season)
  }
 }

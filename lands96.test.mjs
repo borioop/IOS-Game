@@ -20,13 +20,13 @@ const run=(o,see2=()=>{})=>{const wrong=[],see=checker(g,t=>wrong.push(t)),{c}=p
 test('stage 3: the numbers that stand in every save',()=>{
  // (Phase C2: 46 guest clubs of the cups of the continents stand after the clubs with a league: 1753, not 1707.)
  // (v96: eleven clubs of 2027 from 1757; twelve clubs left the leagues of Argentina, the USA and Chile.)
- assert.equal(leagues.length,85);/* v96: ten more clubs of Canada for its cup */assert.equal(teamData.length,1802);assert.equal(clubsOf90().length,1465);assert.equal(world90,6)
+ assert.equal(leagues.length,85);/* v96: ten more clubs of Canada for its cup *//* v96: and 48 small clubs of the state championships of Brazil */assert.equal(teamData.length,1850);assert.equal(clubsOf90().length,1465);assert.equal(world90,6)
  assert.deepEqual(lands.slice(first),['Brazylia','Argentyna','USA','Meksyk','Kolumbia','Chile']);assert.deepEqual(codes.map(land).map(code90),codes)
  assert.deepEqual(steps96,[21,27,64,85])
  // Order inside a country: the third level (its groups), the second, the first.
  assert.deepEqual([64,66,67,71,73,74,77,78,81,82,84].map(d=>leagues[d][0]),['Liga Brazylijska 3','Liga Brazylijska 1','Liga Argentyńska 3 · 1','Liga Argentyńska 1','Liga Amerykańska 2','Liga Amerykańska 1','Liga Meksykańska 1','Liga Kolumbijska 3 · 1','Liga Kolumbijska 1','Liga Chilijska 3','Liga Chilijska 1'])
  assert.deepEqual(codes.map(c=>[1,2,3].map(l=>at(c,l).reduce((n,d)=>n+leagues[d][3].length,0))),[[20,20,24],[30,36,45],[30,24,16],[18,16,18],[20,16,28],[16,16,14]])
- assert.equal(new Set(teamData.map(t=>t[0])).size,1802)
+ assert.equal(new Set(teamData.map(t=>t[0])).size,1850)
  for(let d=64;d<85;d++)for(const id of leagues[d][3]){assert.equal(teamData[id][3],lands[leagues[d][1]]);assert.ok(info({power:[]},id).capacity>=300,team(id));assert.ok(clubs90[id-firstClub90][4]>=20&&clubs90[id-firstClub90][4]<=99)}
  // Every man of the new clubs has a number of his own, in every generation.
  const men=new Set();for(let id=1299;id<1753;id++)for(let j=0;j<11;j++)for(const season of [1,21,41])men.add(person90(id,j,season));assert.equal(men.size,454*11*3)
@@ -69,7 +69,7 @@ test('stage 3: as many go down as come up, and closed leagues move nobody',()=>{
 // Phase C1: Mexico has no cup of the country (the real one has not been played since 2020), the other cups run by
 // calendar year, and the two of Chile begin in groups. Their form is tested in lands96d.test.mjs.
 test('stage 3: a cup for every country but Mexico',()=>{
- const mine=cups90.filter(c=>c.land>=first)
+ const mine=cups90.filter(c=>c.land>=first&&!c.state96)/* v96: the state championships: lands96k.test.mjs */
  assert.deepEqual(mine.map(c=>c.name),['Puchar kraju · Brazylia','Puchar kraju · Argentyna','Puchar kraju · USA','Puchar kraju · Kolumbia','Puchar kraju · Chile','Puchar ligi · Chile',/* v96: Canada's own cup, with the clubs of the USA's country */'Puchar Kanady'])
  for(const c of mine){assert.equal(c.dates.length,(c.pool?.rounds||0)+(c.legs||c.play.map(()=>1)).reduce((a,b)=>a+b),c.name);assert.equal(c.from,undefined);assert.equal(c.year,1)}
 })

@@ -45,6 +45,8 @@ test('v88: every club final is on neutral ground, no other club match is',()=>{
   }
   // v96: the courses moved to a career with a cup final in the USA, which is played at a finalist's ground (lands96d.test.mjs), as the title final of its league is.
   const last=(f.stage==='Finał'||f.stage==='Finał o awans'&&/Angielska/.test(f.t.name))&&!cups90.find(x=>x.name===f.t.name)?.home&&!/Amerykańska/.test(f.t.name)
+   // v96: a final whose fixed ground belongs to one of the finalists (the cup of Switzerland in Bern) is that club's home match.
+   &&![f.me,f.opponent].includes(cups90.find(x=>x.name===f.t.name)?.final?.[3])
   // v96: the semi-finals of the cup of England are on neutral ground too.
   if(f.stage==='1/2'&&semis96.includes(f.t.name)){assert.equal(ground50(f),'neutral');assert.ok(g.arena88&&g.neutral50);return}
   assert.equal(ground50(f)==='neutral',last,f.t.name+' '+f.stage)
@@ -56,7 +58,9 @@ test('v88: every club final is on neutral ground, no other club match is',()=>{
   assert.equal(g.place.country,g.arena88.country)
   const next=ahead63(c)[0];assert.equal(next.opponent,f.opponent);assert.ok(next.neutral88)
  })
- assert.ok(seen);assert.ok(finals.length>=3,finals.join());assert.ok(finals.includes('Liga Elity'))
+ assert.ok(seen);// v96: which finals one career reaches depends on its course (the state championships of Brazil draw from the
+ // same dice); the grounds of the finals of Liga Elity are checked for every season in the next test.
+ assert.ok(finals.length>=2,finals.join())
 })
 test('v88: a domestic cup always ends in the same city, a European one never at home',()=>{
  const cup=(name,season,names=[])=>arena88({kind:/^Puchar (kraju|ligi)/.test(name)?'cup':'world',name},season,names)

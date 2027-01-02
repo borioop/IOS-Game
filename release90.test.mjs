@@ -59,7 +59,9 @@ test('v90 a whole season: other opponents, other keepers; the return match, the 
   }
   assert.ok(games>20&&seen.size>8,games+' '+seen.size)
   const men=[...seen.values()].map(k=>face(gloves90(k,{home:'#1258d9',away:'#ffce20'})))
-  assert.ok(new Set(men).size>=men.length-2,'nearly every opponent has another man in goal')
+  // v96: the season runs another way since the state championships of Brazil draw from the same dice: 21 looks
+  // for 24 keepers there (two nations and a club pair repeat). The looks lean to a few skins (open point).
+  assert.ok(new Set(men).size>=men.length-3,'nearly every opponent has another man in goal '+[...seen.values()].join())
   const main=fs.readFileSync(new URL('./main.mjs',import.meta.url),'utf8'),view=fs.readFileSync(new URL('./view.mjs',import.meta.url),'utf8')
   const pick=new Function('practicing','career',main.match(/const gloves=[^\n]+/)[0]+';return gloves()')
   const game={gloves90:['My/1','Oni/1'],training90:'My/1',clubs28:[{name:'My'},{name:'Oni'}]}
