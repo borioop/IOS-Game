@@ -23,6 +23,13 @@ bash codex/narzedzia/league-tests.sh z zerem błędów), build (bash codex/narze
 z „[skip ci]”, push. Po każdym dużym zadaniu wpisz „all” do smokes/run.txt i wypchnij sam ten plik,
 żeby GitHub sprawdził grę w przeglądarce; napraw, jeśli coś padnie.
 
+0. NAJPIERW NAPRAW TESTY NA GITHUBIE: przebieg „Browser checks” dla commita 564467a (paczka 96)
+   padł — 65 z 93 sprawdzeń. Prawie wszystkie to zamknięta przeglądarka przy wczytaniu career.html
+   (79,2 MB; ostatni zielony przebieg 0d3e326 miał 77,3 MB), czyli brak pamięci na maszynie GitHuba,
+   nie błąd gry. Zmniejsz stronę testową albo sposób jej wczytywania (np. obrazki jako osobne pliki),
+   bez zmiany gry. Jedyny prawdziwy błąd: lands90-smoke.cjs — kariera seed 1, origin 7 już nie dochodzi
+   do baraży szkockiej 3. ligi; zbuduj tę sytuację w teście deterministycznie (zasada z AGENTS.md),
+   zamiast szukać nowego seeda. Na końcu cały przebieg „all” ma być zielony.
 1. ETAP 4 — Azja z Australią: Japonia, Korea Płd., Arabia Saudyjska, Chiny, Australia, Indie
    (po trzy poziomy), puchary krajowe i superpuchary, „Wielki Puchar Wschodu” i „Puchar Siedmiu Mórz”,
    kluby gościnne z reszty Azji, nazwiska, płace, frekwencja. Dane: codex/dane/etap4/*,
