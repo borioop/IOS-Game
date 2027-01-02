@@ -7339,3 +7339,4 @@ Nie tym razem|Non questa volta
 Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|In caso di parità nel doppio confronto si va subito ai rigori, senza supplementari e senza gol in trasferta. I supplementari ci sono solo in finale.
 Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito i rigori. I supplementari ci sono solo in finale.
 Awans dzięki bramkom na wyjeździe|Passa il turno per i gol in trasferta
+Letni Puchar Dwóch Lig|Coppa estiva delle due leghe

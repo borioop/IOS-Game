@@ -151,8 +151,16 @@ const own96=real96?[
 export const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home:1}],['Hiszpania',[292,296],{four:1}],['Włochy',[232]],['Francja',[4]],['Holandia',[2],{home:1}],
  ['Turcja',[252,256],{four:1}],['Portugalia',[2]],['Belgia',[2],{home:1}],['Rumunia',[2]],['Irlandia',[298],{home:1,year:1}],
  // v96, the Americas of 2027 (federations' calendars): Brazil one match in Brasília on 24 Jan; Chile four clubs in one town,
- // semi-finals 19-20 Jan and the final on 24 Jan; Colombia the two champions of the year over two legs, 20 and 27 Jan.
- ...(stage90>2?[['Brazylia',[282],{year:1}],['Chile',[274,282],{four:1,year:1}],['Kolumbia',[272,286],{year:1,legs:1,crowns:1,home:1}]]:[])]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
+ // semi-finals 19-20 Jan and the final on 24 Jan; Colombia the two champions of the year over two legs, 20 and 27 Jan
+ // (here the 21st: the game's league of Colombia opens on the 20th).
+ ...(stage90>2?[['Brazylia',[276],{year:1}],['Chile',[268,277],{four:1,year:1}],['Kolumbia',[271,281],{year:1,legs:1,crowns:1,home:1}]]:[])]:[]).map(([land,days,more])=>({name:'Superpuchar · '+land,land:lands.indexOf(land),days,...more}))
+// v96: the summer cup of the first leagues of the USA (with Canada) and of Mexico, by its schedule of 2027: 36 clubs,
+// each plays three clubs of the other league (3-12 Aug in life, 9-12 Aug here: the season of the game opens on 8 Aug),
+// two tables of 18 with 3/2/1/0 (a level match goes to penalties at once), the best four of each table cross
+// (first of one against fourth of the other), single matches on 25 and 31 Aug, the third place and the final on 5 Sep.
+// The first three go to the cup of the north, the winner a round later. Life takes the best nine of each conference
+// of the USA; the game's league has one table, so its best eighteen.
+export const summerCup96=stage90>2&&real96?{name:'Letni Puchar Dwóch Lig',lands:['Meksyk','USA'],days:[1,3,5,27,37,46,47]}:null
 export const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 //          euro - the winner gets a place in Europe. days: the dates, when they are not in June.
 // The step of the play-offs or of a cup that is played now, and which of its matches. A cup with
@@ -161,7 +169,7 @@ const legs95=t=>t.bar90?.legs||t.legs95
 export function step90(t,round=t.round){
  const legs=legs95(t);let step=0
  // Stage 3: a cup that begins in groups has its ladder after them.
- if(t.pool96)round=Math.max(0,round-t.phase)
+ if(t.pool96||t.summer96)round=Math.max(0,round-t.phase)
  if(!legs)return {step:round,leg:0,legs:1}
  for(;step<legs.length-1&&round>=legs[step];step++)round-=legs[step]
  return {step,leg:round,legs:legs[step]}
@@ -365,7 +373,7 @@ export const own95=(t,at)=>t.parts90?t.rule90.split.groups?at<t.rule90.split.gro
 export function enter90(t,id){
  const play=t.play90||t.bar90?.play
  let at=t.alive.indexOf(id),{step}=step90(t)
- if(!play||at<play[step]||t.pool96&&t.round<t.phase)return t.round
+ if(!play||at<play[step]||(t.pool96||t.summer96)&&t.round<t.phase)return t.round
  for(;at>=play[step];step++)at-=play[step]/2
  return start90(t,step)
 }

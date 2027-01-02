@@ -7513,3 +7513,4 @@ Nie tym razem|Bu sefer olmadı
 Remis w dwumeczu od razu rozstrzygają rzuty karne, bez dogrywki i bez bramek na wyjeździe. Dogrywka jest tylko w finale.|İki maç sonunda eşitlik olursa uzatma ve deplasman golü olmadan doğrudan penaltılara gidilir. Uzatma yalnızca finalde oynanır.
 Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty karne. Dogrywka jest tylko w finale.|İki maç sonunda eşitlik olursa deplasman golleri, sonra doğrudan penaltılar belirler. Uzatma yalnızca finalde oynanır.
 Awans dzięki bramkom na wyjeździe|Deplasman golleriyle tur atladı
+Letni Puchar Dwóch Lig|İki Lig Yaz Kupası

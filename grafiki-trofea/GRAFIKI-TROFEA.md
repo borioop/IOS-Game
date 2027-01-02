@@ -20,8 +20,8 @@ Dziś kilka trofeów dzieli to samo zdjęcie (na przykład wszystkie puchary kra
 | `t52-wielki-puchar-polnocy.webp` | Wielki Puchar Północy |
 | `t52-puchar-dwoch-oceanow.webp` | Puchar Dwóch Oceanów |
 | `t52-superpuchar-kraju.webp` | wspólne zdjęcie superpucharów krajowych, dopóki kraj nie ma własnego |
-| `t52-gwiezdna-wieza.webp` | do przypisania: napisz, do którego trofeum ma trafić |
-| `t52-zloty-kielich.webp` | do przypisania: napisz, do którego trofeum ma trafić |
+| `t52-gwiezdna-wieza.webp` | Letni Puchar Dwóch Lig (USA i Meksyk) — podłączone w v96 |
+| `t52-zloty-kielich.webp` | Puchar Kanady — przypisane, trofeum dojdzie razem z pucharem Kanady |
 
 Tych plików nie trzeba robić ponownie. Nazwy w tabelach poniżej są do nich dopasowane.
 
@@ -107,7 +107,7 @@ Razem: **44** zdjęcia, z czego 5 już jest (plus 3 pliki wyżej). Zostaje **39*
 
 Wszystkie 47 zdjęć z tego folderu są w grze (assets/, iOS i Android przez budowanie). Gra pokazuje zdjęcie trofeum po jego nazwie; gdy zdjęcia nie ma, zostaje wspólny obraz.
 
-- `t52-gwiezdna-wieza.webp` → letni puchar USA/Kanady–Meksyku (przypisane przez właściciela; trofeum jeszcze nie istnieje w grze, zdjęcie czeka).
+- `t52-gwiezdna-wieza.webp` → letni puchar USA/Kanady–Meksyku (przypisane przez właściciela; podłączone w v96).
 - `t52-zloty-kielich.webp` → Puchar Kanady (jw.).
 - `t52-superpuchar-kraju.webp` → zapasowe dla superpucharu kraju bez własnego zdjęcia.
 

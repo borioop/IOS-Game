@@ -3,7 +3,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {load,play} from './bot90.mjs'
-import {lands} from './lands90.mjs'
+import {lands,leagues,homeLeague90,summerCup96} from './lands90.mjs'
+const teams90Of=id=>leagues[homeLeague90(id)][1]
 const here=new URL('.',import.meta.url).pathname,g=await load(here)
 // An event keeps its days in the calendar: every day it was ever given is gathered while it lives.
 const seen=(origin,seed,seasons,pick)=>{const found=new Map();play(g,{seed,origin,nationality:3,seasons},(name,c)=>{const w=c.world;(w?.events||[]).forEach((e,i)=>{if(!pick(e))return
@@ -13,10 +14,44 @@ test('super cups of Brazil, Chile and Colombia open the year as the federations 
  const all=seen(18,3,2,e=>/^Superpuchar · (Brazylia|Chile|Kolumbia)$/.test(e.name))
  const br=all.filter(e=>e.name==='Superpuchar · Brazylia'),cl=all.filter(e=>e.name==='Superpuchar · Chile'),co=all.filter(e=>e.name==='Superpuchar · Kolumbia')
  assert.ok(br.length&&cl.length&&co.length,all.map(e=>e.name).join())
- // Brazil: one match on 24 January (day 282), the champion against the cup winner, on neutral ground.
- for(const e of br){assert.equal(e.ids.length,2);assert.deepEqual(e.play90,[2]);assert.equal(e.super96,1);assert.ok(e.dates.includes(282))}
+ // Brazil: one match on 24 January (day 276), the champion against the cup winner, on neutral ground.
+ for(const e of br){assert.equal(e.ids.length,2);assert.deepEqual(e.play90,[2]);assert.equal(e.super96,1);assert.ok(e.dates.includes(276))}
  // Chile: four clubs, two semi-finals on 19-20 January and the final on 24 January, all in one town.
- for(const e of cl){assert.equal(e.ids.length,4);assert.deepEqual(e.play90,[4,2]);assert.equal(e.super96,1);assert.ok(e.dates.includes(274)&&e.dates.includes(282))}
+ for(const e of cl){assert.equal(e.ids.length,4);assert.deepEqual(e.play90,[4,2]);assert.equal(e.super96,1);assert.ok(e.dates.includes(268)&&e.dates.includes(277))}
  // Colombia: the two champions of the year over two legs, 20 and 27 January.
- for(const e of co){assert.equal(e.ids.length,2);assert.equal(e.super96,2);assert.deepEqual(e.legs95,[2]);assert.ok(e.dates.includes(272)&&e.dates.includes(286))}
+ for(const e of co){assert.equal(e.ids.length,2);assert.equal(e.super96,2);assert.deepEqual(e.legs95,[2]);assert.ok(e.dates.includes(271)&&e.dates.includes(281))}
+})
+test('the summer cup of both leagues of the north, as its schedule of 2027',()=>{
+ const all=seen(20,4,3,e=>e.summer96)
+ assert.ok(all.length>=2,'a summer cup every season')
+ for(const e of all){
+  // 36 clubs: every Mexican first-level club and 18 of the U.S. league, six sets of three and three.
+  assert.equal(e.ids.length,36);assert.equal(e.sides96[0].length,18);assert.equal(e.sides96[1].length,18)
+  const mx=new Set(e.sides96[0]),us=new Set(e.sides96[1])
+  assert.ok(e.sides96[0].every(id=>lands[teams90Of(id)]==='Meksyk')&&e.sides96[1].every(id=>lands[teams90Of(id)]==='USA'))
+  // Phase one: three matches each, all against the other league, 54 in all, on 9, 10 and 12 August.
+  const one=e.games.slice(0,54)
+  assert.ok(one.every(([a,b])=>mx.has(a)!==mx.has(b)))
+  for(const id of e.ids)assert.equal(one.filter(([a,b])=>a===id||b===id).length,3)
+  assert.equal(one.filter(([a])=>mx.has(a)).length,5,'five matches in Mexico')
+  // (The first days are often gone before the bot looks: the days it saw are among the cup's own.)
+  assert.deepEqual(summerCup96.days,[1,3,5,27,37,46,47]);assert.ok(e.dates.every(d=>summerCup96.days.includes(d)))
+  // A level match: penalties at once, so the points of a table are 3 a win, 2 or 1 after penalties.
+  for(const id of e.ids){const mine=one.filter(([a,b])=>a===id||b===id),pts=mine.reduce((n,[a,b,x,y])=>{const g=a===id?x:y,h=a===id?y:x;return n+(g>h?3:g<h?0:1)},0)+(e.pens96||[]).filter(x=>x===id).length;assert.equal(e.table[id][0],pts)}
+  assert.equal((e.pens96||[]).length,one.filter(([,,x,y])=>x===y).length)
+  if(e.winner==null)continue
+  // The ladder: first of one table against fourth of the other, single matches, a third-place match, a final.
+  const q=e.games.slice(54,58)
+  assert.ok(q.every(([a,b])=>us.has(a)&&mx.has(b)),'quarter-finals: the U.S. club at home against a Mexican club')
+  assert.equal(e.games.length,54+4+2+1+1)
+  assert.ok(e.bronze84!=null&&e.bronze84!==e.winner)
+ }
+})
+test('the first three of the summer cup play the cup of the north; the winner waits a round',()=>{
+ const all=seen(21,5,3,e=>e.summer96&&e.winner!=null||e.zone96==='N'&&e.cont96===1),done=all.filter(e=>e.summer96),north=all.filter(e=>!e.summer96)
+ let checked=0
+ for(const s of done){const last=s.games.at(-1),podium=[s.winner,last[0]===s.winner?last[1]:last[0],s.bronze84]
+  const next=north.find(n=>podium.every(id=>n.ids.includes(id)));if(!next)continue
+  checked++;assert.equal(next.byes96,5);assert.ok(next.ids.slice(-5).includes(s.winner)||podium.indexOf(s.winner)>0,'the winner rests in round one')}
+ assert.ok(checked>=1,'a cup of the north after a summer cup: '+done.length+' / '+north.length)
 })

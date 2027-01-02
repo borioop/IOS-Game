@@ -7310,6 +7310,7 @@ Esta vez no
 Si la eliminatoria termina igualada, se va directo a los penales, sin prórroga y sin gol de visitante. Solo la final tiene prórroga.
 Si la eliminatoria termina igualada, deciden los goles de visitante y luego directamente los penales. Solo la final tiene prórroga.
 Clasificado por los goles de visitante
+Copa de Verano de las Dos Ligas
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14722,6 +14723,7 @@ Desta vez não
 Empate no placar agregado vai direto para os pênaltis, sem prorrogação e sem gol fora de casa. Só a final tem prorrogação.
 Empate no placar agregado é decidido pelos gols fora de casa e depois direto nos pênaltis. Só a final tem prorrogação.
 Classificado pelos gols fora de casa
+Copa de Verão das Duas Ligas
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -22129,6 +22131,7 @@ Diesmal nicht
 Bei Gleichstand nach Hin- und Rückspiel folgt sofort das Elfmeterschießen, ohne Verlängerung und ohne Auswärtstorregel. Verlängerung gibt es nur im Finale.
 Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach sofort das Elfmeterschießen. Verlängerung gibt es nur im Finale.
 Weiter dank der Auswärtstore
+Sommerpokal der zwei Ligen
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29549,6 +29552,7 @@ Pas cette fois
 En cas d'égalité sur les deux matchs, place directement aux tirs au but, sans prolongation ni buts à l'extérieur. Seule la finale a une prolongation.
 En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, puis directement les tirs au but. Seule la finale a une prolongation.
 Qualifié grâce aux buts à l'extérieur
+Coupe d'été des deux ligues
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36977,6 +36981,7 @@ Non questa volta
 In caso di parità nel doppio confronto si va subito ai rigori, senza supplementari e senza gol in trasferta. I supplementari ci sono solo in finale.
 In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito i rigori. I supplementari ci sono solo in finale.
 Passa il turno per i gol in trasferta
+Coppa estiva delle due leghe
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -44385,6 +44390,7 @@ Deze keer niet
 Bij een gelijke stand over twee wedstrijden volgen meteen strafschoppen, zonder verlenging en zonder uitdoelpunten. Alleen de finale heeft een verlenging.
 Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna meteen strafschoppen. Alleen de finale heeft een verlenging.
 Door dankzij uitdoelpunten
+Zomerbeker van de twee competities
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51865,6 +51871,7 @@ Bu sefer olmadı
 İki maç sonunda eşitlik olursa uzatma ve deplasman golü olmadan doğrudan penaltılara gidilir. Uzatma yalnızca finalde oynanır.
 İki maç sonunda eşitlik olursa deplasman golleri, sonra doğrudan penaltılar belirler. Uzatma yalnızca finalde oynanır.
 Deplasman golleriyle tur atladı
+İki Lig Yaz Kupası
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -59444,6 +59451,7 @@ Kali ini belum
 Jika agregat imbang, langsung adu penalti tanpa perpanjangan waktu dan tanpa gol tandang. Perpanjangan waktu hanya ada di final.
 Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Perpanjangan waktu hanya ada di final.
 Lolos berkat gol tandang
+Piala Musim Panas Dua Liga
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

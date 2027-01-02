@@ -13,7 +13,9 @@ export const trophy52=name=>art.find(([test])=>test.test(name))?.[1]??'klucz'
 // Until that photo is in assets the class has no rule and the shared picture shows; a national super cup shows
 // the super cup of a country first (mid52). bundle.mjs writes the shared rules first, then these.
 const plain96=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-export const own52=name=>['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'')):''
+// The two trophies of the north with photos named by the owner (grafiki-trofea/GRAFIKI-TROFEA.md).
+const named96={'Letni Puchar Dwóch Lig':'gwiezdna-wieza','Puchar Kanady':'zloty-kielich'}
+export const own52=name=>named96[name]||['misa','kolumna','zagle','puchar'].includes(trophy52(name))&&!/^(Liga Elity|Puchar Kontynentu)$/.test(name)?plain96(name.replace(/ · Ameryka \S+$/,'')):''
 export const mid52=name=>/^Superpuchar · /.test(name)?'superpuchar-kraju':''
 // v96: the great cups of both Americas and every super cup are trophies of the team as well.
 export const team52=name=>/^(Mistrzostwo ·|(\S+ )?Puchar |Superpuchar|Liga Elity|Mistrzostwa |Dywizja|Liga (Reprezentacji|Ameryki)|Awans)/.test(name)

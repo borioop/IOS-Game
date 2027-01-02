@@ -3,7 +3,7 @@
 // with a page about it, not with the settings.
 import {hash31} from './transfers31.mjs'
 import {art36 as art63} from './panorama.mjs'
-import {team,info,leaguePairs90,upcoming,person63,groupPairs83,firstLeg83,bar90,pool96} from './world.mjs'
+import {team,info,leaguePairs90,upcoming,person63,groupPairs83,firstLeg83,bar90,pool96,summerPairs97} from './world.mjs'
 import {enter90,step90,rounds90} from './lands90.mjs'
 import {friendly83} from './tour83.mjs'
 import {ground50} from './side50.mjs'
@@ -108,7 +108,7 @@ export function ahead63(c,n=6){
   // v90: a club that rests or joins later has no match on this day.
   if((t.play90||t.bar90)&&k<enter90(t,me))continue
   // v83: the groups of the national teams are drawn before the first match.
-  const drawn=t.friendly83?friendly83(w,t,k,groupPairs83):t.real83&&k<t.phase?groupPairs83(t,k):t.pool96&&k<t.phase?pool96(t,k):null
+  const drawn=t.friendly83?friendly83(w,t,k,groupPairs83):t.real83&&k<t.phase?groupPairs83(t,k):t.pool96&&k<t.phase?pool96(t,k):t.summer96&&k<t.phase?summerPairs97(t,k):null
   // v90: the return of a tie that is being played has the same two clubs.
   const back=k===t.round?t.first:k===t.round+1&&t.pairs?.length&&firstLeg83(t)?t.pairs:null
   const now=t.pairs?.length&&k===t.round?t.pairs:back?back.map(([a,b])=>[b,a]):t.kind==='league'?leaguePairs90(t,k):t.draw27?.[k]||drawn,pair=now?.find(p=>p.includes(me))

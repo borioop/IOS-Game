@@ -64,7 +64,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // v96, the Americas of 2027: 6 thousand letters more (a third of a percent): eleven clubs, the line-ups, grounds
   // and shirts of 2027, the first round of the USA cup sized to its clubs, and one rule for each of the 47 photos
   // of trophies (the photos are files beside the page and weigh nothing here).
-  assert.ok(html.length-(f==='index.html'?words:0)<2.012e6,f+' '+html.length)
+  // v96, the Americas group 3: 3.5 thousand letters more (a fifth of a percent): the super cups of Brazil, Chile and Colombia,
+  // the summer cup of both northern leagues with its podium in the cup of the north, one statue per country in the trophy room.
+  assert.ok(html.length-(f==='index.html'?words:0)<2.016e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }
