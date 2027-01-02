@@ -476,7 +476,7 @@ export function settle(c,r){
     const shield=c.support
     delete c.support
     const preSponsor=c.cash
-    earnStyle30(c,r,style,game.national);note('Styl · '+(style?.name||''))
+    earnStyle30(c,r,style,game.national);if(style&&!r.style30)r.miss96={name:style.name,full:!!style.hit(r,c,game.national)};note('Styl · '+(style?.name||''))
     shopRound(c,r,pay);note('Zakupy i sponsorzy')
     const well=c.well22??={}
     if(r.injury)well.pending=true

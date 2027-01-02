@@ -59,7 +59,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // v96, Europe by the book: 31 thousand letters more (1.6 %): the real play-offs of eighteen countries, twelve
   // super cups, cups with groups, the calendar and the pots of the three cups of Europe, the line-ups of 2027
   // and their words in Polish and English.
-  assert.ok(html.length-(f==='index.html'?words:0)<1.992e6,f+' '+html.length)
+  // v96, extras 2: 13 thousand letters more (two thirds of a percent): the celebration for home and away, the album of people and promises,
+  // the cards of life off the pitch, the type explained and the trophies counted per place.
+  assert.ok(html.length-(f==='index.html'?words:0)<2.006e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

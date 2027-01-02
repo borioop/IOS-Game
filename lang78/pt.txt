@@ -7316,3 +7316,20 @@ Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|As sem
 Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|O antepenúltimo disputa a permanência no play-off com os clubes da segunda liga.
 Wchodzi do nich w półfinale.|Entra nas semifinais.
 Wicemistrz też walczy latem o Ligę Elity.|O vice-campeão também briga no verão pela Liga de Elite.
+Cieszynka na wyjazd|Comemoração fora
+Cieszynka u siebie|Comemoração em casa
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Marque uma comemoração para os jogos em casa e outra para fora. Pode ser a mesma.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Sua parceira entra no grupo quando o vínculo de vocês chegar pela primeira vez a 70 pts. Até lá, o grupo é a família e o Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Seu presente para a mãe e o pai. Conta para as medalhas
+Otwiera drogę na studia|Abre o caminho para a faculdade
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Sem saudade de casa em um país onde ela é falada
+Twoje życie poza boiskiem|Sua vida fora de campo
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condição cumprida, mas este valor já está no máximo. O bônus não somou nada.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Seu tipo é o estilo com a barra mais alta nos seus últimos 10 jogos.
+Warunek w meczu|Condição no jogo
+Tylko dla Twojego typu, za każdy taki mecz|Só para o seu tipo, a cada jogo assim
+Dopóki to Twój typ|Enquanto for o seu tipo
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Este valor está no máximo. O bônus agora não soma nada, e o jogo não conta para a medalha.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Os outros estilos só premiam quando viram o seu tipo. Jogue como diz a condição deles.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze por 1 jogo com bônus de estilo, prata por 5, ouro por 20. Só contam os jogos em que o bônus somou algo.
+Nie tym razem|Desta vez não

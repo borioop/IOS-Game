@@ -43,8 +43,9 @@ const assert=require('node:assert/strict')
    if(id==='club'&&width===390)await snap('pledge','.pledge24')
   }
   await p.locator('.people21 summary').first().click()
-  const widths=await p.locator('.people21 .face93').evaluateAll(nodes=>nodes.map(el=>el.clientWidth))
-  assert.ok(widths.every(n=>n>=(width-60)/2))
+  // v96: the people are rows of an album: a small photo beside the name, the row as wide as the card.
+  const widths=await p.locator('.people21 .one96>summary').evaluateAll(nodes=>nodes.map(el=>el.clientWidth))
+  assert.ok(widths.every(n=>n>=width-80))
   if(width===390)await snap('cast','.people21')
  }
  assert.deepEqual(errors,[])

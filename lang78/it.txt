@@ -7319,3 +7319,20 @@ Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Semifi
 Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|La terzultima si gioca la salvezza nei play-off con le squadre della seconda serie.
 Wchodzi do nich w półfinale.|Entra in semifinale.
 Wicemistrz też walczy latem o Ligę Elity.|Anche la seconda classificata lotta in estate per la Lega Élite.
+Cieszynka na wyjazd|Esultanza in trasferta
+Cieszynka u siebie|Esultanza in casa
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Scegli un'esultanza per le partite in casa e una per la trasferta. Può essere la stessa.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|La tua compagna entra nel gruppo quando il vostro legame arriva per la prima volta a 70 pt. Fino ad allora il gruppo sono la famiglia e Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Il tuo regalo per mamma e papà. Conta per le medaglie
+Otwiera drogę na studia|Apre la strada all'università
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Niente nostalgia di casa in un paese dove si parla
+Twoje życie poza boiskiem|La tua vita fuori dal campo
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condizione soddisfatta, ma questo valore è già al massimo. Il bonus non ha aggiunto nulla.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Il tuo tipo è lo stile con la barra più alta nelle ultime 10 presenze.
+Warunek w meczu|Condizione in partita
+Tylko dla Twojego typu, za każdy taki mecz|Solo per il tuo tipo, per ogni partita così
+Dopóki to Twój typ|Finché è il tuo tipo
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Questo valore è al massimo. Il bonus ora non aggiunge nulla e la partita non conta per la medaglia.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
+Nie tym razem|Non questa volta

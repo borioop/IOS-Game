@@ -7290,6 +7290,23 @@ Las semifinales y la final de la copa se juegan en el mismo estadio de Glasgow.
 El antepenúltimo se juega la permanencia en el play-off con los clubes de la segunda liga.
 Entra en las semifinales.
 El subcampeón también pelea en verano por la Liga Élite.
+Celebración fuera
+Celebración en casa
+Marca una celebración para los partidos en casa y otra para fuera. Puede ser la misma.
+Tu pareja entra en el grupo cuando vuestro vínculo llegue por primera vez a 70 pts. Hasta entonces el grupo son la familia e Igor.
+Tu regalo para mamá y papá. Cuenta para las medallas
+Abre el camino a la universidad
+Sin morriña en un país donde se habla
+Tu vida fuera del campo
+Condición cumplida, pero este valor ya está al máximo. El bonus no sumó nada.
+Tu tipo es el estilo con la barra más alta en tus últimos 10 partidos.
+Condición en el partido
+Solo para tu tipo, por cada partido así
+Mientras sea tu tipo
+Este valor está al máximo. El bonus ahora no suma nada y el partido no cuenta para la medalla.
+Los demás estilos premian solo cuando se convierten en tu tipo. Juega como dice su condición.
+Bronce por 1 partido con bonus de estilo, plata por 5, oro por 20. Solo cuentan los partidos en los que el bonus sumó algo.
+Esta vez no
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -14682,6 +14699,23 @@ As semifinais e a final da copa são no mesmo estádio em Glasgow.
 O antepenúltimo disputa a permanência no play-off com os clubes da segunda liga.
 Entra nas semifinais.
 O vice-campeão também briga no verão pela Liga de Elite.
+Comemoração fora
+Comemoração em casa
+Marque uma comemoração para os jogos em casa e outra para fora. Pode ser a mesma.
+Sua parceira entra no grupo quando o vínculo de vocês chegar pela primeira vez a 70 pts. Até lá, o grupo é a família e o Igor.
+Seu presente para a mãe e o pai. Conta para as medalhas
+Abre o caminho para a faculdade
+Sem saudade de casa em um país onde ela é falada
+Sua vida fora de campo
+Condição cumprida, mas este valor já está no máximo. O bônus não somou nada.
+Seu tipo é o estilo com a barra mais alta nos seus últimos 10 jogos.
+Condição no jogo
+Só para o seu tipo, a cada jogo assim
+Enquanto for o seu tipo
+Este valor está no máximo. O bônus agora não soma nada, e o jogo não conta para a medalha.
+Os outros estilos só premiam quando viram o seu tipo. Jogue como diz a condição deles.
+Bronze por 1 jogo com bônus de estilo, prata por 5, ouro por 20. Só contam os jogos em que o bônus somou algo.
+Desta vez não
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -22069,6 +22103,23 @@ Halbfinals und Finale des Pokals finden im selben Stadion in Glasgow statt.
 Der Drittletzte spielt in den Play-offs mit den Klubs der zweiten Liga um den Klassenerhalt.
 Er steigt im Halbfinale ein.
 Auch der Vizemeister kämpft im Sommer um die Elite-Liga.
+Jubel auswärts
+Jubel zu Hause
+Wähle einen Jubel für Heimspiele und einen für auswärts. Es darf derselbe sein.
+Deine Partnerin gehört zum Kreis, sobald eure Bindung zum ersten Mal 70 Pkt erreicht. Bis dahin zählen Familie und Igor.
+Dein Geschenk für Mama und Papa. Zählt für Medaillen
+Öffnet den Weg zum Studium
+Kein Heimweh in einem Land, in dem sie gesprochen wird
+Dein Leben abseits des Platzes
+Bedingung erfüllt, aber dieser Wert ist schon am Maximum. Der Bonus hat nichts gebracht.
+Dein Typ ist der Stil mit dem höchsten Balken aus deinen letzten 10 Einsätzen.
+Bedingung im Spiel
+Nur für deinen Typ, für jedes solche Spiel
+Solange es dein Typ ist
+Dieser Wert ist am Maximum. Der Bonus bringt jetzt nichts, und das Spiel zählt nicht für die Medaille.
+Die anderen Stile belohnen erst, wenn sie dein Typ werden. Spiel so, wie es ihre Bedingung sagt.
+Bronze für 1 Spiel mit Stilbonus, Silber für 5, Gold für 20. Es zählen nur Spiele, in denen der Bonus etwas gebracht hat.
+Diesmal nicht
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -29469,6 +29520,23 @@ Les demi-finales et la finale de la coupe se jouent dans le même stade à Glasg
 L'antépénultième joue son maintien dans les barrages avec les clubs de deuxième division.
 Il entre en demi-finales.
 Le vice-champion se bat aussi l'été pour la Ligue Élite.
+Célébration à l'extérieur
+Célébration à domicile
+Choisis une célébration pour les matchs à domicile et une pour l'extérieur. Ce peut être la même.
+Ta compagne rejoint le cercle dès que votre lien atteint 70 pts pour la première fois. D'ici là, le cercle, c'est la famille et Igor.
+Ton cadeau pour maman et papa. Compte pour les médailles
+Ouvre la voie des études
+Pas de mal du pays là où on la parle
+Ta vie en dehors du terrain
+Condition remplie, mais cette valeur est déjà au maximum. Le bonus n'a rien ajouté.
+Ton type est le style à la barre la plus haute sur tes 10 derniers matchs.
+Condition en match
+Seulement pour ton type, à chaque match de ce genre
+Tant que c'est ton type
+Cette valeur est au maximum. Le bonus n'ajoute rien pour l'instant et le match ne compte pas pour la médaille.
+Les autres styles ne récompensent qu'une fois devenus ton type. Joue comme le dit leur condition.
+Bronze pour 1 match avec le bonus de style, argent pour 5, or pour 20. Seuls comptent les matchs où le bonus a ajouté quelque chose.
+Pas cette fois
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -36877,6 +36945,23 @@ Semifinali e finale della coppa si giocano nello stesso stadio di Glasgow.
 La terzultima si gioca la salvezza nei play-off con le squadre della seconda serie.
 Entra in semifinale.
 Anche la seconda classificata lotta in estate per la Lega Élite.
+Esultanza in trasferta
+Esultanza in casa
+Scegli un'esultanza per le partite in casa e una per la trasferta. Può essere la stessa.
+La tua compagna entra nel gruppo quando il vostro legame arriva per la prima volta a 70 pt. Fino ad allora il gruppo sono la famiglia e Igor.
+Il tuo regalo per mamma e papà. Conta per le medaglie
+Apre la strada all'università
+Niente nostalgia di casa in un paese dove si parla
+La tua vita fuori dal campo
+Condizione soddisfatta, ma questo valore è già al massimo. Il bonus non ha aggiunto nulla.
+Il tuo tipo è lo stile con la barra più alta nelle ultime 10 presenze.
+Condizione in partita
+Solo per il tuo tipo, per ogni partita così
+Finché è il tuo tipo
+Questo valore è al massimo. Il bonus ora non aggiunge nulla e la partita non conta per la medaglia.
+Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
+Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
+Non questa volta
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -44265,6 +44350,23 @@ De halve finales en de finale van de beker worden in hetzelfde stadion in Glasgo
 De nummer drie van onderen speelt in de play-offs met de clubs uit de tweede divisie om lijfsbehoud.
 Hij stroomt in de halve finale in.
 Ook de nummer twee strijdt in de zomer om de Eliteliga.
+Juichen uit
+Juichen thuis
+Kies één juichmoment voor thuiswedstrijden en één voor uit. Het mag hetzelfde zijn.
+Je partner hoort bij de kring zodra jullie band voor het eerst 70 ptn haalt. Tot dan bestaat de kring uit je familie en Igor.
+Jouw cadeau voor mama en papa. Telt mee voor medailles
+Opent de weg naar de universiteit
+Geen heimwee in een land waar de taal gesproken wordt
+Je leven naast het veld
+Voorwaarde gehaald, maar deze waarde staat al op het maximum. De bonus voegde niets toe.
+Jouw type is de stijl met de hoogste balk over je laatste 10 optredens.
+Voorwaarde in de wedstrijd
+Alleen voor jouw type, voor elke zulke wedstrijd
+Zolang het jouw type is
+Deze waarde staat op het maximum. De bonus voegt nu niets toe en de wedstrijd telt niet mee voor de medaille.
+De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
+Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
+Deze keer niet
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -51725,6 +51827,23 @@ Kupanın yarı finalleri ve finali Glasgow'daki aynı stadda oynanır.
 Sondan üçüncü takım, ikinci lig takımlarıyla oynanan play-off'ta ligde kalma mücadelesi verir.
 Play-off'a yarı finalde katılır.
 Lig ikincisi de yazın Elit Lig için mücadele eder.
+Deplasman sevinci
+İç saha sevinci
+İç saha maçları için bir, deplasman için bir gol sevinci işaretle. İkisi aynı olabilir.
+Partnerin, aranızdaki bağ ilk kez 70 puana ulaşınca gruba katılır. O zamana kadar grup ailen ve Igor'dur.
+Annenle babana hediyen. Madalyalar için sayılır
+Üniversite yolunu açar
+Konuşulduğu ülkede ev hasreti yok
+Saha dışındaki hayatın
+Koşul sağlandı ama bu değer zaten en üstte. Prim bir şey eklemedi.
+Tipin, son 10 maçında çubuğu en yüksek olan stildir.
+Maçtaki koşul
+Yalnızca senin tipin için, böyle her maçta
+Tipin bu olduğu sürece
+Bu değer en üstte. Prim şimdi bir şey eklemez ve maç madalya için sayılmaz.
+Diğer stiller ancak tipin olduklarında ödül verir. Koşullarının söylediği gibi oyna.
+Stil primli 1 maça bronz, 5 maça gümüş, 20 maça altın. Yalnızca primin bir şey eklediği maçlar sayılır.
+Bu sefer olmadı
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -59284,6 +59403,23 @@ Semifinal dan final piala dimainkan di stadion yang sama di Glasgow.
 Klub ketiga dari bawah berjuang bertahan di play-off bersama klub-klub liga kedua.
 Ia masuk pada semifinal.
 Runner-up juga berjuang pada musim panas demi Liga Elite.
+Selebrasi tandang
+Selebrasi kandang
+Tandai satu selebrasi untuk laga kandang dan satu untuk tandang. Boleh sama.
+Pasanganmu masuk ke lingkaran begitu ikatan kalian pertama kali mencapai 70 poin. Sampai saat itu lingkaranmu adalah keluarga dan Igor.
+Hadiahmu untuk ibu dan ayah. Dihitung untuk medali
+Membuka jalan ke universitas
+Tanpa rindu rumah di negara tempat bahasa itu dipakai
+Hidupmu di luar lapangan
+Syarat terpenuhi, tetapi nilai ini sudah maksimal. Bonus tidak menambah apa pun.
+Tipemu adalah gaya dengan batang tertinggi dari 10 penampilan terakhirmu.
+Syarat di laga
+Hanya untuk tipemu, untuk setiap laga seperti itu
+Selama itu tipemu
+Nilai ini sudah maksimal. Bonus sekarang tidak menambah apa pun dan laga tidak dihitung untuk medali.
+Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
+Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
+Kali ini belum
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}

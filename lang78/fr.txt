@@ -7336,3 +7336,20 @@ Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Les de
 Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|L'antépénultième joue son maintien dans les barrages avec les clubs de deuxième division.
 Wchodzi do nich w półfinale.|Il entre en demi-finales.
 Wicemistrz też walczy latem o Ligę Elity.|Le vice-champion se bat aussi l'été pour la Ligue Élite.
+Cieszynka na wyjazd|Célébration à l'extérieur
+Cieszynka u siebie|Célébration à domicile
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Choisis une célébration pour les matchs à domicile et une pour l'extérieur. Ce peut être la même.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Ta compagne rejoint le cercle dès que votre lien atteint 70 pts pour la première fois. D'ici là, le cercle, c'est la famille et Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Ton cadeau pour maman et papa. Compte pour les médailles
+Otwiera drogę na studia|Ouvre la voie des études
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Pas de mal du pays là où on la parle
+Twoje życie poza boiskiem|Ta vie en dehors du terrain
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condition remplie, mais cette valeur est déjà au maximum. Le bonus n'a rien ajouté.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Ton type est le style à la barre la plus haute sur tes 10 derniers matchs.
+Warunek w meczu|Condition en match
+Tylko dla Twojego typu, za każdy taki mecz|Seulement pour ton type, à chaque match de ce genre
+Dopóki to Twój typ|Tant que c'est ton type
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Cette valeur est au maximum. Le bonus n'ajoute rien pour l'instant et le match ne compte pas pour la médaille.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Les autres styles ne récompensent qu'une fois devenus ton type. Joue comme le dit leur condition.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze pour 1 match avec le bonus de style, argent pour 5, or pour 20. Seuls comptent les matchs où le bonus a ajouté quelque chose.
+Nie tym razem|Pas cette fois

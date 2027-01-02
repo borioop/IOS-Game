@@ -14,12 +14,24 @@ export const peaks96=[
  {id:'home',set:'Komplet bliskich',name:'Dom za plecami',gives:'Energia +3 po każdym meczu'},
  {id:'room',set:'Komplet szatni',name:'Szatnia idzie za tobą',gives:'Jedna akcja więcej w meczu klubu'}
 ]
-// The people of a set with their points. The partner belongs to the close ones while she is there.
+// The partner joins the close ones once the bond with her has first reached 70 points. A new relationship
+// starts far lower, and it must not take away a set that the family and the friend have earned.
+// An older save has no mark: she counts when the bond stands at 70 now or there was an engagement.
+export const join96=70
+export function joined96(c){
+ const l=c?.life
+ if(!l?.since)return false
+ if(!l.in96&&((c.ties[3]||0)>=join96||l.engaged||l.married))l.in96=1
+ return !!l.in96
+}
+// The partner who is not in the set yet, with her points, for the card.
+export const waits96=c=>c?.life?.since&&!joined96(c)?[kin37(c).partner?.name||'Partnerka',c.ties[3]||0]:null
+// The people of a set with their points.
 export function people96(c,id){
  if(!c?.world)return []
  if(id==='home'){
   const k=kin37(c)
-  return [['Rodzina',k.family],['Igor',k.friend],...(c.life?.since?[[k.partner?.name||'Partnerka',c.ties[3]||0]]:[])]
+  return [['Rodzina',k.family],['Igor',k.friend],...(joined96(c)?[[k.partner?.name||'Partnerka',c.ties[3]||0]]:[])]
  }
  const m=room38(c)
  return m?keys38.map(k=>[m.people[k].name,m.people[k].tie]):[]
@@ -43,7 +55,7 @@ export function view96(c){
  const h=held96(c)
  return peaks96.map(p=>{
   const people=p.set?people96(c,p.id):null,v=points(c,p)
-  return {...p,on:!!h[p.id],low:v.length?Math.min(...v):0,full:v.filter(x=>x>=top96).length,all:v.length,people}
+  return {...p,on:!!h[p.id],low:v.length?Math.min(...v):0,full:v.filter(x=>x>=top96).length,all:v.length,people,wait:p.id==='home'?waits96(c):null}
  })
 }
 // After a match: what was won and what was lost since the kick-off.

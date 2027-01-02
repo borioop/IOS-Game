@@ -135,14 +135,16 @@ export function intro21(c,text){
 export function people21(c){
  const items=Object.entries(c.arcs21||{}).sort((a,b)=>(b[1].path.at(-1)?.played||0)-(a[1].path.at(-1)?.played||0))
  if(!items.length)return ''
- // v93: every person is a tile with a photo. The one that is tapped opens across the whole width.
- return '<section class="people21"><div class="crowdHead93"><strong role="heading" aria-level="2">Ludzie mojej kariery</strong><span>Poznane osoby · '+items.length+' / '+sagas.length+'</span></div><div class="crowd93">'+items.map(([i,x])=>{
+ // v96: built like the family album: one banner with a count that opens the list, each person a row
+ // with a small photo, an orange line and the name. A row opens the story with that person.
+ const face=i=>{const k=Number(i);return '<span aria-hidden="true" class="face96"><span class="strip bank6" style="aspect-ratio:3.55;background-position:'+(k%2?99.6:.4)+'% '+(.25+Math.floor(k/2)*99.5/6)+'%;background-size:202% 716%"></span></span>'}
+ return '<section class="people21"><details class="album37 folk96"><summary>'+panorama('ludzie','Ludzie mojej kariery','Poznane osoby · '+items.length+' / '+sagas.length,'cast24')+'</summary>'+items.map(([i,x])=>{
   const arc=sagas[i],done=x.path.length===4
   const state=x.ended&&!done?'Po rozstaniu':done?(x.trust>=75?'Bliska relacja':'Wspólna historia'):'Rozdziały '+x.path.length+' / 4'
-  return '<details name="crowd93"><summary>'+panorama(72+Number(i),safe(x.name),arc.role,'face93','<span class="bond93"><i style="--now:'+x.trust+'%"></i><b>'+x.trust+'</b></span>')+'</summary><div class="person21"><small>'+arc.title+' · '+profiles[i]+'</small><p>'+safe(x.club)+' · od sezonu '+x.season+'</p><p class="state93"><span>Więź <b>'+x.trust+' / 100</b></span><span>'+state+'</span></p>'+
+  return '<details class="one96" name="crowd93"><summary class="memory37">'+face(i)+'<div><small>'+arc.role+' · '+state+'</small><strong>'+safe(x.name)+'</strong><span class="bond96" role="img" aria-label="Więź '+x.trust+' / 100"><span style="--now:'+x.trust+'%"></span><b>'+x.trust+'</b></span></div></summary><div class="person21"><small>'+arc.title+' · '+profiles[i]+'</small><p>'+safe(x.club)+' · od sezonu '+x.season+'</p><p class="state93"><span>Więź <b>'+x.trust+' / 100</b></span><span>'+state+'</span></p>'+
    '<ol class="path24">'+x.path.map(p=>'<li><small>SEZON '+p.season+' · MECZ '+p.played+'</small>'+arc.lines[p.j][1+p.index]+'</li>').join('')+'</ol>'+
    (+i===6?'<p>Od 60 pkt więzi mentor poleci cię trenerowi przy debiucie w nowym klubie (+3).</p>':'')+'</div></details>'
- }).join('')+'</div></section>'
+ }).join('')+'</details></section>'
 }
 
 export function mentorReferral(c,national){

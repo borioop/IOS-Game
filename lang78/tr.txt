@@ -7493,3 +7493,20 @@ Półfinały i finał pucharu kraju są na tym samym stadionie w Glasgow.|Kupan�
 Trzeci klub od końca gra o utrzymanie w barażach z klubami drugiej ligi.|Sondan üçüncü takım, ikinci lig takımlarıyla oynanan play-off'ta ligde kalma mücadelesi verir.
 Wchodzi do nich w półfinale.|Play-off'a yarı finalde katılır.
 Wicemistrz też walczy latem o Ligę Elity.|Lig ikincisi de yazın Elit Lig için mücadele eder.
+Cieszynka na wyjazd|Deplasman sevinci
+Cieszynka u siebie|İç saha sevinci
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|İç saha maçları için bir, deplasman için bir gol sevinci işaretle. İkisi aynı olabilir.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Partnerin, aranızdaki bağ ilk kez 70 puana ulaşınca gruba katılır. O zamana kadar grup ailen ve Igor'dur.
+Twój prezent dla mamy i taty. Liczy się do medali|Annenle babana hediyen. Madalyalar için sayılır
+Otwiera drogę na studia|Üniversite yolunu açar
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Konuşulduğu ülkede ev hasreti yok
+Twoje życie poza boiskiem|Saha dışındaki hayatın
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Koşul sağlandı ama bu değer zaten en üstte. Prim bir şey eklemedi.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Tipin, son 10 maçında çubuğu en yüksek olan stildir.
+Warunek w meczu|Maçtaki koşul
+Tylko dla Twojego typu, za każdy taki mecz|Yalnızca senin tipin için, böyle her maçta
+Dopóki to Twój typ|Tipin bu olduğu sürece
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Bu değer en üstte. Prim şimdi bir şey eklemez ve maç madalya için sayılmaz.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Diğer stiller ancak tipin olduklarında ödül verir. Koşullarının söylediği gibi oyna.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Stil primli 1 maça bronz, 5 maça gümüş, 20 maça altın. Yalnızca primin bir şey eklediği maçlar sayılır.
+Nie tym razem|Bu sefer olmadı
