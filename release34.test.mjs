@@ -61,7 +61,10 @@ test('the pages of the app are light and every image they name is there',()=>{
   // and their words in Polish and English.
   // v96, extras 2: 13 thousand letters more (two thirds of a percent): the celebration for home and away, the album of people and promises,
   // the cards of life off the pitch, the type explained and the trophies counted per place.
-  assert.ok(html.length-(f==='index.html'?words:0)<2.006e6,f+' '+html.length)
+  // v96, the Americas of 2027: 6 thousand letters more (a third of a percent): eleven clubs, the line-ups, grounds
+  // and shirts of 2027, the first round of the USA cup sized to its clubs, and one rule for each of the 47 photos
+  // of trophies (the photos are files beside the page and weigh nothing here).
+  assert.ok(html.length-(f==='index.html'?words:0)<2.012e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

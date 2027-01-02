@@ -12,6 +12,8 @@ import {write90,read90} from './save90.mjs'
 const here=new URL('.',import.meta.url).pathname,g=await load(here),json=JSON.stringify
 const [part,parts]=(process.env.PART||'1/1').split('/').map(Number)
 const land=code=>18+['BR','AR','US','MX','CO','CL'].indexOf(code),level=(w,id)=>leagues[w.divisions.findIndex(ids=>ids.includes(id))][2]
+// v96: the first round of the cup of the USA is sized to the clubs there are (fit96): a career reads it from its event.
+const fitTo=(c,e)=>c?.fit96&&e?.play90?{...c,play:e.play90,dates:e.days96}:c
 const cup=name=>cups90.find(c=>c.name===name),mine=cups90.filter(c=>c.land>=18&&!c.zone),spring=c=>c.dates.filter(d=>d>230).length
 // Audit B13: Chile's league cup is played from the end of May to July, as in life, so it begins and ends in one
 // spring of the game and never crosses the summer: 'over' are the cups that do.
@@ -57,7 +59,7 @@ test('C1: the cups as they are written',()=>{
 })
 // One cup event, whatever its state: the groups, the ladder, who came in when.
 function look(w,e,label){
- const c=cup(e.name),pool=c.pool,legs=c.legs||c.play.map(()=>1),at=label+' '+e.name+' '+e.year96
+ const c=fitTo(cup(e.name),e),pool=c.pool,legs=c.legs||c.play.map(()=>1),at=label+' '+e.name+' '+e.year96
  assert.deepEqual(e.days96,c.dates,at);assert.equal(new Set(e.ids).size,e.ids.length,at)
  const n=pool?pool.groups*pool.size:c.play.reduce((sum,m,i)=>sum+(i?m-c.play[i-1]/2:m),0);assert.equal(e.ids.length,n,at)
  let k=0,through=null
@@ -108,9 +110,9 @@ function look(w,e,label){
    }
    if(e.name===BR&&s<2)for(const x of round)for(const id of x.slice(0,2))assert.ok(e.ids.indexOf(id)<44,at+' the first level waits')
    if(e.name===BR&&s===2&&!leg)assert.equal(round.flatMap(x=>x.slice(0,2)).filter(id=>e.ids.indexOf(id)>=44).length,20,at)
-   if(e.name===US&&!s)for(const x of round)for(const id of x.slice(0,2))assert.ok(e.ids.indexOf(id)<37,at)
+   if(e.name===US&&!s)for(const x of round)for(const id of x.slice(0,2))assert.ok(e.ids.indexOf(id)<e.ids.length-32,at)
    // Audit A4: the whole first level and five of the second come in together, in the round of 64.
-   if(e.name===US&&s===1)assert.equal(round.flatMap(x=>x.slice(0,2)).filter(id=>e.ids.indexOf(id)>=37).length,32,at)
+   if(e.name===US&&s===1)assert.equal(round.flatMap(x=>x.slice(0,2)).filter(id=>e.ids.indexOf(id)>=e.ids.length-32).length,32,at)
   }
  })
  assert.equal(k,e.games.length,at+' games')
@@ -127,14 +129,15 @@ test('C1: a new career finds the spring of every cup played, whatever the seed',
   for(const x of mine.filter(short)){const e=w.events.filter(e=>e.name===x.name);assert.equal(e.length,1,x.name);assert.ok(e[0].kept96&&e[0].winner!=null&&e[0].year96===2026,x.name)}
   assert.deepEqual(now.map(e=>e.name),over.map(c=>c.name),'seed '+seed);assert.ok(!w.events.some(e=>/Meksyk$/.test(e.name)&&e.kind==='cup'))
   for(const e of now){
-   const x=cup(e.name);assert.equal(e.year96,2026);assert.equal(e.round,spring(x),e.name);assert.equal(e.winner,undefined)
+   const x=fitTo(cup(e.name),e);assert.equal(e.year96,2026);assert.equal(e.round,spring(x),e.name);assert.equal(e.winner,undefined)
    // The rest of its days are in the calendar of this season, in their order.
    const i=w.events.indexOf(e);assert.deepEqual(w.calendar.filter(x=>x[1]===i).map(x=>x[0]),x.dates.slice(e.round),e.name)
    look(w,e,'seed '+seed)
   }
-  const us=now.find(e=>e.name===US);assert.equal(us.ids.length,69);assert.ok(!us.ids.some(id=>cup(US).out.includes(id)))
-  assert.equal(us.ids.slice(37).filter(id=>level(w,id)===1).length,27);assert.equal(us.ids.slice(37).filter(id=>level(w,id)===2).length,5)
-  assert.ok(us.ids.slice(0,37).every(id=>level(w,id)>1))
+  // v96: 35 clubs of the lower levels of 2027 (the third has 16) and the 32 of the first two.
+  const us=now.find(e=>e.name===US);assert.equal(us.ids.length,67);assert.ok(!us.ids.some(id=>cup(US).out.includes(id)))
+  assert.equal(us.ids.slice(35).filter(id=>level(w,id)===1).length,27);assert.equal(us.ids.slice(35).filter(id=>level(w,id)===2).length,5)
+  assert.ok(us.ids.slice(0,35).every(id=>level(w,id)>1))
   const co=now.find(e=>e.name===CO);assert.ok(co.ids.every(id=>level(w,id)<3));assert.equal(co.ids.length,36)
   // Audit A5: thirty of the first level, fifteen of the second (eight and seven), nineteen of the third (seven and twelve).
   const ar=now.find(e=>e.name===AR);assert.equal(ar.ids.length,64);assert.deepEqual([1,2,3].map(l=>ar.ids.filter(id=>level(w,id)===l).length),[30,15,19]);assert.equal(now.find(e=>e.name===BR).ids.length,64)
@@ -169,8 +172,8 @@ function watch(seen){
     const rows=w.history.at(-1).history.filter(r=>r[0]===x.name);assert.equal(rows.length,1,x.name);assert.equal(rows[0][1],done.winner,x.name)
     seen.add('year '+x.name.split(' · ')[1]);continue
    }
-   const [done,open]=all;assert.equal(all.length,2,x.name+' '+c.season);assert.ok(all.every(e=>e.kind==='cup'&&e.play90===x.play||json(e.play90)===json(x.play)))
-   assert.equal(done.year96,2025+c.season,x.name);assert.ok(done.winner!=null,x.name+' '+c.season);assert.equal(open.year96,2026+c.season);assert.equal(open.winner,undefined);assert.equal(open.round,spring(x),x.name)
+   const [done,open]=all;assert.equal(all.length,2,x.name+' '+c.season);assert.ok(all.every(e=>e.kind==='cup'&&e.play90===x.play||json(e.play90)===json(x.play)||x.fit96&&json(e.play90.slice(-5))===json(x.play.slice(-5))))
+   assert.equal(done.year96,2025+c.season,x.name);assert.ok(done.winner!=null,x.name+' '+c.season);assert.equal(open.year96,2026+c.season);assert.equal(open.winner,undefined);assert.equal(open.round,spring(fitTo(x,open)),x.name)
    look(w,done,'season '+c.season);look(w,open,'season '+c.season)
    // The closed cup is in the book of this season with its winner, the running one is not there yet.
    const rows=w.history.at(-1).history.filter(r=>r[0]===x.name);assert.equal(rows.length,1,x.name);assert.equal(rows[0][1],done.winner,x.name)
@@ -186,7 +189,8 @@ function watch(seen){
 // (Phase C2 moved the courses: Colombia has seed 20 now, 11 before, to see a match of its cup.)
 // (Audit A5, A2: Argentina's cup has 64 clubs and the courses moved again: Argentina has seed 24 now (9 before), Colombia 22 (20 before).)
 // (Audit B8: the leagues play in June and July and the courses moved once more: Argentina has seed 29, Colombia 23.)
-const careers=[['BR',8,1],['AR',29,1],['US',10,1],['CO',23,1],['CL',12],['MX',13],['CL',14],['BR',15]]
+// (v96, the Americas of 2027: line-ups and the USA cup sized to its clubs moved them again: Argentina has seed 32.)
+const careers=[['BR',8,1],['AR',32,1],['US',10,1],['CO',23,1],['CL',12],['MX',13],['CL',14],['BR',15]]
 careers.forEach(([code,seed,plays],i)=>{
  if(i%parts!==part-1)return
  test('C1: three seasons from '+code+' with seed '+seed,()=>{

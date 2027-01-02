@@ -942,7 +942,7 @@ export const clubs90=[
  ['Yumbo Cometas','#FFFFFF','#111111',22,47,3500],
  ['Barrancabermeja Iguanas','#4FA3DC','#FFFFFF',22,46,10400],
  ['Cali Chontaduro','#F47B20','#111111',22,46,38588],
- ['Floridablanca Obleas','#4FA3DC','#FFFFFF',22,45,12000],
+ ['Piedecuesta Obleas','#4FA3DC','#FFFFFF',22,45,12000],
  ['Valledupar Cañaguate','#FFFFFF','#00693E',22,40,11000],
  ['Barranquilla Manglar','#F47B20','#FFFFFF',22,39,3000],
  ['Medellín Guayacanes','#F2C200','#00693E',22,38,2000],
@@ -1066,7 +1066,18 @@ export const clubs90=[
  ['Volda Rotsethornet','#111111','#FFFFFF',15,32,2000,0],
  ['Asker Vardåsen','#083070','#FFFFFF',15,33,2000,0],
  ['Tromsø Ishavet','#FFFFFF','#111111',15,31,600,0],
- ['Lillehammer Maihaugen','#0C1B88','#FFFFFF',15,32,2000,0]
+ ['Lillehammer Maihaugen','#0C1B88','#FFFFFF',15,32,2000,0],
+ ['Berazategui Vidrieros','#F47B20','#FFFFFF',19,40,10000,0],
+ ['Luján Peregrinos','#FFFFFF','#C8102E',19,37,2000,0],
+ ['Ingeniero White Estibadores','#FFFFFF','#C8102E',19,39,4200,0],
+ ['Palpalá Fundidores','#0B6B3A','#FFFFFF',19,39,3000,0],
+ ['General Alvear Viñateros','#111111','#FFFFFF',19,41,6000,0],
+ ['Gualeguaychú Comparsas','#0B3D91','#FFFFFF',19,41,10000,0],
+ ['Eugene Timberline','#1B5E20','#0A1F44',20,41,3500,0],
+ ['Fort Lauderdale Canals','#00843D','#0033A0',20,37,7000,0],
+ ['Thousand Oaks Chaparral','#7A4A1E','#F2E2C4',20,35,2000,0],
+ ['Buin Viñedos','#FFD100','#111111',23,36,2600,0],
+ ['Quintero Bahía','#6CACE4','#0033A0',23,31,2500,0]
 ]
 // Old guests that begin in their own league with another strength or other seats.
 export const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}

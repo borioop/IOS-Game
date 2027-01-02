@@ -87,7 +87,9 @@ test('Europe: the three cups of the continent',()=>{
 })
 test('Europe: the line-ups of 2027, grounds and shirts',()=>{
  const ids=name=>leagues[league(name)][3],first=name=>plan90.flatMap(p=>p.leagues).find(l=>l.name===name).ids
- for(const l of plan90.flatMap(p=>p.leagues))assert.equal(ids(l.name).length,l.ids.length,l.name)
+ // The Americas of 2027 change two sizes (lands96i.test.mjs): Argentina's metropolitan group 23, USA's third level 16.
+ const size={'Liga Argentyńska 3 · 1':23,'Liga Amerykańska 3':16}
+ for(const l of plan90.flatMap(p=>p.leagues))assert.equal(ids(l.name).length,size[l.name]??l.ids.length,l.name)
  const moved=name=>[first(name).filter(id=>!ids(name).includes(id)).map(team),ids(name).filter(id=>!first(name).includes(id)).map(team)]
  assert.deepEqual(moved('Liga Irlandzka 1'),[['Drogheda Viaduct','Sligo Innisfree'],['Cork Shandon','Dublin Scribes']])
  assert.deepEqual(moved('Liga Norweska 1'),[['Kristiansand Posebyen','Ålesund Brosundet'],['Haugesund Sild','Drammen Spiralen']])
@@ -143,6 +145,7 @@ for(const [o,stop,name] of [[{origin:16},4,'Norway, at the start'],[{origin:1},2
   if(name==='season'){seasons++;assert.ok(c.world.divisions.some(x=>x.includes(1180)),'its clubs stay its clubs')}
  })
  // Expected only: the season that was running ends by the rule it began with where the new rule moves fewer clubs.
- const rest=[...new Set(wrong)].filter(t=>!/^season \d+ moves /.test(t));assert.deepEqual(rest,[])
+ // And the two leagues of the Americas that 2027 made larger or smaller keep the size of the plan (lands96i).
+ const rest=[...new Set(wrong)].filter(t=>!/^season \d+ moves /.test(t)&&!/^season \d+ size Liga (Argentyńska 3 · 1|Amerykańska 3)$/.test(t));assert.deepEqual(rest,[])
  assert.ok(seasons>=2);assert.ok(left>0)
 })

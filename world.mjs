@@ -456,7 +456,7 @@ function quiet96(c,bar){
 // who rest, those who join late. Clubs that play in Europe rest first, then the strongest.
 function cup90(w,cup,now,before){
   if(cup.zone)return cont96(w,cup,now,before)
-  const {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
+  let {name,land,dates,play,legs,late,levels,best,out,pool,year,pick,pre}=cup
   const abroad=new Set((w.entries||europe.map(e=>e[1])).flat())
   const clubs=w.divisions.map((ids,d)=>({ids,d})).filter(({d})=>leagues[d][1]===land&&(!levels||levels.includes(leagues[d][2]))).sort((a,b)=>leagues[a.d][2]-leagues[b.d][2]).flatMap(({ids})=>ids).filter(id=>!reserve90(id)&&!apart90(id)&&!out?.includes(id))
   // Audit A5: so many clubs of every league, the best of last year's tables (pick, in the order of the levels).
@@ -474,6 +474,12 @@ function cup90(w,cup,now,before){
   else if(levels){
     const seats=pool?pool.groups*pool.size:play.reduce((sum,n,i)=>sum+(i?n-play[i-1]/2:n),0),out=clubs.slice().sort((a,b)=>w.power[a]-w.power[b]).slice(0,Math.max(0,clubs.length-seats))
     clubs.splice(0,clubs.length,...clubs.filter(id=>!out.includes(id)))
+  }
+  // v96: a cup whose first round takes the clubs that are too many for the next one (USA). When a league of the
+  // country has fewer clubs than the plan (2027), fewer play it; none, and the cup begins with the next round.
+  if(cup.fit96&&late){
+    const first=Math.max(0,2*(clubs.length-play[1]))
+    if(first!==play[0]){play=first?[first,...play.slice(1)]:play.slice(1);if(!first)dates=dates.slice(1)}
   }
   // Stage 3: where the late ones come in one round apart, the weakest of them play first.
   const last=late?late.weak?clubs.slice(0,late.clubs).sort((a,b)=>w.power[a]-w.power[b]):clubs.filter(id=>abroad.has(id)).concat(clubs.filter(id=>!abroad.has(id))).slice(0,late.clubs):[]

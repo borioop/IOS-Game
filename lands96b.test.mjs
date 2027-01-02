@@ -22,7 +22,8 @@ test('B1: the numbers of the leagues as they are played',()=>{
  // derbies, shared by the two tournaments), Colombia 20 rounds a tournament (19 and the round of derbies).
  for(const [d,n] of [[AR1,15],[MX1,17],[MX2,15],[CO1,20],[CO2,15]]){assert.equal(rules90[d].halves,n);assert.equal(yearRounds90(d,leagues[d][3].length),2*n,leagues[d][0])}
  assert.equal(rules90[MX3].halves,undefined);assert.equal(yearRounds90(MX3,18),34);assert.equal(yearRounds90(US1,30),34);assert.equal(yearRounds90(US2,24),30);assert.equal(yearRounds90(US3,18),34)
- for(const d of [...AR2,...AR3])assert.equal(yearRounds90(d,leagues[d][3].length),2*(leagues[d][3].length-1))
+ // v96: the metropolitan group of 2027 has 23 clubs: 46 rounds, one club resting in each.
+ for(const d of [...AR2,...AR3]){const n=leagues[d][3].length;assert.equal(yearRounds90(d,n),2*(n-1+n%2))}
  // A title that is played for: these leagues and no other.
  const crowned=rules90.flatMap((r,d)=>r.crown?[d]:[])
  // Stage 3 B2: Brazil 3 (league 64) has a final of its two group winners.
@@ -203,7 +204,7 @@ function watch(seen){
    const e=done(d),rule=rules90[d];if(!e||e.rule90!==undefined&&JSON.stringify(e.rule90)!==JSON.stringify(rule))continue
    const n=e.ids.length,total=yearRounds90(d,n),own=w.events.filter(x=>x.bar90?.prize==='title'&&x.d===d)
    // Stage 3 B2: in Brazil 3 only the best eight play on, and Chile 3 rests one club a round (lands96c.test.mjs counts them).
-   assert.equal(e.round,total,e.name);if(!rule.split?.zero)for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,total)
+   assert.equal(e.round,total,e.name);if(!rule.split?.zero)for(const id of e.ids)assert.equal(e.games.filter(x=>x[0]===id||x[1]===id).length,total-(n%2?total/n:0))
    if(rule.halves){
     const h=rule.halves
     assert.ok(e.first96,e.name)

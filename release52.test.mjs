@@ -88,10 +88,11 @@ test('v52: one award won many times is one statue with a counter',()=>{
  const {c}=strong(4,1),room=trophyRoom52(c,s=>String(s))
  // Stage 3 audit: honours without a picture of their own (a play-off, the match of two cup winners) share the key,
  // so two of them in one career are two statues that look alike. Every other statue stands once.
- // v96: every honour stands once by its NAME. Until each trophy has a photo of its own, these share one:
- // the league cup and the super cups (misa), the Elite league and the great cups of the Americas (kolumna),
- // the Continent cup and the cup of two oceans (zagle), the national cup and other cups named "… Puchar" (puchar).
- const shared=['misa','kolumna','zagle','puchar'],figs=[...room.matchAll(/<figure[\s\S]*?<\/figure>/g)].map(f=>[f[0].match(/t52-([\w-]+)/)?.[1],f[0].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()])
+ // v96: every honour stands once by its NAME, and now by its picture too: each cup, league cup and super cup has a photo
+ // of its own (grafiki-trofea). The picture shown is the last class with a file. Only a national super cup without
+ // a photo of its own would share the one of the super cups of a country.
+ const shown=f=>[...f.matchAll(/t52-([\w-]+)/g)].map(m=>m[1]).filter(n=>existsSync('assets/t52-'+n+'.webp')).at(-1)
+ const shared=['superpuchar-kraju'],figs=[...room.matchAll(/<figure[\s\S]*?<\/figure>/g)].map(f=>[shown(f[0]),f[0].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()])
  const own=figs.filter(([pic])=>pic!=='klucz');assert.equal(new Set(own.map(f=>f[1])).size,own.length)
  const count={};for(const [pic] of own)count[pic]=(count[pic]||0)+1
  for(const pic in count)assert.ok(count[pic]===1||shared.includes(pic),pic+' × '+count[pic])

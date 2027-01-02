@@ -34,13 +34,20 @@ const lineup96=real0?{
  'Liga Norweska 1':[[1149,1151],[1150,1152]],'Liga Norweska 2':[[1151,1149],[1152,1150],[1164,1181],[1165,1167]],
  'Liga Norweska 3 · 1':[[1167,1184],[1170,1165],[1180,1753]],'Liga Norweska 3 · 2':[[1181,1170],[1184,1164],[1192,1754],[1193,1755],[1194,1756]],
  'Liga Szwedzka 1':[[1088,1091],[1090,1092]],'Liga Szwedzka 2':[[1091,1088],[1092,1090],[1105,1107],[1106,1123]],
- 'Liga Szwedzka 3 · 1':[[1107,1105],[1114,1106]],'Liga Szwedzka 3 · 2':[[1123,1114]]
+ 'Liga Szwedzka 3 · 1':[[1107,1105],[1114,1106]],'Liga Szwedzka 3 · 2':[[1123,1114]],
+ // The Americas of 2027 (WERYFIKACJA and the pages of 2026 and 2027): [out, null] leaves the league without a successor,
+ // [null, in] joins it. Argentina's metropolitan group gets the club of Zárate from the provincial one.
+ 'Liga Argentyńska 3 · 1':[[1443,1757],[1449,1758],[null,1460]],'Liga Argentyńska 3 · 2':[[1468,1759],[1469,1760],[1461,1761],[1460,1762]],
+ 'Liga Amerykańska 3':[[1530,1763],[1537,1764],[1539,1765],[1540,null],[1544,null]],
+ 'Liga Chilijska 3':[[1697,1766],[1706,1767]]
 }:{}
-const ids96=l=>lineup96[l.name]?l.ids.map(id=>lineup96[l.name].find(x=>x[0]===id)?.[1]??id):l.ids
+const ids96=l=>{const swap=lineup96[l.name];if(!swap)return l.ids
+ return l.ids.map(id=>{const x=swap.find(x=>x[0]===id);return x?x[1]:id}).filter(id=>id!=null).concat(swap.filter(x=>x[0]==null).map(x=>x[1]))}
 export const leagues=first.concat(plan.flatMap((p,i)=>p.leagues.map(l=>[l.name,countries.length+i,l.level,ids96(l)])))
 // The same rows as in the list of teams: name, two colours, country.
 // v96: shirts that two sources show in another colour than the plan had.
-const shirts96=real0?{'Osøyro Oselvar':['#FFD200','#111111'],'Eskilstuna Saxar':['#F58220','#111111'],'Brabrand Rørskov':['#0888C8','#FFFFFF']}:{}
+const shirts96=real0?{'Osøyro Oselvar':['#FFD200','#111111'],'Eskilstuna Saxar':['#F58220','#111111'],'Brabrand Rørskov':['#0888C8','#FFFFFF'],
+ 'La Paz Perlas':['#111111','#C9A227']}:{}
 export const teams90=newClubs90.map(([name,a,b,n,,,zone])=>zone?[name,a,b,n,,,zone]:[name,...(shirts96[name]||[a,b]),lands[n]])
 // The guests of a continent as {id, land}, in the order of the list: country by country, the strongest first.
 export const guests96=zone=>newClubs90.flatMap((club,i)=>club[6]===zone?[{id:firstClub90+i,land:club[3]}]:[])
@@ -91,7 +98,9 @@ const europe96r=real96?{
 for(const [land,tie] of real96?[['Polska','h2h'],['Hiszpania','h2h'],['Włochy','h2h'],['Turcja','h2h'],['Portugalia','h2h'],['Belgia','wins']]:[])
  for(const level of [1,2,3,4])(europe96r[land]??={})[level]={...europe96r[land][level],tie}
 const real=(rule,[,n,level])=>{const more=europe96r[lands[n]]?.[level];return more?{...(n<countries.length?{}:rule),...more,...(rule.weeks&&more.weeks?{weeks:{...rule.weeks,...more.weeks}}:{}),...(n<countries.length?{real96:1}:{})}:rule}
-export const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule))).map((rule,d)=>real(rule,leagues[d]))
+// v96, the Americas of 2027: a league of 23 clubs plays 46 rounds, four more of them in midweek in the spring.
+const named96=real0?{'Liga Argentyńska 3 · 1':{extra:[25,45,315,355,395,435]}}:{}
+export const rules90=first.map(old).concat(plan.flatMap(p=>p.leagues.map(l=>l.rule))).map((rule,d)=>real(rule,leagues[d])).map((rule,d)=>named96[leagues[d][0]]?{...rule,weeks:{...rule.weeks,...named96[leagues[d][0]]}}:rule)
 // The play-offs of the countries after the sixth: {name, d, upper, seats, play, legs, prize}.
 // seats: [league, place] in the order in which clubs come in, play: how many clubs play in
 // every step, legs: over how many matches. prize: tie - the winner plays in the upper league
@@ -177,10 +186,15 @@ const lists=[]
 // All clubs with a league, in the order of the first season. A career begun with fewer
 // leagues has fewer clubs until its next season.
 // v96: a career begun before the line-ups of 2027 has the four clubs that left instead of the four that came.
-const gone96=[1180,1192,1193,1194],came96=[1753,1754,1755,1756],before96=[]
+// v96, the Americas: the same for the eleven clubs of 2027, told by a club that left (Spokane, 1530). A career can be
+// old in Europe and new in the Americas: it met the Americas when they had the line-ups of 2027 (join90).
+const gone96=[1180,1192,1193,1194],before96={},plain96=first.concat(plan.flatMap(p=>p.leagues.map(l=>[l.name,0,l.level,l.ids])))
+const west96=/^Liga (Argentyńska|Amerykańska|Chilijska) 3/
 export const clubsOf90=w=>{
  const n=w?.divisions?.length??leagues.length,list=lists[n]??=leagues.slice(0,n).flatMap(l=>l[3])
- return stage90>2&&w?.divisions?.some(ids=>ids.includes(gone96[0]))?before96[n]??=list.map(id=>gone96[came96.indexOf(id)]??id):list
+ if(stage90<=2||!w?.divisions)return list
+ const east=w.divisions.some(ids=>ids.includes(gone96[0])),west=w.divisions.some(ids=>ids.includes(1530))
+ return east||west?before96[n+(east?'e':'')+(west?'w':'')]??=leagues.slice(0,n).flatMap((l,d)=>(west96.test(l[0])?west:east)?plain96[d][3]:l[3]):list
 }
 export const isClub90=(id,w)=>{const d=home.get(id);return d!=null&&d<(w?.divisions?.length??leagues.length)}
 export const leagueEvents90=w=>w.events.slice(0,w.divisions.length)
@@ -212,7 +226,9 @@ export const steps96=[first.length,...[2,12,plan90.length].filter(n=>n<=plan.len
 // Old guests that begin in their league with another strength or other seats.
 export const fixes90=stage90>1?fix90:{}
 // v96: the seats that two sources give otherwise than the plan had (twenty grounds).
-const seats96={971:17500,894:21000,919:4572,1024:3500,266:10000,282:15034,1055:6000,1071:4100,334:32900,172:26000,179:39211,183:32420,195:9000,203:9000,736:8500,741:4500,739:6500,1173:7000,1196:55634,790:77563}
+// The Americas: 23 grounds where two sources agree with each other and both differ by more than a tenth.
+const seats96={1309:20360,1345:6000,1358:12000,1361:44500,1362:15000,1374:49592,1394:21500,1401:21500,1405:19000,1406:22000,1417:26530,1422:4000,
+ 1423:6000,1433:7000,1447:11000,1503:15304,1511:25000,1551:72000,1609:10000,1610:10000,1612:42000,1632:5500,1669:20298,971:17500,894:21000,919:4572,1024:3500,266:10000,282:15034,1055:6000,1071:4100,334:32900,172:26000,179:39211,183:32420,195:9000,203:9000,736:8500,741:4500,739:6500,1173:7000,1196:55634,790:77563}
 export const newSeats90=stage90>1?real0?{...ground90,...seats96}:ground90:{}
 // The two letters of a country after the sixth.
 export const code90=n=>plan[n-countries.length]?.code
@@ -262,7 +278,7 @@ const conts96=stage90>2&&plan.some(p=>p.zone)?[
 // four, and the final at the ground of a finalist. Romania: three rounds, four groups of six with three matches each.
 const last96=(c,day)=>({dates:[...c.dates.slice(0,-1),day]})
 const euro96=real96?{'Puchar kraju · Szkocja':c=>({...last96(c,473),neutral:4}),'Puchar kraju · Turcja':c=>last96(c,487),'Puchar kraju · Portugalia':c=>last96(c,489),
- 'Puchar kraju · Dania':c=>last96(c,447),'Puchar kraju · Norwegia':c=>last96(c,487),
+ 'Puchar kraju · USA':()=>({fit96:1}), 'Puchar kraju · Dania':c=>last96(c,447),'Puchar kraju · Norwegia':c=>last96(c,487),
  'Puchar kraju · Szwecja':()=>({dates:[25,325,335,345,355,365,465],play:[8,4,2],pre:{play:[62],split:1},pool:{groups:8,size:4,rounds:3,take:1},home:1}),
  'Puchar kraju · Rumunia':()=>({dates:[15,35,55,135,205,285,345,425,457],play:[8,4,2],late:null,pre:{play:[40,32,16],direct:16},pool:{groups:4,size:6,rounds:3,take:2}})}:{}
 // The finals of the first six countries, and the cups whose semi-finals are played at the ground of the final.

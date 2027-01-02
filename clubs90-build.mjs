@@ -291,6 +291,16 @@ for(const zone of ['south','north'])for(const g of guests[zone])clubs.push([g.n,
 // The 0 at the end marks them: they stand in the default world only. lands90.mjs puts them into their leagues.
 for(const c of [['Volda Rotsethornet','#111111','#FFFFFF','NO',32,2000],['Asker Vardåsen','#083070','#FFFFFF','NO',33,2000],
  ['Tromsø Ishavet','#FFFFFF','#111111','NO',31,600],['Lillehammer Maihaugen','#0C1B88','#FFFFFF','NO',32,2000]])clubs.push([c[0],c[1],c[2],countries.length+own.findIndex(x=>x.code===c[3]),c[4],c[5],0])
+// v96: a club whose ground is in another town than the plan had (two sources): the club of Floridablanca plays in Piedecuesta.
+for(const c of clubs)if(c[0]==='Floridablanca Obleas')c[0]='Piedecuesta Obleas'
+// v96: the Americas of 2027 (numbers 1757–1767): Argentina's third level, USA's third, Chile's third.
+// Strength as the club each one replaces; seats and colours from the club's ground and page.
+for(const c of [['Berazategui Vidrieros','#F47B20','#FFFFFF','AR',1443,10000],['Luján Peregrinos','#FFFFFF','#C8102E','AR',1449,2000],
+ ['Ingeniero White Estibadores','#FFFFFF','#C8102E','AR',1468,4200],['Palpalá Fundidores','#0B6B3A','#FFFFFF','AR',1469,3000],
+ ['General Alvear Viñateros','#111111','#FFFFFF','AR',1461,6000],['Gualeguaychú Comparsas','#0B3D91','#FFFFFF','AR',1460,10000],
+ ['Eugene Timberline','#1B5E20','#0A1F44','US',1530,3500],['Fort Lauderdale Canals','#00843D','#0033A0','US',1537,7000],['Thousand Oaks Chaparral','#7A4A1E','#F2E2C4','US',1539,2000],
+ ['Buin Viñedos','#FFD100','#111111','CL',1697,2600],['Quintero Bahía','#6CACE4','#0033A0','CL',1706,2500]])
+ clubs.push([c[0],c[1],c[2],countries.length+own.findIndex(x=>x.code===c[3]),clubs[c[4]-first][4],c[5],0])
 const line=x=>JSON.stringify(x).replace(/"([A-Za-z_]\w*)":/g,'$1:').replace(/'/g,"\\'").replace(/"/g,"'")
 writeFileSync(new URL('clubs90.mjs',import.meta.url),`// Written by clubs90-build.mjs from the plan of the new leagues. Do not edit by hand.
 // Clubs from number ${first} up: name, colour, second colour, number of the country, strength, seats.

@@ -2,14 +2,15 @@
 // awards and the trophy room. The rules live in gala52.mjs.
 import {nations} from './world.mjs'
 import {home83} from './tour83.mjs'
-import {scene52,trophy52,team52} from './gala52.mjs'
+import {scene52,trophy52,team52,own52,mid52} from './gala52.mjs'
 import {choices52,lines88} from './laurels88.mjs'
 import {count31} from './transfers31.mjs'
 import {nth82} from './lang44.mjs'
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const dec=n=>Number(n).toFixed(1).replace('.',',')
 const goals=n=>count31(n,'gol','gole','goli'),assists=n=>count31(n,'asysta','asysty','asyst')
-export const statue52=name=>'<i class="statue52 t52-'+trophy52(name)+'" aria-hidden="true"></i>'
+const pic52=name=>['t52-'+trophy52(name),...[mid52(name),own52(name)].filter(Boolean).map(n=>'t52-'+n)].join(' ')
+export const statue52=name=>'<i class="statue52 '+pic52(name)+'" aria-hidden="true"></i>'
 // Paper in the colours of the club. paper68.mjs lets it fall.
 const paper=colors=>'<canvas class="paper52" data-colors="'+colors.join(',')+'" aria-hidden="true"></canvas>'
 const asks={cup:'Medal jest już na szyi. Co robisz?',title:'Trofeum czeka na środku. Co robisz?',up:'Murawa należy do was. Co robisz?',lost:'Srebrny medal ciąży. Co robisz?'}
@@ -23,7 +24,7 @@ function galaPage(c,s,btn,colors,since){
  const row=(p,i)=>'<li class="'+(p.me?'me52':'')+(s.open&&!i?' first52':'')+'">'+(s.open?'<em>'+(i+1)+'</em>':'')+'<span><b>'+safe(p.name)+'</b><small class="club52">'+safe(p.team)+'</small><small>'+goals(p.g)+' · '+assists(p.a)+'<span class="mark52"> · ocena '+dec(p.r)+'</span></small></span>'+(s.open?'<strong>'+p.votes+'<small>głosów</small></strong>':'')+'</li>'
  // Before the envelope is opened the order must not give the winner away.
  const list=s.open?s.top:s.top.slice().sort((a,b)=>a.name<b.name?-1:1)
- return '<div class="scene52 gala52'+(own?' won52':'')+(crystal?'':' minor52')+'"'+since+'><i class="art52 s52-'+(own&&crystal?'galawin':'gala')+'" aria-hidden="true"></i>'+(crystal?'':'<i class="big52 t52-'+trophy52(s.label)+'" aria-hidden="true"></i>')+(own?paper(colors):'')+
+ return '<div class="scene52 gala52'+(own?' won52':'')+(crystal?'':' minor52')+'"'+since+'><i class="art52 s52-'+(own&&crystal?'galawin':'gala')+'" aria-hidden="true"></i>'+(crystal?'':'<i class="big52 '+pic52(s.label)+'" aria-hidden="true"></i>')+(own?paper(colors):'')+
   '<div class="head52"><small>Gala sezonu</small><h1>'+(s.open?own?'Nagroda jest twoja':safe(s.top[0].name):safe(s.label))+'</h1>'+(s.open?'<p>'+safe(s.label)+'</p>':'<p>Trzy nazwiska, jedna koperta. Jesteś wśród nominowanych.</p>')+'</div>'+
   '<div class="foot52">'+(s.word&&!s.open?'<p class="word52">'+(s.word.kept?'Rok temu była zapowiedź przed kamerami. Dziś masz lepsze miejsce.':'Rok temu była zapowiedź przed kamerami. Wszyscy ją pamiętają.')+'</p>':'')+
   '<ol class="podium52">'+list.map(row).join('')+'</ol>'+(s.open?answers(c,s,btn):btn('open52','Otwórz kopertę','primary'))+'</div></div>'
