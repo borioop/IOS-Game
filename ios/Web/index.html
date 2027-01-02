@@ -865,7 +865,7 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .speech39 button{display:block;width:100%;margin:0;padding:13px 15px 12px;border:0;border-top:1px solid #29446a;border-left:4px solid #50698c;border-radius:0;background:#0d2145;color:#fff;text-align:left}.speech39 strong{display:block;font:22px/1.08 B;text-transform:uppercase}.speech39 span{display:block;margin-top:4px;font-size:13px;font-weight:600;line-height:1.35;color:#c4d5ec}.speech39 [aria-pressed=true]{border-left-color:var(--lime);background:linear-gradient(90deg,#31470f,#0d2145)}.speech39 [aria-pressed=true] span{color:#dcff94}
 .joy39{margin:16px 0;border:1px solid #29446a;border-radius:12px;overflow:hidden;background:#0a1b38}.joy39>.pano{margin:0;border-radius:0}
 .sign39{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 15px;border-top:1px solid #29446a;font:17px/1 B;text-transform:uppercase}.sign39 b{color:var(--lime)}.sign39 meter{width:100%}
-.joys39{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#29446a;border-top:1px solid #29446a}.joys39 .joy96:last-child:nth-child(odd){grid-column:1/-1}
+.joys39{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#29446a;border-top:1px solid #29446a}.joys39 .joy96:last-child:nth-child(even){grid-column:1/-1}
 .joys39 .joy96{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:11px 12px 10px;min-height:124px;border:0;border-radius:0;background:#071530;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;text-shadow:0 1px 5px #000,0 0 2px #000}
 .joys39 .joy96:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,#071330b0 58%,#061129f5 92%),var(--art) 80% var(--high,14%)/cover;filter:brightness(1.18)}
 .joys39 strong{font:clamp(15px,6cqw,21px)/1.02 B;text-transform:uppercase}.joys39 span{font-size:13px;font-weight:600;line-height:1.3;color:#e4efff}.joys39 .shut{color:#b9c8dd}.joys39 .shut:before{filter:grayscale(.85) brightness(.5)}
@@ -946,11 +946,11 @@ main:has(.debut) header .logo{display:none}.tongue67{display:flex}main .tongue67
 .side361 em{padding:4px 7px;font-size:11px}@media(max-width:350px){.side361 svg{width:36px}}
 .clash361>i{top:50%;width:40px;height:32px;margin:-16px 0 0 -21px;font-size:23px;padding-right:3px}
 .pick92{display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 14px 12px;border-top:1px solid #29446a;font:21px/1 B;text-transform:uppercase}.pick92 b{color:var(--lime);margin-left:auto;padding-right:12px}.pick92:after{margin-left:0}
-.joy39 .joys39 .joy96{min-height:138px}.joy39 .joys39 .joy96:last-child:nth-child(odd){grid-column:1/-1}
+.joy39 .joys39 .joy96{min-height:138px}.joy39 .joys39 .joy96:last-child:nth-child(even){grid-column:1/-1}
 /* v96: one list, two marks on each celebration: lime for the home ground, orange for the road. */
-.joy96.home:after,.joy96.away:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 3px var(--lime)}.joy96.away:after{box-shadow:inset 0 0 0 3px var(--orange)}
-.joy96.home.away:after{box-shadow:none;border:3px solid;border-image:linear-gradient(135deg,var(--lime) 0 50%,var(--orange) 50% 100%) 1}
-.joy96.home strong{color:var(--lime)}.joy96.away:not(.home) strong{color:#ff9d7f}
+.joy96.at96h:after,.joy96.at96a:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 3px var(--lime)}.joy96.at96a:after{box-shadow:inset 0 0 0 3px var(--orange)}
+.joy96.at96h.at96a:after{box-shadow:none;border:3px solid;border-image:linear-gradient(135deg,var(--lime) 0 50%,var(--orange) 50% 100%) 1}
+.joy96.at96h strong{color:var(--lime)}.joy96.at96a:not(.at96h) strong{color:#ff9d7f}
 .sides96{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
 .joys39 .sides96 button{min-height:44px;margin:0;padding:2px 3px;border:1.5px solid #7c92b3;border-radius:9px;background:#071530e0;color:#e6eefb;font:clamp(12px,4.6cqw,16px)/1.05 B;letter-spacing:.2px;text-transform:uppercase;text-align:center;text-shadow:none;overflow-wrap:anywhere}
 @container (max-width:330px){.joys39 .sides96{grid-template-columns:1fr}}.joys39 .sides96 button{white-space:nowrap;overflow-wrap:normal}
@@ -16694,6 +16694,23 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium 
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
 Premia zdobyta|Premium won
 Premia utracona|Premium lost
+Cieszynka na wyjazd|Away celebration
+Cieszynka u siebie|Home celebration
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Mark one celebration for home matches and one for away. It can be the same one.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Your partner joins the set once your bond with her first reaches 70 pts. Until then the set is your family and Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Your gift to mum and dad. Counts towards medals
+Otwiera drogę na studia|Opens the way to university
+Bez tęsknoty za domem w kraju, w którym się nim mówi|No homesickness in a country where it is spoken
+Twoje życie poza boiskiem|Your life off the pitch
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condition met, but this stat is already at its maximum. The bonus added nothing.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Your type is the style with the highest bar over your last 10 appearances.
+Warunek w meczu|Match condition
+Tylko dla Twojego typu, za każdy taki mecz|Only for your type, for every such match
+Dopóki to Twój typ|While it is your type
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|This stat is at its maximum. The bonus adds nothing now, and the match does not count towards the medal.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|The other styles reward you only once they become your type. Play the way their condition says.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze for 1 match with the style bonus, silver for 5, gold for 20. Only matches where the bonus added something count.
+Nie tym razem|Not this time
 `
 
 return {words44}
@@ -23998,6 +24015,23 @@ Prima activa. La conservas hasta que alguien baje de 90 pts.
 La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
 Prima ganada
 Prima perdida
+Celebración fuera
+Celebración en casa
+Marca una celebración para los partidos en casa y otra para fuera. Puede ser la misma.
+Tu pareja entra en el grupo cuando vuestro vínculo llegue por primera vez a 70 pts. Hasta entonces el grupo son la familia e Igor.
+Tu regalo para mamá y papá. Cuenta para las medallas
+Abre el camino a la universidad
+Sin morriña en un país donde se habla
+Tu vida fuera del campo
+Condición cumplida, pero este valor ya está al máximo. El bonus no sumó nada.
+Tu tipo es el estilo con la barra más alta en tus últimos 10 partidos.
+Condición en el partido
+Solo para tu tipo, por cada partido así
+Mientras sea tu tipo
+Este valor está al máximo. El bonus ahora no suma nada y el partido no cuenta para la medalla.
+Los demás estilos premian solo cuando se convierten en tu tipo. Juega como dice su condición.
+Bronce por 1 partido con bonus de estilo, plata por 5, oro por 20. Solo cuentan los partidos en los que el bonus sumó algo.
+Esta vez no
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31340,6 +31374,23 @@ Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
 Prêmio conquistado
 Prêmio perdido
+Comemoração fora
+Comemoração em casa
+Marque uma comemoração para os jogos em casa e outra para fora. Pode ser a mesma.
+Sua parceira entra no grupo quando o vínculo de vocês chegar pela primeira vez a 70 pts. Até lá, o grupo é a família e o Igor.
+Seu presente para a mãe e o pai. Conta para as medalhas
+Abre o caminho para a faculdade
+Sem saudade de casa em um país onde ela é falada
+Sua vida fora de campo
+Condição cumprida, mas este valor já está no máximo. O bônus não somou nada.
+Seu tipo é o estilo com a barra mais alta nos seus últimos 10 jogos.
+Condição no jogo
+Só para o seu tipo, a cada jogo assim
+Enquanto for o seu tipo
+Este valor está no máximo. O bônus agora não soma nada, e o jogo não conta para a medalha.
+Os outros estilos só premiam quando viram o seu tipo. Jogue como diz a condição deles.
+Bronze por 1 jogo com bônus de estilo, prata por 5, ouro por 20. Só contam os jogos em que o bônus somou algo.
+Desta vez não
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -38677,6 +38728,23 @@ Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Bonus geholt
 Bonus verloren
+Jubel auswärts
+Jubel zu Hause
+Wähle einen Jubel für Heimspiele und einen für auswärts. Es darf derselbe sein.
+Deine Partnerin gehört zum Kreis, sobald eure Bindung zum ersten Mal 70 Pkt erreicht. Bis dahin zählen Familie und Igor.
+Dein Geschenk für Mama und Papa. Zählt für Medaillen
+Öffnet den Weg zum Studium
+Kein Heimweh in einem Land, in dem sie gesprochen wird
+Dein Leben abseits des Platzes
+Bedingung erfüllt, aber dieser Wert ist schon am Maximum. Der Bonus hat nichts gebracht.
+Dein Typ ist der Stil mit dem höchsten Balken aus deinen letzten 10 Einsätzen.
+Bedingung im Spiel
+Nur für deinen Typ, für jedes solche Spiel
+Solange es dein Typ ist
+Dieser Wert ist am Maximum. Der Bonus bringt jetzt nichts, und das Spiel zählt nicht für die Medaille.
+Die anderen Stile belohnen erst, wenn sie dein Typ werden. Spiel so, wie es ihre Bedingung sagt.
+Bronze für 1 Spiel mit Stilbonus, Silber für 5, Gold für 20. Es zählen nur Spiele, in denen der Bonus etwas gebracht hat.
+Diesmal nicht
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46027,6 +46095,23 @@ Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
 Prime gagnée
 Prime perdue
+Célébration à l'extérieur
+Célébration à domicile
+Choisis une célébration pour les matchs à domicile et une pour l'extérieur. Ce peut être la même.
+Ta compagne rejoint le cercle dès que votre lien atteint 70 pts pour la première fois. D'ici là, le cercle, c'est la famille et Igor.
+Ton cadeau pour maman et papa. Compte pour les médailles
+Ouvre la voie des études
+Pas de mal du pays là où on la parle
+Ta vie en dehors du terrain
+Condition remplie, mais cette valeur est déjà au maximum. Le bonus n'a rien ajouté.
+Ton type est le style à la barre la plus haute sur tes 10 derniers matchs.
+Condition en match
+Seulement pour ton type, à chaque match de ce genre
+Tant que c'est ton type
+Cette valeur est au maximum. Le bonus n'ajoute rien pour l'instant et le match ne compte pas pour la médaille.
+Les autres styles ne récompensent qu'une fois devenus ton type. Joue comme le dit leur condition.
+Bronze pour 1 match avec le bonus de style, argent pour 5, or pour 20. Seuls comptent les matchs où le bonus a ajouté quelque chose.
+Pas cette fois
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -53385,6 +53470,23 @@ Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
 Premio ottenuto
 Premio perso
+Esultanza in trasferta
+Esultanza in casa
+Scegli un'esultanza per le partite in casa e una per la trasferta. Può essere la stessa.
+La tua compagna entra nel gruppo quando il vostro legame arriva per la prima volta a 70 pt. Fino ad allora il gruppo sono la famiglia e Igor.
+Il tuo regalo per mamma e papà. Conta per le medaglie
+Apre la strada all'università
+Niente nostalgia di casa in un paese dove si parla
+La tua vita fuori dal campo
+Condizione soddisfatta, ma questo valore è già al massimo. Il bonus non ha aggiunto nulla.
+Il tuo tipo è lo stile con la barra più alta nelle ultime 10 presenze.
+Condizione in partita
+Solo per il tuo tipo, per ogni partita così
+Finché è il tuo tipo
+Questo valore è al massimo. Il bonus ora non aggiunge nulla e la partita non conta per la medaglia.
+Gli altri stili premiano solo quando diventano il tuo tipo. Gioca come dice la loro condizione.
+Bronzo per 1 partita con il bonus di stile, argento per 5, oro per 20. Contano solo le partite in cui il bonus ha aggiunto qualcosa.
+Non questa volta
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -60723,6 +60825,23 @@ Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
 Bonus verdiend
 Bonus kwijt
+Juichen uit
+Juichen thuis
+Kies één juichmoment voor thuiswedstrijden en één voor uit. Het mag hetzelfde zijn.
+Je partner hoort bij de kring zodra jullie band voor het eerst 70 ptn haalt. Tot dan bestaat de kring uit je familie en Igor.
+Jouw cadeau voor mama en papa. Telt mee voor medailles
+Opent de weg naar de universiteit
+Geen heimwee in een land waar de taal gesproken wordt
+Je leven naast het veld
+Voorwaarde gehaald, maar deze waarde staat al op het maximum. De bonus voegde niets toe.
+Jouw type is de stijl met de hoogste balk over je laatste 10 optredens.
+Voorwaarde in de wedstrijd
+Alleen voor jouw type, voor elke zulke wedstrijd
+Zolang het jouw type is
+Deze waarde staat op het maximum. De bonus voegt nu niets toe en de wedstrijd telt niet mee voor de medaille.
+De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
+Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
+Deze keer niet
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68133,6 +68252,23 @@ Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
 Prim kazanıldı
 Prim kaybedildi
+Deplasman sevinci
+İç saha sevinci
+İç saha maçları için bir, deplasman için bir gol sevinci işaretle. İkisi aynı olabilir.
+Partnerin, aranızdaki bağ ilk kez 70 puana ulaşınca gruba katılır. O zamana kadar grup ailen ve Igor'dur.
+Annenle babana hediyen. Madalyalar için sayılır
+Üniversite yolunu açar
+Konuşulduğu ülkede ev hasreti yok
+Saha dışındaki hayatın
+Koşul sağlandı ama bu değer zaten en üstte. Prim bir şey eklemedi.
+Tipin, son 10 maçında çubuğu en yüksek olan stildir.
+Maçtaki koşul
+Yalnızca senin tipin için, böyle her maçta
+Tipin bu olduğu sürece
+Bu değer en üstte. Prim şimdi bir şey eklemez ve maç madalya için sayılmaz.
+Diğer stiller ancak tipin olduklarında ödül verir. Koşullarının söylediği gibi oyna.
+Stil primli 1 maça bronz, 5 maça gümüş, 20 maça altın. Yalnızca primin bir şey eklediği maçlar sayılır.
+Bu sefer olmadı
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -75642,6 +75778,23 @@ Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
 Bonus diraih
 Bonus hilang
+Selebrasi tandang
+Selebrasi kandang
+Tandai satu selebrasi untuk laga kandang dan satu untuk tandang. Boleh sama.
+Pasanganmu masuk ke lingkaran begitu ikatan kalian pertama kali mencapai 70 poin. Sampai saat itu lingkaranmu adalah keluarga dan Igor.
+Hadiahmu untuk ibu dan ayah. Dihitung untuk medali
+Membuka jalan ke universitas
+Tanpa rindu rumah di negara tempat bahasa itu dipakai
+Hidupmu di luar lapangan
+Syarat terpenuhi, tetapi nilai ini sudah maksimal. Bonus tidak menambah apa pun.
+Tipemu adalah gaya dengan batang tertinggi dari 10 penampilan terakhirmu.
+Syarat di laga
+Hanya untuk tipemu, untuk setiap laga seperti itu
+Selama itu tipemu
+Nilai ini sudah maksimal. Bonus sekarang tidak menambah apa pun dan laga tidak dihitung untuk medali.
+Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
+Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
+Kali ini belum
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -86490,7 +86643,7 @@ function joyPanel39(){
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
   '<details'+(news.length?' open':'')+'><summary class="pick92 pick96"><span>Wybierz cieszynkę</span><b>'+j.open.length+' / '+joys39.length+'</b><span class="now96"><span class="h"><i>U siebie</i><em>'+name(p.home)+'</em></span><span class="a"><i>Wyjazd</i><em>'+name(p.away)+'</em></span></span></summary><div class="joys39"><p class="hint96">Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.</p>'+joys39.map((x,i)=>{
    const open=j.open.includes(x.id),h=p.home===x.id,a=p.away===x.id
-   return '<div role="group" aria-label="'+x.name+'" class="joy96 '+art36(x.id)+(open?'':' shut')+(h?' home':'')+(a?' away':'')+'">'+(news.includes(x.id)&&!h&&!a?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span>'+
+   return '<div role="group" aria-label="'+x.name+'" class="joy96 '+art36(x.id)+(open?'':' shut')+(h?' at96h':'')+(a?' at96a':'')+'">'+(news.includes(x.id)&&!h&&!a?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span>'+
     (open?'<div class="sides96"><button type="button" data-id="joy'+i+'" class="h" aria-pressed="'+h+'">U siebie</button><button type="button" data-id="joyaway'+i+'" class="a" aria-pressed="'+a+'">Wyjazd</button></div>':'')+'</div>'}).join('')+'</div></details></section>'
 }
 const efforts47=[['low','Niskie','Mniej okazji i wolniejszy bieg, energia −35%'],['medium','Średnie','Zwykła liczba okazji i zwykły wysiłek'],['high','Wysokie','Do dwóch okazji więcej, szybszy bieg, trener +1, energia +45%']]
@@ -86738,7 +86891,7 @@ function bar33(){
   tabs.forEach((b,i)=>b.onclick=()=>{
     const still=matchMedia('(prefers-reduced-motion:reduce)').matches
     lock=performance.now()+(still?0:700)
-    const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button')
+    const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button,.joy96')
     mark(i,true)
     ;(fresh||parts[i]).scrollIntoView({behavior:still?'auto':'smooth',block:fresh?'center':'start'})
   })
@@ -88173,7 +88326,7 @@ root.onclick=e=>{
     if(pool.length)c.arrival=pool[Math.floor(Math.random()*pool.length)]
     try{store().setItem('ot.arrivals',JSON.stringify([...used,c.arrival].slice(1-arrivals.length)))}catch{}
   }
-  else if(/^joy(away)?\d$/.test(id)){const y=stay65();pickJoy39(c,n,id[3]==='a'?'away':'home');save();draw();y();root.querySelector('[data-id='+id+']')?.focus({preventScroll:true});return}
+  else if(/^joy(away)?\d$/.test(id)){const y=stay65();pickJoy39(c,n,id[3]==='a'?'away':'home');save();draw();const list=root.querySelector('.joy39 details');if(list)list.open=true;y();root.querySelector('[data-id='+id+']')?.focus({preventScroll:true});return}
   else if(/^speech\d$/.test(id)){const y=stay65();speak39(c,n);save();draw();y();return}
   else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
   else if(id==='nodare61'){const y=stay65();if(passDare61(c)){save();draw();y()}return}
@@ -88308,7 +88461,7 @@ root.onclick=e=>{
   }
   else if(id==='todo51xnews87'){
     const where=firstNews91(c)[3];page='profile';draw()
-    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
+    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button,.joy96')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
     at?.scrollIntoView({block:at.id?'start':'center'});return
   }
   else if(id.startsWith('todo51x')){

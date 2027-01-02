@@ -7277,3 +7277,20 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prima ac
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
 Premia zdobyta|Prima ganada
 Premia utracona|Prima perdida
+Cieszynka na wyjazd|Celebración fuera
+Cieszynka u siebie|Celebración en casa
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Marca una celebración para los partidos en casa y otra para fuera. Puede ser la misma.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Tu pareja entra en el grupo cuando vuestro vínculo llegue por primera vez a 70 pts. Hasta entonces el grupo son la familia e Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Tu regalo para mamá y papá. Cuenta para las medallas
+Otwiera drogę na studia|Abre el camino a la universidad
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Sin morriña en un país donde se habla
+Twoje życie poza boiskiem|Tu vida fuera del campo
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condición cumplida, pero este valor ya está al máximo. El bonus no sumó nada.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Tu tipo es el estilo con la barra más alta en tus últimos 10 partidos.
+Warunek w meczu|Condición en el partido
+Tylko dla Twojego typu, za każdy taki mecz|Solo para tu tipo, por cada partido así
+Dopóki to Twój typ|Mientras sea tu tipo
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Este valor está al máximo. El bonus ahora no suma nada y el partido no cuenta para la medalla.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Los demás estilos premian solo cuando se convierten en tu tipo. Juega como dice su condición.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronce por 1 partido con bonus de estilo, plata por 5, oro por 20. Solo cuentan los partidos en los que el bonus sumó algo.
+Nie tym razem|Esta vez no

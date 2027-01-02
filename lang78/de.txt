@@ -7281,3 +7281,20 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ak
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Premia zdobyta|Bonus geholt
 Premia utracona|Bonus verloren
+Cieszynka na wyjazd|Jubel auswärts
+Cieszynka u siebie|Jubel zu Hause
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Wähle einen Jubel für Heimspiele und einen für auswärts. Es darf derselbe sein.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Deine Partnerin gehört zum Kreis, sobald eure Bindung zum ersten Mal 70 Pkt erreicht. Bis dahin zählen Familie und Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Dein Geschenk für Mama und Papa. Zählt für Medaillen
+Otwiera drogę na studia|Öffnet den Weg zum Studium
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Kein Heimweh in einem Land, in dem sie gesprochen wird
+Twoje życie poza boiskiem|Dein Leben abseits des Platzes
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Bedingung erfüllt, aber dieser Wert ist schon am Maximum. Der Bonus hat nichts gebracht.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Dein Typ ist der Stil mit dem höchsten Balken aus deinen letzten 10 Einsätzen.
+Warunek w meczu|Bedingung im Spiel
+Tylko dla Twojego typu, za każdy taki mecz|Nur für deinen Typ, für jedes solche Spiel
+Dopóki to Twój typ|Solange es dein Typ ist
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Dieser Wert ist am Maximum. Der Bonus bringt jetzt nichts, und das Spiel zählt nicht für die Medaille.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Die anderen Stile belohnen erst, wenn sie dein Typ werden. Spiel so, wie es ihre Bedingung sagt.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze für 1 Spiel mit Stilbonus, Silber für 5, Gold für 20. Es zählen nur Spiele, in denen der Bonus etwas gebracht hat.
+Nie tym razem|Diesmal nicht

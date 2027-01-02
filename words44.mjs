@@ -7241,4 +7241,21 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium 
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
 Premia zdobyta|Premium won
 Premia utracona|Premium lost
+Cieszynka na wyjazd|Away celebration
+Cieszynka u siebie|Home celebration
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Mark one celebration for home matches and one for away. It can be the same one.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Your partner joins the set once your bond with her first reaches 70 pts. Until then the set is your family and Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Your gift to mum and dad. Counts towards medals
+Otwiera drogę na studia|Opens the way to university
+Bez tęsknoty za domem w kraju, w którym się nim mówi|No homesickness in a country where it is spoken
+Twoje życie poza boiskiem|Your life off the pitch
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Condition met, but this stat is already at its maximum. The bonus added nothing.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Your type is the style with the highest bar over your last 10 appearances.
+Warunek w meczu|Match condition
+Tylko dla Twojego typu, za każdy taki mecz|Only for your type, for every such match
+Dopóki to Twój typ|While it is your type
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|This stat is at its maximum. The bonus adds nothing now, and the match does not count towards the medal.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|The other styles reward you only once they become your type. Play the way their condition says.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Bronze for 1 match with the style bonus, silver for 5, gold for 20. Only matches where the bonus added something count.
+Nie tym razem|Not this time
 `

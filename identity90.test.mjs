@@ -11,13 +11,15 @@ const {load,play}=await import('./bot90.mjs'),g=await load(new URL('.',import.me
 // such awards changed); with that one change undone the saves were equal to the earlier ones in every field.
 // v96: recorded again after two rule changes, the only ones since the record before: the things of the shop lead
 // to their limits more slowly (shop96) and full relations give premiums that a save keeps in b96 (peak96).
+// v96, extras 2: recorded again: the report of a match now keeps one more field, miss96 (the type's premium was
+// not earned and why). With career.mjs as before, every save was equal to the record above in every field.
 const kept=[
  ['8fd5948df35d','61016feddaf0','34175ec075fe','a85ab9669296'],
- ['cedc2f910585','339b30a51953','eb0ebe4e9c9f','0e3fd78300f0'],
- ['f0fcf3183225','c8af8fb5de97','00bf74415e1f','af337a83110f'],
- ['ff2c61393e52','bd52ce93c759','5e8bfbd4bd9d','1515101567cf'],
- ['1f0adaf88b93','28811de40d46','72ed3fd3b228','12ee12ec05b2'],
- ['aa7e8cbb72ab','6e7082ee62a9','3cc399e1ffb4','713f96507883']
+ ['cedc2f910585','339b30a51953','7eba260af0b3','6d6270b4a459'],
+ ['86a9debc5436','3ceaa2d44fdf','e524364aabb7','f08bdbfe6620'],
+ ['e3a128a0a3a8','86dea7745064','5e8bfbd4bd9d','1515101567cf'],
+ ['1f0adaf88b93','28811de40d46','357913340d2c','97c3622a2916'],
+ ['67b033125efe','4d06f817cfd3','712ef9b9de0e','e91495b50e07']
 ]
 test('v90: the same careers as before when the new countries are switched off',()=>{
  assert.equal(g.hub.lands90?.on90??false,false)

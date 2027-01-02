@@ -56,7 +56,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // Colombia, the ten neutral towns of Argentina's cup, the fixed brackets of the continents and their words.
   // v96: 7 thousand letters more (a third of a percent): the premiums of the relations, their cards, the rule
   // and their words in Polish and English, and the road to the limits of the shop.
-  assert.ok(html.length-(f==='index.html'?words:0)<1.96e6,f+' '+html.length)
+  // v96, extras 2: 13 thousand letters more (two thirds of a percent): the celebration for home and away, the album of people and promises,
+  // the cards of life off the pitch, the type explained and the trophies counted per place.
+  assert.ok(html.length-(f==='index.html'?words:0)<1.974e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

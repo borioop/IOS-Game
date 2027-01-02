@@ -7339,3 +7339,20 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ac
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
 Premia zdobyta|Bonus verdiend
 Premia utracona|Bonus kwijt
+Cieszynka na wyjazd|Juichen uit
+Cieszynka u siebie|Juichen thuis
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Kies één juichmoment voor thuiswedstrijden en één voor uit. Het mag hetzelfde zijn.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Je partner hoort bij de kring zodra jullie band voor het eerst 70 ptn haalt. Tot dan bestaat de kring uit je familie en Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Jouw cadeau voor mama en papa. Telt mee voor medailles
+Otwiera drogę na studia|Opent de weg naar de universiteit
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Geen heimwee in een land waar de taal gesproken wordt
+Twoje życie poza boiskiem|Je leven naast het veld
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Voorwaarde gehaald, maar deze waarde staat al op het maximum. De bonus voegde niets toe.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Jouw type is de stijl met de hoogste balk over je laatste 10 optredens.
+Warunek w meczu|Voorwaarde in de wedstrijd
+Tylko dla Twojego typu, za każdy taki mecz|Alleen voor jouw type, voor elke zulke wedstrijd
+Dopóki to Twój typ|Zolang het jouw type is
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Deze waarde staat op het maximum. De bonus voegt nu niets toe en de wedstrijd telt niet mee voor de medaille.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|De andere stijlen belonen pas als ze jouw type worden. Speel zoals hun voorwaarde zegt.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Brons voor 1 wedstrijd met stijlbonus, zilver voor 5, goud voor 20. Alleen wedstrijden waarin de bonus iets toevoegde tellen mee.
+Nie tym razem|Deze keer niet

@@ -58,7 +58,7 @@ test('v93: one card for the role in the club, one for the country, next matches 
 })
 test('v93: the people of the career are tiles, not a fold with folds of the same look',()=>{
  const c={arcs21:{6:{name:'Artur <b>',trust:70,path:[{j:0,index:0,season:1,played:4}],season:1,club:'Klub'},1:{name:'Ola',trust:80,path:[0,1,3,5].map(j=>({j,index:0,season:1,played:9})),season:1,club:'Klub'}}}
- const html=people21(c);assert.equal(html.split('<details').length-1,2);assert.ok(html.startsWith('<section class="people21"><div'));assert.ok(html.includes('Artur &lt;b&gt;'));assert.ok(html.includes('Bliska relacja')&&html.includes('Rozdziały 1 / 4'));assert.equal(people21({}),'')
+ const html=people21(c);assert.equal(html.split('<details class="one96"').length-1,2);assert.ok(html.startsWith('<section class="people21"><details class="album37 folk96">'));assert.ok(html.includes('Artur &lt;b&gt;'));assert.ok(html.includes('Bliska relacja')&&html.includes('Rozdziały 1 / 4'));assert.equal(people21({}),'')
 })
 test('v93: every shelf says how much of it is bought, the page and the dressing room the sum of it',()=>{
  const c=make(20);c.cash=1e12;c.life={since:1,name:'Ola'}

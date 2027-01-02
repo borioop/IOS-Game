@@ -7340,3 +7340,20 @@ Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus ak
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
 Premia zdobyta|Bonus diraih
 Premia utracona|Bonus hilang
+Cieszynka na wyjazd|Selebrasi tandang
+Cieszynka u siebie|Selebrasi kandang
+Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.|Tandai satu selebrasi untuk laga kandang dan satu untuk tandang. Boleh sama.
+Partnerka dołączy do kompletu, gdy więź z nią pierwszy raz osiągnie 70 pkt. Do tego czasu komplet to rodzina i Igor.|Pasanganmu masuk ke lingkaran begitu ikatan kalian pertama kali mencapai 70 poin. Sampai saat itu lingkaranmu adalah keluarga dan Igor.
+Twój prezent dla mamy i taty. Liczy się do medali|Hadiahmu untuk ibu dan ayah. Dihitung untuk medali
+Otwiera drogę na studia|Membuka jalan ke universitas
+Bez tęsknoty za domem w kraju, w którym się nim mówi|Tanpa rindu rumah di negara tempat bahasa itu dipakai
+Twoje życie poza boiskiem|Hidupmu di luar lapangan
+Warunek spełniony, ale ten wskaźnik jest już na maksimum. Premia nic nie dodała.|Syarat terpenuhi, tetapi nilai ini sudah maksimal. Bonus tidak menambah apa pun.
+Twój typ to styl z najwyższym paskiem z 10 ostatnich występów.|Tipemu adalah gaya dengan batang tertinggi dari 10 penampilan terakhirmu.
+Warunek w meczu|Syarat di laga
+Tylko dla Twojego typu, za każdy taki mecz|Hanya untuk tipemu, untuk setiap laga seperti itu
+Dopóki to Twój typ|Selama itu tipemu
+Ten wskaźnik jest na maksimum. Premia teraz nic nie doda, a mecz nie liczy się do medalu.|Nilai ini sudah maksimal. Bonus sekarang tidak menambah apa pun dan laga tidak dihitung untuk medali.
+Pozostałe style nagradzają dopiero, gdy staną się Twoim typem. Graj tak, jak mówi ich warunek.|Gaya lain baru memberi hadiah setelah menjadi tipemu. Bermainlah sesuai syaratnya.
+Brąz za 1 mecz z premią stylu, srebro za 5, złoto za 20. Liczą się tylko mecze, w których premia coś dodała.|Perunggu untuk 1 laga dengan bonus gaya, perak untuk 5, emas untuk 20. Hanya laga saat bonus menambah sesuatu yang dihitung.
+Nie tym razem|Kali ini belum

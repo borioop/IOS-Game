@@ -458,7 +458,7 @@ function joyPanel39(){
   '<div class="sign39"><span>'+(used>=signature39?'Znak firmowy · kibice +1':'Znak firmowy')+'</span>'+meter(Math.min(100,100*used/signature39))+'<b>'+Math.min(used,signature39)+' / '+signature39+'</b></div>'+
   '<details'+(news.length?' open':'')+'><summary class="pick92 pick96"><span>Wybierz cieszynkę</span><b>'+j.open.length+' / '+joys39.length+'</b><span class="now96"><span class="h"><i>U siebie</i><em>'+name(p.home)+'</em></span><span class="a"><i>Wyjazd</i><em>'+name(p.away)+'</em></span></span></summary><div class="joys39"><p class="hint96">Zaznacz jedną cieszynkę na mecze u siebie i jedną na wyjazd. Może być ta sama.</p>'+joys39.map((x,i)=>{
    const open=j.open.includes(x.id),h=p.home===x.id,a=p.away===x.id
-   return '<div role="group" aria-label="'+x.name+'" class="joy96 '+art36(x.id)+(open?'':' shut')+(h?' home':'')+(a?' away':'')+'">'+(news.includes(x.id)&&!h&&!a?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span>'+
+   return '<div role="group" aria-label="'+x.name+'" class="joy96 '+art36(x.id)+(open?'':' shut')+(h?' at96h':'')+(a?' at96a':'')+'">'+(news.includes(x.id)&&!h&&!a?tag86:'')+'<strong>'+x.name+'</strong><span>'+(open?x.gain:x.need)+'</span>'+
     (open?'<div class="sides96"><button type="button" data-id="joy'+i+'" class="h" aria-pressed="'+h+'">U siebie</button><button type="button" data-id="joyaway'+i+'" class="a" aria-pressed="'+a+'">Wyjazd</button></div>':'')+'</div>'}).join('')+'</div></details></section>'
 }
 // v47: how hard to run and which boots to wear, chosen in the briefing.
@@ -728,7 +728,7 @@ function bar33(){
   tabs.forEach((b,i)=>b.onclick=()=>{
     const still=matchMedia('(prefers-reduced-motion:reduce)').matches
     lock=performance.now()+(still?0:700)
-    const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button')
+    const fresh=b.classList.contains('dot86')&&parts[i].querySelector('mark.tag68')?.closest('button,.joy96')
     mark(i,true)
     ;(fresh||parts[i]).scrollIntoView({behavior:still?'auto':'smooth',block:fresh?'center':'start'})
   })
@@ -2222,7 +2222,7 @@ root.onclick=e=>{
     if(pool.length)c.arrival=pool[Math.floor(Math.random()*pool.length)]
     try{store().setItem('ot.arrivals',JSON.stringify([...used,c.arrival].slice(1-arrivals.length)))}catch{}
   }
-  else if(/^joy(away)?\d$/.test(id)){const y=stay65();pickJoy39(c,n,id[3]==='a'?'away':'home');save();draw();y();root.querySelector('[data-id='+id+']')?.focus({preventScroll:true});return}
+  else if(/^joy(away)?\d$/.test(id)){const y=stay65();pickJoy39(c,n,id[3]==='a'?'away':'home');save();draw();const list=root.querySelector('.joy39 details');if(list)list.open=true;y();root.querySelector('[data-id='+id+']')?.focus({preventScroll:true});return}
   else if(/^speech\d$/.test(id)){const y=stay65();speak39(c,n);save();draw();y();return}
   else if(id==='dares61'){page='club';draw();root.querySelector('.choose61')?.scrollIntoView({block:'start'});return}
   else if(id==='nodare61'){const y=stay65();if(passDare61(c)){save();draw();y()}return}
@@ -2357,7 +2357,7 @@ root.onclick=e=>{
   }
   else if(id==='todo51xnews87'){
     const where=firstNews91(c)[3];page='profile';draw()
-    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
+    const at=(where&&root.querySelector(where+' mark.tag68')||root.querySelector('.part33 mark.tag68'))?.closest('button,.joy96')||root.querySelector('#part-'+(at86?.part[0]||'charakter'))
     at?.scrollIntoView({block:at.id?'start':'center'});return
   }
   else if(id.startsWith('todo51x')){
