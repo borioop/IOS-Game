@@ -429,7 +429,9 @@ function season(c){
 // from pots by last season's order: a club plays the three of the other league in its set, at the U.S. club, except
 // five matches at the best Mexican clubs (the best of them twice), as in 2027.
 function summer97(w,before){
-  const [mx,us]=summerCup96.lands.map(n=>merit96(w,lands.indexOf(n),before).slice(0,18))
+  // Before the first table of the U.S. league there is the real list of 2027, in the order of strength.
+  const [mx,us]=summerCup96.lands.map(n=>{const all=merit96(w,lands.indexOf(n),before),d=top90(lands.indexOf(n)),fresh=all.length===w.divisions[d].length&&!hasTable96(w,d,before)
+   return (fresh&&n==='USA'?all.filter(id=>summerCup96.first.includes(id)):all).slice(0,18)})
   if(mx.length<18||us.length<18)return null
   const sets=range(6).map(g=>[mx[g],mx[g+6],mx[g+12],us[g],us[g+6],us[g+12]])
   return Object.assign(add(w,summerCup96.name,"cup",sets.flat(),summerCup96.days),{play90:[8,4,2,2],legs95:[1,1,1,1],phase:3,group:true,size:6,summer96:1,third84:true,sides96:[mx,us]})
@@ -516,6 +518,7 @@ function cup90(w,cup,now,before){
 // The clubs of a country in the order of their right to a place, from the league year that ended last:
 // the champions, the winner of the cup, then the table of the year. Nothing known yet: the strongest.
 // second: the list for the second cup, where the cup of Colombia and of Chile comes first.
+const hasTable96=(w,d,src)=>!!(src===w.events?w.events.find(e=>e.closed95===d):src?.[d]?.kind==='league'&&src[d].round)
 function merit96(w,n,src,second){
   const d=top90(n),e=src===w.events?w.events.find(e=>e.closed95===d):src?.[d]?.kind==='league'&&src[d].round?src[d]:null
   const strong=w.divisions[d].slice().sort((a,b)=>w.power[b]-w.power[a])
@@ -550,12 +553,16 @@ function north96(w,cup,src){
   const of=name=>guests.filter(g=>g.land===name).map(g=>g.id),isles=of('Jamajka').slice(0,cup.isles),canada=[...(best!=null?[best]:[]),...of('Kanada')].slice(0,cup.canada)
   const count={},centre=[]
   for(const g of guests)if(!['Kanada','Jamajka'].includes(g.land)&&centre.length<cup.centre+cup.isles-isles.length&&(count[g.land]||0)<3){count[g.land]=(count[g.land]||0)+1;centre.push(g.id)}
+  // v96: the summer cup that counts is last season's when the cup is drawn at the start of a season (src).
   // v96: the three seats of the summer cup go to its first three (winner, beaten finalist, third), the winner waits a round.
   // A club already in by its league leaves its seat to the strongest club left, as before the summer cup was built.
-  const sc=w.events.findLast(e=>e.summer96&&e.winner!=null),last=sc?.games.at(-1),podium=sc?[sc.winner,last[0]===sc.winner?last[1]:last[0],sc.bronze84]:[]
+  const sc=(src||w.events).findLast(e=>e?.summer96&&e.winner!=null),last=sc?.games.at(-1),podium=sc?[sc.winner,last[0]===sc.winner?last[1]:last[0],sc.bronze84]:[]
   const taken=new Set([...mx,...us,...canada]),won=podium.filter(id=>id!=null&&!taken.has(id)),rest=all.flat().filter(id=>!taken.has(id)&&!won.includes(id)).map(id=>[id,w.power[id]+rand(w)*8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
   const summer=[...won,...rest].slice(0,cup.summer)
-  const byes=[mx[0],us[0],centre[0],isles[0]??centre[1],summer[0]]
+  // The winner of the summer cup waits a round also when its league put it in already (2027: "the champion earns a
+  // bye to the round of 16"); its seat of the summer cup still goes to the next club.
+  const four=[mx[0],us[0],centre[0],isles[0]??centre[1]],first=podium[0]
+  const byes=[...four,first!=null&&taken.has(first)&&!four.includes(first)?first:summer[0]]
   return [...mx,...us,...canada,...centre,...isles,...summer].filter(id=>!byes.includes(id)).concat(byes)
 }
 function seats96(w,cup,src){

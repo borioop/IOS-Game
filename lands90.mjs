@@ -158,9 +158,13 @@ export const supers96=(real96?[['Polska',[2]],['Anglia',[4]],['Niemcy',[4],{home
 // each plays three clubs of the other league (3-12 Aug in life, 9-12 Aug here: the season of the game opens on 8 Aug),
 // two tables of 18 with 3/2/1/0 (a level match goes to penalties at once), the best four of each table cross
 // (first of one against fourth of the other), single matches on 25 and 31 Aug, the third place and the final on 5 Sep.
-// The first three go to the cup of the north, the winner a round later. Life takes the best nine of each conference
-// of the USA; the game's league has one table, so its best eighteen.
-export const summerCup96=stage90>2&&real96?{name:'Letni Puchar Dwóch Lig',lands:['Meksyk','USA'],days:[1,3,5,27,37,46,47]}:null
+// The first three go to the cup of the north, the winner a round later.
+// v96: the first edition of a career is the one of 2027, whose eighteen U.S. clubs are known: the best nine of each
+// conference of 2026 (the towns of Charlotte, Chicago, Cincinnati, Columbus, Dallas, Houston, the black-and-gold club of
+// Los Angeles, Miami, Nashville, New England, Orlando, Philadelphia, Portland, Salt Lake, San Jose, Seattle, St. Louis,
+// Vancouver). The league has no conferences from 2027-28 (five divisions, one table) and the way it will send its
+// clubs after that is not published, so later editions take the best eighteen of that one table.
+export const summerCup96=stage90>2&&real96?{name:'Letni Puchar Dwóch Lig',lands:['Meksyk','USA'],days:[1,3,5,27,37,46,47],first:[1479,1486,1482,1485,1478,1487,1476,1475,1473,1477,1488,1483,1491,1495,1484,1480,1481,1474]}:null
 export const bars90=plan.flatMap(p=>p.bars).filter(b=>!own96.some(x=>x.name===b.name)).concat(own96)
 //          euro - the winner gets a place in Europe. days: the dates, when they are not in June.
 // The step of the play-offs or of a cup that is played now, and which of its matches. A cup with
@@ -299,7 +303,9 @@ const euro96=real96?{'Puchar kraju · Szkocja':c=>({...last96(c,473),neutral:4})
 const ko96=[322,332,352,362,402,412,432,446]
 export const europe96d=[[52,112,122,152,182,212,272,282,...ko96,500],[62,112,122,152,182,212,272,282,...ko96,482],[112,122,152,182,212,222,...ko96,494]]
 export const finals96=real96?{Polska:442,Anglia:474,Niemcy:487,Hiszpania:426,Włochy:469,Francja:462}:{}
-export const semis96=real96?['Puchar kraju · Anglia']:[]
+// v96: Chile's super cup of 2027 plays both semi-finals and the final in one town the federation picks (Coquimbo,
+// 19, 20 and 24 January), so its semi-finals have no home side either.
+export const semis96=real96?['Puchar kraju · Anglia','Superpuchar · Chile']:[]
 export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96)
 // The countries of a continent that have leagues, by their code.
 export const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))

@@ -36,6 +36,9 @@ export function final88(t){
  // v96: a list names the steps on neutral ground (Ireland: the final and the last match).
  if(t.bar90)return Array.isArray(t.bar90.neutral)?t.bar90.neutral.includes(step90(t).step):!!t.bar90.neutral&&step90(t).step===t.bar90.play.length-1
  if(t.kind==='playoff')return !!t.four&&t.pairs.length===1&&t.round>0&&leagues[t.d]?.[1]===1
+ // v96: the knock-out of the summer cup of the north is played in the USA at grounds the organisers choose (2026:
+ // three of the four quarter-finals away from the U.S. club's own stadium), so no side is at home.
+ if(t.summer96)return t.round>=t.phase
  // v96: the semi-finals at the ground of the final.
  if(semis96.includes(t.name)&&t.alive?.length<=4&&t.pairs.length<=2)return true
  // v96: a super cup at the champion's ground has a host.

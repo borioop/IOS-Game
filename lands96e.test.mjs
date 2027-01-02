@@ -290,7 +290,9 @@ const toHolder=w=>id=>w.events.some(e=>e.cont96&&e.cont96<3&&e.zone96==='S'&&(e.
 // seeds from Brazil none joined a holder now, so BR 13 plays the main cup of the south and its groups. The real tie-breaks
 // of both continents (v96: straight to penalties, the goals away in the north) moved the two of the USA: US 19 and US 28.
 // The summer cup of both northern leagues and the super cups of the south (v96, group 3) moved them again: US 31, US 9, BR 28.
-const inside=[['US',31,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',9,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',28,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
+// The real eighteen of 2027 in the first summer cup, its knock-out on neutral ground and its winner's bye (v96, group 3
+// fixes) moved the two of the USA: US 1 and US 4.
+const inside=[['US',1,4,'climb',['group match','played Puchar Dwóch Oceanów'],toNorth],['US',4,4,'climb',['played Wielki Puchar Północy','final Wielki Puchar Północy'],toNorth,2],['BR',28,4,'climb',['played Wielki Puchar Południa','group match'],toHolder,2]]
 inside.forEach(([code,seed,seasons,style,want,lead,skill],i)=>{
  if((i+1)%parts!==part-1&&parts>1)return
  test('C2: the player in a cup of his continent, from '+code+' with seed '+seed,()=>{

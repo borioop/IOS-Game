@@ -194,7 +194,8 @@ function watch(seen){
 // (Audit B8: the leagues play in June and July and the courses moved once more: Argentina has seed 29, Colombia 23.)
 // (v96, the Americas of 2027: line-ups and the USA cup sized to its clubs moved them again: Argentina has seed 32.)
 // (v96, group 3: the super cups of the year and the summer cup of the north moved Colombia to seed 1.)
-const careers=[['BR',8,1],['AR',32,1],['US',10,1],['CO',1,1],['CL',12],['MX',13],['CL',14],['BR',15]]
+// (v96, group 3 fixes: the real eighteen of 2027, the summer cup on neutral ground and its winner's bye moved Colombia to seed 2.)
+const careers=[['BR',8,1],['AR',32,1],['US',10,1],['CO',2,1],['CL',12],['MX',13],['CL',14],['BR',15]]
 careers.forEach(([code,seed,plays],i)=>{
  if(i%parts!==part-1)return
  test('C1: three seasons from '+code+' with seed '+seed,()=>{
