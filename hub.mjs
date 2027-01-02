@@ -126,20 +126,40 @@ function star63(){
 // the page is left. The words are for VoiceOver.
 const say86='<small class="say86">Nowe</small>',tag86='<mark class="tag68">Nowe</mark>'
 let at86=null
-function enter86(){
-  const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys']
-  const more=page==='shop'?now.shop:lists.some(k=>now[k].length)
+// v96: the tab Życie shows one of its three parts. Only its part Styl życia is the old page
+// of the lifestyle, so only there the goods of a new season count as seen.
+function enter86(here=page){
+  const was=at86?.page===here&&at86.c===c?at86:null,now=look86(c,here),lists=['joys']
+  const more=here==='shop'?now.shop:lists.some(k=>now[k].length)
   if(was){for(const k of lists)now[k]=[...new Set([...was.new[k],...now[k]])];now.shop||=was.new.shop}
   // v91: a celebration is chosen under the look.
-  at86={page,c,new:now,part:!more?was?.part||[]:page==='shop'?['majatek']:now.joys.length?['wyglad']:[]}
+  at86={page:here,c,new:now,part:!more?was?.part||[]:here==='shop'?['majatek']:now.joys.length?['wyglad']:[]}
   if(more||!was)save()
 }
+// v96: the tab Życie: relations, private life and the lifestyle, one at a time under a switch.
+// The part seen last is remembered on the phone, like the other choices of the screen.
+const lifeParts96=[['relacje','Relacje'],['zycie','Prywatne'],['styl','Styl życia']]
+const lifePart96=()=>{const p=read('ot.life96');return lifeParts96.some(([id])=>id===p)?p:'styl'}
+function keepLife96(id){try{store().setItem('ot.life96',JSON.stringify(id))}catch{unavailable=true}}
+// What waits in each part, by the same rules as the dots of today. Relations and private life
+// have none of their own yet.
+const lifeWaits96=c=>({relacje:false,zycie:false,styl:dot86(c,'shop')})
+function lifePage96(){
+  const now=lifePart96(),hot=lifeWaits96(c)
+  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'"><span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
+  let body
+  if(now==='styl'){enter86('shop');body=panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)}
+  else{enter86('life');body=now==='relacje'?chapter33(['relacje','','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()]):chapter33(['zycie','','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()])}
+  return bar+'<div id="panel96" role="tabpanel" aria-labelledby="tab96'+now+'" class="panel96 in96'+now+'">'+body+'</div>'
+}
+// Every way that led to the relations or to private life in the club opens this tab on its part.
+function openLife96(id){keepLife96(id);page='shop';save();draw()}
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
   return '<nav aria-label="Menu gry">'+['Klub',drill82(),'Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
-    const lit=i?dot86(c,id):offers43(c).length>0
+    const lit=!i?offers43(c).length>0:id==='shop'?Object.values(lifeWaits96(c)).some(Boolean):dot86(c,id)
     return btn(id,icon([0,1,2,4,3][i])+s+(lit?say86:''),((page==='league'?'club':page)===id?'active':'')+(lit?' dot43':''))
   }).join('')+'</nav>'
 }
@@ -575,7 +595,7 @@ function ties33(){
     const p=peaks.find(x=>x.tie===i)
     return '<div class="friendly offerPic relations shot'+i+(p?.on?' on96':'')+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+
       (p?'<span class="peak96"><small>'+(p.on?'Premia aktywna':'Premia przy 100 pkt')+'</small>'+p.gives+'</span>':'')+'</div>'
-  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.'):'')
+  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.'):'')
 }
 // v96: the full set of the close ones or of the dressing room: who stands at 100 and what it gives.
 function set96(id){
@@ -599,8 +619,6 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()],
-    ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
   const hero=panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())
@@ -1233,11 +1251,11 @@ function ringPage50(){
   const s=c.rondo50,players=ring50(c)
   if(!ring){
     const r=s?.last
-    return panorama('podania-w-kole',r.score+' / '+rounds50.length,'Podania w kole','major')+'<div class="ringEnd50"><strong>'+who50.find(x=>x[0]===r.k)[1]+' +'+r.gain+'</strong><p>'+['Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.','Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.','Dwie serie. Zaczyna to przypominać futbol.','Trzy serie. Ktoś z trybun zagwizdał z podziwu.','Cztery serie. Kapitan pyta, czy masz oczy z tyłu głowy.','Komplet! Piłkę niesiesz do domu, a reszta zbiera pachołki.'][r.score]+'</p></div>'+btn('ringBack','Wróć do klubu','primary')
+    return panorama('podania-w-kole',r.score+' / '+rounds50.length,'Podania w kole','major')+'<div class="ringEnd50"><strong>'+who50.find(x=>x[0]===r.k)[1]+' +'+r.gain+'</strong><p>'+['Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.','Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.','Dwie serie. Zaczyna to przypominać futbol.','Trzy serie. Ktoś z trybun zagwizdał z podziwu.','Cztery serie. Kapitan pyta, czy masz oczy z tyłu głowy.','Komplet! Piłkę niesiesz do domu, a reszta zbiera pachołki.'][r.score]+'</p></div>'+btn('ringBack','Wróć','primary')
   }
   if(ring.pick)return panorama('podania-w-kole','Podania w kole','Minigra · pół minuty','major')+
     '<div class="pick64"><h2>Z kim budujesz zaufanie?</h2><p>Pięciu kolegów poda piłkę. Zapamiętaj kolejność i powtórz ją. Każda udana seria jest dłuższa i daje więcej.</p>'+
-    who50.map(([k,name,text])=>{const why=shut50(c,k);return btn('ring50x'+k,'<strong>'+name+'</strong><b>'+c.ties[k]+' / 100</b>'+meter(c.ties[k])+'<span>'+(why||'Do zdobycia +'+gains50[0]+' do +'+gains50.at(-1))+'</span><small>'+text+'</small>','',!!why)}).join('')+'</div>'+btn('ringBack','Wróć do klubu')
+    who50.map(([k,name,text])=>{const why=shut50(c,k);return btn('ring50x'+k,'<strong>'+name+'</strong><b>'+c.ties[k]+' / 100</b>'+meter(c.ties[k])+'<span>'+(why||'Do zdobycia +'+gains50[0]+' do +'+gains50.at(-1))+'</span><small>'+text+'</small>','',!!why)}).join('')+'</div>'+btn('ringBack','Wróć')
   const total=rounds50[ring.round]
   return '<div class="ringPlay50"><div class="ringHead50"><small>Seria '+(ring.round+1)+' / '+rounds50.length+'</small><strong role="status">'+(ring.show?'Patrz':'Twoja kolej')+'</strong><span>'+(ring.show?'Podania do zapamiętania: '+total:ring.at+' / '+total)+'</span></div>'+
     '<div class="ringField50"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#d9f7ff55" stroke-width=".7" stroke-dasharray="2 2"/><path id="pass50" fill="none" stroke="#cbff64" stroke-width="1.6" stroke-linecap="round"/></svg>'+
@@ -1740,8 +1758,7 @@ function content(){
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
-  if(page==='shop')enter86()
-  if(page==='shop')return panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)
+  if(page==='shop')return lifePage96()
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)
@@ -1937,7 +1954,32 @@ function draw(){
   page44?.now()
   columns65(root)
   bar33()
+  keysLife96()
   scrollTo(0,0)
+}
+// A long name of a part in another language first gets smaller letters, down to 12 px, and
+// only then a second line. It is never cut.
+function fitLife96(bar){
+  if(!bar.isConnected)return
+  for(const b of bar.children){
+    const t=b.firstElementChild
+    b.classList.remove('two96');b.style.fontSize=''
+    let size=parseFloat(getComputedStyle(b).fontSize)
+    while(t.scrollWidth>t.clientWidth+.5&&size>12){size-=.5;b.style.fontSize=size+'px'}
+    if(t.scrollWidth>t.clientWidth+.5)b.classList.add('two96')
+  }
+}
+addEventListener('resize',()=>{const bar=root.querySelector('.life96');if(bar)fitLife96(bar)})
+// The arrows move along the switch of the tab Życie, as in every list of tabs.
+function keysLife96(){
+  const bar=root.querySelector('.life96')
+  if(!bar)return
+  fitLife96(bar);document.fonts?.ready.then(()=>fitLife96(bar))
+  bar.onkeydown=e=>{
+    const tabs=[...bar.children],i=tabs.indexOf(document.activeElement),to={ArrowLeft:i-1,ArrowRight:i+1}[e.key]
+    if(i<0||to==null)return
+    e.preventDefault();tabs[(to+tabs.length)%tabs.length].click()
+  }
 }
 // v95: a notice of an achievement lives outside the page, as on a phone: it stays when the page
 // changes, waits during a match or a decision, and leads to its medal. A swipe up puts it away.
@@ -2145,7 +2187,8 @@ root.onclick=e=>{
     page='ring';ring={pick:true};draw();scrollTo(0,0)
     return
   }
-  else if(id==='ringBack'){page='club';draw();root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+  else if(id==='ringBack'){openLife96('relacje');root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+  else if(id.startsWith('life96')){const to=id.slice(6);if(!lifeParts96.some(([k])=>k===to))return;openLife96(to);root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});return}
   else if(id.startsWith('role48x')){
     if(n===roles48.indexOf(c.role))return
     const box=sheet('Zmienić pozycję?','<p>Od następnego meczu grasz jako '+roles48[n].toLowerCase()+'. Kolejna zmiana dopiero w następnym sezonie.</p><button class="primary">Zmieniam pozycję</button><button>Wróć</button>',e.target)
@@ -2352,7 +2395,7 @@ root.onclick=e=>{
   else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
   else if(id.startsWith('gauge67')){
     const g=gauges67(c).find(g=>'gauge67'+g.id===id);if(!g)return
-    page=g.part==='majatek'?'shop':'club';save();draw();root.querySelector('#part-'+g.part)?.scrollIntoView({block:'start'})
+    openLife96(g.part==='majatek'?'styl':g.part);root.querySelector('#part-'+g.part)?.scrollIntoView({block:'start'})
     return
   }
   else if(id==='todo51xnews87'){
@@ -2362,6 +2405,8 @@ root.onclick=e=>{
   }
   else if(id.startsWith('todo51x')){
     const x=[...todo51(c),...wait62(c)].find(x=>x.id===id.slice(7)),to=x?.go
+    if(to==='ring'||to==='life'){openLife96(to==='ring'?'relacje':'zycie');if(to==='ring')root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+    if(to==='shop')keepLife96('styl')
     page=['train','contract','shop'].includes(to)?to:'club';save();draw()
     if(x?.at){
       const it=root.querySelector('[data-id='+x.at+']'),card=it?.closest('.product'),rail=card?.closest('.rail')
@@ -2370,7 +2415,6 @@ root.onclick=e=>{
       return
     }
     if(page!=='club'){scrollTo(0,0);if(to==='contract')root.querySelector('[data-id=talkOpen]')?.scrollIntoView({block:'center'})}
-    else root.querySelector({ring:'#ufnosc64',life:'#part-zycie'}[to])?.scrollIntoView({block:'start'})
     return
   }
   else if(id.startsWith('buy')){

@@ -7283,7 +7283,7 @@ Na 100 pkt|À 100 pts
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
 Każda relacja w klubie ma jedną premię.|Chaque relation au club a une prime.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Deux autres primes t'attendent dans la partie Privé : pour tous tes proches et pour tout le vestiaire.
 Jak działają premie za 100 pkt?|Comment marchent les primes à 100 pts ?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
@@ -7361,3 +7361,4 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Qualifié grâce aux buts à l'extérieur
 Letni Puchar Dwóch Lig|Coupe d'été des deux ligues
 Puchar Kanady|Coupe du Canada
+Prywatne|Privé

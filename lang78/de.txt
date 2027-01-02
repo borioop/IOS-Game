@@ -7278,7 +7278,7 @@ Na 100 pkt|Bei 100 Pkt
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
 Każda relacja w klubie ma jedną premię.|Jede Beziehung im Verein hat einen Bonus.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Zwei weitere Boni warten im Bereich Privat: für alle deine Liebsten und für die ganze Kabine.
 Jak działają premie za 100 pkt?|Wie funktionieren die Boni für 100 Pkt?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
@@ -7356,3 +7356,4 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Weiter dank der Auswärtstore
 Letni Puchar Dwóch Lig|Sommerpokal der zwei Ligen
 Puchar Kanady|Kanada-Pokal
+Prywatne|Privat

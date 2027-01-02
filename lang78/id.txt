@@ -7337,7 +7337,7 @@ Na 100 pkt|Di 100 poin
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
 Każda relacja w klubie ma jedną premię.|Setiap hubungan di klub punya satu bonus.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Dua bonus lagi menunggu di bagian Pribadi: untuk semua orang terdekat dan seluruh ruang ganti.
 Jak działają premie za 100 pkt?|Bagaimana cara kerja bonus 100 poin?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
@@ -7415,3 +7415,4 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Lolos berkat gol tandang
 Letni Puchar Dwóch Lig|Piala Musim Panas Dua Liga
 Puchar Kanady|Piala Kanada
+Prywatne|Pribadi

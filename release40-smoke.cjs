@@ -55,7 +55,7 @@ const fs=require('node:fs')
   await p.$eval('[data-id=summer40]',b=>b.click())
   assert.equal(await p.locator('.locker').count(),1);assert.equal((await saved()).world.saga40.show,undefined)
   // The coach in the chapter about relations.
-  await p.$eval('[data-id=club]',b=>b.click());await p.locator('#part-relacje .panel87').last().scrollIntoViewIfNeeded();await p.waitForTimeout(250)
+  await p.$eval('[data-id=shop]',b=>b.click());await p.$eval('[data-life=relacje]',b=>b.click());await p.locator('#part-relacje .panel87').last().scrollIntoViewIfNeeded();await p.waitForTimeout(250)
   assert.ok((await p.locator('#part-relacje').innerText()).toLowerCase().includes(w.coach40.name.toLowerCase()))
   assert.deepEqual(await fits('#part-relacje .panel87'),good);await snap('coach','#part-relacje .panel87')
   // The chronicle under the history of the world.

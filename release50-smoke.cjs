@@ -38,6 +38,8 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   const open=async sel=>{await p.waitForTimeout(150);await p.evaluate(sel=>{for(const d of document.querySelectorAll('main details'))if(d.querySelector(sel))d.open=true},sel)}
   await open('.ladder50');assert.equal(await p.locator('.ladder50 li').count(),5);assert.equal(await p.locator('.ladder50 .on').count(),1);await check('miejsce','.ladder50')
   // The ring: two rounds right, a mistake in the third.
+  // v96: the ring lives in the part Relacje of the tab Życie.
+  await p.tap('nav [data-id=shop]');await p.tap('[data-life=relacje]')
   await open('#ufnosc64');await check('kolo-karta','#ufnosc64')
   const energy=(await state()).energy;await p.tap('[data-id=ringGo64]');await p.locator('[data-id=ring50x1]').click();await p.waitForSelector('.ringField50');now=await state();assert.equal(now.energy,energy-15)
   if(dir){await p.waitForTimeout(1250);await p.screenshot({path:dir+'/kolo-pokaz-'+size[2]+size[0]+'.png'})}
@@ -49,7 +51,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   await p.waitForSelector('.ringEnd50');await check('kolo-koniec');now=await state();assert.equal(now.rondo50.last.score,2);assert.equal(now.rondo50.last.gain,3);assert.ok(now.ties[1]>c.ties[1])
   await p.tap('[data-id=ringBack]');assert.ok(await p.isDisabled('[data-id=ringGo64]'))
   // Closing the page in the middle of a round keeps the round that was done.
-  c=made();await load(c);await p.tap('nav [data-id=club]');await p.tap('[data-id=ringGo64]');await p.locator('[data-id=ring50x2]').click();await p.waitForSelector('.ringField50');now=await state()
+  c=made();await load(c);await p.tap('nav [data-id=shop]');await p.tap('[data-life=relacje]');await p.tap('[data-id=ringGo64]');await p.locator('[data-id=ring50x2]').click();await p.waitForSelector('.ringField50');now=await state()
   await p.waitForFunction(()=>!document.querySelector('.mate50').disabled);for(const i of calls50(now,0))await p.tap('[data-id=call50x'+i+']')
   await p.waitForTimeout(100);await p.goto('http://game.test/');await p.waitForSelector('main .locker');now=await state();assert.equal(now.rondo50.last?.score,1,'an interrupted ring');assert.equal(now.energy,73)
   // What every number does.

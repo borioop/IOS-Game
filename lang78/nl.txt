@@ -7336,7 +7336,7 @@ Na 100 pkt|Op 100 ptn
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
 Każda relacja w klubie ma jedną premię.|Elke band bij de club heeft één bonus.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Nog twee bonussen wachten in het deel Privé: voor al je dierbaren en voor de hele kleedkamer.
 Jak działają premie za 100 pkt?|Hoe werken de bonussen voor 100 ptn?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
@@ -7414,3 +7414,4 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Door dankzij uitdoelpunten
 Letni Puchar Dwóch Lig|Zomerbeker van de twee competities
 Puchar Kanady|Canadese beker
+Prywatne|Privé

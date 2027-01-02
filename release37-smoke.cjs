@@ -41,7 +41,7 @@ const fs=require('node:fs')
    small:[...document.querySelectorAll('.life37 button')].filter(e=>e.getBoundingClientRect().height<44).length,
    cut:[...document.querySelectorAll('.life37 strong,.life37 span,.life37 small,.jump33 button')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent),
    blank:[...document.querySelectorAll('[class*=" a-"],[class^="a-"]')].filter(e=>!getComputedStyle(e).getPropertyValue('--art')).length}))
-  const life=async save=>{await open(save);await p.tap('[data-id=club]');await p.tap('[data-part=zycie]');await p.waitForTimeout(300)}
+  const life=async save=>{await open(save);await p.tap('[data-id=shop]');await p.tap('[data-life=zycie]');await p.waitForTimeout(300)}
   // Sixteen: family, a friend and school. No romance.
   await life(boy)
   assert.equal(await p.locator('.person37').count(),2)

@@ -29,7 +29,9 @@ test('v86: only these three pages are lit, medals never light anything',()=>{
  const hub=readFileSync(new URL('hub.mjs',import.meta.url),'utf8'),c=make();dot86(c,'profile')
  for(const page of ['home','train','club'])assert.equal(dot86({...structuredClone(c),season:4,goals:80},page),false,page)
  c.badgeNotice=['Pierwszy gol'];c.badgeBook={'Pierwszy gol':true};assert.equal(dot86(c,'profile'),false)
- assert.match(hub,/lit=i\?dot86\(c,id\):offers43\(c\)\.length>0/)
+ // v96: the fourth button is Życie: lit when any of its parts waits, its lifestyle by the same dot86.
+ assert.match(hub,/lit=!i\?offers43\(c\)\.length>0:id==='shop'\?Object\.values\(lifeWaits96\(c\)\)\.some\(Boolean\):dot86\(c,id\)/)
+ assert.match(hub,/const lifeWaits96=c=>\(\{relacje:false,zycie:false,styl:dot86\(c,'shop'\)\}\)/)
  // At most one light for each celebration in a whole career.
  assert.ok(joys39.length-1<=22)
 })

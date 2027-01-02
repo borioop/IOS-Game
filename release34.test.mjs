@@ -70,7 +70,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // the real eighteen of the first summer cup, its neutral knock-out and the super cup of Chile in one town.
   // v96, the qualifying of the south: 6.5 thousand letters more (a third of a percent): three two-leg rounds before the
   // groups, the beaten of the last round into the second cup, its first stage by country, and 24 more guest clubs.
-  assert.ok(html.length-(f==='index.html'?words:0)<2.0265e6,f+' '+html.length)
+  // v96, the tab Życie: 4 thousand letters more (a fifth of a percent): the switch of relations, private life and
+  // the lifestyle, its dots and the part that is remembered.
+  assert.ok(html.length-(f==='index.html'?words:0)<2.0305e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

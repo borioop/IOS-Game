@@ -17,7 +17,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
 
   // 1. Every evening of private life: the chapter and the card stay on the screen.
   const c=make();c.savings23={balance:1500,rate:25,trips:1}
-  let p=await open(c);await p.tap('nav [data-id=club]')
+  let p=await open(c);await p.tap('nav [data-id=shop]');await p.tap('[data-life=zycie]')
   // v66: the evening has three ways, each one with its own cards.
   const ids=[]
   for(const way of ['bliscy','druzyna','nauka']){
@@ -26,7 +26,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   }
   assert.ok(ids.length>=17,ids.join())
   for(const [way,id] of ids){
-   await p.evaluate(c=>localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c)),c);await p.reload();await p.tap('nav [data-id=club]');await p.evaluate(w=>document.querySelector('.doors66 [data-id=eve66'+w+']').click(),way)
+   await p.evaluate(c=>localStorage.setItem('ot.szatnia.1.1',JSON.stringify(c)),c);await p.reload();await p.tap('nav [data-id=shop]');await p.tap('[data-life=zycie]');await p.evaluate(w=>document.querySelector('.doors66 [data-id=eve66'+w+']').click(),way)
    const from=await p.evaluate(id=>{const e=document.querySelector('[data-id="'+id+'"]');for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;e.scrollIntoView({block:'center'})
     const part=e.closest('.part33').id;let card=e;while(card.parentElement.id!==part)card=card.parentElement
     window.at65=[...document.getElementById(part).children].indexOf(card);return part},id)
@@ -42,7 +42,7 @@ const {chromium,devices}=require('./polish67.cjs'),assert=require('node:assert/s
   // 2. The money put aside in an older save is on the account, nothing speaks of savings.
   let s=await saved(p);assert.ok(!('savings23' in s));assert.equal(await p.locator('.budget23,[data-id^=reserve],[data-id=withdraw]').count(),0)
   assert.doesNotMatch(await p.locator('main').innerText(),/oszczędn|rezerwy|savings/i)
-  await p.evaluate(()=>document.querySelector('#part-finanse').scrollIntoView());await shot(p,'finanse');await p.close()
+  await p.tap('nav [data-id=club]');await p.evaluate(()=>document.querySelector('#part-finanse').scrollIntoView());await shot(p,'finanse');await p.close()
 
   // 3. The advert doubles everything the pay screen adds up.
   const d=make();d.seed=7;settle(d,{seed:7,score:[2,1],goals:2,assists:0,success:5,rating:8.1,passes:5,completedPasses:4,shots:4,onTarget:3,wonDuels:1,duels:1,minutes:90,energyUsed:20,actions:[],timeline:[]});d.event=false

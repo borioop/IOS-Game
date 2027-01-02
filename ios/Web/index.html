@@ -748,6 +748,15 @@ main nav button.dot43:after{content:'';position:absolute;top:8px;right:calc(50% 
 .jump33 button{flex:1 1 auto;min-width:0;min-height:48px;margin:0;padding:13px 2px 10px;border-radius:0;background:none;color:#a9c1dd;font:clamp(13px,4.35cqw,18px)/1 B;text-transform:uppercase;letter-spacing:.1px;border-bottom:4px solid transparent}
 .jump33 .current{color:var(--tone);border-color:var(--tone)}
 .jump33 button:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
+/* v96: the tab Życie. A switch of three parts at the top, the chosen one in lime. A long word
+   first gets smaller letters (life96 in hub.mjs), only then a second line, it is never cut. */
+.life96{container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:-14px -16px 0;padding:10px 10px 12px;background:#071430;border-bottom:1px solid #2a4a78}
+.life96 button{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:52px;margin:0;padding:8px 5px;border:1px solid #35557f;border-radius:10px;background:#0f2751;color:#dbe8f7;font:clamp(14px,5.4cqw,22px)/1.05 B;text-transform:uppercase;letter-spacing:.2px;text-align:center}
+.life96 button>span{display:block;min-width:0;max-width:100%;white-space:nowrap}.life96 button.two96>span{white-space:normal;overflow-wrap:anywhere}
+.life96 .on96{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.life96 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.life96 .dot86:after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff6238;box-shadow:0 0 0 2px #0f2751}
+.panel96>.pano.major:first-child{margin-top:0}
 .part33{container-type:inline-size;padding:30px 0 6px;scroll-margin-top:48px}
 .part33+.part33{margin-top:22px;border-top:1px solid #2b4a75}
 .head33{display:flex;align-items:center;gap:15px;margin:0 0 18px}
@@ -2482,7 +2491,7 @@ body{--stage:100%;--head:62px}
 main>section{padding-inline:28px;width:100%;max-width:1180px;margin-inline:auto}
 main{overflow-x:clip}main>section>:is(.pano.major:first-child,.banner:first-child,.clubNav,.level62,.finalScore),#competitionArt>.pano,main .jump33{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}main>section>.pano.major:first-child+:is(.cols65,.card361,.pick44){margin-top:18px!important}
 header{height:62px;padding-inline:28px}.logo.logo{flex-basis:164px}.logo:before{height:29px}.cash.cash{font-size:26px}
-main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}main nav button,main nav button[data-id=home]{font-size:19px}.jump33 button,main[data-page=profile] .jump33 button{font-size:20px}
+main>section>.life96,.panel96>.pano.major:first-child{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}main>section>.life96{padding-inline:max(10px,calc(50vw - 330px))}main nav,main>nav{padding-inline:max(3px,calc(50% - 380px))}main nav button,main nav button[data-id=home]{font-size:19px}.jump33 button,main[data-page=profile] .jump33 button{font-size:20px}
 .part33{container-type:normal}.head33 h2{font-size:34px}.head33 p{font-size:16px}
 /* Headings and wide things go across, everything else is a card of a column. */
 main>section>:is(.pano.major,.pano.minor,.banner,.clubNav,.jump33,.part33,.finalScore,.postAction,.shelf,.shelf52,.trophyCase,h3,.primary),.part33>:is(.head33,.sub33,.shelf,.shop63,.studio88,.shirts48,#ufnosc64,.rail,.ties33,.room38,.life37,.primary){column-span:all}
@@ -2534,7 +2543,7 @@ main.home:has(>nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(400p
 .home:has(>nav)>*:not(.locker,header,nav,.rewardToast,aside){grid-column:2;width:calc(100% - 44px);margin-inline:22px}
 .home:has(>nav)>.next361{align-self:end}
 main[data-page=train]>section>:is(.station.friendly,.card361){grid-column:span 2}main[data-page=train]>section>.card361+p{grid-column:span 4}main[data-page=train] .station.friendly{min-height:max(140px,calc((100dvh - 450px)/2))}
-main>section>.pano.major:first-child{min-height:128px}main .banner.photo.banner:first-child{aspect-ratio:auto;height:min(25dvh,230px)}main .banner.photo.debut.banner:first-child:before{background-position:0 88%}
+main>section>.pano.major:first-child,.panel96>.pano.major:first-child{min-height:128px}main .banner.photo.banner:first-child{aspect-ratio:auto;height:min(25dvh,230px)}main .banner.photo.debut.banner:first-child:before{background-position:0 88%}
 main.trials>section{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}main.trials>section>*{grid-column:1/-1;margin-block:0!important}main.trials>section>.station{grid-column:auto;min-height:96px}main.trials>section>.station:nth-child(odd of .station):last-of-type{grid-column:1/-1}
 .sky361{padding:20px 22px 34px}.sky361.big39{padding-top:52px}.facts361{margin-bottom:0}
 .ties33.ties33{grid-template-columns:repeat(4,1fr)}.room38>.mate38{grid-column:span 2}.room38.room38>.mate38:nth-of-type(n+4){grid-column:span 3}.choose61 .dares43{grid-template-columns:repeat(3,1fr)}.choose61 .dare43:last-child:nth-child(odd){grid-column:auto}
@@ -16946,7 +16955,7 @@ Na 100 pkt|At 100 pts
 Zdobywasz przy 100 pkt. Trzymasz, dopóki relacja nie spadnie poniżej 90 pkt.|You win it at 100 pts. You keep it until the bond falls below 90 pts.
 Każda relacja w klubie ma jedną premię.|Every bond at the club has one premium.
 Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.|The coach gives better training, the team more accurate teammates, the fans morale after a home match and the sponsors higher payments.
-Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Life tab: for all your loved ones and for the whole dressing room.
+Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.|Two more premiums wait in the Private part: for all your loved ones and for the whole dressing room.
 Jak działają premie za 100 pkt?|How do the premiums for 100 pts work?
 Premia aktywna. Trzymasz ją, dopóki nikt nie spadnie poniżej 90 pkt.|Premium active. You keep it until anyone falls below 90 pts.
 Zdobywasz, gdy wszyscy mają 100 pkt. Trzymasz, dopóki nikt nie spadnie poniżej 90 pkt.|You win it when everyone has 100 pts. You keep it until anyone falls below 90 pts.
@@ -17024,6 +17033,7 @@ Przy remisie w dwumeczu decydują bramki na wyjeździe, a potem od razu rzuty ka
 Awans dzięki bramkom na wyjeździe|Through on away goals
 Letni Puchar Dwóch Lig|Two Leagues Summer Cup
 Puchar Kanady|Canada Cup
+Prywatne|Private
 `
 
 return {words44}
@@ -24325,7 +24335,7 @@ Con 100 pts
 La ganas con 100 pts. La conservas hasta que la relación baje de 90 pts.
 Cada relación en el club tiene una prima.
 El entrenador da mejor entrenamiento, el equipo compañeros más precisos, la afición moral tras jugar en casa y los patrocinadores pagos más altos.
-Otras dos primas esperan en la pestaña Ocio: por todos los tuyos y por todo el vestuario.
+Otras dos primas esperan en la sección Privado: por todos los tuyos y por todo el vestuario.
 ¿Cómo funcionan las primas por 100 pts?
 Prima activa. La conservas hasta que alguien baje de 90 pts.
 La ganas cuando todos tienen 100 pts. La conservas hasta que alguien baje de 90 pts.
@@ -24403,6 +24413,7 @@ Si la eliminatoria termina igualada, deciden los goles de visitante y luego dire
 Clasificado por los goles de visitante
 Copa de Verano de las Dos Ligas
 Copa de Canadá
+Privado
 `,
 more:String.raw`{#}. miejsce|Puesto {1}
 {#}. miejsce, {}|Puesto {1}, {2}
@@ -31742,7 +31753,7 @@ Com 100 pts
 Você ganha com 100 pts. Mantém até a relação cair abaixo de 90 pts.
 Cada relação no clube tem um prêmio.
 O treinador dá treino melhor, o time companheiros mais precisos, a torcida moral após jogo em casa e os patrocinadores pagamentos maiores.
-Mais dois prêmios esperam na aba Pessoal: por todos os seus e por todo o vestiário.
+Mais dois prêmios esperam na seção Pessoal: por todos os seus e por todo o vestiário.
 Como funcionam os prêmios por 100 pts?
 Prêmio ativo. Você mantém até alguém cair abaixo de 90 pts.
 Você ganha quando todos têm 100 pts. Mantém até alguém cair abaixo de 90 pts.
@@ -31820,6 +31831,7 @@ Empate no placar agregado é decidido pelos gols fora de casa e depois direto no
 Classificado pelos gols fora de casa
 Copa de Verão das Duas Ligas
 Copa do Canadá
+Pessoal
 `,
 more:String.raw`{#}. miejsce|{1o} lugar
 {#}. miejsce, {}|{1o} lugar, {2}
@@ -39154,7 +39166,7 @@ Bei 100 Pkt
 Du holst ihn bei 100 Pkt. Du behältst ihn, bis die Beziehung unter 90 Pkt fällt.
 Jede Beziehung im Verein hat einen Bonus.
 Der Trainer bringt besseres Training, die Mannschaft genauere Mitspieler, die Fans Moral nach Heimspielen und die Sponsoren höhere Zahlungen.
-Zwei weitere Boni warten im Reiter Privat: für alle deine Liebsten und für die ganze Kabine.
+Zwei weitere Boni warten im Bereich Privat: für alle deine Liebsten und für die ganze Kabine.
 Wie funktionieren die Boni für 100 Pkt?
 Bonus aktiv. Du behältst ihn, bis jemand unter 90 Pkt fällt.
 Du holst ihn, wenn alle 100 Pkt haben. Du behältst ihn, bis jemand unter 90 Pkt fällt.
@@ -39232,6 +39244,7 @@ Bei Gleichstand nach Hin- und Rückspiel entscheiden die Auswärtstore, danach s
 Weiter dank der Auswärtstore
 Sommerpokal der zwei Ligen
 Kanada-Pokal
+Privat
 `,
 more:String.raw`{#}. miejsce|Platz {1}
 {#}. miejsce, {}|Platz {1}, {2}
@@ -46579,7 +46592,7 @@ Tout le vestiaire
 Tu la gagnes à 100 pts. Tu la gardes tant que la relation ne passe pas sous 90 pts.
 Chaque relation au club a une prime.
 L'entraîneur offre un meilleur entraînement, l'équipe des coéquipiers plus précis, les supporters du moral après un match à domicile et les sponsors de meilleurs versements.
-Deux autres primes t'attendent dans l'onglet Privé : pour tous tes proches et pour tout le vestiaire.
+Deux autres primes t'attendent dans la partie Privé : pour tous tes proches et pour tout le vestiaire.
 Comment marchent les primes à 100 pts ?
 Prime active. Tu la gardes tant que personne ne passe sous 90 pts.
 Tu la gagnes quand tous ont 100 pts. Tu la gardes tant que personne ne passe sous 90 pts.
@@ -46657,6 +46670,7 @@ En cas d'égalité sur les deux matchs, les buts à l'extérieur départagent, p
 Qualifié grâce aux buts à l'extérieur
 Coupe d'été des deux ligues
 Coupe du Canada
+Privé
 `,
 more:String.raw`{#}. miejsce|{1a} place
 {#}. miejsce, {}|{1a} place, {2}
@@ -54012,7 +54026,7 @@ A 100 pt
 Lo ottieni a 100 pt. Lo tieni finché il rapporto non scende sotto 90 pt.
 Ogni rapporto nel club ha un premio.
 L'allenatore dà un allenamento migliore, la squadra compagni più precisi, i tifosi morale dopo le gare in casa e gli sponsor compensi più alti.
-Altri due premi ti aspettano nella scheda Svago: per tutti i tuoi cari e per tutto lo spogliatoio.
+Altri due premi ti aspettano nella sezione Privato: per tutti i tuoi cari e per tutto lo spogliatoio.
 Come funzionano i premi per 100 pt?
 Premio attivo. Lo tieni finché nessuno scende sotto 90 pt.
 Lo ottieni quando tutti hanno 100 pt. Lo tieni finché nessuno scende sotto 90 pt.
@@ -54090,6 +54104,7 @@ In caso di parità nel doppio confronto decidono i gol in trasferta, poi subito 
 Passa il turno per i gol in trasferta
 Coppa estiva delle due leghe
 Coppa del Canada
+Privato
 `,
 more:String.raw`{#}. miejsce|{1o} posto
 {#}. miejsce, {}|{1o} posto, {2}
@@ -61425,7 +61440,7 @@ Op 100 ptn
 Je verdient hem bij 100 ptn. Je houdt hem tot de band onder 90 ptn zakt.
 Elke band bij de club heeft één bonus.
 De trainer geeft betere training, het team nauwkeurigere ploeggenoten, de fans moraal na een thuiswedstrijd en de sponsors hogere betalingen.
-Nog twee bonussen wachten in het tabblad Leven: voor al je dierbaren en voor de hele kleedkamer.
+Nog twee bonussen wachten in het deel Privé: voor al je dierbaren en voor de hele kleedkamer.
 Hoe werken de bonussen voor 100 ptn?
 Bonus actief. Je houdt hem tot iemand onder 90 ptn zakt.
 Je verdient hem als iedereen 100 ptn heeft. Je houdt hem tot iemand onder 90 ptn zakt.
@@ -61503,6 +61518,7 @@ Bij een gelijke stand over twee wedstrijden beslissen de uitdoelpunten, daarna m
 Door dankzij uitdoelpunten
 Zomerbeker van de twee competities
 Canadese beker
+Privé
 `,
 more:String.raw`{#}. miejsce|{1o} plaats
 {#}. miejsce, {}|{1o} plaats, {2}
@@ -68910,7 +68926,7 @@ Bütün soyunma odası
 100 puanda kazanırsın. İlişki 90 puanın altına düşene kadar sende kalır.
 Kulüpteki her ilişkinin bir primi var.
 Teknik direktör daha iyi antrenman, takım daha isabetli arkadaşlar, taraftar iç saha maçından sonra moral, sponsorlar daha yüksek ödeme verir.
-İki prim daha Yaşam sekmesinde: bütün yakınların ve bütün soyunma odası için.
+İki prim daha Özel bölümünde: bütün yakınların ve bütün soyunma odası için.
 100 puan primleri nasıl çalışır?
 Prim aktif. Biri 90 puanın altına düşene kadar sende kalır.
 Herkes 100 puandayken kazanırsın. Biri 90 puanın altına düşene kadar sende kalır.
@@ -68988,6 +69004,7 @@ Bu sefer olmadı
 Deplasman golleriyle tur atladı
 İki Lig Yaz Kupası
 Kanada Kupası
+Özel
 `,
 more:String.raw`{#}. miejsce|{1}. sıra
 {#}. miejsce, {}|{1}. sıra, {2}
@@ -76494,7 +76511,7 @@ Di 100 poin
 Kamu meraihnya di 100 poin. Bonus bertahan sampai hubungan turun di bawah 90 poin.
 Setiap hubungan di klub punya satu bonus.
 Pelatih memberi latihan lebih baik, tim rekan yang lebih akurat, suporter semangat setelah laga kandang, dan sponsor bayaran lebih tinggi.
-Dua bonus lagi menunggu di tab Hidup: untuk semua orang terdekat dan seluruh ruang ganti.
+Dua bonus lagi menunggu di bagian Pribadi: untuk semua orang terdekat dan seluruh ruang ganti.
 Bagaimana cara kerja bonus 100 poin?
 Bonus aktif. Bertahan sampai ada yang turun di bawah 90 poin.
 Kamu meraihnya saat semua punya 100 poin. Bertahan sampai ada yang turun di bawah 90 poin.
@@ -76572,6 +76589,7 @@ Jika agregat imbang, gol tandang yang menentukan, lalu langsung adu penalti. Per
 Lolos berkat gol tandang
 Piala Musim Panas Dua Liga
 Piala Kanada
+Pribadi
 `,
 more:String.raw`{#}. miejsce|Peringkat {1}
 {#}. miejsce, {}|Peringkat {1}, {2}
@@ -76800,7 +76818,7 @@ const grammar78={
   day:(d,m,y,full)=>full?d+' de '+m+(y?' de '+y:''):d+' '+m+(y?' '+y:''),
   rounds:rounds('Semifinal','Quartas de final','Oitavas de final','16 avos de final','32 avos de final','Primeira fase'),
   side:'CF',table:{M:'J',Z:'V',R:'E',P:'D',CK:'JSG'}}),
- de:make({locale:'de-DE',million:'Mio.',quote:['„','“'],life:'Lifestyle',nth:n=>n+'.',
+ de:make({locale:'de-DE',million:'Mio.',quote:['„','“'],life:'Leben',nth:n=>n+'.',
   names:months('Januar Februar März April Mai Juni Juli August September Oktober November Dezember','Jan. Feb. März Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez.'),
   day:(d,m,y)=>d+'. '+m+(y?' '+y:''),
   rounds:rounds('Halbfinale','Viertelfinale','Achtelfinale','Sechzehntelfinale','2. Runde','1. Runde'),
@@ -77004,7 +77022,7 @@ function keep44(name){
  for(const w of name.split(/\s+/))names.add(w)
  cache.clear();cache.set(name,name)
 }
-const life78=()=>grammar78[state.lang]?.life||'Styl życia'
+const life78=()=>grammar78[state.lang]?.life||'Życie'
 const drill82=()=>grammar78[state.lang]?.drill||'Trening'
 function set44(lang,coin,miss){
  state.lang=lang;state.coin=coins44[coin]?coin:'PLN';state.miss=miss||null
@@ -87327,20 +87345,33 @@ function star63(){
 }
 const say86='<small class="say86">Nowe</small>',tag86='<mark class="tag68">Nowe</mark>'
 let at86=null
-function enter86(){
-  const was=at86?.page===page&&at86.c===c?at86:null,now=look86(c,page),lists=['joys']
-  const more=page==='shop'?now.shop:lists.some(k=>now[k].length)
+function enter86(here=page){
+  const was=at86?.page===here&&at86.c===c?at86:null,now=look86(c,here),lists=['joys']
+  const more=here==='shop'?now.shop:lists.some(k=>now[k].length)
   if(was){for(const k of lists)now[k]=[...new Set([...was.new[k],...now[k]])];now.shop||=was.new.shop}
   // v91: a celebration is chosen under the look.
-  at86={page,c,new:now,part:!more?was?.part||[]:page==='shop'?['majatek']:now.joys.length?['wyglad']:[]}
+  at86={page:here,c,new:now,part:!more?was?.part||[]:here==='shop'?['majatek']:now.joys.length?['wyglad']:[]}
   if(more||!was)save()
 }
+const lifeParts96=[['relacje','Relacje'],['zycie','Prywatne'],['styl','Styl życia']]
+const lifePart96=()=>{const p=read('ot.life96');return lifeParts96.some(([id])=>id===p)?p:'styl'}
+function keepLife96(id){try{store().setItem('ot.life96',JSON.stringify(id))}catch{unavailable=true}}
+const lifeWaits96=c=>({relacje:false,zycie:false,styl:dot86(c,'shop')})
+function lifePage96(){
+  const now=lifePart96(),hot=lifeWaits96(c)
+  const bar='<div class="life96" role="tablist" aria-label="'+life78()+'">'+lifeParts96.map(([id,name])=>'<button type="button" role="tab" id="tab96'+id+'" data-id="life96'+id+'" data-life="'+id+'" aria-controls="panel96" aria-selected="'+(id===now)+'" tabindex="'+(id===now?0:-1)+'" class="'+(id===now?'on96':'')+(hot[id]&&id!==now?' dot86':'')+'"><span>'+name+'</span>'+(hot[id]&&id!==now?say86:'')+'</button>').join('')+'</div>'
+  let body
+  if(now==='styl'){enter86('shop');body=panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)}
+  else{enter86('life');body=now==='relacje'?chapter33(['relacje','','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()]):chapter33(['zycie','','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()])}
+  return bar+'<div id="panel96" role="tabpanel" aria-labelledby="tab96'+now+'" class="panel96 in96'+now+'">'+body+'</div>'
+}
+function openLife96(id){keepLife96(id);page='shop';save();draw()}
 const news40=()=>!!c?.world?.saga40?.show&&c.stage==='hub'
 function nav(){
   if(c?.club==null||c.stage==='report'||news40())return ''
   return '<nav aria-label="Menu gry">'+['Klub',drill82(),'Graj',life78(),'Profil'].map((s,i)=>{
     const id=['club','train','home','shop','profile'][i]
-    const lit=i?dot86(c,id):offers43(c).length>0
+    const lit=!i?offers43(c).length>0:id==='shop'?Object.values(lifeWaits96(c)).some(Boolean):dot86(c,id)
     return btn(id,icon([0,1,2,4,3][i])+s+(lit?say86:''),((page==='league'?'club':page)===id?'active':'')+(lit?' dot43':''))
   }).join('')+'</nav>'
 }
@@ -87740,7 +87771,7 @@ function ties33(){
     const p=peaks.find(x=>x.tie===i)
     return '<div class="friendly offerPic relations shot'+i+(p?.on?' on96':'')+'"><strong>'+s+'</strong><b>'+c.ties[i]+' / 100</b>'+meter(c.ties[i])+
       (p?'<span class="peak96"><small>'+(p.on?'Premia aktywna':'Premia przy 100 pkt')+'</small>'+p.gives+'</span>':'')+'</div>'
-  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w zakładce Życie: za komplet bliskich i za komplet kolegów z szatni.'):'')
+  }).join('')+'</div>'+(peaks.length?guide('Jak działają premie za 100 pkt?','Każda relacja w klubie ma jedną premię. '+rule96+' Trener daje lepszy trening, drużyna celniejszych partnerów, kibice morale po meczu u siebie, a sponsorzy wyższe wypłaty.<br><br>Dwie kolejne premie czekają w części Prywatne: za komplet bliskich i za komplet kolegów z szatni.'):'')
 }
 function set96(id){
   const p=c.world&&view96(c).find(x=>x.id===id)
@@ -87761,8 +87792,6 @@ function clubPage33(){
     ['umowa','Umowa','Kontrakt i transfer',w?cashLabel(c.salary)+' za mecz · umowa do końca '+seasonLabel((w.until??c.season+1)-1):'',w?contract33():''],
     ['rola','Rola','Twoja rola w klubie','Skład, opaska kapitana i stałe fragmenty',rolePanel()],
     ['kadra','Kadra','Twoja rola w reprezentacji',w?team(w.nation)+' · występy '+w.caps+' · stadion '+seats(w33):'',w?nationalPanel(w):''],
-    ['relacje','Relacje','Morale i relacje','Jak się czujesz i kto w ciebie wierzy',moralePanel95()+ties33()+coachPanel40()+trust64()],
-    ['zycie','Życie','Życie prywatne','Wolny wieczór: bliscy, drużyna albo nauka',privatePanel()],
     ['finanse','Finanse','Finanse','Wpływy, wydatki i twój pierwszy klub',ledger()+(w?homePanel35(c):'')]
   ].filter(x=>x[4])
   const hero=panorama('klub',w?team(w.me):clubs[c.club],'Twój klub · '+seasonLabel(c.season),'major',clubDetails28())
@@ -88364,11 +88393,11 @@ function ringPage50(){
   const s=c.rondo50,players=ring50(c)
   if(!ring){
     const r=s?.last
-    return panorama('podania-w-kole',r.score+' / '+rounds50.length,'Podania w kole','major')+'<div class="ringEnd50"><strong>'+who50.find(x=>x[0]===r.k)[1]+' +'+r.gain+'</strong><p>'+['Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.','Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.','Dwie serie. Zaczyna to przypominać futbol.','Trzy serie. Ktoś z trybun zagwizdał z podziwu.','Cztery serie. Kapitan pyta, czy masz oczy z tyłu głowy.','Komplet! Piłkę niesiesz do domu, a reszta zbiera pachołki.'][r.score]+'</p></div>'+btn('ringBack','Wróć do klubu','primary')
+    return panorama('podania-w-kole',r.score+' / '+rounds50.length,'Podania w kole','major')+'<div class="ringEnd50"><strong>'+who50.find(x=>x[0]===r.k)[1]+' +'+r.gain+'</strong><p>'+['Piłka uciekła już w pierwszej serii. Trener udaje, że patrzył w telefon.','Jedna seria za tobą. Koledzy proszą o powtórkę bez świadków.','Dwie serie. Zaczyna to przypominać futbol.','Trzy serie. Ktoś z trybun zagwizdał z podziwu.','Cztery serie. Kapitan pyta, czy masz oczy z tyłu głowy.','Komplet! Piłkę niesiesz do domu, a reszta zbiera pachołki.'][r.score]+'</p></div>'+btn('ringBack','Wróć','primary')
   }
   if(ring.pick)return panorama('podania-w-kole','Podania w kole','Minigra · pół minuty','major')+
     '<div class="pick64"><h2>Z kim budujesz zaufanie?</h2><p>Pięciu kolegów poda piłkę. Zapamiętaj kolejność i powtórz ją. Każda udana seria jest dłuższa i daje więcej.</p>'+
-    who50.map(([k,name,text])=>{const why=shut50(c,k);return btn('ring50x'+k,'<strong>'+name+'</strong><b>'+c.ties[k]+' / 100</b>'+meter(c.ties[k])+'<span>'+(why||'Do zdobycia +'+gains50[0]+' do +'+gains50.at(-1))+'</span><small>'+text+'</small>','',!!why)}).join('')+'</div>'+btn('ringBack','Wróć do klubu')
+    who50.map(([k,name,text])=>{const why=shut50(c,k);return btn('ring50x'+k,'<strong>'+name+'</strong><b>'+c.ties[k]+' / 100</b>'+meter(c.ties[k])+'<span>'+(why||'Do zdobycia +'+gains50[0]+' do +'+gains50.at(-1))+'</span><small>'+text+'</small>','',!!why)}).join('')+'</div>'+btn('ringBack','Wróć')
   const total=rounds50[ring.round]
   return '<div class="ringPlay50"><div class="ringHead50"><small>Seria '+(ring.round+1)+' / '+rounds50.length+'</small><strong role="status">'+(ring.show?'Patrz':'Twoja kolej')+'</strong><span>'+(ring.show?'Podania do zapamiętania: '+total:ring.at+' / '+total)+'</span></div>'+
     '<div class="ringField50"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#d9f7ff55" stroke-width=".7" stroke-dasharray="2 2"/><path id="pass50" fill="none" stroke="#cbff64" stroke-width="1.6" stroke-linecap="round"/></svg>'+
@@ -88841,8 +88870,7 @@ function content(){
   if(page==='contract'&&c.world)return contractPage()
   if(page==='league')return c.world?boards():clubTabs()+table()+schedule()
   if(page==='profile')return profile63()
-  if(page==='shop')enter86()
-  if(page==='shop')return panorama(37,'Styl życia','Kupione '+have93(c)+' / '+all93(c)+' · '+part68(c)+'%','major')+chapters33('Działy stylu życia',life64(),at86.part)
+  if(page==='shop')return lifePage96()
   if(page==='club')return clubPage33()
   if(page==='ring')return ringPage50()
   return trainingRoom(false)
@@ -89033,7 +89061,29 @@ function draw(){
   page44?.now()
   columns65(root)
   bar33()
+  keysLife96()
   scrollTo(0,0)
+}
+function fitLife96(bar){
+  if(!bar.isConnected)return
+  for(const b of bar.children){
+    const t=b.firstElementChild
+    b.classList.remove('two96');b.style.fontSize=''
+    let size=parseFloat(getComputedStyle(b).fontSize)
+    while(t.scrollWidth>t.clientWidth+.5&&size>12){size-=.5;b.style.fontSize=size+'px'}
+    if(t.scrollWidth>t.clientWidth+.5)b.classList.add('two96')
+  }
+}
+addEventListener('resize',()=>{const bar=root.querySelector('.life96');if(bar)fitLife96(bar)})
+function keysLife96(){
+  const bar=root.querySelector('.life96')
+  if(!bar)return
+  fitLife96(bar);document.fonts?.ready.then(()=>fitLife96(bar))
+  bar.onkeydown=e=>{
+    const tabs=[...bar.children],i=tabs.indexOf(document.activeElement),to={ArrowLeft:i-1,ArrowRight:i+1}[e.key]
+    if(i<0||to==null)return
+    e.preventDefault();tabs[(to+tabs.length)%tabs.length].click()
+  }
 }
 const news95=[],stay95=6000
 let now95=null
@@ -89235,7 +89285,8 @@ root.onclick=e=>{
     page='ring';ring={pick:true};draw();scrollTo(0,0)
     return
   }
-  else if(id==='ringBack'){page='club';draw();root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+  else if(id==='ringBack'){openLife96('relacje');root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+  else if(id.startsWith('life96')){const to=id.slice(6);if(!lifeParts96.some(([k])=>k===to))return;openLife96(to);root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});return}
   else if(id.startsWith('role48x')){
     if(n===roles48.indexOf(c.role))return
     const box=sheet('Zmienić pozycję?','<p>Od następnego meczu grasz jako '+roles48[n].toLowerCase()+'. Kolejna zmiana dopiero w następnym sezonie.</p><button class="primary">Zmieniam pozycję</button><button>Wróć</button>',e.target)
@@ -89442,7 +89493,7 @@ root.onclick=e=>{
   else if(id.startsWith('private')){const y=stay65();timeTogether(c,n);collect(c);save();draw();y();return}
   else if(id.startsWith('gauge67')){
     const g=gauges67(c).find(g=>'gauge67'+g.id===id);if(!g)return
-    page=g.part==='majatek'?'shop':'club';save();draw();root.querySelector('#part-'+g.part)?.scrollIntoView({block:'start'})
+    openLife96(g.part==='majatek'?'styl':g.part);root.querySelector('#part-'+g.part)?.scrollIntoView({block:'start'})
     return
   }
   else if(id==='todo51xnews87'){
@@ -89452,6 +89503,8 @@ root.onclick=e=>{
   }
   else if(id.startsWith('todo51x')){
     const x=[...todo51(c),...wait62(c)].find(x=>x.id===id.slice(7)),to=x?.go
+    if(to==='ring'||to==='life'){openLife96(to==='ring'?'relacje':'zycie');if(to==='ring')root.querySelector('#ufnosc64')?.scrollIntoView({block:'start'});return}
+    if(to==='shop')keepLife96('styl')
     page=['train','contract','shop'].includes(to)?to:'club';save();draw()
     if(x?.at){
       const it=root.querySelector('[data-id='+x.at+']'),card=it?.closest('.product'),rail=card?.closest('.rail')
@@ -89460,7 +89513,6 @@ root.onclick=e=>{
       return
     }
     if(page!=='club'){scrollTo(0,0);if(to==='contract')root.querySelector('[data-id=talkOpen]')?.scrollIntoView({block:'center'})}
-    else root.querySelector({ring:'#ufnosc64',life:'#part-zycie'}[to])?.scrollIntoView({block:'start'})
     return
   }
   else if(id.startsWith('buy')){
