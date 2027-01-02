@@ -1,0 +1,637 @@
+{
+ "country": "Korea Południowa",
+ "code": "KR",
+ "real": {
+  "levels": "Od 2027: poziom 1 ma 14 klubów i 39 kolejek (trzy rundy), bez podziału tabeli; poziom 2 ma 15 klubów, a jego układ ma być dopiero ustalony. Zasad spadku na 2027 nie znaleziono. W 2026: poziom 1 miał 12 klubów (33 kolejki plus 5 po podziale tabeli na pół), poziom 2 miał 17, poziom 3 ma 14. Po sezonie 2026 awansowały trzy kluby: dwa z Suwon i jeden z Daegu, a drużyna wojskowa z Gimcheon spadła z mocy umowy. Między poziomem 2 i 3 możliwy jest od 2026 jeden mecz ostatniej drużyny poziomu 2 ze zwycięzcą poziomu 3, ale tylko gdy ma on licencję; w 2026 nikt jej nie dostał, więc wymiany nie było.",
+  "season": "koniec lutego – początek grudnia (poziom 3: marzec – listopad), wiosna–jesień w jednym roku",
+  "cup": "Puchar Korei dla klubów zawodowych i amatorskich; od edycji 2026/27 grany jesień–wiosna (pierwsze rundy latem 2026, finał w 2027), zwycięzca gra w pucharach kontynentu. Drugi puchar: jednomeczowy Superpuchar na początku sezonu. Pucharu ligi nie ma.",
+  "sources": [
+   {
+    "title": "The Korea Times: poziom 1 powiększa się o dwa kluby w 2027",
+    "url": "https://www.koreatimes.co.kr/amp/sports/20251201/top-football-league-to-add-2-clubs-in-2027"
+   },
+   {
+    "title": "K League United: zasady awansu i spadku 2026",
+    "url": "https://www.kleagueunited.com/2026/02/explained-k-league-promotion-and.html"
+   },
+   {
+    "title": "K League United: baraż między poziomem 2 i 3",
+    "url": "https://www.kleagueunited.com/2026/01/news-relegation-and-relegation-between.html"
+   },
+   {
+    "title": "Star News: poziom 3 w 2026 ma 14 drużyn, poziom 4 ma 13",
+    "url": "https://www.starnewskorea.com/en/sports/2026/01/27/2026012716020299894"
+   },
+   {
+    "title": "OSEN: związek przebudowuje awanse i spadki od poziomu 2 do 4",
+    "url": "https://osen.co.kr/article/G1112735185"
+   },
+   {
+    "title": "Wikipedia: 2026 in South Korean football",
+    "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_football"
+   },
+   {
+    "title": "The Korea Times: FC Seoul mistrzem 2026",
+    "url": "https://www.koreatimes.co.kr/sports/20261024/fc-seoul-crowned-k-league-1-champions"
+   },
+   {
+    "title": "The Korea Times: baraż o poziom 1, grudzień 2026",
+    "url": "https://www.koreatimes.co.kr/sports/20261212/gwangju-fc-staying-put-in-k-league-1-for-27-after-winning-playoffs"
+   },
+   {
+    "title": "K League United: Puchar Korei przechodzi na jesień–wiosnę",
+    "url": "https://www.kleagueunited.com/2025/12/news-korea-cup-to-switch-to.html"
+   },
+   {
+    "title": "Wikipedia: 2026 K League 2",
+    "url": "https://en.wikipedia.org/wiki/2026_K_League_2"
+   },
+   {
+    "title": "Wikitree: 14 klubów poziomu 1 na 2027, powrót wielkich derbów",
+    "url": "https://www.wikitree.co.kr/articles/1182889"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Koreańska 1",
+   "groups": 1,
+   "teams": 14,
+   "rounds": 39,
+   "rules": "Trzy rundy każdy z każdym, 39 kolejek, bez podziału tabeli. Mistrzem jest pierwsza drużyna tabeli. Ostatnia drużyna spada, przedostatnia (13.) gra dwumecz ze zwycięzcą baraży poziomu 2.",
+   "up": 0,
+   "down": 1,
+   "barrage": {
+    "up": [],
+    "down": [
+     13
+    ],
+    "legs": 2,
+    "opis": "13. drużyna gra dwumecz o utrzymanie ze zwycięzcą baraży poziomu 2."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Koreańska 2",
+   "groups": 1,
+   "teams": 14,
+   "rounds": 26,
+   "rules": "Mecz i rewanż, 26 kolejek. Pierwsza drużyna awansuje, miejsca 2–5 grają baraże o dwumecz z przedostatnią drużyną poziomu 1. Ostatnia drużyna spada.",
+   "up": 1,
+   "down": 1,
+   "barrage": {
+    "up": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "down": [],
+    "legs": 1,
+    "challenge": 1,
+    "opis": "Miejsca 2–5 grają pojedyncze mecze. Zwycięzca gra dwumecz z 13. drużyną poziomu 1."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Koreańska 3",
+   "groups": 1,
+   "teams": 14,
+   "rounds": 26,
+   "rules": "Mecz i rewanż, 26 kolejek. Pierwsza drużyna awansuje; rezerwy nie mogą awansować, wtedy wchodzi następna drużyna. W grze nikt nie spada niżej.",
+   "up": 1,
+   "down": 0,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 3,
+ "pay": 1,
+ "crowd": 1,
+ "pause": null,
+ "cup": {
+  "out": [
+   "Jeonju Hanok II"
+  ],
+  "final": {
+   "city": "Seul",
+   "seats": 66704,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Goyang",
+   "seats": 41311,
+   "for": [
+    "Seoul Namsan"
+   ],
+   "local": []
+  },
+  "second": null
+ },
+ "noEurope": [
+  "Jeonju Hanok II"
+ ],
+ "derby": [
+  [
+   "Seoul Namsan",
+   "Suwon Gwanggyosan",
+   "klasyk"
+  ],
+  [
+   "Ulsan Taehwagang",
+   "Pohang Homigot",
+   "region"
+  ],
+  [
+   "Suwon Gwanggyosan",
+   "Suwon Galbi",
+   "miasto"
+  ],
+  [
+   "Seoul Namsan",
+   "Seoul Hangang",
+   "miasto"
+  ],
+  [
+   "Seoul Namsan",
+   "Incheon Budu",
+   "region"
+  ],
+  [
+   "Seoul Namsan",
+   "Anyang Surisan",
+   "region"
+  ],
+  [
+   "Suwon Gwanggyosan",
+   "Anyang Surisan",
+   "region"
+  ],
+  [
+   "Jeonju Hanok",
+   "Gwangju Yehyang",
+   "region"
+  ]
+ ],
+ "uwagi": "Układ i skład poziomów 1 i 2 według 2027 roku: 14 klubów i 39 kolejek na poziomie 1. Poziom 3 ma skład z 2026, bo listy na 2027 nie udało się znaleźć. Poziom 2 ma 14 klubów zamiast 15, bo gra potrzebuje liczby parzystej: pominięty jest klub z Ansan. Zasady spadku i baraży na 2027 nie są znane; w grze spada jedna drużyna, a druga gra baraż. Stały awans z poziomu 3 na 2 jest zmyślony: naprawdę zależy od licencji i w 2026 go nie było. Naprawdę liga gra od końca lutego do początku grudnia; w grze sezon trwa od sierpnia do maja, jak wszędzie, więc zimą gra się na mrozie. Rezerwy (tylko Jeonju Hanok II) nie grają w pucharze kraju; to nasza wspólna zasada, przepisu nie znaleziono. Gdy w finale pucharu jest gospodarz stadionu (Seoul Namsan), gra przenosi mecz do Goyang; to też nasza zasada. Superpucharu w grze nie ma. Limitów obcokrajowców gra nie pokazuje. Zmyślone są wszystkie nazwy klubów i stadionów. Klub z Gimcheon to naprawdę drużyna wojskowa; w grze jest zwykłym klubem miejskim, bez motywu wojska.",
+ "clubs": [
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Seoul Namsan",
+   "a": "#B5121B",
+   "b": "#111111",
+   "p": 76,
+   "s": 66704,
+   "st": "Namsan Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Daejeon Gapcheon",
+   "a": "#009178",
+   "b": "#7A1E4B",
+   "p": 75,
+   "s": 40903,
+   "st": "Gapcheon Mulbit Gyeonggijang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Jeonju Hanok",
+   "a": "#0A6B3B",
+   "b": "#F5D000",
+   "p": 74,
+   "s": 42477,
+   "st": "Hanok Gyeonggijang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Ulsan Taehwagang",
+   "a": "#1A3FA0",
+   "b": "#F7C600",
+   "p": 73,
+   "s": 44102,
+   "st": "Taehwagang Daesup Gyeonggijang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Gangwon Seorak",
+   "a": "#F26522",
+   "b": "#0E3B2E",
+   "p": 71,
+   "s": 22333,
+   "st": "Seorak Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Pohang Homigot",
+   "a": "#D5001C",
+   "b": "#111111",
+   "p": 70,
+   "s": 17443,
+   "st": "Homigot Haemaji Chukgujang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Incheon Budu",
+   "a": "#0E4DA4",
+   "b": "#111111",
+   "p": 68,
+   "s": 20891,
+   "st": "Budu Chukgujang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Anyang Surisan",
+   "a": "#4D2379",
+   "b": "#FFFFFF",
+   "p": 67,
+   "s": 17143,
+   "st": "Surisan Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Jeju Badang",
+   "a": "#EE4B1A",
+   "b": "#FFFFFF",
+   "p": 66,
+   "s": 29791,
+   "st": "Badang Gyeonggijang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Suwon Gwanggyosan",
+   "a": "#0A4EA2",
+   "b": "#D71920",
+   "p": 64,
+   "s": 44031,
+   "st": "Gwanggyosan Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Bucheon Manhwa",
+   "a": "#C4161C",
+   "b": "#FFFFFF",
+   "p": 63,
+   "s": 34456,
+   "st": "Manhwa Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Gwangju Yehyang",
+   "a": "#FFD200",
+   "b": "#C8102E",
+   "p": 62,
+   "s": 40245,
+   "st": "Yehyang Gyeonggijang"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Suwon Galbi",
+   "a": "#1B2D6B",
+   "b": "#E4002B",
+   "p": 62,
+   "s": 11808,
+   "st": "Galbi Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Daegu Seomun",
+   "a": "#5BB5E5",
+   "b": "#12224A",
+   "p": 61,
+   "s": 12419,
+   "st": "Seomun Chukgujang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Gimcheon Jadu",
+   "a": "#C41E2E",
+   "b": "#16254F",
+   "p": 57,
+   "s": 25000,
+   "st": "Jadukkot Gyeonggijang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Seoul Hangang",
+   "a": "#14224F",
+   "b": "#B8A06A",
+   "p": 55,
+   "s": 15511,
+   "st": "Hangang Mulgyeol Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Busan Jagalchi",
+   "a": "#D71A21",
+   "b": "#FFFFFF",
+   "p": 54,
+   "s": 12349,
+   "st": "Jagalchi Gyeonggijang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Hwaseong Jebudo",
+   "a": "#F26A1B",
+   "b": "#1C2B57",
+   "p": 52,
+   "s": 35270,
+   "st": "Jebudo Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Gwangyang Maehwa",
+   "a": "#FFD800",
+   "b": "#14224F",
+   "p": 52,
+   "s": 13496,
+   "st": "Maehwa Chukgujang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Seongnam Namhansan",
+   "a": "#111111",
+   "b": "#FFFFFF",
+   "p": 51,
+   "s": 16146,
+   "st": "Namhansan Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Gimpo Daemyeonghang",
+   "a": "#0C7B46",
+   "b": "#F2C230",
+   "p": 51,
+   "s": 5000,
+   "st": "Daemyeonghang Chukgujang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Changwon Beotkkot",
+   "a": "#C8102E",
+   "b": "#1A2756",
+   "p": 50,
+   "s": 15500,
+   "st": "Beotkkot Chukgujang"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Asan Oncheon",
+   "a": "#12439B",
+   "b": "#FFD23F",
+   "p": 49,
+   "s": 19283,
+   "st": "Oncheon Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Cheongju Garosu",
+   "a": "#0B2F6B",
+   "b": "#D9B25A",
+   "p": 49,
+   "s": 16280,
+   "st": "Garosu Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Cheonan Samgeori",
+   "a": "#3FA9DC",
+   "b": "#FFFFFF",
+   "p": 48,
+   "s": 26000,
+   "st": "Samgeori Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Yongin Minsok",
+   "a": "#A3123A",
+   "b": "#F2B233",
+   "p": 48,
+   "s": 37155,
+   "st": "Minsok Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Paju Chulpan",
+   "a": "#1E3A7A",
+   "b": "#8ED0F0",
+   "p": 47,
+   "s": 23000,
+   "st": "Chulpan Gyeonggijang",
+   "wx": "zima"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Gimhae Gayageum",
+   "a": "#9E1B32",
+   "b": "#E8D9B5",
+   "p": 46,
+   "s": 15066,
+   "st": "Gayageum Gyeonggijang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Siheung Gaetgol",
+   "a": "#1C6FB8",
+   "b": "#FFFFFF",
+   "p": 41,
+   "s": 2450,
+   "st": "Gaetgol Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Daejeon Kalguksu",
+   "a": "#1450A0",
+   "b": "#D71920",
+   "p": 40,
+   "s": 478,
+   "st": "Kalguksu Undongjang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Pocheon Hwagangseok",
+   "a": "#E4572E",
+   "b": "#2B2B2B",
+   "p": 40,
+   "s": 5964,
+   "st": "Hwagangseok Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Gyeongju Geumgwan",
+   "a": "#0066B3",
+   "b": "#F28C28",
+   "p": 39,
+   "s": 12199,
+   "st": "Geumgwan Undongjang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Busan Dongbaek",
+   "a": "#0072BC",
+   "b": "#E63946",
+   "p": 39,
+   "s": 12349,
+   "st": "Dongbaek Undongjang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Dangjin Juldarigi",
+   "a": "#0B5FA5",
+   "b": "#8CC63F",
+   "p": 38,
+   "s": 10000,
+   "st": "Juldarigi Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Gangneung Gyeongpo",
+   "a": "#F37021",
+   "b": "#14305E",
+   "p": 37,
+   "s": 22333,
+   "st": "Gyeongpo Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Chuncheon Dakgalbi",
+   "a": "#F58A1F",
+   "b": "#1D6B3A",
+   "p": 37,
+   "s": 20000,
+   "st": "Dakgalbi Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Changwon Gigye",
+   "a": "#D7182A",
+   "b": "#FFFFFF",
+   "p": 36,
+   "s": 15500,
+   "st": "Gigye Undongjang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Ulsan Onggi",
+   "a": "#1D3F8F",
+   "b": "#F2F2F2",
+   "p": 36,
+   "s": 19665,
+   "st": "Onggi Undongjang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Yeoju Dojagi",
+   "a": "#6A3D9A",
+   "b": "#FFFFFF",
+   "p": 35,
+   "s": 3000,
+   "st": "Dojagi Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Mokpo Gatbawi",
+   "a": "#C8102E",
+   "b": "#F5D547",
+   "p": 34,
+   "s": 5952,
+   "st": "Gatbawi Chukgujang"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Yangpyeong Dumulmeori",
+   "a": "#2E9E5B",
+   "b": "#FFFFFF",
+   "p": 33,
+   "s": 5608,
+   "st": "Dumulmeori Undongjang",
+   "wx": "zima"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Jeonju Hanok II",
+   "a": "#0A6B3B",
+   "b": "#F5D000",
+   "p": 32,
+   "s": 1000,
+   "st": "Hanok Bojo Gyeonggijang"
+  }
+ ]
+}

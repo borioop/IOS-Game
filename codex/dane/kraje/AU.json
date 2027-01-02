@@ -1,0 +1,768 @@
+{
+ "country": "Australia",
+ "code": "AU",
+ "real": {
+  "levels": "Poziom 1 (A-League Men 2026/27): 12 klubów, w tym dwa z Nowej Zelandii (Auckland i Wellington), 26 kolejek, potem faza finałowa o tytuł dla sześciu drużyn: dwie pierwsze czekają w półfinale, miejsca 3–6 grają o wejście (jeden mecz), półfinały są dwumeczami, a mistrza wyłania jeden wielki finał na boisku wyżej notowanego finalisty. Lider tabeli dostaje osobne trofeum i miejsce w pucharze Azji. Nie ma spadku ani awansu. Poziom 2 (Australian Championship 2026): 16 klubów (8 stałych i 8 mistrzów lig stanowych), cztery grupy po cztery, po dwa najlepsze grają o tytuł; nie ma awansu do A-League. Poziom 3 (National Premier Leagues 2026): osobne ligi stanów i regionów, razem 94 kluby (np. Nowa Południowa Walia 16, Wiktoria 14, Tasmania 10); mistrzowie lig grają potem na poziomie 2, spadki są tylko do niższych lig stanowych.",
+  "season": "poziom 1: 16 października 2026 – początek czerwca 2027; poziom 2: połowa października – połowa grudnia 2026; poziom 3: luty–wrzesień (Nowa Południowa Walia: 8 lutego – 13 września 2026)",
+  "cup": "Puchar Australii: 777 klubów w eliminacjach, od lipca 32 drużyny w głównej drabince, finał w październiku (w 2026 roku 10 października, w Melbourne, na boisku finalisty); kluby z Nowej Zelandii od 2026 roku w nim nie grają i nie mają też miejsc w pucharach Azji. Drugiego krajowego pucharu nie ma.",
+  "sources": [
+   {
+    "title": "2026–27 A-League Men",
+    "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men"
+   },
+   {
+    "title": "Australian Championship groups confirmed for 2026",
+    "url": "https://footballaustralia.com.au/news/australian-championship-groups-confirmed-2026"
+   },
+   {
+    "title": "Confirmed: The qualified clubs for the 2026 Australian Championship",
+    "url": "https://australianchampionship.com.au/news/confirmed-qualified-clubs-2026-australian-championship"
+   },
+   {
+    "title": "National Premier Leagues",
+    "url": "https://en.wikipedia.org/wiki/National_Premier_Leagues"
+   },
+   {
+    "title": "2026 National Premier Leagues NSW",
+    "url": "https://en.wikipedia.org/wiki/2026_National_Premier_Leagues_NSW"
+   },
+   {
+    "title": "2026 NPLM Victoria Season Preview",
+    "url": "https://footballvictoria.com.au/news/2026-nplm-victoria-season-preview"
+   },
+   {
+    "title": "NPL Tasmania expansion for 2026",
+    "url": "https://footballtasmania.com.au/news/mcdonalds-national-premier-leagues-npl-tasmania-expansion-2026-1"
+   },
+   {
+    "title": "2026 Australia Cup",
+    "url": "https://en.wikipedia.org/wiki/2026_Australia_Cup"
+   },
+   {
+    "title": "List of A-League Men stadiums",
+    "url": "https://en.wikipedia.org/wiki/List_of_A-League_Men_stadiums"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Australijska 1",
+   "groups": 1,
+   "teams": 12,
+   "rounds": 26,
+   "rules": "26 kolejek: każdy z każdym mecz i rewanż, do tego cztery dodatkowe kolejki. Potem sześć najlepszych drużyn gra o tytuł: miejsca 1–2 czekają w półfinale, miejsca 3–6 grają o wejście (jeden mecz), półfinały są dwumeczami, a mistrza wyłania jeden finał u wyżej notowanego finalisty. Lider tabeli dostaje osobne, mniejsze trofeum i miejsce w pucharze Azji. Gdy liderem jest klub z Nowej Zelandii, miejsce przechodzi na następny klub z Australii. Liga jest zamknięta: nikt nie spada i nikt nie awansuje.",
+   "up": 0,
+   "down": 0,
+   "barrage": null,
+   "closed": true,
+   "split": null,
+   "titles": 1,
+   "playoff": {
+    "teams": 6,
+    "rounds": [
+     {
+      "n": "Ćwierćfinał",
+      "legs": 1
+     },
+     {
+      "n": "Półfinał",
+      "legs": 2
+     },
+     {
+      "n": "Finał",
+      "legs": 1,
+      "neutral": false
+     }
+    ],
+    "bye": 2
+   },
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Australijska 2",
+   "groups": 1,
+   "teams": 16,
+   "rounds": 30,
+   "rules": "Mecz i rewanż, 30 kolejek. Do najwyższej ligi nikt nie awansuje, bo jest zamknięta; zawodnik, który wygra tę ligę, dostaje pewną ofertę z najwyższej. Dwie ostatnie drużyny spadają.",
+   "up": 0,
+   "down": 2,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Australijska 3",
+   "groups": 2,
+   "teams": 14,
+   "rounds": 26,
+   "rules": "Dwie grupy, mecz i rewanż, 26 kolejek: · 1 to wschód i północ (Nowa Południowa Walia, Canberra, Queensland), · 2 to południe i zachód (Wiktoria, Tasmania, Australia Południowa i Zachodnia). Zwycięzca każdej grupy awansuje. W grze nikt nie spada niżej.",
+   "up": 1,
+   "down": 0,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 4,
+ "pay": 1,
+ "crowd": 1,
+ "pause": null,
+ "cup": {
+  "out": [
+   "Auckland Pōhutukawa",
+   "Wellington Southerly"
+  ],
+  "final": {
+   "city": "Melbourne",
+   "seats": 30050,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Canberra",
+   "seats": 25011,
+   "for": [
+    "Melbourne Laneways",
+    "Melbourne Bluestone"
+   ],
+   "local": [
+    "Canberra Balloons"
+   ]
+  },
+  "second": null
+ },
+ "noEurope": [
+  "Auckland Pōhutukawa",
+  "Wellington Southerly"
+ ],
+ "derby": [
+  [
+   "Melbourne Bluestone",
+   "Sydney Jacarandas",
+   "klasyk"
+  ],
+  [
+   "Sydney Jacarandas",
+   "Parramatta Rivergums",
+   "miasto"
+  ],
+  [
+   "Melbourne Bluestone",
+   "Melbourne Laneways",
+   "miasto"
+  ],
+  [
+   "Newcastle Breakwater",
+   "Central Coast Pelicans",
+   "region"
+  ],
+  [
+   "Auckland Pōhutukawa",
+   "Wellington Southerly",
+   "region"
+  ],
+  [
+   "Adelaide Parklands",
+   "Melbourne Bluestone",
+   "region"
+  ],
+  [
+   "Albert Park Palms",
+   "Preston Tramworks",
+   "miasto"
+  ],
+  [
+   "Leichhardt Espresso",
+   "Canterbury Sugarworks",
+   "miasto"
+  ]
+ ],
+ "uwagi": "Poziom 1 ma prawdziwą liczbę klubów, kolejek i miasta oraz fazę finałową dla sześciu drużyn; pary czterech dodatkowych kolejek dobiera gra. Zmyślona jest całoroczna liga na poziomie 2: naprawdę to krótki turniej 16 klubów od października do grudnia. Zmyślona jest też wymiana drużyn między poziomami 2 i 3 oraz pewna oferta z najwyższej ligi za wygranie poziomu 2. Poziom 3 naprawdę to osiem oddzielnych lig stanowych i 94 kluby; w grze przycięte do dwóch grup po 14, z miastami i dzielnicami, w których są kluby tych lig (kilka przypisano do regionu, nie do konkretnego klubu). Wszystkie poziomy grają w jednym sezonie, choć naprawdę ligi stanowe grają w innych miesiącach. W pucharze kraju grają 54 kluby, bez Auckland i Wellington, tak jak naprawdę. Finał pucharu jest w grze zawsze w Melbourne (naprawdę u jednego z finalistów), a gdy gra w nim gospodarz stadionu (Melbourne Laneways albo Melbourne Bluestone), w Canberze. Limitów obcokrajowców gra nie pokazuje. Miejsca na poziomach 2 i 3 to w dużej części szacunki. Dwa kluby z Melbourne grają naprawdę na tym samym obiekcie, stąd ta sama liczba miejsc.",
+ "clubs": [
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Auckland Pōhutukawa",
+   "a": "#0A6EBD",
+   "b": "#0B0B0B",
+   "p": 68,
+   "s": 25000,
+   "st": "Pōhutukawa Stadium",
+   "wx": "deszcz"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Melbourne Laneways",
+   "a": "#97BFE3",
+   "b": "#FFFFFF",
+   "p": 67,
+   "s": 30050,
+   "st": "Laneways Stadium"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Sydney Jacarandas",
+   "a": "#5BA4DC",
+   "b": "#0B1F41",
+   "p": 66,
+   "s": 42500,
+   "st": "Jacarandas Stadium"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Newcastle Breakwater",
+   "a": "#0B3C8C",
+   "b": "#E0A526",
+   "p": 65,
+   "s": 30000,
+   "st": "Breakwater Stadium"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Melbourne Bluestone",
+   "a": "#0A1A3C",
+   "b": "#FFFFFF",
+   "p": 65,
+   "s": 30050,
+   "st": "Bluestone Park"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Adelaide Parklands",
+   "a": "#D5122D",
+   "b": "#FFC72C",
+   "p": 64,
+   "s": 16500,
+   "st": "Parklands Terrace Stadium",
+   "wx": "sucho"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Wellington Southerly",
+   "a": "#FFD100",
+   "b": "#0B0B0B",
+   "p": 62,
+   "s": 34500,
+   "st": "Southerly Stadium",
+   "wx": "deszcz"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Macarthur Koalas",
+   "a": "#1A1A1A",
+   "b": "#C49A55",
+   "p": 61,
+   "s": 17500,
+   "st": "Koalas Stadium"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Central Coast Pelicans",
+   "a": "#FFC20E",
+   "b": "#0A2240",
+   "p": 58,
+   "s": 20059,
+   "st": "Pelicans Stadium"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Perth Quokkas",
+   "a": "#5C2D91",
+   "b": "#F58220",
+   "p": 57,
+   "s": 20500,
+   "st": "Quokkas Stadium",
+   "wx": "sucho"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Brisbane Poincianas",
+   "a": "#F26B21",
+   "b": "#1D1D1B",
+   "p": 56,
+   "s": 52500,
+   "st": "Poincianas Stadium",
+   "wx": "gorąco"
+  },
+  {
+   "l": 1,
+   "g": 1,
+   "n": "Parramatta Rivergums",
+   "a": "#C8102E",
+   "b": "#111111",
+   "p": 55,
+   "s": 30000,
+   "st": "Rivergums Stadium"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Albert Park Palms",
+   "a": "#1D4FA1",
+   "b": "#FFFFFF",
+   "p": 49,
+   "s": 12000,
+   "st": "Palms Stadium"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Leichhardt Espresso",
+   "a": "#7B1734",
+   "b": "#FFFFFF",
+   "p": 48,
+   "s": 7000,
+   "st": "Espresso Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Bossley Park Olives",
+   "a": "#1C5D3A",
+   "b": "#FFFFFF",
+   "p": 47,
+   "s": 9000,
+   "st": "Olives Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Preston Tramworks",
+   "a": "#D2122E",
+   "b": "#F7C600",
+   "p": 46,
+   "s": 5000,
+   "st": "Tramworks Reserve"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Parkville Elms",
+   "a": "#0F7B45",
+   "b": "#0B1F3F",
+   "p": 46,
+   "s": 2500,
+   "st": "Elms Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Cabramatta Lanterns",
+   "a": "#D71920",
+   "b": "#FFFFFF",
+   "p": 45,
+   "s": 12000,
+   "st": "Lanterns Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Oakleigh Brickworks",
+   "a": "#1F5FBF",
+   "b": "#FFFFFF",
+   "p": 45,
+   "s": 4000,
+   "st": "Brickworks Reserve"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Canterbury Sugarworks",
+   "a": "#2A6FD0",
+   "b": "#FFFFFF",
+   "p": 44,
+   "s": 17000,
+   "st": "Sugarworks Oval"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Illawarra Escarpment",
+   "a": "#C8102E",
+   "b": "#FFFFFF",
+   "p": 44,
+   "s": 5000,
+   "st": "Escarpment Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Richlands Paperbarks",
+   "a": "#F47B20",
+   "b": "#111111",
+   "p": 43,
+   "s": 5000,
+   "st": "Paperbarks Park",
+   "wx": "gorąco"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Adelaide Stobies",
+   "a": "#111111",
+   "b": "#FFFFFF",
+   "p": 43,
+   "s": 5000,
+   "st": "Stobies Park",
+   "wx": "sucho"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Sutherland Lilies",
+   "a": "#8CCBEF",
+   "b": "#0B1F4B",
+   "p": 42,
+   "s": 5000,
+   "st": "Lilies Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Bayswater Banksias",
+   "a": "#F2B90C",
+   "b": "#1B2A57",
+   "p": 42,
+   "s": 3000,
+   "st": "Banksias Reserve",
+   "wx": "sucho"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Broadmeadow Roundhouse",
+   "a": "#5B2A86",
+   "b": "#FFFFFF",
+   "p": 41,
+   "s": 3500,
+   "st": "Roundhouse Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Canberra Balloons",
+   "a": "#D2122E",
+   "b": "#1D4FA1",
+   "p": 41,
+   "s": 1500,
+   "st": "Balloons Park"
+  },
+  {
+   "l": 2,
+   "g": 1,
+   "n": "Hobart Rivulet",
+   "a": "#FFFFFF",
+   "b": "#D2122E",
+   "p": 40,
+   "s": 2000,
+   "st": "Rivulet Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Hornsby Lyrebirds",
+   "a": "#1C5D3A",
+   "b": "#F2B90C",
+   "p": 37,
+   "s": 3000,
+   "st": "Lyrebirds Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Blacktown Ironbarks",
+   "a": "#1B2A57",
+   "b": "#D2122E",
+   "p": 37,
+   "s": 7500,
+   "st": "Ironbarks Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Manly Pines",
+   "a": "#1F5FBF",
+   "b": "#FFFFFF",
+   "p": 36,
+   "s": 5000,
+   "st": "Pines Reserve"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Rockdale Kites",
+   "a": "#D71920",
+   "b": "#111111",
+   "p": 36,
+   "s": 5000,
+   "st": "Kites Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Gold Coast Lorikeets",
+   "a": "#0F8A46",
+   "b": "#F47B20",
+   "p": 35,
+   "s": 3000,
+   "st": "Lorikeets Park",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Brisbane Verandahs",
+   "a": "#1D4FA1",
+   "b": "#FFFFFF",
+   "p": 35,
+   "s": 3000,
+   "st": "Verandahs Park",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Maitland Levee",
+   "a": "#111111",
+   "b": "#FFFFFF",
+   "p": 34,
+   "s": 3000,
+   "st": "Levee Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Redcliffe Jetty",
+   "a": "#1D4FA1",
+   "b": "#D2122E",
+   "p": 34,
+   "s": 3000,
+   "st": "Jetty Reserve",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Moreton Bay Figs",
+   "a": "#1C5D3A",
+   "b": "#FFFFFF",
+   "p": 33,
+   "s": 3000,
+   "st": "Figs Park",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Mount Druitt Wattles",
+   "a": "#F2B90C",
+   "b": "#1C5D3A",
+   "p": 33,
+   "s": 2000,
+   "st": "Wattles Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Lake Macquarie Boatsheds",
+   "a": "#6FB7E6",
+   "b": "#0B1F4B",
+   "p": 32,
+   "s": 3000,
+   "st": "Boatsheds Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Sunshine Coast Macadamias",
+   "a": "#FFD100",
+   "b": "#0F7B45",
+   "p": 32,
+   "s": 2500,
+   "st": "Macadamias Park",
+   "wx": "gorąco"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Queanbeyan Platypus",
+   "a": "#0F7B45",
+   "b": "#111111",
+   "p": 31,
+   "s": 5000,
+   "st": "Platypus Bend Park"
+  },
+  {
+   "l": 3,
+   "g": 1,
+   "n": "Gungahlin Grasslands",
+   "a": "#7DB642",
+   "b": "#14306B",
+   "p": 30,
+   "s": 1500,
+   "st": "Grasslands Park"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Heidelberg Painters",
+   "a": "#F2C500",
+   "b": "#111111",
+   "p": 37,
+   "s": 12000,
+   "st": "Painters Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Keilor Organ Pipes",
+   "a": "#0F7B45",
+   "b": "#FFFFFF",
+   "p": 37,
+   "s": 10000,
+   "st": "Organ Pipes Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Dandenong Treeferns",
+   "a": "#1C8A48",
+   "b": "#0B1F3F",
+   "p": 36,
+   "s": 5000,
+   "st": "Treeferns Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Hume Motorworks",
+   "a": "#1F5FBF",
+   "b": "#FFFFFF",
+   "p": 36,
+   "s": 5000,
+   "st": "Motorworks Park"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Fremantle Seabreeze",
+   "a": "#6FB7E6",
+   "b": "#FFFFFF",
+   "p": 35,
+   "s": 3000,
+   "st": "Seabreeze Reserve",
+   "wx": "sucho"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Altona Pier",
+   "a": "#C8102E",
+   "b": "#111111",
+   "p": 35,
+   "s": 5000,
+   "st": "Pier Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Joondalup Tuarts",
+   "a": "#C8102E",
+   "b": "#FFFFFF",
+   "p": 34,
+   "s": 3000,
+   "st": "Tuarts Reserve",
+   "wx": "sucho"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Playford Almonds",
+   "a": "#5B2A86",
+   "b": "#FFFFFF",
+   "p": 34,
+   "s": 3000,
+   "st": "Almonds Oval",
+   "wx": "sucho"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Moorabbin Hangars",
+   "a": "#0F7B45",
+   "b": "#F2C500",
+   "p": 33,
+   "s": 3000,
+   "st": "Hangars Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Semaphore Carousel",
+   "a": "#1B2A57",
+   "b": "#F47B20",
+   "p": 33,
+   "s": 2000,
+   "st": "Carousel Oval",
+   "wx": "sucho"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Caroline Springs Quarry",
+   "a": "#D71920",
+   "b": "#1D4FA1",
+   "p": 32,
+   "s": 3000,
+   "st": "Quarry Reserve"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Devonport Ferries",
+   "a": "#D2122E",
+   "b": "#FFFFFF",
+   "p": 32,
+   "s": 1500,
+   "st": "Ferries Oval"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Launceston Gorge",
+   "a": "#14306B",
+   "b": "#FFFFFF",
+   "p": 31,
+   "s": 3000,
+   "st": "Gorge Park"
+  },
+  {
+   "l": 3,
+   "g": 2,
+   "n": "Glenorchy Zincworks",
+   "a": "#111111",
+   "b": "#FFFFFF",
+   "p": 30,
+   "s": 3000,
+   "st": "Zincworks Oval"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "country": "Arabia Saudyjska",
+ "code": "SA",
+ "band": [
+  [
+   58,
+   84
+  ],
+  [
+   46,
+   57
+  ],
+  [
+   31,
+   42
+  ]
+ ],
+ "real": {
+  "levels": "2026/27: poziom 1 – 18 klubów, 34 kolejki, spadają 3. Poziom 2 – 18 klubów, 34 kolejki, awansują 3 (dwa pierwsze miejsca i zwycięzca baraży), spadają 3. Poziom 3 – 32 kluby w dwóch grupach po 16, 30 kolejek; dwie najlepsze drużyny z każdej grupy grają o tytuł, awansują 3, spadają 4.",
+  "season": "od połowy sierpnia do końca maja",
+  "cup": "Puchar kraju: 32 kluby (18 z pierwszego poziomu i 14 z drugiego), jeden mecz w każdej rundzie, finał w maju. Drugi puchar: superpuchar, krótki turniej czterech drużyn.",
+  "sources": [
+   {
+    "title": "Asharq Al-Awsat: terminarz ligi 2026/27 (13 sierpnia – 29 maja, 306 meczów, 34 kolejki)",
+    "url": "https://aawsat.com/node/5299681"
+   },
+   {
+    "title": "Erem News: lista klubów najwyższej ligi 2026/27",
+    "url": "https://www.eremnews.com/sports/qrp8ck1"
+   },
+   {
+    "title": "Sabq: 9 regionów i 18 stadionów drugiej ligi 2026/27",
+    "url": "https://sabq.org/article/fh0xw2v"
+   },
+   {
+    "title": "Saudyjski Związek Piłki Nożnej: losowanie trzeciego poziomu 2026/27",
+    "url": "https://www.saff.com.sa/news.php?id=4215"
+   },
+   {
+    "title": "Sabq: losowanie trzeciego poziomu 2026/27, 32 drużyny w dwóch grupach",
+    "url": "https://sabq.org/article/xd6ffOT"
+   },
+   {
+    "title": "Wikipedia: 2025–26 Saudi Second Division League",
+    "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Saudi_Second_Division_League"
+   },
+   {
+    "title": "Al Jazeera: puchar kraju 2026/27, runda 32 drużyn",
+    "url": "https://www.aljazeera.net/sport/2026/8/16/كأس-خادم-الحرمين-الشريفين"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Liga Saudyjska 1",
+   "groups": 1,
+   "teams": 18,
+   "rounds": 34,
+   "rules": "Mecz i rewanż, 34 kolejki. Mistrzem jest pierwsza drużyna tabeli. Spadają trzy ostatnie drużyny.",
+   "up": 0,
+   "down": 3,
+   "barrage": null,
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 2,
+   "name": "Liga Saudyjska 2",
+   "groups": 1,
+   "teams": 18,
+   "rounds": 34,
+   "rules": "Mecz i rewanż, 34 kolejki. Awansują dwie pierwsze drużyny i zwycięzca baraży drużyn z miejsc 3–6. Spadają trzy ostatnie drużyny.",
+   "up": 2,
+   "down": 3,
+   "barrage": {
+    "up": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "down": [],
+    "legs": 1,
+    "promoted": 1,
+    "opis": "Dwa pierwsze kluby awansują wprost. Miejsca 3–6 grają pojedyncze mecze: półfinały i finał. Zwycięzca awansuje jako trzeci."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  },
+  {
+   "level": 3,
+   "name": "Liga Saudyjska 3",
+   "groups": 2,
+   "teams": 16,
+   "rounds": 30,
+   "rules": "Dwie grupy po 16 drużyn, mecz i rewanż, 30 kolejek. Awansują zwycięzcy grup, a o trzecie miejsce grają w barażu drużyny z drugich miejsc. W grze nikt nie spada niżej.",
+   "up": 1,
+   "down": 0,
+   "barrage": {
+    "up": [
+     2
+    ],
+    "down": [],
+    "legs": 1,
+    "promoted": 1,
+    "opis": "Zwycięzcy grup awansują wprost. Drużyny z drugich miejsc obu grup grają jeden mecz, a zwycięzca awansuje jako trzeci."
+   },
+   "closed": false,
+   "split": null,
+   "titles": 1,
+   "playoff": null,
+   "divisions": null
+  }
+ ],
+ "rank": 3,
+ "pay": 1,
+ "crowd": 0.5,
+ "pause": null,
+ "cup": {
+  "out": [
+   "Al-Hawtah Rumman",
+   "Buraydah Sadu",
+   "Dumah Buhayrah",
+   "Hofuf Zari",
+   "Hafar Al-Batin Abar",
+   "Al-Atawlah Lawz",
+   "Safwa Qurm",
+   "Ha'il Rali",
+   "Al-Qudaih Khus",
+   "Arar Muzn",
+   "Qatif Sayyadin",
+   "At-Taif Ward",
+   "Samtah Rayhan",
+   "Anak Shibak",
+   "Sakaka Rajajil",
+   "An-Nuayriyah Faqa",
+   "Al-Quwarah Sanabil",
+   "Afif Qawafil",
+   "Mawqaq Arfaj",
+   "Baish Manjo",
+   "Unaizah Musawkaf",
+   "Al-Jubail Nawras",
+   "Najran Durub",
+   "Al-Kharj Halib",
+   "Al-Kharj Sawaqi",
+   "Rabigh Sharm",
+   "Baqaa Kuthban",
+   "Ahad Rafidah Asal",
+   "Al-Ahsa Sa'af",
+   "Shaqra Bawabah",
+   "Al-Ahsa Ruzz",
+   "Jubbah Nuqush",
+   "Al-Khurmah Hijin",
+   "Ad-Dilam Bustan",
+   "Tarout Ghaws",
+   "Qilwah Rukham"
+  ],
+  "final": {
+   "city": "Dżudda",
+   "seats": 62345,
+   "neutral": true
+  },
+  "reserve": {
+   "city": "Taif",
+   "seats": 20000,
+   "for": [
+    "Jeddah Rawashin",
+    "Jeddah Murjan"
+   ],
+   "local": [
+    "At-Taif Ward"
+   ]
+  },
+  "second": null
+ },
+ "noEurope": [],
+ "derby": [
+  [
+   "Riyadh Wadi Hanifah",
+   "Jeddah Murjan",
+   "klasyk"
+  ],
+  [
+   "Riyadh Rimal",
+   "Riyadh Wadi Hanifah",
+   "miasto"
+  ],
+  [
+   "Jeddah Rawashin",
+   "Jeddah Murjan",
+   "miasto"
+  ],
+  [
+   "Riyadh Wadi Hanifah",
+   "Riyadh Khazzan",
+   "miasto"
+  ],
+  [
+   "Khobar Jisr",
+   "Dammam Marsa",
+   "region"
+  ],
+  [
+   "Ar-Rass Rummah",
+   "Ar-Rass Kulayja",
+   "miasto"
+  ],
+  [
+   "Buraydah Khuzama",
+   "Buraydah Suq",
+   "miasto"
+  ],
+  [
+   "Ha'il Kubaybah",
+   "Ha'il Barzan",
+   "miasto"
+  ]
+ ],
+ "uwagi": "Stan z sezonu 2026/27, liczba klubów na wszystkich trzech poziomach jest prawdziwa, nic nie przycięto. Uproszczone: trzeci awans z poziomu 3 rozstrzyga jeden baraż zamiast półfinałów i finału, a z poziomu 3 w grze nikt nie spada (naprawdę spadają 4 drużyny do czwartej ligi). W pucharze kraju grają, jak naprawdę, 32 kluby z dwóch najwyższych poziomów: cały poziom 1 i 14 drużyn z poziomu 2. Które cztery drużyny poziomu 2 odpadają, wybraliśmy sami (najsłabsze). Tak jest w pierwszym sezonie; potem o udziale decyduje poziom ligi, nie nazwa klubu. Finał jest w Dżuddzie, a gdy gra w nim gospodarz stadionu (Jeddah Rawashin albo Jeddah Murjan), gra przenosi mecz do Taif; to nasza zasada. Superpucharu (turniej czterech drużyn) w grze nie ma. Limitów obcokrajowców gra nie pokazuje. Siła jest szacunkiem: cztery najbogatsze kluby są daleko przed resztą, a rankingi lig oceniają tę ligę bardzo różnie. W tych czterech klubach płace są 2,75 raza wyższe niż w innych klubach o tej samej sile; to wartość na start, do sprawdzenia w próbach. Klub z Mekki nosi nazwę sąsiedniego miasta Al-Jumum, żeby nie używać w grze nazwy świętego miasta. Skład drugiej grupy trzeciego poziomu: 15 klubów potwierdza komunikat o losowaniu, szesnasty (Ahad Rafidah) ustalony przez porównanie z sezonem 2025/26. Barwy wielu klubów z poziomów 2 i 3 są przybliżone, bo nie znalazłem pewnego źródła; podobnie pojemność małych stadionów z poziomu 3.",
+ "clubs": [
+  {"l":1,"g":1,"n":"Riyadh Rimal","a":"#FFD200","b":"#0A3A8C","p":84,"s":26004,"st":"Mal'ab Ar-Rimal","pay":2.75},
+  {"l":1,"g":1,"n":"Riyadh Wadi Hanifah","a":"#0A4EA2","b":"#FFFFFF","p":83,"s":26000,"st":"Mal'ab Wadi Hanifah","pay":2.75},
+  {"l":1,"g":1,"n":"Jeddah Rawashin","a":"#007A3D","b":"#FFFFFF","p":82,"s":60342,"st":"Mal'ab Ar-Rawashin","pay":2.75},
+  {"l":1,"g":1,"n":"Khobar Jisr","a":"#D71920","b":"#FFD200","p":80,"s":22042,"st":"Mal'ab Al-Jisr","pay":2.75},
+  {"l":1,"g":1,"n":"Jeddah Murjan","a":"#FFD200","b":"#111111","p":75,"s":60342,"st":"Mal'ab Al-Murjan"},
+  {"l":1,"g":1,"n":"Tabuk Hisma","a":"#2F7FE0","b":"#FFFFFF","p":71,"s":12000,"st":"Mal'ab Hisma"},
+  {"l":1,"g":1,"n":"Buraydah Khuzama","a":"#FFD200","b":"#1F4E9E","p":70,"s":25000,"st":"Mal'ab Al-Khuzama"},
+  {"l":1,"g":1,"n":"Dammam Marsa","a":"#00843D","b":"#D71920","p":69,"s":15000,"st":"Mal'ab Al-Marsa"},
+  {"l":1,"g":1,"n":"Riyadh Khazzan","a":"#FFFFFF","b":"#111111","p":68,"s":13537,"st":"Mal'ab Al-Khazzan"},
+  {"l":1,"g":1,"n":"Al-Ahsa Bisht","a":"#1F4E9E","b":"#00843D","p":67,"s":19096,"st":"Mal'ab Al-Bisht"},
+  {"l":1,"g":1,"n":"Saihat Sanbuk","a":"#FFD200","b":"#00843D","p":65,"s":22042,"st":"Mal'ab As-Sanbuk"},
+  {"l":1,"g":1,"n":"Majmaah Sidr","a":"#F26522","b":"#12264F","p":64,"s":7000,"st":"Mal'ab As-Sidr"},
+  {"l":1,"g":1,"n":"Diriyah Abwab","a":"#FFFFFF","b":"#0B5D33","p":64,"s":13537,"st":"Mal'ab Al-Abwab"},
+  {"l":1,"g":1,"n":"Ar-Rass Rummah","a":"#007A3D","b":"#FFFFFF","p":62,"s":7000,"st":"Mal'ab Wadi Ar-Rummah"},
+  {"l":1,"g":1,"n":"Ar-Rass Kulayja","a":"#1F4E9E","b":"#FFD200","p":61,"s":8000,"st":"Mal'ab Al-Kulayja"},
+  {"l":1,"g":1,"n":"Riyadh Talh","a":"#D71920","b":"#111111","p":61,"s":13537,"st":"Mal'ab At-Talh"},
+  {"l":1,"g":1,"n":"Abha Dabab","a":"#1F4E9E","b":"#FFFFFF","p":60,"s":20000,"st":"Mal'ab Ad-Dabab","wx":"wysoko"},
+  {"l":1,"g":1,"n":"Harmah Athl","a":"#7B1E3A","b":"#FFFFFF","p":58,"s":7000,"st":"Mal'ab Al-Athl"},
+  {"l":2,"g":1,"n":"Khamis Mushait Fiddah","a":"#D71920","b":"#FFD200","p":57,"s":5000,"st":"Mal'ab Al-Fiddah","wx":"wysoko"},
+  {"l":2,"g":1,"n":"Al-Ula Sukhur","a":"#12264F","b":"#C9A45C","p":56,"s":3000,"st":"Mal'ab As-Sukhur"},
+  {"l":2,"g":1,"n":"Najran Burtuqal","a":"#6CB4E4","b":"#111111","p":56,"s":12000,"st":"Mal'ab Al-Burtuqal"},
+  {"l":2,"g":1,"n":"Buraydah Suq","a":"#D71920","b":"#111111","p":55,"s":25000,"st":"Mal'ab As-Suq"},
+  {"l":2,"g":1,"n":"Unaizah Ghada","a":"#00843D","b":"#FFFFFF","p":54,"s":10000,"st":"Mal'ab Al-Ghada"},
+  {"l":2,"g":1,"n":"Al-Jawf Zaytun","a":"#00843D","b":"#FFD200","p":54,"s":7000,"st":"Mal'ab Az-Zaytun"},
+  {"l":2,"g":1,"n":"Al-Jumum Basatin","a":"#D71920","b":"#FFFFFF","p":53,"s":38000,"st":"Mal'ab Al-Basatin"},
+  {"l":2,"g":1,"n":"Ha'il Kubaybah","a":"#6B3E23","b":"#FFFFFF","p":53,"s":12250,"st":"Mal'ab Al-Kubaybah"},
+  {"l":2,"g":1,"n":"Ha'il Barzan","a":"#FFFFFF","b":"#5E6870","p":52,"s":12250,"st":"Mal'ab Barzan"},
+  {"l":2,"g":1,"n":"Al-Ahsa Kuhuf","a":"#1F4E9E","b":"#D71920","p":52,"s":10000,"st":"Mal'ab Al-Kuhuf"},
+  {"l":2,"g":1,"n":"Az-Zulfi Nafud","a":"#F26522","b":"#111111","p":50,"s":5000,"st":"Mal'ab An-Nafud"},
+  {"l":2,"g":1,"n":"Jeddah Nafurah","a":"#6CB4E4","b":"#12264F","p":50,"s":10000,"st":"Mal'ab An-Nafurah"},
+  {"l":2,"g":1,"n":"Bukayriyah Qamh","a":"#6A2C91","b":"#FFFFFF","p":49,"s":5000,"st":"Mal'ab Al-Qamh"},
+  {"l":2,"g":1,"n":"Hofuf Qaysariyah","a":"#FFFFFF","b":"#111111","p":49,"s":19096,"st":"Mal'ab Al-Qaysariyah"},
+  {"l":2,"g":1,"n":"Al-Hawtah Rumman","a":"#FFFFFF","b":"#00843D","p":48,"s":3000,"st":"Mal'ab Ar-Rumman"},
+  {"l":2,"g":1,"n":"Buraydah Sadu","a":"#F26522","b":"#111111","p":47,"s":5000,"st":"Mal'ab As-Sadu"},
+  {"l":2,"g":1,"n":"Dumah Buhayrah","a":"#1F4E9E","b":"#FFFFFF","p":47,"s":5000,"st":"Mal'ab Al-Buhayrah"},
+  {"l":2,"g":1,"n":"Hofuf Zari","a":"#6CB4E4","b":"#FFD200","p":46,"s":5000,"st":"Mal'ab Az-Zari"},
+  {"l":3,"g":1,"n":"Hafar Al-Batin Abar","a":"#6CB4E4","b":"#111111","p":42,"s":6000,"st":"Mal'ab Al-Abar"},
+  {"l":3,"g":1,"n":"Al-Atawlah Lawz","a":"#FFD200","b":"#1F4E9E","p":41,"s":3000,"st":"Mal'ab Al-Lawz","wx":"wysoko"},
+  {"l":3,"g":1,"n":"Safwa Qurm","a":"#00843D","b":"#FFFFFF","p":40,"s":3000,"st":"Mal'ab Al-Qurm"},
+  {"l":3,"g":1,"n":"Ha'il Rali","a":"#1F4E9E","b":"#FFFFFF","p":39,"s":12250,"st":"Mal'ab Ar-Rali"},
+  {"l":3,"g":1,"n":"Al-Qudaih Khus","a":"#F26522","b":"#FFFFFF","p":39,"s":3000,"st":"Mal'ab Al-Khus"},
+  {"l":3,"g":1,"n":"Arar Muzn","a":"#00843D","b":"#FFD200","p":38,"s":5000,"st":"Mal'ab Al-Muzn"},
+  {"l":3,"g":1,"n":"Qatif Sayyadin","a":"#1F4E9E","b":"#FFD200","p":38,"s":5000,"st":"Mal'ab As-Sayyadin"},
+  {"l":3,"g":1,"n":"At-Taif Ward","a":"#D71920","b":"#FFFFFF","p":37,"s":17000,"st":"Mal'ab Al-Ward","wx":"wysoko"},
+  {"l":3,"g":1,"n":"Samtah Rayhan","a":"#00843D","b":"#FFFFFF","p":37,"s":2000,"st":"Mal'ab Ar-Rayhan"},
+  {"l":3,"g":1,"n":"Anak Shibak","a":"#6CB4E4","b":"#12264F","p":36,"s":3000,"st":"Mal'ab Ash-Shibak"},
+  {"l":3,"g":1,"n":"Sakaka Rajajil","a":"#7B1E3A","b":"#FFFFFF","p":35,"s":7000,"st":"Mal'ab Ar-Rajajil"},
+  {"l":3,"g":1,"n":"An-Nuayriyah Faqa","a":"#F26522","b":"#111111","p":35,"s":2000,"st":"Mal'ab Al-Faqa"},
+  {"l":3,"g":1,"n":"Al-Quwarah Sanabil","a":"#FFD200","b":"#00843D","p":34,"s":2000,"st":"Mal'ab As-Sanabil"},
+  {"l":3,"g":1,"n":"Afif Qawafil","a":"#D71920","b":"#111111","p":33,"s":2000,"st":"Mal'ab Al-Qawafil"},
+  {"l":3,"g":1,"n":"Mawqaq Arfaj","a":"#FFD200","b":"#111111","p":32,"s":1000,"st":"Mal'ab Al-Arfaj"},
+  {"l":3,"g":1,"n":"Baish Manjo","a":"#F26522","b":"#00843D","p":31,"s":1500,"st":"Mal'ab Al-Manjo"},
+  {"l":3,"g":2,"n":"Unaizah Musawkaf","a":"#D71920","b":"#FFFFFF","p":42,"s":10000,"st":"Mal'ab Al-Musawkaf"},
+  {"l":3,"g":2,"n":"Al-Jubail Nawras","a":"#1F4E9E","b":"#FFFFFF","p":41,"s":5000,"st":"Mal'ab An-Nawras"},
+  {"l":3,"g":2,"n":"Najran Durub","a":"#00843D","b":"#FFD200","p":40,"s":12000,"st":"Mal'ab Ad-Durub"},
+  {"l":3,"g":2,"n":"Al-Kharj Halib","a":"#1F4E9E","b":"#FFFFFF","p":39,"s":7000,"st":"Mal'ab Al-Halib"},
+  {"l":3,"g":2,"n":"Al-Kharj Sawaqi","a":"#1F4E9E","b":"#00843D","p":39,"s":7000,"st":"Mal'ab As-Sawaqi"},
+  {"l":3,"g":2,"n":"Rabigh Sharm","a":"#6CB4E4","b":"#FFFFFF","p":38,"s":3000,"st":"Mal'ab Ash-Sharm"},
+  {"l":3,"g":2,"n":"Baqaa Kuthban","a":"#FFD200","b":"#111111","p":37,"s":2000,"st":"Mal'ab Al-Kuthban"},
+  {"l":3,"g":2,"n":"Ahad Rafidah Asal","a":"#FFD200","b":"#12264F","p":37,"s":3000,"st":"Mal'ab Al-Asal","wx":"wysoko"},
+  {"l":3,"g":2,"n":"Al-Ahsa Sa'af","a":"#6B3E23","b":"#FFFFFF","p":36,"s":5000,"st":"Mal'ab As-Sa'af"},
+  {"l":3,"g":2,"n":"Shaqra Bawabah","a":"#00843D","b":"#FFFFFF","p":36,"s":3000,"st":"Mal'ab Al-Bawabah"},
+  {"l":3,"g":2,"n":"Al-Ahsa Ruzz","a":"#D71920","b":"#00843D","p":35,"s":3000,"st":"Mal'ab Ar-Ruzz"},
+  {"l":3,"g":2,"n":"Jubbah Nuqush","a":"#8C4A2F","b":"#FFFFFF","p":34,"s":1500,"st":"Mal'ab An-Nuqush"},
+  {"l":3,"g":2,"n":"Al-Khurmah Hijin","a":"#7B1E3A","b":"#FFFFFF","p":34,"s":2000,"st":"Mal'ab Al-Hijin"},
+  {"l":3,"g":2,"n":"Ad-Dilam Bustan","a":"#00843D","b":"#FFFFFF","p":33,"s":2000,"st":"Mal'ab Al-Bustan"},
+  {"l":3,"g":2,"n":"Tarout Ghaws","a":"#1F4E9E","b":"#FFFFFF","p":32,"s":3000,"st":"Mal'ab Al-Ghaws"},
+  {"l":3,"g":2,"n":"Qilwah Rukham","a":"#FFFFFF","b":"#6A2C91","p":31,"s":1000,"st":"Mal'ab Ar-Rukham"}
+ ]
+}

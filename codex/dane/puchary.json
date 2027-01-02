@@ -1,0 +1,1744 @@
+{
+ "domestic": [
+  {
+   "code": "NL",
+   "country": "Holandia",
+   "real": "Czysty system pucharowy, jeden mecz w każdej rundzie. Kluby zawodowe wchodzą pod koniec października 2026, a grające w Europie od drugiej rundy. Finał 18 kwietnia 2027. Pełnej liczby drużyn nie potwierdziłem.",
+   "second": "Superpuchar: jeden mecz mistrza ze zdobywcą pucharu, przełom lipca i sierpnia.",
+   "final": {
+    "city": "Rotterdam",
+    "seats": 47500,
+    "neutral": false,
+    "month": "kwiecień"
+   },
+   "game": "Jeden puchar kraju: 50 klubów bez drużyn rezerw, 6 rund, jeden mecz w rundzie. Finał w kwietniu w stałym mieście, w Rotterdamie, także wtedy, gdy gra klub z tego miasta.",
+   "clubs": 50,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Utrecht",
+    "seats": 23750,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "BE",
+   "country": "Belgia",
+   "real": "Jeden mecz w rundzie, od 1/16 finału (październik) grają 32 kluby. Dwumecz tylko w półfinale (marzec i kwiecień). Finał 30 maja 2027, już po lidze. Stadionu na 2027 jeszcze nie ogłoszono, dotąd był to stadion narodowy.",
+   "second": "Superpuchar: jeden mecz pod koniec lipca.",
+   "final": {
+    "city": "Bruksela",
+    "seats": 50093,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 52 kluby bez drużyn rezerw, 6 rund, zawsze jeden mecz (naprawdę półfinał to dwumecz). Finał w maju w Brukseli, na stadionie narodowym.",
+   "clubs": 52,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Liège",
+    "seats": 27670,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "CH",
+   "country": "Szwajcaria",
+   "real": "64 drużyny, 6 rund po jednym meczu od połowy sierpnia 2026. Ćwierćfinały na początku lutego, półfinały 1–2 maja, finał na przełomie maja i czerwca 2027 (źródła podają różne daty).",
+   "second": "",
+   "final": {
+    "city": "Berno",
+    "seats": 31783,
+    "neutral": false,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 34 kluby bez rezerw i bez klubu z Vaduz, 6 rund, jeden mecz w rundzie. Finał w maju w stałym mieście, w Bernie, także wtedy, gdy gra klub z tego miasta.",
+   "clubs": 34,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Bazylea",
+    "seats": 38512,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "PT",
+   "country": "Portugalia",
+   "real": "Jeden mecz w każdej rundzie, najwyższa liga wchodzi od 4. rundy. Od 2026/27 także półfinały to jeden mecz na neutralnym boisku (22–23 maja 2027). Finał 30 maja 2027 w Oeiras pod Lizboną. W sezonie 2025/26 pierwsza runda miała 149 klubów.",
+   "second": "Puchar ligi: 8 drużyn i turniej finałowy w Leirii, od 2027/28 mają wrócić wszystkie kluby dwóch lig. Superpuchar: jeden mecz na początku sierpnia.",
+   "final": {
+    "city": "Oeiras pod Lizboną",
+    "seats": 37593,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Puchar kraju: 52 kluby bez drużyn B, 6 rund, jeden mecz w rundzie, finał w maju w Oeiras pod Lizboną. Do tego puchar ligi dla 33 klubów poziomów 1 i 2, 7 rund, z półfinałami i finałem w styczniu w Leirii.",
+   "clubs": 52,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Coimbra",
+    "seats": 29622,
+    "for": []
+   },
+   "secondGame": {
+    "name": "Puchar ligi",
+    "levels": [
+     1,
+     2
+    ],
+    "without": "drużyny B",
+    "clubs": 33,
+    "rounds": 7,
+    "entry": [
+     {
+      "from": "Ćwierćfinał",
+      "clubs": 6,
+      "who": "kluby grające w pucharach Europy; wolne miejsca zajmują najwyżej sklasyfikowane kluby, a gdy klubów z Europy jest więcej, wchodzą najwyżej sklasyfikowane"
+     }
+    ],
+    "play": [
+     22,
+     16,
+     8,
+     4,
+     8,
+     4,
+     2
+    ],
+    "legs": 1,
+    "final": {
+     "city": "Leiria",
+     "seats": 23888,
+     "month": "styczeń"
+    },
+    "opis": "33 kluby: poziomy 1 i 2 bez drużyn B, 7 rund, zawsze jeden mecz. Od ćwierćfinału wchodzi zawsze sześć klubów: te, które grają w Europie, a gdy jest ich mniej, także najwyżej sklasyfikowane z reszty (w pierwszym sezonie najsilniejsze). Pozostałe 27 klubów gra o dwa ostatnie miejsca w czterech rundach od sierpnia do listopada. Ćwierćfinał jest w grudniu, a półfinały i finał w styczniu na jednym stadionie w Leirii. W sezonie 2026/27 prawdziwy puchar ma tylko 8 drużyn, duży format wraca rok później."
+   }
+  },
+  {
+   "code": "TR",
+   "country": "Turcja",
+   "real": "146 klubów. Od 2026/27 znów bez grup: 5 rund eliminacji, 1/8 finału, ćwierćfinał, półfinał jako dwumecz (marzec i kwiecień), reszta po jednym meczu. Finał 29 maja 2027 na neutralnym stadionie, miasta jeszcze nie ogłoszono. Finał 2026 był w Antalyi.",
+   "second": "Superpuchar: styczeń 2027, cztery drużyny, ostatni raz w tej formie.",
+   "final": {
+    "city": "Antalya",
+    "seats": 32539,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 74 kluby, 7 rund, zawsze jeden mecz (naprawdę półfinał to dwumecz). Finał w maju w Antalyi, a gdy gra klub z tego stadionu, w Gaziantepie.",
+   "clubs": 74,
+   "rounds": 7,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Gaziantep",
+    "seats": 30320,
+    "for": [
+     "Antalya Falez"
+    ],
+    "local": [
+     "Gaziantep Baklava"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "RO",
+   "country": "Rumunia",
+   "real": "160 klubów od końca lipca 2026. Po rundach wstępnych faza grupowa: 24 kluby, 4 grupy, 3 kolejki. Ćwierćfinały 3 marca, półfinały 21 kwietnia, finał 12 maja 2027. Miasta na 2027 nie ogłoszono, finał 2026 był w Sybinie.",
+   "second": "Superpuchar: jeden mecz w lipcu.",
+   "final": {
+    "city": "Bukareszt",
+    "seats": 55634,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju bez grup: 68 klubów bez drużyn rezerw, 7 rund, jeden mecz w rundzie. Cztery kluby grające w Europie wchodzą od 1/8 finału. Finał w maju w Bukareszcie, a gdy gra klub z Bukaresztu, w Cluj. Prawdziwy finał w Sybinie był na małym stadionie (12 363 miejsca).",
+   "clubs": 68,
+   "rounds": 7,
+   "entry": [
+    {
+     "from": "1/8 finału",
+     "clubs": 4,
+     "who": "kluby grające w pucharach Europy; wolne miejsca zajmują najwyżej sklasyfikowane kluby, a gdy klubów z Europy jest więcej, wchodzą najwyżej sklasyfikowane"
+    }
+   ],
+   "play": [
+    32,
+    48,
+    24,
+    16,
+    8,
+    4,
+    2
+   ],
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Cluj",
+    "seats": 30201,
+    "for": [
+     "București Dâmbovița",
+     "București Cișmigiu",
+     "București Ateneu",
+     "București Herăstrău",
+     "București Strungari",
+     "București Anticari",
+     "București Mărțișor"
+    ],
+    "local": [
+     "Cluj Hoia",
+     "Cluj Cetățuia"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "AT",
+   "country": "Austria",
+   "real": "Same pojedyncze mecze od 24 lipca 2026: 1/8 finału pod koniec października, ćwierćfinały w lutym, półfinały na początku marca. Finał 1 maja 2027 w Klagenfurcie. Liczba 64 drużyn wynika z układu rund, wprost jej nie potwierdziłem.",
+   "second": "",
+   "final": {
+    "city": "Klagenfurt",
+    "seats": 32000,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 56 klubów bez drużyn rezerw, 6 rund, jeden mecz w rundzie. Finał na początku maja w Klagenfurcie, a gdy gra klub z tego stadionu, w Wiedniu.",
+   "clubs": 56,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Wiedeń",
+    "seats": 50865,
+    "for": [
+     "Klagenfurt Lendkanal"
+    ],
+    "local": [
+     "Wien Stadtbahn",
+     "Wien Walzer",
+     "Wien Kahlenberg",
+     "Wien Fiaker",
+     "Wien Naschmarkt"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "SC",
+   "country": "Szkocja",
+   "real": "137 klubów, jeden mecz w rundzie od 1 sierpnia 2026. Najsilniejsze kluby wchodzą od 4. rundy w styczniu. Półfinały 17–18 kwietnia i finał 22 maja 2027 na stadionie narodowym.",
+   "second": "Puchar ligi: 8 grup w lipcu, potem mecze pucharowe, finał 13 grudnia 2026 na tym samym stadionie. Jest też puchar niższych lig.",
+   "final": {
+    "city": "Glasgow",
+    "seats": 51866,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Puchar kraju i puchar ligi, oba dla wszystkich 32 klubów, po 6 rund, zawsze jeden mecz. Cztery kluby grające w Europie wchodzą do pucharu kraju od 1/8 finału, a do pucharu ligi od ćwierćfinału. Puchar ligi jest bez lipcowych grup, jego finał jest w grudniu. Oba finały w Glasgow, na stadionie narodowym.",
+   "clubs": 32,
+   "rounds": 6,
+   "entry": [
+    {
+     "from": "1/8 finału",
+     "clubs": 4,
+     "who": "kluby grające w pucharach Europy; wolne miejsca zajmują najwyżej sklasyfikowane kluby, a gdy klubów z Europy jest więcej, wchodzą najwyżej sklasyfikowane"
+    }
+   ],
+   "play": [
+    8,
+    24,
+    16,
+    8,
+    4,
+    2
+   ],
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Edynburg",
+    "seats": 20421,
+    "for": []
+   },
+   "secondGame": {
+    "name": "Puchar ligi",
+    "clubs": 32,
+    "rounds": 6,
+    "entry": [
+     {
+      "from": "Ćwierćfinał",
+      "clubs": 4,
+      "who": "kluby grające w pucharach Europy; wolne miejsca zajmują najwyżej sklasyfikowane kluby, a gdy klubów z Europy jest więcej, wchodzą najwyżej sklasyfikowane"
+     }
+    ],
+    "play": [
+     24,
+     16,
+     8,
+     8,
+     4,
+     2
+    ],
+    "legs": 1,
+    "final": {
+     "city": "Glasgow",
+     "seats": 51866,
+     "month": "grudzień"
+    },
+    "opis": "Wszystkie 32 kluby, 6 rund, zawsze jeden mecz, bez lipcowych grup. Cztery kluby grające w Europie wchodzą od ćwierćfinału.",
+    "przyBudowie": "Nie kopiować marcowego terminu finału z Anglii."
+   }
+  },
+  {
+   "code": "IE",
+   "country": "Irlandia",
+   "real": "44 kluby zawodowe i amatorskie, jeden mecz w rundzie, sezon wiosna–jesień. Finał 8 listopada 2026 na stadionie narodowym w Dublinie (36 093 widzów).",
+   "second": "",
+   "final": {
+    "city": "Dublin",
+    "seats": 51711,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 36 klubów, 6 rund, jeden mecz w rundzie, finał w Dublinie na stadionie narodowym. W grze finał jest w maju, naprawdę w listopadzie.",
+   "clubs": 35,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Cork",
+    "seats": 7485,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "DK",
+   "country": "Dania",
+   "real": "Ponad 100 drużyn (104 w 2025/26), runda po rundzie po jednym meczu, ćwierćfinały i półfinały jako dwumecze. Finał 6 maja 2027. Od 2027 żaden finalista nie gra u siebie: pierwszy wybór to Kopenhaga, w rezerwie Brøndby i Esbjerg.",
+   "second": "",
+   "final": {
+    "city": "Kopenhaga",
+    "seats": 38065,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 36 klubów, 6 rund, zawsze jeden mecz (naprawdę ćwierćfinały i półfinały to dwumecze). Finał w maju w Kopenhadze; gdy gra jego gospodarz, w Brøndby, a gdy grają kluby z obu tych miejsc, w Esbjergu.",
+   "clubs": 36,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Brøndby",
+    "seats": 28000,
+    "for": [
+     "København Nyhavn"
+    ],
+    "local": [
+     "Brøndby Haveby"
+    ]
+   },
+   "reserve2": {
+    "city": "Esbjerg",
+    "seats": 17442
+   },
+   "secondGame": null
+  },
+  {
+   "code": "SE",
+   "country": "Szwecja",
+   "real": "Rundy wstępne latem i jesienią, w lutym i marcu 32 drużyny w 8 grupach po 4, potem ćwierćfinał, półfinał i finał w maju. O gospodarzu finału decyduje losowanie. W 2026 finał był 14 maja na stadionie narodowym pod Sztokholmem. Od 2027/28 kluby z pucharów Europy wchodzą prosto do fazy grupowej.",
+   "second": "",
+   "final": {
+    "city": "Sztokholm",
+    "seats": 50653,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju bez grup: 63 kluby bez drużyny rezerw, 6 rund. Finał w maju zawsze w Sztokholmie (naprawdę gospodarza się losuje), a gdy gra klub z tego stadionu, w Göteborgu.",
+   "clubs": 63,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Göteborg",
+    "seats": 18454,
+    "for": [
+     "Solna Koppartälten"
+    ],
+    "local": [
+     "Göteborg Bockkranen",
+     "Göteborg Spårvagn",
+     "Göteborg Kronhuset",
+     "Göteborg Delsjön",
+     "Göteborg Feskekôrka"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "NO",
+   "country": "Norwegia",
+   "real": "128 drużyn, 7 rund po jednym meczu. Od niedawna gra się jesień–wiosna: start 22 sierpnia 2026, 4. runda w marcu, półfinały 12 maja, finał 29 maja 2027 na stadionie narodowym.",
+   "second": "",
+   "final": {
+    "city": "Oslo",
+    "seats": 27182,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 60 klubów, 6 rund, jeden mecz w rundzie, finał w maju w Oslo na stadionie narodowym.",
+   "clubs": 60,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Trondheim",
+    "seats": 21423,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "US",
+   "country": "USA (z Kanadą)",
+   "real": "USA: 80 klubów w 2026, jeden mecz w rundzie, finał 21 października 2026 w Columbus, na boisku finalisty. W 2027: 96 klubów, komplet 27 klubów najwyższej ligi z USA i finał 15 grudnia. Kanada ma osobny puchar: 15 klubów, półfinały jako dwumecze, finał 21 października 2026 w Montrealu.",
+   "second": "Puchar ligi dla poziomów 2 i 3. Do tego letni puchar z klubami z Meksyku (patrz część kontynentalna).",
+   "final": {
+    "city": "Nowy Jork",
+    "seats": 82500,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden wspólny puchar USA i Kanady (naprawdę to dwa osobne puchary): 72 kluby, 7 rund, jeden mecz w rundzie. Finał na dużym stadionie w Nowym Jorku, a gdy gra klub z Nowego Jorku lub okolicy, w Baltimore. Naprawdę finał jest jesienią, u jednego z finalistów. Pucharu ligi poziomów 2 i 3 na razie nie ma.",
+   "clubs": 72,
+   "rounds": 7,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Baltimore",
+    "seats": 70745,
+    "for": [
+     "New York Brownstones",
+     "New Jersey Palisades",
+     "Westchester Aqueduct",
+     "Paterson Great Falls"
+    ],
+    "local": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "MX",
+   "country": "Meksyk",
+   "real": "Dorośli nie mają pucharu kraju od 2020 roku. Federacja zapowiada stopniowy powrót od 2027, bez ogłoszonego formatu i dat. Miejsce finału jest więc naszą propozycją, a liczba miejsc pochodzi z danych, które gra już ma.",
+   "second": "Superpuchar mistrzów jesieni i wiosny. Do tego letni puchar z klubami z USA.",
+   "final": {
+    "city": "Meksyk",
+    "seats": 87523,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Puchar kraju od drugiego sezonu gry, bo prawdziwy wraca dopiero w sezonie 2027/28. Układ jest nasz: 51 klubów bez drużyny rezerw, 6 rund, jeden mecz w rundzie, finał w stolicy, a gdy gra jego gospodarz, w Puebli.",
+   "clubs": 51,
+   "rounds": 6,
+   "fromSeason": 2,
+   "reserve": {
+    "city": "Puebla",
+    "seats": 51726,
+    "for": [
+     "México Jacarandas",
+     "México Ahuehuetes",
+     "México Trajineras"
+    ],
+    "local": [
+     "Puebla Talavera"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "AR",
+   "country": "Argentyna",
+   "real": "Drabinka główna: 64 kluby (30 z najwyższej ligi i 34 z niższych), każdy mecz pojedynczy i na neutralnym boisku. Finał 2 grudnia 2026 w Santiago del Estero. Edycja 2027 zaczyna się w styczniu, także z 64 klubami.",
+   "second": "Superpuchary, jeden mecz: mistrzowie jesieni z mistrzami wiosny (19 grudnia 2026) oraz zwycięzca tego meczu ze zdobywcą pucharu kraju.",
+   "final": {
+    "city": "Santiago del Estero",
+    "seats": 30000,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 110 klubów, 7 rund, jeden mecz w rundzie. Finał w Santiago del Estero, a gdy gra jego gospodarz, w Córdobie. Naprawdę każdy mecz jest na neutralnym boisku, w grze tylko finał. W grze finał jest wiosną, naprawdę w grudniu.",
+   "clubs": 110,
+   "rounds": 7,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Córdoba",
+    "seats": 57000,
+    "for": [
+     "Santiago del Estero Bombo"
+    ],
+    "local": [
+     "Córdoba Cañada",
+     "Córdoba Cuarteto",
+     "Córdoba Andén",
+     "Córdoba Peperina"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "BR",
+   "country": "Brazylia",
+   "real": "126 klubów w 2026 i 128 w 2027. Najwyższa liga wchodzi od 5. rundy, od niej do półfinału dwumecze. Od 2026 jeden finał na neutralnym stadionie: 6 grudnia 2026 w stolicy.",
+   "second": "Superpuchar: jeden mecz na początku roku. Od marca do czerwca puchary regionów.",
+   "final": {
+    "city": "Brasília",
+    "seats": 72788,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 64 kluby, 6 rund, zawsze jeden mecz (naprawdę od piątej rundy do półfinału dwumecze). Finał zawsze w stolicy, w Brasílii: żaden klub w grze nie jest z tego miasta. W grze finał jest wiosną, naprawdę w grudniu. Pucharów regionów i mistrzostw stanowych nie ma.",
+   "clubs": 64,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Cuiabá",
+    "seats": 42788,
+    "for": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "CO",
+   "country": "Kolumbia",
+   "real": "Wszystkie 36 klubów dwóch lig: grupy (20 klubów) i 8 dwumeczów (16 klubów), potem 1/8 finału i ćwierćfinał po jednym meczu, półfinał i finał jako dwumecze. Drugi mecz finału 2026: 19 grudnia w Manizales, czyli u finalisty.",
+   "second": "Superpuchar: dwumecz mistrzów półroczy w styczniu.",
+   "final": {
+    "city": "Barranquilla",
+    "seats": 46788,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 64 kluby, 7 rund, jeden mecz w rundzie. Sześć klubów grających w pucharach kontynentu wchodzi od 1/8 finału. Naprawdę finał to dwumecz, u nas jeden mecz w Barranquilli, a gdy gra jego gospodarz, w Pereirze. W grze finał jest wiosną, naprawdę w grudniu.",
+   "clubs": 64,
+   "rounds": 7,
+   "entry": [
+    {
+     "from": "1/8 finału",
+     "clubs": 6,
+     "who": "kluby grające w pucharach kontynentu; wolne miejsca zajmują najwyżej sklasyfikowane kluby, a gdy takich klubów jest więcej, wchodzą najwyżej sklasyfikowane"
+    }
+   ],
+   "play": [
+    36,
+    40,
+    20,
+    16,
+    8,
+    4,
+    2
+   ],
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Pereira",
+    "seats": 30297,
+    "for": [
+     "Barranquilla Cumbiamba"
+    ],
+    "local": [
+     "Pereira Viaducto"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "CL",
+   "country": "Chile",
+   "real": "32 kluby z dwóch lig (edycja 2026): 8 grup po 4, od 1/8 finału dwumecze, jeden finał na neutralnym boisku 13 grudnia 2026 w Rancagui. Wpuszczono tam tylko 10 000 widzów. Formatu na 2027 nie znalazłem.",
+   "second": "Puchar ligi: 16 klubów najwyższej ligi, finał 14 listopada 2026 w Santiago. Superpuchar: cztery drużyny w styczniu.",
+   "final": {
+    "city": "Santiago",
+    "seats": 48665,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Puchar kraju bez grup: 32 kluby z poziomów 1 i 2, 5 rund, jeden mecz w rundzie, finał w Santiago, a gdy gra jego gospodarz, w Concepción. W grze finał jest wiosną, naprawdę w grudniu. Do tego puchar ligi dla 16 klubów poziomu 1.",
+   "clubs": 32,
+   "rounds": 5,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Concepción",
+    "seats": 30448,
+    "for": [
+     "Santiago Alameda"
+    ],
+    "local": [
+     "Concepción Biobío",
+     "Concepción Lagunas"
+    ]
+   },
+   "secondGame": {
+    "name": "Puchar ligi",
+    "clubs": 16,
+    "levels": [
+     1
+    ],
+    "rounds": 4,
+    "legs": 1,
+    "opis": "16 klubów poziomu 1, 4 rundy, zawsze jeden mecz. Zwycięzca dostaje miejsce w Wielkim Pucharze Południa."
+   }
+  },
+  {
+   "code": "JP",
+   "country": "Japonia",
+   "real": "88 drużyn, jeden mecz w rundzie, od sierpnia 2026. Finał 1 stycznia 2027 na stadionie narodowym, to noworoczna tradycja.",
+   "second": "Puchar ligi: wszystkie 60 klubów trzech lig, ćwierćfinały i półfinały jako dwumecze, finał 8 maja 2027 na tym samym stadionie. Superpuchar: jeden mecz mistrza ze zdobywcą pucharu, najbliższy w styczniu 2027.",
+   "final": {
+    "city": "Tokio",
+    "seats": 67750,
+    "neutral": true,
+    "month": "1 stycznia (22 grudnia w sezonach z mistrzostwami Azji)"
+   },
+   "game": "Puchar kraju: 60 klubów, 6 rund, jeden mecz w rundzie. Cztery wolne losy w pierwszej rundzie dostają te kluby z Azji, które w pucharze ligi zaczynają od 1/8 finału. Finał w Nowy Rok w Tokio (w sezonach z mistrzostwami Azji 22 grudnia, bo w Nowy Rok gra kadra). Do tego puchar ligi dla wszystkich 60 klubów, z finałem w maju, też w Tokio.",
+   "clubs": 60,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Jokohama",
+    "seats": 71624,
+    "for": []
+   },
+   "secondGame": {
+    "name": "Puchar ligi",
+    "clubs": 60,
+    "rounds": 7,
+    "entry": [
+     {
+      "from": "1/8 finału",
+      "clubs": 4,
+      "who": "cztery niżej notowane kluby grające w pucharach Azji"
+     },
+     {
+      "from": "Ćwierćfinał",
+      "clubs": 2,
+      "who": "dwa najwyżej notowane kluby grające w pucharach Azji"
+     }
+    ],
+    "play": [
+     44,
+     32,
+     16,
+     12,
+     8,
+     4,
+     2
+    ],
+    "legs": 1,
+    "final": {
+     "city": "Tokio",
+     "seats": 67750,
+     "month": "maj"
+    },
+    "opis": "Wszystkie 60 klubów, 7 rund, zawsze jeden mecz. Z sześciu klubów grających w Azji dwa najwyżej notowane zaczynają od ćwierćfinału, a cztery rundę wcześniej, od 1/8 finału."
+   }
+  },
+  {
+   "code": "KR",
+   "country": "Korea Południowa",
+   "real": "63 kluby zawodowe i amatorskie, pierwsza edycja jesień–wiosna. Rundy do 1/8 finału latem 2026, od ćwierćfinałów maj i czerwiec, finał 5 czerwca 2027. Miejsca na 2027 nie ogłoszono, wcześniej stałym miejscem był Seul.",
+   "second": "Superpuchar: jeden mecz na początku sezonu.",
+   "final": {
+    "city": "Seul",
+    "seats": 66704,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 41 klubów bez drużyny rezerw, 6 rund, jeden mecz w rundzie. Finał w Seulu na koniec sezonu, a gdy gra klub z tego stadionu, w Goyang.",
+   "clubs": 41,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Goyang",
+    "seats": 41311,
+    "for": [
+     "Seoul Namsan"
+    ],
+    "local": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "CN",
+   "country": "Chiny",
+   "real": "80 drużyn od marca do grudnia 2026, jeden mecz w rundzie. Druga liga wchodzi w 3. rundzie, najwyższa w 4. Finał 6 grudnia 2026 w Suzhou, już piąty w tym mieście.",
+   "second": "Superpuchar: jeden mecz tuż przed sezonem.",
+   "final": {
+    "city": "Suzhou",
+    "seats": 40933,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 51 klubów bez drużyn rezerw, 6 rund, jeden mecz w rundzie. Finał w Suzhou, a gdy gra klub z tego miasta, w Changsha. W grze finał jest wiosną, naprawdę w grudniu.",
+   "clubs": 51,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Changsha",
+    "seats": 55000,
+    "for": [
+     "Suzhou Yuanlin"
+    ],
+    "local": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "SA",
+   "country": "Arabia Saudyjska",
+   "real": "32 kluby z dwóch najwyższych lig, jeden mecz w rundzie, od 16 sierpnia 2026, 1/8 finału w styczniu, finał w maju 2027. Miejsca na 2027 nie ogłoszono, finał 2026 był 8 maja w Dżuddzie.",
+   "second": "Superpuchar: turniej czterech drużyn, 19–23 grudnia 2026 w Kuwejcie.",
+   "final": {
+    "city": "Dżudda",
+    "seats": 62345,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 32 kluby, cały poziom 1 i 14 drużyn z poziomu 2, 5 rund, jeden mecz w rundzie. Finał w maju w Dżuddzie, a gdy gra klub z tego stadionu, w Taif. Nazwa po prostu „Puchar kraju · Arabia Saudyjska”, bez tytułów władcy.",
+   "clubs": 32,
+   "rounds": 5,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Taif",
+    "seats": 20000,
+    "for": [
+     "Jeddah Rawashin",
+     "Jeddah Murjan"
+    ],
+    "local": [
+     "At-Taif Ward"
+    ]
+   },
+   "secondGame": null
+  },
+  {
+   "code": "IN",
+   "country": "Indie",
+   "real": "Letni puchar z tradycją od XIX wieku: grupy i faza pucharowa, od lipca do finału 23 sierpnia 2026 w Kalkucie. Dawny puchar federacji ma wstępnie wrócić na przełomie kwietnia i maja 2027.",
+   "second": "Superpuchar federacji, dat na 2026/27 nie potwierdziłem.",
+   "final": {
+    "city": "Kalkuta",
+    "seats": 68000,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju bez grup: 38 klubów, 6 rund, jeden mecz w rundzie. Finał w Kalkucie, a gdy gra klub z tego stadionu, w Cuttack. W grze finał jest wiosną, naprawdę w sierpniu.",
+   "clubs": 38,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Cuttack",
+    "seats": 45000,
+    "for": [
+     "Kolkata Setu",
+     "Kolkata Tram"
+    ],
+    "local": []
+   },
+   "secondGame": null
+  },
+  {
+   "code": "AU",
+   "country": "Australia",
+   "real": "777 klubów w eliminacjach stanowych, od lipca 32 drużyny w głównej drabince, jeden mecz w rundzie. Finał 10 października 2026 w Melbourne, na boisku finalisty. Od 2026 bez klubów z Nowej Zelandii.",
+   "second": "",
+   "final": {
+    "city": "Melbourne",
+    "seats": 30050,
+    "neutral": true,
+    "month": "maj"
+   },
+   "game": "Jeden puchar kraju: 54 kluby bez dwóch klubów z Nowej Zelandii, 6 rund, jeden mecz w rundzie. Finał zawsze w Melbourne (naprawdę u jednego z finalistów), a gdy gra klub z tego stadionu, w Canberze. W grze finał jest wiosną, naprawdę w październiku.",
+   "clubs": 54,
+   "rounds": 6,
+   "fromSeason": 1,
+   "reserve": {
+    "city": "Canberra",
+    "seats": 25011,
+    "for": [
+     "Melbourne Laneways",
+     "Melbourne Bluestone"
+    ],
+    "local": [
+     "Canberra Balloons"
+    ]
+   },
+   "secondGame": null
+  }
+ ],
+ "domesticRules": {
+  "opis": "Zasady wspólne dla wszystkich pucharów kraju.",
+  "mecze": "Zawsze jeden mecz w rundzie, bez grup.",
+  "rezerwy": "Drużyny rezerw (II, B) nigdy nie grają w pucharze kraju. Ta sama zasada poprawi Hiszpanię w dzisiejszej grze.",
+  "stadion": "Finał jest co roku w tym samym mieście. Gdy gra w nim klub z listy reserve.for, mecz przenosi się do miasta zapasowego. Pusta lista oznacza, że finał zostaje zawsze na miejscu. Gdy drugi finalista jest z miasta zapasowego (lista reserve.local), finał zostaje w głównym mieście, a w Danii idzie do reserve2. Decydują nazwy z list, nie liczba miejsc.",
+  "staleMiasto": "Holandia i Szwajcaria: finał zostaje w Rotterdamie i Bernie także wtedy, gdy gra tam miejscowy klub. final.neutral = false nie daje przewagi własnego boiska, gdy miejscowy klub nie gra w finale.",
+  "losy": "Liczba klubów rzadko jest potęgą dwójki, więc część klubów ma w pierwszej rundzie wolny los. Wolne losy dostają najpierw kluby grające w pucharach kontynentu, potem najsilniejsze. Tam, gdzie jest pole entry (Szkocja, Rumunia, Kolumbia, puchary ligi w Szkocji, Portugalii i Japonii), wskazane kluby zaczynają jeszcze później."
+ },
+ "continental": [
+  {
+   "zone": "Europa",
+   "real": "Najważniejszy klubowy puchar Europy.",
+   "format": "36 drużyn w jednej tabeli, 8 kolejek od 8 września 2026 do 27 stycznia 2027. Miejsca 1–8 do 1/8 finału, 9–24 do baraży. Rundy pucharowe to dwumecze. Finał 5 czerwca 2027 w Madrycie.",
+   "slots": "W 2026/27 nasze 18 krajów ma 31 z 36 miejsc.",
+   "name": "Liga Elity",
+   "nameEn": "Elite League",
+   "why": "Zostaje. Nazwa jest w grze, w dziesięciu językach i w zapisanych karierach.",
+   "game": "Zasady zostają bez zmian, zgadzają się z prawdziwymi. Zmienia się podział miejsc: od drugiego sezonu dostaje je 18 krajów. Mistrzowie krajów bez pewnego miejsca wchodzą przez eliminacje, które gra rozstrzyga w tle.",
+   "plan": {
+    "clubs": 36,
+    "phase": "jedna tabela",
+    "matchdays": 8,
+    "then": [
+     "Baraż (miejsca 9–24), dwumecz",
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 17,
+    "fromSeason": 1,
+    "stage": 2
+   }
+  },
+  {
+   "zone": "Europa",
+   "real": "Drugi klubowy puchar Europy.",
+   "format": "36 drużyn, 8 kolejek, awans i baraże jak w pierwszym pucharze. Finał 26 maja 2027 we Frankfurcie.",
+   "slots": "W 2026/27 nasze kraje mają 25 z 36 miejsc.",
+   "name": "Puchar Kontynentu",
+   "nameEn": "Continental Cup",
+   "why": "Zostaje. Przy innych kontynentach dopisz „Europa”, bo sama nazwa pasuje do każdego.",
+   "game": "Zasady zostają bez zmian, zmienia się podział miejsc. Zdobywca pucharu kraju nadal ma tu pierwszeństwo.",
+   "plan": {
+    "clubs": 36,
+    "phase": "jedna tabela",
+    "matchdays": 8,
+    "then": [
+     "Baraż (miejsca 9–24), dwumecz",
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 17,
+    "fromSeason": 1,
+    "stage": 2
+   }
+  },
+  {
+   "zone": "Europa",
+   "real": "Trzeci klubowy puchar Europy.",
+   "format": "36 drużyn, 6 kolejek od 15 października do 17 grudnia 2026, potem baraże i dwumecze. Finał 2 czerwca 2027 w Stambule.",
+   "slots": "W 2026/27 nasze kraje mają 21 z 36 miejsc.",
+   "name": "Puchar Odkrywców",
+   "nameEn": "Discoverers Cup",
+   "why": "Zostaje. Zmyślona i dobrze oddaje przygodę mniejszych klubów.",
+   "game": "Zasady zostają bez zmian, zmienia się podział miejsc. Dla Irlandii, Rumunii, Szwecji i Szwajcarii to najłatwiejsza droga do gry w Europie.",
+   "plan": {
+    "clubs": 36,
+    "phase": "jedna tabela",
+    "matchdays": 6,
+    "then": [
+     "Baraż (miejsca 9–24), dwumecz",
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 15,
+    "fromSeason": 1,
+    "stage": 2
+   }
+  },
+  {
+   "zone": "Ameryka Południowa",
+   "real": "Najważniejszy klubowy puchar Ameryki Południowej.",
+   "format": "47 klubów z 10 krajów. W 2027 trzy rundy wstępne jako dwumecze (2 lutego – 11 marca), potem 32 kluby w 8 grupach po 4 (6 kwietnia – 27 maja), 1/8 finału w sierpniu, ćwierćfinał we wrześniu, półfinał w październiku. Jeden finał: 28 listopada 2026 w Montevideo, następny 27 listopada 2027.",
+   "slots": "2027: Brazylia 8, Argentyna 7, Kolumbia 4, Chile 4. Razem 23 z 47.",
+   "name": "Wielki Puchar Południa",
+   "nameEn": "Grand Southern Cup",
+   "why": "Mówi, że to główny puchar, i wskazuje południe. Nie ma w nim słów z prawdziwej nazwy ani „mistrzostw”, więc nie myli się z turniejem reprezentacji. W wyszukiwarce nie znalazłem rozgrywek o tej nazwie. Słabość: każdy kraj ma własne południe, a „Copa Sul” to prawdziwy puchar regionu Brazylii. Dlatego w napisach zawsze stoi obok kontynent, a po portugalsku nazwa brzmi „Grande Copa Austral”.",
+   "game": "32 kluby, 8 grup po 4, sześć kolejek. Dwie najlepsze drużyny z grupy grają w 1/8 finału; kluby z tej samej grupy nie trafiają tam na siebie (nowa zasada od 2027 roku). Do półfinału dwumecze, na końcu jeden finał na neutralnym stadionie. Trzecia drużyna grupy przechodzi do Pucharu Dwóch Oceanów. Miejsca: Brazylia 7, Argentyna 6, Kolumbia 3, Chile 3, sześć pozostałych krajów 13. Naprawdę Kolumbia i Chile mają po 4 kluby, ale część z nich odpada w rundach wstępnych, których w grze nie ma. Terminy są takie jak w pucharach Europy: grupy od 28 sierpnia do 22 listopada, faza pucharowa od lutego, finał 26 maja (naprawdę w listopadzie). W napisach zawsze z kontynentem, np. „Wielki Puchar Południa · Ameryka Południowa”; tak samo w pucharach Północy i Wschodu.",
+   "plan": {
+    "clubs": 32,
+    "phase": "8 grup po 4",
+    "matchdays": 6,
+    "then": [
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 13,
+    "fromSeason": 1,
+    "places": {
+     "BR": 7,
+     "AR": 6,
+     "CO": 3,
+     "CL": 3,
+     "inne": 13
+    },
+    "sameGroupApart": "1/8 finału",
+    "thirdTo": "Puchar Dwóch Oceanów",
+    "stage": 3,
+    "calendar": [
+     "Kolejki 1–6: 28 sierpnia, 14 września, 13 i 19 października, 5 i 22 listopada",
+     "1/8 finału: 14 i 26 lutego",
+     "Ćwierćfinał: 16 marca i 3 kwietnia",
+     "Półfinał: 15 i 27 kwietnia",
+     "Finał: 26 maja"
+    ]
+   }
+  },
+  {
+   "zone": "Ameryka Południowa",
+   "real": "Drugi klubowy puchar Ameryki Południowej.",
+   "format": "44 kluby w 2027: pierwsza faza krajowa jako dwumecze, potem 8 grup po 4. Zwycięzcy grup do 1/8 finału, drugie miejsca grają w lipcu baraż z trzecimi zespołami głównego pucharu. Jeden finał: 21 listopada 2026 w Barranquilli, następny 20 listopada 2027 w Santa Cruz de la Sierra.",
+   "slots": "2027: Brazylia 6, Argentyna 6, Kolumbia 4, Chile 4. Razem 20.",
+   "name": "Puchar Dwóch Oceanów",
+   "nameEn": "Twin Oceans Cup",
+   "why": "Kontynent leży między Atlantykiem a Pacyfikiem, więc nazwa obejmuje też Brazylię, której „Andy” by nie objęły. Boliwia i Paragwaj nie mają morza, ale i one leżą między oceanami. W piłce nie znalazłem takiego pucharu. Po angielsku „Twin Oceans”, bo „Two Oceans” to znany maraton i oceanarium w Kapsztadzie.",
+   "game": "32 kluby, 8 grup po 4, sześć kolejek. Zwycięzcy grup idą prosto do 1/8 finału. Drugie drużyny grają o nią dwumecz z trzecimi drużynami grup Wielkiego Pucharu Południa. Dalej dwumecze i jeden finał. Miejsca: Brazylia 6, Argentyna 6, Kolumbia 3, Chile 3, sześć pozostałych krajów 14. Gdyby baraż z trzecimi drużynami nie zdążył do pierwszej wersji, z grupy wychodzą dwie drużyny i trzeba to napisać na stronie. Terminy: grupy od 28 sierpnia do 22 listopada, baraż na przełomie stycznia i lutego, finał 26 maja (naprawdę w listopadzie).",
+   "plan": {
+    "clubs": 32,
+    "phase": "8 grup po 4",
+    "matchdays": 6,
+    "then": [
+     "Baraż drugich drużyn z trzecimi z głównego pucharu, dwumecz",
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 15,
+    "fromSeason": 1,
+    "places": {
+     "BR": 6,
+     "AR": 6,
+     "CO": 3,
+     "CL": 3,
+     "inne": 14
+    },
+    "stage": 3,
+    "calendar": [
+     "Kolejki 1–6: 28 sierpnia, 14 września, 13 i 19 października, 5 i 22 listopada",
+     "Baraż: 21 stycznia i 2 lutego",
+     "1/8 finału: 14 i 26 lutego",
+     "Ćwierćfinał: 16 marca i 3 kwietnia",
+     "Półfinał: 15 i 27 kwietnia",
+     "Finał: 26 maja"
+    ]
+   }
+  },
+  {
+   "zone": "Ameryka Północna",
+   "real": "Najważniejszy klubowy puchar Ameryki Północnej, Środkowej i Karaibów.",
+   "format": "27 klubów, sam system pucharowy. W 2027 pierwsza runda 2–25 lutego (22 kluby, 5 czeka w 1/8 finału), 1/8 finału w marcu, ćwierćfinał w kwietniu, półfinał na przełomie kwietnia i maja, wszystko dwumecze. Jeden finał 5 czerwca 2027.",
+   "slots": "2027: Meksyk 9, liga USA i Kanady 6, zdobywca pucharu Kanady 1. Razem 16 z 27.",
+   "name": "Wielki Puchar Północy",
+   "nameEn": "Grand Northern Cup",
+   "why": "Para do „Wielkiego Pucharu Południa”: gracz od razu wie, że to ta sama ranga. Bez prawdziwych nazw i bez „mistrzostw”. „Northern Cup” to amatorski puchar w Irlandii Północnej, ale z „Grand” nie znalazłem niczego. Po portugalsku „Grande Copa Boreal”, bo „Copa Norte” to prawdziwy puchar regionu Brazylii.",
+   "game": "27 klubów, bez grup, tak jak naprawdę: 22 kluby grają pierwszą rundę, a 5 czeka w 1/8 finału. Do półfinału dwumecze, potem jeden finał, więc najwyżej 9 meczów. Meksyk 9 miejsc, USA z Kanadą 7 (w tym zawsze najlepszy klub z Kanady), inne kraje regionu 11. Terminy: pierwsza runda 21 stycznia i 2 lutego, 1/8 finału w lutym, finał 26 maja (naprawdę 5 czerwca).",
+   "plan": {
+    "clubs": 27,
+    "phase": "bez grup",
+    "then": [
+     "Pierwsza runda (22 kluby, 5 ma wolny los), dwumecz",
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 9,
+    "fromSeason": 1,
+    "places": {
+     "MX": 9,
+     "US": 7,
+     "inne": 11
+    },
+    "stage": 3,
+    "calendar": [
+     "Pierwsza runda: 21 stycznia i 2 lutego",
+     "1/8 finału: 14 i 26 lutego",
+     "Ćwierćfinał: 16 marca i 3 kwietnia",
+     "Półfinał: 15 i 27 kwietnia",
+     "Finał: 26 maja"
+    ]
+   }
+  },
+  {
+   "zone": "Ameryka Północna",
+   "real": "Letni puchar klubów z najwyższych lig USA i Meksyku.",
+   "format": "36 klubów, po 18 z każdej ligi, 4 sierpnia – 6 września 2026. Trzy mecze tylko z klubami drugiej ligi, dwie osobne tabele, po 4 najlepsze do ćwierćfinału, dalej pojedyncze mecze. Trzy najlepsze drużyny jadą do głównego pucharu kontynentu.",
+   "slots": "USA z Kanadą 18, Meksyk 18.",
+   "name": "Letni Puchar Północy",
+   "nameEn": "Northern Summer Cup",
+   "why": "Mówi, kiedy i gdzie się gra. Prawdziwa nazwa mówi o ligach, a tu tego słowa nie ma. Słabość: „letni puchar” brzmi w wielu językach jak turniej towarzyski, co pasuje do niższej rangi niż „Wielki”.",
+   "game": "Odłożony. To prawdziwe rozgrywki i jedna z dróg do głównego pucharu; na razie te trzy miejsca dostają kluby z tabeli ligi. Później wersja skrócona: 3 mecze z klubami drugiej ligi, ćwierćfinał, półfinał i finał, między 11 sierpnia a 12 września.",
+   "plan": {
+    "clubs": 36,
+    "phase": "3 mecze z klubami drugiej ligi",
+    "then": [
+     "Ćwierćfinał, jeden mecz",
+     "Półfinał, jeden mecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 6,
+    "stage": "później"
+   }
+  },
+  {
+   "zone": "Azja z Australią",
+   "real": "Najważniejszy klubowy puchar Azji (z Australią).",
+   "format": "32 kluby w dwóch strefach po 16, 8 kolejek od 14 września 2026. Po 8 najlepszych do 1/8 finału (dwumecze, 1–17 marca 2027). Od ćwierćfinału jeden turniej w Arabii Saudyjskiej, 23 kwietnia – 1 maja 2027, pojedyncze mecze.",
+   "slots": "2026/27: Arabia Saudyjska 5, Japonia 5, Korea Południowa 3, Chiny 2, Australia 1, Indie 0. Razem 16 z 32.",
+   "name": "Wielki Puchar Wschodu",
+   "nameEn": "Grand Eastern Cup",
+   "why": "Trzecia nazwa z tej samej rodziny. Omija słowo „Azja”, bo Puchar Azji to turniej reprezentacji, a do tego gra tu Australia. Arabia też pasuje, bo to Bliski Wschód. W wyszukiwarce nie znalazłem rozgrywek o tej nazwie. Po turecku nie wolno pisać „Büyük Doğu”: to nazwa ideologii i część nazwy organizacji terrorystycznej, stąd odwrócony szyk „Doğu Büyük Kupası”.",
+   "game": "32 kluby w dwóch osobnych tabelach po 16, 8 kolejek; po 8 najlepszych z każdej idzie do 1/8 finału. Zachód: Arabia Saudyjska 5, inne kraje 11. Wschód: Japonia 5, Korea Południowa 3, Chiny 2, Australia 1, inne kraje 5. 1/8 finału to dwumecze w marcu, a ćwierćfinał, półfinał i finał to pojedyncze mecze w jednym mieście w Arabii Saudyjskiej pod koniec kwietnia. Najwyżej 13 meczów. Indie nie mają tu miejsca: klub z Indii wchodzi dopiero po wygraniu Pucharu Siedmiu Mórz i gra wtedy w tabeli Zachód zamiast jednego z innych krajów. Kluby z Nowej Zelandii pomija się przy miejscu Australii. Ósma kolejka 6 grudnia, a nie w styczniu jak w Europie, bo w sezonach 2, 6, 10 i dalej co cztery lata trwają wtedy mistrzostwa Azji.",
+   "plan": {
+    "clubs": 32,
+    "phase": "dwie tabele po 16",
+    "matchdays": 8,
+    "then": [
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, jeden mecz",
+     "Półfinał, jeden mecz",
+     "Finał, jeden mecz"
+    ],
+    "finalTournament": {
+     "from": "Ćwierćfinał",
+     "where": "jedno miasto w Arabii Saudyjskiej",
+     "when": "koniec kwietnia"
+    },
+    "maxMatches": 13,
+    "fromSeason": 1,
+    "tables": {
+     "Zachód": {
+      "SA": 5,
+      "inne": 11
+     },
+     "Wschód": {
+      "JP": 5,
+      "KR": 3,
+      "CN": 2,
+      "AU": 1,
+      "inne": 5
+     }
+    },
+    "places": {
+     "SA": 5,
+     "JP": 5,
+     "KR": 3,
+     "CN": 2,
+     "AU": 1,
+     "inne": 16
+    },
+    "stage": 4
+   }
+  },
+  {
+   "zone": "Azja z Australią",
+   "real": "Drugi klubowy puchar Azji (z Australią).",
+   "format": "32 kluby, 8 grup po 4 (4 na zachodzie, 4 na wschodzie), mecz i rewanż od 15 września 2026, potem faza pucharowa. Daty finału 2027 nie znalazłem.",
+   "slots": "2026/27: Korea Południowa 2, Arabia Saudyjska 1, Chiny 1, Australia 1, Indie 1, Japonia 1 (źródła są tu niezgodne).",
+   "name": "Puchar Siedmiu Mórz",
+   "nameEn": "Seven Seas Cup",
+   "why": "„Siedem mórz” z opowieści o Sindbadzie to dawna droga statków z Arabii przez Indie do Chin, czyli właśnie ta część świata. Zwrot jest naturalny we wszystkich dziesięciu językach. Zastąpił „Puchar Morskich Szlaków”, który brzmiał jak regaty, w tłumaczeniach był drętwy i przypominał „morski Jedwabny Szlak”, czyli projekt polityczny. Sam „Jedwabny Szlak” odpada: były już turnieje o takiej nazwie, a w 2025 zaplanowano podobnie nazwany puchar klubów Azji Środkowej. Rozgrywek „Seven Seas Cup” w wyszukiwarce nie znalazłem.",
+   "game": "32 kluby, 8 grup po 4 (cztery na zachodzie i cztery na wschodzie), sześć kolejek, potem dwumecze i jeden finał. Terminy: grupy od 28 sierpnia do 22 listopada, 1/8 finału w lutym, finał 26 maja. Korea Południowa 2 miejsca; Japonia, Arabia Saudyjska, Chiny, Australia i Indie po 1; inne kraje 25. Ten puchar potrzebuje najwięcej wymyślonych rywali. Jeśli to za dużo pracy, Azja rusza bez niego.",
+   "plan": {
+    "clubs": 32,
+    "phase": "8 grup po 4",
+    "matchdays": 6,
+    "then": [
+     "1/8 finału, dwumecz",
+     "Ćwierćfinał, dwumecz",
+     "Półfinał, dwumecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 13,
+    "fromSeason": 1,
+    "places": {
+     "KR": 2,
+     "JP": 1,
+     "SA": 1,
+     "CN": 1,
+     "AU": 1,
+     "IN": 1,
+     "inne": 25
+    },
+    "stage": 4,
+    "calendar": [
+     "Kolejki 1–6: 28 sierpnia, 14 września, 13 i 19 października, 5 i 22 listopada",
+     "1/8 finału: 14 i 26 lutego",
+     "Ćwierćfinał: 16 marca i 3 kwietnia",
+     "Półfinał: 15 i 27 kwietnia",
+     "Finał: 26 maja"
+    ]
+   }
+  },
+  {
+   "zone": "Świat",
+   "real": "Coroczne mecze mistrzów kontynentów.",
+   "format": "6 klubów, same pojedyncze mecze. W 2026: 26 sierpnia Azja z Oceanią w Dżuddzie, 19 września zwycięzca z Afryką w Pretorii, 9 grudnia mecz mistrzów obu Ameryk, 12 grudnia półfinał, 16 grudnia finał w Katarze. Mistrz Europy gra tylko finał.",
+   "slots": "Po jednym miejscu dla mistrza Europy, Ameryki Południowej, Ameryki Północnej, Azji, Afryki i Oceanii.",
+   "name": "Superpuchar Planety",
+   "nameEn": "Global Super Cup",
+   "why": "„Superpuchar” kibic zna jako mecz zwycięzców pucharów, „planeta” mówi, że chodzi o cały świat. Omija „Finał Kontynentów”, zbyt bliski naszemu „Pucharowi Kontynentu”, oraz „Globe”, bo to znana marka gali piłkarskiej. Po angielsku „Global”, a nie „Planet”: w Anglii działała „Planet Super League”, ekologiczna akcja klubów piłkarskich dla kibiców i szkół.",
+   "game": "Sześciu mistrzów kontynentów i dwie ścieżki. Pierwsza: mistrz Ameryki Południowej z mistrzem Ameryki Północnej. Druga: mistrz Azji z mistrzem Oceanii, a zwycięzca z mistrzem Afryki. Azja gra z Oceanią 24 sierpnia, zwycięzca z Afryką 10 września, a obie Ameryki 30 listopada. Zwycięzcy ścieżek grają półfinał 12 grudnia, a finał z mistrzem Europy jest 23 grudnia. Wcześniejsze mecze gra rozstrzyga w tle, chyba że bierze w nich udział klub zawodnika. Od drugiego sezonu, bo w pierwszym nie ma jeszcze mistrzów kontynentów. Prawdziwy termin finału, 16 grudnia, odpada: dzień później w grze jest czwarta runda pucharu Anglii, Hiszpanii i Włoch. 23 grudnia jest trzy dni po ostatniej kolejce ligowej przed przerwą (20 grudnia), a następna jest dopiero 8 stycznia. Mistrzowie Afryki i Oceanii to kluby zagraniczne, bo tych lig nie planujemy.",
+   "plan": {
+    "clubs": 6,
+    "phase": "pojedyncze mecze",
+    "paths": [
+     [
+      "Ameryka Południowa",
+      "Ameryka Północna"
+     ],
+     [
+      "Azja",
+      "Oceania",
+      "Afryka"
+     ]
+    ],
+    "then": [
+     "Mecze ścieżek, jeden mecz",
+     "Półfinał 12 grudnia, jeden mecz",
+     "Finał 23 grudnia z mistrzem Europy, jeden mecz"
+    ],
+    "maxMatches": 4,
+    "fromSeason": 2,
+    "stage": 5,
+    "calendar": [
+     "Azja – Oceania: 24 sierpnia",
+     "Zwycięzca – Afryka: 10 września",
+     "Ameryka Południowa – Ameryka Północna: 30 listopada",
+     "Półfinał: 12 grudnia",
+     "Finał: 23 grudnia"
+    ],
+    "sprawdzic": "W sezonach z mistrzostwami Azji (2, 6, 10 i dalej co cztery) finał pucharu Japonii jest 22 grudnia, a turniej kadr zaczyna się 24 grudnia. Przed etapem 5 ustalić, co wtedy, gdy finalistą jest klub z Japonii albo w finale ma zagrać powołany zawodnik z Azji."
+   }
+  },
+  {
+   "zone": "Świat",
+   "real": "Wielki klubowy turniej świata co cztery lata.",
+   "format": "Ostatni w 2025: 32 kluby, 8 grup po 4, dwie najlepsze drużyny do 1/8 finału, pojedyncze mecze, 14 czerwca – 13 lipca w USA. Następny latem 2029. Gospodarza nie ogłoszono; według zapowiedzi zagra 48 klubów.",
+   "slots": "W 2025: Europa 12, Ameryka Południowa 6, Ameryka Północna 4, Azja 4, Afryka 4, Oceania 1, gospodarz 1. Podziału na 2029 nie potwierdzono.",
+   "name": "Klubowy Turniej Planety",
+   "nameEn": "Global Club Tournament",
+   "why": "Mówi trzy rzeczy naraz: grają kluby, to turniej i chodzi o cały świat. Tworzy parę z „Superpucharem Planety”. Zastąpił „Wielki Turniej Klubów”: słowo „Wielki” oznacza już główny puchar jednego kontynentu, a „wielki turniej” to w medalach gry turniej reprezentacji. Nie ma słów „mistrzostwa” ani „świat”, więc nie myli się z prawdziwą nazwą. W wyszukiwarce nie znalazłem takich rozgrywek.",
+   "game": "Odpowiednik klubowych mistrzostw świata: 32 kluby, zwycięzcy głównych pucharów kontynentów z czterech ostatnich lat i najlepsi z rankingu, najwyżej dwa z jednego kraju (więcej tylko wtedy, gdy więcej klubów z tego kraju wygrało główny puchar). Europa 12, Ameryka Południowa 6, Ameryka Północna 4, Azja 4, Afryka 4, Oceania 1, kraj gospodarza 1. Pierwszy raz latem 2029, czyli po trzecim sezonie kariery, potem co cztery lata; 16 czerwca – 15 lipca, 8 grup po 4, najwyżej 7 meczów. Układ jest z 2025 roku; w 2029 prawdziwy turniej ma mieć 48 klubów, dlatego liczba klubów i grup jest ustawieniem, a nie stałą. Zwycięzców sprzed kariery trzeba wpisać z góry. Mistrzostwa świata, Europy i Ameryki Południowej są w innych latach. Turniej nakłada się na mistrzostwa Ameryki Północnej, a od 2033 roku także Afryki: powołany zawodnik jest wtedy z kadrą, a klub gra bez niego.",
+   "plan": {
+    "clubs": 32,
+    "groups": 8,
+    "groupSize": 4,
+    "then": [
+     "1/8 finału, jeden mecz",
+     "Ćwierćfinał, jeden mecz",
+     "Półfinał, jeden mecz",
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 7,
+    "firstYear": 2029,
+    "everyYears": 4,
+    "dates": "16 czerwca – 15 lipca",
+    "places": {
+     "Europa": 12,
+     "Ameryka Południowa": 6,
+     "Ameryka Północna": 4,
+     "Azja": 4,
+     "Afryka": 4,
+     "Oceania": 1,
+     "gospodarz": 1
+    },
+    "maxPerCountry": 2,
+    "settings": "liczba klubów i grup do zmiany, np. 48 klubów w 12 grupach",
+    "stage": 5
+   }
+  },
+  {
+   "zone": "Europa",
+   "real": "Jeden mecz zwycięzcy pierwszego pucharu Europy ze zwycięzcą drugiego, w sierpniu, na neutralnym stadionie.",
+   "format": "Jeden mecz zwycięzcy pierwszego pucharu Europy ze zwycięzcą drugiego, w sierpniu, na neutralnym stadionie.",
+   "slots": "Dwa kluby.",
+   "name": "Superpuchar Elity",
+   "nameEn": "Elite Super Cup",
+   "why": "Nazwa robocza, zbudowana z nazwy głównego pucharu. W wyszukiwarce nie znalazłem rozgrywek o tej nazwie. Przed budową przetłumaczyć na dziesięć języków.",
+   "game": "Jeden mecz: zwycięzca Ligi Elity ze zdobywcą Pucharu Kontynentu, około 12 sierpnia, od drugiego sezonu. Dotyczy tylko dwóch klubów, więc prawie nie zwiększa liczby meczów.",
+   "plan": {
+    "clubs": 2,
+    "phase": "jeden mecz",
+    "then": [
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 1,
+    "fromSeason": 2,
+    "stage": 2
+   }
+  },
+  {
+   "zone": "Ameryka Południowa",
+   "real": "Dwumecz zwycięzcy głównego pucharu ze zwycięzcą drugiego. W 2027 roku 18 i 25 lutego.",
+   "format": "Dwumecz zwycięzcy głównego pucharu ze zwycięzcą drugiego. W 2027 roku 18 i 25 lutego.",
+   "slots": "Dwa kluby.",
+   "name": "Superpuchar Południa",
+   "nameEn": "Southern Super Cup",
+   "why": "Nazwa robocza, zbudowana z nazwy głównego pucharu. W wyszukiwarce nie znalazłem rozgrywek o tej nazwie. Przed budową przetłumaczyć na dziesięć języków (po portugalsku „Austral”, jak w głównym pucharze, bo „Sul” jest w nazwach prawdziwych pucharów Brazylii).",
+   "game": "Jeden mecz: zwycięzca Wielkiego Pucharu Południa ze zdobywcą Pucharu Dwóch Oceanów, na początku sezonu gry, od drugiego sezonu. Dotyczy tylko dwóch klubów, więc prawie nie zwiększa liczby meczów.",
+   "plan": {
+    "clubs": 2,
+    "phase": "jeden mecz",
+    "then": [
+     "Finał, jeden mecz"
+    ],
+    "maxMatches": 1,
+    "fromSeason": 2,
+    "stage": 3
+   }
+  }
+ ],
+ "continentalRules": {
+  "opis": "Zasady wspólne dla pucharów kontynentów i świata.",
+  "kolejnoscMiejsc": {
+   "opis": "Kto w kraju dostaje miejsca. Jedna kolejność poza Europą; Europa ma własną tabelę w europe.table.",
+   "kolejnosc": [
+    "mistrz kraju (przy dwóch tytułach obaj mistrzowie połów)",
+    "zdobywca pucharu kraju",
+    "w Chile także zwycięzca pucharu ligi",
+    "najlepsi w tabeli całego roku"
+   ],
+   "wyjatki": {
+    "AU": "Miejsce w Wielkim Pucharze Wschodu dostaje lider tabeli; kluby z Nowej Zelandii się pomija.",
+    "IN": "Miejsce w Pucharze Siedmiu Mórz dostaje lider tabeli.",
+    "CO": "Zdobywca pucharu kraju gra w Pucharze Dwóch Oceanów.",
+    "US": "Jedno z siedmiu miejsc w Wielkim Pucharze Północy dostaje zawsze najlepszy klub z Kanady."
+   },
+   "podwojny": "Gdy ten sam klub wygrywa obie połowy sezonu albo mistrz zdobywa też puchar kraju, wolne miejsce przechodzi na najwyżej sklasyfikowany klub tabeli całego roku, który nie ma jeszcze miejsca. Tak samo jest, gdy w poprzednim sezonie nie było pucharu kraju, czyli w Meksyku po pierwszym sezonie.",
+   "pierwszySezon": "W pierwszym sezonie nie ma jeszcze mistrzów ani zdobywców pucharów, więc w Amerykach i Azji miejsca kraju dostają jego najsilniejsze kluby (bez klubów z noEurope; w USA i Kanadzie jedno miejsce ma najsilniejszy klub z Kanady). Europa ma w pierwszym sezonie prawdziwy podział. W starej karierze pierwszy sezon to ten, w którym doszły nowe ligi danego etapu: wszystkie pola fromSeason liczy się od tego lata, a nie od początku kariery."
+  },
+  "nagroda": "Wygrywasz drugi puchar, za rok grasz w głównym. Wygrywasz główny, grasz o Superpuchar Planety i masz miejsce w najbliższym Turnieju Planety. Wygrywasz Puchar Odkrywców, trzeci puchar Europy, za rok grasz w Pucharze Kontynentu.",
+  "miejsceZwyciezcy": "Liczba klubów w pucharze się nie zmienia. W Europie, Ameryce Południowej i Azji zwycięzca, który nie ma tego miejsca ze swojej ligi, wchodzi kosztem jednego klubu z „innych krajów”, tak jak dziś w Europie. W Azji zabiera miejsce w swojej tabeli: klub z Indii i z Arabii Saudyjskiej gra w tabeli Zachód, kluby z Japonii, Korei Południowej, Chin i Australii w tabeli Wschód. Gdy zwycięzca ma już z ligi miejsce w tym samym albo wyższym pucharze, nic się nie zmienia. Gdy miał miejsce w niższym pucharze, oddaje je klubowi, którego zastępuje.",
+  "bezMiejsca": "Kluby z listy noEurope w pliku kraju (rezerwy, Vaduz, dwa kluby z Nowej Zelandii) nie dostają miejsca, przechodzi ono na następny klub.",
+  "superpucharyKrajowe": {
+   "opis": "Na razie nie ma ich w żadnym kraju. W ostatnim etapie jeden wspólny mecz: mistrz kraju ze zdobywcą pucharu, na początku sezonu, od drugiego sezonu, tylko w krajach, które naprawdę mają superpuchar. Zamiast turniejów czterech drużyn też jest jeden mecz. W Argentynie, Meksyku i Kolumbii grają mistrzowie obu połów sezonu. Gdy oba trofea ma ten sam klub, jego rywalem jest najwyżej sklasyfikowany z pozostałych klubów w tabeli całego roku, zwykle wicemistrz.",
+   "kraje": [
+    "PL",
+    "EN",
+    "ES",
+    "IT",
+    "DE",
+    "FR",
+    "NL",
+    "BE",
+    "PT",
+    "TR",
+    "RO",
+    "BR",
+    "AR",
+    "MX",
+    "CO",
+    "CL",
+    "JP",
+    "KR",
+    "CN",
+    "SA",
+    "IN"
+   ],
+   "stage": 5,
+   "sprawdzic": "Listę krajów sprawdzić jeszcze raz przed budową, zwłaszcza Koreę Południową, bo jej superpucharu nie potwierdzono."
+  }
+ },
+ "europe": {
+  "slots": "Fazy ligowe 2026/27 (pierwszy / drugi / trzeci puchar), policzone z list drużyn: Anglia 5/3/1, Hiszpania 5/2/1, Włochy 4/2/1, Niemcy 4/2/1, Francja 3/3/1, Holandia 2/2/2, Portugalia 2/2/1, Belgia 1/2/2, Turcja 2/1/1, Polska 0/2/0, Szkocja 0/1/1, Austria 1/2/0, Szwajcaria 0/0/2, Dania 0/0/4, Norwegia 2/1/1, Szwecja 0/0/1, Rumunia 0/0/1, Irlandia 0/0/0. Razem 31/25/21, dla innych krajów zostało 5/11/15. Gra ma dziś w pierwszym sezonie dokładnie taki sam podział.\nKluby zgłoszone na 2026/27, razem z eliminacjami: kraje z miejsc 1–5 rankingu po 7, a Anglia i Hiszpania o jeden klub więcej, bo były najlepsze w poprzednim sezonie. Holandia 6. Portugalia, Belgia, Turcja, Norwegia, Austria, Szkocja i Polska po 5. Dania, Szwajcaria, Szwecja, Rumunia i Irlandia po 4. Zdobywca pucharu Europy może dostać dodatkowe miejsce.\nZgłoszenia na 2027/28 według rankingu z wiosny 2026: Anglia, Hiszpania, Włochy, Niemcy i Francja po 7 (dwa dodatkowe miejsca rozstrzygną się wiosną 2027). Portugalia 6. Holandia, Belgia, Turcja, Polska, Dania i Norwegia po 5. Szkocja, Austria, Szwajcaria, Szwecja, Rumunia i Irlandia po 4. Mistrz Polski zaczyna wtedy od ostatniej rundy eliminacji pierwszego pucharu. Miejsce Austrii w rankingu (około 17.) i dokładny podział Portugalii, Belgii i Turcji mam potwierdzone tylko częściowo.",
+  "table": [
+   {
+    "place": 1,
+    "code": "EN",
+    "country": "Anglia",
+    "liga": 5,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 0,
+    "razem": 8
+   },
+   {
+    "place": 2,
+    "code": "ES",
+    "country": "Hiszpania",
+    "liga": 5,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 0,
+    "razem": 8
+   },
+   {
+    "place": 3,
+    "code": "IT",
+    "country": "Włochy",
+    "liga": 4,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 0,
+    "razem": 7
+   },
+   {
+    "place": 4,
+    "code": "DE",
+    "country": "Niemcy",
+    "liga": 4,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 0,
+    "razem": 7
+   },
+   {
+    "place": 5,
+    "code": "FR",
+    "country": "Francja",
+    "liga": 3,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 7
+   },
+   {
+    "place": 6,
+    "code": "PT",
+    "country": "Portugalia",
+    "liga": 2,
+    "kontynent": 2,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 6
+   },
+   {
+    "place": 7,
+    "code": "NL",
+    "country": "Holandia",
+    "liga": 1,
+    "kontynent": 1,
+    "odkrywcy": 2,
+    "eliminacje": 1,
+    "razem": 5
+   },
+   {
+    "place": 8,
+    "code": "BE",
+    "country": "Belgia",
+    "liga": 1,
+    "kontynent": 1,
+    "odkrywcy": 2,
+    "eliminacje": 1,
+    "razem": 5
+   },
+   {
+    "place": 9,
+    "code": "TR",
+    "country": "Turcja",
+    "liga": 1,
+    "kontynent": 1,
+    "odkrywcy": 2,
+    "eliminacje": 1,
+    "razem": 5
+   },
+   {
+    "place": 10,
+    "code": "PL",
+    "country": "Polska",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 11,
+    "code": "DK",
+    "country": "Dania",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 12,
+    "code": "NO",
+    "country": "Norwegia",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 13,
+    "code": "AT",
+    "country": "Austria",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 14,
+    "code": "SC",
+    "country": "Szkocja",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 15,
+    "code": "CH",
+    "country": "Szwajcaria",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 16,
+    "code": "SE",
+    "country": "Szwecja",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 17,
+    "code": "RO",
+    "country": "Rumunia",
+    "liga": 0,
+    "kontynent": 1,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 3
+   },
+   {
+    "place": 18,
+    "code": "IE",
+    "country": "Irlandia",
+    "liga": 0,
+    "kontynent": 0,
+    "odkrywcy": 1,
+    "eliminacje": 1,
+    "razem": 2
+   }
+  ],
+  "sums": {
+   "opis": "Każdy puchar ma 36 klubów, razem 108.",
+   "Liga Elity": {
+    "wprost": 26,
+    "z eliminacji": 7,
+    "inne kraje": 3
+   },
+   "Puchar Kontynentu": {
+    "wprost": 23,
+    "przegrani z eliminacji": 7,
+    "inne kraje": 6
+   },
+   "Puchar Odkrywców": {
+    "wprost": 21,
+    "przegrani z pierwszej rundy eliminacji": 4,
+    "inne kraje": 11
+   }
+  },
+  "qualifying": {
+   "opis": "Całe eliminacje gra rozstrzyga w tle według siły klubów, zanim zacznie się sezon. Nikt nie odpada z Europy: przegrany gra w niższym pucharze.",
+   "mistrzowie": "12 klubów: mistrzowie krajów z miejsc 10–18 w rankingu oraz 3 mistrzów innych krajów. Najpierw gra 8 niżej notowanych; 4 przegranych trafia do Pucharu Odkrywców. Potem 4 zwycięzców i 4 wyżej notowanych: 4 kluby wchodzą do Ligi Elity, 4 do Pucharu Kontynentu.",
+   "ligowa": "6 klubów: po jednym klubie bez tytułu mistrza z krajów z miejsc 5–9 w rankingu (pierwszy klub tabeli, który nie ma pewnego miejsca w Lidze Elity) oraz 1 klub innego kraju. 3 wchodzą do Ligi Elity, 3 do Pucharu Kontynentu.",
+   "wiadomosci": [
+    "Twój klub wszedł do Ligi Elity",
+    "Zagracie w Pucharze Kontynentu",
+    "Zagracie w Pucharze Odkrywców"
+   ],
+   "pozniej": "Można dodać jeden sierpniowy dwumecz, w którym zawodnik sam gra o Ligę Elity.",
+   "naStart": "Na początku miejsca 5–9 mają Francja, Portugalia, Holandia, Belgia i Turcja, a miejsca 10–18 Polska, Dania, Norwegia, Austria, Szkocja, Szwajcaria, Szwecja, Rumunia i Irlandia. Potem decyduje ranking, nie nazwa kraju."
+  },
+  "proposal": "Sezon 1: zostaje dzisiejszy podział, bo zgadza się z prawdziwym 2026/27. W etapie 1 obowiązuje jeszcze zasada przejściowa z pola etap1. Od etapu 2, zawsze od drugiego sezonu, obowiązuje tabela europe.table, zawsze 108 klubów w trzech pucharach po 36. Wiersze należą do miejsca w rankingu krajów, a nie do nazwy kraju, więc dobre lata Polski dają jej więcej miejsc. Anglia i Hiszpania mają w Lidze Elity 4 miejsca i 1 premię; premia co roku przechodzi na dwa kraje z najlepszym poprzednim sezonem.\nZgłoszenia: kraje zgłaszają kluby z tabeli, która kończy się w maju, także Norwegia, Szwecja i Irlandia, bo w grze wszyscy grają jednym kalendarzem. Zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu (w Irlandii w Pucharze Odkrywców). Zwycięzcy pucharów Europy wchodzą wyżej kosztem klubu z innych krajów, jak dziś.\nEliminacje: mistrz każdego z dziewięciu krajów bez pewnego miejsca, także Polski, walczy o Ligę Elity. Wszystko rozstrzyga się w tle według siły klubów, a gracz widzi jedną wiadomość. Kto przegra, gra jesienią w niższym pucharze.\nNasze 18 krajów ma 84 kluby, dla innych krajów Europy zostają 24 miejsca (20 wprost i 4 w eliminacjach). Dziś gra ma 31 takich klubów, więc nowych nie trzeba wymyślać.",
+  "etap1": {
+   "opis": "Zasada przejściowa: Holandia i Szkocja wchodzą do gry w etapie 1, a nowy podział z europe.table i eliminacje dopiero w etapie 2.",
+   "miejsca": {
+    "NL": {
+     "liga": 2,
+     "kontynent": 2,
+     "odkrywcy": 2
+    },
+    "SC": {
+     "liga": 0,
+     "kontynent": 1,
+     "odkrywcy": 1
+    }
+   },
+   "zasada": "Oba kraje mają w etapie 1 tyle miejsc, ile dziś zajmują ich kluby jako stali goście, razem 8. W pierwszym sezonie grają te same kluby co dziś. Od drugiego miejsca dostają najlepsi z ich własnych tabel, a zdobywca pucharu kraju ma pierwszeństwo w Pucharze Kontynentu, jak w sześciu obecnych krajach. Podział między sześć obecnych krajów i inni goście zostają bez zmian. Od etapu 2 obowiązuje europe.table."
+  }
+ },
+ "sources": [
+  {
+   "title": "2026–27 UEFA Champions League (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Champions_League"
+  },
+  {
+   "title": "2026/27 Champions League: teams, dates, draws, format, final",
+   "url": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"
+  },
+  {
+   "title": "2026–27 UEFA Champions League qualifying (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Champions_League_qualifying"
+  },
+  {
+   "title": "2026–27 UEFA Europa League league phase (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Europa_League_league_phase"
+  },
+  {
+   "title": "2026/27 Conference League: teams, dates, draws, format, final",
+   "url": "https://uefa.com/uefaconferenceleague/news/02a6-20d57d15f093-a90cf54c928f-1000--2026-27-conference-league-teams-dates-draws-format-final/"
+  },
+  {
+   "title": "Lista dostępu 2027/28",
+   "url": "https://blog.kalendarz-kibica.pl/2026/05/lista-dostepu-2027-28-lm/"
+  },
+  {
+   "title": "Ranking krajów: Polska na 12. miejscu",
+   "url": "http://www.90minut.pl/news/340/news3409448-Ranking-UEFA-Polska-na-12-miejscu.html"
+  },
+  {
+   "title": "Meczyki: miejsca polskich klubów po zmianach",
+   "url": "https://www.meczyki.pl/newsy/pilka-nozna/historyczne-wiesci-dla-polskich-klubow-uefa-oglosila-to-juz-pewne/312541"
+  },
+  {
+   "title": "NL Times: Holandia spada na 7. miejsce",
+   "url": "https://nltimes.nl/2026/03/13/netherlands-drops-7th-uefa-rankings-losing-second-direct-champions-league-spot"
+  },
+  {
+   "title": "Eurocoeff: access list",
+   "url": "https://eurocoeff.com/en/access-list/"
+  },
+  {
+   "title": "Szwecja w rankingu krajów 2026/27",
+   "url": "https://hurbra.se/sverige-uefa-koefficient-2026-27/"
+  },
+  {
+   "title": "Fanatik: Rumunia w pucharach 2027/28",
+   "url": "https://www.fanatik.ro/romania-se-prabuseste-in-clasamentul-coficientilor-cate-echipe-vom-avea-in-cupele-europene-in-sezonul-2027-2028-21447701"
+  },
+  {
+   "title": "Vienna.at: Austria i miejsca w pucharach",
+   "url": "https://www.vienna.at/oesterreich-droht-verlust-von-europacup-startplatz/9761063"
+  },
+  {
+   "title": "VI: data finału pucharu Holandii 2026/27",
+   "url": "https://www.vi.nl/nieuws/op-deze-datum-is-de-finale-van-de-knvb-beker-2026-27"
+  },
+  {
+   "title": "Beker van België 2026-27 (Wikipedia)",
+   "url": "https://nl.wikipedia.org/wiki/Beker_van_Belgi%C3%AB_2026-27"
+  },
+  {
+   "title": "2026–27 Swiss Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Swiss_Cup"
+  },
+  {
+   "title": "Maisfutebol: puchar Portugalii 2026/27",
+   "url": "https://maisfutebol.iol.pt/cronologia/6b293bffd34e08e17ee2e3cb"
+  },
+  {
+   "title": "Türkiye Kupası 2026-27 (Wikipedia)",
+   "url": "https://tr.wikipedia.org/wiki/2026-27_T%C3%BCrkiye_Kupas%C4%B1"
+  },
+  {
+   "title": "2026 Turkish Cup final (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Turkish_Cup_final"
+  },
+  {
+   "title": "2026–27 Cupa României (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cupa_Rom%C3%A2niei"
+  },
+  {
+   "title": "2026 Cupa României final (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Cupa_Rom%C3%A2niei_final"
+  },
+  {
+   "title": "Puchar Austrii: wszystkie mecze",
+   "url": "https://www.weltfussball.at/wettbewerb/co86/oesterreich-oefb-cup/alle-spiele/"
+  },
+  {
+   "title": "Wörthersee Stadion (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/W%C3%B6rthersee_Stadion"
+  },
+  {
+   "title": "Scottish FA: format pucharu 2026/27",
+   "url": "https://www.scottishfa.co.uk/en/news/scottish-gas-mens-scottish-cup-format-and-composition-finalised-ahead-of-2026-2027-season"
+  },
+  {
+   "title": "2026–27 Scottish League Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_League_Cup"
+  },
+  {
+   "title": "2026 FAI Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_FAI_Cup"
+  },
+  {
+   "title": "Bold: finał pucharu Danii bez gospodarza",
+   "url": "https://bold.dk/fodbold/stillinger/pokalen/nyheder/stor-pokalaendring-ingen-far-hjemmebane-i-finalen"
+  },
+  {
+   "title": "Svensk Fotboll: finał pucharu Szwecji 2026",
+   "url": "https://www.svenskfotboll.se/nyheter/cuper/2026/05/svc-herr-maif-hif/"
+  },
+  {
+   "title": "Tvmatchen: nowe zasady pucharu Szwecji",
+   "url": "https://www.tvmatchen.nu/sport/fotboll/svenska-cupen-nya-regler-europalagen/"
+  },
+  {
+   "title": "2026–27 Norwegian Football Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Norwegian_Football_Cup"
+  },
+  {
+   "title": "2026 U.S. Open Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_U.S._Open_Cup"
+  },
+  {
+   "title": "TheCup.us: format 2027",
+   "url": "https://thecup.us/2026/09/03/2027-us-open-cup-format-all-mls-teams-return-to-the-competition/"
+  },
+  {
+   "title": "2026 Canadian Championship (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Canadian_Championship"
+  },
+  {
+   "title": "Azteca Morelos: powrót pucharu Meksyku",
+   "url": "https://www.aztecamorelos.com/deportes/regresa-la-copa-mx-esto-es-lo-que-se-sabe-hasta-el-momento/"
+  },
+  {
+   "title": "La Nación: finał pucharu Argentyny 2026",
+   "url": "https://www.lanacion.com.ar/deportes/futbol/donde-se-juega-la-final-de-la-copa-argentina-2026-nid01122026/"
+  },
+  {
+   "title": "C5N: puchar Argentyny 2027",
+   "url": "https://www.c5n.com/se-sortean-los-cruces-la-copa-argentina-2027-nuevo-formato-fecha-inicio-y-los-equipos-que-ya-estan-clasificados-n256935"
+  },
+  {
+   "title": "2026 Copa do Brasil (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Copa_do_Brasil"
+  },
+  {
+   "title": "Exame: puchar Brazylii 2027 ze 128 klubami",
+   "url": "https://exame.com/esporte/copa-do-brasil-2027-tera-128-clubes-veja-classificados-e-fases/"
+  },
+  {
+   "title": "Win Sports: puchar Kolumbii 2026",
+   "url": "https://www.winsports.co/futbol-colombiano/noticias/copa-betplay-2026-llaves-grupos-y-calendario-confirmado-428256"
+  },
+  {
+   "title": "Estadio Palogrande (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Estadio_Palogrande"
+  },
+  {
+   "title": "Emol: finał pucharu Chile 2026",
+   "url": "https://www.emol.com/noticias/Deportes/2026/12/09/1219446/final-copachile-estadio-fecha-colocolou.html"
+  },
+  {
+   "title": "Emol: format pucharu Chile 2026",
+   "url": "https://www.emol.com/noticias/Deportes/2026/01/29/1190000/copa-chile-formato-grupos.html"
+  },
+  {
+   "title": "JFA: puchar Japonii 2026",
+   "url": "https://www.jfa.jp/match/emperorscup_2026/news/00035896/"
+  },
+  {
+   "title": "Soccer King: puchar ligi japońskiej 2026/27",
+   "url": "https://www.soccer-king.jp/news/japan/jl/20261029/2222621.html"
+  },
+  {
+   "title": "2026–27 Korea Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Korea_Cup"
+  },
+  {
+   "title": "The Paper: finał pucharu Chin 2026",
+   "url": "https://www.thepaper.cn/newsDetail_forward_34641203"
+  },
+  {
+   "title": "Suzhou Olympic Sports Centre (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Suzhou_Olympic_Sports_Centre"
+  },
+  {
+   "title": "2026–27 King's Cup, Arabia Saudyjska (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_King's_Cup_(Saudi_Arabia)"
+  },
+  {
+   "title": "Saudi Gazette: superpuchar w Kuwejcie",
+   "url": "https://saudigazette.com.sa/article/664560/sports/kuwait-to-host-2026-27-saudi-super-cup-from-dec-19-23"
+  },
+  {
+   "title": "2026 Durand Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Durand_Cup"
+  },
+  {
+   "title": "Khel Now: wstępny kalendarz Indii 2026/27",
+   "url": "https://khelnow.com/football/indian-football-aiff-tentative-calendar-2026-27"
+  },
+  {
+   "title": "Football360: finał pucharu Australii 2026",
+   "url": "https://football360.com.au/australia-cup-final-2026-south-melbourne-victory-result/"
+  },
+  {
+   "title": "2027 Copa Libertadores (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2027_Copa_Libertadores"
+  },
+  {
+   "title": "2027 Copa Sudamericana (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2027_Copa_Sudamericana"
+  },
+  {
+   "title": "Concacaf: terminarz głównego pucharu 2027",
+   "url": "https://www.concacaf.com/competitions/champions-cup/news/2027-concacaf-champions-cup-round-one-and-round-of-16-schedule-released"
+  },
+  {
+   "title": "Concacaf: koszyki 2027",
+   "url": "https://www.concacaf.com/competitions/champions-cup/news/official-draw-pots-announced-for-2027-concacaf-champions-cup"
+  },
+  {
+   "title": "2026 Leagues Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_Leagues_Cup"
+  },
+  {
+   "title": "2026–27 AFC Champions League Elite (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Champions_League_Elite"
+  },
+  {
+   "title": "AFC: kalendarz rozgrywek",
+   "url": "https://www.the-afc.com/en/more/football_calendar.html"
+  },
+  {
+   "title": "2026–27 AFC Champions League Two (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Champions_League_Two"
+  },
+  {
+   "title": "2026 FIFA Intercontinental Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_FIFA_Intercontinental_Cup"
+  },
+  {
+   "title": "2029 FIFA Club World Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2029_FIFA_Club_World_Cup"
+  },
+  {
+   "title": "2026 CAFA Silk Way Cup (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026_CAFA_Silk_Way_Cup"
+  }
+ ]
+}
