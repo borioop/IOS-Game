@@ -280,12 +280,20 @@ export const tongue90=land=>tongues90[land]||land
 // v96: short: a level two-legged tie goes straight to penalties, only the final has extra time (both continents). away:
 // in the north the goals away decide first (the rules of the cup of 2026).
 const south96=[403,413,423,433,453,473],knock96=[13,23,53,63,123,133]
+// v96: the qualifying of the south, two legs a round (2027): the main cup 2–11 Feb, 16–25 Feb, 2–11 Mar, the first stage of
+// the second cup in the weeks of 3 and 10 March. qual: play, clubs in each round; two, the clubs of a country in round 2;
+// guests, the seats of each guest country (straight to the groups, round 2, round 1); more, who has the seats of the holders
+// while nobody holds a cup (2027: Brazil and Argentina); first, the clubs of a country in the first stage of the second cup,
+// where a country plays only itself; from, the beaten of the last round of the main cup, who join its groups.
+const qual96=[303,313,323,333,343,353]
 const conts96=stage90>2&&plan.some(p=>p.zone)?[
  {name:'Wielki Puchar Południa · Ameryka Południowa',zone:'S',tier:1,year:1,pool:{groups:8,size:4,rounds:6,take:2},play:[16,8,4,2],legs:[2,2,2,1],short:1,
-  dates:[...south96,...knock96,193],places:{BR:7,AR:6,CO:3,CL:3},guests:13,
+  qual:{play:[6,16,8],two:{BR:2,AR:1,CO:2,CL:2},guests:[2,1,1],more:['BR','AR']},
+  dates:[...qual96,...south96,...knock96,193],places:{BR:5,AR:5,CO:2,CL:2},guests:12,
   finals:[['Montevideo','Urugwaj',60235],['Rio de Janeiro','Brazylia',78838],['Lima','Peru',80093],['Buenos Aires','Argentyna',85018],['Guayaquil','Ekwador',59283],['Santiago','Chile',48665]]},
  {name:'Puchar Dwóch Oceanów · Ameryka Południowa',zone:'S',tier:2,year:1,pool:{groups:8,size:4,rounds:6,take:1},play:[16,16,8,4,2],legs:[2,2,2,2,1],short:1,
-  dates:[...south96,3,7,...knock96,183],places:{BR:6,AR:6,CO:3,CL:3},guests:14,cross:'Wielki Puchar Południa · Ameryka Południowa',
+  qual:{play:[32],first:{CO:4,CL:4},guests:4,from:4},
+  dates:[343,353,...south96,3,7,...knock96,183],places:{BR:6,AR:6},guests:0,cross:'Wielki Puchar Południa · Ameryka Południowa',
   finals:[['Barranquilla','Kolumbia',46788],['Santa Cruz de la Sierra','Boliwia',38000],['Asunción','Paragwaj',42354],['Córdoba','Argentyna',57000],['Brasília','Brazylia',72788],['Quito','Ekwador',41575]]},
  {name:'Superpuchar Południa · Ameryka Południowa',zone:'S',tier:3,year:1,play:[2],legs:[2],dates:[323,333],home:1},
  {name:'Wielki Puchar Północy · Ameryka Północna',zone:'N',tier:1,play:[22,16,8,4,2],legs:[2,2,2,2,1],short:1,away:1,dates:[293,303,353,363,393,403,433,443,493],
@@ -314,6 +322,8 @@ const usa96=plan.findIndex(p=>p.code==='US')
 const canada96=stage90>2&&real96&&usa96>=0?[{name:'Puchar Kanady',land:countries.length+usa96,need:countries.length+usa96,canada96:1,dates:[416,16,26,56,66,126],play:[14,8,4,2],legs:[1,2,2,1],late:{clubs:1,from:1},year:1,home:1,final:['Toronto','Kanada',45000]}]:[]
 export const cups90=plan.flatMap((p,i)=>p.cups.map(c=>({...c,name:c.name+' · '+p.name,land:countries.length+i,main:c===p.cups[0]}))).map(c=>euro96[c.name]?{...c,...euro96[c.name](c)}:c).concat(conts96,canada96)
 // The countries of a continent that have leagues, by their code.
+// v96: the seats of a country in a cup of its continent, with those of the qualifying.
+export const seatsIn96=(cup,code)=>(cup.places?.[code]||0)+(cup.qual?.two?.[code]||0)+(cup.qual?.first?.[code]||0)
 export const codes96=zone=>Object.fromEntries(plan.flatMap((p,i)=>p.zone===zone?[[p.code,countries.length+i]]:[]))
 // ---- Europe ------------------------------------------------------------------
 // Places in the three European cups of the countries after the sixth. They are the ones

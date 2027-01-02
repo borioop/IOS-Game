@@ -8,13 +8,14 @@ import {chooseStory} from './stories.mjs'
 import {choices52,answer52,close52,all88,lines88} from './laurels88.mjs'
 import {trophy52,open52,due52,votes52,gala52,beauty52,round52,missed52,awards52,year52,scene52,minor52} from './gala52.mjs'
 import {honours52,trophyRoom52} from './scene52.mjs'
-// A strong player plays his season to the end with great results.
+// A strong player plays his season to the end with great results. (v96: his goal is as fine as a goal can be, 94, so the
+// goal of the season is his whatever club and league the world gives him; before, a goal of 82 hung on the club's roll.)
 const strong=(seasons,start)=>{
  const {c}=career35(players35.great,seasons,start),seen=[]
  for(let i=0;i<90;i++){
   if(c.stage==='report'){if(c.world.end)break;if(c.story!=null&&!chooseStory(c,0))chooseStory(c,1);if(c.world.market?.forced)accept(c,0);resume(c)}
   if(absent(c))skip(c)
-  else{setup(c);c.seed=1+i;settle(c,{seed:c.seed,score:[3,0],goals:2,assists:1,success:9,rating:9.2,completedPasses:9,passes:10,shots:4,energyUsed:20,actions:[{kind:'shot',ok:true,goal:true,minute:30,distance:29,gesture:{spin:.8}}],minutes:90,timeline:[]})}
+  else{setup(c);c.seed=1+i;settle(c,{seed:c.seed,score:[3,0],goals:2,assists:1,success:9,rating:9.2,completedPasses:9,passes:10,shots:4,energyUsed:20,actions:[{kind:'shot',ok:true,goal:true,minute:30,distance:33,solo:true,gesture:{spin:1}}],minutes:90,timeline:[]})}
   if(c.scenes52)seen.push(...structuredClone(c.scenes52))
  }
  return {c,seen}

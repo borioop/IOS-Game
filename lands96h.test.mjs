@@ -129,7 +129,7 @@ test('Europe: two seasons by the book',()=>{
  })
  assert.equal(ends,2);assert.equal(bars,8);assert.deepEqual([...new Set(wrong)],[])
  assert.equal(supers.size,12,[...supers].join());assert.ok(supers.has('Superpuchar · Hiszpania 4')&&supers.has('Superpuchar · Turcja 4'))
- assert.deepEqual([...pools].sort(),['Puchar kraju · Rumunia 68 24','Puchar kraju · Szwecja 63 32'])
+ /* v96: and the two cups of the south with their qualifying (47 and 48 clubs, 32 in the groups) */assert.deepEqual([...pools].sort(),['Puchar Dwóch Oceanów · Ameryka Południowa 48 32','Puchar kraju · Rumunia 68 24','Puchar kraju · Szwecja 63 32','Wielki Puchar Południa · Ameryka Południowa 47 32'])
 })
 // A career begun before these rules: made by the game itself with the switch off, then played on by this one.
 const old=(o,stop)=>JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',`globalThis.REAL96=0

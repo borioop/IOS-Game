@@ -20,13 +20,13 @@ const run=(o,see2=()=>{})=>{const wrong=[],see=checker(g,t=>wrong.push(t)),{c}=p
 test('stage 3: the numbers that stand in every save',()=>{
  // (Phase C2: 46 guest clubs of the cups of the continents stand after the clubs with a league: 1753, not 1707.)
  // (v96: eleven clubs of 2027 from 1757; twelve clubs left the leagues of Argentina, the USA and Chile.)
- assert.equal(leagues.length,85);/* v96: ten more clubs of Canada for its cup */assert.equal(teamData.length,1778);assert.equal(clubsOf90().length,1465);assert.equal(world90,6)
+ assert.equal(leagues.length,85);/* v96: ten more clubs of Canada for its cup */assert.equal(teamData.length,1802);assert.equal(clubsOf90().length,1465);assert.equal(world90,6)
  assert.deepEqual(lands.slice(first),['Brazylia','Argentyna','USA','Meksyk','Kolumbia','Chile']);assert.deepEqual(codes.map(land).map(code90),codes)
  assert.deepEqual(steps96,[21,27,64,85])
  // Order inside a country: the third level (its groups), the second, the first.
  assert.deepEqual([64,66,67,71,73,74,77,78,81,82,84].map(d=>leagues[d][0]),['Liga Brazylijska 3','Liga Brazylijska 1','Liga Argentyńska 3 · 1','Liga Argentyńska 1','Liga Amerykańska 2','Liga Amerykańska 1','Liga Meksykańska 1','Liga Kolumbijska 3 · 1','Liga Kolumbijska 1','Liga Chilijska 3','Liga Chilijska 1'])
  assert.deepEqual(codes.map(c=>[1,2,3].map(l=>at(c,l).reduce((n,d)=>n+leagues[d][3].length,0))),[[20,20,24],[30,36,45],[30,24,16],[18,16,18],[20,16,28],[16,16,14]])
- assert.equal(new Set(teamData.map(t=>t[0])).size,1778)
+ assert.equal(new Set(teamData.map(t=>t[0])).size,1802)
  for(let d=64;d<85;d++)for(const id of leagues[d][3]){assert.equal(teamData[id][3],lands[leagues[d][1]]);assert.ok(info({power:[]},id).capacity>=300,team(id));assert.ok(clubs90[id-firstClub90][4]>=20&&clubs90[id-firstClub90][4]<=99)}
  // Every man of the new clubs has a number of his own, in every generation.
  const men=new Set();for(let id=1299;id<1753;id++)for(let j=0;j<11;j++)for(const season of [1,21,41])men.add(person90(id,j,season));assert.equal(men.size,454*11*3)

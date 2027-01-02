@@ -68,7 +68,9 @@ test('the pages of the app are light and every image they name is there',()=>{
   // the summer cup of both northern leagues with its podium in the cup of the north, one statue per country in the trophy room.
   // v96, the Americas group 3 part 2: 2.3 thousand letters more (a tenth of a percent): Canada's cup and its ten clubs,
   // the real eighteen of the first summer cup, its neutral knock-out and the super cup of Chile in one town.
-  assert.ok(html.length-(f==='index.html'?words:0)<2.0195e6,f+' '+html.length)
+  // v96, the qualifying of the south: 6.5 thousand letters more (a third of a percent): three two-leg rounds before the
+  // groups, the beaten of the last round into the second cup, its first stage by country, and 24 more guest clubs.
+  assert.ok(html.length-(f==='index.html'?words:0)<2.0265e6,f+' '+html.length)
   assert.ok(!/ASSET\(|data:(image|font)/.test(html),f)
   for(const [,name] of html.matchAll(/assets\/([\w.-]+)/g))assert.ok(existsSync(join(dir,'assets',name)),name)
  }

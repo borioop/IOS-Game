@@ -61,7 +61,7 @@ import {packs63,proId63,shop63,shopPage63} from './shop63.mjs'
 import {nearest,collect,badges,achievement,storyPanel,chooseStory,trophiesPanel,tabs43} from './stories.mjs'
 import {briefPanel43,darePanel43,chooser61,dareStrip61,passDare61,offers43,takeDare43,report43} from './dare43.mjs'
 import {leaguePanel,transfer} from './league.mjs'
-import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90,zone96,bars90} from './lands90.mjs'
+import {leagues,lands,rounds90,newer90,reserve90,cups90,wide90,slice90,own95,apart90,code90,climbs90,zone96,bars90,seatsIn96} from './lands90.mjs'
 import {ruleText90,legText95,split95,notes95,head95,rest95,winter95,climb95,cupText95,europe95,weaker95,zone95,america95,more95} from './rules95.mjs'
 import {read90,disk90} from './save90.mjs'
 import {names42,names80,names84} from './names42.mjs'
@@ -938,8 +938,8 @@ function refreshBoards(){
     const groups=e.group&&!(e.pre96?.length>e.round)?groups84(e).map(ids=>order.filter(id=>ids.includes(id))):[order]
     // Stage 3D: the places of a country in the cups of its continent go by the table of the whole year.
     const zone=e.kind==='league'&&leagues[d][2]===1?zone96(leagues[d][1]):null,code=zone&&code90(leagues[d][1])
-    const conts=zone?cups90.filter(x=>x.zone===zone&&x.places?.[code]).sort((a,b)=>a.tier-b.tier):[],cont=new Map()
-    if(zone){const year=final96(e);let at=0;for(const x of conts)for(const id of year.slice(at,at+=x.places[code]))cont.set(id,x.tier)}
+    const conts=zone?cups90.filter(x=>x.zone===zone&&seatsIn96(x,code)).sort((a,b)=>a.tier-b.tier):[],cont=new Map()
+    if(zone){const year=final96(e);let at=0;for(const x of conts)for(const id of year.slice(at,at+=seatsIn96(x,code)))cont.set(id,x.tier)}
     if(e.kind==='world')html+=rounds27(e,w)
     // v90: every round of a cup or of play-offs.
     const knock=['cup','playoff'].includes(e.kind)

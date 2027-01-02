@@ -1087,7 +1087,31 @@ export const clubs90=[
  ['Edmonton Aurora','#0F4C81','#F2C75C','Kanada',39,2500,'N'],
  ['Langley Orchards','#2F6B2F','#F0E6C8','Kanada',37,2000,'N'],
  ['Milton Harvest','#B5651D','#1E1E1E','Kanada',38,2000,'N'],
- ['Laval Rivière','#00529B','#FFFFFF','Kanada',38,2500,'N']
+ ['Laval Rivière','#00529B','#FFFFFF','Kanada',38,2500,'N'],
+ ['Montevideo Tamboriles','#8B1A1A','#F2F2F2','Urugwaj',63,18000,'S'],
+ ['Melo Cuchillas','#0B5D3B','#FFFFFF','Urugwaj',61,9000,'S'],
+ ['Montevideo Rambla','#1C3F94','#F5C400','Urugwaj',60,10000,'S'],
+ ['Encarnación Carnaval','#E03C31','#1B1B1B','Paragwaj',62,12000,'S'],
+ ['Itauguá Encajes','#F7F7F7','#0F6B3A','Paragwaj',60,6000,'S'],
+ ['Asunción Samuhú','#F2A900','#14408C','Paragwaj',61,10000,'S'],
+ ['Manta Ceibos','#2B6CB0','#F2F2F2','Ekwador',64,21000,'S'],
+ ['Ambato Flores','#C8102E','#FFFFFF','Ekwador',63,18000,'S'],
+ ['Portoviejo Tamarindos','#F4C300','#1B1B1B','Ekwador',62,13000,'S'],
+ ['Huancayo Nevados','#5B2A86','#F2F2F2','Peru',60,20000,'S'],
+ ['Cajamarca Baños','#1D6F42','#FFFFFF','Peru',59,18000,'S'],
+ ['Chiclayo Algarrobos','#0C2340','#E8B11A','Peru',58,25000,'S'],
+ ['Sucre Campanas','#FFFFFF','#C8102E','Boliwia',57,32000,'S'],
+ ['Oruro Diablada','#D71920','#F5C400','Boliwia',56,33000,'S'],
+ ['Tarija Churquis','#8A1538','#FFFFFF','Boliwia',55,25000,'S'],
+ ['Barquisimeto Crepúsculos','#6F2DA8','#FFFFFF','Wenezuela',55,40000,'S'],
+ ['Puerto La Cruz Salinas','#00843D','#F2F2F2','Wenezuela',54,37000,'S'],
+ ['Mérida Frailejones','#F2C500','#1F3F8F','Wenezuela',53,42000,'S'],
+ ['Rivera Fronteras','#F2F2F2','#0B5D3B','Urugwaj',58,25000,'S'],
+ ['Villarrica Yerbales','#2E7D32','#F5C400','Paragwaj',59,8000,'S'],
+ ['Machala Manglares','#004D40','#FFFFFF','Ekwador',61,16000,'S'],
+ ['Piura Tondero','#E65100','#FFFFFF','Peru',57,25000,'S'],
+ ['Potosí Socavones','#B71C1C','#212121','Boliwia',54,32000,'S'],
+ ['Maracaibo Relámpagos','#283593','#FFEB3B','Wenezuela',52,40000,'S']
 ]
 // Old guests that begin in their own league with another strength or other seats.
 export const fix90={"419":82,"426":74,"427":74,"436":75,"440":72,"448":69,"459":74,"465":74,"469":74}

@@ -204,7 +204,7 @@ export function checker(g,fail,o={}){
           const rows=e.ids.map(id=>e.table[id]||[]).map(l=>(l[4]||0)+(l[5]||0)+(l[6]||0));if(rows.some(n=>n!==pool))say('group matches '+e.name)
         }
         e.play90.flatMap((n,step)=>Array(legs[step]).fill(n)).forEach((n,r)=>one(pre.length+pool+r,n))
-        if(e.year96&&(e.days96.length!==pool+legs.reduce((a,b)=>a+b,0)||open&&e.round!==e.days96.filter(d=>d>230).length))say('days '+e.name+' '+e.round)
+        if(e.year96&&(e.days96.length!==pre.length+pool+legs.reduce((a,b)=>a+b,0)||open&&e.round!==e.days96.filter(d=>d>230).length))say('days '+e.name+' '+e.round)
         if(!open&&(k!==e.games.length||e.winner==null))say('ladder '+e.name)
         if(e.ids.some(id=>reserve90(id)||apart90(id)))say('reserve in a cup')
         const last=e.games.at(-1);if(!open&&!last.slice(0,2).includes(e.winner))say('winner '+e.name)
